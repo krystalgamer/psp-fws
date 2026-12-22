@@ -1889,12 +1889,13 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004240);
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
 void func_000042DC(void *arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08))->paf::PhWidget::FindChild((char const*) (&D_00098D20), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) (obj->unk08))->paf::PhWidget::FindChild((char const*) (&D_00098D20), 0));
     (*(MusicMainVt **)temp_v0)->fn70(temp_v0, 0x18, arg1);
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08))->paf::PhWidget::FindChild((char const*) (&D_00098D40), 0));
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (obj->unk08))->paf::PhWidget::FindChild((char const*) (&D_00098D40), 0));
     (*(MusicMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x18, arg1);
 }
 #endif

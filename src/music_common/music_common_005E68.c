@@ -118,19 +118,21 @@ void func_0000670C(MusicCommonObj *arg0) {
 
 #if FW_VERSION >= 350
 void func_00006748(void *arg0) {
-    ((MusicCommonObj *)arg0)->unk00 = (s32)&D_00022470;
+    MusicCommonObj *obj = (MusicCommonObj *)arg0;
+    obj->unk00 = (s32)&D_00022470;
     music_common_9054BC13(arg0 + 4);
-    ((MusicCommonObj *)arg0)->unk14 = 0;
-    ((MusicCommonObj *)arg0)->unk18 = 0;
+    obj->unk14 = 0;
+    obj->unk18 = 0;
 }
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 void func_00006748(void *arg0) {
-    ((MusicCommonObj *)arg0)->unk00 = (s32)&D_00022470;
+    MusicCommonObj *obj = (MusicCommonObj *)arg0;
+    obj->unk00 = (s32)&D_00022470;
     music_common_74CC985E((s32) (arg0 + 4));
-    ((MusicCommonObj *)arg0)->unk14 = 0;
-    ((MusicCommonObj *)arg0)->unk18 = 0;
+    obj->unk14 = 0;
+    obj->unk18 = 0;
 }
 #endif
 
@@ -897,12 +899,13 @@ INCLUDE_ASM("nonmatchings/music_common_005E68", func_0000B1F0);
 
 #if FW_VERSION >= 310 && FW_VERSION < 330
 s32 func_0000B244(struct Unk_func_0000B244_0 *arg0) {
+    MusicCommonObj *obj = (MusicCommonObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((MusicCommonObj *)arg0)->unk45C;
+    temp_v0 = obj->unk45C;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((MusicCommonObj *)arg0)->unk45C = 0;
+        obj->unk45C = 0;
     }
     return 0;
 }
@@ -3155,6 +3158,7 @@ INCLUDE_ASM("nonmatchings/music_common_005E68", func_0001A6F0);
 
 #if FW_VERSION >= 330
 s32 func_0001A780(struct Unk_func_0001A780_0 *arg0) {
+    MusicCommonObj *obj = (MusicCommonObj *)arg0;
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
@@ -3187,31 +3191,31 @@ s32 func_0001A780(struct Unk_func_0001A780_0 *arg0) {
             arg0->unk5C = 0;
         }
     }
-    temp_a0_5 = ((MusicCommonObj *)arg0)->unk60;
+    temp_a0_5 = obj->unk60;
     if (temp_a0_5 != 0) {
         func_0001C6A8(temp_a0_5);
-        temp_a0_6 = ((MusicCommonObj *)arg0)->unk60;
+        temp_a0_6 = obj->unk60;
         if (temp_a0_6 == 0) {
-            ((MusicCommonObj *)arg0)->unk60 = 0;
+            obj->unk60 = 0;
         } else {
             func_0001BA1C(temp_a0_6);
-            ((MusicCommonObj *)arg0)->unk60 = 0;
+            obj->unk60 = 0;
         }
     }
-    temp_a0_7 = ((MusicCommonObj *)arg0)->unk3C;
+    temp_a0_7 = obj->unk3C;
     if (temp_a0_7 != 0) {
         func_0001BA1C(temp_a0_7);
-        ((MusicCommonObj *)arg0)->unk3C = 0;
+        obj->unk3C = 0;
     }
-    temp_a0_8 = ((MusicCommonObj *)arg0)->unk30;
+    temp_a0_8 = obj->unk30;
     if (temp_a0_8 != 0) {
         func_0001BA1C(temp_a0_8);
-        ((MusicCommonObj *)arg0)->unk30 = 0;
+        obj->unk30 = 0;
     }
-    temp_a0_9 = ((MusicCommonObj *)arg0)->unk48;
+    temp_a0_9 = obj->unk48;
     if (temp_a0_9 != 0) {
         func_0001BA1C(temp_a0_9);
-        ((MusicCommonObj *)arg0)->unk48 = 0;
+        obj->unk48 = 0;
     }
     return 0;
 }
@@ -3505,23 +3509,24 @@ INCLUDE_RODATA("nonmatchings/music_common_005E68", D_00025078);
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_0001C634);
 
 s32 func_0001C6A8(s32 arg0) {
+    MusicCommonObj *obj = (MusicCommonObj *)arg0;
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = ((MusicCommonObj *)arg0)->unk10;
+    temp_v0 = obj->unk10;
     if (temp_v0 == 0) {
-        var_v0 = ((MusicCommonObj *)arg0)->unk14;
+        var_v0 = obj->unk14;
     } else {
         func_0001BA1C(temp_v0);
-        var_v0 = ((MusicCommonObj *)arg0)->unk14;
+        var_v0 = obj->unk14;
     }
     if (var_v0 == 0) {
-        ((MusicCommonObj *)arg0)->unk10 = 0;
+        obj->unk10 = 0;
     } else {
         var_v0 = func_0001BA1C(var_v0);
-        ((MusicCommonObj *)arg0)->unk10 = 0;
+        obj->unk10 = 0;
     }
-    ((MusicCommonObj *)arg0)->unk14 = 0;
+    obj->unk14 = 0;
     return var_v0;
 }
 

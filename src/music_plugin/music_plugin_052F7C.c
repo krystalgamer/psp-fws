@@ -79,25 +79,27 @@ INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000532B4);
 #endif
 
 extern "C" s32 func_00053380(void *arg0) {
-    if (((MusicMainObj *)arg0)->unk24 < 0) return 4;
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    if (obj->unk24 < 0) return 4;
     void **o = M2C_FIELD(arg0, void ***, 0x18);
     if (((s32 (*)(void **))((MusicPluginVt *)(*o))->fn14)(o) != 0) return -1;
     void *t = (u8 *)arg0 + 0x28;
     func_0002DC5C(t);
-    ((MusicMainObj *)arg0)->unk3C = 0x10002;
+    obj->unk3C = 0x10002;
     func_0002DA7C((u8 *)arg0 + 0x30, 1);
     func_0002DC98(t);
     return 0;
 }
 
 extern "C" s32 func_0005340C(void *arg0, s32 arg1) {
-    if (((MusicMainObj *)arg0)->unk24 < 0) return 4;
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    if (obj->unk24 < 0) return 4;
     if (arg1 == 0) return 0xF1;
     if ((u32)(arg1 + 0x13) >= 0x27U) return 0xF1;
     void *t = (u8 *)arg0 + 0x28;
     func_0002DC5C(t);
-    ((MusicMainObj *)arg0)->unk3C = 0x10004;
-    ((MusicMainObj *)arg0)->unk58 = arg1;
+    obj->unk3C = 0x10004;
+    obj->unk58 = arg1;
     func_0002DA7C((u8 *)arg0 + 0x30, 1);
     func_0002DC98(t);
     return 0;

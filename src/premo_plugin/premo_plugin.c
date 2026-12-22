@@ -2157,7 +2157,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004C2C);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004CA0);
 
 void func_00004D0C(void *arg0) {
-    ((PremoObj *)arg0)->unk1C = (s32) (((PremoObj *)arg0)->unk1C + 1);
+    PremoObj *obj = (PremoObj *)arg0;
+    obj->unk1C = (s32) (obj->unk1C + 1);
     InputDevice_PspPad_Lock();
 }
 

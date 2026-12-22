@@ -442,6 +442,7 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
 }
 #else
 s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_v0;
     s32 temp_v0_2;
 
@@ -450,10 +451,10 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
         operator delete[]((void *) (temp_v0));
         arg0->unk9C = 0;
     }
-    temp_v0_2 = ((PremoObj *)arg0)->unk94;
+    temp_v0_2 = obj->unk94;
     if (temp_v0_2 != 0) {
         operator delete[]((void *) (temp_v0_2));
-        ((PremoObj *)arg0)->unk94 = 0;
+        obj->unk94 = 0;
     }
     return 0;
 }
@@ -472,11 +473,12 @@ s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
 }
 #else
 s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_a1;
 
-    temp_a1 = ((PremoObj *)arg0)->unk74;
-    ((PremoObj *)arg0)->unk74 = 0;
-    ((PremoObj *)arg0)->unk68 = (s32) (((PremoObj *)arg0)->unk68 + temp_a1);
+    temp_a1 = obj->unk74;
+    obj->unk74 = 0;
+    obj->unk68 = (s32) (obj->unk68 + temp_a1);
     return temp_a1;
 }
 #endif

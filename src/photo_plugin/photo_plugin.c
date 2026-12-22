@@ -2331,15 +2331,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004434);
 
 #if FW_VERSION >= 250
 void func_00004460(struct Unk_func_00004460_0 *arg0) {
+    PhotoObj *obj = (PhotoObj *)arg0;
     s32 temp_v0;
 
     func_000049D4();
-    temp_v0 = ((PhotoObj *)arg0)->unk2C;
+    temp_v0 = obj->unk2C;
     if (temp_v0 == 0) {
-        ((PhotoObj *)arg0)->unk2C = 0;
+        obj->unk2C = 0;
     } else {
         Job_Cancel2(0, temp_v0);
-        ((PhotoObj *)arg0)->unk2C = 0;
+        obj->unk2C = 0;
     }
 }
 #endif
@@ -3092,7 +3093,8 @@ s32 func_00009E44(void) {
 
 #if FW_VERSION >= 280
 s32 func_00009E4C(struct Unk_func_00009E4C_0 *arg0) {
-    return ((PhotoObj *)arg0)->unk34 + ((PhotoObj *)arg0)->unk44;
+    PhotoObj *obj = (PhotoObj *)arg0;
+    return obj->unk34 + obj->unk44;
 }
 #endif
 

@@ -2894,10 +2894,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002B830D1Ev);
 INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002B830D0Ev);
 
 void func_000133AC(s32 arg0) {
+    DdObj *obj = (DdObj *)arg0;
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(obj->unk04, func_0001661C(obj->unk14), obj->unk14, obj->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -3096,18 +3097,20 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00014438);
 
 #if FW_VERSION >= 350
 void func_00014478(void *arg0, s32 arg1) {
+    DdObj *obj = (DdObj *)arg0;
     if (func_0001E448() == 0) {
-        ((DdObj *)arg0)->unk14 = arg1;
-        ((DdObj *)arg0)->unk4C = Job_Start(0, func_00013EA0, arg0, -1, -1, &func_00013EA8);
+        obj->unk14 = arg1;
+        obj->unk4C = Job_Start(0, func_00013EA0, arg0, -1, -1, &func_00013EA8);
     }
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00014478(void *arg0, s32 arg1) {
+    DdObj *obj = (DdObj *)arg0;
     if (func_0001E448() == 0) {
-        ((DdObj *)arg0)->unk14 = arg1;
-        ((DdObj *)arg0)->unk4C = Job_Start(0, (void (*)(void *)) func_00013EA0, arg0, -1, -1, &func_00013EA8);
+        obj->unk14 = arg1;
+        obj->unk4C = Job_Start(0, (void (*)(void *)) func_00013EA0, arg0, -1, -1, &func_00013EA8);
     }
 }
 #endif
@@ -3294,8 +3297,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00015B58);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00015BD0);
 
 void func_00015CCC(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = ((DdObj *)arg0)->unk50;
-    *arg2 = ((DdObj *)arg0)->unk54;
+    DdObj *obj = (DdObj *)arg0;
+    *arg1 = obj->unk50;
+    *arg2 = obj->unk54;
 }
 
 void func_00015CE0(DdObj *arg0, s32 arg1, s32 arg2) {
@@ -3847,10 +3851,11 @@ void func_00018958(DdObj *arg0) {
 
 #if FW_VERSION >= 330
 void func_000189BC(s32 arg0) {
+    DdObj *obj = (DdObj *)arg0;
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(obj->unk04, func_0001661C(obj->unk14), obj->unk14, obj->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -3922,16 +3927,17 @@ void func_00018A7C(DdObj *arg0) {
 
 #if FW_VERSION >= 330
 void func_00018B00(void *arg0, s32 arg1, s32 arg2) {
+    DdObj *obj = (DdObj *)arg0;
     s32 temp_v0;
 
     if (arg1 == 0) {
-        func_000150B0(((DdObj *)arg0)->unk28, arg2);
+        func_000150B0(obj->unk28, arg2);
     }
     func_0001CFBC();
-    temp_v0 = func_00015B58(((DdObj *)arg0)->unk28);
+    temp_v0 = func_00015B58(obj->unk28);
     if (temp_v0 != 0) {
-        ((DdObj *)arg0)->unk14 = temp_v0;
-        ((DdObj *)arg0)->unk18 = 0;
+        obj->unk14 = temp_v0;
+        obj->unk18 = 0;
         func_000189BC((s32) arg0);
     } else {
         func_0001E288((s32) arg0);
@@ -4419,39 +4425,44 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001C6EC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001C734);
 
 void func_0001C780(s32 arg0) {
+    DdObj *obj = (DdObj *)arg0;
     func_0001CAC8(arg0);
-    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageOpen((void*) (((DdObj *)arg0)->unk10), 0, 0);
+    ((paf::View *) (obj->unk08))->paf::View::PageOpen((void*) (obj->unk10), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0001C7B8(void *arg0) {
+    DdObj *obj = (DdObj *)arg0;
     vsh::BusyIcon_Inc();
-    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk10));
+    ((paf::View *) (obj->unk08))->paf::View::PageActivate((void*) (obj->unk10));
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001C7B8(void *arg0) {
+    DdObj *obj = (DdObj *)arg0;
     vsh::BusyIcon_Inc();
-    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk10));
+    ((paf::View *) (obj->unk08))->paf::View::PageActivate((void*) (obj->unk10));
 }
 #endif
 
 #if FW_VERSION >= 330
 void func_0001C7E8(void *arg0) {
-    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageInactivate((void*) (((DdObj *)arg0)->unk10));
+    DdObj *obj = (DdObj *)arg0;
+    ((paf::View *) (obj->unk08))->paf::View::PageInactivate((void*) (obj->unk10));
     vsh::BusyIcon_Dec();
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001C810);
 
 void func_0001C858(void *arg0) {
+    DdObj *obj = (DdObj *)arg0;
     s32 temp_a1;
 
-    temp_a1 = ((DdObj *)arg0)->unk28;
-    ((DdObj *)arg0)->unk18 = 0x80000100;
-    ((DdObj *)arg0)->unk1C = 0;
+    temp_a1 = obj->unk28;
+    obj->unk18 = 0x80000100;
+    obj->unk1C = 0;
     if (temp_a1 == 0) {
 
     } else {
@@ -4958,10 +4969,11 @@ void func_0001FD1C(s32 arg0) {
 }
 
 void func_0001FD5C(s32 arg0) {
+    DdObj *obj = (DdObj *)arg0;
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(obj->unk04, func_0001661C(obj->unk14), obj->unk14, obj->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }

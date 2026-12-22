@@ -556,16 +556,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C8B8);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001C918(s32 arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = ((MusicMainObj *)arg0)->unk10 & ~8;
-    ((MusicMainObj *)arg0)->unk10 = temp_v0;
+    temp_v0 = obj->unk10 & ~8;
+    obj->unk10 = temp_v0;
     var_v1 = temp_v0;
     if (arg1 & 0xFF) {
         var_v1 = temp_v0 | 8;
     }
-    ((MusicMainObj *)arg0)->unk10 = var_v1;
+    obj->unk10 = var_v1;
     func_0001C7C4(arg0, func_0001C7B4(arg0));
     return 0;
 }

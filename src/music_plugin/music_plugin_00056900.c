@@ -87,9 +87,10 @@ void func_00056BBC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_00056BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((MusicMainObj *)arg0)->unk00 = arg1;
-    ((MusicMainObj *)arg0)->unk04 = arg2;
-    ((MusicMainObj *)arg0)->unk08 = arg3;
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    obj->unk00 = arg1;
+    obj->unk04 = arg2;
+    obj->unk08 = arg3;
 }
 
 void func_00056BDC(void) {

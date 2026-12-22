@@ -215,12 +215,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001934C);
 #endif
 
 extern "C" s32 func_000195E0(void *arg0) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     s32 r = 0;
-    if ((void *)((MusicMainObj *)arg0)->unk10) {
+    if ((void *)obj->unk10) {
         delete[] M2C_FIELD(arg0, char **, 0x10);
     }
-    if (((MusicMainObj *)arg0)->unk08) {
-        r = sceIoClose(((MusicMainObj *)arg0)->unk08);
+    if (obj->unk08) {
+        r = sceIoClose(obj->unk08);
     }
     return r;
 }
@@ -593,15 +594,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A128);
 #endif
 
 s32 func_0001A1FC(void *arg0, void *arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    MusicMainObj *obj2 = (MusicMainObj *)arg1;
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
     if (arg1 != NULL) {
         var_v1 = 0x80070057;
-        if ((((MusicMainObj *)arg1)->unk04 ^ 1) == 0) {
-            ((MusicMainObj *)arg0)->unk0C = (s32)(arg1);
+        if ((obj2->unk04 ^ 1) == 0) {
+            obj->unk0C = (s32)(arg1);
             var_v1 = 0;
-            ((MusicMainObj *)arg0)->unk08 = (s32) ((MusicMainObj *)arg1)->unk08;
+            obj->unk08 = (s32) obj2->unk08;
         }
     }
     return var_v1;
