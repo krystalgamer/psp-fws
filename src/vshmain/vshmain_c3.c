@@ -482,7 +482,49 @@ extern "C" void func_0000FA40(VInfoFA40 *list) {
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA40);
 #endif
 
+#if FW_VERSION == 100
+namespace paf {
+Str_0000F020 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
+extern "C" {
+extern const char D_0002AC54[];
+}
+struct VObjBC {
+    void *pad[10];
+    Str_0000F020 (*unk28)(void);
+};
+static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
+static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
+
+extern "C" void func_0000FB94(void *list_) {
+    paf::PhWidget *list = (paf::PhWidget *)list_;
+    {
+        Str_0000F020 s(((VObjBC *)D_0003089C->unkBC)->unk28());
+        list->vfuncB0(&s, 0xC9);
+    }
+    Str_0000F020 text;
+    if (D_0003089C->disc.unk14 == 0) {
+        text = scePaf_BB3CBD19(D_0001A9C0, D_0002AC2C, -1);
+    } else {
+        u16 buf[8];
+        if (D_0003089C->disc.unk14 >= 10) {
+            buf[0] = D_0003089C->disc.unk14 / 10 + 0x30;
+            buf[1] = D_0003089C->disc.unk14 % 10 + 0x30;
+            buf[2] = 0;
+        } else {
+            buf[0] = (u16)D_0003089C->disc.unk14 + 0x30;
+            buf[1] = 0;
+        }
+        str_assign(text, paf::FormatString((const wchar_t *)scePaf_BB3CBD19(D_0001A9C0, D_0002AC54, -1), (const wchar_t *)buf, 0, 0, 0, 0, 0, 0, 0, 0));
+    }
+    {
+        Str_0000F020 s(str_buf(text));
+        list->vfuncB0(&s, 0x100C9);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FB94);
+#endif
 
 void func_0000FD5C(paf::PhWidget *w) {
     u16 text[8];
