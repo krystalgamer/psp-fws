@@ -4,6 +4,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct GpListNode {
+    M2C_UNK *next;
+    M2C_UNK *prev;
+} GpListNode;
+
+typedef struct GpListNode350 {
+    void *next;
+    void **prev;
+} GpListNode350;
+
 typedef struct GpRbNode {
     struct GpRbNode *parent;
     struct GpRbNode *left;

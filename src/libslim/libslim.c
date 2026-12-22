@@ -842,7 +842,7 @@ s32 func_00006054(struct Unk_func_00006054_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((M2C_FIELD(func_000095F4((s32) arg0, __builtin_allegrex_ins(arg1, 0, 0x16, 0xA) * 4), s32 *, 8) != 0) || (arg0->unk18 == arg1)) {
+    if ((((SlimSlot *)func_000095F4((s32) arg0, __builtin_allegrex_ins(arg1, 0, 0x16, 0xA) * 4))->unk08 != 0) || (arg0->unk18 == arg1)) {
         var_v1 = 1;
     }
     return var_v1;
@@ -854,7 +854,7 @@ s32 func_00006054(struct Unk_func_00006054_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((M2C_FIELD(func_000095F4((s32) arg0, (arg1 & 0x3FFFFF) * 4), s32 *, 8) != 0) || (arg0->unk18 == arg1)) {
+    if ((((SlimSlot *)func_000095F4((s32) arg0, (arg1 & 0x3FFFFF) * 4))->unk08 != 0) || (arg0->unk18 == arg1)) {
         var_v1 = 1;
     }
     return var_v1;
@@ -866,7 +866,7 @@ s32 func_00006054(struct Unk_func_00006054_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((M2C_FIELD(func_000095F4(arg0, __builtin_allegrex_ins(arg1, 0, 0x16, 0xA) * 4), s32 *, 8) != 0) || (arg0->unk18 == arg1)) {
+    if ((((SlimSlot *)func_000095F4(arg0, __builtin_allegrex_ins(arg1, 0, 0x16, 0xA) * 4))->unk08 != 0) || (arg0->unk18 == arg1)) {
         var_v1 = 1;
     }
     return var_v1;
@@ -890,7 +890,7 @@ s32 sceHVSlim_Library_1DF9F3CD(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = M2C_FIELD(func_000095F4(arg0, (arg1 & 0x3FFFFF) * 4), s32 *, 0xC);
+    temp_v0 = ((SlimSlot *)func_000095F4(arg0, (arg1 & 0x3FFFFF) * 4))->unk0C;
     var_v1 = 0;
     if (temp_v0 != 0) {
         var_v1 = *func_000095F4(arg0, (temp_v0 & 0x3FFFFF) * 4);
