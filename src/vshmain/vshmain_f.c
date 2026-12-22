@@ -455,9 +455,9 @@ void func_00015598(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_0001AAC8 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00.s = temp_v0;
+    ((VshMainObj *)arg0)->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04.s = arg1;
+        ((VshMainObj *)arg0)->unk04 = arg1;
     }
 }
 

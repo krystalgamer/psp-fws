@@ -77,7 +77,7 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 }
 
 void func_00005ED8(s32 arg0) {
-    if (((VshMainObj *)D_0003089C)->unk0C.s == 0) {
+    if (((VshMainObj *)D_0003089C)->unk0C == 0) {
         if (((VshMainObj *)D_0003089C)->unk14 == 0) {
             if (D_0003089C->unk55 == 0) {
 
@@ -146,7 +146,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 }
 
 void func_000060CC(s32 arg0, void *arg1) {
-    func_0000C128(D_0003089C, ((VshMainObj *)arg1)->unk0C.s, ((VshMainObj *)arg1)->unk10, 0);
+    func_0000C128(D_0003089C, ((VshMainObj *)arg1)->unk0C, ((VshMainObj *)arg1)->unk10, 0);
 }
 
 void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
@@ -762,7 +762,7 @@ void func_000074EC(const char *arg0) {
 }
 
 void func_00007554(s32 arg0, void *arg1) {
-    if (!(((u32) ((VshMainObj *)arg1)->unk08.u >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (((VshMainObj *)arg1)->unk10 >= 0)) {
+    if (!(((u32) ((VshMainObj *)arg1)->unk08 >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (((VshMainObj *)arg1)->unk10 >= 0)) {
         if (func_00015A70((s32) D_0003089C) == 0) {
 
         } else {

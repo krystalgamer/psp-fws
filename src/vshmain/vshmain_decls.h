@@ -171,11 +171,26 @@ typedef struct VshMainVt {
     M2C_UNK (*fnB0)(void **, s32 *, M2C_UNK);
 } VshMainVt;
 
+typedef struct VshListNode {
+    void *next;
+    void **prev;
+} VshListNode;
+
+typedef struct VshPtrNode {
+    void *unk00;
+    void *unk04;
+} VshPtrNode;
+
+typedef struct VshMainSub1D {
+    u8 pad0[0x1D];
+    s8 unk1D;
+} VshMainSub1D;
+
 typedef struct VshMainObj {
-    union { s32 s; void *p; M2C_UNK *u; } unk00;
-    union { s32 s; void *p; void **pp; } unk04;
-    union { s32 s; u32 u; } unk08;
-    union { s32 s; M2C_UNK *u; } unk0C;
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -184,16 +199,20 @@ typedef struct VshMainObj {
     s32 unk24;
     u8 pad28[0x4];
     s32 unk2C;
-    u8 pad30[0x1C];
+    u8 unk30;
+    u8 pad31[0x1B];
     s32 unk4C;
-    u8 pad50[0x8];
+    u8 pad50[0x4];
+    u8 unk54;
+    u8 pad55[0x3];
     s32 unk58;
     s32 unk5C;
     s32 unk60;
     s32 unk64;
     u8 pad68[0x8];
     s32 unk70;
-    u8 pad74[0x4];
+    s8 unk74;
+    u8 pad75[0x3];
     s32 unk78;
     s32 unk7C;
     s32 unk80;
@@ -216,10 +235,15 @@ typedef struct VshMainObj {
     s32 unkE0;
     s32 unkE4;
     s32 unkE8;
-    u8 padEC[0x34];
+    u8 padEC[0x32];
+    s8 unk11E;
+    u8 pad11F;
     s32 unk120;
     s32 unk124;
-    u8 pad128[0x210];
+    u8 pad128[0xD5];
+    s8 unk1FD;
+    s8 unk1FE;
+    u8 pad1FF[0x139];
     s32 unk338;
     u8 pad33C[0x178];
     void *unk4B4;
@@ -239,24 +263,6 @@ typedef struct VshMainObj {
     u8 pad97C[0x14];
     s32 *unk990;
 } VshMainObj;
-
-typedef struct VshMainBytes {
-    u8 pad0[0x1D];
-    s8 s1D;
-    u8 pad1E[0x12];
-    u8 u30;
-    u8 pad31[0x23];
-    u8 u54;
-    u8 pad55[0x1F];
-    s8 s74;
-    u8 pad75[0x60];
-    u8 uD5;
-    u8 padD6[0x48];
-    s8 s11E;
-    u8 pad11F[0xDE];
-    s8 s1FD;
-    s8 s1FE;
-} VshMainBytes;
 
 typedef struct VshMainVer150 {
     u8 pad0[0x2C + LAYOUT_150_P4];
@@ -303,7 +309,7 @@ typedef struct VshMainVer270A {
     void *unk11C;
     void *unk120;
     u8 pad124[0x3A8];
-    union { s32 s; void *p; } unk4CC;
+    s32 unk4CC;
 } VshMainVer270A;
 
 typedef struct VshMainVer310 {
@@ -588,6 +594,8 @@ struct Unk_func_0001AAA0_0 {
     s32 unk88;
     u8 pad8C[0x41];
     u8 unkCD;
+    u8 padCE[0x7];
+    u8 unkD5;
 };
 
 struct Unk_func_0001AE48_temp_v1 {

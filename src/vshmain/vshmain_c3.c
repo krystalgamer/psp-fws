@@ -227,9 +227,9 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = ((VshMainObj *)temp_v1)->unk04.pp;
-    *temp_s0 = ((VshMainObj *)temp_v1)->unk00.p;
-    ((VshMainObj *)((VshMainObj *)temp_v1)->unk00.p)->unk04.pp = temp_s0;
+    temp_s0 = ((VshListNode *)temp_v1)->prev;
+    *temp_s0 = ((VshListNode *)temp_v1)->next;
+    ((VshListNode *)((VshListNode *)temp_v1)->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((VshList *)arg1)->count -= 1;
@@ -311,54 +311,54 @@ template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef() {
 void func_0001D9DC(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08.s;
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABE0;
+    temp_v1 = ((VshMainObj *)arg0)->unk08;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABE0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C.s, 0, temp_v1);
+        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABF0;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
 }
 
 void func_0000F588(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08.s;
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABE0;
+    temp_v1 = ((VshMainObj *)arg0)->unk08;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABE0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C.s, 0, temp_v1);
+        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABF0;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
 
 void func_0000F5E8(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08.s;
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABD0;
+    temp_v1 = ((VshMainObj *)arg0)->unk08;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABD0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C.s, 0, temp_v1);
+        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABF0;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
 }
 
 void func_0000F640(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08.s;
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABD0;
+    temp_v1 = ((VshMainObj *)arg0)->unk08;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABD0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C.s, 0, temp_v1);
+        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00.u = &D_0002ABF0;
+    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
 

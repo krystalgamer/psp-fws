@@ -1433,7 +1433,7 @@ s32 func_0000D7C4(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((VshMainBytes *)arg0)->u54 != 0) {
+    if (((VshMainObj *)arg0)->unk54 != 0) {
         var_v1 = ((VshMainVt *)((VshMainObj *)arg0)->unkBC)->fn1C() != 0xC;
     }
     return var_v1;
@@ -1443,7 +1443,7 @@ s32 func_0000D804(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((VshMainBytes *)arg0)->u54 != 0) {
+    if (((VshMainObj *)arg0)->unk54 != 0) {
         var_v1 = ((VshMainVt *)((VshMainObj *)arg0)->unkBC)->fn1C() != 0xC;
     }
     return var_v1;
@@ -1561,8 +1561,8 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
 #endif
 
 void func_0000DC08(void *arg0) {
-    ((VshMainBytes *)arg0)->s11E = 0;
-    ((VshMainBytes *)arg0)->s74 = 0;
+    ((VshMainObj *)arg0)->unk11E = 0;
+    ((VshMainObj *)arg0)->unk74 = 0;
     ((VshMainObj *)arg0)->unk78 = 0;
     ((VshMainObj *)arg0)->unk7C = 0;
     ((VshMainObj *)arg0)->unk80 = 0;
@@ -1792,7 +1792,7 @@ extern "C" void *func_0000E24C(const char **path, s32 *outSize) {
 }
 
 void func_0000E30C(void *arg0, s32 arg1) {
-    ((VshMainObj *)arg0)->unk00.s = -1;
+    ((VshMainObj *)arg0)->unk00 = -1;
     ((VshMainObj *)arg0)->unk14 = arg1;
     func_0000F360(arg0 + 0x18, 0);
     func_0000F360(arg0 + 0x1C, 0);
@@ -1800,13 +1800,13 @@ void func_0000E30C(void *arg0, s32 arg1) {
     func_0000EFE0(arg0 + 0x24, 0);
     func_0000F000(arg0 + 0x28, 0);
     func_0001CA20((s32) arg0);
-    ((VshMainObj *)arg0)->unk04.s = sce_paf_private_memalign(0x10, 0x7F800);
-    ((VshMainObj *)arg0)->unk08.s = sce_paf_private_memalign(0x10, 0x38400);
-    ((VshMainObj *)arg0)->unk0C.s = sce_paf_private_memalign(0x10, 0xB400);
+    ((VshMainObj *)arg0)->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
+    ((VshMainObj *)arg0)->unk08 = sce_paf_private_memalign(0x10, 0x38400);
+    ((VshMainObj *)arg0)->unk0C = sce_paf_private_memalign(0x10, 0xB400);
 }
 
 void func_0001C6D8(void *arg0, s32 arg1) {
-    ((VshMainObj *)arg0)->unk00.s = -1;
+    ((VshMainObj *)arg0)->unk00 = -1;
     ((VshMainObj *)arg0)->unk14 = arg1;
     func_0000F360(arg0 + 0x18, 0);
     func_0000F360(arg0 + 0x1C, 0);
@@ -1814,9 +1814,9 @@ void func_0001C6D8(void *arg0, s32 arg1) {
     func_0000EFE0(arg0 + 0x24, 0);
     func_0000F000(arg0 + 0x28, 0);
     func_0001CA20((s32) arg0);
-    ((VshMainObj *)arg0)->unk04.s = sce_paf_private_memalign(0x10, 0x7F800);
-    ((VshMainObj *)arg0)->unk08.s = sce_paf_private_memalign(0x10, 0x38400);
-    ((VshMainObj *)arg0)->unk0C.s = sce_paf_private_memalign(0x10, 0xB400);
+    ((VshMainObj *)arg0)->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
+    ((VshMainObj *)arg0)->unk08 = sce_paf_private_memalign(0x10, 0x38400);
+    ((VshMainObj *)arg0)->unk0C = sce_paf_private_memalign(0x10, 0xB400);
 }
 
 #if FW_VERSION == 100

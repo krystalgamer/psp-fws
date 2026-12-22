@@ -2751,11 +2751,11 @@ void *func_0000482C(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((VshMainObj *)var_a0)->unk04.p;
+        temp_v0 = ((VshPtrNode *)var_a0)->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = ((VshMainObj *)var_v1)->unk04.p;
+                temp_v0_2 = ((VshPtrNode *)var_v1)->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -4349,7 +4349,7 @@ void func_0000B084(s32 arg0, s32 arg1) {
     void *temp_v0;
 
     temp_v0 = func_0000AF70(arg0, arg1);
-    if (((VshMainBytes *)temp_v0)->s1D != 0) {
+    if (((VshMainSub1D *)temp_v0)->unk1D != 0) {
 
     } else {
         func_0000B57C(arg0, (s32) temp_v0);
@@ -5121,14 +5121,14 @@ void func_0000C184(struct Unk_func_0000C184_0 *arg0) {
 void vsh_D3FCBDD4(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((VshMainObj *)arg0)->unk08.s;
+    temp_v0 = ((VshMainObj *)arg0)->unk08;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (((VshMainObj *)arg0)->unk04.s >= 0) {
-        sceIoClose(((VshMainObj *)arg0)->unk04.s);
+    if (((VshMainObj *)arg0)->unk04 >= 0) {
+        sceIoClose(((VshMainObj *)arg0)->unk04);
     }
 }
 
@@ -9240,7 +9240,7 @@ s32 func_00019EBC(struct Unk_func_00019EBC_0 *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = ((VshMainVer270A *)arg0)->unk4CC.s;
+    temp_v0 = ((VshMainVer270A *)arg0)->unk4CC;
     if (temp_v0 != 0) {
         var_v1 = func_0001CA98(temp_v0);
     }
@@ -9279,7 +9279,7 @@ void func_0001AAA0(struct Unk_func_0001AAA0_0 *arg0) {
 
 #if FW_VERSION == 250
 void func_0001AAA0(struct Unk_func_0001AAA0_0 *arg0) {
-    if (((VshMainBytes *)arg0)->uD5 != 0) {
+    if (arg0->unkD5 != 0) {
         arg0->unk88 |= 4;
     }
 }
@@ -9445,7 +9445,7 @@ u8 func_0001AE48(struct Unk_D_0003089C *arg0) {
     temp_v1 = ((VshMainVer270A *)arg0)->unk120;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((VshMainBytes *)temp_v1)->u30;
+        var_v0 = ((VshMainObj *)temp_v1)->unk30;
     }
     return var_v0;
 }
@@ -9779,11 +9779,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001C008);
 void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     s32 temp_s0;
 
-    temp_s0 = ((VshMainVer270A *)arg0)->unk4CC.s;
+    temp_s0 = ((VshMainVer270A *)arg0)->unk4CC;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
         operator delete((void *) (temp_s0));
-        ((VshMainVer270A *)arg0)->unk4CC.s = 0;
+        ((VshMainVer270A *)arg0)->unk4CC = 0;
     }
 }
 #endif
@@ -9805,7 +9805,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
 void func_0001C198(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((VshMainVer270A *)arg0)->unk4CC.p;
+    temp_v0 = (void *)((VshMainVer270A *)arg0)->unk4CC;
     if (temp_v0 != NULL) {
         ((VshMainObj *)temp_v0)->unk14 = 0;
     }
@@ -9939,10 +9939,10 @@ void func_0001D38C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((VshMainObj *)var_a0)->unk04.p;
+    var_v0 = ((VshPtrNode *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((VshMainObj *)var_v0)->unk04.p;
+            temp_s0 = ((VshPtrNode *)var_v0)->unk04;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -9984,9 +9984,9 @@ void ***func_0001D534(void ***arg0, struct Unk_func_0001D534_1 *arg1, void **arg
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = ((VshMainObj *)temp_v1)->unk04.pp;
-    *temp_s0 = ((VshMainObj *)temp_v1)->unk00.p;
-    ((VshMainObj *)((VshMainObj *)temp_v1)->unk00.p)->unk04.pp = temp_s0;
+    temp_s0 = ((VshListNode *)temp_v1)->prev;
+    *temp_s0 = ((VshListNode *)temp_v1)->next;
+    ((VshListNode *)((VshListNode *)temp_v1)->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
@@ -10002,7 +10002,7 @@ void ***func_0001D534(void ***arg0, struct Unk_func_0001D534_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    ((VshMainObj *)temp_v1->unk0)->unk04.pp = temp_s0;
+    ((VshListNode *)temp_v1->unk0)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -10062,9 +10062,9 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = ((VshMainObj *)temp_v1)->unk04.pp;
-    *temp_s0 = ((VshMainObj *)temp_v1)->unk00.p;
-    ((VshMainObj *)((VshMainObj *)temp_v1)->unk00.p)->unk04.pp = temp_s0;
+    temp_s0 = ((VshListNode *)temp_v1)->prev;
+    *temp_s0 = ((VshListNode *)temp_v1)->next;
+    ((VshListNode *)((VshListNode *)temp_v1)->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((VshList *)arg1)->count -= 1;
@@ -10183,7 +10183,7 @@ void func_00011194(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        ((VshMainObj *)temp_a0)->unk04.s = (s32) (((VshMainObj *)temp_a0)->unk04.s + 1);
+        ((VshMainObj *)temp_a0)->unk04 = (s32) (((VshMainObj *)temp_a0)->unk04 + 1);
     }
 }
 #endif
@@ -10194,7 +10194,7 @@ void func_00013BE8(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        ((VshMainObj *)temp_a0)->unk04.s = (s32) (((VshMainObj *)temp_a0)->unk04.s + 1);
+        ((VshMainObj *)temp_a0)->unk04 = (s32) (((VshMainObj *)temp_a0)->unk04 + 1);
     }
 }
 #endif
@@ -10593,8 +10593,8 @@ void func_0001EBF0(void) {
     temp_v0_2 = ((void **) ((paf::View *) (D_0003CDD8))->paf::View::FindWidget((char const*) (D_0002AD04)));
     if (temp_v0_2 != NULL) {
         (*(VshMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x19, 9);
-        ((VshMainBytes *)temp_v0_2)->s1FD = 0;
-        ((VshMainBytes *)temp_v0_2)->s1FE = 0;
+        ((VshMainObj *)temp_v0_2)->unk1FD = 0;
+        ((VshMainObj *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -10613,8 +10613,8 @@ void func_0001EBF0(void) {
     temp_v0_2 = ((void **) ((paf::View *) (D_000308B8))->paf::View::FindWidget((char const*) ((const char*) D_0002AD04)));
     if (temp_v0_2 != NULL) {
         (*(VshMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x19, 9);
-        ((VshMainBytes *)temp_v0_2)->s1FD = 0;
-        ((VshMainBytes *)temp_v0_2)->s1FE = 0;
+        ((VshMainObj *)temp_v0_2)->unk1FD = 0;
+        ((VshMainObj *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -13090,7 +13090,7 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_6BBFF3DE);
 INCLUDE_ASM("nonmatchings/vshmain", vsh_1122D59B);
 
 void vsh_C7D1D06C(void *arg0) {
-    scePaf_D1447DB7(((VshMainObj *)arg0)->unk04.s);
+    scePaf_D1447DB7(((VshMainObj *)arg0)->unk04);
     ((VshMainObj *)arg0)->unk1C = 0;
     func_00023B28(arg0 + 0x20);
 }
@@ -13209,15 +13209,15 @@ PageManager::~PageManager() {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00014A3C(void *arg0) {
-    return ((VshMainObj *)arg0)->unk04.s;
+    return ((VshMainObj *)arg0)->unk04;
 }
 
 s32 func_00014A44(void *arg0) {
-    return ((VshMainObj *)arg0)->unk08.s;
+    return ((VshMainObj *)arg0)->unk08;
 }
 
 s32 func_00014A4C(void *arg0) {
-    return ((VshMainObj *)arg0)->unk0C.s;
+    return ((VshMainObj *)arg0)->unk0C;
 }
 
 s32 func_00014A54(void *arg0) {
@@ -13269,27 +13269,27 @@ s32 func_00023E70(struct Unk_func_00023E70_0 *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
 void func_00023E78(void *arg0, s32 *arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00023E78(void *arg0, s32 *arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00014A98(void *arg0, s32 arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00014AB4(void *arg0, s32 arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00014AD0(void *arg0, s32 arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -13769,9 +13769,9 @@ void func_00015598(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_0001AAC8 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00.s = temp_v0;
+    ((VshMainObj *)arg0)->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04.s = arg1;
+        ((VshMainObj *)arg0)->unk04 = arg1;
     }
 }
 
@@ -13860,9 +13860,9 @@ void func_00028B2C(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_0003CF70 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00.s = temp_v0;
+    ((VshMainObj *)arg0)->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04.s = arg1;
+        ((VshMainObj *)arg0)->unk04 = arg1;
     }
 }
 #endif
@@ -13876,9 +13876,9 @@ void func_00028B2C(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_00030A0C = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00.s = temp_v0;
+    ((VshMainObj *)arg0)->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04.s = arg1;
+        ((VshMainObj *)arg0)->unk04 = arg1;
     }
 }
 #endif
@@ -13935,7 +13935,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00018114);
 INCLUDE_ASM("nonmatchings/vshmain", vsh_F6CF5A1C);
 
 void vsh_60EA90BF(void *arg0) {
-    ((VshMainObj *)arg0)->unk08.s = 0;
+    ((VshMainObj *)arg0)->unk08 = 0;
 }
 
 void *vsh_36C11185(void) {
@@ -14114,9 +14114,9 @@ void ***func_00025B8C(void ***arg0, struct Unk_func_00025B8C_1 *arg1, void **arg
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = ((VshMainObj *)temp_v1)->unk04.pp;
-    *temp_s0 = ((VshMainObj *)temp_v1)->unk00.p;
-    ((VshMainObj *)((VshMainObj *)temp_v1)->unk00.p)->unk04.pp = temp_s0;
+    temp_s0 = ((VshListNode *)temp_v1)->prev;
+    *temp_s0 = ((VshListNode *)temp_v1)->next;
+    ((VshListNode *)((VshListNode *)temp_v1)->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
@@ -14132,7 +14132,7 @@ void ***func_00025B8C(void ***arg0, struct Unk_func_00025B8C_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    ((VshMainObj *)temp_v1->unk0)->unk04.pp = temp_s0;
+    ((VshListNode *)temp_v1->unk0)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -14151,10 +14151,10 @@ void func_00025C30(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((VshMainObj *)var_a0)->unk04.p;
+    var_v0 = ((VshPtrNode *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((VshMainObj *)var_v0)->unk04.p;
+            temp_s0 = ((VshPtrNode *)var_v0)->unk04;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
