@@ -26,6 +26,7 @@ struct Obj1C1A0 {
     s32 pad0;
     s32 f04;
     s32 f08;
+    s32 Method_0001C1A0(s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4);
 };
 
 extern "C" s32 func_000165FC(s32, s32);
@@ -33,16 +34,16 @@ extern "C" s32 func_0001C088(s32, s32, s32);
 extern "C" Item1C1A0 *func_0001C3A4(s32, s32, s32);
 extern "C" s32 func_0001D1F4(s32, s32);
 
-extern "C" s32 func_0001C1A0(Obj1C1A0 *self, s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4) {
-    s32 n = func_000165FC(self->f04, a2);
+s32 Obj1C1A0::Method_0001C1A0(s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4) {
+    s32 n = func_000165FC(f04, a2);
     if (__builtin_expect(n == 0, 0)) {
         return 0x80040A03;
     }
-    s32 err = (a3 != 0) ? func_00017BA8(self->f04, (s32)a3) : 0;
+    s32 err = (a3 != 0) ? func_00017BA8(f04, (s32)a3) : 0;
     if (err != 0) {
         return err;
     }
-    *a1 = func_0001C088((s32)self, a2, (s32)a3);
+    *a1 = func_0001C088((s32)this, a2, (s32)a3);
     if (__builtin_expect(*a1 == -2, 0)) {
         return 0x80040A02;
     }
@@ -51,9 +52,9 @@ extern "C" s32 func_0001C1A0(Obj1C1A0 *self, s32 *a1, s32 a2, void *a3, Entry1C1
     s32 bad = 0;
     s32 val = -1;
     for (s32 i = 0; i < n; i++, p++) {
-        Item1C1A0 *item = func_0001C3A4((s32)self, i, a2);
+        Item1C1A0 *item = func_0001C3A4((s32)this, i, a2);
         if (*a1 < 0) {
-            if (func_00017BA8(self->f04, (s32)item) != 0) {
+            if (func_00017BA8(f04, (s32)item) != 0) {
                 bad++;
             } else {
                 *a1 = i;
@@ -62,9 +63,9 @@ extern "C" s32 func_0001C1A0(Obj1C1A0 *self, s32 *a1, s32 a2, void *a3, Entry1C1
         void *name = item->f10;
         if (name == 0) name = item->f14;
         p->f00 = name;
-        p->f08 = func_0001680C(self->f04, a2, i);
+        p->f08 = func_0001680C(f04, a2, i);
         if (val == -1) {
-            val = func_0001D1F4((s32)self, (s32)item);
+            val = func_0001D1F4((s32)this, (s32)item);
         }
         p->f04 = val;
     }
