@@ -192,26 +192,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_0003E544);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_0003E5C8);
 
-INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_000568F0D2Ev);
-
-void _ZN14Class_000568F0D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000568F0;
-    func_0003E13C((s32) arg0);
+Class_000568F0::~Class_000568F0() {
+    func_0003E13C((s32) this);
 }
-
-#if FW_VERSION < 352
-void _ZN14Class_000568F0D0Ev(s32 **arg0) {
-    *arg0 = &D_000568F0;
-    func_0003E13C((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#else
-void _ZN14Class_000568F0D0Ev(s32 **arg0) {
-    *arg0 = &D_000568F0;
-    func_0003E13C((s32) arg0);
-    scePaf_6261C0A5(arg0);
-}
-#endif
 
 s32 func_0003E6D4(struct Unk_func_0003E6D4_0 *arg0) {
     s32 temp_v1;
