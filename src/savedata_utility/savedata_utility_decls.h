@@ -2635,7 +2635,6 @@ void _ZN16Class_00027328_8D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00027328_8D1Ev(M2C_UNK **arg0);
 void _ZN17Class_00024D50_10D0Ev(M2C_UNK **arg0);
 void _ZN17Class_00024D50_11D0Ev(M2C_UNK **arg0);
-M2C_UNK _ZdaPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000190(void);
@@ -2932,7 +2931,7 @@ s32 func_00008AA0(void *x);
 s32 func_00008B84(void *arg0);
 void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00008E24(s32);
-s32 func_00008E40(s32 arg0);
+void func_00008E40(s32 arg0);
 #if FW_VERSION == 100
 s32 func_00008E9C(s32 a0, s32 arg1);
 #else

@@ -36,8 +36,12 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
+    int BusyIcon_Inc();
     int BusyIcon_Dec();
     void Infobar_Close();
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 }
 namespace vsh {
@@ -5334,10 +5338,6 @@ s32 _ZN20Class_0005FCC0_b2_b2D1Ev(s32);
 s32 _ZN23Class_0005FCC0_b2_b2_b2D0Ev(s32);
 s32 _ZN23Class_0005FCC0_b2_b2_b2D1Ev(s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
-#if FW_VERSION == 100
-M2C_UNK _ZdlPv(M2C_UNK **);
-#endif
-s32 _Znaj(s32, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000318(void);

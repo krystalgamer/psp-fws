@@ -167,14 +167,14 @@ struct PhSRender_106F7C {
     u32 fC;
     s32 f10;
     PhSRender_106F7C() : vt(&D_0016EE58), f4(1), f8(1), fC(0x01110140), f10(0) {}
-    void SetStyle(s32 a, s32 b) { ((void (*)(void *, s32, s32))_ZN3paf9PhSRender8SetStyleEii)(this, a, b); }
+    void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
 };
 
 struct PhSText_106F7C {
     u8 p0[0xC];
     bool f0C;
     u8 pD[0x190 - 0xD];
-    static void *operator new(u32 sz) { return (void *)_Znwj(sz); }
+    static void *operator new(u32 sz) { return (void *)(s32)::operator new(sz); }
     PhSText_106F7C(void *sr, s32 a) { func_00074818(this, sr, a); }
 };
 
@@ -2966,7 +2966,7 @@ extern "C" s32 func_0010CCBC(XmItemV_10CCBC *self, s32 style, s32 val) {
         }
         break;
     case 0x39:
-        ((void (*)(void *, s32, s32))_ZN3paf9PhSRender8SetStyleEii)(self->sr28C, 6, val);
+        ((paf::PhSRender *)self->sr28C)->SetStyle(6, val);
         return 0;
     }
     return self->SetStyleI(style, val);

@@ -3779,7 +3779,6 @@ void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3vsh10OptionMenu8SetAlphaEf(f32);
 void _ZN6Class_D0Ev(M2C_UNK **arg0);
 void _ZN6Class_D1Ev(M2C_UNK **arg0);
-s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);
@@ -4432,7 +4431,7 @@ M2C_UNK func_00020D2C(M2C_UNK, M2C_UNK);
 void func_00020E58(void);
 void func_00020E78(void);
 void func_00020E98(s32 *arg0, s32 arg1);
-s32 func_00020EB8(s32 arg0, void *arg1);
+void func_00020EB8(s32 arg0, void *arg1);
 void func_00020F80(s32 arg0);
 void func_00021004(s32 arg0);
 #ifdef __cplusplus

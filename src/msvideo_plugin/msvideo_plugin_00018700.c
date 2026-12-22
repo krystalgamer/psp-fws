@@ -864,10 +864,6 @@ void func_0001B1F4(s32, s32);
 void func_0001A698(void *, void *, u8 *);
 void func_0001B3AC(void);
 void func_00019E54(void *);
-void _ZN3paf10PhProgress11SetMaxValueEf(paf::PhWidget *, float);
-void _ZN3paf10PhProgress8SetValueEf(paf::PhWidget *, float);
-const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
-const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
 }
 
 #define CAST_TYPE_195FC(fn, expr) \
@@ -884,15 +880,15 @@ extern "C" void func_000195FC(Self195FC *self) {
     self->f2C = self->f14->FindChild("msvideo_time_jump_plane", 0);
     self->f30 = self->f14->FindChild(D_00063988, 0);
 
-    self->f34 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639A4, 0));
+    self->f34 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639A4, 0));
     if (self->f34 != NULL) {
         ((paf::PhHandler *)self->f34)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
-    self->f38 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639B8, 0));
+    self->f38 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639B8, 0));
     if (self->f38 != NULL) {
         ((paf::PhHandler *)self->f38)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
-    self->f3C = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639CC, 0));
+    self->f3C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639CC, 0));
     if (self->f3C != NULL) {
         ((paf::PhHandler *)self->f3C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
@@ -913,9 +909,9 @@ extern "C" void func_000195FC(Self195FC *self) {
     self->f60 = self->f14->FindChild(D_00063A08, 0);
     self->f64 = CAST_TYPE_195FC(paf::PhText::WidgetType, self->f14->FindChild(D_00063A20, 0));
     float maxVal = (float)(u32)func_00003F78((void *)self->f20);
-    self->f48 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A3C, 0));
-    self->f4C = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A5C, 0));
-    self->f50 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A7C, 0));
+    self->f48 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00063A3C, 0));
+    self->f4C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00063A5C, 0));
+    self->f50 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00063A7C, 0));
 
     self->f54 = self->f14->FindChild(D_00063A9C, 0);
     self->f58 = self->f14->FindChild(D_00063AB8, 0);
@@ -936,14 +932,14 @@ extern "C" void func_000195FC(Self195FC *self) {
         self->f5C->vfuncB0(&s.str, 0);
     }
 
-    self->f68 = CAST_TYPE_195FC(_ZN3paf10PhProgress10WidgetTypeEv, self->f14->FindChild(D_00063AF0, 0));
+    self->f68 = CAST_TYPE_195FC(paf::PhProgress::WidgetType, self->f14->FindChild(D_00063AF0, 0));
     if (self->f68 != NULL) {
         float curVal = (float)(u32)func_00004D58(self->f20);
-        _ZN3paf10PhProgress11SetMaxValueEf(self->f68, maxVal);
+        ((paf::PhProgress *)self->f68)->SetMaxValue(maxVal);
         if (maxVal < curVal) {
             curVal = maxVal;
         }
-        _ZN3paf10PhProgress8SetValueEf(self->f68, curVal);
+        ((paf::PhProgress *)self->f68)->SetValue(curVal);
     }
 
     self->f6C = self->f14->FindChild(D_00063B08, 0);
@@ -1425,7 +1421,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00016020);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B0D4);
 
 extern "C" s32 func_0001FB04(s32 a, s32 b);
-extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
 
 extern "C" void func_0001B1F4(s32 x, s32 a1) {
     s32 t;
@@ -1433,7 +1428,7 @@ extern "C" void func_0001B1F4(s32 x, s32 a1) {
         if (func_0001FB04(t, a1) != 0) {
             if (!(M2C_FIELD(M2C_FIELD(D_0007E584, s32 *, 0x7C), s32 *, 4) & 5)) {
                 s32 e = M2C_FIELD(D_0007E584, s32 *, 0x24);
-                if (e != 0) q_sei(e, 0, 0.0f, 1);
+                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
             }
         }
     }

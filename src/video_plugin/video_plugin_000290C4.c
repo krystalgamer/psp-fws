@@ -671,19 +671,17 @@ void func_0002A108(s32 arg0) {
     func_0002AF20(arg0 + 0x20);
 }
 
-s32 func_0002A138(s32 arg0) {
+void func_0002A138(s32 arg0) {
     s32 temp_s0;
-    s32 var_v0;
 
     func_0002EAA0(arg0 + 4);
-    var_v0 = func_0002A050(arg0);
+    func_0002A050(arg0);
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x1C);
     if (temp_s0 != 0) {
         func_00029DDC(temp_s0);
-        var_v0 = _ZdlPv((void *) temp_s0);
+        ::operator delete((void *) temp_s0);
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     }
-    return var_v0;
 }
 
 extern "C" void func_0002A43C(void *, void *, void *);

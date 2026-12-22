@@ -4184,7 +4184,7 @@ extern "C" void func_0001AB38(s32 **arg0, s32 **arg1) {
             *temp_s0 = temp_v0;
             if (temp_v0 <= 0) {
                 func_0001A17C(temp_s0);
-                _ZdlPv(temp_s0);
+                ::operator delete((void *)(temp_s0));
                 var_v1 = *arg1;
             }
         }
@@ -4637,7 +4637,7 @@ extern "C" void func_0001ED4C() {
     s32 *s = D_0010F1B8;
     if (__builtin_expect(s != 0, 0)) {
         sceKernelDeleteSema(*s);
-        _ZdlPv(s);
+        ::operator delete((void *)(s));
     }
 }
 

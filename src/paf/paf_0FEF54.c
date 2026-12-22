@@ -805,7 +805,6 @@ extern "C" void sceMpegFreeAvcEsBuf(void *, void *);
 extern "C" void sceMpegUnRegistStream(void *, void *);
 extern "C" void sceMpegDelete(void *);
 extern "C" void sceMpegRingbufferDestruct(void *);
-extern "C" void _ZN3paf12MiconPointee7ReleaseEv(void *);
 struct Obj_A3AC8 {
     u8 pad00[8];
     void *mpeg;
@@ -841,7 +840,7 @@ extern "C" void func_000A3AC8(Obj_A3AC8 *self) {
     sce_paf_private_free(self->ring);
     sce_paf_private_free(self->unk4C);
     *(bool *) &D_001A5C84 = false;
-    if (self->unk90 != 0) _ZN3paf12MiconPointee7ReleaseEv(self->unk90);
+    if (self->unk90 != 0) ((paf::MiconPointee *)self->unk90)->Release();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
@@ -867,7 +866,7 @@ extern "C" M2C_UNK func_00100918(void *self_v) {
     sce_paf_private_free(self->ring);
     sce_paf_private_free(self->unk4C);
     *(bool *) &D_001A5C84 = false;
-    if (self->unk90 != 0) _ZN3paf12MiconPointee7ReleaseEv(self->unk90);
+    if (self->unk90 != 0) ((paf::MiconPointee *)self->unk90)->Release();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
@@ -1620,7 +1619,7 @@ extern "C" s32 func_0010189C(s32 argsize, void *argp) {
         }
     }
     func_00101718(self);
-    _ZdlPv(self);
+    ::operator delete((void *)(self));
     sceKernelExitDeleteThread(0);
     return 0;
 }

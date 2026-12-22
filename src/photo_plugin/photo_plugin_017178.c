@@ -6317,7 +6317,7 @@ s32 func_000136B0(void) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_00020EB8(s32 arg0, void *arg1) {
+void func_00020EB8(s32 arg0, void *arg1) {
     M2C_UNK var_s4;
     s32 temp_s0;
     s32 temp_v0;
@@ -6339,11 +6339,10 @@ s32 func_00020EB8(s32 arg0, void *arg1) {
             D_00031DE0 = 0;
         } else {
             func_00013350(temp_s0);
-            var_v0 = _ZdlPv(temp_s0);
+            ::operator delete((void *)temp_s0);
             D_00031DE0 = 0;
         }
     }
-    return var_v0;
 }
 #endif
 

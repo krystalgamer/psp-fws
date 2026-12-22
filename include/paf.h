@@ -517,13 +517,11 @@ public:
 #endif
 };
 
-#if FW_VERSION == 100
 class PhDispatcher {
 public:
     int SetEventIgnore(int, float, bool);
     int EventExec(PhEvent *);
 };
-#endif
 
 class PhText : public PhWidget {
 public:

@@ -308,7 +308,6 @@ s32 paf::PhXmList::SetItemNum(int cxxp1) {
 extern "C" const char D_000D9744[];
 extern "C" void func_00071D74(void *, void *);
 extern "C" void func_0006FB54(void *, float);
-extern "C" void _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 
 struct PafListHead_6C834 {
     PafListNode<paf::PhXmItem *> *node;
@@ -322,8 +321,8 @@ extern "C" s32 func_0006C834(paf::PhXmList *self, s32 a1, s32 a2) {
     self->itemCount = a1 + a2 + 1;
     PafListHead_6C834 *lst = (PafListHead_6C834 *)((u8 *)self + 0x390);
     for (s32 i = lst->count; i < self->itemCount; i++) {
-        void *item = (void *) _Znwj(0x340);
-        _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE(item, *(void **)((u8 *)self + 0x354), 0);
+        void *item = (void *) (s32)::operator new(0x340);
+        new (item) paf::PhXmItem(*(paf::PhWidget **)((u8 *)self + 0x354), 0);
         void *tmp = item;
         func_00071D74(lst, &tmp);
     }
@@ -1563,9 +1562,6 @@ struct XmList_6FB54 {
     float f3AC;
     float f3B0;
 };
-extern "C" void _ZN3paf8PhXmItem8BlinkEndEf(void *, float);
-extern "C" void _ZN3paf8PhXmItem7FocusInEff(void *, float, float);
-extern "C" void _ZN3paf8PhXmItem10BlinkStartEf(void *, float);
 
 extern "C" void func_0006FB54(void *self_p, float arg1) {
     XmList_6FB54 *self = (XmList_6FB54 *)self_p;
@@ -1589,14 +1585,14 @@ extern "C" void func_0006FB54(void *self_p, float arg1) {
             item[0x1FF] = 1;
             ((paf::PhWidget *)item)->UpdateCameras();
             if (i == self->f338) {
-                _ZN3paf8PhXmItem7FocusInEff(*it, arg1, 0.0f);
+                ((paf::PhXmItem *)(*it))->FocusIn(arg1, 0.0f);
                 if (self->f3A9) {
-                    _ZN3paf8PhXmItem10BlinkStartEf(*it, arg1);
+                    ((paf::PhXmItem *)(*it))->BlinkStart(arg1);
                 }
             } else {
                 func_0006AF3C((void ***) *it, arg1, 0.0f);
                 if (self->f3A9) {
-                    _ZN3paf8PhXmItem8BlinkEndEf(*it, 10.0f);
+                    ((paf::PhXmItem *)(*it))->BlinkEnd(10.0f);
                 }
             }
         } else {
@@ -1688,7 +1684,6 @@ void func_0006FFF4(void* arg0) {
 
 extern "C" {
 void func_0006B610(void *, const vec4 &, float, float, s32);
-void _ZN3paf8PhXmItem10BlinkStartEf(void *, float);
 }
 
 struct Node_FI {
@@ -1760,7 +1755,7 @@ void paf::PhXmList::FocusIn(float dur) {
         z.w = 1.0f;
         func_0006B610(w, z, dur, 0.0f, 0);
         if (self->f3A9 != 0) {
-            _ZN3paf8PhXmItem10BlinkStartEf(it.p->val, dur);
+            ((paf::PhXmItem *)(it.p->val))->BlinkStart(dur);
         }
     }
 }

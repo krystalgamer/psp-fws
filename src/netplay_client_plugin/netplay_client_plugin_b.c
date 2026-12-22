@@ -316,7 +316,7 @@ extern "C" void func_00000F40(paf::PhWidget *w, paf::PhTimer *t, int a, void *ar
     case 2:
         sce_paf_private_printf(D_000064C0, st.unk0[2], st.unk0[3]);
         D_00006CDC = st.unk0[3] * 100 / st.unk0[2];
-        NcpChangeValue(D_00006CE0, D_00006CDC, 0.0f, 0);
+        D_00006CE0->ChangeValue(D_00006CDC, 0.0f, 0);
         sce_paf_private_swprintf(buf, 5, D_0000E234, D_00006CDC);
         {
             NcpWStrLocal s(buf);
@@ -327,7 +327,7 @@ extern "C" void func_00000F40(paf::PhWidget *w, paf::PhTimer *t, int a, void *ar
         w->KillTimerCB(4);
         sce_paf_private_printf(D_000064C0, st.unk0[2], st.unk0[3]);
         D_00006CDC = 100;
-        NcpChangeValue(D_00006CE0, D_00006CDC, 0.0f, 0);
+        D_00006CE0->ChangeValue(D_00006CDC, 0.0f, 0);
         sce_paf_private_swprintf(buf, 5, D_0000E234, D_00006CDC);
         {
             NcpWStrLocal s(buf);

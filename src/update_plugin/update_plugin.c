@@ -1758,7 +1758,7 @@ void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) {
     }
     pct = (u32) (done / total * 100.0f);
     if (pct < 100) {
-        UpdChangeValue(bar, (s32) pct, 0.0f, 0);
+        ((paf::PhProgress *)bar)->ChangeValue((s32) pct, 0.0f, 0);
         sce_paf_private_swprintf(buf, 4, D_000077F4, pct, D_00007800);
         UpdWStrLocal s(buf);
         text->vfuncB0(&s.str, 0);
@@ -1767,7 +1767,7 @@ void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) {
             UpdWStrLocal s(D_000054F4);
             text->vfuncB0(&s.str, 0);
         }
-        UpdChangeValue(bar, (s32) pct, 0.0f, 0);
+        ((paf::PhProgress *)bar)->ChangeValue((s32) pct, 0.0f, 0);
         if (app->unk6C != 0) {
             return;
         }

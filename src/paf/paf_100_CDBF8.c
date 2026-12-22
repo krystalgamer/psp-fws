@@ -116,7 +116,7 @@ struct PhTextBase_746CC {
     {
         f18C = sceKernelCreateSema(D_00199374, 0x100, 1, 1, 0);
         if (f30 == 0) {
-            f30 = (void *)_ZN3paf8PhAppear12ShadowRenderEv();
+            f30 = (void *)paf::PhAppear::ShadowRender();
         }
         func_000D0CD4(this);
     }
@@ -172,7 +172,7 @@ void func_000CE03C(void *arg0) {
     ((s32(*)(...))func_0000C450)(arg0 + 0x34);
     register void *a __asm__("$2") = &D_00199128; /* stand-in */
     M2C_FIELD(arg0, void **, 0) = a;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 
 extern "C" s32 func_000D5494(void *, void *);

@@ -392,7 +392,6 @@ extern "C" {
     extern const char D_0006197C[];
     bool func_00018EF0(void *, s32, void *);
     void _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
-    void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
 }
 
 struct Str5A70 {
@@ -503,7 +502,7 @@ extern "C" void func_00005A70(void *arg0) {
     }
     if (self->f28 != NULL) {
         if (info.flags & 8) {
-            _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, info.size);
+            vsh::FormatFileSizeString((wchar_t *)buf, 0x100, info.size);
             self->f28->SetText(Str5A70(buf), 0);
         } else {
             self->f28->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
@@ -727,7 +726,6 @@ void func_0000604C(void) {
 
 #if FW_VERSION == 100
 struct Alloc6080 { ~Alloc6080() {} };
-extern "C" void _ZN3vsh12BusyIcon_IncEv();
 struct O0D820;
 extern "C" void func_0000D820(O0D820 *, f32);
 extern "C" void func_0000B950(void *, s32);
@@ -778,7 +776,7 @@ struct Glob6080 {
 
 extern "C" void func_00006080(s32 a0) {
     Obj6080 *self = (Obj6080 *)a0;
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     s32 w = scePaf_BB3CBD19(self->m4, (s32)D_000619EC, -1);
     func_00000C38(w, 8, 0);
     Glob6080 *g = (Glob6080 *)D_000663E8;
@@ -1537,7 +1535,7 @@ extern "C" void func_000070BC(void *arg0) {
         self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x100C9);
     }
     if (info.flags & 8) {
-        _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, info.size);
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, info.size);
         self->f20->SetText(Str5A70(buf), 0x200C9);
     } else {
         self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x200C9);
@@ -2531,13 +2529,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008644);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void Infobar_Close_(void) __asm__("_ZN3vsh13Infobar_CloseEv");
 extern "C" s32 func_000086E4(void *arg0);
 
 s32 func_000086E4(void *arg0) {
     s32 temp_v0;
 
-    Infobar_Close_();
+    vsh::Infobar_Close();
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_v0 != 0) {
         ((paf::PhHandler *)temp_v0)->KillTimerCB(0x03000007);
@@ -3077,7 +3074,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008F8C);
 #endif
 
 extern "C" s32 func_0001FB04(s32 a, s32 b);
-extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
 
 extern "C" void func_00009100(s32 x, s32 a1) {
     s32 t;
@@ -3085,7 +3081,7 @@ extern "C" void func_00009100(s32 x, s32 a1) {
         if (func_0001FB04(t, a1) != 0) {
             if (!(M2C_FIELD(M2C_FIELD(D_00065FC0, s32 *, 0x28), s32 *, 4) & 5)) {
                 s32 e = M2C_FIELD(D_00065FC0, s32 *, 0x24);
-                if (e != 0) q_sei(e, 0, 0.0f, 1);
+                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
             }
         }
     }
@@ -3675,7 +3671,6 @@ extern const f32 D_0006258C;
 extern const f32 D_00062590;
 extern const f32 D_00062594;
 extern const f32 D_00062598;
-s32 _Znwj(u32);
 void func_0001D9C0(s32, paf::View *);
 void func_00018AAC(s32);
 void func_0000B9D4(void *, EvB9D4 *);
@@ -3715,7 +3710,7 @@ extern "C" void func_0000AD88(SelfAD88 *self) {
         ((paf::PhHandler *)self->f14)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
     }
 
-    s32 p = _Znwj(0x20);
+    s32 p = (s32)::operator new(0x20);
     func_0001D9C0(p, self->view);
     self->f24 = p;
     if (p != 0) {
@@ -5250,8 +5245,6 @@ struct ObjAE30 {
 struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
-extern "C" void *_ZN3paf8PhAppear12ShadowRenderEv(void);
-extern "C" s32 _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 extern "C" FwAE30 *_ZN3paf9Framework8InstanceEv(void);
 
 extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
@@ -5268,7 +5261,7 @@ extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
         self->m54->Close();
     }
     if (self->m198 >= 0) {
-        _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, self->m198);
+        paf::PhAppear::ShadowRender()->SetStyle(6, self->m198);
         self->m198 = -1;
     }
     func_00001B80(self->m34 ^ 1, flag ? 2 : 1);

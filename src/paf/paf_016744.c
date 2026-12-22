@@ -1784,7 +1784,7 @@ void func_0001B21C(s32 **arg0, s32 **arg1) {
             *temp_s0 = temp_v0;
             if (temp_v0 <= 0) {
                 func_0001B198(temp_s0);
-                _ZdlPv(temp_s0);
+                ::operator delete((void *)(temp_s0));
                 var_v1 = *arg1;
             }
         }

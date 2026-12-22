@@ -9,11 +9,10 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-s32 f_new401(s32) __asm__("_Znaj");
 extern "C" s32 func_0001BA54(char *arg0) {
     s32 r = 1;
     if (*(s32 *)(arg0 + 0x408) == 0) {
-        s32 t = f_new401(0x401);
+        s32 t = (s32)::operator new[](0x401);
         *(s32 *)(arg0 + 0x408) = t;
         r = 0;
         if (t != 0) {

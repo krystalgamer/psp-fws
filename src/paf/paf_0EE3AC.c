@@ -314,7 +314,7 @@ void func_000EED6C(void *arg0) {
     }
     ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED6C);

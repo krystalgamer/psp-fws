@@ -432,7 +432,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE7CC);
 #if FW_VERSION == 100
 extern "C" void func_000DE91C(char *t, s32 ***c);
 extern "C" void func_000DE91C(char *t, s32 ***c) {
-    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    s32 ty = (s32)paf::PhScroll::WidgetType();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x35C) = 0;
     }
@@ -2053,7 +2053,7 @@ extern "C" void func_000E1D8C(char *self) {
     func_000CE0A8(*(s32 *)(self + 0x384));
     *(char **)(self + 0x348) = (char *)&D_0016EE58;
     _ZN3paf8PhWidgetD2Ev((s32)self);
-    _ZdlPv(self);
+    ::operator delete((void *)(self));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1D8C);

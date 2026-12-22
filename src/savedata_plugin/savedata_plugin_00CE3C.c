@@ -660,7 +660,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D1FC);
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D214);
 #else
-s32 func_0000D214(s32 arg0) {
+void func_0000D214(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
@@ -671,11 +671,10 @@ s32 func_0000D214(s32 arg0) {
     }
     var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (var_v0 != 0) {
-        var_v0 = _ZdaPv(var_v0);
+        ::operator delete[]((void *)var_v0);
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    return var_v0;
 }
 #endif
 

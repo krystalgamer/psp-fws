@@ -7545,7 +7545,7 @@ void func_0000A658(s32 arg0, M2C_UNK arg1) {
         temp_v1 = M2C_FIELD(D_0003089C, s32 *, 0x64);
         var_a3 = (temp_v1 >= 0) ? temp_v1 : var_a3;
     }
-    _ZN3paf7PhXmBar6RedrawEii(M2C_FIELD(D_0003089C, s32 *, 0xA8), var_a3, arg1, var_a3);
+    ((paf::PhXmBar *)M2C_FIELD(D_0003089C, s32 *, 0xA8))->Redraw(var_a3, arg1);
 }
 #endif
 

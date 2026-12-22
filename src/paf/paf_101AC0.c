@@ -436,7 +436,7 @@ extern "C" s32 func_00102298(s32 args, void *argp) {
     func_00165E34(self->ch4, 0, 0);
     func_00165F04(self->ch4, 0, 0, 0);
     func_00102094((Unk_func_00102094_0 *) self);
-    _ZdlPv(self);
+    ::operator delete((void *)(self));
     sceKernelExitDeleteThread(0);
     return 0;
 }
@@ -1505,7 +1505,7 @@ extern "C" void func_001043F0(Dm_8CAB4 *self) {
     dtor_8CAB4(&self->a, &self->a.surf);
     self->vt = &D_00199C78;
     self->vt8 = &D_0016EE58;
-    _ZdlPv((s32) self);
+    ::operator delete((void *)((s32) self));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001043F0);
@@ -2277,7 +2277,7 @@ void func_00106604(void **p) {
     p[0] = a;
     a = &D_0016EE58;
     p[2] = a;
-    _ZdlPv(p);
+    ::operator delete((void *)(p));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106604);

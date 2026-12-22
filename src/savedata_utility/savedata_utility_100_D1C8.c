@@ -339,7 +339,7 @@ void Class_000250E0::Init() {
     this->unk14 = 0;
 }
 
-s32 func_00008E40(s32 arg0) {
+void func_00008E40(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
@@ -350,11 +350,10 @@ s32 func_00008E40(s32 arg0) {
     }
     var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (var_v0 != 0) {
-        var_v0 = _ZdaPv(var_v0);
+        ::operator delete[]((void *)var_v0);
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    return var_v0;
 }
 
 s32 func_00008E9C(s32 a0, s32 arg1) {

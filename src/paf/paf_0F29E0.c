@@ -83,7 +83,6 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B478);
 
 #if FW_VERSION == 100
 extern "C" const char D_0019B470[];
-extern "C" void _ZN3paf7PhXmBar10SetListNumEi(void *, s32);
 
 struct PhXmBar_Vec {
     void *a;
@@ -153,7 +152,7 @@ PhXmBar_Ctor::PhXmBar_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
       f360() {
     f330 = new paf::PhWidget(this, 0);
     func_0000202C((s32) f330 + 4, (s32) &D_0019B470);
-    _ZN3paf7PhXmBar10SetListNumEi(this, 1);
+    ((paf::PhXmBar *)this)->SetListNum(1);
     *(u32 *) ((u8 *) this + 0x14) |= 0x590;
 }
 #else
@@ -233,7 +232,7 @@ void paf::PhXmBar::SetListNum(int num) {
     s32 cur = *(s32 *) ((u8 *) this + 0x334);
     if (cur < num) {
         for (s32 i = cur; i < num; i++) {
-            paf::PhXmList *tmp = (paf::PhXmList *) _Znwj(0x3C0);
+            paf::PhXmList *tmp = (paf::PhXmList *) (s32)::operator new(0x3C0);
             func_000F64EC(tmp, *(void **) ((u8 *) this + 0x330), 0);
             paf::PhXmList *l = tmp;
             func_000F4D70((u8 *) this + 0x360, &l);

@@ -222,7 +222,7 @@ extern "C" void func_00042DDC(char *t) {
     s2_42DDC(t + 0x160);
     s2_42DDC(t + 0x150);
     ((void(*)(void *))func_000021EC)(t + 4);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 
 void func_00042E4C(struct Unk_vt_func_00042E4C_arg0 **arg0) {

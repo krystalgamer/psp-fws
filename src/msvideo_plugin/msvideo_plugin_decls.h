@@ -14,8 +14,11 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
+    int BusyIcon_Inc();
+    void Infobar_Close();
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
+    void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 }
 namespace paf {
@@ -61,6 +64,7 @@ enum Locale {};
 extern "C++" {
 namespace vsh {
     int GetString_Back(Locale);
+    int GetString_Enter(Locale);
 }
 }
 extern "C++" {
@@ -5669,9 +5673,7 @@ void _ZN16Class_00065060_2D1Ev(void *arg0);
 void _ZN16Class_00065060_2D2Ev(void *arg0);
 M2C_UNK _ZN17Class_00048EF0_b2D0Ev(s32);
 M2C_UNK _ZN17Class_00048EF0_b2D1Ev(s32);
-M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(int a, int b);

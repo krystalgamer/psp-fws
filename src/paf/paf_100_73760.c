@@ -49,7 +49,6 @@ extern "C" void func_0011BEFC(void *);
 extern "C" void func_000C2B98(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void func_000C3118(void *, RcPtr_CAF88);
 extern "C" void func_000C3250(void *, s32, s32);
-extern "C" void _ZN3paf11SurfacePoolC1EPviPKc(void *, void *, s32, const char *);
 extern "C" s32 func_000CDA98(void *, void *);
 extern "C" void func_000CCC1C(s32 a0, s32 a1, s32 a2, void *a3) {
     func_0015A38C((void *) func_000CCBE0, (void *) func_000CCC00);
@@ -80,7 +79,7 @@ extern "C" void func_000CCC1C(s32 a0, s32 a1, s32 a2, void *a3) {
     }
     D_001A5BB8 = (void *) sce_paf_private_memalign(0x10, a2);
     void *sp = ::operator new(0x1C);
-    _ZN3paf11SurfacePoolC1EPviPKc(sp, D_001A5BB8, a2, "Text");
+    new (sp) paf::SurfacePool(D_001A5BB8, a2, "Text");
     D_001A5BB4 = (Dtor_CCF44 *) sp;
     func_000CDA98(sp, a3);
 }

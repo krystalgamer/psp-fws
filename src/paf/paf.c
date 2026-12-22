@@ -2541,7 +2541,6 @@ extern const char D_0016E78C[];
 extern const float D_0016EE3C;
 extern const float D_0016EE40;
 void func_00008E6C(View_8E6C *, void *, void *, s32, void *, s32, Node_8E6C *);
-void _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 void func_000DB188(void *, void *, void *);
 void func_00005360_v100(void *, void *, void *);
 void func_0000BDD4(paf::View *, s32);
@@ -2556,7 +2555,7 @@ struct PhScene_PO {
     s32 f334;
     u8 pad338[0x560 - 0x338];
     inline PhScene_PO(void *p, void *a) {
-        _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE(this, p, a);
+        new (this) paf::PhScene((paf::PhWidget *)p, (paf::PhAppear *)a);
     }
 };
 
@@ -2974,7 +2973,7 @@ void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
     void *scene = (void *)*func_0003F340((s32)node);
     s32 k = 500;
     void *cam = ((paf::PhScene *)scene)->GetCamera(0);
-    _ZN3paf8PhCamera16SetVirtualScreenEfff(cam, (float)w, (float)h, (float)k);
+    ((paf::PhCamera *)cam)->SetVirtualScreen((float)w, (float)h, (float)k);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View20SetVirtualScreenSizeEPvii);
@@ -3526,9 +3525,6 @@ extern "C" void _ZN14Class_0016F5D8C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_0016F610C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_0016F648C1EPci(void *, void *, void *);
 extern "C" s32 func_0000C2DC(s32, s32 *);
-extern "C" s32 _ZN3paf7PhScene10WidgetTypeEv(void);
-extern "C" s32 _ZN3paf8PhButton10WidgetTypeEv(void);
-extern "C" s32 _ZN3paf7PhPlane10WidgetTypeEv(void);
 extern "C" void func_0000A8E8(s32 *, s32, s32);
 
 struct Widget_95AC : public paf::PhHandler {
@@ -3558,17 +3554,17 @@ extern "C" PSJSValue func_000095AC(void *self_p, void *key) {
         }
         void *obj = 0;
         s32 t;
-        t = _ZN3paf7PhScene10WidgetTypeEv();
+        t = (s32)paf::PhScene::WidgetType();
         if (__builtin_expect(w->GetWidgetType() == t, 1)) {
             obj = PSJSObject::operator new(0x30);
             _ZN14Class_0016F680C1EPci(obj, self, key);
         } else {
-            t = _ZN3paf8PhButton10WidgetTypeEv();
+            t = (s32)paf::PhButton::WidgetType();
             if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                 obj = PSJSObject::operator new(0x48);
                 _ZN14Class_0016F5D8C1EPci(obj, self, key);
             } else {
-                t = _ZN3paf7PhPlane10WidgetTypeEv();
+                t = (s32)paf::PhPlane::WidgetType();
                 if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                     obj = PSJSObject::operator new(0x2C);
                     _ZN14Class_0016F610C1EPci(obj, self, key);

@@ -1125,7 +1125,7 @@ extern "C" void func_000C2D98(void *arg0) {
         }
     }
     *(M2C_UNK **) arg0 = &D_00199128;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2D98);
@@ -1168,7 +1168,7 @@ extern "C" void func_000C2E78(void *arg0) {
         }
     }
     *(M2C_UNK **) arg0 = &D_00199128;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E78);

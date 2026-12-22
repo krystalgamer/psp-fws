@@ -121,7 +121,7 @@ extern "C" void func_00024E74() {
     s32 *s = D_001A4E30;
     if (__builtin_expect(s != 0, 0)) {
         sceKernelDeleteSema(*s);
-        _ZdlPv(s);
+        ::operator delete((void *)(s));
     }
 }
 #else

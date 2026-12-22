@@ -2418,7 +2418,7 @@ extern "C" void i4_51128(void *arg0) {
     func_00051184((char *)arg0 + 0x14);
     func_00051184((char *)arg0 + 8);
     i3_51128(arg0);
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 
 struct N_00051184 { N_00051184 *a; N_00051184 *b; };

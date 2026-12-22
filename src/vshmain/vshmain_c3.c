@@ -424,13 +424,12 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC64);
 
 // symbol: func_0000F8EC
-namespace paf { class PhXmBar4 : public PhXmBar { public: void IconMove(const vec4 &, float, float, bool) __asm__("_ZN3paf7PhXmBar8IconMoveERK4vec4ffb"); }; }
 extern "C" void func_0000F8EC(paf::PhWidget *w) {
     float time;
     {
         vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
         time = 200.0f;
-        ((paf::PhXmBar4 *) D_0003089C->xmbar)->IconMove(v, time, 0.0f, false);
+        D_0003089C->xmbar->IconMove(v, time, 0.0f, false);
     }
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_61A1FA3A(D_0003089C->unk70, time, 0.0f);

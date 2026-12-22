@@ -2440,8 +2440,6 @@ void _ZN17Class_00022070_b2D1Ev(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
 void _ZN17Class_00022070_b2D2Ev(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
 void func_0000015C_v150(void);
@@ -2826,7 +2824,7 @@ void func_0000D174(M2C_UNK **arg0);
 void func_0000D19C(s32 **arg0);
 void func_0000D1C4(s32 **arg0);
 s32 func_0000D1FC(s32);
-s32 func_0000D214(s32 arg0);
+void func_0000D214(s32 arg0);
 void func_0000D284(void *arg0, s32 arg1);
 void func_0000D2C0(M2C_UNK **arg0);
 void func_0000D2D0(M2C_UNK **arg0);

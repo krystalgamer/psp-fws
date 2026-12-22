@@ -397,8 +397,6 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36F0);
 
 #if FW_VERSION == 100
 extern "C" {
-void _ZN3paf13PhApplication13StartDispListEv(void);
-void _ZN3paf13PhApplication14FinishDispListEv(void);
 void sceGuDrawBuffer(s32, void *, s32);
 void func_0011C074(s32, s32);
 void func_0011BECC(s32, s32, s32, s32);
@@ -461,13 +459,13 @@ extern "C" void func_000C3778(void) {
         sceGuInit();
         ((void (*)(void *, s32, s32, s32, s32))sceGumSetMatrixStack)(D_0013908C, 6, 6, 12, 4);
         if ((D_0013885C & 2) != 0) {
-            _ZN3paf13PhApplication13StartDispListEv();
+            paf::PhApplication::StartDispList();
             sceGuDrawBuffer(3, 0, 0);
-            _ZN3paf13PhApplication14FinishDispListEv();
+            paf::PhApplication::FinishDispList();
         }
         D_0013885C &= ~0x10;
     }
-    _ZN3paf13PhApplication13StartDispListEv();
+    paf::PhApplication::StartDispList();
     func_0011C074(0x710, 0x778);
     func_0011BECC(0x800, 0x800, 480, 272);
     func_0011BF60(50000, 10000);
@@ -519,7 +517,7 @@ extern "C" void func_000C3778(void) {
             func_000EEE10(*it);
         }
     }
-    _ZN3paf13PhApplication14FinishDispListEv();
+    paf::PhApplication::FinishDispList();
     if (D_001A542C != 0) {
         ((Hook_C3778 *)D_001A542C)->v14();
     }
@@ -1123,7 +1121,7 @@ extern "C" void func_000C4844(char *t) {
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
     func_000C4FDC((PafPtrArray *) (t + 0x1B4));
     func_000C7404(t);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4844);

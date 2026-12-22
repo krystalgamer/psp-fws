@@ -4723,7 +4723,7 @@ s32 _ZN14Class_0001FE30D2Ev(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30D1Ev);
 
-s32 _ZN14Class_0001FE30D0Ev(s32 arg0) {
+void _ZN14Class_0001FE30D0Ev(s32 arg0) {
     s32 temp_s0;
 
     (*(void **)(arg0)) = &D_0001FE30;
@@ -4731,7 +4731,7 @@ s32 _ZN14Class_0001FE30D0Ev(s32 arg0) {
     func_0000A710(temp_s0);
     func_0000A6D0(temp_s0);
     func_0000A680(arg0 + 4);
-    return _ZdlPv(arg0);
+    ::operator delete((void *)arg0);
 }
 
 void func_0000A2DC(void *arg0, s32 arg1) {

@@ -468,7 +468,7 @@ static inline s32 set_txt_72AC4(Obj_72AC4 *self, s32 style, bool val) {
 }
 extern "C" s32 func_00072AC4(Obj_72AC4 *self, s32 style, bool val) {
     if (style < 0xC) {
-        return ((s32 (*)(void *, s32, bool)) _ZN3paf9PhSRender8SetStyleEib)(self->unk08, style, val);
+        return ((paf::PhSRender *)self->unk08)->SetStyle(style, val);
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk24)[0xC / 4])(self->unk24, style, val);
@@ -489,7 +489,7 @@ extern "C" s32 func_00072BDC(Obj_72AC4 *self, s32 style, s32 val) {
         ((void (*)(void *, s32)) self->vt[0x90 / 4])(self, val);
     }
     if (style < 0xC) {
-        return ((s32 (*)(void *, s32, s32)) _ZN3paf9PhSRender8SetStyleEii)(self->unk08, style, val);
+        return ((paf::PhSRender *)self->unk08)->SetStyle(style, val);
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk24)[0x10 / 4])(self->unk24, style, val);
@@ -2176,7 +2176,7 @@ extern "C" void func_0008CAB4(Dm_8CAB4 *self) {
     dtor_8CAB4(&self->a, &self->a.surf);
     self->vt = &D_000D80D8;
     self->vt8 = &D_000D1930;
-    _ZdlPv((s32) self);
+    ::operator delete((void *)((s32) self));
 }
 
 struct V_0008CC08 { void **vt; char pad[0xB64 - 4]; s32 x; };
@@ -2815,7 +2815,7 @@ extern "C" void func_00077F80(void **p) {
     p[0] = a;
     a = &D_000D1930;
     p[2] = a;
-    _ZdlPv(p);
+    ::operator delete((void *)(p));
 }
 
 extern "C" s32 h77(s32, s32, s32) __asm__("func_00049FE8");

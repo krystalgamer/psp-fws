@@ -1891,7 +1891,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 extern const f32 D_000446A8;
 
 extern "C" {
-void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 }
 
 struct Surf312EC {
@@ -1964,7 +1963,7 @@ extern "C" void func_000312EC(void *self_v, s32 idx, s32 flag1_i, s32 odd_i) {
     if (self->b410 != 0) {
         h >>= 1;
     }
-    _ZN3paf9PhSRender8SetStyleEii(self->render38, 7, 0x11);
+    ((paf::PhSRender *)self->render38)->SetStyle(7, 0x11);
 
     s32 x;
     if (self->count530 == 2) {
@@ -1999,13 +1998,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *_ZNK3paf7PhScene9GetCameraEi(void *, s32);
 
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
 extern "C" void func_00031740(u8 *self) {
     void *scene = *(void **)(*(u8 **)(self + 4) + 0x1D0);
-    u8 *cam = (u8 *)_ZNK3paf7PhScene9GetCameraEi(scene, 0);
+    u8 *cam = (u8 *)((paf::PhScene *)scene)->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
     if (surf.ptr != 0) {
         paf::Surface *dst = *(paf::Surface **)(self + 0x424);
@@ -2032,7 +2030,6 @@ extern const f32 D_000446B0;
 extern const f32 D_000446B4;
 extern const f32 D_000446B8;
 s32 func_00004F5C(void *, void *);
-void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 void *_ZN3paf9Framework8InstanceEv(void);
 }
 
@@ -2183,7 +2180,7 @@ extern "C" void func_00031828(s32 self_, s32 wrap_) {
         }
     }
 
-    _ZN3paf9PhSRender8SetStyleEii(self->render1C8, 7, 0);
+    ((paf::PhSRender *)self->render1C8)->SetStyle(7, 0);
     size.x = (f32)w1 * D_000446AC / D_000446B0;
     size.y = (f32)img->h * D_000446B4 / D_000446AC;
     size.z = 0.0f;
@@ -3368,9 +3365,7 @@ extern "C" {
     void func_000116B4(void);
     void func_0000B240(s32);
     void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32, s32);
-    const u16 *_ZN3vsh14GetString_BackE6Locale(s32);
     VWStr _ZN3vsh30SetButtonNavigationString_BackEPKw(const u16 *);
-    void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
 }
 
 extern "C" void func_00034280(u8 *o) {
@@ -3407,8 +3402,8 @@ extern "C" void func_00034280(u8 *o) {
         s32 msg = scePaf_BB3CBD19((s32)v3, (M2C_UNK *)D_00044B88, -1);
         sceVshCommonGui_D4353F96(&tex, msg, 0);
     }
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(_ZN3vsh14GetString_BackE6Locale(-1));
-    _ZN3vsh25ShowButtonNavigation_BackEb(true);
+    _ZN3vsh30SetButtonNavigationString_BackEPKw((const u16 *)vsh::GetString_Back((Locale)-1));
+    vsh::ShowButtonNavigation_Back(true);
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044D78);
@@ -3420,8 +3415,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034280);
 extern "C" {
     extern const char D_00044D3C[];
     extern const char D_00044D54[];
-    void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
-    void _ZN3vsh13Infobar_CloseEv(void);
 }
 
 extern "C" s32 func_00034424(void) {
@@ -3429,8 +3422,8 @@ extern "C" s32 func_00034424(void) {
     if (v != 0) {
         ((PSJSExec *)((u8 *)v + 0xF0))->Resume(&paf::View::PsjsCompleteResume, (void *)(v), (void *)(0), (void *)(0));
     }
-    _ZN3vsh25ShowButtonNavigation_BackEb(false);
-    _ZN3vsh13Infobar_CloseEv();
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::Infobar_Close();
     if (D_00045A48 != 0) {
         s32 w = *(s32 *)((u8 *)D_00045A48 + 0x24);
         if (w != 0) {
@@ -3614,7 +3607,6 @@ struct Obj349AC {
     RCPtr349AC surf20;
 };
 
-extern "C" void *_Znwj(u32);
 
 extern "C" void func_000349AC(Obj349AC *self) {
     paf::PhScene *scene = (self->w14 != 0 && ((s32 (*)(void *, const char *))(*(void ***)self->w14)[0])(self->w14, paf::PhScene::WidgetType()))

@@ -1056,7 +1056,6 @@ s32 func_000155C8(void) {
 }
 
 extern s32 D_0005CE78;
-extern "C" void _ZN3paf11SurfacePoolC1EPviPKc(void *, void *, s32, const char *);
 
 struct VAlloc155E8 { u8 pad[0x10]; };
 
@@ -1100,7 +1099,7 @@ static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32
     void *p1 = (void *)func_0001456C();
     if (__builtin_expect(p1 != 0, 1)) {
         void *pool = operator new(0x1C);
-        _ZN3paf11SurfacePoolC1EPviPKc(pool, p1, 0x300000, 0);
+        new (pool) paf::SurfacePool(p1, 0x300000, 0);
         self->pool1 = pool;
         self->pool1_sz = 0x300000;
     } else {
@@ -1109,7 +1108,7 @@ static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32
     void *p2 = (void *)func_00014588();
     if (__builtin_expect(p2 != 0, 1)) {
         void *pool = operator new(0x1C);
-        _ZN3paf11SurfacePoolC1EPviPKc(pool, p2, 0x219000, 0);
+        new (pool) paf::SurfacePool(p2, 0x219000, 0);
         self->pool2 = pool;
         self->pool2_sz = 0x219000;
     } else {

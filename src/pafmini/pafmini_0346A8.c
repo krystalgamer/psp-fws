@@ -2113,7 +2113,7 @@ extern "C" void func_0003E69C(void *arg0) {
         }
     }
     *(M2C_UNK **) arg0 = &D_000D7588;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E69C);
@@ -2156,7 +2156,7 @@ extern "C" void func_0003E77C(void *arg0) {
         }
     }
     *(M2C_UNK **) arg0 = &D_000D7588;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E77C);
@@ -2301,7 +2301,7 @@ extern const char D_000D7598[];
 extern "C" void func_0003EA60(void) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x330);
+    temp_v0 = (s32)::operator new(0x330);
     new ((void *)temp_v0) paf::PhWidget((paf::PhWidget *)0, (paf::PhAppear *)0);
     D_000E1784 = temp_v0;
     func_00002464(temp_v0 + 4, D_000D7598);
@@ -2621,8 +2621,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EFF4);
 
 #if FW_VERSION == 100
 extern "C" {
-void _ZN3paf13PhApplication13StartDispListEv(void);
-void _ZN3paf13PhApplication14FinishDispListEv(void);
 void sceGuDrawBuffer(s32, void *, s32);
 void sceGuOffset(s32, s32);
 void sceGuViewport(s32, s32, s32, s32);
@@ -2684,13 +2682,13 @@ extern "C" void func_0003F07C(s32) {
         ((void (*)(void))sceGuInit)();
         func_000F7738(D_0010F2F8, 6, 6, 12, 4);
         if ((D_0010ED2C & 2) != 0) {
-            _ZN3paf13PhApplication13StartDispListEv();
+            paf::PhApplication::StartDispList();
             sceGuDrawBuffer(3, 0, 0);
-            _ZN3paf13PhApplication14FinishDispListEv();
+            paf::PhApplication::FinishDispList();
         }
         D_0010ED2C &= ~0x10;
     }
-    _ZN3paf13PhApplication13StartDispListEv();
+    paf::PhApplication::StartDispList();
     sceGuOffset(0x710, 0x778);
     sceGuViewport(0x800, 0x800, 480, 272);
     sceGuDepthRange(50000, 10000);
@@ -2742,7 +2740,7 @@ extern "C" void func_0003F07C(s32) {
             func_00066EB4(*it);
         }
     }
-    _ZN3paf13PhApplication14FinishDispListEv();
+    paf::PhApplication::FinishDispList();
     if (D_000E17B4 != 0) {
         ((Hook_3F07C *)D_000E17B4)->v14();
     }
@@ -3344,7 +3342,7 @@ extern "C" void func_00040148(char *t) {
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
     j1_40148(t + 0x1B4);
     j2_40148(t);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040148);
