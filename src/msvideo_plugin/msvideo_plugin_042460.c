@@ -509,7 +509,106 @@ extern "C" s32 func_0003522C(u32 *a0, s32 a1, s32 *a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003522C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Sub8C_3528C {
+    u8 pad0[0xE8];
+    u32 fE8;
+};
+
+struct Sub294_3528C {
+    u8 pad0[0xC];
+    u32 f0C;
+    u8 pad10[0x7C];
+    Sub8C_3528C *f8C;
+};
+
+struct Obj3528C {
+    u8 pad0[0x28];
+    u32 f28;
+    u8 pad2C[0x3C];
+    u32 f68;
+    u8 pad6C[0x18];
+    u32 f84;
+    u8 pad88[0x18];
+    u32 fA0;
+    u8 padA4[0x10];
+    u32 fB4;
+    u8 padB8[0x1DC];
+    Sub294_3528C *f294;
+};
+
+struct Tmp3528C {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    s32 pad[3];
+};
+
+extern "C" s32 func_0003528C(void *a0, u32 sample, s32 flag, u32 *out) {
+    Obj3528C *self = (Obj3528C *)a0;
+    Tmp3528C tmp;
+    u32 sp20, sp24, sp28, sp2C;
+    Sub294_3528C *p294 = self->f294;
+    if (p294 == 0 || p294->f0C == 0) {
+        return 0x2003;
+    }
+    if (self->fA0 == 0) {
+        return 0x2003;
+    }
+    u32 rem;
+    if (self->f84 != 0) {
+        if (p294->f8C->fE8 != 0) {
+            return 3;
+        }
+        s32 r;
+        if (flag == 0) {
+            if (sample == 0) {
+                return 0x2004;
+            }
+            r = func_00034AC4((s32)&self->f84, (s32)(sample - 1), (s32)&sp20, (s32)&sp24);
+        } else {
+            r = func_00034AC4((s32)&self->f84, (s32)sample, (s32)&sp20, (s32)&sp24);
+        }
+        if (r != 0) {
+            return 0x2004;
+        }
+        if (func_00042410((Unk_func_00042410_0 *)&self->f84, sp20, 1, (s32)&sp28) != 0) {
+            return 0x2003;
+        }
+        if (__builtin_expect(sp28 == (u32)-1, 0)) {
+            return 0x2007;
+        }
+        u32 sum = 0;
+        for (u32 i = 0; i < sp20; i++) {
+            if (func_00042410((Unk_func_00042410_0 *)&self->f84, i, 0, (s32)&sp2C) != 0) {
+                return 0x2003;
+            }
+            sum += sp2C;
+        }
+        rem = sample - sum;
+    } else {
+        if (__builtin_expect((sample == 0) & (flag == 0), 1)) {
+            return 0x2004;
+        }
+        if (p294->f8C->fE8 == 0) {
+            if (sample > self->f28) {
+                return 0x2004;
+            }
+            if ((sample == self->f28) & (flag == 1)) {
+                return 0x2004;
+            }
+        }
+        sp28 = 0;
+        rem = sample;
+    }
+    func_00043D74((s32)rem, (s32)self->fB4, &tmp.f00, &tmp.f04);
+    func_00043E10(tmp.f00, tmp.f04, (s32)self->f68, &tmp.f08, (s32)&tmp.f0C, &tmp.f10);
+    *out = sp28 + (u32)tmp.f0C;
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003528C);
 #endif
 
