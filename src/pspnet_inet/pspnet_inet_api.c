@@ -1963,10 +1963,10 @@ void func_00009548(s32 arg0) {
     func_0000E448(arg0, 1);
 }
 
-void func_00009564(void *arg0) {
+void func_00009564(InetIfAddr *arg0) {
     void *var_s0;
 
-    var_s0 = ((InetIfAddr *)arg0)->unk0C;
+    var_s0 = arg0->unk0C;
     if (var_s0 != NULL) {
         do {
             pfctlinput(0, ((InetIfAddr *)var_s0)->unk00);

@@ -787,12 +787,12 @@ s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 
 #if FW_VERSION >= 330
-s32 func_00000D80(void *arg0, s32 arg1, s32 arg2, s32 **arg3) {
+s32 func_00000D80(SceSysmemObj *arg0, s32 arg1, s32 arg2, s32 ** arg3) {
     s32 *temp_s0;
 
     temp_s0 = *arg3;
-    *temp_s0 = func_00000E9C(arg0 + (g_HeapType->size * 4));
-    return ((SceSysmemObj *)arg0)->unkC;
+    *temp_s0 = func_00000E9C(((u8 *)arg0) + (g_HeapType->size * 4));
+    return arg0->unkC;
 }
 #endif
 
@@ -1611,12 +1611,12 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 #endif
 
 #if FW_VERSION < 201
-s32 func_00001B6C(void *arg0) {
-    return ((SceSysmemObj *)arg0)->unkC;
+s32 func_00001B6C(SceSysmemObj *arg0) {
+    return arg0->unkC;
 }
 
-s32 func_00001B74(void *arg0) {
-    return ((SceSysmemObj *)arg0)->unkC;
+s32 func_00001B74(SceSysmemObj *arg0) {
+    return arg0->unkC;
 }
 #endif
 
@@ -6142,9 +6142,9 @@ s32 func_00009554(void) {
     return 0;
 }
 
-s32 func_00009610(void *arg0) {
-    ((SceSysmemPtrPair *)arg0)->first = &D_0000A6E4;
-    ((SceSysmemPtrPair *)arg0)->second = &D_0000A734;
+s32 func_00009610(SceSysmemPtrPair *arg0) {
+    arg0->first = &D_0000A6E4;
+    arg0->second = &D_0000A734;
     return 2;
 }
 #endif
@@ -6196,9 +6196,9 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetSysMemoryInfo);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000C524(void *arg0) {
-    ((SceSysmemPtrPair *)arg0)->first = &D_0000D484;
-    ((SceSysmemPtrPair *)arg0)->second = &D_0000D4D4;
+s32 func_0000C524(SceSysmemPtrPair *arg0) {
+    arg0->first = &D_0000D484;
+    arg0->second = &D_0000D4D4;
     return 2;
 }
 #endif

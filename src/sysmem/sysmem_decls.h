@@ -480,7 +480,7 @@ void func_00000724(void);
 s32 func_00000BC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00000CC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000D80(void *arg0, s32 arg1, s32 arg2, s32 **arg3);
+s32 func_00000D80(SceSysmemObj *arg0, s32 arg1, s32 arg2, s32 ** arg3);
 s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00000E9C(s32);
 void func_00000EA0(SceSysmemHeap *heap);
@@ -505,8 +505,8 @@ s32 func_000017E0(struct Unk_func_000017E0_0 *arg0);
 s32 func_00001A80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001B24(s32, s32);
-s32 func_00001B6C(void *arg0);
-s32 func_00001B74(void *arg0);
+s32 func_00001B6C(SceSysmemObj *arg0);
+s32 func_00001B74(SceSysmemObj *arg0);
 s32 func_00001B7C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 u32 func_00001CC0(SceUID id);
 u32 func_00001D10(SceUID id);
@@ -573,7 +573,7 @@ s32 func_000083B8(s32 type);
 #endif
 s32 func_00009498(void);
 s32 func_00009554(void);
-s32 func_00009610(void *arg0);
+s32 func_00009610(SceSysmemPtrPair *arg0);
 s32 func_0000A5D0(s32 arg0);
 s32 func_0000A5FC(s32 arg0);
 s32 func_0000A6B4(s32 arg0);
@@ -581,7 +581,7 @@ s32 func_0000AA28(s32 arg0, s32 arg1);
 s32 func_0000AAD8(u32 bit, s32 set);
 s32 func_0000AD04(s32 arg0, s32 arg1);
 #if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
-s32 func_0000C524(void *arg0);
+s32 func_0000C524(SceSysmemPtrPair *arg0);
 #endif
 s32 func_0000C690(void);
 void func_0000C88C(u8 *arg0, u8 *arg1, u32 arg2);

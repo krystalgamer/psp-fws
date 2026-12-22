@@ -375,12 +375,12 @@ void func_0002BD24(struct sppp *sp)
     }
 }
 
-void func_0002BDB4(void *arg0) {
-    if (((InetObj *)arg0)->unk4BC < 3) {
+void func_0002BDB4(InetObj *arg0) {
+    if (arg0->unk4BC < 3) {
 
     } else {
-        ((InetObj *)arg0)->unk4BC = 4;
-        _sce_pspnet_callout_reset(arg0 + 0x4D8, 2, &func_00029280, arg0);
+        arg0->unk4BC = 4;
+        _sce_pspnet_callout_reset(((u8 *)arg0) + 0x4D8, 2, &func_00029280, arg0);
     }
 }
 

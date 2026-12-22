@@ -641,11 +641,11 @@ unsigned int func_000010D0(AtracInfo *info)
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000010D0);
 
-s32 func_00001288(void *arg0) {
-    if (((SceAtracCtx *)arg0)->readState == 2) {
-        return ((SceAtracCtx *)arg0)->buf2 + ((SceAtracCtx *)arg0)->buf2Pos;
+s32 func_00001288(SceAtracCtx *arg0) {
+    if (arg0->readState == 2) {
+        return arg0->buf2 + arg0->buf2Pos;
     }
-    return (s32)((SceAtracCtx *)arg0)->buf1 + (s32)((SceAtracCtx *)arg0)->buf1Pos;
+    return (s32)arg0->buf1 + (s32)arg0->buf1Pos;
 }
 #endif
 
@@ -2024,23 +2024,23 @@ u32 func_000032F0(u32 arg0, u32 arg1, u32 arg2) {
     return var_a2;
 }
 
-void func_00003320(void *arg0, u32 arg1) {
+void func_00003320(SceAtracCtx *arg0, u32 arg1) {
     u32 temp_a2;
     u32 temp_v1;
     u32 var_a3;
     u8 *temp_v0;
 
-    if ((u32) (((SceAtracCtx *)arg0)->bufState - 1) >= 2U) {
-        var_a3 = ((SceAtracCtx *)arg0)->buf1Size;
-        temp_a2 = ((SceAtracCtx *)arg0)->unk2C;
-        temp_v1 = ((SceAtracCtx *)arg0)->frameSize;
+    if ((u32) (arg0->bufState - 1) >= 2U) {
+        var_a3 = arg0->buf1Size;
+        temp_a2 = arg0->unk2C;
+        temp_v1 = arg0->frameSize;
         if (temp_a2 < var_a3) {
             var_a3 = (((u32) (var_a3 - temp_a2) / temp_v1) * temp_v1) + temp_a2;
         }
         if (var_a3 >= arg1) {
 
         } else {
-            temp_v0 = ((SceAtracCtx *)arg0)->buf1;
+            temp_v0 = arg0->buf1;
             func_00002320(temp_v0, temp_v0 + var_a3, arg1 - var_a3);
         }
     }

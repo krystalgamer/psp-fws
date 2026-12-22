@@ -2934,8 +2934,8 @@ s32 func_0000506C(u32 arg0) {
 #endif
 
 #if FW_VERSION == 152
-void func_000050B8(void *arg0) {
-    sceUmd9660_driver_DB1AC979(((SceIsofsMgr *)arg0)->unkA0);
+void func_000050B8(SceIsofsMgr *arg0) {
+    sceUmd9660_driver_DB1AC979(arg0->unkA0);
 }
 #endif
 

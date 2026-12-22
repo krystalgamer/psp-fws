@@ -48,8 +48,8 @@ void func_0000D25C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-s32 func_0000D264(void *arg0, s32 arg1) {
-    if ((((InetObj *)arg0)->unk34 & 0x2000) && (((InetObj *)arg0)->unk80 == arg1)) {
+s32 func_0000D264(InetObj *arg0, s32 arg1) {
+    if ((arg0->unk34 & 0x2000) && (arg0->unk80 == arg1)) {
         func_0000D378((struct rtentry *)arg0);
     }
     return 0;

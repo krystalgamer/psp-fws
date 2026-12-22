@@ -1804,9 +1804,9 @@ s32 func_00009554(void) {
     return 0;
 }
 
-s32 func_00009610(void *arg0) {
-    ((SceSysmemPtrPair *)arg0)->first = &D_0000A6E4;
-    ((SceSysmemPtrPair *)arg0)->second = &D_0000A734;
+s32 func_00009610(SceSysmemPtrPair *arg0) {
+    arg0->first = &D_0000A6E4;
+    arg0->second = &D_0000A734;
     return 2;
 }
 
