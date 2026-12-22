@@ -3082,12 +3082,12 @@ extern "C" void func_00009100(s32 x, s32 a1) {
 #endif
 
 #if FW_VERSION < 201
-void func_00009184(s32 arg0, void *arg1, void *arg2) {
+void func_00009184(s32 arg0, VideoStateObj *arg1, void * arg2) {
     s32 temp_a1;
     s32 temp_v0;
 
     if ((arg2 != NULL) && (M2C_FIELD(arg2, u8 *, 0x10) != 0)) {
-        temp_a1 = M2C_FIELD(arg1, s32 *, 8);
+        temp_a1 = arg1->unk08;
         switch (temp_a1) {                          /* irregular */
         case 6:
             temp_v0 = func_00004B24(M2C_FIELD(arg2, s32 *, 0x20));
@@ -3345,10 +3345,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009798);
 #if FW_VERSION < 280
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 
-extern "C" s32 func_0000980C(void *arg0) {
-    s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x3C);
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x3C), 1, 0);
-    s32 r = M2C_FIELD(arg0, s32 *, 4)++;
+extern "C" s32 func_0000980C(VideoStateObj *arg0) {
+    s32 *volatile p = &arg0->unk3C;
+    sceKernelWaitSema(arg0->unk3C, 1, 0);
+    s32 r = arg0->unk04++;
     sceKernelSignalSema(*p, 1);
     return r;
 }
@@ -6946,10 +6946,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E2DC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000EB18(void *arg0) {
+void func_0000EB18(VideoStateObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x24);
+    temp_v0 = arg0->unk24;
     if (temp_v0 == 0) {
 
     } else {

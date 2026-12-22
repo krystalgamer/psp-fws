@@ -324,8 +324,8 @@ extern "C" s32 func_00041F88_h(s32 *p) {
     return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
 }
 
-s32 func_00041FA8(void *arg0, s32 arg1) {
-    return func_00025324(M2C_FIELD(arg0, s32 *, 4), ~arg1) == 0;
+s32 func_00041FA8(VideoStateObj *arg0, s32 arg1) {
+    return func_00025324(arg0->unk04, ~arg1) == 0;
 }
 
 s32 func_00041FCC(s32 arg0) {
@@ -6702,13 +6702,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D0EC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00043180(void *arg0, s32 *arg1) {
+s32 func_00043180(VideoStateObj *arg0, s32 * arg1) {
     s32 var_v1;
 
     var_v1 = 0x5001;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = M2C_FIELD(arg0, s32 *, 8);
+        *arg1 = arg0->unk08;
     }
     return var_v1;
 }

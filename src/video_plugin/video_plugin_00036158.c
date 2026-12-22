@@ -94,12 +94,12 @@ s32 func_000363C8(s32 a0) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000363C8);
 #endif
 
-s32 func_00036410(void *arg0) {
+s32 func_00036410(VideoStateObj *arg0) {
     s32 temp_s1;
 
-    temp_s1 = arg0 + 0x44;
+    temp_s1 = ((u8 *)arg0) + 0x44;
     func_0002C600(temp_s1);
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    arg0->unk64 = 0;
     func_0002C61C(temp_s1);
     return 0;
 }

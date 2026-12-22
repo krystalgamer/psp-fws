@@ -3361,13 +3361,13 @@ s32 func_00033730(void *arg0, u32 arg1, s32 *arg2) {
     return var_a3;
 }
 
-s32 func_00033768(void *arg0, s32 *arg1) {
+s32 func_00033768(VideoStateObj *arg0, s32 * arg1) {
     s32 var_v1;
 
     var_v1 = 0x500F;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = M2C_FIELD(arg0, s32 *, 0x18);
+        *arg1 = arg0->unk18;
     }
     return var_v1;
 }
@@ -3695,10 +3695,10 @@ s32 func_00041C08(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_00033FFC(s32 arg0, void *arg1) {
+s32 func_00033FFC(s32 arg0, VideoStateObj *arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg1, s32 *, 0x10) = 0;
+    arg1->unk10 = 0;
     temp_v0 = func_0004461C();
     if (temp_v0 != 0x5001) {
         func_00035B14(arg0);

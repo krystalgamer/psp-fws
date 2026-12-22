@@ -1846,8 +1846,8 @@ extern "C" void func_0000AF6C(char *a) {
     if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
 }
 
-void func_0000B010(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+void func_0000B010(s32 arg0, VideoStateObj *arg1) {
+    if (arg1->unk1C != 2) {
 
     } else if (D_00045A74 != 0) {
         func_0000AF6C(D_00045A74);
@@ -2053,8 +2053,8 @@ void func_0000B514(s32 arg0, s32 arg1) {
     }
 }
 
-void func_0000B54C(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+void func_0000B54C(s32 arg0, VideoStateObj *arg1) {
+    if (arg1->unk1C != 2) {
 
     } else if (D_00045A74 != 0) {
         func_0000B240(D_00045A74);
@@ -2193,8 +2193,8 @@ void func_0000BD10(s32 a0, s32 *a1) {
     }
 }
 
-void func_0000BD50(paf::PhWidget *arg0, void * arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1) {
+    if (arg1->unk1C != 2) {
 
     } else {
         if (M2C_FIELD(arg0, u8 *, 0x1FE) != 0) {

@@ -246,8 +246,8 @@ extern "C" void func_0001CBB4(char *a) {
     if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
 }
 
-void func_0001CC60(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+void func_0001CC60(s32 arg0, VideoStateObj *arg1) {
+    if (arg1->unk1C != 2) {
 
     } else if (D_0007E598 != 0) {
         func_0001CBB4(D_0007E598);
@@ -434,8 +434,8 @@ void func_00018054(s32 a0, s32 a1) {
     if (func_0001D1BC(a0, a1) != 0) *(s32 *)(o + 0xF0) = v;
 }
 
-void func_0001D17C(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+void func_0001D17C(s32 arg0, VideoStateObj *arg1) {
+    if (arg1->unk1C != 2) {
 
     } else if (D_0007E598 != 0) {
         func_0001CE70(D_0007E598);
@@ -572,8 +572,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001D61C);
 
 void func_0001870C(s32 a0, s32 *a1) { if (a1[7] == 2) { s32 o = D_0007E598; if (o) func_0001D8E4(o); } }
 
-void func_0001D894(paf::PhWidget *arg0, void * arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+void func_0001D894(paf::PhWidget * arg0, VideoStateObj *arg1) {
+    if (arg1->unk1C != 2) {
 
     } else {
         if (M2C_FIELD(arg0, u8 *, 0x1FE) != 0) {
