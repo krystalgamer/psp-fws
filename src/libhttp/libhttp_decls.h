@@ -4,6 +4,64 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceHttpHdrNode {
+    s32 unk0;
+    s32 unk4;
+    void *next;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} SceHttpHdrNode;
+
+typedef struct SceHttpParent {
+    u8 pad0[0x24];
+    s32 count;
+} SceHttpParent;
+
+typedef struct SceHttpConnObj {
+    s32 unk0;
+    s32 state;
+    u8 pad8[0x1C];
+    void *data;
+    SceHttpParent *parent;
+    s32 sockOrFlag;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 ssl;
+    s32 bio;
+    s32 ssl_v2;
+    s32 bio_v2;
+    u8 pad50[0x14];
+    s32 unk64;
+} SceHttpConnObj;
+
+typedef struct SceHttpReqSub {
+    u8 pad0[0x34];
+    u8 *unk34;
+} SceHttpReqSub;
+
+typedef struct SceHttpReqObj {
+    u8 pad0[0x3C];
+    u32 unk3C;
+    u8 pad40[0x38];
+    u8 *unk78;
+    u8 pad7C[8];
+    u8 *unk84;
+    u8 pad88[0x54];
+    s32 unkDC;
+    u8 padE0[0xA8];
+    SceHttpReqSub *sub;
+} SceHttpReqObj;
+
+typedef struct SceHttpGlobal {
+    s32 inited;
+    s32 unk4;
+    u32 maxMem;
+} SceHttpGlobal;
+
+
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
 struct SceNetInetFdSet;
 struct SceNetInetInAddr;

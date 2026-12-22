@@ -75,7 +75,7 @@ s32 func_00007FF4(void *arg0, s32 arg1) {
     s32 temp_s1;
 
     func_000079D8(D_00009F80);
-    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+    ((MvRingBuf *)arg0)->unk58 = arg1;
     temp_s1 = sceVideocodec_893B32B1(arg0, 0);
     func_00007A68(D_00009F80);
     return temp_s1;
@@ -144,7 +144,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00008958);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00007FC0(void) {
-    if (M2C_FIELD(D_00009B80, s32 *, 0xC) == 0) {
+    if (((MvRingBuf *)D_00009B80)->count == 0) {
 
     } else {
         sceAudiocodecReleaseEDRAM(D_00009B80);
@@ -164,7 +164,7 @@ s32 func_00008058(s32 *arg0) {
     if (arg0 != NULL) {
         *arg0 = D_00009C2C;
     }
-    return M2C_FIELD(D_00009B80, s32 *, 0xC);
+    return ((MvRingBuf *)D_00009B80)->count;
 }
 #endif
 
@@ -186,15 +186,15 @@ void func_00007828(void) {
 }
 
 s32 func_00007830(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) == 0;
+    return ((MvRingBuf *)arg0)->count == 0;
 }
 
 s32 func_0000783C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) == M2C_FIELD(arg0, s32 *, 0);
+    return ((MvRingBuf *)arg0)->count == ((MvRingBuf *)arg0)->cap;
 }
 
 s32 func_00007850(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((MvRingBuf *)arg0)->count;
 }
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00007858);
@@ -202,7 +202,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00007858);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000078AC);
 
 s32 func_00007914(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0) - M2C_FIELD(arg0, s32 *, 0xC);
+    return ((MvRingBuf *)arg0)->cap - ((MvRingBuf *)arg0)->count;
 }
 #endif
 
@@ -246,7 +246,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006428);
 #endif
 
 s32 func_00006508(void) {
-    return M2C_FIELD(D_00007E40, s32 *, 0xC);
+    return ((MvRingBuf *)D_00007E40)->count;
 }
 #endif
 

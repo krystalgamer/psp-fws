@@ -314,7 +314,7 @@ void func_00001298(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001260, 0);
+        ((GpIface *)temp_v0)->op04(&func_00001260, 0);
     }
 }
 #endif
@@ -794,7 +794,7 @@ void func_00001730(s32 arg0) {
         D_00015B0C = 1;
         vsh::ShowButtonNavigation_Enter((bool) arg0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        M2C_FIELD(D_0001A180, M2C_UNK (**)(M2C_UNK, void *), 0x10)(0xE, D_0001A180);
+        ((GpIface *)D_0001A180)->op10(0xE, D_0001A180);
         func_000012D0(D_0001A42C);
     } else {
         func_000076A0();
@@ -809,7 +809,7 @@ void func_00001730(s32 arg0) {
         D_00015B0C = 1;
         vsh::ShowButtonNavigation_Enter((bool) arg0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        M2C_FIELD(D_00015840, M2C_UNK (**)(M2C_UNK, void *), 0x10)(1, D_00015840);
+        ((GpIface *)D_00015840)->op10(1, D_00015840);
         func_000012D0(D_00015AEC);
     } else {
         func_000076A0();
@@ -1277,8 +1277,8 @@ s32 func_00002CEC(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002A98(s32 arg0, void *arg1) {
     if (D_00012A80 == 0) {
-        if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
-            if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+        if (((GpEvent *)arg1)->code == 0x401) {
+            if (((GpEvent *)arg1)->param == 0) {
                 func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
             }
         }
@@ -1289,8 +1289,8 @@ void func_00002A98(s32 arg0, void *arg1) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00002A98(s32 arg0, void *arg1) {
     if (D_00011DA0 == 0) {
-        if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
-            if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+        if (((GpEvent *)arg1)->code == 0x401) {
+            if (((GpEvent *)arg1)->param == 0) {
                 func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
             }
         }

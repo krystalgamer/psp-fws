@@ -4,6 +4,53 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct ScRbNode {
+    struct ScRbNode *parent;
+    struct ScRbNode *left;
+    struct ScRbNode *right;
+} ScRbNode;
+
+typedef struct ScRefCount {
+    s32 unk0;
+    s32 count;
+} ScRefCount;
+
+typedef struct ScSysIface {
+    u8 pad0[0xA4];
+    M2C_UNK (*opA4)(M2C_UNK);
+    M2C_UNK (*opA8)();
+    u8 padAC[0x10];
+    M2C_UNK (*opBC)(M2C_UNK);
+    M2C_UNK (*opC0)();
+    u8 padC4[4];
+    M2C_UNK (*opC8)(M2C_UNK);
+    M2C_UNK (*opCC)();
+} ScSysIface;
+
+typedef struct ScPageInfo {
+    s32 unk0;
+    s8 *name;
+} ScPageInfo;
+
+typedef struct ScViewHolder {
+    u8 pad0[0x1D0];
+    ScPageInfo *pageInfo;
+} ScViewHolder;
+
+typedef struct ScPageMgr {
+    s32 unk0;
+    s32 view;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 pad20[0x10];
+    s32 unk30;
+} ScPageMgr;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

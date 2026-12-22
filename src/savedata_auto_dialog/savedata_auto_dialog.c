@@ -919,7 +919,7 @@ s32 func_00004900(void *arg0) {
 
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x5C4);
+        temp_v0 = (s32)((SdSaveParam *)arg0)->newData;
         var_v1 = 0;
         if (temp_v0 != 0) {
             var_v1 = func_0000494C(temp_v0, 4, 0);
@@ -1000,7 +1000,7 @@ s32 func_000052D0(void *arg0) {
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        if ((u32) M2C_FIELD(arg0, u32 *, 0x5EC) >= 4U) {
+        if ((u32) ((SdSaveParam *)arg0)->unk5EC >= 4U) {
             func_00004200(0x2F);
             var_v1 = 0x80103008;
         }
@@ -1016,7 +1016,7 @@ s32 func_000052D0(void *arg0) {
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        if ((u32) M2C_FIELD(arg0, u32 *, 0x5EC) >= 3U) {
+        if ((u32) ((SdSaveParam *)arg0)->unk5EC >= 3U) {
             func_00004200(0x30);
             var_v1 = 0x80103008;
         }
@@ -1032,7 +1032,7 @@ s32 func_000052D0(void *arg0) {
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        if ((u32) M2C_FIELD(arg0, u32 *, 0x5EC) >= 3U) {
+        if ((u32) ((SdSaveParam *)arg0)->unk5EC >= 3U) {
             func_00004200(0x2F);
             var_v1 = 0x80103008;
         }
@@ -1056,7 +1056,7 @@ s32 func_00005508(void *arg0) {
 
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, u32 **, 0x5F4);
+        temp_v0 = ((SdSaveParam *)arg0)->unk5F4;
         var_v1 = 0;
         if ((temp_v0 != NULL) && ((u32) *temp_v0 >= 0x801U)) {
             func_00004200(0x31);
@@ -1074,7 +1074,7 @@ s32 func_00005508(void *arg0) {
 
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, u32 **, 0x5F4);
+        temp_v0 = ((SdSaveParam *)arg0)->unk5F4;
         var_v1 = 0;
         if ((temp_v0 != NULL) && ((u32) *temp_v0 >= 0x801U)) {
             func_00004200(0x32);
@@ -1135,14 +1135,14 @@ s32 func_00000654(void *arg0) {
     s32 r;
 
     if ((r = func_0000E870(arg0)) < 0) {
-        if (M2C_FIELD(arg0, s32 *, 0xA34) != 0) {
-            func_0000A734(M2C_FIELD(arg0, s32 *, 0xA34));
-            M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        if (((SdSaveParam *)arg0)->unkA34 != 0) {
+            func_0000A734(((SdSaveParam *)arg0)->unkA34);
+            ((SdSaveParam *)arg0)->unkA34 = 0;
         }
         return r;
     }
-    func_0000A734(M2C_FIELD(arg0, s32 *, 0xA34));
-    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    func_0000A734(((SdSaveParam *)arg0)->unkA34);
+    ((SdSaveParam *)arg0)->unkA34 = 0;
     return 0;
 }
 #endif
@@ -1239,10 +1239,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000974);
 
 #if FW_VERSION == 100 || FW_VERSION == 103
 void func_0000099C(void *o, void *x, u16 *src) {
-    void *p = M2C_FIELD(x, void **, 0x5C4);
+    void *p = ((SdSaveParam *)x)->newData;
     if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *M2C_FIELD(p, char **, 0x10) != 0) {
         s32 n = sce_paf_private_strlen(M2C_FIELD(p, char **, 0x10));
-        s32 r = func_0000EB74(M2C_FIELD(M2C_FIELD(x, void **, 0x5C4), char **, 0x10), n, (u16 *) ((u8 *) o + 0x14), 0x80);
+        s32 r = func_0000EB74(M2C_FIELD(((SdSaveParam *)x)->newData, char **, 0x10), n, (u16 *) ((u8 *) o + 0x14), 0x80);
         M2C_FIELD(o, s32 *, 0x114) = r;
         if (r <= 0) {
             M2C_FIELD(o, u16 *, 0x14) = 0;
@@ -1866,13 +1866,13 @@ s32 func_0000189C(s32 a, void *b) {
 check:
     if ((M2C_FIELD(o, s32 *, 0x30) & 1) && M2C_FIELD(o, s32 *, 0x30) < 6) {
         if (M2C_FIELD(o, s32 *, 0x30) == 3) {
-            void *p = M2C_FIELD(o, void **, 0x5C4);
+            void *p = ((SdSaveParam *)o)->newData;
             if (p != 0 && M2C_FIELD(p, s32 *, 0xC) != 0) return 0x80103008;
         }
-        if (M2C_FIELD(o, s32 *, 0x590) != 0) return 0x80103008;
-        if (M2C_FIELD(o, s32 *, 0x5A0) != 0) return 0x80103008;
-        if (M2C_FIELD(o, s32 *, 0x5B0) != 0) return 0x80103008;
-        if (M2C_FIELD(o, s32 *, 0x5C0) != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->icon0.path != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->icon1.path != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->pic1.path != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->snd0.path != 0) return 0x80103008;
     }
     return 0;
 get_flag:
@@ -2641,7 +2641,7 @@ s32 func_00002888(void *self, void *job) {
         paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x38);
         paf::View *view = (paf::View *) M2C_FIELD(*o, void *(**)(void **), 0x24)(o);
         void *item = M2C_FIELD(job, void **, 0x1C);
-        s32 kind = M2C_FIELD(item, s32 *, 0x10);
+        s32 kind = ((SuListItem *)item)->id;
         void *p = job;
         if (kind == 2) {
             func_0000DA54((s32) view, (void **) w, M2C_FIELD(job, s32 *, 0x10));
@@ -2954,12 +2954,12 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
     }
     item = func_0000FC80(l, idx);
     if (item == 0) return;
-    id = M2C_FIELD(item, s32 *, 0x10);
+    id = ((SuListItem *)item)->id;
     idx = -1;
     if (((SuPageCtx *)o)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o)->list->curIndex;
     }
-    if ((id != idx || M2C_FIELD(item, s32 *, 0x14) != -1) && show == 1) return;
+    if ((id != idx || ((SuListItem *)item)->unk14 != -1) && show == 1) return;
     if (show == 1) {
         col.x = 1.0f;
         col.y = 1.0f;
@@ -2971,14 +2971,14 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
         col.z = 1.0f;
         col.w = 0.0f;
     }
-    sub = M2C_FIELD(item, void **, 0x1C);
+    sub = ((SuListItem *)item)->entry;
     if (sub == 0) return;
     if (M2C_FIELD(sub, s32 *, 0x10) != 1 ||
         (((SuPageCtx *)o)->unk50 != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && ((SuPageCtx *)o)->unk50 < M2C_FIELD(sub, u8 *, 0xA30))) {
         if (show == 1) {
             List2EE4(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::PhXmList *list = ((SuPageCtx *)o)->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
             return;
         }
     }
@@ -3028,12 +3028,12 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
             paf::SurfaceRCPtr<paf::Surface> tex = M2C_FIELD(o, ViewHost2EE4 **, 0x1C)->GetView()->GetTexture((const char *) D_0001F71C);
             bool has = tex.ptr != 0;
             if (has) {
-                ((SuPageCtx *)o)->list->SetTexture(tex, (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
+                ((SuPageCtx *)o)->list->SetTexture(tex, (((SuListItem *)item)->id << 16) | 0xA);
             }
         } else {
             ((SuPageCtx *)o)->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
             paf::PhXmList *list = ((SuPageCtx *)o)->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
         }
     }
 }
@@ -3290,7 +3290,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
                 idx = ((SuPageCtx *)o)->list->curIndex;
             }
             item = func_0000FC80(l, idx);
-            ent = M2C_FIELD(item, void **, 0x1C);
+            ent = ((SuListItem *)item)->entry;
             r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
                 c = w->FindChild((const char *) r, 0);
@@ -4779,17 +4779,17 @@ void func_0000A5F0(s32 arg0, void *arg1) {
 }
 
 void func_0000A670(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A680);
 
 void func_0000A6C0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A6D0);
@@ -4853,9 +4853,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D0Ev);
 
 void func_0000ACC8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -4935,17 +4935,17 @@ void func_0000B37C(void) {
 }
 
 void func_0000B39C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B3AC);
 
 void func_0000B428(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 Arr_0000B438::~Arr_0000B438() {
@@ -5472,9 +5472,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E0B4);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E180);
 
 void func_0000E254(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E264);
@@ -5533,7 +5533,7 @@ Class_00020010::~Class_00020010() {
 
 #if FW_VERSION == 103
 void func_0000E7A4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    ((SdSaveParam *)arg0)->unkA34 = 0;
     sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
     func_0000E7E0(arg0);
 }
@@ -6026,9 +6026,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010FD4);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00011118);
 
 void func_000111BC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 void func_000111CC(void *arg0, s32 arg1) {
@@ -7125,9 +7125,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AC8C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000AEF0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     M2C_FIELD(arg0, s16 *, 0xFA) = 0;

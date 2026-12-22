@@ -125,20 +125,20 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000000B8);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000004B0(void *arg0, void *arg1) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 8);
-        M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 0x10);
-        M2C_FIELD(arg0, u8 *, 3) = (u8) M2C_FIELD(arg1, u8 *, 0x11);
+        ((SceModLoadCtx *)arg0)->mpidtext = (s32) ((SceModParam *)arg1)->mpidtext;
+        ((SceModLoadCtx *)arg0)->mpiddata = (s32) ((SceModParam *)arg1)->mpiddata;
+        ((SceModLoadCtx *)arg0)->flags = (u8) ((SceModParam *)arg1)->flags;
+        ((SceModLoadCtx *)arg0)->position = (u8) ((SceModParam *)arg1)->position;
     } else {
-        M2C_FIELD(arg0, u8 *, 3) = 1U;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        M2C_FIELD(arg0, u8 *, 2) = 0U;
+        ((SceModLoadCtx *)arg0)->position = 1U;
+        ((SceModLoadCtx *)arg0)->mpidtext = 0;
+        ((SceModLoadCtx *)arg0)->mpiddata = 0;
+        ((SceModLoadCtx *)arg0)->flags = 0U;
     }
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    ((SceModLoadCtx *)arg0)->unk4C = 0;
+    ((SceModLoadCtx *)arg0)->unk50 = 0;
+    ((SceModLoadCtx *)arg0)->unk60 = 0;
+    ((SceModLoadCtx *)arg0)->unk3C = 0;
     func_00004BA4((s32) arg0);
 }
 #endif
@@ -146,20 +146,20 @@ void func_000004B0(void *arg0, void *arg1) {
 #if FW_VERSION == 201
 void func_000004B0(void *arg0, void *arg1) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 8);
-        M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 0x10);
-        M2C_FIELD(arg0, u8 *, 3) = (u8) M2C_FIELD(arg1, u8 *, 0x11);
+        ((SceModLoadCtx *)arg0)->mpidtext = (s32) ((SceModParam *)arg1)->mpidtext;
+        ((SceModLoadCtx *)arg0)->mpiddata = (s32) ((SceModParam *)arg1)->mpiddata;
+        ((SceModLoadCtx *)arg0)->flags = (u8) ((SceModParam *)arg1)->flags;
+        ((SceModLoadCtx *)arg0)->position = (u8) ((SceModParam *)arg1)->position;
     } else {
-        M2C_FIELD(arg0, u8 *, 3) = 1U;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        M2C_FIELD(arg0, u8 *, 2) = 0U;
+        ((SceModLoadCtx *)arg0)->position = 1U;
+        ((SceModLoadCtx *)arg0)->mpidtext = 0;
+        ((SceModLoadCtx *)arg0)->mpiddata = 0;
+        ((SceModLoadCtx *)arg0)->flags = 0U;
     }
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    ((SceModLoadCtx *)arg0)->unk48 = 0;
+    ((SceModLoadCtx *)arg0)->unk4C = 0;
+    ((SceModLoadCtx *)arg0)->unk5C = 0;
+    ((SceModLoadCtx *)arg0)->unk38 = 0;
     func_00004BA4((s32) arg0);
 }
 #endif
@@ -896,16 +896,16 @@ s32 func_0000631C(void *arg0) {
     u32 temp_s1;
     u32 var_s0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x44);
+    temp_v0 = ((SceModLoadCtx *)arg0)->entSize;
     if (temp_v0 != 0) {
-        var_s0 = M2C_FIELD(arg0, u32 *, 0x40);
+        var_s0 = ((SceModLoadCtx *)arg0)->entTop;
         temp_s1 = var_s0 + temp_v0;
         if (var_s0 < temp_s1) {
             do {
-                if (M2C_FIELD(var_s0, s16 *, 6) >= 0) {
+                if (((SceModExportEnt *)var_s0)->attr >= 0) {
                     sceKernelReleaseLibrary((void *) var_s0);
                 }
-                var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+                var_s0 += ((SceModExportEnt *)var_s0)->len * 4;
             } while (var_s0 < temp_s1);
         }
     }

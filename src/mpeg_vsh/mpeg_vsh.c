@@ -1389,15 +1389,15 @@ s32 func_00003674(void *arg0) {
     s32 var_v0;
     void *temp_s2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 **, 0x28);
+    temp_v1 = ((MvRingBuf *)arg0)->unk28;
     temp_s2 = *temp_v1;
     temp_v0 = func_00001FC8(temp_v1);
     if (temp_v0 != 0) {
         var_v0 = temp_v0;
     } else {
-        func_000079D8(M2C_FIELD(temp_s2, s32 *, 0x66C));
-        temp_s0 = M2C_FIELD(arg0, s32 *, 0xC);
-        func_00007A68(M2C_FIELD(temp_s2, s32 *, 0x66C));
+        func_000079D8(((MvRingBuf *)temp_s2)->semaId);
+        temp_s0 = ((MvRingBuf *)arg0)->count;
+        func_00007A68(((MvRingBuf *)temp_s2)->semaId);
         var_v0 = temp_s0;
     }
     return var_v0;
@@ -1907,7 +1907,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000052E4);
 
 #if FW_VERSION < 282
 s32 func_00004D20(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MvRingBuf *)arg0)->unk8 = arg1;
     return 0;
 }
 #endif
@@ -2440,7 +2440,7 @@ s32 func_00005664(s32 arg0) {
 
 #if FW_VERSION < 282
 u8 func_0000568C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 3);
+    return ((MvHdr4 *)arg0)->b3;
 }
 #endif
 
@@ -2449,7 +2449,7 @@ void *func_00005694(void *arg0, u32 arg1) {
     void *var_v0;
 
     var_v0 = NULL;
-    if ((s32) arg1 < (s32) M2C_FIELD(arg0, u8 *, 3)) {
+    if ((s32) arg1 < (s32) ((MvHdr4 *)arg0)->b3) {
         var_v0 = arg0 + (arg1 * 4) + 4;
     }
     return var_v0;
@@ -2461,7 +2461,7 @@ void *func_00005694(void *arg0, u32 arg1) {
     void *var_v0;
 
     var_v0 = NULL;
-    if (arg1 < (u8) M2C_FIELD(arg0, u8 *, 3)) {
+    if (arg1 < (u8) ((MvHdr4 *)arg0)->b3) {
         var_v0 = arg0 + (arg1 * 4) + 4;
     }
     return var_v0;
@@ -2470,7 +2470,7 @@ void *func_00005694(void *arg0, u32 arg1) {
 
 #if FW_VERSION < 282
 u8 func_000056B8(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 1);
+    return ((MvHdr4 *)arg0)->b1;
 }
 #endif
 
@@ -2501,7 +2501,7 @@ void *func_00005704(void **arg0) {
     void *temp_a1;
 
     temp_a1 = *arg0;
-    return temp_a1 + (M2C_FIELD(temp_a1, s32 *, 0x24) * 0x644) + 0x28;
+    return temp_a1 + (((MvRingBuf *)temp_a1)->slotIdx * 0x644) + 0x28;
 }
 
 s32 func_00005724(void) {

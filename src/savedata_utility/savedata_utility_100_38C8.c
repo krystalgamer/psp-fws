@@ -971,7 +971,7 @@ s32 func_00004318(void *self, void *job) {
         paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x38);
         paf::View *view = (paf::View *) M2C_FIELD(*o, void *(**)(void **), 0x24)(o);
         void *item = M2C_FIELD(job, void **, 0x1C);
-        s32 kind = M2C_FIELD(item, s32 *, 0x10);
+        s32 kind = ((SuListItem *)item)->id;
         void *p = job;
         if (kind == 2) {
             func_0000D674(view, w, M2C_FIELD(job, s32 *, 0x10));

@@ -123,47 +123,47 @@ s32 func_00005150(Class_0000E6C0_2 *arg0) {
 __asm__(".section .rodata\n.space 12\n.previous");
 
 s32 func_00003A64(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((NcpPageMgr *)arg0)->view;
 }
 
 s32 func_00003A6C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((NcpPageMgr *)arg0)->unk8;
 }
 
 s32 func_00003A74(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((NcpPageMgr *)arg0)->unkC;
 }
 
 s32 func_00003A7C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((NcpPageMgr *)arg0)->unk10;
 }
 
 s32 func_00003A84(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((NcpPageMgr *)arg0)->unk14;
 }
 
 s32 func_00003A8C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((NcpPageMgr *)arg0)->unk18;
 }
 
 s32 func_00003A94(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((NcpPageMgr *)arg0)->unk1C;
 }
 
 void func_000051E4(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 
 void func_00003AC0(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00003ADC(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00003AF8(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
 }
 
 Class_0000E6C0::~Class_0000E6C0() {

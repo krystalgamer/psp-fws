@@ -843,7 +843,7 @@ void func_00005014(void)
 }
 
 void func_00006F58(void *arg0) {
-    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s8 **, 4)));
+    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (((ScViewHolder *)arg0)->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 

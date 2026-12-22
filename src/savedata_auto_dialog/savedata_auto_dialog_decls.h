@@ -2259,14 +2259,43 @@ typedef struct SdFileData {
 } SdFileData;
 
 typedef struct SdSaveParam {
-    u8 pad0[0x7C];
+    u8 pad0[0x1C];
+    s32 result;
+    u8 pad20[0x10];
+    s32 mode;
+    s32 unk34;
+    u32 overwrite;
+    u8 pad3C[0x40];
     u32 dataSize;
     u8 pad80[0x504];
     SdFileData icon0;
     SdFileData icon1;
     SdFileData pic1;
     SdFileData snd0;
+    void *newData;
+    u8 pad5C8[0x24];
+    u32 unk5EC;
+    s32 unk5F0;
+    u32 *unk5F4;
+    u8 pad5F8[0x438];
+    u8 unkA30;
+    u8 padA31[3];
+    s32 unkA34;
 } SdSaveParam;
+
+typedef struct SuListItem {
+    u8 pad0[0x10];
+    s32 id;
+    s32 unk14;
+    s32 unk18;
+    void *entry;
+} SuListItem;
+
+typedef struct SuVec {
+    void *data;
+    s32 count;
+    s32 capacity;
+} SuVec;
 
 s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries);
 s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries);

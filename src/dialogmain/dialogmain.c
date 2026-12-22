@@ -401,8 +401,8 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00007CD8);
 
 #if FW_VERSION >= 350
 void func_000005A8(s32 arg0) {
-    if (M2C_FIELD(D_00008204, s32 *, 0) == 0x64) {
-        if (M2C_FIELD(D_00008204, s32 *, 0x54) == 2) {
+    if (((DialogState *)D_00008204)->unk0 == 0x64) {
+        if (((DialogState *)D_00008204)->unk54 == 2) {
             func_000011EC(arg0 + 0x50, (s32) "netplay_server_plus_utility");
         }
     }
@@ -411,8 +411,8 @@ void func_000005A8(s32 arg0) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_000005A8(s32 arg0) {
-    if (M2C_FIELD(D_00007EC4, s32 *, 0) == 0x64) {
-        if (M2C_FIELD(D_00007EC4, s32 *, 0x54) == 2) {
+    if (((DialogState *)D_00007EC4)->unk0 == 0x64) {
+        if (((DialogState *)D_00007EC4)->unk54 == 2) {
             func_000011EC(arg0 + 0x50, (s32) "netplay_server_plus_utility");
         }
     }
@@ -968,11 +968,11 @@ void *func_00001A3C(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((DialogRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((DialogRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1041,14 +1041,14 @@ void func_00001888(void) {
 
     temp_v0 = ((void **) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_000088A8)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0x19, 3);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 7, 0x10);
+        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 0x19, 3);
+        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 7, 0x10);
     }
     temp_v0_2 = ((void **) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_00008034)));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_v0_2, void **, 0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0_2, 0x19, 9);
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+        ((DialogWidget *)temp_v0_2)->vtable->v70(temp_v0_2, 0x19, 9);
+        ((DialogWidget *)temp_v0_2)->unk1FD = 0;
+        ((DialogWidget *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -1061,14 +1061,14 @@ void func_00001950(void) {
 
     temp_v0 = ((void **) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008858)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0x19, 3);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 7, 0x10);
+        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 0x19, 3);
+        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 7, 0x10);
     }
     temp_v0_2 = ((void **) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008870)));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_v0_2, void **, 0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0_2, 0x19, 9);
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+        ((DialogWidget *)temp_v0_2)->vtable->v70(temp_v0_2, 0x19, 9);
+        ((DialogWidget *)temp_v0_2)->unk1FD = 0;
+        ((DialogWidget *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -1086,9 +1086,9 @@ void func_00001950(void) {
     }
     temp_v0_2 = ((void **) ((paf::View *) (D_0000A284))->paf::View::FindWidget((char const*) (&D_00008870)));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_v0_2, void **, 0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0_2, 0x19, 9);
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+        ((DialogWidget *)temp_v0_2)->vtable->v70(temp_v0_2, 0x19, 9);
+        ((DialogWidget *)temp_v0_2)->unk1FD = 0;
+        ((DialogWidget *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -1969,7 +1969,7 @@ s32 *func_0000385C(s32 *arg0) {
     func_0000585C(arg0, 0);
     temp_v0 = ((void **) ((paf::View *) (D_0000A288))->paf::View::FindWidget((char const*) (&D_000076E8)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, arg0, 0);
+        ((DialogWidget *)temp_v0)->vtable->vB0(temp_v0, arg0, 0);
     }
     return arg0;
 }
@@ -1990,7 +1990,7 @@ s32 *func_00003FD4(s32 *arg0) {
     func_000059A0(arg0, 0);
     temp_v0 = ((void **) ((paf::View *) (D_00008248))->paf::View::FindWidget((char const*) (&D_00008DC8)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, arg0, 0);
+        ((DialogWidget *)temp_v0)->vtable->vB0(temp_v0, arg0, 0);
     }
     return arg0;
 }

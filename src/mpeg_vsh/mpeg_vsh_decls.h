@@ -4,6 +4,33 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct MvRingBuf {
+    s32 cap;
+    s32 unk4;
+    s32 unk8;
+    s32 count;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 pad1C[8];
+    s32 slotIdx;
+    s32 *unk28;
+    u8 pad2C[0x24];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    u8 pad5C[0x610];
+    s32 semaId;
+} MvRingBuf;
+
+typedef struct MvHdr4 {
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+} MvHdr4;
+
+
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201
 #define LIBSYM_memchr __asm__("memchr")
 #else

@@ -3,6 +3,65 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+typedef struct SceImposeCtrl {
+    u32 unk0;
+    s32 unk4;
+    u8 pad8[0x2C];
+    s32 unk34;
+    u8 pad38[0x10];
+    s32 unk48;
+    s32 unk4C;
+    u8 pad50[0x1C];
+    s32 unk6C;
+    s32 unk70;
+    u8 pad74[0x4];
+    s32 unk78;
+    s32 unk7C;
+    s32 unk80;
+    u8 pad84[0x8];
+    s32 unk8C;
+    u8 pad90[0x4];
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    s32 unkA8;
+    s32 unkAC;
+    u8 padB0[0x4];
+    s32 unkB4;
+    u8 padB8[0x4];
+    s32 unkBC;
+    u8 padC0[0x4];
+    s32 unkC4;
+    s32 unkC8;
+    u8 padCC[0x4];
+    s32 unkD0;
+    u8 padD4[0x18];
+    s32 unkEC;
+    s32 unkF0;
+    s32 unkF4;
+    s32 unkF8;
+    u8 padFC[0x8];
+    s32 unk104;
+    u8 pad108[0xC];
+    s32 unk114;
+    u8 pad118[0x2C];
+    s32 unk144;
+    u32 unk148;
+    u32 unk14C;
+    u8 pad150[0x100];
+    s32 unk250;
+    s32 unk254;
+    s32 unk258;
+    s32 unk25C;
+    u8 pad260[0x4];
+    s32 unk264;
+    s32 unk268;
+    s32 unk26C;
+    s32 unk270;
+} SceImposeCtrl;
+
 
 typedef struct {
     s32 evfId;

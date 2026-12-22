@@ -484,7 +484,7 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00022A30);
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002DEC);
 
 void func_00003264(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((CamEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_0000E16C();
@@ -686,7 +686,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004560);
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004728);
 
 void func_00004A18(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, u8 *, 8) != 0x1A) {
+    if (((CamEvent *)arg1)->key != 0x1A) {
         return;
     }
     D_00166ADE = 0;
@@ -699,7 +699,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000051D4);
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005290);
 
 void func_000052E4(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((CamEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         vsh::ShowButtonNavigation_Enter((bool) 0);
@@ -738,9 +738,9 @@ void func_00005918(void) {
 #if FW_VERSION < 350
 void func_00005918(void) {
     if (func_0000241C() == 0) {
-        M2C_FIELD(*D_0016558C, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_0016558C, 7, 0xD, 1);
-        M2C_FIELD(*D_0016558C, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_0016558C, 1, 0xD, 1);
-        M2C_FIELD(*D_0016558C, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_0016558C, 2, 0xD, 1);
+        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 7, 0xD, 1);
+        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 1, 0xD, 1);
+        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 2, 0xD, 1);
     }
     InputDevice_PspPad_Unlock();
 }
@@ -763,9 +763,9 @@ void func_000059AC(void) {
 
     } else {
         InputDevice_PspPad_Lock();
-        M2C_FIELD(*D_00166ACC, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_00166ACC, 7, 0xD, 0);
-        M2C_FIELD(*D_00166ACC, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_00166ACC, 1, 0xD, 0);
-        M2C_FIELD(*D_00166ACC, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_00166ACC, 2, 0xD, 0);
+        ((CamWidget *)D_00166ACC)->vtable->v7C(D_00166ACC, 7, 0xD, 0);
+        ((CamWidget *)D_00166ACC)->vtable->v7C(D_00166ACC, 1, 0xD, 0);
+        ((CamWidget *)D_00166ACC)->vtable->v7C(D_00166ACC, 2, 0xD, 0);
         Job_Start(0, &func_0000586C, D_00166AD8, -1, -1, func_00005918);
     }
 }
@@ -777,9 +777,9 @@ void func_000059AC(void) {
 
     } else {
         InputDevice_PspPad_Lock();
-        M2C_FIELD(*D_0016558C, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_0016558C, 7, 0xD, 0);
-        M2C_FIELD(*D_0016558C, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_0016558C, 1, 0xD, 0);
-        M2C_FIELD(*D_0016558C, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(D_0016558C, 2, 0xD, 0);
+        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 7, 0xD, 0);
+        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 1, 0xD, 0);
+        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 2, 0xD, 0);
         Job_Start(0, &func_0000586C, D_00165598, -1, -1, func_00005918);
     }
 }
@@ -821,7 +821,7 @@ void func_00005D48(s32 arg0) {
 #if FW_VERSION < 350
 void func_00005D48(s32 arg0) {
     ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
-    M2C_FIELD(*D_00165590, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xBC)(D_00165590, 0, 0);
+    ((CamWidget *)D_00165590)->vtable->vBC(D_00165590, 0, 0);
     vsh::ShowButtonNavigation_Option((bool) 0);
     D_00165594 = 0;
 }
@@ -861,13 +861,13 @@ void func_00006050(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022B28;
+    ((CamObj *)arg0)->vtable = &D_00022B28;
     temp_v0 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0, &D_00022AA8, 0, 0, 0, 0);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    ((CamObj *)arg0)->unk4 = temp_v0;
     temp_v0_2 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0_2, &D_00022AC0, 0, 0, 0, 0);
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0_2;
+    ((CamObj *)arg0)->unk8 = temp_v0_2;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000060E4);
@@ -1107,7 +1107,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00006470);
 #endif
 
 void func_0000651C(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((CamEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_0000E16C();
@@ -1616,7 +1616,7 @@ s32 func_0000ACFC(void) {
 
 #if FW_VERSION == 340
 s32 func_0000ACFC(void) {
-    return M2C_FIELD(*D_00166BB0_v340, s32 (**)(void **), 0x18)(D_00166BB0_v340);
+    return ((CamWidget *)D_00166BB0_v340)->vtable->v18(D_00166BB0_v340);
 }
 #endif
 
@@ -1628,7 +1628,7 @@ void func_0000ACEC(void) {
 
 #if FW_VERSION == 330
 s32 func_0000ACFC(void) {
-    return M2C_FIELD(*D_00166BB0_v330, s32 (**)(void **), 0x18)(D_00166BB0_v330);
+    return ((CamWidget *)D_00166BB0_v330)->vtable->v18(D_00166BB0_v330);
 }
 #endif
 
@@ -1980,7 +1980,7 @@ struct Unk_ret_func_0000C7E0 *func_0000C7E0(void) {
 void func_0000C844(s32 arg0) {
     D_00166C38 = arg0;
     func_0000EBFC((s32) &D_00166BF0, func_00015020(arg0));
-    func_0000EBCC((s32) &D_00166BF0, M2C_FIELD(arg0, s32 *, 0x114));
+    func_0000EBCC((s32) &D_00166BF0, ((CamObj *)arg0)->unk114);
 }
 #endif
 

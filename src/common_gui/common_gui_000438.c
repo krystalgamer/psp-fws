@@ -44,7 +44,7 @@ void sceVshCommonGui_6F4C9FDB(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x6C)();
+            ((CgIfaceOps *)temp_v0_2)->op6C();
         }
     }
 }
@@ -89,7 +89,7 @@ void vsh::BusyIcon_Inc() {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x50)();
+            ((CgIfaceOps *)temp_v0_2)->op50();
         }
     }
 }
@@ -123,7 +123,7 @@ void vsh::BusyIcon_Dec() {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x54)();
+            ((CgIfaceOps *)temp_v0_2)->op54();
         }
     }
 }
@@ -405,7 +405,7 @@ void func_000008A8(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+        ((CgObj *)temp_a0)->unk4 = (s32) (((CgObj *)temp_a0)->unk4 + 1);
     }
 }
 
@@ -581,7 +581,7 @@ void func_000008A8(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+        ((CgObj *)temp_a0)->unk4 = (s32) (((CgObj *)temp_a0)->unk4 + 1);
     }
 }
 #endif

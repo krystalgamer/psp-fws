@@ -387,7 +387,7 @@ void func_000012BC(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 void func_00001318(s32 arg0, void *arg1) {
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, u32 *, 8);
+    temp_v0 = ((NcpEvent *)arg1)->flags;
     if (((temp_v0 >> 8) & 0x80) || ((u32) ((temp_v0 & 0xFF) - 5) >= 2U)) {
 
     } else if (func_00004008() != 0) {
@@ -511,7 +511,7 @@ void func_00001884(void) {
 }
 
 void func_0000188C(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -567,7 +567,7 @@ void func_00001B30(void) {
 }
 
 void func_00001B38(s32 arg0, void *arg1) {
-    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00006CD0 != 1)) {
+    if ((((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) || (D_00006CD0 != 1)) {
 
     } else {
         func_00005874();
@@ -598,7 +598,7 @@ void func_00001D44(void) {
 }
 
 void func_00001D4C(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -653,7 +653,7 @@ void func_00002138(void) {
 }
 
 void func_00002140(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else if (func_00003ECC() != 0) {
         sce_paf_private_printf(D_0000E25C);
@@ -709,7 +709,7 @@ void func_00002478(void) {
 }
 
 void func_00002480(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else if (func_00004008() != 0) {
         sce_paf_private_printf(D_0000E25C);
@@ -724,7 +724,7 @@ void func_000024C8(s32 arg0) {
     Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, (const char *) &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006748), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, Str_00003E08 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        ((NcpWidget *)temp_v0)->vtable->vB0(temp_v0, &sp10, 0);
     }
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
 }
@@ -777,7 +777,7 @@ void func_0000282C(void) {
 }
 
 void func_00002834(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();

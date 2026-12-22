@@ -33,7 +33,7 @@ s32 func_000058D8(UpdApp *app) {
 }
 
 void func_00003F14(void *arg0) {
-    sceIoClose(M2C_FIELD(arg0, s32 *, 0x4C));
+    sceIoClose(((UpdState *)arg0)->fd4C);
 }
 
 s32 func_00003F30(void *arg0) {
@@ -41,7 +41,7 @@ s32 func_00003F30(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x4C);
+    temp_v0 = ((UpdState *)arg0)->fd4C;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -84,7 +84,7 @@ s32 func_00004010(void) {
     temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x5C)();
+        var_v1 = ((UpdIface *)temp_v0)->op5C();
     }
     return var_v1;
 }

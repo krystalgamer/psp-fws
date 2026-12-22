@@ -1639,26 +1639,26 @@ void func_000097A4(SceHttpConn *arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x40);
+    temp_v1 = ((SceHttpConnObj *)arg0)->ssl;
     if (temp_v1 != 0) {
         SSL_shutdown(temp_v1);
-        SSL_clear(M2C_FIELD(arg0, s32 *, 0x40));
-        SSL_set_session(M2C_FIELD(arg0, s32 *, 0x40), 0);
-        SSL_set_bio(M2C_FIELD(arg0, s32 *, 0x40), 0, 0);
-        SSL_free(M2C_FIELD(arg0, s32 *, 0x40));
-        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        SSL_clear(((SceHttpConnObj *)arg0)->ssl);
+        SSL_set_session(((SceHttpConnObj *)arg0)->ssl, 0);
+        SSL_set_bio(((SceHttpConnObj *)arg0)->ssl, 0, 0);
+        SSL_free(((SceHttpConnObj *)arg0)->ssl);
+        ((SceHttpConnObj *)arg0)->ssl = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x44);
+    temp_v1_2 = ((SceHttpConnObj *)arg0)->bio;
     if (temp_v1_2 != 0) {
         SSL_CTX_free(temp_v1_2);
-        M2C_FIELD(arg0, s32 *, 0x44) = 0;
+        ((SceHttpConnObj *)arg0)->bio = 0;
     }
 }
 
 s32 func_0000B598(void *arg0) {
     s32 var_v0;
 
-    var_v0 = SSL_write(M2C_FIELD(arg0, s32 *, 0x40));
+    var_v0 = SSL_write(((SceHttpConnObj *)arg0)->ssl);
     if (var_v0 < 0) {
         var_v0 = 0x80431075;
     }

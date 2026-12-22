@@ -4,6 +4,54 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct NcRbNode {
+    struct NcRbNode *parent;
+    struct NcRbNode *left;
+    struct NcRbNode *right;
+} NcRbNode;
+
+typedef struct NcVec {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} NcVec;
+
+typedef struct NcEvent {
+    u8 pad0[8];
+    union {
+        u32 flags;
+        u8 key;
+    };
+} NcEvent;
+
+typedef struct NcWidget {
+    u8 pad0[0x1D0];
+    void *sub1D0;
+    u8 pad1D4[0x29];
+    s8 unk1FD;
+    s8 unk1FE;
+    s8 unk1FF;
+    u8 pad200[0x144];
+    s32 spin344;
+} NcWidget;
+
+typedef struct NcIface {
+    u8 pad0[0x98];
+    s32 unk98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    u8 padA8[0x10];
+    s32 unkB8;
+    s32 unkBC;
+    s32 unkC0;
+    s32 unkC4;
+    u8 padC8[8];
+    s32 unkD0;
+} NcIface;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

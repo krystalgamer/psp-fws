@@ -149,7 +149,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
 
 s32 func_00005148(void *o, u8 flag) {
     void *q = ((SuPageCtx *)o)->list;
-    void *p = M2C_FIELD(q, void **, 0x38);
+    void *p = ((SuPageCtx *)q)->list;
     Class_00020098Ex *c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
     s32 idx;
     void *obj;
@@ -172,8 +172,8 @@ extern "C" s32 func_00005208(void *a0) {
     void *q = M2C_FIELD(a0, void **, 0x38);
     s32 idx = -1;
     Class_00020098Ex *l = M2C_FIELD(q, Class_00020098Ex **, 0x20);
-    if (M2C_FIELD(M2C_FIELD(q, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(q, void **, 0x38), s32 *, 0x33C);
+    if (M2C_FIELD(((SuPageCtx *)q)->list, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(((SuPageCtx *)q)->list, s32 *, 0x33C);
     }
     void *r = func_0000FC80(l, idx);
     if (r == 0) {
@@ -315,7 +315,7 @@ void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
         return;
     }
     c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
-    p = M2C_FIELD(q, void **, 0x38);
+    p = ((SuPageCtx *)q)->list;
     idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
     obj = func_0000FC80(c, idx);
     if (obj == 0) {
@@ -332,36 +332,36 @@ void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
 
 extern "C" s32 func_000056A8(void *o) {
     void *q;
-    if (M2C_FIELD(o, void **, 0x58) == 0 || M2C_FIELD(o, void **, 0x5C) == 0) {
+    if (((SuPageCtx *)o)->unk58 == 0 || ((SuPageCtx *)o)->unk5C == 0) {
         return 0;
     }
     q = ((SuPageCtx *)o)->list;
     {
-        void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x58), void **, 0x1C);
-        SdAuto501C_6 *info = M2C_FIELD(M2C_FIELD(q, void **, 0x54), SdAuto501C_6 **, 0x5C4);
+        void *u = M2C_FIELD(((SuPageCtx *)o)->unk58, void **, 0x1C);
+        SdAuto501C_6 *info = M2C_FIELD(((SuPageCtx *)q)->unk54, SdAuto501C_6 **, 0x5C4);
         func_00007824(u, 3);
-        func_0000BD58(M2C_FIELD(o, void **, 0x58), 4);
+        func_0000BD58(((SuPageCtx *)o)->unk58, 4);
         if (info != 0) {
             func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x58), info);
         } else {
             paf::SurfaceRCPtr<Rc_00003B4C> &tex = M2C_FIELD(o, SdAuto501C_5 **, 0x58)->tex;
             tex = (Rc_00003B4C *) ((SdAuto501C *) q)->unk1C->v24()->GetTexture(D_0001F9B0).ptr;
         }
-        void *data = M2C_FIELD(q, void **, 0x54);
+        void *data = ((SuPageCtx *)q)->unk54;
         u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((SdAuto501C *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
         func_0000099C(u, data, s);
-        func_0000BD58(M2C_FIELD(o, void **, 0x58), 8);
+        func_0000BD58(((SuPageCtx *)o)->unk58, 8);
     }
     {
-        void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x5C), void **, 0x1C);
-        SdAuto501C_6 *info = (SdAuto501C_6 *) ((u8 *) M2C_FIELD(q, void **, 0x54) + 0x584);
+        void *u = M2C_FIELD(((SuPageCtx *)o)->unk5C, void **, 0x1C);
+        SdAuto501C_6 *info = (SdAuto501C_6 *) ((u8 *) ((SuPageCtx *)q)->unk54 + 0x584);
         func_00007824(u, 3);
-        func_0000BD58(M2C_FIELD(o, void **, 0x5C), 4);
+        func_0000BD58(((SuPageCtx *)o)->unk5C, 4);
         func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x5C), info);
         s32 d = M2C_FIELD(q, s32 *, 0x54);
         func_00008ADC(M2C_FIELD(o, s32 *, 0x50), d);
-        func_00000974(u, (u8 *) M2C_FIELD(q, void **, 0x54) + 0x80);
-        func_0000BD58(M2C_FIELD(o, void **, 0x5C), 8);
+        func_00000974(u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
+        func_0000BD58(((SuPageCtx *)o)->unk5C, 8);
     }
     return 1;
 }

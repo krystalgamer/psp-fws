@@ -331,9 +331,9 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 
 #if FW_VERSION < 282
 void func_0000A2E0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 #else
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0) {
@@ -550,9 +550,9 @@ Class_00025138::~Class_00025138() {
 
 #if FW_VERSION < 250
 void func_0000A8E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -1929,7 +1929,7 @@ void func_000157FC(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 void func_000157FC(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    ((SdSaveParam *)arg0)->unkA34 = 0;
     sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
@@ -1955,10 +1955,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001598C);
 void func_0000E454(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA34);
+    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
     if (temp_v0 != 0) {
         func_00019DE0(temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        ((SdSaveParam *)arg0)->unkA34 = 0;
     }
 }
 #endif

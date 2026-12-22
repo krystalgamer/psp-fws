@@ -4,6 +4,65 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UpdRbNode {
+    struct UpdRbNode *parent;
+    struct UpdRbNode *left;
+    struct UpdRbNode *right;
+} UpdRbNode;
+
+typedef struct UpdWidgetVtable {
+    u8 pad0[0x70];
+    M2C_UNK (*v70)(void **, M2C_UNK, M2C_UNK);
+} UpdWidgetVtable;
+
+typedef struct UpdWidget {
+    UpdWidgetVtable *vtable;
+} UpdWidget;
+
+typedef struct UpdIface {
+    void *unk0;
+    M2C_UNK (*op04)(M2C_UNK *, M2C_UNK);
+    void *unk8;
+    M2C_UNK (*op0C)(M2C_UNK *, M2C_UNK *, M2C_UNK);
+    M2C_UNK (*op10)(void *);
+    u8 pad14[0x48];
+    s32 (*op5C)();
+    u8 pad60[0x18];
+    s32 (*op78)();
+    s32 (*op7C)();
+} UpdIface;
+
+typedef struct UpdState {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x34];
+    union {
+        s32 unk40;
+        s8 unk40_s8;
+    };
+    u8 pad44[8];
+    s32 fd4C;
+    s32 fd50;
+    u8 pad54[4];
+    s32 dlg58;
+    s32 fd5C;
+    union {
+        s32 fd60;
+        struct {
+            u8 flag60;
+            u8 flag61;
+            u8 pad62[2];
+        };
+    };
+    u8 flag64;
+    u8 pad65[0x1B];
+    s32 unk80;
+    s32 unk84;
+    u8 unk88;
+} UpdState;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

@@ -992,13 +992,13 @@ s32 func_000034C0(void **arg0) {
     void *var_v1;
 
     var_v1 = *arg0;
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0xC);
+    temp_a3 = ((AuthAlarmCtx *)var_v1)->flags;
     if (!(temp_a3 & 2)) {
-        M2C_FIELD(var_v1, s32 *, 0xC) = (s32) (temp_a3 | 2);
-        sceKernelSendMbx(M2C_FIELD(var_v1, u32 *, 4), var_v1 + 0xCC);
+        ((AuthAlarmCtx *)var_v1)->flags = (s32) (temp_a3 | 2);
+        sceKernelSendMbx(((AuthAlarmCtx *)var_v1)->mbx, var_v1 + 0xCC);
         var_v1 = *arg0;
     }
-    M2C_FIELD(var_v1, s32 *, 0xC0) = 0;
+    ((AuthAlarmCtx *)var_v1)->alarm = 0;
     return 0;
 }
 #endif
@@ -1008,14 +1008,14 @@ s32 func_00003514(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x4F0);
+    var_v1 = ((AuthAlarmArg *)arg0)->peer;
+    temp_a3 = ((AuthAlarmPeer *)var_v1)->flags;
     if (!(temp_a3 & 0x10)) {
-        M2C_FIELD(var_v1, s32 *, 0x4F0) = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x4A0);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((AuthAlarmPeer *)var_v1)->flags = (s32) (temp_a3 | 0x10);
+        sceKernelSendMbx(((AuthAlarmArg *)arg0)->ctx->mbx, var_v1 + 0x4A0);
+        var_v1 = ((AuthAlarmArg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x4E0) = 0;
+    ((AuthAlarmPeer *)var_v1)->alarm0 = 0;
     return 0;
 }
 #endif
@@ -1025,14 +1025,14 @@ s32 func_00003514(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x4E4);
+    var_v1 = ((AuthAlarmArg *)arg0)->peer;
+    temp_a3 = ((AuthAlarmPeer *)var_v1)->flags;
     if (!(temp_a3 & 0x10)) {
-        M2C_FIELD(var_v1, s32 *, 0x4E4) = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x494);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((AuthAlarmPeer *)var_v1)->flags = (s32) (temp_a3 | 0x10);
+        sceKernelSendMbx(((AuthAlarmArg *)arg0)->ctx->mbx, var_v1 + 0x494);
+        var_v1 = ((AuthAlarmArg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x4D4) = 0;
+    ((AuthAlarmPeer *)var_v1)->alarm0 = 0;
     return 0;
 }
 #endif
@@ -1042,14 +1042,14 @@ s32 func_000035C4(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x4F0);
+    var_v1 = ((AuthAlarmArg *)arg0)->peer;
+    temp_a3 = ((AuthAlarmPeer *)var_v1)->flags;
     if (!(temp_a3 & 0x40)) {
-        M2C_FIELD(var_v1, s32 *, 0x4F0) = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x4D0);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((AuthAlarmPeer *)var_v1)->flags = (s32) (temp_a3 | 0x40);
+        sceKernelSendMbx(((AuthAlarmArg *)arg0)->ctx->mbx, var_v1 + 0x4D0);
+        var_v1 = ((AuthAlarmArg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x4E8) = 0;
+    ((AuthAlarmPeer *)var_v1)->alarm2 = 0;
     return 0;
 }
 #endif
@@ -1059,14 +1059,14 @@ s32 func_000035C4(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x4E4);
+    var_v1 = ((AuthAlarmArg *)arg0)->peer;
+    temp_a3 = ((AuthAlarmPeer *)var_v1)->flags;
     if (!(temp_a3 & 0x40)) {
-        M2C_FIELD(var_v1, s32 *, 0x4E4) = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x4C4);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((AuthAlarmPeer *)var_v1)->flags = (s32) (temp_a3 | 0x40);
+        sceKernelSendMbx(((AuthAlarmArg *)arg0)->ctx->mbx, var_v1 + 0x4C4);
+        var_v1 = ((AuthAlarmArg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x4DC) = 0;
+    ((AuthAlarmPeer *)var_v1)->alarm2 = 0;
     return 0;
 }
 #endif
@@ -1076,14 +1076,14 @@ s32 func_0000361C(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x4F0);
+    var_v1 = ((AuthAlarmArg *)arg0)->peer;
+    temp_a3 = ((AuthAlarmPeer *)var_v1)->flags;
     if (!(temp_a3 & 0x80)) {
-        M2C_FIELD(var_v1, s32 *, 0x4F0) = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x4B8);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((AuthAlarmPeer *)var_v1)->flags = (s32) (temp_a3 | 0x80);
+        sceKernelSendMbx(((AuthAlarmArg *)arg0)->ctx->mbx, var_v1 + 0x4B8);
+        var_v1 = ((AuthAlarmArg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x4E4) = 0;
+    ((AuthAlarmPeer *)var_v1)->alarm1 = 0;
     return 0;
 }
 #endif
@@ -1093,14 +1093,14 @@ s32 func_0000361C(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x4E4);
+    var_v1 = ((AuthAlarmArg *)arg0)->peer;
+    temp_a3 = ((AuthAlarmPeer *)var_v1)->flags;
     if (!(temp_a3 & 0x80)) {
-        M2C_FIELD(var_v1, s32 *, 0x4E4) = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x4AC);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((AuthAlarmPeer *)var_v1)->flags = (s32) (temp_a3 | 0x80);
+        sceKernelSendMbx(((AuthAlarmArg *)arg0)->ctx->mbx, var_v1 + 0x4AC);
+        var_v1 = ((AuthAlarmArg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x4D8) = 0;
+    ((AuthAlarmPeer *)var_v1)->alarm1 = 0;
     return 0;
 }
 #endif

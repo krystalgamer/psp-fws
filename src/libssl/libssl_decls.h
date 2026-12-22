@@ -4,6 +4,79 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SslMd5Ctx {
+    s32 A;
+    s32 B;
+    s32 C;
+    s32 D;
+    s32 Nl;
+    s32 Nh;
+    u32 data[16];
+    s32 num;
+} SslMd5Ctx;
+
+typedef struct SslBio {
+    void *method;
+    void *callback;
+    void *cb_arg;
+    s32 init;
+    s32 shutdown;
+    s32 flags;
+    s32 retry_reason;
+    s32 num;
+    void *ptr;
+} SslBio;
+
+typedef struct SslBufMem {
+    s32 length;
+    s32 data;
+    s32 max;
+} SslBufMem;
+
+typedef struct SslVtableOps {
+    void *unk0;
+    M2C_UNK (*op04)();
+    M2C_UNK (*op08)();
+    M2C_UNK (*op0C)();
+    M2C_UNK (*op10)();
+} SslVtableOps;
+
+typedef struct SslVtableHolder {
+    void *unk0;
+    void *unk4;
+    SslVtableOps *ops;
+} SslVtableHolder;
+
+typedef struct SslState3 {
+    s32 flags;
+    u8 pad4[0xB0];
+    s32 unkB4;
+    u8 padB8[0x58];
+    s32 unk110;
+} SslState3;
+
+typedef struct SslConn {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x1C];
+    s32 unk40;
+    SslBufMem *init_buf;
+    s32 init_num;
+    s32 init_off;
+    u8 pad50[0xC];
+    SslState3 *s3;
+    u8 pad60[0xA8];
+    s32 unk108;
+} SslConn;
+
+
 struct Unk_Unk_func_0000CD44_0_0 {
     u8 pad0[0x10];
     M2C_UNK (*unk10)(s32);

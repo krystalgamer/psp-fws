@@ -44,7 +44,7 @@ void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00000C60();
     if (r == 0) {
         {
-            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
             const u16 *text = (const u16 *) func_0000D230("msgnetconf_connecting", -1);
             VWStrLocal msg;
             msg.str.Assign(text);
@@ -95,7 +95,7 @@ void func_00004A44(paf::PhWidget *w)
     case (s32) 0x80410B03:
     case (s32) 0x80410D0C:
         {
-            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
             const u16 *text = (const u16 *) func_0000D230(D_0001D3A4, -1);
             VWStrLocal msg;
             msg.str.Assign(text);
@@ -105,7 +105,7 @@ void func_00004A44(paf::PhWidget *w)
         break;
     default:
         {
-            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
             const u16 *text = (const u16 *) func_0000D230(D_0001D3BC, -1);
             VWStrLocal msg;
             msg.str.Assign(text);

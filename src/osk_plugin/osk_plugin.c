@@ -380,10 +380,10 @@ void func_00000330(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_00000338(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 0x40) {
-        return M2C_FIELD(arg0, s32 *, 0x34) + (arg1 * 0x44);
+    if (((OskInputBox *)arg0)->unk0 != 0x40) {
+        return ((OskInputBox *)arg0)->unk34 + (arg1 * 0x44);
     }
-    return M2C_FIELD(arg0, s32 *, 0x34) + (arg1 * 0x34);
+    return ((OskInputBox *)arg0)->unk34 + (arg1 * 0x34);
 }
 #endif
 
@@ -459,9 +459,9 @@ void func_000003E4(void) {
     if (D_0000F164 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
+        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, (0x1C8 + LAYOUT_103_P4))));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -479,9 +479,9 @@ void func_000003E4(void) {
     if (D_00019840 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
+        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, (0x1D0 + LAYOUT_250_P8))));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -495,9 +495,9 @@ void func_000003E4(void) {
     if (D_00015F9C != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
+        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1CC)));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -1840,10 +1840,10 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000056D4);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000587C);
 
 s32 func_00005B64(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 0x40) {
-        return M2C_FIELD(arg0, s32 *, 0x34) + (arg1 * 0x44);
+    if (((OskInputBox *)arg0)->unk0 != 0x40) {
+        return ((OskInputBox *)arg0)->unk34 + (arg1 * 0x44);
     }
-    return M2C_FIELD(arg0, s32 *, 0x34) + (arg1 * 0x34);
+    return ((OskInputBox *)arg0)->unk34 + (arg1 * 0x34);
 }
 
 s32 func_00005BA4(OskWidget *w, s32 key, void *arg) {
@@ -1879,9 +1879,9 @@ void func_00005E8C(void) {
     if (D_0001CAB0 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
+        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage1B8));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -2151,7 +2151,7 @@ void func_00006344(void) {
     } else {
         temp_v0 = ((void *) paf::View::Find((char const*) (D_0001D580->unk10)));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage1B8));
         }
         paf::View::Unload((paf::View *) D_0001D580, 0);
     }
@@ -2561,9 +2561,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003FDC);
 
 void func_00004044(void) {
     if (D_000160F0 == 0) {
-        M2C_FIELD(D_00015F80, s32 *, 8) = 0;
-        M2C_FIELD(D_00015F80, s32 *, 4) = 0;
-        M2C_FIELD(D_00015F80, s32 *, 0xC) = 0;
+        ((OskInputBox *)D_00015F80)->unk8 = 0;
+        ((OskInputBox *)D_00015F80)->unk4 = 0;
+        ((OskInputBox *)D_00015F80)->unkC = 0;
     }
 }
 #endif
@@ -2696,50 +2696,50 @@ void func_000017EC(void) {
 
     temp_v0 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C08C)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_2 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C138)));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_2)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_2)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_3 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C148)));
     if (temp_v0_3 != NULL) {
-        M2C_FIELD(temp_v0_3, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_3, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_3)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_3)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_3))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_4 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C15C)));
     if (temp_v0_4 != NULL) {
-        M2C_FIELD(temp_v0_4, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_4, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_4)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_4)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_4))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_5 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C170)));
     if (temp_v0_5 != NULL) {
-        M2C_FIELD(temp_v0_5, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_5, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_5)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_5)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_5))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_6 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C188)));
     if (temp_v0_6 != NULL) {
-        M2C_FIELD(temp_v0_6, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_6, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_6)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_6)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_6))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_7 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C09C)));
     if (temp_v0_7 != NULL) {
-        M2C_FIELD(temp_v0_7, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_7, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_7)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_7)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_7))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_8 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C1A0)));
     if (temp_v0_8 != NULL) {
-        M2C_FIELD(temp_v0_8, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_8, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_8)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_8)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_8))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -3238,9 +3238,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000037C4);
 
 void func_0000382C(void) {
     if (D_00010450 == 0) {
-        M2C_FIELD(D_000102E0, s32 *, 8) = 0;
-        M2C_FIELD(D_000102E0, s32 *, 4) = 0;
-        M2C_FIELD(D_000102E0, s32 *, 0xC) = 0;
+        ((OskInputBox *)D_000102E0)->unk8 = 0;
+        ((OskInputBox *)D_000102E0)->unk4 = 0;
+        ((OskInputBox *)D_000102E0)->unkC = 0;
     }
 }
 #endif
@@ -3346,26 +3346,26 @@ void func_0000338C(void) {
     func_00001194();
     temp_v0 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_000118F4)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_2 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011908)));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_2)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_2)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_3 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011914)));
     if (temp_v0_3 != NULL) {
-        M2C_FIELD(temp_v0_3, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_3, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_3)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_3)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_3))->paf::PhWidget::UpdateCameras();
     }
     temp_v0_4 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011920)));
     if (temp_v0_4 != NULL) {
-        M2C_FIELD(temp_v0_4, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0_4, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)temp_v0_4)->unk1FE = 0;
+        ((OskWidgetRaw *)temp_v0_4)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_4))->paf::PhWidget::UpdateCameras();
     }
     ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011F64), 0, 1);
@@ -3388,26 +3388,26 @@ void func_000034C0(void)
     vsh::ShowButtonNavigation_Back(0);
     w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_000118F4);
     if (w != 0) {
-        M2C_FIELD(w, s8 *, 0x1FE) = 1;
-        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        ((OskWidgetRaw *)w)->unk1FE = 1;
+        ((OskWidgetRaw *)w)->unk1FF = 1;
         w->UpdateCameras();
     }
     w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011908);
     if (w != 0) {
-        M2C_FIELD(w, s8 *, 0x1FE) = 1;
-        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        ((OskWidgetRaw *)w)->unk1FE = 1;
+        ((OskWidgetRaw *)w)->unk1FF = 1;
         w->UpdateCameras();
     }
     w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011914);
     if (w != 0) {
-        M2C_FIELD(w, s8 *, 0x1FE) = 1;
-        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        ((OskWidgetRaw *)w)->unk1FE = 1;
+        ((OskWidgetRaw *)w)->unk1FF = 1;
         w->UpdateCameras();
     }
     w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011920);
     if (w != 0) {
-        M2C_FIELD(w, s8 *, 0x1FE) = 1;
-        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        ((OskWidgetRaw *)w)->unk1FE = 1;
+        ((OskWidgetRaw *)w)->unk1FF = 1;
         w->UpdateCameras();
     }
     D_0000F140->PageClose((const char *) &D_00011F64);
@@ -3665,7 +3665,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 #if FW_VERSION == 100
 void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
 {
-    u32 key = M2C_FIELD(e, u8 *, 8);
+    u32 key = ((OskEvent *)e)->key;
     s32 r = func_00006EF0(D_0000F144, key);
     paf::View *view = paf::View::Find(D_00011720);
 
@@ -3751,8 +3751,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005114);
 static inline void HideWidget4118(paf::View *v, const char *name) {
     paf::PhWidget *w = (paf::PhWidget *)v->FindWidget(name);
     if (w != 0) {
-        M2C_FIELD(w, s8 *, 0x1FE) = 0;
-        M2C_FIELD(w, s8 *, 0x1FF) = 0;
+        ((OskWidgetRaw *)w)->unk1FE = 0;
+        ((OskWidgetRaw *)w)->unk1FF = 0;
         w->UpdateCameras();
     }
 }
@@ -4868,7 +4868,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A064);
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_000079F0(void *arg0, s32 arg1) {
-    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4)), arg1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength()));
+    scePaf_D1EE972C(((OskInputBox *)arg0)->text, arg1, 0, ((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength()));
 }
 #endif
 
@@ -4956,7 +4956,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000B614);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000AB20(void *arg0, s32 arg1) {
-    func_0000B868(M2C_FIELD(arg0, s32 *, 8), arg1);
+    func_0000B868(((OskInputBox *)arg0)->unk8, arg1);
     return 1;
 }
 #endif
@@ -4988,25 +4988,25 @@ s32 func_0000AA0C(void *arg0) {
     s32 temp_v0_3;
     s32 temp_v1;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x480);
+    temp_v0 = ((OskInputBox *)arg0)->textLen;
     if (temp_v0 == 0) {
 
     } else if (func_00009FF0((s32) arg0, temp_v0 - 1) == 0) {
-        ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EraseText((unsigned int) (M2C_FIELD(arg0, s32 *, 0x480) - 1), 1);
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x480);
-        temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x47C);
+        ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EraseText((unsigned int) (((OskInputBox *)arg0)->textLen - 1), 1);
+        temp_v1 = ((OskInputBox *)arg0)->textLen;
+        temp_v0_2 = ((OskInputBox *)arg0)->curPos;
         if (temp_v0_2 >= temp_v1) {
-            M2C_FIELD(arg0, s32 *, 0x47C) = (s32) (temp_v0_2 - 1);
+            ((OskInputBox *)arg0)->curPos = (s32) (temp_v0_2 - 1);
         }
-        temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x488);
+        temp_v0_3 = ((OskInputBox *)arg0)->unk488;
         if (temp_v0_3 >= temp_v1) {
-            M2C_FIELD(arg0, s32 *, 0x488) = (s32) (temp_v0_3 - 1);
+            ((OskInputBox *)arg0)->unk488 = (s32) (temp_v0_3 - 1);
         }
-        M2C_FIELD(arg0, s32 *, 0x480) = (s32) (temp_v1 - 1);
-        ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::SetCurrentPos((unsigned int) (M2C_FIELD(arg0, s32 *, 0x47C)));
-        ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EnsureVisible();
-        M2C_FIELD(arg0, s32 *, 0x47C) = ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetCurrentPos());
-        func_0000AD68((s32) arg0, M2C_FIELD(arg0, s32 *, 0x470));
+        ((OskInputBox *)arg0)->textLen = (s32) (temp_v1 - 1);
+        ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::SetCurrentPos((unsigned int) (((OskInputBox *)arg0)->curPos));
+        ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EnsureVisible();
+        ((OskInputBox *)arg0)->curPos = ((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetCurrentPos());
+        func_0000AD68((s32) arg0, ((OskInputBox *)arg0)->unk470);
     }
     return 1;
 }
@@ -5127,8 +5127,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008408);
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_00008588(void *arg0) {
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -5138,7 +5138,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008588);
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_000085E0(void *arg0) {
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -5150,8 +5150,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000085E0);
 s32 func_00008618(void *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::EnsureVisible();
+    temp_s1 = ((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 #endif
@@ -5329,13 +5329,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000D284);
 s32 func_0000D318(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0);
+    temp_v0 = (s32)((OskStack *)arg0)->items;
     if (temp_v0 != 0) {
         sce_paf_private_free(temp_v0);
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((OskStack *)arg0)->items = 0;
     }
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
+    ((OskStack *)arg0)->count = 0;
+    ((OskStack *)arg0)->cap = 0;
     return 1;
 }
 
@@ -5351,16 +5351,16 @@ s32 func_0000D408(void *arg0) {
 
     var_a1 = 0;
     if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, u16 *, 4);
+        temp_v0 = ((OskStack *)arg0)->count;
         if (temp_v0 != 0) {
-            var_a1 = M2C_FIELD(((temp_v0 * 4) + M2C_FIELD(arg0, s32 *, 0)), s32 *, -4);
+            var_a1 = ((OskStack *)arg0)->items[temp_v0 - 1];
         }
     }
     return var_a1;
 }
 
 u16 func_0000D430(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 4);
+    return ((OskStack *)arg0)->count;
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000D438);
@@ -5564,7 +5564,7 @@ s32 func_0000DEB4(void *arg0) {
     s32 var_a1;
 
     var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) != 1) {
+    if (((OskInputBox *)arg0)->unk4 != 1) {
         func_0000D3A4(arg0 + 0x18);
         func_0000DD68((s32) arg0);
         func_0000DF88((s32) arg0);
@@ -5586,18 +5586,18 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E300);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E3A8);
 
 s32 func_0000E41C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((OskInputBox *)arg0)->unkC;
 }
 
 s32 func_0000E424(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((OskInputBox *)arg0)->unk10;
 }
 
 void func_0000E42C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+    ((OskInputBox *)arg0)->unk8 = (s32) ((OskQuad *)arg1)->unk0;
+    ((OskInputBox *)arg0)->unkC = (s32) ((OskQuad *)arg1)->unk4;
+    ((OskInputBox *)arg0)->unk10 = (s32) ((OskQuad *)arg1)->unk8;
+    ((OskInputBox *)arg0)->unk14 = (s32) ((OskQuad *)arg1)->unkC;
 }
 #endif
 
@@ -5607,13 +5607,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E450);
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000E450(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) ((M2C_FIELD(arg0, s32 *, 0x14) & 0xFFFF0000) | arg1);
+    ((OskInputBox *)arg0)->unk14 = (s32) ((((OskInputBox *)arg0)->unk14 & 0xFFFF0000) | arg1);
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 u16 func_0000E468(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 0x14);
+    return ((OskInputBox *)arg0)->unk14_u16;
 }
 #endif
 
@@ -5730,7 +5730,7 @@ s32 func_0000C800(struct Unk_func_0000C800_0 *arg0) {
     if (arg0 != NULL) {
         temp_v0 = arg0->unk4;
         if (temp_v0 != 0) {
-            var_a1 = M2C_FIELD(((temp_v0 * 4) + arg0->unk0), s32 *, -4);
+            var_a1 = ((s32 *)arg0->unk0)[temp_v0 - 1];
         }
     }
     return var_a1;

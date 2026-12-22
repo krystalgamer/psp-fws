@@ -4,6 +4,47 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceSysmemObj {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[2];
+    s8 unk12;
+    u8 pad13[0xF];
+    s8 unk22;
+    u8 pad23[0x2E];
+    s8 unk51;
+    u8 pad52[2];
+    s32 unk54;
+} SceSysmemObj;
+
+typedef struct SceSysmemBootInfo {
+    u8 pad0[0x68];
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+} SceSysmemBootInfo;
+
+typedef struct SceSysmemKdebugOps {
+    void *unk0;
+    s32 (*op04)();
+    s32 (*op08)();
+    s32 (*op0C)();
+    s32 (*op10)();
+    s32 (*op14)();
+    s32 (*op18)();
+    s32 (*op1C)(s32, void **, s32 *);
+    s32 (*op20)(s32, void **, s32 *);
+    s32 (*op24)(s32);
+} SceSysmemKdebugOps;
+
+typedef struct SceSysmemPtrPair {
+    M2C_UNK *first;
+    M2C_UNK *second;
+} SceSysmemPtrPair;
+
+
 #if FW_VERSION == 102 || FW_VERSION == 103
 #define func_000070E0 memchr
 #endif

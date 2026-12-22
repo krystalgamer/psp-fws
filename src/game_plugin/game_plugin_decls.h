@@ -4,6 +4,40 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct GpRbNode {
+    struct GpRbNode *parent;
+    struct GpRbNode *left;
+    struct GpRbNode *right;
+} GpRbNode;
+
+typedef struct GpEvent {
+    s32 unk0;
+    u16 code;
+    u16 pad6;
+    s32 unk8;
+    s32 param;
+} GpEvent;
+
+typedef struct GpIface {
+    void *unk0;
+    M2C_UNK (*op04)(M2C_UNK *, ...);
+    void *unk8;
+    M2C_UNK (*op0C)(M2C_UNK, M2C_UNK *, M2C_UNK, ...);
+    M2C_UNK (*op10)(M2C_UNK, void *);
+} GpIface;
+
+typedef struct GpPageMgr {
+    s32 unk0;
+    s32 view;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} GpPageMgr;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

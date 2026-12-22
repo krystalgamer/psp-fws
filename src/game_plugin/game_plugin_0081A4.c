@@ -133,47 +133,47 @@ INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_00008394);
 
 #if FW_VERSION < 282
 s32 func_000077D8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((GpPageMgr *)arg0)->view;
 }
 
 s32 func_000077E0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((GpPageMgr *)arg0)->unk8;
 }
 
 s32 func_000077E8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((GpPageMgr *)arg0)->unkC;
 }
 
 s32 func_000077F0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((GpPageMgr *)arg0)->unk10;
 }
 
 s32 func_000077F8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((GpPageMgr *)arg0)->unk14;
 }
 
 s32 func_00007800(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((GpPageMgr *)arg0)->unk18;
 }
 
 s32 func_00007808(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((GpPageMgr *)arg0)->unk1C;
 }
 
 void func_00007810(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00007834(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00007850(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_0000786C(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #else
 s32 func_00008458(struct Unk_func_00008458_0 *arg0) {

@@ -66,9 +66,9 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000670);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000007AC);
 
 void func_000008B0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((HvTriple *)arg0)->a = 0;
+    ((HvTriple *)arg0)->b = 0;
+    ((HvTriple *)arg0)->c = 0;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000008C0);
@@ -111,14 +111,14 @@ void func_0000020C(void *arg0) {
     void *temp_s1;
 
     temp_s1 = arg0 + 0x14;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000063C0;
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x10), 1, NULL);
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    ((HvThreadObj *)arg0)->vtable = &D_000063C0;
+    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
+    ((HvThreadObj *)arg0)->stopping = 1;
     ((paf::Cond *) ((s32) temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x10), 1);
+    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
     ((paf::Cond *) ((s32) temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x10));
+    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
@@ -128,14 +128,14 @@ void func_0000020C(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x14;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00005C40_v260;
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x10), 1, NULL);
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    ((HvThreadObj *)arg0)->vtable = &D_00005C40_v260;
+    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
+    ((HvThreadObj *)arg0)->stopping = 1;
     ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x10), 1);
+    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
     ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x10));
+    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
@@ -145,14 +145,14 @@ void func_00000290(void *arg0) {
     void *temp_s1;
 
     temp_s1 = arg0 + 0x14;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000063C0;
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x10), 1, NULL);
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    ((HvThreadObj *)arg0)->vtable = &D_000063C0;
+    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
+    ((HvThreadObj *)arg0)->stopping = 1;
     ((paf::Cond *) ((s32) temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x10), 1);
+    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
     ((paf::Cond *) ((s32) temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x10));
+    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
@@ -162,14 +162,14 @@ void func_00000290(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x14;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00005C40_v260;
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x10), 1, NULL);
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    ((HvThreadObj *)arg0)->vtable = &D_00005C40_v260;
+    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
+    ((HvThreadObj *)arg0)->stopping = 1;
     ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x10), 1);
+    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
     ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x10));
+    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
@@ -179,14 +179,14 @@ void func_00000314(void *arg0) {
     void *temp_s1;
 
     temp_s1 = arg0 + 0x14;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000063C0;
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x10), 1, NULL);
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    ((HvThreadObj *)arg0)->vtable = &D_000063C0;
+    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
+    ((HvThreadObj *)arg0)->stopping = 1;
     ((paf::Cond *) ((s32) temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x10), 1);
+    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
     ((paf::Cond *) ((s32) temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x10));
+    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
     operator delete((void *) (arg0));
 }
@@ -197,14 +197,14 @@ void func_00000314(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x14;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00005C40_v260;
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x10), 1, NULL);
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    ((HvThreadObj *)arg0)->vtable = &D_00005C40_v260;
+    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
+    ((HvThreadObj *)arg0)->stopping = 1;
     ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x10), 1);
+    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
     ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x10));
+    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
     operator delete((void *) (arg0));
 }
@@ -220,18 +220,18 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000408);
 s32 func_000004F4(void *arg0) {
     s32 var_v1;
 
-    var_v1 = M2C_FIELD(arg0, s32 *, 8);
+    var_v1 = ((HvThreadObj *)arg0)->state;
     if ((var_v1 & 1) == 0) {
         if (var_v1 & 2) {
             func_000015CC(3);
-            var_v1 = M2C_FIELD(arg0, s32 *, 8);
+            var_v1 = ((HvThreadObj *)arg0)->state;
         }
     } else {
         func_00001368();
-        var_v1 = M2C_FIELD(arg0, s32 *, 8);
+        var_v1 = ((HvThreadObj *)arg0)->state;
     }
     if ((var_v1 & 4) == 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((HvThreadObj *)arg0)->state = 0;
     } else {
         if (func_0000398C() >= 2) {
             func_00003A30(0);
@@ -240,7 +240,7 @@ s32 func_000004F4(void *arg0) {
             func_00000140();
         }
         vshReceivePowerCallback(2);
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((HvThreadObj *)arg0)->state = 0;
     }
     return 0;
 }
@@ -250,24 +250,24 @@ s32 func_000004F4(void *arg0) {
 s32 func_000004F4(void *arg0) {
     s32 var_v1;
 
-    var_v1 = M2C_FIELD(arg0, s32 *, 8);
+    var_v1 = ((HvThreadObj *)arg0)->state;
     if ((var_v1 & 1) == 0) {
         if (var_v1 & 2) {
             func_00001468(3);
-            var_v1 = M2C_FIELD(arg0, s32 *, 8);
+            var_v1 = ((HvThreadObj *)arg0)->state;
         }
     } else {
         func_00001368();
-        var_v1 = M2C_FIELD(arg0, s32 *, 8);
+        var_v1 = ((HvThreadObj *)arg0)->state;
     }
     if ((var_v1 & 4) == 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((HvThreadObj *)arg0)->state = 0;
     } else {
         if (func_0000398C() >= 2) {
             func_00001760();
         }
         vshReceivePowerCallback(2);
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((HvThreadObj *)arg0)->state = 0;
     }
     return 0;
 }
@@ -1009,18 +1009,18 @@ void func_00000770(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 330
 void func_00000C74(s32 arg0, s32 arg1) {
-    M2C_FIELD(&D_0000BAB4, s32 *, 0) = arg0;
-    M2C_FIELD(&D_0000BAB4, s32 *, 4) = arg1;
+    ((HvPair *)&D_0000BAB4)->first = arg0;
+    ((HvPair *)&D_0000BAB4)->second = arg1;
 }
 
 void func_00000C88(s32 arg0, s32 arg1) {
-    M2C_FIELD(&D_0000BAC4, s32 *, 0) = arg0;
-    M2C_FIELD(&D_0000BAC4, s32 *, 4) = arg1;
+    ((HvPair *)&D_0000BAC4)->first = arg0;
+    ((HvPair *)&D_0000BAC4)->second = arg1;
 }
 
 void func_00000C9C(s32 arg0, s32 arg1) {
-    M2C_FIELD(&D_0000BACC, s32 *, 0) = arg0;
-    M2C_FIELD(&D_0000BACC, s32 *, 4) = arg1;
+    ((HvPair *)&D_0000BACC)->first = arg0;
+    ((HvPair *)&D_0000BACC)->second = arg1;
 }
 #endif
 
@@ -1154,8 +1154,8 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (NULL));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (NULL));
     arg0->unk14 |= 0x20;
-    M2C_FIELD(&D_0000CC24, s32 *, 0) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
-    M2C_FIELD(&D_0000CC24, s32 *, 4) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0xA0);
+    ((HvPair *)&D_0000CC24)->first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
+    ((HvPair *)&D_0000CC24)->second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
 #endif
 
@@ -1169,8 +1169,8 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     arg0->unk14 |= 0x20;
-    M2C_FIELD(&D_0000ABD0, s32 *, 0) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
-    M2C_FIELD(&D_0000ABD0, s32 *, 4) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0xA0);
+    ((HvPair *)&D_0000ABD0)->first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
+    ((HvPair *)&D_0000ABD0)->second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
 #endif
 
@@ -1599,8 +1599,8 @@ s32 func_000006F4(void) {
 }
 
 void func_00000788(s32 arg0, s32 arg1) {
-    M2C_FIELD(&D_00006708, s32 *, 0) = arg0;
-    M2C_FIELD(&D_00006708, s32 *, 4) = arg1;
+    ((HvPair *)&D_00006708)->first = arg0;
+    ((HvPair *)&D_00006708)->second = arg1;
 }
 
 s32 func_0000079C(s32 arg0) {
@@ -1634,7 +1634,7 @@ void func_00000968(void *arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008F8), (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000924), (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000948), (void*) (0));
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x20);
+    ((HvThreadObj *)arg0)->flags14 = (s32) (((HvThreadObj *)arg0)->flags14 | 0x20);
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000A28);
@@ -1889,9 +1889,9 @@ void func_0000582C(s32 arg0) {
     s32 temp_a1;
     s32 temp_s0;
 
-    temp_s1 = M2C_FIELD(&D_0000CC70, M2C_UNK (**)(s32, s32, s32), 0);
+    temp_s1 = ((HvCbSlot *)&D_0000CC70)->fn;
     if (temp_s1 != NULL) {
-        temp_s0 = M2C_FIELD(&D_0000CC70, s32 *, 4);
+        temp_s0 = ((HvCbSlot *)&D_0000CC70)->arg;
         temp_a0 = func_000058DC(arg0);
         temp_a1 = D_0000CC3C + 1;
         D_0000CC3C = temp_a1;
@@ -1905,9 +1905,9 @@ void func_00005884(s32 arg0) {
     s32 temp_a1;
     s32 temp_s0;
 
-    temp_s1 = M2C_FIELD(&D_0000CC70, M2C_UNK (**)(s32, s32, s32), 0);
+    temp_s1 = ((HvCbSlot *)&D_0000CC70)->fn;
     if (temp_s1 != NULL) {
-        temp_s0 = M2C_FIELD(&D_0000CC70, s32 *, 4);
+        temp_s0 = ((HvCbSlot *)&D_0000CC70)->arg;
         temp_a0 = func_000058DC(arg0);
         temp_a1 = D_0000CC3C - 1;
         D_0000CC3C = temp_a1;
@@ -1918,8 +1918,8 @@ void func_00005884(s32 arg0) {
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000058DC);
 
 void func_0000593C(s32 arg0, s32 arg1) {
-    M2C_FIELD(&D_0000CC70, s32 *, 0) = arg0;
-    M2C_FIELD(&D_0000CC70, s32 *, 4) = arg1;
+    ((HvPair *)&D_0000CC70)->first = arg0;
+    ((HvPair *)&D_0000CC70)->second = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00005950);

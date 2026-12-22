@@ -366,12 +366,12 @@ void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 void func_000063F0(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((OskInputBox *)arg0)->unk8;
     if (temp_v0 != 0) {
         operator delete((void *) (temp_v0));
     }
     func_0000967C();
-    scePaf_F93D4E1F(M2C_FIELD(arg0, s32 *, 0x420));
+    scePaf_F93D4E1F(((OskInputBox *)arg0)->unk420);
 }
 
 OskEdit::~OskEdit() {
@@ -400,7 +400,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000064E0);
 
 s32 func_000065EC(OskEdit *o) {
     if (o->unk41C != 0) {
-        if ((M2C_FIELD(o->text418, u32 *, 0x10) >> 12) & 1) {
+        if ((((OskWidgetRaw *)o->text418)->flags10 >> 12) & 1) {
             return -1;
         }
         o->unk41C = 0;
@@ -795,19 +795,19 @@ void func_00008408(OskEdit *o, s32 mode)
 }
 
 void func_00008588(void *arg0) {
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
 }
 
 void func_000085E0(void *arg0) {
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
 }
 
 s32 func_00008618(void *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
-    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::EnsureVisible();
+    temp_s1 = ((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 

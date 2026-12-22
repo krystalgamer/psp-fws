@@ -4,6 +4,32 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceAtracCtx {
+    s32 codecType;
+    s32 unk4;
+    u32 frameSize;
+    u32 dataOffset;
+    u32 unk10;
+    u32 unk14;
+    s32 loopStart;
+    u32 loopEnd;
+    s32 unk20;
+    s32 loopCount;
+    u32 decodePos;
+    u32 unk2C;
+    u32 endSample;
+    s32 bufState;
+    s32 readState;
+    u32 curSize;
+    u8 *buf1;
+    u32 buf1Size;
+    u32 buf1Pos;
+    s32 buf2;
+    u32 buf2Size;
+    s32 buf2Pos;
+} SceAtracCtx;
+
+
 
 s32 func_00001054(u8 *arg0);
 u8 *func_00001140(u8 *arg0, u32 arg1, u32 arg2, s32 arg3);

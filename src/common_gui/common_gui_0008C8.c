@@ -142,7 +142,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E24);
 
 #if FW_VERSION == 100
 void func_00000E54(CgPageSwitch *p) {
-    paf::PhWidget *w = M2C_FIELD(*(void **) p, paf::PhWidget **, 0x84);
+    paf::PhWidget *w = (paf::PhWidget *)((CgObj *)(*(void **)p))->widget84;
     if (w != 0) {
         w->SetTimeout(0, 0.0f, 0, 0);
     }
@@ -186,7 +186,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000F04);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00000F4C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+    ((CgObj *)arg0)->unk24 = arg1;
 }
 #endif
 
@@ -206,7 +206,7 @@ s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 typ
         view->PageOpen(page, 0, 0);
         paf::PhWidget *w = (paf::PhWidget *) view->FindWidget(page);
         if (w != 0) {
-            s32 plane = M2C_FIELD(w, s32 *, 0x1D0);
+            s32 plane = ((CgObj *)w)->plane1D0;
             return func_00001100(plane, (s32) view, (s32) page, msg, type, cb, a5, a6, 0, a7, a8, 0.0f);
         }
     }
@@ -303,7 +303,7 @@ CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg) {
     D_00006300 = -1;
     c->box = scePaf_6840D208(plane, msg, 2, 0, (void *) func_00000E24, D_00006294, (void *) func_00000E54, 0, c, 0.0f);
     c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
-    paf::PhWidget *w = M2C_FIELD(c->box, paf::PhWidget **, 0x84);
+    paf::PhWidget *w = (paf::PhWidget *)((CgObj *)c->box)->widget84;
     if (w != 0) {
         w->SetTimeout(0, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000F04, c);
     }
@@ -349,14 +349,14 @@ s32 sceVshCommonGui_37296C55(void **arg0) {
     temp_a0 = *arg0;
     var_v0 = 0;
     if (temp_a0 != NULL) {
-        var_v0 = M2C_FIELD(temp_a0, s32 *, 0x84);
+        var_v0 = (s32)((CgObj *)temp_a0)->widget84;
     }
     return var_v0;
 }
 
 void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+    ((CgObj *)arg0)->unk14 = arg2;
+    ((CgObj *)arg0)->unkC = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_2025D016);
@@ -380,7 +380,7 @@ CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32
         scePaf_6741C662(c->box, 0.0f, -56.0f);
         break;
     }
-    paf::PhWidget *w = M2C_FIELD(c->box, paf::PhWidget **, 0x84);
+    paf::PhWidget *w = (paf::PhWidget *)((CgObj *)c->box)->widget84;
     if (w != 0) {
         w->SetTimeout(0, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000F04, c);
     }

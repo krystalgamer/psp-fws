@@ -2404,16 +2404,16 @@ void func_00003C04(void *arg0) {
     var_s1 = 0;
     if (arg0 != NULL) {
         temp_a0 = sceKernelSuspendDispatchThread();
-        if ((M2C_FIELD(arg0, s32 *, 4) == 0) && (M2C_FIELD(arg0, s32 *, 0x2C) != 1)) {
-            M2C_FIELD(arg0, s32 *, 0x2C) = 1;
+        if ((((SceHttpConnObj *)arg0)->state == 0) && (((SceHttpConnObj *)arg0)->sockOrFlag != 1)) {
+            ((SceHttpConnObj *)arg0)->sockOrFlag = 1;
             var_s1 = 1;
         }
         sceKernelResumeDispatchThread(temp_a0);
         if (var_s1 == 1) {
-            _sceHttpFreeInternal(M2C_FIELD(arg0, void **, 0x24));
-            M2C_FIELD(arg0, void **, 0x24) = NULL;
-            if (M2C_FIELD(arg0, s32 *, 0x2C) == var_s1) {
-                M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+            _sceHttpFreeInternal(((SceHttpConnObj *)arg0)->data);
+            ((SceHttpConnObj *)arg0)->data = NULL;
+            if (((SceHttpConnObj *)arg0)->sockOrFlag == var_s1) {
+                ((SceHttpConnObj *)arg0)->sockOrFlag = 0;
             }
         }
     }
@@ -2425,10 +2425,10 @@ s32 func_00003C90(void *arg0) {
 
     var_s1 = 0;
     temp_a0 = sceKernelSuspendDispatchThread();
-    if (M2C_FIELD(arg0, s32 *, 0x2C) == 1) {
+    if (((SceHttpConnObj *)arg0)->sockOrFlag == 1) {
         var_s1 = -1;
     } else {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+        ((SceHttpConnObj *)arg0)->state = (s32) (((SceHttpConnObj *)arg0)->state + 1);
     }
     sceKernelResumeDispatchThread(temp_a0);
     return var_s1;
@@ -2436,7 +2436,7 @@ s32 func_00003C90(void *arg0) {
 
 void func_00003CEC(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - 1);
+        ((SceHttpConnObj *)arg0)->state = (s32) (((SceHttpConnObj *)arg0)->state - 1);
     }
 }
 
@@ -2444,8 +2444,8 @@ void func_00003D08(void *arg0) {
     void *temp_a1;
 
     if (arg0 != NULL) {
-        temp_a1 = M2C_FIELD(arg0, void **, 0x28);
-        M2C_FIELD(temp_a1, s32 *, 0x24) = (s32) (M2C_FIELD(temp_a1, s32 *, 0x24) - 1);
+        temp_a1 = ((SceHttpConnObj *)arg0)->parent;
+        ((SceHttpParent *)temp_a1)->count = (s32) (((SceHttpParent *)temp_a1)->count - 1);
     }
 }
 #endif
@@ -3636,16 +3636,16 @@ void func_00006380(SceHttpConn *con) {
 
 #if FW_VERSION < 150
 void func_0000646C(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    if (M2C_FIELD(arg0, s32 *, 4) != 1) {
-        sceNetInetSend(M2C_FIELD(arg0, s32 *, 0x24), arg1, arg2, arg3);
+    if (((SceHttpConnObj *)arg0)->state != 1) {
+        sceNetInetSend((s32)((SceHttpConnObj *)arg0)->data, arg1, arg2, arg3);
     } else {
         func_0000B598(arg0);
     }
 }
 
 s32 func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    if (M2C_FIELD(arg0, s32 *, 4) != 1) {
-        return sceNetInetRecv(M2C_FIELD(arg0, s32 *, 0x24), arg1, arg2, arg3);
+    if (((SceHttpConnObj *)arg0)->state != 1) {
+        return sceNetInetRecv((s32)((SceHttpConnObj *)arg0)->data, arg1, arg2, arg3);
     } else {
         return func_0000B484((s32) arg0, (s32) arg1, (s32) arg2);
     }
@@ -4638,18 +4638,18 @@ void func_000050F4(void *arg0) {
     var_s1 = arg0;
     if (arg0 != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_s1, s32 *, 0);
+            temp_v1 = ((SceHttpHdrNode *)var_s1)->unk0;
             if (temp_v1 != 0) {
                 func_00006388(temp_v1);
-                M2C_FIELD(var_s1, s32 *, 0) = 0;
+                ((SceHttpHdrNode *)var_s1)->unk0 = 0;
             }
-            temp_v1_2 = M2C_FIELD(var_s1, s32 *, 4);
+            temp_v1_2 = ((SceHttpHdrNode *)var_s1)->unk4;
             if (temp_v1_2 != 0) {
                 func_00006388(temp_v1_2);
-                M2C_FIELD(var_s1, s32 *, 4) = 0;
+                ((SceHttpHdrNode *)var_s1)->unk4 = 0;
             }
-            temp_s0 = M2C_FIELD(var_s1, void **, 8);
-            M2C_FIELD(var_s1, void **, 8) = NULL;
+            temp_s0 = ((SceHttpHdrNode *)var_s1)->next;
+            ((SceHttpHdrNode *)var_s1)->next = NULL;
             temp_a0 = var_s1;
             var_s1 = temp_s0;
             func_00006388((s32) temp_a0);
@@ -4909,35 +4909,35 @@ void func_00009DA0(void *arg0) {
     s32 temp_a0_5;
     s32 temp_a0_6;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
+    temp_a0 = ((SceHttpHdrNode *)arg0)->unk10;
     if (temp_a0 != 0) {
         func_00006388(temp_a0);
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        ((SceHttpHdrNode *)arg0)->unk10 = 0;
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_a0_2 = ((SceHttpHdrNode *)arg0)->unk14;
     if (temp_a0_2 != 0) {
         func_00006388(temp_a0_2);
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        ((SceHttpHdrNode *)arg0)->unk14 = 0;
     }
-    temp_a0_3 = M2C_FIELD(arg0, s32 *, 8);
+    temp_a0_3 = (s32)((SceHttpHdrNode *)arg0)->next;
     if (temp_a0_3 != 0) {
         func_00006388(temp_a0_3);
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((SceHttpHdrNode *)arg0)->next = 0;
     }
-    temp_a0_4 = M2C_FIELD(arg0, s32 *, 0);
+    temp_a0_4 = ((SceHttpHdrNode *)arg0)->unk0;
     if (temp_a0_4 != 0) {
         func_00006388(temp_a0_4);
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((SceHttpHdrNode *)arg0)->unk0 = 0;
     }
-    temp_a0_5 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_a0_5 = ((SceHttpHdrNode *)arg0)->unkC;
     if (temp_a0_5 != 0) {
         func_00006388(temp_a0_5);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        ((SceHttpHdrNode *)arg0)->unkC = 0;
     }
-    temp_a0_6 = M2C_FIELD(arg0, s32 *, 4);
+    temp_a0_6 = ((SceHttpHdrNode *)arg0)->unk4;
     if (temp_a0_6 != 0) {
         func_00006388(temp_a0_6);
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        ((SceHttpHdrNode *)arg0)->unk4 = 0;
     }
 }
 #endif
@@ -5378,19 +5378,19 @@ void func_000097A4(SceHttpConn *arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x48);
+    temp_v1 = ((SceHttpConnObj *)arg0)->ssl_v2;
     if (temp_v1 != 0) {
         SSL_shutdown(temp_v1);
-        SSL_clear(M2C_FIELD(arg0, s32 *, 0x48));
-        SSL_set_session(M2C_FIELD(arg0, s32 *, 0x48), 0);
-        SSL_set_bio(M2C_FIELD(arg0, s32 *, 0x48), 0, 0);
-        SSL_free(M2C_FIELD(arg0, s32 *, 0x48));
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        SSL_clear(((SceHttpConnObj *)arg0)->ssl_v2);
+        SSL_set_session(((SceHttpConnObj *)arg0)->ssl_v2, 0);
+        SSL_set_bio(((SceHttpConnObj *)arg0)->ssl_v2, 0, 0);
+        SSL_free(((SceHttpConnObj *)arg0)->ssl_v2);
+        ((SceHttpConnObj *)arg0)->ssl_v2 = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x4C);
+    temp_v1_2 = ((SceHttpConnObj *)arg0)->bio_v2;
     if (temp_v1_2 != 0) {
         SSL_CTX_free(temp_v1_2);
-        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        ((SceHttpConnObj *)arg0)->bio_v2 = 0;
     }
 }
 #endif
@@ -5400,19 +5400,19 @@ void func_000097A4(SceHttpConn *arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x40);
+    temp_v1 = ((SceHttpConnObj *)arg0)->ssl;
     if (temp_v1 != 0) {
         SSL_shutdown(temp_v1);
-        SSL_clear(M2C_FIELD(arg0, s32 *, 0x40));
-        SSL_set_session(M2C_FIELD(arg0, s32 *, 0x40), 0);
-        SSL_set_bio(M2C_FIELD(arg0, s32 *, 0x40), 0, 0);
-        SSL_free(M2C_FIELD(arg0, s32 *, 0x40));
-        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        SSL_clear(((SceHttpConnObj *)arg0)->ssl);
+        SSL_set_session(((SceHttpConnObj *)arg0)->ssl, 0);
+        SSL_set_bio(((SceHttpConnObj *)arg0)->ssl, 0, 0);
+        SSL_free(((SceHttpConnObj *)arg0)->ssl);
+        ((SceHttpConnObj *)arg0)->ssl = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x44);
+    temp_v1_2 = ((SceHttpConnObj *)arg0)->bio;
     if (temp_v1_2 != 0) {
         SSL_CTX_free(temp_v1_2);
-        M2C_FIELD(arg0, s32 *, 0x44) = 0;
+        ((SceHttpConnObj *)arg0)->bio = 0;
     }
 }
 #endif
@@ -5445,7 +5445,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009AC0);
 s32 func_0000B598(void *arg0) {
     s32 var_v0;
 
-    var_v0 = SSL_write(M2C_FIELD(arg0, s32 *, 0x40));
+    var_v0 = SSL_write(((SceHttpConnObj *)arg0)->ssl);
     if (var_v0 < 0) {
         var_v0 = 0x80431075;
     }
@@ -5602,9 +5602,9 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000584C);
 s32 func_00005CAC(SceHttpReq *req) {
     s32 ret;
 
-    if (M2C_FIELD(req, s32 *, 0xDC) != 0) {
-        ret = func_000092D4(M2C_FIELD(req, u8 **, 0x84), M2C_FIELD(req, u32 *, 0x3C),
-                            M2C_FIELD(M2C_FIELD(req, void **, 0x188), u8 **, 0x34), M2C_FIELD(req, u8 **, 0x78));
+    if (((SceHttpReqObj *)req)->unkDC != 0) {
+        ret = func_000092D4(((SceHttpReqObj *)req)->unk84, ((SceHttpReqObj *)req)->unk3C,
+                            ((SceHttpReqObj *)req)->sub->unk34, ((SceHttpReqObj *)req)->unk78);
         if (ret == 0x80431022)
             func_00009A38();
         func_0000BF98(req);
@@ -6712,16 +6712,16 @@ void func_00007D38(void *arg0) {
     var_s1 = 0;
     if (arg0 != NULL) {
         temp_a0 = func_0000CD48();
-        if ((M2C_FIELD(arg0, s32 *, 4) == 0) && (M2C_FIELD(arg0, s32 *, 0x2C) != 1)) {
-            M2C_FIELD(arg0, s32 *, 0x2C) = 1;
+        if ((((SceHttpConnObj *)arg0)->state == 0) && (((SceHttpConnObj *)arg0)->sockOrFlag != 1)) {
+            ((SceHttpConnObj *)arg0)->sockOrFlag = 1;
             var_s1 = 1;
         }
         func_0000CD64(temp_a0);
         if (var_s1 == 1) {
-            func_00006388(M2C_FIELD(arg0, void **, 0x24));
-            M2C_FIELD(arg0, void **, 0x24) = NULL;
-            if (M2C_FIELD(arg0, s32 *, 0x2C) == var_s1) {
-                M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+            func_00006388(((SceHttpConnObj *)arg0)->data);
+            ((SceHttpConnObj *)arg0)->data = NULL;
+            if (((SceHttpConnObj *)arg0)->sockOrFlag == var_s1) {
+                ((SceHttpConnObj *)arg0)->sockOrFlag = 0;
             }
         }
     }
@@ -6784,10 +6784,10 @@ s32 func_00008304(void *arg0) {
 
     var_s1 = 0;
     temp_a0 = func_0000CD48();
-    if (M2C_FIELD(arg0, s32 *, 0x2C) == 1) {
+    if (((SceHttpConnObj *)arg0)->sockOrFlag == 1) {
         var_s1 = -1;
     } else {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+        ((SceHttpConnObj *)arg0)->state = (s32) (((SceHttpConnObj *)arg0)->state + 1);
     }
     func_0000CD64(temp_a0);
     return var_s1;
@@ -6809,7 +6809,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000E2DC);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00008360(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - 1);
+        ((SceHttpConnObj *)arg0)->state = (s32) (((SceHttpConnObj *)arg0)->state - 1);
     }
 }
 
@@ -6907,8 +6907,8 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00008AB8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00008AB8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    if (M2C_FIELD(arg0, s32 *, 4) != 1) {
-        return sceNetInetRecv(M2C_FIELD(arg0, s32 *, 0x2C), arg1, arg2, arg3);
+    if (((SceHttpConnObj *)arg0)->state != 1) {
+        return sceNetInetRecv(((SceHttpConnObj *)arg0)->sockOrFlag, arg1, arg2, arg3);
     }
     return func_00005004((s32) arg0, (s32) arg1, (s32) arg2);
 }
@@ -7042,8 +7042,8 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00008F68);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00008F68(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    if (M2C_FIELD(arg0, s32 *, 4) != 1) {
-        sceNetInetSend(M2C_FIELD(arg0, s32 *, 0x2C), arg1, arg2, arg3);
+    if (((SceHttpConnObj *)arg0)->state != 1) {
+        sceNetInetSend(((SceHttpConnObj *)arg0)->sockOrFlag, arg1, arg2, arg3);
     } else {
         func_000050DC((s32) arg0);
     }
@@ -7304,25 +7304,25 @@ void func_0000AAAC(void *arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x64);
+    temp_v1 = ((SceHttpConnObj *)arg0)->unk64;
     if (temp_v1 != 0) {
         FreeHttpHederList(temp_v1);
-        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+        ((SceHttpConnObj *)arg0)->unk64 = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x30);
+    temp_v1_2 = ((SceHttpConnObj *)arg0)->unk30;
     if (temp_v1_2 != 0) {
         func_00006388(temp_v1_2);
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        ((SceHttpConnObj *)arg0)->unk30 = 0;
     }
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x34);
+    temp_a1 = ((SceHttpConnObj *)arg0)->unk34;
     if (temp_a1 != 0) {
         func_00006388(temp_a1);
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        ((SceHttpConnObj *)arg0)->unk34 = 0;
     }
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x38);
+    temp_a2 = ((SceHttpConnObj *)arg0)->unk38;
     if (temp_a2 != 0) {
         func_00006388(temp_a2);
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+        ((SceHttpConnObj *)arg0)->unk38 = 0;
     }
 }
 #endif
@@ -7455,15 +7455,15 @@ void func_0000B560(void *arg0, void *arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x24);
+    temp_v0 = (s32)((SceHttpConnObj *)arg0)->data;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg1, s32 *, 0x2C) = temp_v0;
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((SceHttpConnObj *)arg1)->sockOrFlag = temp_v0;
+        ((SceHttpConnObj *)arg0)->data = 0;
     }
-    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x28);
+    temp_v0_2 = (s32)((SceHttpConnObj *)arg0)->parent;
     if (temp_v0_2 != 0) {
-        M2C_FIELD(arg1, s32 *, 0x30) = temp_v0_2;
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        ((SceHttpConnObj *)arg1)->unk30 = temp_v0_2;
+        ((SceHttpConnObj *)arg0)->parent = 0;
     }
 }
 
@@ -7645,10 +7645,10 @@ s32 sceHttpInitCache(u32 arg0) {
     s32 var_a1;
 
     var_a1 = 0x80431020;
-    if (M2C_FIELD(&D_0000F590, s32 *, 0) != 1) {
-        M2C_FIELD(&D_0000F590, s32 *, 0) = 1;
+    if (((SceHttpGlobal *)&D_0000F590)->inited != 1) {
+        ((SceHttpGlobal *)&D_0000F590)->inited = 1;
         var_a1 = 0;
-        M2C_FIELD(&D_0000F590, u32 *, 8) = arg0;
+        ((SceHttpGlobal *)&D_0000F590)->maxMem = arg0;
     }
     return var_a1;
 }
@@ -7792,8 +7792,8 @@ void func_0000BAF8(void *arg0) {
     void *temp_a1;
 
     if (arg0 != NULL) {
-        temp_a1 = M2C_FIELD(arg0, void **, 0x28);
-        M2C_FIELD(temp_a1, s32 *, 0x24) = (s32) (M2C_FIELD(temp_a1, s32 *, 0x24) - 1);
+        temp_a1 = ((SceHttpConnObj *)arg0)->parent;
+        ((SceHttpParent *)temp_a1)->count = (s32) (((SceHttpParent *)temp_a1)->count - 1);
     }
 }
 #endif

@@ -4,6 +4,34 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct CgIfaceOps {
+    u8 pad0[0x3C];
+    M2C_UNK (*op3C)();
+    s32 (*op40)();
+    u8 pad44[0xC];
+    M2C_UNK (*op50)();
+    M2C_UNK (*op54)();
+    u8 pad58[0x14];
+    M2C_UNK (*op6C)();
+} CgIfaceOps;
+
+typedef struct CgObj {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 pad1C[8];
+    s32 unk24;
+    u8 pad28[0x5C];
+    void *widget84;
+    u8 pad88[0x148];
+    s32 plane1D0;
+} CgObj;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

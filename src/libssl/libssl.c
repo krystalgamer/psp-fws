@@ -236,11 +236,11 @@ void *func_00003458(void) {
     temp_v0 = CRYPTO_malloc(0x14);
     var_v0 = NULL;
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0) = 0;
-        M2C_FIELD(temp_v0, s32 *, 4) = 0;
-        M2C_FIELD(temp_v0, s32 *, 8) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 1;
+        ((SslConn *)temp_v0)->unk0 = 0;
+        ((SslConn *)temp_v0)->unk4 = 0;
+        ((SslConn *)temp_v0)->unk8 = 0;
+        ((SslConn *)temp_v0)->unkC = 0;
+        ((SslConn *)temp_v0)->unk10 = 1;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -265,8 +265,8 @@ s32 func_000034E4(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_00029D1C((s32) arg0, 0, 0x10C);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    ((SslConn *)arg0)->unk0 = 0;
+    ((SslConn *)arg0)->unk108 = 0;
     return temp_v0;
 }
 
@@ -419,12 +419,12 @@ void *func_0000546C(void) {
 s32 func_000054B4(void *arg0) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SslConn *)arg0)->unk0 = 0;
+    ((SslConn *)arg0)->unk8 = 0;
     func_00003440((s32) (arg0 + 0xC));
     func_00003440((s32) (arg0 + 0x20));
     temp_v0 = func_00003440((s32) (arg0 + 0x34));
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    ((SslConn *)arg0)->init_off = 0;
     return temp_v0;
 }
 
@@ -608,13 +608,13 @@ INCLUDE_ASM("nonmatchings/libssl", func_0000B2D0);
 INCLUDE_ASM("nonmatchings/libssl", func_0000B298);
 #else
 void func_0000B298(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0x67452301;
-    M2C_FIELD(arg0, s32 *, 4) = 0xEFCDAB89;
-    M2C_FIELD(arg0, s32 *, 8) = 0x98BADCFE;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0x10325476;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    ((SslMd5Ctx *)arg0)->A = 0x67452301;
+    ((SslMd5Ctx *)arg0)->B = 0xEFCDAB89;
+    ((SslMd5Ctx *)arg0)->C = 0x98BADCFE;
+    ((SslMd5Ctx *)arg0)->D = 0x10325476;
+    ((SslMd5Ctx *)arg0)->Nl = 0;
+    ((SslMd5Ctx *)arg0)->Nh = 0;
+    ((SslMd5Ctx *)arg0)->num = 0;
     func_00029D1C((s32) (arg0 + 0x18), 0, 0x40);
 }
 #endif
@@ -1199,8 +1199,8 @@ s32 func_000111C4(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 0);
+    if (((SslConn *)arg0)->unk4 != 0) {
+        var_v1 = ((SslConn *)arg0)->unk0;
     }
     return var_v1;
 }
@@ -1300,7 +1300,7 @@ void BIO_set_retry_write(struct Unk_sceSsl_lib_067173A8_0 *arg0) {
 INCLUDE_ASM("nonmatchings/libssl", func_000129DC);
 #else
 void func_000129DC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) & ~arg1);
+    ((SslBio *)arg0)->flags = (s32) (((SslBio *)arg0)->flags & ~arg1);
 }
 #endif
 
@@ -1308,8 +1308,8 @@ void func_000129DC(void *arg0, s32 arg1) {
 s32 BIO_clear_retry_flags(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = __builtin_allegrex_ins(M2C_FIELD(arg0, s32 *, 0x14), 0, 0, 4);
-    M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
+    temp_v0 = __builtin_allegrex_ins(((SslBio *)arg0)->flags, 0, 0, 4);
+    ((SslBio *)arg0)->flags = temp_v0;
     return temp_v0;
 }
 #endif
@@ -1318,8 +1318,8 @@ s32 BIO_clear_retry_flags(s32 arg0) {
 s32 BIO_clear_retry_flags(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14) & ~0xF;
-    M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
+    temp_v0 = ((SslBio *)arg0)->flags & ~0xF;
+    ((SslBio *)arg0)->flags = temp_v0;
     return temp_v0;
 }
 #endif
@@ -1463,7 +1463,7 @@ s32 func_00012FFC(void *arg0, void *arg1, u32 arg2) {
 
     var_s1 = 0;
     if (arg1 != NULL) {
-        var_s1 = sceNetInetRecv(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2, 0);
+        var_s1 = sceNetInetRecv(((SslBio *)arg0)->num, arg1, arg2, 0);
         BIO_clear_retry_flags((s32) arg0);
     }
     return var_s1;
@@ -2285,14 +2285,14 @@ INCLUDE_ASM("nonmatchings/libssl", func_00017120);
 s32 func_00017120(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00003368(M2C_FIELD(arg0, s32 *, 0xC)) + 7;
+    temp_v0 = func_00003368(((SslConn *)arg0)->unkC) + 7;
     return (s32) (temp_v0 + ((u32) (temp_v0 >> 0x1F) >> 0x1D)) >> 3;
 }
 #endif
 
 #if FW_VERSION >= 271
 void func_00017150(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 4)();
+    ((SslVtableHolder *)arg3)->ops->op04();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_00017150);
@@ -2300,7 +2300,7 @@ INCLUDE_ASM("nonmatchings/libssl", func_00017150);
 
 #if FW_VERSION >= 271
 void func_00017174(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 0xC)();
+    ((SslVtableHolder *)arg3)->ops->op0C();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_00017174);
@@ -2308,7 +2308,7 @@ INCLUDE_ASM("nonmatchings/libssl", func_00017174);
 
 #if FW_VERSION >= 271
 void func_00017198(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 0x10)();
+    ((SslVtableHolder *)arg3)->ops->op10();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_00017198);
@@ -2316,7 +2316,7 @@ INCLUDE_ASM("nonmatchings/libssl", func_00017198);
 
 #if FW_VERSION >= 271
 void func_000171BC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 8)();
+    ((SslVtableHolder *)arg3)->ops->op08();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_000171BC);
@@ -3086,16 +3086,16 @@ void *func_0001E828(void) {
     temp_v0 = CRYPTO_malloc(0x24);
     var_v1 = NULL;
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0) = 0;
+        ((SslConn *)temp_v0)->unk0 = 0;
         var_v1 = temp_v0;
-        M2C_FIELD(temp_v0, s32 *, 4) = 0;
-        M2C_FIELD(temp_v0, s32 *, 8) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x14) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x18) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
+        ((SslConn *)temp_v0)->unk4 = 0;
+        ((SslConn *)temp_v0)->unk8 = 0;
+        ((SslConn *)temp_v0)->unkC = 0;
+        ((SslConn *)temp_v0)->unk10 = 0;
+        ((SslConn *)temp_v0)->unk14 = 0;
+        ((SslConn *)temp_v0)->unk18 = 0;
+        ((SslConn *)temp_v0)->unk1C = 0;
+        ((SslConn *)temp_v0)->unk20 = 0;
     }
     return var_v1;
 }
@@ -3353,15 +3353,15 @@ s32 func_00022B14(void *arg0, s32 arg1) {
     s32 temp_v0_2;
     s32 var_a0;
 
-    temp_v0 = func_00021B9C((s32) arg0, arg1, M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), s32 *, 4) + M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x48));
-    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x48);
+    temp_v0 = func_00021B9C((s32) arg0, arg1, ((SslConn *)arg0)->init_buf->data + ((SslConn *)arg0)->init_off, ((SslConn *)arg0)->init_num);
+    temp_v0_2 = ((SslConn *)arg0)->init_num;
     var_a0 = 1;
     if (temp_v0 != temp_v0_2) {
         var_a0 = -1;
         if (temp_v0 >= 0) {
-            M2C_FIELD(arg0, s32 *, 0x48) = (s32) (temp_v0_2 - temp_v0);
+            ((SslConn *)arg0)->init_num = (s32) (temp_v0_2 - temp_v0);
             var_a0 = 0;
-            M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (M2C_FIELD(arg0, s32 *, 0x4C) + temp_v0);
+            ((SslConn *)arg0)->init_off = (s32) (((SslConn *)arg0)->init_off + temp_v0);
         }
     }
     return var_a0;
@@ -3842,8 +3842,8 @@ s32 func_0002643C(void *arg0) {
     s32 var_a1;
 
     var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 0xF1) {
-        var_a1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), s32 *, 0xB4);
+    if (((SslConn *)arg0)->unk40 != 0xF1) {
+        var_a1 = ((SslConn *)arg0)->s3->unkB4;
     }
     return var_a1;
 }
@@ -3977,11 +3977,11 @@ s32 func_000274A8(void *arg0) {
     void *temp_a0;
 
     var_v1 = 1;
-    if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-        temp_a0 = M2C_FIELD(arg0, void **, 0x5C);
+    if (((SslConn *)arg0)->unk20 != 0) {
+        temp_a0 = ((SslConn *)arg0)->s3;
         var_v1 = 0;
-        if (!(M2C_FIELD(temp_a0, s32 *, 0) & 1)) {
-            M2C_FIELD(temp_a0, s32 *, 0x110) = 1;
+        if (!(((SslState3 *)temp_a0)->flags & 1)) {
+            ((SslState3 *)temp_a0)->unk110 = 1;
             var_v1 = 1;
         }
     }
@@ -4089,7 +4089,7 @@ s32 func_00027CE8(struct Unk_func_00027CE8_0 *arg0) {
     s32 var_v0;
     void *temp_v0;
 
-    if (((arg0 == NULL) || (var_v0 = arg0->unk68, (var_v0 == 0))) && ((temp_v0 = arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = M2C_FIELD(temp_v0, s32 *, 8), (var_v0 == 0)))) {
+    if (((arg0 == NULL) || (var_v0 = arg0->unk68, (var_v0 == 0))) && ((temp_v0 = arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = ((SslConn *)temp_v0)->unk8, (var_v0 == 0)))) {
         var_v0 = 0;
     }
     return var_v0;
@@ -4102,7 +4102,7 @@ s32 func_00027D1C(struct Unk_func_00027D1C_0 *arg0) {
     var_v0 = 0;
     if (arg0 != NULL) {
         var_v0 = arg0->unk6C;
-        if ((var_v0 == 0) && ((temp_v0 = arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = M2C_FIELD(temp_v0, s32 *, 0xC), (var_v0 == 0)))) {
+        if ((var_v0 == 0) && ((temp_v0 = arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = ((SslConn *)temp_v0)->unkC, (var_v0 == 0)))) {
             var_v0 = 0;
         }
     }

@@ -4,6 +4,42 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceModParam {
+    s32 size;
+    s32 mpidtext;
+    s32 mpiddata;
+    s32 unkC;
+    u8 flags;
+    u8 position;
+} SceModParam;
+
+typedef struct SceModLoadCtx {
+    u8 pad0[2];
+    u8 flags;
+    u8 position;
+    u8 pad4[0x10];
+    s32 mpidtext;
+    s32 mpiddata;
+    u8 pad1C[0x1C];
+    s32 unk38;
+    s32 unk3C;
+    u32 entTop;
+    s32 entSize;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[8];
+    s32 unk5C;
+    s32 unk60;
+} SceModLoadCtx;
+
+typedef struct SceModExportEnt {
+    u8 pad0[6];
+    s16 attr;
+    u8 len;
+} SceModExportEnt;
+
+
 enum ModuleMgrExecModes {
     CMD_LOAD_MODULE,
     CMD_RELOCATE_MODULE,

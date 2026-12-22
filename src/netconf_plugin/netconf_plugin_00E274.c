@@ -146,7 +146,7 @@ s32 func_0000E580(void) {
 
 void func_0000E5F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        ((NcVec *)arg0)->unk4 = 0;
         Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
     }
 }
@@ -155,7 +155,7 @@ s32 func_0000E630(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0000E580();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    ((NcVec *)arg0)->unk4 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
 
@@ -372,7 +372,7 @@ s32 func_0000EBCC(s32 arg0) {
 
 void func_0000EBFC(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((NcVec *)arg0)->unk8 = 0;
         Job_Start(0, func_0000EC3C, arg0, -1, -1, arg1);
     }
 }
@@ -380,8 +380,8 @@ void func_0000EBFC(void *arg0, s32 arg1) {
 s32 func_0000EC3C(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_0000EC74(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    temp_v0 = func_0000EC74(((NcVec *)arg0)->unk4);
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 == 0) * 2;
 }
 
