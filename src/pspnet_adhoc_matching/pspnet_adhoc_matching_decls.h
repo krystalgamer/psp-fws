@@ -4,6 +4,70 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceNetAdhocMatchingCtx {
+    struct SceNetAdhocMatchingCtx *next;
+    s32 id;
+    s32 running;
+    s32 mode;
+    s32 maxPeers;
+    u16 port;
+    u16 pad16;
+    u32 bufSize;
+    u32 unk1C;
+    u32 helloDelay;
+    u32 pingDelay;
+    s32 initCount;
+    u32 msgDelay;
+    void (*handler)(s32, s32, u8 *, s32, void *);
+#if FW_VERSION >= 201
+    s32 unk34_v201;
+#endif
+    s32 pdpId;
+    u32 evThid;
+    u32 mbxId;
+    s32 inputThid;
+    s32 helloLen;
+    u8 *helloBuf;
+    u8 pad4C[0x14];
+    s32 reqLen;
+    u8 *reqBuf;
+    s32 helloAlarmId;
+} SceNetAdhocMatchingCtx;
+
+typedef struct SceNetAdhocMatchingPeer {
+    struct SceNetAdhocMatchingPeer *next;
+    s32 state;
+    u8 mac[8];
+    u32 peerHelloDelay;
+    u32 peerPingDelay;
+    s32 rxLen;
+    u8 *rxBuf;
+    s32 optLen;
+    void *optBuf;
+#if FW_VERSION >= 201
+    u8 pad28[0x18];
+#else
+    u8 pad28[0x14];
+#endif
+    u8 mbxHdr[8];
+    s32 msgType;
+    void *msgPeer;
+    s32 msgFlags;
+    s32 rexmtAlarmId;
+    s32 pingRetry;
+#if FW_VERSION >= 201
+    s32 pad5C;
+#endif
+    u32 mbxId;
+#if FW_VERSION >= 201
+    u8 pad64[0x38];
+#else
+    u8 pad5C[0x40];
+#endif
+    s32 pingAlarmId;
+} SceNetAdhocMatchingPeer;
+
+
 #if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 #define LIBSYM_memchr __asm__("memchr")
 #else
