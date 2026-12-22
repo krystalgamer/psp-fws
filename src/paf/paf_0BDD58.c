@@ -530,30 +530,10 @@ struct PhSPrim_69924 {
     s32 fB0;
 };
 
-extern "C" void func_00069820(void *a0, void *r) {
-    PhSPrim_69924 *self = (PhSPrim_69924 *)a0;
+paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
+    PhSPrim_69924 *self = (PhSPrim_69924 *) this;
     self->f04 = -1;
-    self->render = r;
-    self->vt = &D_001990E8;
-    self->f0C = true;
-    self->f10 = 1.0f;
-    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
-    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
-    func_0000C344((s32 *)&self->f64, 0);
-    self->f68 = 0;
-    self->fB0 = 0;
-    {
-        SurfPtr_69924 tmp(0);
-        func_000C1CA0((struct Unk_func_000C1CA0_0 *)self, (s32 *)&tmp, 0);
-    }
-}
-
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *a0, void *r) {
-    PhSPrim_69924 *self = (PhSPrim_69924 *)a0;
-    self->f04 = -1;
-    self->render = r;
+    self->render = &r;
     self->vt = &D_001990E8;
     self->f0C = true;
     self->f10 = 1.0f;
@@ -710,6 +690,7 @@ struct Kf { float v; };
 extern "C" const Kf D_0012D640 = {1.0f};
 extern "C" void func_000C2B64(void *);
 extern char D_001990A8[];
+extern "C" void func_00069820(void *, void *);
 extern "C" void func_000C2410(O000C2410 *o, void *r);
 extern "C" void func_000C2410(O000C2410 *o, void *r) {
     func_00069820(o, r);

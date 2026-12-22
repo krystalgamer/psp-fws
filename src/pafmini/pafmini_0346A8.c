@@ -1515,30 +1515,10 @@ struct PhSPrim_557A4 {
     s32 fB0;
 };
 
-extern "C" void func_000557A4(void *a0, void *r) {
-    PhSPrim_557A4 *self = (PhSPrim_557A4 *)a0;
+paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
+    PhSPrim_557A4 *self = (PhSPrim_557A4 *) this;
     self->f04 = -1;
-    self->render = r;
-    self->vt = &D_000D7548;
-    self->f0C = true;
-    self->f10 = 1.0f;
-    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
-    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
-    func_0000A7CC((s32 *)&self->f64, 0);
-    self->f68 = 0;
-    self->fB0 = 0;
-    {
-        SurfPtr_557A4 tmp(0);
-        func_0003D5A4((struct Unk_func_0003D5A4_0 *)self, (s32 *)&tmp, 0);
-    }
-}
-
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *a0, void *r) {
-    PhSPrim_557A4 *self = (PhSPrim_557A4 *)a0;
-    self->f04 = -1;
-    self->render = r;
+    self->render = &r;
     self->vt = &D_000D7548;
     self->f0C = true;
     self->f10 = 1.0f;
