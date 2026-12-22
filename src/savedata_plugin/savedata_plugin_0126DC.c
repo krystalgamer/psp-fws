@@ -39,7 +39,7 @@ extern "C" void func_000126DC(void *self, s32 arg1) {
 }
 
 void func_000103B8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
+    ((SpJob3C_271 *)arg0)->unk3C = arg1;
 }
 
 s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
@@ -291,7 +291,7 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
     s32 first = ((Class_00022578 *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000CC00((SdPreviewLoader *) o->unk50, (SuPageCtx *) o->owner, (void *) M2C_FIELD(((Class_000212C0 *) *it)->unk1C, s32 *, 4), first);
+        func_0000CC00((SdPreviewLoader *) o->unk50, (SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000212C0 *) *it)->unk1C)->name, first);
     }
 }
 

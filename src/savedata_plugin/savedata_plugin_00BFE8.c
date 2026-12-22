@@ -129,8 +129,8 @@ void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0) {
 }
 
 void func_0000EAA8(Vec12 *arg0, const void * e) {
-    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
-        func_0000EE4C((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
+    if (arg0->capacity < arg0->count + 1) {
+        func_0000EE4C((s32) arg0, arg0->capacity + 10);
     }
     Elem12 *p = &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
@@ -170,7 +170,7 @@ void ***func_0000C38C(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
 }
 
@@ -239,8 +239,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000ECAC);
 #endif
 
 void func_0000EDB8(Vec12 *arg0, const SuCb12 * e) {
-    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
-        func_0000C760((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
+    if (arg0->capacity < arg0->count + 1) {
+        func_0000C760((s32) arg0, arg0->capacity + 10);
     }
     SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
@@ -254,7 +254,7 @@ s32 func_0000EE4C(s32 a0, s32 n) {
     Vec12 *a = (Vec12 *) a0;
     if (a->data == 0) {
         a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
-        M2C_FIELD(a, s32 *, 8) = n;
+        ((SuVec *)a)->capacity = n;
         return;
     }
     Elem12 *nd = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
@@ -273,7 +273,7 @@ s32 func_0000EE4C(s32 a0, s32 n) {
         sce_paf_private_free2(old);
     }
     a->data = nd;
-    M2C_FIELD(a, s32 *, 8) = n;
+    ((SuVec *)a)->capacity = n;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000EE4C);
@@ -366,9 +366,9 @@ void func_0000C898(s32 arg0) {
 
 Class_00022578::Class_00022578(s32 arg1) {
     func_0000F280(this);
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 0x10) = -1;
-    M2C_FIELD(this, s32 *, 0x14) = -1;
+    this->owner = (SuPageCtx *) arg1;
+    this->unk10 = -1;
+    this->unk14 = -1;
 }
 
 Class_00022578::~Class_00022578() {
@@ -385,15 +385,15 @@ void func_0000C9A4(SuStateObj *arg0, s32 arg1) {
 
 void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     if (arg0->unk8 & 0x19) {
-        M2C_FIELD(arg0, s32 *, 0x10) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x14) = -1;
+        ((SuStateObj *)arg0)->unk10 = arg1;
+        ((SuStateObj *)arg0)->unk14 = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
             func_0000F280(arg0);
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        ((SuStateObj *)arg0)->unk14 = arg1;
         func_0000F3D4((SuStateObj *)((s32) arg0));
     }
 }
@@ -409,7 +409,7 @@ s32 func_0000CA04(SuStateObj *arg0, s32 arg1) {
 }
 
 s32 func_0000CA2C(SuStateObj *arg0) {
-    return ((u32) M2C_FIELD(arg0, u32 *, 8) >> 4) & 1;
+    return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
 
 s32 func_0000CA3C(SuStateObj *arg0) {
@@ -420,7 +420,7 @@ s32 func_0000CA4C(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if ((((M2C_FIELD(arg0, u8 *, 8) ^ 1) & 1) == 0) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -449,7 +449,7 @@ Class_00022560::~Class_00022560() {
 }
 
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((SuStateObj *)arg0)->unk18 = 0;
+    ((SuStateObj *)arg0)->unk1C = 0;
 }
 #endif

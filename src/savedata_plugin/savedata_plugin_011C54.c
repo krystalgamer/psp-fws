@@ -119,19 +119,19 @@ Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), t
 #if FW_VERSION == 201
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
+    ((SuStateObj *)arg0)->unk00 = (s32) &D_000212C0;
     new ((void *)(arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
-    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((SuStateObj *)arg0)->unk28 = arg2;
+    ((SuStateObj *)arg0)->unk1C = 0;
     func_00011ED4(arg0);
 }
 
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
+    ((SuStateObj *)arg0)->unk00 = (s32) &D_000212C0;
     new ((void *)(arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
-    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((SuStateObj *)arg0)->unk28 = arg2;
+    ((SuStateObj *)arg0)->unk1C = 0;
     func_00011ED4(arg0);
 }
 #endif
@@ -421,14 +421,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D0Ev);
 void func_000102C4(void *self, s32 arg1, s32 arg2) {
     s32 arg0 = (s32) self;
 
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuJobCtx *)arg0)->unk38 = arg1;
+    ((SuJobCtx *)arg0)->unk3C = arg2;
+    ((SuJobCtx *)arg0)->unk08 = 0;
     func_00010C38(arg0 + 0xC);
-    M2C_FIELD(arg0, s32 *, 0x54) = -1;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((SuJobCtx *)arg0)->unk54 = -1;
+    ((SuJobCtx *)arg0)->unk44 = 0;
+    ((SuJobCtx *)arg0)->unk4C = 0;
+    ((SuJobCtx *)arg0)->unk40 = 0;
 }
 #endif
 
@@ -446,7 +446,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126DC);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000103B8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
+    ((SpJob3C_271 *)arg0)->unk3C = arg1;
 }
 #endif
 

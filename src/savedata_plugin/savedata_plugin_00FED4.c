@@ -39,13 +39,13 @@ Class_000227B8::~Class_000227B8() {
 }
 
 void func_000102C4(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuJobCtx *)arg0)->unk38 = arg1;
+    ((SuJobCtx *)arg0)->unk3C = arg2;
+    ((SuJobCtx *)arg0)->unk08 = 0;
     ((Class_000227B8 *)arg0)->list.Clear();
-    M2C_FIELD(arg0, s32 *, 0x54) = -1;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((SuJobCtx *)arg0)->unk54 = -1;
+    ((SuJobCtx *)arg0)->unk44 = 0;
+    ((SuJobCtx *)arg0)->unk4C = 0;
+    ((SuJobCtx *)arg0)->unk40 = 0;
 }
 #endif

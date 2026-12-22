@@ -130,6 +130,7 @@ struct Elem12 {
 struct Vec12 {
     Elem12 *data;
     s32 count;
+    s32 capacity;
     Elem12 &operator[](s32 i) { return data[i]; }
     Elem12 &back() { return (*this)[count - 1]; }
 };
@@ -305,6 +306,9 @@ public:
 /* destructor inline (only resets the vptr in derived dtors); vtable _ZTV14Class_00021DD0 is data */
 class Class_00021DD0 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
     virtual ~Class_00021DD0() {}
 };
 #endif
@@ -682,6 +686,109 @@ struct D_00023028_s {
 #else
 #define LAYOUT_271_P72 0
 #endif
+
+typedef struct SpPageFlags {
+    u8 pad0[0x1C];
+    u8 unk1C;
+    u8 pad1D[0xF];
+    u8 unk2C;
+    u8 pad2D[0x1F];
+    u8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    u8 pad50;
+    s8 unk51;
+    u8 pad52;
+    s8 unk53;
+    u8 pad54[8];
+    s8 unk5C;
+    u8 pad5D[3];
+    s8 unk60;
+    u8 unk61;
+} SpPageFlags;
+
+typedef struct SpPage1C_271 {
+    u8 pad0[0x1C + LAYOUT_271_M4];
+    s32 unk1C;
+    s32 unk20;
+} SpPage1C_271;
+
+typedef struct SpPage54_Ver {
+    u8 pad0[0x54 + LAYOUT_102_P4 + LAYOUT_201_M4 + LAYOUT_271_M4];
+    s32 unk54;
+} SpPage54_Ver;
+
+typedef struct SpPage1C_201 {
+    u8 pad0[0x1C + LAYOUT_201_M12 + LAYOUT_271_P72];
+    s32 unk1C;
+} SpPage1C_201;
+
+typedef struct SpPage1C_201Only {
+    u8 pad0[0x1C + LAYOUT_201_M12];
+    void *unk1C;
+} SpPage1C_201Only;
+
+typedef struct SpPage5C_271 {
+    u8 pad0[0x5C + LAYOUT_271_P4];
+    u8 unk5C;
+} SpPage5C_271;
+
+typedef struct SpPage14_271 {
+    u8 pad0[0x14 + LAYOUT_271_M4];
+    void *unk14;
+} SpPage14_271;
+
+typedef struct SpPage44_271 {
+    u8 pad0[0x44 + LAYOUT_271_M32];
+    void *unk44;
+} SpPage44_271;
+
+typedef struct SpJob3C_271 {
+    u8 pad0[0x3C + LAYOUT_271_M32];
+    s32 unk3C;
+} SpJob3C_271;
+
+typedef struct SpFlag51_201 {
+    u8 pad0[0x51 + LAYOUT_201_M4];
+    s8 unk51;
+} SpFlag51_201;
+
+typedef struct SpEntry0C_150 {
+    u8 pad0[0xC + LAYOUT_150_P4];
+    s32 unk0C;
+} SpEntry0C_150;
+
+typedef struct SpDlg103 {
+    u8 pad0[8 + LAYOUT_103_P4];
+    s32 unk08;
+    s32 unk0C;
+} SpDlg103;
+
+typedef struct SpSaveA40 {
+    u8 pad0[0xA30];
+    s32 unkA30;
+    u8 padA34[0xC + LAYOUT_271_M4];
+    s32 unkA40;
+} SpSaveA40;
+
+typedef struct SpXmList {
+    u8 pad0[0x330];
+    s32 itemCount;
+    s32 unk334;
+    s32 unk338;
+    s32 curIndex;
+} SpXmList;
+
+typedef struct SpLinkNode {
+    void *unk0;
+    void **unk4;
+} SpLinkNode;
+
+typedef struct SpVolatile20 {
+    u8 pad0[0x20];
+    void *volatile unk20;
+} SpVolatile20;
 
 #ifdef __cplusplus
 /* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00005B94) */

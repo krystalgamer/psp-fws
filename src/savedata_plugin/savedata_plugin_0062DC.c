@@ -78,12 +78,12 @@ s32 func_00006614(SuPageCtx *self, s32 job) {
         return -1;
     }
     idx = -1;
-    l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
+    l = (Class_000227B8Ex *)((SuPageCtx *)self)->pageMgr;
     if (self->list->itemCount != 0) {
         idx = self->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    return func_0000B124(((SuListItem *)(r))->entry, M2C_FIELD(self, s32 *, 0x58), 0x800000);
+    return func_0000B124(((SuListItem *)(r))->entry, (s32)((SuPageCtx *)self)->unk58, 0x800000);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
@@ -210,7 +210,7 @@ s32 func_00007CB4(SuPageCtx *self, s32 job) {
         return 0;
     }
     idx = -1;
-    l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
+    l = (Class_000227B8Ex *)((SuPageCtx *)self)->pageMgr;
     if (self->list->itemCount != 0) {
         idx = self->list->curIndex;
     }
@@ -373,11 +373,11 @@ extern "C" s32 func_00006CD4(SuPageCtx *self, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return 0;
     }
-    if (M2C_FIELD(M2C_FIELD(self, u8 **, 0x24), u8 *, 0x1C) & 1) {
+    if (((SpPageFlags *)((SuPageCtx *)self)->unk24)->unk1C & 1) {
         return 0x80105005;
     }
     idx = -1;
-    l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
+    l = (Class_000227B8Ex *)((SuPageCtx *)self)->pageMgr;
     if (self->list->itemCount != 0) {
         idx = self->list->curIndex;
     }
@@ -719,7 +719,7 @@ void func_000077F8(SuPageCtx *arg0) {
         paf::View *view = (paf::View *)(void *)((SuHost *)v1c)->GetView24();
         void *root = view->PageRoot((const char *)&D_000221AC);
         s32 w = ((SuWidget *)(root))->unk1D0;
-        s32 d2c = M2C_FIELD(arg0, s32 *, 0x2C);
+        s32 d2c = (s32)((SuPageCtx *)arg0)->unk2C;
         v1c = (void **)arg0->host;
         s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_00022254, -1);
         struct { VWStr s; s32 pad[6]; } sp;
@@ -742,7 +742,7 @@ void func_00007900(s32 arg0, SuPageCtx *arg1) {
     void **temp_a0;
     void *temp_v0;
 
-    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = (void **)arg1->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
+    if ((arg1 != NULL) && (func_00010260((s32)((SuPageCtx *)arg1)->unk2C), temp_a0 = (void **)arg1->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
         if (arg0 == 0) {
             func_00007984(temp_v0, (SuStateObj *)(arg1));
         } else {
@@ -782,14 +782,14 @@ s32 func_00008DC4(s32 arg0, s32 arg1) {
     func_000065FC(5);
     l = ((SuPageCtx *)((void *) arg1))->pageMgr;
     idx = -1;
-    if (M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x33C);
+    if (((SpXmList *)((SuListPage *)((void *) arg1))->ctx)->itemCount != 0) {
+        idx = ((SpXmList *)((SuListPage *)((void *) arg1))->ctx)->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000978C(((SuListItem *)(p))->entry, &w, &h);
-    temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
+    temp_a0 = (void **)((SuPageCtx *)((void *) arg1))->host;
     func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022294, -1), &sp.s, h, w);
-    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), ((SuWidget *)((void *) arg0))->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
+    func_0000D7B0((s32)((SuPageCtx *)((void *) arg1))->unk2C, ((SuWidget *)((void *) arg0))->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
     ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
 #else
@@ -815,14 +815,14 @@ s32 func_00008E98(s32 arg0, s32 arg1) {
     func_000065FC(3);
     l = ((SuPageCtx *)((void *) arg1))->pageMgr;
     idx = -1;
-    if (M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x33C);
+    if (((SpXmList *)((SuListPage *)((void *) arg1))->ctx)->itemCount != 0) {
+        idx = ((SpXmList *)((SuListPage *)((void *) arg1))->ctx)->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000978C(((SuListItem *)(p))->entry, &w, &h);
-    temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
+    temp_a0 = (void **)((SuPageCtx *)((void *) arg1))->host;
     func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_000222B4, -1), &sp.s, h, w);
-    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), ((SuWidget *)((void *) arg0))->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
+    func_0000D7B0((s32)((SuPageCtx *)((void *) arg1))->unk2C, ((SuWidget *)((void *) arg0))->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
     ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
 #else
@@ -838,7 +838,7 @@ extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
     void *t = func_00012D18(arg0->pageMgr);
     if (t == 0) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
-    s32 u = M2C_FIELD(t, s32 *, 0x1C);
+    s32 u = (s32)((SuPageCtx *)t)->host;
     if (__builtin_expect(u != 0, 1)) {
         func_000098B8((SdSaveParam *)((void *) u));
     }
@@ -1009,7 +1009,7 @@ void func_000099B0(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -1031,7 +1031,7 @@ void func_00009A60(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -1053,7 +1053,7 @@ void func_00009B10(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -1089,8 +1089,8 @@ void func_00009CC8(s32 arg0, s32 arg1, void *arg2) {
     static const char str1[] = "ope_title_name";
     static const char str2[] = "ope_size";
     static const char str3[] = "ope_makedate";
-    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 5, str1);
-    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 6, str2);
-    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 7, str3);
+    func_0000FA70(((SuPageCtx *)arg2)->keyTable, 5, str1);
+    func_0000FA70(((SuPageCtx *)arg2)->keyTable, 6, str2);
+    func_0000FA70(((SuPageCtx *)arg2)->keyTable, 7, str3);
 }
 #endif
