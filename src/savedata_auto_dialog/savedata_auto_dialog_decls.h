@@ -2553,7 +2553,11 @@ s32 func_00048CB0(void);
 s32 func_00049220(s32, s32, s32);
 M2C_UNK func_00049D88(...);
 s32 module_reboot_before(void);
+#if FW_VERSION == 100
+s32 module_start(s32 arg0, s32 *arg1);
+#else
 s32 module_start(void);
+#endif
 s32 module_stop(void);
 u32 sceCccDecodeUTF8(const char **src);
 void sceCccEncodeUTF16(u16 **dst, u32 c);

@@ -738,8 +738,6 @@ void func_0000B47C(Unk_D_0003089C *m) {
 #if FW_VERSION == 100
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 extern "C" s32 func_0000D60C(void);
-void gFE40(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0000FE40");
-void gEA7C(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0001EA7C");
 extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 void func_0000B560(Unk_D_0003089C *m) {
     paf::PhWidget *w;
@@ -760,11 +758,11 @@ void func_0000B560(Unk_D_0003089C *m) {
     }
     w = (paf::PhWidget *) m->view->PageRoot(D_0002A66C);
     if (w && *(s32 *) m->unk24 == 0) {
-        gFE40(w, &ev, 0);
+        ((void (*)(paf::PhWidget *, paf::PhEvent *, s32)) func_0000FE40)(w, &ev, 0);
     } else {
         w = (paf::PhWidget *) m->view->PageRoot(D_0002A678);
         if (w && *(s32 *) m->unk24 == 0) {
-            gEA7C(w, &ev, 0);
+            ((void (*)(paf::PhWidget *, paf::PhEvent *, s32)) func_0001EA7C)(w, &ev, 0);
         }
     }
     if (m->disc.unk4 & 0x20) {
@@ -822,11 +820,11 @@ void func_0000BCA8(Unk_D_0003089C *m) {
     paf::PhEvent ev;
     w = (paf::PhWidget *) m->view->PageRoot(D_0002A66C);
     if (w && *(s32 *) m->unk24 == 1) {
-        gFE40(w, &ev, 0);
+        ((void (*)(paf::PhWidget *, paf::PhEvent *, s32)) func_0000FE40)(w, &ev, 0);
     } else {
         w = (paf::PhWidget *) m->view->PageRoot(D_0002A678);
         if (w && *(s32 *) m->unk24 == 1) {
-            gEA7C(w, &ev, 0);
+            ((void (*)(paf::PhWidget *, paf::PhEvent *, s32)) func_0001EA7C)(w, &ev, 0);
         }
     }
     {

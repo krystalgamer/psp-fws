@@ -71,8 +71,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000010C);
 #endif
 
 #if FW_VERSION == 100
-s32 module_start(s32 arg0, s32 *arg1) __asm__("module_start");
-
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_00000518(*arg1);

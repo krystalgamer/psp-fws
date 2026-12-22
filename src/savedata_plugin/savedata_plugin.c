@@ -2923,15 +2923,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E48);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void a5AA8_57D4(void *, s32) __asm__("func_00005AA8");
-
 extern "C" void func_000057D4(void *arg0) {
     s32 *p = (s32 *)arg0;
     s32 *q = p + 1;
     if (q[1] != 0 && func_0000BC04((void *)p[0xD]) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
-        a5AA8_57D4(q, t);
+        ((void (*)(void *, s32)) func_00005AA8)(q, t);
         func_0000BDF0(p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
