@@ -4009,7 +4009,73 @@ extern "C" s32 func_000491EC(Obj491EC *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000491EC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Strm3AE0C {
+    u8 pad00[0xC];
+    u32 m0C;
+    u32 m10;
+};
+
+struct Sub3AE0C {
+    u8 pad00[0x10];
+    u32 m10;
+    u8 pad14[0x10];
+    u32 m24;
+    u8 pad28[0x8];
+    Strm3AE0C *m30;
+};
+
+struct Obj3AE0C {
+    u32 m00;
+    u8 pad04[0x20];
+    u32 m24;
+    u8 pad28[0x44];
+    u32 m6C;
+    u8 pad70[0x20];
+    u32 m90;
+    u8 pad94[0x20];
+    u32 mB4;
+    u8 padB8[0x44];
+    u8 mFC;
+    u8 padFD[0xB];
+    s32 sub;
+};
+
+struct Obj3AF68;
+extern "C" s32 func_0003AF68(Obj3AF68 *);
+
+extern "C" s32 func_0003AE0C(void *a0, s32 a1) {
+    Obj3AE0C *self = (Obj3AE0C *)a0;
+    Strm3AE0C *stream = (Strm3AE0C *)a1;
+    if (self == NULL || stream == NULL) {
+        return 0x500F;
+    }
+    if (self->m00 == 0) {
+        return 0x2003;
+    }
+    if (self->m6C == 0 || self->m24 == 0 || self->m90 == 0 || self->mB4 == 0) {
+        return 0x2003;
+    }
+    s32 sub = self->sub;
+    if (sub == 0) {
+        sub = (s32)func_00041908(0x40);
+        self->sub = sub;
+        if (sub == 0) {
+            return 1;
+        }
+    }
+    stream->m0C = 2;
+    ((Sub3AE0C *)sub)->m30 = stream;
+    if (stream->m10 == 1) {
+        func_0003AF68((Obj3AF68 *)self);
+        sub = self->sub;
+        ((Sub3AE0C *)sub)->m24 = 0;
+    }
+    ((Sub3AE0C *)sub)->m10 = 1;
+    self->mFC = 1;
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003AE0C);
 #endif
 
