@@ -5375,44 +5375,46 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000097A4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000097A4(SceHttpConn *arg0) {
+    SceHttpConnObj *obj = (SceHttpConnObj *)arg0;
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = ((SceHttpConnObj *)arg0)->ssl_v2;
+    temp_v1 = obj->ssl_v2;
     if (temp_v1 != 0) {
         SSL_shutdown(temp_v1);
-        SSL_clear(((SceHttpConnObj *)arg0)->ssl_v2);
-        SSL_set_session(((SceHttpConnObj *)arg0)->ssl_v2, 0);
-        SSL_set_bio(((SceHttpConnObj *)arg0)->ssl_v2, 0, 0);
-        SSL_free(((SceHttpConnObj *)arg0)->ssl_v2);
-        ((SceHttpConnObj *)arg0)->ssl_v2 = 0;
+        SSL_clear(obj->ssl_v2);
+        SSL_set_session(obj->ssl_v2, 0);
+        SSL_set_bio(obj->ssl_v2, 0, 0);
+        SSL_free(obj->ssl_v2);
+        obj->ssl_v2 = 0;
     }
-    temp_v1_2 = ((SceHttpConnObj *)arg0)->bio_v2;
+    temp_v1_2 = obj->bio_v2;
     if (temp_v1_2 != 0) {
         SSL_CTX_free(temp_v1_2);
-        ((SceHttpConnObj *)arg0)->bio_v2 = 0;
+        obj->bio_v2 = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000097A4(SceHttpConn *arg0) {
+    SceHttpConnObj *obj = (SceHttpConnObj *)arg0;
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = ((SceHttpConnObj *)arg0)->ssl;
+    temp_v1 = obj->ssl;
     if (temp_v1 != 0) {
         SSL_shutdown(temp_v1);
-        SSL_clear(((SceHttpConnObj *)arg0)->ssl);
-        SSL_set_session(((SceHttpConnObj *)arg0)->ssl, 0);
-        SSL_set_bio(((SceHttpConnObj *)arg0)->ssl, 0, 0);
-        SSL_free(((SceHttpConnObj *)arg0)->ssl);
-        ((SceHttpConnObj *)arg0)->ssl = 0;
+        SSL_clear(obj->ssl);
+        SSL_set_session(obj->ssl, 0);
+        SSL_set_bio(obj->ssl, 0, 0);
+        SSL_free(obj->ssl);
+        obj->ssl = 0;
     }
-    temp_v1_2 = ((SceHttpConnObj *)arg0)->bio;
+    temp_v1_2 = obj->bio;
     if (temp_v1_2 != 0) {
         SSL_CTX_free(temp_v1_2);
-        ((SceHttpConnObj *)arg0)->bio = 0;
+        obj->bio = 0;
     }
 }
 #endif
@@ -5600,11 +5602,12 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000584C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_00005CAC(SceHttpReq *req) {
+    SceHttpReqObj *obj = (SceHttpReqObj *)req;
     s32 ret;
 
-    if (((SceHttpReqObj *)req)->unkDC != 0) {
-        ret = func_000092D4(((SceHttpReqObj *)req)->unk84, ((SceHttpReqObj *)req)->unk3C,
-                            ((SceHttpReqObj *)req)->sub->unk34, ((SceHttpReqObj *)req)->unk78);
+    if (obj->unkDC != 0) {
+        ret = func_000092D4(obj->unk84, obj->unk3C,
+                            obj->sub->unk34, obj->unk78);
         if (ret == 0x80431022)
             func_00009A38();
         func_0000BF98(req);

@@ -1636,22 +1636,23 @@ s32 func_0000B484(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000097A4(SceHttpConn *arg0) {
+    SceHttpConnObj *obj = (SceHttpConnObj *)arg0;
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = ((SceHttpConnObj *)arg0)->ssl;
+    temp_v1 = obj->ssl;
     if (temp_v1 != 0) {
         SSL_shutdown(temp_v1);
-        SSL_clear(((SceHttpConnObj *)arg0)->ssl);
-        SSL_set_session(((SceHttpConnObj *)arg0)->ssl, 0);
-        SSL_set_bio(((SceHttpConnObj *)arg0)->ssl, 0, 0);
-        SSL_free(((SceHttpConnObj *)arg0)->ssl);
-        ((SceHttpConnObj *)arg0)->ssl = 0;
+        SSL_clear(obj->ssl);
+        SSL_set_session(obj->ssl, 0);
+        SSL_set_bio(obj->ssl, 0, 0);
+        SSL_free(obj->ssl);
+        obj->ssl = 0;
     }
-    temp_v1_2 = ((SceHttpConnObj *)arg0)->bio;
+    temp_v1_2 = obj->bio;
     if (temp_v1_2 != 0) {
         SSL_CTX_free(temp_v1_2);
-        ((SceHttpConnObj *)arg0)->bio = 0;
+        obj->bio = 0;
     }
 }
 

@@ -80,13 +80,14 @@ s32 func_00008870(SceWlanMac *mac, s32 ms) {
 }
 
 s32 func_00008914(void *arg0, s32 arg1, u16 *arg2) {
+    SceWlanMac *obj = (SceWlanMac *)arg0;
     s32 temp_s2;
 
     *arg2 = 0;
-    sceKernelWaitSema(((SceWlanMac *)arg0)->bus.sema, 1, NULL);
+    sceKernelWaitSema(obj->bus.sema, 1, NULL);
     temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 2, (s32) arg2);
     *arg2 = __builtin_allegrex_wsbh(*arg2);
-    sceKernelSignalSema(((SceWlanMac *)arg0)->bus.sema, 1);
+    sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s2;
 }
 
@@ -102,21 +103,23 @@ s32 func_0000AF9C(SceWlanMac *mac, s32 a, u16 *p) {
 }
 
 s32 func_00008A10(void *arg0, s32 arg1, s32 *arg2) {
+    SceWlanMac *obj = (SceWlanMac *)arg0;
     s32 temp_s2;
 
     *arg2 = 0;
-    sceKernelWaitSema(((SceWlanMac *)arg0)->bus.sema, 1, NULL);
+    sceKernelWaitSema(obj->bus.sema, 1, NULL);
     temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 4, (s32) arg2);
-    sceKernelSignalSema(((SceWlanMac *)arg0)->bus.sema, 1);
+    sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s2;
 }
 
 s32 func_00008A84(void *arg0, s32 arg1, s32 *arg2) {
+    SceWlanMac *obj = (SceWlanMac *)arg0;
     s32 temp_s1;
 
-    sceKernelWaitSema(((SceWlanMac *)arg0)->bus.sema, 1, NULL);
+    sceKernelWaitSema(obj->bus.sema, 1, NULL);
     temp_s1 = __builtin_allegrex_max(func_0000BE8C((s32) (arg0 + 0xC), arg1, *arg2, 2), -1);
-    sceKernelSignalSema(((SceWlanMac *)arg0)->bus.sema, 1);
+    sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s1;
 }
 #endif

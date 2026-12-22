@@ -1162,17 +1162,18 @@ INCLUDE_ASM("nonmatchings/wlan", func_00002E2C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00002350(void *arg0, s32 arg1) {
+    SceWlanSoftc250 *obj = (SceWlanSoftc250 *)arg0;
     s32 temp_a3;
     SceWlanPkt *temp_a2;
 
-    sceKernelWaitSema(((SceWlanSoftc250 *)arg0)->poolSema, 1, NULL);
-    temp_a3 = (s32)((SceWlanSoftc250 *)arg0)->pool;
-    temp_a2 = (SceWlanPkt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (((SceWlanSoftc250 *)arg0)->poolCount * 0x14))) / (s32) ((SceWlanSoftc250 *)arg0)->poolStride) * 0x14));
+    sceKernelWaitSema(obj->poolSema, 1, NULL);
+    temp_a3 = (s32)obj->pool;
+    temp_a2 = (SceWlanPkt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (obj->poolCount * 0x14))) / (s32) obj->poolStride) * 0x14));
     if (temp_a2->unk10 == arg1) {
         ((SceWlanQEnt *)temp_a2)->inUse = 0;
-        ((SceWlanSoftc250 *)arg0)->poolNext = temp_a2;
+        obj->poolNext = temp_a2;
     }
-    sceKernelSignalSema(((SceWlanSoftc250 *)arg0)->poolSema, 1);
+    sceKernelSignalSema(obj->poolSema, 1);
 }
 #endif
 
@@ -1222,17 +1223,18 @@ void func_00003664(SceWlanSoftc250 *arg0) {
 
 #if FW_VERSION < 201
 void func_00002350(void *arg0, s32 arg1) {
+    SceWlanSoftc *obj = (SceWlanSoftc *)arg0;
     s32 temp_a3;
     SceWlanPkt *temp_a2;
 
-    sceKernelWaitSema(((SceWlanSoftc *)arg0)->poolSema, 1, NULL);
-    temp_a3 = (s32)((SceWlanSoftc *)arg0)->pool;
-    temp_a2 = (SceWlanPkt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (((SceWlanSoftc *)arg0)->poolCount * 0x14))) / (s32) ((SceWlanSoftc *)arg0)->poolStride) * 0x14));
+    sceKernelWaitSema(obj->poolSema, 1, NULL);
+    temp_a3 = (s32)obj->pool;
+    temp_a2 = (SceWlanPkt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (obj->poolCount * 0x14))) / (s32) obj->poolStride) * 0x14));
     if (temp_a2->unk10 == arg1) {
         ((SceWlanQEnt *)temp_a2)->inUse = 0;
-        ((SceWlanSoftc *)arg0)->poolNext = temp_a2;
+        obj->poolNext = temp_a2;
     }
-    sceKernelSignalSema(((SceWlanSoftc *)arg0)->poolSema, 1);
+    sceKernelSignalSema(obj->poolSema, 1);
 }
 #endif
 
@@ -3357,15 +3359,16 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00017608);
 
 #if FW_VERSION >= 300
 s32 func_00003CE0(struct Unk_func_00003CE0_0 *arg0) {
+    SceWlanSoftc250 *obj = (SceWlanSoftc250 *)arg0;
     s32 temp_s1;
     SceWlanPkt *temp_s0;
 
-    temp_s0 = ((SceWlanSoftc250 *)arg0)->unk1DC;
+    temp_s0 = obj->unk1DC;
     temp_s1 = sceKernelCpuSuspendIntr();
     if ((temp_s0 != NULL) && !(temp_s0->unk18 & 1)) {
         temp_s0->unk8 = 0x80000012;
         temp_s0->unk18 = 3;
-        sceKernelSendMbx(((SceWlanSoftc250 *)arg0)->lock174, temp_s0);
+        sceKernelSendMbx(obj->lock174, temp_s0);
     }
     sceKernelCpuResumeIntr(temp_s1);
     return 0x30D40;
@@ -3907,18 +3910,19 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018DE4);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000806C(void *arg0) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     void *temp_s1;
 
-    temp_s1 = ((SceWlanMac250 *)arg0)->sc;
+    temp_s1 = obj->sc;
     if (arg0 != NULL) {
-        sceKernelDeleteEventFlag(((SceWlanMac250 *)arg0)->bus.evf);
-        sceKernelDeleteSema(((SceWlanMac250 *)arg0)->bus.sema);
-        sceKernelDeleteEventFlag(((SceWlanMac250 *)arg0)->evfB8);
-        sceKernelDeleteMbx(((SceWlanMac250 *)arg0)->mbx);
-        func_000067B8(((SceWlanMac250 *)arg0)->sc, ((SceWlanMac250 *)arg0)->txBuf);
-        func_000067B8(((SceWlanMac250 *)arg0)->sc, ((SceWlanMac250 *)arg0)->rxBuf);
-        sceKernelDmaOpFree(((SceWlanMac250 *)arg0)->dmaOp);
-        func_000067B8(((SceWlanMac250 *)arg0)->sc, ((SceWlanMac250 *)arg0)->dmaBuf);
+        sceKernelDeleteEventFlag(obj->bus.evf);
+        sceKernelDeleteSema(obj->bus.sema);
+        sceKernelDeleteEventFlag(obj->evfB8);
+        sceKernelDeleteMbx(obj->mbx);
+        func_000067B8(obj->sc, obj->txBuf);
+        func_000067B8(obj->sc, obj->rxBuf);
+        sceKernelDmaOpFree(obj->dmaOp);
+        func_000067B8(obj->sc, obj->dmaBuf);
         func_000067B8(temp_s1, arg0);
     }
 }
@@ -4028,6 +4032,7 @@ void func_000083DC(void) {
 }
 
 void func_00008424(void *arg0) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     s32 *temp_a3;
     s32 *temp_t6;
     void *temp_t9;
@@ -4037,9 +4042,9 @@ void func_00008424(void *arg0) {
     temp_a3 = (s32 *)((SceWlanBus *)temp_t9)->reg1C;
     *temp_t6 |= 0x2020;
     *temp_a3 |= 0x10000;
-    ((SceWlanMac250 *)arg0)->flags |= 4;
+    obj->flags |= 4;
     *temp_a3 |= 0x20;
-    ((SceWlanMac250 *)arg0)->flags |= 8;
+    obj->flags |= 8;
     *temp_a3 |= 0x400;
 }
 
@@ -4233,13 +4238,14 @@ s32 func_00008870(SceWlanMac *mac, s32 ms) {
 }
 
 s32 func_00008914(void *arg0, s32 arg1, u16 *arg2) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     s32 temp_s2;
 
     *arg2 = 0;
-    sceKernelWaitSema(((SceWlanMac250 *)arg0)->bus.sema, 1, NULL);
+    sceKernelWaitSema(obj->bus.sema, 1, NULL);
     temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 2, (s32) arg2);
     *arg2 = __builtin_allegrex_wsbh(*arg2);
-    sceKernelSignalSema(((SceWlanMac250 *)arg0)->bus.sema, 1);
+    sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s2;
 }
 #endif
@@ -4272,21 +4278,23 @@ s32 func_0000AF9C(SceWlanMac *mac, s32 a, u16 *p) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00008A10(void *arg0, s32 arg1, s32 *arg2) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     s32 temp_s2;
 
     *arg2 = 0;
-    sceKernelWaitSema(((SceWlanMac250 *)arg0)->bus.sema, 1, NULL);
+    sceKernelWaitSema(obj->bus.sema, 1, NULL);
     temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 4, (s32) arg2);
-    sceKernelSignalSema(((SceWlanMac250 *)arg0)->bus.sema, 1);
+    sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s2;
 }
 
 s32 func_00008A84(void *arg0, s32 arg1, s32 *arg2) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     s32 temp_s1;
 
-    sceKernelWaitSema(((SceWlanMac250 *)arg0)->bus.sema, 1, NULL);
+    sceKernelWaitSema(obj->bus.sema, 1, NULL);
     temp_s1 = __builtin_allegrex_max(func_0000BE8C((s32) (arg0 + 0xC), arg1, *arg2, 2), -1);
-    sceKernelSignalSema(((SceWlanMac250 *)arg0)->bus.sema, 1);
+    sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s1;
 }
 #endif
@@ -5395,11 +5403,12 @@ s32 func_0001232C(SceWlanMac250 *arg0) {
 
 #if FW_VERSION >= 282
 s32 func_00012614(void *arg0) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     void *temp_s0;
     SceWlanPkt *temp_v0;
 
-    temp_s0 = (s32)((SceWlanMac250 *)arg0)->sync->buf + 4;
-    temp_v0 = func_0000840C(((SceWlanMac250 *)arg0)->sc, 0xC4U);
+    temp_s0 = (s32)obj->sync->buf + 4;
+    temp_v0 = func_0000840C(obj->sc, 0xC4U);
     memset(temp_v0, 0, 0xC4);
     temp_v0->unk8 = 0x204;
     if (((((SceWlanFrameHdr *)temp_s0)->unk7 << 8) | ((SceWlanFrameHdr *)temp_s0)->unk6) == 0) {
@@ -5407,7 +5416,7 @@ s32 func_00012614(void *arg0) {
     } else {
         temp_v0->unkC = -1;
     }
-    sceKernelSendMbx(((SceWlanMac250 *)arg0)->mbx, temp_v0);
+    sceKernelSendMbx(obj->mbx, temp_v0);
     return 0;
 }
 #endif
@@ -5685,14 +5694,15 @@ void func_000144F0(SceWlanMac250 *arg0) {
 INCLUDE_ASM("nonmatchings/wlan", func_000131E8);
 
 void func_00010F6C(void *arg0) {
+    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
     SceWlanMlmeSync250 *temp_s1;
 
-    temp_s1 = ((SceWlanMac250 *)arg0)->sync;
+    temp_s1 = obj->sync;
     if (temp_s1->unk74 == 0) {
         sceKernelClearEventFlag(temp_s1->evf38, -0x201U);
         temp_s1->unk6C = -1;
         temp_s1->unk30 = 1;
-        if ((u32) (sceKernelGetSystemTimeLow() - D_0002D7A8) >= (u32) (((SceWlanMac250 *)arg0)->unk128.s * 0x3E8)) {
+        if ((u32) (sceKernelGetSystemTimeLow() - D_0002D7A8) >= (u32) (obj->unk128.s * 0x3E8)) {
 
         } else {
             func_0000BC54((s32) arg0, 2, 0);

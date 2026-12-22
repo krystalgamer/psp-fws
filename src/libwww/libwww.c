@@ -253,12 +253,14 @@ void func_00000870(struct Unk_func_00000870_0 *arg0) {
 
 #if FW_VERSION < 303
 void func_000008BC(void *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnA8(((NfBrowserCtx *)arg0)->unkB54);
+    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+    obj->peerHost->ops->fnA8(obj->unkB54);
     sceHVNetfront_Module_21E620AF(arg2, (s32) (arg0 + 0xA88), (s32) (arg0 + 0xA98));
 }
 #else
 void func_000008BC(void *arg0, s32 arg1, s32 arg2) {
-    ((M2C_UNK (*)(s32))((NfVt *)((void *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unkB54))->unk0C))->fnA8)(((NfWwwObj *)arg0)->unkB5C);
+    NfWwwObj *obj = (NfWwwObj *)arg0;
+    ((M2C_UNK (*)(s32))((NfVt *)((void *)((NfWwwObj *)(obj->unkB54))->unk0C))->fnA8)(obj->unkB5C);
     sceHVNetfront_Module_21E620AF(arg2, (s32) (arg0 + 0xA90), (s32) (arg0 + 0xAA0));
 }
 
@@ -334,10 +336,11 @@ void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION < 303
 void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
+    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
     void *temp_v0;
 
-    temp_v0 = ((NfBrowserCtx *)arg0)->peerHost;
-    ((M2C_UNK (*)(s32, s32, struct Unk_func_00000A40_temp_v0 *, s32, s32))((NfVt *)((void *)((NfWwwObj *)(temp_v0))->unk0C))->fn60)(((NfWwwObj *)temp_v0)->unk14, ((NfBrowserCtx *)arg0)->unkB50, arg0->unkB54, arg1, arg2);
+    temp_v0 = obj->peerHost;
+    ((M2C_UNK (*)(s32, s32, struct Unk_func_00000A40_temp_v0 *, s32, s32))((NfVt *)((void *)((NfWwwObj *)(temp_v0))->unk0C))->fn60)(((NfWwwObj *)temp_v0)->unk14, obj->unkB50, arg0->unkB54, arg1, arg2);
 }
 #else
 void func_00000A7C(struct Unk_func_00000A7C_0 *arg0) {
@@ -359,7 +362,8 @@ void func_00000AE4(struct Unk_func_00000AE4_0 *arg0) {
 }
 #else
 void func_00000AE4(struct Unk_func_00000AE4_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn6C(((NfBrowserCtx *)arg0)->unkB50, arg0->unkB54);
+    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+    obj->peerHost->ops->fn6C(obj->unkB50, arg0->unkB54);
 }
 #endif
 
@@ -369,7 +373,8 @@ void func_00000B10(struct Unk_func_00000B10_0 *arg0, M2C_UNK arg1) {
 }
 #else
 void func_00000B10(struct Unk_func_00000B10_0 *arg0, s32 arg1) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn70(((NfBrowserCtx *)arg0)->unkB50, arg0->unkB54, arg1);
+    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+    obj->peerHost->ops->fn70(obj->unkB50, arg0->unkB54, arg1);
 }
 #endif
 
@@ -379,7 +384,8 @@ void func_00000B40(struct Unk_func_00000B40_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
 }
 #else
 void func_00000B40(struct Unk_func_00000B40_0 *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn74(((NfBrowserCtx *)arg0)->unkB50, arg0->unkB54, arg1, arg2);
+    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+    obj->peerHost->ops->fn74(obj->unkB50, arg0->unkB54, arg1, arg2);
 }
 #endif
 
@@ -389,7 +395,8 @@ void func_00000B78(struct Unk_func_00000B78_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
 }
 #else
 void func_00000B78(struct Unk_func_00000B78_0 *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn78(((NfBrowserCtx *)arg0)->unkB50, arg0->unkB54, arg1, arg2);
+    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+    obj->peerHost->ops->fn78(obj->unkB50, arg0->unkB54, arg1, arg2);
 }
 #endif
 
@@ -3715,11 +3722,12 @@ void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
 
 #if FW_VERSION < 303
 void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
+    NfWwwObj *obj = (NfWwwObj *)arg0;
     if (arg1 != NULL) {
-        *arg1 = ((NfWwwObj *)arg0)->unkB28;
+        *arg1 = obj->unkB28;
     }
     if (arg2 != NULL) {
-        *arg2 = ((NfWwwObj *)arg0)->unkB2C;
+        *arg2 = obj->unkB2C;
     }
 }
 
@@ -7001,6 +7009,7 @@ INCLUDE_ASM("nonmatchings/libwww", func_00035BB8);
 
 #if FW_VERSION < 303
 s32 func_00035CD4(s32 arg0) {
+    NfWwwObj *obj = (NfWwwObj *)arg0;
     M2C_UNK (*temp_v0)(s32);
     s32 temp_a0;
     s32 var_s0;
@@ -7008,7 +7017,7 @@ s32 func_00035CD4(s32 arg0) {
     s32 var_v0;
 
     var_s2 = 0;
-    var_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg0))->unk1C))->unk20C;
+    var_v0 = ((NfWwwObj *)((void *)obj->unk1C))->unk20C;
     if (var_v0 > 0) {
         var_s0 = arg0;
         do {
@@ -7017,13 +7026,14 @@ s32 func_00035CD4(s32 arg0) {
             temp_v0 = ((M2C_UNK (*)(s32))((NfVt *)(((NfWwwObj *)(var_s0))->unk54C))->fn124);
             var_s0 += 0xF4;
             temp_v0(temp_a0);
-            var_v0 = var_s2 < ((NfWwwObj *)((void *)((NfWwwObj *)(arg0))->unk1C))->unk20C;
+            var_v0 = var_s2 < ((NfWwwObj *)((void *)obj->unk1C))->unk20C;
         } while (var_v0 != 0);
     }
     return var_v0;
 }
 #else
 s32 func_00035CD4(s32 arg0) {
+    NfWwwObj *obj = (NfWwwObj *)arg0;
     M2C_UNK (*temp_v0)(s32);
     s32 temp_a0;
     s32 var_s0;
@@ -7031,7 +7041,7 @@ s32 func_00035CD4(s32 arg0) {
     s32 var_v0;
 
     var_s2 = 0;
-    var_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg0))->unk1C))->unk20C;
+    var_v0 = ((NfWwwObj *)((void *)obj->unk1C))->unk20C;
     if (var_v0 > 0) {
         var_s0 = arg0;
         do {
@@ -7040,7 +7050,7 @@ s32 func_00035CD4(s32 arg0) {
             temp_v0 = ((M2C_UNK (*)(s32))((NfVt *)(((NfWwwObj *)(var_s0))->unk54C))->fn134);
             var_s0 += 0xF4;
             temp_v0(temp_a0);
-            var_v0 = var_s2 < ((NfWwwObj *)((void *)((NfWwwObj *)(arg0))->unk1C))->unk20C;
+            var_v0 = var_s2 < ((NfWwwObj *)((void *)obj->unk1C))->unk20C;
         } while (var_v0 != 0);
     }
     return var_v0;
@@ -9058,19 +9068,20 @@ void func_0004CB38(void) {
 INCLUDE_ASM("nonmatchings/libwww", func_0004CB40);
 
 s32 func_0004CCD0(s32 arg0) {
+    NfWwwObj *obj = (NfWwwObj *)arg0;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    temp_v0 = ((NfWwwObj *)arg0)->unk78;
+    temp_v0 = obj->unk78;
     if (temp_v0 != 0) {
         sceHVNetfront_Module_0D525122(temp_v0);
     }
-    temp_v0_2 = ((NfWwwObj *)arg0)->unk74;
+    temp_v0_2 = obj->unk74;
     if (temp_v0_2 != 0) {
         sceHVNetfront_Module_0D525122(temp_v0_2);
     }
-    temp_v0_3 = ((NfWwwObj *)arg0)->unk70;
+    temp_v0_3 = obj->unk70;
     if (temp_v0_3 != 0) {
         sceHVNetfront_Module_88977645(temp_v0_3, -1);
     }
