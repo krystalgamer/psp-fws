@@ -6492,6 +6492,7 @@ void PArr_0000F20C::PushBack(const s32 &v) {
 
 #if FW_VERSION == 100
 struct V_F280 { void **d; int n; int cap; };
+extern "C" void func_0000F36C(V_F280 *, int);
 extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last);
 
 extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last) {
@@ -6519,8 +6520,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F280);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000F36C(void *self_raw, s32 n) {
-    PArr_0000F20C *a = (PArr_0000F20C *)self_raw;
+void PArr_0000F20C::Reserve(s32 n) {
+    PArr_0000F20C *a = this;
     typedef void *T;
 
     if (a->data == 0) {

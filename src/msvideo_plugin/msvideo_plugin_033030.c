@@ -5,6 +5,7 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
+extern "C" void func_00023ED0(s32, s32);
 struct Obj33030 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -22,7 +23,7 @@ extern "C" s32 func_00033030(Obj33030 *arg0) {
     }
     arg0->v20(&a, &b);
     msg[0] = 3;
-    func_00023ED0(&arg0->queue, msg);
+    func_00023ED0((s32)&arg0->queue, (s32)msg);
     return 0;
 }
 

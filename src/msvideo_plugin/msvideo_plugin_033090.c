@@ -6,43 +6,40 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00033090(s32 self_raw) {
-    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
+s32 MsvQueOwner_32F68::Post_00033090() {
     CMsg msg;
 
-    if (self->enabled == 0) {
+    if (enabled == 0) {
         return -1;
     }
     msg.type = 4;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_000330CC
 
-extern "C" s32 func_000330CC(s32 self_raw, s32 a1, s32 a2) {
-    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
+s32 MsvQueOwner_32F68::Post_000330CC(s32 a1, s32 a2) {
     CMsg msg;
 
-    if (self->enabled == 0) {
+    if (enabled == 0) {
         return -1;
     }
     msg.type = 8;
     msg.arg0 = a1;
     msg.arg1 = a2;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
-extern "C" s32 func_00033114(s32 self_raw, s32 a1) {
-    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
+s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
     CMsg msg;
     register s32 r __asm__("$6") = -1; /* stand-in */
 
-    if (__builtin_expect(self->enabled != 0, 1)) {
+    if (__builtin_expect(enabled != 0, 1)) {
         msg.type = 7;
         msg.arg0 = a1;
-        self->que.Push(&msg);
+        que.Push(&msg);
         r = 0;
     }
     return r;
@@ -109,7 +106,7 @@ s32 func_00028C18(void *arg0) {
 }
 
 s32 func_00028C3C(void *arg0) {
-    ((s32 (*)(s32))func_000309A8)(M2C_FIELD(arg0, s32 *, 0x90));
+    func_000309A8(M2C_FIELD(arg0, s32 *, 0x90));
     return 0;
 }
 

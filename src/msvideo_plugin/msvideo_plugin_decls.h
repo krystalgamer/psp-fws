@@ -93,62 +93,35 @@ typedef struct CMsg {
     s32 arg2;
 } CMsg;
 
-extern "C" s32 func_00023ED0(void *, void *);
-extern "C" void func_000250D4(s32);
-extern "C" void func_000250F0(s32);
-extern "C" s32 func_00021E98(s32);
-extern "C" s32 func_00021F38(s32);
-extern "C" s32 func_0002281C(s32);
-extern "C" s32 func_00025124(s32);
-extern "C" s32 func_00022AE8(s32, s32);
-extern "C" s32 func_00022B24(s32, s32);
-extern "C" s32 func_000234EC(s32, s32);
-extern "C" s32 func_000242E8(s32, s32);
-extern "C" s32 func_000251A0(s32, s32);
-extern "C" s32 func_000251DC(s32, s32);
-extern "C" s32 func_000234B0(s32, s32, s32, s32);
-extern "C" s32 func_000242AC(s32, s32, s32, s32);
-extern "C" s32 func_00021ED0(s32);
-extern "C" s32 func_00030974(s32, s32);
-extern "C" s32 func_000309A8(s32, s32);
-extern "C" s32 func_000285D4(s32, s32);
-extern "C" s32 func_00032F9C(s32, s32, s32, s32);
-extern "C" s32 func_00032FEC(s32, s32);
-extern "C" s32 func_00033090(s32);
-extern "C" s32 func_000330CC(s32, s32, s32);
-extern "C" s32 func_00033114(s32, s32);
-extern "C" s32 func_000339D8(s32, s32, s32);
-extern "C" s32 func_00033A10(s32, s32);
-
 class CMsgQue {
 public:
-    inline s32 Push(CMsg *msg) { return func_00023ED0(this, msg); }
+    s32 Push(CMsg *msg);
     u8 unk0[0x30];
 };
 
 class CMutex {
 public:
-    inline void Lock() { func_000250D4((s32)this); }
-    inline void Unlock() { func_000250F0((s32)this); }
+    void Lock();
+    void Unlock();
     u8 unk0[0x20];
 };
 
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class MsvQueOwner_18700 {
 public:
-    inline s32 Post_00021E98() { return func_00021E98((s32)this); }
-    inline s32 Post_00021F38() { return func_00021F38((s32)this); }
-    inline s32 Post_0002281C() { return func_0002281C((s32)this); }
-    inline s32 Post_00025124() { return func_00025124((s32)this); }
-    inline s32 Post_00022AE8(s32 a1) { return func_00022AE8((s32)this, a1); }
-    inline s32 Post_00022B24(s32 a1) { return func_00022B24((s32)this, a1); }
-    inline s32 Post_000234EC(s32 a1) { return func_000234EC((s32)this, a1); }
-    inline s32 Post_000242E8(s32 a1) { return func_000242E8((s32)this, a1); }
-    inline s32 Post_000251A0(s32 a1) { return func_000251A0((s32)this, a1); }
-    inline s32 Post_000251DC(s32 a1) { return func_000251DC((s32)this, a1); }
-    inline s32 Post_000234B0(s32 a1, s32 a2, s32 a3) { return func_000234B0((s32)this, a1, a2, a3); }
-    inline s32 Post_000242AC(s32 a1, s32 a2, s32 a3) { return func_000242AC((s32)this, a1, a2, a3); }
-    inline s32 Post_00021ED0() { return func_00021ED0((s32)this); }
+    s32 Post_00021E98();
+    s32 Post_00021F38();
+    s32 Post_0002281C();
+    s32 Post_00025124();
+    s32 Post_00022AE8(s32 a1);
+    s32 Post_00022B24(s32 a1);
+    s32 Post_000234EC(s32 a1);
+    s32 Post_000242E8(s32 a1);
+    s32 Post_000251A0(s32 a1);
+    s32 Post_000251DC(s32 a1);
+    s32 Post_000234B0(s32 a1, s32 a2, s32 a3);
+    s32 Post_000242AC(s32 a1, s32 a2, s32 a3);
+    s32 Post_00021ED0();
     u8 unk0[0x14];
     CMsgQue que;
     CMutex mutex;
@@ -157,22 +130,22 @@ public:
 
 class MsvQueOwner_30680 {
 public:
-    inline s32 Post_00030974(s32 a1) { return func_00030974((s32)this, a1); }
-    inline s32 Post_000309A8(s32 a1) { return func_000309A8((s32)this, a1); }
+    s32 Post_00030974(s32 a1);
+    s32 Post_000309A8(s32 a1);
     u8 unk0[0x14];
     CMsgQue que;
 };
 
 class MsvQueOwner_32F68 {
 public:
-    inline s32 Post_000285D4(s32 a1) { return func_000285D4((s32)this, a1); }
-    inline s32 Post_00032F9C(s32 a1, s32 a2, s32 a3) { return func_00032F9C((s32)this, a1, a2, a3); }
-    inline s32 Post_00032FEC(s32 a1) { return func_00032FEC((s32)this, a1); }
-    inline s32 Post_00033090() { return func_00033090((s32)this); }
-    inline s32 Post_000330CC(s32 a1, s32 a2) { return func_000330CC((s32)this, a1, a2); }
-    inline s32 Post_00033114(s32 a1) { return func_00033114((s32)this, a1); }
-    inline s32 Post_000339D8(s32 a1, s32 a2) { return func_000339D8((s32)this, a1, a2); }
-    inline s32 Post_00033A10(s32 a1) { return func_00033A10((s32)this, a1); }
+    s32 Post_000285D4(s32 a1);
+    s32 Post_00032F9C(s32 a1, s32 a2, s32 a3);
+    s32 Post_00032FEC(s32 a1);
+    s32 Post_00033090();
+    s32 Post_000330CC(s32 a1, s32 a2);
+    s32 Post_00033114(s32 a1);
+    s32 Post_000339D8(s32 a1, s32 a2);
+    s32 Post_00033A10(s32 a1);
     u8 unk0[0x68];
     CMsgQue que;
     u8 unk98[0x36C - 0x98];
@@ -2087,13 +2060,12 @@ typedef struct MvViewHooks {
 
 #ifdef __cplusplus
 /* an array of 4-byte values (template instance; real class unknown) */
-extern "C" void func_0000F36C(void *, s32);
 class PArr_0000F20C {
 public:
     s32 *data;
     s32 count;
     s32 capacity;
-    inline void Reserve(s32 n) { func_0000F36C(this, n); }
+    void Reserve(s32 n);
     void PushBack(const s32 &v);
 };
 #endif
@@ -4428,6 +4400,7 @@ extern "C" void func_000114E8(s32, u8);
 extern "C" s32 func_00011748_v100(s32, u8);
 
 extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" s32 func_00050864(u32, s32 *);
 extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
@@ -6878,6 +6851,7 @@ void func_000230F4(s32 arg0);
 void func_00023268(struct Unk_func_00023268_0 *arg0, struct Unk_func_00023268_1 *arg1);
 void func_00023318(s32 a, s32 b, s32 c, s32 *d);
 s32 func_0002346C(void *arg0);
+void func_000234B0(s32, s32, s32, s32);
 s32 func_00023528(void *arg0, s32 arg1);
 s32 func_00023534(void *arg0, s32 arg1);
 s32 func_0002359C(void *arg0, s32 arg1);
@@ -6893,6 +6867,7 @@ void func_00023EAC(void);
 s32 func_000240E8(s32, M2C_UNK, s32, s32);
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d);
 s32 func_00024268(void *arg0);
+void func_000242AC(s32, s32, s32, s32);
 s32 func_00024324(void *arg0, s32 arg1);
 s32 func_00024460(s32);
 s32 func_0002446C(s32);
@@ -7353,6 +7328,8 @@ void func_000306D0(s32 arg0);
 void func_00030720(void *arg0);
 void func_00030770(void *arg0);
 void func_000307C0(s32 **arg0);
+M2C_UNK func_00030974(s32, s32);
+M2C_UNK func_000309A8(s32);
 s32 func_000309DC(struct Unk_func_000309DC_0 *arg0);
 s32 func_000309FC(struct Unk_func_000309FC_0 *arg0);
 s32 func_00030A1C(struct Unk_func_00030A1C_0 *arg0);
@@ -7388,6 +7365,8 @@ s32 func_00032DE0(struct Unk_func_00032DE0_0 *arg0);
 void func_00032DEC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00032E08(s32, s32, s32, s32);
 s32 func_00032F68(struct Unk_func_00032F68_0 *arg0, s32 arg1);
+s32 func_000330CC(s32);
+s32 func_00033114(s32);
 s32 func_00033158(struct Unk_func_00033158_0 *arg0);
 s32 func_00033178(struct Unk_func_00033178_0 *arg0);
 void func_00033198(struct Unk_func_00033178_0 *arg0);
