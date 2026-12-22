@@ -1036,10 +1036,10 @@ u8 *func_000BB08C(void *arg0) {
     s32 var_a2;
     u8 *var_v1;
 
-    temp_a3 = M2C_FIELD(arg0, s32 *, 4);
+    temp_a3 = ((struct PafFontMgr *) arg0)->count;
     var_a2 = 0;
     if (temp_a3 > 0) {
-        var_v1 = M2C_FIELD(arg0, u8 **, 0x2C);
+        var_v1 = ((struct PafFontMgr *) arg0)->slots;
 loop_2:
         var_a2 += 1;
         if (*var_v1 != 0) {
@@ -1049,7 +1049,7 @@ loop_2:
             }
             goto loop_2;
         }
-        M2C_FIELD(arg0, u16 *, 0x34) = (u16) (M2C_FIELD(arg0, u16 *, 0x34) + 1);
+        ((struct PafFontMgr *) arg0)->openCount = (u16) (((struct PafFontMgr *) arg0)->openCount + 1);
     } else {
 block_4:
         var_v1 = NULL;
@@ -1136,20 +1136,20 @@ s32 func_000BB228(void *arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((struct PafFontSlotBuf *) arg0)->buf8;
     if (temp_v0 == 0) {
 
     } else {
-        temp_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x48);
-        M2C_FIELD(temp_v1, M2C_UNK (**)(s32, s32), 0x10)(M2C_FIELD(temp_v1, s32 *, 0), temp_v0);
+        temp_v1 = (void *) ((struct PafFontSlotBuf *) arg0)->owner->alloc;
+        ((struct PafFontStreamAlloc *) temp_v1)->free_fn(((struct PafFontStreamAlloc *) temp_v1)->ctx, temp_v0);
     }
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((struct PafFontSlotBuf *) arg0)->buf8 = 0;
+    if (((struct PafFontSlotBuf *) arg0)->bufC == 0) {
+        ((struct PafFontSlotBuf *) arg0)->bufC = 0;
     } else {
-        temp_v1_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x48);
-        M2C_FIELD(temp_v1_2, M2C_UNK (**)(s32, s32), 0x10)(M2C_FIELD(temp_v1_2, s32 *, 0), M2C_FIELD(arg0, s32 *, 0xC));
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        temp_v1_2 = (void *) ((struct PafFontSlotBuf *) arg0)->owner->alloc;
+        ((struct PafFontStreamAlloc *) temp_v1_2)->free_fn(((struct PafFontStreamAlloc *) temp_v1_2)->ctx, ((struct PafFontSlotBuf *) arg0)->bufC);
+        ((struct PafFontSlotBuf *) arg0)->bufC = 0;
     }
     return 0;
 }
@@ -1158,13 +1158,13 @@ s32 func_000BB2A4(void *arg0) {
     s32 var_s2;
 
     var_s2 = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) > 0) {
+    if (((struct PafFontMgr *) arg0)->count > 0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C((struct Obj_BA36C *) (M2C_FIELD(arg0, s32 *, 0x2C) + var_s1));
+            func_000BA36C((struct Obj_BA36C *) ((s32) ((struct PafFontMgr *) arg0)->slots + var_s1));
             var_s1 += 0x4C;
-        } while (var_s2 < M2C_FIELD(arg0, s32 *, 4));
+        } while (var_s2 < ((struct PafFontMgr *) arg0)->count);
     }
     return 0;
 }
@@ -3482,17 +3482,17 @@ void func_00117F74(struct Unk_func_00117F74_0 *arg0) {
     sceKernelDeleteEventFlag(arg0->unk4);
 }
 void func_000BF204(void *arg0) {
-    sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
+    sceKernelDeleteEventFlag((s32) ((paf::Cond *) arg0)->evflag);
 }
 s32 func_000BF220(void *arg0) {
     void *sp0;
-    sceKernelSignalSema(*M2C_FIELD(arg0, s32 **, 0), 1);
-    sceKernelWaitEventFlag(M2C_FIELD(arg0, u32 *, 4), 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*M2C_FIELD(arg0, s32 **, 0), 1, NULL);
+    sceKernelSignalSema(*((paf::Cond *) arg0)->sema, 1);
+    sceKernelWaitEventFlag(((paf::Cond *) arg0)->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*((paf::Cond *) arg0)->sema, 1, NULL);
     return 0;
 }
 void func_000BF280(void *arg0) {
-    sceKernelSetEventFlag(M2C_FIELD(arg0, s32 *, 4), 1);
+    sceKernelSetEventFlag((s32) ((paf::Cond *) arg0)->evflag, 1);
 }
 void func_0011802C(struct Unk_func_0011802C_0 *arg0) {
     void *sp0;

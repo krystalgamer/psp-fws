@@ -1165,30 +1165,30 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CBBC);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CC08);
 
 #if FW_VERSION < 350
-void func_0002CC5C(void *arg0) {
-    MsVideoMainFlags *obj = (MsVideoMainFlags *)arg0;
+void func_0002CC5C(MsVideoMainFlags *arg0) {
     u8 temp_a0;
-    PafFrameworkBytes *temp_v0;
+    paf::Framework *temp_v0;
+
     func_0002D084();
-    temp_v0 = (PafFrameworkBytes *)(((void *) paf::Framework::Instance()));
-    temp_a0 = temp_v0->u94;
-    temp_v0->u94 = 1U;
-    obj->unk04 = temp_a0;
-    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) obj->unk04;
-    obj->unk05 = (u8) obj->unk04;
+    temp_v0 = paf::Framework::Instance();
+    temp_a0 = temp_v0->unk94;
+    temp_v0->unk94 = 1U;
+    arg0->unk04 = temp_a0;
+    paf::Framework::Instance()->unk94 = (u8) arg0->unk04;
+    arg0->unk05 = (u8) arg0->unk04;
 }
 #else
-void func_0002CC5C(void *arg0) {
-    MsVideoMainFlags *obj = (MsVideoMainFlags *)arg0;
+void func_0002CC5C(MsVideoMainFlags *arg0) {
     u8 temp_a0;
-    PafFrameworkBytes *temp_v0;
+    paf::Framework *temp_v0;
+
     func_0002B460();
-    temp_v0 = (PafFrameworkBytes *)(((void *) paf::Framework::Instance()));
-    temp_a0 = temp_v0->u94;
-    temp_v0->u94 = 1U;
-    obj->unk04 = temp_a0;
-    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) obj->unk04;
-    obj->unk05 = (u8) obj->unk04;
+    temp_v0 = paf::Framework::Instance();
+    temp_a0 = temp_v0->unk94;
+    temp_v0->unk94 = 1U;
+    arg0->unk04 = temp_a0;
+    paf::Framework::Instance()->unk94 = (u8) arg0->unk04;
+    arg0->unk05 = (u8) arg0->unk04;
 }
 #endif
 

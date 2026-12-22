@@ -155,7 +155,7 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
 
 #if FW_VERSION < 200
 void func_000172BC(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000174D4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000174D4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172BC);
@@ -163,7 +163,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000172BC);
 
 #if FW_VERSION < 200
 void func_000172EC(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000175CC), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000175CC), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172EC);
@@ -171,7 +171,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000172EC);
 
 #if FW_VERSION < 200
 void func_0001731C(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000176C4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000176C4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001731C);
@@ -179,7 +179,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001731C);
 
 #if FW_VERSION < 200
 void func_0001734C(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000177BC), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000177BC), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001734C);
@@ -187,7 +187,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001734C);
 
 #if FW_VERSION < 200
 void func_0001737C(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000178B4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000178B4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001737C);
@@ -195,7 +195,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001737C);
 
 #if FW_VERSION < 200
 void func_000173AC(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000179AC), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000179AC), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173AC);
@@ -1170,16 +1170,16 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00019564);
 void func_00019564(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x24);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F6B8;
+    temp_v1 = ((struct PSJSDomObj *) arg0)->val24;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_0016F6B8;
     if (temp_v1 == 0) {
 
     } else {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
@@ -1191,16 +1191,16 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000195DC);
 void func_000195DC(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x24);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F6B8;
+    temp_v1 = ((struct PSJSDomObj *) arg0)->val24;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_0016F6B8;
     if (temp_v1 == 0) {
 
     } else {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -1965,7 +1965,7 @@ s32 PSJSContext::GetUserData() const {
     temp_a0 = *arg0;
     var_v0 = 0;
     if (temp_a0 != NULL) {
-        var_v0 = M2C_FIELD(temp_a0, s32 *, 0x10C);
+        var_v0 = ((struct PafWidget10C *) temp_a0)->unk10C;
     }
     return var_v0;
 }
@@ -2000,8 +2000,8 @@ s32 PSJSContext::SetUserData(void* cxxp1) {
     temp_a0 = *arg0;
     var_v0 = 0;
     if (temp_a0 != NULL) {
-        var_v0 = M2C_FIELD(temp_a0, s32 *, 0x10C);
-        M2C_FIELD(temp_a0, s32 *, 0x10C) = arg1;
+        var_v0 = ((struct PafWidget10C *) temp_a0)->unk10C;
+        ((struct PafWidget10C *) temp_a0)->unk10C = arg1;
     }
     return var_v0;
 }

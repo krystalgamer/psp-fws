@@ -630,12 +630,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013B68);
 
 #if FW_VERSION < 282
 void func_00039CE4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF5B4;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafStreamObj *) arg0)->vtable = &D_000FF5B4;
+    ((struct PafStreamObj *) arg0)->unk4 = 0;
 }
 
 Class_000FF5D8::~Class_000FF5D8() {
-    M2C_FIELD(this, s32 *, 4) = 0;
+    ((struct PafStreamObj *) this)->unk4 = 0;
 }
 #endif
 
@@ -1946,16 +1946,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C6D0);
 
 #if FW_VERSION < 201
 void func_0003C95C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct PafFileStream *fs = (struct PafFileStream *) arg0;
     void *temp_v1;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF7E8;
+    fs->vtable = &D_000FF7E8;
     temp_v1 = arg0 + 4;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_000E6030;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    fs->strBuf = &D_000E6030;
+    ((struct PafStreamObj *) temp_v1)->unk4 = 0;
     func_00002F1C((s32) temp_v1, arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    fs->unk10 = arg2;
+    fs->unk14 = arg3;
+    fs->unk18 = 0;
 }
 #endif
 
@@ -1983,10 +1984,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001969C);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019A0C);
 
 void func_00017A78(struct Unk_func_00017A78_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF7CC;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((struct PafStreamObj *) arg0)->vtable = &D_000FF7CC;
+    ((struct PafStreamObj *) arg0)->unk4 = arg1;
+    ((struct PafStreamObj *) arg0)->unk8 = arg2;
+    ((struct PafStreamObj *) arg0)->unkC = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019BBC);
@@ -1998,8 +1999,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D18C);
 s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_v0;
+    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
+    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2016,8 +2017,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D3BC);
 s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_v0;
+    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
+    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2083,16 +2084,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A6D0);
 
 #if FW_VERSION < 201
 void func_0003C9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct PafFileStream *fs = (struct PafFileStream *) arg0;
     void *temp_v1;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF7E8;
+    fs->vtable = &D_000FF7E8;
     temp_v1 = arg0 + 4;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_000E6030;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    fs->strBuf = &D_000E6030;
+    ((struct PafStreamObj *) temp_v1)->unk4 = 0;
     func_00002F1C((s32) temp_v1, arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    fs->unk10 = arg2;
+    fs->unk14 = arg3;
+    fs->unk18 = 0;
 }
 #endif
 
@@ -2149,8 +2151,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CAFC);
 s32 func_0003CB68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C014((s32) (arg0 + 4), M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
+    temp_v0 = func_0001C014((s32) (arg0 + 4), ((struct PafStreamObj *) arg0)->unk10, ((struct PafStreamObj *) arg0)->unk14, arg1, arg2, arg3, arg4);
+    ((struct PafStreamObj *) arg0)->unk18 = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2190,7 +2192,7 @@ extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
 
 extern "C" void func_0003D0D4(void *arg0) {
-    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2209,7 +2211,7 @@ extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
 
 extern "C" void func_0003D130(void *arg0) {
-    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2228,7 +2230,7 @@ extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
 
 extern "C" void func_0003D18C(void *arg0) {
-    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2247,8 +2249,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D18C);
 s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_v0;
+    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
+    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2286,7 +2288,7 @@ extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
 
 extern "C" void func_0003D304(void *arg0) {
-    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2305,7 +2307,7 @@ extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
 
 extern "C" void func_0003D360(void *arg0) {
-    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2324,7 +2326,7 @@ extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
 
 extern "C" void func_0003D3BC(void *arg0) {
-    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2343,8 +2345,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D3BC);
 s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_v0;
+    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
+    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -3134,7 +3136,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_free_data);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_info_destroy);
 
 s32 png_get_io_ptr(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x414);
+    return ((struct PafJpegCtx *) arg0)->unk414;
 }
 #endif
 
@@ -3239,7 +3241,7 @@ void func_00020020(struct Unk_func_00020020_0 *arg0, s32 arg1, s32 arg2, s32 arg
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0004054C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x408);
+    return ((struct PafJpegCtx *) arg0)->unk408;
 }
 #endif
 

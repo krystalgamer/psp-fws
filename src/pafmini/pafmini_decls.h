@@ -2380,6 +2380,35 @@ struct PafPngStruct {
     s32 unk624;
 };
 
+struct PafMemHooks {
+    s32 f[7];
+};
+
+struct PafSurfInfo {
+    void *ptr0;
+    u8 pad4[0x10];
+    s32 unk14;
+    u8 pad18[0x4];
+    u32 unk1C;
+    u32 unk20;
+    s32 sema24;
+    u8 pad28[0x8];
+    s8 unk30;
+};
+
+struct PafMiconRes {
+    u8 pad0[0x8];
+    s32 unk8;
+};
+
+struct PafMiconColor {
+    u8 pad0[0x50];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+};
+
 struct PafMemHooks5 {
     s32 f[5];
 };
@@ -2498,11 +2527,12 @@ struct PafThreadObj {
 };
 
 struct PafSurfaceObj {
-    u8 pad0[0xC];
+    u8 pad0[0x8];
+    u32 mode8;
     s32 bppShift;
     u8 pad10[0x8];
     s32 width;
-    u8 pad1C[0x4];
+    s32 height1C;
     s32 unk20;
     u8 swizzle;
     u8 pad25[0x1B];
@@ -2515,6 +2545,35 @@ struct PafSurfaceObj {
     s32 unk5C;
     s32 buf;
     s32 alignShift;
+    u8 pad68[0x10];
+    s32 unk78;
+};
+
+struct PafFileStream {
+    M2C_UNK *vtable;
+    M2C_UNK *strBuf;
+    s32 strLen;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafStreamObj {
+    M2C_UNK *vtable;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafJpegCtx {
+    u8 pad0[0x408];
+    s32 unk408;
+    u8 pad40C[0x8];
+    s32 unk414;
 };
 
 struct PafSemaPool {

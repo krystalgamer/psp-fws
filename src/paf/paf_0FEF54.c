@@ -16,7 +16,7 @@ extern "C" float func_00100D54(s32);
 
 #if FW_VERSION < 282
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
-    func_000D0574(M2C_FIELD(arg0, struct Unk_func_000D0574_0 **, (0x1C + LAYOUT_280_P4)));
+    func_000D0574((struct Unk_func_000D0574_0 *) ((struct PafMiconObj280 *) arg0)->unk1C);
 }
 #else
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
@@ -25,9 +25,8 @@ void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
 #endif
 
 void paf::MiconPointee::AddRef() {
-    void *arg0 = (void *) this;
     sceKernelWaitSema(D_001A5C80, 1, NULL);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+    ((s32 *) this)[1] = ((s32 *) this)[1] + 1;
     sceKernelSignalSema((s32) D_001A5C80, 1);
 }
 
@@ -373,12 +372,12 @@ extern "C" s32 func_000FF94C(void *arg0, s32 *arg1) {
 
     temp_s1 = arg0 + 0x48;
     ((s32 (*)(...))func_001024B4)(temp_s1, *arg1);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x48);
-    if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, s32 *, 8) == 0)) {
+    temp_v0 = (void *) ((struct PafMiconPlayer *) arg0)->unk48;
+    if ((temp_v0 != NULL) && (((struct PafMiconRes *) temp_v0)->unk8 == 0)) {
         ((s32 (*)(...))func_001024B4)(temp_s1, 0);
     }
-    func_00100A88(M2C_FIELD(arg0, s32 *, 0x1C));
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    func_00100A88(((struct PafMiconPlayer *) arg0)->unk1C);
+    ((struct PafMiconPlayer *) arg0)->unk1C = 0;
     return 0;
 }
 #else
@@ -398,12 +397,12 @@ extern "C" s32 func_000FF9E4(void *arg0, s32 *arg1) {
 
     temp_s1 = arg0 + 0x4C;
     ((s32 (*)(...))func_00102510)(temp_s1, *arg1);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x4C);
-    if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, s32 *, 8) == 0)) {
+    temp_v0 = (void *) ((struct PafMiconPlayer *) arg0)->unk4C;
+    if ((temp_v0 != NULL) && (((struct PafMiconRes *) temp_v0)->unk8 == 0)) {
         ((s32 (*)(...))func_00102510)(temp_s1, 0);
     }
-    func_001017B4(M2C_FIELD(arg0, s32 *, 0x20));
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    func_001017B4(((struct PafMiconPlayer *) arg0)->unk20);
+    ((struct PafMiconPlayer *) arg0)->unk20 = 0;
     return 0;
 }
 #else
@@ -418,10 +417,10 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA54);
 
 #if FW_VERSION < 260
 extern "C" void func_000FFA7C(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) arg1->unk0;
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) arg1->unk4;
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) arg1->unk8;
-    M2C_FIELD(arg0, s32 *, 0x5C) = (s32) arg1->unkC;
+    ((struct PafMiconPlayer *) arg0)->unk50 = (s32) arg1->unk0;
+    ((struct PafMiconPlayer *) arg0)->unk54 = (s32) arg1->unk4;
+    ((struct PafMiconPlayer *) arg0)->unk58 = (s32) arg1->unk8;
+    ((struct PafMiconPlayer *) arg0)->unk5C = (s32) arg1->unkC;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA7C);
@@ -484,7 +483,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB80);
 #endif
 
 s32 func_000FFB88(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28);
+    return ((struct PafMiconPlayer *) arg0)->unk28;
 }
 
 #if FW_VERSION == 100
@@ -502,7 +501,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB90);
 #endif
 
 s32 func_000FFBEC(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+    return ((struct PafMiconPlayer *) arg0)->unk2C;
 }
 
 #if FW_VERSION == 100
@@ -567,20 +566,20 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFCD8);
 #endif
 
 s32 func_000FFCE4(s32 arg0) {
-    return func_00100D2C(M2C_FIELD(arg0, Unk_func_00100D2C_0 **, 0x1C));
+    return func_00100D2C((Unk_func_00100D2C_0 *) ((struct PafMiconPlayer *) arg0)->unk1C);
 }
 
 s32 func_000FFD00(s32 arg0) {
-    return func_00100D40(M2C_FIELD(arg0, Unk_func_00100D40_0 **, 0x1C));
+    return func_00100D40((Unk_func_00100D40_0 *) ((struct PafMiconPlayer *) arg0)->unk1C);
 }
 
 #if FW_VERSION == 100
 extern "C" float func_000FFD1C(s32 arg0) {
-    return func_00100D54(M2C_FIELD(arg0, s32 *, 0x1C));
+    return func_00100D54(((struct PafMiconPlayer *) arg0)->unk1C);
 }
 #else
 s32 func_000FFD1C(s32 arg0) {
-    return func_00100D54(M2C_FIELD(arg0, s32 *, 0x1C));
+    return func_00100D54(((struct PafMiconPlayer *) arg0)->unk1C);
 }
 #endif
 
@@ -890,8 +889,8 @@ void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
     if (arg0 != NULL) {
         if (arg0->unk0 != 0) {
             arg0->unk0 = 0;
-            func_00101C84(M2C_FIELD(arg0, s32 *, (0x64 + LAYOUT_270_P80)));
-            func_00102168(M2C_FIELD(arg0, s32 *, (0x68 + LAYOUT_270_P80)));
+            func_00101C84(((struct PafMiconPlayer *) arg0)->unk64);
+            func_00102168(((struct PafMiconPlayer *) arg0)->unk68);
         }
         if (arg0->unk4 != 0) {
 
@@ -1003,7 +1002,7 @@ u8 func_00100C44(struct Unk_func_00100C44_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg1 == 0) {
             var_v1 = arg0->unk0;
-        } else if ((((arg1 & 0xF) == 0) || (var_v1 = 1, (M2C_FIELD(arg0, s32 *, (0x70 + LAYOUT_270_P80)) == 0))) && ((var_v1 = 1, ((arg1 & 0xF0) == 0)) || (M2C_FIELD(arg0, s32 *, (0x60 + LAYOUT_270_P80)) != 0))) {
+        } else if ((((arg1 & 0xF) == 0) || (var_v1 = 1, (((struct PafMiconPlayer *) arg0)->unk70 == 0))) && ((var_v1 = 1, ((arg1 & 0xF0) == 0)) || (((struct PafMiconPlayer *) arg0)->unk60 != 0))) {
             var_v1 = 0;
         }
     }
@@ -1028,7 +1027,7 @@ u8 func_00100C44(struct Unk_func_00100C44_0 *arg0, s32 arg1) {
 #if FW_VERSION < 282
 void func_00100C90(struct Unk_func_00100C90_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, (0xA4 + LAYOUT_270_P80)) = arg1;
+        ((struct PafMiconPlayer *) arg0)->unkA4 = arg1;
     }
 }
 #else
@@ -1042,13 +1041,13 @@ void func_00100C90(struct Unk_func_00100C90_0 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0, float f) {
     if (arg0 != NULL) {
-        func_00102278((char *) M2C_FIELD(arg0, s32 *, (0x68 + LAYOUT_270_P80)), f);
+        func_00102278((char *) ((struct PafMiconPlayer *) arg0)->unk68, f);
     }
 }
 #elif FW_VERSION < 282
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
     if (arg0 != NULL) {
-        func_00102278(M2C_FIELD(arg0, s32 *, (0x68 + LAYOUT_270_P80)));
+        func_00102278(((struct PafMiconPlayer *) arg0)->unk68);
     }
 }
 #else
@@ -1077,7 +1076,7 @@ s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, (0xD8 + LAYOUT_200_P8));
+        var_v0 = ((struct PafMiconAudio *) arg0)->unkD8;
     }
     return var_v0;
 }
@@ -1105,7 +1104,7 @@ s32 func_00100D40(struct Unk_func_00100D40_0 *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, (0xDC + LAYOUT_200_P8));
+        var_v0 = ((struct PafMiconAudio *) arg0)->unkDC;
     }
     return var_v0;
 }

@@ -23,7 +23,9 @@ namespace vsh {
 namespace paf {
 class Framework {
 public:
-    static void * Instance();
+    static Framework * Instance();
+    u8 pad0[0x94];
+    u8 unk94;
 };
 }
 namespace vsh {
@@ -5332,7 +5334,7 @@ void func_0002CBB4(s32 *arg0, s32 arg1);
 s32 func_0002CBBC(s32);
 s32 func_0002CC00(s32, s32);
 s32 func_0002CC08(s32);
-void func_0002CC5C(void *arg0);
+void func_0002CC5C(MsVideoMainFlags *arg0);
 void func_0002CCAC(struct Unk_func_0002CCAC_0 *arg0);
 s32 func_0002CD88(MsVideoMainObj *arg0);
 paf::SurfaceRCPtr<paf::Surface> func_0002CF88(MsVideoMainObj *arg1, const char * arg2);

@@ -213,8 +213,8 @@ e:
 #if FW_VERSION == 100
 typedef struct {
     u8 pad[0xA];
-    u16 v;
-} OffA_U16;
+    u16 attr[1];
+} PafImeAttrBuf;
 
 extern s16 D_00136292;
 extern s16 D_001360D0;
@@ -287,11 +287,11 @@ void func_000DF1AC(u8 *a0, u16 *a1, s16 a2, u8 *a3, u16 *a4, s16 *a5, s16 *a6, u
                         prevAttr = a4[D_00136290 - 1];
                     } else {
                         prevCh = D_00137BEF[PM_G0BA];
-                        prevAttr = ((OffA_U16 *)(D_00137C4A + PM_G0BA))->v;
+                        prevAttr = ((PafImeAttrBuf *)(D_00137C4A + PM_G0BA))->attr[0];
                     }
                     if (((s32(*)(u8, u8))func_000DA8CC)(prevCh, ch) != 0 || (prevCh == 0xB3 && ch == 0xDE && (prevAttr & 0xA) == 2)) {
                         if (PM_G0BA + D_00136290 > 0) {
-                            prevAttr = ((OffA_U16 *)(D_00137C4A + (PM_G0BA + D_00136290)))->v;
+                            prevAttr = ((PafImeAttrBuf *)(D_00137C4A + (PM_G0BA + D_00136290)))->attr[0];
                             if (((prevAttr & 0x80) && (((prevAttr & 0x80) ? (prevAttr & 0x3F) : 0) == D_00138086)) ||
                                 (!(prevAttr & 0x80) && D_00138086 == 0)) {
                                 flag = 1;

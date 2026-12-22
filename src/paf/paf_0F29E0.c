@@ -1048,7 +1048,7 @@ s32 func_0009CD24(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1E8);
+    temp_v0 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
     if (temp_v0 != 0) {
         var_v1 = func_000B5D0C(temp_v0, arg1);
     }
@@ -1097,7 +1097,7 @@ void scePaf_F577BC82(s32 arg0) {
     s32 temp_v1;
 
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x01000016);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1E8);
+    temp_v1 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
     if (temp_v1 == 0) {
 
     } else {
@@ -1143,7 +1143,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6264);
 void func_0009CE84(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1E8);
+    temp_v0 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
     if (temp_v0 == 0) {
 
     } else {
@@ -1949,7 +1949,7 @@ void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -1965,7 +1965,7 @@ void ***func_000FC2FC(void ***arg0, struct Unk_func_000FC2FC_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -2142,7 +2142,7 @@ void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1CD0);
 
 s32 func_000A1D04(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));
+    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
     return 0;
 }
 
@@ -2191,7 +2191,7 @@ void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1FE4);
 
 s32 func_000A2018(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));
+    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
     return 0;
 }
 
@@ -2204,11 +2204,11 @@ void func_000A2040(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FED10);
 
 void func_000A2128(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        func_000CE0A8(M2C_FIELD(arg0, s32 *, 0x1C));
-        M2C_FIELD(arg0, u8 *, 0x20) = 0U;
+    if (((struct PafTextAppear *) arg0)->owned != 0) {
+        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
+        ((struct PafTextAppear *) arg0)->owned = 0U;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    ((struct PafTextAppear *) arg0)->stext = (struct PafSTextObj *) arg1;
 }
 #endif
 
@@ -2255,7 +2255,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEE04);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEE24(struct Unk_func_000FEE24_0 *arg0) {
-    func_000CE7E4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE7E4((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2267,7 +2267,7 @@ void func_000FEE24(struct Unk_func_000FEE24_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEE40(struct Unk_func_000FEE40_0 *arg0) {
-    func_000CE8C4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE8C4((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2279,7 +2279,7 @@ void func_000FEE40(struct Unk_func_000FEE40_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0) {
-    func_000CE9D0(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE9D0((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2291,7 +2291,7 @@ void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEE78(struct Unk_func_000FEE78_0 *arg0) {
-    func_000CE480(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE480((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2303,7 +2303,7 @@ void func_000FEE78(struct Unk_func_000FEE78_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEE94(struct Unk_func_000FEE94_0 *arg0) {
-    func_000CE4E4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE4E4((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2315,7 +2315,7 @@ void func_000FEE94(struct Unk_func_000FEE94_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0) {
-    func_000CE548(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE548((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2327,7 +2327,7 @@ void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEECC(struct Unk_func_000FEECC_0 *arg0) {
-    func_000CE5EC(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CE5EC((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 
@@ -2339,7 +2339,7 @@ void func_000FEECC(struct Unk_func_000FEECC_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
-    func_000CECE4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CECE4((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 #endif
 

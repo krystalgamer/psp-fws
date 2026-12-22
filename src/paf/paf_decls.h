@@ -22,7 +22,13 @@ struct PafDListNode {
 };
 
 struct PafAnimTimer {
-    u8 pad0[0x14];
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s8 unk10;
+    s8 unk11;
+    u8 pad12[0x2];
     s32 count;
     s32 saved;
     u8 paused;
@@ -4583,6 +4589,284 @@ struct Unk_func_0012480C_0 {
     s32 unk604;
     s32 unk608;
     s32 unk60C;
+};
+
+struct PafWidget10C {
+    u8 pad0[0x10C];
+    s32 unk10C;
+};
+
+struct PafGmoVt {
+    u8 pad0[0x14];
+    s32 (*v14)(void *, s32, float);
+};
+
+struct PafGmoAppear {
+    struct PafGmoVt *vtable;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    u8 pad10[0xC];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0xB38];
+    float unkB60;
+    u8 padB64[0x2FC];
+    float unkE60;
+    float unkE64;
+};
+
+struct PafFontMgr {
+    s32 unk0;
+    s32 count;
+    u8 pad8[0x24];
+    u8 *slots;
+    u8 pad30[0x4];
+    u16 openCount;
+};
+
+struct PafFontStreamAlloc {
+    s32 ctx;
+    u8 pad4[0xC];
+    M2C_UNK (*free_fn)(s32, s32);
+};
+
+struct PafFontSlotOwner {
+    u8 pad0[0x48];
+    struct PafFontStreamAlloc *alloc;
+};
+
+struct PafFontSlotBuf {
+    s32 unk0;
+    struct PafFontSlotOwner *owner;
+    s32 buf8;
+    s32 bufC;
+};
+
+struct PafSTextObj {
+    u8 pad0[0x130];
+    float unk130;
+    u8 pad134[0x10 + LAYOUT_150_P4];
+    s32 unk144;
+    u8 pad148[0xC - LAYOUT_150_P4];
+    float unk154;
+    u8 pad158[0x3C];
+    s32 unk194;
+};
+
+struct PafTextAppear {
+    u8 pad0[0x1C];
+    struct PafSTextObj *stext;
+    u8 owned;
+    u8 pad21[0x63];
+    s32 unk84;
+};
+
+struct PafTextAppear280 {
+    u8 pad0[0x1C + LAYOUT_280_P4];
+    struct PafSTextObj *stext;
+};
+
+struct PafWidgetLayout {
+    u8 pad0[0x1E8];
+    struct PafTextAppear *appear;
+};
+
+struct PafWidget360 {
+    u8 pad0[0x360 + LAYOUT_150_P4];
+    s32 unk360;
+};
+
+struct PafWidgetVtCC {
+    u8 pad0[0xCC];
+    M2C_UNK (*vCC)(struct Unk_scePaf_44EB8C62_0 *, s32);
+};
+
+struct PSJSVec {
+    s32 data;
+    s32 count;
+    s32 cap;
+};
+
+struct PafPngInfo {
+    u8 pad0[0x8];
+    s32 valid;
+    u8 padC[0x1C];
+    float gamma;
+};
+
+struct PafPngRowInfo {
+    u32 width;
+    s32 rowbytes;
+    u8 color_type;
+    u8 bit_depth;
+    u8 channels;
+    s8 pixel_depth;
+};
+
+struct PafPngStruct {
+    u8 pad0[0x44];
+    M2C_UNK *lencode;
+    M2C_UNK *distcode;
+    s32 lenbits;
+    s32 distbits;
+    u8 pad54[0x3CC];
+    s32 unk420;
+    s8 unk424;
+    s8 unk425;
+    u8 pad426[0xA];
+    s32 transformations;
+    u8 pad434[0x3C];
+    s32 unk470;
+    u8 pad474[0x160];
+    s32 unk5D4;
+    u8 pad5D8[0xC];
+    u8 unk5E4;
+    u8 pad5E5[0x10];
+    s8 unk5F5;
+    u8 pad5F6[0x2];
+    s32 unk5F8;
+    s32 unk5FC;
+    u8 pad600[0x20];
+    s32 unk620;
+    s32 unk624;
+};
+
+struct PafFileStream {
+    M2C_UNK *vtable;
+    M2C_UNK *strBuf;
+    s32 strLen;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafStreamObj {
+    M2C_UNK *vtable;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafSurfInfo {
+    void *ptr0;
+    u8 pad4[0x10];
+    s32 unk14;
+    u8 pad18[0x4];
+    u32 unk1C;
+    u32 unk20;
+    u32 sema24;
+    u8 pad28[0x8];
+    s8 unk30;
+};
+
+struct PafMiconRes {
+    u8 pad0[0x8];
+    s32 unk8;
+};
+
+struct PafMiconPlayer {
+    u8 pad0[0x4];
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x18];
+    struct PafMiconRes *unk48;
+    struct PafMiconRes *unk4C;
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+#if LAYOUT_270_P80 > 0
+    u8 pad60[LAYOUT_270_P80];
+#endif
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    u8 pad6C[0x4];
+    s32 unk70;
+    u8 pad74[0x30];
+    s32 unkA4;
+};
+
+struct PafMiconObj280 {
+    u8 pad0[0x1C + LAYOUT_280_P4];
+    void *unk1C;
+};
+
+struct PafMiconAudio {
+    u8 pad0[0xD8 + LAYOUT_200_P8];
+    s32 unkD8;
+    s32 unkDC;
+};
+
+struct PafScreenRef {
+    M2C_UNK *vtable;
+    u8 pad4[0x30];
+    struct PSJSRefObj *ref34;
+};
+
+struct PafCameraSub {
+    u8 pad0[0x344];
+    s32 unk344;
+};
+
+#ifdef __cplusplus
+struct PafCameraVtable {
+    u8 pad0[0xAC];
+    int (*vAC)(void *, paf::SurfaceRCPtr<paf::Surface> *, int);
+    u8 padB0[0x8];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void **, M2C_UNK);
+};
+
+struct PafCameraVtable200 {
+    u8 pad0[0xB8 + LAYOUT_200_P4];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+};
+#endif
+
+struct PafCameraObj {
+    void *vtable;
+    u8 pad4[0x32C];
+    float f330;
+    float f334;
+    float f338;
+    u8 pad33C[0x18];
+    s32 unk354;
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x30];
+    struct PafCameraSub *unk390;
+    u8 pad394[0x34];
+    void **unk3C8;
+};
+
+struct PafCameraInt {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+};
+
+struct PafDListHead {
+    struct PafDListNode *head;
+    s32 count;
+};
+
+struct PafEventRaw {
+    u8 pad0[0x8];
+    u32 flags8;
+    s32 paramC;
 };
 
 struct PSJSExecQueue {

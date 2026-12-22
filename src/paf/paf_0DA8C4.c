@@ -164,7 +164,7 @@ extern "C" const float D_00199D14;
 
 int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
-    M2C_FIELD(*(void **) this, int (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, int), 0xAC)(this, &tex, 2);
+    ((struct PafCameraVtable *) ((struct PafCameraObj *) this)->vtable)->vAC(this, &tex, 2);
     if (tex.ptr != 0) {
         ((paf::PhWidget *) this)->SetStyle(2, 0xD, true);
         float a = D_00199D14;
@@ -268,11 +268,11 @@ extern "C" void func_000814D4(void *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199E60;
+    temp_v1 = (void *) ((struct PafScreenRef *) arg0)->ref34;
+    ((struct PafScreenRef *) arg0)->vtable = &D_00199E60;
     if (temp_v1 != NULL) {
-        temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
-        M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
+        temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1;
+        ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0;
         if (temp_v0 <= 0) {
             void **vt = *(void ***) temp_v1;
             ((void (*)(void *)) vt[1])(temp_v1);
@@ -467,19 +467,19 @@ void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     float fparg0 = (float) cxxp1;
     float fparg1 = (float) cxxp2;
     float fparg2 = (float) cxxp3;
-    M2C_FIELD(arg0, float *, 0x330) = fparg0;
-    M2C_FIELD(arg0, float *, 0x334) = fparg1;
+    ((struct PafCameraObj *) arg0)->f330 = fparg0;
+    ((struct PafCameraObj *) arg0)->f334 = fparg1;
     if (fparg2 > 0.0f) {
-        M2C_FIELD(arg0, float *, 0x338) = fparg2;
+        ((struct PafCameraObj *) arg0)->f338 = fparg2;
     }
     func_000DB628((s32) arg0);
 }
 #endif
 
 void func_000DB45C(void *arg0, float *arg1, float *arg2, float *arg3) {
-    *arg1 = M2C_FIELD(arg0, float *, 0x330);
-    *arg2 = M2C_FIELD(arg0, float *, 0x334);
-    *arg3 = M2C_FIELD(arg0, float *, 0x338);
+    *arg1 = ((struct PafCameraObj *) arg0)->f330;
+    *arg2 = ((struct PafCameraObj *) arg0)->f334;
+    *arg3 = ((struct PafCameraObj *) arg0)->f338;
 }
 
 #if FW_VERSION == 100
@@ -785,10 +785,10 @@ void func_000DBAA0(char *arg0_) {
     void *var_s1;
 
     var_a0 = *arg0;
-    var_s1 = M2C_FIELD(var_a0, void **, 4);
+    var_s1 = (void *) ((struct PafDListNode *) var_a0)->prev;
     if (var_s1 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_s1, void **, 4);
+            temp_s0 = (void *) ((struct PafDListNode *) var_s1)->prev;
             ((s32(*)(...))func_000DBB18)(var_s1 + 8);
             sce_paf_private_free2(var_s1);
             var_a0 = *arg0;
@@ -827,20 +827,20 @@ void func_000DBB58(void *arg0) {
     void *temp_s0;
     void *var_s1;
 
-    var_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    var_s1 = M2C_FIELD(var_v0, void **, 4);
+    var_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
+    var_s1 = (void *) ((struct PafDListNode *) var_v0)->prev;
     if (var_s1 != var_v0) {
         do {
-            temp_s0 = M2C_FIELD(var_s1, void **, 4);
+            temp_s0 = (void *) ((struct PafDListNode *) var_s1)->prev;
             ((s32(*)(...))func_000DBB18)(var_s1 + 8);
             sce_paf_private_free2(var_s1);
-            var_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
             var_s1 = temp_s0;
         } while (temp_s0 != var_v0);
     }
-    M2C_FIELD(var_v0, M2C_UNK **, 4) = var_v0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    ((struct PafDListNode *) var_v0)->prev = (struct PafDListNode *) var_v0;
+    ((struct PafDListHead *) arg0)->count = 0;
+    temp_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
     *temp_v0 = temp_v0;
 }
 #else
@@ -1635,8 +1635,8 @@ extern "C" s32 func_000840A4(void *c, s32 a, s32 b) {
 }
 
 s32 func_000840F8(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafCameraObj *) arg0)->unk354;
+    *arg2 = ((struct PafCameraObj *) arg0)->unk358;
     return 0;
 }
 #endif
@@ -1653,16 +1653,16 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock9SetFormatEii);
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 s32 func_00084510(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafCameraObj *) arg0)->unk354;
+    *arg2 = ((struct PafCameraObj *) arg0)->unk358;
     return 0;
 }
 #endif
 
 #if FW_VERSION == 150
 s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafCameraObj *) arg0)->unk354;
+    *arg2 = ((struct PafCameraObj *) arg0)->unk358;
     return 0;
 }
 #endif
@@ -1705,7 +1705,7 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 
     temp_v0 = arg0->unk3CC;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0xB8 + LAYOUT_200_P4))(temp_v0, 0, 0);
+        ((struct PafCameraVtable200 *) *temp_v0)->vB8(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }
@@ -1716,9 +1716,9 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x3C8);
+    temp_v0 = ((struct PafCameraObj *) arg0)->unk3C8;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((struct PafCameraVtable *) *temp_v0)->vB8(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }
@@ -1912,8 +1912,8 @@ s32 func_0008469C(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x330) != 0) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 0x35C);
+    if (((struct PafCameraInt *) arg0)->unk330 != 0) {
+        var_v1 = ((struct PafCameraObj *) arg0)->unk35C;
     }
     return var_v1;
 }
@@ -2094,8 +2094,8 @@ void func_000DE328(void **arg0, s32 arg1, void **arg2) {
     if (func_0008469C(arg2) != 0) {
 
     } else {
-        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK), 0xBC)(arg0, 1);
-        M2C_FIELD(*arg2, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(arg2, 0, 0);
+        ((struct PafCameraVtable *) *arg0)->vBC(arg0, 1);
+        ((struct PafCameraVtable *) *arg2)->vB8(arg2, 0, 0);
     }
 }
 #else
@@ -2125,7 +2125,7 @@ void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000DE418(s32 arg0, void *arg1, s32 arg2) {
-    func_000DE1C0(arg2, M2C_FIELD(arg1, s32 *, 0xC));
+    func_000DE1C0(arg2, ((struct PafEventRaw *) arg1)->paramC);
 }
 
 #if FW_VERSION == 100
@@ -2461,7 +2461,7 @@ s32 func_00085428(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0xE) {
         var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x354) = arg2;
+        ((struct PafCameraObj *) arg0)->unk354 = arg2;
         func_00086FB8((s32) arg0);
         var_v0 = 0;
     }
@@ -4133,7 +4133,7 @@ void func_00088810(void *arg0) {
     var_a1 = 3;
     do {
         var_a1 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0x338) = (s32) M2C_FIELD(M2C_FIELD(var_a0, void **, 0x390), s32 *, 0x344);
+        ((struct PafCameraInt *) var_a0)->unk338 = ((struct PafCameraObj *) var_a0)->unk390->unk344;
         var_a0 += 4;
     } while (var_a1 >= 0);
 }
@@ -4157,8 +4157,8 @@ void func_000E2878(void *arg0) {
     var_s1 = 3;
     var_s0 = arg0;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x390);
-        temp_a1 = M2C_FIELD(var_s0, s32 *, 0x338);
+        temp_a0 = (s32) ((struct PafCameraObj *) var_s0)->unk390;
+        temp_a1 = ((struct PafCameraInt *) var_s0)->unk338;
         var_s1 -= 1;
         var_s0 += 4;
         ((paf::PhSpin *) (temp_a0))->paf::PhSpin::SetSelected((int) (temp_a1));
@@ -4306,10 +4306,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2B1C);
 #endif
 
 void func_000E2D44(s32 arg0, void *arg1, s32 arg2) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((struct PafEventRaw *) arg1)->flags8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 0) != -1) {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        ((struct PafEventRaw *) arg1)->paramC = (s32) ((struct PafCameraInt *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
     }
@@ -4403,7 +4403,7 @@ void func_000E2F88(s32 arg0, void *arg1, s32 arg2) {
     if (func_0008887C(arg2, 0) == 0) {
 
     } else {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        ((struct PafEventRaw *) arg1)->paramC = (s32) ((struct PafCameraInt *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
@@ -4416,7 +4416,7 @@ void func_000E2FFC(s32 arg0, void *arg1, s32 arg2) {
     if (func_0008887C(arg2, 1) == 0) {
 
     } else {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        ((struct PafEventRaw *) arg1)->paramC = (s32) ((struct PafCameraInt *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
@@ -4425,7 +4425,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2FFC);
 #endif
 
 void func_000E3070(s32 arg0, void *arg1, s32 arg2) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((struct PafEventRaw *) arg1)->flags8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 2) != -1) {
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));

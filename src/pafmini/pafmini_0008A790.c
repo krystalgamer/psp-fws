@@ -34,7 +34,7 @@ extern "C" vec4 func_0008A8AC(float lo, vec4 const &v, float hi) {
 }
 
 float func_0008A954(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
+    return (((vec4 *) arg0)->x * ((vec4 *) arg1)->x) + (((vec4 *) arg0)->y * ((vec4 *) arg1)->y) + (((vec4 *) arg0)->z * ((vec4 *) arg1)->z) + (((vec4 *) arg0)->w * ((vec4 *) arg1)->w);
 }
 
 extern "C" float func_0008A994(float *v);
@@ -862,11 +862,11 @@ void func_000A82B4(void *arg0) {
     s32 temp_a4;
     s32 temp_v0;
 
-    temp_a4 = M2C_FIELD(arg0, s32 *, 0x60);
-    if ((temp_a4 != 0) && ((u32) M2C_FIELD(arg0, u32 *, 8) < 4U)) {
+    temp_a4 = ((struct PafSurfaceObj *) arg0)->buf;
+    if ((temp_a4 != 0) && ((u32) ((struct PafSurfaceObj *) arg0)->mode8 < 4U)) {
         if (D_0010FC20 == 0) {
-            sceGuDispBuffer(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), temp_a4 + (M2C_FIELD(arg0, s32 *, 0x40) * M2C_FIELD(arg0, s32 *, 0x4C)) + 0xFC000000, (s32) (M2C_FIELD(arg0, s32 *, 0x44) * 8) >> M2C_FIELD(arg0, s32 *, 0xC));
-            temp_v0 = M2C_FIELD(arg0, s32 *, 0x78);
+            sceGuDispBuffer(((struct PafSurfaceObj *) arg0)->width, ((struct PafSurfaceObj *) arg0)->height1C, temp_a4 + (((struct PafSurfaceObj *) arg0)->pitch * ((struct PafSurfaceObj *) arg0)->unk4C) + 0xFC000000, (s32) (((struct PafSurfaceObj *) arg0)->unk44 * 8) >> ((struct PafSurfaceObj *) arg0)->bppShift);
+            temp_v0 = ((struct PafSurfaceObj *) arg0)->unk78;
             if (temp_v0 == 0) {
 
             } else {
@@ -884,14 +884,14 @@ extern "C" int sceDmacMemcpy(void *, void *, int);
 
 void func_0008DE0C(void *arg0) {
     ((s32(*)(...))func_000A9B48)();
-    if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x60) == 0) {
+    if (((struct PafSurfaceObj *) arg0)->unk78 == 0) {
+        if (((struct PafSurfaceObj *) arg0)->buf == 0) {
 
         } else {
             sceGuSwapBuffers(arg0);
         }
     } else {
-        sceDmacMemcpy(M2C_FIELD(arg0, s32 *, 0x78), func_0008F7F0(arg0, M2C_FIELD(arg0, s32 *, 0x4C)), M2C_FIELD(arg0, s32 *, 0x40));
+        sceDmacMemcpy(((struct PafSurfaceObj *) arg0)->unk78, func_0008F7F0(arg0, ((struct PafSurfaceObj *) arg0)->unk4C), ((struct PafSurfaceObj *) arg0)->pitch);
     }
 }
 #else
@@ -1643,16 +1643,16 @@ void func_000A9B48(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x48);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x4C) + 1;
-    M2C_FIELD(arg0, s32 *, 0x4C) = temp_v0;
+    temp_a1 = ((struct PafSurfaceObj *) arg0)->height;
+    temp_v0 = ((struct PafSurfaceObj *) arg0)->unk4C + 1;
+    ((struct PafSurfaceObj *) arg0)->unk4C = temp_v0;
     if (temp_v0 >= temp_a1) {
-        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        ((struct PafSurfaceObj *) arg0)->unk4C = 0;
     }
-    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x50) + 1;
-    M2C_FIELD(arg0, s32 *, 0x50) = temp_v0_2;
+    temp_v0_2 = ((struct PafSurfaceObj *) arg0)->unk50 + 1;
+    ((struct PafSurfaceObj *) arg0)->unk50 = temp_v0_2;
     if (temp_v0_2 >= temp_a1) {
-        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+        ((struct PafSurfaceObj *) arg0)->unk50 = 0;
     }
 }
 
@@ -1684,10 +1684,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F7F0);
 s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x60);
+    var_v0 = ((struct PafSurfaceObj *) arg0)->buf;
     if (var_v0 == 0) {
-        var_v0 = func_000AB40C((s32) &D_000E20E8, 1 << M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x40) * M2C_FIELD(arg0, s32 *, 0x48));
-        M2C_FIELD(arg0, s32 *, 0x60) = var_v0;
+        var_v0 = func_000AB40C((s32) &D_000E20E8, 1 << ((struct PafSurfaceObj *) arg0)->alignShift, ((struct PafSurfaceObj *) arg0)->pitch * ((struct PafSurfaceObj *) arg0)->height);
+        ((struct PafSurfaceObj *) arg0)->buf = var_v0;
     }
     return var_v0 != 0;
 }
@@ -2054,15 +2054,15 @@ s32 func_000AA8A8(s32 *self) {
 void func_000AA924_v100(void *arg0, s32 arg1) {
     s32 temp_a0;
 
-    if (M2C_FIELD(arg0, u8 *, 0x24) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x64) = 0xD;
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0xC) + 3;
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
+    if (((struct PafSurfaceObj *) arg0)->swizzle != 0) {
+        ((struct PafSurfaceObj *) arg0)->alignShift = 0xD;
+        temp_a0 = ((struct PafSurfaceObj *) arg0)->bppShift + 3;
+        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((arg1 + 0xF) & ~0xF);
-        M2C_FIELD(arg0, s32 *, 0x64) = 6;
+        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) ((arg1 + 0xF) & ~0xF);
+        ((struct PafSurfaceObj *) arg0)->alignShift = 6;
     }
-    M2C_FIELD(arg0, s32 *, 0x5C) = 6;
+    ((struct PafSurfaceObj *) arg0)->unk5C = 6;
 }
 
 extern "C" void func_000AA988(s32 *arg0, s32 arg1) {
@@ -2092,7 +2092,7 @@ void func_000AAA54(void) {
 }
 
 s32 func_000AAA70(void *arg0) {
-    return (((s32) ((M2C_FIELD(arg0, s32 *, 0x18) << M2C_FIELD(arg0, s32 *, 0xC)) + 7) >> 3) + 0x1F) & ~0x1F;
+    return (((s32) ((((struct PafSurfaceObj *) arg0)->width << ((struct PafSurfaceObj *) arg0)->bppShift) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 
 extern "C" s32 func_000AAA94(s32 *self);
@@ -2198,7 +2198,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB080);
 #endif
 
 s32 func_000AB130(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40) * (3 - M2C_FIELD(arg0, s32 *, 0x20));
+    return ((struct PafSurfaceObj *) arg0)->pitch * (3 - ((struct PafSurfaceObj *) arg0)->unk20);
 }
 
 #if FW_VERSION == 100
@@ -2277,11 +2277,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2F4);
 #endif
 
 void func_000AB348(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
+    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
 }
 
 void func_000AB364(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
+    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
 }
 
 #if FW_VERSION == 100
@@ -2667,7 +2667,7 @@ void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);

@@ -101,23 +101,23 @@ Class_0016EE58::~Class_0016EE58() {
 }
 
 extern "C" void func_0000EA44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    ((struct PafAnimTimer *) arg0)->unk0 = arg1;
+    ((struct PafAnimTimer *) arg0)->unk4 = arg2;
+    ((struct PafAnimTimer *) arg0)->unk8 = arg3;
+    ((struct PafAnimTimer *) arg0)->unkC = 0;
+    ((struct PafAnimTimer *) arg0)->unk10 = 0;
+    ((struct PafAnimTimer *) arg0)->unk11 = 0;
+    ((struct PafAnimTimer *) arg0)->count = 0;
 }
 
 extern "C" void func_0000EA6C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    ((struct PafAnimTimer *) arg0)->unk0 = arg1;
+    ((struct PafAnimTimer *) arg0)->unk4 = arg2;
+    ((struct PafAnimTimer *) arg0)->unk8 = arg3;
+    ((struct PafAnimTimer *) arg0)->unkC = 0;
+    ((struct PafAnimTimer *) arg0)->unk10 = 0;
+    ((struct PafAnimTimer *) arg0)->unk11 = 0;
+    ((struct PafAnimTimer *) arg0)->count = 0;
 }
 
 void func_0000EA94(struct Unk_func_0000EA94_0 *arg0) {
@@ -135,12 +135,12 @@ void func_0000EA94(struct Unk_func_0000EA94_0 *arg0) {
 s32 func_0000EAD4(void *arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = ((struct PafAnimTimer *) arg0)->count;
     if (var_v0 > 0) {
         do {
             InputDevice_PspPad_Unlock();
-            var_v0 = M2C_FIELD(arg0, s32 *, 0x14) - 1;
-            M2C_FIELD(arg0, s32 *, 0x14) = var_v0;
+            var_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
+            ((struct PafAnimTimer *) arg0)->count = var_v0;
         } while (var_v0 > 0);
     }
     return var_v0;
@@ -566,8 +566,8 @@ extern "C" void func_0000F5D8(void **arg0) {
 
     sceKernelWaitSema(D_001A4E2C, 1, 0);
     temp_v1 = *arg0;
-    temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x1C) - 1;
-    M2C_FIELD(temp_v1, s32 *, 0x1C) = temp_v0;
+    temp_v0 = ((struct PafGmoAppear *) temp_v1)->unk1C - 1;
+    ((struct PafGmoAppear *) temp_v1)->unk1C = temp_v0;
     if (temp_v0 == 0) {
         func_0000FD60(&D_001A4E20, temp_v1);
         sceKernelSignalSema(D_001A4E2C, 1);
