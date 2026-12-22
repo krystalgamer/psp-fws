@@ -1335,8 +1335,8 @@ INCLUDE_ASM("nonmatchings/netfront", func_00009494);
 void func_000094F0(struct Unk_func_000094F0_0 *arg0) {
     if (arg0 != NULL) {
         func_000095F4();
-        M2C_FIELD(arg0, M2C_UNK (**)(void *), 0x38)(arg0->unk4C);
-        M2C_FIELD(arg0, M2C_UNK (**)(void *), 0x38)(arg0);
+        ((NfNetObj *)arg0)->unk38.fn(arg0->unk4C);
+        ((NfNetObj *)arg0)->unk38.fn(arg0);
     }
 }
 

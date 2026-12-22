@@ -7597,7 +7597,7 @@ s32 func_000AD774(s32 arg0, s32 arg1, s32 *arg2) {
     var_v1 = 0;
     if (temp_v0 != 0) {
         var_v1 = 1;
-        *arg2 = (s32) ((NfWwwBytes *)temp_v0)->u03;
+        *arg2 = (s32) ((NfWwwBytes *)temp_v0)->u2.b.u03;
     }
     return var_v1;
 }
@@ -7631,7 +7631,7 @@ s32 func_000AD9A8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     var_a0 = 0;
     if (temp_v0 != 0) {
         var_a0 = 1;
-        *arg2 = (s32) ((NfWwwBytes *)temp_v0)->u03;
+        *arg2 = (s32) ((NfWwwBytes *)temp_v0)->u2.b.u03;
         *arg3 = ((NfWwwObj *)temp_v0)->unk04.s;
     }
     return var_a0;

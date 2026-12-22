@@ -313,6 +313,54 @@ typedef struct NfWwwSub {
     s16 h30;
 } NfWwwSub;
 
-typedef struct NfWwwBytes { u8 pad0[3]; u8 u03; } NfWwwBytes;
+typedef struct NfWwwBytes {
+    u8 u00;
+    u8 u01;
+    union {
+        s16 h02;
+        struct { u8 pad02; u8 u03; } b;
+    } u2;
+    u8 pad04[8];
+    s16 h0C;
+    u8 pad0E[2];
+    s16 h10;
+    u8 pad12[0x20];
+    u8 u32;
+} NfWwwBytes;
+
+typedef struct NfNetObj {
+    union { s32 s; void *p; } unk00;
+    union { s32 s; M2C_UNK (*fn)(); } unk04;
+    union { s32 s; void *p; } unk08;
+    s32 unk0C;
+    union { s32 s; s32 (*fn)(void *); } unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    u8 pad28[0x10];
+    union { s32 s; M2C_UNK (*fn)(void *); } unk38;
+    u8 pad3C[0x14];
+    s32 unk50;
+    u8 pad54[0xC];
+    s32 unk60;
+    s32 unk64;
+    u8 pad68[0x38];
+    s32 unkA0;
+    u8 padA4[4];
+    union { s32 s; void *p; } unkA8;
+    u8 padAC[4];
+    s32 unkB0;
+    s32 unkB4;
+    u8 padB8[0x250];
+    void ****unk308;
+    void ****unk30C;
+    void ****unk310;
+    u8 pad314[0x1BC];
+    void *unk4D0;
+    u8 pad4D4[0x680];
+    void *unkB54;
+} NfNetObj;
 
 #endif /* NETFRONT_COMMON_H */
