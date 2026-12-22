@@ -43,10 +43,10 @@ void func_000494E4(struct Unk_func_000494E4_0 *arg0, s32 arg1) {
 }
 
 void func_00049504(void) {
-    func_00049D58();
+    ((void (*)(void))func_00049D58)();
 }
 
 void func_00049520(s32 arg0) {
-    func_00049D58();
+    ((void (*)(void))func_00049D58)();
 }
 #endif

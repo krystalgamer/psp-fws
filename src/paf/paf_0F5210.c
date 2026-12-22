@@ -2120,7 +2120,7 @@ s32 func_000FB354(u8 *arg0, s16 arg1, s16 arg2) {
         return -1;
     }
     for (i = 0; i < arg1; i++) {
-        if (func_000FB2DC_kr(arg0[i])) {
+        if (((s32 (*)(s32))func_000FB2DC)(arg0[i])) {
             i++;
             if (i == arg2) {
                 return 1;
@@ -2163,7 +2163,7 @@ s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2) {
     s16 n = 0;
 
     for (; i <= arg2; i++) {
-        if (func_000FB2DC_kr(arg0[i])) {
+        if (((s32 (*)(s32))func_000FB2DC)(arg0[i])) {
             i++;
         }
         n++;

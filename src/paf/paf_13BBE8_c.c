@@ -1226,7 +1226,7 @@ s32 func_00104660(void *arg0, u16 arg1, u8 arg2, s32 *arg3) {
         goto fail;
     }
     tbl = (PafO0Entry12 *) ((u8 *) arg0 + 0x20);
-    e = func_00104F6C_r(arg0, tbl[arg1].unk4);
+    e = ((u8 *(*)(void *, s32))func_00104F6C)(arg0, tbl[arg1].unk4);
     if (e != 0) {
         off = 0;
         do {
@@ -1237,7 +1237,7 @@ s32 func_00104660(void *arg0, u16 arg1, u8 arg2, s32 *arg3) {
                 off = *(u32 *) e & 0xFFFFFF;
                 goto found;
             }
-            e = func_00104FB4_r(arg0, tbl[arg1].unk4);
+            e = ((u8 *(*)(void *, s32))func_00104FB4)(arg0, tbl[arg1].unk4);
         } while (e != 0);
     }
     goto fail;

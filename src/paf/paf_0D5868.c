@@ -61,9 +61,9 @@ void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
 
 #if FW_VERSION == 100
 struct N88 { N88 *a; N88 *b; };
-void func_000D58C4(N88 **p) __asm__("func_000D58C4");
 
-void func_000D58C4(N88 **p) {
+void func_000D58C4(void *p_) {
+    N88 **p = (N88 **)p_;
     N88 *h = *p;
     N88 *n = h->b;
     while (n != h) {
@@ -297,7 +297,6 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CB0);
 #if FW_VERSION == 100
 extern float D_001A47A8;
 
-void func_000D5CE4(float arg0) __asm__("func_000D5CE4");
 
 void func_000D5CE4(float arg0) {
     D_001A47A8 = arg0;

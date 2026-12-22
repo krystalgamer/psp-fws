@@ -59,8 +59,7 @@ void func_0015A1C8(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-void h15A1E8(s32 arg0) __asm__("func_0015A1E8");
-void h15A1E8(s32 arg0) {
+void func_0015A1E8(s32 arg0) {
     if (__builtin_expect(arg0 != 0, 1)) {
         ((void (*)(s32))func_0015A26C)(arg0 + 4);
     }

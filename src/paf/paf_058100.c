@@ -412,8 +412,7 @@ s32 func_00058A38(s32 arg0, u32 arg1) {
 }
 
 #if FW_VERSION == 100
-s32 d58A64(void *a, void *b, s32 c) __asm__("func_00058A64");
-s32 d58A64(void *a, void *b, s32 c) {
+s32 func_00058A64(void *a, void *b, s32 c) {
     s32 r = 0;
     if (b) r = func_00058B68(a, a, b, c) == c;
     return r;

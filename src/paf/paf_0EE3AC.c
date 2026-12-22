@@ -141,8 +141,7 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 
 #if FW_VERSION == 100
 extern const float D_0019AE34;
-extern "C" void dEE8DC(void *arg0, void *arg1) __asm__("func_000EE8DC");
-extern "C" void dEE8DC(void *arg0, void *arg1) {
+extern "C" void func_000EE8DC(void *arg0, void *arg1) {
     float t = *(float *) ((u8 *) arg1 + 0x10);
     float v;
     if (t < D_0019AE34) {

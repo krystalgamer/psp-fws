@@ -215,7 +215,7 @@ extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
     register s32 m __asm__("$3"); /* stand-in */
     s32 temp_s0;
-    func_000F0E94();
+    ((void (*)(void))func_000F0E94)();
     m = ~0xF0;
     temp_s0 = arg2 & m;
     if (arg1 == 0xE) {
@@ -564,8 +564,8 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A1D8);
 #if FW_VERSION < 270
 #if FW_VERSION == 100
 struct V_0008A2D0 { void **d; int n; int cap; };
-extern "C" void gr_0008A2D0(V_0008A2D0 *, int) __asm__("func_0008A2D0");
-extern "C" void gr_0008A2D0(V_0008A2D0 *a, int n) {
+extern "C" void func_0008A2D0(void *a_, int n) {
+    V_0008A2D0 *a = (V_0008A2D0 *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

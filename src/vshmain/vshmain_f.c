@@ -35,8 +35,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 
 #if FW_VERSION == 100
 /* (the callers' prototype differs: its callbacks are other types) */
-s32 func_00023EF0_body(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) __asm__("func_00023EF0");
-s32 func_00023EF0_body(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
+s32 func_00023EF0(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
     s32 ret;
 
     D_0001AAB4 = a;
