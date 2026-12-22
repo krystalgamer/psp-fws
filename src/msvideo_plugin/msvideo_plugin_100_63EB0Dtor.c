@@ -609,7 +609,7 @@ extern "C" void func_000187F8(s32 *a0, s32 a1) {
     a0[0] = (s32) D_00063F38;
     a0[1] = a1;
     a0[2] = 0;
-    func_00019404(a0 + 3, tmp);
+    func_00019404((VecHeader *)(a0 + 3), tmp);
     void *p = operator new(0xAC8);
     func_00040AE8(p, D_00063EE0);
     a0[7] = (s32) p;
@@ -620,7 +620,7 @@ extern "C" void func_0001D9C0(s32 *a0, s32 a1) {
     a0[0] = (s32) D_00063F38;
     a0[1] = a1;
     a0[2] = 0;
-    func_00019404(a0 + 3, tmp);
+    func_00019404((VecHeader *)(a0 + 3), tmp);
     void *p = operator new(0xAC8);
     func_00040AE8(p, D_00063EE0);
     a0[7] = (s32) p;

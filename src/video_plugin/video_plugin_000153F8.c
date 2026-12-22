@@ -1189,10 +1189,10 @@ Arr_00017468::~Arr_00017468() {
     }
 }
 
-void func_000174A8(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_000174A8(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void PArr_000174B8::PushBack(const s32 &v) {

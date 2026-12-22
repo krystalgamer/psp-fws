@@ -107,16 +107,16 @@ s32 func_00078110(s32 arg0) {
     return var_a0;
 }
 
-void func_00078130(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00078130(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
-void func_00078140(s32 arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00078140(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 struct FreeArr_78150 {
@@ -1892,10 +1892,10 @@ extern "C" void func_000D4E20(Vec12_D4E20 *v, V12_D4E20 *e) {
     v->size = n + 1;
 }
 
-void func_0007B43C(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0007B43C(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 extern "C" void func_0007B44C(s32 *p);

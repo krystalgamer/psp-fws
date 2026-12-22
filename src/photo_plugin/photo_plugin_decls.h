@@ -4,13 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -4301,7 +4294,7 @@ void func_0001353C(M2C_UNK **arg0);
 void func_00013564(M2C_UNK **arg0);
 void func_00013574(M2C_UNK **arg0);
 void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0001361C(void *arg0);
+void func_0001361C(VecHeader *arg0);
 void func_0001366C(s32 arg0);
 void func_00013688(s32 arg0);
 void func_00013694(s32 arg0);
@@ -4352,7 +4345,7 @@ void func_000182F8_v100(void *arg0);
 void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 a, s32 b);
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
-void func_00018AE0(void *arg0);
+void func_00018AE0(VecHeader *arg0);
 void func_00018B64(s32 obj);
 void func_00018C2C(void *arg0);
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode);
@@ -4477,7 +4470,7 @@ M2C_UNK func_0001DEA4(...);
 s32 func_0001E0C8(s32, s32);
 void func_0001E194(void);
 void func_0001E1B4(void);
-void func_0001E1D4(void *arg0);
+void func_0001E1D4(VecHeader *arg0);
 void func_0001E428(void);
 #ifdef __cplusplus
 void func_0001E4A4(PArr_00018B30 *a, const s32 *v);
@@ -4566,7 +4559,7 @@ void func_000217B0(void);
 #ifdef __cplusplus
 void func_000217D0(PArr_00018B30 *a, const s32 *v);
 #endif
-void func_00021844(void *arg0);
+void func_00021844(VecHeader *arg0);
 #ifdef __cplusplus
 void func_00021854(PArr_00018B30 *a, const VAlloc *alloc);
 #endif
@@ -4579,8 +4572,8 @@ void func_000218D8(PArr_00018B30 *a, const s32 *v);
 #ifdef __cplusplus
 void func_0002194C(PArr_00018B30 *a, const s32 *v);
 #endif
-void func_000219C0(void *arg0);
-void func_000219D0(void *arg0);
+void func_000219C0(VecHeader *arg0);
+void func_000219D0(VecHeader *arg0);
 #ifdef __cplusplus
 void func_000219E0(PArr_00018B30 *a, s32 n);
 #endif
@@ -4689,7 +4682,7 @@ s32 func_000288C0(void);
 void func_00028950(s32 arg0, s32 arg1);
 s32 func_00028BEC(s32, s32);
 M2C_UNK func_00029134(M2C_UNK, M2C_UNK);
-void func_00029200(void *arg0);
+void func_00029200(VecHeader *arg0);
 void func_00029238(void);
 void func_00029250(void);
 void func_00029258(void);

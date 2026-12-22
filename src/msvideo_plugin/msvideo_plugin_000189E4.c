@@ -419,13 +419,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019370);
 #endif
 
 #if FW_VERSION == 100
-void func_00019404(void *arg0, void *arg1) {
+void func_00019404(VecHeader *arg0, void *arg1) {
 #else
-void func_00019404(void *arg0) {
+void func_00019404(VecHeader *arg0) {
 #endif
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_00019414::~Arr_00019414() {
@@ -1193,7 +1193,7 @@ extern "C" void func_000202D8(Class_00063FA0 *self, s32 a1, s32 a2) {
     s32 tmp;
     func_ctor_base(self, a1, a2);
     *(s32 **)self = &D_00063FA0;
-    func_0001AA28(&self->unk330, &tmp);
+    func_0001AA28((VecHeader *)&self->unk330, &tmp);
     *(s32 *)((char *)self + 0x340) = 0;
 }
 #else
@@ -1205,7 +1205,7 @@ extern "C" void func_0002031C(Class_00063FA0 *self, s32 a1, s32 a2) {
     s32 tmp;
     func_ctor_base(self, a1, a2);
     *(s32 **)self = &D_00063FA0;
-    func_0001AA28(&self->unk330, &tmp);
+    func_0001AA28((VecHeader *)&self->unk330, &tmp);
     *(s32 *)((char *)self + 0x340) = 0;
 }
 #else
@@ -1357,13 +1357,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000204D0);
 #endif
 
 #if FW_VERSION == 100
-void func_0001AA28(void *arg0, void *arg1) {
+void func_0001AA28(VecHeader *arg0, void *arg1) {
 #else
-void func_0001AA28(void *arg0) {
+void func_0001AA28(VecHeader *arg0) {
 #endif
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 #if FW_VERSION == 100

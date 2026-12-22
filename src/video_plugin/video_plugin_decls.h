@@ -5,13 +5,6 @@
 #include "m2c_macros.h"
 #include "video_common.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 typedef struct Mp4TrackSlot {
     s32 unk0[3];
     s32 unkC[3];
@@ -3082,9 +3075,9 @@ void func_00004320(...);
 s32 func_00004714(void);
 void func_00004B8C(s32 *arg0, s32 *arg1);
 #if FW_VERSION < 150
-void func_00004BAC(void *arg0, void *arg1);
+void func_00004BAC(VecHeader *arg0, void *arg1);
 #else
-void func_00004BAC(void *arg0);
+void func_00004BAC(VecHeader *arg0);
 #endif
 void func_00004D64(s32 *arg0, s32 arg1);
 void func_00004D78(void);
@@ -3404,7 +3397,7 @@ void func_0001735C(s32, bool);
 #else
 void func_0001735C(s32, s32);
 #endif
-void func_000174A8(void *arg0);
+void func_000174A8(VecHeader *arg0);
 s32 func_000176D8(void);
 void func_000176E0(void);
 #if FW_VERSION == 100
@@ -3971,7 +3964,7 @@ s32 func_00025518(s32, u32, void *);
 #endif
 s32 func_000255B0(s32, s32, s32);
 void func_00025670(void *arg0);
-s32 func_000256C0(void *arg0);
+s32 func_000256C0(VecHeader *arg0);
 s32 func_00025764(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_00025788(s32 a0, s32 a1, s32 a2);
 #if FW_VERSION == 100
@@ -3996,8 +3989,8 @@ void *func_00025E5C(s32 **arg0, s32 arg1);
 void **func_00025EAC(void *arg0, s32 arg1);
 extern "C" void **func_00025EFC(u8 *l, s32 i);
 s32 func_00025F44(s32 arg0, s32 arg1);
-void func_00025F8C(void *arg0);
-void func_00025FC8(void *arg0);
+void func_00025F8C(VecHeader *arg0);
+void func_00025FC8(VecHeader *arg0);
 s32 func_00026004(s32);
 s32 func_000260F8(void *arg0);
 s32 func_00026100(s32 *arg0, u8 *arg1);

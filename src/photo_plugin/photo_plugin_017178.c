@@ -6266,10 +6266,10 @@ void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
     ((PhotoRawObj *)temp_v1)->unk00.u = temp_a2;
 }
 
-void func_0001361C(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0001361C(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_0001362C::~Arr_0001362C() {
@@ -7215,10 +7215,10 @@ void func_00026304(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00018AE0(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00018AE0(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009658);

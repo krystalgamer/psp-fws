@@ -13,29 +13,29 @@ void func_0003F280(void) {
 #endif
 
 #if FW_VERSION < 270
-void func_00032D58(s8 *arg0) {
+void func_00032D58(VecHeader *arg0) {
     s32 var_s1;
-    s8 *var_s0;
+    VecHeader *var_s0;
 
     var_s1 = 0xF;
     var_s0 = arg0;
     do {
         var_s1 -= 1;
         func_0003F268(var_s0);
-        var_s0 += 0xC;
+        var_s0 += 1;
     } while (var_s1 != -1);
 }
 
-void func_00032DA4(s8 *arg0) {
+void func_00032DA4(VecHeader *arg0) {
     s32 var_s1;
-    s8 *var_s0;
+    VecHeader *var_s0;
 
     var_s1 = 0xF;
     var_s0 = arg0;
     do {
         var_s1 -= 1;
         func_0003F268(var_s0);
-        var_s0 += 0xC;
+        var_s0 += 1;
     } while (var_s1 != -1);
 }
 
@@ -1321,10 +1321,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D014D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00038CE0);
 
-void func_00038D1C(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00038D1C(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00038D2C);
@@ -1356,10 +1356,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D2D0D1Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D2D0D0Ev);
 
-void func_00039414(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00039414(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039424);

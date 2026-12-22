@@ -5,13 +5,6 @@
 #include "m2c_macros.h"
 #include "video_common.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -6567,9 +6560,9 @@ void func_0001932C(s32 **arg0);
 void func_00019358(s32 **arg0);
 M2C_UNK func_00019370(s32, s32, M2C_UNK);
 #if FW_VERSION == 100
-void func_00019404(void *arg0, void *arg1);
+void func_00019404(VecHeader *arg0, void *arg1);
 #else
-void func_00019404(void *arg0);
+void func_00019404(VecHeader *arg0);
 #endif
 #if FW_VERSION == 100
 void func_00019444(s32, s32, s32);
@@ -6605,9 +6598,9 @@ void func_0001A888(void *a0, u32 a1);
 void func_0001A888(void *, s32);
 #endif
 #if FW_VERSION == 100
-void func_0001AA28(void *arg0, void *arg1);
+void func_0001AA28(VecHeader *arg0, void *arg1);
 #else
-void func_0001AA28(void *arg0);
+void func_0001AA28(VecHeader *arg0);
 #endif
 void func_0001AB14(s32, s32, void *, M2C_UNK);
 void func_0001AC04(s32, s32, M2C_UNK, M2C_UNK);

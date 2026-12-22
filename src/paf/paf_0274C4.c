@@ -237,10 +237,10 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027A68);
 #endif
 
 #if FW_VERSION < 260
-void func_00027AE4(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00027AE4(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AE4);

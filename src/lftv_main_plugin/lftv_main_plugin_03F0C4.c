@@ -128,10 +128,10 @@ s32 func_0003F238(void) {
 #endif
 
 #if FW_VERSION < 270
-void func_0003F268(s8 *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0003F268(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 

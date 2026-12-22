@@ -83,10 +83,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_00029174);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_000291C8);
 
-void func_00029200(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00029200(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_00029210);

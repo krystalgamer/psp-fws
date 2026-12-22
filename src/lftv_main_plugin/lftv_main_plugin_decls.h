@@ -5,13 +5,6 @@
 #include "m2c_macros.h"
 #include "lftv_common.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -3607,7 +3600,7 @@ void func_0000434C(struct Unk_func_0000434C_0 *arg0);
 void func_000043AC(s32 arg0);
 s32 func_000045FC(struct Unk_func_0000434C_0 *arg0);
 s32 func_0000461C(s32);
-void func_00004688(void *arg0);
+void func_00004688(VecHeader *arg0);
 s32 func_00004858(void);
 s32 func_00004914(struct Unk_func_00004914_0 *arg0);
 s32 func_00004918(s32);
@@ -3962,7 +3955,7 @@ void func_00022080(s32 arg0, void *arg1);
 s32 func_00022254(s32, s32);
 s32 func_000224E4(void);
 void func_00022528(s32 arg0, void *arg1);
-void func_0002293C(void *arg0);
+void func_0002293C(VecHeader *arg0);
 s32 func_0002294C(s32);
 void func_00022C48(M2C_UNK **arg0);
 void func_00022C70(M2C_UNK **arg0);
@@ -4070,7 +4063,7 @@ void func_0002BF30(void);
 s32 func_0002BFF0(void);
 M2C_UNK func_0002C010(...);
 void func_0002C0CC(struct Unk_func_0002C0CC_0 *arg0);
-void func_0002C3B8(void *arg0);
+void func_0002C3B8(VecHeader *arg0);
 M2C_UNK func_0002C4A0(...);
 void func_0002C620(s32 arg0, void *arg1);
 void func_0002C698(s32 **arg0);
@@ -4156,8 +4149,8 @@ M2C_UNK func_00032A68(...);
 s32 func_00032A94(M2C_UNK, M2C_UNK);
 void func_00032D38(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00032D3C(s32 arg0, s32 arg1);
-void func_00032D58(s8 *arg0);
-void func_00032DA4(s8 *arg0);
+void func_00032D58(VecHeader *arg0);
+void func_00032DA4(VecHeader *arg0);
 M2C_UNK func_00032EB8(s32, void *);
 s32 func_00033010(void *arg0);
 s32 func_00033034(void *arg0);
@@ -4235,14 +4228,14 @@ s32 func_0003896C(s32);
 void *func_00038A04(M2C_UNK);
 s32 func_00038A9C(s32);
 M2C_UNK func_00038B30(M2C_UNK, M2C_UNK, M2C_UNK);
-void func_00038D1C(void *arg0);
+void func_00038D1C(VecHeader *arg0);
 s32 func_00038DB0(void);
 void func_00039018(M2C_UNK **arg0);
 void func_00039058(M2C_UNK **arg0);
 void func_00039098(M2C_UNK **arg0);
 s32 func_000391A4(void);
 s32 func_00039218(void);
-void func_00039414(void *arg0);
+void func_00039414(VecHeader *arg0);
 void func_00039590(M2C_UNK **arg0);
 void func_000395D0(M2C_UNK **arg0);
 void func_00039610(M2C_UNK **arg0);
@@ -4305,7 +4298,7 @@ void func_0003F0C4(struct Unk_func_0003F0C4_0 *arg0, s32 arg1);
 void func_0003F118(struct Unk_func_0003F118_0 *arg0);
 s32 func_0003F168(void);
 s32 func_0003F238(void);
-void func_0003F268(s8 *arg0);
+void func_0003F268(VecHeader *arg0);
 void func_0003F270(s8 *arg0);
 void func_0003F278(void);
 void func_0003F280(void);

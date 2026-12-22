@@ -1909,10 +1909,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B764);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00019404(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00019404(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_00019414::~Arr_00019414() {
@@ -2335,10 +2335,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000204D0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001AA28(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0001AA28(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 

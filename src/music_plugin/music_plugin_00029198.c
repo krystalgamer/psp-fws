@@ -1014,10 +1014,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002AE50);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002AE70);
 
-void func_00013548(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00013548(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_00013558::~Arr_00013558() {

@@ -98,10 +98,10 @@ extern "C" void func_000134C8(LH132D8 *arg0, s32 *arg1) {
     arg0->head->next = n;
 }
 
-void func_00013548(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00013548(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_00013558::~Arr_00013558() {

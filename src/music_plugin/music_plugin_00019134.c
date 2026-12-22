@@ -378,10 +378,10 @@ s32 func_00019AD0_h(void) {
     return 0x80004001;
 }
 
-void func_00019ADC(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00019ADC(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_00019AEC::~Arr_00019AEC() {
@@ -615,8 +615,8 @@ Class_0005CF48::Class_0005CF48() {
     char tmp0[16];
     char tmp1[16];
     ((MusicMainObj *)this)->unk58 = 0;
-    func_0001ADB4((u8 *)this + 0x5C, tmp0);
-    func_0001AE04((u8 *)this + 0x6C, tmp1);
+    func_0001ADB4((VecHeader *)((u8 *)this + 0x5C), tmp0);
+    func_0001AE04((VecHeader *)((u8 *)this + 0x6C), tmp1);
     ((MusicMainObj *)this)->unk04.s = 1;
     M2C_FIELD(this, s32 *, 0x7C) = 0;
 }

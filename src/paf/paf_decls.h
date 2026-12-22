@@ -4,13 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 typedef struct PafRbNode {
     struct PafRbNode *parent;
     struct PafRbNode *left;
@@ -7682,7 +7675,7 @@ void func_000278D0(void *, s32);
 void func_00027A24(struct Unk_func_00027A24_0 *arg0);
 #ifdef __cplusplus
 #if FW_VERSION < 260
-void func_00027AE4(void *arg0);
+void func_00027AE4(VecHeader *arg0);
 #else
 M2C_UNK func_00027AE4(...);
 #endif
@@ -8336,8 +8329,8 @@ u32 func_00077108(struct Unk_func_00077108_0 *arg0);
 void func_00077620(s32 *arg0);
 s32 func_000779E0(s32);
 s32 func_00078110(s32 arg0);
-void func_00078130(void *arg0);
-void func_00078140(s32 arg0);
+void func_00078130(VecHeader *arg0);
+void func_00078140(VecHeader *arg0);
 s32 func_000786B8(u32 arg0);
 s32 func_0007949C(s32, s32);
 #if FW_VERSION != 100
@@ -8349,7 +8342,7 @@ void func_0007A538(struct Unk_func_0007A538_0 *arg0);
 void func_0007AB7C(struct Unk_func_0007AB7C_0 *arg0);
 void func_0007B0E4(void);
 void func_0007B184(void);
-void func_0007B43C(void *arg0);
+void func_0007B43C(VecHeader *arg0);
 s32 func_0007B9F8(void *arg0);
 void func_0007BABC(struct Unk_func_0007BABC_0 *arg0);
 s32 func_0007BE50(struct Unk_func_0007BE50_0 *arg0);
@@ -8403,7 +8396,7 @@ void func_00087510(s32);
 #else
 s32 func_00087510(s32);
 #endif
-void func_00087550(void *arg0);
+void func_00087550(VecHeader *arg0);
 void func_00088810(void *);
 s32 func_0008887C(s32, s32);
 #if FW_VERSION == 100
@@ -8412,7 +8405,7 @@ void func_000890E8(s32, s32);
 s32 func_000890E8(s32, s32);
 #endif
 void func_00089198(void);
-void func_0008A1C8(void *arg0);
+void func_0008A1C8(VecHeader *arg0);
 #if FW_VERSION == 100
 void func_0008A2D0(void *a, int n);
 #else

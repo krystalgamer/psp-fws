@@ -13761,12 +13761,12 @@ u8 vsh_2695A5B8(u8 arg0) {
     return temp_v0;
 }
 
-void func_00015598(void *arg0, s32 arg1) {
+void func_00015598(VecHeader *arg0, s32 arg1) {
     s32 temp_v0;
 
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     D_0001AAC8 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
     ((VshMainObj *)arg0)->unk00.s = temp_v0;
@@ -13852,12 +13852,12 @@ s32 func_00028B0C(void) {
 #endif
 
 #if FW_VERSION >= 350
-void func_00028B2C(void *arg0, s32 arg1) {
+void func_00028B2C(VecHeader *arg0, s32 arg1) {
     s32 temp_v0;
 
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     D_0003CF70 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
     ((VshMainObj *)arg0)->unk00.s = temp_v0;
@@ -13868,12 +13868,12 @@ void func_00028B2C(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
-void func_00028B2C(void *arg0, s32 arg1) {
+void func_00028B2C(VecHeader *arg0, s32 arg1) {
     s32 temp_v0;
 
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     D_00030A0C = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
     ((VshMainObj *)arg0)->unk00.s = temp_v0;

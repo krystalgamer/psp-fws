@@ -89,10 +89,10 @@ Arr_0001F994::Arr_0001F994(const Arr_0001F994Alloc &a) : alloc(a) {
     capacity = 0;
 }
 
-void func_000219D0(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_000219D0(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void func_000219E0(PArr_00018B30 *a, s32 n) {

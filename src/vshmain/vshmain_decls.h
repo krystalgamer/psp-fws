@@ -4,13 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -2919,7 +2912,7 @@ void func_00015260(s32 arg0);
 void func_00015364(s32 arg0);
 s32 func_0001542C(void);
 void func_0001546C(void);
-void func_00015598(void *arg0, s32 arg1);
+void func_00015598(VecHeader *arg0, s32 arg1);
 void func_00015640(void **arg0);
 M2C_UNK func_00015838(...);
 void func_00015950(Unk_D_0003089C *);
@@ -3141,7 +3134,7 @@ s32 func_0002688C(void);
 s32 func_000280DC(void);
 s32 func_00028298(void);
 s32 func_00028B0C(void);
-void func_00028B2C(void *arg0, s32 arg1);
+void func_00028B2C(VecHeader *arg0, s32 arg1);
 s32 func_00029754(void);
 void func_00029860(void);
 s32 func_0002987C(void);

@@ -1766,7 +1766,7 @@ extern "C" void func_00021694(u8 *arg0, s32 arg1) {
     new ((void *) (arg0 + 0x10)) Class_00044158((const char *) &D_00043658);
     do {
         var_s1 -= 1;
-        func_00025FC8(var_s0);
+        func_00025FC8((VecHeader *)var_s0);
         var_s0 += 0x40;
     } while (var_s1 != -1);
     *(s32 *) (arg0 + 8) = 0;
@@ -1795,7 +1795,7 @@ extern "C" void func_00021748(void *arg0_, s32 arg1) {
     new ((void *) (arg0 + 0x10)) Class_00044158((const char *) &D_00043658);
     do {
         var_s1 -= 1;
-        func_00025FC8(var_s0);
+        func_00025FC8((VecHeader *)var_s0);
         var_s0 += 0x40;
     } while (var_s1 != -1);
     *(s32 *) (arg0 + 8) = 0;
@@ -2087,7 +2087,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021BF4);
 #endif
 
 #if FW_VERSION == 100
-struct Loc21 { u8 b[0x34]; Loc21() { func_00025FC8((s32)this); } ~Loc21() { func_00024F10((s32)this + 0x34); } };
+struct Loc21 { u8 b[0x34]; Loc21() { func_00025FC8((VecHeader *)this); } ~Loc21() { func_00024F10((s32)this + 0x34); } };
 extern "C" s32 func_00021C6C(s32 t, s32 n, u8 *x) {
     Loc21 o;
     n--;
@@ -4745,28 +4745,28 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000256C0);
 #endif
 
 #if FW_VERSION < 201
-s32 func_000256C0(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
-    func_00026800((s32) (arg0 + 0xC));
-    func_000268D8((s32) (arg0 + 0x14));
-    func_000269F4((s32) (arg0 + 0x1C));
-    func_000254B8(arg0 + 0x24);
+s32 func_000256C0(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+    func_00026800((s32) ((u8 *)arg0 + 0xC));
+    func_000268D8((s32) ((u8 *)arg0 + 0x14));
+    func_000269F4((s32) ((u8 *)arg0 + 0x1C));
+    func_000254B8((s32 *)((u8 *)arg0 + 0x24));
     return 0;
 }
 #endif
 
 #if FW_VERSION == 260
-s32 func_000256C0(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
-    func_00026800((s32) (arg0 + 0xC));
-    func_000268D8((s32) (arg0 + 0x14));
-    func_000269F4((s32) (arg0 + 0x1C));
-    func_000254B8(arg0 + 0x24);
-    func_000254B8(arg0 + 0x28);
+s32 func_000256C0(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+    func_00026800((s32) ((u8 *)arg0 + 0xC));
+    func_000268D8((s32) ((u8 *)arg0 + 0x14));
+    func_000269F4((s32) ((u8 *)arg0 + 0x1C));
+    func_000254B8((s32 *)((u8 *)arg0 + 0x24));
+    func_000254B8((s32 *)((u8 *)arg0 + 0x28));
     return 0;
 }
 #endif
@@ -4780,7 +4780,7 @@ struct Q5714 {
 };
 extern "C" s32 func_00025714(s32 *arg0, s32 a1, s32 a2) {
     Q5714 *q = (Q5714 *)arg0;
-    func_000256C0(arg0);
+    func_000256C0((VecHeader *)arg0);
     q->id = a1;
     q->src = (void *)a2;
     q->val = M2C_FIELD(a2, long *, 0x34);
@@ -5179,18 +5179,18 @@ s32 func_00025F44(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-void func_00025F8C(void *arg0) {
-    func_00025670(arg0 + 0xC);
-    func_00026BE0((s32) (arg0 + (0x34 + LAYOUT_201_P4)));
-    func_00027F20((s32) (arg0 + (0x48 + LAYOUT_201_P4)));
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00025F8C(VecHeader *arg0) {
+    func_00025670((s32 *)((u8 *)arg0 + 0xC));
+    func_00026BE0((s32) ((u8 *)arg0 + (0x34 + LAYOUT_201_P4)));
+    func_00027F20((s32) ((u8 *)arg0 + (0x48 + LAYOUT_201_P4)));
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00025F8C(void *arg0) {
+void func_00025F8C(VecHeader *arg0) {
     func_00025670((char *) arg0 + 0xC);
     ((void (*)(void *)) func_00025150)((char *) arg0 + 0x34);
     *(s32 *) ((char *) arg0 + 0) = 0;
@@ -5204,29 +5204,29 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025F8C);
 #endif
 
 #if FW_VERSION == 260
-void func_00025F8C(void *arg0) {
-    func_00025670(arg0 + 0xC);
-    func_00026BE0(arg0 + 0x38);
-    func_00027F20(arg0 + 0x4C);
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00025F8C(VecHeader *arg0) {
+    func_00025670((s32 *)((u8 *)arg0 + 0xC));
+    func_00026BE0((u8 *)arg0 + 0x38);
+    func_00027F20((u8 *)arg0 + 0x4C);
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-void func_00025FC8(void *arg0) {
-    func_00025670(arg0 + 0xC);
-    func_00026BE0((s32) (arg0 + (0x34 + LAYOUT_201_P4)));
-    func_00027F20((s32) (arg0 + (0x48 + LAYOUT_201_P4)));
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00025FC8(VecHeader *arg0) {
+    func_00025670((s32 *)((u8 *)arg0 + 0xC));
+    func_00026BE0((s32) ((u8 *)arg0 + (0x34 + LAYOUT_201_P4)));
+    func_00027F20((s32) ((u8 *)arg0 + (0x48 + LAYOUT_201_P4)));
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00025FC8(void *arg0) {
+void func_00025FC8(VecHeader *arg0) {
     func_00025670((char *) arg0 + 0xC);
     ((void (*)(void *)) func_00025150)((char *) arg0 + 0x34);
     *(s32 *) ((char *) arg0 + 0) = 0;
@@ -5240,13 +5240,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025FC8);
 #endif
 
 #if FW_VERSION == 260
-void func_00025FC8(void *arg0) {
-    func_00025670(arg0 + 0xC);
-    func_00026BE0(arg0 + 0x38);
-    func_00027F20(arg0 + 0x4C);
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00025FC8(VecHeader *arg0) {
+    func_00025670((s32 *)((u8 *)arg0 + 0xC));
+    func_00026BE0((u8 *)arg0 + 0x38);
+    func_00027F20((u8 *)arg0 + 0x4C);
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 
@@ -5259,7 +5259,7 @@ extern "C" s32 func_00026004(s32 arg0) {
     p[0] = 0;
     r = func_00026698(p, 0);
     if (r != 0) return r;
-    r = func_000256C0(p + 3);
+    r = func_000256C0((VecHeader *)(p + 3));
     if (r != 0) return r;
     r = func_0002516C(p + 13);
     if (r != 0) return r;

@@ -1344,10 +1344,10 @@ void func_0001E1B4(void) {
     func_0001E0C8(0, 0xFFFF);
 }
 
-void func_0001E1D4(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0001E1D4(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 Arr_0001E1E4::~Arr_0001E1E4() {
@@ -1968,16 +1968,16 @@ void func_000217B0(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000217D0);
 
-void func_00021844(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00021844(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021864);
@@ -1986,16 +1986,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000218D8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002194C);
 
-void func_000219C0(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_000219C0(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
-void func_000219D0(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_000219D0(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000219E0);

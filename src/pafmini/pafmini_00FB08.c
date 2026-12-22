@@ -5090,10 +5090,10 @@ PSJSValueArray::~PSJSValueArray() {
     }
 }
 
-void func_00020D28(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00020D28(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 struct SI_020D38;
@@ -5117,10 +5117,10 @@ extern "C" void func_00020D38(Arr_020D38 *a) {
     }
 }
 
-void func_00020DAC(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00020DAC(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 struct SI_020DBC;
@@ -5144,10 +5144,10 @@ extern "C" void func_00020DBC(Arr_020DBC *a) {
     }
 }
 
-void func_00020E30(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00020E30(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 struct SI_020E40;
@@ -5171,16 +5171,16 @@ extern "C" void func_00020E40(Arr_020E40 *a) {
     }
 }
 
-void func_00020EB4(void *arg0, void *arg1) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00020EB4(VecHeader *arg0, void *arg1) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
-void func_00020EC4(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00020EC4(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 struct A20ED4 { void *p; int n; };
@@ -5409,10 +5409,10 @@ extern "C" void func_000214F4(V_14F4 *v, E_14F4 *x) {
     v->n = v->n + 1;
 }
 
-void func_00021570(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00021570(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void func_00021580(void) {
@@ -5605,7 +5605,7 @@ struct Alloc_21B50 {
 struct Arr_21B50 {
     PSJSValue *elems;
     s32 count;
-    Arr_21B50(const Alloc_21B50 &a = Alloc_21B50()) { func_00020EB4(this, (void *) &a); }
+    Arr_21B50(const Alloc_21B50 &a = Alloc_21B50()) { func_00020EB4((VecHeader *)this, (void *) &a); }
     void Resize(s32 n) {
         if (n != count) {
             func_00021358((u8 *) this, n);
@@ -5784,7 +5784,7 @@ extern "C" void func_00022240(void *arg0) {
 
 Class_000FE880::Class_000FE880(PSJSContext const &c) : PSJSObject(c) {
     int tmp[3];
-    func_00020EB4(&unk1C, tmp);
+    func_00020EB4((VecHeader *)&unk1C, tmp);
     proto = *(PSJSValue *)(*(char **)&c + 0xEC);
 }
 

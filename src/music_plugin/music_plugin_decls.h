@@ -5,13 +5,6 @@
 #include "m2c_macros.h"
 #include "music_common.h"
 
-typedef struct RawVec3 {
-    void *data;
-    s32 count;
-    s32 capacity;
-} RawVec3;
-
-
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -5025,7 +5018,7 @@ void func_00012F80(s32 *arg0, s32 *arg1);
 void func_00013174(void *arg0);
 void func_0001322C(void *arg0);
 void func_00013334(void *arg0);
-void func_00013548(void *arg0);
+void func_00013548(VecHeader *arg0);
 s32 func_00013614(s32);
 void func_00013878(MusicList *arg0);
 void func_000138B4(MusicList *arg0);
@@ -5139,7 +5132,7 @@ s32 func_0001992C(void *arg0);
 s32 func_00019948(void *arg0, s32 arg1);
 void *func_00019974(void **arg0);
 s32 func_00019A84(s32 arg0, s32 arg1);
-void func_00019ADC(void *arg0);
+void func_00019ADC(VecHeader *arg0);
 void func_00019D4C(void *arg0);
 #if FW_VERSION == 100
 void func_00019D84(void *arg0);
@@ -5170,9 +5163,9 @@ s32 func_0001AA9C(s32);
 void *func_0001AB94(void **arg0);
 s32 func_0001AC18(s32);
 s32 func_0001AD94(s32 *arg0, s32 arg1);
-void func_0001ADB4(void *arg0, void *arg1);
+void func_0001ADB4(VecHeader *arg0, void *arg1);
 s32 func_0001ADC4(s32);
-void func_0001AE04(void *arg0, void *arg1);
+void func_0001AE04(VecHeader *arg0, void *arg1);
 s32 func_0001AE14(s32);
 void func_0001B4A4(void *arg0, s32 arg1);
 void func_0001B518(void *arg0, s32 arg1);
@@ -6533,8 +6526,8 @@ void func_00056B38(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void func_00056B60(s32 **arg0);
 #endif
-void func_00056B9C(void *arg0);
-void func_00056BAC(void *arg0);
+void func_00056B9C(VecHeader *arg0);
+void func_00056BAC(VecHeader *arg0);
 void func_00056BBC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00056BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00056BDC(void);

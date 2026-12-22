@@ -34,6 +34,12 @@ typedef unsigned long long u64;
 typedef unsigned int SceSize;
 typedef int SceUID;
 
+typedef struct VecHeader {
+    void *data;
+    s32 count;
+    s32 capacity;
+} VecHeader;
+
 #define NULL ((void *)0)
 
 /* m2c context only: $k1 (caller privilege bits in kernel exports) is shown to

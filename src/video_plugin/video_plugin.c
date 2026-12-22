@@ -684,8 +684,8 @@ extern "C" void func_000009A0(Class_00040EB8 *self, s32 a1, s32 a2) {
     s32 tmp;
     func_ctor_base(self, a1, a2);
     *(s32 **)self = &D_00040EB8;
-    func_00004BAC(&self->unk330, &tmp);
-    func_00004BAC(&self->unk340, &tmp);
+    func_00004BAC((VecHeader *)&self->unk330, &tmp);
+    func_00004BAC((VecHeader *)&self->unk340, &tmp);
     *((u8 *)self + 0x350) = 0;
 }
 
@@ -693,8 +693,8 @@ extern "C" void func_000009EC(Class_00040EB8 *self, s32 a1, s32 a2) {
     s32 tmp;
     func_ctor_base(self, a1, a2);
     *(s32 **)self = &D_00040EB8;
-    func_00004BAC(&self->unk330, &tmp);
-    func_00004BAC(&self->unk340, &tmp);
+    func_00004BAC((VecHeader *)&self->unk330, &tmp);
+    func_00004BAC((VecHeader *)&self->unk340, &tmp);
     *((u8 *)self + 0x350) = 0;
 }
 #endif
@@ -3851,13 +3851,13 @@ void func_00004B8C(s32 *arg0, s32 *arg1) {
 }
 
 #if FW_VERSION < 150
-void func_00004BAC(void *arg0, void *arg1) {
+void func_00004BAC(VecHeader *arg0, void *arg1) {
 #else
-void func_00004BAC(void *arg0) {
+void func_00004BAC(VecHeader *arg0) {
 #endif
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 
@@ -8173,10 +8173,10 @@ Arr_00017468::~Arr_00017468() {
     }
 }
 
-void func_000174A8(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_000174A8(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 

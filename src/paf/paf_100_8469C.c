@@ -1692,10 +1692,10 @@ extern "C" void func_00087510(s32 p_) {
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_00087510);
 #endif
 
-void func_00087550(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00087550(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 

@@ -329,10 +329,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C070);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C324);
 
-void func_0002C3B8(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0002C3B8(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C3C8);

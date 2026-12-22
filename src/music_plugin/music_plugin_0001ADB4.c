@@ -9,10 +9,10 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-void func_0001ADB4(void *arg0, void *arg1) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0001ADB4(VecHeader *arg0, void *arg1) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void Arr_0001ADC4::Destroy() {
@@ -26,10 +26,10 @@ void Arr_0001ADC4::Destroy() {
     }
 }
 
-void func_0001AE04(void *arg0, void *arg1) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_0001AE04(VecHeader *arg0, void *arg1) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void Arr_0001AE14::Destroy() {

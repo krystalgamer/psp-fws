@@ -3584,10 +3584,10 @@ void func_00087510(s32 p_) { s32 *p = (s32 *) p_; void *q = (void *)p[0]; if (q)
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00087510);
 #endif
 
-void func_00087550(void *arg0) {
-    ((RawVec3 *)arg0)->data = 0;
-    ((RawVec3 *)arg0)->count = 0;
-    ((RawVec3 *)arg0)->capacity = 0;
+void func_00087550(VecHeader *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #endif
 
