@@ -260,7 +260,7 @@ void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 
 void func_000068D0(void **arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(void *, s32, s32), 0x68)(arg0, 0x31, 1);
+    ((M2C_UNK (*)(void *, s32, s32))((NcVt *)(*arg0))->fn68)(arg0, 0x31, 1);
     ((paf::PhHandler *)arg0)->SetCallBack(0x20003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00006964, (void *)arg2);
     ((paf::PhHandler *)arg0)->SetCallBack(0x20004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000069AC, (void *)arg2);
     ((paf::PhHandler *)arg0)->SetCallBack(0x80001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000069F4, (void *)arg2);
@@ -271,7 +271,7 @@ void func_00006964(void *arg0) {
 
     temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
 }
 
@@ -280,7 +280,7 @@ void func_000069AC(void *arg0) {
 
     temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
 }
 
@@ -989,7 +989,7 @@ void func_0000D78C(s32 arg0) {
     VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        ((M2C_UNK (*)(void **, VWStr *, M2C_UNK))((NcVt *)(*temp_v0))->fnB0)(temp_v0, &sp10, 0);
     }
 }
 

@@ -25,14 +25,58 @@ typedef struct NcEvent {
     };
 } NcEvent;
 
+typedef struct NcVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    u8 pad18[0x50];
+    void *fn68;
+    void *fn6C;
+    u8 pad70[0x8];
+    void *fn78;
+    u8 pad7C[0x34];
+    void *fnB0;
+    void *fnB4;
+    void *fnB8;
+} NcVt;
+
+typedef struct NcVt201P4 {
+    u8 pad0[0x6C];
+#if FW_VERSION >= 201
+    u8 pad_201[4];
+#endif
+    void *fn6C;
+    u8 pad70[0x40];
+    void *fnB0;
+} NcVt201P4;
+
+typedef struct NcJobArg {
+    u8 pad0[0x20];
+    const char *name;
+    u8 pad24[0x8];
+    s32 flag2C;
+} NcJobArg;
+
+typedef struct NcCtx {
+    u8 pad0[0xCC];
+    s32 unkCC;
+} NcCtx;
+
 typedef struct NcWidget {
-    u8 pad0[0x1D0];
+    u8 pad0[0x10];
+    u32 flags10;
+    u8 pad14[0x1BC];
     void *sub1D0;
     u8 pad1D4[0x29];
     s8 unk1FD;
     s8 unk1FE;
     s8 unk1FF;
-    u8 pad200[0x144];
+    u8 pad200[0x8];
+    float elapsed208;
+    u8 pad20C[0x138];
     s32 spin344;
 } NcWidget;
 

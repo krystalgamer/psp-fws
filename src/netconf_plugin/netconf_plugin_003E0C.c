@@ -124,7 +124,7 @@ void func_000041B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     if (c == 0) {
         return;
     }
-    if (((M2C_FIELD(c, u32 *, 0x10) >> 4) & 1) == 0) {
+    if (((((NcWidget *)(c))->flags10 >> 4) & 1) == 0) {
         return;
     }
     paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(c);

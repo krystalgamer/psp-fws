@@ -2616,7 +2616,7 @@ s32 func_00000820(void) {
     func_000035F0();
     func_00000D84();
     if (D_0001DBDC != NULL) {
-        M2C_FIELD(D_0001DBDC, M2C_UNK (**)(M2C_UNK), 0x14)(0xD);
+        ((M2C_UNK (*)(M2C_UNK))((NcVt *)(D_0001DBDC))->fn14)(0xD);
         D_0001DBDC = NULL;
     }
     D_00012C14 = 0;
@@ -2778,7 +2778,7 @@ s32 func_000020A0(void) {
     func_000035F0();
     func_00000164();
     if (D_00020408 != NULL) {
-        M2C_FIELD(D_00020408, M2C_UNK (**)(M2C_UNK), 0x10)(0xD);
+        ((M2C_UNK (*)(M2C_UNK))((NcVt *)(D_00020408))->fn10)(0xD);
         D_00020408 = NULL;
     }
     D_000203F0 = 0;
@@ -5000,7 +5000,7 @@ void func_000022C4(paf::PhWidget *w, s32 a, s32 b, u8 *job)
 {
     u8 *arg = job + 4;
 
-    if (M2C_FIELD(arg, s32 *, 0x2C) == 0) {
+    if (((NcJobArg *)(arg))->flag2C == 0) {
         return;
     }
     w->KillTimerCB(3);
@@ -5010,7 +5010,7 @@ void func_000022C4(paf::PhWidget *w, s32 a, s32 b, u8 *job)
     }
     func_00005A9C();
     job[0] = 0;
-    M2C_FIELD(job, void (**)(paf::PhWidget *, s32, s32, u8 *), 0x78)(w, a, b, arg);
+    ((void (*)(paf::PhWidget *, s32, s32, u8 *))((NcVt *)(job))->fn78)(w, a, b, arg);
 }
 #endif
 
@@ -5722,7 +5722,7 @@ void func_00003060(void) {
     ((NcIface *)temp_s0)->unkC0 = 0;
     ((NcIface *)temp_s0)->unkBC = 0;
     ((NcIface *)temp_s0)->unkB8 = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xCC) = 0;
+    ((NcCtx *)(temp_s0))->unkCC = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_00002C90(0);
     func_00005C24(0);
@@ -5842,7 +5842,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000629C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00006318(void **arg0) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 9);
+    ((s32 (*)(void *, s32, s32))((NcVt *)(*arg0))->fn6C)(arg0, 6, 9);
 }
 #endif
 
@@ -7865,7 +7865,7 @@ void func_00006964(void *arg0) {
 
     temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
 }
 
@@ -7874,7 +7874,7 @@ void func_000069AC(void *arg0) {
 
     temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
 }
 
@@ -8472,7 +8472,7 @@ void func_0000D78C(s32 arg0) {
     VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        ((M2C_UNK (*)(void **, VWStr *, M2C_UNK))((NcVt *)(*temp_v0))->fnB0)(temp_v0, &sp10, 0);
     }
 }
 #endif
@@ -8486,8 +8486,8 @@ void func_0000D78C(s32 arg0) {
     void **temp_v0;
     VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0x6C + LAYOUT_201_P4))(temp_v0, 0xF, 0x20);
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), (0xB0 + LAYOUT_201_P4))(temp_v0, &sp10, 0);
+    ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt201P4 *)(*temp_v0))->fn6C)(temp_v0, 0xF, 0x20);
+    ((M2C_UNK (*)(void **, VWStr *, M2C_UNK))((NcVt201P4 *)(*temp_v0))->fnB0)(temp_v0, &sp10, 0);
 }
 #endif
 
@@ -11849,7 +11849,7 @@ void func_00015004(s32 arg0) {
     func_00000374(1);
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00014FB8, 0);
+        ((M2C_UNK (*)(M2C_UNK *, M2C_UNK))((NcVt *)(temp_v0))->fn04)(&func_00014FB8, 0);
     }
     func_000059FC(0);
     func_000004B4();
@@ -11971,7 +11971,7 @@ void func_00018974(s32 arg0) {
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         func_00003388(0x10000, 0);
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00018928, 0);
+        ((M2C_UNK (*)(M2C_UNK *, M2C_UNK))((NcVt *)(temp_v0))->fn04)(&func_00018928, 0);
     }
     func_000033B4(0x1000, 0);
     func_000065FC(0);

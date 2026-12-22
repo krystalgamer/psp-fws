@@ -281,10 +281,10 @@ void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
     s32 node;
     s32 child;
     s32 len;
-    s32 res = M2C_FIELD(func_0000D204(), s32 *, 0x50);
+    s32 res = ((paf::View *)(func_0000D204()))->resource;
 
-    PAF_Resource_GetPageNodeByID(res, M2C_FIELD(M2C_FIELD(w, void **, 0x1D0), s32 *, 4), &page);
-    PAF_Resource_DOMGetNodeChildByID(res, page, M2C_FIELD(w, const char **, 4), &node);
+    PAF_Resource_GetPageNodeByID(res, (((paf::PhWidget *)(w))->unk1D0)->pageId, &page);
+    PAF_Resource_DOMGetNodeChildByID(res, page, ((paf::PhWidget *)(w))->name, &node);
     PAF_Resource_DOMGetNodeChildByPos(res, node, index, &child);
     s32 data = PAF_Resource_DOMGetNodeData(child);
     PAF_Resource_ResolveRefString(res, data, M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90), &work, text, &len);
@@ -313,7 +313,7 @@ void func_0000629C(paf::PhWidget *w, NetconfListItem *item)
 }
 
 void func_00006318(void **arg0) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 9);
+    ((s32 (*)(void *, s32, s32))((NcVt *)(*arg0))->fn6C)(arg0, 6, 9);
 }
 
 s32 func_000037E0(paf::PhWidget *w, const char *s, s32 n, s32 a)
