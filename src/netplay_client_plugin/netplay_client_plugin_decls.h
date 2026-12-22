@@ -166,6 +166,10 @@ public:
 };
 class Str_00000480;
 /* an array of Str_00000480 (template instance; real class unknown) */
+class Arr_00006CF4;
+extern "C" void func_00006D04(Arr_00006CF4 *, s32);
+extern "C" void func_00006D38(void *);
+extern "C" void func_00006EC8(Arr_00006CF4 *, s32);
 class Arr_00006CF4 {
 public:
     Str_00000480 *data;
@@ -199,9 +203,9 @@ public:
         return Iter(data + count);
     }
     ~Arr_00006CF4();
-    void Reserve(s32 n) __asm__("func_00006D04");
-    void Clear() __asm__("func_00006D38");
-    void Grow(s32 n) __asm__("func_00006EC8");
+    inline void Reserve(s32 n) { func_00006D04(this, n); }
+    inline void Clear() { func_00006D38(this); }
+    inline void Grow(s32 n) { func_00006EC8(this, n); }
 #else
     Arr_00006CF4();
 #endif
@@ -235,6 +239,11 @@ public:
     ~Str_00003E08();
 };
 /* an array of Str_00003E08 */
+#if FW_VERSION == 100
+struct StrArr_00003E08;
+extern "C" void func_00002CC4(StrArr_00003E08 *);
+extern "C" void func_00004C08(StrArr_00003E08 *);
+#endif
 struct StrArr_00003E08 {
     Str_00003E08 *data;
     s32 count;
@@ -245,8 +254,8 @@ struct StrArr_00003E08 {
     ~StrArr_00003E08() {
         Destroy();
     }
-    void Clear() __asm__("func_00002CC4");
-    void Destroy() __asm__("func_00004C08");
+    inline void Clear() { func_00002CC4(this); }
+    inline void Destroy() { func_00004C08(this); }
 #endif
 };
 #endif
@@ -429,20 +438,34 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap;
+extern "C" void *func_000034B8(void **);
+extern "C" VMapNode *func_00003280(VMap *, const VMapPair &, bool *);
+extern "C" void func_000034F0(void *, void *);
+extern "C" VMapVal *func_00002A14(VMap *, const VStr &);
+#if FW_VERSION < 250
+extern "C" VMapNode *func_000031B0(VMap *, const VStr &);
+#else
+extern "C" s32 func_000031B0(M2C_UNK, M2C_UNK);
+#endif
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_000034B8");
+    inline VMapNode *First() { return (VMapNode *)func_000034B8((void **)this); }
     void Clear();
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00003280");
-    void Rebalance(VMapNode *n) __asm__("func_000034F0");
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_00003280(this, kv, inserted); }
+    inline void Rebalance(VMapNode *n) { func_000034F0(this, n); }
     VMapInsertResult Insert(const VMapPair &kv);
     VMapIter End() {
         return VMapIter(0);
     }
-    VMapVal &operator[](const VStr &key) __asm__("func_00002A14");
-    VMapNode *FindNode(const VStr &key) __asm__("func_000031B0");
+    inline VMapVal &operator[](const VStr &key) { return *func_00002A14(this, key); }
+#if FW_VERSION < 250
+    inline VMapNode *FindNode(const VStr &key) { return func_000031B0(this, key); }
+#else
+    inline VMapNode *FindNode(const VStr &key) { return (VMapNode *)func_000031B0((M2C_UNK)this, (M2C_UNK)&key); }
+#endif
 };
 #endif
 #ifdef __cplusplus
@@ -503,6 +526,12 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #ifdef __cplusplus
 #if FW_VERSION == 100
 /* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
+class Class_0000E6C0_2;
+extern "C" void func_00005110(Class_0000E6C0_2 *);
+extern "C" s32 func_00006C30(Class_0000E6C0_2 *);
+extern "C" s32 func_00006B24(Class_0000E6C0_2 *, const char *);
+extern "C" s32 func_00004FCC(Class_0000E6C0_2 *, const char *);
+extern "C" void func_000069EC(Class_0000E6C0_2 *, paf::View *);
 class Class_0000E6C0_2 {
 public:
     Class_0000E6C0_2(int n);
@@ -534,11 +563,11 @@ public:
     s32 unk18;
     s32 unk1C;
     Arr_00006CF4 arr; /* 0x20 */
-    void Dump() __asm__("func_00005110");
-    s32 PopPage() __asm__("func_00006C30");
-    s32 PushPage(const char *page) __asm__("func_00006B24");
-    s32 ReplacePage(const char *page) __asm__("func_00004FCC");
-    void Init(paf::View *view) __asm__("func_000069EC");
+    inline void Dump() { func_00005110(this); }
+    inline s32 PopPage() { return func_00006C30(this); }
+    inline s32 PushPage(const char *page) { return func_00006B24(this, page); }
+    inline s32 ReplacePage(const char *page) { return func_00004FCC(this, page); }
+    inline void Init(paf::View *view) { func_000069EC(this, view); }
 };
 class Class_0000E6C0 : public Class_0000E6C0_2 {
 public:

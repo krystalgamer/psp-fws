@@ -12,20 +12,20 @@ Class_0000E6C0_2::Class_0000E6C0_2(int n)
 }
 
 // symbol: func_000069EC
-void Class_0000E6C0_2::Init(paf::View *view) {
-    unk4 = view;
-    unk8 = (paf::View *) paf::View::Find("system_plugin");
-    if (unk8 != 0) {
-        unk10 = (NcpListener *) unk8->GetInterface(1);
+extern "C" void func_000069EC(Class_0000E6C0_2 *self, paf::View *view) {
+    self->unk4 = view;
+    self->unk8 = (paf::View *) paf::View::Find("system_plugin");
+    if (self->unk8 != 0) {
+        self->unk10 = (Class_0000E6C0_2::NcpListener *) self->unk8->GetInterface(1);
     }
-    unkC = (paf::View *) paf::View::Find("topmenu_plugin");
-    if (unkC != 0) {
-        unk14 = (NcpSysIface *) unkC->GetInterface(1);
+    self->unkC = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (self->unkC != 0) {
+        self->unk14 = (NcpSysIface *) self->unkC->GetInterface(1);
     }
-    unk1C = 0;
-    unk18 = unk4->resource;
-    unk1C = 0;
-    arr.Clear();
+    self->unk1C = 0;
+    self->unk18 = self->unk4->resource;
+    self->unk1C = 0;
+    self->arr.Clear();
 }
 
 void func_00006A80(Class_0000E6C0_2 *p) {
@@ -51,8 +51,8 @@ int PageManager::ReturnTopmenu(int a) {
 }
 
 // symbol: func_00006B24
-s32 Class_0000E6C0_2::PushPage(const char *page) {
-    Arr_00006CF4 *a = &arr;
+extern "C" s32 func_00006B24(Class_0000E6C0_2 *self, const char *page) {
+    Arr_00006CF4 *a = &self->arr;
     s32 root;
 
     if (a->count == 0) {
@@ -60,20 +60,20 @@ s32 Class_0000E6C0_2::PushPage(const char *page) {
         s.str.Assign(page);
         func_00006DC0(a, s.str);
     } else {
-        Str_00000480 *top = arr.data + a->count;
+        Str_00000480 *top = self->arr.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
             NcpStrLocal s;
             s.str.Assign(page);
             func_00006DC0(a, s.str);
         }
     }
-    unk4->PageOpen(page, 0, 0);
-    root = unk4->PageRoot(page);
+    self->unk4->PageOpen(page, 0, 0);
+    root = self->unk4->PageRoot(page);
     if (root != 0) {
-        unk1C = root;
-        unk4->PageActivate(page);
+        self->unk1C = root;
+        self->unk4->PageActivate(page);
     } else {
-        Str_00000480 *top = arr.data + a->count;
+        Str_00000480 *top = self->arr.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
             func_00006E54(a);
         }
@@ -82,39 +82,39 @@ s32 Class_0000E6C0_2::PushPage(const char *page) {
 }
 
 // symbol: func_00006C30
-s32 Class_0000E6C0_2::PopPage() {
-    Arr_00006CF4 *a = &arr;
+extern "C" s32 func_00006C30(Class_0000E6C0_2 *self) {
+    Arr_00006CF4 *a = &self->arr;
 
     if ((u32) a->count < 2) {
-        ReturnTopmenu(2);
+        self->ReturnTopmenu(2);
     } else {
-        Str_00000480 *top = arr.data + a->count;
+        Str_00000480 *top = self->arr.data + a->count;
         const char *name;
         s32 page;
 
-        unk4->PageClose(top[-1].buf);
+        self->unk4->PageClose(top[-1].buf);
         func_00006E54(a);
-        Str_00000480 *top2 = arr.data + a->count;
+        Str_00000480 *top2 = self->arr.data + a->count;
         name = top2[-1].buf;
-        page = unk4->PageRoot(name);
+        page = self->unk4->PageRoot(name);
         if (__builtin_expect(page != 0, 1)) {
-            unk1C = page;
-            unk4->PageActivate(name);
+            self->unk1C = page;
+            self->unk4->PageActivate(name);
         } else {
-            unk1C = 0;
+            self->unk1C = 0;
         }
     }
     return 0;
 }
 
 // symbol: func_00004FCC
-s32 Class_0000E6C0_2::ReplacePage(const char *page) {
-    Arr_00006CF4 *a = &arr;
+extern "C" s32 func_00004FCC(Class_0000E6C0_2 *self, const char *page) {
+    Arr_00006CF4 *a = &self->arr;
     s32 root;
 
     if (__builtin_expect(a->count != 0, 0)) {
-        Str_00000480 *top = arr.data + a->count;
-        unk4->PageClose(top[-1].buf);
+        Str_00000480 *top = self->arr.data + a->count;
+        self->unk4->PageClose(top[-1].buf);
         func_00006E54(a);
     }
 
@@ -123,20 +123,20 @@ s32 Class_0000E6C0_2::ReplacePage(const char *page) {
         s.str.Assign(page);
         func_00006DC0(a, s.str);
     } else {
-        Str_00000480 *top = arr.data + a->count;
+        Str_00000480 *top = self->arr.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
             NcpStrLocal s;
             s.str.Assign(page);
             func_00006DC0(a, s.str);
         }
     }
-    unk4->PageOpen(page, 0, 0);
-    root = unk4->PageRoot(page);
+    self->unk4->PageOpen(page, 0, 0);
+    root = self->unk4->PageRoot(page);
     if (__builtin_expect(root != 0, 1)) {
-        unk1C = root;
-        unk4->PageActivate(page);
+        self->unk1C = root;
+        self->unk4->PageActivate(page);
     } else {
-        Str_00000480 *top = arr.data + a->count;
+        Str_00000480 *top = self->arr.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
             func_00006E54(a);
         }
@@ -145,14 +145,14 @@ s32 Class_0000E6C0_2::ReplacePage(const char *page) {
 }
 
 // symbol: func_00005110
-void Class_0000E6C0_2::Dump() {
-    Arr_00006CF4 *a = &arr;
+extern "C" void func_00005110(Class_0000E6C0_2 *self) {
+    Arr_00006CF4 *a = &self->arr;
     Arr_00006CF4::Iter it;
 
     sce_paf_private_printf("----- dump [%d] -----------------V--\n", a->count);
-    it = arr.Begin();
+    it = self->arr.Begin();
     for (;;) {
-        Arr_00006CF4::Iter end = arr.End();
+        Arr_00006CF4::Iter end = self->arr.End();
         if (!(it != end)) {
             break;
         }
@@ -176,20 +176,21 @@ void func_00006D04(Arr_00006CF4 *a, s32 n) {
 
 // symbol: func_00006D38
 
-void Arr_00006CF4::Clear() {
-    if (data != NULL) {
-        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
-        if (count <= 0) {
-            sce_paf_private_free2(data);
+extern "C" void func_00006D38(void *self_raw) {
+    Arr_00006CF4 *self = (Arr_00006CF4 *)self_raw;
+    if (self->data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded self->data pointer) */
+        if (self->count <= 0) {
+            sce_paf_private_free2(self->data);
         } else {
-            for (s32 i = 0; i < count; i++) {
-                data[i].~Str_00000480();
+            for (s32 i = 0; i < self->count; i++) {
+                self->data[i].~Str_00000480();
             }
-            sce_paf_private_free2(data);
+            sce_paf_private_free2(self->data);
         }
-        data = NULL;
-        count = 0;
-        capacity = 0;
+        self->data = NULL;
+        self->count = 0;
+        self->capacity = 0;
     }
 }
 
@@ -220,28 +221,28 @@ void func_00006E54(Arr_00006CF4 *a) {
 }
 
 // symbol: func_00006EC8
-void Arr_00006CF4::Grow(s32 n) {
-    if (data == 0) {
-        data = (Str_00000480 *) sce_paf_private_malloc2(n * sizeof(Str_00000480));
-        capacity = n;
+extern "C" void func_00006EC8(Arr_00006CF4 *self, s32 n) {
+    if (self->data == 0) {
+        self->data = (Str_00000480 *) sce_paf_private_malloc2(n * sizeof(Str_00000480));
+        self->capacity = n;
         return;
     }
     Str_00000480 *nd = (Str_00000480 *) sce_paf_private_malloc2(n * sizeof(Str_00000480));
-    for (s32 i = 0; i < count; i++) {
-        Str_00000480 *src = &data[i];
+    for (s32 i = 0; i < self->count; i++) {
+        Str_00000480 *src = &self->data[i];
         Str_00000480 *p = &nd[i];
         if (p != 0) {
             new (p) Str_00000480(*src);
         }
     }
-    for (s32 i = 0; i < count; i++) {
-        data[i].~Str_00000480();
+    for (s32 i = 0; i < self->count; i++) {
+        self->data[i].~Str_00000480();
     }
     {
-        Str_00000480 *old = data;
+        Str_00000480 *old = self->data;
         sce_paf_private_free2(old);
     }
-    data = nd;
-    capacity = n;
+    self->data = nd;
+    self->capacity = n;
 }
 #endif
