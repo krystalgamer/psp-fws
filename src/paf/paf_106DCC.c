@@ -5503,7 +5503,6 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001167FC);
 
 #if FW_VERSION == 100
 void f1169D8(void *) __asm__("func_001169D8");
-void func_00116858(char *p) __asm__("func_00116858");
 void func_00116858(char *p) {
     if (p) {
         f1169D8(p);

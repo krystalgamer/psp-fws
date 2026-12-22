@@ -94,7 +94,11 @@ void func_000EBED0(struct Unk_func_000EBED0_0 *arg0) {
 
 void paf::PhModel::SetFrameRepeat(int cxxp1) {
     struct Unk_scePaf_6CF44237_0 *arg0 = (struct Unk_scePaf_6CF44237_0 *) this;
+#if FW_VERSION == 100
+    func_001031C8((u8 *) arg0->unk1E8, cxxp1);
+#else
     func_001031C8(arg0->unk1E8);
+#endif
 }
 
 void func_000EBF08(struct Unk_func_000EBF08_0 *arg0) {
@@ -107,7 +111,11 @@ void func_000EBF24(struct Unk_func_000EBF24_0 *arg0) {
 
 void paf::PhModel::SetPatchDivide(int cxxp1) {
     struct Unk_scePaf_6B678D44_0 *arg0 = (struct Unk_scePaf_6B678D44_0 *) this;
+#if FW_VERSION == 100
+    func_00103208((u8 *) arg0->unk1E8, cxxp1);
+#else
     func_00103208(arg0->unk1E8);
+#endif
 }
 
 s32 func_000EBF5C(s32 arg0, s32 arg1) {

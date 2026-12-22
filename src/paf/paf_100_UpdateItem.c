@@ -1403,7 +1403,7 @@ void func_000A1C44(s32 arg0, s32 arg1, void* arg2) {
 }
 
 void func_000A1C60(s32 arg0, s32 arg1, bool* arg2) {
-    func_0006946C(arg0 + 0x20, arg1);
+    func_0006946C((char *)(arg0 + 0x20), arg1, (u8 *) arg2);
 }
 
 void func_000A1C7C(s32 arg0, s32 arg1, s32 arg2) {
@@ -1411,16 +1411,15 @@ void func_000A1C7C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000A1C98(s32 arg0, s32 arg1, float* arg2) {
-    func_000694B4(arg0 + 0x20, arg1);
+    func_000694B4((char *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
     func_000694FC(arg0 + 0x20, arg1, (s32) arg2);
 }
 
-void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
 extern "C" s32 func_000A1CD0(char *p, s32 *q);
-s32 func_000A1CD0(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC(d, v); return 0; }
+s32 func_000A1CD0(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC((s32) d, v); return 0; }
 
 s32 func_000A1D04(void *arg0, s32 arg1) {
     func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));
@@ -1508,7 +1507,7 @@ void func_000A1F58(s32 arg0, s32 arg1, void* arg2) {
 }
 
 void func_000A1F74(s32 arg0, s32 arg1, bool* arg2) {
-    func_0006946C(arg0 + 0x20, arg1);
+    func_0006946C((char *)(arg0 + 0x20), arg1, (u8 *) arg2);
 }
 
 void func_000A1F90(s32 arg0) {
@@ -1516,16 +1515,15 @@ void func_000A1F90(s32 arg0) {
 }
 
 void func_000A1FAC(s32 arg0, s32 arg1, float* arg2) {
-    func_000694B4(arg0 + 0x20, arg1);
+    func_000694B4((char *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
     func_000694FC(arg0 + 0x20, arg1, (s32) arg2);
 }
 
-void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
 extern "C" s32 func_000A1FE4(char *p, s32 *q);
-s32 func_000A1FE4(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC(d, v); return 0; }
+s32 func_000A1FE4(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC((s32) d, v); return 0; }
 
 s32 func_000A2018(void *arg0, s32 arg1) {
     func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));

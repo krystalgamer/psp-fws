@@ -407,7 +407,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 
 #if FW_VERSION == 100
 extern "C" void func_000EF07C(void *, void *);
-extern "C" void func_000DBAA0(char *) __asm__("func_000DBAA0");
+extern "C" void func_000DBAA0(char *);
 extern "C" void hADE8(char *) __asm__("func_000DADE8");
 extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_000DB318(char *p);
@@ -3582,8 +3582,7 @@ void func_000E1510(struct Unk_func_000E1510_0 *arg0) {
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 void fr00087510_(void *) __asm__("sce_paf_private_free2");
-void func_00087510(s32 *p) __asm__("func_00087510");
-void func_00087510(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr00087510_(q); } }
+void func_00087510(s32 p_) { s32 *p = (s32 *) p_; void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr00087510_(q); } }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00087510);
 #endif

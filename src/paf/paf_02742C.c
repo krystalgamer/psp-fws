@@ -23,7 +23,11 @@ INCLUDE_ASM("nonmatchings/paf_02742C", func_0002744C);
 #endif
 
 void func_0002748C(s32 arg0) {
+#if FW_VERSION < 260
+    func_00027AE4((void *) arg0);
+#else
     func_00027AE4();
+#endif
 }
 
 void func_000274A8(s32 arg0) {

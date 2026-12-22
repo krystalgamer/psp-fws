@@ -101,10 +101,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EA14);
 #endif
 
 #if FW_VERSION == 100
-void *g1_(void *) __asm__("func_0002EB64");
 extern "C" void func_0002C590(void *, void *);
-void func_0002EAC8(void *a) __asm__("func_0002EAC8");
-void func_0002EAC8(void *a) { void *r = g1_(a); if (r) func_0002C590(a, r); }
+int func_0002EAC8(PSJSAttrMap *a, psjsname const &k) { void *r = (void *) func_0002EB64((M2C_UNK) a, (M2C_UNK) &k); if (r) func_0002C590(a, r); }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
 #endif

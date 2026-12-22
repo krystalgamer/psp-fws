@@ -876,7 +876,6 @@ L_err:
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035E4C);
 #endif
 
-void sce_paf_private_free(void *) __asm__("sce_paf_private_free");
 extern "C" s32 func_00035EB8(void *p);
 
 s32 func_00035EB8(void *p) {
