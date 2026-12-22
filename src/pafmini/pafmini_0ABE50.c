@@ -676,9 +676,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE6D4);
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE790);
 
 void func_000CE7D8(void) {
-    M2C_VFIELD(&D_00122258, s16, 0x190C) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0x190A) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0x18EA) = 0;
+    D_00122258.unk190C = 0;
+    D_00122258.unk190A = 0;
+    D_00122258.unk18EA = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE7F0);
