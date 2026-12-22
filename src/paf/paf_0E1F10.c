@@ -112,7 +112,7 @@ void func_000E71F8(void);
 s32 func_000E77A8(void);
 s32 func_000E6EF8(s16 arg0);
 extern s16 D_0017630E;
-void func_000E8800(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
+void func_000E8800(u8 arg0, u8 arg1, s16 arg2, s16 arg3, u16 arg4);
 s32 func_000E8340(void);
 extern s16 D_0017614E;
 extern u16 D_00176150;
@@ -2003,7 +2003,7 @@ void func_000E8784(u16 arg0) {
 }
 
 
-void func_000E8800(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
+void func_000E8800(u8 arg0, u8 arg1, s16 arg2, s16 arg3, u16 arg4) {
     D_0017657C[arg2++] = arg0;
     D_0017657C[arg2] = arg1;
     (*(u16*)&D_00176144) = arg3;

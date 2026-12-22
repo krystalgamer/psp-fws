@@ -416,6 +416,8 @@ public:
 struct D_001A52C4_s {
     u8 pad0[0x4];
     s32 unk4;
+    u8 lx;
+    u8 ly;
 };
 
 struct D_001A7CC0_s {
