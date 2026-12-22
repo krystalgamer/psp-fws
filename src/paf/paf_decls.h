@@ -4585,6 +4585,78 @@ struct Unk_func_0012480C_0 {
     s32 unk60C;
 };
 
+struct PafFontMgr {
+    s32 unk0;
+    s32 count;
+    u8 pad8[0x24];
+    u8 *slots;
+    u8 pad30[0x4];
+    u16 openCount;
+};
+
+struct PafFontStreamAlloc {
+    s32 ctx;
+    u8 pad4[0xC];
+    M2C_UNK (*free_fn)(s32, s32);
+};
+
+struct PafFontSlotOwner {
+    u8 pad0[0x48];
+    struct PafFontStreamAlloc *alloc;
+};
+
+struct PafFontSlotBuf {
+    s32 unk0;
+    struct PafFontSlotOwner *owner;
+    s32 buf8;
+    s32 bufC;
+};
+
+struct PafSTextObj {
+    u8 pad0[0x130];
+    float unk130;
+    u8 pad134[0x10 + LAYOUT_150_P4];
+    s32 unk144;
+    u8 pad148[0xC - LAYOUT_150_P4];
+    float unk154;
+    u8 pad158[0x3C];
+    s32 unk194;
+};
+
+struct PafTextAppear {
+    u8 pad0[0x1C];
+    struct PafSTextObj *stext;
+    u8 owned;
+    u8 pad21[0x63];
+    s32 unk84;
+};
+
+struct PafTextAppear280 {
+    u8 pad0[0x1C + LAYOUT_280_P4];
+    struct PafSTextObj *stext;
+};
+
+struct PafWidgetLayout {
+    u8 pad0[0x1E8];
+    struct PafTextAppear *appear;
+};
+
+struct PafWidget360 {
+    u8 pad0[0x360 + LAYOUT_150_P4];
+    s32 unk360;
+};
+
+struct PafWidgetVtCC {
+    u8 pad0[0xCC];
+    M2C_UNK (*vCC)(struct Unk_scePaf_44EB8C62_0 *, s32);
+};
+
+struct PSJSVec {
+    s32 data;
+    s32 count;
+    s32 cap;
+};
+
 struct PafPngInfo {
     u8 pad0[0x8];
     s32 valid;

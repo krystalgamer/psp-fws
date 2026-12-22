@@ -161,19 +161,19 @@ Class_0012EA98::~Class_0012EA98() {
 
 #if FW_VERSION < 280
 s32 func_0008A898(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
+    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
 }
 #endif
 
 #if FW_VERSION == 100
 void func_0008A8A8(void *arg0, s32 idx, s32 a) {
-    func_000CEE18((struct PafDequeOwner *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)), idx, a);
+    func_000CEE18((struct PafDequeOwner *)(s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext, idx, a);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
 void func_0008A8A8(void *arg0) {
-    func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CEE18((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext);
 }
 #endif
 
@@ -184,7 +184,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
 #if FW_VERSION < 200
 void paf::PhLabelText::ReleaseSurface() {
     struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_000D0648(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
+    func_000D0648((s32) ((struct PafTextAppear *) arg0->unk1E8)->stext);
 }
 #endif
 
@@ -198,14 +198,14 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
 
 #if FW_VERSION == 100
 float func_0008A8E8(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x154);
+    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk154;
 }
 #endif
 
 #if FW_VERSION < 280
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
     struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) M2C_FIELD(arg0->unk1E8, s32 *, (0x1C + LAYOUT_280_P4)))->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) (s32) ((struct PafTextAppear280 *) arg0->unk1E8)->stext)->SetColumnOffset(cxxp1);
 }
 #endif
 
@@ -216,13 +216,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 #if FW_VERSION == 100
 float paf::PhLabelText::GetTextWidth() const {
     void *arg0 = (void *) this;
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x130);
+    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk130;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
 void func_0008CBA4(void *arg0, s32 arg1) {
-    func_0007949C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)), arg1);
+    func_0007949C((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext, arg1);
 }
 #endif
 
@@ -234,7 +234,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText21SetPrivateSurfacePo
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
     struct Unk_scePaf_7116224C_0 *arg0 = (struct Unk_scePaf_7116224C_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    M2C_FIELD(M2C_FIELD(arg0->unk1E8, void **, 0x1C), s32 *, 0x194) = arg1;
+    ((struct PafTextAppear *) arg0->unk1E8)->stext->unk194 = arg1;
 }
 #endif
 
@@ -258,7 +258,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E408C);
 
 void func_0008A8A8(void *arg0) {
-    func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CEE18((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
@@ -269,13 +269,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E40FC);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
     struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) M2C_FIELD(arg0->unk1E8, s32 *, (0x1C + LAYOUT_280_P4)))->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) (s32) ((struct PafTextAppear280 *) arg0->unk1E8)->stext)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
 void func_0008CBA4(void *arg0, s32 arg1) {
-    func_0007949C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)), arg1);
+    func_0007949C((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
@@ -539,7 +539,7 @@ s32 func_0008BABC(void *arg0, s32 arg1, s32 *arg2) {
     if (arg1 != 0xE) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
-        *arg2 = M2C_FIELD(arg0, s32 *, (0x360 + LAYOUT_150_P4));
+        *arg2 = ((struct PafWidget360 *) arg0)->unk360;
     }
     return var_a5;
 }
@@ -682,7 +682,7 @@ void paf::PhList::Redraw() {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            M2C_FIELD(arg0->unk0, M2C_UNK (**)(struct Unk_scePaf_44EB8C62_0 *, s32), 0xCC)(arg0, temp_a1);
+            ((struct PafWidgetVtCC *) arg0->unk0)->vCC(arg0, temp_a1);
         } while (arg0->unk34C >= var_s0);
     }
 }
@@ -820,9 +820,9 @@ void func_00090A3C(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = ((struct PSJSVec *) arg0)->cap;
+    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
+    ((struct PSJSVec *) arg0)->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -836,9 +836,9 @@ void func_00090A3C(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = ((struct PSJSVec *) arg0)->cap;
+    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
+    ((struct PSJSVec *) arg0)->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {

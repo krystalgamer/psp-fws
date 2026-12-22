@@ -156,7 +156,7 @@ void func_00020F30(void) {
 }
 
 void func_00020F4C_v100(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_0002159C((s32) arg0, arg1);
@@ -177,7 +177,7 @@ extern "C" void func_00020F80(V_00020F80 *v, R_00020F80 **xp) {
 }
 
 void func_0002100C_v100(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_000216B4((s32) arg0, arg1);
@@ -198,7 +198,7 @@ extern "C" void func_00021040(V_1040 *v, R_1040 **xp) {
 }
 
 void func_000210CC(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_000217CC((s32) arg0, arg1);
@@ -234,7 +234,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021100);
 #endif
 
 void func_00021194(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_000218DC((s32) arg0, arg1);
@@ -341,9 +341,9 @@ void func_000214B0(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = ((struct PSJSVec *) arg0)->cap;
+    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
+    ((struct PSJSVec *) arg0)->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -725,14 +725,14 @@ extern M2C_UNK D_000FE738;
 extern M2C_UNK D_000FEF30;
 
 extern "C" void func_000221C0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FE738;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_000FE738;
     ((PSJSValueArray *) ((u8 *) arg0 + 0x20))->PSJSValueArray::~PSJSValueArray();
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x1C)))->PSJSValueImpl::DecRef();
+    if ((s32) ((struct PSJSDomObj *) arg0)->ref1C != 0) {
+        ((PSJSValueImpl *) ((s32) ((struct PSJSDomObj *) arg0)->ref1C))->PSJSValueImpl::DecRef();
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FEF30;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
@@ -741,14 +741,14 @@ extern M2C_UNK D_000FE738;
 extern M2C_UNK D_000FEF30;
 
 extern "C" void func_00022240(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FE738;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_000FE738;
     ((PSJSValueArray *) ((u8 *) arg0 + 0x20))->PSJSValueArray::~PSJSValueArray();
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x1C)))->PSJSValueImpl::DecRef();
+    if ((s32) ((struct PSJSDomObj *) arg0)->ref1C != 0) {
+        ((PSJSValueImpl *) ((s32) ((struct PSJSDomObj *) arg0)->ref1C))->PSJSValueImpl::DecRef();
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FEF30;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -4157,8 +4157,8 @@ extern "C" int func_0002BD94(void *p_, psjsname const &k) {
 }
 
 void func_0000E7B0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 
 static inline bool lt2BDD8(const s32 &a, const s32 &b) {
@@ -4171,10 +4171,10 @@ extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
 
     if (n != 0) {
         do {
-            if (lt2BDD8(*arg1, M2C_FIELD(n, s32 *, 0xC))) {
-                n = M2C_FIELD(n, void **, 4);
-            } else if (lt2BDD8(M2C_FIELD(n, s32 *, 0xC), *arg1)) {
-                n = M2C_FIELD(n, void **, 8);
+            if (lt2BDD8(*arg1, (s32) ((PafRbNode *) n)->key)) {
+                n = (void *) ((PafRbNode *) n)->left;
+            } else if (lt2BDD8((s32) ((PafRbNode *) n)->key, *arg1)) {
+                n = (void *) ((PafRbNode *) n)->right;
             } else {
                 return n;
             }
