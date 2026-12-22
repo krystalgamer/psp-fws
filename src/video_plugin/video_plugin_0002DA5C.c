@@ -2321,35 +2321,35 @@ s32 func_00032078(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_000320B8(void **arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0xC)(arg0, arg1, arg2 & 0xFF);
+    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn0C)(arg0, arg1, arg2 & 0xFF);
 }
 
 void func_000320DC(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x10)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn10)();
 }
 
 void func_00032100(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x14)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn14)();
 }
 
 void func_00032124(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x18)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn18)();
 }
 
 void func_00032148(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x1C)(arg0, arg1, arg2, arg3 & 0xFF);
+    ((s32 (*)(void *, s32, s32, s32))((VideoPluginVt *)(*arg0))->fn1C)(arg0, arg1, arg2, arg3 & 0xFF);
 }
 
 void func_0003216C(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x20)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn20)();
 }
 
 void func_00032190(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x24)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn24)();
 }
 
 void func_000321B4(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x28)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn28)();
 }
 
 void func_000321D8(s32 arg0, s32 arg1, s32 arg2) {

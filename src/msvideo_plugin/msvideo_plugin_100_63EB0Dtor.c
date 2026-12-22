@@ -470,8 +470,8 @@ extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
     if (w != 0) {
         if (idx >= 0) {
             char *p = self + idx * 4;
-            M2C_FIELD(*(void **) w, s32 (**)(void *, void *, int), 0xA8)(w, p + 0x88, 0);
-            M2C_FIELD(*M2C_FIELD(self, void ***, 0x74), s32 (**)(void *, void *, int), 0xA8)(M2C_FIELD(self, void **, 0x74), p + 0xBC, 3);
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x88, 0);
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*M2C_FIELD(self, void ***, 0x74)))->fnA8)(M2C_FIELD(self, void **, 0x74), p + 0xBC, 3);
             M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, d_k1));
             w = M2C_FIELD(self, paf::PhWidget **, 0x74);
         }

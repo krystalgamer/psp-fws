@@ -582,7 +582,7 @@ s32 func_00025DEC(s32 arg0, void **arg1) {
         func_000267E4((s32) str1, (s32) &D_000646AC, 0x45, (s32) str2);
     }
     temp_v1 = *arg1;
-    M2C_FIELD(temp_v1, M2C_UNK (**)(s32), 0x24)(M2C_FIELD(temp_v1, s32 *, 0));
+    ((M2C_UNK (*)(s32))((VideoPluginVt *)(temp_v1))->fn24)(M2C_FIELD(temp_v1, s32 *, 0));
     return 0;
 }
 

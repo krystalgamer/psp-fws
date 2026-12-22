@@ -3,6 +3,55 @@
 
 #include "common.h"
 
+typedef struct VideoPluginVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    u8 pad30[0x10];
+    void *fn40;
+    u8 pad44[0xC];
+    void *fn50;
+    void *fn54;
+    void *fn58;
+    u8 pad5C[0x10];
+    void *fn6C;
+    u8 pad70[0x8];
+    void *fn78;
+    void *fn7C;
+    u8 pad80[0x28];
+    void *fnA8;
+    u8 padAC[0x8];
+    void *fnB4;
+} VideoPluginVt;
+
+typedef struct VideoPluginVt150P4 {
+    u8 pad0[0xFC];
+#if FW_VERSION >= 150
+    u8 pad_150[4];
+#endif
+    void *fnFC;
+    u8 pad100[0x18];
+    void *fn118;
+} VideoPluginVt150P4;
+
+typedef struct VideoPluginVt201P8 {
+    u8 pad0[0xAC];
+#if FW_VERSION >= 201
+    u8 pad_201[8];
+#endif
+    void *fnAC;
+    void *fnB0;
+} VideoPluginVt201P8;
+
 typedef struct VideoPlayerVt {
     void *unk00[0x1C];
     s32 (*vfunc70)(void *);

@@ -18,7 +18,7 @@ s32 func_00012184(void *arg0, s32 *arg1) {
 
     if (arg1 != NULL) {
         temp_a0 = M2C_FIELD(arg0, void ***, (0x7AC + LAYOUT_103_P56));
-        *arg1 = M2C_FIELD(*temp_a0, s32 (**)(void **), 8)(temp_a0);
+        *arg1 = ((s32 (*)(void **))((VideoPluginVt *)(*temp_a0))->fn08)(temp_a0);
     }
     return 0;
 }
