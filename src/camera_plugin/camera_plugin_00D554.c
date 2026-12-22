@@ -144,7 +144,7 @@ s32 func_0000E98C(struct Unk_func_0000E98C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000E994);
 
 s32 func_0000E9BC(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((CamObj *)arg0)->unk18;
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023800);
@@ -192,7 +192,7 @@ s32 func_0000EB94(struct Unk_func_0000EB94_0 *arg0) {
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000EB9C);
 
 s32 func_0000EBC4(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+    return ((CamObj *)arg0)->unk2C;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000EBCC);
@@ -571,10 +571,10 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000157FC);
 Class_00023D78::~Class_00023D78() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(this, s32 *, 4);
+    temp_v1 = ((CamObj *)this)->unk4;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        M2C_FIELD(this, s32 *, 4) = 0;
+        ((CamObj *)this)->unk4 = 0;
     }
 }
 #endif
@@ -601,11 +601,11 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D1Ev);
 void _ZN14Class_00023D78D0Ev(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00023D78;
+    temp_v1 = ((CamObj *)arg0)->unk4;
+    ((CamObj *)arg0)->vtable = &D_00023D78;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        ((CamObj *)arg0)->unk4 = 0;
     }
     operator delete((void *) ((s32 **) arg0));
 }
@@ -818,23 +818,23 @@ Class_00023EB0_5::~Class_00023EB0_5() {
 
 #if FW_VERSION == 351
 void func_00017E7C_v351(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    ((CamObj *)arg0)->unk4 = arg1;
+    ((CamObj *)arg0)->unk8 = arg2;
 }
 #endif
 
 #if FW_VERSION == 350
 void func_00017E7C_v350(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    ((CamObj *)arg0)->unk4 = arg1;
+    ((CamObj *)arg0)->unk8 = arg2;
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00017FB4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    ((CamObj *)arg0)->unk4 = arg1;
+    ((CamObj *)arg0)->unk8 = arg2;
+    ((CamObj *)arg0)->unkC = arg3;
 }
 #endif
 
@@ -946,8 +946,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018940);
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023F70);
 
 Class_00023FC0::Class_00023FC0() {
-    M2C_FIELD(this, s8 *, 0x10) = 0;
-    M2C_FIELD(this, s8 *, 0x11) = 0;
+    ((CamObj *)this)->s10 = 0;
+    ((CamObj *)this)->s11 = 0;
 }
 
 Class_00023FC0::~Class_00023FC0() {
@@ -970,7 +970,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019E40);
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019ED8);
 
 u8 func_00019F28(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x11);
+    return ((CamObj *)arg0)->u11;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019F30);
@@ -978,7 +978,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019F30);
 
 #if FW_VERSION >= 340 && FW_VERSION < 352
 s32 func_00019F3C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x10) ^ 1;
+    return ((CamObj *)arg0)->u10 ^ 1;
 }
 #endif
 
@@ -989,7 +989,7 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023FC0);
 
 #if FW_VERSION == 330
 s32 func_00019F3C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x10) ^ 1;
+    return ((CamObj *)arg0)->u10 ^ 1;
 }
 #endif
 
@@ -1025,7 +1025,7 @@ Class_00023EF8_5::~Class_00023EF8_5() {
 
 #if FW_VERSION < 310
 void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, (0xA0 + LAYOUT_310_M24 + LAYOUT_350_M4)) = 1;
+    ((CamObj *)arg0)->flagA0 = 1;
 }
 #endif
 
@@ -1249,7 +1249,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A4BC);
 
 #if FW_VERSION >= 310 && FW_VERSION < 352
 void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, (0xA0 + LAYOUT_310_M24 + LAYOUT_350_M4)) = 1;
+    ((CamObj *)arg0)->flagA0 = 1;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017E88);
@@ -1321,13 +1321,13 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A694);
 
 s32 func_0001A948(s32 arg0) {
     void *sp0;
-    return sceKernelWaitEventFlag(M2C_FIELD(arg0, s32 *, 0x40), 1U, 0U, &sp0, NULL);
+    return sceKernelWaitEventFlag(((CamObj *)arg0)->evFlagId, 1U, 0U, &sp0, NULL);
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A974);
 
 Class_00024148::~Class_00024148() {
-    M2C_FIELD(this, M2C_UNK **, 8) = &D_00022AE8;
+    ((CamObj *)this)->vtable8 = &D_00022AE8;
 }
 
 void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1) {
@@ -1479,9 +1479,9 @@ Class_00022C20_6::~Class_00022C20_6() {
 }
 
 void func_00018280(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    ((CamObj *)arg0)->unk4 = arg1;
+    ((CamObj *)arg0)->unk8 = arg2;
+    ((CamObj *)arg0)->unkC = arg3;
 }
 
 void func_00018290(void) {

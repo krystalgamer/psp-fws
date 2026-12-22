@@ -4,6 +4,38 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct PspNetIfreqName {
+    s32 w[4];
+} PspNetIfreqName;
+
+typedef struct PspNetIfpName {
+    u8 pad0[0x14];
+    s32 name[4];
+    u8 pad24[0xBC];
+    void *sadl;
+} PspNetIfpName;
+
+typedef struct PspNetMbufRaw {
+    struct PspNetMbufRaw *m_next;
+    struct PspNetMbufRaw *m_nextpkt;
+    u8 *m_data;
+    u32 m_len;
+} PspNetMbufRaw;
+
+typedef struct PspNetIfqRaw {
+    void *head;
+    s32 tail;
+    s32 len;
+} PspNetIfqRaw;
+
+typedef struct PspNetSadl {
+    u8 pad0[4];
+    s8 sdl_type;
+    u8 sdl_nlen;
+    s8 sdl_alen;
+} PspNetSadl;
+
+
 typedef __builtin_va_list va_list;
 #define va_start(v, l) __builtin_stdarg_start((v), l)
 #define va_end(v) __builtin_va_end(v)

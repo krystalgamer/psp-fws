@@ -4,6 +4,78 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct CamIface {
+    u8 pad0[0x2C];
+    s32 (*op2C)();
+} CamIface;
+
+typedef struct CamWidgetVtable {
+    u8 pad0[0x18];
+    s32 (*v18)(void **);
+    u8 pad1C[0x60];
+    M2C_UNK (*v7C)(void **, M2C_UNK, M2C_UNK, M2C_UNK);
+    u8 pad80[0x3C];
+    M2C_UNK (*vBC)(void **, M2C_UNK, M2C_UNK);
+} CamWidgetVtable;
+
+typedef struct CamWidget {
+    CamWidgetVtable *vtable;
+    u8 pad4[0x32C];
+    s32 unk330;
+} CamWidget;
+
+typedef struct CamEvent {
+    u8 pad0[8];
+    union {
+        u32 flags;
+        u8 key;
+    };
+} CamEvent;
+
+typedef struct CamObj {
+    M2C_UNK *vtable;
+    s32 unk4;
+    union {
+        s32 unk8;
+        M2C_UNK *vtable8;
+    };
+    s32 unkC;
+    union {
+        struct { s8 s10; s8 s11; };
+        struct { u8 u10; u8 u11; };
+    };
+    u8 pad12[6];
+    s32 unk18;
+    u8 pad1C[0x10];
+    s32 unk2C;
+    u8 pad30[4];
+    s32 unk34;
+    u8 pad38[8];
+    s32 evFlagId;
+    u8 pad44[0x28];
+    s32 unk6C;
+    u8 pad70[0x10];
+    s32 unk80;
+#if FW_VERSION >= 350
+    union {
+        s32 unk84;
+        s8 flagA0;
+    };
+    u8 pad88[0x8C];
+#elif FW_VERSION >= 310
+    s32 unk84;
+    s8 flagA0;
+    u8 pad89[0x8B];
+#else
+    s32 unk84;
+    u8 pad88[0x18];
+    s8 flagA0;
+    u8 padA1[0x73];
+#endif
+    s32 unk114;
+} CamObj;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

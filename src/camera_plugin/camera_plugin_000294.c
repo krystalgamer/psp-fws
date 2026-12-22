@@ -14,7 +14,7 @@ void func_00000294(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            D_001669CC = M2C_FIELD(temp_v0_2, s32 (**)(), 0x2C)();
+            D_001669CC = ((CamIface *)temp_v0_2)->op2C();
         }
     }
 }
@@ -31,7 +31,7 @@ void func_00000294(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            D_00165490 = M2C_FIELD(temp_v0_2, s32 (**)(), 0x2C)();
+            D_00165490 = ((CamIface *)temp_v0_2)->op2C();
         }
     }
 }
@@ -48,7 +48,7 @@ void func_00000294(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != 0) {
-            D_001669CC = M2C_FIELD(temp_v0_2, s32 (**)(), 0x2C)();
+            D_001669CC = ((CamIface *)temp_v0_2)->op2C();
         }
     }
 }

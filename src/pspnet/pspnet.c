@@ -2996,10 +2996,10 @@ s32 bpf_setif(struct bpf_d *d, struct ifreq *ifr) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00004430(struct ifnet *ifp, struct ifreq *ifr) {
-    M2C_FIELD(ifr, s32 *, 0) = M2C_FIELD(ifp, s32 *, 0x14);
-    M2C_FIELD(ifr, s32 *, 4) = M2C_FIELD(ifp, s32 *, 0x18);
-    M2C_FIELD(ifr, s32 *, 8) = M2C_FIELD(ifp, s32 *, 0x1C);
-    M2C_FIELD(ifr, s32 *, 0xC) = M2C_FIELD(ifp, s32 *, 0x20);
+    ((PspNetIfreqName *)ifr)->w[0] = ((PspNetIfpName *)ifp)->name[0];
+    ((PspNetIfreqName *)ifr)->w[1] = ((PspNetIfpName *)ifp)->name[1];
+    ((PspNetIfreqName *)ifr)->w[2] = ((PspNetIfpName *)ifp)->name[2];
+    ((PspNetIfreqName *)ifr)->w[3] = ((PspNetIfpName *)ifp)->name[3];
 }
 #endif
 
@@ -3174,13 +3174,13 @@ u8 *bpf_mcpy(u8 *arg0, void *arg1, u32 arg2) {
     var_s1 = arg2;
     if (arg2 != 0) {
         do {
-            temp_s0 = M2C_FIELD(var_s2, u32 *, 0xC);
+            temp_s0 = ((PspNetMbufRaw *)var_s2)->m_len;
             temp_s0_2 = (temp_s0 >= var_s1) ? var_s1 : temp_s0;
             temp_a2 = temp_s0_2;
             var_s1 -= temp_s0_2;
-            sceNetMemcpy(var_s3, M2C_FIELD(var_s2, u8 **, 8), (s32) temp_a2);
+            sceNetMemcpy(var_s3, ((PspNetMbufRaw *)var_s2)->m_data, (s32) temp_a2);
             var_s3 = &var_s3[temp_s0_2];
-            var_s2 = M2C_FIELD(var_s2, void **, 0);
+            var_s2 = ((PspNetMbufRaw *)var_s2)->m_next;
         } while (var_s1 != 0);
     }
     return arg0;
@@ -3808,18 +3808,18 @@ void func_00005404(void *arg0) {
     void *var_a0;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0);
+    var_s0 = ((PspNetIfqRaw *)arg0)->head;
     var_a0 = var_s0;
     if (var_s0 != NULL) {
         do {
-            var_s0 = M2C_FIELD(var_s0, void **, 4);
+            var_s0 = ((PspNetMbufRaw *)var_s0)->m_nextpkt;
             sceNetMFreem(var_a0);
             var_a0 = var_s0;
         } while (var_s0 != NULL);
     }
-    M2C_FIELD(arg0, void **, 0) = NULL;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((PspNetIfqRaw *)arg0)->head = NULL;
+    ((PspNetIfqRaw *)arg0)->tail = 0;
+    ((PspNetIfqRaw *)arg0)->len = 0;
 }
 #endif
 
@@ -4351,10 +4351,10 @@ void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
 void func_00006AA0(void *arg0) {
     void *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0xE0);
-    sceNetMemset(temp_s0 + M2C_FIELD(temp_s0, u8 *, 5) + 8, 0, 6);
-    M2C_FIELD(temp_s0, s8 *, 6) = 0;
-    M2C_FIELD(temp_s0, s8 *, 4) = 0;
+    temp_s0 = ((PspNetIfpName *)arg0)->sadl;
+    sceNetMemset(temp_s0 + ((PspNetSadl *)temp_s0)->sdl_nlen + 8, 0, 6);
+    ((PspNetSadl *)temp_s0)->sdl_alen = 0;
+    ((PspNetSadl *)temp_s0)->sdl_type = 0;
 }
 #endif
 
@@ -4415,10 +4415,10 @@ u32 ether_crc32_be(const u8 *buf, u32 len) {
 void func_00006AA8(void *arg0) {
     void *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0xE0);
-    sceNetMemset(temp_s0 + M2C_FIELD(temp_s0, u8 *, 5) + 8, 0, 6);
-    M2C_FIELD(temp_s0, s8 *, 6) = 0;
-    M2C_FIELD(temp_s0, s8 *, 4) = 0;
+    temp_s0 = ((PspNetIfpName *)arg0)->sadl;
+    sceNetMemset(temp_s0 + ((PspNetSadl *)temp_s0)->sdl_nlen + 8, 0, 6);
+    ((PspNetSadl *)temp_s0)->sdl_alen = 0;
+    ((PspNetSadl *)temp_s0)->sdl_type = 0;
 }
 #endif
 

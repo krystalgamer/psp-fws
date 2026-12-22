@@ -847,10 +847,10 @@ s32 bpf_setif(struct bpf_d *d, struct ifreq *ifr) {
 }
 
 void func_00004430(struct ifnet *ifp, struct ifreq *ifr) {
-    M2C_FIELD(ifr, s32 *, 0) = M2C_FIELD(ifp, s32 *, 0x14);
-    M2C_FIELD(ifr, s32 *, 4) = M2C_FIELD(ifp, s32 *, 0x18);
-    M2C_FIELD(ifr, s32 *, 8) = M2C_FIELD(ifp, s32 *, 0x1C);
-    M2C_FIELD(ifr, s32 *, 0xC) = M2C_FIELD(ifp, s32 *, 0x20);
+    ((PspNetIfreqName *)ifr)->w[0] = ((PspNetIfpName *)ifp)->name[0];
+    ((PspNetIfreqName *)ifr)->w[1] = ((PspNetIfpName *)ifp)->name[1];
+    ((PspNetIfreqName *)ifr)->w[2] = ((PspNetIfpName *)ifp)->name[2];
+    ((PspNetIfreqName *)ifr)->w[3] = ((PspNetIfpName *)ifp)->name[3];
 }
 
 s32 bpf_allocbufs(struct bpf_d *d) {
@@ -1440,18 +1440,18 @@ void func_00005404(void *arg0) {
     void *var_a0;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0);
+    var_s0 = ((PspNetIfqRaw *)arg0)->head;
     var_a0 = var_s0;
     if (var_s0 != NULL) {
         do {
-            var_s0 = M2C_FIELD(var_s0, void **, 4);
+            var_s0 = ((PspNetMbufRaw *)var_s0)->m_nextpkt;
             sceNetMFreem(var_a0);
             var_a0 = var_s0;
         } while (var_s0 != NULL);
     }
-    M2C_FIELD(arg0, void **, 0) = NULL;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((PspNetIfqRaw *)arg0)->head = NULL;
+    ((PspNetIfqRaw *)arg0)->tail = 0;
+    ((PspNetIfqRaw *)arg0)->len = 0;
 }
 
 s32 _sce_pspnet_ifioctl(struct socket *so, u32 cmd, void *data, s32 p) {
