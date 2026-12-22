@@ -36,7 +36,7 @@ INCLUDE_ASM("nonmatchings/paf_00118E14", func_00118F30);
 #endif
 
 float func_00118FD8(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
+    return (((vec4 *) arg0)->x * ((vec4 *) arg1)->x) + (((vec4 *) arg0)->y * ((vec4 *) arg1)->y) + (((vec4 *) arg0)->z * ((vec4 *) arg1)->z) + (((vec4 *) arg0)->w * ((vec4 *) arg1)->w);
 }
 
 extern "C" float func_00119018(float *v);

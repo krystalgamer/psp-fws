@@ -328,10 +328,10 @@ s32 func_0004EE30(void *arg0, u32 arg1) {
     var_a2 = 0;
     if (arg1 >= 2U) {
         var_a2 = 1;
-        if (M2C_FIELD(arg0, u8 *, 0) != 0xFF) {
+        if (((u8 *) arg0)[0] != 0xFF) {
             goto block_2;
         }
-        if (M2C_FIELD(arg0, u8 *, 1) == 0xD8) {
+        if (((u8 *) arg0)[1] == 0xD8) {
 
         } else {
 block_2:

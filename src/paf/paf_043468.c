@@ -202,12 +202,12 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_000437E4);
 #if FW_VERSION < 270
 #if FW_VERSION == 100
 extern "C" void func_00038180(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x11) = 1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((struct PafState12 *) arg0)->unk11 = 1;
+    ((struct PafState12 *) arg0)->unk4 = 0;
+    ((struct PafState12 *) arg0)->unk8 = 0;
+    ((struct PafState12 *) arg0)->unkC = 0;
+    ((struct PafState12 *) arg0)->unk10 = 0;
+    ((struct PafState12 *) arg0)->unk0 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_043468", func_00038180);

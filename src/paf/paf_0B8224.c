@@ -13,8 +13,8 @@ void *func_000B8224(void *arg0, s32 arg1) {
         var_a2 = (s32**) (func_000B81E8(arg0, arg1 - 1));
     }
     *var_a2 = (s32 *) *temp_s1;
-    if (M2C_FIELD(arg0, s32 ***, 4) == temp_s1) {
-        M2C_FIELD(arg0, s32 ***, 4) = var_a2;
+    if (((struct PafSList *) arg0)->tail == (s32 **) temp_s1) {
+        ((struct PafSList *) arg0)->tail = var_a2;
     }
     return temp_s1;
 }

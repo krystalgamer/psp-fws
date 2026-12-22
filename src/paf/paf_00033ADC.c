@@ -26,7 +26,7 @@ s32 func_00033B24(u8 *p, u8 **out) {
 }
 
 s32 func_00033B6C(void *arg0) {
-    return ((M2C_FIELD(arg0, u8 *, 0xF) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0xE) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0xD) << 8) | M2C_FIELD(arg0, u8 *, 0xC)))) != 0;
+    return ((((struct PafResBytes *) arg0)->bF << 0x18) | ((((struct PafResBytes *) arg0)->bE << 0x10) | ((((struct PafResBytes *) arg0)->bD << 8) | ((struct PafResBytes *) arg0)->bC))) != 0;
 }
 
 struct Hdr33B9C { u8 pad[0x30]; u8 b0, b1, b2, b3; };

@@ -193,13 +193,13 @@ extern "C" s32 func_000C5D04(FontSlot_C5AB4 **self, s32 idx, u16 ch, void *arg3)
 }
 
 void func_000C5E5C(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0x10) = fparg0;
+    ((struct PafFontSlot *) arg0)->unk10 = fparg0;
     func_0006DAD8((s32) arg0);
 }
 
 void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) arg1->unk0;
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) arg1->unk4;
+    arg0->unk8 = (s32) arg1->unk0;
+    arg0->unkC = (s32) arg1->unk4;
     arg0->unk10 = arg1->unk8;
     func_0006DAD8((s32) arg0);
 }
@@ -499,7 +499,7 @@ extern "C" void func_0006DFAC(void *, void *);
 void func_000C68A8(void *a) { void *r = ((void *(*)(void *))func_000C68EC)(a); if (r) func_0006DFAC(a, r); }
 
 extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    struct PafBstNode *n = *(struct PafBstNode **) arg0;
     u32 key;
     u32 k;
     s32 pad[2];
@@ -507,11 +507,11 @@ extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = M2C_FIELD(n, u32 *, 0xC);
+            k = n->key;
             if (key < k) {
-                n = M2C_FIELD(n, void **, 4);
+                n = n->left;
             } else if (k < key) {
-                n = M2C_FIELD(n, void **, 8);
+                n = n->right;
             } else {
                 return (s32) n;
             }
