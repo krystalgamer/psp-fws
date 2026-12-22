@@ -1026,7 +1026,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009504);
 #endif
 
 s32 func_00009530(s32 arg0) {
-    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+    return (((MvHdr4 *)arg0)->b1 + (((MvHdr4 *)arg0)->b0 << 8)) & 0xFFFF;
 }
 
 #if FW_VERSION < 201
