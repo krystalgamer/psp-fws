@@ -15,9 +15,10 @@ template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p);
 
 #if FW_VERSION == 100
 void func_000189E4(void *arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = obj->unk08;
     if (temp_v0 == 0) {
 
     } else {
@@ -26,7 +27,8 @@ void func_000189E4(void *arg0) {
 }
 
 void func_00018A14(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk08 = arg1;
 }
 
 struct Elem18A1C {

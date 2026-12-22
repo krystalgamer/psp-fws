@@ -162,9 +162,10 @@ s32 func_00050C34(struct Unk_func_00050C34_0 *arg0, s32 arg1) {
 }
 
 void func_00059318(s32 arg0, M2C_UNK arg1) {
-    if (M2C_FIELD(arg1, s32 *, 8) != 0) {
+    VideoStateObj *obj = (VideoStateObj *)arg1;
+    if (obj->unk08 != 0) {
 
-    } else if (func_00013F90(arg0, M2C_FIELD(arg1, s32 *, 0)) != 4) {
+    } else if (func_00013F90(arg0, obj->unk00) != 4) {
         func_00050F1C((struct Unk_func_00050F1C_0 *)arg1);
     }
 }

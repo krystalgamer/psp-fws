@@ -107,8 +107,9 @@ s32 func_00036410(VideoStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036454);
 
 s32 func_000365B8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk74 = 0;
+    obj->unk70 = 0;
     return 0;
 }
 

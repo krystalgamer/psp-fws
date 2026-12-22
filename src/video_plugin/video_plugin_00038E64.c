@@ -1428,7 +1428,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B27C);
 #endif
 
 s32 func_0003B37C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x94) = arg1;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk94 = arg1;
     return 0;
 }
 
@@ -3395,11 +3396,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EC28);
 #endif
 
 s32 func_0003ECCC(void *arg0, s32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_s2;
 
     temp_s2 = arg0 + 0x3C;
     func_0002C600(temp_s2);
-    M2C_FIELD(arg0, s32 *, 0x78) = arg1;
+    obj->unk78 = arg1;
     func_0002C61C(temp_s2);
     return 0;
 }
@@ -3519,11 +3521,13 @@ s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 s32 func_0003F110(void *arg0, u32 arg1) {
-    return func_0002CA10(M2C_FIELD(arg0, s32 *, 4), arg1) == 0;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    return func_0002CA10(obj->unk04, arg1) == 0;
 }
 
 s32 func_0003F130(void *arg0, s32 arg1) {
-    return func_0002CA3C(M2C_FIELD(arg0, s32 *, 4), ~arg1) == 0;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    return func_0002CA3C(obj->unk04, ~arg1) == 0;
 }
 
 s32 func_0003F154(s32 arg0) {

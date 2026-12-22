@@ -15,11 +15,13 @@ extern "C" void func_0001DA14(s32 arg0) {
 }
 
 void func_000250D4(s32 arg0) {
-    func_000257A0(M2C_FIELD(arg0, s32 *, 4));
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_000257A0(obj->unk04);
 }
 
 void func_000250F0(s32 arg0) {
-    func_00025940(M2C_FIELD(arg0, s32 *, 4));
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_00025940(obj->unk04);
 }
 
 Class_000644E8::Class_000644E8() {

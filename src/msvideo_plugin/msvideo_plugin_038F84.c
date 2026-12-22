@@ -129,11 +129,12 @@ s32 func_0002C2A0(s32 arg0) {
 }
 
 s32 func_0002C2CC(void *arg0, s32 arg1, s32 arg2) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != NULL) {
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        if (obj->unk04 != 0) {
             var_v1 = func_0002DA04((s32) arg0, arg1, arg2);
         }
     }
@@ -141,11 +142,12 @@ s32 func_0002C2CC(void *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_0002C304(void *arg0, s32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != NULL) {
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        if (obj->unk04 != 0) {
             var_v1 = func_0003AC0C((s32) arg0, arg1);
         }
     }
@@ -153,11 +155,12 @@ s32 func_0002C304(void *arg0, s32 arg1) {
 }
 
 s32 func_0002C33C(void *arg0, s32 arg1, s32 arg2) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != NULL) {
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        if (obj->unk04 != 0) {
             var_v1 = func_0003AD1C((s32) arg0, arg1, arg2);
         }
     }

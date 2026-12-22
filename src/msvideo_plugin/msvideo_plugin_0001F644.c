@@ -554,7 +554,8 @@ s32 func_00020AC8_v100(s32 arg0, s32 arg1) {
 }
 
 s32 func_00020AF4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk4C = arg1;
     return 0;
 }
 
@@ -574,12 +575,14 @@ s32 func_00020B2C(s32 arg0, s32 arg1) {
 }
 
 s32 func_00020B58(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk50 = arg1;
     return 0;
 }
 
 s32 func_00020B64(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk54 = arg1;
     return 0;
 }
 

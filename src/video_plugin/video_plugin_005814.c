@@ -2048,8 +2048,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B26C);
 #endif
 
 void func_0000B514(s32 arg0, s32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     if (func_0000B58C(arg0, arg1) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xFC) = arg1;
+        obj->unkFC = arg1;
     }
 }
 

@@ -2526,10 +2526,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008644);
 extern "C" s32 func_000086E4(void *arg0);
 
 s32 func_000086E4(void *arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
     vsh::Infobar_Close();
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_v0 = obj->unk14;
     if (temp_v0 != 0) {
         ((paf::PhHandler *)temp_v0)->KillTimerCB(0x03000007);
     }
@@ -5563,14 +5564,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D720);
 extern "C" void func_0000D7B8(void *arg0, f32 fparg0);
 
 void func_0000D7B8(void *arg0, f32 fparg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x28);
+    temp_v0 = obj->unk28;
     if (temp_v0 == 0) {
 
     } else {
         ((paf::PhXmList *)temp_v0)->SetOtherItemAlpha(0.0f, fparg0, 0.0f);
-        ((paf::PhXmList *)M2C_FIELD(arg0, s32 *, 0x28))->SetLabelAlpha(0.0f, fparg0, 0.0f);
+        ((paf::PhXmList *)obj->unk28)->SetLabelAlpha(0.0f, fparg0, 0.0f);
     }
 }
 #endif

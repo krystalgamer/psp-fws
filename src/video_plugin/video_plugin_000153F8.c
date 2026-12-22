@@ -195,9 +195,10 @@ void func_00015934(s32 arg0) {
 extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
 extern "C" s32 func_00015950(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    VideoStateObj *obj = (VideoStateObj *)arg2;
     void *o = M2C_FIELD((void *)arg0, void **, 0x20);
     if (__builtin_expect(o != 0, 0)) {
-        s32 id = M2C_FIELD(arg2, s32 *, 0xC);
+        s32 id = obj->unk0C;
         if (((s32 (*)(s32, s32, s32))func_0000FA94)((s32)o, id, (s32)func_00016348) != 0) {
             func_000152E8(arg0, func_0000EC50((s32)M2C_FIELD((void *)arg0, void **, 0x20), id));
             func_000159E0(arg0);
@@ -2721,11 +2722,13 @@ s32 func_0001AECC(s32 *arg0, void *arg1) {
 }
 
 s32 func_0001AEF0(void *arg0, void *arg1) {
-    return func_00017C44(M2C_FIELD(arg1, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
+    VideoStateObj *obj = (VideoStateObj *)arg1;
+    return func_00017C44(obj->unk28, M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
 }
 
 extern "C" s32 func_0001AF18(void *a0, void *a1) {
-    return func_00017B94(M2C_FIELD(a1, s32 *, 0x28));
+    VideoStateObj *obj = (VideoStateObj *)a1;
+    return func_00017B94(obj->unk28);
 }
 
 s32 func_0001AF38(s32 arg0, void *arg1) {

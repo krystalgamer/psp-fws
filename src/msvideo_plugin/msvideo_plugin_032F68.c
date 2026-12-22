@@ -161,7 +161,8 @@ s32 func_0002B7E4(VideoStateObj *arg0) {
 }
 
 s32 func_0002B804(void *arg0, s32 arg1, s32 arg2) {
-    func_0002CFE4(M2C_FIELD(arg0, s32 *, 0x98), arg1, arg2);
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_0002CFE4(obj->unk98, arg1, arg2);
     return 0;
 }
 
@@ -218,7 +219,8 @@ s32 func_0002BC78(VideoStateObj *arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00028784(void *arg0) {
-    func_000309A8(M2C_FIELD(arg0, s32 *, 0x94));
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_000309A8(obj->unk94);
     return 0;
 }
 

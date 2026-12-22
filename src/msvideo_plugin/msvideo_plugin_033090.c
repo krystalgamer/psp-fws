@@ -46,12 +46,14 @@ s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
 }
 
 s32 func_00028784(void *arg0) {
-    func_000296D0(M2C_FIELD(arg0, s32 *, 0x94));
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_000296D0(obj->unk94);
     return 0;
 }
 
 s32 func_000287A4(void *arg0, s32 arg1, s32 arg2) {
-    func_00029D80(M2C_FIELD(arg0, s32 *, 0x94), arg1, arg2);
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_00029D80(obj->unk94, arg1, arg2);
     return 0;
 }
 
