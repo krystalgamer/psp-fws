@@ -401,9 +401,8 @@ void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt)
     }
 }
 
-s32 func_0000158C(void *arg0, u8 *mac, s32 optlen, void *opt)
+s32 func_0000158C(SceDlServer1950 *srv, u8 *mac, s32 optlen, void *opt)
 {
-    SceDlServer1950 *srv = (SceDlServer1950 *)arg0;
     s32 len;
     void *p;
 

@@ -91,8 +91,7 @@ void func_00002918(AtracInfo *info)
     }
 }
 
-void func_000029CC(SceAtracCtx *arg0) {
-    AtracInfo *info = (AtracInfo *)arg0;
+void func_000029CC(AtracInfo *info) {
     unsigned int sz = info->sampleSize;
 
     info->unk3C -= sz;
@@ -222,18 +221,17 @@ u32 func_00002D4C(SceAtracCtx *arg0) {
     return var_a2;
 }
 
-s32 func_00002D84(s32 arg0) {
-    SceAtracCtx *obj = (SceAtracCtx *)arg0;
+s32 func_00002D84(SceAtracCtx *obj) {
     s32 temp_v0;
     s32 var_s2;
     u32 temp_a3;
 
-    var_s2 = func_00002E3C(arg0);
+    var_s2 = func_00002E3C((s32) obj);
     if (obj->loopCount >= 0) {
-        temp_v0 = func_000020B4(arg0, (s32)obj->loopEnd);
+        temp_v0 = func_000020B4((s32) obj, (s32)obj->loopEnd);
         temp_a3 = (s32)obj->decodePos + (s32)obj->curSize;
         if (temp_a3 >= (u32) (temp_v0 + 1)) {
-            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044(arg0, obj->loopStart)) + 1)) >= obj->loopCount) ? -3 : var_s2;
+            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044((s32) obj, obj->loopStart)) + 1)) >= obj->loopCount) ? -3 : var_s2;
         }
     }
     return var_s2;
@@ -314,9 +312,8 @@ unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, u
 	return start + (x - end - 1) % (end - start + 1);
 }
 
-s32 func_0000302C(s32 arg0)
+s32 func_0000302C(AtracInfo *info)
 {
-	AtracInfo *info = (AtracInfo *)arg0;
 	s32 ret = 0;
 	switch (info->state) {
 	case 3:

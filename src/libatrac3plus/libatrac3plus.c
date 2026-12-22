@@ -1775,18 +1775,17 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002DD0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_00002D84(s32 arg0) {
-    SceAtracCtx *obj = (SceAtracCtx *)arg0;
+s32 func_00002D84(SceAtracCtx *obj) {
     s32 temp_v0;
     s32 var_s2;
     u32 temp_a3;
 
-    var_s2 = func_00002E3C(arg0);
+    var_s2 = func_00002E3C((s32) obj);
     if (obj->loopCount >= 0) {
-        temp_v0 = func_000020B4(arg0, (s32)obj->loopEnd);
+        temp_v0 = func_000020B4((s32) obj, (s32)obj->loopEnd);
         temp_a3 = (s32)obj->decodePos + (s32)obj->curSize;
         if (temp_a3 >= (u32) (temp_v0 + 1)) {
-            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044(arg0, obj->loopStart)) + 1)) >= obj->loopCount) ? -3 : var_s2;
+            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044((s32) obj, obj->loopStart)) + 1)) >= obj->loopCount) ? -3 : var_s2;
         }
     }
     return var_s2;

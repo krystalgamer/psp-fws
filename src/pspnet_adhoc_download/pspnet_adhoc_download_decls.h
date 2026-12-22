@@ -68,7 +68,8 @@ s32 sceKernelDelayThread(u32 usec);
 s32 sceKernelWaitSema(s32 id, s32 count, void *timeout);
 s32 sceKernelSignalSema(s32 id, s32 count);
 void *func_00001CC8(const u8 *mac);
-s32 func_0000158C(void *srv, u8 *mac, s32 optlen, void *opt);
+struct SceDlServer1950;
+s32 func_0000158C(struct SceDlServer1950 *srv, u8 *mac, s32 optlen, void *opt);
 #endif
 extern s32 D_000023FC;
 extern s32 D_00002904;

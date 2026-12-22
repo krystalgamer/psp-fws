@@ -275,15 +275,31 @@ void func_000006D8(SceAsfCallback *arg0);
 s32 func_00000750(s32);
 void func_0000083C(struct Unk_func_0000083C_0 *arg0);
 s32 func_00000860(s32);
+#if FW_VERSION == 250
+s32 func_00000FB8(SceAsfStream *arg0);
+#else
 s32 func_00000FB8(struct Unk_func_00000FB8_0 *arg0);
+#endif
 void func_00001288(s32 arg0, s32 arg1);
 s32 func_000012DC(s32, s32);
 s32 func_00001300(s32, s32);
 s32 func_000016F4(s32, s32);
+#if FW_VERSION == 250
+s32 func_00001728(SceAsfStream *arg0);
+#else
 s32 func_00001728(struct Unk_func_00001728_0 *arg0);
+#endif
+#if FW_VERSION >= 260
 s32 func_00001744(struct Unk_func_00001728_0 *arg0);
+#else
+s32 func_00001744(SceAsfStream *arg0);
+#endif
 s32 func_0000174C(SceAsfPacket *arg0);
+#if FW_VERSION >= 260
 s32 func_00001758(struct Unk_func_00001758_0 *arg0);
+#else
+s32 func_00001758(SceAsfStream *arg0);
+#endif
 s32 func_0000175C(SceAsfPacket *arg0);
 s32 func_0000176C_v250(SceAsfPacket *arg0);
 s32 func_00001788(SceAsfPacket *arg0);

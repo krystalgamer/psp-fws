@@ -966,8 +966,7 @@ s32 func_00001270(void) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00001298(s32 arg0, s32 count, s32 mode) {
-    SceCtrlData *data = (SceCtrlData *)arg0;
+s32 func_00001298(SceCtrlData *data, s32 count, s32 mode) {
     u32 oldK1;
     SceCtrlBuf *buf;
     s32 intr;

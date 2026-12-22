@@ -392,8 +392,7 @@ s32 func_00006D10(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006E34);
 
-s32 func_0000724C(s32 arg0) {
-    SceIoIob *iob = (SceIoIob *)arg0;
+s32 func_0000724C(SceIoIob *iob) {
     RebootFatNode *node = (RebootFatNode *)(iob->i_private);
     void **prev;
     void **prev2;

@@ -1,7 +1,7 @@
 #ifndef ATRAC_H
 #define ATRAC_H
 
-typedef struct {
+typedef struct AtracInfo {
 	int codec;
 	int channel;
 	unsigned int sampleSize;

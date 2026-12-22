@@ -411,8 +411,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007D24);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007E50);
 
-s32 func_00008268(s32 arg0) {
-    SceIoIob *iob = (SceIoIob *)arg0;
+s32 func_00008268(SceIoIob *iob) {
     RebootFatNode *node = (RebootFatNode *)(iob->i_private);
     void **prev;
     void **prev2;

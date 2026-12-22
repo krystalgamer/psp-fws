@@ -161,7 +161,11 @@ s32 func_000011FC(void);
 s32 func_00001208(void);
 s32 func_00001214(void);
 s32 func_00001220(void);
+#if FW_VERSION == 100
+s32 func_00001298(SceCtrlData *, s32, s32);
+#else
 s32 func_00001298(s32, s32, s32);
+#endif
 #if FW_VERSION == 271
 s32 func_00001544(void);
 #endif

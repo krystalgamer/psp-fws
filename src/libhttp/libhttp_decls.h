@@ -916,7 +916,7 @@ int func_000091B0(int connection_id, int method, const unsigned char *url, SceUL
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path);
 s32 func_00009300(s32);
 int func_00009638(int target_id, SceHttpReq **dst);
-void func_000097A4(SceHttpConn *con);
+void func_000097A4(SceHttpConnObj *con);
 void func_000098F0(void);
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
 void func_00009A38(void);
@@ -942,7 +942,11 @@ s32 func_0000AE54(s32);
 void func_0000AF34(void);
 s32 func_0000B2C0(s32);
 int func_0000B2D4(SceHttpConn *con, int sock_id);
+#if FW_VERSION == 100
+s32 func_0000B484(u8 *, s32, s32);
+#else
 s32 func_0000B484(s32, s32, s32);
+#endif
 void func_0000B560(SceHttpConnObj *arg0, SceHttpConnObj *arg1);
 s32 func_0000B598(SceHttpConnObj *arg0);
 void func_0000B5DC(char **pStr, const SceUInt64 val);

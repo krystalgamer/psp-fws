@@ -669,7 +669,7 @@ s32 func_0000725C(void);
 s32 func_00007978(const u8 *a, const char *b);
 M2C_UNK func_000079E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_00007E50(s32 *iob, const char *path, s32 flags, s32 mode);
-s32 func_00008268(s32 arg0);
+s32 func_00008268(SceIoIob *arg0);
 s32 func_00008444();
 s32 func_00008D1C();
 s32 func_00008E68(void);

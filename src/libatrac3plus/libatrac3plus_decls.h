@@ -45,12 +45,25 @@ void func_00002320(u8 *arg0, u8 *arg1, s32 arg2);
 s32 func_00002348(SceAtracCtx *arg0);
 s32 func_000028A8(s32, s32, s32);
 u32 func_000028B4(s32 arg0, u32 arg1, u32 arg2);
+#if FW_VERSION == 100
+struct AtracInfo;
+void func_000029CC(struct AtracInfo *arg0);
+#else
 void func_000029CC(SceAtracCtx *arg0);
+#endif
 u32 func_00002D4C(SceAtracCtx *arg0);
+#if FW_VERSION < 250
+s32 func_00002D84(SceAtracCtx *arg0);
+#else
 s32 func_00002D84(s32 arg0);
+#endif
 s32 func_00002E3C(s32);
 u32 func_00002FBC(u32 arg0, s32 arg1, u32 arg2, u32 arg3);
+#if FW_VERSION == 100
+s32 func_0000302C(struct AtracInfo *);
+#else
 s32 func_0000302C(s32);
+#endif
 s32 func_000030A8(SceAtracCtx *arg0);
 s32 func_00003150(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 func_00003168(s32 arg0, u32 arg1, s32 arg2, u32 arg3);

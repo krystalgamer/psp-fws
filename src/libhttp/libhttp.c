@@ -5372,8 +5372,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000097A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000097A4(SceHttpConn *arg0) {
-    SceHttpConnObj *obj = (SceHttpConnObj *)arg0;
+void func_000097A4(SceHttpConnObj *obj) {
     s32 temp_v1;
     s32 temp_v1_2;
 
@@ -5395,8 +5394,7 @@ void func_000097A4(SceHttpConn *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000097A4(SceHttpConn *arg0) {
-    SceHttpConnObj *obj = (SceHttpConnObj *)arg0;
+void func_000097A4(SceHttpConnObj *obj) {
     s32 temp_v1;
     s32 temp_v1_2;
 

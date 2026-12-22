@@ -683,7 +683,7 @@ extern M2C_UNK D_000313DC;
 extern s32 D_000316A0;
 extern M2C_UNK func_0001DCB8;
 
-s32 BIO_clear_retry_flags(s32 arg0);
+s32 BIO_clear_retry_flags(SslBio *arg0);
 void BIO_copy_next_retry(struct Unk_func_00012994_0 *arg0);
 s32 BIO_get_cb(struct Unk_sceSsl_lib_558CAA41_0 *arg0);
 s32 BIO_get_cb_arg(struct Unk_sceSsl_lib_EC4A18D7_0 *arg0);
