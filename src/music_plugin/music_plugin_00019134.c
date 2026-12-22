@@ -57,18 +57,18 @@ extern "C" void func_00019174(RbNode27 **root, RbNode27 *x) {
 Class_0005CE78::~Class_0005CE78() {
 }
 
-void func_000191EC(void *arg0) {
+void func_000191EC(MusicMainObj *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    ((MusicMainObj *)arg0)->unk08 = 0;
-    ((MusicMainObj *)arg0)->unk0C = 0;
-    ((MusicMainObj *)arg0)->unk10 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 
-void func_00019200(void *arg0) {
+void func_00019200(MusicMainObj *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    ((MusicMainObj *)arg0)->unk08 = 0;
-    ((MusicMainObj *)arg0)->unk0C = 0;
-    ((MusicMainObj *)arg0)->unk10 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 
 void func_00019214(s32 arg0) {
@@ -607,8 +607,8 @@ s32 func_0001A1FC(void *arg0, void *arg1) {
     return var_v1;
 }
 
-s32 func_0001A234(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+s32 func_0001A234(MusicMainObj *arg0) {
+    return arg0->unk0C;
 }
 
 Class_0005CF48::Class_0005CF48() {

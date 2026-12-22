@@ -5,17 +5,17 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_00051C04(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk24 = arg1;
+void func_00051C04(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk24 = arg1;
 }
 
-s32 func_00051C0C(void *arg0) {
+s32 func_00051C0C(MusicMainObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50(arg0 + 0x2C) != 0) {
-        if (((MusicMainObj *)arg0)->unk0C != 0) {
-            if (((MusicMainObj *)arg0)->unk10 != 0) {
+    if (func_0002DC50(((u8 *)arg0) + 0x2C) != 0) {
+        if (arg0->unk0C != 0) {
+            if (arg0->unk10 != 0) {
                 var_v1 = 1;
             }
         }
@@ -57,16 +57,16 @@ extern "C" void func_00051C58(AudioBufQueue *self) {
     func_0002DC98((s32) &self->lock2C);
 }
 
-u32 func_00051CA4(void *arg0) {
-    return (u32) ~((MusicMainObj *)arg0)->unk14 >> 0x1F;
+u32 func_00051CA4(MusicMainObj *arg0) {
+    return (u32) ~arg0->unk14 >> 0x1F;
 }
 
-u32 func_00051CB4(void *arg0) {
-    return (u32) ~((MusicMainObj *)arg0)->unk14 >> 0x1F;
+u32 func_00051CB4(MusicMainObj *arg0) {
+    return (u32) ~arg0->unk14 >> 0x1F;
 }
 
-s32 func_00051CC4(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk28;
+s32 func_00051CC4(MusicMainObj *arg0) {
+    return arg0->unk28;
 }
 
 extern "C" s32 func_00051CCC(AudioBufQueue *self, void **out) {
@@ -245,11 +245,11 @@ Class_00060D88::Class_00060D88() {
 Class_00060D88::~Class_00060D88() {
 }
 
-void func_000523F0(void *arg0, s32 arg1, s32 arg2) {
-    ((MusicMainObj *)arg0)->unk08 = -1;
-    ((MusicMainObj *)arg0)->unk00 = arg1;
-    ((MusicMainObj *)arg0)->unk04 = arg2;
-    ((MusicMainObj *)arg0)->unk0C = 0;
+void func_000523F0(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk08 = -1;
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
+    arg0->unk0C = 0;
 }
 
 void func_00052408(void *arg0, s32 arg1, s32 arg2) {

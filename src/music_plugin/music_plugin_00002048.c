@@ -1253,8 +1253,8 @@ extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
 #endif
 
-extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1) {
-    s32 temp_s0 = ((MusicMainObj *)arg1)->unk0C;
+extern "C" void func_00005824(paf::PhWidget * arg0, MusicMainObj *arg1) {
+    s32 temp_s0 = arg1->unk0C;
     func_000046B8();
     func_0000BBE4();
     arg0->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, temp_s0));
@@ -1421,8 +1421,8 @@ extern s32 D_0005BE58;
 extern "C" void sceVshCommonGui_ADB52779(s32);
 extern "C" void func_0000B3CC(void);
 
-extern "C" void func_0000680C(void *arg0, void *arg1) {
-    if (!((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80)) {
+extern "C" void func_0000680C(void * arg0, paf::PhEvent *arg1) {
+    if (!((arg1->unk8 >> 8) & 0x80)) {
         ((paf::View *) D_00061E00)->PlaySound((char const *) &D_0005BD48);
         paf::PhWidget *parent = (paf::PhWidget *) M2C_FIELD(arg0, s32 *, 0x1D0);
         paf::PhWidget *w = (paf::PhWidget *) parent->FindChild((char const *) &D_0005BE3C, 0);
@@ -2853,15 +2853,15 @@ void func_000011A0(void) {
     func_0001C410((void *) D_00061E1C);
 }
 
-void func_00009B40(s32 arg0) {
+void func_00009B40(paf::PhWidget *arg0) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
+    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
     ((MusicMainObj *)temp_v0)->unk1FE = 1;
     ((MusicMainObj *)temp_v0)->unk1FF = 1;
     ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
+    temp_v0_2 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
     ((MusicMainObj *)temp_v0_2)->unk1FE = 0;
     ((MusicMainObj *)temp_v0_2)->unk1FF = 0;
     ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
@@ -2922,9 +2922,9 @@ extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
     ((paf::PhWidget *) arg0->FindChild((char const *) &D_00061360, 0))->SetFocus(0, false);
 }
 
-extern "C" void func_0000A3A8(paf::PhWidget *arg0, void *arg1) {
+extern "C" void func_0000A3A8(paf::PhWidget * arg0, paf::PhEvent *arg1) {
     const float t = 200.0f;
-    if (!((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80)) {
+    if (!((arg1->unk8 >> 8) & 0x80)) {
         arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C2B8);
     }
@@ -3084,8 +3084,8 @@ extern "C" void func_0000A5E8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     }
 }
 
-void func_0000A67C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000A9BC), (void*) (arg2));
+void func_0000A67C(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000A9BC), (void*) (arg2));
 }
 
 #if FW_VERSION == 100
@@ -3326,9 +3326,9 @@ extern u8 D_00061E30;
 extern "C" s32 func_00015BAC(s32, s32, s32);
 extern "C" void func_0000BB6C(void);
 
-extern "C" void func_0000B134(paf::PhWidget *arg0, void *arg1, s32 arg2) {
+extern "C" void func_0000B134(paf::PhWidget * arg0, paf::PhEvent *arg1, s32 arg2) {
     const float t = 200.0f;
-    if (!((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80)) {
+    if (!((arg1->unk8 >> 8) & 0x80)) {
         arg0->SetTimeout(4, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, (void *) arg2);
         arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C15C);
@@ -3347,8 +3347,8 @@ extern "C" void func_0000B134(paf::PhWidget *arg0, void *arg1, s32 arg2) {
     }
 }
 
-void func_0000B288(void *arg0) {
-    ((MusicMainObj *)arg0)->unk14 = (s32) (((MusicMainObj *)arg0)->unk14 & ~0x490);
+void func_0000B288(MusicMainObj *arg0) {
+    arg0->unk14 = (s32) (arg0->unk14 & ~0x490);
 }
 
 extern "C" void func_0000B29C(paf::PhWidget *arg0) {

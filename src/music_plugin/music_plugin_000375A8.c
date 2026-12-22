@@ -6,10 +6,10 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_000375A8(s32 arg0, s32 arg1, s32 *arg2, void *arg3) {
+s32 func_000375A8(s32 arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) {
     *arg2 = 0;
     func_00038F5C(arg3, func_000396B4(arg2, 1));
-    ((MusicMainObj *)arg3)->unk2C = 0;
+    arg3->unk2C = 0;
     return 0;
 }
 
@@ -49,11 +49,11 @@ extern "C" s32 func_00037690(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_000376FC(void *arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
+s32 func_000376FC(MusicMainObj *arg0, s32 arg1, s32 * arg2, M2C_UNK arg3) {
     s32 temp_v0;
 
     *arg2 = 0;
-    temp_v0 = func_00039764(-1, -1, ((MusicMainObj *)arg0)->unk18);
+    temp_v0 = func_00039764(-1, -1, arg0->unk18);
     if (temp_v0 == 0) {
         D_000630C8 = 2;
     }
@@ -307,10 +307,10 @@ extern "C" s32 func_00037DF8(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_00037EEC(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, func_000397EC(((MusicMainObj *)arg0)->unk10, -1, -1, (s32) arg2, 1));
-    ((MusicMainObj *)arg3)->unk2C = 0;
+    func_00038F5C(arg3, func_000397EC(arg0->unk10, -1, -1, (s32) arg2, 1));
+    arg3->unk2C = 0;
     return 0;
 }
 

@@ -9,12 +9,12 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION < 260
-void func_0001B4A4(void *arg0, s32 arg1) {
+void func_0001B4A4(MusicMainObj *arg0, s32 arg1) {
     void *temp_s1;
 
-    ((MusicMainObj *)arg0)->unk00 = (s32)&D_0005CFA0;
+    arg0->unk00 = (s32)&D_0005CFA0;
     M2C_FIELD(arg0, s32 *, 0x408) = 0;
-    temp_s1 = arg0 + 4;
+    temp_s1 = ((u8 *)arg0) + 4;
     sce_paf_private_memset(temp_s1, 0, 0x401);
     if (arg1 != 0) {
         func_0001BAB8((s32) arg0, (s32) temp_s1, 0x401, arg1);
@@ -296,11 +296,11 @@ s32 func_0001C410(void *arg0) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_0001DC88(void *arg0) {
+s32 func_0001DC88(MusicVer201 *arg0) {
     s32 var_a2;
 
     var_a2 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_a2 = 0;
         if (D_00064CFC != 3) {
             var_a2 = func_0001EB4C(0, 0);
@@ -311,11 +311,11 @@ s32 func_0001DC88(void *arg0) {
 #endif
 
 #if FW_VERSION == 150
-s32 func_0001CCDC(void *arg0) {
+s32 func_0001CCDC(MusicVer201 *arg0) {
     s32 var_a2;
 
     var_a2 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_a2 = 0;
         if (D_000669FC != 3) {
             var_a2 = func_0001EB4C(0, 0);
@@ -326,11 +326,11 @@ s32 func_0001CCDC(void *arg0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
-s32 func_0001CBC0(void *arg0) {
+s32 func_0001CBC0(MusicVer201 *arg0) {
     s32 var_a2;
 
     var_a2 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_a2 = 0;
         if (D_0006637C != 3) {
             var_a2 = func_0001EB4C(0, 0);
@@ -667,8 +667,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001CFA0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001D038(void *arg0, s32 arg1, s32 arg2) {
-    func_00016728(((MusicMainObj *)arg0)->unk04, func_0001689C(((MusicMainObj *)arg0)->unk04, arg1), arg2);
+void func_0001D038(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+    func_00016728(arg0->unk04, func_0001689C(arg0->unk04, arg1), arg2);
 }
 #endif
 
@@ -842,8 +842,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001EC24);
 #endif
 
 #if FW_VERSION == 152
-s32 func_0001EC24(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk04;
+s32 func_0001EC24(MusicMainObj *arg0) {
+    return arg0->unk04;
 }
 #endif
 
@@ -896,8 +896,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F1AC);
 #endif
 
 #if FW_VERSION == 152
-s32 func_0001F1AC(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk04 = arg1;
+s32 func_0001F1AC(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk04 = arg1;
     return 0;
 }
 #endif
@@ -1269,12 +1269,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F85C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F870);
 
-s32 func_0001F910(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk08;
+s32 func_0001F910(MusicMainObj *arg0) {
+    return arg0->unk08;
 }
 
-s32 func_0001F918(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+s32 func_0001F918(MusicMainObj *arg0) {
+    return arg0->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F920);

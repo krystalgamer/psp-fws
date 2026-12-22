@@ -1033,8 +1033,8 @@ extern "C" void func_00015488(Obj15488 *a0, Ev15488 *a1, s32 a2, paf::PhLabelTex
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015488);
 #endif
 
-s32 func_00015560(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk1D4;
+s32 func_00015560(MusicMainObj *arg0) {
+    return arg0->unk1D4;
 }
 
 vec4 clamp4(const vec4 &, float, float);
@@ -1045,8 +1045,8 @@ extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD94);
 
-s32 func_000155BC(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk1EC = arg1;
+s32 func_000155BC(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
     return 0;
 }
 

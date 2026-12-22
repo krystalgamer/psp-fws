@@ -5,8 +5,8 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_0004EE10(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk08 = arg1;
+void func_0004EE10(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk08 = arg1;
 }
 
 s32 func_0004EE18(void *arg0) {
@@ -23,8 +23,8 @@ s32 func_0004EE18(void *arg0) {
     return var_v1;
 }
 
-extern "C" s32 func_0004EE64(void *arg0) {
-    s32 t = func_000302B0(((MusicMainObj *)arg0)->unk28);
+extern "C" s32 func_0004EE64(MusicMainObj *arg0) {
+    s32 t = func_000302B0(arg0->unk28);
     if (t == 0) {
         goto ok;
     }
@@ -39,8 +39,8 @@ ok:
     return 0;
 }
 
-s32 func_0004EEC0(void *arg0) {
-    s32 t = func_00030354(((MusicMainObj *)arg0)->unk28);
+s32 func_0004EEC0(MusicMainObj *arg0) {
+    s32 t = func_00030354(arg0->unk28);
     if (t != 0) {
         if (t != 0x0A1FAFFF) {
             return -1;
