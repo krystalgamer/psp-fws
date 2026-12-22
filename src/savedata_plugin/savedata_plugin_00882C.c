@@ -54,13 +54,14 @@ extern const float D_00020FA8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
 extern "C" void func_00009E30(void *o, u8 flag) {
+    SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *pg;
     func_00010104(3, 0);
     func_00010260(((SuPageCtx *)(o))->unk2C);
     v = (void **)((SuPageCtx *)o)->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    func_000111EC(obj->unk1C);
     v = (void **)((SuPageCtx *)o)->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
@@ -85,11 +86,12 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA8);
 
 s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
+    SuStateObj *obj = (SuStateObj *)arg1;
     s32 var_v1;
 
     var_v1 = 0;
     if (arg2 == 0x80101003) {
-        func_0000D850(M2C_FIELD(arg1, s32 *, 0x2C));
+        func_0000D850(obj->unk2C);
         func_0000E180((paf::PhWidget *) arg0, arg1, 0);
         func_00009E30(arg1, 1);
         var_v1 = 1;

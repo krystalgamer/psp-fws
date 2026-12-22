@@ -16,7 +16,8 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
 s32 func_000101F8(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
+    SuStateObj *obj = (SuStateObj *)arg0;
+    ((paf::View *) (obj->unk04))->paf::View::PageCloseAll();
     return 0;
 }
 

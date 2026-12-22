@@ -307,7 +307,8 @@ s32 sceVshCommonGui_72C75A14(s32 gui, paf::MiconRCPtr<Mp_00005BC4> *p);
 }
 
 void func_000040D0(void *o) {
-    if (M2C_FIELD(o, s32 *, 0x1C) != 0) {
+    SuStateObj *obj = (SuStateObj *)o;
+    if (obj->unk1C != 0) {
         goto L_reset;
     }
 L_cont:
@@ -318,15 +319,15 @@ L_cont:
 L_reset:
     {
         paf::SurfaceRCPtr<paf::Surface> t(0);
-        sceVshCommonGui_566AA22F(M2C_FIELD(o, s32 *, 0x1C), &t, 0);
+        sceVshCommonGui_566AA22F(obj->unk1C, &t, 0);
     }
     {
         paf::MiconRCPtr<Mp_00005B94> m(0);
-        sceVshCommonGui_C4D809CB(M2C_FIELD(o, s32 *, 0x1C), &m, 0);
+        sceVshCommonGui_C4D809CB(obj->unk1C, &m, 0);
     }
     {
         paf::MiconRCPtr<Mp_00005BC4> m(0);
-        sceVshCommonGui_72C75A14(M2C_FIELD(o, s32 *, 0x1C), &m);
+        sceVshCommonGui_72C75A14(obj->unk1C, &m);
     }
     goto L_cont;
 }
@@ -335,21 +336,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000040D0);
 #endif
 
 s32 func_00003214(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+    if (obj->unk24 != 0) {
         var_v1 = M2C_FIELD(((SuListItem *)(arg0))->entry, u8 *, 0x2C) == 0;
     }
     return var_v1;
 }
 
 void func_00003234(void *arg0, s32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
 
     temp_v0 = ((s32) operator new((unsigned int) (0x60)));
     sceVshCommonGui_35D57A35(temp_v0, arg1, 0, 0);
-    M2C_FIELD(arg0, s32 *, 0x1C) = temp_v0;
+    obj->unk1C = temp_v0;
 }
 
 void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
@@ -367,12 +370,12 @@ extern "C" void func_000032B0(SuPageCtx *self, SuPageCtx *x, void * y, s32 z) {
         if (y != 0) {
             if (func_0000CA78(self) == 0) {
                 self->jobMgr = y;
-                M2C_FIELD(self, void **, 4) = x;
+                self->unk04 = x;
                 func_0000C9A4(self, 2);
                 p = x->jobMgr;
-                M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
-                func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
-                func_0000E554(x->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
+                self->unk0C = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+                func_0000E500(p, self->unk0C);
+                func_0000E554(x->jobMgr, self->unk0C, 2);
             }
         }
     }

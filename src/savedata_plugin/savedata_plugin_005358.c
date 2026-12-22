@@ -281,6 +281,7 @@ Class_00020CB8::~Class_00020CB8() {
 }
 
 void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     s32 temp_v0_2;
 
@@ -291,7 +292,7 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = ((s32) operator new((unsigned int) (0x34)));
     func_00003D14(temp_v0, arg1);
 #endif
-    M2C_FIELD(arg0, s32 *, 0x58) = temp_v0;
+    obj->unk58 = temp_v0;
     if (temp_v0 != 0) {
 #if FW_VERSION == 100
         temp_v0_2 = (s32) new Class_00022560(arg1);
@@ -299,7 +300,7 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
         temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
         func_0000F44C(temp_v0_2, arg1);
 #endif
-        M2C_FIELD(arg0, s32 *, 0x50) = temp_v0_2;
+        obj->unk50 = temp_v0_2;
     }
 }
 

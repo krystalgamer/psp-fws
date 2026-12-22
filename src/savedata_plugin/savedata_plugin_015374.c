@@ -172,14 +172,15 @@ void func_00016C28(void *arg0) {
 }
 
 void func_000157E8(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_0001C2A0(M2C_FIELD(arg0, s32 *, 8));
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+        func_0001C2A0(obj->unk08);
+        temp_v1 = obj->unk00;
         if (temp_v1 != 0) {
             func_00013D04(temp_v1);
-            M2C_FIELD(arg0, s32 *, 0) = 0;
+            obj->unk00 = 0;
         }
         func_00013D04((s32) arg0);
     }
@@ -633,6 +634,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_000229A0);
 extern const char D_00021760[0x14] = "libsavedata_rw.c";
 
 s32 func_00017FD4(s32 dir, void *req, s32 idx) {
+    SuStateObj *obj = (SuStateObj *)req;
     char path[0x100];
     s32 ret;
 
@@ -643,16 +645,16 @@ s32 func_00017FD4(s32 dir, void *req, s32 idx) {
         sce_paf_private___assert(D_00021760, 0x314, D_000229F0, D_00022A08);
         return 0x80084002;
     }
-    if (M2C_FIELD(req, s32 *, 0) == 0 || M2C_FIELD(req, s32 *, 4) == 0) {
+    if (obj->unk00 == 0 || obj->unk04 == 0) {
         return 0x8008400D;
     }
     if (__builtin_expect((u32) idx >= 4, 0)) {
         return 0x80084009;
     }
     sce_paf_private_sprintf(path, D_000229D0, D_000229DC, (const char *) dir, D_00021C54[idx]);
-    ret = func_000180FC(path, M2C_FIELD(req, s32 *, 0), M2C_FIELD(req, s32 *, 4));
+    ret = func_000180FC(path, obj->unk00, obj->unk04);
     if (ret > 0) {
-        M2C_FIELD(req, s32 *, 8) = ret;
+        obj->unk08 = ret;
     }
     return ret;
 }

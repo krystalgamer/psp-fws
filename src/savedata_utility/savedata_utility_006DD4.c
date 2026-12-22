@@ -1182,12 +1182,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000062B0);
 
 #if FW_VERSION < 150
 u32 func_000063D4(s32 arg0, void *arg1, u32 arg2) {
+    SuStateObj *obj = (SuStateObj *)arg1;
     s32 temp_v1;
     u32 var_a3;
 
     var_a3 = 0;
-    if ((((arg0 == 0) | (arg1 == NULL)) == 0) && (M2C_FIELD(arg1, s32 *, 0) != 0)) {
-        temp_v1 = M2C_FIELD(arg1, s32 *, 4);
+    if ((((arg0 == 0) | (arg1 == NULL)) == 0) && (obj->unk00 != 0)) {
+        temp_v1 = obj->unk04;
         if (temp_v1 != 0) {
             var_a3 = (u32) ((temp_v1 + arg2) - 1) / arg2;
         }
@@ -1220,10 +1221,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000641C);
 
 #if FW_VERSION == 100
 s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out) {
+    SuStateObj *obj = (SuStateObj *)b;
     s32 tmp = 0;
     u32 q = 0;
     s32 r;
-    if (M2C_FIELD(b, s32 *, 0) != 0 && M2C_FIELD(b, s32 *, 8) != 0) {
+    if (obj->unk00 != 0 && obj->unk08 != 0) {
         if (func_0001137C((const char *) a, type, &tmp) < 0) {
             *out = 0;
         }
@@ -1581,11 +1583,11 @@ s32 func_00006C9C(SdPreviewLoader *self, SuTable10 * t) {
 
     func_00015834(M2C_FIELD(self, s32 *, 0x1C));
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
-    name->Assign((const char *) func_000098BC(t, M2C_FIELD(self, s32 *, 0x10)));
+    name->Assign((const char *) func_000098BC(t, self->curIndex));
     func_0000B978(self, 2);
     w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
-    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000B580, self, -1, -1, (M2C_UNK *) func_00006DFC);
-    func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
+    self->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, self, -1, -1, (M2C_UNK *) func_00006DFC);
+    func_000126C0(w, self->jobId);
     return 1;
 }
 #endif
@@ -3139,13 +3141,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008974);
 
 #if FW_VERSION == 102
 s32 func_00008A68(void *arg0, u32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 var_v1;
     u32 temp_v0;
 
     temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
-        var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
+        var_v1 = arg1 < (u32) (obj->unk0C * obj->unk18 * (temp_v0 - 2));
     }
     return var_v1;
 }
@@ -3242,7 +3245,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011840);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008E9C);
 
 s32 func_00008F10(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    SuStateObj *obj = (SuStateObj *)arg0;
+    return obj->unk08;
 }
 #endif
 
@@ -3285,12 +3289,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011AFC);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00008F58(void *t, s32 idx)
 {
+    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > M2C_FIELD(t, s32 *, 8)) {
+    if (idx > obj->unk08) {
         goto clr;
     }
     if (((SuEntryTable *)(t))->entries == 0) {
@@ -3536,11 +3541,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D0Ev);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00009EFC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk10 = 0;
+    obj->unk04 = 0;
+    obj->unk08 = 0;
+    obj->unk0C = 0;
+    obj->unk00 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009F14);

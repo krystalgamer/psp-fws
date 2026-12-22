@@ -39,13 +39,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010924);
 
 #if FW_VERSION == 100
 s32 func_0000F758(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 r;
-    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+    if (obj->unk08 == 0) {
         return -1;
     }
-    r = func_000142E8(M2C_FIELD(arg0, s32 *, 4));
+    r = func_000142E8(obj->unk04);
     if (r != 0) {
-        sce_paf_private_printf("remove dir (%s, 0x%x\n)", M2C_FIELD(arg0, s32 *, 4), r);
+        sce_paf_private_printf("remove dir (%s, 0x%x\n)", obj->unk04, r);
         return r;
     }
     return 0;
@@ -78,7 +79,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F7C0);
 #endif
 
 void func_0000F844(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk10 = arg1;
 }
 #endif
 
@@ -194,7 +196,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011ED4);
 
 #if FW_VERSION < 282
 void func_0000FB5C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk1C = arg1;
 }
 #endif
 
@@ -237,12 +240,12 @@ extern "C" s32 func_00012170(SdPreviewLoader *self, SuTable10 * t) {
 
     func_0001186C(M2C_FIELD(self, s32 *, 0x1C));
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
-    name->Assign((const char *) func_0000A958(t, M2C_FIELD(self, s32 *, 0x10)));
+    name->Assign((const char *) func_0000A958(t, self->curIndex));
     func_0000C9A4(self, 2);
     w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
-    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000FC20, self, -1, -1, (M2C_UNK *) func_0000FCFC);
-    func_0000E500(w, M2C_FIELD(self, s32 *, 0xC));
-    func_0000E554((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
+    self->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, self, -1, -1, (M2C_UNK *) func_0000FCFC);
+    func_0000E500(w, self->jobId);
+    func_0000E554((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, self->jobId, 2);
     return 1;
 }
 #else

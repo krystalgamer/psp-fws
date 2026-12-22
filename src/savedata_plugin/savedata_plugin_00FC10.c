@@ -1068,11 +1068,12 @@ s32 func_0000F4BC(void *o) {
 }
 
 void func_0000F54C(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     u8 buf[0x504];
 
     sce_paf_private_memset((s32) buf, 0, 0x504);
     if (func_00014D58(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x10) = 2;
+        obj->unk10 = 2;
     }
     ((SdSaveParam *)arg0)->unkA30 = buf[0x500];
     func_00011AE4(arg0, buf);

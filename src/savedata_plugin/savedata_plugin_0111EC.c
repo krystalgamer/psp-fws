@@ -111,18 +111,19 @@ Class_00021340::~Class_00021340() {
 }
 
 void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_v0 = obj->unk14;
     if (temp_v0 == 0) {
 
     } else {
         ((void (*)(s32)) func_0000DA2C)(temp_v0);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+    if (obj->unk18 == 0) {
 
     } else {
-        func_0000E28C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
+        func_0000E28C(obj->unk18, arg1);
     }
     ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00013A3C), (void*) (arg0));
 }

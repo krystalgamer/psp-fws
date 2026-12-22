@@ -309,6 +309,7 @@ struct Sd8814 {
 };
 
 extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    SuStateObj *obj = (SuStateObj *)arg1;
     Sd8814 *o = (Sd8814 *)arg1;
     void *j = o->unk18;
     func_0000B084(j, arg2, 3);
@@ -344,7 +345,7 @@ cleanup:
     ((Str_00003AAC *)&sp)->~Str_00003AAC();
     return;
 show_dlg:
-    func_0000CB64(M2C_FIELD(arg1, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64(obj->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 
@@ -485,13 +486,14 @@ s32 func_00008D54(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 func_00008E48(void *arg0, u32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 var_v1;
     u32 temp_v0;
 
     temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
-        var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
+        var_v1 = arg1 < (u32) (obj->unk0C * obj->unk18 * (temp_v0 - 2));
     }
     return var_v1;
 }
@@ -500,6 +502,7 @@ namespace paf { void Sleep(int); }
 extern "C" s32 sceKernelSysClock2USec(void *clock, u32 *sec, u32 *usec);
 
 s32 func_00008E80(void *o) {
+    SuStateObj *obj = (SuStateObj *)o;
     u32 t0[2];
     u32 t1[2];
     u32 s0, u0, s1, u1;
@@ -510,7 +513,7 @@ s32 func_00008E80(void *o) {
     }
     sceKernelSysClock2USec(t0, &s0, &u0);
     for (;;) {
-        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+        if (obj->unk20 >= 2) {
             break;
         }
         if (sceKernelGetSystemTime(t1) != 0) {
@@ -524,7 +527,7 @@ s32 func_00008E80(void *o) {
         }
         paf::Sleep(1000);
     }
-    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+    r = ((obj->unk24 & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
 end:
     return r;
 }
@@ -685,16 +688,18 @@ extern "C" s32 func_0000927C(s32 a0, s32 arg1) {
 }
 
 s32 func_000092F0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    SuStateObj *obj = (SuStateObj *)arg0;
+    return obj->unk08;
 }
 
 s32 func_000092F8(void *arg0, s32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_a0;
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if ((arg1 >= 0) && (obj->unk08 >= arg1)) {
+        temp_a0 = obj->unk0C;
         if (temp_a0 != 0) {
             var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
         }
@@ -704,12 +709,13 @@ s32 func_000092F8(void *arg0, s32 arg1) {
 
 void func_00009338(void *t, s32 idx)
 {
+    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > M2C_FIELD(t, s32 *, 8)) {
+    if (idx > obj->unk08) {
         goto clr;
     }
     if (((SuEntryTable *)(t))->entries == 0) {
@@ -756,11 +762,12 @@ s32 func_000093F0(void *self, s32 x, s32 n0)
 }
 
 s32 func_000094AC(s32 arg0, s32 idx, s32 n) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     if (n == -1) {
-        n = M2C_FIELD(arg0, s32 *, 8);
+        n = obj->unk08;
     }
     func_0000BC4C(((SdNewData *)(arg0))->title + idx * 0x34, n, 0x34, func_0000950C);
-    return M2C_FIELD(arg0, s32 *, 8);
+    return obj->unk08;
 }
 
 s32 func_0000950C(const char *a, const char *b) {
@@ -854,12 +861,13 @@ s32 func_00009668(s32 self_, s32 a, s32 b, M2C_UNK c) {
 }
 
 s32 func_0000974C(void *arg0, s32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v1;
     s32 var_a2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v1 = obj->unk0C;
     var_a2 = 0;
-    if ((temp_v1 != 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
+    if ((temp_v1 != 0) && (obj->unk08 >= arg1)) {
         var_a2 = M2C_FIELD(((arg1 * 0x34) + temp_v1), s32 *, 0x30);
     }
     return var_a2;
@@ -1035,8 +1043,9 @@ SuEntry34 *func_00009C9C(SuTable10 *t, s32 i) {
 }
 
 s32 func_00009CCC(void *o, s32 i) {
+    SuStateObj *obj = (SuStateObj *)o;
     char buf[0x20];
-    s32 x = M2C_FIELD(o, s32 *, 8);
+    s32 x = obj->unk08;
     s32 n;
 
     if (((SdNewData *)(o))->title == 0) {
@@ -1045,8 +1054,8 @@ s32 func_00009CCC(void *o, s32 i) {
     n = sce_paf_private_strlen(((SdNewData *)(o))->title + i * 0x34);
     sce_paf_private_memcpy(buf, ((SdNewData *)(o))->title + i * 0x34, n);
     buf[n] = 0;
-    func_00009EF0(M2C_FIELD(o, s32 *, 0xC), x, buf);
-    M2C_FIELD(o, s32 *, 8) = M2C_FIELD(o, s32 *, 8) - 1;
+    func_00009EF0(obj->unk0C, x, buf);
+    obj->unk08 = obj->unk08 - 1;
     return 0;
 }
 
@@ -1164,18 +1173,20 @@ Class_0001FE30::~Class_0001FE30() {
 }
 
 void func_0000A2DC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk10 = 0;
+    obj->unk04 = 0;
+    obj->unk08 = 0;
+    obj->unk0C = 0;
+    obj->unk00 = arg1;
 }
 
 void func_0000A2F4(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     void *p = ((SuPageCtx *)(((SuListPage *)(arg0))->ctx))->unk24;
     w->SetCallBack(0x80004, func_00008FC8, p);
-    M2C_FIELD(arg0, s32 *, 0x18) = a2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = a3;
+    obj->unk18 = a2;
+    obj->unk1C = a3;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDE0);
@@ -1286,7 +1297,8 @@ void func_0000A570(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void func_0000A59C(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
+    if (obj->unk18 != 0) {
         func_0000A84C((u8 *) arg0 + 4, &arg1);
         ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
@@ -1324,12 +1336,13 @@ void func_0000A6C0(SuVec *arg0) {
 }
 
 void func_0000A6D0(s32 arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     void *data = ((SuPageCtx *)(arg0))->vptr;
 
     if (data != NULL) {
         s32 i;
 
-        for (i = M2C_FIELD(arg0, s32 *, 4) - 1; i >= 0; i--) {
+        for (i = obj->unk04 - 1; i >= 0; i--) {
         }
         sce_paf_private_free2(data);
     }
@@ -1367,12 +1380,13 @@ void func_0000A764(void *arr, const void *e)
 }
 
 void func_0000A808(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = obj->unk08;
+    temp_v0 = obj->unk04 - 1;
+    obj->unk04 = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -1478,11 +1492,12 @@ void func_0000ACC8(SuVec *arg0) {
 }
 
 void func_0000ACE0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk04 = arg2;
+    obj->unk10 = 0;
+    obj->unk08 = 0;
+    obj->unk0C = 0;
+    obj->unk00 = arg1;
 }
 
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -1544,7 +1559,8 @@ extern "C" void func_0000AF2C(s32 a, void *pp, s32 b, s32 flag) {
 }
 
 s32 func_0000AFB8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38) != 0;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    return obj->unk38 != 0;
 }
 
 void func_0000AFC4(void *arg0, s32 arg1) {

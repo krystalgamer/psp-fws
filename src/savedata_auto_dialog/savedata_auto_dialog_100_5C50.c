@@ -406,14 +406,15 @@ s32 func_000068B4(void *self, s32 a, s32 b)
 }
 
 s32 func_000069B0(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
 
     func_0000F76C(((SuPageCtx *)(arg0))->pageMgr, 1);
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x54);
-    var_v0 = func_00009668(M2C_FIELD(arg0, s32 *, 0x28), temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(((SuPageCtx *)(arg0))->pageMgr, 0, M2C_FIELD(arg0, s32 *, 0x28)), var_v1 = 0, (var_v0 < 0))) {
+    temp_a1 = obj->unk54;
+    var_v0 = func_00009668(obj->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0(((SuPageCtx *)(arg0))->pageMgr, 0, obj->unk28), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -474,18 +475,19 @@ void func_00006BB8(s32 arg0, SuPageCtx *arg1) {
 
 s32 func_00006C28(void *self)
 {
+    SuStateObj *obj = (SuStateObj *)self;
     s32 r;
     s32 p;
 
     func_0000F76C(((SuPageCtx *)(self))->pageMgr, 1);
-    p = M2C_FIELD(self, s32 *, 0x54);
-    r = (s32) func_00001F34(func_00009668(M2C_FIELD(self, s32 *, 0x28), p + 0x3C, p + 0x4C, 1));
+    p = obj->unk54;
+    r = (s32) func_00001F34(func_00009668(obj->unk28, p + 0x3C, p + 0x4C, 1));
     if (r < 0 && r != 0x80102101) {
         return r;
     }
     if (r == 0x80102101) {
-        p = M2C_FIELD(self, s32 *, 0x54);
-        func_00009668(M2C_FIELD(self, s32 *, 0x28), p + 0x3C, p + 0x4C, 0);
+        p = obj->unk54;
+        func_00009668(obj->unk28, p + 0x3C, p + 0x4C, 0);
         return 2;
     }
     return 1;
@@ -534,11 +536,12 @@ s32 func_00006CC4(void *self, s32 a, s32 b) {
 
 s32 func_00006E94(void *self)
 {
+    SuStateObj *obj = (SuStateObj *)self;
     s32 n;
     s32 lim;
     void *p = ((SuPageCtx *)(self))->unk54;
 
-    n = func_00009A68(M2C_FIELD(self, s32 *, 0x28), (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
+    n = func_00009A68(obj->unk28, (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
     if (n == 0) {
         return 0x80102101;
     }
@@ -591,12 +594,13 @@ s32 func_00006F0C(s32 a) {
 
 s32 func_00007034(void *self)
 {
+    SuStateObj *obj = (SuStateObj *)self;
     s32 n;
     s32 idx;
     void *p = ((SuPageCtx *)(self))->unk54;
     void *x;
 
-    n = func_00009784(M2C_FIELD(self, s32 *, 0x28), (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
+    n = func_00009784(obj->unk28, (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
     x = ((SuPageCtx *)(self))->unk24;
     if (M2C_FIELD(x, u8 *, 0x29) != 0 && M2C_FIELD(x, s32 *, 0x20) == 1) {
         n = func_00008E80(x);

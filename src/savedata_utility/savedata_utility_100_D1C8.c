@@ -181,18 +181,20 @@ s32 func_00008974(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 func_00008A68(void *arg0, u32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 var_v1;
     u32 temp_v0;
 
     temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
-        var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
+        var_v1 = arg1 < (u32) (obj->unk0C * obj->unk18 * (temp_v0 - 2));
     }
     return var_v1;
 }
 
 s32 func_00008AA0(void *o) {
+    SuStateObj *obj = (SuStateObj *)o;
     SceKernelSysClock t0;
     SceKernelSysClock t1;
     u32 s0, u0, s1, u1;
@@ -203,7 +205,7 @@ s32 func_00008AA0(void *o) {
     }
     sceKernelSysClock2USec(&t0, &s0, &u0);
     for (;;) {
-        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+        if (obj->unk20 >= 2) {
             break;
         }
         if (sceKernelGetSystemTime(&t1) != 0) {
@@ -217,7 +219,7 @@ s32 func_00008AA0(void *o) {
         }
         paf::Sleep(1000);
     }
-    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+    r = ((obj->unk24 & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
 end:
     return r;
 }
@@ -375,7 +377,8 @@ s32 func_00008E9C(s32 a0, s32 arg1) {
 }
 
 s32 func_00008F10(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    SuStateObj *obj = (SuStateObj *)arg0;
+    return obj->unk08;
 }
 
 s32 func_00008F18(void *arg0, s32 arg1) {
@@ -394,12 +397,13 @@ s32 func_00008F18(void *arg0, s32 arg1) {
 
 void func_00008F58(void *t, s32 idx)
 {
+    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > M2C_FIELD(t, s32 *, 8)) {
+    if (idx > obj->unk08) {
         goto clr;
     }
     if (((SuEntryTable *)(t))->entries == 0) {
@@ -446,11 +450,12 @@ s32 func_00009010(void *self, s32 x, s32 n0)
 }
 
 s32 func_000090CC(s32 arg0, s32 idx, s32 n) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     if (n == -1) {
-        n = M2C_FIELD(arg0, s32 *, 8);
+        n = obj->unk08;
     }
     func_0000B86C(((SdNewData *)(arg0))->title + idx * 0x34, n, 0x34, func_0000912C);
-    return M2C_FIELD(arg0, s32 *, 8);
+    return obj->unk08;
 }
 
 s32 func_0000912C(const char *a, const char *b) {
@@ -724,8 +729,9 @@ SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
 }
 
 s32 func_000098EC(void *o, s32 i) {
+    SuStateObj *obj = (SuStateObj *)o;
     char buf[0x20];
-    s32 x = M2C_FIELD(o, s32 *, 8);
+    s32 x = obj->unk08;
     s32 n;
 
     if (((SdNewData *)(o))->title == 0) {
@@ -734,8 +740,8 @@ s32 func_000098EC(void *o, s32 i) {
     n = sce_paf_private_strlen(((SdNewData *)(o))->title + i * 0x34);
     sce_paf_private_memcpy(buf, ((SdNewData *)(o))->title + i * 0x34, n);
     buf[n] = 0;
-    func_00009B10(M2C_FIELD(o, s32 *, 0xC), x, buf);
-    M2C_FIELD(o, s32 *, 8) = M2C_FIELD(o, s32 *, 8) - 1;
+    func_00009B10(obj->unk0C, x, buf);
+    obj->unk08 = obj->unk08 - 1;
     return 0;
 }
 
@@ -842,18 +848,20 @@ Class_000119A0::~Class_000119A0() {
 }
 
 void func_00009EFC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk10 = 0;
+    obj->unk04 = 0;
+    obj->unk08 = 0;
+    obj->unk0C = 0;
+    obj->unk00 = arg1;
 }
 
 void func_00009F14(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     void *p = ((SuPageCtx *)(((SuListPage *)(arg0))->ctx))->unk24;
     w->SetCallBack(0x80004, func_00008BE8, p);
-    M2C_FIELD(arg0, s32 *, 0x18) = a2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = a3;
+    obj->unk18 = a2;
+    obj->unk1C = a3;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_0001F958);

@@ -140,15 +140,16 @@ void func_0000EAA8(void *arg0, const void *e) {
 }
 
 s32 func_0000EB30(s32 arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
 
-    func_0000E9F4((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    func_0000E9F4((obj->unk00 + (obj->unk04 * 0xC)) - 0xC);
+    temp_v1 = obj->unk04 - 1;
+    temp_v0 = obj->unk08;
     var_v0 = temp_v1 < (temp_v0 - 0x14);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    obj->unk04 = temp_v1;
     if (var_v0 == 0) {
 
     } else {
@@ -174,12 +175,13 @@ void ***func_0000C38C(void ***arg0, void *arg1, void **arg2) {
 }
 
 void func_0000C3F4(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = obj->unk08;
+    temp_v0 = obj->unk04 - 1;
+    obj->unk04 = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -380,7 +382,8 @@ void func_0000F280(Class_00022578 *arg0) {
 }
 
 void func_0000C9A4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk08 = arg1;
 }
 
 void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
@@ -399,10 +402,11 @@ void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_0000CA04(void *arg0, s32 arg1) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 var_v1;
 
     var_v1 = 1;
-    if (((M2C_FIELD(arg0, s32 *, 8) & 0x18) == 0) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+    if (((obj->unk08 & 0x18) == 0) || (arg1 != obj->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -413,7 +417,8 @@ s32 func_0000CA2C(void *arg0) {
 }
 
 s32 func_0000CA3C(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 8) & 0x18) != 0;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    return (obj->unk08 & 0x18) != 0;
 }
 
 s32 func_0000CA4C(void *arg0, s32 arg1) {
@@ -427,17 +432,19 @@ s32 func_0000CA4C(void *arg0, s32 arg1) {
 }
 
 s32 func_0000CA78(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 8) & 0x19) == 0;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    return (obj->unk08 & 0x19) == 0;
 }
 
 void func_0000F3D4(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v0 = obj->unk0C;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 8) = 1;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        obj->unk08 = 1;
+        obj->unk0C = 0;
     }
 }
 

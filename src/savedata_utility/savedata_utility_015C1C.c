@@ -38,13 +38,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00010360);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 s32 func_0000E72C(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 r;
-    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+    if (obj->unk08 == 0) {
         return -1;
     }
-    r = func_000130FC(M2C_FIELD(arg0, s32 *, 4));
+    r = func_000130FC(obj->unk04);
     if (r != 0) {
-        sce_paf_private_printf("remove dir (%s, 0x%x\n)", M2C_FIELD(arg0, s32 *, 4), r);
+        sce_paf_private_printf("remove dir (%s, 0x%x\n)", obj->unk04, r);
         return r;
     }
     return 0;
@@ -78,7 +79,8 @@ s32 func_0000E794(const char *src, s32 flag, u16 *dst, u32 max)
 
 #if FW_VERSION < 282
 void func_0000E818(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk10 = arg1;
 }
 #endif
 
@@ -156,7 +158,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTex
 
 #if FW_VERSION < 282
 void func_0000EB30(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk1C = arg1;
 }
 #endif
 
@@ -183,12 +186,12 @@ s32 func_00016138(SdPreviewLoader *self, SuTable10 * t) {
 
     func_00015834(M2C_FIELD(self, s32 *, 0x1C));
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
-    name->Assign((const char *) func_000098BC(t, M2C_FIELD(self, s32 *, 0x10)));
+    name->Assign((const char *) func_000098BC(t, self->curIndex));
     func_0000B978(self, 2);
     w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
-    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
-    func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
-    func_00012714((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
+    self->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
+    func_000126C0(w, self->jobId);
+    func_00012714((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, self->jobId, 2);
     return 1;
 }
 #else

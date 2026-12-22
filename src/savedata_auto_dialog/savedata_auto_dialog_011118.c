@@ -66,13 +66,14 @@ void VStrArray::PushBack(const VStr &s) {
 }
 
 void func_00011294(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_0000053C *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_0000053C();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    ((Str_0000053C *) ((obj->unk00 + (obj->unk04 * 0xC)) - 0xC))->~Str_0000053C();
+    temp_v1 = obj->unk04 - 1;
+    temp_v0 = obj->unk08;
+    obj->unk04 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {

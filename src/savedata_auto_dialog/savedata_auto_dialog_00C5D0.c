@@ -39,8 +39,9 @@ Class_0001FFC8::~Class_0001FFC8() {
 }
 
 s32 func_0000C6AC(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk08 = -1;
+    obj->unk0C = 0;
     return -1;
 }
 #endif
