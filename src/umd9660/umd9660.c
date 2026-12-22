@@ -1970,7 +1970,7 @@ void func_00004330(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000434C(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), s32 *, 0xC);
+    return ((Umd9660Drive *)arg0)->sub->unkC;
 }
 #endif
 
@@ -1986,7 +1986,7 @@ s32 func_00004358(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        var_v0 = sceUmdManSetReadAheadSize(M2C_FIELD(arg0, s32 *, 0x64));
+        var_v0 = sceUmdManSetReadAheadSize((s32)((Umd9660Drive *)arg0)->sub);
     }
     return var_v0;
 }
@@ -2041,7 +2041,7 @@ s32 func_00004ADC(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_s0 = M2C_FIELD(arg0, s32 *, 0x64);
+        temp_s0 = (s32)((Umd9660Drive *)arg0)->sub;
         if (temp_s0 != 0) {
             sceUmdManWaitSema();
             temp_s0_2 = sceUmdManSetEnableReadAhead(temp_s0);
@@ -2059,7 +2059,7 @@ s32 func_00004B30(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_s0 = M2C_FIELD(arg0, s32 *, 0x64);
+        temp_s0 = (s32)((Umd9660Drive *)arg0)->sub;
         if (temp_s0 != 0) {
             sceUmdManWaitSema();
             temp_s0_2 = sceUmdManSetDisableReadAhead(temp_s0);
@@ -2077,7 +2077,7 @@ s32 func_00004B84(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_s0 = M2C_FIELD(arg0, s32 *, 0x64);
+        temp_s0 = (s32)((Umd9660Drive *)arg0)->sub;
         if (temp_s0 != 0) {
             sceUmdManWaitSema();
             temp_s0_2 = sceUmdManSetCachedRead(temp_s0);
@@ -2095,7 +2095,7 @@ s32 func_00004BD8(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_s0 = M2C_FIELD(arg0, s32 *, 0x64);
+        temp_s0 = (s32)((Umd9660Drive *)arg0)->sub;
         if (temp_s0 != 0) {
             sceUmdManWaitSema();
             temp_s0_2 = sceUmdManSetUnCachedRead(temp_s0);
@@ -2113,7 +2113,7 @@ s32 func_00004C2C(void *arg0, s32 arg1) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_s0 = M2C_FIELD(arg0, s32 *, 0x64);
+        temp_s0 = (s32)((Umd9660Drive *)arg0)->sub;
         if (temp_s0 != 0) {
             sceUmdManWaitSema();
             temp_s1 = sceUmdManValidateUMD(temp_s0, arg1);
@@ -2214,7 +2214,7 @@ s32 func_000044C0(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg0 == NULL) || (M2C_FIELD(arg0, s32 *, 0x64) == 0)) {
+    if ((arg0 == NULL) || ((s32)((Umd9660Drive *)arg0)->sub == 0)) {
         var_v1 = 0x80010016;
     }
     return var_v1;

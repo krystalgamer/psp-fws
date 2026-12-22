@@ -1983,10 +1983,10 @@ s32 _sce_pspnet_adhocctl_get_state(s32 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000022A4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6DC);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E4);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E8);
+    ((AdhocctlQuad *)arg0)->w[0] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6DC);
+    ((AdhocctlQuad *)arg0)->w[1] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E0);
+    ((AdhocctlQuad *)arg0)->w[2] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E4);
+    ((AdhocctlQuad *)arg0)->w[3] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E8);
     return 0;
 }
 #endif
@@ -1997,10 +1997,10 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000022A4);
 
 #if FW_VERSION == 100
 s32 func_000022A4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D4);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6DC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6E0);
+    ((AdhocctlQuad *)arg0)->w[0] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D4);
+    ((AdhocctlQuad *)arg0)->w[1] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D8);
+    ((AdhocctlQuad *)arg0)->w[2] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6DC);
+    ((AdhocctlQuad *)arg0)->w[3] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6E0);
     return 0;
 }
 #endif
@@ -2970,7 +2970,7 @@ s32 func_00005640(void *ctx, u64 start, s32 sock, u8 *buf, s32 len)
     s32 ret = 0;
 
     while (len > 0) {
-        ret = calc_rem_timeout(M2C_FIELD(ctx, u32 *, 0xB4), start, &timeout);
+        ret = calc_rem_timeout(((AdhocctlCtxRaw *)ctx)->timeout, start, &timeout);
         if (ret < 0)
             break;
         recvLen = len;

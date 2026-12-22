@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct McoreBitTable {
+    u16 unk0;
+    u16 count;
+    u32 words[1];
+} McoreBitTable;
+
+
 struct Unk_func_00000EAC_0 {
     u8 pad0[0xC];
     s32 unkC;

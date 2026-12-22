@@ -4,6 +4,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct PsheetState {
+    s32 semaId;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x38];
+    s32 unk48;
+    s32 unk4C;
+} PsheetState;
+
+
 struct D_00002A80_s {
     u32 unk0;
     s32 unk4;

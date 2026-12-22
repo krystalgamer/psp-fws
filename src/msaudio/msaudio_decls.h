@@ -4,6 +4,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct MsaudioCtx {
+    u8 pad0[0x2D];
+    u8 flags2D;
+    u8 pad2E[0x16];
+    s32 unk44;
+    s32 unk48;
+    u8 pad4C[0xFB0];
+    u8 bFFC;
+} MsaudioCtx;
+
+
 struct D_00006B80_s {
     u8 pad0[0x138];
     volatile u32 unk138;

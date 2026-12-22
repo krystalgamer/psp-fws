@@ -11,7 +11,7 @@ INCLUDE_ASM("nonmatchings/mgvideo", func_00000000);
 INCLUDE_ASM("nonmatchings/mgvideo", func_00000018);
 
 s32 func_00000028(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0) << 0x18) | (M2C_FIELD(arg0, u8 *, 1) << 0x10) | (M2C_FIELD(arg0, u8 *, 2) << 8) | M2C_FIELD(arg0, u8 *, 3);
+    return (((u8 *)arg0)[0] << 0x18) | (((u8 *)arg0)[1] << 0x10) | (((u8 *)arg0)[2] << 8) | ((u8 *)arg0)[3];
 }
 
 INCLUDE_ASM("nonmatchings/mgvideo", func_00000054);
@@ -634,9 +634,9 @@ INCLUDE_ASM("nonmatchings/mgvideo", func_00005770);
 INCLUDE_ASM("nonmatchings/mgvideo", func_000058B0);
 
 s32 func_0000595C(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 1;
-    M2C_FIELD(arg0, s8 *, 1) = 1;
-    M2C_FIELD(arg0, s8 *, 2) = 1;
+    ((s8 *)arg0)[0] = 1;
+    ((s8 *)arg0)[1] = 1;
+    ((s8 *)arg0)[2] = 1;
     memset(arg0 + 3, 0, 0xD);
     return 0;
 }

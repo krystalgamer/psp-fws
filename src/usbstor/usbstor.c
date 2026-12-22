@@ -1093,8 +1093,8 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001BB0);
 
 #if FW_VERSION < 201
 void func_00001BB0(void) {
-    M2C_FIELD(&D_000029F0, s32 *, 0) = (s32) (M2C_FIELD(&D_000029F0, s32 *, 0) | 4);
-    sceKernelSetEventFlag(M2C_FIELD(&D_000029F0, s32 *, 0x60), 4U);
+    ((UsbstorState *)&D_000029F0)->flags = (s32) (((UsbstorState *)&D_000029F0)->flags | 4);
+    sceKernelSetEventFlag(((UsbstorState *)&D_000029F0)->evFlagId, 4U);
 }
 #endif
 
@@ -1110,7 +1110,7 @@ void func_00001BE4(void) {
 #if FW_VERSION < 201
 void func_00001BEC(void *req)
 {
-    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+    s32 rc = ((UsbstorReqRaw *)req)->rc;
 
     if (rc < 0) {
         if (rc == -3) {
@@ -1129,7 +1129,7 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001BEC);
 #if FW_VERSION < 201
 void func_00001C50(void *req)
 {
-    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+    s32 rc = ((UsbstorReqRaw *)req)->rc;
 
     if (rc < 0) {
         if (rc == -3) {
@@ -1148,7 +1148,7 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001C50);
 #if FW_VERSION < 201
 void func_00001CB4(void *req)
 {
-    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+    s32 rc = ((UsbstorReqRaw *)req)->rc;
 
     if (rc < 0) {
         if (rc == -3) {
@@ -1167,7 +1167,7 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001CB4);
 #if FW_VERSION < 201
 void func_00001D18(void *req)
 {
-    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+    s32 rc = ((UsbstorReqRaw *)req)->rc;
 
     if (rc < 0) {
         if (rc == -3) {

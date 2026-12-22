@@ -4,6 +4,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct Umd9660Sub {
+    u8 pad0[0xC];
+    s32 unkC;
+} Umd9660Sub;
+
+typedef struct Umd9660Drive {
+    u8 pad0[0x64];
+    Umd9660Sub *sub;
+} Umd9660Drive;
+
+
 typedef s64 SceOff;
 typedef int SceMode;
 
