@@ -191,8 +191,6 @@ class VAlloc {
 public:
     ~VAlloc() {}
 };
-extern "C" void *func_00003F40(void *, const char *);
-extern "C" void *func_0000424C(void *, const char *, s32);
 class VStr {
 public:
     char *buf;
@@ -219,8 +217,8 @@ public:
     }
     ~Str_00003E3C();
     inline Str_00003E3C &operator=(const Str_00003E3C &o) { return *(Str_00003E3C *)&VStr::operator=(o); }
-    inline Str_00003E3C &operator=(const char *s) { return *(Str_00003E3C *)func_00003F40(this, s); }
-    inline Str_00003E3C &Assign(const char *s, s32 n) { return *(Str_00003E3C *)func_0000424C(this, s, n); }
+    Str_00003E3C &operator=(const char *s);
+    Str_00003E3C &Assign(const char *s, s32 n);
 };
 #endif
 
@@ -632,9 +630,6 @@ struct VCallback {
 
 #ifdef __cplusplus
 /* an array of VCallback (template instance; real class unknown) */
-class Arr_00004098;
-extern "C" void func_000042F8(Arr_00004098 *, s32);
-extern "C" void func_00004024(Arr_00004098 *, const VCallback &);
 class Arr_00004098 {
 public:
     VCallback *data;
@@ -664,8 +659,8 @@ public:
         return Iter(data + count);
     }
     void Clear();
-    inline void Reserve(s32 n) { func_000042F8(this, n); }
-    inline void PushBack(const VCallback &v) { func_00004024(this, v); }
+    void Reserve(s32 n);
+    void PushBack(const VCallback &v);
 };
 #endif
 
@@ -770,26 +765,20 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
-class VMap;
-extern "C" void *func_0000482C(void **);
-extern "C" s32 func_00004524(M2C_UNK, M2C_UNK);
-extern "C" VMapVal *func_00003E88(VMap *, const Str_00003E3C &);
-extern "C" VMapNode *func_000045F4(VMap *, const VMapPair &, bool *);
-extern "C" void func_00004864(void *, void *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    inline VMapNode *First() { return (VMapNode *)func_0000482C((void **)this); }
-    inline VMapNode *FindNode(const Str_00003E3C &key) { return (VMapNode *)func_00004524((M2C_UNK)this, (M2C_UNK)&key); }
+    VMapNode *First();
+    VMapNode *FindNode(const Str_00003E3C &key);
     void Clear();
     VMapIter Find(const Str_00003E3C &key) __asm__("func_000041D0");
     VMapIter End() {
         return VMapIter(0);
     }
-    inline VMapVal &operator[](const Str_00003E3C &key) { return *func_00003E88(this, key); }
-    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_000045F4(this, kv, inserted); }
-    inline void Rebalance(VMapNode *n) { func_00004864(this, n); }
+    VMapVal &operator[](const Str_00003E3C &key);
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
+    void Rebalance(VMapNode *n);
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
@@ -831,9 +820,6 @@ public:
 };
 }
 /* the pending opening-plugin calls (template instance; real class unknown) */
-class Arr_000040EC;
-extern "C" void func_000043B8(Arr_000040EC *, s32);
-extern "C" void func_00004140(Arr_000040EC *, const VOpenArg &);
 class Arr_000040EC {
 public:
     VOpenArg *data;
@@ -842,22 +828,20 @@ public:
     void Clear();
     VArrIter<VOpenArg> begin() const { return VArrIter<VOpenArg>(data); }
     VArrIter<VOpenArg> end() const { return VArrIter<VOpenArg>(data + count); }
-    inline void Reserve(s32 n) { func_000043B8(this, n); }
-    inline void PushBack(const VOpenArg &v) { func_00004140(this, v); }
+    void Reserve(s32 n);
+    void PushBack(const VOpenArg &v);
 };
 #endif
 
 #ifdef __cplusplus
 /* a growable array of Str_00003E3C (vector-like), real name unknown */
-extern "C" void func_00023CB8(s32, s32);
-extern "C" void func_00023C44(void *);
 class VStrArray {
 public:
     Str_00003E3C *data;
     s32 count;
     s32 capacity;
-    inline void Reserve(s32 n) { func_00023CB8((s32)this, n); }
-    inline void PopBack() { func_00023C44(this); }
+    void Reserve(s32 n);
+    void PopBack();
     void PushBack(const VStr &s);
 };
 #endif
@@ -1286,8 +1270,6 @@ typedef struct VmIface2BC4 {
 
 #ifdef __cplusplus
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
-extern "C" void func_0001CA20(s32);
-extern "C" s32 func_0000E770(s32, s32);
 struct VmMainC0 {
     s32 unk0;
     void *unk4;                 /* 0x7F800-byte buffer */
@@ -1305,8 +1287,8 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk20;
     paf::MiconRCPtr<Mp_000094E4> unk24;
     paf::MiconRCPtr<Mp_00009514> unk28;
-    inline void Reset() { func_0001CA20((s32)this); }
-    inline s32 GetFlag(s32 i) { return func_0000E770((s32)this, i); }
+    void Reset();
+    s32 GetFlag(s32 i);
 };
 typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 #endif

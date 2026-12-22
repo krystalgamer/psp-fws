@@ -1855,39 +1855,37 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C788);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C8D4);
 #endif
 
-extern "C" void func_0001CA20(s32 self_raw) {
-    VmMainC0 *self = (VmMainC0 *)self_raw;
+void VmMainC0::Reset() {
     s32 i;
 
-    self->unk0 = -1;
-    self->unk18 = 0;
-    self->unk1C = 0;
-    self->unk20 = 0;
-    self->unk24 = 0;
-    self->unk28 = 0;
+    unk0 = -1;
+    unk18 = 0;
+    unk1C = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
     for (i = 0; i < 6; i++) {
-        self->flags[i] = 0;
+        flags[i] = 0;
     }
 }
 
-extern "C" s32 func_0000E770(s32 self_raw, s32 i) {
-    VmMainC0 *self = (VmMainC0 *)self_raw;
+s32 VmMainC0::GetFlag(s32 i) {
     s32 r;
 
     switch (i) {
     case 0:
-        return self->flags[0];
+        return flags[0];
     case 1:
-        return self->flags[1];
+        return flags[1];
     case 2:
-        return self->flags[2];
+        return flags[2];
     case 4:
-        return self->flags[4];
+        return flags[4];
     case 5:
-        return self->flags[5];
+        return flags[5];
     case 6:
         r = 0;
-        if (self->GetFlag(0) && self->GetFlag(1) && self->GetFlag(2) && self->GetFlag(4) && self->GetFlag(5)) {
+        if (GetFlag(0) && GetFlag(1) && GetFlag(2) && GetFlag(4) && GetFlag(5)) {
             r = 1;
         }
         return r;

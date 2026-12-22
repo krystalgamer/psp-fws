@@ -235,41 +235,39 @@ void VStrArray::PushBack(const VStr &s_raw) {
     this->count++;
 }
 
-extern "C" void func_00023C44(void *self_raw) {
-    VStrArray *self = (VStrArray *)self_raw;
-    (self->data + self->count)[-1].~Str_00003E3C();
-    self->count--;
-    if (self->count < self->capacity - 20) {
-        self->Reserve(self->capacity - 10);
+void VStrArray::PopBack() {
+    (data + count)[-1].~Str_00003E3C();
+    count--;
+    if (count < capacity - 20) {
+        Reserve(capacity - 10);
     }
 }
 
 // symbol: func_00023CB8
 
-extern "C" void func_00023CB8(s32 self_raw, s32 n) {
-    VStrArray *self = (VStrArray *)self_raw;
-    if (self->data == 0) {
-        self->data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
-        self->capacity = n;
+void VStrArray::Reserve(s32 n) {
+    if (data == 0) {
+        data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
+        capacity = n;
         return;
     }
     Str_00003E3C *nd = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
-    for (s32 i = 0; i < self->count; i++) {
-        Str_00003E3C *src = &self->data[i];
+    for (s32 i = 0; i < count; i++) {
+        Str_00003E3C *src = &data[i];
         Str_00003E3C *p = &nd[i];
         if (p != 0) {
             new (p) Str_00003E3C(*src);
         }
     }
-    for (s32 i = 0; i < self->count; i++) {
-        self->data[i].~Str_00003E3C();
+    for (s32 i = 0; i < count; i++) {
+        data[i].~Str_00003E3C();
     }
     {
-        Str_00003E3C *old = self->data;
+        Str_00003E3C *old = data;
         sce_paf_private_free2(old);
     }
-    self->data = nd;
-    self->capacity = n;
+    data = nd;
+    capacity = n;
 }
 
 PageManager::~PageManager() {

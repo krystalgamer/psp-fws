@@ -1,1 +1,9 @@
 _ZTV11PageManager = 0x00031860;
+func_00003F40 = _ZN12Str_00003E3CaSEPKc;
+func_00004024 = _ZN12Arr_000040988PushBackERK9VCallback;
+func_00004140 = _ZN12Arr_000040EC8PushBackERKi;
+func_0000424C = _ZN12Str_00003E3C6AssignEPKci;
+func_000042F8 = _ZN12Arr_000040987ReserveEi;
+func_000043B8 = _ZN12Arr_000040EC7ReserveEi;
+func_00023C44 = _ZN9VStrArray7PopBackEv;
+_ZN9VStrArray7ReserveEi = func_00023CB8;
