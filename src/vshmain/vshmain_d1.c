@@ -116,17 +116,17 @@ struct VshDateFmt {
     s32 date;
     s32 time;
 };
-extern VshDateFmt g_VshDateFmt __asm__("PRX_ZERO");
 
 void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     u16 buf[100];
     paf::DateTime now = paf::DateTime::Now();
     const u16 *fmt = D_0002AD80;
+    VshDateFmt *df = (VshDateFmt *) &PRX_ZERO;
 
-    switch (g_VshDateFmt.time) {
+    switch (df->time) {
     case 0:
     case 1:
-        switch (g_VshDateFmt.date) {
+        switch (df->date) {
         case 0:
             fmt = D_0002ADBC;
             break;
@@ -136,7 +136,7 @@ void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
         }
         break;
     case 2:
-        switch (g_VshDateFmt.date) {
+        switch (df->date) {
         case 0:
             fmt = D_0002AD84;
             break;
