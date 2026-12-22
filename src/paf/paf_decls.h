@@ -1180,7 +1180,7 @@ public:
 };
 class psjsstring;
 extern "C" {
-void func_00034394(psjsstring *, int);
+psjsstring *func_00034394(psjsstring *, int);
 void func_00031D4C(void *arg0);
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
 extern const u16 D_00138960[];
