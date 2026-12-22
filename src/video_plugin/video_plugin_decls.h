@@ -363,6 +363,9 @@ public:
     volatile bool m40;
     s32 m44;
     Class_00042738();
+#else
+    u8 pad4[0x40];
+    s32 m44;
 #endif
     virtual ~Class_00042738();
 };
@@ -1868,6 +1871,66 @@ typedef struct VideoThumbCtx {
     u8 pad18[0xC + LAYOUT_103_M4];
     paf::PhWidget *plane;
 } VideoThumbCtx;
+
+typedef struct VideoPlayerCtrl {
+    u8 pad0[8];
+    void **iface08;
+    u8 padC[8];
+    s32 unk14;
+    u8 pad18[8];
+    u8 unk20;
+    u8 pad21[7];
+    s8 unk28;
+    u8 pad29[0xB];
+    u8 unk34;
+    u8 unk35;
+    u8 pad36;
+    u8 unk37;
+    s32 unk38;
+    u8 pad3C[4 + LAYOUT_150_P4];
+    s32 unk40;
+    s8 unk44;
+    u8 pad45[3];
+    s32 unk48;
+    s32 unk4C;
+} VideoPlayerCtrl;
+
+typedef struct VideoOsdCtrl {
+    VideoPluginVt *vt;
+    paf::View *view;
+    s32 unk08;
+    void *page;
+    u8 unk10;
+    u8 pad11[0xF];
+    VideoDispRect *dispRect;
+    VideoPlayerCtrl *player;
+    s32 unk28;
+    VideoStateObj *unk2C;
+    s32 unk30;
+#if FW_VERSION < 260
+    s8 unk34;
+    s8 unk35;
+    s8 unk36;
+    u8 pad37;
+    s32 unk38;
+#else
+    s32 unk38;
+#endif
+} VideoOsdCtrl;
+
+typedef struct VideoPageObj {
+    VideoPluginVt *vt;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    u8 unk10;
+    u8 pad11[3];
+    paf::PhWidget *unk14;
+    u8 pad18[8];
+    paf::PhWidget *unk20;
+    s32 unk24;
+    s32 unk28;
+} VideoPageObj;
 #endif
 
 #ifdef __cplusplus
@@ -2914,7 +2977,11 @@ extern s32 D_00045A60;
 extern u8 D_00045A70;
 extern s32 D_00045A74;
 extern s32 D_00045A78;
+#ifdef __cplusplus
+extern VideoPageObj *D_00045A80;
+#else
 extern void *D_00045A80;
+#endif
 extern void *D_00045A84;
 extern s32 D_00045A88;
 extern s32 D_00045A8C;
@@ -2925,12 +2992,21 @@ extern s32 D_00045AA0;
 extern s32 D_00045AA4;
 extern s32 D_00045AA8;
 extern s32 D_00045AAC;
+#ifdef __cplusplus
+extern VideoPageObj *D_00045AB0;
+#else
 extern void *D_00045AB0;
+#endif
 extern s32 D_00045AB4;
 extern s32 D_00045AB8;
 extern s32 D_00045ABC;
+#ifdef __cplusplus
+extern VideoPageObj *D_00045B00;
+extern VideoOsdCtrl *D_00045B04;
+#else
 extern void *D_00045B00;
 extern s32 D_00045B04;
+#endif
 extern s32 D_00045B40;
 extern s32 D_00045B60;
 extern void *D_00045B78;
@@ -3239,11 +3315,15 @@ s32 func_0000BDA0(s32);
 void func_0000BDFC(s32 arg0, s32 arg1);
 s32 func_0000BE4C(s32, s32, s32);
 s32 func_0000BF00(s32 arg0);
-void func_0000C38C(void *arg0);
-void func_0000C3CC(void *arg0);
+#ifdef __cplusplus
+void func_0000C38C(VideoPlayerCtrl *arg0);
+void func_0000C3CC(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000C6DC(VideoStateObj *arg0, s32 * arg1);
 void func_0000C780(VideoStateObj *arg0, s32 arg1);
-s32 func_0000C7A0(void *arg0);
+#ifdef __cplusplus
+s32 func_0000C7A0(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000CA70(s32, s32);
 s32 func_0000CE60(s32, M2C_UNK);
 s32 func_0000CFB0(s32, u8);
@@ -3258,7 +3338,9 @@ void func_0000D464(s32 arg0, s32 arg1);
 s32 func_0000D484(s32 arg0);
 s32 func_0000D48C(s32 self);
 s32 func_0000D4C8(s32 self);
-void func_0000D56C(void *arg0);
+#ifdef __cplusplus
+void func_0000D56C(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000D650(s32 arg0);
 #if FW_VERSION == 100
 void func_0000D6FC(s32);
@@ -3266,8 +3348,10 @@ void func_0000D6FC(s32);
 s32 func_0000D6FC(s32);
 #endif
 s32 func_0000D7FC(s32);
-void func_0000D8C0(void *arg0);
-void func_0000D8CC(void *arg0);
+#ifdef __cplusplus
+void func_0000D8C0(VideoPlayerCtrl *arg0);
+void func_0000D8CC(VideoPlayerCtrl *arg0);
+#endif
 void func_0000D8D4(VideoStateObj *arg0);
 void func_0000D980(void **, M2C_UNK);
 void func_0000DBAC(s32, M2C_UNK);
@@ -3278,14 +3362,18 @@ void func_0000E170(s32);
 s32 func_0000E2B4(s32, s32, s32);
 s32 func_0000E3B0(s32, s32, s32, s32);
 s32 func_0000E420(s32, s32, s32);
-void func_0000E62C(void *arg0);
-void func_0000E770(void *arg0);
+#ifdef __cplusplus
+void func_0000E62C(VideoPlayerCtrl *arg0);
+void func_0000E770(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000E84C(s32);
 s32 func_0000E8E8(s32 arg0);
 s32 func_0000E92C(VideoStateObj *arg0);
 void func_0000E9D0(s32 a0, s32 a1);
 void func_0000EA48(s32, s32);
-u8 func_0000EAAC(void *arg0);
+#ifdef __cplusplus
+u8 func_0000EAAC(VideoPlayerCtrl *arg0);
+#endif
 extern "C" void func_0000EB68(u8 *a);
 s32 func_0000EC0C(s32 arg0);
 s32 func_0000EC50(s32 arg0, s32 arg1);
@@ -3294,9 +3382,11 @@ s32 func_0000ECF8(VideoStateObj *arg0);
 s32 func_0000ED38(s32 arg0);
 s32 func_0000ED7C(s32 arg0);
 s32 func_0000EDAC(VideoStateObj *arg0);
-u8 func_0000EDC0(void *arg0);
-u8 func_0000EDC8(void *arg0);
-u8 func_0000EDD0(void *arg0);
+#ifdef __cplusplus
+u8 func_0000EDC0(VideoPlayerCtrl *arg0);
+u8 func_0000EDC8(VideoPlayerCtrl *arg0);
+u8 func_0000EDD0(VideoPlayerCtrl *arg0);
+#endif
 void func_0000F420(s32 arg0);
 s32 func_0000F5B8(VideoStateObj *arg0);
 void func_0000F5C0(VideoStateObj *arg0);
@@ -3360,8 +3450,10 @@ void func_00011BDC(s32 arg0);
 s32 func_00011C64(VideoStateObj *arg0);
 void func_00011CA8(void);
 s32 func_00011DE8(s32 arg0);
-s32 func_00012394(s32 arg0);
-void func_00012934(s32 arg0, VideoStateObj *arg1, void * arg2);
+#ifdef __cplusplus
+s32 func_00012394(VideoOsdCtrl *arg0);
+void func_00012934(s32 arg0, VideoStateObj *arg1, VideoOsdCtrl *arg2);
+#endif
 #if FW_VERSION == 100
 void func_00012BF4(s32 obj, s32 arg1);
 #else
