@@ -5,52 +5,46 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void func_000101EC(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_000101EC(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *right = node->right;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = right->left;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 8);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(temp_v1, M2C_UNK **, 4) = arg1;
-    M2C_FIELD(arg1, M2C_UNK **, 8) = temp_v0;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = right;
+    right->left = node;
+    node->right = child;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = right;
+    } else if (parent->left == node) {
+        parent->left = right;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = right;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    right->parent = parent;
 }
 
-void func_0001022C(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0001022C(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *left = node->left;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = left->right;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 4);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(arg1, M2C_UNK **, 4) = temp_v0;
-    M2C_FIELD(temp_v1, M2C_UNK **, 8) = arg1;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = left;
+    node->left = child;
+    left->right = node;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = left;
+    } else if (parent->left == node) {
+        parent->left = left;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = left;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    left->parent = parent;
 }
 
 void func_00010700(void) {
@@ -1524,7 +1518,7 @@ struct RbTree_13BF8 {
 
 extern "C" M2C_UNK func_00013BF8(s32 tree_) {
     RbTree_13BF8 *tree = (RbTree_13BF8 *) tree_;
-    RbNode_13BF8 *n = (RbNode_13BF8 *) func_00013570((void **) tree);
+    RbNode_13BF8 *n = (RbNode_13BF8 *) func_00013570((PafRbNode **) tree);
     while (n != 0) {
         if (n->left != 0) {
             n = n->left;
@@ -1548,28 +1542,24 @@ extern "C" M2C_UNK func_00013BF8(s32 tree_) {
     tree->count = 0;
 }
 
-void *func_00013570(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+PafRbNode *func_00013570(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        res = node;
     }
-    return var_v0;
+    return res;
 }
 
 Class_0016F3B8::Class_0016F3B8(char *c) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(c) {

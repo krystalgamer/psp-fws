@@ -204,75 +204,63 @@ s32 func_0000D7EC(s32 *arg0) {
     return var_v0;
 }
 
-void *func_0000D824(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+PafRbNode *func_0000D824(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        res = node;
     }
-    return var_v0;
+    return res;
 }
 
-void *func_0000D85C(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+PafRbNode *func_0000D85C(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        res = node;
     }
-    return var_v0;
+    return res;
 }
 
-void *func_0000D894(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+PafRbNode *func_0000D894(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        res = node;
     }
-    return var_v0;
+    return res;
 }
 #endif

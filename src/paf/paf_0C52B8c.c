@@ -748,7 +748,7 @@ extern "C" void func_0006E2D8(RbTree_6E2D8 *tree, RbNode_6E2D8 *x, RbNode_6E2D8 
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0006E630((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0006E630((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_6E2D8 *wl = w->left;
@@ -759,14 +759,14 @@ extern "C" void func_0006E2D8(RbTree_6E2D8 *tree, RbNode_6E2D8 *x, RbNode_6E2D8 
                 if (wr == 0 || wr->color == 0) {
                     if (wl != 0) wl->color = 0;
                     w->color = 1;
-                    func_0006E670((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0006E670((PafRbNode **) tree, (PafRbNode *) w);
                     w = wl;
                     wr = w->right;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (wr != 0) wr->color = 0;
-                func_0006E630((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0006E630((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 break;
             }
@@ -775,7 +775,7 @@ extern "C" void func_0006E2D8(RbTree_6E2D8 *tree, RbNode_6E2D8 *x, RbNode_6E2D8 
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0006E670((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0006E670((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_6E2D8 *wr2;
@@ -789,13 +789,13 @@ extern "C" void func_0006E2D8(RbTree_6E2D8 *tree, RbNode_6E2D8 *x, RbNode_6E2D8 
                 if (w->left == 0 || w->left->color == 0) {
                     if (wr2 != 0) wr2->color = 0;
                     w->color = 1;
-                    func_0006E630((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0006E630((PafRbNode **) tree, (PafRbNode *) w);
                     w = wr2;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (w->left != 0) w->left->color = 0;
-                func_0006E670((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0006E670((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 p = 0;
             }

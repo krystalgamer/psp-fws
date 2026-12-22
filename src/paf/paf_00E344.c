@@ -10,100 +10,88 @@
 extern "C" s32 func_00034880(s32, s32, s32 *);
 
 #if FW_VERSION == 100
-void func_0000E344(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0000E344(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *right = node->right;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = right->left;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 8);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(temp_v1, M2C_UNK **, 4) = arg1;
-    M2C_FIELD(arg1, M2C_UNK **, 8) = temp_v0;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = right;
+    right->left = node;
+    node->right = child;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = right;
+    } else if (parent->left == node) {
+        parent->left = right;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = right;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    right->parent = parent;
 }
 
-void func_0000E384(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0000E384(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *left = node->left;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = left->right;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 4);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(arg1, M2C_UNK **, 4) = temp_v0;
-    M2C_FIELD(temp_v1, M2C_UNK **, 8) = arg1;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = left;
+    node->left = child;
+    left->right = node;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = left;
+    } else if (parent->left == node) {
+        parent->left = left;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = left;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    left->parent = parent;
 }
 
-void func_0000E3C4(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0000E3C4(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *right = node->right;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = right->left;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 8);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(temp_v1, M2C_UNK **, 4) = arg1;
-    M2C_FIELD(arg1, M2C_UNK **, 8) = temp_v0;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = right;
+    right->left = node;
+    node->right = child;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = right;
+    } else if (parent->left == node) {
+        parent->left = right;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = right;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    right->parent = parent;
 }
 
-void func_0000E404(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0000E404(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *left = node->left;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = left->right;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 4);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(arg1, M2C_UNK **, 4) = temp_v0;
-    M2C_FIELD(temp_v1, M2C_UNK **, 8) = arg1;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = left;
+    node->left = child;
+    left->right = node;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = left;
+    } else if (parent->left == node) {
+        parent->left = left;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = left;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    left->parent = parent;
 }
 
 paf::PhEvent::~PhEvent() {
@@ -1002,7 +990,7 @@ extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p)
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_000101EC((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_000101EC((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_FE94 *wl = w->left;
@@ -1013,14 +1001,14 @@ extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p)
                 if (wr == 0 || wr->color == 0) {
                     if (wl != 0) wl->color = 0;
                     w->color = 1;
-                    func_0001022C((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0001022C((PafRbNode **) tree, (PafRbNode *) w);
                     w = wl;
                     wr = w->right;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (wr != 0) wr->color = 0;
-                func_000101EC((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_000101EC((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 break;
             }
@@ -1029,7 +1017,7 @@ extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p)
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0001022C((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0001022C((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_FE94 *wr2;
@@ -1043,13 +1031,13 @@ extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p)
                 if (w->left == 0 || w->left->color == 0) {
                     if (wr2 != 0) wr2->color = 0;
                     w->color = 1;
-                    func_000101EC((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_000101EC((PafRbNode **) tree, (PafRbNode *) w);
                     w = wr2;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (w->left != 0) w->left->color = 0;
-                func_0001022C((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0001022C((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 p = 0;
             }

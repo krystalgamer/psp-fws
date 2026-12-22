@@ -54,7 +54,7 @@ extern "C" void func_0000D3CC(RbTree_D3CC *tree, RbNode_D3CC *x, RbNode_D3CC *p)
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0000DC60((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000DC60((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_D3CC *wl = w->left;
@@ -65,14 +65,14 @@ extern "C" void func_0000D3CC(RbTree_D3CC *tree, RbNode_D3CC *x, RbNode_D3CC *p)
                 if (wr == 0 || wr->color == 0) {
                     if (wl != 0) wl->color = 0;
                     w->color = 1;
-                    func_0000DCA0((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0000DCA0((PafRbNode **) tree, (PafRbNode *) w);
                     w = wl;
                     wr = w->right;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (wr != 0) wr->color = 0;
-                func_0000DC60((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000DC60((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 break;
             }
@@ -81,7 +81,7 @@ extern "C" void func_0000D3CC(RbTree_D3CC *tree, RbNode_D3CC *x, RbNode_D3CC *p)
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0000DCA0((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000DCA0((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_D3CC *wr2;
@@ -95,13 +95,13 @@ extern "C" void func_0000D3CC(RbTree_D3CC *tree, RbNode_D3CC *x, RbNode_D3CC *p)
                 if (w->left == 0 || w->left->color == 0) {
                     if (wr2 != 0) wr2->color = 0;
                     w->color = 1;
-                    func_0000DC60((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0000DC60((PafRbNode **) tree, (PafRbNode *) w);
                     w = wr2;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (w->left != 0) w->left->color = 0;
-                func_0000DCA0((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000DCA0((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 p = 0;
             }

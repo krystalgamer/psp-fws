@@ -4,6 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct PafRbNode {
+    struct PafRbNode *parent;
+    struct PafRbNode *left;
+    struct PafRbNode *right;
+} PafRbNode;
+
 #ifdef __cplusplus
 #ifndef PAF_PHEVENT_INLINE_DTOR
 #define PAF_PHEVENT_OUTLINE_DTOR 1
@@ -7320,7 +7326,7 @@ void func_00002000(void);
 s32 func_0000202C(s32, s32);
 s32 func_000022F0(s32, s32, s32);
 void func_000024CC(void *arg0, void *arg1);
-void *func_00002578(void **arg0);
+PafRbNode *func_00002578(PafRbNode **root);
 s32 func_000025BC(s32, s32, s32);
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_00002AE4(s32, s32);
@@ -7448,17 +7454,17 @@ M2C_UNK func_0000D2DC(...);
 #endif
 s32 func_0000D4EC(M2C_UNK, M2C_UNK);
 s32 func_0000D7EC(s32 *arg0);
-void *func_0000D824(void **arg0);
-void *func_0000D85C(void **arg0);
-void *func_0000D894(void **arg0);
+PafRbNode *func_0000D824(PafRbNode **root);
+PafRbNode *func_0000D85C(PafRbNode **root);
+PafRbNode *func_0000D894(PafRbNode **root);
 s32 func_0000DA24(s32, s32);
 M2C_UNK func_0000DB08(s32, void *);
 s32 func_0000DD88(s32, s32);
 M2C_UNK func_0000DE6C(s32, void *);
-void func_0000E344(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0000E384(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0000E3C4(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0000E404(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0000E344(PafRbNode **root, PafRbNode *node);
+void func_0000E384(PafRbNode **root, PafRbNode *node);
+void func_0000E3C4(PafRbNode **root, PafRbNode *node);
+void func_0000E404(PafRbNode **root, PafRbNode *node);
 void func_0000E9CC(void *arg0);
 void func_0000E9D4(M2C_UNK **arg0);
 void func_0000E9E4(M2C_UNK **arg0);
@@ -7483,8 +7489,8 @@ s32 *func_0000FDA4(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_0000FDDC(M2C_UNK, M2C_UNK);
 s32 func_0000FF94(s32, s32);
 M2C_UNK func_000100A4(s32, void *);
-void func_000101EC(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0001022C(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_000101EC(PafRbNode **root, PafRbNode *node);
+void func_0001022C(PafRbNode **root, PafRbNode *node);
 s32 func_00010364(s32 *arg0);
 s32 func_0001039C(void *arg0);
 s32 *func_000103D4(s32 arg0);
@@ -7575,7 +7581,7 @@ s32 func_0001320C(void);
 s32 func_000132F4(s32 arg0, s32 arg1);
 s32 func_00013308(s32 arg0, s32 arg1);
 M2C_UNK *func_0001333C(void);
-void *func_00013570(void **arg0);
+PafRbNode *func_00013570(PafRbNode **root);
 s32 func_00013BCC(u32 arg0);
 M2C_UNK func_00013BF8(s32);
 s32 func_00013DC8(s32 arg0, s32 arg1);
@@ -7713,10 +7719,10 @@ void func_0002CC34(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
 void func_0002CC74(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0002CC90(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0002CCAC(u32 arg0);
-void func_0002CCB4(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0002CCB4(PafRbNode **root, PafRbNode *node);
 void func_0002CCC8(void* arg0);
 void func_0002CCE4(u32 arg0);
-void func_0002CCF4(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0002CCF4(PafRbNode **root, PafRbNode *node);
 void func_0002CD00(void* arg0);
 void func_0002CD1C(u32 arg0);
 void func_0002CD38(void* arg0);
@@ -8278,9 +8284,9 @@ M2C_UNK func_0006D55C(s32);
 s32 func_0006D618(s32 arg0, s32 arg1);
 void *func_0006D680(s32);
 s32 func_0006DAD8(s32);
-void func_0006E630(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0006E670(M2C_UNK **arg0, M2C_UNK *arg1);
-void *func_0006E798(void **arg0);
+void func_0006E630(PafRbNode **root, PafRbNode *node);
+void func_0006E670(PafRbNode **root, PafRbNode *node);
+PafRbNode *func_0006E798(PafRbNode **root);
 #ifdef __cplusplus
 M2C_UNK func_0006F340(...);
 #endif

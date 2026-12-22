@@ -399,7 +399,7 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0000FB08((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000FB08((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_F7B0 *wl = w->left;
@@ -410,14 +410,14 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
                 if (wr == 0 || wr->color == 0) {
                     if (wl != 0) wl->color = 0;
                     w->color = 1;
-                    func_0000FB48((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0000FB48((PafRbNode **) tree, (PafRbNode *) w);
                     w = wl;
                     wr = w->right;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (wr != 0) wr->color = 0;
-                func_0000FB08((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000FB08((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 break;
             }
@@ -426,7 +426,7 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_0000FB48((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000FB48((PafRbNode **) tree, (PafRbNode *) p);
                 continue;
             }
             RbNode_F7B0 *wr2;
@@ -440,13 +440,13 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
                 if (w->left == 0 || w->left->color == 0) {
                     if (wr2 != 0) wr2->color = 0;
                     w->color = 1;
-                    func_0000FB08((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_0000FB08((PafRbNode **) tree, (PafRbNode *) w);
                     w = wr2;
                 }
                 w->color = p->color;
                 p->color = 0;
                 if (w->left != 0) w->left->color = 0;
-                func_0000FB48((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_0000FB48((PafRbNode **) tree, (PafRbNode *) p);
                 x = tree->root;
                 p = 0;
             }
@@ -466,52 +466,46 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F994);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0000FB08(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0000FB08(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *right = node->right;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = right->left;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 8);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(temp_v1, M2C_UNK **, 4) = arg1;
-    M2C_FIELD(arg1, M2C_UNK **, 8) = temp_v0;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = right;
+    right->left = node;
+    node->right = child;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = right;
+    } else if (parent->left == node) {
+        parent->left = right;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = right;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    right->parent = parent;
 }
 
-void func_0000FB48(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0000FB48(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *left = node->left;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = left->right;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 4);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(arg1, M2C_UNK **, 4) = temp_v0;
-    M2C_FIELD(temp_v1, M2C_UNK **, 8) = arg1;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = left;
+    node->left = child;
+    left->right = node;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = left;
+    } else if (parent->left == node) {
+        parent->left = left;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = left;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    left->parent = parent;
 }
 
 void func_0000FB88(void *arg0, void *arg1) {
@@ -531,28 +525,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FBCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FBE8);
 
-void *func_0000FC80(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+PafRbNode *func_0000FC80(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        res = node;
     }
-    return var_v0;
+    return res;
 }
 #endif
 
@@ -1091,28 +1081,24 @@ s32 func_00012DA8(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012DC4);
 
-void *func_00012E8C(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+PafRbNode *func_00012E8C(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        res = node;
     }
-    return var_v0;
+    return res;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012EC4);
@@ -2740,52 +2726,46 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C278);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C45C);
 
-void func_0002C5D0(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0002C5D0(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *right = node->right;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = right->left;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 8);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(temp_v1, M2C_UNK **, 4) = arg1;
-    M2C_FIELD(arg1, M2C_UNK **, 8) = temp_v0;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = right;
+    right->left = node;
+    node->right = child;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = right;
+    } else if (parent->left == node) {
+        parent->left = right;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = right;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    right->parent = parent;
 }
 
-void func_0002C610(M2C_UNK **arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_0002C610(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *left = node->left;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = left->right;
 
-    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 4);
-    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
-    M2C_FIELD(arg1, M2C_UNK **, 4) = temp_v0;
-    M2C_FIELD(temp_v1, M2C_UNK **, 8) = arg1;
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    node->parent = left;
+    node->left = child;
+    left->right = node;
+    if (child != NULL) {
+        child->parent = node;
     }
-    if (temp_a2 == NULL) {
-        *arg0 = temp_v1;
-    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
-        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    if (parent == NULL) {
+        *root = left;
+    } else if (parent->left == node) {
+        parent->left = left;
     } else {
-        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+        parent->right = left;
     }
-    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+    left->parent = parent;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C650);

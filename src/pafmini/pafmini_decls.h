@@ -4,6 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct PafRbNode {
+    struct PafRbNode *parent;
+    struct PafRbNode *left;
+    struct PafRbNode *right;
+} PafRbNode;
+
 #ifdef __cplusplus
 #ifndef PAF_PHEVENT_INLINE_DTOR
 #define PAF_PHEVENT_OUTLINE_DTOR 1
@@ -5210,7 +5216,7 @@ s32 func_00002464(s32, s32);
 void func_000024F0(void);
 #endif
 void func_000025CC(void *arg0, void *arg1);
-void *func_00002678(void **arg0);
+PafRbNode *func_00002678(PafRbNode **root);
 s32 func_000026BC(s32, s32, s32);
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00002F1C(s32, s32);
@@ -5349,17 +5355,17 @@ void func_0000CC38(struct Unk_func_0000CC38_0 *arg0);
 void func_0000CC8C(struct Unk_func_0000CC8C_0 *arg0);
 void func_0000CDBC(void *);
 s32 func_0000D108(s32 *arg0);
-void *func_0000D140(void **arg0);
-void *func_0000D178(void **arg0);
-void *func_0000D1B0(void **arg0);
+PafRbNode *func_0000D140(PafRbNode **root);
+PafRbNode *func_0000D178(PafRbNode **root);
+PafRbNode *func_0000D1B0(PafRbNode **root);
 void func_0000D2D0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_0000D644(void *);
-void func_0000DC60(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0000DC60(PafRbNode **root, PafRbNode *node);
 void func_0000DC68(u32, u32);
-void func_0000DCA0(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0000DCE0(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0000DCA0(PafRbNode **root, PafRbNode *node);
+void func_0000DCE0(PafRbNode **root, PafRbNode *node);
 void func_0000DD14(void);
-void func_0000DD20(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0000DD20(PafRbNode **root, PafRbNode *node);
 void func_0000DD34(void);
 s32 *func_0000DD54(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0000DDF4(s32 arg0, s32 arg1);
@@ -5391,8 +5397,8 @@ s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000F2D0(s32 *arg0, s32 arg1, s32 *arg2);
 s32 func_0000F458(s32 arg0, const char *name, s32 *out);
 s32 func_0000F464(s32, s32);
-void func_0000FB08(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0000FB48(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0000FB08(PafRbNode **root, PafRbNode *node);
+void func_0000FB48(PafRbNode **root, PafRbNode *node);
 void func_0000FB88(void *arg0, void *arg1);
 void func_0000FBA4(void *arg0);
 void func_0000FBB0(void *arg0);
@@ -5402,7 +5408,7 @@ void func_0000FBE8(void *);
 #else
 void func_0000FBE8(void);
 #endif
-void *func_0000FC80(void **arg0);
+PafRbNode *func_0000FC80(PafRbNode **root);
 s32 func_0000FCB8(void *arg0);
 s32 *func_0000FCF0(void);
 s32 func_0000FF30(s32, s32, s32, s32, s32);
@@ -5480,7 +5486,7 @@ s32 func_00012A94(struct Unk_func_00012A94_0 *arg0, s32 arg1);
 s32 func_00012DA8(void *arg0);
 void func_00012DC4(s32);
 s32 func_00012E6C(s32 arg0);
-void *func_00012E8C(void **arg0);
+PafRbNode *func_00012E8C(PafRbNode **root);
 s32 func_00012F40(struct Unk_func_00012F40_0 *arg0);
 s32 func_00012F9C(s32 arg0, s32 arg1);
 s32 func_00012FB0(s32 arg0, s32 arg1);
@@ -5829,8 +5835,8 @@ PSJSValue *func_0002BCCC(void *, psjsname const *);
 int func_0002BD94(void *, psjsname const &);
 #endif
 void func_0002BEAC(s32 arg0, void *arg1);
-void func_0002C5D0(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0002C610(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0002C5D0(PafRbNode **root, PafRbNode *node);
+void func_0002C610(PafRbNode **root, PafRbNode *node);
 void func_0002C650(void *arg0);
 s32 func_0002C7F0(s32 arg0, s32 arg1);
 s32 func_0002C804(s32 arg0, s32 arg1);
@@ -6399,14 +6405,14 @@ void func_0005913C(void);
 void func_0005976C(void *, int);
 s32 func_00059A5C(s32);
 void func_00059AB4(void *, int);
-void func_0005A5B4(M2C_UNK **arg0, M2C_UNK *arg1);
-void func_0005A5F4(M2C_UNK **arg0, M2C_UNK *arg1);
+void func_0005A5B4(PafRbNode **root, PafRbNode *node);
+void func_0005A5F4(PafRbNode **root, PafRbNode *node);
 #if FW_VERSION == 100
 void func_0005A694(void *);
 #else
 void func_0005A694(void);
 #endif
-void *func_0005A71C(void **arg0);
+PafRbNode *func_0005A71C(PafRbNode **root);
 #if FW_VERSION == 100
 void func_0005A8BC(s32, s32);
 #else
