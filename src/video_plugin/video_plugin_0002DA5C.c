@@ -1293,7 +1293,58 @@ extern "C" void func_000301A4(u8 *self, vec4 *v) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000301A4);
 #endif
 
+#if FW_VERSION == 100
+struct Obj30294 {
+    u8 pad0[0xF0];
+    u8 sF0[0x334];
+    u8 s424[0x1A0];
+    s32 f5C4;
+    s32 f5C8;
+    void *f5CC;
+    void *f5D0;
+    void *f5D4;
+    void *f5D8;
+    void *f5DC;
+    void *f5E0;
+    void *f5E4;
+    void *f5E8;
+};
+
+extern "C" s32 func_00030294(s32 self_v, s32 surf_v, s32 mode) {
+    Obj30294 *self = (Obj30294 *)self_v;
+    paf::Surface **surf = (paf::Surface **)surf_v;
+    if (mode == 0) {
+        func_00004FD4((s32)self->sF0, (s32)*surf);
+    } else if (mode == 2) {
+        func_00004FD4((s32)self->s424, (s32)*surf);
+        u32 p = (u32)(*surf)->Lock();
+        if (p == 0) {
+            return 0;
+        }
+        if ((p & 0xF) != 0) {
+            p = (p - (p & 0xF)) + 0x10;
+        }
+        self->f5CC = (void *)p;
+        p += 0x15900;
+        self->f5D0 = (void *)p;
+        p += 0x14A00;
+        self->f5DC = (void *)p;
+        p += 0xAC80;
+        self->f5E0 = (void *)p;
+        self->f5D4 = self->f5CC;
+        self->f5D8 = self->f5D0;
+        self->f5E4 = self->f5DC;
+        self->f5E8 = self->f5E0;
+        paf::Surface *s = *surf;
+        self->f5C4 = 1;
+        self->f5C8 = 1;
+        s->Unlock();
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030294);
+#endif
 
 #if FW_VERSION == 100
 struct C3049C;
