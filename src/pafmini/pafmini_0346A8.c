@@ -4805,13 +4805,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6741C662);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void paf::MessageBox::SetColor(float r, float g, float b, float a) {
-    s32 p = *(s32 *) ((u8 *) this + 0x88);
+    paf::PhWidget *p = *(paf::PhWidget **) ((u8 *) this + 0x88);
 
-    if (p != 0) {
+    if (__builtin_expect(p != 0, 0)) {
         vec4 color(r, g, b, a);
 
-        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x50)(p, color);
-        ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
+        p->SetColor(color);
     }
 }
 #endif
@@ -6261,12 +6260,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11UpdateStateEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void paf::PhWidget::DrawThis() {
-    if (*((u8 *) this + 0x1FE) != 0) {
-        s32 p = *(s32 *) ((u8 *) this + 0x1E8);
-
-        if (p != 0) {
-            M2C_FIELD(*(void **) p, void (**)(s32), 0x8C)(p);
-            *(s32 *) ((u8 *) this + 0x204) &= ~4;
+    if (unk1FE != 0) {
+        if (appear != 0) {
+            appear->Draw();
+            unk204 &= ~4;
         }
     }
 }
@@ -6349,12 +6346,9 @@ void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
 }
 
 void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
-    s32 p;
-
-    *(vec4 *) ((u8 *) this + 0x320) = size;
-    p = *(s32 *) ((u8 *) this + 0x1E8);
-    if (p != 0) {
-        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x6C)(p, size);
+    *(vec4 *) &unk320 = size;
+    if (appear != 0) {
+        appear->SetSize(size);
     }
 }
 
@@ -6453,231 +6447,166 @@ int paf::PhWidget::SetTimeout(int id, float t, void (*cb)(paf::PhWidget*, paf::P
 
 int paf::PhWidget::SetStyle(int id, bool v) {
     int r = 0;
-    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, int (**)(s32, int, bool), 0x2C)(p, id, v);
+    if (appear != 0) {
+        r = appear->SetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::SetStyle(int cxxp1, int cxxp2) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::SetStyle(int id, int v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32), 0x30)(p, a1, a2);
+    if (appear != 0) {
+        r = appear->SetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::SetStyle(int cxxp1, float cxxp2) {
-    s32 self = (s32) this;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::SetStyle(int id, float v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32), 0x34)(p);
+    if (appear != 0) {
+        r = appear->SetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::SetStyle(int cxxp1, vec4 const& cxxp2) {
-    s32 self = (s32) this;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::SetStyle(int id, vec4 const& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32), 0x38)(p);
+    if (appear != 0) {
+        r = appear->SetStyle(id, v);
     }
     return r;
 }
 
 int paf::PhWidget::SetStyle(int id, int s, bool v) {
     int r = 0;
-    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, int (**)(s32, int, int, bool), 0x3C)(p, id, s, v);
+    if (appear != 0) {
+        r = appear->SetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, int cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    s32 a3 = (s32) cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::SetStyle(int id, int s, int v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, s32), 0x40)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->SetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, float cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    float a3 = (float) cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::SetStyle(int id, int s, float v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, float), 0x44)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->SetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, vec4 const& cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    void * a3 = (void *) &cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::SetStyle(int id, int s, vec4 const& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, void *), 0x48)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->SetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, bool& cxxp2) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    bool * a2 = (bool *) &cxxp2;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, bool& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, bool *), 0x4C)(p, a1, a2);
+    if (appear != 0) {
+        r = appear->GetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, int& cxxp2) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 * a2 = (s32 *) &cxxp2;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, int& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32 *), 0x50)(p, a1, a2);
+    if (appear != 0) {
+        r = appear->GetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, float& cxxp2) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    float * a2 = (float *) &cxxp2;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, float& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, float *), 0x54)(p, a1, a2);
+    if (appear != 0) {
+        r = appear->GetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, vec4& cxxp2) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    void * a2 = (void *) &cxxp2;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, vec4& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, void *), 0x58)(p, a1, a2);
+    if (appear != 0) {
+        r = appear->GetStyle(id, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, bool& cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    bool * a3 = (bool *) &cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, int s, bool& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, bool *), 0x5C)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->GetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, int& cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    s32 * a3 = (s32 *) &cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, int s, int& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, s32 *), 0x60)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->GetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, float& cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    float * a3 = (float *) &cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, int s, float& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, float *), 0x64)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->GetStyle(id, s, v);
     }
     return r;
 }
 
-int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, vec4& cxxp3) {
-    void * self = (void *) this;
-    s32 a1 = (s32) cxxp1;
-    s32 a2 = (s32) cxxp2;
-    void * a3 = (void *) &cxxp3;
-    s32 r = 0;
-    s32 p = M2C_FIELD(self, s32 *, 0x1E8);
+int paf::PhWidget::GetStyle(int id, int s, vec4& v) {
+    int r = 0;
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, s32 (**)(s32, s32, s32, void *), 0x68)(p, a1, a2, a3);
+    if (appear != 0) {
+        r = appear->GetStyle(id, s, v);
     }
     return r;
 }
 
 int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id) {
     int r = 0;
-    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
 
-    if (p != 0) {
-        r = M2C_FIELD(*(void **) p, int (**)(s32, paf::SurfaceRCPtr<paf::Surface> const &, int), 0x70)(p, tex, id);
+    if (appear != 0) {
+        r = appear->SetTexture(tex, id);
         func_00052F88(this);
     }
     return r;
 }
 
-int paf::PhWidget::GetTexture(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
-    Class_000D8898 *arg0 = (Class_000D8898 *) this;
-    s32 var_v0;
-    struct Unk_vt_scePaf_4EA868E6_temp_v1 **temp_v1;
+int paf::PhWidget::GetTexture(paf::SurfaceRCPtr<paf::Surface>& tex, int id) const {
+    int r = -1;
+    paf::PhAppear *p = appear;
 
-    var_v0 = -1;
-    temp_v1 = arg0->unk1E8;
-    if (temp_v1 != NULL) {
-        var_v0 = (*temp_v1)->unk74(temp_v1);
+    if (p != 0) {
+        r = p->GetTexture(tex, id);
     }
-    return var_v0;
+    return r;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_DB230BE1);

@@ -171,13 +171,24 @@ public:
     virtual int vIsInherit(char const*) const;
     PAF_VSLOT(01);
     virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
-    PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
-    PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
+    virtual int vfunc10(paf::PhEvent *);                    /* +0x10 */
+    virtual int vfunc14(paf::PhEvent *);                    /* +0x14 */
+    PAF_VSLOT(06); PAF_VSLOT(07);
+    PAF_VSLOT(08); PAF_VSLOT(09);
+    virtual int vfunc28(paf::PhEvent *);                    /* +0x28 */
+    virtual int vfunc2C(paf::PhEvent *);                    /* +0x2C */
+    virtual int vfunc30(paf::PhEvent *);                    /* +0x30 */
+    PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
     virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
+#ifdef PAF_INTERNAL
+    virtual void vfunc54(float a, bool recurse);           /* +0x54 (1.00; SetMetaAlpha_ontimer) */
+#else
     virtual void vfunc54(int a, float f);                   /* +0x54 (1.00; auth: plane, id 0x1000003) */
+#endif
     virtual void vfunc58(vec4 const &v);                   /* +0x58 (1.00; impose: position) */
-    PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
+    virtual void vfunc5C();                                 /* +0x5C (UpdateState) */
+    PAF_VSLOT(18); PAF_VSLOT(19);
     virtual int vfunc68(int id, bool v);                   /* +0x68 (1.00; SetStyle(int, bool)? osk: text style 0x27) */
     virtual int vfunc6C(int a, int b);                     /* +0x6C (1.00) */
     virtual int vfunc70(int id, float f);                  /* +0x70 (1.00; auth: label style 0x1B) */
@@ -221,7 +232,11 @@ public:
         KillTimerCB(0x1000004);
     }
     void SetVisible(int a, float f) {   /* name guessed */
+#ifdef PAF_INTERNAL
+        vfunc54(f, (bool) a);
+#else
         vfunc54(a, f);
+#endif
         KillTimerCB(0x1000003);
     }
     void SetScale(vec4 const &v) {
@@ -273,7 +288,7 @@ public:
 #endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
-#if FW_VERSION == 100   /* derived classes declare their members after 0x330 */
+#if FW_VERSION == 100 || defined(PAF_INTERNAL)   /* derived classes declare their members after 0x330 */
     union {
         const char *name;       /* 0x04: the widget name (osk key widgets) */
         s32 pageId;             /* or its resource page id (sysconf lists) */
@@ -289,7 +304,9 @@ public:
     u8 unk1F0[0x1FE - 0x1F0];
     u8 unk1FE;                  /* camera update flags */
     u8 unk1FF;
-    u8 unk200[0x320 - 0x200];
+    s32 unk200;
+    s32 unk204;
+    u8 unk208[0x320 - 0x208];
     struct { float x, y, z, w; } unk320;
 #endif
 };
@@ -299,7 +316,7 @@ public:
     PhScene(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
     PhWidget *GetCamera(int i) const;
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
     u8 unk4[0x1D0 - sizeof(PhWidget)];
     s32 unk1D0;
 #endif
@@ -309,7 +326,7 @@ class PhPlane : public PhWidget {
 public:
     PhPlane(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
     u8 unk4[0x330 - sizeof(PhWidget)];
 #endif
 };
@@ -333,7 +350,7 @@ public:
     int SetItemNum(int);
 #endif
     int SetSelected(int);
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
     u8 unk004[0x1D0 - sizeof(PhList)];
     PhWidget *unk1D0;
     u8 unk1D4[0x6D0 - 0x1D4];
@@ -360,7 +377,7 @@ public:
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAF_INTERNAL)
     u8 unk330[0x344 - sizeof(PhSpin)];
     s32 value;
     u8 unk348[0x710 - 0x348];
@@ -386,7 +403,7 @@ public:
 class PhLabelText : public PhWidget {
 public:
     PhLabelText(PhWidget *parent, PhAppear *appear);
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
     u8 unk4[0x330 - sizeof(PhWidget)];
 #endif
     void ReleaseSurface();
@@ -411,7 +428,7 @@ class PhXmItem : public PhWidget {
 public:
     PhXmItem(PhWidget *parent, PhAppear *appear);
     virtual ~PhXmItem();
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAF_INTERNAL)
     s32 unk330;
     s32 unk334;
     s32 unk338;
@@ -692,6 +709,34 @@ public:
 
 class PhAppear {
 public:
+#ifdef PAF_INTERNAL
+    virtual ~PhAppear();                                    /* +0x00 D1, +0x04 D0 */
+    PAF_VSLOT(02); PAF_VSLOT(03); PAF_VSLOT(04); PAF_VSLOT(05);
+    PAF_VSLOT(06); PAF_VSLOT(07); PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A);
+    virtual int SetStyle(int, bool);                        /* +0x2C */
+    virtual int SetStyle(int, int);                         /* +0x30 */
+    virtual int SetStyle(int, float);                       /* +0x34 */
+    virtual int SetStyle(int, vec4 const &);                /* +0x38 */
+    virtual int SetStyle(int, int, bool);                   /* +0x3C */
+    virtual int SetStyle(int, int, int);                    /* +0x40 */
+    virtual int SetStyle(int, int, float);                  /* +0x44 */
+    virtual int SetStyle(int, int, vec4 const &);           /* +0x48 */
+    virtual int GetStyle(int, bool &);                      /* +0x4C */
+    virtual int GetStyle(int, int &);                       /* +0x50 */
+    virtual int GetStyle(int, float &);                     /* +0x54 */
+    virtual int GetStyle(int, vec4 &);                      /* +0x58 */
+    virtual int GetStyle(int, int, bool &);                 /* +0x5C */
+    virtual int GetStyle(int, int, int &);                  /* +0x60 */
+    virtual int GetStyle(int, int, float &);                /* +0x64 */
+    virtual int GetStyle(int, int, vec4 &);                 /* +0x68 */
+    virtual void SetSize(vec4 const &);                     /* +0x6C */
+    virtual int SetTexture(SurfaceRCPtr<Surface> const &, int); /* +0x70 */
+    virtual int GetTexture(SurfaceRCPtr<Surface> &, int);   /* +0x74 */
+    virtual int vfunc78();                                  /* +0x78 */
+    virtual int vfunc7C();                                  /* +0x7C */
+    PAF_VSLOT(20); PAF_VSLOT(21); PAF_VSLOT(22);
+    virtual void Draw();                                    /* +0x8C */
+#endif
     static PhSRender *ShadowRender();
     static s32 SetShadowBlendMode(int);
 };

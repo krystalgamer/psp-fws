@@ -42,6 +42,7 @@ struct PafMemHooks {
 #ifndef PAF_PHEVENT_INLINE_DTOR
 #define PAF_PHEVENT_OUTLINE_DTOR 1
 #endif
+#define PAF_INTERNAL 1
 #include "paf.h"
 #include "vsh.h"
 #pragma interface
@@ -345,7 +346,7 @@ public:
 /* vtable _ZTV16Class_0019AE48_2 is data (vptr = label - 8 + 8) */
 class Class_0019AE48_2 : public paf::PhWidget {
 public:
-    u8 pad4[0x36C];
+    u8 pad330[0x370 - sizeof(paf::PhWidget)];
     s32 unk370;
     virtual ~Class_0019AE48_2();
 };
@@ -1162,9 +1163,6 @@ public:
     void IconMove(int, vec4 const&, float, float, bool);
     paf::PhXmItem *GetItemWidget(int);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
-#if FW_VERSION != 100
-    u8 unk4[0x330 - 4];
-#endif
     s32 unk330;
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
@@ -11967,7 +11965,7 @@ s32 scePaf_C2E4423A(struct Unk_scePaf_C2E4423A_0 *arg0);
 void scePaf_C8E7B03F(s32 arg0);
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus
-s32 scePaf_DB230BE1(void *);
+s32 scePaf_DB230BE1(paf::PhWidget *);
 #endif
 int scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
