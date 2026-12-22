@@ -275,9 +275,9 @@ s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" s32 func_00027E9C(s32 a0);
 s32 func_00027E9C(s32 a0) {
     s32 o = a0 + 0x44;
-    func_0002C600_a(o);
+    func_0002C600(o);
     *(u8 *)(a0 + 0x4C) = 1;
-    func_0002C61C_a(o);
+    func_0002C61C(o);
     return 0;
 }
 #else

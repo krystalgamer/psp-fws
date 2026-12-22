@@ -45,9 +45,9 @@ u8 func_000205CC(void *arg0) {
 }
 
 typedef struct { s32 w[13]; } S34;
-extern "C" s32 func_000205D4_v100(s32 a0, S34 *a1) __asm__("func_000205D4");
 
-s32 func_000205D4_v100(s32 a0, S34 *a1) {
+s32 func_000205D4(s32 a0, void *a1_) {
+    S34 *a1 = (S34 *)a1_;
     if (a1 == 0) {
         return 1;
     }
@@ -59,9 +59,9 @@ s32 func_000205D4_v100(s32 a0, S34 *a1) {
 }
 
 struct Blk34 { s32 w[13]; };
-extern "C" s32 q_20634(u8 *, Blk34 *) __asm__("func_00020634");
 
-extern "C" s32 q_20634(u8 *a, Blk34 *b) {
+extern "C" s32 func_00020634(u8 *a, void *b_) {
+    Blk34 *b = (Blk34 *)b_;
     s32 r = 1;
     if (b != 0) {
         *(Blk34 *)(a + 0x7A0) = *b;
@@ -362,11 +362,11 @@ void func_00020FE8(s32 arg0, s32 arg1, s32 arg2) {
 void func_00021004(s32 a) { func_0001F6B8(a - 0x38); }
 
 struct S28_21020 { s32 w[10]; };
-extern "C" void c21020(s32, S28_21020) __asm__("func_0001F6C0");
+extern "C" void func_0001F6C0(s32, S28_21020);
 extern "C" void func_00021020(s32 a0, S28_21020 a1);
 
 void func_00021020(s32 a0, S28_21020 a1) {
-    c21020(a0 - 0x38, a1);
+    func_0001F6C0(a0 - 0x38, a1);
 }
 
 void func_0002108C(s32 a) { func_0001F764(a - 0x38); }
@@ -386,7 +386,7 @@ void func_00021118(s32 arg0, s32 arg1) {
 }
 
 void func_00021134(s32 arg0) {
-    func_0001FA40(arg0 - 0x38);
+    ((void (*)(s32))func_0001FA40)(arg0 - 0x38);
 }
 
 #if FW_VERSION == 100

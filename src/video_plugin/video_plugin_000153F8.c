@@ -710,15 +710,13 @@ extern "C" void func_000163D4(s32 a0) {
 void func_00016418(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00045B40;
     if (p != 0) {
-        func_00016384_a(p, arg0, arg1, arg2);
+        ((void (*)(s32, s32, s32, s32))func_00016384)(p, arg0, arg1, arg2);
     }
 }
 
-extern "C" void v_a(s32 *, s32) __asm__("func_00004D64");
-
 extern "C" void func_00016460(char *a0) {
     char *p;
-    v_a((s32 *)&p, 0);
+    func_00004D64((s32 *)&p, 0);
     (*(void (**)(char *, char **, s32))(*(char **)a0 + 0xA8))(a0, &p, 0);
     if (p) {
         s32 c = *(s32 *)(p + 4) - 1;
@@ -802,14 +800,14 @@ void func_000166D4(s32 arg0, void *arg1, M2C_UNK arg2) {
 void func_00016728(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00045B40;
     if (p != 0) {
-        func_00015934_a(p, arg0, arg1, arg2);
+        ((void (*)(s32, s32, s32, s32))func_00015934)(p, arg0, arg1, arg2);
     }
 }
 
 void func_00016770(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00045B40;
     if (p != 0) {
-        func_00015B74_a(p, arg0, arg1, arg2);
+        ((void (*)(s32, s32, s32, s32))func_00015B74)(p, arg0, arg1, arg2);
     }
 }
 
@@ -1272,9 +1270,7 @@ void func_000176E0(void) {
 extern s32 D_00045B7C;
 extern "C" s32 sceKernelWaitSema(s32, s32, s32);
 extern "C" s32 sceKernelSignalSema(s32, s32);
-extern "C" void func_000176E8_v100(u8 a0) __asm__("func_000176E8");
-
-void func_000176E8_v100(u8 a0) {
+void func_000176E8(u8 a0) {
     sceKernelWaitSema(D_00045B7C, 1, 0);
     D_00045B80 = a0;
     sceKernelSignalSema(D_00045B7C, 1);
@@ -1511,7 +1507,7 @@ extern "C" void *memset(void *, s32, u32);
 extern "C" s32 sce_paf_private_snprintf(char *, u32, const char *, ...);
 extern "C" s32 sceIoOpen(const char *, s32, s32);
 extern "C" s32 sceIoClose(s32);
-extern "C" s32 func_00017F88(s32);
+extern "C" void func_00017F88(s32);
 struct Obj17DEC { void *p0; char path[0x40]; };
 extern "C" u8 func_00017DEC(s32 a0, const char *name) {
     Obj17DEC *self = (Obj17DEC *)a0;
@@ -1555,8 +1551,8 @@ extern "C" s32 sceKernelResumeDispatchThread(s32);
 extern "C" void func_000180A8(const char *);
 struct DispLock { s32 saved; DispLock() { saved = sceKernelSuspendDispatchThread(); } ~DispLock() { sceKernelResumeDispatchThread(saved); } };
 
-extern "C" s32 func_00017F88(s32 x) {
-    if (x != 0) return func_000176E8(0);
+extern "C" void func_00017F88(s32 x) {
+    if (x != 0) { func_000176E8(0); return; }
     DispLock l;
     ((paf::View *)paf::View::Find((const char *)&D_00042B2C))->PageCloseAll();
     paf::View::Unload((paf::View *)paf::View::Find((const char *)&D_00042B2C), func_000180A8);

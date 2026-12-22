@@ -457,12 +457,12 @@ extern "C" void func_0002C5DC(s32 arg0) {
     func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
 }
 
-s32 func_0002C600(s32 arg0) {
-    return func_0002CF20(M2C_FIELD(arg0, s32 *, 4));
+void func_0002C600(s32 arg0) {
+    func_0002CF20(M2C_FIELD(arg0, s32 *, 4));
 }
 
-s32 func_0002C61C(s32 arg0) {
-    return func_0002D0C0(M2C_FIELD(arg0, s32 *, 4));
+void func_0002C61C(s32 arg0) {
+    func_0002D0C0(M2C_FIELD(arg0, s32 *, 4));
 }
 
 Class_00044158::Class_00044158() {

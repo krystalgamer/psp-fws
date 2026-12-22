@@ -8,10 +8,8 @@
 
 
 #if FW_VERSION == 100
-void func_000362FC_a(s32, s32, s32) __asm__("func_000362FC");
-
 void func_00036AE4(s32 arg0, s32 arg1, s32 arg2) {
-    func_000362FC_a(arg0 - PAF_BASE_SIZE, arg1, arg2);
+    ((void (*)(s32, s32, s32))func_000362FC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 
 extern "C" {

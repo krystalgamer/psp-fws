@@ -767,7 +767,7 @@ public:
     virtual void v2();
 };
 
-void free_a(void *) __asm__("sce_paf_private_free");
+extern "C" void sce_paf_private_free(s32);
 
 extern "C" M2C_UNK sce_paf_private_malloc(...);
 
@@ -799,7 +799,7 @@ public:
         eC = n;
         e14 = sz;
     }
-    ~Cp_paf() { free_a(p); }
+    ~Cp_paf() { sce_paf_private_free((s32)p); }
 };
 
 class Class_00043A60 : public Class_00043FD0, public Class_00043FF0 {
@@ -2874,7 +2874,7 @@ extern M2C_UNK func_000017D0;
 extern M2C_UNK func_00001888;
 extern M2C_UNK func_00001B80;
 extern s32 func_00004268;
-extern s32 func_000045E0;
+void func_000045E0(s32 a0, u16 *a1);
 #if FW_VERSION == 100
 void func_00010074(s32 arg0, s32 arg1);
 #else
@@ -3213,7 +3213,11 @@ void func_00010D00(s32 **arg0);
 void *func_00010D44(s32 arg0, s32 arg1);
 s32 func_00010DB8(s32 arg0);
 void func_00011068(void *arg0);
+#if FW_VERSION == 100
+void func_000110E0(s32 a0);
+#else
 void func_000110E0(void);
+#endif
 void func_00011124(void *arg0);
 void func_00011164(void *arg0);
 void func_000111A4(void *arg0);
@@ -3305,10 +3309,8 @@ M2C_UNK func_000156E0(s32, s32, void *, M2C_UNK);
 M2C_UNK func_00015824(s32, s32, void *, M2C_UNK);
 #endif
 void func_00015934(s32 arg0);
-void func_00015934_a(s32, s32, s32, s32) __asm__("func_00015934");
 M2C_UNK func_00015950(s32, s32, void *, M2C_UNK);
 void func_00015B74(s32 arg0);
-void func_00015B74_a(s32, s32, s32, s32) __asm__("func_00015B74");
 #if FW_VERSION == 100
 void func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
 #else
@@ -3323,7 +3325,6 @@ void func_00015E88(s32, s32, M2C_UNK, M2C_UNK);
 s32 func_00015F14(s32);
 s32 func_00015FE8(s32);
 void func_00016384(void *arg0, s32 arg1, void *arg2);
-void func_00016384_a(s32, s32, s32, s32) __asm__("func_00016384");
 void func_00016418(s32 arg0, s32 arg1, s32 arg2);
 void func_000164DC(s32 arg0, void *arg1, M2C_UNK arg2);
 void func_00016530(s32 arg0, void *arg1, M2C_UNK arg2);
@@ -3367,7 +3368,11 @@ void func_0001735C(s32, s32);
 void func_000174A8(void *arg0);
 s32 func_000176D8(void);
 void func_000176E0(void);
+#if FW_VERSION == 100
+void func_000176E8(u8 a0);
+#else
 s32 func_000176E8(s32);
+#endif
 void func_00017914(void);
 void func_00017928(s32 arg0);
 s32 func_0001793C(s32 arg0, s32 arg1, s32 arg2);
@@ -3505,7 +3510,11 @@ s32 func_0001F774(s32 arg0);
 s32 func_0001F77C(s32 arg0);
 s32 func_0001F784(s32, s32);
 s32 func_0001F890(s32, s32);
+#if FW_VERSION == 100
+s32 func_0001FA40(void **a0, s32 a1);
+#else
 void func_0001FA40(s32 arg0);
+#endif
 #if FW_VERSION == 100
 s32 func_0001FA94(s32 arg0, s32 mode);
 #else
@@ -3544,8 +3553,13 @@ s32 func_00020438(s32, s32);
 s32 func_00020534(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00020578(s32 a0, void *a1, s32 *a2);
 u8 func_000205CC(void *arg0);
+#if FW_VERSION == 100
+s32 func_000205D4(s32 a0, void *a1);
+s32 func_00020634(u8 *a, void *b);
+#else
 s32 func_000205D4(s32, s32);
 s32 func_00020634(s32, s32);
+#endif
 s32 func_000206DC(char *a0, s32 *a1);
 void func_00020758(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
@@ -3891,7 +3905,11 @@ s32 func_000251D0(void *arg0, s32 arg1);
 #else
 s32 func_000251D0(s32 arg0);
 #endif
+#if FW_VERSION == 100
+s32 func_000251F0(s32 a0, s32 a1, s32 *a2, s32 *a3);
+#else
 s32 func_000251F0(s32, s32, s32);
+#endif
 s32 func_00025248(s32 a0, s32 a1, s32 *a2);
 s32 func_00025298(s32 arg0);
 M2C_UNK func_000252B0(s32 **, s32);
@@ -4193,12 +4211,12 @@ void func_0002C480(void *arg0);
 void func_0002C4B8(void *arg0);
 void func_0002C4F0(void *arg0);
 void func_0002C53C(void *arg0);
-s32 func_0002C600(s32 arg0);
-s32 func_0002C61C(s32 arg0);
+void func_0002C600(s32 arg0);
+void func_0002C61C(s32 arg0);
 void func_0002C638(M2C_UNK **arg0);
 s32 func_0002C660(s32 arg0);
 void func_0002C688(...);
-s32 func_0002C6B0(s32 arg0);
+s32 func_0002C6B0(...);
 s32 func_0002C6D8(s32 arg0);
 s32 func_0002C700(s32 arg0);
 void func_0002C728(void *arg0);
@@ -4655,7 +4673,7 @@ M2C_UNK sceVshCommonUtil_8584376D(s32, s32);
 M2C_UNK sceVshCommonUtil_B9B916C5(s32);
 s32 sce_paf_private_fclose(s32);
 s32 sce_paf_private_fread(s32, s32, s32, s32);
-M2C_UNK sce_paf_private_free(s32);
+void sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_fseek(s32);
 M2C_UNK sce_paf_private_ftell(s32);
@@ -4686,25 +4704,13 @@ extern "C" s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern "C" s32 sceIoGetstat(s32, s32 *);
 extern "C" s32 func_0002E074(s32 a0, s32 *a1);
 
-extern "C" void func_00011524_a(s32) __asm__("func_00011524");
-
-extern "C" void func_00001CD4_a(void *, s32, s32) __asm__("func_00001CD4");
-
 extern "C" void func_00012B90(s32, s32);
 
 extern "C" void func_00012B54(s32, s32 *);
-extern "C" s32 func_0002F2C8_a(void *) __asm__("func_0002F2C8");
 extern "C" s32 sceMpegbase_AC9E717E(s32, s32);
 extern u8 D_00045968[];
 
 extern "C" s32 func_00037A34(void *, s32 *);
-extern "C" void func_0002C600_a(s32) __asm__("func_0002C600");
-extern "C" void func_0002C61C_a(s32) __asm__("func_0002C61C");
-
-extern "C" s32 func_000251F0_a(s32, s32) __asm__("func_000251F0");
-
-extern "C" s32 func_00021D00_a(s32 *, u8 *) __asm__("func_00021D00");
-extern "C" s32 func_000226EC_a(s32 *, u8 *) __asm__("func_000226EC");
 extern "C" s32 func_000227C4(s32 *, s32, s32, u8 *);
 extern "C" s32 func_00022714(s32 *, s32, u8 *);
 

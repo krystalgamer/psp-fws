@@ -10,8 +10,8 @@
 Class_00043A60::~Class_00043A60() {
     s32 q = (s32) this;
     do {
-        free_a(*(void **) (q + 0xB4));
-        free_a(*(void **) (q + 0x10C));
+        sce_paf_private_free(*(s32 *) (q + 0xB4));
+        sce_paf_private_free(*(s32 *) (q + 0x10C));
         q += 0xC4;
     } while (q < (s32) this + 0x188);
 }

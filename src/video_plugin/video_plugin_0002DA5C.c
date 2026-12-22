@@ -895,7 +895,7 @@ extern "C" s32 func_0002F268(u8 *a0, u32 *a1);
 
 s32 func_0002F268(u8 *a0, u32 *a1) {
     u32 t = a0[0] >> 6;
-    *a1 = ((u32)func_0002F2C8_a(a0) >> 1) & 0xFFF;
+    *a1 = ((u32)func_0002F2C8((s32)a0) >> 1) & 0xFFF;
     return t;
 }
 

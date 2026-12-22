@@ -3265,11 +3265,9 @@ void func_00011068(void *arg0) {
     }
 }
 
-extern "C" void func_000110E0_v100(s32 a0) __asm__("func_000110E0");
-
-void func_000110E0_v100(s32 a0) {
+void func_000110E0(s32 a0) {
     s32 o;
-    func_00011524_a(a0);
+    ((void (*)(s32))func_00011524)(a0);
     o = *(s32 *)(a0 + 0xC);
     if (o != 0) func_0000D980((void **)o, 0);
 }
@@ -3460,13 +3458,11 @@ extern "C" void func_000116E8(s32 a0) {
     }
 }
 
-void func_00011BDC_a(s32, s32, s32, s32) __asm__("func_00011BDC");
-
 void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00045AAC == 0) {
 
     } else {
-        func_00011BDC_a(D_00045AAC, arg0, arg1, arg2);
+        ((void (*)(s32, s32, s32, s32))func_00011BDC)(D_00045AAC, arg0, arg1, arg2);
     }
 }
 
@@ -3530,9 +3526,8 @@ extern "C" void func_00011950(char *self, s32 a1) {
     *(s32 *)(self + 0x2C) = 0;
 }
 
-extern "C" void func_000119A0_d(char *self, s32 a1) __asm__("func_000119A0");
-
-extern "C" void func_000119A0_d(char *self, s32 a1) {
+extern "C" void func_000119A0(s32 self_, s32 a1) {
+    char *self = (char *)self_;
     func_c42(self, a1, (s32)&D_00042188, 0, 0);
     *(s32 *)self = (s32)&D_00042708;
     *(s32 *)(self + 0x20) = 0;
@@ -4628,12 +4623,11 @@ extern "C" s32 func_00013518(Mbox_func_00013518 *arg0, s32 arg1) {
     return arg0->count++;
 }
 
-extern "C" s32 q_wait_s(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 
 extern "C" s32 func_0001358C(void *arg0) {
     s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x44);
-    q_wait_s(M2C_FIELD(arg0, s32 *, 0x44), 1, 0);
+    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x44), 1, 0);
     s32 r = M2C_FIELD(arg0, s32 *, 4)++;
     sceKernelSignalSema(*p, 1);
     return r;
@@ -4776,18 +4770,17 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042760);
 typedef struct { s32 a, b, c, d; } W4;
 typedef struct { u8 pad[0x10]; u8 x10; } W5;
 extern W4 D_00045B50;
-extern W5 *D_00045B40_p __asm__("D_00045B40");
 extern "C" void func_00014684(void *, void *, float *);
 
 extern "C" void func_000138B4(W4 *s) {
     float v[4];
     D_00045B50 = *s;
-    if (D_00045B40_p != 0 && D_00045B40_p->x10 != 0) {
+    if ((W5 *)D_00045B40 != 0 && ((W5 *)D_00045B40)->x10 != 0) {
         v[0] = 1.0f;
         v[1] = 1.0f;
         v[2] = 1.0f;
         v[3] = 1.0f;
-        func_00014684(D_00045B40_p, &D_00045B50, v);
+        func_00014684((W5 *)D_00045B40, &D_00045B50, v);
     }
 }
 
