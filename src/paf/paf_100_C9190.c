@@ -44,8 +44,8 @@ extern "C" s32 func_000C9190(u8 *self) {
     *st->ptr1C = 0;
     *st->ptrC = 0;
     *st->ptr24 = 0;
-    func_0012592C((s32) st, 0x108, 0, 0, (s32) (*(u8 **)(self + 0xDB4) + 0x3C4));
-    func_0012592C((s32) st, 0x1A, 0, 0, (s32) (*(u8 **)(self + 0xDB4) + 0x3C4));
+    func_0012592C((S972 *)((s32) st), 0x108, 0, 0, (u16 *)((s32) (*(u8 **)(self + 0xDB4) + 0x3C4)));
+    func_0012592C((S972 *)((s32) st), 0x1A, 0, 0, (u16 *)((s32) (*(u8 **)(self + 0xDB4) + 0x3C4)));
     if (func_000F5BC8(0, 1, buf) > 0) {
         func_000F5E38(buf);
     }
@@ -56,7 +56,7 @@ s32 func_000C9274(void *arg0, s16 arg1) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x111, (s32) arg1, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -68,7 +68,7 @@ s32 func_00124CE0(struct Unk_func_00124CE0_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x104, 0, (u16 *)(temp_a0 + 0x3C4));
     return ((struct PafJpegDecObj *) arg0)->stateDB4->unk3A != 7;
 }
 
@@ -76,7 +76,7 @@ s32 func_00124D28(struct Unk_func_00124D28_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x109, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x109, 0, (u16 *)(temp_a0 + 0x3C4));
     return ((struct PafJpegDecObj *) arg0)->stateDB4->unk3A != 1;
 }
 
@@ -84,7 +84,7 @@ s32 func_00124D70(struct Unk_func_00124D70_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x106, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x106, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -92,7 +92,7 @@ s32 func_00124DA0(struct Unk_func_00124DA0_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x107, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x107, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -168,7 +168,7 @@ s32 func_00124F34(struct Unk_func_00124F34_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x100, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x100, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -176,7 +176,7 @@ s32 func_00124F64(struct Unk_func_00124F64_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x101, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x101, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -184,7 +184,7 @@ s32 func_00124F94(struct Unk_func_00124F94_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x10B, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x10B, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -192,7 +192,7 @@ s32 func_00124FC4(struct Unk_func_00124FC4_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x10C, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x10C, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -200,7 +200,7 @@ s32 func_00124FF4(struct Unk_func_00124FF4_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x104, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -208,7 +208,7 @@ s32 func_00125024(struct Unk_func_00125024_0 *arg0) {
     s32 temp_a0;
 
     temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
-    func_0012592C(temp_a0, 0x109, 0x105, 0, temp_a0 + 0x3C4);
+    func_0012592C((S972 *)(temp_a0), 0x109, 0x105, 0, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }
 
@@ -219,7 +219,7 @@ s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
     *arg3 = 0;
     *arg2 = 0;
     *(s8 **)(s + 0x2C) = arg2;
-    if (func_0012592C((s32)s, 0x109, 0x10D, arg1, (s32)(*(s8 **)(arg0 + 0xDB4) + 0x3C4)) == 0 && *(s8 **)(s + 0x2C) != 0) {
+    if (func_0012592C((S972 *)((s32)s), 0x109, 0x10D, arg1, (u16 *)((s32)(*(s8 **)(arg0 + 0xDB4) + 0x3C4))) == 0 && *(s8 **)(s + 0x2C) != 0) {
         *arg3 = *(s16 *)(s + 0x28);
     }
     return 0;
@@ -275,7 +275,7 @@ extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, cha
         dst += (*outLens)[i] + 1;
     }
     func_000F5E38(entries);
-    func_0012592C(st, 0x109, 0x107, 0, self->st + 0x3C4);
+    func_0012592C((S972 *)(st), 0x109, 0x107, 0, (u16 *)(self->st + 0x3C4));
     return 0;
 }
 
@@ -482,14 +482,14 @@ extern "C" s32 func_000C9AA0(Obj_C9AA0 *self) {
     param.f54 = 0xB;
 
     if (func_000CB778((s32) &param) != -1) {
-        func_0012592C(self->st, 0x108, 0, 0, 0);
-        func_0012592C(self->st, 0x107, 0, 1, 0);
-        func_0012592C(self->st, 0x104, 0, 0, 0);
-        func_0012592C(self->st, 0x113, 0, 1, 0);
-        func_0012592C(self->st, 0x101, 0, 0, 0);
-        func_0012592C(self->st, 0x11, 0, 0x1E, 0);
-        func_0012592C(self->st, 0x17, 0, 1, 0);
-        func_0012592C(self->st, 0x112, 0, 0, 0);
+        func_0012592C((S972 *)(self->st), 0x108, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x107, 0, 1, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x104, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x113, 0, 1, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x101, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x11, 0, 0x1E, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x17, 0, 1, (u16 *)(0));
+        func_0012592C((S972 *)(self->st), 0x112, 0, 0, (u16 *)(0));
     }
     return 0;
 }
@@ -502,17 +502,15 @@ s32 func_000C9CE4(void *) {
 
 struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
 
-s32 func_0012592C(s32 arg0_, s32 a, s32 b, s32 c, s32 out_) {
-    S972 *arg0 = (S972 *)arg0_;
-    u16 *out = (u16 *)out_;
-    arg0->a = a;
-    arg0->b = b;
-    arg0->c = c;
-    func_0012698C((s32)arg0);
+s32 func_0012592C(S972 *st, s32 a, s32 b, s32 c, u16 *out) {
+    st->a = a;
+    st->b = b;
+    st->c = c;
+    func_0012698C((s32)st);
     if (out != NULL) {
-        *out = arg0->f;
+        *out = st->f;
     }
-    return arg0->e;
+    return st->e;
 }
 
 struct AtokVtbl_C9190 {

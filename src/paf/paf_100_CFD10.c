@@ -39,7 +39,7 @@ u32 func_000CFD84(void *arg0, u32 arg1) {
     if (temp_v1 < arg1) {
         ((struct PafSTextObj *) arg0)->unk158 = 0;
         var_s0 = temp_v1;
-        func_000D0D3C((s32)arg0);
+        func_000D0D3C((PhText_D0D3C *)arg0);
     }
     if (var_s0 != 0) {
         u32 c = ((struct PafSTextObj *) arg0)->unk15C;
@@ -65,7 +65,7 @@ extern "C" u32 func_000CFDFC(ObjCFDFC *a0, u32 a1) {
     if (cur + a1 >= max) {
         a1 = max ? (max - cur - 1) : 0;
         a0->f158 = a0->f38;
-        func_000D0D3C((s32)a0);
+        func_000D0D3C((PhText_D0D3C *)a0);
     }
     if (a1 != 0) {
         a0->f15C += a1;
@@ -105,7 +105,7 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000CFE84);
 #endif
 
 void func_000CFFC0(struct Unk_func_000CFFC0_0 *arg0, s32 arg1) {
-    func_000CFFE0((s32) arg0, (s32) ((struct PafSTextObj *) arg0)->unk158, arg1);
+    func_000CFFE0((PhSText_D0130 *) arg0, (u32) ((struct PafSTextObj *) arg0)->unk158, (const WStr_D0130 *) arg1);
 }
 
 struct WStr_D0130 {
@@ -135,52 +135,46 @@ extern "C" void func_00077DC8(void *, u32, u32);
 extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 extern "C" void func_00076C80(void *, u32, u32, s32);
 
-extern "C" s32 func_000CFFE0(s32 arg0, s32 arg1, s32 arg2) {
-    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
-    u32 pos = (u32) arg1;
-    const WStr_D0130 &str = *(const WStr_D0130 *) arg2;
-    if (self->flags & 0x20) {
+extern "C" s32 func_000CFFE0(PhSText_D0130 *st, u32 pos, const WStr_D0130 *strp) {
+    const WStr_D0130 &str = *strp;
+    if (st->flags & 0x20) {
         return -2;
     }
-    SemaLock_D0130 lock(&self->sema);
-    WStr_D0130 *ws = &self->str;
+    SemaLock_D0130 lock(&st->sema);
+    WStr_D0130 *ws = &st->str;
     if (pos > ws->len) {
         return -1;
     }
     if (str.len != 0) {
-        if (pos <= self->cursor) {
-            self->cursor += str.len;
-            func_000D0D3C((s32) self);
+        if (pos <= st->cursor) {
+            st->cursor += str.len;
+            func_000D0D3C((PhText_D0D3C *) st);
         }
         u32 n = str.len;
         func_000D15A0((Ss_4CE60 *) ws, pos, str.data, n);
-        func_00076C80(self, pos, pos + str.len, str.len);
+        func_00076C80(st, pos, pos + str.len, str.len);
     }
     return 0;
 }
 
-extern "C" s32 func_000D00DC(s32 arg0, s32 arg1) {
-    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
+extern "C" s32 func_000D00DC(PhSText_D0130 *st, s32 arg1) {
     if (arg1 > 0) {
-        return func_000D0130(arg0, self->cursor, arg1);
+        return func_000D0130(st, st->cursor, arg1);
     }
     arg1 = -arg1;
-    if ((u32) arg1 < self->cursor) {
-        return func_000D0130(arg0, self->cursor - arg1, arg1);
+    if ((u32) arg1 < st->cursor) {
+        return func_000D0130(st, st->cursor - arg1, arg1);
     }
-    return func_000D0130(arg0, 0, self->cursor);
+    return func_000D0130(st, 0, st->cursor);
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000D0130(s32 arg0, s32 arg1, s32 arg2) {
-    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
-    u32 pos = (u32) arg1;
-    u32 len = (u32) arg2;
-    if (self->flags & 0x20) {
+extern "C" s32 func_000D0130(PhSText_D0130 *st, u32 pos, u32 len) {
+    if (st->flags & 0x20) {
         return -2;
     }
-    SemaLock_D0130 lock(&self->sema);
-    WStr_D0130 *ws = &self->str;
+    SemaLock_D0130 lock(&st->sema);
+    WStr_D0130 *ws = &st->str;
     if (pos >= ws->len) {
         return -1;
     }
@@ -188,50 +182,47 @@ extern "C" s32 func_000D0130(s32 arg0, s32 arg1, s32 arg2) {
         len = ws->len - pos;
     }
     if (len != 0) {
-        if (pos < self->cursor) {
-            if (pos + len < self->cursor) {
-                self->cursor -= len;
+        if (pos < st->cursor) {
+            if (pos + len < st->cursor) {
+                st->cursor -= len;
             } else {
-                self->cursor = pos;
+                st->cursor = pos;
             }
-            func_000D0D3C((s32) self);
+            func_000D0D3C((PhText_D0D3C *) st);
         }
         func_00077DC8(ws, pos, len);
-        func_00076C80(self, pos, pos + len, -(s32) len);
+        func_00076C80(st, pos, pos + len, -(s32) len);
     }
     return 0;
 }
 
-extern "C" s32 func_000D0244(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
-    u32 pos = (u32) arg1;
-    u32 len = (u32) arg2;
-    const WStr_D0130 &str = *(const WStr_D0130 *) arg3;
-    if (self->flags & 0x20) {
+extern "C" s32 func_000D0244(PhSText_D0130 *st, u32 pos, u32 len, const WStr_D0130 *strp) {
+    const WStr_D0130 &str = *strp;
+    if (st->flags & 0x20) {
         return -2;
     }
-    SemaLock_D0130 lock(&self->sema);
-    WStr_D0130 *ws = &self->str;
+    SemaLock_D0130 lock(&st->sema);
+    WStr_D0130 *ws = &st->str;
     if (pos > ws->len) {
         return -1;
     }
     if (ws->len - pos < len) {
         len = ws->len - pos;
     }
-    if (pos <= self->cursor) {
-        if (pos + len < self->cursor) {
-            self->cursor -= (str.len - len);
+    if (pos <= st->cursor) {
+        if (pos + len < st->cursor) {
+            st->cursor -= (str.len - len);
         } else {
-            self->cursor = pos + str.len;
+            st->cursor = pos + str.len;
         }
-        func_000D0D3C((s32) self);
+        func_000D0D3C((PhText_D0D3C *) st);
     }
     if (len != 0) {
         func_00077DC8(ws, pos, len);
     }
     func_000D15A0((Ss_4CE60 *) ws, pos, str.data, str.len);
     u32 end = (len < str.len) ? (pos + str.len) : (pos + len);
-    func_00076C80(self, pos, end, str.len - len);
+    func_00076C80(st, pos, end, str.len - len);
     return 0;
 }
 #else
@@ -300,7 +291,7 @@ extern "C" void func_00076C80(void *self_, u32 arg1, u32 arg2, s32 arg3) {
     Obj_76C80 *self = (Obj_76C80 *)self_;
     D_001397E8 = 0;
     if (self->b142 != 0) {
-        func_000CDBF8(self, 0);
+        func_000CDBF8((PhText100_CDBF8 *)self, 0);
     } else {
         s32 i = self->f144;
         while (i-- > 0) {
@@ -344,14 +335,13 @@ struct Tab_D0648 {
     u8 **chunks;
 };
 
-extern "C" void func_000D0648(s32 arg0) {
-    u8 *self = (u8 *)arg0;
+extern "C" void func_000D0648(u8 *obj) {
     if (D_001397E4 != 0) {
-        func_000D5494(D_001397E4, self);
+        func_000D5494(D_001397E4, obj);
     }
     s32 i = 0;
-    Tab_D0648 *t = (Tab_D0648 *)(self + 0x16C);
-    for (; (u32)i < *(u32 *)(self + 0x16C); i++) {
+    Tab_D0648 *t = (Tab_D0648 *)(obj + 0x16C);
+    for (; (u32)i < *(u32 *)(obj + 0x16C); i++) {
         func_0007B020((char *)t->chunks[i >> 3] + (i & 7) * 0x70, 0);
     }
 }
@@ -567,16 +557,15 @@ struct PhText_D0C18 {
 };
 extern "C" void func_000D1910(void *);
 
-extern "C" M2C_UNK func_000D0C18(s32 arg0) {
-    PhText_D0C18 *self = (PhText_D0C18 *) arg0;
-    ListHead_D0C18 *lst = &self->list178;
-    SemaLock_D0C18 lock(&self->sema18C);
+extern "C" M2C_UNK func_000D0C18(PhText_D0C18 *text) {
+    ListHead_D0C18 *lst = &text->list178;
+    SemaLock_D0C18 lock(&text->sema18C);
     if (lst->count != 0) {
-        for (ListIter_D0C18 it(self->list178.node->next); it != ListIter_D0C18(self->list178.node); it++) {
+        for (ListIter_D0C18 it(text->list178.node->next); it != ListIter_D0C18(text->list178.node); it++) {
             sce_paf_private_free(*it);
         }
         func_000D1910(lst);
-        func_000D07D8((PhText100_D07D8 *) self, 0, self->unk38);
+        func_000D07D8((PhText100_D07D8 *) text, 0, text->unk38);
     }
 }
 #else
@@ -619,21 +608,20 @@ struct PhText_D0D3C {
 };
 extern "C" void func_000D3E2C(void *, u32, void *);
 
-extern "C" s32 func_000D0D3C(s32 arg0) {
-    PhText_D0D3C *self = (PhText_D0D3C *) arg0;
-    if ((self->flags184 & 0x20) == 0) {
-        u32 n = self->count;
-        self->curLine = (n != 0) ? (n - 1) : 0;
+extern "C" s32 func_000D0D3C(PhText_D0D3C *text) {
+    if ((text->flags184 & 0x20) == 0) {
+        u32 n = text->count;
+        text->curLine = (n != 0) ? (n - 1) : 0;
         for (u32 i = 0; i < n; i++) {
-            u32 curPos = self->curPos;
-            Line70_D0D3C *line = &self->chunks[(s32) i >> 3][i & 7];
+            u32 curPos = text->curPos;
+            Line70_D0D3C *line = &text->chunks[(s32) i >> 3][i & 7];
             if (curPos >= line->start && curPos < line->end) {
-                self->curLine = i;
+                text->curLine = i;
                 break;
             }
         }
-        if (self->curLine < n) {
-            func_000D3E2C(&self->chunks[(s32) self->curLine >> 3][self->curLine & 7], self->curPos, &self->unk168);
+        if (text->curLine < n) {
+            func_000D3E2C(&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, &text->unk168);
         }
     }
 }

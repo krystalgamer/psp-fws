@@ -529,7 +529,7 @@ extern "C" void func_000114CC(Obj_114CC *self, void (*cb)(s32, s32, s32, bool)) 
         cb(a, c, d, !b);
     }
     sceKernelWaitSema(self->sema, 1, 0);
-    func_000BF220(&self->f38);
+    func_000BF220((paf::Cond *)&self->f38);
     sceKernelSignalSema(self->sema, 1);
 }
 #else
@@ -559,14 +559,13 @@ struct SP00011708;
 extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
 extern "C" void func_000119CC(s32 *t);
 extern "C" s32 func_00011744(void *);
-extern "C" s32 func_000BF220(void *);
 
 extern "C" void func_0001162C(PSJSExecThread *self) {
     u8 item[0x20];
     do {
         self->mtx.Lock();
         while (self->q.Size() == 0) {
-            func_000BF220(&self->cond1);
+            func_000BF220((paf::Cond *)&self->cond1);
         }
         func_00011708((SP00011708 *) item, (const SP00011708 *) (*(char **) self->q.f0 + 8));
         func_000119CC((s32 *) &self->q);

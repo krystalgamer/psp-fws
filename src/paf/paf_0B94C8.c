@@ -3483,11 +3483,11 @@ void func_00117F74(struct Unk_func_00117F74_0 *arg0) {
 void func_000BF204(void *arg0) {
     sceKernelDeleteEventFlag((s32) ((paf::Cond *) arg0)->evflag);
 }
-s32 func_000BF220(void *arg0) {
+s32 func_000BF220(paf::Cond *cond) {
     void *sp0;
-    sceKernelSignalSema(*((paf::Cond *) arg0)->sema, 1);
-    sceKernelWaitEventFlag(((paf::Cond *) arg0)->evflag, 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*((paf::Cond *) arg0)->sema, 1, NULL);
+    sceKernelSignalSema(*cond->sema, 1);
+    sceKernelWaitEventFlag(cond->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*cond->sema, 1, NULL);
     return 0;
 }
 void func_000BF280(void *arg0) {

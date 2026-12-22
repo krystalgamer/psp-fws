@@ -9,7 +9,7 @@ void paf::PhText::EnsureVisible() {
     if (p != 0) {
         func_00106C68((struct Unk_func_00106C68_0 *) p);
         if (*(s32 *) ((u8 *) this + 0x330) != 0) {
-            func_000935D8(*(s32 *) ((u8 *) this + 0x330), func_00106ABC(*(s32 *) ((u8 *) this + 0x1E8)));
+            func_000935D8(*(u8 **) ((u8 *) this + 0x330), func_00106ABC(*(s32 *) ((u8 *) this + 0x1E8)));
         }
     }
 }

@@ -411,7 +411,7 @@ int paf::PhSText::SetColumnOffset(float off) {
     /* typed fields change the code (one lhu for both flags, other scheduling): offsets as in the asm */
     if (*(float *) ((u8 *) this + 0x148 + PAF_P4_150) != off) {
         *(float *) ((u8 *) this + 0x148 + PAF_P4_150) = off;
-        func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
+        func_000CDBF8((PhText100_CDBF8 *)this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }
 
@@ -427,7 +427,7 @@ s32 func_000CFC48(void *arg0, u32 arg1) {
 block_3:
             ((struct PafSTextObj *) arg0)->unk158 = arg1;
             ((struct PafSTextObj *) arg0)->unk184 = ((struct PafSTextObj *) arg0)->unk184 & ~0x20;
-            func_000D0D3C((s32) arg0);
+            func_000D0D3C((PhText_D0D3C *) arg0);
         }
         D_001397E8 = 0;
         var_a2 = 0;

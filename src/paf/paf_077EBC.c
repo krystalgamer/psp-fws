@@ -283,11 +283,11 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D1C10);
 #endif
 
 s32 func_000786B8(u32 arg0) {
-    return func_000D1D44((s32) arg0);
+    return func_000D1D44((PafVec *) arg0);
 }
 
 void func_000D1D28(s32 arg0) {
-    func_000D1D44(arg0);
+    func_000D1D44((PafVec *)arg0);
 }
 
 struct PafVec {
@@ -296,8 +296,7 @@ struct PafVec {
     char *data;
 };
 
-s32 func_000D1D44(s32 arg0) {
-    PafVec *v = (PafVec *)arg0;
+s32 func_000D1D44(PafVec *v) {
     if (v->data) {
         for (u32 i = 0; i < v->cnt; i++)
             func_0000C8BC((s32)(v->data + i * 16), 0);
@@ -796,7 +795,7 @@ extern "C" s32 func_000D2C4C(void *self, s32 a1, s32 a2, s32 a3, s32 a4) {
         s32 x24 = (s32) ((struct PafSurfInfo *) info)->sema24;
         return func_000789B4((u8 *)self + 0x24, ((struct PafSurfInfo *) self)->ptr0, a1, a2, a3, a4, x20, x24);
     }
-    func_000D1D44((s32)((u8 *)self + 0x24));
+    func_000D1D44((PafVec *)((u8 *)self + 0x24));
     return 1;
 }
 #else
@@ -2142,7 +2141,7 @@ extern "C" void func_000D527C(JobQueue_D527C *self) {
     sceKernelWaitSema(self->sema, 1, 0);
     while (!self->stop) {
         while (!self->stop && self->queue.empty()) {
-            func_000BF220(&self->cond);
+            func_000BF220((paf::Cond *)&self->cond);
         }
         if (self->stop) {
             break;

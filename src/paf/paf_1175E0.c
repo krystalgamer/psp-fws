@@ -385,12 +385,11 @@ void func_000BF204(void *arg0) {
     sceKernelDeleteEventFlag((s32) ((paf::Cond *) arg0)->evflag);
 }
 
-s32 func_000BF220(void *arg0_) {
-    paf::Cond *arg0 = (paf::Cond *) arg0_;
+s32 func_000BF220(paf::Cond *cond) {
     void *sp0;
-    sceKernelSignalSema(*arg0->sema, 1);
-    sceKernelWaitEventFlag(arg0->evflag, 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*arg0->sema, 1, NULL);
+    sceKernelSignalSema(*cond->sema, 1);
+    sceKernelWaitEventFlag(cond->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*cond->sema, 1, NULL);
     return 0;
 }
 
