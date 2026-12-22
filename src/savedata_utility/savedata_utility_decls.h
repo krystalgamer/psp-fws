@@ -2953,7 +2953,7 @@ void func_0000B86C(s32 arg0);
 #endif
 void func_0000B978(void *arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_0000B9D8(void *arg0, s32 arg1);
+s32 func_0000B9D8(SuStateObj *arg0, s32 arg1);
 #endif
 s32 func_0000BA00(void *arg0);
 s32 func_0000BA10(void *arg0);
@@ -3163,7 +3163,7 @@ void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
 s32 func_00012C64(SuPair120 *p);
 void func_00012C68(void *arg0, const void *e);
 #if FW_VERSION == 100
-s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2);
+s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 #endif
 s32 func_00012CD0(void *o, char *buf, s32 size);
 s32 func_00012CF0(s32 arg0);

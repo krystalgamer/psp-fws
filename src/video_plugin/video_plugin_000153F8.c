@@ -1566,8 +1566,8 @@ void func_0001801C(s32 arg0) {
     func_00010608(arg0);
 }
 
-void func_00018038(void *arg0) {
-    if ((arg0 == NULL) || (M2C_FIELD(arg0, s32 *, 0xE8) == 0)) {
+void func_00018038(VideoStateObj *arg0) {
+    if ((arg0 == NULL) || (arg0->unkE8 == 0)) {
 
     } else if (func_000183E0(D_00045B84, 7) != 0) {
         func_00018454(D_00045B84, 7, 0);

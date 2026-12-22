@@ -4348,14 +4348,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000056A0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-s32 func_00005814(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1D4);
+s32 func_00005814(VideoStateObj *arg0) {
+    return arg0->unk1D4;
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000581C);
 
-s32 func_00005870(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+s32 func_00005870(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
     return 0;
 }
 
@@ -5196,17 +5196,17 @@ void func_0000B010(s32 arg0, VideoStateObj *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B050);
 
-s32 func_0000B130(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+s32 func_0000B130(VideoStateObj *arg0) {
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk50 = 0;
+    arg0->unk70 = 0;
+    arg0->unk74 = 0;
+    arg0->unk78 = 0;
+    arg0->unk7C = 0;
+    arg0->unk80 = 0;
+    arg0->unk84 = 0;
+    arg0->unk88 = 0;
     return 1;
 }
 #endif
@@ -5310,17 +5310,17 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000D0EC);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000D12C);
 
-s32 func_0000B130(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+s32 func_0000B130(VideoStateObj *arg0) {
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk50 = 0;
+    arg0->unk70 = 0;
+    arg0->unk74 = 0;
+    arg0->unk78 = 0;
+    arg0->unk7C = 0;
+    arg0->unk80 = 0;
+    arg0->unk84 = 0;
+    arg0->unk88 = 0;
     return 1;
 }
 #endif

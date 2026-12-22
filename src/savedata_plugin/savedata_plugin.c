@@ -2683,18 +2683,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D0Ev);
 
-void func_00006CD8(s32 arg0, s32 arg1, s32 arg2) {
+void func_00006CD8(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
     func_000102C4((void *) arg0, arg1, arg2);
     temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
     func_00003D14(temp_v0, arg1);
-    M2C_FIELD(arg0, s32 *, 0x24) = temp_v0;
+    arg0->unk24 = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
         func_0000F44C(temp_v0_2, arg1);
-        M2C_FIELD(arg0, s32 *, 0x20) = temp_v0_2;
+        arg0->unk20 = temp_v0_2;
     }
 }
 

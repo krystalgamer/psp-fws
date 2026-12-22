@@ -142,6 +142,30 @@ typedef struct VideoStateObj {
     s32 unk78;
     s32 unk7C;
     s32 unk80;
+    s32 unk84;
+    s32 unk88;
+    s32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    u8 pad9C[0x2C];
+    s32 unkC8;
+    s32 unkCC;
+    s32 unkD0;
+    s32 unkD4;
+    s32 unkD8;
+    s32 unkDC;
+    s32 unkE0;
+    s32 unkE4;
+    s32 unkE8;
+    u8 padEC[0x10];
+    s32 unkFC;
+    u8 pad100[0x78];
+    s32 unk178;
+    u8 pad17C[0x58];
+    s32 unk1D4;
+    u8 pad1D8[0x14];
+    s32 unk1EC;
 } VideoStateObj;
 
 typedef struct VideoQuad4 {

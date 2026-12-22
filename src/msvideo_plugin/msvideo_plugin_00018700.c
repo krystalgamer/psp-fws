@@ -1697,16 +1697,16 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063E88);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001CCA0);
 
-s32 func_0001CD74(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+s32 func_0001CD74(VideoStateObj *arg0) {
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk50 = 0;
+    arg0->unk70 = 0;
+    arg0->unk74 = 0;
+    arg0->unk78 = 0;
+    arg0->unk7C = 0;
+    arg0->unk80 = 0;
+    arg0->unk84 = 0;
     return 1;
 }
 

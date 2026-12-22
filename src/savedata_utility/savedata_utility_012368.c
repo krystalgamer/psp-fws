@@ -277,16 +277,16 @@ s32 func_00012C64(SuPair120 *p) {
     return ret;
 }
 
-s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
+s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
-            *arg2 = M2C_FIELD(arg0, s32 *, 0x138);
+            *arg2 = arg0->unk138;
         }
         if (arg1 != NULL) {
-            *arg1 = M2C_FIELD(arg0, s32 *, 0x134);
+            *arg1 = arg0->unk134;
         }
         var_v0 = 0;
     }

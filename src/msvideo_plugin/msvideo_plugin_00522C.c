@@ -7420,8 +7420,8 @@ void func_0000DA28(void) {
 Class_00047120::~Class_00047120() {
 }
 
-s32 func_0000DA80(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1D4);
+s32 func_0000DA80(VideoStateObj *arg0) {
+    return arg0->unk1D4;
 }
 #endif
 
@@ -7450,8 +7450,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DA88);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0000DADC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+s32 func_0000DADC(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
     return 0;
 }
 

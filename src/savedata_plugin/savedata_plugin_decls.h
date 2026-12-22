@@ -2557,7 +2557,7 @@ void func_00006978(M2C_UNK **arg0);
 void func_000069A0(M2C_UNK **arg0);
 void func_00006B04(void);
 void func_00006B0C(void);
-void func_00006CD8(s32 arg0, s32 arg1, s32 arg2);
+void func_00006CD8(SuStateObj *arg0, s32 arg1, s32 arg2);
 s32 func_00006CF8(s32, s32, s32);
 void func_00006D50(struct Unk_func_00006D50_0 *arg0, M2C_UNK arg1);
 s32 func_00006D54(s32, s32);

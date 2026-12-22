@@ -11,8 +11,8 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
-s32 func_00005814(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1D4);
+s32 func_00005814(VideoStateObj *arg0) {
+    return arg0->unk1D4;
 }
 
 extern "C++" { vec4 clamp4(vec4 const &, float, float); }
@@ -25,8 +25,8 @@ extern "C" void func_0000581C(void *arg0, vec4 const &v) {
 
 extern "C" const float D_00040E88[4] = {1.0f, 0.0f, 0.0f, 0.0f};
 
-s32 func_00005870(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+s32 func_00005870(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
     return 0;
 }
 
@@ -1898,17 +1898,17 @@ extern "C" void func_0000B050(void *a0, s32 a1, ObjB050 *self) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B050);
 #endif
 
-s32 func_0000B130(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+s32 func_0000B130(VideoStateObj *arg0) {
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk50 = 0;
+    arg0->unk70 = 0;
+    arg0->unk74 = 0;
+    arg0->unk78 = 0;
+    arg0->unk7C = 0;
+    arg0->unk80 = 0;
+    arg0->unk84 = 0;
+    arg0->unk88 = 0;
     return 1;
 }
 

@@ -75,6 +75,9 @@ typedef struct SuStateObj {
     s32 unk78;
     s32 unk7C;
     s32 unk80;
+    u8 pad84[0xB0];
+    s32 unk134;
+    s32 unk138;
 } SuStateObj;
 
 typedef struct SuListItem {

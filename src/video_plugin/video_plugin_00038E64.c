@@ -1336,18 +1336,18 @@ s32 VidQueOwner_68::Post_0003AFAC(s32 a1, s32 a2) {
     return 0;
 }
 
-s32 func_0003AFE8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xD4) = arg1;
+s32 func_0003AFE8(VideoStateObj *arg0, s32 arg1) {
+    arg0->unkD4 = arg1;
     return 0;
 }
 
-s32 func_0003AFF4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
+s32 func_0003AFF4(VideoStateObj *arg0, s32 arg1) {
+    arg0->unkD8 = arg1;
     return 0;
 }
 
-s32 func_0003B000(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
+s32 func_0003B000(VideoStateObj *arg0, s32 arg1) {
+    arg0->unkDC = arg1;
     return 0;
 }
 
@@ -1432,8 +1432,8 @@ s32 func_0003B37C(void *arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_0003B388(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x98) = arg1;
+s32 func_0003B388(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk98 = arg1;
     return 0;
 }
 
