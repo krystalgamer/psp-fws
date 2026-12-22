@@ -72,8 +72,8 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
     func_00013458(p, pos, 1);
     func_0000EB30(p, b);
     s32 idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o->owner)->list->curIndex;
     }
     if (pos < idx) {
         func_0000D1E8(&o->list, (void *const *) &p);

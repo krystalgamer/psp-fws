@@ -2636,10 +2636,10 @@ extern "C" void func_0000DE84(s32, void **, s32, u8 *);
 
 s32 func_00002888(void *self, void *job) {
     s32 ret = 0;
-    if (self != 0 && M2C_FIELD(self, u8 *, 0x51) == 0) {
-        void **o = M2C_FIELD(self, void ***, 0x1C);
-        paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x38);
-        paf::View *view = (paf::View *) M2C_FIELD(*o, void *(**)(void **), 0x24)(o);
+    if (self != 0 && ((SuPageCtx *)self)->unk51 == 0) {
+        void **o = (void **)((SuPageCtx *)self)->host;
+        paf::PhWidget *w = (paf::PhWidget *)((SuPageCtx *)self)->list;
+        paf::View *view = (paf::View *) (void *)((SuHost *)o)->GetView24();
         void *item = M2C_FIELD(job, void **, 0x1C);
         s32 kind = ((SuListItem *)item)->id;
         void *p = job;
@@ -2647,8 +2647,8 @@ s32 func_00002888(void *self, void *job) {
             func_0000DA54((s32) view, (void **) w, M2C_FIELD(job, s32 *, 0x10));
         } else {
             u8 x;
-            u8 lim = M2C_FIELD(self, u8 *, 0x50);
-            if (lim != 0 && (x = M2C_FIELD(item, u8 *, 0xA30)) != 0 && x > lim) {
+            u8 lim = ((SuPageCtx *)self)->unk50;
+            if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
                 func_0000DC6C((s32) view, (void **) w, M2C_FIELD(job, s32 *, 0x10));
             } else {
                 if (kind == 3) {
@@ -2767,7 +2767,7 @@ struct SdMgr2A98 {
 
 struct SdList2A98 : public paf::PhXmList {
     inline s32 GetFocus() const {
-        return M2C_FIELD(this, s32 *, 0x330) != 0 ? M2C_FIELD(this, s32 *, 0x33C) : -1;
+        return ((paf::PhXmList *)this)->itemCount != 0 ? ((paf::PhXmList *)this)->curIndex : -1;
     }
 };
 
@@ -2974,7 +2974,7 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
     sub = ((SuListItem *)item)->entry;
     if (sub == 0) return;
     if (M2C_FIELD(sub, s32 *, 0x10) != 1 ||
-        (((SuPageCtx *)o)->unk50 != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && ((SuPageCtx *)o)->unk50 < M2C_FIELD(sub, u8 *, 0xA30))) {
+        (((SuPageCtx *)o)->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && ((SuPageCtx *)o)->unk50 < ((SdSaveParam *)sub)->unkA30)) {
         if (show == 1) {
             List2EE4(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::PhXmList *list = ((SuPageCtx *)o)->list;
@@ -3988,7 +3988,7 @@ void func_000059E4(void *arg0) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void ***, 0x1C);
-    temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_0001F9E0)));
+    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
     } else {
@@ -5598,7 +5598,7 @@ void func_0000E9F8(void *arg0) {
         operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA20) = 0;
         M2C_FIELD(arg0, s32 *, 0xA24) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA28) = 0;
+        ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }
 #endif

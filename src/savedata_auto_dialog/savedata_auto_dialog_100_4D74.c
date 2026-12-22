@@ -154,7 +154,7 @@ s32 func_00005148(void *o, u8 flag) {
     s32 idx;
     void *obj;
     s32 job;
-    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
     obj = func_0000FC80(c, idx);
     if (obj == 0) {
         return 0;
@@ -172,8 +172,8 @@ extern "C" s32 func_00005208(void *a0) {
     void *q = M2C_FIELD(a0, void **, 0x38);
     s32 idx = -1;
     Class_00020098Ex *l = M2C_FIELD(q, Class_00020098Ex **, 0x20);
-    if (M2C_FIELD(((SuPageCtx *)q)->list, s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(((SuPageCtx *)q)->list, s32 *, 0x33C);
+    if (((SuPageCtx *)q)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)q)->list->curIndex;
     }
     void *r = func_0000FC80(l, idx);
     if (r == 0) {
@@ -316,7 +316,7 @@ void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
     }
     c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
     p = ((SuPageCtx *)q)->list;
-    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
     obj = func_0000FC80(c, idx);
     if (obj == 0) {
         func_0000BD58(0, 0x10);
@@ -387,8 +387,8 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
         func_0000BD60(p, pos, 1);
         func_0000EF10(p, (s32) a);
         s32 idx = -1;
-        if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-            idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+        if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+            idx = ((SuPageCtx *)o->owner)->list->curIndex;
         }
         if (pos < idx) {
             ListPushFront5854(l, p);
@@ -418,7 +418,7 @@ void func_000059E4(void *arg0) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void ***, 0x1C);
-    temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_0001F9E0)));
+    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
     } else {
@@ -437,8 +437,8 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
     }
     idx = -1;
     void *l = M2C_FIELD(s, void **, 0x38);
-    if (M2C_FIELD(l, s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(l, s32 *, 0x33C);
+    if (((paf::PhXmList *)l)->itemCount != 0) {
+        idx = ((paf::PhXmList *)l)->curIndex;
     }
     SuEntry34 *e = func_00009C9C(M2C_FIELD(s, SuTable10 **, 0x28), idx);
     func_0000BFB4(M2C_FIELD(arg, void **, 0x50), s, e, idx);

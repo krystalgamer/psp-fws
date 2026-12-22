@@ -258,10 +258,10 @@ extern "C" void func_0000ECD0(s32 a0, s32 a1, s32 a2, s32 a3) {
     cb = M2C_FIELD(self, void (**)(void *, void *), 0x28);
     w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
     idx = M2C_FIELD(self, s32 *, 0x10);
-    hi = M2C_FIELD(w, s32 *, 0x33C);
-    lo = M2C_FIELD(w, s32 *, 0x338);
+    hi = ((paf::PhXmList *)w)->curIndex;
+    lo = ((paf::PhXmList *)w)->unk338;
     if (idx < hi - lo) return;
-    if (hi + (M2C_FIELD(w, s32 *, 0x334) - lo) - 1 < idx) return;
+    if (hi + (((paf::PhXmList *)w)->unk334 - lo) - 1 < idx) return;
     cb(M2C_FIELD(self, void **, 4), self);
     return;
 bad:

@@ -30,7 +30,7 @@ void func_00006504(void *o) {
     void *p;
     void *pg;
     func_00010104(3, 0);
-    v = M2C_FIELD(o, void ***, 0x1C);
+    v = (void **)((SuPageCtx *)o)->host;
     M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
     func_00010260(M2C_FIELD(o, void **, 0x2C));
     l = M2C_FIELD(o, void **, 0x20);
@@ -41,12 +41,12 @@ void func_00006504(void *o) {
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(M2C_FIELD(p, void **, 0x1C));
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
-    v = M2C_FIELD(o, void ***, 0x1C);
+    v = (void **)((SuPageCtx *)o)->host;
     M2C_FIELD(*v, void (**)(void **, void *), 0x44)(v, &D_00021FAC);
     float t = D_00020ED0;
     ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ECC, t, t);
-    v = M2C_FIELD(o, void ***, 0x1C);
-    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot((const char *) &D_00022088);
+    v = (void **)((SuPageCtx *)o)->host;
+    pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
     }
@@ -77,8 +77,8 @@ s32 func_00006614(void *self, s32 job) {
     }
     idx = -1;
     l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
-    if (M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)self)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)self)->list->curIndex;
     }
     r = func_00012CB4(l, idx);
     return func_0000B124(M2C_FIELD(r, void **, 0x1C), M2C_FIELD(self, s32 *, 0x58), 0x800000);
@@ -209,8 +209,8 @@ s32 func_00007CB4(void *self, s32 job) {
     }
     idx = -1;
     l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
-    if (M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)self)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)self)->list->curIndex;
     }
     r = func_00012CB4(l, idx);
     return func_00009680(M2C_FIELD(r, void **, 0x1C));
@@ -376,8 +376,8 @@ extern "C" s32 func_00006CD4(void *self, s32 job) {
     }
     idx = -1;
     l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
-    if (M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)self)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)self)->list->curIndex;
     }
     r = func_00012CB4(l, idx);
     return func_000096D8(M2C_FIELD(r, void **, 0x1C));
@@ -713,13 +713,13 @@ void func_000077F8(void *arg0) {
     if (arg0 != NULL) {
         func_00010104(3, 1);
         func_000065FC(0xF);
-        void **v1c = M2C_FIELD(arg0, void ***, 0x1C);
-        paf::View *view = (paf::View *)M2C_FIELD(*v1c, void *(**)(void **), 0x24)(v1c);
+        void **v1c = (void **)((SuPageCtx *)arg0)->host;
+        paf::View *view = (paf::View *)(void *)((SuHost *)v1c)->GetView24();
         void *root = view->PageRoot((const char *)&D_000221AC);
         s32 w = M2C_FIELD(root, s32 *, 0x1D0);
         s32 d2c = M2C_FIELD(arg0, s32 *, 0x2C);
-        v1c = M2C_FIELD(arg0, void ***, 0x1C);
-        s32 txt = scePaf_BB3CBD19(M2C_FIELD(*v1c, s32 (**)(void **), 0x24)(v1c), &D_00022254, -1);
+        v1c = (void **)((SuPageCtx *)arg0)->host;
+        s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_00022254, -1);
         struct { VWStr s; s32 pad[6]; } sp;
         sp.s.buf = (u16 *)&PRX_ZERO;
         sp.s.len = 0;
@@ -740,7 +740,7 @@ void func_00007900(s32 arg0, void *arg1) {
     void **temp_a0;
     void *temp_v0;
 
-    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg1, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
+    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg1)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
         if (arg0 == 0) {
             func_00007984(temp_v0, arg1);
         } else {
@@ -754,8 +754,8 @@ void func_00007984(void *arg0, void *arg1) {
 
     func_00010104(3, 1);
     func_000065FC(3);
-    temp_a0 = M2C_FIELD(arg1, void ***, 0x1C);
-    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    temp_a0 = (void **)((SuPageCtx *)arg1)->host;
+    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 
@@ -786,7 +786,7 @@ s32 func_00008DC4(s32 arg0, s32 arg1) {
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000978C(M2C_FIELD(p, void **, 0x1C), &w, &h);
     temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
-    func_00009868(scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022294, -1), &sp.s, h, w);
+    func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022294, -1), &sp.s, h, w);
     func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
     ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
@@ -819,7 +819,7 @@ s32 func_00008E98(s32 arg0, s32 arg1) {
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000978C(M2C_FIELD(p, void **, 0x1C), &w, &h);
     temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
-    func_00009868(scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_000222B4, -1), &sp.s, h, w);
+    func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_000222B4, -1), &sp.s, h, w);
     func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
     ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
@@ -920,14 +920,14 @@ extern "C" void func_000080E0(void *o) {
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(M2C_FIELD(p, void **, 0x1C));
-    v = M2C_FIELD(o, void ***, 0x1C);
+    v = (void **)((SuPageCtx *)o)->host;
     M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
-    v = M2C_FIELD(o, void ***, 0x1C);
-    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate((const char *) &D_00021FAC);
+    v = (void **)((SuPageCtx *)o)->host;
+    ((SuHost *)v)->GetView24()->PageActivate((const char *) &D_00021FAC);
     ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
-    v = M2C_FIELD(o, void ***, 0x1C);
-    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot((const char *) &D_00022088);
+    v = (void **)((SuPageCtx *)o)->host;
+    pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
     }
@@ -945,16 +945,16 @@ void func_000081E4(void *arg0, s32 arg1) {
     func_00010104(3, 0);
     if (arg0 != NULL) {
         func_00010260(M2C_FIELD(arg0, s32 *, 0x2C));
-        temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
-        temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_000221AC)));
+        temp_a0 = (void **)((SuPageCtx *)arg0)->host;
+        temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC)));
         if (temp_v0 == 0) {
 
         } else {
             func_0000E180((paf::PhWidget *) temp_v0, arg0, 0);
-            temp_a0_2 = M2C_FIELD(arg0, void ***, 0x1C);
+            temp_a0_2 = (void **)((SuPageCtx *)arg0)->host;
             M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 0x1C)(temp_a0_2);
-            temp_s0 = M2C_FIELD(arg0, void ***, 0x1C);
-            func_00011224(temp_s0, M2C_FIELD(*temp_s0, s32 (**)(void **), 0x24)(temp_s0), (s32) &D_00021FAC, (s32) &D_00022088);
+            temp_s0 = (void **)((SuPageCtx *)arg0)->host;
+            func_00011224(temp_s0, (s32)((SuHost *)temp_s0)->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
             func_00000F20((s32) arg0);
             func_00001E10(1);
         }
@@ -1004,7 +1004,7 @@ void func_000099B0(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -1015,7 +1015,7 @@ void func_00009A08(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -1026,7 +1026,7 @@ void func_00009A60(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -1037,7 +1037,7 @@ void func_00009AB8(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -1048,7 +1048,7 @@ void func_00009B10(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -1063,7 +1063,7 @@ void func_00009BA0(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00007984(temp_v0, (s32) arg0);

@@ -269,7 +269,7 @@ extern "C" void func_00006360(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = o->unk20;
     o->unk38 = l;
-    func_0000F76C(t, M2C_FIELD(l, s32 *, 0x334));
+    func_0000F76C(t, ((paf::PhXmList *)l)->unk334);
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetItemNum(0);
     paf::PhXmList *y = o->unk38;
@@ -345,8 +345,8 @@ go:
     if (func_00001870(g) == 4) {
         l = M2C_FIELD(g, Class_00020098Ex **, 0x20);
         idx = -1;
-        if (M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x330) != 0) {
-            idx = M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x33C);
+        if (((SuPageCtx *)g)->list->itemCount != 0) {
+            idx = ((SuPageCtx *)g)->list->curIndex;
         }
         j = func_0000FC80(l, idx);
         if (j != 0 && M2C_FIELD(M2C_FIELD(j, void **, 0x1C), s32 *, 0x10) == 2) {
@@ -442,7 +442,7 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
     }
     paf::PhXmList *l = o->unk38;
     Class_00020098Ex *t = (Class_00020098Ex *) o->unk20;
-    func_00002888(o, func_0000FC80(t, M2C_FIELD(l, s32 *, 0x330) != 0 ? M2C_FIELD(l, s32 *, 0x33C) : -1));
+    func_00002888(o, func_0000FC80(t, ((paf::PhXmList *)l)->itemCount != 0 ? ((paf::PhXmList *)l)->curIndex : -1));
     paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
     if (page != 0) {
         page->KillTimerCB(0xCA);
@@ -544,7 +544,7 @@ s32 func_00006E94(void *self)
     if (n < 0) {
         return n;
     }
-    lim = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x334);
+    lim = ((SuPageCtx *)self)->list->unk334;
     if (n < lim) {
         func_0000F76C(M2C_FIELD(self, void **, 0x20), n);
     } else {
@@ -602,7 +602,7 @@ s32 func_00007034(void *self)
     }
     func_000056A8(M2C_FIELD(self, void **, 0x20));
     if (n > 0) {
-        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x334);
+        idx = ((SuPageCtx *)self)->list->unk334;
         if (n < idx) {
             func_0000F76C(M2C_FIELD(self, void **, 0x20), n);
         } else {
@@ -675,7 +675,7 @@ extern "C" void func_000074A4(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 s32 func_00007308(void *self, s32 a, s32 b) {
     Sd2738 *o = (Sd2738 *) self;
     s32 n = func_000092F0(o->unk28);
-    s32 m = M2C_FIELD(o->unk38, s32 *, 0x334);
+    s32 m = ((paf::PhXmList *)o->unk38)->unk334;
     if (n < m) {
         void *t = o->unk20;
         func_0000F76C(t, func_000092F0(o->unk28));

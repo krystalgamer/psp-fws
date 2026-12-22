@@ -1041,7 +1041,7 @@ void func_0000E7E0(s32 arg0)
     M2C_FIELD(arg0, s32 *, 0x918) = 0;
     M2C_FIELD(arg0, s16 *, 0x91C) = 0;
     M2C_FIELD(arg0, s32 *, 0xA1C) = 0;
-    M2C_FIELD(arg0, u8 *, 0xA30) = 0;
+    ((SdSaveParam *)arg0)->unkA30 = 0;
 }
 
 void func_0000E834(void *arg0) {
@@ -1090,7 +1090,7 @@ void func_0000E900(void *arg0) {
     if (func_00009020(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
         M2C_FIELD(arg0, s32 *, 0x10) = 2;
     }
-    M2C_FIELD(arg0, u8 *, 0xA30) = buf[0x500];
+    ((SdSaveParam *)arg0)->unkA30 = buf[0x500];
     func_0000EA3C((s32) arg0, (s32) buf);
 }
 
@@ -1100,10 +1100,10 @@ s32 func_0000E95C(void *o) {
         goto clr;
     }
     func_0000E9F8(o);
-    M2C_FIELD(o, s32 *, 0xA28) = sz;
+    ((SdSaveParam *)o)->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        M2C_FIELD(o, s32 *, 0xA24) = M2C_FIELD(o, s32 *, 0xA28);
+        M2C_FIELD(o, s32 *, 0xA24) = ((SdSaveParam *)o)->unkA28;
         if (func_00016060(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000E9F8(o);
             return 0;
@@ -1113,7 +1113,7 @@ s32 func_0000E95C(void *o) {
 clr:
     M2C_FIELD(o, s32 *, 0xA20) = 0;
     M2C_FIELD(o, s32 *, 0xA24) = 0;
-    M2C_FIELD(o, s32 *, 0xA28) = 0;
+    ((SdSaveParam *)o)->unkA28 = 0;
     return 0;
 }
 
@@ -1298,10 +1298,10 @@ extern "C" void func_0000F0B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     cb = M2C_FIELD(self, void (**)(void *, void *), 0x28);
     w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
     idx = M2C_FIELD(self, s32 *, 0x10);
-    hi = M2C_FIELD(w, s32 *, 0x33C);
-    lo = M2C_FIELD(w, s32 *, 0x338);
+    hi = ((paf::PhXmList *)w)->curIndex;
+    lo = ((paf::PhXmList *)w)->unk338;
     if (idx < hi - lo) return;
-    if (hi + (M2C_FIELD(w, s32 *, 0x334) - lo) - 1 < idx) return;
+    if (hi + (((paf::PhXmList *)w)->unk334 - lo) - 1 < idx) return;
     cb(M2C_FIELD(self, void **, 4), self);
     return;
 bad:
@@ -1432,8 +1432,8 @@ s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c)
     func_0000BD60(p, pos, 1);
     func_0000EF10(p, b);
     s32 idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o->owner)->list->curIndex;
     }
     if (pos < idx) {
         func_00005CE8(&o->list, (void *const *) &p);
@@ -1565,7 +1565,7 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
     void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
-    s32 idx = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+    s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
     s32 n = idx - ((SdJobView *) *it)->unk10;
     it.advance(n);
     return *it;
@@ -1666,8 +1666,8 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 {
     s32 idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o->owner)->list->curIndex;
     }
     VList::iterator it = o->list.begin();
     s32 first = ((SdJobView *) *it)->unk10;

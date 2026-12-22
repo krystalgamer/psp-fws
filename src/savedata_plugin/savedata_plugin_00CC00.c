@@ -82,7 +82,7 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
         void *w = M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x38);
         s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
-        s32 sel = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+        s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
         if (cur == sel) {
             if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
                 if (arg3 == 0) {

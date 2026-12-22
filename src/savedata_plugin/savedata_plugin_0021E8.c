@@ -17,8 +17,8 @@ extern char D_00021B70[];
 extern "C" void sceVshCommonGui_01B60A5C(void *gui, float time, float delay);
 
 extern "C" void func_0000273C(void *arg0) {
-    void **c = M2C_FIELD(arg0, void ***, 0x1C);
-    func_00011224(c, (s32) M2C_FIELD(*c, void *(**)(void **), 0x24)(c), (s32) D_00021B5C, (s32) D_00021B70);
+    void **c = (void **)((SuPageCtx *)arg0)->host;
+    func_00011224(c, (s32) (void *)((SuHost *)c)->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
     float t = D_00020970;
     float one = D_00020974;
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->SetOtherItemAlpha(one, t, 0.0f);

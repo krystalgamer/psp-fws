@@ -58,11 +58,11 @@ extern "C" void func_00009E30(void *o, u8 flag) {
     void *pg;
     func_00010104(3, 0);
     func_00010260(M2C_FIELD(o, void **, 0x2C));
-    v = M2C_FIELD(o, void ***, 0x1C);
+    v = (void **)((SuPageCtx *)o)->host;
     M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
-    v = M2C_FIELD(o, void ***, 0x1C);
-    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
+    v = (void **)((SuPageCtx *)o)->host;
+    ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
         paf::PhXmList *l = ((SuPageCtx *)o)->list;
         l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
@@ -70,8 +70,8 @@ extern "C" void func_00009E30(void *o, u8 flag) {
         paf::PhXmList *l = ((SuPageCtx *)o)->list;
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
-    v = M2C_FIELD(o, void ***, 0x1C);
-    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_000223C8);
+    v = (void **)((SuPageCtx *)o)->host;
+    pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
     }

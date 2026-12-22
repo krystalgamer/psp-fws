@@ -2251,51 +2251,7 @@ s32 func_00011E08(const char *name, void *out);
 s32 func_00012000(const char *pDirName, s32 type, s32 *size);
 s32 func_000120BC(s32 n, u32 blk);
 /* a save data file description (SceUtilitySavedataFileData; at 1.00 the last word names a file to stat) */
-typedef struct SdFileData {
-    void *buf;
-    u32 bufSize;
-    u32 size;
-    const char *path;
-} SdFileData;
-
-typedef struct SdSaveParam {
-    u8 pad0[0x1C];
-    s32 result;
-    u8 pad20[0x10];
-    s32 mode;
-    s32 unk34;
-    u32 overwrite;
-    u8 pad3C[0x40];
-    u32 dataSize;
-    u8 pad80[0x504];
-    SdFileData icon0;
-    SdFileData icon1;
-    SdFileData pic1;
-    SdFileData snd0;
-    void *newData;
-    u8 pad5C8[0x24];
-    u32 unk5EC;
-    s32 unk5F0;
-    u32 *unk5F4;
-    u8 pad5F8[0x438];
-    u8 unkA30;
-    u8 padA31[3];
-    s32 unkA34;
-} SdSaveParam;
-
-typedef struct SuListItem {
-    u8 pad0[0x10];
-    s32 id;
-    s32 unk14;
-    s32 unk18;
-    void *entry;
-} SuListItem;
-
-typedef struct SuVec {
-    void *data;
-    s32 count;
-    s32 capacity;
-} SuVec;
+#include "savedata_common.h"
 
 s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries);
 s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries);
@@ -2733,33 +2689,7 @@ typedef struct SuKeyTable {
     s32 count;
 } SuKeyTable;
 
-#ifdef __cplusplus
-struct SuPageCtx {
-    void *vptr;
-    void *unk04;
-    s32 unk08;
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
-    void *jobMgr;
-    void *host;
-    void *pageMgr;
-    void *unk24;
-    void *unk28;
-    void *unk2C;
-    SuKeyTable *keyTable;
-    void *unk34;
-    paf::PhXmList *list;
-    u8 pad3C[0x14];
-    u8 unk50;
-    u8 unk51;
-    bool unk52;
-    u8 pad53;
-    void *unk54;
-    void *unk58;
-    void *unk5C;
-};
-#endif
+#include "savedata_common.h"
 
 extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 

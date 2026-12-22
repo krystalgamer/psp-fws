@@ -9,8 +9,8 @@ void *func_00016CE0(Class_00024FA8 *o)
 {
     s32 idx = -1;
     VList::iterator it = o->list.begin();
-    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o->owner)->list->curIndex;
     }
     s32 first = ((Class_00025160 *) *it)->unk10;
     it.advance(idx - first);

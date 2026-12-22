@@ -543,7 +543,7 @@ s32 func_000128E4(void *arg0, void *arg1) {
     var_v1 = 0;
     if (arg1 != NULL) {
         temp_a0 = M2C_FIELD(arg0, u8 *, 0x4C);
-        if ((temp_a0 != 0) && ((temp_v0 = M2C_FIELD(arg1, u8 *, 0xA30), var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
+        if ((temp_a0 != 0) && ((temp_v0 = ((SdSaveParam *)arg1)->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
             var_v1 = 0;
         }
     }

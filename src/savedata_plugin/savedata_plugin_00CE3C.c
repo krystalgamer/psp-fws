@@ -3447,7 +3447,7 @@ void func_0000F644(void *arg0) {
         operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA20) = 0;
         M2C_FIELD(arg0, s32 *, 0xA24) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA28) = 0;
+        ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }
 #endif

@@ -16,14 +16,14 @@ extern "C" void func_0000932C(void *o) {
     if (o == 0) return;
     func_00010260(M2C_FIELD(o, void **, 0x2C));
     func_00010104(2, 0);
-    v = M2C_FIELD(o, void ***, 0x1C);
+    v = (void **)((SuPageCtx *)o)->host;
     M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
-    v = M2C_FIELD(o, void ***, 0x1C);
-    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
+    v = (void **)((SuPageCtx *)o)->host;
+    ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
     ((paf::PhWidget *) ((SuPageCtx *)o)->list)->ShowFade(D_00020FC8, 1, 0);
-    v = M2C_FIELD(o, void ***, 0x1C);
-    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_000223C8);
+    v = (void **)((SuPageCtx *)o)->host;
+    pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
     }
@@ -62,15 +62,15 @@ s32 func_00009574(void *a0) {
     M2C_FIELD(a0, s32 *, 0x10) = 2;
     r = func_0000F4BC(a0);
     if (r < 0) {
-        s32 t = M2C_FIELD(a0, s32 *, 0xA34);
+        s32 t = ((SdSaveParam *)a0)->unkA34;
         if (t != 0) {
             func_0001646C(t);
-            M2C_FIELD(a0, s32 *, 0xA34) = 0;
+            ((SdSaveParam *)a0)->unkA34 = 0;
         }
         return r;
     }
-    func_0001646C(M2C_FIELD(a0, s32 *, 0xA34));
-    M2C_FIELD(a0, s32 *, 0xA34) = 0;
+    func_0001646C(((SdSaveParam *)a0)->unkA34);
+    ((SdSaveParam *)a0)->unkA34 = 0;
     return 0;
 }
 

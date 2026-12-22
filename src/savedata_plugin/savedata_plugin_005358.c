@@ -371,7 +371,7 @@ void func_00006048(void *arg0) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void ***, 0x1C);
-    temp_v0 = (s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->PageRoot("page_listdata");
+    temp_v0 = (s32) ((SuHost *)temp_a0)->GetView24()->PageRoot("page_listdata");
     if (temp_v0 != 0) {
         func_000060B4(temp_v0, 0, 0, (s32) arg0);
     }
