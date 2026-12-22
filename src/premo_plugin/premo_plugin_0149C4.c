@@ -63,17 +63,17 @@ INCLUDE_ASM("nonmatchings/premo_plugin_0149C4", func_0000D56C);
 #endif
 
 #if FW_VERSION < 330
-void func_0000D56C(void *arg0) {
+void func_0000D56C(PremoObj *arg0) {
     void *temp_s1;
 
-    ((PremoObj *)arg0)->unk04 = 0;
-    ((PremoObj *)arg0)->unk08 = 0;
-    ((PremoObj *)arg0)->unk00 = 0;
-    ((PremoObj *)arg0)->unk28 = 0;
-    temp_s1 = arg0 + 0x40;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk00 = 0;
+    arg0->unk28 = 0;
+    temp_s1 = ((u8 *)arg0) + 0x40;
     sce_paf_private_strcpy(temp_s1, &D_0002AAF8);
-    ((PremoObj *)arg0)->unk38 = temp_s1;
-    ((PremoObj *)arg0)->unk34 = arg0;
+    arg0->unk38 = temp_s1;
+    arg0->unk34 = arg0;
 }
 #endif
 

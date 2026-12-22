@@ -425,14 +425,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000004C8);
 #endif
 
 #if FW_VERSION < 330
-void func_000004C8(s32 arg0) {
+void func_000004C8(paf::View *arg0) {
     if (func_000019A0() > 0) {
 
     } else {
         sceVshCommonUtil_622815DD(&D_00026FEC, &func_00000320);
         if (((s32) ((paf::View *) (((PremoObj *)func_00002478())->unk20))->paf::View::PageRoot((char const*) (&D_000291A8))) == 0) {
-            ((paf::View *) (arg0))->paf::View::PageOpen((char const*) (&D_000291A8), 0, 0);
-            ((paf::View *) (arg0))->paf::View::PageActivate((char const*) (&D_000291A8));
+            arg0->paf::View::PageOpen((char const*) (&D_000291A8), 0, 0);
+            arg0->paf::View::PageActivate((char const*) (&D_000291A8));
         }
     }
 }
@@ -1209,10 +1209,10 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_0000AB64);
 #endif
 
 #if FW_VERSION < 352
-void func_00001E08(void *arg0) {
-    ((PremoObj *)arg0)->unk00 = 0;
-    ((PremoObj *)arg0)->unk04 = 0;
-    ((PremoObj *)arg0)->unk08 = 0;
+void func_00001E08(PremoObj *arg0) {
+    arg0->unk00 = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
 }
 #endif
 
@@ -1271,21 +1271,21 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00001F34);
 #endif
 
 #if FW_VERSION < 330
-void func_00001F34(void *arg0) {
+void func_00001F34(PremoObj *arg0) {
     s32 temp_s0;
     s32 temp_s0_2;
 
-    temp_s0 = ((PremoObj *)arg0)->unk68;
+    temp_s0 = arg0->unk68;
     if (temp_s0 != 0) {
         ((paf::Module *) (temp_s0))->paf::Module::~Module();
         operator delete((void *) (temp_s0));
-        ((PremoObj *)arg0)->unk68 = 0;
+        arg0->unk68 = 0;
     }
-    temp_s0_2 = ((PremoObj *)arg0)->unk6C;
+    temp_s0_2 = arg0->unk6C;
     if (temp_s0_2 != 0) {
         ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
         operator delete((void *) (temp_s0_2));
-        ((PremoObj *)arg0)->unk6C = 0;
+        arg0->unk6C = 0;
     }
 }
 #endif
@@ -1809,9 +1809,9 @@ s32 func_00002C68(void) {
     return var_v0;
 }
 
-void func_00002C8C(void *arg0, s32 arg1) {
-    ((PremoObj *)arg0)->unk154 = arg1;
-    ((PremoObj *)arg0)->unk158 = arg1;
+void func_00002C8C(PremoObj *arg0, s32 arg1) {
+    arg0->unk154 = arg1;
+    arg0->unk158 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00002C98);
@@ -1828,18 +1828,18 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000031E4);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00003220);
 
-void func_000032AC(void *arg0) {
-    if ((((PremoObj *)arg0)->unkA8 == 0) || (((PremoObj *)arg0)->unkAC == 0)) {
+void func_000032AC(PremoObj *arg0) {
+    if ((arg0->unkA8 == 0) || (arg0->unkAC == 0)) {
 
     } else {
-        func_0000B778(arg0 + 0x17C);
+        func_0000B778(((u8 *)arg0) + 0x17C);
         func_00001FA4((s32) arg0, 0x10);
     }
 }
 
-void func_000032FC(void *arg0) {
-    if (((PremoObj *)arg0)->unkA8 != 0) {
-        if (((PremoObj *)arg0)->unkAC == 0) {
+void func_000032FC(PremoObj *arg0) {
+    if (arg0->unkA8 != 0) {
+        if (arg0->unkAC == 0) {
 
         } else {
             func_00001FA4((s32) arg0, 0x1000);
@@ -1847,10 +1847,10 @@ void func_000032FC(void *arg0) {
     }
 }
 
-s32 func_00003338(void *arg0, s32 arg1) {
-    if (((PremoObj *)arg0)->unk158 != arg1) {
+s32 func_00003338(PremoObj *arg0, s32 arg1) {
+    if (arg0->unk158 != arg1) {
         func_00003390((s32) arg0, arg1);
-        ((PremoObj *)arg0)->unk158 = arg1;
+        arg0->unk158 = arg1;
         func_00001FA4((s32) arg0, 0x300);
     }
     return 0;
@@ -1882,11 +1882,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00003678);
 #endif
 
 #if FW_VERSION < 330
-void func_00003678(void *arg0, s32 arg1) {
+void func_00003678(PremoObj *arg0, s32 arg1) {
     void *temp_s0;
 
-    ((PremoObj *)arg0)->unk20 = arg1;
-    temp_s0 = arg0 + 0x24;
+    arg0->unk20 = arg1;
+    temp_s0 = ((u8 *)arg0) + 0x24;
     func_00004470((s32) temp_s0, 0x10);
     func_000044A4((s32) temp_s0);
 }
@@ -2042,14 +2042,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004B7C);
 #endif
 
 #if FW_VERSION < 330
-void func_000045C0(void *arg0) {
+void func_000045C0(PremoObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_0000AB64((((PremoObj *)arg0)->unk00 + (((PremoObj *)arg0)->unk04 * 0xC)) - 0xC);
-    temp_v1 = ((PremoObj *)arg0)->unk04 - 1;
-    temp_v0 = ((PremoObj *)arg0)->unk08;
-    ((PremoObj *)arg0)->unk04 = temp_v1;
+    func_0000AB64((arg0->unk00 + (arg0->unk04 * 0xC)) - 0xC);
+    temp_v1 = arg0->unk04 - 1;
+    temp_v0 = arg0->unk08;
+    arg0->unk04 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {

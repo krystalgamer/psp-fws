@@ -261,8 +261,8 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_000546F4);
 #endif
 
 #if FW_VERSION < 303
-s32 func_00054760(void *arg0, s32 arg1) {
-    ((LftvMwSmall *)arg0)->unkB0 = arg1;
+s32 func_00054760(LftvMwSmall *arg0, s32 arg1) {
+    arg0->unkB0 = arg1;
     return 0;
 }
 #endif

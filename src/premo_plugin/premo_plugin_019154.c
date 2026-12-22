@@ -870,8 +870,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00016D40);
 #endif
 
 #if FW_VERSION < 330
-s32 func_00016D40(void *arg0, s32 arg1) {
-    ((PremoObj *)arg0)->unkB4 = arg1;
+s32 func_00016D40(PremoObj *arg0, s32 arg1) {
+    arg0->unkB4 = arg1;
     return 0;
 }
 #endif

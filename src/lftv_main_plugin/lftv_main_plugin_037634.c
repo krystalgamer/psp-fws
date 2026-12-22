@@ -262,14 +262,14 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002E4E8);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002E5BC);
 
-s32 func_00016AB8(void *arg0) {
-    return ((LftvMainObj *)arg0)->unk1D4;
+s32 func_00016AB8(LftvMainObj *arg0) {
+    return arg0->unk1D4;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00016AC0);
 
-s32 func_00016B14(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk1EC = arg1;
+s32 func_00016B14(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
     return 0;
 }
 #endif
@@ -1147,11 +1147,11 @@ s32 func_00030888(void *arg0) {
     return 0;
 }
 
-s32 func_000308D0(void *arg0) {
+s32 func_000308D0(LftvMainObj *arg0) {
     s32 var_v0;
     void *temp_v1;
 
-    temp_v1 = (void *)((LftvMainObj *)arg0)->unk08;
+    temp_v1 = (void *)arg0->unk08;
     var_v0 = 0x8000FFFF;
     if (temp_v1 != NULL) {
         var_v0 = ((LftvMainObj *)temp_v1)->unk08;
@@ -1159,18 +1159,18 @@ s32 func_000308D0(void *arg0) {
     return var_v0;
 }
 
-u8 func_000308EC(void *arg0) {
-    return ((LftvMainFlags *)arg0)->unk04;
+u8 func_000308EC(LftvMainFlags *arg0) {
+    return arg0->unk04;
 }
 
-s32 func_000308F4(void *arg0) {
+s32 func_000308F4(LftvMainObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((LftvMainObj *)arg0)->unk08;
+    temp_v0 = arg0->unk08;
     if (temp_v0 != 0) {
         func_00033EC4(temp_v0);
         func_00033C24();
-        ((LftvMainObj *)arg0)->unk08 = 0;
+        arg0->unk08 = 0;
     }
     return 0;
 }
@@ -1247,8 +1247,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00032564);
 #endif
 
 #if FW_VERSION == 250
-s32 func_0003157C(void *arg0) {
-    return ((LftvMainObj *)arg0)->unk144 > 0;
+s32 func_0003157C(LftvMainObj *arg0) {
+    return arg0->unk144 > 0;
 }
 #endif
 
@@ -1307,11 +1307,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00031DBC);
 #endif
 
 #if FW_VERSION == 250
-s32 func_00031DBC(void *arg0, s32 arg1, s32 arg2) {
+s32 func_00031DBC(LftvMainObj *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0xB) {
 
     } else if ((arg2 != 0) & (arg2 != 2)) {
-        ((LftvMainObj *)arg0)->unk140 = 1;
+        arg0->unk140 = 1;
         func_00031E08((s32) arg0);
     }
     return 0;

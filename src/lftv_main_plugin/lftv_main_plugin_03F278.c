@@ -563,16 +563,16 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00034148);
 #endif
 
 #if FW_VERSION == 250
-s32 func_00034148(void *arg0) {
-    sce_paf_private_memset(arg0 + 0x24, 0, 0x21);
-    sce_paf_private_memset(arg0 + 0x45, 0, 0xD);
-    sce_paf_private_memset(arg0 + 0x52, 0, 0x10);
-    sce_paf_private_memset(arg0 + 0x62, 0, 0x80);
-    ((LftvMainObj *)arg0)->unkE4 = -1;
-    sce_paf_private_memset((s32) (arg0 + 0xE8), 0, 8);
-    sce_paf_private_memset((s32) (arg0 + 0xF0), 0, 7);
-    sce_paf_private_memset((s32) (arg0 + 0xF7), 0, 0x21);
-    ((LftvMainObj *)arg0)->unk118 = 0;
+s32 func_00034148(LftvMainObj *arg0) {
+    sce_paf_private_memset(((u8 *)arg0) + 0x24, 0, 0x21);
+    sce_paf_private_memset(((u8 *)arg0) + 0x45, 0, 0xD);
+    sce_paf_private_memset(((u8 *)arg0) + 0x52, 0, 0x10);
+    sce_paf_private_memset(((u8 *)arg0) + 0x62, 0, 0x80);
+    arg0->unkE4 = -1;
+    sce_paf_private_memset((s32) (((u8 *)arg0) + 0xE8), 0, 8);
+    sce_paf_private_memset((s32) (((u8 *)arg0) + 0xF0), 0, 7);
+    sce_paf_private_memset((s32) (((u8 *)arg0) + 0xF7), 0, 0x21);
+    arg0->unk118 = 0;
     return 0;
 }
 #endif
@@ -596,20 +596,20 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000341A4);
 #endif
 
 #if FW_VERSION == 250
-s32 func_000341E8(void *arg0) {
+s32 func_000341E8(LftvMainObj *arg0) {
     void *temp_s0;
 
-    sce_paf_private_memcpy(arg0 + 0x52, sceVshLftvMw_5C471047(0), 0xF);
-    sce_paf_private_memcpy(arg0 + 0x62, sceVshLftvMw_59456C6E(0), 0x7F);
-    ((LftvMainObj *)arg0)->unkE4 = sceVshLftvMw_95745BE1(0);
-    temp_s0 = arg0 + 0xF0;
-    sce_paf_private_memcpy((s32) (arg0 + 0xE8), sceVshLftvMw_2A7D1F76(0), 7);
-    sce_paf_private_memcpy((s32) (arg0 + 0xF7), sceVshLftvMw_38CC4A9B(0), 0x20);
+    sce_paf_private_memcpy(((u8 *)arg0) + 0x52, sceVshLftvMw_5C471047(0), 0xF);
+    sce_paf_private_memcpy(((u8 *)arg0) + 0x62, sceVshLftvMw_59456C6E(0), 0x7F);
+    arg0->unkE4 = sceVshLftvMw_95745BE1(0);
+    temp_s0 = ((u8 *)arg0) + 0xF0;
+    sce_paf_private_memcpy((s32) (((u8 *)arg0) + 0xE8), sceVshLftvMw_2A7D1F76(0), 7);
+    sce_paf_private_memcpy((s32) (((u8 *)arg0) + 0xF7), sceVshLftvMw_38CC4A9B(0), 0x20);
     sce_paf_private_memcpy((s32) temp_s0, sceVshLftvMw_1D700DE1(0), 6);
     if (strnlen(temp_s0, 7) == 0) {
         sce_paf_private_strncpy(temp_s0, (M2C_UNK*) ("1.000"), 6);
     }
-    ((LftvMainObj *)arg0)->unk118 = sceVshLftvMw_0F42084B(0);
+    arg0->unk118 = sceVshLftvMw_0F42084B(0);
     return 0;
 }
 #endif
@@ -1061,14 +1061,14 @@ void func_00043C00(s32 arg0) {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00043C28);
 
 #if FW_VERSION < 270
-void func_00037D78(void *arg0) {
-    ((LftvMainObj *)arg0)->unk00 = (s32)&D_00047020;
-    ((LftvMainObj *)arg0)->unk04 = -1;
+void func_00037D78(LftvMainObj *arg0) {
+    arg0->unk00 = (s32)&D_00047020;
+    arg0->unk04 = -1;
 }
 
-void func_00037D90(void *arg0) {
-    ((LftvMainObj *)arg0)->unk00 = (s32)&D_00047020;
-    ((LftvMainObj *)arg0)->unk04 = -1;
+void func_00037D90(LftvMainObj *arg0) {
+    arg0->unk00 = (s32)&D_00047020;
+    arg0->unk04 = -1;
 }
 
 void func_00037DA8(M2C_UNK **arg0) {
@@ -1091,7 +1091,7 @@ void func_00037DF8(M2C_UNK **arg0) {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00043C50);
 
 #if FW_VERSION == 260
-s32 func_00043D24(void *arg0) {
+s32 func_00043D24(LftvMainObj *arg0) {
     M2C_UNK *temp_s0;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -1106,7 +1106,7 @@ s32 func_00043D24(void *arg0) {
         var_s1 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             var_s1 = sceKernelStartThread(temp_v0_2, 0U, NULL);
-            ((LftvMainObj *)arg0)->unk04 = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
+            arg0->unk04 = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
         }
     }
     return var_s1;
@@ -1118,7 +1118,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00043D24);
 #endif
 
 #if FW_VERSION == 250
-s32 func_00043D24(void *arg0) {
+s32 func_00043D24(LftvMainObj *arg0) {
     M2C_UNK *temp_s0;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -1133,7 +1133,7 @@ s32 func_00043D24(void *arg0) {
         var_s1 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             var_s1 = sceKernelStartThread(temp_v0_2, 0U, NULL);
-            ((LftvMainObj *)arg0)->unk04 = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
+            arg0->unk04 = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
         }
     }
     return var_s1;
@@ -1938,8 +1938,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039D0C);
 #endif
 
 #if FW_VERSION < 270
-void func_0003B664(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000481D4));
+void func_0003B664(paf::Module *arg0) {
+    arg0->paf::Module::SetInterface(1, (void*) ((s32) &D_000481D4));
 }
 #endif
 
