@@ -30,7 +30,11 @@ INCLUDE_ASM("nonmatchings/paf_02DD14", _ZNK10PSJSObject11ToPrimitiveE15ToPrimiti
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
+#else
 int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
+#endif
     PafMapRef it(0);
     PafMapRef tmp;
 
@@ -79,7 +83,11 @@ int PSJSObject::DelAttr(psjsname const &name) {
 }
 #endif
 
+#if FW_VERSION == 100
+bool PSJSObject::GetAttr(int i, PSJSValue *out) const {
+#else
 int PSJSObject::GetAttr(int i, PSJSValue *out) const {
+#endif
     psjsstring s(i);
     unsigned short const *str = s.c_str();
     psjsname n(context, str);

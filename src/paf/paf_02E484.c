@@ -19,9 +19,8 @@ static inline const u16 *str_cstr_2e484(const psjsstring &s) {
     return p;
 }
 
-extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, int);
 extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
-    int found = 0;
+    bool found = false;
     if (argc > 0) {
         PSJSObject *obj = self.GetObject();
         PSJSValue *protoPtr = &obj->proto;
@@ -67,7 +66,7 @@ extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int,
         }
         *protoPtr = savedProto;
     }
-    ret = ((PSJSValueImpl *(*)(const PSJSContext &, int))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb)(ctx, found);
+    ret = PSJSValueImpl::NewFromPool(ctx, found);
     return 1;
 }
 #else

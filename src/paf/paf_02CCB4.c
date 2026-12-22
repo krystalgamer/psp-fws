@@ -775,7 +775,7 @@ void func_00031784(void *arg0) {
     if (temp_v1 == 0) {
 
     } else {
-        _ZN15psjsstring_impl6DecRefEv(temp_v1);
+        ((psjsstring_impl *)temp_v1)->DecRef();
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
@@ -1283,7 +1283,7 @@ extern "C" void func_0002F9B4(u8 *buf, int bufSize, float val) {
 
 const char s_fmt_3200C[] = "%s";
 
-s32 _Z11PSJS_Mallocj(u32 arg0) {
+int PSJS_Malloc(unsigned int arg0) {
     return func_00027D60((s32) arg0);
 }
 

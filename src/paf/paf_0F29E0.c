@@ -1734,8 +1734,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList13SetArrowAlphaEfff);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION >= 250
-int paf::PhXmList::ArrowMove(vec4 const &v, float a, float b) {
-    return SetAnim(0x100000D, a, b, 4, v);
+void paf::PhXmList::ArrowMove(vec4 const &v, float a, float b) {
+    SetAnim(0x100000D, a, b, 4, v);
 }
 #endif
 

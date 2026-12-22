@@ -372,8 +372,8 @@ static inline vec4 mkv_sit(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-extern "C" s32 _ZN3paf8PhXmList11SetItemTypeEii(void *self_raw, s32 type, s32 idx) {
-    XmList_SIT *self = (XmList_SIT *)self_raw;
+s32 paf::PhXmList::SetItemType(int type, int idx) {
+    XmList_SIT *self = (XmList_SIT *)this;
     switch (type & 0xFFFF) {
     case 0:
         self->f340 = 65.0f;
@@ -1640,12 +1640,11 @@ struct XmList_FI {
     u8 f3A9;
 };
 
-extern "C" void _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(void *, const vec4 &, float, float);
 void paf::PhXmList::FocusIn(float dur) {
     XmList_FI *self = (XmList_FI *)this;
     self->v49_SetAnim(0x0100000A, dur, 0.0f, 4, mkv_FI(1.0f, 1.0f, 1.0f, 1.0f));
     ((paf::PhXmList *)(self))->SetArrowAlpha(0.0f, dur, 0.0f);
-    _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(self, mkv_FI(10.0f, 0.0f, 0.0f, 1.0f), dur, 0.0f);
+    ((paf::PhXmList *)(self))->ArrowMove(mkv_FI(10.0f, 0.0f, 0.0f, 1.0f), dur, 0.0f);
     ((paf::PhXmList *)(self))->FocusLocal(dur);
     ((paf::PhXmList *)(self))->SetOtherItemAlpha(1.0f, dur, 0.0f);
     self->f3A9 = 1;
@@ -1943,8 +1942,8 @@ int paf::PhXmList::SetArrowAlpha(float alpha, float a, float b) {
     return SetAnim(0x100000C, a, b, 4, vec4(alpha, alpha, alpha, alpha));
 }
 
-int paf::PhXmList::ArrowMove(vec4 const &v, float a, float b) {
-    return SetAnim(0x100000D, a, b, 4, v);
+void paf::PhXmList::ArrowMove(vec4 const &v, float a, float b) {
+    SetAnim(0x100000D, a, b, 4, v);
 }
 
 void paf::PhXmList::BlinkStart(float t) {

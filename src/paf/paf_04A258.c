@@ -2787,8 +2787,6 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171704);
 #if FW_VERSION == 100
 extern "C" {
 void func_00037D88(s32);
-void _ZN14Class_001718F0C1Ev(void *);
-void _ZN14Class_00171880C1Ev(void *);
 extern u8 D_0012713C[];
 }
 
@@ -2802,11 +2800,11 @@ struct TgaDec_3DDD0 {
 };
 struct PngDec_3DDD0 {
     u8 pad[0xC];
-    PngDec_3DDD0() { _ZN14Class_001718F0C1Ev(this); }
+    PngDec_3DDD0() { ::new (this) Class_001718F0(); }
 };
 struct JpgDec_3DDD0 {
     u8 pad[0x658];
-    JpgDec_3DDD0() { _ZN14Class_00171880C1Ev(this); }
+    JpgDec_3DDD0() { ::new (this) Class_00171880(); }
 };
 
 extern "C" Decoder_4CCB0 *func_0003DDD0(s32 stream, s32 size, s32 fmt) {

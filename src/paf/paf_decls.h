@@ -1099,7 +1099,7 @@ public:
     void ScrollDown(float, paf::PhEvent*);
     void CloseOff(int, float, float);
     int SetArrowAlpha(float, float, float);
-    int ArrowMove(vec4 const&, float, float);
+    void ArrowMove(vec4 const&, float, float);
     void ShowItems(float, float);
     void HideItems(float, float);
     void SetOtherItemAlpha(float, float, float);
@@ -1292,7 +1292,11 @@ public:
     ~PSJSValue() { if (impl) impl->DecRef(); }
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
+#if FW_VERSION == 100
+    bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+#else
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+#endif
 #if FW_VERSION == 100
     bool ToBool() const;
     int ToInt32() const;
@@ -1363,14 +1367,22 @@ public:
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
 #endif
+#if FW_VERSION == 100
+    virtual bool GetAttr(psjsname const&, PSJSValue*) const;
+#else
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
+#endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
 #if FW_VERSION == 100
     virtual void DelAttr(psjsname const&);
 #else
     virtual int DelAttr(psjsname const&);
 #endif
+#if FW_VERSION == 100
+    virtual bool GetAttr(int, PSJSValue*) const;
+#else
     virtual int GetAttr(int, PSJSValue*) const;
+#endif
     virtual void SetAttr(int, PSJSValue const&);
     virtual void DelAttr(int);
     static void operator delete(void *);
@@ -7231,14 +7243,12 @@ void _TIFFsetLongArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetNString(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
-M2C_UNK _Z11PSJS_Mallocj(u32 arg0);
 #if FW_VERSION == 100
 #endif
 void _ZN11PSJSContextC1ERKS_(s32 **arg0, s32 **arg1);
 void _ZN11PSJSContextC1Ev(s32 *arg0);
 void _ZN11PSJSContextD1Ev(s32 **arg0);
 void _ZN14Class_0019D238D2Ev(void *arg0);
-void _ZN15psjsstring_impl6DecRefEv(s32 *arg0);
 void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0);
 void _ZN3paf15CriticalSectionD1Ev(s32 *arg0);
 void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
@@ -9636,6 +9646,8 @@ void func_000F6234(struct Unk_func_000F6234_0 *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000F5A30(void *, vec4 const &, float, float, int);
 extern "C++" vec4 operator-(vec4 const &, vec4 const &);
+extern "C++" vec4 operator/(vec4 const &, float);
+extern "C++" vec4 clamp4(vec4 const &, float, float);
 #endif
 int func_000F6264(void *);
 void func_000F62C0(struct Unk_func_000F62C0_0 *arg0);
