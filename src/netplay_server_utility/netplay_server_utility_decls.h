@@ -582,10 +582,6 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 NsuWStrLocal NsuSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
 NsuWStrLocal NsuSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 #endif
-void _ZN14Class_00004490D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);
-void _ZN16Class_00004490_2D0Ev(s32 **arg0);
-void _ZN16Class_00004490_2D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_000001AC(void);

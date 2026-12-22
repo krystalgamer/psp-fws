@@ -121,10 +121,6 @@ extern s8 D_00004894;
 extern M2C_UNK D_0000495C;
 extern s32 D_000049C0;
 
-void _ZN14Class_00004750D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00004750D1Ev(M2C_UNK **arg0);
-void _ZN16Class_00004750_2D0Ev(s32 **arg0);
-void _ZN16Class_00004750_2D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 M2C_UNK func_0000015C(...);
 s32 func_000001FC(void);

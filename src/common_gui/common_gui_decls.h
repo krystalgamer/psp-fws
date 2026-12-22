@@ -482,26 +482,10 @@ extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;
 
-void _ZN14Class_000037F0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000037F0D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00008148D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00008148D1Ev(M2C_UNK **arg0);
-void _ZN16Class_000037F0_2D0Ev(M2C_UNK **arg0);
 void _ZN3vsh10OptionMenu11UpdateItemsEv(void);
 s32 *_ZN3vsh10OptionMenu12ShadowRenderEv(void);
-s32 _ZN3vsh10OptionMenu6IsOpenEv(void);
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2);
-void _ZN3vsh12BusyIcon_DecEv(void);
-void _ZN3vsh12BusyIcon_IncEv(void);
-void _ZN3vsh12GetString_OKEv(void);
-void _ZN3vsh13Infobar_CloseEv(void);
-void _ZN3vsh13MessageDialog10HideDeleteEv(s32 *arg0);
-s32 _ZN3vsh13MessageDialog12GetBasePlaneEv(void **arg0);
 void _ZN3vsh13MessageDialog16SetDeleteHandlerEPFvPvES1_(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
-void _ZN3vsh14GetString_BackEv(void);
-void _ZN3vsh15GetString_EnterEv(void);
-void _ZN3vsh16GetString_CancelEv(void);
-void _ZN3vsh16GetString_OptionEv(void);
 M2C_UNK func_00000000(...);
 #if FW_VERSION < 260
 const wchar_t *func_000005CC(const char *name, Locale locale);

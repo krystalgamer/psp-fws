@@ -189,9 +189,6 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
-void _ZN3vsh10RebootLock4ExitEv(void);
-void _ZN3vsh10RebootLock4InitEv(void);
-void _ZN3vsh10RebootLock6RebootEv(void);
 void _ZN3vsh10RebootLockC1Ev(void);
 void _ZN3vsh10RebootLockD1Ev(void);
 void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1);

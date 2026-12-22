@@ -2373,72 +2373,16 @@ M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
-void _ZN14Class_00020768C1Ev(M2C_UNK **arg0);
-void _ZN14Class_00020768C2Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void _ZN14Class_00020A08D0Ev(s32 **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_00020A08D1Ev(void *arg0);
-#endif
-void _ZN14Class_00021038C2Ev(void *self);
-void _ZN14Class_00021038D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00021038D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_00021038D2Ev(s32 arg0);
-void _ZN14Class_000212C0C1Eii(s32 arg0, s32 arg1, s32 arg2);
-void _ZN14Class_000212C0C2Eii(s32 arg0, s32 arg1, s32 arg2);
-void _ZN14Class_00021340C2Ev(void *self);
-#if FW_VERSION == 100
-void _ZN14Class_00021DC0D0Ev(s32 **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_00021DC0D1Ev(void *arg0);
+#endif
+#if FW_VERSION == 100
 #endif
 void _ZN14Class_00021E38C1Ei(s32 arg0, s32 arg1);
-void _ZN14Class_00021E38C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00022070C1Ev(M2C_UNK **arg0);
-void _ZN14Class_00022070C2Ev(M2C_UNK **arg0);
-void _ZN14Class_00022070D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00022070D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00022070D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00022488D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00022488D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00022488D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000224C8C1Ei(struct Unk_func_0000C50C_0 *arg0, s32 arg1);
-void _ZN14Class_000224F0C2Ev(void *self);
-void _ZN14Class_000224F0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000224F0D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_000224F0D2Ev(s32 arg0);
-void _ZN14Class_000224F8D0Ev(s32 **arg0);
-void _ZN14Class_000224F8D1Ev(s32 **arg0);
-void _ZN14Class_000224F8D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00022508D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00022518D0Ev(M2C_UNK **arg0);
-s32 _ZN14Class_00022518D1Ev(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
-void _ZN14Class_00022578C1Ei(struct Unk_func_000040AC_0 *arg0, s32 arg1);
-void _ZN14Class_00022578C2Ei(void *arg0, s32 arg1);
-void _ZN14Class_000226A0C1Ei(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
-s32 _ZN14Class_000226A0C2Ei(s32, s32);
-void _ZN14Class_000226B8D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000226B8D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000226B8D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000226D0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000226D0D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_000226D0D2Ev(s32);
-void _ZN14Class_00022B58D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00022B58D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00022B58D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00023078C1Ei(void *arg0, s32 arg1);
-void _ZN16Class_000212C0_2C1Eii(s32 arg0, s32 arg1, s32 arg2);
-void _ZN16Class_000212C0_2C2Eii(s32 arg0, s32 arg1, s32 arg2);
-void _ZN16Class_00022B58_2D0Ev(M2C_UNK **arg0);
-void _ZN16Class_00022B58_2D1Ev(M2C_UNK **arg0);
-void _ZN17Class_00022070_b2C1Ev(M2C_UNK **arg0);
-void _ZN17Class_00022070_b2C2Ev(M2C_UNK **arg0);
-void _ZN17Class_00022070_b2D0Ev(M2C_UNK **arg0);
-void _ZN17Class_00022070_b2D1Ev(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void _ZN17Class_00022070_b2D2Ev(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
