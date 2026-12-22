@@ -61,6 +61,9 @@ typedef struct NsuViewHooks {
 #if FW_VERSION == 100
 extern "C" char PRX_ZERO;
 /* a wide string (VWStr; empty = the PRX_ZERO sentinel); real name unknown */
+extern "C" void *func_00001528(void *, const u16 *);
+extern "C" void *func_000018EC(void *, const u16 *, s32);
+extern "C" void *func_00001850(void *, const void *);
 class Str_000017D0 {
 public:
     u16 *buf;
@@ -75,9 +78,9 @@ public:
         Assign(s);
     }
     ~Str_000017D0();
-    Str_000017D0 &Assign(const u16 *s) __asm__("func_00001528");
-    Str_000017D0 &Assign(const u16 *s, s32 n) __asm__("func_000018EC");
-    Str_000017D0 &operator=(const Str_000017D0 &o) __asm__("func_00001850");
+    inline Str_000017D0 &Assign(const u16 *s) { return *(Str_000017D0 *)func_00001528(this, s); }
+    inline Str_000017D0 &Assign(const u16 *s, s32 n) { return *(Str_000017D0 *)func_000018EC(this, s, n); }
+    inline Str_000017D0 &operator=(const Str_000017D0 &o) { return *(Str_000017D0 *)func_00001850(this, &o); }
 };
 #else
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -228,15 +231,19 @@ struct Unk_func_00003514_0 {
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+#if FW_VERSION == 100
+extern "C" void *func_000036E8(void *, const char *);
+#endif
+extern "C" void *func_0000385C(void *, const void *);
 class VStr {
 public:
     char *buf;
     s32 len;
     VStr &Assign(const char *s, s32 n);
 #if FW_VERSION == 100
-    VStr &Assign(const char *s) __asm__("func_000036E8");
+    inline VStr &Assign(const char *s) { return *(VStr *)func_000036E8(this, s); }
 #endif
-    VStr &operator=(const VStr &o) __asm__("func_0000385C");
+    inline VStr &operator=(const VStr &o) { return *(VStr *)func_0000385C(this, &o); }
 };
 #endif
 
@@ -302,6 +309,12 @@ struct VArrElem {
 class VAlloc {
 };
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_00003514;
+extern "C" void func_00003524(Arr_00003514 *, int);
+extern "C" void func_00003738(Arr_00003514 *, int);
+extern "C" void func_00003558(void *);
+extern "C" void func_00003674(Arr_00003514 *);
+extern "C" void func_000035E0(Arr_00003514 *, const VArrElem &);
 class Arr_00003514 {
 public:
     VArrElem *data;
@@ -335,11 +348,11 @@ public:
         return Iter(data + count);
     }
 #endif
-    void Reserve(int n) __asm__("func_00003524");
-    void Grow(int n) __asm__("func_00003738");
-    void Clear() __asm__("func_00003558");
-    void PopBack() __asm__("func_00003674");
-    void PushBack(const VArrElem &e) __asm__("func_000035E0");
+    inline void Reserve(int n) { func_00003524(this, n); }
+    inline void Grow(int n) { func_00003738(this, n); }
+    inline void Clear() { func_00003558(this); }
+    inline void PopBack() { func_00003674(this); }
+    inline void PushBack(const VArrElem &e) { func_000035E0(this, e); }
     ~Arr_00003514();
 };
 #endif
@@ -347,6 +360,8 @@ public:
 #ifdef __cplusplus
 /* the page manager (twin of netplay_client_plugin's Class_0000E6C0_2).
    vtables are data: _ZTV16Class_00004490_2 = D_00004490 - 8, _ZTV14Class_00004490 = D_000043B8 - 8 */
+class Class_00004490_2;
+extern "C" void func_0000297C(Class_00004490_2 *);
 class Class_00004490_2 {
 public:
     Class_00004490_2(int n);
@@ -364,7 +379,7 @@ public:
     virtual s32 PushPage(const char *page) __asm__("func_00003344");
     virtual s32 PopPage() __asm__("func_00003450");
     virtual s32 ReplacePage(const char *page) __asm__("func_00002838");
-    void Dump() __asm__("func_0000297C");
+    inline void Dump() { func_0000297C(this); }
 #else
     virtual void vfunc08();                 /* func_0000320C */
     virtual void vfunc0C();                 /* func_000032A0: clear */
@@ -681,7 +696,6 @@ void func_0000149C(paf::PhWidget *w);
 void func_0000149C(void);
 #endif
 #if FW_VERSION != 100
-void func_00001528(s32 arg0, s32 arg1);
 #endif
 void func_000016C8(void);
 void func_000016D4(void);
@@ -699,7 +713,6 @@ void func_0000186C(u8 arg0, float arg1);
 /* func_000018CC passes only the first argument (f12 left as is) */
 void func_000018CC(void);
 #if FW_VERSION != 100
-M2C_UNK func_000018EC(s32, s32, s32);
 #endif
 void func_0000192C(void);
 u32 func_000019A0(const char *src, s32 unused, u16 *dst, u32 max);
@@ -762,6 +775,9 @@ s32 func_00002468(void);
 s32 func_00002534(s32 a, s32 b, s32 c);
 s32 func_000025AC(u8 **out);
 #if FW_VERSION != 100
+void func_00001528(s32 arg0, s32 arg1);
+M2C_UNK func_000018EC(s32, s32, s32);
+void func_000036E8(s32 arg0, s32 arg1);
 void func_000025E4(void *arg0);
 #endif
 s32 func_00002638(void);
@@ -798,10 +814,8 @@ s32 func_000032F8(Class_00004490_2 *p, s32 arg);
 #endif
 M2C_UNK func_00003520(...);
 #if FW_VERSION != 100
-M2C_UNK func_00003558(void *);
 #endif
 #if FW_VERSION != 100
-void func_000036E8(s32 arg0, s32 arg1);
 #endif
 M2C_UNK func_000038F0(s32, s32, s32);
 void func_0000399C(M2C_UNK **arg0);
