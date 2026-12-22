@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_OWN_func_0003F340
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -16,7 +17,7 @@ extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *p) {
     return r;
 }
 
-void *func_0003F340(u8 *p) __asm__("func_0003F340");
+extern "C" void *func_0003F340(u8 *p);
 void *func_0003F340(u8 *p) { return p + 0x20; }
 
 #endif

@@ -408,9 +408,9 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9394);
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9450);
 
 void func_000E9498(void) {
-    M2C_VFIELD(&D_00162460, s16, 0x190C) = 0;
-    M2C_VFIELD(&D_00162460, s16, 0x190A) = 0;
-    M2C_VFIELD(&D_00162460, s16, 0x18EA) = 0;
+    D_00162460.unk190C = 0;
+    D_00162460.unk190A = 0;
+    D_00162460.unk18EA = 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E94B0);
@@ -472,7 +472,7 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9AA4);
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9AEC);
 
 s32 func_000E9D4C(void) {
-    return M2C_VFIELD(&D_00162460, s32, 0xA820);
+    return D_00162460.unkA820;
 }
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9D64);

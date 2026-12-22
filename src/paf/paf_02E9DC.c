@@ -4,6 +4,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_OWN_func_0002EB0C
 #include "paf_decls.h"
 
 s32 *func_0002E9DC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -108,7 +109,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
 #endif
 
 #if FW_VERSION < 260
-void func_0002EB0C(void *arg0) __asm__("func_0002EB0C");
+extern "C" void func_0002EB0C(void *arg0);
 
 void func_0002EB0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;

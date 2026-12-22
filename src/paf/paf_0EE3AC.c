@@ -475,9 +475,10 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF07C);
 #endif
 
 #if FW_VERSION == 100
-void ef38c_(void *, void *) __asm__("func_000EF38C");
+struct VP000EF38C;
+extern "C" void func_000EF38C(VP000EF38C *, s32 *);
 extern "C" void func_000EF118(u8 *p, s32 a);
-void func_000EF118(u8 *p, s32 a) { ef38c_(p + 0x550, &a); }
+void func_000EF118(u8 *p, s32 a) { func_000EF38C((VP000EF38C *)(p + 0x550), &a); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF118);
 #endif

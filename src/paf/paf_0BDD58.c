@@ -2,6 +2,9 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
+#define PAF_OWN_func_00069234
+#define PAF_OWN_func_00069280
+#define PAF_OWN_func_000C25D8
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
@@ -259,7 +262,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069170);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00069234(char *p, s32 id, bool v) __asm__("func_00069234");
+extern "C" s32 func_00069234(char *p, s32 id, bool v);
 s32 func_00069234(char *p, s32 id, bool v) {
     s32 r;
     if (id < 0xD) r = ((paf::PhSRender *)*(char **)(p + 8))->SetStyle(id, v);
@@ -271,8 +274,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069234);
 #endif
 
 #if FW_VERSION == 100
-s32 f69280d(char *p, s32 id, float v) __asm__("func_00069280");
-s32 f69280d(char *p, s32 id, float v) {
+extern "C" s32 func_00069280(char *p, s32 id, float v);
+s32 func_00069280(char *p, s32 id, float v) {
     s32 r;
     if (id < 0xD) {
         r = ((paf::PhSRender *)*(char **)(p + 8))->SetStyle(id, v);
@@ -345,8 +348,9 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRf);
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
 #if FW_VERSION == 100
-extern "C" s32 x693F8x(char *o, s32 k, s32 *out) __asm__("func_000693F8");
-extern "C" s32 x693F8x(char *o, s32 k, s32 *out) {
+extern "C" s32 func_000693F8(s32 o_, s32 k, s32 out_) {
+    char *o = (char *)o_;
+    s32 *out = (s32 *)out_;
     if (k < 13) return ((paf::PhSRender const *)(*(void **)(o + 8)))->GetStyle(k, *(int *)(out));
     register s32 v __asm__("$2"); /* stand-in */
     switch (k) {
@@ -798,12 +802,11 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2580);
 #endif
 
 #if FW_VERSION == 100
-s32 g693F8(s32 *, s32, s32 *) __asm__("func_000693F8");
-s32 h0C25D8(s32 *o, s32 k, s32 *out) __asm__("func_000C25D8");
-s32 h0C25D8(s32 *o, s32 k, s32 *out) {
+extern "C" s32 func_000C25D8(s32 *o, s32 k, s32 *out);
+s32 func_000C25D8(s32 *o, s32 k, s32 *out) {
     s32 r = 0;
     if (k == 0x19) *out = o[0x68 / 4];
-    else r = g693F8(o, k, out);
+    else r = func_000693F8((s32)o, k, (s32)out);
     return r;
 }
 #else
@@ -1178,7 +1181,7 @@ void func_000C2EEC(s32 arg0, s32 arg1, bool arg2) {
 }
 #else
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {
-    func_00069234(arg0, arg1, arg2 & 0xFF);
+    func_00069234((char *)arg0, arg1, (arg2 & 0xFF) != 0);
 }
 #endif
 
@@ -1188,7 +1191,7 @@ void func_000C2F08(void* arg0, s32 arg1, float arg2) {
 }
 #else
 void func_000C2F08(void* arg0, s32 arg1, float arg2) {
-    func_00069280((s32) arg0, arg1);
+    func_00069280((char *) arg0, arg1, arg2);
 }
 #endif
 

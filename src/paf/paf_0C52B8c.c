@@ -3,7 +3,12 @@
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
+#define PAF_OWN_func_0006DF68
 #include "paf_decls.h"
+#if FW_VERSION == 100
+struct Pr_0006DF68;
+extern "C" Pr_0006DF68 func_0006DF68(void *t, void *k);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0006D10C(s32 arg0) {
@@ -518,9 +523,9 @@ extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
 struct It_0006DF68 { void *n; It_0006DF68(void *p) : n(p) {} It_0006DF68(const It_0006DF68 &o) : n(o.n) {} };
 struct Pr_0006DF68 { It_0006DF68 first; bool second; Pr_0006DF68(const It_0006DF68 &a, const bool &b) : first(a), second(b) {} Pr_0006DF68(const Pr_0006DF68 &o) : first(o.first), second(o.second) {} };
 extern "C" void *func_0006E0FC(void *, void *, bool *);
-extern "C" Pr_0006DF68 f_0006DF68(void *t, void *k) __asm__("func_0006DF68");
+extern "C" Pr_0006DF68 func_0006DF68(void *t, void *k);
 
-extern "C" Pr_0006DF68 f_0006DF68(void *t, void *k) {
+extern "C" Pr_0006DF68 func_0006DF68(void *t, void *k) {
     bool b;
     It_0006DF68 it(func_0006E0FC(t, k, &b));
     return Pr_0006DF68(it, b);

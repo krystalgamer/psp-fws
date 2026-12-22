@@ -710,7 +710,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_B9383A25);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B17C8);
 #else
 s32 func_000AD390(struct Unk_func_000935E4_0 *arg0) {
-    func_00095DE8(M2C_FIELD(arg0, s32 *, 0x78));
+    func_00095DE8(arg0->unk78);
     return 0;
 }
 #endif
@@ -1054,7 +1054,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000935B4);
 
 #if FW_VERSION == 100
 s32 func_000935E4(struct Unk_func_000935E4_0 *arg0) {
-    func_00095DE8(M2C_FIELD(arg0, s32 *, 0x78));
+    func_00095DE8(arg0->unk78);
     return 0;
 }
 #else
@@ -1087,27 +1087,27 @@ s32 func_00093634(void) {
 
 #if FW_VERSION == 100
 s32 func_0009363C(struct Unk_func_0009363C_0 *arg0) {
-    void *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
-    temp_a0 = *M2C_FIELD(arg0, void ***, 0x78);
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD84)(temp_a0);
+    temp_a0 = *arg0->unk78;
+    temp_a0->unkD84(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0009363C(struct Unk_func_0009363C_0 *arg0) {
-    void *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD88)(temp_a0);
+    temp_a0->unkD88(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 282
 s32 func_0009363C(struct Unk_func_0009363C_0 *arg0) {
-    struct Unk_func_0009363C_temp_a0 *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
     temp_a0 = *arg0->unk7C;
     temp_a0->unkD88(temp_a0);
@@ -1125,27 +1125,27 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093668);
 
 #if FW_VERSION == 100
 s32 func_0009369C(struct Unk_func_0009369C_0 *arg0) {
-    void *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
-    temp_a0 = *M2C_FIELD(arg0, void ***, 0x78);
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD88)(temp_a0);
+    temp_a0 = *arg0->unk78;
+    temp_a0->unkD88(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0009369C(struct Unk_func_0009369C_0 *arg0) {
-    void *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD90)(temp_a0);
+    temp_a0->unkD90(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 282
 s32 func_0009369C(struct Unk_func_0009369C_0 *arg0) {
-    struct Unk_func_0009369C_temp_a0 *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
     temp_a0 = *arg0->unk7C;
     temp_a0->unkD90(temp_a0);
@@ -1155,27 +1155,27 @@ s32 func_0009369C(struct Unk_func_0009369C_0 *arg0) {
 
 #if FW_VERSION == 100
 s32 func_000936C8(struct Unk_func_000936C8_0 *arg0) {
-    void *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
-    temp_a0 = *M2C_FIELD(arg0, void ***, 0x78);
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD90)(temp_a0);
+    temp_a0 = *arg0->unk78;
+    temp_a0->unkD90(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000936C8(struct Unk_func_000936C8_0 *arg0) {
-    void *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD98)(temp_a0);
+    temp_a0->unkD98(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 282
 s32 func_000936C8(struct Unk_func_000936C8_0 *arg0) {
-    struct Unk_func_000936C8_temp_a0 *temp_a0;
+    struct PafImeUiOps *temp_a0;
 
     temp_a0 = *arg0->unk7C;
     temp_a0->unkD98(temp_a0);
@@ -2030,14 +2030,15 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2AA4);
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 s32 func_000B2B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
     s32 temp_v0;
 
     func_000B3804(arg0, arg1, arg2, arg3);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xDBC);
+    temp_v0 = (s32) eng->ime;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, M2C_UNK (**)(s32, s32), 0xD0)(arg0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xDBC) = 0;
-        M2C_FIELD(arg0, s32 *, 0xDC0) = 0;
+        eng->free_fn(arg0, temp_v0);
+        eng->ime = NULL;
+        eng->unkDC0 = 0;
     }
     D_000E2220 = (((s32) D_000E2220 ^ arg0) == 0) ? NULL : D_000E2220;
     return 0;
@@ -2050,7 +2051,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2B88);
 
 #if FW_VERSION == 100
 s32 func_000AE410(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x608);
+    return ((struct PafImeEngine *) arg0)->unk608;
 }
 #endif
 
@@ -2060,14 +2061,15 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009628C);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096410);
 
 s32 func_000964F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
     s32 temp_v0;
 
     func_0009716C(arg0, arg1, arg2, arg3);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xDBC);
+    temp_v0 = (s32) eng->ime;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, M2C_UNK (**)(s32, s32), 0xD0)(arg0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xDBC) = 0;
-        M2C_FIELD(arg0, s32 *, 0xDC0) = 0;
+        eng->free_fn(arg0, temp_v0);
+        eng->ime = NULL;
+        eng->unkDC0 = 0;
     }
     D_000E2220 = (((s32) D_000E2220 ^ arg0) == 0) ? NULL : D_000E2220;
     return 0;
@@ -2080,38 +2082,39 @@ s32 func_00096554(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000B2BF4(void *arg0) {
-    void *temp_s0;
+    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
+    struct PafImeCtx *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0xDBC);
-    M2C_FIELD(temp_s0, s32 *, 0x2C) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0) = 0;
-    M2C_FIELD(temp_s0, s16 *, 2) = 0;
-    M2C_FIELD(temp_s0, s16 *, 4) = 0;
-    M2C_FIELD(temp_s0, s16 *, 6) = 0;
-    M2C_FIELD(temp_s0, s16 *, 8) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x28) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x30) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x32) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x34) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x36) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x38) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x3A) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x3C) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x3E) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x40) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x42) = 0;
-    *M2C_FIELD(temp_s0, s8 **, 0x1C) = 0;
-    *M2C_FIELD(temp_s0, s8 **, 0xC) = 0;
-    *M2C_FIELD(temp_s0, s8 **, 0x24) = 0;
-    func_000972A8((s32) temp_s0, 0x108, 0, 0, (s32) (M2C_FIELD(arg0, void **, 0xDBC) + 0x3C4));
-    func_000972A8((s32) temp_s0, 0x1A, 0, 0, (s32) (M2C_FIELD(arg0, void **, 0xDBC) + 0x3C4));
+    temp_s0 = eng->ime;
+    temp_s0->unk2C = 0;
+    temp_s0->unk00 = 0;
+    temp_s0->unk02 = 0;
+    temp_s0->unk04 = 0;
+    temp_s0->unk06 = 0;
+    temp_s0->unk08 = 0;
+    temp_s0->unk28 = 0;
+    temp_s0->unk30 = 0;
+    temp_s0->unk32 = 0;
+    temp_s0->unk34 = 0;
+    temp_s0->unk36 = 0;
+    temp_s0->unk38 = 0;
+    temp_s0->unk3A = 0;
+    temp_s0->unk3C = 0;
+    temp_s0->unk3E = 0;
+    temp_s0->unk40 = 0;
+    temp_s0->unk42 = 0;
+    *temp_s0->unk1C = 0;
+    *temp_s0->unk0C = 0;
+    *temp_s0->unk24 = 0;
+    func_000972A8((s32) temp_s0, 0x108, 0, 0, (s32) ((u8 *) eng->ime + 0x3C4));
+    func_000972A8((s32) temp_s0, 0x1A, 0, 0, (s32) ((u8 *) eng->ime + 0x3C4));
     return 0;
 }
 
 s32 func_000B2CB8(void *arg0, s16 arg1) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDBC);
+    temp_a0 = (s32) ((struct PafImeEngine *) arg0)->ime;
     func_000972A8(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
     return 0;
 }
@@ -2292,31 +2295,31 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AE58C);
 
 #if FW_VERSION == 282
 s32 func_0009655C(struct Unk_func_0009655C_0 *arg0) {
-    void *temp_s0;
+    struct PafImeCtx *temp_s0;
 
     temp_s0 = arg0->unkDBC;
-    M2C_FIELD(temp_s0, s32 *, 0x2C) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0) = 0;
-    M2C_FIELD(temp_s0, s16 *, 2) = 0;
-    M2C_FIELD(temp_s0, s16 *, 4) = 0;
-    M2C_FIELD(temp_s0, s16 *, 6) = 0;
-    M2C_FIELD(temp_s0, s16 *, 8) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x28) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x30) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x32) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x34) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x36) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x38) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x3A) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x3C) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x3E) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x40) = 0;
-    M2C_FIELD(temp_s0, s16 *, 0x42) = 0;
-    *M2C_FIELD(temp_s0, s8 **, 0x1C) = 0;
-    *M2C_FIELD(temp_s0, s8 **, 0xC) = 0;
-    *M2C_FIELD(temp_s0, s8 **, 0x24) = 0;
-    func_000972A8((s32) temp_s0, 0x108, 0, 0, (s32) (arg0->unkDBC + 0x3C4));
-    func_000972A8((s32) temp_s0, 0x1A, 0, 0, (s32) (arg0->unkDBC + 0x3C4));
+    temp_s0->unk2C = 0;
+    temp_s0->unk00 = 0;
+    temp_s0->unk02 = 0;
+    temp_s0->unk04 = 0;
+    temp_s0->unk06 = 0;
+    temp_s0->unk08 = 0;
+    temp_s0->unk28 = 0;
+    temp_s0->unk30 = 0;
+    temp_s0->unk32 = 0;
+    temp_s0->unk34 = 0;
+    temp_s0->unk36 = 0;
+    temp_s0->unk38 = 0;
+    temp_s0->unk3A = 0;
+    temp_s0->unk3C = 0;
+    temp_s0->unk3E = 0;
+    temp_s0->unk40 = 0;
+    temp_s0->unk42 = 0;
+    *temp_s0->unk1C = 0;
+    *temp_s0->unk0C = 0;
+    *temp_s0->unk24 = 0;
+    func_000972A8((s32) temp_s0, 0x108, 0, 0, (s32) ((u8 *) arg0->unkDBC + 0x3C4));
+    func_000972A8((s32) temp_s0, 0x1A, 0, 0, (s32) ((u8 *) arg0->unkDBC + 0x3C4));
     return 0;
 }
 
@@ -2339,7 +2342,7 @@ s32 func_0009665C(struct Unk_func_0009665C_0 *arg0) {
 
     temp_a0 = arg0->unkDBC;
     func_000972A8(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
-    return M2C_FIELD(arg0->unkDBC, s16 *, 0x3A) != 7;
+    return ((struct PafImeCtx *) arg0->unkDBC)->unk3A != 7;
 }
 
 s32 func_000966A4(struct Unk_func_000966A4_0 *arg0) {
@@ -2347,7 +2350,7 @@ s32 func_000966A4(struct Unk_func_000966A4_0 *arg0) {
 
     temp_a0 = arg0->unkDBC;
     func_000972A8(temp_a0, 0x109, 0x109, 0, temp_a0 + 0x3C4);
-    return M2C_FIELD(arg0->unkDBC, s16 *, 0x3A) != 1;
+    return ((struct PafImeCtx *) arg0->unkDBC)->unk3A != 1;
 }
 
 s32 func_000966EC(struct Unk_func_000966EC_0 *arg0) {
@@ -2931,9 +2934,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB408);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B6F7C);
 
 void func_000B7368(void) {
-    M2C_VFIELD(&D_00122258, s8, 0x41C2) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0xDE) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0xDC) = 0;
+    D_00122258.unk41C2 = 0;
+    D_00122258.unkDE = 0;
+    D_00122258.unkDC = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7380);
@@ -2946,18 +2949,18 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B74D0);
 
 void func_000B760C(void) {
     func_000B763C();
-    M2C_VFIELD(&D_00122258, s8, 0x15F3) = 0;
-    M2C_VFIELD(&D_00122258, s8, 0x4138) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0x417C) = 0;
+    D_00122258.unk15F3 = 0;
+    D_00122258.unk4138 = 0;
+    D_00122258.unk417C = 0;
 }
 
 void func_000B763C(void) {
-    M2C_VFIELD(&D_00122258, s8, 0x4110) = 0;
-    M2C_VFIELD(&D_00122258, s8, 0x410F) = 0;
-    M2C_VFIELD(&D_00122258, s8, 0x410E) = 0;
-    M2C_VFIELD(&D_00122258, s8, 0x410D) = 0;
-    M2C_VFIELD(&D_00122258, s8, 0x410C) = 0;
-    M2C_VFIELD(&D_00122258, s8, 0x4111) = 0;
+    D_00122258.unk4110 = 0;
+    D_00122258.unk410F = 0;
+    D_00122258.unk410E = 0;
+    D_00122258.unk410D = 0;
+    D_00122258.unk410C = 0;
+    D_00122258.unk4111 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7660);
@@ -3001,9 +3004,9 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8720);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8780);
 
 void func_000B8808(void) {
-    M2C_VFIELD(&D_00122258, s16, 0xD8) = -1;
-    M2C_VFIELD(&D_00122258, s16, 0x100) = -1;
-    M2C_VFIELD(&D_00122258, s16, 0xE2) = -1;
+    D_00122258.unkD8 = -1;
+    D_00122258.unk100 = -1;
+    D_00122258.unkE2 = -1;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8824);
@@ -3025,8 +3028,8 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8D30);
 s32 func_000B8D8C(void) {
     s32 temp_v0;
 
-    temp_v0 = func_000B5578((s32) &D_00122258, (s32) &D_0012A264, M2C_FIELD(M2C_FIELD(&D_00122258, void **, 0x14), s32 *, 0x14), (s32) (s16) (M2C_FIELD(M2C_FIELD(&D_00122258, void **, 0x14), s16 *, 0x26) * (M2C_FIELD(M2C_FIELD(&D_00122258, void **, 0x14), s16 *, 0x2C) + 1)));
-    M2C_FIELD(&D_00122258, s32 *, 0xCC) = temp_v0;
+    temp_v0 = func_000B5578((s32) &D_00122258, (s32) &D_0012A264, D_00122258.unk14->unk14, (s32) (s16) (D_00122258.unk14->unk26 * (D_00122258.unk14->unk2C + 1)));
+    D_00122258.unkCC = temp_v0;
     return (temp_v0 != 0) ? 0 : -1;
 }
 
@@ -3176,8 +3179,8 @@ void func_000BE048(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 void func_000BE084(s16 arg0, s16 arg1, s16 arg2) {
-    M2C_VFIELD(&D_00122258, s16, 0x40FA) = 5;
-    M2C_VFIELD(&D_00122258, s16, 0x42BE) = 0;
+    D_00122258.unk40FA = 5;
+    D_00122258.unk42BE = 0;
     func_000BE0C8(2, (s32) arg0, (s32) arg1, (s32) arg2);
 }
 
@@ -3968,7 +3971,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C5D98);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C5FAC);
 
 void func_000C60B8(void) {
-    M2C_FIELD(D_00123D14, u16 *, 8) = (u16) M2C_FIELD(D_00123D14, u16 *, 4);
+    D_00123D14->unk08 = D_00123D14->unk04;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C60CC);
@@ -3978,10 +3981,10 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6124);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C61B4);
 
 void func_000C622C(void) {
-    M2C_VFIELD(&D_00122258, s8, 0x417E) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0x3E88) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0x3E86) = 0;
-    M2C_VFIELD(&D_00122258, s16, 0x3F76) = 0;
+    D_00122258.unk417E = 0;
+    D_00122258.unk3E88 = 0;
+    D_00122258.unk3E86 = 0;
+    D_00122258.unk3F76 = 0;
     func_000C62A8();
 }
 
@@ -4127,7 +4130,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA1C8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000AA284(void) {
-    M2C_VFIELD(&D_00122258, u16, 0x18D0) = (u16) M2C_FIELD(M2C_FIELD(&D_00122258, void **, 0x1ABC), u16 *, 2);
+    D_00122258.unk18D0 = D_00122258.unk1ABC->unk2;
     func_000C6D70();
     func_000C69CC();
 }
@@ -4437,10 +4440,10 @@ void func_000AB0A0(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000CE2F4(void) {
-    void *temp_s0;
+    struct PafImeCtx *temp_s0;
 
     temp_s0 = D_00123D14;
-    M2C_FIELD(temp_s0, s16 *, 0x28) = func_000C7768(M2C_FIELD(temp_s0, s32 *, 0x2C), (s32) M2C_FIELD(temp_s0, s16 *, 4));
+    temp_s0->unk28 = func_000C7768(temp_s0->unk2C, (s32) temp_s0->unk04);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7768);
@@ -4454,7 +4457,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7A70);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7B20);
 
 void func_000C7B6C(s16 arg0) {
-    M2C_FIELD(D_00123D14, s16 *, 0x3C) = arg0;
+    D_00123D14->unk3C = arg0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7B7C);
@@ -4483,7 +4486,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8378);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8440);
 
 void func_000C84A4(void) {
-    if (func_000C8440((s32) M2C_FIELD(D_00123D14, s16 *, 4)) != -1) {
+    if (func_000C8440((s32) D_00123D14->unk04) != -1) {
         func_000CCDB4();
         func_000D1EA4();
     }
@@ -4559,7 +4562,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ABCE4);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ABDAC);
 
 void func_000ABE10(void) {
-    if (func_000ABDAC((s32) M2C_FIELD(D_00108A2C, s16 *, 4)) != -1) {
+    if (func_000ABDAC((s32) (s16) D_00108A2C->unk4) != -1) {
         func_000B0720();
         func_000B5810();
     }

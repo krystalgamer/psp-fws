@@ -4554,9 +4554,198 @@ struct Unk_func_0012480C_0 {
     s32 unk60C;
 };
 
+struct PafTimerTarget {
+    u8 pad0[0x130];
+    float unk130;
+};
+
+struct PafTimerOwner {
+    u8 pad0[0x1C];
+    struct PafTimerTarget *unk1C;
+};
+
+struct PafIvec4 {
+    s32 x, y, z, w;
+};
+
+struct PafAppearSubE0 {
+    u8 pad0[0xC];
+    s8 unkC;
+};
+
+struct PafAppearVtable {
+    u8 pad0[0x18];
+    s32 (*v18)();
+    u8 pad1C[0x8];
+    M2C_UNK (*v24)(void *, M2C_UNK, M2C_UNK, float);
+};
+
+struct PafXmAppear {
+    struct PafAppearVtable *vtable;
+    u8 pad4[0xDC];
+    struct PafAppearSubE0 *unkE0;
+    u8 padE4[0x104];
+    struct PafAppearVtable **unk1E8;
+    u8 pad1EC[0x94];
+    void *unk280;
+    void *unk284;
+    void *unk288;
+    u8 pad28C[0x8D4];
+    struct PafIvec4 unkB60;
+    struct PafIvec4 unkB70;
+    struct PafIvec4 unkB80;
+    u8 padB90[0x10];
+    struct PafIvec4 unkBA0;
+    u8 padBB0[0x988];
+    s32 unk1538;
+    u8 pad153C[0xC];
+    s32 unk1548;
+    s32 unk154C;
+};
+
+struct PafAnimParam {
+    u8 pad0[0x4];
+    s32 unk04;
+    u8 pad8[0x8];
+    float unk10;
+};
+
+struct PafAnimState {
+    u8 pad0[0x480];
+    float unk480;
+    u8 pad484[0xC];
+    float unk490;
+    u8 pad494[0x16C];
+    float unk600;
+    u8 pad604[0xC];
+    float unk610;
+    u8 pad614[0x174];
+    s32 unk788;
+};
+
+struct PafFontCache {
+    u8 pad0[0x38];
+    M2C_UNK (*free_fn)(s32);
+    u8 pad3C[0x8];
+    s32 unk44;
+    u8 pad48[0x4];
+    s32 unk4C;
+};
+
+struct PafFontEntry {
+    s32 unk0;
+    u8 pad4[0x14];
+    s32 unk18;
+    u8 pad1C[0x4];
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
+    u8 pad2C[0x4];
+    s32 unk30;
+};
+
+struct PafImeDict {
+    u8 pad0[0x14];
+    s32 unk14;
+    u8 pad18[0x0E];
+    s16 unk26;
+    u8 pad28[0x04];
+    s16 unk2C;
+};
+
+struct PafImeSub {
+    u8 pad0[0x02];
+    u16 unk2;
+};
+
+struct PafImeCtx {
+    s16 unk00;
+    s16 unk02;
+    s16 unk04;
+    s16 unk06;
+    s16 unk08;
+    u8 pad0A[0x02];
+    s8 *unk0C;
+    u8 pad10[0x0C];
+    s8 *unk1C;
+    u8 pad20[0x04];
+    s8 *unk24;
+    s16 unk28;
+    u8 pad2A[0x02];
+    s32 unk2C;
+    s16 unk30;
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s16 unk3C;
+    s16 unk3E;
+    s16 unk40;
+    s16 unk42;
+};
+
+struct PafImeEngine {
+    u8 pad0[0x14];
+    struct PafImeDict *unk14;
+    u8 pad18[0xB4];
+    s32 unkCC;
+    M2C_UNK (*free_fn)(s32, s32);
+    u8 padD4[0x04];
+    volatile s16 unkD8;
+    u8 padDA[0x02];
+    volatile s16 unkDC;
+    volatile s16 unkDE;
+    u8 padE0[0x02];
+    volatile s16 unkE2;
+    u8 padE4[0x1C];
+    volatile s16 unk100;
+    u8 pad102[0x506];
+    s32 unk608;
+    u8 pad60C[0x7B0];
+    struct PafImeCtx *ime;
+    s32 unkDC0;
+    u8 padDC4[0x82F];
+    volatile s8 unk15F3;
+    u8 pad15F4[0x2DC];
+    volatile u16 unk18D0;
+    u8 pad18D2[0x18];
+    volatile s16 unk18EA;
+    u8 pad18EC[0x1E];
+    volatile s16 unk190A;
+    volatile s16 unk190C;
+    u8 pad190E[0x1AE];
+    struct PafImeSub *unk1ABC;
+    u8 pad1AC0[0x23C6];
+    volatile s16 unk3E86;
+    volatile s16 unk3E88;
+    u8 pad3E8A[0xEC];
+    volatile s16 unk3F76;
+    u8 pad3F78[0x182];
+    volatile s16 unk40FA;
+    u8 pad40FC[0x10];
+    volatile s8 unk410C;
+    volatile s8 unk410D;
+    volatile s8 unk410E;
+    volatile s8 unk410F;
+    volatile s8 unk4110;
+    volatile s8 unk4111;
+    u8 pad4112[0x26];
+    volatile s8 unk4138;
+    u8 pad4139[0x43];
+    volatile s16 unk417C;
+    volatile s8 unk417E;
+    u8 pad417F[0x43];
+    volatile s8 unk41C2;
+    u8 pad41C3[0xFB];
+    volatile s16 unk42BE;
+    u8 pad42C0[0x6560];
+    volatile s32 unkA820;
+};
+
 struct Unk_func_00124BE0_0 {
     u8 pad0[0xDBC];
-    void *unkDBC;
+    struct PafImeCtx *unkDBC;
 };
 
 struct Unk_func_00124CA4_0 {
@@ -6542,11 +6731,11 @@ extern s32 D_0013BAB8;
 extern s32 D_0013BABC;
 extern M2C_UNK D_0013BAEC;
 extern s32 D_0013F6FC;
-extern M2C_UNK D_00162460;
+extern struct PafImeEngine D_00162460;
 extern M2C_UNK D_00163620;
 extern s16 D_00163D2E;
 extern s16 D_00163D36;
-extern void *D_00163F1C;
+extern struct PafImeCtx *D_00163F1C;
 extern s16 D_0016655A;
 extern M2C_UNK D_001665DE;
 extern s16 D_00166644;
@@ -7494,10 +7683,12 @@ void func_0001022C(PafRbNode **root, PafRbNode *node);
 s32 func_00010364(s32 *arg0);
 s32 func_0001039C(void *arg0);
 s32 *func_000103D4(s32 arg0);
+#ifndef PAF_OWN_func_00010420
 s32 func_00010420(s32, s32, s32, s32, s32, s32);
+#endif
 void func_00010700(void);
 #ifdef __cplusplus
-#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
+#if (FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)) && !defined(PAF_OWN_func_0001071C)
 M2C_UNK func_0001071C(...);
 #endif
 #endif
@@ -7756,7 +7947,7 @@ s32 *func_0002E9DC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 #ifdef __cplusplus
 int func_0002EAC8(PSJSAttrMap *, psjsname const &);
 #endif
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_0002EB0C)
 M2C_UNK func_0002EB0C(...);
 #endif
 s32 func_0002EB64(M2C_UNK, M2C_UNK);
@@ -7854,7 +8045,7 @@ s32 func_0003DB04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0003EBB0(s32 arg0, s32 arg1);
 M2C_UNK *func_0003EBE4(void);
 s32 func_0003F334(s32, s32);
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_0003F340)
 s32 *func_0003F340(...);
 #endif
 s32 func_0003F424(s32);
@@ -8217,8 +8408,12 @@ s32 func_00069170(s32, s32, s32);
 #else
 s32 func_00069170(s32, s32);
 #endif
+#ifndef PAF_OWN_func_00069234
 s32 func_00069234(s32, s32, s32);
+#endif
+#ifndef PAF_OWN_func_00069280
 s32 func_00069280(s32, s32);
+#endif
 void func_000692C8(void);
 s32 func_000692CC(s32, s32);
 s32 func_00069398(s32, s32);
@@ -8424,7 +8619,9 @@ void func_0008A8A8(void *arg0);
 #if FW_VERSION == 100
 float func_0008A8E8(void *arg0);
 #endif
+#ifndef PAF_OWN_func_0008A928
 M2C_UNK func_0008A928(s32, s32, M2C_UNK);
+#endif
 s32 func_0008A944(s32 arg0, s32 arg1);
 s32 func_0008A970(void);
 s32 func_0008A97C(void);
@@ -8670,7 +8867,9 @@ s32 func_000C2580(s32, s32, s32);
 #else
 M2C_UNK func_000C2580(s32);
 #endif
+#ifndef PAF_OWN_func_000C25D8
 M2C_UNK func_000C25D8(s32);
+#endif
 void func_000C2C80(u32 a, u32 b);
 void func_000C2CEC(void);
 void func_000C2D0C(void);
@@ -8722,7 +8921,9 @@ s32 func_000C4E70(struct Unk_func_000C4E70_0 *arg0);
 void func_000C4FA8(void *arg0, s32 arg1);
 void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0);
 void func_000C5108(void *, void *);
+#ifndef PAF_OWN_func_000C517C
 s32 func_000C517C(s32, s32);
+#endif
 void func_000C523C(struct Unk_func_000C523C_0 *arg0);
 s32 func_000C5248(void);
 void func_000C53CC(s32 arg0, s32 arg1);
@@ -8778,7 +8979,7 @@ void func_000C6CDC(s32 arg0);
 void func_000C6E04(void *arg0);
 s32 func_000C7064(const u8 **str);
 void func_000C7108(void);
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_000C7124)
 M2C_UNK func_000C7124(...);
 #endif
 void func_000C717C(void *arg0);
@@ -8875,7 +9076,9 @@ void func_000CC6C0(struct Unk_func_000CC6C0_0 *arg0);
 void func_000CC710(struct Unk_func_000CC710_0 *arg0);
 void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg2);
 #if FW_VERSION == 100
+#ifndef PAF_OWN_func_000CC8B0
 void func_000CC8B0(s32, s32);
+#endif
 #else
 M2C_UNK func_000CC8B0(s32);
 #endif
@@ -9089,7 +9292,7 @@ void *func_000D90A4(void *, s32, s32);
 #else
 M2C_UNK func_000D90A4(void *, M2C_UNK, u8);
 #endif
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_000D9498)
 void func_000D9498(...);
 #endif
 s32 func_000DA154(u8 *arg0, s16 arg1);
@@ -10778,7 +10981,9 @@ s32 func_00158B84(struct Unk_func_00158B84_0 *arg0);
 s32 func_00158B98(struct Unk_func_00158B98_0 *arg0);
 s32 func_00159454(void *arg0, s32 arg1);
 M2C_UNK func_00159C00(s32);
+#ifndef PAF_OWN_func_0015A118
 M2C_UNK func_0015A118(void *);
+#endif
 #if FW_VERSION == 100
 void func_0015A1E8(s32 arg0);
 #else
@@ -11250,7 +11455,9 @@ void func_000D0FC4(void *);
 void func_000C5A2C(void *);
 void func_00074964(void *p);
 void func_000CDFD8(void *p);
+#ifndef PAF_OWN_func_0015A330
 void func_0015A330(void);
+#endif
 s32 func_0014CE08(s32, s32 *, s32, s32);
 s32 func_000C6C48(s32);
 s32 func_000D0888(s32);
@@ -11287,8 +11494,12 @@ s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
+#ifndef PAF_OWN_func_0006DF68
 s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
+#ifndef PAF_OWN_func_0002AA78
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 void func_0000CE30(void);
 #endif

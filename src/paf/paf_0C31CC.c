@@ -5,7 +5,9 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
+#define PAF_OWN_func_000C517C
 #include "paf_decls.h"
+extern "C" void func_000C517C(void *a, int n);
 
 Class_00199150::~Class_00199150() {
 }
@@ -157,12 +159,11 @@ void paf::PhApplication::FinishDispList() {
 #endif
 
 #if FW_VERSION == 100
-void g1_C3338(void *, int) __asm__("func_0000C8BC");
 extern "C" int func_000C3338(int *a);
 int func_000C3338(int *a) {
     int v = *a;
     if (__builtin_expect(*(int *)&D_001A5428 != v, 0)) {
-        g1_C3338(&D_001A5428, v);
+        func_0000C8BC((s32)&D_001A5428, v);
         return 1;
     }
     return 0;
@@ -601,11 +602,10 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B90);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 
 #if FW_VERSION == 100
-extern u8 D53DC_ __asm__("D_001A53DC");
 struct V4344 { s32 *data; s32 n; s32 cap; };
 extern "C" void func_000C4344(V4344 *, s32 *);
 extern "C" void func_000C3C88(s32 a);
-void func_000C3C88(s32 a) { func_000C4344((V4344 *)&D53DC_, &a); }
+void func_000C3C88(s32 a) { func_000C4344((V4344 *)D_001A53DC, &a); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
 #endif
@@ -1455,8 +1455,8 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 
 #if FW_VERSION == 100
 struct V_000C517C { void **d; int n; int cap; };
-extern "C" void gr_000C517C(V_000C517C *, int) __asm__("func_000C517C");
-extern "C" void gr_000C517C(V_000C517C *a, int n) {
+extern "C" void func_000C517C(void *a_, int n) {
+    V_000C517C *a = (V_000C517C *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

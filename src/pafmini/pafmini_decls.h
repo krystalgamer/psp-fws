@@ -2186,13 +2186,25 @@ struct Unk_func_0009182C_0 {
 };
 
 struct Unk_func_000935E4_0 {
-    u8 pad0[0x7C];
+    u8 pad0[0x78];
+    s32 unk78;
     s32 unk7C;
 };
 
+struct PafImeUiOps {
+    u8 pad0[0xD84];
+    M2C_UNK (*unkD84)(void *);
+    M2C_UNK (*unkD88)(void *);
+    u8 padD8C[0x4];
+    M2C_UNK (*unkD90)(void *);
+    u8 padD94[0x4];
+    M2C_UNK (*unkD98)(void *);
+};
+
 struct Unk_func_0009363C_0 {
-    u8 pad0[0x7C];
-    void ** unk7C;
+    u8 pad0[0x78];
+    struct PafImeUiOps **unk78;
+    struct PafImeUiOps **unk7C;
 };
 
 struct Unk_func_0009363C_temp_a0 {
@@ -2201,8 +2213,9 @@ struct Unk_func_0009363C_temp_a0 {
 };
 
 struct Unk_func_0009369C_0 {
-    u8 pad0[0x7C];
-    void ** unk7C;
+    u8 pad0[0x78];
+    struct PafImeUiOps **unk78;
+    struct PafImeUiOps **unk7C;
 };
 
 struct Unk_func_0009369C_temp_a0 {
@@ -2211,8 +2224,9 @@ struct Unk_func_0009369C_temp_a0 {
 };
 
 struct Unk_func_000936C8_0 {
-    u8 pad0[0x7C];
-    void ** unk7C;
+    u8 pad0[0x78];
+    struct PafImeUiOps **unk78;
+    struct PafImeUiOps **unk7C;
 };
 
 struct Unk_func_000936C8_temp_a0 {
@@ -2239,9 +2253,274 @@ struct Unk_func_00096188_0 {
     s32 unk60C;
 };
 
+struct PafFontMgr {
+    s32 unk0;
+    s32 count;
+    u8 pad8[0x24];
+    u8 *slots;
+    u8 pad30[0x4];
+    u16 openCount;
+};
+
+struct PafFontStreamAlloc {
+    s32 ctx;
+    u8 pad4[0xC];
+    M2C_UNK (*free_fn)(s32, s32);
+};
+
+struct PafFontSlotOwner {
+    u8 pad0[0x48];
+    struct PafFontStreamAlloc *alloc;
+};
+
+struct PafFontSlotBuf {
+    s32 unk0;
+    struct PafFontSlotOwner *owner;
+    s32 buf8;
+    s32 bufC;
+};
+
+struct PafCond {
+    s32 *sema;
+    u32 evflag;
+};
+
+struct PafCritSec {
+    u32 evflag;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct PafThreadObj {
+    M2C_UNK *vtable;
+    s32 thid;
+    u8 pad8[0x74];
+    s32 evflag;
+    u8 unk80;
+};
+
+struct PafSurfaceObj {
+    u8 pad0[0xC];
+    s32 bppShift;
+    u8 pad10[0x8];
+    s32 width;
+    u8 pad1C[0x4];
+    s32 unk20;
+    u8 swizzle;
+    u8 pad25[0x1B];
+    s32 pitch;
+    s32 unk44;
+    s32 height;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x8];
+    s32 unk5C;
+    s32 buf;
+    s32 alignShift;
+};
+
+struct PafSemaPool {
+    u8 pad0[0x18 + LAYOUT_150_P8];
+    s32 sema;
+};
+
+struct PafDListNode {
+    struct PafDListNode *next;
+    struct PafDListNode *prev;
+};
+
+struct PafTimerTarget {
+    u8 pad0[0x130];
+    float unk130;
+};
+
+struct PafTimerOwner {
+    u8 pad0[0x1C];
+    struct PafTimerTarget *unk1C;
+};
+
+struct PafIvec4 {
+    s32 x, y, z, w;
+};
+
+struct PafAppearSubE0 {
+    u8 pad0[0xC];
+    s8 unkC;
+};
+
+struct PafAppearVtable {
+    u8 pad0[0x18];
+    s32 (*v18)();
+    u8 pad1C[0x8];
+    M2C_UNK (*v24)(void *, M2C_UNK, M2C_UNK, float);
+};
+
+struct PafXmAppear {
+    struct PafAppearVtable *vtable;
+    u8 pad4[0xDC];
+    struct PafAppearSubE0 *unkE0;
+    u8 padE4[0x104];
+    struct PafAppearVtable **unk1E8;
+    u8 pad1EC[0x94];
+    void *unk280;
+    void *unk284;
+    void *unk288;
+    u8 pad28C[0x8D4];
+    struct PafIvec4 unkB60;
+    struct PafIvec4 unkB70;
+    struct PafIvec4 unkB80;
+    u8 padB90[0x10];
+    struct PafIvec4 unkBA0;
+    u8 padBB0[0x988];
+    s32 unk1538;
+    u8 pad153C[0xC];
+    s32 unk1548;
+    s32 unk154C;
+};
+
+struct PafAnimParam {
+    u8 pad0[0x4];
+    s32 unk04;
+    u8 pad8[0x8];
+    float unk10;
+};
+
+struct PafAnimState {
+    u8 pad0[0x480];
+    float unk480;
+    u8 pad484[0xC];
+    float unk490;
+    u8 pad494[0x16C];
+    float unk600;
+    u8 pad604[0xC];
+    float unk610;
+    u8 pad614[0x174];
+    s32 unk788;
+};
+
+struct PafFontCache {
+    u8 pad0[0x38];
+    M2C_UNK (*free_fn)(s32);
+    u8 pad3C[0x8];
+    s32 unk44;
+    u8 pad48[0x4];
+    s32 unk4C;
+};
+
+struct PafFontEntry {
+    s32 unk0;
+    u8 pad4[0x14];
+    s32 unk18;
+    u8 pad1C[0x4];
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
+    u8 pad2C[0x4];
+    s32 unk30;
+};
+
+struct PafImeDict {
+    u8 pad0[0x14];
+    s32 unk14;
+    u8 pad18[0x0E];
+    s16 unk26;
+    u8 pad28[0x04];
+    s16 unk2C;
+};
+
+struct PafImeSub {
+    u8 pad0[0x02];
+    u16 unk2;
+};
+
+struct PafImeCtx {
+    s16 unk00;
+    s16 unk02;
+    s16 unk04;
+    s16 unk06;
+    s16 unk08;
+    u8 pad0A[0x02];
+    s8 *unk0C;
+    u8 pad10[0x0C];
+    s8 *unk1C;
+    u8 pad20[0x04];
+    s8 *unk24;
+    s16 unk28;
+    u8 pad2A[0x02];
+    s32 unk2C;
+    s16 unk30;
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s16 unk3C;
+    s16 unk3E;
+    s16 unk40;
+    s16 unk42;
+};
+
+struct PafImeEngine {
+    u8 pad0[0x14];
+    struct PafImeDict *unk14;
+    u8 pad18[0xB4];
+    s32 unkCC;
+    M2C_UNK (*free_fn)(s32, s32);
+    u8 padD4[0x04];
+    volatile s16 unkD8;
+    u8 padDA[0x02];
+    volatile s16 unkDC;
+    volatile s16 unkDE;
+    u8 padE0[0x02];
+    volatile s16 unkE2;
+    u8 padE4[0x1C];
+    volatile s16 unk100;
+    u8 pad102[0x506];
+    s32 unk608;
+    u8 pad60C[0x7B0];
+    struct PafImeCtx *ime;
+    s32 unkDC0;
+    u8 padDC4[0x82F];
+    volatile s8 unk15F3;
+    u8 pad15F4[0x2DC];
+    volatile u16 unk18D0;
+    u8 pad18D2[0x18];
+    volatile s16 unk18EA;
+    u8 pad18EC[0x1E];
+    volatile s16 unk190A;
+    volatile s16 unk190C;
+    u8 pad190E[0x1AE];
+    struct PafImeSub *unk1ABC;
+    u8 pad1AC0[0x23C6];
+    volatile s16 unk3E86;
+    volatile s16 unk3E88;
+    u8 pad3E8A[0xEC];
+    volatile s16 unk3F76;
+    u8 pad3F78[0x182];
+    volatile s16 unk40FA;
+    u8 pad40FC[0x10];
+    volatile s8 unk410C;
+    volatile s8 unk410D;
+    volatile s8 unk410E;
+    volatile s8 unk410F;
+    volatile s8 unk4110;
+    volatile s8 unk4111;
+    u8 pad4112[0x26];
+    volatile s8 unk4138;
+    u8 pad4139[0x43];
+    volatile s16 unk417C;
+    volatile s8 unk417E;
+    u8 pad417F[0x43];
+    volatile s8 unk41C2;
+    u8 pad41C3[0xFB];
+    volatile s16 unk42BE;
+    u8 pad42C0[0x6560];
+    volatile s32 unkA820;
+};
+
 struct Unk_func_0009655C_0 {
     u8 pad0[0xDBC];
-    void *unkDBC;
+    struct PafImeCtx *unkDBC;
 };
 
 struct Unk_func_00096620_0 {
@@ -4976,10 +5255,10 @@ extern M2C_UNK D_0010FCFC;
 extern s32 D_0011390C;
 extern s32 D_00118DD4;
 extern s32 D_00118DD8;
-extern M2C_UNK D_00122258;
+extern struct PafImeEngine D_00122258;
 extern M2C_UNK D_00123418;
 extern s16 D_00123B26;
-extern void *D_00123D14;
+extern struct PafImeCtx *D_00123D14;
 extern s16 D_00126352;
 extern M2C_UNK D_001263D6;
 extern s16 D_0012643C;
