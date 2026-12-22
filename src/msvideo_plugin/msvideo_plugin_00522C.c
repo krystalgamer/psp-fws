@@ -392,7 +392,6 @@ extern "C" {
     extern const char D_0006197C[];
     bool func_00018EF0(void *, s32, void *);
     void _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
-    void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
 }
 
 struct Str5A70 {
@@ -503,7 +502,7 @@ extern "C" void func_00005A70(void *arg0) {
     }
     if (self->f28 != NULL) {
         if (info.flags & 8) {
-            _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, info.size);
+            vsh::FormatFileSizeString((wchar_t *)buf, 0x100, info.size);
             self->f28->SetText(Str5A70(buf), 0);
         } else {
             self->f28->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
@@ -727,7 +726,6 @@ void func_0000604C(void) {
 
 #if FW_VERSION == 100
 struct Alloc6080 { ~Alloc6080() {} };
-extern "C" void _ZN3vsh12BusyIcon_IncEv();
 struct O0D820;
 extern "C" void func_0000D820(O0D820 *, f32);
 extern "C" void func_0000B950(void *, s32);
@@ -778,7 +776,7 @@ struct Glob6080 {
 
 extern "C" void func_00006080(s32 a0) {
     Obj6080 *self = (Obj6080 *)a0;
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     s32 w = scePaf_BB3CBD19(self->m4, (s32)D_000619EC, -1);
     func_00000C38(w, 8, 0);
     Glob6080 *g = (Glob6080 *)D_000663E8;
@@ -1537,7 +1535,7 @@ extern "C" void func_000070BC(void *arg0) {
         self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x100C9);
     }
     if (info.flags & 8) {
-        _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, info.size);
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, info.size);
         self->f20->SetText(Str5A70(buf), 0x200C9);
     } else {
         self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x200C9);
@@ -2531,13 +2529,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008644);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void Infobar_Close_(void) __asm__("_ZN3vsh13Infobar_CloseEv");
 extern "C" s32 func_000086E4(void *arg0);
 
 s32 func_000086E4(void *arg0) {
     s32 temp_v0;
 
-    Infobar_Close_();
+    vsh::Infobar_Close();
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_v0 != 0) {
         ((paf::PhHandler *)temp_v0)->KillTimerCB(0x03000007);

@@ -734,7 +734,7 @@ struct Obj_1BBE8 {
 extern "C" void func_0001BBE8(Obj_1BBE8 *self) {
     {
         Str_00006A14 tmp;
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&tmp, _ZN3vsh15GetString_EnterE6Locale(-1));
+        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&tmp, vsh::GetString_Enter((Locale)-1));
     }
     {
         Str_00006A14 tmp;

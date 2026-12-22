@@ -1189,14 +1189,12 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041460);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
 
 #if FW_VERSION == 100
-extern "C" void *_ZN3vsh10FixedAlloc8InstanceEv(void);
-extern "C" u32 _ZN3vsh10FixedAlloc4LockEPKc(void *, const char *);
 extern "C" u32 D_00045A64;
 extern "C" u32 D_00045A68;
 extern "C" u32 D_00045A6C;
 extern "C" s32 func_000097DC(void) {
     if (D_00045A58 == 0) {
-        u32 base = _ZN3vsh10FixedAlloc4LockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(), (const char *)&D_00041490);
+        u32 base = (u32)((vsh::FixedAlloc *)vsh::FixedAlloc::Instance())->Lock((const char *)&D_00041490);
         D_00045A58 = base;
         if (base == 0) {
             sce_paf_private_printf("Error at vsh::FixedAlloc::Instance()->Lock()\n");
