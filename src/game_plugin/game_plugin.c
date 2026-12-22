@@ -51,6 +51,7 @@ void sceVshCommonUtil_5A3449D5(void *);
 s32 func_000078EC(s32);
 s32 func_00007EE4(void *);
 s32 func_000095DC(s32);
+void func_00000D9C(void *, void *);
 void *memset(void *, int, u32);
 }
 
@@ -150,7 +151,7 @@ extern "C" s32 func_0000015C(void *arg) {
         func_000093B4(i, &str);
         GameInfo *item = new GameInfo(i, (const char *) str);
         Class_00011F38 *mgr = &D_000115B0;
-        func_00000D9C((VList *)&mgr->list, (void *const &)item);
+        func_00000D9C(&mgr->list, &item);
     }
     return 0;
 }

@@ -436,14 +436,14 @@ Str_00000E88::~Str_00000E88() {
 #endif
 
 #if FW_VERSION < 282
-extern "C" void *func_00003B64(void *self_raw, const u16 *s) {
-    Str_00000E88 *self = (Str_00000E88 *)self_raw;
+Str_00000E88 &Str_00000E88::operator=(const u16 *s)
+{
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_wcslen(s);
     }
-    return &self->Assign(s, len);
+    return Assign(s, len);
 }
 #endif
 
@@ -507,21 +507,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf10MiconRCPtrI11Mp_00000AA8
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_00003F78(void *self_raw, const u16 *s, s32 n) {
-    Str_00000E88 *self = (Str_00000E88 *)self_raw;
-    if (self->buf != &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+Str_00000E88 &Str_00000E88::Assign(const u16 *s, s32 n)
+{
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
     }
     if (s != 0 && s[0] != 0) {
-        self->buf = (char *) sce_paf_private_malloc2((n + 1) << 1);
-        self->len = n;
-        sce_paf_private_memcpy(self->buf, s, n * sizeof(u16));
-        ((u16 *) self->buf)[n] = 0;
+        this->buf = (char *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, s, n * sizeof(u16));
+        ((u16 *) this->buf)[n] = 0;
     } else {
-        self->buf = &PRX_ZERO;
-        self->len = 0;
+        this->buf = &PRX_ZERO;
+        this->len = 0;
     }
-    return self;
+    return *this;
 }
 #endif
 

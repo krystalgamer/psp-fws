@@ -32,11 +32,12 @@ Arr_0000613C::~Arr_0000613C() {
     }
 }
 
-extern "C" void func_00007148(GameJob *self) {
-    if (self->state == 1 && self->job != 0) {
-        Job_Cancel2(0, self->job);
-        self->state = 3;
-        self->job = 0;
+void GameJob::Cancel()
+{
+    if (state == 1 && job != 0) {
+        Job_Cancel2(0, job);
+        state = 3;
+        job = 0;
     }
 }
 
@@ -78,8 +79,9 @@ void func_00006330(Class_00011F38 *mgr, s32 id)
     }
 }
 
-extern "C" VListItem *func_00007400(Class_00011F38 *self, s32 id) {
-    for (VList::iterator it = self->list.begin(); it != self->list.end(); it++) {
+VListItem *Class_00011F38::Find(s32 id)
+{
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
         VListItem *item = (VListItem *) *it;
         if (item->id == id) {
             return item;
@@ -105,8 +107,7 @@ struct Poly744C {
     virtual ~Poly744C();
 };
 
-extern "C" void func_0000744C(void *self_raw) {
-    Obj744C *self = (Obj744C *)self_raw;
+extern "C" void func_0000744C(Obj744C *self) {
     for (VList::iterator it = self->list.begin(); it != self->list.end(); it++) {
         Poly744C *p = (Poly744C *)((VListIterU_744C *)&it)->p->value;
         if (p != NULL) {
@@ -121,18 +122,20 @@ extern "C" void func_0000744C(void *self_raw) {
 INCLUDE_ASM("nonmatchings/game_plugin_00612C", func_0000744C);
 #endif
 
-extern "C" void func_000074D0(Class_00011F38 *self) {
-    for (VList::iterator it = self->list.begin(); it != self->list.end(); it++) {
+void Class_00011F38::CancelJobs()
+{
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
         ((GameListEntry *) *it)->jobA.Cancel();
         ((GameListEntry *) *it)->jobB.Cancel();
     }
 }
 
-extern "C" void func_00006578(Class_00011F38 *self) {
-    VList::iterator it = self->list.begin();
+void Class_00011F38::Dump()
+{
+    VList::iterator it = list.begin();
 
-    sce_paf_private_printf("----- dump [%d] -----------------V--\n", self->list.count);
-    for (; it != self->list.end(); it++) {
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", list.count);
+    for (; it != list.end(); it++) {
         GameListEntry *e = (GameListEntry *) *it;
         sce_paf_private_printf("id[%d] ; path=[%s]\n", e->id, e->path);
     }
@@ -168,8 +171,9 @@ VList::~VList()
     sce_paf_private_free2(h);
 }
 
-extern "C" void func_000066A4(VList *self) {
-    VListNode *h = self->head;
+void VList::Clear()
+{
+    VListNode *h = head;
     VListNode *node = h->next;
 
     if (node != h) {
@@ -178,13 +182,13 @@ extern "C" void func_000066A4(VList *self) {
         do {
             next = node->next;
             sce_paf_private_free2(node);
-            h = self->head;
+            h = head;
             node = next;
         } while (next != h);
     }
     h->next = h;
-    self->count = 0;
-    self->head->prev = self->head;
+    count = 0;
+    head->prev = head;
 }
 
 VList::iterator VList::Erase(iterator pos)

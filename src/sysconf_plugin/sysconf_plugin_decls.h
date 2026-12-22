@@ -247,9 +247,6 @@ class VAlloc {
 public:
     ~VAlloc() {}
 };
-extern "C" void *func_000038FC(void *, const void *);
-extern "C" void *func_00003BCC(void *, const char *, s32);
-extern "C" void *func_000038AC(void *, const char *);
 class Str_0000077C {
 public:
     Str_0000077C(const VAlloc &a = VAlloc()) : buf((char *) &PRX_ZERO), len(0) {}
@@ -257,9 +254,9 @@ public:
     Str_0000077C(const char *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
     Str_0000077C(const Str_0000077C &o) : buf((char *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_0000077C();
-    inline Str_0000077C &operator=(const Str_0000077C &o) { return *(Str_0000077C *)func_000038FC(this, &o); }
-    inline Str_0000077C &Assign(const char *s, s32 len) { return *(Str_0000077C *)func_00003BCC(this, s, len); }
-    inline Str_0000077C &Assign(const char *s) { return *(Str_0000077C *)func_000038AC(this, s); }
+    Str_0000077C &operator=(const Str_0000077C &o);
+    Str_0000077C &Assign(const char *s, s32 len);
+    Str_0000077C &Assign(const char *s);
     char operator[](s32 i) const { return buf[i]; }
     char *buf;
     s32 len;
@@ -288,8 +285,6 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-extern "C" void *func_00003A5C(void *, const u16 *, s32);
-extern "C" void *func_00003A0C(void *, const u16 *);
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
@@ -301,8 +296,8 @@ public:
     /* the allocator form (its VAlloc temporary takes a 16-byte slot: sysconf 8FCC, 14368) */
     Str_00000B48(const u16 *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
     ~Str_00000B48();
-    inline Str_00000B48 &Assign(const u16 *s, s32 n) { return *(Str_00000B48 *)func_00003A5C(this, s, n); }
-    inline Str_00000B48 &operator=(const u16 *s) { return *(Str_00000B48 *)func_00003A0C(this, s); }
+    Str_00000B48 &Assign(const u16 *s, s32 n);
+    Str_00000B48 &operator=(const u16 *s);
     Str_00000B48 &operator=(const Str_00000B48 &o);
     Str_00000B48 &Append(const u16 *s, s32 n) __asm__("func_00004C3C");
     char *buf;              /* u16 characters */
@@ -567,28 +562,20 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
-class VMap;
-extern "C" VMapNode *func_00002714(VMap *, const VMapPair &, bool *);
-extern "C" VMapNode *func_00002644(VMap *, const Str_0000077C &);
-extern "C" void *func_0000294C(void **);
-extern "C" void func_00002984(void *, void *);
-extern "C" void func_00002598(VMap *);
-extern "C" s32 func_00002454(void);
-extern "C" VMapValue *func_000022B8(VMap *, const Str_0000077C &);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_00002714(this, kv, inserted); }
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     VMapInsertResult Insert(const VMapPair &kv);
-    inline VMapNode *FindNode(const Str_0000077C &key) { return func_00002644(this, key); }
+    VMapNode *FindNode(const Str_0000077C &key);
     VMapIter Find(const Str_0000077C &key) __asm__("func_00003990");
-    inline VMapNode *First() { return (VMapNode *)func_0000294C((void **)this); }  /* defined as C: func_0000294C */
-    inline void Rebalance(VMapNode *n) { func_00002984(this, n); }
-    inline void Clear() { func_00002598(this); }
-    inline void Destroy() { ((void (*)(VMap *))func_00002454)(this); }
+    VMapNode *First();  /* defined as C: func_0000294C */
+    void Rebalance(VMapNode *n);
+    void Clear();
+    void Destroy();
     VMapIter End() { return VMapIter(0); }
-    inline VMapValue &operator[](const Str_0000077C &key) { return *func_000022B8(this, key); }
+    VMapValue &operator[](const Str_0000077C &key);
 };
 #endif
 
@@ -1268,6 +1255,8 @@ void func_00002214(paf::PhWidget *w);
 #endif
 void func_00002294(void);
 void func_0000229C(s32 arg0);
+s32 func_00002454(void);
+s32 func_00002598(void);
 void func_00002780(void);
 void func_0000283C(void);
 void *func_0000294C(void **arg0);
@@ -1312,6 +1301,7 @@ void func_00003970(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 M2C_UNK func_00003990(...);
 /* C-style callers */
+s32 func_00003A5C(s32 str, const u16 *s, s32 len);
 #ifdef __cplusplus
 void func_00003B10(paf::PhXmList *list);
 #endif

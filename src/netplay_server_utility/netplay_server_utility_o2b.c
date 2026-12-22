@@ -264,14 +264,14 @@ s32 Class_00004490_2::ReplacePage(const char *page) {
     return 0;
 }
 
-extern "C" void func_0000297C(Class_00004490_2 *self) {
-    Arr_00003514 *a = &self->arr;
+void Class_00004490_2::Dump() {
+    Arr_00003514 *a = &arr;
     Arr_00003514::Iter it;
 
     sce_paf_private_printf("----- dump [%d] -----------------V--\n", a->count);
-    it = self->arr.Begin();
+    it = arr.Begin();
     for (;;) {
-        Arr_00003514::Iter end = self->arr.End();
+        Arr_00003514::Iter end = arr.End();
         if (!(it != end)) {
             break;
         }
@@ -289,49 +289,48 @@ Arr_00003514::Arr_00003514(const VAlloc &a) : data(NULL), count(0), capacity(0) 
 
 // symbol: func_00003524
 
-extern "C" void func_00003524(Arr_00003514 *self, int n) {
-    if (self->capacity < n) {
-        self->Grow(n);
+void Arr_00003514::Reserve(int n) {
+    if (capacity < n) {
+        Grow(n);
     }
 }
 
 // symbol: func_00003558
-extern "C" void func_00003558(void *self_raw) {
-    Arr_00003514 *self = (Arr_00003514 *)self_raw;
-    if (self->data != NULL) {
-        /* the free is written in both arms (the empty case reuses the loaded self->data pointer) */
-        if (self->count <= 0) {
-            sce_paf_private_free2(self->data);
+void Arr_00003514::Clear() {
+    if (data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
+        if (count <= 0) {
+            sce_paf_private_free2(data);
         } else {
-            for (s32 i = 0; i < self->count; i++) {
-                self->data[i].~VArrElem();
+            for (s32 i = 0; i < count; i++) {
+                data[i].~VArrElem();
             }
-            sce_paf_private_free2(self->data);
+            sce_paf_private_free2(data);
         }
-        self->data = NULL;
-        self->count = 0;
-        self->capacity = 0;
+        data = NULL;
+        count = 0;
+        capacity = 0;
     }
 }
 
 // symbol: func_000035E0
-extern "C" void func_000035E0(Arr_00003514 *self, const VArrElem &e) {
-    if (self->capacity < self->count + 1) {
-        self->Grow(self->capacity + 10);
+void Arr_00003514::PushBack(const VArrElem &e) {
+    if (capacity < count + 1) {
+        Grow(capacity + 10);
     }
     /* a standard (throw()) placement new: NULL-checked; paf.h's operator new isn't */
-    if (__builtin_expect(&self->data[self->count] != NULL, 1)) {
-        new (&self->data[self->count]) VArrElem(e);
+    if (__builtin_expect(&data[count] != NULL, 1)) {
+        new (&data[count]) VArrElem(e);
     }
-    self->count++;
+    count++;
 }
 
 // symbol: func_00003674
-extern "C" void func_00003674(Arr_00003514 *self) {
-    self->data[self->count - 1].~VArrElem();
-    self->count--;
-    if (self->count < self->capacity - 20) {
-        self->Grow(self->capacity - 10);
+void Arr_00003514::PopBack() {
+    data[count - 1].~VArrElem();
+    count--;
+    if (count < capacity - 20) {
+        Grow(capacity - 10);
     }
 }
 

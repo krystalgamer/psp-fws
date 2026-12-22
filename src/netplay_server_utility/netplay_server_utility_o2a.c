@@ -5,38 +5,35 @@
 #include "netplay_server_utility_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void *func_00001850(void *self_raw, const void *o_raw) {
-    Str_000017D0 *self = (Str_000017D0 *)self_raw;
-    const Str_000017D0 &o = *(const Str_000017D0 *)o_raw;
-    if (self->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+Str_000017D0 &Str_000017D0::operator=(const Str_000017D0 &o) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
     }
     if (o.len == 0) {
-        self->buf = (u16 *) &PRX_ZERO;
-        self->len = 0;
-        return self;
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        return *this;
     }
-    self->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
-    self->len = o.len;
-    sce_paf_private_memcpy(self->buf, o.buf, self->len * 2 + 2);
-    return self;
+    buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+    len = o.len;
+    sce_paf_private_memcpy(buf, o.buf, len * 2 + 2);
+    return *this;
 }
 
-extern "C" void *func_000018EC(void *self_raw, const u16 *s, s32 n) {
-    Str_000017D0 *self = (Str_000017D0 *)self_raw;
-    if (self->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+Str_000017D0 &Str_000017D0::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
     }
     if (s != 0 && *s != 0) {
-        self->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        self->len = n;
-        sce_paf_private_memcpy(self->buf, (void *) s, n << 1);
-        self->buf[n] = 0;
-        return self;
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, (void *) s, n << 1);
+        buf[n] = 0;
+        return *this;
     }
-    self->buf = (u16 *) &PRX_ZERO;
-    self->len = 0;
-    return self;
+    buf = (u16 *) &PRX_ZERO;
+    len = 0;
+    return *this;
 }
 
 void func_000016C8(void) {

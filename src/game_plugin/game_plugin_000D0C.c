@@ -69,7 +69,8 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
     AddRef();
 }
 
-extern "C" void func_00000D9C(VList *self, void *const &v) {
+void VList::PushBack(void *const &v)
+{
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
     /* placement construction of the value (with the throw() placement new's NULL check) */
     void **slot = &n->value;
@@ -77,11 +78,11 @@ extern "C" void func_00000D9C(VList *self, void *const &v) {
     if (slot != 0) {
         *slot = v;
     }
-    self->count++;
-    n->prev = self->head->prev;
-    n->next = self->head;
-    self->head->prev->next = n;
-    self->head->prev = n;
+    count++;
+    n->prev = head->prev;
+    n->next = head;
+    head->prev->next = n;
+    head->prev = n;
 }
 
 VStr &VStr::Assign(const char *s) {

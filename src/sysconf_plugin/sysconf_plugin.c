@@ -1903,14 +1903,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000037E0);
 #endif
 
 #if FW_VERSION >= 102
-extern "C" void *func_000038AC(void *self_raw, const char *s) {
-    Str_0000077C *self = (Str_0000077C *)self_raw;
+Str_0000077C &Str_0000077C::Assign(const char *s)
+{
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_strlen(s);
     }
-    return &self->Assign(s, len);
+    return Assign(s, len);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000038FC);
@@ -2576,14 +2576,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003890);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003970);
 
-extern "C" void *func_00003A0C(void *self_raw, const u16 *s) {
-    Str_00000B48 *self = (Str_00000B48 *)self_raw;
+Str_00000B48 &Str_00000B48::operator=(const u16 *s)
+{
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_wcslen(s);
     }
-    return &self->Assign(s, len);
+    return Assign(s, len);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003A5C);

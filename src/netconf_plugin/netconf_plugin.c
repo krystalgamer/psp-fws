@@ -5250,7 +5250,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004C80);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004DA0);
 #else
 void func_00004DA0(s32 arg0) {
-    ((void (*)(void))func_0000252C)();
+    func_0000252C();
 }
 #endif
 
@@ -5310,8 +5310,8 @@ VStr &VStr::operator=(const VStr &o) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000252C(VMap *self) {
-    self->Clear();
+void VMap::Destroy() {
+    Clear();
 }
 #endif
 
@@ -5407,8 +5407,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005280);
 #endif
 
 #if FW_VERSION == 100
-extern "C" VMapNode *func_0000271C(VMap *self, const Str_000032BC &key) {
-    VMapNode *n = self->root;
+VMapNode *VMap::FindNode(const Str_000032BC &key) {
+    VMapNode *n = this->root;
     VMapLess less;
 
     while (n != 0) {
@@ -5435,16 +5435,16 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 // symbol: func_000027EC
 
-extern "C" VMapNode *func_000027EC(VMap *self, const VMapPair &kv, bool *inserted) {
+VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
-    VMapNode *n = self->root;
+    VMapNode *n = root;
     VMapLess less;
 
     while (n != 0) {
         parent = n;
         if (VMapBothRed(n)) {
-            self->Rebalance(n);
+            Rebalance(n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -5465,14 +5465,14 @@ extern "C" VMapNode *func_000027EC(VMap *self, const VMapPair &kv, bool *inserte
         new (n) VMapNode(parent, kv);
     }
     if (dir == 0) {
-        self->root = n;
+        root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    self->count++;
-    self->Rebalance(n);
+    count++;
+    Rebalance(n);
     if (inserted != 0) {
         *inserted = true;
     }
