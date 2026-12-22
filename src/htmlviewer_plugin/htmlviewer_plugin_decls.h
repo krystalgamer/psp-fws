@@ -4,6 +4,46 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct HvThreadObj {
+    M2C_UNK *vtable;
+    s32 unk4;
+    s32 state;
+    s8 stopping;
+    u8 padD[3];
+    s32 semaId;
+    s32 flags14;
+} HvThreadObj;
+
+typedef struct HvPair {
+    s32 first;
+    s32 second;
+} HvPair;
+
+typedef struct HvTriple {
+    s32 a;
+    s32 b;
+    s32 c;
+} HvTriple;
+
+typedef struct HvCbSlot {
+    M2C_UNK (*fn)(s32, s32, s32);
+    s32 arg;
+} HvCbSlot;
+
+typedef struct HvFramework {
+    u8 pad0[0x9C];
+    s32 unk9C;
+    s32 unkA0;
+} HvFramework;
+
+typedef struct HvIface {
+    u8 pad0[0xC];
+    M2C_UNK (*op0C)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *);
+    u8 pad10[0x1C];
+    s32 (*op2C)();
+} HvIface;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

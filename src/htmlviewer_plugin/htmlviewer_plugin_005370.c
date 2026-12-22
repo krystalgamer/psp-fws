@@ -111,7 +111,7 @@ s32 sceHtmlViewerHelper_787D9486(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 == 0) {
-        var_v0 = M2C_FIELD(D_00008C00, s32 *, 4);
+        var_v0 = ((HvPair *)D_00008C00)->second;
     }
     return var_v0;
 }
@@ -122,7 +122,7 @@ void sceHtmlViewerHelper_8B77E777(s32 arg0) {
 
 s32 sceHtmlViewerHelper_4FA8ECCA(s32 arg0) {
     func_000052EC(arg0, arg0 + 4);
-    M2C_FIELD(arg0, s32 *, 8) = func_00005380();
+    ((HvTriple *)arg0)->c = func_00005380();
     return 0;
 }
 
@@ -171,7 +171,7 @@ s32 sceHtmlViewerHelper_55732F91(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 == 0) {
-        var_v0 = M2C_FIELD(D_00008C00, s32 *, 4);
+        var_v0 = ((HvPair *)D_00008C00)->second;
     }
     return var_v0;
 }
@@ -184,7 +184,7 @@ void sceHtmlViewerHelper_05E0C3D4(s32 arg0) {
 #if FW_VERSION >= 330 && FW_VERSION < 350
 s32 sceHtmlViewerHelper_B1B946C4(s32 arg0) {
     func_0000450C(arg0, arg0 + 4);
-    M2C_FIELD(arg0, s32 *, 8) = func_000045A0();
+    ((HvTriple *)arg0)->c = func_000045A0();
     return 0;
 }
 #endif
@@ -219,9 +219,11 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_005370", func_00005948);
 #if FW_VERSION >= 310
 s32 func_00007A9C(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(&D_00008E68, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);
-        M2C_FIELD(&D_00008E68, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(&D_00008E68, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 8);
+        s32 *dst = (s32 *)&D_00008E68;
+        s32 *src = (s32 *)arg0;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
     }
     return 0;
 }

@@ -119,7 +119,7 @@ void func_000026F8(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *), 0xC)(0, &func_00002764, 0, &func_00002614);
+            ((HvIface *)temp_v0_2)->op0C(0, &func_00002764, 0, &func_00002614);
         }
     }
     func_000039B0(1);
@@ -163,7 +163,7 @@ void func_0000278C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            D_000066F4 = M2C_FIELD(temp_v0_2, s32 (**)(), 0x2C)();
+            D_000066F4 = ((HvIface *)temp_v0_2)->op2C();
         }
     }
 }
