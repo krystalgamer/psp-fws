@@ -1964,12 +1964,11 @@ extern "C" void func_00014AD0(char *o, int, int, bool b) {
     }
 }
 
-extern "C" void func_00014B34(void *arg0_, void *) {
-    LH11784 *arg0 = (LH11784 *)arg0_;
-    arg0->count = 0;
-    arg0->head = (LN11784 *) func_00027D60(0xC);
-    arg0->head->next = arg0->head;
-    arg0->head->prev = arg0->head;
+extern "C" void func_00014B34(LH11784 *list, void *) {
+    list->count = 0;
+    list->head = (LN11784 *) func_00027D60(0xC);
+    list->head->next = list->head;
+    list->head->prev = list->head;
 }
 
 struct N13D30 { N13D30 *next; N13D30 *prev; };

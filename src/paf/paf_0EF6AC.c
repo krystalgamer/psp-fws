@@ -25,7 +25,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093450);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093514);
 
 #if FW_VERSION == 100
-extern "C" void func_000EFA00(void *self);
+struct PhScrollObj;
+extern "C" void func_000EFA00(PhScrollObj *scroll);
 extern "C" s32 func_000935D8(s32 arg0, float v) {
     u8 *self = (u8 *) arg0;
     if (v < 0.0f) {
@@ -40,7 +41,7 @@ extern "C" s32 func_000935D8(s32 arg0, float v) {
     *(float *) (self + 0x330) = v;
     *(float *) (self + 0x344) = v;
     func_00106210(*(s32 *) (self + 0x1E8), v / *(float *) (self + 0x334));
-    func_000EFA00(self);
+    func_000EFA00((PhScrollObj *)self);
     return 0;
 }
 #else
@@ -81,7 +82,7 @@ extern "C" s32 func_000EF900(PhScrollEF900 *self, s32 a1, float val, float durat
     self->unk344 = val;
     self->unk33C = self->unk330;
     scePaf_DDA68BE8(self, 0x1000009, duration, 0.0f, a1, (void *) func_000EFB48, 0);
-    func_000EFA00(self);
+    func_000EFA00((PhScrollObj *)self);
     return 0;
 }
 #else
@@ -143,21 +144,20 @@ struct PhScrollObj {
     float f344;
 };
 
-extern "C" void func_000EFA00(void *arg0) {
-    PhScrollObj *self = (PhScrollObj *)arg0;
-    if (self->f344 > 0.0f) {
-        self->appear->SetStyle(6, 0xD, true);
-        self->appear->SetStyle(7, 0xD, true);
+extern "C" void func_000EFA00(PhScrollObj *scroll) {
+    if (scroll->f344 > 0.0f) {
+        scroll->appear->SetStyle(6, 0xD, true);
+        scroll->appear->SetStyle(7, 0xD, true);
     } else {
-        self->appear->SetStyle(6, 0xD, false);
-        self->appear->SetStyle(7, 0xD, false);
+        scroll->appear->SetStyle(6, 0xD, false);
+        scroll->appear->SetStyle(7, 0xD, false);
     }
-    if (self->f344 < self->f334 - self->f338) {
-        self->appear->SetStyle(8, 0xD, true);
-        self->appear->SetStyle(9, 0xD, true);
+    if (scroll->f344 < scroll->f334 - scroll->f338) {
+        scroll->appear->SetStyle(8, 0xD, true);
+        scroll->appear->SetStyle(9, 0xD, true);
     } else {
-        self->appear->SetStyle(8, 0xD, false);
-        self->appear->SetStyle(9, 0xD, false);
+        scroll->appear->SetStyle(8, 0xD, false);
+        scroll->appear->SetStyle(9, 0xD, false);
     }
 }
 #else

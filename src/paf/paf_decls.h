@@ -1394,9 +1394,10 @@ public:
     inline PSJSValueArray();
     ~PSJSValueArray();
 };
-extern "C" void func_00014B34(void *, void *);
+struct LH11784;
+extern "C" void func_00014B34(LH11784 *, void *);
 extern "C" void func_0002742C(struct Unk_func_0002742C_0 *, void *);
-inline PSJSValueList::PSJSValueList() { int tmp[2]; func_00014B34(this, tmp); }
+inline PSJSValueList::PSJSValueList() { int tmp[2]; func_00014B34((LH11784 *)this, tmp); }
 inline PSJSValueArray::PSJSValueArray() { int tmp[3]; func_0002742C((struct Unk_func_0002742C_0 *)this, tmp); }
 /* vtable _ZTV10PSJSObject is data (D_001704C0 - 8 in 1.00); its destructor is inline (copies are
    emitted where the vtable is, and inlined in every derived destructor) */
@@ -8688,7 +8689,8 @@ s32 func_00026180(s32 arg0, s32 arg1);
 void func_000272A0(struct Unk_func_000272A0_0 *arg0);
 void func_00027324(struct Unk_func_00027324_0 *arg0);
 void func_000273A8(struct Unk_func_000273A8_0 *arg0);
-void func_000273B8(struct Unk_func_000273B8_0 *arg0);
+struct Arr_020E40;
+void func_000273B8(struct Arr_020E40 *a);
 void func_0002742C(struct Unk_func_0002742C_0 *arg0, void *);
 void func_0002743C(struct Unk_func_0002743C_0 *arg0);
 void func_0002748C(s32 arg0);
@@ -8721,7 +8723,8 @@ s32 func_00027D60(s32);
 #endif
 void func_00027E50(s32, s32);
 #if FW_VERSION == 100
-void func_00027F68(s32, s32);
+struct VArr27F68;
+void func_00027F68(struct VArr27F68 *, s32);
 #else
 s32 func_00027F68(s32, s32);
 #endif
@@ -8990,8 +8993,10 @@ void func_0004AF04(M2C_UNK **arg0);
 void func_0004AF2C(M2C_UNK **arg0);
 void func_0004AF54(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void func_0004B550(void *arg0, const void *arg1, long arg2);
-void func_0004B580(void *arg0, const void *arg1, long arg2);
+struct C4B550;
+struct S4B550;
+void func_0004B550(struct C4B550 *t, const struct S4B550 *s, long arg2);
+void func_0004B580(struct C4B550 *t, const struct S4B550 *s, long arg2);
 #else
 void func_0004B550(M2C_UNK **arg0);
 void func_0004B580(M2C_UNK **arg0);
@@ -9750,7 +9755,8 @@ M2C_UNK func_000C3E80(M2C_UNK, M2C_UNK);
 #endif
 void func_000C4000(void);
 void func_000C4020(void);
-s32 func_000C4588(s32);
+struct PafObjVec;
+s32 func_000C4588(struct PafObjVec *);
 void func_000C45F4(struct Unk_func_000C45F4_0 *arg0);
 void func_000C45FC(void *arg0);
 void func_000C4644(M2C_UNK **arg0);
@@ -9845,7 +9851,7 @@ s32 func_000C7EE0(void);
 #endif
 s32 func_000C82C8(s32, s32, s32);
 #ifdef __cplusplus
-int func_000C84B4(void *, int, paf::PhTimer *, void *, void *);
+int func_000C84B4(paf::PhHandler *, int, paf::PhTimer *, void *, void *);
 #endif
 M2C_UNK func_000C8AB8(M2C_UNK, M2C_UNK);
 s32 func_000C8AD0(void);
@@ -10870,7 +10876,12 @@ s32 func_000FFAA0(s32 arg0);
 M2C_UNK func_000FFAA8(s32);
 #endif
 void func_000FFB04(s32);
+#if FW_VERSION == 100
+struct Obj_FFB44;
+s32 func_000FFB44(struct Obj_FFB44 *);
+#else
 M2C_UNK func_000FFB44(s32);
+#endif
 #ifndef PAF_0FEF54_OWN
 M2C_UNK func_000FFB80(s32);
 #endif
@@ -11371,7 +11382,12 @@ s32 func_0011D0A0(s32 arg0, s32 arg1);
 s32 func_0011D398(void);
 void func_0011D4E8(s32 arg0);
 s32 func_0011D80C(void);
+struct Surf11DE74;
+#if FW_VERSION == 100
+int func_0011DE74(struct Surf11DE74 *, int);
+#else
 int func_0011DE74(void *, int);
+#endif
 s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0);
 void func_0011E2A8(void *arg0, void *arg1);
 s32 func_0011E438(s32);
@@ -11397,7 +11413,13 @@ void func_0011FD94(void);
 void func_0011FDB4(void);
 void func_0011FE94(struct Unk_func_0011FE94_0 *arg0);
 void func_0011FEB0(struct Unk_func_0011FEB0_0 *arg0);
+#if FW_VERSION == 100
+struct Pool_11FECC;
+struct Node_11FECC;
+s32 func_0011FECC(struct Pool_11FECC *, struct Node_11FECC *, void *);
+#else
 s32 func_0011FECC(s32, s32, s32);
+#endif
 s32 func_0011FF68(s32, s32, s32);
 s32 func_0012037C(u32 arg0);
 void func_0012038C(s32 arg0);
@@ -11735,7 +11757,7 @@ M2C_UNK func_0014E6A0(s32);
 s32 func_0014E7FC(void);
 void func_0014EC0C(struct Unk_func_0014EC0C_0 *arg0);
 #if FW_VERSION == 100
-void func_0014ED3C(s32, s32, s32, s32, s32);
+void func_0014ED3C(char *, s32, s32 (*)(const void *, const void *), s32, s32);
 #else
 s32 func_0014ED3C(s32, s32, s32, s32, s32);
 #endif

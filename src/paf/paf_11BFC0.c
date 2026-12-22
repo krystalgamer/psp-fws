@@ -850,7 +850,7 @@ int paf::Surface::Lock() {
 
     if (*((u8 *) this + 0x54) == 0) {
         *((u8 *) this + 0x54) = 1;
-        return func_0011DE74(this, 0);
+        return func_0011DE74((Surf11DE74 *)this, 0);
     }
     return 0;
 }
@@ -906,7 +906,7 @@ int paf::Surface::Copy(int page, const void *src, ImageOrder order, int stride) 
         return 0x66;
     }
     PafSemaLock lock((s32 *) func_000C516C((u32) s->f60));
-    u8 *dst = (u8 *) func_0011DE74(this, page);
+    u8 *dst = (u8 *) func_0011DE74((Surf11DE74 *)this, page);
     if (dst == 0) {
         return 0x64;
     }
@@ -1017,7 +1017,7 @@ int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int
         ((SurfCopy *) src.ptr)->unk1C != self->unk1C) {
         return 0x67;
     }
-    void *row = (void *) func_0011DE74(src.ptr, srcPage);
+    void *row = (void *) func_0011DE74((Surf11DE74 *)src.ptr, srcPage);
     if (row == 0) {
         return 0x64;
     }
@@ -1061,17 +1061,16 @@ struct Surf11DE74 {
     u32 pad5C;
     u8 *buf60;
 };
-extern "C" int func_0011DE74(void *arg0, int y) {
-    Surf11DE74 *self = (Surf11DE74 *) arg0;
+extern "C" int func_0011DE74(Surf11DE74 *surf, int y) {
     u8 *buf;
-    if (self->buf58 != 0) {
-        buf = self->buf58;
-    } else if (self->buf60 != 0) {
-        buf = self->buf60;
+    if (surf->buf58 != 0) {
+        buf = surf->buf58;
+    } else if (surf->buf60 != 0) {
+        buf = surf->buf60;
     } else {
         return 0;
     }
-    return (int) (buf + self->stride * y);
+    return (int) (buf + surf->stride * y);
 }
 #elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE74);

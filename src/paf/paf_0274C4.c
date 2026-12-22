@@ -382,8 +382,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027E50);
 struct VArrE27F68 { s32 v; ~VArrE27F68() {} };
 struct VArr27F68 { VArrE27F68 *data; s32 count; s32 capacity; };
 
-extern "C" void func_00027F68(s32 arg0, s32 n) {
-    VArr27F68 *a = (VArr27F68 *) arg0;
+extern "C" void func_00027F68(VArr27F68 *a, s32 n) {
     if (a->data == 0) {
         a->data = (VArrE27F68 *) func_00027D60(n * 4);
         a->capacity = n;

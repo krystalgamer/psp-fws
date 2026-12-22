@@ -688,7 +688,8 @@ struct R000C2410 { float a, b, c, d[3], pad[2]; };
 struct O000C2410 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C2410 r[3][8]; };
 struct Kf { float v; };
 extern "C" const Kf D_0012D640 = {1.0f};
-extern "C" void func_000C2B64(void *);
+struct ObjC2B64;
+extern "C" void func_000C2B64(ObjC2B64 *);
 extern char D_001990A8[];
 extern "C" void func_00069820(void *, void *);
 extern "C" void func_000C2410(O000C2410 *o, void *r);
@@ -714,7 +715,7 @@ extern "C" void func_000C2410(O000C2410 *o, void *r) {
         o->r[1][i].c = D_0012D640.v;
         o->r[0][i].c = D_0012D640.v;
     }
-    func_000C2B64(o);
+    func_000C2B64((ObjC2B64 *)o);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
@@ -724,7 +725,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
 struct R000C24C8 { float a, b, c, d[3], pad[2]; };
 struct O000C24C8 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C24C8 r[3][8]; };
 extern "C" const Kf D_0012D644 = {1.0f};
-extern "C" void func_000C2B64(void *);
+extern "C" void func_000C2B64(ObjC2B64 *);
 extern char D_001990A8[];
 extern "C" void func_000C24C8(O000C24C8 *o, void *r);
 extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
@@ -749,7 +750,7 @@ extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
         o->r[1][i].c = D_0012D644.v;
         o->r[0][i].c = D_0012D644.v;
     }
-    func_000C2B64(o);
+    func_000C2B64((ObjC2B64 *)o);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C24C8);
@@ -763,14 +764,14 @@ struct ObjC2580 {
     s32 unk68;
 };
 
-extern "C" void func_000C2B64(void *);
+extern "C" void func_000C2B64(ObjC2B64 *);
 
 extern "C" s32 func_000C2580(s32 self_, s32 id, s32 val) {
     ObjC2580 *self = (ObjC2580 *) self_;
     s32 r;
     if (id == 0x19) {
         self->unk68 = val;
-        func_000C2B64(self);
+        func_000C2B64((ObjC2B64 *)self);
         self->flags |= 0x02000000;
         r = 0;
     } else {
@@ -1001,41 +1002,40 @@ struct ObjC2B64 {
     VtxC2B64 grid[3][8];
 };
 
-extern "C" void func_000C2B64(void *arg0) {
-    ObjC2B64 *self = (ObjC2B64 *) arg0;
-    u32 flags = self->flags;
+extern "C" void func_000C2B64(ObjC2B64 *obj) {
+    u32 flags = obj->flags;
     if (flags & 1) {
         for (s32 i = 0; i < 4; i++) {
             float u = (float) i / 3.0f;
-            self->grid[0][i * 2].u =
-            self->grid[0][i * 2 + 1].u =
-            self->grid[1][i * 2].u =
-            self->grid[1][i * 2 + 1].u =
-            self->grid[2][i * 2].u =
-            self->grid[2][i * 2 + 1].u = u;
+            obj->grid[0][i * 2].u =
+            obj->grid[0][i * 2 + 1].u =
+            obj->grid[1][i * 2].u =
+            obj->grid[1][i * 2 + 1].u =
+            obj->grid[2][i * 2].u =
+            obj->grid[2][i * 2 + 1].u = u;
         }
     } else {
         for (s32 i = 0; i < 4; i++) {
             float u = (float) (i / 2);
-            self->grid[0][i * 2].u =
-            self->grid[0][i * 2 + 1].u =
-            self->grid[1][i * 2].u =
-            self->grid[1][i * 2 + 1].u =
-            self->grid[2][i * 2].u =
-            self->grid[2][i * 2 + 1].u = u;
+            obj->grid[0][i * 2].u =
+            obj->grid[0][i * 2 + 1].u =
+            obj->grid[1][i * 2].u =
+            obj->grid[1][i * 2 + 1].u =
+            obj->grid[2][i * 2].u =
+            obj->grid[2][i * 2 + 1].u = u;
         }
     }
     if (flags & 2) {
         for (s32 i = 0; i < 4; i++) {
-            self->grid[0][i * 2].v = 0.0f;
-            self->grid[0][i * 2 + 1].v = self->grid[1][i * 2].v = 1.0f / 3.0f;
-            self->grid[1][i * 2 + 1].v = self->grid[2][i * 2].v = 2.0f / 3.0f;
-            self->grid[2][i * 2 + 1].v = 1.0f;
+            obj->grid[0][i * 2].v = 0.0f;
+            obj->grid[0][i * 2 + 1].v = obj->grid[1][i * 2].v = 1.0f / 3.0f;
+            obj->grid[1][i * 2 + 1].v = obj->grid[2][i * 2].v = 2.0f / 3.0f;
+            obj->grid[2][i * 2 + 1].v = 1.0f;
         }
     } else {
         for (s32 i = 0; i < 4; i++) {
-            self->grid[0][i * 2].v = self->grid[0][i * 2 + 1].v = self->grid[1][i * 2].v = 0.0f;
-            self->grid[1][i * 2 + 1].v = self->grid[2][i * 2].v = self->grid[2][i * 2 + 1].v = 1.0f;
+            obj->grid[0][i * 2].v = obj->grid[0][i * 2 + 1].v = obj->grid[1][i * 2].v = 0.0f;
+            obj->grid[1][i * 2 + 1].v = obj->grid[2][i * 2].v = obj->grid[2][i * 2 + 1].v = 1.0f;
         }
     }
 }

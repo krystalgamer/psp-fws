@@ -898,9 +898,7 @@ Class_00126EC8_2::~Class_00126EC8_2() {
 struct S4B550 { int a; int b; };
 struct C4B550 { const void *vt; int pad; S4B550 s; long n; };
 
-void func_0004B550(void *arg0, const void *arg1, long arg2) {
-    C4B550 *t = (C4B550 *) arg0;
-    const S4B550 *s = (const S4B550 *) arg1;
+void func_0004B550(C4B550 *t, const S4B550 *s, long arg2) {
     func_00044154((Unk_func_00044154_0 *) t);
     t->vt = &D_001716C0;
     t->s = *s;
@@ -918,9 +916,7 @@ void func_0004B550(M2C_UNK **arg0) {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-void func_0004B580(void *arg0, const void *arg1, long arg2) {
-    C4B550 *t = (C4B550 *) arg0;
-    const S4B550 *s = (const S4B550 *) arg1;
+void func_0004B580(C4B550 *t, const S4B550 *s, long arg2) {
     func_00044154((Unk_func_00044154_0 *) t);
     t->vt = &D_001716C0;
     t->s = *s;

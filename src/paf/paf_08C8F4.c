@@ -252,7 +252,8 @@ void func_00093450(void *, float);
 void func_00093514(void *, float);
 void func_000E8714(paf::PhWidget *);
 void func_000E8898(PhList_E8898 *);
-void func_0008DF84(void *);
+struct PhListLayout_8DF84;
+void func_0008DF84(PhListLayout_8DF84 *);
 }
 
 extern "C" s32 func_0008CE10(PhList_8CE10 *self, s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
@@ -323,7 +324,7 @@ extern "C" s32 func_0008CE10(PhList_8CE10 *self, s32 totalRows, s32 visRows, s32
     }
     func_000E8714((paf::PhWidget *)self);
     func_000E8898((PhList_E8898 *)self);
-    func_0008DF84(self);
+    func_0008DF84((PhListLayout_8DF84 *)self);
     return 0;
 }
 #else
@@ -346,7 +347,7 @@ extern "C" s32 func_000E700C(char *self, s32 idx) {
 extern "C" void func_00093450(void *, float);
 extern "C" void func_00093514(void *, float);
 extern "C" void func_000E8714(paf::PhWidget *);
-extern "C" void func_0008DF84(void *);
+extern "C" void func_0008DF84(PhListLayout_8DF84 *);
 
 struct PhListVtbl_8D378 {
     void *pad[0xD0 / 4];
@@ -399,7 +400,7 @@ int paf::PhList::PushBackItem(int count) {
         }
         func_000E8714((paf::PhWidget *)this);
     }
-    func_0008DF84(this);
+    func_0008DF84((PhListLayout_8DF84 *)this);
     self->vptr->vD0(this, oldNum, idx);
     return 0;
 }
@@ -500,7 +501,7 @@ extern "C" s32 func_0008D5B8(PhListLayout_8D5B8 *self, s32 idx) {
     ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
     self->scrollPos = (float)idx;
     func_000E8714((paf::PhWidget *)self);
-    func_0008DF84(self);
+    func_0008DF84((PhListLayout_8DF84 *)self);
     if (self->scroll != 0) {
         ((void (*)(int, float))func_000935D8)((int)self->scroll, self->scrollPos);
     }
@@ -544,7 +545,7 @@ extern "C" s32 func_000E7C18(PhListLayout_E7C18 *self, s32 idx) {
     self->animStart = self->scrollPos;
     self->animEnd = (float)idx;
     ((void (*)(void *, int, int, void *, int, float, float))scePaf_DDA68BE8)(self, 0x100000A, 0, (void *)func_000E8C18, 0, 200.0f, 0.0f);
-    func_0008DF84(self);
+    func_0008DF84((PhListLayout_8DF84 *)self);
     if (self->scroll != 0) {
         func_000EF900(self->scroll, self->animEnd, 200.0f, 0);
     }
@@ -893,24 +894,23 @@ struct PhListLayout_8DF84 {
     void *scroll;
 };
 
-extern "C" void func_0008DF84(void *arg0) {
-    PhListLayout_8DF84 *self = (PhListLayout_8DF84 *)arg0;
-    if (self->scroll != 0) {
+extern "C" void func_0008DF84(PhListLayout_8DF84 *list) {
+    if (list->scroll != 0) {
         return;
     }
-    if (self->topIdx > 0) {
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow0, 0xD, 1);
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow1, 0xD, 1);
+    if (list->topIdx > 0) {
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow0, 0xD, 1);
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow1, 0xD, 1);
     } else {
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow0, 0xD, 0);
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow1, 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow0, 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow1, 0xD, 0);
     }
-    if (self->topIdx < self->itemNum - self->maxShow) {
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow2, 0xD, 1);
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow3, 0xD, 1);
+    if (list->topIdx < list->itemNum - list->maxShow) {
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow2, 0xD, 1);
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow3, 0xD, 1);
     } else {
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow2, 0xD, 0);
-        ((void (*)(int, int, int))func_00069234)((int)self->arrow3, 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow2, 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)list->arrow3, 0xD, 0);
     }
 }
 #else
