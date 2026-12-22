@@ -2129,7 +2129,6 @@ void Job_Cancel(s32 a, s32 job);
 s32 Job_Start(s32 a, VmJobFunc func, s32 c, s32 d, s32 e, VmJobDoneFunc done);
 s32 Job_isCanceled(s32 job);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
-s32 VshOptionMenuIsOpen(void) __asm__("_ZN3vsh10OptionMenu6IsOpenEv");
 #if FW_VERSION == 100
 #endif
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);

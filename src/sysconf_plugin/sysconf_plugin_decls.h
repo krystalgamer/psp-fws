@@ -41,8 +41,6 @@ public:
     void *Lock(const char *name);
     int Unlock(const char *name);
 };
-/* vsh::OptionMenu::UpdateItems called without an object */
-void OptionMenuUpdateItems() __asm__("_ZN3vsh10OptionMenu11UpdateItemsEv");
 }
 }
 #endif

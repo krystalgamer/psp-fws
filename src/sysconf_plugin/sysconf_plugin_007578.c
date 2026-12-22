@@ -932,7 +932,7 @@ void func_0000A250(paf::PhMenuList *list, s32 key, s32 value)
             D_0001F31C.callbacks->unk8(D_00013150[v]);
             D_0001F31C.unk10->unk80(D_00013150[v]);
         }
-        vsh::OptionMenuUpdateItems();
+        vsh::OptionMenu::UpdateItems();
         func_00017A18(&D_0001F31C);
     } else {
         func_00017A18(&D_0001F31C);
