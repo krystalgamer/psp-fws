@@ -719,7 +719,9 @@ namespace vsh {
 namespace paf {
 class Framework {
 public:
-    static void * Instance();
+    u8 pad0[0x90];
+    s32 locale;
+    static Framework *Instance();
 };
 }
 enum Locale {};

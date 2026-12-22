@@ -5516,7 +5516,7 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     if ((D_00013DB0 & 0x80) == 0) {
-        temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
+        temp_s0 = paf::Framework::Instance()->locale;
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
         ((VWStr *) (&sp0))->~VWStr();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
@@ -5555,7 +5555,7 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     if ((D_000142F0 & 0x80) == 0) {
-        temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
+        temp_s0 = paf::Framework::Instance()->locale;
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
         ((VWStr *) (&sp0))->~VWStr();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));

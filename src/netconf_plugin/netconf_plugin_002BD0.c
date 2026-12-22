@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 void func_00002BD0(void) {
-    Locale locale = (Locale) M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90);
+    Locale locale = (Locale) paf::Framework::Instance()->locale;
 
     vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter(locale));
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back(locale));
@@ -37,7 +37,7 @@ void func_00002C90(s32 mode)
         return;
     }
     if (mode & 2) {
-        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90)));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) paf::Framework::Instance()->locale));
     } else if (mode & 4) {
         paf::View *v = func_0000D210();
         if (v != 0) {
@@ -288,7 +288,7 @@ void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
     PAF_Resource_DOMGetNodeChildByID(res, page, w->name, &node);
     PAF_Resource_DOMGetNodeChildByPos(res, node, index, &child);
     s32 data = PAF_Resource_DOMGetNodeData(child);
-    PAF_Resource_ResolveRefString(res, data, M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90), &work, text, &len);
+    PAF_Resource_ResolveRefString(res, data, paf::Framework::Instance()->locale, &work, text, &len);
 }
 
 void func_00006220(paf::PhWidget *w, NetconfListItem *item)
