@@ -5535,7 +5535,6 @@ void _ZN14Class_00063EB0D0Ev(s32 arg0, s32 arg1, s32 arg2);
 #endif
 s32 _ZN14Class_00064400C2Eii(s32 arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_00064400D2Ev(s32);
-s32 _ZN14Class_000644E8D1Ev(s32 arg0);
 s32 _ZN14Class_000644E8D2Ev(s32 arg0);
 void _ZN14Class_00064670D1Ev(s32 **arg0);
 void _ZN14Class_00064930C1Ev(void *arg0);

@@ -676,7 +676,6 @@ s32 func_000344E0(void) {
 #if FW_VERSION < 250
 #if FW_VERSION == 100
 struct Lock344E8 { s32 w0; s32 w4; };
-extern "C" void _ZN14Class_000644E8C1Ev(Lock344E8 *);
 struct BufNode344E8 {
     BufNode344E8 *next;
     s32 w4;
@@ -695,7 +694,7 @@ struct Pool344E8 {
 };
 
 extern "C" void func_000344E8(Pool344E8 *self, s32 count, s32 stride) {
-    _ZN14Class_000644E8C1Ev(&self->lock);
+    new (&self->lock) Class_000644E8();
     self->count = count;
     self->nodes = new BufNode344E8[count];
     self->rawBuf = new u8[stride * self->count + 0x40];

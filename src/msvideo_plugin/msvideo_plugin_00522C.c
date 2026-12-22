@@ -9303,7 +9303,6 @@ extern "C" void func_000216C0(void *);
 extern "C" void func_0002F27C(void *);
 extern "C" void func_00025874(void *);
 extern "C" void func_00024B90(void *);
-extern "C" void _ZN14Class_000644E8C1Ev(void *);
 
 struct Obj126FC {
     void *vt0;
@@ -9332,7 +9331,7 @@ extern "C" void func_000126FC(Obj126FC *a0) {
     func_00025874(a0->m418);
     func_00024B90(a0->m558);
     _ZN14Class_00065060C1Ev((s32)a0->m770);
-    _ZN14Class_000644E8C1Ev(a0->m7B0);
+    new (a0->m7B0) Class_000644E8();
 }
 
 extern "C" void func_000127A0(Obj126FC *a0) {
@@ -9347,7 +9346,7 @@ extern "C" void func_000127A0(Obj126FC *a0) {
     func_00025874(a0->m418);
     func_00024B90(a0->m558);
     _ZN14Class_00065060C1Ev((s32)a0->m770);
-    _ZN14Class_000644E8C1Ev(a0->m7B0);
+    new (a0->m7B0) Class_000644E8();
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000126FC);
@@ -9387,7 +9386,7 @@ static inline __attribute__((always_inline)) void dtor47548_body(Obj47548 *a0) {
     a0->vt3C = vt + 0x2A8;
     if (a0->unk76C != 0) delete a0->unk76C;
     if (a0->unk7AC != 0) delete a0->unk7AC;
-    _ZN14Class_000644E8D1Ev((s32)a0->m7B0);
+    ((Class_000644E8 *)a0->m7B0)->Class_000644E8::~Class_000644E8();
     _ZN14Class_00065060D1Ev(a0->m770);
     _ZN14Class_00064D88D1Ev((s32)a0->m558);
     _ZN14Class_00048EB0D1Ev((s32)a0->m418);
@@ -9497,7 +9496,6 @@ struct ObjF7D4 {
     char f9A0[0x100];
 };
 
-extern "C" void _ZN14Class_000644E8C1EPKc(void *, const char *);
 extern "C" void func_00027118(void *);
 extern "C" void func_0002797C(void *);
 
@@ -9513,7 +9511,7 @@ static inline __attribute__((always_inline)) void ctor47548_path(ObjF7D4 *a0, co
     func_00025874(&a0->m418);
     func_00024B90(&a0->m558);
     _ZN14Class_00065060C1Ev((s32) a0->m770);
-    _ZN14Class_000644E8C1EPKc(a0->m7B0, D_00062F08);
+    new (a0->m7B0) Class_000644E8(D_00062F08);
 
     a0->f95C = 0;
     a0->f7B8 = 0;
