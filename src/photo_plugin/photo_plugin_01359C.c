@@ -83,7 +83,7 @@ void func_00013694(s32 arg0) {
 }
 
 s32 func_000136B0(void) {
-    return func_00012C1C();
+    return ((s32 (*)(void))func_00012C1C)();
 }
 
 void func_00020EB8(s32 arg0, void *arg1) {
@@ -810,7 +810,7 @@ void func_00022734(PhListModel *s, s32 item) {
         }
         if (item != 0) {
             func_00003C40(D_00031B40);
-            PhListFocus3(item, 0, 1);
+            ((s32 (*)(s32, s32, s32))func_0000C2A8)(item, 0, 1);
         } else {
             func_00004028((M2C_UNK **) D_00031B40);
         }
