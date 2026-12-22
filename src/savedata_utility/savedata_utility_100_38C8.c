@@ -367,7 +367,7 @@ extern "C" void func_00003DF0(void *o) {
     s32 idx;
     paf::PhWidget *pg;
     if (o == 0) return;
-    idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0 ? M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C) : -1;
+    idx = ((SuPageCtx *)o)->list->itemCount != 0 ? ((SuPageCtx *)o)->list->curIndex : -1;
     if (idx < 0) return;
     r = func_00016C7C(M2C_FIELD(o, Class_00025348 **, 0x20), idx);
     if (r == 0) return;
@@ -1012,12 +1012,12 @@ s32 func_00004418(void *o, u8 flag)
     s32 idx;
     void *r;
     Class_00025348 *l;
-    if (o != 0 && M2C_FIELD(o, u8 *, 0x51) == 0) {
+    if (o != 0 && ((SuPageCtx *)o)->unk51 == 0) {
         if (flag != 0) {
             idx = -1;
             l = M2C_FIELD(o, Class_00025348 **, 0x20);
-            if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-                idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+            if (((SuPageCtx *)o)->list->itemCount != 0) {
+                idx = ((SuPageCtx *)o)->list->curIndex;
             }
             r = func_00016C7C(l, idx);
         } else {
@@ -1041,11 +1041,11 @@ void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     Class_00025348 *l;
 
     if (o != 0) {
-        if (M2C_FIELD(o, u8 *, 0x51) == 0) {
+        if (((SuPageCtx *)o)->unk51 == 0) {
             l = M2C_FIELD(o, Class_00025348 **, 0x20);
             idx = -1;
-            if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-                idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+            if (((SuPageCtx *)o)->list->itemCount != 0) {
+                idx = ((SuPageCtx *)o)->list->curIndex;
             }
             if (func_0000BA10(func_00016C7C(l, idx)) != 0) {
                 func_00004528(w, o);
@@ -1272,18 +1272,18 @@ void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     s32 r;
     void *c;
 
-    if (M2C_FIELD(o, u8 *, 0x51) != 0 || func_0000ABD8(M2C_FIELD(o, void **, 0x18)) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0 || func_0000ABD8(M2C_FIELD(o, void **, 0x18)) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
-    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 2);
+    r = func_00013CDC(((SuPageCtx *)o)->keyTable, 2);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
         if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
             return;
         }
     }
-    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 3);
+    r = func_00013CDC(((SuPageCtx *)o)->keyTable, 3);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
         if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {

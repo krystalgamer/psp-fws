@@ -64,10 +64,10 @@ extern "C" void func_00009E30(void *o, u8 flag) {
     v = M2C_FIELD(o, void ***, 0x1C);
     ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
     if (flag != 0) {
-        paf::PhXmList *l = (paf::PhXmList *) M2C_FIELD(o, void **, 0x38);
+        paf::PhXmList *l = ((SuPageCtx *)o)->list;
         l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
     } else {
-        paf::PhXmList *l = (paf::PhXmList *) M2C_FIELD(o, void **, 0x38);
+        paf::PhXmList *l = ((SuPageCtx *)o)->list;
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
     v = M2C_FIELD(o, void ***, 0x1C);

@@ -21,7 +21,7 @@ extern "C" void func_0000932C(void *o) {
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = M2C_FIELD(o, void ***, 0x1C);
     ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
-    ((paf::PhWidget *) M2C_FIELD(o, void **, 0x38))->ShowFade(D_00020FC8, 1, 0);
+    ((paf::PhWidget *) ((SuPageCtx *)o)->list)->ShowFade(D_00020FC8, 1, 0);
     v = M2C_FIELD(o, void ***, 0x1C);
     pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {

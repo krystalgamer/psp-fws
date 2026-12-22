@@ -28,7 +28,7 @@ extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 size) {
     if (top != 0 && sce_paf_private_strcmp(top, D_00020AB0) != 0) {
         return;
     }
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0) {
         w->KillTimerCB(0xCB);
         return;
     }
@@ -49,7 +49,7 @@ extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
         w->KillTimerCB(0xD2);
         return;
     }
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0) {
         w->KillTimerCB(0xD2);
         return;
     }
@@ -66,7 +66,7 @@ extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
 extern "C" void func_000054FC(paf::PhWidget *w, void *o, u8 flag) {
     paf::PhWidget *c;
     if (o == 0) return;
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0) {
         w->KillTimerCB(0xD2);
         return;
     }
@@ -384,10 +384,10 @@ void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
     paf::PhWidget *w = (paf::PhWidget *) a0;
     void *ctx = (void *) a3;
     void *o = M2C_FIELD(ctx, void **, 0x38);
-    s32 idx = M2C_FIELD(o, paf::PhXmList **, 0x38)->GetFocus();
+    s32 idx = ((SuPageCtx *)o)->list->GetFocus();
     if (M2C_FIELD(ctx, s32 *, 0x54) == idx) return;
     w->KillTimerCB(0xCC);
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) return;
+    if (((SuPageCtx *)o)->unk51 != 0) return;
     if (func_0000BC04(M2C_FIELD(o, void **, 0x18)) != 0) return;
     M2C_FIELD(ctx, s32 *, 0x54) = idx;
     func_000040D0(M2C_FIELD(ctx, void **, 0x58));

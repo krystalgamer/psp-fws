@@ -231,7 +231,7 @@ extern "C" void func_000085C4(void *o) {
     s32 idx;
     paf::PhWidget *pg;
     if (o == 0) return;
-    idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0 ? M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C) : -1;
+    idx = ((SuPageCtx *)o)->list->itemCount != 0 ? ((SuPageCtx *)o)->list->curIndex : -1;
     if (idx < 0) return;
     r = func_0000FC80(M2C_FIELD(o, Class_00020098Ex **, 0x20), idx);
     if (r == 0) return;
@@ -1198,7 +1198,7 @@ void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
     e.unk4 = M2C_FIELD(p, s32 *, 4) + 0x12C;
     e.unk10 = c;
     func_0000A764(p, &e);
-    w->SetInterval(e.unk4, 16.0f, func_0000A434, M2C_FIELD(o, void **, 0x38));
+    w->SetInterval(e.unk4, 16.0f, func_0000A434, ((SuPageCtx *)o)->list);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE24);

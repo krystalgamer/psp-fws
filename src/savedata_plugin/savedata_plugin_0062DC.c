@@ -35,8 +35,8 @@ void func_00006504(void *o) {
     func_00010260(M2C_FIELD(o, void **, 0x2C));
     l = M2C_FIELD(o, void **, 0x20);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(M2C_FIELD(p, void **, 0x1C));
@@ -44,7 +44,7 @@ void func_00006504(void *o) {
     v = M2C_FIELD(o, void ***, 0x1C);
     M2C_FIELD(*v, void (**)(void **, void *), 0x44)(v, &D_00021FAC);
     float t = D_00020ED0;
-    ((paf::PhXmList *) M2C_FIELD(o, void **, 0x38))->SetOtherItemAlpha(D_00020ECC, t, t);
+    ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ECC, t, t);
     v = M2C_FIELD(o, void ***, 0x1C);
     pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
@@ -915,8 +915,8 @@ extern "C" void func_000080E0(void *o) {
     if (o == 0) return;
     l = M2C_FIELD(o, void **, 0x20);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(M2C_FIELD(p, void **, 0x1C));
@@ -925,7 +925,7 @@ extern "C" void func_000080E0(void *o) {
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = M2C_FIELD(o, void ***, 0x1C);
     ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate((const char *) &D_00021FAC);
-    ((paf::PhXmList *) M2C_FIELD(o, void **, 0x38))->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
+    ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
     v = M2C_FIELD(o, void ***, 0x1C);
     pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {

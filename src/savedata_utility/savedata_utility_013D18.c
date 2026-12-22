@@ -305,8 +305,8 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 
     idx = -1;
     l = M2C_FIELD(o, Class_00025348 **, 0x20);
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10(r) != 0
@@ -489,7 +489,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     s32 r;
     void *c;
-    SuKeyTable *tb = M2C_FIELD(o, SuKeyTable **, 0x30);
+    SuKeyTable *tb = ((SuPageCtx *)o)->keyTable;
     r = func_00013CDC(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
@@ -497,7 +497,7 @@ void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    r = func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
         if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
@@ -553,15 +553,15 @@ extern "C" void func_0000D154(s32 page, void *o, u8 flag) {
     } else {
         v.x = D_0001FB80; v.y = D_0001FB80; v.z = D_0001FB80; v.w = 0.0f;
     }
-    r = (void *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    r = (void *) func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
-    r = (void *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    r = (void *) func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
-    r = (void *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    r = (void *) func_00013CDC(((SuPageCtx *)o)->keyTable, 6);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }

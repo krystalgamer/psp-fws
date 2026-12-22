@@ -926,14 +926,14 @@ void func_00000B18(void *o, s32 err) {
     switch (err) {
     case 0x80101001:
     case 0x80101003:
-        if (M2C_FIELD(o, bool *, 0x52) == 0) {
+        if (((SuPageCtx *)o)->unk52 == 0) {
             func_00004670(page, o, 1);
-            func_00005E68(M2C_FIELD(o, void **, 0x20), M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x334));
+            func_00005E68(M2C_FIELD(o, void **, 0x20), ((SuPageCtx *)o)->list->unk334);
         }
         func_00001258(o, 0x80101001);
         break;
     case 0x80101004:
-        M2C_FIELD(o, bool *, 0x52) = 0;
+        ((SuPageCtx *)o)->unk52 = 0;
         func_00003234(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), (s32) page);
         func_00004950(o);
         sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
@@ -1240,7 +1240,7 @@ extern "C" void func_00001258(void *self_, s32 err) {
     l->SetPos_ontimer(pos, 0);
     l->KillTimerCB(0x1000001);
     ((paf::PhXmList *)(self->list38))->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
-    for (s32 i = self->list38->unk33C - M2C_FIELD(self->list38, s32 *, 0x338); i < self->list38->unk330; i++) {
+    for (s32 i = self->list38->curIndex - self->list38->unk338; i < self->list38->itemCount; i++) {
         sce_paf_private_printf(D_00021A2C, i);
         s32 hi = i << 16;
         XmListVt1258 *w;
@@ -1293,16 +1293,16 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     struct Unk_D_00022EE0 *o = D_00022EE0;
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = M2C_FIELD(o, void **, 0x20);
-    M2C_FIELD(o, paf::PhXmList **, 0x38) = l;
+    ((SuPageCtx *)o)->list = l;
     func_000102C4(t, (s32) D_00022EE0, M2C_FIELD(l, s32 *, 0x334));
-    M2C_FIELD(o, paf::PhXmList **, 0x38)->SetItemType(7, 0xFFFF);
-    M2C_FIELD(o, paf::PhXmList **, 0x38)->SetItemNum(0);
-    paf::PhXmList *y = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    ((SuPageCtx *)o)->list->SetItemType(7, 0xFFFF);
+    ((SuPageCtx *)o)->list->SetItemNum(0);
+    paf::PhXmList *y = ((SuPageCtx *)o)->list;
     y->vfunc54(1, 0.0f);
     y->KillTimerCB(0x1000003);
-    paf::PhXmList *z = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    paf::PhXmList *z = ((SuPageCtx *)o)->list;
     z->ShowFade(D_000208A4, 1, 0);
-    func_00000DC0(M2C_FIELD(o, paf::PhXmList **, 0x38), 0.0f);
+    func_00000DC0(((SuPageCtx *)o)->list, 0.0f);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);

@@ -152,9 +152,9 @@ void func_00002D74(s32 a0) {
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     host = M2C_FIELD(o, void ***, 0x1C);
     M2C_FIELD(*host, void (**)(void **, const char *), 0x44)(host, D_0002099C);
-    M2C_FIELD(o, paf::PhXmList **, 0x38)->ShowItems(200.0f, 0.0f);
-    M2C_FIELD(o, paf::PhXmList **, 0x38)->InfoExit(200.0f, 0.0f);
-    paf::PhXmList *l = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    ((SuPageCtx *)o)->list->ShowItems(200.0f, 0.0f);
+    ((SuPageCtx *)o)->list->InfoExit(200.0f, 0.0f);
+    paf::PhXmList *l = ((SuPageCtx *)o)->list;
     l->IconMove(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
     host = M2C_FIELD(o, void ***, 0x1C);
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) (M2C_FIELD(*host, void *(**)(void **), 0x24)(host)))->PageRoot(D_000209B0);
@@ -764,7 +764,7 @@ struct SdHost3F78 {
 struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
 extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
 extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) return 0;
+    if (((SuPageCtx *)o)->unk51 != 0) return 0;
     void **list = M2C_FIELD(o, void ***, 0x38);
     paf::View *view = M2C_FIELD(o, SdHost3F78 **, 0x1C)->GetView();
     void *sub = item->sub;
@@ -774,7 +774,7 @@ extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
             paf::SurfaceRCPtr<paf::Surface> t(0);
             func_00005A64(&item->tex, (M2C_UNK) t.ptr);
         }
-    } else if (M2C_FIELD(o, u8 *, 0x50) != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && M2C_FIELD(o, u8 *, 0x50) < M2C_FIELD(sub, u8 *, 0xA30)) {
+    } else if (((SuPageCtx *)o)->unk50 != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && ((SuPageCtx *)o)->unk50 < M2C_FIELD(sub, u8 *, 0xA30)) {
         func_0000E8B8((s32) view, list, item->id);
         {
             paf::SurfaceRCPtr<paf::Surface> t(0);
@@ -801,14 +801,14 @@ extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
     Class_000227B8Ex *l;
     s32 idx;
     if (o == 0) return;
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0) {
         w->KillTimerCB(0xD3);
         return;
     }
     l = (Class_000227B8Ex *) M2C_FIELD(o, void **, 0x20);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     p = func_00012CB4(l, idx);
     if (p == 0) {
@@ -1034,14 +1034,14 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
     void *l;
     s32 idx;
     const char *key;
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
     l = M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     if (func_0000CA04(l, idx) == 0) {
         w->KillTimerCB(0xC8);
@@ -1367,8 +1367,8 @@ extern "C" void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
     }
     l = (Class_000227B8Ex *) M2C_FIELD(o, void **, 0x20);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     p = func_00012CB4(l, idx);
     if (p == 0) {

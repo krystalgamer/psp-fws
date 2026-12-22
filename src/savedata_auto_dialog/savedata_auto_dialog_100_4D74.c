@@ -148,7 +148,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
 }
 
 s32 func_00005148(void *o, u8 flag) {
-    void *q = M2C_FIELD(o, void **, 0x38);
+    void *q = ((SuPageCtx *)o)->list;
     void *p = M2C_FIELD(q, void **, 0x38);
     Class_00020098Ex *c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
     s32 idx;
@@ -215,11 +215,11 @@ struct Sd52F4Obj {
 extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     Sd52F4Obj *self = (Sd52F4Obj *)arg0;
     void *o = self->unk38;
-    void *xm = M2C_FIELD(o, void **, 0x38);
+    void *xm = ((SuPageCtx *)o)->list;
     void *w20 = M2C_FIELD(o, void **, 0x20);
     s32 idx = -1;
-    if (M2C_FIELD(xm, s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(xm, s32 *, 0x33C);
+    if (((paf::PhXmList *)xm)->itemCount != 0) {
+        idx = ((paf::PhXmList *)xm)->curIndex;
     }
     Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((Class_00020098Ex *)w20, idx);
     if (item == NULL) {
@@ -335,7 +335,7 @@ extern "C" s32 func_000056A8(void *o) {
     if (M2C_FIELD(o, void **, 0x58) == 0 || M2C_FIELD(o, void **, 0x5C) == 0) {
         return 0;
     }
-    q = M2C_FIELD(o, void **, 0x38);
+    q = ((SuPageCtx *)o)->list;
     {
         void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x58), void **, 0x1C);
         SdAuto501C_6 *info = M2C_FIELD(M2C_FIELD(q, void **, 0x54), SdAuto501C_6 **, 0x5C4);

@@ -179,12 +179,13 @@ public:
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     void ItemScale(int item, const vec4 &scale, float time, float delay);
     /* the focused item, -1 when the list is empty */
-    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+    s32 GetFocus() const { return itemCount != 0 ? curIndex : -1; }
 
     u8 unk004[0x330 - sizeof(paf::PhWidget)];
-    s32 unk330;
-    u8 unk334[8];
-    s32 unk33C;
+    s32 itemCount;
+    s32 unk334;
+    s32 unk338;
+    s32 curIndex;
 };
 }
 extern "C++" {
@@ -3353,6 +3354,34 @@ typedef struct SuKeyTable {
     SuKeyEntry *items;
     s32 count;
 } SuKeyTable;
+
+#ifdef __cplusplus
+struct SuPageCtx {
+    void *vptr;
+    void *unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    void *jobMgr;
+    void *host;
+    void *pageMgr;
+    void *unk24;
+    void *unk28;
+    void *unk2C;
+    SuKeyTable *keyTable;
+    void *unk34;
+    paf::PhXmList *list;
+    u8 pad3C[0x14];
+    u8 unk50;
+    u8 unk51;
+    bool unk52;
+    u8 pad53;
+    void *unk54;
+    void *unk58;
+    void *unk5C;
+};
+#endif
 
 extern "C" void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 

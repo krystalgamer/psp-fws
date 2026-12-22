@@ -9,7 +9,7 @@ extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 a);
 extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, void *o) {
     void *l = M2C_FIELD(o, void **, 0x20);
     void *x = M2C_FIELD(l, void **, 0x50);
-    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0) {
         w->KillTimerCB(0xCB);
         return;
     }

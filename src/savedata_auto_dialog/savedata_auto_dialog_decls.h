@@ -158,6 +158,10 @@ public:
     void DeleteItem(int, float);
     void HideItems(float, float);
     void ItemScale(int, const vec4 &, float, float);
+    s32 itemCount;
+    s32 unk334;
+    s32 unk338;
+    s32 curIndex;
 };
 }
 #endif
@@ -2699,6 +2703,34 @@ typedef struct SuKeyTable {
     SuKeyEntry *items;
     s32 count;
 } SuKeyTable;
+
+#ifdef __cplusplus
+struct SuPageCtx {
+    void *vptr;
+    void *unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    void *jobMgr;
+    void *host;
+    void *pageMgr;
+    void *unk24;
+    void *unk28;
+    void *unk2C;
+    SuKeyTable *keyTable;
+    void *unk34;
+    paf::PhXmList *list;
+    u8 pad3C[0x14];
+    u8 unk50;
+    u8 unk51;
+    bool unk52;
+    u8 pad53;
+    void *unk54;
+    void *unk58;
+    void *unk5C;
+};
+#endif
 
 extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 

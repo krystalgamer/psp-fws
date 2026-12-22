@@ -172,7 +172,7 @@ struct ViewHost4974 {
 extern const char D_0001F658[];
 extern const u16 D_00024DB0[];
 /* the page's item list (o->0x38) */
-static inline paf::PhXmList *List4974(void *o) { return (paf::PhXmList *) M2C_FIELD(o, void **, 0x38); }
+static inline paf::PhXmList *List4974(void *o) { return ((SuPageCtx *)o)->list; }
 
 extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     void *item;
@@ -187,15 +187,15 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     if (M2C_FIELD(M2C_FIELD(o, void **, 0x2C), u8 *, 0x10) == 0) return;
     l = M2C_FIELD(o, Class_00025348 **, 0x20);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     item = func_00016C7C(l, idx);
     if (item == 0) return;
     id = M2C_FIELD(item, s32 *, 0x10);
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o)->list->curIndex;
     }
     if ((id != idx || M2C_FIELD(item, s32 *, 0x14) != -1) && show == 1) return;
     if (show == 1) {
@@ -212,21 +212,21 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     sub = M2C_FIELD(item, void **, 0x1C);
     if (sub == 0) return;
     if (M2C_FIELD(sub, s32 *, 0x10) != 1 ||
-        (M2C_FIELD(o, u8 *, 0x50) != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && M2C_FIELD(o, u8 *, 0x50) < M2C_FIELD(sub, u8 *, 0xA30))) {
+        (((SuPageCtx *)o)->unk50 != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && ((SuPageCtx *)o)->unk50 < M2C_FIELD(sub, u8 *, 0xA30))) {
         if (show == 1) {
             List4974(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-            paf::PhXmList *list = (paf::PhXmList *) M2C_FIELD(o, void **, 0x38);
+            paf::PhXmList *list = ((SuPageCtx *)o)->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
             return;
         }
     }
     {
-        name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 2);
+        name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 2);
         if (name != 0) {
             c = (paf::PhWidget *) w->FindChild(name, 0);
             if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
         }
-        name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 3);
+        name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 3);
         if (name != 0) {
             c = (paf::PhWidget *) w->FindChild(name, 0);
             if (c != 0) {
@@ -235,7 +235,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
                     struct { VWStr s; s32 pad[6]; } sp;
                     float vis = ((paf::PhText *) c)->GetVisibleLines();
                     if (vis < (float) (u32) ((paf::PhText *) c)->GetLineCount()) {
-                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 4), 0);
+                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 4), 0);
                         if (more != 0) {
                             sp.s.buf = (u16 *) &PRX_ZERO;
                             sp.s.len = 0;
@@ -244,7 +244,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
                             ((Str_000015CC *) &sp)->~Str_000015CC();
                         }
                     } else {
-                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 4), 0);
+                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 4), 0);
                         if (more != 0) {
                             sp.s.buf = (u16 *) &PRX_ZERO;
                             sp.s.len = 0;
@@ -256,21 +256,21 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
                 }
             }
         }
-        name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 4);
+        name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 4);
         if (name != 0) {
             c = (paf::PhWidget *) w->FindChild(name, 0);
             if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
         }
         if (show) {
-            ((paf::PhXmList *) M2C_FIELD(o, void **, 0x38))->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+            ((SuPageCtx *)o)->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::SurfaceRCPtr<paf::Surface> tex = M2C_FIELD(o, ViewHost4974 **, 0x1C)->GetView()->GetTexture((const char *) D_0001F658);
             bool has = tex.ptr != 0;
             if (has) {
-                ((paf::PhXmList *) M2C_FIELD(o, void **, 0x38))->SetTexture(tex, (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
+                ((SuPageCtx *)o)->list->SetTexture(tex, (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
             }
         } else {
-            ((paf::PhXmList *) M2C_FIELD(o, void **, 0x38))->SetLabelAlpha(0.0f, 200.0f, 0.0f);
-            paf::PhXmList *list = (paf::PhXmList *) M2C_FIELD(o, void **, 0x38);
+            ((SuPageCtx *)o)->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+            paf::PhXmList *list = ((SuPageCtx *)o)->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (M2C_FIELD(item, s32 *, 0x10) << 16) | 0xA);
         }
     }
@@ -547,19 +547,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A720);
 #if FW_VERSION == 100
 void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     if (o != 0) {
-        if (M2C_FIELD(o, u8 *, 0x51) == 0) {
+        if (((SuPageCtx *)o)->unk51 == 0) {
             Class_00025348 *l = M2C_FIELD(o, Class_00025348 **, 0x20);
             s32 idx = -1;
             void *item;
             void *c;
             s32 r;
             void *ent;
-            if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
-                idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+            if (((SuPageCtx *)o)->list->itemCount != 0) {
+                idx = ((SuPageCtx *)o)->list->curIndex;
             }
             item = func_00016C7C(l, idx);
             ent = M2C_FIELD(item, void **, 0x1C);
-            r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+            r = func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
                 c = w->FindChild((const char *) r, 0);
                 if ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1) {
@@ -567,7 +567,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
                 }
             }
             if (M2C_FIELD(ent, s32 *, 0x10) != 3) {
-                r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+                r = func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
                     c = w->FindChild((const char *) r, 0);
                     if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
@@ -616,17 +616,17 @@ void func_0000A940(paf::PhWidget *w, void *o, u8 sel) {
         col.z = 1.0f;
         col.w = 0.0f;
     }
-    name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
     if (name != 0) {
         c = (paf::PhWidget *) w->FindChild(name, 0);
         if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
     }
-    name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
     if (name != 0) {
         c = (paf::PhWidget *) w->FindChild(name, 0);
         if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
     }
-    name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 6);
     if (name != 0) {
         c = (paf::PhWidget *) w->FindChild(name, 0);
         if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
@@ -2048,7 +2048,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 
 #if FW_VERSION == 100
 s32 func_0000C370(void *o, u8 flag) {
-    void *q = M2C_FIELD(o, void **, 0x38);
+    void *q = ((SuPageCtx *)o)->list;
     void *p = M2C_FIELD(q, void **, 0x38);
     Class_00025348 *c = M2C_FIELD(q, Class_00025348 **, 0x20);
     s32 idx;
@@ -2127,11 +2127,11 @@ struct Su7B20Obj {
 s32 func_00007B20(void *arg0, s32 arg1) {
     Su7B20Obj *self = (Su7B20Obj *)arg0;
     void *o = self->unk38;
-    void *xm = M2C_FIELD(o, void **, 0x38);
+    void *xm = ((SuPageCtx *)o)->list;
     void *w20 = M2C_FIELD(o, void **, 0x20);
     s32 idx = -1;
-    if (M2C_FIELD(xm, s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(xm, s32 *, 0x33C);
+    if (((paf::PhXmList *)xm)->itemCount != 0) {
+        idx = ((paf::PhXmList *)xm)->curIndex;
     }
     Su7B20Item *item = (Su7B20Item *)func_00016C7C((Class_00025348 *)w20, idx);
     if (item == NULL) {
@@ -2288,7 +2288,7 @@ extern "C" s32 func_00007ED4(void *o) {
     if (M2C_FIELD(o, void **, 0x58) == 0 || M2C_FIELD(o, void **, 0x5C) == 0) {
         return 0;
     }
-    q = M2C_FIELD(o, void **, 0x38);
+    q = ((SuPageCtx *)o)->list;
     {
         void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x58), void **, 0x1C);
         Su7848_6 *info = M2C_FIELD(M2C_FIELD(q, void **, 0x54), Su7848_6 **, 0x5C4);
