@@ -4,6 +4,37 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct Mp4TrackSlot {
+    s32 unk0[3];
+    s32 unkC[3];
+    s32 unk18[2];
+    s32 unk20[2];
+    s32 unk28[2];
+    s32 unk30;
+    s32 unk34;
+#if FW_VERSION == 100
+    s32 unk38[2];
+#elif FW_VERSION < 260
+    s32 unk38[4];
+    s32 unk48[5];
+#else
+    s32 unk38[4];
+    s32 unk48;
+    s32 unk4C[5];
+#endif
+} Mp4TrackSlot;
+
+typedef struct Mp4StreamCtx {
+    s32 unk0;
+    s32 lastErr;
+    void *demux;
+    s32 trackIdx;
+    s32 unk10;
+    s32 unk14;
+    Mp4TrackSlot tracks[3];
+} Mp4StreamCtx;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
