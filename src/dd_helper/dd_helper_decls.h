@@ -4,6 +4,93 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct DdWidgetVt {
+    s32 (*isInherit)(void **, s32);
+    void *unk04;
+    s32 (*vfunc08)(void **);
+    u8 pad0C[0xA8];
+    M2C_UNK (*vfuncB4)(void **, s32, M2C_UNK);
+    void *unkB8;
+    M2C_UNK (*vfuncBC)(void **, M2C_UNK, M2C_UNK);
+} DdWidgetVt;
+
+typedef struct DdObj {
+    union { s32 s; void *p; M2C_UNK *u; } unk00;
+    union { s32 s; void *p; } unk04;
+    union { s32 s; u32 u; void *p; } unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    union { s32 s; void *p; } unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    union { s32 s; u32 u; } unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    union { s32 s; void *p; } unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    union { s32 s; M2C_UNK (*cb)(void *); } unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    u8 pad64[0x10];
+    s32 unk74;
+    u8 pad78[0x18];
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    u8 padA0[0x24];
+    s32 unkC4;
+    s32 unkC8;
+    s32 unkCC;
+    u8 padD0[0x2C];
+    s32 unkFC;
+    s32 unk100;
+    s32 unk104;
+    u8 pad108[0x14];
+    s32 unk11C;
+    u8 pad120[0x34];
+    s32 unk154;
+    u8 pad158[0x60];
+    s32 unk1B8;
+    u8 pad1BC[0x10];
+    s32 unk1CC;
+} DdObj;
+
+typedef struct DdBytes {
+    u8 pad0[4];
+    s8 s04;
+    u8 pad5[3];
+    u8 u08;
+    u8 pad9[7];
+    u8 u10;
+    u8 u11;
+    u8 u12;
+    u8 pad13;
+    s8 s14;
+    u8 pad15[7];
+    union { s8 s; u8 u; } b1C;
+    s8 s1D;
+    u8 pad1E[0x1E];
+    union { s8 s; u8 u; } b3C;
+    union { s8 s; u8 u; } b3D;
+    union { s8 s; u8 u; } b3E;
+    u8 pad3F;
+    union { s8 s; u8 u; } b40;
+    u8 pad41[7];
+    s8 s48;
+    u8 pad49[0x13];
+    s8 s5C;
+} DdBytes;
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
