@@ -30,7 +30,7 @@ extern "C" u32 func_0004B6BC(void *a0_, u32 a1) {
     if (cur + a1 >= max) {
         a1 = max ? (max - cur - 1) : 0;
         a0->f158 = a0->f38;
-        func_0004C5FC((s32)a0);
+        func_0004C5FC((PhText_4C5FC *)a0);
     }
     if (a1 != 0) {
         a0->f15C += a1;
@@ -73,7 +73,7 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B744);
 #endif
 
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
-    func_0004B8A0((s32) arg0, (s32) ((struct PafSTextObj *) arg0)->unk158, arg1);
+    func_0004B8A0((PhSText_4B9F0 *) arg0, (u32) ((struct PafSTextObj *) arg0)->unk158, (const WStr_4B9F0 *) arg1);
 }
 
 struct WStr_4B9F0 {
@@ -103,52 +103,46 @@ extern "C" void func_00063D0C(void *, u32, u32);
 extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 extern "C" void func_00062BC4(void *, u32, u32, s32);
 
-extern "C" s32 func_0004B8A0(s32 arg0, s32 arg1, s32 arg2) {
-    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
-    u32 pos = (u32) arg1;
-    const WStr_4B9F0 &str = *(const WStr_4B9F0 *) arg2;
-    if (self->flags & 0x20) {
+extern "C" s32 func_0004B8A0(PhSText_4B9F0 *st, u32 pos, const WStr_4B9F0 *strp) {
+    const WStr_4B9F0 &str = *strp;
+    if (st->flags & 0x20) {
         return -2;
     }
-    SemaLock_4B9F0 lock(&self->sema);
-    WStr_4B9F0 *ws = &self->str;
+    SemaLock_4B9F0 lock(&st->sema);
+    WStr_4B9F0 *ws = &st->str;
     if (pos > ws->len) {
         return -1;
     }
     if (str.len != 0) {
-        if (pos <= self->cursor) {
-            self->cursor += str.len;
-            func_0004C5FC((s32) self);
+        if (pos <= st->cursor) {
+            st->cursor += str.len;
+            func_0004C5FC((PhText_4C5FC *) st);
         }
         u32 n = str.len;
         func_0004CE60((Ss_4CE60 *) ws, pos, str.data, n);
-        func_00062BC4(self, pos, pos + str.len, str.len);
+        func_00062BC4(st, pos, pos + str.len, str.len);
     }
     return 0;
 }
 
-extern "C" s32 func_0004B99C(s32 arg0, s32 arg1) {
-    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
+extern "C" s32 func_0004B99C(PhSText_4B9F0 *st, s32 arg1) {
     if (arg1 > 0) {
-        return func_0004B9F0(arg0, self->cursor, arg1);
+        return func_0004B9F0(st, st->cursor, arg1);
     }
     arg1 = -arg1;
-    if ((u32) arg1 < self->cursor) {
-        return func_0004B9F0(arg0, self->cursor - arg1, arg1);
+    if ((u32) arg1 < st->cursor) {
+        return func_0004B9F0(st, st->cursor - arg1, arg1);
     }
-    return func_0004B9F0(arg0, 0, self->cursor);
+    return func_0004B9F0(st, 0, st->cursor);
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004B9F0(s32 arg0, s32 arg1, s32 arg2) {
-    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
-    u32 pos = (u32) arg1;
-    u32 len = (u32) arg2;
-    if (self->flags & 0x20) {
+extern "C" s32 func_0004B9F0(PhSText_4B9F0 *st, u32 pos, u32 len) {
+    if (st->flags & 0x20) {
         return -2;
     }
-    SemaLock_4B9F0 lock(&self->sema);
-    WStr_4B9F0 *ws = &self->str;
+    SemaLock_4B9F0 lock(&st->sema);
+    WStr_4B9F0 *ws = &st->str;
     if (pos >= ws->len) {
         return -1;
     }
@@ -156,50 +150,47 @@ extern "C" s32 func_0004B9F0(s32 arg0, s32 arg1, s32 arg2) {
         len = ws->len - pos;
     }
     if (len != 0) {
-        if (pos < self->cursor) {
-            if (pos + len < self->cursor) {
-                self->cursor -= len;
+        if (pos < st->cursor) {
+            if (pos + len < st->cursor) {
+                st->cursor -= len;
             } else {
-                self->cursor = pos;
+                st->cursor = pos;
             }
-            func_0004C5FC((s32) self);
+            func_0004C5FC((PhText_4C5FC *) st);
         }
         func_00063D0C(ws, pos, len);
-        func_00062BC4(self, pos, pos + len, -(s32) len);
+        func_00062BC4(st, pos, pos + len, -(s32) len);
     }
     return 0;
 }
 
-extern "C" s32 func_0004BB04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
-    u32 pos = (u32) arg1;
-    u32 len = (u32) arg2;
-    const WStr_4B9F0 &str = *(const WStr_4B9F0 *) arg3;
-    if (self->flags & 0x20) {
+extern "C" s32 func_0004BB04(PhSText_4B9F0 *st, u32 pos, u32 len, const WStr_4B9F0 *strp) {
+    const WStr_4B9F0 &str = *strp;
+    if (st->flags & 0x20) {
         return -2;
     }
-    SemaLock_4B9F0 lock(&self->sema);
-    WStr_4B9F0 *ws = &self->str;
+    SemaLock_4B9F0 lock(&st->sema);
+    WStr_4B9F0 *ws = &st->str;
     if (pos > ws->len) {
         return -1;
     }
     if (ws->len - pos < len) {
         len = ws->len - pos;
     }
-    if (pos <= self->cursor) {
-        if (pos + len < self->cursor) {
-            self->cursor -= (str.len - len);
+    if (pos <= st->cursor) {
+        if (pos + len < st->cursor) {
+            st->cursor -= (str.len - len);
         } else {
-            self->cursor = pos + str.len;
+            st->cursor = pos + str.len;
         }
-        func_0004C5FC((s32) self);
+        func_0004C5FC((PhText_4C5FC *) st);
     }
     if (len != 0) {
         func_00063D0C(ws, pos, len);
     }
     func_0004CE60((Ss_4CE60 *) ws, pos, str.data, str.len);
     u32 end = (len < str.len) ? (pos + str.len) : (pos + len);
-    func_00062BC4(self, pos, end, str.len - len);
+    func_00062BC4(st, pos, end, str.len - len);
     return 0;
 }
 #else
@@ -312,14 +303,13 @@ struct Tab_4BF08 {
     u8 **chunks;
 };
 
-extern "C" void func_0004BF08(s32 arg0) {
-    u8 *self = (u8 *)arg0;
+extern "C" void func_0004BF08(u8 *obj) {
     if (D_0010FA50 != 0) {
-        func_00050D54(D_0010FA50, self);
+        func_00050D54(D_0010FA50, obj);
     }
     s32 i = 0;
-    Tab_4BF08 *t = (Tab_4BF08 *)(self + 0x16C);
-    for (; (u32)i < *(u32 *)(self + 0x16C); i++) {
+    Tab_4BF08 *t = (Tab_4BF08 *)(obj + 0x16C);
+    for (; (u32)i < *(u32 *)(obj + 0x16C); i++) {
         func_00066F64((char *)t->chunks[i >> 3] + (i & 7) * 0x70, 0);
     }
 }
@@ -535,16 +525,15 @@ struct PhText_4C4D8 {
 };
 extern "C" void func_0004D1D0(void *);
 
-extern "C" M2C_UNK func_0004C4D8(s32 arg0) {
-    PhText_4C4D8 *self = (PhText_4C4D8 *) arg0;
-    ListHead_4C4D8 *lst = &self->list178;
-    SemaLock_4C4D8 lock(&self->sema18C);
+extern "C" M2C_UNK func_0004C4D8(PhText_4C4D8 *text) {
+    ListHead_4C4D8 *lst = &text->list178;
+    SemaLock_4C4D8 lock(&text->sema18C);
     if (lst->count != 0) {
-        for (ListIter_4C4D8 it(self->list178.node->next); it != ListIter_4C4D8(self->list178.node); it++) {
+        for (ListIter_4C4D8 it(text->list178.node->next); it != ListIter_4C4D8(text->list178.node); it++) {
             ((void (*)(void *)) sce_paf_private_free)(*it);
         }
         func_0004D1D0(lst);
-        func_0004C098((PhText100_4C098 *) self, 0, self->unk38);
+        func_0004C098((PhText100_4C098 *) text, 0, text->unk38);
     }
 }
 #else
@@ -587,21 +576,20 @@ struct PhText_4C5FC {
 };
 extern "C" void func_0004F6EC(void *, u32, void *);
 
-extern "C" s32 func_0004C5FC(s32 arg0) {
-    PhText_4C5FC *self = (PhText_4C5FC *) arg0;
-    if ((self->flags184 & 0x20) == 0) {
-        u32 n = self->count;
-        self->curLine = (n != 0) ? (n - 1) : 0;
+extern "C" s32 func_0004C5FC(PhText_4C5FC *text) {
+    if ((text->flags184 & 0x20) == 0) {
+        u32 n = text->count;
+        text->curLine = (n != 0) ? (n - 1) : 0;
         for (u32 i = 0; i < n; i++) {
-            u32 curPos = self->curPos;
-            Line70_4C5FC *line = &self->chunks[(s32) i >> 3][i & 7];
+            u32 curPos = text->curPos;
+            Line70_4C5FC *line = &text->chunks[(s32) i >> 3][i & 7];
             if (curPos >= line->start && curPos < line->end) {
-                self->curLine = i;
+                text->curLine = i;
                 break;
             }
         }
-        if (self->curLine < n) {
-            func_0004F6EC(&self->chunks[(s32) self->curLine >> 3][self->curLine & 7], self->curPos, &self->unk168);
+        if (text->curLine < n) {
+            func_0004F6EC(&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, &text->unk168);
         }
     }
 }

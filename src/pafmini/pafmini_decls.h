@@ -7094,24 +7094,44 @@ void func_0004B744(s32);
 M2C_UNK func_0004B744(s32);
 #endif
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1);
-s32 func_0004B8A0(s32, s32, s32);
-s32 func_0004B99C(s32, s32);
 #if FW_VERSION == 100
-s32 func_0004B9F0(s32, s32, s32);
+struct PhSText_4B9F0;
+struct WStr_4B9F0;
+s32 func_0004B8A0(struct PhSText_4B9F0 *, u32, const struct WStr_4B9F0 *);
+#else
+s32 func_0004B8A0(s32, s32, s32);
+#endif
+#if FW_VERSION == 100
+s32 func_0004B99C(struct PhSText_4B9F0 *, s32);
+#else
+s32 func_0004B99C(s32, s32);
+#endif
+#if FW_VERSION == 100
+s32 func_0004B9F0(struct PhSText_4B9F0 *, u32, u32);
 #else
 s32 func_0004B9F0(s32, s32);
 #endif
+#if FW_VERSION == 100
+s32 func_0004BB04(struct PhSText_4B9F0 *, u32, u32, const struct WStr_4B9F0 *);
+#else
 s32 func_0004BB04(s32, s32, s32, s32);
+#endif
 s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0);
 M2C_UNK func_0004BE40(s32);
 #if FW_VERSION == 100
-void func_0004BF08(s32 self);
+void func_0004BF08(u8 *obj);
 #else
 M2C_UNK func_0004BF08(s32);
 #endif
-M2C_UNK func_0004C4D8(s32);
 #if FW_VERSION == 100
-s32 func_0004C5FC(s32);
+struct PhText_4C4D8;
+M2C_UNK func_0004C4D8(struct PhText_4C4D8 *);
+#else
+M2C_UNK func_0004C4D8(s32);
+#endif
+#if FW_VERSION == 100
+struct PhText_4C5FC;
+s32 func_0004C5FC(struct PhText_4C5FC *);
 #endif
 M2C_UNK func_0004C754(s32);
 void func_0004C7A0(struct Unk_func_0004C7A0_0 *arg0);
@@ -7313,7 +7333,11 @@ M2C_UNK func_0005A8BC(M2C_UNK, M2C_UNK);
 void func_0005A954(void);
 void func_0005A974(struct Unk_func_0005A974_0 *arg0);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_0005A984(struct PafVec *);
+#else
 s32 func_0005A984(s32);
+#endif
 #endif
 void func_0005A9E8(struct Unk_func_0005A9E8_0 *arg0);
 void func_0005AB94(void *);
@@ -7391,8 +7415,18 @@ s32 func_0005D980(paf::PhWidget *, s32, float);
 #else
 s32 func_0005D980(void *, s32, float);
 #endif
+#if FW_VERSION == 100
+struct PhListLayout_60BA0;
+void func_00060BA0(struct PhListLayout_60BA0 *);
+#else
 void func_00060BA0(void *);
+#endif
+#if FW_VERSION == 100
+struct PhList_60D24;
+void func_00060D24(struct PhList_60D24 *);
+#else
 void func_00060D24(void *);
+#endif
 s32 func_0005F20C(s32, s32);
 s32 func_0005F498(char *, s32);
 void func_0005FAC4(void);
@@ -7512,7 +7546,11 @@ M2C_UNK func_00068FD4(...);
 void func_00069474(char *p, s32 v);
 s32 func_00069934(void *arg0, s32 arg1);
 s32 func_0006996C(struct Unk_func_0006996C_0 *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00069BB8(u8 *, int);
+#else
 void func_00069BB8(void *, int);
+#endif
 s32 func_00069C58(s32, s32);
 s32 func_00069C78(s32);
 M2C_UNK func_00069C98(M2C_UNK, M2C_UNK);
@@ -7649,7 +7687,12 @@ void func_00073288(struct PafAppearItem24 *arg0, s32 arg1);
 s32 func_00073714(s32, s32);
 void func_000724F8(s32 arg0, M2C_UNK arg1);
 void func_0007286C(struct Unk_func_0007286C_0 *arg0);
+#if FW_VERSION == 100
+struct Layout_72EFC;
+void func_00072EFC(struct Layout_72EFC *);
+#else
 void func_00072EFC(char *);
+#endif
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 void func_00073454(s32);
@@ -7883,7 +7926,11 @@ s32 func_0007E18C(void *arg0, float fparg0);
 s32 func_0007E9F8(s32);
 s32 func_0007EA14(s32);
 M2C_UNK func_0007EE24(s32);
+#if FW_VERSION == 100
+s32 func_0007F134(u8 *, float);
+#else
 s32 func_0007F134(s32, float);
+#endif
 s32 func_000805DC(u8 *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
@@ -8278,7 +8325,12 @@ s32 func_00096940(struct Unk_func_00096940_0 *arg0);
 s32 func_00096970(struct Unk_func_00096970_0 *arg0);
 s32 func_000969A0(struct Unk_func_000969A0_0 *arg0);
 s32 func_0009716C(s32, s32, s32, s32);
+#if FW_VERSION == 100
+struct S972;
+s32 func_000972A8(struct S972 *, s32, s32, s32, u16 *);
+#else
 s32 func_000972A8(s32, s32, s32, s32, s32);
+#endif
 s32 func_00097348(s32 arg0);
 s32 func_00097418(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000974AC(void *arg0, void *arg1, u32 arg2);

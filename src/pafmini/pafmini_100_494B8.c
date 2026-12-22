@@ -133,7 +133,7 @@ extern "C" void func_0006075C(void *self, s32 a1, void *a2) {
 extern "C" void func_000608A8(void *p) {
     char *t = (char *)p;
     *(void **)t = D_000D7C38;
-    func_0004C4D8((s32)t);
+    func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);
@@ -146,7 +146,7 @@ extern "C" void func_00049898(char *t);
 
 extern "C" void func_00049898(char *t) {
     *(void **)t = &D_000D7C38;
-    func_0004C4D8(t);
+    func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);
@@ -159,7 +159,7 @@ extern "C" void func_000498FC(char *t);
 
 extern "C" void func_000498FC(char *t) {
     *(void **)t = &D_000D7C38;
-    func_0004C4D8(t);
+    func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);

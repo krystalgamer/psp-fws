@@ -14,7 +14,7 @@ void paf::PhText::EnsureVisible() {
     if (p != 0) {
         func_000785E4((struct Unk_func_000785E4_0 *) p);
         if (*(s32 *) ((u8 *) this + 0x330) != 0) {
-            func_0007F134(*(s32 *) ((u8 *) this + 0x330), func_00078438(*(s32 *) ((u8 *) this + 0x1E8)));
+            func_0007F134(*(u8 **) ((u8 *) this + 0x330), func_00078438(*(s32 *) ((u8 *) this + 0x1E8)));
         }
     }
 }
@@ -212,7 +212,7 @@ void paf::PhText::SetVScroll(paf::PhScroll *scroll) {
         return;
     }
     float step = func_00078438(*(int *)((char *)this + 0x1E8));
-    func_0007F134((int)scroll, step);
+    func_0007F134((u8 *)scroll, step);
     if (*(u8 *)((char *)this + 0x334) == 0) {
         u32 total = (u32)func_000784B0(*(int *)((char *)this + 0x1E8));
         if (*(u8 *)((char *)this + 0x335) == 0) {

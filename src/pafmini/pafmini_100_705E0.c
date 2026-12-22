@@ -360,7 +360,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00070D2C);
 #endif
 
 Class_000D8450::~Class_000D8450() {
-    func_0005A984((s32) ((u8 *) (u8 *) this + 0x370));
+    func_0005A984((PafVec *) ((u8 *) this + 0x370));
     func_00073454((s32) ((u8 *) (u8 *) this + 0x360));
 }
 
@@ -526,7 +526,7 @@ s32 func_0007136C(void *arg0, s32 arg1, s32 arg2) {
         var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
         ((struct PafMenuListObj *) arg0)->unk354 = arg2;
-        func_00072EFC((s32) arg0);
+        func_00072EFC((Layout_72EFC *) arg0);
         var_v0 = 0;
     }
     return var_v0;
@@ -941,7 +941,7 @@ extern "C" s32 func_000721B4(Obj_721B4 *self, s32 count, float h) {
         }
     }
     func_0005976C(self, count);
-    func_00072EFC((char *)self);
+    func_00072EFC((Layout_72EFC *)self);
     func_0005A55C((ScrollHost_5A55C *)self);
     return 0;
 }
@@ -1334,18 +1334,17 @@ struct Layout_72EFC {
     paf::PhWidget *w358;
 };
 
-extern "C" void func_00072EFC(char *arg0) {
-    Layout_72EFC *self = (Layout_72EFC *)arg0;
-    u32 flags = self->flags;
+extern "C" void func_00072EFC(Layout_72EFC *layout) {
+    u32 flags = layout->flags;
     float y;
     if (flags & 0x20) {
-        y = self->f33C + self->f324;
+        y = layout->f33C + layout->f324;
     } else if (flags & 0x10) {
-        y = self->f33C;
+        y = layout->f33C;
     } else {
-        y = self->f33C + self->f324 * 0.5f;
+        y = layout->f33C + layout->f324 * 0.5f;
     }
-    paf::PhWidget *w = self->w358;
+    paf::PhWidget *w = layout->w358;
     vec4 pos;
     pos.x = 0.0f;
     pos.y = y;
@@ -1464,7 +1463,7 @@ extern "C" void func_0005A55C(ScrollHost_5A55C *self) {
     if (self->f324 < self->f338) {
         func_0007EFAC(self->scroll, self->f338);
         func_0007F070(self->scroll, self->f324);
-        func_0007F134((int)self->scroll, self->f340);
+        func_0007F134((u8 *)self->scroll, self->f340);
         paf::PhWidget *sc = self->scroll;
         *(u8 *)((char *)sc + 0x1FE) = 1;
         *(u8 *)((char *)sc + 0x1FF) = 1;
@@ -1493,7 +1492,7 @@ extern "C" void func_0005A5EC(char *self, char *p) {
         r = *(float *)(self + 0x348);
     }
     *(float *)(self + 0x33C) = r;
-    func_00072EFC(self);
+    func_00072EFC((Layout_72EFC *)self);
     func_0005A2DC(self);
 }
 
@@ -1577,8 +1576,7 @@ struct PafVec {
     s32 cnt;
 };
 
-s32 func_0005A984(s32 arg0) {
-    PafVec *v = (PafVec *)arg0;
+s32 func_0005A984(PafVec *v) {
     char *d = v->data;
     if (d) {
         s32 i = v->cnt - 1;

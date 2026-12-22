@@ -94,8 +94,6 @@ struct PhMenuList_SS : public paf::PhWidget {
     paf::PhWidget *cursor6FC;
 };
 
-extern "C" void func_00060BA0(void *);
-extern "C" void func_00060D24(void *);
 extern "C" void func_00079EC8(void *);
 
 s32 paf::PhMenuList::SetSelected(int idx) {
@@ -131,11 +129,11 @@ s32 paf::PhMenuList::SetSelected(int idx) {
         }
     }
     self->f354 = (float)self->top34C;
-    func_00060BA0(self);
-    func_00060D24(self);
+    func_00060BA0((PhListLayout_60BA0 *)self);
+    func_00060D24((PhList_60D24 *)self);
     func_00079EC8(self);
     if (self->scroll6B4 != 0) {
-        func_0007F134((s32)self->scroll6B4, self->f354);
+        func_0007F134((u8 *)self->scroll6B4, self->f354);
     }
     ev.unkC = self->sel6D0;
     ((paf::PhHandler *)self)->DoCallBack(0x80006, (paf::PhEvent *)&ev);

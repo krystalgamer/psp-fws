@@ -10,7 +10,7 @@ extern "C" u32 func_0004B644(void *p, u32 n) {
     if (*(u32 *) (self + 0x15C) < n) {
         n = *(u32 *) (self + 0x15C);
         *(u32 *) (self + 0x158) = 0;
-        func_0004C5FC((s32) self);
+        func_0004C5FC((PhText_4C5FC *) self);
     }
     if (n != 0) {
         u32 c = *(u32 *) (self + 0x15C);
