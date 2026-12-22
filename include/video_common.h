@@ -3,6 +3,115 @@
 
 #include "common.h"
 
+typedef struct Mp4TrefTypeBox {
+    s32 size;
+    u8 pad04[4];
+    u16 count;
+} Mp4TrefTypeBox;
+
+typedef struct Mp4TrefBox {
+    s32 size;
+    u8 pad04[4];
+    Mp4TrefTypeBox *ref;
+} Mp4TrefBox;
+
+typedef struct Mp4ElstBox {
+    s32 size;
+    u8 pad04[8];
+    s32 entryCount;
+} Mp4ElstBox;
+
+typedef struct Mp4EdtsBox {
+    s32 size;
+    u8 pad04[4];
+    s32 elstSize;
+} Mp4EdtsBox;
+
+typedef struct Mp4DinfBox {
+    s32 size;
+    u8 pad04[4];
+    s32 drefSize;
+} Mp4DinfBox;
+
+typedef struct Mp4StblBox {
+    s32 size;
+    u8 pad04[4];
+    s32 stsdSize;
+} Mp4StblBox;
+
+typedef struct Mp4UdtaBox {
+    s32 size;
+    u8 pad04[0x14];
+    s32 sub18Size;
+    u8 pad1C[0x10];
+    s32 sub2CSize;
+} Mp4UdtaBox;
+
+typedef struct Mp4MinfBox {
+    s32 size;
+    u8 pad04[4];
+    s32 vmhdSize;
+    u8 pad0C[0x10];
+    s32 smhdSize;
+    u8 pad20[0xC];
+    s32 dinfSize;
+    u8 pad30[0x1C];
+    s32 stblSize;
+    u8 pad50[0x108];
+    s32 *extStbl;
+} Mp4MinfBox;
+
+typedef struct Mp4MdiaBox {
+    s32 size;
+    u8 pad04[4];
+    s32 mdhdSize;
+    u8 pad0C[0x24];
+    s32 hdlrSize;
+    u8 pad34[0x1C];
+    char hdlrName[0x44];
+    s32 minfSize;
+} Mp4MdiaBox;
+
+typedef struct Mp4TrakBox {
+    s32 size;
+    u8 pad04[8];
+    s32 tkhdSize;
+    u8 pad10[0x6C];
+    s32 edtsSize;
+    u8 pad80[0x18];
+    s32 mdiaSize;
+    u8 pad9C[0x1EC];
+    s32 *udta;
+    s32 *tref;
+} Mp4TrakBox;
+
+typedef struct MsvChapterEntry {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 pts90k;
+    s32 unk10;
+    u16 year;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 minute;
+    u8 second;
+    u8 pad1B;
+    s32 flags;
+} MsvChapterEntry;
+
+typedef struct MsvChapterList {
+    u8 pad0[0xAB8];
+    MsvChapterEntry *entries;
+    s32 padABC;
+    u32 count;
+} MsvChapterList;
+
+typedef struct VideoQuad4 {
+    s32 w[4];
+} VideoQuad4;
+
 typedef struct VideoPluginVt {
     void *fn00;
     void *fn04;

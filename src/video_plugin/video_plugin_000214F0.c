@@ -8840,10 +8840,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000339C4);
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033AA0);
 #endif
-typedef struct VideoQuad4 {
-    s32 w[4];
-} VideoQuad4;
-
 typedef struct VideoDispRect {
     u8 pad0[0x4B0 + LAYOUT_260_P40];
     s32 mode;

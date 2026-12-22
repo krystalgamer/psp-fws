@@ -1062,61 +1062,65 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A548);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000415B4);
 
-void func_00041618(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *temp_v0;
+void func_00041618(void *arg0_, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+    MsvChapterEntry *temp_v0;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v0 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        M2C_FIELD(temp_v0, s32 *, 0xC) = (s32) (((((arg2 * 0x3C) + arg3) * 0x3C) + arg4) * 0x15F90);
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x1C) | 2);
+    if (arg1 < arg0->count) {
+        temp_v0 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+        temp_v0->pts90k = (s32) (((((arg2 * 0x3C) + arg3) * 0x3C) + arg4) * 0x15F90);
+        temp_v0->flags = (s32) (temp_v0->flags | 2);
     }
 }
 
-void func_00041678(void *arg0, u32 arg1, s32 arg2) {
-    void *temp_v1;
+void func_00041678(void *arg0_, u32 arg1, s32 arg2) {
+    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        M2C_FIELD(temp_v1, s32 *, 0xC) = arg2;
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v1, s32 *, 0x1C) | 2);
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+        temp_v1->pts90k = arg2;
+        temp_v1->flags = (s32) (temp_v1->flags | 2);
     }
 }
 
-void func_000416AC(void *arg0, u32 arg1, s32 arg2) {
-    void *temp_v1;
+void func_000416AC(void *arg0_, u32 arg1, s32 arg2) {
+    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        M2C_FIELD(temp_v1, s32 *, 8) = arg2;
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v1, s32 *, 0x1C) | 1);
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+        temp_v1->unk08 = arg2;
+        temp_v1->flags = (s32) (temp_v1->flags | 1);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000416E0(void *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
-    void *temp_v1;
+s32 func_000416E0(void *arg0_, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
+    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        if (M2C_FIELD(temp_v1, s32 *, 0x1C) & 4) {
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+        if (temp_v1->flags & 4) {
             if (arg2 != NULL) {
-                *arg2 = (s32) M2C_FIELD(temp_v1, u16 *, 0x14);
+                *arg2 = (s32) temp_v1->year;
             }
             if (arg3 != NULL) {
-                *arg3 = (s32) M2C_FIELD(temp_v1, u8 *, 0x16);
+                *arg3 = (s32) temp_v1->month;
             }
             if (arg4 != NULL) {
-                *arg4 = (s32) M2C_FIELD(temp_v1, u8 *, 0x17);
+                *arg4 = (s32) temp_v1->day;
             }
             if (arg5 != NULL) {
-                *arg5 = (s32) M2C_FIELD(temp_v1, u8 *, 0x18);
+                *arg5 = (s32) temp_v1->hour;
             }
             if (arg6 != NULL) {
-                *arg6 = (s32) M2C_FIELD(temp_v1, u8 *, 0x19);
+                *arg6 = (s32) temp_v1->minute;
             }
             if (arg7 != NULL) {
-                *arg7 = (s32) M2C_FIELD(temp_v1, u8 *, 0x1A);
+                *arg7 = (s32) temp_v1->second;
             }
             return 1;
         }
@@ -1126,26 +1130,27 @@ s32 func_000416E0(void *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
 #endif
 
 #if FW_VERSION == 103
-s32 func_000416E0(void *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
-    void *temp_v1;
+s32 func_000416E0(void *arg0_, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
+    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        if (M2C_FIELD(temp_v1, s32 *, 0x1C) & 4) {
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+        if (temp_v1->flags & 4) {
             if (arg2 != NULL) {
-                *arg2 = (s32) M2C_FIELD(temp_v1, u16 *, 0x14);
+                *arg2 = (s32) temp_v1->year;
             }
             if (arg3 != NULL) {
-                *arg3 = (s32) M2C_FIELD(temp_v1, u8 *, 0x16);
+                *arg3 = (s32) temp_v1->month;
             }
             if (arg4 != NULL) {
-                *arg4 = (s32) M2C_FIELD(temp_v1, u8 *, 0x17);
+                *arg4 = (s32) temp_v1->day;
             }
             if (arg5 != NULL) {
-                *arg5 = (s32) M2C_FIELD(temp_v1, u8 *, 0x18);
+                *arg5 = (s32) temp_v1->hour;
             }
             if (arg6 != NULL) {
-                *arg6 = (s32) M2C_FIELD(temp_v1, u8 *, 0x19);
+                *arg6 = (s32) temp_v1->minute;
             }
             return 1;
         }
