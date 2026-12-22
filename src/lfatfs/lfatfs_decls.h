@@ -600,7 +600,7 @@ s32 func_0000168C(s32, s32, s32, s32);
 s32 func_00001920(void);
 s32 func_00001928(void);
 s32 func_00001980(struct Unk_func_00001980_0 *arg0);
-s32 func_000019B4(void *arg0);
+s32 func_000019B4(UFatNodeLink *arg0);
 s32 func_00001C24(void);
 s32 func_00001C48(void);
 s32 func_0000286C(struct Unk_func_0000286C_0 *arg0);

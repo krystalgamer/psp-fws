@@ -817,27 +817,27 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000168C);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001918);
 
-s32 func_000019B4(void *arg0) {
+s32 func_000019B4(UFatNodeLink *arg0) {
     void **temp_v0;
-    void *temp_a1;
-    void *temp_a2;
+    UFatNodeLink *temp_a1;
+    UFatUnit *temp_a2;
 
     if (arg0 != NULL) {
-        temp_a2 = M2C_FIELD(arg0, void **, 8);
-        temp_a1 = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(temp_a2, s32 *, 8) = (s32) (M2C_FIELD(temp_a2, s32 *, 8) - 1);
+        temp_a2 = arg0->unit;
+        temp_a1 = arg0->next;
+        temp_a2->nodeCount = temp_a2->nodeCount - 1;
         if (temp_a1 != NULL) {
-            M2C_FIELD(temp_a1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+            temp_a1->prev = arg0->prev;
         } else {
-            D_0000E810 = M2C_FIELD(arg0, void ***, 4);
+            D_0000E810 = arg0->prev;
         }
-        temp_v0 = M2C_FIELD(arg0, void ***, 4);
+        temp_v0 = arg0->prev;
         if (temp_v0 == NULL) {
             D_0000E80C = temp_a1;
         } else {
             *temp_v0 = temp_a1;
         }
-        M2C_FIELD(arg0, void **, 0) = (void *) D_0000E814;
+        arg0->next = (UFatNodeLink *) D_0000E814;
         D_0000E814 = arg0;
     }
     return 0;
@@ -849,15 +849,15 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000018E4);
 
 s32 func_00001980(struct Unk_func_00001980_0 *arg0) {
     void **temp_v0;
-    void *temp_a1;
+    UFatNodeLink *temp_a1;
     struct Unk_func_00001980_temp_a2 *temp_a2;
 
     if (arg0 != NULL) {
         temp_a2 = arg0->unk8;
-        temp_a1 = arg0->unk0;
+        temp_a1 = (UFatNodeLink *) arg0->unk0;
         temp_a2->unk8 = (s32) (temp_a2->unk8 - 1);
         if (temp_a1 != NULL) {
-            M2C_FIELD(temp_a1, void ***, 4) = (void **) arg0->unk4;
+            temp_a1->prev = arg0->unk4;
         } else {
             D_0000EDB0 = arg0->unk4;
         }
@@ -2622,9 +2622,9 @@ s32 UFatDclose(UFatIob *arg0) {
     s32 var_v0;
     void **temp_a2;
     void **temp_v0_2;
-    void *temp_a0;
-    void *temp_a1;
-    void *temp_a3;
+    UFatNodeLink *temp_a0;
+    UFatNodeLink *temp_a1;
+    UFatUnit *temp_a3;
 
     temp_s0 = D_0000E094;
     sceKernelPowerLock(0);
@@ -2636,24 +2636,24 @@ s32 UFatDclose(UFatIob *arg0) {
         var_v0 = 0x80010005;
     } else {
         func_00009150();
-        temp_a0 = arg0->priv;
+        temp_a0 = (UFatNodeLink *) arg0->priv;
         if (temp_a0 != NULL) {
-            temp_a3 = M2C_FIELD(temp_a0, void **, 8);
-            temp_a1 = M2C_FIELD(temp_a0, void **, 0);
-            temp_a2 = M2C_FIELD(temp_a0, void ***, 4);
-            M2C_FIELD(temp_a3, s32 *, 8) = (s32) (M2C_FIELD(temp_a3, s32 *, 8) - 1);
+            temp_a3 = temp_a0->unit;
+            temp_a1 = temp_a0->next;
+            temp_a2 = temp_a0->prev;
+            temp_a3->nodeCount = temp_a3->nodeCount - 1;
             if (temp_a1 != NULL) {
-                M2C_FIELD(temp_a1, void ***, 4) = temp_a2;
+                temp_a1->prev = temp_a2;
             } else {
                 D_0000D610 = temp_a2;
             }
-            temp_v0_2 = M2C_FIELD(temp_a0, void ***, 4);
+            temp_v0_2 = temp_a0->prev;
             if (temp_v0_2 != NULL) {
                 *temp_v0_2 = temp_a1;
             } else {
                 D_0000D60C = temp_a1;
             }
-            M2C_FIELD(temp_a0, void **, 0) = (void *) D_0000D614;
+            temp_a0->next = (UFatNodeLink *) D_0000D614;
             D_0000D614 = temp_a0;
         }
         func_00009150();
@@ -4128,11 +4128,11 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00003214);
 
 #if FW_VERSION < 201
 s32 func_0000362C(SceIoIob *iob) {
-    void *node = iob->i_private;
+    UFatNodeLink *node = (UFatNodeLink *) iob->i_private;
     void **prev;
     void **prev2;
-    void *next;
-    void *owner;
+    UFatNodeLink *next;
+    UFatUnit *owner;
     UFatUnit *u;
     u32 buf[2];
     s32 ret;
@@ -4152,22 +4152,22 @@ s32 func_0000362C(SceIoIob *iob) {
             return ret;
     }
     if (node != NULL) {
-        owner = M2C_FIELD(node, void **, 8);
-        next = M2C_FIELD(node, void **, 0);
-        prev = M2C_FIELD(node, void ***, 4);
-        M2C_FIELD(owner, s32 *, 8) = (s32) (M2C_FIELD(owner, s32 *, 8) - 1);
+        owner = node->unit;
+        next = node->next;
+        prev = node->prev;
+        owner->nodeCount = owner->nodeCount - 1;
         if (next != NULL) {
-            M2C_FIELD(next, void ***, 4) = prev;
+            next->prev = prev;
         } else {
             D_0000D610 = prev;
         }
-        prev2 = M2C_FIELD(node, void ***, 4);
+        prev2 = node->prev;
         if (prev2 != NULL) {
             *prev2 = next;
         } else {
             D_0000D60C = next;
         }
-        M2C_FIELD(node, void **, 0) = (void *) D_0000D614;
+        node->next = (UFatNodeLink *) D_0000D614;
         D_0000D614 = node;
     }
     return 0;
