@@ -490,7 +490,7 @@ void func_00000320(paf::PhWidget *arg0) {
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_00001DE0, (void*) (0));
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
+    ((UpdWidget *)temp_v0)->vtable->v70(temp_v0, 0xF, 0x20);
 }
 #endif
 
@@ -547,7 +547,7 @@ void func_0000086C(s32 arg0) {
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
+    ((UpdWidget *)temp_v0)->vtable->v70(temp_v0, 0xF, 0x20);
 }
 #endif
 
@@ -1472,7 +1472,7 @@ void func_00001714(void) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00001714(void) {
-    M2C_FIELD(func_00005364(), s8 *, 0x40) = 1;
+    ((UpdState *)func_00005364())->unk40_s8 = 1;
     Job_Start(0, &func_0000175C, 0, -1, -1, &func_00001940);
 }
 #endif
@@ -1792,7 +1792,7 @@ void func_0000214C(s32 arg0) {
 #if FW_VERSION == 201
 void func_0000214C(s32 arg0) {
     sceKernelPowerTick(0);
-    func_00001A40(arg0, M2C_FIELD(func_00005364(), s32 *, 0x50));
+    func_00001A40(arg0, ((UpdState *)func_00005364())->fd50);
 }
 #endif
 
@@ -1864,7 +1864,7 @@ void func_00001E88(s32 arg0) {
     InputDevice_PspPad_Unlock();
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001E3C, 0);
+        ((UpdIface *)temp_v0)->op04(&func_00001E3C, 0);
     }
 }
 
@@ -1905,7 +1905,7 @@ void func_0000217C(void) {
 #if FW_VERSION < 103
 void func_0000214C(s32 arg0) {
     sceKernelPowerTick(0);
-    func_0000142C(arg0, M2C_FIELD(func_00005364(), s32 *, 0x40));
+    func_0000142C(arg0, ((UpdState *)func_00005364())->unk40);
 }
 #endif
 
@@ -2162,7 +2162,7 @@ void func_000018C0(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 0x10)((M2C_UNK *) &func_000016A4);
+        ((UpdIface *)temp_v0)->op10((M2C_UNK *) &func_000016A4);
     }
 }
 #endif
@@ -2181,7 +2181,7 @@ void func_00001C64(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK *, M2C_UNK), 0xC)(&D_00005BB0, &func_00000D8C, 0);
+        ((UpdIface *)temp_v0)->op0C(&D_00005BB0, &func_00000D8C, 0);
     }
 }
 #endif
@@ -2200,7 +2200,7 @@ void func_0000292C(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void (*)(s32)), 0x10)(func_000027B8);
+        ((UpdIface *)temp_v0)->op10((void *)func_000027B8);
     }
     sceVshCommonUtil_0587F20C(&D_00008454, 4, 0);
 }
@@ -2212,7 +2212,7 @@ void func_0000292C(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void (*)(s32)), 0x10)(func_000027B8);
+        ((UpdIface *)temp_v0)->op10((void *)func_000027B8);
     }
     sceVshCommonUtil_0587F20C(&D_00008474, 4, 0);
 }
@@ -2712,7 +2712,7 @@ void func_00003084(s32 arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
-    if (M2C_FIELD(temp_v0, u8 *, 0x88) != 0) {
+    if (((UpdState *)temp_v0)->unk88 != 0) {
 
     } else {
         ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
@@ -3103,11 +3103,11 @@ void *func_00002C28(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((UpdRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((UpdRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -3406,13 +3406,13 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000050A0);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000053A4);
 
 void func_00005138(void *arg0) {
-    ((vsh::MessageDialog *) (M2C_FIELD(arg0, s32 *, 0x58)))->vsh::MessageDialog::HideDelete();
+    ((vsh::MessageDialog *) (((UpdState *)arg0)->dlg58))->vsh::MessageDialog::HideDelete();
 }
 #endif
 
 #if FW_VERSION == 201
 void func_00005138(void *arg0) {
-    ((vsh::MessageDialog *) (M2C_FIELD(arg0, s32 *, 0x5C)))->vsh::MessageDialog::HideDelete();
+    ((vsh::MessageDialog *) (((UpdState *)arg0)->fd5C))->vsh::MessageDialog::HideDelete();
 }
 #endif
 
@@ -3504,28 +3504,28 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000058D8);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00003F14(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x60) != 0) {
-        M2C_FIELD(arg0, u8 *, 0x60) = 0U;
-        sceIoClose(M2C_FIELD(arg0, s32 *, 0x5C));
+    if (((UpdState *)arg0)->flag60 != 0) {
+        ((UpdState *)arg0)->flag60 = 0U;
+        sceIoClose(((UpdState *)arg0)->fd5C);
     }
 }
 #endif
 
 #if FW_VERSION == 201
 void func_00003F14(void *arg0) {
-    sceIoClose(M2C_FIELD(arg0, s32 *, 0x60));
+    sceIoClose(((UpdState *)arg0)->fd60);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00003F14(void *arg0) {
-    sceIoClose(M2C_FIELD(arg0, s32 *, 0x50));
+    sceIoClose(((UpdState *)arg0)->fd50);
 }
 #endif
 
 #if FW_VERSION == 102
 void func_00003F14(void *arg0) {
-    sceIoClose(M2C_FIELD(arg0, s32 *, 0x4C));
+    sceIoClose(((UpdState *)arg0)->fd4C);
 }
 #endif
 
@@ -3535,7 +3535,7 @@ s32 func_00003F30(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x5C);
+    temp_v0 = ((UpdState *)arg0)->fd5C;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3549,7 +3549,7 @@ s32 func_00003F30(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x60);
+    temp_v0 = ((UpdState *)arg0)->fd60;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3563,7 +3563,7 @@ s32 func_00003F30(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = ((UpdState *)arg0)->fd50;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3587,7 +3587,7 @@ s32 func_00003F30(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x4C);
+    temp_v0 = ((UpdState *)arg0)->fd4C;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3638,17 +3638,17 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00005958);
 s32 func_000059E8(void *arg0) {
     s32 temp_s1;
 
-    if (M2C_FIELD(arg0, u8 *, 0x61) != 0) {
-        M2C_FIELD(arg0, u8 *, 0x61) = 0U;
+    if (((UpdState *)arg0)->flag61 != 0) {
+        ((UpdState *)arg0)->flag61 = 0U;
         sceHttpEnd();
         sceUpdateDownloadEnd();
-        temp_s1 = M2C_FIELD(arg0, s32 *, 0x80);
+        temp_s1 = ((UpdState *)arg0)->unk80;
         if (temp_s1 == 0) {
-            M2C_FIELD(arg0, s32 *, 0x80) = 0;
+            ((UpdState *)arg0)->unk80 = 0;
         } else {
             ((paf::Module *) (temp_s1))->paf::Module::~Module();
             operator delete((void *) (temp_s1));
-            M2C_FIELD(arg0, s32 *, 0x80) = 0;
+            ((UpdState *)arg0)->unk80 = 0;
         }
     }
     return 0;
@@ -3659,17 +3659,17 @@ s32 func_000059E8(void *arg0) {
 s32 func_000059E8(void *arg0) {
     s32 temp_s1;
 
-    if (M2C_FIELD(arg0, u8 *, 0x64) != 0) {
-        M2C_FIELD(arg0, u8 *, 0x64) = 0U;
+    if (((UpdState *)arg0)->flag64 != 0) {
+        ((UpdState *)arg0)->flag64 = 0U;
         sceHttpEnd();
         sceUpdateDownloadEnd();
-        temp_s1 = M2C_FIELD(arg0, s32 *, 0x84);
+        temp_s1 = ((UpdState *)arg0)->unk84;
         if (temp_s1 == 0) {
-            M2C_FIELD(arg0, s32 *, 0x84) = 0;
+            ((UpdState *)arg0)->unk84 = 0;
         } else {
             ((paf::Module *) (temp_s1))->paf::Module::~Module();
             operator delete((void *) (temp_s1));
-            M2C_FIELD(arg0, s32 *, 0x84) = 0;
+            ((UpdState *)arg0)->unk84 = 0;
         }
     }
     return 0;
@@ -3733,7 +3733,7 @@ s32 func_00004010(void) {
     temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x7C)();
+        var_v1 = ((UpdIface *)temp_v0)->op7C();
     }
     return var_v1;
 }
@@ -3747,7 +3747,7 @@ s32 func_00004010(void) {
     temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (D_000073BC)))))->paf::View::GetInterface(1));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x78)();
+        var_v1 = ((UpdIface *)temp_v0)->op78();
     }
     return var_v1;
 }
@@ -3761,7 +3761,7 @@ s32 func_00004010(void) {
     temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x5C)();
+        var_v1 = ((UpdIface *)temp_v0)->op5C();
     }
     return var_v1;
 }
@@ -3775,7 +3775,7 @@ s32 func_00005DD4(void) {
     temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x7C)();
+        var_v1 = ((UpdIface *)temp_v0)->op7C();
     }
     return var_v1;
 }
@@ -3833,9 +3833,9 @@ void func_00005E90(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000043A0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((UpdState *)arg0)->unk0 = 0;
+    ((UpdState *)arg0)->unk4 = 0;
+    ((UpdState *)arg0)->unk8 = 0;
 }
 #endif
 

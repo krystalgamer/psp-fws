@@ -12,7 +12,7 @@ void vsh::BusyIcon_Inc() {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x50)();
+            ((CgIfaceOps *)temp_v0_2)->op50();
         }
     }
 }
@@ -25,7 +25,7 @@ void vsh::BusyIcon_Dec() {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x54)();
+            ((CgIfaceOps *)temp_v0_2)->op54();
         }
     }
 }
