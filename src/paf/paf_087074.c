@@ -54,13 +54,13 @@ void *fill_scans(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     var_v1 = 0;
     if (arg1 > 0) {
         do {
-            M2C_FIELD(var_a0, s32 *, 4) = var_v1;
+            ((struct PafAnimEntry *) var_a0)->unk4 = var_v1;
             var_v1 += 1;
-            M2C_FIELD(var_a0, s32 *, 0) = 1;
-            M2C_FIELD(var_a0, s32 *, 0x14) = arg2;
-            M2C_FIELD(var_a0, s32 *, 0x18) = arg3;
-            M2C_FIELD(var_a0, s32 *, 0x1C) = arg4;
-            M2C_FIELD(var_a0, s32 *, 0x20) = arg5;
+            ((struct PafAnimEntry *) var_a0)->unk0 = 1;
+            ((struct PafAnimEntry *) var_a0)->unk14 = arg2;
+            ((struct PafAnimEntry *) var_a0)->unk18 = arg3;
+            ((struct PafAnimEntry *) var_a0)->unk1C = arg4;
+            ((struct PafAnimEntry *) var_a0)->unk20 = arg5;
             var_a0 += 0x24;
         } while (var_v1 < arg1);
     }
@@ -428,8 +428,8 @@ void func_0004AC84(void **arg0) {
     void *temp_v0;
 
     temp_v0 = *arg0;
-    M2C_FIELD(temp_v0, s32 *, 0x6C) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = 0;
+    ((struct PafAnimEntry *) temp_v0)->unk6C = 0;
+    ((struct PafAnimEntry *) temp_v0)->unk14 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004AC94);
@@ -655,9 +655,9 @@ void *func_000941F8(void *arg0, s32 arg1) {
     var_a3 = NULL;
     if (var_a1 > 0) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, s32 *, 0x1C);
+            temp_v1 = ((struct PafAnimEntry *) var_a0)->unk1C;
             var_a1 -= 1;
-            if ((var_a2 < temp_v1) && (M2C_FIELD(var_a0, s32 *, 0x18) > 0)) {
+            if ((var_a2 < temp_v1) && (((struct PafAnimEntry *) var_a0)->unk18 > 0)) {
                 var_a2 = temp_v1;
                 var_a3 = var_a0;
             }
@@ -680,7 +680,7 @@ void *func_00094238(void *arg0, s32 arg1) {
     var_a3 = NULL;
     if (var_a1 > 0) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, s32 *, 0x18);
+            temp_v1 = ((struct PafAnimEntry *) var_a0)->unk18;
             var_a1 -= 1;
             if (var_a2 < temp_v1) {
                 var_a2 = temp_v1;

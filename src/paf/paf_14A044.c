@@ -63,7 +63,7 @@ u32 func_0014A4E8(struct Unk_func_0014A4E8_0 *arg0) {
     var_a1 = 0;
     if (temp_a3 != 0) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, u16 *, 0x82);
+            temp_v1 = ((struct PafImeDictEntry *) var_a0)->unk82;
             var_a0 += 0x84;
             if (var_t0 < temp_v1) {
                 var_t0 = temp_v1;
@@ -1840,13 +1840,13 @@ extern "C" MallInfo40 func_00109B3C(void) {
     w.mi.ordblks = nblocks;
     w.mi.smblks = nfastblocks;
     w.mi.fordblks = avail;
-    w.mi.uordblks = M2C_FIELD(av, u32 *, 0x36C) - avail;
-    w.mi.arena = M2C_FIELD(av, u32 *, 0x36C);
-    w.mi.hblks = M2C_FIELD(av, u32 *, 0x354);
-    w.mi.hblkhd = M2C_FIELD(av, u32 *, 0x368);
+    w.mi.uordblks = ((struct PafMallocState *) av)->arena - avail;
+    w.mi.arena = ((struct PafMallocState *) av)->arena;
+    w.mi.hblks = ((struct PafMallocState *) av)->hblks;
+    w.mi.hblkhd = ((struct PafMallocState *) av)->hblkhd;
     w.mi.fsmblks = fastavail;
     w.mi.keepcost = top->size & ~3U;
-    w.mi.usmblks = M2C_FIELD(av, u32 *, 0x378);
+    w.mi.usmblks = ((struct PafMallocState *) av)->usmblks;
     return w.mi;
 }
 #elif FW_VERSION < 282
@@ -2397,16 +2397,16 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ftell);
 
 #if FW_VERSION == 150
 void func_0010B3C4(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+    if ((arg0 != NULL) && (((struct PafStreamFlags *) arg0)->unk0 != 0) && (((struct PafStreamFlags *) arg0)->unk4 >= 0)) {
+        ((struct PafStreamFlags *) arg0)->unk8 = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 void func_000F65AC(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+    if ((arg0 != NULL) && (((struct PafStreamFlags *) arg0)->unk0 != 0) && (((struct PafStreamFlags *) arg0)->unk4 >= 0)) {
+        ((struct PafStreamFlags *) arg0)->unk8 = 0;
     }
 }
 #endif
@@ -2416,8 +2416,8 @@ s32 func_0010B3EC(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        var_v1 = ((u32) M2C_FIELD(arg0, u32 *, 8) >> 1) & 1;
+    if ((arg0 != NULL) && (((struct PafStreamFlags *) arg0)->unk0 != 0) && (((struct PafStreamFlags *) arg0)->unk4 >= 0)) {
+        var_v1 = ((u32) ((u32) ((struct PafStreamFlags *) arg0)->unk8) >> 1) & 1;
     }
     return var_v1;
 }

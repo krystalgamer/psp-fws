@@ -2239,10 +2239,8 @@ extern "C" void func_0010656C(void **p);
 void func_0010656C(void **p) {
     p[0] = &D_0019C290;
     func_000CE0A8((s32)p[7]);
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
-    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
-    p[0] = b;
-    p[2] = a;
+    p[0] = &D_00199C78;
+    p[2] = &D_0016EE58;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010656C);
@@ -2253,10 +2251,8 @@ extern "C" void func_001065B8(void **p);
 void func_001065B8(void **p) {
     p[0] = &D_0019C290;
     func_000CE0A8((s32)p[7]);
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
-    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
-    p[0] = b;
-    p[2] = a;
+    p[0] = &D_00199C78;
+    p[2] = &D_0016EE58;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001065B8);
@@ -2267,10 +2263,8 @@ extern "C" void func_00106604(void **p);
 void func_00106604(void **p) {
     p[0] = &D_0019C290;
     func_000CE0A8((s32)p[7]);
-    register void *a __asm__("$2") = &D_00199C78; /* stand-in */
-    p[0] = a;
-    a = &D_0016EE58;
-    p[2] = a;
+    p[0] = &D_00199C78;
+    p[2] = &D_0016EE58;
     ::operator delete((void *)(p));
 }
 #else

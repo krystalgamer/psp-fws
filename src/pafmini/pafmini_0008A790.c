@@ -33,8 +33,8 @@ extern "C" vec4 func_0008A8AC(float lo, vec4 const &v, float hi) {
     return vec4(x, y, z, w);
 }
 
-float func_0008A954(void *arg0, void *arg1) {
-    return (((vec4 *) arg0)->x * ((vec4 *) arg1)->x) + (((vec4 *) arg0)->y * ((vec4 *) arg1)->y) + (((vec4 *) arg0)->z * ((vec4 *) arg1)->z) + (((vec4 *) arg0)->w * ((vec4 *) arg1)->w);
+float func_0008A954(vec4 *a, vec4 *b) {
+    return (a->x * b->x) + (a->y * b->y) + (a->z * b->z) + (a->w * b->w);
 }
 
 extern "C" float func_0008A994(float *v);
@@ -1022,7 +1022,7 @@ SurfObj_8E13C::SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8
     buf = buf_;
     if (buf_ == 0) {
         func_000A9CA4(1, 0);
-        func_0008F824((Unk_func_0008F824_0 *)this);
+        func_0008F824((struct PafSurfaceObj *)this);
     }
 }
 
@@ -1123,7 +1123,7 @@ extern "C" void func_000A8A98(Surf_A8A98 *self, s32 stride) {
     self->f50 = 0;
     func_0000AC60((s32) &self->f6C, 0);
     self->f60 = 0;
-    self->f68 = func_000AB130(self);
+    self->f68 = func_000AB130((struct PafSurfaceObj *)self);
     Node_A8A98 *head = *(Node_A8A98 **) &D_0010FC30;
     Node_A8A98 *n = &self->node;
     self->node.next = head;
@@ -1411,10 +1411,10 @@ extern "C" s32 func_0008EF28(Pool_8EF28 *self) {
             s->state28 = 1;
         }
         if (s->state28 == 1 && s->f60 == 0 && s->f58 != 0 && *(u8 *)&D_000E20C8 != 0) {
-            func_0008F824((struct Unk_func_0008F824_0 *)s);
+            func_0008F824((struct PafSurfaceObj *)s);
             if (s->f60 == 0 && *(u8 *)&D_000E20C8 != 0) {
                 func_000A9CA4(1, n->b);
-                func_0008F824((struct Unk_func_0008F824_0 *)s);
+                func_0008F824((struct PafSurfaceObj *)s);
             }
             {
                 PafSemaLock lk2((s32 *)func_000AA6B8((u32)s->f60));
@@ -1638,7 +1638,7 @@ int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
 #endif
 
-void func_000A9B48(void *arg0) {
+void func_000A9B48(struct PafSurfaceObj *arg0) {
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -1681,7 +1681,7 @@ extern "C" int func_0008F7F0(void *arg0, int y) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F7F0);
 #endif
 
-s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
+s32 func_0008F824(struct PafSurfaceObj *arg0) {
     s32 var_v0;
 
     var_v0 = ((struct PafSurfaceObj *) arg0)->buf;
@@ -1769,7 +1769,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F974);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000AAA70(void *);
+extern "C" s32 func_000AAA70(struct PafSurfaceObj *);
 extern s32 D_0010FC54;
 struct Node_90078;
 extern Node_90078 D_0010FC4C;
@@ -1795,7 +1795,7 @@ struct ClutObj_A9E24 : public SurfBase_8E13C, public ClutNode_A9E24 {
 };
 ClutObj_A9E24::ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n)
     : SurfBase_8E13C(m), ClutNode_A9E24(), count(n), f1C(0), buf(b) {
-    f24 = func_000AAA70(this);
+    f24 = func_000AAA70((struct PafSurfaceObj *)this);
     SemaLk_A8484 lk(&D_0010FC54);
     LinkBefore((ClutNode_A9E24 *)&D_0010FC4C);
 }
@@ -1803,7 +1803,7 @@ extern const char D_0010815C[];
 extern "C" void *func_00090714(u8 *, s32, s32);
 ClutObj_A9E24::ClutObj_A9E24(void *pool_, ImageMode_8E13C m, s32 n)
     : SurfBase_8E13C(m), ClutNode_A9E24(), count(n), f1C(pool_) {
-    f24 = func_000AAA70(this);
+    f24 = func_000AAA70((struct PafSurfaceObj *)this);
     SemaLk_A8484 lk(&D_0010FC54);
     if (pool_ != NULL) {
         buf = func_00090714((u8 *)pool_, 0x10, f24);
@@ -2091,7 +2091,7 @@ void func_000AAA54(void) {
     sceKernelDcacheWritebackAll();
 }
 
-s32 func_000AAA70(void *arg0) {
+s32 func_000AAA70(struct PafSurfaceObj *arg0) {
     return (((s32) ((((struct PafSurfaceObj *) arg0)->width << ((struct PafSurfaceObj *) arg0)->bppShift) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 
@@ -2197,7 +2197,7 @@ extern "C" void func_000AB080(void *self, void *dst, void *src, int n) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB080);
 #endif
 
-s32 func_000AB130(void *arg0) {
+s32 func_000AB130(struct PafSurfaceObj *arg0) {
     return ((struct PafSurfaceObj *) arg0)->pitch * (3 - ((struct PafSurfaceObj *) arg0)->unk20);
 }
 

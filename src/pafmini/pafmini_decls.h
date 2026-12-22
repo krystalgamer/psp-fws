@@ -2380,6 +2380,190 @@ struct PafPngStruct {
     s32 unk624;
 };
 
+#ifdef __cplusplus
+struct PafHandlerVt {
+    u8 pad0[0x18];
+    int (*v18)(void *, paf::PhEvent *);
+    int (*v1C)(void *, paf::PhEvent *);
+    int (*v20)(void *, paf::PhEvent *);
+    int (*v24)(void *, paf::PhEvent *);
+    int (*v28)(void *, paf::PhEvent *);
+    int (*v2C)(void *, paf::PhEvent *);
+    int (*v30)(void *, paf::PhEvent *);
+    int (*v34)(void *, paf::PhEvent *);
+    int (*v38)(void *, paf::PhEvent *);
+    int (*v3C)(void *, paf::PhEvent *);
+};
+
+struct PafHandlerVt201 {
+    u8 pad0[0x14 + LAYOUT_201_P4];
+    M2C_UNK (*v14)();
+};
+
+struct PafHandlerObj {
+    struct PafHandlerVt *vtable;
+    u8 pad4[0x10];
+    s32 mask14;
+};
+#endif
+
+struct PafEventFlags {
+    u8 pad0[0x4];
+    u32 flags4;
+};
+
+struct PafMenuListVt {
+    u8 pad0[0x68];
+    M2C_UNK (*v68)(void **, s32, s32);
+    M2C_UNK (*v6C)(void **, s32, s32);
+    M2C_UNK (*v70)(void **, s32);
+    M2C_UNK (*v74)(void **, s32, s32);
+    u8 pad78[0x4];
+    M2C_UNK (*v7C)(void *, M2C_UNK, M2C_UNK, s32);
+    u8 pad80[0x28];
+    s32 (*vA8)(void **, s32, s32);
+    u8 padAC[0x4];
+    s32 (*vB0)(void **, s32, s32);
+    u8 padB4[0x4];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void **, M2C_UNK);
+};
+
+struct PafMenuListObj {
+    struct PafMenuListVt *vtable;
+    u8 pad4[0x32C];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+    u8 pad33C[0x8];
+    s32 unk344;
+    u8 pad348[0xC];
+    s32 unk354;
+    u8 pad358[0x4];
+    s32 unk35C;
+    u8 pad360[0x30];
+    struct PafMenuListObj *sub390;
+    u8 pad394[0x368];
+    void **sub6FC;
+};
+
+struct PafItemParam {
+    u8 pad0[0x8];
+    u32 flags8;
+    s32 unkC;
+};
+
+struct PafImeDictEntry {
+    u8 pad0[0x6];
+    u8 unk6;
+    u8 pad7[0x1];
+    u8 unk8;
+    u8 pad9[0x5];
+    u16 unkE;
+    u8 pad10[0x72];
+    u16 unk82;
+    u8 pad84[0x4];
+    u8 unk88;
+};
+
+struct PafImeDictObj {
+    struct PafImeDictEntry *ptr0;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 (*fnC)(s32, M2C_UNK);
+    u8 pad10[0x4];
+    struct PafImeDictEntry *sub14;
+    u8 pad18[0x1CA0];
+    u16 unk1CB8;
+    u8 pad1CBA[0x2C6];
+    s32 unk1F80;
+    u8 pad1F84[0x1AF0];
+    s32 unk3A74;
+    u8 pad3A78[0x1E8];
+    u16 unk3C60;
+};
+
+struct PafJpegState {
+    u8 pad0[0x3A];
+    s16 unk3A;
+};
+
+struct PafJpegDecObj {
+    u8 pad0[0xDB4];
+    struct PafJpegState *stateDB4;
+};
+
+struct PafMallocState {
+    u8 pad0[0x354];
+    u32 hblks;
+    u8 pad358[0x10];
+    u32 hblkhd;
+    u32 arena;
+    u8 pad370[0x8];
+    u32 usmblks;
+};
+
+struct PafStreamFlags {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct PafGeStall {
+    u8 pad0[0x4];
+    void *stall;
+};
+
+struct PafVec4F {
+    float x, y, z, w;
+};
+
+struct PafVtable8 {
+    u8 pad0[0x8];
+    M2C_UNK (*v8)(void **);
+};
+
+struct PafWidgetFlags10 {
+    u8 pad0[0x10];
+    u32 flags10;
+};
+
+struct PafWidget80 {
+    u8 pad0[0x80];
+    s32 unk80;
+    u8 pad84[0xC];
+    s32 unk90;
+    u8 pad94[0x54];
+    float unkE8;
+};
+
+#ifdef __cplusplus
+struct PafWidgetVt50 {
+    u8 pad0[0x50];
+    void (*v50)(s32, vec4 const &);
+    u8 pad54[0x58];
+    int (*vAC)(void *, paf::SurfaceRCPtr<paf::Surface> *, int);
+};
+#endif
+
+struct PafWidgetVt94 {
+    u8 pad0[0x94 + LAYOUT_201_P4];
+    M2C_UNK (*v94)(void **, M2C_UNK, u8 *);
+};
+
+struct PafSurfHolder34 {
+    M2C_UNK *vtable;
+    u8 pad4[0x30];
+    void *sub34;
+};
+
+struct PafSpinObj {
+    u8 pad0[0x330];
+    float f330;
+    float f334;
+    float f338;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };
@@ -3823,7 +4007,7 @@ public:
 };
 class PSJSHeap {
 public:
-    void private_malloc(unsigned int);
+    static void *private_malloc(unsigned int);
     static void private_free(void*);
 };
 class PSJSValue {
@@ -5663,8 +5847,6 @@ s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0);
 s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
 s32 PAF_Resource_GetWidgetNodeByID(s32 arg0, s32 arg1, s32 *arg2);
 s32 PAF_Resource_SetLocale(s32, s32);
-void _Z11PSJS_Mallocj(void);
-void _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue(void);
 void _ZN10PSJSObjectC2ERK11PSJSContext(void);
 void _ZN10psjsstringC1EPKt(void);
 void _ZN10psjsvector13element_shiftE(void);
@@ -5694,14 +5876,12 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 #if FW_VERSION == 100
 #endif
-s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-void _ZN8PSJSHeap14private_mallocEj(void);
 void _ZN8PSJSHeapC1EPvj(void);
 void _ZN8PSJSHeapC1Ev(void);
 void _ZN8PSJSHeapD1Ev(void);
@@ -7521,7 +7701,7 @@ s32 func_000805DC(u8 *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
 #if FW_VERSION == 100
-void func_00081414(void *arg0, s32 arg1, float arg2);
+void func_00081414(struct PafXmAppear *arg0, s32 arg1, float arg2);
 #endif
 s32 func_00081478(s32);
 #if FW_VERSION == 100
@@ -7533,12 +7713,12 @@ M2C_UNK func_000814CC(s32);
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
 #if FW_VERSION == 100
-void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3);
+void func_00082D88(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00082E04(void *);
 void func_00082EBC(s32 arg0, float a, float b, float c);
 #if FW_VERSION == 100
-void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);
+void func_00083510(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00084464(M2C_UNK, M2C_UNK);
 void func_000844BC(void);
@@ -7555,14 +7735,14 @@ s32 func_00088178(s32, s32);
 #if FW_VERSION == 100
 void func_000881D4(char *);
 void func_00088280(void *, s32);
-void func_00088354(void *);
+void func_00088354(struct PafFontCache *arg0);
 #else
 s32 func_000881D4(s32);
 #endif
 void func_000883D0(void *arg0, s32 arg1);
 void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_0008841C(s32, s32);
+void func_0008841C(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 void func_0008CFE0(char *);
 void func_0008E568(void *);
 #else
@@ -7659,7 +7839,11 @@ D_000E202C_s *func_0008A364(void);
 float func_0008A6D0(void *arg0, void *arg1);
 #endif
 #if FW_VERSION == 100
-float func_0008A954(void *arg0, void *arg1);
+#ifdef __cplusplus
+float func_0008A954(vec4 *a, vec4 *b);
+#else
+float func_0008A954(void *a, void *b);
+#endif
 #endif
 #if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0008A9D8(...);
@@ -7741,7 +7925,11 @@ s32 func_0008D0B8(s32);
 M2C_UNK func_0008D76C(M2C_UNK, M2C_UNK);
 void func_0008D800(void);
 void func_0008D8D0(struct Unk_func_0008D8D0_0 *arg0);
+#if FW_VERSION < 282
+void func_0008D93C(struct PafThreadObj *arg0);
+#else
 void func_0008D93C(struct Unk_func_0008D93C_0 *arg0);
+#endif
 void func_0008D9A8(M2C_UNK **arg0);
 void func_0008DD88(struct Unk_func_0008DD88_0 *arg0);
 void func_0008E024(void *arg0, void *arg1);
@@ -7755,7 +7943,11 @@ void func_0008EBF0(s32 arg0, s32 arg1, bool* arg2);
 s32 func_0008ED14(void);
 void func_0008EE64(s32 arg0);
 int func_0008F7F0(void *, int);
+#if FW_VERSION < 282
+s32 func_0008F824(struct PafSurfaceObj *arg0);
+#else
 s32 func_0008F824(struct Unk_func_0008F824_0 *arg0);
+#endif
 void func_0008FC24(void *arg0, void *arg1);
 M2C_UNK func_00090100(M2C_UNK, M2C_UNK);
 void func_0009021C(void);
@@ -7919,7 +8111,7 @@ void func_0009ACD4(void);
 void func_0009AFA8(void);
 s32 func_0009B04C(s32, s32);
 #if FW_VERSION == 100
-s32 func_0009B76C(void *arg0, s32 arg1, void *arg2);
+s32 func_0009B76C(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
 #endif
 void func_0009C174(void);
 s32 func_0009C6F8(void);
@@ -7934,10 +8126,10 @@ s32 func_0009ED0C(s32);
 void func_0009EDA0(s32 arg0);
 s32 func_0009F8B8(struct Obj_9F8B8 *arg0);
 #if FW_VERSION == 100
-u8 *func_000A05D8(void *arg0);
+u8 *func_000A05D8(struct PafFontMgr *arg0);
 #endif
-s32 func_000A0774(void *arg0);
-s32 func_000A07F0(void *arg0);
+s32 func_000A0774(struct PafFontSlotBuf *arg0);
+s32 func_000A07F0(struct PafFontMgr *arg0);
 s32 func_000A0854(s32 *p);
 void func_000A1978(s16 arg0, s16 arg1, s16 arg2);
 void func_000A19B4(s16 arg0, s16 arg1, s16 arg2);
@@ -7948,7 +8140,7 @@ s32 func_000A3188(s32, s32);
 s32 func_000A45F0(s32 arg0);
 s32 func_000A4638(u8 *arg0, s32 arg1);
 void func_000A4750(char *arg0);
-s32 func_000A476C(void *arg0);
+s32 func_000A476C(struct PafCond *arg0);
 void func_000A47CC(void *arg0);
 void func_000A4940(void *arg0);
 void func_000A4A14(void *arg0);
@@ -7985,7 +8177,7 @@ void func_000A896C(void);
 s32 func_000A8BE0(s32);
 void func_000A91E4(void *arg0);
 void func_000A9A24(void);
-void func_000A9B48(void *arg0);
+void func_000A9B48(struct PafSurfaceObj *arg0);
 void func_000A9B98(void);
 #if FW_VERSION == 100
 void func_000A9C14(void *);
@@ -8010,7 +8202,7 @@ void func_000AA924_v100(void *arg0, s32 arg1);
 M2C_UNK func_000AA948(...);
 #endif
 void func_000AAA54(void);
-s32 func_000AAA70(void *arg0);
+s32 func_000AAA70(struct PafSurfaceObj *arg0);
 s32 func_000AAAEC(void);
 void func_000AAB08(void);
 void func_000AAB34(void);
@@ -8034,7 +8226,7 @@ void func_000AB068(void);
 void func_000AB084(void);
 void func_000AB0A0(void);
 s32 func_000AB0D4(s32, s32);
-s32 func_000AB130(void *arg0);
+s32 func_000AB130(struct PafSurfaceObj *arg0);
 s32 func_000AB14C(s32, s32);
 void func_000AB260(void);
 void func_000AB280(void);
@@ -8057,7 +8249,7 @@ M2C_UNK func_000ABA88(s16);
 s32 func_000ABDAC(s32);
 void func_000ABE10(void);
 void func_000ABE50(void);
-void func_000AC144(void *arg0);
+void func_000AC144(struct PafThreadObj *arg0);
 s32 func_000AC158(s32 arg0);
 s32 func_000AC168(s32 arg0);
 u32 func_000AC178(s32 arg0);
@@ -8078,7 +8270,7 @@ s32 func_000AE01C(void);
 s32 func_000AE410(void *arg0);
 s32 func_000AE7C0(void *arg0, s16 arg1);
 s32 func_000AE7F4(void);
-void func_000AECC0(void *arg0, s32 arg1);
+void func_000AECC0(struct PafSurfaceObj *arg0, s32 arg1);
 #ifdef __cplusplus
 M2C_UNK func_000AEF78(...);
 #endif

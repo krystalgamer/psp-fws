@@ -627,7 +627,7 @@ extern const u32 D_0012FB50[1] = {0x3F800000};
 struct VF5FF4 { float x, y, z, w; };
 extern "C" void func_000F5FF4(void *self_, float a, float b) {
     void ***self = (void ***)self_;
-    register void **vt __asm__("$8") = *self; /* stand-in */
+    void **vt = *self;
     float one = (*(const float*)D_0012FB50);
     VF5FF4 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF5FF4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
@@ -637,7 +637,7 @@ extern const float D_0019B68C;
 struct VF6050 { float x, y, z, w; };
 extern "C" void func_000F6050(void *self_, float a, float b) {
     void ***self = (void ***)self_;
-    register void **vt __asm__("$8") = *self; /* stand-in */
+    void **vt = *self;
     float one = D_0019B68C;
     VF6050 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF6050 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);
@@ -647,23 +647,23 @@ void *func_000F60AC(void *arg0, void *arg1) {
     void *temp_a1;
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, void **, 0x1E8);
+    temp_v0 = (void *) ((struct PafXmAppear *) arg1)->unk1E8;
     if (temp_v0 == NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((struct PafIvec4 *) arg0)->x = 0;
         goto block_8;
     }
-    temp_a1 = M2C_FIELD(temp_v0, void **, 0x280);
+    temp_a1 = ((struct PafXmAppear *) temp_v0)->unk280;
     if (temp_a1 == NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((struct PafIvec4 *) arg0)->x = 0;
 block_8:
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        ((struct PafIvec4 *) arg0)->y = 0;
+        ((struct PafIvec4 *) arg0)->z = 0;
+        ((struct PafIvec4 *) arg0)->w = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(temp_a1, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(temp_a1, s32 *, 0x24);
-        M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(temp_a1, s32 *, 0x28);
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(temp_a1, s32 *, 0x2C);
+        ((struct PafIvec4 *) arg0)->x = ((struct PafBox20 *) temp_a1)->x;
+        ((struct PafIvec4 *) arg0)->y = ((struct PafBox20 *) temp_a1)->y;
+        ((struct PafIvec4 *) arg0)->z = ((struct PafBox20 *) temp_a1)->z;
+        ((struct PafIvec4 *) arg0)->w = ((struct PafBox20 *) temp_a1)->w;
     }
     return arg0;
 }
@@ -672,23 +672,23 @@ void *func_000F60FC(void *arg0, void *arg1) {
     void *temp_a1;
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, void **, 0x1E8);
+    temp_v0 = (void *) ((struct PafXmAppear *) arg1)->unk1E8;
     if (temp_v0 == NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((struct PafIvec4 *) arg0)->x = 0;
         goto block_8;
     }
-    temp_a1 = M2C_FIELD(temp_v0, void **, 0x284);
+    temp_a1 = ((struct PafXmAppear *) temp_v0)->unk284;
     if (temp_a1 == NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((struct PafIvec4 *) arg0)->x = 0;
 block_8:
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        ((struct PafIvec4 *) arg0)->y = 0;
+        ((struct PafIvec4 *) arg0)->z = 0;
+        ((struct PafIvec4 *) arg0)->w = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(temp_a1, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(temp_a1, s32 *, 0x24);
-        M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(temp_a1, s32 *, 0x28);
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(temp_a1, s32 *, 0x2C);
+        ((struct PafIvec4 *) arg0)->x = ((struct PafBox20 *) temp_a1)->x;
+        ((struct PafIvec4 *) arg0)->y = ((struct PafBox20 *) temp_a1)->y;
+        ((struct PafIvec4 *) arg0)->z = ((struct PafBox20 *) temp_a1)->z;
+        ((struct PafIvec4 *) arg0)->w = ((struct PafBox20 *) temp_a1)->w;
     }
     return arg0;
 }
@@ -713,7 +713,7 @@ void scePaf_F577BC82(s32 arg0) {
     s32 temp_v1;
 
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x01000016);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1E8);
+    temp_v1 = (s32) ((struct PafXmAppear *) arg0)->unk1E8;
     if (temp_v1 == 0) {
 
     } else {

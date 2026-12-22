@@ -3159,8 +3159,7 @@ void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FA98);
 #else
-void func_0010FA98(void *arg0_, s32 arg1, float arg2) {
-    struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
+void func_0010FA98(struct PafXmAppear *arg0, s32 arg1, float arg2) {
     void *var_a0;
 
     switch (arg1) {                                 /* irregular */
@@ -3744,8 +3743,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011129C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011140C);
 #else
-void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    struct PafAnimState *st = (struct PafAnimState *) arg3;
+void func_0011140C(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
@@ -3843,8 +3841,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001116D0);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111B94);
 #else
-void func_00111B94(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    struct PafAnimState *st = (struct PafAnimState *) arg3;
+void func_00111B94(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
@@ -4554,9 +4551,8 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00113D7C(void *arg0, void *arg1, s32 arg2);
-extern "C" s32 func_00113D7C(void *arg0_, void *arg1, s32 arg2) {
-    struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
+extern "C" s32 func_00113D7C(struct PafXmAppear *arg0, void *arg1, s32 arg2);
+extern "C" s32 func_00113D7C(struct PafXmAppear *arg0, void *arg1, s32 arg2) {
     struct PafAppearSubE0 *t;
     if (arg2 != 0x1A) {
         return -1;
@@ -4591,9 +4587,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B6220);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000B6220(void *arg0_, s32 arg1, void *arg2_) {
-    struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
-    s32 *arg2 = (s32 *) arg2_;
+s32 func_000B6220(struct PafXmAppear *arg0, s32 arg1, s32 *arg2) {
     s32 var_v0;
 
     switch (arg1) {                                 /* irregular */
@@ -5487,7 +5481,7 @@ s32 func_001167FC(s32 self_, s32 flag) {
         if (self[0x12] != 0) return -1;
         self[0x12] = 1;
     }
-    func_001169D8(self);
+    func_001169D8((struct PafFontCache *) self);
     if (flag == 0) self[0x12] = 0;
     return 0;
 }
@@ -5498,7 +5492,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001167FC);
 #if FW_VERSION == 100
 void func_00116858(char *p) {
     if (p) {
-        func_001169D8(p);
+        func_001169D8((struct PafFontCache *) p);
         (*(void (**)(void *))(p + 0x38))(*(void **)(p + 0x4C));
         (*(void (**)(void *))(p + 0x38))(p);
     }
@@ -5555,17 +5549,16 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116960);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_001169D8(void *arg0_) {
-    struct PafFontCache *arg0 = (struct PafFontCache *) arg0_;
+extern "C" void func_001169D8(struct PafFontCache *arg0) {
     if (arg0 != NULL) {
         s32 a1 = arg0->unk4C;
         if (a1 != 0) {
             s32 i = 0;
             s32 off = 0;
             if (arg0->unk44 > 0) {
-                register s32 n __asm__("$2"); /* stand-in */
+                s32 n;
                 do {
-                    func_00116AA0(arg0, a1 + off);
+                    func_00116AA0(arg0, (struct PafFontEntry *) (a1 + off));
                     i++;
                     off += 0x34;
                     n = arg0->unk44;
@@ -5586,15 +5579,13 @@ void func_00116A60(struct Unk_func_00116A60_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         temp_v0 = arg0->unk4C;
         if (temp_v0 != 0) {
-            func_00116AA0((s32) arg0, temp_v0 + (arg1 * 0x34));
+            func_00116AA0((struct PafFontCache *) arg0, (struct PafFontEntry *) (temp_v0 + (arg1 * 0x34)));
         }
     }
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00116AA0(s32 arg0_, s32 arg1_) {
-    struct PafFontCache *arg0 = (struct PafFontCache *) arg0_;
-    struct PafFontEntry *arg1 = (struct PafFontEntry *) arg1_;
+extern "C" void func_00116AA0(struct PafFontCache *arg0, struct PafFontEntry *arg1) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
@@ -5799,7 +5790,7 @@ extern "C" void *func_00116BF4(void *cache_, u32 hash, void *key, s32 *hit) {
     }
     if (func_00116B6C((Unk_func_00116B6C_0 *)key, (Unk_func_00116B6C_1 *)e->key) != 0
         || e->f18 == 0 || e->f20 == 0 || e->f28 == 0 || e->f30 == 0) {
-        func_00116AA0((s32)cache, (s32)e);
+        func_00116AA0((struct PafFontCache *) cache, (struct PafFontEntry *) e);
         return e;
     }
     u32 seq = cache->seq + 1;
@@ -5851,7 +5842,7 @@ extern "C" s32 func_00116D44(S_886C0 *p, N_886C0 *n, s32 src, s32 size) {
     void *d = p->alloc(size);
     n->data = d;
     if (!d) {
-        func_00116AA0((s32) p, (s32) n);
+        func_00116AA0((struct PafFontCache *) p, (struct PafFontEntry *) n);
         return -1;
     }
     p->copy(d, src, size);
@@ -5880,7 +5871,7 @@ extern "C" s32 func_00116E14(S_886C0 *p, N_88790 *n, s32 src, s32 size) {
     void *d = p->alloc(size);
     n->data = d;
     if (!d) {
-        func_00116AA0((s32) p, (s32) n);
+        func_00116AA0((struct PafFontCache *) p, (struct PafFontEntry *) n);
         return -1;
     }
     p->copy(d, src, size);
@@ -5909,7 +5900,7 @@ extern "C" s32 func_00116EE4(S_886C0 *p, N_88860 *n, s32 src, s32 size) {
     void *d = p->alloc(size);
     n->data = d;
     if (!d) {
-        func_00116AA0((s32) p, (s32) n);
+        func_00116AA0((struct PafFontCache *) p, (struct PafFontEntry *) n);
         return -1;
     }
     p->copy(d, src, size);
@@ -5938,7 +5929,7 @@ extern "C" s32 func_00116FB4(S_886C0 *p, N_88930 *n, s32 src, s32 size) {
     void *d = p->alloc(size);
     n->data = d;
     if (!d) {
-        func_00116AA0((s32) p, (s32) n);
+        func_00116AA0((struct PafFontCache *) p, (struct PafFontEntry *) n);
         return -1;
     }
     p->copy(d, src, size);

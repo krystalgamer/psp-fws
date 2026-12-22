@@ -236,8 +236,8 @@ void func_000AC5C4(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
 void func_000AC5CC(void *arg0, s8 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, 0x5F5) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x5F8) = arg2;
+    ((struct PafPngStruct *) arg0)->unk5F5 = arg1;
+    ((struct PafPngStruct *) arg0)->unk5F8 = arg2;
 }
 #endif
 
@@ -290,15 +290,15 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AC6C0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000633D0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x20000);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20000);
 }
 
 void func_000633E4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x80000);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x80000);
 }
 
 void func_000633F8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x20);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00063408);
@@ -310,15 +310,15 @@ void func_000634C4(void *arg0, void *arg1) {
     void *var_a1;
 
     var_a1 = arg1;
-    if (M2C_FIELD(arg0, u8 *, 9) == 0x10) {
-        temp_lo = M2C_FIELD(arg0, s32 *, 0) * M2C_FIELD(arg0, u8 *, 0xA);
+    if (((struct PafPngRowInfo *) arg0)->bit_depth == 0x10) {
+        temp_lo = (s32) ((struct PafPngRowInfo *) arg0)->width * ((struct PafPngRowInfo *) arg0)->channels;
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
-                temp_v0 = M2C_FIELD(var_a1, u8 *, 0);
+                temp_v0 = ((u8 *) var_a1)[0];
                 var_a2 += 1;
-                M2C_FIELD(var_a1, u8 *, 0) = (u8) M2C_FIELD(var_a1, u8 *, 1);
-                M2C_FIELD(var_a1, u8 *, 1) = temp_v0;
+                ((u8 *) var_a1)[0] = (u8) ((u8 *) var_a1)[1];
+                ((u8 *) var_a1)[1] = temp_v0;
                 var_a1 += 2;
             } while (var_a2 < temp_lo);
         }
@@ -340,13 +340,13 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_0006359C);
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000638E4);
 
 void func_00063A10(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x420) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x424) = arg2;
-    M2C_FIELD(arg0, s8 *, 0x425) = arg3;
+    ((struct PafPngStruct *) arg0)->unk420 = arg1;
+    ((struct PafPngStruct *) arg0)->unk424 = arg2;
+    ((struct PafPngStruct *) arg0)->unk425 = arg3;
 }
 
 s32 func_00063A20(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x420);
+    return ((struct PafPngStruct *) arg0)->unk420;
 }
 #endif
 
@@ -425,10 +425,10 @@ void png_do_swap(struct Unk_png_do_swap_0 *arg0, void *arg1) {
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
-                temp_v0 = M2C_FIELD(var_a1, u8 *, 0);
+                temp_v0 = ((u8 *) var_a1)[0];
                 var_a2 += 1;
-                M2C_FIELD(var_a1, u8 *, 0) = (u8) M2C_FIELD(var_a1, u8 *, 1);
-                M2C_FIELD(var_a1, u8 *, 1) = temp_v0;
+                ((u8 *) var_a1)[0] = (u8) ((u8 *) var_a1)[1];
+                ((u8 *) var_a1)[1] = temp_v0;
                 var_a1 += 2;
             } while (var_a2 < temp_lo);
         }

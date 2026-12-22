@@ -242,7 +242,7 @@ extern "C" void func_000774F4(PhListView *self, paf::PhEvent *ev, bool flag) {
 }
 
 extern "C" void func_0005D560(char *t, s32 ***c) {
-    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    s32 ty = paf::PhScroll::WidgetType();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x6B4) = 0;
     }

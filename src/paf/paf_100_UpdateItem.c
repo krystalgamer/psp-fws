@@ -120,7 +120,7 @@ void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -136,7 +136,7 @@ void ***func_000FC2FC(void ***arg0, struct Unk_func_000FC2FC_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -395,7 +395,7 @@ extern "C" s32 func_000FCCB4(void *arg0) {
     s32 var_v1;
 
     var_v1 = 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_v0 = (s32) ((struct PafTextAppear *) arg0)->stext;
     if (temp_v0 != 0) {
         var_v1 = func_000D0574(temp_v0);
     }
@@ -696,7 +696,7 @@ void func_000FD630(void *arg0, s32 arg1) {
     arg0w[8] = 0;
     arg0w[9] = 0;
     func_000FDB34((s32) arg0, 0);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
+    ((struct PafTextAppear *) arg0)->sub24->unkC = 0;
 }
 
 extern "C" s32 func_000FDB34(...);
@@ -721,7 +721,7 @@ void func_000FD6A8(void *arg0, s32 arg1) {
     arg0w[8] = 0;
     arg0w[9] = 0;
     func_000FDB34((s32) arg0, 0);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
+    ((struct PafTextAppear *) arg0)->sub24->unkC = 0;
 }
 
 extern char D_0019BB70;
@@ -1409,7 +1409,7 @@ extern "C" s32 func_000A1CD0(char *p, s32 *q);
 s32 func_000A1CD0(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC((s32) d, v); return 0; }
 
 s32 func_000A1D04(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));
+    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
     return 0;
 }
 
@@ -1513,7 +1513,7 @@ extern "C" s32 func_000A1FE4(char *p, s32 *q);
 s32 func_000A1FE4(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC((s32) d, v); return 0; }
 
 s32 func_000A2018(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));
+    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
     return 0;
 }
 
@@ -1565,11 +1565,11 @@ extern "C" void func_000FED10(Obj_FED10 *self) {
 }
 
 void func_000A2128(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        func_000CE0A8(M2C_FIELD(arg0, s32 *, 0x1C));
-        M2C_FIELD(arg0, u8 *, 0x20) = 0U;
+    if (((struct PafTextAppear *) arg0)->owned != 0) {
+        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
+        ((struct PafTextAppear *) arg0)->owned = 0U;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    ((struct PafTextAppear *) arg0)->stext = (struct PafSTextObj *) arg1;
 }
 
 void func_000FEC50(void **arg0) {
@@ -1577,19 +1577,17 @@ void func_000FEC50(void **arg0) {
     if (*(u8 *)((char *)arg0 + 0x20) != 0) {
         func_000CE0A8((s32)arg0[7]);
     }
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
-    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
-    arg0[0] = b;
-    arg0[2] = a;
+    arg0[0] = &D_00199C78;
+    arg0[2] = &D_0016EE58;
 }
 
 extern "C" void func_000FECAC(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019BC18;
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        func_000CE0A8(M2C_FIELD(arg0, s32 *, 0x1C));
+    ((struct PafTextAppear *) arg0)->vtable = &D_0019BC18;
+    if (((struct PafTextAppear *) arg0)->owned != 0) {
+        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199C78;
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_0016EE58;
+    ((struct PafTextAppear *) arg0)->vtable = &D_00199C78;
+    ((struct PafTextAppear *) arg0)->vtable8 = &D_0016EE58;
     ::operator delete(arg0);
 }
 
@@ -1597,35 +1595,35 @@ extern "C" void func_000FEE04(char *p, s32 a, u8 b);
 void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, b); }
 
 void func_000FEE24(struct Unk_func_000FEE24_0 *arg0, s32 arg1, s32 arg2) {
-    func_000CE7E4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE7E4((s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEE40(struct Unk_func_000FEE40_0 *arg0, s32 arg1, float arg2) {
-    func_000CE8C4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE8C4((s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0, s32 arg1, s32 arg2) {
-    func_000CE9D0(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE9D0((s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEE78(struct Unk_func_000FEE78_0 *arg0, int arg1, int arg2) {
-    func_000CE480((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE480((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEE94(struct Unk_func_000FEE94_0 *arg0, int arg1, int arg2) {
-    func_000CE4E4((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE4E4((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0, int arg1, int arg2) {
-    func_000CE548((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE548((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEECC(struct Unk_func_000FEECC_0 *arg0, int arg1, int arg2) {
-    func_000CE5EC((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
+    func_000CE5EC((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
 }
 
 void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
-    func_000CECE4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+    func_000CECE4((s32) ((struct PafTextAppear280 *) arg0)->stext);
 }
 
 extern "C" s32 func_000FEF04(u8 *p, s32 a);

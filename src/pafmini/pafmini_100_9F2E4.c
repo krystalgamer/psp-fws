@@ -259,7 +259,7 @@ extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
             o->flag = 0;
             o->owner->cnt->n--;
             func_000A061C(o->owner);
-            func_000A0774(o);
+            func_000A0774((struct PafFontSlotBuf *) o);
         }
         r = 0;
     }
@@ -816,7 +816,7 @@ struct FontSlotA04BC {
     u32 f08;
     u32 f0C;
 };
-extern "C" u8 *func_000A05D8(void *);
+extern "C" u8 *func_000A05D8(struct PafFontMgr *);
 extern "C" void *func_000A092C(void *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_000A04BC(void *arg0, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
@@ -830,17 +830,17 @@ extern "C" s32 func_000A04BC(void *arg0, s32 a1, s32 a2, void *a3, void *a4, s32
         *outErr = 0x80460009;
         return 0;
     }
-    FontSlotA04BC *slot = (FontSlotA04BC *)func_000A05D8(ctx);
+    FontSlotA04BC *slot = (FontSlotA04BC *)func_000A05D8((struct PafFontMgr *) ctx);
     slot->f08 = 0;
     slot->f0C = 0;
     void *d = func_000A092C(ctx, a1, a2, a3, a4, a5, outErr);
     slot->data = d;
     if (*outErr != 0) {
-        func_000A0774(slot);
+        func_000A0774((struct PafFontSlotBuf *) slot);
         return 0;
     }
     if (__builtin_expect(d == 0, 1)) {
-        func_000A0774(slot);
+        func_000A0774((struct PafFontSlotBuf *) slot);
         return 0;
     }
     slot->active = 1;
@@ -857,8 +857,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A05D8);
 #endif
 
 #if FW_VERSION == 100
-u8 *func_000A05D8(void *arg0_) {
-    struct PafFontMgr *arg0 = (struct PafFontMgr *) arg0_;
+u8 *func_000A05D8(struct PafFontMgr *arg0) {
     s32 temp_a3;
     s32 var_a2;
     u8 *var_v1;
@@ -961,8 +960,7 @@ extern "C" s32 func_000A061C(struct Own_9F8B8 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A061C);
 #endif
 
-s32 func_000A0774(void *arg0_) {
-    struct PafFontSlotBuf *arg0 = (struct PafFontSlotBuf *) arg0_;
+s32 func_000A0774(struct PafFontSlotBuf *arg0) {
     s32 temp_v0;
     struct PafFontStreamAlloc *temp_v1;
     struct PafFontStreamAlloc *temp_v1_2;
@@ -985,8 +983,7 @@ s32 func_000A0774(void *arg0_) {
     return 0;
 }
 
-s32 func_000A07F0(void *arg0_) {
-    struct PafFontMgr *arg0 = (struct PafFontMgr *) arg0_;
+s32 func_000A07F0(struct PafFontMgr *arg0) {
     s32 var_s1;
     s32 var_s2;
 
@@ -1279,7 +1276,7 @@ struct Cb44C8;
 struct S_A0D64 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
 extern "C" s32 func_000A4600(Cb44C8 *, u32, s32, s32);
 extern "C" u32 func_000A44C8(Cb44C8 *, u32, s32, void *, u32, u32, s32 *);
-extern "C" s32 func_000A0E04(void *);
+extern "C" s32 func_000A0E04(u8 *);
 
 extern "C" s32 func_000A0D64(S_A0D64 *self) {
     u8 buf[0x188];
@@ -1306,8 +1303,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A0D64);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 extern "C" void func_000A3954(u8, u8 *, u32, u32);
-extern "C" s32 func_000A0E04(void *arg0) {
-    u8 *p = (u8 *) arg0;
+extern "C" s32 func_000A0E04(u8 *p) {
     func_000A3954(p[0], p + 0x0, *(u8 *)(p + 0x0), 1);
     func_000A3954(p[0], p + 0x1, *(u8 *)(p + 0x1), 1);
     func_000A3954(p[0], p + 0x2, *(u16 *)(p + 0x2), 2);
@@ -3089,8 +3085,7 @@ void func_000A4750(char *arg0) {
     sceKernelDeleteEventFlag((s32) ((struct PafCond *) arg0)->evflag);
 }
 
-s32 func_000A476C(void *arg0_) {
-    struct PafCond *arg0 = (struct PafCond *) arg0_;
+s32 func_000A476C(struct PafCond *arg0) {
     void *sp0;
     sceKernelSignalSema(*arg0->sema, 1);
     sceKernelWaitEventFlag(arg0->evflag, 1U, 0x10, &sp0, NULL);
@@ -3494,9 +3489,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008A854);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008A8AC);
 
-float func_0008A954(void *arg0, void *arg1) {
-    vec4 *a = (vec4 *) arg0;
-    vec4 *b = (vec4 *) arg1;
+float func_0008A954(vec4 *a, vec4 *b) {
     return (a->x * b->x) + (a->y * b->y) + (a->z * b->z) + (a->w * b->w);
 }
 
@@ -3652,8 +3645,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008D878);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000AC144(void *arg0_) {
-    struct PafThreadObj *arg0 = (struct PafThreadObj *) arg0_;
+void func_000AC144(struct PafThreadObj *arg0) {
     arg0->vtable = &D_000DB0D8;
     if (arg0->unk80 == 0) {
 
@@ -3666,8 +3658,7 @@ void func_000AC144(void *arg0_) {
     func_000A8BE0((s32) arg0);
 }
 
-void func_0008D93C(struct Unk_func_0008D93C_0 *arg0_) {
-    struct PafThreadObj *arg0 = (struct PafThreadObj *) arg0_;
+void func_0008D93C(struct PafThreadObj *arg0) {
     arg0->vtable = &D_000DB0D8;
     if (arg0->unk80 == 0) {
 
@@ -3933,8 +3924,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", _ZN3paf7Surface4CopyEiRKNS_12Surfa
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000A9B48(void *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+void func_000A9B48(struct PafSurfaceObj *arg0) {
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -3962,8 +3952,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008F7F0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0008F824(struct Unk_func_0008F824_0 *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+s32 func_0008F824(struct PafSurfaceObj *arg0) {
     s32 var_v0;
 
     var_v0 = arg0->buf;
@@ -4101,8 +4090,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AA814);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AA8A8);
 
-void func_000AECC0(void *arg0_, s32 arg1) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+void func_000AECC0(struct PafSurfaceObj *arg0, s32 arg1) {
     s32 temp_a0;
 
     if (arg0->swizzle != 0) {
@@ -4134,8 +4122,7 @@ int paf::Surface::GetPageSize(int cxxp1, int cxxp2, ImageMode cxxp3, ImageOrder 
     return temp_s0 * var_s2;
 }
 
-s32 func_000AAA70(void *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+s32 func_000AAA70(struct PafSurfaceObj *arg0) {
     return (((s32) ((arg0->width << arg0->bppShift) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 
@@ -4147,8 +4134,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AADDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB080);
 
-s32 func_000AB130(void *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+s32 func_000AB130(struct PafSurfaceObj *arg0) {
     return arg0->pitch * (3 - arg0->unk20);
 }
 

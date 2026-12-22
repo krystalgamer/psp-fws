@@ -800,10 +800,10 @@ u8 *func_000BB08C(void *arg0) {
     s32 var_a2;
     u8 *var_v1;
 
-    temp_a3 = M2C_FIELD(arg0, s32 *, 4);
+    temp_a3 = ((struct PafFontCacheObj *) arg0)->unk4;
     var_a2 = 0;
     if (temp_a3 > 0) {
-        var_v1 = M2C_FIELD(arg0, u8 **, 0x2C);
+        var_v1 = ((struct PafFontCacheObj *) arg0)->buf2C;
 loop_2:
         var_a2 += 1;
         if (*var_v1 != 0) {
@@ -813,7 +813,7 @@ loop_2:
             }
             goto loop_2;
         }
-        M2C_FIELD(arg0, u16 *, 0x34) = (u16) (M2C_FIELD(arg0, u16 *, 0x34) + 1);
+        ((struct PafFontCacheObj *) arg0)->unk34 = (u16) (((struct PafFontCacheObj *) arg0)->unk34 + 1);
     } else {
 block_4:
         var_v1 = NULL;
@@ -900,20 +900,20 @@ s32 func_000BB228(void *arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((struct PafFontCacheObj *) arg0)->unk8;
     if (temp_v0 == 0) {
 
     } else {
-        temp_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x48);
-        M2C_FIELD(temp_v1, M2C_UNK (**)(s32, s32), 0x10)(M2C_FIELD(temp_v1, s32 *, 0), temp_v0);
+        temp_v1 = (void *) ((struct PafFontAllocHolder *) ((struct PafFontCacheObj *) arg0)->unk4)->ops;
+        ((struct PafFontAllocOps *) temp_v1)->freeFn(((struct PafFontAllocOps *) temp_v1)->ctx, temp_v0);
     }
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((struct PafFontCacheObj *) arg0)->unk8 = 0;
+    if (((struct PafFontCacheObj *) arg0)->unkC == 0) {
+        ((struct PafFontCacheObj *) arg0)->unkC = 0;
     } else {
-        temp_v1_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x48);
-        M2C_FIELD(temp_v1_2, M2C_UNK (**)(s32, s32), 0x10)(M2C_FIELD(temp_v1_2, s32 *, 0), M2C_FIELD(arg0, s32 *, 0xC));
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        temp_v1_2 = (void *) ((struct PafFontAllocHolder *) ((struct PafFontCacheObj *) arg0)->unk4)->ops;
+        ((struct PafFontAllocOps *) temp_v1_2)->freeFn(((struct PafFontAllocOps *) temp_v1_2)->ctx, ((struct PafFontCacheObj *) arg0)->unkC);
+        ((struct PafFontCacheObj *) arg0)->unkC = 0;
     }
     return 0;
 }
@@ -922,13 +922,13 @@ s32 func_000BB2A4(void *arg0) {
     s32 var_s2;
 
     var_s2 = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) > 0) {
+    if (((struct PafFontCacheObj *) arg0)->unk4 > 0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C((struct Obj_BA36C *) (M2C_FIELD(arg0, s32 *, 0x2C) + var_s1));
+            func_000BA36C((struct Obj_BA36C *) ((s32) ((struct PafFontCacheObj *) arg0)->buf2C + var_s1));
             var_s1 += 0x4C;
-        } while (var_s2 < M2C_FIELD(arg0, s32 *, 4));
+        } while (var_s2 < ((struct PafFontCacheObj *) arg0)->unk4);
     }
     return 0;
 }

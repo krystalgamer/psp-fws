@@ -4656,10 +4656,15 @@ struct PafSTextObj {
 };
 
 struct PafTextAppear {
-    u8 pad0[0x1C];
+    M2C_UNK *vtable;
+    u8 pad4[0x4];
+    M2C_UNK *vtable8;
+    u8 padC[0x10];
     struct PafSTextObj *stext;
     u8 owned;
-    u8 pad21[0x63];
+    u8 pad21[0x3];
+    struct PafAppearSubE0 *sub24;
+    u8 pad28[0x5C];
     s32 unk84;
 };
 
@@ -4902,10 +4907,42 @@ struct PSJSDomObj {
     M2C_UNK *vtable;
     u8 pad4[0x10];
     s32 val14;
-    u8 pad18[0x4];
+    s32 ctx18;
     struct PSJSRefObj *ref1C;
-    u8 pad20[0x4];
+    s32 data20;
     s32 val24;
+};
+
+#ifdef __cplusplus
+struct PafHandlerVt {
+    u8 pad0[0x18];
+    int (*v18)(void *, paf::PhEvent *);
+    int (*v1C)(void *, paf::PhEvent *);
+    int (*v20)(void *, paf::PhEvent *);
+    int (*v24)(void *, paf::PhEvent *);
+    int (*v28)(void *, paf::PhEvent *);
+    int (*v2C)(void *, paf::PhEvent *);
+    int (*v30)(void *, paf::PhEvent *);
+    int (*v34)(void *, paf::PhEvent *);
+    int (*v38)(void *, paf::PhEvent *);
+    int (*v3C)(void *, paf::PhEvent *);
+};
+
+struct PafHandlerVt200 {
+    u8 pad0[0x14 + LAYOUT_200_P4];
+    M2C_UNK (*v14)();
+};
+
+struct PafHandlerObj {
+    struct PafHandlerVt *vtable;
+    u8 pad4[0x10];
+    s32 mask14;
+};
+#endif
+
+struct PafEventFlags {
+    u8 pad0[0x4];
+    u32 flags4;
 };
 
 struct PafViewObj {
@@ -4933,8 +4970,284 @@ struct PafTimerOwner {
     struct PafTimerTarget *unk1C;
 };
 
+struct PafFontAllocOps {
+    s32 ctx;
+    u8 pad4[0xC];
+    M2C_UNK (*freeFn)(s32, s32);
+};
+
+struct PafFontAllocHolder {
+    u8 pad0[0x48];
+    struct PafFontAllocOps *ops;
+};
+
+struct PafFontCacheObj {
+    u8 pad0[0x4];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x1C];
+    u8 *buf2C;
+    u8 pad30[0x4];
+    u16 unk34;
+};
+
+struct PafMenuListVt {
+    u8 pad0[0x6C];
+    M2C_UNK (*v6C)(void **, s32, s32);
+    M2C_UNK (*v70)(void **, s32);
+    M2C_UNK (*v74)(void **, s32, s32);
+    u8 pad78[0x4];
+    M2C_UNK (*v7C)(void *, M2C_UNK, M2C_UNK, s32);
+    u8 pad80[0x38];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void **, M2C_UNK);
+};
+
+struct PafMenuListSub700 {
+    u8 pad0[0x1FE];
+    s8 unk1FE;
+    s8 unk1FF;
+};
+
+struct PafMenuListObj {
+    struct PafMenuListVt *vtable;
+    u8 pad4[0x32C];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+    u8 pad33C[0x8];
+    s32 unk344;
+    u8 pad348[0xC];
+    s32 unk354;
+    u8 pad358[0x4];
+    s32 unk35C;
+    u8 pad360[0x30];
+    struct PafMenuListObj *sub390;
+    u8 pad394[0x334];
+    s8 unk6C8;
+    u8 pad6C9[0x33];
+    void **sub6FC;
+    struct PafMenuListSub700 *sub700;
+};
+
+struct PafItemParam {
+    u8 pad0[0x8];
+    u32 flags8;
+    s32 unkC;
+};
+
+struct PafImeDictEntry {
+    u8 pad0[0x6];
+    u8 unk6;
+    u8 pad7[0x1];
+    u8 unk8;
+    u8 pad9[0x5];
+    u16 unkE;
+    u8 pad10[0x72];
+    u16 unk82;
+    u8 pad84[0x4];
+    u8 unk88;
+};
+
+struct PafImeDictObj {
+    struct PafImeDictEntry *ptr0;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 (*fnC)(s32, M2C_UNK);
+    u8 pad10[0x4];
+    struct PafImeDictEntry *sub14;
+    u8 pad18[0x1CA0];
+    u16 unk1CB8;
+    u8 pad1CBA[0x2C6];
+    s32 unk1F80;
+    u8 pad1F84[0x1AF0];
+    s32 unk3A74;
+    u8 pad3A78[0x1E8];
+    u16 unk3C60;
+};
+
+struct PafMallocState {
+    u8 pad0[0x354];
+    u32 hblks;
+    u8 pad358[0x10];
+    u32 hblkhd;
+    u32 arena;
+    u8 pad370[0x8];
+    u32 usmblks;
+};
+
+struct PafStreamFlags {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct PafWidgetFlags10 {
+    u8 pad0[0x10];
+    u32 flags10;
+};
+
+struct PafWidget80 {
+    u8 pad0[0x80];
+    s32 unk80;
+    u8 pad84[0xC];
+    s32 unk90;
+    u8 pad94[0x54];
+    float unkE8;
+};
+
+#ifdef __cplusplus
+struct PafWidgetVt50 {
+    u8 pad0[0x50];
+    void (*v50)(s32, vec4 const &);
+};
+#endif
+
+struct PafWidgetVt94 {
+    u8 pad0[0x94 + LAYOUT_200_P4];
+    M2C_UNK (*v94)(void **, M2C_UNK, u8 *);
+};
+
+struct PafDListNodeC {
+    struct PafDListNodeC *next;
+    struct PafDListNodeC *prev;
+    u8 pad8[0x4];
+    M2C_UNK *vtC;
+};
+
+struct PafAnimEntry {
+    s32 unk0;
+    s32 unk4;
+    u8 pad8[0xC];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x48];
+    s32 unk6C;
+};
+
+struct PafCmapHdr {
+    u8 pad0[0x5];
+    u8 unk5;
+};
+
+struct PafCmapObj {
+    u8 pad0[0x1C];
+    struct PafCmapHdr *hdr1C;
+    void *ptr20;
+    char *ptr24;
+};
+
+struct PafClockVtB8 {
+    u8 pad0[0xB8];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+};
+
+struct PafClockVtB8_200 {
+    u8 pad0[0xB8 + LAYOUT_200_P4];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+};
+
+struct PafClockObj {
+    u8 pad0[0x354];
+    s32 unk354;
+    s32 unk358;
+    u8 pad35C[0x6C];
+    void **sub3C8;
+};
+
 struct PafIvec4 {
     s32 x, y, z, w;
+};
+
+struct PafVec4F {
+    float x, y, z, w;
+};
+
+struct PafBox20 {
+    u8 pad0[0x20];
+    s32 x, y, z, w;
+};
+
+struct PafThreadObj {
+    u8 pad0[0x4];
+    s32 threadId;
+};
+
+struct PafVtable8 {
+    u8 pad0[0x8];
+    M2C_UNK (*v8)(void **);
+};
+
+struct PafEvFlagObj {
+    M2C_UNK *vtable;
+    u8 pad4[0x78];
+    s32 evflag;
+    u8 flag80;
+};
+
+struct PafSurfaceObj {
+    u8 pad0[0x8];
+    u32 unk8;
+    s32 unkC;
+    u8 pad10[0x8];
+    s32 width;
+    s32 height;
+    u8 pad20[0x4];
+    u8 flag24;
+    u8 pad25[0x1B];
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x8];
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    u8 pad68[0x10];
+    s32 unk78;
+};
+
+struct PafSurfLayout270 {
+    u8 pad0[0x20 + LAYOUT_270_M4];
+    s32 unk20;
+    u8 pad24[0x1C + LAYOUT_270_M8 - LAYOUT_270_M4];
+    s32 unk40;
+};
+
+struct PafSurfSema150 {
+    u8 pad0[0x18 + LAYOUT_150_P8];
+    s32 sema;
+};
+
+struct PafJpegState {
+    u8 pad0[0x3A];
+    s16 unk3A;
+};
+
+struct PafJpegDecObj {
+    u8 pad0[0x78];
+    void **holder78;
+    u8 pad7C[0x54];
+    M2C_UNK (*fnD0)(s32, s32);
+    u8 padD4[0x534];
+    s32 unk608;
+    u8 pad60C[0x778];
+    M2C_UNK (*fnD84)(void *);
+    M2C_UNK (*fnD88)(void *);
+    u8 padD8C[0x4];
+    M2C_UNK (*fnD90)(void *);
+    u8 padD94[0x4];
+    M2C_UNK (*fnD98)(void *);
+    M2C_UNK (*fnD9C)(void *, s32, s32, s32, s32);
+    u8 padDA0[0x14];
+    struct PafJpegState *stateDB4;
+    u8 padDB8[0x4];
+    s32 unkDBC;
+    s32 unkDC0;
 };
 
 struct PafAppearSubE0 {
@@ -9172,7 +9485,11 @@ s32 func_000B36D8(s32);
 M2C_UNK func_000B3E20(void *);
 s32 func_000B5D0C(s32, s32);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_000B6220(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
+#else
 s32 func_000B6220(void *arg0, s32 arg1, void *arg2);
+#endif
 #endif
 s32 func_000B6F50(u32 arg0);
 s32 func_000B77C4(s32 arg0);
@@ -10729,7 +11046,7 @@ s32 func_0010E364(void);
 u8 func_0010F1A0(void *arg0);
 void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 *arg1);
 #if FW_VERSION == 100
-void func_0010FA98(void *arg0, s32 arg1, float arg2);
+void func_0010FA98(struct PafXmAppear *arg0, s32 arg1, float arg2);
 #endif
 s32 func_0010FAFC(s32);
 #if FW_VERSION == 100
@@ -10739,10 +11056,10 @@ M2C_UNK func_0010FB50(s32);
 #endif
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
-void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3);
+void func_0011140C(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 #if FW_VERSION == 100
-void func_00111B94(void *arg0, void *arg1, s32 arg2, void *arg3);
+void func_00111B94(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00112AE8(M2C_UNK, M2C_UNK);
 void func_00112B40(void);
@@ -10753,13 +11070,13 @@ s32 func_001167FC(s32, s32);
 #if FW_VERSION == 100
 void func_00116858(char *p);
 void func_00116904(void *, s32);
-void func_001169D8(void *);
+void func_001169D8(struct PafFontCache *arg0);
 #else
 s32 func_00116858(s32);
 #endif
 void func_00116A60(struct Unk_func_00116A60_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_00116AA0(s32, s32);
+void func_00116AA0(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 #else
 s32 func_00116AA0(s32, s32);
 #endif

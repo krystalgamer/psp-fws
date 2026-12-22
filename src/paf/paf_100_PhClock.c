@@ -200,8 +200,8 @@ extern "C" s32 func_000840A4(void *c, s32 a, s32 b) {
 }
 
 s32 func_000840F8(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafClockObj *) arg0)->unk354;
+    *arg2 = ((struct PafClockObj *) arg0)->unk358;
     return 0;
 }
 #endif
@@ -218,16 +218,16 @@ INCLUDE_ASM("nonmatchings/paf_100_PhClock", _ZN3paf7PhClock9SetFormatEii);
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 s32 func_00084510(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafClockObj *) arg0)->unk354;
+    *arg2 = ((struct PafClockObj *) arg0)->unk358;
     return 0;
 }
 #endif
 
 #if FW_VERSION == 150
 s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafClockObj *) arg0)->unk354;
+    *arg2 = ((struct PafClockObj *) arg0)->unk358;
     return 0;
 }
 #endif
@@ -269,7 +269,7 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 
     temp_v0 = arg0->unk3CC;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0xB8 + LAYOUT_200_P4))(temp_v0, 0, 0);
+        ((struct PafClockVtB8_200 *) *temp_v0)->vB8(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }
@@ -280,9 +280,9 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x3C8);
+    temp_v0 = ((struct PafClockObj *) arg0)->sub3C8;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((struct PafClockVtB8 *) *temp_v0)->vB8(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }

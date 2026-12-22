@@ -13,10 +13,10 @@ s32 func_0005BD9C(void *arg0) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((struct PafWidgetFlags10 *) arg0)->flags10;
     var_a1 = 1;
     if (((temp_v0 >> 0x10) & 1) == 0) {
-        M2C_FIELD(arg0, u32 *, 0x10) = (u32) (temp_v0 | 0x10000);
+        ((struct PafWidgetFlags10 *) arg0)->flags10 = (u32) (temp_v0 | 0x10000);
         var_a1 = 0;
     }
     return var_a1;
@@ -26,10 +26,10 @@ s32 func_0005BDC8(void *arg0) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((struct PafWidgetFlags10 *) arg0)->flags10;
     var_a1 = 1;
     if ((temp_v0 >> 0x10) & 1) {
-        M2C_FIELD(arg0, u32 *, 0x10) = (u32) (temp_v0 & 0xFFFEFFFF);
+        ((struct PafWidgetFlags10 *) arg0)->flags10 = (u32) (temp_v0 & 0xFFFEFFFF);
         var_a1 = 0;
     }
     return var_a1;
@@ -393,7 +393,7 @@ void func_000452E0(struct Unk_func_000452E0_0 *arg0) {
     void **temp_a0;
 
     temp_a0 = arg0->unk8C;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, u8 *), (0x94 + LAYOUT_201_P4))(temp_a0, 0x12, &arg0->pad0[0x60]);
+    ((struct PafWidgetVt94 *) *temp_a0)->v94(temp_a0, 0x12, &arg0->pad0[0x60]);
 }
 
 extern "C" float func_00045310(char *p);
@@ -695,7 +695,7 @@ struct T_00045E0C; struct W_00045E0C;
 extern "C" void func_00045E0C(void *o, int a, int b, char *d) { d[0xF0] = 1; ((paf::PhWidget *)(o))->SetTimeout(2, 0.0f, 0, 0); }
 
 void func_00045E3C(s32 arg0, s32 arg1, void *arg2) {
-    M2C_FIELD(arg2, s32 *, 0x90) = 0;
+    ((struct PafWidget80 *) arg2)->unk90 = 0;
 }
 
 #if FW_VERSION == 100
@@ -863,7 +863,7 @@ extern "C" void func_0004648C(W4648C *a0, s32 a1, Obj4648C *a2) {
 void func_00046540(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg3, s32 *, 0x80);
+    temp_v0 = ((struct PafWidget80 *) arg3)->unk80;
     if (temp_v0 == 0) {
 
     } else {
@@ -1221,7 +1221,7 @@ void paf::MessageBox::SetColor(float r, float g, float b, float a) {
     if (p != 0) {
         vec4 color(r, g, b, a);
 
-        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x50)(p, color);
+        (*(struct PafWidgetVt50 **) p)->v50(p, color);
         ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
     }
 }
@@ -1249,7 +1249,7 @@ extern "C" void func_0004722C(char *p, float a, float b) {
 }
 
 void scePaf_09AC6844(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0xE8) = fparg0;
+    ((struct PafWidget80 *) arg0)->unkE8 = fparg0;
     func_0004540C(arg0);
 }
 
@@ -1708,7 +1708,7 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);

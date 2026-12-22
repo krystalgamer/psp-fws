@@ -52,8 +52,8 @@ void func_0002CCF4(PafRbNode **root, PafRbNode *node) {
 void func_0002F3E4(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    temp_v1 = ((struct PSJSDomObj *) arg0)->val14;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
     if (temp_v1 != 0) {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
@@ -63,9 +63,9 @@ void func_0002F3E4(void *arg0) {
 extern M2C_UNK D_001704C0;
 
 extern "C" void func_0002F434(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -742,16 +742,16 @@ extern M2C_UNK D_00170818;
 extern "C" void func_0003170C(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    temp_v1 = (s32) ((struct PSJSDomObj *) arg0)->ref1C;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_00170818;
     if (temp_v1 == 0) {
 
     } else {
         ((psjsstring_impl *) (temp_v1))->psjsstring_impl::DecRef();
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
@@ -764,16 +764,16 @@ extern "C" void func_00031784(void *arg0);
 void func_00031784(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    temp_v1 = (s32) ((struct PSJSDomObj *) arg0)->ref1C;
+    ((struct PSJSDomObj *) arg0)->vtable = &D_00170818;
     if (temp_v1 == 0) {
 
     } else {
         ((psjsstring_impl *)temp_v1)->DecRef();
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
+    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
+    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
+        ((PSJSValueImpl *)(((struct PSJSDomObj *) arg0)->val14))->DecRef();
     }
     ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -1310,7 +1310,7 @@ s32 func_00030334(s32 *arg0, s32 arg1) {
         temp_v0_2 = func_000331AC(temp_v0 + 8);
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            M2C_FIELD(temp_v0_2, s32 *, 4) = arg1;
+            ((struct PSJSVec *) temp_v0_2)->count = arg1;
         }
     }
     return var_v1;
@@ -1343,8 +1343,8 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
         temp_v0_2 = func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            M2C_FIELD(var_v1, s32 *, 4) = 3;
-            M2C_FIELD(var_v1, s32 *, 8) = arg1;
+            ((struct PSJSVec *) var_v1)->count = 3;
+            ((struct PSJSVec *) var_v1)->cap = arg1;
         }
     }
     return var_v1;

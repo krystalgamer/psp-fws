@@ -14,8 +14,8 @@ s32 func_0008469C(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x330) != 0) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 0x35C);
+    if (((struct PafMenuListObj *) arg0)->unk330 != 0) {
+        var_v1 = ((struct PafMenuListObj *) arg0)->unk35C;
     }
     return var_v1;
 }
@@ -196,8 +196,8 @@ void func_000DE328(void **arg0, s32 arg1, void **arg2) {
     if (func_0008469C(arg2) != 0) {
 
     } else {
-        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK), 0xBC)(arg0, 1);
-        M2C_FIELD(*arg2, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(arg2, 0, 0);
+        ((struct PafMenuListVt *) *arg0)->vBC(arg0, 1);
+        ((struct PafMenuListVt *) *arg2)->vB8(arg2, 0, 0);
     }
 }
 #else
@@ -227,7 +227,7 @@ void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000DE418(s32 arg0, void *arg1, s32 arg2) {
-    func_000DE1C0(arg2, M2C_FIELD(arg1, s32 *, 0xC));
+    func_000DE1C0(arg2, ((struct PafItemParam *) arg1)->unkC);
 }
 
 #if FW_VERSION == 100
@@ -563,7 +563,7 @@ s32 func_00085428(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0xE) {
         var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x354) = arg2;
+        ((struct PafMenuListObj *) arg0)->unk354 = arg2;
         func_00086FB8((s32) arg0);
         var_v0 = 0;
     }
@@ -2456,7 +2456,7 @@ void func_00088810(void *arg0) {
     var_a1 = 3;
     do {
         var_a1 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0x338) = (s32) M2C_FIELD(M2C_FIELD(var_a0, void **, 0x390), s32 *, 0x344);
+        ((struct PafMenuListObj *) var_a0)->unk338 = (s32) ((struct PafMenuListObj *) var_a0)->sub390->unk344;
         var_a0 += 4;
     } while (var_a1 >= 0);
 }
@@ -2480,8 +2480,8 @@ void func_000E2878(void *arg0) {
     var_s1 = 3;
     var_s0 = arg0;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x390);
-        temp_a1 = M2C_FIELD(var_s0, s32 *, 0x338);
+        temp_a0 = (s32) ((struct PafMenuListObj *) var_s0)->sub390;
+        temp_a1 = ((struct PafMenuListObj *) var_s0)->unk338;
         var_s1 -= 1;
         var_s0 += 4;
         ((paf::PhSpin *) (temp_a0))->paf::PhSpin::SetSelected((int) (temp_a1));
@@ -2629,10 +2629,10 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2B1C);
 #endif
 
 void func_000E2D44(s32 arg0, void *arg1, s32 arg2) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((struct PafItemParam *) arg1)->flags8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 0) != -1) {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        ((struct PafItemParam *) arg1)->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
     }
@@ -2726,7 +2726,7 @@ void func_000E2F88(s32 arg0, void *arg1, s32 arg2) {
     if (func_0008887C(arg2, 0) == 0) {
 
     } else {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        ((struct PafItemParam *) arg1)->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
@@ -2739,7 +2739,7 @@ void func_000E2FFC(s32 arg0, void *arg1, s32 arg2) {
     if (func_0008887C(arg2, 1) == 0) {
 
     } else {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        ((struct PafItemParam *) arg1)->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
@@ -2748,7 +2748,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2FFC);
 #endif
 
 void func_000E3070(s32 arg0, void *arg1, s32 arg2) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((struct PafItemParam *) arg1)->flags8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 2) != -1) {
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));

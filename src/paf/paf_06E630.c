@@ -210,7 +210,7 @@ extern "C" void func_000C74DC(char *t) {
 }
 
 void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x14 + LAYOUT_200_P4))();
+    ((struct PafHandlerVt200 *) *arg0)->v14();
 }
 
 int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
@@ -223,27 +223,27 @@ int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
         return 0;
     }
     u16 ev = ty;
-    switch (ev & M2C_FIELD(this, s32 *, 0x14)) {
+    switch (ev & ((struct PafHandlerObj *) this)->mask14) {
     case 0x10:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x18)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v18(this, e);
         break;
     case 0x20:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x1C)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v1C(this, e);
         break;
     case 0x40:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x20)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v20(this, e);
         break;
     case 0x80:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x24)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v24(this, e);
         break;
     case 0x100:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x34)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v34(this, e);
         break;
     case 0x200:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x38)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v38(this, e);
         break;
     case 0x400:
-        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x3C)(this, e);
+        r = ((struct PafHandlerObj *) this)->vtable->v3C(this, e);
         break;
     }
     if ((e->type >> 16) & 1) {
@@ -255,13 +255,13 @@ int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {
     case 0x81:
-        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x30)(this, e);
+        ((struct PafHandlerObj *) this)->vtable->v30(this, e);
         return 1;
     case 0x82:
-        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x2C)(this, e);
+        ((struct PafHandlerObj *) this)->vtable->v2C(this, e);
         return 1;
     case 0x83:
-        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x28)(this, e);
+        ((struct PafHandlerObj *) this)->vtable->v28(this, e);
         return 1;
     }
     return -1;
@@ -369,9 +369,9 @@ s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* cxxp1) {
     u32 temp_a0;
 
     ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x1000B, (paf::PhEvent*) (arg1));
-    temp_a0 = M2C_FIELD(arg1, u32 *, 4);
+    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
     if ((temp_a0 >> 0x10) & 1) {
-        M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x40000);
+        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x40000);
     }
     return 1;
 }
@@ -415,9 +415,9 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
     u32 temp_a0;
 
     ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x2000E, (paf::PhEvent*) (arg1));
-    temp_a0 = M2C_FIELD(arg1, u32 *, 4);
+    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
     if ((temp_a0 >> 0x10) & 1) {
-        M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
     }
     return 1;
 }
@@ -428,9 +428,9 @@ int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
     u32 temp_a0;
 
     ((paf::PhHandler *)self)->DoCallBack(0x20000, (paf::PhEvent *)arg1);
-    temp_a0 = M2C_FIELD(arg1, u32 *, 4);
+    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
     if ((temp_a0 >> 0x10) & 1) {
-        M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
     }
     return 1;
 }

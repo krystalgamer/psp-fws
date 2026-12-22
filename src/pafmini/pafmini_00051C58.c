@@ -316,7 +316,7 @@ extern "C" const float D_000D8174;
 #if FW_VERSION == 100
 int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
-    M2C_FIELD(*(void **) this, int (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, int), 0xAC)(this, &tex, 2);
+    (*(struct PafWidgetVt50 **) this)->vAC(this, &tex, 2);
     if (tex.ptr != 0) {
         ((paf::PhWidget *) this)->SetStyle(2, 0xD, true);
         float a = D_000D8174;
@@ -411,11 +411,11 @@ extern "C" void func_0006D418(void *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D82C0;
+    temp_v1 = ((struct PafSurfHolder34 *) arg0)->sub34;
+    ((struct PafSurfHolder34 *) arg0)->vtable = &D_000D82C0;
     if (temp_v1 != NULL) {
-        temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
-        M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
+        temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1;
+        ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0;
         if (temp_v0 <= 0) {
             register void **vt __asm__("$2") = *(void ***) temp_v1; /* stand-in */
             ((void (*)(void *)) vt[1])(temp_v1);
@@ -587,18 +587,18 @@ void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     float fparg0 = (float) cxxp1;
     float fparg1 = (float) cxxp2;
     float fparg2 = (float) cxxp3;
-    M2C_FIELD(arg0, float *, 0x330) = fparg0;
-    M2C_FIELD(arg0, float *, 0x334) = fparg1;
+    ((struct PafSpinObj *) arg0)->f330 = fparg0;
+    ((struct PafSpinObj *) arg0)->f334 = fparg1;
     if (fparg2 > 0.0f) {
-        M2C_FIELD(arg0, float *, 0x338) = fparg2;
+        ((struct PafSpinObj *) arg0)->f338 = fparg2;
     }
     func_00056EE8((s32) arg0);
 }
 
 void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
-    *arg1 = M2C_FIELD(arg0, float *, 0x330);
-    *arg2 = M2C_FIELD(arg0, float *, 0x334);
-    *arg3 = M2C_FIELD(arg0, float *, 0x338);
+    *arg1 = ((struct PafSpinObj *) arg0)->f330;
+    *arg2 = ((struct PafSpinObj *) arg0)->f334;
+    *arg3 = ((struct PafSpinObj *) arg0)->f338;
 }
 
 #if FW_VERSION == 100

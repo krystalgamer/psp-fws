@@ -406,7 +406,7 @@ extern "C" s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2) {
     func_00077930(arg0, arg1, arg2);
     switch (arg1) {
     case 14:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
+        ((struct PafMenuListObj *) arg0)->vtable->v7C((void *) arg0, 0xA, 0xE, arg2 & ~0xF0);
         func_00063994(arg0);
         break;
     }
@@ -444,8 +444,8 @@ void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3
     if ((arg1 & 0xFFFF) != 0xA) {
         ((s32 (*)(s32, s32, s32, s32)) func_00077A78)((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x68)(temp_v0, arg2, arg3);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v68(temp_v0, arg2, arg3);
     }
 }
 
@@ -455,8 +455,8 @@ void func_00062968(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, s32 arg
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00077D2C((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x6C)(temp_v0, arg2, arg3);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v6C(temp_v0, arg2, arg3);
     }
 }
 
@@ -466,8 +466,8 @@ void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2) {
     if ((arg1 & 0xFFFF) != 0xA) {
         ((s32 (*)(s32, s32, s32)) func_00077FE0)((s32) arg0, arg1, arg2);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32), 0x70)(temp_v0, arg2);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v70(temp_v0, arg2);
     }
 }
 
@@ -477,8 +477,8 @@ void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00078290((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x74)(temp_v0, arg2, arg3);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v74(temp_v0, arg2, arg3);
     }
 }
 
@@ -488,8 +488,8 @@ s32 func_00062A48(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
     if ((arg2 & 0xFFFF) != 0xA) {
         return func_00078544((s32) arg0, arg1, arg2);
     }
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-    return M2C_FIELD(*temp_v0, s32 (**)(void **, s32, s32), 0xA8)(temp_v0, arg1, 0);
+    temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+    return ((struct PafMenuListVt *) *temp_v0)->vA8(temp_v0, arg1, 0);
 }
 
 s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
@@ -498,8 +498,8 @@ s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
     if ((arg2 & 0xFFFF) != 0xA) {
         return func_00078838_v100((s32) arg0, arg1, arg2);
     }
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-    return M2C_FIELD(*temp_v0, s32 (**)(void **, s32, s32), 0xB0)(temp_v0, arg1, 0);
+    temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+    return ((struct PafMenuListVt *) *temp_v0)->vB0(temp_v0, arg1, 0);
 }
 
 extern "C" void func_0007B2BC(PhMenuList100 *self, const vec4 &sz) {

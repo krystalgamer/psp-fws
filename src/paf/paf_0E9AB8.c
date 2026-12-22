@@ -364,7 +364,7 @@ s32 func_00091BD4(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0x32) {
         var_v0 = func_0008B9EC(arg0, arg1, temp_a4);
     } else {
-        M2C_FIELD(arg0, s8 *, 0x6C8) = (s8) temp_a4;
+        ((struct PafMenuListObj *) arg0)->unk6C8 = (s8) temp_a4;
         func_00092C78(arg0);
         var_v0 = 0;
     }
@@ -421,7 +421,7 @@ s32 func_000EA314(s32 arg0_, s32 arg1, s32 arg2) {
     if (arg1 != 0xE) {
 
     } else {
-        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
+        ((struct PafMenuListVt *) *arg0)->v7C((void *) arg0, 0xA, 0xE, arg2 & ~0xF0);
         func_000EB508(arg0);
     }
     return 0;
@@ -438,13 +438,13 @@ s32 func_000EA314(s32 arg0, s32 arg1, s32 arg2) {
     func_0008B9EC(arg0, arg1, arg2);
     switch (arg1) {                                 /* irregular */
     case 48:
-        temp_v0 = M2C_FIELD(arg0, struct Unk_scePaf_86B41BA3_0 **, 0x700);
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        temp_v0 = (struct Unk_scePaf_86B41BA3_0 *) ((struct PafMenuListObj *) arg0)->sub700;
+        ((struct PafMenuListSub700 *) temp_v0)->unk1FE = 0;
+        ((struct PafMenuListSub700 *) temp_v0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
         break;
     case 14:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
+        ((struct PafMenuListObj *) arg0)->vtable->v7C((void *) arg0, 0xA, 0xE, arg2 & ~0xF0);
         func_000EB508(arg0);
         break;
     }
@@ -511,7 +511,7 @@ void func_000EA4DC(struct Unk_func_000EA4DC_0 *arg0, s32 arg1, s32 arg2, s32 arg
         func_0008BDE8((s32) arg0, arg1, arg2, arg3);
     } else {
         temp_v0 = arg0->unk700;
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x6C)(temp_v0, arg2, arg3);
+        ((struct PafMenuListVt *) *temp_v0)->v6C(temp_v0, arg2, arg3);
     }
 }
 #endif
@@ -523,8 +523,8 @@ void func_000EA4DC(struct Unk_func_000EA4DC_0 *arg0, s32 arg1, s32 arg2, s32 arg
     if ((arg1 & 0xFFFF) != 0xA) {
         func_0008BDE8((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x6C)(temp_v0, arg2, arg3);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v6C(temp_v0, arg2, arg3);
     }
 }
 #endif
@@ -554,7 +554,7 @@ void func_000EA528(struct Unk_func_000EA528_0 *arg0, s32 arg1, s32 arg2) {
         func_0008C09C((s32) arg0, arg1, arg2);
     } else {
         temp_v0 = arg0->unk700;
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32), 0x70)(temp_v0, arg2);
+        ((struct PafMenuListVt *) *temp_v0)->v70(temp_v0, arg2);
     }
 }
 #endif
@@ -566,8 +566,8 @@ void func_000EA528(struct Unk_func_000EA528_0 *arg0, s32 arg1, s32 arg2) {
     if ((arg1 & 0xFFFF) != 0xA) {
         ((s32 (*)(s32, s32, s32)) func_0008C09C)((s32) arg0, arg1, arg2);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32), 0x70)(temp_v0, arg2);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v70(temp_v0, arg2);
     }
 }
 #endif
@@ -597,7 +597,7 @@ void func_000EA570(struct Unk_func_000EA570_0 *arg0, s32 arg1, s32 arg2, s32 arg
         func_0008C34C((s32) arg0, arg1, arg2, arg3);
     } else {
         temp_v0 = arg0->unk700;
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x74)(temp_v0, arg2, arg3);
+        ((struct PafMenuListVt *) *temp_v0)->v74(temp_v0, arg2, arg3);
     }
 }
 #endif
@@ -609,8 +609,8 @@ void func_000EA570(struct Unk_func_000EA570_0 *arg0, s32 arg1, s32 arg2, s32 arg
     if ((arg1 & 0xFFFF) != 0xA) {
         func_0008C34C((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x74)(temp_v0, arg2, arg3);
+        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        ((struct PafMenuListVt *) *temp_v0)->v74(temp_v0, arg2, arg3);
     }
 }
 #endif
