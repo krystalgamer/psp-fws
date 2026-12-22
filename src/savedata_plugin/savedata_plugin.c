@@ -457,6 +457,7 @@ struct Sd064C {
 
 extern "C" {
 s32 func_00011840(void *);
+void func_0001130C(void *, const char *);
 }
 
 extern "C" s32 func_0000064C(Sd064C *self) {
@@ -691,32 +692,30 @@ s32 func_0000094C(void *arg0) {
 #if FW_VERSION < 201
 // symbol: func_0001130C
 
-extern "C" void *func_0001130C(void *self_raw, const char *s) {
-    VStr *self = (VStr *)self_raw;
+VStr &VStr::Assign(const char *s) {
     s32 n = 0;
     if (s != 0) {
         n = sce_paf_private_strlen(s);
     }
-    return &self->Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_00000890(void *self_raw, const char *s, s32 n) {
-    VStr *self = (VStr *)self_raw;
-    if (self->buf != &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
     }
     if (s != NULL && *s != 0) {
-        self->buf = (char *) sce_paf_private_malloc2(n + 1);
-        self->len = n;
-        sce_paf_private_memcpy(self->buf, (void *) s, n);
-        self->buf[n] = 0;
-        return self;
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
     }
-    self->buf = &PRX_ZERO;
-    self->len = 0;
-    return self;
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
 }
 #endif
 

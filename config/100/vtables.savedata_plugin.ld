@@ -29,3 +29,17 @@ _ZTVN3paf7PhEventE = 0x00021018;
 /* libgcc 64-bit signed division (savedata_plugin_divdi3.c) under its libcall name */
 __divdi3 = func_00020568;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_ = func_00005A64;
+func_00010C38 = _ZN5VList5ClearEv;
+func_00009EC0 = _ZN14Class_000224F84InitEv;
+_ZN14Class_000224F85ClearEv = func_0000D214;
+func_00011ED4 = _ZN14Class_000212C011LoadTextureEv;
+_ZN14Class_000225604InitEv = func_0000F50C;
+_ZN14Class_00021DA84InitEv = func_00004048;
+_ZN14Class_000213407ReleaseEv = func_00011C78;
+_ZN14Class_000226D04InitEv = func_00011834;
+_ZN14Class_000224884InitEv = func_0000ABBC;
+func_000111F8 = _ZN12Arr_000111805ClearEv;
+func_0001130C = _ZN4VStr6AssignEPKc;
+func_00000890 = _ZN4VStr6AssignEPKci;
+func_000190E0 = _ZN9VStrArray7ReserveEi;
+_ZN9VStrArray14ReserveAtLeastEi = func_0001717C;

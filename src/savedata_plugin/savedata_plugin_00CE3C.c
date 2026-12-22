@@ -615,14 +615,13 @@ Class_000224F8::~Class_000224F8() {
 #if FW_VERSION < 150
 // symbol: func_00009EC0
 
-extern "C" void func_00009EC0(s32 self_raw) {
-    Class_000224F8 *self = (Class_000224F8 *)self_raw;
-    self->unk4 = 0;
-    self->unk5 = 0;
-    self->unk8 = 0;
-    self->unkC = 0;
-    self->unk10 = 0;
-    self->unk14 = 0;
+void Class_000224F8::Init() {
+    unk4 = 0;
+    unk5 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
 }
 #endif
 

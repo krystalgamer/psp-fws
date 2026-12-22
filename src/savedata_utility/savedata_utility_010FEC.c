@@ -356,18 +356,17 @@ SuMem_00011F6C::~SuMem_00011F6C() {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00011FAC(void *self_raw) {
-    SuMem_00011F6C *self = (SuMem_00011F6C *)self_raw;
-    VArrElem *p = (VArrElem *) self->unk0;
+void SuMem_00011F6C::Clear() {
+    VArrElem *p = (VArrElem *) this->unk0;
 
     if (p != NULL) {
-        for (s32 i = 0; i < self->unk4; i++) {
+        for (s32 i = 0; i < this->unk4; i++) {
             p[i].~VArrElem();
         }
         sce_paf_private_free2(p);
-        self->unk0 = NULL;
-        self->unk4 = 0;
-        self->unk8 = 0;
+        this->unk0 = NULL;
+        this->unk4 = 0;
+        this->unk8 = 0;
     }
 }
 #else
