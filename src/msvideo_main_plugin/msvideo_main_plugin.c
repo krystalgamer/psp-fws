@@ -1997,7 +1997,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B074);
 
 #if FW_VERSION < 350
 void func_0000B0D4(void *arg0, s32 arg1) {
-    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (((MsVideoMainObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (&D_000AE208))));
+    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (((MsVideoMainObj *)arg0)->unk04))->paf::View::GetString((char const*) (&D_000AE208))));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B0D4);
@@ -2005,7 +2005,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B0D4);
 
 #if FW_VERSION < 350
 void func_0000B120(void *arg0, s32 arg1) {
-    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (((MsVideoMainObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (&D_000AE224))));
+    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (((MsVideoMainObj *)arg0)->unk04))->paf::View::GetString((char const*) (&D_000AE224))));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B120);

@@ -608,9 +608,9 @@ s32 func_0001CABC(void *arg0, s32 arg1) {
 
     temp_v0 = func_00021F54(arg1);
     var_v1 = 0;
-    ((VideoMainObj *)arg0)->unk08.s = temp_v0;
+    ((VideoMainObj *)arg0)->unk08 = temp_v0;
     if (temp_v0 == 0) {
-        var_v1 = ((VideoMainObj *)arg0)->unk04.s;
+        var_v1 = ((VideoMainObj *)arg0)->unk04;
     }
     return var_v1;
 }

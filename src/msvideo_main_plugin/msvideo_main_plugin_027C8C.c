@@ -672,15 +672,15 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CE1C);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CEF4);
 
 paf::SurfaceRCPtr<paf::Surface> func_0002CF88(void *arg1, const char *arg2) {
-    return ((paf::View *)((MsVideoMainObj *)arg1)->unk04.s)->GetTexture(arg2);
+    return ((paf::View *)((MsVideoMainObj *)arg1)->unk04)->GetTexture(arg2);
 }
 
 void func_0002CFB4(void *arg0, s32 arg1) {
-    ((MsVideoMainVt *)((MsVideoMainObj *)arg0)->unk08.p)->fn30(arg1);
+    ((MsVideoMainVt *)(void *)((MsVideoMainObj *)arg0)->unk08)->fn30(arg1);
 }
 
 void func_0002CFD8(void *arg0, s32 arg1) {
-    ((MsVideoMainVt *)((MsVideoMainObj *)arg0)->unk08.p)->fn34(arg1);
+    ((MsVideoMainVt *)(void *)((MsVideoMainObj *)arg0)->unk08)->fn34(arg1);
 }
 #endif
 
@@ -692,7 +692,7 @@ void func_0002B460(void) {
 
     temp_v0 = func_0002AFEC();
     if (temp_v0 != NULL) {
-        scePaf_C9686A21(((MsVideoMainObj *)temp_v0)->unk04.s);
+        scePaf_C9686A21(((MsVideoMainObj *)temp_v0)->unk04);
     }
 }
 #endif
@@ -1173,9 +1173,9 @@ void func_0002CC5C(void *arg0) {
     temp_v0 = ((void *) paf::Framework::Instance());
     temp_a0 = ((PafFrameworkBytes *)temp_v0)->u94;
     ((PafFrameworkBytes *)temp_v0)->u94 = 1U;
-    ((MsVideoMainBytes *)arg0)->u04 = temp_a0;
-    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) ((MsVideoMainBytes *)arg0)->u04;
-    ((MsVideoMainBytes *)arg0)->u05 = (u8) ((MsVideoMainBytes *)arg0)->u04;
+    ((MsVideoMainFlags *)arg0)->unk04 = temp_a0;
+    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
+    ((MsVideoMainFlags *)arg0)->unk05 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
 }
 #else
 void func_0002CC5C(void *arg0) {
@@ -1186,9 +1186,9 @@ void func_0002CC5C(void *arg0) {
     temp_v0 = ((void *) paf::Framework::Instance());
     temp_a0 = ((PafFrameworkBytes *)temp_v0)->u94;
     ((PafFrameworkBytes *)temp_v0)->u94 = 1U;
-    ((MsVideoMainBytes *)arg0)->u04 = temp_a0;
-    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) ((MsVideoMainBytes *)arg0)->u04;
-    ((MsVideoMainBytes *)arg0)->u05 = (u8) ((MsVideoMainBytes *)arg0)->u04;
+    ((MsVideoMainFlags *)arg0)->unk04 = temp_a0;
+    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
+    ((MsVideoMainFlags *)arg0)->unk05 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
 }
 #endif
 

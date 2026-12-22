@@ -32,7 +32,7 @@ typedef struct VideoMainVt {
     u8 pad0[0x4];
     M2C_UNK (*fn04)(M2C_UNK);
     M2C_UNK (*fn08)(M2C_UNK);
-    union { s32 (*fn_vp)(void **); M2C_UNK (*fn_vpi)(void **, M2C_UNK, s32); } fn0C;
+    void *fn0C;
     u8 pad10[0x10];
     M2C_UNK (*fn20)(void **);
     M2C_UNK (*fn24)(void **, M2C_UNK, s32);
@@ -53,49 +53,86 @@ typedef struct VideoMainVt {
     M2C_UNK (*fn100)(void **, void **);
 } VideoMainVt;
 
+typedef struct VideoMainFlags {
+    u8 unk00;
+    u8 unk01;
+    u8 pad2[0x3];
+    s8 unk05;
+    u8 unk06;
+    u8 pad7[0x1];
+    u8 unk08;
+    u8 pad9[0x3];
+    u8 unk0C;
+    u8 unk0D;
+    u8 padE[0x2];
+    u8 unk10;
+    u8 pad11[0xF];
+    u8 unk20;
+    u8 pad21[0xD];
+    u8 unk2E;
+    u8 pad2F[0x6];
+    u8 unk35;
+    u8 pad36[0x1];
+    u8 unk37;
+    u8 pad38[0x1];
+    s8 unk39;
+    u8 pad3A[0xE];
+    s8 unk48;
+    u8 pad49[0xF];
+    s8 unk58;
+    u8 pad59[0x3];
+    s8 unk5C;
+    u8 pad5D[0x63];
+    u8 unkC0;
+} VideoMainFlags;
+
 typedef struct VideoMainObj {
-    union { s32 s; void *p; M2C_UNK *u; } unk00;
-    union { s32 s; void *p; } unk04;
-    union { s32 s; void **pp; } unk08;
-    union { s32 s; void *p; } unk0C;
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
     u8 pad10[0x8];
     void *unk18;
     s32 unk1C;
-    union { s32 s; void *p; } unk20;
-    union { s32 s; void *p; } unk24;
-    union { s32 s; s32 *sp; } unk28;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
     s32 unk2C;
-    union { s32 s; void *p; } unk30;
+    s32 unk30;
     s32 unk34;
-    union { s32 s; void *p; } unk38;
+    s32 unk38;
     u8 pad3C[0x4];
     void *unk40;
-    union { s32 s; void **pp; } unk44;
+    s32 unk44;
     s32 unk48;
-    union { s32 s; void **pp; } unk4C;
-    union { s32 s; void **pp; } unk50;
+    s32 unk4C;
+    s32 unk50;
     s32 unk54;
     s32 unk58;
     s32 unk5C;
-    union { s32 s; void *p; } unk60;
+    s32 unk60;
     s32 unk64;
     void *unk68;
     u8 pad6C[0x4];
-    union { void *p; void **pp; } unk70;
+    void *unk70;
     void **unk74;
     u8 pad78[0x4];
     s32 unk7C;
     u8 pad80[0x8];
     s32 unk88;
-    union { s32 s; void *p; } unk8C;
-    u8 pad90[0xC];
-    union { s32 s; void *p; } unk9C;
+    s32 unk8C;
+    u8 pad90[0x4];
+    u8 unk94;
+    u8 pad95;
+    u8 unk96;
+    u8 pad97[0x5];
+    s32 unk9C;
     u8 padA0[0x4];
     void *unkA4;
     u8 padA8[0x4];
     s32 unkAC;
     u8 padB0[0x4];
-    union { s32 s; void **pp; } unkB4;
+    s32 unkB4;
     u8 padB8[0x8];
     s32 unkC0;
     u8 padC4[0x38];
@@ -111,9 +148,16 @@ typedef struct VideoMainObj {
     s32 unk178;
     u8 pad17C[0x4];
     s32 unk180;
-    u8 pad184[0x180];
+    u8 pad184[0x3C];
+    u8 unk1C0;
+    u8 pad1C1[0x3C];
+    u8 unk1FD;
+    s8 unk1FE;
+    u8 pad1FF[0x105];
     s32 unk304;
-    u8 pad308[0x1D0];
+    u8 pad308[0x30];
+    u8 unk338;
+    u8 pad339[0x19F];
     s32 unk4D8;
     u8 pad4DC[0x44];
     u32 unk520;
@@ -125,7 +169,9 @@ typedef struct VideoMainObj {
     void **unkA08;
     u8 padA0C[0x2C];
     s32 unkA38;
-    u8 padA3C[0x64];
+    u8 padA3C[0x60];
+    s8 unkA9C;
+    u8 padA9D[3];
     s32 unkAA0;
     u8 padAA4[0x170];
     s32 unkC14;
@@ -134,7 +180,12 @@ typedef struct VideoMainObj {
     u8 padC34[0x63C];
     s32 unk1270;
     s32 unk1274;
-    u8 pad1278[0x50];
+    u8 pad1278[0x8];
+    u8 unk1280;
+    u8 unk1281;
+    u8 pad1282[0xE];
+    s8 unk1290;
+    u8 pad1291[0x37];
     s32 unk12C8;
     s32 unk12CC;
     s32 unk12D0;
@@ -157,57 +208,6 @@ typedef struct VideoMainObj {
     s32 unk1358;
     s32 unk135C;
 } VideoMainObj;
-
-typedef struct VideoMainBytes {
-    u8 u00;
-    u8 u01;
-    u8 pad2[0x3];
-    s8 s05;
-    u8 u06;
-    u8 pad7[0x1];
-    u8 u08;
-    u8 pad9[0x3];
-    u8 u0C;
-    u8 u0D;
-    u8 padE[0x2];
-    u8 u10;
-    u8 pad11[0xF];
-    u8 u20;
-    u8 pad21[0xD];
-    u8 u2E;
-    u8 pad2F[0x6];
-    u8 u35;
-    u8 pad36[0x1];
-    u8 u37;
-    u8 pad38[0x1];
-    s8 s39;
-    u8 pad3A[0xE];
-    s8 s48;
-    u8 pad49[0xF];
-    s8 s58;
-    u8 pad59[0x3];
-    s8 s5C;
-    u8 pad5D[0x37];
-    union { s8 s; u8 u; } b94;
-    u8 pad95[0x1];
-    union { s8 s; u8 u; } b96;
-    u8 pad97[0x29];
-    u8 uC0;
-    u8 padC1[0xFF];
-    u8 u1C0;
-    u8 pad1C1[0x3C];
-    union { s8 s; u8 u; } b1FD;
-    s8 s1FE;
-    u8 pad1FF[0x139];
-    u8 u338;
-    u8 pad339[0x763];
-    s8 sA9C;
-    u8 padA9D[0x7E3];
-    union { s8 s; u8 u; } b1280;
-    u8 u1281;
-    u8 pad1282[0xE];
-    s8 s1290;
-} VideoMainBytes;
 
 typedef struct VideoMainVer128 {
     u8 pad0[0x128];
@@ -300,15 +300,24 @@ typedef struct MsVideoMainVt {
     M2C_UNK (*fnA0)();
 } MsVideoMainVt;
 
+typedef struct MsVideoMainFlags {
+    u8 pad0[0x4];
+    u8 unk04;
+    u8 unk05;
+    u8 pad6[0x2];
+    u8 unk08;
+    u8 unk09;
+} MsVideoMainFlags;
+
 typedef struct MsVideoMainObj {
-    union { s32 s; u32 u; M2C_UNK *m; } unk00;
-    union { s32 s; u32 u; } unk04;
-    union { s32 s; u32 u; void *p; } unk08;
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
     s32 unk0C;
     s32 unk10;
-    union { s32 s; s32 *sp; void *p; } unk14;
-    union { s32 s; u32 u; } unk18;
-    union { s32 s; void *p; } unk1C;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
     s32 unk20;
     s32 unk24;
     u8 pad28[0x8];
@@ -316,7 +325,7 @@ typedef struct MsVideoMainObj {
     s32 unk34;
     s32 unk38;
     s32 unk3C;
-    union { s32 s; u32 u; } unk40;
+    u32 unk40;
     s32 unk44;
     s32 unk48;
     s32 unk4C;
@@ -324,7 +333,13 @@ typedef struct MsVideoMainObj {
     u8 pad54[0x4];
     s32 unk58;
     s32 unk5C;
-    u8 pad60[0x18];
+    u8 pad60[0x5];
+    s8 unk65;
+    u8 pad66[0xE];
+    u8 unk74;
+    u8 unk75;
+    u8 unk76;
+    u8 unk77;
     s32 unk78;
     s32 unk7C;
     u8 pad80[0x4];
@@ -332,16 +347,21 @@ typedef struct MsVideoMainObj {
     s32 unk88;
     void *unk8C;
     s32 unk90;
-    u8 pad94[0x4];
+    u8 unk94;
+    u8 pad95[0x3];
     s32 unk98;
     s32 unk9C;
     void *unkA0;
     void *unkA4;
     u8 padA8[0x4];
-    union { s32 s; void *p; } unkAC;
+    s32 unkAC;
     u8 padB0[0x4];
     s32 unkB4;
-    u8 padB8[0x1C];
+    u8 padB8[0x14];
+    u8 unkCC;
+    u8 padCD[0x3];
+    u8 unkD0;
+    u8 padD1[0x3];
     s32 unkD4;
     u8 padD8[0xD0];
     s32 unk1A8;
@@ -349,7 +369,9 @@ typedef struct MsVideoMainObj {
     s32 unk1B4;
     u8 pad1B8[0x68];
     s32 unk220;
-    u8 pad224[0xD8];
+    u8 pad224[0xB5];
+    s8 unk2D9;
+    u8 pad2DA[0x22];
     s32 unk2FC;
     s32 unk300;
     void *unk304;
@@ -377,12 +399,17 @@ typedef struct MsVideoMainObj {
     u8 pad6D8[0x100];
     s32 unk7D8;
     u8 pad7DC[0x4];
-    union { s32 s; s8 *cp; void *p; } unk7E0;
+    s32 unk7E0;
     s32 unk7E4;
     u8 pad7E8[0x6B8];
     s32 unkEA0;
     s32 unkEA4;
-    u8 padEA8[0x58];
+    u8 padEA8[0x8];
+    u8 unkEB0;
+    u8 unkEB1;
+    u8 padEB2[0x12];
+    s8 unkEC4;
+    u8 padEC5[0x3B];
     s32 unkF00;
     s32 unkF04;
     s32 unkF08;
@@ -415,35 +442,6 @@ typedef struct PafFrameworkBytes {
     u8 u94;
 } PafFrameworkBytes;
 
-typedef struct MsVideoMainBytes {
-    u8 pad0[0x4];
-    u8 u04;
-    u8 u05;
-    u8 pad6[0x2];
-    u8 u08;
-    u8 u09;
-    u8 padA[0x5B];
-    s8 s65;
-    u8 pad66[0xE];
-    u8 u74;
-    u8 u75;
-    u8 u76;
-    u8 u77;
-    u8 pad78[0x1C];
-    u8 u94;
-    u8 pad95[0x37];
-    u8 uCC;
-    u8 padCD[0x3];
-    u8 uD0;
-    u8 padD1[0x208];
-    s8 s2D9;
-    u8 pad2DA[0xBD6];
-    union { s8 s; u8 u; } bEB0;
-    u8 uEB1;
-    u8 padEB2[0x12];
-    s8 sEC4;
-} MsVideoMainBytes;
-
 typedef struct MsVideoMainVer68 {
     u8 pad0[0x68];
 #if FW_VERSION >= 310
@@ -451,7 +449,7 @@ typedef struct MsVideoMainVer68 {
 #endif
     s32 unk68;
     u8 pad6C[0x34];
-    union { s32 s; void *p; } unkA0;
+    s32 unkA0;
     u8 padA4[0x10];
     s32 unkB4;
     s32 unkB8;
@@ -483,7 +481,7 @@ typedef struct MsVideoMainVer8E4 {
 #if FW_VERSION >= 350
     u8 pad_350[52];
 #endif
-    union { s32 s; void *p; } unk8E4;
+    s32 unk8E4;
 } MsVideoMainVer8E4;
 
 typedef struct MsVideoMainVer990 {
@@ -495,7 +493,7 @@ typedef struct MsVideoMainVer990 {
     u8 pad991[0x143];
     s32 unkAD4;
     u8 padAD8[0x18];
-    union { s32 s; void **pp; } unkAF0;
+    s32 unkAF0;
 } MsVideoMainVer990;
 
 typedef struct MsVideoMainVerFB8 {
