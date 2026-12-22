@@ -248,7 +248,7 @@ public:
     VMapInsertResult Insert(const VMapPair &kv);
     void Rebalance(VMapNode *n);
     VMapNode *FindNode(const VStr &key);
-    VMapIter Find(const VStr &key) __asm__("func_000038C8");
+    VMapIter Find(const VStr &key);
     VMapIter End() {
         return VMapIter(0);
     }

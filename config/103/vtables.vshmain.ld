@@ -12,3 +12,4 @@ func_00004524 = _ZN4VMap8FindNodeERK12Str_00003E3C;
 func_000045F4 = _ZN4VMap10InsertNodeERK8VMapPairPb;
 func_00023C44 = _ZN9VStrArray7PopBackEv;
 _ZN9VStrArray7ReserveEi = func_00023CB8;
+_ZN4VMap4FindERK12Str_00003E3C = func_000041D0;

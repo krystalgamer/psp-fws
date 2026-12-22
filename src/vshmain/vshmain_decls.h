@@ -918,7 +918,7 @@ public:
     VList();
 #endif
     ~VList();
-    VListIter Insert(VListIter pos, void *const &value) __asm__("func_0000F19C");
+    VListIter Insert(VListIter pos, void *const &value);
     VListIter begin() const { return VListIter(head->next); }
     VListIter end() const { return VListIter(head); }
 };
@@ -986,7 +986,7 @@ public:
     VMapNode *First();
     VMapNode *FindNode(const Str_00003E3C &key);
     void Clear();
-    VMapIter Find(const Str_00003E3C &key) __asm__("func_000041D0");
+    VMapIter Find(const Str_00003E3C &key);
     VMapIter End() {
         return VMapIter(0);
     }
