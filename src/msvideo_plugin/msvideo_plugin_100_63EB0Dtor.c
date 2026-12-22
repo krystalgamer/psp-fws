@@ -443,8 +443,8 @@ void func_0001D17C(s32 arg0, void *arg1) {
 }
 
 extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
-extern "C" const float D_00048148;
-extern "C" const float D_0004814C;
+extern const float d_k65 __asm__("D_00048148");
+extern const float d_k1 __asm__("D_0004814C");
 
 extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
     char *self = (char *) b0;
@@ -454,12 +454,12 @@ extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
     case 0: idx = 0; break;
     case 1: idx = 0xB; break;
     case 2: idx = 1; break;
-    case 3: f = D_00048148; idx = 3; break;
-    case 4: f = D_00048148; idx = 4; break;
-    case 5: f = D_00048148; idx = 5; break;
-    case 6: f = D_00048148; idx = 6; break;
-    case 7: f = D_00048148; idx = 7; break;
-    case 8: f = D_00048148; idx = 8; break;
+    case 3: f = d_k65; idx = 3; break;
+    case 4: f = d_k65; idx = 4; break;
+    case 5: f = d_k65; idx = 5; break;
+    case 6: f = d_k65; idx = 6; break;
+    case 7: f = d_k65; idx = 7; break;
+    case 8: f = d_k65; idx = 8; break;
     case 9: idx = 2; break;
     case 10: idx = 9; break;
     case 11: idx = 0xA; break;
@@ -472,7 +472,7 @@ extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
             char *p = self + idx * 4;
             M2C_FIELD(*(void **) w, s32 (**)(void *, void *, int), 0xA8)(w, p + 0x88, 0);
             M2C_FIELD(*M2C_FIELD(self, void ***, 0x74), s32 (**)(void *, void *, int), 0xA8)(M2C_FIELD(self, void **, 0x74), p + 0xBC, 3);
-            M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_0004814C));
+            M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, d_k1));
             w = M2C_FIELD(self, paf::PhWidget **, 0x74);
         }
         ((char *) w)[0x1FE] = 1;
@@ -507,8 +507,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00048140);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00048144);
 
-extern "C" const float D_00048148 = 6.5f;
-extern "C" const float D_0004814C = 1.0f;
+extern const u32 d_ka[1] __asm__("D_00048148") = {0x40D00000};
+extern const u32 d_kb[1] __asm__("D_0004814C") = {0x3F800000};
 
 void func_0001828C(void) {
 

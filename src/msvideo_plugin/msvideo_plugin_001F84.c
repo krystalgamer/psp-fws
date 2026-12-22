@@ -1808,15 +1808,14 @@ s32 func_00004008(s32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" const float D_0004628C;
-extern "C" const float D_00046290;
+extern const u32 d_404C_0[1] __asm__("D_0004628C") = {0x41F00000};
+extern const u32 d_404C_1[4] __asm__("D_00046290") = {0x47AFC800, 0, 0, 0};
+extern const float k_404C_0 __asm__("D_0004628C");
+extern const float k_404C_1 __asm__("D_00046290");
 extern "C" float func_0000404C(s32 a0);
 extern "C" float func_0000404C(s32 a0) {
-    return (float)(u32)func_00004D58(a0) * D_0004628C / D_00046290;
+    return (float)(u32)func_00004D58(a0) * k_404C_0 / k_404C_1;
 }
-extern "C" const float D_0004628C = 30.0f;
-extern "C" const float D_00046290 = 90000.0f;
-extern "C" const u32 D_00046294[3] = {0, 0, 0};
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000404C);
 #endif
