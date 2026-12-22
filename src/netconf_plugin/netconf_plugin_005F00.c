@@ -166,7 +166,7 @@ void func_0000A368(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
 }
 
 void func_00006434(s32 arg0, s32 arg1) {
-    func_0000647C(M2C_FIELD(arg0, paf::PhWidget **, 0x1D0));
+    func_0000647C(((paf::PhWidget *)((NcWidget *)arg0)->sub1D0));
     func_00006458();
 }
 
@@ -207,14 +207,14 @@ void func_0000653C(paf::PhWidget *w)
 
 void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
-    paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+    paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
     paf::PhItemSpin *spin = (root->FindChild(D_000116DC, 0) != 0 &&
                              ((paf::PhWidget *) root->FindChild(D_000116DC, 0))->vIsInherit(paf::PhItemSpin::WidgetType()))
                                 ? (paf::PhItemSpin *) root->FindChild(D_000116DC, 0) : 0;
 
     if (((e->unk8 >> 8) & 0x80) == 0) {
         func_0000D284(D_0001DA48);
-        switch (M2C_FIELD(spin, s32 *, 0x344)) {
+        switch (((NcWidget *)spin)->spin344) {
         case 0:
             func_0000DCA0(D_0001170C, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
             break;
@@ -269,7 +269,7 @@ void func_000068D0(void **arg0, s32 arg1, s32 arg2) {
 void func_00006964(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     }
@@ -278,7 +278,7 @@ void func_00006964(void *arg0) {
 void func_000069AC(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     }
@@ -305,7 +305,7 @@ void func_00006A18(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 void func_00006AE4(paf::PhWidget *w) {
     paf::PhItemSpin *spin = (w != 0 && w->vIsInherit(paf::PhItemSpin::WidgetType())) ? (paf::PhItemSpin *) w : 0;
 
-    switch (M2C_FIELD(spin, s32 *, 0x344)) {
+    switch (((NcWidget *)spin)->spin344) {
     case 0:
         func_000018AC(0);
         break;
@@ -357,7 +357,7 @@ void func_0000B874(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 
 void func_00006D20(s32 arg0, void *arg1) {
-    func_0000A7DC(arg0, (M2C_FIELD(arg1, s32 *, 0xC) << 0x10) | 0xC8);
+    func_0000A7DC(arg0, (((NcVec *)arg1)->unkC << 0x10) | 0xC8);
 }
 
 void func_0000B944(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -767,7 +767,7 @@ void func_0000CBE8(s32 arg0) {
 }
 
 void func_00007BA4(void *arg0) {
-    func_0000CC20(((paf::PhWidget *) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
+    func_0000CC20(((paf::PhWidget *) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -892,7 +892,7 @@ void func_0000D1E4(paf::PhWidget *w)
 }
 
 void func_0000D240(void *arg0) {
-    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
+    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -1007,7 +1007,7 @@ void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 
 void func_000086DC(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_0001DEC0, 0);

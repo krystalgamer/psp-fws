@@ -21,7 +21,7 @@ void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00001CD0(func_00017828());
     if (r == 0) {
         {
-            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
             const u16 *text = (const u16 *) func_0000D230("msgnetconf_connecting", -1);
             VWStrLocal msg;
             msg.str.Assign(text);
@@ -104,7 +104,7 @@ void func_00017DEC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00001CFC();
     if (r == 0) {
         {
-            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
             const u16 *text = (const u16 *) func_0000D230(D_0001F454, -1);
             VWStrLocal msg;
             msg.str.Assign(text);

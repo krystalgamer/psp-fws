@@ -299,8 +299,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000624);
 
 void func_000011F0(s32 arg0, void *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg1, s32 *, 4) = arg0;
-        M2C_FIELD(arg1, s32 *, 8) = 0;
+        ((NcVec *)arg1)->unk4 = arg0;
+        ((NcVec *)arg1)->unk8 = 0;
         Job_Start(0, func_000007CC, arg1, -1, -1, arg2);
     }
 }
@@ -1003,12 +1003,12 @@ void func_00005B54(void) {
 
     temp_s0 = func_00010424();
     func_00001FB0();
-    M2C_FIELD(temp_s0, s32 *, 0x9C) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xA4) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xC4) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xC0) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xBC) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xD0) = 0;
+    ((NcIface *)temp_s0)->unk9C = 0;
+    ((NcIface *)temp_s0)->unkA4 = 0;
+    ((NcIface *)temp_s0)->unkC4 = 0;
+    ((NcIface *)temp_s0)->unkC0 = 0;
+    ((NcIface *)temp_s0)->unkBC = 0;
+    ((NcIface *)temp_s0)->unkD0 = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001EF90), 0, 0);
     func_000056A8(0);
     func_00005C24(0);
@@ -1492,7 +1492,7 @@ Str_000032BC::~Str_000032BC() {
 }
 
 void func_00004EDC(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((NcVec *)arg0)->unk8 >= arg1) {
 
     } else {
         func_000050F0((s32) arg0, arg1);
@@ -1505,10 +1505,10 @@ void func_00004F98(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    ((Str_000032BC *) ((((NcVec *)arg0)->unk0 + (((NcVec *)arg0)->unk4 * 0xC)) - 0xC))->~Str_000032BC();
+    temp_v1 = ((NcVec *)arg0)->unk4 - 1;
+    temp_v0 = ((NcVec *)arg0)->unk8;
+    ((NcVec *)arg0)->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
@@ -1544,9 +1544,9 @@ void func_00005354(void) {
 }
 
 void func_0000535C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((NcVec *)arg0)->unk0 = 0;
+    ((NcVec *)arg0)->unk4 = 0;
+    ((NcVec *)arg0)->unk8 = 0;
 }
 #endif
 
@@ -3101,7 +3101,7 @@ s32 func_00008144(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_00008038();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    ((NcVec *)arg0)->unk4 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
 
@@ -3117,7 +3117,7 @@ s32 func_000082B4(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_00008198();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    ((NcVec *)arg0)->unk4 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
 
@@ -3433,8 +3433,8 @@ s32 func_00000E2C(s32 arg0) {
 #if FW_VERSION < 250
 void func_00000E48(s32 arg0, void *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg1, s32 *, 4) = arg0;
-        M2C_FIELD(arg1, s32 *, 8) = 0;
+        ((NcVec *)arg1)->unk4 = arg0;
+        ((NcVec *)arg1)->unk8 = 0;
         Job_Start(0, func_00000E90, arg1, -1, -1, arg2);
     }
 }
@@ -3444,8 +3444,8 @@ void func_00000E48(s32 arg0, void *arg1, s32 arg2) {
 s32 func_00000E90(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00000E2C(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    temp_v0 = func_00000E2C(((NcVec *)arg0)->unk4);
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
 #endif
@@ -3454,8 +3454,8 @@ s32 func_00000E90(void *arg0) {
 s32 func_00000E90(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00000E2C(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    temp_v0 = func_00000E2C(((NcVec *)arg0)->unk4);
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
 #endif
@@ -3582,8 +3582,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000010E8);
 #if FW_VERSION < 250
 void func_000011F0(s32 arg0, void *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg1, s32 *, 4) = arg0;
-        M2C_FIELD(arg1, s32 *, 8) = 0;
+        ((NcVec *)arg1)->unk4 = arg0;
+        ((NcVec *)arg1)->unk8 = 0;
         Job_Start(0, func_00001238, arg1, -1, -1, arg2);
     }
 }
@@ -3595,7 +3595,7 @@ s32 func_00001238(void *arg0) {
     s32 var_v0;
     s32 var_v1;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    temp_v0 = ((NcVec *)arg0)->unk4;
     if (temp_v0 != 0) {
         var_v0 = func_00000FD8(temp_v0);
         var_v1 = var_v0;
@@ -3603,7 +3603,7 @@ s32 func_00001238(void *arg0) {
         var_v0 = func_00000EC8();
         var_v1 = var_v0;
     }
-    M2C_FIELD(arg0, s32 *, 8) = var_v1;
+    ((NcVec *)arg0)->unk8 = var_v1;
     return (var_v0 != 0) * 2;
 }
 #endif
@@ -3613,13 +3613,13 @@ s32 func_00001238(void *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    temp_v0 = ((NcVec *)arg0)->unk4;
     if (temp_v0 != 0) {
         var_v1 = func_00000FD8(temp_v0);
     } else {
         var_v1 = func_00000EC8();
     }
-    M2C_FIELD(arg0, s32 *, 8) = var_v1;
+    ((NcVec *)arg0)->unk8 = var_v1;
     return (var_v1 == 0) ? 0 : 2;
 }
 #endif
@@ -3718,8 +3718,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A8);
 #if FW_VERSION < 250
 void func_000014D4(s32 arg0, void *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg1, s32 *, 4) = arg0;
-        M2C_FIELD(arg1, s32 *, 8) = 0;
+        ((NcVec *)arg1)->unk4 = arg0;
+        ((NcVec *)arg1)->unk8 = 0;
         Job_Start(0, func_0000151C, arg1, -1, -1, arg2);
     }
 }
@@ -3730,7 +3730,7 @@ s32 func_0000151C(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0000128C((s32) (arg0 + 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
 #endif
@@ -3740,7 +3740,7 @@ s32 func_0000151C(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0000128C((s32) (arg0 + 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
 #endif
@@ -5004,7 +5004,7 @@ void func_000022C4(paf::PhWidget *w, s32 a, s32 b, u8 *job)
         return;
     }
     w->KillTimerCB(3);
-    paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+    paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
     if (root != 0) {
         root->ShowFade(200.0f, true, 0);
     }
@@ -5173,10 +5173,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019CCC);
 void func_0000A318(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (func_00002674() != 0) {
-            M2C_FIELD(arg0, s32 *, 8) = 0x80410A0A;
+            ((NcVec *)arg0)->unk8 = 0x80410A0A;
         } else {
             func_00003388(0x20000, 1);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
+            ((NcVec *)arg0)->unk8 = 0;
             Job_Start(0, func_0000A39C, arg0, -1, -1, arg1);
         }
     }
@@ -5491,11 +5491,11 @@ void *func_00002A24(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((NcRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((NcRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -5717,11 +5717,11 @@ void func_00003060(void) {
 
     temp_s0 = func_0000D204();
     func_00005798();
-    M2C_FIELD(temp_s0, s32 *, 0x98) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xA0) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xC0) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xBC) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xB8) = 0;
+    ((NcIface *)temp_s0)->unk98 = 0;
+    ((NcIface *)temp_s0)->unkA0 = 0;
+    ((NcIface *)temp_s0)->unkC0 = 0;
+    ((NcIface *)temp_s0)->unkBC = 0;
+    ((NcIface *)temp_s0)->unkB8 = 0;
     M2C_FIELD(temp_s0, s32 *, 0xCC) = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_00002C90(0);
@@ -5747,12 +5747,12 @@ void func_00005B54(void) {
 
     temp_s0 = func_00010424();
     func_00005798();
-    M2C_FIELD(temp_s0, s32 *, 0x9C) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xA4) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xC4) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xC0) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xBC) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xD0) = 0;
+    ((NcIface *)temp_s0)->unk9C = 0;
+    ((NcIface *)temp_s0)->unkA4 = 0;
+    ((NcIface *)temp_s0)->unkC4 = 0;
+    ((NcIface *)temp_s0)->unkC0 = 0;
+    ((NcIface *)temp_s0)->unkBC = 0;
+    ((NcIface *)temp_s0)->unkD0 = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_000056A8(0);
     func_00005C24(0);
@@ -6056,7 +6056,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006864);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00004350(s32 arg0, void *arg1) {
-    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+    if ((u32) (((NcEvent *)arg1)->key - 5) >= 2U) {
 
     } else {
         func_000045E8(arg0, (s32) arg1);
@@ -6141,13 +6141,13 @@ void func_000071D8(s32 arg0) {
     temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00005B54();
     if (temp_s1 != NULL) {
-        M2C_FIELD(temp_s1, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
+        ((NcWidget *)temp_s1)->unk1FD = 0;
+        ((NcWidget *)temp_s1)->unk1FE = 0;
         ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
+        ((NcWidget *)temp_s0)->unk1FD = 0;
+        ((NcWidget *)temp_s0)->unk1FE = 0;
         ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -6182,13 +6182,13 @@ void func_0000489C(s32 arg0) {
     temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     if (temp_s1 != NULL) {
-        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
+        ((NcWidget *)temp_s1)->unk1FE = 0;
+        ((NcWidget *)temp_s1)->unk1FF = 0;
         ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
+        ((NcWidget *)temp_s0)->unk1FE = 0;
+        ((NcWidget *)temp_s0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -6211,7 +6211,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004828);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000048A8);
 
 void func_000049D8(s32 arg0, void *arg1) {
-    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+    if ((u32) (((NcEvent *)arg1)->key - 5) >= 2U) {
 
     } else {
         func_00004ACC(arg0, (s32) arg1);
@@ -6228,13 +6228,13 @@ void func_00004A10(s32 arg0) {
     temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     if (temp_s1 != NULL) {
-        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
+        ((NcWidget *)temp_s1)->unk1FE = 0;
+        ((NcWidget *)temp_s1)->unk1FF = 0;
         ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
+        ((NcWidget *)temp_s0)->unk1FE = 0;
+        ((NcWidget *)temp_s0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -6249,13 +6249,13 @@ void func_00004A10(s32 arg0) {
     temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     if (temp_s1 != NULL) {
-        M2C_FIELD(temp_s1, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
+        ((NcWidget *)temp_s1)->unk1FD = 0;
+        ((NcWidget *)temp_s1)->unk1FE = 0;
         ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s8 *, 0x1FD) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
+        ((NcWidget *)temp_s0)->unk1FD = 0;
+        ((NcWidget *)temp_s0)->unk1FE = 0;
         ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -6316,13 +6316,13 @@ void func_00004540(s32 arg0) {
     temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     if (temp_s1 != NULL) {
-        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
+        ((NcWidget *)temp_s1)->unk1FE = 0;
+        ((NcWidget *)temp_s1)->unk1FF = 0;
         ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
+        ((NcWidget *)temp_s0)->unk1FE = 0;
+        ((NcWidget *)temp_s0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -6976,7 +6976,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005E70);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00005E70(s32 arg0, void *arg1) {
-    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+    if ((u32) (((NcEvent *)arg1)->key - 5) >= 2U) {
 
     } else {
         func_00005E30(arg0, (s32) arg1);
@@ -7021,7 +7021,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009270);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00005CB8(s32 arg0, void *arg1) {
-    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+    if ((u32) (((NcEvent *)arg1)->key - 5) >= 2U) {
 
     } else {
         func_00005D08(arg0, (s32) arg1);
@@ -7077,7 +7077,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009688);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000096C4(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005C24(0);
@@ -7121,7 +7121,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009730);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00005D08(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_00011588, 0);
@@ -7175,7 +7175,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000065E0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_000065E0(s32 arg0, void *arg1) {
-    if (((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) < 2U) && (D_00013DC0 != 0)) {
+    if (((u32) (((NcEvent *)arg1)->key - 5) < 2U) && (D_00013DC0 != 0)) {
         func_000065A0(arg0, (s32) arg1);
     }
 }
@@ -7191,7 +7191,7 @@ void func_00005E9C(void *arg0) {
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_000130F8 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_000130F8 = (s32)((NcWidget *)arg0)->sub1D0;
     func_000011F0(D_000206E4, &D_000130F8, (s32) &func_00005F00);
 }
 #endif
@@ -7769,7 +7769,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006D54);
 void func_00006D54(s32 arg0) {
     D_00013DC0 = 1;
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
-    func_0000647C(M2C_FIELD(arg0, paf::PhWidget **, 0x1D0));
+    func_0000647C(((paf::PhWidget *)((NcWidget *)arg0)->sub1D0));
     func_00006458();
 }
 #endif
@@ -7863,7 +7863,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000068D0);
 void func_00006964(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     }
@@ -7872,7 +7872,7 @@ void func_00006964(void *arg0) {
 void func_000069AC(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     }
@@ -7971,7 +7971,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000B874);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00006D20(s32 arg0, void *arg1) {
-    func_0000A7DC(arg0, (M2C_FIELD(arg1, s32 *, 0xC) << 0x10) | 0xC8);
+    func_0000A7DC(arg0, (((NcVec *)arg1)->unkC << 0x10) | 0xC8);
 }
 #endif
 
@@ -7995,7 +7995,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A100);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A148);
 
 void func_0000A1D0(s32 arg0, void *arg1) {
-    func_00011C54(arg0, (M2C_FIELD(arg1, s32 *, 0xC) << 0x10) | 0xC8);
+    func_00011C54(arg0, (((NcVec *)arg1)->unkC << 0x10) | 0xC8);
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A1F4);
@@ -8426,7 +8426,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D1E4);
 void func_0000D240(void *arg0) {
     D_00013DC0 = 1;
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
-    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
+    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -8529,7 +8529,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C7A8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000086DC(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_0001DEC0, 0);
@@ -9307,7 +9307,7 @@ void func_00008FD4(void) {
 
 #if FW_VERSION == 102
 void func_00008FDC(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00008BEC();
@@ -9447,7 +9447,7 @@ void func_000092D8(void *arg0) {
     vsh::BusyIcon_Inc();
     func_00002C90(0);
     temp_a0 = func_00008A58();
-    D_00013160 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_00013160 = (s32)((NcWidget *)arg0)->sub1D0;
     func_00000E48(temp_a0, &D_00013160, (s32) &func_00009280);
 }
 #endif
@@ -9460,7 +9460,7 @@ void func_000092D8(void *arg0) {
     func_000059FC(1);
     func_00002C90(0);
     temp_a0 = func_00008A58();
-    D_0001E36C = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_0001E36C = (s32)((NcWidget *)arg0)->sub1D0;
     func_00000E48(temp_a0, &D_0001E36C, (s32) &func_00009280);
 }
 #endif
@@ -9542,7 +9542,7 @@ void func_0000FE28(void *arg0) {
     if (func_000038E8() == 0) {
         func_00000490();
         func_000059FC(1);
-        D_0001E38C = M2C_FIELD(arg0, s32 *, 0x1D0);
+        D_0001E38C = (s32)((NcWidget *)arg0)->sub1D0;
         func_000193A8((NetconfJob *) &D_0001E38C, func_0000FEA4);
     } else {
         func_00009458((s32) &D_0001C498, 0x80110405, 0, 0);
@@ -9592,7 +9592,7 @@ void func_00009428(void *arg0) {
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_00013174 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_00013174 = (s32)((NcWidget *)arg0)->sub1D0;
     func_000014D4(func_000093F4(), &D_00013174, (s32) &func_00009490);
 }
 #endif
@@ -9603,7 +9603,7 @@ void func_00009428(void *arg0) {
     func_00002C90(0);
     func_00000490();
     func_000059FC(1);
-    D_0001E3A0 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_0001E3A0 = (s32)((NcWidget *)arg0)->sub1D0;
     func_000014D4(func_000093F4(), &D_0001E3A0, (s32) &func_00009490);
 }
 #endif
@@ -9618,7 +9618,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00012954);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000A1B0(s32 arg0, void *arg1) {
-    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+    if ((u32) (((NcEvent *)arg1)->key - 5) >= 2U) {
 
     } else {
         func_00009550(arg0, (s32) arg1);
@@ -10178,7 +10178,7 @@ void func_0000A0B4(void *arg0) {
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_00013188 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_00013188 = (s32)((NcWidget *)arg0)->sub1D0;
     func_000011F0(D_00013184, &D_00013188, (s32) &func_0000A118);
 }
 #endif
@@ -10189,7 +10189,7 @@ void func_0000A0B4(void *arg0) {
     func_00002C90(0);
     func_00000490();
     func_000059FC(1);
-    D_0001E3B8 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_0001E3B8 = (s32)((NcWidget *)arg0)->sub1D0;
     func_000011F0(D_00013184, &D_0001E3B8, (s32) &func_0000A118);
 }
 #endif
@@ -10489,9 +10489,9 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000171FC);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000172EC);
 
 void func_000173B0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((NcVec *)arg0)->unk0 = 0;
+    ((NcVec *)arg0)->unk4 = 0;
+    ((NcVec *)arg0)->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000173C0);
@@ -12254,7 +12254,7 @@ void func_0000DED8(void) {
 }
 
 void func_0000DEF8(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((NcVec *)arg0)->unk8 >= arg1) {
 
     } else {
         func_0000E0BC((s32) arg0, arg1);
@@ -12267,10 +12267,10 @@ void func_0000DFB4(NetconfPageStack *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    ((Str_000032BC *) ((((NcVec *)arg0)->unk0 + (((NcVec *)arg0)->unk4 * 0xC)) - 0xC))->~Str_000032BC();
+    temp_v1 = ((NcVec *)arg0)->unk4 - 1;
+    temp_v0 = ((NcVec *)arg0)->unk8;
+    ((NcVec *)arg0)->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
@@ -12300,9 +12300,9 @@ void func_0000E1E0(s32 arg0) {
 }
 
 void func_0000E1E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((NcVec *)arg0)->unk0 = 0;
+    ((NcVec *)arg0)->unk4 = 0;
+    ((NcVec *)arg0)->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E1F8);
@@ -12396,7 +12396,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E580);
 
 void func_0000E5F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        ((NcVec *)arg0)->unk4 = 0;
         Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
     }
 }
@@ -12407,7 +12407,7 @@ s32 func_0000E630(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0000E580();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    ((NcVec *)arg0)->unk4 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
 #endif
@@ -12417,7 +12417,7 @@ s32 func_0000E630(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0000E580();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    ((NcVec *)arg0)->unk4 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
 #endif
@@ -12640,9 +12640,9 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000EBCC);
 void func_00017DCC(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (func_00000368() != 0) {
-            M2C_FIELD(arg0, s32 *, 8) = 0x80410A0A;
+            ((NcVec *)arg0)->unk8 = 0x80410A0A;
         } else {
-            M2C_FIELD(arg0, s32 *, 8) = 0;
+            ((NcVec *)arg0)->unk8 = 0;
             Job_Start(0, func_00017E40, arg0, -1, -1, arg1);
         }
     }
@@ -12701,7 +12701,7 @@ s32 func_0000EBCC(s32 arg0) {
 
 void func_0000EBFC(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((NcVec *)arg0)->unk8 = 0;
         Job_Start(0, func_0000EC3C, arg0, -1, -1, arg1);
     }
 }
@@ -12711,8 +12711,8 @@ void func_0000EBFC(void *arg0, s32 arg1) {
 s32 func_0000EC3C(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_0000EC74(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    temp_v0 = func_0000EC74(((NcVec *)arg0)->unk4);
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 == 0) * 2;
 }
 #endif
@@ -12721,8 +12721,8 @@ s32 func_0000EC3C(void *arg0) {
 s32 func_0000EC3C(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_0000EC74(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    temp_v0 = func_0000EC74(((NcVec *)arg0)->unk4);
+    ((NcVec *)arg0)->unk8 = temp_v0;
     return (temp_v0 != 0) ? 0 : 2;
 }
 #endif

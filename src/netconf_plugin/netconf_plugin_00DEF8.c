@@ -10,7 +10,7 @@
    functions below under the class members' names */
 
 void func_0000DEF8(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((NcVec *)arg0)->unk8 >= arg1) {
 
     } else {
         func_0000E0BC((s32) arg0, arg1);
@@ -38,10 +38,10 @@ void func_0000DFB4(NetconfPageStack *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    ((Str_000032BC *) ((((NcVec *)arg0)->unk0 + (((NcVec *)arg0)->unk4 * 0xC)) - 0xC))->~Str_000032BC();
+    temp_v1 = ((NcVec *)arg0)->unk4 - 1;
+    temp_v0 = ((NcVec *)arg0)->unk8;
+    ((NcVec *)arg0)->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
@@ -94,9 +94,9 @@ void func_0000E1E0(s32 arg0) {
 }
 
 void func_0000E1E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((NcVec *)arg0)->unk0 = 0;
+    ((NcVec *)arg0)->unk4 = 0;
+    ((NcVec *)arg0)->unk8 = 0;
 }
 
 void func_0000E1F8(NetconfStrVec *vec)

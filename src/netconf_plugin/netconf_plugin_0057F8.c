@@ -112,7 +112,7 @@ void func_00009688(void) {
 }
 
 void func_000096C4(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005C24(0);
@@ -146,7 +146,7 @@ void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 }
 
 void func_00005D08(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_00011588, 0);
@@ -207,7 +207,7 @@ void func_00005E9C(void *arg0) {
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_000130F8 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    D_000130F8 = (s32)((NcWidget *)arg0)->sub1D0;
     func_000011F0(D_000206E4, &D_000130F8, (s32) &func_00005F00);
 }
 #endif

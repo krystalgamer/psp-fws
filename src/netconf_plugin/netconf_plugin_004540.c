@@ -19,11 +19,11 @@ void func_00004540(s32 arg0) {
     temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
     temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
-    M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
-    M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
+    ((NcWidget *)temp_s1)->unk1FE = 0;
+    ((NcWidget *)temp_s1)->unk1FF = 0;
     ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
-    M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
-    M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
+    ((NcWidget *)temp_s0)->unk1FE = 0;
+    ((NcWidget *)temp_s0)->unk1FF = 0;
     ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
 }
 
@@ -65,7 +65,7 @@ void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 void func_000073F0(paf::PhWidget *w)
 {
     paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
-    paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+    paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
     s32 sel = l->unk6D0;
     paf::PhWidget *a = (paf::PhWidget *) root->FindChild((const char *) &D_0001D20C, 0);
     paf::PhWidget *b = (paf::PhWidget *) root->FindChild((const char *) &D_0001D228, 0);
