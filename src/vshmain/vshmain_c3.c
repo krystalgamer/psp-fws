@@ -191,7 +191,6 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
     return *this;
 }
 
-__asm__(".globl func_0001D86C\nfunc_0001D86C = _ZN3paf10MiconRCPtrI11Mp_000094E4EaSEPS1_\n");
 
 // symbol: func_0001D8C8
 
@@ -206,7 +205,6 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
     return *this;
 }
 
-__asm__(".globl func_0001D8C8\nfunc_0001D8C8 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_\n");
 
 // symbol: func_0000F19C
 VListIter VList::Insert(VListIter pos, void *const &value) {
@@ -269,7 +267,6 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
     return *this;
 }
 
-__asm__(".globl func_0001D944\nfunc_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_\n");
 
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p) : ptr(p) {
     AddRef();
@@ -304,7 +301,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-__asm__(".globl func_0001D9BC\nfunc_0001D9BC = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv\n");
 
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef() {
     if (this->ptr != 0) {

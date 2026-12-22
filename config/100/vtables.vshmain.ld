@@ -10,3 +10,7 @@ _ZN3paf10MiconRCPtrI11Mp_000094E4EC1EPS1_ = func_0000EFE0;
 _ZN3paf10MiconRCPtrI11Mp_00009514EC1EPS1_ = func_0000F000;
 _ZN3paf12PhXmList840C9ArrowMoveERK4vec4ff = _ZN3paf8PhXmList9ArrowMoveERK4vec4ff;
 _ZN3paf12PhXmList840C13SetArrowAlphaEfff = _ZN3paf8PhXmList13SetArrowAlphaEfff;
+func_0001D86C = _ZN3paf10MiconRCPtrI11Mp_000094E4EaSEPS1_;
+func_0001D8C8 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_;
+func_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_;
+func_0001D9BC = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv;

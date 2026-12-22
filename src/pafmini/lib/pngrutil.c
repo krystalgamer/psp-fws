@@ -1327,7 +1327,7 @@ static const char png_str_001009DC[] = "Duplicate bKGD chunk";
 static const char png_str_001009F4[] = "Incorrect bKGD chunk length";
 static const char png_str_00100A10[] = "Incorrect bKGD chunk index value";
 const char D_00100A34[] = "Missing PLTE before bKGD";
-__asm__(".globl D_00100A44\nD_00100A44 = D_00100A34 + 0x10");
+/* D_00100A44 alias in vtables.pafmini.ld */
 static const char png_str_00100A50[] = "Missing IHDR before bKGD";
 void /* PRIVATE */
 png_handle_bKGD(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
@@ -1421,7 +1421,7 @@ png_handle_bKGD(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 static const char png_str_00100A6C[] = "Missing PLTE before hIST";
 static const char png_str_00100A88[] = "Duplicate hIST chunk";
 const char D_00100AA0[] = "Incorrect hIST chunk length";
-__asm__(".globl D_00100AB4\nD_00100AB4 = D_00100AA0 + 0x14");
+/* D_00100AB4 alias in vtables.pafmini.ld */
 static const char png_str_00100ABC[] = "Invalid hIST after IDAT";
 const char D_00100AD4[] = "Missing IHDR before hIST";
 void /* PRIVATE */
@@ -1480,7 +1480,7 @@ png_handle_hIST(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #if defined(PNG_READ_pHYs_SUPPORTED)
 static const char png_str_00100AF0[] = "Invalid pHYs after IDAT";
 const char D_00100B08[] = "Duplicate pHYs chunk";
-__asm__(".globl D_00100B14\nD_00100B14 = D_00100B08 + 0xc");
+/* D_00100B14 alias in vtables.pafmini.ld */
 static const char png_str_00100B20[] = "Incorrect pHYs chunk length";
 static const char png_str_00100B3C[] = "Missing IHDR before pHYs";
 void /* PRIVATE */

@@ -4492,6 +4492,5 @@ u16 func_0010164C(u32 arg0) {
     return ret;
 }
 
-/* func_00105008 indexes the second part of the jump table above as its own table */
-__asm__(".globl D_00135824\nD_00135824 = 0x00135824\n");
+/* func_00105008 indexes the second part of the jump table above as its own table (D_00135824 in vtables.paf.ld) */
 #endif
