@@ -211,9 +211,9 @@ void func_00050558(void) {
 
 void func_00050560(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((LftvMwSmall *)arg0)->unk00 = 0;
+        ((LftvMwSmall *)arg0)->unk04 = 0;
+        ((LftvMwSmall *)arg0)->unk08 = 0;
     }
 }
 
@@ -260,7 +260,7 @@ s32 func_00050728(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 4);
+        var_v0 = ((LftvMwSmall *)arg0)->unk04;
     }
     return var_v0;
 }
@@ -270,7 +270,7 @@ s32 func_0005073C(void *arg0) {
 
     var_v0 = -1;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 8);
+        var_v0 = ((LftvMwSmall *)arg0)->unk08;
     }
     return var_v0;
 }

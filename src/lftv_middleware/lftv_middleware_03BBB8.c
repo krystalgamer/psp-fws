@@ -27,26 +27,26 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003BF14);
 void func_0003C01C(void *arg0) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    ((LftvMwStream *)arg0)->unk00 = 0;
+    ((LftvMwStream *)arg0)->unk04 = 0;
+    ((LftvMwStream *)arg0)->unk08 = 0;
+    ((LftvMwStream *)arg0)->unk0C = 0;
+    ((LftvMwStream *)arg0)->unk10 = 0;
+    ((LftvMwStream *)arg0)->unk14 = 0;
+    ((LftvMwStream *)arg0)->unk18 = 0;
+    ((LftvMwStream *)arg0)->unk1C = 0;
+    ((LftvMwStream *)arg0)->unk20 = 0;
+    ((LftvMwStream *)arg0)->unk24 = 0;
+    ((LftvMwStream *)arg0)->unk28 = 0;
+    ((LftvMwStream *)arg0)->unk2C = 0;
+    ((LftvMwStream *)arg0)->unk30 = 0;
+    ((LftvMwStream *)arg0)->unk34 = 0;
+    ((LftvMwStream *)arg0)->unk38 = 0;
+    ((LftvMwStream *)arg0)->unk3C = 0;
+    ((LftvMwStream *)arg0)->unk50 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x414)));
     func_0004A268(temp_v0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
+    *(&((LftvMwStream *)arg0)->unk3C) = temp_v0;
     D_000852FC += 1;
 }
 #endif
@@ -55,27 +55,27 @@ void func_0003C01C(void *arg0) {
 void func_0003C01C(void *arg0) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((LftvMwStream *)arg0)->unk00 = 0;
+    ((LftvMwStream *)arg0)->unk04 = 0;
+    ((LftvMwStream *)arg0)->unk08 = 0;
+    ((LftvMwStream *)arg0)->unk0C = 0;
+    ((LftvMwStream *)arg0)->unk10 = 0;
+    ((LftvMwStream *)arg0)->unk14 = 0;
+    ((LftvMwStream *)arg0)->unk18 = 0;
+    ((LftvMwStream *)arg0)->unk1C = 0;
+    ((LftvMwStream *)arg0)->unk20 = 0;
+    ((LftvMwStream *)arg0)->unk24 = 0;
+    ((LftvMwStream *)arg0)->unk28 = 0;
+    ((LftvMwStream *)arg0)->unk2C = 0;
+    ((LftvMwStream *)arg0)->unk30 = 0;
+    ((LftvMwStream *)arg0)->unk34 = 0;
+    ((LftvMwStream *)arg0)->unk38 = 0;
+    ((LftvMwStream *)arg0)->unk3C = 0;
+    ((LftvMwStream *)arg0)->unk50 = 0;
+    ((LftvMwStream *)arg0)->unk54 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x414)));
     func_0004A268(temp_v0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
+    *(&((LftvMwStream *)arg0)->unk3C) = temp_v0;
     D_00057470 += 1;
 }
 #endif
@@ -88,27 +88,27 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003C01C);
 void func_0003C01C(void *arg0) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((LftvMwStream *)arg0)->unk00 = 0;
+    ((LftvMwStream *)arg0)->unk04 = 0;
+    ((LftvMwStream *)arg0)->unk08 = 0;
+    ((LftvMwStream *)arg0)->unk0C = 0;
+    ((LftvMwStream *)arg0)->unk10 = 0;
+    ((LftvMwStream *)arg0)->unk14 = 0;
+    ((LftvMwStream *)arg0)->unk18 = 0;
+    ((LftvMwStream *)arg0)->unk1C = 0;
+    ((LftvMwStream *)arg0)->unk20 = 0;
+    ((LftvMwStream *)arg0)->unk24 = 0;
+    ((LftvMwStream *)arg0)->unk28 = 0;
+    ((LftvMwStream *)arg0)->unk2C = 0;
+    ((LftvMwStream *)arg0)->unk30 = 0;
+    ((LftvMwStream *)arg0)->unk34 = 0;
+    ((LftvMwStream *)arg0)->unk38 = 0;
+    ((LftvMwStream *)arg0)->unk3C = 0;
+    ((LftvMwStream *)arg0)->unk50 = 0;
+    ((LftvMwStream *)arg0)->unk54 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x414)));
     func_0004A268(temp_v0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
+    *(&((LftvMwStream *)arg0)->unk3C) = temp_v0;
     D_0005C5FC += 1;
 }
 #endif

@@ -6,7 +6,7 @@
 #include "lftv_middleware_decls.h"
 
 Class_00056208::Class_00056208(s32 arg1, s32 arg2) {
-    M2C_FIELD(this, s32 *, 0x18) = arg1;
+    ((LftvMwSmall *)this)->unk18 = arg1;
     unk4 = sceKernelCreateSema(&D_00056198, (arg1 & 1) << 8, arg2 == 1, 1, NULL);
 }
 
@@ -27,7 +27,7 @@ s32 func_000318F4(void) {
 }
 
 Class_000561E0::Class_000561E0(s32 arg1, s32 arg2) {
-    M2C_FIELD(this, s32 *, 0x18) = arg1;
+    ((LftvMwSmall *)this)->unk18 = arg1;
     unk4 = sceKernelCreateSema(&D_00056198, (arg1 & 1) << 8, arg2, arg2, NULL);
 }
 

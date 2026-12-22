@@ -334,11 +334,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A91C);
 Class_00056EA0::~Class_00056EA0() {
     s32 temp_a1;
 
-    temp_a1 = M2C_FIELD(this, s32 *, 4);
+    temp_a1 = ((LftvMwSmall *)this)->unk04;
     if (temp_a1 > 0) {
         sceKernelDeleteSema((u32) temp_a1);
     }
-    M2C_FIELD(this, s32 **, 0) = &D_00056EC8;
+    ((LftvMwBuf *)this)->unk00.p = &D_00056EC8;
 }
 #else
 void func_0004A934(struct Unk_func_0004A934_0 *arg0) {
@@ -366,12 +366,12 @@ void func_0004A980(struct Unk_func_0004A980_0 *arg0) {
 void func_0004A9CC(s32 **arg0) {
     s32 temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00056EA0;
+    temp_a1 = ((LftvMwSmall *)arg0)->unk04;
+    ((LftvMwBuf *)arg0)->unk00.p = &D_00056EA0;
     if (temp_a1 > 0) {
         sceKernelDeleteSema((u32) temp_a1);
     }
-    M2C_FIELD(arg0, s32 **, 0) = &D_00056EC8;
+    ((LftvMwBuf *)arg0)->unk00.p = &D_00056EC8;
     scePaf_6261C0A5(arg0);
 }
 #endif

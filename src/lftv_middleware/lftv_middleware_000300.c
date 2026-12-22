@@ -1000,10 +1000,10 @@ s32 func_00008E34(void) {
     if (D_0005B7E8 != 0) {
         D_0005B7E8 = 0;
         if (D_0005B7F4 != NULL) {
-            M2C_FIELD(*D_0005B7F4, M2C_UNK (**)(void **), 4)(D_0005B7F4);
+            ((LftvMwIf *)D_0005B7F4)->vfunc04();
         }
         if (D_0005B7F8 != NULL) {
-            M2C_FIELD(*D_0005B7F8, M2C_UNK (**)(void **), 4)(D_0005B7F8);
+            ((LftvMwIf *)D_0005B7F8)->vfunc04();
         }
     }
     return 0;
@@ -2867,7 +2867,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_000300", func_00020488);
 void func_000204E8(void) {
     if (D_00084218 != NULL) {
         if (D_00084218 != NULL) {
-            M2C_FIELD(*D_00084218, M2C_UNK (**)(void **), 4)(D_00084218);
+            ((LftvMwIf *)D_00084218)->vfunc04();
         }
         D_00084218 = NULL;
     }
@@ -4208,9 +4208,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_000300", func_000175C8);
 
 s32 func_00017648(void) {
     if (D_0005BC00 != NULL) {
-        M2C_FIELD(*D_0005BC00, M2C_UNK (**)(void **), 0x1C)(D_0005BC00);
+        ((LftvMwIf *)D_0005BC00)->vfunc1C();
         if (D_0005BC00 != NULL) {
-            M2C_FIELD(*D_0005BC00, M2C_UNK (**)(void **), 4)(D_0005BC00);
+            ((LftvMwIf *)D_0005BC00)->vfunc04();
         }
     }
     return 0;

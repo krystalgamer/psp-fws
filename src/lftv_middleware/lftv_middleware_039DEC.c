@@ -17,8 +17,8 @@ void func_00039E04(struct Unk_func_00039E04_0 *arg0) {
 }
 #else
 Class_00056628::Class_00056628() {
-    M2C_FIELD(this, s32 *, 8) = 0;
-    M2C_FIELD(this, s32 *, 4) = 0;
+    ((LftvMwSmall *)this)->unk08 = 0;
+    ((LftvMwSmall *)this)->unk04 = 0;
 }
 #endif
 

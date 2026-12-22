@@ -192,9 +192,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003A6C4);
 
 #if FW_VERSION < 282
 void func_00057658(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg4;
+    ((LftvMwSmall *)arg0)->unk20 = arg2;
+    ((LftvMwSmall *)arg0)->unk24 = arg3;
+    ((LftvMwSmall *)arg0)->unk28 = arg4;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_00057668);
@@ -205,8 +205,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_039E64", D_00056690);
 
 
 void func_000577E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    ((LftvMwSmall *)arg0)->unk0C = arg3;
+    ((LftvMwSmall *)arg0)->unk08 = arg2;
 }
 #endif
 

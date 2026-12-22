@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "lftv_common.h"
 
 #ifdef __cplusplus
 #if FW_VERSION == 352

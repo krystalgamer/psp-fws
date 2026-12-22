@@ -381,7 +381,7 @@ s32 func_0003132C(s32 arg0) {
     temp_v0 = func_00030BB8(func_00030A38(), arg0);
     var_v1 = 0;
     if (temp_v0 != 0) {
-        var_v1 = M2C_FIELD(temp_v0, s32 *, 0xC);
+        var_v1 = ((LftvMwSmall *)temp_v0)->unk0C;
     }
     return var_v1;
 }
@@ -393,7 +393,7 @@ s32 func_0003136C(s32 arg0) {
     temp_v0 = func_00030C50(func_00030A38(), arg0);
     var_v1 = -1;
     if (temp_v0 != 0) {
-        var_v1 = M2C_FIELD(temp_v0, s32 *, 0x10);
+        var_v1 = ((LftvMwSmall *)temp_v0)->unk10;
     }
     return var_v1;
 }
@@ -409,7 +409,7 @@ s32 func_000313D0(s32 arg0) {
     temp_v0 = func_00030BB8(func_00030A38(), arg0);
     var_v1 = -1;
     if (temp_v0 != 0) {
-        var_v1 = M2C_FIELD(temp_v0, s32 *, 0x18);
+        var_v1 = ((LftvMwSmall *)temp_v0)->unk18;
     }
     return var_v1;
 }
@@ -425,7 +425,7 @@ s32 func_00031440(s32 arg0, s32 arg1) {
     temp_v0 = func_00030BB8(func_00030A38(), arg0);
     var_v1 = -1;
     if (temp_v0 != 0) {
-        M2C_FIELD(temp_v0, s32 *, 0x18) = arg1;
+        ((LftvMwSmall *)temp_v0)->unk18 = arg1;
         var_v1 = 0;
     }
     return var_v1;
@@ -440,7 +440,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00031490);
 #endif
 
 Class_00056230::Class_00056230() {
-    M2C_FIELD(this, s32 *, 4) = 0;
+    ((LftvMwSmall *)this)->unk04 = 0;
     func_00030544((s32) this + 8);
 }
 
