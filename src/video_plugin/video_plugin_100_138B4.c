@@ -723,11 +723,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_0001518C);
 #endif
 
 void func_000152E8(void *arg0, u32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v1;
 
     temp_v1 = arg1 / 90000;
-    if (temp_v1 != M2C_FIELD(arg0, s32 *, 0x90)) {
-        M2C_FIELD(arg0, s32 *, 0x90) = temp_v1;
-        func_00015334((s32) arg0, temp_v1, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48));
+    if (temp_v1 != obj->unk90) {
+        obj->unk90 = temp_v1;
+        func_00015334((s32) arg0, temp_v1, obj->unk40, obj->unk44, obj->unk48);
     }
 }

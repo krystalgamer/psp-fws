@@ -204,16 +204,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000386E8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0003877C);
 
 s32 func_00038820(s32 arg0, s32 arg1) {
-    return (-(sceVideocodecStop(arg0, M2C_FIELD(arg1, s32 *, 0x10)) == 0) & 0x0FFFFFFF) - 0x0FFFFFFF;
+    VideoStateObj *obj = (VideoStateObj *)arg1;
+    return (-(sceVideocodecStop(arg0, obj->unk10) == 0) & 0x0FFFFFFF) - 0x0FFFFFFF;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002BA14(s32 arg0, void *arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg1;
     s32 temp_v0;
     s32 var_s1;
 
-    var_s1 = sceVideocodecDelete(arg0, M2C_FIELD(arg1, s32 *, 0x10));
+    var_s1 = sceVideocodecDelete(arg0, obj->unk10);
     temp_v0 = sceVideocodecReleaseEDRAM(arg0);
     if (var_s1 != 0) {
         var_s1 = temp_v0;

@@ -131,9 +131,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002E820);
 #endif
 
 s32 func_0002E878(s32 arg0, s32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v0 = obj->unk0C;
     if (temp_v0 == 0) {
         (*(void **)(arg1)) = 0;
     } else {
@@ -2112,11 +2113,12 @@ void func_0003F2F8(struct Unk_func_0003F2F8_0 *arg0, s32 arg1) {
 extern char D_0004918C[];
 extern "C" void func_0003F378(void *arg0, s32 arg1);
 void func_0003F378(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    if (obj->unk00 == 0) {
     } else {
         func_0003F09C((s32)D_0004918C, (s32)arg0, arg1);
-        func_00059318(M2C_FIELD(arg0, s32 *, 0x18), arg1);
-        func_00059318(M2C_FIELD(arg0, s32 *, 0x20), arg1);
+        func_00059318(obj->unk18, arg1);
+        func_00059318(obj->unk20, arg1);
     }
 }
 #else
@@ -2523,19 +2525,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FDAC);
 
 #if FW_VERSION < 201
 s32 func_000328C4(void *arg0, s32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
     s32 var_v1;
 
     var_v1 = 0x500F;
     if (((arg0 == NULL) | (arg1 == 0)) == 0) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x34);
+        var_v0 = obj->unk34;
         if (var_v0 == 0) {
-            M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+            obj->unk38 = arg1;
         } else {
             M2C_FIELD(func_00040020(arg0, var_v0 - 1), s32 *, 0x20) = arg1;
-            var_v0 = M2C_FIELD(arg0, s32 *, 0x34);
+            var_v0 = obj->unk34;
         }
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) (var_v0 + 1);
+        obj->unk34 = (s32) (var_v0 + 1);
         var_v1 = 0;
     }
     return var_v1;
@@ -3361,13 +3364,13 @@ s32 func_00033730(void *arg0, u32 arg1, s32 *arg2) {
     return var_a3;
 }
 
-s32 func_00033768(void *arg0, s32 *arg1) {
+s32 func_00033768(VideoStateObj *arg0, s32 * arg1) {
     s32 var_v1;
 
     var_v1 = 0x500F;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = M2C_FIELD(arg0, s32 *, 0x18);
+        *arg1 = arg0->unk18;
     }
     return var_v1;
 }
@@ -3557,11 +3560,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033AEC);
 #endif
 
 s32 func_00033CE8(void *arg0, s32 arg1) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
     var_v0 = 0x500F;
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+        obj->unk3C = arg1;
         var_v0 = 0;
     }
     return var_v0;
@@ -3695,10 +3699,10 @@ s32 func_00041C08(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_00033FFC(s32 arg0, void *arg1) {
+s32 func_00033FFC(s32 arg0, VideoStateObj *arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg1, s32 *, 0x10) = 0;
+    arg1->unk10 = 0;
     temp_v0 = func_0004461C();
     if (temp_v0 != 0x5001) {
         func_00035B14(arg0);
@@ -3726,11 +3730,12 @@ s32 func_00041C34(s32 arg0, struct Unk_func_00041C34_1 *arg1) {
 
 #if FW_VERSION < 201
 s32 func_00041C80(s32 arg0, s32 arg1, void *arg2) {
+    VideoStateObj *obj = (VideoStateObj *)arg2;
     s32 var_s2;
 
-    M2C_FIELD(arg2, s32 *, 0x10) = 0;
+    obj->unk10 = 0;
     var_s2 = func_0004878C(arg0, arg1, (s32) arg2);
-    if (M2C_FIELD(arg2, s32 *, 4) & 0xE0000000) {
+    if (obj->unk04 & 0xE0000000) {
         var_s2 = 0x5001;
     }
     if (var_s2 != 0x5001) {
@@ -3746,14 +3751,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00041C80);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_000340B8(void *arg0, s32 arg1) {
+extern "C" s32 func_000340B8(VideoStateObj *arg0, s32 arg1) {
     s32 r;
     ((void (*)(void *, s32))func_00035B14)(arg0, arg1);
-    if (__builtin_expect(M2C_FIELD(arg0, s32 *, 0xCC) != 0, 0)) {
+    if (__builtin_expect(arg0->unkCC != 0, 0)) {
         r = func_0004008C((s32)((u8 *)arg0 + 0xCC), arg1);
         if (r != 0) return r;
     }
-    if (__builtin_expect(M2C_FIELD(arg0, s32 *, 0) != 0, 0)) {
+    if (__builtin_expect(arg0->unk00 != 0, 0)) {
         r = func_0004EEB4((s32)arg0, arg1);
         if (r != 0) return r;
     }

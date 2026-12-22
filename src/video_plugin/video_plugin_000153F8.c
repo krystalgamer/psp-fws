@@ -195,9 +195,10 @@ void func_00015934(s32 arg0) {
 extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
 extern "C" s32 func_00015950(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    VideoStateObj *obj = (VideoStateObj *)arg2;
     void *o = M2C_FIELD((void *)arg0, void **, 0x20);
     if (__builtin_expect(o != 0, 0)) {
-        s32 id = M2C_FIELD(arg2, s32 *, 0xC);
+        s32 id = obj->unk0C;
         if (((s32 (*)(s32, s32, s32))func_0000FA94)((s32)o, id, (s32)func_00016348) != 0) {
             func_000152E8(arg0, func_0000EC50((s32)M2C_FIELD((void *)arg0, void **, 0x20), id));
             func_000159E0(arg0);
@@ -1566,8 +1567,8 @@ void func_0001801C(s32 arg0) {
     func_00010608(arg0);
 }
 
-void func_00018038(void *arg0) {
-    if ((arg0 == NULL) || (M2C_FIELD(arg0, s32 *, 0xE8) == 0)) {
+void func_00018038(VideoStateObj *arg0) {
+    if ((arg0 == NULL) || (arg0->unkE8 == 0)) {
 
     } else if (func_000183E0(D_00045B84, 7) != 0) {
         func_00018454(D_00045B84, 7, 0);
@@ -1677,50 +1678,53 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000180A8);
 #endif
 
 extern "C" s32 func_0001830C(void *o, s32 i, s32 a, s32 b) {
+    VideoCallbackTable *cb = (VideoCallbackTable *)o;
     switch (i) {
-    case 0: M2C_FIELD(o, s32 *, 0x50) = a; M2C_FIELD(o, s32 *, 0x70) = b; break;
-    case 1: M2C_FIELD(o, s32 *, 0x54) = a; M2C_FIELD(o, s32 *, 0x74) = b; break;
-    case 2: M2C_FIELD(o, s32 *, 0x58) = a; M2C_FIELD(o, s32 *, 0x78) = b; break;
-    case 3: M2C_FIELD(o, s32 *, 0x5C) = a; M2C_FIELD(o, s32 *, 0x7C) = b; break;
-    case 4: M2C_FIELD(o, s32 *, 0x60) = a; M2C_FIELD(o, s32 *, 0x80) = b; break;
-    case 5: M2C_FIELD(o, s32 *, 0x64) = a; M2C_FIELD(o, s32 *, 0x84) = b; break;
-    case 6: M2C_FIELD(o, s32 *, 0x68) = a; M2C_FIELD(o, s32 *, 0x88) = b; break;
-    case 7: M2C_FIELD(o, s32 *, 0x6C) = a; M2C_FIELD(o, s32 *, 0x8C) = b; break;
+    case 0: cb->fn[0] = a; cb->arg[0] = b; break;
+    case 1: cb->fn[1] = a; cb->arg[1] = b; break;
+    case 2: cb->fn[2] = a; cb->arg[2] = b; break;
+    case 3: cb->fn[3] = a; cb->arg[3] = b; break;
+    case 4: cb->fn[4] = a; cb->arg[4] = b; break;
+    case 5: cb->fn[5] = a; cb->arg[5] = b; break;
+    case 6: cb->fn[6] = a; cb->arg[6] = b; break;
+    case 7: cb->fn[7] = a; cb->arg[7] = b; break;
     }
     return 0;
 }
 
 s32 func_00018398(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    VideoCallbackTable *cb = (VideoCallbackTable *)arg0;
+    cb->fn[0] = 0;
+    cb->fn[1] = 0;
+    cb->fn[2] = 0;
+    cb->fn[3] = 0;
+    cb->fn[4] = 0;
+    cb->fn[5] = 0;
+    cb->fn[6] = 0;
+    cb->fn[7] = 0;
+    cb->arg[0] = 0;
+    cb->arg[1] = 0;
+    cb->arg[2] = 0;
+    cb->arg[3] = 0;
+    cb->arg[4] = 0;
+    cb->arg[5] = 0;
+    cb->arg[6] = 0;
+    cb->arg[7] = 0;
     return 0;
 }
 
 s32 func_000183E0(void *o, s32 i) {
+    VideoCallbackTable *cb = (VideoCallbackTable *)o;
     s32 r = 0;
     switch (i) {
-    case 0: r = M2C_FIELD(o, s32 *, 0x50) != 0; break;
-    case 1: r = M2C_FIELD(o, s32 *, 0x54) != 0; break;
-    case 2: r = M2C_FIELD(o, s32 *, 0x58) != 0; break;
-    case 3: r = M2C_FIELD(o, s32 *, 0x5C) != 0; break;
-    case 4: r = M2C_FIELD(o, s32 *, 0x60) != 0; break;
-    case 5: r = M2C_FIELD(o, s32 *, 0x64) != 0; break;
-    case 6: r = M2C_FIELD(o, s32 *, 0x68) != 0; break;
-    case 7: r = M2C_FIELD(o, s32 *, 0x6C) != 0; break;
+    case 0: r = cb->fn[0] != 0; break;
+    case 1: r = cb->fn[1] != 0; break;
+    case 2: r = cb->fn[2] != 0; break;
+    case 3: r = cb->fn[3] != 0; break;
+    case 4: r = cb->fn[4] != 0; break;
+    case 5: r = cb->fn[5] != 0; break;
+    case 6: r = cb->fn[6] != 0; break;
+    case 7: r = cb->fn[7] != 0; break;
     }
     return r;
 }
@@ -2718,11 +2722,13 @@ s32 func_0001AECC(s32 *arg0, void *arg1) {
 }
 
 s32 func_0001AEF0(void *arg0, void *arg1) {
-    return func_00017C44(M2C_FIELD(arg1, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
+    VideoStateObj *obj = (VideoStateObj *)arg1;
+    return func_00017C44(obj->unk28, M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
 }
 
 extern "C" s32 func_0001AF18(void *a0, void *a1) {
-    return func_00017B94(M2C_FIELD(a1, s32 *, 0x28));
+    VideoStateObj *obj = (VideoStateObj *)a1;
+    return func_00017B94(obj->unk28);
 }
 
 s32 func_0001AF38(s32 arg0, void *arg1) {
@@ -3322,58 +3328,58 @@ void func_0001CCAC(s32 **arg0) {
 
 extern s32 D_000430C8;
 
-extern "C" void func_0001CCC8(void *arg0) {
-    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
-    M2C_FIELD(arg0, void **, 0) = &D_000430C8;
-    if (temp_a0 != 0) {
-        ((PSJSValueImpl *)(temp_a0))->DecRef();
+extern "C" void func_0001CCC8(VideoPsjsObj *arg0) {
+    PSJSValueImpl *temp_a0 = arg0->val44;
+    arg0->vptr = &D_000430C8;
+    if (__builtin_expect(temp_a0 != 0, 0)) {
+        temp_a0->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x40)))->DecRef();
+    if (arg0->val40 != 0) {
+        arg0->val40->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x3C)))->DecRef();
+    if (arg0->val3C != 0) {
+        arg0->val3C->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x38)))->DecRef();
+    if (arg0->val38 != 0) {
+        arg0->val38->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x34)))->DecRef();
+    if (arg0->val34 != 0) {
+        arg0->val34->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x30)))->DecRef();
+    if (arg0->val30 != 0) {
+        arg0->val30->DecRef();
     }
-    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
+    arg0->vptr = (u8 *) &PRX_ZERO + 8;
+    if (arg0->val14 != 0) {
+        arg0->val14->DecRef();
     }
     func_000096A4((s32) ((u8 *) arg0 + 8));
 }
 
-extern "C" void func_0001CDC4(void *arg0) {
-    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
-    M2C_FIELD(arg0, void **, 0) = &D_000430C8;
-    if (temp_a0 != 0) {
-        ((PSJSValueImpl *)(temp_a0))->DecRef();
+extern "C" void func_0001CDC4(VideoPsjsObj *arg0) {
+    PSJSValueImpl *temp_a0 = arg0->val44;
+    arg0->vptr = &D_000430C8;
+    if (__builtin_expect(temp_a0 != 0, 0)) {
+        temp_a0->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x40)))->DecRef();
+    if (arg0->val40 != 0) {
+        arg0->val40->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x3C)))->DecRef();
+    if (arg0->val3C != 0) {
+        arg0->val3C->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x38)))->DecRef();
+    if (arg0->val38 != 0) {
+        arg0->val38->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x34)))->DecRef();
+    if (arg0->val34 != 0) {
+        arg0->val34->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x30)))->DecRef();
+    if (arg0->val30 != 0) {
+        arg0->val30->DecRef();
     }
-    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
+    arg0->vptr = (u8 *) &PRX_ZERO + 8;
+    if (arg0->val14 != 0) {
+        arg0->val14->DecRef();
     }
     func_000096A4((s32) ((u8 *) arg0 + 8));
     PSJSObject::operator delete((void *)(arg0));

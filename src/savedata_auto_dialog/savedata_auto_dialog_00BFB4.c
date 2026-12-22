@@ -17,6 +17,7 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
 void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
+    SuStateObj *obj = (SuStateObj *)p;
     func_0000BD60(self, idx, 1);
     if (func_0000BE2C(self) != 0) {
         sce_paf_private_printf("ignore job.\n");
@@ -30,7 +31,7 @@ void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
         M2C_FIELD(self, void **, 4) = p;
         ((SuListItem *)(self))->entry = q;
         func_0000BD58(self, 2);
-        w = (void *) M2C_FIELD(p, s32 *, 0x18);
+        w = (void *) obj->unk18;
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
         func_0000AFC4(w, M2C_FIELD(self, s32 *, 0xC));
         func_0000B084((void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
@@ -79,17 +80,17 @@ void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
         return;
     }
     func_0000B084(((SuPageCtx *)arg1->owner)->jobMgr, arg2, 3);
-    if (((SuPageCtx *)(M2C_FIELD(arg1, void **, 4)))->unk51 != 0) {
+    if (((SuPageCtx *)(arg1->owner))->unk51 != 0) {
         func_0000BD48(arg1);
-        M2C_FIELD(arg1, s32 *, 0x14) = -1;
+        arg1->nextIndex = -1;
         return;
     }
     if (arg0 == 0) {
-        void *w = ((SuListPage *)(M2C_FIELD(arg1, void **, 4)))->ctx;
-        s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
+        void *w = ((SuListPage *)(arg1->owner))->ctx;
+        s32 cur = arg1->curIndex;
         s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
         if (cur == sel) {
-            if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
+            if (arg1->nextIndex == -1) {
                 if (arg3 == 0) {
                     func_0000BD58(arg1, 8);
                     return;
@@ -102,7 +103,7 @@ void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
             return;
         }
     }
-    if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
+    if (arg1->nextIndex == -1) {
         func_0000BD48(arg1);
         return;
     }

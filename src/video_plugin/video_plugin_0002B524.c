@@ -76,7 +76,7 @@ extern "C" s32 func_0002B610(s32 a0, s32 *a1) {
 }
 
 Class_00043FA8::~Class_00043FA8() {
-    func_0002C9E4(M2C_FIELD(this, s32 *, 4));
+    func_0002C9E4(this->unk4);
 }
 
 void func_0002B754(s32 arg0, s32 arg1) {
@@ -421,7 +421,8 @@ s32 func_0002C390(s32 *arg0) {
 }
 
 s32 func_0002C3C8(void *arg0, s32 arg1) {
-    func_0002DB58(M2C_FIELD(arg0, s32 *, 4), arg1);
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_0002DB58(obj->unk04, arg1);
     return 1;
 }
 
@@ -458,11 +459,13 @@ extern "C" void func_0002C5DC(s32 arg0) {
 }
 
 void func_0002C600(s32 arg0) {
-    func_0002CF20(M2C_FIELD(arg0, s32 *, 4));
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_0002CF20(obj->unk04);
 }
 
 void func_0002C61C(s32 arg0) {
-    func_0002D0C0(M2C_FIELD(arg0, s32 *, 4));
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_0002D0C0(obj->unk04);
 }
 
 Class_00044158::Class_00044158() {

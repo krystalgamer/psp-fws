@@ -170,14 +170,15 @@ void func_0001A59C(void *arg0) {
 }
 
 void func_000145FC(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_00018C48(M2C_FIELD(arg0, s32 *, 8));
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+        func_00018C48(obj->unk08);
+        temp_v1 = obj->unk00;
         if (temp_v1 != 0) {
             func_00017678(temp_v1);
-            M2C_FIELD(arg0, s32 *, 0) = 0;
+            obj->unk00 = 0;
         }
         func_00017678((s32) arg0);
     }
@@ -643,6 +644,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025530);
 extern const char D_00020120[0x14] = "libsavedata_rw.c";
 
 s32 func_0001B948(s32 dir, void *req, s32 idx) {
+    SuStateObj *obj = (SuStateObj *)req;
     char path[0x100];
     s32 ret;
 
@@ -653,16 +655,16 @@ s32 func_0001B948(s32 dir, void *req, s32 idx) {
         sce_paf_private___assert(D_00020120, 0x314, D_00025580, D_00025598);
         return 0x80084002;
     }
-    if (M2C_FIELD(req, s32 *, 0) == 0 || M2C_FIELD(req, s32 *, 4) == 0) {
+    if (obj->unk00 == 0 || obj->unk04 == 0) {
         return 0x8008400D;
     }
     if (__builtin_expect((u32) idx >= 4, 0)) {
         return 0x80084009;
     }
     sce_paf_private_sprintf(path, D_00025560, D_0002556C, (const char *) dir, D_00020560[idx]);
-    ret = func_0001BA70(path, M2C_FIELD(req, s32 *, 0), M2C_FIELD(req, s32 *, 4));
+    ret = func_0001BA70(path, obj->unk00, obj->unk04);
     if (ret > 0) {
-        M2C_FIELD(req, s32 *, 8) = ret;
+        obj->unk08 = ret;
     }
     return ret;
 }
@@ -886,20 +888,20 @@ void func_00015A90(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015A90);
 #endif
 
-void func_00015B24(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+void func_00015B24(SuStateObj *arg0) {
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
 }
 
-void func_00015B44(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    func_000100F4((s32) (arg0 + 0x20));
+void func_00015B44(SuStateObj *arg0) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+    arg0->unk1C = 0;
+    func_000100F4((s32) (((u8 *)arg0) + 0x20));
 }
 
 s32 func_00015B7C(s32 arg0, s32 arg1) {
