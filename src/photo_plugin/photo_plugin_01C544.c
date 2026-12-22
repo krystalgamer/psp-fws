@@ -159,7 +159,7 @@ VStrC func_0001CA60(const PhStrHolder *h) {
 void func_0001E674(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
+    temp_s0 = ((PhotoObj *)arg0)->unk08;
     if (temp_s0 == 0) {
 
     } else {
@@ -171,7 +171,7 @@ void func_0001E674(void *arg0) {
 void func_0001E6B4(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
+    temp_s0 = ((PhotoObj *)arg0)->unk08;
     if (temp_s0 == 0) {
 
     } else {
@@ -211,7 +211,7 @@ s32 func_0001E75C(void) {
 void func_0001E764(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
+    temp_s0 = ((PhotoObj *)arg0)->unk08;
     if (temp_s0 == 0) {
 
     } else {
@@ -450,7 +450,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = (void **)((PhotoRawObj *)((PhotoVer103M4 *)arg0)->unk54.p)->unk14.p;
+    temp_v0 = (void **)((PhotoObj *)((PhotoVer103M4 *)arg0)->unk54)->unk14;
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
     } else {

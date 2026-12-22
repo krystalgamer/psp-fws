@@ -423,38 +423,75 @@ public:
 #define LAYOUT_260_P4 0
 #endif
 
-typedef struct PhotoRawU16 {
+typedef struct PhotoVec2 {
+    float x;
+    float y;
+} PhotoVec2;
+
+typedef struct PhotoDateTime {
     u16 h[6];
-    u8 padC[0x20];
-    u16 h2C;
-} PhotoRawU16;
+    u32 microsecond;
+} PhotoDateTime;
 
-typedef struct PhotoRawF32 {
-    float f00;
-    float f04;
-} PhotoRawF32;
+typedef struct PhotoEvent {
+    u8 pad0[4];
+    u16 type;
+    u16 mod;
+    s32 unk08;
+    s32 unk0C;
+} PhotoEvent;
 
-typedef struct PhotoRawObj {
-    union { s32 s; s32 *sp; void *p; M2C_UNK *u; } unk00;
-    union { s32 s; s32 *sp; void *p; void **pp; M2C_UNK *u; u8 *bp; const char *cp; } unk04;
-    union { s32 s; u32 u; s32 *sp; void *p; void **pp; M2C_UNK *m; } unk08;
-    union { s32 s; u32 u; void *p; void **pp; } unk0C;
-    union { s32 s; u32 u; void *p; void **pp; } unk10;
-    union { s32 s; u32 u; void *p; } unk14;
+typedef struct PhotoDateQuad {
+    u8 pad0[0x2C];
+    u16 year;
+} PhotoDateQuad;
+
+typedef struct PhotoFlags {
+    u8 pad0[8];
+    u8 unk08;
+    u8 pad9[3];
+    u8 unk0C;
+    u8 padD[3];
+    u8 unk10;
+    u8 pad11[3];
+    s8 unk14;
+    u8 pad15[3];
+    u8 unk18;
+    u8 pad19[3];
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 pad1F[0x10];
+    s8 unk2F;
+    u8 pad30[5];
+    s8 unk35;
+    u8 pad36[6];
+    u8 unk3C;
+    u8 pad3D[0x15];
+    s8 unk52;
+} PhotoFlags;
+
+typedef struct PhotoObj {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
     s32 unk18;
     s32 unk1C;
     s32 unk20;
     s32 unk24;
     s32 unk28;
     s32 unk2C;
-    union { s32 s; void *p; } unk30;
-    union { s32 s; void *p; } unk34;
+    s32 unk30;
+    s32 unk34;
     s32 unk38;
-    union { s32 s; void *p; } unk3C;
+    s32 unk3C;
     s32 unk40;
     s32 unk44;
     s32 unk48;
-    union { s32 s; void **pp; } unk4C;
+    s32 unk4C;
     s32 unk50;
     u8 pad54[0x1A9];
     s8 unk1FD;
@@ -463,32 +500,7 @@ typedef struct PhotoRawObj {
     s32 unk330;
     u8 pad334[8];
     s32 unk33C;
-} PhotoRawObj;
-
-typedef struct PhotoRawBytes {
-    u8 pad0[8];
-    u8 u08;
-    u8 pad9[3];
-    union { s8 s; u8 u; } b0C;
-    u8 padD[3];
-    u8 u10;
-    u8 pad11[3];
-    s8 s14;
-    u8 pad15[3];
-    u8 u18;
-    u8 pad19[3];
-    u8 u1C;
-    u8 u1D;
-    u8 u1E;
-    u8 pad1F[0x10];
-    s8 s2F;
-    u8 pad30[5];
-    s8 s35;
-    u8 pad36[6];
-    union { s8 s; u8 u; } b3C;
-    u8 pad3D[0x15];
-    s8 s52;
-} PhotoRawBytes;
+} PhotoObj;
 
 typedef struct PhotoVer150M4 {
     u8 pad0[0xC + LAYOUT_150_M4];
@@ -519,12 +531,12 @@ typedef struct PhotoVer250M8 {
 
 typedef struct PhotoVer103M4 {
     u8 pad0[0x54 + LAYOUT_103_M4];
-    union { void *p; void **pp; } unk54;
+    void *unk54;
 } PhotoVer103M4;
 
 typedef struct PhotoVer260P4 {
     u8 pad0[0x30 + LAYOUT_260_P4];
-    union { s32 s; void **pp; } unk30;
+    s32 unk30;
 } PhotoVer260P4;
 
 #ifdef __cplusplus
@@ -1101,6 +1113,12 @@ Str_000038CC FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
 struct Unk_D_00031B40 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x14];
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 pad1F[0x1D];
+    u8 unk3C;
 };
 
 struct Unk_D_00031B84 {

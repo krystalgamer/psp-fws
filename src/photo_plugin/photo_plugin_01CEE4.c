@@ -9,9 +9,9 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = ((void *) operator new((unsigned int) (0xC)));
-    ((PhotoRawObj *)temp_v0)->unk00.s = arg0;
-    ((PhotoRawObj *)temp_v0)->unk04.s = arg1;
-    ((PhotoRawObj *)temp_v0)->unk08.s = arg2;
+    ((PhotoObj *)temp_v0)->unk00 = arg0;
+    ((PhotoObj *)temp_v0)->unk04 = arg1;
+    ((PhotoObj *)temp_v0)->unk08 = arg2;
     Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
