@@ -3475,7 +3475,7 @@ void func_0000F644(SdSaveParam *arg0) {
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
         ((SpSaveA40 *)arg0)->unkA30 = 0;
-        ((SdSaveParam *)arg0)->unkA34 = 0;
+        arg0->unkA34 = 0;
         arg0->unkA38 = 0;
     }
 }

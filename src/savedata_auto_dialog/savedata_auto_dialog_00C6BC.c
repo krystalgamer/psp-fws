@@ -293,7 +293,7 @@ extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPage
     void *r;
 
     idx = -1;
-    l = (Class_00020098Ex *)((SuPageCtx *)o)->pageMgr;
+    l = (Class_00020098Ex *)o->pageMgr;
     if (o->list->itemCount != 0) {
         idx = o->list->curIndex;
     }

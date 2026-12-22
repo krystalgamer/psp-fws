@@ -584,37 +584,36 @@ void func_00000B14(SuPageCtx *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_000008EC(s32 a, void *b) {
-    u8 *o = (u8 *) a;
+s32 func_000008EC(SdSaveParam *o, void *b) {
     u8 *out = (u8 *) b;
     if (o == 0) return -1;
-    if (((SdSaveParam *)o)->mode < 6) {
-        s32 err = func_00013D7C((const char *) (o + 0x64));
+    if (o->mode < 6) {
+        s32 err = func_00013D7C((const char *) ((u8 *)o + 0x64));
         if (err < 0) return err;
     }
-    if (((SdSaveParam *)o)->mode == 2 || ((SdSaveParam *)o)->mode == 0) {
+    if (o->mode == 2 || o->mode == 0) {
         SuMem_00000464 s;
-        s32 r = func_00009A44(o + 0x3C, (s32) (o + 0x4C), (VStr *) &s);
+        s32 r = func_00009A44((u8 *)o + 0x3C, (s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
         if (func_0000998C((s32) s.unk0) == 0) return 0x80102101;
-        r = func_00013970(s.unk0, (const char *) (o + 0x64));
+        r = func_00013970(s.unk0, (const char *) ((u8 *)o + 0x64));
         if (r <= 0) {
             if (r == -1) return 0x80103008;
             return 0x80102005;
         }
         if (func_00013A48((s32) s.unk0) <= 0) return 0x80102006;
     }
-    if ((((SdSaveParam *)o)->mode & 1) && ((SdSaveParam *)o)->mode < 6) goto get_flag;
+    if ((o->mode & 1) && o->mode < 6) goto get_flag;
 check:
-    if ((((SdSaveParam *)o)->mode & 1) && ((SdSaveParam *)o)->mode < 6) {
-        if (((SdSaveParam *)o)->mode == 3) {
-            void *p = ((SdSaveParam *)o)->newData;
+    if ((o->mode & 1) && o->mode < 6) {
+        if (o->mode == 3) {
+            void *p = o->newData;
             if (p != 0 && ((SuStateObj *)p)->unk0C != 0) return 0x80103008;
         }
-        if (((SdSaveParam *)o)->icon0.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->icon1.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->pic1.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->snd0.path != 0) return 0x80103008;
+        if (o->icon0.path != 0) return 0x80103008;
+        if (o->icon1.path != 0) return 0x80103008;
+        if (o->pic1.path != 0) return 0x80103008;
+        if (o->snd0.path != 0) return 0x80103008;
     }
     return 0;
 get_flag:
@@ -1973,7 +1972,7 @@ void func_00001518(s32 a)
     void *j;
     Class_00025348 *l;
 
-    if ((s32)((SuPageCtx *)g)->unk58 >= 3) {
+    if ((s32)g->unk58 >= 3) {
         goto go;
     }
     return;
@@ -2433,7 +2432,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
 #if FW_VERSION == 100
 s32 func_00001FF4(void *self) {
     u8 b = 0;
-    s32 r = func_000008EC(*(s32 *) ((u8 *) self + 0x54), &b);
+    s32 r = func_000008EC(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
     if (r < 0) {
         return func_00001A98(r);
     }
@@ -3278,7 +3277,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
         break;
     case 6:
     case 7:
-        func_00013DD0((s32)((SuPageCtx *)arg1)->unk2C, page);
+        func_00013DD0((s32)arg1->unk2C, page);
         func_000142C4(3, 1);
         func_000039A8((s32) arg1);
         break;
@@ -3654,7 +3653,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000043C4);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F654);
 
 void func_00003F24(s32 a0, SuPageCtx *arg1) {
-    s32 x = (s32)((SuPageCtx *)arg1)->unk2C;
+    s32 x = (s32)arg1->unk2C;
 
     func_0000C860((void *) x);
     if (a0 != 0) {

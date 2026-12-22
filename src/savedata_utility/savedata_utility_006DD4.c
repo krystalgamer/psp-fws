@@ -1003,7 +1003,7 @@ s32 func_00005DAC(s32 x, s32 y) {
     if (z | neg) {
         return fd;
     }
-    r = func_000008EC(y, 0);
+    r = func_000008EC((SdSaveParam *) y, 0);
     if (r < 0) {
         func_00019DE0(fd);
         return r;
@@ -2094,9 +2094,9 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_000098BC(tb, 0));
     func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00006064(u, (void *) ((s32)((SuPageCtx *)q)->unk54 + 0x80));
+    func_00006064(u, (void *) ((s32)q->unk54 + 0x80));
     func_0000B978((SuStateObj *)(r), 8);
-    func_000086FC((s32)((SuJobCtx *)a0)->unk50, (s32)((SuPageCtx *)q)->unk54);
+    func_000086FC((s32)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
     return 0;
 }
 #endif

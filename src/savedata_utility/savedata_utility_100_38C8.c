@@ -56,7 +56,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
         break;
     case 6:
     case 7:
-        func_00013DD0((s32)((SuPageCtx *)arg1)->unk2C, page);
+        func_00013DD0((s32)arg1->unk2C, page);
         func_000142C4(3, 1);
         func_000039A8((s32) arg1);
         break;
@@ -485,7 +485,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000043C4);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F654);
 
 void func_00003F24(s32 a0, SuPageCtx *arg1) {
-    s32 x = (s32)((SuPageCtx *)arg1)->unk2C;
+    s32 x = (s32)arg1->unk2C;
 
     func_0000C860((void *) x);
     if (a0 != 0) {

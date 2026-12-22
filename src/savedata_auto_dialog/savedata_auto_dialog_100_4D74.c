@@ -171,7 +171,7 @@ extern "C" s32 func_00008ADC(s32, s32);
 extern "C" s32 func_00005208(SuListPage *a0) {
     SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
-    Class_00020098Ex *l = (Class_00020098Ex *)((SuPageCtx *)q)->pageMgr;
+    Class_00020098Ex *l = (Class_00020098Ex *)q->pageMgr;
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
@@ -186,9 +186,9 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00000974((SdSaveEntry *) u, (void *) ((s32)((SuPageCtx *)q)->unk54 + 0x80));
+    func_00000974((SdSaveEntry *) u, (void *) ((s32)q->unk54 + 0x80));
     func_0000BD58((SuStateObj *)(r), 8);
-    func_00008ADC((s32)((SuJobCtx *)a0)->unk50, (s32)((SuPageCtx *)q)->unk54);
+    func_00008ADC((s32)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
     return 0;
 }
 
@@ -314,7 +314,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     if (a != 0) {
         return;
     }
-    c = (Class_00020098Ex *)((SuPageCtx *)q)->pageMgr;
+    c = (Class_00020098Ex *)q->pageMgr;
     p = (paf::PhXmList *)(q->list);
     idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_0000FC80(c, idx);

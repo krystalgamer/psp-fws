@@ -2674,7 +2674,7 @@ s32 func_00000748(SuPageCtx *self, s32 arg1, s32 arg2);
 s32 func_00000850(SuStateObj *arg0);
 s32 func_000008A4(SuStateObj *arg0);
 s32 func_000008C0(void *arg0);
-s32 func_000008EC(s32 a, void *b);
+s32 func_000008EC(SdSaveParam *o, void *b);
 s32 func_00000A78(struct Unk_func_00000A78_0 *arg0);
 s32 func_00000B08(struct Unk_func_00000B08_0 *arg0);
 void func_00000B14(SuPageCtx *arg0);

@@ -21,10 +21,10 @@ extern "C" void func_0000273C(SuPageCtx *arg0) {
     func_00011224((SuOptionMenu *)(c), (s32) (void *)((SuHost *)c)->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
     float t = D_00020970;
     float one = D_00020974;
-    ((SuPageCtx *)arg0)->list->SetOtherItemAlpha(one, t, 0.0f);
-    ((SuPageCtx *)arg0)->list->SetOtherItemAlpha(one, t, 0.0f);
-    ((SuPageCtx *)arg0)->list->BlinkStart(0.0f);
-    ((SuPageCtx *)arg0)->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(D_00020978, 0.0f, 0.0f, one));
+    arg0->list->SetOtherItemAlpha(one, t, 0.0f);
+    arg0->list->SetOtherItemAlpha(one, t, 0.0f);
+    arg0->list->BlinkStart(0.0f);
+    arg0->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(D_00020978, 0.0f, 0.0f, one));
     sceVshCommonGui_01B60A5C(((SuListItem *)(((SuPageCtx *)(arg0->pageMgr))->unk58))->entry, t, 0.0f);
     func_000022C8(3);
 }

@@ -167,7 +167,7 @@ s32 func_0000015C(void *arg) {
     if (mode != 1) {
         return 0;
     }
-    r = func_0000189C((s32) p, &D_00020A18);
+    r = func_0000189C((SdSaveParam *) p, &D_00020A18);
     if (r < 0) {
         return r;
     }
@@ -1165,7 +1165,7 @@ s32 func_000006BC(s32 x, s32 y) {
     if (z | neg) {
         return fd;
     }
-    r = func_0000189C(y, 0);
+    r = func_0000189C((SdSaveParam *) y, 0);
     if (r < 0) {
         func_0000A734(fd);
         return r;
@@ -1847,37 +1847,36 @@ void func_0000187C(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-s32 func_0000189C(s32 a, void *b) {
-    u8 *o = (u8 *) a;
+s32 func_0000189C(SdSaveParam *o, void *b) {
     u8 *out = (u8 *) b;
     if (o == 0) return -1;
-    if (((SdSaveParam *)o)->mode < 6) {
-        s32 err = func_00014A00((const char *) (o + 0x64));
+    if (o->mode < 6) {
+        s32 err = func_00014A00((const char *) ((u8 *)o + 0x64));
         if (err < 0) return err;
     }
-    if (((SdSaveParam *)o)->mode == 2 || ((SdSaveParam *)o)->mode == 0) {
+    if (o->mode == 2 || o->mode == 0) {
         Str_0000053C s;
-        s32 r = func_00009E24(o + 0x3C, (s32) (o + 0x4C), (VStr *) &s);
+        s32 r = func_00009E24((u8 *)o + 0x3C, (s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
         if (func_00009D6C((s32) s.buf) == 0) return 0x80102101;
-        r = func_000145F4(s.buf, (const char *) (o + 0x64));
+        r = func_000145F4(s.buf, (const char *) ((u8 *)o + 0x64));
         if (r <= 0) {
             if (r == -1) return 0x80103008;
             return 0x80102005;
         }
         if (func_000146CC((s32) s.buf) <= 0) return 0x80102006;
     }
-    if ((((SdSaveParam *)o)->mode & 1) && ((SdSaveParam *)o)->mode < 6) goto get_flag;
+    if ((o->mode & 1) && o->mode < 6) goto get_flag;
 check:
-    if ((((SdSaveParam *)o)->mode & 1) && ((SdSaveParam *)o)->mode < 6) {
-        if (((SdSaveParam *)o)->mode == 3) {
-            void *p = ((SdSaveParam *)o)->newData;
+    if ((o->mode & 1) && o->mode < 6) {
+        if (o->mode == 3) {
+            void *p = o->newData;
             if (p != 0 && ((SuStateObj *)p)->unk0C != 0) return 0x80103008;
         }
-        if (((SdSaveParam *)o)->icon0.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->icon1.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->pic1.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->snd0.path != 0) return 0x80103008;
+        if (o->icon0.path != 0) return 0x80103008;
+        if (o->icon1.path != 0) return 0x80103008;
+        if (o->pic1.path != 0) return 0x80103008;
+        if (o->snd0.path != 0) return 0x80103008;
     }
     return 0;
 get_flag:
@@ -2718,7 +2717,7 @@ void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
 
     if (o != 0) {
         if (o->unk51 == 0) {
-            l = (Class_00020098 *)((SuPageCtx *)o)->pageMgr;
+            l = (Class_00020098 *)o->pageMgr;
             idx = -1;
             if (o->list->itemCount != 0) {
                 idx = o->list->curIndex;

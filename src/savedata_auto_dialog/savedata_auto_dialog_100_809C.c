@@ -47,7 +47,7 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
         break;
     case 6:
     case 7:
-        func_0000C6BC((s32)((SuPageCtx *)arg1)->unk2C, page);
+        func_0000C6BC((s32)arg1->unk2C, page);
         func_0000CAE4(3, 1);
         func_0000817C((s32) arg1);
         break;
@@ -266,7 +266,7 @@ void func_000086DC(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDD4);
 
 void func_000086F8(s32 a0, SuPageCtx *arg1) {
-    s32 x = (s32)((SuPageCtx *)arg1)->unk2C;
+    s32 x = (s32)arg1->unk2C;
 
     func_0000CC40((SuStateObj *)((void *) x));
     if (a0 != 0) {

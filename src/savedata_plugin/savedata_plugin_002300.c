@@ -149,7 +149,7 @@ void func_00002D74(s32 a0) {
     func_00010104(2, 0);
     host = (void **)o->host;
     ((void (*)(void **))((SuVt *)(*host))->fn1C)(host);
-    func_000111EC((s32)((SuPageCtx *)o)->host);
+    func_000111EC((s32)o->host);
     host = (void **)o->host;
     ((void (*)(void **, const char *))((SuVt *)(*host))->fn44)(host, D_0002099C);
     o->list->ShowItems(200.0f, 0.0f);

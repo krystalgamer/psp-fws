@@ -336,13 +336,13 @@ void func_00006714(s32 a)
     void *j;
     Class_00020098Ex *l;
 
-    if ((s32)((SuPageCtx *)g)->unk58 >= 3) {
+    if ((s32)g->unk58 >= 3) {
         goto go;
     }
     return;
 go:
     if (func_00001870(g) == 4) {
-        l = (Class_00020098Ex *)((SuPageCtx *)g)->pageMgr;
+        l = (Class_00020098Ex *)g->pageMgr;
         idx = -1;
         if (g->list->itemCount != 0) {
             idx = g->list->curIndex;
@@ -358,7 +358,7 @@ go:
 
 s32 func_000067C8(void *self) {
     u8 b = 0;
-    s32 r = func_0000189C(*(s32 *) ((u8 *) self + 0x54), &b);
+    s32 r = func_0000189C(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
     if (r < 0) {
         return (s32) func_00001F34(r);
     }
