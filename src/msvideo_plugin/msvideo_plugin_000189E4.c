@@ -932,8 +932,7 @@ void func_0001A17C(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0001A184_v100(s32 a0) __asm__("func_0001A184");
-void func_0001A184_v100(s32 a0) {
+void func_0001A184(s32 a0) {
     s32 o;
     func_00000480();
     o = *(s32 *)(a0 + 0xC);

@@ -43,9 +43,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00012524", func_0001452C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00016D1C_v100(s32 a0, void *a1, u32 a2) __asm__("func_00016D1C");
-
-s32 func_00016D1C_v100(s32 a0, void *a1, u32 a2) {
+s32 func_00016D1C(s32 a0, void *a1, u32 a2) {
     s32 r = 1;
     if (a2 < 0x41) {
         *(s32 *)(a0 + 0x84C) = a2;
@@ -62,9 +60,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00012524", func_00016D1C);
 
 #if FW_VERSION == 100
 extern "C" void *sce_paf_private_memcpy(void *, const void *, u32);
-extern "C" s32 func_00016D60_v100(s32 a0, void *a1, s32 *a2) __asm__("func_00016D60");
 
-s32 func_00016D60_v100(s32 a0, void *a1, s32 *a2) {
+s32 func_00016D60(s32 a0, void *a1, s32 *a2) {
     if (a2 != 0 && a1 != 0) {
         *a2 = *(s32 *)(a0 + 0x84C);
         sce_paf_private_memcpy(a1, (void *)(a0 + 0x850), *(s32 *)(a0 + 0x84C) << 2);

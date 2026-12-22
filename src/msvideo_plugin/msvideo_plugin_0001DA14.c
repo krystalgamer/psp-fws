@@ -435,7 +435,7 @@ s32 func_00025B20(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_00025CC4_a();
+    temp_v0 = ((s32 *(*)(void)) func_00025CC4)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -909,7 +909,7 @@ s32 func_000265A8(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002674C_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002674C)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {

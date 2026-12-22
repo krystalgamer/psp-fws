@@ -8,9 +8,6 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-s32 * func_0002674C_a(...) __asm__("func_0002674C");
-
-s32 * func_00025CC4_a(...) __asm__("func_00025CC4");
 
 template <> paf::SurfaceRCPtr<Rc_000202B8> &paf::SurfaceRCPtr<Rc_000202B8>::operator=(Rc_000202B8 *p);
 
@@ -1381,9 +1378,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A72C);
 
 #if FW_VERSION == 100
 extern "C" void func_0001A8D4(s32 *, u32, s32, s32, s32);
-extern "C" void func_0001A888_v100(s32 *a0, u32 a1) __asm__("func_0001A888");
 
-void func_0001A888_v100(s32 *a0, u32 a1) {
+void func_0001A888(void *a0_, u32 a1) {
+    s32 *a0 = (s32 *) a0_;
     u32 v = a1 / 90000;
     if ((s32)v != a0[0x74 / 4]) {
         a0[0x74 / 4] = v;
@@ -3550,7 +3547,7 @@ s32 func_00025B20(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_00025CC4_a();
+    temp_v0 = ((s32 *(*)(void)) func_00025CC4)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -3725,7 +3722,7 @@ s32 func_000265A8(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002674C_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002674C)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
