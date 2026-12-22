@@ -14,22 +14,32 @@ extern const char D_00007C60[];
 #define tolower func_0000736C
 #define __ctype_flags func_00007398
 #define __ctype_ptr func_000073AC
+#ifndef func_000065DC
 #define memchr func_000065DC
+#endif
+#ifndef func_00006614
 #define memmove func_00006614
+#endif
+#ifndef func_00006688
 #define memcmp func_00006688
+#endif
 #define memcpy func_000066C8
 #define memset func_00009168
 #define bcmp func_00006728
 #define bcopy func_00006768
 #define bzero func_0000678C
 #define strcat func_000067B4
+#ifndef func_00006854
 #define strchr func_00006854
+#endif
 #define strcmp func_00006884
 #define strcasecmp func_000067A4
 #define strcspn func_0000684C
 #define index func_00006854
 #define strrchr func_00006A48
+#ifndef func_00006A90
 #define strlen func_00006A90
+#endif
 #define strncat func_00006AC4
 #define strncmp func_000069CC
 #define strncasecmp func_00006A64

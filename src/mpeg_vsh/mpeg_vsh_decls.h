@@ -32,15 +32,11 @@ typedef struct MvHdr4 {
 
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201
-#define LIBSYM_memchr __asm__("memchr")
-#else
-#define LIBSYM_memchr
+#define func_000065DC memchr
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
-#define LIBSYM_memcmp __asm__("memcmp")
-#else
-#define LIBSYM_memcmp
+#define func_00006688 memcmp
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
@@ -50,9 +46,7 @@ typedef struct MvHdr4 {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
-#define LIBSYM_memmove __asm__("memmove")
-#else
-#define LIBSYM_memmove
+#define func_00006614 memmove
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
@@ -62,15 +56,11 @@ typedef struct MvHdr4 {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
-#define LIBSYM_strchr __asm__("strchr")
-#else
-#define LIBSYM_strchr
+#define func_00006854 strchr
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
-#define LIBSYM_strlen __asm__("strlen")
-#else
-#define LIBSYM_strlen
+#define func_00006A90 strlen
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
@@ -304,14 +294,14 @@ void func_00006420(void);
 void func_00006484(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00006508(void);
 s32 func_00006518(s32 arg0);
-void *func_000065DC(const void *s, int c, int n) LIBSYM_memchr;
-void *func_00006614(void *dst, const void *src, s32 n) LIBSYM_memmove;
-int func_00006688(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+void *func_000065DC(const void *s, int c, int n);
+void *func_00006614(void *dst, const void *src, s32 n);
+int func_00006688(const void *s1, const void *s2, int n);
 u8 *func_000066C8(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
 void func_00006768(const void *src, void *dst, s32 n);
-char *func_00006854(const char *s, int c) LIBSYM_strchr;
+char *func_00006854(const char *s, int c);
 s32 func_00006884(const char *s1, const char *s2);
-int func_00006A90(const char *s) LIBSYM_strlen;
+int func_00006A90(const char *s);
 char *func_00006D5C(const char *s, int c) LIBSYM_strrchr;
 s32 func_00006F5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00006F6C(void);
