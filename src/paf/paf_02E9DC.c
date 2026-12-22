@@ -112,8 +112,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
 extern "C" void func_0002EB0C(void *arg0);
 
 void func_0002EB0C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafIvec4 *) arg0)->x = 0;
+    ((struct PafIvec4 *) arg0)->y = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB0C);
@@ -130,10 +130,10 @@ extern "C" s32 func_0002EB64(s32 arg0, s32 arg1) {
 
     if (n != 0) {
         do {
-            if (lt2BDD8(*(s32 *) arg1, M2C_FIELD(n, s32 *, 0xC))) {
-                n = M2C_FIELD(n, void **, 4);
-            } else if (lt2BDD8(M2C_FIELD(n, s32 *, 0xC), *(s32 *) arg1)) {
-                n = M2C_FIELD(n, void **, 8);
+            if (lt2BDD8(*(s32 *) arg1, ((struct PafRbNode *) n)->key)) {
+                n = (void *) ((struct PafRbNode *) n)->left;
+            } else if (lt2BDD8(((struct PafRbNode *) n)->key, *(s32 *) arg1)) {
+                n = (void *) ((struct PafRbNode *) n)->right;
             } else {
                 return (s32) n;
             }
@@ -1019,7 +1019,7 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSValueType cxxp2) {
         temp_v0_2 = func_000331AC(temp_v0 + 0x10);
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            M2C_FIELD(temp_v0_2, s32 *, 4) = arg1;
+            ((struct PSJSVec *) temp_v0_2)->count = arg1;
         }
     }
     return var_v1;
@@ -1038,7 +1038,7 @@ s32 func_00030334(s32 *arg0, s32 arg1) {
         temp_v0_2 = func_000331AC(temp_v0 + 8);
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            M2C_FIELD(temp_v0_2, s32 *, 4) = arg1;
+            ((struct PSJSVec *) temp_v0_2)->count = arg1;
         }
     }
     return var_v1;
@@ -1081,8 +1081,8 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
         temp_v0_2 = func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            M2C_FIELD(var_v1, s32 *, 4) = 3;
-            M2C_FIELD(var_v1, s32 *, 8) = arg1;
+            ((struct PSJSVec *) var_v1)->count = 3;
+            ((struct PSJSVec *) var_v1)->cap = arg1;
         }
     }
     return var_v1;
@@ -1149,9 +1149,9 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsvector const& cxxp2
         var_s1 = temp_v0_2;
         if (temp_v0_2 != 0) {
             temp_v0_3 = func_0003AEB0(*arg0 + 8, arg1);
-            M2C_FIELD(var_s1, s32 *, 8) = temp_v0_3;
+            ((struct PSJSVec *) var_s1)->cap = temp_v0_3;
             if (temp_v0_3 != 0) {
-                M2C_FIELD(var_s1, s32 *, 4) = 9;
+                ((struct PSJSVec *) var_s1)->count = 9;
             }
         }
     }
@@ -2672,7 +2672,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033634);
 
 #if FW_VERSION == 150
 s32 func_000339F0(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0x13) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0x12) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0x11) << 8) | M2C_FIELD(arg0, u8 *, 0x10)));
+    return (((u8 *) arg0)[0x13] << 0x18) | ((((u8 *) arg0)[0x12] << 0x10) | ((((u8 *) arg0)[0x11] << 8) | ((u8 *) arg0)[0x10]));
 }
 #endif
 
@@ -2742,7 +2742,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000337EC);
 
 #if FW_VERSION == 150
 s32 func_00033B6C(void *arg0) {
-    return ((M2C_FIELD(arg0, u8 *, 0xF) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0xE) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0xD) << 8) | M2C_FIELD(arg0, u8 *, 0xC)))) != 0;
+    return ((((u8 *) arg0)[0xF] << 0x18) | ((((u8 *) arg0)[0xE] << 0x10) | ((((u8 *) arg0)[0xD] << 8) | ((u8 *) arg0)[0xC]))) != 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033B9C);

@@ -237,15 +237,15 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C535C);
 void func_000C53D8(void *arg0, s32 arg1) {
     s32 temp_a0;
 
-    if (M2C_FIELD(arg0, u8 *, 0x24) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x64) = 0xD;
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0xC) + 3;
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
+    if (((struct PafSurfaceObj *) arg0)->flag24 != 0) {
+        ((struct PafSurfaceObj *) arg0)->unk64 = 0xD;
+        temp_a0 = ((struct PafSurfaceObj *) arg0)->unkC + 3;
+        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((arg1 + 0xF) & ~0xF);
-        M2C_FIELD(arg0, s32 *, 0x64) = 6;
+        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) ((arg1 + 0xF) & ~0xF);
+        ((struct PafSurfaceObj *) arg0)->unk64 = 6;
     }
-    M2C_FIELD(arg0, s32 *, 0x5C) = 6;
+    ((struct PafSurfaceObj *) arg0)->unk5C = 6;
 }
 #endif
 
@@ -295,7 +295,7 @@ void func_000C5508(void) {
 
 #if FW_VERSION < 270
 s32 func_000C5524(void *arg0) {
-    return (((s32) ((M2C_FIELD(arg0, s32 *, 0x18) << M2C_FIELD(arg0, s32 *, 0xC)) + 7) >> 3) + 0x1F) & ~0x1F;
+    return (((s32) ((((struct PafSurfaceObj *) arg0)->width << ((struct PafSurfaceObj *) arg0)->unkC) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 #endif
 
@@ -421,7 +421,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5B34);
 
 #if FW_VERSION < 282
 s32 func_000C5BE4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_270_M8)) * (3 - M2C_FIELD(arg0, s32 *, (0x20 + LAYOUT_270_M4)));
+    return ((struct PafSurfLayout270 *) arg0)->unk40 * (3 - ((struct PafSurfLayout270 *) arg0)->unk20);
 }
 #endif
 
@@ -521,7 +521,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5DA8);
 
 #if FW_VERSION < 250
 void func_000C5DFC(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
+    sceKernelDeleteSema(((struct PafSurfSema150 *) arg0)->sema);
 }
 #endif
 
@@ -531,7 +531,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5DFC);
 
 #if FW_VERSION < 250
 void func_000C5E18(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
+    sceKernelDeleteSema(((struct PafSurfSema150 *) arg0)->sema);
 }
 #endif
 
@@ -994,7 +994,7 @@ void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -1023,10 +1023,10 @@ extern "C" void func_0011F22C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = (void *) ((struct PafDListNode *) var_a0)->prev;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (void *) ((struct PafDListNode *) var_v0)->prev;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;

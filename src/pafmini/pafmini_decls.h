@@ -2453,6 +2453,67 @@ struct PafItemParam {
     s32 unkC;
 };
 
+struct PafImeDictEntry {
+    u8 pad0[0x6];
+    u8 unk6;
+    u8 pad7[0x1];
+    u8 unk8;
+    u8 pad9[0x5];
+    u16 unkE;
+    u8 pad10[0x72];
+    u16 unk82;
+    u8 pad84[0x4];
+    u8 unk88;
+};
+
+struct PafImeDictObj {
+    struct PafImeDictEntry *ptr0;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 (*fnC)(s32, M2C_UNK);
+    u8 pad10[0x4];
+    struct PafImeDictEntry *sub14;
+    u8 pad18[0x1CA0];
+    u16 unk1CB8;
+    u8 pad1CBA[0x2C6];
+    s32 unk1F80;
+    u8 pad1F84[0x1AF0];
+    s32 unk3A74;
+    u8 pad3A78[0x1E8];
+    u16 unk3C60;
+};
+
+struct PafJpegState {
+    u8 pad0[0x3A];
+    s16 unk3A;
+};
+
+struct PafJpegDecObj {
+    u8 pad0[0xDB4];
+    struct PafJpegState *stateDB4;
+};
+
+struct PafMallocState {
+    u8 pad0[0x354];
+    u32 hblks;
+    u8 pad358[0x10];
+    u32 hblkhd;
+    u32 arena;
+    u8 pad370[0x8];
+    u32 usmblks;
+};
+
+struct PafStreamFlags {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct PafGeStall {
+    u8 pad0[0x4];
+    void *stall;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };

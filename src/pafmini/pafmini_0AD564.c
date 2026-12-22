@@ -740,10 +740,10 @@ s32 func_000D5660(void *arg0) {
     s32 var_v0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x14);
+    temp_v1 = (void *) ((struct PafImeDictObj *) arg0)->sub14;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, u8 *, 0x88) != 0;
+        var_v0 = ((struct PafImeDictEntry *) temp_v1)->unk88 != 0;
     }
     return var_v0;
 }
@@ -941,7 +941,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6518);
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6574);
 
 s32 func_000D662C(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 8) & 0xF) + M2C_FIELD(arg0, u8 *, 6) + 9;
+    return (((struct PafImeDictEntry *) arg0)->unk8 & 0xF) + ((struct PafImeDictEntry *) arg0)->unk6 + 9;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6644);
@@ -969,12 +969,12 @@ u16 func_000D7564(void *arg0) {
     void *temp_a0;
 
     var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) != -1) {
-        var_a1 = M2C_FIELD(arg0, u16 *, 0x1CB8);
+    if (((struct PafImeDictObj *) arg0)->unk4 != -1) {
+        var_a1 = ((struct PafImeDictObj *) arg0)->unk1CB8;
     } else {
-        temp_a0 = M2C_FIELD(arg0, void **, 0);
+        temp_a0 = (void *) ((struct PafImeDictObj *) arg0)->ptr0;
         if (temp_a0 != NULL) {
-            var_a1 = M2C_FIELD(temp_a0, u16 *, 0xE);
+            var_a1 = ((struct PafImeDictEntry *) temp_a0)->unkE;
         }
     }
     return var_a1;
@@ -1008,7 +1008,7 @@ s32 func_000D782C(void *arg0) {
 
     var_v0 = -1;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 (**)(s32, M2C_UNK), 0xC)(M2C_FIELD(arg0, s32 *, 0), 1);
+        var_v0 = ((struct PafImeDictObj *) arg0)->fnC((s32) ((struct PafImeDictObj *) arg0)->ptr0, 1);
     }
     return var_v0;
 }
@@ -1044,15 +1044,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7E48);
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7F20);
 
 void func_000D8010(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1F80) = 0;
+    ((struct PafImeDictObj *) arg0)->unk1F80 = 0;
     func_000D7F20((s32) arg0, arg1, 0);
 }
 
 void func_000D8030(void *arg0, s32 arg1) {
     s32 temp_a2;
 
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x1F80) + 1;
-    M2C_FIELD(arg0, s32 *, 0x1F80) = temp_a2;
+    temp_a2 = ((struct PafImeDictObj *) arg0)->unk1F80 + 1;
+    ((struct PafImeDictObj *) arg0)->unk1F80 = temp_a2;
     func_000D7F20((s32) arg0, arg1, temp_a2);
 }
 
@@ -1104,14 +1104,14 @@ u32 func_000D84F8(void *arg0) {
     u32 var_a5;
     void *var_a0;
 
-    temp_a3 = M2C_FIELD(arg0, u16 *, 0x3C60);
+    temp_a3 = ((struct PafImeDictObj *) arg0)->unk3C60;
     var_a4 = 0;
     var_a0 = arg0 + 0x3C64;
     var_a5 = 0;
     var_a1 = 0;
     if (temp_a3 != 0) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, u16 *, 0x82);
+            temp_v1 = ((struct PafImeDictEntry *) var_a0)->unk82;
             var_a0 += 0x84;
             if (var_a4 < temp_v1) {
                 var_a4 = temp_v1;

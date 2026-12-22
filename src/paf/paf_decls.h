@@ -4999,6 +4999,9 @@ struct PafMenuListVt {
     M2C_UNK (*v74)(void **, s32, s32);
     u8 pad78[0x4];
     M2C_UNK (*v7C)(void *, M2C_UNK, M2C_UNK, s32);
+    u8 pad80[0x38];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void **, M2C_UNK);
 };
 
 struct PafMenuListSub700 {
@@ -5009,11 +5012,29 @@ struct PafMenuListSub700 {
 
 struct PafMenuListObj {
     struct PafMenuListVt *vtable;
-    u8 pad4[0x6C4];
+    u8 pad4[0x32C];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+    u8 pad33C[0x8];
+    s32 unk344;
+    u8 pad348[0xC];
+    s32 unk354;
+    u8 pad358[0x4];
+    s32 unk35C;
+    u8 pad360[0x30];
+    struct PafMenuListObj *sub390;
+    u8 pad394[0x334];
     s8 unk6C8;
     u8 pad6C9[0x33];
     void **sub6FC;
     struct PafMenuListSub700 *sub700;
+};
+
+struct PafItemParam {
+    u8 pad0[0x8];
+    u32 flags8;
+    s32 unkC;
 };
 
 struct PafImeDictEntry {
@@ -5083,17 +5104,37 @@ struct PafSurfaceObj {
     u8 pad10[0x8];
     s32 width;
     s32 height;
-    u8 pad20[0x20];
+    u8 pad20[0x4];
+    u8 flag24;
+    u8 pad25[0x1B];
     s32 unk40;
     s32 unk44;
     s32 unk48;
     s32 unk4C;
     s32 unk50;
-    u8 pad54[0xC];
+    u8 pad54[0x8];
+    s32 unk5C;
     s32 unk60;
     s32 unk64;
     u8 pad68[0x10];
     s32 unk78;
+};
+
+struct PafSurfLayout270 {
+    u8 pad0[0x20 + LAYOUT_270_M4];
+    s32 unk20;
+    u8 pad24[0x1C + LAYOUT_270_M8 - LAYOUT_270_M4];
+    s32 unk40;
+};
+
+struct PafSurfSema150 {
+    u8 pad0[0x18 + LAYOUT_150_P8];
+    s32 sema;
+};
+
+struct PafJpegState {
+    u8 pad0[0x3A];
+    s16 unk3A;
 };
 
 struct PafJpegDecObj {
@@ -5111,7 +5152,9 @@ struct PafJpegDecObj {
     u8 padD94[0x4];
     M2C_UNK (*fnD98)(void *);
     M2C_UNK (*fnD9C)(void *, s32, s32, s32, s32);
-    u8 padDA0[0x1C];
+    u8 padDA0[0x14];
+    struct PafJpegState *stateDB4;
+    u8 padDB8[0x4];
     s32 unkDBC;
     s32 unkDC0;
 };

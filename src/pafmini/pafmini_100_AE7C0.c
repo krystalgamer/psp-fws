@@ -8,7 +8,7 @@
 s32 func_000AE7C0(void *arg0, s16 arg1) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
     return 0;
 }
@@ -20,23 +20,23 @@ s32 func_000AE7F4(void) {
 s32 func_0009665C(struct Unk_func_0009665C_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
-    return M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xDB4), s16 *, 0x3A) != 7;
+    return ((struct PafJpegDecObj *) arg0)->stateDB4->unk3A != 7;
 }
 
 s32 func_000966A4(struct Unk_func_000966A4_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x109, 0, temp_a0 + 0x3C4);
-    return M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xDB4), s16 *, 0x3A) != 1;
+    return ((struct PafJpegDecObj *) arg0)->stateDB4->unk3A != 1;
 }
 
 s32 func_000966EC(struct Unk_func_000966EC_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x106, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -44,7 +44,7 @@ s32 func_000966EC(struct Unk_func_000966EC_0 *arg0) {
 s32 func_0009671C(struct Unk_func_0009671C_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x107, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -119,7 +119,7 @@ s32 func_000968A0(void) {
 s32 func_000968B0(struct Unk_func_000968B0_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x100, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -127,7 +127,7 @@ s32 func_000968B0(struct Unk_func_000968B0_0 *arg0) {
 s32 func_000968E0(struct Unk_func_000968E0_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x101, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -135,7 +135,7 @@ s32 func_000968E0(struct Unk_func_000968E0_0 *arg0) {
 s32 func_00096910(struct Unk_func_00096910_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x10B, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -143,7 +143,7 @@ s32 func_00096910(struct Unk_func_00096910_0 *arg0) {
 s32 func_00096940(struct Unk_func_00096940_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x10C, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -151,7 +151,7 @@ s32 func_00096940(struct Unk_func_00096940_0 *arg0) {
 s32 func_00096970(struct Unk_func_00096970_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
     return 0;
 }
@@ -159,7 +159,7 @@ s32 func_00096970(struct Unk_func_00096970_0 *arg0) {
 s32 func_000969A0(struct Unk_func_000969A0_0 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
     func_000972A8(temp_a0, 0x109, 0x105, 0, temp_a0 + 0x3C4);
     return 0;
 }
