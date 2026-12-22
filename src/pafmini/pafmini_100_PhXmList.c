@@ -40,7 +40,7 @@ struct Alloc_Xm2 { Alloc_Xm2() {} ~Alloc_Xm2() {} };
 
 struct Appear_Xm {
     u8 raw[0xBB0];
-    inline Appear_Xm(void *w) { func_00084A54(this, w); }
+    Appear_Xm(void *w);
 };
 
 struct W_Xm {

@@ -220,7 +220,8 @@ struct V_19B2C {
     int size() const { return n; }
     It_19B2C begin() { return It_19B2C(d); }
     It_19B2C end() { return It_19B2C(d + n); }
-    inline It_19B2C erase(It_19B2C it) { return func_00019B2C(this, it, it + 1); }
+    It_19B2C erase(It_19B2C first, It_19B2C last);
+    inline It_19B2C erase(It_19B2C it) { return erase(it, it + 1); }
 };
 
 #if FW_VERSION == 100

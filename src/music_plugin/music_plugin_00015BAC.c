@@ -108,8 +108,8 @@ struct Self15C1C {
 
 struct Mp3Reader15C1C {
     u8 pad[0x14];
-    inline Mp3Reader15C1C() { func_00019200(this); }
-    inline ~Mp3Reader15C1C() { func_00019230((s32)this); }
+    Mp3Reader15C1C();
+    ~Mp3Reader15C1C();
 };
 
 static inline void decodeImage15C1C(paf::Image *img, void *job, u8 flag, paf::ImageBuf &buf) {
