@@ -2060,7 +2060,7 @@ Class_0005DFF8::~Class_0005DFF8() {
 }
 
 s32 Class_0005DFF8::Close() {
-    return func_0002C894(this);
+    return func_0002C894((MusicMainObj *)(this));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C894);
@@ -2197,7 +2197,7 @@ Class_00088100::~Class_00088100() {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_0005E038_2::~Class_0005E038_2() {
     func_0002CD64((s32) this);
-    func_0002CF3C((s32) this);
+    func_0002CF3C((MusicMainObj *)((s32) this));
 }
 #endif
 
@@ -2243,27 +2243,25 @@ u8 func_0002CF84(void *arg0, s32 arg1) {
     return r;
 }
 
-s32 func_0002CFB4(void *arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0002CFB4(MusicMainObj *arg0, s32 arg1) {
     s32 var_v1;
     void *temp_v0;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (obj->unk14 >= (arg1 + 2))) {
-        temp_v0 = obj->unk0C + arg1;
+    if ((arg1 >= 0) && (arg0->unk14 >= (arg1 + 2))) {
+        temp_v0 = arg0->unk0C + arg1;
         var_v1 = (((u8 *)temp_v0)[0] << 8) | ((u8 *)temp_v0)[1];
     }
     return var_v1;
 }
 
-s32 func_0002CFF0(void *arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0002CFF0(MusicMainObj *arg0, s32 arg1) {
     s32 var_a2;
     void *temp_v1;
 
     var_a2 = 0;
-    if ((arg1 >= 0) && (obj->unk14 >= (arg1 + 4))) {
-        temp_v1 = obj->unk0C + arg1;
+    if ((arg1 >= 0) && (arg0->unk14 >= (arg1 + 4))) {
+        temp_v1 = arg0->unk0C + arg1;
         var_a2 = (((u8 *)temp_v1)[0] << 0x18) | (((u8 *)temp_v1)[1] << 0x10) | (((u8 *)temp_v1)[2] << 8) | ((u8 *)temp_v1)[3];
     }
     return var_a2;
@@ -4387,14 +4385,13 @@ u8 func_00035CCC(s32 *arg0, s32 arg1) {
     return r;
 }
 
-s32 func_00035CFC(void *arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_00035CFC(MusicMainObj *arg0, s32 arg1) {
     s32 var_v1;
     void *temp_v0;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (obj->unk14 >= (arg1 + 2))) {
-        temp_v0 = obj->unk0C + arg1;
+    if ((arg1 >= 0) && (arg0->unk14 >= (arg1 + 2))) {
+        temp_v0 = arg0->unk0C + arg1;
         var_v1 = (((u8 *)temp_v0)[0] << 8) | ((u8 *)temp_v0)[1];
     }
     return var_v1;

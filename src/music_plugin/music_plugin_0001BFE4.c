@@ -24,7 +24,7 @@ extern "C" s32 func_0001BFE4(s32 *arg0, s32 arg1) {
             s32 a = arg0[1];
             s32 b = arg0[2];
             func_0001EAB0(func_000165FC(a, b), sp[1], sp[0]);
-            func_0001D1B0((s32)arg0);
+            func_0001D1B0((MusicMainObj *)((s32)arg0));
             arg0[3] = sp[1];
         }
         t = r;

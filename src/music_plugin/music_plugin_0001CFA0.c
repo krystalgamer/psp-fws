@@ -11,14 +11,13 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 #if FW_VERSION == 100
 extern "C" s32 func_00016660(s32, s32);
 
-extern "C" s32 func_0001CFA0(s32 arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+extern "C" s32 func_0001CFA0(MusicMainObj *arg0, s32 arg1) {
     s32 i = 0;
-    s32 a = func_0001689C(obj->unk04, arg1);
-    s32 n = func_00016660(obj->unk04, a);
+    s32 a = func_0001689C(arg0->unk04, arg1);
+    s32 n = func_00016660(arg0->unk04, a);
     if (n > 0) {
         do {
-            if (arg1 == func_00016728(obj->unk04, a, i)) return i;
+            if (arg1 == func_00016728(arg0->unk04, a, i)) return i;
             i++;
         } while (i < n);
     }

@@ -79,7 +79,7 @@ extern "C" char D_0005DDF8[];
 extern "C" void func_0002A87C(char *arg0) {
     s32 *p;
     s32 v;
-    func_0003245C(arg0);
+    func_0003245C((MusicMainObj *)(arg0));
     *(char **)arg0 = D_VT;
     *(s32 *)(arg0 + 0x88) = -1;
     *(s32 *)(arg0 + 0x8C) = 0;
@@ -99,7 +99,7 @@ extern "C" void func_0002A87C(char *arg0) {
 extern "C" void func_0002A90C(char *arg0) {
     s32 *p;
     s32 v;
-    func_0003245C(arg0);
+    func_0003245C((MusicMainObj *)(arg0));
     *(char **)arg0 = D_VT;
     *(s32 *)(arg0 + 0x88) = -1;
     *(s32 *)(arg0 + 0x8C) = 0;

@@ -459,24 +459,23 @@ extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
 M2C_UNK func_0002A6A8(s32, M2C_UNK *, M2C_UNK);     /* extern */
 extern M2C_UNK D_0005E11C;
 
-extern "C" s32 func_0002EA88(void *arg0) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+extern "C" s32 func_0002EA88(MusicMainObj *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_s1;
 
     var_s1 = 0;
-    if (obj->unk70 == 0) {
-        temp_v0 = obj->unk6C;
+    if (arg0->unk70 == 0) {
+        temp_v0 = arg0->unk6C;
         if (temp_v0 != 0) {
             func_0002A6A8(temp_v0, &D_0005E11C, 0x90);
-            obj->unk6C = 0;
+            arg0->unk6C = 0;
         }
     } else {
         temp_v0_2 = sceAudiocodecReleaseEDRAM(arg0);
         var_s1 = temp_v0_2;
         if (temp_v0_2 == 0) {
-            obj->unk70 = 0;
+            arg0->unk70 = 0;
         } else {
             var_s1 = 0x8300;
         }
@@ -524,7 +523,7 @@ extern "C" s32 func_0002EB08(void) {
                         goto do_second;
                     }
 free0:
-                    func_0002EA88(&D_00062D80);
+                    func_0002EA88((MusicMainObj *)&D_00062D80);
                     if (ret != 0) {
                         return ret;
                     }
@@ -540,7 +539,7 @@ do_second:
                     if (ret == 0) {
                         goto ok;
                     }
-                    func_0002EA88(c);
+                    func_0002EA88((MusicMainObj *)(c));
                 } else {
                     ret = 0x9609;
                 }
@@ -564,8 +563,8 @@ extern "C" s32 func_0002EC9C(void) {
     s32 r = 0x9609;
     if (__builtin_expect(D_00062E80 != 0, 0)) {
         func_0002F19C();
-        func_0002EA88(D_00062E00);
-        func_0002EA88(D_00062E00 - 0x80);
+        func_0002EA88((MusicMainObj *)(D_00062E00));
+        func_0002EA88((MusicMainObj *)(D_00062E00 - 0x80));
         D_00062E80 = 0;
         r = 0;
     }

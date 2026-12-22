@@ -63,7 +63,7 @@ extern "C" s32 func_0002C124(Self2C124 *self, Info2C124 *info, Class_0005E538_b2
                 const char *root = (self->f10 != NULL) ? self->f10 : self->f14;
                 struct PathWrap {
                     u8 data[sizeof(Class_0005CFA0)];
-                    PathWrap(const char *r) { func_0001B518(this, (s32) r); }
+                    PathWrap(const char *r) { func_0001B518((MusicMainObj *)(this), (s32) r); }
                     ~PathWrap() { ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0(); }
                 } path(root);
                 const char *full = func_0001B66C(&path, "/UMD_AUDIO/06DTCH01.DAT");
@@ -75,7 +75,7 @@ extern "C" s32 func_0002C124(Self2C124 *self, Info2C124 *info, Class_0005E538_b2
                         if (ret >= 0) {
                             ret = func_0002CDB0(&reader, 4);
                             if (ret >= 0) {
-                                s32 sz = func_0002CFF0(&reader, 0);
+                                s32 sz = func_0002CFF0((MusicMainObj *)(&reader), 0);
                                 Class_0005E538_b2 *obj = new Class_0005E538_b2((s32) full, sce_paf_private_strlen((s32) full), 1, off + 0x20, sz);
                                 *out = obj;
                                 if (obj == NULL) {

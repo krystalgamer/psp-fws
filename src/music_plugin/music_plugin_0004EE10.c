@@ -9,14 +9,13 @@ void func_0004EE10(MusicMainObj *arg0, s32 arg1) {
     arg0->unk08 = arg1;
 }
 
-s32 func_0004EE18(void *arg0) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0004EE18(MusicMainObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50(arg0 + (0x34 + LAYOUT_150_P12)) != 0) {
-        if (obj->unk14 != 0) {
-            if (obj->unk18 != 0) {
+    if (func_0002DC50(((u8 *)arg0) + (0x34 + LAYOUT_150_P12)) != 0) {
+        if (arg0->unk14 != 0) {
+            if (arg0->unk18 != 0) {
                 var_v1 = 1;
             }
         }

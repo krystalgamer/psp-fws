@@ -206,7 +206,7 @@ s32 func_00055150(void *);
 struct Parser48124 {
     u32 d[4];
     Parser48124(void *p, s32 len) {
-        func_00055134(this, (s32)p, len);
+        func_00055134((MusicMainObj *)(this), (s32)p, len);
     }
     ~Parser48124() {
         func_00055148((s32)this);

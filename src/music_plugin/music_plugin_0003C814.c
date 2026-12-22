@@ -14,7 +14,7 @@ extern "C" {
 struct Mu3D094Str {
     u8 data[0x408];
     Mu3D094Str(const char *s) {
-        func_0001B518((s32) this, (s32) s);
+        func_0001B518((MusicMainObj *)((s32) this), (s32) s);
     }
     ~Mu3D094Str() {
         ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0();

@@ -60,7 +60,7 @@ void func_00056A88(void) {
 }
 
 Class_000610F0::Class_000610F0() : unk4(-1) {
-    func_00041A6C((u8 *) this + 8);
+    func_00041A6C((MusicFlags *)((u8 *) this + 8));
 
 }
 
@@ -86,11 +86,10 @@ void func_00056BBC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk08 = arg3;
 }
 
-void func_00056BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
-    obj->unk00 = arg1;
-    obj->unk04 = arg2;
-    obj->unk08 = arg3;
+void func_00056BCC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
+    arg0->unk08 = arg3;
 }
 
 void func_00056BDC(void) {

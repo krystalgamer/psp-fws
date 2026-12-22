@@ -1255,9 +1255,8 @@ extern "C" void func_00005824(paf::PhWidget * arg0, MusicMainObj *arg1) {
     arg0->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, temp_s0));
 }
 
-extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-    MusicMainObj *obj = (MusicMainObj *)arg3;
-    if (((obj->unk04 ^ 1) == 0) && obj->unk58 == 5) {
+extern "C" void func_00005894(paf::PhWidget * arg0, paf::PhTimer * arg1, int arg2, MusicMainObj *arg3) {
+    if (((arg3->unk04 ^ 1) == 0) && arg3->unk58 == 5) {
         func_0000BC90(arg3);
     }
 }
@@ -1298,7 +1297,7 @@ extern "C" void func_000063C4(void) {
     for (Iter63C4 it = D_00061DC0.begin(); it != D_00061DC0.end(); it++) {
         operator delete(*it);
     }
-    func_00013174(&D_00061DC0);
+    func_00013174((MusicMainList *)(&D_00061DC0));
 }
 
 extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
@@ -1406,7 +1405,7 @@ extern "C" void func_00006764(void) {
             n = nx;
         } while (n != h);
     }
-    func_0001322C(&D_00061DCC);
+    func_0001322C((MusicMainList *)(&D_00061DCC));
 }
 
 #if FW_VERSION == 100
@@ -2906,7 +2905,7 @@ extern "C" void func_0000A24C(void) {
             n = nx;
         } while (n != h);
     }
-    func_00013334(&D_00061DD8);
+    func_00013334((MusicMainList *)(&D_00061DD8));
 }
 
 extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
@@ -4602,7 +4601,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000101A8);
 extern "C" {
     s32 func_00017AEC(s32, s32);
     s32 func_00003E74(s32);
-    void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, void *);
+    void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, MusicMainObj *);
 }
 
 extern "C" void func_000108B4(void) {

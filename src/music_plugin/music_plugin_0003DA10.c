@@ -201,7 +201,7 @@ struct S_3DDC0 {
 };
 struct Path_3DDC0 {
     u8 data[0x410];
-    Path_3DDC0(const char *s) { func_0001B518((void *) this, (s32) s); }
+    Path_3DDC0(const char *s) { func_0001B518((MusicMainObj *)((void *) this), (s32) s); }
     ~Path_3DDC0() { ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0(); }
 };
 extern "C" S_3DDC0 *func_00013858(void *);

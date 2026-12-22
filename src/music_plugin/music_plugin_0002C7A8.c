@@ -21,6 +21,6 @@ Class_0005DFF8::~Class_0005DFF8() {
 }
 
 s32 Class_0005DFF8::Close() {
-    return func_0002C894(this);
+    return func_0002C894((MusicMainObj *)(this));
 }
 #endif

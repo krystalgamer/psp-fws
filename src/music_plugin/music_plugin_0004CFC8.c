@@ -150,7 +150,7 @@ extern "C" void func_0004D2A0(char *arg0) {
     new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
     new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
     new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
+    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
     new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
@@ -171,7 +171,7 @@ extern "C" void func_0004D408(char *arg0) {
     new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
     new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
     new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
+    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
     new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
@@ -198,7 +198,7 @@ extern "C" void func_0004D570(char *arg0, s32 arg1) {
     new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
     new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
     new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
+    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
     new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
@@ -219,7 +219,7 @@ extern "C" void func_0004D6E0(char *arg0, s32 arg1) {
     new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
     new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
     new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
+    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
     new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }

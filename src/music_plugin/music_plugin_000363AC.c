@@ -131,7 +131,7 @@ extern "C" s32 func_000363AC(void *arg0);
 extern "C" s32 func_0003676C(s32 *arg0) {
     s32 ret = func_000363AC(arg0);
     if (ret >= 0) {
-        arg0[10] = func_00035CFC(arg0, 0x16);
+        arg0[10] = func_00035CFC((MusicMainObj *)(arg0), 0x16);
         return 0;
     }
     return ret;
@@ -1938,10 +1938,9 @@ void func_00041A60(MusicMainObj *arg0) {
     f->unk04 = 0;
 }
 
-void func_00041A6C(void *arg0) {
+void func_00041A6C(MusicFlags *arg0) {
     ((MusicMainObj *)arg0)->unk00 = 0;
-    MusicFlags *f = (MusicFlags *)arg0;
-    f->unk04 = 0;
+    arg0->unk04 = 0;
 }
 
 void func_00041A78(void) {
@@ -1973,19 +1972,16 @@ s32 func_00041BDC(s32 arg0) {
     return sce_paf_private_memcmp(arg0, (s32) "VBRI", 4) == 0;
 }
 
-s32 func_00041C04(void *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    return (f->unk04 << 8) | f->unk05;
+s32 func_00041C04(MusicFlags *arg0) {
+    return (arg0->unk04 << 8) | arg0->unk05;
 }
 
-s32 func_00041C18(void *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    return (f->unk06 << 8) | f->unk07;
+s32 func_00041C18(MusicFlags *arg0) {
+    return (arg0->unk06 << 8) | arg0->unk07;
 }
 
-s32 func_00041C2C(void *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    return (f->unk08 << 8) | f->unk09;
+s32 func_00041C2C(MusicFlags *arg0) {
+    return (arg0->unk08 << 8) | arg0->unk09;
 }
 
 void func_00041C40(s32 arg0) {
@@ -2014,8 +2010,7 @@ void func_00041CCC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041CE8);
 
-u8 func_00041D4C(void *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    return f->unk1A;
+u8 func_00041D4C(MusicFlags *arg0) {
+    return arg0->unk1A;
 }
 #endif

@@ -294,7 +294,7 @@ struct Tmp4E470 {
     s32 unk0;
     u8 unk4;
     u8 pad5[0xB];
-    Tmp4E470() { func_00041A6C(this); }
+    Tmp4E470() { func_00041A6C((MusicFlags *)(this)); }
     ~Tmp4E470() { func_00041A80((s32) this); }
 };
 struct Out4E470 {
@@ -519,14 +519,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EE10);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_0004EE18(void *arg0) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0004EE18(MusicMainObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50(arg0 + (0x34 + LAYOUT_150_P12)) != 0) {
-        if (obj->unk14 != 0) {
-            if (obj->unk18 != 0) {
+    if (func_0002DC50(((u8 *)arg0) + (0x34 + LAYOUT_150_P12)) != 0) {
+        if (arg0->unk14 != 0) {
+            if (arg0->unk18 != 0) {
                 var_v1 = 1;
             }
         }
@@ -536,14 +535,13 @@ s32 func_0004EE18(void *arg0) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0004EE18(void *arg0) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0004EE18(MusicMainObj *arg0) {
     s32 var_a0;
 
     var_a0 = 0;
-    if (func_00058B1C(arg0 + 0x40) != 0) {
-        if (obj->unk14 != 0) {
-            var_a0 = obj->unk18 != 0;
+    if (func_00058B1C(((u8 *)arg0) + 0x40) != 0) {
+        if (arg0->unk14 != 0) {
+            var_a0 = arg0->unk18 != 0;
         }
     }
     return var_a0;

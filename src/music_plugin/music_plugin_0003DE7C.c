@@ -17,7 +17,7 @@ extern "C" s32 func_0003DE7C(s32 *arg0) {
     if (__builtin_expect(src == 0, 0)) {
         src = (s32)(arg0 + 5);
     }
-    func_0001B518(&b, src);
+    func_0001B518((MusicMainObj *)(&b), src);
     char *p = (char *)func_0001B920((s32)&b);
     if (p != 0 && sce_paf_private_strncmp(p, kGP, 2) == 0) {
         r = sce_paf_private_strtol(p + 2, 0, 16);

@@ -77,13 +77,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C24);
 INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050DA8);
 
 void func_00051510(s32 *arg0) {
-    func_000507B0(arg0);
+    func_000507B0((MusicMainObj *)arg0);
     arg0[0] = (s32) D_00060C48;
     arg0[1] = (s32) (D_00060C48 + 0x54);
 }
 
 void func_00051548(s32 *arg0) {
-    func_000507B0(arg0);
+    func_000507B0((MusicMainObj *)arg0);
     arg0[0] = (s32) D_00060C48;
     arg0[1] = (s32) (D_00060C48 + 0x54);
 }

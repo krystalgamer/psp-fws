@@ -109,7 +109,7 @@ void func_00041A60(MusicMainObj *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
 }
 
-void func_00041A6C(void *arg0) {
+void func_00041A6C(MusicFlags *arg0) {
     ((MusicMainObj *)arg0)->unk00 = 0;
     M2C_FIELD(arg0, s8 *, 4) = 0;
 }
