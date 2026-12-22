@@ -644,21 +644,14 @@ struct PafDeque_4C7B0 {
     u32 count;
     u32 numBlocks;
     PafDequeElem_4C7B0 **blocks;
+    ~PafDeque_4C7B0();
 };
 
-extern "C" void func_0004C7B0(PafDeque_4C7B0 *self) {
-    for (u32 i = 0; i < self->numBlocks; i++) {
-        delete[] self->blocks[i];
+PafDeque_4C7B0::~PafDeque_4C7B0() {
+    for (u32 i = 0; i < numBlocks; i++) {
+        delete[] blocks[i];
     }
-    delete[] self->blocks;
-}
-
-extern "C" void func_0004C884(void *arg0) {
-    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) arg0;
-    for (u32 i = 0; i < self->numBlocks; i++) {
-        delete[] self->blocks[i];
-    }
-    delete[] self->blocks;
+    delete[] blocks;
 }
 
 extern "C" void func_0004C958(PafDequeRef *d, s32 newCount_s, PafDequeOwner *owner) {

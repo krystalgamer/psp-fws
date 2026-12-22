@@ -962,16 +962,17 @@ struct Obj11968 {
     void *f1C;
     s32 f20;
     s32 f24;
+    s32 Method_00011968(const psjsname &name, PSJSValue *out);
 };
 extern "C" PSJSValue func_00008E78(void *, s32);
-extern "C" s32 func_00011968(Obj11968 *self, const psjsname &name, PSJSValue *out) {
-    void *ctx = self->f1C;
+s32 Obj11968::Method_00011968(const psjsname &name, PSJSValue *out) {
+    void *ctx = f1C;
     if (__builtin_expect(*(const s32 *)&name != ((struct PSJSContextObj *) ctx)->unk184, 0)) {
-        return ((PSJSObject *) self)->PSJSObject::GetAttr(name, out);
+        return ((PSJSObject *) this)->PSJSObject::GetAttr(name, out);
     }
     if (out != 0) {
         Lock11968 lk;
-        *out = func_00008E78(self->f1C, self->f24);
+        *out = func_00008E78(f1C, f24);
     }
     return 1;
 }

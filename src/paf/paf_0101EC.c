@@ -1001,16 +1001,17 @@ struct Obj126C8 {
     void *f1C;
     s32 f20;
     s32 f24;
+    s32 Method_000126C8(const psjsname &name, PSJSValue *out);
 };
 extern "C" PSJSValue func_000095AC(void *, s32);
-extern "C" s32 func_000126C8(Obj126C8 *self, const psjsname &name, PSJSValue *out) {
-    void *ctx = self->f1C;
+s32 Obj126C8::Method_000126C8(const psjsname &name, PSJSValue *out) {
+    void *ctx = f1C;
     if (__builtin_expect(*(const s32 *)&name != ((struct PSJSContextObj *) ctx)->unk184, 0)) {
-        return ((PSJSObject *) self)->PSJSObject::GetAttr(name, out);
+        return ((PSJSObject *) this)->PSJSObject::GetAttr(name, out);
     }
     if (out != 0) {
         Lock126C8 lk;
-        *out = func_000095AC(self->f1C, self->f24);
+        *out = func_000095AC(f1C, f24);
     }
     return 1;
 }

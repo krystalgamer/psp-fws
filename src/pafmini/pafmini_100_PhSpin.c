@@ -393,20 +393,31 @@ s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00068A1C(u8 *self, paf::PhEvent *ev) {
-    if (self[0x334] != 0) {
-        ((paf::PhHandler *) self)->DoCallBack(0x80009, ev);
+struct PhSpin_068A1C {
+    void **vt;
+    u8 pad04[0x32D];
+    u8 unk331;
+    u8 pad332[2];
+    u8 unk334;
+    u8 pad335[0x33B];
+    paf::PhWidget *unk670;
+    s32 Method_00068A1C(paf::PhEvent *ev);
+};
+
+s32 PhSpin_068A1C::Method_00068A1C(paf::PhEvent *ev) {
+    if (unk334 != 0) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80009, ev);
     }
-    if (self[0x331] == 0) {
-        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 6);
+    if (unk331 == 0) {
+        ((s32 (*)(void *, s32)) vt[0x64 / 4])(this, 6);
     }
     vec4 v;
     v.x = 1.0f;
     v.y = 1.0f;
     v.z = 1.0f;
     v.w = 0.0f;
-    (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
-    return ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
+    unk670->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
+    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(ev);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068A1C);
