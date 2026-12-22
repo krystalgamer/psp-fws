@@ -4970,6 +4970,82 @@ struct PafTimerOwner {
     struct PafTimerTarget *unk1C;
 };
 
+struct PafFontAllocOps {
+    s32 ctx;
+    u8 pad4[0xC];
+    M2C_UNK (*freeFn)(s32, s32);
+};
+
+struct PafFontAllocHolder {
+    u8 pad0[0x48];
+    struct PafFontAllocOps *ops;
+};
+
+struct PafFontCacheObj {
+    u8 pad0[0x4];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x1C];
+    u8 *buf2C;
+    u8 pad30[0x4];
+    u16 unk34;
+};
+
+struct PafMenuListVt {
+    u8 pad0[0x6C];
+    M2C_UNK (*v6C)(void **, s32, s32);
+    M2C_UNK (*v70)(void **, s32);
+    M2C_UNK (*v74)(void **, s32, s32);
+    u8 pad78[0x4];
+    M2C_UNK (*v7C)(void *, M2C_UNK, M2C_UNK, s32);
+};
+
+struct PafMenuListSub700 {
+    u8 pad0[0x1FE];
+    s8 unk1FE;
+    s8 unk1FF;
+};
+
+struct PafMenuListObj {
+    struct PafMenuListVt *vtable;
+    u8 pad4[0x6C4];
+    s8 unk6C8;
+    u8 pad6C9[0x33];
+    void **sub6FC;
+    struct PafMenuListSub700 *sub700;
+};
+
+struct PafImeDictEntry {
+    u8 pad0[0x6];
+    u8 unk6;
+    u8 pad7[0x1];
+    u8 unk8;
+    u8 pad9[0x5];
+    u16 unkE;
+    u8 pad10[0x72];
+    u16 unk82;
+    u8 pad84[0x4];
+    u8 unk88;
+};
+
+struct PafImeDictObj {
+    struct PafImeDictEntry *ptr0;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 (*fnC)(s32, M2C_UNK);
+    u8 pad10[0x4];
+    struct PafImeDictEntry *sub14;
+    u8 pad18[0x1CA0];
+    u16 unk1CB8;
+    u8 pad1CBA[0x2C6];
+    s32 unk1F80;
+    u8 pad1F84[0x1AF0];
+    s32 unk3A74;
+    u8 pad3A78[0x1E8];
+    u16 unk3C60;
+};
+
 struct PafIvec4 {
     s32 x, y, z, w;
 };

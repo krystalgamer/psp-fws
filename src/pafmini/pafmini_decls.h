@@ -2412,6 +2412,47 @@ struct PafEventFlags {
     u32 flags4;
 };
 
+struct PafMenuListVt {
+    u8 pad0[0x68];
+    M2C_UNK (*v68)(void **, s32, s32);
+    M2C_UNK (*v6C)(void **, s32, s32);
+    M2C_UNK (*v70)(void **, s32);
+    M2C_UNK (*v74)(void **, s32, s32);
+    u8 pad78[0x4];
+    M2C_UNK (*v7C)(void *, M2C_UNK, M2C_UNK, s32);
+    u8 pad80[0x28];
+    s32 (*vA8)(void **, s32, s32);
+    u8 padAC[0x4];
+    s32 (*vB0)(void **, s32, s32);
+    u8 padB4[0x4];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void **, M2C_UNK);
+};
+
+struct PafMenuListObj {
+    struct PafMenuListVt *vtable;
+    u8 pad4[0x32C];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+    u8 pad33C[0x8];
+    s32 unk344;
+    u8 pad348[0xC];
+    s32 unk354;
+    u8 pad358[0x4];
+    s32 unk35C;
+    u8 pad360[0x30];
+    struct PafMenuListObj *sub390;
+    u8 pad394[0x368];
+    void **sub6FC;
+};
+
+struct PafItemParam {
+    u8 pad0[0x8];
+    u32 flags8;
+    s32 unkC;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };
