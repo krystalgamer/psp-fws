@@ -109,7 +109,110 @@ extern "C" s32 func_00019308(s32 arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct MssReader1934C {
+    s32 f00;
+    u8 pad04[4];
+    s32 fd;      /* 0x8 */
+    s32 dataLen; /* 0xC */
+    u8 *data;    /* 0x10 */
+    s32 Load(const char *path);
+};
+
+extern "C" {
+s64 sceIoLseek(s32, s64, s32);
+s32 vshMSAudioInitFringe(s32, void *, s32, void *);
+s32 vshMSAudioDecryptFringe(s32, void *, void *, s32, void *, void *);
+s32 vshMSAudioEndFringe(void);
+}
+
+s32 MssReader1934C::Load(const char *path) {
+    u8 hdr[0x20];
+    u64 key;
+    u64 iv;
+    s32 ret = 0;
+    s32 fd = sceIoOpen((void *) path, 1, 0);
+    this->fd = fd;
+    if (fd == 0) {
+        ret = 0x80070005;
+    }
+    sceIoRead(fd, hdr, 0x20);
+    if (func_0001E000((s32) hdr) != 0x2E4D5353) {
+        return 0x80070005;
+    }
+    s32 dataOff = func_0001E0C8((s32) (hdr + 4)) + 6;
+    u8 b6 = hdr[6];
+    u32 encFlag = b6 >> 7;
+    s32 ver = b6 & 0xF;
+    bool verOk = false;
+    if (ver >= 0) {
+        if (ver < 2) {
+            verOk = true;
+        }
+    }
+    if (!verOk) {
+        return 0x80004002;
+    }
+    this->dataLen = func_0001E000((s32) (hdr + 8));
+    if (func_0001E0C8((s32) (hdr + 0x10)) != 0) {
+        return 0x80004002;
+    }
+    s32 fringeCnt = func_0001E0C8((s32) (hdr + 0x12));
+    u8 fringe[fringeCnt * 0x20];
+    sceIoLseek(this->fd, 0x20, 0);
+    sceIoRead(this->fd, fringe, fringeCnt * 0x20);
+    s32 blocks = ((u32) this->dataLen >> 3) + 0x21;
+    u8 *raw = (u8 *) new u64[blocks];
+    sceIoLseek(this->fd, (s64) dataOff, 0);
+    if (sceIoRead(this->fd, raw, this->dataLen) < 0) {
+        if (raw != 0) {
+            delete[] raw;
+        }
+        return 0x80004005;
+    }
+    if (encFlag == 1) {
+        ret = vshMSAudioInitFringe(this->f00, &key, fringeCnt, fringe);
+        if (ret < 0) {
+            if (raw != 0) {
+                delete[] raw;
+            }
+            return 0x80004005;
+        }
+        iv = 0;
+        u8 *dec = (u8 *) new u64[blocks];
+        u8 *dst = dec;
+        s32 rem = this->dataLen;
+        u8 *src = raw;
+        while (rem >= 0) {
+            ret = vshMSAudioDecryptFringe(this->f00, dst, src, 0x100, &iv, &key);
+            blocks -= 0x20;
+            rem -= 0x100;
+            if (blocks < 0) {
+                break;
+            }
+            src += 0x100;
+            dst += 0x100;
+            iv = *(u64 *) (src - 8);
+        }
+        if (raw != 0) {
+            delete[] raw;
+        }
+        if (ret < 0) {
+            return 0x80004005;
+        }
+        ret = vshMSAudioEndFringe();
+        if (ret < 0) {
+            return 0x80004005;
+        }
+        this->data = dec;
+    } else {
+        this->data = raw;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001934C);
+#endif
 
 extern "C" s32 func_000195E0(void *arg0) {
     s32 r = 0;
