@@ -300,7 +300,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-void UpdShowError(void) __asm__("func_00002D84");
 #endif
 
 #ifdef __cplusplus
@@ -348,7 +347,7 @@ namespace vsh {
     int GetString_Enter();
     int Infobar_Close(bool);
     int Infobar_Close();
-    int ShowButtonNavigation_Back(bool);
+    bool ShowButtonNavigation_Back(bool);
 }
 }
 #if FW_VERSION < 260
@@ -357,7 +356,7 @@ extern "C++" {
 namespace vsh {
     const wchar_t *GetString_Enter(Locale locale);
     const wchar_t *GetString_Back(Locale locale);
-    int ShowButtonNavigation_Enter(bool);
+    bool ShowButtonNavigation_Enter(bool);
     VWStr SetButtonNavigationString_Back(wchar_t const*);
     VWStr SetButtonNavigationString_Enter(wchar_t const*);
 }
@@ -489,9 +488,7 @@ typedef struct UpdSysIface {
 } UpdSysIface;
 
 #ifdef __cplusplus
-s32 UpdDownloadJob(void *arg) __asm__("func_00001210");
 extern "C" s32 func_000058D8(UpdApp *app);
-s32 UpdWriteData(UpdApp *app, void *buf, s32 n) __asm__("func_00003F30");
 #endif
 
 #ifdef __cplusplus
@@ -704,7 +701,11 @@ extern s8 D_00008586;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000D8C;
 s32 func_00000F94(void);
+#if FW_VERSION == 100
+void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
+#else
 extern s32 func_00001040;
+#endif
 extern s32 func_00001164;
 extern s32 func_000011A8;
 extern s32 func_00001290;
@@ -722,24 +723,15 @@ extern s32 func_0000269C;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
-void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 extern "C" void func_000003D4(s32 arg);
-void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
-s32 UpdGetState(UpdApp *app) __asm__("func_00004010");
 #if defined(__cplusplus) && FW_VERSION == 100
 #endif
-void UpdLoadNetconfDone(paf::View *view) __asm__("func_000018C0");
-void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
-void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000006B8");
-void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) __asm__("func_0000142C");
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 #if defined(__cplusplus) && FW_VERSION == 100
 /* SetButtonNavigationString_Back seen as returning the 0x14-byte string local (frame layout) */
 UpdWStrLocal UpdSetBackStringL(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 #endif
-bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
-bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
 extern "C" void func_00000A78(paf::PhWidget *w);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
@@ -768,16 +760,29 @@ void func_00000F5C(void);
 void func_00000FF4(void);
 void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000010B0(paf::PhWidget *w);
+#if FW_VERSION == 100
+s32 func_00001210(void *arg);
+void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#else
 void func_00001210(paf::PhWidget *w);
+#endif
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION == 100
+void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text);
+#else
 s32 func_0000142C(s32, s32);
+#endif
 #ifdef __cplusplus
 void func_000015D8(paf::PhWidget *w);
 #endif
 void func_00001714(void);
 void func_000017B4(s32 arg0);
 void func_000018C0(s32 arg0);
+#if FW_VERSION == 100
+void func_000019CC(const void *msg, s32 err, s32 flag);
+#else
 M2C_UNK func_000019CC(M2C_UNK *, M2C_UNK, M2C_UNK);
+#endif
 s32 func_00001A40(s32, s32);
 s32 func_00001B1C(void);
 void func_00001C20(void);
@@ -829,7 +834,11 @@ void func_00002960(s32 arg0);
 void func_000029A0(void);
 void func_00002B24(s32 arg0, s32 *result);
 void *func_00002C28(void **arg0);
+#if FW_VERSION == 100
+void func_00002D84(void);
+#else
 s32 func_00002D84(void);
+#endif
 #ifdef __cplusplus
 void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -942,7 +951,11 @@ s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelWaitSema(s32, s32, void *);
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 arg2);
 M2C_UNK scePowerCancelRequest(...);
+#if FW_VERSION == 100
+void sceUpdateDownloadAbort(void);
+#else
 M2C_UNK sceUpdateDownloadAbort(...);
+#endif
 s32 sceUpdateDownloadConnectServer(s32 *info, s32 *err);
 s32 sceUpdateDownloadEnd(void);
 s32 sceUpdateDownloadInit(void);
