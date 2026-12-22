@@ -3587,7 +3587,11 @@ void func_00002DA0(M2C_UNK **arg0);
 void func_00002DC8(M2C_UNK **arg0);
 void func_00002DF0(M2C_UNK **arg0);
 s32 func_0000309C(s32);
+#if FW_VERSION >= 282
 s32 func_00003388(struct Unk_func_00003388_0 *arg0);
+#else
+s32 func_00003388(LftvMainObj *arg0);
+#endif
 s32 func_00003444(LftvMainObj *arg0, s32 arg1);
 s32 func_00003628(LftvMainObj *arg0);
 s32 func_00003714(struct Unk_func_00003714_0 *arg0);
@@ -4368,7 +4372,7 @@ s32 func_0004494C(void);
 u8 func_000464E8(struct Unk_func_000464E8_0 *arg0);
 s32 func_00046D84(void);
 M2C_UNK *func_00046DB8(void);
-void func_00047978(void *arg0, void *arg1);
+void func_00047978(s32 *arg0, s32 *arg1);
 void func_00047BD0(struct Unk_func_00047BD0_0 *arg0, s8 arg1);
 void func_00048658(void);
 void func_0004867C(M2C_UNK **arg0);

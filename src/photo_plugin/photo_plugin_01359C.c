@@ -1570,7 +1570,7 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
 void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
     s32 temp_v0;
 
-    func_00004460(arg0->unk4);
+    func_00004460((PhJobOwner *)arg0->unk4);
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
         func_00027044(temp_v0);

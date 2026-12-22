@@ -253,7 +253,7 @@ void func_00003C40(PhViewer3C40 *viewer) {
     func_0001C81C((struct Unk_func_0001BDB4_0 *) viewer);
     if (viewer->unk4 != NULL && viewer->unk4->v10() == 0) {
         func_000182F8_v100((PhotoObj *)viewer->unk4);
-        func_00004460((struct Unk_func_00004460_0 *) viewer->unk4);
+        func_00004460((PhJobOwner *) viewer->unk4);
     }
     func_00011714();
 }
@@ -283,7 +283,7 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
         if (cur->IsBusy() == 0) {
             old = (PhItem *)(void *)((PhotoObj *)v)->unk04;
             func_000182F8_v100((PhotoObj *)old);
-            func_00004460((struct Unk_func_00004460_0 *) old);
+            func_00004460((PhJobOwner *) old);
         }
     }
     (PhItem *)((PhotoObj *)v)->unk04 = (s32)(it);
@@ -309,7 +309,7 @@ void func_00004028(M2C_UNK **v_) {
     ((s32 (*)(s32, s32, s32))func_0000C2A8)((s32) l, 0, 1);
 }
 
-void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
+void func_00017AD4(PhotoObj *arg0, s32 arg1) {
     s32 *mode = (s32 *) ((u8 *) arg0 + 0x14);
 
     switch (arg1) {

@@ -1398,8 +1398,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00003230);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000032F4);
 #else
-s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
-    LftvMainObj *obj = (LftvMainObj *)arg0;
+s32 func_00003388(LftvMainObj *obj) {
     s32 temp_a0;
     LftvMainObj *temp_s0;
     temp_s0 = (LftvMainObj *)((void *)obj->unk48);

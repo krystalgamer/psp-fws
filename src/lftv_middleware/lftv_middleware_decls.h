@@ -2223,7 +2223,7 @@ void _ZN14Class_00056480D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00056628D0Ev(s32 **arg0);
 void _ZN14Class_00056628D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00056628D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00056AF0D0Ev(s32 **arg0);
+void _ZN14Class_00056AF0D0Ev(LftvMwBuf *arg0);
 s32 _ZN14Class_00056AF0D2Ev(s32);
 void _ZN14Class_00056D48D2Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
@@ -2862,7 +2862,7 @@ void func_00044348(struct Unk_func_00044348_0 *arg0, struct Unk_func_00044348_1 
 s32 func_000443A4(s32, s32);
 s32 func_00044400(s32);
 s32 func_00044490(s32);
-s32 func_00044718(s32 arg0);
+s32 func_00044718(LftvMwBuf *arg0);
 void func_00044844(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00044874(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000448A4(M2C_UNK **arg0);

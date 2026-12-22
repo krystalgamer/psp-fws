@@ -12264,14 +12264,13 @@ void func_0000DEF8(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DF2C);
 
 void func_0000DFB4(NetconfPageStack *arg0) {
-    NcVec *obj = (NcVec *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_000032BC *) ((obj->unk0 + (obj->unk4 * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = obj->unk4 - 1;
-    temp_v0 = obj->unk8;
-    obj->unk4 = temp_v1;
+    ((Str_000032BC *) (((s32) arg0->items + (arg0->count * 0xC)) - 0xC))->~Str_000032BC();
+    temp_v1 = arg0->count - 1;
+    temp_v0 = arg0->capacity;
+    arg0->count = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {

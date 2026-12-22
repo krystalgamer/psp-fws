@@ -687,8 +687,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D2Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D1Ev);
 
-void _ZN14Class_00056AF0D0Ev(s32 **arg0) {
-    LftvMwBuf *obj = (LftvMwBuf *)arg0;
+void _ZN14Class_00056AF0D0Ev(LftvMwBuf *obj) {
     obj->unk00.p = &D_00056AF0;
     func_00045EA4(obj->unk08, obj->unk10);
     obj->unk08 = 0;
@@ -698,7 +697,7 @@ void _ZN14Class_00056AF0D0Ev(s32 **arg0) {
     obj->unk10 = 0;
     obj->unk14 = 0;
     obj->unk04 = 0;
-    scePaf_6261C0A5(arg0);
+    scePaf_6261C0A5((M2C_UNK **)obj);
 }
 #endif
 
@@ -969,8 +968,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000445B8);
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000446A0);
 
 #if FW_VERSION < 352
-s32 func_00044718(s32 arg0) {
-    LftvMwBuf *obj = (LftvMwBuf *)arg0;
+s32 func_00044718(LftvMwBuf *obj) {
     s32 temp_s0;
     s32 temp_s1;
 
@@ -980,8 +978,7 @@ s32 func_00044718(s32 arg0) {
     return temp_s1 + sce_paf_private_strlen(obj->unk10) + 4;
 }
 #else
-s32 func_00044718(s32 arg0) {
-    LftvMwBuf *obj = (LftvMwBuf *)arg0;
+s32 func_00044718(LftvMwBuf *obj) {
     s32 temp_s0;
     s32 temp_s1;
 

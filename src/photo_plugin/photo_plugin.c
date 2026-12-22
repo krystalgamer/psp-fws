@@ -1388,7 +1388,7 @@ void func_0000215C(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_000182F8(D_00031B40);
+        func_000182F8((PhotoObj *)D_00031B40);
     }
 }
 
@@ -1435,7 +1435,7 @@ void func_000022C8(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017AD4((Unk_func_00017AD4_0 *) D_00031B40, 0);
+            func_00017AD4((PhotoObj *) D_00031B40, 0);
         }
     }
 }
@@ -1445,7 +1445,7 @@ void func_00002314(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017AD4((Unk_func_00017AD4_0 *) D_00031B40, 1);
+            func_00017AD4((PhotoObj *) D_00031B40, 1);
         }
     }
 }
@@ -2243,7 +2243,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_0002F120D2Ev);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 Class_0002F120::~Class_0002F120() {
-    func_00004460(( Unk_func_00004460_0*) this);
+    func_00004460((PhotoObj *) this);
 }
 #endif
 
@@ -2329,8 +2329,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004434);
 #endif
 
 #if FW_VERSION >= 250
-void func_00004460(struct Unk_func_00004460_0 *arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_00004460(PhotoObj *obj) {
     s32 temp_v0;
 
     func_000049D4();
@@ -2345,7 +2344,7 @@ void func_00004460(struct Unk_func_00004460_0 *arg0) {
 #endif
 
 #if FW_VERSION == 201
-void func_00004460(struct Unk_func_00004460_0 *arg0) {
+void func_00004460(PhotoObj *arg0) {
     s32 temp_v0;
 
     func_000049D4();
@@ -2469,7 +2468,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004CF4);
 Class_0002F0E0::~Class_0002F0E0() {
     s32 temp_v0;
 
-    func_00005100((Unk_func_00003DCC_0*) this);
+    func_00005100((PhotoObj *) this);
     temp_v0 = this->unk10;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
@@ -2481,7 +2480,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004F20);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004FD0);
 
-void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
+void func_00005100(PhotoObj *arg0) {
     s32 temp_v0;
 
     func_00005214();
@@ -4055,7 +4054,7 @@ void func_0000F00C(struct Unk_func_0000F00C_0 *arg0) {
 
     temp_v0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk08;
     if (temp_v0 != NULL) {
-        func_00004460(temp_v0);
+        func_00004460((PhotoObj *)temp_v0);
     }
     func_0000F104((s32) arg0);
 }
@@ -4065,7 +4064,7 @@ void func_0000F00C(struct Unk_func_0000F00C_0 *arg0) {
 void func_0000F00C(struct Unk_func_0000F00C_0 *arg0) {
     s32 temp_v0;
 
-    func_00004460(arg0->unk4);
+    func_00004460((PhotoObj *)arg0->unk4);
     temp_v0 = arg0->unkC;
     if (temp_v0 != 0) {
         func_00027044(temp_v0);
@@ -4162,7 +4161,7 @@ void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4
 void func_0001036C(struct Unk_func_0001036C_0 *arg0) {
     s32 temp_v0;
 
-    func_00005100((struct Unk_func_00003DCC_0 *) arg0->unk10);
+    func_00005100((PhotoObj *) arg0->unk10);
     temp_v0 = arg0->unk14;
     if (temp_v0 != 0) {
         Job_Cancel2(0, temp_v0);
@@ -4178,7 +4177,7 @@ void func_0001036C(struct Unk_func_0001036C_0 *arg0) {
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    func_00005100(arg0->unk4);
+    func_00005100((PhotoObj *)arg0->unk4);
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
         Job_Cancel2(0, temp_v0);

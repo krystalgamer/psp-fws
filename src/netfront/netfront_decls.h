@@ -4950,7 +4950,7 @@ void func_00008B04(s32 arg0);
 M2C_UNK func_00008B58(s32);
 void func_000092C4(struct Unk_func_000092C4_0 *arg0);
 s32 func_0000948C(s32 arg0);
-void func_000094F0(struct Unk_func_000094F0_0 *arg0);
+void func_000094F0(NfNetObj *arg0);
 void func_00009598(struct Unk_func_00009598_0 *arg0, s32 arg1);
 M2C_UNK func_000095F4();
 void func_00009668(struct Unk_func_00009668_0 *arg0, s32 arg1);

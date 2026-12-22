@@ -1167,8 +1167,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017AD4);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_00017AD4(PhotoObj *obj, s32 arg1) {
     s32 temp_v0;
     s32 temp_v1;
 
@@ -1190,14 +1189,14 @@ void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
         }
         break;
     }
-    func_00018610((s32) arg0);
-    func_00019258(arg0);
-    func_000186D0(arg0, 0);
+    func_00018610((s32) obj);
+    func_00019258(obj);
+    func_000186D0(obj, 0);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
+void func_00017AD4(PhotoObj *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v1;
 
@@ -1260,11 +1259,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BE10);
 #if FW_VERSION == 100
 // symbol: func_000182F8
 
-void func_000182F8(void *arg0) {
-    ((PhotoObj *)arg0)->unk18 = 2;
+void func_000182F8(PhotoObj *obj) {
+    obj->unk18 = 2;
     *(bool *) &D_000246FC = !*(bool *) &D_000246FC;
-    func_00005534(arg0);
-    func_00004B2C(arg0, D_00030234);
+    func_00005534(obj);
+    func_00004B2C(obj, D_00030234);
 }
 #endif
 
@@ -2306,8 +2305,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B4E8);
 #endif
 
 #if FW_VERSION == 103
-void func_000182F8(void *arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_000182F8(PhotoObj *obj) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
@@ -2315,7 +2313,7 @@ void func_000182F8(void *arg0) {
     temp_a0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
     if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn10)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
-        func_00004460(temp_s0);
+        func_00004460((PhJobOwner *)temp_s0);
         func_00020EB8(((PhotoObj *)temp_s0)->unk10, temp_s0);
     }
 }
@@ -2336,7 +2334,7 @@ void func_00006EA8(PhotoObj *obj) {
     temp_a0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
     if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn10)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
-        func_00004460(temp_s0);
+        func_00004460((PhJobOwner *)temp_s0);
         func_00020EB8(((PhotoObj *)temp_s0)->unk10, temp_s0);
     }
 }
@@ -2361,8 +2359,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00006F04);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000182F8(void *arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_000182F8(PhotoObj *obj) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
@@ -2370,7 +2367,7 @@ void func_000182F8(void *arg0) {
     temp_a0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
     if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn0C)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
-        func_00004460(temp_s0);
+        func_00004460((PhotoObj *)temp_s0);
         func_00020EB8(((PhotoObj *)temp_s0)->unk0C, temp_s0);
     }
 }
@@ -2385,7 +2382,7 @@ void func_0001B674(struct Unk_func_0001B674_0 *arg0) {
     temp_a0 = arg0->unk4;
     if (temp_a0->unk0->unk10(temp_a0) == 0) {
         temp_s0 = arg0->unk4;
-        func_00004460(temp_s0);
+        func_00004460((PhotoObj *)temp_s0);
         func_00020EB8(temp_s0->unk8, temp_s0);
     }
 }
@@ -3993,7 +3990,11 @@ void func_0000A8B0(PhotoObj *arg0, void ** arg1) {
 void func_0000A91C(PhotoObj *arg0) {
     s32 temp_v0;
 
-    func_00004460((struct Unk_func_00004460_0 *)(void *)arg0->unk04);
+#if FW_VERSION < 150
+    func_00004460((PhJobOwner *)(void *)arg0->unk04);
+#else
+    func_00004460((PhotoObj *)(void *)arg0->unk04);
+#endif
     temp_v0 = arg0->unk0C;
     if (temp_v0 != 0) {
         func_00027044(temp_v0);
@@ -4233,7 +4234,11 @@ void func_0000B664(PhotoObj *arg0, void ** arg1) {
 void func_0000B6DC(PhotoObj *arg0) {
     s32 temp_v0;
 
+#if FW_VERSION >= 150
+    func_00005100((PhotoObj *)(void *)arg0->unk04);
+#else
     func_00005100((struct Unk_func_00003DCC_0 *)(void *)arg0->unk04);
+#endif
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
         func_00027044(temp_v0);
@@ -4733,7 +4738,7 @@ void func_0000C974(PhListOwner2 *o) {
             func_0001A2C0(it, 0);
         }
         if (it->IsBusy() == 0) {
-            func_00004460((struct Unk_func_00004460_0 *) it);
+            func_00004460((PhJobOwner *) it);
             func_000182F8_v100((PhotoObj *)it);
         }
     }
@@ -5007,7 +5012,7 @@ void func_0000CF88(void *self, s32 x, void *ev, s32 y) {
         delete it->owned;
     }
     if (it->IsBusy() == 0) {
-        func_00004460((struct Unk_func_00004460_0 *) it);
+        func_00004460((PhJobOwner *) it);
     }
 }
 #endif
@@ -5133,7 +5138,7 @@ void func_0000DBD0(PhListOwner2 *o) {
         func_0000D1D4((s32) o);
     }
     func_0000C548(false);
-    func_00004460((struct Unk_func_00004460_0 *) it);
+    func_00004460((PhJobOwner *) it);
     if (D_00031B40 != NULL) {
         func_00003BA4((s32) D_00031B40, (s32) it);
         func_00003F04((s32) D_00031B40, (s32) it, 1);
@@ -7069,7 +7074,11 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
 void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
     s32 temp_v0;
 
-    func_00004460(arg0->unk4);
+#if FW_VERSION < 150
+    func_00004460((PhJobOwner *)arg0->unk4);
+#else
+    func_00004460((PhotoObj *)arg0->unk4);
+#endif
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
         func_00027044(temp_v0);
@@ -7158,7 +7167,11 @@ void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C
 void func_00025584(struct Unk_func_00025584_0 *arg0) {
     s32 temp_v0;
 
+#if FW_VERSION >= 150
+    func_00005100((PhotoObj *)arg0->unk4);
+#else
     func_00005100(arg0->unk4);
+#endif
     temp_v0 = arg0->unk14;
     if (temp_v0 != 0) {
         func_00027044(temp_v0);
@@ -7600,7 +7613,7 @@ void func_0000E904(void *o_, bool anim) {
     for (u32 i = 0; i < o->items->Count(); i++) {
         PhItem *it = o->items->GetItem(i);
         if (it->IsBusy() == 0) {
-            func_00004460((struct Unk_func_00004460_0 *) it);
+            func_00004460((PhJobOwner *) it);
         }
     }
     D_00031B30->PageActivate((const char *) &D_00023FC4);
@@ -7772,7 +7785,7 @@ void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     case 30:
         if (D_00031B40 != NULL) {
             if (D_00031B40->unk3C != 0) {
-                func_00017AD4((struct Unk_func_00017AD4_0 *) D_00031B40, 0);
+                func_00017AD4((PhotoObj *) D_00031B40, 0);
             } else {
                 func_0001B35C(D_00031B40);
             }
@@ -7781,7 +7794,7 @@ void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     case 31:
         if (D_00031B40 != NULL) {
             if (D_00031B40->unk3C != 0) {
-                func_00017AD4((struct Unk_func_00017AD4_0 *) D_00031B40, 1);
+                func_00017AD4((PhotoObj *) D_00031B40, 1);
             } else {
                 func_0001B4E8(D_00031B40);
             }

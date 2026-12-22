@@ -395,7 +395,7 @@ inline Class_00025008::~Class_00025008() {
 }
 
 Class_00024FE0::~Class_00024FE0() {
-    func_00004460((struct Unk_func_00004460_0 *) this);
+    func_00004460((PhJobOwner *) this);
     func_000182F8_v100((PhotoObj *)this);
 }
 #endif
@@ -615,8 +615,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738);
 #endif
 
 #if FW_VERSION < 150
-void func_00004460(struct Unk_func_00004460_0 *arg0) {
-    PhJobOwner *o = (PhJobOwner *) arg0;
+void func_00004460(PhJobOwner *o) {
     u32 i;
 
     func_0001ACB0(o);
@@ -853,12 +852,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AAB8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_00005100(PhotoObj *obj) {
     s32 temp_v0;
 
-    func_0001B4C4((s32) arg0);
-    func_0001B718((s32) arg0);
+    func_0001B4C4((s32) obj);
+    func_0001B718((s32) obj);
     temp_v0 = obj->unk2C;
     if (temp_v0 != 0) {
         Job_Cancel2(0, temp_v0);

@@ -2106,7 +2106,9 @@ void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00006898(struct Unk_func_00006898_0 *arg0);
 #if FW_VERSION == 100
-void func_000068D0(void **arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+void func_000068D0(paf::PhHandler *arg0, s32 arg1, s32 arg2);
+#endif
 #endif
 s32 func_000068F4(void);
 void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err);

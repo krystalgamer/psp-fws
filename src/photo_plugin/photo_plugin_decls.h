@@ -3997,7 +3997,15 @@ void func_00003FF0(M2C_UNK **arg0);
 void func_00004028(M2C_UNK **arg0);
 s32 func_0000413C(struct Unk_func_0000413C_0 *arg0);
 void func_00004354(PhotoObj *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 150
+#ifdef __cplusplus
+void func_00004460(PhJobOwner *arg0);
+#else
 void func_00004460(struct Unk_func_00004460_0 *arg0);
+#endif
+#else
+void func_00004460(PhotoObj *arg0);
+#endif
 s32 func_000044A8(s32, s32, s32);
 M2C_UNK func_0000457C(...);
 #ifdef __cplusplus
@@ -4012,7 +4020,11 @@ void func_00004CA4(void);
 void func_00004E1C(struct Unk_func_00003DCC_0 *arg0);
 void func_00004E70(struct Unk_func_00003DCC_0 *arg0);
 void func_00004EC4(struct Unk_func_00003DCC_0 *arg0);
+#if FW_VERSION >= 150
+void func_00005100(PhotoObj *arg0);
+#else
 void func_00005100(struct Unk_func_00003DCC_0 *arg0);
+#endif
 M2C_UNK func_00005214(...);
 void func_0000527C(s32 arg0);
 s32 func_0000529C(s32, s32, s32);
@@ -4423,7 +4435,7 @@ s32 func_000176C0(void *arg0);
 #endif
 void func_00017A3C(void);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
-void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1);
+void func_00017AD4(PhotoObj *arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00017B5C(Unk_D_00031B40 *, s32);
 #else
@@ -4433,7 +4445,7 @@ void func_00017DC4(s32 node);
 void func_00017ECC(s32, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000181D4(void *);
-void func_000182F8(void *arg0);
+void func_000182F8(PhotoObj *arg0);
 void func_000182F8_v100(PhotoObj *obj);
 void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 a, s32 b);
 s32 func_00018610(s32);

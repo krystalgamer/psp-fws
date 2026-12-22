@@ -1659,9 +1659,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00047918);
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00047978);
 #else
-void func_00047978(void *arg0, void *arg1) {
-    s32 *src = (s32 *)arg1;
-    s32 *dst = (s32 *)arg0;
+void func_00047978(s32 *dst, s32 *src) {
     dst[12] = src[0];
     dst[13] = src[1];
     dst[14] = src[2];
