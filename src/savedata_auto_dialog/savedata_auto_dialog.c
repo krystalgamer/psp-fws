@@ -1242,9 +1242,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000974);
 #if FW_VERSION == 100 || FW_VERSION == 103
 void func_0000099C(void *o, void *x, u16 *src) {
     SdSaveParam *obj = (SdSaveParam *)x;
-    void *p = obj->newData;
-    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *((SdNewData *)(p))->title != 0) {
-        s32 n = sce_paf_private_strlen(((SdNewData *)(p))->title);
+    SdNewData *p = (SdNewData *)(obj->newData);
+    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *p->title != 0) {
+        s32 n = sce_paf_private_strlen(p->title);
         s32 r = func_0000EB74(((SdNewData *)(obj->newData))->title, n, (u16 *) ((u8 *) o + 0x14), 0x80);
         M2C_FIELD(o, s32 *, 0x114) = r;
         if (r <= 0) {
@@ -2891,23 +2891,22 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002A98);
 #if FW_VERSION == 100
 void func_00002E08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     s32 r;
-    void *c;
-
+    SuWidget *c;
     if (o->unk51 != 0 || func_0000AFB8(o->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
     r = func_0000C5D0(o->keyTable, 2);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000C5D0(o->keyTable, 3);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
@@ -2944,8 +2943,8 @@ static inline paf::PhXmList *List2EE4(void *o) { return ((SuPageCtx *)o)->list; 
 
 extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
     SuPageCtx *obj = (SuPageCtx *)o;
-    void *item;
-    void *sub;
+    SuListItem *item;
+    SdSaveParam *sub;
     char *name;
     paf::PhWidget *c;
     vec4 col;
@@ -2959,14 +2958,14 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
     }
-    item = func_0000FC80(l, idx);
+    item = (SuListItem *)(func_0000FC80(l, idx));
     if (item == 0) return;
-    id = ((SuListItem *)item)->id;
+    id = item->id;
     idx = -1;
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
     }
-    if ((id != idx || ((SuListItem *)item)->unk14 != -1) && show == 1) return;
+    if ((id != idx || item->unk14 != -1) && show == 1) return;
     if (show == 1) {
         col.x = 1.0f;
         col.y = 1.0f;
@@ -2978,14 +2977,14 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
         col.z = 1.0f;
         col.w = 0.0f;
     }
-    sub = ((SuListItem *)item)->entry;
+    sub = (SdSaveParam *)(item->entry);
     if (sub == 0) return;
     if (M2C_FIELD(sub, s32 *, 0x10) != 1 ||
-        (obj->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && obj->unk50 < ((SdSaveParam *)sub)->unkA30)) {
+        (obj->unk50 != 0 && sub->unkA30 != 0 && obj->unk50 < sub->unkA30)) {
         if (show == 1) {
             List2EE4(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::PhXmList *list = obj->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
             return;
         }
     }
@@ -3035,12 +3034,12 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
             paf::SurfaceRCPtr<paf::Surface> tex = M2C_FIELD(o, ViewHost2EE4 **, 0x1C)->GetView()->GetTexture((const char *) D_0001F71C);
             bool has = tex.ptr != 0;
             if (has) {
-                obj->list->SetTexture(tex, (((SuListItem *)item)->id << 16) | 0xA);
+                obj->list->SetTexture(tex, (item->id << 16) | 0xA);
             }
         } else {
             obj->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
             paf::PhXmList *list = obj->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
         }
     }
 }
@@ -3293,7 +3292,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
             Class_00020098Ex *l = M2C_FIELD(o, Class_00020098Ex **, 0x20);
             s32 idx = -1;
             void *item;
-            void *c;
+            SuWidget *c;
             s32 r;
             void *ent;
             if (obj->list->itemCount != 0) {
@@ -3303,16 +3302,16 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
             ent = ((SuListItem *)item)->entry;
             r = func_0000C5D0(obj->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
-                c = w->FindChild((const char *) r, 0);
-                if ((((SuWidget *)(c))->flags10 >> 12) & 1) {
+                c = (SuWidget *)(w->FindChild((const char *) r, 0));
+                if ((c->flags10 >> 12) & 1) {
                     return;
                 }
             }
             if (M2C_FIELD(ent, s32 *, 0x10) != 3) {
                 r = func_0000C5D0(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
-                    c = w->FindChild((const char *) r, 0);
-                    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+                    c = (SuWidget *)(w->FindChild((const char *) r, 0));
+                    if (c != 0 && ((c->flags10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -3757,7 +3756,7 @@ extern "C" void func_0000B084(void *, s32, s32);
 
 s32 func_000045EC(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
-    void *p;
+    SuPageCtx *p;
     void *q;
     s32 r;
     if (k == -1 && o->state != 1) {
@@ -3768,12 +3767,12 @@ s32 func_000045EC(SdPreviewLoader *o) {
         o->nextIndex = -1;
     }
     func_0000E7E0((s32)o->item);
-    p = o->owner;
+    p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
-    ((VStr *) q)->Assign((const char *) func_00009C9C(((SuPageCtx *)p)->table, o->curIndex));
+    ((VStr *) q)->Assign((const char *) func_00009C9C(p->table, o->curIndex));
     func_0000BD58(o, 2);
-    p = o->owner;
-    r = (s32)((SuPageCtx *)p)->jobMgr;
+    p = (SuPageCtx *)(o->owner);
+    r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) o, -1, -1, (s32 (*)(s32)) func_000045D0);
     func_0000AFC4((void *) r, o->jobId);
     func_0000B084(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
@@ -3942,19 +3941,18 @@ void func_00004CC4(void *d, void *a) {
 
 #if FW_VERSION == 100
 void func_00004CF8(void *a, s32 b, s32 c, void *d) {
-    void *x;
-
+    SuPageCtx *x;
     if (d == 0) {
         return;
     }
-    x = ((SuListPage *)(d))->ctx;
+    x = (SuPageCtx *)(((SuListPage *)(d))->ctx);
     if (x == 0) {
         return;
     }
-    if (((SuPageCtx *)(x))->unk51 != 0) {
+    if (x->unk51 != 0) {
         return;
     }
-    if (func_0000AFB8(((SuPageCtx *)(x))->jobMgr) != 0) {
+    if (func_0000AFB8(x->jobMgr) != 0) {
         return;
     }
     ((paf::PhWidget *) a)->SetInterval(0x70, 16.0f, func_00004D74, d);

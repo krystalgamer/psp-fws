@@ -149,12 +149,12 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
 
 s32 func_00005148(void *o, u8 flag) {
     void *q = ((SuPageCtx *)o)->list;
-    void *p = ((SuPageCtx *)q)->list;
+    paf::PhXmList *p = (paf::PhXmList *)(((SuPageCtx *)q)->list);
     Class_00020098Ex *c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
     s32 idx;
     void *obj;
     s32 job;
-    idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
+    idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_0000FC80(c, idx);
     if (obj == 0) {
         return 0;
@@ -169,23 +169,23 @@ s32 func_00005148(void *o, u8 flag) {
 extern "C" s32 func_00008ADC(s32, s32);
 
 extern "C" s32 func_00005208(SuListPage *a0) {
-    void *q = a0->ctx;
+    SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
     Class_00020098Ex *l = M2C_FIELD(q, Class_00020098Ex **, 0x20);
-    if (((SuPageCtx *)q)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)q)->list->curIndex;
+    if (q->list->itemCount != 0) {
+        idx = q->list->curIndex;
     }
-    void *r = func_0000FC80(l, idx);
+    SuListItem *r = (SuListItem *)(func_0000FC80(l, idx));
     if (r == 0) {
         return -1;
     }
-    void *u = ((SuListItem *)(r))->entry;
+    void *u = r->entry;
     func_00007824(u, 3);
     func_0000BD58(r, 4);
-    SuTable10 *tb = ((SuPageCtx *)q)->table;
-    void *w = ((SuListItem *)(r))->entry;
+    SuTable10 *tb = q->table;
+    void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
-    func_0000501C(q, r, M2C_FIELD(q, s32 *, 0x54) + 0x584);
+    func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
     func_00000974(u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
     func_0000BD58(r, 8);
     func_00008ADC(M2C_FIELD(a0, s32 *, 0x50), M2C_FIELD(q, s32 *, 0x54));
@@ -214,9 +214,9 @@ struct Sd52F4Obj {
 
 extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     Sd52F4Obj *self = (Sd52F4Obj *)arg0;
-    void *o = self->unk38;
-    void *xm = ((SuPageCtx *)o)->list;
-    void *w20 = ((SuPageCtx *)(o))->pageMgr;
+    SuPageCtx *o = (SuPageCtx *)(self->unk38);
+    void *xm = o->list;
+    void *w20 = o->pageMgr;
     s32 idx = -1;
     if (((paf::PhXmList *)xm)->itemCount != 0) {
         idx = ((paf::PhXmList *)xm)->curIndex;
@@ -227,7 +227,7 @@ extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     }
     func_0000E7E0((s32)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_00009C9C((SuTable10 *)((SuPageCtx *)(o))->table, item->unk10);
+    const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
@@ -301,22 +301,22 @@ extern "C" void func_00005438(void *self_v, void *item_v) {
 }
 
 void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
-    void *q;
-    void *p;
+    SuPageCtx *q;
+    paf::PhXmList *p;
     s32 idx;
     void *obj;
     Class_00020098Ex *c;
     func_0000B084(((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
-    q = self->ctx;
-    if (((SuPageCtx *)(q))->unk51 != 0) {
+    q = (SuPageCtx *)(self->ctx);
+    if (q->unk51 != 0) {
         return;
     }
     if (a != 0) {
         return;
     }
     c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
-    p = ((SuPageCtx *)q)->list;
-    idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
+    p = (paf::PhXmList *)(q->list);
+    idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_0000FC80(c, idx);
     if (obj == 0) {
         func_0000BD58(0, 0x10);
@@ -437,9 +437,9 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
         return;
     }
     idx = -1;
-    void *l = ((SuListPage *)(s))->ctx;
-    if (((paf::PhXmList *)l)->itemCount != 0) {
-        idx = ((paf::PhXmList *)l)->curIndex;
+    paf::PhXmList *l = (paf::PhXmList *)(((SuListPage *)(s))->ctx);
+    if (l->itemCount != 0) {
+        idx = l->curIndex;
     }
     SuEntry34 *e = func_00009C9C(((SuPageCtx *)s)->table, idx);
     func_0000BFB4(M2C_FIELD(arg, void **, 0x50), s, e, idx);

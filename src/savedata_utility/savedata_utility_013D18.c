@@ -492,19 +492,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     SuPageCtx *obj = (SuPageCtx *)o;
     s32 r;
-    void *c;
+    SuWidget *c;
     SuKeyTable *tb = obj->keyTable;
     r = func_00013CDC(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_00013CDC(obj->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }

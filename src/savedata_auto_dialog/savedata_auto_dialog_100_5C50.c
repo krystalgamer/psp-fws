@@ -332,7 +332,7 @@ void func_00006674(SuWidget *arg0, void * arg1_) {
 
 void func_00006714(s32 a)
 {
-    void *g = (void *) D_00020A20;
+    SuPageCtx *g = (SuPageCtx *)((void *) D_00020A20);
     s32 idx;
     void *j;
     Class_00020098Ex *l;
@@ -345,8 +345,8 @@ go:
     if (func_00001870(g) == 4) {
         l = M2C_FIELD(g, Class_00020098Ex **, 0x20);
         idx = -1;
-        if (((SuPageCtx *)g)->list->itemCount != 0) {
-            idx = ((SuPageCtx *)g)->list->curIndex;
+        if (g->list->itemCount != 0) {
+            idx = g->list->curIndex;
         }
         j = func_0000FC80(l, idx);
         if (j != 0 && M2C_FIELD(((SuListItem *)(j))->entry, s32 *, 0x10) == 2) {

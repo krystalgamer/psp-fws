@@ -481,19 +481,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
 void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     SuPageCtx *obj = (SuPageCtx *)o;
     s32 r;
-    void *c;
+    SuWidget *c;
     SuKeyTable *tb = obj->keyTable;
     r = func_0000C5D0(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000C5D0(obj->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
@@ -1293,7 +1293,7 @@ s32 func_0000EFD4(void *o, s32 job) {
 
 extern "C" void func_0000F0B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     void *self = (void *)a1;
-    void *w;
+    paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     func_0000B084(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, a2, 3);
@@ -1308,12 +1308,12 @@ extern "C" void func_0000F0B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
     cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
-    w = ((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx;
+    w = (paf::PhXmList *)(((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx);
     idx = M2C_FIELD(self, s32 *, 0x10);
-    hi = ((paf::PhXmList *)w)->curIndex;
-    lo = ((paf::PhXmList *)w)->unk338;
+    hi = w->curIndex;
+    lo = w->unk338;
     if (idx < hi - lo) return;
-    if (hi + (((paf::PhXmList *)w)->unk334 - lo) - 1 < idx) return;
+    if (hi + (w->unk334 - lo) - 1 < idx) return;
     cb(M2C_FIELD(self, void **, 4), self);
     return;
 bad:
@@ -1322,7 +1322,7 @@ bad:
 
 s32 func_0000F198(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
-    void *p;
+    SuPageCtx *p;
     void *q;
     s32 r;
     if (k == -1 && o->state != 1) {
@@ -1333,12 +1333,12 @@ s32 func_0000F198(SdPreviewLoader *o) {
         o->nextIndex = -1;
     }
     func_0000E7E0((s32)o->item);
-    p = o->owner;
+    p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
-    ((VStr *) q)->Assign((const char *) func_00009C9C(((SuPageCtx *)p)->table, o->curIndex));
+    ((VStr *) q)->Assign((const char *) func_00009C9C(p->table, o->curIndex));
     func_0000BD58(o, 2);
-    p = o->owner;
-    r = (s32)((SuPageCtx *)p)->jobMgr;
+    p = (SuPageCtx *)(o->owner);
+    r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4((void *) r, o->jobId);
     func_0000B084(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);

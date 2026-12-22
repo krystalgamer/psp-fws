@@ -86,9 +86,9 @@ void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
         return;
     }
     if (arg0 == 0) {
-        void *w = ((SuListPage *)(arg1->owner))->ctx;
+        paf::PhXmList *w = (paf::PhXmList *)(((SuListPage *)(arg1->owner))->ctx);
         s32 cur = arg1->curIndex;
-        s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
+        s32 sel = w->itemCount != 0 ? w->curIndex : -1;
         if (cur == sel) {
             if (arg1->nextIndex == -1) {
                 if (arg3 == 0) {

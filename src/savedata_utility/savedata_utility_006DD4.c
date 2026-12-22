@@ -176,8 +176,8 @@ static inline paf::PhXmList *List4974(void *o) { return ((SuPageCtx *)o)->list; 
 
 extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     SuPageCtx *obj = (SuPageCtx *)o;
-    void *item;
-    void *sub;
+    SuListItem *item;
+    SdSaveParam *sub;
     char *name;
     paf::PhWidget *c;
     vec4 col;
@@ -191,14 +191,14 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
     }
-    item = func_00016C7C(l, idx);
+    item = (SuListItem *)(func_00016C7C(l, idx));
     if (item == 0) return;
-    id = ((SuListItem *)item)->id;
+    id = item->id;
     idx = -1;
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
     }
-    if ((id != idx || ((SuListItem *)item)->unk14 != -1) && show == 1) return;
+    if ((id != idx || item->unk14 != -1) && show == 1) return;
     if (show == 1) {
         col.x = 1.0f;
         col.y = 1.0f;
@@ -210,14 +210,14 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
         col.z = 1.0f;
         col.w = 0.0f;
     }
-    sub = ((SuListItem *)item)->entry;
+    sub = (SdSaveParam *)(item->entry);
     if (sub == 0) return;
     if (M2C_FIELD(sub, s32 *, 0x10) != 1 ||
-        (obj->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && obj->unk50 < ((SdSaveParam *)sub)->unkA30)) {
+        (obj->unk50 != 0 && sub->unkA30 != 0 && obj->unk50 < sub->unkA30)) {
         if (show == 1) {
             List4974(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::PhXmList *list = obj->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
             return;
         }
     }
@@ -267,12 +267,12 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
             paf::SurfaceRCPtr<paf::Surface> tex = M2C_FIELD(o, ViewHost4974 **, 0x1C)->GetView()->GetTexture((const char *) D_0001F658);
             bool has = tex.ptr != 0;
             if (has) {
-                obj->list->SetTexture(tex, (((SuListItem *)item)->id << 16) | 0xA);
+                obj->list->SetTexture(tex, (item->id << 16) | 0xA);
             }
         } else {
             obj->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
             paf::PhXmList *list = obj->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
         }
     }
 }
@@ -555,7 +555,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             Class_00025348 *l = ((Class_00025348 *)obj->pageMgr);
             s32 idx = -1;
             void *item;
-            void *c;
+            SuWidget *c;
             s32 r;
             void *ent;
             if (obj->list->itemCount != 0) {
@@ -565,16 +565,16 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             ent = ((SuListItem *)item)->entry;
             r = func_00013CDC(obj->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
-                c = w->FindChild((const char *) r, 0);
-                if ((((SuWidget *)(c))->flags10 >> 12) & 1) {
+                c = (SuWidget *)(w->FindChild((const char *) r, 0));
+                if ((c->flags10 >> 12) & 1) {
                     return;
                 }
             }
             if (M2C_FIELD(ent, s32 *, 0x10) != 3) {
                 r = func_00013CDC(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
-                    c = w->FindChild((const char *) r, 0);
-                    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+                    c = (SuWidget *)(w->FindChild((const char *) r, 0));
+                    if (c != 0 && ((c->flags10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -1089,9 +1089,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B64C);
 #if FW_VERSION == 100
 void func_0000608C(void *o, void *x, u16 *src) {
     SdSaveParam *obj = (SdSaveParam *)x;
-    void *p = obj->newData;
-    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *((SdNewData *)(p))->title != 0) {
-        s32 n = sce_paf_private_strlen(((SdNewData *)(p))->title);
+    SdNewData *p = (SdNewData *)(obj->newData);
+    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *p->title != 0) {
+        s32 n = sce_paf_private_strlen(p->title);
         s32 r = func_0000E794(((SdNewData *)(obj->newData))->title, n, (u16 *) ((u8 *) o + 0x14), 0x80);
         M2C_FIELD(o, s32 *, 0x114) = r;
         if (r <= 0) {
@@ -1643,7 +1643,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BC90);
 #if FW_VERSION == 100
 s32 func_00006E18(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
-    void *p;
+    SuPageCtx *p;
     void *q;
     s32 r;
     if (k == -1 && o->state != 1) {
@@ -1654,12 +1654,12 @@ s32 func_00006E18(SdPreviewLoader *o) {
         o->nextIndex = -1;
     }
     func_00015834((s32)o->item);
-    p = o->owner;
+    p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
-    ((VStr *) q)->Assign((const char *) func_000098BC(((SuPageCtx *)p)->table, o->curIndex));
+    ((VStr *) q)->Assign((const char *) func_000098BC(p->table, o->curIndex));
     func_0000B978(o, 2);
-    p = o->owner;
-    r = (s32)((SuPageCtx *)p)->jobMgr;
+    p = (SuPageCtx *)(o->owner);
+    r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
     func_00012714(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
@@ -1873,19 +1873,18 @@ void func_0000BE8C(void *d, void *a) {
 
 #if FW_VERSION == 100
 void func_0000BEC0(void *a, s32 b, s32 c, void *d) {
-    void *x;
-
+    SuPageCtx *x;
     if (d == 0) {
         return;
     }
-    x = ((SuListPage *)(d))->ctx;
+    x = (SuPageCtx *)(((SuListPage *)(d))->ctx);
     if (x == 0) {
         return;
     }
-    if (((SuPageCtx *)(x))->unk51 != 0) {
+    if (x->unk51 != 0) {
         return;
     }
-    if (func_0000ABD8(((SuPageCtx *)(x))->jobMgr) != 0) {
+    if (func_0000ABD8(x->jobMgr) != 0) {
         return;
     }
     ((paf::PhWidget *) a)->SetInterval(0x70, 16.0f, func_000075A0, d);
@@ -2053,9 +2052,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 
 #if FW_VERSION == 100
 s32 func_0000C370(void *o, u8 flag) {
-    void *q = ((SuPageCtx *)o)->list;
-    void *p = ((SuPageCtx *)q)->list;
-    Class_00025348 *c = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
+    SuPageCtx *q = (SuPageCtx *)(((SuPageCtx *)o)->list);
+    void *p = q->list;
+    Class_00025348 *c = ((Class_00025348 *)q->pageMgr);
     s32 idx;
     void *obj;
     s32 job;
@@ -2082,23 +2081,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C9EC);
 extern "C" void func_000086FC(s32, s32);
 
 extern "C" s32 func_00007A34(SuListPage *a0) {
-    void *q = a0->ctx;
+    SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
-    Class_00025348 *l = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
-    if (((SuPageCtx *)q)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)q)->list->curIndex;
+    Class_00025348 *l = ((Class_00025348 *)q->pageMgr);
+    if (q->list->itemCount != 0) {
+        idx = q->list->curIndex;
     }
-    void *r = func_00016C7C(l, idx);
+    SuListItem *r = (SuListItem *)(func_00016C7C(l, idx));
     if (r == 0) {
         return -1;
     }
-    void *u = ((SuListItem *)(r))->entry;
+    void *u = r->entry;
     func_0000E818(u, 3);
     func_0000B978(r, 4);
-    SuTable10 *tb = ((SuPageCtx *)q)->table;
-    void *w = ((SuListItem *)(r))->entry;
+    SuTable10 *tb = q->table;
+    void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_000098BC(tb, 0));
-    func_00007848(q, r, M2C_FIELD(q, s32 *, 0x54) + 0x584);
+    func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) ((u8 *) q->unk54 + 0x584));
     func_00006064(u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
     func_0000B978(r, 8);
     func_000086FC(M2C_FIELD(a0, s32 *, 0x50), M2C_FIELD(q, s32 *, 0x54));
@@ -2131,9 +2130,9 @@ struct Su7B20Obj {
 };
 s32 func_00007B20(void *arg0, s32 arg1) {
     Su7B20Obj *self = (Su7B20Obj *)arg0;
-    void *o = self->unk38;
-    void *xm = ((SuPageCtx *)o)->list;
-    void *w20 = ((SuPageCtx *)(o))->pageMgr;
+    SuPageCtx *o = (SuPageCtx *)(self->unk38);
+    void *xm = o->list;
+    void *w20 = o->pageMgr;
     s32 idx = -1;
     if (((paf::PhXmList *)xm)->itemCount != 0) {
         idx = ((paf::PhXmList *)xm)->curIndex;
@@ -2144,7 +2143,7 @@ s32 func_00007B20(void *arg0, s32 arg1) {
     }
     func_00015834((s32)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_000098BC((SuTable10 *)((SuPageCtx *)(o))->table, item->unk10);
+    const char *s = (const char *)func_000098BC((SuTable10 *)o->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
@@ -2249,22 +2248,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
 
 #if FW_VERSION == 100
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
-    void *q;
-    void *p;
+    SuPageCtx *q;
+    paf::PhXmList *p;
     s32 idx;
     void *obj;
     Class_00025348 *c;
     func_00012714(((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
-    q = self->ctx;
-    if (((SuPageCtx *)(q))->unk51 != 0) {
+    q = (SuPageCtx *)(self->ctx);
+    if (q->unk51 != 0) {
         return;
     }
     if (a != 0) {
         return;
     }
-    c = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
-    p = ((SuPageCtx *)q)->list;
-    idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
+    c = ((Class_00025348 *)q->pageMgr);
+    p = (paf::PhXmList *)(q->list);
+    idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_00016C7C(c, idx);
     if (obj == 0) {
         func_0000B978(0, 0x10);
@@ -2550,9 +2549,9 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         return;
     }
     idx = -1;
-    void *l = ((SuListPage *)(s))->ctx;
-    if (((paf::PhXmList *)l)->itemCount != 0) {
-        idx = ((paf::PhXmList *)l)->curIndex;
+    paf::PhXmList *l = (paf::PhXmList *)(((SuListPage *)(s))->ctx);
+    if (l->itemCount != 0) {
+        idx = l->curIndex;
     }
     SuEntry34 *e = func_000098BC(((SuPageCtx *)s)->table, idx);
     func_0000BBD4(M2C_FIELD(arg, void **, 0x50), s, e, idx);

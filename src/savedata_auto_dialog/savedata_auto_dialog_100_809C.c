@@ -288,12 +288,12 @@ void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 s32 func_000087CC(void *arg0) {
     s32 idx = -1;
-    void *q = ((SuListPage *)(arg0))->ctx;
+    paf::PhXmList *q = (paf::PhXmList *)(((SuListPage *)(arg0))->ctx);
     void *l = ((SuPageCtx *)(arg0))->pageMgr;
     void *r;
 
-    if (((paf::PhXmList *)q)->itemCount != 0) {
-        idx = ((paf::PhXmList *)q)->curIndex;
+    if (q->itemCount != 0) {
+        idx = q->curIndex;
     }
     r = func_0000FC80(l, idx);
     return func_00009D6C(M2C_FIELD(((SuListItem *)(r))->entry, s32 *, 4)) ? 1 : 2;
@@ -466,19 +466,19 @@ Class_0001FE08::~Class_0001FE08() {
 s32 func_00008D54(s32 a0, s32 a1, s32 a2) {
     u8 *arg0 = (u8 *)a0;
     paf::PhWidget *arg1 = (paf::PhWidget *)a1;
-    void *arg2 = (void *)a2;
+    SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
         paf::PhEvent ev;
         if (arg0[0x1D] & 1) {
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
-            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn5C)();
+            s32 r = ((s32 (*)(void))arg2->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008FC8(arg1, &ev, arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
-            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn58)();
+            s32 r = ((s32 (*)(void))arg2->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008FC8(arg1, &ev, arg0);
@@ -838,28 +838,28 @@ s32 func_000095B4(const char *a0, const char *b0)
 }
 
 s32 func_00009668(s32 self_, s32 a, s32 b, M2C_UNK c) {
-    void *self = (void *) self_;
+    SuEntryTable *self = (SuEntryTable *)((void *) self_);
     u8 buf[0x30];
     s32 r;
     r = func_000147F4(a, b, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
-    if (((SuEntryTable *)(self))->entries != 0) {
-        delete[] ((SuEntryTable *)(self))->entries;
+    if (self->entries != 0) {
+        delete[] self->entries;
     }
-    ((SuEntryTable *)(self))->entries = new u8[0x34];
-    if (((SuEntryTable *)(self))->entries == 0) {
+    self->entries = new u8[0x34];
+    if (self->entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(((SuEntryTable *)(self))->entries, buf, 0x20);
-    sce_paf_private_memset(((SuEntryTable *)(self))->entries + 0x20, 0, 0x10);
+    sce_paf_private_memcpy(self->entries, buf, 0x20);
+    sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
     M2C_FIELD(self, s32 *, 8) = 1;
-    M2C_FIELD(self, u8 **, 0x10) = ((SuEntryTable *)(self))->entries;
+    M2C_FIELD(self, u8 **, 0x10) = self->entries;
     if (func_00009D6C((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00011E08((const char *) buf, ((SuEntryTable *)(self))->entries + 0x20);
+    func_00011E08((const char *) buf, self->entries + 0x20);
     M2C_FIELD(self, u8 *, 5) = 1;
     return 0;
 }

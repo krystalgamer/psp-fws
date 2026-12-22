@@ -522,12 +522,12 @@ void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION == 100
 s32 func_00003FF8(void *arg0) {
     s32 idx = -1;
-    void *q = ((SuListPage *)(arg0))->ctx;
+    paf::PhXmList *q = (paf::PhXmList *)(((SuListPage *)(arg0))->ctx);
     void *l = ((SuPageCtx *)(arg0))->pageMgr;
     void *r;
 
-    if (((paf::PhXmList *)q)->itemCount != 0) {
-        idx = ((paf::PhXmList *)q)->curIndex;
+    if (q->itemCount != 0) {
+        idx = q->curIndex;
     }
     r = func_00016C7C(l, idx);
     return func_0000998C(M2C_FIELD(((SuListItem *)(r))->entry, s32 *, 4)) ? 1 : 2;
@@ -1275,23 +1275,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004528);
 #if FW_VERSION == 100
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     s32 r;
-    void *c;
-
+    SuWidget *c;
     if (o->unk51 != 0 || func_0000ABD8(o->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
     r = func_00013CDC(o->keyTable, 2);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_00013CDC(o->keyTable, 3);
     if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+        if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
