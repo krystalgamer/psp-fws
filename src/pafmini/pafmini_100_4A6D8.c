@@ -387,9 +387,8 @@ extern "C" void func_0004B354(Obj_4B354 *self, const vec4 *pos, s32) {
 }
 
 extern "C" void func_0004C594(char *);
-extern "C" void dF4(char *p, float x) __asm__("func_0004B43C");
 
-extern "C" void dF4(char *p, float x) {
+extern "C" void func_0004B43C(char *p, float x) {
     if (x < 0.0f) x = 0.0f;
     if (*(float *)(p + 0x14C) != x) {
         *(float *)(p + 0x14C) = x;

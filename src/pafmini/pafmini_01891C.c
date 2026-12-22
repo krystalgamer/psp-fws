@@ -31,9 +31,9 @@ void func_0001895C(struct Unk_func_0001895C_0 *arg0, s32 arg1) {
 }
 
 void func_0001897C(void) {
-    func_000191D0();
+    ((void (*)(void))func_000191D0)();
 }
 
 void func_00018998(void) {
-    func_000191D0();
+    ((void (*)(void))func_000191D0)();
 }

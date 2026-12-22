@@ -1079,9 +1079,10 @@ fail:
     return r;
 }
 
-extern "C" s32 dFC(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
 
-extern "C" s32 dFC(u8 *p, s32 *out) {
+extern "C" M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32 p_, s32 out_) {
+    u8 *p = (u8 *)p_;
+    s32 *out = (s32 *)out_;
     u32 b1 = p[0xD];
     u32 b3 = p[0xF];
     u32 b0 = p[0xC];
@@ -1123,9 +1124,9 @@ extern "C" s32 func_00032FD8(s32 p_i, s32 *out) {
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00032FD8);
 #endif
 
-extern "C" s32 dNX(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeNext");
 
-extern "C" s32 dNX(u8 *p, s32 *out) {
+extern "C" int PAF_Resource_DOMGetNodeNext(s32 p_, s32 *out) {
+    u8 *p = (u8 *)p_;
     u32 b1 = p[0x15];
     u32 b3 = p[0x17];
     u32 b0 = p[0x14];

@@ -4981,7 +4981,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000094D8);
 extern "C" void func_00009534(int a);
 
 extern "C" void func_00009534(int a) {
-    if (__builtin_expect(a != 0, 1)) func_00011A68();
+    if (__builtin_expect(a != 0, 1)) ((void (*)(void))func_00011A68)();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009534);

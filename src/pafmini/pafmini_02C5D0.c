@@ -1258,8 +1258,7 @@ void PSJS_Free(void *p) {
     PSJSHeap::private_free(p);
 }
 
-extern "C" void func_0000E824_s92(void) __asm__("func_0000E824");
-extern "C" void func_0000E824_s92(void) { ((void(*)(void))func_0003032C)(); }
+extern "C" void func_0000E824(void) { ((void(*)(void))func_0003032C)(); }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
     PSJSValueImpl *r = 0;

@@ -298,8 +298,7 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 
 #if FW_VERSION == 100
 extern const float D_000D8F2C;
-extern "C" void d66980(void *arg0, void *arg1) __asm__("func_00066980");
-extern "C" void d66980(void *arg0, void *arg1) {
+extern "C" void func_00066980(void *arg0, void *arg1) {
     float t = *(float *) ((u8 *) arg1 + 0x10);
     float v;
     if (t < D_000D8F2C) {
@@ -1468,8 +1467,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F88);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int func_00068FD4_s92(int *p, int a, int *b) __asm__("func_00068FD4");
-extern "C" int func_00068FD4_s92(int *p, int a, int *b) {
+extern "C" int func_00068FD4(int *p, int a, int *b) {
     if (a == 0xE) { *b = p[0x350 / 4]; return 0; }
     return (int)(((paf::PhWidget *)(p))->GetStyle(a, *(int *)(b)));
 }
@@ -1696,14 +1694,13 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080D14);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int g_000695A0(int *, int, int) __asm__("scePaf_DB230BE1");
 extern "C" int func_000695A0(int *p, int a, int c);
 extern "C" int func_000695A0(int *p, int a, int c) {
     if ((unsigned short)c == 8) {
         int *o = (int *)p[0x670 / 4];
         return ((int (*)(int *, int, int))((int *)o[0])[0xB0 / 4])(o, a, 0);
     }
-    return g_000695A0(p, a, c);
+    return ((int (*)(int *, int, int))scePaf_DB230BE1)(p, a, c);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695A0);

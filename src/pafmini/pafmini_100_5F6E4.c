@@ -131,7 +131,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_5F6E4", func_00048804);
 #endif
 
 void func_0005FAC4(void) {
-    func_00051570();
+    ((void (*)(void))func_00051570)();
 }
 
 void func_000488EC(float arg0) {

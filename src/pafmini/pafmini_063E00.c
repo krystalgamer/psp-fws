@@ -2589,9 +2589,8 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000681A8);
 extern const u32 D_000D7E84[1] = {0x3A83126F};
 extern const u32 D_000D7E88[1] = {0x3F800000};
 extern float D_000E1210, D_000E1214, D_000E1218;
-extern "C" void dH4(float x) __asm__("func_00051570");
 
-extern "C" void dH4(float x) {
+extern "C" void func_00051570(float x) {
     x *= (*(const float*)D_000D7E84);
     D_000E1218 = x;
     D_000E1210 = x;
