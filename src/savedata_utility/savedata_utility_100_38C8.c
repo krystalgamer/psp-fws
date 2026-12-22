@@ -56,7 +56,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
         break;
     case 6:
     case 7:
-        func_00013DD0(M2C_FIELD(arg1, s32 *, 0x2C), page);
+        func_00013DD0((s32)((SuPageCtx *)arg1)->unk2C, page);
         func_000142C4(3, 1);
         func_000039A8((s32) arg1);
         break;
@@ -110,7 +110,7 @@ void func_000039A8(s32 a) {
     o->unk38->BlinkStart(0.0f);
     u8 *w5 = o->unk20;
     o->unk2C[0x10] = 1;
-    M2C_FIELD(w5, s32 *, 0x54) = -1;
+    ((SuJobCtx *)w5)->unk54 = -1;
     func_00008210((SuListPage *)(w5));
     o->unk58 = 4;
 }
@@ -269,7 +269,7 @@ struct ViewHost {
     virtual paf::View *GetView();
 };
 void func_00003C60(s32 arg0) {
-    if (M2C_FIELD((void *)arg0, s32 *, 0x58) >= 3) {
+    if ((s32)((SuPageCtx *)arg0)->unk58 >= 3) {
         goto run;
     }
     return;
@@ -286,13 +286,13 @@ run:
     case 7: {
         void *root = ((ViewHost *)((SuPageCtx *)((void *)arg0))->host)->GetView()->PageRoot(D_0001F5DC);
         if (root != NULL) {
-            void **v1c = M2C_FIELD((void *)arg0, void ***, 0x1C);
+            void **v1c = (void **)((SuPageCtx *)arg0)->host;
             s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001F5EC, -1);
             struct { VWStr s; s32 pad[6]; } sp;
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000C784(M2C_FIELD((void *)arg0, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
+            func_0000C784((s32)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
             ((Str_000015CC *)&sp)->~Str_000015CC();
         }
         return;
@@ -372,13 +372,13 @@ extern "C" void func_00003DF0(void *o) {
     if (idx < 0) return;
     r = func_00016C7C(((Class_00025348 *)obj->pageMgr), idx);
     if (r == 0) return;
-    x = M2C_FIELD(r, u8 **, 0x1C);
+    x = (u8 *)((SuListItem *)r)->entry;
     if (x == 0) return;
-    func_00004418(o, (M2C_FIELD(x, s32 *, 0x10) ^ 3) != 0);
+    func_00004418(o, (((SdSaveEntry *)x)->state ^ 3) != 0);
     v = (void **)obj->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_0001F5DC);
     if (pg != 0) {
-        if (M2C_FIELD(x, s32 *, 0x10) == 3) {
+        if (((SdSaveEntry *)x)->state == 3) {
             func_00004E20(pg, o);
         } else {
             pg->KillTimerCB(0xCA);
@@ -435,7 +435,7 @@ s32 func_00008754(SuStateObj *arg0, s32 arg1) {
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk04 - 1) >= arg1) {
-        var_v0 = ((u32) M2C_FIELD(((temp_v0 * 4) + ((u8 *)arg0)), u32 *, 0x14) >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
@@ -449,7 +449,7 @@ s32 func_00008754(SuStateObj *arg0, s32 arg1) {
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk08 - 1) >= arg1) {
-        var_v0 = ((u32) M2C_FIELD(((temp_v0 * 4) + ((u8 *)arg0)), u32 *, 0x14) >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
@@ -485,7 +485,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000043C4);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F654);
 
 void func_00003F24(s32 a0, SuPageCtx *arg1) {
-    s32 x = M2C_FIELD(arg1, s32 *, 0x2C);
+    s32 x = (s32)((SuPageCtx *)arg1)->unk2C;
 
     func_0000C860((void *) x);
     if (a0 != 0) {
@@ -530,7 +530,7 @@ s32 func_00003FF8(void *arg0) {
         idx = q->curIndex;
     }
     r = func_00016C7C(l, idx);
-    return func_0000998C(M2C_FIELD(((SuListItem *)(r))->entry, s32 *, 4)) ? 1 : 2;
+    return func_0000998C((s32)((SdSaveEntry *)((SuListItem *)(r))->entry)->name) ? 1 : 2;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003FF8);
@@ -612,16 +612,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000041B8);
 #if FW_VERSION == 100
 void func_00004220(s32 arg0, s32 arg1) {
     _ZN14Class_00025288C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F6D0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 1;
+    ((SuUtilFlags *)arg0)->vptr = &D_0001F6D0;
+    ((SuUtilFlags *)arg0)->unk10 = 1;
 }
 #endif
 
 #if FW_VERSION == 102
 void func_00004A10(s32 arg0, s32 arg1) {
     _ZN14Class_00025288C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F6D0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 1;
+    ((SuUtilFlags *)arg0)->vptr = &D_0001F6D0;
+    ((SuUtilFlags *)arg0)->unk10 = 1;
 }
 #endif
 
@@ -655,7 +655,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00001EB4);
 void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
     void **temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
+    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
     func_000082A4(((s32 (*)(void **))((SuVt *)(*temp_a0))->fn10)(temp_a0));
     func_0001A860(0x20000);
@@ -666,7 +666,7 @@ void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
 void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
     struct Unk_vt_func_00002084_temp_a0 **temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
+    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
     func_000082A4((*temp_a0)->unk10(temp_a0));
     func_0001A860(0x20000);
@@ -746,7 +746,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00002E28);
 void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
     void **temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
+    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
     func_000082A4(((s32 (*)(void **))((SuVt *)(*temp_a0))->fn10)(temp_a0));
     func_0001A860(0x20000);
@@ -757,7 +757,7 @@ void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
 void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
     struct Unk_vt_func_000030D4_temp_a0 **temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
+    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
     func_000082A4((*temp_a0)->unk10(temp_a0));
     func_0001A860(0x20000);
@@ -943,19 +943,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_0000644C);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
-    M2C_FIELD(this, s8 *, 0x18) = 1;
+    this->unk18 = 1;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
-    M2C_FIELD(this, s8 *, 0x1D) = 1;
+    this->unk1D = 1;
 }
 #endif
 
 #if FW_VERSION < 103
 Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
-    M2C_FIELD(this, s8 *, 0x10) = 1;
+    this->unk10 = 1;
 }
 #endif
 

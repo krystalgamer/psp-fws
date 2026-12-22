@@ -8,14 +8,14 @@
 
 #if FW_VERSION < 250
 void func_0000F298(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuJobCtx *)arg0)->unk38 = arg1;
+    ((SuJobCtx *)arg0)->unk3C = arg2;
+    ((SuJobCtx *)arg0)->unk08 = 0;
     func_00017068(arg0 + 0xC);
-    M2C_FIELD(arg0, s32 *, 0x54) = -1;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((SuJobCtx *)arg0)->unk54 = -1;
+    ((SuJobCtx *)arg0)->unk44 = 0;
+    ((SuJobCtx *)arg0)->unk4C = 0;
+    ((SuJobCtx *)arg0)->unk40 = 0;
 }
 
 #if FW_VERSION == 100
@@ -56,7 +56,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000166A4);
 #endif
 
 void func_0000F38C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
+    ((SuUtil38_M32 *)arg0)->unk3C = arg1;
 }
 #endif
 

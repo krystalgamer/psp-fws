@@ -344,31 +344,31 @@ void func_00008E40(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v0 = (s32)((SuEntryTable *)arg0)->entries;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        ((SuEntryTable *)arg0)->entries = 0;
     }
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = (s32)((SuEntryTable *)arg0)->unk14;
     if (var_v0 != 0) {
         ::operator delete[]((void *)var_v0);
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        ((SuEntryTable *)arg0)->unk14 = 0;
     }
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    ((SuEntryTable *)arg0)->loaded = 0;
 }
 
 s32 func_00008E9C(s32 a0, s32 arg1) {
     void *arg0 = (void *) a0;
     s32 r = func_00019048(a0, arg1);
-    M2C_FIELD(arg0, u8 *, 4) = 1;
-    M2C_FIELD(arg0, s32 *, 8) = r;
+    ((SuEntryTable *)arg0)->loaded = 1;
+    ((SuEntryTable *)arg0)->count = r;
     if (r > 0) {
         return 0;
     }
     if (r == 0) {
         return 0x80102101;
     }
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuEntryTable *)arg0)->count = 0;
     if (r == 0x80081001) {
         return 0x80101001;
     }
@@ -384,8 +384,8 @@ s32 func_00008F18(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_150_P4));
+    if ((arg1 >= 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
+        temp_a0 = ((SuUtilEntry150 *)arg0)->unk0C;
         if (temp_a0 != 0) {
             var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
         }
@@ -432,18 +432,18 @@ s32 func_00009010(void *self, s32 x, s32 n0)
         delete[] obj->buf;
         obj->buf = 0;
     }
-    n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
+    n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
     buf = new SuEntry34[n];
     obj->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00013714((u8 *) buf, n, x);
         if (ret >= 0) {
-            M2C_FIELD(self, s32 *, 8) = n;
+            ((SuEntryTable *)self)->count = n;
             obj->items = obj->buf;
             func_00008FEC((s32) self, n);
-            M2C_FIELD(self, u8 *, 5) = 1;
-            ret = M2C_FIELD(self, s32 *, 8);
+            ((SuEntryTable *)self)->ready = 1;
+            ret = ((SuEntryTable *)self)->count;
         }
     }
     return ret;
@@ -537,13 +537,13 @@ s32 func_00009288(s32 self_, s32 a, s32 b, s32 c) {
     }
     sce_paf_private_memcpy(self->entries, buf, 0x20);
     sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
-    M2C_FIELD(self, s32 *, 8) = 1;
-    M2C_FIELD(self, u8 **, 0x10) = self->entries;
+    self->count = 1;
+    self->curEntry = self->entries;
     if (func_0000998C((s32) buf) == 0) {
         return 0x80102101;
     }
     func_00017CCC((const char *) buf, self->entries + 0x20);
-    M2C_FIELD(self, u8 *, 5) = 1;
+    self->ready = 1;
     return 0;
 }
 
@@ -551,10 +551,10 @@ s32 func_0000936C(void *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_150_P4));
+    temp_v1 = ((SuUtilEntry150 *)arg0)->unk0C;
     var_a2 = 0;
-    if ((temp_v1 != 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
-        var_a2 = M2C_FIELD(((arg1 * 0x34) + temp_v1), s32 *, 0x30);
+    if ((temp_v1 != 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
+        var_a2 = ((SuEntry34 *)temp_v1)[arg1].unk30;
     }
     return var_a2;
 }
