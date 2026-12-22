@@ -74,6 +74,30 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+struct Unk_func_00004048_0;
+struct Unk_func_0000ABBC_0;
+struct Unk_func_0000F50C_0;
+extern "C" {
+void func_00010C38(s32);
+void func_00009EC0(s32);
+void func_0000D214(s32);
+void func_00011ED4(s32);
+void func_0000F50C(struct Unk_func_0000F50C_0 *);
+void func_00004048(struct Unk_func_00004048_0 *);
+#if FW_VERSION == 100
+s32 func_00011C78(void);
+#else
+void func_00011C78(void *);
+#endif
+void func_00011834(s32);
+void func_0000ABBC(struct Unk_func_0000ABBC_0 *);
+void func_000111F8(void *);
+void *func_0001130C(void *, const char *);
+void *func_00000890(void *, const char *, s32);
+void func_000190E0(s32, s32);
+void func_0001717C(void *, s32);
+}
+struct VListIter;
 class VList {
 public:
     class iterator;
@@ -81,7 +105,7 @@ public:
     s32 count;
     VList(const VAlloc &a = VAlloc());
     ~VList();
-    void Clear() __asm__("func_00010C38");
+    inline void Clear() { func_00010C38((s32)this); }
     iterator erase(iterator pos) __asm__("func_00010E54");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_000131FC");
 
@@ -368,8 +392,8 @@ class Class_000224F8 {
 public:
     Class_000224F8();
     virtual ~Class_000224F8();
-    void Init() __asm__("func_00009EC0");
-    void Clear() __asm__("func_0000D214");
+    inline void Init() { func_00009EC0((s32)this); }
+    inline void Clear() { func_0000D214((s32)this); }
 
     u8 unk4;
     u8 unk5;
@@ -430,7 +454,7 @@ class Class_000212C0 : public Class_00022578 {
 public:
     Class_000212C0(s32 arg1, s32 arg2);
     virtual ~Class_000212C0();
-    void LoadTexture() __asm__("func_00011ED4");
+    inline void LoadTexture() { func_00011ED4((s32)this); }
     void Clear() {
         if (unk1C != 0) {
             delete unk1C;
@@ -472,7 +496,7 @@ class Class_00022560 : public Class_00022578 {
 public:
     Class_00022560(s32 owner);
     virtual ~Class_00022560();
-    void Init() __asm__("func_0000F50C");
+    inline void Init() { func_0000F50C((struct Unk_func_0000F50C_0 *)this); }
 
     s32 unk18;  /* 0x18 */
     s32 unk1C;  /* 0x1C */
@@ -699,7 +723,7 @@ class Class_00021DA8 : public Class_00022578 {
 public:
     Class_00021DA8(s32 owner);
     virtual ~Class_00021DA8();
-    void Init() __asm__("func_00004048");
+    inline void Init() { func_00004048((struct Unk_func_00004048_0 *)this); }
 
     u8 pad18[0x8];
     paf::SurfaceRCPtr<paf::Surface> tex;    /* 0x20 */
@@ -830,7 +854,11 @@ public:
     Class_00021340();
     virtual ~Class_00021340();
     virtual void vfunc08(paf::View *view, int a); /* vtable +0x8 */
-    void Release() __asm__("func_00011C78");
+#if FW_VERSION == 100
+    inline void Release() { ((void (*)(void *))func_00011C78)(this); }
+#else
+    inline void Release() { func_00011C78(this); }
+#endif
     Str_00011150 unk4;
     s32 unk10;
     SuObj *unk14;
@@ -874,7 +902,7 @@ public:
     Class_000226D0();
     virtual ~Class_000226D0();
     virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
-    void Init() __asm__("func_00011834");
+    inline void Init() { func_00011834((s32)this); }
 
     Str_00011150 unk4;
 };
@@ -886,7 +914,7 @@ class Class_00022488 : public Class_000226D0 {
 public:
     Class_00022488();
     virtual ~Class_00022488();
-    void Init() __asm__("func_0000ABBC");
+    inline void Init() { func_0000ABBC((struct Unk_func_0000ABBC_0 *)this); }
 };
 #endif
 
@@ -1588,7 +1616,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_00011180(const VAlloc &a = VAlloc());
-    void Clear() __asm__("func_000111F8");
+    inline void Clear() { func_000111F8(this); }
 };
 #endif
 
@@ -1628,8 +1656,8 @@ public:
     s32 len;
     s32 unk8;
     VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s) __asm__("func_0001130C");
-    VStr &Assign(const char *s, s32 n) __asm__("func_00000890");
+    inline VStr &Assign(const char *s) { return *(VStr *)func_0001130C(this, s); }
+    inline VStr &Assign(const char *s, s32 n) { return *(VStr *)func_00000890(this, s, n); }
 };
 #endif
 
@@ -1641,8 +1669,8 @@ public:
     s32 count;
     s32 capacity;
     VStrArray(const VAlloc &a = VAlloc());
-    void Reserve(s32 n) __asm__("func_000190E0");
-    void ReserveAtLeast(s32 n) __asm__("func_0001717C");
+    inline void Reserve(s32 n) { func_000190E0((s32)this, n); }
+    inline void ReserveAtLeast(s32 n) { func_0001717C(this, n); }
     void PushBack(const VStr &s);
 };
 #endif
@@ -2644,7 +2672,6 @@ void func_00009E30(void *, u8);
 s32 func_00009E30(s32, s32);
 #endif
 void func_00009E38(M2C_UNK **arg0);
-s32 func_00009EC0(s32);
 s32 func_00009F20(s32 arg0, void *arg1, s32 arg2);
 #if FW_VERSION == 100
 s32 func_00009F38(s32 a0);
@@ -2905,7 +2932,6 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx);
 s32 func_00010994(void *arg0);
 void func_0001099C(Class_000227B8Ex *o);
 void func_00010BE0(void **arg0);
-s32 func_00010C38(s32);
 void ***func_00010E54(void ***arg0, void *arg1, void **arg2);
 s32 func_00011004(void *arg0);
 #if FW_VERSION == 100
@@ -2919,7 +2945,6 @@ void func_00011160(void *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_00011190(void *arg0);
 void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_000111EC(s32 arg0);
-M2C_UNK func_000111F8(void *);
 void func_00011208(s32 arg0);
 void func_00011224(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 u8 func_0001125C(void *arg0);
@@ -2950,7 +2975,6 @@ void func_00011C54(struct Unk_func_00011C54_0 *arg0, s32 arg1, s32 arg2);
 void func_00011CAC(struct Unk_func_00011CAC_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00011D08(void);
 void func_00011D7C(void);
-s32 func_00011ED4(s32);
 void func_00011F54(struct Unk_func_00011F54_0 *arg0, s32 arg1);
 void func_00012418(...);
 s32 func_00012568(const char *pDirName, s32 type, s32 *size);
@@ -3181,7 +3205,6 @@ void func_00018F94(struct Unk_func_00018F94_0 *arg0);
 void func_00018FA4(struct Unk_func_00018FA4_0 *arg0, s32 arg1);
 s32 func_00018FC4(SfFile *f);
 void func_0001906C(struct Unk_func_0001906C_0 *arg0);
-s32 func_000190E0(s32, s32);
 void func_00019204(M2C_UNK **arg0);
 void func_0001922C(M2C_UNK **arg0);
 s32 func_00019268(s32 x);
