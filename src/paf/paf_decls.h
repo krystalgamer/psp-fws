@@ -8,7 +8,29 @@ typedef struct PafRbNode {
     struct PafRbNode *parent;
     struct PafRbNode *left;
     struct PafRbNode *right;
+    u32 key;
 } PafRbNode;
+
+struct PafRbTree {
+    s32 root;
+    s32 count;
+};
+
+struct PafDListNode {
+    struct PafDListNode *next;
+    struct PafDListNode *prev;
+};
+
+struct PafAnimTimer {
+    u8 pad0[0x14];
+    s32 count;
+    s32 saved;
+    u8 paused;
+};
+
+struct PafMemHooks {
+    s32 f[7];
+};
 
 #ifdef __cplusplus
 #ifndef PAF_PHEVENT_INLINE_DTOR
@@ -4559,6 +4581,21 @@ struct Unk_func_0012480C_0 {
     s32 unk604;
     s32 unk608;
     s32 unk60C;
+};
+
+struct PafViewObj {
+    u8 pad0[0x50 + LAYOUT_150_P4];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    u8 pad60[0x90 - LAYOUT_150_P4];
+    s32 unkF0;
+    s32 unkF4;
+    u8 padF8[0xD8 + LAYOUT_150_P4];
+    u8 unk1D0;
+    u8 pad1D1[0xF];
+    s32 unk1E0;
 };
 
 struct PafTimerTarget {

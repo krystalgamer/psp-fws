@@ -2244,12 +2244,12 @@ void func_0000241C(void) {
 void func_00001CE0(void *arg0, void *arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    temp_v0 = M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    temp_v0 = ((struct PafRbTree *) arg1)->root;
+    ((struct PafRbTree *) arg0)->count = 0;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = func_000023F0((s32) arg0, 0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+        ((struct PafRbTree *) arg0)->root = func_000023F0((s32) arg0, 0, temp_v0);
+        ((struct PafRbTree *) arg0)->count = ((struct PafRbTree *) arg1)->count;
     }
 }
 
@@ -2628,12 +2628,12 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002500);
 void func_000025CC(void *arg0, void *arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    temp_v0 = M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    temp_v0 = ((struct PafRbTree *) arg1)->root;
+    ((struct PafRbTree *) arg0)->count = 0;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = func_000026BC((s32) arg0, 0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+        ((struct PafRbTree *) arg0)->root = func_000026BC((s32) arg0, 0, temp_v0);
+        ((struct PafRbTree *) arg0)->count = ((struct PafRbTree *) arg1)->count;
     }
 }
 
@@ -3484,7 +3484,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -3551,7 +3551,7 @@ void paf::View::PageClose(char const* cxxp1) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -3628,7 +3628,7 @@ void paf::View::PageActivate(char const* cxxp1) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -3693,7 +3693,7 @@ void paf::View::PageInactivate(char const* cxxp1) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -5389,7 +5389,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
-    if (M2C_FIELD(arg0, u8 *, (0x1D0 + LAYOUT_150_P4)) == 0) {
+    if (((struct PafViewObj *) arg0)->unk1D0 == 0) {
 
     } else {
         temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
@@ -5647,9 +5647,9 @@ extern "C" void func_0000B558(int *p) {
 }
 
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
-        func_00011C1C(M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_P4)));
-        M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_P4)) = 0;
+    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
+        func_00011C1C(((struct PafViewObj *) arg0)->unk54);
+        ((struct PafViewObj *) arg0)->unk54 = 0;
     }
 }
 
@@ -5661,9 +5661,9 @@ extern "C" void func_0000B5C8(int *p) {
 }
 
 void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
-        func_00011C1C(M2C_FIELD(arg0, s32 *, (0x58 + LAYOUT_150_P4)));
-        M2C_FIELD(arg0, s32 *, (0x58 + LAYOUT_150_P4)) = 0;
+    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
+        func_00011C1C(((struct PafViewObj *) arg0)->unk58);
+        ((struct PafViewObj *) arg0)->unk58 = 0;
     }
 }
 
@@ -5685,9 +5685,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A634);
 
 #if FW_VERSION < 250
 void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4 + LAYOUT_201_P4)) == 0) {
-        func_00011C1C(M2C_FIELD(arg0, s32 *, (0x5C + LAYOUT_150_P4 + LAYOUT_201_P4)));
-        M2C_FIELD(arg0, s32 *, (0x5C + LAYOUT_150_P4 + LAYOUT_201_P4)) = 0;
+    if (((struct PafViewObj201 *) arg0)->unk1E0 == 0) {
+        func_00011C1C(((struct PafViewObj201 *) arg0)->unk5C);
+        ((struct PafViewObj201 *) arg0)->unk5C = 0;
     }
 }
 #endif
@@ -6130,8 +6130,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 
 #if FW_VERSION == 100
 void func_0000AE20(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AE20);
@@ -6139,8 +6139,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AE20);
 
 #if FW_VERSION == 100
 void func_0000AE78(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AE78);
@@ -6156,8 +6156,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AED0);
 
 #if FW_VERSION == 100
 void func_0000AEFC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AEFC);
@@ -6173,8 +6173,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AF54);
 
 #if FW_VERSION == 100
 void func_0000AF80(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AF80);
@@ -6201,8 +6201,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B004);
 
 #if FW_VERSION == 100
 void func_0000B024(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B024);
@@ -6305,11 +6305,11 @@ extern "C" s32 func_0000B298(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = M2C_FIELD(n, u32 *, 0xC);
+            k = ((PafRbNode *) n)->key;
             if (key < k) {
-                n = M2C_FIELD(n, void **, 4);
+                n = (void *) ((PafRbNode *) n)->left;
             } else if (k < key) {
-                n = M2C_FIELD(n, void **, 8);
+                n = (void *) ((PafRbNode *) n)->right;
             } else {
                 return (s32) n;
             }
@@ -6353,11 +6353,11 @@ extern "C" s32 func_0000B334(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = M2C_FIELD(n, u32 *, 0xC);
+            k = ((PafRbNode *) n)->key;
             if (key < k) {
-                n = M2C_FIELD(n, void **, 4);
+                n = (void *) ((PafRbNode *) n)->left;
             } else if (k < key) {
-                n = M2C_FIELD(n, void **, 8);
+                n = (void *) ((PafRbNode *) n)->right;
             } else {
                 return (s32) n;
             }
@@ -6476,11 +6476,11 @@ extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(s32 *) arg1;
         do {
-            k = M2C_FIELD(n, s32 *, 0xC);
+            k = (s32) ((PafRbNode *) n)->key;
             if (key < k) {
-                n = M2C_FIELD(n, void **, 4);
+                n = (void *) ((PafRbNode *) n)->left;
             } else if (k < key) {
-                n = M2C_FIELD(n, void **, 8);
+                n = (void *) ((PafRbNode *) n)->right;
             } else {
                 return (s32) n;
             }
@@ -6761,11 +6761,11 @@ s32 func_0000D108(s32 *arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = (void *) ((PafRbNode *) var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = (void *) ((PafRbNode *) var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -7000,12 +7000,12 @@ void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
 s32 func_0000CB68(void *arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = ((struct PafAnimTimer *) arg0)->count;
     if (var_v0 > 0) {
         do {
             InputDevice_PspPad_Unlock();
-            var_v0 = M2C_FIELD(arg0, s32 *, 0x14) - 1;
-            M2C_FIELD(arg0, s32 *, 0x14) = var_v0;
+            var_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
+            ((struct PafAnimTimer *) arg0)->count = var_v0;
         } while (var_v0 > 0);
     }
     return var_v0;
@@ -7032,15 +7032,15 @@ void func_0000E2E8(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    if (M2C_FIELD(arg0, u8 *, 0x1C) == 0) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
-        M2C_FIELD(arg0, u8 *, 0x1C) = 1U;
-        M2C_FIELD(arg0, s32 *, 0x18) = temp_v1;
+    if (((struct PafAnimTimer *) arg0)->paused == 0) {
+        temp_v1 = ((struct PafAnimTimer *) arg0)->count;
+        ((struct PafAnimTimer *) arg0)->paused = 1U;
+        ((struct PafAnimTimer *) arg0)->saved = temp_v1;
         if (temp_v1 > 0) {
             do {
                 InputDevice_PspPad_Unlock();
-                temp_v0 = M2C_FIELD(arg0, s32 *, 0x14) - 1;
-                M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
+                temp_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
+                ((struct PafAnimTimer *) arg0)->count = temp_v0;
             } while (temp_v0 > 0);
         }
     }
@@ -7050,15 +7050,15 @@ void func_0000E33C(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x18);
-        M2C_FIELD(arg0, u8 *, 0x1C) = 0U;
-        M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
+    if (((struct PafAnimTimer *) arg0)->paused != 0) {
+        temp_v0 = ((struct PafAnimTimer *) arg0)->saved;
+        ((struct PafAnimTimer *) arg0)->paused = 0U;
+        ((struct PafAnimTimer *) arg0)->count = temp_v0;
         if (temp_v0 > 0) {
             do {
                 InputDevice_PspPad_Lock();
-                temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x18) - 1;
-                M2C_FIELD(arg0, s32 *, 0x18) = temp_v0_2;
+                temp_v0_2 = ((struct PafAnimTimer *) arg0)->saved - 1;
+                ((struct PafAnimTimer *) arg0)->saved = temp_v0_2;
             } while (temp_v0_2 > 0);
         }
     }
