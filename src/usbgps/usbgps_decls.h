@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UsbgpsState { u8 pad0[0xD54]; u32 unkD54; u8 padD58[0x800]; u32 unk1558; } UsbgpsState;
+
+
 struct D_000059B0_s {
     s32 unk0;
     u8 pad4[0x1578];

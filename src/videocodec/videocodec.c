@@ -645,12 +645,12 @@ void func_00000D48(void *arg0, s32 arg1) {
     if (arg1 != 0) {
 
     } else {
-        temp_s1 = M2C_FIELD(arg0, void **, 0x10);
-        sceKernelDcacheInvalidateRange(M2C_FIELD(arg0, void **, 0x2C), ((M2C_FIELD(temp_s1, s32 *, 0x20) * 0x2C) + 0x3F) & ~0x3F);
-        sceKernelDcacheInvalidateRange(M2C_FIELD(arg0, void **, 0x30), 0x40U);
-        temp_v0 = M2C_FIELD(arg0, void **, 0x38);
+        temp_s1 = ((VcBufCtx *)arg0)->sub;
+        sceKernelDcacheInvalidateRange(((VcBufCtx *)arg0)->buf2C, ((((VcSubCtx *)temp_s1)->count * 0x2C) + 0x3F) & ~0x3F);
+        sceKernelDcacheInvalidateRange(((VcBufCtx *)arg0)->buf30, 0x40U);
+        temp_v0 = ((VcBufCtx *)arg0)->buf38;
         if (temp_v0 != NULL) {
-            sceKernelDcacheInvalidateRange(temp_v0, ((M2C_FIELD(temp_s1, s32 *, 0x20) * 0x148) + 0x3F) & ~0x3F);
+            sceKernelDcacheInvalidateRange(temp_v0, ((((VcSubCtx *)temp_s1)->count * 0x148) + 0x3F) & ~0x3F);
         }
     }
 }
@@ -663,11 +663,11 @@ void func_00000EB4(struct Unk_func_00000EB4_0 *arg0, s32 arg1) {
     if (arg1 != 0) {
 
     } else {
-        sceKernelDcacheInvalidateRange(arg0->unk2C, ((M2C_FIELD(arg0, s32 *, 0x3C) * 0x2C) + 0x3F) & ~0x3F);
+        sceKernelDcacheInvalidateRange(arg0->unk2C, ((((VcBufCtx *)arg0)->count3C * 0x2C) + 0x3F) & ~0x3F);
         sceKernelDcacheInvalidateRange(arg0->unk30, 0x40U);
         temp_v0 = arg0->unk38;
         if (temp_v0 != NULL) {
-            sceKernelDcacheInvalidateRange(temp_v0, ((M2C_FIELD(arg0, s32 *, 0x3C) * 0x148) + 0x3F) & ~0x3F);
+            sceKernelDcacheInvalidateRange(temp_v0, ((((VcBufCtx *)arg0)->count3C * 0x148) + 0x3F) & ~0x3F);
         }
     }
 }

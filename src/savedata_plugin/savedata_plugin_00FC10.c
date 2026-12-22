@@ -1025,7 +1025,7 @@ extern "C" void func_0001186C(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x918) = 0;
     M2C_FIELD(arg0, s16 *, 0x91C) = 0;
     M2C_FIELD(arg0, s32 *, 0xA1C) = 0;
-    M2C_FIELD(arg0, u8 *, 0xA30) = 0;
+    ((SdSaveParam *)arg0)->unkA30 = 0;
 }
 
 void func_0000F480(void *arg0) {
@@ -1074,7 +1074,7 @@ void func_0000F54C(void *arg0) {
     if (func_00014D58(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
         M2C_FIELD(arg0, s32 *, 0x10) = 2;
     }
-    M2C_FIELD(arg0, u8 *, 0xA30) = buf[0x500];
+    ((SdSaveParam *)arg0)->unkA30 = buf[0x500];
     func_00011AE4(arg0, buf);
 }
 
@@ -1084,10 +1084,10 @@ s32 func_000119F0(void *o) {
         goto clr;
     }
     func_0000F644(o);
-    M2C_FIELD(o, s32 *, 0xA28) = sz;
+    ((SdSaveParam *)o)->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        M2C_FIELD(o, s32 *, 0xA24) = M2C_FIELD(o, s32 *, 0xA28);
+        M2C_FIELD(o, s32 *, 0xA24) = ((SdSaveParam *)o)->unkA28;
         if (func_00017FD4(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000F644(o);
             return 0;
@@ -1097,7 +1097,7 @@ s32 func_000119F0(void *o) {
 clr:
     M2C_FIELD(o, s32 *, 0xA20) = 0;
     M2C_FIELD(o, s32 *, 0xA24) = 0;
-    M2C_FIELD(o, s32 *, 0xA28) = 0;
+    ((SdSaveParam *)o)->unkA28 = 0;
     return 0;
 }
 
@@ -1109,7 +1109,7 @@ void func_0000F644(void *arg0) {
         operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA20) = 0;
         M2C_FIELD(arg0, s32 *, 0xA24) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA28) = 0;
+        ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }
 

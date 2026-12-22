@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct AuthState { u8 pad0[0x1C]; s32 state; u8 pad20[0x10]; s32 unk30; } AuthState;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

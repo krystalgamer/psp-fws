@@ -619,8 +619,8 @@ void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
 
     if (arg0 != NULL) {
         temp_v1 = *arg0;
-        M2C_FIELD(temp_v1, s32 *, 0x10C) = arg2;
-        sceKernelSignalSema(M2C_FIELD(temp_v1, s32 *, 0x100), 1);
+        ((IfhReq *)temp_v1)->result = arg2;
+        sceKernelSignalSema(((IfhReq *)temp_v1)->semaId, 1);
     }
 }
 

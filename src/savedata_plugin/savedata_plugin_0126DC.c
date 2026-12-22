@@ -53,8 +53,8 @@ s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
     func_0000F298(p, pos, 1);
     func_0000FB5C(p, b);
     s32 idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o->owner)->list->curIndex;
     }
     if (pos < idx) {
         func_000130FC(&o->list, (void *const *) &p);
@@ -186,7 +186,7 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 extern "C" void *func_00012D18(Class_000227B8Ex *o) {
     VList::iterator it = o->list.begin();
     void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
-    s32 idx = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+    s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
     s32 n = idx - ((Class_00022578 *) *it)->unk10;
     it.advance(n);
     return *it;
@@ -285,8 +285,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021298);
 void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
 {
     s32 idx = -1;
-    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
+        idx = ((SuPageCtx *)o->owner)->list->curIndex;
     }
     VList::iterator it = o->list.begin();
     s32 first = ((Class_00022578 *) *it)->unk10;

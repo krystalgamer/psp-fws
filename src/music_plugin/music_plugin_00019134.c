@@ -276,9 +276,9 @@ s32 func_00019AD0_h(void) {
 }
 
 void func_00019ADC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 Arr_00019AEC::~Arr_00019AEC() {

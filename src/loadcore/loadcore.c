@@ -1400,7 +1400,7 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     } else {
         do {
             func_00001560((s32) var_s0);
-            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+            var_s0 += ((LcExportEnt *)var_s0)->len * 4;
         } while (var_s0 < temp_s1);
     }
     return 0;
@@ -1773,7 +1773,7 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     } else {
         do {
             func_00001D1C((s32) var_s0);
-            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+            var_s0 += ((LcExportEnt *)var_s0)->len * 4;
         } while (var_s0 < temp_s1);
     }
     return 0;
@@ -2189,12 +2189,12 @@ void func_00002204(u32 arg0, u32 arg1, s32 arg2) {
     var_s0 = arg0;
     if (arg0 < temp_s1) {
         do {
-            if (M2C_FIELD(var_s0, s16 *, 6) >= 0) {
+            if (((LcExportEnt *)var_s0)->attr >= 0) {
 
             } else {
                 func_00001F94(arg2, (s32) var_s0);
             }
-            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+            var_s0 += ((LcExportEnt *)var_s0)->len * 4;
         } while (var_s0 < temp_s1);
     }
 }
@@ -3012,8 +3012,8 @@ s32 func_0000326C(void *arg0) {
     s32 var_a1;
 
     var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0) == 0x4543537E) {
-        var_a1 = M2C_FIELD(arg0, s32 *, 4);
+    if (((LcSceHdr *)arg0)->magic == 0x4543537E) {
+        var_a1 = ((LcSceHdr *)arg0)->unk4;
     }
     return var_a1;
 }

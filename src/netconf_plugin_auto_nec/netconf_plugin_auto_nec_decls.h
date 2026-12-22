@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct NecTriple { s32 a; s32 b; s32 c; } NecTriple;
+
+
 struct Unk_func_000026FC_0 {
     u8 unk0;
     u8 unk1;

@@ -334,18 +334,18 @@ s32 func_000003F0(SceSysmemUidCB *arg0, s32 arg1) {
     void *temp_s3;
     void *temp_v1;
 
-    temp_v1 = (u8 *)arg0 + (M2C_FIELD(D_00016444, u8 *, 0x15) * 4);
-    var_s1 = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
-    temp_s3 = temp_v1 + 0xC;
+    SceWaitQ *wq = UID_CB_TO_DATA(arg0, D_00016444, SceWaitQ);
+    SceThread *cur = wq->waitQueue.next;
+    SceThread *head = (SceThread *)&wq->waitQueue;
     var_s2 = 0;
-    if (var_s1 != temp_s3) {
+    if (cur != head) {
         do {
-            temp_s0 = var_s1;
-            var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-            func_00000268((s32) temp_s0);
+            SceThread *t = cur;
+            cur = cur->next;
+            func_00000268((s32) t);
             var_s2 += 1;
-            M2C_FIELD(temp_s0, s32 *, 0x40) = arg1;
-        } while (var_s1 != temp_s3);
+            t->waitRet = arg1;
+        } while (cur != head);
     }
     return var_s2;
 }
@@ -515,35 +515,35 @@ s32 func_00000524(SceSysmemUidCB *cb) {
 }
 
 s32 func_00000544(void *arg0, void *arg1) {
-    void *temp_a0;
-    void *temp_v1;
+    SceWaitQ *wq;
+    SceThreadQueue *q;
 
     sceKernelCallUIDObjCommonFunction();
-    temp_v1 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    temp_a0 = temp_v1 + 0xC;
-    M2C_FIELD(temp_v1, s32 *, 8) = 0;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0;
-    M2C_FIELD(temp_v1, void **, 0xC) = temp_a0;
-    M2C_FIELD(temp_a0, void **, 4) = temp_a0;
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    wq = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceWaitQ);
+    wq->unk4 = 0;
+    q = &wq->waitQueue;
+    wq->numWaitThreads = 0;
+    wq->attr = 0;
+    wq->waitQueue.next = (SceThread *)q;
+    q->prev = (SceThread *)q;
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00000544(void *arg0, void *arg1) {
-    void *temp_a0;
-    void *temp_a1;
+    SceWaitQ *wq;
+    SceThreadQueue *q;
 
     sceKernelCallUIDObjCommonFunction();
-    temp_a0 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_a0, s32 *, 4) = 0;
-    temp_a1 = temp_a0 + 0xC;
-    M2C_FIELD(temp_a0, s32 *, 8) = 0;
-    M2C_FIELD(temp_a0, s32 *, 0) = 0;
-    M2C_FIELD(temp_a0, void **, 0xC) = temp_a1;
-    M2C_FIELD(temp_a1, void **, 4) = temp_a1;
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    wq = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceWaitQ);
+    wq->unk4 = 0;
+    q = &wq->waitQueue;
+    wq->numWaitThreads = 0;
+    wq->attr = 0;
+    wq->waitQueue.next = (SceThread *)q;
+    q->prev = (SceThread *)q;
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 INCLUDE_ASM("nonmatchings/threadman", func_00000868);
@@ -584,8 +584,8 @@ s32 func_00000680(void) {
 s32 func_00000A18(s32 arg0, void *arg1) {
     void *temp_a1;
 
-    temp_a1 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_a1, s32 *, 8) = (s32) (M2C_FIELD(temp_a1, s32 *, 8) - 1);
+    SceWaitQ *wq = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceWaitQ);
+    wq->numWaitThreads -= 1;
     return 0;
 }
 #endif
@@ -594,8 +594,8 @@ s32 func_00000A18(s32 arg0, void *arg1) {
 s32 func_00000688(s32 arg0, void *arg1) {
     void *temp_a0;
 
-    temp_a0 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_a0, s32 *, 8) = (s32) (M2C_FIELD(temp_a0, s32 *, 8) - 1);
+    SceWaitQ *wq = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceWaitQ);
+    wq->numWaitThreads -= 1;
     return 0;
 }
 #endif
@@ -715,7 +715,7 @@ s32 func_000008A0(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0xE4) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0xE8);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -732,7 +732,7 @@ s32 func_000008A0(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0xEC) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0xF0);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -754,18 +754,18 @@ s32 func_00000448(s32 arg0, s32 arg1) {
     void *temp_s3;
     void *temp_v1;
 
-    temp_v1 = arg0 + (M2C_FIELD(D_000172B4, u8 *, 0x15) * 4);
-    var_s1 = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
-    temp_s3 = temp_v1 + 0xC;
+    SceWaitQ *wq = UID_CB_TO_DATA(arg0, D_000172B4, SceWaitQ);
+    SceThread *cur = wq->waitQueue.next;
+    SceThread *head = (SceThread *)&wq->waitQueue;
     var_s2 = 0;
-    if (var_s1 != temp_s3) {
+    if (cur != head) {
         do {
-            temp_s0 = var_s1;
-            var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-            func_00000268((s32) temp_s0);
+            SceThread *t = cur;
+            cur = cur->next;
+            func_00000268((s32) t);
             var_s2 += 1;
-            M2C_FIELD(temp_s0, s32 *, 0x48) = arg1;
-        } while (var_s1 != temp_s3);
+            t->waitRet = arg1;
+        } while (cur != head);
     }
     return var_s2;
 }
@@ -779,18 +779,18 @@ s32 func_00000448(s32 arg0, s32 arg1) {
     void *temp_s3;
     void *temp_v1;
 
-    temp_v1 = arg0 + (M2C_FIELD(D_000172B4, u8 *, 0x15) * 4);
-    var_s1 = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
-    temp_s3 = temp_v1 + 0xC;
+    SceWaitQ *wq = UID_CB_TO_DATA(arg0, D_000172B4, SceWaitQ);
+    SceThread *cur = wq->waitQueue.next;
+    SceThread *head = (SceThread *)&wq->waitQueue;
     var_s2 = 0;
-    if (var_s1 != temp_s3) {
+    if (cur != head) {
         do {
-            temp_s0 = var_s1;
-            var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-            func_00000268((s32) temp_s0);
+            SceThread *t = cur;
+            cur = cur->next;
+            func_00000268((s32) t);
             var_s2 += 1;
-            M2C_FIELD(temp_s0, s32 *, 0x44) = arg1;
-        } while (var_s1 != temp_s3);
+            t->waitRet = arg1;
+        } while (cur != head);
     }
     return var_s2;
 }
@@ -804,7 +804,7 @@ s32 func_00000448(s32 arg0, s32 arg1) {
     void *temp_s3;
     struct Unk_func_00000448_temp_v1 *temp_v1;
 
-    temp_v1 = arg0 + (M2C_FIELD(D_000172B4, u8 *, 0x15) * 4);
+    temp_v1 = (struct Unk_func_00000448_temp_v1 *)((u8 *)arg0 + (D_000172B4->size * 4));
     var_s1 = temp_v1->unkC;
     temp_s3 = &temp_v1->unkC;
     var_s2 = 0;
@@ -947,7 +947,7 @@ s32 func_000009F8(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x10C) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0x110);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -964,7 +964,7 @@ s32 func_000009F8(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x104) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0x108);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -981,7 +981,7 @@ s32 func_000009F8(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x100) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0x104);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -998,7 +998,7 @@ s32 func_000009F8(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0xFC) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0x100);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -1015,7 +1015,7 @@ s32 func_000009F8(void) {
     if (((volatile SceThreadmanInfo *)&g_threadmanInfo)->dispatchDisabled == 0) {
         temp_v0 = ((volatile SceThreadmanInfo *)&g_threadmanInfo)->nextThread != g_threadmanInfo.currentThread;
         if (temp_v0 != 0) {
-            M2C_FIELD(g_threadmanInfo.currentThread, void **, 0xF4) = (void *) ((u8 *)g_threadmanInfo.currentThread + 0xF8);
+            g_threadmanInfo.currentThread->preemptCount = &g_threadmanInfo.currentThread->intrPreemptCount;
         }
         var_v1 = temp_v0;
     }
@@ -2174,7 +2174,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_00002574);
 #if FW_VERSION < 282
 s32 func_00002394(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 #else
 INCLUDE_RODATA("nonmatchings/threadman", D_0001644C);
@@ -2252,7 +2252,7 @@ s32 func_00002644(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
 #else
 s32 func_000024D4(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 #endif
 
@@ -2877,7 +2877,7 @@ void func_00003C3C(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = sceKernelCpuSuspendIntr();
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    ((SceThread *)arg0)->unk38 = 0;
     if (func_00000268((s32) arg0) > 0) {
         D_00015E0C = 0;
     }
@@ -2890,7 +2890,7 @@ void func_00003CF8(struct Unk_func_00003CF8_0 *arg0) {
     s32 temp_v0;
 
     temp_v0 = sceKernelCpuSuspendIntr();
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((SceThread *)arg0)->unk38 = 0;
     if (func_00000268((s32) arg0) > 0) {
         D_000174C8 = 0;
     }
@@ -2903,7 +2903,7 @@ void func_00003CF8(struct Unk_func_00003CF8_0 *arg0) {
     s32 temp_v0;
 
     temp_v0 = sceKernelCpuSuspendIntr();
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    ((SceThread *)arg0)->unk38 = 0;
     if (func_00000268((s32) arg0) > 0) {
         D_00017328 = 0;
     }
@@ -3495,7 +3495,7 @@ s32 func_00004A80(void) {
 #if FW_VERSION < 282
 s32 func_000047B8(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_000047E0(void) {
@@ -4116,7 +4116,7 @@ s32 func_00005C44(void) {
 #if FW_VERSION < 282
 s32 func_0000598C(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_000059B4(void) {
@@ -4150,7 +4150,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_00006C24);
 
 s32 func_00006C68(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_00006C90(void) {
@@ -4556,7 +4556,7 @@ INCLUDE_ASM("nonmatchings/threadman", mbxAddMessage);
 #if FW_VERSION < 282
 s32 func_00006878(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_000068A0(void) {
@@ -4969,7 +4969,7 @@ s32 func_00008A44(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_000087C0(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_000087E8(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -5394,7 +5394,7 @@ s32 func_00009AEC(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00009874(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000989C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -6060,7 +6060,7 @@ s32 func_0000AB0C(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000A8A8(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -6266,9 +6266,9 @@ s32 func_0000BCAC(struct Unk_func_0000BCAC_0 *arg0) {
 s32 func_0000BCD4(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     void *temp_s0;
 
-    temp_s0 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    sceKernelFreeHeapMemory(D_000172F0, M2C_FIELD(temp_s0, void **, 0xC));
-    sceKernelFreePartitionMemory(M2C_FIELD(temp_s0, s32 *, 0x20));
+    SceFpl *fpl = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceFpl);
+    sceKernelFreeHeapMemory(D_000172F0, fpl->unkC);
+    sceKernelFreePartitionMemory(fpl->memId);
     sceKernelCallUIDObjCommonFunction(arg0, arg1, arg2, arg3);
     return 0;
 }
@@ -7396,7 +7396,7 @@ INCLUDE_ASM("nonmatchings/threadman", setAlarm);
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000DDDC(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DE04(void) {
@@ -7406,7 +7406,7 @@ s32 func_0000DE04(void) {
 
 s32 func_0000DE24(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DE4C(void) {
@@ -7416,7 +7416,7 @@ s32 func_0000DE4C(void) {
 
 s32 func_0000DE6C(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DE94(void) {
@@ -7438,11 +7438,11 @@ s32 func_0000E674(void *arg0, void *arg1) {
     void *temp_v1;
 
     sceKernelCallUIDObjCommonFunction();
-    temp_v1 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_v1, s32 *, 0x10) = 0;
-    M2C_FIELD(temp_v1, void **, 4) = temp_v1;
-    M2C_FIELD(temp_v1, void **, 0) = temp_v1;
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    SceTimer *t = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceTimer);
+    t->unk10 = 0;
+    t->prev = t;
+    t->next = t;
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 #endif
 
@@ -7451,11 +7451,11 @@ s32 func_0000E674(void *arg0, void *arg1) {
     void *temp_a0;
 
     sceKernelCallUIDObjCommonFunction();
-    temp_a0 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_a0, s32 *, 0x10) = 0;
-    M2C_FIELD(temp_a0, void **, 4) = temp_a0;
-    M2C_FIELD(temp_a0, void **, 0) = temp_a0;
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    SceTimer *t = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceTimer);
+    t->unk10 = 0;
+    t->prev = t;
+    t->next = t;
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 #endif
 
@@ -8250,22 +8250,23 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_00011B68(void *arg0, s32 arg1) {
-    void *var_s0;
+    SceThread *th = (SceThread *)arg0;
+    SceExtStack *blk;
 
-    if (M2C_FIELD(arg0, s32 *, 0xD8) & 0x200000) {
+    if ((s32)th->attr & 0x200000) {
         sceKernelCpuResumeIntr(arg1);
-        sceKernelMemset(M2C_FIELD(arg0, void **, 0x78), 0, M2C_FIELD(arg0, u32 *, 0x7C));
-        if (M2C_FIELD(arg0, s32 *, 0xD8) < 0) {
-            sceKernelMemset(M2C_FIELD(arg0, void **, 0x84), 0, M2C_FIELD(arg0, u32 *, 0x88));
-            var_s0 = M2C_FIELD(arg0, void **, 0x8C);
+        sceKernelMemset(th->stack, 0, th->stackSize);
+        if ((s32)th->attr < 0) {
+            sceKernelMemset(th->kStack, 0, th->kStackSize);
+            blk = th->kStackList;
         } else {
-            var_s0 = M2C_FIELD(arg0, void **, 0x8C);
+            blk = th->kStackList;
         }
-        if (var_s0 != NULL) {
+        if (blk != NULL) {
             do {
-                sceKernelMemset(M2C_FIELD(var_s0, void **, 4), 0, M2C_FIELD(var_s0, u32 *, 8));
-                var_s0 = M2C_FIELD(var_s0, void **, 0);
-            } while (var_s0 != NULL);
+                sceKernelMemset(blk->stack, 0, blk->stackSize);
+                blk = blk->next;
+            } while (blk != NULL);
         }
         sceKernelCpuSuspendIntr();
     }
@@ -8274,22 +8275,23 @@ void func_00011B68(void *arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 void func_00011B68(void *arg0, s32 arg1) {
-    void *var_s0;
+    SceThread *th = (SceThread *)arg0;
+    SceExtStack *blk;
 
-    if (M2C_FIELD(arg0, s32 *, 0xD0) & 0x200000) {
+    if ((s32)th->attr & 0x200000) {
         sceKernelCpuResumeIntr(arg1);
-        memset(M2C_FIELD(arg0, s32 *, 0x70), 0, M2C_FIELD(arg0, s32 *, 0x74));
-        if (M2C_FIELD(arg0, s32 *, 0xD0) < 0) {
-            memset(M2C_FIELD(arg0, s32 *, 0x7C), 0, M2C_FIELD(arg0, s32 *, 0x80));
-            var_s0 = M2C_FIELD(arg0, void **, 0x84);
+        memset(th->stack, 0, th->stackSize);
+        if ((s32)th->attr < 0) {
+            memset(th->kStack, 0, th->kStackSize);
+            blk = th->kStackList;
         } else {
-            var_s0 = M2C_FIELD(arg0, void **, 0x84);
+            blk = th->kStackList;
         }
-        if (var_s0 != NULL) {
+        if (blk != NULL) {
             do {
-                memset(M2C_FIELD(var_s0, s32 *, 4), 0, M2C_FIELD(var_s0, s32 *, 8));
-                var_s0 = M2C_FIELD(var_s0, void **, 0);
-            } while (var_s0 != NULL);
+                memset(blk->stack, 0, blk->stackSize);
+                blk = blk->next;
+            } while (blk != NULL);
         }
         sceKernelCpuSuspendIntr();
     }
@@ -8673,13 +8675,13 @@ INCLUDE_ASM("nonmatchings/threadman", func_00013224);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x108), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x100), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
@@ -8853,14 +8855,15 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a2;
     s32 var_a3;
 
+    SceThread *th = (SceThread *)arg0;
     if (arg1 != 0) {
-        var_a2 = M2C_FIELD(arg0, s32 *, 0x7C);
-        var_a3 = M2C_FIELD(arg0, s32 *, 0x80);
+        var_a2 = (s32)th->kStack;
+        var_a3 = th->kStackSize;
     } else {
-        var_a2 = M2C_FIELD(arg0, s32 *, 0x70);
-        var_a3 = M2C_FIELD(arg0, s32 *, 0x74);
+        var_a2 = (s32)th->stack;
+        var_a3 = th->stackSize;
     }
-    Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", M2C_FIELD(arg0, s32 *, 8), var_a2, var_a3, arg2);
+    Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", th->uid, var_a2, var_a3, arg2);
     func_0000F378(arg0 - (g_threadmanInfo.uidThreadType->size * 4));
 }
 
@@ -9012,22 +9015,23 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 
 #if FW_VERSION >= 350
 void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
-    void *var_s0;
+    SceThread *th = (SceThread *)arg0;
+    SceExtStack *blk;
 
-    if (M2C_FIELD(arg0, s32 *, 0x14) & 0x200000) {
+    if ((s32)th->attr & 0x200000) {
         sceKernelCpuResumeIntr(arg1);
-        sceKernelMemset(M2C_FIELD(arg0, void **, 0x90), 0, M2C_FIELD(arg0, u32 *, 0x94));
-        if (M2C_FIELD(arg0, s32 *, 0x14) < 0) {
-            sceKernelMemset(M2C_FIELD(arg0, void **, 0x9C), 0, M2C_FIELD(arg0, u32 *, 0xA0));
-            var_s0 = M2C_FIELD(arg0, void **, 0xA4);
+        sceKernelMemset(th->stack, 0, th->stackSize);
+        if ((s32)th->attr < 0) {
+            sceKernelMemset(th->kStack, 0, th->kStackSize);
+            blk = th->kStackList;
         } else {
-            var_s0 = M2C_FIELD(arg0, void **, 0xA4);
+            blk = th->kStackList;
         }
-        if (var_s0 != NULL) {
+        if (blk != NULL) {
             do {
-                sceKernelMemset(M2C_FIELD(var_s0, void **, 4), 0, M2C_FIELD(var_s0, u32 *, 0xC));
-                var_s0 = M2C_FIELD(var_s0, void **, 0);
-            } while (var_s0 != NULL);
+                sceKernelMemset(blk->stack, 0, blk->stackSize);
+                blk = blk->next;
+            } while (blk != NULL);
         }
         sceKernelCpuSuspendIntr();
     }
@@ -9036,22 +9040,23 @@ void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
-    void *var_s0;
+    SceThread *th = (SceThread *)arg0;
+    SceExtStack *blk;
 
-    if (M2C_FIELD(arg0, s32 *, 0x14) & 0x200000) {
+    if ((s32)th->attr & 0x200000) {
         sceKernelCpuResumeIntr(arg1);
-        sceKernelMemset((void *) arg0->unk88, 0, (u32) arg0->unk8C);
-        if (M2C_FIELD(arg0, s32 *, 0x14) < 0) {
-            sceKernelMemset(M2C_FIELD(arg0, void **, 0x94), 0, M2C_FIELD(arg0, u32 *, 0x98));
-            var_s0 = M2C_FIELD(arg0, void **, 0x9C);
+        sceKernelMemset(th->stack, 0, th->stackSize);
+        if ((s32)th->attr < 0) {
+            sceKernelMemset(th->kStack, 0, th->kStackSize);
+            blk = th->kStackList;
         } else {
-            var_s0 = M2C_FIELD(arg0, void **, 0x9C);
+            blk = th->kStackList;
         }
-        if (var_s0 != NULL) {
+        if (blk != NULL) {
             do {
-                sceKernelMemset(M2C_FIELD(var_s0, void **, 4), 0, M2C_FIELD(var_s0, u32 *, 0xC));
-                var_s0 = M2C_FIELD(var_s0, void **, 0);
-            } while (var_s0 != NULL);
+                sceKernelMemset(blk->stack, 0, blk->stackSize);
+                blk = blk->next;
+            } while (blk != NULL);
         }
         sceKernelCpuSuspendIntr();
     }
@@ -9060,22 +9065,23 @@ void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
-    void *var_s0;
+    SceThread *th = (SceThread *)arg0;
+    SceExtStack *blk;
 
-    if (M2C_FIELD(arg0, s32 *, 0x14) & 0x200000) {
+    if ((s32)th->attr & 0x200000) {
         sceKernelCpuResumeIntr(arg1);
-        sceKernelMemset(arg0->unk84, 0, arg0->unk88);
-        if (M2C_FIELD(arg0, s32 *, 0x14) < 0) {
-            sceKernelMemset(M2C_FIELD(arg0, void **, 0x90), 0, M2C_FIELD(arg0, u32 *, 0x94));
-            var_s0 = M2C_FIELD(arg0, void **, 0x98);
+        sceKernelMemset(th->stack, 0, th->stackSize);
+        if ((s32)th->attr < 0) {
+            sceKernelMemset(th->kStack, 0, th->kStackSize);
+            blk = th->kStackList;
         } else {
-            var_s0 = M2C_FIELD(arg0, void **, 0x98);
+            blk = th->kStackList;
         }
-        if (var_s0 != NULL) {
+        if (blk != NULL) {
             do {
-                sceKernelMemset(M2C_FIELD(var_s0, void **, 4), 0, M2C_FIELD(var_s0, u32 *, 0xC));
-                var_s0 = M2C_FIELD(var_s0, void **, 0);
-            } while (var_s0 != NULL);
+                sceKernelMemset(blk->stack, 0, blk->stackSize);
+                blk = blk->next;
+            } while (blk != NULL);
         }
         sceKernelCpuSuspendIntr();
     }
@@ -9178,37 +9184,37 @@ INCLUDE_ASM("nonmatchings/threadman", func_00013E98);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(g_threadmanInfo.currentThread->unk100, s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
 #if FW_VERSION >= 350
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x128), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x120), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x11C), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x118), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
 #if FW_VERSION == 282
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(M2C_FIELD(g_threadmanInfo.currentThread, void **, 0x110), s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 #endif
 
@@ -9552,22 +9558,23 @@ fail:
 INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 
 void func_00012478(void *arg0, s32 arg1) {
-    void *var_s0;
+    SceThread *th = (SceThread *)arg0;
+    SceExtStack *blk;
 
-    if (M2C_FIELD(arg0, s32 *, 0xD0) & 0x200000) {
+    if ((s32)th->attr & 0x200000) {
         sceKernelCpuResumeIntr(arg1);
-        memset(M2C_FIELD(arg0, s32 *, 0x70), 0, M2C_FIELD(arg0, s32 *, 0x74));
-        if (M2C_FIELD(arg0, s32 *, 0xD0) < 0) {
-            memset(M2C_FIELD(arg0, s32 *, 0x7C), 0, M2C_FIELD(arg0, s32 *, 0x80));
-            var_s0 = M2C_FIELD(arg0, void **, 0x84);
+        memset(th->stack, 0, th->stackSize);
+        if ((s32)th->attr < 0) {
+            memset(th->kStack, 0, th->kStackSize);
+            blk = th->kStackList;
         } else {
-            var_s0 = M2C_FIELD(arg0, void **, 0x84);
+            blk = th->kStackList;
         }
-        if (var_s0 != NULL) {
+        if (blk != NULL) {
             do {
-                memset(M2C_FIELD(var_s0, s32 *, 4), 0, M2C_FIELD(var_s0, s32 *, 8));
-                var_s0 = M2C_FIELD(var_s0, void **, 0);
-            } while (var_s0 != NULL);
+                memset(blk->stack, 0, blk->stackSize);
+                blk = blk->next;
+            } while (blk != NULL);
         }
         sceKernelCpuSuspendIntr();
     }

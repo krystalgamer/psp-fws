@@ -44,8 +44,8 @@ s32 func_00024A24(void *arg0, u32 arg1) {
 
     temp_a1 = arg1 >> 5;
     var_v0 = 0;
-    if (temp_a1 < (u16) M2C_FIELD(arg0, u16 *, 2)) {
-        var_v0 = ((u32) M2C_FIELD(((temp_a1 * 4) + arg0), u32 *, 4) >> (arg1 & 0x1F)) & 1;
+    if (temp_a1 < (u16) ((McoreBitTable *)arg0)->count) {
+        var_v0 = ((u32) ((McoreBitTable *)arg0)->words[temp_a1] >> (arg1 & 0x1F)) & 1;
     }
     return var_v0;
 }
@@ -56,8 +56,8 @@ s32 func_00024A58(void *arg0, u32 arg1) {
 
     temp_a1 = arg1 >> 2;
     var_v0 = 0;
-    if (temp_a1 < (u16) M2C_FIELD(arg0, u16 *, 2)) {
-        var_v0 = ((u32) M2C_FIELD(((temp_a1 * 4) + arg0), u32 *, 4) >> ((arg1 & 3) * 8)) & 0xFF;
+    if (temp_a1 < (u16) ((McoreBitTable *)arg0)->count) {
+        var_v0 = ((u32) ((McoreBitTable *)arg0)->words[temp_a1] >> ((arg1 & 3) * 8)) & 0xFF;
     }
     return var_v0;
 }

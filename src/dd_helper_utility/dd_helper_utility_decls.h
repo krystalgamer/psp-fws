@@ -4,6 +4,25 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct DhuView {
+    u8 pad0[0x1B8];
+    void *curPage;
+} DhuView;
+
+typedef struct DhuCtx {
+    s32 unk0;
+    s32 tmplId;
+    s32 connOrHelper;
+    s32 reqId;
+    u8 pad10[8];
+    s32 semaId;
+    u8 pad1C[0x24];
+    s32 unk40;
+    u8 pad44[0x10];
+    s32 unk54;
+} DhuCtx;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

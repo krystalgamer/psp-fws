@@ -4,6 +4,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UtilModCtx {
+    s32 unk0;
+    s32 unk4;
+    s32 modId;
+    s32 modId2;
+    u8 pad10[0x3C];
+    s32 flags4C;
+} UtilModCtx;
+
+
 struct D_00007F4C_s {
     volatile s32 unk0;
     volatile s32 unk4;

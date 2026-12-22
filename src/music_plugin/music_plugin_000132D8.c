@@ -99,9 +99,9 @@ extern "C" void func_000134C8(LH132D8 *arg0, s32 *arg1) {
 }
 
 void func_00013548(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 Arr_00013558::~Arr_00013558() {

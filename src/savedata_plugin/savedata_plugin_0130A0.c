@@ -111,9 +111,11 @@ void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
@@ -127,9 +129,11 @@ void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
@@ -543,7 +547,7 @@ s32 func_000128E4(void *arg0, void *arg1) {
     var_v1 = 0;
     if (arg1 != NULL) {
         temp_a0 = M2C_FIELD(arg0, u8 *, 0x4C);
-        if ((temp_a0 != 0) && ((temp_v0 = M2C_FIELD(arg1, u8 *, 0xA30), var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
+        if ((temp_a0 != 0) && ((temp_v0 = ((SdSaveParam *)arg1)->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
             var_v1 = 0;
         }
     }

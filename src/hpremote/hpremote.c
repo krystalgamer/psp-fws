@@ -318,11 +318,11 @@ void func_00000B40(void) {
     SceUID *cb;
 
     state = 0;
-    if (M2C_FIELD(base, s8 *, 0x1E1) == 1)
+    if (((SceHpRemoteState *)base)->unk1E1 == 1)
         state = 1;
-    if (M2C_FIELD(base, s8 *, 0x1E2) == 1)
+    if (((SceHpRemoteState *)base)->unk1E2 == 1)
         state |= 2;
-    if (M2C_FIELD(base, s8 *, 0x1E3) == 1)
+    if (((SceHpRemoteState *)base)->unk1E3 == 1)
         state |= 4;
     cb = (SceUID *)((u8 *)base + 0x124);
     for (i = 0x1F; i >= 0; i--) {
@@ -416,14 +416,14 @@ INCLUDE_ASM("nonmatchings/hpremote", sceHprmUnregitserCallback);
 s32 sceHprmGetModel(s32 *a, s32 *b, s32 *c) {
     void *base = &D_00002080;
 
-    if (M2C_FIELD(base, s8 *, 0x1E2) != 1)
+    if (((SceHpRemoteState *)base)->unk1E2 != 1)
         return 0x80000025;
     if (a != NULL)
-        *a = M2C_FIELD(base, s32 *, 0x1AC);
+        *a = ((SceHpRemoteState *)base)->unk1AC;
     if (b != NULL)
-        *b = M2C_FIELD(base, s32 *, 0x1B0);
+        *b = ((SceHpRemoteState *)base)->unk1B0;
     if (c != NULL)
-        *c = M2C_FIELD(base, s32 *, 0x1B4);
+        *c = ((SceHpRemoteState *)base)->unk1B4;
     return 0;
 }
 #else
@@ -552,10 +552,10 @@ s32 module_reboot_before(void) {
 
     sceKernelUnregisterSysEventHandler(&D_00002030);
     base = &D_00002080;
-    sceKernelSetEventFlag(M2C_FIELD(base, s32 *, 0x118), 0x80000000);
-    sceKernelWaitThreadEnd(M2C_FIELD(base, s32 *, 0x11C), 0);
-    sceKernelDeleteThread(M2C_FIELD(base, s32 *, 0x11C));
-    sceKernelDeleteEventFlag(M2C_FIELD(base, s32 *, 0x118));
+    sceKernelSetEventFlag(((SceHpRemoteState *)base)->evFlagId, 0x80000000);
+    sceKernelWaitThreadEnd(((SceHpRemoteState *)base)->thid, 0);
+    sceKernelDeleteThread(((SceHpRemoteState *)base)->thid);
+    sceKernelDeleteEventFlag(((SceHpRemoteState *)base)->evFlagId);
     sceKernelReleaseSubIntrHandler(0x1E, 0x18);
     sceKernelReleaseIntrHandler(0x24);
     sceSysconSetHPConnectCallback(0, 0);
@@ -568,10 +568,10 @@ s32 sceHprmEnd(void) {
 
     sceKernelUnregisterSysEventHandler(&D_00002030);
     base = &D_00002080;
-    sceKernelSetEventFlag(M2C_FIELD(base, s32 *, 0x118), 0x80000000);
-    sceKernelWaitThreadEnd(M2C_FIELD(base, s32 *, 0x11C), 0);
-    sceKernelDeleteThread(M2C_FIELD(base, s32 *, 0x11C));
-    sceKernelDeleteEventFlag(M2C_FIELD(base, s32 *, 0x118));
+    sceKernelSetEventFlag(((SceHpRemoteState *)base)->evFlagId, 0x80000000);
+    sceKernelWaitThreadEnd(((SceHpRemoteState *)base)->thid, 0);
+    sceKernelDeleteThread(((SceHpRemoteState *)base)->thid);
+    sceKernelDeleteEventFlag(((SceHpRemoteState *)base)->evFlagId);
     sceKernelReleaseSubIntrHandler(0x1E, 0x18);
     sceKernelReleaseIntrHandler(0x24);
     sceSysconSetHPConnectCallback(0, 0);
@@ -808,11 +808,11 @@ s32 func_0000134C(s32 arg0) {
 void func_000013AC(s32 v) {
     void *base = &D_00002080;
 
-    M2C_FIELD(base, s8 *, 0x1A7) = v;
+    ((SceHpRemoteState *)base)->unk1A7 = v;
     if (v != 0)
-        sceKernelSetEventFlag(M2C_FIELD(base, s32 *, 0x118), 4);
+        sceKernelSetEventFlag(((SceHpRemoteState *)base)->evFlagId, 4);
     else
-        sceKernelClearEventFlag(M2C_FIELD(base, s32 *, 0x118), ~4);
+        sceKernelClearEventFlag(((SceHpRemoteState *)base)->evFlagId, ~4);
 }
 #endif
 

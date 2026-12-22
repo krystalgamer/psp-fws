@@ -11,7 +11,7 @@
 #if FW_VERSION == 100
 s32 func_000087C0(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_000087E8(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -429,7 +429,7 @@ s32 sceKernelReferVplStatus(SceUID vplid, SceKernelVplInfo *info) {
 
 s32 func_00009874(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000989C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -736,7 +736,7 @@ s32 func_0000BBD0(s32 *fpl) {
 
 s32 func_0000A8A8(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -2038,7 +2038,7 @@ s32 sceKernelReferVTimerStatus(SceUID uid, SceKernelVTimerInfo *info) {
 
 s32 func_0000DDDC(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DE04(void) {
@@ -2048,7 +2048,7 @@ s32 func_0000DE04(void) {
 
 s32 func_0000DE24(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DE4C(void) {
@@ -2058,7 +2058,7 @@ s32 func_0000DE4C(void) {
 
 s32 func_0000DE6C(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DE94(void) {
@@ -2070,11 +2070,11 @@ s32 func_0000E674(void *arg0, void *arg1) {
     void *temp_v1;
 
     sceKernelCallUIDObjCommonFunction();
-    temp_v1 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
-    M2C_FIELD(temp_v1, s32 *, 0x10) = 0;
-    M2C_FIELD(temp_v1, void **, 4) = temp_v1;
-    M2C_FIELD(temp_v1, void **, 0) = temp_v1;
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    SceTimer *t = UID_CB_TO_DATA(arg0, (SceSysmemUidCB *)arg1, SceTimer);
+    t->unk10 = 0;
+    t->prev = t;
+    t->next = t;
+    return ((SceSysmemUidCB *)arg0)->uid;
 }
 
 s32 func_0000DF00(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -2526,14 +2526,15 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a2;
     s32 var_a3;
 
+    SceThread *th = (SceThread *)arg0;
     if (arg1 != 0) {
-        var_a2 = M2C_FIELD(arg0, s32 *, 0x7C);
-        var_a3 = M2C_FIELD(arg0, s32 *, 0x80);
+        var_a2 = (s32)th->kStack;
+        var_a3 = th->kStackSize;
     } else {
-        var_a2 = M2C_FIELD(arg0, s32 *, 0x70);
-        var_a3 = M2C_FIELD(arg0, s32 *, 0x74);
+        var_a2 = (s32)th->stack;
+        var_a3 = th->stackSize;
     }
-    Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", M2C_FIELD(arg0, s32 *, 8), var_a2, var_a3, arg2);
+    Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", th->uid, var_a2, var_a3, arg2);
     func_0000F378(arg0 - (g_threadmanInfo.uidThreadType->size * 4));
 }
 
@@ -3054,7 +3055,7 @@ void func_000106E4(s32 deleteThread, s32 exitStatus)
 }
 
 void _sceKernelExitThread(void) {
-    sceKernelExitThread(M2C_FIELD(g_threadmanInfo.currentThread->unk100, s32 *, 0x18));
+    sceKernelExitThread(g_threadmanInfo.currentThread->unk100->unk18);
 }
 
 void threadReturnStub(void) {
@@ -3840,12 +3841,6 @@ fail:
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelExtendKernelStack);
 
 #if FW_VERSION == 100
-typedef struct SceExtStack {
-    struct SceExtStack *next;
-    void *stack;
-    s32 stackSize;
-} SceExtStack;
-
 void func_000123E0(SceThread *thread) {
     SceExtStack *ext;
     void *oldStack;
@@ -3853,8 +3848,8 @@ void func_000123E0(SceThread *thread) {
     s32 mpid;
     s32 mbid;
 
-    while (*(SceExtStack **)thread->unk84 != NULL) {
-        ext = *(SceExtStack **)thread->unk84;
+    while (thread->kStackList != NULL) {
+        ext = thread->kStackList;
         if ((s32)thread->attr < 0) {
             oldStack = thread->kStack;
             oldSize = thread->kStackSize;
@@ -3866,7 +3861,7 @@ void func_000123E0(SceThread *thread) {
             thread->stack = ext->stack;
             thread->stackSize = ext->stackSize;
         }
-        *(SceExtStack **)thread->unk84 = ext->next;
+        thread->kStackList = ext->next;
         if (thread->attr & 0x200000) {
             memset(oldStack, 0, oldSize);
         }

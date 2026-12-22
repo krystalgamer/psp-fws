@@ -799,9 +799,9 @@ s32 func_000011E8(void *ctx, void *buf, s32 *len)
     s32 err;
 
     ret = 0x8041040E;
-    if (M2C_FIELD(ctx, s32 *, 0x14) > 0)
+    if (((ResolverCtxRaw *)ctx)->state > 0)
         goto end;
-    ret = sceNetInetRecvfrom(M2C_FIELD(ctx, s32 *, 0x10), buf, *len, 0, from, &fromlen);
+    ret = sceNetInetRecvfrom(((ResolverCtxRaw *)ctx)->sock, buf, *len, 0, from, &fromlen);
     if (ret >= 0) {
         *len = ret;
         goto end;

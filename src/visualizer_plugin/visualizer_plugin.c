@@ -130,12 +130,12 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000534);
 Class_0000CEB0::Class_0000CEB0(s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    M2C_FIELD(this, s32 *, 8) = arg2;
-    M2C_FIELD(this, s32 *, 4) = 0;
+    ((VisObj *)this)->unk8 = arg2;
+    ((VisObj *)this)->unk4 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x340)));
-    func_00000948(temp_v0, M2C_FIELD(this, s32 *, 8), 0);
-    M2C_FIELD(this, s32 *, 4) = temp_v0;
-    func_00000CC0(M2C_FIELD(this, s32 *, 4), ((s32) paf::View::Find((char const*) (&D_0000CE90))));
+    func_00000948(temp_v0, ((VisObj *)this)->unk8, 0);
+    ((VisObj *)this)->unk4 = temp_v0;
+    func_00000CC0(((VisObj *)this)->unk4, ((s32) paf::View::Find((char const*) (&D_0000CE90))));
 }
 #else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000564);
@@ -158,7 +158,7 @@ void func_000006EC(struct Unk_func_000006EC_0 *arg0) {
     void **temp_s0;
 
     temp_s0 = arg0->unk4;
-    M2C_FIELD(*temp_s0, M2C_UNK (**)(void **, M2C_UNK), 0x58)(temp_s0, 1);
+    ((VisObj *)temp_s0)->vtable->v58(temp_s0, 1);
     ((paf::PhHandler *) (temp_s0))->paf::PhHandler::KillTimerCB(0x01000003);
 }
 #else
@@ -225,7 +225,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000008C4);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000948);
 
 Class_0000CE40::~Class_0000CE40() {
-    M2C_FIELD(this, s32 *, 0x330) = 0;
+    ((VisObj *)this)->unk330 = 0;
     ((paf::PhHandler *) (this))->paf::PhHandler::KillTimerCB(0);
 }
 
@@ -236,16 +236,16 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000A94);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000AB0);
 
 s32 func_00000ACC(s32 arg0) {
-    return func_0000183C(M2C_FIELD(arg0, s32 *, 0x330));
+    return func_0000183C(((VisObj *)arg0)->unk330);
 }
 
 s32 func_00000AE8(s32 arg0) {
     void *temp_v0;
 
-    temp_v0 = func_0000183C(M2C_FIELD(arg0, s32 *, 0x330));
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_0000E260;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0x1000;
-    M2C_FIELD(temp_v0, s32 *, 8) = 0xAC44;
+    temp_v0 = func_0000183C(((VisObj *)arg0)->unk330);
+    ((VisObj *)temp_v0)->vtable = (VisVtable *)&D_0000E260;
+    ((VisObj *)temp_v0)->unk4 = 0x1000;
+    ((VisObj *)temp_v0)->unk8 = 0xAC44;
     return (s32) temp_v0;
 }
 
@@ -306,7 +306,7 @@ Class_0000CFD8::~Class_0000CFD8() {
 
 #if FW_VERSION < 350
 void func_00005650(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((VisObj *)arg0)->unk4 = arg1;
 }
 #endif
 
@@ -320,7 +320,7 @@ void func_00000DDC(void) {
 
 #if FW_VERSION < 350
 void func_00000DE4(struct Unk_func_00000DE4_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((VisObj *)arg0)->unk8 = arg1;
 }
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CE40);
@@ -734,7 +734,7 @@ void func_00006E88(struct Unk_func_00006E88_0 *arg0, s32 arg1) {
 }
 #else
 void func_00006E88(struct Unk_func_00006E88_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((VisObj *)arg0)->unk8 = arg1;
 }
 #endif
 

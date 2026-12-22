@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct ImpSysIface { u8 pad0[0xA4]; M2C_UNK (*opA4)(s32); u8 padA8[0x64]; M2C_UNK (*op10C)(M2C_UNK, M2C_UNK); } ImpSysIface;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

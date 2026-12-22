@@ -4,6 +4,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UsbstorState {
+    s32 flags;
+    u8 pad4[0x5C];
+    s32 evFlagId;
+} UsbstorState;
+
+typedef struct UsbstorReqRaw {
+    u8 pad0[0x18];
+    s32 rc;
+} UsbstorReqRaw;
+
+
 #if FW_VERSION == 100
 typedef struct {
     u8 lun;                /* 0x00 */

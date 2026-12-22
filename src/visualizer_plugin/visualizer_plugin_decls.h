@@ -4,6 +4,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct VisVtable {
+    u8 pad0[0x58];
+    M2C_UNK (*v58)(void **, M2C_UNK);
+} VisVtable;
+
+typedef struct VisObj {
+    VisVtable *vtable;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x324];
+    s32 unk330;
+} VisObj;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

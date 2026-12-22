@@ -4,6 +4,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct AdhocctlQuad {
+    s32 w[4];
+} AdhocctlQuad;
+
+typedef struct AdhocctlCtxRaw {
+    u8 pad0[0xB4];
+    u32 timeout;
+} AdhocctlCtxRaw;
+
+
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
 struct SceNetAdhocctlIBSSName;
 struct SceNetAdhocctlLobbyId;

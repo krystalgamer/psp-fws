@@ -201,7 +201,7 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000005F4);
 
 #if FW_VERSION < 330
 void func_0000061C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    sceHtmlViewerHelper_E26BCED1(M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4, (s32) arg0);
+    sceHtmlViewerHelper_E26BCED1(((DhuCtx *)arg0)->connOrHelper, arg1, arg2, arg3, arg4, (s32) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_0000061C);
@@ -215,7 +215,7 @@ void func_0000063C(void) {
 
     temp_v0 = ((void *) paf::View::Find((char const*) ("htmlviewer_plugin")));
     if (temp_v0 != NULL) {
-        ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
+        ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((DhuView *)temp_v0)->curPage));
     }
     sceHtmlViewerHelper_05E0C3D4(0);
 }
@@ -416,7 +416,7 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001120);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_00001120(struct Unk_func_00001120_0 *arg0) {
-    func_000021C8(&arg0->pad0[0xC], M2C_FIELD(arg0, s32 *, 0x40));
+    func_000021C8(&arg0->pad0[0xC], ((DhuCtx *)arg0)->unk40);
 }
 #endif
 
@@ -514,10 +514,10 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001BBC);
 
 #if FW_VERSION == 282
 void func_00001BBC(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, s32 *, 0x54) != 0) {
-        M2C_FIELD(arg1, s32 *, 0x54) = 0;
+    if (((DhuCtx *)arg1)->unk54 != 0) {
+        ((DhuCtx *)arg1)->unk54 = 0;
     }
-    sceHtmlViewerHelper_C92C71B7(M2C_FIELD(arg1, s32 *, 8));
+    sceHtmlViewerHelper_C92C71B7(((DhuCtx *)arg1)->connOrHelper);
 }
 #endif
 
@@ -676,7 +676,7 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000035E0);
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000035FC);
 
 void func_00003618(void *arg0) {
-    func_000006AC(M2C_FIELD(arg0, struct Unk_func_000006AC_0 **, 0xC));
+    func_000006AC((struct Unk_func_000006AC_0 *)((DhuCtx *)arg0)->reqId);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003634);
@@ -695,16 +695,16 @@ Class_00004AC8::~Class_00004AC8() {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(this, s32 *, 0xC);
+    temp_v1 = ((DhuCtx *)this)->reqId;
     if (temp_v1 > 0) {
         sceHttpDeleteRequest(temp_v1);
     }
-    temp_v0 = M2C_FIELD(this, s32 *, 8);
+    temp_v0 = ((DhuCtx *)this)->connOrHelper;
     if (temp_v0 > 0) {
         sceHttpDeleteConnection(temp_v0);
     }
-    sceHttpDeleteTemplate(M2C_FIELD(this, s32 *, 4));
-    sceKernelDeleteSema(M2C_FIELD(this, s32 *, 0x18));
+    sceHttpDeleteTemplate(((DhuCtx *)this)->tmplId);
+    sceKernelDeleteSema(((DhuCtx *)this)->semaId);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000034A4);
@@ -754,23 +754,23 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000040F8);
 
 #if FW_VERSION >= 300
 void func_000039A0(void *arg0, void *arg1) {
-    sceHttpGetStatusCode(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+    sceHttpGetStatusCode(((DhuCtx *)arg0)->reqId, arg1);
 }
 
 void func_000039BC(void *arg0, void *arg1) {
-    sceHttpGetNetworkPspError(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+    sceHttpGetNetworkPspError(((DhuCtx *)arg0)->reqId, arg1);
 }
 
 void func_000039D8(void *arg0, void *arg1, void *arg2) {
-    sceHttpsGetSslError(M2C_FIELD(arg0, s32 *, 0xC), arg1, arg2);
+    sceHttpsGetSslError(((DhuCtx *)arg0)->reqId, arg1, arg2);
 }
 
 void func_000039F4(void *arg0, void *arg1, u32 arg2) {
-    sceHttpReadData(M2C_FIELD(arg0, s32 *, 0xC), arg1, arg2);
+    sceHttpReadData(((DhuCtx *)arg0)->reqId, arg1, arg2);
 }
 
 void func_00003A10(void *arg0, void *arg1) {
-    sceHttpGetContentLength(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+    sceHttpGetContentLength(((DhuCtx *)arg0)->reqId, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003A2C);
@@ -783,20 +783,20 @@ void func_00004294(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v0 = ((DhuCtx *)arg0)->reqId;
     if (temp_v0 > 0) {
         sceHttpDeleteRequest(temp_v0);
     }
-    temp_v0_2 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0_2 = ((DhuCtx *)arg0)->connOrHelper;
     if (temp_v0_2 > 0) {
         sceHttpDeleteConnection(temp_v0_2);
     }
 }
 
 void func_000042DC(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) > 0) {
+    if (((DhuCtx *)arg0)->reqId > 0) {
         func_00003A2C((s32) arg0);
-        sceHttpAbortRequest(M2C_FIELD(arg0, s32 *, 0xC));
+        sceHttpAbortRequest(((DhuCtx *)arg0)->reqId);
     }
 }
 #endif

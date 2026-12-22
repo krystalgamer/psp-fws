@@ -93,7 +93,7 @@ void func_00000FEC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s1;
     struct Unk_func_00000FEC_temp_s4 *temp_s4;
 
-    temp_s4 = M2C_FIELD(*arg0, void **, 0x68C);
+    temp_s4 = ((SceMpegCtxRaw *)(*arg0))->unk68C;
     if (func_00001AF4(arg0) == 0) {
         temp_s1 = temp_s4->unk34;
         temp_s4->unk34 = 1;
@@ -117,7 +117,7 @@ void func_000015B4(s32 *arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
     struct Unk_func_000015B4_temp_s3 *temp_s3;
 
-    temp_s3 = M2C_FIELD(*arg0, void **, 0x68C);
+    temp_s3 = ((SceMpegCtxRaw *)(*arg0))->unk68C;
     if (func_00001AF4(arg0) == 0) {
         temp_s1 = temp_s3->unk34;
         temp_s3->unk34 = 1;
@@ -525,7 +525,7 @@ s32 func_00007390(void *arg0, s32 arg1) {
     s32 temp_s1;
 
     func_00006D70(D_000084C0);
-    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+    ((SceMpegCtxRaw *)arg0)->unk58 = arg1;
     temp_s1 = sceVideocodec_893B32B1(arg0, 0);
     func_00006E00(D_000084C0);
     return temp_s1;
@@ -621,15 +621,15 @@ INCLUDE_ASM("nonmatchings/mpeg", func_0000787C);
 INCLUDE_ASM("nonmatchings/mpeg", func_00007AC8);
 
 s32 func_00007AF4(s32 arg0) {
-    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+    return (((u8 *)arg0)[1] + (((u8 *)arg0)[0] << 8)) & 0xFFFF;
 }
 
 s32 func_00007B0C(s32 arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0) << 0x10) + (M2C_FIELD(arg0, u8 *, 1) << 8) + M2C_FIELD(arg0, u8 *, 2);
+    return (((u8 *)arg0)[0] << 0x10) + (((u8 *)arg0)[1] << 8) + ((u8 *)arg0)[2];
 }
 
 s32 func_00007B2C(s32 arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0) << 0x18) + (M2C_FIELD(arg0, u8 *, 1) << 0x10) + (M2C_FIELD(arg0, u8 *, 2) << 8) + M2C_FIELD(arg0, u8 *, 3);
+    return (((u8 *)arg0)[0] << 0x18) + (((u8 *)arg0)[1] << 0x10) + (((u8 *)arg0)[2] << 8) + ((u8 *)arg0)[3];
 }
 
 INCLUDE_ASM("nonmatchings/mpeg", func_00007B58);

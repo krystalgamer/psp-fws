@@ -20,8 +20,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F4F4);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F514);
 
 void func_00002DA8(s32 arg0) {
-    void **o = M2C_FIELD(arg0, void ***, 0x1C);
-    s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot((const char *) &D_0002458C);
+    void **o = (void **)((SuPageCtx *)arg0)->host;
+    s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0002458C);
 
     if (page != 0) {
         ((paf::PhWidget *) page)->SetInterval(0x1F4, 16.0f, func_00002E18, (void *) arg0);

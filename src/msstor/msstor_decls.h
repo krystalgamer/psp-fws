@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct MsstorDev { u8 pad0[0x10]; s32 unk10; s32 unk14; s32 unk18; u8 pad1C[0x244]; u16 tbl[0x20D2]; u8 b4404; u8 b4405; u8 pad4406[0xA8A]; s32 unk4E90; } MsstorDev;
+
+
 struct D_000099D4_s {
     s32 unk0;
     u8 pad4[0x14];

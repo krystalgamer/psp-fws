@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct LowioSync { s32 semaId; s32 evFlagId; } LowioSync;
+
+
 struct D_0000BD34_s {
     u8 pad0[0x10];
     volatile s32 unk10;

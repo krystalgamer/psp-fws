@@ -848,9 +848,9 @@ INCLUDE_ASM("nonmatchings/np", func_0000E300);
 
 s32 func_0000EA4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceNetMemset((void *) arg0, 0, 0x244);
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x23C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x240) = arg3;
+    ((NpCtx *)arg0)->unk0 = arg1;
+    ((NpCtx *)arg0)->unk23C = arg2;
+    ((NpCtx *)arg0)->unk240 = arg3;
     return 0;
 }
 

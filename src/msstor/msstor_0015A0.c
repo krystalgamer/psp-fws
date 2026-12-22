@@ -1141,9 +1141,9 @@ s32 func_000034CC(void *arg0, s32 arg1, s32 *arg2) {
 
     temp_a1 = arg1 & 0xFFFF;
     var_a0 = -1;
-    if (((((s32) ((M2C_FIELD(arg0, u8 *, 0x4404) << 8) | M2C_FIELD(arg0, u8 *, 0x4405)) >> 9) * 0x1F0) - 3) >= temp_a1) {
+    if (((((s32) ((((MsstorDev *)arg0)->b4404 << 8) | ((MsstorDev *)arg0)->b4405) >> 9) * 0x1F0) - 3) >= temp_a1) {
         var_a0 = 0;
-        *arg2 = (s32) M2C_FIELD(((temp_a1 * 2) + arg0), u16 *, 0x260);
+        *arg2 = (s32) ((MsstorDev *)arg0)->tbl[temp_a1];
     }
     return var_a0;
 }

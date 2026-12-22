@@ -4,6 +4,23 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct VcSubCtx {
+    u8 pad0[0x20];
+    s32 count;
+} VcSubCtx;
+
+typedef struct VcBufCtx {
+    u8 pad0[0x10];
+    VcSubCtx *sub;
+    u8 pad14[0x18];
+    void *buf2C;
+    void *buf30;
+    u8 pad34[4];
+    void *buf38;
+    s32 count3C;
+} VcBufCtx;
+
+
 struct Unk_func_00000EB4_0 {
     u8 pad0[0x10];
     struct Unk_func_00000EB4_temp_s1 *unk10;

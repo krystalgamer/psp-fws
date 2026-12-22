@@ -4361,20 +4361,20 @@ void *func_00008334(void *arg0, void *arg1) {
 
     var_v0 = arg0;
     if (arg0 != NULL) {
-        var_v1 = M2C_FIELD(arg0, void **, 0x40);
+        var_v1 = ((UsbReqNode *)arg0)->next;
         if (var_v1 == NULL) {
-            M2C_FIELD(arg0, void **, 0x40) = arg1;
+            ((UsbReqNode *)arg0)->next = (UsbReqNode *)arg1;
         } else {
             do {
-                temp_a2 = M2C_FIELD(var_v1, void **, 0x40);
+                temp_a2 = ((UsbReqNode *)var_v1)->next;
                 temp_a0 = var_v1;
                 var_v1 = temp_a2;
             } while (temp_a2 != NULL);
-            M2C_FIELD(temp_a0, void **, 0x40) = arg1;
+            ((UsbReqNode *)temp_a0)->next = (UsbReqNode *)arg1;
             var_v0 = temp_a0;
         }
     }
-    M2C_FIELD(arg1, s32 *, 0x40) = 0;
+    ((UsbReqNode *)arg1)->next = 0;
     return var_v0;
 }
 #endif
@@ -4730,7 +4730,7 @@ INCLUDE_ASM("nonmatchings/usb", func_00008B28);
 
 #if FW_VERSION >= 310
 s32 func_0000877C(void) {
-    return M2C_FIELD(D_00009FC8, s32 (**)(void *), 0x10)(D_00009FC8);
+    return ((UsbReqNode *)D_00009FC8)->op10(D_00009FC8);
 }
 
 INCLUDE_ASM("nonmatchings/usb", func_00008BD8);

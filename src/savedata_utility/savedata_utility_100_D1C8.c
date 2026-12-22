@@ -424,19 +424,19 @@ s32 func_00009010(void *self, s32 x, s32 n0)
     s32 ret;
     SuEntry34 *buf;
 
-    if (M2C_FIELD(self, SuEntry34 **, 0xC) != 0) {
-        delete[] M2C_FIELD(self, SuEntry34 **, 0xC);
-        M2C_FIELD(self, SuEntry34 **, 0xC) = 0;
+    if (((SuTable10 *)self)->buf != 0) {
+        delete[] ((SuTable10 *)self)->buf;
+        ((SuTable10 *)self)->buf = 0;
     }
     n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
     buf = new SuEntry34[n];
-    M2C_FIELD(self, SuEntry34 **, 0xC) = buf;
+    ((SuTable10 *)self)->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00013714((u8 *) buf, n, x);
         if (ret >= 0) {
             M2C_FIELD(self, s32 *, 8) = n;
-            M2C_FIELD(self, SuEntry34 **, 0x10) = M2C_FIELD(self, SuEntry34 **, 0xC);
+            ((SuTable10 *)self)->items = ((SuTable10 *)self)->buf;
             func_00008FEC((s32) self, n);
             M2C_FIELD(self, u8 *, 5) = 1;
             ret = M2C_FIELD(self, s32 *, 8);

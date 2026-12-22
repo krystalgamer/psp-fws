@@ -84,9 +84,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_00029174);
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_000291C8);
 
 void func_00029200(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_00029210);

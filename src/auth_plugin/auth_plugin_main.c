@@ -91,7 +91,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000954);
 void func_0000098C(void) {
     func_0000015C(1);
     if (D_000032D8 != NULL) {
-        M2C_FIELD(D_000032D8, s32 *, 0x1C) = 1;
+        ((AuthState *)D_000032D8)->state = 1;
     }
 }
 
@@ -356,7 +356,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000654);
 void func_00000670(void) {
     func_0000015C(1);
     if (D_000032D8 != NULL) {
-        M2C_FIELD(D_000032D8, s32 *, 0x1C) = 1;
+        ((AuthState *)D_000032D8)->state = 1;
     }
 }
 #endif
@@ -482,7 +482,7 @@ void func_00001CFC(void) {
 
     var_a0 = 0;
     if (D_000032D8 != NULL) {
-        var_a0 = M2C_FIELD(D_000032D8, s32 *, 0x30);
+        var_a0 = ((AuthState *)D_000032D8)->unk30;
     }
     func_00001DF4(var_a0, 0, 0, 0);
 }
@@ -497,7 +497,7 @@ void func_00002364(void) {
     D_00001E90->PlaySound((const char *) &D_00001D38);
     func_0000015C(1);
     if (D_000032D8 != NULL) {
-        M2C_FIELD(D_000032D8, s32 *, 0x1C) = 1;
+        ((AuthState *)D_000032D8)->state = 1;
     }
 }
 
@@ -510,7 +510,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002444);
 void func_00002444(void) {
     func_0000015C(2);
     if (D_000032D8 != NULL) {
-        M2C_FIELD(D_000032D8, s32 *, 0x1C) = 2;
+        ((AuthState *)D_000032D8)->state = 2;
     }
 }
 #endif

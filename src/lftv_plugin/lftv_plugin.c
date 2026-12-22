@@ -149,7 +149,7 @@ void func_00000C8C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x6C)();
+            ((LftvIface *)temp_v0_2)->op6C();
         }
     }
     func_00000F1C();
@@ -341,14 +341,14 @@ void func_000016F4(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001640, 0);
+        ((LftvIface *)temp_v0)->op04_2(&func_00001640, 0);
     }
     func_000012C0();
     temp_v0_2 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0_2 != 0) {
         temp_v0_3 = ((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1));
         if (temp_v0_3 != NULL) {
-            M2C_FIELD(temp_v0_3, M2C_UNK (**)(), 0x70)();
+            ((LftvIface *)temp_v0_3)->op70();
         }
     }
 }
@@ -367,14 +367,14 @@ void func_000016F4(s32 arg0) {
     func_00003138(0x10000, 0);
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001770, 0);
+        ((LftvIface *)temp_v0)->op04_2(&func_00001770, 0);
     }
     func_000012C0();
     temp_v0_2 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0_2 != 0) {
         temp_v0_3 = ((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1));
         if (temp_v0_3 != NULL) {
-            M2C_FIELD(temp_v0_3, M2C_UNK (**)(), 0x70)();
+            ((LftvIface *)temp_v0_3)->op70();
         }
     }
     func_00000AC0(0);
@@ -401,7 +401,7 @@ void func_0000186C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x70)();
+            ((LftvIface *)temp_v0_2)->op70();
         }
     }
     temp_v0_3 = ((s32) paf::View::Find((char const*) (&D_0000329C)));
@@ -457,7 +457,7 @@ void func_00001C54(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x6C)();
+            ((LftvIface *)temp_v0_2)->op6C();
         }
     }
     vsh::ShowButtonNavigation_Enter((bool) 0);
@@ -576,11 +576,11 @@ void *func_00002848(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((LftvRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((LftvRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -629,7 +629,7 @@ s32 func_000031CC(void) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             func_000030E8(0x04000000, -1);
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 4)();
+            ((LftvIface *)temp_v0_2)->op04_0();
             func_00003138(0x04000000, 0);
         }
     }
@@ -645,7 +645,7 @@ s32 func_0000323C(void) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             func_000030E8(0x400000, -1);
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 4)();
+            ((LftvIface *)temp_v0_2)->op04_0();
             func_00003138(0x400000, 0);
         }
     }

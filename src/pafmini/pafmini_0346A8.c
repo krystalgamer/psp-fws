@@ -5486,15 +5486,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D22C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00064074(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 void func_00064084(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00064094);
@@ -5898,9 +5898,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000506E0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00067380(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00067390);
@@ -7528,9 +7528,9 @@ void func_0005A974(struct Unk_func_0005A974_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00073454);
 
 void func_00073494(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 
@@ -7975,9 +7975,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000F2EC8);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8678);
 
 void func_0007610C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 

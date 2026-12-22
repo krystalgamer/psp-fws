@@ -330,12 +330,12 @@ s32 sceVshNetconfRaku_8D3A5DA0(void *arg0) {
     s32 var_v1;
 
     var_v1 = D_00008498;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) D_00008530;
+    ((s32 *)arg0)[0] = (s32) D_00008530;
     if (var_v1 != -1) {
         var_v1 = D_00008498 - func_00004A38();
     }
-    M2C_FIELD(arg0, s32 *, 4) = var_v1;
-    M2C_FIELD(arg0, s32 *, 8) = (s32) D_00008534;
+    ((s32 *)arg0)[1] = var_v1;
+    ((s32 *)arg0)[2] = (s32) D_00008534;
     return 1;
 }
 
@@ -349,12 +349,12 @@ s32 necApConfigGetState(void *arg0) {
     s32 var_v1;
 
     var_v1 = D_00008498;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) D_00008530;
+    ((s32 *)arg0)[0] = (s32) D_00008530;
     if (var_v1 != -1) {
         var_v1 = D_00008498 - func_00004A38();
     }
-    M2C_FIELD(arg0, s32 *, 4) = var_v1;
-    M2C_FIELD(arg0, s32 *, 8) = (s32) D_00008534;
+    ((s32 *)arg0)[1] = var_v1;
+    ((s32 *)arg0)[2] = (s32) D_00008534;
     return 1;
 }
 

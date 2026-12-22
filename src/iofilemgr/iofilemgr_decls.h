@@ -4,6 +4,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct IoDrvObj {
+    s32 unk0;
+    s32 fd;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x20];
+    s32 unk30;
+    s32 unk34;
+} IoDrvObj;
+
+
 /* an error code returned as SceOff: 1.x zero-extends it, 2.01+ treat it as a (negative) int */
 #if FW_VERSION >= 201
 #define IO_OFF_ERR(e) ((s32)(e))

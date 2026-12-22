@@ -498,9 +498,9 @@ s32 func_00001FF8(void) {
     s32 temp_a1;
 
     temp_a1 = __builtin_allegrex_ins(0x40000000, SysMemForKernel_EF2EE8C1(), 0, 0x1D);
-    M2C_FIELD(temp_a1, s32 *, 4) = 0x0C000000;
+    ((GeCmdPair *)temp_a1)->cmd1 = 0x0C000000;
     D_00006F80 = temp_a1;
-    M2C_FIELD(temp_a1, s32 *, 0) = 0x0F000000;
+    ((GeCmdPair *)temp_a1)->cmd0 = 0x0F000000;
     return 0;
 }
 #endif
@@ -535,9 +535,9 @@ s32 func_00001EF0(void) {
     s32 temp_a1;
 
     temp_a1 = __builtin_allegrex_ins(0x40000000, SysMemForKernel_EF2EE8C1(), 0, 0x1D);
-    M2C_FIELD(temp_a1, s32 *, 4) = 0x0C000000;
+    ((GeCmdPair *)temp_a1)->cmd1 = 0x0C000000;
     D_00007FC0 = temp_a1;
-    M2C_FIELD(temp_a1, s32 *, 0) = 0x0F000000;
+    ((GeCmdPair *)temp_a1)->cmd0 = 0x0F000000;
     return 0;
 }
 

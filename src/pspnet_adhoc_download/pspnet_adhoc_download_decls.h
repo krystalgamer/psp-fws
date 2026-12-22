@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct AdhocDlQueue {
+    u8 pad0[0xA8];
+    void *head;
+    s32 tail;
+} AdhocDlQueue;
+
+
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 #define func_00001D28 memchr
 #endif

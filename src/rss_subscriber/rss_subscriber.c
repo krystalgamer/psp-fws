@@ -257,7 +257,7 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016AC);
 
 #if FW_VERSION == 260
 void func_000016A0(s32 arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0x14) = 0;
+    ((RssCtx *)arg1)->unk14 = 0;
     func_0000130C((s32) arg1);
 }
 #endif
@@ -272,7 +272,7 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016E0);
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00001738);
 #else
 void func_00001738(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    sceHtmlViewerHelper_C92C71B7(M2C_FIELD(arg3, s32 *, 0x20));
+    sceHtmlViewerHelper_C92C71B7(((RssCtx *)arg3)->helper);
 }
 #endif
 
@@ -344,10 +344,10 @@ void func_00002948(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((RssRbNode *)var_a0)->left;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = ((RssRbNode *)var_v0)->left;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;

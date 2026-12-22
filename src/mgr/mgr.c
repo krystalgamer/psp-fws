@@ -960,7 +960,7 @@ s32 func_00001868(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5) 
 
     temp_a4 = arg4 + 0x20;
     temp_v1 = arg4 + 0x2C;
-    temp_v0 = temp_v1 + ((M2C_FIELD(arg4, u8 *, 0x20) << 0x18) | (M2C_FIELD(temp_a4, u8 *, 1) << 0x10) | (M2C_FIELD(temp_a4, u8 *, 2) << 8) | M2C_FIELD(temp_a4, u8 *, 3));
+    temp_v0 = temp_v1 + ((((u8 *)arg4)[0x20] << 0x18) | (((u8 *)temp_a4)[1] << 0x10) | (((u8 *)temp_a4)[2] << 8) | ((u8 *)temp_a4)[3]);
     var_t4 = 0x80501002;
     if ((u32) (arg4 + arg5) >= (u32) temp_v0) {
         var_t4 = func_000015A4((const u8 *)arg3, (const u8 *)temp_v1, (const u8 *)temp_v0, (u8 *)arg0, (s32 *)arg1, (s32 *)arg2);

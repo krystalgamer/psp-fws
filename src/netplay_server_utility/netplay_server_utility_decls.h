@@ -4,6 +4,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct NsuPageMgr {
+    s32 unk0;
+    s32 view;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} NsuPageMgr;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

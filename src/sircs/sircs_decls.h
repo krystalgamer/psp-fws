@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SircsCtx { u8 pad0[0x48]; s32 unk48; s32 unk4C; } SircsCtx;
+
+
 struct D_00002770_s {
     s32 unk0;
     u8 pad4[0x18];

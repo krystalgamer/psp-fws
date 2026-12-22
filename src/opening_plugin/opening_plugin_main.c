@@ -266,7 +266,7 @@ void func_0000076C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x10)(0xD);
+            ((OpSysIface *)temp_v0_2)->op10(0xD);
         }
     }
 }
@@ -281,7 +281,7 @@ void func_0000076C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x14)(0xD);
+            ((OpSysIface *)temp_v0_2)->op14(0xD);
         }
     }
 }
@@ -296,7 +296,7 @@ void func_0000076C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x1C)(0xC);
+            ((OpSysIface *)temp_v0_2)->op1C(0xC);
         }
     }
 }
@@ -813,7 +813,7 @@ void func_000012EC(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+        ((OpSysIface *)temp_a0)->refCount = (s32) (((OpSysIface *)temp_a0)->refCount + 1);
     }
 }
 #endif

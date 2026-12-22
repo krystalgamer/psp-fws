@@ -403,7 +403,7 @@ s32 func_000025B8(struct Unk_func_000025B8_0 *arg0) {
 }
 
 void func_000025C0(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((NspuPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_000025E4(struct Unk_func_000025E4_0 *arg0, s32 arg1) {

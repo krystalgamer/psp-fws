@@ -921,7 +921,7 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     } else {
         do {
             func_00001D1C((void *) var_s0);
-            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+            var_s0 += ((LciExportEnt *)var_s0)->len * 4;
         } while (var_s0 < temp_s1);
     }
     return 0;
@@ -1005,12 +1005,12 @@ void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2) {
     var_s0 = arg0;
     if (arg0 < temp_s1) {
         do {
-            if (M2C_FIELD(var_s0, s16 *, 6) >= 0) {
+            if (((LciExportEnt *)var_s0)->attr >= 0) {
 
             } else {
                 func_00001F94(arg2, (void *) var_s0);
             }
-            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+            var_s0 += ((LciExportEnt *)var_s0)->len * 4;
         } while (var_s0 < temp_s1);
     }
 }

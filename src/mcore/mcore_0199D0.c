@@ -239,9 +239,9 @@ INCLUDE_ASM("nonmatchings/mcore_0199D0", func_0001E6FC);
 
 s32 func_0001E720(s32 arg0) {
     if (!(arg0 & 3)) {
-        return M2C_FIELD(arg0, s32 *, 0);
+        return (*(s32 *)arg0);
     }
-    return (u8) M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, u8 *, 1) << 8) + (M2C_FIELD(arg0, u8 *, 2) << 0x10) + (M2C_FIELD(arg0, u8 *, 3) << 0x18);
+    return (u8) (*(s32 *)arg0) + (((u8 *)arg0)[1] << 8) + (((u8 *)arg0)[2] << 0x10) + (((u8 *)arg0)[3] << 0x18);
 }
 
 INCLUDE_ASM("nonmatchings/mcore_0199D0", func_0001E760);

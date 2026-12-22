@@ -240,10 +240,10 @@ extern "C" s32 func_00012170(void *self, SuTable10 *t)
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
     name->Assign((const char *) func_0000A958(t, M2C_FIELD(self, s32 *, 0x10)));
     func_0000C9A4(self, 2);
-    w = (void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18);
+    w = (void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000FC20, self, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500(w, M2C_FIELD(self, s32 *, 0xC));
-    func_0000E554((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    func_0000E554((void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
     return 1;
 }
 #else
@@ -297,7 +297,7 @@ extern "C" void func_0000FCFC(s32 a0, s32 a1, s32 a2, s32 a3) {
     void *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_0000E554(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), a2, 3);
+    func_0000E554(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, a2, 3);
     if (M2C_FIELD(self, s32 *, 0x14) != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -311,10 +311,10 @@ extern "C" void func_0000FCFC(s32 a0, s32 a1, s32 a2, s32 a3) {
     cb = M2C_FIELD(self, void (**)(void *, void *), 0x28);
     w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
     idx = M2C_FIELD(self, s32 *, 0x10);
-    hi = M2C_FIELD(w, s32 *, 0x33C);
-    lo = M2C_FIELD(w, s32 *, 0x338);
+    hi = ((paf::PhXmList *)w)->curIndex;
+    lo = ((paf::PhXmList *)w)->unk338;
     if (idx < hi - lo) return;
-    if (hi + (M2C_FIELD(w, s32 *, 0x334) - lo) - 1 < idx) return;
+    if (hi + (((paf::PhXmList *)w)->unk334 - lo) - 1 < idx) return;
     cb(M2C_FIELD(self, void **, 4), self);
     return;
 bad:
@@ -337,27 +337,27 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 #if FW_VERSION == 100
 extern "C" void func_0000E554(void *, s32, s32);
 s32 func_0000FDE4(void *o) {
-    s32 k = M2C_FIELD(o, s32 *, 0x14);
+    s32 k = ((SdPreviewLoader *)o)->nextIndex;
     void *p;
     void *q;
     s32 r;
-    if (k == -1 && M2C_FIELD(o, s32 *, 8) != 1) {
+    if (k == -1 && ((SdPreviewLoader *)o)->state != 1) {
         return 0;
     }
     if (k != -1) {
-        M2C_FIELD(o, s32 *, 0x10) = k;
-        M2C_FIELD(o, s32 *, 0x14) = -1;
+        ((SdPreviewLoader *)o)->curIndex = k;
+        ((SdPreviewLoader *)o)->nextIndex = -1;
     }
-    func_0001186C(M2C_FIELD(o, s32 *, 0x1C));
-    p = M2C_FIELD(o, void **, 4);
-    q = (u8 *) M2C_FIELD(o, void **, 0x1C) + 4;
-    ((VStr *) q)->Assign((const char *) func_0000A958(M2C_FIELD(p, SuTable10 **, 0x28), M2C_FIELD(o, s32 *, 0x10)));
+    func_0001186C((s32)((SdPreviewLoader *)o)->item);
+    p = ((SdPreviewLoader *)o)->owner;
+    q = (u8 *) (void *)((SdPreviewLoader *)o)->item + 4;
+    ((VStr *) q)->Assign((const char *) func_0000A958(((SuPageCtx *)p)->table, ((SdPreviewLoader *)o)->curIndex));
     func_0000C9A4(o, 2);
-    p = M2C_FIELD(o, void **, 4);
-    r = M2C_FIELD(p, s32 *, 0x18);
-    M2C_FIELD(o, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
-    func_0000E500((void *) r, M2C_FIELD(o, s32 *, 0xC));
-    func_0000E554(M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x18), M2C_FIELD(o, s32 *, 0xC), 3);
+    p = ((SdPreviewLoader *)o)->owner;
+    r = (s32)((SuPageCtx *)p)->jobMgr;
+    ((SdPreviewLoader *)o)->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
+    func_0000E500((void *) r, ((SdPreviewLoader *)o)->jobId);
+    func_0000E554(((SuPageCtx *)((SdPreviewLoader *)o)->owner)->jobMgr, ((SdPreviewLoader *)o)->jobId, 3);
     return 1;
 }
 #else

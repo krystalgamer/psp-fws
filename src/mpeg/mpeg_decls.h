@@ -4,6 +4,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceMpegCtxRaw {
+    u8 pad0[0x58];
+    s32 unk58;
+    u8 pad5C[0x630];
+    void *unk68C;
+} SceMpegCtxRaw;
+
+
 struct Unk_D_00008300 {
     u8 pad0[0x14];
     s32 unk14;

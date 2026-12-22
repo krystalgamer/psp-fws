@@ -328,7 +328,7 @@ s32 func_000002D8(void *arg0) {
     void *temp_v0;
 
     temp_v0 = arg0 + 0xFFC;
-    return M2C_FIELD(temp_v0, u8 *, 3) + (M2C_FIELD(temp_v0, u8 *, 2) << 8) + (M2C_FIELD(temp_v0, u8 *, 1) << 0x10) + (M2C_FIELD(arg0, u8 *, 0xFFC) << 0x18);
+    return ((u8 *)temp_v0)[3] + (((u8 *)temp_v0)[2] << 8) + (((u8 *)temp_v0)[1] << 0x10) + (((MsaudioCtx *)arg0)->bFFC << 0x18);
 }
 #else
 s32 func_00001908(struct Unk_func_00001908_0 *arg0) {
@@ -838,7 +838,7 @@ s32 func_00002700(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80508016;
-    if (!(M2C_FIELD(arg0, u8 *, 0x2D) & 0x40) && ((var_v1 = 0, (M2C_FIELD(arg0, s32 *, 0x44) != 0)) || (M2C_FIELD(arg0, s32 *, 0x48) != 0))) {
+    if (!(((MsaudioCtx *)arg0)->flags2D & 0x40) && ((var_v1 = 0, (((MsaudioCtx *)arg0)->unk44 != 0)) || (((MsaudioCtx *)arg0)->unk48 != 0))) {
         var_v1 = 0x80508016;
     }
     return var_v1;

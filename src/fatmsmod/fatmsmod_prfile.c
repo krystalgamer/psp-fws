@@ -855,7 +855,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E0C4);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E2A4);
 
 s32 func_0000E3B4(void *arg0, s32 arg1) {
-    return ((arg1 - 2) << M2C_FIELD(arg0, s32 *, 0x18)) + M2C_FIELD(arg0, s32 *, 4);
+    return ((arg1 - 2) << ((FatVolRaw *)arg0)->clusterShift) + (s32)((FatVolRaw *)arg0)->unk4;
 }
 
 s32 func_0000E3CC(void *arg0, u32 arg1) {
@@ -863,14 +863,14 @@ s32 func_0000E3CC(void *arg0, u32 arg1) {
     u16 temp_v0;
     u32 temp_a2;
 
-    temp_a2 = M2C_FIELD(arg0, u32 *, 4);
+    temp_a2 = ((FatVolRaw *)arg0)->unk4;
     var_a3 = 0;
     if (arg1 < temp_a2) {
-        if (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0)) {
-            var_a3 = __builtin_allegrex_min(temp_a2 - arg1, M2C_FIELD(arg0, s32 *, 0x20));
+        if (arg1 >= (u32) ((FatVolRaw *)arg0)->unk0) {
+            var_a3 = __builtin_allegrex_min(temp_a2 - arg1, ((FatVolRaw *)arg0)->unk20);
         }
     } else {
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x26);
+        temp_v0 = ((FatVolRaw *)arg0)->unk26;
         var_a3 = temp_v0 - ((u32) (arg1 - temp_a2) % temp_v0);
     }
     return var_a3;
@@ -2841,10 +2841,10 @@ s32 func_00013214(void *arg0) {
     s32 var_a1;
     s8 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s8 *, 0);
+    temp_v0 = ((s8 *)arg0)[0];
     var_a1 = 1;
     if (((temp_v0 == 0x5C) | (temp_v0 == 0x2F)) == 0) {
-        var_a1 = M2C_FIELD(arg0, s8 *, 1) == 0x3A;
+        var_a1 = ((s8 *)arg0)[1] == 0x3A;
     }
     return var_a1;
 }
@@ -2880,10 +2880,10 @@ s32 func_0000B7E4(void *arg0) {
     s32 var_a1;
     s8 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s8 *, 0);
+    temp_v0 = ((s8 *)arg0)[0];
     var_a1 = 1;
     if (((temp_v0 == 0x5C) | (temp_v0 == 0x2F)) == 0) {
-        var_a1 = M2C_FIELD(arg0, s8 *, 1) == 0x3A;
+        var_a1 = ((s8 *)arg0)[1] == 0x3A;
     }
     return var_a1;
 }
@@ -2996,11 +2996,11 @@ void func_000136FC(s32 arg0, s32 arg1) {
 
 #if FW_VERSION < 282
 void func_0000BA20(void *arg0) {
-    if (M2C_FIELD(arg0, s8 *, -1) != 0x2E) {
+    if (((s8 *)arg0)[-1] != 0x2E) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0) = 0x5C;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
+    ((s8 *)arg0)[0] = 0x5C;
+    ((s8 *)arg0)[1] = 0;
 }
 #endif
 
@@ -3013,11 +3013,11 @@ void func_000137DC(void *arg0) {
     void *var_a0;
 
     var_a0 = arg0;
-    if (M2C_FIELD(var_a0, s8 *, -1) == 0x2E) {
+    if (((s8 *)var_a0)[-1] == 0x2E) {
         do {
-            M2C_FIELD(var_a0, s8 *, -1) = 0;
+            ((s8 *)var_a0)[-1] = 0;
             var_a0 -= 1;
-        } while (M2C_FIELD(var_a0, s8 *, -1) == 0x2E);
+        } while (((s8 *)var_a0)[-1] == 0x2E);
     }
 }
 
@@ -3030,10 +3030,10 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000136B8);
 void func_0001378C(void *arg0, u32 arg1) {
     u32 temp_v1;
 
-    temp_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xFA78), u32 *, 0x40);
-    if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + M2C_FIELD(arg0, s32 *, 0x20)))) {
-        M2C_FIELD(arg0, s32 *, 0xFAC4) = 0;
-        M2C_FIELD(arg0, s32 *, 0xFAE0) = 0;
+    temp_v1 = ((FatVolRaw *)arg0)->cacheFA78->sector;
+    if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + ((FatVolRaw *)arg0)->unk20))) {
+        ((FatVolRaw *)arg0)->unkFAC4 = 0;
+        ((FatVolRaw *)arg0)->unkFAE0 = 0;
     }
 }
 #endif
@@ -3068,7 +3068,7 @@ s32 func_0000BA78(void) {
 void func_0000BAF8(u32 arg0) {
     u32 temp_a1;
 
-    temp_a1 = M2C_FIELD(D_0003F728, u32 *, 0x40);
+    temp_a1 = ((FatSecCache *)D_0003F728)->sector;
     if ((temp_a1 < arg0) && (arg0 < (u32) (temp_a1 + D_0002EF50))) {
         M2C_VFIELD(&D_00027934, s32, 0x5C) = 0;
         M2C_VFIELD(&D_00027934, s32, 0x40) = 0;
@@ -3080,7 +3080,7 @@ void func_0000BAF8(u32 arg0) {
 void func_0000BAF8(u32 arg0) {
     u32 temp_a1;
 
-    temp_a1 = M2C_FIELD(D_0003F728, u32 *, 0x40);
+    temp_a1 = ((FatSecCache *)D_0003F728)->sector;
     if ((temp_a1 < arg0) && (arg0 < (u32) (temp_a1 + D_0002EF50))) {
         D_00027934.sector = 0;
         D_00027934.unk4C = 0;
@@ -3730,7 +3730,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000134EC);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013564);
 
 void func_000135A8(struct Unk_func_000135A8_0 *arg0) {
-    if (M2C_FIELD(arg0, s8 *, -1) != 0x2E) {
+    if (((s8 *)arg0)[-1] != 0x2E) {
         return;
     }
     arg0->unk0 = 0x5C;
@@ -3745,11 +3745,11 @@ void func_00013654(void *arg0) {
     void *var_a0;
 
     var_a0 = arg0;
-    if (M2C_FIELD(var_a0, s8 *, -1) == 0x2E) {
+    if (((s8 *)var_a0)[-1] == 0x2E) {
         do {
-            M2C_FIELD(var_a0, s8 *, -1) = 0;
+            ((s8 *)var_a0)[-1] = 0;
             var_a0 -= 1;
-        } while (M2C_FIELD(var_a0, s8 *, -1) == 0x2E);
+        } while (((s8 *)var_a0)[-1] == 0x2E);
     }
 }
 
@@ -3762,10 +3762,10 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000136C4);
 void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1) {
     u32 temp_v1;
 
-    temp_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xFA80), u32 *, 0x40);
+    temp_v1 = ((FatVolRaw *)arg0)->cacheFA80->sector;
     if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + arg0->unk20))) {
-        M2C_FIELD(arg0, s32 *, 0xFACC) = 0;
-        M2C_FIELD(arg0, s32 *, 0xFAE8) = 0;
+        ((FatVolRaw *)arg0)->unkFACC = 0;
+        ((FatVolRaw *)arg0)->unkFAE8 = 0;
     }
 }
 #endif
