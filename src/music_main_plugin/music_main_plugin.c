@@ -720,8 +720,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000EA8);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000F88);
 #else
-void func_00000F88(s32 arg0, void *arg1) {
-    if (((u32) ((MusicMainObj *)arg1)->unk08 >> 8) & 0x80) {
+void func_00000F88(s32 arg0, MusicMainObj *arg1) {
+    if (((u32) arg1->unk08 >> 8) & 0x80) {
 
     } else {
         ((paf::View *) (D_0009A110))->paf::View::PlaySound((char const*) (&D_00098C44));
@@ -748,13 +748,13 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000F6C);
 #endif
 
 #if FW_VERSION == 260
-void func_00000F6C(s32 arg0, void *arg1) {
+void func_00000F6C(s32 arg0, MusicMainObj *arg1) {
     s32 temp_v0;
 
-    if (((u32) ((MusicMainObj *)arg1)->unk08 >> 8) & 0x80) {
+    if (((u32) arg1->unk08 >> 8) & 0x80) {
 
     } else {
-        temp_v0 = func_00024860((s32) &D_00098FA0, ((MusicMainObj *)arg1)->unk0C);
+        temp_v0 = func_00024860((s32) &D_00098FA0, arg1->unk0C);
         switch (temp_v0) {                          /* irregular */
         case 0x200:
             func_000008CC();
@@ -1064,8 +1064,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00002378);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00002448);
 
-void func_0000248C(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x03000000);
+void func_0000248C(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::KillTimerCB(0x03000000);
 }
 
 #if FW_VERSION == 271
@@ -1136,13 +1136,13 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_000028E8);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_000029B8);
 #else
-void func_000029B8(s32 arg0, void *arg1) {
-    func_000397B0((s32) &D_000990DC, (s32) ((MusicFlags *)arg1)->unk08);
+void func_000029B8(s32 arg0, MusicFlags *arg1) {
+    func_000397B0((s32) &D_000990DC, (s32) arg1->unk08);
 }
 #endif
 
-void func_000029DC(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00002B30), (void*) (0));
+void func_000029DC(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00002B30), (void*) (0));
 }
 
 #if FW_VERSION == 271

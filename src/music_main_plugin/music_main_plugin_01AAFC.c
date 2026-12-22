@@ -230,8 +230,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_0001B610);
 Class_0009B888::~Class_0009B888() {
 }
 
-s32 func_0000A068(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+s32 func_0000A068(MusicMainObj *arg0) {
+    return arg0->unk0C;
 }
 #endif
 
