@@ -854,23 +854,23 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E0C4);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E2A4);
 
-s32 func_0000E3B4(void *arg0, s32 arg1) {
-    return ((arg1 - 2) << ((FatVolRaw *)arg0)->clusterShift) + (s32)((FatVolRaw *)arg0)->unk4;
+s32 func_0000E3B4(FatVolume *arg0, s32 arg1) {
+    return ((arg1 - 2) << arg0->clusterShift) + (s32)arg0->unk4;
 }
 
-s32 func_0000E3CC(void *arg0, u32 arg1) {
+s32 func_0000E3CC(FatVolume *arg0, u32 arg1) {
     s32 var_a3;
     u16 temp_v0;
     u32 temp_a2;
 
-    temp_a2 = ((FatVolRaw *)arg0)->unk4;
+    temp_a2 = arg0->unk4;
     var_a3 = 0;
     if (arg1 < temp_a2) {
-        if (arg1 >= (u32) ((FatVolRaw *)arg0)->unk0) {
-            var_a3 = __builtin_allegrex_min(temp_a2 - arg1, ((FatVolRaw *)arg0)->unk20);
+        if (arg1 >= (u32) arg0->unk0) {
+            var_a3 = __builtin_allegrex_min(temp_a2 - arg1, arg0->unk20);
         }
     } else {
-        temp_v0 = ((FatVolRaw *)arg0)->unk26;
+        temp_v0 = arg0->unk26;
         var_a3 = temp_v0 - ((u32) (arg1 - temp_a2) % temp_v0);
     }
     return var_a3;
@@ -3027,13 +3027,13 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013810);
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000136B8);
 
-void func_0001378C(void *arg0, u32 arg1) {
+void func_0001378C(FatVolume *arg0, u32 arg1) {
     u32 temp_v1;
 
-    temp_v1 = ((FatVolRaw *)arg0)->cacheFA78->sector;
-    if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + ((FatVolRaw *)arg0)->unk20))) {
-        ((FatVolRaw *)arg0)->unkFAC4 = 0;
-        ((FatVolRaw *)arg0)->unkFAE0 = 0;
+    temp_v1 = arg0->cacheFA78->sector;
+    if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + arg0->unk20))) {
+        arg0->unkFAC4 = 0;
+        arg0->unkFAE0 = 0;
     }
 }
 #endif
@@ -3759,22 +3759,22 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000136C4);
 #endif
 
 #if FW_VERSION >= 310
-void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1) {
+void func_00013798(FatVolume *arg0, u32 arg1) {
     u32 temp_v1;
 
-    temp_v1 = ((FatVolRaw *)arg0)->cacheFA80->sector;
+    temp_v1 = arg0->cacheFA80->sector;
     if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + arg0->unk20))) {
-        ((FatVolRaw *)arg0)->unkFACC = 0;
-        ((FatVolRaw *)arg0)->unkFAE8 = 0;
+        arg0->unkFACC = 0;
+        arg0->unkFAE8 = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
-void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1) {
+void func_00013798(FatVolume *arg0, u32 arg1) {
     u32 temp_v1;
 
-    temp_v1 = arg0->unkFA78->unk40;
+    temp_v1 = arg0->cacheFA78->sector;
     if ((temp_v1 < arg1) && (arg1 < (u32) (temp_v1 + arg0->unk20))) {
         arg0->unkFAC4 = 0;
         arg0->unkFAE0 = 0;

@@ -1923,15 +1923,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000054FC);
 #endif
 
 #if FW_VERSION == 303
-void func_0000564C(void *arg0) {
+void func_0000564C(HvUiInput *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
-    void *temp_v1;
+    HvUiInput *temp_v1;
 
-    temp_v1 = ((HvUiPtrs *)arg0)->unk14;
-    if (((HvUiU16 *)temp_v1)->unk2 != 0) {
-        if ((((HvUiU16 *)temp_v1)->unk6 != 0) && (((HvUiU16 *)temp_v1)->unk4 != 0) && (sceKernelGetThreadId() == D_0006DA6C)) {
-            if ((u16) ((HvUiU16 *)arg0)->unk4 >= 0x81U) {
+    temp_v1 = arg0->unk14;
+    if (temp_v1->unk2 != 0) {
+        if ((temp_v1->unk6 != 0) && (temp_v1->unk4 != 0) && (sceKernelGetThreadId() == D_0006DA6C)) {
+            if ((u16) arg0->unk4 >= 0x81U) {
                 temp_v0 = func_0004C5B8(0x140);
                 if (temp_v0 != 0) {
                     func_00004FF8((s32) arg0, temp_v0);
@@ -1952,15 +1952,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0000564C);
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
-void func_0000564C(void *arg0) {
+void func_0000564C(HvUiInput *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
-    void *temp_v1;
+    HvUiInput *temp_v1;
 
-    temp_v1 = ((HvUiPtrs *)arg0)->unk14;
-    if (((HvUiU16 *)temp_v1)->unk2 != 0) {
-        if ((((HvUiU16 *)temp_v1)->unk6 != 0) && (((HvUiU16 *)temp_v1)->unk4 != 0) && (sceKernelGetThreadId() == D_0006B790)) {
-            if ((u16) ((HvUiU16 *)arg0)->unk4 >= 0x81U) {
+    temp_v1 = arg0->unk14;
+    if (temp_v1->unk2 != 0) {
+        if ((temp_v1->unk6 != 0) && (temp_v1->unk4 != 0) && (sceKernelGetThreadId() == D_0006B790)) {
+            if ((u16) arg0->unk4 >= 0x81U) {
                 temp_v0 = func_00050488(0x140);
                 if (temp_v0 != 0) {
                     func_00004FF8((s32) arg0, temp_v0);
@@ -1977,15 +1977,15 @@ void func_0000564C(void *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-void func_0000564C(void *arg0) {
+void func_0000564C(HvUiInput *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
-    void *temp_v1;
+    HvUiInput *temp_v1;
 
-    temp_v1 = ((HvUiPtrs *)arg0)->unk14;
-    if (((HvUiU16 *)temp_v1)->unk2 != 0) {
-        if ((((HvUiU16 *)temp_v1)->unk6 != 0) && (((HvUiU16 *)temp_v1)->unk4 != 0) && (D_00066428 != 0)) {
-            if ((u16) ((HvUiU16 *)arg0)->unk4 >= 0x81U) {
+    temp_v1 = arg0->unk14;
+    if (temp_v1->unk2 != 0) {
+        if ((temp_v1->unk6 != 0) && (temp_v1->unk4 != 0) && (D_00066428 != 0)) {
+            if ((u16) arg0->unk4 >= 0x81U) {
                 temp_v0 = func_00050488(0x140);
                 if (temp_v0 != 0) {
                     func_00004FF8((s32) arg0, temp_v0);
@@ -2002,15 +2002,15 @@ void func_0000564C(void *arg0) {
 #endif
 
 #if FW_VERSION == 201
-void func_0000564C(void *arg0) {
+void func_0000564C(HvUiInput *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
-    void *temp_v1;
+    HvUiInput *temp_v1;
 
-    temp_v1 = ((HvUiPtrs *)arg0)->unk14;
-    if (((HvUiU16 *)temp_v1)->unk2 != 0) {
-        if ((((HvUiU16 *)temp_v1)->unk6 != 0) && (((HvUiU16 *)temp_v1)->unk4 != 0)) {
-            if ((u16) ((HvUiU16 *)arg0)->unk4 >= 0x81U) {
+    temp_v1 = arg0->unk14;
+    if (temp_v1->unk2 != 0) {
+        if ((temp_v1->unk6 != 0) && (temp_v1->unk4 != 0)) {
+            if ((u16) arg0->unk4 >= 0x81U) {
                 temp_v0 = func_00046228(0x140);
                 if (temp_v0 != 0) {
                     func_00004FF8((s32) arg0, temp_v0);

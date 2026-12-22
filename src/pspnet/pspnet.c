@@ -3167,20 +3167,20 @@ u8 *bpf_mcpy(u8 *arg0, void *arg1, u32 arg2) {
     u32 temp_s0_2;
     u32 var_s1;
     u8 *var_s3;
-    void *var_s2;
+    SceNetMbuf *var_s2;
 
     var_s3 = arg0;
     var_s2 = arg1;
     var_s1 = arg2;
     if (arg2 != 0) {
         do {
-            temp_s0 = ((PspNetMbufRaw *)var_s2)->m_len;
+            temp_s0 = var_s2->m_len;
             temp_s0_2 = (temp_s0 >= var_s1) ? var_s1 : temp_s0;
             temp_a2 = temp_s0_2;
             var_s1 -= temp_s0_2;
-            sceNetMemcpy(var_s3, ((PspNetMbufRaw *)var_s2)->m_data, (s32) temp_a2);
+            sceNetMemcpy(var_s3, var_s2->m_data, (s32) temp_a2);
             var_s3 = &var_s3[temp_s0_2];
-            var_s2 = ((PspNetMbufRaw *)var_s2)->m_next;
+            var_s2 = var_s2->m_next;
         } while (var_s1 != 0);
     }
     return arg0;
@@ -3804,22 +3804,22 @@ void _sce_pspnet_if_down(struct ifnet *ifp) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_00005404(void *arg0) {
-    void *var_a0;
-    void *var_s0;
+void func_00005404(SceNetIfQueue *arg0) {
+    SceNetMbuf *var_a0;
+    SceNetMbuf *var_s0;
 
-    var_s0 = ((PspNetIfqRaw *)arg0)->head;
+    var_s0 = arg0->head;
     var_a0 = var_s0;
     if (var_s0 != NULL) {
         do {
-            var_s0 = ((PspNetMbufRaw *)var_s0)->m_nextpkt;
+            var_s0 = var_s0->m_nextpkt;
             sceNetMFreem(var_a0);
             var_a0 = var_s0;
         } while (var_s0 != NULL);
     }
-    ((PspNetIfqRaw *)arg0)->head = NULL;
-    ((PspNetIfqRaw *)arg0)->tail = 0;
-    ((PspNetIfqRaw *)arg0)->len = 0;
+    arg0->head = NULL;
+    arg0->tail = 0;
+    arg0->len = 0;
 }
 #endif
 

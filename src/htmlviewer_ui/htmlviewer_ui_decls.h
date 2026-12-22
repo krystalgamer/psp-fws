@@ -1697,7 +1697,7 @@ typedef struct HvUiRect {
     s32 unk18;
 } HvUiRect;
 
-typedef struct HvUiU16 {
+typedef struct HvUiInput {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -1705,8 +1705,8 @@ typedef struct HvUiU16 {
     u8 pad8[6];
     s16 unkE;
     s32 unk10;
-    void *unk14;
-} HvUiU16;
+    struct HvUiInput *unk14;
+} HvUiInput;
 
 typedef struct HvUiPtrs {
     u8 pad0[0x14];
@@ -2002,7 +2002,7 @@ void func_00004D04(s32 arg0);
 s32 func_00004FF8(s32, s32);
 s32 func_00005300(s32, s32);
 s32 func_000054FC(s32, s32);
-void func_0000564C(void *arg0);
+void func_0000564C(HvUiInput *arg0);
 void func_000056F8(s32 arg0);
 s32 func_00005748(void);
 void func_00005A80(void);
@@ -2739,7 +2739,7 @@ M2C_UNK func_00057374();
 void func_00057A60(void);
 s32 func_00057AD8(s32, s32);
 void func_00057F2C(s32 arg0, s32 arg1);
-void func_00058BBC(void *arg0);
+void func_00058BBC(HvUiInput *arg0);
 s32 func_00058D10(s32, s32);
 s32 func_00059518(s32, s32);
 void func_0005996C(s32 arg0, s32 arg1);

@@ -1436,22 +1436,22 @@ void _sce_pspnet_if_down(struct ifnet *ifp) {
         D_0000B394(ifp);
 }
 
-void func_00005404(void *arg0) {
-    void *var_a0;
-    void *var_s0;
+void func_00005404(SceNetIfQueue *arg0) {
+    SceNetMbuf *var_a0;
+    SceNetMbuf *var_s0;
 
-    var_s0 = ((PspNetIfqRaw *)arg0)->head;
+    var_s0 = arg0->head;
     var_a0 = var_s0;
     if (var_s0 != NULL) {
         do {
-            var_s0 = ((PspNetMbufRaw *)var_s0)->m_nextpkt;
+            var_s0 = var_s0->m_nextpkt;
             sceNetMFreem(var_a0);
             var_a0 = var_s0;
         } while (var_s0 != NULL);
     }
-    ((PspNetIfqRaw *)arg0)->head = NULL;
-    ((PspNetIfqRaw *)arg0)->tail = 0;
-    ((PspNetIfqRaw *)arg0)->len = 0;
+    arg0->head = NULL;
+    arg0->tail = 0;
+    arg0->len = 0;
 }
 
 s32 _sce_pspnet_ifioctl(struct socket *so, u32 cmd, void *data, s32 p) {

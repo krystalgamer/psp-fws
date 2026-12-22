@@ -163,8 +163,8 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_282_tail", func_00058AB8);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_282_tail", func_00058B44);
 
-void func_00058BBC(void *arg0) {
-    func_00058D10(func_00055950(), (s32) ((HvUiU16 *)arg0)->unkE);
+void func_00058BBC(HvUiInput *arg0) {
+    func_00058D10(func_00055950(), (s32) arg0->unkE);
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_282_tail", func_00058BEC);

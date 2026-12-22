@@ -9,7 +9,7 @@ typedef struct FatSecCache {
     u32 sector;
 } FatSecCache;
 
-typedef struct FatVolRaw {
+typedef struct FatVolume {
     u32 unk0;
     u32 unk4;
     u8 pad8[0x10];
@@ -30,7 +30,7 @@ typedef struct FatVolRaw {
     s32 unkFAE0;
     s32 unkFAE4;
     s32 unkFAE8;
-} FatVolRaw;
+} FatVolume;
 
 
 /* FAT on-disk directory entry (32 bytes). */
@@ -900,9 +900,9 @@ s32 func_0000E050(void);
 void func_0000E0BC(void);
 s32 func_0000E278(s32, s32);
 void func_0000E344(s32 arg0, s32 arg1);
-s32 func_0000E3B4(void *arg0, s32 arg1);
+s32 func_0000E3B4(FatVolume *arg0, s32 arg1);
 s32 func_0000E3C0(struct Unk_func_0000E3C0_0 *arg0, s32 arg1);
-s32 func_0000E3CC(void *arg0, u32 arg1);
+s32 func_0000E3CC(FatVolume *arg0, u32 arg1);
 s32 func_0000E3D8(struct Unk_func_0000E3D8_0 *arg0, u32 arg1);
 s32 func_0000E5E8(void);
 s32 func_0000E5F8(const char *path);
@@ -944,8 +944,8 @@ void func_000135A8(struct Unk_func_000135A8_0 *arg0);
 void func_00013654(void *arg0);
 s32 func_00013684(s32, s32);
 void func_000136FC(s32 arg0, s32 arg1);
-void func_0001378C(void *arg0, u32 arg1);
-void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1);
+void func_0001378C(FatVolume *arg0, u32 arg1);
+void func_00013798(FatVolume *arg0, u32 arg1);
 void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);

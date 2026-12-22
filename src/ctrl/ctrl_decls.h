@@ -4,37 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceCtrlCb {
-    u32 mask;
-    void *func;
-    u32 gp;
-    void *arg;
-} SceCtrlCb;
-
-typedef struct SceCtrlStateRaw {
-    u8 pad0[0x10];
-    s32 unk10;
-    u8 pad14[0xA08];
-    s32 unkA1C;
-    u8 padA20[8];
-    u8 analogX;
-    u8 analogY;
-    u8 padA2A[0x12];
-#if FW_VERSION == 100
-    SceCtrlCb cb;
-#elif FW_VERSION == 102
-    u8 padA3C[8];
-    SceCtrlCb cb;
-#elif FW_VERSION == 103
-    u8 padA3C[0xC];
-    SceCtrlCb cb;
-#else
-    u8 padA3C[0x14];
-    SceCtrlCb cb;
-#endif
-} SceCtrlStateRaw;
-
-
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
 typedef struct {
@@ -130,7 +99,24 @@ struct D_00001D70_s {
             volatile s32 unkA3C;
             volatile s32 unkA40;
         };
+#if FW_VERSION == 100
         SceCtrlSpecCb specCb[4];
+#elif FW_VERSION == 102 || FW_VERSION == 103
+        struct {
+            u8 padA3C[8];
+            SceCtrlSpecCb specCb[4];
+        };
+#elif FW_VERSION < 260
+        struct {
+            u8 padA3C[0x10];
+            SceCtrlSpecCb specCb[4];
+        };
+#else
+        struct {
+            u8 padA3C[0x14];
+            SceCtrlSpecCb specCb[4];
+        };
+#endif
     };
 };
 

@@ -12,8 +12,8 @@ s32 sceCtrlInit(void) {
     s32 id;
 
     memset(&D_00001D70, 0, 0xABC);
-    ((SceCtrlStateRaw *)&D_00001D70)->analogX = 0x80;
-    ((SceCtrlStateRaw *)&D_00001D70)->analogY = 0x80;
+    D_00001D70.lx = 0x80;
+    D_00001D70.ly = 0x80;
     D_00001D70.unk4 = sceKernelCreateEventFlag(D_00001D20, 1, 0, 0);
     id = sceSTimerAlloc();
     if (id < 0)
@@ -650,18 +650,16 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 #if FW_VERSION == 102
 s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     s32 intr;
-    u8 *p;
     u32 gp;
 
     if (slot >= 4)
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
-    p = (u8 *)&D_00001D70 + slot * 16;
-    ((SceCtrlStateRaw *)p)->cb.mask = mask;
-    ((SceCtrlStateRaw *)p)->cb.func = func;
+    D_00001D70.specCb[slot].mask = mask;
+    D_00001D70.specCb[slot].cb = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    ((SceCtrlStateRaw *)p)->cb.gp = gp;
-    ((SceCtrlStateRaw *)p)->cb.arg = arg;
+    D_00001D70.specCb[slot].gp = gp;
+    D_00001D70.specCb[slot].arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -794,18 +792,16 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 #if FW_VERSION == 100
 s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     s32 intr;
-    u8 *p;
     u32 gp;
 
     if (slot >= 4)
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
-    p = (u8 *)&D_00001D70 + slot * 16;
-    ((SceCtrlStateRaw *)p)->cb.mask = mask;
-    ((SceCtrlStateRaw *)p)->cb.func = func;
+    D_00001D70.specCb[slot].mask = mask;
+    D_00001D70.specCb[slot].cb = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    ((SceCtrlStateRaw *)p)->cb.gp = gp;
-    ((SceCtrlStateRaw *)p)->cb.arg = arg;
+    D_00001D70.specCb[slot].gp = gp;
+    D_00001D70.specCb[slot].arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -814,18 +810,16 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
 #if (FW_VERSION >= 150 && FW_VERSION < 260) || FW_VERSION >= 350
 s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     s32 intr;
-    u8 *p;
     u32 gp;
 
     if (slot >= 4)
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
-    p = (u8 *)&D_00001D70 + slot * 16;
-    ((SceCtrlStateRaw *)p)->cb.mask = mask;
-    ((SceCtrlStateRaw *)p)->cb.func = func;
+    D_00001D70.specCb[slot].mask = mask;
+    D_00001D70.specCb[slot].cb = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    ((SceCtrlStateRaw *)p)->cb.gp = gp;
-    ((SceCtrlStateRaw *)p)->cb.arg = arg;
+    D_00001D70.specCb[slot].gp = gp;
+    D_00001D70.specCb[slot].arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -834,18 +828,16 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
 #if FW_VERSION == 103
 s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     s32 intr;
-    u8 *p;
     u32 gp;
 
     if (slot >= 4)
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
-    p = (u8 *)&D_00001D70 + slot * 16;
-    ((SceCtrlStateRaw *)p)->cb.mask = mask;
-    ((SceCtrlStateRaw *)p)->cb.func = func;
+    D_00001D70.specCb[slot].mask = mask;
+    D_00001D70.specCb[slot].cb = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    ((SceCtrlStateRaw *)p)->cb.gp = gp;
-    ((SceCtrlStateRaw *)p)->cb.arg = arg;
+    D_00001D70.specCb[slot].gp = gp;
+    D_00001D70.specCb[slot].arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -922,9 +914,9 @@ s32 func_00001544(void) {
 
     temp_s1 = sceKernelCpuSuspendIntr();
     if (D_00001D70.unk14 == 0) {
-        var_a0 = ((SceCtrlStateRaw *)&D_00001D70)->unkA1C & 0xFFFF0C06;
+        var_a0 = D_00001D70.buttons & 0xFFFF0C06;
     } else {
-        var_a0 = ((SceCtrlStateRaw *)&D_00001D70)->unkA1C;
+        var_a0 = D_00001D70.buttons;
     }
     func_00000804(var_a0, (s32) D_00001D70.pad0[0xA28], (s32) D_00001D70.pad0[0xA29]);
     sceKernelSetEventFlag(D_00001D70.unk4, 1U);
@@ -944,7 +936,7 @@ s32 func_000015C0(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_000015C0(void) {
     D_00001D70.pad0[0x15] = 0;
-    ((SceCtrlStateRaw *)&D_00001D70)->unk10 = (s32) D_00001D70.pad0[0x8E];
+    D_00001D70.unk10 = (s32) D_00001D70.pad0[0x8E];
     return 0;
 }
 #endif
