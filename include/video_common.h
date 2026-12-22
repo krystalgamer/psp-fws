@@ -86,8 +86,11 @@ typedef struct Mp4TrakBox {
 } Mp4TrakBox;
 
 typedef struct MsvChapterEntry {
-    s32 unk00;
-    s32 unk04;
+    u8 type;
+    u8 id;
+    u16 pad02;
+    u16 pad04;
+    u16 num;
     s32 unk08;
     s32 pts90k;
     s32 unk10;
@@ -167,6 +170,40 @@ typedef struct VideoStateObj {
     u8 pad1D8[0x14];
     s32 unk1EC;
 } VideoStateObj;
+
+typedef struct VideoListNode {
+    struct VideoListNode *prev;
+    struct VideoListNode *next;
+} VideoListNode;
+
+typedef struct Mp4DemuxList {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+} Mp4DemuxList;
+
+typedef struct Mp4DemuxTrack {
+    u8 pad00[0x18];
+    s32 unk18;
+    Mp4DemuxList *list;
+} Mp4DemuxTrack;
+
+typedef struct Mp4DemuxInfo {
+    u8 pad00[0x28];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} Mp4DemuxInfo;
+
+typedef struct Mp4DemuxWrap {
+    void *vptr;
+    Mp4DemuxInfo *info;
+    Mp4DemuxTrack *track;
+} Mp4DemuxWrap;
 
 typedef struct VideoQuad4 {
     s32 w[4];
@@ -733,5 +770,91 @@ typedef struct MsVideoMainVer13D8 {
 #endif
     s32 unk13D8;
 } MsVideoMainVer13D8;
+
+typedef struct PsLN {
+    s32 v;
+    struct PsLN *next;
+} PsLN;
+
+typedef struct PsLL {
+    s32 p0;
+    s32 count;
+    PsLN *head;
+} PsLL;
+
+typedef struct IntrusiveNode8 {
+    s32 unk0;
+    s32 unk4;
+    struct IntrusiveNode8 *next;
+} IntrusiveNode8;
+
+typedef struct IntrusiveListHead {
+    void *vptr;
+    s32 count;
+    IntrusiveNode8 *head;
+} IntrusiveListHead;
+
+typedef struct Mp4PlaylistItem {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Mp4PlaylistItem;
+
+typedef struct Mp4PlaylistObj {
+    s32 err;
+    s32 unk04;
+    s32 unk08;
+    u8 unk0C[0xC];
+    u32 unk18;
+    void *unk1C;
+    PsLL list;
+    char name[5];
+    u8 nameNul;
+    u8 pad32[0x1A];
+    char magic[8];
+} Mp4PlaylistObj;
+
+typedef struct Mp4PlaylistSub {
+    u8 pad0[0x10];
+    PsLL list10;
+} Mp4PlaylistSub;
+
+typedef struct Mp4PlaylistEntry {
+    u8 pad0[0x2F8];
+    PsLL list2F8;
+    PsLL list304;
+} Mp4PlaylistEntry;
+
+typedef struct Mp4PlaylistMgr {
+    u8 pad0[0x10C];
+    PsLL list10C;
+    PsLL list118;
+    PsLL list124;
+} Mp4PlaylistMgr;
+
+typedef struct MsvPoolNode {
+    struct MsvPoolNode *next;
+    s32 unk04;
+    s32 unk08;
+} MsvPoolNode;
+
+typedef struct MsvPoolQueue {
+    s32 unk00;
+    MsvPoolNode *used;
+    MsvPoolNode *free;
+    s32 unk0C;
+    u8 mtx[0x10];
+} MsvPoolQueue;
+
+typedef struct MsvPoolPair {
+#if FW_VERSION == 100
+    u8 pad0[0x9C];
+#else
+    u8 pad0[0xA0];
+#endif
+    MsvPoolQueue q0;
+    u8 padC0[0x1A0 - sizeof(MsvPoolQueue)];
+    MsvPoolQueue q1;
+} MsvPoolPair;
 
 #endif /* VIDEO_COMMON_H */

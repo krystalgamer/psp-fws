@@ -1150,20 +1150,20 @@ extern "C" void func_000096DC(void *mm) {
 }
 
 void *func_000097A4(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    VideoListNode *temp_v0;
+    VideoListNode *temp_v0_2;
+    VideoListNode *var_a0;
+    VideoListNode *var_v0;
+    VideoListNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (VideoListNode *) *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = var_a0->next;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = var_v1->next;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1369,7 +1369,8 @@ extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
 }
 
 extern "C" s32 func_00009D70(paf::PhWidget *self, paf::PhEvent *ev) {
-    ((paf::PhHandler *)self)->HandleKeycodeEvent(ev);
+    paf::PhHandler *obj = (paf::PhHandler *)self;
+    obj->HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
     if (t == 0x11) {
         u32 k = ev->unk8;
@@ -1380,22 +1381,22 @@ extern "C" s32 func_00009D70(paf::PhWidget *self, paf::PhEvent *ev) {
         }
     } else if (t == 0x12) {
         u32 k = ev->unk8 & 0xFF;
-        if (k == 3) ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
-        else if (k == 4) ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
+        if (k == 3) obj->KillTimerCB(0x100000A);
+        else if (k == 4) obj->KillTimerCB(0x1000009);
     }
     return 1;
 }
 
-void func_00009E84(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x330) = arg1;
+void func_00009E84(VideoThumbWidget *arg0, s32 arg1) {
+    arg0->unk330 = arg1;
 }
 
-void func_00009E8C(void *arg0, s32 arg1) {
+void func_00009E8C(VideoThumbWidget *arg0, s32 arg1) {
     u8 temp_a1;
 
     temp_a1 = arg1 & 0xFF;
-    if (M2C_FIELD(arg0, u8 *, 0x338) != temp_a1) {
-        M2C_FIELD(arg0, u8 *, 0x338) = temp_a1;
+    if (arg0->unk338 != temp_a1) {
+        arg0->unk338 = temp_a1;
     }
 }
 
@@ -1488,12 +1489,12 @@ extern "C" void func_00009EA4(void *self_, u32 w_in, u32 h_in, u32 aspect) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009EA4);
 #endif
 
-s32 func_0000A21C(void *arg0) {
+s32 func_0000A21C(VideoThumbWidget *arg0) {
     s32 temp_a1;
 
-    temp_a1 = *(s32 *)((((M2C_FIELD(arg0, s32 *, 0x344) * 4) + M2C_FIELD(arg0, s32 *, 0x33C)) * 4) + (char *)&D_0004152C);
-    M2C_FIELD(arg0, s8 *, 0x340) = 1;
-    M2C_FIELD(arg0, s32 *, 0x33C) = temp_a1;
+    temp_a1 = *(s32 *)((((arg0->unk344 * 4) + arg0->unk33C) * 4) + (char *)&D_0004152C);
+    arg0->unk340 = 1;
+    arg0->unk33C = temp_a1;
     return temp_a1;
 }
 
@@ -2198,12 +2199,12 @@ void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1) {
     if (arg1->unk1C != 2) {
 
     } else {
-        if (M2C_FIELD(arg0, u8 *, 0x1FE) != 0) {
-            M2C_FIELD(arg0, s8 *, 0x1FF) = 0;
-            M2C_FIELD(arg0, u8 *, 0x1FE) = 0U;
+        if (arg0->unk1FE != 0) {
+            arg0->unk1FF = 0;
+            arg0->unk1FE = 0U;
         } else {
-            M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
-            M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
+            arg0->unk1FE = 1U;
+            arg0->unk1FF = 1;
         }
         arg0->paf::PhWidget::UpdateCameras();
     }

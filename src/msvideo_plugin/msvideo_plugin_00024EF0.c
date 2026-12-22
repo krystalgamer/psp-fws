@@ -179,9 +179,9 @@ s32 func_0002515C_v100(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x44;
-    func_000250D4(temp_s1);
+    func_000250D4((VideoStateObj *)(temp_s1));
     M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    func_000250F0(temp_s1);
+    func_000250F0((VideoStateObj *)(temp_s1));
     return 0;
 }
 
@@ -211,10 +211,9 @@ s32 MsvQueOwner_18700::Post_000251DC(s32 a1) {
     return 0;
 }
 
-s32 func_00025218(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk40 = arg1;
-    func_0001D340((s32) (arg0 + 0x38), arg1 + 0x40, (s32) arg0);
+s32 func_00025218(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk40 = arg1;
+    func_0001D340((s32) (((u8 *)arg0) + 0x38), arg1 + 0x40, (s32) arg0);
     return 0;
 }
 
@@ -290,7 +289,7 @@ extern "C" s32 func_00025244(Obj24F04 *self_v, Node50_24F04 *req_v) {
     } else {
         item = 0;
     }
-    func_000250F0((s32)&pool->lock);
+    func_000250F0((VideoStateObj *)((s32)&pool->lock));
 
     item->f00 = req->f00;
     item->f04 = req->f04;

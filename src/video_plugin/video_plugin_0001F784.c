@@ -97,12 +97,12 @@ extern "C" s32 func_0001FA94(s32 a0, s32 mode) {
         if (r != 0) {
             return r;
         }
-        return func_00037524((char *)arg0 + 0x40, 0, 0, 0);
+        return func_00037524((Class_00043250_Sub *)((char *)arg0 + 0x40), 0, 0, 0);
     }
     case 1:
-        return func_00037524((char *)arg0 + 0x40, 1, 0, 0);
+        return func_00037524((Class_00043250_Sub *)((char *)arg0 + 0x40), 1, 0, 0);
     case 2:
-        return func_00037524((char *)arg0 + 0x40, 2, 0, 0);
+        return func_00037524((Class_00043250_Sub *)((char *)arg0 + 0x40), 2, 0, 0);
     default:
         return 1;
     }
@@ -138,7 +138,7 @@ s32 func_0001FB78(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 
 s32 func_0001FBAC(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x934) = arg1;
-    func_00038470(arg0 + 0x40, arg1);
+    func_00038470((VideoStateObj *)(arg0 + 0x40), arg1);
     return 0;
 }
 
@@ -186,7 +186,7 @@ s32 func_0001FE68(s32 a0, s32 *a1) {
 s32 func_0001FEB0(s32 a0, s32 *a1) {
     s32 r = 1;
     if (a1 != 0) {
-        r = func_00037A34((void *)(a0 + 0x40), a1);
+        r = func_00037A34((Class_00043250_Sub *)(a0 + 0x40), a1);
         if (*a1 == 0) r = 6;
     }
     return r;

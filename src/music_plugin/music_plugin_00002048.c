@@ -579,9 +579,9 @@ struct Str3600 {
     }
 };
 extern "C" void func_00003600(paf::PhXmList *arg0) {
-    s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
-    s32 v1 = ((MusicMainObj *)arg0)->unk33C;
-    s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
+    s32 a0 = arg0->unk338;
+    s32 v1 = arg0->curIndex;
+    s32 end = v1 + (arg0->unk334 - a0) - 1;
     for (s32 i = v1 - a0; i <= end; i++) {
         ((void (*)(paf::PhXmList *, const Str3600 &, s32))((MusicPluginVt *)(*(void **) arg0))->fnB0)(arg0, Str3600(D_000021EC), (i << 16) | 4);
         ((void (*)(paf::PhXmList *, const Str3600 &, s32))((MusicPluginVt *)(*(void **) arg0))->fnB0)(arg0, Str3600(D_000021EC), (i << 16) | 5);
@@ -595,10 +595,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003600);
 extern "C" void func_0000370C(paf::PhXmList *arg0) {
     s32 var_s0;
     s32 temp_s2;
-    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 temp_a0 = arg0->unk338;
     s32 temp_v1;
-    temp_v1 = ((MusicMainObj *)arg0)->unk33C;
-    temp_s2 = temp_v1 + (M2C_FIELD(arg0, s32 *, 0x334) - temp_a0) - 1;
+    temp_v1 = arg0->curIndex;
+    temp_s2 = temp_v1 + (arg0->unk334 - temp_a0) - 1;
     var_s0 = temp_v1 - temp_a0;
     if (var_s0 <= temp_s2) {
         do {
@@ -657,15 +657,15 @@ static inline void clearSubIcons3784(paf::PhXmList *arg0, s32 i) {
 
 extern "C" void func_00003784(paf::PhXmList *arg0) {
     s32 count = func_000166C4(D_00061E34, g_cur_dir);
-    s32 v1 = ((MusicMainObj *)arg0)->unk33C;
-    s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 v1 = arg0->curIndex;
+    s32 a0 = arg0->unk338;
     s32 start = v1 - a0;
     if (start < 0) {
         start = 0;
     } else if (start >= count) {
         start = count - 1;
     }
-    s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
+    s32 end = v1 + (arg0->unk334 - a0) - 1;
     if (end < 0) {
         end = 0;
     } else if (end >= count) {
@@ -1027,18 +1027,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
 #endif
 
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    MusicMainObj *obj = (MusicMainObj *)arg1;
     s32 a;
     u16 t = M2C_FIELD(arg1, u16 *, 4);
     switch (t) {
     case 0x401:
-        if (((MusicMainObj *)arg1)->unk0C == 0 && D_000613D4 == 0) {
+        if (obj->unk0C == 0 && D_000613D4 == 0) {
             a = 2;
             D_000613D4 = 1;
             goto call;
         }
         break;
     case 0x400:
-        if (((MusicMainObj *)arg1)->unk0C == 0 && D_000613D5 == 0) {
+        if (obj->unk0C == 0 && D_000613D5 == 0) {
             func_0001E368(func_0001E318());
             a = 1;
             D_000613D5 = a;
@@ -1254,8 +1255,8 @@ extern "C" void func_00005824(paf::PhWidget * arg0, MusicMainObj *arg1) {
     arg0->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, temp_s0));
 }
 
-extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-    if (((((MusicMainObj *)arg3)->unk04 ^ 1) == 0) && ((MusicMainObj *)arg3)->unk58 == 5) {
+extern "C" void func_00005894(paf::PhWidget * arg0, paf::PhTimer * arg1, int arg2, MusicMainObj *arg3) {
+    if (((arg3->unk04 ^ 1) == 0) && arg3->unk58 == 5) {
         func_0000BC90(arg3);
     }
 }
@@ -1296,7 +1297,7 @@ extern "C" void func_000063C4(void) {
     for (Iter63C4 it = D_00061DC0.begin(); it != D_00061DC0.end(); it++) {
         operator delete(*it);
     }
-    func_00013174(&D_00061DC0);
+    func_00013174((MusicMainList *)(&D_00061DC0));
 }
 
 extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
@@ -1404,7 +1405,7 @@ extern "C" void func_00006764(void) {
             n = nx;
         } while (n != h);
     }
-    func_0001322C(&D_00061DCC);
+    func_0001322C((MusicMainList *)(&D_00061DCC));
 }
 
 #if FW_VERSION == 100
@@ -2262,7 +2263,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
     ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
 
 struct PhXmList8698 : public paf::PhXmList {
-    s32 itemCount;
 };
 extern "C" {
 extern u8 D_00061E33;
@@ -2904,7 +2904,7 @@ extern "C" void func_0000A24C(void) {
             n = nx;
         } while (n != h);
     }
-    func_00013334(&D_00061DD8);
+    func_00013334((MusicMainList *)(&D_00061DD8));
 }
 
 extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
@@ -3128,7 +3128,7 @@ extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         D_00061E3C->HideDelete();
         D_00061E3C = 0;
     }
-    const char *name = M2C_FIELD(arg0, const char **, 4);
+    const char *name = arg0->name;
     if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
         func_0001C72C((void *) D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005ADBC) == 0) {
@@ -3180,7 +3180,7 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
             D_00061E2C = 0;
             return;
         }
-        temp_s0 = M2C_FIELD(arg0, char **, 4);
+        temp_s0 = (char *) arg0->name;
         if ((sce_paf_private_strcmp(temp_s0, (const char *) &D_0005C474) == 0) || (sce_paf_private_strcmp(temp_s0, (const char *) &D_0005AE24) == 0)) {
             func_0001C604((void *) D_00061E1C);
         }
@@ -3193,7 +3193,7 @@ extern "C" void func_0000AA40(paf::PhWidget *arg0) {
     if ((paf::PhWidget *) D_00061E0C != NULL) {
         w = (paf::PhWidget *) D_00061E0C;
     } else {
-        const char *name = M2C_FIELD(arg0, const char **, 4);
+        const char *name = arg0->name;
         s32 idx = 0;
         if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
             idx = 0;
@@ -3239,7 +3239,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
 #if FW_VERSION == 100
 extern "C" void func_0000AC70(paf::PhWidget *arg0) {
     arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    const char *name = M2C_FIELD(arg0, const char **, 4);
+    const char *name = arg0->name;
     const u16 *msg = NULL;
     if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
         msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C4B8, -1);
@@ -4565,12 +4565,12 @@ extern "C" void func_000101A8(void) {
     paf::PhWidget *panel = D_00061E48->FindChild((const char *)D_0005C0C4, 0);
     panel->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     paf::PhWidget *w1 = panel->FindChild((const char *)&D_0005C2D8, 0);
-    M2C_FIELD(w1, u8 *, 0x1FE) = 1;
-    M2C_FIELD(w1, u8 *, 0x1FF) = 1;
+    w1->unk1FE = 1;
+    w1->unk1FF = 1;
     w1->UpdateCameras();
     paf::PhWidget *w2 = panel->FindChild((const char *)&D_0005C2F0, 0);
-    M2C_FIELD(w2, u8 *, 0x1FE) = 0;
-    M2C_FIELD(w2, u8 *, 0x1FF) = 0;
+    w2->unk1FE = 0;
+    w2->unk1FF = 0;
     w2->UpdateCameras();
     D_00061E48->KillTimerCB(2);
     ((paf::PhWidget *)D_00061E48->FindChild((const char *)D_0005C0DC, 0))->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
@@ -4600,7 +4600,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000101A8);
 extern "C" {
     s32 func_00017AEC(s32, s32);
     s32 func_00003E74(s32);
-    void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, void *);
+    void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, MusicMainObj *);
 }
 
 extern "C" void func_000108B4(void) {

@@ -180,32 +180,33 @@ s32 func_0001AA34(struct Unk_func_0001AA34_0 *arg0) {
 }
 #else
 s32 func_0001AA34(struct Unk_func_0001AA34_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    func_00020F88(((PremoObj *)arg0)->unkB0, (s32) &arg0->pad0[0x8C]);
-    temp_a0 = ((PremoObj *)arg0)->unkC4;
+    func_00020F88(obj->unkB0, (s32) &arg0->pad0[0x8C]);
+    temp_a0 = obj->unkC4;
     if (temp_a0 != 0) {
         operator delete[]((void *) (temp_a0));
-        ((PremoObj *)arg0)->unkC4 = 0;
+        obj->unkC4 = 0;
     }
     temp_a0_2 = arg0->unkA4;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) (temp_a0_2));
         arg0->unkA4 = 0;
     }
-    temp_a0_3 = ((PremoObj *)arg0)->unkA0;
+    temp_a0_3 = obj->unkA0;
     if (temp_a0_3 != 0) {
         operator delete[]((void *) (temp_a0_3));
-        ((PremoObj *)arg0)->unkA0 = 0;
+        obj->unkA0 = 0;
     }
-    temp_a0_4 = ((PremoObj *)arg0)->unkBC;
+    temp_a0_4 = obj->unkBC;
     if (temp_a0_4 != 0) {
         operator delete[]((void *) (temp_a0_4));
-        ((PremoObj *)arg0)->unkBC = 0;
+        obj->unkBC = 0;
     }
     temp_a0_5 = arg0->unkB4;
     if (temp_a0_5 != 0) {
@@ -895,18 +896,19 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001E81C);
 
 #if FW_VERSION < 330
 s32 func_0001E81C(struct Unk_func_0001E81C_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_v1;
 
-    ((PremoObj *)arg0)->unk5C = 0;
-    sceKernelChangeThreadPriority(((PremoObj *)arg0)->unk70, 0x33);
-    sceKernelWaitSema(((PremoObj *)arg0)->unkB0, 1, 0);
+    obj->unk5C = 0;
+    sceKernelChangeThreadPriority(obj->unk70, 0x33);
+    sceKernelWaitSema(obj->unkB0, 1, 0);
     func_0001B284(arg0->pad64);
-    sceKernelSignalSema(((PremoObj *)arg0)->unkB0, 1);
-    temp_v1 = ((PremoObj *)arg0)->unkB0;
+    sceKernelSignalSema(obj->unkB0, 1);
+    temp_v1 = obj->unkB0;
     if (temp_v1 > 0) {
         sceKernelDeleteSema(temp_v1);
     }
-    ((PremoObj *)arg0)->unkB0 = 0;
+    obj->unkB0 = 0;
     return 0;
 }
 #endif
@@ -1160,18 +1162,19 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001FCA4);
 
 #if FW_VERSION < 330
 s32 func_0001FCA4(struct Unk_func_0001FCA4_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_v1;
 
-    ((PremoObj *)arg0)->unk5C = 0;
-    sceKernelChangeThreadPriority(((PremoObj *)arg0)->unk70, 0x33);
-    sceKernelWaitSema(((PremoObj *)arg0)->unkF8, 1, 0);
+    obj->unk5C = 0;
+    sceKernelChangeThreadPriority(obj->unk70, 0x33);
+    sceKernelWaitSema(obj->unkF8, 1, 0);
     func_0001B284(arg0->pad64);
-    sceKernelSignalSema(((PremoObj *)arg0)->unkF8, 1);
-    temp_v1 = ((PremoObj *)arg0)->unkF8;
+    sceKernelSignalSema(obj->unkF8, 1);
+    temp_v1 = obj->unkF8;
     if (temp_v1 > 0) {
         sceKernelDeleteSema(temp_v1);
     }
-    ((PremoObj *)arg0)->unkF8 = 0;
+    obj->unkF8 = 0;
     return 0;
 }
 #endif
@@ -1554,8 +1557,9 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_000226E4);
 
 #if FW_VERSION < 330
 s32 func_000226E4(struct Unk_func_000226E4_0 *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    ((PremoObj *)arg0)->unkDC = arg1;
-    ((PremoObj *)arg0)->unk58 = arg2;
+    PremoObj *obj = (PremoObj *)arg0;
+    obj->unkDC = arg1;
+    obj->unk58 = arg2;
     return 0;
 }
 #endif

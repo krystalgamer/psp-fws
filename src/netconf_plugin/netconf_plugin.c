@@ -297,10 +297,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000004BC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000624);
 
-void func_000011F0(s32 arg0, void *arg1, s32 arg2) {
+void func_000011F0(s32 arg0, NcVec *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        arg1->unk4 = arg0;
+        arg1->unk8 = 0;
         Job_Start(0, func_000007CC, arg1, -1, -1, arg2);
     }
 }
@@ -3431,10 +3431,10 @@ s32 func_00000E2C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-void func_00000E48(s32 arg0, void *arg1, s32 arg2) {
+void func_00000E48(s32 arg0, NcVec *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        arg1->unk4 = arg0;
+        arg1->unk8 = 0;
         Job_Start(0, func_00000E90, arg1, -1, -1, arg2);
     }
 }
@@ -3580,10 +3580,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000010E8);
 #endif
 
 #if FW_VERSION < 250
-void func_000011F0(s32 arg0, void *arg1, s32 arg2) {
+void func_000011F0(s32 arg0, NcVec *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        arg1->unk4 = arg0;
+        arg1->unk8 = 0;
         Job_Start(0, func_00001238, arg1, -1, -1, arg2);
     }
 }
@@ -3716,10 +3716,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A8);
 #endif
 
 #if FW_VERSION < 250
-void func_000014D4(s32 arg0, void *arg1, s32 arg2) {
+void func_000014D4(s32 arg0, NcVec *arg1, s32 arg2) {
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        arg1->unk4 = arg0;
+        arg1->unk8 = 0;
         Job_Start(0, func_0000151C, arg1, -1, -1, arg2);
     }
 }
@@ -5516,7 +5516,7 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     if ((D_00013DB0 & 0x80) == 0) {
-        temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
+        temp_s0 = paf::Framework::Instance()->locale;
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
         ((VWStr *) (&sp0))->~VWStr();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
@@ -5555,7 +5555,7 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     if ((D_000142F0 & 0x80) == 0) {
-        temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
+        temp_s0 = paf::Framework::Instance()->locale;
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
         ((VWStr *) (&sp0))->~VWStr();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
@@ -7192,7 +7192,7 @@ void func_00005E9C(NcWidget *arg0) {
     func_00000490();
     vsh::BusyIcon_Inc();
     D_000130F8 = (s32)arg0->sub1D0;
-    func_000011F0(D_000206E4, &D_000130F8, (s32) &func_00005F00);
+    func_000011F0(D_000206E4, (NcVec *)(&D_000130F8), (s32) &func_00005F00);
 }
 #endif
 
@@ -9448,7 +9448,7 @@ void func_000092D8(NcWidget *arg0) {
     func_00002C90(0);
     temp_a0 = func_00008A58();
     D_00013160 = (s32)arg0->sub1D0;
-    func_00000E48(temp_a0, &D_00013160, (s32) &func_00009280);
+    func_00000E48(temp_a0, (NcVec *)(&D_00013160), (s32) &func_00009280);
 }
 #endif
 
@@ -9461,7 +9461,7 @@ void func_000092D8(NcWidget *arg0) {
     func_00002C90(0);
     temp_a0 = func_00008A58();
     D_0001E36C = (s32)arg0->sub1D0;
-    func_00000E48(temp_a0, &D_0001E36C, (s32) &func_00009280);
+    func_00000E48(temp_a0, (NcVec *)(&D_0001E36C), (s32) &func_00009280);
 }
 #endif
 
@@ -9593,7 +9593,7 @@ void func_00009428(NcWidget *arg0) {
     func_00000490();
     vsh::BusyIcon_Inc();
     D_00013174 = (s32)arg0->sub1D0;
-    func_000014D4(func_000093F4(), &D_00013174, (s32) &func_00009490);
+    func_000014D4(func_000093F4(), (NcVec *)(&D_00013174), (s32) &func_00009490);
 }
 #endif
 
@@ -9604,7 +9604,7 @@ void func_00009428(NcWidget *arg0) {
     func_00000490();
     func_000059FC(1);
     D_0001E3A0 = (s32)arg0->sub1D0;
-    func_000014D4(func_000093F4(), &D_0001E3A0, (s32) &func_00009490);
+    func_000014D4(func_000093F4(), (NcVec *)(&D_0001E3A0), (s32) &func_00009490);
 }
 #endif
 
@@ -10179,7 +10179,7 @@ void func_0000A0B4(NcWidget *arg0) {
     func_00000490();
     vsh::BusyIcon_Inc();
     D_00013188 = (s32)arg0->sub1D0;
-    func_000011F0(D_00013184, &D_00013188, (s32) &func_0000A118);
+    func_000011F0(D_00013184, (NcVec *)(&D_00013188), (s32) &func_0000A118);
 }
 #endif
 
@@ -10190,7 +10190,7 @@ void func_0000A0B4(NcWidget *arg0) {
     func_00000490();
     func_000059FC(1);
     D_0001E3B8 = (s32)arg0->sub1D0;
-    func_000011F0(D_00013184, &D_0001E3B8, (s32) &func_0000A118);
+    func_000011F0(D_00013184, (NcVec *)(&D_0001E3B8), (s32) &func_0000A118);
 }
 #endif
 
@@ -12264,13 +12264,14 @@ void func_0000DEF8(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DF2C);
 
 void func_0000DFB4(NetconfPageStack *arg0) {
+    NcVec *obj = (NcVec *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_000032BC *) ((((NcVec *)arg0)->unk0 + (((NcVec *)arg0)->unk4 * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = ((NcVec *)arg0)->unk4 - 1;
-    temp_v0 = ((NcVec *)arg0)->unk8;
-    ((NcVec *)arg0)->unk4 = temp_v1;
+    ((Str_000032BC *) ((obj->unk0 + (obj->unk4 * 0xC)) - 0xC))->~Str_000032BC();
+    temp_v1 = obj->unk4 - 1;
+    temp_v0 = obj->unk8;
+    obj->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {

@@ -27,31 +27,32 @@ s32 func_00009880(s32 arg0) {
 }
 
 s32 func_000098A4(s32 arg0) {
+    SceNetApctlEapolCtx *obj = (SceNetApctlEapolCtx *)arg0;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
     s32 temp_v0_4;
     s32 temp_v0_5;
 
-    temp_v0 = ((SceNetApctlEapolCtx *)arg0)->timers.timer0;
+    temp_v0 = obj->timers.timer0;
     if (temp_v0 != 0) {
-        ((SceNetApctlEapolCtx *)arg0)->timers.timer0 = (s32) (temp_v0 - 1);
+        obj->timers.timer0 = (s32) (temp_v0 - 1);
     }
-    temp_v0_2 = ((SceNetApctlEapolCtx *)arg0)->timers.timer1;
+    temp_v0_2 = obj->timers.timer1;
     if (temp_v0_2 != 0) {
-        ((SceNetApctlEapolCtx *)arg0)->timers.timer1 = (s32) (temp_v0_2 - 1);
+        obj->timers.timer1 = (s32) (temp_v0_2 - 1);
     }
-    temp_v0_3 = ((SceNetApctlEapolCtx *)arg0)->timers.timer2;
+    temp_v0_3 = obj->timers.timer2;
     if (temp_v0_3 != 0) {
-        ((SceNetApctlEapolCtx *)arg0)->timers.timer2 = (s32) (temp_v0_3 - 1);
+        obj->timers.timer2 = (s32) (temp_v0_3 - 1);
     }
-    temp_v0_4 = ((SceNetApctlEapolCtx *)arg0)->timers.timer3;
+    temp_v0_4 = obj->timers.timer3;
     if (temp_v0_4 != 0) {
-        ((SceNetApctlEapolCtx *)arg0)->timers.timer3 = (s32) (temp_v0_4 - 1);
+        obj->timers.timer3 = (s32) (temp_v0_4 - 1);
     }
-    temp_v0_5 = ((SceNetApctlEapolCtx *)arg0)->resp.timer4;
+    temp_v0_5 = obj->resp.timer4;
     if (temp_v0_5 != 0) {
-        ((SceNetApctlEapolCtx *)arg0)->resp.timer4 = (s32) (temp_v0_5 - 1);
+        obj->resp.timer4 = (s32) (temp_v0_5 - 1);
     }
     return 0;
 }

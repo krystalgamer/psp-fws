@@ -234,7 +234,7 @@ extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s
         }
 
         if (reader != NULL) {
-            func_000195E0((s32)reader);
+            func_000195E0((MusicMainObj *)((s32)reader));
             func_00019230((s32)reader);
             ::operator delete(reader);
         }

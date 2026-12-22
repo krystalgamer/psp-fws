@@ -33,7 +33,7 @@ extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
     s32 got = 0;
     Ev_2B524 *ev = &self->ev;
     while (!got) {
-        func_0002C600((s32)self->mtx);
+        func_0002C600((VideoStateObj *)((s32)self->mtx));
         ev->Clear(-4);
         s32 h = self->head;
         if (h != self->tail) {
@@ -43,7 +43,7 @@ extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
             got = 1;
             if (next >= self->cap) self->head = 0;
         }
-        func_0002C61C((s32)self->mtx);
+        func_0002C61C((VideoStateObj *)((s32)self->mtx));
         if (!got) {
             u32 dummy = 0;
             ev->Wait(3, 0x11, &dummy);
@@ -117,17 +117,17 @@ Class_00043FF0::~Class_00043FF0() {
 }
 
 Class_000440B8::Class_000440B8() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
+    this->count = 0;
+    this->head = NULL;
 }
 
 Class_000440B8::~Class_000440B8() {
-    if (M2C_FIELD(this, s32 *, 4) != 0) {
-        void *var_v0 = M2C_FIELD(this, void **, 8);
+    if (this->count != 0) {
+        IntrusiveNode8 *var_v0 = this->head;
         if (var_v0 != NULL) {
-            void *temp_s0;
+            IntrusiveNode8 *temp_s0;
             do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete(var_v0);
                 }
@@ -330,11 +330,12 @@ struct Pair8 {
 };
 
 s32 func_0002C0E8(s32 self, s32 a, s32 v) {
+    CMutex *obj = (CMutex *)self;
     u16 t = v;
-    ((CMutex *)self)->Lock();
+    obj->Lock();
     Pair8 p = { a, t };
     func_0002BBA0((L202 *)(self + 8), (R202 *)&p);
-    ((CMutex *)self)->Unlock();
+    obj->Unlock();
     return 1;
 }
 
@@ -420,9 +421,8 @@ s32 func_0002C390(s32 *arg0) {
     return r;
 }
 
-s32 func_0002C3C8(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002DB58(obj->unk04, arg1);
+s32 func_0002C3C8(VideoStateObj *arg0, s32 arg1) {
+    func_0002DB58(arg0->unk04, arg1);
     return 1;
 }
 
@@ -437,16 +437,16 @@ s32 func_0002C3F0(s32 arg0, s32 arg1) {
 
 Class_00044140::Class_00044140(const char *) {
     func_0002C660((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, 4) = 0;
+    this->threadId = 0;
 }
 
 Class_00044140::Class_00044140() {
     func_0002C6B0((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, 4) = 0;
+    this->threadId = 0;
 }
 
 Class_00044140::~Class_00044140() {
-    if (M2C_FIELD(this, s32 *, 4) != 0) {
+    if (this->threadId != 0) {
         func_0002C310((s32) this);
     }
     ((Class_00044158 *) ((s32) ((u8 *) this + 0xC)))->Class_00044158::~Class_00044158();
@@ -458,14 +458,12 @@ extern "C" void func_0002C5DC(s32 arg0) {
     func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
 }
 
-void func_0002C600(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002CF20(obj->unk04);
+void func_0002C600(VideoStateObj *arg0) {
+    func_0002CF20(arg0->unk04);
 }
 
-void func_0002C61C(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002D0C0(obj->unk04);
+void func_0002C61C(VideoStateObj *arg0) {
+    func_0002D0C0(arg0->unk04);
 }
 
 Class_00044158::Class_00044158() {
@@ -477,7 +475,7 @@ Class_00044158::Class_00044158(const char *name) {
 }
 
 Class_00044158::~Class_00044158() {
-    func_0002CE88(M2C_FIELD(this, s32 *, 4));
+    func_0002CE88(this->mutexId);
 }
 
 void func_0002C764(s32 arg0) {

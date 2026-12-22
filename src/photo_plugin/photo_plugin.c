@@ -2279,12 +2279,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004354);
 
 #if FW_VERSION >= 350
 void func_00004354(PhotoObj *arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
-
-    temp_v0 = ((void *) operator new((unsigned int) (0xC)));
-    ((PhotoObj *)temp_v0)->unk04 = arg1;
-    ((PhotoObj *)temp_v0)->unk08 = arg2;
-    ((PhotoObj *)temp_v0)->unk00 = arg0;
+    PhotoObj *temp_v0;
+    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
+    temp_v0->unk04 = arg1;
+    temp_v0->unk08 = arg2;
+    temp_v0->unk00 = arg0;
     arg0->unk30 = Job_Start(0, func_00004ADC, temp_v0, -1, -1, &func_00004B04);
 }
 #endif
@@ -2331,15 +2330,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004434);
 
 #if FW_VERSION >= 250
 void func_00004460(struct Unk_func_00004460_0 *arg0) {
+    PhotoObj *obj = (PhotoObj *)arg0;
     s32 temp_v0;
 
     func_000049D4();
-    temp_v0 = ((PhotoObj *)arg0)->unk2C;
+    temp_v0 = obj->unk2C;
     if (temp_v0 == 0) {
-        ((PhotoObj *)arg0)->unk2C = 0;
+        obj->unk2C = 0;
     } else {
         Job_Cancel2(0, temp_v0);
-        ((PhotoObj *)arg0)->unk2C = 0;
+        obj->unk2C = 0;
     }
 }
 #endif
@@ -3092,7 +3092,8 @@ s32 func_00009E44(void) {
 
 #if FW_VERSION >= 280
 s32 func_00009E4C(struct Unk_func_00009E4C_0 *arg0) {
-    return ((PhotoObj *)arg0)->unk34 + ((PhotoObj *)arg0)->unk44;
+    PhotoObj *obj = (PhotoObj *)arg0;
+    return obj->unk34 + obj->unk44;
 }
 #endif
 

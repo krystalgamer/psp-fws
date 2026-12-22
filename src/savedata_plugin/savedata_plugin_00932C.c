@@ -11,19 +11,20 @@ extern const float D_00020FC8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
 extern "C" void func_0000932C(void *o) {
+    SuPageCtx *obj_2 = (SuPageCtx *)o;
     SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *pg;
     if (o == 0) return;
-    func_00010260(((SuPageCtx *)(o))->unk2C);
+    func_00010260(obj_2->unk2C);
     func_00010104(2, 0);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(obj->unk1C);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
-    ((paf::PhWidget *) ((SuPageCtx *)o)->list)->ShowFade(D_00020FC8, 1, 0);
-    v = (void **)((SuPageCtx *)o)->host;
+    ((paf::PhWidget *) obj_2->list)->ShowFade(D_00020FC8, 1, 0);
+    v = (void **)obj_2->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
@@ -42,9 +43,10 @@ Class_00022488::~Class_00022488() {
 }
 
 void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA38) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA40) = 0;
+    SdSaveParam *sp_obj = (SdSaveParam *)arg0;
+    sp_obj->unkA38 = 0;
+    sp_obj->unkA3C = 0;
+    sp_obj->unkA40 = 0;
 }
 
 s32 func_0000ABCC(s32 arg0) {
@@ -107,23 +109,23 @@ extern "C" s32 func_0000B124(Sd0B124 *o, s32 a, s32 b) {
     return r;
 }
 
-s32 func_00009680(void *arg0) {
+s32 func_00009680(SdSaveParam *arg0) {
     s32 r;
 
-    if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
+    if ((r = func_00013B3C(arg0->unkA38)) <= 0) {
         return 0x80101010;
     }
-    r = func_00013630(M2C_FIELD(arg0, s32 *, 0xA38), M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
+    r = func_00013630(arg0->unkA38, arg0->unkA3C, 0, 0);
     return (r < 0) ? r : 0;
 }
 
-s32 func_000096D8(void *arg0) {
+s32 func_000096D8(SdSaveParam *arg0) {
     s32 r;
 
-    if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
+    if ((r = func_00013B3C(arg0->unkA38)) <= 0) {
         return 0x80101011;
     }
-    r = func_0001378C((SuRdr *) M2C_FIELD(arg0, s32 *, 0xA38), (void *) M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
+    r = func_0001378C((SuRdr *) arg0->unkA38, (void *) arg0->unkA3C, 0, 0);
     return (r < 0) ? r : 0;
 }
 #endif

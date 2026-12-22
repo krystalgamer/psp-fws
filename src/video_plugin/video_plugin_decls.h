@@ -363,6 +363,9 @@ public:
     volatile bool m40;
     s32 m44;
     Class_00042738();
+#else
+    u8 pad4[0x40];
+    s32 m44;
 #endif
     virtual ~Class_00042738();
 };
@@ -671,6 +674,7 @@ public:
 /* vtable _ZTV16Class_00043FA8_2 is data (vptr = label - 8 + 8) */
 class Class_00043FA8_2 {
 public:
+    s32 unk4;
     virtual ~Class_00043FA8_2();
 };
 #endif
@@ -689,10 +693,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* intrusive list head: unk4 = count, unk8 = first node (node->next at 8); members stay M2C_FIELD
-   because the derived classes' pads start at 4 */
 class Class_000440B8 {
 public:
+    s32 count;
+    IntrusiveNode8 *head;
     Class_000440B8();
     virtual ~Class_000440B8();
 };
@@ -738,6 +742,12 @@ public:
 /* vtable _ZTV14Class_00044140 is data (vptr = label - 8 + 8) */
 class Class_00044140 {
 public:
+#if FW_VERSION <= 103
+    s32 threadId;
+#else
+    s32 unk4;
+    s32 threadId;
+#endif
     Class_00044140();
     Class_00044140(const char *);
 #if FW_VERSION == 100
@@ -787,6 +797,7 @@ public:
 /* vtable _ZTV14Class_00044158 is data (vptr = label - 8 + 8) */
 class Class_00044158 {
 public:
+    s32 mutexId;
     Class_00044158();
     Class_00044158(const char *);
     virtual ~Class_00044158();
@@ -802,7 +813,6 @@ public:
 
 class Cx_00043A98 : public Class_00044158 {
 public:
-    s32 pad4;
     Cx_000440B8 x8;
     Cx_00043A98() {}
     Cx_00043A98(const char *s) : Class_00044158(s) {}
@@ -814,7 +824,7 @@ class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u8 pad3C[0xC];
     Class_00044158 m48;
-    u8 pad4C[0x74 - 0x4C];
+    u8 pad50[0x74 - 0x50];
     Cx_00043A98 m74;
     virtual ~Class_00043B98();
     virtual void v4();
@@ -831,7 +841,6 @@ public:
     char *base;
     volatile s32 e8, eC, e10, e14;
     Class_00044158 m18;
-    s32 pad1C;
     Cp_paf() {}
     Cp_paf(void *b, u32 n, s32 sz) {
         char *c = (char *)b;
@@ -861,7 +870,6 @@ public:
     u8 pad3C[8];
     struct W8 {
         Class_00044158 b;
-        s32 p;
         W8() {}
         W8(const char *s) : b(s) {}
     };
@@ -888,7 +896,6 @@ public:
     s32 pad40;
     struct W8 {
         Class_00044158 b;
-        s32 p;
         W8() {}
         W8(const char *s) : b(s) {}
     };
@@ -917,7 +924,6 @@ public:
     u8 pad3C[8];
     struct W8 {
         Class_00044158 b;
-        s32 p;
         W8() {}
         W8(const char *s) : b(s) {}
     };
@@ -958,7 +964,15 @@ public:
 struct S40 { s32 w[10]; };
 
 /* the sub-object at Class_00043250::m40 (a state machine driven by func_000375EC etc.) */
-struct Class_00043250_SubSrc { u8 p[0x14]; s32 m14; s32 m18; s32 m1C; };
+struct Class_00043250_SubSrc {
+    s32 m00;
+    s32 m04;
+    s32 m08;
+    u8 p[0x8];
+    s32 m14;
+    s32 m18;
+    s32 m1C;
+};
 class Class_00043250_SubVt {
 public:
     virtual void v0();
@@ -990,7 +1004,7 @@ public:
 struct Class_00043250_Sub {
     u8 pad00[0x44];
     s32 m44;
-    u8 pad48[4];
+    void **m48;
     Class_00043250_SubVt *m4C;
     u8 pad50[8];
     u8 mtx58[8];
@@ -1003,20 +1017,37 @@ struct Class_00043250_Sub {
     volatile s32 m7C;
     volatile u8 m80;
     u8 pad81[7];
+#if FW_VERSION >= 103
+    u8 pad88_103[16];
+#endif
+#if FW_VERSION >= 260
+    u8 pad88_260[8];
+#endif
     Class_00043250_SubSrc *m88;
-    u8 pad8C[0xA4 - 0x8C];
+    u8 pad8C[8];
+    s32 m94;
+    s32 m98;
+    u8 pad9C[0xA4 - 0x9C];
     s32 mA4;
     s32 mA8;
     s32 mAC;
     u8 padB0[0xC8 - 0xB0];
     volatile s32 mC8;
+#if FW_VERSION >= 260
+    u8 padCC[0xD8 - 0xCC - 8];
+#else
     u8 padCC[0xD8 - 0xCC];
+#endif
     volatile s32 mD8;
-    u8 padDC[0xE5 - 0xDC];
+    s32 mDC;
+    u8 padE0[0xE5 - 0xE0];
     volatile u8 mE5;
     u8 padE6[2];
     s32 mE8;
-    u8 padEC[0x20];
+    s32 mEC;
+    u8 padF0[0xC];
+    s32 mFC;
+    u8 pad100[0xC];
     s32 m10C;
     u8 pad110[0x190 - 0x110];
     u8 m190;
@@ -1173,6 +1204,12 @@ public:
 /* vtable _ZTV14Class_00043F98 is data (vptr = label - 8 + 8) */
 class Class_00043F98 {
 public:
+    s32 unk4;
+    void *vptr8;
+    s32 evfId;
+    char *buf;
+    s32 unk14;
+    s32 count;
     virtual ~Class_00043F98();
 };
 #endif
@@ -1235,6 +1272,8 @@ public:
 /* vtable _ZTV14Class_00044780 is data (vptr = label - 8 + 8) */
 class Class_00044780 {
 public:
+    s32 unk4;
+    void *vptr8;
     virtual ~Class_00044780();
 };
 #endif
@@ -1469,6 +1508,7 @@ public:
 /* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */
 class Class_00045238 {
 public:
+    s32 evfId;
     Class_00045238(void *arg1);
     Class_00045238();
     virtual ~Class_00045238();
@@ -1481,9 +1521,7 @@ public:
     u32 m3C;
     u32 m40;
     Class_00044158 m44;
-    s32 pad48;
     Class_00044158 m4C;
-    s32 pad50;
     Class_00045238 m54;
     u8 pad58[0x5C - 0x54 - sizeof(Class_00045238)];
     volatile u8 m5C;
@@ -1511,7 +1549,6 @@ public:
     u8 pad40[0x10];
     volatile s32 f50, f54;
     Class_00044158 m58;
-    s32 pad5C;
     volatile s32 f60, f64, f68, f6C, f70, f74;
     volatile bool f78;
     volatile s32 f7C;
@@ -1802,6 +1839,127 @@ public:
 #define PAF_BASE_SIZE 0x38
 #else
 #define PAF_BASE_SIZE 0x3C
+#endif
+
+typedef struct VideoCmdMsg {
+    s32 unk0;
+    u8 unk4;
+    u8 pad5;
+    u8 unk6;
+    u8 pad7;
+    s32 unk8;
+    u8 unkC;
+    u8 unkD;
+} VideoCmdMsg;
+
+typedef struct VideoThumbWidget {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[4];
+    u8 unk338;
+    u8 pad339[3];
+    s32 unk33C;
+    s8 unk340;
+    u8 pad341[3];
+    s32 unk344;
+} VideoThumbWidget;
+
+typedef struct MnvTitleInfo {
+    const u8 *data;
+    s32 count;
+} MnvTitleInfo;
+
+typedef struct P32 {
+    u8 pad[4];
+    u32 m4;
+    u8 b8;
+} P32;
+
+typedef struct VideoDispRect {
+    u8 pad0[0x4AC + LAYOUT_260_P40];
+    void *unk4AC;
+    s32 mode;
+    u8 pad4B4[0xC];
+    VideoQuad4 rect[4];
+#if FW_VERSION >= 201
+    u8 pad500_201[48 - LAYOUT_260_P40];
+#endif
+    u32 aspect;
+    s32 unk504;
+#if FW_VERSION >= 150
+    s32 unk508;
+#endif
+    s8 flag0;
+    s8 flag1;
+} VideoDispRect;
+
+#ifdef __cplusplus
+typedef struct VideoThumbCtx {
+    u8 pad0[0x14];
+    paf::PhWidget *parent;
+    u8 pad18[0xC + LAYOUT_103_M4];
+    paf::PhWidget *plane;
+} VideoThumbCtx;
+
+typedef struct VideoPlayerCtrl {
+    u8 pad0[8];
+    void **iface08;
+    u8 padC[8];
+    s32 unk14;
+    u8 pad18[8];
+    u8 unk20;
+    u8 pad21[7];
+    s8 unk28;
+    u8 pad29[0xB];
+    u8 unk34;
+    u8 unk35;
+    u8 pad36;
+    u8 unk37;
+    s32 unk38;
+    u8 pad3C[4 + LAYOUT_150_P4];
+    s32 unk40;
+    s8 unk44;
+    u8 pad45[3];
+    s32 unk48;
+    s32 unk4C;
+} VideoPlayerCtrl;
+
+typedef struct VideoOsdCtrl {
+    VideoPluginVt *vt;
+    paf::View *view;
+    s32 unk08;
+    void *page;
+    u8 unk10;
+    u8 pad11[0xF];
+    VideoDispRect *dispRect;
+    VideoPlayerCtrl *player;
+    s32 unk28;
+    VideoStateObj *unk2C;
+    s32 unk30;
+#if FW_VERSION < 260
+    s8 unk34;
+    s8 unk35;
+    s8 unk36;
+    u8 pad37;
+    s32 unk38;
+#else
+    s32 unk38;
+#endif
+} VideoOsdCtrl;
+
+typedef struct VideoPageObj {
+    VideoPluginVt *vt;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    u8 unk10;
+    u8 pad11[3];
+    paf::PhWidget *unk14;
+    u8 pad18[8];
+    paf::PhWidget *unk20;
+    s32 unk24;
+    s32 unk28;
+} VideoPageObj;
 #endif
 
 #ifdef __cplusplus
@@ -2848,7 +3006,11 @@ extern s32 D_00045A60;
 extern u8 D_00045A70;
 extern s32 D_00045A74;
 extern s32 D_00045A78;
+#ifdef __cplusplus
+extern VideoPageObj *D_00045A80;
+#else
 extern void *D_00045A80;
+#endif
 extern void *D_00045A84;
 extern s32 D_00045A88;
 extern s32 D_00045A8C;
@@ -2859,12 +3021,21 @@ extern s32 D_00045AA0;
 extern s32 D_00045AA4;
 extern s32 D_00045AA8;
 extern s32 D_00045AAC;
+#ifdef __cplusplus
+extern VideoPageObj *D_00045AB0;
+#else
 extern void *D_00045AB0;
+#endif
 extern s32 D_00045AB4;
 extern s32 D_00045AB8;
 extern s32 D_00045ABC;
+#ifdef __cplusplus
+extern VideoPageObj *D_00045B00;
+extern VideoOsdCtrl *D_00045B04;
+#else
 extern void *D_00045B00;
 extern s32 D_00045B04;
+#endif
 extern s32 D_00045B40;
 extern s32 D_00045B60;
 extern void *D_00045B78;
@@ -2959,11 +3130,11 @@ s32 _ZN14Class_00043250D1Ev(s32);
 s32 _ZN14Class_00043A60D0Ev(s32);
 void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
-void func_0002BA54(void *arg0);
-void func_0002BA6C(void *arg0);
-void func_0002BA84(void *arg0);
+void func_0002BA54(IntrusiveListHead *arg0);
+void func_0002BA6C(IntrusiveListHead *arg0);
+void func_0002BA84(IntrusiveListHead *arg0);
 void func_0002BB34(void *arg0);
-void _ZN14Class_000440B8D1Ev(void *arg0);
+void _ZN14Class_000440B8D1Ev(IntrusiveListHead *arg0);
 s32 _ZN14Class_00044158D2Ev(s32 arg0);
 s32 _ZN14Class_00044EB8D0Ev(s32);
 s32 _ZN16Class_00043250_2D0Ev(s32);
@@ -2997,10 +3168,10 @@ void func_0000057C(void);
 void func_00000588(M2C_UNK **arg0);
 extern "C" void func_000006E0(s32 a, s32 *b);
 void func_00000730(void *);
-void func_00000848(void *arg0);
-void func_000008FC(void *arg0);
+void func_00000848(VideoStateObj *arg0);
+void func_000008FC(VideoStateObj *arg0);
 s32 func_00000910(VideoStateObj *arg0);
-void func_0000096C(void *arg0);
+void func_0000096C(VideoStateObj *arg0);
 void func_000009B0(void);
 #if FW_VERSION != 100
 s32 func_00000A38(s32);
@@ -3014,7 +3185,7 @@ void func_00000DF8(void);
 void func_00000F04(paf::PhHandler *arg0);
 void func_00000F6C(void);
 s32 func_00000FA4(s32 arg0);
-s32 func_00001008(void *arg0);
+s32 func_00001008(VideoStateObj *arg0);
 s32 func_00001060(s32);
 void func_00001094(s32, s32);
 void func_00001104(s32 **arg0);
@@ -3060,11 +3231,11 @@ void func_00001C30(void);
 void func_00001C70(s32 arg0, s32 arg1);
 void func_00001C94(void);
 #if FW_VERSION == 100
-void func_00001CD4(void *arg0, s32 arg1, s32 arg2);
+void func_00001CD4(VideoStateObj *arg0, s32 arg1, s32 arg2);
 #else
-void func_00001CD4(void *arg0);
+void func_00001CD4(VideoStateObj *arg0);
 #endif
-void func_00001D04(void *arg0, s32 arg1, s32 arg2);
+void func_00001D04(VideoStateObj *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_00001D38(s32, s32, s32);
 s32 func_00001F04(s32 arg0);
 void func_00002084(paf::PhAppear *arg0);
@@ -3139,14 +3310,14 @@ void *func_000097A4(void **arg0);
 void func_000098C8(void);
 void func_00009C0C(s32 **arg0);
 void func_00009C5C(s32 **arg0);
-void func_00009E84(void *arg0, s32 arg1);
-void func_00009E8C(void *arg0, s32 arg1);
+void func_00009E84(VideoThumbWidget *arg0, s32 arg1);
+void func_00009E8C(VideoThumbWidget *arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00009EA4(void *, u32, u32, u32);
 #else
 s32 func_00009EA4(s32);
 #endif
-s32 func_0000A21C(void *arg0);
+s32 func_0000A21C(VideoThumbWidget *arg0);
 void func_0000A340(s32 **arg0);
 void func_0000A350(s32 **arg0);
 s32 func_0000A3A4(void);
@@ -3167,17 +3338,21 @@ void func_0000B73C(void);
 void func_0000B744(s32);
 void func_0000B7E0(s32 arg0);
 void func_0000B7FC(s32 arg0);
-void func_0000B8D0(void *arg0, s32 arg1);
+void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1);
 void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1);
 s32 func_0000BDA0(s32);
 void func_0000BDFC(s32 arg0, s32 arg1);
 s32 func_0000BE4C(s32, s32, s32);
 s32 func_0000BF00(s32 arg0);
-void func_0000C38C(void *arg0);
-void func_0000C3CC(void *arg0);
-s32 func_0000C6DC(void *arg0, s32 *arg1);
-void func_0000C780(void *arg0, s32 arg1);
-s32 func_0000C7A0(void *arg0);
+#ifdef __cplusplus
+void func_0000C38C(VideoPlayerCtrl *arg0);
+void func_0000C3CC(VideoPlayerCtrl *arg0);
+#endif
+s32 func_0000C6DC(VideoStateObj *arg0, s32 * arg1);
+void func_0000C780(VideoStateObj *arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0000C7A0(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000CA70(s32, s32);
 s32 func_0000CE60(s32, M2C_UNK);
 s32 func_0000CFB0(s32, u8);
@@ -3187,12 +3362,14 @@ s32 func_0000D30C(s32 *arg0);
 s32 func_0000D348(s32 *arg0);
 s32 func_0000D384(s32 *arg0);
 s32 func_0000D3C0(s32 *arg0);
-s32 func_0000D3FC(void *arg0);
+s32 func_0000D3FC(VideoStateObj *arg0);
 void func_0000D464(s32 arg0, s32 arg1);
 s32 func_0000D484(s32 arg0);
 s32 func_0000D48C(s32 self);
 s32 func_0000D4C8(s32 self);
-void func_0000D56C(void *arg0);
+#ifdef __cplusplus
+void func_0000D56C(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000D650(s32 arg0);
 #if FW_VERSION == 100
 void func_0000D6FC(s32);
@@ -3200,26 +3377,32 @@ void func_0000D6FC(s32);
 s32 func_0000D6FC(s32);
 #endif
 s32 func_0000D7FC(s32);
-void func_0000D8C0(void *arg0);
-void func_0000D8CC(void *arg0);
-void func_0000D8D4(void *arg0);
+#ifdef __cplusplus
+void func_0000D8C0(VideoPlayerCtrl *arg0);
+void func_0000D8CC(VideoPlayerCtrl *arg0);
+#endif
+void func_0000D8D4(VideoStateObj *arg0);
 void func_0000D980(void **, M2C_UNK);
 void func_0000DBAC(s32, M2C_UNK);
 void func_0000DDF8(s32, s32);
-void func_0000DFF0(void *arg0);
+void func_0000DFF0(VideoStateObj *arg0);
 void func_0000E02C(s32);
 void func_0000E170(s32);
 s32 func_0000E2B4(s32, s32, s32);
 s32 func_0000E3B0(s32, s32, s32, s32);
 s32 func_0000E420(s32, s32, s32);
-void func_0000E62C(void *arg0);
-void func_0000E770(void *arg0);
+#ifdef __cplusplus
+void func_0000E62C(VideoPlayerCtrl *arg0);
+void func_0000E770(VideoPlayerCtrl *arg0);
+#endif
 s32 func_0000E84C(s32);
 s32 func_0000E8E8(s32 arg0);
-s32 func_0000E92C(void *arg0);
+s32 func_0000E92C(VideoStateObj *arg0);
 void func_0000E9D0(s32 a0, s32 a1);
 void func_0000EA48(s32, s32);
-u8 func_0000EAAC(void *arg0);
+#ifdef __cplusplus
+u8 func_0000EAAC(VideoPlayerCtrl *arg0);
+#endif
 extern "C" void func_0000EB68(u8 *a);
 s32 func_0000EC0C(s32 arg0);
 s32 func_0000EC50(s32 arg0, s32 arg1);
@@ -3228,12 +3411,14 @@ s32 func_0000ECF8(VideoStateObj *arg0);
 s32 func_0000ED38(s32 arg0);
 s32 func_0000ED7C(s32 arg0);
 s32 func_0000EDAC(VideoStateObj *arg0);
-u8 func_0000EDC0(void *arg0);
-u8 func_0000EDC8(void *arg0);
-u8 func_0000EDD0(void *arg0);
+#ifdef __cplusplus
+u8 func_0000EDC0(VideoPlayerCtrl *arg0);
+u8 func_0000EDC8(VideoPlayerCtrl *arg0);
+u8 func_0000EDD0(VideoPlayerCtrl *arg0);
+#endif
 void func_0000F420(s32 arg0);
-s32 func_0000F5B8(void *arg0);
-void func_0000F5C0(void *arg0);
+s32 func_0000F5B8(VideoStateObj *arg0);
+void func_0000F5C0(VideoStateObj *arg0);
 void func_0000FA94(s32 arg0, s32 arg1, s32 arg2);
 void func_0000FAB0(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void *func_0000FB7C(void);
@@ -3294,8 +3479,10 @@ void func_00011BDC(s32 arg0);
 s32 func_00011C64(VideoStateObj *arg0);
 void func_00011CA8(void);
 s32 func_00011DE8(s32 arg0);
-s32 func_00012394(s32 arg0);
-void func_00012934(s32 arg0, VideoStateObj *arg1, void * arg2);
+#ifdef __cplusplus
+s32 func_00012394(VideoOsdCtrl *arg0);
+void func_00012934(s32 arg0, VideoStateObj *arg1, VideoOsdCtrl *arg2);
+#endif
 #if FW_VERSION == 100
 void func_00012BF4(s32 obj, s32 arg1);
 #else
@@ -3350,7 +3537,7 @@ void func_00015014(s32, s32, s32);
 #if FW_VERSION == 100
 void func_0001518C(s32, s32);
 #endif
-void func_000152E8(void *arg0, u32 arg1);
+void func_000152E8(VideoStateObj *arg0, u32 arg1);
 s32 func_00015334(s32, u32, s32, s32, s32);
 void func_000153F8(void *, s32);
 #if FW_VERSION == 100
@@ -3363,7 +3550,7 @@ M2C_UNK func_000156E0(s32, s32, void *, M2C_UNK);
 M2C_UNK func_00015824(s32, s32, void *, M2C_UNK);
 #endif
 void func_00015934(s32 arg0);
-M2C_UNK func_00015950(s32, s32, void *, M2C_UNK);
+M2C_UNK func_00015950( s32,  s32, VideoStateObj *,  M2C_UNK);
 void func_00015B74(s32 arg0);
 #if FW_VERSION == 100
 void func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
@@ -3378,15 +3565,15 @@ M2C_UNK func_00015D6C(s32, s32, M2C_UNK, M2C_UNK);
 void func_00015E88(s32, s32, M2C_UNK, M2C_UNK);
 s32 func_00015F14(s32);
 s32 func_00015FE8(s32);
-void func_00016384(void *arg0, s32 arg1, void *arg2);
+void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2);
 void func_00016418(s32 arg0, s32 arg1, s32 arg2);
-void func_000164DC(s32 arg0, void *arg1, M2C_UNK arg2);
-void func_00016530(s32 arg0, void *arg1, M2C_UNK arg2);
+void func_000164DC(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
+void func_00016530(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_00016584(s32 arg0);
 void func_000165A0(s32 arg0);
 s32 func_000165BC(s32);
-void func_00016680(s32 arg0, void *arg1, M2C_UNK arg2);
-void func_000166D4(s32 arg0, void *arg1, M2C_UNK arg2);
+void func_00016680(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
+void func_000166D4(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_00016728(s32 arg0, s32 arg1, s32 arg2);
 void func_00016770(s32 arg0, s32 arg1, s32 arg2);
 void func_000167B8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
@@ -3461,7 +3648,7 @@ void func_00018000(s32 arg0);
 void func_0001801C(s32 arg0);
 void func_00018038(VideoStateObj *arg0);
 void func_000180A0(void);
-s32 func_00018398(void *arg0);
+s32 func_00018398(VideoCallbackTable *arg0);
 s32 func_000183E0(void *, M2C_UNK);
 M2C_UNK func_00018454(void *, M2C_UNK, M2C_UNK);
 void func_000187D4(void *arg0);
@@ -3484,16 +3671,16 @@ s32 func_0001A0B8(s32, s32);
 void func_0001A514(s32 *a, s32 *b);
 void func_0001A520(s32 *arg0, s32 *arg1);
 #if FW_VERSION == 100
-s32 func_0001AECC(s32 *arg0, void *arg1);
-s32 func_0001AEF0(void *arg0, void *arg1);
+s32 func_0001AECC(s32 *arg0, VideoStateObj *arg1);
+s32 func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1);
 s32 func_0001AF18(void *arg0, void *arg1);
-s32 func_0001AF38(s32 arg0, void *arg1);
-s32 func_0001AFC4(s32 arg0, void *arg1);
+s32 func_0001AF38(s32 arg0, VideoStateObj *arg1);
+s32 func_0001AFC4(s32 arg0, VideoStateObj *arg1);
 #else
-void func_0001AECC(s32 *arg0, void *arg1);
-void func_0001AEF0(void *arg0, void *arg1);
-void func_0001AF38(s32 arg0, void *arg1);
-void func_0001AFC4(s32 arg0, void *arg1);
+void func_0001AECC(VideoCmdMsg *arg0, VideoStateObj *arg1);
+void func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1);
+void func_0001AF38(s32 arg0, VideoStateObj *arg1);
+void func_0001AFC4(s32 arg0, VideoStateObj *arg1);
 #endif
 void func_0001CA60(s32 arg0);
 void func_0001CA7C(s32 arg0);
@@ -3743,10 +3930,10 @@ s32 func_00021670(s32 arg0);
 void func_00021678(s32 arg0);
 s32 func_0002185C(s32, s32);
 s32 func_000219D8(s32, s32);
-s32 func_00021A54(void *arg0, s32 arg1);
+s32 func_00021A54(Mp4StreamCtx *arg0, s32 arg1);
 void func_00021AEC(Mp4StreamCtx *arg0, s32 * arg1);
 s32 func_00021B08(s32 arg0, s32 *arg1);
-void func_00021B3C(void *arg0, s32 *arg1);
+void func_00021B3C(Mp4StreamCtx *arg0, s32 * arg1);
 s32 func_00021B98(s32 arg0, s32 arg1);
 s32 func_00021BC0(void *arg0, s32 arg1);
 s32 func_00021BCC(Mp4StreamCtx *arg0, s32 arg1);
@@ -3769,26 +3956,26 @@ void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1);
 void func_00022098(VideoStateObj *a);
 void func_000220C0(Mp4StreamCtx *arg0);
 #if FW_VERSION == 100
-void func_000220E8(void *arg0, s32 arg1);
+void func_000220E8(Mp4StreamCtx *arg0, s32 arg1);
 #else
-void func_000220E8(void *arg0);
+void func_000220E8(Mp4StreamCtx *arg0);
 #endif
-void func_00022110(void *arg0, s32 arg1, s32 arg2);
+void func_00022110(Mp4StreamCtx *arg0, s32 arg1, s32 arg2);
 s32 func_0002217C(s32, s32);
-void func_000221DC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_000221DC(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00022294(s32, s32);
 s32 func_00022340(s32);
-void func_00022548(void *arg0, s32 arg1);
+void func_00022548(Mp4StreamCtx *arg0, s32 arg1);
 s32 func_0002258C(s32 arg0);
 s32 func_000225EC(s32 arg0, s32 arg1);
 s32 func_000226D0(s32, s32);
-void func_000226EC(void *arg0, s32 arg1);
-void func_000228B0(void *arg0, s32 arg1);
+void func_000226EC(Mp4StreamCtx *arg0, s32 arg1);
+void func_000228B0(Mp4StreamCtx *arg0, s32 arg1);
 s32 func_000228E8(s32, s32);
-void func_00022A54(void *arg0);
+void func_00022A54(Mp4StreamCtx *arg0);
 s32 func_00022B38(s32, s32, s32);
 void func_00022BA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00022BF0(void *arg0, s32 arg1, s32 arg2);
+void func_00022BF0(Mp4StreamCtx *arg0, s32 arg1, s32 arg2);
 void func_00022EC4(Mp4StreamCtx *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00023000(Mp4StreamCtx *a0, s32 a1, s32 a2);
@@ -3828,7 +4015,7 @@ void func_00023778(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_000237A0(Mp4StreamCtx *arg0);
 void func_000237CC(Mp4StreamCtx *arg0);
 void func_000237D0(s32 arg0);
-s32 func_000237F4(void *arg0, s32 arg1);
+s32 func_000237F4(Mp4StreamCtx *arg0, s32 arg1);
 void func_00023808(s32 arg0);
 void func_00023824(s32 arg0);
 void func_00023890(s32 arg0, s32 arg1, s32 arg2);
@@ -3953,7 +4140,7 @@ void func_00025150(VideoStateObj *arg0, s32 arg1);
 #else
 s32 func_00025150(VideoStateObj *arg0, s32 arg1);
 #endif
-s32 func_000251C8(void *arg0);
+s32 func_000251C8(VideoStateObj *arg0);
 #if FW_VERSION == 100
 s32 func_000251D0(void *arg0, s32 arg1);
 #else
@@ -3985,7 +4172,7 @@ s32 func_000254FC(s32 arg0);
 s32 func_00025518(s32, u32, void *);
 #endif
 s32 func_000255B0(s32, s32, s32);
-void func_00025670(void *arg0);
+void func_00025670(VideoStateObj *arg0);
 s32 func_000256C0(VecHeader *arg0);
 s32 func_00025764(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_00025788(s32 a0, s32 a1, s32 a2);
@@ -3994,15 +4181,15 @@ s32 func_000257E4(s32, s32);
 #else
 s32 func_000257E4(s32);
 #endif
-void func_00025B40(void *arg0, s32 *arg1);
-s32 func_00025B5C(s32 arg0);
-s32 func_00025B68(s32 arg0);
+void func_00025B40(VideoStateObj *arg0, s32 * arg1);
+s32 func_00025B5C(Mp4DemuxWrap *arg0);
+s32 func_00025B68(Mp4DemuxWrap *arg0);
 s32 func_00025C0C(void *a);
-s32 func_00025CAC(s32 arg0);
-s32 func_00025CB8(s32 arg0);
-s32 func_00025CC4(void *arg0);
-s32 func_00025CD4(s32 arg0);
-s32 func_00025CE4(s32 arg0);
+s32 func_00025CAC(VideoStateObj *arg0);
+s32 func_00025CB8(Mp4DemuxWrap *arg0);
+s32 func_00025CC4(Mp4DemuxWrap *arg0);
+s32 func_00025CD4(Mp4DemuxWrap *arg0);
+s32 func_00025CE4(Mp4DemuxWrap *arg0);
 s32 func_00025CF4(s32, s32);
 void func_00025D24(s32 arg0);
 s32 func_00025D94(s32, s32, s32, s32);
@@ -4014,7 +4201,7 @@ s32 func_00025F44(s32 arg0, s32 arg1);
 void func_00025F8C(VecHeader *arg0);
 void func_00025FC8(VecHeader *arg0);
 s32 func_00026004(s32);
-s32 func_000260F8(void *arg0);
+s32 func_000260F8(VideoStateObj *arg0);
 s32 func_00026100(s32 *arg0, u8 *arg1);
 s32 func_00026164(s32 arg0, s32 arg1);
 s32 func_00026194(s32 arg0);
@@ -4034,7 +4221,7 @@ s32 func_0002657C(s32, s32, s32, s32, s32);
 s32 func_000265BC(void);
 s32 func_000265C4(void);
 void func_000265E0(Mp4StreamCtx *arg0, s32 arg1);
-s32 func_00026698(void *arg0, s32 arg1);
+s32 func_00026698(VideoStateObj *arg0, s32 arg1);
 s32 func_000266A4(s32, s32);
 s32 func_000266B0(s32);
 s32 func_000266E0(s32);
@@ -4042,9 +4229,13 @@ s32 func_00026734(Mp4StreamCtx *arg0, s32 arg1);
 s32 func_00026738(void *arg0, u32 arg1);
 void *func_00026750(s32 **arg0, s32 arg1);
 extern "C" void **func_000267A0(u8 *l, s32 i);
-s32 func_000267E8(void *arg0);
-void func_000267F4(s32 arg0);
-s32 func_00026800(s32 arg0);
+#if FW_VERSION == 100
+void func_000267E8(VideoStateObj *arg0);
+#else
+s32 func_000267E8(VideoStateObj *arg0);
+#endif
+void func_000267F4(VideoStateObj *arg0);
+s32 func_00026800(VideoStateObj *arg0);
 s32 func_00026878(s32 *arg0);
 s32 func_00026880(s32 arg0, s32 arg1);
 void func_000268B8(void *arg0);
@@ -4074,7 +4265,7 @@ void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00027168(u8 *a);
 s32 func_000271E8(void *arg0);
 s32 func_0002722C(s32, s32);
-s32 func_000272A4(void *arg0, s32 arg1);
+s32 func_000272A4(VideoStateObj *arg0, s32 arg1);
 void func_00027344_v260(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00027500(s32);
 void func_00027504(s32 arg0);
@@ -4096,7 +4287,7 @@ s32 func_00027E74(s32, s32, s32, s32);
 s32 func_00027F20(s32);
 s32 func_00027F80(void *arg0);
 void func_00027FF8(VideoStateObj *arg0);
-s32 func_0002803C(void *arg0, s32 arg1);
+s32 func_0002803C(VideoStateObj *arg0, s32 arg1);
 s32 func_00028050(void *arg0, void *arg1);
 s32 func_0002808C(s32);
 s32 func_00028198(s32, s32);
@@ -4125,10 +4316,10 @@ void func_0002908C(s32 arg0);
 void func_000290A8(s32 arg0);
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000290E0(s32, s32);
-void func_000290E8(s32 arg0);
+void func_000290E8(Mp4PlaylistEntry *arg0);
 s32 func_000290F0(VideoStateObj *arg0, s32 arg1);
 s32 func_000290F4(s32);
-void func_000291A0(s32 arg0);
+void func_000291A0(Mp4PlaylistEntry *arg0);
 void func_00029258(s32 arg0, s32 arg1);
 void func_00029278(void);
 void func_00029280(void);
@@ -4139,7 +4330,7 @@ void func_00029408(s32 arg0);
 s32 func_00029434(s32);
 s32 func_000294E0(s32 *a);
 s32 func_0002951C(s32);
-s32 func_00029630(s32 arg0);
+s32 func_00029630(Mp4PlaylistMgr *arg0);
 s32 func_000297E4(s32);
 void func_00029850(void *arg0);
 s32 func_00029870(s32);
@@ -4148,11 +4339,11 @@ void func_00029904(s32 arg0);
 void func_00029910_v150(void *arg0);
 s32 func_000299C0(s32);
 s32 func_00029AB8(s32);
-s32 func_00029B38(s32 arg0);
+s32 func_00029B38(Mp4PlaylistMgr *arg0);
 void func_00029BB8(s32 arg0);
 void func_00029BF8(s32 arg0);
 void func_00029C38(s32 arg0);
-void func_00029D74(s32 arg0);
+void func_00029D74(Mp4PlaylistSub *arg0);
 s32 func_00029DB0(s32, s32, s32, s32);
 s32 func_00029DDC(s32);
 s32 func_00029E44(s32 arg0, s32 *arg1);
@@ -4162,12 +4353,12 @@ void func_00029E9C(void);
 void func_00029EA4(void);
 s32 func_00029F40(s32 *a);
 s32 func_0002A014(VideoStateObj *arg0, s32 arg1);
-s32 func_0002A050(s32 arg0);
+s32 func_0002A050(Mp4PlaylistObj *arg0);
 void func_0002A0D8(s32 arg0);
 void func_0002A0E4(s32 arg0);
 void func_0002A108(s32 arg0);
 void func_0002A138(s32 arg0);
-s32 func_0002A20C(void *arg0, u32 arg1);
+s32 func_0002A20C(Mp4PlaylistObj *arg0, u32 arg1);
 void func_0002A65C(s32 **arg0);
 M2C_UNK func_0002A66C(s32 **, s32);
 void func_0002A734(s32 arg0);
@@ -4178,7 +4369,7 @@ s32 func_0002A77C(void);
 void *func_0002A7C0(void *arg0, s32 arg1);
 void func_0002A80C(VideoStateObj *arg0, s32 arg1);
 s32 func_0002A810(void *, s32);
-void func_0002A858(s32 *arg0, void *arg1);
+void func_0002A858(s32 *arg0, const u8 *arg1);
 s32 func_0002A8BC(s32);
 s32 func_0002A960(VideoStateObj *arg0, s32 arg1);
 s32 func_0002A964(s32 arg0);
@@ -4190,7 +4381,7 @@ s32 func_0002A98C(s32 arg0);
 void func_0002A9A4(s32 **arg0);
 s32 func_0002A9B4(s32 arg0);
 void func_0002A9CC(s32 **arg0);
-void func_0002A9DC(void *arg0);
+void func_0002A9DC(IntrusiveListHead *arg0);
 s32 func_0002A9F8(s32);
 s32 func_0002AA78(void);
 void func_0002AA7C(s32 arg0);
@@ -4219,7 +4410,7 @@ void func_0002B278(s32 arg0);
 void func_0002B294(s32 arg0);
 void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2);
 void func_0002B2CC(VideoStateObj *arg0, s32 arg1);
-void func_0002B318(s32 *arg0, void *arg1);
+void func_0002B318(s32 *arg0, const u8 *arg1);
 M2C_UNK func_0002B36C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0002B40C(s32 arg0, s32 arg1);
 void func_0002B42C(void);
@@ -4256,7 +4447,7 @@ s32 func_0002C310(s32 *a);
 void func_0002C334(VideoStateObj *arg0);
 s32 func_0002C358(s32 *arg0);
 s32 func_0002C390(s32 *arg0);
-s32 func_0002C3C8(void *arg0, s32 arg1);
+s32 func_0002C3C8(VideoStateObj *arg0, s32 arg1);
 s32 func_0002C3E8(void);
 s32 func_0002C3F0(s32 arg0, s32 arg1);
 void func_0002C410(void *arg0);
@@ -4265,8 +4456,8 @@ void func_0002C480(void *arg0);
 void func_0002C4B8(void *arg0);
 void func_0002C4F0(void *arg0);
 void func_0002C53C(void *arg0);
-void func_0002C600(s32 arg0);
-void func_0002C61C(s32 arg0);
+void func_0002C600(VideoStateObj *arg0);
+void func_0002C61C(VideoStateObj *arg0);
 void func_0002C638(M2C_UNK **arg0);
 s32 func_0002C660(s32 arg0);
 void func_0002C688(...);
@@ -4336,13 +4527,13 @@ s32 func_0002DFC8(s32 *arg0);
 void func_0002E020(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0002E03C(s32 *arg0);
 void func_0002E058(s32 *arg0);
-void func_0002E0A8(void *arg0, s32 arg1);
-void func_0002E0F4(s32 *arg0, void *arg1);
+void func_0002E0A8(VideoStateObj *arg0, s32 arg1);
+void func_0002E0F4(s32 *arg0, const u8 *arg1);
 s32 func_0002E110(s32 arg0);
 s32 func_0002E304(s32 arg0);
-s32 func_0002E344(s32 *arg0, s32 arg1);
-s32 func_0002E3B8(s32 *arg0, void *arg1);
-s32 func_0002E3F8(void *arg0, s32 *arg1);
+s32 func_0002E344(u8 **arg0, u8 *arg1);
+s32 func_0002E3B8(s32 *arg0, char *arg1);
+s32 func_0002E3F8(VideoStateObj *arg0, s32 * arg1);
 void func_0002E538(void *arg0);
 s32 func_0002E56C(s32 *arg0);
 void func_0002E578(void *arg0);
@@ -4354,17 +4545,17 @@ void func_0002E638(void *arg0);
 void func_0002E660(void *arg0);
 void func_0002E688(void *arg0);
 s32 func_0002E6CC(s32 *arg0, s32 *arg1);
-s32 func_0002E758(void *arg0, u32 arg1);
+s32 func_0002E758(VideoStateObj *arg0, u32 arg1);
 s32 func_0002E778(VideoStateObj *arg0, s32 arg1);
-s32 func_0002EA60(s32 *arg0, void *arg1);
+s32 func_0002EA60(s32 *arg0, char *arg1);
 s32 func_0002EAA0(s32 *arg0);
 s32 func_0002EAE0(void ** arg0, VideoStateObj *arg1);
-s32 func_0002EB28(s32 *arg0, void *arg1);
+s32 func_0002EB28(s32 *arg0, MnvTitleInfo *arg1);
 s32 func_0002EB70(s32 *arg0, void *arg1);
-s32 func_0002EBC0(void *arg0, s32 *arg1);
+s32 func_0002EBC0(VideoStateObj *arg0, s32 * arg1);
 s32 func_0002EE38(s32 *arg0, s32 *arg1);
 s32 func_0002EFB8(s32 arg0);
-s32 func_0002F224(void *arg0, s32 arg1);
+s32 func_0002F224(VideoStateObj *arg0, s32 arg1);
 void func_0002F2AC(s32 arg0);
 s32 func_0002F2C8(s32 arg0);
 s32 func_0002F2E0(s32 arg0);
@@ -4464,22 +4655,22 @@ void func_00032388(void);
 void func_000323D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00032AE0(s32 **arg0);
 void func_00032B30(s32 **arg0);
-void func_00032BF4(s32 arg0, void *arg1);
+void func_00032BF4(s32 arg0, P32 *arg1);
 s32 func_00033920(void);
 s32 func_00033A8C(void);
-void func_00033AA0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
+void func_00033AA0(VideoDispRect *arg0, VideoQuad4 *arg1, VideoQuad4 *arg2, VideoQuad4 *arg3, VideoQuad4 *arg4);
 s32 func_00033AAC(void);
 s32 func_00033AB4(VideoStateObj *arg0);
-void func_00033B80(void *arg0, u32 arg1);
+void func_00033B80(VideoDispRect *arg0, u32 arg1);
 #if FW_VERSION == 100
-void func_00033BAC(void *arg0, s32 arg1);
+void func_00033BAC(VideoDispRect *arg0, s32 arg1);
 #else
-void func_00033BAC(void *arg0, s32 arg1, s32 arg2);
+void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2);
 #endif
-void func_00033BCC(void *arg0, s8 arg1);
-void func_00033BF4(void *arg0, s8 arg1);
+void func_00033BCC(VideoDispRect *arg0, s8 arg1);
+void func_00033BF4(VideoDispRect *arg0, s8 arg1);
 void func_00033C20(void *, s32, s32);
-s32 func_00033DA4(s32 arg0);
+s32 func_00033DA4(VideoDispRect *arg0);
 s32 func_00033EE0(s32, s32);
 void func_00033F68(void);
 s32 func_00033FB4(void);
@@ -4499,9 +4690,11 @@ s32 func_00034610(s32 arg0);
 void func_000346C4(s32 arg0, s32 arg1);
 void func_000347C8(s32 **arg0);
 void func_0003487C(s32 **arg0);
-void func_00034938(void *arg0);
+#ifdef __cplusplus
+void func_00034938(VideoThumbCtx *arg0);
 void func_00034998(void);
-s32 func_000349A0(void *arg0);
+s32 func_000349A0(VideoThumbCtx *arg0);
+#endif
 s32 func_00034BB8(s32 arg0);
 void func_00034C1C(s32 *a, s32 b);
 void func_00034C5C(s32 *a, s32 b);
@@ -4533,7 +4726,7 @@ void func_00036164(s32 arg0);
 void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00036384(void *arg0);
 s32 func_00036410(VideoStateObj *arg0);
-s32 func_000365B8(void *arg0);
+s32 func_000365B8(VideoStateObj *arg0);
 s32 func_000365C8(volatile s32 *arg0);
 s32 func_000365E0(s32, s32);
 void func_00036790(s32, s32);
@@ -4553,20 +4746,22 @@ void func_000371C8(s32, s32, s32, s32);
 #else
 s32 func_000371C8(s32, s32, s32);
 #endif
-s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3);
-s32 func_000378D4(void *arg0);
-s32 func_000378F0(void *arg0);
-s32 func_00037A34(void *arg0, s32 *arg1);
+#ifdef __cplusplus
+s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3);
+s32 func_000378D4(Class_00043250_Sub *arg0);
+s32 func_000378F0(Class_00043250_Sub *arg0);
+s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1);
+#endif
 s32 func_00037A4C(u8 *a);
 s32 func_00037A98(s32, s32);
 void func_000381FC(s32 **arg0);
 s32 func_00038384(s32 *a0);
 s32 func_000383E0(s32 arg0, s32 arg1);
-s32 func_0003840C(void *arg0, s32 arg1);
+s32 func_0003840C(VideoStateObj *arg0, s32 arg1);
 s32 func_00038418(s32 arg0, s32 arg1);
 s32 func_00038444(s32 arg0, s32 arg1);
-s32 func_00038470(void *arg0, s32 arg1);
-s32 func_0003847C(void *arg0, s32 arg1);
+s32 func_00038470(VideoStateObj *arg0, s32 arg1);
+s32 func_0003847C(VideoStateObj *arg0, s32 arg1);
 s32 func_00038488(void *, s32, M2C_UNK, M2C_UNK);
 void func_00038E2C(s32 arg0);
 void func_00038E48(s32 arg0);
@@ -4595,7 +4790,7 @@ s32 func_0003AA24(void *arg0, s32 arg1);
 s32 func_0003AFE8(VideoStateObj *arg0, s32 arg1);
 s32 func_0003AFF4(VideoStateObj *arg0, s32 arg1);
 s32 func_0003B000(VideoStateObj *arg0, s32 arg1);
-s32 func_0003B37C(void *arg0, s32 arg1);
+s32 func_0003B37C(VideoStateObj *arg0, s32 arg1);
 s32 func_0003B388(VideoStateObj *arg0, s32 arg1);
 s32 func_0003B950(s32, s32);
 s32 func_0003C52C(VideoStateObj *arg0, s32 arg1);
@@ -4635,9 +4830,9 @@ s32 func_0003E6CC(void);
 s32 func_0003E6D4(void);
 s32 func_0003E798(s32);
 void func_0003EA2C(s32 arg0);
-void func_0003EA90(void *arg0);
+void func_0003EA90(VideoMainObj *arg0);
 s32 func_0003EAEC(s32, s32);
-s32 func_0003ECCC(void *arg0, s32 arg1);
+s32 func_0003ECCC(VideoStateObj *arg0, s32 arg1);
 s32 func_0003ED94(void *arg0, s32 arg1);
 void func_0003EF44(void *arg0);
 void func_0003EF84(void *arg0);
@@ -4646,8 +4841,8 @@ void func_0003F004(void *arg0, void *arg1);
 void func_0003F044(void *arg0);
 void func_0003F06C(void *arg0);
 void func_0003F094(void *arg0);
-s32 func_0003F110(void *arg0, u32 arg1);
-s32 func_0003F130(void *arg0, s32 arg1);
+s32 func_0003F110(VideoStateObj *arg0, u32 arg1);
+s32 func_0003F130(VideoStateObj *arg0, s32 arg1);
 s32 func_0003F154(s32 arg0);
 s32 func_0003F1E0(s32 arg0, s32 *arg1);
 void func_0003F344(VideoStateObj *arg0, VideoQuad4 *arg1);
@@ -4764,7 +4959,7 @@ extern "C" void func_00012B54(s32, s32 *);
 extern "C" s32 sceMpegbase_AC9E717E(s32, s32);
 extern u8 D_00045968[];
 
-extern "C" s32 func_00037A34(void *, s32 *);
+extern "C" s32 func_00037A34(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000227C4(s32 *, s32, s32, u8 *);
 extern "C" s32 func_00022714(s32 *, s32, u8 *);
 
@@ -4831,8 +5026,6 @@ struct VObj1FF50 {
     virtual s32 v24();
 };
 struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; };
-struct PsLN { s32 v; PsLN *next; };
-struct PsLL { s32 p0; s32 count; PsLN *head; };
 #endif
 
 /* a view-page controller: lazily opens its page (view/page) and activates it */

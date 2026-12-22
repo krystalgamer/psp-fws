@@ -13,27 +13,26 @@ void func_0001001C(void) {
     vsh::OptionMenu::Hide();
 }
 
-void func_00010038(void *arg0, paf::View *view, const char *page, const char *name) {
+void func_00010038(SuOptionMenu *arg0, paf::View * view, const char * page, const char * name) {
     vsh::OptionMenu::Close(view, page, name);
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    arg0->isOpen = 0;
 }
 
-u8 func_00010070(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+u8 func_00010070(SuOptionMenu *arg0) {
+    return arg0->isOpen;
 }
 
 #if FW_VERSION == 100
-s32 func_00010078(s32 arg0) {
-    SuArrM *a = (SuArrM *) arg0;
-    if (a->data != 0) {
-        s32 i = a->count - 1;
+s32 func_00010078(SuArrM *arg0) {
+    if (arg0->data != 0) {
+        s32 i = arg0->count - 1;
         if (i < 0) {
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         } else {
-            for (i = a->count - 1; i >= 0; i--) {
-                a->data[i].~SuMem_00000464();
+            for (i = arg0->count - 1; i >= 0; i--) {
+                arg0->data[i].~SuMem_00000464();
             }
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         }
     }
 }
@@ -42,20 +41,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010078);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000100F4(s32 arg0) {
-    SuArrM *a = (SuArrM *) arg0;
-    if (a->data != 0) {
-        if (a->count <= 0) {
-            sce_paf_private_free2(a->data);
+s32 func_000100F4(SuArrM *arg0) {
+    if (arg0->data != 0) {
+        if (arg0->count <= 0) {
+            sce_paf_private_free2(arg0->data);
         } else {
-            for (s32 i = 0; i < a->count; i++) {
-                a->data[i].~SuMem_00000464();
+            for (s32 i = 0; i < arg0->count; i++) {
+                arg0->data[i].~SuMem_00000464();
             }
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         }
-        a->data = 0;
-        a->count = 0;
-        a->capacity = 0;
+        arg0->data = 0;
+        arg0->count = 0;
+        arg0->capacity = 0;
     }
 }
 #else
@@ -202,7 +200,7 @@ extern "C" s32 func_00010654(void *self_p, s32 arg1, s32 arg2) {
     self->cb[1] = (void *)func_0000B834;
     self->cb[2] = (void *)func_0000B850;
     self->cb[3] = (void *)sce_paf_private_printf;
-    func_00010898((s32)self->cb);
+    func_00010898((SuStateObj *)((s32)self->cb));
     if (func_000108E8(5, 0x800) < 0) return 0;
     if (self->v3() == 0) return 0;
     u8 *p = ((C10654_1C *)self->f1C)->v9();

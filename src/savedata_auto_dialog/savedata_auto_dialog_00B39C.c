@@ -109,39 +109,37 @@ void func_0000B590(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
-void func_0000B5E8(void *arg0) {
-    VList *list = (VList *)arg0;
+void func_0000B5E8(VList *arg0) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
     VListNode *var_v0;
 
-    var_v1 = list->head;
+    var_v1 = arg0->head;
     var_v0 = var_v1->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = list->head;
+            var_v1 = arg0->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
     var_v1->next = var_v1;
-    list->count = 0;
-    temp_v0 = list->head;
+    arg0->count = 0;
+    temp_v0 = arg0->head;
     temp_v0->prev = temp_v0;
 }
 
-void func_0000B644(void *arg0, const void *e) {
-    Vec12 *v = (Vec12 *) arg0;
-    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
-        func_0000B914((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+void func_0000B644(Vec12 *arg0, const void * e) {
+    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
+        func_0000B914((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
     }
-    Elem12 *p = &v->data[v->count];
+    Elem12 *p = &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
         func_0000BA24(p, e);
     }
-    v->count++;
+    arg0->count++;
 }
 
 s32 func_0000B6CC(s32 arg0) {
@@ -179,14 +177,13 @@ void ***func_0000B740(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-void func_0000B7A8(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_0000B7A8(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = obj->unk08;
-    temp_v0 = obj->unk04 - 1;
-    obj->unk04 = temp_v0;
+    temp_v1 = arg0->unk08;
+    temp_v0 = arg0->unk04 - 1;
+    arg0->unk04 = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -244,16 +241,15 @@ void func_0000B7EC(void *a0, void *a1) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
 #endif
 
-void func_0000B888(void *arg0, const SuCb12 *e) {
-    Vec12 *v = (Vec12 *) arg0;
-    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
-        func_0000BB14((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+void func_0000B888(Vec12 *arg0, const SuCb12 * e) {
+    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
+        func_0000BB14((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
     }
-    SuCb12 *p = (SuCb12 *) &v->data[v->count];
+    SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
         *p = *e;
     }
-    v->count++;
+    arg0->count++;
 }
 
 #if FW_VERSION == 100
@@ -372,7 +368,7 @@ void func_0000BC4C(s32 arg0) {
 #endif
 
 Class_0001FEA0::Class_0001FEA0(s32 arg1) {
-    func_0000BD48(this);
+    func_0000BD48((SuStateObj *)(this));
     M2C_FIELD(this, s32 *, 4) = arg1;
     M2C_FIELD(this, s32 *, 0x10) = -1;
     M2C_FIELD(this, s32 *, 0x14) = -1;
@@ -381,39 +377,35 @@ Class_0001FEA0::Class_0001FEA0(s32 arg1) {
 Class_0001FEA0::~Class_0001FEA0() {
 }
 
-void func_0000BD48(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk08 = 1;
-    obj->unk0C = 0;
+void func_0000BD48(SuStateObj *arg0) {
+    arg0->unk08 = 1;
+    arg0->unk0C = 0;
 }
 
-void func_0000BD58(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk08 = arg1;
+void func_0000BD58(SuStateObj *arg0, s32 arg1) {
+    arg0->unk08 = arg1;
 }
 
-void func_0000BD60(void *arg0, s32 arg1, s32 arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    if (obj->unk08 & 0x19) {
-        obj->unk10 = arg1;
-        obj->unk14 = -1;
+void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2) {
+    if (arg0->unk08 & 0x19) {
+        arg0->unk10 = arg1;
+        arg0->unk14 = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
-            func_0000BD48(arg0);
+            func_0000BD48((SuStateObj *)(arg0));
         }
     } else {
-        obj->unk14 = arg1;
-        func_0000BE3C(arg0);
+        arg0->unk14 = arg1;
+        func_0000BE3C((SuStateObj *)(arg0));
     }
 }
 
-s32 func_0000BDB8(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000BDB8(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(obj->unk08 & 0x18) || (arg1 != obj->unk10)) {
+    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -423,9 +415,8 @@ s32 func_0000BDE0(void *arg0) {
     return ((u32) M2C_FIELD(arg0, u32 *, 8) >> 4) & 1;
 }
 
-s32 func_0000BDF0(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    return (obj->unk08 & 0x18) != 0;
+s32 func_0000BDF0(SuStateObj *arg0) {
+    return (arg0->unk08 & 0x18) != 0;
 }
 
 s32 func_0000BE00(void *arg0, s32 arg1) {
@@ -438,33 +429,30 @@ s32 func_0000BE00(void *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0000BE2C(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    return (obj->unk08 & 0x19) == 0;
+s32 func_0000BE2C(SuStateObj *arg0) {
+    return (arg0->unk08 & 0x19) == 0;
 }
 
-void func_0000BE3C(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_0000BE3C(SuStateObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = obj->unk0C;
+    temp_v0 = arg0->unk0C;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        obj->unk08 = 1;
-        obj->unk0C = 0;
+        arg0->unk08 = 1;
+        arg0->unk0C = 0;
     }
 }
 
 Class_0001FE90::Class_0001FE90(s32 arg1) : Class_0001FEA0(arg1) {
-    func_0000BF7C(this);
+    func_0000BF7C((SuStateObj *)(this));
 }
 
 Class_0001FE90::~Class_0001FE90() {
 }
 
-void func_0000BF7C(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk18 = 0;
-    obj->unk1C = 0;
+void func_0000BF7C(SuStateObj *arg0) {
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
 }
 #endif

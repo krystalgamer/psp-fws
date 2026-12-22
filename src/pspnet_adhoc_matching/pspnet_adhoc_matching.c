@@ -1092,6 +1092,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001F3C);
 
 #if FW_VERSION < 201
 s32 func_0000194C(u8 *ctx, s32 len, void *data) {
+    SceNetAdhocMatchingCtx *obj = (SceNetAdhocMatchingCtx *)ctx;
     s32 size;
     u8 *buf;
     u16 l;
@@ -1105,16 +1106,16 @@ s32 func_0000194C(u8 *ctx, s32 len, void *data) {
     buf[1] = 1;
     l = __builtin_allegrex_wsbh((u16)(len + 8));
     __builtin_memcpy(buf + 2, &l, 2);
-    v = __builtin_allegrex_wsbw(((SceNetAdhocMatchingCtx *)ctx)->helloDelay);
+    v = __builtin_allegrex_wsbw(obj->helloDelay);
     __builtin_memcpy(buf + 4, &v, 4);
-    v = __builtin_allegrex_wsbw(((SceNetAdhocMatchingCtx *)ctx)->pingDelay);
+    v = __builtin_allegrex_wsbw(obj->pingDelay);
     __builtin_memcpy(buf + 8, &v, 4);
     if (len > 0)
         func_00002ED8(buf + 12, data, len);
-    if (((SceNetAdhocMatchingCtx *)ctx)->helloBuf != 0)
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)ctx)->helloBuf);
-    ((SceNetAdhocMatchingCtx *)ctx)->helloLen = size;
-    ((SceNetAdhocMatchingCtx *)ctx)->helloBuf = buf;
+    if (obj->helloBuf != 0)
+        func_00002824((s32)obj->helloBuf);
+    obj->helloLen = size;
+    obj->helloBuf = buf;
     return 0;
 }
 #endif
@@ -1955,14 +1956,15 @@ void func_00003478(SceNetAdhocMatchingPeer *arg0) {
 
 #if FW_VERSION >= 350
 void func_00002B68(struct Unk_func_00002B68_0 *arg0) {
+    SceNetAdhocMatchingPeer *obj = (SceNetAdhocMatchingPeer *)arg0;
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingPeer *)arg0)->pingAlarmId;
+    temp_v1 = obj->pingAlarmId;
     if (temp_v1 >= 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingPeer *)arg0)->pingAlarmId = -1;
+        obj->pingAlarmId = -1;
     }
     sceKernelCpuResumeIntr(temp_s1);
 }
@@ -1970,14 +1972,15 @@ void func_00002B68(struct Unk_func_00002B68_0 *arg0) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00002B68(struct Unk_func_00002B68_0 *arg0) {
+    SceNetAdhocMatchingPeer *obj = (SceNetAdhocMatchingPeer *)arg0;
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingPeer *)arg0)->pingAlarmId;
+    temp_v1 = obj->pingAlarmId;
     if (temp_v1 >= 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingPeer *)arg0)->pingAlarmId = 0;
+        obj->pingAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
 }

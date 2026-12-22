@@ -16,16 +16,16 @@ extern const float D_00020978;
 extern char D_00021B70[];
 extern "C" void sceVshCommonGui_01B60A5C(void *gui, float time, float delay);
 
-extern "C" void func_0000273C(void *arg0) {
-    void **c = (void **)((SuPageCtx *)arg0)->host;
-    func_00011224(c, (s32) (void *)((SuHost *)c)->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
+extern "C" void func_0000273C(SuPageCtx *arg0) {
+    void **c = (void **)arg0->host;
+    func_00011224((SuOptionMenu *)(c), (s32) (void *)((SuHost *)c)->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
     float t = D_00020970;
     float one = D_00020974;
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->SetOtherItemAlpha(one, t, 0.0f);
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->SetOtherItemAlpha(one, t, 0.0f);
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->BlinkStart(0.0f);
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->SetAnim(0x1000001, t, 0.0f, 4, vec4(D_00020978, 0.0f, 0.0f, one));
-    sceVshCommonGui_01B60A5C(((SuListItem *)(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58))->entry, t, 0.0f);
+    sceVshCommonGui_01B60A5C(((SuListItem *)(((SuPageCtx *)(arg0->pageMgr))->unk58))->entry, t, 0.0f);
     func_000022C8(3);
 }
 

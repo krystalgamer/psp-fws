@@ -5,6 +5,37 @@
 #include "m2c_macros.h"
 #include "music_common.h"
 
+typedef struct MusicDec477E0 {
+    u8 pad0[0x804C];
+    s32 unk804C;
+    u8 pad8050[0x10];
+    float unk8060;
+    s32 unk8064;
+    s32 unk8068;
+} MusicDec477E0;
+
+typedef struct MusicIoBuf4000 {
+    u8 pad0[0x4048];
+    s32 unk4048;
+    u8 pad404C[0x10];
+    s32 fd;
+    s32 unk4060;
+} MusicIoBuf4000;
+
+typedef struct MusicIoBuf8000 {
+    u8 pad0[0x8004];
+    s32 unk8004;
+    u8 pad8008[0x10];
+    s32 fd;
+    s32 unk801C;
+} MusicIoBuf8000;
+
+typedef struct MusicTagHdr30 {
+    u8 pad0[0x30];
+    s32 unk30;
+    s32 unk34;
+} MusicTagHdr30;
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -86,6 +117,12 @@ public:
     void SetOtherLabelAlpha(float, float, float);
     void UpdateItem(int);
     void UpdateItems();
+#if FW_VERSION == 100
+    s32 itemCount;
+    s32 unk334;
+    s32 unk338;
+    s32 curIndex;
+#endif
 };
 }
 #endif
@@ -3144,7 +3181,7 @@ struct MusicListIter {
 };
 #endif
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
@@ -3190,7 +3227,7 @@ extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
 extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
@@ -3198,23 +3235,23 @@ extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
 extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
-extern "C" void func_000507B0(void *);
+extern "C" void func_000507B0(MusicMainObj *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
@@ -4896,7 +4933,7 @@ extern s32 D_00096040;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000FC8;
 extern M2C_UNK func_00000FF8;
-extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *,  int, MusicMainObj *);
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 
 s32 Job_isCanceled(...);
@@ -5046,9 +5083,9 @@ s32 func_00012CF4(s32);
 s32 func_00012D90(s32);
 void func_00012E98(s32 *arg0, s32 arg1);
 void func_00012F80(s32 *arg0, s32 *arg1);
-void func_00013174(void *arg0);
-void func_0001322C(void *arg0);
-void func_00013334(void *arg0);
+void func_00013174(MusicMainList *arg0);
+void func_0001322C(MusicMainList *arg0);
+void func_00013334(MusicMainList *arg0);
 void func_00013548(VecHeader *arg0);
 s32 func_00013614(s32);
 void func_00013878(MusicList *arg0);
@@ -5128,7 +5165,7 @@ MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2);
 void ***func_00018574(void ***arg0, void *arg1, void **arg2);
 #endif
 void func_000186D8(s32 arg0, s32 arg1);
-void func_00018710(s32 arg0);
+void func_00018710(MusicMainObj *arg0);
 #if FW_VERSION == 100
 void func_0001871C(void *arg0);
 s32 func_00018A84(s32, s32);
@@ -5157,7 +5194,7 @@ void func_00019710(M2C_UNK **arg0);
 void func_0001974C(M2C_UNK **arg0);
 void func_00019788(s32 **arg0);
 s32 func_000197C8(s32 *arg0, s32 arg1);
-s32 func_00019800(void *arg0);
+s32 func_00019800(MusicMainObj *arg0);
 void *func_00019878(void **arg0);
 s32 func_0001992C(void *arg0);
 s32 func_00019948(void *arg0, s32 arg1);
@@ -5174,21 +5211,21 @@ void func_00019E0C(s32 **arg0);
 void func_00019FC0(void *arg0);
 void func_0001A004(void *arg0);
 s32 func_0001A048(s32);
-s32 func_0001A1FC(void *arg0, void *arg1);
+s32 func_0001A1FC(MusicMainObj *arg0, MusicMainObj *arg1);
 s32 func_0001A234(MusicMainObj *arg0);
 M2C_UNK func_0001A23C(...);
 s32 func_0001A2EC(s32);
 s32 func_0001A3CC(s32 arg0);
 s32 func_0001A3F0(s32 *arg0, s32 arg1);
-s32 func_0001A428(void *arg0);
-s32 func_0001A468(void *arg0);
-s32 func_0001A4CC(void *arg0);
+s32 func_0001A428(MusicBoxCounts *arg0);
+s32 func_0001A468(MusicBoxCounts *arg0);
+s32 func_0001A4CC(MusicBoxCounts *arg0);
 s32 func_0001A4DC(void **arg0);
 u32 func_0001A708(void);
 s32 func_0001A780(s32 arg0);
 void func_0001A798(void **arg0);
 s32 func_0001A87C(s32 arg0);
-u32 func_0001AA60(void *arg0);
+u32 func_0001AA60(MusicMainObj *arg0);
 s32 func_0001AA6C(s32 arg0);
 s32 func_0001AA9C(s32);
 void *func_0001AB94(void **arg0);
@@ -5199,7 +5236,7 @@ s32 func_0001ADC4(s32);
 void func_0001AE04(VecHeader *arg0, void *arg1);
 s32 func_0001AE14(s32);
 void func_0001B4A4(MusicMainObj *arg0, s32 arg1);
-void func_0001B518(void *arg0, s32 arg1);
+void func_0001B518(MusicMainObj *arg0, s32 arg1);
 s32 func_0001B800(void);
 #if FW_VERSION == 100
 s32 func_0001B850(char *arg0);
@@ -5245,7 +5282,7 @@ s32 func_0001CBC0(MusicVer201 *arg0);
 s32 func_0001CCDC(MusicVer201 *arg0);
 void func_0001D038(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_0001D114(s32, s32);
-s32 func_0001D1B0(s32);
+s32 func_0001D1B0(MusicMainObj *s32);
 s32 func_0001D230(s32, s32);
 void func_0001D3D0(s32 **arg0);
 s32 func_0001D6A8(void *arg0, s32 arg1);
@@ -5568,7 +5605,7 @@ void func_0002C7D8(void *arg0);
 s32 func_0002C7F0(s32);
 void func_0002C818(s32 **arg0);
 void func_0002C840(s32 **arg0);
-s32 func_0002C894(void *arg0);
+s32 func_0002C894(MusicMainObj *arg0);
 #if FW_VERSION == 100
 s32 func_0002C8DC(void *arg0, s32 arg1);
 #endif
@@ -5601,9 +5638,9 @@ s32 func_0002CE74(MusicMainObj *arg0, s32 arg1);
 s32 func_0002CE88(s32, s32, s32);
 s32 func_0002CECC(s32, s32);
 s32 func_0002CF18(s32, s32, s32, s32, s32, s32, s32);
-s32 func_0002CF3C(s32);
-s32 func_0002CFB4(void *arg0, s32 arg1);
-s32 func_0002CFF0(void *arg0, s32 arg1);
+s32 func_0002CF3C(MusicMainObj *s32);
+s32 func_0002CFB4(MusicMainObj *arg0, s32 arg1);
+s32 func_0002CFF0(MusicMainObj *arg0, s32 arg1);
 s32 func_0002D11C(MusicMainObj *arg0, s32 arg1);
 s32 func_0002D1C0(s32, s32, s32, s32, s32, s32, s32);
 void func_0002D240(M2C_UNK **arg0);
@@ -5725,7 +5762,7 @@ void func_0003205C(s32 **arg0);
 s32 func_00032094(s32, s32, s32, s32);
 #endif
 s32 func_0003234C(s32);
-void func_0003245C(void *arg0);
+void func_0003245C(MusicMainObj *arg0);
 #if FW_VERSION == 100
 void func_0003249C(MusicMainObj *arg0);
 #endif
@@ -5766,7 +5803,7 @@ s32 func_00035B4C(void *arg0, s32 arg1);
 s32 func_00035C14(s32, s32);
 s32 func_00035C84(s32);
 u8 func_00035CCC(s32 *arg0, s32 arg1);
-s32 func_00035CFC(void *arg0, s32 arg1);
+s32 func_00035CFC(MusicMainObj *arg0, s32 arg1);
 s32 func_00035D38(MusicMainObj *arg0, s32 arg1);
 void func_00035DB8(void *arg0);
 void func_00035DEC(void *arg0);
@@ -5977,23 +6014,23 @@ s32 func_00041800(s32 arg0);
 s32 func_00041948(void);
 void func_00041A1C_h(void *arg0, s32 arg1);
 void func_00041A60(MusicMainObj *arg0);
-void func_00041A6C(void *arg0);
+void func_00041A6C(MusicFlags *arg0);
 void func_00041A78(void);
 void func_00041A80(s32 arg0);
 void func_00041AE4(s32 *arg0);
 void func_00041B00(s32 *arg0);
 void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00041BDC(s32 arg0);
-s32 func_00041C04(void *arg0);
-s32 func_00041C18(void *arg0);
-s32 func_00041C2C(void *arg0);
+s32 func_00041C04(MusicFlags *arg0);
+s32 func_00041C18(MusicFlags *arg0);
+s32 func_00041C2C(MusicFlags *arg0);
 void func_00041C40(s32 arg0);
 void func_00041C5C(s32 arg0);
 void func_00041C78(s32 arg0);
 void func_00041C94(s32 arg0);
 void func_00041CB0(s32 arg0);
 void func_00041CCC(s32 arg0);
-u8 func_00041D4C(void *arg0);
+u8 func_00041D4C(MusicFlags *arg0);
 void func_00041D54(void *arg0);
 void func_00041D70(void *arg0);
 s32 func_00041D74(s32);
@@ -6108,11 +6145,11 @@ void func_000475A0(s32 arg0);
 void func_000475BC(s32 arg0);
 void func_000475D8(s32 arg0);
 s32 func_000476D8(s32, s32);
-s32 func_000477E0(s32 arg0, s32 *arg1, s32 *arg2);
-s32 func_00047858(s32 arg0, f32 *arg1, s32 *arg2);
+s32 func_000477E0(MusicDec477E0 *arg0, s32 *arg1, s32 *arg2);
+s32 func_00047858(MusicDec477E0 *arg0, f32 *arg1, s32 *arg2);
 void func_000478CC(s32 arg0, s32 arg1, s32 arg2);
-void func_000478F0(void *arg0, s32 arg1, s32 arg2);
-void func_00047928(void *arg0, s32 arg1, s32 arg2);
+void func_000478F0(MusicDec477E0 *arg0, s32 arg1, s32 arg2);
+void func_00047928(MusicDec477E0 *arg0, s32 arg1, s32 arg2);
 s32 func_00047A00(s32, s32, s32, s32);
 s32 func_00047B98(s32, s32);
 s32 func_00047C28(s32);
@@ -6368,10 +6405,10 @@ void func_0004CED4(M2C_UNK **arg0);
 void func_0004CEFC(M2C_UNK **arg0);
 void func_0004CF24(s32 **arg0);
 s32 func_0004CF60(s32);
-s32 func_0004CFC8(s32 arg0);
-u32 func_0004CFF8(void *arg0);
-s32 func_0004D008(void *arg0);
-s32 func_0004D010(void *arg0);
+s32 func_0004CFC8(MusicIoBuf4000 *arg0);
+u32 func_0004CFF8(MusicIoBuf4000 *arg0);
+s32 func_0004D008(MusicIoBuf4000 *arg0);
+s32 func_0004D010(MusicIoBuf4000 *arg0);
 s32 func_0004D018(s32 arg0);
 s32 func_0004D8FC(s32);
 s32 func_0004D9A8(s32);
@@ -6391,7 +6428,7 @@ void func_0004E768(s32 arg0);
 s32 func_0004ECF0(s32);
 s32 func_0004ED7C(s32);
 void func_0004EE10(MusicMainObj *arg0, s32 arg1);
-s32 func_0004EE18(void *arg0);
+s32 func_0004EE18(MusicMainObj *arg0);
 s32 func_0004EEC0(MusicMainObj *arg0);
 void func_0004EF00(void *arg0, s32 arg1);
 s32 func_0004EF08(void *arg0);
@@ -6483,7 +6520,7 @@ void func_000523A8(s32 **arg0);
 void func_000523B8(s32 **arg0);
 void func_000523C8(s32 **arg0);
 void func_000523F0(MusicMainObj *arg0, s32 arg1, s32 arg2);
-void func_00052408(void *arg0, s32 arg1, s32 arg2);
+void func_00052408(MusicMainObj *arg0, s32 arg1, s32 arg2);
 void func_00052420(void);
 void func_00052428(s32 arg0);
 s32 func_00052D08(s32);
@@ -6511,7 +6548,7 @@ void func_000550D4(s32 arg0);
 void func_000550F0(s32 arg0);
 void func_0005510C(s32 arg0);
 void func_00055128(MusicMainObj *arg0, s32 arg1, s32 arg2);
-void func_00055134(void *arg0, s32 arg1, s32 arg2);
+void func_00055134(MusicMainObj *arg0, s32 arg1, s32 arg2);
 void func_00055140(void);
 void func_00055148(s32 arg0);
 s32 func_000555A0(s32);
@@ -6536,10 +6573,10 @@ void func_00056160(s32 arg0);
 VStr *func_0003F9D8(VStr *self, const VStr *o);
 #endif
 s32 func_0005620C(s32);
-s32 func_0005629C(s32 arg0);
-u32 func_000562D0(void *arg0);
-s32 func_000562E8(void *arg0);
-s32 func_000562F8(void *arg0);
+s32 func_0005629C(MusicIoBuf8000 *arg0);
+u32 func_000562D0(MusicIoBuf8000 *arg0);
+s32 func_000562E8(MusicIoBuf8000 *arg0);
+s32 func_000562F8(MusicIoBuf8000 *arg0);
 s32 func_00056308(s32 arg0);
 s32 func_00056608(void);
 s32 func_000568A0(s32, s32);
@@ -6560,7 +6597,7 @@ void func_00056B60(s32 **arg0);
 void func_00056B9C(VecHeader *arg0);
 void func_00056BAC(VecHeader *arg0);
 void func_00056BBC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00056BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00056BCC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00056BDC(void);
 void func_00056BE4(s32 arg0);
 void func_00056D60(void *arg0);

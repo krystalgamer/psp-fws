@@ -181,16 +181,15 @@ void func_0000AEF0(void *arg0) {
     ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 
-void func_00015280(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_00015280(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_00019028(obj->unk08);
-        temp_v1 = obj->unk00;
+        func_00019028(arg0->unk08);
+        temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00007FCC(temp_v1);
-            obj->unk00 = 0;
+            arg0->unk00 = 0;
         }
         func_00007FCC((s32) arg0);
     }

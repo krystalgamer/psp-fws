@@ -12,7 +12,7 @@ void func_000325F8(void *a0) {
     char *arg0 = (char *)a0;
     s32 *p;
     s32 v;
-    func_0003245C(arg0);
+    func_0003245C((MusicMainObj *)(arg0));
     *(char **)arg0 = (char *)&D_0005E618;
     *(s32 *)(arg0 + 0x80) = 1;
     p = (s32 *)operator new(4u);
@@ -28,7 +28,7 @@ void func_0003266C(void *a0) {
     char *arg0 = (char *)a0;
     s32 *p;
     s32 v;
-    func_0003245C(arg0);
+    func_0003245C((MusicMainObj *)(arg0));
     *(char **)arg0 = (char *)&D_0005E618;
     *(s32 *)(arg0 + 0x80) = 1;
     p = (s32 *)operator new(4u);
@@ -190,7 +190,7 @@ static inline Iter6C erase6C(Arr6C *a, Iter6C it) {
 
 struct Mgr32CF8 {
     u8 buf[0x410];
-    Mgr32CF8(const char *p) { func_0001B518(this, (s32)p); }
+    Mgr32CF8(const char *p) { func_0001B518((MusicMainObj *)(this), (s32)p); }
     ~Mgr32CF8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
 };
 
@@ -886,7 +886,7 @@ struct Arr348C8 {
 
 struct PathObj348C8 {
     u8 buf[0x410];
-    PathObj348C8(const char *a0) { func_0001B518(this, (s32)a0); }
+    PathObj348C8(const char *a0) { func_0001B518((MusicMainObj *)(this), (s32)a0); }
     ~PathObj348C8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
     const char *get(const char *s) { return func_0001B66C(this, s); }
 };

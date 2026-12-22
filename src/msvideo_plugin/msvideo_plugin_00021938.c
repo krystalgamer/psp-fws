@@ -53,12 +53,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021ADC);
 #if FW_VERSION == 100
 extern "C" s32 func_00021B08(char *a0) {
     char *p = a0 + 0x44;
-    func_000250D4(p);
+    func_000250D4((VideoStateObj *)(p));
     register s32 one __asm__("$2") = 1; /* stand-in */
     register char *o __asm__("$5") = *(char **)(a0 + 0x40); /* stand-in */
     a0[0x5D] = one;
     (*(void (**)(char *))(*(char **)o + 0x18))(o);
-    func_000250F0(p);
+    func_000250F0((VideoStateObj *)(p));
     return 0;
 }
 #else
@@ -69,9 +69,9 @@ s32 func_00021B64(void *arg0) {
     void *temp_s1;
 
     temp_s1 = arg0 + (PAF_BASE_SIZE + 0xC);
-    func_000250D4((s32) temp_s1);
+    func_000250D4((VideoStateObj *)((s32) temp_s1));
     M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x25)) = 0;
-    func_000250F0((s32) temp_s1);
+    func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
 
@@ -87,13 +87,13 @@ s32 func_00021BA8(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021BA8);
 #endif
 
-s32 func_00021BF0(void *arg0) {
+s32 func_00021BF0(VideoStateObj *arg0) {
     void *temp_s1;
 
-    temp_s1 = arg0 + (PAF_BASE_SIZE + 0xC);
-    func_000250D4((s32) temp_s1);
+    temp_s1 = ((u8 *)arg0) + (PAF_BASE_SIZE + 0xC);
+    func_000250D4((VideoStateObj *)((s32) temp_s1));
     M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x2C)) = 0;
-    func_000250F0((s32) temp_s1);
+    func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
 

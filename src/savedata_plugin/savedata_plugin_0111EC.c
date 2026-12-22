@@ -13,44 +13,42 @@ void func_00011208(s32 arg0) {
     vsh::OptionMenu::Hide();
 }
 
-void func_00011224(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_00011224(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3) {
     vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    arg0->isOpen = 0;
 }
 
-u8 func_0001125C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+u8 func_0001125C(SuOptionMenu *arg0) {
+    return arg0->isOpen;
 }
 
-s32 func_00013604(s32 arg0) {
-    SuArrM *a = (SuArrM *) arg0;
-    if (a->data != 0) {
-        s32 i = a->count - 1;
+s32 func_00013604(SuArrM *arg0) {
+    if (arg0->data != 0) {
+        s32 i = arg0->count - 1;
         if (i < 0) {
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         } else {
-            for (i = a->count - 1; i >= 0; i--) {
-                a->data[i].~Str_00011150();
+            for (i = arg0->count - 1; i >= 0; i--) {
+                arg0->data[i].~Str_00011150();
             }
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         }
     }
 }
 
-s32 func_00013680(s32 arg0) {
-    SuArrM *a = (SuArrM *) arg0;
-    if (a->data != 0) {
-        if (a->count <= 0) {
-            sce_paf_private_free2(a->data);
+s32 func_00013680(SuArrM *arg0) {
+    if (arg0->data != 0) {
+        if (arg0->count <= 0) {
+            sce_paf_private_free2(arg0->data);
         } else {
-            for (s32 i = 0; i < a->count; i++) {
-                a->data[i].~Str_00011150();
+            for (s32 i = 0; i < arg0->count; i++) {
+                arg0->data[i].~Str_00011150();
             }
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         }
-        a->data = 0;
-        a->count = 0;
-        a->capacity = 0;
+        arg0->data = 0;
+        arg0->count = 0;
+        arg0->capacity = 0;
     }
 }
 
@@ -110,20 +108,19 @@ Class_00021340::~Class_00021340() {
     delete unk1C;
 }
 
-void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_000139B8(SuStateObj *arg0, M2C_UNK arg1, void * arg2) {
     s32 temp_v0;
 
-    temp_v0 = obj->unk14;
+    temp_v0 = arg0->unk14;
     if (temp_v0 == 0) {
 
     } else {
         ((void (*)(s32)) func_0000DA2C)(temp_v0);
     }
-    if (obj->unk18 == 0) {
+    if (arg0->unk18 == 0) {
 
     } else {
-        func_0000E28C(obj->unk18, arg1);
+        func_0000E28C(arg0->unk18, arg1);
     }
     ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00013A3C), (void*) (arg0));
 }
@@ -174,7 +171,7 @@ struct C11840 {
 extern const char D_00021330[];
 extern "C" void func_0001130C(Str_00011150 *, const char *);
 extern "C" void func_00013428(void *, s32, s32);
-extern "C" void func_00011A84(void *);
+extern "C" void func_00011A84(SuStateObj *);
 extern "C" s32 func_00011AD4(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 
@@ -198,7 +195,7 @@ extern "C" s32 func_00011840(void *self_p, s32 arg1) {
     self->cb[1] = (void *)func_0000C860;
     self->cb[2] = (void *)func_0000C87C;
     self->cb[3] = (void *)sce_paf_private_printf;
-    func_00011A84(self->cb);
+    func_00011A84((SuStateObj *)(self->cb));
     if (func_00011AD4(5, 0x800) < 0) return 0;
     if (self->v3() == 0) return 0;
     u8 *p = ((C11840_1C *)self->f1C)->v9();

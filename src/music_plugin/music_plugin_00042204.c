@@ -178,7 +178,7 @@ extern "C" s32 func_00042858(void) {
         return 0x9624;
     }
     func_0002DC5C((volatile s32 *)&D_000630E4);
-    func_00053380(D_000630D0);
+    func_00053380((MusicMainObj *)(D_000630D0));
     func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C70, 0);
     switch ((u32)D_00061C64) {
         case 0:
@@ -280,7 +280,7 @@ extern "C" s32 func_00042B60(void) {
     }
     func_0002DC5C((volatile s32 *) &D_000630E4);
     s32 ret = 0x8300;
-    s32 r = func_00053380(D_000630D0);
+    s32 r = func_00053380((MusicMainObj *)(D_000630D0));
     if (r != 0) {
         func_0002DC98((s32) &D_000630E4);
         if (r == 4) {
@@ -358,7 +358,7 @@ extern "C" s32 func_00042D34(s32 dir, s32 val) {
         val = -val;
     }
     func_0002DC5C((volatile s32 *) &D_000630E4);
-    s32 r = func_0005340C(D_000630D0, val);
+    s32 r = func_0005340C((MusicMainObj *)(D_000630D0), val);
     s32 ret;
     if (r != 0) {
         func_0002DC98((s32) &D_000630E4);

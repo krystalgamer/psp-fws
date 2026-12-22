@@ -79,24 +79,24 @@ extern "C" s32 func_0005620C(s32 self_) {
     return self->fd;
 }
 
-s32 func_0005629C(s32 arg0) {
+s32 func_0005629C(MusicIoBuf8000 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = sceIoClose(M2C_FIELD(arg0, s32 *, 0x8018));
-    M2C_FIELD(arg0, s32 *, 0x8018) = -1;
+    temp_v0 = sceIoClose(arg0->fd);
+    arg0->fd = -1;
     return temp_v0;
 }
 
-u32 func_000562D0(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x8018) >> 0x1F;
+u32 func_000562D0(MusicIoBuf8000 *arg0) {
+    return (u32) ~arg0->fd >> 0x1F;
 }
 
-s32 func_000562E8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x801C);
+s32 func_000562E8(MusicIoBuf8000 *arg0) {
+    return arg0->unk801C;
 }
 
-s32 func_000562F8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x8004);
+s32 func_000562F8(MusicIoBuf8000 *arg0) {
+    return arg0->unk8004;
 }
 
 s32 func_00056308(s32 arg0) {

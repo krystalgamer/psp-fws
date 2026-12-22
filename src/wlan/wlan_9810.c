@@ -2294,17 +2294,16 @@ void func_00010A58(void *arg0)
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_00010C1C);
 
-void func_00010F6C(void *arg0) {
-    void *temp_s0;
-
-    temp_s0 = ((SceWlanMac *)arg0)->sync;
-    if (((SceWlanMlmeSync *)temp_s0)->unk74 == 0) {
-        sceKernelClearEventFlag(((SceWlanMlmeSync *)temp_s0)->evf38, -0x201U);
-        ((SceWlanMlmeSync *)temp_s0)->unk6C = -1;
-        ((SceWlanMlmeSync *)temp_s0)->unk30 = 1;
+void func_00010F6C(SceWlanMac250 *arg0) {
+    SceWlanMlmeSync *temp_s0;
+    temp_s0 = (SceWlanMlmeSync *)(((SceWlanMac *)arg0)->sync);
+    if (temp_s0->unk74 == 0) {
+        sceKernelClearEventFlag(temp_s0->evf38, -0x201U);
+        temp_s0->unk6C = -1;
+        temp_s0->unk30 = 1;
         func_0000BC54((s32) arg0, 2, 0);
-        sceKernelSetEventFlag(((SceWlanMlmeSync *)temp_s0)->evf38, 0x400U);
-        ((SceWlanMlmeSync *)temp_s0)->unk74 = 1;
+        sceKernelSetEventFlag(temp_s0->evf38, 0x400U);
+        temp_s0->unk74 = 1;
     }
 }
 

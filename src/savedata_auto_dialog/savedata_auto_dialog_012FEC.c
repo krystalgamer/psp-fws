@@ -151,8 +151,7 @@ s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
     return n;
 }
 
-s32 func_0001345C(s32 arg0) {
-    SuPair120 *p = (SuPair120 *) arg0;
+s32 func_0001345C(SuPair120 *arg0) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
@@ -160,11 +159,11 @@ s32 func_0001345C(s32 arg0) {
     s32 renamed;
     s32 r;
 
-    if (p == NULL) {
+    if (arg0 == NULL) {
         return 0x8008400D;
     }
-    if (func_000138E8(p) != 0) {
-        name = (const char *) p + 0xC;
+    if (func_000138E8(arg0) != 0) {
+        name = (const char *) arg0 + 0xC;
         renamed = 0;
         r = func_00014554((s32) name);
         if (r == 1) {
@@ -177,7 +176,7 @@ s32 func_0001345C(s32 arg0) {
                 goto out;
             }
         }
-        sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, (const char *) p + 0xEC);
+        sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, (const char *) arg0 + 0xEC);
         sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, name);
         r = sceIoRename(src, dst);
         if (r != 0) {
@@ -192,8 +191,8 @@ s32 func_0001345C(s32 arg0) {
     }
     r = 0;
 out:
-    if (p != NULL) {
-        func_00007FCC((s32) p);
+    if (arg0 != NULL) {
+        func_00007FCC((s32) arg0);
     }
     return r;
 }
@@ -275,17 +274,16 @@ s32 func_000138E8(SuPair120 *p) {
     return ret;
 }
 
-s32 func_0001391C(void *arg0, s32 * arg1, s32 * arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
-            *arg2 = obj->unk138;
+            *arg2 = arg0->unk138;
         }
         if (arg1 != NULL) {
-            *arg1 = obj->unk134;
+            *arg1 = arg0->unk134;
         }
         var_v0 = 0;
     }

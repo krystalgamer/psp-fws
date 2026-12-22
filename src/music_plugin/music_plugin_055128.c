@@ -11,9 +11,9 @@ void func_00055128(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk04 = arg2;
 }
 
-void func_00055134(void *arg0, s32 arg1, s32 arg2) {
-    ((MusicMainObj *)arg0)->unk00 = arg1;
-    ((MusicMainObj *)arg0)->unk04 = arg2;
+void func_00055134(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
 }
 
 void func_00055140(void) {

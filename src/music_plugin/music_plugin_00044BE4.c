@@ -181,7 +181,7 @@ extern "C" s32 func_00045250(void) {
         return 0x9624;
     }
     func_0002DC5C((volatile s32 *)&D_00063114);
-    func_00053380(D_00063100);
+    func_00053380((MusicMainObj *)(D_00063100));
     func_0002D9D0(&D_0006311C, &D_00063114, D_00061C98, 0);
     switch ((u32)D_00061C8C) {
         case 0:
@@ -259,7 +259,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000453A0);
 extern "C" u32 func_00045574(void) {
     if (D_00063100 == 0) return 0x961D;
     func_0002DC5C((volatile s32 *)&D_00063114);
-    u32 r = func_00053380(D_00063100);
+    u32 r = func_00053380((MusicMainObj *)(D_00063100));
     u32 ret;
     if (r != 0) {
         func_0002DC98((s32)&D_00063114);
@@ -320,7 +320,7 @@ extern "C" u32 func_0004576C(s32 dir, s32 val) {
         val = -val;
     }
     func_0002DC5C((volatile s32 *)&D_00063114);
-    u32 r = func_0005340C(D_00063100, val);
+    u32 r = func_0005340C((MusicMainObj *)(D_00063100), val);
     u32 ret;
     if (r != 0) {
         func_0002DC98((s32)&D_00063114);
@@ -786,7 +786,7 @@ extern "C" s32 func_0004681C(void *self_, const char *path) {
         func_0002DC98((s32) &self->lock);
         return 0x11;
     }
-    if (func_000477E0((s32) self->unk6C, &a, &b) == 0) {
+    if (func_000477E0((MusicDec477E0 *) self->unk6C, &a, &b) == 0) {
         func_000475BC((s32) self->unk6C);
         func_0002DC98((s32) &self->lock);
         return b;
@@ -860,7 +860,7 @@ extern "C" s32 func_00046AB4(char *arg0) {
         return -1;
     }
     s32 tmp = -1;
-    if (func_000477E0(*(s32 *)(arg0 + 0x68), (s32 *)(arg0 + 0x54), &tmp) == 0) {
+    if (func_000477E0(*(MusicDec477E0 **)(arg0 + 0x68), (s32 *)(arg0 + 0x54), &tmp) == 0) {
         func_000475BC(*(s32 *)(arg0 + 0x6C));
         func_0002DC98((s32)(arg0 + 0x14));
         return -1;
@@ -991,7 +991,7 @@ extern "C" s32 func_00046C64(Self46C64 *self, Out46C64 *out) {
     s32 ok;
 
     if (self->curTime < 0.0f) {
-        if (func_000477E0((s32)self->reader, &self->duration, &err) == 0) {
+        if (func_000477E0((MusicDec477E0 *)self->reader, &self->duration, &err) == 0) {
             return err;
         }
         if (self->duration < 0) {

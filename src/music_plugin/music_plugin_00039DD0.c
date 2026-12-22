@@ -86,7 +86,7 @@ struct Parser39DD0 {
 
 struct Path39DD0 {
     u8 buf[0x410];
-    Path39DD0(const char *base) { func_0001B518(this, (s32)base); }
+    Path39DD0(const char *base) { func_0001B518((MusicMainObj *)(this), (s32)base); }
     ~Path39DD0() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
     const char *append(const char *s) { return (const char *)func_0001B66C((s32)this, (s32)s); }
 };

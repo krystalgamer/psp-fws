@@ -327,7 +327,7 @@ extern "C" s32 func_0003AC0C(s32 arg0_raw, s32 arg1_raw) {
         return 1;
     }
     arg0->p0->pF8 = arg0;
-    func_00041C80((s32) arg0->p0, 3, arg0->p4);
+    func_00041C80((s32) arg0->p0, 3, (VideoStateObj *)(arg0->p4));
     *arg1 = arg0->p4->w4;
     if (*arg1 & 0xE0000000) {
         func_0002BB0C(arg0);
@@ -361,7 +361,7 @@ extern "C" s32 func_0003AD1C(s32 arg0_raw, s32 mode, s32 arg2_raw) {
         return 1;
     }
     arg0->p0->pF8 = arg0;
-    func_00041C80((s32) arg0->p0, mode, arg0->p4);
+    func_00041C80((s32) arg0->p0, mode, (VideoStateObj *)(arg0->p4));
     *arg2 = arg0->p4->w4;
     if (*arg2 & 0xE0000000) {
         func_0002BB0C(arg0);

@@ -5,11 +5,11 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002C894(void *arg0) {
-    s32 p = ((MusicMainObj *)arg0)->unk08;
+extern "C" s32 func_0002C894(MusicMainObj *arg0) {
+    s32 p = arg0->unk08;
     if (__builtin_expect(p != 0, 0)) {
         ((void (*)(s32))M2C_FIELD(M2C_FIELD(p, s32 *, 0), s32 *, 4))(p);
-        ((MusicMainObj *)arg0)->unk08 = 0;
+        arg0->unk08 = 0;
     }
     return 0;
 }

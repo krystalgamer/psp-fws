@@ -27,7 +27,7 @@ extern "C" void func_000222E0(char *p) {
     func_00025184(p + 0x48, D_00064B80);
     func_0002515C(p + 0x74, D_00064B90);
     *(char **) (p + 0x74) = (char *) &D_00064AD8;
-    func_0004188C(p + 0x7C);
+    func_0004188C((IntrusiveListHead *)(p + 0x7C));
     *(char **) (p + 0x60) = p + 0x5C;
     *(char **) (p + 0x68) = p + 0x64;
     *(u8 *) (p + 0x50) = 0;
@@ -58,7 +58,7 @@ extern "C" void func_00022388(char *p) {
     func_00025184(p + 0x48, D_00064B80);
     func_0002515C(p + 0x74, D_00064B90);
     *(char **) (p + 0x74) = (char *) &D_00064AD8;
-    func_0004188C(p + 0x7C);
+    func_0004188C((IntrusiveListHead *)(p + 0x7C));
     *(char **) (p + 0x60) = p + 0x5C;
     *(char **) (p + 0x68) = p + 0x64;
     *(u8 *) (p + 0x50) = 0;

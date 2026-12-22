@@ -1423,15 +1423,14 @@ s32 func_0005044C(void *arg0) {
 
 s32 func_00050478(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 var_a0;
-    void *temp_v0;
-
-    temp_v0 = (arg1 * 0xC) + arg0 + (0xAF0 + LAYOUT_310_P32);
+    MsVideoMainObj *temp_v0;
+    temp_v0 = (MsVideoMainObj *)((arg1 * 0xC) + arg0 + (0xAF0 + LAYOUT_310_P32));
     var_a0 = 1;
     if (arg1 < 3U) {
         var_a0 = 0;
-        ((MsVideoMainObj *)temp_v0)->unk08 = arg1;
-        ((MsVideoMainObj *)temp_v0)->unk04 = arg2;
-        ((MsVideoMainObj *)temp_v0)->unk0C = arg3;
+        temp_v0->unk08 = arg1;
+        temp_v0->unk04 = arg2;
+        temp_v0->unk0C = arg3;
     }
     return var_a0;
 }
@@ -1938,14 +1937,13 @@ s32 func_00051D40(MsVideoMainObj *arg0) {
 }
 
 s32 func_00051D58(MsVideoMainObj *arg0, u32 arg1, s32 * arg2) {
-    void *temp_a0;
-
+    MsVideoMainObj *temp_a0;
     if (arg2 != NULL) {
-        temp_a0 = (void *)arg0->unk14;
+        temp_a0 = (MsVideoMainObj *)((void *)arg0->unk14);
         if (temp_a0 == NULL) {
             *arg2 = 0;
-        } else if ((u32) ((MsVideoMainObj *)temp_a0)->unk00 >= arg1) {
-            *arg2 = ((s32 *)((arg1 * 4) + ((MsVideoMainObj *)temp_a0)->unk04))[-1];
+        } else if ((u32) temp_a0->unk00 >= arg1) {
+            *arg2 = ((s32 *)((arg1 * 4) + temp_a0->unk04))[-1];
         } else {
             *arg2 = 0;
         }
@@ -2194,20 +2192,22 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00050C08);
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 s32 func_00050C08(struct Unk_func_00050C08_0 *arg0, s32 arg1) {
-    ((MsVideoMainObj *)arg0)->unk1428 = arg1;
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+    obj->unk1428 = arg1;
     func_0006408C(&arg0->pad0[0x48]);
     func_000566F8(&arg0->pad0[0x350], arg1);
-    func_00059A2C(((MsVideoMainObj *)arg0)->unk13B4, arg1);
+    func_00059A2C(obj->unk13B4, arg1);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_00050C08(struct Unk_func_00050C08_0 *arg0, s32 arg1) {
-    ((MsVideoMainObj *)arg0)->unk13F4 = arg1;
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+    obj->unk13F4 = arg1;
     func_00063FF8((struct Unk_func_00063FF8_0 *) &arg0->pad0[0x48], arg1);
     func_000566F8(&arg0->pad0[0x330], arg1);
-    func_00059A2C(((MsVideoMainObj *)arg0)->unk1374, arg1);
+    func_00059A2C(obj->unk1374, arg1);
     return 0;
 }
 #endif

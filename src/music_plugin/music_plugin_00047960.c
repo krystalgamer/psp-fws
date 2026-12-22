@@ -93,7 +93,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
 
 extern "C" s32 func_00047C28(s32 arg0) {
     Oma47C28 *self = (Oma47C28 *)arg0;
-    if (!func_000562D0(self->base4)) {
+    if (!func_000562D0((MusicIoBuf8000 *)self->base4)) {
         return (s32)0x80041005;
     }
     if (self->unk8064 < 0) {
@@ -142,7 +142,7 @@ extern "C" s32 func_00047C28(s32 arg0) {
         }
         self->unk803C = (u32)func_0001E0C8((s32)(p + 4));
         s32 codec = func_0001E000((s32)(p + 0x20));
-        u32 dataSize = (u32)func_000562E8(self->base4) - self->unk803C - self->unk8038;
+        u32 dataSize = (u32)func_000562E8((MusicIoBuf8000 *)self->base4) - self->unk803C - self->unk8038;
         switch (codec) {
         case 0x4002900:
             self->unk8044 = 44100;
@@ -206,7 +206,7 @@ s32 func_00055150(void *);
 struct Parser48124 {
     u32 d[4];
     Parser48124(void *p, s32 len) {
-        func_00055134(this, (s32)p, len);
+        func_00055134((MusicMainObj *)(this), (s32)p, len);
     }
     ~Parser48124() {
         func_00055148((s32)this);
@@ -400,7 +400,7 @@ extern "C" s32 func_00048568(void *self, void *arg1, s32 maxLen, s32 enc) {
 extern "C" s32 func_0004870C(s32 self, s32 *out) {
     *out = 0;
     if (M2C_VFIELD(self, s32, 0x8040) == (s32)0xF0000000) {
-        if (func_000562D0((void *)(self + 4)) == 0) {
+        if (func_000562D0((MusicIoBuf8000 *)(self + 4)) == 0) {
             func_000475A0(self);
             *out = func_00047C28(self);
             func_000475BC(self);

@@ -279,7 +279,7 @@ extern "C" s32 func_000499F4(void *self_, u8 flag, s32 *out) {
     } else {
         self->unk24 = 1;
         self->unk10 = 2;
-        self->unk1C = func_0004D008((void *)self->unk28) - 0x14;
+        self->unk1C = func_0004D008((MusicIoBuf4000 *)self->unk28) - 0x14;
     }
     *out = 0x1000;
     return 1;
@@ -380,11 +380,11 @@ extern "C" s32 func_00049C90(void *self_, s32 flag_, s32 *out) {
         self->unk20 = 0;
         return 1;
     } else {
-        if (func_0004D008(self->unk28) - 10 < 0) {
+        if (func_0004D008((MusicIoBuf4000 *)self->unk28) - 10 < 0) {
             *out = 0x1006;
             return 0;
         }
-        void *p = func_0004D020(self->unk28, func_0004D008(self->unk28) - 10, 10, 0, out);
+        void *p = func_0004D020(self->unk28, func_0004D008((MusicIoBuf4000 *)self->unk28) - 10, 10, 0, out);
         if (p == 0) {
             if (*out != 0x1007) {
                 return 0;

@@ -14,14 +14,12 @@ extern "C" void func_0001DA14(s32 arg0) {
     ((void (*)(const char *, s32)) func_0001D0D4)(D_00048630, *(s32 *)(arg0 + 4));
 }
 
-void func_000250D4(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_000257A0(obj->unk04);
+void func_000250D4(VideoStateObj *arg0) {
+    func_000257A0(arg0->unk04);
 }
 
-void func_000250F0(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_00025940(obj->unk04);
+void func_000250F0(VideoStateObj *arg0) {
+    func_00025940(arg0->unk04);
 }
 
 Class_000644E8::Class_000644E8() {
@@ -451,8 +449,6 @@ s32 func_00025B20(void) {
 }
 
 #if FW_VERSION == 100
-struct PsLN { s32 v; PsLN *next; };
-struct PsLL { s32 p0; s32 count; PsLN *head; };
 extern "C" s32 func_00025B70(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;

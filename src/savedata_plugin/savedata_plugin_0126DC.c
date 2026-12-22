@@ -51,7 +51,7 @@ s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
     }
     func_0000F280(p);
     func_0000F298(p, pos, 1);
-    func_0000FB5C(p, b);
+    func_0000FB5C((SuStateObj *)(p), b);
     s32 idx = -1;
     if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o->owner)->list->curIndex;
@@ -123,7 +123,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012868);
 void func_0001060C(Class_000227B8Ex *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        func_0000F3D4(*it);
+        func_0000F3D4((SuStateObj *)(*it));
     }
 }
 
@@ -156,7 +156,7 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
     }
     it.advance(n);
     UnkPolyObj *v = ((Class_000212C0 *) *it)->unk1C;
-    s32 r = func_0000F758(v);
+    s32 r = func_0000F758((SuStateObj *)(v));
     if (r < 0) {
         return r;
     }
@@ -258,7 +258,7 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, void *a3_)
         a0->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04(a3->unk38->unk18) != 0) {
+    if (func_0000BC04((SuStateObj *)(a3->unk38->unk18)) != 0) {
         a0->KillTimerCB(0x70);
         return;
     }
@@ -291,7 +291,7 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
     s32 first = ((Class_00022578 *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000CC00(o->unk50, o->owner, M2C_FIELD(((Class_000212C0 *) *it)->unk1C, s32 *, 4), first);
+        func_0000CC00((SdPreviewLoader *) o->unk50, (SuPageCtx *) o->owner, (void *) M2C_FIELD(((Class_000212C0 *) *it)->unk1C, s32 *, 4), first);
     }
 }
 

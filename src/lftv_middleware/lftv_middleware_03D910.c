@@ -688,15 +688,16 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D2Ev);
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D1Ev);
 
 void _ZN14Class_00056AF0D0Ev(s32 **arg0) {
-    ((LftvMwBuf *)arg0)->unk00.p = &D_00056AF0;
-    func_00045EA4(((LftvMwBuf *)arg0)->unk08, ((LftvMwBuf *)arg0)->unk10);
-    ((LftvMwBuf *)arg0)->unk08 = 0;
-    func_00045EA4(((LftvMwBuf *)arg0)->unk0C, ((LftvMwBuf *)arg0)->unk10);
-    ((LftvMwBuf *)arg0)->unk00.p = &D_00056878;
-    ((LftvMwBuf *)arg0)->unk0C = 0;
-    ((LftvMwBuf *)arg0)->unk10 = 0;
-    ((LftvMwBuf *)arg0)->unk14 = 0;
-    ((LftvMwBuf *)arg0)->unk04 = 0;
+    LftvMwBuf *obj = (LftvMwBuf *)arg0;
+    obj->unk00.p = &D_00056AF0;
+    func_00045EA4(obj->unk08, obj->unk10);
+    obj->unk08 = 0;
+    func_00045EA4(obj->unk0C, obj->unk10);
+    obj->unk00.p = &D_00056878;
+    obj->unk0C = 0;
+    obj->unk10 = 0;
+    obj->unk14 = 0;
+    obj->unk04 = 0;
     scePaf_6261C0A5(arg0);
 }
 #endif
@@ -969,23 +970,25 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000446A0);
 
 #if FW_VERSION < 352
 s32 func_00044718(s32 arg0) {
+    LftvMwBuf *obj = (LftvMwBuf *)arg0;
     s32 temp_s0;
     s32 temp_s1;
 
-    ((LftvMwBuf *)arg0)->unk04 = 0;
-    temp_s0 = sce_paf_private_strlen(((LftvMwBuf *)arg0)->unk08);
-    temp_s1 = temp_s0 + sce_paf_private_strlen(((LftvMwBuf *)arg0)->unk0C);
-    return temp_s1 + sce_paf_private_strlen(((LftvMwBuf *)arg0)->unk10) + 4;
+    obj->unk04 = 0;
+    temp_s0 = sce_paf_private_strlen(obj->unk08);
+    temp_s1 = temp_s0 + sce_paf_private_strlen(obj->unk0C);
+    return temp_s1 + sce_paf_private_strlen(obj->unk10) + 4;
 }
 #else
 s32 func_00044718(s32 arg0) {
+    LftvMwBuf *obj = (LftvMwBuf *)arg0;
     s32 temp_s0;
     s32 temp_s1;
 
-    ((LftvMwBuf *)arg0)->unk04 = 0;
-    temp_s0 = scePaf_C1B0AA0D(((LftvMwBuf *)arg0)->unk08);
-    temp_s1 = temp_s0 + scePaf_C1B0AA0D(((LftvMwBuf *)arg0)->unk0C);
-    return temp_s1 + scePaf_C1B0AA0D(((LftvMwBuf *)arg0)->unk10) + 4;
+    obj->unk04 = 0;
+    temp_s0 = scePaf_C1B0AA0D(obj->unk08);
+    temp_s1 = temp_s0 + scePaf_C1B0AA0D(obj->unk0C);
+    return temp_s1 + scePaf_C1B0AA0D(obj->unk10) + 4;
 }
 #endif
 

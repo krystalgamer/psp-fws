@@ -138,9 +138,9 @@ void func_000186D8(s32 arg0, s32 arg1) {
     }
 }
 
-void func_00018710(s32 arg0) {
-    ((MusicMainObj *)arg0)->unk00 = 0;
-    ((MusicMainObj *)arg0)->unk04 = 0;
+void func_00018710(MusicMainObj *arg0) {
+    arg0->unk00 = 0;
+    arg0->unk04 = 0;
 }
 
 void func_0001871C(void *arg0) {

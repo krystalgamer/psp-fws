@@ -24,7 +24,7 @@ extern "C" s32 func_0001C088(void *arg0, s32 arg1, s32 arg2) {
     n = func_000166C4(*(s32 *)((char *)arg0 + 4));
     if (func_0001C8A8(arg0) != 0) {
         for (i = 0; i < n; i++) {
-            if (arg2 == func_0001C3A4(arg0, i, arg1)) {
+            if (arg2 == func_0001C3A4((MusicMainObj *)(arg0), i, arg1)) {
                 func_0001A970(arg1, i);
                 return 0;
             }
@@ -34,7 +34,7 @@ extern "C" s32 func_0001C088(void *arg0, s32 arg1, s32 arg2) {
     }
     func_0001A80C(arg1, 0);
     for (i = 0; i < n; i++) {
-        if (arg2 == func_0001C3A4(arg0, i, arg1))
+        if (arg2 == func_0001C3A4((MusicMainObj *)(arg0), i, arg1))
             return i;
     }
     return -2;

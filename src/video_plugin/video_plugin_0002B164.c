@@ -33,15 +33,15 @@ extern "C" s32 func_0002B240(Q2B240 *q, Item2B240 *out) {
 extern M2C_UNK D_00043F98;
 void *operator new[](unsigned int);
 
-void func_0002B2E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, void **, 0) = (void *) &D_00043F98;
-    M2C_FIELD(arg0, void **, 8) = (void *) &D_00043FA8;
-    func_0002C998((s32 *)((u8 *) arg0 + 0xC), (void *)arg3);
+void func_0002B2E8(Class_00043F98 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    *(void **) arg0 = (void *) &D_00043F98;
+    arg0->vptr8 = (void *) &D_00043FA8;
+    func_0002C998(&arg0->evfId, (void *)arg3);
     func_0002C6B0((u8 *) arg0 + 0x1C, arg2);
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, void **, 0x10) = operator new[](arg1 << 4);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->count = arg1;
+    arg0->buf = (char *) operator new[](arg1 << 4);
+    arg0->unk14 = 0;
+    arg0->unk4 = 0;
 }
 
 extern s32 D_00043F98;

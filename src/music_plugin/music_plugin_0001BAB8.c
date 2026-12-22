@@ -54,7 +54,7 @@ extern "C" void func_0001BB90(char *arg0, s32 arg1) {
 
 Class_0005D078::~Class_0005D078() {
     func_0001BCE8();
-    func_0001D1B0((s32) this);
+    func_0001D1B0((MusicMainObj *)((s32) this));
 }
 
 void func_0001BCCC(s32 arg0) {
@@ -161,7 +161,7 @@ extern "C" s32 func_0001BE08(Obj1BE08 *self, s32 arg1, s32 *arg2, u8 arg3, s32 a
     s32 sel = arr[idx].f08;
     func_0001EA14((s32) arr, count, 0);
     func_0001C66C((s32) self);
-    func_0001D1B0((s32) self);
+    func_0001D1B0((MusicMainObj *)((s32) self));
     self->f0C = arr;
     Item1BE08 *it = (Item1BE08 *) func_00016774(self->f04, self->f08, sel);
     if (it != 0) {

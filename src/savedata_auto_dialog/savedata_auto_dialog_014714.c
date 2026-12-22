@@ -210,18 +210,18 @@ s32 func_00014BE0(const char *name, u16 mode) {
         sce_paf_private_sprintf(path, D_00020610, "ms0:/PSP/SAVEDATA", name);
         ret = func_00008DEC(sfo, path);
         if (ret != 0) {
-            func_00015280(sfo);
+            func_00015280((SuStateObj *)(sfo));
             return ret;
         }
         sce_paf_private_sprintf((char *)sfo + 0xC, D_00020618, path);
         ret = func_00014E0C(sfo);
         if (ret < 0) {
-            func_00015280(sfo);
+            func_00015280((SuStateObj *)(sfo));
             return ret;
         }
         ret = func_00015394(sfo);
         if (ret != 0) {
-            func_00015280(sfo);
+            func_00015280((SuStateObj *)(sfo));
             return ret;
         }
         M2C_FIELD(sfo, u16 *, 0xFA) = func_000125E8(mode);
@@ -250,7 +250,7 @@ s32 func_0000A734(s32 a0) {
     sce_paf_private_sprintf(path, D_00020610, (char *)arg0 + 0xC, "PARAM.SFO");
     ret = func_00009330(path);
     if (ret == 1) {
-        func_00015280(arg0);
+        func_00015280((SuStateObj *)(arg0));
         return 0;
     }
     if (__builtin_expect(func_000150EC(arg0) < 0, 0)) {
@@ -271,7 +271,7 @@ s32 func_0000A734(s32 a0) {
     if (ret < 0) {
         goto fail;
     }
-    func_00015280(arg0);
+    func_00015280((SuStateObj *)(arg0));
     return 0;
 fail:
     func_00015280(arg0);

@@ -11,7 +11,7 @@ void func_00017678(s32 arg) {
     }
 }
 
-void func_00010898(void *arg0) {
+void func_00010898(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00025B2C, 0, 0x10);
     sce_paf_private_memcpy(&D_00025B2C, arg0, 0x10);
 }
@@ -269,7 +269,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 a
     }
     if (alloc == 0) {
         func_00018C48(sfo);
-        func_000145FC(obj);
+        func_000145FC((SuStateObj *)(obj));
         return sfoSize;
     }
     obj->buf = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -289,7 +289,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 a
     return (s32)obj;
 fail:
     func_00018C48(sfo);
-    func_000145FC(obj);
+    func_000145FC((SuStateObj *)(obj));
     return 0;
 }
 #else
@@ -593,18 +593,19 @@ s32 func_000186CC(s32 h, void *buf) {
 }
 
 s32 func_00011CA4(void *self, u8 *buf) {
+    SuSfoWrap *obj = (SuSfoWrap *)self;
     u8 *p = buf;
     SfEntryRef *ref;
     s32 i;
     s32 n;
     for (i = 0; i < 3; i++) {
-        if (func_0001B830(((SuSfoWrap *)(self))->file, D_00020530[i], (void **) &ref) != 0) {
+        if (func_0001B830(obj->file, D_00020530[i], (void **) &ref) != 0) {
             continue;
         }
         {
             n = func_00018BF4((const char *) p, D_00020510[i]);
             if (n > 0 && n < D_00020510[i]) {
-                if (func_000187B0(((SuSfoWrap *)(self))->file, ref, p, n) != 0) {
+                if (func_000187B0(obj->file, ref, p, n) != 0) {
                     continue;
                 }
             }
@@ -612,7 +613,7 @@ s32 func_00011CA4(void *self, u8 *buf) {
         }
     }
     if (buf[0x500] < 12) {
-        func_000187B0(((SuSfoWrap *)(self))->file, ref, buf + 0x500, D_00020510[3]);
+        func_000187B0(obj->file, ref, buf + 0x500, D_00020510[3]);
     }
     return 0;
 }

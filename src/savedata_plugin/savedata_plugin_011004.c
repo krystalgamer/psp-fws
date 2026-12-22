@@ -63,7 +63,7 @@ void func_00011110(SuStateObj *arg0) {
         ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_00013680(temp_s1);
+    func_00013680((SuArrM *)(temp_s1));
 }
 
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {

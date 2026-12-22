@@ -308,11 +308,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00059364);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-void func_000593B0(u16 arg0, M2C_UNK arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg1;
-    if (obj->unk08 != 0) {
+void func_000593B0(u16 arg0, VideoStateObj *arg1) {
+    if (arg1->unk08 != 0) {
 
-    } else if (func_00013FA0(arg0 & 0xFFFF, obj->unk00) != 2) {
+    } else if (func_00013FA0(arg0 & 0xFFFF, arg1->unk00) != 2) {
         func_00050F1C((struct Unk_func_00050F1C_0 *)arg1);
     }
 }
@@ -340,12 +339,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00059400);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-M2C_UNK func_00059450(void *arg0, M2C_UNK arg1, s32 arg2) {
-    VideoStateObj *obj = (VideoStateObj *)arg2;
+M2C_UNK func_00059450(void * arg0, M2C_UNK arg1, VideoStateObj *arg2) {
     s32 temp_v0;
     s32 var_v1 = 0;
-    if (obj->unk08 == 0) {
-        temp_v0 = func_00018ECC((s32)arg0, arg1, obj->unk00);
+    if (arg2->unk08 == 0) {
+        temp_v0 = func_00018ECC((s32)arg0, arg1, arg2->unk00);
         if (temp_v0 != arg1) {
             func_00050F1C((struct Unk_func_00050F1C_0 *)arg2);
         }
@@ -1064,34 +1062,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A548);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000415B4);
 
-void func_00041618(void *arg0_, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+void func_00041618(MsvChapterList *arg0_, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     MsvChapterEntry *temp_v0;
 
-    if (arg1 < arg0->count) {
-        temp_v0 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+    if (arg1 < arg0_->count) {
+        temp_v0 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0_->entries);
         temp_v0->pts90k = (s32) (((((arg2 * 0x3C) + arg3) * 0x3C) + arg4) * 0x15F90);
         temp_v0->flags = (s32) (temp_v0->flags | 2);
     }
 }
 
-void func_00041678(void *arg0_, u32 arg1, s32 arg2) {
-    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+void func_00041678(MsvChapterList *arg0_, u32 arg1, s32 arg2) {
     MsvChapterEntry *temp_v1;
 
-    if (arg1 < arg0->count) {
-        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+    if (arg1 < arg0_->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0_->entries);
         temp_v1->pts90k = arg2;
         temp_v1->flags = (s32) (temp_v1->flags | 2);
     }
 }
 
-void func_000416AC(void *arg0_, u32 arg1, s32 arg2) {
-    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+void func_000416AC(MsvChapterList *arg0_, u32 arg1, s32 arg2) {
     MsvChapterEntry *temp_v1;
 
-    if (arg1 < arg0->count) {
-        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+    if (arg1 < arg0_->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0_->entries);
         temp_v1->unk08 = arg2;
         temp_v1->flags = (s32) (temp_v1->flags | 1);
     }
@@ -1099,12 +1094,11 @@ void func_000416AC(void *arg0_, u32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000416E0(void *arg0_, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
-    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+s32 func_000416E0(MsvChapterList *arg0_, u32 arg1, s32 * arg2, s32 * arg3, s32 * arg4, s32 * arg5, s32 * arg6, s32 * arg7) {
     MsvChapterEntry *temp_v1;
 
-    if (arg1 < arg0->count) {
-        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+    if (arg1 < arg0_->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0_->entries);
         if (temp_v1->flags & 4) {
             if (arg2 != NULL) {
                 *arg2 = (s32) temp_v1->year;
@@ -1132,12 +1126,11 @@ s32 func_000416E0(void *arg0_, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
 #endif
 
 #if FW_VERSION == 103
-s32 func_000416E0(void *arg0_, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
-    MsvChapterList *arg0 = (MsvChapterList *)arg0_;
+s32 func_000416E0(MsvChapterList *arg0_, u32 arg1, s32 * arg2, s32 * arg3, s32 * arg4, s32 * arg5, s32 * arg6, s32 * arg7) {
     MsvChapterEntry *temp_v1;
 
-    if (arg1 < arg0->count) {
-        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0->entries);
+    if (arg1 < arg0_->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32)arg0_->entries);
         if (temp_v1->flags & 4) {
             if (arg2 != NULL) {
                 *arg2 = (s32) temp_v1->year;
@@ -1248,10 +1241,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00041828);
 #endif
 
 #if FW_VERSION == 103
-void func_00041874(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_00041874(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
@@ -1266,48 +1259,48 @@ void func_000450A8(void) {
 #endif
 
 #if FW_VERSION == 150
-void func_000450C8(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_000450C8(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION == 152
-void func_000450C8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_000450C8(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION == 150
-void func_0004188C(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0004188C(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 152
-void func_0004188C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0004188C(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_000418A4(void *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+void func_000418A4(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    arg0->vptr = &D_00065A58;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -1317,16 +1310,16 @@ void func_000418A4(void *arg0) {
     }
 }
 
-void func_000418FC(void *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+void func_000418FC(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    arg0->vptr = &D_00065A58;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }

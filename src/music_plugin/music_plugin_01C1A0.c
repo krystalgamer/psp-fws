@@ -31,7 +31,7 @@ struct Obj1C1A0 {
 
 extern "C" s32 func_000165FC(s32, s32);
 extern "C" s32 func_0001C088(s32, s32, s32);
-extern "C" Item1C1A0 *func_0001C3A4(s32, s32, s32);
+extern "C" Item1C1A0 *func_0001C3A4(MusicMainObj *, s32, s32);
 extern "C" s32 func_0001D1F4(s32, s32);
 
 s32 Obj1C1A0::Method_0001C1A0(s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4) {
@@ -52,7 +52,7 @@ s32 Obj1C1A0::Method_0001C1A0(s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4) {
     s32 bad = 0;
     s32 val = -1;
     for (s32 i = 0; i < n; i++, p++) {
-        Item1C1A0 *item = func_0001C3A4((s32)this, i, a2);
+        Item1C1A0 *item = func_0001C3A4((MusicMainObj *)((s32)this), i, a2);
         if (*a1 < 0) {
             if (func_00017BA8(f04, (s32)item) != 0) {
                 bad++;

@@ -9270,8 +9270,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00019F94);
 
 #if FW_VERSION >= 260
 void func_0001AAA0(struct Unk_func_0001AAA0_0 *arg0) {
-    if (((VshMainVer270B *)arg0)->unkD5 != 0) {
-        ((VshMainVer270B *)arg0)->unk8C = (s32) (((VshMainVer270B *)arg0)->unk8C | 4);
+    VshMainVer270B *obj = (VshMainVer270B *)arg0;
+    if (obj->unkD5 != 0) {
+        obj->unk8C = (s32) (obj->unk8C | 4);
         func_0001D3D8((s32) arg0);
     }
 }
@@ -9645,13 +9646,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001BF38);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000DD94(void *arg0) {
+    VshMainVer150_C0 *obj = (VshMainVer150_C0 *)arg0;
     s32 temp_s0;
 
-    temp_s0 = ((VshMainVer150_C0 *)arg0)->unkC0;
+    temp_s0 = obj->unkC0;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
         operator delete((void *) (temp_s0));
-        ((VshMainVer150_C0 *)arg0)->unkC0 = 0;
+        obj->unkC0 = 0;
     }
 }
 #endif
@@ -9777,13 +9779,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001C008);
 
 #if FW_VERSION >= 250
 void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
+    VshMainVer270A *obj = (VshMainVer270A *)arg0;
     s32 temp_s0;
 
-    temp_s0 = ((VshMainVer270A *)arg0)->unk4CC;
+    temp_s0 = obj->unk4CC;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
         operator delete((void *) (temp_s0));
-        ((VshMainVer270A *)arg0)->unk4CC = 0;
+        obj->unk4CC = 0;
     }
 }
 #endif
@@ -13762,6 +13765,7 @@ u8 vsh_2695A5B8(u8 arg0) {
 }
 
 void func_00015598(VecHeader *arg0, s32 arg1) {
+    VshMainObj *obj = (VshMainObj *)arg0;
     s32 temp_v0;
 
     arg0->data = 0;
@@ -13769,9 +13773,9 @@ void func_00015598(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_0001AAC8 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00 = temp_v0;
+    obj->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04 = arg1;
+        obj->unk04 = arg1;
     }
 }
 
@@ -13853,6 +13857,7 @@ s32 func_00028B0C(void) {
 
 #if FW_VERSION >= 350
 void func_00028B2C(VecHeader *arg0, s32 arg1) {
+    VshMainObj *obj = (VshMainObj *)arg0;
     s32 temp_v0;
 
     arg0->data = 0;
@@ -13860,15 +13865,16 @@ void func_00028B2C(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_0003CF70 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00 = temp_v0;
+    obj->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04 = arg1;
+        obj->unk04 = arg1;
     }
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00028B2C(VecHeader *arg0, s32 arg1) {
+    VshMainObj *obj = (VshMainObj *)arg0;
     s32 temp_v0;
 
     arg0->data = 0;
@@ -13876,9 +13882,9 @@ void func_00028B2C(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_00030A0C = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00 = temp_v0;
+    obj->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04 = arg1;
+        obj->unk04 = arg1;
     }
 }
 #endif

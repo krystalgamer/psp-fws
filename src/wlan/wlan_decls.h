@@ -1271,7 +1271,7 @@ s32 func_00010AF4(void);
 s32 func_00010AFC(void);
 s32 func_00010B04(void);
 s32 func_00010B0C(void);
-void func_00010F6C(void *arg0);
+void func_00010F6C(SceWlanMac250 *arg0);
 #if FW_VERSION == 352
 s32 func_00011BB0(SceWlanMac *m, u8 *f);
 #endif

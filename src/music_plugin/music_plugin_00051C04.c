@@ -252,11 +252,11 @@ void func_000523F0(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk0C = 0;
 }
 
-void func_00052408(void *arg0, s32 arg1, s32 arg2) {
-    ((MusicMainObj *)arg0)->unk08 = -1;
-    ((MusicMainObj *)arg0)->unk00 = arg1;
-    ((MusicMainObj *)arg0)->unk04 = arg2;
-    ((MusicMainObj *)arg0)->unk0C = 0;
+void func_00052408(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk08 = -1;
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
+    arg0->unk0C = 0;
 }
 
 void func_00052420(void) {
@@ -393,7 +393,7 @@ static inline void init_526A0(Obj526A0 *self) {
     self->str5C_buf = &PRX_ZERO;
     self->str5C_len = 0;
     self->unk68 = 0;
-    func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
+    func_00052408((MusicMainObj *)(self->obj12C), (s32)self->buf6C, 0x10);
     new (self->evf140) Class_0005E088(D_00060DF8);
     new (self->sema148) Class_0005E098(D_00060E20);
     self->unk150 = 0;
@@ -445,7 +445,7 @@ static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, 
     self->str5C_buf = &PRX_ZERO;
     self->str5C_len = 0;
     self->unk68 = 0;
-    func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
+    func_00052408((MusicMainObj *)(self->obj12C), (s32)self->buf6C, 0x10);
     new (self->evf140) Class_0005E088(D_00060DF8);
     new (self->sema148) Class_0005E098(D_00060E20);
     self->unk150 = 0;

@@ -197,7 +197,13 @@ typedef struct MusicMainObj {
     s32 unk5C;
     u8 pad60[8];
     s32 unk68;
-    u8 pad6C[0x20];
+    s32 unk6C;
+    s32 unk70;
+    u8 pad74[8];
+    s32 unk7C;
+    s32 unk80;
+    s32 unk84;
+    u8 pad88[4];
     u32 unk8C;
     s32 unk90;
     s32 unk94;
@@ -215,7 +221,21 @@ typedef struct MusicMainObj {
     s32 unk330;
     u8 pad334[8];
     s32 unk33C;
+    u8 pad340[0xC8];
+    s32 unk408;
+    u8 pad40C[0x400];
+    s32 unk80C;
 } MusicMainObj;
+
+typedef struct MusicBoxCounts {
+    u8 pad00[0x60];
+#if FW_VERSION >= 152
+    u8 pad60[4];
+#endif
+    s32 countA;
+    u8 pad64[0xC];
+    s32 countB;
+} MusicBoxCounts;
 
 typedef struct MusicVer201 {
     u8 pad0[8];

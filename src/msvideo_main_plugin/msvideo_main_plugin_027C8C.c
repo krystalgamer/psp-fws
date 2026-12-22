@@ -1165,7 +1165,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CBBC);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CC08);
 
 #if FW_VERSION < 350
-void func_0002CC5C(void *arg0) {
+void func_0002CC5C(MsVideoMainFlags *arg0) {
     u8 temp_a0;
     paf::Framework *temp_v0;
 
@@ -1173,12 +1173,12 @@ void func_0002CC5C(void *arg0) {
     temp_v0 = paf::Framework::Instance();
     temp_a0 = temp_v0->unk94;
     temp_v0->unk94 = 1U;
-    ((MsVideoMainFlags *)arg0)->unk04 = temp_a0;
-    paf::Framework::Instance()->unk94 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
-    ((MsVideoMainFlags *)arg0)->unk05 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
+    arg0->unk04 = temp_a0;
+    paf::Framework::Instance()->unk94 = (u8) arg0->unk04;
+    arg0->unk05 = (u8) arg0->unk04;
 }
 #else
-void func_0002CC5C(void *arg0) {
+void func_0002CC5C(MsVideoMainFlags *arg0) {
     u8 temp_a0;
     paf::Framework *temp_v0;
 
@@ -1186,9 +1186,9 @@ void func_0002CC5C(void *arg0) {
     temp_v0 = paf::Framework::Instance();
     temp_a0 = temp_v0->unk94;
     temp_v0->unk94 = 1U;
-    ((MsVideoMainFlags *)arg0)->unk04 = temp_a0;
-    paf::Framework::Instance()->unk94 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
-    ((MsVideoMainFlags *)arg0)->unk05 = (u8) ((MsVideoMainFlags *)arg0)->unk04;
+    arg0->unk04 = temp_a0;
+    paf::Framework::Instance()->unk94 = (u8) arg0->unk04;
+    arg0->unk05 = (u8) arg0->unk04;
 }
 #endif
 

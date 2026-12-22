@@ -21,12 +21,12 @@ void func_0001B4A4(MusicMainObj *arg0, s32 arg1) {
     }
 }
 
-void func_0001B518(void *arg0, s32 arg1) {
+void func_0001B518(MusicMainObj *arg0, s32 arg1) {
     void *temp_s1;
 
     ((MusicMainObj *)arg0)->unk00 = (s32)&D_0005CFA0;
-    M2C_FIELD(arg0, s32 *, 0x408) = 0;
-    temp_s1 = arg0 + 4;
+    arg0->unk408 = 0;
+    temp_s1 = ((u8 *)arg0) + 4;
     sce_paf_private_memset(temp_s1, 0, 0x401);
     if (arg1 != 0) {
         func_0001BAB8((s32) arg0, (s32) temp_s1, 0x401, arg1);
@@ -556,16 +556,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C8B8);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001C918(s32 arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = ((MusicMainObj *)arg0)->unk10 & ~8;
-    ((MusicMainObj *)arg0)->unk10 = temp_v0;
+    temp_v0 = obj->unk10 & ~8;
+    obj->unk10 = temp_v0;
     var_v1 = temp_v0;
     if (arg1 & 0xFF) {
         var_v1 = temp_v0 | 8;
     }
-    ((MusicMainObj *)arg0)->unk10 = var_v1;
+    obj->unk10 = var_v1;
     func_0001C7C4(arg0, func_0001C7B4(arg0));
     return 0;
 }

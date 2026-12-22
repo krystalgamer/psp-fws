@@ -8,8 +8,8 @@
 #if FW_VERSION == 100
 extern "C" {
 s32 func_0002CDB0(void *, s32);
-s32 func_0002CFF0(void *, s32);
-s32 func_0002CFB4(void *, s32);
+s32 func_0002CFF0(MusicMainObj *, s32);
+s32 func_0002CFB4(MusicMainObj *, s32);
 }
 
 struct Self2D258 {
@@ -31,8 +31,8 @@ extern "C" s32 func_0002D258(Self2D258 *self) {
     if (__builtin_expect(r < 0, 0)) return r;
     r = func_0002CDB0(self, 0x1010);
     if (__builtin_expect(r < 0, 0)) return r;
-    self->unk18 = func_0002CFF0(self, 0);
-    self->unk1C = func_0002CFB4(self, 4);
+    self->unk18 = func_0002CFF0((MusicMainObj *)(self), 0);
+    self->unk1C = func_0002CFB4((MusicMainObj *)(self), 4);
     if (__builtin_expect((self->unk1C & 0xFF00U) > 0x100U, 0)) {
         return 0x80040004;
     }
@@ -47,9 +47,9 @@ extern "C" s32 func_0002D258(Self2D258 *self) {
     }
     s32 off = 0x10;
     for (s32 i = 0; i < self->unk20; i++, off += 0x10) {
-        self->unk24[i].unk4 = func_0002CFF0(self, off);
-        self->unk24[i].unk8 = func_0002CFF0(self, off + 4);
-        self->unk24[i].unkC = func_0002CFF0(self, off + 8);
+        self->unk24[i].unk4 = func_0002CFF0((MusicMainObj *)(self), off);
+        self->unk24[i].unk8 = func_0002CFF0((MusicMainObj *)(self), off + 4);
+        self->unk24[i].unkC = func_0002CFF0((MusicMainObj *)(self), off + 8);
     }
     return 0;
 }
@@ -78,13 +78,13 @@ extern "C" s32 func_0002D41C(Self2D258 *self, s32 id, Class_0005E7F8 **out, s32 
         if (r < 0) return r;
         rel = 0;
     }
-    s32 tag = func_0002CFF0(self, rel);
+    s32 tag = func_0002CFF0((MusicMainObj *)(self), rel);
     if (found->unk4 != tag) {
         return 0x8000FFFF;
     }
-    found->unk10 = func_0002CFB4(self, rel + 4);
-    found->unk14 = func_0002CFB4(self, rel + 6);
-    found->unk18 = func_0002CFB4(self, rel + 8);
+    found->unk10 = func_0002CFB4((MusicMainObj *)(self), rel + 4);
+    found->unk14 = func_0002CFB4((MusicMainObj *)(self), rel + 6);
+    found->unk18 = func_0002CFB4((MusicMainObj *)(self), rel + 8);
     self->ReadBytes(&found->unk1C, rel + 10, 6);
     if (out != 0) {
         *out = found;
