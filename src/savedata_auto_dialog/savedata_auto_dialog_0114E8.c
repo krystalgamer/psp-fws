@@ -594,19 +594,19 @@ extern s32 D_00020968;
 extern "C" s32 func_0001BC10(SfFile *f, const char *key, void **out);
 extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 
-s32 func_00012928(void *self, u8 *buf) {
+s32 func_00012928(SuSfoWrap *self, u8 * buf) {
     u8 *p = buf;
     SfEntryRef *ref;
     s32 i;
     s32 n;
     for (i = 0; i < 3; i++) {
-        if (func_0001BC10(((SuSfoWrap *)(self))->file, D_0002097C[i], (void **) &ref) != 0) {
+        if (func_0001BC10(self->file, D_0002097C[i], (void **) &ref) != 0) {
             continue;
         }
         {
             n = func_00009548((const char *) p, D_0002095C[i]);
             if (n > 0 && n < D_0002095C[i]) {
-                if (func_00018B90(((SuSfoWrap *)(self))->file, ref, p, n) != 0) {
+                if (func_00018B90(self->file, ref, p, n) != 0) {
                     continue;
                 }
             }
@@ -614,7 +614,7 @@ s32 func_00012928(void *self, u8 *buf) {
         }
     }
     if (buf[0x500] < 12) {
-        func_00018B90(((SuSfoWrap *)(self))->file, ref, buf + 0x500, D_00020968);
+        func_00018B90(self->file, ref, buf + 0x500, D_00020968);
     }
     return 0;
 }

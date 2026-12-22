@@ -1007,9 +1007,9 @@ Class_000226D0::~Class_000226D0() {
     func_0000F480(this);
 }
 
-void func_00011834(s32 arg0) {
-    ((SdSaveParam *)arg0)->unkA34 = 0;
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_00011834(SdSaveParam *arg0) {
+    arg0->unkA34 = 0;
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_0001186C(arg0);
 }
 

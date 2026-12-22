@@ -184,7 +184,7 @@ s32 func_00008A68(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)(arg0))->flags10;
+    temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));

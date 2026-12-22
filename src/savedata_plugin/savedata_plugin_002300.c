@@ -360,19 +360,19 @@ void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
 extern "C" s32 func_00004DE4(void *, s32);
 extern "C" void func_000036F8(s32, void *, s32, s32);
 
-extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
+extern "C" void func_000032B0(SuPageCtx *self, SuPageCtx *x, void * y, s32 z) {
     void *p;
     func_0000F298((Class_00022578 *) self, z, 1);
     if (x != 0) {
         if (y != 0) {
             if (func_0000CA78(self) == 0) {
-                ((SuPageCtx *)(self))->jobMgr = y;
+                self->jobMgr = y;
                 M2C_FIELD(self, void **, 4) = x;
                 func_0000C9A4(self, 2);
-                p = ((SuPageCtx *)(x))->jobMgr;
+                p = x->jobMgr;
                 M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
                 func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
-                func_0000E554(((SuPageCtx *)(x))->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
+                func_0000E554(x->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
             }
         }
     }
@@ -1204,8 +1204,8 @@ void func_00004950(void *arg0) {
     sceVshCommonGui_FA1DE461(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58, s32 *, 0x1C), (M2C_UNK *) &func_00004980, arg0);
 }
 
-void func_00004980(void *arg0) {
-    void **o = (void **)((SuPageCtx *)arg0)->host;
+void func_00004980(SuPageCtx *arg0) {
+    void **o = (void **)arg0->host;
     s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot(D_00020A4C);
 
     if (page != 0) {
@@ -1329,13 +1329,13 @@ void func_00004C98(paf::PhWidget *w, void *arg) {
 extern const float D_00020AE8;
 extern "C" void sceVshCommonGui_1BCCB74A(void *gui, float time, float delay);
 
-extern "C" void func_00004CE0(paf::PhWidget *w, paf::PhTimer *t, int id, void *o) {
+extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPageCtx *o) {
     if (o == 0) {
         w->KillTimerCB(0xD4);
         return;
     }
-    if (__builtin_expect(func_0000CA3C(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58) == 0, 1)) return;
-    if (func_00003214(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58) == 0) {
+    if (__builtin_expect(func_0000CA3C(((SuPageCtx *)(o->pageMgr))->unk58) == 0, 1)) return;
+    if (func_00003214(((SuPageCtx *)(o->pageMgr))->unk58) == 0) {
         w->KillTimerCB(0xD4);
         return;
     }
@@ -1357,7 +1357,7 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
 
 extern "C" void func_00004E58(paf::PhWidget *w, void *o);
 
-extern "C" void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPageCtx *o) {
     void *p;
     Class_000227B8Ex *l;
     s32 idx;
@@ -1365,10 +1365,10 @@ extern "C" void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
         w->KillTimerCB(0xD2);
         return;
     }
-    l = (Class_000227B8Ex *) ((SuPageCtx *)(o))->pageMgr;
+    l = (Class_000227B8Ex *) o->pageMgr;
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (o->list->itemCount != 0) {
+        idx = o->list->curIndex;
     }
     p = func_00012CB4(l, idx);
     if (p == 0) {

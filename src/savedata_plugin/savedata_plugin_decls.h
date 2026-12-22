@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "savedata_common.h"
 
 #ifdef __cplusplus
 #include "paf.h"
@@ -2323,7 +2324,7 @@ extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
 extern s32 func_000051A0;
 #if FW_VERSION == 100
-void func_000077F8(void *arg0);
+void func_000077F8(SuPageCtx *arg0);
 #else
 extern M2C_UNK func_000077F8;
 #endif
@@ -2428,11 +2429,11 @@ void func_00000A60(s32 arg0);
 s32 func_00000B00(s32, s32);
 void func_00000B18(void *, s32);
 M2C_UNK func_00000D10(void *, M2C_UNK);
-void func_00000DBC(void *arg0);
+void func_00000DBC(SuPageCtx *arg0);
 void func_00000E40(void *arg0);
 void func_00000F20(s32);
 s32 func_00001124(void *arg0, s32 job);
-s32 func_00001340(void *arg0, s32 arg1);
+s32 func_00001340(SuPageCtx *arg0, s32 arg1);
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
 s32 func_00001964(s32, s32);
 void func_00001A74(void);
@@ -2494,22 +2495,22 @@ void func_00003F40(M2C_UNK **arg0);
 void func_00004048(struct Unk_func_00004048_0 *arg0);
 void func_000040AC(struct Unk_func_000040AC_0 *arg0);
 void func_000040D0(void *);
-void func_000041D4(struct Unk_func_000041D4_0 *arg0, s32 arg1);
+void func_000041D4(struct Unk_func_000041D4_0 * arg0, paf::PhWidget *arg1);
 void func_00004598(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000045E8(s32, s32, s32);
 void func_0000463C(struct Unk_func_0000463C_0 *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3);
 void func_00004678(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK func_0000468C(M2C_UNK, s32, M2C_UNK);
 void func_00004950(void *arg0);
-void func_00004980(void *arg0);
+void func_00004980(SuPageCtx *arg0);
 void func_000049E4(void *page, void *arg0, s32 a2);
 void func_00004A10(void *arg0);
 void func_00004A94(struct Unk_func_00004A94_0 *arg0);
 void func_00004C98(paf::PhWidget *w, void *arg);
-void func_00004CE0(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *arg);
 void func_00004D70(paf::PhWidget *w, void *arg);
-void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
-void func_00005170(void *arg0);
+void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *arg);
+void func_00005170(SuPageCtx *arg0);
 void func_00005630(s32 *arg0, s32 *arg1);
 void func_000056EC(M2C_UNK **arg0);
 void func_0000574C(M2C_UNK **arg0);
@@ -2549,7 +2550,7 @@ void func_000062B8(void);
 void func_00006504(void *arg0);
 void func_000065FC(s32 arg0);
 s32 func_00006608(s32 arg0);
-void func_000068E0(s32 arg0);
+void func_000068E0(paf::PhHandler *arg0);
 void func_00006920(M2C_UNK **arg0);
 void func_00006950(M2C_UNK **arg0);
 void func_00006978(M2C_UNK **arg0);
@@ -2563,7 +2564,7 @@ s32 func_00006D54(s32, s32);
 M2C_UNK func_00006DCC(s32, M2C_UNK);
 void func_00006FF0(M2C_UNK **arg0);
 s32 func_0000703C(s32, s32);
-void func_00007114(void *arg0);
+void func_00007114(SuPageCtx *arg0);
 void func_000072F4(void);
 s32 func_000072FC(s32, s32, s32);
 void func_0000763C(struct Unk_func_0000763C_0 *arg0);
@@ -2571,7 +2572,7 @@ void func_0000767C(s32 arg0);
 s32 func_00007688(void);
 void func_00007798(s32 arg0, void *arg1);
 #if FW_VERSION == 100
-void func_00007900(s32 arg0, void *arg1);
+void func_00007900(s32 arg0, SuPageCtx *arg1);
 #endif
 void func_00007984(void *arg0, void *arg1);
 void func_000081E4(void *arg0, s32 arg1);
@@ -2589,13 +2590,13 @@ void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
 s32 func_00008DC4(s32, s32);
 s32 func_00008E98(s32, s32);
-void func_00009438(void *arg0, void *arg1);
+void func_00009438(void * arg0, SuPageCtx *arg1);
 void func_00009478(M2C_UNK **arg0);
 M2C_UNK func_0000947C(void *, M2C_UNK);
 void func_000094B0(M2C_UNK **arg0);
 void func_000094E8(M2C_UNK **arg0);
 s32 func_00009528(s32, s32, s32);
-s32 func_00009574(void *a0);
+s32 func_00009574(SdSaveParam *a0);
 s32 func_000095E4(void *arg0);
 s32 func_00009680(void *arg0);
 s32 func_000096D8(void *arg0);
@@ -2607,19 +2608,19 @@ void func_000098E8(void);
 #endif
 void func_0000992C(struct Unk_func_0000763C_0 *arg0);
 void func_00009978(struct Unk_func_00009978_0 *arg0);
-void func_000099B0(void *arg0);
+void func_000099B0(SuPageCtx *arg0);
 void func_000099C8(M2C_UNK **arg0);
 void func_00009A08(void *arg0);
 #if FW_VERSION == 100
 s32 func_00009A10(s32, s32, s32);
 #endif
-void func_00009A60(void *arg0);
+void func_00009A60(SuPageCtx *arg0);
 void func_00009AB8(void *arg0);
 s32 func_00009B04(void *arg0, u32 arg1);
 #if FW_VERSION == 100
-void func_00009B10(void *arg0);
+void func_00009B10(SuPageCtx *arg0);
 #else
-M2C_UNK func_00009B10(...);
+M2C_UNK func_00009B10(SuPageCtx *);
 #endif
 void func_00009B68(void);
 void func_00009B84(void);
@@ -2654,7 +2655,7 @@ s32 func_00009F38(s32 a0, s32 arg1);
 #endif
 s32 func_00009FAC(void *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
-void func_00009FF4(void *t, s32 idx);
+void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
 s32 func_0000A0AC(s32 self, s32 x, s32 n0);
 s32 func_0000A168(s32 arg0, s32 idx, s32 n);
@@ -2686,12 +2687,12 @@ s32 func_0000AD20(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
 void func_0000AD30(M2C_UNK **arg0);
 void func_0000AE00(struct Unk_func_0000AE00_0 *arg0);
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0);
-void func_0000B090(void *arg0, s32 arg1);
+void func_0000B090(void * arg0, paf::PhWidget *arg1);
 s32 func_0000B0FC(void *arg0, s32 arg1);
 void func_0000B22C(void *arg0, s32 arg1, s32 arg2);
 void func_0000B258(void *arg0, s32 arg1);
 s32 func_0000B34C(s32);
-void func_0000B37C(void *arg0);
+void func_0000B37C(SuVec *arg0);
 M2C_UNK func_0000B420(s32);
 s32 func_0000B50C(void *arg0, s32 arg1);
 void func_0000B518(void *arg0);
@@ -2700,7 +2701,7 @@ s32 func_0000B58C(void *arg0, s32 arg1);
 s32 func_0000B5E4(s32, s32, s32, s32, s32);
 s32 func_0000B74C(void *arg0);
 s32 func_0000B75C(s32, s32);
-void func_0000B914(void *arg0);
+void func_0000B914(SuVec *arg0);
 void func_0000B944(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000B95C(void);
 void func_0000B964(void);
@@ -2771,7 +2772,7 @@ s32 func_0000CE64(void *arg0);
 s32 func_0000CE94(struct Unk_func_0000CE94_0 *arg0);
 s32 func_0000CE9C(void *arg0);
 void func_0000CFA0(s32 arg0);
-void func_0000CFC4(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+void func_0000CFC4(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3);
 void func_0000D14C(M2C_UNK **arg0);
 void func_0000D174(M2C_UNK **arg0);
 void func_0000D19C(s32 **arg0);
@@ -2901,7 +2902,7 @@ void func_000102C4(void *self, s32 arg1, s32 arg2);
 void func_000103B8(void *arg0, s32 arg1);
 s32 func_000104AC(void);
 void func_0001060C(Class_000227B8Ex *o);
-void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2);
+void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s32 arg2);
 s32 func_00010814(Class_000227B8Ex *o, s32 idx);
 s32 func_00010994(void *arg0);
 void func_0001099C(Class_000227B8Ex *o);
@@ -2940,7 +2941,7 @@ M2C_UNK func_00011718(...);
 s32 func_000117A8(s32);
 void func_000117D0(M2C_UNK **arg0);
 void func_000117F8(M2C_UNK **arg0);
-void func_00011834(s32 arg0);
+void func_00011834(SdSaveParam *arg0);
 void func_0001186C(s32);
 s32 func_000119F0(void *o);
 void func_00011A84(void *arg0);
@@ -2965,8 +2966,8 @@ M2C_UNK func_000126B0(...);
 void func_00012764(struct Unk_func_00012764_0 *arg0, s32 arg1);
 s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c);
 s32 func_00012860(void);
-s32 func_000128E4(void *arg0, void *arg1);
-void func_00012A24(s32 arg0, s32 arg1);
+s32 func_000128E4(void * arg0, SdSaveParam *arg1);
+void func_00012A24(s32 arg0, paf::PhWidget *arg1);
 s32 func_00012A58(void *arg0);
 M2C_UNK *func_00012A60(void);
 void func_00012A7C(s32 arg0, s32 arg1);
@@ -3131,13 +3132,13 @@ void func_00016C28(void *arg0);
 void func_00016C4C(struct Unk_func_00016C4C_0 *arg0);
 s32 func_00016CA4(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 void func_00016D30(void *arg0);
-s32 func_00016D90(void *arg0);
+s32 func_00016D90(SdSaveParam *arg0);
 s32 func_00016E64(void);
 s32 func_00016ED4(struct Unk_func_00016ED4_0 *arg0);
 s32 func_00016FA8(void);
 void func_00016FC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_00016FFC(s32, s32, s32, s32);
-void func_0001716C(void *arg0);
+void func_0001716C(SuVec *arg0);
 void func_0001717C(void *arg0, s32 arg1);
 s32 func_000171DC(s32, s32, s32, s32);
 #if FW_VERSION == 100
@@ -3356,19 +3357,19 @@ extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
 extern "C" s32 func_00009B3C(void *o);
 
-extern "C" s32 func_0000A324(void *self, s32 a, s32 b);
+extern "C" s32 func_0000A324(SuEntryTable *self, s32 a, s32 b);
 
-extern "C" s32 func_0000FDE4(void *o);
+extern "C" s32 func_0000FDE4(SdPreviewLoader *o);
 
 extern "C" s32 func_0000FC20(void *o, s32 job);
 
-extern "C" s32 func_00012E90(void *self, u8 *buf);
+extern "C" s32 func_00012E90(SuSfoWrap *self, u8 * buf);
 
-extern "C" s32 func_00007CB4(void *self, s32 job);
+extern "C" s32 func_00007CB4(SuPageCtx *self, s32 job);
 
 extern "C" s32 func_00001C2C(s32 a, s32 b, s32 c);
 
-extern "C" s32 func_00006614(void *self, s32 job);
+extern "C" s32 func_00006614(SuPageCtx *self, s32 job);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);

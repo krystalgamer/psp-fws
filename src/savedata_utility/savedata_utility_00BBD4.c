@@ -134,13 +134,12 @@ s32 func_00013960(void *self, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013960);
 #endif
 
-void func_0000BF98(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg3)
-{
+void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         w->KillTimerCB(0x65);
         return;
     }
-    if (func_0000ABD8(((SuPageCtx *)((SdPreviewLoader *)arg3)->owner)->jobMgr) != 0) {
+    if (func_0000ABD8(((SuPageCtx *)arg3->owner)->jobMgr) != 0) {
         w->KillTimerCB(0x65);
         return;
     }

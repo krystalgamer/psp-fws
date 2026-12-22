@@ -133,10 +133,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021258);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021270);
 
-void func_00012A24(s32 arg0, s32 arg1)
-{
-    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00012ECC, (void *) arg0);
+void func_00012A24(s32 arg0, paf::PhWidget *arg1) {
+    arg1->KillTimerCB(0x6F);
+    arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00012ECC, (void *) arg0);
 }
 
 void func_00012A7C(s32 arg0, s32 arg1) {

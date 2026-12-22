@@ -738,8 +738,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B740);
 
 #if FW_VERSION < 201
 #if FW_VERSION < 150
-void func_00009FF4(void *t, s32 idx)
-{
+void func_00009FF4(SuEntryTable *t, s32 idx) {
     u8 *e;
 
     if (idx < 0) {
@@ -748,15 +747,15 @@ void func_00009FF4(void *t, s32 idx)
     if (idx > M2C_FIELD(t, s32 *, 8)) {
         goto clr;
     }
-    if (((SuEntryTable *)(t))->entries == 0) {
+    if (t->entries == 0) {
         goto clr;
     }
-    e = ((SuEntryTable *)(t))->entries + idx * 0x34;
+    e = t->entries + idx * 0x34;
     if (func_00014358((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(((SuEntryTable *)(t))->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(t->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009FF4);
@@ -916,28 +915,28 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-s32 func_0000A324(void *self, s32 a, s32 b) {
+s32 func_0000A324(SuEntryTable *self, s32 a, s32 b) {
     u8 buf[0x30];
     s32 r;
     r = func_00014D5C(a, b, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
-    if (((SuEntryTable *)(self))->entries != 0) {
-        delete[] ((SuEntryTable *)(self))->entries;
+    if (self->entries != 0) {
+        delete[] self->entries;
     }
-    ((SuEntryTable *)(self))->entries = new u8[0x34];
-    if (((SuEntryTable *)(self))->entries == 0) {
+    self->entries = new u8[0x34];
+    if (self->entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(((SuEntryTable *)(self))->entries, buf, 0x20);
-    sce_paf_private_memset(((SuEntryTable *)(self))->entries + 0x20, 0, 0x10);
+    sce_paf_private_memcpy(self->entries, buf, 0x20);
+    sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
     M2C_FIELD(self, s32 *, 8) = 1;
-    M2C_FIELD(self, u8 **, 0x10) = ((SuEntryTable *)(self))->entries;
+    M2C_FIELD(self, u8 **, 0x10) = self->entries;
     if (func_0000AA28((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00014358((const char *) buf, ((SuEntryTable *)(self))->entries + 0x20);
+    func_00014358((const char *) buf, self->entries + 0x20);
     M2C_FIELD(self, u8 *, 5) = 1;
     return 0;
 }
@@ -1439,10 +1438,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022550);
 
 #if FW_VERSION < 282
 #if FW_VERSION < 201
-void func_0000B090(void *arg0, s32 arg1)
-{
+void func_0000B090(void * arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
-    ((paf::PhWidget *) arg1)->KillTimerCB(v->back().unk4);
+    arg1->KillTimerCB(v->back().unk4);
     func_0000B518(v);
     M2C_FIELD(arg0, u8 *, 0x20) = 0;
 }
@@ -1625,10 +1623,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 
 #if FW_VERSION < 282
-void func_0000B37C(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000B37C(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #else
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0) {
@@ -1819,10 +1817,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D0Ev);
 #endif
 
 #if FW_VERSION < 250
-void func_0000B914(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000B914(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -3128,7 +3126,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000225B4);
 #endif
 
 #if FW_VERSION >= 300
-void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2) {
+void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_v0;
@@ -3142,22 +3140,22 @@ void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2) 
         (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 1);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data"));
         (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
         (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 7);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
         (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2) {
+void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s32 arg2) {
     struct Unk_func_00010664_sp0 *sp0;
     s32 temp_s0;
     s32 temp_v0;
@@ -3171,15 +3169,15 @@ void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2) 
         (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 1);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data"));
         (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
         (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 7);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
         (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
@@ -3356,24 +3354,24 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000226D0D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000226D0D0Ev);
 
-void func_00011834(s32 arg0) {
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_00011834(SdSaveParam *arg0) {
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_0001186C(arg0);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_00011834(s32 arg0) {
-    ((SdSaveParam *)arg0)->unkA34 = 0;
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_00011834(SdSaveParam *arg0) {
+    arg0->unkA34 = 0;
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_0001186C(arg0);
 }
 #endif
 
 #if FW_VERSION == 102
-void func_00011834(s32 arg0) {
+void func_00011834(SdSaveParam *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA44) = 0;
-    sce_paf_private_memset(arg0 + 0xA30, 0, 0x10);
+    sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
     func_0001186C(arg0);
 }
 #endif

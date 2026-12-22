@@ -177,8 +177,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00015FD0);
 #endif
 
 #if FW_VERSION < 250
-s32 func_00016138(void *self, SuTable10 *t)
-{
+s32 func_00016138(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
@@ -186,10 +185,10 @@ s32 func_00016138(void *self, SuTable10 *t)
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
     name->Assign((const char *) func_000098BC(t, M2C_FIELD(self, s32 *, 0x10)));
     func_0000B978(self, 2);
-    w = (void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
+    w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
     func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
-    func_00012714((void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
+    func_00012714((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
     return 1;
 }
 #else
@@ -278,28 +277,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000170F0);
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-s32 func_0000EDB8(void *o) {
-    s32 k = ((SdPreviewLoader *)o)->nextIndex;
+s32 func_0000EDB8(SdPreviewLoader *o) {
+    s32 k = o->nextIndex;
     void *p;
     void *q;
     s32 r;
-    if (k == -1 && ((SdPreviewLoader *)o)->state != 1) {
+    if (k == -1 && o->state != 1) {
         return 0;
     }
     if (k != -1) {
-        ((SdPreviewLoader *)o)->curIndex = k;
-        ((SdPreviewLoader *)o)->nextIndex = -1;
+        o->curIndex = k;
+        o->nextIndex = -1;
     }
-    func_00015834((s32)((SdPreviewLoader *)o)->item);
-    p = ((SdPreviewLoader *)o)->owner;
-    q = (u8 *) (void *)((SdPreviewLoader *)o)->item + 4;
-    ((VStr *) q)->Assign((const char *) func_000098BC(((SuPageCtx *)p)->table, ((SdPreviewLoader *)o)->curIndex));
+    func_00015834((s32)o->item);
+    p = o->owner;
+    q = (u8 *) (void *)o->item + 4;
+    ((VStr *) q)->Assign((const char *) func_000098BC(((SuPageCtx *)p)->table, o->curIndex));
     func_0000B978(o, 2);
-    p = ((SdPreviewLoader *)o)->owner;
+    p = o->owner;
     r = (s32)((SuPageCtx *)p)->jobMgr;
-    ((SdPreviewLoader *)o)->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, o, -1, -1, (M2C_UNK *) func_0000ECD0);
-    func_000126C0((void *) r, ((SdPreviewLoader *)o)->jobId);
-    func_00012714(((SuPageCtx *)((SdPreviewLoader *)o)->owner)->jobMgr, ((SdPreviewLoader *)o)->jobId, 3);
+    o->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, o, -1, -1, (M2C_UNK *) func_0000ECD0);
+    func_000126C0((void *) r, o->jobId);
+    func_00012714(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
     return 1;
 }
 #else

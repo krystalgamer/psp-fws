@@ -980,9 +980,9 @@ Class_000252B8::~Class_000252B8() {
     Clear();
 }
 
-void func_000157FC(s32 arg0) {
-    ((SdSaveParam *)arg0)->unkA34 = 0;
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_000157FC(SdSaveParam *arg0) {
+    arg0->unkA34 = 0;
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
 
@@ -1000,13 +1000,13 @@ void func_00015834(s32 arg0)
     ((SdSaveParam *)arg0)->unkA30 = 0;
 }
 
-void func_0000E454(void *arg0) {
+void func_0000E454(SdSaveParam *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
+    temp_v0 = arg0->unkA34;
     if (temp_v0 != 0) {
         func_00019DE0(temp_v0);
-        ((SdSaveParam *)arg0)->unkA34 = 0;
+        arg0->unkA34 = 0;
     }
 }
 

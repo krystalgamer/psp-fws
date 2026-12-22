@@ -57,20 +57,20 @@ s32 func_0000ABCC(s32 arg0) {
     return var_v0;
 }
 
-s32 func_00009574(void *a0) {
+s32 func_00009574(SdSaveParam *a0) {
     s32 r;
     M2C_FIELD(a0, s32 *, 0x10) = 2;
     r = func_0000F4BC(a0);
     if (r < 0) {
-        s32 t = ((SdSaveParam *)a0)->unkA34;
+        s32 t = a0->unkA34;
         if (t != 0) {
             func_0001646C(t);
-            ((SdSaveParam *)a0)->unkA34 = 0;
+            a0->unkA34 = 0;
         }
         return r;
     }
-    func_0001646C(((SdSaveParam *)a0)->unkA34);
-    ((SdSaveParam *)a0)->unkA34 = 0;
+    func_0001646C(a0->unkA34);
+    a0->unkA34 = 0;
     return 0;
 }
 

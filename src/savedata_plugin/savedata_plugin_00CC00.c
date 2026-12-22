@@ -123,18 +123,17 @@ s32 func_0000F7A0(void *self, s32 unused) {
     return 1;
 }
 
-void func_0000CFC4(s32 arg0, s32 arg1, s32 arg2, void *arg3)
-{
+void func_0000CFC4(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
-        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        arg0->KillTimerCB(0x65);
         return;
     }
-    if (func_0000BC04(((SuPageCtx *)((SdPreviewLoader *)arg3)->owner)->jobMgr) != 0) {
-        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+    if (func_0000BC04(((SuPageCtx *)arg3->owner)->jobMgr) != 0) {
+        arg0->KillTimerCB(0x65);
         return;
     }
     func_0000F7A0(arg3, 0x65);
-    ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+    arg0->KillTimerCB(0x65);
 }
 
 Class_000226B8::Class_000226B8() {

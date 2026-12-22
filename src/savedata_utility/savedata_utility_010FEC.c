@@ -162,10 +162,9 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025160);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-void func_00009FF4(void *arg0, s32 arg1)
-{
+void func_00009FF4(void * arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
-    ((paf::PhWidget *) arg1)->KillTimerCB(v->back().unk4);
+    arg1->KillTimerCB(v->back().unk4);
     func_0000A428(v);
     M2C_FIELD(arg0, u8 *, 0x20) = 0;
 }
@@ -330,10 +329,10 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 #endif
 
 #if FW_VERSION < 282
-void func_0000A2E0(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000A2E0(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #else
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0) {
@@ -549,10 +548,10 @@ Class_00025138::~Class_00025138() {
 }
 
 #if FW_VERSION < 250
-void func_0000A8E8(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000A8E8(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -1927,16 +1926,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D0Ev);
 
-void func_000157FC(s32 arg0) {
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_000157FC(SdSaveParam *arg0) {
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_000157FC(s32 arg0) {
-    ((SdSaveParam *)arg0)->unkA34 = 0;
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_000157FC(SdSaveParam *arg0) {
+    arg0->unkA34 = 0;
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
 #endif
@@ -1958,13 +1957,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001598C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_0000E454(void *arg0) {
+void func_0000E454(SdSaveParam *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
+    temp_v0 = arg0->unkA34;
     if (temp_v0 != 0) {
         func_00019DE0(temp_v0);
-        ((SdSaveParam *)arg0)->unkA34 = 0;
+        arg0->unkA34 = 0;
     }
 }
 #endif

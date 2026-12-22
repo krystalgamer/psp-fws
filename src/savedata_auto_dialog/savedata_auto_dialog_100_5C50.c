@@ -312,7 +312,7 @@ void func_0000456C(M2C_UNK arg0) {
 
 }
 
-void func_00006674(void *arg0, void *arg1_) {
+void func_00006674(SuWidget *arg0, void * arg1_) {
     SuAppCtx *temp_s0;
     SuEventArg *arg1 = (SuEventArg *)arg1_;
     void **temp_a0;
@@ -321,8 +321,8 @@ void func_00006674(void *arg0, void *arg1_) {
     if (temp_s0 != 0) {
         if (arg1->code != -1) {
             if (temp_s0->state >= 3) {
-                func_0000C6BC(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC);
-                func_0000C82C(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC, arg1->code);
+                func_0000C6BC(temp_s0->widgetMap, arg0->unk1CC);
+                func_0000C82C(temp_s0->widgetMap, arg0->unk1CC, arg1->code);
                 temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
                 func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
@@ -460,10 +460,10 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
     return 0;
 }
 
-void func_00006BB8(s32 arg0, void *arg1) {
+void func_00006BB8(s32 arg0, SuPageCtx *arg1) {
     if (arg1 != NULL) {
         func_0000CAE4(3, 0);
-        func_0000CC40(((SuPageCtx *)(arg1))->unk2C);
+        func_0000CC40(arg1->unk2C);
         if (arg0 == 0) {
             func_0000757C((s32) arg1);
         } else {
@@ -646,13 +646,13 @@ s32 func_000070E4(void *self, s32 a, s32 b) {
 extern const float D_0001FC24 = 200.0f;
 extern const float D_0001FC28 = 16.0f;
 
-void func_00007224(paf::PhWidget *h, paf::PhTimer *a, int b, void *o) {
-    void *p = ((SuPageCtx *)(o))->pageMgr;
+void func_00007224(paf::PhWidget * h, paf::PhTimer * a, int b, SuPageCtx *o) {
+    void *p = o->pageMgr;
     if (func_0000BDF0(((SuPageCtx *)(p))->unk58)) {
-        if (func_0000BDF0(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk5C) && h) {
-            register void *w __asm__("$6") = ((SuPageCtx *)(o))->pageMgr;
+        if (func_0000BDF0(((SuPageCtx *)(o->pageMgr))->unk5C) && h) {
+            register void *w __asm__("$6") = o->pageMgr;
             (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
-            func_000059E4(((SuPageCtx *)(o))->pageMgr);
+            func_000059E4(o->pageMgr);
             ((paf::PhWidget *) h)->KillTimerCB(0x32);
         }
     }

@@ -17,7 +17,7 @@ namespace vsh {
 int Infobar_Close();
 }
 
-void func_0000809C(s32 a0, void *arg1) {
+void func_0000809C(s32 a0, SuPageCtx *arg1) {
     void **o;
     s32 page;
     s32 st;
@@ -25,8 +25,8 @@ void func_0000809C(s32 a0, void *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40(((SuPageCtx *)(arg1))->unk2C);
-    o = (void **)((SuPageCtx *)arg1)->host;
+    func_0000CC40(arg1->unk2C);
+    o = (void **)arg1->host;
     page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
         return;
@@ -85,14 +85,14 @@ void func_0000817C(s32 a) {
 extern const float D_0001FD54 = 200.0f;
 extern const float D_0001FD58 = 1.0f;
 
-void func_00008274(void *arg0) {
+void func_00008274(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
     if (arg0 != NULL) {
-        func_0000CC40(((SuPageCtx *)(arg0))->unk2C);
+        func_0000CC40(arg0->unk2C);
         func_0000CAE4(3, 1);
-        temp_a0 = (void **)((SuPageCtx *)arg0)->host;
+        temp_a0 = (void **)arg0->host;
         temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001FC30)));
         if (temp_v0 != 0) {
             func_00003924((paf::PhWidget *) temp_v0, (void *) arg0, 0);
@@ -264,12 +264,12 @@ void func_000086DC(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDD4);
 
-void func_000086F8(s32 a0, void *arg1) {
+void func_000086F8(s32 a0, SuPageCtx *arg1) {
     s32 x = M2C_FIELD(arg1, s32 *, 0x2C);
 
     func_0000CC40((void *) x);
     if (a0 != 0) {
-        void **o = (void **)((SuPageCtx *)arg1)->host;
+        void **o = (void **)arg1->host;
         s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot(D_0001FD5C);
 
         if (page != 0) {
@@ -348,9 +348,9 @@ show_dlg:
     goto cleanup;
 }
 
-void func_0000898C(s32 arg0, void *arg1) {
+void func_0000898C(s32 arg0, SuPageCtx *arg1) {
     func_0000CAE4(3, 0);
-    func_0000CC40(((SuPageCtx *)(arg1))->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (arg0 == 0) {
         func_0000757C((s32) arg1);
     } else {
@@ -488,7 +488,7 @@ s32 func_00008E48(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)(arg0))->flags10;
+    temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
@@ -1203,10 +1203,9 @@ void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE24);
 
-void func_0000A3D4(void *arg0, s32 arg1)
-{
+void func_0000A3D4(void * arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
-    ((paf::PhWidget *) arg1)->KillTimerCB(v->back().unk4);
+    arg1->KillTimerCB(v->back().unk4);
     func_0000A808(v);
     M2C_FIELD(arg0, u8 *, 0x20) = 0;
 }
@@ -1318,10 +1317,10 @@ Arr_0000A670::~Arr_0000A670() {
     }
 }
 
-void func_0000A6C0(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000A6C0(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void func_0000A6D0(s32 arg0) {
@@ -1470,10 +1469,10 @@ Class_0001FE50::~Class_0001FE50() {
     unk8.Clear();
 }
 
-void func_0000ACC8(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000ACC8(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }

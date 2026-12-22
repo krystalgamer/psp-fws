@@ -820,12 +820,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000CC8);
 #endif
 
 #if FW_VERSION >= 300
-void func_00000DBC(void *arg0) {
+void func_00000DBC(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         if (M2C_FIELD(arg0, u8 *, 0x61) == 0) {
-            func_00006DCC(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(((SuPageCtx *)(arg0))->unk24, s32 *, 0x334));
-            func_0000D214(((s32 (*)(void *))((SuVt *)(((SuPageCtx *)(arg0))->vptr))->fn10)(arg0));
-            func_0000D1FC(((s32 (*)(void *))((SuVt *)(((SuPageCtx *)(arg0))->vptr))->fn10)(arg0));
+            func_00006DCC(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0->unk24, s32 *, 0x334));
+            func_0000D214(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0));
+            func_0000D1FC(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0));
         }
         func_00001964((s32) arg0, 0x80101001);
     }
@@ -1071,7 +1071,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001340);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_00001340(void *arg0, s32 arg1) {
+s32 func_00001340(SuPageCtx *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = -1;
@@ -1080,7 +1080,7 @@ s32 func_00001340(void *arg0, s32 arg1) {
         if (M2C_FIELD(arg0, u8 *, (0x5C + LAYOUT_271_P4)) == 0) {
             var_v1 = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(((SuPageCtx *)(arg0))->vptr))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
+                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
             }
         }
     }
@@ -2211,11 +2211,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000032B0);
 #endif
 
 #if FW_VERSION >= 282
-void func_000041D4(struct Unk_func_000041D4_0 *arg0, s32 arg1) {
+void func_000041D4(struct Unk_func_000041D4_0 * arg0, paf::PhWidget *arg1) {
     s32 temp_s1;
 
     temp_s1 = ((s32) operator new((unsigned int) (0x50)));
-    vsh_DE027583(temp_s1, arg1, 0, 0, ((s32) ((paf::PhWidget *) (arg1))->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
+    vsh_DE027583(temp_s1, arg1, 0, 0, ((s32) arg1->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
     arg0->unk1C = temp_s1;
 }
 
@@ -2549,8 +2549,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005558);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00005170(void *arg0) {
-    sceVshCommonGui_FA1DE461(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58, s32 *, 0x1C), &func_000051A0, arg0);
+void func_00005170(SuPageCtx *arg0) {
+    sceVshCommonGui_FA1DE461(M2C_FIELD(((SuPageCtx *)(arg0->pageMgr))->unk58, s32 *, 0x1C), &func_000051A0, arg0);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000051A0);
@@ -3061,11 +3061,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006254);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-void func_000068E0(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x6E);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x78);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x65);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCC);
+void func_000068E0(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::KillTimerCB(0x6E);
+    arg0->paf::PhHandler::KillTimerCB(0x78);
+    arg0->paf::PhHandler::KillTimerCB(0x65);
+    arg0->paf::PhHandler::KillTimerCB(0xCC);
 }
 #endif
 
@@ -3204,10 +3204,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007114);
 #endif
 
 #if FW_VERSION >= 350
-void func_00007114(void *arg0) {
+void func_00007114(SuPageCtx *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(((SuPageCtx *)(arg0))->jobMgr, s32 *, 4)))->paf::View::PageRoot((char const*) ((char*) &D_00022088)));
+    temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(arg0->jobMgr, s32 *, 4)))->paf::View::PageRoot((char const*) ((char*) &D_00022088)));
     if (temp_v0 == 0) {
 
     } else {
@@ -3760,11 +3760,11 @@ void func_00009978(struct Unk_func_00009978_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_000099B0(void *arg0) {
+void func_000099B0(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -3777,7 +3777,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000099B0);
 #endif
 
 #if FW_VERSION >= 350
-void func_000099B0(void *arg0) {
+void func_000099B0(SuPageCtx *arg0) {
     s32 temp_v0;
 
     if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x1C)), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
@@ -3818,11 +3818,11 @@ void func_00009A08(void *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00009A60(void *arg0) {
+void func_00009A60(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -3835,7 +3835,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009A60);
 #endif
 
 #if FW_VERSION >= 350
-void func_00009A60(void *arg0) {
+void func_00009A60(SuPageCtx *arg0) {
     s32 temp_v0;
 
     if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x1C)), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {

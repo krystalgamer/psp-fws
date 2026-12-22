@@ -120,7 +120,7 @@ Class_00020138::~Class_00020138() {
     delete unk1C;
 }
 
-void func_00010930(void *arg0, M2C_UNK arg1, s32 arg2) {
+void func_00010930(void * arg0, paf::PhHandler *arg1, s32 arg2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -134,7 +134,7 @@ void func_00010930(void *arg0, M2C_UNK arg1, s32 arg2) {
     } else {
         func_0000AD20(M2C_FIELD(arg0, s32 *, 0x18), arg1);
     }
-    ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000109B4), (void*) (arg0));
+    arg1->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000109B4), (void*) (arg0));
 }
 
 void func_000109B4(paf::PhWidget *w, paf::PhEvent *e, void *o)

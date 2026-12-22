@@ -27,12 +27,12 @@ struct Sd4D74Obj {
     u8 pad14[0x24];
     void *unk38;
 };
-extern "C" void func_00004D74(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
     if (arg == NULL) {
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8(((SuPageCtx *)(((SuListPage *)(arg))->ctx))->jobMgr) != 0) {
+    if (func_0000AFB8(((SuPageCtx *)(arg->ctx))->jobMgr) != 0) {
         goto kill;
     }
     {
@@ -168,8 +168,8 @@ s32 func_00005148(void *o, u8 flag) {
 
 extern "C" s32 func_00008ADC(s32, s32);
 
-extern "C" s32 func_00005208(void *a0) {
-    void *q = ((SuListPage *)(a0))->ctx;
+extern "C" s32 func_00005208(SuListPage *a0) {
+    void *q = a0->ctx;
     s32 idx = -1;
     Class_00020098Ex *l = M2C_FIELD(q, Class_00020098Ex **, 0x20);
     if (((SuPageCtx *)q)->list->itemCount != 0) {
@@ -300,14 +300,14 @@ extern "C" void func_00005438(void *self_v, void *item_v) {
     }
 }
 
-void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
+void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     void *q;
     void *p;
     s32 idx;
     void *obj;
     Class_00020098Ex *c;
-    func_0000B084(((SuPageCtx *)(((SuListPage *)(self))->ctx))->jobMgr, job, 3);
-    q = ((SuListPage *)(self))->ctx;
+    func_0000B084(((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
+    q = self->ctx;
     if (((SuPageCtx *)(q))->unk51 != 0) {
         return;
     }
@@ -327,7 +327,7 @@ void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
     } else {
         func_0000BD58(obj, 0x10);
     }
-    func_00002888(((SuListPage *)(self))->ctx, (s32) obj);
+    func_00002888(self->ctx, (s32) obj);
 }
 
 extern "C" s32 func_000056A8(void *o) {
