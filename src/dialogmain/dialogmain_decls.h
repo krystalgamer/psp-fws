@@ -4,6 +4,40 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct DialogRbNode {
+    struct DialogRbNode *parent;
+    struct DialogRbNode *left;
+    struct DialogRbNode *right;
+} DialogRbNode;
+
+typedef struct DialogState {
+    s32 unk0;
+    u8 pad4[0x50];
+    s32 unk54;
+} DialogState;
+
+typedef struct DialogWidgetVtable {
+    u8 pad0[0x6C];
+    M2C_UNK (*v6C)(void **, M2C_UNK, s32);
+    M2C_UNK (*v70)(void **, M2C_UNK, M2C_UNK);
+    u8 pad74[0x38];
+    M2C_UNK (*vAC)(void **, s32 *, M2C_UNK);
+    M2C_UNK (*vB0)(void **, s32 *, M2C_UNK);
+} DialogWidgetVtable;
+
+typedef struct DialogWidget {
+    DialogWidgetVtable *vtable;
+    u8 pad4[0x1F9];
+    s8 unk1FD;
+    s8 unk1FE;
+} DialogWidget;
+
+typedef struct DialogSounds {
+    u8 pad0[0x90];
+    s32 sounds[23];
+} DialogSounds;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
