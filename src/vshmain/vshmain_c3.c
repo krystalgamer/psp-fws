@@ -236,7 +236,7 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-Str_0000F020 &Str_0000F020::Append(const u16 *s, s32 n) {
+VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
     s32 newLen = this->len + n;
 
@@ -448,7 +448,6 @@ void func_0000FA0C(void) {
 extern char D_0002AC2C[];
 extern "C" s32 func_0001692C(void *);
 extern "C" s32 func_00016AC4(void *);
-extern "C" void _ZN3paf10PhInfoList10SetItemNumEi(void *, s32);
 struct VInfoFA40 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -466,7 +465,7 @@ struct VInfoFA40 {
 extern "C" void func_0000FA40(VInfoFA40 *list) {
     s32 n = func_0001692C(D_0003089C);
     if (n == 0) return;
-    _ZN3paf10PhInfoList10SetItemNumEi(list, n);
+    ((paf::PhInfoList *)list)->SetItemNum(n);
     for (s32 i = 0; i < n; i++) {
         {
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x24, -1));

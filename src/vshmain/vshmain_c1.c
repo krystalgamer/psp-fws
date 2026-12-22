@@ -1420,7 +1420,7 @@ void func_00014488(void) {
     delete D_0003089C;
 }
 
-Str_00003E3C &Str_00003E3C::Append(const char *s, s32 n) {
+VStr &VStr::Append(const char *s, s32 n) {
     char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
     s32 newLen = this->len + n;
 
@@ -1435,7 +1435,18 @@ Str_00003E3C &Str_00003E3C::Append(const char *s, s32 n) {
     return *this;
 }
 
-void Str_0000F020::Assign(const u16 *s) {
+#if FW_VERSION == 100
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+#else
+void VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
@@ -1444,8 +1455,9 @@ void Str_0000F020::Assign(const u16 *s) {
     }
     Assign(s, n);
 }
+#endif
 
-Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
+VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -1460,7 +1472,7 @@ Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
     return *this;
 }
 
-Str_0000F020 &Str_0000F020::Assign(const u16 *s, s32 n) {
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
