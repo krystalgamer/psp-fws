@@ -94,7 +94,7 @@ void func_00020EB8(s32 arg0, void *arg1) {
 
     var_s4 = 0;
     if (arg1 == NULL) {
-        if (M2C_FIELD(*(void **)(arg0), s32 (**)(), 0x10)() == 2) {
+        if (((s32 (*)())((PhotoVt *)(*(void **)(arg0)))->fn10)() == 2) {
             var_s4 = 1;
         }
     }

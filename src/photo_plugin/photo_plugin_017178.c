@@ -2309,7 +2309,7 @@ void func_000182F8(void *arg0) {
 
     func_0001D298();
     temp_a0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk04;
-    if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0x10)(temp_a0) == 0) {
+    if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn10)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk04;
         func_00004460(temp_s0);
         func_00020EB8(((PhotoObj *)temp_s0)->unk10, temp_s0);
@@ -2330,7 +2330,7 @@ void func_00006EA8(void *arg0) {
 
     func_0001D298();
     temp_a0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk04;
-    if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0x10)(temp_a0) == 0) {
+    if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn10)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk04;
         func_00004460(temp_s0);
         func_00020EB8(((PhotoObj *)temp_s0)->unk10, temp_s0);
@@ -2364,7 +2364,7 @@ void func_000182F8(void *arg0) {
 
     func_0001D298();
     temp_a0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk04;
-    if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0xC)(temp_a0) == 0) {
+    if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn0C)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)((PhotoObj *)arg0)->unk04;
         func_00004460(temp_s0);
         func_00020EB8(((PhotoObj *)temp_s0)->unk0C, temp_s0);
@@ -3030,7 +3030,7 @@ void func_0001D0D8(s32 arg0) {
     } else {
         temp_v0 = ((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (temp_s0)));
         if (temp_v0 != NULL) {
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+            ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((PhotoVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
         }
     }
 }
@@ -3051,7 +3051,7 @@ void func_0001D0D8(s32 arg0) {
     } else {
         temp_v0 = ((void **) ((paf::View *) (D_00032F68))->paf::View::FindWidget((char const*) (temp_s0)));
         if (temp_v0 != NULL) {
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xBC)(temp_v0, 0, 0);
+            ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((PhotoVt *)(*temp_v0))->fnBC)(temp_v0, 0, 0);
         }
     }
 }
@@ -3809,7 +3809,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009C28);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00009C28(void *arg0, void **arg1) {
-    if (M2C_FIELD(*arg1, s32 (**)(void **), (0x10 + LAYOUT_150_M4))(arg1) != 0) {
+    if (((s32 (*)(void **))((PhotoVtVer150M4 *)(*arg1))->fn10)(arg1) != 0) {
 
     } else {
         ((PhotoVer150M4 *)arg0)->unk0C = arg1;
@@ -3859,7 +3859,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A550);
 #if FW_VERSION == 100
 void func_0000A550(s32 arg0, void **arg1) {
     func_00009B50(arg0, (s32) &D_00023A1C);
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0x10)(arg1) != 1) {
+    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn10)(arg1) != 1) {
 
     } else {
         ((PhotoObj *)arg0)->unk0C = (s32)(arg1);
@@ -3871,7 +3871,7 @@ void func_0000A550(s32 arg0, void **arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000A550(s32 arg0, void **arg1) {
     func_00009B50(arg0, (s32) &D_00023A1C);
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0xC)(arg1) != 1) {
+    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn0C)(arg1) != 1) {
 
     } else {
         ((PhotoObj *)arg0)->unk08 = (s32)(arg1);
@@ -3895,7 +3895,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A72C);
 
 #if FW_VERSION == 100
 void func_0000A52C(void *arg0, void **arg1) {
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0x10)(arg1) != 1) {
+    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn10)(arg1) != 1) {
 
     } else {
         ((PhotoObj *)arg0)->unk0C = (s32)(arg1);
@@ -3955,7 +3955,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A6E4);
 void func_0000A8B0(void *arg0, void **arg1) {
     s32 temp_v0;
 
-    if (M2C_FIELD(*(void **)(arg1), s32 (**)(void **), 0x10)(arg1) == 0) {
+    if (((s32 (*)(void **))((PhotoVt *)(*(void **)(arg1)))->fn10)(arg1) == 0) {
         temp_v0 = ((PhotoObj *)arg0)->unk0C;
         ((PhotoObj *)arg0)->unk04 = (s32)(arg1);
         if (temp_v0 != 0) {
@@ -3971,7 +3971,7 @@ void func_0000A8B0(void *arg0, void **arg1) {
 void func_0000A8B0(void *arg0, void **arg1) {
     s32 temp_v0;
 
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0xC)(arg1) == 0) {
+    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn0C)(arg1) == 0) {
         temp_v0 = ((PhotoObj *)arg0)->unk0C;
         ((PhotoObj *)arg0)->unk04 = (s32)(arg1);
         if (temp_v0 != 0) {
@@ -4213,7 +4213,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B154);
 void func_0000B664(void *arg0, void **arg1) {
     s32 temp_v0;
 
-    if (M2C_FIELD(*arg1, s32 (**)(void **), (0x10 + LAYOUT_150_M4))(arg1) == 1) {
+    if (((s32 (*)(void **))((PhotoVtVer150M4 *)(*arg1))->fn10)(arg1) == 1) {
         temp_v0 = ((PhotoObj *)arg0)->unk10;
         ((PhotoObj *)arg0)->unk04 = (s32)(arg1);
         if (temp_v0 != 0) {
@@ -4860,7 +4860,7 @@ void func_0000CE48(void *arg0) {
     void **temp_a0;
 
     temp_a0 = (void **)((PhotoObj *)arg0)->unk08;
-    if (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x10)(temp_a0) != 0) {
+    if (((s32 (*)(void **))((PhotoVt *)(*temp_a0))->fn10)(temp_a0) != 0) {
         temp_v0 = ((s32) paf::View::Find((char const*) (&D_000301E8)));
         if (temp_v0 != 0) {
             ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00030680));
@@ -5593,7 +5593,7 @@ void func_0000F87C(void *arg0) {
     vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     ((PhotoFlags *)arg0)->unk14 = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, M2C_UNK, M2C_UNK, M2C_UNK), 8)(arg0, 0, 0, 0);
+    ((M2C_UNK (*)(void *, M2C_UNK, M2C_UNK, M2C_UNK))((PhotoVt *)((*(void **)(arg0))))->fn08)(arg0, 0, 0, 0);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F8C8);
@@ -5799,7 +5799,7 @@ void func_00010BC8(s32 arg0) {
 
     temp_v0 = func_00012DE4();
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(s32), (0x18 + LAYOUT_150_P4))(arg0);
+        ((M2C_UNK (*)(s32))((PhotoVtVer150P4 *)(temp_v0))->fn18)(arg0);
     }
 }
 #endif
@@ -6310,7 +6310,7 @@ void func_00020EB8(s32 arg0, void *arg1) {
 
     var_s4 = 0;
     if (arg1 == NULL) {
-        if (M2C_FIELD(*(void **)(arg0), s32 (**)(), 0x10)() == 2) {
+        if (((s32 (*)())((PhotoVt *)(*(void **)(arg0)))->fn10)() == 2) {
             var_s4 = 1;
         }
     }
@@ -7036,7 +7036,7 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
 void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1) {
     s32 temp_v0;
 
-    if (M2C_FIELD(*arg1, s32 (**)(struct Unk_vt_func_00024C4C_arg1 **), 0xC)(arg1) == 0) {
+    if (((s32 (*)(struct Unk_vt_func_00024C4C_arg1 **))((PhotoVt *)(*arg1))->fn0C)(arg1) == 0) {
         temp_v0 = arg0->unk10;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -7125,7 +7125,7 @@ void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C
 void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1) {
     s32 temp_v0;
 
-    if (M2C_FIELD(*arg1, s32 (**)(struct Unk_vt_func_0002550C_arg1 **), 0xC)(arg1) == 1) {
+    if (((s32 (*)(struct Unk_vt_func_0002550C_arg1 **))((PhotoVt *)(*arg1))->fn0C)(arg1) == 1) {
         temp_v0 = arg0->unk14;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -8088,7 +8088,7 @@ void func_00010BC8(s32 arg0) {
 
     temp_v0 = func_00012DE4();
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(s32), (0x18 + LAYOUT_150_P4))(arg0);
+        ((M2C_UNK (*)(s32))((PhotoVtVer150P4 *)(temp_v0))->fn18)(arg0);
     }
 }
 

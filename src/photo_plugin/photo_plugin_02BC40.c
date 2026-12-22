@@ -519,8 +519,8 @@ paf::Image *func_000180E8(PhImgOwner *o, s32 w, s32 h, bool async) {
 void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(*arg0, void **(**)(), (0x24 + LAYOUT_103_M4))();
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0xC)(temp_v0, arg1, arg2);
+    temp_v0 = ((void **(*)())((PhotoVtVer103M4 *)(*arg0))->fn24)();
+    ((M2C_UNK (*)(void **, s32, s32))((PhotoVt *)(*temp_v0))->fn0C)(temp_v0, arg1, arg2);
 }
 #endif
 
@@ -735,7 +735,7 @@ void func_0001AD18(void ***arg0) {
     void **temp_a0;
 
     temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), (0x30 + LAYOUT_150_M20))(temp_a0);
+    ((M2C_UNK (*)(void **))((PhotoVtVer150M20 *)(*temp_a0))->fn30)(temp_a0);
 }
 #endif
 
@@ -1234,7 +1234,7 @@ s32 func_0001DC68(void *arg0) {
     void **temp_a1;
 
     temp_a1 = (void **)((PhotoObj *)arg0)->unk4C;
-    M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
+    ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
@@ -1284,7 +1284,7 @@ s32 func_0001C054(void *arg0) {
     void **temp_a1;
 
     temp_a1 = (void **)((PhotoVer103M4 *)arg0)->unk54;
-    M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
+    ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
@@ -1306,7 +1306,7 @@ s32 func_0001C3E0(void **arg0) {
     void *sp0;
     s32 temp_s0;
 
-    M2C_FIELD(*arg0, M2C_UNK (**)(void *, void **), 8)(&sp0, arg0);
+    ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*arg0))->fn08)(&sp0, arg0);
     temp_s0 = (s32) paf::Image::Open((const char *) sp0, 0, (paf::ImageFormat) 0, 0, 0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
@@ -1476,7 +1476,7 @@ void func_0001E714(void) {
 }
 
 void func_0001E71C(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x18 + LAYOUT_150_M4))();
+    ((M2C_UNK (*)())((PhotoVtVer150M4 *)(*arg0))->fn18)();
 }
 
 void func_0001E740(void) {
@@ -1640,7 +1640,7 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 
     temp_v0 = (void **)((PhotoObj *)((PhotoVer103M4 *)arg0)->unk54)->unk14;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
+        ((M2C_UNK (*)(void **))((PhotoVt *)(*temp_v0))->fn0C)(temp_v0);
     } else {
         func_000181BC(arg0, arg1, arg2);
     }
@@ -2312,7 +2312,7 @@ void func_00018C2C(void *arg0) {
     void **temp_v0;
 
     temp_v0 = (void **)((PhotoObj *)arg0)->unk08;
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x34)(temp_v0, ((PhotoObj *)arg0)->unk00, ((PhotoObj *)arg0)->unk04);
+    ((M2C_UNK (*)(void **, s32, s32))((PhotoVt *)(*temp_v0))->fn34)(temp_v0, ((PhotoObj *)arg0)->unk00, ((PhotoObj *)arg0)->unk04);
 }
 
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode) {
@@ -2329,7 +2329,7 @@ void func_0001AD18(void ***arg0) {
     void **temp_a0;
 
     temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), (0x30 + LAYOUT_150_M20))(temp_a0);
+    ((M2C_UNK (*)(void **))((PhotoVtVer150M20 *)(*temp_a0))->fn30)(temp_a0);
 }
 
 // symbol: func_0001AD40

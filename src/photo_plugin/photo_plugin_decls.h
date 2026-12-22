@@ -423,6 +423,56 @@ public:
 #define LAYOUT_260_P4 0
 #endif
 
+typedef struct PhotoVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    void *fn30;
+    void *fn34;
+    void *fn38;
+    u8 pad3C[0x30];
+    void *fn6C;
+    u8 pad70[0x48];
+    void *fnB8;
+    void *fnBC;
+} PhotoVt;
+
+typedef struct PhotoVtVer150M4 {
+    u8 pad0[0x10 + LAYOUT_150_M4];
+    void *fn10;
+    void *fn14;
+    void *fn18;
+} PhotoVtVer150M4;
+
+typedef struct PhotoVtVer150P4 {
+    u8 pad0[0x18 + LAYOUT_150_P4];
+    void *fn18;
+} PhotoVtVer150P4;
+
+typedef struct PhotoVtVer150M20 {
+    u8 pad0[0x30 + LAYOUT_150_M20];
+    void *fn30;
+} PhotoVtVer150M20;
+
+typedef struct PhotoVtVer103M4 {
+    u8 pad0[0x24 + LAYOUT_103_M4];
+    void *fn24;
+} PhotoVtVer103M4;
+
+typedef struct PhotoVtVer260P4 {
+    u8 pad0[0x24 + LAYOUT_260_P4];
+    void *fn24;
+} PhotoVtVer260P4;
+
 typedef struct PhotoVec2 {
     float x;
     float y;

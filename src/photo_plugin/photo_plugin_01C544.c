@@ -197,7 +197,7 @@ void func_0001E714(void) {
 }
 
 void func_0001E71C(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x18 + LAYOUT_150_M4))();
+    ((M2C_UNK (*)())((PhotoVtVer150M4 *)(*arg0))->fn18)();
 }
 
 void func_0001E740(void) {
@@ -452,7 +452,7 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 
     temp_v0 = (void **)((PhotoObj *)((PhotoVer103M4 *)arg0)->unk54)->unk14;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
+        ((M2C_UNK (*)(void **))((PhotoVt *)(*temp_v0))->fn0C)(temp_v0);
     } else {
         func_000181BC(arg0, arg1, arg2);
     }
