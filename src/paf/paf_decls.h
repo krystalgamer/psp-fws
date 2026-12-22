@@ -4656,10 +4656,15 @@ struct PafSTextObj {
 };
 
 struct PafTextAppear {
-    u8 pad0[0x1C];
+    M2C_UNK *vtable;
+    u8 pad4[0x4];
+    M2C_UNK *vtable8;
+    u8 padC[0x10];
     struct PafSTextObj *stext;
     u8 owned;
-    u8 pad21[0x63];
+    u8 pad21[0x3];
+    struct PafAppearSubE0 *sub24;
+    u8 pad28[0x5C];
     s32 unk84;
 };
 
@@ -4902,10 +4907,42 @@ struct PSJSDomObj {
     M2C_UNK *vtable;
     u8 pad4[0x10];
     s32 val14;
-    u8 pad18[0x4];
+    s32 ctx18;
     struct PSJSRefObj *ref1C;
-    u8 pad20[0x4];
+    s32 data20;
     s32 val24;
+};
+
+#ifdef __cplusplus
+struct PafHandlerVt {
+    u8 pad0[0x18];
+    int (*v18)(void *, paf::PhEvent *);
+    int (*v1C)(void *, paf::PhEvent *);
+    int (*v20)(void *, paf::PhEvent *);
+    int (*v24)(void *, paf::PhEvent *);
+    int (*v28)(void *, paf::PhEvent *);
+    int (*v2C)(void *, paf::PhEvent *);
+    int (*v30)(void *, paf::PhEvent *);
+    int (*v34)(void *, paf::PhEvent *);
+    int (*v38)(void *, paf::PhEvent *);
+    int (*v3C)(void *, paf::PhEvent *);
+};
+
+struct PafHandlerVt200 {
+    u8 pad0[0x14 + LAYOUT_200_P4];
+    M2C_UNK (*v14)();
+};
+
+struct PafHandlerObj {
+    struct PafHandlerVt *vtable;
+    u8 pad4[0x10];
+    s32 mask14;
+};
+#endif
+
+struct PafEventFlags {
+    u8 pad0[0x4];
+    u32 flags4;
 };
 
 struct PafViewObj {

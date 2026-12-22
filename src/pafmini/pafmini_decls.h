@@ -2380,6 +2380,38 @@ struct PafPngStruct {
     s32 unk624;
 };
 
+#ifdef __cplusplus
+struct PafHandlerVt {
+    u8 pad0[0x18];
+    int (*v18)(void *, paf::PhEvent *);
+    int (*v1C)(void *, paf::PhEvent *);
+    int (*v20)(void *, paf::PhEvent *);
+    int (*v24)(void *, paf::PhEvent *);
+    int (*v28)(void *, paf::PhEvent *);
+    int (*v2C)(void *, paf::PhEvent *);
+    int (*v30)(void *, paf::PhEvent *);
+    int (*v34)(void *, paf::PhEvent *);
+    int (*v38)(void *, paf::PhEvent *);
+    int (*v3C)(void *, paf::PhEvent *);
+};
+
+struct PafHandlerVt201 {
+    u8 pad0[0x14 + LAYOUT_201_P4];
+    M2C_UNK (*v14)();
+};
+
+struct PafHandlerObj {
+    struct PafHandlerVt *vtable;
+    u8 pad4[0x10];
+    s32 mask14;
+};
+#endif
+
+struct PafEventFlags {
+    u8 pad0[0x4];
+    u32 flags4;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };
