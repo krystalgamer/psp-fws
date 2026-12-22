@@ -427,28 +427,28 @@ void func_00003F08(s32 arg0) {
 #endif
 
 #if FW_VERSION == 271
-s32 func_00008754(void *arg0, s32 arg1) {
+s32 func_00008754(SuStateObj *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
-    if ((M2C_FIELD(arg0, s32 *, 4) - 1) >= arg1) {
-        var_v0 = ((u32) M2C_FIELD(((temp_v0 * 4) + arg0), u32 *, 0x14) >> (arg1 - (temp_v0 << 5))) & 1;
+    if ((arg0->unk04 - 1) >= arg1) {
+        var_v0 = ((u32) M2C_FIELD(((temp_v0 * 4) + ((u8 *)arg0)), u32 *, 0x14) >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-s32 func_00008754(void *arg0, s32 arg1) {
+s32 func_00008754(SuStateObj *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
-    if ((M2C_FIELD(arg0, s32 *, 8) - 1) >= arg1) {
-        var_v0 = ((u32) M2C_FIELD(((temp_v0 * 4) + arg0), u32 *, 0x14) >> (arg1 - (temp_v0 << 5))) & 1;
+    if ((arg0->unk08 - 1) >= arg1) {
+        var_v0 = ((u32) M2C_FIELD(((temp_v0 * 4) + ((u8 *)arg0)), u32 *, 0x14) >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
@@ -540,6 +540,7 @@ extern const u16 D_0001F604[];
 extern M2C_UNK D_0001F608;
 extern M2C_UNK D_00024784;
 extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    SuStateObj *obj = (SuStateObj *)arg1;
     Su0EA4 *o = (Su0EA4 *)arg1;
     void *j = o->unk18;
     func_00012714(j, arg2, 3);
@@ -575,7 +576,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784(M2C_FIELD(arg1, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784(obj->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else

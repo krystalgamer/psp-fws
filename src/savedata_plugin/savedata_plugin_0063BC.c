@@ -12,6 +12,7 @@ extern "C" {
 }
 
 extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
+    SuStateObj *obj = (SuStateObj *)ctx;
     if (code == (s32) 0x80101003) {
         switch (((u32 (*)(void)) func_00006608)()) {
         case 3:
@@ -19,10 +20,10 @@ extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
             break;
         case 2:
         case 4:
-            func_0000D850(M2C_FIELD(ctx, s32 *, 0x2C));
+            func_0000D850(obj->unk2C);
             func_00010104(1, 0);
             func_000065FC(8);
-            func_0000B22C(M2C_FIELD(ctx, s32 *, 0x14), 0x80101012, (s32) func_00008448);
+            func_0000B22C(obj->unk14, 0x80101012, (s32) func_00008448);
             break;
         case 0:
         case 9:
@@ -35,7 +36,7 @@ extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
         case 16:
         case 17:
         case 19:
-            func_0000D850(M2C_FIELD(ctx, s32 *, 0x2C));
+            func_0000D850(obj->unk2C);
             func_00006504(ctx);
             return 1;
         default:
@@ -46,7 +47,7 @@ extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
         if (st == 5) {
         } else if (st < 6) {
         } else if (st == 8) {
-            func_0000D850(M2C_FIELD(ctx, s32 *, 0x2C));
+            func_0000D850(obj->unk2C);
             func_00006504(ctx);
             func_0000283C(ctx, 0x80101003);
             func_00000B18(ctx, 0x80101003);

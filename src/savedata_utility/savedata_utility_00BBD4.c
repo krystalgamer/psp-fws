@@ -13,6 +13,7 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 
 #if FW_VERSION == 100
 void func_0000BBD4(void *self, void *p, void *q, s32 idx) {
+    SuStateObj *obj = (SuStateObj *)p;
     func_00013458(self, idx, 1);
     if (func_0000BA4C(self) != 0) {
         sce_paf_private_printf("ignore job.\n");
@@ -26,7 +27,7 @@ void func_0000BBD4(void *self, void *p, void *q, s32 idx) {
         M2C_FIELD(self, void **, 4) = p;
         ((SuListItem *)(self))->entry = q;
         func_0000B978(self, 2);
-        w = (void *) M2C_FIELD(p, s32 *, 0x18);
+        w = (void *) obj->unk18;
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
         func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
         func_00012714((void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);

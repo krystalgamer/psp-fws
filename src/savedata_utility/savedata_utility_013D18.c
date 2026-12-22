@@ -21,8 +21,9 @@ Class_00025288::~Class_00025288() {
 }
 
 s32 func_00013DB8(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    SuStateObj *obj = (SuStateObj *)arg0;
+    obj->unk08 = -1;
+    obj->unk0C = 0;
     return -1;
 }
 
@@ -155,12 +156,13 @@ void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 
 void func_0000C824(s32 arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    var_v0 = obj->unk0C;
     if (var_v0 != 0) {
         ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        obj->unk0C = 0;
     }
 }
 
@@ -1040,11 +1042,12 @@ s32 func_0000E490(void *o) {
 }
 
 void func_0000E520(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     u8 buf[0x504];
 
     sce_paf_private_memset((s32) buf, 0, 0x504);
     if (func_000186CC(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x10) = 2;
+        obj->unk10 = 2;
     }
     ((SdSaveParam *)arg0)->unkA30 = buf[0x500];
     func_00015AAC(arg0, buf);

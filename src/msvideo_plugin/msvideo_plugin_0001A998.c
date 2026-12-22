@@ -273,8 +273,8 @@ struct Obj15F8C {
     u8 unk70;
 };
 static inline void setVis15F8C(paf::PhWidget *w, bool v) {
-    M2C_FIELD(w, bool *, 0x1FE) = v;
-    M2C_FIELD(w, bool *, 0x1FF) = v;
+    w->unk1FE = v;
+    w->unk1FF = v;
     w->UpdateCameras();
 }
 

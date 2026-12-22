@@ -12,13 +12,13 @@ template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
 Class_00041E10::~Class_00041E10() {
-    if (M2C_FIELD(this, Class_00041E10 **, 8)) {
-        delete M2C_FIELD(this, Class_00041E10 **, 8);
-        M2C_FIELD(this, Class_00041E10 **, 8) = 0;
+    if (this->unk8) {
+        delete this->unk8;
+        this->unk8 = 0;
     }
-    if (M2C_FIELD(this, Class_00041E10 **, 0xC)) {
-        delete M2C_FIELD(this, Class_00041E10 **, 0xC);
-        M2C_FIELD(this, Class_00041E10 **, 0xC) = 0;
+    if (this->unkC) {
+        delete this->unkC;
+        this->unkC = 0;
     }
     D_00045A78 = 0;
 }

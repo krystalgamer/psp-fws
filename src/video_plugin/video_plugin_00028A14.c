@@ -247,8 +247,8 @@ s32 func_00028FE0(s32 *a0) {
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028FE0);
 #endif
 
-void func_0002903C(s32 a, s32 b) { s32 c = a + 0x38; M2C_FIELD(a, s32 *, 0x40) = b; func_0002B9C0(c, b + 0x160, 1); }
+void func_0002903C(s32 a, s32 b) { VideoStateObj *obj = (VideoStateObj *)a;  s32 c = a + 0x38; obj->unk40 = b; func_0002B9C0(c, b + 0x160, 1); }
 
 
-void func_00029064(s32 a, s32 b) { s32 c = a + 0x38; M2C_FIELD(a, s32 *, 0x44) = b; func_0002B9C0(c, b + 0x200, 2); }
+void func_00029064(s32 a, s32 b) { VideoStateObj *obj = (VideoStateObj *)a;  s32 c = a + 0x38; obj->unk44 = b; func_0002B9C0(c, b + 0x200, 2); }
 #endif

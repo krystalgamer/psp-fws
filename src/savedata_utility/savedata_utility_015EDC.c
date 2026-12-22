@@ -32,8 +32,8 @@ extern const char D_000218D8[0x30] = "----- dump ----------------------A--\n";
 VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-void func_00015F90(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+void func_00015F90(SuStateObj *arg0, s32 arg1) {
+    if (arg0->unk08 >= arg1) {
 
     } else {
         func_000160CC((s32) arg0, arg1);
@@ -56,13 +56,14 @@ void VStrArray::PushBack(const VStr &s) {
 }
 
 void func_00016058(void *arg0) {
+    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    ((SuMem_00000464 *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~SuMem_00000464();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    ((SuMem_00000464 *) ((obj->unk00 + (obj->unk04 * 0xC)) - 0xC))->~SuMem_00000464();
+    temp_v1 = obj->unk04 - 1;
+    temp_v0 = obj->unk08;
+    obj->unk04 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {

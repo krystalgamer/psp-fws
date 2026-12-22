@@ -11,6 +11,7 @@ extern const float D_00020FC8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
 extern "C" void func_0000932C(void *o) {
+    SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *pg;
     if (o == 0) return;
@@ -18,7 +19,7 @@ extern "C" void func_0000932C(void *o) {
     func_00010104(2, 0);
     v = (void **)((SuPageCtx *)o)->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    func_000111EC(obj->unk1C);
     v = (void **)((SuPageCtx *)o)->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
     ((paf::PhWidget *) ((SuPageCtx *)o)->list)->ShowFade(D_00020FC8, 1, 0);
@@ -74,15 +75,15 @@ s32 func_00009574(SdSaveParam *a0) {
     return 0;
 }
 
-s32 func_000095E4(void *arg0) {
+s32 func_000095E4(SuStateObj *arg0) {
     s32 out = 0;
 
-    func_00012568(M2C_FIELD(arg0, s32 *, 4), 2, &out);
+    func_00012568(arg0->unk04, 2, &out);
     return out;
 }
 
-s32 func_0000B0FC(void *arg0, s32 arg1) {
-    return (func_00017FD4(M2C_FIELD(arg0, s32 *, 4), arg1, 2) > 0) - 1;
+s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
+    return (func_00017FD4(arg0->unk04, arg1, 2) > 0) - 1;
 }
 
 struct Sd0B124 {

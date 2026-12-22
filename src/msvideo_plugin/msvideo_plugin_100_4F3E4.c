@@ -73,9 +73,10 @@ void func_0003F684(s32 arg0, s32 arg1) {
 }
 
 void func_0003F6B0(void *arg0, s32 arg1) {
-    func_00059318(M2C_FIELD(arg0, s32 *, 0), arg1);
-    func_00059318(M2C_FIELD(arg0, s32 *, 4), arg1);
-    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_00059318(obj->unk00, arg1);
+    func_00059318(obj->unk04, arg1);
+    if (obj->unk08 == 0) {
 
     } else {
         func_0004F6B4(arg0 + 8, arg1);
@@ -140,9 +141,10 @@ void func_0003F8FC(s32 arg0, s32 arg1) {
 }
 
 void func_0003F928(void *arg0, s32 arg1) {
-    func_00059318(M2C_FIELD(arg0, s32 *, 0), arg1);
-    func_00059318(M2C_FIELD(arg0, s32 *, 4), arg1);
-    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    func_00059318(obj->unk00, arg1);
+    func_00059318(obj->unk04, arg1);
+    if (obj->unk08 == 0) {
 
     } else {
         func_0003F988((s32) (arg0 + 8), arg1);

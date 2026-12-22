@@ -212,7 +212,8 @@ s32 MsvQueOwner_18700::Post_000251DC(s32 a1) {
 }
 
 s32 func_00025218(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    VideoStateObj *obj = (VideoStateObj *)arg0;
+    obj->unk40 = arg1;
     func_0001D340((s32) (arg0 + 0x38), arg1 + 0x40, (s32) arg0);
     return 0;
 }

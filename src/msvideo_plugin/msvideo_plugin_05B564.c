@@ -324,8 +324,8 @@ extern "C" s32 func_00041F88_h(s32 *p) {
     return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
 }
 
-s32 func_00041FA8(void *arg0, s32 arg1) {
-    return func_00025324(M2C_FIELD(arg0, s32 *, 4), ~arg1) == 0;
+s32 func_00041FA8(VideoStateObj *arg0, s32 arg1) {
+    return func_00025324(arg0->unk04, ~arg1) == 0;
 }
 
 s32 func_00041FCC(s32 arg0) {
@@ -6702,13 +6702,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D0EC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00043180(void *arg0, s32 *arg1) {
+s32 func_00043180(VideoStateObj *arg0, s32 * arg1) {
     s32 var_v1;
 
     var_v1 = 0x5001;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = M2C_FIELD(arg0, s32 *, 8);
+        *arg1 = arg0->unk08;
     }
     return var_v1;
 }
@@ -6889,9 +6889,10 @@ void func_00043734(s32 arg0) {
 }
 
 s32 func_00043750(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x10);
+    var_v0 = obj->unk10;
     if (var_v0 == 0) {
 
     } else {
@@ -6903,9 +6904,10 @@ s32 func_00043750(s32 arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
 void func_0005D648(void *arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = obj->unk08;
     if (temp_v0 != 0) {
         func_00041C08(temp_v0);
     }
@@ -6915,9 +6917,10 @@ void func_0005D648(void *arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0005D648(void *arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = obj->unk08;
     if (temp_v0 != 0) {
         func_0005D78C(temp_v0);
     }
@@ -6985,9 +6988,10 @@ void func_00043888(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000438A4);
 
 void func_00043948(void *arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v0 = obj->unk0C;
     if (temp_v0 == 0) {
 
     } else {
@@ -7038,9 +7042,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D904);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D964);
 
 s32 func_0005D9BC(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = obj->unk14;
     if (var_v0 == 0) {
 
     } else {
@@ -7050,9 +7055,10 @@ s32 func_0005D9BC(s32 arg0) {
 }
 
 s32 func_0005D9EC(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = obj->unk14;
     if (var_v0 == 0) {
 
     } else {
@@ -7062,9 +7068,10 @@ s32 func_0005D9EC(s32 arg0) {
 }
 
 s32 func_0005DA1C(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = obj->unk14;
     if (var_v0 == 0) {
 
     } else {
@@ -7074,9 +7081,10 @@ s32 func_0005DA1C(s32 arg0) {
 }
 
 s32 func_0005DA4C(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = obj->unk14;
     if (var_v0 == 0) {
 
     } else {
@@ -7086,9 +7094,10 @@ s32 func_0005DA4C(s32 arg0) {
 }
 
 s32 func_0005DA7C(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = obj->unk14;
     if (var_v0 == 0) {
 
     } else {
@@ -7098,9 +7107,10 @@ s32 func_0005DA7C(s32 arg0) {
 }
 
 s32 func_0005DAAC(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = obj->unk14;
     if (var_v0 == 0) {
 
     } else {
@@ -7126,9 +7136,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005DB88);
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
 void func_0005DC4C(void *arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = obj->unk08;
     if (temp_v0 != 0) {
         func_00041C08(temp_v0);
     }

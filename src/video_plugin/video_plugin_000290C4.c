@@ -665,15 +665,16 @@ void func_0002A108(s32 arg0) {
 }
 
 void func_0002A138(s32 arg0) {
+    VideoStateObj *obj = (VideoStateObj *)arg0;
     s32 temp_s0;
 
     func_0002EAA0(arg0 + 4);
     func_0002A050(arg0);
-    temp_s0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_s0 = obj->unk1C;
     if (temp_s0 != 0) {
         func_00029DDC(temp_s0);
         ::operator delete((void *) temp_s0);
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        obj->unk1C = 0;
     }
 }
 
