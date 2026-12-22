@@ -1038,7 +1038,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
         w->KillTimerCB(0xC8);
         return;
     }
-    l = M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58);
+    l = ((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58;
     idx = -1;
     if (((SuPageCtx *)o)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o)->list->curIndex;
@@ -1049,7 +1049,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
     }
     key = (const char *) func_0000FB1C((SuKeyTable *) M2C_FIELD(o, void **, 0x30), 3);
     c = w->FindChild(key, 0);
-    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) return;
+    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) return;
     if (sce_paf_private_strncmp((const char *) func_0001351C(M2C_FIELD(o, s32 *, 0x1C)), D_00020A4C, 0xE) != 0) {
         w->KillTimerCB(0xC8);
         return;
@@ -1201,7 +1201,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004670);
 #endif
 
 void func_00004950(void *arg0) {
-    sceVshCommonGui_FA1DE461(M2C_FIELD(M2C_FIELD(((SuPageCtx *)(arg0))->pageMgr, void **, 0x58), s32 *, 0x1C), (M2C_UNK *) &func_00004980, arg0);
+    sceVshCommonGui_FA1DE461(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58, s32 *, 0x1C), (M2C_UNK *) &func_00004980, arg0);
 }
 
 void func_00004980(void *arg0) {
@@ -1334,13 +1334,13 @@ extern "C" void func_00004CE0(paf::PhWidget *w, paf::PhTimer *t, int id, void *o
         w->KillTimerCB(0xD4);
         return;
     }
-    if (__builtin_expect(func_0000CA3C(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58)) == 0, 1)) return;
-    if (func_00003214(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58)) == 0) {
+    if (__builtin_expect(func_0000CA3C(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58) == 0, 1)) return;
+    if (func_00003214(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58) == 0) {
         w->KillTimerCB(0xD4);
         return;
     }
     void *g = M2C_FIELD(o, void *volatile *, 0x20);
-    void *h = M2C_FIELD(g, void **, 0x58);
+    void *h = ((SuPageCtx *)(g))->unk58;
     g = ((SuListItem *)(h))->entry;
     sceVshCommonGui_1BCCB74A(g, D_00020AE8, 0.0f);
     w->KillTimerCB(0xD4);

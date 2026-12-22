@@ -205,7 +205,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64(M2C_FIELD((void *)arg0, s32 *, 0x2C), M2C_FIELD(root, s32 *, 0x1D0), (s32)&sp, 0, (s32)&func_000086F8, 2, 1, arg0);
+            func_0000CB64(M2C_FIELD((void *)arg0, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, arg0);
             ((Str_00003AAC *)&sp)->~Str_00003AAC();
         }
         return;
@@ -344,7 +344,7 @@ cleanup:
     ((Str_00003AAC *)&sp)->~Str_00003AAC();
     return;
 show_dlg:
-    func_0000CB64(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(root, s32 *, 0x1D0), (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64(M2C_FIELD(arg1, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 
@@ -488,7 +488,7 @@ s32 func_00008E48(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
@@ -1172,7 +1172,7 @@ void func_0000A2DC(void *arg0, s32 arg1) {
 }
 
 void func_0000A2F4(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
-    void *p = M2C_FIELD(((SuListPage *)(arg0))->ctx, void **, 0x24);
+    void *p = ((SuPageCtx *)(((SuListPage *)(arg0))->ctx))->unk24;
     w->SetCallBack(0x80004, func_00008FC8, p);
     M2C_FIELD(arg0, s32 *, 0x18) = a2;
     M2C_FIELD(arg0, s32 *, 0x1C) = a3;
@@ -1325,7 +1325,7 @@ void func_0000A6C0(void *arg0) {
 }
 
 void func_0000A6D0(s32 arg0) {
-    void *data = M2C_FIELD(arg0, void **, 0);
+    void *data = ((SuPageCtx *)(arg0))->vptr;
 
     if (data != NULL) {
         s32 i;

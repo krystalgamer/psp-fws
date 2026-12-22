@@ -84,6 +84,14 @@ typedef struct SuSfoWrap {
     struct SfFile *file;
 } SuSfoWrap;
 
+typedef struct SuWidget {
+    u8 pad0[0x10];
+    u32 flags10;
+    u8 pad14[0x1B8];
+    s32 unk1CC;
+    s32 unk1D0;
+} SuWidget;
+
 typedef struct SuVt {
     void *fn00;
     void *fn04;

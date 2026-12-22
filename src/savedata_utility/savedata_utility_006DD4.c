@@ -562,7 +562,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             r = func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
                 c = w->FindChild((const char *) r, 0);
-                if ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1) {
+                if ((((SuWidget *)(c))->flags10 >> 12) & 1) {
                     return;
                 }
             }
@@ -570,7 +570,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
                 r = func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
                     c = w->FindChild((const char *) r, 0);
-                    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+                    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -602,7 +602,7 @@ void func_0000A940(paf::PhWidget *w, void *o, u8 sel) {
             return;
         }
     }
-    if (M2C_FIELD(w, s32 *, 0x1CC) == 0) {
+    if (((SuWidget *)(w))->unk1CC == 0) {
         return;
     }
     if (sel == 1) {
@@ -2139,7 +2139,7 @@ s32 func_00007B20(void *arg0, s32 arg1) {
     }
     func_00015834((s32)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_000098BC((SuTable10 *)M2C_FIELD(o, void **, 0x28), item->unk10);
+    const char *s = (const char *)func_000098BC((SuTable10 *)((SuPageCtx *)(o))->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
@@ -2489,7 +2489,7 @@ s32 func_0000D678(void *arg0) {
 s32 func_0000819C(s32 a0, s32 a1) {
     void *arg0 = (void *) a0;
     void *arg1 = (void *) a1;
-    s32 x = M2C_FIELD(arg1, s32 *, 0x1CC);
+    s32 x = ((SuWidget *)(arg1))->unk1CC;
     func_00004974((paf::PhWidget *) x, ((SuListPage *)(arg0))->ctx, 0);
     ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
@@ -3145,7 +3145,7 @@ s32 func_00008A68(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
@@ -3159,7 +3159,7 @@ s32 func_000097B0(void *arg0, u32 arg1) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
         var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
@@ -3173,7 +3173,7 @@ s32 func_0000A378(void *arg0, u32 arg1) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
         var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;

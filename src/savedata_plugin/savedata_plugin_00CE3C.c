@@ -408,7 +408,7 @@ s32 func_00009B04(void *arg0, u32 arg1) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
         var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
@@ -422,7 +422,7 @@ s32 func_00009B04(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
@@ -1382,7 +1382,7 @@ void func_0000D9B0(void *arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 void func_0000D9C8(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
-    void *p = M2C_FIELD(((SuListPage *)(arg0))->ctx, void **, 0x24);
+    void *p = ((SuPageCtx *)(((SuListPage *)(arg0))->ctx))->unk24;
     w->SetCallBack(0x80004, func_00009C84, p);
     M2C_FIELD(arg0, s32 *, 0x18) = a2;
     M2C_FIELD(arg0, s32 *, 0x1C) = a3;
@@ -1640,7 +1640,7 @@ void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0) {
 
 #if FW_VERSION == 100
 void func_0000DDBC(s32 arg0) {
-    void *data = M2C_FIELD(arg0, void **, 0);
+    void *data = ((SuPageCtx *)(arg0))->vptr;
 
     if (data != NULL) {
         s32 i;

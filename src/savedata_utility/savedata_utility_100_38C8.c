@@ -292,7 +292,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000C784(M2C_FIELD((void *)arg0, s32 *, 0x2C), M2C_FIELD(root, s32 *, 0x1D0), (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
+            func_0000C784(M2C_FIELD((void *)arg0, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
             ((Str_000015CC *)&sp)->~Str_000015CC();
         }
         return;
@@ -575,7 +575,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(root, s32 *, 0x1D0), (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784(M2C_FIELD(arg1, s32 *, 0x2C), ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else
@@ -1021,7 +1021,7 @@ s32 func_00004418(void *o, u8 flag)
             }
             r = func_00016C7C(l, idx);
         } else {
-            r = M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x5C);
+            r = ((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk5C;
             if (r == 0) {
                 return 0;
             }
@@ -1279,14 +1279,14 @@ void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     r = func_00013CDC(((SuPageCtx *)o)->keyTable, 2);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_00013CDC(((SuPageCtx *)o)->keyTable, 3);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }

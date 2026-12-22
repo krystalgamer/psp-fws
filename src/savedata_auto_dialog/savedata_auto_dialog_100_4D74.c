@@ -227,7 +227,7 @@ extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     }
     func_0000E7E0((s32)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_00009C9C((SuTable10 *)M2C_FIELD(o, void **, 0x28), item->unk10);
+    const char *s = (const char *)func_00009C9C((SuTable10 *)((SuPageCtx *)(o))->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
@@ -406,7 +406,7 @@ extern const float D_0001F9A8;
 s32 func_00005970(s32 a0, s32 a1) {
     void *arg0 = (void *) a0;
     void *arg1 = (void *) a1;
-    s32 x = M2C_FIELD(arg1, s32 *, 0x1CC);
+    s32 x = ((SuWidget *)(arg1))->unk1CC;
     func_00002EE4((paf::PhWidget *) x, ((SuListPage *)(arg0))->ctx, 0);
     ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);

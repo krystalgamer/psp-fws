@@ -1788,7 +1788,7 @@ s32 func_000016F8(void *self, s32 arg1, s32 arg2) {
     ((VStr *) ((u8 *) self + 4))->Assign(D_0001F608);
     M2C_FIELD(self, s32 *, 0x54) = arg2;
     o = new Class_0001FE08((s32) self, true, true);
-    M2C_FIELD(self, void **, 0x24) = o;
+    ((SuPageCtx *)(self))->unk24 = o;
     if (o == 0) {
         return 0;
     }
@@ -2082,7 +2082,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000022D0);
 #if FW_VERSION == 100
 void func_00001EC8(void *arg0, u32 err) {
     void *g = (void *) D_00020A20;
-    M2C_FIELD(M2C_FIELD(g, void **, 0x54), s32 *, 0x1C) = func_00002140(err, func_00001870(arg0));
+    M2C_FIELD(((SuPageCtx *)(g))->unk54, s32 *, 0x1C) = func_00002140(err, func_00001870(arg0));
     func_0000B1A4((s32) ((SuPageCtx *)(arg0))->jobMgr, (s32) func_00001EA4, (s32) arg0, 0);
 }
 #endif
@@ -2687,7 +2687,7 @@ extern "C" s32 func_00002988(void *o, u8 flag)
             }
             r = func_0000FC80(l, idx);
         } else {
-            r = M2C_FIELD(M2C_FIELD(o, Class_00020098Ex **, 0x20), void **, 0x5C);
+            r = ((SuPageCtx *)(M2C_FIELD(o, Class_00020098Ex **, 0x20)))->unk5C;
             if (r == 0) {
                 return 0;
             }
@@ -2894,14 +2894,14 @@ void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 2);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 3);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
@@ -3294,7 +3294,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
             r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
                 c = w->FindChild((const char *) r, 0);
-                if ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1) {
+                if ((((SuWidget *)(c))->flags10 >> 12) & 1) {
                     return;
                 }
             }
@@ -3302,7 +3302,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
                 r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
                     c = w->FindChild((const char *) r, 0);
-                    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+                    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -3344,7 +3344,7 @@ void func_00003924(paf::PhWidget *w, void *o, u8 sel) {
             return;
         }
     }
-    if (M2C_FIELD(w, s32 *, 0x1CC) == 0) {
+    if (((SuWidget *)(w))->unk1CC == 0) {
         return;
     }
     if (sel == 1) {
@@ -3715,7 +3715,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004470);
 s32 func_00004518(Class_000200B8_2 *o, s32 job)
 {
     if (func_00001870(M2C_FIELD(o, void **, 4)) == 5) {
-        if (func_00009A4C(M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x28), M2C_FIELD(o, s32 *, 0x10)) == 0) {
+        if (func_00009A4C(((SuPageCtx *)(M2C_FIELD(o, void **, 4)))->table, M2C_FIELD(o, s32 *, 0x10)) == 0) {
             o->LoadTexture();
             func_0000BD58(o, 4);
             if (o->unk1C == 0) {
@@ -4462,7 +4462,7 @@ s32 func_00008E48(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
@@ -4476,7 +4476,7 @@ s32 func_00009C9C_h(void *arg0, u32 arg1) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)(arg0))->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
         var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;

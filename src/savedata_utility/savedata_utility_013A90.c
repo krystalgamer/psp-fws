@@ -237,7 +237,7 @@ s32 func_00019DE0(s32 a0) {
         ret = fd;
         goto fail;
     }
-    ret = sceIoWrite(fd, M2C_FIELD(arg0, void **, 0), M2C_FIELD(arg0, s32 *, 4));
+    ret = sceIoWrite(fd, ((SuPageCtx *)(arg0))->vptr, M2C_FIELD(arg0, s32 *, 4));
     if (ret < 0) {
         sceIoClose(fd);
         goto fail;

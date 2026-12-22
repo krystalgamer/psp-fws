@@ -790,8 +790,8 @@ extern "C" void func_00000BE4(paf::PhWidget *w) {
     func_0000FA70(M2C_FIELD(d, void **, 0x30), 2, "savedata_title_text");
     func_0000FA70(M2C_FIELD(d, void **, 0x30), 3, "detail_text");
     func_0000FA70(M2C_FIELD(d, void **, 0x30), 4, "detail_sub_text");
-    if (M2C_FIELD(M2C_FIELD(d, void **, 0x28), u8 *, 4) != 0) {
-        if (func_00009FAC(M2C_FIELD(d, void **, 0x28)) == 0) {
+    if (M2C_FIELD(((SuPageCtx *)(d))->table, u8 *, 4) != 0) {
+        if (func_00009FAC(((SuPageCtx *)(d))->table) == 0) {
             func_00004670(w, d, 1);
             func_00001258(d, 0x80102101);
         }
@@ -823,9 +823,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000CC8);
 void func_00000DBC(void *arg0) {
     if (arg0 != NULL) {
         if (M2C_FIELD(arg0, u8 *, 0x61) == 0) {
-            func_00006DCC(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x334));
-            func_0000D214(((s32 (*)(void *))((SuVt *)(M2C_FIELD(arg0, void **, 0)))->fn10)(arg0));
-            func_0000D1FC(((s32 (*)(void *))((SuVt *)(M2C_FIELD(arg0, void **, 0)))->fn10)(arg0));
+            func_00006DCC(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(((SuPageCtx *)(arg0))->unk24, s32 *, 0x334));
+            func_0000D214(((s32 (*)(void *))((SuVt *)(((SuPageCtx *)(arg0))->vptr))->fn10)(arg0));
+            func_0000D1FC(((s32 (*)(void *))((SuVt *)(((SuPageCtx *)(arg0))->vptr))->fn10)(arg0));
         }
         func_00001964((s32) arg0, 0x80101001);
     }
@@ -934,9 +934,9 @@ void func_00000B18(void *o, s32 err) {
         break;
     case 0x80101004:
         ((SuPageCtx *)o)->unk52 = 0;
-        func_00003234(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58), (s32) page);
+        func_00003234(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, (s32) page);
         func_00004950(o);
-        sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
+        sceVshCommonGui_01B60A5C(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, s32 *, 0x1C), 200.0f, 0.0f);
         vsh::BusyIcon_Inc();
         {
             void *jm = ((SuPageCtx *)(o))->jobMgr;
@@ -973,12 +973,12 @@ void func_00000F20(s32 a0) {
     func_00005E68(((SuPageCtx *)(o))->pageMgr, 0);
     func_0000D214(M2C_FIELD(o, s32 *, 0x28));
     func_00009EC0(M2C_FIELD(o, s32 *, 0x28));
-    if (__builtin_expect(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58) != 0, 1)) {
-        func_000040D0(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58));
+    if (__builtin_expect(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58 != 0, 1)) {
+        func_000040D0(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58);
     }
-    func_00003234(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58), (s32) w);
+    func_00003234(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, (s32) w);
     func_00004950(o);
-    sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
+    sceVshCommonGui_01B60A5C(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, s32 *, 0x1C), 200.0f, 0.0f);
     void *jm = ((SuPageCtx *)(o))->jobMgr;
     func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
 }
@@ -1080,7 +1080,7 @@ s32 func_00001340(void *arg0, s32 arg1) {
         if (M2C_FIELD(arg0, u8 *, (0x5C + LAYOUT_271_P4)) == 0) {
             var_v1 = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(M2C_FIELD(arg0, void **, 0)))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
+                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(((SuPageCtx *)(arg0))->vptr))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
             }
         }
     }
@@ -1373,11 +1373,11 @@ void func_00001E90(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
         temp_s0 = D_00022EE0;
         if (sce_paf_private_strcmp((const char *) func_0001351C(M2C_FIELD(temp_s0, s32 *, 0x1C)), (const char *) &D_0002197C) == 0) {
-            if (M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x28), u8 *, 5) == 1) {
-                func_000040D0(M2C_FIELD(((SuPageCtx *)(temp_s0))->pageMgr, void **, 0x58));
+            if (M2C_FIELD(((SuPageCtx *)(temp_s0))->table, u8 *, 5) == 1) {
+                func_000040D0(((SuPageCtx *)(((SuPageCtx *)(temp_s0))->pageMgr))->unk58);
                 func_0000FD8C(M2C_FIELD(temp_s0, s32 *, 0x2C), arg0, M2C_FIELD(arg1, s32 *, 0xC));
                 temp_a0 = ((SuPageCtx *)(temp_s0))->pageMgr;
-                ((M2C_UNK (*)(void *, s32))((SuVt *)(M2C_FIELD(temp_a0, void **, 0)))->fn0C)(temp_a0, arg0);
+                ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(temp_a0))->vptr))->fn0C)(temp_a0, arg0);
                 func_00005FCC((s32) ((SuPageCtx *)(temp_s0))->pageMgr, arg0);
             }
         }
@@ -1401,7 +1401,7 @@ extern "C" void func_00001F70(s32 arg0, void *arg1) {
     if ((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) return;
     o = D_00022EE0;
     if (M2C_FIELD(M2C_FIELD(o, u8 **, 0x24), u8 *, 4) == 0) return;
-    if (func_00009FAC(M2C_FIELD(o, void **, 0x28)) == 0) return;
+    if (func_00009FAC(((SuPageCtx *)(o))->table) == 0) return;
     func_000022C8(8);
     (paf::PhWidget *)((SuPageCtx *)o)->list->SetAnim(0x1000001, D_000208B0, 0.0f, 4, vec4(D_000208A8, 0.0f, 0.0f, D_000208AC));
     c = (void **)((SuPageCtx *)o)->host;
@@ -1793,7 +1793,7 @@ extern "C" void func_000026A0(void) {
     ((paf::PhXmList *) ((SuListPage *)(D_00022EE0))->ctx)->BlinkEnd(10.0f);
     ((paf::PhXmList *) ((SuListPage *)(D_00022EE0))->ctx)->ShowItems(200.0f, 0.0f);
     ((paf::PhXmList *) ((SuListPage *)(D_00022EE0))->ctx)->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    void *g = ((SuListItem *)(M2C_FIELD(((SuPageCtx *)(D_00022EE0))->pageMgr, void **, 0x58)))->entry;
+    void *g = ((SuListItem *)(((SuPageCtx *)(((SuPageCtx *)(D_00022EE0))->pageMgr))->unk58))->entry;
     if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
 }
 #else
@@ -2550,7 +2550,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005558);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00005170(void *arg0) {
-    sceVshCommonGui_FA1DE461(M2C_FIELD(M2C_FIELD(((SuPageCtx *)(arg0))->pageMgr, void **, 0x58), s32 *, 0x1C), &func_000051A0, arg0);
+    sceVshCommonGui_FA1DE461(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58, s32 *, 0x1C), &func_000051A0, arg0);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000051A0);
@@ -3581,7 +3581,7 @@ void func_00007984(void *arg0, void *arg1) {
     func_000065FC(3);
     temp_a0 = (void **)((SuPageCtx *)arg1)->host;
     Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 #endif
 

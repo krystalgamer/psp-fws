@@ -483,14 +483,14 @@ void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     r = func_0000C5D0(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
@@ -534,7 +534,7 @@ extern "C" void func_0000D534(s32 page, void *o, u8 flag) {
     vec4 v;
     void *r;
     void *c;
-    if (__builtin_expect(M2C_FIELD(w, s32 *, 0x1CC) == 0, 0)) return;
+    if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
     if (flag == 1) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
     } else {

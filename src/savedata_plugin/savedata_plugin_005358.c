@@ -58,7 +58,7 @@ extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
         w->KillTimerCB(0xD2);
         return;
     }
-    if ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1) return;
+    if ((((SuWidget *)(c))->flags10 >> 12) & 1) return;
     func_000054FC(w, o, 1);
     w->KillTimerCB(0xD2);
 }
@@ -390,7 +390,7 @@ void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (((SuPageCtx *)o)->unk51 != 0) return;
     if (func_0000BC04(((SuPageCtx *)(o))->jobMgr) != 0) return;
     M2C_FIELD(ctx, s32 *, 0x54) = idx;
-    func_000040D0(M2C_FIELD(ctx, void **, 0x58));
+    func_000040D0(((SuPageCtx *)(ctx))->unk58);
     func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(((SuPageCtx *)o)->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);

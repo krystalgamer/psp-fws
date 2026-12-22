@@ -60,7 +60,7 @@ s32 func_0000CD7C(void *o, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    p = M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x24);
+    p = ((SuPageCtx *)(M2C_FIELD(o, void **, 4)))->unk24;
     r = func_00012694(M2C_FIELD(o, const char **, 0x1C), func_0000F518, M2C_FIELD(o, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x18) * M2C_FIELD(p, s32 *, 0xC), 1);
     if (r < 0) {
         return -1;

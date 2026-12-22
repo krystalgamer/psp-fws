@@ -716,7 +716,7 @@ void func_000077F8(void *arg0) {
         void **v1c = (void **)((SuPageCtx *)arg0)->host;
         paf::View *view = (paf::View *)(void *)((SuHost *)v1c)->GetView24();
         void *root = view->PageRoot((const char *)&D_000221AC);
-        s32 w = M2C_FIELD(root, s32 *, 0x1D0);
+        s32 w = ((SuWidget *)(root))->unk1D0;
         s32 d2c = M2C_FIELD(arg0, s32 *, 0x2C);
         v1c = (void **)((SuPageCtx *)arg0)->host;
         s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_00022254, -1);
@@ -756,7 +756,7 @@ void func_00007984(void *arg0, void *arg1) {
     func_000065FC(3);
     temp_a0 = (void **)((SuPageCtx *)arg1)->host;
     Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 
 #if FW_VERSION == 100
@@ -787,7 +787,7 @@ s32 func_00008DC4(s32 arg0, s32 arg1) {
     func_0000978C(((SuListItem *)(p))->entry, &w, &h);
     temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
     func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022294, -1), &sp.s, h, w);
-    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
+    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), ((SuWidget *)((void *) arg0))->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
     ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
 #else
@@ -820,7 +820,7 @@ s32 func_00008E98(s32 arg0, s32 arg1) {
     func_0000978C(((SuListItem *)(p))->entry, &w, &h);
     temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
     func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_000222B4, -1), &sp.s, h, w);
-    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
+    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), ((SuWidget *)((void *) arg0))->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
     ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
 #else
