@@ -3162,8 +3162,8 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B4160);
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B42B0);
 
-s32 func_000B42F0(void *arg0) {
-    return ((NfFrameSlotData *)((NfViewObj *)((*((NfFrameState *)((NfViewObj *)arg0)->unk4D0)->unk10 * 0xC) + arg0))->unkA8)->unk08;
+s32 func_000B42F0(NfViewObj *arg0) {
+    return ((NfFrameSlotData *)((NfViewObj *)((*((NfFrameState *)arg0->unk4D0)->unk10 * 0xC) + ((u8 *)arg0)))->unkA8)->unk08;
 }
 
 s32 func_000B4318(struct Unk_func_000B4318_0 *arg0) {
