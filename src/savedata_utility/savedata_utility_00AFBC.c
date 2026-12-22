@@ -50,17 +50,18 @@ SuMem_00012A5C::~SuMem_00012A5C() {
 }
 
 #if FW_VERSION == 100
-void SuMem_00012A5C::Clear() {
-    VArrElem *p = (VArrElem *) this->unk0;
+extern "C" void func_00012A9C(void *self_raw) {
+    SuMem_00012A5C *self = (SuMem_00012A5C *)self_raw;
+    VArrElem *p = (VArrElem *) self->unk0;
 
     if (p != NULL) {
-        for (s32 i = 0; i < this->unk4; i++) {
+        for (s32 i = 0; i < self->unk4; i++) {
             p[i].~VArrElem();
         }
         sce_paf_private_free2(p);
-        this->unk0 = NULL;
-        this->unk4 = 0;
-        this->unk8 = 0;
+        self->unk0 = NULL;
+        self->unk4 = 0;
+        self->unk8 = 0;
     }
 }
 #else
@@ -68,19 +69,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012A9C);
 #endif
 
 #if FW_VERSION == 100
-void SuMem_00012980::Clear() {
-    if (data != 0) {
-        if (count <= 0) {
-            sce_paf_private_free2(data);
+extern "C" void func_00012AF0(void *self_raw) {
+    SuMem_00012980 *self = (SuMem_00012980 *)self_raw;
+    if (self->data != 0) {
+        if (self->count <= 0) {
+            sce_paf_private_free2(self->data);
         } else {
-            for (s32 i = 0; i < count; i++) {
-                func_00012BB4((void **) ((Elem12 *) data + i));
+            for (s32 i = 0; i < self->count; i++) {
+                func_00012BB4((void **) ((Elem12 *) self->data + i));
             }
-            sce_paf_private_free2(data);
+            sce_paf_private_free2(self->data);
         }
-        data = 0;
-        count = 0;
-        capacity = 0;
+        self->data = 0;
+        self->count = 0;
+        self->capacity = 0;
     }
 }
 #else

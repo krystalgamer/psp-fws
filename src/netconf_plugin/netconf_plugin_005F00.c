@@ -985,15 +985,12 @@ void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 
 void func_0000D78C(s32 arg0) {
-    s32 sp10;
     void **temp_v0;
-
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     }
-    ((VWStr *) &sp10)->~VWStr();
 }
 
 void func_0000D838(void) {

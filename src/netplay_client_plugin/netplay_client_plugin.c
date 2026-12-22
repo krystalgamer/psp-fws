@@ -1385,40 +1385,34 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002480);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000024C8(s32 arg0) {
-    s32 sp10;
     void **temp_v0;
     void **temp_v0_2;
 
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, ((s32) vsh::GetString_Back((Locale) (-1))));
-    ((Str_00003E08 *) ((s32) &sp10))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) (-1)));
     vsh::ShowButtonNavigation_Enter((bool) 1);
     temp_v0 = ((void **) ((paf::View *) (D_0000E900))->paf::View::FindWidget((char const*) (&D_00006718)));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x6C)(temp_v0, 0xF, 0x20);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006718), 0));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0_2, &sp10, 0);
+        M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, Str_00003E08 *, M2C_UNK), 0xB0)(temp_v0_2, &sp10, 0);
     }
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
-    ((Str_00003E08 *) ((s32) &sp10))->~Str_00003E08();
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000024C8(s32 arg0) {
-    M2C_UNK sp10;
     void **temp_v0;
 
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, ((s32) vsh::GetString_Back((Locale) (-1))));
-    ((Str_00003E08 *) ((s32) &sp10))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) (-1)));
     vsh::ShowButtonNavigation_Enter((bool) 1);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, (s32) scePaf_BB3CBD19(D_0000E900, (const char *) &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, (const char *) &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006748), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, Str_00003E08 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     }
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
-    ((Str_00003E08 *) ((s32) &sp10))->~Str_00003E08();
 }
 #endif
 

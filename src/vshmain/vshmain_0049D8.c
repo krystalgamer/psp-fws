@@ -779,11 +779,6 @@ struct GuardEF3D {
     }
 };
 
-class VStr {
-public:
-    VStr &operator=(const VStr &);
-};
-
 struct VAllocEF3D {
     inline ~VAllocEF3D() {}
 };

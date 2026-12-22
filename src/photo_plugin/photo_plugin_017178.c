@@ -1276,7 +1276,6 @@ extern char D_000301D4[], D_00030244[], D_0003025C[], D_00030274[], D_0003028C[]
 extern "C" {
 paf::PhWidget *func_00010A38(const char *name, bool on);
 void func_0001D564(void *);
-void _ZN12Str_0000389CD1Ev(void *);
 }
 
 struct VStrAlloc183B8 { ~VStrAlloc183B8() {} };
@@ -1296,7 +1295,7 @@ struct VStr183B8 : public VStr {
         len = 0;
         VStr::operator=(o);
     }
-    ~VStr183B8() { _ZN12Str_0000389CD1Ev(this); }
+    ~VStr183B8() { ((Str_0000389C *)this)->~Str_0000389C(); }
 };
 
 static inline VStr183B8 operator+(const VStr183B8 &a, const char *b) {
@@ -1373,12 +1372,6 @@ extern char D_0003033C[];
 extern char D_00030354[];
 extern char D_00030374[];
 extern char D_0003038C[];
-extern void *_ZN5VWStr6AssignEPKt(void *, const u16 *);
-extern void *_ZN5VWStraSERKS_(void *, const void *);
-extern void *_ZN5VWStr6AppendEPKti(void *, const u16 *, s32);
-extern void _ZN12Str_000038CCD1Ev(void *);
-extern void *_ZN4VStr6AssignEPKc(void *, const char *);
-extern void _ZN12Str_0000389CD1Ev(void *);
 extern s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
 extern void func_00005350(s32, void *);
@@ -1412,17 +1405,17 @@ struct VWStr4B2C {
     s32 len;
     VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) : buf(&PRX_ZERO_W), len(0) {}
     VWStr4B2C(const u16 *s, const VWAlloc4B2C &a = VWAlloc4B2C()) : buf(&PRX_ZERO_W), len(0) {
-        _ZN5VWStr6AssignEPKt(this, s);
+        ((VWStr *)this)->Assign(s);
     }
     ~VWStr4B2C() {
-        _ZN12Str_000038CCD1Ev(this);
+        ((Str_000038CC *)this)->~Str_000038CC();
     }
     VWStr4B2C &operator=(const VWStr4B2C &o) {
-        _ZN5VWStraSERKS_(this, &o);
+        ((VWStr *)this)->operator=(*(const VWStr *)&o);
         return *this;
     }
     void Append(const u16 *s, s32 n) {
-        _ZN5VWStr6AppendEPKti(this, s, n);
+        ((VWStr *)this)->Append(s, n);
     }
 };
 
@@ -1431,10 +1424,10 @@ struct VStr4B2C {
     s32 len;
     VStr4B2C() {}
     VStr4B2C(const char *s, const VStrAlloc183B8 &a = VStrAlloc183B8()) : buf(&PRX_ZERO), len(0) {
-        _ZN4VStr6AssignEPKc(this, s);
+        ((VStr *)this)->Assign(s);
     }
     ~VStr4B2C() {
-        _ZN12Str_0000389CD1Ev(this);
+        ((Str_0000389C *)this)->~Str_0000389C();
     }
 };
 
@@ -2767,7 +2760,7 @@ struct WStr7BF0 {
         return *this;
     }
     WStr7BF0 &Append(const WStr7BF0 &b) {
-        return *(WStr7BF0 *) _ZN5VWStr6AppendEPKti(this, b.buf, b.len);
+        return *(WStr7BF0 *) &((VWStr *)this)->Append(b.buf, b.len);
     }
 };
 
@@ -5257,10 +5250,10 @@ extern "C" M2C_UNK func_0000DF58(s32 arg_) {
         Str_000038CC msg;
 
         if (o->v10() == 0) {
-            s1.Set(func_000101C4((const char *const *) &o->GetName().buf));
+            s1.VWStr::operator=(func_000101C4((const char *const *) &o->GetName().buf));
             PhDateTime dt = ((PhDateTime (*)(void *)) func_0001A6C8)(o);
-            s2.Set(func_000205C0(&dt));
-            s3.Set(PhSizeString(o->v18()));
+            s2.VWStr::operator=(func_000205C0(&dt));
+            s3.VWStr::operator=(PhSizeString(o->v18()));
 
             if (o->v14() == 2 && func_0001DC34((PhEntryUser *) o)) {
                 msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023E88, -1));
@@ -5268,13 +5261,13 @@ extern "C" M2C_UNK func_0000DF58(s32 arg_) {
                 msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023E34, -1));
             }
         } else if (o->v10() == 1) {
-            s1.Set(func_0000F110((PhNamedFile *) o));
+            s1.VWStr::operator=(func_0000F110((PhNamedFile *) o));
             u32 total = 0;
             for (u32 i = 0; i < o->v18(); i++) {
                 ObjDF58 *child = (ObjDF58 *) func_00007000((s32) o, i);
                 total += child->v18();
             }
-            s2.Set(PhSizeString(total));
+            s2.VWStr::operator=(PhSizeString(total));
 
             if (o->v2C() == 0) {
                 msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023EA4, -1));

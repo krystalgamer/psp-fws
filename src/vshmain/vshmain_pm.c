@@ -219,7 +219,8 @@ void func_00023B28(void *pages) {
     }
 }
 
-void VStrArray::PushBack(const Str_00003E3C &s) {
+void VStrArray::PushBack(const VStr &s_raw) {
+    const Str_00003E3C &s = *(const Str_00003E3C *)&s_raw;
     Str_00003E3C *p;
 
     if (this->capacity < this->count + 1) {
@@ -234,39 +235,41 @@ void VStrArray::PushBack(const Str_00003E3C &s) {
     this->count++;
 }
 
-void VStrArray::PopBack() {
-    (this->data + this->count)[-1].~Str_00003E3C();
-    this->count--;
-    if (this->count < this->capacity - 20) {
-        Reserve(this->capacity - 10);
+extern "C" void func_00023C44(void *self_raw) {
+    VStrArray *self = (VStrArray *)self_raw;
+    (self->data + self->count)[-1].~Str_00003E3C();
+    self->count--;
+    if (self->count < self->capacity - 20) {
+        self->Reserve(self->capacity - 10);
     }
 }
 
 // symbol: func_00023CB8
 
-void VStrArray::Reserve(s32 n) {
-    if (data == 0) {
-        data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
-        capacity = n;
+extern "C" void func_00023CB8(s32 self_raw, s32 n) {
+    VStrArray *self = (VStrArray *)self_raw;
+    if (self->data == 0) {
+        self->data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
+        self->capacity = n;
         return;
     }
     Str_00003E3C *nd = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
-    for (s32 i = 0; i < count; i++) {
-        Str_00003E3C *src = &data[i];
+    for (s32 i = 0; i < self->count; i++) {
+        Str_00003E3C *src = &self->data[i];
         Str_00003E3C *p = &nd[i];
         if (p != 0) {
             new (p) Str_00003E3C(*src);
         }
     }
-    for (s32 i = 0; i < count; i++) {
-        data[i].~Str_00003E3C();
+    for (s32 i = 0; i < self->count; i++) {
+        self->data[i].~Str_00003E3C();
     }
     {
-        Str_00003E3C *old = data;
+        Str_00003E3C *old = self->data;
         sce_paf_private_free2(old);
     }
-    data = nd;
-    capacity = n;
+    self->data = nd;
+    self->capacity = n;
 }
 
 PageManager::~PageManager() {

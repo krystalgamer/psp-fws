@@ -321,7 +321,6 @@ struct Wrap6B8C {
     Ent6B8C *f1C;
 };
 
-extern "C" void func_0001130C(void *, const char *);
 
 extern "C" s32 func_00006B8C(Obj6B8C *self, s32 job) {
     if (self == 0) {

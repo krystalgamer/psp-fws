@@ -108,22 +108,10 @@ Class_0001FC80::~Class_0001FC80() {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2) {
-    _ZN14Class_00025160C2Ei(self, owner);
-    M2C_FIELD(self, M2C_UNK **, 0) = &D_0001FC80;
-    new ((u8 *)self + 0x24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL);
-    M2C_FIELD(self, s32 *, 0x28) = arg2;
-    M2C_FIELD(self, s32 *, 0x1C) = 0;
-    ((Class_0001FC80 *) (self))->Class_0001FC80::LoadTexture();
-}
-
-void _ZN14Class_0001FC80C1Eii(void *arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00025160C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FC80;
-    new ((u8 *)arg0 + 0x24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
-    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    ((Class_0001FC80 *) (arg0))->Class_0001FC80::LoadTexture();
+Class_0001FC80::Class_0001FC80(s32 owner, s32 arg2) : Class_00025160(owner), tex(0) {
+    unk28 = arg2;
+    unk1C = 0;
+    LoadTexture();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);

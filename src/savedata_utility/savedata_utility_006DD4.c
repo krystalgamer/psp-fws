@@ -3219,13 +3219,14 @@ Class_000250E0::~Class_000250E0() {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 // symbol: func_00008E24
 
-void Class_000250E0::Init() {
-    this->unk4 = 0;
-    this->unk5 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-    this->unk10 = 0;
-    this->unk14 = 0;
+extern "C" void func_00008E24(s32 self_raw) {
+    Class_000250E0 *self = (Class_000250E0 *)self_raw;
+    self->unk4 = 0;
+    self->unk5 = 0;
+    self->unk8 = 0;
+    self->unkC = 0;
+    self->unk10 = 0;
+    self->unk14 = 0;
 }
 #endif
 
@@ -3394,11 +3395,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000093A4);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 // symbol: func_0000966C
 
-u8 Class_000250E0::Get(s32 i) {
+extern "C" s32 func_0000966C(void *self_raw, s32 i) {
+    Class_000250E0 *self = (Class_000250E0 *)self_raw;
     u8 v = 0;
 
-    if (this->unk14 != 0) {
-        v = this->unk14[i];
+    if (self->unk14 != 0) {
+        v = self->unk14[i];
     }
     return v;
 }

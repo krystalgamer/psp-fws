@@ -623,7 +623,7 @@ Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
         path = D_0002A5D4;
         return path;
     }
-    return path.Append(name, sce_paf_private_strlen(name));
+    return *(Str_00003E3C *)&path.Append(name, sce_paf_private_strlen(name));
 }
 
 void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
@@ -1820,10 +1820,9 @@ void func_0001C6D8(void *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf12MiconPointee7ReleaseEv(void *);
 struct MiconPtr_1C788 {
     void *p;
-    ~MiconPtr_1C788() { if (p) _ZN3paf12MiconPointee7ReleaseEv(p); }
+    ~MiconPtr_1C788() { if (p) ((paf::MiconPointee *)p)->Release(); }
 };
 struct Obj_1C788 {
     s32 f0;
@@ -1856,37 +1855,39 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C788);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C8D4);
 #endif
 
-void VmMainC0::Reset() {
+extern "C" void func_0001CA20(s32 self_raw) {
+    VmMainC0 *self = (VmMainC0 *)self_raw;
     s32 i;
 
-    this->unk0 = -1;
-    this->unk18 = 0;
-    this->unk1C = 0;
-    this->unk20 = 0;
-    this->unk24 = 0;
-    this->unk28 = 0;
+    self->unk0 = -1;
+    self->unk18 = 0;
+    self->unk1C = 0;
+    self->unk20 = 0;
+    self->unk24 = 0;
+    self->unk28 = 0;
     for (i = 0; i < 6; i++) {
-        this->flags[i] = 0;
+        self->flags[i] = 0;
     }
 }
 
-s32 VmMainC0::GetFlag(s32 i) {
+extern "C" s32 func_0000E770(s32 self_raw, s32 i) {
+    VmMainC0 *self = (VmMainC0 *)self_raw;
     s32 r;
 
     switch (i) {
     case 0:
-        return this->flags[0];
+        return self->flags[0];
     case 1:
-        return this->flags[1];
+        return self->flags[1];
     case 2:
-        return this->flags[2];
+        return self->flags[2];
     case 4:
-        return this->flags[4];
+        return self->flags[4];
     case 5:
-        return this->flags[5];
+        return self->flags[5];
     case 6:
         r = 0;
-        if (GetFlag(0) && GetFlag(1) && GetFlag(2) && GetFlag(4) && GetFlag(5)) {
+        if (self->GetFlag(0) && self->GetFlag(1) && self->GetFlag(2) && self->GetFlag(4) && self->GetFlag(5)) {
             r = 1;
         }
         return r;
