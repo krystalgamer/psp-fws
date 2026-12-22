@@ -108,7 +108,7 @@ float paf::PhLabelText::GetTextWidth() const {
 }
 
 void func_0007686C(void *arg0, s32 arg1) {
-    func_0008B798(M2C_FIELD(arg0, s32 *, 0x1E8), arg1);
+    func_0008B798((struct PafTextAppear *) M2C_FIELD(arg0, void **, 0x1E8), arg1);
 }
 
 s32 func_00076888(s32 arg0, s32 arg1) {

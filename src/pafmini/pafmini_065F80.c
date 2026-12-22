@@ -208,7 +208,7 @@ int paf::PhProgress::SetMaxValue(float max) {
         *(float *) ((u8 *) this + 0x330) = max;
         *(float *) ((u8 *) this + 0x340) = max;
     }
-    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
+    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
     return 0;
 }
 #endif
@@ -225,7 +225,7 @@ int paf::PhProgress::SetValue(float v) {
     ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
     *(float *) ((u8 *) this + 0x330) = v;
     *(float *) ((u8 *) this + 0x340) = v;
-    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
+    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
     return 0;
 }
 #endif
@@ -309,7 +309,7 @@ extern "C" void func_00066980(void *arg0, void *arg1) {
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_0008CFC0(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066980);
@@ -934,7 +934,7 @@ extern "C" s32 func_0007F134(s32 arg0, float v) {
     ((paf::PhHandler *) self)->KillTimerCB(0x1000009);
     *(float *) (self + 0x330) = v;
     *(float *) (self + 0x344) = v;
-    func_00077B8C(*(s32 *) (self + 0x1E8), v / *(float *) (self + 0x334));
+    func_00077B8C(*(struct PafAppearE60 **) (self + 0x1E8), v / *(float *) (self + 0x334));
     func_00067AA4(self);
     return 0;
 }
@@ -1079,7 +1079,7 @@ extern "C" void func_00067BEC(void *arg0, void *arg1) {
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_00077B8C(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_00077B8C(*(struct PafAppearE60 **) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);

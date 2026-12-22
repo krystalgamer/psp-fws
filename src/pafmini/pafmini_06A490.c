@@ -2391,8 +2391,8 @@ void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B340);
 
-s32 func_0008B374(void *arg0, s32 arg1) {
-    func_0000AC60(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_0008B374(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000AC60(arg1, arg0->unk84);
     return 0;
 }
 
@@ -2446,8 +2446,8 @@ void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B654);
 
-s32 func_0008B688(void *arg0, s32 arg1) {
-    func_0000AC60(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000AC60(arg1, arg0->unk84);
     return 0;
 }
 
@@ -2457,12 +2457,12 @@ void func_0008B6B0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B6D4);
 
-void func_0008B798(void *arg0, s32 arg1) {
-    if (((struct PafTextAppear *) arg0)->owned != 0) {
-        func_00049968(((struct PafTextAppear *) arg0)->stext);
-        ((struct PafTextAppear *) arg0)->owned = 0U;
+void func_0008B798(struct PafTextAppear *arg0, s32 arg1) {
+    if (arg0->owned != 0) {
+        func_00049968(arg0->stext);
+        arg0->owned = 0U;
     }
-    ((struct PafTextAppear *) arg0)->stext = arg1;
+    arg0->stext = arg1;
 }
 #endif
 

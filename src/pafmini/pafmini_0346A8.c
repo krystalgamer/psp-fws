@@ -8090,7 +8090,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D368);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0007686C(void *arg0, s32 arg1) {
-    func_0008B798((s32) ((struct PafWidgetLayout *) arg0)->appear, arg1);
+    func_0008B798((struct PafTextAppear *) ((struct PafWidgetLayout *) arg0)->appear, arg1);
 }
 
 s32 func_00076888(s32 arg0, s32 arg1) {

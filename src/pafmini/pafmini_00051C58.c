@@ -219,11 +219,11 @@ const char *paf::PhButton::WidgetType() {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00073288(void *, s32);
+extern "C" void func_00073288(struct PafAppearItem24 *, s32);
 static inline paf::PhAppear *DefaultAppear(paf::PhAppear *a, paf::PhButton *owner) {
     if (a == 0) {
         void *p = operator new(0x28);
-        func_00073288(p, (s32) owner);
+        func_00073288((struct PafAppearItem24 *) p, (s32) owner);
         a = (paf::PhAppear *) p;
     }
     return a;
