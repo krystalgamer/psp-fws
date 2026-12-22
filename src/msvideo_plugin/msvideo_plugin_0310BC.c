@@ -219,7 +219,7 @@ Class_00049058::Class_00049058()
 
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
-    func_00028B6C((s32)this);
+    func_00028B6C((MsvPoolPair *)this);
     if (p94 != 0) {
         func_00028784((VideoStateObj *)(this));
         func_0002952C(p94);

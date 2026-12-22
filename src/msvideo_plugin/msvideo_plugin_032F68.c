@@ -109,42 +109,42 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_0002ACAC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_0002ACC8);
 
-s32 func_0002B054(s32 arg0) {
-    void *temp_s0;
-    void *temp_s0_2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *var_a0;
-    void *var_a0_2;
+s32 func_0002B054(MsvPoolPair *arg0) {
+    MsvPoolQueue *temp_s0;
+    MsvPoolQueue *temp_s0_2;
+    MsvPoolNode *temp_v1;
+    MsvPoolNode *temp_v1_2;
+    MsvPoolNode *var_a0;
+    MsvPoolNode *var_a0_2;
 
-    temp_s0 = arg0 + 0xA0;
-    func_000250D4((VideoStateObj *)(arg0 + 0xB0));
-    var_a0 = M2C_FIELD(temp_s0, void **, 4);
+    temp_s0 = &arg0->q0;
+    func_000250D4((VideoStateObj *) temp_s0->mtx);
+    var_a0 = temp_s0->used;
     if (var_a0 != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, void **, 0);
-            M2C_FIELD(var_a0, s32 *, 8) = 0;
-            M2C_FIELD(var_a0, void **, 0) = (void *) M2C_FIELD(temp_s0, void **, 8);
-            M2C_FIELD(temp_s0, void **, 8) = var_a0;
+            temp_v1 = var_a0->next;
+            var_a0->unk08 = 0;
+            var_a0->next = temp_s0->free;
+            temp_s0->free = var_a0;
             var_a0 = temp_v1;
         } while (temp_v1 != NULL);
     }
-    M2C_FIELD(temp_s0, void **, 4) = NULL;
-    temp_s0_2 = arg0 + 0x240;
-    func_000250F0((VideoStateObj *)((s32) (temp_s0 + 0x10)));
-    func_000250D4((VideoStateObj *)(arg0 + 0x250));
-    var_a0_2 = M2C_FIELD(temp_s0_2, void **, 4);
+    temp_s0->used = NULL;
+    temp_s0_2 = &arg0->q1;
+    func_000250F0((VideoStateObj *) temp_s0->mtx);
+    func_000250D4((VideoStateObj *) temp_s0_2->mtx);
+    var_a0_2 = temp_s0_2->used;
     if (var_a0_2 != NULL) {
         do {
-            temp_v1_2 = M2C_FIELD(var_a0_2, void **, 0);
-            M2C_FIELD(var_a0_2, s32 *, 8) = 0;
-            M2C_FIELD(var_a0_2, void **, 0) = (void *) M2C_FIELD(temp_s0_2, void **, 8);
-            M2C_FIELD(temp_s0_2, void **, 8) = var_a0_2;
+            temp_v1_2 = var_a0_2->next;
+            var_a0_2->unk08 = 0;
+            var_a0_2->next = temp_s0_2->free;
+            temp_s0_2->free = var_a0_2;
             var_a0_2 = temp_v1_2;
         } while (temp_v1_2 != NULL);
     }
-    M2C_FIELD(temp_s0_2, void **, 4) = NULL;
-    func_000250F0((VideoStateObj *)((s32) (temp_s0_2 + 0x10)));
+    temp_s0_2->used = NULL;
+    func_000250F0((VideoStateObj *) temp_s0_2->mtx);
     return 0;
 }
 
@@ -171,42 +171,42 @@ void func_0002B824(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_0002B840);
 
-s32 func_0002BBCC(s32 arg0) {
-    void *temp_s0;
-    void *temp_s0_2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *var_a0;
-    void *var_a0_2;
+s32 func_0002BBCC(MsvPoolPair *arg0) {
+    MsvPoolQueue *temp_s0;
+    MsvPoolQueue *temp_s0_2;
+    MsvPoolNode *temp_v1;
+    MsvPoolNode *temp_v1_2;
+    MsvPoolNode *var_a0;
+    MsvPoolNode *var_a0_2;
 
-    temp_s0 = arg0 + 0xA0;
-    func_000250D4((VideoStateObj *)(arg0 + 0xB0));
-    var_a0 = M2C_FIELD(temp_s0, void **, 4);
+    temp_s0 = &arg0->q0;
+    func_000250D4((VideoStateObj *) temp_s0->mtx);
+    var_a0 = temp_s0->used;
     if (var_a0 != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, void **, 0);
-            M2C_FIELD(var_a0, s32 *, 8) = 0;
-            M2C_FIELD(var_a0, void **, 0) = (void *) M2C_FIELD(temp_s0, void **, 8);
-            M2C_FIELD(temp_s0, void **, 8) = var_a0;
+            temp_v1 = var_a0->next;
+            var_a0->unk08 = 0;
+            var_a0->next = temp_s0->free;
+            temp_s0->free = var_a0;
             var_a0 = temp_v1;
         } while (temp_v1 != NULL);
     }
-    M2C_FIELD(temp_s0, void **, 4) = NULL;
-    temp_s0_2 = arg0 + 0x240;
-    func_000250F0((VideoStateObj *)((s32) (temp_s0 + 0x10)));
-    func_000250D4((VideoStateObj *)(arg0 + 0x250));
-    var_a0_2 = M2C_FIELD(temp_s0_2, void **, 4);
+    temp_s0->used = NULL;
+    temp_s0_2 = &arg0->q1;
+    func_000250F0((VideoStateObj *) temp_s0->mtx);
+    func_000250D4((VideoStateObj *) temp_s0_2->mtx);
+    var_a0_2 = temp_s0_2->used;
     if (var_a0_2 != NULL) {
         do {
-            temp_v1_2 = M2C_FIELD(var_a0_2, void **, 0);
-            M2C_FIELD(var_a0_2, s32 *, 8) = 0;
-            M2C_FIELD(var_a0_2, void **, 0) = (void *) M2C_FIELD(temp_s0_2, void **, 8);
-            M2C_FIELD(temp_s0_2, void **, 8) = var_a0_2;
+            temp_v1_2 = var_a0_2->next;
+            var_a0_2->unk08 = 0;
+            var_a0_2->next = temp_s0_2->free;
+            temp_s0_2->free = var_a0_2;
             var_a0_2 = temp_v1_2;
         } while (temp_v1_2 != NULL);
     }
-    M2C_FIELD(temp_s0_2, void **, 4) = NULL;
-    func_000250F0((VideoStateObj *)((s32) (temp_s0_2 + 0x10)));
+    temp_s0_2->used = NULL;
+    func_000250F0((VideoStateObj *) temp_s0_2->mtx);
     return 0;
 }
 

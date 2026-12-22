@@ -1241,10 +1241,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00041828);
 #endif
 
 #if FW_VERSION == 103
-void func_00041874(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_00041874(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
@@ -1259,48 +1259,48 @@ void func_000450A8(void) {
 #endif
 
 #if FW_VERSION == 150
-void func_000450C8(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_000450C8(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION == 152
-void func_000450C8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_000450C8(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION == 150
-void func_0004188C(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0004188C(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 152
-void func_0004188C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0004188C(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_000418A4(void *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+void func_000418A4(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    arg0->vptr = &D_00065A58;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -1310,16 +1310,16 @@ void func_000418A4(void *arg0) {
     }
 }
 
-void func_000418FC(void *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+void func_000418FC(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    arg0->vptr = &D_00065A58;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }

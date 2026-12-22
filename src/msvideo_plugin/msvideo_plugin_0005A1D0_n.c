@@ -216,16 +216,16 @@ done:
 
 extern "C" s32 sce_paf_private_swprintf(s32, s32, s32, s32, s32);
 extern char D_00065948[];
-extern "C" void func_00041454(void *arg0, u32 arg1, s16 *arg2, s32 arg3);
+extern "C" void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3);
 
-void func_00041454(void *arg0, u32 arg1, s16 *arg2, s32 arg3) {
-    void *temp_v0;
+void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3) {
+    MsvChapterEntry *temp_v0;
     if (arg2 != NULL) {
-        if (arg1 >= M2C_FIELD(arg0, u32 *, 0xAC0)) {
+        if (arg1 >= arg0->count) {
             *arg2 = 0;
         } else {
-            temp_v0 = (void *)((arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8));
-            sce_paf_private_swprintf((s32) arg2, arg3, (s32) D_00065948, (s32) M2C_FIELD(temp_v0, u8 *, 1), (s32) M2C_FIELD(temp_v0, u16 *, 6));
+            temp_v0 = (MsvChapterEntry *)((arg1 << 5) + (u32) arg0->entries);
+            sce_paf_private_swprintf((s32) arg2, arg3, (s32) D_00065948, (s32) temp_v0->id, (s32) temp_v0->num);
         }
     }
 }
@@ -279,55 +279,55 @@ void func_000415B4(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 
 void func_00041618(MsvChapterList *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *temp_v0;
+    MsvChapterEntry *temp_v0;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v0 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        M2C_FIELD(temp_v0, s32 *, 0xC) = (s32) (((((arg2 * 0x3C) + arg3) * 0x3C) + arg4) * 0x15F90);
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x1C) | 2);
+    if (arg1 < arg0->count) {
+        temp_v0 = (MsvChapterEntry *)((arg1 << 5) + (u32) arg0->entries);
+        temp_v0->pts90k = ((((arg2 * 0x3C) + arg3) * 0x3C) + arg4) * 0x15F90;
+        temp_v0->flags |= 2;
     }
 }
 
 void func_00041678(MsvChapterList *arg0, u32 arg1, s32 arg2) {
-    void *temp_v1;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        M2C_FIELD(temp_v1, s32 *, 0xC) = arg2;
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v1, s32 *, 0x1C) | 2);
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32) arg0->entries);
+        temp_v1->pts90k = arg2;
+        temp_v1->flags |= 2;
     }
 }
 
 void func_000416AC(MsvChapterList *arg0, u32 arg1, s32 arg2) {
-    void *temp_v1;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        M2C_FIELD(temp_v1, s32 *, 8) = arg2;
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v1, s32 *, 0x1C) | 1);
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32) arg0->entries);
+        temp_v1->unk08 = arg2;
+        temp_v1->flags |= 1;
     }
 }
 
 s32 func_000416E0(MsvChapterList *arg0, u32 arg1, s32 * arg2, s32 * arg3, s32 * arg4, s32 * arg5, s32 * arg6, s32 * arg7) {
-    void *temp_v1;
+    MsvChapterEntry *temp_v1;
 
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
-        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
-        if (M2C_FIELD(temp_v1, s32 *, 0x1C) & 4) {
+    if (arg1 < arg0->count) {
+        temp_v1 = (MsvChapterEntry *)((arg1 << 5) + (u32) arg0->entries);
+        if (temp_v1->flags & 4) {
             if (arg2 != NULL) {
-                *arg2 = (s32) M2C_FIELD(temp_v1, u16 *, 0x14);
+                *arg2 = (s32) temp_v1->year;
             }
             if (arg3 != NULL) {
-                *arg3 = (s32) M2C_FIELD(temp_v1, u8 *, 0x16);
+                *arg3 = (s32) temp_v1->month;
             }
             if (arg4 != NULL) {
-                *arg4 = (s32) M2C_FIELD(temp_v1, u8 *, 0x17);
+                *arg4 = (s32) temp_v1->day;
             }
             if (arg5 != NULL) {
-                *arg5 = (s32) M2C_FIELD(temp_v1, u8 *, 0x18);
+                *arg5 = (s32) temp_v1->hour;
             }
             if (arg6 != NULL) {
-                *arg6 = (s32) M2C_FIELD(temp_v1, u8 *, 0x19);
+                *arg6 = (s32) temp_v1->minute;
             }
             return 1;
         }
@@ -387,28 +387,28 @@ extern "C" s32 func_00041828(DirCtx40F20 *self, u32 idx, u32 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_00041828);
 #endif
 
-void func_00041874(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_00041874(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 
-void func_0004188C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0004188C(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00065A58;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 
-void func_000418A4(void *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+void func_000418A4(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    arg0->vptr = &D_00065A58;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -418,16 +418,16 @@ void func_000418A4(void *arg0) {
     }
 }
 
-void func_000418FC(void *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+void func_000418FC(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    arg0->vptr = &D_00065A58;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }

@@ -3999,12 +3999,12 @@ void func_0002154C(s32 arg0) {
 }
 
 Class_00064AD8::~Class_00064AD8() {
-    func_000418FC((u8 *) (u8 *) this + 8);
+    func_000418FC((IntrusiveListHead *)((u8 *) this + 8));
 }
 
 void func_00029D78(s32 **arg0) {
     *arg0 = &D_00064AD8;
-    func_000418FC((u8 *) arg0 + 8);
+    func_000418FC((IntrusiveListHead *)((u8 *) arg0 + 8));
     _ZN14Class_000644E8D2Ev((s32) arg0);
 }
 

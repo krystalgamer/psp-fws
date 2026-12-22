@@ -86,8 +86,11 @@ typedef struct Mp4TrakBox {
 } Mp4TrakBox;
 
 typedef struct MsvChapterEntry {
-    s32 unk00;
-    s32 unk04;
+    u8 type;
+    u8 id;
+    u16 pad02;
+    u16 pad04;
+    u16 num;
     s32 unk08;
     s32 pts90k;
     s32 unk10;
@@ -828,5 +831,30 @@ typedef struct Mp4PlaylistMgr {
     PsLL list118;
     PsLL list124;
 } Mp4PlaylistMgr;
+
+typedef struct MsvPoolNode {
+    struct MsvPoolNode *next;
+    s32 unk04;
+    s32 unk08;
+} MsvPoolNode;
+
+typedef struct MsvPoolQueue {
+    s32 unk00;
+    MsvPoolNode *used;
+    MsvPoolNode *free;
+    s32 unk0C;
+    u8 mtx[0x10];
+} MsvPoolQueue;
+
+typedef struct MsvPoolPair {
+#if FW_VERSION == 100
+    u8 pad0[0x9C];
+#else
+    u8 pad0[0xA0];
+#endif
+    MsvPoolQueue q0;
+    u8 padC0[0x1A0 - sizeof(MsvPoolQueue)];
+    MsvPoolQueue q1;
+} MsvPoolPair;
 
 #endif /* VIDEO_COMMON_H */
