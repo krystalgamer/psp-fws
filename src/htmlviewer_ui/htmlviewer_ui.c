@@ -363,13 +363,13 @@ void func_00000458(void) {
     struct Unk_ret_func_00003D10 *temp_v0;
 
     temp_v0 = func_00003D10();
-    if (((HvUiCtx *)temp_v0)->unk1C28 != 0) {
+    if (temp_v0->unk1C28 != 0) {
         sceHVUI_Module_51684F2F(0, 2);
         return;
     }
     func_00000360();
     func_0000487C();
-    ((HvUiCtx *)temp_v0)->unk1C2C = 0;
+    temp_v0->unk1C2C = 0;
 }
 #endif
 
@@ -378,7 +378,7 @@ void func_00000458(void) {
     struct Unk_ret_func_00003D10 *temp_v0;
 
     temp_v0 = func_00003D10();
-    if (((HvUiCtx *)temp_v0)->unk1C1C != 0) {
+    if (temp_v0->unk1C1C != 0) {
         sceHVUI_Module_51684F2F(0, 2);
         return;
     }
@@ -393,13 +393,13 @@ void func_00000458(void) {
     struct Unk_ret_func_00003D10 *temp_v0;
 
     temp_v0 = func_00003D10();
-    if (((HvUiCtx *)temp_v0)->unk1C14 != 0) {
+    if (temp_v0->unk1C14 != 0) {
         sceHVUI_Module_51684F2F(0, 2);
         return;
     }
     func_00000360();
     func_0000487C();
-    ((HvUiCtx *)temp_v0)->unk1C18 = 0;
+    temp_v0->unk1C18 = 0;
 }
 #endif
 
@@ -441,8 +441,8 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00000848);
 
 #if FW_VERSION < 260
 void func_00000848(void) {
-    ((HvUiCtx *)func_00003D10())->unk1B1C = 0;
-    ((HvUiCtx *)func_00003D10())->unk1B20 = 0;
+    func_00003D10()->unk1B1C = 0;
+    func_00003D10()->unk1B20 = 0;
 }
 #endif
 
@@ -683,17 +683,17 @@ s32 module_reboot_before(void) {
 
     temp_s0 = func_00003D10();
     sceKernelWaitSema(D_0006B948, 1, NULL);
-    if (((HvUiCtx *)temp_s0)->unk1C38 >= 0) {
-        temp_a0 = ((HvUiCtx *)temp_s0)->unk1C3C;
+    if (temp_s0->unk1C38 >= 0) {
+        temp_a0 = temp_s0->unk1C3C;
         if (temp_a0 >= 0) {
             sceKernelSetEventFlag(temp_a0, 0x10U);
             do {
                 func_00049CA8(0x3E8);
-            } while (((HvUiCtx *)temp_s0)->unk1C3C >= 0);
+            } while (temp_s0->unk1C3C >= 0);
         }
-        sceKernelDeleteThread(((HvUiCtx *)temp_s0)->unk1C38);
+        sceKernelDeleteThread(temp_s0->unk1C38);
     }
-    temp_a0_2 = ((HvUiCtx *)temp_s0)->unk1C40;
+    temp_a0_2 = temp_s0->unk1C40;
     if (temp_a0_2 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_2);
     }
@@ -775,12 +775,12 @@ s32 sceHVUI_Module_55C70B0A(s32 arg0) {
     var_a2 = 0x80110001;
     if (temp_v0->unk1B24 == 2) {
         func_00004060(arg0 == 0, 9);
-        ((HvUiCtx *)temp_v0)->unk1BF4 = arg0;
+        temp_v0->unk1BF4 = arg0;
         if (arg0 != 0) {
             func_000267A8(0);
             var_a2 = 0;
         } else {
-            ((HvUiCtx *)temp_v0)->unk1C34 = 0;
+            temp_v0->unk1C34 = 0;
             var_a2 = 0;
         }
     }
@@ -795,14 +795,14 @@ s32 sceHVUI_Module_55C70B0A(s32 arg0) {
 
     temp_v0 = func_00003D10();
     var_a2 = 0x80110001;
-    if (((HvUiCtx *)temp_v0)->unk1B20 == 2) {
+    if (temp_v0->unk1B20 == 2) {
         func_00004060(arg0 == 0, 9);
-        ((HvUiCtx *)temp_v0)->unk1BE8 = arg0;
+        temp_v0->unk1BE8 = arg0;
         if (arg0 != 0) {
             func_000267A8(0);
             var_a2 = 0;
         } else {
-            ((HvUiCtx *)temp_v0)->unk1C28 = 0;
+            temp_v0->unk1C28 = 0;
             var_a2 = 0;
         }
     }
@@ -817,9 +817,9 @@ s32 sceHVUI_Module_55C70B0A(s32 arg0) {
 
     temp_v0 = func_00003D10();
     var_a2 = 0x80110001;
-    if (((HvUiCtx *)temp_v0)->unk1B1C == 2) {
+    if (temp_v0->unk1B1C == 2) {
         func_00004060(arg0 == 0, 9);
-        ((HvUiCtx *)temp_v0)->unk1BE4 = arg0;
+        temp_v0->unk1BE4 = arg0;
         if (arg0 != 0) {
             func_000267A8(0);
             var_a2 = 0;
@@ -864,7 +864,7 @@ void func_00002298(void) {
     temp_v0 = func_00003D10();
     temp_a0 = temp_v0->unk1B3C;
     if (temp_a0 != 0) {
-        if ((((HvUiCtx *)temp_v0)->unk1B34 == 0) && (((HvUiCtx *)temp_v0)->unk1B98 == 0)) {
+        if ((temp_v0->unk1B34 == 0) && (temp_v0->unk1B98 == 0)) {
             temp_v0_2 = sceHVSlim_Library_896E55F6(temp_a0);
             if (temp_v0_2 != NULL) {
                 temp_v0_3 = temp_v0_2->unk154;
@@ -886,16 +886,16 @@ void func_00002298(void) {
     HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
-    temp_a0 = ((HvUiCtx *)temp_v0)->unk1B38;
+    temp_a0 = temp_v0->unk1B38;
     if (temp_a0 != 0) {
-        if ((((HvUiCtx *)temp_v0)->unk1B30 == 0) && (((HvUiCtx *)temp_v0)->unk1B8C == 0)) {
+        if ((temp_v0->unk1B30 == 0) && (temp_v0->unk1B8C == 0)) {
             temp_v0_2 = sceHVSlim_Library_896E55F6(temp_a0);
             if (temp_v0_2 != NULL) {
                 temp_v0_3 = temp_v0_2->unk154;
                 if (temp_v0_3 != 0) {
                     func_0002649C(temp_v0_3, 0);
                 }
-                sceHVSlim_Library_B29BE9CE(((HvUiCtx *)temp_v0)->unk1B38);
+                sceHVSlim_Library_B29BE9CE(temp_v0->unk1B38);
             }
         }
     }
@@ -910,16 +910,16 @@ void func_00002298(void) {
     HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
-    temp_a0 = ((HvUiCtx *)temp_v0)->unk1B34;
+    temp_a0 = temp_v0->unk1B34;
     if (temp_a0 != 0) {
-        if ((((HvUiCtx *)temp_v0)->unk1B2C == 0) && (((HvUiCtx *)temp_v0)->unk1B88 == 0)) {
+        if ((temp_v0->unk1B2C == 0) && (temp_v0->unk1B88 == 0)) {
             temp_v0_2 = sceHVSlim_Library_896E55F6(temp_a0);
             if (temp_v0_2 != NULL) {
                 temp_v0_3 = temp_v0_2->unk154;
                 if (temp_v0_3 != 0) {
                     func_0002649C(temp_v0_3, 0);
                 }
-                sceHVSlim_Library_B29BE9CE(((HvUiCtx *)temp_v0)->unk1B34);
+                sceHVSlim_Library_B29BE9CE(temp_v0->unk1B34);
             }
         }
     }
@@ -934,16 +934,16 @@ void func_00002298(void) {
     HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
-    temp_a0 = ((HvUiCtx *)temp_v0)->unk1B34;
+    temp_a0 = temp_v0->unk1B34;
     if (temp_a0 != 0) {
-        if ((((HvUiCtx *)temp_v0)->unk1B2C == 0) && (((HvUiCtx *)temp_v0)->unk1B88 == 0)) {
+        if ((temp_v0->unk1B2C == 0) && (temp_v0->unk1B88 == 0)) {
             temp_v0_2 = sceHVSlim_Library_896E55F6(temp_a0);
             if (temp_v0_2 != NULL) {
                 temp_v0_3 = temp_v0_2->unk150;
                 if (temp_v0_3 != 0) {
                     func_0002649C(temp_v0_3, 0);
                 }
-                sceHVSlim_Library_B29BE9CE(((HvUiCtx *)temp_v0)->unk1B34);
+                sceHVSlim_Library_B29BE9CE(temp_v0->unk1B34);
             }
         }
     }
@@ -996,7 +996,7 @@ s32 sceHVUI_Module_260E54A0(void) {
     s32 var_a0;
 
     var_a0 = 0x80110001;
-    if (((HvUiCtx *)func_00003D10())->unk1B20 == 2) {
+    if (func_00003D10()->unk1B20 == 2) {
         func_000044E4();
         var_a0 = 0;
     }
@@ -1009,7 +1009,7 @@ s32 sceHVUI_Module_260E54A0(void) {
     s32 var_a0;
 
     var_a0 = 0x80110001;
-    if (((HvUiCtx *)func_00003D10())->unk1B1C == 2) {
+    if (func_00003D10()->unk1B1C == 2) {
         func_000044E4();
         var_a0 = 0;
     }
@@ -1042,13 +1042,13 @@ s32 sceHVUI_Module_E19596A8(void) {
 
 #if FW_VERSION >= 260 && FW_VERSION < 280
 s32 sceHVUI_Module_E19596A8(void) {
-    return ((HvUiCtx *)func_00003D10())->unk1B20;
+    return func_00003D10()->unk1B20;
 }
 #endif
 
 #if FW_VERSION < 260
 s32 sceHVUI_Module_E19596A8(void) {
-    return ((HvUiCtx *)func_00003D10())->unk1B1C;
+    return func_00003D10()->unk1B1C;
 }
 #endif
 
@@ -1235,17 +1235,17 @@ s32 module_reboot_before(void) {
 
     temp_s0 = func_00003D10();
     sceKernelWaitSema(D_00068CFC, 1, NULL);
-    if (((HvUiCtx *)temp_s0)->unk1C38 >= 0) {
-        temp_a0 = ((HvUiCtx *)temp_s0)->unk1C3C;
+    if (temp_s0->unk1C38 >= 0) {
+        temp_a0 = temp_s0->unk1C3C;
         if (temp_a0 >= 0) {
             sceKernelSetEventFlag(temp_a0, 0x10U);
             do {
                 func_000409CC(0x3E8U);
-            } while (((HvUiCtx *)temp_s0)->unk1C3C >= 0);
+            } while (temp_s0->unk1C3C >= 0);
         }
-        sceKernelDeleteThread(((HvUiCtx *)temp_s0)->unk1C38);
+        sceKernelDeleteThread(temp_s0->unk1C38);
     }
-    temp_a0_2 = ((HvUiCtx *)temp_s0)->unk1C40;
+    temp_a0_2 = temp_s0->unk1C40;
     if (temp_a0_2 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_2);
     }
@@ -1262,17 +1262,17 @@ s32 module_reboot_before(void) {
 
     temp_s0 = func_00003D10();
     sceKernelWaitSema(D_00068CFC, 1, NULL);
-    if (((HvUiCtx *)temp_s0)->unk1C2C >= 0) {
-        temp_a0 = ((HvUiCtx *)temp_s0)->unk1C30;
+    if (temp_s0->unk1C2C >= 0) {
+        temp_a0 = temp_s0->unk1C30;
         if (temp_a0 >= 0) {
             sceKernelSetEventFlag(temp_a0, 0x10U);
             do {
                 func_000409CC(0x3E8U);
-            } while (((HvUiCtx *)temp_s0)->unk1C30 >= 0);
+            } while (temp_s0->unk1C30 >= 0);
         }
-        sceKernelDeleteThread(((HvUiCtx *)temp_s0)->unk1C2C);
+        sceKernelDeleteThread(temp_s0->unk1C2C);
     }
-    temp_a0_2 = ((HvUiCtx *)temp_s0)->unk1C34;
+    temp_a0_2 = temp_s0->unk1C34;
     if (temp_a0_2 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_2);
     }
@@ -1289,17 +1289,17 @@ s32 module_reboot_before(void) {
 
     temp_s0 = func_00003D10();
     sceKernelWaitSema(D_00068CFC, 1, NULL);
-    if (((HvUiCtx *)temp_s0)->unk1C2C >= 0) {
-        temp_a0 = ((HvUiCtx *)temp_s0)->unk1C30;
+    if (temp_s0->unk1C2C >= 0) {
+        temp_a0 = temp_s0->unk1C30;
         if (temp_a0 >= 0) {
             sceKernelSetEventFlag(temp_a0, 0x10U);
             do {
                 func_000409CC(0x3E8U);
-            } while (((HvUiCtx *)temp_s0)->unk1C30 >= 0);
+            } while (temp_s0->unk1C30 >= 0);
         }
-        sceKernelDeleteThread(((HvUiCtx *)temp_s0)->unk1C2C);
+        sceKernelDeleteThread(temp_s0->unk1C2C);
     }
-    temp_a0_2 = ((HvUiCtx *)temp_s0)->unk1C34;
+    temp_a0_2 = temp_s0->unk1C34;
     if (temp_a0_2 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_2);
     }
@@ -1316,17 +1316,17 @@ s32 module_reboot_before(void) {
 
     temp_s0 = func_00003D10();
     sceKernelWaitSema(D_0005A664, 1, NULL);
-    if (((HvUiCtx *)temp_s0)->unk1C24 >= 0) {
-        temp_a0 = ((HvUiCtx *)temp_s0)->unk1C28;
+    if (temp_s0->unk1C24 >= 0) {
+        temp_a0 = temp_s0->unk1C28;
         if (temp_a0 >= 0) {
             sceKernelSetEventFlag(temp_a0, 0x10U);
             do {
                 func_000409CC(0x3E8U);
-            } while (((HvUiCtx *)temp_s0)->unk1C28 >= 0);
+            } while (temp_s0->unk1C28 >= 0);
         }
-        sceKernelDeleteThread(((HvUiCtx *)temp_s0)->unk1C24);
+        sceKernelDeleteThread(temp_s0->unk1C24);
     }
-    temp_a0_2 = ((HvUiCtx *)temp_s0)->unk1C2C;
+    temp_a0_2 = temp_s0->unk1C2C;
     if (temp_a0_2 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_2);
     }
@@ -1866,8 +1866,8 @@ void func_00004700(s32 arg0) {
     struct Unk_ret_func_00003D10 *temp_v0;
 
     temp_v0 = func_00003D10();
-    if (((HvUiCtx *)temp_v0)->unk1C70 != arg0) {
-        ((HvUiCtx *)temp_v0)->unk1C70 = arg0;
+    if (temp_v0->unk1C70 != arg0) {
+        temp_v0->unk1C70 = arg0;
     }
 }
 #endif
@@ -1877,8 +1877,8 @@ void func_00004700(s32 arg0) {
     struct Unk_ret_func_00003D10 *temp_v0;
 
     temp_v0 = func_00003D10();
-    if (((HvUiCtx *)temp_v0)->unk1C64 != arg0) {
-        ((HvUiCtx *)temp_v0)->unk1C64 = arg0;
+    if (temp_v0->unk1C64 != arg0) {
+        temp_v0->unk1C64 = arg0;
     }
 }
 #endif
@@ -3981,9 +3981,9 @@ s32 func_000111A0(s32 arg0, s32 arg1) {
 
     temp_v0 = func_00003D10();
     var_v1 = -1;
-    if (((HvUiCtx *)temp_v0)->unk1B42 != 0) {
+    if (temp_v0->unk1B42 != 0) {
         var_v1 = -2;
-        if (((HvUiCtx *)temp_v0)->unk1B40 != 0) {
+        if (temp_v0->unk1B40 != 0) {
             var_v1 = func_0004E7D8(arg0, arg1);
         }
     }
@@ -4002,9 +4002,9 @@ s32 func_00011204(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_v0 = func_00003D10();
     var_v1 = -1;
-    if (((HvUiCtx *)temp_v0)->unk1B42 != 0) {
+    if (temp_v0->unk1B42 != 0) {
         var_v1 = -2;
-        if (((HvUiCtx *)temp_v0)->unk1B40 != 0) {
+        if (temp_v0->unk1B40 != 0) {
             var_v1 = sceWaveAudioSetVolume(arg0, arg1, arg2);
         }
     }
@@ -4023,9 +4023,9 @@ s32 func_00011278(s32 arg0, s32 arg1) {
 
     temp_v0 = func_00003D10();
     var_v1 = -1;
-    if (((HvUiCtx *)temp_v0)->unk1B42 != 0) {
+    if (temp_v0->unk1B42 != 0) {
         var_v1 = -2;
-        if (((HvUiCtx *)temp_v0)->unk1B40 != 0) {
+        if (temp_v0->unk1B40 != 0) {
             var_v1 = sceWaveAudioSetFormat(arg0, arg1);
         }
     }
@@ -4052,9 +4052,9 @@ s32 func_000112DC(s32 arg0) {
 
     temp_v0 = func_00003D10();
     var_v1 = -1;
-    if (((HvUiCtx *)temp_v0)->unk1B42 != 0) {
+    if (temp_v0->unk1B42 != 0) {
         var_v1 = -2;
-        if (((HvUiCtx *)temp_v0)->unk1B40 != 0) {
+        if (temp_v0->unk1B40 != 0) {
             var_v1 = sceWaveAudioGetRestSample(arg0);
         }
     }
@@ -4073,9 +4073,9 @@ s32 func_00011330(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     temp_v0 = func_00003D10();
     var_v1 = -1;
-    if (((HvUiCtx *)temp_v0)->unk1B42 != 0) {
+    if (temp_v0->unk1B42 != 0) {
         var_v1 = -2;
-        if (((HvUiCtx *)temp_v0)->unk1B40 != 0) {
+        if (temp_v0->unk1B40 != 0) {
             var_v1 = sceWaveAudioWrite(arg0, arg1, arg2, arg3);
         }
     }
@@ -4094,9 +4094,9 @@ s32 func_000113B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     temp_v0 = func_00003D10();
     var_v1 = -1;
-    if (((HvUiCtx *)temp_v0)->unk1B42 != 0) {
+    if (temp_v0->unk1B42 != 0) {
         var_v1 = -2;
-        if (((HvUiCtx *)temp_v0)->unk1B40 != 0) {
+        if (temp_v0->unk1B40 != 0) {
             var_v1 = sceWaveAudioWriteBlocking(arg0, arg1, arg2, arg3);
         }
     }
@@ -4743,7 +4743,7 @@ void func_000133E0(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     if (arg0 != 0) {
-        temp_v0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(arg0))->unkDC;
+        temp_v0 = sceHVSlim_Library_896E55F6(arg0)->unkDC;
         if (temp_v0 != 0) {
             func_00013394(temp_v0, arg1);
         }
@@ -9460,7 +9460,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00028164);
 void func_00028608(void) {
     s32 temp_s0;
 
-    temp_s0 = ((HvUiCtx *)func_00003D10())->unk1B38;
+    temp_s0 = func_00003D10()->unk1B38;
     if (temp_s0 != 0) {
         func_0002665C(sceHVSlim_Library_896E55F6(temp_s0)->unk154, 2);
         sceHVSlim_Library_B29BE9CE(temp_s0);
@@ -9476,7 +9476,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005C900);
 void func_00028608(void) {
     s32 temp_s0;
 
-    temp_s0 = ((HvUiCtx *)func_00003D10())->unk1B34;
+    temp_s0 = func_00003D10()->unk1B34;
     if (temp_s0 != 0) {
         func_0002665C(sceHVSlim_Library_896E55F6(temp_s0)->unk154, 2);
         sceHVSlim_Library_B29BE9CE(temp_s0);
@@ -9572,7 +9572,7 @@ void func_00028928(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
     HvUiWidget *temp_v0;
 
-    ((HvUiCtx *)func_00003D10())->unk1C14 = 0;
+    func_00003D10()->unk1C14 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         if (temp_v0->unk158 >= 0) {
@@ -9594,7 +9594,7 @@ void func_00028928(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
     HvUiWidget *temp_v0;
 
-    ((HvUiCtx *)func_00003D10())->unk1C14 = 0;
+    func_00003D10()->unk1C14 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         if (temp_v0->unk158 >= 0) {
@@ -9649,7 +9649,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00028A08);
 void func_00027A80(s32 arg0) {
     HvUiWidget *temp_v0;
 
-    ((HvUiCtx *)func_00003D10())->unk1C0C = 0;
+    func_00003D10()->unk1C0C = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         if (temp_v0->unk158 >= 0) {
@@ -9749,7 +9749,7 @@ s32 func_0002A1EC(s32 arg0) {
     HvUiWidget *temp_v0;
 
     var_s2 = 0;
-    temp_s0 = ((HvUiCtx *)func_00003D10())->unk1B38;
+    temp_s0 = func_00003D10()->unk1B38;
     if ((temp_s0 != 0) & (arg0 != 0)) {
         temp_v0 = sceHVSlim_Library_896E55F6(temp_s0);
         if (temp_v0->unk1A8 == 0) {
@@ -10518,7 +10518,7 @@ void func_0002FA30(s32 arg0) {
     s32 temp_v0;
 
     if (arg0 != 0) {
-        temp_v0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(arg0))->unk17C;
+        temp_v0 = sceHVSlim_Library_896E55F6(arg0)->unk17C;
         if (temp_v0 != 0) {
             func_0001463C(temp_v0, 0, -0x20, 0x20, 0x10);
         }
@@ -10709,7 +10709,7 @@ s32 func_000303A8(s32 arg0) {
     HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_s0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkE0))->unk188;
+    temp_s0 = sceHVSlim_Library_896E55F6(temp_v0->unkE0)->unk188;
     func_00019E48(temp_s0);
     func_000181B0(temp_s0);
     sceHVSlim_Library_B29BE9CE(temp_v0->unkE0);
@@ -10769,7 +10769,7 @@ s32 func_00030410(s32 arg0) {
     HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_s0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkE0))->unk188;
+    temp_s0 = sceHVSlim_Library_896E55F6(temp_v0->unkE0)->unk188;
     func_000181B0(temp_s0);
     sceHVSlim_Library_B29BE9CE(temp_v0->unkE0);
     func_000185A4(temp_s0, 0x14, 0x5A);
@@ -10846,7 +10846,7 @@ s32 func_00030480(s32 arg0, s32 arg1) {
     var_v0 = -1;
     if (arg1 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        temp_s1 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkE0))->unk188;
+        temp_s1 = sceHVSlim_Library_896E55F6(temp_v0->unkE0)->unk188;
         func_000177CC(temp_s1, arg1);
         func_00019718(temp_s1, arg1);
         sceHVSlim_Library_B29BE9CE(temp_v0->unkE0);
@@ -11422,13 +11422,13 @@ s32 func_00030D04(s32 arg0) {
     if (temp_v0 > 0) {
         sceKernelWaitThreadEnd(temp_v0, 0);
         sceKernelDeleteThread(temp_s0->unkD8);
-        temp_v1 = ((HvUiCtx *)temp_s1)->unk1C40;
+        temp_v1 = temp_s1->unk1C40;
         temp_s0->unkD8 = -1;
         if (temp_v1 != 0) {
             func_00048F18(temp_v1);
-            sceHVSlim_Library_A2F4AC9E(((HvUiCtx *)temp_s1)->unk1C40);
+            sceHVSlim_Library_A2F4AC9E(temp_s1->unk1C40);
         }
-        ((HvUiCtx *)temp_s1)->unk1C40 = 0;
+        temp_s1->unk1C40 = 0;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     sceHVNetfront_Module_DB246B1D(0);
@@ -11626,7 +11626,7 @@ void func_00033408(s32 arg0) {
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     if (!(temp_v0->unk108 & 0x04000000)) {
-        func_00015EFC(((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkEC))->unk184);
+        func_00015EFC(sceHVSlim_Library_896E55F6(temp_v0->unkEC)->unk184);
         sceHVSlim_Library_B29BE9CE(temp_v0->unkEC);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -11729,13 +11729,13 @@ s32 func_000334F0(s32 arg0) {
     if (temp_v0 > 0) {
         sceKernelWaitThreadEnd(temp_v0, 0);
         sceKernelDeleteThread(temp_s0->unkD8);
-        temp_v1 = ((HvUiCtx *)temp_s1)->unk1C40;
+        temp_v1 = temp_s1->unk1C40;
         temp_s0->unkD8 = -1;
         if (temp_v1 != 0) {
             func_0004BAE8(temp_v1);
-            sceHVSlim_Library_A2F4AC9E(((HvUiCtx *)temp_s1)->unk1C40);
+            sceHVSlim_Library_A2F4AC9E(temp_s1->unk1C40);
         }
-        ((HvUiCtx *)temp_s1)->unk1C40 = 0;
+        temp_s1->unk1C40 = 0;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     sceHVNetfront_Module_DB246B1D(0);
@@ -11756,13 +11756,13 @@ s32 func_000334F0(s32 arg0) {
     if (temp_v0 > 0) {
         sceKernelWaitThreadEnd(temp_v0, 0);
         sceKernelDeleteThread(temp_s0->unkD8);
-        temp_v1 = ((HvUiCtx *)temp_s1)->unk1C34;
+        temp_v1 = temp_s1->unk1C34;
         temp_s0->unkD8 = -1;
         if (temp_v1 != 0) {
             func_0004BAE8(temp_v1);
-            sceHVSlim_Library_A2F4AC9E(((HvUiCtx *)temp_s1)->unk1C34);
+            sceHVSlim_Library_A2F4AC9E(temp_s1->unk1C34);
         }
-        ((HvUiCtx *)temp_s1)->unk1C34 = 0;
+        temp_s1->unk1C34 = 0;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     sceHVNetfront_Module_DB246B1D(0);
@@ -11783,13 +11783,13 @@ s32 func_000334F0(s32 arg0) {
     if (temp_v0 > 0) {
         sceKernelWaitThreadEnd(temp_v0, 0);
         sceKernelDeleteThread(temp_s0->unkD8);
-        temp_v1 = ((HvUiCtx *)temp_s1)->unk1C34;
+        temp_v1 = temp_s1->unk1C34;
         temp_s0->unkD8 = -1;
         if (temp_v1 != 0) {
             func_0004BAE8(temp_v1);
-            sceHVSlim_Library_A2F4AC9E(((HvUiCtx *)temp_s1)->unk1C34);
+            sceHVSlim_Library_A2F4AC9E(temp_s1->unk1C34);
         }
-        ((HvUiCtx *)temp_s1)->unk1C34 = 0;
+        temp_s1->unk1C34 = 0;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -11806,13 +11806,13 @@ s32 func_000334F0(s32 arg0) {
     if (temp_v0->unkCC > 0) {
         temp_s1 = func_00003D10();
         sceKernelDeleteThread(temp_v0->unkCC);
-        temp_v1 = ((HvUiCtx *)temp_s1)->unk1C2C;
+        temp_v1 = temp_s1->unk1C2C;
         temp_v0->unkCC = -1;
         if (temp_v1 != 0) {
             func_0004BAE8(temp_v1);
-            sceHVSlim_Library_A2F4AC9E(((HvUiCtx *)temp_s1)->unk1C2C);
+            sceHVSlim_Library_A2F4AC9E(temp_s1->unk1C2C);
         }
-        ((HvUiCtx *)temp_s1)->unk1C2C = 0;
+        temp_s1->unk1C2C = 0;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -12631,7 +12631,7 @@ s32 func_000369F4(s32 arg0, void **arg1) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         temp_v0_2 = temp_v0->unk98;
         if (temp_v0_2 != 0) {
-            temp_s0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0_2))->unk190;
+            temp_s0 = sceHVSlim_Library_896E55F6(temp_v0_2)->unk190;
             if (func_000369BC(arg1) == 0) {
                 func_00017500(temp_s0, 1);
                 temp_v0_3 = func_00017384(temp_s0, 1);
@@ -13743,7 +13743,7 @@ s32 func_0003E3A8(s32 arg0) {
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         if ((temp_v0->unkB0 > 0) && (temp_v0->unkA8 == 4)) {
-            temp_v0_2 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkB4))->unk188;
+            temp_v0_2 = sceHVSlim_Library_896E55F6(temp_v0->unkB4)->unk188;
             if (temp_v0_2 != 0) {
                 func_0001E520(temp_v0_2, 0x64);
             }

@@ -9,13 +9,13 @@ extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 a);
 extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, void *o) {
     SuPageCtx *obj = (SuPageCtx *)o;
     void *l = obj->pageMgr;
-    void *x = M2C_FIELD(l, void **, 0x50);
+    void *x = ((SuJobCtx *)l)->unk50;
     if (obj->unk51 != 0) {
         w->KillTimerCB(0xCB);
         return;
     }
     if (func_0000CA3C((SuStateObj *)(x)) != 0) {
-        func_00005358(w, o, M2C_FIELD(x, s32 *, 0x18));
+        func_00005358(w, o, ((SuStateObj *)x)->unk18);
         w->KillTimerCB(0xCB);
     }
 }

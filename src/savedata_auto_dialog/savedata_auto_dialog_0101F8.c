@@ -71,7 +71,7 @@ void func_00010304(SuStateObj *arg0) {
     void *temp_s1;
 
     temp_s1 = ((u8 *)arg0) + 0x20;
-    if (M2C_FIELD(temp_s1, s32 *, 4) == 0) {
+    if (((SuStateObj *)temp_s1)->unk04 == 0) {
         arg0->unk1C = 0;
     } else {
         ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();

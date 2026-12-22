@@ -140,8 +140,8 @@ void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
 
 #if FW_VERSION == 100
 void func_00012C68(Vec12 *arg0, const void * e) {
-    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
-        func_0001300C((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
+    if (arg0->capacity < arg0->count + 1) {
+        func_0001300C((s32) arg0, arg0->capacity + 10);
     }
     Elem12 *p = &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
@@ -184,7 +184,7 @@ void ***func_0000B360(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
 }
 
@@ -254,8 +254,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
 
 #if FW_VERSION == 100
 void func_00012F78(Vec12 *arg0, const SuCb12 * e) {
-    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
-        func_0000B734((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
+    if (arg0->capacity < arg0->count + 1) {
+        func_0000B734((s32) arg0, arg0->capacity + 10);
     }
     SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
@@ -272,7 +272,7 @@ s32 func_0001300C(s32 a0, s32 n) {
     Vec12 *a = (Vec12 *) a0;
     if (a->data == 0) {
         a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
-        M2C_FIELD(a, s32 *, 8) = n;
+        ((SuVec *)a)->capacity = n;
         return;
     }
     Elem12 *nd = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
@@ -291,7 +291,7 @@ s32 func_0001300C(s32 a0, s32 n) {
         sce_paf_private_free2(old);
     }
     a->data = nd;
-    M2C_FIELD(a, s32 *, 8) = n;
+    ((SuVec *)a)->capacity = n;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001300C);
@@ -427,7 +427,7 @@ s32 func_0000B9D8(SuStateObj *arg0, s32 arg1) {
 }
 
 s32 func_0000BA00(SuStateObj *arg0) {
-    return ((u32) M2C_FIELD(arg0, u32 *, 8) >> 4) & 1;
+    return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
 
 s32 func_0000BA10(SuStateObj *arg0) {
@@ -435,7 +435,7 @@ s32 func_0000BA10(SuStateObj *arg0) {
 }
 
 s32 func_0000BA20(void *arg0, s32 arg1) {
-    if (!(M2C_FIELD(arg0, u8 *, 8) & 1) && arg1 == M2C_FIELD(arg0, s32 *, 0x10)) {
+    if (!(((u8)((SuFlagEntry *)arg0)->flags) & 1) && arg1 == ((SuFlagEntry *)arg0)->unk10) {
         return 1;
     }
     return 0;

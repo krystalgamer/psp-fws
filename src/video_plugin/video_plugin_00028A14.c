@@ -134,7 +134,8 @@ struct VidSync_28DB0 {
     u8 pad0[0x40];
     s32 unk40;
     s32 unk44;
-    u8 mtx[0x10];
+    CMutex mtx;
+    u8 pad50[8];
     bool unk58;
     u8 pad59[3];
     VidNode5C_28DB0 *head5C;
@@ -151,9 +152,9 @@ struct VidSyncOut_28DB0 {
 extern "C" s32 func_00028000(s32, VidNode5C_28DB0 *);
 extern "C" s32 func_00027268(s32, VidNode64_28DB0 *);
 extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
-    ((CMutex *)self->mtx)->Lock();
+    self->mtx.Lock();
     if (self->head5C == 0) {
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         return 3;
     }
     if (self->cur6C != 0) {
@@ -199,7 +200,7 @@ extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
     } else {
         out->b = 0;
     }
-    ((CMutex *)self->mtx)->Unlock();
+    self->mtx.Unlock();
     return 0;
 }
 #else

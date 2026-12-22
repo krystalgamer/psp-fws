@@ -149,7 +149,7 @@ void func_00002D74(s32 a0) {
     func_00010104(2, 0);
     host = (void **)o->host;
     ((void (*)(void **))((SuVt *)(*host))->fn1C)(host);
-    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    func_000111EC((s32)((SuPageCtx *)o)->host);
     host = (void **)o->host;
     ((void (*)(void **, const char *))((SuVt *)(*host))->fn44)(host, D_0002099C);
     o->list->ShowItems(200.0f, 0.0f);
@@ -340,7 +340,7 @@ s32 func_00003214(SuStateObj *arg0) {
 
     var_v1 = 0;
     if (arg0->unk24 != 0) {
-        var_v1 = M2C_FIELD(((SuListItem *)(arg0))->entry, u8 *, 0x2C) == 0;
+        var_v1 = ((SpPageFlags *)((SuListItem *)(arg0))->entry)->unk2C == 0;
     }
     return var_v1;
 }
@@ -354,7 +354,7 @@ void func_00003234(SuStateObj *arg0, s32 arg1) {
 }
 
 void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    ((SuStateObj *)arg0)->unk18 = arg1;
     func_0000F298(arg0, arg2, 1);
 }
 
@@ -723,22 +723,22 @@ template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef() {
 Class_00020A08::~Class_00020A08() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(this, s32 *, 8);
+    temp_v1 = this->unk8;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(M2C_FIELD(this, s32 *, 0xC), 0, temp_v1);
+        Heap_Free(this->unkC, 0, temp_v1);
     }
 }
 
 Class_00021DC0::~Class_00021DC0() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(this, s32 *, 8);
+    temp_v1 = this->unk8;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(M2C_FIELD(this, s32 *, 0xC), 0, temp_v1);
+        Heap_Free(this->unkC, 0, temp_v1);
     }
 }
 
@@ -1204,7 +1204,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004670);
 #endif
 
 void func_00004950(void *arg0) {
-    sceVshCommonGui_FA1DE461(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58, s32 *, 0x1C), (M2C_UNK *) &func_00004980, arg0);
+    sceVshCommonGui_FA1DE461(((SuStateObj *)(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58))->unk1C, (M2C_UNK *) &func_00004980, arg0);
 }
 
 void func_00004980(SuPageCtx *arg0) {
@@ -1342,7 +1342,7 @@ extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPag
         w->KillTimerCB(0xD4);
         return;
     }
-    void *g = M2C_FIELD(o, void *volatile *, 0x20);
+    void *g = ((SpVolatile20 *)o)->unk20;
     void *h = ((SuPageCtx *)(g))->unk58;
     g = ((SuListItem *)(h))->entry;
     sceVshCommonGui_1BCCB74A(g, D_00020AE8, 0.0f);

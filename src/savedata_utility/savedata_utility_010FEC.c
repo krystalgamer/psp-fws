@@ -166,7 +166,7 @@ void func_00009FF4(void * arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
     arg1->KillTimerCB(v->back().unk4);
     func_0000A428((SuStateObj *)(v));
-    M2C_FIELD(arg0, u8 *, 0x20) = 0;
+    ((SuJobCtx *)arg0)->unk20 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00009FF4);
@@ -267,7 +267,7 @@ void func_0000BE88(void) {
 void func_0000A190(void *arg0, s32 arg1, s32 arg2) {
     Elem20 *e;
 
-    M2C_FIELD(arg0, u8 *, 0x21) = 0;
+    ((SuJobCtx *)arg0)->unk21 = 0;
     e = &((Vec20 *) ((u8 *) arg0 + 0x24))->back();
     e->unk8 = arg1;
     e->unkC = arg2;
@@ -299,13 +299,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 
 #if FW_VERSION == 100
 void func_00011EDC(s32 arg0, void *arg1) {
-    Elem20 *e = &((Vec20 *) ((u8 *) M2C_FIELD(arg1, void **, 0x14) + 0x24))->back();
+    Elem20 *e = &((Vec20 *) ((u8 *) ((SuJobCtx *)arg1)->unk14 + 0x24))->back();
     if (e->unkC != 0) {
         func_000142C4(2, 0);
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u8 *, 0x21) = 0;
+    ((SuJobCtx *)((SuJobCtx *)arg1)->unk14)->unk21 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
@@ -554,8 +554,8 @@ void func_0000A8E8(SuVec *arg0) {
     arg0->data = 0;
     arg0->count = 0;
     arg0->capacity = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    ((SuJobCtx *)arg0)->unk0C = 0;
+    ((SuJobCtx *)arg0)->unk10 = 0;
 }
 #endif
 
@@ -699,7 +699,7 @@ void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Elem20 t;
     func_00012434((SuStateObj *)(&t), arg1, 1);
     t.unk8 = arg2;
-    M2C_FIELD(&t, s32 *, 0xC) = arg3;
+    ((SuJobCtx *)&t)->unk0C = arg3;
     func_00012E6C(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
 }
 #else
@@ -794,14 +794,14 @@ void func_00012ED4(SuStateObj *arg0) {
 #if FW_VERSION == 100
 void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
-    s32 last = M2C_FIELD(o, s32 *, 0xC) - 1;
+    s32 last = ((SuJobCtx *)o)->unk0C - 1;
     s32 n = v->count - 1;
 
     if (func_0000ABD8((SuStateObj *)(o)) != 0) {
         return;
     }
-    if (((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 == 0) {
-        ((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 = 1;
+    if (((SuPageCtx *)(((SuJobCtx *)o)->unk04))->unk51 == 0) {
+        ((SuPageCtx *)(((SuJobCtx *)o)->unk04))->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -822,7 +822,7 @@ void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b) {
         p->a = a;
         p->b = b;
     }
-    M2C_FIELD(o, s32 *, 0x38) = Job_Start(0, (s32 *) func_0000A9AC, o, -1, -1, (s32 *) &func_0000AB4C);
+    ((SuJobCtx *)o)->unk38 = Job_Start(0, (s32 *) func_0000A9AC, o, -1, -1, (s32 *) &func_0000AB4C);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000ADC4);
@@ -1049,7 +1049,7 @@ void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
 }
 #endif
@@ -1067,7 +1067,7 @@ void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
 }
 #endif
@@ -1098,7 +1098,7 @@ void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((SuUtilLinkNode *)temp_v1->unk0)->unk4 = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -1245,7 +1245,7 @@ s32 func_0000BA00(SuStateObj *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
 s32 func_0000BA00(SuStateObj *arg0) {
-    return ((u32) M2C_FIELD(arg0, u32 *, 8) >> 4) & 1;
+    return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
 #endif
 
@@ -1263,7 +1263,7 @@ s32 func_0000BA10(SuStateObj *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000BA20(void *arg0, s32 arg1) {
-    if (!(M2C_FIELD(arg0, u8 *, 8) & 1) && arg1 == M2C_FIELD(arg0, s32 *, 0x10)) {
+    if (!(((u8)((SuFlagEntry *)arg0)->flags) & 1) && arg1 == ((SuFlagEntry *)arg0)->unk10) {
         return 1;
     }
     return 0;
@@ -1429,7 +1429,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013CDC);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 Class_00025288::Class_00025288(s32 arg1) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
+    this->unk4 = arg1;
     func_00013DB8((SuStateObj *)((s32) this));
 }
 #endif
@@ -1524,8 +1524,8 @@ void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 #if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000C824(arg0);
-    M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P4)) = arg3;
-    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    ((SuUtilDlg103 *)arg0)->unk08 = arg3;
+    ((SuUtilDlg103 *)arg0)->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
@@ -1547,14 +1547,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C824);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_0000C860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
+    ((SuUtilDlg103 *)arg0)->unk0C = 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg4;
-    M2C_FIELD(arg0, s8 *, 0x1C) = 1;
+    ((SuStateObj *)arg0)->unk18 = arg4;
+    ((SuUtilFlags *)arg0)->unk1C = 1;
     func_0000C784((s32) arg0, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
 }
 #endif

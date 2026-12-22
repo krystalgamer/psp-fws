@@ -13,7 +13,7 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 
 #if FW_VERSION == 100
 Class_00025288::Class_00025288(s32 arg1) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
+    this->unk4 = arg1;
     func_00013DB8((SuStateObj *)((s32) this));
 }
 
@@ -150,8 +150,8 @@ void func_000142C4(u8 mask, bool on) {
 
 void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000C824(arg0);
-    M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P4)) = arg3;
-    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    ((SuUtilDlg103 *)arg0)->unk08 = arg3;
+    ((SuUtilDlg103 *)arg0)->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 void func_0000C824(SuStateObj *arg0) {
@@ -165,7 +165,7 @@ void func_0000C824(SuStateObj *arg0) {
 }
 
 void func_0000C860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
+    ((SuUtilDlg103 *)arg0)->unk0C = 0;
 }
 
 #if FW_VERSION == 100
@@ -311,7 +311,7 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     }
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10((SuStateObj *)(r)) != 0
-        && func_0000BA10((SuStateObj *)((void *) M2C_FIELD(obj->pageMgr, s32 *, 0x50))) != 0) {
+        && func_0000BA10((SuStateObj *)(((SuJobCtx *)obj->pageMgr)->unk50)) != 0) {
         func_0000CC04(w, o);
         w->KillTimerCB(0xCA);
     }

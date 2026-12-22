@@ -119,7 +119,7 @@ void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
 }
 #endif
@@ -150,7 +150,7 @@ void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((SpLinkNode *)temp_v1->unk0)->unk4 = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -218,7 +218,7 @@ void func_00011110(SuStateObj *arg0) {
     void *temp_s1;
 
     temp_s1 = ((u8 *)arg0) + 0x20;
-    if (M2C_FIELD(temp_s1, s32 *, 4) == 0) {
+    if (((SuStateObj *)temp_s1)->unk04 == 0) {
         arg0->unk1C = 0;
     } else {
         ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
@@ -547,7 +547,7 @@ s32 func_000128E4(void * arg0, SdSaveParam *arg1) {
 
     var_v1 = 0;
     if (arg1 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, u8 *, 0x4C);
+        temp_a0 = ((SpPageFlags *)arg0)->unk4C;
         if ((temp_a0 != 0) && ((temp_v0 = arg1->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
             var_v1 = 0;
         }
@@ -566,24 +566,24 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012064);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_00012C54(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x4D) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4E) = 0;
+    ((SpPageFlags *)arg0)->unk4D = 0;
+    ((SpPageFlags *)arg0)->unk4E = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_00012C54(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x4D) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4F) = 0;
+    ((SpPageFlags *)arg0)->unk4D = 0;
+    ((SpPageFlags *)arg0)->unk4F = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00012C54(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x51) = 0;
-    M2C_FIELD(arg0, s8 *, 0x53) = 0;
+    ((SpPageFlags *)arg0)->unk51 = 0;
+    ((SpPageFlags *)arg0)->unk53 = 0;
     return 1;
 }
 #endif
@@ -625,7 +625,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013C5C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00012C88(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, (0x51 + LAYOUT_201_M4)) = arg1;
+    ((SpFlag51_201 *)arg0)->unk51 = arg1;
 }
 #endif
 
@@ -640,7 +640,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021340);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00012A58(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_271_M4));
+    return ((SpPage1C_271 *)arg0)->unk1C;
 }
 
 M2C_UNK *func_00012A60(void) {
@@ -1663,9 +1663,9 @@ void func_00016C28(void *arg0) {
     ((SuVec *)arg0)->data = 0;
     ((SuVec *)arg0)->count = 0;
     ((SuVec *)arg0)->capacity = 0;
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    M2C_FIELD(arg0, s8 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xFA) = 0;
+    ((SuSfoData *)arg0)->unk0C = 0;
+    ((SuSfoData *)arg0)->unkEC = 0;
+    ((SuSfoData *)arg0)->unkFA = 0;
     ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 #endif
@@ -1761,8 +1761,8 @@ s32 func_00016E64(void) {
     s32 var_a0;
 
     var_a0 = 0;
-    if (M2C_FIELD(&D_000213E4, s32 *, 0) != 0) {
-        var_a0 = M2C_FIELD(&D_000213E4, s32 *, 4);
+    if (((SuStateObj *)&D_000213E4)->unk00 != 0) {
+        var_a0 = ((SuStateObj *)&D_000213E4)->unk04;
     }
     return var_a0;
 }
@@ -1822,7 +1822,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016250);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016428);
 
 void func_00016560(s32 arg0, s8 arg1) {
-    M2C_FIELD(((arg0 * 8) + D_00021CB8), s8 *, 6) = arg1;
+    ((SuIconSlot *)D_00021CB8)[arg0].unk6 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016578);

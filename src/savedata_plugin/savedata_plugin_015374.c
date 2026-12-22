@@ -165,9 +165,9 @@ void func_00016C28(void *arg0) {
     ((SuVec *)arg0)->data = 0;
     ((SuVec *)arg0)->count = 0;
     ((SuVec *)arg0)->capacity = 0;
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    M2C_FIELD(arg0, s8 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xFA) = 0;
+    ((SuSfoData *)arg0)->unk0C = 0;
+    ((SuSfoData *)arg0)->unkEC = 0;
+    ((SuSfoData *)arg0)->unkFA = 0;
     ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 
@@ -613,14 +613,14 @@ out:
 }
 
 void func_00016560(s32 arg0, s8 arg1) {
-    M2C_FIELD(((arg0 * 8) + D_00021CB8), s8 *, 6) = arg1;
+    ((SuIconSlot *)D_00021CB8)[arg0].unk6 = arg1;
 }
 
 s32 func_00016578(void) {
     s32 i;
 
     for (i = 0; i < D_00021CBC; i++) {
-        if (M2C_FIELD(((i * 8) + D_00021CB8), u8 *, 6) == 0) {
+        if (((SuIconSlot *)D_00021CB8)[i].unk6 == 0) {
             return i;
         }
     }
@@ -901,7 +901,7 @@ void func_00016D30(SuStateObj *arg0) {
 
 s32 func_00018D78(s32 arg0, s32 arg1) {
     ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)((void *) arg0);
-    (**M2C_FIELD(arg0, void (***)(s32), 0x14))(arg1);
+    (**(void (**)(s32))((SuStateObj *)arg0)->unk14)(arg1);
     return 0;
 }
 

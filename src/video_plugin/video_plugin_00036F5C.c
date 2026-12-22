@@ -190,7 +190,7 @@ struct Obj372F0 {
     s32 p40;
     s32 p44;
     u8 pad48[0x10];
-    u8 mtx58[8];
+    CMutex mtx58;
     volatile s32 st60;
     u8 pad64[0x14];
     volatile u8 b78;
@@ -204,7 +204,7 @@ struct Obj372F0 {
     volatile s32 wC8;
 };
 extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     o->st60 = 3;
     o->b82 = flag;
     o->b78 = 0;
@@ -214,7 +214,7 @@ extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
     ((VidQueOwner_14 *)o->p40)->Post_00028C9C();
     sce_paf_private_memset(o->z88, 0, 8);
     sce_paf_private_memset(o->z90, 0, 0x38);
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return 0;
 }
 #else
@@ -276,7 +276,7 @@ s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3
     void **temp_a0;
     void **temp_v0;
 
-    temp_s4 = (VideoStateObj *) arg0->mtx58;
+    temp_s4 = (VideoStateObj *) &arg0->mtx58;
     func_0002C600(temp_s4);
     temp_s0 = func_00038488(arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
@@ -323,7 +323,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000375EC);
 #if FW_VERSION == 100
 extern "C" s32 func_00037684(Class_00043250_Sub *o) {
     s32 r = 0;
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     if (o->mE5 != 0) {
         r = 2;
     } else {
@@ -339,7 +339,7 @@ extern "C" s32 func_00037684(Class_00043250_Sub *o) {
         }
         o->m60 = 2;
     }
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return r;
 }
 #else
@@ -349,7 +349,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037684);
 #if FW_VERSION == 100
 extern "C" s32 func_0003772C(Class_00043250_Sub *o) {
     s32 r = 0;
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     if (o->mE5 != 0) {
         r = 2;
     } else {
@@ -371,7 +371,7 @@ extern "C" s32 func_0003772C(Class_00043250_Sub *o) {
             goto z;
         }
     }
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return r;
 }
 #else
@@ -381,7 +381,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003772C);
 #if FW_VERSION == 100
 extern "C" s32 func_000377DC(Class_00043250_Sub *o, u8 flag) {
     s32 r = 0;
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     if (o->mE5 != 0 && flag == 0) {
         r = 2;
     } else if (o->mE5 != 0 && flag != 0) {
@@ -401,7 +401,7 @@ extern "C" s32 func_000377DC(Class_00043250_Sub *o, u8 flag) {
             break;
         }
     }
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return r;
 }
 #else

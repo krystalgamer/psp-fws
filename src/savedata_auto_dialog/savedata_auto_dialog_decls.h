@@ -122,6 +122,7 @@ struct Elem12 {
 struct Vec12 {
     Elem12 *data;
     s32 count;
+    s32 capacity;
     Elem12 &operator[](s32 i) { return data[i]; }
     Elem12 &back() { return (*this)[count - 1]; }
 };
@@ -296,6 +297,11 @@ public:
 /* vtable _ZTV14Class_0001FEA0 is data (vptr = label - 8 + 8) */
 class Class_0001FEA0 {
 public:
+    SuPageCtx *owner;
+    s32 state;
+    s32 jobId;
+    s32 curIndex;
+    s32 nextIndex;
     Class_0001FEA0();
     Class_0001FEA0(s32 arg1);
     virtual ~Class_0001FEA0();
@@ -318,7 +324,7 @@ class Class_0001FDE0 : public Class_0001FE90 {
 public:
     Class_0001FDE0(s32 arg1);
     virtual ~Class_0001FDE0();
-    u8 pad4[0x1C];  /* the object is 0x20 bytes (operator new size) */
+    u8 pad18[0x8];  /* the object is 0x20 bytes (operator new size) */
 };
 #endif
 
@@ -366,7 +372,7 @@ public:
     VList list;             /* 0x0C */
     s32 unk14;
     Class_0001FE90 unk18;   /* 0x18 */
-    u8 pad1C[0x1C];
+    u8 pad30[0x8];
     s32 owner;              /* 0x38 */
 };
 #endif
@@ -410,6 +416,11 @@ public:
 /* vtable _ZTV14Class_000200B8 is data (vptr = label - 8 + 8) */
 class Class_000200B8 : public Class_0001FEA0 {
 public:
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
     Class_000200B8(s32 arg1, s32 arg2);
     Class_000200B8();
     virtual ~Class_000200B8();
@@ -429,11 +440,6 @@ public:
 /* vtable _ZTV16Class_000200B8_2 is data (vptr = label - 8 + 8) */
 class Class_000200B8_2 : public Class_0001FEA0 {
 public:
-    SuPageCtx *owner;
-    s32 state;
-    s32 jobId;
-    s32 curIndex;
-    s32 nextIndex;
     s32 unk18;
     UnkPolyObj *unk1C;                          /* 0x1C */
     s32 unk20;                                  /* 0x20 */
@@ -986,7 +992,7 @@ typedef struct __attribute__((packed)) SfTable {
 } SfTable;
 typedef struct __attribute__((packed)) SfFile {
     u32 flags;
-    u32 table;              /* SfTable * */
+    SfTable *table;
     u32 index;              /* 0x8: SfIndexEntry[] */
     s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
     u32 count;              /* 0x10: number of entries */
@@ -998,7 +1004,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
 typedef struct __attribute__((packed)) SfEntry {
-    u32 unk0;
+    SfIndexEntry *unk0;
     u32 name;
     u32 value;              /* 0x8 */
     u32 offset;             /* 0xC; for written files: bit 0 = dirty */
@@ -1043,9 +1049,6 @@ typedef struct SuElem20 {
 } SuElem20;
 
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
-typedef struct SuEntry34 {
-    u8 unk0[0x34];
-} SuEntry34;
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
@@ -2457,7 +2460,7 @@ s32 func_0001BC18(s32, s32);
 SfEntry *func_0001BD40(SfFile *f, const char *key, u32 flags, u32 n, s32 c);
 s32 func_0001C328(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize);
 s32 func_0001C7A4(SfFile *f, const char *name);
-void func_0001C894(SfFile *f, void *entry);
+void func_0001C894(SfFile *f, SfEntry *entry);
 s32 func_0001CD90(SfFile *f);
 s32 func_0001CE98(void);
 s32 func_0001CEAC(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);

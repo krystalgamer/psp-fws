@@ -324,7 +324,7 @@ extern "C" void func_00029768(s32 *self, const char *path) {
     new ((void *)(b + 0x10C)) Class_00043F60();
     new ((void *)(b + 0x118)) Class_00043F50();
     new ((void *)(b + 0x124)) Class_00043F40();
-    func_0002E110((s32)(b + 4));
+    func_0002E110((VideoStateObj *)(b + 4));
     *self = 0;
     if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
         goto fail;
@@ -375,7 +375,7 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
     new ((void *)(b + 0x10C)) Class_00043F60();
     new ((void *)(b + 0x118)) Class_00043F50();
     new ((void *)(b + 0x124)) Class_00043F40();
-    func_0002E110((s32)(b + 4));
+    func_0002E110((VideoStateObj *)(b + 4));
     *self = 0;
     if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
         goto fail;
@@ -655,21 +655,20 @@ s32 func_0002A050(Mp4PlaylistObj *arg0) {
 }
 
 void func_0002A0D8(s32 arg0) {
-    func_0002A138(arg0);
+    func_0002A138((VideoStateObj *)arg0);
     func_0002AF20(arg0 + 0x20);
 }
 
 void func_0002A108(s32 arg0) {
-    func_0002A138(arg0);
+    func_0002A138((VideoStateObj *)arg0);
     func_0002AF20(arg0 + 0x20);
 }
 
-void func_0002A138(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+void func_0002A138(VideoStateObj *obj) {
     s32 temp_s0;
 
-    func_0002EAA0(arg0 + 4);
-    func_0002A050((Mp4PlaylistObj *) arg0);
+    func_0002EAA0((s32) &obj->unk04);
+    func_0002A050((Mp4PlaylistObj *) obj);
     temp_s0 = obj->unk1C;
     if (temp_s0 != 0) {
         func_00029DDC(temp_s0);
@@ -768,7 +767,7 @@ extern "C" void func_0002A21C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
     }
     goto done;
 fail:
-    func_0002A138((s32) arg0);
+    func_0002A138((VideoStateObj *) arg0);
 done:
     func_0002EFB8(d);
     func_0002DFC8((s32 *) b);
@@ -833,7 +832,7 @@ extern "C" void func_0002A43C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
     }
     goto done;
 fail:
-    func_0002A138((s32) arg0);
+    func_0002A138((VideoStateObj *) arg0);
 done:
     func_0002EFB8(d);
     func_0002DFC8((s32 *) b);

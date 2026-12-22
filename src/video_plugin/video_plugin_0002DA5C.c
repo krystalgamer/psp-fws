@@ -261,11 +261,10 @@ void func_0002E0F4(s32 *arg0, const u8 *arg1) {
     *arg0 = temp_v0 | arg1[1];
 }
 
-s32 func_0002E110(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+s32 func_0002E110(VideoStateObj *obj) {
     obj->unk00 = 0;
     obj->unk04 = 0;
-    sce_paf_private_memset(arg0 + 8, 0, 0x100);
+    sce_paf_private_memset((s32) &obj->unk08, 0, 0x100);
     return 0;
 }
 

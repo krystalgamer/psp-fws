@@ -336,19 +336,19 @@ void func_00006714(s32 a)
     void *j;
     Class_00020098Ex *l;
 
-    if (M2C_FIELD(g, s32 *, 0x58) >= 3) {
+    if ((s32)((SuPageCtx *)g)->unk58 >= 3) {
         goto go;
     }
     return;
 go:
     if (func_00001870(g) == 4) {
-        l = M2C_FIELD(g, Class_00020098Ex **, 0x20);
+        l = (Class_00020098Ex *)((SuPageCtx *)g)->pageMgr;
         idx = -1;
         if (g->list->itemCount != 0) {
             idx = g->list->curIndex;
         }
         j = func_0000FC80(l, idx);
-        if (j != 0 && M2C_FIELD(((SuListItem *)(j))->entry, s32 *, 0x10) == 2) {
+        if (j != 0 && ((SdSaveEntry *)((SuListItem *)(j))->entry)->state == 2) {
             return;
         }
     }
@@ -540,7 +540,7 @@ s32 func_00006E94(void *self)
     s32 lim;
     void *p = obj_2->unk54;
 
-    n = func_00009A68(obj->unk28, (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
+    n = func_00009A68(obj->unk28, (u8 *) p + 0x3C, ((SdSaveParam *)p)->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -600,9 +600,9 @@ s32 func_00007034(void *self)
     void *p = obj_2->unk54;
     void *x;
 
-    n = func_00009784(obj->unk28, (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
+    n = func_00009784(obj->unk28, (u8 *) p + 0x3C, ((SdSaveParam *)p)->unk60);
     x = obj_2->unk24;
-    if (M2C_FIELD(x, u8 *, 0x29) != 0 && M2C_FIELD(x, s32 *, 0x20) == 1) {
+    if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
         n = func_00008E80(x);
     }
     func_000056A8(obj_2->pageMgr);

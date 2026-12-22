@@ -182,6 +182,7 @@ struct Elem12 {
 struct Vec12 {
     Elem12 *data;
     s32 count;
+    s32 capacity;
     Elem12 &operator[](s32 i) { return data[i]; }
     Elem12 &back() { return (*this)[count - 1]; }
 };
@@ -664,6 +665,8 @@ public:
 #else
     u8 pad8[0x10];
     s8 unk18;
+    u8 pad19[4];
+    s8 unk1D;
 #endif
     Class_0001F6D0(s32 arg1);
     virtual ~Class_0001F6D0();
@@ -960,6 +963,97 @@ struct D_00025C48_s {
 #define LAYOUT_271_P4 0
 #endif
 
+typedef struct SuUtil1C_271 {
+    u8 pad0[0x1C + LAYOUT_271_M4];
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[8];
+    s32 unk2C;
+} SuUtil1C_271;
+
+typedef struct SuUtil54_271 {
+    u8 pad0[0x54 + LAYOUT_271_M4];
+    void *unk54;
+    s32 unk58;
+    s32 unk5C;
+    u8 pad60[4];
+    void **unk64;
+} SuUtil54_271;
+
+typedef struct SuUtil60_260 {
+    u8 pad0[0x60 + LAYOUT_260_P4];
+    void **unk60;
+} SuUtil60_260;
+
+typedef struct SuUtil38_271 {
+    u8 pad0[0x38 + LAYOUT_271_M20];
+    void *unk38;
+} SuUtil38_271;
+
+typedef struct SuUtil64_Ver {
+    u8 pad0[0x64 + LAYOUT_250_M8 + LAYOUT_260_P4 + LAYOUT_271_M4];
+    s32 unk64;
+} SuUtil64_Ver;
+
+typedef struct SuUtil38_M32 {
+    u8 pad0[0x38 + LAYOUT_271_M32];
+    s32 unk38;
+    s32 unk3C;
+    void *unk40;
+} SuUtil38_M32;
+
+typedef struct SuUtilDlg103 {
+    u8 pad0[8 + LAYOUT_103_P4];
+    s32 unk08;
+    s32 unk0C;
+} SuUtilDlg103;
+
+typedef struct SuUtilEntry150 {
+    u8 pad0[0xC + LAYOUT_150_P4];
+    s32 unk0C;
+} SuUtilEntry150;
+
+typedef struct SuUtilFlags {
+    void *vptr;
+    void **unk04;
+    s8 unk08;
+    s8 unk09;
+    u8 pad0A[6];
+    s8 unk10;
+    u8 pad11[0xB];
+    s8 unk1C;
+    s8 unk1D;
+    u8 pad1E[2];
+    s32 unk20;
+    u8 unk24;
+    u8 pad25[0x28];
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    u8 pad50;
+    s8 unk51;
+    u8 pad52;
+    s8 unk53;
+    u8 pad54[0xC];
+    void **unk60;
+    s8 unk64;
+} SuUtilFlags;
+
+typedef struct SuUtilFlag51_250 {
+    u8 pad0[0x51 + LAYOUT_250_M4];
+    s8 unk51;
+} SuUtilFlag51_250;
+
+typedef struct SuUtilBitset {
+    u8 pad0[0x14];
+    u32 bits[1];
+} SuUtilBitset;
+
+typedef struct SuUtilLinkNode {
+    void *unk0;
+    void **unk4;
+} SuUtilLinkNode;
+
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
@@ -1004,7 +1098,7 @@ typedef struct __attribute__((packed)) SfTable {
 } SfTable;
 typedef struct __attribute__((packed)) SfFile {
     u32 flags;
-    u32 table;              /* SfTable * */
+    SfTable *table;
     u32 index;              /* 0x8: SfIndexEntry[] */
     s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
     u32 count;              /* 0x10: number of entries */
@@ -1016,7 +1110,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
 typedef struct __attribute__((packed)) SfEntry {
-    u32 unk0;
+    SfIndexEntry *unk0;
     u32 name;
     u32 value;              /* 0x8 */
     u32 offset;             /* 0xC; for written files: bit 0 = dirty */
@@ -1107,10 +1201,9 @@ typedef struct SuElem20 {
     s32 unk10;
 } SuElem20;
 
+#include "savedata_common.h"
+
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
-typedef struct SuEntry34 {
-    u8 unk0[0x34];
-} SuEntry34;
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
@@ -1141,8 +1234,6 @@ typedef struct SuKeyTable {
     SuKeyEntry *items;
     s32 count;
 } SuKeyTable;
-
-#include "savedata_common.h"
 
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
 typedef struct SuListNode {
@@ -3431,7 +3522,7 @@ M2C_UNK *func_0001C3B8(s32 arg0);
 s32 func_0001C3C4(SfFile *f, const char *name);
 M2C_UNK *func_0001C3F8(s32 arg0);
 void func_0001C490(s32 arg0, s32 arg1, s32 arg2);
-void func_0001C4B4(SfFile *f, void *entry);
+void func_0001C4B4(SfFile *f, SfEntry *entry);
 s32 func_0001C570(s32, s32, s32, s32);
 s32 func_0001C9B0(SfFile *f);
 s32 func_0001CACC(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);

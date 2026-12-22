@@ -249,8 +249,7 @@ extern "C" void d43ff0_d2(...) __asm__("_ZN14Class_00043FF0D2Ev");
 extern "C" void d43fd0_d2(...) __asm__("_ZN14Class_00043FD0D2Ev");
 extern char D_000450B0[], D_00045158[];
 
-s32 func_0003984C(s32 arg0) {
-    char *p = (char *) arg0;
+s32 func_0003984C(char *p) {
     char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;

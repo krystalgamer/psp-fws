@@ -118,7 +118,7 @@ s32 func_00004EB0(void *arg0, M2C_UNK arg1, s32 arg2) {
     }
     Sd4EB0Item *item = (Sd4EB0Item *)it.node->value;
     void *w50 = self->unk50;
-    func_0000BFB4(w50, self->unk38, M2C_FIELD(item->unk1C, void **, 4), item->unk10);
+    func_0000BFB4(w50, self->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
     return r;
 }
 
@@ -150,7 +150,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
 s32 func_00005148(void *o, u8 flag) {
     void *q = ((SuPageCtx *)o)->list;
     paf::PhXmList *p = (paf::PhXmList *)(((SuPageCtx *)q)->list);
-    Class_00020098Ex *c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
+    Class_00020098Ex *c = (Class_00020098Ex *)((SuPageCtx *)q)->pageMgr;
     s32 idx;
     void *obj;
     s32 job;
@@ -162,7 +162,7 @@ s32 func_00005148(void *o, u8 flag) {
     func_0000BD58((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (void (*)()) func_000052F4, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0) : Job_Start(0, (void (*)()) func_00005208, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0);
     func_0000AFC4(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr, job);
-    M2C_FIELD(obj, s32 *, 0xC) = job;
+    ((SuJobCtx *)obj)->unk0C = job;
     return 1;
 }
 
@@ -171,7 +171,7 @@ extern "C" s32 func_00008ADC(s32, s32);
 extern "C" s32 func_00005208(SuListPage *a0) {
     SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
-    Class_00020098Ex *l = M2C_FIELD(q, Class_00020098Ex **, 0x20);
+    Class_00020098Ex *l = (Class_00020098Ex *)((SuPageCtx *)q)->pageMgr;
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
@@ -186,9 +186,9 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00000974((SdSaveEntry *) u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
+    func_00000974((SdSaveEntry *) u, (void *) ((s32)((SuPageCtx *)q)->unk54 + 0x80));
     func_0000BD58((SuStateObj *)(r), 8);
-    func_00008ADC(M2C_FIELD(a0, s32 *, 0x50), M2C_FIELD(q, s32 *, 0x54));
+    func_00008ADC((s32)((SuJobCtx *)a0)->unk50, (s32)((SuPageCtx *)q)->unk54);
     return 0;
 }
 
@@ -249,7 +249,7 @@ extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     void *p1c2 = item->unk1C;
     s32 id = item->unk10;
     void *w50 = self->unk50;
-    func_0000C088((s32)w50, (s32)self->unk38, M2C_FIELD(p1c2, void **, 4), id);
+    func_0000C088((s32)w50, (s32)self->unk38, ((SdSaveEntry *)p1c2)->name, id);
     return r;
 }
 
@@ -314,7 +314,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     if (a != 0) {
         return;
     }
-    c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
+    c = (Class_00020098Ex *)((SuPageCtx *)q)->pageMgr;
     p = (paf::PhXmList *)(q->list);
     idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_0000FC80(c, idx);
@@ -339,13 +339,13 @@ extern "C" s32 func_000056A8(void *o) {
     q = obj->list;
     {
         void *u = ((SuListItem *)(obj->unk58))->entry;
-        SdAuto501C_6 *info = M2C_FIELD(((SuPageCtx *)q)->unk54, SdAuto501C_6 **, 0x5C4);
+        SdAuto501C_6 *info = (SdAuto501C_6 *)((SdSaveParam *)((SuPageCtx *)q)->unk54)->newData;
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58((SuStateObj *)(obj->unk58), 4);
         if (info != 0) {
-            func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x58), info);
+            func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)((SuPageCtx *)o)->unk58, info);
         } else {
-            paf::SurfaceRCPtr<Rc_00003B4C> &tex = M2C_FIELD(o, SdAuto501C_5 **, 0x58)->tex;
+            paf::SurfaceRCPtr<Rc_00003B4C> &tex = ((SdAuto501C_5 *)((SuPageCtx *)o)->unk58)->tex;
             tex = (Rc_00003B4C *) ((SdAuto501C *) q)->unk1C->v24()->GetTexture(D_0001F9B0).ptr;
         }
         void *data = ((SuPageCtx *)q)->unk54;
@@ -358,9 +358,9 @@ extern "C" s32 func_000056A8(void *o) {
         SdAuto501C_6 *info = (SdAuto501C_6 *) ((u8 *) ((SuPageCtx *)q)->unk54 + 0x584);
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58((SuStateObj *)(obj->unk5C), 4);
-        func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x5C), info);
-        s32 d = M2C_FIELD(q, s32 *, 0x54);
-        func_00008ADC(M2C_FIELD(o, s32 *, 0x50), d);
+        func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)((SuPageCtx *)o)->unk5C, info);
+        s32 d = (s32)((SuPageCtx *)q)->unk54;
+        func_00008ADC((s32)((SuJobCtx *)o)->unk50, d);
         func_00000974((SdSaveEntry *) u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
         func_0000BD58((SuStateObj *)(obj->unk5C), 8);
     }
@@ -418,7 +418,7 @@ void func_000059E4(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(((SuListPage *)(arg0))->ctx, void ***, 0x1C);
+    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->host;
     temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
@@ -442,9 +442,9 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
         idx = l->curIndex;
     }
     SuEntry34 *e = func_00009C9C(((SuPageCtx *)s)->table, idx);
-    func_0000BFB4(M2C_FIELD(arg, void **, 0x50), s, e, idx);
+    func_0000BFB4(((SuJobCtx *)arg)->unk50, s, e, idx);
     float f = D_0001F9AC;
-    w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, M2C_FIELD(arg, void **, 0x50));
+    w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, ((SuJobCtx *)arg)->unk50);
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) ((SuListItem *)(s))->entry)[9])(((SuListItem *)(s))->entry);
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F9E0);
     if (pg != 0) {

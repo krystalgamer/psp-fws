@@ -148,7 +148,7 @@ public:
 
 void Class_0001FC80::LoadTexture() {
     unk18 = 0;
-    tex = ((SuViewHost *) M2C_FIELD(owner, s32 *, 0x1C))->GetView()->GetTexture("icon_loading");
+    tex = ((SuViewHost *)((SuPageCtx *)owner)->host)->GetView()->GetTexture("icon_loading");
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);
@@ -392,9 +392,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D0Ev);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000F298(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_271_M32)) = arg1;
-    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuUtil38_M32 *)arg0)->unk38 = arg1;
+    ((SuUtil38_M32 *)arg0)->unk3C = arg2;
+    ((SuJobCtx *)arg0)->unk08 = 0;
     func_00017068(arg0 + 0xC);
 }
 #endif
@@ -414,7 +414,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000166A4);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000F38C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
+    ((SuUtil38_M32 *)arg0)->unk3C = arg1;
 }
 #endif
 

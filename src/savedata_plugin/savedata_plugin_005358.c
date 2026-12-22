@@ -21,7 +21,7 @@ extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 size) {
     if (o == 0) {
         return;
     }
-    SdStack5358 *st = M2C_FIELD(o, SdStack5358 **, 0x1C);
+    SdStack5358 *st = (SdStack5358 *)((SuPageCtx *)o)->host;
     s32 last = st->count - 1;
     s32 off = last * sizeof(SdPage5358);
     const char *top = ((SdPage5358 *) ((u8 *) st->items + off))->name;
@@ -306,17 +306,17 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
 extern "C" void func_000126DC(void *, s32);
 
 extern "C" void func_00005E68(void *arg0, s32 arg1) {
-    void **temp_v0 = M2C_FIELD(arg0, void ***, 0x50);
+    void **temp_v0 = (void **)((SuJobCtx *)arg0)->unk50;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
-        M2C_FIELD(arg0, void ***, 0x50) = NULL;
+        ((SuJobCtx *)arg0)->unk50 = NULL;
     }
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x58);
+    temp_v0 = (void **)((SuJobCtx *)arg0)->unk58;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
-        M2C_FIELD(arg0, void ***, 0x58) = NULL;
+        ((SuJobCtx *)arg0)->unk58 = NULL;
     }
-    func_00005DEC((SuStateObj *)((s32) arg0), M2C_FIELD(arg0, s32 *, 0x38), arg1);
+    func_00005DEC((SuStateObj *)((s32) arg0), ((SuJobCtx *)arg0)->unk38, arg1);
     func_000126DC(arg0, arg1);
 }
 
@@ -353,11 +353,11 @@ extern "C" void func_00004670(void *, void *, s32);
 extern "C" void func_00005FCC(s32 a0, s32 a1) {
     void *arg0 = (void *) a0;
     paf::PhWidget *w = (paf::PhWidget *) a1;
-    void *t = M2C_FIELD(w, void **, 0x1CC);
+    void *t = (void *)((SuWidget *)w)->unk1CC;
     func_00004670(t, ((SuListPage *)(arg0))->ctx, 1);
     w->KillTimerCB(0x64);
     w->KillTimerCB(0x6E);
-    M2C_FIELD(arg0, s32 *, 0x54) = -1;
+    ((SuJobCtx *)arg0)->unk54 = -1;
     w->SetTimeout(0x6E, D_00020C98, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000060B4, arg0);
 }
 extern const float D_00020C98 = 400.0f;
@@ -368,7 +368,7 @@ void func_00006048(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(((SuListPage *)(arg0))->ctx, void ***, 0x1C);
+    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->host;
     temp_v0 = (s32) ((SuHost *)temp_a0)->GetView24()->PageRoot("page_listdata");
     if (temp_v0 != 0) {
         func_000060B4(temp_v0, 0, 0, (s32) arg0);
@@ -383,17 +383,17 @@ void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
     void *ctx = (void *) a3;
     SuPageCtx *o = (SuPageCtx *)(((SuListPage *)(ctx))->ctx);
     s32 idx = o->list->GetFocus();
-    if (M2C_FIELD(ctx, s32 *, 0x54) == idx) return;
+    if (((SuJobCtx *)ctx)->unk54 == idx) return;
     w->KillTimerCB(0xCC);
     if (o->unk51 != 0) return;
     if (func_0000BC04((SuStateObj *)(o->jobMgr)) != 0) return;
-    M2C_FIELD(ctx, s32 *, 0x54) = idx;
+    ((SuJobCtx *)ctx)->unk54 = idx;
     func_000040D0(((SuPageCtx *)(ctx))->unk58);
-    func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(o->table, idx), idx);
+    func_0000328C((Class_00022578 *)((SuJobCtx *)ctx)->unk58, (s32) func_0000A958(o->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);
-    func_0000CC00((SdPreviewLoader *) M2C_FIELD(ctx, void **, 0x50), o, func_0000A958(o->table, idx), idx);
-    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, M2C_FIELD(ctx, void **, 0x50));
+    func_0000CC00((SdPreviewLoader *) ((SuJobCtx *)ctx)->unk50, o, func_0000A958(o->table, idx), idx);
+    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, ((SuJobCtx *)ctx)->unk50);
     w->SetInterval(0xCC, t, func_0000E364, o);
 }
 #endif
