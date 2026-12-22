@@ -82,15 +82,40 @@ typedef struct NfBrowserCtx {
     s16 unk12;
     void *unk14;
     s32 *unk18;
-    s32 unk1C;
+    s16 poolCOffset;
+    s16 unk1E;
     s32 unk20;
     u8 pad24[0x18];
     void *unk3C;
-    u8 pad40[0xB0C];
+    u8 pad40[0x60];
+    s16 pool90Offset;
+    s16 unkA2;
+    u8 padA4[0xAA8];
     NfPeerHost *peerHost;
     s32 unkB50;
     s32 unkB54;
 } NfBrowserCtx;
+
+typedef struct NfDomNode {
+    union {
+        s32 s;
+        void *p;
+        M2C_UNK *u;
+        struct { s16 lo; s16 hi; } h;
+    } unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    u8 pad2C[0x4C];
+    s32 unk78;
+} NfDomNode;
 
 typedef struct NfStyleBox {
     u8 pad0[0x14];
