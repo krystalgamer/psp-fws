@@ -21,18 +21,18 @@ extern "C" s32 func_00016E18(s32 self, s32 obj_raw, s32 depth) {
     void **obj = (void **) obj_raw;
     void *sp0;
     s32 ret = 0;
-    s32 n1 = M2C_FIELD(*obj, s32 (**)(void **), 0x28)(obj);
+    s32 n1 = ((s32 (*)(void **))((MusicPluginVt *)(*obj))->fn28)(obj);
     for (s32 i = 0; i < n1; i++) {
-        s32 child = M2C_FIELD(*obj, s32 (**)(void **, s32), 0x24)(obj, i);
+        s32 child = ((s32 (*)(void **, s32))((MusicPluginVt *)(*obj))->fn24)(obj, i);
         if (func_000172D0((u8 *) self, child) != 0) {
             func_000171A8(self, child, 1);
             func_0001744C((s32) &sp0, self, child);
             ret = func_000174E0(self, (s32) &sp0);
         }
     }
-    s32 n2 = M2C_FIELD(*obj, s32 (**)(void **), 0x20)(obj);
+    s32 n2 = ((s32 (*)(void **))((MusicPluginVt *)(*obj))->fn20)(obj);
     for (s32 i = 0; i < n2; i++) {
-        void **child = M2C_FIELD(*obj, void **(**)(void **, s32), 0x1C)(obj, i);
+        void **child = ((void **(*)(void **, s32))((MusicPluginVt *)(*obj))->fn1C)(obj, i);
         if (func_000172D0((u8 *) self, (s32) child) != 0) {
             func_00016E18(self, (s32) child, depth + 1);
         }
@@ -82,10 +82,10 @@ extern "C" s32 func_00016FB8(List16FB8 *self, u8 arg1) {
 
 extern "C" s32 func_00017058(s32 arg0, void **arg1) {
     s32 r = 0;
-    s32 n = M2C_FIELD(*arg1, s32 (**)(void **), 0x34)(arg1);
+    s32 n = ((s32 (*)(void **))((MusicPluginVt *)(*arg1))->fn34)(arg1);
     s32 i = 0;
     for (; i < n; i++) {
-        r = func_000172D0(arg0, M2C_FIELD(*arg1, s32 (**)(void **, s32), 0x30)(arg1, i));
+        r = func_000172D0(arg0, ((s32 (*)(void **, s32))((MusicPluginVt *)(*arg1))->fn30)(arg1, i));
         if (r == 1) break;
     }
     return r;

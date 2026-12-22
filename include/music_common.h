@@ -123,6 +123,34 @@ typedef struct MusicMainList {
     s32 count;
 } MusicMainList;
 
+typedef struct MusicPluginVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    void *fn30;
+    void *fn34;
+    u8 pad38[0x8];
+    void *fn40;
+    u8 pad44[0x4];
+    void *fn48;
+    void *fn4C;
+    u8 pad50[0x2C];
+    void *fn7C;
+    u8 pad80[0x28];
+    void *fnA8;
+    u8 padAC[0x4];
+    void *fnB0;
+} MusicPluginVt;
+
 typedef struct MusicMainVt {
     void *unk00;
     void *unk04;

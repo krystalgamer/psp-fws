@@ -1654,11 +1654,11 @@ Class_0005F848::Class_0005F848() {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EC30);
 
 void func_0003EC98(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x20, arg1, arg2);
+    ((s32 (*)(void *, s32, s32, s32))((MusicPluginVt *)(*arg0))->fn28)(arg0, 0x20, arg1, arg2);
 }
 
 void func_0003ECC4(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x120, arg1, arg2);
+    ((s32 (*)(void *, s32, s32, s32))((MusicPluginVt *)(*arg0))->fn28)(arg0, 0x120, arg1, arg2);
 }
 
 Class_0005F800::Class_0005F800() : unk18(0), unk1C(0), unk20(0), unk24(1), unk28(1) {
@@ -1670,11 +1670,11 @@ Class_0005F800::~Class_0005F800() {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EE08);
 
 void func_0003EEB4(void **arg0, s32 arg1) {
-    M2C_FIELD(*arg0, void (**)(void **, s32, s32, s32), 0x2C)(arg0, arg1, 0, 0);
+    ((void (*)(void **, s32, s32, s32))((MusicPluginVt *)(*arg0))->fn2C)(arg0, arg1, 0, 0);
 }
 
 void func_0003EEDC(void **arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(*arg0, void (**)(void **, s32, s32, s32), 0x2C)(arg0, arg1, 1, arg2);
+    ((void (*)(void **, s32, s32, s32))((MusicPluginVt *)(*arg0))->fn2C)(arg0, arg1, 1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EF04);

@@ -628,7 +628,7 @@ Class_0005CF48::~Class_0005CF48() {
 }
 
 s32 func_0001A3CC(s32 arg0) {
-    return M2C_FIELD(*(void **)(arg0), s32 (**)(), 0x2C)();
+    return ((s32 (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn2C)();
 }
 
 s32 func_0001A3F0(s32 *arg0, s32 arg1) {
@@ -681,8 +681,8 @@ s32 func_0001A4CC(void *arg0) {
 }
 
 s32 func_0001A4DC(void **arg0) {
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0x4C)();
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(void **), 0x48)(arg0);
+    ((M2C_UNK (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn4C)();
+    ((M2C_UNK (*)(void **))((MusicPluginVt *)(*(void **)(arg0)))->fn48)(arg0);
     return 0;
 }
 
@@ -786,7 +786,7 @@ extern "C" s32 func_0001A714(S1A714 *self, s32 idx) {
 }
 
 void func_0001A798(void **arg0) {
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0x28)();
+    ((M2C_UNK (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn28)();
 }
 
 extern "C" s32 func_0001A80C(s32 a, s32 b);
