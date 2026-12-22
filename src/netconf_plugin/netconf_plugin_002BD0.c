@@ -283,8 +283,8 @@ void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
     s32 len;
     s32 res = ((paf::View *)(func_0000D204()))->resource;
 
-    PAF_Resource_GetPageNodeByID(res, (((paf::PhWidget *)(w))->unk1D0)->pageId, &page);
-    PAF_Resource_DOMGetNodeChildByID(res, page, ((paf::PhWidget *)(w))->name, &node);
+    PAF_Resource_GetPageNodeByID(res, (w->unk1D0)->pageId, &page);
+    PAF_Resource_DOMGetNodeChildByID(res, page, w->name, &node);
     PAF_Resource_DOMGetNodeChildByPos(res, node, index, &child);
     s32 data = PAF_Resource_DOMGetNodeData(child);
     PAF_Resource_ResolveRefString(res, data, M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90), &work, text, &len);

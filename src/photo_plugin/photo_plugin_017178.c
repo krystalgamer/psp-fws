@@ -1528,7 +1528,7 @@ extern "C" void func_00004B2C(void *self_, const char *texName) {
 
         vec4 thumbVec((float)thumbSz.w * fitScale, (float)thumbSz.h * fitScale, 0.0f, 1.0f);
         wThumb->SetSize(thumbVec);
-        ((paf::PhWidget *)wThumb)->SetRot_ontimer(vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), (paf::PhWidget *)0, 0);
+        wThumb->SetRot_ontimer(vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), (paf::PhWidget *)0, 0);
         wThumb->KillTimerCB(0x1000006);
 
         {
@@ -1540,7 +1540,7 @@ extern "C" void func_00004B2C(void *self_, const char *texName) {
         }
 
         wFrame->SetSize(vec4(thumbVec.x + 20.0f, thumbVec.y + 20.0f, 0.0f, 1.0f));
-        ((paf::PhWidget *)wFrame)->SetRot_ontimer(vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), (paf::PhWidget *)0, 0);
+        wFrame->SetRot_ontimer(vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), (paf::PhWidget *)0, 0);
         wFrame->KillTimerCB(0x1000006);
     }
 
@@ -2630,8 +2630,8 @@ extern "C" s32 func_0001BE10(s32 arg0_) {
                 box = vec4(80.0f, 141.0f, 0.0f, 1.0f);
             }
             float ang = (float) rotIdx * -3.141592741f * 0.5f;
-            vec4 rot = ((paf::PhWidget *)w3)->GetRot((paf::PhWidget *)NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
-            ((paf::PhWidget *)w1)->SetRot_ontimer(vec4(0.0f, rot.y, ang, 1.0f), (paf::PhWidget *)NULL, 0);
+            vec4 rot = w3->GetRot((paf::PhWidget *)NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            w1->SetRot_ontimer(vec4(0.0f, rot.y, ang, 1.0f), (paf::PhWidget *)NULL, 0);
             w1->KillTimerCB(0x1000006);
             const vec4 *p320 = (const vec4 *) ((const char *) w3 + 0x320);
             vec4 s320 = *p320;

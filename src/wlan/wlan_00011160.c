@@ -69,7 +69,7 @@ INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015B48);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000116BC(SceWlanMac *mac) {
-    SceWlanMlmeSync *p = ((SceWlanMac *)mac)->sync;
+    SceWlanMlmeSync *p = mac->sync;
 
     if (p == NULL)
         return;
@@ -78,14 +78,14 @@ void func_000116BC(SceWlanMac *mac) {
     sceKernelDeleteSema(p->buf->sema);
     sceKernelDeleteSema(p->sema3C);
     if (p->buf != NULL)
-        func_000067B8(((SceWlanMac *)mac)->sc, p->buf);
+        func_000067B8(mac->sc, p->buf);
     if (p->unk50 != NULL)
-        func_000067B8(((SceWlanMac *)mac)->sc, p->unk50);
+        func_000067B8(mac->sc, p->unk50);
     if (p->unk54 != NULL)
-        func_000067B8(((SceWlanMac *)mac)->sc, p->unk54);
+        func_000067B8(mac->sc, p->unk54);
     if (((void *)p->unk7C) != NULL)
-        func_000067B8(((SceWlanMac *)mac)->sc, ((void *)p->unk7C));
-    func_000067B8(((SceWlanMac *)mac)->sc, p);
+        func_000067B8(mac->sc, ((void *)p->unk7C));
+    func_000067B8(mac->sc, p);
 }
 #endif
 
