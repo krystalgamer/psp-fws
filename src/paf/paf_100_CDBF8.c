@@ -156,7 +156,6 @@ extern "C" void func_000CDFD8(void *p) {
     *(void **)t = ((char*)&D_00199128);
 }
 
-s32 a_func_000D0C18(...) __asm__("func_000D0C18");
 
 extern "C" void func_000CE03C(void *arg0);
 
@@ -164,7 +163,7 @@ void func_000CE03C(void *arg0) {
     extern M2C_UNK D_00199128;
     extern M2C_UNK D_001997D8;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001997D8;
-    a_func_000D0C18(arg0);
+    func_000D0C18((s32)arg0);
     sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18C));
     func_000D14EC(arg0 + 0x178);
     func_000D0FC4(arg0 + 0x16C);

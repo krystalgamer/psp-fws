@@ -323,13 +323,13 @@ extern "C" void func_000F4D30(PafPtrArray *a) {
 }
 
 struct VP000F4D70 { s32 *data; s32 n; s32 cap; };
-extern "C" void vg000F4D70(VP000F4D70 *, int) __asm__("func_000F4DE4");
+extern "C" void func_000F4DE4(void *, int);
 extern "C" void func_000F4D70(VP000F4D70 *, s32 *);
 
 void func_000F4D70(VP000F4D70 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        vg000F4D70(v, v->cap + 10);
+        func_000F4DE4(v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -340,7 +340,8 @@ void func_000F4D70(VP000F4D70 *v, s32 *x) {
 
 struct V_000F4DE4 { void **d; int n; int cap; };
 
-extern "C" void func_000F4DE4(V_000F4DE4 *a, int n) {
+extern "C" void func_000F4DE4(void *a_, int n) {
+    V_000F4DE4 *a = (V_000F4DE4 *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

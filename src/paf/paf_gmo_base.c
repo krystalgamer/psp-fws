@@ -41,11 +41,10 @@ INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A150);
 #endif
 
 #if FW_VERSION == 100
-void a_func_0015A2D8(...) __asm__("func_0015A2D8");
 extern "C" void func_00116998(s32 arg0);
 void func_00116998(s32 arg0) {
     if (__builtin_expect(arg0 != 0, 1)) {
-        a_func_0015A2D8();
+        ((void (*)(void))func_0015A2D8)();
     }
 }
 #else
@@ -60,11 +59,10 @@ void func_0015A1C8(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-void ha26c(s32) __asm__("func_0015A26C");
 void h15A1E8(s32 arg0) __asm__("func_0015A1E8");
 void h15A1E8(s32 arg0) {
     if (__builtin_expect(arg0 != 0, 1)) {
-        ha26c(arg0 + 4);
+        ((void (*)(s32))func_0015A26C)(arg0 + 4);
     }
 }
 #else
@@ -124,7 +122,6 @@ void func_0015A2D0(void) {
 }
 
 #if FW_VERSION == 100
-s32 a_func_0015A330(...) __asm__("func_0015A330");
 extern "C" void func_0015A2D8(void **arg0, void *arg1);
 void func_0015A2D8(void **arg0, void *arg1) {
     void **temp_v0;
@@ -132,7 +129,7 @@ void func_0015A2D8(void **arg0, void *arg1) {
     if (arg1 != NULL) {
         temp_v0 = M2C_FIELD(arg1, void ***, 4);
         if (temp_v0 != arg0) {
-            a_func_0015A330(temp_v0);
+            ((s32 (*)(void **))func_0015A330)(temp_v0);
             M2C_FIELD(arg1, void ***, 4) = arg0;
             if (arg0 != NULL) {
                 M2C_FIELD(arg1, void **, 0) = (void *) *arg0;

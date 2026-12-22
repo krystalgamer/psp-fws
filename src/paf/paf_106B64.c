@@ -4,8 +4,7 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-s32 g_000CFC48(s32) __asm__("func_000CFC48");
-s32 func_00106B64(s32 p_) { u8 *p = (u8 *) p_; s32 r = -1; s32 q = *(s32 *) (p + 0x1C); if (q) r = g_000CFC48(q); return r; }
+s32 func_00106B64(s32 p_) { u8 *p = (u8 *) p_; s32 r = -1; s32 q = *(s32 *) (p + 0x1C); if (q) r = ((s32 (*)(s32))func_000CFC48)(q); return r; }
 #else
 INCLUDE_ASM("nonmatchings/paf_106B64", func_00106B64);
 #endif

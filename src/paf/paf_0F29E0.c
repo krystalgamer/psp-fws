@@ -391,9 +391,9 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 
 #if FW_VERSION == 100
 extern const u32 D_0019B504[1];
-extern "C" void dF339C(char *p, s32 i, s32 n) __asm__("func_000F339C");
 
-extern "C" void dF339C(char *p, s32 i, s32 n) {
+extern "C" void func_000F339C(s32 p_, s32 i, s32 n) {
+    char *p = (char *)p_;
     register void **q __asm__("$2") = *(void ***)(p + 0x360) + i; /* stand-in */
     ((paf::PhXmList *)(*q))->DeleteItem(n, (*(const float*)D_0019B504));
 }

@@ -390,7 +390,7 @@ extern "C" void func_000CFA94(Obj_CFA94 *self, const vec4 *pos, s32) {
     }
 }
 
-s32 a_func_000D0CD4(...) __asm__("func_000D0CD4");
+extern "C" s32 func_000D0CD4(s32);
 void h0CFB7C(void *arg0, float fparg0) __asm__("func_000CFB7C");
 
 void h0CFB7C(void *arg0, float fparg0) {
@@ -404,7 +404,7 @@ void h0CFB7C(void *arg0, float fparg0) {
 
     } else {
         M2C_FIELD(arg0, float *, 0x14C) = var_f12;
-        a_func_000D0CD4((s32) arg0);
+        func_000D0CD4((s32) arg0);
     }
 }
 

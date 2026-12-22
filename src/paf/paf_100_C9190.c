@@ -501,9 +501,10 @@ s32 func_000C9CE4(void *) {
 }
 
 struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
-s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) __asm__("func_0012592C");
 
-s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
+s32 func_0012592C(s32 arg0_, s32 a, s32 b, s32 c, s32 out_) {
+    S972 *arg0 = (S972 *)arg0_;
+    u16 *out = (u16 *)out_;
     arg0->a = a;
     arg0->b = b;
     arg0->c = c;
@@ -582,9 +583,10 @@ s32 func_00125B30(void *arg0, s32 arg1, s32 arg2) {
 
 extern "C" s32 sceKernelPowerLock(s32);
 extern "C" s32 sceKernelPowerUnlock(s32);
-s32 hC9FC0(char *path, char *buf, s32 len) __asm__("func_000C9FC0");
 
-s32 hC9FC0(char *path, char *buf, s32 len) {
+s32 func_000C9FC0(s32 path_, s32 buf_, s32 len) {
+    char *path = (char *)path_;
+    char *buf = (char *)buf_;
     s32 w;
     sceKernelPowerLock(0);
     s32 fd = sceIoOpen(path, 0x602, 0x180);
