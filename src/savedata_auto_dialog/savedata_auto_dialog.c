@@ -8136,15 +8136,17 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000134CC);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_000134CC(void *arg0) {
-    M2C_FIELD(&D_0004E458, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);
-    M2C_FIELD(&D_0004E458, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(&D_0004E458, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(&D_0004E458, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
-    M2C_FIELD(&D_0004E458, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
-    M2C_FIELD(&D_0004E458, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
-    M2C_FIELD(&D_0004E458, s32 *, 0x18) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
-    M2C_FIELD(&D_0004E458, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+s32 func_000134CC(void *arg0_) {
+    SuConfig8 *dst = (SuConfig8 *)&D_0004E458;
+    SuConfig8 *arg0 = (SuConfig8 *)arg0_;
+    dst->w[0] = arg0->w[0];
+    dst->w[1] = arg0->w[1];
+    dst->w[2] = arg0->w[2];
+    dst->w[3] = arg0->w[3];
+    dst->w[4] = arg0->w[4];
+    dst->w[5] = arg0->w[5];
+    dst->w[6] = arg0->w[6];
+    dst->w[7] = arg0->w[7];
     return 0;
 }
 #endif

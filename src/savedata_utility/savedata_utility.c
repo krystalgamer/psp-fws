@@ -749,16 +749,16 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000243B0);
 #if FW_VERSION == 100
 
 void func_00000EA8(void) {
-    s32 temp_s0;
+    SuAppCtx *temp_s0;
 
-    temp_s0 = D_000205B0;
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 0, (s32) "page_listdata");
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 2, (s32) "savedata_title_text");
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 3, (s32) "detail_text");
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 4, (s32) "detail_sub_text");
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 5, (s32) "mini_title_name");
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 6, (s32) "mini_size");
-    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 7, (s32) "mini_makedate");
+    temp_s0 = (SuAppCtx *)D_000205B0;
+    func_00013C30(temp_s0->strMap, 0, (s32) "page_listdata");
+    func_00013C30(temp_s0->strMap, 2, (s32) "savedata_title_text");
+    func_00013C30(temp_s0->strMap, 3, (s32) "detail_text");
+    func_00013C30(temp_s0->strMap, 4, (s32) "detail_sub_text");
+    func_00013C30(temp_s0->strMap, 5, (s32) "mini_title_name");
+    func_00013C30(temp_s0->strMap, 6, (s32) "mini_size");
+    func_00013C30(temp_s0->strMap, 7, (s32) "mini_makedate");
     func_00001040((void *) temp_s0, func_000008C0((void *) temp_s0));
 }
 #endif
@@ -773,19 +773,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000DC4);
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00000EA8(void) {
-    s32 temp_s1;
+    SuAppCtx *temp_s1;
     void **temp_s0;
     void **temp_v0;
 
-    temp_s1 = D_000205B0;
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 0, (s32) "page_listdata");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 2, (s32) "savedata_title_text");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 3, (s32) "detail_text");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 4, (s32) "detail_sub_text");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 5, (s32) "mini_title_name");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 6, (s32) "mini_size");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 7, (s32) "mini_makedate");
-    func_00013C30(M2C_FIELD(temp_s1, s32 *, 0x24), 8, (s32) "empty_space");
+    temp_s1 = (SuAppCtx *)D_000205B0;
+    func_00013C30(temp_s1->strMap, 0, (s32) "page_listdata");
+    func_00013C30(temp_s1->strMap, 2, (s32) "savedata_title_text");
+    func_00013C30(temp_s1->strMap, 3, (s32) "detail_text");
+    func_00013C30(temp_s1->strMap, 4, (s32) "detail_sub_text");
+    func_00013C30(temp_s1->strMap, 5, (s32) "mini_title_name");
+    func_00013C30(temp_s1->strMap, 6, (s32) "mini_size");
+    func_00013C30(temp_s1->strMap, 7, (s32) "mini_makedate");
+    func_00013C30(temp_s1->strMap, 8, (s32) "empty_space");
     temp_s0 = M2C_FIELD(temp_s1, void ***, (0x60 + LAYOUT_260_P4));
     if (temp_s0 != NULL) {
         temp_v0 = M2C_FIELD(temp_s1, void ***, 0x10);
@@ -1061,55 +1061,58 @@ void func_00001470(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00001478(void *arg0, void *arg1) {
-    s32 temp_s0;
+void func_00001478(void *arg0, void *arg1_) {
+    SuAppCtx *temp_s0;
+    SuEventArg *arg1 = (SuEventArg *)arg1_;
     void **temp_a0;
 
-    temp_s0 = D_000205B0;
+    temp_s0 = (SuAppCtx *)D_000205B0;
     if (temp_s0 != 0) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
-            func_00013DD0(M2C_FIELD(temp_s0, s32 *, (0x2C + LAYOUT_250_M12 + LAYOUT_271_M4)), ((SuWidget *)(arg0))->unk1CC);
-            func_00013F4C(M2C_FIELD(temp_s0, s32 *, (0x2C + LAYOUT_250_M12 + LAYOUT_271_M4)), ((SuWidget *)(arg0))->unk1CC, M2C_FIELD(arg1, s32 *, 0xC));
-            temp_a0 = M2C_FIELD(temp_s0, void ***, (0x20 + LAYOUT_250_M12 + LAYOUT_271_M4));
+        if (arg1->code != -1) {
+            func_00013DD0(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC);
+            func_00013F4C(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC, arg1->code);
+            temp_a0 = temp_s0->pageMgr;
             ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
-            func_000084B0((s32) M2C_FIELD(temp_s0, void ***, (0x20 + LAYOUT_250_M12 + LAYOUT_271_M4)), (s32) arg0);
+            func_000084B0((s32) temp_s0->pageMgr, (s32) arg0);
         }
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00001478(void *arg0, void *arg1) {
-    s32 temp_s0;
+void func_00001478(void *arg0, void *arg1_) {
+    SuAppCtx *temp_s0;
+    SuEventArg *arg1 = (SuEventArg *)arg1_;
     void **temp_a0;
 
-    temp_s0 = D_000205B0;
+    temp_s0 = (SuAppCtx *)D_000205B0;
     if (temp_s0 != 0) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
-            func_00013DD0(M2C_FIELD(temp_s0, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1CC);
-            func_00013F4C(M2C_FIELD(temp_s0, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1CC, M2C_FIELD(arg1, s32 *, 0xC));
-            temp_a0 = M2C_FIELD(temp_s0, void ***, 0x20);
+        if (arg1->code != -1) {
+            func_00013DD0(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC);
+            func_00013F4C(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC, arg1->code);
+            temp_a0 = temp_s0->pageMgr;
             ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
-            func_0000819C((s32) M2C_FIELD(temp_s0, void ***, 0x20), (s32) arg0);
+            func_0000819C((s32) temp_s0->pageMgr, (s32) arg0);
         }
     }
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00001478(void *arg0, void *arg1) {
-    s32 temp_s0;
+void func_00001478(void *arg0, void *arg1_) {
+    SuAppCtx *temp_s0;
+    SuEventArg *arg1 = (SuEventArg *)arg1_;
     void **temp_a0;
 
-    temp_s0 = D_000205B0;
+    temp_s0 = (SuAppCtx *)D_000205B0;
     if (temp_s0 != 0) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
-            if (M2C_FIELD(temp_s0, s32 *, 0x58) >= 3) {
-                func_00013DD0(M2C_FIELD(temp_s0, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1CC);
-                func_00013F4C(M2C_FIELD(temp_s0, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1CC, M2C_FIELD(arg1, s32 *, 0xC));
-                temp_a0 = M2C_FIELD(temp_s0, void ***, 0x20);
+        if (arg1->code != -1) {
+            if (temp_s0->state >= 3) {
+                func_00013DD0(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC);
+                func_00013F4C(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC, arg1->code);
+                temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
-                func_0000819C((s32) M2C_FIELD(temp_s0, void ***, 0x20), (s32) arg0);
+                func_0000819C((s32) temp_s0->pageMgr, (s32) arg0);
             }
         }
     }

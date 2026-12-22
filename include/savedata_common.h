@@ -84,6 +84,31 @@ typedef struct SuSfoWrap {
     struct SfFile *file;
 } SuSfoWrap;
 
+typedef struct SuConfig8 {
+    s32 w[8];
+} SuConfig8;
+
+typedef struct SuEventArg {
+    u8 pad0[0xC];
+    s32 code;
+} SuEventArg;
+
+typedef struct SuAppCtx {
+#if FW_VERSION < 250
+    u8 pad0[0x20];
+#elif FW_VERSION < 271
+    u8 pad0[0x14];
+#else
+    u8 pad0[0x10];
+#endif
+    void **pageMgr;
+    u8 pad24[0x8];
+    s32 widgetMap;
+    s32 strMap;
+    u8 pad34[0x24];
+    s32 state;
+} SuAppCtx;
+
 typedef struct SuWidget {
     u8 pad0[0x10];
     u32 flags10;

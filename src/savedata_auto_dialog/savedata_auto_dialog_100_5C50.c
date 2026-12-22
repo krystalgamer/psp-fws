@@ -312,19 +312,20 @@ void func_0000456C(M2C_UNK arg0) {
 
 }
 
-void func_00006674(void *arg0, void *arg1) {
-    s32 temp_s0;
+void func_00006674(void *arg0, void *arg1_) {
+    SuAppCtx *temp_s0;
+    SuEventArg *arg1 = (SuEventArg *)arg1_;
     void **temp_a0;
 
-    temp_s0 = D_00020A20;
+    temp_s0 = (SuAppCtx *)D_00020A20;
     if (temp_s0 != 0) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
-            if (M2C_FIELD(temp_s0, s32 *, 0x58) >= 3) {
-                func_0000C6BC(M2C_FIELD(temp_s0, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1CC);
-                func_0000C82C(M2C_FIELD(temp_s0, s32 *, 0x2C), ((SuWidget *)(arg0))->unk1CC, M2C_FIELD(arg1, s32 *, 0xC));
-                temp_a0 = M2C_FIELD(temp_s0, void ***, 0x20);
+        if (arg1->code != -1) {
+            if (temp_s0->state >= 3) {
+                func_0000C6BC(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC);
+                func_0000C82C(temp_s0->widgetMap, ((SuWidget *)(arg0))->unk1CC, arg1->code);
+                temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
-                func_00005970((s32) M2C_FIELD(temp_s0, void ***, 0x20), (s32) arg0);
+                func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
             }
         }
     }
