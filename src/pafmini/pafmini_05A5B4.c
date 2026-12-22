@@ -136,7 +136,7 @@ s32 func_00042BA0(void) {
     return D_000E1090;
 }
 
-extern "C" void xb00042BAC(void *, void *) __asm__("func_00044560");
+extern "C" void func_00044560(void *, void *);
 
 extern "C" void func_00042BAC(char *self, s32 a1) {
     s32 pad[4];
@@ -153,12 +153,11 @@ extern "C" void func_00042BAC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x170, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
-    xb00042BAC(self + 0x1A0, t2);
+    func_00044560(self + 0x1A0, t2);
     __asm__("" : : "r"(pad)); /* stand-in */
     *(s32 *)(self + 0x1AC) = 0;
 }
 
-extern "C" void xb00042C58(void *, void *) __asm__("func_00044560");
 extern "C" void func_00042C58(char *self, s32 a1);
 
 extern "C" void func_00042C58(char *self, s32 a1) {
@@ -176,51 +175,47 @@ extern "C" void func_00042C58(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x170, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
-    xb00042C58(self + 0x1A0, t2);
+    func_00044560(self + 0x1A0, t2);
     *(s32 *)(self + 0x1AC) = 0;
 }
 
-extern "C" void s1_42D04(void *) __asm__("func_0004459C");
-extern "C" void s2_42D04(void *) __asm__("func_00044520");
+extern "C" void func_0004459C(void *);
+extern "C" void func_00044520(void *);
 
 extern "C" void func_00042D04(char *t) {
     *(void **)t = &D_000D7690;
-    s1_42D04(t + 0x1A0);
-    s2_42D04(t + 0x190);
-    s2_42D04(t + 0x180);
-    s2_42D04(t + 0x170);
-    s2_42D04(t + 0x160);
-    s2_42D04(t + 0x150);
+    func_0004459C(t + 0x1A0);
+    func_00044520(t + 0x190);
+    func_00044520(t + 0x180);
+    func_00044520(t + 0x170);
+    func_00044520(t + 0x160);
+    func_00044520(t + 0x150);
     ((void(*)(void *))func_000021EC)(t + 4);
 }
 
-extern "C" void s1_42D70(void *) __asm__("func_0004459C");
-extern "C" void s2_42D70(void *) __asm__("func_00044520");
 extern "C" void func_00042D70(char *t);
 
 extern "C" void func_00042D70(char *t) {
     *(void **)t = &D_000D7690;
-    s1_42D70(t + 0x1A0);
-    s2_42D70(t + 0x190);
-    s2_42D70(t + 0x180);
-    s2_42D70(t + 0x170);
-    s2_42D70(t + 0x160);
-    s2_42D70(t + 0x150);
+    func_0004459C(t + 0x1A0);
+    func_00044520(t + 0x190);
+    func_00044520(t + 0x180);
+    func_00044520(t + 0x170);
+    func_00044520(t + 0x160);
+    func_00044520(t + 0x150);
     ((void(*)(void *))func_000021EC)(t + 4);
 }
 
-extern "C" void s1_42DDC(void *) __asm__("func_0004459C");
-extern "C" void s2_42DDC(void *) __asm__("func_00044520");
 extern "C" void func_00042DDC(char *t);
 
 extern "C" void func_00042DDC(char *t) {
     *(void **)t = &D_000D7690;
-    s1_42DDC(t + 0x1A0);
-    s2_42DDC(t + 0x190);
-    s2_42DDC(t + 0x180);
-    s2_42DDC(t + 0x170);
-    s2_42DDC(t + 0x160);
-    s2_42DDC(t + 0x150);
+    func_0004459C(t + 0x1A0);
+    func_00044520(t + 0x190);
+    func_00044520(t + 0x180);
+    func_00044520(t + 0x170);
+    func_00044520(t + 0x160);
+    func_00044520(t + 0x150);
     ((void(*)(void *))func_000021EC)(t + 4);
     ::operator delete((void *)(t));
 }
@@ -518,7 +513,7 @@ int paf::PhHandler::IsCallBack(int id) {
 struct H_4604 { int a, b, c; };
 struct E_4604 { int a, b, c; unsigned char d; };
 struct V_4604 { E_4604 *d; int n; int cap; };
-extern "C" void gr_4604(V_4604 *, int) __asm__("func_000448F4");
+extern "C" void func_000448F4(V_4604 *, int);
 extern "C" void func_00044604(V_4604 *v, E_4604 *x);
 
 int paf::PhHandler::SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {

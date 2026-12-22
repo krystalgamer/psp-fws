@@ -1995,11 +1995,10 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00067424);
 
 struct E_751C { void *a; };
 struct V_751C { E_751C *d; int n; int cap; };
-extern "C" void gr_751C(V_751C *, int) __asm__("func_00050844");
 extern "C" void func_0006751C(V_751C *v, E_751C *x);
 
 extern "C" void func_0006751C(V_751C *v, E_751C *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_751C(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_00050844((V_00050844 *) v, v->cap + 10);
     E_751C *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -2083,8 +2082,8 @@ extern "C" void func_00050844(V_00050844 *a, int n) {
     a->cap = n;
 }
 
-extern "C" void c_50EC8(void *, void *) __asm__("func_00050EC8");
-extern "C" s32 c_Sema(char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" void func_00050EC8(void *, void *);
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
 extern "C" char D_000D7E50[], D_000D7E5C[];
 struct S_677D0 {
     char *vt;
@@ -2100,33 +2099,32 @@ extern "C" void func_000677D0(S_677D0 *self, s32 a1) {
     char t[16];
     func_000A4810(self, a1, 0x1000, 0);
     self->vt = (char *)&D_000D7E70;
-    c_50EC8(self->f8, t);
-    c_50EC8(self->f14, t);
+    func_00050EC8(self->f8, t);
+    func_00050EC8(self->f14, t);
     self->f20 = 0;
-    self->f24 = c_Sema(D_000D7E50, 0x100, 1, 1, 0);
+    self->f24 = sceKernelCreateSema(D_000D7E50, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
     func_000A46F8(self->f28, sp_, D_000D7E5C);
     self->f30 = 0;
 }
 
-extern "C" void x509A0x(S_677D0 *self, s32 a1) __asm__("func_000509A0");
-
-extern "C" void x509A0x(S_677D0 *self, s32 a1) {
+extern "C" void func_000509A0(void *self_, void *a1_) {
+    S_677D0 *self = (S_677D0 *) self_;
+    s32 a1 = (s32) a1_;
     char t[16];
     func_000A4810(self, a1, 0x1000, 0);
     self->vt = (char *)&D_000D7E70;
-    c_50EC8(self->f8, t);
-    c_50EC8(self->f14, t);
+    func_00050EC8(self->f8, t);
+    func_00050EC8(self->f14, t);
     self->f20 = 0;
-    self->f24 = c_Sema(D_000D7E50, 0x100, 1, 1, 0);
+    self->f24 = sceKernelCreateSema(D_000D7E50, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
     func_000A46F8(self->f28, sp_, D_000D7E5C);
     self->f30 = 0;
 }
 
-extern "C" s32 dF6(char *p) __asm__("func_00050A30");
-
-extern "C" s32 dF6(char *p) {
+extern "C" s32 func_00050A30(void *p_) {
+    char *p = (char *) p_;
     s32 *volatile sem = (s32 *)(p + 0x24);
     ((s32(*)(s32,s32,s32))sceKernelWaitSema)(*(s32 *)(p + 0x24), 1, 0);
     func_000A49CC(p);
@@ -2335,7 +2333,8 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00050DE8);
 struct N_00050EC8 { N_00050EC8 *a; N_00050EC8 *b; };
 struct H_00050EC8 { N_00050EC8 *a; N_00050EC8 *b; };
 
-extern "C" void func_00050EC8(H_00050EC8 *t) {
+extern "C" void func_00050EC8(void *t_, void *unused) {
+    H_00050EC8 *t = (H_00050EC8 *) t_;
     t->b = 0;
     t->a = (N_00050EC8 *) sce_paf_private_malloc2(0xC);
     t->a->a = t->a;
@@ -2394,24 +2393,21 @@ PafListIter<int> func_0005106C(PafList<int> *self, PafListIter<int> const &it) {
     return PafListIter<int>(next);
 }
 
-extern "C" void *const k_g1[] __asm__("D_000D7E70");
-extern "C" s32 hG1b(s32) __asm__("sceKernelDeleteSema");
 extern "C" void hG1d(char *) __asm__("_ZN14Class_000DAFE8D2Ev");
-extern "C" void dG1(char *p) __asm__("func_000510D4");
 
-extern "C" void dG1(char *p) {
-    *(const void *const **)p = k_g1;
+extern "C" void func_000510D4(void *p_) {
+    char *p = (char *) p_;
+    *(void **)p = &D_000D7E70;
     func_000A4750(p + 0x28);
-    hG1b(*(s32 *)(p + 0x24));
+    sceKernelDeleteSema(*(s32 *)(p + 0x24));
     func_00051184(p + 0x14);
     func_00051184(p + 8);
     hG1d(p);
 }
 
 extern "C" void i3_51128(void *) __asm__("_ZN14Class_000DAFE8D2Ev");
-extern "C" void i4_51128(void *arg0) __asm__("func_00051128");
 
-extern "C" void i4_51128(void *arg0) {
+extern "C" void func_00051128(void *arg0) {
     *(void **)arg0 = &D_000D7E70;
     func_000A4750((char *)arg0 + 0x28);
     sceKernelDeleteSema(*(s32 *)((char *)arg0 + 0x24));
@@ -2660,9 +2656,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7EFC);
 
 struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
 extern float D_000E1210, D_000E1214;
-extern "C" void pT_515D4(PT *t, int mode, float a, float b) __asm__("func_000515D4");
-
-extern "C" void pT_515D4(PT *t, int mode, float a, float b) {
+extern "C" void func_000515D4(paf::PhTimer *t_, int mode, float a, float b) {
+    PT *t = (PT *) t_;
     float f;
     int n;
     float mn = D_000E1210;
@@ -2873,11 +2868,10 @@ extern "C" float func_00051B20(void *, float x, float) {
     return (sce_paf_private_sinf((x - D_000D7EF0) * D_000D7EF4) + D_000D7EEC) * D_000D7EF0;
 }
 
-extern "C" float r1_51B94(void *, float, float) __asm__("func_000515C8");
 extern "C" float func_00051B94(char *t, float a, float b);
 
 extern "C" float func_00051B94(char *t, float a, float b) {
-    s32 n = (s32)r1_51B94(t, a, b);
+    s32 n = (s32)func_000515C8();
     float x = *(float *)(t + 0x10);
     for (; n > 0; n--) x = func_00051BF8(t, x, b);
     return x;

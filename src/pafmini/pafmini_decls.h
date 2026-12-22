@@ -6114,7 +6114,7 @@ void func_00047FC0(struct Unk_func_00047FC0_0 *arg0);
 void func_00048010(struct Unk_func_00048010_0 *arg0);
 void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg2);
 #if FW_VERSION == 100
-void func_000481B0(s32, void *);
+void *func_000481B0(s32, void *);
 #else
 M2C_UNK func_000481B0(s32);
 #endif
@@ -6230,8 +6230,13 @@ PafListIter<int> func_0005106C(PafList<int> *, PafListIter<int> const &);
 #else
 void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg2);
 #endif
+#if FW_VERSION == 100
+void func_000510D4(void *arg0);
+void func_00051128(void *arg0);
+#else
 void func_000510D4(struct Unk_func_000510D4_0 *arg0);
 void func_00051128(struct Unk_func_00051128_0 *arg0);
+#endif
 #if FW_VERSION == 100
 void func_00051184(s32);
 #else
@@ -9702,7 +9707,7 @@ extern void func_0008B328(void);
 #endif
 extern void sce_paf_private_snprintf(void);
 extern void func_000509A0(void *, void *);
-extern void func_00050A30(void *);
+extern s32 func_00050A30(void *);
 extern int func_0004B5D0(void *);
 extern void func_000C1D84(int, int, const u16 *, __builtin_va_list);
 extern u8 D_00138148[];

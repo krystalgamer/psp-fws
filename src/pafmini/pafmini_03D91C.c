@@ -701,24 +701,23 @@ void func_0001E1C8(struct Unk_func_0001E1C8_0 *arg0) {
 }
 
 struct S08_0001E1F4 { unsigned char b; char p[0x13]; int a; int c; int d; };
-extern "C" void g2_1E1F4(S08_0001E1F4 *, int, int) __asm__("func_0001E64C");
+extern "C" s32 func_0001E64C(void *, int, int);
 extern "C" void func_0001E1F4(S08_0001E1F4 *o, int x, int y);
 
 extern "C" void func_0001E1F4(S08_0001E1F4 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0001E1F4 *,int))func_0001E0BC)(o, x);
-    if (__builtin_expect(!o->b, 0)) g2_1E1F4(o, x, y);
+    if (__builtin_expect(!o->b, 0)) func_0001E64C(o, x, y);
 }
 
-extern "C" void g2_1E264(S08_0001E264 *, int, int) __asm__("func_0001E64C");
 extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
 
 extern "C" void func_0001E264(S08_0001E264 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0001E264 *,int))func_0001E0BC)(o, x);
-    if (__builtin_expect(!o->b, 0)) g2_1E264(o, x, y);
+    if (__builtin_expect(!o->b, 0)) func_0001E64C(o, x, y);
 }
 
 struct S08_0003EB28 { unsigned char b; char p[0x13]; int a; int c; int d; };
@@ -731,28 +730,26 @@ extern "C" void func_0003EB28_h(S08_0003EB28 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) func_0001E694(o, x, y);
 }
 
-extern "C" void g2_1E344(S08_0001E344 *, int, int) __asm__("func_0001E694");
 extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
 
 extern "C" void func_0001E344(S08_0001E344 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0001E344 *,int))func_0001E0BC)(o, x);
-    if (__builtin_expect(!o->b, 0)) g2_1E344(o, x, y);
+    if (__builtin_expect(!o->b, 0)) func_0001E694((S08_0003EB28 *) o, x, y);
 }
 
 struct S08_0003EC08 { unsigned char b; char p[0x13]; int a; int c; int d; };
-extern "C" void g2_3EC08(S08_0003EC08 *, int) __asm__("func_0001E788");
+extern "C" void func_0001E788(char *, const char **);
 extern "C" void func_0003EC08(S08_0003EC08 *o, int x);
 
 extern "C" void func_0003EC08(S08_0003EC08 *o, int x) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0003EC08 *,int))func_0001E0BC)(o, x);
-    if (__builtin_expect(!o->b, 0)) g2_3EC08(o, x);
+    if (__builtin_expect(!o->b, 0)) func_0001E788((char *) o, (const char **) x);
 }
 
-extern "C" void k2_3EC68(void *, s32) __asm__("func_0001E788");
 extern "C" void func_0003EC68(char *t, s32 a);
 
 extern "C" void func_0003EC68(char *t, s32 a) {
@@ -761,7 +758,7 @@ extern "C" void func_0003EC68(char *t, s32 a) {
     *(s32 *)(t + 0x14) = 0;
     p[1] = 0;
     ((void(*)(void *,s32))func_0001E0BC)(t, a);
-    if (*(u8 *)t == 0) k2_3EC68(t, a);
+    if (*(u8 *)t == 0) func_0001E788(t, (const char **) a);
 }
 
 void func_0003ECC8(struct Unk_func_0001E4F0_0 *arg0) {
@@ -810,31 +807,30 @@ extern "C" void func_0001E5F8(char *png, void *data, s32 len) {
 }
 
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
-extern "C" void cpng(void *, void *, void (*)(void)) __asm__("png_set_read_fn");
+extern "C" void png_set_read_fn(void *, void *, void *);
 
-extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
+extern "C" s32 func_0001E64C(void *o_, int x, int y) {
+    S0_1E64C *o = (S0_1E64C *) o_;
     o->a = x;
     o->c = y;
     o->b = 0;
-    cpng(o->png, &o->a, func_0001E56C);
+    png_set_read_fn(o->png, &o->a, (void *) func_0001E56C);
     s32 r = 1;
     o->flag = r;
     return r;
 }
 
 extern const char D_000D2004[];
-extern "C" void *fo1E788(const char *, const char *) __asm__("sce_paf_private_fopen");
-extern "C" s32 er1E788(s32) __asm__("func_000376A4");
-extern "C" void rf1E788(void *, void *, void *) __asm__("png_set_read_fn");
+extern "C" s32 func_000376A4(s32);
 
 extern "C" void func_0001E694(S08_0003EB28 *self, int pathArg, int offset) {
     char *o = (char *) self;
     const char **path = (const char **) pathArg;
     const char *name = *path;
-    void *fp = fo1E788(name, D_000D2004);
+    void *fp = sce_paf_private_fopen(name, D_000D2004);
     *(void **) (o + 0x20) = fp;
     if (fp == 0) {
-        er1E788(5);
+        func_000376A4(5);
         s32 one = 1;
         *(u8 *) o = one;
         png_destroy_read_struct(o + 4, o + 8, o + 0xC);
@@ -843,22 +839,22 @@ extern "C" void func_0001E694(S08_0003EB28 *self, int pathArg, int offset) {
     if (offset != 0) {
         sce_paf_private_fseek((s32) fp, offset, 0);
     }
-    rf1E788(*(void **) (o + 4), *(void **) (o + 0x20), (void *) func_0001E5F8);
+    png_set_read_fn(*(void **) (o + 4), *(void **) (o + 0x20), (void *) func_0001E5F8);
     o[0x10] = 1;
 }
 
 extern "C" void func_0001E788(char *o, const char **path) {
     const char *name = *path;
-    void *fp = fo1E788(name, D_000D2004);
+    void *fp = sce_paf_private_fopen(name, D_000D2004);
     *(void **) (o + 0x20) = fp;
     if (fp == 0) {
-        er1E788(5);
+        func_000376A4(5);
         s32 one = 1;
         *(u8 *) o = one;
         png_destroy_read_struct(o + 4, o + 8, o + 0xC);
         return;
     }
-    rf1E788(*(void **) (o + 4), fp, (void *) func_0001E5F8);
+    png_set_read_fn(*(void **) (o + 4), fp, (void *) func_0001E5F8);
     o[0x10] = 1;
 }
 

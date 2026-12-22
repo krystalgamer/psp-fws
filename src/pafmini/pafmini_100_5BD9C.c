@@ -61,13 +61,11 @@ extern "C" void func_00044560(H_00044560 *t) {
     t->a->b = t->a;
 }
 
-extern "C" const u32 x4459Cv __asm__("D_000D7F58");
-
 extern "C" void func_0004459C(char **self) {
     char *head = self[0];
     char *n = *(char **)(head + 4);
     while (n != head) {
-        *(const u32 **)(n + 0xC) = &x4459Cv;
+        *(const void **)(n + 0xC) = &D_000D7F58;
         char *next = *(char **)(n + 4);
         sce_paf_private_free2(n);
         n = next;
@@ -319,14 +317,14 @@ extern "C" void func_00044E40(void *self, void *parent, void *a2, void *a3, s32 
     init_MsgDlg_44E40((MsgDlg_44E40 *)self, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
 }
 
-extern "C" void r48020(char *) __asm__("func_00048020");
-extern "C" void r47FD0(char *) __asm__("func_00047FD0");
+extern "C" void func_00048020(void *);
+extern "C" void func_00047FD0(void *);
 
 extern "C" void func_00045088(char *o) {
     void (*cb)(void *) = *(void (**)(void *)) (o + 0xE0);
     if (__builtin_expect(cb != 0, 0)) cb(*(void **) (o + 0xF4));
-    r48020(o + 0xC8);
-    r47FD0(o + 0xB8);
+    func_00048020(o + 0xC8);
+    func_00047FD0(o + 0xB8);
     ((void(*)(char *))func_0000A8F8)(o + 0xAC);
     ((void(*)(char *))func_0000A8F8)(o + 0xA0);
 }
@@ -334,8 +332,8 @@ extern "C" void func_00045088(char *o) {
 extern "C" void func_00045110(char *o) {
     void (*cb)(void *) = *(void (**)(void *)) (o + 0xE0);
     if (__builtin_expect(cb != 0, 0)) cb(*(void **) (o + 0xF4));
-    r48020(o + 0xC8);
-    r47FD0(o + 0xB8);
+    func_00048020(o + 0xC8);
+    func_00047FD0(o + 0xB8);
     ((void(*)(char *))func_0000A8F8)(o + 0xAC);
     ((void(*)(char *))func_0000A8F8)(o + 0xA0);
 }
@@ -364,9 +362,7 @@ extern "C" s32 func_00045198(char *self_, s32 target) {
 INCLUDE_ASM("nonmatchings/pafmini_100_5BD9C", func_00045198);
 #endif
 
-struct T_000451D8; struct W_000451D8;
-extern "C" void func_000451D8_s92(char *o, void *a) __asm__("func_000451D8");
-extern "C" void func_000451D8_s92(char *o, void *a) { ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(0, *(float *)(*(char **)(o + 0xEC) + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(func_00046540), (void *)(a)); }
+extern "C" int func_000451D8(void *o_, void *a) { char *o = (char *) o_; return ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(0, *(float *)(*(char **)(o + 0xEC) + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(func_00046540), (void *)(a)); }
 
 #if FW_VERSION == 100
 struct Cfg_4520C { u8 pad[0x44]; float unk44; };
@@ -685,15 +681,14 @@ extern "C" void func_0005D0E4(paf::PhWidget *w, paf::PhTimer *t, int id, void *s
 INCLUDE_ASM("nonmatchings/pafmini_100_5BD9C", func_0005D0E4);
 #endif
 
-struct T_x45D94; struct W_x45D94;
-extern "C" void cb45D94x(W_x45D94 *, T_x45D94 *, int, void *) __asm__("func_00045E0C");
+extern "C" void func_00045E0C(void *o, int a, int b, char *d);
 extern "C" void func_00045D94(void *w, int, int, char *o);
 
 extern "C" void func_00045D94(void *w, int, int, char *o) {
     ((paf::PhWidget *)(*(void **)(o + 0x84)))->ShowFade(*(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     ((paf::PhWidget *)(w))->SetTimeout(1, 0.0f, 0, 0);
     char *q = *(char **)(o + 0xEC);
-    ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cb45D94x), (void *)(o));
+    ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(func_00045E0C), (void *)(o));
 }
 
 struct T_00045E0C; struct W_00045E0C;
@@ -1678,7 +1673,8 @@ void func_00047FC0(struct Unk_func_00047FC0_0 *arg0) {
 
 struct S_00047FD0 { void *p; s32 n; };
 
-extern "C" void func_00047FD0(S_00047FD0 *t) {
+extern "C" void func_00047FD0(void *t_) {
+    S_00047FD0 *t = (S_00047FD0 *) t_;
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
@@ -1694,7 +1690,8 @@ void func_00048010(struct Unk_func_00048010_0 *arg0) {
 
 struct S_00048020 { void *p; s32 n; };
 
-extern "C" void func_00048020(S_00048020 *t) {
+extern "C" void func_00048020(void *t_) {
+    S_00048020 *t = (S_00048020 *) t_;
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
@@ -1720,11 +1717,11 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
 
 struct E_80C8 { void *a; };
 struct V_80C8 { E_80C8 *d; int n; int cap; };
-extern "C" void gr_80C8(V_80C8 *, int) __asm__("func_000482CC");
+extern "C" void func_000482CC(void *, int);
 extern "C" void func_000480C8(V_80C8 *v, E_80C8 *x);
 
 extern "C" void func_000480C8(V_80C8 *v, E_80C8 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_80C8(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000482CC(v, v->cap + 10);
     E_80C8 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -1732,20 +1729,21 @@ extern "C" void func_000480C8(V_80C8 *v, E_80C8 *x) {
 
 struct E_813C { void *a; };
 struct V_813C { E_813C *d; int n; int cap; };
-extern "C" void gr_813C(V_813C *, int) __asm__("func_0004838C");
+extern "C" void func_0004838C(void *, int);
 extern "C" void func_0004813C(V_813C *v, E_813C *x);
 
 extern "C" void func_0004813C(V_813C *v, E_813C *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_813C(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0004838C(v, v->cap + 10);
     E_813C *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
 }
 
 struct Ss_81B0 { char *d; int n; };
-extern "C" Ss_81B0 *fz_81B0(Ss_81B0 *t, Ss_81B0 *o) __asm__("func_000481B0");
 
-extern "C" Ss_81B0 *fz_81B0(Ss_81B0 *t, Ss_81B0 *o) {
+extern "C" void *func_000481B0(s32 t_, void *o_) {
+    Ss_81B0 *t = (Ss_81B0 *) t_;
+    Ss_81B0 *o = (Ss_81B0 *) o_;
     if (t->d != (char*)&D_000E6034) sce_paf_private_free2(t->d);
     int n = o->n;
     if (n == 0) {
@@ -1778,7 +1776,8 @@ extern "C" void func_0004824C(H_0004824C *t, s32 *s) {
 
 struct V_000482CC { void **d; int n; int cap; };
 
-extern "C" void func_000482CC(V_000482CC *a, int n) {
+extern "C" void func_000482CC(void *a_, int n) {
+    V_000482CC *a = (V_000482CC *) a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1806,7 +1805,8 @@ extern "C" void func_000482CC(V_000482CC *a, int n) {
 
 struct V_0004838C { void **d; int n; int cap; };
 
-extern "C" void func_0004838C(V_0004838C *a, int n) {
+extern "C" void func_0004838C(void *a_, int n) {
+    V_0004838C *a = (V_0004838C *) a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
