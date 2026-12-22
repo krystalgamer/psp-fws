@@ -57,3 +57,4 @@ func_0001B280 = _ZN13PhAsyncLoader4WhenEPFvPS_iiEi;
 func_0001D298 = _ZN8PhViewer9CloseZoomEv;
 func_00007000 = _ZN10PhNodeList2AtEj;
 _ZN14Class_000250D08LoadExifEv = func_0001FD28;
+func_0001A430 = _ZN12PhOrientItem7GetSizeEv;

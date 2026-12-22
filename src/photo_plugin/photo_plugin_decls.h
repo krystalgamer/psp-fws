@@ -2187,7 +2187,7 @@ public:
     s32 unk24;
     u16 orient;                     /* +0x28 */
     u16 GetOrient();
-    paf::ImageExtent GetSize() __asm__("func_0001A430");
+    paf::ImageExtent GetSize();
 };
 /* the loader state reached through +0x54 -> +0x14: the map once loaded (real class unknown) */
 struct PhLoadState {

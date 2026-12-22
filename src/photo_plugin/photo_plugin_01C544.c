@@ -302,14 +302,12 @@ void func_0001D1F4(PhSortOwner *o) {
 }
 
 // symbol: func_0001EF68
-Str_0000389C PhMid(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
-
 /* (folder number, file number) parsed from the names */
 PhSortKey func_0001EF68(void *o) {
     PhSortItem *it = (PhSortItem *) o;
     Str_0000389C dir = it->Parent()->GetName();
-    Str_0000389C a = PhMid(&dir, dir.len - 0x15, 3);
-    Str_0000389C b = PhMid(&it->GetName(), 4, 4);
+    Str_0000389C a = PhSub(&dir, dir.len - 0x15, 3);
+    Str_0000389C b = PhSub(&it->GetName(), 4, 4);
 
     return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
 }
