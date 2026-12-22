@@ -983,7 +983,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_000651A4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" vec4 _Z6clamp4RK4vec4ff(const vec4 &, float, float);
 struct PhNumSpin_7D0C8 {
     u8 p0[0x210];
     vec4 f210;
@@ -995,7 +994,7 @@ struct PhNumSpin_7D0C8 {
 struct Kf_6152C { float v; };
 extern "C" const Kf_6152C D_00105DA8 = {1.0f};
 extern "C" void func_0007D0C8(PhNumSpin_7D0C8 *self, const vec4 &col) {
-    self->f210 = _Z6clamp4RK4vec4ff(col, 0.0f, D_00105DA8.v);
+    self->f210 = clamp4(col, 0.0f, D_00105DA8.v);
     if (self->f332 != 0) {
         for (s32 i = 0; i < 10; i++) {
             func_0004A6D8(self->f68C[i], 0, (s32) &col);

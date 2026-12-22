@@ -4326,10 +4326,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008F64);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_000FE1D0C1EPci(void *, void *, void *);
-extern "C" void _ZN14Class_000FE128C1EPci(void *, void *, void *);
-extern "C" void _ZN14Class_000FE160C1EPci(void *, void *, void *);
-extern "C" void _ZN14Class_000FE198C1EPci(void *, void *, void *);
 extern "C" s32 func_0000BBF8(s32, s32 *);
 extern "C" void func_0000A164(s32 *, s32, s32);
 
@@ -4363,22 +4359,22 @@ extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
         t = (s32)paf::PhScene::WidgetType();
         if (__builtin_expect(w->GetWidgetType() == t, 1)) {
             obj = PSJSObject::operator new(0x30);
-            _ZN14Class_000FE1D0C1EPci(obj, self, key);
+            ::new (obj) Class_000FE1D0((char *)self, (int)key);
         } else {
             t = (s32)paf::PhButton::WidgetType();
             if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                 obj = PSJSObject::operator new(0x48);
-                _ZN14Class_000FE128C1EPci(obj, self, key);
+                ::new (obj) Class_000FE128((char *)self, (int)key);
             } else {
                 t = (s32)paf::PhPlane::WidgetType();
                 if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                     obj = PSJSObject::operator new(0x2C);
-                    _ZN14Class_000FE160C1EPci(obj, self, key);
+                    ::new (obj) Class_000FE160((char *)self, (int)key);
                 } else {
                     t = paf::PhWidget::WidgetType();
                     if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                         obj = PSJSObject::operator new(0x28);
-                        _ZN14Class_000FE198C1EPci(obj, self, key);
+                        ::new (obj) Class_000FE198((char *)self, (int)key);
                     } else {
                         goto ret_undef;
                     }
@@ -4446,8 +4442,6 @@ struct Self_90C0 {
     u8 map[0x10];
 };
 
-extern "C" void _ZN14Class_000FDDA0C1EPcPi(void *, void *, void *);
-
 static inline MapIt_90C0 find_90C0(void *map, s32 *key) {
     MapIt_90C0 ret;
     ((void (*)(MapIt_90C0 *, void *, s32 *))func_0000ABA0)(&ret, map, key);
@@ -4471,7 +4465,7 @@ extern "C" Val_90C0 func_000090C0(Self_90C0 *self, s32 key) {
         {
             RCPtr_90C0 tmp;
             ((void (*)(RCPtr_90C0 *, RCPtr_90C0 *))func_0000A8D8)(&tmp, &rc);
-            _ZN14Class_000FDDA0C1EPcPi(obj, self, &tmp);
+            ::new (obj) Class_000FDDA0((char *)self, (int *)&tmp);
         }
         PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx), (PSJSObject *)(obj));
         *((PSJSValue *(*)(void *, void *))func_0000BBF8)(self->map, &key) = impl;

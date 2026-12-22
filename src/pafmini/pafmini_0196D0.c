@@ -2485,7 +2485,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C128);
 #if FW_VERSION == 100
 extern "C" {
 void func_000376A4(s32);
-void _ZN14Class_000D1FB0C1Ev(void *);
 extern u8 D_000D1F40[];
 }
 
@@ -2495,7 +2494,7 @@ struct BmpDec_1C1F4 {
 };
 struct PngDec_1C1F4 {
     u8 pad[0xC];
-    PngDec_1C1F4() { _ZN14Class_000D1FB0C1Ev(this); }
+    PngDec_1C1F4() { new (this) Class_000D1FB0(); }
 };
 
 extern "C" Decoder_1C128 *func_0001C1F4(s32 stream, s32 size, s32 fmt) {

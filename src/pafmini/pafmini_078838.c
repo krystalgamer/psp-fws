@@ -93,7 +93,8 @@ struct PhList_SS {
     Vec_SS<Vec_SS<Item_SS *> > rows;
 };
 
-extern "C" s32 _ZN3paf6PhList12SetShowStateEii(PhList_SS *self, s32 a1, s32 a2) {
+int paf::PhList::SetShowState(int a1, int a2) {
+    PhList_SS *self = (PhList_SS *)this;
     s32 ret = 0;
     s32 col = a1 & 0xFFFF;
     u32 row = ((u32)a1 >> 16) % (u32)(self->f33C + 1);
@@ -805,22 +806,10 @@ INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060BA0);
 #endif
 
 #if FW_VERSION == 100
-struct Vec4_60D24 {
-    float x, y, z, w;
-    Vec4_60D24() {}
-    Vec4_60D24(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
-};
-
-extern "C" Vec4_60D24 _ZplRK4vec4S1_(const Vec4_60D24 &, const Vec4_60D24 &);
-
-static inline Vec4_60D24 operator+(const Vec4_60D24 &a, const Vec4_60D24 &b) {
-    return _ZplRK4vec4S1_(a, b);
-}
-
 struct Prim_60D24 {
     u8 pad[0xC0];
-    void SetStyle(s32 id, const Vec4_60D24 &v) {
-        ((paf::PhSPrim *)(this))->SetStyle(id, *(const vec4 *)(&v));
+    void SetStyle(s32 id, const vec4 &v) {
+        ((paf::PhSPrim *)(this))->SetStyle(id, v);
     }
 };
 
@@ -864,19 +853,19 @@ extern "C" void func_00060D24(void *arg0) {
         bot = -top;
     }
     {
-        Vec4_60D24 v0 = Vec4_60D24(x, top, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f);
+        vec4 v0 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
         self->prim[0].SetStyle(0x10, v0);
     }
     {
-        Vec4_60D24 v1 = Vec4_60D24(x, top, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f) + Vec4_60D24(3.0f, -3.0f, 0.0f, 1.0f);
+        vec4 v1 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
         self->prim[1].SetStyle(0x10, v1);
     }
     {
-        Vec4_60D24 v2 = Vec4_60D24(x, bot, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f);
+        vec4 v2 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
         self->prim[2].SetStyle(0x10, v2);
     }
     {
-        Vec4_60D24 v3 = Vec4_60D24(x, bot, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f) + Vec4_60D24(3.0f, -3.0f, 0.0f, 1.0f);
+        vec4 v3 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
         self->prim[3].SetStyle(0x10, v3);
     }
 }

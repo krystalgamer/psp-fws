@@ -3841,7 +3841,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEF30);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEF60);
 
-int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
+bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
     PafMapRef it(0);
     PafMapRef tmp;
 
@@ -3872,7 +3872,7 @@ int PSJSObject::DelAttr(psjsname const &name) {
 }
 #endif
 
-int PSJSObject::GetAttr(int i, PSJSValue *out) const {
+bool PSJSObject::GetAttr(int i, PSJSValue *out) const {
     psjsstring s(i);
     unsigned short const *str = s.c_str();
     psjsname n(context, str);
@@ -3965,10 +3965,9 @@ extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, void *out
 #if FW_VERSION == 100
 extern "C" int func_000305F0(const PSJSValue *, int *, float *);
 extern "C" int func_0002EED4(psjsstring *, psjsstring *);
-extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, int);
 
 extern "C" int func_0002B814(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
-    int found = 0;
+    bool found = false;
     if (argc > 0) {
         PSJSObject *obj = self.GetObject();
         PSJSValue *protoPtr = &obj->proto;
@@ -4014,7 +4013,7 @@ extern "C" int func_0002B814(const PSJSContext &ctx, const PSJSValue &self, int,
         }
         *protoPtr = savedProto;
     }
-    ret = ((PSJSValueImpl *(*)(const PSJSContext &, int))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb)(ctx, found);
+    ret = PSJSValueImpl::NewFromPool(ctx, found);
     return 1;
 }
 #else

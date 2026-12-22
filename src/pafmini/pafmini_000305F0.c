@@ -634,7 +634,11 @@ extern "C" int func_00031DD0(I_31DD0 **p, const unsigned short *cls) {
     return 0;
 }
 
+#if FW_VERSION == 100
+bool PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *out) const {
+#else
 int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *out) const {
+#endif
     PSJSValueImpl *v = impl;
 
     if (v != 0 && v->type == 9) {

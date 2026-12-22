@@ -4304,11 +4304,6 @@ struct Val_DBD69B7B {
     Val_DBD69B7B(PSJSValueImpl_DBD69B7B *x) : p(x) { if (p) p->refcnt++; }
     ~Val_DBD69B7B() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
 };
-struct Name_DBD69B7B {
-    void *p;
-    Name_DBD69B7B(const void *ctx, const u16 *s, s32 len) { ((void (*)(void *, const void *, const u16 *, s32))_ZN8psjsnameC1ERK11PSJSContextPKti)(this, ctx, s, len); }
-    ~Name_DBD69B7B() { if (p) ((void (*)(void *))_ZN13psjsname_impl6DecRefEv)(p); }
-};
 struct Entry_DBD69B7B {
     const u16 *name;
     s32 len;
@@ -4320,7 +4315,7 @@ extern "C" void _ZN9PSJSValue7SetAttrERK8psjsnameRKS_(void *, const void *, cons
 extern "C" void scePaf_DBD69B7B(const void *ctx, void *obj, const Entry_DBD69B7B *tbl) {
     for (s32 i = 0; tbl[i].name != 0 && tbl[i].fn != 0; i++) {
         Val_DBD69B7B val(((PSJSValueImpl_DBD69B7B *(*)(const void *, void *, u8))func_0001B4D0)(ctx, tbl[i].fn, tbl[i].b0C));
-        Name_DBD69B7B nm(ctx, tbl[i].name, tbl[i].len);
+        psjsname nm(*(const PSJSContext *)ctx, tbl[i].name, tbl[i].len);
         ((void (*)(void *, const void *, const void *))_ZN9PSJSValue7SetAttrERK8psjsnameRKS_)(obj, &nm, &val);
     }
 }

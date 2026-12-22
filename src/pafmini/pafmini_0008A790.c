@@ -536,7 +536,6 @@ extern "C" Mat4Ortho func_0008C9C4(float l, float r, float b, float t, float n, 
 
 #if FW_VERSION == 100
 extern "C" {
-vec4 _ZmiRK4vec4S1_(const vec4 &, const vec4 &);
 vec4 func_0008A790(const vec4 &);
 vec4 func_0008A700(const vec4 &, const vec4 &);
 }
@@ -551,7 +550,7 @@ struct Mat4LookAt {
 };
 
 extern "C" Mat4LookAt func_0008CA74(vec4 const &eye, vec4 const &at, vec4 const &up) {
-    vec4 z = func_0008A790(_ZmiRK4vec4S1_(at, eye));
+    vec4 z = func_0008A790(at - eye);
     vec4 u = func_0008A790(up);
     vec4 x = func_0008A790(func_0008A700(z, u));
     u = func_0008A700(x, z);

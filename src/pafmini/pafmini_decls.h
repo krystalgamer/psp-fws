@@ -3300,11 +3300,12 @@ public:
 #if FW_VERSION == 100
     bool ToBool() const;
     int ToInt32() const;
+    bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
 #else
     void ToBool() const;
     void ToInt32() const;
-#endif
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+#endif
     int IsClass(unsigned short const*) const;
     float ToFloat() const;
 #if FW_VERSION == 282
@@ -3342,11 +3343,15 @@ public:
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
 #endif
+#if FW_VERSION == 100
+    virtual bool GetAttr(psjsname const&, PSJSValue*) const;
+#else
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
+#endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
 #if FW_VERSION == 100
     virtual void DelAttr(psjsname const&);
-    virtual int GetAttr(int, PSJSValue*) const;
+    virtual bool GetAttr(int, PSJSValue*) const;
     virtual void SetAttr(int, PSJSValue const&);
     virtual void DelAttr(int);
 #else
@@ -3672,7 +3677,7 @@ public:
     void FocusIn(float);
     int Redraw(int);
     int SetArrowAlpha(float, float, float);
-    int ArrowMove(vec4 const&, float, float);
+    void ArrowMove(vec4 const&, float, float);
     void DeleteItem(int, float);
     void DeleteItem_timer(int);
     void InsertItem(int);
@@ -3769,6 +3774,7 @@ public:
     psjsstring_impl *impl;
     static void operator delete(void *p) { func_0002EFD4((s32) p); }
 };
+
 class psjsname {
 public:
     psjsname() {}
@@ -5119,7 +5125,6 @@ void _ZN10psjsvectorC1EjPfPNS_12ELEMENT_TYPEE(void);
 void _ZN11PSJSContextC1ERKS_(void);
 void _ZN11PSJSContextC1Ev(void);
 void _ZN11PSJSContextD1Ev(void);
-void _ZN13psjsname_impl6DecRefEv(void);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
@@ -6634,6 +6639,8 @@ void func_0006B418(void *, vec4 const &, float, float);
 void func_0006B448(void *, vec4 const &, float, float);
 void func_0006B610(void *, vec4 const &, float, float, int);
 extern "C++" vec4 operator-(vec4 const &, vec4 const &);
+extern "C++" vec4 operator/(vec4 const &, float);
+extern "C++" vec4 clamp4(vec4 const &, float, float);
 #endif
 #ifdef __cplusplus
 void func_0006B478(void *, vec4 const &, float, float);

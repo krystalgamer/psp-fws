@@ -1648,7 +1648,8 @@ struct SPrim_SP {
     Tex_SP *tex64;
 };
 
-extern "C" s32 _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(SPrim_SP *self, const paf::PhWidget *w, s32 scrW, s32 scrH, const vec4 &inCol) {
+int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 &inCol) {
+    SPrim_SP *self = (SPrim_SP *)this;
     if (!self->b0C) {
         return 1;
     }
@@ -1792,7 +1793,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DEDC);
 #if FW_VERSION == 100
 extern "C" {
 void sceKernelDcacheWritebackAll(void);
-vec4 _ZdvRK4vec4f(const vec4 &, float);
 }
 
 struct Tex_3DF18 {
@@ -1854,7 +1854,7 @@ extern "C" s32 func_0003DF18(Prim_3DF18 *self, Ctx_3DF18 *ctx) {
         sz.x = sz.y;
         sz.y = t;
     }
-    vec4 half = _ZdvRK4vec4f(sz, 2.0f);
+    vec4 half = sz / 2.0f;
     vec4 border;
     border.x = 0.0f;
     border.y = 0.0f;
