@@ -1087,8 +1087,9 @@ public:
 };
 }
 namespace paf {
-class PhModel {
+class PhModel : public PhWidget {
 public:
+    PhModel(PhWidget *parent, PhAppear *appear);
     s32 WidgetType();
     void GetMotionCount() const;
     void GetCurrentMotion() const;
@@ -1103,6 +1104,8 @@ public:
     void SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const&, int);
     void GetTextureImage(paf::SurfaceRCPtr<paf::Surface>&, int) const;
     void SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const&, int, float);
+    s32 unk330;
+    s32 unk334;
     void GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>&, int) const;
 };
 }
@@ -1130,6 +1133,7 @@ namespace paf {
 #endif
 class PhXmList : public PhWidget {
 public:
+    virtual ~PhXmList();
     s32 WidgetType();
     s32 SetItemType(int, int);
     void DeleteItem_timer(int);

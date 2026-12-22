@@ -4552,6 +4552,7 @@ namespace paf {
 #endif
 class PhXmList : public PhWidget {
 public:
+    virtual ~PhXmList();
     s32 WidgetType();
     s32 SetItemType(int, int);
     s32 SetItemNum(int);
