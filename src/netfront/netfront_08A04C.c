@@ -3415,7 +3415,7 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BB6A0);
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BB7CC);
 
 s32 func_000BB80C(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(((*M2C_FIELD(M2C_FIELD(arg0, void **, 0x4D0), s32 **, 0xC) * 0xC) + arg0), void **, 0xA8), s32 *, 8);
+    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unk4D0))->unk0C * 0xC) + arg0)))->unkA8))->unk08;
 }
 
 s32 func_000BB834(struct Unk_func_000BB834_0 *arg0) {
@@ -3423,7 +3423,7 @@ s32 func_000BB834(struct Unk_func_000BB834_0 *arg0) {
 }
 
 s32 func_000BB844(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(((*M2C_FIELD(M2C_FIELD(arg0, void **, 0x4D0), s32 **, 0xC) * 0xC) + arg0), void **, 0xA8), s32 *, 0xC);
+    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unk4D0))->unk0C * 0xC) + arg0)))->unkA8))->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BB86C);
@@ -3435,7 +3435,7 @@ s32 func_000BB9D8(struct Unk_func_00022BE8_0 *arg0) {
 }
 
 void func_000BB9E8(void *arg0, s32 arg1) {
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(((func_000BB9D8(arg0) * 0xC) + arg0), void **, 0xA8), void **, 0xC), s32 *, 4) = arg1;
+    ((NfWwwObj *)((void *)((NfWwwObj *)((void *)((NfWwwObj *)(((func_000BB9D8(arg0) * 0xC) + arg0)))->unkA8))->unk0C))->unk04 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BBA34);
