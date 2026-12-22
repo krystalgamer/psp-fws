@@ -4648,7 +4648,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009350);
 extern "C" s32 func_00009F68(s32 *a) {
     s32 r = func_0001ED90((s32)a + 0xE8);
     if (a[0xF0 / 4] == 0) {
-        void *p = (void *)_Znwj(0x40);
+        void *p = (void *)(s32)::operator new(0x40);
         func_0000FFCC(p, 0x44, 0xA000);
         a[0xF0 / 4] = (s32)p;
     }

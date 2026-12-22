@@ -586,7 +586,7 @@ extern "C" void func_0000F5D8(void **arg0) {
         temp_s0 = *arg0;
         if (__builtin_expect(temp_s0 != NULL, 0)) {
             func_0000F5B0(temp_s0);
-            _ZdlPv(temp_s0);
+            ::operator delete((void *)(temp_s0));
         }
     } else {
         sceKernelSignalSema(D_001A4E2C, 1);

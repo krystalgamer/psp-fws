@@ -2053,7 +2053,7 @@ extern "C" void func_000E1D8C(char *self) {
     func_000CE0A8(*(s32 *)(self + 0x384));
     *(char **)(self + 0x348) = (char *)&D_0016EE58;
     _ZN3paf8PhWidgetD2Ev((s32)self);
-    _ZdlPv(self);
+    ::operator delete((void *)(self));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1D8C);

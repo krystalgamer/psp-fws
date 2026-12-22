@@ -2113,7 +2113,7 @@ extern "C" void func_0003E69C(void *arg0) {
         }
     }
     *(M2C_UNK **) arg0 = &D_000D7588;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E69C);
@@ -2156,7 +2156,7 @@ extern "C" void func_0003E77C(void *arg0) {
         }
     }
     *(M2C_UNK **) arg0 = &D_000D7588;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E77C);
@@ -2301,7 +2301,7 @@ extern const char D_000D7598[];
 extern "C" void func_0003EA60(void) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x330);
+    temp_v0 = (s32)::operator new(0x330);
     new ((void *)temp_v0) paf::PhWidget((paf::PhWidget *)0, (paf::PhAppear *)0);
     D_000E1784 = temp_v0;
     func_00002464(temp_v0 + 4, D_000D7598);
@@ -3342,7 +3342,7 @@ extern "C" void func_00040148(char *t) {
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
     j1_40148(t + 0x1B4);
     j2_40148(t);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040148);

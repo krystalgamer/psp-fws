@@ -421,7 +421,7 @@ extern "C" void func_0006D418(void *arg0) {
             ((void (*)(void *)) vt[1])(temp_v1);
         }
     }
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8000);
@@ -579,7 +579,7 @@ extern "C" void func_00056C88(char *t) {
     func_00057360(t + 0x460);
     ((void(*)(void *))func_000566A8)(t + 0x420);
     m5_56C88(t);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {

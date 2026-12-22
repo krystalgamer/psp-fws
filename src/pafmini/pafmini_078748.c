@@ -177,7 +177,7 @@ struct PhSText_788F8 {
     u8 p0[0xC];
     bool f0C;
     u8 pD[0x190 - 0xD];
-    static void *operator new(u32 sz) { return (void *)_Znwj(sz); }
+    static void *operator new(u32 sz) { return (void *)(s32)::operator new(sz); }
     PhSText_788F8(void *sr, s32 a) { func_0006075C(this, sr, a); }
 };
 

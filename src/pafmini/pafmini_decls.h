@@ -5275,10 +5275,6 @@ void _ZNK9PSJSValue8ToNumberERK11PSJSContext(void);
 void _ZNK9PSJSValue8ToStringEv(void);
 void _ZNK9PSJSValue8ToUint32Ev(void);
 void _ZTV9PSJSError(void);
-void _ZdaPv(void);
-M2C_UNK _ZdlPv(void *arg0);
-void _Znaj(void);
-s32 _Znwj(M2C_UNK arg0);
 #ifdef __cplusplus
 M2C_UNK __checkUpdate(...);
 #endif

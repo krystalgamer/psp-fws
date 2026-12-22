@@ -298,7 +298,7 @@ extern "C" s32 func_000F6C54(paf::PhXmList *self, s32 a1, s32 a2) {
     self->itemCount = a1 + a2 + 1;
     PafListHead_F6C54 *lst = (PafListHead_F6C54 *)((u8 *)self + 0x390);
     for (s32 i = lst->count; i < self->itemCount; i++) {
-        void *item = (void *) _Znwj(0x340);
+        void *item = (void *) (s32)::operator new(0x340);
         new (item) paf::PhXmItem(*(paf::PhWidget **)((u8 *)self + 0x354), 0);
         void *tmp = item;
         func_000FC194(lst, &tmp);

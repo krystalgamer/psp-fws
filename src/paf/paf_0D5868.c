@@ -30,7 +30,7 @@ void h0D5868(void *arg0) {
     func_000D58C4(arg0 + 0x14);
     func_000D58C4(arg0 + 8);
     _ZN14Class_0019D238D2Ev(arg0);
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #endif
 

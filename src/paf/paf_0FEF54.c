@@ -1619,7 +1619,7 @@ extern "C" s32 func_0010189C(s32 argsize, void *argp) {
         }
     }
     func_00101718(self);
-    _ZdlPv(self);
+    ::operator delete((void *)(self));
     sceKernelExitDeleteThread(0);
     return 0;
 }

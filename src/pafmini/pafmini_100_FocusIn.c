@@ -2176,7 +2176,7 @@ extern "C" void func_0008CAB4(Dm_8CAB4 *self) {
     dtor_8CAB4(&self->a, &self->a.surf);
     self->vt = &D_000D80D8;
     self->vt8 = &D_000D1930;
-    _ZdlPv((s32) self);
+    ::operator delete((void *)((s32) self));
 }
 
 struct V_0008CC08 { void **vt; char pad[0xB64 - 4]; s32 x; };
@@ -2815,7 +2815,7 @@ extern "C" void func_00077F80(void **p) {
     p[0] = a;
     a = &D_000D1930;
     p[2] = a;
-    _ZdlPv(p);
+    ::operator delete((void *)(p));
 }
 
 extern "C" s32 h77(s32, s32, s32) __asm__("func_00049FE8");

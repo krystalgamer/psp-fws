@@ -7356,10 +7356,6 @@ s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
 #endif
 s32 _ZNK8PSJSPage6IsOpenEv(struct Unk_scePaf_1A468B86_0 *arg0);
 s32 _ZNK9PSJSError10IsSubClassEPKt(s32 arg0, s32 arg1);
-void _ZdaPv(void);
-s32 _ZdlPv(void *arg0);
-void _Znaj(void);
-s32 _Znwj(s32 arg0);
 void __cxa_pure_virtual(void);
 float acosf(float);
 s32 add_huff_table(s32, s32, s32, s32);

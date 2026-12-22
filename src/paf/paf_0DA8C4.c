@@ -279,7 +279,7 @@ extern "C" void func_000814D4(void *arg0) {
             ((void (*)(void *)) vt[1])(temp_v1);
         }
     }
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000814D4);
@@ -454,7 +454,7 @@ extern "C" void func_000DB3C8(char *t) {
     func_000DBAA0(t + 0x460);
     func_000DADE8(t + 0x420);
     m5_DB3C8(t);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
@@ -3959,7 +3959,7 @@ void func_000E1D8C(void **arg0) {
     register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
     arg0[0x348 / 4] = a;
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1D8C);

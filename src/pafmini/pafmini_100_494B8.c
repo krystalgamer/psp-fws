@@ -167,7 +167,7 @@ extern "C" void func_000498FC(char *t) {
     func_0004132C(t + 0x40);
     ((void(*)(void *))func_0000A8F8)(t + 0x34);
     *(void **)t = &D_000D7588;
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 
 extern "C" s32 func_00050D54(void *, void *);

@@ -2200,7 +2200,7 @@ extern "C" void func_0003D1E0(char *t) {
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
     ((void(*)(void *))func_00001DB4)(t + 4);
     *(void **)t = &D_00126EC8;
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 #endif
 
@@ -2322,7 +2322,7 @@ extern "C" void func_0003D870(void *arg0) {
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_00126EC8;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #endif
 
@@ -2412,7 +2412,7 @@ extern "C" void func_0003DAA0(void *arg0) {
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_00126EC8;
-    _ZdlPv(arg0);
+    ::operator delete((void *)(arg0));
 }
 #endif
 

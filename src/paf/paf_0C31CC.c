@@ -1121,7 +1121,7 @@ extern "C" void func_000C4844(char *t) {
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
     func_000C4FDC((PafPtrArray *) (t + 0x1B4));
     func_000C7404(t);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4844);

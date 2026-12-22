@@ -9,7 +9,7 @@ extern const char D_00199138[0x18] = "phi_manager";
 extern "C" void func_000C315C(void) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x330);
+    temp_v0 = (s32)::operator new(0x330);
     new ((void *)temp_v0) paf::PhWidget((paf::PhWidget *)0, (paf::PhAppear *)0);
     D_001A53FC = temp_v0;
     func_0000202C(temp_v0 + 4, D_00199138);

@@ -232,7 +232,7 @@ void paf::PhXmBar::SetListNum(int num) {
     s32 cur = *(s32 *) ((u8 *) this + 0x334);
     if (cur < num) {
         for (s32 i = cur; i < num; i++) {
-            paf::PhXmList *tmp = (paf::PhXmList *) _Znwj(0x3C0);
+            paf::PhXmList *tmp = (paf::PhXmList *) (s32)::operator new(0x3C0);
             func_000F64EC(tmp, *(void **) ((u8 *) this + 0x330), 0);
             paf::PhXmList *l = tmp;
             func_000F4D70((u8 *) this + 0x360, &l);

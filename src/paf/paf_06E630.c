@@ -219,7 +219,7 @@ extern "C" void func_000C74DC(char *t) {
     func_000C8C20((PafPtrArray *) (t + 0x160));
     func_000C8C20((PafPtrArray *) (t + 0x150));
     ((void(*)(void *))func_00001DB4)(t + 4);
-    _ZdlPv(t);
+    ::operator delete((void *)(t));
 }
 
 void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
