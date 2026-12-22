@@ -341,8 +341,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0001F354);
 #if FW_VERSION == 250
 void func_0001F354(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_0002CC00(arg0, arg1, arg2, arg3 & 0xFF, arg4);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005A850;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((LftvMainObj *)arg0)->unk00.u = &D_0005A850;
+    ((LftvMainObj *)arg0)->unk1C.s = 0;
 }
 #endif
 

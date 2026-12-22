@@ -153,8 +153,8 @@ void func_0003F270(s8 *arg0) {
 
 #if FW_VERSION < 270
 void func_00032D38(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
+    ((LftvMainObj *)arg0)->unk00.s = arg1;
+    ((LftvMainObj *)arg0)->unk04.s = arg2;
+    ((LftvMainObj *)arg0)->unk08.s = arg3;
 }
 #endif
