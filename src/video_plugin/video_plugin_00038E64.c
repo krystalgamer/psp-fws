@@ -249,7 +249,6 @@ Class_000450B0::Class_000450B0()
 extern "C" s32 sceMpegUnRegistStream(...);
 extern "C" void sceMpegAvcDecodeStop(...);
 extern "C" void sceMpegDelete(...);
-extern "C" void _ZdaPv(...);
 extern "C" void func_0003E8F4_a(...) __asm__("func_0003E8F4");
 extern "C" void d44158_d1(...) __asm__("_ZN14Class_00044158D1Ev");
 extern "C" void d44158_d2(...) __asm__("_ZN14Class_00044158D2Ev");
@@ -300,13 +299,13 @@ s32 func_0003984C(s32 arg0) {
     char stk[4];
     sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
     sceMpegDelete(*(s32 *) (p + 0x940));
-    if (*(s32 *) (p + 0x944)) _ZdaPv(*(s32 *) (p + 0x944));
-    _ZdlPv(*(void **) (p + 0x940));
+    if (*(s32 *) (p + 0x944)) ::operator delete[]((void *)(*(s32 *) (p + 0x944)));
+    ::operator delete((void *)(*(void **) (p + 0x940)));
     {
         char **q = (char **) (p + 0x7C4);
         s32 i = 2;
         do {
-            _ZdlPv(*q);
+            ::operator delete((void *)(*q));
             i--;
             q = (char **) ((char *) q + 0x38);
         } while (i >= 0);
@@ -318,7 +317,7 @@ s32 func_0003984C(s32 arg0) {
         n--;
         r = (char **) ((char *) r + 0x1C);
         sce_paf_private_free(*(s32 *) (o + 0x10));
-        _ZdlPv(o);
+        ::operator delete((void *)(o));
     } while (n >= 0);
     r = (char **) (p + 0x904);
     n = 1;
@@ -327,7 +326,7 @@ s32 func_0003984C(s32 arg0) {
         n--;
         r = (char **) ((char *) r + 0x14);
         sce_paf_private_free(*(s32 *) (o + 0x10));
-        _ZdlPv(o);
+        ::operator delete((void *)(o));
     } while (n >= 0);
     if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
     func_0003E8F4_a(p + 0xA1C);
@@ -399,13 +398,13 @@ s32 func_00039AE4(s32 arg0) {
     char stk[4];
     sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
     sceMpegDelete(*(s32 *) (p + 0x940));
-    if (*(s32 *) (p + 0x944)) _ZdaPv(*(s32 *) (p + 0x944));
-    _ZdlPv(*(void **) (p + 0x940));
+    if (*(s32 *) (p + 0x944)) ::operator delete[]((void *)(*(s32 *) (p + 0x944)));
+    ::operator delete((void *)(*(void **) (p + 0x940)));
     {
         char **q = (char **) (p + 0x7C4);
         s32 i = 2;
         do {
-            _ZdlPv(*q);
+            ::operator delete((void *)(*q));
             i--;
             q = (char **) ((char *) q + 0x38);
         } while (i >= 0);
@@ -417,7 +416,7 @@ s32 func_00039AE4(s32 arg0) {
         n--;
         r = (char **) ((char *) r + 0x1C);
         sce_paf_private_free(*(s32 *) (o + 0x10));
-        _ZdlPv(o);
+        ::operator delete((void *)(o));
     } while (n >= 0);
     r = (char **) (p + 0x904);
     n = 1;
@@ -426,7 +425,7 @@ s32 func_00039AE4(s32 arg0) {
         n--;
         r = (char **) ((char *) r + 0x14);
         sce_paf_private_free(*(s32 *) (o + 0x10));
-        _ZdlPv(o);
+        ::operator delete((void *)(o));
     } while (n >= 0);
     if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
     func_0003E8F4_a(p + 0xA1C);
@@ -498,13 +497,13 @@ s32 func_00039D7C(s32 arg0) {
     char stk[4];
     sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
     sceMpegDelete(*(s32 *) (p + 0x940));
-    if (*(s32 *) (p + 0x944)) _ZdaPv(*(s32 *) (p + 0x944));
-    _ZdlPv(*(void **) (p + 0x940));
+    if (*(s32 *) (p + 0x944)) ::operator delete[]((void *)(*(s32 *) (p + 0x944)));
+    ::operator delete((void *)(*(void **) (p + 0x940)));
     {
         char **q = (char **) (p + 0x7C4);
         s32 i = 2;
         do {
-            _ZdlPv(*q);
+            ::operator delete((void *)(*q));
             i--;
             q = (char **) ((char *) q + 0x38);
         } while (i >= 0);
@@ -516,7 +515,7 @@ s32 func_00039D7C(s32 arg0) {
         n--;
         r = (char **) ((char *) r + 0x1C);
         sce_paf_private_free(*(s32 *) (o + 0x10));
-        _ZdlPv(o);
+        ::operator delete((void *)(o));
     } while (n >= 0);
     r = (char **) (p + 0x904);
     n = 1;
@@ -525,7 +524,7 @@ s32 func_00039D7C(s32 arg0) {
         n--;
         r = (char **) ((char *) r + 0x14);
         sce_paf_private_free(*(s32 *) (o + 0x10));
-        _ZdlPv(o);
+        ::operator delete((void *)(o));
     } while (n >= 0);
     if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
     func_0003E8F4_a(p + 0xA1C);
@@ -553,7 +552,7 @@ s32 func_00039D7C(s32 arg0) {
     *(char **) m4 = (char *) &D_00043A98;
     d440b8_d2(p + 0xC);
     d44158_d2(m4);
-    _ZdlPv(p);
+    ::operator delete((void *)(p));
 }
 
 void func_0003A01C(s32 arg0) {

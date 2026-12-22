@@ -3058,7 +3058,6 @@ s32 _ZN16Class_00045218_4D0Ev(s32);
 s32 _ZN16Class_00045218_4D1Ev(s32);
 M2C_UNK _ZN3paf7PhSPrimC2ERNS_9PhSRenderE(void *self, void *);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_0000019C(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
@@ -4195,7 +4194,7 @@ s32 func_0002A050(s32 arg0);
 void func_0002A0D8(s32 arg0);
 void func_0002A0E4(s32 arg0);
 void func_0002A108(s32 arg0);
-s32 func_0002A138(s32 arg0);
+void func_0002A138(s32 arg0);
 s32 func_0002A20C(void *arg0, u32 arg1);
 void func_0002A65C(s32 **arg0);
 M2C_UNK func_0002A66C(s32 **, s32);

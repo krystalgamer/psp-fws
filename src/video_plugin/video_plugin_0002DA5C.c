@@ -3607,7 +3607,6 @@ struct Obj349AC {
     RCPtr349AC surf20;
 };
 
-extern "C" void *_Znwj(u32);
 
 extern "C" void func_000349AC(Obj349AC *self) {
     paf::PhScene *scene = (self->w14 != 0 && ((s32 (*)(void *, const char *))(*(void ***)self->w14)[0])(self->w14, paf::PhScene::WidgetType()))

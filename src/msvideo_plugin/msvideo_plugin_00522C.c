@@ -3671,7 +3671,6 @@ extern const f32 D_0006258C;
 extern const f32 D_00062590;
 extern const f32 D_00062594;
 extern const f32 D_00062598;
-s32 _Znwj(u32);
 void func_0001D9C0(s32, paf::View *);
 void func_00018AAC(s32);
 void func_0000B9D4(void *, EvB9D4 *);
@@ -3711,7 +3710,7 @@ extern "C" void func_0000AD88(SelfAD88 *self) {
         ((paf::PhHandler *)self->f14)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
     }
 
-    s32 p = _Znwj(0x20);
+    s32 p = (s32)::operator new(0x20);
     func_0001D9C0(p, self->view);
     self->f24 = p;
     if (p != 0) {

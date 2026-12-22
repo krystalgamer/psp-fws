@@ -1676,7 +1676,7 @@ void _ZN14Class_0001FE08D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FE08D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FE18D0Ev(s32 **arg0);
 void _ZN14Class_0001FE18D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_0001FE30D0Ev(s32 arg0);
+void _ZN14Class_0001FE30D0Ev(s32 arg0);
 void _ZN14Class_0001FE30D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FE30D2Ev(s32 arg0);
 void _ZN14Class_0001FE90C1Ei(s32 **arg0, s32 arg1);
@@ -1718,8 +1718,6 @@ void _ZN16Class_000201C8_2D0Ev(s32 **arg0);
 void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
 void _ZN19Class_000201C8_v102C1Ev(void *arg0);
 void _ZN19Class_000201C8_v102C2Ev(void *arg0);
-M2C_UNK _ZdaPv(s32);
-s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
 #if FW_VERSION == 100
@@ -1982,7 +1980,7 @@ s32 func_00008F64(void *arg0);
 void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00009020(s32 h, void *buf);
 void func_00009204(s32);
-s32 func_00009220(s32 arg0);
+void func_00009220(s32 arg0);
 s32 func_00009278(void *sfo, const char *key, void **val, s32 *len);
 #if FW_VERSION != 100
 s32 func_0000927C(s32);
