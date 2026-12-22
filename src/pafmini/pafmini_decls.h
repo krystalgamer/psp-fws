@@ -3708,8 +3708,13 @@ public:
 namespace paf {
 class CriticalSection {
 public:
+    CriticalSection();
+    ~CriticalSection();
     void Enter();
     void Leave();
+    u32 evflag;
+    s32 unk4;
+    s32 unk8;
 };
 }
 namespace paf {
@@ -5421,8 +5426,6 @@ void _ZN11PSJSContextD1Ev(void);
 #if FW_VERSION == 100
 #endif
 void _ZN14Class_000DAFE8D2Ev(void *arg0);
-void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0);
-void _ZN3paf15CriticalSectionD1Ev(s32 *arg0);
 void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
 #if FW_VERSION == 100
 #endif
