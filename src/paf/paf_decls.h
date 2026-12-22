@@ -7134,16 +7134,18 @@ extern M2C_UNK D_001E7BE8;
 extern s16 D_001E7C64;
 extern M2C_UNK D_001E8ED8;
 extern M2C_UNK func_00012530;
-extern M2C_UNK func_00015644;
-extern M2C_UNK func_00015C30;
-extern M2C_UNK func_00015D28;
-extern M2C_UNK func_000173DC;
-extern M2C_UNK func_000174D4;
-extern M2C_UNK func_000175CC;
-extern M2C_UNK func_000176C4;
-extern M2C_UNK func_000177BC;
-extern M2C_UNK func_000178B4;
-extern M2C_UNK func_000179AC;
+#ifdef __cplusplus
+void func_00015644(void *, void *, void *, bool);
+void func_00015C30(void *, void *, void *, bool);
+void func_00015D28(void *, void *, void *, bool);
+void func_000173DC(void *, void *, void *, bool);
+void func_000174D4(void *, void *, void *, bool);
+void func_000175CC(void *, void *, void *, bool);
+void func_000176C4(void *, void *, void *, bool);
+void func_000177BC(void *, void *, void *, bool);
+void func_000178B4(void *, void *, void *, bool);
+void func_000179AC(void *, void *, void *, bool);
+#endif
 extern M2C_UNK func_0006B824;
 extern M2C_UNK func_0006F9CC;
 extern M2C_UNK func_0007768C;
@@ -9549,14 +9551,8 @@ s32 func_000F56C8(u8 arg0);
 void func_000F5748(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000F5838(void *, vec4 const &, float, float);
-#endif
-#ifdef __cplusplus
 void func_000F5868(void *, vec4 const &, float, float);
-#endif
-#ifdef __cplusplus
 void func_000F5898(void *, vec4 const &, float, float);
-#endif
-#ifdef __cplusplus
 void func_000F58C8(void *, vec4 const &, float, float);
 #endif
 void func_000F5998(void *, float, float, float);

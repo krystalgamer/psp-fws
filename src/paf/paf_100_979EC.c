@@ -507,21 +507,14 @@ void paf::PhXmItem::PlayerEnd(float a, float b) {
     SetAnim(0x1000015, a, b, 4, v);
 }
 
-typedef s32 (*VF_func_000F5838)(void *, s32, s32, s32);
-s32 func_000F5838(void *o, s32 a) __asm__("func_000F5838");
-s32 func_000F5838(void *o, s32 a) { return (*(VF_func_000F5838 *)(*(char **)o + 0xC4))(o, 0x100001F, 4, a); }
+typedef void (*VF_func_000F5838)(void *, s32, s32, vec4 const &, float, float);
+extern "C" void func_000F5838(void *o, vec4 const &a, float b, float c) { (*(VF_func_000F5838 *)(*(char **)o + 0xC4))(o, 0x100001F, 4, a, b, c); }
 
-typedef s32 (*VF_func_000F5868)(void *, s32, s32, s32);
-s32 func_000F5868(void *o, s32 a) __asm__("func_000F5868");
-s32 func_000F5868(void *o, s32 a) { return (*(VF_func_000F5868 *)(*(char **)o + 0xC4))(o, 0x1000020, 4, a); }
+extern "C" void func_000F5868(void *o, vec4 const &a, float b, float c) { (*(VF_func_000F5838 *)(*(char **)o + 0xC4))(o, 0x1000020, 4, a, b, c); }
 
-typedef s32 (*VF_func_000F5898)(void *, s32, s32, s32);
-s32 func_000F5898(void *o, s32 a) __asm__("func_000F5898");
-s32 func_000F5898(void *o, s32 a) { return (*(VF_func_000F5898 *)(*(char **)o + 0xC4))(o, 0x1000021, 4, a); }
+extern "C" void func_000F5898(void *o, vec4 const &a, float b, float c) { (*(VF_func_000F5838 *)(*(char **)o + 0xC4))(o, 0x1000021, 4, a, b, c); }
 
-typedef s32 (*VF_func_000F58C8)(void *, s32, s32, s32);
-s32 func_000F58C8(void *o, s32 a) __asm__("func_000F58C8");
-s32 func_000F58C8(void *o, s32 a) { return (*(VF_func_000F58C8 *)(*(char **)o + 0xC4))(o, 0x1000022, 4, a); }
+extern "C" void func_000F58C8(void *o, vec4 const &a, float b, float c) { (*(VF_func_000F5838 *)(*(char **)o + 0xC4))(o, 0x1000022, 4, a, b, c); }
 
 int paf::PhXmItem::SetTextAlpha(float alpha, float a, float b) {
     return SetAnim(0x1000011, a, b, 4, vec4(alpha, alpha, 0.0f, 0.0f));
@@ -531,9 +524,8 @@ void paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
     SetAnim(0x1000010, a, b, 4, vec4(1.0f, 1.0f, 1.0f, alpha));
 }
 
-void sv000F5998(char *, float, float, float) __asm__("func_000F5998");
-
-void sv000F5998(char *o, float x, float y, float z) {
+extern "C" void func_000F5998(void *o_, float x, float y, float z) {
+    char *o = (char *)o_;
     float v[4];
     v[0] = x;
     v[1] = x;
@@ -542,9 +534,8 @@ void sv000F5998(char *o, float x, float y, float z) {
     (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x1000012, 4, v, y, z);
 }
 
-void sv000F59E4(char *, float, float, float) __asm__("func_000F59E4");
-
-void sv000F59E4(char *o, float x, float y, float z) {
+extern "C" void func_000F59E4(void *o_, float x, float y, float z) {
+    char *o = (char *)o_;
     float v[4];
     v[0] = x;
     v[1] = x;
@@ -633,9 +624,8 @@ void func_0009984C(s32 arg0, float a, float b, float c) {
 
 extern const u32 D_0012FB50[1] = {0x3F800000};
 struct VF5FF4 { float x, y, z, w; };
-extern "C" void dF5FF4(void ***self, float a, float b) __asm__("func_000F5FF4");
-
-extern "C" void dF5FF4(void ***self, float a, float b) {
+extern "C" void func_000F5FF4(void *self_, float a, float b) {
+    void ***self = (void ***)self_;
     register void **vt __asm__("$8") = *self; /* stand-in */
     float one = (*(const float*)D_0012FB50);
     VF5FF4 v = {one, one, one, one};
@@ -644,9 +634,8 @@ extern "C" void dF5FF4(void ***self, float a, float b) {
 
 extern const float D_0019B68C;
 struct VF6050 { float x, y, z, w; };
-extern "C" void dF6050(void ***self, float a, float b) __asm__("func_000F6050");
-
-extern "C" void dF6050(void ***self, float a, float b) {
+extern "C" void func_000F6050(void *self_, float a, float b) {
+    void ***self = (void ***)self_;
     register void **vt __asm__("$8") = *self; /* stand-in */
     float one = D_0019B68C;
     VF6050 v = {one, one, one, one};

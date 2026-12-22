@@ -2178,9 +2178,7 @@ void func_00015614(void *arg0, s32 arg1, s32 arg2) {
     ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 
-extern "C" void fn_15644(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00015644");
-
-extern "C" void fn_15644(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_00015644(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -2350,9 +2348,7 @@ void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 
     }
 }
 
-extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00015C30");
-
-extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_00015C30(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -2368,9 +2364,7 @@ extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) {
     }
 }
 
-extern "C" void fn_15D28(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00015D28");
-
-extern "C" void fn_15D28(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_00015D28(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;

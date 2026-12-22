@@ -202,8 +202,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000173AC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_173DC(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000173DC");
-extern "C" void fn_173DC(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000173DC(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -223,8 +222,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000173DC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_174D4(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000174D4");
-extern "C" void fn_174D4(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000174D4(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -244,8 +242,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000174D4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_175CC(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000175CC");
-extern "C" void fn_175CC(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000175CC(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -265,8 +262,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000175CC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_176C4(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000176C4");
-extern "C" void fn_176C4(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000176C4(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -286,8 +282,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000176C4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_177BC(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000177BC");
-extern "C" void fn_177BC(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000177BC(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -307,8 +302,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000177BC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_178B4(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000178B4");
-extern "C" void fn_178B4(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000178B4(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
@@ -328,8 +322,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000178B4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fn_179AC(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000179AC");
-extern "C" void fn_179AC(void *arg0, void *arg1, void *arg2, bool arg3) {
+extern "C" void func_000179AC(void *arg0, void *arg1, void *arg2, bool arg3) {
     if (arg3) {
         PSJSValue v0;
         v0.impl = 0;
