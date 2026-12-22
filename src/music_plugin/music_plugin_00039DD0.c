@@ -8,14 +8,6 @@
 #if FW_VERSION == 100
 extern "C" {
 s32 func_00013858(void *);
-s32 _ZN14Class_0005E7184OpenEPKc(s32, s32);
-s32 _ZN14Class_0005F7C84LoadEv(s32);
-void _ZN14Class_0005E7185CloseEv(s32);
-s32 _ZN14Class_0005E7186GetU16Ei(s32, s32);
-s32 _ZN14Class_0005F8005StartEi(s32, s32);
-s32 _ZN14Class_0005F8007StartExEiPi(s32, s32, s32);
-void _ZN17Class_0005E538_b2C1Eiiiii(s32, s32, s32, s32, s32, s32);
-void _ZN14Class_0005F638C1Eiiiiii(s32, s32, s32, s32, s32, s32, s32);
 s32 func_0001B66C(s32, s32);
 }
 
@@ -79,17 +71,17 @@ struct Parser39DD0 {
     s32 f30;    // 0x30 (sp+0x40)
     u8 pad34[0xC];
 
-    Parser39DD0() { _ZN14Class_0005F7C8C1Ev(this); }
-    ~Parser39DD0() { _ZN14Class_0005F7C8D1Ev((s32 **)this); }
-    s32 Open(const char *p) { return _ZN14Class_0005E7184OpenEPKc((s32)this, (s32)p); }
-    s32 Load() { return _ZN14Class_0005F7C84LoadEv((s32)this); }
-    void Close() { _ZN14Class_0005E7185CloseEv((s32)this); }
-    s32 GetU16(s32 off) { return _ZN14Class_0005E7186GetU16Ei((s32)this, off); }
+    Parser39DD0() { new ((void *)this) Class_0005F7C8(); }
+    ~Parser39DD0() { ((Class_0005F7C8 *)this)->Class_0005F7C8::~Class_0005F7C8(); }
+    s32 Open(const char *p) { return ((Class_0005E718 *)this)->Class_0005E718::Open(p); }
+    s32 Load() { return ((Class_0005F7C8 *)this)->Class_0005F7C8::Load(); }
+    void Close() { ((Class_0005E718 *)this)->Class_0005E718::Close(); }
+    s32 GetU16(s32 off) { return ((Class_0005E718 *)this)->GetU16(off); }
     s32 Read(s32 off, void *buf, s32 len) {
         return ((s32 (*)(Parser39DD0 *, s32, void *, s32))vt[0x28 / 4])(this, off, buf, len);
     }
-    Tag39DD0 *Start(s32 id) { return (Tag39DD0 *)_ZN14Class_0005F8005StartEi((s32)this, id); }
-    Tag39DD0 *StartEx(s32 id, s32 *outOff) { return (Tag39DD0 *)_ZN14Class_0005F8007StartExEiPi((s32)this, id, (s32)outOff); }
+    Tag39DD0 *Start(s32 id) { return (Tag39DD0 *)((Class_0005F800 *)this)->Class_0005F800::Start(id); }
+    Tag39DD0 *StartEx(s32 id, s32 *outOff) { return (Tag39DD0 *)((Class_0005F800 *)this)->Class_0005F800::StartEx(id, outOff); }
 };
 
 struct Path39DD0 {
@@ -299,7 +291,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                                 const char *full = path.append(dirBuf);
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(full);
-                                _ZN17Class_0005E538_b2C1Eiiiii((s32)obj, (s32)full, len, 0x90, 0, -1);
+                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
                                 self->f78 = (DelObj39DD0 *)obj;
                             }
                         }
@@ -340,7 +332,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                                 const char *full = path.append(coverBuf);
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(full);
-                                _ZN17Class_0005E538_b2C1Eiiiii((s32)obj, (s32)full, len, 0x90, 0, -1);
+                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
                                 self->f70 = (DelObj39DD0 *)obj;
                             }
                         }
@@ -348,7 +340,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                     if (t41 != 0) t41->Destroy();
                 } else {
                     s32 off = 0;
-                    Tag39DD0 *t71 = (Tag39DD0 *)_ZN14Class_0005F8007StartExEiPi((s32)&parser, 0x71, (s32)&off);
+                    Tag39DD0 *t71 = (Tag39DD0 *)((Class_0005F800 *)&parser)->Class_0005F800::StartEx(0x71, &off);
                     if (t71 != 0) {
                         s32 size = t71->size;
                         if (size >= 0x10 && t71->data[0xA] == 0) {
@@ -356,7 +348,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             if (p != 0) {
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(p);
-                                _ZN17Class_0005E538_b2C1Eiiiii((s32)obj, (s32)p, len, 0x90, off + 0xC, size - 0xC);
+                                new (obj) Class_0005E538_b2((s32)p, len, 0x90, off + 0xC, size - 0xC);
                                 self->f70 = (DelObj39DD0 *)obj;
                             }
                         }
@@ -439,7 +431,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
     if (sceIoGetstat(self->getPath(), &st) >= 0) {
         self->f7C = st.st_size_lo;
         void *obj = operator new(0x24);
-        _ZN14Class_0005F638C1Eiiiiii((s32)obj, st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
+        new (obj) Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
         self->f74 = (DelObj39DD0 *)obj;
     }
     return ret;

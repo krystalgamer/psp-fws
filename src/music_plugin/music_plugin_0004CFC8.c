@@ -130,9 +130,6 @@ extern "C" s32 func_0004D1E4(Self4D020 *self, s32 offset, s32 size, s32 whence, 
 extern "C" char D_00060968[];
 extern "C" void func_0004CE58(void *, s32);
 extern "C" void func_0004CD9C(void *);
-extern "C" void _ZN16Class_00060540_2C1Ei(void *, s32);
-extern "C" void _ZN14Class_00060928C1Eii(s32 *, s32, s32);
-extern "C" void _ZN14Class_00060938C1Eii(s32 *, s32, s32);
 #define I(o) ((s32)(arg0 + (o)))
 #define S(o) ((s32 *)(arg0 + (o)))
 #define V(o) ((void *)(arg0 + (o)))
@@ -144,7 +141,7 @@ extern "C" void func_0004D2A0(char *arg0) {
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CD9C(V(0x14));
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    _ZN16Class_00060540_2C1Ei(V(0x4084), I(0x14));
+    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
     func_0004BF4C(S(0x40B0), I(0x14));
     new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
     new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
@@ -165,7 +162,7 @@ extern "C" void func_0004D408(char *arg0) {
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CD9C(V(0x14));
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    _ZN16Class_00060540_2C1Ei(V(0x4084), I(0x14));
+    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
     func_0004BF4C(S(0x40B0), I(0x14));
     new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
     new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
@@ -181,9 +178,6 @@ extern "C" void func_0004D408(char *arg0) {
 
 extern "C" char D_00060968[];
 extern "C" void func_0004CE58(void *, s32);
-extern "C" void _ZN16Class_00060540_2C1Ei(void *, s32);
-extern "C" void _ZN14Class_00060928C1Eii(s32 *, s32, s32);
-extern "C" void _ZN14Class_00060938C1Eii(s32 *, s32, s32);
 #define I(o) ((s32)(arg0 + (o)))
 #define S(o) ((s32 *)(arg0 + (o)))
 #define V(o) ((void *)(arg0 + (o)))
@@ -195,7 +189,7 @@ extern "C" void func_0004D570(char *arg0, s32 arg1) {
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CE58(V(0x14), arg1);
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    _ZN16Class_00060540_2C1Ei(V(0x4084), I(0x14));
+    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
     func_0004BF4C(S(0x40B0), I(0x14));
     new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
     new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
@@ -216,7 +210,7 @@ extern "C" void func_0004D6E0(char *arg0, s32 arg1) {
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CE58(V(0x14), arg1);
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    _ZN16Class_00060540_2C1Ei(V(0x4084), I(0x14));
+    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
     func_0004BF4C(S(0x40B0), I(0x14));
     new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
     new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));

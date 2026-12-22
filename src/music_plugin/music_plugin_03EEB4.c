@@ -5,12 +5,12 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-void Class_0005F800::Start(s32 type) {
-    FindEntry(type, 0, 0);
+Class_0005F7B8 *Class_0005F800::Start(s32 type) {
+    return FindEntry(type, 0, 0);
 }
 
-void Class_0005F800::StartEx(s32 type, s32 *outOff) {
-    FindEntry(type, 1, outOff);
+Class_0005F7B8 *Class_0005F800::StartEx(s32 type, s32 *outOff) {
+    return FindEntry(type, 1, outOff);
 }
 
 Class_0005F7B8 *Class_0005F800::FindEntry(s32 type, u8 flag, s32 *outOff) {

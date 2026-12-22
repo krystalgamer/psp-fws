@@ -10,21 +10,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
 extern char D_0005F880[];
 extern "C" void func_0004CD9C(void *);
 extern "C" void func_0004CE58(void *, const void *);
-extern "C" void _ZN16Class_00060540_2C1Ei(s32 **, s32);
-extern "C" void _ZN14Class_00060938C1Eii(s32 **, s32, s32);
-extern "C" void _ZN14Class_00060928C1Eii(s32 **, s32, s32);
 
 static inline void init_3FF60_members(u8 *self) {
-    _ZN14Class_0005FDF0C1Ei((s32 **)(self + 0x406C), (s32)(self + 8));
-    _ZN14Class_0005FE00C1Eii((s32 **)(self + 0x4078), (s32)(self + 8), (s32)(self + 0x406C));
-    _ZN16Class_00060540_2C1Ei((s32 **)(self + 0x4084), (s32)(self + 8));
-    _ZN14Class_00060530C1Eii((s32 **)(self + 0x40B0), (s32)(self + 8), (s32)(self + 0x4084));
-    _ZN14Class_00060588C1Eiii((s32 **)(self + 0x40CC), (s32)(self + 8), (s32)(self + 0x4084), (s32)(self + 0x40B0));
-    _ZN14Class_00060578C1Eiii((s32 **)(self + 0x40DC), (s32)(self + 8), (s32)(self + 0x4084), (s32)(self + 0x40B0));
+    new ((void *)(self + 0x406C)) Class_0005FDF0((s32)(self + 8));
+    new ((void *)(self + 0x4078)) Class_0005FE00((s32)(self + 8), (s32)(self + 0x406C));
+    new ((void *)(self + 0x4084)) Class_00060540_2((s32)(self + 8));
+    new ((void *)(self + 0x40B0)) Class_00060530((s32)(self + 8), (s32)(self + 0x4084));
+    new ((void *)(self + 0x40CC)) Class_00060588((s32)(self + 8), (s32)(self + 0x4084), (s32)(self + 0x40B0));
+    new ((void *)(self + 0x40DC)) Class_00060578((s32)(self + 8), (s32)(self + 0x4084), (s32)(self + 0x40B0));
     func_0004BF4C((s32 *)(self + 0x40EC), (s32)(self + 8));
-    _ZN14Class_000608F0C1Eiii((s32 **)(self + 0x40F0), (s32)(self + 8), (s32)(self + 0x4084), (s32)(self + 0x40EC));
-    _ZN14Class_00060938C1Eii((s32 **)(self + 0x4110), (s32)(self + 8), (s32)(self + 0x40F0));
-    _ZN14Class_00060928C1Eii((s32 **)(self + 0x4148), (s32)(self + 8), (s32)(self + 0x40F0));
+    new ((void *)(self + 0x40F0)) Class_000608F0((s32)(self + 8), (s32)(self + 0x4084), (s32)(self + 0x40EC));
+    new ((void *)(self + 0x4110)) Class_00060938((s32)(self + 8), (s32)(self + 0x40F0));
+    new ((void *)(self + 0x4148)) Class_00060928((s32)(self + 8), (s32)(self + 0x40F0));
     *(s32 *)(self + 0x4180) = -1;
 }
 

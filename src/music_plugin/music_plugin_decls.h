@@ -629,8 +629,8 @@ public:
     Class_0005F800();
     virtual ~Class_0005F800();
     virtual s32 Load();
-    virtual void Start(s32 type);
-    virtual void StartEx(s32 type, s32 *outOff);
+    virtual Class_0005F7B8 *Start(s32 type);
+    virtual Class_0005F7B8 *StartEx(s32 type, s32 *outOff);
     virtual void GetTitle(char *buf, s32 len);
     virtual void GetDescription(char *buf, s32 len);
     virtual s32 GetString(s32 which, char *buf, s32 len);
@@ -4880,8 +4880,6 @@ void _ZN14Class_0005E088C1EPv(void *arg0, void *arg1);
 #endif
 void _ZN14Class_0005E670C2Ev(void *arg0);
 void _ZN14Class_0005F628C2Ev(void *arg0);
-void _ZN14Class_0005F7C8C1Ev(void *arg0);
-void _ZN14Class_0005F7C8D1Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);
@@ -4891,13 +4889,6 @@ void _ZN14Class_0005FC88C1Ev(void *arg0);
 void _ZN14Class_0005FC88D1Ev(s32 **arg0);
 void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
 #if FW_VERSION == 100
-void _ZN14Class_0005FDF0C1Ei(void *arg0, s32 arg1);
-#endif
-#if FW_VERSION == 100
-#endif
-void _ZN14Class_0005FE00C1Eii(void *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
-void _ZN14Class_00060530C1Eii(void *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
 #endif
@@ -4905,9 +4896,10 @@ void _ZN14Class_00060530C1Eii(void *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00060578C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00060588C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_000608F0C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION == 100
+#endif
+#if FW_VERSION == 100
+#endif
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
@@ -4947,7 +4939,6 @@ void _ZN16Class_0005D138_2D1Ev(s32 **arg0);
 s32 _ZN16Class_000609C0_2D0Ev(s32);
 s32 _ZN16Class_000609C0_3D0Ev(s32);
 #if FW_VERSION == 100
-void _ZN17Class_0005E538_b2C1Eiiiii(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
 #if FW_VERSION == 100
 #endif
