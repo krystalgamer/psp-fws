@@ -1851,6 +1851,188 @@ typedef struct VideoTagBuf {
     u8 *data;
 } VideoTagBuf;
 
+typedef struct VideoPlayerApp {
+    u8 pad0[0x94];
+    u8 unk94;
+    u8 pad95;
+    s8 unk96;
+    u8 pad97;
+    s32 unk98;
+    s32 unk9C;
+    void **unkA0;
+    u8 padA4[4];
+    u8 unkA8;
+    u8 padA9[3];
+    u8 unkAC;
+    u8 padAD[3];
+    u8 unkB0;
+    u8 padB1[3];
+    VideoStateObj *unkB4;
+} VideoPlayerApp;
+
+typedef struct VideoCtrlSub {
+    u8 pad0[0x33C + LAYOUT_150_P8];
+    s32 unk33C;
+} VideoCtrlSub;
+
+typedef struct VideoCtrlHost {
+    u8 pad0[0x20];
+    s32 unk20;
+    VideoCtrlSub *unk24;
+    u8 pad28[0xE];
+    s8 unk36;
+    s8 unk37;
+    s8 unk38;
+} VideoCtrlHost;
+
+typedef struct VideoSlotC {
+    s32 unk0;
+    u32 unk4;
+    s32 unk8;
+} VideoSlotC;
+
+typedef struct VideoCoreEngine {
+    u8 pad0[0x764];
+    void *unk764;
+    s32 *unk768;
+    u8 pad76C[0xC];
+    s32 unk778;
+    s32 unk77C;
+    u8 pad780[0x2C];
+    void **unk7AC;
+    u8 pad7B0[0x20 + LAYOUT_150_P80 + LAYOUT_260_P608];
+    u8 unk7D0;
+} VideoCoreEngine;
+
+typedef struct VideoCoreBuf {
+    u8 pad0[0x808 + LAYOUT_150_P132];
+    s32 unk808;
+} VideoCoreBuf;
+
+typedef struct VideoCoreFlag {
+    u8 pad0[0x858 + LAYOUT_250_P608];
+    s8 unk858;
+} VideoCoreFlag;
+
+typedef struct VideoCoreSlots {
+    u8 pad0[0x934];
+    s32 unk934;
+#if FW_VERSION >= 150
+    u8 pad938[LAYOUT_150_P132 + LAYOUT_260_P612];
+#endif
+    VideoSlotC slots[3];
+} VideoCoreSlots;
+
+typedef struct VideoCoreStatus {
+    u8 pad0[0x99C + LAYOUT_260_P608];
+    s32 unk99C;
+} VideoCoreStatus;
+
+typedef struct VideoCoreState {
+    u8 pad0[0x9B8];
+    s32 unk9B8;
+    u8 pad9BC[0x28];
+    s32 unk9E4;
+    u8 pad9E8[0x1A0];
+    s32 unkB88;
+    u8 padB8C[0x8C];
+    s32 unkC18;
+    u8 padC1C[0x104];
+    s32 unkD20;
+} VideoCoreState;
+
+typedef struct VideoDemuxObj {
+    u8 pad0[0x11C];
+    s32 unk11C;
+    u8 pad120[0x1DC];
+    s32 unk2FC;
+    u8 pad300[4];
+    s32 unk304;
+    s32 unk308;
+} VideoDemuxObj;
+
+typedef struct VideoLongSrc {
+    u8 pad0[0x34];
+    long unk34;
+} VideoLongSrc;
+
+typedef struct VideoItem190 {
+    u8 pad0[0x190];
+    s32 unk190;
+    s32 unk194;
+    s8 unk198;
+} VideoItem190;
+
+typedef struct VideoWorkerCtrl {
+    u8 pad0[0x4C];
+    s8 unk4C;
+    u8 pad4D[3];
+    s8 unk50;
+    u8 pad51[0xC];
+    s8 unk5D;
+    u8 pad5E[0xAA];
+    s8 unk108;
+    u8 pad109[0xB];
+    s8 unk114;
+} VideoWorkerCtrl;
+
+typedef struct VideoWorker103 {
+    u8 pad0[0x114 + LAYOUT_103_P4];
+    s8 unk114;
+    u8 pad115[0xB];
+    s8 unk120;
+} VideoWorker103;
+
+typedef struct VideoPafBase {
+    u8 pad0[PAF_BASE_SIZE + 8];
+    s32 unkBase8;
+} VideoPafBase;
+
+typedef struct VideoWorker13C {
+    u8 pad0[0x13C + LAYOUT_150_P12];
+    s32 unk13C;
+} VideoWorker13C;
+
+typedef struct VideoListHead {
+    u8 pad0[0x5C];
+    void *h5C;
+    void *h60;
+    u8 pad64[4];
+    void *h68;
+    void *h6C;
+    void *h70;
+    u8 pad74[0x10];
+    void *h84;
+    u8 pad88[0x18];
+    void *hA0;
+    u8 padA4[0x68];
+    void *h10C;
+    u8 pad110[4];
+    void *h114;
+} VideoListHead;
+
+typedef struct VideoNodeNext {
+    u8 pad0[0x14];
+    struct VideoNodeNext *n14;
+    struct VideoNodeNext *n18;
+    u8 pad1C[4];
+    struct VideoNodeNext *n20;
+    struct VideoNodeNext *n24;
+    u8 pad28[8];
+    struct VideoNodeNext *n30;
+    u8 pad34[4];
+    struct VideoNodeNext *n38;
+    struct VideoNodeNext *n3C;
+    struct VideoNodeNext *n40;
+    u8 pad44[0x7C];
+    struct VideoNodeNext *nC0;
+} VideoNodeNext;
+
+typedef struct VideoGlobal2340 {
+    u8 pad0[0x1950];
+    s32 unk1950;
+} VideoGlobal2340;
+
 typedef struct VideoCmdMsg {
     s32 unk0;
     u8 unk4;
