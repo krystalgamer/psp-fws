@@ -694,37 +694,35 @@ SceWlanMac *func_00007F30(SceWlanSoftc *sc) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000806C(void *arg0) {
-    SceWlanMac *obj = (SceWlanMac *)arg0;
+void func_0000806C(SceWlanMac *obj) {
     void *temp_s1;
 
     temp_s1 = obj->sc;
-    if (arg0 != NULL) {
+    if (obj != NULL) {
         sceKernelDeleteEventFlag(obj->bus.evf);
         sceKernelDeleteSema(obj->bus.sema);
         sceKernelDeleteEventFlag(obj->evfB8);
         sceKernelDeleteMbx(obj->mbx);
         func_000067B8(obj->sc, obj->txBuf);
         func_000067B8(obj->sc, obj->rxBuf);
-        func_000067B8(temp_s1, arg0);
+        func_000067B8(temp_s1, obj);
     }
 }
 #endif
 
 #if FW_VERSION < 150
-void func_0000806C(void *arg0) {
-    SceWlanMac *obj = (SceWlanMac *)arg0;
+void func_0000806C(SceWlanMac *obj) {
     void *temp_s1;
 
     temp_s1 = obj->sc;
-    if (arg0 != NULL) {
+    if (obj != NULL) {
         sceKernelDeleteEventFlag(obj->bus.evf);
         sceKernelDeleteSema(obj->bus.sema);
         sceKernelDeleteEventFlag(obj->evfB8);
         sceKernelDeleteMbx(obj->mbx);
         func_000067B8(obj->sc, obj->txBuf);
         func_000067B8(obj->sc, obj->rxBuf);
-        func_000067B8(temp_s1, arg0);
+        func_000067B8(temp_s1, obj);
     }
 }
 
@@ -793,12 +791,11 @@ void func_000083DC(void) {
     sceSysregMsifResetDisable(1);
 }
 
-void func_00008424(void *arg0) {
-    SceWlanMac *obj = (SceWlanMac *)arg0;
+void func_00008424(SceWlanMac *obj) {
     s32 *temp_a3;
     s32 *temp_t6;
     SceWlanBus *temp_t9;
-    temp_t9 = (SceWlanBus *)(arg0 + 0xC);
+    temp_t9 = (SceWlanBus *)((u8 *)obj + 0xC);
     temp_t6 = (s32 *)temp_t9->reg;
     temp_a3 = (s32 *)temp_t9->reg1C;
     *temp_t6 |= 0x2020;
