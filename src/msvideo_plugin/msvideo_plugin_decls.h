@@ -2255,20 +2255,65 @@ struct Unk_D_00065E04 {
     s32 unk2C;
 };
 
+typedef struct MsvZoomCtrl {
+    u8 pad0[0x338];
+    s32 zoomMode;
+    s8 zoomDirty;
+    u8 pad33D[3];
+    s32 unk340;
+    s32 unk344;
+} MsvZoomCtrl;
+
+typedef struct MsvXmList {
+    u8 pad0[0x330];
+    s32 itemCount;
+    u8 pad334[8];
+    s32 curIndex;
+} MsvXmList;
+
+typedef struct MsvToggle88 {
+    u8 pad0[0x88];
+    u8 active;
+    u8 pad89[3];
+    s32 state;
+} MsvToggle88;
+
+typedef struct MsvEvt8 {
+    u8 pad0[8];
+    u8 code8;
+} MsvEvt8;
+
 struct Unk_D_000663E8 {
     u8 pad0[0x4];
     s32 unk4;       /* the player view */
     u8 pad8[0x18];
     s32 unk20;
-    u8 pad24[0x1F];
+    s32 unk24;
+    MsvXmList *list28;
+    MsvZoomCtrl *zoom2C;
+    s32 unk30;
+    u8 flag34;
+    u8 pad35[0xE];
     u8 unk43;
     u8 pad44[0x158];
     s32 unk19C;
+    u8 pad1A0[8];
+    s32 unk1A8;
+    MsvZoomCtrl *zoom1AC;
+    u8 locked1B0;
 };
 
 struct Unk_D_000663F8 {
     u8 pad0[0x20];
     s32 unk20;
+#if FW_VERSION >= 103
+    u8 pad24[0xE];
+#else
+    u8 pad24[0x12];
+#endif
+    s8 flag36;
+    s8 flag37;
+    s8 flag38;
 };
 
 struct Unk_D_0007E590 {
@@ -5847,8 +5892,8 @@ u8 func_00004F1C(struct Unk_func_00004F1C_0 *arg0);
 u8 func_00004F24(struct Unk_func_00004F24_0 *arg0);
 s32 func_00005224(struct Unk_func_00005224_0 *arg0);
 void func_0000522C(s32 a);
-void func_000052A8(void *arg0);
-void func_000052C8(void *arg0);
+void func_000052A8(MsvToggle88 *arg0);
+void func_000052C8(MsvToggle88 *arg0);
 void func_00005320(s32 arg0, s32 arg1);
 void func_00005358(void);
 #if FW_VERSION == 100
@@ -5920,7 +5965,7 @@ void func_0000873C(void);
 s32 func_00008744(s32 arg0, s32 arg1);
 void func_00008C7C(struct Unk_func_00008C7C_0 *arg0);
 s32 func_00008CB4(struct Unk_func_00008CB4_0 *arg0);
-void func_00009184(s32 arg0, VideoStateObj *arg1, void * arg2);
+void func_00009184(s32 arg0, VideoStateObj *arg1, MsvCtrl10 *arg2);
 void func_00009340(s32 **arg0);
 void func_0000936C(s32 **arg0);
 void func_000093AC(void);
@@ -5944,7 +5989,7 @@ void func_00009E70(s32 arg0, s32 arg1, s32 arg2);
 M2C_UNK func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
 void func_0000A7B4(s32, s32, s32, s32);
 void func_0000A820(s32 arg0);
-void func_0000A9AC(void *arg0, s32 arg1, s32 arg2);
+void func_0000A9AC(struct Unk_D_000663E8 *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
 void func_0000B178(s32);
 #else
@@ -5957,7 +6002,7 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0);
 #endif
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0);
 void func_0000B70C(struct Unk_func_0000B70C_0 *arg0, s32 arg1, s32 arg2);
-s32 func_0000B728(void *arg0);
+s32 func_0000B728(struct Unk_D_000663E8 *arg0);
 void func_0000B890(void);
 void func_0000BB58(void);
 void func_0000BBA0(void);
@@ -5969,14 +6014,14 @@ void func_0000C9D8(s32 **arg0);
 s32 func_0000C9E8(s32, s32);
 s32 func_0000D194(s32 arg0);
 void func_0000D2A4(void);
-void func_0000D344(void *arg0, s32 arg1);
+void func_0000D344(struct Unk_D_000663E8 *arg0, s32 arg1);
 void func_0000D428(s32 *arg0, s32 *arg1);
 M2C_UNK func_0000D504(s32);
 M2C_UNK func_0000D59C(s32);
 void func_0000D638(s32 **arg0);
 void func_0000D688(s32 **arg0);
 M2C_UNK func_0000D698(s32);
-void func_0000D69C(void *arg0);
+void func_0000D69C(struct Unk_D_000663E8 *arg0);
 s32 func_0000D6DC(s32, s32);
 void func_0000D72C(void);
 #if FW_VERSION == 100
@@ -5984,8 +6029,8 @@ void func_0000D938(Unk_D_000663E8 *o, s32 mode);
 #else
 M2C_UNK func_0000D938(Unk_D_000663E8 *, M2C_UNK);
 #endif
-void func_0000D944(void *arg0, s32 arg1, s32 arg2);
-s32 func_0000D9A0(void *arg0);
+void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2);
+s32 func_0000D9A0(MsvZoomCtrl *arg0);
 void func_0000D9D8(s32 a, s32 b);
 #if FW_VERSION == 100
 void func_0000DA00(void);
@@ -6004,9 +6049,9 @@ s32 func_0000EB04(s32, s32, s32, s32, s32);
 void func_0000EB18(VideoStateObj *arg0);
 s32 func_0000EC84(s32);
 void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0);
-void func_0000F258(void *arg0);
+void func_0000F258(MsvZoomCtrl *arg0);
 void func_0000F268(s32 **arg0);
-void func_0000F280_v150(void *arg0);
+void func_0000F280_v150(MsvZoomCtrl *arg0);
 s32 func_0000F290(s32);
 s32 func_0000F2CC(void);
 s32 func_0000F384(void);
@@ -6015,7 +6060,7 @@ s32 func_0000F42C(s32 arg0, s32 arg1);
 void func_0000F598(M2C_UNK **arg0);
 void func_0000F5C4(s32 **arg0);
 void func_0000F5F0(s32 **arg0);
-void func_0000FB04(s32 arg0, void *arg1);
+void func_0000FB04(s32 arg0, MsvEvt8 *arg1);
 s32 func_0000FBDC(s32, s32);
 void func_0000FDD4(void);
 void func_0000FFE4(s32 arg0);
