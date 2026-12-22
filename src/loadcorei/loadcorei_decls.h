@@ -156,17 +156,9 @@ typedef struct {
     void *vStubTable; /* 0x14 */
 } SceStubLibraryEntryTable;
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
-#define LIBSYM_strlen __asm__("strlen")
-#else
-#define LIBSYM_strlen
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201
-#define LIBSYM_strncpy __asm__("strncpy")
-#else
-#define LIBSYM_strncpy
-#endif
+
+
 
 /* systable.c (1.00 layouts confirmed in the asm) */
 typedef struct SceSysCallEntryTable {
