@@ -224,13 +224,15 @@ s32 func_0001D7C8(s32 a) {
 
 #if FW_VERSION == 100
 s32 func_0001D800(void *arg0, s32 arg1) {
-    (void) arg1;
+    func_000263E8(M2C_FIELD(arg0, s32 *, 4), arg1);
+    return 1;
+}
 #else
 s32 func_0001D800(void *arg0) {
-#endif
     func_000263E8(M2C_FIELD(arg0, s32 *, 4));
     return 1;
 }
+#endif
 
 s32 func_0001D820(void) {
     return 0;

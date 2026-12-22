@@ -580,10 +580,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005DA8);
 #endif
 
 #if FW_VERSION == 100
-extern void **D_00065FB0_o __asm__("D_00065FB0");
-
 extern "C" void func_00005DEC(s32 a0) {
-    void **o = D_00065FB0_o;
+    void **o = (void **) D_00065FB0;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -3344,12 +3342,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009798);
 #endif
 
 #if FW_VERSION < 280
-extern "C" s32 q_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 
 extern "C" s32 func_0000980C(void *arg0) {
     s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x3C);
-    q_wait(M2C_FIELD(arg0, s32 *, 0x3C), 1, 0);
+    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x3C), 1, 0);
     s32 r = M2C_FIELD(arg0, s32 *, 4)++;
     sceKernelSignalSema(*p, 1);
     return r;
@@ -7398,20 +7395,14 @@ s32 func_0000D9A0(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_D9D8_0[1] __asm__("D_00047034") = {0x43700000};
-extern const u32 d_D9D8_1[1] __asm__("D_00047038") = {0x42000000};
-extern const u32 d_D9D8_2[1] __asm__("D_0004703C") = {0x3F800000};
-extern const float k_D9D8_0 __asm__("D_00047034");
-extern const float k_D9D8_1 __asm__("D_00047038");
-extern const float k_D9D8_2 __asm__("D_0004703C");
 extern float D_00049F00[4];
 
 extern "C" void func_0000D9D8(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
-        D_00049F00[0] = k_D9D8_0;
+        D_00049F00[0] = 240.0f;
         D_00049F00[2] = 0;
-        D_00049F00[1] = k_D9D8_1;
-        D_00049F00[3] = k_D9D8_2;
+        D_00049F00[1] = 32.0f;
+        D_00049F00[3] = 1.0f;
     }
 }
 #endif
@@ -8147,18 +8138,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000114B8);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_11594_0[1] __asm__("D_00047244") = {0x43900000};
-extern const u32 d_11594_1[1] __asm__("D_00047248") = {0x42C80000};
-extern const float k_11594_0 __asm__("D_00047244");
-extern const float k_11594_1 __asm__("D_00047248");
 extern const float D_00062CF4;
 extern float D_00049F10[4];
 
 extern "C" void func_00011594(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
-        D_00049F10[0] = k_11594_0;
+        D_00049F10[0] = 288.0f;
         D_00049F10[2] = 0;
-        D_00049F10[1] = k_11594_1;
+        D_00049F10[1] = 100.0f;
         D_00049F10[3] = D_00062CF4;
     }
 }

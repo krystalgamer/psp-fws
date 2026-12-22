@@ -686,9 +686,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000480);
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern void **D_00065DF0_o __asm__("D_00065DF0");
 extern "C" void func_000004B4(s32 a0) {
-    void **o = D_00065DF0_o;
+    void **o = (void **) D_00065DF0;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -774,9 +773,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000005A4);
 #endif
 
 #if FW_VERSION == 100
-extern void **D_00065DF4_o __asm__("D_00065DF4");
 extern "C" void func_00000680(s32 a0) {
-    void **o = D_00065DF4_o;
+    void **o = (void **) D_00065DF4;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -875,9 +873,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000890);
 #endif
 
 #if FW_VERSION == 100
-extern void **D_00065DF8_o __asm__("D_00065DF8");
 extern "C" void func_0000098C(s32 a0) {
-    void **o = D_00065DF8_o;
+    void **o = (void **) D_00065DF8;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -962,9 +959,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000AD0);
 #endif
 
 #if FW_VERSION == 100
-extern void **D_00065E00_o __asm__("D_00065E00");
 extern "C" void func_00000BAC(s32 a0) {
-    void **o = D_00065E00_o;
+    void **o = (void **) D_00065E00;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -1072,9 +1068,8 @@ s32 func_00000E24(void) {
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern void **D_00065E04_o __asm__("D_00065E04");
 extern "C" void func_00000E40(s32 a0) {
-    void **o = D_00065E04_o;
+    void **o = (void **) D_00065E04;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -1089,9 +1084,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000E40);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern void **D_00065DFC_o __asm__("D_00065DFC");
 extern "C" void func_00000E84(s32 a0) {
-    void **o = D_00065DFC_o;
+    void **o = (void **) D_00065DFC;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -1111,10 +1105,9 @@ void func_00000EC8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" void q_a(s32 *, s32) __asm__("func_00002868");
 extern "C" void func_00000F10(char *a0) {
     char *p;
-    q_a((s32 *)&p, 0);
+    func_00002868((s32 *)&p, 0);
     (*(void (**)(char *, char **, s32))(*(char **)a0 + 0xA8))(a0, &p, 0);
     if (p) {
         s32 c = *(s32 *)(p + 4) - 1;
@@ -1609,9 +1602,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000013B8);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern void **D_000496A4_o __asm__("D_000496A4");
 extern "C" void func_00001400(s32 a0) {
-    void **o = D_000496A4_o;
+    void **o = (void **) D_000496A4;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -1643,11 +1635,11 @@ void func_00001444(struct Unk_func_00006D98_0 *arg0) {
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" s32 func_0000C14C_3(s32, s32, s32, s32) __asm__("func_0000C14C");
+extern "C" s32 func_0000C14C(s32, s32, s32, s32);
 void func_00001444(s32 arg0, s32 arg1, s32 arg2) {
     if (D_000496A4 == 0) {
     } else {
-        func_0000C14C_3(D_000496A4, arg0, arg1, arg2);
+        func_0000C14C(D_000496A4, arg0, arg1, arg2);
     }
 }
 #else
@@ -1754,9 +1746,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000198C);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern void **D_00065DE4_o __asm__("D_00065DE4");
 extern "C" void func_00001A2C(s32 a0) {
-    void **o = D_00065DE4_o;
+    void **o = (void **) D_00065DE4;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */

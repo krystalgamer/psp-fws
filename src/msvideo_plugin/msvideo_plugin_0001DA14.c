@@ -9,10 +9,9 @@
 
 #if FW_VERSION == 100
 extern const char D_00048630[0x20] = "Thread ID = %x : \n";
-extern "C" s32 alias1D0D4(const char *, s32) __asm__("func_0001D0D4");
 
 extern "C" void func_0001DA14(s32 arg0) {
-    alias1D0D4(D_00048630, *(s32 *)(arg0 + 4));
+    ((void (*)(const char *, s32)) func_0001D0D4)(D_00048630, *(s32 *)(arg0 + 4));
 }
 
 s32 func_000250D4(s32 arg0) {
@@ -27,9 +26,15 @@ Class_000644E8::Class_000644E8() {
     func_0002558C((s32) this + 4);
 }
 
+#if FW_VERSION == 100
+Class_000644E8::Class_000644E8(const char *arg0) {
+    func_0002564C((s32 *)((s32) this + 4), (void *) arg0);
+}
+#else
 Class_000644E8::Class_000644E8(const char *) {
     func_0002564C((s32) this + 4);
 }
+#endif
 
 Class_000644E8::~Class_000644E8() {
     func_00025708(M2C_FIELD(this, s32 *, 4));
@@ -122,7 +127,7 @@ extern "C" s32 func_0002534C(s32 id, s32 bits, s32 mode, s32 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002534C);
 #endif
 
-extern "C" s32 q_wait(s32 id, u32 bits, u32 wait, u32 *out, u32 *to) __asm__("sceKernelWaitEventFlag");
+extern "C" s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, u32 *to);
 extern "C" s32 func_0001DD20(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) {
     s32 r = 0;
     u32 w = 0;
@@ -136,7 +141,7 @@ extern "C" s32 func_0001DD20(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) 
     default:
         return -0x11;
     }
-    s32 e = q_wait(id, bits, w, (u32 *)out, (u32 *)&timeout);
+    s32 e = sceKernelWaitEventFlag(id, bits, w, (u32 *)out, (u32 *)&timeout);
     if (e != 0) r = (e == (s32)0x800201A8) ? -0x32 : -5;
     return r;
 }
@@ -199,16 +204,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001DE54);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 CItemList_Get2(s32, s32) __asm__("func_00025B20");
 extern s32 D_000CD700[];
 
-s32 FindItem_254FC(s32 arg0, s32 *arg1) __asm__("func_000254FC");
-s32 FindItem_254FC(s32 arg0, s32 *arg1) {
+extern "C" s32 func_000254FC(s32 arg0, s32 *arg1) {
     s32 r = 0;
     s32 i;
     s32 n = D_000CD700[1];
     for (i = 0; i < n; i++) {
-        r = CItemList_Get2((s32) D_000CD700, i);
+        r = func_00025B20((s32) D_000CD700, i);
         if (*(s32 *) r == arg0) {
             *arg1 = i;
             return r;
@@ -223,8 +226,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000254FC);
 #endif
 
 #if FW_VERSION == 100
+struct PsLL;
 extern "C" s32 sceKernelCreateSema(s32, s32, s32, s32, s32);
-extern "C" void v_ad3(s32, s32 *) __asm__("func_00025B70");
+extern "C" s32 func_00025B70(PsLL *l, s32 v);
 
 extern "C" s32 func_0002558C(s32 *out) {
     s32 *o = (s32 *) operator new(12);
@@ -238,7 +242,7 @@ extern "C" s32 func_0002558C(s32 *out) {
             o[1] = e;
             o[2] = -1;
             *out = o[0];
-            v_ad3((s32) D_000CD700, o);
+            func_00025B70((PsLL *) D_000CD700, (s32) o);
             return 0;
         }
     }
@@ -251,9 +255,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002558C);
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelCreateSema(s32, s32, s32, s32, s32);
-extern "C" void v_ad3(s32, s32 *) __asm__("func_00025B70");
-extern "C" s32 v_cmx(s32 *, void *) __asm__("func_0002564C");
-extern "C" s32 v_cmx(s32 *out, void *name) {
+extern "C" s32 func_0002564C(s32 *out, void *name) {
     s32 *o = (s32 *) operator new(12);
     s32 s, e;
     if (o == 0) return -5;
@@ -265,7 +267,7 @@ extern "C" s32 v_cmx(s32 *out, void *name) {
             o[1] = e;
             o[2] = -1;
             *out = o[0];
-            v_ad3((s32) D_000CD700, o);
+            func_00025B70((PsLL *) D_000CD700, (s32) o);
             return 0;
         }
     }
@@ -281,7 +283,7 @@ extern "C" void *func_00025BF4(s32, s32);
 extern "C" s32 func_00025708(s32);
 extern "C" s32 func_00025708(s32 arg0) {
     s32 x;
-    s32 *obj = (s32 *) FindItem_254FC(arg0, &x);
+    s32 *obj = (s32 *) func_000254FC(arg0, &x);
     if (obj != 0) {
         if (sceKernelDeleteSema(obj[0]) != 0) return -5;
         if (sceKernelDeleteEventFlag(obj[1]) != 0) return -5;
@@ -300,12 +302,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025708);
 #if FW_VERSION == 100
 extern "C" s32 sceKernelGetThreadId(void);
 struct Mtx_257A0 { s32 sema; s32 evf; s32 owner; };
-extern "C" Mtx_257A0 *func_000254FC(s32, void *);
 extern "C" s32 func_000257A0(s32 id) {
     u32 tmp;
     u32 out;
     s32 ret = 0;
-    Mtx_257A0 *m = func_000254FC(id, &tmp);
+    Mtx_257A0 *m = (Mtx_257A0 *) func_000254FC(id, (s32 *) &tmp);
     if (m == 0) return -5;
     while (ret == 0) {
         s32 r = sceKernelWaitSema(m->sema, 1, 0);
@@ -337,7 +338,7 @@ extern "C" s32 sceKernelGetThreadId(void);
 extern "C" s32 func_0001E23C(s32 arg0) {
     s32 x;
     s32 r = 0;
-    s32 *o = (s32 *) FindItem_254FC(arg0, &x);
+    s32 *o = (s32 *) func_000254FC(arg0, &x);
     if (o == 0) return -5;
     if (sceKernelWaitSema(o[0], 1, 0) == 0) {
         if (o[2] == -1) {
@@ -361,11 +362,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001E23C);
 extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 sceKernelGetThreadId(void);
-extern "C" s32 *q25940_get(void *, void *) __asm__("func_000254FC");
 extern "C" s32 func_00025940(s32 a) {
     s32 sp[4];
     s32 r = 0;
-    s32 *o = q25940_get((void *)a, sp);
+    s32 *o = (s32 *) func_000254FC(a, sp);
     if (o == 0) return -5;
     if (sceKernelWaitSema(o[0], 1, 0) != 0) {
         r = -5;
@@ -387,11 +387,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025940);
 #if FW_VERSION == 100
 extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
-extern "C" s32 *get_1E38C(void *, void *) __asm__("func_000254FC");
 extern "C" s32 func_0001E38C(void *a) {
     s32 sp[4];
     s32 r = 0;
-    s32 *o = get_1E38C(a, sp);
+    s32 *o = (s32 *) func_000254FC((s32) a, sp);
     if (o == 0) return -5;
     if (sceKernelWaitSema(o[0], 1, 0) == 0) {
         o[2] = 0;
@@ -431,7 +430,11 @@ void func_0001E4AC(void) {
     func_00025A64(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+s32 func_00025B20(s32 arg0, s32 arg1) {
+#else
 s32 func_00025B20(void) {
+#endif
     s32 *temp_v0;
     s32 var_v0;
 
@@ -546,23 +549,21 @@ Class_00064670::~Class_00064670() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 CItemList_Get(s32, s32) __asm__("func_000265A8");
 extern s32 D_000CD70C[];
 
-s32 FindItem_25D5C(s32 arg0, s32 *arg1) __asm__("func_00025D5C");
-s32 FindItem_25D5C(s32 arg0, s32 *arg1) {
+extern "C" s32 func_00025D5C(s32 arg0, s32 arg1) {
     s32 r = 0;
     s32 i;
     s32 n = D_000CD70C[1];
     for (i = 0; i < n; i++) {
-        r = CItemList_Get((s32) D_000CD70C, i);
+        r = func_000265A8((s32) D_000CD70C, i);
         if (*(s32 *) (r + 0x30) == arg0) {
-            *arg1 = i;
+            *(s32 *) arg1 = i;
             return r;
         }
         r = 0;
     }
-    *arg1 = i;
+    *(s32 *) arg1 = i;
     return r;
 }
 #else
@@ -676,7 +677,7 @@ extern "C" void func_00025FF0(void) {
     s32 *e = 0;
     if (n > 0) {
         do {
-            e = (s32 *)CItemList_Get((s32) D_000CD70C, i);
+            e = (s32 *)func_000265A8((s32) D_000CD70C, i);
             i++;
             if (e[0x34 / 4] == tid) goto found;
         } while (__builtin_expect(i < n, 0));
@@ -796,17 +797,15 @@ s32 func_0001EC68(void) { sceKernelDelayThread(1); return 0; }
 
 #if FW_VERSION == 100
 extern s32 D_000CD70C[];
-extern "C" s32 q_265A8(void *, s32) __asm__("func_000265A8");
 extern "C" s32 sceKernelGetThreadId(void);
-extern "C" s32 q_262EC(s32 *out) __asm__("func_000262EC");
-extern "C" s32 q_262EC(s32 *out) {
+extern "C" s32 func_000262EC(s32 *out) {
     s32 i = 0;
     s32 tid = sceKernelGetThreadId();
     s32 n = D_000CD70C[1];
     *out = 0;
     if (n > 0) {
         do {
-            s32 *e = (s32 *)q_265A8(D_000CD70C, i);
+            s32 *e = (s32 *)func_000265A8((s32) D_000CD70C, i);
             i++;
             if (e[0x34 / 4] == tid) {
                 *out = e[0x30 / 4];
@@ -841,8 +840,7 @@ M2C_UNK *func_000263B0(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" s32 sceKernelChangeThreadPriority(s32, s32);
 extern s32 D_0006471C[];
-extern "C" s32 q_p(s32, s32) __asm__("func_000263E8");
-extern "C" s32 q_p(s32 arg0, s32 arg1) {
+extern "C" s32 func_000263E8(s32 arg0, s32 arg1) {
     s32 x;
     s32 obj = func_00025D5C(arg0, (s32) &x);
     if (obj != 0) {
@@ -905,7 +903,11 @@ void func_0001EF24(void) {
     func_000264EC(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+s32 func_000265A8(s32 arg0, s32 arg1) {
+#else
 s32 func_000265A8(void) {
+#endif
     s32 *temp_v0;
     s32 var_v0;
 
@@ -1008,7 +1010,7 @@ Class_00064930::~Class_00064930() {
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_00064930);
 
 
-extern "C" void func_000262EC(s32 *);
+extern "C" s32 func_000262EC(s32 *);
 extern "C" void func_0005C07C(const char *, s32 *, s32, s32, s32, s32, s32);
 
 extern "C" s32 func_000267E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
