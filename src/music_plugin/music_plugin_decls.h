@@ -4629,12 +4629,14 @@ extern u32 D_00061C9C;
 extern u32 D_00061CA0;
 #endif
 extern u32 D_00061CA4;
-extern s32 D_00061DFC;
+extern paf::View *D_00061DFC;
+extern paf::View *D_00061E00;
 extern s32 D_00061E14;
 extern s32 D_00061E1C;
 extern s32 D_00061E34;
-extern s32 D_00061E3C;
-extern s32 D_00061E48;
+extern vsh::MessageDialog *D_00061E3C;
+extern paf::PhWidget *D_00061E44;
+extern paf::PhWidget *D_00061E48;
 extern M2C_UNK D_00061F10;
 extern s32 D_00061FB0;
 extern s32 D_00061FB4;

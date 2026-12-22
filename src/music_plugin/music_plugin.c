@@ -1462,9 +1462,9 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0000A750);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_000099AC(void) {
-    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C2B8));
-    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C15C));
-    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C2C8));
+    D_00061DFC->paf::View::PageClose((char const*) (&D_0005C2B8));
+    D_00061DFC->paf::View::PageClose((char const*) (&D_0005C15C));
+    D_00061DFC->paf::View::PageClose((char const*) (&D_0005C2C8));
     D_00061E3C = 0;
     D_00061E48 = 0;
 }
