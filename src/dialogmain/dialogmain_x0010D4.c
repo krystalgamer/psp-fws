@@ -23,28 +23,29 @@ void func_0000138C(VMap *m) {
 
 // symbol: func_000013A8
 
-VMapVal &VMap::operator[](const Str_000010D4 &key) {
-    VMapIter it = Find(key);
-    if (it == End()) {
+extern "C" VMapVal *func_000013A8(VMap *self, const Str_000010D4 &key) {
+    VMapIter it = self->Find(key);
+    if (it == self->End()) {
         VMapPairLocal p(key);
-        return Insert(p.kv).it.node->kv.val;
+        return &self->Insert(p.kv).it.node->kv.val;
     }
-    return it.node->kv.val;
+    return &it.node->kv.val;
 }
 
 // symbol: func_000011EC
 
-Str_000010D4 &Str_000010D4::operator=(const char *s) {
+extern "C" void *func_000011EC(void *self_raw, const char *s) {
+    Str_000010D4 *self = (Str_000010D4 *)self_raw;
     s32 n;
 
     n = 0;
     if (s != 0) {
         n = sce_paf_private_strlen(s);
     }
-    return Assign(s, n);
+    return &self->Assign(s, n);
 }
 
-Str_000010D4 &Str_000010D4::operator=(const Str_000010D4 &o) {
+VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -78,20 +79,21 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 // symbol: func_0000150C
 
-Str_000010D4 &Str_000010D4::Assign(const char *s, s32 n) {
-    if (buf != &PRX_ZERO) {
-        sce_paf_private_free2(buf);
+extern "C" void *func_0000150C(void *self_raw, const char *s, s32 n) {
+    Str_000010D4 *self = (Str_000010D4 *)self_raw;
+    if (self->buf != &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (s != 0 && s[0] != 0) {
-        buf = (char *) sce_paf_private_malloc2(n + 1);
-        len = n;
-        sce_paf_private_memcpy(buf, s, n);
-        buf[n] = 0;
+        self->buf = (char *) sce_paf_private_malloc2(n + 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, s, n);
+        self->buf[n] = 0;
     } else {
-        buf = &PRX_ZERO;
-        len = 0;
+        self->buf = &PRX_ZERO;
+        self->len = 0;
     }
-    return *this;
+    return self;
 }
 
 void VMap::Clear() {
@@ -122,8 +124,9 @@ void VMap::Clear() {
 
 // symbol: func_00001734
 
-VMapNode *VMap::FindNode(const Str_000010D4 &key) {
-    VMapNode *n = root;
+extern "C" VMapNode *func_00001734(VMap *self, const Str_000010D4 *key_p) {
+    const Str_000010D4 &key = *key_p;
+    VMapNode *n = self->root;
     VMapLess less;
 
     while (n != 0) {
@@ -144,16 +147,16 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 // symbol: func_00001804
 
-VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+extern "C" VMapNode *func_00001804(VMap *self, const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
-    VMapNode *n = root;
+    VMapNode *n = self->root;
     VMapLess less;
 
     while (n != 0) {
         parent = n;
         if (VMapBothRed(n)) {
-            Rebalance(n);
+            self->Rebalance(n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -174,14 +177,14 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
         new (n) VMapNode(parent, kv);
     }
     if (dir == 0) {
-        root = n;
+        self->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    count++;
-    Rebalance(n);
+    self->count++;
+    self->Rebalance(n);
     if (inserted != 0) {
         *inserted = true;
     }

@@ -143,23 +143,33 @@ class Str_000010D4_Alloc {
 public:
     ~Str_000010D4_Alloc() {}
 };
-class Str_000010D4 {
+extern "C" void *func_000011EC(void *, const char *);
+extern "C" void *func_0000150C(void *, const char *, s32);
+class VStr {
 public:
     char *buf;
     s32 len;
+    VStr &operator=(const VStr &o);
+};
+class Str_000010D4 : public VStr {
+public:
     s32 unk8;
-    Str_000010D4() : buf((char *) &PRX_ZERO), len(0) {}
-    Str_000010D4(const Str_000010D4_Alloc &a) : buf((char *) &PRX_ZERO), len(0) {}
-    Str_000010D4(const char *s) : buf((char *) &PRX_ZERO), len(0) {
+    Str_000010D4() { buf = (char *) &PRX_ZERO; len = 0; }
+    Str_000010D4(const Str_000010D4_Alloc &a) { buf = (char *) &PRX_ZERO; len = 0; }
+    Str_000010D4(const char *s) {
+        buf = (char *) &PRX_ZERO;
+        len = 0;
         *this = s;
     }
-    Str_000010D4(const Str_000010D4 &o) : buf((char *) &PRX_ZERO), len(0) {
-        *this = o;
+    Str_000010D4(const Str_000010D4 &o) {
+        buf = (char *) &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
     }
     ~Str_000010D4();
-    Str_000010D4 &operator=(const Str_000010D4 &o) __asm__("_ZN4VStraSERKS_");
-    Str_000010D4 &operator=(const char *s) __asm__("func_000011EC");
-    Str_000010D4 &Assign(const char *s, s32 n) __asm__("func_0000150C");
+    inline Str_000010D4 &operator=(const Str_000010D4 &o) { return *(Str_000010D4 *)&VStr::operator=(o); }
+    inline Str_000010D4 &operator=(const char *s) { return *(Str_000010D4 *)func_000011EC(this, s); }
+    inline Str_000010D4 &Assign(const char *s, s32 n) { return *(Str_000010D4 *)func_0000150C(this, s, n); }
 };
 #endif
 
@@ -180,6 +190,9 @@ class Str_000059C0_Alloc {
 public:
     ~Str_000059C0_Alloc() {}
 };
+extern "C" void *func_000059F0(void *, const u16 *);
+extern "C" void *func_00005AD8(void *, const void *);
+extern "C" void *func_00005B94(void *, const u16 *, s32);
 class Str_000059C0 {
 public:
     u16 *buf;
@@ -188,9 +201,9 @@ public:
     Str_000059C0(const Str_000059C0_Alloc &a = Str_000059C0_Alloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
     Str_000059C0(const Str_000059C0 &o) : buf((u16 *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_000059C0();
-    Str_000059C0 &operator=(const u16 *s) __asm__("func_000059F0");
-    Str_000059C0 &operator=(const Str_000059C0 &o) __asm__("func_00005AD8");
-    Str_000059C0 &Assign(const u16 *s, s32 n) __asm__("func_00005B94");
+    inline Str_000059C0 &operator=(const u16 *s) { return *(Str_000059C0 *)func_000059F0(this, s); }
+    inline Str_000059C0 &operator=(const Str_000059C0 &o) { return *(Str_000059C0 *)func_00005AD8(this, &o); }
+    inline Str_000059C0 &Assign(const u16 *s, s32 n) { return *(Str_000059C0 *)func_00005B94(this, s, n); }
 };
 #endif
 
@@ -299,21 +312,27 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap;
+extern "C" void *func_00001A3C(void **);
+extern "C" VMapNode *func_00001734(VMap *, const Str_000010D4 *);
+extern "C" VMapVal *func_000013A8(VMap *, const Str_000010D4 &);
+extern "C" VMapNode *func_00001804(VMap *, const VMapPair &, bool *);
+extern "C" void func_00001A74(void *, void *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_00001A3C");
+    inline VMapNode *First() { return (VMapNode *)func_00001A3C((void **)this); }
     void Clear();
-    VMapNode *FindNode(const Str_000010D4 &key) __asm__("func_00001734");
+    inline VMapNode *FindNode(const Str_000010D4 &key) { return func_00001734(this, &key); }
     VMapIter Find(const Str_000010D4 &key) __asm__("func_000012D0");
     VMapIter End() {
         return VMapIter(0);
     }
-    VMapVal &operator[](const Str_000010D4 &key) __asm__("func_000013A8");
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00001804");
+    inline VMapVal &operator[](const Str_000010D4 &key) { return *func_000013A8(this, key); }
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_00001804(this, kv, inserted); }
     VMapInsertResult Insert(const VMapPair &kv);
-    void Rebalance(VMapNode *n) __asm__("func_00001A74");
+    inline void Rebalance(VMapNode *n) { func_00001A74(this, n); }
 };
 #endif
 
@@ -910,7 +929,6 @@ void func_00001190(void);
 void func_000011AC(void);
 void func_000011C8(s32 arg0);
 void func_000011E4(void);
-s32 func_000011EC(s32, s32);
 void func_00001200(void);
 void func_0000121C(void);
 void func_00001238(void);
