@@ -776,10 +776,8 @@ void func_000006AC(u32 a0, u32 exportAddr, s32 unlink) {
 INCLUDE_ASM("nonmatchings/loadcore", func_000006AC);
 #endif
 
-s32 func_000008D0(s32 arg0, s32 arg1, s32 arg2)
+s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 arg2)
 {
-    SceResidentLibraryEntryTable *lib = (SceResidentLibraryEntryTable *)arg0;
-    SceStubLibraryEntryTable *stub = (SceStubLibraryEntryTable *)arg1;
     s32 nStub = stub->vStubCount;
     s32 nLib = lib->vStubCount;
     u32 *nids;
@@ -1163,8 +1161,7 @@ s32 func_000014B0(SceResidentLibrary *a, SceResidentLibrary *b) {
 
 #if FW_VERSION < 152
 #if FW_VERSION == 100
-s32 func_000014F8(s32 arg0, s32 isUserLib) {
-    SceResidentLibraryEntryTable *libEntryTable = (SceResidentLibraryEntryTable *)arg0;
+s32 func_000014F8(SceResidentLibraryEntryTable *libEntryTable, s32 isUserLib) {
     SceResidentLibrary *nLib;
     SceResidentLibrary *curLib;
     SceStubLibrary *updatableStubLib;
@@ -1647,10 +1644,9 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelCanReleaseLibrary);
 #endif
 
 #if FW_VERSION < 150
-s32 func_00001B6C(s32 arg0, s32 arg1, s32 arg2)
+s32 func_00001B6C(SceStubLibraryEntryTable *ent, s32 arg1, s32 arg2)
 {
-    SceStubLibraryEntryTable *ent = (SceStubLibraryEntryTable *)arg0;
-    void *end = (void *)(arg0 + (((u32)arg1 >> 2) << 2));
+    void *end = (void *)((u8 *)ent + (((u32)arg1 >> 2) << 2));
     char *dupFmt;
     SceStubLibrary *stub;
 

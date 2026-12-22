@@ -393,7 +393,7 @@ void func_000006AC(u32 addr, u32 value, s32 arg2);
 #else
 s32 func_000006AC(u32 addr, u32 value, s32 arg2);
 #endif
-s32 func_000008D0(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2);
 s32 func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);
 s32 func_00000ACC(SceResidentLibrary *a, SceResidentLibrary *b);
 s32 func_00000ADC(SceResidentLibrary *lib, SceStubLibrary *stub);
@@ -401,8 +401,12 @@ s32 func_00000AEC(SceResidentLibrary *lib, SceStubLibrary *stub);
 s32 func_00000B10(SceResidentLibrary *lib, SceStubLibrary *stub);
 void func_00000B98(SceStubLibrary *stub, SceStubLibraryEntryTable *ent);
 SceUID func_00000C08(void);
+#if FW_VERSION == 100
+s32 func_000014F8(SceResidentLibraryEntryTable *, s32);
+#else
 s32 func_000014F8(s32, s32);
-s32 func_00001B6C(s32 arg0, s32 arg1, s32 arg2);
+#endif
+s32 func_00001B6C(SceStubLibraryEntryTable *arg0, s32 arg1, s32 arg2);
 s32 func_00001D1C(s32);
 s32 func_00001ECC(void);
 s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);

@@ -1955,8 +1955,7 @@ void func_00003478(SceNetAdhocMatchingPeer *arg0) {
 #endif
 
 #if FW_VERSION >= 350
-void func_00002B68(struct Unk_func_00002B68_0 *arg0) {
-    SceNetAdhocMatchingPeer *obj = (SceNetAdhocMatchingPeer *)arg0;
+void func_00002B68(SceNetAdhocMatchingPeer *obj) {
     s32 temp_s1;
     s32 temp_v1;
 
@@ -1971,8 +1970,7 @@ void func_00002B68(struct Unk_func_00002B68_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
-void func_00002B68(struct Unk_func_00002B68_0 *arg0) {
-    SceNetAdhocMatchingPeer *obj = (SceNetAdhocMatchingPeer *)arg0;
+void func_00002B68(SceNetAdhocMatchingPeer *obj) {
     s32 temp_s1;
     s32 temp_v1;
 

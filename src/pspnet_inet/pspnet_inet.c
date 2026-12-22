@@ -291,14 +291,13 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 
 s32 func_00001624(s32 sock, void *msg, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq);
 
-s32 sceNetConfigAddArp(s32 arg0, s32 arg1) {
+s32 sceNetConfigAddArp(s32 arg0, u8 *ip) {
     struct {
         struct rt_msghdr rtm;
         u8 space[512];
     } msg;
     struct sockaddr_in sin;
     struct sockaddr_dl sdl_new;
-    u8 *ip = (u8 *)arg1;
     s32 sock;
     s32 ret;
     struct sockaddr_in *sin2;
@@ -346,13 +345,12 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddArp);
 #endif
 
 #if FW_VERSION == 100
-s32 sceNetConfigDelArp(s32 arg0, s32 arg1) {
+s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
     struct {
         struct rt_msghdr rtm;
         u8 space[512];
     } msg;
     struct sockaddr_in sin;
-    u8 *ip = (u8 *)arg1;
     s32 sock;
     s32 ret;
     struct sockaddr_in *sin2;
@@ -406,9 +404,7 @@ typedef struct SceNetArpInfo {
     char ifname[16];
 } SceNetArpInfo;
 
-s32 sceNetConfigGetArpInfo(s32 arg0, s32 arg1) {
-    u32 *sizePtr = (u32 *)arg0;
-    SceNetArpInfo *out = (SceNetArpInfo *)arg1;
+s32 sceNetConfigGetArpInfo(u32 *sizePtr, SceNetArpInfo *out) {
     char *buf;
     u32 needed;
     char *p;

@@ -3232,10 +3232,18 @@ s32 sceKernelSignalSema(u32, s32);
 s32 sceNetBcmp(const void *b1, const void *b2, u32 len);
 void sceNetBcopy(const void *src, void *dst, s32 len);
 void sceNetBzero(void *p, u32 n);
+#if FW_VERSION == 100
+struct SceNetArpInfo;
+s32 sceNetConfigAddArp(s32, u8 *);
+s32 sceNetConfigDelArp(s32, u8 *);
+s32 sceNetConfigDelDefaultRoute(void);
+s32 sceNetConfigGetArpInfo(u32 *, struct SceNetArpInfo *);
+#else
 s32 sceNetConfigAddArp(s32, s32);
 s32 sceNetConfigDelArp(s32, s32);
 s32 sceNetConfigDelDefaultRoute(void);
 s32 sceNetConfigGetArpInfo(s32, s32);
+#endif
 s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
 s32 sceNetConfigGetDefaultRoute(struct in_addr *gw);
 s32 sceNetConfigGetRouteInfo(s32 *len, void *buf);

@@ -26,8 +26,7 @@ s32 func_00009880(s32 arg0) {
     return 0xF4240;
 }
 
-s32 func_000098A4(s32 arg0) {
-    SceNetApctlEapolCtx *obj = (SceNetApctlEapolCtx *)arg0;
+s32 func_000098A4(SceNetApctlEapolCtx *obj) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
