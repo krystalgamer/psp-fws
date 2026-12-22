@@ -972,7 +972,7 @@ void func_000011A0(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_0001D298((s32) D_00031B40);
+        func_0001D298((void *) D_00031B40);
     }
 }
 #endif
@@ -1016,7 +1016,7 @@ void func_000013C8(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_0001D298((s32) D_00031B40);
+        func_0001D298((void *) D_00031B40);
     }
 }
 #endif
@@ -3145,7 +3145,7 @@ void func_00009E6C(struct Unk_vt_func_00009E6C_arg0 **arg0) {
 
 #if FW_VERSION >= 201
 void func_00009E90(void) {
-    func_00007000();
+    ((void (*)(void))func_00007000)();
 }
 
 s32 func_00009EAC(void) {

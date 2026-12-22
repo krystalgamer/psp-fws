@@ -71,8 +71,8 @@ void Arr_0000970C::Clear() {
 }
 
 // symbol: func_00009C34
-void PArr_00018B30::Reserve(s32 n) {
-    PArr_00018B30 *a = this;
+extern "C" void func_00009C34(void *self_raw, s32 n) {
+    PArr_00018B30 *a = (PArr_00018B30 *)self_raw;
     typedef void *T;
 
     if (a->data == 0) {
