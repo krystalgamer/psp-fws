@@ -4012,14 +4012,20 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024414);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024738);
 #endif
 
-s32 func_00024808(void *arg0) {
+typedef struct VideoStreamBase {
+    VideoPluginVt *vt;
+    s32 status;
+} VideoStreamBase;
+
+s32 func_00024808(void *arg0_) {
+    VideoStreamBase *arg0 = (VideoStreamBase *)arg0_;
     void *sp0;
     func_00021BC0(arg0, 0);
-    ((M2C_UNK (*)(void *, M2C_UNK))((VideoPluginVt *)(M2C_FIELD(arg0, void **, 0)))->fn0C)(arg0, 1);
-    ((M2C_UNK (*)(void *, M2C_UNK))((VideoPluginVt *)(M2C_FIELD(arg0, void **, 0)))->fn18)(arg0, 0);
-    M2C_FIELD(arg0, s32 *, 4) = ((s32 (*)(void *, M2C_UNK, void *))((VideoPluginVt *)(M2C_FIELD(arg0, void **, 0)))->fn50)(arg0, 0, &sp0);
-    M2C_FIELD(arg0, s32 *, 4) = ((s32 (*)(void *, M2C_UNK, M2C_UNK, void *))((VideoPluginVt *)(M2C_FIELD(arg0, void **, 0)))->fn54)(arg0, 0, 0, &sp0);
-    M2C_FIELD(arg0, s32 *, 4) = ((s32 (*)(void *, M2C_UNK, M2C_UNK, M2C_UNK, void *))((VideoPluginVt *)(M2C_FIELD(arg0, void **, 0)))->fn58)(arg0, 0, 0xE000, 0, &sp0);
+    ((M2C_UNK (*)(void *, M2C_UNK))arg0->vt->fn0C)(arg0, 1);
+    ((M2C_UNK (*)(void *, M2C_UNK))arg0->vt->fn18)(arg0, 0);
+    arg0->status = ((s32 (*)(void *, M2C_UNK, void *))arg0->vt->fn50)(arg0, 0, &sp0);
+    arg0->status = ((s32 (*)(void *, M2C_UNK, M2C_UNK, void *))arg0->vt->fn54)(arg0, 0, 0, &sp0);
+    arg0->status = ((s32 (*)(void *, M2C_UNK, M2C_UNK, M2C_UNK, void *))arg0->vt->fn58)(arg0, 0, 0xE000, 0, &sp0);
     return 0;
 }
 
@@ -8034,50 +8040,63 @@ s32 func_0002EBC0(void *arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002EBD0);
 #endif
+typedef struct VideoTagBuf {
+    u8 pad0[8];
+    u8 *data;
+} VideoTagBuf;
+
 #if FW_VERSION == 103
-s32 func_000302D4(void *arg0, void *arg1) {
-    void *temp_a2;
+s32 func_000302D4(void *arg0_, void *arg1_) {
+    VideoTagBuf *arg0 = (VideoTagBuf *)arg0_;
+    s8 *arg1 = (s8 *)arg1_;
+    u8 *temp_a2;
 
-    temp_a2 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg1, s8 *, 0) = (s8) ((u8) M2C_FIELD(temp_a2, u8 *, 0) >> 4);
-    M2C_FIELD(arg1, s8 *, 1) = (s8) (M2C_FIELD(temp_a2, u8 *, 0) & 0xF);
-    M2C_FIELD(arg1, s8 *, 2) = (s8) ((u8) M2C_FIELD(temp_a2, u8 *, 1) >> 4);
-    M2C_FIELD(arg1, s8 *, 3) = (s8) (M2C_FIELD(temp_a2, u8 *, 1) & 1);
+    temp_a2 = arg0->data;
+    arg1[0] = (s8) (temp_a2[0] >> 4);
+    arg1[1] = (s8) (temp_a2[0] & 0xF);
+    arg1[2] = (s8) (temp_a2[1] >> 4);
+    arg1[3] = (s8) (temp_a2[1] & 1);
     return 0;
 }
 
-s32 func_00030310(void *arg0, void *arg1) {
-    void *temp_s0;
+s32 func_00030310(void *arg0_, void *arg1_) {
+    VideoTagBuf *arg0 = (VideoTagBuf *)arg0_;
+    s8 *arg1 = (s8 *)arg1_;
+    u8 *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg1, s8 *, 0) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 0) >> 4);
+    temp_s0 = arg0->data;
+    arg1[0] = (s8) (temp_s0[0] >> 4);
     sce_paf_private_memcpy(arg1 + 1, (s32) (temp_s0 + 2), 2);
-    M2C_FIELD(arg1, u8 *, 3) = (u8) M2C_FIELD(temp_s0, u8 *, 4);
-    M2C_FIELD(arg1, s8 *, 4) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 5) >> 4);
-    M2C_FIELD(arg1, s8 *, 5) = (s8) (M2C_FIELD(temp_s0, u8 *, 5) & 0xF);
+    ((u8 *)arg1)[3] = temp_s0[4];
+    arg1[4] = (s8) (temp_s0[5] >> 4);
+    arg1[5] = (s8) (temp_s0[5] & 0xF);
     return 0;
 }
 
-s32 func_0003037C(void *arg0, void *arg1) {
-    void *temp_s0;
+s32 func_0003037C(void *arg0_, void *arg1_) {
+    VideoTagBuf *arg0 = (VideoTagBuf *)arg0_;
+    s8 *arg1 = (s8 *)arg1_;
+    u8 *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg1, s8 *, 0) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 0) >> 4);
+    temp_s0 = arg0->data;
+    arg1[0] = (s8) (temp_s0[0] >> 4);
     sce_paf_private_memcpy(arg1 + 1, (s32) (temp_s0 + 2), 2);
-    M2C_FIELD(arg1, s8 *, 3) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 5) >> 4);
-    M2C_FIELD(arg1, s8 *, 4) = (s8) (M2C_FIELD(temp_s0, u8 *, 5) & 1);
+    arg1[3] = (s8) (temp_s0[5] >> 4);
+    arg1[4] = (s8) (temp_s0[5] & 1);
     return 0;
 }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 260
-s32 func_00030DE8(void *arg0, void *arg1) {
-    void *temp_a2;
+s32 func_00030DE8(void *arg0_, void *arg1_) {
+    VideoTagBuf *arg0 = (VideoTagBuf *)arg0_;
+    s8 *arg1 = (s8 *)arg1_;
+    u8 *temp_a2;
 
-    temp_a2 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg1, s8 *, 0) = (s8) ((u8) M2C_FIELD(temp_a2, u8 *, 0) >> 4);
-    M2C_FIELD(arg1, s8 *, 1) = (s8) (M2C_FIELD(temp_a2, u8 *, 0) & 0xF);
-    M2C_FIELD(arg1, s8 *, 2) = (s8) ((u8) M2C_FIELD(temp_a2, u8 *, 1) >> 4);
-    M2C_FIELD(arg1, s8 *, 3) = (s8) (M2C_FIELD(temp_a2, u8 *, 1) & 1);
+    temp_a2 = arg0->data;
+    arg1[0] = (s8) (temp_a2[0] >> 4);
+    arg1[1] = (s8) (temp_a2[0] & 0xF);
+    arg1[2] = (s8) (temp_a2[1] >> 4);
+    arg1[3] = (s8) (temp_a2[1] & 1);
     return 0;
 }
 #endif
@@ -8085,15 +8104,17 @@ s32 func_00030DE8(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00030DE8);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 260
-s32 func_00030E24(void *arg0, void *arg1) {
-    void *temp_s0;
+s32 func_00030E24(void *arg0_, void *arg1_) {
+    VideoTagBuf *arg0 = (VideoTagBuf *)arg0_;
+    s8 *arg1 = (s8 *)arg1_;
+    u8 *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg1, s8 *, 0) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 0) >> 4);
+    temp_s0 = arg0->data;
+    arg1[0] = (s8) (temp_s0[0] >> 4);
     sce_paf_private_memcpy(arg1 + 1, (s32) (temp_s0 + 2), 2);
-    M2C_FIELD(arg1, u8 *, 3) = (u8) M2C_FIELD(temp_s0, u8 *, 4);
-    M2C_FIELD(arg1, s8 *, 4) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 5) >> 4);
-    M2C_FIELD(arg1, s8 *, 5) = (s8) (M2C_FIELD(temp_s0, u8 *, 5) & 0xF);
+    ((u8 *)arg1)[3] = temp_s0[4];
+    arg1[4] = (s8) (temp_s0[5] >> 4);
+    arg1[5] = (s8) (temp_s0[5] & 0xF);
     return 0;
 }
 #endif
@@ -8101,14 +8122,16 @@ s32 func_00030E24(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00030E24);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 260
-s32 func_00030E90(void *arg0, void *arg1) {
-    void *temp_s0;
+s32 func_00030E90(void *arg0_, void *arg1_) {
+    VideoTagBuf *arg0 = (VideoTagBuf *)arg0_;
+    s8 *arg1 = (s8 *)arg1_;
+    u8 *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg1, s8 *, 0) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 0) >> 4);
+    temp_s0 = arg0->data;
+    arg1[0] = (s8) (temp_s0[0] >> 4);
     sce_paf_private_memcpy(arg1 + 1, (s32) (temp_s0 + 2), 2);
-    M2C_FIELD(arg1, s8 *, 3) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 5) >> 4);
-    M2C_FIELD(arg1, s8 *, 4) = (s8) (M2C_FIELD(temp_s0, u8 *, 5) & 1);
+    arg1[3] = (s8) (temp_s0[5] >> 4);
+    arg1[4] = (s8) (temp_s0[5] & 1);
     return 0;
 }
 #endif
