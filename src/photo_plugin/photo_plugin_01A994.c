@@ -17,10 +17,9 @@ s32 func_0001CDD4(void *arg0) {
 
 // symbol: func_00007000
 
-extern "C" PhNodeList *func_00007000(s32 self_raw, u32 i) {
-    PhNodeList *self = (PhNodeList *)self_raw;
-    if (i < self->Count()) {
-        return (PhNodeList *) self->items.At(i);
+PhNodeList *PhNodeList::At(u32 i) {
+    if (i < Count()) {
+        return (PhNodeList *) items.At(i);
     }
     return 0;
 }

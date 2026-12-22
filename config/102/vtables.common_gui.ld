@@ -1,0 +1,2 @@
+func_00000438 = _ZN5VWStraSEPKt;
+_ZN5VWStr6AssignEPKti = func_00000488;

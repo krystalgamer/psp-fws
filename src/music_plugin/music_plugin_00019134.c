@@ -800,6 +800,7 @@ s32 func_0001AA6C(s32 arg0) {
 extern "C" {
 void func_0001AFE4(void *, void *);
 void func_0001B184(void *, void *);
+s32 func_0001AE14(s32);
 s32 sce_paf_private_strcmp(const char *, const char *);
 }
 struct Item1AA9C {

@@ -467,21 +467,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
 
 #if FW_VERSION == 100
 // symbol: func_0001A534
-extern "C" u16 func_0001A534(void *self_raw) {
-    PhOrientItem *self = (PhOrientItem *)self_raw;
-    if (self->orient == 0) {
-        PhExif *m = func_0002BF84(self->GetEntry()->GetName().buf);
+u16 PhOrientItem::GetOrient() {
+    if (orient == 0) {
+        PhExif *m = func_0002BF84(GetEntry()->GetName().buf);
 
         if (m != 0) {
-            self->unk24 = 2;
+            unk24 = 2;
             PhMapVal *v = func_0001722C(&m->map, 0x112);
             if (v != 0) {
-                self->orient = func_0002CA9C((Unk_func_0002CA9C_0 *) v);
+                orient = func_0002CA9C((Unk_func_0002CA9C_0 *) v);
             }
             delete m;
         }
     }
-    return self->orient;
+    return orient;
 }
 #endif
 
@@ -1128,10 +1127,9 @@ s32 func_0001CDD4(void *arg0) {
 #if FW_VERSION == 103
 // symbol: func_00007000
 
-extern "C" PhNodeList *func_00007000(s32 self_raw, u32 i) {
-    PhNodeList *self = (PhNodeList *)self_raw;
-    if (i < self->Count()) {
-        return (PhNodeList *) self->items.At(i);
+PhNodeList *PhNodeList::At(u32 i) {
+    if (i < Count()) {
+        return (PhNodeList *) items.At(i);
     }
     return 0;
 }
@@ -1482,7 +1480,7 @@ void func_0001E71C(void **arg0) {
 }
 
 void func_0001E740(void) {
-    ((void (*)(void))func_00007000)();
+    func_00007000();
 }
 
 s32 func_0001E75C(void) {
@@ -2413,31 +2411,31 @@ extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path) {
 
 // symbol: func_0001B280
 
-extern "C" void func_0001B280(PhAsyncLoader *self, void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
-    if (self->state < 2) {
+void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
+    if (state < 2) {
         if (cb != 0) {
             PhLoaderWaiter *w = new PhLoaderWaiter;
 
             w->next = 0;
             w->cb = cb;
             w->arg = arg;
-            if (self->waiters != 0) {
-                PhLoaderWaiter *p = self->waiters;
+            if (waiters != 0) {
+                PhLoaderWaiter *p = waiters;
 
                 while (p->next != 0) {
                     p = p->next;
                 }
                 p->next = w;
             } else {
-                self->waiters = w;
+                waiters = w;
             }
         }
-        if (self->state != 1) {
-            self->job = (s32) Job_Start(0, (void (*)(void ***)) func_000194C4, self, -1, -1, (M2C_UNK *) func_0001B880);
-            self->state = 1;
+        if (state != 1) {
+            job = (s32) Job_Start(0, (void (*)(void ***)) func_000194C4, this, -1, -1, (M2C_UNK *) func_0001B880);
+            state = 1;
         }
     } else if (cb != 0) {
-        cb(self, self->Result(), arg);
+        cb(this, Result(), arg);
     }
 }
 
@@ -2487,31 +2485,31 @@ void func_0001B52C(s32 arg0) {
 
 // symbol: func_0000529C
 
-extern "C" void func_0000529C(PhAsyncLoader *self, void (*cb)(s32 arg), s32 arg) {
-    if (self->state < 4) {
+void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
+    if (state < 4) {
         if (cb != 0) {
             PhStageWaiter *w = new PhStageWaiter;
 
             w->next = 0;
             w->cb = cb;
             w->arg = arg;
-            if (self->stageWaiters != 0) {
-                PhStageWaiter *p = self->stageWaiters;
+            if (stageWaiters != 0) {
+                PhStageWaiter *p = stageWaiters;
 
                 while (p->next != 0) {
                     p = p->next;
                 }
                 p->next = w;
             } else {
-                self->stageWaiters = w;
+                stageWaiters = w;
             }
         }
-        if (self->state != 3) {
-            if (self->state < 2) {
-                self->When((void (*)(PhAsyncLoader *, s32, s32)) func_0001B52C, 0);
+        if (state != 3) {
+            if (state < 2) {
+                When((void (*)(PhAsyncLoader *, s32, s32)) func_0001B52C, 0);
             } else {
-                self->job = (s32) Job_Start(0, (void (*)(void ***)) func_0001951C, self, -1, -1, (M2C_UNK *) func_00019544);
-                self->state = 3;
+                job = (s32) Job_Start(0, (void (*)(void ***)) func_0001951C, this, -1, -1, (M2C_UNK *) func_00019544);
+                state = 3;
             }
         }
     } else if (cb != 0) {

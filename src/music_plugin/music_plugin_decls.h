@@ -177,13 +177,11 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005DFF8 is data (vptr = label - 8 + 8) */
-class Class_0005DFF8;
-extern "C" s32 func_0002C878(Class_0005DFF8 *);
 class Class_0005DFF8 {
 public:
     Class_0005DFF8();
     virtual ~Class_0005DFF8();
-    inline s32 Close() { return func_0002C878(this); }
+    s32 Close();
 
     s32 unk4;
     s32 unk8;
@@ -421,7 +419,6 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005E718 is data (vptr = label - 8 + 8) */
-extern "C" s32 func_0003EAF4(s32);
 class Class_0005E718 {
 public:
     u8 unk4;
@@ -608,7 +605,7 @@ class Class_0005F7B8 {
 public:
     Class_0005F7B8();
     virtual ~Class_0005F7B8();
-    inline void Clear() { func_0003EAF4((s32)this); }
+    void Clear();
     s32 Init(const void *src, s32 len);
 
     s32 unk4;
@@ -2994,25 +2991,23 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-extern "C" void func_0001ADC4(s32);
 class Arr_0001ADC4 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    inline void Destroy() { func_0001ADC4((s32)this); }
+    void Destroy();
 };
 #endif
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-extern "C" void func_0001AE14(s32);
 class Arr_0001AE14 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    inline void Destroy() { func_0001AE14((s32)this); }
+    void Destroy();
 };
 #endif
 
@@ -3082,13 +3077,11 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
-class VMap;
-extern "C" void *func_00018810(void *, const void *, bool *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return (VMapNode *)func_00018810(this, &kv, inserted); }
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
@@ -5170,7 +5163,9 @@ void *func_0001AB94(void **arg0);
 s32 func_0001AC18(s32);
 s32 func_0001AD94(s32 *arg0, s32 arg1);
 void func_0001ADB4(void *arg0, void *arg1);
+s32 func_0001ADC4(s32);
 void func_0001AE04(void *arg0, void *arg1);
+s32 func_0001AE14(s32);
 void func_0001B4A4(void *arg0, s32 arg1);
 void func_0001B518(void *arg0, s32 arg1);
 s32 func_0001B800(void);
@@ -5869,6 +5864,7 @@ void func_0003E980(void *arg0);
 void func_0003E9AC(s32 **arg0);
 void func_0003E9D4(s32 **arg0);
 void func_0003E9FC(s32 **arg0);
+s32 func_0003EAF4(s32);
 void func_0003EB70(void *arg0);
 s32 func_0003EB7C(s32);
 void func_0003EBA8(s32 **arg0);

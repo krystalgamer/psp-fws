@@ -201,7 +201,7 @@ void func_0001E71C(void **arg0) {
 }
 
 void func_0001E740(void) {
-    ((void (*)(void))func_00007000)();
+    func_00007000();
 }
 
 s32 func_0001E75C(void) {
@@ -459,9 +459,8 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 }
 
 // symbol: func_0001D924
-extern "C" u16 func_0001D924(void *self_raw) {
-    PhOrientItem2 *self = (PhOrientItem2 *)self_raw;
-    PhLoadState *s = self->info->state;
+u16 PhOrientItem2::GetOrient2() {
+    PhLoadState *s = info->state;
 
     if (s != 0) {
         if (__builtin_expect(s->map == 0, 0)) {
@@ -474,7 +473,7 @@ extern "C" u16 func_0001D924(void *self_raw) {
             }
         }
     }
-    return func_0001A534(self);
+    return GetOrient();
 }
 
 // symbol: func_0001D9C8

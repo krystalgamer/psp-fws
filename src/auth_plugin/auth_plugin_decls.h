@@ -60,7 +60,6 @@ class AuthAlloc {
 public:
     ~AuthAlloc() {}
 };
-extern "C" void *func_00001564(void *, u32, u32);
 class VStr {
 public:
     VStr(const char *s, const AuthAlloc &a = AuthAlloc()) : buf(&PRX_ZERO), len(0) {
@@ -72,7 +71,7 @@ public:
     AuthAlloc alloc;
     VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
-    inline VStr &Erase(u32 pos, u32 n) { return *(VStr *)func_00001564(this, pos, n); }
+    VStr &Erase(u32 pos, u32 n);
     bool operator==(const VStr &o) const {
         return buf[0] == o.buf[0] && sce_paf_private_strcmp(buf, o.buf) == 0;
     }

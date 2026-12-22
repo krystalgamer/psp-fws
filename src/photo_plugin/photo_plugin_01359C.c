@@ -1813,6 +1813,7 @@ extern const char D_00031254[];
 extern const char D_00031264[];
 extern const char D_0003128C[];
 extern const char D_000312B0[];
+extern "C" void func_0001B280(void *, void (*)(s32, s32, Unk_func_0002591C_0 *), void *);
 
 extern "C" M2C_UNK func_000255C8(void *arg0, void **arg1) {
     Obj255C8 *self = (Obj255C8 *) arg0;
@@ -1827,7 +1828,7 @@ extern "C" M2C_UNK func_000255C8(void *arg0, void **arg1) {
     self->w->vfunc84((self->idx << 16) | 0x10, 0x10, vec4(31.0f, -1.0f, 0.0f, 1.0f));
     if (item->f10->f28 >= 4) {
         if (item->f28 < 2) {
-            func_0001B280((PhAsyncLoader *)item, (void (*)(PhAsyncLoader *, s32, s32))func_00025900, (s32)self);
+            func_0001B280(item, func_00025900, self);
         } else {
             func_0002591C((Unk_func_0002591C_0 *) self, item->v14());
         }

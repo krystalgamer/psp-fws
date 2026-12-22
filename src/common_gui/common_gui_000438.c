@@ -4,34 +4,32 @@
 #include "common.h"
 #include "common_gui_decls.h"
 
-extern "C" void *func_00000438(void *self_raw, const u16 *s) {
-    VWStr *self = (VWStr *)self_raw;
+VWStr &VWStr::operator=(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != 0) {
         n = sce_paf_private_wcslen(s);
     }
-    return &self->Assign(s, n);
+    return Assign(s, n);
 }
 
 #if FW_VERSION == 100
 // symbol: func_00000488
-extern "C" void *func_00000488(void *self_raw, const u16 *s, s32 n) {
-    VWStr *self = (VWStr *)self_raw;
-    if (self->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
     }
     if (s != 0 && s[0] != 0) {
-        self->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        self->len = n;
-        sce_paf_private_memcpy(self->buf, s, n << 1);
-        self->buf[n] = 0;
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, s, n << 1);
+        buf[n] = 0;
     } else {
-        self->buf = (u16 *) &PRX_ZERO;
-        self->len = 0;
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
     }
-    return self;
+    return *this;
 }
 #else
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000488);
