@@ -4608,7 +4608,7 @@ void ***func_00044A7C(void ***arg0, struct Unk_func_00044A7C_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -4975,7 +4975,7 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -5468,7 +5468,7 @@ void ***func_0004D058(void ***arg0, struct Unk_func_0004D058_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -5966,7 +5966,7 @@ void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -8117,16 +8117,16 @@ Class_001057D8::~Class_001057D8() {
 }
 
 s32 func_000767DC(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
+    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
 }
 
 void func_000767EC(void *arg0) {
-    func_0004A6D8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C));
+    func_0004A6D8((s32) ((struct PafWidgetLayout *) arg0)->appear->stext);
 }
 
 void paf::PhLabelText::ReleaseSurface() {
     struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_0004BF08(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
+    func_0004BF08((s32) ((struct PafWidgetAppear *) arg0->unk1E8)->stext);
 }
 #endif
 
@@ -8139,19 +8139,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007682C);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
     struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) M2C_FIELD(arg0->unk1E8, s32 *, 0x1C))->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) (s32) ((struct PafWidgetAppear *) arg0->unk1E8)->stext)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
 void func_00078940(void *arg0, s32 arg1) {
-    func_00065238(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C), arg1);
+    func_00065238((s32) ((struct PafWidgetLayout *) arg0)->appear->stext, arg1);
 }
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
     struct Unk_scePaf_7116224C_0 *arg0 = (struct Unk_scePaf_7116224C_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    M2C_FIELD(M2C_FIELD(arg0->unk1E8, void **, 0x1C), s32 *, 0x194) = arg1;
+    ((struct PafWidgetAppear *) arg0->unk1E8)->stext->unk194 = arg1;
 }
 #endif
 
@@ -8161,7 +8161,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D368);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0007686C(void *arg0, s32 arg1) {
-    func_0008B798(M2C_FIELD(arg0, s32 *, 0x1E8), arg1);
+    func_0008B798((s32) ((struct PafWidgetLayout *) arg0)->appear, arg1);
 }
 
 s32 func_00076888(s32 arg0, s32 arg1) {

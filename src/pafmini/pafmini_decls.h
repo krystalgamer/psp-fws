@@ -2266,6 +2266,59 @@ struct Unk_func_00096188_0 {
     s32 unk60C;
 };
 
+#ifdef __cplusplus
+struct PafWidgetAppearVt {
+    u8 pad0[0x10];
+    int (*v10)(void *, paf::PhEvent *);
+    int (*v14)(void *, paf::PhEvent *);
+    u8 pad18[0x10];
+    int (*v28)(void *, paf::PhEvent *);
+    int (*v2C)(s32, int, bool);
+    s32 (*v30)(s32, s32, s32);
+    s32 (*v34)(s32);
+    s32 (*v38)(s32);
+    int (*v3C)(s32, int, int, bool);
+    s32 (*v40)(s32, s32, s32, s32);
+    s32 (*v44)(s32, s32, s32, float);
+    s32 (*v48)(s32, s32, s32, void *);
+    s32 (*v4C)(s32, s32, bool *);
+    s32 (*v50)(s32, s32, s32 *);
+    s32 (*v54)(s32, s32, float *);
+    s32 (*v58)(s32, s32, void *);
+    s32 (*v5C)(s32, s32, s32, bool *);
+    s32 (*v60)(s32, s32, s32, s32 *);
+    s32 (*v64)(s32, s32, s32, float *);
+    s32 (*v68)(s32, s32, s32, void *);
+    void (*v6C)(s32, vec4 const &);
+    int (*v70)(s32, paf::SurfaceRCPtr<paf::Surface> const &, int);
+    u8 pad74[0x4];
+    s32 (*v78)(void *);
+    u8 pad7C[0x10];
+    void (*v8C)(s32);
+};
+
+struct PafSTextObj {
+    u8 pad0[0x144 + LAYOUT_150_P4];
+    s32 unk144;
+    u8 pad148[0x4C - LAYOUT_150_P4];
+    s32 unk194;
+};
+
+struct PafWidgetAppear {
+    struct PafWidgetAppearVt *vt;
+    u8 pad4[0x18];
+    struct PafSTextObj *stext;
+};
+
+struct PafWidgetLayout {
+    struct PafWidgetAppearVt *vt;
+    u8 pad4[0x10];
+    u32 flags14;
+    u8 pad18[0x1D0];
+    struct PafWidgetAppear *appear;
+};
+#endif
+
 struct PafMemHooks5 {
     s32 f[5];
 };
