@@ -1966,11 +1966,11 @@ void func_00009548(s32 arg0) {
 void func_00009564(void *arg0) {
     void *var_s0;
 
-    var_s0 = ((InetObj *)arg0)->unk0C.p;
+    var_s0 = ((InetIfAddr *)arg0)->unk0C;
     if (var_s0 != NULL) {
         do {
-            pfctlinput(0, ((InetObj *)var_s0)->unk00.s);
-            var_s0 = ((InetObj *)var_s0)->unk10.p;
+            pfctlinput(0, ((InetIfAddr *)var_s0)->unk00);
+            var_s0 = ((InetIfAddr *)var_s0)->unk10;
         } while (var_s0 != NULL);
     }
 }
