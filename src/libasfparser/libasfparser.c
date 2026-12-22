@@ -130,11 +130,11 @@ s32 func_00000214(s32 arg0, s32 arg1, void **arg2) {
     if (arg0 != 0) {
         var_v1 = 0x86400402;
         if ((u32) (arg1 - 1) < 0x7FU) {
-            temp_v0 = M2C_FIELD(((arg1 * 4) + arg0), void **, 0x3014);
+            temp_v0 = ((SceAsfParser *)arg0)->streamObjs[arg1];
             var_v1 = 0x86400403;
             *arg2 = temp_v0;
             if (temp_v0 != NULL) {
-                var_v1 = ((M2C_FIELD(temp_v0, s32 *, 8) ^ 3) == 0) ? 0 : 0x86400401;
+                var_v1 = ((((SceAsfStream *)temp_v0)->unk8 ^ 3) == 0) ? 0 : 0x86400401;
             }
         }
     }
@@ -156,7 +156,7 @@ s32 func_00000214(s32 arg0, s32 arg1, void **arg2) {
     if (arg0 != 0) {
         var_v1 = 0x86400402;
         if ((u32) (arg1 - 1) < 0x7FU) {
-            temp_v0 = M2C_FIELD(((arg1 * 4) + arg0), void **, 0x3014);
+            temp_v0 = ((SceAsfParser *)arg0)->streamObjs[arg1];
             var_v1 = 0x86400403;
             *arg2 = temp_v0;
             if (temp_v0 != NULL) {
@@ -180,7 +180,7 @@ s32 func_000001E0(s32 arg0, s32 arg1, s32 *arg2) {
     if (arg0 != 0) {
         var_v1 = 0x86400402;
         if ((u32) (arg1 - 1) < 0x7FU) {
-            temp_a0 = M2C_FIELD(((arg1 * 4) + arg0), s32 *, 0x84);
+            temp_a0 = (s32)((SceAsfParser *)arg0)->streams[arg1];
             *arg2 = temp_a0;
             var_v1 = (temp_a0 != 0) ? 0 : 0x86400403;
         }
@@ -281,19 +281,18 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_000006D8);
 void func_000006D8(void *arg0) {
     s32 temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0);
-    M2C_FIELD(arg0, M2C_UNK (**)(s32, s32), 8)(temp_a1, temp_a1);
+    temp_a1 = ((SceAsfCallback *)arg0)->ctx;
+    ((SceAsfCallback *)arg0)->fn(temp_a1, temp_a1);
 }
 #endif
 
 #if FW_VERSION == 250
 void func_00000548(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v1;
+    s32 *p = ((SceAsfParser *)arg0)->unk29C;
 
-    temp_v1 = arg0 + 0x29C;
-    M2C_FIELD(arg0, s32 *, 0x29C) = arg1;
-    M2C_FIELD(temp_v1, s32 *, 4) = arg2;
-    M2C_FIELD(temp_v1, s32 *, 8) = arg3;
+    ((SceAsfParser *)arg0)->unk29C[0] = arg1;
+    p[1] = arg2;
+    p[2] = arg3;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_0000055C);
@@ -401,8 +400,8 @@ s32 func_00000FB8(struct Unk_func_00000FB8_0 *arg0) {
     u32 temp_v0;
 
     var_v1 = 0;
-    temp_a4 = M2C_FIELD(arg0, u32 *, 0x30);
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x14);
+    temp_a4 = ((SceAsfStream *)arg0)->pos;
+    temp_v0 = ((SceAsfStream *)arg0)->limit;
     if (temp_a4 < temp_v0) {
         var_v1 = func_000016F4((s32) arg0, temp_v0 - temp_a4);
     }
@@ -474,13 +473,13 @@ s32 func_00001728(struct Unk_func_00001728_0 *arg0) {
 
 #if FW_VERSION == 250
 s32 func_00001728(struct Unk_func_00001728_0 *arg0) {
-    return (u32) (M2C_FIELD(arg0, s32 *, 0x30) + M2C_FIELD(arg0, s32 *, 0x1C)) >= (u32) M2C_FIELD(arg0, u32 *, 0x14);
+    return (u32) ((s32)((SceAsfStream *)arg0)->pos + ((SceAsfStream *)arg0)->step) >= (u32) ((SceAsfStream *)arg0)->limit;
 }
 #endif
 
 #if FW_VERSION >= 282
 s32 func_00001728(struct Unk_func_00001728_0 *arg0) {
-    return (u32) (M2C_FIELD(arg0, s32 *, 0x20) + arg0->unkC) >= (u32) arg0->unk8;
+    return (u32) (((SceAsfStream *)arg0)->unk20 + arg0->unkC) >= (u32) arg0->unk8;
 }
 #endif
 
@@ -490,7 +489,7 @@ s32 func_00001744(struct Unk_func_00001728_0 *arg0) {
 }
 #else
 s32 func_00001744(struct Unk_func_00001728_0 *arg0) {
-    return (u32) M2C_FIELD(arg0, u32 *, 0x30) >= (u32) M2C_FIELD(arg0, u32 *, 0x38);
+    return (u32) ((SceAsfStream *)arg0)->pos >= (u32) ((SceAsfStream *)arg0)->maxPos2;
 }
 #endif
 
@@ -500,7 +499,7 @@ s32 func_00001758(struct Unk_func_00001758_0 *arg0) {
 }
 #else
 s32 func_00001758(struct Unk_func_00001758_0 *arg0) {
-    return (u32) M2C_FIELD(arg0, u32 *, 0x30) >= (u32) M2C_FIELD(arg0, u32 *, 0x34);
+    return (u32) ((SceAsfStream *)arg0)->pos >= (u32) ((SceAsfStream *)arg0)->maxPos1;
 }
 #endif
 
@@ -561,81 +560,81 @@ s32 func_0000185C(struct Unk_func_0000185C_0 *arg0) {
 
 #if FW_VERSION == 260
 s32 func_0000174C(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 3) & 0x60) >> 5;
+    return (s32) (((SceAsfPacket *)arg0)->flags3 & 0x60) >> 5;
 }
 #endif
 
 #if FW_VERSION == 250
 s32 func_0000174C(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 0x12) & 0x60) >> 5;
+    return (s32) (((SceAsfPacket *)arg0)->flags12 & 0x60) >> 5;
 }
 #endif
 
 #if FW_VERSION == 260
 s32 func_0000175C(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 3) & 6) >> 1;
+    return (s32) (((SceAsfPacket *)arg0)->flags3 & 6) >> 1;
 }
 #endif
 
 #if FW_VERSION == 250
 s32 func_0000175C(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 0x12) & 6) >> 1;
+    return (s32) (((SceAsfPacket *)arg0)->flags12 & 6) >> 1;
 }
 #endif
 
 #if FW_VERSION == 260
 s32 func_0000182C_v260(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 3) & 0x18) >> 3;
+    return (s32) (((SceAsfPacket *)arg0)->flags3 & 0x18) >> 3;
 }
 #endif
 
 #if FW_VERSION == 250
 s32 func_0000176C_v250(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 0x12) & 0x18) >> 3;
+    return (s32) (((SceAsfPacket *)arg0)->flags12 & 0x18) >> 3;
 }
 #else
 s32 func_00001868(s32 arg0) {
-    return M2C_FIELD(arg0, u8 *, 3) & 1;
+    return ((SceAsfPacket *)arg0)->flags3 & 1;
 }
 #endif
 
 #if FW_VERSION == 250
 s32 func_00001868(s32 arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x12) & 1;
+    return ((SceAsfPacket *)arg0)->flags12 & 1;
 }
 #endif
 
 #if FW_VERSION == 271
 s32 func_00001788(void *arg0) {
-    return __builtin_allegrex_ext(M2C_FIELD(arg0, u8 *, 4), 4, 2);
+    return __builtin_allegrex_ext(((SceAsfPacket *)arg0)->flags4, 4, 2);
 }
 
 s32 func_00001798(void *arg0) {
-    return __builtin_allegrex_ext(M2C_FIELD(arg0, u8 *, 4), 2, 2);
+    return __builtin_allegrex_ext(((SceAsfPacket *)arg0)->flags4, 2, 2);
 }
 #endif
 
 #if FW_VERSION == 260
 s32 func_00001788(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 4) & 0x30) >> 4;
+    return (s32) (((SceAsfPacket *)arg0)->flags4 & 0x30) >> 4;
 }
 #endif
 
 #if FW_VERSION == 250
 s32 func_00001788(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 0x13) & 0x30) >> 4;
+    return (s32) (((SceAsfPacket *)arg0)->flags13 & 0x30) >> 4;
 }
 #endif
 
 #if FW_VERSION == 260
 s32 func_00001798(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 4) & 0xC) >> 2;
+    return (s32) (((SceAsfPacket *)arg0)->flags4 & 0xC) >> 2;
 }
 #endif
 
 #if FW_VERSION == 250
 s32 func_00001798(void *arg0) {
-    return (s32) (M2C_FIELD(arg0, u8 *, 0x13) & 0xC) >> 2;
+    return (s32) (((SceAsfPacket *)arg0)->flags13 & 0xC) >> 2;
 }
 #endif
 
@@ -655,7 +654,7 @@ s32 func_0000188C(struct Unk_func_0000188C_0 *arg0) {
 }
 #else
 s32 func_0000188C(struct Unk_func_0000188C_0 *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x13) & 3;
+    return ((SceAsfPacket *)arg0)->flags13 & 3;
 }
 #endif
 
@@ -665,7 +664,7 @@ s32 func_00001898(struct Unk_func_00001898_0 *arg0) {
 }
 #else
 s32 func_00001898(struct Unk_func_00001898_0 *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x27) & 0x3F;
+    return ((SceAsfPacket *)arg0)->flags27 & 0x3F;
 }
 #endif
 
@@ -675,7 +674,7 @@ u32 func_000018A4(struct Unk_func_000018A4_0 *arg0) {
 }
 #else
 u32 func_000018A4(struct Unk_func_000018A4_0 *arg0) {
-    return (u8) M2C_FIELD(arg0, u8 *, 0x27) >> 6;
+    return (u8) ((SceAsfPacket *)arg0)->flags27 >> 6;
 }
 #endif
 
@@ -689,7 +688,7 @@ s32 func_000018CC(struct Unk_func_000018CC_0 *arg0) {
 }
 #else
 s32 func_000018CC(struct Unk_func_000018CC_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+    return ((SceAsfStream *)arg0)->unk20;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_000017F0);
@@ -980,12 +979,12 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_000033E4);
 
 s32 func_000034E0_v250(s32 arg0, void *arg1) {
     s32 var_s1;
-    void *temp_v1;
+    SceAsfStreamSlot *temp_v1;
 
     var_s1 = 0;
-    temp_v1 = (func_00001E98((s32) M2C_FIELD(arg1, u16 *, 0x30)) * 4) + arg0 + 0x7C;
-    if (M2C_FIELD(temp_v1, void **, 8) == NULL) {
-        M2C_FIELD(temp_v1, void **, 8) = arg1;
+    temp_v1 = (SceAsfStreamSlot *) ((func_00001E98((s32) ((SceAsfPacket *)arg1)->streamId) * 4) + arg0 + 0x7C);
+    if (temp_v1->ptr == NULL) {
+        temp_v1->ptr = arg1;
     } else {
         var_s1 = 0x86400174;
     }
@@ -1036,12 +1035,12 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_000039C8);
 
 s32 func_00003B24(s32 arg0, s32 *arg1) {
     s32 var_a2;
-    void *temp_v0;
+    SceAsfStreamSlot *temp_v0;
 
-    temp_v0 = (*arg1 * 4) + arg0 + 0x300C;
+    temp_v0 = (SceAsfStreamSlot *) ((*arg1 * 4) + arg0 + 0x300C);
     var_a2 = 0;
-    if (M2C_FIELD(temp_v0, s32 **, 8) == NULL) {
-        M2C_FIELD(temp_v0, s32 **, 8) = arg1;
+    if (temp_v0->ptr == NULL) {
+        temp_v0->ptr = arg1;
     } else {
         var_a2 = 0x86400174;
     }
@@ -1077,7 +1076,7 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_000046E0);
 
 #if FW_VERSION == 250
 s32 func_00003718(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 1) << 8) | M2C_FIELD(arg0, u8 *, 0);
+    return (((SceAsfPacket *)arg0)->b1 << 8) | ((SceAsfPacket *)arg0)->b0;
 }
 #endif
 
@@ -1150,7 +1149,7 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_0000478C);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_000047A0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2AC) = 0;
+    ((SceAsfParser *)arg0)->unk2AC = 0;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_000047A8);
@@ -1160,13 +1159,13 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_00004860);
 INCLUDE_ASM("nonmatchings/libasfparser", func_00004884);
 
 void func_000048A4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2DC) = 0;
+    ((SceAsfParser *)arg0)->unk2D4 = 0;
+    ((SceAsfParser *)arg0)->unk2D8 = 0;
+    ((SceAsfParser *)arg0)->unk2DC = 0;
 }
 
 void func_000048B4(void *arg0, s32 arg1, s32 *arg2) {
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x2CC);
+    *arg2 = ((SceAsfParser *)arg0)->unk2CC;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_000048C0);
@@ -1176,8 +1175,8 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_0000495C);
 INCLUDE_ASM("nonmatchings/libasfparser", func_000049BC);
 
 void func_000049EC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s16 *, 0xA) = 9;
-    M2C_FIELD(arg0, s32 *, 0x288) = 0;
+    ((SceAsfParser *)arg0)->unkA = 9;
+    ((SceAsfParser *)arg0)->unk288 = 0;
     func_00004A98((s32) arg0, arg1);
 }
 
@@ -1241,7 +1240,7 @@ void func_000048C4(struct Unk_func_000048C4_0 *arg0) {
 }
 
 void func_000048D4(void *arg0, s32 arg1, s32 *arg2) {
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x2CC);
+    *arg2 = ((SceAsfParser *)arg0)->unk2CC;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_000048E0);
@@ -1482,11 +1481,11 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_00004F94);
 
 void func_00005020(void *arg0, s32 arg1) {
     func_00005054(arg0);
-    M2C_FIELD(arg0, s32 *, 0x2CC) = arg1;
+    ((SceAsfParser *)arg0)->unk2CC = arg1;
 }
 
 void func_00005054(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2AC) = 0;
+    ((SceAsfParser *)arg0)->unk2AC = 0;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_0000505C);
@@ -1496,13 +1495,13 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_00005114);
 INCLUDE_ASM("nonmatchings/libasfparser", func_00005138);
 
 void func_00005158(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2DC) = 0;
+    ((SceAsfParser *)arg0)->unk2D4 = 0;
+    ((SceAsfParser *)arg0)->unk2D8 = 0;
+    ((SceAsfParser *)arg0)->unk2DC = 0;
 }
 
 void func_00005168(void *arg0, s32 arg1, s32 *arg2) {
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x2CC);
+    *arg2 = ((SceAsfParser *)arg0)->unk2CC;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_00005174);
@@ -1512,8 +1511,8 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_00005210);
 INCLUDE_ASM("nonmatchings/libasfparser", func_00005270);
 
 void func_000052A0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s16 *, 0xA) = 9;
-    M2C_FIELD(arg0, s32 *, 0x288) = 0;
+    ((SceAsfParser *)arg0)->unkA = 9;
+    ((SceAsfParser *)arg0)->unk288 = 0;
     func_0000534C((s32) arg0, arg1);
 }
 

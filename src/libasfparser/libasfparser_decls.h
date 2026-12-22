@@ -4,6 +4,73 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceAsfStream {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[4];
+    u32 limit;
+    u8 pad18[4];
+    s32 step;
+    s32 unk20;
+    u8 pad24[0xC];
+    u32 pos;
+    u32 maxPos1;
+    u32 maxPos2;
+} SceAsfStream;
+
+typedef struct SceAsfCallback {
+    s32 ctx;
+    s32 unk4;
+    M2C_UNK (*fn)(s32, s32);
+} SceAsfCallback;
+
+typedef struct SceAsfPacket {
+    u8 b0;
+    u8 b1;
+    u8 pad2;
+    u8 flags3;
+    u8 flags4;
+    u8 pad5[0xD];
+    u8 flags12;
+    u8 flags13;
+    u8 pad14[0x13];
+    u8 flags27;
+    u8 pad28[8];
+    u16 streamId;
+} SceAsfPacket;
+
+typedef struct SceAsfStreamSlot {
+    s32 pad0;
+    s32 pad4;
+    void *ptr;
+} SceAsfStreamSlot;
+
+typedef struct SceAsfParser {
+    u8 pad0[0xA];
+    s16 unkA;
+    u8 padC[0x70];
+    s32 unk7C[2];
+    void *streams[128];
+    u8 pad284[4];
+    s32 unk288;
+    u8 pad28C[0x10];
+    s32 unk29C[3];
+    u8 pad2A8[4];
+    s32 unk2AC;
+    u8 pad2B0[0x1C];
+    s32 unk2CC;
+    u8 pad2D0[4];
+    s32 unk2D4;
+    s32 unk2D8;
+    s32 unk2DC;
+    u8 pad2E0[0x300C - 0x2E0];
+    s32 unk300C[2];
+    void *streamObjs[128];
+} SceAsfParser;
+
+
 struct Unk_Unk_func_00000FB8_0_38 {
     u8 pad0[0x40];
     u32 unk40;
