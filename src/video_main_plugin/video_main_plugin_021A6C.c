@@ -6,8 +6,7 @@
 #include "common.h"
 #include "video_main_plugin_decls.h"
 
-s32 func_00021A6C(void *arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+s32 func_00021A6C(VideoMainObj *obj) {
     obj->unk00 = 0;
     obj->unk04 = 0;
     return 0;
@@ -18,7 +17,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021A7C);
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021AE4);
 
 void func_00021B3C(struct Unk_func_00021B3C_0 *arg0, s32 arg1) {
-    arg0->unk0 = (s32) (func_00027E10(arg1) & 1);
+    arg0->unk0 = (s32) (func_00027E10((VideoMainFlags *)arg1) & 1);
     arg0->unk4 = func_00027E28(arg1 + 2);
 }
 
@@ -141,10 +140,10 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_021A6C", D_00053668);
 #endif
 
 void func_00022220(s32 arg0) {
-    func_000230B8(arg0 + 0x10C);
-    func_000230E0(arg0 + 0x118);
-    func_00023108(arg0 + 0x124);
-    func_00026BA8(arg0 + 4);
+    func_000230B8((VideoMainObj *)((u8 *)arg0 + 0x10C));
+    func_000230E0((VideoMainObj *)((u8 *)arg0 + 0x118));
+    func_00023108((VideoMainObj *)((u8 *)arg0 + 0x124));
+    func_00026BA8((VideoMainObj *)((u8 *)arg0 + 4));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00022264);
@@ -280,12 +279,12 @@ s32 func_00022B48(struct Unk_func_00022B48_0 *arg0, u32 arg1) {
 }
 
 void func_00022B58(struct Unk_func_00022B58_0 *arg0) {
-    func_00023684((u8 *)arg0 + 0x20);
+    func_00023684((VideoMainObj *)((u8 *)arg0 + 0x20));
     arg0->unk1C = 0;
 }
 
 void func_00022B84(struct Unk_func_00022B84_0 *arg0) {
-    func_00023684((u8 *)arg0 + 0x20);
+    func_00023684((VideoMainObj *)((u8 *)arg0 + 0x20));
     arg0->unk1C = 0;
 }
 
@@ -319,8 +318,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00022F64);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023034);
 
-s32 func_000230B8(s32 arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+s32 func_000230B8(VideoMainObj *obj) {
     obj->unk08 = 0;
     obj->unk04 = 0;
     obj->unk00 = (s32)(&D_00053508);
@@ -329,8 +327,7 @@ s32 func_000230B8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230D0);
 
-s32 func_000230E0(s32 arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+s32 func_000230E0(VideoMainObj *obj) {
     obj->unk08 = 0;
     obj->unk04 = 0;
     obj->unk00 = (s32)(&D_000534F8);
@@ -339,8 +336,7 @@ s32 func_000230E0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230F8);
 
-s32 func_00023108(s32 arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+s32 func_00023108(VideoMainObj *obj) {
     obj->unk08 = 0;
     obj->unk04 = 0;
     obj->unk00 = (s32)(&D_000534E8);
@@ -381,8 +377,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000235A4);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023674);
 
-s32 func_00023684(s32 arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+s32 func_00023684(VideoMainObj *obj) {
     obj->unk08 = 0;
     obj->unk04 = 0;
     obj->unk00 = (s32)(&D_000534C8);
@@ -1099,7 +1094,7 @@ void func_00026AE8(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026B04);
 
 void func_00026B40(struct Unk_func_00026B40_0 *arg0, s32 arg1) {
-    arg0->unk0 = (s32) (func_00027E10(arg1) & 1);
+    arg0->unk0 = (s32) (func_00027E10((VideoMainFlags *)arg1) & 1);
     arg0->unk4 = func_00027E28(arg1 + 2);
 }
 
@@ -1111,11 +1106,10 @@ void func_00026B8C(s32 *arg0, struct Unk_func_00026B8C_1 *arg1) {
     *arg0 = temp_v0 | arg1->unk1;
 }
 
-s32 func_00026BA8(s32 arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+s32 func_00026BA8(VideoMainObj *obj) {
     obj->unk00 = 0;
     obj->unk04 = 0;
-    sce_paf_private_memset(arg0 + 8, 0, 0x100);
+    sce_paf_private_memset(((u8 *)obj + 8), 0, 0x100);
     return 0;
 }
 
@@ -1182,18 +1176,18 @@ s32 func_00027004(s32 *arg0) {
     s32 temp_s0;
 
     temp_s0 = *arg0;
-    return func_00027E10(temp_s0 + 4) + temp_s0;
+    return func_00027E10((VideoMainFlags *)(temp_s0 + 4)) + temp_s0;
 }
 
 s32 func_00027030(s32 *arg0) {
     s32 temp_s0;
 
     temp_s0 = *arg0;
-    return func_00027E10(temp_s0 + 6) + temp_s0;
+    return func_00027E10((VideoMainFlags *)(temp_s0 + 6)) + temp_s0;
 }
 
 s32 func_0002705C(s32 *arg0, s32 *arg1) {
-    *arg1 = func_00027E10(func_00027004(arg0) + 6);
+    *arg1 = func_00027E10((VideoMainFlags *)(func_00027004(arg0) + 6));
     return 0;
 }
 

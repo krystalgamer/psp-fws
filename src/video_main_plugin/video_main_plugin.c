@@ -459,7 +459,7 @@ void func_00001A04(s32 arg0, VideoMainFlags *arg1) {
 
 void func_00001A4C(void) {
     ((VideoMainObj *)D_0005721C)->unk34 = 0;
-    func_00029334(((VideoMainObj *)D_0005721C)->unk24);
+    func_00029334((paf::PhHandler *)((VideoMainObj *)D_0005721C)->unk24);
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001A74);
