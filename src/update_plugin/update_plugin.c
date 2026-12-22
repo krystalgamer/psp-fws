@@ -1020,7 +1020,7 @@ void func_000003D4(s32 arg) {
         vsh::ShowButtonNavigation_Back(D_00005AAD);
     } else {
         D_00005AC4 = 1;
-        UpdAbortDl();
+        sceUpdateDownloadAbort();
         const char *page = 0;
         if (app->unk4.count != 0) {
             VStr *top = app->unk4.data + app->unk4.count;
@@ -1054,8 +1054,8 @@ void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     app = func_00005364();
     D_00005AB0 = UpdSetBackStringL(vsh::GetString_Back((Locale) -1)).str;
     sce_paf_private_printf(D_0000742C, D_00005AB0.buf);
-    D_00005AAC = UpdShowEnter(true);
-    D_00005AAD = UpdShowBack(true);
+    D_00005AAC = vsh::ShowButtonNavigation_Enter(true);
+    D_00005AAD = vsh::ShowButtonNavigation_Back(true);
     view = app->unk0;
     page = 0;
     if (app->unk4.count != 0) {
@@ -1094,7 +1094,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000748);
 
 #if FW_VERSION == 100
 // symbol: func_000006B8
-void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     UpdMsInfo info;
     s32 inserted;
     UpdMsInfo *pinfo;
@@ -1106,37 +1106,37 @@ void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         return;
     }
     app = func_00005364();
-    if (UpdGetState(app) != 2) {
-        UpdErrorDialog(D_0000756C, 0, 1);
+    if (((s32 (*)(UpdApp *))func_00004010)(app) != 2) {
+        func_000019CC(D_0000756C, 0, 1);
         return;
     }
     inserted = 0;
     fd = sceIoOpen(D_00007584, 1, 0);
     if (fd < 0) {
-        UpdErrorDialog((const char *) &D_00005294, 0, 1);
+        func_000019CC((const char *) &D_00005294, 0, 1);
         return;
     }
     if (sceIoIoctl(fd, 0x2125008, 0, 0, &inserted, 4) != 0) {
-        UpdErrorDialog((const char *) &D_00005294, 0, 1);
+        func_000019CC((const char *) &D_00005294, 0, 1);
         sceIoClose(fd);
         return;
     }
     sceIoClose(fd);
     if (inserted == 0) {
-        UpdErrorDialog(D_000075A0, 0, 1);
+        func_000019CC(D_000075A0, 0, 1);
         return;
     }
     sce_paf_private_memset(&info, 0, sizeof(info));
     pinfo = &info;
     if (sceIoDevctl(&D_000075BC, 0x2425818, &pinfo, 4, 0, 0) < 0) {
-        UpdErrorDialog((const char *) &D_00005294, 0, 1);
+        func_000019CC((const char *) &D_00005294, 0, 1);
         return;
     }
     need = (u32) app->unk44 / (info.sectorSize * info.sectorCount) + 1;
     sce_paf_private_printf(D_000075DC, need);
     sce_paf_private_printf(D_000052F0, info.freeClusters);
     if (info.freeClusters < need) {
-        UpdErrorDialog(D_000075F4, 0, 1);
+        func_000019CC(D_000075F4, 0, 1);
         return;
     }
     vsh::ShowButtonNavigation_Enter(false);
@@ -1250,7 +1250,7 @@ void func_00000A78(paf::PhWidget *w) {
     u32 size = app->unk44;
     u32 mb;
 
-    if (UpdGetState(app) == 2) {
+    if (((s32 (*)(UpdApp *))func_00004010)(app) == 2) {
         sceVshCommonUtil_B296D591(&c0, &c1, &c2, &c3);
         u32 cluster = c1 * c0;
         u32 n;
@@ -1408,7 +1408,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001164);
 #if FW_VERSION < 103
 #if FW_VERSION == 100
 // symbol: func_00001040
-void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) {
+void func_00001040(s32 a0, s32 a1, s32 a2, s32 err) {
     UpdApp *app;
     s32 type = 0;
 
@@ -1502,7 +1502,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001398);
 #if FW_VERSION < 103
 #if FW_VERSION == 100
 // symbol: func_00001210
-s32 UpdDownloadJob(void *arg) {
+s32 func_00001210(void *arg) {
     u8 buf[0x2800];
     s32 info;
     UpdApp *app = func_00005364();
@@ -1566,7 +1566,7 @@ s32 UpdDownloadJob(void *arg) {
             func_00003F14(app);
             return type;
         }
-        if (UpdWriteData(app, buf, n) != n) {
+        if (((s32 (*)(UpdApp *, void *, s32))func_00003F30)(app, buf, n) != n) {
             type = 0x10;
             app->unk5C = type;
             app->unk64 = 0;
@@ -1742,7 +1742,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001A40);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 // symbol: func_0000142C
-void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) {
+void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text) {
     u16 buf[4];
     UpdApp *app;
     float total;
@@ -2284,7 +2284,8 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 // symbol: func_000019CC
-void UpdErrorDialog(const char *msg, s32 err, s32 flag) {
+void func_000019CC(const void *msg_v, s32 err, s32 flag) {
+    const char *msg = (const char *)msg_v;
     UpdApp *app;
     paf::View *view;
     const char *page;
@@ -2317,8 +2318,8 @@ void UpdErrorDialog(const char *msg, s32 err, s32 flag) {
         text.str.Append(num.buf, num.len);
     }
     D_00005AB0 = UpdSetBackString(vsh::GetString_Back((Locale) -1));
-    D_00005AAC = UpdShowEnter(false);
-    D_00005AAD = UpdShowBack(true);
+    D_00005AAC = vsh::ShowButtonNavigation_Enter(false);
+    D_00005AAD = vsh::ShowButtonNavigation_Back(true);
     sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 0, 0, &D_00005ACC);
 }
 #else
@@ -2330,7 +2331,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 
 #if FW_VERSION == 100
 // symbol: func_00002D84
-void UpdShowError(void) {
+void func_00002D84(void) {
     UpdApp *app = func_00005364();
     const char *page = 0;
     s32 type;
@@ -2542,7 +2543,7 @@ void func_00001E14(s32 a, s32 b) {
             param.map[key.str] = VMapVal(0, (s32) UpdStart);
         }
         param.unk4C = 0xC;
-        paf::View::Load(param, UpdLoadNetconfDone);
+        paf::View::Load(param, (void (*)(paf::View *))func_000018C0);
     }
     app = func_00005364();
     {

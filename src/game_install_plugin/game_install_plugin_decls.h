@@ -37,7 +37,6 @@ extern M2C_UNK func_00001A34;
 extern M2C_UNK func_00001B1C;
 
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
-void _ZN14Class_00003CC0D0Ev(M2C_UNK **arg0);
 void func_0000010C(void);
 void func_00000178(s32 arg0);
 void func_00000588(void);

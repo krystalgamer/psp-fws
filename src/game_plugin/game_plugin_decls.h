@@ -1120,10 +1120,7 @@ s32 Job_isCanceled(s32 job);
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
 s32 PAF_Resource_DOMGetNodeData(s32 node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
-M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
-void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void _ZN14Class_00011860D1Ev(M2C_UNK **arg0);
 #endif
 void _ZN14Class_00011890D0Ev(s32 **arg0);
 void _ZN14Class_00011890D1Ev(M2C_UNK **arg0);
@@ -1131,10 +1128,6 @@ void _ZN14Class_00011AE8D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_00011AE8D1Ev(M2C_UNK **arg0);
 #endif
-void _ZN14Class_00012158C1Ei(void *arg0, s32 arg1);
-void _ZN14Class_00012158C2Ei(void *arg0, s32 arg1);
-void _ZN14Class_00019308D0Ev(M2C_UNK **arg0);
-void _ZN16Class_00011AE8_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void *arg);

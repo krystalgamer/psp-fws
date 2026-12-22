@@ -2129,21 +2129,11 @@ void Job_Cancel(s32 a, s32 job);
 s32 Job_Start(s32 a, VmJobFunc func, s32 c, s32 d, s32 e, VmJobDoneFunc done);
 s32 Job_isCanceled(s32 job);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
-s32 VshOptionMenuIsOpen(void) __asm__("_ZN3vsh10OptionMenu6IsOpenEv");
-void _ZN11PageManager4ExitEv(void *arg0);
-void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
-void _ZN14Class_0002A540D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0002A540D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0002ABF0D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void _ZN14Class_0002ABF0D1Ev(M2C_UNK **arg0);
 #endif
-void _ZN3paf9FrameworkD1Ev(void *arg0);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
-void *_ZN3vsh10FixedAlloc8InstanceEv(void);
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2);
 void _ZN3vsh15RaiseFatalErrorENS_14FatalErrorTypeE(s32 arg0);
-void _ZN3vsh15RaiseFatalErrorEj(s32 arg0);
 M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 M2C_UNK func_00000000(...);
 void func_0000010C(s32 arg);

@@ -41,8 +41,6 @@ public:
     void *Lock(const char *name);
     int Unlock(const char *name);
 };
-/* vsh::OptionMenu::UpdateItems called without an object */
-void OptionMenuUpdateItems() __asm__("_ZN3vsh10OptionMenu11UpdateItemsEv");
 }
 }
 #endif
@@ -1157,10 +1155,6 @@ paf::PhWidget *SysconfGetChild(paf::PhWidget *w, s32 id) __asm__("func_00004E4C"
 /* func_0000D430 with its result (the dialog id; callers ignore it) */
 extern "C++" s32 SysconfShowError(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg) __asm__("func_0000D430");
 #endif
-void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0001A668D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000178(s32 a, s32 b, s32 c, s32 d);

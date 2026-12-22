@@ -1729,7 +1729,6 @@ extern "C" void func_000036BC(void);
 extern "C" void func_00016CD8(void);
 extern "C" s32 func_0001729C(void *);
 extern "C" void func_000023F0(s32, s32);
-extern "C" void *_ZN3paf9Framework8InstanceEv(void);
 struct PhW2188 {
     u8 pad0[0x1FE];
     bool vis;
@@ -1770,7 +1769,7 @@ extern "C" s32 func_00002188(s32 flag_arg) {
             }
         }
     }
-    Fw2188 *fw = (Fw2188 *)_ZN3paf9Framework8InstanceEv();
+    Fw2188 *fw = (Fw2188 *)paf::Framework::Instance();
     fw->b8C = *(bool *)&D_00045A22;
     if (D_00045A24 >= 0) {
         paf::PhSRender *sr = paf::PhAppear::ShadowRender();
@@ -1838,7 +1837,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00045BB0);
 extern "C" {
 void func_00001D88(void *, s32);
 void func_000023F0(s32, s32);
-void *_ZN3paf9Framework8InstanceEv(void);
 }
 
 class VCore_236C {
@@ -1876,7 +1874,7 @@ extern "C" void func_0000236C(void) {
     if (D_00045A3C != 0) {
         func_00001D88(D_00045A3C, 1);
     }
-    ((VFw_236C *) _ZN3paf9Framework8InstanceEv())->flag8C = *(bool *) &D_00045A22;
+    ((VFw_236C *) paf::Framework::Instance())->flag8C = *(bool *) &D_00045A22;
     s32 r = ((VWrap_236C *) D_00045A38)->core->sleepAudioRenderer();
     sce_paf_private_printf("cVideoCoreIF::sleepAudioRenderer returns [0x%08x]\n", r);
     func_000023F0(3, 1);
@@ -2701,7 +2699,6 @@ void func_00003764(s32);
 void func_00002BAC(s32);
 void func_000036BC(void);
 void func_0000C780(void *, s32);
-void *_ZN3paf9Framework8InstanceEv(void);
 void func_0000C38C(void *);
 void func_0000C3CC(void *);
 void func_0000D8C0(void *);
@@ -2729,7 +2726,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
             }
         }
         PageCtl2CFC *p74 = (PageCtl2CFC *)D_00045A74;
-        Fw2CFC *fw = (Fw2CFC *)_ZN3paf9Framework8InstanceEv();
+        Fw2CFC *fw = (Fw2CFC *)paf::Framework::Instance();
         bool old8C = fw->b8C;
         fw->b8C = false;
         *(bool *)&D_00045A22 = old8C;

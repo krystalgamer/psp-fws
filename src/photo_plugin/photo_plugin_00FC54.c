@@ -545,7 +545,7 @@ s32 func_00012680(void) {
 
 PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), unk18(o.unk18), unk1C(o.unk1C) {
     name = new char[sce_paf_private_strlen((s32) o.name) + 1];
-    PhotoStrcpy(name, o.name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o.name);
 }
 
 void func_00010FA4(s32 *arg0) {

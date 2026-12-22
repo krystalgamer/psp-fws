@@ -8,7 +8,7 @@
 s32 func_00012838(const void *a, const void *b) {
     const s32 *p = (const s32 *) a;
     const s32 *q = (const s32 *) b;
-    s32 c = PafStrcmp((const char *) p[0], (const char *) q[0]);
+    s32 c = ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *) p[0], (const char *) q[0]);
     if (c < 0) {
         return 1;
     }

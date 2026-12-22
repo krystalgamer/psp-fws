@@ -5104,125 +5104,27 @@ s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
 s32 PAF_Resource_GetWidgetNodeByID(s32 arg0, s32 arg1, s32 *arg2);
 s32 PAF_Resource_SetLocale(s32, s32);
 void _Z11PSJS_Mallocj(void);
-void _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(void);
-void _Z20PSJS_ClassType_Arrayv(void);
-void _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh(void);
-void _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext(void);
 void _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue(void);
-void _Z9PSJS_ExecRK11PSJSContext(void);
-void _Z9PSJS_ExecRK11PSJSContextP9PSJSValue(void);
-void _ZN10PSJSObject7DelAttrERK8psjsname(void);
-void _ZN10PSJSObject7DelAttrEi(void);
-void _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue(void);
-void _ZN10PSJSObject7SetAttrEiRK9PSJSValue(void);
 void _ZN10PSJSObjectC2ERK11PSJSContext(void);
 void _ZN10psjsstringC1EPKt(void);
 void _ZN10psjsvector13element_shiftE(void);
 void _ZN10psjsvectorC1EjPf(void);
 void _ZN10psjsvectorC1EjPfPNS_12ELEMENT_TYPEE(void);
-void _ZN11PSJSContext11SetUserDataEPv(void);
-void _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl(void);
-void _ZN11PSJSContext12RegistGlobalEPKci(void);
-void _ZN11PSJSContext12SetExceptionERK9PSJSValue(void);
-void _ZN11PSJSContext14RegistStandardEv(void);
-void _ZN11PSJSContext17RegistMethodToObjER9PSJSValuePK12PSJSAPIEntry(void);
-void _ZN11PSJSContext17SetStdErrCallbackEPFvPKtiPvES2_(void);
-void _ZN11PSJSContext17SetStdOutCallbackEPFvPKtiPvES2_(void);
-void _ZN11PSJSContext21RegistExtensionVectorEv(void);
-void _ZN11PSJSContext22SetExecMonitorCallbackEjPFbbPvES0_(void);
-void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void);
-void _ZN11PSJSContext4LoadEPK8PSJSFile(void);
 void _ZN11PSJSContextC1ERKS_(void);
 void _ZN11PSJSContextC1Ev(void);
 void _ZN11PSJSContextD1Ev(void);
-void _ZN11PSJSContextaSERKS_(void);
-void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(void);
-void _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext13PSJSValueType(void);
-void _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring(void);
-void _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsvector(void);
 void _ZN13psjsname_impl6DecRefEv(void);
-void _ZN14Class_000D0798D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D0798D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D0798D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1930D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1930D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1E30D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1E30D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1E30D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1E74D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1E74D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1E74D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1EB0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1EB0D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1EB0D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000D7588D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D7588D1Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void _ZN14Class_000D75C0D0Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000D75C0D1Ev(M2C_UNK **arg0);
-#endif
-void _ZN14Class_000D7F58D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D7F58D1Ev(M2C_UNK **arg0);
-#if FW_VERSION == 100
-void _ZN14Class_000D8450D0Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000D8450D1Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000D8450D2Ev(M2C_UNK **arg0);
 #endif
-void _ZN14Class_000D8678D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8678D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_000D8898D2Ev(s32);
-void _ZN14Class_000D8990D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8990D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8BF8D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8BF8D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8BF8D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8E30D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8E30D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D8F40D0Ev(struct Unk_func_00066450_0 *arg0);
-void _ZN14Class_000D8F40D1Ev(struct Unk_func_00066414_0 *arg0);
-void _ZN14Class_000D9150D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D9150D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_000D93A0D2Ev(s32);
-void _ZN14Class_000D9490D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D9490D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000DAFE8D0Ev(struct Unk_func_0008A244_0 *arg0);
-void _ZN14Class_000DAFE8D1Ev(struct Unk_func_0008A21C_0 *arg0);
+#if FW_VERSION == 100
+#endif
 void _ZN14Class_000DAFE8D2Ev(void *arg0);
-void _ZN14Class_000DB0D8D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000DB0D8D1Ev(struct Unk_func_0008D93C_0 *arg0);
-void _ZN14Class_000FF5D8D0Ev(struct Unk_func_00013BB8_0 *arg0);
-void _ZN14Class_000FF5D8D1Ev(struct Unk_func_00013BA4_0 *arg0);
-s32 _ZN14Class_000FF5D8D2Ev(s32 arg0);
-void _ZN14Class_000FF78CD0Ev(s32 **arg0);
-void _ZN14Class_000FF78CD1Ev(s32 **arg0);
-void _ZN14Class_000FF78CD2Ev(s32 **arg0);
-void _ZN14Class_00105610D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00105610D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00105610D2Ev(M2C_UNK **arg0);
-void _ZN14Class_001057D8D0Ev(s32 **arg0);
-void _ZN14Class_001057D8D1Ev(s32 **arg0);
-s32 _ZN14Class_001081C8D2Ev(s32);
-void _ZN15psjsstring_impl6DecRefEv(void);
-void _ZN16Class_000D1ED8_2D0Ev(M2C_UNK **arg0);
-void _ZN16Class_000D1ED8_2D1Ev(M2C_UNK **arg0);
-void _ZN16Class_000D1ED8_3D0Ev(M2C_UNK **arg0);
-void _ZN16Class_000D1ED8_3D1Ev(M2C_UNK **arg0);
-void _ZN16Class_000D8F40_2D0Ev(struct Unk_func_00066450_0 *arg0);
-void _ZN16Class_000D8F40_2D1Ev(struct Unk_func_00066414_0 *arg0);
-void _ZN16Class_000FF5D8_2D0Ev(s32 **arg0);
-void _ZN16Class_000FF5D8_2D1Ev(s32 **arg0);
-void _ZN16Class_000FF78C_2D0Ev(s32 **arg0);
-void _ZN16Class_000FF78C_2D1Ev(s32 **arg0);
-void _ZN16Class_000FF78C_2D2Ev(s32 **arg0);
-void _ZN16Class_000FF78C_3D0Ev(s32 **arg0);
-void _ZN16Class_000FF78C_3D1Ev(s32 **arg0);
-void _ZN16Class_000FF78C_3D2Ev(s32 **arg0);
 void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0);
 void _ZN3paf15CriticalSectionD1Ev(s32 *arg0);
 void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
@@ -5234,7 +5136,6 @@ void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
 #endif
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
-M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
@@ -5244,9 +5145,6 @@ s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
 #endif
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-void _ZN8PSJSExec16FinalizeExecSyncEv(void);
-void _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b(void);
-void _ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_(void);
 void _ZN8PSJSHeap14private_mallocEj(void);
 void _ZN8PSJSHeapC1EPvj(void);
 void _ZN8PSJSHeapC1Ev(void);
@@ -5254,26 +5152,8 @@ void _ZN8PSJSHeapD1Ev(void);
 void _ZN8psjsname18null_psjs_char_strE(void);
 void _ZN8psjsnameC1ERK11PSJSContextPKti(void);
 void _ZN9PSJSErrorC2ERK11PSJSContext(void);
-void _ZN9PSJSValue12SetPrototypeERKS_(void);
-void _ZN9PSJSValue16TypeToPsjsstringE13PSJSValueType(void);
-void _ZN9PSJSValuenwEjPv(void);
-void _ZNK10PSJSObject10IsSubClassEPKt(void);
-void _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint(void);
-void _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue(void);
-void _ZNK10PSJSObject7GetAttrEiP9PSJSValue(void);
-void _ZNK11PSJSContext10FindGlobalEPKc(void);
-void _ZNK11PSJSContext11GetUserDataEv(void);
-void _ZNK15psjsstring_impl7compareEPKS_(void);
 #ifdef __cplusplus
 #endif
-void _ZNK8PSJSPage6IsOpenEv(void);
-void _ZNK9PSJSError10IsSubClassEPKt(void);
-void _ZNK9PSJSValue10IsSubClassEPKt(void);
-void _ZNK9PSJSValue6ToBoolEv(void);
-void _ZNK9PSJSValue7GetAttrERK11PSJSContextRK8psjsnamePS_(void);
-void _ZNK9PSJSValue8ToNumberERK11PSJSContext(void);
-void _ZNK9PSJSValue8ToStringEv(void);
-void _ZNK9PSJSValue8ToUint32Ev(void);
 void _ZTV9PSJSError(void);
 #ifdef __cplusplus
 M2C_UNK __checkUpdate(...);
@@ -6950,7 +6830,7 @@ s32 func_000805DC(u8 *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
 #if FW_VERSION == 100
-void func_00081414(void *arg0, s32 arg1);
+void func_00081414(void *arg0, s32 arg1, float arg2);
 #endif
 s32 func_00081478(s32);
 #if FW_VERSION == 100

@@ -2196,7 +2196,6 @@ s32 InputDevice_PspPad_EnableAnalog(void);
 s32 InputDevice_PspPad_EnableAnalogThreshold(s32 t);
 s32 InputDevice_PspPad_DisableAnalog(void);
 void func_0001F444(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void PhStopAndWaitCb(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0001FBB0");
 void PhSetAnalog(s32 unused, bool on) __asm__("func_0001DABC");
 #endif
 
@@ -2341,7 +2340,7 @@ struct PhVec2f {
 
 #ifdef __cplusplus
 /* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */
-s32 PafStrcmp(const char *a, const char *b) __asm__("sce_paf_private_strcmp");
+extern "C" s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 #endif
 
 #ifdef __cplusplus
@@ -2357,7 +2356,7 @@ Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C
 /* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */
 static inline bool PhStrEq(const char *a, const char *b) {
     s32 r = 0;
-    if (*a == *b && PafStrcmp(a, b) == 0) {
+    if (*a == *b && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a, b) == 0) {
         r = 1;
     }
     return r;
@@ -2817,7 +2816,6 @@ public:
     PhItemView1(paf::PhXmList *l) : unk4(0), unk8(0), list(l), unk10(0) {}
 };
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
-void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
 extern char D_00023FE0[];
 void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
@@ -3717,68 +3715,12 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void ***), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(...);
-void _ZN14Class_00024550D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00024550D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00024EC8D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00024EC8D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00024EF0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00024EF0D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_00024F30D2Ev(s32);
-void _ZN14Class_00025008D0Ev(s32 **arg0);
-void _ZN14Class_00025008D1Ev(s32 **arg0);
-void _ZN14Class_00025020D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00025020D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00025020D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00025068D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00025068D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000250D0D0Ev(void *arg0);
 void _ZN14Class_000250D0D1Ev(void *arg0);
 s32 _ZN14Class_000250D0D2Ev(s32);
 s32 _ZN14Class_0002F050D2Ev(s32);
-void _ZN14Class_0002F0E0D0Ev(struct Unk_func_00003DCC_0 *arg0);
-void _ZN14Class_0002F0E0D1Ev(struct Unk_func_00003DCC_0 *arg0);
-void _ZN14Class_0002F0E0D2Ev(struct Unk_func_00003DCC_0 *arg0);
-void _ZN14Class_0002F120D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0002F120D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002F120D2Ev(M2C_UNK **arg0);
-void _ZN14Class_0002F158C1Ei(struct Unk_func_00003DB0_0 *arg0, s32 arg1);
-void _ZN14Class_0002F158C2Ei(struct Unk_func_00003D94_0 *arg0, s32 arg1);
-void _ZN14Class_0002F158D0Ev(struct Unk_func_00003E5C_0 *arg0);
-void _ZN14Class_0002F158D1Ev(struct Unk_func_00003E14_0 *arg0);
-void _ZN14Class_0002F158D2Ev(struct Unk_func_00003DCC_0 *arg0);
-void _ZN14Class_0002F178D0Ev(s32 **arg0);
-void _ZN14Class_0002F178D1Ev(s32 **arg0);
-void _ZN14Class_0002F1E8D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0002F1E8D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0002FE68D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0002FE68D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00031648D0Ev(struct Unk_func_0002B5CC_0 *arg0);
-void _ZN14Class_00031648D1Ev(struct Unk_func_0002B584_0 *arg0);
 void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0);
-void _ZN14Class_000316C0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000316C0D1Ev(M2C_UNK **arg0);
-void _ZN16Class_00024550_2C1Ei(void *arg0, s32 arg1);
-void _ZN16Class_00024550_2C1Ev(M2C_UNK **arg0);
-void _ZN16Class_00024550_2C2Ei(void *arg0, s32 arg1);
-void _ZN16Class_00024550_2D0Ev(M2C_UNK **arg0);
-void _ZN16Class_00024550_2D1Ev(M2C_UNK **arg0);
-void _ZN16Class_00025008_2D0Ev(void *arg0);
-void _ZN16Class_00025008_2D1Ev(void *arg0);
-void _ZN16Class_00025008_2D2Ev(void *arg0);
-void _ZN16Class_00025020_2D0Ev(M2C_UNK **arg0);
-void _ZN16Class_00025020_2D1Ev(M2C_UNK **arg0);
-void _ZN16Class_00025020_3D0Ev(M2C_UNK **arg0);
-void _ZN16Class_00025020_3D1Ev(M2C_UNK **arg0);
-void _ZN16Class_0002FE68_2C1Ev(M2C_UNK **arg0);
-void _ZN16Class_0002FE68_2D0Ev(M2C_UNK **arg0);
-void _ZN16Class_0002FE68_2D1Ev(M2C_UNK **arg0);
-void _ZN16Class_000316C0_2D0Ev(M2C_UNK **arg0);
-void _ZN16Class_000316C0_2D1Ev(M2C_UNK **arg0);
-void _ZN16Class_000316C0_3D0Ev(M2C_UNK **arg0);
-void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3vsh10OptionMenu8SetAlphaEf(f32);
-void _ZN6Class_D0Ev(M2C_UNK **arg0);
-void _ZN6Class_D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);
@@ -4675,7 +4617,6 @@ char *sce_paf_private_strchr(const char *s, int c);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 /* the same with both arguments (the one-argument callers forward their second argument) */
-char *PhotoStrcpy(char *d, const char *s) __asm__("sce_paf_private_strcpy");
 s32 sce_paf_private_strlen(s32);
 int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 M2C_UNK sce_paf_private_wcscmp(s32, s32);

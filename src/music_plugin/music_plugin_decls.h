@@ -53,6 +53,14 @@ public:
 };
 }
 namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 pad0[0x8C];
+    u8 unk8C;
+    u8 pad8D[3];
+    s32 unk90;
+};
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -4860,484 +4868,92 @@ extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 
 s32 Job_isCanceled(...);
-void _ZN14Class_0005CE78D0Ev(s32 **arg0);
-void _ZN14Class_0005CE78D1Ev(s32 **arg0);
-void _ZN14Class_0005CE98D0Ev(s32 **arg0);
-void _ZN14Class_0005CE98D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0005CE98D2Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void _ZN14Class_0005CF08C1Ev(void *arg0);
 #endif
-void _ZN14Class_0005CF08C2Ev(void *arg0);
-void _ZN14Class_0005CF08D0Ev(s32 **arg0);
-void _ZN14Class_0005CF08D1Ev(s32 **arg0);
-void _ZN14Class_0005CF08D2Ev(s32 **arg0);
-void _ZN14Class_0005CF20C1Ev(void *arg0);
-void _ZN14Class_0005CF20C2Ev(void *arg0);
-s32 _ZN14Class_0005CF20D2Ev(s32);
 M2C_UNK _ZN14Class_0005CF48C2Ev(void *self);
-void _ZN14Class_0005CF48D0Ev(s32 **arg0);
-void _ZN14Class_0005CF48D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_0005CF48D2Ev(s32);
-void _ZN14Class_0005D078D0Ev(s32 **arg0);
-void _ZN14Class_0005D078D1Ev(s32 **arg0);
-void _ZN14Class_0005D078D2Ev(s32 **arg0);
-void _ZN14Class_0005D138D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0005D138D2Ev(M2C_UNK **arg0);
-void _ZN14Class_0005DE90D0Ev(s32 **arg0);
-void _ZN14Class_0005DE90D1Ev(s32 **arg0);
-void _ZN14Class_0005DE90D2Ev(s32 **arg0);
-void _ZN14Class_0005DFA0C1Ev(void *arg0);
-void _ZN14Class_0005DFA0C2Ev(void *arg0);
-void _ZN14Class_0005DFF8C1Ev(void *arg0);
-void _ZN14Class_0005DFF8C2Ev(void *arg0);
-void _ZN14Class_0005DFF8D0Ev(s32 **arg0);
-void _ZN14Class_0005DFF8D1Ev(s32 **arg0);
-s32 _ZN14Class_0005DFF8D2Ev(s32 arg0);
 #if FW_VERSION == 100
-void _ZN14Class_0005E020C1Ev(void *arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_0005E020C2Ev(void *arg0);
 #endif
-void _ZN14Class_0005E020D0Ev(s32 **arg0);
-void _ZN14Class_0005E020D1Ev(s32 **arg0);
-void _ZN14Class_0005E020D2Ev(s32 **arg0);
-void _ZN14Class_0005E038D2Ev(s32 **arg0);
-void _ZN14Class_0005E078D0Ev(s32 **arg0);
-void _ZN14Class_0005E078D1Ev(s32 **arg0);
 void _ZN14Class_0005E088C1EPv(void *arg0, void *arg1);
-void _ZN14Class_0005E088C2EPv(void *arg0, void *arg1);
-void _ZN14Class_0005E088D0Ev(s32 **arg0);
-void _ZN14Class_0005E088D1Ev(void *arg0);
-void _ZN14Class_0005E088D2Ev(void *arg0);
-void _ZN14Class_0005E098D0Ev(s32 **arg0);
-void _ZN14Class_0005E098D1Ev(void *arg0);
-void _ZN14Class_0005E098D2Ev(void *arg0);
-void _ZN14Class_0005E528D0Ev(s32 **arg0);
-void _ZN14Class_0005E528D1Ev(s32 **arg0);
-void _ZN14Class_0005E528D2Ev(s32 **arg0);
-void _ZN14Class_0005E538D0Ev(s32 **arg0);
-void _ZN14Class_0005E538D1Ev(s32 **arg0);
-s32 _ZN14Class_0005E538D2Ev(s32);
 #if FW_VERSION == 100
-s32 _ZN14Class_0005E548C2Eiii(s32, s32, s32, s32);
 #endif
-s32 _ZN14Class_0005E548D2Ev(s32);
-s32 _ZN14Class_0005E558D2Ev(s32);
-void _ZN14Class_0005E670C1Ev(void *arg0);
 void _ZN14Class_0005E670C2Ev(void *arg0);
-void _ZN14Class_0005E670D0Ev(s32 **arg0);
-void _ZN14Class_0005E670D1Ev(s32 **arg0);
-void _ZN14Class_0005E670D2Ev(s32 **arg0);
-void _ZN14Class_0005E708C1Ev(s32 **arg0);
-void _ZN14Class_0005E708C2Ev(s32 **arg0);
-void _ZN14Class_0005E708D0Ev(s32 **arg0);
-void _ZN14Class_0005E708D1Ev(s32 **arg0);
-void _ZN14Class_0005E708D2Ev(s32 **arg0);
-void _ZN14Class_0005E718C1Ev(void *arg0);
-void _ZN14Class_0005E718C2Ev(void *arg0);
-void _ZN14Class_0005E718D0Ev(s32 **arg0);
-void _ZN14Class_0005E718D1Ev(s32 **arg0);
-void _ZN14Class_0005E718D2Ev(s32 **arg0);
-void _ZN14Class_0005E738C1Ev(void *arg0);
-void _ZN14Class_0005E738C2Ev(void *arg0);
-void _ZN14Class_0005E738D0Ev(s32 **arg0);
-void _ZN14Class_0005E738D1Ev(s32 **arg0);
-void _ZN14Class_0005E738D2Ev(s32 **arg0);
-void _ZN14Class_0005E768C1Ev(void *arg0);
-void _ZN14Class_0005E768C2Ev(void *arg0);
-void _ZN14Class_0005E768D0Ev(s32 **arg0);
-void _ZN14Class_0005E768D1Ev(s32 **arg0);
-void _ZN14Class_0005E768D2Ev(s32 **arg0);
-s32 _ZN14Class_0005E798C2Ev(void);
-void _ZN14Class_0005E798D0Ev(s32 **arg0);
-void _ZN14Class_0005E798D1Ev(s32 **arg0);
-s32 _ZN14Class_0005E798D2Ev(s32);
-void _ZN14Class_0005E7C8C1Ev(void *arg0);
-void _ZN14Class_0005E7C8D0Ev(s32 **arg0);
-void _ZN14Class_0005E7C8D1Ev(s32 **arg0);
-void _ZN14Class_0005E7C8D2Ev(s32 **arg0);
-void _ZN14Class_0005E7F8C1Ev(void *arg0);
-void _ZN14Class_0005E7F8C2Ev(void *arg0);
-void _ZN14Class_0005E7F8D0Ev(s32 **arg0);
-void _ZN14Class_0005E7F8D1Ev(s32 **arg0);
-void _ZN14Class_0005E7F8D2Ev(s32 **arg0);
-void _ZN14Class_0005F628C1Ev(void *arg0);
 void _ZN14Class_0005F628C2Ev(void *arg0);
-void _ZN14Class_0005F628D0Ev(s32 **arg0);
-void _ZN14Class_0005F628D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_0005F628D2Ev(void);
-s32 _ZN14Class_0005F638D0Ev(s32);
-s32 _ZN14Class_0005F638D1Ev(s32);
-void _ZN14Class_0005F638D2Ev(s32 **arg0);
-void _ZN14Class_0005F658C1Ev(void *arg0);
-void _ZN14Class_0005F658C2Ev(void *arg0);
-void _ZN14Class_0005F6E8C1Ev(void *arg0);
-void _ZN14Class_0005F6E8C2Ev(void *arg0);
-void _ZN14Class_0005F758C1Ev(void *arg0);
-void _ZN14Class_0005F758C2Ev(void *arg0);
 void _ZN14Class_0005F7C8C1Ev(void *arg0);
-void _ZN14Class_0005F7C8D0Ev(s32 **arg0);
 void _ZN14Class_0005F7C8D1Ev(s32 **arg0);
-void _ZN14Class_0005F7C8D2Ev(s32 **arg0);
-s32 _ZN14Class_0005F800C2Ev(void);
-void _ZN14Class_0005F800D0Ev(s32 **arg0);
-void _ZN14Class_0005F800D1Ev(s32 **arg0);
-s32 _ZN14Class_0005F800D2Ev(s32);
 #if FW_VERSION == 100
-void _ZN14Class_0005F848C1Ev(void *arg0);
 #endif
-void _ZN14Class_0005F848C2Ev(s32 **arg0);
-void _ZN14Class_0005F848D0Ev(s32 **arg0);
-void _ZN14Class_0005F848D1Ev(s32 **arg0);
-void _ZN14Class_0005F848D2Ev(s32 **arg0);
-void _ZN14Class_0005F860C1Ei(void *arg0, s32 arg1);
-void _ZN14Class_0005F860C1Ev(void *arg0);
-void _ZN14Class_0005F860C2Ei(void *arg0, s32 arg1);
-void _ZN14Class_0005F860C2Ev(void *arg0);
 s32 _ZN14Class_0005F880D0Ev(s32);
-s32 _ZN14Class_0005F880D1Ev(s32);
 void _ZN14Class_0005FAC0C1Ev(s32 **arg0);
-void _ZN14Class_0005FAC0C2Ev(s32 **arg0);
-void _ZN14Class_0005FAC0D0Ev(s32 **arg0);
 void _ZN14Class_0005FAC0D1Ev(s32 **arg0);
-void _ZN14Class_0005FAC0D2Ev(s32 **arg0);
-s32 _ZN14Class_0005FB00D0Ev(s32);
-s32 _ZN14Class_0005FB00D1Ev(s32);
 void _ZN14Class_0005FC88C1Ev(void *arg0);
-void _ZN14Class_0005FC88C2Ev(void *arg0);
-void _ZN14Class_0005FC88D0Ev(s32 **arg0);
 void _ZN14Class_0005FC88D1Ev(s32 **arg0);
-void _ZN14Class_0005FC88D2Ev(s32 **arg0);
-s32 _ZN14Class_0005FCC0D0Ev(s32);
-s32 _ZN14Class_0005FCC0D1Ev(s32);
-void _ZN14Class_0005FD60D0Ev(s32 **arg0);
-void _ZN14Class_0005FD60D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0005FD60D2Ev(M2C_UNK **arg0);
-void _ZN14Class_0005FD70C1Ev(void *arg0);
-M2C_UNK _ZN14Class_0005FD70C2Ev(void *self);
-void _ZN14Class_0005FD70D0Ev(s32 **arg0);
-void _ZN14Class_0005FD70D1Ev(s32 **arg0);
-void _ZN14Class_0005FD70D2Ev(s32 **arg0);
-void _ZN14Class_0005FDD0C1Ev(s32 **arg0);
 void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
-void _ZN14Class_0005FDD0D0Ev(s32 **arg0);
-void _ZN14Class_0005FDD0D1Ev(s32 **arg0);
-void _ZN14Class_0005FDD0D2Ev(s32 **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_0005FDF0C1Ei(void *arg0, s32 arg1);
 #endif
-void _ZN14Class_0005FDF0C1Ev(void *arg0);
 #if FW_VERSION == 100
-void _ZN14Class_0005FDF0C2Ei(void *arg0, s32 arg1);
 #endif
-void _ZN14Class_0005FDF0C2Ev(void *arg0);
-void _ZN14Class_0005FDF0D0Ev(s32 **arg0);
-void _ZN14Class_0005FDF0D1Ev(s32 **arg0);
-void _ZN14Class_0005FDF0D2Ev(s32 **arg0);
 void _ZN14Class_0005FE00C1Eii(void *arg0, s32 arg1, s32 arg2);
-void _ZN14Class_0005FE00C1Ev(void *arg0);
-void _ZN14Class_0005FE00C2Eii(void *arg0, s32 arg1, s32 arg2);
-void _ZN14Class_0005FE00D0Ev(s32 **arg0);
-void _ZN14Class_0005FE00D1Ev(s32 **arg0);
-void _ZN14Class_0005FE00D2Ev(s32 **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_00060530C1Eii(void *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_00060530C1Ev(void *arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_00060530C2Eii(void *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_00060530C2Ev(void *arg0);
 #endif
-void _ZN14Class_00060530D0Ev(s32 **arg0);
-void _ZN14Class_00060530D1Ev(s32 **arg0);
-void _ZN14Class_00060530D2Ev(s32 **arg0);
-void _ZN14Class_00060540C1Ev(void *arg0);
-void _ZN14Class_00060540C2Ev(void *arg0);
-void _ZN14Class_00060540D0Ev(void *arg0);
-void _ZN14Class_00060540D1Ev(void);
-s32 _ZN14Class_00060540D2Ev(s32 arg0);
 void _ZN14Class_00060578C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00060578C1Ev(void *arg0);
-void _ZN14Class_00060578C2Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00060578C2Ev(void *arg0);
-void _ZN14Class_00060578D0Ev(s32 **arg0);
-void _ZN14Class_00060578D1Ev(s32 **arg0);
-void _ZN14Class_00060578D2Ev(s32 **arg0);
 void _ZN14Class_00060588C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00060588C1Ev(void *arg0);
-void _ZN14Class_00060588C2Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00060588C2Ev(void *arg0);
-void _ZN14Class_00060588D0Ev(s32 **arg0);
-void _ZN14Class_00060588D1Ev(s32 **arg0);
-void _ZN14Class_00060588D2Ev(s32 **arg0);
 void _ZN14Class_000608F0C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #if FW_VERSION == 100
-void _ZN14Class_000608F0C1Ev(void *arg0);
-#endif
-void _ZN14Class_000608F0C2Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
-void _ZN14Class_000608F0C2Ev(void *arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000608F0D0Ev(s32 **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000608F0D1Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000608F0D2Ev(M2C_UNK **arg0);
 #endif
-void _ZN14Class_00060900C1Ev(s32 **arg0);
+#if FW_VERSION == 100
+#endif
 void _ZN14Class_00060900C2Ev(s32 **arg0);
-void _ZN14Class_00060900D0Ev(s32 **arg0);
-void _ZN14Class_00060900D1Ev(s32 **arg0);
-void _ZN14Class_00060900D2Ev(s32 **arg0);
-void _ZN14Class_00060948D0Ev(s32 **arg0);
-void _ZN14Class_00060948D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00060948D2Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00060968D0Ev(s32);
-s32 _ZN14Class_00060968D1Ev(s32);
-void _ZN14Class_00060B30C1Ev(s32 **arg0);
 void _ZN14Class_00060B30C2Ev(s32 **arg0);
-void _ZN14Class_00060B30D0Ev(s32 **arg0);
-void _ZN14Class_00060B30D1Ev(s32 **arg0);
-void _ZN14Class_00060B30D2Ev(s32 **arg0);
 s32 _ZN14Class_00060B50D0Ev(s32);
-s32 _ZN14Class_00060B50D1Ev(s32);
 s32 _ZN14Class_00060BC0D0Ev(s32);
-s32 _ZN14Class_00060BC0D1Ev(s32);
-void _ZN14Class_00060C38D0Ev(s32 **arg0);
-void _ZN14Class_00060C38D1Ev(s32 **arg0);
-void _ZN14Class_00060C38D2Ev(s32 **arg0);
-s32 _ZN14Class_00060C48D0Ev(s32);
-s32 _ZN14Class_00060C48D1Ev(s32);
-void _ZN14Class_00060D20C1Ev(s32 **arg0);
 void _ZN14Class_00060D20C2Ev(s32 **arg0);
-void _ZN14Class_00060D20D0Ev(s32 **arg0);
-void _ZN14Class_00060D20D1Ev(s32 **arg0);
-void _ZN14Class_00060D20D2Ev(s32 **arg0);
-void _ZN14Class_00060D58C1Ev(s32 **arg0);
 void _ZN14Class_00060D58C2Ev(s32 **arg0);
-void _ZN14Class_00060D58D0Ev(s32 **arg0);
-void _ZN14Class_00060D58D1Ev(s32 **arg0);
-void _ZN14Class_00060D58D2Ev(s32 **arg0);
-void _ZN14Class_00060D70C1Ev(s32 **arg0);
 void _ZN14Class_00060D70C2Ev(s32 **arg0);
-void _ZN14Class_00060D70D0Ev(s32 **arg0);
-void _ZN14Class_00060D70D1Ev(s32 **arg0);
-void _ZN14Class_00060D70D2Ev(s32 **arg0);
-void _ZN14Class_00060D88C1Ev(s32 **arg0);
-void _ZN14Class_00060D88C2Ev(s32 **arg0);
-void _ZN14Class_00060D88D0Ev(s32 **arg0);
-void _ZN14Class_00060D88D1Ev(s32 **arg0);
-void _ZN14Class_00060D88D2Ev(s32 **arg0);
 s32 _ZN14Class_00060EB8D0Ev(s32);
-s32 _ZN14Class_00060EB8D1Ev(s32);
-s32 _ZN14Class_00060EF0D0Ev(s32);
-s32 _ZN14Class_00060EF0D1Ev(s32);
-s32 _ZN14Class_00060FB8D0Ev(s32);
-s32 _ZN14Class_00060FB8D1Ev(s32);
-s32 _ZN14Class_00061028D0Ev(s32);
-s32 _ZN14Class_00061028D1Ev(s32);
-s32 _ZN14Class_000610E0D1Ev(s32);
-s32 _ZN14Class_000610E0D2Ev(s32);
-void _ZN14Class_000610F0C1Ev(void *arg0);
 void _ZN14Class_000610F0C2Ev(void *arg0);
 #if FW_VERSION == 100
-void _ZN14Class_000610F0D0Ev(s32 **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000610F0D1Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN14Class_000610F0D2Ev(M2C_UNK **arg0);
 #endif
-void _ZN14Class_00061108C1Eii(void *arg0, s32 arg1, s32 arg2);
-void _ZN14Class_00061108C1Ev(void *arg0);
-void _ZN14Class_00061108C2Eii(void *arg0, s32 arg1, s32 arg2);
-void _ZN14Class_00061108C2Ev(void *arg0);
-void _ZN14Class_00061108D0Ev(s32 **arg0);
-void _ZN14Class_00061108D1Ev(s32 **arg0);
-void _ZN14Class_00061108D2Ev(s32 **arg0);
-void _ZN14Class_00061128C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00061128C1Ev(void *arg0);
-void _ZN14Class_00061128C2Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00061128C2Ev(void *arg0);
-void _ZN14Class_00061128D0Ev(s32 **arg0);
-void _ZN14Class_00061128D1Ev(s32 **arg0);
-void _ZN14Class_00061128D2Ev(s32 **arg0);
-void _ZN14Class_00061148C1Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00061148C1Ev(void *arg0);
-void _ZN14Class_00061148C2Eiii(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_00061148C2Ev(void *arg0);
-void _ZN14Class_00061148D0Ev(s32 **arg0);
-void _ZN14Class_00061148D1Ev(s32 **arg0);
-void _ZN14Class_00061148D2Ev(s32 **arg0);
-void _ZN14Class_00061158C1Ei(void *arg0, s32 arg1);
-void _ZN14Class_00061158C1Ev(void *arg0);
-void _ZN14Class_00061158C2Ei(void *arg0, s32 arg1);
-void _ZN14Class_00061158C2Ev(void *arg0);
-void _ZN14Class_00061158D0Ev(s32 **arg0);
-void _ZN14Class_00061158D1Ev(s32 **arg0);
-void _ZN14Class_00061158D2Ev(s32 **arg0);
-void _ZN14Class_00061168C1Ev(s32 **arg0);
 void _ZN14Class_00061168C2Ev(s32 **arg0);
-void _ZN14Class_00061168D0Ev(s32 **arg0);
-void _ZN14Class_00061168D1Ev(s32 **arg0);
-void _ZN14Class_00061168D2Ev(s32 **arg0);
-void _ZN14Class_00061188C1Ei(void *arg0, s32 arg1);
-void _ZN14Class_00061188C1Ev(void *arg0);
-void _ZN14Class_00061188C2Ei(void *arg0, s32 arg1);
-void _ZN14Class_00061188C2Ev(void *arg0);
-void _ZN14Class_00061188D0Ev(s32 **arg0);
-void _ZN14Class_00061188D1Ev(s32 **arg0);
-void _ZN14Class_00061188D2Ev(s32 **arg0);
-s32 _ZN14Class_00061198D0Ev(s32);
-s32 _ZN14Class_00061198D1Ev(s32);
-void _ZN14Class_00061208C1Ev(s32 **arg0);
 void _ZN14Class_00061208C2Ev(s32 **arg0);
-void _ZN14Class_00061208D0Ev(s32 **arg0);
-void _ZN14Class_00061208D1Ev(s32 **arg0);
-void _ZN14Class_00061208D2Ev(s32 **arg0);
-void _ZN14Class_00061220C1Ev(s32 **arg0);
 void _ZN14Class_00061220C2Ev(s32 **arg0);
-void _ZN14Class_00061220D0Ev(s32 **arg0);
-void _ZN14Class_00061220D1Ev(s32 **arg0);
-void _ZN14Class_00061220D2Ev(s32 **arg0);
-void _ZN14Class_00062130D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00062130D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00062628D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00062628D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00062798D0Ev(s32 **arg0);
-void _ZN14Class_00062798D1Ev(s32 **arg0);
-void _ZN14Class_00062798D2Ev(s32 **arg0);
-void _ZN14Class_00062E20C1Ev(void *arg0);
-void _ZN14Class_00062E20C2Ev(void *arg0);
-void _ZN14Class_00062E20D1Ev(M2C_UNK **arg0);
-s32 _ZN14Class_00062E20D2Ev(s32);
-s32 _ZN14Class_00084AD0D2Ev(s32);
-void _ZN14Class_00084C98D1Ev(void);
-void _ZN14Class_00084C98D2Ev(void);
-s32 _ZN14Class_00084EE0D0Ev(s32);
-s32 _ZN14Class_00084EE0D1Ev(s32);
-s32 _ZN14Class_00084FB8D1Ev(s32);
-s32 _ZN14Class_000880D0D2Ev(s32);
-s32 _ZN14Class_000880E0D2Ev(s32);
-void _ZN14Class_00088100D0Ev(s32 **arg0);
-void _ZN14Class_00088110D0Ev(s32 **arg0);
-s32 _ZN14Class_000884D0D0Ev(s32);
-s32 _ZN14Class_000884D0D1Ev(s32);
-s32 _ZN14Class_00088660D0Ev(s32);
-s32 _ZN14Class_00088660D1Ev(s32);
-s32 _ZN14Class_000886D0D0Ev(s32);
-s32 _ZN14Class_000886D0D1Ev(s32);
-s32 _ZN14Class_00088758D0Ev(s32);
-s32 _ZN14Class_00088758D1Ev(s32 arg0);
-void _ZN14Class_00088A10D1Ev(void *arg0);
-s32 _ZN14Class_00088A20D0Ev(s32);
-s32 _ZN14Class_00088A20D1Ev(s32);
-void _ZN14Class_000899E8D0Ev(s32 **arg0);
-void _ZN14Class_000899E8D1Ev(s32 **arg0);
-void _ZN14Class_000899E8D2Ev(s32 **arg0);
-s32 _ZN14Class_00089F10D0Ev(s32);
-s32 _ZN14Class_00089F10D1Ev(s32);
-s32 _ZN14Class_0008B008D2Ev(s32);
-s32 _ZN14Class_0008B240D2Ev(s32);
-s32 _ZN14Class_0008B608D2Ev(s32);
-s32 _ZN14Class_0008B6F8D0Ev(s32);
-s32 _ZN14Class_0008B6F8D1Ev(s32);
-void _ZN14Class_0008BC58D1Ev(void *arg0);
-void _ZN14Class_0008BC58D2Ev(void *arg0);
-void _ZN14Class_0008BD00D1Ev(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_0008BD00D2Ev(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 _ZN14Class_0008BF78D2Ev(s32);
-s32 _ZN14Class_0008BF80D2Ev(s32);
-s32 _ZN14Class_0008BF88D2Ev(s32);
-s32 _ZN14Class_0008C028D2Ev(s32);
-s32 _ZN14Class_0008C038D2Ev(s32);
-s32 _ZN14Class_0008C158D2Ev(s32);
-s32 _ZN14Class_0008C168D2Ev(s32);
-s32 _ZN14Class_0008D218D2Ev(s32);
-s32 _ZN14Class_0008D6D0D2Ev(s32);
-s32 _ZN14Class_00090590C2Ev(void);
-void _ZN16Class_0005D138_2D0Ev(s32 **arg0);
 void _ZN16Class_0005D138_2D1Ev(s32 **arg0);
-void _ZN16Class_0005D138_2D2Ev(M2C_UNK **arg0);
-void _ZN16Class_0005E038_2C1Ev(void *arg0);
-s32 _ZN16Class_0005E038_2C2Ev(s32);
-void _ZN16Class_0005E038_2D0Ev(s32 **arg0);
-void _ZN16Class_0005E038_2D1Ev(s32 **arg0);
-void _ZN16Class_0005E038_2D2Ev(s32 **arg0);
-s32 _ZN16Class_0005FB00_2D0Ev(s32);
-s32 _ZN16Class_0005FB00_2D1Ev(s32);
 #if FW_VERSION == 100
-void _ZN16Class_00060540_2D0Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN16Class_00060540_2D1Ev(M2C_UNK **arg0);
 #endif
 #if FW_VERSION == 100
-void _ZN16Class_00060540_2D2Ev(M2C_UNK **arg0);
 #endif
 s32 _ZN16Class_000609C0_2D0Ev(s32);
-s32 _ZN16Class_000609C0_2D1Ev(s32);
 s32 _ZN16Class_000609C0_3D0Ev(s32);
-s32 _ZN16Class_000609C0_3D1Ev(s32);
-void _ZN16Class_00060EB8_2D0Ev(void *arg0, void *arg1);
-void _ZN16Class_00060EB8_2D1Ev(s32 arg0, s32 arg1);
-void _ZN16Class_00060EB8_2D2Ev(s32 arg0);
-s32 _ZN16Class_00060EF0_2D0Ev(s32);
-s32 _ZN16Class_00060EF0_2D1Ev(s32);
-s32 _ZN16Class_00060EF0_3D0Ev(s32);
-s32 _ZN16Class_00060EF0_3D1Ev(s32);
-s32 _ZN16Class_000610E0_2D1Ev(s32);
-s32 _ZN16Class_00089F10_2D0Ev(s32);
-s32 _ZN16Class_00089F10_2D1Ev(s32);
-void _ZN17Class_0005E528_b2D0Ev(s32 **arg0);
-void _ZN17Class_0005E528_b2D1Ev(s32 **arg0);
-void _ZN17Class_0005E528_b2D2Ev(s32 **arg0);
 #if FW_VERSION == 100
 void _ZN17Class_0005E538_b2C1Eiiiii(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
 #if FW_VERSION == 100
-void _ZN17Class_0005E538_b2C2Eiiiii(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
-void _ZN17Class_0005E538_b2D0Ev(s32 **arg0);
-void _ZN17Class_0005E538_b2D1Ev(s32 **arg0);
-s32 _ZN17Class_0005E538_b2D2Ev(s32);
-s32 _ZN17Class_0005FCC0_b2D0Ev(s32);
-s32 _ZN17Class_0005FCC0_b2D1Ev(s32);
 s32 _ZN17Class_00060EF0_b2D0Ev(s32);
-s32 _ZN17Class_00060EF0_b2D1Ev(s32);
 s32 _ZN17Class_00060FB8_b2D0Ev(s32);
-s32 _ZN17Class_00060FB8_b2D1Ev(s32);
 s32 _ZN17Class_00061028_b2D0Ev(s32);
-s32 _ZN17Class_00061028_b2D1Ev(s32);
-void _ZN17Class_00062130_b2D0Ev(s32 **arg0);
-void _ZN17Class_00062130_b2D1Ev(s32 **arg0);
-void _ZN17Class_00062130_b2D2Ev(s32 **arg0);
-void _ZN17Class_00062130_b3D0Ev(s32 **arg0);
-void _ZN17Class_00062130_b3D1Ev(s32 **arg0);
-void _ZN17Class_00062130_b3D2Ev(s32 **arg0);
-s32 _ZN17Class_00088660_b2D0Ev(s32);
-s32 _ZN17Class_00088660_b2D1Ev(s32);
-s32 _ZN17Class_000886D0_b2D0Ev(s32);
-s32 _ZN17Class_000886D0_b2D1Ev(s32);
-s32 _ZN17Class_0008B608_b2D2Ev(s32);
-void _ZN19Class_00060EB8_2_b2D0Ev(void *arg0, void *arg1);
-void _ZN19Class_00060EB8_2_b2D1Ev(s32 arg0, s32 arg1);
-void _ZN19Class_00060EB8_2_b2D2Ev(s32 arg0);
-s32 _ZN20Class_0005FCC0_b2_b2D0Ev(s32);
-s32 _ZN20Class_0005FCC0_b2_b2D1Ev(s32);
-s32 _ZN23Class_0005FCC0_b2_b2_b2D0Ev(s32);
-s32 _ZN23Class_0005FCC0_b2_b2_b2D1Ev(s32);
-M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000318(void);

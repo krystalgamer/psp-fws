@@ -8098,7 +8098,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C854);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
     struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    _ZN3paf7PhSText15SetColumnOffsetEf(arg0->unk1E8->unk20);
+    ((paf::PhSText *) arg0->unk1E8->unk20)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
@@ -8171,7 +8171,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007682C);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
     struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
+    ((paf::PhSText *) M2C_FIELD(arg0->unk1E8, s32 *, 0x1C))->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);

@@ -341,7 +341,7 @@ void func_00006654(s32 mode, s32 arg) {
         D_0003089C->xmbar->CloseOff(cur, idx, f, 0.0f);
     }
     func_0000D844(D_0003089C);
-    if (VshOptionMenuIsOpen() != 0) {
+    if (vsh::OptionMenu::IsOpen() != 0) {
         vsh::OptionMenu::Close(D_0001A9C0, D_00029E20, 0);
     }
     D_0003089C->unk54 = 0;

@@ -870,10 +870,6 @@ namespace vsh {
 #endif
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
-void _ZN14Class_00010920D0Ev(M2C_UNK **arg0);
-void _ZN14Class_00010920D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00012220D0Ev(M2C_UNK **arg0);
-void _ZN16Class_00010920_2D0Ev(M2C_UNK **arg0);
 #ifdef __cplusplus
 void _ZN7OskEditC1EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_(OskEdit *o, paf::View *view, paf::PhWidget *w, s32 mode, void (*cb0)(s32, s32), void (*cb1)(s32, s32), void (*cb2)(s32, s32), void (*cb3)(s32, s32), void (*cb4)(s32, s32), void (*cb5)(s32, s32));
 #endif

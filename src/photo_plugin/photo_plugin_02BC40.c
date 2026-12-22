@@ -2764,7 +2764,7 @@ s32 func_0001CBF0(void) {
 }
 
 static inline s32 PhCmpNames(const char *x, const char *y) {
-    return PafStrcmp(x, y);
+    return ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(x, y);
 }
 
 s32 func_0001A6B8(PhNamed **a, PhNamed **b) {
