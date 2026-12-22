@@ -2253,6 +2253,82 @@ struct Unk_func_00096188_0 {
     s32 unk60C;
 };
 
+struct PafFontMgr {
+    s32 unk0;
+    s32 count;
+    u8 pad8[0x24];
+    u8 *slots;
+    u8 pad30[0x4];
+    u16 openCount;
+};
+
+struct PafFontStreamAlloc {
+    s32 ctx;
+    u8 pad4[0xC];
+    M2C_UNK (*free_fn)(s32, s32);
+};
+
+struct PafFontSlotOwner {
+    u8 pad0[0x48];
+    struct PafFontStreamAlloc *alloc;
+};
+
+struct PafFontSlotBuf {
+    s32 unk0;
+    struct PafFontSlotOwner *owner;
+    s32 buf8;
+    s32 bufC;
+};
+
+struct PafCond {
+    s32 *sema;
+    u32 evflag;
+};
+
+struct PafCritSec {
+    u32 evflag;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct PafThreadObj {
+    M2C_UNK *vtable;
+    s32 thid;
+    u8 pad8[0x74];
+    s32 evflag;
+    u8 unk80;
+};
+
+struct PafSurfaceObj {
+    u8 pad0[0xC];
+    s32 bppShift;
+    u8 pad10[0x8];
+    s32 width;
+    u8 pad1C[0x4];
+    s32 unk20;
+    u8 swizzle;
+    u8 pad25[0x1B];
+    s32 pitch;
+    s32 unk44;
+    s32 height;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x8];
+    s32 unk5C;
+    s32 buf;
+    s32 alignShift;
+};
+
+struct PafSemaPool {
+    u8 pad0[0x18 + LAYOUT_150_P8];
+    s32 sema;
+};
+
+struct PafDListNode {
+    struct PafDListNode *next;
+    struct PafDListNode *prev;
+};
+
 struct PafTimerTarget {
     u8 pad0[0x130];
     float unk130;
