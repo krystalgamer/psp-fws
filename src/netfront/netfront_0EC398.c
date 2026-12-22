@@ -420,13 +420,13 @@ void func_000F1234(struct Unk_func_000F1234_0 *arg0) {
         var_v0 = arg0->unk4;
         arg0->unk10 = 0;
     } else {
-        arg0->unk10 = (s32) ((NfNetObj *)temp_v0)->unk04.s;
+        arg0->unk10 = (s32) ((NfNetObj *)temp_v0)->unk04;
         temp_v0_2 = sceHVNetfront_Module_12E3C14E(temp_s0, temp_s1);
         arg0->unk44 = temp_v0_2;
         if (temp_v0_2 == NULL) {
             var_v0 = arg0->unk4;
         } else {
-            var_v0 = ((NfNetObj *)temp_s3)->unk00.s;
+            var_v0 = ((NfNetObj *)temp_s3)->unk00;
         }
     }
     arg0->unkC = var_v0;
@@ -1911,10 +1911,10 @@ void png_do_swap(struct Unk_png_do_swap_0 *arg0, void *arg1) {
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
-                temp_v0 = ((NfWwwBytes *)var_a1)->u00;
+                temp_v0 = ((NfWwwSub *)var_a1)->u00;
                 var_a2 += 1;
-                ((NfWwwBytes *)var_a1)->u00 = (u8) ((NfWwwBytes *)var_a1)->u01;
-                ((NfWwwBytes *)var_a1)->u01 = temp_v0;
+                ((NfWwwSub *)var_a1)->u00 = (u8) ((NfWwwSub *)var_a1)->u01;
+                ((NfWwwSub *)var_a1)->u01 = temp_v0;
                 var_a1 += 2;
             } while (var_a2 < temp_lo);
         }

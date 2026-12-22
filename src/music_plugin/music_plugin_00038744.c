@@ -10,10 +10,10 @@ s32 func_00038744(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_v0;
 
     *arg2 = 0;
-    temp_v0 = func_00038D48(((MusicMainObj *)arg0)->unk08.s, ((MusicMainObj *)&D_00063070)->unk00.s);
+    temp_v0 = func_00038D48(((MusicMainObj *)arg0)->unk08, ((MusicMainObj *)&D_00063070)->unk00);
     if (temp_v0 == 0) {
-        ((MusicCommonObj *)&D_00063070)->unk04.s = (s32) ((MusicMainObj *)arg0)->unk08.s;
-        ((MusicCommonObj *)&D_00063070)->unk08.s = (s32) ((MusicMainObj *)arg0)->unk10.s;
+        ((MusicCommonObj *)&D_00063070)->unk04 = (s32) ((MusicMainObj *)arg0)->unk08;
+        ((MusicCommonObj *)&D_00063070)->unk08 = (s32) ((MusicMainObj *)arg0)->unk10;
     }
     func_00038F5C(arg3, temp_v0);
     return temp_v0;
@@ -23,11 +23,11 @@ s32 func_000387C4(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_v0;
 
     *arg2 = 0;
-    temp_v0 = func_00038D48(((MusicMainObj *)arg0)->unk08.s, ((MusicMainObj *)&D_00063070)->unk00.s);
+    temp_v0 = func_00038D48(((MusicMainObj *)arg0)->unk08, ((MusicMainObj *)&D_00063070)->unk00);
     if (temp_v0 == 0) {
         ((MusicCommonObj *)&D_00063070)->unk44 = 1;
-        ((MusicCommonObj *)&D_00063070)->unk48 = (s32) ((MusicMainObj *)arg0)->unk08.s;
-        M2C_FIELD(&D_00063070, s32 *, 0x4C) = (s32) ((MusicMainObj *)arg0)->unk10.s;
+        ((MusicCommonObj *)&D_00063070)->unk48 = (s32) ((MusicMainObj *)arg0)->unk08;
+        M2C_FIELD(&D_00063070, s32 *, 0x4C) = (s32) ((MusicMainObj *)arg0)->unk10;
     }
     func_00038F5C(arg3, temp_v0);
     return temp_v0;
@@ -89,7 +89,7 @@ extern "C" s32 func_0003884C(Arg0_3884C *a0, s32 a1, s32 *a2, Out_3884C *a3) {
 extern "C" s32 func_00038924(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 t;
     *arg2 = 0;
-    t = ((MusicMainObj *)arg0)->unk10.s;
+    t = ((MusicMainObj *)arg0)->unk10;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x8) = t;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;

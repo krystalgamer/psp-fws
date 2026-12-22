@@ -10,7 +10,7 @@ extern "C" s32 func_000363AC(void *arg0);
 void func_0003245C(void *arg0) {
     _ZN14Class_0005CF48C2Ev(arg0);
     ((MusicMainObj *)arg0)->unk58 = 0x80;
-    ((MusicMainObj *)arg0)->unk00.u = &D_0005E558;
+    ((MusicMainObj *)arg0)->unk00 = (s32)&D_0005E558;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
 }
@@ -18,7 +18,7 @@ void func_0003245C(void *arg0) {
 void func_0003249C(void *arg0) {
     _ZN14Class_0005CF48C2Ev(arg0);
     ((MusicMainObj *)arg0)->unk58 = 0x80;
-    ((MusicMainObj *)arg0)->unk00.u = &D_0005E558;
+    ((MusicMainObj *)arg0)->unk00 = (s32)&D_0005E558;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
 }

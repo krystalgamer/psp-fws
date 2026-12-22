@@ -1612,7 +1612,7 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_0772FC", D_00097270);
 void func_00073980(void *arg0) {
     _ZN14Class_0009BCC8C2Ev();
     ((MusicMainObj *)arg0)->unk28 = 3;
-    ((MusicMainObj *)arg0)->unk00.u = &D_000972E8;
+    ((MusicMainObj *)arg0)->unk00 = (s32)&D_000972E8;
     ((MusicMainObj *)arg0)->unk54 = 0;
 }
 
@@ -1708,11 +1708,11 @@ s32 func_00074788(s32 arg0) {
     var_a2 = temp_v0;
     if (temp_v0 >= 0) {
         var_a2 = 0x8000FFFF;
-        if ((((MusicMainObj *)arg0)->unk0C.s != 0) && (((MusicMainObj *)arg0)->unk10.s == 0x4000)) {
-            ((MusicMainObj *)arg0)->unk18.s = func_00056C70(arg0, 0x10);
+        if ((((MusicMainObj *)arg0)->unk0C != 0) && (((MusicMainObj *)arg0)->unk10 == 0x4000)) {
+            ((MusicMainObj *)arg0)->unk18 = func_00056C70(arg0, 0x10);
             ((MusicMainObj *)arg0)->unk1C = func_00056C70(arg0, 0x12);
-            ((MusicMainObj *)arg0)->unk20.s = func_00056C70(arg0, 0x14);
-            ((MusicMainObj *)arg0)->unk24.s = func_00056C70(arg0, 0x16);
+            ((MusicMainObj *)arg0)->unk20 = func_00056C70(arg0, 0x14);
+            ((MusicMainObj *)arg0)->unk24 = func_00056C70(arg0, 0x16);
             ((MusicMainObj *)arg0)->unk28 = func_00056CAC(arg0, 0x18);
             var_a2 = 0;
         }

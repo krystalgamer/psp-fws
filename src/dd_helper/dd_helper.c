@@ -250,7 +250,7 @@ Class_0000AAB8::~Class_0000AAB8() {
 }
 
 void func_00000688(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    sceHtmlViewerHelper_E26BCED1(((DdObj *)arg0)->unk08.s, arg1, arg2, arg3, arg4, (s32) arg0);
+    sceHtmlViewerHelper_E26BCED1(((DdObj *)arg0)->unk08, arg1, arg2, arg3, arg4, (s32) arg0);
 }
 #endif
 
@@ -305,7 +305,7 @@ void func_000006A8(void) {
 
 #if FW_VERSION < 280
 void func_0000046C(void *arg0) {
-    ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageActivate((char const*) (&D_0000AA40));
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageActivate((char const*) (&D_0000AA40));
 }
 #endif
 
@@ -715,10 +715,10 @@ s32 func_00000BF0(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
 
-    temp_s0 = (((DdObj *)arg1)->unk04.s * 2) + 2;
+    temp_s0 = (((DdObj *)arg1)->unk04 * 2) + 2;
     temp_v0 = sce_paf_private_malloc(temp_s0);
     if (temp_v0 != NULL) {
-        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdObj *)arg1)->unk00.p);
+        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdStr *)arg1)->data);
         func_00002520(arg0, (s32) temp_v0);
         sce_paf_private_free((s32) temp_v0);
     }
@@ -1111,8 +1111,8 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00001C24);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003460);
 
 void func_00003678(void *arg0) {
-    ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageOpen((char const*) (&D_0000ACEC), 0, 0);
-    ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageActivate((char const*) (&D_0000ACEC));
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageOpen((char const*) (&D_0000ACEC), 0, 0);
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageActivate((char const*) (&D_0000ACEC));
     func_000024A8((s32) arg0, 3);
 }
 
@@ -1194,7 +1194,7 @@ void func_00002268(s32 arg0, void *arg1) {
     if (((DdObj *)arg1)->unk9C != 0) {
         ((DdObj *)arg1)->unk9C = 0;
     }
-    sceHtmlViewerHelper_C92C71B7(((DdObj *)arg1)->unk08.s);
+    sceHtmlViewerHelper_C92C71B7(((DdObj *)arg1)->unk08);
 }
 #endif
 
@@ -1222,12 +1222,12 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00004B5C);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00004C34);
 
 void func_00004D58(void *arg0, s32 arg1, s32 arg2) {
-    func_00002520(arg1, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (&D_0000AD1C))));
-    func_00002520(arg2, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (&D_00013454))));
+    func_00002520(arg1, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::GetString((char const*) (&D_0000AD1C))));
+    func_00002520(arg2, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::GetString((char const*) (&D_00013454))));
 }
 
 void func_00004DC8(s32 arg0, void *arg1) {
-    if ((u32) (((DdBytes *)arg1)->u08 - 5) >= 2U) {
+    if ((u32) (((DdState *)arg1)->unk08 - 5) >= 2U) {
 
     } else {
         func_000054F0(arg0, (s32) arg1);
@@ -1320,7 +1320,7 @@ s32 func_00002B2C(void *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = func_000085A4((s32) (arg0 + 8), arg1, 0x4000);
-    ((DdObj *)arg0)->unk04.s = 0;
+    ((DdObj *)arg0)->unk04 = 0;
     if (var_v0 != 0) {
 
     } else {
@@ -1427,7 +1427,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00006EFC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003638);
 
 s32 func_00003830(s32 arg0) {
-    ((DdBytes *)arg0)->s5C = 1;
+    ((DdState *)arg0)->unk5C = 1;
     return func_00008494(arg0 + 0x14);
 }
 
@@ -1469,10 +1469,10 @@ s32 func_00007BDC(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
 
-    temp_s0 = (((DdObj *)arg1)->unk04.s * 2) + 2;
+    temp_s0 = (((DdObj *)arg1)->unk04 * 2) + 2;
     temp_v0 = sce_paf_private_malloc(temp_s0);
     if (temp_v0 != NULL) {
-        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdObj *)arg1)->unk00.p);
+        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdStr *)arg1)->data);
         func_00002520(arg0, (s32) temp_v0);
         sce_paf_private_free((s32) temp_v0);
     }
@@ -1632,11 +1632,11 @@ void func_00008604(void *arg0) {
     } else {
         sce_paf_private_free(((DdObj *)arg0)->unk1C);
     }
-    func_00004EC8(arg0, ((DdObj *)arg0)->unk04.s);
-    func_00004EC8(arg0, ((DdObj *)arg0)->unk08.s);
+    func_00004EC8(arg0, ((DdObj *)arg0)->unk04);
+    func_00004EC8(arg0, ((DdObj *)arg0)->unk08);
     func_00004F30(arg0, ((DdObj *)arg0)->unk0C);
-    temp_a0_2 = ((DdObj *)arg0)->unk20.s;
-    ((DdObj *)arg0)->unk00.s = 0;
+    temp_a0_2 = ((DdObj *)arg0)->unk20;
+    ((DdObj *)arg0)->unk00 = 0;
     if (temp_a0_2 == 0) {
         ((DdObj *)arg0)->unk28 = 0;
     } else {
@@ -1670,11 +1670,11 @@ void func_000086D8(void *arg0) {
     } else {
         sce_paf_private_free(((DdObj *)arg0)->unk1C);
     }
-    func_00004EC8(arg0, ((DdObj *)arg0)->unk04.s);
-    func_00004EC8(arg0, ((DdObj *)arg0)->unk08.s);
+    func_00004EC8(arg0, ((DdObj *)arg0)->unk04);
+    func_00004EC8(arg0, ((DdObj *)arg0)->unk08);
     func_00004F30(arg0, ((DdObj *)arg0)->unk0C);
-    temp_a0_2 = ((DdObj *)arg0)->unk20.s;
-    ((DdObj *)arg0)->unk00.s = 0;
+    temp_a0_2 = ((DdObj *)arg0)->unk20;
+    ((DdObj *)arg0)->unk00 = 0;
     if (temp_a0_2 == 0) {
         ((DdObj *)arg0)->unk28 = 0;
     } else {
@@ -1833,8 +1833,8 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000AAE0);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000AB14);
 
 void func_0000AB48(void *arg0) {
-    ((DdObj *)arg0)->unk00.u = &D_00013B48;
-    if (((DdObj *)arg0)->unk04.s == 0) {
+    ((DdObj *)arg0)->unk00 = (s32)&D_00013B48;
+    if (((DdObj *)arg0)->unk04 == 0) {
 
     } else {
         func_0000ACB8((s32) arg0);
@@ -1983,10 +1983,10 @@ s32 func_000060F4(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
 
-    temp_s0 = (((DdObj *)arg1)->unk04.s * 2) + 2;
+    temp_s0 = (((DdObj *)arg1)->unk04 * 2) + 2;
     temp_v0 = sce_paf_private_malloc(temp_s0);
     if (temp_v0 != NULL) {
-        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdObj *)arg1)->unk00.p);
+        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdStr *)arg1)->data);
         func_00002520(arg0, (s32) temp_v0);
         sce_paf_private_free((s32) temp_v0);
     }
@@ -2122,7 +2122,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000078AC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_000078D4);
 
 void func_00007B64(void *arg0) {
-    ((DdBytes *)arg0)->s14 = 1;
+    ((DdState *)arg0)->unk14 = 1;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007B70);
@@ -2190,7 +2190,7 @@ Class_0000B3F0::~Class_0000B3F0() {
 
     sceKernelDeleteEventFlag(((DdObj *)this)->unkC8);
     sceNetApctlDelHandler(((DdObj *)this)->unkC4);
-    temp_v1 = ((DdObj *)this)->unk20.p;
+    temp_v1 = (void *)((DdObj *)this)->unk20;
     if (temp_v1 != NULL) {
         sceIoRemove(temp_v1);
     }
@@ -2515,10 +2515,10 @@ s32 func_0000E7C8(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
 
-    temp_s0 = (((DdObj *)arg1)->unk04.s * 2) + 2;
+    temp_s0 = (((DdObj *)arg1)->unk04 * 2) + 2;
     temp_v0 = sce_paf_private_malloc(temp_s0);
     if (temp_v0 != NULL) {
-        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdObj *)arg1)->unk00.p);
+        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdStr *)arg1)->data);
         func_00002520(arg0, (s32) temp_v0);
         sce_paf_private_free((s32) temp_v0);
     }
@@ -2567,8 +2567,8 @@ Class_0002B698::~Class_0002B698() {
     void *temp_v1;
 
     sceKernelDeleteEventFlag(((DdObj *)this)->unkFC);
-    sceNetApctlDelHandler(((DdObj *)this)->unk08.s);
-    temp_v1 = ((DdObj *)this)->unk20.p;
+    sceNetApctlDelHandler(((DdObj *)this)->unk08);
+    temp_v1 = (void *)((DdObj *)this)->unk20;
     if (temp_v1 != NULL) {
         sceIoRemove(temp_v1);
     }
@@ -2803,7 +2803,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000124B4);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00012538);
 
 Class_0002B790::~Class_0002B790() {
-    sceNetApctlDelHandler(((DdObj *)this)->unk08.s);
+    sceNetApctlDelHandler(((DdObj *)this)->unk08);
     func_000024A8((s32) this, 0);
 }
 
@@ -2814,7 +2814,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00012718);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00012784);
 
 void func_000127B8(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    func_00002520(arg1, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (arg3))));
+    func_00002520(arg1, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::GetString((char const*) (arg3))));
     if (arg2 == 0) {
 
     } else {
@@ -2897,7 +2897,7 @@ void func_000133AC(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -2910,7 +2910,7 @@ void func_00013400(void *arg0) {
     ((DdObj *)arg0)->unk58 = 0;
     func_0001E2E4((s32) arg0);
     ((DdObj *)arg0)->unk28 = 1;
-    temp_v0 = func_0001CE54(((DdObj *)arg0)->unk04.s, scePaf_43B151A2(((DdObj *)arg0)->unk04.s, ((DdObj *)arg0)->unk0C), ((DdObj *)arg0)->unk28, (s32) (arg0 + 0x3C), (s32) (arg0 + 0x24));
+    temp_v0 = func_0001CE54(((DdObj *)arg0)->unk04, scePaf_43B151A2(((DdObj *)arg0)->unk04, ((DdObj *)arg0)->unk0C), ((DdObj *)arg0)->unk28, (s32) (arg0 + 0x3C), (s32) (arg0 + 0x24));
     if (temp_v0 == 0) {
 
     } else {
@@ -2929,7 +2929,7 @@ void func_00013400(void *arg0) {
     ((DdObj *)arg0)->unk58 = 0;
     func_0001E2E4((s32) arg0);
     ((DdObj *)arg0)->unk28 = 1;
-    temp_v0 = func_0001CE54(((DdObj *)arg0)->unk04.s, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::GetWidget((void*) (((DdObj *)arg0)->unk0C))), ((DdObj *)arg0)->unk28, (s32) (arg0 + 0x3C), (s32) (arg0 + 0x24));
+    temp_v0 = func_0001CE54(((DdObj *)arg0)->unk04, ((s32) ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::GetWidget((void*) (((DdObj *)arg0)->unk0C))), ((DdObj *)arg0)->unk28, (s32) (arg0 + 0x3C), (s32) (arg0 + 0x24));
     if (temp_v0 == 0) {
 
     } else {
@@ -2954,13 +2954,13 @@ void func_0001359C(void *arg0) {
 
 void func_000135B8(void *arg0) {
     ((DdObj *)arg0)->unk58 = 0;
-    ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageOpen((void*) (((DdObj *)arg0)->unk0C), 0, 0);
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageOpen((void*) (((DdObj *)arg0)->unk0C), 0, 0);
 }
 
 void func_000135E4(void *arg0) {
-    ((DdObj *)arg0)->unk54.cb(arg0 + 0x2C);
-    ((DdObj *)arg0)->unk08.s = 0;
-    ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageClose((void*) (((DdObj *)arg0)->unk0C));
+    ((M2C_UNK (*)(void *))((DdObj *)arg0)->unk54)(arg0 + 0x2C);
+    ((DdObj *)arg0)->unk08 = 0;
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageClose((void*) (((DdObj *)arg0)->unk0C));
     func_0001B46C(0, 0);
 }
 
@@ -3121,7 +3121,7 @@ void func_000145F4(void) {
     void *temp_v0;
 
     temp_v0 = func_00013E5C();
-    if ((((DdObj *)temp_v0)->unk30.s | ((DdObj *)temp_v0)->unk34) == 0) {
+    if ((((DdObj *)temp_v0)->unk30 | ((DdObj *)temp_v0)->unk34) == 0) {
 
     } else {
         func_00014634((s32) temp_v0);
@@ -3134,7 +3134,7 @@ void func_000149B0(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_00016440(((DdObj *)arg0)->unk04.s, 1, (s32) &func_00013E68, 0, 0);
+    temp_v0 = func_00016440(((DdObj *)arg0)->unk04, 1, (s32) &func_00013E68, 0, 0);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -3143,7 +3143,7 @@ void func_00014A04(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -3201,7 +3201,7 @@ s32 func_000150E4(s32 arg0) {
 }
 
 u8 func_000150EC(void *arg0) {
-    return ((DdBytes *)arg0)->b3E.u;
+    return ((DdState *)arg0)->unk3E;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000150F4);
@@ -3216,7 +3216,7 @@ s32 func_00015168(s32 arg0) {
 }
 
 u8 func_00015170(void *arg0) {
-    return ((DdBytes *)arg0)->b3D.u;
+    return ((DdState *)arg0)->unk3D;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00015178);
@@ -3230,7 +3230,7 @@ s32 func_000153B8(s32 arg0) {
 }
 
 u8 func_000153C0(void *arg0) {
-    return ((DdBytes *)arg0)->b3C.u;
+    return ((DdState *)arg0)->unk3C;
 }
 
 s32 func_000153C8(void *arg0) {
@@ -3246,7 +3246,7 @@ s32 func_000153EC(s32 arg0) {
 }
 
 s32 func_000153F4(void *arg0) {
-    return ((DdObj *)arg0)->unk04.s;
+    return ((DdObj *)arg0)->unk04;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000153FC);
@@ -3295,12 +3295,12 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00015BD0);
 
 void func_00015CCC(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = ((DdObj *)arg0)->unk50;
-    *arg2 = ((DdObj *)arg0)->unk54.s;
+    *arg2 = ((DdObj *)arg0)->unk54;
 }
 
 void func_00015CE0(void *arg0, s32 arg1, s32 arg2) {
     ((DdObj *)arg0)->unk50 = arg1;
-    ((DdObj *)arg0)->unk54.s = arg2;
+    ((DdObj *)arg0)->unk54 = arg2;
 }
 
 void func_00015CEC(void) {
@@ -3310,9 +3310,9 @@ void func_00015CEC(void) {
 INCLUDE_ASM("nonmatchings/dd_helper", func_00015CF4);
 
 void func_00015D68(void *arg0) {
-    ((DdObj *)arg0)->unk00.s = 0;
-    ((DdObj *)arg0)->unk04.s = 0;
-    ((DdObj *)arg0)->unk08.s = 0;
+    ((DdObj *)arg0)->unk00 = 0;
+    ((DdObj *)arg0)->unk04 = 0;
+    ((DdObj *)arg0)->unk08 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00015D78);
@@ -3344,7 +3344,7 @@ void func_0001630C(s32 arg0) {
 
     temp_v0 = func_00016610();
     func_0001E458(temp_v0, arg0);
-    if (((DdBytes *)temp_v0)->b40.u != 1) {
+    if (((DdState *)temp_v0)->unk40 != 1) {
 
     } else {
         ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000163A8), (void*) (0));
@@ -3390,13 +3390,13 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN16Class_0002BBF0_2D0Ev);
 
 #if FW_VERSION >= 350
 void func_00016870(void *arg0) {
-    ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00016870(void *arg0) {
-    ((paf::View *) (((DdObj *)arg0)->unk04.p))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
+    ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
 }
 #endif
 
@@ -3408,7 +3408,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00016910);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00016A10);
 
 void func_00016A48(void *arg0, s8 arg1) {
-    ((DdBytes *)arg0)->b40.s = arg1;
+    ((DdState *)arg0)->unk40 = arg1;
 }
 
 void func_00016A50(void) {
@@ -3418,7 +3418,7 @@ void func_00016A50(void) {
     temp_v0 = func_00016610();
     func_0001E120(temp_v0);
     func_000165B0();
-    temp_v0_2 = func_000164FC(((DdObj *)temp_v0)->unk04.s, 4, 0x80000401, 0);
+    temp_v0_2 = func_000164FC(((DdObj *)temp_v0)->unk04, 4, 0x80000401, 0);
     func_0001E0C0(temp_v0_2);
     func_0001E198(temp_v0_2);
 }
@@ -3515,17 +3515,17 @@ void func_000175F8(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void func_0001760C(void *arg0, s32 arg1) {
-    sceKernelWaitSema(((DdObj *)arg0)->unk44.s, 1, NULL);
+    sceKernelWaitSema(((DdObj *)arg0)->unk44, 1, NULL);
     ((DdObj *)arg0)->unk40 = arg1;
-    sceKernelSignalSema(((DdObj *)arg0)->unk44.s, 1);
+    sceKernelSignalSema(((DdObj *)arg0)->unk44, 1);
 }
 
 s32 func_00017658(void *arg0) {
     s32 temp_s1;
 
-    sceKernelWaitSema(((DdObj *)arg0)->unk44.s, 1, NULL);
+    sceKernelWaitSema(((DdObj *)arg0)->unk44, 1, NULL);
     temp_s1 = ((DdObj *)arg0)->unk40;
-    sceKernelSignalSema(((DdObj *)arg0)->unk44.s, 1);
+    sceKernelSignalSema(((DdObj *)arg0)->unk44, 1);
     return temp_s1;
 }
 
@@ -3553,7 +3553,7 @@ s32 func_000177CC(void *arg0, s32 arg1, s32 arg2) {
     } else {
         var_a1 = 1;
     }
-    temp_v0 = func_0001BDF8(((DdObj *)arg0)->unk04.s, var_a1, 0x21B6);
+    temp_v0 = func_0001BDF8(((DdObj *)arg0)->unk04, var_a1, 0x21B6);
     ((DdObj *)arg0)->unk10 = temp_v0;
     if (temp_v0 >= 0) {
 
@@ -3622,10 +3622,10 @@ void func_00017D20(void **arg0) {
     temp_v0 = func_00018094();
     (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_000150E4(((DdObj *)temp_v0)->unk28), 0xC8);
     (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_00015168(((DdObj *)temp_v0)->unk28), 0x100C8);
-    if ((u32) ((DdObj *)temp_v0)->unk30.u >= 2U) {
+    if ((u32) ((DdObj *)temp_v0)->unk30 >= 2U) {
 
     } else {
-        ((paf::PhMenuList *) (((*(DdWidgetVt **)arg0)->isInherit(arg0, ((s32) paf::PhMenuList::WidgetType())) != 0) ? arg0 : NULL))->paf::PhMenuList::SetSelected((int) (((DdObj *)temp_v0)->unk30.u));
+        ((paf::PhMenuList *) (((*(DdWidgetVt **)arg0)->isInherit(arg0, ((s32) paf::PhMenuList::WidgetType())) != 0) ? arg0 : NULL))->paf::PhMenuList::SetSelected((int) (((DdObj *)temp_v0)->unk30));
     }
 }
 #endif
@@ -3674,7 +3674,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00018034_v350);
 void func_00017EC0(void *arg0, void *arg1) {
     void **temp_v0;
 
-    if (((u32) ((DdObj *)arg1)->unk08.u >> 8) & 0x80) {
+    if (((u32) ((DdObj *)arg1)->unk08 >> 8) & 0x80) {
 
     } else if (func_00018B70(func_00018094()) != 0) {
         temp_v0 = ((void **) ((paf::PhWidget *) (((DdObj *)arg0)->unk1CC))->paf::PhWidget::FindChild((char const*) (&D_0002BC70), 0));
@@ -3717,7 +3717,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001835C);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00018470);
 
 void func_000185CC(void *arg0) {
-    ((DdBytes *)arg0)->s1D = 1;
+    ((DdState *)arg0)->unk1D = 1;
     ((DdObj *)arg0)->unk14 = 0x80000100;
     ((DdObj *)arg0)->unk18 = 0;
 }
@@ -3803,7 +3803,7 @@ void func_000188D4(s32 arg0) {
 }
 
 void func_00018924(void *arg0) {
-    ((DdObj *)arg0)->unk30.s = 2;
+    ((DdObj *)arg0)->unk30 = 2;
     ((DdObj *)arg0)->unk14 = 0;
     ((DdObj *)arg0)->unk18 = 0;
     func_0001E0C0((s32) arg0);
@@ -3825,7 +3825,7 @@ void func_00018958(void *arg0) {
     void *temp_v0;
 
     func_0001E120((s32) arg0);
-    temp_v0 = func_00016440(((DdObj *)arg0)->unk04.s, 2, (s32) &func_000180F8, 0, 0);
+    temp_v0 = func_00016440(((DdObj *)arg0)->unk04, 2, (s32) &func_000180F8, 0, 0);
     func_00016A48(temp_v0, 1);
     func_0001E0C0((s32) temp_v0);
     func_0001E198((s32) temp_v0);
@@ -3838,7 +3838,7 @@ void func_00018958(void *arg0) {
 
     ((DdObj *)arg0)->unk34 = 0;
     func_0001E120((s32) arg0);
-    temp_v0 = func_00016440(((DdObj *)arg0)->unk04.s, 2, (s32) &func_000180F8, 0, 0);
+    temp_v0 = func_00016440(((DdObj *)arg0)->unk04, 2, (s32) &func_000180F8, 0, 0);
     func_00016A48(temp_v0, 1);
     func_0001E0C0((s32) temp_v0);
     func_0001E198((s32) temp_v0);
@@ -3850,7 +3850,7 @@ void func_000189BC(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -3861,7 +3861,7 @@ void func_00018A10(void *arg0) {
     void *temp_v0;
 
     func_0001E120((s32) arg0);
-    temp_v0 = func_00016440(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), (s32) &func_00018188, 0, 0);
+    temp_v0 = func_00016440(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), (s32) &func_00018188, 0, 0);
     func_00016A48(temp_v0, 1);
     func_0001E0C0((s32) temp_v0);
     func_0001E198((s32) temp_v0);
@@ -3874,7 +3874,7 @@ void func_00018A10(void *arg0) {
 
     ((DdObj *)arg0)->unk34 = 0;
     func_0001E120((s32) arg0);
-    temp_v0 = func_00016440(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), (s32) &func_00018188, 0, 0);
+    temp_v0 = func_00016440(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), (s32) &func_00018188, 0, 0);
     func_00016A48(temp_v0, 1);
     func_0001E0C0((s32) temp_v0);
     func_0001E198((s32) temp_v0);
@@ -3887,8 +3887,8 @@ void func_00018A7C(void *arg0) {
     s32 temp_v0;
 
     func_0001E2E4((s32) arg0);
-    temp_s0 = scePaf_43B151A2(((DdObj *)arg0)->unk04.s, ((DdObj *)arg0)->unk0C);
-    temp_v0 = func_0001CF08(((DdObj *)arg0)->unk04.s, temp_s0, 0, func_000150E4(((DdObj *)arg0)->unk28), (s32) (arg0 + 0x24));
+    temp_s0 = scePaf_43B151A2(((DdObj *)arg0)->unk04, ((DdObj *)arg0)->unk0C);
+    temp_v0 = func_0001CF08(((DdObj *)arg0)->unk04, temp_s0, 0, func_000150E4(((DdObj *)arg0)->unk28), (s32) (arg0 + 0x24));
     if (temp_v0 == 0) {
 
     } else {
@@ -3907,8 +3907,8 @@ void func_00018A7C(void *arg0) {
 
     ((DdObj *)arg0)->unk34 = 0;
     func_0001E2E4((s32) arg0);
-    temp_s0 = ((s32) ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::GetWidget((void*) (((DdObj *)arg0)->unk0C)));
-    temp_v0 = func_0001CF08(((DdObj *)arg0)->unk04.s, temp_s0, 0, func_000150E4(((DdObj *)arg0)->unk28), (s32) (arg0 + 0x24));
+    temp_s0 = ((s32) ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::GetWidget((void*) (((DdObj *)arg0)->unk0C)));
+    temp_v0 = func_0001CF08(((DdObj *)arg0)->unk04, temp_s0, 0, func_000150E4(((DdObj *)arg0)->unk28), (s32) (arg0 + 0x24));
     if (temp_v0 == 0) {
 
     } else {
@@ -4038,9 +4038,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00019680);
 void func_0001973C(void *arg0) {
     s32 temp_v0;
 
-    ((DdBytes *)arg0)->s48 = 0;
+    ((DdState *)arg0)->unk48 = 0;
     func_0001E120((s32) arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, 0);
+    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, 0);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -4048,7 +4048,7 @@ void func_0001973C(void *arg0) {
 void func_00019794(void *arg0) {
     s32 temp_v0;
 
-    ((DdBytes *)arg0)->s48 = 0;
+    ((DdState *)arg0)->unk48 = 0;
     func_0001E120((s32) arg0);
     temp_v0 = func_00018094();
     func_0001E0C0(temp_v0);
@@ -4056,7 +4056,7 @@ void func_00019794(void *arg0) {
 }
 
 void func_000197D4(void *arg0) {
-    ((DdBytes *)arg0)->s48 = 1;
+    ((DdState *)arg0)->unk48 = 1;
     func_0001E120((s32) arg0);
     func_0001E0C0((s32) arg0);
     func_0001E198((s32) arg0);
@@ -4142,7 +4142,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001A268);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001A2E4);
 
 void func_0001A3A8(void *arg0, s32 arg1, s32 arg2) {
-    ((DdObj *)arg0)->unk30.s = arg1;
+    ((DdObj *)arg0)->unk30 = arg1;
     ((DdObj *)arg0)->unk34 = arg2;
 }
 
@@ -4226,7 +4226,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001AD38);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001AD94);
 
 s32 func_0001ADE4(void *arg0) {
-    return ((DdObj *)arg0)->unk04.s;
+    return ((DdObj *)arg0)->unk04;
 }
 
 s32 func_0001ADEC(s32 arg0) {
@@ -4247,22 +4247,22 @@ void func_0001B0A8(void *arg0) {
     void *temp_v0;
     void *var_v1;
 
-    temp_v0 = ((DdObj *)arg0)->unk44.p;
+    temp_v0 = (void *)((DdObj *)arg0)->unk44;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
-        if (((DdObj *)temp_v0)->unk04.s != 0) {
+        if (((DdObj *)temp_v0)->unk04 != 0) {
             do {
                 var_v1 += 8;
-            } while (((DdObj *)var_v1)->unk04.s != 0);
+            } while (((DdObj *)var_v1)->unk04 != 0);
         }
     }
 }
 
 void func_0001B0DC(s32 arg0, s32 arg1) {
     if ((arg1 == 0xFFFF) & (arg0 == 1)) {
-        ((DdObj *)&D_0002D990)->unk00.s = 0;
-        ((DdBytes *)&D_0002D990)->s04 = 0;
-        ((DdObj *)&D_0002D990)->unk08.s = 0;
+        ((DdObj *)&D_0002D990)->unk00 = 0;
+        ((DdState *)&D_0002D990)->unk04 = 0;
+        ((DdObj *)&D_0002D990)->unk08 = 0;
     }
 }
 
@@ -4288,10 +4288,10 @@ s32 func_0001B258(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
 
-    temp_s0 = (((DdObj *)arg1)->unk04.s * 2) + 2;
+    temp_s0 = (((DdObj *)arg1)->unk04 * 2) + 2;
     temp_v0 = ((void *) operator new[]((unsigned int) (temp_s0 * 2)));
     if (temp_v0 != NULL) {
-        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdObj *)arg1)->unk00.p);
+        sceCccUTF8toUTF16(temp_v0, temp_s0, ((DdStr *)arg1)->data);
         func_00002520(arg0, (s32) temp_v0);
         operator delete[]((void *) (temp_v0));
     }
@@ -4420,27 +4420,27 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001C734);
 
 void func_0001C780(s32 arg0) {
     func_0001CAC8(arg0);
-    ((paf::View *) (((DdObj *)arg0)->unk08.s))->paf::View::PageOpen((void*) (((DdObj *)arg0)->unk10), 0, 0);
+    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageOpen((void*) (((DdObj *)arg0)->unk10), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0001C7B8(void *arg0) {
     vsh::BusyIcon_Inc();
-    ((paf::View *) (((DdObj *)arg0)->unk08.s))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk10));
+    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk10));
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001C7B8(void *arg0) {
     vsh::BusyIcon_Inc();
-    ((paf::View *) (((DdObj *)arg0)->unk08.p))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk10));
+    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk10));
 }
 #endif
 
 #if FW_VERSION >= 330
 void func_0001C7E8(void *arg0) {
-    ((paf::View *) (((DdObj *)arg0)->unk08.s))->paf::View::PageInactivate((void*) (((DdObj *)arg0)->unk10));
+    ((paf::View *) (((DdObj *)arg0)->unk08))->paf::View::PageInactivate((void*) (((DdObj *)arg0)->unk10));
     vsh::BusyIcon_Dec();
 }
 
@@ -4464,7 +4464,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001C89C);
 void func_0001C950(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00012FF4(((DdObj *)arg0)->unk08.s, arg0 + 0x3C, (s32) &func_0001C3A4);
+    temp_v0 = func_00012FF4(((DdObj *)arg0)->unk08, arg0 + 0x3C, (s32) &func_0001C3A4);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -4473,7 +4473,7 @@ void func_0001C998(void *arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0 + 4);
-    temp_v0 = func_0001F308(((DdObj *)arg0)->unk08.s);
+    temp_v0 = func_0001F308(((DdObj *)arg0)->unk08);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -4482,7 +4482,7 @@ void func_0001C9DC(void *arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0 + 4);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk08.s, func_0001661C(((DdObj *)arg0)->unk18), ((DdObj *)arg0)->unk18, ((DdObj *)arg0)->unk1C);
+    temp_v0 = func_000164FC(((DdObj *)arg0)->unk08, func_0001661C(((DdObj *)arg0)->unk18), ((DdObj *)arg0)->unk18, ((DdObj *)arg0)->unk1C);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -4674,29 +4674,29 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001E3B4);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001E3EC);
 
 u8 func_0001E430(void *arg0) {
-    return ((DdBytes *)arg0)->u10;
+    return ((DdState *)arg0)->unk10;
 }
 
 u8 func_0001E438(void *arg0) {
-    return ((DdBytes *)arg0)->u11;
+    return ((DdState *)arg0)->unk11;
 }
 
 u8 func_0001E440(void *arg0) {
-    return ((DdBytes *)arg0)->u12;
+    return ((DdState *)arg0)->unk12;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001E448);
 
 s32 func_0001E450(void *arg0) {
-    return ((DdObj *)arg0)->unk04.s;
+    return ((DdObj *)arg0)->unk04;
 }
 
 void func_0001E458(void *arg0, s32 arg1) {
-    ((DdObj *)arg0)->unk08.s = arg1;
+    ((DdObj *)arg0)->unk08 = arg1;
 }
 
 s32 func_0001E460(void *arg0) {
-    return ((DdObj *)arg0)->unk08.s;
+    return ((DdObj *)arg0)->unk08;
 }
 
 void func_0001E468(void) {
@@ -4716,13 +4716,13 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001E4AC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001E554);
 
 void func_0001E65C(void *arg0) {
-    if (((DdBytes *)arg0)->b1C.u != 1) {
-        ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageInactivate((void*) (((DdObj *)arg0)->unk0C));
+    if (((DdState *)arg0)->unk1C != 1) {
+        ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageInactivate((void*) (((DdObj *)arg0)->unk0C));
     }
 }
 
 void func_0001E68C(void *arg0) {
-    ((DdBytes *)arg0)->s1D = 1;
+    ((DdState *)arg0)->unk1D = 1;
     ((DdObj *)arg0)->unk14 = 0x80000100;
     ((DdObj *)arg0)->unk18 = 0;
 }
@@ -4811,9 +4811,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001ECB0);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001ED9C);
 
 void func_0001EE5C(void *arg0) {
-    ((DdObj *)arg0)->unk00.s = 0;
-    ((DdObj *)arg0)->unk04.s = 0;
-    ((DdObj *)arg0)->unk08.s = 0;
+    ((DdObj *)arg0)->unk00 = 0;
+    ((DdObj *)arg0)->unk04 = 0;
+    ((DdObj *)arg0)->unk08 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001EE6C);
@@ -4894,11 +4894,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN16Class_0002C160_2D1Ev);
 INCLUDE_ASM("nonmatchings/dd_helper", _ZN16Class_0002C160_2D0Ev);
 
 void func_0001F8D8(void *arg0) {
-    ((DdBytes *)arg0)->b1C.s = __builtin_allegrex_ext(((DdObj *)func_0001ADEC(func_0001A6A0()))->unk50, 5, 1);
+    ((DdState *)arg0)->unk1C = __builtin_allegrex_ext(((DdObj *)func_0001ADEC(func_0001A6A0()))->unk50, 5, 1);
 }
 
 void func_0001F910(void *arg0) {
-    ((DdBytes *)arg0)->s1D = 1;
+    ((DdState *)arg0)->unk1D = 1;
     ((DdObj *)arg0)->unk14 = 0x80000100;
     ((DdObj *)arg0)->unk18 = 0;
 }
@@ -4906,8 +4906,8 @@ void func_0001F910(void *arg0) {
 
 #if FW_VERSION >= 350
 void func_0001F92C(void *arg0) {
-    if (((DdBytes *)arg0)->b1C.u != 1) {
-        ((paf::View *) (((DdObj *)arg0)->unk04.s))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
+    if (((DdState *)arg0)->unk1C != 1) {
+        ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
     } else {
         func_0001F9C8((s32) arg0);
     }
@@ -4916,8 +4916,8 @@ void func_0001F92C(void *arg0) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001F92C(void *arg0) {
-    if (((DdBytes *)arg0)->b1C.u != 1) {
-        ((paf::View *) (((DdObj *)arg0)->unk04.p))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
+    if (((DdState *)arg0)->unk1C != 1) {
+        ((paf::View *) (((DdObj *)arg0)->unk04))->paf::View::PageActivate((void*) (((DdObj *)arg0)->unk0C));
     } else {
         func_0001F9C8((s32) arg0);
     }
@@ -4952,7 +4952,7 @@ void func_0001FD1C(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_00017FC0(((DdObj *)arg0)->unk04.s);
+    temp_v0 = func_00017FC0(((DdObj *)arg0)->unk04);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -4961,7 +4961,7 @@ void func_0001FD5C(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04.s, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
+    temp_v0 = func_000164FC(((DdObj *)arg0)->unk04, func_0001661C(((DdObj *)arg0)->unk14), ((DdObj *)arg0)->unk14, ((DdObj *)arg0)->unk18);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -4972,7 +4972,7 @@ void func_0001FA68(s32 arg0) {
     s32 temp_v0;
 
     func_0001E120(arg0);
-    temp_v0 = func_00017FC0(((DdObj *)arg0)->unk04.s);
+    temp_v0 = func_00017FC0(((DdObj *)arg0)->unk04);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
 }
@@ -5162,7 +5162,7 @@ void func_00020DF0(void *arg0) {
     if (temp_v0 > 0) {
         sceHttpDeleteRequest(temp_v0);
     }
-    temp_v0_2 = ((DdObj *)arg0)->unk08.s;
+    temp_v0_2 = ((DdObj *)arg0)->unk08;
     if (temp_v0_2 > 0) {
         sceHttpDeleteConnection(temp_v0_2);
     }
@@ -5518,7 +5518,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0002395C);
 INCLUDE_ASM("nonmatchings/dd_helper", func_000239B4);
 
 void func_00023BE8(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = ((DdObj *)arg0)->unk08.s;
+    *arg1 = ((DdObj *)arg0)->unk08;
     *arg2 = ((DdObj *)arg0)->unk0C;
 }
 
@@ -5927,10 +5927,10 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00024C7C);
 void func_00024CD0(void *arg0) {
     s8 temp_v0;
 
-    ((DdBytes *)arg0)->b3C.s = 0;
-    temp_v0 = ((DdObj *)arg0)->unk04.s == 0;
-    ((DdBytes *)arg0)->b3D.s = temp_v0;
-    ((DdBytes *)arg0)->b3E.s = temp_v0;
+    ((DdState *)arg0)->unk3C = 0;
+    temp_v0 = ((DdObj *)arg0)->unk04 == 0;
+    ((DdState *)arg0)->unk3D = temp_v0;
+    ((DdState *)arg0)->unk3E = temp_v0;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00024CE8);
@@ -5953,9 +5953,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000253E8);
 
 #if FW_VERSION >= 330
 void func_00024F2C(void *arg0, s32 arg1, s32 arg2) {
-    ((DdObj *)arg0)->unk08.s = arg2;
-    ((DdObj *)arg0)->unk04.s = arg1;
-    ((DdObj *)arg0)->unk00.s = 0;
+    ((DdObj *)arg0)->unk08 = arg2;
+    ((DdObj *)arg0)->unk04 = arg1;
+    ((DdObj *)arg0)->unk00 = 0;
 }
 #endif
 
@@ -5999,8 +5999,8 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00024F9C);
 void func_00025008(void *arg0, s32 arg1) {
     s32 *temp_v1;
 
-    if ((arg1 >= ((DdObj *)arg0)->unk04.s) && (((DdObj *)arg0)->unk08.s >= arg1)) {
-        temp_v1 = ((DdObj *)arg0)->unk00.s + (((u32) arg1 >> 5) * 4);
+    if ((arg1 >= ((DdObj *)arg0)->unk04) && (((DdObj *)arg0)->unk08 >= arg1)) {
+        temp_v1 = ((DdObj *)arg0)->unk00 + (((u32) arg1 >> 5) * 4);
         *temp_v1 |= 1 << ((arg1 - 1) & 0x1F);
     }
 }

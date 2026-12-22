@@ -909,8 +909,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000D40);
 void func_00000D74(void *arg0) {
     ((LftvMainObj *)arg0)->unk128 = &D_0003FFF0;
     ((LftvMainObj *)arg0)->unkEC = &D_0003FFE0;
-    ((LftvMainObj *)arg0)->unkB0.u = &D_0003FFE0;
-    ((LftvMainObj *)arg0)->unk00.u = &D_00057290;
+    ((LftvMainObj *)arg0)->unkB0 = (s32)&D_0003FFE0;
+    ((LftvMainObj *)arg0)->unk00 = (s32)&D_00057290;
 }
 #endif
 
@@ -1072,7 +1072,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00001CE8);
 #if FW_VERSION == 250
 void func_00001CE8(s32 arg0) {
     if ((sce_paf_private_strcmp(&D_00057130, arg0) == 0) && (&D_0005EEA0 != NULL)) {
-        ((LftvMainBytes *)&D_0005EEA0)->s68C = 0;
+        ((LftvMainObj *)&D_0005EEA0)->unk68C = 0;
     }
 }
 #endif
@@ -1152,7 +1152,7 @@ void func_000028AC(void *arg0, s32 arg1) {
     void *temp_v0_2;
 
     temp_v0 = ((LftvMainObj *)arg0)->unk84;
-    if ((temp_v0 == NULL) || (temp_v0_2 = ((LftvMainObj *)temp_v0)->unk1C.p, (((temp_v0 != NULL) & (temp_v0_2 != NULL)) == 0))) {
+    if ((temp_v0 == NULL) || (temp_v0_2 = (void *)((LftvMainObj *)temp_v0)->unk1C, (((temp_v0 != NULL) & (temp_v0_2 != NULL)) == 0))) {
 
     } else {
         func_0002CDC0(temp_v0_2, arg1);
@@ -1186,7 +1186,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002CBC);
 
 #if FW_VERSION == 250
 s32 func_00002CBC(void *arg0) {
-    return ((LftvMainObj *)arg0)->unkA0.s;
+    return ((LftvMainObj *)arg0)->unkA0;
 }
 #endif
 
@@ -1376,11 +1376,11 @@ s32 func_00003444(void *arg0, s32 arg1) {
 
     var_s3 = 0;
     if (D_000482A4 != NULL) {
-        var_s3 = ((LftvMainObj *)D_000482A4)->unk1C.s;
+        var_s3 = ((LftvMainObj *)D_000482A4)->unk1C;
     }
     temp_v0 = ((void **) operator new((unsigned int) (0x38)));
     func_0003A340(temp_v0, arg1, arg0 + 0x4C, var_s3);
-    ((LftvMainObj *)arg0)->unk48.s = temp_v0;
+    ((LftvMainObj *)arg0)->unk48 = temp_v0;
     return (temp_v0 != 0) ? 0 : 0x8007000E;
 }
 #endif
@@ -1402,7 +1402,7 @@ s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
     s32 temp_a0;
     void *temp_s0;
 
-    temp_s0 = ((LftvMainObj *)arg0)->unk48.p;
+    temp_s0 = (void *)((LftvMainObj *)arg0)->unk48;
     if (temp_s0 != NULL) {
         temp_a0 = ((LftvMainObj *)temp_s0)->unk28;
         if (temp_a0 == 0) {
@@ -1410,20 +1410,20 @@ s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
         } else {
             ((psjsname_impl *) (temp_a0))->psjsname_impl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk24.s == 0) {
+        if (((LftvMainObj *)temp_s0)->unk24 == 0) {
 
         } else {
-            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk24.s))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk24))->psjsname_impl::DecRef();
         }
         if (((LftvMainObj *)temp_s0)->unk20 == 0) {
 
         } else {
             ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk20))->psjsname_impl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk1C.s == 0) {
+        if (((LftvMainObj *)temp_s0)->unk1C == 0) {
 
         } else {
-            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk1C.s))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk1C))->psjsname_impl::DecRef();
         }
         if (((LftvMainObj *)temp_s0)->unk18 == 0) {
 
@@ -1435,31 +1435,31 @@ s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
         } else {
             ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk14))->psjsname_impl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk10.s == 0) {
+        if (((LftvMainObj *)temp_s0)->unk10 == 0) {
 
         } else {
-            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk10.s))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk10))->psjsname_impl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk0C.s == 0) {
+        if (((LftvMainObj *)temp_s0)->unk0C == 0) {
 
         } else {
-            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk0C.s))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk0C))->psjsname_impl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk08.s == 0) {
+        if (((LftvMainObj *)temp_s0)->unk08 == 0) {
 
         } else {
-            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk08.s))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk08))->psjsname_impl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk04.s == 0) {
+        if (((LftvMainObj *)temp_s0)->unk04 == 0) {
 
         } else {
-            ((PSJSValueImpl *) (((LftvMainObj *)temp_s0)->unk04.s))->PSJSValueImpl::DecRef();
+            ((PSJSValueImpl *) (((LftvMainObj *)temp_s0)->unk04))->PSJSValueImpl::DecRef();
         }
-        if (((LftvMainObj *)temp_s0)->unk00.s != 0) {
-            ((PSJSValueImpl *) (((LftvMainObj *)temp_s0)->unk00.s))->PSJSValueImpl::DecRef();
+        if (((LftvMainObj *)temp_s0)->unk00 != 0) {
+            ((PSJSValueImpl *) (((LftvMainObj *)temp_s0)->unk00))->PSJSValueImpl::DecRef();
         }
         operator delete((void *) (temp_s0));
-        ((LftvMainObj *)arg0)->unk48.p = NULL;
+        ((LftvMainObj *)arg0)->unk48 = 0;
     }
     return 0;
 }
@@ -1541,11 +1541,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00003508);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00003628);
 #else
 s32 func_00003628(void *arg0) {
-    if (((LftvMainObj *)arg0)->unk10.s != 0) {
+    if (((LftvMainObj *)arg0)->unk10 != 0) {
         func_000265E0();
-        ((LftvMainObj *)arg0)->unk10.s = 0;
+        ((LftvMainObj *)arg0)->unk10 = 0;
     }
-    ((LftvMainObj *)arg0)->unk0C.s = 0;
+    ((LftvMainObj *)arg0)->unk0C = 0;
     return 0;
 }
 
@@ -1556,7 +1556,7 @@ s32 func_00003714(struct Unk_func_00003714_0 *arg0) {
     temp_v1 = ((LftvMainObj *)arg0)->unk8C;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((LftvMainObj *)temp_v1)->unk04.s;
+        var_v0 = ((LftvMainObj *)temp_v1)->unk04;
     }
     return var_v0;
 }

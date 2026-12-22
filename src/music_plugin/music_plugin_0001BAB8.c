@@ -98,7 +98,7 @@ extern "C" s32 func_0001BD04(u8 *self) {
 void func_0000166C(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x14) = 0;
     ((void (*)(void *)) func_0001E880)(arg0);
-    ((MusicMainObj *)arg0)->unk08.s = 0;
+    ((MusicMainObj *)arg0)->unk08 = 0;
 }
 
 struct Item1BE08 {

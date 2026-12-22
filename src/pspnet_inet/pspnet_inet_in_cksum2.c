@@ -4555,9 +4555,9 @@ void igmp_leavegroup(void *arg0) {
     s32 temp_v1_2;
     u32 temp_v1;
 
-    temp_v1 = ((InetObj *)arg0)->unk1C.u;
+    temp_v1 = (u32)((InetObj *)arg0)->unk1C;
     if ((temp_v1 != 0) && (temp_a3 = __builtin_allegrex_wsbw(-0x100), temp_v1_2 = __builtin_allegrex_wsbw(0xE0000000), ((temp_v1 < 3U) != 0))) {
-        if (((((InetObj *)arg0)->unk00.s & temp_a3) != temp_v1_2) && !(((InetObj *)((InetObj *)arg0)->unk04.p)->unk30 & 8) && (((InetObj *)((InetObj *)arg0)->unk20.p)->unk04.s != 1)) {
+        if (((((InetObj *)arg0)->unk00 & temp_a3) != temp_v1_2) && !(((InetObj *)(void *)((InetObj *)arg0)->unk04)->unk30 & 8) && (((InetObj *)(void *)((InetObj *)arg0)->unk20)->unk04 != 1)) {
             igmp_sendpkt((struct in_multi *)arg0, 0x17);
         }
     }

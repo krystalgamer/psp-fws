@@ -42,7 +42,7 @@ s32 func_00012DDC(s32 arg0, void *arg1) {
     void *var_a1;
 
     var_a1 = arg1;
-    temp_v0 = ((MusicMainObj *)var_a1)->unk0C.s;
+    temp_v0 = ((MusicMainObj *)var_a1)->unk0C;
     if (temp_v0 != 0) {
         var_a1 = func_000092A8(temp_v0);
     }
@@ -117,7 +117,7 @@ s32 func_000131C8(s32 arg0, s32 arg1, s32 arg2) {
     func_00013854(arg0, temp_v0, 2);
     var_v0 = 0;
     if (temp_v0 != NULL) {
-        var_v0 = (*(MusicMainVt **)temp_v0)->fn24.fn_vpi(temp_v0, arg2);
+        var_v0 = ((s32 (*)(void **, s32))(*(MusicMainVt **)temp_v0)->fn24)(temp_v0, arg2);
     }
     return var_v0;
 }
@@ -337,7 +337,7 @@ void ***func_000157FC(void ***arg0, struct Unk_func_000157FC_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    ((MusicMainObj *)temp_v1->unk0)->unk04.pp = temp_s0;
+    ((MusicListLink *)temp_v1->unk0)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -461,9 +461,9 @@ s32 func_00016B20(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((MusicMainBytes *)arg0)->u02 != 0) {
-        temp_v0 = func_00025048(((MusicMainObj *)arg0)->unk04.s);
-        ((MusicMainBytes *)arg0)->u02 = 0U;
+    if (((MusicFlags *)arg0)->unk02 != 0) {
+        temp_v0 = func_00025048(((MusicMainObj *)arg0)->unk04);
+        ((MusicFlags *)arg0)->unk02 = 0U;
         var_v1 = temp_v0;
     }
     return var_v1;

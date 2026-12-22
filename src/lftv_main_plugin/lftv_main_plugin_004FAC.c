@@ -47,11 +47,11 @@ void *func_00004F18(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((LftvMainObj *)var_a0)->unk04.p;
+        temp_v0 = (void *)((LftvMainObj *)var_a0)->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = ((LftvMainObj *)var_v1)->unk04.p;
+                temp_v0_2 = (void *)((LftvMainObj *)var_v1)->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -187,7 +187,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005704);
 void func_00005704(void *arg0, s32 *arg1) {
     if (arg1 != NULL) {
         sce_paf_private_strncpy(arg0 + 0x520, arg1, 7);
-        ((LftvMainBytes *)arg0)->s527 = 0;
+        ((LftvMainObj *)arg0)->unk527 = 0;
     }
 }
 #endif
@@ -239,7 +239,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005C54);
 #if FW_VERSION == 250
 void func_00005C54(void *arg0, s32 *arg1) {
     sce_paf_private_strncpy(arg0 + 0x2DC, arg1, 0x100);
-    ((LftvMainBytes *)arg0)->s3DB = 0;
+    ((LftvMainObj *)arg0)->unk3DB = 0;
 }
 #endif
 
@@ -250,7 +250,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005C84);
 #if FW_VERSION == 250
 void func_00005C84(void *arg0, s32 *arg1) {
     sce_paf_private_strncpy(arg0 + 0x3DC, arg1, 0x10);
-    ((LftvMainBytes *)arg0)->s3EB = 0;
+    ((LftvMainObj *)arg0)->unk3EB = 0;
 }
 
 void func_00005CB4(void *arg0, s32 arg1) {
@@ -277,7 +277,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005CC4);
 #if FW_VERSION == 250
 void func_00005CC4(void *arg0, s32 *arg1) {
     sce_paf_private_strncpy(arg0 + 0x3F4, arg1, 0x21);
-    ((LftvMainBytes *)arg0)->s414 = 0;
+    ((LftvMainObj *)arg0)->unk414 = 0;
 }
 #endif
 
@@ -288,7 +288,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005CF4);
 #if FW_VERSION == 250
 void func_00005CF4(void *arg0, s32 *arg1) {
     sce_paf_private_strncpy(arg0 + 0x415, arg1, 7);
-    ((LftvMainBytes *)arg0)->s41B = 0;
+    ((LftvMainObj *)arg0)->unk41B = 0;
 }
 
 void func_00005D24(void *arg0, s32 arg1) {
@@ -365,21 +365,21 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D64);
 #if FW_VERSION == 250
 void func_00005D64(void *arg0, s32 *arg1) {
     sce_paf_private_strncpy(arg0 + 0x588, arg1, 0x21);
-    ((LftvMainBytes *)arg0)->s5A8 = 0;
+    ((LftvMainObj *)arg0)->unk5A8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D94);
 
 void func_00005DE8(void *arg0) {
-    ((LftvMainObj *)arg0)->unk08.s = 0;
-    ((LftvMainObj *)arg0)->unk00.s = -1;
-    ((LftvMainObj *)arg0)->unk04.s = -1;
+    ((LftvMainObj *)arg0)->unk08 = 0;
+    ((LftvMainObj *)arg0)->unk00 = -1;
+    ((LftvMainObj *)arg0)->unk04 = -1;
 }
 
 void func_00005DFC(void *arg0) {
-    ((LftvMainObj *)arg0)->unk08.s = 0;
-    ((LftvMainObj *)arg0)->unk00.s = -1;
-    ((LftvMainObj *)arg0)->unk04.s = -1;
+    ((LftvMainObj *)arg0)->unk08 = 0;
+    ((LftvMainObj *)arg0)->unk00 = -1;
+    ((LftvMainObj *)arg0)->unk04 = -1;
 }
 #endif
 

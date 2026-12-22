@@ -7,11 +7,58 @@ typedef struct MusicU16Hdr {
     u16 h[6];
 } MusicU16Hdr;
 
+typedef struct MusicListLink {
+    void *next;
+    void **prev;
+} MusicListLink;
+
+typedef struct MusicStrObj {
+    u8 pad0[0xC];
+    char *buf;
+} MusicStrObj;
+
+typedef struct MusicHalfObj {
+    u8 pad0[0x18];
+    s16 unk18;
+    u8 pad1A[6];
+    u16 unk20;
+    u8 pad22[2];
+    u16 unk24;
+} MusicHalfObj;
+
+typedef struct MusicFlags {
+    u8 pad0;
+    s8 unk01;
+    u8 unk02;
+    u8 pad3;
+    u8 unk04;
+    u8 unk05;
+    u8 unk06;
+    u8 unk07;
+    u8 unk08;
+    u8 unk09;
+    u8 padA[2];
+    u8 unk0C;
+    u8 padD[7];
+    u8 unk14;
+    s8 unk15;
+    u8 pad16[2];
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    u8 pad1B[5];
+    u8 unk20;
+    u8 pad21[5];
+    u8 unk26;
+    u8 pad27[0xD];
+    u8 unk34;
+} MusicFlags;
+
 typedef struct MusicCommonObj {
-    union { s32 s; s32 *sp; void *p; M2C_UNK *u; } unk00;
-    union { s32 s; void **pp; } unk04;
-    union { s32 s; void *p; } unk08;
-    union { s32 s; void *p; } unk0C;
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -38,10 +85,10 @@ typedef struct MusicCommonObj {
     s32 unkA8;
     u8 unkAC;
     u8 padAD[2];
-    union { s8 s; u8 u; } unkAF;
+    u8 unkAF;
     u8 unkB0;
     u8 padB1[2];
-    union { s8 s; u8 u; } unkB3;
+    u8 unkB3;
     u8 padB4[0x120];
     s32 unk1D4;
     u8 pad1D8[0x14];
@@ -51,7 +98,7 @@ typedef struct MusicCommonObj {
     u8 pad348[0x30];
     u16 unk378;
     u16 unk37A;
-    union { s8 s; u8 u; } unk37C;
+    u8 unk37C;
     u8 pad37D[0x2B];
     s32 unk3A8;
     u8 pad3AC[0xB0];
@@ -66,15 +113,6 @@ typedef struct MusicCommonObj310 {
     s32 unk7C;
 } MusicCommonObj310;
 
-typedef struct MusicBytes {
-    u8 pad0[4];
-    s8 s04;
-    u8 pad5[3];
-    union { s8 s; u8 u; } b08;
-    u8 pad9[0xC];
-    s8 s15;
-} MusicBytes;
-
 typedef struct MusicMainListNode {
     M2C_UNK *prev;
     M2C_UNK *next;
@@ -88,14 +126,14 @@ typedef struct MusicMainList {
 typedef struct MusicMainVt {
     void *unk00;
     void *unk04;
-    union { s32 (*fn_vp)(void **); s32 (*fn_i)(s32); } fn08;
+    void *fn08;
     s32 (*fn0C)(void **);
-    union { M2C_UNK (*fn_vp)(void **); M2C_UNK (*fn0)(); } fn10;
-    union { M2C_UNK (*fn0)(); M2C_UNK (*fn_ii)(s32, s32); } fn14;
-    union { M2C_UNK (*fn0)(); s32 (*fn_vp)(void **); } fn18;
+    void *fn10;
+    void *fn14;
+    void *fn18;
     s32 (*fn1C)(void **, s32);
     M2C_UNK (*fn20)();
-    union { M2C_UNK (*fn0)(); s32 (*fn_vpi)(void **, s32); } fn24;
+    void *fn24;
     M2C_UNK (*fn28)();
     s32 (*fn2C)();
     s32 (*fn30)(void **, s32);
@@ -106,16 +144,16 @@ typedef struct MusicMainVt {
 } MusicMainVt;
 
 typedef struct MusicMainObj {
-    union { s32 s; s32 *sp; void *p; M2C_UNK *u; } unk00;
-    union { s32 s; u32 u; void *p; void **pp; M2C_UNK *m; } unk04;
-    union { s32 s; u32 u; M2C_UNK *m; } unk08;
-    union { s32 s; char *cp; void *p; } unk0C;
-    union { s32 s; void *p; } unk10;
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
     s32 unk14;
-    union { s32 s; s16 h; } unk18;
+    s32 unk18;
     s32 unk1C;
-    union { s32 s; s16 h; u16 uh; } unk20;
-    union { s32 s; s16 h; u16 uh; } unk24;
+    s32 unk20;
+    s32 unk24;
     s32 unk28;
     s32 unk2C;
     s32 unk30;
@@ -158,32 +196,5 @@ typedef struct MusicVer201 {
 #endif
     s32 unk08;
 } MusicVer201;
-
-typedef struct MusicMainBytes {
-    u8 pad0;
-    s8 s01;
-    u8 u02;
-    u8 pad3;
-    u8 u04;
-    u8 u05;
-    u8 u06;
-    u8 u07;
-    u8 u08;
-    u8 u09;
-    u8 padA[2];
-    union { s8 s; u8 u; } b0C;
-    u8 padD[7];
-    u8 u14;
-    u8 pad15[3];
-    u8 u18;
-    u8 u19;
-    u8 u1A;
-    u8 pad1B[5];
-    u8 u20;
-    u8 pad21[5];
-    union { s8 s; u8 u; } b26;
-    u8 pad27[0xD];
-    u8 u34;
-} MusicMainBytes;
 
 #endif /* MUSIC_COMMON_H */

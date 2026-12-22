@@ -49,7 +49,7 @@ s32 func_00038CA8(s32 arg0, s32 arg1, u32 arg2) {
 
     var_v1 = 0x5001;
     if (arg2 < 3U) {
-        ((MusicMainObj *)&D_00063070)->unk00.s = arg0;
+        ((MusicMainObj *)&D_00063070)->unk00 = arg0;
         var_v1 = 0;
         ((MusicMainObj *)&D_00063070)->unk1C = arg1;
         M2C_FIELD(&D_00063070, u32 *, 0x50) = arg2;

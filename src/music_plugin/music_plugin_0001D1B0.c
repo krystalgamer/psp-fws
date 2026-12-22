@@ -10,11 +10,11 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001D1B0(s32 arg0) {
-    void *p = ((MusicMainObj *)arg0)->unk0C.p;
+    void *p = (void *)((MusicMainObj *)arg0)->unk0C;
     if (__builtin_expect(p != 0, 0)) {
         operator delete[](p);
     }
-    ((MusicMainObj *)arg0)->unk0C.s = 0;
+    ((MusicMainObj *)arg0)->unk0C = 0;
     return 0;
 }
 #endif

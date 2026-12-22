@@ -330,11 +330,11 @@ void *func_0000482C(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((VshMainObj *)var_a0)->unk04.p;
+        temp_v0 = ((VshPtrNode *)var_a0)->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = ((VshMainObj *)var_v1)->unk04.p;
+                temp_v0_2 = ((VshPtrNode *)var_v1)->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);

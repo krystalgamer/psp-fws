@@ -13,14 +13,14 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 0x960E;
-    if (((MusicMainObj *)&D_00062D54)->unk00.s == 0) {
-        ((MusicMainObj *)&D_00062D54)->unk00.s = 1;
+    if (((MusicMainObj *)&D_00062D54)->unk00 == 0) {
+        ((MusicMainObj *)&D_00062D54)->unk00 = 1;
         var_a4 = 0;
-        ((MusicMainObj *)&D_00062D54)->unk18.s = arg2;
-        ((MusicMainObj *)&D_00062D54)->unk04.s = 0x961C;
-        ((MusicMainObj *)&D_00062D54)->unk10.s = arg0;
+        ((MusicMainObj *)&D_00062D54)->unk18 = arg2;
+        ((MusicMainObj *)&D_00062D54)->unk04 = 0x961C;
+        ((MusicMainObj *)&D_00062D54)->unk10 = arg0;
         ((MusicMainObj *)&D_00062D54)->unk14 = arg1;
-        ((MusicMainObj *)&D_00062D54)->unk08.s = 0;
+        ((MusicMainObj *)&D_00062D54)->unk08 = 0;
     }
     return var_a4;
 }

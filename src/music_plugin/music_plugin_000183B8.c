@@ -20,11 +20,11 @@ void *func_000183B8(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((MusicMainObj *)var_a0)->unk04.p;
+        temp_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = ((MusicMainObj *)var_v1)->unk04.p;
+                temp_v0_2 = (void *)((MusicMainObj *)var_v1)->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -95,8 +95,8 @@ extern "C" u8 *func_000183F0(u8 *self_, s32 *key) {
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
     MusicListIter r;
     void *n = arg2.node;
-    void **next = ((MusicMainObj *)n)->unk04.pp;
-    *next = ((MusicMainObj *)n)->unk00.p;
+    void **next = ((MusicListLink *)n)->prev;
+    *next = ((MusicListLink *)n)->next;
     M2C_FIELD(M2C_FIELD(n, void **, 0), void ***, 4) = next;
     sce_paf_private_free2(n);
     r.node = next;
@@ -139,8 +139,8 @@ void func_000186D8(s32 arg0, s32 arg1) {
 }
 
 void func_00018710(s32 arg0) {
-    ((MusicMainObj *)arg0)->unk00.s = 0;
-    ((MusicMainObj *)arg0)->unk04.s = 0;
+    ((MusicMainObj *)arg0)->unk00 = 0;
+    ((MusicMainObj *)arg0)->unk04 = 0;
 }
 
 void func_0001871C(void *arg0) {

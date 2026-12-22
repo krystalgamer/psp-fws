@@ -397,15 +397,15 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 Class_00060588::Class_00060588() {
-    ((MusicMainObj *)this)->unk04.s = 0;
-    ((MusicMainObj *)this)->unk08.s = 0;
-    ((MusicMainObj *)this)->unk0C.s = 0;
+    ((MusicMainObj *)this)->unk04 = 0;
+    ((MusicMainObj *)this)->unk08 = 0;
+    ((MusicMainObj *)this)->unk0C = 0;
 }
 
 Class_00060588::Class_00060588(s32 arg1, s32 arg2, s32 arg3) {
-    ((MusicMainObj *)this)->unk04.s = arg1;
-    ((MusicMainObj *)this)->unk08.s = arg2;
-    ((MusicMainObj *)this)->unk0C.s = arg3;
+    ((MusicMainObj *)this)->unk04 = arg1;
+    ((MusicMainObj *)this)->unk08 = arg2;
+    ((MusicMainObj *)this)->unk0C = arg3;
 }
 
 Class_00060588::~Class_00060588() {
@@ -790,7 +790,7 @@ s32 func_0004AD44(s32 arg0) {
 }
 
 s32 func_0004AD6C(void *arg0) {
-    return (((MusicMainBytes *)arg0)->u04 + (M2C_FIELD(arg0, u8 *, 3) << 8)) & 0xFFFF;
+    return (((MusicFlags *)arg0)->unk04 + (M2C_FIELD(arg0, u8 *, 3) << 8)) & 0xFFFF;
 }
 
 u8 func_0004AD84(void *arg0) {

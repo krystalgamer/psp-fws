@@ -76,8 +76,8 @@ typedef struct mbuf SceWlanMbuf;
     } \
 } while (0)
 
-struct SceWlanMlmeSync;
-typedef struct SceWlanMlmeSync SceWlanMlmeSync;
+struct SceWlanMlmeSync250;
+typedef struct SceWlanMlmeSync250 SceWlanMlmeSync250;
 
 /* message posted to the driver thread's mailbox (VPL-allocated or static) */
 typedef struct {
@@ -332,7 +332,7 @@ typedef struct SceWlanMac250 {
     u32 flags;                                     /* 0x008 */
     SceWlanBus bus;                                /* 0x00C */
     u8 pad3C[0x7C];
-    SceWlanMlmeSync *sync;                         /* 0x0B8 */
+    SceWlanMlmeSync250 *sync;                      /* 0x0B8 */
     u8 padBC[0x1C];
     M2C_UNK (*gpSend)(void *, s32, s32, u32, s32); /* 0x0D8 */
     u8 padDC[0x8];
@@ -405,7 +405,7 @@ typedef struct SceWlanSoftc250 {
     u32 unk2CC;                                    /* 0x2CC */
 } SceWlanSoftc250;
 
-struct SceWlanMlmeSync {
+struct SceWlanMlmeSync250 {
     u8 pad0[0x30];
     s32 unk30;
     SceUID evf34;

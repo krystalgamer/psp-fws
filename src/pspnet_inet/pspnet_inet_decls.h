@@ -4,16 +4,36 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct InetRtFlag {
+    u8 pad0[8];
+    u16 flags;
+    u16 padA;
+    s32 unk0C;
+} InetRtFlag;
+
+typedef struct InetRtNode {
+    struct InetRtNode *next;
+    struct InetRtNode **prev;
+    InetRtFlag *rtflag;
+} InetRtNode;
+
+typedef struct InetIfAddr {
+    s32 unk00;
+    u8 pad04[8];
+    struct InetIfAddr *unk0C;
+    struct InetIfAddr *unk10;
+} InetIfAddr;
+
 typedef struct InetObj {
-    union { s32 s; void *p; } unk00;
-    union { s32 s; void *p; void **pp; } unk04;
-    union { s32 s; u16 h; void *p; } unk08;
-    union { s32 s; void *p; } unk0C;
-    union { s32 s; void *p; } unk10;
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
     s32 unk14;
     s32 unk18;
-    union { s32 s; u32 u; void *p; } unk1C;
-    union { s32 s; void *p; } unk20;
+    s32 unk1C;
+    s32 unk20;
     u8 pad24[0xC];
     u16 unk30;
     u16 pad32;

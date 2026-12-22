@@ -59,16 +59,16 @@ Class_0005CE78::~Class_0005CE78() {
 
 void func_000191EC(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    ((MusicMainObj *)arg0)->unk08.s = 0;
-    ((MusicMainObj *)arg0)->unk0C.s = 0;
-    ((MusicMainObj *)arg0)->unk10.s = 0;
+    ((MusicMainObj *)arg0)->unk08 = 0;
+    ((MusicMainObj *)arg0)->unk0C = 0;
+    ((MusicMainObj *)arg0)->unk10 = 0;
 }
 
 void func_00019200(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    ((MusicMainObj *)arg0)->unk08.s = 0;
-    ((MusicMainObj *)arg0)->unk0C.s = 0;
-    ((MusicMainObj *)arg0)->unk10.s = 0;
+    ((MusicMainObj *)arg0)->unk08 = 0;
+    ((MusicMainObj *)arg0)->unk0C = 0;
+    ((MusicMainObj *)arg0)->unk10 = 0;
 }
 
 void func_00019214(s32 arg0) {
@@ -102,9 +102,9 @@ extern "C" s32 func_0001924C(u8 *self, const char *path) {
 
 extern "C" s32 func_00019308(s32 arg0) {
     s32 r = 0;
-    if (((MusicMainBytes *)arg0)->u04 != 0) {
-        r = ((s32 (*)(s32))func_000219E0)(((MusicMainObj *)arg0)->unk00.s);
-        ((MusicMainBytes *)arg0)->u04 = 0;
+    if (((MusicFlags *)arg0)->unk04 != 0) {
+        r = ((s32 (*)(s32))func_000219E0)(((MusicMainObj *)arg0)->unk00);
+        ((MusicFlags *)arg0)->unk04 = 0;
     }
     return r;
 }
@@ -216,21 +216,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001934C);
 
 extern "C" s32 func_000195E0(void *arg0) {
     s32 r = 0;
-    if (((MusicMainObj *)arg0)->unk10.p) {
+    if ((void *)((MusicMainObj *)arg0)->unk10) {
         delete[] M2C_FIELD(arg0, char **, 0x10);
     }
-    if (((MusicMainObj *)arg0)->unk08.s) {
-        r = sceIoClose(((MusicMainObj *)arg0)->unk08.s);
+    if (((MusicMainObj *)arg0)->unk08) {
+        r = sceIoClose(((MusicMainObj *)arg0)->unk08);
     }
     return r;
 }
 
 s32 func_00019648(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10.s;
+    return ((MusicMainObj *)arg0)->unk10;
 }
 
 s32 func_00019650(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C.s;
+    return ((MusicMainObj *)arg0)->unk0C;
 }
 
 #if FW_VERSION == 100
@@ -549,10 +549,10 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
 }
 
 Class_0005CF20::Class_0005CF20() {
-    ((MusicMainObj *)this)->unk04.s = 0;
-    ((MusicMainObj *)this)->unk08.s = 0;
-    ((MusicMainObj *)this)->unk0C.s = 0;
-    ((MusicMainObj *)this)->unk10.s = 0;
+    ((MusicMainObj *)this)->unk04 = 0;
+    ((MusicMainObj *)this)->unk08 = 0;
+    ((MusicMainObj *)this)->unk0C = 0;
+    ((MusicMainObj *)this)->unk10 = 0;
     sce_paf_private_memset((u8 *) this + 0x14, 0, 0x41);
 }
 
@@ -598,17 +598,17 @@ s32 func_0001A1FC(void *arg0, void *arg1) {
     var_v1 = 0x8000FFFF;
     if (arg1 != NULL) {
         var_v1 = 0x80070057;
-        if ((((MusicMainObj *)arg1)->unk04.s ^ 1) == 0) {
-            ((MusicMainObj *)arg0)->unk0C.p = arg1;
+        if ((((MusicMainObj *)arg1)->unk04 ^ 1) == 0) {
+            ((MusicMainObj *)arg0)->unk0C = (s32)(arg1);
             var_v1 = 0;
-            ((MusicMainObj *)arg0)->unk08.s = (s32) ((MusicMainObj *)arg1)->unk08.s;
+            ((MusicMainObj *)arg0)->unk08 = (s32) ((MusicMainObj *)arg1)->unk08;
         }
     }
     return var_v1;
 }
 
 s32 func_0001A234(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C.s;
+    return ((MusicMainObj *)arg0)->unk0C;
 }
 
 Class_0005CF48::Class_0005CF48() {
@@ -617,7 +617,7 @@ Class_0005CF48::Class_0005CF48() {
     ((MusicMainObj *)this)->unk58 = 0;
     func_0001ADB4((VecHeader *)((u8 *)this + 0x5C), tmp0);
     func_0001AE04((VecHeader *)((u8 *)this + 0x6C), tmp1);
-    ((MusicMainObj *)this)->unk04.s = 1;
+    ((MusicMainObj *)this)->unk04 = 1;
     M2C_FIELD(this, s32 *, 0x7C) = 0;
 }
 

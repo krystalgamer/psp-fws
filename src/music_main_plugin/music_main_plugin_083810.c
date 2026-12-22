@@ -294,9 +294,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000768D4);
 
 #if FW_VERSION >= 282
 Class_00097CB8::Class_00097CB8() {
-    ((MusicMainObj *)this)->unk20.s = 0;
-    ((MusicMainObj *)this)->unk24.h = 0;
-    ((MusicMainBytes *)this)->b26.s = 0;
+    ((MusicMainObj *)this)->unk20 = 0;
+    ((MusicHalfObj *)this)->unk24 = 0;
+    ((MusicFlags *)this)->unk26 = 0;
     ((MusicMainObj *)this)->unk28 = 0;
 }
 

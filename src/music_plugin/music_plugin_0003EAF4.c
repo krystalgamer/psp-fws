@@ -10,7 +10,7 @@ extern "C" s32 func_0003EAF4(s32 arg0) {
     if (__builtin_expect(p != 0, 0)) {
         operator delete[]((void *)p);
         ((MusicMainObj *)arg0)->unk14 = 0;
-        ((MusicMainObj *)arg0)->unk18.s = 0;
+        ((MusicMainObj *)arg0)->unk18 = 0;
     }
     return 0;
 }

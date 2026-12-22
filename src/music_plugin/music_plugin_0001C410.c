@@ -63,7 +63,7 @@ s32 func_0001C524(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08.s != 0) {
+    if (((MusicMainObj *)arg0)->unk08 != 0) {
         var_v1 = func_0001ED60(0xA);
     }
     return var_v1;
@@ -73,7 +73,7 @@ s32 func_0001C55C(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08.s != 0) {
+    if (((MusicMainObj *)arg0)->unk08 != 0) {
         var_v1 = func_0001ED60(-0xA);
     }
     return var_v1;
@@ -83,7 +83,7 @@ s32 func_0001C594(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08.s != 0) {
+    if (((MusicMainObj *)arg0)->unk08 != 0) {
         var_v1 = func_0001ED04(0);
     }
     return var_v1;
@@ -93,7 +93,7 @@ s32 func_0001C5CC(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08.s != 0) {
+    if (((MusicMainObj *)arg0)->unk08 != 0) {
         var_v1 = func_0001ED04(1);
     }
     return var_v1;

@@ -14,13 +14,13 @@ s32 func_0001C918(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = ((MusicMainObj *)arg0)->unk10.s & ~8;
-    ((MusicMainObj *)arg0)->unk10.s = temp_v0;
+    temp_v0 = ((MusicMainObj *)arg0)->unk10 & ~8;
+    ((MusicMainObj *)arg0)->unk10 = temp_v0;
     var_v1 = temp_v0;
     if (arg1 & 0xFF) {
         var_v1 = temp_v0 | 8;
     }
-    ((MusicMainObj *)arg0)->unk10.s = var_v1;
+    ((MusicMainObj *)arg0)->unk10 = var_v1;
     func_0001C7C4(arg0, func_0001C7B4(arg0));
     return 0;
 }
