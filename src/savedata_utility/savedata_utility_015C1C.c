@@ -181,14 +181,14 @@ s32 func_00016138(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_00015834(M2C_FIELD(self, s32 *, 0x1C));
-    name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
+    func_00015834((s32) self->item);
+    name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_000098BC(t, self->curIndex));
     func_0000B978((SuStateObj *)(self), 2);
-    w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
+    w = self->owner->jobMgr;
     self->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
     func_000126C0(w, self->jobId);
-    func_00012714((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, self->jobId, 2);
+    func_00012714(self->owner->jobMgr, self->jobId, 2);
     return 1;
 }
 #else
@@ -225,7 +225,7 @@ s32 func_0000EBF4(void *o, s32 job) {
         self->tex = 0;
         return 0;
     }
-    if (func_0000C868(M2C_FIELD(self, void **, 4), &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
+    if (func_0000C868((void *) self->owner, &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
         self->tex = 0;
     }
     func_0000E618((SdSaveParam *)(self->unk1C));
@@ -238,13 +238,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EBF4);
 #if FW_VERSION < 250
 
 #if FW_VERSION == 100
-extern "C" void func_0000ECD0(s32 a0, s32 a1, s32 a2, s32 a3) {
-    void *self = (void *)a1;
+extern "C" void func_0000ECD0(s32 a0, SdPreviewLoader *self, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_00012714(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, a2, 3);
-    if (M2C_FIELD(self, s32 *, 0x14) != -1) goto bad;
+    func_00012714(self->owner->jobMgr, a2, 3);
+    if (self->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
         func_0000B978((SuStateObj *)(self), 8);
@@ -253,18 +252,18 @@ extern "C" void func_0000ECD0(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else {
         func_0000B978((SuStateObj *)(self), 0x10);
     }
-    if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
-    cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
-    w = (paf::PhXmList *)(((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx);
-    idx = M2C_FIELD(self, s32 *, 0x10);
+    if (self->cb28 == 0) return;
+    cb = self->cb28;
+    w = self->owner->list;
+    idx = self->curIndex;
     hi = w->curIndex;
     lo = w->unk338;
     if (idx < hi - lo) return;
     if (hi + (w->unk334 - lo) - 1 < idx) return;
-    cb(M2C_FIELD(self, void **, 4), self);
+    cb(self->owner, self);
     return;
 bad:
-    func_0000B978(self, 0x10);
+    func_0000B978((SuStateObj *) self, 0x10);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000ECD0);

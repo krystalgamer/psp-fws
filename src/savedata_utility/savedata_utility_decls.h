@@ -3036,7 +3036,7 @@ void func_0000EB30(SuStateObj *arg0, s32 arg1);
 s32 func_0000EBEC(s32, s32);
 s32 func_0000EBF4(void *o, s32 job);
 void func_0000ECCC(s32 arg0);
-void func_0000ECD0(s32, s32, s32, s32);
+void func_0000ECD0(s32, SdPreviewLoader *, s32, s32);
 void func_0000ECE8(s32 arg0);
 s32 func_0000ED04(SdSaveParam *arg0);
 void func_0000F298(void *arg0, s32 arg1, s32 arg2);

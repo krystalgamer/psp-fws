@@ -3701,11 +3701,11 @@ s32 func_00004470(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0000E7E0(M2C_FIELD(self, s32 *, 0x1C));
-    name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
+    func_0000E7E0((s32) self->item);
+    name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_00009C9C(t, self->curIndex));
     func_0000BD58((SuStateObj *)(self), 2);
-    w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
+    w = self->owner->jobMgr;
     self->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) self, -1, -1, (s32 (*)(s32)) func_000045D0);
     func_0000AFC4(w, self->jobId);
     return 1;
@@ -3719,8 +3719,8 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004470);
 #if FW_VERSION == 100
 s32 func_00004518(Class_000200B8_2 *o, s32 job)
 {
-    if (func_00001870(M2C_FIELD(o, void **, 4)) == 5) {
-        if (func_00009A4C(((SuPageCtx *)(M2C_FIELD(o, void **, 4)))->table, M2C_FIELD(o, s32 *, 0x10)) == 0) {
+    if (func_00001870(o->owner) == 5) {
+        if (func_00009A4C(o->owner->table, o->curIndex) == 0) {
             o->LoadTexture();
             func_0000BD58((SuStateObj *)(o), 4);
             if (o->unk1C == 0) {
@@ -3743,7 +3743,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004518);
 
 #if FW_VERSION < 150
 void func_000045D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000F0B0(arg0, arg1, arg2, arg3);
+    func_0000F0B0(arg0, (SdPreviewLoader *) arg1, arg2, arg3);
 }
 #endif
 

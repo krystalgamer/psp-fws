@@ -1584,11 +1584,11 @@ s32 func_00006C9C(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_00015834(M2C_FIELD(self, s32 *, 0x1C));
-    name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
+    func_00015834((s32) self->item);
+    name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_000098BC(t, self->curIndex));
     func_0000B978((SuStateObj *)(self), 2);
-    w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
+    w = self->owner->jobMgr;
     self->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, self, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0(w, self->jobId);
     return 1;
@@ -1627,7 +1627,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B580);
 
 #if FW_VERSION < 282
 void func_00006DFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000ECD0(arg0, arg1, arg2, arg3);
+    func_0000ECD0(arg0, (SdPreviewLoader *) arg1, arg2, arg3);
 }
 #endif
 

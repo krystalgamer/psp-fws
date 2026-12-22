@@ -429,7 +429,12 @@ public:
 /* vtable _ZTV16Class_000200B8_2 is data (vptr = label - 8 + 8) */
 class Class_000200B8_2 : public Class_0001FEA0 {
 public:
-    u8 pad4[0x18];
+    SuPageCtx *owner;
+    s32 state;
+    s32 jobId;
+    s32 curIndex;
+    s32 nextIndex;
+    s32 unk18;
     UnkPolyObj *unk1C;                          /* 0x1C */
     s32 unk20;                                  /* 0x20 */
     paf::SurfaceRCPtr<paf::Surface> tex;        /* 0x24 */
@@ -2163,7 +2168,7 @@ void func_0000EC78(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000EE7C(s32);
 void func_0000EF10(SuStateObj *arg0, s32 arg1);
 s32 func_0000EFD4(void *o, s32 job);
-void func_0000F0B0(s32, s32, s32, s32);
+void func_0000F0B0(s32, SdPreviewLoader *, s32, s32);
 void func_0000F678(void *arg0, s32 arg1, s32 arg2);
 void func_0000F76C(SuStateObj *arg0, s32 arg1);
 s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c);

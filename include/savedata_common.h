@@ -115,6 +115,9 @@ typedef struct SdPreviewLoader {
     s32 nextIndex;
     s32 unk18;
     void *item;
+    void *tex;
+    s32 unk24;
+    void (*cb28)(void *, void *);
 } SdPreviewLoader;
 
 typedef struct SuEntryTable {
