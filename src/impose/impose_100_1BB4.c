@@ -228,7 +228,45 @@ void func_00003B40(s32 x, s32 y, s32 width, s32 height)
 
 INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00003BE8);
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000040DC);
+extern u8 D_000066F8[];
+extern u8 D_00006938[];
+extern u8 D_00006B78[];
+extern u8 D_00006D98[];
+
+s32 func_000040DC(void) {
+    s32 ret = 0;
+
+    if (!(G_IMPOSE->unk6C & 1)) {
+        func_00000298(1);
+        func_00003C58();
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk80 -= 0x15;
+            if (G_IMPOSE->unk80 & 1) {
+                impBlit(G_IMPOSE->unk80 - 1, 5, 16, 17, D_00006D98);
+            } else {
+                impBlit(G_IMPOSE->unk80, 5, 16, 17, D_00006B78);
+            }
+        }
+        if (G_IMPOSE->unk24 != 0) {
+            s32 x = G_IMPOSE->unk80 - 0x1D;
+            G_IMPOSE->unk80 = x;
+            if (x & 1) {
+                func_00003A90(x - 1, 7, 24, 12, D_00006938);
+            } else {
+                func_00003A90(x, 7, 24, 12, D_000066F8);
+            }
+        }
+        G_IMPOSE->unk6C |= 1;
+        if (G_IMPOSE->unk4C != 0) {
+            G_IMPOSE->unk6C &= ~0x80;
+        }
+        ret = 1;
+    }
+    if (G_IMPOSE->unk4C != 0) {
+        func_000044CC();
+    }
+    return ret;
+}
 
 extern u8 D_00006FB8[];
 
