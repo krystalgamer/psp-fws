@@ -4016,7 +4016,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *, s32)
 
 extern "C" void func_0000853C(paf::View *self, paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
     int h;
-    func_0003419C(self->resource, name, &h);
+    func_0003419C((u8 *)self->resource, (u8 *)name, (u32 *)&h);
     if (h != 0) {
         paf::SurfaceRCPtr<paf::Surface> tex = func_0000A614(self, h);
         w->SetTexture(tex, id);
@@ -4119,7 +4119,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
     }
     case 0x407: {
         s32 val;
-        func_0003419C((s32)self->f50, (s32)a6, &val);
+        func_0003419C((u8 *)self->f50, (u8 *)a6, (u32 *)&val);
         if (val != 0) {
             ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005518, (void *)val);
         }
@@ -4127,7 +4127,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
     }
     case 0x408: {
         s32 val;
-        func_0003419C((s32)self->f50, (s32)a6, &val);
+        func_0003419C((u8 *)self->f50, (u8 *)a6, (u32 *)&val);
         if (val != 0) {
             ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000055A4, (void *)val);
         }
@@ -5200,7 +5200,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *self_v
         func_00034888(self->res50, self->res54, node, &tag[0], &buf, &size);
     } else {
         void *handle;
-        func_00011418((s32 *)self->res50, node, (s32)&handle, (s32)&tag[1], (s32)&buf, (s32)&size);
+        func_00011418((Res_11418 *)self->res50, node, (s32)&handle, (s32)&tag[1], (s32)&buf, (s32)&size);
         rel.fn = (void (*)(void *))func_00009534;
         rel.arg = handle;
     }
@@ -5643,7 +5643,7 @@ extern "C" void func_0000B558(int *p);
 
 extern "C" void func_0000B558(int *p) {
     int t;
-    if (!p[0x1E0 / 4]) func_0003635C(p[0x50 / 4], 0x400, p + 0x54 / 4, &t);
+    if (!p[0x1E0 / 4]) func_0003635C((Res_11418 *)p[0x50 / 4], 0x400, (void **)(p + 0x54 / 4), (u32 *)&t);
 }
 
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
@@ -5657,7 +5657,7 @@ extern "C" void func_0000B5C8(int *p);
 
 extern "C" void func_0000B5C8(int *p) {
     int t;
-    if (!p[0x1E0 / 4]) func_0003635C(p[0x50 / 4], 0x500, p + 0x58 / 4, &t);
+    if (!p[0x1E0 / 4]) func_0003635C((Res_11418 *)p[0x50 / 4], 0x500, (void **)(p + 0x58 / 4), (u32 *)&t);
 }
 
 void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
@@ -5671,7 +5671,7 @@ extern "C" void func_0000B638(int *p);
 
 extern "C" void func_0000B638(int *p) {
     int t;
-    if (!p[0x1E0 / 4]) func_0003635C(p[0x50 / 4], 0x600, p + 0x5C / 4, &t);
+    if (!p[0x1E0 / 4]) func_0003635C((Res_11418 *)p[0x50 / 4], 0x600, (void **)(p + 0x5C / 4), (u32 *)&t);
 }
 #endif
 

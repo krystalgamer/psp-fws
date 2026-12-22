@@ -719,12 +719,11 @@ struct Obj64AA4 {
     Sub64AA4 sub;
 };
 
-extern "C" void func_00064AA4(s32 arg0) {
-    Obj64AA4 *self = (Obj64AA4 *) arg0;
-    u8 st = self->state;
+extern "C" void func_00064AA4(Obj64AA4 *obj) {
+    u8 st = obj->state;
     if (st < 2) {
         if (st == 0) {
-            self->state = 1;
+            obj->state = 1;
         } else {
             Vec3_64AA4 zero;
             zero.x = 0.0f;
@@ -732,23 +731,23 @@ extern "C" void func_00064AA4(s32 arg0) {
             zero.z = 0.0f;
             sceGumPushMatrix();
             sceGumScale(&zero);
-            self->state = 2;
-            Sub64AA4 *sub = &self->sub;
+            obj->state = 2;
+            Sub64AA4 *sub = &obj->sub;
             for (s32 i = 0; i < 10; i++) {
                 Vec4_64AA4 col;
                 col.x = 1.0f;
                 col.y = 1.0f;
                 col.z = 1.0f;
                 col.w = 1.0f;
-                sub->children[i]->vt->render(sub->children[i], self, &col);
+                sub->children[i]->vt->render(sub->children[i], obj, &col);
                 if (func_0004BE34((struct Unk_func_0004BE34_0 *) sub->children[i]) == 0) {
-                    self->state = 1;
+                    obj->state = 1;
                 }
             }
             sceGumPopMatrix();
         }
     }
-    func_00068DC4(arg0);
+    func_00068DC4((s32)obj);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064AA4);
@@ -789,22 +788,21 @@ struct Obj64BBC {
     VecF_64BBC vec;
 };
 
-extern "C" s32 func_00064BBC(s32 arg0, s32 style, float val) {
-    Obj64BBC *self = (Obj64BBC *) arg0;
+extern "C" s32 func_00064BBC(Obj64BBC *obj, s32 style, float val) {
     if (style != 0x33) {
-        return ((paf::PhWidget *) self)->SetStyle(style, val);
+        return ((paf::PhWidget *) obj)->SetStyle(style, val);
     }
     if (val > 0.0f) {
-        for (u32 i = 1; i < self->vec.size(); i++) {
-            self->vec[i] = val;
+        for (u32 i = 1; i < obj->vec.size(); i++) {
+            obj->vec[i] = val;
         }
-        float w = val * (float) (self->vec.size() - 1);
-        self->f354 = w;
-        if (self->f320 == 0.0f) {
+        float w = val * (float) (obj->vec.size() - 1);
+        obj->f354 = w;
+        if (obj->f320 == 0.0f) {
             vec4 tmp(w + 44.0f, 0.0f, 0.0f, 1.0f);
-            ((void (*)(void *, s32, const vec4 &)) self->f670->vt[0x74 / 4])(self->f670, 0x12, tmp);
+            ((void (*)(void *, s32, const vec4 &)) obj->f670->vt[0x74 / 4])(obj->f670, 0x12, tmp);
         }
-        ((void (*)(void *)) self->vt[0xC8 / 4])(self);
+        ((void (*)(void *)) obj->vt[0xC8 / 4])(obj);
     }
     return 0;
 }

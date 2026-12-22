@@ -6300,7 +6300,12 @@ s32 func_00010FE0(s32 arg0, s32 arg1);
 s32 func_00010FF4(s32 arg0, s32 arg1);
 s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 void func_0003E8D0(void **p);
+struct Res_11418;
+#if FW_VERSION == 100
+s32 func_00011418(struct Res_11418 *, s32, s32, s32, s32, s32);
+#else
 s32 func_00011418(s32 *, s32, s32, s32, s32, s32);
+#endif
 s32 *func_00011028(void);
 s32 func_00011258(s32 arg0, s32 arg1);
 s32 func_0001126C(s32 arg0, s32 arg1);
@@ -7381,7 +7386,11 @@ s32 func_0005E2E8(s32, s32, s32, s32);
 s32 func_0005E7C0(s32, s32, s32, s32);
 s32 func_0005EA94(s32, s32, s32);
 s32 func_0005ED68(s32, s32, s32, s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0005D980(paf::PhWidget *, s32, float);
+#else
 s32 func_0005D980(void *, s32, float);
+#endif
 void func_00060BA0(void *);
 void func_00060D24(void *);
 s32 func_0005F20C(s32, s32);
@@ -9536,7 +9545,11 @@ void func_00011A68(void);
 #endif
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_0003635C(struct Res_11418 *, int, void **, u32 *);
+#else
 s32 func_0003635C(int, int, void *, void *);
+#endif
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
 void func_0000C964(void *, void *);
@@ -9555,7 +9568,8 @@ void func_000A46F8(void *, void *, void *);
 #endif
 #if (FW_VERSION == 100)
 #if FW_VERSION == 100
-float func_00051894(void *, float);
+struct Timer_51894;
+float func_00051894(struct Timer_51894 *, float);
 #else
 void func_00051894(float);
 #endif
@@ -9609,7 +9623,11 @@ void func_00067C90(void *);
 int func_000939B8(char *, int);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+int func_0003419C(u8 *, u8 *, u32 *);
+#else
 int func_0003419C(int, int, int *);
+#endif
 #endif
 #if (!(FW_VERSION == 282)) && (FW_VERSION == 100)
 void func_0000F3F0(s32, s32);
@@ -9654,10 +9672,18 @@ extern const unsigned short D_000FF2F0[];
 extern const unsigned short D_000FF300[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_00035E38(struct Res_11418 *, s32, s32, s32, s32, s32, s32, s32);
+#else
 s32 func_00035E38(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #endif
+#endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_00036144(struct Res_11418 *, s32, s32, s32, s32, s32);
+#else
 s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
+#endif
 #endif
 #if (FW_VERSION == 100)
 #if FW_VERSION == 100
@@ -9731,7 +9757,12 @@ extern s32 D_000E166C[6];
 void func_000557A4(void *, void *);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+struct Obj3E468;
+void func_0003E468(struct Obj3E468 *);
+#else
 void func_0003E468(void *);
+#endif
 #endif
 #if (FW_VERSION == 100)
 extern char D_000D7508[];

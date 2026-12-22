@@ -2455,7 +2455,7 @@ extern "C" s32 func_00015198(Obj_15198 *self, const psjsname &name, PSJSValue *o
                     void *nd = PAF_Resource_DOMGetNodeData(self->f1C);
                     if (nd != 0) {
                         s32 id;
-                        func_0003419C(self->tbl20->res50, (s32)((char *)nd + 0x40), &id);
+                        func_0003419C((u8 *)self->tbl20->res50, (u8 *)nd + 0x40, (u32 *)&id);
                         if (id != 0) {
                             *out = func_000090C0(self->tbl20, id);
                         }

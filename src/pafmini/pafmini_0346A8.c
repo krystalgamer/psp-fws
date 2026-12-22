@@ -1696,7 +1696,7 @@ extern "C" void func_0003DD14(O0003DD14 *o, void *r) {
         o->r[1][i].c = D_0010437C.v;
         o->r[0][i].c = D_0010437C.v;
     }
-    func_0003E468(o);
+    func_0003E468((Obj3E468 *)o);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DD14);
@@ -1730,7 +1730,7 @@ extern "C" void func_0003DDCC(O0003DDCC *o, void *r) {
         o->r[1][i].c = D_00104380.v;
         o->r[0][i].c = D_00104380.v;
     }
-    func_0003E468(o);
+    func_0003E468((Obj3E468 *)o);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DDCC);
@@ -1749,7 +1749,7 @@ extern "C" s32 func_0003DE84(s32 self_, s32 id, s32 val) {
     s32 r;
     if (id == 0x19) {
         self->unk68 = val;
-        func_0003E468(self);
+        func_0003E468((Obj3E468 *)self);
         self->flags |= 0x02000000;
         r = 0;
     } else {
@@ -1978,41 +1978,40 @@ struct Obj3E468 {
     Vtx3E468 grid[3][8];
 };
 
-extern "C" void func_0003E468(void *arg0) {
-    Obj3E468 *self = (Obj3E468 *) arg0;
-    u32 flags = self->flags;
+extern "C" void func_0003E468(Obj3E468 *obj) {
+    u32 flags = obj->flags;
     if (flags & 1) {
         for (s32 i = 0; i < 4; i++) {
             float u = (float) i / 3.0f;
-            self->grid[0][i * 2].u =
-            self->grid[0][i * 2 + 1].u =
-            self->grid[1][i * 2].u =
-            self->grid[1][i * 2 + 1].u =
-            self->grid[2][i * 2].u =
-            self->grid[2][i * 2 + 1].u = u;
+            obj->grid[0][i * 2].u =
+            obj->grid[0][i * 2 + 1].u =
+            obj->grid[1][i * 2].u =
+            obj->grid[1][i * 2 + 1].u =
+            obj->grid[2][i * 2].u =
+            obj->grid[2][i * 2 + 1].u = u;
         }
     } else {
         for (s32 i = 0; i < 4; i++) {
             float u = (float) (i / 2);
-            self->grid[0][i * 2].u =
-            self->grid[0][i * 2 + 1].u =
-            self->grid[1][i * 2].u =
-            self->grid[1][i * 2 + 1].u =
-            self->grid[2][i * 2].u =
-            self->grid[2][i * 2 + 1].u = u;
+            obj->grid[0][i * 2].u =
+            obj->grid[0][i * 2 + 1].u =
+            obj->grid[1][i * 2].u =
+            obj->grid[1][i * 2 + 1].u =
+            obj->grid[2][i * 2].u =
+            obj->grid[2][i * 2 + 1].u = u;
         }
     }
     if (flags & 2) {
         for (s32 i = 0; i < 4; i++) {
-            self->grid[0][i * 2].v = 0.0f;
-            self->grid[0][i * 2 + 1].v = self->grid[1][i * 2].v = 1.0f / 3.0f;
-            self->grid[1][i * 2 + 1].v = self->grid[2][i * 2].v = 2.0f / 3.0f;
-            self->grid[2][i * 2 + 1].v = 1.0f;
+            obj->grid[0][i * 2].v = 0.0f;
+            obj->grid[0][i * 2 + 1].v = obj->grid[1][i * 2].v = 1.0f / 3.0f;
+            obj->grid[1][i * 2 + 1].v = obj->grid[2][i * 2].v = 2.0f / 3.0f;
+            obj->grid[2][i * 2 + 1].v = 1.0f;
         }
     } else {
         for (s32 i = 0; i < 4; i++) {
-            self->grid[0][i * 2].v = self->grid[0][i * 2 + 1].v = self->grid[1][i * 2].v = 0.0f;
-            self->grid[1][i * 2 + 1].v = self->grid[2][i * 2].v = self->grid[2][i * 2 + 1].v = 1.0f;
+            obj->grid[0][i * 2].v = obj->grid[0][i * 2 + 1].v = obj->grid[1][i * 2].v = 0.0f;
+            obj->grid[1][i * 2 + 1].v = obj->grid[2][i * 2].v = obj->grid[2][i * 2 + 1].v = 1.0f;
         }
     }
 }

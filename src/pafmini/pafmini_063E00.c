@@ -2715,7 +2715,7 @@ extern "C" void func_000517D8(void *o, s32 f);
 
 extern "C" void func_000517D8(void *o, s32 f) {
 #if FW_VERSION == 100
-    if (__builtin_expect(f != 0, 1)) func_00051894(o, (*(const float*)D_00104D08));
+    if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_00104D08));
 #else
     if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_00104D08));
 #endif
@@ -2765,57 +2765,56 @@ extern float D_000E1218;
 extern float D_000E121C;
 extern const float D_000D7EDC;
 }
-extern "C" float func_00051894(void *arg0, float dt) {
-    Timer_51894 *self = (Timer_51894 *) arg0;
+extern "C" float func_00051894(Timer_51894 *timer, float dt) {
     dt *= D_000E121C;
-    if (self->state == 2) {
-        s32 mode = self->flags & 0xFF00;
+    if (timer->state == 2) {
+        s32 mode = timer->flags & 0xFF00;
         if (mode != 0) switch (mode) {
         case 0x100:
         case 0x400:
-            self->state = 1;
-            self->cur = 0.0f;
+            timer->state = 1;
+            timer->cur = 0.0f;
             break;
         case 0xC00:
-            self->cur = self->duration;
-            self->state = 1;
+            timer->cur = timer->duration;
+            timer->state = 1;
             break;
         }
     }
-    if ((self->flags & 0xFF00) == 0xC00) {
-        self->cur -= D_000E1218 * dt;
+    if ((timer->flags & 0xFF00) == 0xC00) {
+        timer->cur -= D_000E1218 * dt;
     } else {
-        self->cur += D_000E1218 * dt;
+        timer->cur += D_000E1218 * dt;
     }
-    switch (self->state) {
+    switch (timer->state) {
     case 0:
-        if (self->cur >= self->delay) {
-            self->state = 1;
-            self->cur = 0.0f;
+        if (timer->cur >= timer->delay) {
+            timer->state = 1;
+            timer->cur = 0.0f;
         }
         break;
     case 1: {
-        float v = func_000517FC((char *) self, self->cur * self->invDur, self->flags & 0xFF);
-        self->val = v;
-        u32 mode = self->flags & 0xFF00;
+        float v = func_000517FC((char *) timer, timer->cur * timer->invDur, timer->flags & 0xFF);
+        timer->val = v;
+        u32 mode = timer->flags & 0xFF00;
         if (mode != 0xC00 && v >= D_000D7EDC) {
-            self->state = 2;
-            self->val = D_000D7EDC;
+            timer->state = 2;
+            timer->val = D_000D7EDC;
             if (mode == 0x400) {
-                self->flags = (self->flags & 0xFFFF00FF) | 0xC00;
+                timer->flags = (timer->flags & 0xFFFF00FF) | 0xC00;
             }
-        } else if (mode == 0xC00 && self->val <= 0.0f) {
-            self->flags = (self->flags & 0xFFFF00FF) | 0x400;
-            self->state = 2;
-            self->val = 0.0f;
+        } else if (mode == 0xC00 && timer->val <= 0.0f) {
+            timer->flags = (timer->flags & 0xFFFF00FF) | 0x400;
+            timer->state = 2;
+            timer->val = 0.0f;
         }
         break;
     }
     case 2:
-        self->cur = self->duration;
+        timer->cur = timer->duration;
         break;
     }
-    return self->val;
+    return timer->val;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00051894);

@@ -300,28 +300,26 @@ extern "C" void func_0005D81C(paf::PhWidget *self) {
     self->paf::PhWidget::DrawThis();
 }
 
-extern "C" s32 func_00077930(void *arg0, s32 id, s32 v);
+extern "C" s32 func_00077930(paf::PhWidget *w, s32 id, s32 v);
 
-extern "C" s32 func_00077930(void *arg0, s32 id, s32 v) {
-    paf::PhWidget *self = (paf::PhWidget *) arg0;
+extern "C" s32 func_00077930(paf::PhWidget *w, s32 id, s32 v) {
     if (id != 0xE)
-        return self->SetStyle(id, v);
-    *(s32 *)((char *)self + 0x360) = v;
-    self->SetStyle(3, 0xE, (v & ~0xF0) | 0x30);
-    func_00060BA0(self);
-    func_00060D24(self);
+        return w->SetStyle(id, v);
+    *(s32 *)((char *)w + 0x360) = v;
+    w->SetStyle(3, 0xE, (v & ~0xF0) | 0x30);
+    func_00060BA0(w);
+    func_00060D24(w);
     return 0;
 }
 
-s32 func_0005D980(void *arg0, s32 id, float v) {
-    paf::PhWidget *self = (paf::PhWidget *) arg0;
+s32 func_0005D980(paf::PhWidget *w, s32 id, float v) {
     if (id != 0x30)
-        return self->SetStyle(id, v);
+        return w->SetStyle(id, v);
     s32 r = 0;
     if (v > 0.0f) {
-        *(float *)((char *)self + 0x334) = v;
-        func_00060BA0(self);
-        func_00060D24(self);
+        *(float *)((char *)w + 0x334) = v;
+        func_00060BA0(w);
+        func_00060D24(w);
     }
     return r;
 }
