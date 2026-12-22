@@ -2062,8 +2062,8 @@ void func_0000B54C(s32 arg0, void *arg1) {
 }
 
 extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
-extern const float d_k65 __asm__("D_000418F8");
-extern const float d_k1 __asm__("D_000418FC");
+extern "C" const float D_000418F8;
+extern "C" const float D_000418FC;
 
 extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     char *self = (char *) b0;
@@ -2073,12 +2073,12 @@ extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     case 0: idx = 0; break;
     case 1: idx = 0xC; break;
     case 2: idx = 1; break;
-    case 3: f = d_k65; idx = 4; break;
-    case 4: f = d_k65; idx = 5; break;
-    case 5: f = d_k65; idx = 6; break;
-    case 6: f = d_k65; idx = 7; break;
-    case 7: f = d_k65; idx = 8; break;
-    case 8: f = d_k65; idx = 9; break;
+    case 3: f = D_000418F8; idx = 4; break;
+    case 4: f = D_000418F8; idx = 5; break;
+    case 5: f = D_000418F8; idx = 6; break;
+    case 6: f = D_000418F8; idx = 7; break;
+    case 7: f = D_000418F8; idx = 8; break;
+    case 8: f = D_000418F8; idx = 9; break;
     case 9: idx = 2; break;
     case 10: idx = 3; break;
     case 11: idx = 0xA; break;
@@ -2092,7 +2092,7 @@ extern "C" s32 func_0000B58C(s32 b0, s32 k) {
         char *p = self + idx * 4;
         M2C_FIELD(*(void **) w, s32 (**)(void *, void *, int), 0xA8)(w, p + 0x8C, 0);
         M2C_FIELD(*M2C_FIELD(self, void ***, 0x74), s32 (**)(void *, void *, int), 0xA8)(M2C_FIELD(self, void **, 0x74), p + 0xC4, 3);
-        M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, d_k1));
+        M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_000418FC));
         w = M2C_FIELD(self, paf::PhWidget **, 0x74);
     }
     ((char *) w)[0x1FE] = 1;
@@ -2127,8 +2127,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418F0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418F4);
 
-extern const u32 d_ka[1] __asm__("D_000418F8") = {0x40D00000};
-extern const u32 d_kb[1] __asm__("D_000418FC") = {0x3F800000};
+extern "C" const float D_000418F8 = 6.5f;
+extern "C" const float D_000418FC = 1.0f;
 
 void func_0000B73C(void) {
 

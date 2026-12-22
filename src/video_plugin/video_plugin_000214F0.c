@@ -7301,10 +7301,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", _ZN14Class_00044140D0Ev);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002E514);
 #endif
 #if FW_VERSION == 103
-extern const char k_00044120[0x20] __asm__("D_00044120") = "Thread ID = %x : \n";
+extern "C" const char D_00044120[0x20] = "Thread ID = %x : \n";
 
 extern "C" void func_0002C5DC(s32 arg0) {
-    func_0002B754(k_00044120, *(s32 *)(arg0 + 4));
+    func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DA78);
