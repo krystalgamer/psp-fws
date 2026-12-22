@@ -5067,6 +5067,97 @@ struct PafImeDictObj {
     u16 unk3C60;
 };
 
+struct PafMallocState {
+    u8 pad0[0x354];
+    u32 hblks;
+    u8 pad358[0x10];
+    u32 hblkhd;
+    u32 arena;
+    u8 pad370[0x8];
+    u32 usmblks;
+};
+
+struct PafStreamFlags {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct PafWidgetFlags10 {
+    u8 pad0[0x10];
+    u32 flags10;
+};
+
+struct PafWidget80 {
+    u8 pad0[0x80];
+    s32 unk80;
+    u8 pad84[0xC];
+    s32 unk90;
+    u8 pad94[0x54];
+    float unkE8;
+};
+
+#ifdef __cplusplus
+struct PafWidgetVt50 {
+    u8 pad0[0x50];
+    void (*v50)(s32, vec4 const &);
+};
+#endif
+
+struct PafWidgetVt94 {
+    u8 pad0[0x94 + LAYOUT_200_P4];
+    M2C_UNK (*v94)(void **, M2C_UNK, u8 *);
+};
+
+struct PafDListNodeC {
+    struct PafDListNodeC *next;
+    struct PafDListNodeC *prev;
+    u8 pad8[0x4];
+    M2C_UNK *vtC;
+};
+
+struct PafAnimEntry {
+    s32 unk0;
+    s32 unk4;
+    u8 pad8[0xC];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x48];
+    s32 unk6C;
+};
+
+struct PafCmapHdr {
+    u8 pad0[0x5];
+    u8 unk5;
+};
+
+struct PafCmapObj {
+    u8 pad0[0x1C];
+    struct PafCmapHdr *hdr1C;
+    void *ptr20;
+    char *ptr24;
+};
+
+struct PafClockVtB8 {
+    u8 pad0[0xB8];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+};
+
+struct PafClockVtB8_200 {
+    u8 pad0[0xB8 + LAYOUT_200_P4];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+};
+
+struct PafClockObj {
+    u8 pad0[0x354];
+    s32 unk354;
+    s32 unk358;
+    u8 pad35C[0x6C];
+    void **sub3C8;
+};
+
 struct PafIvec4 {
     s32 x, y, z, w;
 };

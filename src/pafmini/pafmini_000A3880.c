@@ -645,19 +645,19 @@ void func_000898F0(struct Unk_func_000898F0_0 *arg0) {
 }
 
 void func_000A4750(char *arg0) {
-    sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
+    sceKernelDeleteEventFlag(((struct PafCond *) arg0)->evflag);
 }
 
 s32 func_000A476C(void *arg0) {
     void *sp0;
-    sceKernelSignalSema(*M2C_FIELD(arg0, s32 **, 0), 1);
-    sceKernelWaitEventFlag(M2C_FIELD(arg0, u32 *, 4), 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*M2C_FIELD(arg0, s32 **, 0), 1, NULL);
+    sceKernelSignalSema(*((struct PafCond *) arg0)->sema, 1);
+    sceKernelWaitEventFlag((u32) ((struct PafCond *) arg0)->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*((struct PafCond *) arg0)->sema, 1, NULL);
     return 0;
 }
 
 void func_000A47CC(void *arg0) {
-    sceKernelSetEventFlag(M2C_FIELD(arg0, s32 *, 4), 1);
+    sceKernelSetEventFlag(((struct PafCond *) arg0)->evflag, 1);
 }
 
 void func_000899A8(struct Unk_func_000899A8_0 *arg0) {
@@ -692,14 +692,14 @@ void func_0008A2AC(void) {
 }
 
 void func_000A4A14(void *arg0) {
-    sceKernelWaitThreadEnd(M2C_FIELD(arg0, s32 *, 4), 0);
+    sceKernelWaitThreadEnd(((struct PafCond *) arg0)->evflag, 0);
 }
 
 s32 func_0008A2E8(s32 arg0, void ***arg1) {
     void **temp_a0;
 
     temp_a0 = *arg1;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 8)(temp_a0);
+    ((struct PafVtable8 *) *temp_a0)->v8(temp_a0);
     return 0;
 }
 
@@ -765,10 +765,10 @@ extern "C" vec4 &func_0008A5F8(vec4 &a, vec4 const &b) {
 }
 
 void *func_000A4D30(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0) = (float) (M2C_FIELD(arg0, float *, 0) * fparg0);
-    M2C_FIELD(arg0, float *, 4) = (float) (M2C_FIELD(arg0, float *, 4) * fparg0);
-    M2C_FIELD(arg0, float *, 8) = (float) (M2C_FIELD(arg0, float *, 8) * fparg0);
-    M2C_FIELD(arg0, float *, 0xC) = (float) (M2C_FIELD(arg0, float *, 0xC) * fparg0);
+    ((struct PafVec4F *) arg0)->x = (float) (((struct PafVec4F *) arg0)->x * fparg0);
+    ((struct PafVec4F *) arg0)->y = (float) (((struct PafVec4F *) arg0)->y * fparg0);
+    ((struct PafVec4F *) arg0)->z = (float) (((struct PafVec4F *) arg0)->z * fparg0);
+    ((struct PafVec4F *) arg0)->w = (float) (((struct PafVec4F *) arg0)->w * fparg0);
     return arg0;
 }
 
@@ -792,7 +792,7 @@ extern "C" float *func_0008A678(float *v, float s) {
 }
 
 float func_0008A6D0(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8));
+    return (((struct PafVec4F *) arg0)->x * ((struct PafVec4F *) arg1)->x) + (((struct PafVec4F *) arg0)->y * ((struct PafVec4F *) arg1)->y) + (((struct PafVec4F *) arg0)->z * ((struct PafVec4F *) arg1)->z);
 }
 
 extern "C" vec4 func_0008A700(vec4 const &a, vec4 const &b) {

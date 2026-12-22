@@ -2514,6 +2514,56 @@ struct PafGeStall {
     void *stall;
 };
 
+struct PafVec4F {
+    float x, y, z, w;
+};
+
+struct PafVtable8 {
+    u8 pad0[0x8];
+    M2C_UNK (*v8)(void **);
+};
+
+struct PafWidgetFlags10 {
+    u8 pad0[0x10];
+    u32 flags10;
+};
+
+struct PafWidget80 {
+    u8 pad0[0x80];
+    s32 unk80;
+    u8 pad84[0xC];
+    s32 unk90;
+    u8 pad94[0x54];
+    float unkE8;
+};
+
+#ifdef __cplusplus
+struct PafWidgetVt50 {
+    u8 pad0[0x50];
+    void (*v50)(s32, vec4 const &);
+    u8 pad54[0x58];
+    int (*vAC)(void *, paf::SurfaceRCPtr<paf::Surface> *, int);
+};
+#endif
+
+struct PafWidgetVt94 {
+    u8 pad0[0x94 + LAYOUT_201_P4];
+    M2C_UNK (*v94)(void **, M2C_UNK, u8 *);
+};
+
+struct PafSurfHolder34 {
+    M2C_UNK *vtable;
+    u8 pad4[0x30];
+    void *sub34;
+};
+
+struct PafSpinObj {
+    u8 pad0[0x330];
+    float f330;
+    float f334;
+    float f338;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };
