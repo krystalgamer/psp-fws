@@ -105,9 +105,9 @@ s32 func_0002289C(void *arg0) {
 extern "C" s32 func_000228E0(s32 a0, u8 a1);
 s32 func_000228E0(s32 a0, u8 a1) {
     s32 o = a0 + 0x48;
-    func_000250D4_a(o);
+    func_000250D4(o);
     *(u8 *)(a0 + 0x58) = a1;
-    func_000250F0_a(o);
+    func_000250F0(o);
     return 0;
 }
 #else

@@ -1100,7 +1100,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000E84);
 void func_00000EC8(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00065DFC;
     if (p != 0) {
-        func_0001B35C_a(p, arg0, arg1, arg2);
+        func_0001B35C((void *)p, arg0, (void *)arg1, arg2);
     }
 }
 
@@ -1578,7 +1578,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001328);
 void func_00001370(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_000496A4;
     if (p != 0) {
-        func_0000A7B4_a(p, arg0, arg1, arg2);
+        func_0000A7B4(p, arg0, arg1, arg2);
     }
 }
 #else

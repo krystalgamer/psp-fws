@@ -951,7 +951,7 @@ public:
     virtual void vf5();
 };
 
-void free_a(void *) __asm__("sce_paf_private_free");
+extern "C" void sce_paf_private_free(void *);
 extern "C" s32 *sce_paf_private_malloc(M2C_UNK);
 
 class Cp_paf {
@@ -982,7 +982,7 @@ public:
         eC = n;
         e14 = sz;
     }
-    ~Cp_paf() { free_a(p); }
+    ~Cp_paf() { sce_paf_private_free(p); }
 };
 #endif
 
@@ -5693,7 +5693,11 @@ void func_00004858(void *arg0);
 void func_000048DC(s32 a);
 void func_0000497C(s32 *a, s32 b);
 s32 func_00004B24(s32);
+#if FW_VERSION == 100
+void func_00004C04(s32 arg0, s32 arg1);
+#else
 void func_00004C04(s32 arg0);
+#endif
 u8 func_00004C5C(struct Unk_func_00004C5C_0 *arg0);
 void func_00004D48(struct Unk_func_00004D48_0 *arg0);
 s32 func_00004D50(struct Unk_func_00004D50_0 *arg0);
@@ -5799,8 +5803,7 @@ s32 func_00009AC8(void);
 void func_00009C08(s32);
 void func_00009E70(s32 arg0, s32 arg1, s32 arg2);
 M2C_UNK func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
-void func_0000A7B4(void);
-void func_0000A7B4_a(s32, s32, s32, s32) __asm__("func_0000A7B4");
+void func_0000A7B4(s32, s32, s32, s32);
 void func_0000A820(s32 arg0);
 void func_0000A9AC(void *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
@@ -5821,7 +5824,6 @@ void func_0000BB58(void);
 void func_0000BBA0(void);
 M2C_UNK func_0000BC20(f32, s32);
 void func_0000C06C(s32, s32, void *, M2C_UNK);
-void func_0000C14C_a(s32, s32, s32, s32) __asm__("func_0000C14C");
 void func_0000C94C(void);
 void func_0000C994(void);
 void func_0000C9D8(s32 **arg0);
@@ -6125,7 +6127,11 @@ s32 func_00013CD4(struct Unk_vt_func_00013CD4_arg0 **arg0, M2C_UNK arg1);
 s32 func_00013D9C(struct Unk_vt_func_00013D9C_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00013E04(void *arg0, s32 arg1);
 s32 func_00013E10(struct Unk_vt_func_00013E10_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+s32 func_00013E70(void *arg0, s32 arg1);
+#else
 void func_00013E70(s32 arg0);
+#endif
 s32 func_00013E84(struct Unk_vt_func_00013E84_arg0 **arg0);
 s32 func_00013EB0(s32, s32);
 #if FW_VERSION == 100
@@ -6135,11 +6141,11 @@ void func_00013EE8(s32 arg0);
 #endif
 s32 func_00013F6C(s32, s32);
 s32 func_00013F8C(struct Unk_vt_func_00013F8C_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
-s32 func_00013F90(void);
-s32 func_00013F98(void);
+s32 func_00013F90(s32, s32);
+s32 func_00013F98(s32, s32);
 s32 func_00013F98_v150(s32, s32);
-s32 func_00013FA0(void);
-s32 func_00013FA8(void);
+s32 func_00013FA0(s32, s32);
+s32 func_00013FA8(s32, s32);
 void func_00013FB0(s32);
 s32 func_00014000(struct Unk_vt_func_00014000_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00014074(struct Unk_vt_func_00014074_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
@@ -6520,7 +6526,11 @@ s32 func_00018D54(u16 *, s32);
 M2C_UNK func_00018D54(...);
 #endif
 void func_00018DB0(void);
+#if FW_VERSION < 201
+s32 func_00018ECC(s32, s32, s32);
+#else
 s32 func_00018ECC(void);
+#endif
 s32 func_00018ED4(void);
 s32 func_00018EDC(void);
 s32 func_00018EE4(void);
@@ -6572,8 +6582,7 @@ void func_0001AC04(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_0001ACD8(s32, s32, M2C_UNK, M2C_UNK);
 s32 func_0001AD1C(void);
 M2C_UNK func_0001AE34(s32, s32, M2C_UNK, M2C_UNK);
-void func_0001B35C(void *arg0, s32 arg1, void *arg2);
-void func_0001B35C_a(s32, s32, s32, s32) __asm__("func_0001B35C");
+void func_0001B35C(void *arg0, s32 arg1, void *arg2, s32 arg3);
 M2C_UNK func_0001B3D8(M2C_UNK, M2C_UNK);
 void func_0001B484(void);
 void func_0001B4A4(void);
@@ -6900,8 +6909,8 @@ void func_00024F18(void *arg0);
 M2C_UNK func_0002506C(void *, M2C_UNK);
 s32 func_0002508C(struct Unk_func_0002508C_0 *arg0, M2C_UNK arg1);
 void func_000250C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_000250D4(s32 arg0);
-s32 func_000250F0(s32 arg0);
+void func_000250D4(s32 arg0);
+void func_000250F0(s32 arg0);
 void func_0002510C(M2C_UNK **arg0);
 s32 func_00025134(s32 arg0);
 void func_0002515C(...);
@@ -7198,7 +7207,7 @@ void func_0002D700(s32 arg0);
 s32 func_0002D71C(void);
 s16 func_0002D940(void *arg0);
 #if FW_VERSION == 100
-s32 func_0002D964(s32 a0, s32 *a1);
+s32 func_0002D964(s32 a0, s32 *a1, s32 *a2);
 #else
 s32 func_0002D964(s32);
 #endif
@@ -7981,7 +7990,7 @@ M2C_UNK sceVshCommonGui_614630E6(s32, s32, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UN
 M2C_UNK sceVshCommonGui_7B52F0E6(s32, s32, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, const char *, M2C_UNK, const char *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_calloc(M2C_UNK, s32);
-M2C_UNK sce_paf_private_free(void *);
+void sce_paf_private_free(void *);
 M2C_UNK sce_paf_private_free2(void *);
 s32 *sce_paf_private_malloc(M2C_UNK);
 void *sce_paf_private_malloc2(unsigned int size);
@@ -8016,21 +8025,6 @@ extern "C" s32 func_0003F05C(s32 a0, s32 a1);
 extern "C" void func_0001870C(s32 a0, s32 *a1);
 
 extern "C" void func_0000464C(s32);
-
-extern "C" void func_00003F70_a(s32) __asm__("func_00003F70");
-extern "C" void func_00004C04_a(s32, s32) __asm__("func_00004C04");
-
-extern "C" void func_000250D4_a(s32) __asm__("func_000250D4");
-extern "C" void func_000250F0_a(s32) __asm__("func_000250F0");
-extern "C" s32 func_00013F98_a(s32, s32) __asm__("func_00013F98");
-extern "C" void func_00050F1C_a(void *) __asm__("func_00050F1C");
-
-extern "C" s32 func_00013E70_a(void *, s32) __asm__("func_00013E70");
-extern "C" s32 func_00018D54_a(void *, s32) __asm__("func_00018D54");
-extern "C" void func_0004912C_a(s32, s32, s32) __asm__("func_0004912C");
-extern "C" s32 func_00013FA8_a(s32, s32) __asm__("func_00013FA8");
-
-extern "C" s32 func_0003E62C_a(s32, s32 *) __asm__("func_0003E62C");
 
 #ifdef __cplusplus
 extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);

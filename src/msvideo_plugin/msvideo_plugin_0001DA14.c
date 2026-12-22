@@ -14,12 +14,12 @@ extern "C" void func_0001DA14(s32 arg0) {
     ((void (*)(const char *, s32)) func_0001D0D4)(D_00048630, *(s32 *)(arg0 + 4));
 }
 
-s32 func_000250D4(s32 arg0) {
-    return func_000257A0(M2C_FIELD(arg0, s32 *, 4));
+void func_000250D4(s32 arg0) {
+    func_000257A0(M2C_FIELD(arg0, s32 *, 4));
 }
 
-s32 func_000250F0(s32 arg0) {
-    return func_00025940(M2C_FIELD(arg0, s32 *, 4));
+void func_000250F0(s32 arg0) {
+    func_00025940(M2C_FIELD(arg0, s32 *, 4));
 }
 
 Class_000644E8::Class_000644E8() {

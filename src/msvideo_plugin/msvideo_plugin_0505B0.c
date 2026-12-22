@@ -161,14 +161,11 @@ s32 func_00050C34(struct Unk_func_00050C34_0 *arg0, s32 arg1) {
     return 0;
 }
 
-extern "C" s32 func_00013F90_1(s32,s32) __asm__("func_00013F90");
-extern "C" void func_00059318_v100(s32 arg0, void *arg1) __asm__("func_00059318");
-
-void func_00059318_v100(s32 arg0, void *arg1) {
+void func_00059318(s32 arg0, M2C_UNK arg1) {
     if (M2C_FIELD(arg1, s32 *, 8) != 0) {
 
-    } else if (func_00013F90_1(arg0, M2C_FIELD(arg1, s32 *, 0)) != 4) {
-        func_00050F1C_a(arg1);
+    } else if (func_00013F90(arg0, M2C_FIELD(arg1, s32 *, 0)) != 4) {
+        func_00050F1C((struct Unk_func_00050F1C_0 *)arg1);
     }
 }
 
@@ -176,7 +173,7 @@ extern "C" void func_000408FC(s32 a0, s32 *a1);
 
 void func_000408FC(s32 a0, s32 *a1) {
     if (a1[2] == 0) {
-        if (func_00013F98_a(a0, a1[0]) != 4) func_00050F1C_a(a1);
+        if (func_00013F98(a0, a1[0]) != 4) func_00050F1C((struct Unk_func_00050F1C_0 *)a1);
     }
 }
 #endif

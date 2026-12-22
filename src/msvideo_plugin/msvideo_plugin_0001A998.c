@@ -429,7 +429,7 @@ void func_0001B278(void) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B278);
 #endif
 
-void func_0001B35C(void *arg0, s32 arg1, void *arg2) {
+void func_0001B35C(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     void *temp_a0;
 
     if (!(((u32) M2C_FIELD(arg2, u32 *, 8) >> 8) & 0x80)) {

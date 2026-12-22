@@ -9,13 +9,12 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-void free_b(void *) __asm__("sce_paf_private_free");
 
 Class_00064D88::~Class_00064D88() {
     s32 q = (s32) this;
     do {
-        free_b(*(void **) (q + 0xB4));
-        free_b(*(void **) (q + 0x10C));
+        sce_paf_private_free(*(void **) (q + 0xB4));
+        sce_paf_private_free(*(void **) (q + 0x10C));
         q += 0xC4;
     } while (q < (s32) this + 0x188);
 }

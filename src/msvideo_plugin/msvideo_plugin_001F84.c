@@ -500,9 +500,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DD4);
 extern "C" void func_00002908(s32 a0);
 void func_00002908(s32 a0) {
     *(s32 *)(a0 + 0x38) = 0;
-    func_00003F70_a(a0);
+    func_00003F70((void *)a0);
     *(s32 *)(a0 + 0x3C) = 0;
-    func_00004C04_a(a0, *(s32 *)(a0 + 0x38));
+    func_00004C04(a0, *(s32 *)(a0 + 0x38));
     *(s32 *)(a0 + 0x40) = 0;
     *(s32 *)(a0 + 0x47C) = 0;
     *(u8 *)(a0 + 0x4C) = 0;
@@ -519,8 +519,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002908);
 extern "C" void func_00002954(s32 a0);
 void func_00002954(s32 a0) {
     *(s32 *)(a0 + 0x38) = 0;
-    func_00003F70_a(a0);
-    func_00004C04_a(a0, *(s32 *)(a0 + 0x38));
+    func_00003F70((void *)a0);
+    func_00004C04(a0, *(s32 *)(a0 + 0x38));
     *(s32 *)(a0 + 0x40) = 0;
     *(s32 *)(a0 + 0x47C) = 0;
     *(u8 *)(a0 + 0x4C) = 0;
@@ -1635,9 +1635,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004C04);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00004C04(s32 arg0, s32 arg1) {
+
+}
+#else
 void func_00004C04(s32 arg0) {
 
 }
+#endif
 
 u8 func_00003E90(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x18);
@@ -1669,10 +1675,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004C64);
 #endif
 
 #if FW_VERSION == 100
-extern "C" u32 g_00004D58(void) __asm__("func_00004D58");
 extern "C" void func_00004CCC(char *a0);
 extern "C" void func_00004CCC(char *a0) {
-    u32 x = g_00004D58();
+    u32 x = (u32)func_00004D58((s32)a0);
     s32 *o = *(s32 **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
         if (((s32 (*)(s32 *, u32 *))(*(s32 **)o)[0x50 / 4])(o, &x) != 0) return;
@@ -1807,10 +1812,9 @@ extern const u32 d_404C_0[1] __asm__("D_0004628C") = {0x41F00000};
 extern const u32 d_404C_1[4] __asm__("D_00046290") = {0x47AFC800, 0, 0, 0};
 extern const float k_404C_0 __asm__("D_0004628C");
 extern const float k_404C_1 __asm__("D_00046290");
-extern "C" u32 h_404C() __asm__("func_00004D58");
-extern "C" float func_0000404C();
-extern "C" float func_0000404C() {
-    return (float)h_404C() * k_404C_0 / k_404C_1;
+extern "C" float func_0000404C(s32 a0);
+extern "C" float func_0000404C(s32 a0) {
+    return (float)(u32)func_00004D58(a0) * k_404C_0 / k_404C_1;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000404C);

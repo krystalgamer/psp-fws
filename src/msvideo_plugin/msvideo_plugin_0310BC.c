@@ -227,7 +227,7 @@ Class_00049058::~Class_00049058() {
     if (p38C != 0) {
         delete[] p38C;
     }
-    func_000250F0_a((s32)&lock394);
+    func_000250F0((s32)&lock394);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D2Ev);

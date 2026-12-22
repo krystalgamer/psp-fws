@@ -3750,7 +3750,7 @@ extern "C" s32 func_0003A998(s32 *a0);
 
 s32 func_0003A998(s32 *a0) {
     s32 buf = 0;
-    if (func_00013E70_a(&buf, a0[0]) != 4) func_0004912C_a(0, 0x80000000, (s32)a0);
+    if (func_00013E70(&buf, a0[0]) != 4) func_0004912C(0, 0x80000000, a0);
     return buf;
 }
 #endif
@@ -3788,7 +3788,7 @@ extern "C" u16 func_0003AA9C(s32 *a0);
 
 u16 func_0003AA9C(s32 *a0) {
     u16 buf = 0;
-    if (func_00018D54_a(&buf, a0[0]) != 2) func_0004912C_a(0, 0x80000000, (s32)a0);
+    if (func_00018D54(&buf, a0[0]) != 2) func_0004912C(0, 0x80000000, a0);
     return buf;
 }
 #endif

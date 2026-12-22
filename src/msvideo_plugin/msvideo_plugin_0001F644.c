@@ -285,8 +285,8 @@ s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000250D4(s32);
-extern "C" s32 func_000250F0(s32);
+extern "C" void func_000250D4(s32);
+extern "C" void func_000250F0(s32);
 extern "C" s32 func_00021BA8(s32);
 extern "C" s32 func_0001FCD4(u8 *a0) {
     s32 p44;
@@ -517,10 +517,10 @@ s32 func_0002011C(void *arg0, s32 *arg1) {
 extern "C" s32 func_00020134(s32 a0);
 s32 func_00020134(s32 a0) {
     s32 o = a0 + 0x58;
-    func_000250D4_a(o);
+    func_000250D4(o);
     *(u8 *)(a0 + 0x78) = 1;
     *(s32 *)(a0 + 0x7C) = 0;
-    func_000250F0_a(o);
+    func_000250F0(o);
     return 0;
 }
 #else
