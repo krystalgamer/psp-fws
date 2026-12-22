@@ -77,7 +77,7 @@ void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     func_00012714(M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x18), arg2, 3);
     if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
-        _ZN14Class_000251605ResetEv(arg1);
+        ((Class_00025160 *)arg1)->Reset();
         M2C_FIELD(arg1, s32 *, 0x14) = -1;
         return;
     }
@@ -92,7 +92,7 @@ void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
                     return;
                 }
                 if (arg3 == -1) {
-                    _ZN14Class_000251605ResetEv(arg1);
+                    ((Class_00025160 *)arg1)->Reset();
                 }
             }
             func_0000B978(arg1, 0x10);
@@ -100,7 +100,7 @@ void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         }
     }
     if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
-        _ZN14Class_000251605ResetEv(arg1);
+        ((Class_00025160 *)arg1)->Reset();
         return;
     }
     func_0000B978(arg1, 0x10);

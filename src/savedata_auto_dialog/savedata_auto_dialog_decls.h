@@ -1660,8 +1660,6 @@ M2C_UNK Job_Start(M2C_UNK, void (*)(), s32, M2C_UNK, M2C_UNK, s32 (*)(s32));
 s32 Job_isCanceled(s32);
 void _ZN14Class_0001FE30D0Ev(s32 arg0);
 s32 _ZN14Class_0001FE30D2Ev(s32 arg0);
-void _ZN14Class_0001FEA0C1Ei(void *arg0, s32 arg1);
-void _ZN14Class_0001FEA0C2Ei(void *arg0, s32 arg1);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
 #if FW_VERSION == 100

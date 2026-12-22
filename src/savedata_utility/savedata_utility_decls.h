@@ -2548,14 +2548,11 @@ s32 InputDevice_PspPad_Unlock(void);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
-void _ZN14Class_0001FC80C1Eii(void *self, s32 owner, s32 arg2);
 void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2);
 void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_000251605ResetEv(void *self);
-void _ZN14Class_00025160C2Ei(void *self, s32 owner);
 s32 _ZN14Class_00025288C2Ei(s32 arg0, s32 arg1);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);

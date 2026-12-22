@@ -2386,7 +2386,6 @@ s32 Job_isCanceled(s32);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00021E38C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00022070C1Ev(M2C_UNK **arg0);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
 M2C_UNK func_00000000(...);
