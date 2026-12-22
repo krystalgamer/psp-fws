@@ -4550,14 +4550,14 @@ void igmp_joingroup(struct in_multi *inm) {
 }
 
 #if FW_VERSION < 282
-void igmp_leavegroup(void *arg0) {
+void igmp_leavegroup(InetObj *arg0) {
     s32 temp_a3;
     s32 temp_v1_2;
     u32 temp_v1;
 
-    temp_v1 = (u32)((InetObj *)arg0)->unk1C;
+    temp_v1 = (u32)arg0->unk1C;
     if ((temp_v1 != 0) && (temp_a3 = __builtin_allegrex_wsbw(-0x100), temp_v1_2 = __builtin_allegrex_wsbw(0xE0000000), ((temp_v1 < 3U) != 0))) {
-        if (((((InetObj *)arg0)->unk00 & temp_a3) != temp_v1_2) && !(((InetObj *)(void *)((InetObj *)arg0)->unk04)->unk30 & 8) && (((InetObj *)(void *)((InetObj *)arg0)->unk20)->unk04 != 1)) {
+        if (((arg0->unk00 & temp_a3) != temp_v1_2) && !(((InetObj *)(void *)arg0->unk04)->unk30 & 8) && (((InetObj *)(void *)arg0->unk20)->unk04 != 1)) {
             igmp_sendpkt((struct in_multi *)arg0, 0x17);
         }
     }

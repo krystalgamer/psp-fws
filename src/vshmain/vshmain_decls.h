@@ -1889,7 +1889,7 @@ extern s32 D_0001A97C;
 extern s32 D_0001A980;
 extern s32 D_0001A984;
 extern s32 D_0001A988;
-extern s32 D_0001A98C;
+extern paf::Framework *D_0001A98C;
 extern s32 D_0001A9A0;
 extern s32 D_0001A9A4;
 extern s32 D_0001A9A8;
@@ -2199,7 +2199,7 @@ extern u8 D_0003087C;
 extern VmCtrlData D_00030884;
 extern s32 D_00030894;
 extern struct Unk_D_0003089C *D_0003089C;
-extern s32 D_000308B4;
+extern paf::View *D_000308B4;
 #ifdef __cplusplus
 extern paf::View *D_000308B8;
 #endif
@@ -2330,7 +2330,7 @@ extern s32 D_0003CD6C;
 extern u8 D_0003CD70;
 extern s32 D_0003CD74;
 extern s32 D_0003CDB8;
-extern s32 D_0003CDD4;
+extern paf::View *D_0003CDD4;
 extern s32 D_0003CDD8;
 extern s32 D_0003CDDC;
 extern s32 D_0003CE0C;

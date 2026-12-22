@@ -284,7 +284,7 @@ extern const float D_0002EE18;
 extern "C" void func_00000300(paf::PhWidget *w);
 void func_00000300(paf::PhWidget *w) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
-    paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00031B30)->GetTexture("tex_listitem_playing");
+    paf::SurfaceRCPtr<paf::Surface> tex = D_00031B30->GetTexture("tex_listitem_playing");
     paf::SurfaceRCPtr<paf::Surface> none(0);
 
     scePaf_98A6C193(l, tex, none, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
@@ -762,7 +762,7 @@ extern "C" void func_00000B78(paf::PhWidget *w) {
             tw = 226.0f;
         }
     }
-    paf::PhWidget *icon = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E57C);
+    paf::PhWidget *icon = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E57C);
     if (icon != NULL) {
         float iw = ((u8 *) icon)[0x1FE] != 0 ? 42.0f : 0.0f;
         float x = ((iw + 12.0f) - tw) * 0.5f;
@@ -800,8 +800,8 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
     if (t != NULL) {
         tw = t->GetTextWidth();
     }
-    paf::PhWidget *a = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E594);
-    paf::PhWidget *b = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E5A8);
+    paf::PhWidget *a = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E594);
+    paf::PhWidget *b = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5A8);
     if ((a != NULL) & (b != NULL)) {
         const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
         u8 f = ((u8 *) b)[0x1FE];
@@ -1302,7 +1302,7 @@ void func_00001BB0(s32 name_, float alpha) {
     const char *name = (const char *) name_;
     Str_0000389C s(name);
     Str_0000389C n = s + D_00021D40;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(n.buf);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(n.buf);
 
     if (w != NULL) {
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, alpha));
@@ -1341,7 +1341,7 @@ extern "C" void func_00001CC4(void *w_) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     func_00001BB0(*(s32 *) ((u8 *) w + 4), 1.0f);
 
-    paf::PhWidget *fw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E5DC);
+    paf::PhWidget *fw = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5DC);
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
     if (t != 0) {
         Str_0000389C name(*(const char **) ((u8 *) w + 4));
@@ -1502,7 +1502,7 @@ extern "C" void func_000024D4(void *w_) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
 
-    paf::PhWidget *fw = ((paf::View *) D_00031B30)->FindWidget(D_0002E604);
+    paf::PhWidget *fw = D_00031B30->FindWidget(D_0002E604);
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
     if (t != 0) {
         Str_0000389C name(*(const char **) ((u8 *) w + 4));
@@ -1652,8 +1652,8 @@ void func_000027E8(s32 result) {
     if (result != -1) {
         return;
     }
-    ((paf::View *) D_00031B30)->PageClose(D_00021DA4);
-    ((paf::View *) D_00031B30)->PageActivate((void *) ((paf::View *) D_00031B30)->GetTopPage());
+    D_00031B30->PageClose(D_00021DA4);
+    D_00031B30->PageActivate((void *) D_00031B30->GetTopPage());
     vsh::ShowButtonNavigation_Back(false);
     p = func_00012D5C();
     if (__builtin_expect(p != 0, 1)) {
@@ -1680,7 +1680,7 @@ void func_0000293C(s32 close) {
     vsh::ShowButtonNavigation_Enter(false);
     vsh::ShowButtonNavigation_Back(false);
     if (close) {
-        ((paf::View *) D_00031B30)->PageClose(D_00021DD0);
+        D_00031B30->PageClose(D_00021DD0);
         if (D_00031B40 != NULL) {
             func_0001B7B4((s32) D_00031B40);
         }
@@ -1752,10 +1752,10 @@ extern "C" void func_00002B98(PhV94 *arg0) {
     vec4 v0;
     arg0->v94(0x12, v0);
 
-    paf::PhWidget *w1 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E690);
-    paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E6AC);
-    paf::PhWidget *w3 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E6CC);
-    paf::PhWidget *w4 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E6E8);
+    paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E690);
+    paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E6AC);
+    paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E6CC);
+    paf::PhWidget *w4 = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E6E8);
 
     if (w1 != 0 && w2 != 0 && w3 != 0 && w4 != 0) {
         vec4 *p1 = (vec4 *) ((u8 *) w1 + 0x320);
@@ -1893,7 +1893,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 void func_000033B4(paf::View *v) {
     u8 b;
 
-    D_00031B30 = (s32) v;
+    D_00031B30 = v;
     paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
     if (host != NULL) {
         PhHostIface *i = (PhHostIface *) host->GetInterface(1);
@@ -1902,8 +1902,8 @@ void func_000033B4(paf::View *v) {
             i->Show((paf::View *) D_00031B30);
         }
     }
-    ((paf::View *) D_00031B30)->SetEventHandler((const paf::EventFunctionEntry *) D_0002432C);
-    ((paf::View *) D_00031B30)->SetInterface(1, D_0002431C);
+    D_00031B30->SetEventHandler((const paf::EventFunctionEntry *) D_0002432C);
+    D_00031B30->SetInterface(1, D_0002431C);
     sceVshCommonUtil_741C9BE1(1, &b, 1);
     D_000246FC = b;
     func_0000FF48();

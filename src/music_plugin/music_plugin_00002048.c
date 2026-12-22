@@ -34,9 +34,9 @@ extern "C" char D_0005B8AC[];
 extern "C" const char D_00002048[];
 
 extern "C" void func_00002048() {
-    ((paf::View *)D_00061DFC)->PageOpen("music_page_background", 0, 0);
-    ((paf::View *)D_00061DFC)->PageOpen(D_0005B8AC, 0, 0);
-    paf::View::Argument arg = ((paf::View *)D_00061DFC)->GetArg(D_00002048);
+    D_00061DFC->PageOpen("music_page_background", 0, 0);
+    D_00061DFC->PageOpen(D_0005B8AC, 0, 0);
+    paf::View::Argument arg = D_00061DFC->GetArg(D_00002048);
     func_00002840((int)arg);
     ((MuBuf_00001290 *)arg.str)->~MuBuf_00001290();
 }
@@ -84,14 +84,11 @@ Str_000012C0 SetButtonNavigationString_Back(const wchar_t *);
 }
 
 extern "C" {
-extern s32 D_00061DFC;
-extern s32 D_00061E00;
 extern Ops61E08 *D_00061E08;
 extern s32 D_00061E10;
 extern s32 D_00061E14;
 extern s32 D_00061E34;
 extern s32 D_00061E40;
-extern s32 D_00061E44;
 extern u8 D_000613D4;
 extern u8 D_000613D5;
 extern s32 D_00061358;
@@ -148,7 +145,7 @@ extern "C" s32 func_00002840(s32 arg0) {
     }
 
     Virt2840 *obj = (Virt2840 *)func_0001403C(mode);
-    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(1));
+    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(1));
 
     switch (mode) {
     case 2:
@@ -156,11 +153,11 @@ extern "C" s32 func_00002840(s32 arg0) {
             obj->v8();
             D_000613D4 = 0;
         }
-        ((paf::PhXmList *)(list))->SetItemType(4, 0xFFFF);
+        list->SetItemType(4, 0xFFFF);
         scePaf_98A6C193(
             list,
-            ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
-            ((paf::View *)D_00061E00)->GetTexture(D_000020AC),
+            D_00061E00->GetTexture((const char *)&D_0000206C),
+            D_00061E00->GetTexture(D_000020AC),
             vec4(-26.0f, 26.0f, 0.0f, 1.0f),
             vec4(-1.0f, -1.0f, -1.0f, -1.0f),
             0x3C, 0x1E
@@ -179,11 +176,11 @@ extern "C" s32 func_00002840(s32 arg0) {
             obj->v8();
             D_000613D5 = 0;
         }
-        ((paf::PhXmList *)(list))->SetItemType(5, 0xFFFF);
+        list->SetItemType(5, 0xFFFF);
         scePaf_98A6C193(
             list,
-            ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
-            ((paf::View *)D_00061E00)->GetTexture(D_000020AC),
+            D_00061E00->GetTexture((const char *)&D_0000206C),
+            D_00061E00->GetTexture(D_000020AC),
             vec4(-26.0f, 46.0f, 0.0f, 1.0f),
             vec4(-1.0f, -1.0f, -1.0f, -1.0f),
             0x3C, 0x1E
@@ -203,7 +200,7 @@ extern "C" s32 func_00002840(s32 arg0) {
     switch (arg0) {
     case 0:
     case 2:
-        ((paf::View *)D_00061DFC)->PageActivate(D_0005B8AC);
+        D_00061DFC->PageActivate(D_0005B8AC);
         func_000108B4();
         break;
     case 1:
@@ -212,7 +209,7 @@ extern "C" s32 func_00002840(s32 arg0) {
         if (r == 0) {
             M2C_FIELD(paf::Framework::Instance(), u8 *, 0x8C) = 0;
         } else {
-            func_00003E94(D_00061E44, r);
+            func_00003E94((s32)D_00061E44, r);
         }
         break;
     }
@@ -286,7 +283,7 @@ extern "C" s32 func_00003000(void) {
 
 extern "C" void func_00003068(s32 arg0) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         w->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     }
@@ -294,7 +291,7 @@ extern "C" void func_00003068(s32 arg0) {
 
 extern "C" void func_000030DC(s32 arg0) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         w->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
@@ -302,7 +299,7 @@ extern "C" void func_000030DC(s32 arg0) {
 
 extern "C" void func_0000314C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
         s32 i;
@@ -317,7 +314,7 @@ extern "C" void func_0000314C(s32 arg0, s32 arg1) {
 
 extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
         s32 i;
@@ -332,7 +329,7 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
 
 extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
         s32 i;
@@ -377,7 +374,7 @@ extern M2C_UNK D_0005BAB0;
 extern M2C_UNK D_0005BAC8;
 extern M2C_UNK D_0005BAE4;
 extern M2C_UNK D_0005BAFC;
-extern "C" const u16 *scePaf_BB3CBD19(s32, const char *, s32);
+extern "C" const u16 *scePaf_BB3CBD19(paf::View *, const char *, s32);
 extern "C" void func_00003434(u32 arg0) {
     switch (arg0) {
     case 0:
@@ -589,7 +586,7 @@ extern "C" void func_00003600(paf::PhXmList *arg0) {
         ((void (*)(paf::PhXmList *, const Str3600 &, s32))((MusicPluginVt *)(*(void **) arg0))->fnB0)(arg0, Str3600(D_000021EC), (i << 16) | 4);
         ((void (*)(paf::PhXmList *, const Str3600 &, s32))((MusicPluginVt *)(*(void **) arg0))->fnB0)(arg0, Str3600(D_000021EC), (i << 16) | 5);
     }
-    ((paf::PhXmList *)(arg0))->ReleaseLabel(0xFFFF, 0x18);
+    arg0->ReleaseLabel(0xFFFF, 0x18);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003600);
@@ -680,13 +677,13 @@ extern "C" void func_00003784(paf::PhXmList *arg0) {
         s32 type = *(s32 *)((u8 *)item + 4);
         if (type == 1) {
             if (func_0001415C((s32)item) != 0) {
-                ((paf::PhXmList *)(arg0))->AnimIconPlay(i, 0.5f);
+                arg0->AnimIconPlay(i, 0.5f);
             } else {
                 arg0->AnimIconStop(i);
             }
         } else if (type == 2) {
             if (func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
-                ((paf::PhXmList *)(arg0))->AnimIconPlay(i, 0.5f);
+                arg0->AnimIconPlay(i, 0.5f);
                 s32 state = func_00013EA0((s32)item);
                 if (state == 1) {
                     arg0->vfunc6C((i << 16) | 0x30, 1);
@@ -856,16 +853,16 @@ extern "C" void func_00004200(s32 arg0, s32 err) {
     case 0x5009:
         msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BD2C, -1));
         if (D_00061E3C != 0) {
-            ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+            D_00061E3C->HideDelete();
         }
-        D_00061E3C = sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
+        D_00061E3C = (vsh::MessageDialog *)sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
         break;
     case 0x500A:
         msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BD10, -1));
         if (D_00061E3C != 0) {
-            ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+            D_00061E3C->HideDelete();
         }
-        D_00061E3C = sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
+        D_00061E3C = (vsh::MessageDialog *)sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
         break;
     case 0x960A:
         D_00061E31 = 1;
@@ -929,7 +926,6 @@ extern "C" void func_000046B8(void) {
     }
 }
 
-extern "C" s32 D_00061E44;
 extern "C" void func_00004B6C(paf::PhWidget *, paf::PhEvent *, void *);
 extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
 
@@ -965,7 +961,6 @@ struct List47AC : paf::PhXmList {
 
 extern "C" {
 extern PosEntryB3CC D_00061D20[];
-extern s32 D_00061E00;
 extern s32 D_000613D0;
 extern s32 D_00061358;
 extern Ops61E08 *D_00061E08;
@@ -987,8 +982,8 @@ extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) 
     if ((e->unk8 >> 8) & 0x80) {
         return;
     }
-    ((paf::View *) D_00061E00)->PlaySound((const char *) &D_0005BD48);
-    List47AC *list = WCAST_47AC(List47AC, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    D_00061E00->PlaySound((const char *) &D_0005BD48);
+    List47AC *list = WCAST_47AC(List47AC, D_00061E44->GetChild(D_000613D0 + 1));
     func_00003600(list);
     list->SetAnim(0x1000003, 100.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
     ((paf::PhXmList *)(list))->FocusOut(100.0f);
@@ -997,11 +992,11 @@ extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) 
     func_00006764();
     func_000063C4();
     if (D_000613D0 > 0) {
-        list = WCAST_47AC(List47AC, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        list = WCAST_47AC(List47AC, D_00061E44->GetChild(D_000613D0));
         list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos0);
         ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
         if (D_000613D0 >= 2) {
-            paf::PhWidget *prev2 = ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 - 1);
+            paf::PhWidget *prev2 = D_00061E44->GetChild(D_000613D0 - 1);
             prev2->SetPos(D_00061D20[D_000613D0 - 2].pos2);
             prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 2].pos1);
         } else {
@@ -1059,14 +1054,13 @@ extern "C" {
 extern s32 D_000613D0;
 extern s32 D_00061E1C;
 extern char D_0005BD54[];
-extern s32 D_00061E00;
 void func_000101A8(void);
 s32 func_000166C4(s32, s32);
 s32 func_00010C84(void);
 void func_000108B4(void);
 void func_00003E94(s32, s32);
 }
-#define GET_CHILD_4C00() ((paf::PhWidget *) ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1))
+#define GET_CHILD_4C00() ((paf::PhWidget *) D_00061E44->GetChild(D_000613D0 + 1))
 extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
     if ((arg1->unk8 >> 8) & 0x80) {
         return;
@@ -1088,10 +1082,10 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
         s32 r = func_00010C84();
         if (r == 0) {
-            ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+            D_00061E00->PlaySound(D_0005BD54);
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94(D_00061E44, r);
+            func_00003E94((s32)D_00061E44, r);
         }
         break;
     }
@@ -1110,12 +1104,12 @@ void scePaf_98A6C193(paf::PhXmList *, const paf::SurfaceRCPtr<paf::Surface> &, c
 }
 extern "C" void func_00004D80(paf::PhWidget *w) {
     paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
-    ((paf::PhXmList *)(list))->SetItemType(4, 0xFFFF);
-    list->SetTexture(((paf::View *) D_00061E00)->GetTexture(D_0005BD60), 0x1C);
-    list->SetTexture(((paf::View *) D_00061E00)->GetTexture(D_0005BD70), 0x1D);
+    list->SetItemType(4, 0xFFFF);
+    list->SetTexture(D_00061E00->GetTexture(D_0005BD60), 0x1C);
+    list->SetTexture(D_00061E00->GetTexture(D_0005BD70), 0x1D);
     scePaf_98A6C193(list,
-        ((paf::View *) D_00061E00)->GetTexture((const char *) &D_0000206C),
-        ((paf::View *) D_00061E00)->GetTexture(D_000020AC),
+        D_00061E00->GetTexture((const char *) &D_0000206C),
+        D_00061E00->GetTexture(D_000020AC),
         vec4(-26.0f, 26.0f, 0.0f, 1.0f),
         vec4(-1.0f, -1.0f, -1.0f, -1.0f),
         0x3C, 0x1E);
@@ -1137,17 +1131,17 @@ extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     switch (*(s32 *) (item + 4)) {
     case 1:
-        ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+        D_00061E00->PlaySound(D_0005BD54);
         D_00061E14 = item;
         func_000108B4();
         break;
     case 2: {
         s32 r = func_00010C84();
         if (r == 0) {
-            ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+            D_00061E00->PlaySound(D_0005BD54);
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94(D_00061E44, r);
+            func_00003E94((s32)D_00061E44, r);
         }
         break;
     }
@@ -1182,13 +1176,13 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         return;
     }
     D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
-    ((paf::PhXmList *)(list))->FocusOut(200.0f);
-    ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    ((paf::PhXmList *)(list))->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
-    ((paf::PhXmList *)(list))->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
+    list->FocusOut(200.0f);
+    list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
+    list->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
     list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0 + D_00061D20[D_000613D0].pos4);
     if (D_000613D0 > 0) {
-        paf::PhXmList *list2 = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        paf::PhXmList *list2 = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
         list2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1 + D_00061D20[D_000613D0].pos4);
         D_00061E08->fn18(9);
     } else {
@@ -1414,7 +1408,6 @@ extern "C" void func_00006764(void) {
 }
 
 #if FW_VERSION == 100
-extern s32 D_00061E00;
 extern s32 D_0005BD48;
 extern s32 D_0005BE3C;
 extern s32 D_0005BE58;
@@ -1423,7 +1416,7 @@ extern "C" void func_0000B3CC(void);
 
 extern "C" void func_0000680C(void * arg0, paf::PhEvent *arg1) {
     if (!((arg1->unk8 >> 8) & 0x80)) {
-        ((paf::View *) D_00061E00)->PlaySound((char const *) &D_0005BD48);
+        D_00061E00->PlaySound((char const *) &D_0005BD48);
         paf::PhWidget *parent = (paf::PhWidget *) M2C_FIELD(arg0, s32 *, 0x1D0);
         paf::PhWidget *w = (paf::PhWidget *) parent->FindChild((char const *) &D_0005BE3C, 0);
         if (w != NULL && ((M2C_FIELD(w, u32 *, 0x10) >> 4) & 1)) {
@@ -1480,7 +1473,6 @@ struct MenuVirt68D4 {
 };
 
 extern "C" {
-extern s32 D_00061E00;
 extern s32 D_00061E14;
 extern s32 D_00061E18;
 extern s32 D_000613D0;
@@ -1513,18 +1505,18 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
     if (menu->GetShowState((sel << 16) | 0xC8) == 1) {
         return;
     }
-    void *res = (void *)((paf::View *)D_00061DFC)->resource;
+    void *res = (void *)D_00061DFC->resource;
     s32 node;
     PAF_Resource_DOMGetNodeChildByPos((s32)res, arg2, sel, &node);
     const char *id = (const char *)PAF_Resource_DOMGetNodeID((s32)res, node);
-    paf::PhWidget *parent = ((paf::PhWidget *)arg0)->unk1D0;
+    paf::PhWidget *parent = arg0->unk1D0;
     Item68D4 *item = (Item68D4 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
 
     if (sce_paf_private_strncmp(id, D_0005BE74, 4) == 0) {
         if ((u8)arg1->f08 == 0x1A) {
             s32 r = func_00010C84();
             if (r == 0) {
-                ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
+                D_00061E00->PlaySound((const char *)&D_0005BD54);
                 M2C_FIELD(paf::Framework::Instance(), u8 *, 0x8C) = 0;
                 const char *pname = parent->name;
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
@@ -1538,33 +1530,33 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
         if ((u8)arg1->f08 == 0x1A) {
             vsh::OptionMenu::Hide();
             func_0000321C((s32)&D_0005B8AC, D_000613D0);
-            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
-            ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
-            ((paf::PhXmList *)(list))->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
             if (func_00013EA0((s32)item) == 0) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
                 func_0000ECC8(item, (s32)list, D_00061E18, surf);
                 bool hasSurf = (surf.ptr != NULL);
                 if (hasSurf) {
                     Surf68D4 *sp = (Surf68D4 *)surf.ptr;
-                    ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+                    list->IconSize(D_00061E18, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
                 }
             }
             D_00061E08->fn18(0xB);
-            ((paf::View *)D_00061DFC)->PageOpen(D_0005BF18, 0, 0);
-            ((paf::View *)D_00061DFC)->PageActivate(D_0005BF18);
+            D_00061DFC->PageOpen(D_0005BF18, 0, 0);
+            D_00061DFC->PageActivate(D_0005BF18);
             return;
         }
     }
     if (sce_paf_private_strncmp(id, D_0005BE84, 4) == 0) {
-        ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
+        D_00061E00->PlaySound((const char *)&D_0005BD54);
         paf::PhMenuList *sub = WIDGET_CAST_68D4(paf::PhMenuList, parent->FindChild((const char *)&D_0005BE3C, 0));
         sub->SetSelected(func_000179E4(D_00061E34, (s32)item));
         ((MenuVirt68D4 *)sub)->vB8(0, 0);
         sceVshCommonGui_ADB52779(2);
     } else if (sce_paf_private_strncmp(id, D_0005BE8C, 4) == 0) {
         if ((u8)arg1->f08 == 0x1A) {
-            ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
+            D_00061E00->PlaySound((const char *)&D_0005BD54);
             char pageName[0x40];
             s32 mode = func_00014020(item);
             if (item->type == 1) {
@@ -1588,19 +1580,19 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
             }
             vsh::OptionMenu::Hide();
             func_0000321C((s32)&D_0005B8AC, D_000613D0);
-            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
-            ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
-            ((paf::PhXmList *)(list))->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
             bool isDir = (item->type == 1);
             if (isDir && item->f58 == 5) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
                 func_0000ECC8(item, (s32)list, D_00061E18, surf);
                 if (surf.ptr != NULL) {
                     Surf68D4 *sp = (Surf68D4 *)surf.ptr;
-                    ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                    list->IconSize(D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
                 } else {
                     Surf68D4 *sp = (Surf68D4 *)D_00061F68.ptr;
-                    ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                    list->IconSize(D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
                 }
             } else if (func_00013EA0((s32)item) == 0) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
@@ -1608,13 +1600,13 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 bool hasSurf = (surf.ptr != NULL);
                 if (hasSurf) {
                     Surf68D4 *sp = (Surf68D4 *)surf.ptr;
-                    ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+                    list->IconSize(D_00061E18, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
                 }
             }
-            ((paf::PhXmList *)(list))->IconMove(D_00061E18, vec4(-80.0f, 85.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
+            list->IconMove(D_00061E18, vec4(-80.0f, 85.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
             D_00061E08->fn18(0xB);
-            ((paf::View *)D_00061DFC)->PageOpen(pageName, 0, 0);
-            ((paf::View *)D_00061DFC)->PageActivate(pageName);
+            D_00061DFC->PageOpen(pageName, 0, 0);
+            D_00061DFC->PageActivate(pageName);
         }
     }
 }
@@ -1646,7 +1638,7 @@ extern "C" void func_0000717C(paf::PhWidget *list, s32 *item, s32 node) {
     ((s32 *) &t)[0] = (s32) &PRX_ZERO;
     ((s32 *) &t)[1] = 0;
     func_000012F0((s32) &t, str);
-    ((paf::PhWidget *) list)->vfuncB0((s32) &t, (pos << 16) | 0xC8);
+    list->vfuncB0((s32) &t, (pos << 16) | 0xC8);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000717C);
@@ -1728,7 +1720,7 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
     if (ml->GetShowState((idx << 16) | 0xC8) == 1) {
         return;
     }
-    ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+    D_00061E00->PlaySound(D_0005BD54);
     s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     if (func_000179E4(D_00061E34, item) != idx) {
         if (func_0001415C(item) != 0) {
@@ -1738,7 +1730,7 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
         paf::PhXmList *xl = (((const paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1) != 0 && v_is_inherit_7408((paf::PhWidget *) ((const paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1), paf::PhXmList::WidgetType()))
             ? (paf::PhXmList *) ((const paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1)
             : 0;
-        ((paf::PhXmList *)(xl))->UpdateItem(D_00061E18);
+        xl->UpdateItem(D_00061E18);
     }
     sceVshCommonGui_ADB52779(0);
     paf::PhWidget *p = *(paf::PhWidget **)((u8 *) w + 0x1D0);
@@ -1831,31 +1823,31 @@ extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
     wgt->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, arg2);
     ((Wgt77B4 *) wgt)->SetAnim(0x1000003, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
     Item77B4 *item = (Item77B4 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
-    ((paf::View *) D_00061DFC)->PageActivate((void *) ((paf::View *) D_00061DFC)->GetTopPage());
+    D_00061DFC->PageActivate((void *) D_00061DFC->GetTopPage());
     vsh::OptionMenu::Show();
     func_0000314C((s32) D_0005B8AC, D_000613D0);
-    paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
     bool isDir = (item->type == 1);
     if (isDir && item->f58 == 5) {
         paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
         if (surf.ptr != NULL) {
             Surf68D4 *sp = (Surf68D4 *) surf.ptr;
-            ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+            list->IconSize(D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
         } else {
             Surf68D4 *sp = (Surf68D4 *) D_00061F68.ptr;
-            ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+            list->IconSize(D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
         }
     } else if (func_00013EA0((s32) item) == 0) {
         paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
         bool hasSurf = (surf.ptr != NULL);
         if (hasSurf) {
             Surf68D4 *sp = (Surf68D4 *) surf.ptr;
-            ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float) sp->w * 0.53125f, (float) sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
+            list->IconSize(D_00061E18, vec4((float) sp->w * 0.53125f, (float) sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
         }
     }
-    ((paf::PhXmList *)(list))->IconMove(D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
-    ((paf::PhXmList *)(list))->SetLabelAlpha(1.0f, 200.0f, 200.0f);
-    ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
+    list->IconMove(D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+    list->SetLabelAlpha(1.0f, 200.0f, 200.0f);
+    list->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
     D_00061E08->fn18(0xA);
     vsh::ShowButtonNavigation_Back(false);
 }
@@ -2238,22 +2230,22 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
     }
     case -1:
     case 1: {
-        arg1->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B2E0, ((paf::View *)D_00061DFC)->GetPage(D_0005BF18));
+        arg1->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B2E0, D_00061DFC->GetPage(D_0005BF18));
         ((paf::PhWidget *)arg1->FindChild(D_0005BF50, 0))->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
-        ((paf::View *)D_00061DFC)->PageActivate((void *)((paf::View *)D_00061DFC)->GetTopPage());
+        D_00061DFC->PageActivate((void *)D_00061DFC->GetTopPage());
         vsh::OptionMenu::Show();
         func_0000314C((s32)D_0005B8AC, D_000613D0);
-        paf::PhXmList *list = WCAST_82F8(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
+        paf::PhXmList *list = WCAST_82F8(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
         if (func_00013EA0(item) == 0) {
             paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *)item, 0, 0x40);
             if (rc_ok_82f8(surf)) {
                 Surf82F8 *sp = (Surf82F8 *)surf.ptr;
-                ((paf::PhXmList *)(list))->IconSize(D_00061E18, vec4((float)sp->w * 0.53125f, (float)sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
+                list->IconSize(D_00061E18, vec4((float)sp->w * 0.53125f, (float)sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
             }
         }
-        ((paf::PhXmList *)(list))->SetLabelAlpha(1.0f, 200.0f, 200.0f);
-        ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
+        list->SetLabelAlpha(1.0f, 200.0f, 200.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
         ((Ops82F8_08 *)D_00061E08)->fn18(0xA);
         break;
     }
@@ -2289,28 +2281,28 @@ extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
             func_0000B7E8(func_00014020((void *) D_00061E14));
         } else {
             w->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0,
-                          (void *) ((paf::View *) D_00061DFC)->GetPage(D_0005BF18));
-            ((paf::View *) D_00061DFC)->PageActivate((void *) ((paf::View *) D_00061DFC)->GetTopPage());
+                          (void *) D_00061DFC->GetPage(D_0005BF18));
+            D_00061DFC->PageActivate((void *) D_00061DFC->GetTopPage());
             vsh::OptionMenu::Show();
             func_0000314C((s32) D_0005B8AC, D_000613D0);
-            paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+            paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
             s32 count = func_000166C4(D_00061E34, D_00061E14);
             if (count > 0) {
                 if (count < ((PhXmList8698 *) list)->itemCount) {
-                    ((paf::PhXmList *)(list))->DeleteItem(D_00061E18, 0.0f);
-                    ((paf::PhXmList *)(list))->UpdateItems();
+                    list->DeleteItem(D_00061E18, 0.0f);
+                    list->UpdateItems();
                     if (D_00061E18 >= count) {
                         D_00061E18 = count - 1;
                     }
                 } else {
-                    ((paf::PhXmList *)(list))->UpdateItem(D_00061E18);
+                    list->UpdateItem(D_00061E18);
                 }
             } else {
-                ((paf::PhXmList *)(list))->SetItemNum(1);
+                list->SetItemNum(1);
                 func_0000B3CC();
             }
-            ((paf::PhXmList *)(list))->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-            ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+            list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+            list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
             D_00061E08->fn18(0xA);
         }
     }
@@ -2323,16 +2315,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
 #if FW_VERSION == 100
 extern "C" void func_000088B8(s32 code, paf::PhWidget *wgt) {
     if (code == -1) {
-        void *page = (void *) ((paf::View *) D_00061DFC)->GetPage(D_0005BF18);
+        void *page = (void *) D_00061DFC->GetPage(D_0005BF18);
         wgt->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, page);
         Wgt77B4 *child = (Wgt77B4 *) wgt->FindChild(D_0005BF50, 0);
         child->SetAnim(0x1000003, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
         s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
-        ((paf::View *) D_00061DFC)->PageActivate((void *) ((paf::View *) D_00061DFC)->GetTopPage());
+        D_00061DFC->PageActivate((void *) D_00061DFC->GetTopPage());
         vsh::OptionMenu::Show();
         func_0000314C((s32) D_0005B8AC, D_000613D0);
-        paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
-        ((paf::PhXmList *)(list))->UpdateItem(D_00061E18);
+        paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+        list->UpdateItem(D_00061E18);
         if (func_00013EA0(item) == 0) {
             paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *) item, 0, 0x40);
             bool hasSurf = (surf.ptr != NULL);
@@ -2342,12 +2334,12 @@ extern "C" void func_000088B8(s32 code, paf::PhWidget *wgt) {
                 float h = (float) sp->h;
                 vec4 sz1(w, h, 0.0f, 1.0f);
                 vec4 sz2(w * 0.53125f, h * 0.53125f, 0.0f, 1.0f);
-                ((paf::PhXmList *)(list))->IconSize(D_00061E18, sz1, 0.0f, 0.0f);
-                ((paf::PhXmList *)(list))->IconSize(D_00061E18, sz2, 200.0f, 0.0f);
+                list->IconSize(D_00061E18, sz1, 0.0f, 0.0f);
+                list->IconSize(D_00061E18, sz2, 200.0f, 0.0f);
             }
         }
-        ((paf::PhXmList *)(list))->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-        ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
         D_00061E08->fn18(0xA);
     }
     vsh::ShowButtonNavigation_Back(false);
@@ -2504,7 +2496,7 @@ extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res)
     }
     if (res == 0) {
         SetAlpha8D10((paf::PhWidget *)parent->FindChild((const char *)&D_0005BF50, 0), 0.0f, 200.0f, 0.0f);
-        ((paf::PhXmList *)(WCAST_8D10(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1))))->ItemScale(D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        ((paf::PhXmList *)(WCAST_8D10(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1))))->ItemScale(D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
         sceVshCommonGui_1A6F3382((s32)parent, (s32)&msg, 2, (s32)func_00008698, 5, 0, (s32)parent);
     } else if (res == (s32)0x80040002) {
         D_00061E33 = 1;
@@ -2593,7 +2585,7 @@ void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, c
 }
 
 extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    D_00061E48 = (s32)WIDGET_CAST_91C0(paf::PhScene, arg0);
+    D_00061E48 = WIDGET_CAST_91C0(paf::PhScene, arg0);
     func_00011228(func_0001C970(D_00061E1C));
     func_00011290(func_0001C7B4(D_00061E1C));
     func_000113E8(0);
@@ -2626,8 +2618,8 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     ((WgtVirt91C0 *)xm)->SetTexture(D_00061F90, 0xB);
     scePaf_515EE222(
         xm,
-        ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
-        ((paf::View *)D_00061E00)->GetTexture((const char *)&D_000020AC),
+        D_00061E00->GetTexture((const char *)&D_0000206C),
+        D_00061E00->GetTexture((const char *)&D_000020AC),
         vec4(-26.0f, 26.0f, 0.0f, 1.0f),
         vec4(-1.0f, -1.0f, -1.0f, -1.0f),
         0x3C, 0x1E
@@ -2642,7 +2634,7 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     ((WgtVirt91C0 *)obj)->v84(1, 0x25, col);
     ((WgtVirt91C0 *)obj)->v84(1, 0x26, col);
 
-    ((paf::View *)D_00061DFC)->PageOpen((const char *)&D_0005C15C, 0, 0);
+    D_00061DFC->PageOpen((const char *)&D_0005C15C, 0, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
@@ -2667,7 +2659,7 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
         }
     } else {
         if (D_00061E3C != 0) {
-            ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+            D_00061E3C->HideDelete();
             D_00061E3C = 0;
         }
         switch (arg1[2] & 0xFF) {
@@ -2690,7 +2682,7 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
             func_0000F394();
             break;
         case 0x1C:
-            ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C15C);
+            D_00061DFC->PageActivate((char const *) &D_0005C15C);
             func_00003068((s32) &D_0005C15C);
             break;
         case 0x1E:
@@ -2797,9 +2789,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
 
 
 void func_000099AC(void) {
-    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C2B8));
-    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C15C));
-    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C2C8));
+    D_00061DFC->paf::View::PageClose((char const*) (&D_0005C2B8));
+    D_00061DFC->paf::View::PageClose((char const*) (&D_0005C15C));
+    D_00061DFC->paf::View::PageClose((char const*) (&D_0005C2C8));
     D_00061E3C = 0;
     D_00061E48 = 0;
 }
@@ -2841,7 +2833,7 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, paf::PhEvent *ev_raw, void *a2)
 extern "C" void func_00009ABC(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
     s32 temp_v0 = func_0001D94C(D_00061E1C);
     if (temp_v0 != 0) {
-        func_00004200(D_00061E48, temp_v0);
+        func_00004200((s32)D_00061E48, temp_v0);
     }
     if (D_00061E31 != 0) {
         func_0000B608();
@@ -2926,7 +2918,7 @@ extern "C" void func_0000A3A8(paf::PhWidget * arg0, paf::PhEvent *arg1) {
     const float t = 200.0f;
     if (!((arg1->unk8 >> 8) & 0x80)) {
         arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C2B8);
+        D_00061DFC->PageActivate((char const *) &D_0005C2B8);
     }
 }
 
@@ -2955,7 +2947,7 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         return;
     }
     if (D_00061E3C != 0) {
-        ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+        D_00061E3C->HideDelete();
         D_00061E3C = 0;
     }
     switch (ev->f8 & 0xFF) {
@@ -3126,14 +3118,14 @@ void func_00011178(void);
 }
 
 extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    if ((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80) {
+    if ((arg1->unk8 >> 8) & 0x80) {
         if (D_00061E2C != 0) {
             D_00061E2C = 0;
         }
         return;
     }
     if (D_00061E3C != 0) {
-        ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+        D_00061E3C->HideDelete();
         D_00061E3C = 0;
     }
     const char *name = M2C_FIELD(arg0, const char **, 4);
@@ -3173,8 +3165,8 @@ extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     } else if (sce_paf_private_strcmp(name, D_0005AD78) == 0) {
         func_000110CC();
     } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
-        ((paf::View *) D_00061DFC)->PageOpen((const char *) &D_0005C2C8, 0, 0);
-        ((paf::View *) D_00061DFC)->PageActivate((const char *) &D_0005C2C8);
+        D_00061DFC->PageOpen((const char *) &D_0005C2C8, 0, 0);
+        D_00061DFC->PageActivate((const char *) &D_0005C2C8);
     }
 }
 #else
@@ -3235,7 +3227,7 @@ extern "C" void func_0000AA40(paf::PhWidget *arg0) {
             idx = 14;
         }
         const char *child = D_00061394[idx];
-        w = (paf::PhWidget *) ((paf::PhWidget *)arg0)->unk1D0->FindChild(child, 0);
+        w = (paf::PhWidget *) arg0->unk1D0->FindChild(child, 0);
     }
     w->SetFocus(0, false);
     D_00061E0C = (s32) arg0;
@@ -3280,7 +3272,7 @@ extern "C" void func_0000AC70(paf::PhWidget *arg0) {
     } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
         msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C658, -1);
     }
-    paf::PhWidget *txt = (paf::PhWidget *) ((paf::PhWidget *)arg0)->unk1D0->FindChild(D_0005C4D4, 0);
+    paf::PhWidget *txt = (paf::PhWidget *) arg0->unk1D0->FindChild(D_0005C4D4, 0);
     {
         Str3600 s((const char *) msg);
         txt->vfuncB0(&s, 0);
@@ -3311,7 +3303,7 @@ extern "C" void func_0000B014(paf::PhWidget *arg0) {
     float d = 200.0f;
     arg0->SetAnim(0x1000003, d, d, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00061DFC)->GetTexture(D_0005C670);
+        paf::SurfaceRCPtr<paf::Surface> tex = D_00061DFC->GetTexture(D_0005C670);
         const u16 *msg = scePaf_BB3CBD19((paf::View *) D_00061DFC, D_0005C684, -1);
         sceVshCommonGui_D4353F96(&tex, msg, 0);
     }
@@ -3331,7 +3323,7 @@ extern "C" void func_0000B134(paf::PhWidget * arg0, paf::PhEvent *arg1, s32 arg2
     if (!((arg1->unk8 >> 8) & 0x80)) {
         arg0->SetTimeout(4, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, (void *) arg2);
         arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C15C);
+        D_00061DFC->PageActivate((char const *) &D_0005C15C);
         func_00003068((s32) &D_0005C2B8);
         func_00003068((s32) &D_0005C15C);
         if (func_00015BAC(D_00061E34, D_00061E20, 1) > 0) {
@@ -3356,7 +3348,7 @@ extern "C" void func_0000B29C(paf::PhWidget *arg0) {
 }
 
 void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((paf::View *) D_00061DFC)->paf::View::PageClose((void *) arg3);
+    D_00061DFC->paf::View::PageClose((void *) arg3);
 }
 
 #if FW_VERSION == 100
@@ -3393,16 +3385,16 @@ extern "C" {
 extern s32 D_00061358;
 }
 extern "C" void func_0000B3CC(void) {
-    paf::PhWidget *root = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((void *) ((paf::View *) D_00061DFC)->GetTopPage());
+    paf::PhWidget *root = (paf::PhWidget *) D_00061DFC->PageRoot((void *) D_00061DFC->GetTopPage());
     vsh::OptionMenu::Close((paf::View *) D_00061DFC, root->name, D_0005B8AC);
-    paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
-    ((paf::PhXmList *)(list))->FocusIn(0.0f);
-    ((paf::PhXmList *)(list))->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
-    ((paf::PhXmList *)(list))->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
-    ((paf::PhXmList *)(list))->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+    paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+    list->FocusIn(0.0f);
+    list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+    list->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
+    list->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
     list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
     if (D_000613D0 > 0) {
-        list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
         list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
         D_00061E08->fn18(4);
     } else {
@@ -3439,19 +3431,19 @@ extern "C" void func_0000B608(void) {
         func_0000166C((void *) D_00061E1C);
     }
     ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
-    ((paf::PhWidget *) D_00061E48)->KillTimerCB(0x3000000);
-    ((paf::PhWidget *) D_00061E48)->KillTimerCB(1);
-    ((paf::PhWidget *) D_00061E48)->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+    D_00061E48->KillTimerCB(0x3000000);
+    D_00061E48->KillTimerCB(1);
+    D_00061E48->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
     func_000030DC((s32) &D_0005C15C);
     func_000030DC((s32) &D_0005C2C8);
     if (D_00061E2F) {
-        ((paf::View *) D_00061E00)->PlaySound((const char *) &D_0005BD48);
+        D_00061E00->PlaySound((const char *) &D_0005BD48);
         func_0000F394();
     } else {
         ((void (**)(s32, s32, float)) D_00061E08)[8](2, 1, 99.9f);
         ((void (**)(s32, s32, float)) D_00061E08)[8](2, 0, 99.9f);
         for (s32 i = 0; i <= D_000613D0; i++) {
-            func_0000370C(WIDGET_CAST_B608(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(i + 1)));
+            func_0000370C(WIDGET_CAST_B608(paf::PhXmList, D_00061E44->GetChild(i + 1)));
         }
     }
     D_000613D8 = 5;
@@ -3491,7 +3483,7 @@ extern "C" void func_0000B7E8(s32 arg0) {
         D_00061E2F = 0;
         func_0001C44C((void *) D_00061E1C);
         float t = 200.0f;
-        ((paf::PhWidget *) D_00061E48)->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        D_00061E48->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         func_000030DC((s32) &D_0005C15C);
         func_000030DC((s32) &D_0005C2C8);
         vsh::ShowButtonNavigation_Back(false);
@@ -3507,21 +3499,21 @@ extern "C" void func_0000B7E8(s32 arg0) {
         func_000046B8();
         func_00006764();
         func_000063C4();
-        void *top = (void *) ((paf::View *) D_00061DFC)->GetTopPage();
-        paf::PhWidget *root = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot(top);
+        void *top = (void *) D_00061DFC->GetTopPage();
+        paf::PhWidget *root = (paf::PhWidget *) D_00061DFC->PageRoot(top);
         if ((paf::PhWidget *) D_00061E44 != root) {
             vsh::OptionMenu::Close((paf::View *) D_00061DFC, root->name, NULL);
             void *p1c8 = *(void **) ((u8 *) D_00061DFC + 0x1C8);
-            paf::PhWidget *r2 = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot(p1c8);
+            paf::PhWidget *r2 = (paf::PhWidget *) D_00061DFC->PageRoot(p1c8);
             if (root != r2) {
                 r2->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0000B2E0, p1c8);
                 r2->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
             }
         }
         for (s32 i = 0; i <= D_000613D0; i++) {
-            paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(i + 1));
-            ((paf::PhXmList *)(list))->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
-            ((paf::PhXmList *)(list))->FocusOut(200.0f);
+            paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(i + 1));
+            list->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+            list->FocusOut(200.0f);
             list->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
         }
         func_0000BBE4();
@@ -3852,7 +3844,7 @@ extern "C" void func_0000BDF4(s32 item_, paf::PhXmList *list_, s32 idx) {
     list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
     list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
     if (func_0001415C((s32)item) != 0) {
-        ((paf::PhXmList *)(list_))->AnimIconPlay(idx, 0.5f);
+        list_->AnimIconPlay(idx, 0.5f);
     } else {
         list_->AnimIconStop(idx);
     }
@@ -3971,7 +3963,7 @@ extern "C" void func_0000C63C(s32 item, paf::PhXmList *list_, s32 idx) {
     list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
     list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
     if (func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
-        ((paf::PhXmList *)(list_))->AnimIconPlay(idx, 0.5f);
+        list_->AnimIconPlay(idx, 0.5f);
     } else {
         list_->AnimIconStop(idx);
     }
@@ -4015,7 +4007,7 @@ void func_00009CDC(void *);
 extern "C" void func_0000D0C8(s32 item, WgtVirtC63C *icon, s32 trackNum) {
     WStrC63C str;
     paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)NULL);
-    WgtVirtC63C *text = (WgtVirtC63C *)((paf::PhWidget *)D_00061E48)->FindChild(D_0005C140, 0);
+    WgtVirtC63C *text = (WgtVirtC63C *)D_00061E48->FindChild(D_0005C140, 0);
 
     icon->v7C(7, 0x19, 0);
     icon->v7C(0xE, 0x19, 0);
@@ -4489,7 +4481,7 @@ extern "C" void func_0000F150(s32 item) {
     sce_paf_private_swprintf(buf2, 5, D_000021F8, total);
     const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C798, -1);
     sub = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf1, (const wchar_t *) buf2, 0, 0, 0, 0, 0, 0, 0);
-    paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00061DFC)->GetTexture(D_0005C7A8);
+    paf::SurfaceRCPtr<paf::Surface> tex = D_00061DFC->GetTexture(D_0005C7A8);
     sceVshCommonGui_D4353F96(&tex, (title != (const u16 *) D_000021EC) ? title.buf : (const u16 *) D_00061F94, (s32) sub.buf);
 }
 #else
@@ -4530,21 +4522,21 @@ extern "C" void func_000101A8(void) {
     func_00006764();
     func_000063C4();
     if (D_000613D0 > 0) {
-        paf::PhXmList *prev = WIDGET_CAST_101A8(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0));
+        paf::PhXmList *prev = WIDGET_CAST_101A8(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
         prev->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
     }
     paf::PhXmList *playerList = NULL;
     if (D_000613D0 >= 0) {
-        paf::PhXmList *list = WIDGET_CAST_101A8(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
+        paf::PhXmList *list = WIDGET_CAST_101A8(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
         func_00003600(list);
-        ((paf::PhXmList *)(list))->FocusOut(200.0f);
+        list->FocusOut(200.0f);
         if (((MusicMainObj *)list)->unk330 >= 2 || func_000166C4(D_00061E34, D_00061E14) > 0) {
             s32 focus = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
             void *item = (void *)func_00016850(D_00061E34, D_00061E14, focus);
             if (*(s32 *)((u8 *)item + 4) == 2 && func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
-                ((paf::PhXmList *)(list))->PlayerStart(200.0f);
-                ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
-                ((paf::PhXmList *)(list))->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
+                list->PlayerStart(200.0f);
+                list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+                list->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
                 list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
                 if (func_00013EA0((s32)item) == 0) {
                     paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
@@ -4552,7 +4544,7 @@ extern "C" void func_000101A8(void) {
                     bool hasSurf = (surf.ptr != NULL);
                     if (hasSurf) {
                         Surf101A8 *sp = (Surf101A8 *)surf.ptr;
-                        ((paf::PhXmList *)(list))->IconSize(focus, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+                        list->IconSize(focus, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
                     }
                 }
                 playerList = list;
@@ -4568,9 +4560,9 @@ extern "C" void func_000101A8(void) {
     ((Ops101A8 *)D_00061E08)->fn18(0xB);
     ((Ops101A8 *)D_00061E08)->fn20(2, 1, 99.9f);
     ((Ops101A8 *)D_00061E08)->fn20(2, 0, 99.9f);
-    ((paf::View *)D_00061DFC)->PageOpen((const char *)&D_0005C2B8, 0, 0);
-    ((paf::View *)D_00061DFC)->PageActivate((const char *)&D_0005C2B8);
-    paf::PhWidget *panel = ((paf::PhWidget *)D_00061E48)->FindChild((const char *)D_0005C0C4, 0);
+    D_00061DFC->PageOpen((const char *)&D_0005C2B8, 0, 0);
+    D_00061DFC->PageActivate((const char *)&D_0005C2B8);
+    paf::PhWidget *panel = D_00061E48->FindChild((const char *)D_0005C0C4, 0);
     panel->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     paf::PhWidget *w1 = panel->FindChild((const char *)&D_0005C2D8, 0);
     M2C_FIELD(w1, u8 *, 0x1FE) = 1;
@@ -4580,10 +4572,10 @@ extern "C" void func_000101A8(void) {
     M2C_FIELD(w2, u8 *, 0x1FE) = 0;
     M2C_FIELD(w2, u8 *, 0x1FF) = 0;
     w2->UpdateCameras();
-    ((paf::PhWidget *)D_00061E48)->KillTimerCB(2);
-    ((paf::PhWidget *)((paf::PhWidget *)D_00061E48)->FindChild((const char *)D_0005C0DC, 0))->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    D_00061E48->KillTimerCB(2);
+    ((paf::PhWidget *)D_00061E48->FindChild((const char *)D_0005C0DC, 0))->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     void *curItem = (void *)func_00016774(D_00061E34, D_00061E20, D_00061E24);
-    paf::PhXmItem *xmItem = WIDGET_CAST_101A8(paf::PhXmItem, ((paf::PhWidget *)D_00061E48)->FindChild((const char *)D_0005C124, 0));
+    paf::PhXmItem *xmItem = WIDGET_CAST_101A8(paf::PhXmItem, D_00061E48->FindChild((const char *)D_0005C124, 0));
     ((void (*)(void *, s32, float))(*(void ***)xmItem)[0x54 / 4])(xmItem, 1, 0.0f);
     xmItem->KillTimerCB(0x1000003);
     if (playerList != NULL) {
@@ -4592,7 +4584,7 @@ extern "C" void func_000101A8(void) {
         xmItem->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
     func_0000D0C8((s32)curItem, (WgtVirtC63C *)xmItem, D_00061E24 + 1);
-    ((paf::PhXmItem *)xmItem)->PlayerStart(200.0f, 0.0f);
+    xmItem->PlayerStart(200.0f, 0.0f);
     if (D_00061E20 != D_00061E14) {
         func_0000BC90(D_00061E20);
     }
@@ -4615,15 +4607,15 @@ extern "C" void func_000108B4(void) {
     D_000613D0++;
     s32 count = func_000166C4(D_00061E34, D_00061E14);
     s32 cur = func_00017AEC(D_00061E34, D_00061E14);
-    paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
     if (D_000613D0 > 0) {
-        paf::PhXmList *prev = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        paf::PhXmList *prev = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
         func_00003600(prev);
         prev->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
-        ((paf::PhXmList *)(prev))->SelectIn(200.0f, 48.0f, 6.0f);
-        ((paf::PhXmList *)(prev))->AnimIconStop(D_00061E18);
+        prev->SelectIn(200.0f, 48.0f, 6.0f);
+        prev->AnimIconStop(D_00061E18);
         if (D_000613D0 >= 2) {
-            paf::PhWidget *prev2 = ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 - 1);
+            paf::PhWidget *prev2 = D_00061E44->GetChild(D_000613D0 - 1);
             prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos2);
         } else {
             D_00061E08->fn18(4);
@@ -4635,11 +4627,11 @@ extern "C" void func_000108B4(void) {
         s32 item = func_00016850(D_00061E34, D_00061E14, cur);
         list->SetTimeout(0, 1000.0f, func_00005894, (void *) item);
     }
-    ((paf::PhXmList *)(list))->SetItemNum(count > 1 ? count : 1);
+    list->SetItemNum(count > 1 ? count : 1);
     if (cur > 0) {
-        ((paf::PhXmList *)(list))->Redraw(cur);
+        list->Redraw(cur);
     }
-    ((paf::PhXmList *)(list))->FocusIn(0.0f);
+    list->FocusIn(0.0f);
     ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
     list->SetPos(D_00061D20[D_000613D0].pos3);
     list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
@@ -4754,17 +4746,17 @@ extern "C" s32 func_00010C84(void) {
             if (total != 0) {
                 frac = ((float) p.f4 / 1000.0f) / (float) total;
             }
-            paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
-            paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
+            paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+            paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C0F4, 0));
             ((paf::PhProgress *)prog)->SetValue(frac);
             ((paf::PhSpin *)spin)->SetSelected(p.f4 / 1000);
-            spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
+            spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C10C, 0));
             ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
             if (info != 0) {
                 info->v4();
             }
         }
-        ((paf::PhWidget *) D_00061E48)->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000011A0, 0);
+        D_00061E48->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000011A0, 0);
     } else {
         func_0001C410((void *) D_00061E1C);
     }
@@ -4822,7 +4814,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C840);
 
 extern "C" void func_00011228(s32 arg0) {
     void **temp_v0;
-    temp_v0 = ((void **) ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C7E4), 0));
+    temp_v0 = ((void **) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C7E4), 0));
     if ((u8) arg0 != 0) {
         ((MusicMainObj *)temp_v0)->unk1FE = 0;
         ((MusicMainObj *)temp_v0)->unk1FF = 0;
@@ -4838,9 +4830,9 @@ extern M2C_UNK D_0005C804;
 extern M2C_UNK D_0005C820;
 extern M2C_UNK D_0005C840;
 extern "C" void func_00011290(s32 arg0) {
-    void **a = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
-    void **b = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
-    void **c = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C840), 0);
+    void **a = D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
+    void **b = D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
+    void **c = D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C840), 0);
     ((MusicMainObj *)a)->unk1FE = 0;
     ((MusicMainObj *)a)->unk1FF = 0;
     ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
@@ -4914,8 +4906,8 @@ extern char D_0005C874[];
 extern char D_0005C890[];
 }
 extern "C" void func_000113E8(s32 arg0) {
-    paf::PhWidget *w1 = ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C874, 0);
-    paf::PhWidget *w2 = ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C890, 0);
+    paf::PhWidget *w1 = D_00061E48->FindChild(D_0005C874, 0);
+    paf::PhWidget *w2 = D_00061E48->FindChild(D_0005C890, 0);
     w1->unk1FE = 0;
     w1->unk1FF = 0;
     w1->UpdateCameras();
@@ -4980,7 +4972,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
             s32 first = 1;
             s32 saved = D_00061E14;
             for (s32 i = D_000613D0; i >= 0; i--) {
-                paf::PhXmList *list = WCAST_47AC(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(i + 1));
+                paf::PhXmList *list = WCAST_47AC(paf::PhXmList, D_00061E44->GetChild(i + 1));
                 if (first && func_0001415C(D_00061E14) != 0) {
                     func_00003784((paf::PhXmList *)list);
                     first = 0;
@@ -4997,7 +4989,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
         return 0;
     }
     if (D_00061E2F != 0) {
-        paf::PhWidget *xm = WCAST_10C84(paf::PhXmItem::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C124, 0));
+        paf::PhWidget *xm = WCAST_10C84(paf::PhXmItem::WidgetType, D_00061E48->FindChild(D_0005C124, 0));
         func_0000D0C8(item, (WgtVirtC63C *)xm, D_00061E24 + 1);
         ((paf::PhXmItem *)xm)->PlayerStart(0.0f, 0.0f);
         if (D_00061E2D != 0 && D_00061E30 == 0) {
@@ -5012,8 +5004,8 @@ extern "C" s32 func_00011558(Param10C84 p) {
         if (total != 0) {
             frac = ((float) p.f4 / 1000.0f) / (float) total;
         }
-        paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
-        paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
+        paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+        paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C0F4, 0));
         if (D_000613D8 == 2 && p.f4 == 0) {
             ((paf::PhProgress *)prog)->SetValue(1.0f);
             ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
@@ -5021,7 +5013,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
             ((paf::PhProgress *)prog)->SetValue(frac);
             ((paf::PhSpin *)spin)->SetSelected(p.f4 / 1000);
         }
-        spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
+        spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C10C, 0));
         ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
         if (info != 0) {
             info->v4();
@@ -5048,11 +5040,11 @@ extern M2C_UNK D_0005C994;
 extern "C" s32 func_00011A74(s32 arg0) {
     const char *a = 0;
     const char *b = 0;
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((char const *) &D_0005C2F0, 0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061E48->FindChild((char const *) &D_0005C2F0, 0);
     ((MusicMainObj *)w)->unk1FE = 0;
     ((MusicMainObj *)w)->unk1FF = 0;
     w->UpdateCameras();
-    ((paf::PhWidget *) D_00061E48)->KillTimerCB(2);
+    D_00061E48->KillTimerCB(2);
     D_000613D8 = arg0;
     switch (arg0) {
     case 0:
@@ -5072,8 +5064,8 @@ extern "C" s32 func_00011A74(s32 arg0) {
         b = (const char *) &D_0005C94C;
         const char *nm = (const char *) &D_0005C7BC;
         paf::PhWidget *p;
-        if ((paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild(nm, 0) != 0 && (w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild(nm, 0))->vIsInherit(paf::PhProgress::WidgetType())) {
-            p = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild(nm, 0);
+        if ((paf::PhWidget *) D_00061E48->FindChild(nm, 0) != 0 && (w = (paf::PhWidget *) D_00061E48->FindChild(nm, 0))->vIsInherit(paf::PhProgress::WidgetType())) {
+            p = (paf::PhWidget *) D_00061E48->FindChild(nm, 0);
         } else {
             p = 0;
         }
@@ -5086,13 +5078,13 @@ extern "C" s32 func_00011A74(s32 arg0) {
         b = (const char *) &D_0005C994;
         break;
     }
-    paf::PhWidget *c = w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((char const *) &D_0005C2D8, 0);
+    paf::PhWidget *c = w = (paf::PhWidget *) D_00061E48->FindChild((char const *) &D_0005C2D8, 0);
     {
-        paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *) D_00061DFC)->GetTexture(a);
+        paf::SurfaceRCPtr<paf::Surface> t = D_00061DFC->GetTexture(a);
         c->SetTexture(t, 1);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *) D_00061DFC)->GetTexture(b);
+        paf::SurfaceRCPtr<paf::Surface> t = D_00061DFC->GetTexture(b);
         c->SetTexture(t, 3);
     }
     ((MusicMainObj *)c)->unk1FE = 1;
@@ -5195,7 +5187,7 @@ extern char D_0005CA08[];
 }
 
 extern "C" s32 func_00011FE4(s32 arg0) {
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C2D8, 0);
+    paf::PhWidget *w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2D8, 0);
     *((u8 *) w + 0x1FE) = 0;
     *((u8 *) w + 0x1FF) = 0;
     w->UpdateCameras();
@@ -5211,7 +5203,7 @@ extern "C" s32 func_00011FE4(s32 arg0) {
         tex2 = D_0005C9EC;
         break;
     }
-    w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C2F0, 0);
+    w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2F0, 0);
     {
         paf::SurfaceRCPtr<paf::Surface> sp = ((const paf::View *) D_00061DFC)->GetTexture(tex1);
         typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
@@ -5225,7 +5217,7 @@ extern "C" s32 func_00011FE4(s32 arg0) {
     *((u8 *) w + 0x1FE) = 1;
     *((u8 *) w + 0x1FF) = 1;
     w->UpdateCameras();
-    ((paf::PhWidget *) D_00061E48)->SetTimeout(2, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_00009B40, 0);
+    D_00061E48->SetTimeout(2, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_00009B40, 0);
     return 0;
 }
 #else

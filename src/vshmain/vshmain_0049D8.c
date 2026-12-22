@@ -1385,13 +1385,13 @@ s32 func_0000E934(u32 argsize, void *argp) {
     func_0000E884();
     D_0003087C = 1;
     do {
-        ((paf::Framework *) D_0001A98C)->Begin(1);
+        D_0001A98C->Begin(1);
         sce_paf_private_mtrim();
         sce_paf_private_mtrim2();
-        ((paf::Framework *) D_0001A98C)->Run(1);
+        D_0001A98C->Run(1);
         func_00002C28();
         sceKernelCheckCallback();
-        ((paf::Framework *) D_0001A98C)->End(1);
+        D_0001A98C->End(1);
     } while (D_0003087C != 0);
     func_00005864();
     func_00005504();

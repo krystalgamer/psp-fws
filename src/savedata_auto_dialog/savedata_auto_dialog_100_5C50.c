@@ -269,7 +269,7 @@ extern "C" void func_00006360(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = o->unk20;
     o->unk38 = l;
-    func_0000F76C(t, ((paf::PhXmList *)l)->unk334);
+    func_0000F76C(t, l->unk334);
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetItemNum(0);
     paf::PhXmList *y = o->unk38;
@@ -443,7 +443,7 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
     }
     paf::PhXmList *l = o->unk38;
     Class_00020098Ex *t = (Class_00020098Ex *) o->unk20;
-    func_00002888(o, func_0000FC80(t, ((paf::PhXmList *)l)->itemCount != 0 ? ((paf::PhXmList *)l)->curIndex : -1));
+    func_00002888(o, func_0000FC80(t, l->itemCount != 0 ? l->curIndex : -1));
     paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
     if (page != 0) {
         page->KillTimerCB(0xCA);
@@ -653,7 +653,7 @@ void func_00007224(paf::PhWidget * h, paf::PhTimer * a, int b, SuPageCtx *o) {
             register void *w __asm__("$6") = o->pageMgr;
             (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
             func_000059E4(o->pageMgr);
-            ((paf::PhWidget *) h)->KillTimerCB(0x32);
+            h->KillTimerCB(0x32);
         }
     }
 }

@@ -2662,16 +2662,16 @@ s32 func_0000D964(LFlashDev *dev) {
     return 0;
 }
 
-void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2) {
+void func_0000D9E0(RebootPart *arg0, s32 arg1, u8 * arg2) {
     s32 temp_v1;
     u8 temp_a5;
     u8 temp_a6;
 
-    temp_v1 = ((RebootPart *)arg0)->secSize;
-    memcpy(((RebootPart *)arg0)->buf + (arg1 * temp_v1), arg2, temp_v1);
+    temp_v1 = arg0->secSize;
+    memcpy(arg0->buf + (arg1 * temp_v1), arg2, temp_v1);
     if (arg1 == 0) {
         temp_a5 = *arg2;
-        temp_a6 = *((RebootPart *)arg0)->buf;
+        temp_a6 = *arg0->buf;
         if (temp_a6 != temp_a5) {
             Kprintf("lflash.c:%s:buffer[0] = 0x%02x, data=0x%02x\n", "LFlashBlockBufferWritePage", temp_a6, temp_a5);
         }
@@ -3336,15 +3336,15 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016A30);
 
 extern char D_00016A30[];
 
-s32 df_dclose(void *arg0) {
-    Kprintf(D_00016A30, "df_dclose", **((RebootPart *)arg0)->iob);
+s32 df_dclose(RebootPart *arg0) {
+    Kprintf(D_00016A30, "df_dclose", **arg0->iob);
     return 0x8001B000;
 }
 
 extern char D_00016A30[];
 
-s32 df_dread(void *arg0) {
-    Kprintf(D_00016A30, "df_dread", **((RebootPart *)arg0)->iob);
+s32 df_dread(RebootPart *arg0) {
+    Kprintf(D_00016A30, "df_dread", **arg0->iob);
     return 0x8001B000;
 }
 

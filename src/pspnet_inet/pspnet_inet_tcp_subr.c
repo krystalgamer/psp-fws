@@ -3997,14 +3997,14 @@ void func_000277E0(struct sppp *sp) {
 }
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_00029330(void *arg0) {
+s32 func_00029330(InetObj *arg0) {
     s32 temp_a0;
     s32 var_s1;
 
     var_s1 = 0;
     temp_a0 = _sce_pspnet_spllock();
-    if (((InetObj *)arg0)->unk130 == 0) {
-        var_s1 = ((InetObj *)arg0)->unkD4 == 0;
+    if (arg0->unk130 == 0) {
+        var_s1 = arg0->unkD4 == 0;
     }
     _sce_pspnet_splunlock(temp_a0);
     return var_s1;
@@ -4012,13 +4012,13 @@ s32 func_00029330(void *arg0) {
 #endif
 
 #if FW_VERSION < 151
-s32 func_00029330(void *arg0) {
+s32 func_00029330(InetObj *arg0) {
     s32 temp_a0;
     s32 var_s1;
 
     var_s1 = 0;
     temp_a0 = _sce_pspnet_spllock();
-    if ((((InetObj *)arg0)->unk130 == 0) && (((InetObj *)arg0)->unkD4 == 0)) {
+    if ((arg0->unk130 == 0) && (arg0->unkD4 == 0)) {
         var_s1 = 1;
     }
     _sce_pspnet_splunlock(temp_a0);
@@ -4495,8 +4495,8 @@ void sppp_ipcp_tlu(struct sppp *sp) {
     }
 }
 
-void func_00028758(void *arg0) {
-    ((InetObj *)arg0)->unk270 = (s32) (((InetObj *)arg0)->unk270 & ~0x10);
+void func_00028758(InetObj *arg0) {
+    arg0->unk270 = (s32) (arg0->unk270 & ~0x10);
 }
 
 #if FW_VERSION < 282
@@ -4509,8 +4509,8 @@ void func_00028768(struct Unk_func_00028768_0 *arg0) {
 }
 #endif
 
-void func_00028778(void *arg0) {
-    ((InetObj *)arg0)->unk254 = (s32) (((InetObj *)arg0)->unk254 & ~2);
+void func_00028778(InetObj *arg0) {
+    arg0->unk254 = (s32) (arg0->unk254 & ~2);
 }
 
 #if FW_VERSION == 103
@@ -4546,16 +4546,16 @@ void sppp_pap_open(struct sppp *arg0) {
 #endif
 
 #if FW_VERSION >= 103
-void func_000287F4(void *arg0) {
-    if (((InetObj *)arg0)->unk188 != 2) {
+void func_000287F4(InetObj *arg0) {
+    if (arg0->unk188 != 2) {
         sppp_cp_change_state(&pap, arg0, STATE_CLOSED);
     }
-    _sce_pspnet_callout_stop(arg0 + 0x1FC);
-    ((InetObj *)arg0)->unk254 = (s32) (((InetObj *)arg0)->unk254 & ~4);
+    _sce_pspnet_callout_stop(((u8 *)arg0) + 0x1FC);
+    arg0->unk254 = (s32) (arg0->unk254 & ~4);
 }
 #else
-void func_000287F4(void *arg0) {
-    if (((InetObj *)arg0)->unk188 != 2) {
+void func_000287F4(InetObj *arg0) {
+    if (arg0->unk188 != 2) {
         sppp_cp_change_state(&pap, arg0, STATE_CLOSED);
     }
 }
@@ -4609,24 +4609,24 @@ void sppp_pap_scr(struct sppp *sp) {
 }
 
 #if FW_VERSION == 103
-void func_0002A50C(void *arg0) {
-    ((InetObj *)arg0)->unk254 = (s32) (((InetObj *)arg0)->unk254 | 8);
+void func_0002A50C(InetObj *arg0) {
+    arg0->unk254 = (s32) (arg0->unk254 | 8);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0002A538(void *arg0) {
-    ((InetObj *)arg0)->unk254 = (s32) (((InetObj *)arg0)->unk254 | 8);
+void func_0002A538(InetObj *arg0) {
+    arg0->unk254 = (s32) (arg0->unk254 | 8);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
-void func_0002A548(void *arg0) {
-    if (((InetObj *)arg0)->unk18C != 2) {
+void func_0002A548(InetObj *arg0) {
+    if (arg0->unk18C != 2) {
         sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
     }
-    _sce_pspnet_callout_stop(arg0 + 0x220);
-    ((InetObj *)arg0)->unk254 = (s32) (((InetObj *)arg0)->unk254 & ~8);
+    _sce_pspnet_callout_stop(((u8 *)arg0) + 0x220);
+    arg0->unk254 = (s32) (arg0->unk254 & ~8);
 }
 #endif
 
@@ -4639,18 +4639,18 @@ void func_000289B0(struct Unk_func_000289B0_0 *arg0) {
     arg0->unk254 = (s32) (arg0->unk254 | 8);
 }
 
-void func_000289C0(void *arg0) {
-    if (((InetObj *)arg0)->unk18C != 2) {
+void func_000289C0(InetObj *arg0) {
+    if (arg0->unk18C != 2) {
         sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
     }
-    _sce_pspnet_callout_stop(arg0 + 0x220);
-    ((InetObj *)arg0)->unk254 = (s32) (((InetObj *)arg0)->unk254 & ~8);
+    _sce_pspnet_callout_stop(((u8 *)arg0) + 0x220);
+    arg0->unk254 = (s32) (arg0->unk254 & ~8);
 }
 #endif
 
 #if FW_VERSION < 103
-void func_000289C0(void *arg0) {
-    if (((InetObj *)arg0)->unk18C != 2) {
+void func_000289C0(InetObj *arg0) {
+    if (arg0->unk18C != 2) {
         sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
     }
 }
@@ -5239,12 +5239,12 @@ void func_0002BD24(struct sppp *sp)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_0002BDB4(void *arg0) {
-    if (((InetObj *)arg0)->unk4BC < 3) {
+void func_0002BDB4(InetObj *arg0) {
+    if (arg0->unk4BC < 3) {
 
     } else {
-        ((InetObj *)arg0)->unk4BC = 4;
-        _sce_pspnet_callout_reset(arg0 + 0x4D8, 2, &func_00029280, arg0);
+        arg0->unk4BC = 4;
+        _sce_pspnet_callout_reset(((u8 *)arg0) + 0x4D8, 2, &func_00029280, arg0);
     }
 }
 #endif

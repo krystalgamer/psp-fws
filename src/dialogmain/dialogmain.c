@@ -1857,28 +1857,28 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00003150);
 #if FW_VERSION >= 350
 void func_00003660(struct Unk_func_00003660_0 *arg0) {
     if (arg0 != NULL) {
-        arg0->unk98 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unk9C = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkA0 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkA4 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkA8 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D84)));
-        arg0->unkAC = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkB0 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkB4 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkB8 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkBC = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkC0 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkC4 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkC8 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkCC = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkD0 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkD4 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkD8 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkDC = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkE0 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkE4 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkE8 = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkEC = ((s32) ((paf::View *) (D_00008240))->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unk98 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unk9C = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkA0 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkA4 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkA8 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D84)));
+        arg0->unkAC = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkB0 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkB4 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkB8 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkBC = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkC0 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkC4 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkC8 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkCC = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkD0 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkD4 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkD8 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkDC = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkE0 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkE4 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkE8 = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkEC = ((s32) D_00008240->paf::View::GetSound((char const*) (&D_00008D78)));
     }
 }
 #endif
@@ -1886,28 +1886,28 @@ void func_00003660(struct Unk_func_00003660_0 *arg0) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00003660(struct Unk_func_00003660_0 *arg0) {
     if (arg0 != NULL) {
-        arg0->unk98 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unk9C = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkA0 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkA4 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkA8 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D84)));
-        arg0->unkAC = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkB0 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkB4 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkB8 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkBC = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkC0 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkC4 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkC8 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkCC = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkD0 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkD4 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkD8 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkDC = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkE0 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->unkE4 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->unkE8 = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->unkEC = ((s32) ((paf::View *) (D_0000A280))->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unk98 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unk9C = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkA0 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkA4 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkA8 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D84)));
+        arg0->unkAC = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkB0 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkB4 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkB8 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkBC = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkC0 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkC4 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkC8 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkCC = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkD0 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkD4 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkD8 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkDC = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkE0 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->unkE4 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->unkE8 = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->unkEC = ((s32) D_0000A280->paf::View::GetSound((char const*) (&D_00008D78)));
     }
 }
 #endif
@@ -1967,7 +1967,7 @@ s32 *func_0000385C(s32 *arg0) {
     void **temp_v0;
 
     func_0000585C(arg0, 0);
-    temp_v0 = ((void **) ((paf::View *) (D_0000A288))->paf::View::FindWidget((char const*) (&D_000076E8)));
+    temp_v0 = ((void **) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8)));
     if (temp_v0 != NULL) {
         ((DialogWidget *)temp_v0)->vtable->vB0(temp_v0, arg0, 0);
     }
@@ -2001,7 +2001,7 @@ s32 *func_00003FD4(s32 *arg0) {
     struct Unk_vt_func_00003FD4_temp_v0 **temp_v0;
 
     func_000059A0(arg0, 0);
-    temp_v0 = ((void **) ((paf::View *) (D_0000A288))->paf::View::FindWidget((char const*) (&D_00008DC8)));
+    temp_v0 = ((void **) D_0000A288->paf::View::FindWidget((char const*) (&D_00008DC8)));
     if (temp_v0 != NULL) {
         (*temp_v0)->unkB0(temp_v0, arg0, 0);
     }

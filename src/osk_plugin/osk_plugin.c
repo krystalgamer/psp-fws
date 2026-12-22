@@ -1855,11 +1855,11 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005BC4);
 s32 func_000048D8(void) {
     s32 temp_v0;
 
-    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_000118CC), 1, 0);
-    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011ABC), 0, 0);
-    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011AC4), 0, 0);
-    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011AD0), 0, 0);
-    ((paf::View *) (D_0000F140))->paf::View::PageActivate((char const*) (&D_000118CC));
+    D_0000F140->paf::View::PageOpen((char const*) (&D_000118CC), 1, 0);
+    D_0000F140->paf::View::PageOpen((char const*) (&D_00011ABC), 0, 0);
+    D_0000F140->paf::View::PageOpen((char const*) (&D_00011AC4), 0, 0);
+    D_0000F140->paf::View::PageOpen((char const*) (&D_00011AD0), 0, 0);
+    D_0000F140->paf::View::PageActivate((char const*) (&D_000118CC));
     func_000047B8();
     func_000064F0();
     D_0001CBE0 = ((s32) vsh::ShowButtonNavigation_Enter((bool) 0));
@@ -2694,49 +2694,49 @@ void func_000017EC(void) {
     void *temp_v0_7;
     void *temp_v0_8;
 
-    temp_v0 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C08C)));
+    temp_v0 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C08C)));
     if (temp_v0 != NULL) {
         ((paf::PhWidget *)temp_v0)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_2 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C138)));
+    temp_v0_2 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C138)));
     if (temp_v0_2 != NULL) {
         ((paf::PhWidget *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_2)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_3 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C148)));
+    temp_v0_3 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C148)));
     if (temp_v0_3 != NULL) {
         ((paf::PhWidget *)temp_v0_3)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_3)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_3))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_4 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C15C)));
+    temp_v0_4 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C15C)));
     if (temp_v0_4 != NULL) {
         ((paf::PhWidget *)temp_v0_4)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_4)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_4))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_5 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C170)));
+    temp_v0_5 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C170)));
     if (temp_v0_5 != NULL) {
         ((paf::PhWidget *)temp_v0_5)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_5)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_5))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_6 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C188)));
+    temp_v0_6 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C188)));
     if (temp_v0_6 != NULL) {
         ((paf::PhWidget *)temp_v0_6)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_6)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_6))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_7 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C09C)));
+    temp_v0_7 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C09C)));
     if (temp_v0_7 != NULL) {
         ((paf::PhWidget *)temp_v0_7)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_7)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_7))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_8 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C1A0)));
+    temp_v0_8 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_0000C1A0)));
     if (temp_v0_8 != NULL) {
         ((paf::PhWidget *)temp_v0_8)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_8)->unk1FF = 0;
@@ -3344,33 +3344,33 @@ void func_0000338C(void) {
     void *temp_v0_4;
 
     func_00001194();
-    temp_v0 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_000118F4)));
+    temp_v0 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_000118F4)));
     if (temp_v0 != NULL) {
         ((paf::PhWidget *)temp_v0)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_2 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011908)));
+    temp_v0_2 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_00011908)));
     if (temp_v0_2 != NULL) {
         ((paf::PhWidget *)temp_v0_2)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_2)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_3 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011914)));
+    temp_v0_3 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_00011914)));
     if (temp_v0_3 != NULL) {
         ((paf::PhWidget *)temp_v0_3)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_3)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_3))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_4 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011920)));
+    temp_v0_4 = ((M2C_UNK) D_0000F140->paf::View::FindWidget((char const*) (&D_00011920)));
     if (temp_v0_4 != NULL) {
         ((paf::PhWidget *)temp_v0_4)->unk1FE = 0;
         ((paf::PhWidget *)temp_v0_4)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0_4))->paf::PhWidget::UpdateCameras();
     }
-    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011F64), 0, 1);
-    ((paf::View *) (D_0000F140))->paf::View::PageActivate((char const*) (&D_00011F64));
-    ((paf::View *) (D_0000F140))->paf::View::PlaySound((char const*) (&D_000118C0));
+    D_0000F140->paf::View::PageOpen((char const*) (&D_00011F64), 0, 1);
+    D_0000F140->paf::View::PageActivate((char const*) (&D_00011F64));
+    D_0000F140->paf::View::PlaySound((char const*) (&D_000118C0));
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((M2C_UNK) vsh::GetString_Back((Locale) (-1))))));
     ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -3962,7 +3962,7 @@ void func_000048D8(void)
 #if FW_VERSION == 102
 void func_00004998(void) {
     D_0000F170 = 0;
-    ((paf::View *) (D_0000F140))->paf::View::PageClose((char const*) (&D_000120FC));
+    D_0000F140->paf::View::PageClose((char const*) (&D_000120FC));
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_0001044C));
     if (D_0000F164 != 0) {
 
@@ -3996,7 +3996,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005248);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00004998(void) {
     D_00015FA8 = 0;
-    ((paf::View *) (D_0000F140))->paf::View::PageClose((char const*) (&D_000120FC));
+    D_0000F140->paf::View::PageClose((char const*) (&D_000120FC));
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_000160EC));
     if (D_00015F9C != 0) {
 

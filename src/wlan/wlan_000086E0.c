@@ -436,7 +436,7 @@ s32 func_00009678(SceWlanMac *mac, s32 flag) {
 
     if ((mac->status & 1) == 0)
         return -1;
-    if (flag && (s32)((SceWlanMac *)mac)->sc->unk2CC == 0x10000)
+    if (flag && (s32)mac->sc->unk2CC == 0x10000)
         sceKernelDelayThread(1000000);
     cmd.w[0] = 0;
     cmd.w[1] = 0;

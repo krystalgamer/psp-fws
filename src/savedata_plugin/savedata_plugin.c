@@ -1294,7 +1294,7 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = ((SuPageCtx *)(o))->pageMgr;
     ((SuPageCtx *)o)->list = l;
-    func_000102C4(t, (s32) D_00022EE0, ((paf::PhXmList *)l)->unk334);
+    func_000102C4(t, (s32) D_00022EE0, l->unk334);
     ((SuPageCtx *)o)->list->SetItemType(7, 0xFFFF);
     ((SuPageCtx *)o)->list->SetItemNum(0);
     paf::PhXmList *y = ((SuPageCtx *)o)->list;

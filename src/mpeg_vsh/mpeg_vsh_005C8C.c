@@ -801,11 +801,11 @@ s32 func_000061CC(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00007754(void *arg0, s32 arg1) {
+s32 func_00007754(MvRingBuf *arg0, s32 arg1) {
     s32 temp_s1;
 
     func_000079D8(D_00007F04);
-    ((MvRingBuf *)arg0)->unk50 = arg1;
+    arg0->unk50 = arg1;
     temp_s1 = sceVideocodecGetSEI(arg0, 0);
     func_00007A68(D_00007F04);
     return temp_s1;

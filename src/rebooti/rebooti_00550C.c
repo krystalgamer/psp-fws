@@ -2591,16 +2591,16 @@ s32 func_0000C7A4(LFlashDev *dev) {
     return 0;
 }
 
-void func_0000C820(void *arg0, s32 arg1, u8 *arg2) {
+void func_0000C820(RebootPart *arg0, s32 arg1, u8 * arg2) {
     s32 temp_v1;
     u8 temp_a5;
     u8 temp_a6;
 
-    temp_v1 = ((RebootPart *)arg0)->secSize;
-    memcpy(((RebootPart *)arg0)->buf + (arg1 * temp_v1), arg2, temp_v1);
+    temp_v1 = arg0->secSize;
+    memcpy(arg0->buf + (arg1 * temp_v1), arg2, temp_v1);
     if (arg1 == 0) {
         temp_a5 = *arg2;
-        temp_a6 = *((RebootPart *)arg0)->buf;
+        temp_a6 = *arg0->buf;
         if (temp_a6 != temp_a5) {
             Kprintf("lflash.c:%s:buffer[0] = 0x%02x, data=0x%02x\n", "LFlashBlockBufferWritePage", temp_a6, temp_a5);
         }

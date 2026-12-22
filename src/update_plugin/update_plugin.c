@@ -489,7 +489,7 @@ void func_00000320(paf::PhWidget *arg0) {
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_00001DE0, (void*) (0));
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
+    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
     ((UpdWidget *)temp_v0)->vtable->v70(temp_v0, 0xF, 0x20);
 }
 #endif

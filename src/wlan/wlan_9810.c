@@ -1023,14 +1023,13 @@ typedef struct __attribute__((packed)) {
     char mac[6];
 } WlanCmdHdr03;
 
-s32 func_0000F39C(void *dev)
-{
-    SceWlanMlmeBuf *ctx = ((SceWlanMac *)dev)->sync->buf;
+s32 func_0000F39C(SceWlanMac *dev) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr03 *hdr = (WlanCmdHdr03 *)((u8 *)ctx + 4);
     char mac[6];
 
     __builtin_memcpy(mac, D_00013604, 6);
-    sceKernelWaitSema(((SceWlanMac *)dev)->sync->buf->sema, 1, NULL);
+    sceKernelWaitSema(dev->sync->buf->sema, 1, NULL);
     memset(hdr, 0, 0x2C);
     hdr->cmd = 3;
     hdr->len = 0x2C;

@@ -976,7 +976,7 @@ void func_00009A38(void) {
 
 INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00009A68);
 
-void func_00009DA0(void *arg0) {
+void func_00009DA0(SceHttpHdrNode *arg0) {
     void **p = arg0;
 
     if (p[4] != NULL) {
@@ -1025,7 +1025,7 @@ void func_00009E68(SceHttpsUnkGroup *g) {
     }
 }
 
-int func_00009EE0(void *cookie) {
+int func_00009EE0(SceHttpsUnkItem *cookie) {
     SceHttpsUnkGroup *cur = D_0000E0A0;
     SceHttpsUnkGroup *prev = NULL;
     SceHttpsUnkItem *prev_item = NULL;
@@ -1037,7 +1037,7 @@ int func_00009EE0(void *cookie) {
     while (1) {
         if (cur == NULL)
             break;
-        if (func_0000BC98(cur->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]) == 0) {
+        if (func_0000BC98(cur->buf0C, (const char *)cookie->buf[2]) == 0) {
             found = 1;
             break;
         }
@@ -1085,12 +1085,12 @@ set_head:
             goto end;
         }
         memset(g, 0, 0x20);
-        g->buf0C = _sceHttpMallocInternal(func_0000BE38((const char *)((SceHttpsUnkItem *)cookie)->buf[2]) + 1);
+        g->buf0C = _sceHttpMallocInternal(func_0000BE38((const char *)cookie->buf[2]) + 1);
         if (g->buf0C == NULL) {
             ret = 0x80431022;
             goto end;
         }
-        func_0000C0DC(g->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]);
+        func_0000C0DC(g->buf0C, (const char *)cookie->buf[2]);
         g->items = (SceHttpsUnkItem *)cookie;
         g->prev = cur;
         if (prev == NULL) {
@@ -1655,10 +1655,10 @@ void func_000097A4(SceHttpConn *arg0) {
     }
 }
 
-s32 func_0000B598(void *arg0) {
+s32 func_0000B598(SceHttpConnObj *arg0) {
     s32 var_v0;
 
-    var_v0 = SSL_write(((SceHttpConnObj *)arg0)->ssl);
+    var_v0 = SSL_write(arg0->ssl);
     if (var_v0 < 0) {
         var_v0 = 0x80431075;
     }

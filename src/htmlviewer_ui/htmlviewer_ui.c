@@ -859,7 +859,7 @@ void func_00002298(void) {
     s32 temp_a0;
     s32 temp_v0_3;
     struct Unk_ret_func_00003D10 *temp_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
     temp_a0 = temp_v0->unk1B3C;
@@ -883,7 +883,7 @@ void func_00002298(void) {
     s32 temp_a0;
     s32 temp_v0_3;
     struct Unk_ret_func_00003D10 *temp_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
     temp_a0 = ((HvUiCtx *)temp_v0)->unk1B38;
@@ -907,7 +907,7 @@ void func_00002298(void) {
     s32 temp_a0;
     s32 temp_v0_3;
     struct Unk_ret_func_00003D10 *temp_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
     temp_a0 = ((HvUiCtx *)temp_v0)->unk1B34;
@@ -931,7 +931,7 @@ void func_00002298(void) {
     s32 temp_a0;
     s32 temp_v0_3;
     struct Unk_ret_func_00003D10 *temp_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = func_00003D10();
     temp_a0 = ((HvUiCtx *)temp_v0)->unk1B34;
@@ -939,7 +939,7 @@ void func_00002298(void) {
         if ((((HvUiCtx *)temp_v0)->unk1B2C == 0) && (((HvUiCtx *)temp_v0)->unk1B88 == 0)) {
             temp_v0_2 = sceHVSlim_Library_896E55F6(temp_a0);
             if (temp_v0_2 != NULL) {
-                temp_v0_3 = ((HvUiWidget *)temp_v0_2)->unk150;
+                temp_v0_3 = temp_v0_2->unk150;
                 if (temp_v0_3 != 0) {
                     func_0002649C(temp_v0_3, 0);
                 }
@@ -3099,8 +3099,8 @@ s32 func_0000B384(s32 arg0) {
     s32 temp_v0;
     s32 temp_v0_3;
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_s0;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = func_0000916C();
     var_s2 = temp_v0;
@@ -3110,7 +3110,7 @@ s32 func_0000B384(s32 arg0) {
         sceHVSlim_Library_1A02495A((s32) temp_s0, temp_v0_2, 0x30);
         temp_v0_3 = sceHVSlim_Library_8C9ECF26(temp_v0_2->unk4);
         temp_s0->unk4 = temp_v0_3;
-        ((HvUiWidget *)temp_s0)->unk0 = 0;
+        temp_s0->unk0 = 0;
         if (temp_v0_3 == 0) {
             sceHVSlim_Library_B29BE9CE(var_s2);
             sceHVSlim_Library_B29BE9CE(arg0);
@@ -4582,11 +4582,11 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00013E8C);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00013B5C);
 
 s32 func_00013BC4(s32 arg0, HvUiWidget *arg1) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if ((((HvUiWidget *)temp_v0)->unk98 != 0) && (temp_v0->unkC4 == 0) && (arg1->unk10 & 0x400)) {
-        func_000108B4(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 0, 0);
+    if ((temp_v0->unk98 != 0) && (temp_v0->unkC4 == 0) && (arg1->unk10 & 0x400)) {
+        func_000108B4(temp_v0->unk0, temp_v0->unk80, 0, 0);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -4946,11 +4946,11 @@ void func_00013F3C(s32 arg0, s32 arg1) {
 
 #if FW_VERSION < 303
 s32 func_00013F94(s32 arg0, struct Unk_func_00013F94_1 *arg1) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if ((((HvUiWidget *)temp_v0)->unk98 != 0) && (arg1->unk10 & 0x400)) {
-        func_000108B4(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 0, 0);
+    if ((temp_v0->unk98 != 0) && (arg1->unk10 & 0x400)) {
+        func_000108B4(temp_v0->unk0, temp_v0->unk80, 0, 0);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -5261,13 +5261,13 @@ void func_0001550C(s32 arg0, s32 arg1) {
 #if FW_VERSION < 303
 s32 func_00015568(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s2 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         var_s2 = temp_v0->unkE0;
-        ((HvUiWidget *)temp_v0)->unkE4 = arg2;
+        temp_v0->unkE4 = arg2;
         temp_v0->unkE0 = arg1;
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -5308,13 +5308,13 @@ s32 func_000155D0(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 303
 s32 func_00015638(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s2 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
         var_s2 = temp_v0->unkE8;
-        ((HvUiWidget *)temp_v0)->unkEC = arg2;
+        temp_v0->unkEC = arg2;
         temp_v0->unkE8 = arg1;
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -5340,14 +5340,14 @@ s32 func_00015638(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 303
 s32 func_000156A0(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s2 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        var_s2 = ((HvUiWidget *)temp_v0)->unkF0;
+        var_s2 = temp_v0->unkF0;
         temp_v0->unkF4 = arg2;
-        ((HvUiWidget *)temp_v0)->unkF0 = arg1;
+        temp_v0->unkF0 = arg1;
         sceHVSlim_Library_B29BE9CE(arg0);
     }
     return var_s2;
@@ -5679,12 +5679,12 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00017384);
 #if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_000169F0(s32 arg0) {
     s32 var_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s1 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        var_s1 = ((HvUiWidget *)temp_v0)->unkF0 != ((HvUiWidget *)temp_v0)->unkC0;
+        var_s1 = temp_v0->unkF0 != temp_v0->unkC0;
         sceHVSlim_Library_B29BE9CE(arg0);
     }
     return var_s1;
@@ -6639,7 +6639,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0001D274);
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
 void func_0001C7F4(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0->unkCC = func_0004A5A0();
@@ -6802,10 +6802,10 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0001D598);
 
 #if FW_VERSION < 303
 s32 func_0001DCA4(s32 arg0, struct Unk_func_0001DCA4_1 *arg1) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if ((((HvUiWidget *)temp_v0)->unk98 != 0) && (arg1->unk10 & 0x400)) {
+    if ((temp_v0->unk98 != 0) && (arg1->unk10 & 0x400)) {
         temp_v0->unkA0 = temp_v0->unkA0 == 0;
         func_0001D898(arg0);
     }
@@ -7450,10 +7450,10 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00021188);
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
 void func_00020648(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
-    ((HvUiWidget *)temp_s0)->unk120 = func_0004A5A0();
+    temp_s0->unk120 = func_0004A5A0();
     sceHVSlim_Library_B29BE9CE(arg0);
 }
 
@@ -8245,15 +8245,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00024C18);
 
 #if FW_VERSION < 271
 void func_00024C18(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unkC0 < 0) {
+        if (temp_v0->unkC0 < 0) {
             func_0002476C((s32) temp_v0, 1);
         }
         func_00024618((s32) temp_v0, 0, 1);
-        ((HvUiWidget *)temp_v0)->unk284 = 1;
+        temp_v0->unk284 = 1;
         sceHVSlim_Library_B29BE9CE(arg0);
     }
 }
@@ -8438,15 +8438,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00025AC4);
 #if FW_VERSION >= 280 && FW_VERSION < 303
 s32 func_00025BD8(s32 arg0, struct Unk_func_00025BD8_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14DC], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14DC], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHVSlim_Library_B29BE9CE(arg0);
             sceHttpFlushAuthList();
             sceHttpSaveAuthList();
@@ -8459,15 +8459,15 @@ s32 func_00025BD8(s32 arg0, struct Unk_func_00025BD8_1 *arg1) {
 #if FW_VERSION >= 260 && FW_VERSION < 280
 s32 func_00025BD8(s32 arg0, struct Unk_func_00025BD8_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14D8], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14D8], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHVSlim_Library_B29BE9CE(arg0);
             sceHttpFlushAuthList();
             sceHttpSaveAuthList();
@@ -8480,15 +8480,15 @@ s32 func_00025BD8(s32 arg0, struct Unk_func_00025BD8_1 *arg1) {
 #if FW_VERSION < 260
 s32 func_00025BD8(s32 arg0, struct Unk_func_00025BD8_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14D4], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14D4], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHVSlim_Library_B29BE9CE(arg0);
             sceHttpFlushAuthList();
             sceHttpSaveAuthList();
@@ -8522,15 +8522,15 @@ s32 func_00025BD8(s32 arg0, struct Unk_func_00025BD8_1 *arg1) {
 #if FW_VERSION >= 280 && FW_VERSION < 303
 s32 func_00025C84(s32 arg0, struct Unk_func_00025C84_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14DC], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14DC], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHttpFlushExternalCache();
             sceHVSlim_Library_B29BE9CE(arg0);
         }
@@ -8542,15 +8542,15 @@ s32 func_00025C84(s32 arg0, struct Unk_func_00025C84_1 *arg1) {
 #if FW_VERSION >= 260 && FW_VERSION < 280
 s32 func_00025C84(s32 arg0, struct Unk_func_00025C84_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14D8], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14D8], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHttpFlushExternalCache();
             sceHVSlim_Library_B29BE9CE(arg0);
         }
@@ -8562,15 +8562,15 @@ s32 func_00025C84(s32 arg0, struct Unk_func_00025C84_1 *arg1) {
 #if FW_VERSION < 260
 s32 func_00025C84(s32 arg0, struct Unk_func_00025C84_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14D4], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14D4], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHttpFlushExternalCache();
             sceHVSlim_Library_B29BE9CE(arg0);
         }
@@ -8602,15 +8602,15 @@ s32 func_00025C84(s32 arg0, struct Unk_func_00025C84_1 *arg1) {
 #if FW_VERSION >= 280 && FW_VERSION < 303
 s32 func_00025D24(s32 arg0, struct Unk_func_00025D24_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14DC], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14DC], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHVSlim_Library_B29BE9CE(arg0);
             sceHttpFlushCookie();
             sceHttpSaveSystemCookie();
@@ -8623,15 +8623,15 @@ s32 func_00025D24(s32 arg0, struct Unk_func_00025D24_1 *arg1) {
 #if FW_VERSION >= 260 && FW_VERSION < 280
 s32 func_00025D24(s32 arg0, struct Unk_func_00025D24_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14D8], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14D8], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHVSlim_Library_B29BE9CE(arg0);
             sceHttpFlushCookie();
             sceHttpSaveSystemCookie();
@@ -8644,15 +8644,15 @@ s32 func_00025D24(s32 arg0, struct Unk_func_00025D24_1 *arg1) {
 #if FW_VERSION < 260
 s32 func_00025D24(s32 arg0, struct Unk_func_00025D24_1 *arg1) {
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg1->unk10 == 4) {
         if (arg1->unk14 == 1) {
             temp_s1 = func_00003D10();
             temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-            ((HvUiWidget *)temp_v0)->unk25C = func_0003E4A0(((HvUiWidget *)temp_v0)->unk0, 3, 0);
-            func_00010A68(&temp_s1->pad0[0x14D4], ((HvUiWidget *)temp_v0)->unk0);
-            ((HvUiWidget *)temp_v0)->unk274 = 0x32;
+            temp_v0->unk25C = func_0003E4A0(temp_v0->unk0, 3, 0);
+            func_00010A68(&temp_s1->pad0[0x14D4], temp_v0->unk0);
+            temp_v0->unk274 = 0x32;
             sceHVSlim_Library_B29BE9CE(arg0);
             sceHttpFlushCookie();
             sceHttpSaveSystemCookie();
@@ -8695,19 +8695,19 @@ s32 func_00026108(void) {
 s32 func_00026110(s32 arg0) {
     s32 temp_v0;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
-    if (((HvUiWidget *)temp_s0)->unk25C != 0) {
-        temp_v0 = ((HvUiWidget *)temp_s0)->unk274;
+    if (temp_s0->unk25C != 0) {
+        temp_v0 = temp_s0->unk274;
         if (temp_v0 > 0) {
-            ((HvUiWidget *)temp_s0)->unk274 = (s32) (temp_v0 - 1);
+            temp_s0->unk274 = (s32) (temp_v0 - 1);
         } else {
             func_00047C48((s32) &func_000205D4);
-            func_0003E480(((HvUiWidget *)temp_s0)->unk25C);
-            func_00010A88((s32) &temp_s1->pad0[0x14DC], ((HvUiWidget *)temp_s0)->unk0);
-            ((HvUiWidget *)temp_s0)->unk25C = 0;
+            func_0003E480(temp_s0->unk25C);
+            func_00010A88((s32) &temp_s1->pad0[0x14DC], temp_s0->unk0);
+            temp_s0->unk25C = 0;
         }
     }
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -8719,19 +8719,19 @@ s32 func_00026110(s32 arg0) {
 s32 func_00026110(s32 arg0) {
     s32 temp_v0;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
-    if (((HvUiWidget *)temp_s0)->unk25C != 0) {
-        temp_v0 = ((HvUiWidget *)temp_s0)->unk274;
+    if (temp_s0->unk25C != 0) {
+        temp_v0 = temp_s0->unk274;
         if (temp_v0 > 0) {
-            ((HvUiWidget *)temp_s0)->unk274 = (s32) (temp_v0 - 1);
+            temp_s0->unk274 = (s32) (temp_v0 - 1);
         } else {
             func_00047C48((s32) &func_000205D4);
-            func_0003E480(((HvUiWidget *)temp_s0)->unk25C);
-            func_00010A88((s32) &temp_s1->pad0[0x14D8], ((HvUiWidget *)temp_s0)->unk0);
-            ((HvUiWidget *)temp_s0)->unk25C = 0;
+            func_0003E480(temp_s0->unk25C);
+            func_00010A88((s32) &temp_s1->pad0[0x14D8], temp_s0->unk0);
+            temp_s0->unk25C = 0;
         }
     }
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -8743,19 +8743,19 @@ s32 func_00026110(s32 arg0) {
 s32 func_00026110(s32 arg0) {
     s32 temp_v0;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
-    if (((HvUiWidget *)temp_s0)->unk25C != 0) {
-        temp_v0 = ((HvUiWidget *)temp_s0)->unk274;
+    if (temp_s0->unk25C != 0) {
+        temp_v0 = temp_s0->unk274;
         if (temp_v0 > 0) {
-            ((HvUiWidget *)temp_s0)->unk274 = (s32) (temp_v0 - 1);
+            temp_s0->unk274 = (s32) (temp_v0 - 1);
         } else {
             func_00047C48((s32) &func_000205D4);
-            func_0003E480(((HvUiWidget *)temp_s0)->unk25C);
-            func_00010A88((s32) &temp_s1->pad0[0x14D4], ((HvUiWidget *)temp_s0)->unk0);
-            ((HvUiWidget *)temp_s0)->unk25C = 0;
+            func_0003E480(temp_s0->unk25C);
+            func_00010A88((s32) &temp_s1->pad0[0x14D4], temp_s0->unk0);
+            temp_s0->unk25C = 0;
         }
     }
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -9499,7 +9499,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_000578D8);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000260A0);
 
 void func_00026514(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
@@ -9553,19 +9553,19 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0002759C);
 #if FW_VERSION >= 280 && FW_VERSION < 303
 void func_00028928(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     func_00003D10()->unk1C20 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unk158 >= 0) {
-            ((HvUiWidget *)temp_v0)->unk158 = 0;
+        if (temp_v0->unk158 >= 0) {
+            temp_v0->unk158 = 0;
         } else if (arg1 != 0) {
-            temp_v0_2 = ((HvUiWidget *)temp_v0)->unk1CC;
+            temp_v0_2 = temp_v0->unk1CC;
             if (temp_v0_2 != 0) {
                 sceHVSlim_Library_0D525122(temp_v0_2);
             }
-            ((HvUiWidget *)temp_v0)->unk1CC = sceHVSlim_Library_27D353B1(arg1);
+            temp_v0->unk1CC = sceHVSlim_Library_27D353B1(arg1);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -9575,19 +9575,19 @@ void func_00028928(s32 arg0, s32 arg1) {
 #if FW_VERSION == 271
 void func_00028928(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     ((HvUiCtx *)func_00003D10())->unk1C14 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unk158 >= 0) {
-            ((HvUiWidget *)temp_v0)->unk158 = 0;
+        if (temp_v0->unk158 >= 0) {
+            temp_v0->unk158 = 0;
         } else if (arg1 != 0) {
-            temp_v0_2 = ((HvUiWidget *)temp_v0)->unk1CC;
+            temp_v0_2 = temp_v0->unk1CC;
             if (temp_v0_2 != 0) {
                 sceHVSlim_Library_0D525122(temp_v0_2);
             }
-            ((HvUiWidget *)temp_v0)->unk1CC = sceHVSlim_Library_27D353B1(arg1);
+            temp_v0->unk1CC = sceHVSlim_Library_27D353B1(arg1);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -9597,19 +9597,19 @@ void func_00028928(s32 arg0, s32 arg1) {
 #if FW_VERSION == 260
 void func_00028928(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     ((HvUiCtx *)func_00003D10())->unk1C14 = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unk158 >= 0) {
-            ((HvUiWidget *)temp_v0)->unk158 = 0;
+        if (temp_v0->unk158 >= 0) {
+            temp_v0->unk158 = 0;
         } else if (arg1 != 0) {
-            temp_v0_2 = ((HvUiWidget *)temp_v0)->unk1C0;
+            temp_v0_2 = temp_v0->unk1C0;
             if (temp_v0_2 != 0) {
                 sceHVSlim_Library_0D525122(temp_v0_2);
             }
-            ((HvUiWidget *)temp_v0)->unk1C0 = sceHVSlim_Library_27D353B1(arg1);
+            temp_v0->unk1C0 = sceHVSlim_Library_27D353B1(arg1);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -9652,13 +9652,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00028A08);
 
 #if FW_VERSION == 250
 void func_00027A80(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     ((HvUiCtx *)func_00003D10())->unk1C0C = 0;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unk158 >= 0) {
-            ((HvUiWidget *)temp_v0)->unk158 = 0;
+        if (temp_v0->unk158 >= 0) {
+            temp_v0->unk158 = 0;
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -9731,14 +9731,14 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0002A19C);
 s32 func_0002A1EC(s32 arg0) {
     s32 temp_s0;
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s2 = 0;
     temp_s0 = func_00003D10()->unk1B3C;
     if ((temp_s0 != 0) & (arg0 != 0)) {
         temp_v0 = sceHVSlim_Library_896E55F6(temp_s0);
-        if (((HvUiWidget *)temp_v0)->unk1A8 == 0) {
-            ((HvUiWidget *)temp_v0)->unk1A8 = arg0;
+        if (temp_v0->unk1A8 == 0) {
+            temp_v0->unk1A8 = arg0;
             var_s2 = 1;
         }
         sceHVSlim_Library_B29BE9CE(temp_s0);
@@ -9751,14 +9751,14 @@ s32 func_0002A1EC(s32 arg0) {
 s32 func_0002A1EC(s32 arg0) {
     s32 temp_s0;
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s2 = 0;
     temp_s0 = ((HvUiCtx *)func_00003D10())->unk1B38;
     if ((temp_s0 != 0) & (arg0 != 0)) {
         temp_v0 = sceHVSlim_Library_896E55F6(temp_s0);
-        if (((HvUiWidget *)temp_v0)->unk1A8 == 0) {
-            ((HvUiWidget *)temp_v0)->unk1A8 = arg0;
+        if (temp_v0->unk1A8 == 0) {
+            temp_v0->unk1A8 = arg0;
             var_s2 = 1;
         }
         sceHVSlim_Library_B29BE9CE(temp_s0);
@@ -10233,13 +10233,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0002D35C);
 
 #if FW_VERSION >= 311 && FW_VERSION < 352
 void func_0002D35C(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_a0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_a0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_a0 = sceHVSlim_Library_896E55F6(temp_v0->unkB0);
-    if (((HvUiWidget *)temp_v0)->unkA4 == 7) {
-        func_00015EFC(((HvUiWidget *)temp_a0)->unk188);
+    if (temp_v0->unkA4 == 7) {
+        func_00015EFC(temp_a0->unk188);
     }
     sceHVSlim_Library_B29BE9CE(temp_v0->unkB0);
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -10635,7 +10635,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0002F514);
 #if FW_VERSION < 271
 s32 func_0002B680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = func_0001941C(sceHVSlim_Library_896E55F6(temp_v0->unkD8)->unk170, arg1, arg2, arg3, arg4, arg0, 0);
@@ -10681,7 +10681,7 @@ void func_00030350(struct Unk_func_00030350_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
 #if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_000303A8(s32 arg0) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = sceHVSlim_Library_896E55F6(temp_v0->unkE0)->unk170;
@@ -10696,7 +10696,7 @@ s32 func_000303A8(s32 arg0) {
 #if FW_VERSION < 271
 s32 func_000303A8(s32 arg0) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = sceHVSlim_Library_896E55F6(temp_v0->unkD8)->unk170;
@@ -10711,7 +10711,7 @@ s32 func_000303A8(s32 arg0) {
 #if FW_VERSION >= 311
 s32 func_000303A8(s32 arg0) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkE0))->unk188;
@@ -10741,7 +10741,7 @@ s32 func_000303A8(s32 arg0) {
 #if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_00030410(s32 arg0) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = sceHVSlim_Library_896E55F6(temp_v0->unkE0)->unk170;
@@ -10756,7 +10756,7 @@ s32 func_00030410(s32 arg0) {
 #if FW_VERSION < 271
 s32 func_00030410(s32 arg0) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = sceHVSlim_Library_896E55F6(temp_v0->unkD8)->unk170;
@@ -10771,7 +10771,7 @@ s32 func_00030410(s32 arg0) {
 #if FW_VERSION >= 311
 s32 func_00030410(s32 arg0) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkE0))->unk188;
@@ -10802,7 +10802,7 @@ s32 func_00030410(s32 arg0) {
 s32 func_00030480(s32 arg0, s32 arg1) {
     s32 temp_s1;
     s32 var_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_v0 = -1;
     if (arg1 != 0) {
@@ -10822,7 +10822,7 @@ s32 func_00030480(s32 arg0, s32 arg1) {
 s32 func_00030480(s32 arg0, s32 arg1) {
     s32 temp_s1;
     s32 var_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_v0 = -1;
     if (arg1 != 0) {
@@ -10846,7 +10846,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00030480);
 s32 func_00030480(s32 arg0, s32 arg1) {
     s32 temp_s1;
     s32 var_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_v0 = -1;
     if (arg1 != 0) {
@@ -10933,7 +10933,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00030C1C);
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_00030CE8(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     func_00047C48((s32) &func_00030BFC);
@@ -10946,7 +10946,7 @@ s32 func_00030CE8(s32 arg0) {
 
 #if FW_VERSION < 271
 s32 func_00030CE8(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     func_00047C48((s32) &func_00030BFC);
@@ -10994,10 +10994,10 @@ s32 func_00030D4C(s32 arg0, struct Unk_func_00030D4C_1 *arg1) {
 #if FW_VERSION == 352
 s32 func_0002F820(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_s0 = func_000108B4(((HvUiWidget *)temp_v0)->unk0, temp_v0->unkA0, arg1, arg2);
+    temp_s0 = func_000108B4(temp_v0->unk0, temp_v0->unkA0, arg1, arg2);
     sceHVSlim_Library_B29BE9CE(arg0);
     return temp_s0;
 }
@@ -11071,7 +11071,7 @@ void func_0002C7D0(s32 arg0) {
     s32 temp_a0_6;
     s32 temp_a0_7;
     s32 temp_a0_8;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     func_0001EBE0(temp_v0);
@@ -11080,19 +11080,19 @@ void func_0002C7D0(s32 arg0) {
     if (temp_a0 != 0) {
         sceHVSlim_Library_0D525122(temp_a0);
     }
-    temp_a0_2 = ((HvUiWidget *)temp_v0)->unkA4;
+    temp_a0_2 = temp_v0->unkA4;
     if (temp_a0_2 != 0) {
         sceHVSlim_Library_0D525122(temp_a0_2);
     }
-    temp_a0_3 = ((HvUiWidget *)temp_v0)->unkB8;
+    temp_a0_3 = temp_v0->unkB8;
     if (temp_a0_3 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_3);
     }
-    temp_a0_4 = ((HvUiWidget *)temp_v0)->unkC0;
+    temp_a0_4 = temp_v0->unkC0;
     if (temp_a0_4 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_4);
     }
-    temp_a0_5 = ((HvUiWidget *)temp_v0)->unkBC;
+    temp_a0_5 = temp_v0->unkBC;
     if (temp_a0_5 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_5);
     }
@@ -11100,11 +11100,11 @@ void func_0002C7D0(s32 arg0) {
     if (temp_a0_6 != 0) {
         sceHVSlim_Library_A2F4AC9E(temp_a0_6);
     }
-    temp_a0_7 = ((HvUiWidget *)temp_v0)->unkD0;
+    temp_a0_7 = temp_v0->unkD0;
     if (temp_a0_7 != 0) {
         sceHVSlim_Library_0D525122(temp_a0_7);
     }
-    temp_a0_8 = ((HvUiWidget *)temp_v0)->unkD4;
+    temp_a0_8 = temp_v0->unkD4;
     if (temp_a0_8 != 0) {
         sceHVSlim_Library_0D525122(temp_a0_8);
     }
@@ -11420,7 +11420,7 @@ s32 func_00030D04(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
@@ -11591,12 +11591,12 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00033348);
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 void func_00033408(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (!(((HvUiWidget *)temp_v0)->unk108 & 0x04000000)) {
-        func_00015EFC(sceHVSlim_Library_896E55F6(((HvUiWidget *)temp_v0)->unkEC)->unk16C);
-        sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unkEC);
+    if (!(temp_v0->unk108 & 0x04000000)) {
+        func_00015EFC(sceHVSlim_Library_896E55F6(temp_v0->unkEC)->unk16C);
+        sceHVSlim_Library_B29BE9CE(temp_v0->unkEC);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
 }
@@ -11604,12 +11604,12 @@ void func_00033408(s32 arg0) {
 
 #if FW_VERSION == 250
 void func_00033408(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (!(((HvUiWidget *)temp_v0)->unkF8 & 0x500000)) {
-        func_00015EFC(sceHVSlim_Library_896E55F6(((HvUiWidget *)temp_v0)->unkDC)->unk16C);
-        sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unkDC);
+    if (!(temp_v0->unkF8 & 0x500000)) {
+        func_00015EFC(sceHVSlim_Library_896E55F6(temp_v0->unkDC)->unk16C);
+        sceHVSlim_Library_B29BE9CE(temp_v0->unkDC);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
 }
@@ -11617,23 +11617,23 @@ void func_00033408(s32 arg0) {
 
 #if FW_VERSION == 201
 void func_00033408(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    func_00015EFC(sceHVSlim_Library_896E55F6(((HvUiWidget *)temp_v0)->unkDC)->unk16C);
-    sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unkDC);
+    func_00015EFC(sceHVSlim_Library_896E55F6(temp_v0->unkDC)->unk16C);
+    sceHVSlim_Library_B29BE9CE(temp_v0->unkDC);
     sceHVSlim_Library_B29BE9CE(arg0);
 }
 #endif
 
 #if FW_VERSION >= 311 && FW_VERSION < 352
 void func_00033408(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (!(((HvUiWidget *)temp_v0)->unk108 & 0x04000000)) {
-        func_00015EFC(((HvUiWidget *)sceHVSlim_Library_896E55F6(((HvUiWidget *)temp_v0)->unkEC))->unk184);
-        sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unkEC);
+    if (!(temp_v0->unk108 & 0x04000000)) {
+        func_00015EFC(((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkEC))->unk184);
+        sceHVSlim_Library_B29BE9CE(temp_v0->unkEC);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
 }
@@ -11654,14 +11654,14 @@ void func_00033408(s32 arg0) {
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 s32 func_0003346C(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s1;
+    HvUiWidget *temp_s1;
 
     temp_s1 = sceHVSlim_Library_896E55F6(arg0);
     func_00033CA8(arg0, 4, 0x3C2);
     func_00047C48((s32) &func_00032FEC);
     func_00033408(arg0);
-    if (!(((HvUiWidget *)temp_s1)->unk108 & 0x04000000)) {
-        func_0002F488(((HvUiWidget *)temp_s1)->unkEC, 0);
+    if (!(temp_s1->unk108 & 0x04000000)) {
+        func_0002F488(temp_s1->unkEC, 0);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     func_00047E70(arg0);
@@ -11671,14 +11671,14 @@ s32 func_0003346C(s32 arg0) {
 
 #if FW_VERSION == 250
 s32 func_0003346C(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s1;
+    HvUiWidget *temp_s1;
 
     temp_s1 = sceHVSlim_Library_896E55F6(arg0);
     func_00033CA8(arg0, 4, 0x3C2);
     func_00047C48((s32) &func_00032FEC);
     func_00033408(arg0);
-    if (!(((HvUiWidget *)temp_s1)->unkF8 & 0x500000)) {
-        func_0002F488(((HvUiWidget *)temp_s1)->unkDC, 0);
+    if (!(temp_s1->unkF8 & 0x500000)) {
+        func_0002F488(temp_s1->unkDC, 0);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     func_00047E70(arg0);
@@ -11688,13 +11688,13 @@ s32 func_0003346C(s32 arg0) {
 
 #if FW_VERSION == 201
 s32 func_0003346C(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s1;
+    HvUiWidget *temp_s1;
 
     temp_s1 = sceHVSlim_Library_896E55F6(arg0);
     func_00033CA8(arg0, 4, 0x3C2);
     func_00047C48((s32) &func_00032FEC);
     func_00033408(arg0);
-    func_0002F488(((HvUiWidget *)temp_s1)->unkDC, 0);
+    func_0002F488(temp_s1->unkDC, 0);
     sceHVSlim_Library_B29BE9CE(arg0);
     func_00047E70(arg0);
     return 0;
@@ -11727,7 +11727,7 @@ s32 func_000334F0(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
@@ -11754,7 +11754,7 @@ s32 func_000334F0(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
@@ -11781,7 +11781,7 @@ s32 func_000334F0(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = func_00003D10();
@@ -11806,7 +11806,7 @@ s32 func_000334F0(s32 arg0) {
 s32 func_000334F0(s32 arg0) {
     s32 temp_v1;
     struct Unk_ret_func_00003D10 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     if (temp_v0->unkCC > 0) {
@@ -12509,7 +12509,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003A28C);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003A320);
 
 s32 func_0003A3CC(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     if (temp_v0->unkB0 == 3) {
@@ -12569,11 +12569,11 @@ s32 func_000369F4(s32 arg0, void **arg1) {
     s32 temp_s0;
     s32 temp_v0_2;
     s32 temp_v0_3;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if ((arg0 != 0) & (arg1 != NULL)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        temp_v0_2 = ((HvUiWidget *)temp_v0)->unk98;
+        temp_v0_2 = temp_v0->unk98;
         if (temp_v0_2 != 0) {
             temp_s0 = sceHVSlim_Library_896E55F6(temp_v0_2)->unk178;
             if (func_000369BC(arg1) == 0) {
@@ -12586,7 +12586,7 @@ s32 func_000369F4(s32 arg0, void **arg1) {
                 func_00016A44(temp_s0, 0);
                 func_00013F64(temp_s0);
             }
-            sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unk98);
+            sceHVSlim_Library_B29BE9CE(temp_v0->unk98);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -12599,12 +12599,12 @@ s32 func_000369F4(s32 arg0, void **arg1) {
     s32 temp_s0_2;
     s32 temp_v0_2;
     s32 temp_v0_3;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_s0;
+    HvUiWidget *temp_v0;
 
     if ((arg0 != 0) & (arg1 != NULL)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        temp_v0_2 = ((HvUiWidget *)temp_v0)->unk98;
+        temp_v0_2 = temp_v0->unk98;
         if (temp_v0_2 != 0) {
             temp_s0 = sceHVSlim_Library_896E55F6(temp_v0_2);
             if (func_000369BC(arg1) == 0) {
@@ -12614,7 +12614,7 @@ s32 func_000369F4(s32 arg0, void **arg1) {
                     func_000171F0((s32 *) temp_s0_2, temp_v0_3, 2);
                 }
             }
-            sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unk98);
+            sceHVSlim_Library_B29BE9CE(temp_v0->unk98);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -12631,11 +12631,11 @@ s32 func_000369F4(s32 arg0, void **arg1) {
     s32 temp_s0;
     s32 temp_v0_2;
     s32 temp_v0_3;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if ((arg0 != 0) & (arg1 != NULL)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        temp_v0_2 = ((HvUiWidget *)temp_v0)->unk98;
+        temp_v0_2 = temp_v0->unk98;
         if (temp_v0_2 != 0) {
             temp_s0 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0_2))->unk190;
             if (func_000369BC(arg1) == 0) {
@@ -12648,7 +12648,7 @@ s32 func_000369F4(s32 arg0, void **arg1) {
                 func_00017500(temp_s0, 0);
                 func_00015F78(temp_s0);
             }
-            sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unk98);
+            sceHVSlim_Library_B29BE9CE(temp_v0->unk98);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -12764,15 +12764,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00038414);
 
 #if FW_VERSION >= 311 && FW_VERSION < 352
 void func_000385A8(struct Unk_func_000385A8_0 *arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s0;
+    HvUiWidget *temp_s0;
 
     temp_s0 = sceHVSlim_Library_896E55F6(arg0->unk98);
     if (arg0->unkA8 != 0) {
-        func_00015EFC(((HvUiWidget *)temp_s0)->unk188);
+        func_00015EFC(temp_s0->unk188);
     }
     if (arg0->unkB0 != 0) {
-        func_00015EFC(((HvUiWidget *)temp_s0)->unk190);
-        func_00015EFC(((HvUiWidget *)temp_s0)->unk198);
+        func_00015EFC(temp_s0->unk190);
+        func_00015EFC(temp_s0->unk198);
     }
     sceHVSlim_Library_B29BE9CE(arg0->unk98);
 }
@@ -12910,15 +12910,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003A260);
 s32 func_0003A260(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
     s32 var_s3;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s3 = 0;
     if ((arg0 != 0) & (arg1 != 0)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        temp_v0_2 = ((HvUiWidget *)temp_v0)->unk98;
+        temp_v0_2 = temp_v0->unk98;
         if (temp_v0_2 != 0) {
-            var_s3 = func_0003A1C0(sceHVSlim_Library_896E55F6(temp_v0_2), arg1, ((HvUiWidget *)temp_v0)->unkC0);
-            sceHVSlim_Library_B29BE9CE(((HvUiWidget *)temp_v0)->unk98);
+            var_s3 = func_0003A1C0(sceHVSlim_Library_896E55F6(temp_v0_2), arg1, temp_v0->unkC0);
+            sceHVSlim_Library_B29BE9CE(temp_v0->unk98);
         }
         sceHVSlim_Library_B29BE9CE(arg0);
     }
@@ -13002,15 +13002,15 @@ s32 func_0003AE10(s32 arg0, struct Unk_func_0003AE10_1 *arg1) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_s2 = -1;
     if ((arg0 != 0) & (arg1 != NULL)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unkA4 <= 0) {
+        if (temp_v0->unkA4 <= 0) {
             temp_v1 = arg1->unk0;
             if ((temp_v1 == 6) && (arg1->unk4 == temp_v1)) {
-                temp_v1_2 = ((HvUiWidget *)temp_v0)->unk9C;
+                temp_v1_2 = temp_v0->unk9C;
                 switch (temp_v1_2) {                /* irregular */
                 case 1:
                     var_s2 = -4;
@@ -13057,14 +13057,14 @@ s32 func_0003AE10(s32 arg0, struct Unk_func_0003AE10_1 *arg1) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if ((arg0 != 0) & (arg1 != NULL)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unkA4 <= 0) {
+        if (temp_v0->unkA4 <= 0) {
             temp_v1 = arg1->unk0;
             if ((temp_v1 == 6) && (arg1->unk4 == temp_v1)) {
-                temp_v1_2 = ((HvUiWidget *)temp_v0)->unk9C;
+                temp_v1_2 = temp_v0->unk9C;
                 var_s0 = D_00054DDC;
                 switch (temp_v1_2) {                /* irregular */
                 case 1:
@@ -13145,14 +13145,14 @@ s32 func_0003AF28(s32 arg0, HvUiWidget *arg1) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_s0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if ((arg0 != 0) & (arg1 != NULL)) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unkA4 <= 0) {
+        if (temp_v0->unkA4 <= 0) {
             temp_v1 = arg1->unk0;
             if ((temp_v1 == 6) && (arg1->unk4 == temp_v1)) {
-                temp_v1_2 = ((HvUiWidget *)temp_v0)->unk9C;
+                temp_v1_2 = temp_v0->unk9C;
                 var_s0 = M2C_VFIELD(&D_00054DDC, s32, 8);
                 switch (temp_v1_2) {                /* irregular */
                 case 1:
@@ -13396,7 +13396,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003C1CC);
 
 #if FW_VERSION < 260
 s32 func_0003C1CC(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     if (temp_v0->unkB0 == 0) {
@@ -13414,7 +13414,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003C264);
 
 #if FW_VERSION < 260
 s32 func_0003C264(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     if ((u32) (temp_v0->unkB0 - 1) >= 2U) {
@@ -13743,12 +13743,12 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003E224);
 s32 func_0003E3A8(s32 arg0) {
     s32 temp_v0_2;
     s32 var_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     var_v0 = -1;
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if ((temp_v0->unkB0 > 0) && (((HvUiWidget *)temp_v0)->unkA8 == 4)) {
+        if ((temp_v0->unkB0 > 0) && (temp_v0->unkA8 == 4)) {
             temp_v0_2 = ((HvUiWidget *)sceHVSlim_Library_896E55F6(temp_v0->unkB4))->unk188;
             if (temp_v0_2 != 0) {
                 func_0001E520(temp_v0_2, 0x64);
@@ -13878,14 +13878,14 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003EB34);
 
 #if FW_VERSION >= 311 && FW_VERSION < 352
 void func_0003EB34(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_s1;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_s1;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_s1 = sceHVSlim_Library_896E55F6(temp_v0->unkB0);
-    if (((HvUiWidget *)temp_v0)->unkA4 == 1) {
-        func_00015EFC(((HvUiWidget *)temp_s1)->unk190);
-        func_00015EFC(((HvUiWidget *)temp_s1)->unk198);
+    if (temp_v0->unkA4 == 1) {
+        func_00015EFC(temp_s1->unk190);
+        func_00015EFC(temp_s1->unk198);
     }
     sceHVSlim_Library_B29BE9CE(temp_v0->unkB0);
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -13980,12 +13980,12 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003F5BC);
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 s32 func_0003F6FC(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (((HvUiWidget *)temp_v0)->unk9C == 0) {
-        func_0002F35C(((HvUiWidget *)temp_v0)->unkC8, 0);
-        ((HvUiWidget *)temp_v0)->unk9C = 1;
+    if (temp_v0->unk9C == 0) {
+        func_0002F35C(temp_v0->unkC8, 0);
+        temp_v0->unk9C = 1;
         func_000446E4((s32) &func_00040B08, arg0);
         func_0003D928((s32) temp_v0);
     }
@@ -13996,12 +13996,12 @@ s32 func_0003F6FC(s32 arg0) {
 
 #if FW_VERSION < 260
 s32 func_0003F6FC(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (((HvUiWidget *)temp_v0)->unk9C == 0) {
+    if (temp_v0->unk9C == 0) {
         func_0002F35C(temp_v0->unkC4, 0);
-        ((HvUiWidget *)temp_v0)->unk9C = 1;
+        temp_v0->unk9C = 1;
         func_0003EF08((s32) &func_00040B08, arg0);
     }
     sceHVSlim_Library_B29BE9CE(arg0);
@@ -14028,18 +14028,18 @@ s32 func_0003F6FC(s32 arg0) {
 #if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_0003F76C(s32 arg0) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_v0_2 = ((HvUiWidget *)temp_v0)->unk9C;
+    temp_v0_2 = temp_v0->unk9C;
     if ((temp_v0_2 != 6) & (temp_v0_2 != 1)) {
         sceHVSlim_Library_B29BE9CE(arg0);
     } else {
         func_00047C48((s32) &func_00040B08);
-        func_0003FDE8(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 4, 2);
+        func_0003FDE8(temp_v0->unk0, temp_v0->unk80, 4, 2);
         func_0003F3F0((s32) temp_v0);
-        func_0002F488(((HvUiWidget *)temp_v0)->unkC8, 0);
-        ((HvUiWidget *)temp_v0)->unk9C = 7;
+        func_0002F488(temp_v0->unkC8, 0);
+        temp_v0->unk9C = 7;
         sceHVSlim_Library_B29BE9CE(arg0);
         func_00047E70(arg0);
     }
@@ -14050,18 +14050,18 @@ s32 func_0003F76C(s32 arg0) {
 #if FW_VERSION == 260
 s32 func_0003F76C(s32 arg0) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_v0_2 = ((HvUiWidget *)temp_v0)->unk9C;
+    temp_v0_2 = temp_v0->unk9C;
     if ((temp_v0_2 != 6) & (temp_v0_2 != 1)) {
         sceHVSlim_Library_B29BE9CE(arg0);
     } else {
         func_00047C48((s32) &func_00040B08);
-        func_0003FDE8(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 4, 2);
+        func_0003FDE8(temp_v0->unk0, temp_v0->unk80, 4, 2);
         func_0003DA60_v260((s32) temp_v0);
-        func_0002F488(((HvUiWidget *)temp_v0)->unkC8, 0);
-        ((HvUiWidget *)temp_v0)->unk9C = 7;
+        func_0002F488(temp_v0->unkC8, 0);
+        temp_v0->unk9C = 7;
         sceHVSlim_Library_B29BE9CE(arg0);
         func_00047E70(arg0);
     }
@@ -14072,17 +14072,17 @@ s32 func_0003F76C(s32 arg0) {
 #if FW_VERSION < 260
 s32 func_0003F76C(s32 arg0) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_v0_2 = ((HvUiWidget *)temp_v0)->unk9C;
+    temp_v0_2 = temp_v0->unk9C;
     if ((temp_v0_2 != 6) & (temp_v0_2 != 1)) {
         sceHVSlim_Library_B29BE9CE(arg0);
     } else {
         func_00047C48((s32) &func_00040B08);
-        func_0003FDE8(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 4, 2);
+        func_0003FDE8(temp_v0->unk0, temp_v0->unk80, 4, 2);
         func_0002F488(temp_v0->unkC4, 0);
-        ((HvUiWidget *)temp_v0)->unk9C = 7;
+        temp_v0->unk9C = 7;
         sceHVSlim_Library_B29BE9CE(arg0);
         func_00047E70(arg0);
     }
@@ -14289,11 +14289,11 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003F3AC);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003F40C);
 
 s32 func_0003F4CC(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (((HvUiWidget *)temp_v0)->unkA8 == 5) {
-        ((HvUiWidget *)temp_v0)->unkA8 = 6;
+    if (temp_v0->unkA8 == 5) {
+        temp_v0->unkA8 = 6;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -14326,11 +14326,11 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00040200);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000402C4);
 
 s32 func_000403A0(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (((HvUiWidget *)temp_v0)->unk9C == 0x10) {
-        ((HvUiWidget *)temp_v0)->unk9C = 0x11;
+    if (temp_v0->unk9C == 0x10) {
+        temp_v0->unk9C = 0x11;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -14411,7 +14411,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00040258);
 void func_0003D074(HvUiWidget *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_3;
+    HvUiWidget *temp_v0_3;
 
     temp_v0 = arg0->unkD4;
     if (temp_v0 != 0) {
@@ -14422,7 +14422,7 @@ void func_0003D074(HvUiWidget *arg0) {
     if (temp_v0_2 != 0) {
         temp_v0_3 = sceHVSlim_Library_896E55F6(temp_v0_2);
         if (temp_v0_3 != NULL) {
-            func_0001A504(((HvUiWidget *)temp_v0_3)->unk168, 0);
+            func_0001A504(temp_v0_3->unk168, 0);
         }
         sceHVSlim_Library_B29BE9CE(arg0->unkC8);
     }
@@ -14433,7 +14433,7 @@ void func_0003D074(HvUiWidget *arg0) {
 void func_00040420(struct Unk_func_00040420_0 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_3;
+    HvUiWidget *temp_v0_3;
 
     temp_v0 = arg0->unkD4;
     if (temp_v0 != 0) {
@@ -14444,7 +14444,7 @@ void func_00040420(struct Unk_func_00040420_0 *arg0) {
     if (temp_v0_2 != 0) {
         temp_v0_3 = sceHVSlim_Library_896E55F6(temp_v0_2);
         if (temp_v0_3 != NULL) {
-            func_0001A504(((HvUiWidget *)temp_v0_3)->unk180, 0);
+            func_0001A504(temp_v0_3->unk180, 0);
         }
         sceHVSlim_Library_B29BE9CE(arg0->unkC8);
     }
@@ -14566,24 +14566,24 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0004130C);
 #if FW_VERSION >= 311 && FW_VERSION < 352
 s32 func_000414AC(s32 arg0) {
     s32 temp_v0_3;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_v0;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if (((HvUiWidget *)temp_v0)->unkA8 == 0) {
+    if (temp_v0->unkA8 == 0) {
         func_0002F35C(temp_v0->unkB0, 0);
         temp_v0_2 = sceHVSlim_Library_896E55F6(temp_v0->unkB0);
         if (temp_v0_2 != NULL) {
-            temp_v0_3 = ((HvUiWidget *)temp_v0_2)->unk18C;
+            temp_v0_3 = temp_v0_2->unk18C;
             if (temp_v0_3 != 0) {
                 func_000155D0(temp_v0_3, (s32) &func_0004130C, arg0);
             }
         }
-        func_000155D0(((HvUiWidget *)temp_v0_2)->unk184, (s32) &func_00040ECC, arg0);
-        func_000156A0(((HvUiWidget *)temp_v0_2)->unk184, (s32) &func_00040F2C, arg0);
-        func_000156A0(((HvUiWidget *)temp_v0_2)->unk18C, (s32) &func_00040F2C, arg0);
+        func_000155D0(temp_v0_2->unk184, (s32) &func_00040ECC, arg0);
+        func_000156A0(temp_v0_2->unk184, (s32) &func_00040F2C, arg0);
+        func_000156A0(temp_v0_2->unk18C, (s32) &func_00040F2C, arg0);
         sceHVSlim_Library_B29BE9CE(temp_v0->unkB0);
-        ((HvUiWidget *)temp_v0)->unkA8 = 1;
+        temp_v0->unkA8 = 1;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
     return 0;
@@ -14619,13 +14619,13 @@ s32 func_000414AC(s32 arg0) {
 
 #if FW_VERSION >= 311 && FW_VERSION < 352
 void func_00041588(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0_2;
+    HvUiWidget *temp_v0;
+    HvUiWidget *temp_v0_2;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
     temp_v0_2 = sceHVSlim_Library_896E55F6(temp_v0->unkB0);
-    func_00015EFC(((HvUiWidget *)temp_v0_2)->unk184);
-    func_00015EFC(((HvUiWidget *)temp_v0_2)->unk18C);
+    func_00015EFC(temp_v0_2->unk184);
+    func_00015EFC(temp_v0_2->unk18C);
     sceHVSlim_Library_B29BE9CE(temp_v0->unkB0);
     sceHVSlim_Library_B29BE9CE(arg0);
 }
@@ -14899,24 +14899,24 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0004262C);
 #if FW_VERSION == 260
 s32 func_0004262C(s32 arg0, struct Unk_func_0004262C_1 *arg1) {
     s32 temp_s2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    if ((((HvUiWidget *)temp_v0)->unk9C == 0x12) || (arg1->unk18 & 0x28)) {
+    if ((temp_v0->unk9C == 0x12) || (arg1->unk18 & 0x28)) {
         if (arg1->unk10 == 0x800) {
             temp_s2 = temp_v0->unkB0;
             if (temp_s2 == 1) {
                 func_00004408(2);
-                func_00042FEC(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 4, 1);
-                ((HvUiWidget *)temp_v0)->unk9C = 0xF;
-                if (((HvUiWidget *)temp_v0)->unk98 == temp_s2) {
-                    func_00042FEC(((HvUiWidget *)temp_v0)->unk0, ((HvUiWidget *)temp_v0)->unk80, 0, 0);
-                    ((HvUiWidget *)temp_v0)->unk9C = 0xF;
+                func_00042FEC(temp_v0->unk0, temp_v0->unk80, 4, 1);
+                temp_v0->unk9C = 0xF;
+                if (temp_v0->unk98 == temp_s2) {
+                    func_00042FEC(temp_v0->unk0, temp_v0->unk80, 0, 0);
+                    temp_v0->unk9C = 0xF;
                 }
             }
         }
         if (arg1->unk10 == 0x200) {
-            if ((((HvUiWidget *)temp_v0)->unkAC == 1) && (((HvUiWidget *)temp_v0)->unkD4 == 0)) {
+            if ((temp_v0->unkAC == 1) && (temp_v0->unkD4 == 0)) {
                 func_000447B4((s32) temp_v0);
                 func_00043538(temp_v0, arg0);
             }
@@ -14975,11 +14975,11 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00042FEC);
 #if FW_VERSION >= 250 && FW_VERSION < 303
 void func_00043008(s32 arg0) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unk98 == 0) {
+        if (temp_v0->unk98 == 0) {
             temp_v0_2 = temp_v0->unkD8;
             if (temp_v0_2 != 0) {
                 sceHVNetfront_Module_76411162(8, -1, temp_v0_2);
@@ -14994,11 +14994,11 @@ void func_00043008(s32 arg0) {
 
 #if FW_VERSION == 201
 void func_00043008(s32 arg0) {
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     if (arg0 != 0) {
         temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-        if (((HvUiWidget *)temp_v0)->unk98 == 0) {
+        if (temp_v0->unk98 == 0) {
             sceHVNetfront_Module_76411162(8, -1, temp_v0->unkD8);
         }
         func_00047E10(arg0);
@@ -15561,13 +15561,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0003EA0C);
 
 void func_0003EAF0(s32 arg0) {
     s32 temp_v0_2;
-    struct Unk_ret_sceHVSlim_Library_896E55F6 *temp_v0;
+    HvUiWidget *temp_v0;
 
     temp_v0 = sceHVSlim_Library_896E55F6(arg0);
-    temp_v0_2 = ((HvUiWidget *)temp_v0)->unk34;
+    temp_v0_2 = temp_v0->unk34;
     if (temp_v0_2 != -1) {
         func_0004B25C(temp_v0_2, 1);
-        ((HvUiWidget *)temp_v0)->unk34 = -1;
+        temp_v0->unk34 = -1;
     }
     sceHVSlim_Library_B29BE9CE(arg0);
 }

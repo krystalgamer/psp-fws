@@ -1382,21 +1382,21 @@ s32 func_0000366C(void) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00003674);
 #else
-s32 func_00003674(void *arg0) {
+s32 func_00003674(MvRingBuf *arg0) {
     s32 *temp_v1;
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v0;
     void *temp_s2;
 
-    temp_v1 = ((MvRingBuf *)arg0)->unk28;
+    temp_v1 = arg0->unk28;
     temp_s2 = *temp_v1;
     temp_v0 = func_00001FC8(temp_v1);
     if (temp_v0 != 0) {
         var_v0 = temp_v0;
     } else {
         func_000079D8(((MvRingBuf *)temp_s2)->semaId);
-        temp_s0 = ((MvRingBuf *)arg0)->count;
+        temp_s0 = arg0->count;
         func_00007A68(((MvRingBuf *)temp_s2)->semaId);
         var_v0 = temp_s0;
     }
@@ -1906,8 +1906,8 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000052E4);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00004D20(void *arg0, s32 arg1) {
-    ((MvRingBuf *)arg0)->unk8 = arg1;
+s32 func_00004D20(MvRingBuf *arg0, s32 arg1) {
+    arg0->unk8 = arg1;
     return 0;
 }
 #endif
@@ -2439,8 +2439,8 @@ s32 func_00005664(s32 arg0) {
 #endif
 
 #if FW_VERSION < 282
-u8 func_0000568C(void *arg0) {
-    return ((MvHdr4 *)arg0)->b3;
+u8 func_0000568C(MvHdr4 *arg0) {
+    return arg0->b3;
 }
 #endif
 
@@ -2469,8 +2469,8 @@ void *func_00005694(void *arg0, u32 arg1) {
 #endif
 
 #if FW_VERSION < 282
-u8 func_000056B8(void *arg0) {
-    return ((MvHdr4 *)arg0)->b1;
+u8 func_000056B8(MvHdr4 *arg0) {
+    return arg0->b1;
 }
 #endif
 

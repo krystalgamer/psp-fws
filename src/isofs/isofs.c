@@ -1562,7 +1562,7 @@ INCLUDE_ASM("nonmatchings/isofs", func_00001778);
 #endif
 
 #if FW_VERSION < 103
-s32 func_00001A4C(void *arg0) {
+s32 func_00001A4C(SceIsofsMgr *arg0) {
     IsofsUnit *unit = arg0;
     lookupAssert(unit != NULL, D_000060FC, "isofs_delete_ptbl", 0x3B5);
     if (unit == NULL) {
@@ -1581,7 +1581,7 @@ s32 func_00001A4C(void *arg0) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_00001A4C(void *arg0) {
+s32 func_00001A4C(SceIsofsMgr *arg0) {
     IsofsUnit *unit = arg0;
     lookupAssert(unit != NULL, D_000060FC, "isofs_delete_ptbl", 0x3B4);
     if (unit == NULL) {
@@ -1600,7 +1600,7 @@ s32 func_00001A4C(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00001A4C(void *arg0) {
+s32 func_00001A4C(SceIsofsMgr *arg0) {
     IsofsUnit *unit = arg0;
     lookupAssert(unit != NULL, D_000060FC, "isofs_delete_ptbl", 0x3B6);
     if (unit == NULL) {
@@ -1623,22 +1623,22 @@ INCLUDE_ASM("nonmatchings/isofs", func_00001A4C);
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00001A4C(void *arg0) {
+s32 func_00001A4C(SceIsofsMgr *arg0) {
     s32 temp_a0;
     s32 temp_v1;
     s32 var_v0;
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_v1 = ((SceIsofsMgr *)arg0)->buf98;
+        temp_v1 = arg0->buf98;
         if (temp_v1 != 0) {
-            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_v1);
-            ((SceIsofsMgr *)arg0)->buf98 = 0;
+            SysMemForKernel_7B749390(arg0->partHeapId, temp_v1);
+            arg0->buf98 = 0;
         }
-        temp_a0 = ((SceIsofsMgr *)arg0)->buf90;
+        temp_a0 = arg0->buf90;
         if (temp_a0 != 0) {
-            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_a0);
-            ((SceIsofsMgr *)arg0)->buf90 = 0;
+            SysMemForKernel_7B749390(arg0->partHeapId, temp_a0);
+            arg0->buf90 = 0;
         }
         var_v0 = 0;
     }
@@ -1647,22 +1647,22 @@ s32 func_00001A4C(void *arg0) {
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
-s32 func_00001A4C(void *arg0) {
+s32 func_00001A4C(SceIsofsMgr *arg0) {
     s32 temp_a0;
     s32 temp_v1;
     s32 var_v0;
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_v1 = ((SceIsofsMgr *)arg0)->buf898;
+        temp_v1 = arg0->buf898;
         if (temp_v1 != 0) {
-            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_v1);
-            ((SceIsofsMgr *)arg0)->buf898 = 0;
+            SysMemForKernel_7B749390(arg0->partHeapId, temp_v1);
+            arg0->buf898 = 0;
         }
-        temp_a0 = ((SceIsofsMgr *)arg0)->buf890;
+        temp_a0 = arg0->buf890;
         if (temp_a0 != 0) {
-            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_a0);
-            ((SceIsofsMgr *)arg0)->buf890 = 0;
+            SysMemForKernel_7B749390(arg0->partHeapId, temp_a0);
+            arg0->buf890 = 0;
         }
         var_v0 = 0;
     }
@@ -1671,22 +1671,22 @@ s32 func_00001A4C(void *arg0) {
 #endif
 
 #if FW_VERSION == 271
-s32 func_00001A4C(void *arg0) {
+s32 func_00001A4C(SceIsofsMgr *arg0) {
     s32 temp_a0;
     s32 temp_v1;
     s32 var_v0;
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_v1 = ((SceIsofsMgr *)arg0)->buf9C;
+        temp_v1 = arg0->buf9C;
         if (temp_v1 != 0) {
-            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_v1);
-            ((SceIsofsMgr *)arg0)->buf9C = 0;
+            SysMemForKernel_7B749390(arg0->partHeapId, temp_v1);
+            arg0->buf9C = 0;
         }
-        temp_a0 = ((SceIsofsMgr *)arg0)->buf94;
+        temp_a0 = arg0->buf94;
         if (temp_a0 != 0) {
-            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_a0);
-            ((SceIsofsMgr *)arg0)->buf94 = 0;
+            SysMemForKernel_7B749390(arg0->partHeapId, temp_a0);
+            arg0->buf94 = 0;
         }
         var_v0 = 0;
     }
@@ -2934,14 +2934,14 @@ s32 func_0000506C(u32 arg0) {
 #endif
 
 #if FW_VERSION == 152
-void func_000050B8(void *arg0) {
-    sceUmd9660_driver_DB1AC979(((SceIsofsMgr *)arg0)->unkA0);
+void func_000050B8(SceIsofsMgr *arg0) {
+    sceUmd9660_driver_DB1AC979(arg0->unkA0);
 }
 #endif
 
 #if FW_VERSION < 152
-void func_000050CC(void *arg0) {
-    sceUmd9660_driver_DB1AC979(((SceIsofsMgr *)arg0)->unkA0);
+void func_000050CC(SceIsofsMgr *arg0) {
+    sceUmd9660_driver_DB1AC979(arg0->unkA0);
 }
 #endif
 

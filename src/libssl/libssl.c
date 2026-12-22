@@ -261,12 +261,12 @@ void *func_0000349C(void) {
     return var_v0;
 }
 
-s32 func_000034E4(void *arg0) {
+s32 func_000034E4(SslConn *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_00029D1C((s32) arg0, 0, 0x10C);
-    ((SslConn *)arg0)->unk0 = 0;
-    ((SslConn *)arg0)->unk108 = 0;
+    arg0->unk0 = 0;
+    arg0->unk108 = 0;
     return temp_v0;
 }
 
@@ -416,15 +416,15 @@ void *func_0000546C(void) {
     return var_v0;
 }
 
-s32 func_000054B4(void *arg0) {
+s32 func_000054B4(SslConn *arg0) {
     s32 temp_v0;
 
-    ((SslConn *)arg0)->unk0 = 0;
-    ((SslConn *)arg0)->unk8 = 0;
-    func_00003440((s32) (arg0 + 0xC));
-    func_00003440((s32) (arg0 + 0x20));
-    temp_v0 = func_00003440((s32) (arg0 + 0x34));
-    ((SslConn *)arg0)->init_off = 0;
+    arg0->unk0 = 0;
+    arg0->unk8 = 0;
+    func_00003440((s32) (((u8 *)arg0) + 0xC));
+    func_00003440((s32) (((u8 *)arg0) + 0x20));
+    temp_v0 = func_00003440((s32) (((u8 *)arg0) + 0x34));
+    arg0->init_off = 0;
     return temp_v0;
 }
 
@@ -607,15 +607,15 @@ INCLUDE_ASM("nonmatchings/libssl", func_0000B2D0);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libssl", func_0000B298);
 #else
-void func_0000B298(void *arg0) {
-    ((SslMd5Ctx *)arg0)->A = 0x67452301;
-    ((SslMd5Ctx *)arg0)->B = 0xEFCDAB89;
-    ((SslMd5Ctx *)arg0)->C = 0x98BADCFE;
-    ((SslMd5Ctx *)arg0)->D = 0x10325476;
-    ((SslMd5Ctx *)arg0)->Nl = 0;
-    ((SslMd5Ctx *)arg0)->Nh = 0;
-    ((SslMd5Ctx *)arg0)->num = 0;
-    func_00029D1C((s32) (arg0 + 0x18), 0, 0x40);
+void func_0000B298(SslMd5Ctx *arg0) {
+    arg0->A = 0x67452301;
+    arg0->B = 0xEFCDAB89;
+    arg0->C = 0x98BADCFE;
+    arg0->D = 0x10325476;
+    arg0->Nl = 0;
+    arg0->Nh = 0;
+    arg0->num = 0;
+    func_00029D1C((s32) (((u8 *)arg0) + 0x18), 0, 0x40);
 }
 #endif
 
@@ -1195,12 +1195,12 @@ void func_00011190(s32 arg0) {
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libssl", func_000111C4);
 #else
-s32 func_000111C4(void *arg0) {
+s32 func_000111C4(SslConn *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((SslConn *)arg0)->unk4 != 0) {
-        var_v1 = ((SslConn *)arg0)->unk0;
+    if (arg0->unk4 != 0) {
+        var_v1 = arg0->unk0;
     }
     return var_v1;
 }
@@ -1299,8 +1299,8 @@ void BIO_set_retry_write(struct Unk_sceSsl_lib_067173A8_0 *arg0) {
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libssl", func_000129DC);
 #else
-void func_000129DC(void *arg0, s32 arg1) {
-    ((SslBio *)arg0)->flags = (s32) (((SslBio *)arg0)->flags & ~arg1);
+void func_000129DC(SslBio *arg0, s32 arg1) {
+    arg0->flags = (s32) (arg0->flags & ~arg1);
 }
 #endif
 
@@ -1458,12 +1458,12 @@ INCLUDE_ASM("nonmatchings/libssl", func_00012FA0);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libssl", func_00012FFC);
 #else
-s32 func_00012FFC(void *arg0, void *arg1, u32 arg2) {
+s32 func_00012FFC(SslBio *arg0, void * arg1, u32 arg2) {
     s32 var_s1;
 
     var_s1 = 0;
     if (arg1 != NULL) {
-        var_s1 = sceNetInetRecv(((SslBio *)arg0)->num, arg1, arg2, 0);
+        var_s1 = sceNetInetRecv(arg0->num, arg1, arg2, 0);
         BIO_clear_retry_flags((s32) arg0);
     }
     return var_s1;
@@ -2282,41 +2282,41 @@ void func_00017104(s32 arg0) {
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libssl", func_00017120);
 #else
-s32 func_00017120(void *arg0) {
+s32 func_00017120(SslConn *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00003368(((SslConn *)arg0)->unkC) + 7;
+    temp_v0 = func_00003368(arg0->unkC) + 7;
     return (s32) (temp_v0 + ((u32) (temp_v0 >> 0x1F) >> 0x1D)) >> 3;
 }
 #endif
 
 #if FW_VERSION >= 271
-void func_00017150(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((SslVtableHolder *)arg3)->ops->op04();
+void func_00017150(s32 arg0, s32 arg1, s32 arg2, SslVtableHolder *arg3) {
+    arg3->ops->op04();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_00017150);
 #endif
 
 #if FW_VERSION >= 271
-void func_00017174(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((SslVtableHolder *)arg3)->ops->op0C();
+void func_00017174(s32 arg0, s32 arg1, s32 arg2, SslVtableHolder *arg3) {
+    arg3->ops->op0C();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_00017174);
 #endif
 
 #if FW_VERSION >= 271
-void func_00017198(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((SslVtableHolder *)arg3)->ops->op10();
+void func_00017198(s32 arg0, s32 arg1, s32 arg2, SslVtableHolder *arg3) {
+    arg3->ops->op10();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_00017198);
 #endif
 
 #if FW_VERSION >= 271
-void func_000171BC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((SslVtableHolder *)arg3)->ops->op08();
+void func_000171BC(s32 arg0, s32 arg1, s32 arg2, SslVtableHolder *arg3) {
+    arg3->ops->op08();
 }
 #else
 INCLUDE_ASM("nonmatchings/libssl", func_000171BC);
@@ -3348,20 +3348,20 @@ INCLUDE_ASM("nonmatchings/libssl", func_000228E8);
 
 INCLUDE_ASM("nonmatchings/libssl", func_000229A0);
 
-s32 func_00022B14(void *arg0, s32 arg1) {
+s32 func_00022B14(SslConn *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_a0;
 
-    temp_v0 = func_00021B9C((s32) arg0, arg1, ((SslConn *)arg0)->init_buf->data + ((SslConn *)arg0)->init_off, ((SslConn *)arg0)->init_num);
-    temp_v0_2 = ((SslConn *)arg0)->init_num;
+    temp_v0 = func_00021B9C((s32) arg0, arg1, arg0->init_buf->data + arg0->init_off, arg0->init_num);
+    temp_v0_2 = arg0->init_num;
     var_a0 = 1;
     if (temp_v0 != temp_v0_2) {
         var_a0 = -1;
         if (temp_v0 >= 0) {
-            ((SslConn *)arg0)->init_num = (s32) (temp_v0_2 - temp_v0);
+            arg0->init_num = (s32) (temp_v0_2 - temp_v0);
             var_a0 = 0;
-            ((SslConn *)arg0)->init_off = (s32) (((SslConn *)arg0)->init_off + temp_v0);
+            arg0->init_off = (s32) (arg0->init_off + temp_v0);
         }
     }
     return var_a0;
@@ -3838,12 +3838,12 @@ INCLUDE_ASM("nonmatchings/libssl", func_00026408);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libssl", func_0002643C);
 #else
-s32 func_0002643C(void *arg0) {
+s32 func_0002643C(SslConn *arg0) {
     s32 var_a1;
 
     var_a1 = 0;
-    if (((SslConn *)arg0)->unk40 != 0xF1) {
-        var_a1 = ((SslConn *)arg0)->s3->unkB4;
+    if (arg0->unk40 != 0xF1) {
+        var_a1 = arg0->s3->unkB4;
     }
     return var_a1;
 }
@@ -3972,13 +3972,13 @@ INCLUDE_ASM("nonmatchings/libssl", func_00027318);
 
 INCLUDE_ASM("nonmatchings/libssl", func_000273F0);
 
-s32 func_000274A8(void *arg0) {
+s32 func_000274A8(SslConn *arg0) {
     s32 var_v1;
     void *temp_a0;
 
     var_v1 = 1;
-    if (((SslConn *)arg0)->unk20 != 0) {
-        temp_a0 = ((SslConn *)arg0)->s3;
+    if (arg0->unk20 != 0) {
+        temp_a0 = arg0->s3;
         var_v1 = 0;
         if (!(((SslState3 *)temp_a0)->flags & 1)) {
             ((SslState3 *)temp_a0)->unk110 = 1;

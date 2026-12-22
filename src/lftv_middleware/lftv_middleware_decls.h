@@ -2084,7 +2084,7 @@ extern s32 D_0005BBC8;
 extern s32 D_0005BBD4;
 extern s32 D_0005BBFC;
 extern void **D_0005BC00;
-extern void **D_0005BC40;
+extern LftvMwIf *D_0005BC40;
 extern void **D_0005BC48;
 extern s32 D_0005BD44;
 extern M2C_UNK D_0005BD50;

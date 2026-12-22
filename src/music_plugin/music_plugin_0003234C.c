@@ -11,8 +11,8 @@ Class_0005E548::~Class_0005E548() {
     if (((MusicStrObj *)this)->buf) {
         delete[] ((MusicStrObj *)this)->buf;
         ((MusicStrObj *)this)->buf = 0;
-        ((MusicMainObj *)this)->unk18 = 0;
-        ((MusicMainObj *)this)->unk10 = 0;
+        this->unk18 = 0;
+        this->unk10 = 0;
     }
 }
 

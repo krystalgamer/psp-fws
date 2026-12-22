@@ -168,8 +168,8 @@ Class_000245B8::~Class_000245B8() {
 }
 
 void func_00003BA4(s32 arg0, s32 arg1) {
-    ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
-    ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_000301C4));
+    D_00031B30->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
+    D_00031B30->paf::View::PageActivate((char const*) (&D_000301C4));
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 3);
     func_0001DABC(arg0, 1);
     func_00003F04(arg0, arg1, 1);
@@ -202,12 +202,12 @@ struct PhVshIface {
 };
 
 static inline void ClosePageWithTimer(const char *name) {
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(name);
     if (w != NULL) {
         if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
             w->KillTimerCB(1);
         }
-        ((paf::View *) D_00031B30)->PageClose(name);
+        D_00031B30->PageClose(name);
     }
 }
 
@@ -217,7 +217,7 @@ void func_00003C40(void *arg0) {
 
     ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
     sce_paf_private_strcat(buf, D_00022614);
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (w != NULL) {
         paf::SurfaceRCPtr<paf::Surface> empty(0);
         w->SetTexture(empty, 0);
@@ -232,14 +232,14 @@ void func_00003C40(void *arg0) {
     ClosePageWithTimer(D_00022620);
     ClosePageWithTimer(D_000301D4);
     {
-        paf::PhWidget *pw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
+        paf::PhWidget *pw = (paf::PhWidget *) D_00031B30->FindWidget((const char *) &D_000301C4);
         if (pw != NULL) {
             pw->SetCallBack(0x10001, 0, 0);
             pw->SetCallBack(0x10002, 0, 0);
         }
     }
     func_0001DABC((s32) self, 0);
-    ((paf::View *) D_00031B30)->PageClose((const char *) &D_000301C4);
+    D_00031B30->PageClose((const char *) &D_000301C4);
     paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
     if (v != NULL) {
         PhVshIface *iface = (PhVshIface *) v->GetInterface(1);
@@ -332,7 +332,7 @@ void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
     func_00004690(arg0);
     func_00005534(arg0);
     func_00004B2C(arg0, NULL);
-    ((paf::View *) D_00031B30)->PlaySound(D_00022654);
+    D_00031B30->PlaySound(D_00022654);
 }
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);

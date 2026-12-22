@@ -369,7 +369,7 @@ extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
         img->SetExtent(paf::ImageExtent(ew, eh), (paf::OpResizeType)0);
         img->SetCancelFunc((bool (*)(void *))func_00012680, job);
         img->Load(false);
-        s32 imgSize = ((paf::Image *)img)->ToBuffer(true).size;
+        s32 imgSize = img->ToBuffer(true).size;
         if (Job_isCanceled((s32)job)) {
             goto canceled;
         }

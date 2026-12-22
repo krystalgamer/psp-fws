@@ -144,7 +144,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C68);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C74);
 
 void func_0001202C(s32 arg0, u8 notify) {
-    paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+    paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget(D_00030C74);
 
     if (w == NULL) {
         return;
@@ -162,7 +162,7 @@ void func_0001202C(s32 arg0, u8 notify) {
 }
 
 s32 func_000120D0(s32 arg0) {
-    return ((s32) ((paf::PhHandler *) (((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
+    return ((s32) ((paf::PhHandler *) (((void **) D_00031B30->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
 }
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C94);
@@ -290,14 +290,14 @@ void func_00012108(s32 p, u8 notify) {
     if (((PhotoObj *)p)->unk1C <= 0) {
         return;
     }
-    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
+    w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C94);
     if (w != NULL) {
         w->HideFade(200.0f, true, 0);
     }
     if (((PhotoObj *)p)->unk1C != 2) {
         return;
     }
-    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
+    w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CAC);
     if (w != NULL) {
         w->HideFade(200.0f, true, 0);
     }
@@ -312,14 +312,14 @@ void func_000121D8(s32 p) {
     if (((PhotoObj *)p)->unk1C <= 0) {
         return;
     }
-    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
+    w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C94);
     if (w != NULL) {
         w->ShowFade(200.0f, true, 0);
     }
     if (((PhotoObj *)p)->unk1C != 2) {
         return;
     }
-    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
+    w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CAC);
     if (w != NULL) {
         w->ShowFade(200.0f, true, 0);
     }
@@ -402,14 +402,14 @@ extern "C" void func_000214B8(s32 self_) {
     switch (self->mode1C) {
     case 0:
     default: {
-        paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
+        paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
             ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
             w->SetPos(D_000247A0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247B0);
             w->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000155D8, 0);
         }
-        w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CF4);
+        w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CF4);
         if (w != 0) {
             ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
             w->SetPos(D_000247D0);
@@ -428,9 +428,9 @@ extern "C" void func_000214B8(s32 self_) {
         break;
     }
     case 1: {
-        ((paf::View *) D_00031B30)->PageOpen(D_00030C94, 0, 0);
+        D_00031B30->PageOpen(D_00030C94, 0, 0);
         func_00024298(self);
-        paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
+        paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
             ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
             if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
@@ -450,8 +450,8 @@ extern "C" void func_000214B8(s32 self_) {
         break;
     }
     case 2: {
-        ((paf::View *) D_00031B30)->PageOpen(D_00030CAC, 0, 0);
-        paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
+        D_00031B30->PageOpen(D_00030CAC, 0, 0);
+        paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
             if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
                 ((paf::PhHandler *) w)->KillTimerCB(1);
@@ -462,13 +462,13 @@ extern "C" void func_000214B8(s32 self_) {
             w->SetPos(p0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, p1);
         }
-        w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CF4);
+        w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CF4);
         if (w != 0) {
             ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
             w->SetPos(D_000247C0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247D0);
         }
-        paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, ((paf::View *) D_00031B30)->FindWidget(D_00030D2C));
+        paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, D_00031B30->FindWidget(D_00030D2C));
         func_00022EB8((PhListModel *) self, list);
         break;
     }
@@ -571,10 +571,10 @@ extern "C" void func_00021B78(s32 self_, s32 idx) {
     Item21B78 *it = *(Item21B78 **) ((u8 *) self->items + (idx << 2));
     s32 type = it->v10();
     if (type == 2) {
-        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030D94), idx << 16);
-        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030DBC), (idx << 16) | 0xE);
+        self->w20->SetTexture(D_00031B30->GetTexture(D_00030D94), idx << 16);
+        self->w20->SetTexture(D_00031B30->GetTexture(D_00030DBC), (idx << 16) | 0xE);
         self->w20->vfunc84((idx << 16) | 0xE, 0x10, vec4(2.0f, -2.0f, 0.0f, 1.0f));
-        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030D94), (idx << 16) | 3);
+        self->w20->SetTexture(D_00031B30->GetTexture(D_00030D94), (idx << 16) | 3);
         self->w20->vfunc84((idx << 16) | 3, 0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         return;
     }
@@ -761,7 +761,7 @@ s32 func_00022604(s32 s_, void *item_) {
     }
     func_00021A70(s);
     func_00021004((s32) s);
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C74);
     if (w != NULL) {
         w->SetCallBack(0x10001, func_00015358, 0);
     }
@@ -775,7 +775,7 @@ s32 func_00022604(s32 s_, void *item_) {
 // symbol: func_00022734
 extern const char D_00030DE8[];
 void func_00022734(PhListModel *s, s32 item) {
-    paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+    paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget(D_00030C74);
 
     if (w != NULL) {
         if ((u8) w->IsTimerCB(0)) {
@@ -788,8 +788,8 @@ void func_00022734(PhListModel *s, s32 item) {
         D_000248C0 = 0;
     }
     if (((PhotoObj *)s)->unk1C > 0) {
-        ((paf::View *) D_00031B30)->PageClose(D_00030C94);
-        ((paf::View *) D_00031B30)->PageClose(D_00030CAC);
+        D_00031B30->PageClose(D_00030C94);
+        D_00031B30->PageClose(D_00030CAC);
         for (u32 i = 0; i < s->items.Size(); i++) {
             void *e = s->items.At(i);
             PhotoTask *t = (PhotoTask *)(void *)((PhotoObj *)e)->unk14;
@@ -888,7 +888,7 @@ extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
             } while (i < self->arr.Size());
             func_00020F80((s32) found);
         } else {
-            paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget(D_00030C74));
+            paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00030C74));
             if (sc != 0) {
                 if (D_00031DEC != 0) {
                     ((vsh::MessageDialog *) D_00031DEC)->HideDelete();
@@ -926,7 +926,7 @@ extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
     }
 
     ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
-    ((paf::View *) D_00031B30)->PlaySound(D_00030DF4);
+    D_00031B30->PlaySound(D_00030DF4);
     if (func_000120D0((s32) self) != 0) {
         func_00022E30((s32) self);
     }
@@ -954,7 +954,7 @@ void func_00013BA8(s32 arg0) {
 }
 
 void func_00022E30(s32 a) {
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C74);
 
     if (w != NULL) {
         if ((u8) ((paf::PhHandler *) w)->IsTimerCB(0) != 0) {
@@ -1037,8 +1037,8 @@ extern "C" void func_00013D8C(void *self_, void *prev_, void *cur_) {
     Quad qCur = func_0001A6C8(cur);
     DateTime13D8C &tCur = *(DateTime13D8C *) &qCur;
 
-    paf::PhWidget *wMin = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E34);
-    paf::PhWidget *wHour = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E4C);
+    paf::PhWidget *wMin = (paf::PhWidget *) D_00031B30->FindWidget(D_00030E34);
+    paf::PhWidget *wHour = (paf::PhWidget *) D_00031B30->FindWidget(D_00030E4C);
     if (wMin != 0 && wHour != 0) {
         if (prev != 0) {
             s32 dy = tCur.year - tPrev.year;
@@ -1077,7 +1077,7 @@ extern "C" void func_00013D8C(void *self_, void *prev_, void *cur_) {
         }
     }
 
-    paf::PhText *wTitle = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    paf::PhText *wTitle = (paf::PhText *) D_00031B30->FindWidget(D_00030E64);
     if (wTitle != 0) {
         wTitle->vfuncB0(&func_000101C4((const char *const *) &cur->GetName().buf), 0);
     }
@@ -1130,7 +1130,7 @@ extern "C" void func_00015E08(void *self_, void *item_) {
     Self15E08 *self = (Self15E08 *) self_;
     Item15E08 *item = (Item15E08 *) item_;
 
-    paf::PhText *w = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    paf::PhText *w = (paf::PhText *) D_00031B30->FindWidget(D_00030E64);
     if (w != 0) {
         if (item->v10() == 1) {
             Str_000038CC s = func_0000F110(item);
@@ -1141,7 +1141,7 @@ extern "C" void func_00015E08(void *self_, void *item_) {
         }
     }
 
-    paf::PhText *w2 = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E94);
+    paf::PhText *w2 = (paf::PhText *) D_00031B30->FindWidget(D_00030E94);
     if (w2 != 0) {
         s32 n;
         if (item->v10() == 1) {
@@ -1224,15 +1224,15 @@ static inline void set_show_23A5C(paf::PhWidget *w, bool show) {
 
 extern "C" void func_00023A5C(paf::PhWidget *arg0, paf::PhTimer *arg1, s32 arg2, void *arg3) {
     bool flag = (arg3 != NULL);
-    paf::PhWidget *w1 = ((paf::View *) D_00031B30)->FindWidget(D_00030E94);
-    paf::PhWidget *w2 = ((paf::View *) D_00031B30)->FindWidget(D_00030F0C);
-    paf::PhWidget *w3 = ((paf::View *) D_00031B30)->FindWidget(D_00030F18);
-    paf::PhWidget *w4 = ((paf::View *) D_00031B30)->FindWidget(D_00030F2C);
-    paf::PhWidget *w5 = ((paf::View *) D_00031B30)->FindWidget(D_00030F44);
-    paf::PhWidget *w6 = ((paf::View *) D_00031B30)->FindWidget(D_00030F58);
-    paf::PhWidget *w7 = ((paf::View *) D_00031B30)->FindWidget(D_00030F6C);
-    paf::PhWidget *w8 = ((paf::View *) D_00031B30)->FindWidget(D_00030F88);
-    paf::PhWidget *w9 = ((paf::View *) D_00031B30)->FindWidget(D_00030FA4);
+    paf::PhWidget *w1 = D_00031B30->FindWidget(D_00030E94);
+    paf::PhWidget *w2 = D_00031B30->FindWidget(D_00030F0C);
+    paf::PhWidget *w3 = D_00031B30->FindWidget(D_00030F18);
+    paf::PhWidget *w4 = D_00031B30->FindWidget(D_00030F2C);
+    paf::PhWidget *w5 = D_00031B30->FindWidget(D_00030F44);
+    paf::PhWidget *w6 = D_00031B30->FindWidget(D_00030F58);
+    paf::PhWidget *w7 = D_00031B30->FindWidget(D_00030F6C);
+    paf::PhWidget *w8 = D_00031B30->FindWidget(D_00030F88);
+    paf::PhWidget *w9 = D_00031B30->FindWidget(D_00030FA4);
     if (w1 != NULL && w2 != NULL && w3 != NULL && w4 != NULL && w5 != NULL && w6 != NULL && w7 != NULL && w8 != NULL && w9 != NULL) {
         if (flag) {
             set_show_23A5C(w1, true);
@@ -1273,7 +1273,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
 // symbol: func_00023E24
 
 void func_00023E24(void) {
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
 
     if (w == NULL) {
         return;
@@ -1286,7 +1286,7 @@ void func_00023E24(void) {
 // symbol: func_00023F14
 
 void func_00023F14(void) {
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
 
     if (w == NULL) {
         return;
@@ -1313,7 +1313,7 @@ extern "C" void func_00024004(void *self, Quad q, s32 dir) {
     paf::PhSpin *sDay = (paf::PhSpin *)func_00024B1C(D_00031000);
     paf::PhSpin *sHour = (paf::PhSpin *)func_00024B1C(D_00031018);
     paf::PhSpin *sMin = (paf::PhSpin *)func_00024B1C(D_00031034);
-    paf::PhSpin *sAmPm = PHOTO_WIDGET_CAST(paf::PhSpin, ((paf::View *)D_00031B30)->FindWidget(D_00030F6C));
+    paf::PhSpin *sAmPm = PHOTO_WIDGET_CAST(paf::PhSpin, D_00031B30->FindWidget(D_00030F6C));
     if (sYear != 0 && sMonth != 0 && sDay != 0 && sHour != 0 && sMin != 0 && sAmPm != 0) {
         u32 hour = dt[3];
         bool is12h = (D_000256E8 == 1);
@@ -1357,9 +1357,9 @@ struct PhW24298 {
 };
 
 extern "C" void func_00024298(void *unused_) {
-    paf::PhWidget *w1 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F18);
-    paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F2C);
-    paf::PhWidget *w3 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F44);
+    paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
+    paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
+    paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F44);
     if (w1 != 0 && w2 != 0 && w3 != 0) {
         float y = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
         switch (D_000248B4) {
@@ -1367,7 +1367,7 @@ extern "C" void func_00024298(void *unused_) {
             w1->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
             w2->SetPos(vec4(137.0f, y, 0.0f, 1.0f));
             w3->SetPos(vec4(159.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00031064);
+            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00031064);
             if (w != 0) {
                 ((PhW24298 *) w)->f1FE = 0;
                 ((PhW24298 *) w)->f1FF = 0;
@@ -1379,7 +1379,7 @@ extern "C" void func_00024298(void *unused_) {
             w2->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
             w3->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
             w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003104C);
+            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
             if (w != 0) {
                 ((PhW24298 *) w)->f1FE = 0;
                 ((PhW24298 *) w)->f1FF = 0;
@@ -1391,7 +1391,7 @@ extern "C" void func_00024298(void *unused_) {
             w3->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
             w2->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
             w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003104C);
+            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
             if (w != 0) {
                 ((PhW24298 *) w)->f1FE = 0;
                 ((PhW24298 *) w)->f1FF = 0;
@@ -1402,7 +1402,7 @@ extern "C" void func_00024298(void *unused_) {
         }
     }
 
-    paf::PhWidget *w4 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F6C);
+    paf::PhWidget *w4 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F6C);
     if (w4 != 0) {
         if (D_000256E8 == 1) {
             ((PhW24298 *) w4)->f1FE = 1;
@@ -1415,7 +1415,7 @@ extern "C" void func_00024298(void *unused_) {
         }
     }
 
-    paf::PhWidget *w5 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    paf::PhWidget *w5 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030E64);
     if (w5 != 0) {
         vec4 *p320 = &((PhW24298 *) w5)->v320;
         vec4 p = *p320;
@@ -1517,7 +1517,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00015358);
 // symbol: func_000248FC
 
 void func_000248FC(s32 idx, float t) {
-    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F88);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F88);
 
     if (w == 0) {
         return;
@@ -1530,14 +1530,14 @@ void func_000248FC(s32 idx, float t) {
 }
 
 paf::PhNumSpin *func_00024B1C(const char *name) {
-    void *w = ((paf::View *) D_00031B30)->FindWidget(name);
+    void *w = D_00031B30->FindWidget(name);
 
     return PHOTO_WIDGET_CAST(paf::PhNumSpin, w);
 }
 
 void func_000155D8(void) {
-    ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_00030C94));
-    ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_00030CAC));
+    D_00031B30->paf::View::PageClose((char const*) (&D_00030C94));
+    D_00031B30->paf::View::PageClose((char const*) (&D_00030CAC));
 }
 
 void func_00024BD0(void) {
@@ -1600,13 +1600,13 @@ extern "C" void func_00024CFC(void *arg0) {
     Obj24CFC *self = (Obj24CFC *) arg0;
     self->w->SetStyle((self->idx << 16) | 3, 0x19, 3);
     self->w->SetStyle((self->idx << 16) | 0x10, 0x19, 3);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000311B8), (self->idx << 16) | 3);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000311C4), (self->idx << 16) | 0x10);
+    self->w->SetTexture(D_00031B30->GetTexture(D_000311B8), (self->idx << 16) | 3);
+    self->w->SetTexture(D_00031B30->GetTexture(D_000311C4), (self->idx << 16) | 0x10);
     Quad dt = func_0001A6C8(self->item);
     self->w->vfunc84((self->idx << 16) | 0xC, 0x13, D_00025620[((PhDateTime *) &dt)->month - 1]);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000311EC), self->idx << 16);
+    self->w->SetTexture(D_00031B30->GetTexture(D_000311EC), self->idx << 16);
     self->w->SetStyle((self->idx << 16) | 0xE, 0x19, 0);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031200), (self->idx << 16) | 0xE);
+    self->w->SetTexture(D_00031B30->GetTexture(D_00031200), (self->idx << 16) | 0xE);
     if (self->item->p10->f28 >= 4) {
         func_0001A8A8((s32) self->item, (s32) func_00024FA0, (s32) self);
     }
@@ -1711,7 +1711,7 @@ extern "C" void func_00025028(s32 status, void *img_, void *self_) {
 
         {
             paf::PhWidget *w = self->w;
-            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031218), (self->idx << 16) | 0xE);
+            w->SetTexture(D_00031B30->GetTexture(D_00031218), (self->idx << 16) | 0xE);
         }
 
         s32 orient = self->item->v20();
@@ -1818,12 +1818,12 @@ extern "C" void func_0001B280(void *, void (*)(s32, s32, Unk_func_0002591C_0 *),
 extern "C" M2C_UNK func_000255C8(void *arg0, void **arg1) {
     Obj255C8 *self = (Obj255C8 *) arg0;
     Item255C8 *item = (Item255C8 *) arg1;
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031254), self->idx << 16);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031264), (self->idx << 16) | 0xE);
+    self->w->SetTexture(D_00031B30->GetTexture(D_00031254), self->idx << 16);
+    self->w->SetTexture(D_00031B30->GetTexture(D_00031264), (self->idx << 16) | 0xE);
     self->w->IconMove(self->idx, vec4(-5.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f, false);
     self->w->ItemScale(self->idx, vec4(0.8f, 0.8f, 0.0f, 1.0f), 0.0f, 0.0f);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_0003128C), (self->idx << 16) | 3);
-    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000312B0), (self->idx << 16) | 0x10);
+    self->w->SetTexture(D_00031B30->GetTexture(D_0003128C), (self->idx << 16) | 3);
+    self->w->SetTexture(D_00031B30->GetTexture(D_000312B0), (self->idx << 16) | 0x10);
     self->w->vfunc84((self->idx << 16) | 3, 0x10, vec4(28.0f, 0.0f, 0.0f, 1.0f));
     self->w->vfunc84((self->idx << 16) | 0x10, 0x10, vec4(31.0f, -1.0f, 0.0f, 1.0f));
     if (item->f10->f28 >= 4) {
@@ -1898,7 +1898,7 @@ extern "C" void func_00016250(s32 status, void *img_, void *self_) {
         }
         {
             paf::PhWidget *w = self->w;
-            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000312DC), self->idx << 16);
+            w->SetTexture(D_00031B30->GetTexture(D_000312DC), self->idx << 16);
         }
 
         if (self->item != 0) {
