@@ -1,0 +1,3 @@
+_ZN4VMap5FirstEv = func_00002C28;
+_ZN4VMap10InsertNodeERK8VMapPairPb = func_000029F0;
+_ZN9VStrArray7ReserveEi = func_00005130;

@@ -91,6 +91,7 @@ s32 func_00004010(void) {
 
 #if FW_VERSION == 100
 extern "C" {
+s32 func_000061EC(VStr *s, const char *needle, s32 pos, s32 n);
 char *sce_paf_private_strncat(char *dst, const char *src, s32 n);
 s32 sceIoMkdir(const char *path, s32 mode);
 }
@@ -165,17 +166,17 @@ VStrArray::VStrArray(const UpdAlloc &a) : data(0), count(0), capacity(0) {
 
 // symbol: func_00006170
 
-extern "C" void func_00006170(VStrArray *self) {
-    if (self->data != NULL) {
-        s32 i = self->count - 1;
+void VStrArray::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
 
         if (i < 0) {
-            sce_paf_private_free2(self->data);
+            sce_paf_private_free2(data);
         } else {
-            for (i = self->count - 1; i >= 0; i--) {
-                self->data[i].~VStr();
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~VStr();
             }
-            sce_paf_private_free2(self->data);
+            sce_paf_private_free2(data);
         }
     }
 }
@@ -196,18 +197,17 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 // symbol: func_000061EC
-extern "C" s32 func_000061EC(const void *self_raw, const char *s, u32 pos, u32 n) {
-    const VStr *self = (const VStr *)self_raw;
-    if (n == 0 && pos <= (u32) self->len) {
+s32 VStr::Find(const char *s, u32 pos, u32 n) const {
+    if (n == 0 && pos <= (u32) len) {
         return pos;
     }
-    u32 rem = self->len - pos;
-    if ((pos < (u32) self->len) & (rem >= n)) {
-        const char *p = self->buf + pos;
+    u32 rem = len - pos;
+    if ((pos < (u32) len) & (rem >= n)) {
+        const char *p = buf + pos;
         const char *q;
         while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
             if (sce_paf_private_strncmp(q, s, n) == 0) {
-                return q - self->buf;
+                return q - buf;
             }
             rem = rem + (p - q) - 1;
             p = q + 1;
