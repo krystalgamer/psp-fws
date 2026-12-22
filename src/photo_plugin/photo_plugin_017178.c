@@ -2670,7 +2670,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C924);
 extern const char D_000229C8[];
 extern "C" void func_00008B50(s32 err, PhSaveReq *r);
 void func_00007974(s32 v_) {
-    void *v = (void *) v_;
+    PhotoObj *v = (PhotoObj *)((void *) v_);
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget((const char *) &D_000305F4));
 
     if (scene == NULL) {
@@ -2691,8 +2691,8 @@ void func_00007974(s32 v_) {
     if (ifc == NULL) {
         return;
     }
-    paf::Image *img = (paf::Image *)(void *)((PhotoObj *)v)->unk08;
-    switch (((PhotoObj *)v)->unk14) {
+    paf::Image *img = (paf::Image *)(void *)v->unk08;
+    switch (v->unk14) {
     case 1:
         img = img->Rotation90(1);
         break;
@@ -5998,11 +5998,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011334);
 
 #if FW_VERSION == 103
 void func_00010DF4(void **arg0) {
-    void *temp_a0;
-
-    temp_a0 = *arg0;
+    PhotoObj *temp_a0;
+    temp_a0 = (PhotoObj *)(*arg0);
     if (temp_a0 != NULL) {
-        ((PhotoObj *)temp_a0)->unk04 = (s32) (((PhotoObj *)temp_a0)->unk04 + 1);
+        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
     }
 }
 #endif
@@ -6013,11 +6012,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000113F8);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011454);
 
 void func_00011520(void **arg0) {
-    void *temp_a0;
-
-    temp_a0 = *arg0;
+    PhotoObj *temp_a0;
+    temp_a0 = (PhotoObj *)(*arg0);
     if (temp_a0 != NULL) {
-        ((PhotoObj *)temp_a0)->unk04 = (s32) (((PhotoObj *)temp_a0)->unk04 + 1);
+        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
     }
 }
 #endif

@@ -385,19 +385,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
 s32 func_00009A10(s32 a0, s32 a1, s32 a2) {
     u8 *arg0 = (u8 *)a0;
     paf::PhWidget *arg1 = (paf::PhWidget *)a1;
-    void *arg2 = (void *)a2;
+    SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
         paf::PhEvent ev;
         if (arg0[0x1D] & 1) {
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
-            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn5C)();
+            s32 r = ((s32 (*)(void))arg2->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00009C84(arg1, &ev, arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
-            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn58)();
+            s32 r = ((s32 (*)(void))arg2->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00009C84(arg1, &ev, arg0);

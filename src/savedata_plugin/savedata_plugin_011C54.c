@@ -296,7 +296,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FC20);
 #if FW_VERSION == 100
 extern "C" void func_0000FCFC(s32 a0, s32 a1, s32 a2, s32 a3) {
     void *self = (void *)a1;
-    void *w;
+    paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     func_0000E554(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, a2, 3);
@@ -311,12 +311,12 @@ extern "C" void func_0000FCFC(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
     cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
-    w = ((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx;
+    w = (paf::PhXmList *)(((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx);
     idx = M2C_FIELD(self, s32 *, 0x10);
-    hi = ((paf::PhXmList *)w)->curIndex;
-    lo = ((paf::PhXmList *)w)->unk338;
+    hi = w->curIndex;
+    lo = w->unk338;
     if (idx < hi - lo) return;
-    if (hi + (((paf::PhXmList *)w)->unk334 - lo) - 1 < idx) return;
+    if (hi + (w->unk334 - lo) - 1 < idx) return;
     cb(M2C_FIELD(self, void **, 4), self);
     return;
 bad:
@@ -340,7 +340,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 extern "C" void func_0000E554(void *, s32, s32);
 s32 func_0000FDE4(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
-    void *p;
+    SuPageCtx *p;
     void *q;
     s32 r;
     if (k == -1 && o->state != 1) {
@@ -351,12 +351,12 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
         o->nextIndex = -1;
     }
     func_0001186C((s32)o->item);
-    p = o->owner;
+    p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
-    ((VStr *) q)->Assign((const char *) func_0000A958(((SuPageCtx *)p)->table, o->curIndex));
+    ((VStr *) q)->Assign((const char *) func_0000A958(p->table, o->curIndex));
     func_0000C9A4(o, 2);
-    p = o->owner;
-    r = (s32)((SuPageCtx *)p)->jobMgr;
+    p = (SuPageCtx *)(o->owner);
+    r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500((void *) r, o->jobId);
     func_0000E554(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);

@@ -1483,14 +1483,13 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000097D0);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_000097FC(SceNetApctlEapolCtx *arg0) {
-    void *temp_a4;
-    void *temp_a6;
-
-    temp_a4 = ((u8 *)arg0) + 0x24F4;
-    temp_a6 = ((u8 *)arg0) + 0x24A0;
-    ((SceNetApctlEapolTimers *)temp_a6)->timer3 = (s32) ((SceNetApctlEapolState *)temp_a4)->unk250C;
-    ((SceNetApctlEapolState *)temp_a4)->unk2500 = (s32) (((SceNetApctlEapolState *)temp_a4)->unk2500 + 1);
-    ((SceNetApctlEapolTimers *)temp_a6)->unk24B4 = 0;
+    SceNetApctlEapolState *temp_a4;
+    SceNetApctlEapolTimers *temp_a6;
+    temp_a4 = (SceNetApctlEapolState *)(((u8 *)arg0) + 0x24F4);
+    temp_a6 = (SceNetApctlEapolTimers *)(((u8 *)arg0) + 0x24A0);
+    temp_a6->timer3 = (s32) temp_a4->unk250C;
+    temp_a4->unk2500 = (s32) (temp_a4->unk2500 + 1);
+    temp_a6->unk24B4 = 0;
     func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 1, 0);
     return 0;
 }
@@ -1498,14 +1497,13 @@ s32 func_000097FC(SceNetApctlEapolCtx *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_000097FC(SceNetApctlEapolCtx *arg0) {
-    void *temp_a4;
-    void *temp_a6;
-
-    temp_a4 = ((u8 *)arg0) + 0x24F4;
-    temp_a6 = ((u8 *)arg0) + 0x24A0;
-    ((SceNetApctlEapolTimers *)temp_a6)->timer3 = (s32) ((SceNetApctlEapolState *)temp_a4)->unk250C;
-    ((SceNetApctlEapolState *)temp_a4)->unk2500 = (s32) (((SceNetApctlEapolState *)temp_a4)->unk2500 + 1);
-    ((SceNetApctlEapolTimers *)temp_a6)->unk24B4 = 0;
+    SceNetApctlEapolState *temp_a4;
+    SceNetApctlEapolTimers *temp_a6;
+    temp_a4 = (SceNetApctlEapolState *)(((u8 *)arg0) + 0x24F4);
+    temp_a6 = (SceNetApctlEapolTimers *)(((u8 *)arg0) + 0x24A0);
+    temp_a6->timer3 = (s32) temp_a4->unk250C;
+    temp_a4->unk2500 = (s32) (temp_a4->unk2500 + 1);
+    temp_a6->unk24B4 = 0;
     func_00008BB0(arg0->sockId, ((u8 *)arg0) + 0x1C, ((u8 *)arg0) + 0x10, ((u8 *)arg0) + 0x2398, 1, 1, 1, 0);
     return 0;
 }
@@ -1594,24 +1592,22 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009D74);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_00009E70(SceNetApctlEapolCtx *arg0) {
-    void *temp_s1;
-
-    temp_s1 = ((u8 *)arg0) + 0x2520;
-    sceNetMemcpy((s32) (((u8 *)arg0) + 0x2E), (s32) (((u8 *)arg0) + 0x2B0C), ((SceNetApctlEapolResp *)temp_s1)->respLen);
-    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 0, (s32) (u16) ((SceNetApctlEapolResp *)temp_s1)->respLen);
-    ((SceNetApctlEapolResp *)temp_s1)->unk2528 = 0;
+    SceNetApctlEapolResp *temp_s1;
+    temp_s1 = (SceNetApctlEapolResp *)(((u8 *)arg0) + 0x2520);
+    sceNetMemcpy((s32) (((u8 *)arg0) + 0x2E), (s32) (((u8 *)arg0) + 0x2B0C), temp_s1->respLen);
+    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 0, (s32) (u16) temp_s1->respLen);
+    temp_s1->unk2528 = 0;
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_00009E70(SceNetApctlEapolCtx *arg0) {
-    void *temp_s1;
-
-    temp_s1 = ((u8 *)arg0) + 0x2520;
-    sceNetMemcpy(((u8 *)arg0) + 0x2E, ((u8 *)arg0) + 0x2B0C, ((SceNetApctlEapolResp *)temp_s1)->respLen);
-    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 0, (s32) (u16) ((SceNetApctlEapolResp *)temp_s1)->respLen);
-    ((SceNetApctlEapolResp *)temp_s1)->unk2528 = 0;
+    SceNetApctlEapolResp *temp_s1;
+    temp_s1 = (SceNetApctlEapolResp *)(((u8 *)arg0) + 0x2520);
+    sceNetMemcpy(((u8 *)arg0) + 0x2E, ((u8 *)arg0) + 0x2B0C, temp_s1->respLen);
+    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 0, (s32) (u16) temp_s1->respLen);
+    temp_s1->unk2528 = 0;
     return 0;
 }
 #endif
@@ -1627,11 +1623,10 @@ s32 func_00009F64(SceNetApctlEapolCtx *arg0) {
 }
 
 s32 func_00009F74(s32 arg0) {
-    void *temp_v1;
-
-    temp_v1 = arg0 + 0x24A0;
-    ((SceNetApctlEapolTimers *)temp_v1)->unk24B4 = 0;
-    ((SceNetApctlEapolTimers *)temp_v1)->unk24E0 = 0;
+    SceNetApctlEapolTimers *temp_v1;
+    temp_v1 = (SceNetApctlEapolTimers *)(arg0 + 0x24A0);
+    temp_v1->unk24B4 = 0;
+    temp_v1->unk24E0 = 0;
     return 0;
 }
 

@@ -1179,11 +1179,10 @@ Str_0000077C::~Str_0000077C() {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000007EC);
 
 void func_00000864(void **arg0) {
-    void *temp_a0;
-
-    temp_a0 = *arg0;
+    ScRefCount *temp_a0;
+    temp_a0 = (ScRefCount *)(*arg0);
     if (temp_a0 != NULL) {
-        ((ScRefCount *)temp_a0)->count = (s32) (((ScRefCount *)temp_a0)->count + 1);
+        temp_a0->count = (s32) (temp_a0->count + 1);
     }
 }
 #endif
@@ -2837,25 +2836,23 @@ void func_00005734(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000576C);
 
 s32 func_000057C0(void) {
-    void *temp_s0;
-
-    temp_s0 = D_000181AC;
+    ScSysIface *temp_s0;
+    temp_s0 = (ScSysIface *)(D_000181AC);
     if (temp_s0 != NULL) {
-        ((ScSysIface *)temp_s0)->opA4(1);
-        ((ScSysIface *)temp_s0)->opBC(1);
-        ((ScSysIface *)temp_s0)->opC8(1);
+        temp_s0->opA4(1);
+        temp_s0->opBC(1);
+        temp_s0->opC8(1);
     }
     return 0;
 }
 
 s32 func_00005814(void) {
-    void *temp_s0;
-
-    temp_s0 = D_000181AC;
+    ScSysIface *temp_s0;
+    temp_s0 = (ScSysIface *)(D_000181AC);
     if (temp_s0 != NULL) {
-        ((ScSysIface *)temp_s0)->opCC();
-        ((ScSysIface *)temp_s0)->opC0();
-        ((ScSysIface *)temp_s0)->opA8();
+        temp_s0->opCC();
+        temp_s0->opC0();
+        temp_s0->opA8();
     }
     return 0;
 }
@@ -7161,11 +7158,10 @@ void func_0000EE10(s32 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE30);
 
 void func_0000EEA8(void **arg0) {
-    void *temp_a0;
-
-    temp_a0 = *arg0;
+    ScRefCount *temp_a0;
+    temp_a0 = (ScRefCount *)(*arg0);
     if (temp_a0 != NULL) {
-        ((ScRefCount *)temp_a0)->count = (s32) (((ScRefCount *)temp_a0)->count + 1);
+        temp_a0->count = (s32) (temp_a0->count + 1);
     }
 }
 #endif
@@ -7193,11 +7189,10 @@ void func_0000F560(s32 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F580);
 
 void func_0000F5F8(void **arg0) {
-    void *temp_a0;
-
-    temp_a0 = *arg0;
+    ScRefCount *temp_a0;
+    temp_a0 = (ScRefCount *)(*arg0);
     if (temp_a0 != NULL) {
-        ((ScRefCount *)temp_a0)->count = (s32) (((ScRefCount *)temp_a0)->count + 1);
+        temp_a0->count = (s32) (temp_a0->count + 1);
     }
 }
 #endif

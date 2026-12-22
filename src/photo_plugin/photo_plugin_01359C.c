@@ -748,13 +748,13 @@ extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 extern "C" void func_00021A70(void *s);
 
 s32 func_00022604(s32 s_, void *item_) {
-    void *s = (void *) s_;
+    PhotoObj *s = (PhotoObj *)((void *) s_);
     s32 item = (s32) item_;
     if (__builtin_expect(item == 0, 0)) {
-        if (((PhotoObj *)s)->unk0C == 0) {
+        if (s->unk0C == 0) {
             return 0;
         }
-        item = *(s32 *)((PhotoObj *)s)->unk08;
+        item = *(s32 *)s->unk08;
     }
     if (__builtin_expect(D_00031B40 != NULL, 0)) {
         func_00003F04((s32) D_00031B40, item, 1);

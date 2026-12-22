@@ -144,19 +144,19 @@ extern "C" const char D_0002099C[20];
 extern "C" const char D_000209B0[16];
 extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o);
 void func_00002D74(s32 a0) {
-    void *o = (void *) a0;
+    SuPageCtx *o = (SuPageCtx *)((void *) a0);
     void **host;
     func_00010104(2, 0);
-    host = (void **)((SuPageCtx *)o)->host;
+    host = (void **)o->host;
     ((void (*)(void **))((SuVt *)(*host))->fn1C)(host);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
-    host = (void **)((SuPageCtx *)o)->host;
+    host = (void **)o->host;
     ((void (*)(void **, const char *))((SuVt *)(*host))->fn44)(host, D_0002099C);
-    ((SuPageCtx *)o)->list->ShowItems(200.0f, 0.0f);
-    ((SuPageCtx *)o)->list->InfoExit(200.0f, 0.0f);
-    paf::PhXmList *l = ((SuPageCtx *)o)->list;
+    o->list->ShowItems(200.0f, 0.0f);
+    o->list->InfoExit(200.0f, 0.0f);
+    paf::PhXmList *l = o->list;
     l->IconMove(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
-    host = (void **)((SuPageCtx *)o)->host;
+    host = (void **)o->host;
     paf::PhWidget *w = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot(D_000209B0);
     if (__builtin_expect(w != 0, 0)) {
         w->KillTimerCB(0xD3);
@@ -771,14 +771,14 @@ extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
     if (obj->unk51 != 0) return 0;
     void **list = M2C_FIELD(o, void ***, 0x38);
     paf::View *view = M2C_FIELD(o, SdHost3F78 **, 0x1C)->GetView();
-    void *sub = item->sub;
+    SdSaveParam *sub = (SdSaveParam *)(item->sub);
     if (M2C_FIELD(sub, s32 *, 0x10) == 2) {
         func_0000E6A0((s32) view, list, item->id);
         {
             paf::SurfaceRCPtr<paf::Surface> t(0);
             func_00005A64(&item->tex, (M2C_UNK) t.ptr);
         }
-    } else if (obj->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && obj->unk50 < ((SdSaveParam *)sub)->unkA30) {
+    } else if (obj->unk50 != 0 && sub->unkA30 != 0 && obj->unk50 < sub->unkA30) {
         func_0000E8B8((s32) view, list, item->id);
         {
             paf::SurfaceRCPtr<paf::Surface> t(0);

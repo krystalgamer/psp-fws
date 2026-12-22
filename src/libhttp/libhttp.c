@@ -2441,11 +2441,10 @@ void func_00003CEC(SceHttpConnObj *arg0) {
 }
 
 void func_00003D08(SceHttpConnObj *arg0) {
-    void *temp_a1;
-
+    SceHttpParent *temp_a1;
     if (arg0 != NULL) {
-        temp_a1 = arg0->parent;
-        ((SceHttpParent *)temp_a1)->count = (s32) (((SceHttpParent *)temp_a1)->count - 1);
+        temp_a1 = (SceHttpParent *)(arg0->parent);
+        temp_a1->count = (s32) (temp_a1->count - 1);
     }
 }
 #endif
@@ -4633,25 +4632,24 @@ void func_000050F4(void *arg0) {
     s32 temp_v1_2;
     void *temp_a0;
     void *temp_s0;
-    void *var_s1;
-
-    var_s1 = arg0;
+    SceHttpHdrNode *var_s1;
+    var_s1 = (SceHttpHdrNode *)(arg0);
     if (arg0 != NULL) {
         do {
-            temp_v1 = ((SceHttpHdrNode *)var_s1)->unk0;
+            temp_v1 = var_s1->unk0;
             if (temp_v1 != 0) {
                 func_00006388(temp_v1);
-                ((SceHttpHdrNode *)var_s1)->unk0 = 0;
+                var_s1->unk0 = 0;
             }
-            temp_v1_2 = ((SceHttpHdrNode *)var_s1)->unk4;
+            temp_v1_2 = var_s1->unk4;
             if (temp_v1_2 != 0) {
                 func_00006388(temp_v1_2);
-                ((SceHttpHdrNode *)var_s1)->unk4 = 0;
+                var_s1->unk4 = 0;
             }
-            temp_s0 = ((SceHttpHdrNode *)var_s1)->next;
-            ((SceHttpHdrNode *)var_s1)->next = NULL;
+            temp_s0 = var_s1->next;
+            var_s1->next = NULL;
             temp_a0 = var_s1;
-            var_s1 = temp_s0;
+            var_s1 = (SceHttpHdrNode *)(temp_s0);
             func_00006388((s32) temp_a0);
         } while (temp_s0 != NULL);
     }
@@ -7792,11 +7790,10 @@ s32 func_0000BA9C(SceHttpMd5Entry *m) {
 }
 
 void func_0000BAF8(SceHttpConnObj *arg0) {
-    void *temp_a1;
-
+    SceHttpParent *temp_a1;
     if (arg0 != NULL) {
-        temp_a1 = arg0->parent;
-        ((SceHttpParent *)temp_a1)->count = (s32) (((SceHttpParent *)temp_a1)->count - 1);
+        temp_a1 = (SceHttpParent *)(arg0->parent);
+        temp_a1->count = (s32) (temp_a1->count - 1);
     }
 }
 #endif

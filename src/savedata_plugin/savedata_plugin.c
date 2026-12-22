@@ -784,14 +784,14 @@ extern "C" void func_00001258(void *a, s32 b);
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 
 extern "C" void func_00000BE4(paf::PhWidget *w) {
-    void *d = D_00022EE0;
+    SuPageCtx *d = (SuPageCtx *)(D_00022EE0);
     void *t = M2C_FIELD(d, void **, 0x30);
     func_0000FA70(t, 0, (const char *) &D_0002197C);
     func_0000FA70(M2C_FIELD(d, void **, 0x30), 2, "savedata_title_text");
     func_0000FA70(M2C_FIELD(d, void **, 0x30), 3, "detail_text");
     func_0000FA70(M2C_FIELD(d, void **, 0x30), 4, "detail_sub_text");
-    if (M2C_FIELD(((SuPageCtx *)(d))->table, u8 *, 4) != 0) {
-        if (func_00009FAC(((SuPageCtx *)(d))->table) == 0) {
+    if (M2C_FIELD(d->table, u8 *, 4) != 0) {
+        if (func_00009FAC(d->table) == 0) {
             func_00004670(w, d, 1);
             func_00001258(d, 0x80102101);
         }
@@ -965,22 +965,22 @@ struct SdHost0F20 {
     virtual paf::View *GetView();
 };
 void func_00000F20(s32 a0) {
-    void *o = (void *) a0;
+    SuPageCtx *o = (SuPageCtx *)((void *) a0);
     paf::PhWidget *w = (paf::PhWidget *) M2C_FIELD(o, SdHost0F20 **, 0x1C)->GetView()->PageRoot((const char *) &D_0002197C);
     if (w == 0) return;
     w = (paf::PhWidget *) M2C_FIELD(o, SdHost0F20 **, 0x1C)->GetView()->PageRoot((const char *) &D_0002197C);
     if (w == 0) return;
     func_00004670(w, o, 1);
-    func_00005E68(((SuPageCtx *)(o))->pageMgr, 0);
+    func_00005E68(o->pageMgr, 0);
     func_0000D214(M2C_FIELD(o, s32 *, 0x28));
     func_00009EC0(M2C_FIELD(o, s32 *, 0x28));
-    if (__builtin_expect(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58 != 0, 1)) {
-        func_000040D0(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58);
+    if (__builtin_expect(((SuPageCtx *)(o->pageMgr))->unk58 != 0, 1)) {
+        func_000040D0(((SuPageCtx *)(o->pageMgr))->unk58);
     }
-    func_00003234(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, (s32) w);
+    func_00003234(((SuPageCtx *)(o->pageMgr))->unk58, (s32) w);
     func_00004950(o);
-    sceVshCommonGui_01B60A5C(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, s32 *, 0x1C), 200.0f, 0.0f);
-    void *jm = ((SuPageCtx *)(o))->jobMgr;
+    sceVshCommonGui_01B60A5C(M2C_FIELD(((SuPageCtx *)(o->pageMgr))->unk58, s32 *, 0x1C), 200.0f, 0.0f);
+    void *jm = o->jobMgr;
     func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
 }
 #else

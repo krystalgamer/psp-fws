@@ -200,12 +200,11 @@ s32 func_0006FE08(struct Unk_func_0006FE08_0 *arg0) {
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006FE08(struct Unk_func_0006FE08_0 *arg0) {
     s32 var_a0;
-    void *temp_v1;
-
-    temp_v1 = ((MsVideoMainObj *)arg0)->unk304;
+    MsVideoMainFlags *temp_v1;
+    temp_v1 = (MsVideoMainFlags *)(((MsVideoMainObj *)arg0)->unk304);
     var_a0 = 0;
-    if (((MsVideoMainFlags *)temp_v1)->unk08 != 0) {
-        var_a0 = ((MsVideoMainFlags *)temp_v1)->unk09 != 0;
+    if (temp_v1->unk08 != 0) {
+        var_a0 = temp_v1->unk09 != 0;
     }
     return var_a0;
 }
