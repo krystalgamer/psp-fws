@@ -1841,6 +1841,16 @@ public:
 #define PAF_BASE_SIZE 0x3C
 #endif
 
+typedef struct Mp4PsTag {
+    s32 tag;
+    u8 *data;
+} Mp4PsTag;
+
+typedef struct VideoTagBuf {
+    u8 pad0[8];
+    u8 *data;
+} VideoTagBuf;
+
 typedef struct VideoCmdMsg {
     s32 unk0;
     u8 unk4;
@@ -4237,17 +4247,17 @@ s32 func_000267E8(VideoStateObj *arg0);
 void func_000267F4(VideoStateObj *arg0);
 s32 func_00026800(VideoStateObj *arg0);
 s32 func_00026878(s32 *arg0);
-s32 func_00026880(s32 arg0, s32 arg1);
-void func_000268B8(void *arg0);
-void func_000268C4(s32 arg0);
+s32 func_00026880(Mp4PsTag *arg0, u8 *arg1);
+void func_000268B8(Mp4PsTag *arg0);
+void func_000268C4(Mp4PsTag *arg0);
 s32 func_000268D0(s32 *arg0);
-s32 func_000268D8(s32 arg0);
-s32 func_00026960(s32 arg0, s32 arg1);
-void func_000269D4(void *arg0);
-void func_000269E0(s32 arg0);
+s32 func_000268D8(Mp4PsTag *arg0);
+s32 func_00026960(Mp4PsTag *arg0, u8 *arg1);
+void func_000269D4(Mp4PsTag *arg0);
+void func_000269E0(Mp4PsTag *arg0);
 s32 func_000269EC(s32 *arg0);
-s32 func_000269F4(s32 arg0);
-s32 func_00026A6C(s32 arg0, s32 arg1);
+s32 func_000269F4(Mp4PsTag *arg0);
+s32 func_00026A6C(Mp4PsTag *arg0, u8 *arg1);
 s32 func_00026B48(void);
 s32 func_00026BE0(s32);
 void func_00026CB8(VideoStateObj *arg0);
@@ -4602,14 +4612,14 @@ s32 func_0002FD0C(void);
 s32 func_0002FD14(void);
 s32 func_0002FD1C(void);
 void func_00030138(void);
-s32 func_000302D4(void *arg0, void *arg1);
-s32 func_00030310(void *arg0, void *arg1);
-s32 func_0003037C(void *arg0, void *arg1);
+s32 func_000302D4(VideoTagBuf *arg0, s8 *arg1);
+s32 func_00030310(VideoTagBuf *arg0, s8 *arg1);
+s32 func_0003037C(VideoTagBuf *arg0, s8 *arg1);
 void func_00030B7C(void *arg0);
 void func_00030BD8(s32, s32);
-s32 func_00030DE8(void *arg0, void *arg1);
-s32 func_00030E24(void *arg0, void *arg1);
-s32 func_00030E90(void *arg0, void *arg1);
+s32 func_00030DE8(VideoTagBuf *arg0, s8 *arg1);
+s32 func_00030E24(VideoTagBuf *arg0, s8 *arg1);
+s32 func_00030E90(VideoTagBuf *arg0, s8 *arg1);
 void func_00031804(s32 arg0);
 s32 func_00031BF8(s32, s32);
 void func_00031E7C(s32 **arg0);

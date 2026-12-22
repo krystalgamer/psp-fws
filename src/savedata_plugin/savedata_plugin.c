@@ -1828,8 +1828,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002AC4);
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002BD8);
 
-void func_00002C00(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+void func_00002C00(s32 arg0, paf::PhEvent *arg1) {
+    if ((arg1->unk8 >> 8) & 0x80) {
 
     } else {
         func_00002D74((s32) D_00022EE0);
