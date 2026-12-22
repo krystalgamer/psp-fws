@@ -697,7 +697,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", _ZN14Class_000545F0D0Ev);
 #if FW_VERSION >= 350
 void func_0002F820(s32 arg0) {
     func_00037354(arg0, 0);
-    M2C_FIELD(arg0, s8 *, 0x39) = 0;
+    ((VideoMainBytes *)arg0)->s39 = 0;
 }
 #endif
 
@@ -785,10 +785,10 @@ void func_0002FFB0(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((VideoMainObj *)var_a0)->unk04.p;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = ((VideoMainObj *)var_v0)->unk04.p;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -1445,7 +1445,7 @@ void func_00034258(struct Unk_func_00034258_0 *arg0) {
 }
 
 void func_0003429C(struct Unk_func_0003429C_0 *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x94) = 0;
+    ((VideoMainBytes *)arg0)->b94.s = 0;
     func_000377F4((s32) arg0, 0);
     func_00037568((s32) arg0);
     func_000342D8((s32) arg0);
@@ -1791,7 +1791,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00037D60);
 #if FW_VERSION >= 350
 s32 func_00037D60(s32 arg0, s32 arg1, s32 arg2) {
     scePaf_7620CFFD(arg1, arg0 + 0x48, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *)(arg1 + arg2))[-1] = 0;
     return 0;
 }
 #endif
@@ -1803,7 +1803,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00037DAC);
 #if FW_VERSION >= 350
 s32 func_00037DAC(s32 arg0, s32 arg1, s32 arg2) {
     scePaf_7620CFFD(arg1, arg0 + 0x4C, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *)(arg1 + arg2))[-1] = 0;
     return 0;
 }
 #endif
@@ -1815,7 +1815,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00037DF8);
 #if FW_VERSION >= 350
 s32 func_00037DF8(s32 arg0, s32 arg1, s32 arg2) {
     scePaf_7620CFFD(arg1, arg0 + 0x50, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *)(arg1 + arg2))[-1] = 0;
     return 0;
 }
 #endif

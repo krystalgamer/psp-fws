@@ -31,7 +31,7 @@ void func_00027DF4(s32 arg0) {
 }
 
 s32 func_00027E10(s32 arg0) {
-    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+    return (((VideoMainBytes *)arg0)->u01 + (((VideoMainBytes *)arg0)->u00 << 8)) & 0xFFFF;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0279FC", func_00027E28);

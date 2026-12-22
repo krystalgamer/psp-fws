@@ -17,10 +17,10 @@ void func_0003D464(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((VideoMainObj *)var_a0)->unk04.p;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = ((VideoMainObj *)var_v0)->unk04.p;
             PSJSHeap::private_free((void*) (var_v0));
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -129,7 +129,7 @@ void func_0003C378(void *arg0, s32 arg1) {
 
     temp_s2 = arg0 + 0xC;
     func_000250D0(temp_s2);
-    func_0004C048((s32) arg0, M2C_FIELD(arg0, s32 *, 8), arg1);
+    func_0004C048((s32) arg0, ((VideoMainObj *)arg0)->unk08.s, arg1);
     func_000250EC(temp_s2);
 }
 
@@ -439,10 +439,10 @@ s32 func_0003D264(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_s0 = func_0003FFE0(arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
-            temp_v0 = M2C_FIELD(arg0, void ***, 0x50);
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, s32), 0xC)(temp_v0, 0, M2C_FIELD(arg0, s32 *, (0x128 + LAYOUT_350_P8)));
-            temp_a0 = M2C_FIELD(arg0, void ***, 0x50);
-            M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, s32), 0xC)(temp_a0, 1, M2C_FIELD(arg0, s32 *, (0x138 + LAYOUT_350_P8)));
+            temp_v0 = ((VideoMainObj *)arg0)->unk50.pp;
+            (*(VideoMainVt **)temp_v0)->fn0C.fn_vpi(temp_v0, 0, ((VideoMainVer128 *)arg0)->unk128);
+            temp_a0 = ((VideoMainObj *)arg0)->unk50.pp;
+            (*(VideoMainVt **)temp_a0)->fn0C.fn_vpi(temp_a0, 1, ((VideoMainVer128 *)arg0)->unk138);
         }
     }
     func_000250EC((s32) temp_s4);
@@ -462,10 +462,10 @@ s32 func_0003D264(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_s0 = func_0003FFE0(arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
-            temp_v0 = M2C_FIELD(arg0, void ***, 0x4C);
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, s32), 0xC)(temp_v0, 0, M2C_FIELD(arg0, s32 *, 0x118));
-            temp_a0 = M2C_FIELD(arg0, void ***, 0x4C);
-            M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, s32), 0xC)(temp_a0, 1, M2C_FIELD(arg0, s32 *, 0x128));
+            temp_v0 = ((VideoMainObj *)arg0)->unk4C.pp;
+            (*(VideoMainVt **)temp_v0)->fn0C.fn_vpi(temp_v0, 0, ((VideoMainObj *)arg0)->unk118);
+            temp_a0 = ((VideoMainObj *)arg0)->unk4C.pp;
+            (*(VideoMainVt **)temp_a0)->fn0C.fn_vpi(temp_a0, 1, ((VideoMainObj *)arg0)->unk128);
         }
     }
     func_000250EC(temp_s4);
@@ -501,9 +501,9 @@ s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
 
     temp_v0 = arg0->unkB0;
     if (temp_v0 != 0) {
-        return M2C_FIELD(temp_v0, s32 *, 8);
+        return ((VideoMainObj *)temp_v0)->unk08.s;
     }
-    return M2C_FIELD(arg0, s32 *, 0xC0);
+    return ((VideoMainObj *)arg0)->unkC0;
 }
 #endif
 
@@ -511,11 +511,11 @@ s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
 s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0xA4);
+    temp_v0 = ((VideoMainObj *)arg0)->unkA4;
     if (temp_v0 != NULL) {
-        return M2C_FIELD(temp_v0, s32 *, 8);
+        return ((VideoMainObj *)temp_v0)->unk08.s;
     }
-    return M2C_FIELD(arg0, s32 *, 0xB4);
+    return ((VideoMainObj *)arg0)->unkB4.s;
 }
 #endif
 
@@ -535,11 +535,11 @@ s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
 s32 func_0003D93C(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, (0xA0 + LAYOUT_310_P4 + LAYOUT_350_P12));
+    temp_v0 = ((VideoMainVerA0 *)arg0)->unkA0;
     if (temp_v0 != NULL) {
-        return M2C_FIELD(temp_v0, s32 *, 0xC);
+        return ((VideoMainObj *)temp_v0)->unk0C.s;
     }
-    return M2C_FIELD(arg0, s32 *, (0xB4 + LAYOUT_310_P4 + LAYOUT_350_P12));
+    return ((VideoMainVerA0 *)arg0)->unkB4;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0003D958);
@@ -604,7 +604,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0003F4F4);
 s32 func_0003E498(void *arg0, s32 arg1) {
     void *temp_s0;
 
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    ((VideoMainObj *)arg0)->unk48 = arg1;
     temp_s0 = arg0 + 0x3C;
     func_00024214((s32) temp_s0, arg1 + 0x94, 0);
     func_00024214((s32) temp_s0, arg1 + 0xA8, 3);
@@ -623,7 +623,7 @@ s32 func_0003F500(struct Unk_func_0003F500_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 310
 s32 func_0003E52C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
+    ((VideoMainObj *)arg0)->unk5C = arg1;
     return 0;
 }
 
@@ -854,7 +854,7 @@ s32 func_00041A40(void *arg0, s32 arg1) {
 
     temp_s2 = arg0 + 0x4C;
     func_000250D0(temp_s2);
-    M2C_FIELD(arg0, s32 *, 0x60) = arg1;
+    ((VideoMainObj *)arg0)->unk60.s = arg1;
     func_000250EC(temp_s2);
     return 0;
 }
@@ -1061,8 +1061,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00041D60);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00042C90);
 
 s32 func_00042E1C(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    ((VideoMainObj *)arg0)->unk8C.s = 0;
+    ((VideoMainObj *)arg0)->unk88 = 0;
     return 0;
 }
 #endif
@@ -1114,11 +1114,11 @@ s32 func_00043018(struct Unk_func_00043018_0 *arg0, s32 *arg1) {
 
     var_v1 = 1;
     if (arg1 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, void **, 0x8C);
+        temp_a0 = ((VideoMainObj *)arg0)->unk8C.p;
         var_v1 = 6;
         if (temp_a0 != NULL) {
             var_v1 = 0;
-            *arg1 = M2C_FIELD(temp_a0, s32 *, 8);
+            *arg1 = ((VideoMainObj *)temp_a0)->unk08.s;
         }
     }
     return var_v1;
@@ -1276,11 +1276,11 @@ s32 func_00042E8C(void *arg0) {
 
     temp_s2 = arg0 + 0x48;
     func_000250D0(temp_s2);
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    ((VideoMainObj *)arg0)->unk54 = 0;
+    ((VideoMainObj *)arg0)->unk7C = 0;
     func_00043098((s32) arg0);
-    temp_s1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *), 0x30)(arg0);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, M2C_UNK), 0x2C)(arg0, 0);
+    temp_s1 = (*(VideoMainVt **)arg0)->fn30(arg0);
+    (*(VideoMainVt **)arg0)->fn2C(arg0, 0);
     func_000250EC(temp_s2);
     return temp_s1;
 }
@@ -1609,7 +1609,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004599C);
 
 #if FW_VERSION >= 300
 s32 func_00045A14(struct Unk_func_00045A14_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x180) = arg1;
+    ((VideoMainObj *)arg0)->unk180 = arg1;
     return 0;
 }
 #endif
@@ -1654,7 +1654,7 @@ s32 func_00045A98(struct Unk_func_00045A98_0 *arg0) {
     void **temp_a0;
 
     temp_a0 = arg0->unk44;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x20)(temp_a0);
+    (*(VideoMainVt **)temp_a0)->fn20(temp_a0);
     return 0;
 }
 #endif
@@ -1677,7 +1677,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00045AC4);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004401C);
 
 s32 func_00044074(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x64) = arg1;
+    ((VideoMainObj *)arg0)->unk64 = arg1;
     return 0;
 }
 #endif
@@ -1863,7 +1863,7 @@ void func_0004663C(s32 arg0) {
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 s32 func_00044DC4(void) {
-    return M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
+    return ((VideoMainObj *) paf::Framework::Instance())->unk9C.s;
 }
 #endif
 
@@ -1993,10 +1993,10 @@ void func_00047904(void *arg0) {
     func_00005DF0((s32) (arg0 + 0x1288), 0);
     func_00005DF0((s32) (arg0 + 0x1284), 0);
     func_00005DF0((s32) (arg0 + 0x128C), 0);
-    M2C_FIELD(arg0, s8 *, 0x1280) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1290) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1274) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1270) = 0;
+    ((VideoMainBytes *)arg0)->b1280.s = 0;
+    ((VideoMainBytes *)arg0)->s1290 = 0;
+    ((VideoMainObj *)arg0)->unk1274 = 0;
+    ((VideoMainObj *)arg0)->unk1270 = 0;
 }
 #endif
 
@@ -2006,10 +2006,10 @@ void func_00047904(void *arg0) {
     func_00005DF0(arg0 + 0x1288, 0);
     func_00005DF0(arg0 + 0x1284, 0);
     func_00005DF0(arg0 + 0x128C, 0);
-    M2C_FIELD(arg0, s8 *, 0x1280) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1290) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1274) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1270) = 0;
+    ((VideoMainBytes *)arg0)->b1280.s = 0;
+    ((VideoMainBytes *)arg0)->s1290 = 0;
+    ((VideoMainObj *)arg0)->unk1274 = 0;
+    ((VideoMainObj *)arg0)->unk1270 = 0;
 }
 #endif
 
@@ -2055,17 +2055,17 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00048D9C);
 void func_0004833C(void *arg0) {
     s32 var_v0;
 
-    M2C_FIELD(arg0, s32 *, 0x12C8) = (s32) M2C_FIELD(arg0, s32 *, 0x1330);
+    ((VideoMainObj *)arg0)->unk12C8 = (s32) ((VideoMainObj *)arg0)->unk1330;
     var_v0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x12D8) = (s32) M2C_FIELD(arg0, s32 *, 0x1334);
-    M2C_FIELD(arg0, s32 *, 0x12D0) = (s32) M2C_FIELD(arg0, s32 *, 0x1340);
-    M2C_FIELD(arg0, s32 *, 0x12E0) = (s32) M2C_FIELD(arg0, s32 *, 0x1344);
-    M2C_FIELD(arg0, s32 *, 0x12CC) = (s32) M2C_FIELD(arg0, s32 *, 0x1338);
-    M2C_FIELD(arg0, s32 *, 0x12D4) = (s32) M2C_FIELD(arg0, s32 *, 0x1348);
-    M2C_FIELD(arg0, s32 *, 0x12DC) = (s32) M2C_FIELD(arg0, s32 *, 0x133C);
-    M2C_FIELD(arg0, s32 *, 0x12E4) = (s32) M2C_FIELD(arg0, s32 *, 0x134C);
-    if (M2C_FIELD(arg0, u8 *, 0x1280) != 0) {
-        var_v0 = M2C_FIELD(arg0, u8 *, 0x1281) != 0;
+    ((VideoMainObj *)arg0)->unk12D8 = (s32) ((VideoMainObj *)arg0)->unk1334;
+    ((VideoMainObj *)arg0)->unk12D0 = (s32) ((VideoMainObj *)arg0)->unk1340;
+    ((VideoMainObj *)arg0)->unk12E0 = (s32) ((VideoMainObj *)arg0)->unk1344;
+    ((VideoMainObj *)arg0)->unk12CC = (s32) ((VideoMainObj *)arg0)->unk1338;
+    ((VideoMainObj *)arg0)->unk12D4 = (s32) ((VideoMainObj *)arg0)->unk1348;
+    ((VideoMainObj *)arg0)->unk12DC = (s32) ((VideoMainObj *)arg0)->unk133C;
+    ((VideoMainObj *)arg0)->unk12E4 = (s32) ((VideoMainObj *)arg0)->unk134C;
+    if (((VideoMainBytes *)arg0)->b1280.u != 0) {
+        var_v0 = ((VideoMainBytes *)arg0)->u1281 != 0;
     }
     func_00048F24((s32) arg0, var_v0);
 }
@@ -2157,10 +2157,10 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049564);
 
 #if FW_VERSION >= 310
 void func_00048EB8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1358) = (s32) (((arg1 ^ 4) != 0) ? 0 : 8);
-    M2C_FIELD(arg0, s32 *, 0x1350) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1354) = 0;
-    M2C_FIELD(arg0, s32 *, 0x135C) = 0;
+    ((VideoMainObj *)arg0)->unk1358 = (s32) (((arg1 ^ 4) != 0) ? 0 : 8);
+    ((VideoMainObj *)arg0)->unk1350 = 0;
+    ((VideoMainObj *)arg0)->unk1354 = 0;
+    ((VideoMainObj *)arg0)->unk135C = 0;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00048ED8);
@@ -2404,7 +2404,7 @@ void func_0004C260(struct Unk_func_0004C260_0 *arg0, u32 arg1) {
     if (arg1 >= 3U) {
 
     } else {
-        M2C_FIELD(arg0, u32 *, 0x520) = arg1;
+        ((VideoMainObj *)arg0)->unk520 = arg1;
         func_0004C484();
     }
 }
@@ -2421,8 +2421,8 @@ void func_0004C260(struct Unk_func_0004C260_0 *arg0, u32 arg1) {
 
 #if FW_VERSION >= 300
 void func_0004C28C(struct Unk_func_0004C28C_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x524) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x528) = arg2;
+    ((VideoMainObj *)arg0)->unk524 = arg1;
+    ((VideoMainObj *)arg0)->unk528 = arg2;
     func_0004C484();
 }
 #else
@@ -2623,8 +2623,8 @@ void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
         temp_v0_2 = ((void *) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::FindChild((char const*) ("video_home_menu_plane"), 0));
         arg0->unk20 = temp_v0_2;
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-            M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+            ((VideoMainBytes *)temp_v0_2)->b1FD.s = 0;
+            ((VideoMainBytes *)temp_v0_2)->s1FE = 0;
             ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
         }
     }
@@ -2795,9 +2795,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004C048);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004C088);
 
 void func_0004C0CC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (arg0 + 4);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((VideoMainObj *)arg0)->unk08.s = (s32) (arg0 + 4);
+    ((VideoMainObj *)arg0)->unk04.s = 0;
+    ((VideoMainObj *)arg0)->unk00.s = 0;
 }
 #endif
 
@@ -2843,10 +2843,10 @@ s32 func_0004570C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_s0 = func_000472AC(arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
-            temp_v0 = M2C_FIELD(arg0, void ***, 0x4C);
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, s32), 0x24)(temp_v0, 0, M2C_FIELD(arg0, s32 *, 0x108));
-            temp_a0 = M2C_FIELD(arg0, void ***, 0x4C);
-            M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, s32), 0x24)(temp_a0, 1, M2C_FIELD(arg0, s32 *, 0x118));
+            temp_v0 = ((VideoMainObj *)arg0)->unk4C.pp;
+            (*(VideoMainVt **)temp_v0)->fn24(temp_v0, 0, ((VideoMainObj *)arg0)->unk108);
+            temp_a0 = ((VideoMainObj *)arg0)->unk4C.pp;
+            (*(VideoMainVt **)temp_a0)->fn24(temp_a0, 1, ((VideoMainObj *)arg0)->unk118);
         }
     }
     func_000250EC(temp_s4);
@@ -2936,14 +2936,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0003F3D8);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00046700);
 
 s32 func_0004672C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+    ((VideoMainObj *)arg0)->unk50.s = arg1;
     return 0;
 }
 
 s32 func_00046738(void *arg0, s32 arg1) {
     void *temp_s0;
 
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((VideoMainObj *)arg0)->unk44.s = arg1;
     temp_s0 = arg0 + 0x3C;
     func_00024214((s32) temp_s0, arg1 + 0x84, 0);
     func_00024214((s32) temp_s0, arg1 + 0x98, 3);
@@ -2953,12 +2953,12 @@ s32 func_00046738(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00046794);
 
 s32 func_000467C0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+    ((VideoMainObj *)arg0)->unk54 = arg1;
     return 0;
 }
 
 s32 func_000467CC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+    ((VideoMainObj *)arg0)->unk58 = arg1;
     return 0;
 }
 
@@ -3024,16 +3024,16 @@ void func_00048860(void *arg0) {
     void *var_a0;
     void *var_v0;
 
-    var_v0 = M2C_FIELD(arg0, void **, 0x68);
+    var_v0 = ((VideoMainObj *)arg0)->unk68;
     if (var_v0 != NULL) {
         do {
-            var_v0 = M2C_FIELD(var_v0, void **, 0x38);
+            var_v0 = ((VideoMainObj *)var_v0)->unk38.p;
         } while (var_v0 != NULL);
     }
-    var_a0 = M2C_FIELD(arg0, void **, 0x70);
+    var_a0 = ((VideoMainObj *)arg0)->unk70.p;
     if (var_a0 != NULL) {
         do {
-            var_a0 = M2C_FIELD(var_a0, void **, 0x24);
+            var_a0 = ((VideoMainObj *)var_a0)->unk24.p;
         } while (var_a0 != NULL);
     }
 }
@@ -3065,7 +3065,7 @@ s32 func_00048D20(void *arg0) {
 
     temp_s1 = arg0 + 0x4C;
     func_000250D0(temp_s1);
-    M2C_FIELD(arg0, s8 *, 0x5C) = 0;
+    ((VideoMainBytes *)arg0)->s5C = 0;
     func_000250EC(temp_s1);
     return 0;
 }
@@ -3082,10 +3082,10 @@ s32 func_00049108(void *arg0, void *arg1) {
 
     temp_s2 = arg0 + 0x54;
     func_000250D0(temp_s2);
-    temp_v1 = M2C_FIELD(arg0, void ***, 0x74);
-    M2C_FIELD(arg0, void ***, 0x74) = (void **) (arg1 + 0x24);
+    temp_v1 = ((VideoMainObj *)arg0)->unk74;
+    ((VideoMainObj *)arg0)->unk74 = (void **) (arg1 + 0x24);
     *temp_v1 = arg1;
-    M2C_FIELD(arg1, s32 *, 0x24) = 0;
+    ((VideoMainObj *)arg1)->unk24.s = 0;
     func_000250EC(temp_s2);
     return 0;
 }
@@ -3099,7 +3099,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049278);
 void func_000492A0(void *arg0, s32 arg1) {
     void *temp_s0;
 
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    ((VideoMainObj *)arg0)->unk48 = arg1;
     temp_s0 = arg0 + 0x3C;
     func_00024214((s32) temp_s0, arg1 + 0xD8, 2);
     func_00024214((s32) temp_s0, arg1 + 0xEC, 3);
@@ -3138,10 +3138,10 @@ void func_00049850(s32 arg0) {
 void func_0004985C(void *arg0) {
     void *var_v0;
 
-    var_v0 = M2C_FIELD(arg0, void **, 0xA4);
+    var_v0 = ((VideoMainObj *)arg0)->unkA4;
     if (var_v0 != NULL) {
         do {
-            var_v0 = M2C_FIELD(var_v0, void **, 0x30);
+            var_v0 = ((VideoMainObj *)var_v0)->unk30.p;
         } while (var_v0 != NULL);
     }
 }
@@ -3159,8 +3159,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049DC0);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049F3C);
 
 s32 func_00042E1C(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    ((VideoMainObj *)arg0)->unk8C.s = 0;
+    ((VideoMainObj *)arg0)->unk88 = 0;
     return 0;
 }
 
@@ -3182,11 +3182,11 @@ s32 func_0004A2C4(void *arg0, s32 *arg1) {
 
     var_v1 = 1;
     if (arg1 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, void **, 0x9C);
+        temp_a0 = ((VideoMainObj *)arg0)->unk9C.p;
         var_v1 = 6;
         if (temp_a0 != NULL) {
             var_v1 = 0;
-            *arg1 = M2C_FIELD(temp_a0, s32 *, 4);
+            *arg1 = ((VideoMainObj *)temp_a0)->unk04.s;
         }
     }
     return var_v1;
@@ -3255,10 +3255,10 @@ void func_0004AB54(s32 arg0) {
 void func_00043AB0(void *arg0) {
     void *var_v0;
 
-    var_v0 = M2C_FIELD(arg0, void **, 0x114);
+    var_v0 = ((VideoMainObj *)arg0)->unk114;
     if (var_v0 != NULL) {
         do {
-            var_v0 = M2C_FIELD(var_v0, void **, 0x40);
+            var_v0 = ((VideoMainObj *)var_v0)->unk40;
         } while (var_v0 != NULL);
     }
 }
@@ -3276,7 +3276,7 @@ s32 func_0004B21C(void *arg0) {
 
     temp_s1 = arg0 + 0x48;
     func_000250D0(temp_s1);
-    M2C_FIELD(arg0, s8 *, 0x58) = 0;
+    ((VideoMainBytes *)arg0)->s58 = 0;
     func_000250EC(temp_s1);
     return 0;
 }
@@ -3286,7 +3286,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B260);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B2F0);
 
 s32 func_0004B32C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((VideoMainObj *)arg0)->unk44.s = arg1;
     func_00024214((s32) (arg0 + 0x3C), arg1 + 0x18, (s32) arg0);
     return 0;
 }
@@ -3376,7 +3376,7 @@ s32 func_0004C014(void *arg0) {
 
     temp_s1 = arg0 + 0x48;
     func_000250D0(temp_s1);
-    M2C_FIELD(arg0, s8 *, 0x58) = 0;
+    ((VideoMainBytes *)arg0)->s58 = 0;
     func_000250EC(temp_s1);
     return 0;
 }
@@ -3387,10 +3387,10 @@ s32 func_0004C058(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 
     temp_s2 = arg0 + 0x50;
     func_000250D0(temp_s2);
-    temp_v1 = M2C_FIELD(arg0, void ***, 0x70);
-    M2C_FIELD(arg0, void ***, 0x70) = (void **) (arg3 + 0x20);
+    temp_v1 = ((VideoMainObj *)arg0)->unk70.pp;
+    ((VideoMainObj *)arg0)->unk70.pp = (void **) (arg3 + 0x20);
     *temp_v1 = arg3;
-    M2C_FIELD(arg3, s32 *, 0x20) = 0;
+    ((VideoMainObj *)arg3)->unk20.s = 0;
     func_000250EC(temp_s2);
     func_0004C170((s32) arg0);
     return 0;
@@ -3399,12 +3399,12 @@ s32 func_0004C058(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004C0C0);
 
 s32 func_0004C138(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x178) = arg1;
+    ((VideoMainObj *)arg0)->unk178 = arg1;
     return 0;
 }
 
 s32 func_0004C144(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((VideoMainObj *)arg0)->unk44.s = arg1;
     func_00024214((s32) (arg0 + 0x3C), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
@@ -3426,8 +3426,8 @@ s32 func_0004C1B4(void) {
 s32 func_0004C1BC(void *arg0) {
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x44);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x70)(temp_a0);
+    temp_a0 = ((VideoMainObj *)arg0)->unk44.pp;
+    (*(VideoMainVt **)temp_a0)->fn70(temp_a0);
     return 0;
 }
 
@@ -3464,10 +3464,10 @@ void func_0004C7AC(s32 arg0) {
 void func_0004C7B8_v271(void *arg0) {
     void *var_v0;
 
-    var_v0 = M2C_FIELD(arg0, void **, 0x60);
+    var_v0 = ((VideoMainObj *)arg0)->unk60.p;
     if (var_v0 != NULL) {
         do {
-            var_v0 = M2C_FIELD(var_v0, void **, 0x18);
+            var_v0 = ((VideoMainObj *)var_v0)->unk18;
         } while (var_v0 != NULL);
     }
 }
@@ -3499,7 +3499,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00046510);
 s32 func_0004CCC4(void *arg0, s32 arg1) {
     void *temp_s0;
 
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((VideoMainObj *)arg0)->unk44.s = arg1;
     temp_s0 = arg0 + 0x3C;
     func_00024214((s32) temp_s0, arg1 + 0x40, 0);
     func_00024214((s32) temp_s0, arg1 + 0x54, 1);
