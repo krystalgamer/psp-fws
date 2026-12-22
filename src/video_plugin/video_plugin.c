@@ -194,7 +194,50 @@ void func_0000029C(void) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000029C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Obj_02D0 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    paf::View *view;
+    u32 f08;
+    void *page;
+    bool f10;
+    u8 pad11[7];
+    bool f18;
+    u8 pad19[7];
+    s32 f20;
+};
+
+extern "C" void func_000002D0(void) {
+    if (D_00045A40 == NULL) {
+        return;
+    }
+    Obj_02D0 *self = (Obj_02D0 *)D_00045A40;
+    if (self->f20 == 1) {
+        return;
+    }
+    if (!self->f10) {
+        if (self->view != NULL && self->page != NULL) {
+            self->view->PageOpen(self->page, 0, 0);
+        }
+        self->f10 = true;
+        self->v0C();
+    }
+    if (self->f18) {
+        if (func_000171C8(self) != 0) {
+            return;
+        }
+        self->v14();
+        if (self->view != NULL && self->page != NULL) {
+            self->view->PageActivate(self->page);
+        }
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", func_000002D0);
 #endif
 
