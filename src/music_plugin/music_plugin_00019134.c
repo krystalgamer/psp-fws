@@ -418,7 +418,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019E44);
 #endif
 
 extern "C" char *func_0001B66C(void *, s32);
-extern "C" void _ZN14Class_0005CFA0D1Ev(void *);
 struct DirBuf34 {
     u8 path[0x410];
     u8 dirent[0x158];

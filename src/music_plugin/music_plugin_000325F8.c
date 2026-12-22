@@ -169,7 +169,6 @@ extern "C" {
 It_33734 func_00033648(V_33734 *, const It_33734 &, const It_33734 &);
 It_33734 func_00033734(V_33734 *, const It_33734 &, const It_33734 &);
 extern const char D_0005E5E4[];
-void _ZN14Class_0005CFA0D1Ev(void *);
 const char *func_0001B66C(void *, const char *);
 s32 func_0003B014(Item32CF8 *);
 s32 func_0003DE7C(Item32CF8 *);
@@ -192,7 +191,7 @@ static inline Iter6C erase6C(Arr6C *a, Iter6C it) {
 struct Mgr32CF8 {
     u8 buf[0x410];
     Mgr32CF8(const char *p) { func_0001B518(this, (s32)p); }
-    ~Mgr32CF8() { _ZN14Class_0005CFA0D1Ev(this); }
+    ~Mgr32CF8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
 };
 
 extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
@@ -857,7 +856,6 @@ struct Arr_00035FC8;
 
 extern "C" {
 const char *func_0001B66C(void *, const char *);
-void _ZN14Class_0005CFA0D1Ev(void *);
 s32 sce_paf_private_sprintf(char *, const char *, ...);
 s32 sceIoGetstat(const char *, void *);
 s32 func_00033D30(const char *);
@@ -890,7 +888,7 @@ struct Arr348C8 {
 struct PathObj348C8 {
     u8 buf[0x410];
     PathObj348C8(const char *a0) { func_0001B518(this, (s32)a0); }
-    ~PathObj348C8() { _ZN14Class_0005CFA0D1Ev(this); }
+    ~PathObj348C8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
     const char *get(const char *s) { return func_0001B66C(this, s); }
 };
 

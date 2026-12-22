@@ -53,8 +53,6 @@ extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_0005E548C1Eiii(void *, s32, s32, s32);
-
 struct Track3ABD8 {
     u8 pad0[0x84];
     s32 dur84;
@@ -76,7 +74,7 @@ struct Track3ABD8 {
                 s32 s = rem - m * 60;
                 sce_paf_private_sprintf(buf, "%02d:%02d:%02d", h, m, s);
                 void *r = operator new(0x1C);
-                _ZN14Class_0005E548C1Eiii(r, (s32)buf, 8, 1);
+                new (r) Class_0005E548((s32)buf, 8, 1);
                 return r;
             }
             }

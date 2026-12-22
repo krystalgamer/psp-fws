@@ -9,7 +9,6 @@
 extern "C" {
 extern u8 D_00060CE8[];
 extern char D_00060CB8[];
-void _ZN14Class_0005E098C1EPKc(void *, const char *);
 }
 
 struct M516C8 {
@@ -38,7 +37,7 @@ extern "C" void func_000516C8(M516C8 *self) {
     self->f1C = 0;
     self->f20 = 0;
     self->f24 = 0;
-    _ZN14Class_0005E098C1EPKc(self->f2C, D_00060CB8);
+    new (self->f2C) Class_0005E098(D_00060CB8);
 }
 
 extern "C" void func_0005172C(M516C8 *self) {
@@ -52,7 +51,7 @@ extern "C" void func_0005172C(M516C8 *self) {
     self->f1C = 0;
     self->f20 = 0;
     self->f24 = 0;
-    _ZN14Class_0005E098C1EPKc(self->f2C, D_00060CB8);
+    new (self->f2C) Class_0005E098(D_00060CB8);
 }
 #elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_000516C8);

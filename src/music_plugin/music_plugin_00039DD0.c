@@ -14,10 +14,8 @@ void _ZN14Class_0005E7185CloseEv(s32);
 s32 _ZN14Class_0005E7186GetU16Ei(s32, s32);
 s32 _ZN14Class_0005F8005StartEi(s32, s32);
 s32 _ZN14Class_0005F8007StartExEiPi(s32, s32, s32);
-void _ZN14Class_0005E548C1Eiii(s32, s32, s32, s32);
 void _ZN17Class_0005E538_b2C1Eiiiii(s32, s32, s32, s32, s32, s32);
 void _ZN14Class_0005F638C1Eiiiiii(s32, s32, s32, s32, s32, s32, s32);
-void _ZN14Class_0005CFA0D1Ev(s32);
 s32 func_0001B66C(s32, s32);
 }
 
@@ -97,7 +95,7 @@ struct Parser39DD0 {
 struct Path39DD0 {
     u8 buf[0x410];
     Path39DD0(const char *base) { func_0001B518(this, (s32)base); }
-    ~Path39DD0() { _ZN14Class_0005CFA0D1Ev((s32)this); }
+    ~Path39DD0() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
     const char *append(const char *s) { return (const char *)func_0001B66C((s32)this, (s32)s); }
 };
 
@@ -209,7 +207,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
             }
             if (titleLen > 0) {
                 void *obj = operator new(0x1C);
-                _ZN14Class_0005E548C1Eiii((s32)obj, (s32)titleBuf, titleLen, titleEnc >> 8);
+                new (obj) Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
                 self->f60 = (DelObj39DD0 *)obj;
             }
 
@@ -223,7 +221,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             char *str = (char *)(t1->data + 0xC);
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
-                                _ZN14Class_0005E548C1Eiii((s32)obj, (s32)str, size - 0xC, enc);
+                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
                                 self->f64 = (DelObj39DD0 *)obj;
                             }
                         }
@@ -242,7 +240,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             char *str = (char *)(t3->data + 0xC);
                             if (str != 0) {
                                 void *obj = operator new(0x1C);
-                                _ZN14Class_0005E548C1Eiii((s32)obj, (s32)str, size - 0xC, enc);
+                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
                                 self->f68 = (DelObj39DD0 *)obj;
                             }
                         }
@@ -261,7 +259,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             char *str = (char *)(t17->data + 0xC);
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
-                                _ZN14Class_0005E548C1Eiii((s32)obj, (s32)str, size - 0xC, enc);
+                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
                                 self->f6C = (DelObj39DD0 *)obj;
                             }
                         }

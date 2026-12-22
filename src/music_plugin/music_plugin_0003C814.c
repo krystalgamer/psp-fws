@@ -8,9 +8,7 @@
 INCLUDE_ASM("nonmatchings/music_plugin_0003C814", func_0003C814);
 
 extern "C" {
-    void _ZN14Class_0005CFA0D1Ev(void *);
     void *func_00048A6C(void *, s32);
-    void _ZN14Class_0005E548C1Eiii(void *, const char *, s32, s32);
 }
 
 struct Mu3D094Str {
@@ -19,7 +17,7 @@ struct Mu3D094Str {
         func_0001B518((s32) this, (s32) s);
     }
     ~Mu3D094Str() {
-        _ZN14Class_0005CFA0D1Ev(this);
+        ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0();
     }
 };
 
@@ -38,7 +36,7 @@ extern "C" void *func_0003D094(u8 *self, s32 mode) {
                     }
                 }
                 void *obj = operator new(0x1C);
-                _ZN14Class_0005E548C1Eiii(obj, str, n, 0x90);
+                new (obj) Class_0005E548((s32) str, n, 0x90);
                 ret = obj;
             }
         } else {

@@ -5,14 +5,13 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void ctor_5E548(void *, s32, s32, s32) __asm__("_ZN14Class_0005E548C1Eiii");
 extern "C" void func_00031E7C(void *, s64);
 extern "C" void *func_0003BDF4(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (*(s32 *)(arg0 + 0x5C) == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    ctor_5E548(r, *(s32 *)(arg0 + 0x5C), *(s32 *)(arg0 + 0x60), *(s32 *)(arg0 + 0x64));
+    new (r) Class_0005E548(*(s32 *)(arg0 + 0x5C), *(s32 *)(arg0 + 0x60), *(s32 *)(arg0 + 0x64));
     return r;
 }
 
@@ -21,7 +20,7 @@ extern "C" void *func_0003BE60(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0x68) == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    ctor_5E548(r, *(s32 *)(arg0 + 0x68), *(s32 *)(arg0 + 0x6C), *(s32 *)(arg0 + 0x70));
+    new (r) Class_0005E548(*(s32 *)(arg0 + 0x68), *(s32 *)(arg0 + 0x6C), *(s32 *)(arg0 + 0x70));
     return r;
 }
 
@@ -30,7 +29,7 @@ extern "C" void *func_0003BECC(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0x74) == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    ctor_5E548(r, *(s32 *)(arg0 + 0x74), *(s32 *)(arg0 + 0x78), *(s32 *)(arg0 + 0x7C));
+    new (r) Class_0005E548(*(s32 *)(arg0 + 0x74), *(s32 *)(arg0 + 0x78), *(s32 *)(arg0 + 0x7C));
     return r;
 }
 
@@ -39,7 +38,7 @@ extern "C" void *func_0003BF38(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0x80) == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    ctor_5E548(r, *(s32 *)(arg0 + 0x80), *(s32 *)(arg0 + 0x84), *(s32 *)(arg0 + 0x88));
+    new (r) Class_0005E548(*(s32 *)(arg0 + 0x80), *(s32 *)(arg0 + 0x84), *(s32 *)(arg0 + 0x88));
     return r;
 }
 
@@ -48,7 +47,7 @@ extern "C" void *func_0003BFA4(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0x8C) == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    ctor_5E548(r, *(s32 *)(arg0 + 0x8C), *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94));
+    new (r) Class_0005E548(*(s32 *)(arg0 + 0x8C), *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94));
     return r;
 }
 
@@ -58,7 +57,7 @@ struct Box24_3C010 {
 };
 struct Box28_3C010 {
     u32 d[7];
-    Box28_3C010(const char *s, s32 n, s32 t) { ctor_5E548(this, (s32)s, n, t); }
+    Box28_3C010(const char *s, s32 n, s32 t) { new (this) Class_0005E548((s32)s, n, t); }
 };
 struct Obj_3C010 {
     u8 pad[0x98];

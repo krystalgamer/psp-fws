@@ -333,7 +333,6 @@ extern "C" s32 func_00052538(Ring52430 *self, Msg52430 *out) {
     return 0;
 }
 
-extern "C" void _ZN14Class_0005E098C1EPKc(void *, const char *);
 extern char D_00060DB0[];
 extern char D_00060DD4[];
 extern char D_00060DF8[];
@@ -385,7 +384,7 @@ static inline void init_526A0(Obj526A0 *self) {
     self->unk18 = 0;
     self->unk1C = 0;
     self->unk20 = 1;
-    _ZN14Class_0005E098C1EPKc(self->sema28, D_00060DB0);
+    new (self->sema28) Class_0005E098(D_00060DB0);
     _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
     self->unk38 = 0;
     self->unk3C = 0x10000;
@@ -396,7 +395,7 @@ static inline void init_526A0(Obj526A0 *self) {
     self->unk68 = 0;
     func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
     _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
-    _ZN14Class_0005E098C1EPKc(self->sema148, D_00060E20);
+    new (self->sema148) Class_0005E098(D_00060E20);
     self->unk150 = 0;
     self->unk154 = -1;
 }
@@ -437,7 +436,7 @@ static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, 
     self->unk18 = (s32) a5;
     self->unk1C = 0;
     self->unk20 = 1;
-    _ZN14Class_0005E098C1EPKc(self->sema28, D_00060DB0);
+    new (self->sema28) Class_0005E098(D_00060DB0);
     _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
     self->unk38 = 0;
     self->unk3C = 0x10000;
@@ -448,7 +447,7 @@ static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, 
     self->unk68 = 0;
     func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
     _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
-    _ZN14Class_0005E098C1EPKc(self->sema148, D_00060E20);
+    new (self->sema148) Class_0005E098(D_00060E20);
     self->unk150 = 0;
     self->unk154 = -1;
     if (self->unk14 != 0) {
