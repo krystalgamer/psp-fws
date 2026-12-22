@@ -338,7 +338,7 @@ struct Unk_ret_func_000D45B0 *func_000D45B0(s32 arg0, struct Unk_func_000D45B0_1
         if (var_v1 < 0) {
             var_v1 = arg1->unk4;
         }
-        var_a2 = ((NfNetObj *)((var_v1 * 0xC) + arg0))->unkA8.s;
+        var_a2 = ((NfNetObj *)((var_v1 * 0xC) + arg0))->unkA8;
     }
     return var_a2;
 }
@@ -1822,7 +1822,7 @@ s32 func_000EAE64(s32 ***arg0) {
 }
 
 void func_000EAE74(s32 **arg0, s32 arg1) {
-    ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unk04.s = arg1;
+    ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unk04 = arg1;
     sceHVNetfront_Module_B29BE9CE(arg0);
 }
 
@@ -1832,7 +1832,7 @@ void func_000EAEB0(s32 **arg0) {
 }
 
 s32 func_000EAEDC(s32 **arg0, s32 arg1) {
-    ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unk38.s = arg1;
+    ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unk38 = arg1;
     sceHVNetfront_Module_B29BE9CE(arg0);
     return arg1;
 }
@@ -1840,7 +1840,7 @@ s32 func_000EAEDC(s32 **arg0, s32 arg1) {
 s32 func_000EAF1C(s32 **arg0) {
     s32 temp_s1;
 
-    temp_s1 = ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unk38.s;
+    temp_s1 = ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unk38;
     sceHVNetfront_Module_B29BE9CE(arg0);
     return temp_s1;
 }
@@ -1868,7 +1868,7 @@ void func_000EB014(s32 arg0, s32 arg1) {
 }
 
 void func_000EB05C(s32 arg0, s32 **arg1) {
-    func_000EB0B0(arg0, sceHVNetfront_Module_896E55F6(arg1) + 0xC, ((NfNetObj *)*arg1)->unk04.s);
+    func_000EB0B0(arg0, sceHVNetfront_Module_896E55F6(arg1) + 0xC, ((NfNetObj *)*arg1)->unk04);
     sceHVNetfront_Module_B29BE9CE(arg1);
 }
 
@@ -1883,7 +1883,7 @@ INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000EB160);
 s32 func_000EB1C0(s32 arg0, s32 arg1, s32 **arg2) {
     s32 temp_s0;
 
-    temp_s0 = func_000EB22C(arg0, arg1, sceHVNetfront_Module_896E55F6(arg2) + 0xC, ((NfNetObj *)*arg2)->unk04.s);
+    temp_s0 = func_000EB22C(arg0, arg1, sceHVNetfront_Module_896E55F6(arg2) + 0xC, ((NfNetObj *)*arg2)->unk04);
     sceHVNetfront_Module_B29BE9CE(arg2);
     return temp_s0;
 }
