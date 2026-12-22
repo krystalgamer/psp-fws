@@ -261,12 +261,12 @@ void *func_0000349C(void) {
     return var_v0;
 }
 
-s32 func_000034E4(void *arg0) {
+s32 func_000034E4(SslConn *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_00029D1C((s32) arg0, 0, 0x10C);
-    ((SslConn *)arg0)->unk0 = 0;
-    ((SslConn *)arg0)->unk108 = 0;
+    arg0->unk0 = 0;
+    arg0->unk108 = 0;
     return temp_v0;
 }
 
@@ -416,15 +416,15 @@ void *func_0000546C(void) {
     return var_v0;
 }
 
-s32 func_000054B4(void *arg0) {
+s32 func_000054B4(SslConn *arg0) {
     s32 temp_v0;
 
-    ((SslConn *)arg0)->unk0 = 0;
-    ((SslConn *)arg0)->unk8 = 0;
-    func_00003440((s32) (arg0 + 0xC));
-    func_00003440((s32) (arg0 + 0x20));
-    temp_v0 = func_00003440((s32) (arg0 + 0x34));
-    ((SslConn *)arg0)->init_off = 0;
+    arg0->unk0 = 0;
+    arg0->unk8 = 0;
+    func_00003440((s32) (((u8 *)arg0) + 0xC));
+    func_00003440((s32) (((u8 *)arg0) + 0x20));
+    temp_v0 = func_00003440((s32) (((u8 *)arg0) + 0x34));
+    arg0->init_off = 0;
     return temp_v0;
 }
 

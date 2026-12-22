@@ -172,8 +172,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 #endif
 
 #if FW_VERSION < 151
-s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa)
-{
+s32 func_0000487C(SceNetDhcpCtx * dc, void * spa, SceNetInAddrPacked *tpa) {
     u8 buf[0x2A] = { 0 };
     SceNetEtherHdr *eh = (SceNetEtherHdr *)buf;
     SceNetArpHdr *ah = (SceNetArpHdr *)(buf + sizeof(SceNetEtherHdr));
@@ -181,7 +180,7 @@ s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa)
     s32 i;
     s32 *pbpf;
 
-    D_000081FC = __builtin_allegrex_wsbw(((SceNetInAddrPacked *)tpa)->s_addr);
+    D_000081FC = __builtin_allegrex_wsbw(tpa->s_addr);
     pbpf = &dc->arpBpf; /* FAKE */
     ret = sceNetBpfIoctl(*pbpf, 0x80084267, D_00008210);
     if (ret < 0)

@@ -3997,14 +3997,14 @@ void func_000277E0(struct sppp *sp) {
 }
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_00029330(void *arg0) {
+s32 func_00029330(InetObj *arg0) {
     s32 temp_a0;
     s32 var_s1;
 
     var_s1 = 0;
     temp_a0 = _sce_pspnet_spllock();
-    if (((InetObj *)arg0)->unk130 == 0) {
-        var_s1 = ((InetObj *)arg0)->unkD4 == 0;
+    if (arg0->unk130 == 0) {
+        var_s1 = arg0->unkD4 == 0;
     }
     _sce_pspnet_splunlock(temp_a0);
     return var_s1;
@@ -4012,13 +4012,13 @@ s32 func_00029330(void *arg0) {
 #endif
 
 #if FW_VERSION < 151
-s32 func_00029330(void *arg0) {
+s32 func_00029330(InetObj *arg0) {
     s32 temp_a0;
     s32 var_s1;
 
     var_s1 = 0;
     temp_a0 = _sce_pspnet_spllock();
-    if ((((InetObj *)arg0)->unk130 == 0) && (((InetObj *)arg0)->unkD4 == 0)) {
+    if ((arg0->unk130 == 0) && (arg0->unkD4 == 0)) {
         var_s1 = 1;
     }
     _sce_pspnet_splunlock(temp_a0);

@@ -287,10 +287,10 @@ void func_000006D8(SceAsfCallback *arg0) {
 #endif
 
 #if FW_VERSION == 250
-void func_00000548(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *p = ((SceAsfParser *)arg0)->unk29C;
+void func_00000548(SceAsfParser *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 *p = arg0->unk29C;
 
-    ((SceAsfParser *)arg0)->unk29C[0] = arg1;
+    arg0->unk29C[0] = arg1;
     p[1] = arg2;
     p[2] = arg3;
 }
@@ -1148,8 +1148,8 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_0000478C);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_000047A0(void *arg0) {
-    ((SceAsfParser *)arg0)->unk2AC = 0;
+void func_000047A0(SceAsfParser *arg0) {
+    arg0->unk2AC = 0;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_000047A8);
@@ -1484,8 +1484,8 @@ void func_00005020(SceAsfParser *arg0, s32 arg1) {
     arg0->unk2CC = arg1;
 }
 
-void func_00005054(void *arg0) {
-    ((SceAsfParser *)arg0)->unk2AC = 0;
+void func_00005054(SceAsfParser *arg0) {
+    arg0->unk2AC = 0;
 }
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_0000505C);

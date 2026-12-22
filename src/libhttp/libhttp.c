@@ -2440,11 +2440,11 @@ void func_00003CEC(SceHttpConnObj *arg0) {
     }
 }
 
-void func_00003D08(void *arg0) {
+void func_00003D08(SceHttpConnObj *arg0) {
     void *temp_a1;
 
     if (arg0 != NULL) {
-        temp_a1 = ((SceHttpConnObj *)arg0)->parent;
+        temp_a1 = arg0->parent;
         ((SceHttpParent *)temp_a1)->count = (s32) (((SceHttpParent *)temp_a1)->count - 1);
     }
 }
@@ -3643,9 +3643,9 @@ void func_0000646C(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
     }
 }
 
-s32 func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    if (((SceHttpConnObj *)arg0)->state != 1) {
-        return sceNetInetRecv((s32)((SceHttpConnObj *)arg0)->data, arg1, arg2, arg3);
+s32 func_000064A8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
+    if (arg0->state != 1) {
+        return sceNetInetRecv((s32)arg0->data, arg1, arg2, arg3);
     } else {
         return func_0000B484((s32) arg0, (s32) arg1, (s32) arg2);
     }
@@ -4870,7 +4870,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009A68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00009DA0(void *arg0) {
+void func_00009DA0(SceHttpHdrNode *arg0) {
     void **p = arg0;
 
     if (p[4] != NULL) {
@@ -4901,7 +4901,7 @@ void func_00009DA0(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009DA0(void *arg0) {
+void func_00009DA0(SceHttpHdrNode *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
@@ -4909,35 +4909,35 @@ void func_00009DA0(void *arg0) {
     s32 temp_a0_5;
     s32 temp_a0_6;
 
-    temp_a0 = ((SceHttpHdrNode *)arg0)->unk10;
+    temp_a0 = arg0->unk10;
     if (temp_a0 != 0) {
         func_00006388(temp_a0);
-        ((SceHttpHdrNode *)arg0)->unk10 = 0;
+        arg0->unk10 = 0;
     }
-    temp_a0_2 = ((SceHttpHdrNode *)arg0)->unk14;
+    temp_a0_2 = arg0->unk14;
     if (temp_a0_2 != 0) {
         func_00006388(temp_a0_2);
-        ((SceHttpHdrNode *)arg0)->unk14 = 0;
+        arg0->unk14 = 0;
     }
-    temp_a0_3 = (s32)((SceHttpHdrNode *)arg0)->next;
+    temp_a0_3 = (s32)arg0->next;
     if (temp_a0_3 != 0) {
         func_00006388(temp_a0_3);
-        ((SceHttpHdrNode *)arg0)->next = 0;
+        arg0->next = 0;
     }
-    temp_a0_4 = ((SceHttpHdrNode *)arg0)->unk0;
+    temp_a0_4 = arg0->unk0;
     if (temp_a0_4 != 0) {
         func_00006388(temp_a0_4);
-        ((SceHttpHdrNode *)arg0)->unk0 = 0;
+        arg0->unk0 = 0;
     }
-    temp_a0_5 = ((SceHttpHdrNode *)arg0)->unkC;
+    temp_a0_5 = arg0->unkC;
     if (temp_a0_5 != 0) {
         func_00006388(temp_a0_5);
-        ((SceHttpHdrNode *)arg0)->unkC = 0;
+        arg0->unkC = 0;
     }
-    temp_a0_6 = ((SceHttpHdrNode *)arg0)->unk4;
+    temp_a0_6 = arg0->unk4;
     if (temp_a0_6 != 0) {
         func_00006388(temp_a0_6);
-        ((SceHttpHdrNode *)arg0)->unk4 = 0;
+        arg0->unk4 = 0;
     }
 }
 #endif
@@ -5442,10 +5442,10 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009AC0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000B598(void *arg0) {
+s32 func_0000B598(SceHttpConnObj *arg0) {
     s32 var_v0;
 
-    var_v0 = SSL_write(((SceHttpConnObj *)arg0)->ssl);
+    var_v0 = SSL_write(arg0->ssl);
     if (var_v0 < 0) {
         var_v0 = 0x80431075;
     }
@@ -6906,9 +6906,9 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00008AB8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00008AB8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    if (((SceHttpConnObj *)arg0)->state != 1) {
-        return sceNetInetRecv(((SceHttpConnObj *)arg0)->sockOrFlag, arg1, arg2, arg3);
+s32 func_00008AB8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
+    if (arg0->state != 1) {
+        return sceNetInetRecv(arg0->sockOrFlag, arg1, arg2, arg3);
     }
     return func_00005004((s32) arg0, (s32) arg1, (s32) arg2);
 }

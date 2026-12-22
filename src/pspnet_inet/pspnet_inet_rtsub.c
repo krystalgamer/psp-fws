@@ -206,7 +206,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #define brdaddr info.rti_info[7]
 #define senderr(e) do { error = (e); goto flush; } while (0)
 
-void func_0000DD34(s32 arg0, void *arg1, void *arg2);
+void func_0000DD34(s32 arg0, InetObj *arg1, InetObj *arg2);
 
 s32 func_0000D6D0(struct mbuf *m, ...) {
     struct rt_msghdr *rtm = 0;
@@ -411,30 +411,30 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D6D0);
 #endif
 
 #if FW_VERSION < 282
-void func_0000DD34(s32 arg0, void *arg1, void *arg2) {
+void func_0000DD34(s32 arg0, InetObj *arg1, InetObj *arg2) {
     if (arg0 & 8) {
-        ((InetObj *)arg2)->unk10 = (s32) ((InetObj *)arg1)->unk10;
+        arg2->unk10 = (s32) arg1->unk10;
     }
     if (arg0 & 0x10) {
-        ((InetObj *)arg2)->unk14 = (s32) ((InetObj *)arg1)->unk14;
+        arg2->unk14 = (s32) arg1->unk14;
     }
     if (arg0 & 0x20) {
-        ((InetObj *)arg2)->unk18 = (s32) ((InetObj *)arg1)->unk18;
+        arg2->unk18 = (s32) arg1->unk18;
     }
     if (arg0 & 0x40) {
-        ((InetObj *)arg2)->unk1C = (s32) ((InetObj *)arg1)->unk1C;
+        arg2->unk1C = (s32) arg1->unk1C;
     }
     if (arg0 & 0x80) {
-        ((InetObj *)arg2)->unk20 = (s32) ((InetObj *)arg1)->unk20;
+        arg2->unk20 = (s32) arg1->unk20;
     }
     if (arg0 & 2) {
-        ((InetObj *)arg2)->unk08 = (s32) ((InetObj *)arg1)->unk08;
+        arg2->unk08 = (s32) arg1->unk08;
     }
     if (arg0 & 1) {
-        ((InetObj *)arg2)->unk04 = (s32) ((InetObj *)arg1)->unk04;
+        arg2->unk04 = (s32) arg1->unk04;
     }
     if (arg0 & 4) {
-        ((InetObj *)arg2)->unk0C = (s32) ((InetObj *)arg1)->unk0C;
+        arg2->unk0C = (s32) arg1->unk0C;
     }
 }
 #endif
@@ -888,36 +888,36 @@ s32 raw_attach(struct socket *so, s32 proto) {
 }
 
 #if FW_VERSION < 282
-void func_0000ED48(void *arg0) {
+void func_0000ED48(InetRtNode *arg0) {
     void *temp_a0;
     void *temp_v1;
 
-    temp_a0 = ((InetRtNode *)arg0)->rtflag;
+    temp_a0 = arg0->rtflag;
     ((InetObj *)temp_a0)->unk0C = 0;
     sofree((s32) temp_a0);
-    temp_v1 = ((InetRtNode *)arg0)->next;
+    temp_v1 = arg0->next;
     if (temp_v1 != NULL) {
-        ((InetRtNode *)temp_v1)->prev = (void **) ((InetRtNode *)arg0)->prev;
+        ((InetRtNode *)temp_v1)->prev = (void **) arg0->prev;
     }
-    *((InetRtNode *)arg0)->prev = temp_v1;
+    *arg0->prev = temp_v1;
     sceNetFreeInternal(arg0);
 }
 
-void func_0000ED94(void *arg0) {
+void func_0000ED94(InetRtNode *arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    temp_v1 = ((InetRtNode *)arg0)->rtflag;
+    temp_v1 = arg0->rtflag;
     if (!(((InetRtFlag *)temp_v1)->flags & 1)) {
 
     } else {
         ((InetObj *)temp_v1)->unk0C = 0;
         sofree((s32) temp_v1);
-        temp_v1_2 = ((InetRtNode *)arg0)->next;
+        temp_v1_2 = arg0->next;
         if (temp_v1_2 != NULL) {
-            ((InetRtNode *)temp_v1_2)->prev = (void **) ((InetRtNode *)arg0)->prev;
+            ((InetRtNode *)temp_v1_2)->prev = (void **) arg0->prev;
         }
-        *((InetRtNode *)arg0)->prev = temp_v1_2;
+        *arg0->prev = temp_v1_2;
         sceNetFreeInternal(arg0);
     }
 }

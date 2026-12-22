@@ -10532,8 +10532,8 @@ struct Unk_ret_sceHVWWW_Library_AFE281B5 *sceHVWWW_Library_AFE281B5(struct Unk_f
 #endif
 
 #if FW_VERSION < 271
-s32 func_000C2A68(void *arg0) {
-    return (s32)((NfBrowserCtx *)((NfBrowserCtx *)((NfBrowserCtx *)arg0)->unk04)->unk14)->peerHost->unk10;
+s32 func_000C2A68(NfBrowserCtx *arg0) {
+    return (s32)((NfBrowserCtx *)((NfBrowserCtx *)arg0->unk04)->unk14)->peerHost->unk10;
 }
 #endif
 
@@ -11391,11 +11391,11 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C593C);
 INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C5A0C);
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
-s32 func_000C4F08(void *arg0, s32 arg1, s32 arg2) {
+s32 func_000C4F08(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
     s32 var_a2;
     void *temp_v1;
 
-    temp_v1 = sceHVNetfront_Module_234F9191(arg0, __builtin_allegrex_ins(arg1, 0, 0x16, 0xA) * 4) + ((NfBrowserCtx *)arg0)->nodeOffset;
+    temp_v1 = sceHVNetfront_Module_234F9191(arg0, __builtin_allegrex_ins(arg1, 0, 0x16, 0xA) * 4) + arg0->nodeOffset;
     var_a2 = 0;
     if (!(((NfDomNode *)temp_v1)->unk00 & 1)) {
         var_a2 = ((NfDomNode *)temp_v1)->unk14;

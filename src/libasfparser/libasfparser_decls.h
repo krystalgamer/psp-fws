@@ -267,7 +267,7 @@ struct Unk_func_00006780_0 {
 
 s32 func_000001E0(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00000214(SceAsfParser *arg0, s32 arg1, void ** arg2);
-void func_00000548(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00000548(SceAsfParser *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00000698(s32, s32, s32, s32);
 s32 func_00000698_v260(s32, s32, s32, s32);
 s32 func_00000698_v271(s32, s32, s32, s32);
@@ -346,7 +346,7 @@ s32 func_00003718(SceAsfPacket *arg0);
 s32 func_00003B24(s32 arg0, s32 *arg1);
 s32 func_00003B44(s32 arg0, s32 *arg1);
 void func_0000478C(struct Unk_func_0000478C_0 *arg0, s32 arg1);
-void func_000047A0(void *arg0);
+void func_000047A0(SceAsfParser *arg0);
 void func_000047C0(struct Unk_func_0000478C_0 *arg0);
 void func_000048A4(SceAsfParser *arg0);
 void func_000048C4(struct Unk_func_000048C4_0 *arg0);
@@ -356,7 +356,7 @@ void func_00004A0C(struct Unk_func_00004A0C_0 *arg0, s32 arg1);
 s32 func_00004A98(s32, s32);
 s32 func_00004AB8(s32, s32);
 void func_00005020(SceAsfParser *arg0, s32 arg1);
-void func_00005054(void *arg0);
+void func_00005054(SceAsfParser *arg0);
 void func_00005158(SceAsfParser *arg0);
 void func_00005168(SceAsfParser *arg0, s32 arg1, s32 * arg2);
 void func_000052A0(SceAsfParser *arg0, s32 arg1);
