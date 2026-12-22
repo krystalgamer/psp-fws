@@ -758,12 +758,12 @@ s32 df_dopen(void *iob, char *name) {
 INCLUDE_RODATA("nonmatchings/rebooti_00D728", D_00014CB8);
 
 s32 df_dclose(void *arg0) {
-    Kprintf(D_00014CB8, "df_dclose", **M2C_FIELD(arg0, s32 ***, 8));
+    Kprintf(D_00014CB8, "df_dclose", **((RebootPart *)arg0)->iob);
     return 0x8001B000;
 }
 
 s32 df_dread(void *arg0) {
-    Kprintf(D_00014CB8, "df_dread", **M2C_FIELD(arg0, s32 ***, 8));
+    Kprintf(D_00014CB8, "df_dread", **((RebootPart *)arg0)->iob);
     return 0x8001B000;
 }
 

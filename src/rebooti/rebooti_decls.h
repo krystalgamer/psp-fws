@@ -4,6 +4,34 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct RebootFatNode {
+    void *next;
+    void **prev;
+    void *owner;
+    u8 padC[0x44];
+    s32 dirty;
+} RebootFatNode;
+
+typedef struct RebootFatUnit {
+    u8 pad0[8];
+    s32 refCount;
+    u8 padC[0x18];
+    s32 shift;
+    u8 pad28[0x30];
+    s32 fsInfoSec;
+    u32 freeClusters;
+    u32 nextFree;
+} RebootFatUnit;
+
+typedef struct RebootPart {
+    u8 pad0[8];
+    s32 **iob;
+    u8 padC[0x180];
+    s32 secSize;
+    u8 pad190[0x28];
+    u8 *buf;
+} RebootPart;
+
 /* COP0 $22: non-zero when a hardware debugger (DTL-T) is attached */
 static inline u32 getCop0Reg22(void) {
     u32 v;
