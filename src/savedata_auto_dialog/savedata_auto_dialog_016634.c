@@ -53,7 +53,7 @@ SfFile *func_00016678(s32 a, s32 size) {
             f->flags |= 2;
         } else {
             g = f;
-            f->table = (u32) f + 0x20;
+            f->table = (SfTable *)((u32) f + 0x20);
             g->count = size;
             g->entries = (u32) f + 0x3C;
             f->index = g->entries + entSize;
@@ -76,13 +76,13 @@ void func_00016B74(SfFile *f) {
     u32 i;
     SfIndexEntry *ix;
 
-    for (i = 0; i < ((SfTable *) f->table)->count; i++) {
+    for (i = 0; i < f->table->count; i++) {
         ix = (SfIndexEntry *) f->index + i;
         if (!(f->flags & 2)) {
             SfFile *h = f;
             SfEntry *e = (SfEntry *) h->entries + i;
             e->name = h->names + i * 0x20;
-            e->unk0 = (u32) ix;
+            e->unk0 = ix;
         }
     }
 }
@@ -144,24 +144,24 @@ s32 func_00016EB8(s32 fd, SfFile **out) {
             ret = 0x80120000;
             ret |= 0x1;
         } else {
-            if (((SfTable *) f->table)->dataTable < ((SfTable *) f->table)->keyTable) {
+            if (f->table->dataTable < f->table->keyTable) {
                 goto fail;
             }
             func_00013898((void *) f->table, hdr, 0x14);
-            f->numEntries = ((SfTable *) f->table)->count;
+            f->numEntries = f->table->count;
             f->usedIndex = f->numEntries;
             f->usedNames = f->numEntries;
-            n = ((SfTable *) f->table)->count * 0x10;
+            n = f->table->count * 0x10;
             if ((u32) sceIoRead(fd, (void *) f->index, n) < n) {
                 err = 0x80120002;
                 goto fail;
             }
-            n = ((SfTable *) f->table)->dataTable - ((SfTable *) f->table)->keyTable;
+            n = f->table->dataTable - f->table->keyTable;
             if ((u32) sceIoRead(fd, (void *) f->names, n) < n) {
                 err = 0x80120002;
                 goto fail;
             }
-            func_00016E0C((char *) f->names, (SfIndexEntry *) f->index, ((SfTable *) f->table)->count);
+            func_00016E0C((char *) f->names, (SfIndexEntry *) f->index, f->table->count);
             func_00016B74(f);
             f->unkC = fd;
             f->flags |= 1;
@@ -216,7 +216,7 @@ s32 func_000177EC(SfFile *f, SfEntryRef *e, void *out) {
                 goto ok;
             }
             if (p->unkC >= 0) {
-                pos = sceIoLseek(p->unkC, ((SfTable *) p->table)->dataTable + key->idx->dataOffset, 0);
+                pos = sceIoLseek(p->unkC, p->table->dataTable + key->idx->dataOffset, 0);
                 if (pos == -1) {
                     ret = 0x80120000;
                     ret |= 2;
@@ -267,7 +267,7 @@ s32 func_00017D10(SfFile *f, SfEntryRef *e, void *data, u32 size) {
         ret = 0x80120000;
         ret |= 3;
     } else {
-        pos = sceIoLseek(sf->unkC, ((SfTable *) sf->table)->dataTable + ent->idx->dataOffset, 0);
+        pos = sceIoLseek(sf->unkC, sf->table->dataTable + ent->idx->dataOffset, 0);
         if (pos == -1) {
             ret = 0x80120000;
             ret |= 2;
@@ -305,7 +305,7 @@ s32 func_000181B8(SfFile *f) {
         ret = 0x80120000;
         ret |= 3;
     } else {
-        for (i = 0; i < ((SfTable *) sf->table)->count; i += 1) {
+        for (i = 0; i < sf->table->count; i += 1) {
             ent = (SfEntryRef *) (sf->entries + i * 0x10);
             if (ent->unkC % 2) {
                 pos = sceIoLseek(sf->unkC, i * 0x10 + 0x18, 0);
@@ -355,24 +355,24 @@ s32 func_00018578(void *buf, SfFile **out) {
         goto end;
     }
     f->flags |= 4;
-    f->table = (u32) buf;
+    f->table = (SfTable *) buf;
     if (func_000139A4((const char *) f->table, D_0001B0E4, 4) != 0) {
         err = 0x80120004;
         goto fail;
     }
-    if (func_00016634(((SfTable *) f->table)->version) != 0) {
+    if (func_00016634(f->table->version) != 0) {
         err = 0x80120007;
         goto fail;
     }
-    if (((SfTable *) f->table)->dataTable < ((SfTable *) f->table)->keyTable) {
+    if (f->table->dataTable < f->table->keyTable) {
         goto fail;
     }
     idxStart = (u32) buf + 0x14;
-    idxSize = ((SfTable *) f->table)->count << 4;
+    idxSize = f->table->count << 4;
     keyTable = idxSize;
     keyTable += idxStart;
     f->unkC = keyTable;
-    f->count = f->table + ((SfTable *) f->table)->dataTable;
+    f->count = (u32) f->table + f->table->dataTable;
     f->index = idxStart;
     func_00016B74(f);
     *out = f;
@@ -457,7 +457,7 @@ s32 func_00019028(SfFile *f) {
         if (!(h->flags & 2)) {
             g = f;
             for (i = 0; i < g->count; i++) {
-                func_0001C894(g, (char *) g->entries + i * 16);
+                func_0001C894(g, (SfEntry *)((char *) g->entries + i * 16));
             }
         }
         func_00013804(h);
@@ -512,16 +512,16 @@ void func_00019304(SfFile *f, u32 *keySize) {
     dataOff = 0;
     keyOff = 0;
     func_0001AB9C(f);
-    for (i = 0; i < ((SfTable *) f->table)->count; i++) {
+    for (i = 0; i < f->table->count; i++) {
         e = (SfEntry *) f->entries + i;
-        ((SfIndexEntry *) e->unk0)->keyOffset = keyOff;
-        ((SfIndexEntry *) e->unk0)->dataOffset = dataOff;
-        ((SfIndexEntry *) e->unk0)->maxSize = (((SfIndexEntry *) e->unk0)->maxSize + 3) / 4 * 4;
-        dataOff += ((SfIndexEntry *) e->unk0)->maxSize;
-        if (i + 1 < ((SfTable *) f->table)->count) {
-            dataOff = (dataOff + (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF) - 1)
-                / (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF)
-                * (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF);
+        e->unk0->keyOffset = keyOff;
+        e->unk0->dataOffset = dataOff;
+        e->unk0->maxSize = (e->unk0->maxSize + 3) / 4 * 4;
+        dataOff += e->unk0->maxSize;
+        if (i + 1 < f->table->count) {
+            dataOff = (dataOff + (((SfEntry *) f->entries + i + 1)->unk0->fmt & 0xFF) - 1)
+                / (((SfEntry *) f->entries + i + 1)->unk0->fmt & 0xFF)
+                * (((SfEntry *) f->entries + i + 1)->unk0->fmt & 0xFF);
         } else {
             dataOff = (dataOff + 3) / 4 * 4;
         }
@@ -612,8 +612,8 @@ s32 func_00019B78(SfWriter *w, s32 a) {
     } else {
         func_00019304(f, &keySize);
         func_0001392C(zero, 0, 0x20);
-        ((SfTable *) f->table)->keyTable = (((SfTable *) f->table)->count * 4 + (pad + 3) / 4) * 4;
-        ((SfTable *) f->table)->dataTable = ((SfTable *) f->table)->keyTable + ((keySize + 3) >> 2) * 4;
+        f->table->keyTable = (f->table->count * 4 + (pad + 3) / 4) * 4;
+        f->table->dataTable = f->table->keyTable + ((keySize + 3) >> 2) * 4;
         if (w->write(w->ctx, (void *) f->table, pad) < pad) {
             ret = 0x80120000;
             ret |= 2;
@@ -624,7 +624,7 @@ s32 func_00019B78(SfWriter *w, s32 a) {
             ret |= 2;
             goto end;
         }
-        for (i = 0; i < ((SfTable *) f->table)->count; i += 1) {
+        for (i = 0; i < f->table->count; i += 1) {
             s40 = f->entries + i * 0x10;
             if (w->write(w->ctx, ((SfEntryRef *) s40)->idx, 0x10) < (u32) 0x10) {
                 ret = 0x80120000;
@@ -632,7 +632,7 @@ s32 func_00019B78(SfWriter *w, s32 a) {
                 goto end;
             }
         }
-        for (i = 0; i < ((SfTable *) f->table)->count; i += 1) {
+        for (i = 0; i < f->table->count; i += 1) {
             s40 = f->entries + i * 0x10;
             s44 = func_00013AE8(((SfEntryRef *) s40)->name) + 1;
             if (w->write(w->ctx, (void *) ((SfEntryRef *) s40)->name, s44) < s44) {
@@ -647,7 +647,7 @@ s32 func_00019B78(SfWriter *w, s32 a) {
             goto end;
         }
         pos = 0;
-        for (i = 0; i < ((SfTable *) f->table)->count; i += 1) {
+        for (i = 0; i < f->table->count; i += 1) {
             s44 = f->entries + i * 0x10;
             if (pos < ((SfEntryRef *) s44)->idx->dataOffset) {
                 if (func_00019A20(w, ((SfEntryRef *) s44)->idx->dataOffset - pos, zero, 0x20) < 0) {
@@ -669,8 +669,8 @@ s32 func_00019B78(SfWriter *w, s32 a) {
             }
             pos += s40;
         }
-        if (((SfTable *) f->table)->count != 0) {
-            s44 = f->entries + ((SfTable *) f->table)->count * 0x10 - 0x10;
+        if (f->table->count != 0) {
+            s44 = f->entries + f->table->count * 0x10 - 0x10;
             s40 = ((SfEntryRef *) s44)->idx->dataOffset + ((SfEntryRef *) s44)->idx->maxSize;
             s40 = ((s40 + 3) >> 2) * 4;
             if (pos < s40) {
@@ -735,10 +735,10 @@ s32 func_0001A81C(SfFile *f, u32 *out) {
     }
     func_00019304(h, &keySize);
     size = 0x14;
-    size += ((SfTable *) h->table)->count * 16;
+    size += h->table->count * 16;
     size += (keySize + 3) / 4 * 4;
-    last = (SfEntry *) h->entries + ((SfTable *) h->table)->count - 1;
-    dataSize = ((SfIndexEntry *) last->unk0)->dataOffset + ((SfIndexEntry *) last->unk0)->maxSize;
+    last = (SfEntry *) h->entries + h->table->count - 1;
+    dataSize = last->unk0->dataOffset + last->unk0->maxSize;
     size += (dataSize + 3) / 4 * 4;
     *out = size;
     ret = 0;
@@ -782,7 +782,7 @@ void func_0001AB9C(SfFile *f) {
     }
     func_00013DD8((void *) f->entries, f->numEntries, 0x10, func_0001AACC);
     f->flags |= 4;
-    f->numEntries = ((SfTable *) f->table)->count;
+    f->numEntries = f->table->count;
 }
 #endif
 
@@ -808,7 +808,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AE30);
 #if FW_VERSION < 152
 void *func_0001AEA4(SfFile *f, const char *name) {
     func_0001AB9C(f);
-    return func_00013BE4(name, (void *) f->entries, ((SfTable *) f->table)->count, 0x10, func_0001AE30);
+    return func_00013BE4(name, (void *) f->entries, f->table->count, 0x10, func_0001AE30);
 }
 #endif
 
@@ -833,7 +833,7 @@ void *func_0001AFE0(SfFile *f, const char *key) {
 
     ctx.key = key;
     ctx.keyTable = (const char *) f->unkC;
-    return func_00013BE4(&ctx, (void *) f->index, ((SfTable *) f->table)->count, 0x10, func_0001AF70);
+    return func_00013BE4(&ctx, (void *) f->index, f->table->count, 0x10, func_0001AF70);
 }
 #endif
 
@@ -929,7 +929,7 @@ s32 func_0001B818(SfFile *f, void *entry, u32 size) {
             ret |= 3;
             goto end;
         }
-        ((SfIndexEntry *) ((SfEntry *) e)->unk0)->size = size;
+        ((SfEntry *) e)->unk0->size = size;
     }
     ret = 0;
 end:
@@ -1026,7 +1026,7 @@ SfEntry *func_0001BD40(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
     char *name;
     SfEntry *ret;
 
-    if (((SfTable *) f->table)->count + n > f->count) {
+    if (f->table->count + n > f->count) {
         ret = 0;
         goto end;
     }
@@ -1044,14 +1044,14 @@ SfEntry *func_0001BD40(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
     }
     func_00013898(name, key, func_00013AE8(key));
     func_0001392C(ix, 0, 0x10);
-    e->unk0 = (u32) ix;
+    e->unk0 = ix;
     e->name = (u32) name;
     e->offset = 2;
     e->offset |= flags;
     if (f->flags & 4) {
         f->flags ^= 4;
     }
-    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count + 1;
+    f->table->count = f->table->count + 1;
     f->flags |= 0x40;
     ret = e;
 end:
@@ -1099,11 +1099,11 @@ s32 func_0001C328(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u3
         ret |= 1;
         goto end;
     }
-    ((SfIndexEntry *) e->unk0)->keyOffset = 0;
-    ((SfIndexEntry *) e->unk0)->fmt = fmt;
-    ((SfIndexEntry *) e->unk0)->size = size;
-    ((SfIndexEntry *) e->unk0)->maxSize = (maxSize + 3) / 4 * 4;
-    ((SfIndexEntry *) e->unk0)->dataOffset = 0;
+    e->unk0->keyOffset = 0;
+    e->unk0->fmt = fmt;
+    e->unk0->size = size;
+    e->unk0->maxSize = (maxSize + 3) / 4 * 4;
+    e->unk0->dataOffset = 0;
     e->value = (u32) value;
     ret = 0;
 end:
@@ -1147,24 +1147,24 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001C7A4);
 #endif
 
 #if FW_VERSION < 152
-void func_0001C894(SfFile *f, void *entry) {
+void func_0001C894(SfFile *f, SfEntry *entry) {
     if (f == 0 || entry == 0) {
         return;
     }
     if (f->flags & 2) {
         return;
     }
-    if (((SfEntry *) entry)->unk0 != 0 && (((SfEntry *) entry)->offset & 2)) {
-        if (((SfEntry *) entry)->name != 0) {
-            *(char *) ((SfEntry *) entry)->name = 0;
-            ((SfEntry *) entry)->name = 0;
+    if (entry->unk0 != 0 && (entry->offset & 2)) {
+        if (entry->name != 0) {
+            *(char *) entry->name = 0;
+            entry->name = 0;
         }
-        ((SfIndexEntry *) ((SfEntry *) entry)->unk0)->keyOffset = 0xFFFF;
-        ((SfEntry *) entry)->unk0 = 0;
+        entry->unk0->keyOffset = 0xFFFF;
+        entry->unk0 = 0;
     }
-    ((SfEntry *) entry)->value = 0;
-    ((SfEntry *) entry)->offset = 0;
-    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count - 1;
+    entry->value = 0;
+    entry->offset = 0;
+    f->table->count = f->table->count - 1;
     if (f->flags & 4) {
         f->flags ^= 4;
     }
@@ -1223,7 +1223,7 @@ s32 func_0001CEAC(SfFile *f, void *entry, const char **name, u32 *size, u32 *max
         e = (SfIndexEntry *) entry;
         *name = (const char *) (h->unkC + e->keyOffset);
     } else {
-        if ((e = (SfIndexEntry *) ((SfEntry *) entry)->unk0) == 0) {
+        if ((e = ((SfEntry *) entry)->unk0) == 0) {
             ret = 0x80120000;
             ret |= 3;
             goto end;
@@ -1258,9 +1258,9 @@ s32 func_0001D0B0(SfFile *f, s32 *table, s32 *major, s32 *minor) {
         ret |= 3;
         goto end;
     }
-    *table = h->table;
-    *major = (((SfTable *) h->table)->version >> 8) & 0xFFFFFF;
-    *minor = ((SfTable *) h->table)->version & 0xFF;
+    *table = (u32) h->table;
+    *major = (h->table->version >> 8) & 0xFFFFFF;
+    *minor = h->table->version & 0xFF;
     ret = 0;
 end:
     return ret;
@@ -1297,7 +1297,7 @@ s32 func_0001D25C(SfFile *f, const void *magic, s32 major, s32 minor) {
     } else {
         func_00013898((void *) h->table, magic, 4);
     }
-    ((SfTable *) h->table)->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
+    h->table->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
     ret = 0;
 end:
     return ret;

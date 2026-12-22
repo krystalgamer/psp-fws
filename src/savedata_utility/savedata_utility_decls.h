@@ -1098,7 +1098,7 @@ typedef struct __attribute__((packed)) SfTable {
 } SfTable;
 typedef struct __attribute__((packed)) SfFile {
     u32 flags;
-    u32 table;              /* SfTable * */
+    SfTable *table;
     u32 index;              /* 0x8: SfIndexEntry[] */
     s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
     u32 count;              /* 0x10: number of entries */
@@ -1110,7 +1110,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
 typedef struct __attribute__((packed)) SfEntry {
-    u32 unk0;
+    SfIndexEntry *unk0;
     u32 name;
     u32 value;              /* 0x8 */
     u32 offset;             /* 0xC; for written files: bit 0 = dirty */
@@ -3522,7 +3522,7 @@ M2C_UNK *func_0001C3B8(s32 arg0);
 s32 func_0001C3C4(SfFile *f, const char *name);
 M2C_UNK *func_0001C3F8(s32 arg0);
 void func_0001C490(s32 arg0, s32 arg1, s32 arg2);
-void func_0001C4B4(SfFile *f, void *entry);
+void func_0001C4B4(SfFile *f, SfEntry *entry);
 s32 func_0001C570(s32, s32, s32, s32);
 s32 func_0001C9B0(SfFile *f);
 s32 func_0001CACC(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);
