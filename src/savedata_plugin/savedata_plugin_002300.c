@@ -767,7 +767,8 @@ struct SdHost3F78 {
 struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
 extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
 extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
-    if (((SuPageCtx *)o)->unk51 != 0) return 0;
+    SuPageCtx *obj = (SuPageCtx *)o;
+    if (obj->unk51 != 0) return 0;
     void **list = M2C_FIELD(o, void ***, 0x38);
     paf::View *view = M2C_FIELD(o, SdHost3F78 **, 0x1C)->GetView();
     void *sub = item->sub;
@@ -777,7 +778,7 @@ extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
             paf::SurfaceRCPtr<paf::Surface> t(0);
             func_00005A64(&item->tex, (M2C_UNK) t.ptr);
         }
-    } else if (((SuPageCtx *)o)->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && ((SuPageCtx *)o)->unk50 < ((SdSaveParam *)sub)->unkA30) {
+    } else if (obj->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && obj->unk50 < ((SdSaveParam *)sub)->unkA30) {
         func_0000E8B8((s32) view, list, item->id);
         {
             paf::SurfaceRCPtr<paf::Surface> t(0);
@@ -800,18 +801,19 @@ extern "C" void func_00004158(paf::PhWidget *w, void *o);
 #endif
 
 extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     void *p;
     Class_000227B8Ex *l;
     s32 idx;
     if (o == 0) return;
-    if (((SuPageCtx *)o)->unk51 != 0) {
+    if (obj->unk51 != 0) {
         w->KillTimerCB(0xD3);
         return;
     }
-    l = (Class_000227B8Ex *) ((SuPageCtx *)(o))->pageMgr;
+    l = (Class_000227B8Ex *) obj->pageMgr;
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
     p = func_00012CB4(l, idx);
     if (p == 0) {
@@ -1033,18 +1035,19 @@ extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 
 extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     void *c;
     void *l;
     s32 idx;
     const char *key;
-    if (((SuPageCtx *)o)->unk51 != 0) {
+    if (obj->unk51 != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
-    l = ((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58;
+    l = ((SuPageCtx *)(obj->pageMgr))->unk58;
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
     if (func_0000CA04(l, idx) == 0) {
         w->KillTimerCB(0xC8);

@@ -11,19 +11,20 @@ extern const float D_00020FC8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
 extern "C" void func_0000932C(void *o) {
+    SuPageCtx *obj_2 = (SuPageCtx *)o;
     SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *pg;
     if (o == 0) return;
-    func_00010260(((SuPageCtx *)(o))->unk2C);
+    func_00010260(obj_2->unk2C);
     func_00010104(2, 0);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(obj->unk1C);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
-    ((paf::PhWidget *) ((SuPageCtx *)o)->list)->ShowFade(D_00020FC8, 1, 0);
-    v = (void **)((SuPageCtx *)o)->host;
+    ((paf::PhWidget *) obj_2->list)->ShowFade(D_00020FC8, 1, 0);
+    v = (void **)obj_2->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);

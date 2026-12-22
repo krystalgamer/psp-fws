@@ -783,23 +783,24 @@ s32 func_0000A088(s32 arg0, s32 arg1) {
 #if FW_VERSION == 100
 s32 func_0000A0AC(s32 self, s32 x, s32 n0)
 {
+    SuTable10 *obj = (SuTable10 *)self;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (((SuTable10 *)self)->buf != 0) {
-        delete[] ((SuTable10 *)self)->buf;
-        ((SuTable10 *)self)->buf = 0;
+    if (obj->buf != 0) {
+        delete[] obj->buf;
+        obj->buf = 0;
     }
     n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
     buf = new SuEntry34[n];
-    ((SuTable10 *)self)->buf = buf;
+    obj->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014900((u8 *) buf, n, x);
         if (ret >= 0) {
             M2C_FIELD(self, s32 *, 8) = n;
-            ((SuTable10 *)self)->items = ((SuTable10 *)self)->buf;
+            obj->items = obj->buf;
             func_0000A088((s32) self, n);
             M2C_FIELD(self, u8 *, 5) = 1;
             ret = M2C_FIELD(self, s32 *, 8);
@@ -1188,16 +1189,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B928);
 #if FW_VERSION < 201
 #if FW_VERSION < 150
 s32 func_0000A988(void *o, s32 i) {
+    SdNewData *obj_2 = (SdNewData *)o;
     SuStateObj *obj = (SuStateObj *)o;
     char buf[0x20];
     s32 x = obj->unk08;
     s32 n;
 
-    if (((SdNewData *)(o))->title == 0) {
+    if (obj_2->title == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(((SdNewData *)(o))->title + i * 0x34);
-    sce_paf_private_memcpy(buf, ((SdNewData *)(o))->title + i * 0x34, n);
+    n = sce_paf_private_strlen(obj_2->title + i * 0x34);
+    sce_paf_private_memcpy(buf, obj_2->title + i * 0x34, n);
     buf[n] = 0;
     func_0000ABAC(obj->unk0C, x, buf);
     obj->unk08 = obj->unk08 - 1;
@@ -1609,9 +1611,10 @@ Arr_0000E83C::Arr_0000E83C(const VAlloc_0000E83C &) : data(NULL), count(0), capa
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+    SuVec *obj = (SuVec *)arg0;
+    obj->data = 0;
+    obj->count = 0;
+    obj->capacity = 0;
 }
 #endif
 
@@ -1702,19 +1705,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B420);
 
 void func_0000DE50(void *arr, const void *e)
 {
+    SuVec *obj = (SuVec *)arr;
     SuElem20 *slot;
-    s32 n = ((SuVec *)arr)->count;
+    s32 n = obj->count;
 
-    if (((SuVec *)arr)->capacity < n + 1) {
-        func_0000DF38((s32) arr, ((SuVec *)arr)->capacity + 10);
-        n = ((SuVec *)arr)->count;
+    if (obj->capacity < n + 1) {
+        func_0000DF38((s32) arr, obj->capacity + 10);
+        n = obj->count;
     }
-    slot = (SuElem20 *)((SuVec *)arr)->data + n;
+    slot = (SuElem20 *)obj->data + n;
     if (slot != 0) {
         *slot = *(const SuElem20 *) e;
-        n = ((SuVec *)arr)->count;
+        n = obj->count;
     }
-    ((SuVec *)arr)->count = n + 1;
+    obj->count = n + 1;
 }
 
 #if FW_VERSION < 282
@@ -1736,14 +1740,15 @@ void func_0000B518(void *arg0) {
 
 #if FW_VERSION < 271
 void func_0000B55C(void *arr, const s32 *v) {
-    if (((SuVec *)arr)->capacity < ((SuVec *)arr)->count + 1) {
-        func_00005AEC((s32) arr, ((SuVec *)arr)->capacity + 10);
+    SuVec *obj = (SuVec *)arr;
+    if (obj->capacity < obj->count + 1) {
+        func_00005AEC((s32) arr, obj->capacity + 10);
     }
-    s32 *slot = &((s32 *)((SuVec *)arr)->data)[((SuVec *)arr)->count];
+    s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
         *slot = *v;
     }
-    ((SuVec *)arr)->count = ((SuVec *)arr)->count + 1;
+    obj->count = obj->count + 1;
 }
 #endif
 
@@ -2169,9 +2174,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E7C0);
 
 #if FW_VERSION == 271
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+    SuVec *obj = (SuVec *)arg0;
+    obj->data = 0;
+    obj->count = 0;
+    obj->capacity = 0;
 }
 #endif
 
@@ -3079,6 +3085,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E6A0);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
+    paf::View *obj = (paf::View *)arg0;
     void *sp0;
     s32 temp_s0;
     s32 temp_v0;
@@ -3092,15 +3099,15 @@ void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 1);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) ("tex_broken_data"));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 7);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
@@ -3424,12 +3431,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001195C);
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 void func_0000F480(void *arg0) {
+    SdSaveParam *obj = (SdSaveParam *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
+    temp_v0 = obj->unkA34;
     if (temp_v0 != 0) {
         func_0001646C(temp_v0);
-        ((SdSaveParam *)arg0)->unkA34 = 0;
+        obj->unkA34 = 0;
     }
 }
 #endif
@@ -3479,14 +3487,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000119F0);
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
 void func_0000F644(void *arg0) {
+    SdSaveParam *obj = (SdSaveParam *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
+    temp_v0 = obj->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((SdSaveParam *)(arg0))->unkA20 = 0;
-        ((SdSaveParam *)(arg0))->unkA24 = 0;
-        ((SdSaveParam *)arg0)->unkA28 = 0;
+        obj->unkA20 = 0;
+        obj->unkA24 = 0;
+        obj->unkA28 = 0;
     }
 }
 #endif

@@ -397,6 +397,7 @@ s32 func_00008F18(void *arg0, s32 arg1) {
 
 void func_00008F58(void *t, s32 idx)
 {
+    SuEntryTable *obj_2 = (SuEntryTable *)t;
     SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
@@ -406,15 +407,15 @@ void func_00008F58(void *t, s32 idx)
     if (idx > obj->unk08) {
         goto clr;
     }
-    if (((SuEntryTable *)(t))->entries == 0) {
+    if (obj_2->entries == 0) {
         goto clr;
     }
-    e = ((SuEntryTable *)(t))->entries + idx * 0x34;
+    e = obj_2->entries + idx * 0x34;
     if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(((SuEntryTable *)(t))->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
 s32 func_00008FEC(s32 arg0, s32 arg1) {
@@ -424,23 +425,24 @@ s32 func_00008FEC(s32 arg0, s32 arg1) {
 
 s32 func_00009010(void *self, s32 x, s32 n0)
 {
+    SuTable10 *obj = (SuTable10 *)self;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (((SuTable10 *)self)->buf != 0) {
-        delete[] ((SuTable10 *)self)->buf;
-        ((SuTable10 *)self)->buf = 0;
+    if (obj->buf != 0) {
+        delete[] obj->buf;
+        obj->buf = 0;
     }
     n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
     buf = new SuEntry34[n];
-    ((SuTable10 *)self)->buf = buf;
+    obj->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00013714((u8 *) buf, n, x);
         if (ret >= 0) {
             M2C_FIELD(self, s32 *, 8) = n;
-            ((SuTable10 *)self)->items = ((SuTable10 *)self)->buf;
+            obj->items = obj->buf;
             func_00008FEC((s32) self, n);
             M2C_FIELD(self, u8 *, 5) = 1;
             ret = M2C_FIELD(self, s32 *, 8);
@@ -729,16 +731,17 @@ SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
 }
 
 s32 func_000098EC(void *o, s32 i) {
+    SdNewData *obj_2 = (SdNewData *)o;
     SuStateObj *obj = (SuStateObj *)o;
     char buf[0x20];
     s32 x = obj->unk08;
     s32 n;
 
-    if (((SdNewData *)(o))->title == 0) {
+    if (obj_2->title == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(((SdNewData *)(o))->title + i * 0x34);
-    sce_paf_private_memcpy(buf, ((SdNewData *)(o))->title + i * 0x34, n);
+    n = sce_paf_private_strlen(obj_2->title + i * 0x34);
+    sce_paf_private_memcpy(buf, obj_2->title + i * 0x34, n);
     buf[n] = 0;
     func_00009B10(obj->unk0C, x, buf);
     obj->unk08 = obj->unk08 - 1;

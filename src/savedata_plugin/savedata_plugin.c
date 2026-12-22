@@ -916,34 +916,35 @@ extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
 extern "C" s32 func_00000ED0(s32 a0_, s32 a1);
 extern "C" void func_00000F54(s32 a, void *self, s32 job, s32 flag);
 void func_00000B18(void *o, s32 err) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     void **host;
     paf::PhWidget *page;
     s32 job;
     if (o != 0) {
-    host = (void **)((SuPageCtx *)o)->host;
+    host = (void **)obj->host;
     page = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot((const char *) &D_0002197C);
     if (page != 0) {
     switch (err) {
     case 0x80101001:
     case 0x80101003:
-        if (((SuPageCtx *)o)->unk52 == 0) {
+        if (obj->unk52 == 0) {
             func_00004670(page, o, 1);
-            func_00005E68(((SuPageCtx *)(o))->pageMgr, ((SuPageCtx *)o)->list->unk334);
+            func_00005E68(obj->pageMgr, obj->list->unk334);
         }
         func_00001258(o, 0x80101001);
         break;
     case 0x80101004:
-        ((SuPageCtx *)o)->unk52 = 0;
-        func_00003234(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, (s32) page);
+        obj->unk52 = 0;
+        func_00003234(((SuPageCtx *)(obj->pageMgr))->unk58, (s32) page);
         func_00004950(o);
-        sceVshCommonGui_01B60A5C(M2C_FIELD(((SuPageCtx *)(((SuPageCtx *)(o))->pageMgr))->unk58, s32 *, 0x1C), 200.0f, 0.0f);
+        sceVshCommonGui_01B60A5C(M2C_FIELD(((SuPageCtx *)(obj->pageMgr))->unk58, s32 *, 0x1C), 200.0f, 0.0f);
         vsh::BusyIcon_Inc();
         {
-            void *jm = ((SuPageCtx *)(o))->jobMgr;
+            void *jm = obj->jobMgr;
             job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
             func_0000E500(jm, job);
         }
-        func_0000E554(((SuPageCtx *)(o))->jobMgr, job, 2);
+        func_0000E554(obj->jobMgr, job, 2);
         break;
     }
     }
@@ -3678,6 +3679,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009D5C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000081E4(void *arg0, s32 arg1) {
+    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
     SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     void **temp_a0;
@@ -3687,15 +3689,15 @@ void func_000081E4(void *arg0, s32 arg1) {
     func_00010104(3, 0);
     if (arg0 != NULL) {
         func_00010260(obj->unk2C);
-        temp_a0 = (void **)((SuPageCtx *)arg0)->host;
+        temp_a0 = (void **)obj_2->host;
         temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC)));
         if (temp_v0 == 0) {
 
         } else {
             func_0000E180(temp_v0, (s32) arg0, 0);
-            temp_a0_2 = (void **)((SuPageCtx *)arg0)->host;
+            temp_a0_2 = (void **)obj_2->host;
             ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
-            temp_s0 = (void **)((SuPageCtx *)arg0)->host;
+            temp_s0 = (void **)obj_2->host;
             func_00011224(temp_s0, (s32)((SuHost *)temp_s0)->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
             func_00000F20((s32) arg0);
             func_00001E10(1);

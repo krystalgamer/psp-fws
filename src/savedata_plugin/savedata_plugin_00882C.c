@@ -54,24 +54,25 @@ extern const float D_00020FA8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
 extern "C" void func_00009E30(void *o, u8 flag) {
+    SuPageCtx *obj_2 = (SuPageCtx *)o;
     SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *pg;
     func_00010104(3, 0);
-    func_00010260(((SuPageCtx *)(o))->unk2C);
-    v = (void **)((SuPageCtx *)o)->host;
+    func_00010260(obj_2->unk2C);
+    v = (void **)obj_2->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(obj->unk1C);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
-        paf::PhXmList *l = ((SuPageCtx *)o)->list;
+        paf::PhXmList *l = obj_2->list;
         l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
     } else {
-        paf::PhXmList *l = ((SuPageCtx *)o)->list;
+        paf::PhXmList *l = obj_2->list;
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);

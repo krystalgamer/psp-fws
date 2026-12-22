@@ -225,20 +225,21 @@ extern "C" void func_00003390(void *pg, void *o);
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
 
 extern "C" void func_000085C4(void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     void **v;
     void *r;
     u8 *x;
     s32 idx;
     paf::PhWidget *pg;
     if (o == 0) return;
-    idx = ((SuPageCtx *)o)->list->itemCount != 0 ? ((SuPageCtx *)o)->list->curIndex : -1;
+    idx = obj->list->itemCount != 0 ? obj->list->curIndex : -1;
     if (idx < 0) return;
     r = func_0000FC80(M2C_FIELD(o, Class_00020098Ex **, 0x20), idx);
     if (r == 0) return;
     x = M2C_FIELD(r, u8 **, 0x1C);
     if (x == 0) return;
     func_00002988(o, (M2C_FIELD(x, s32 *, 0x10) ^ 3) != 0);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_0001FD5C);
     if (pg != 0) {
         if (M2C_FIELD(x, s32 *, 0x10) == 3) {
@@ -309,6 +310,7 @@ struct Sd8814 {
 };
 
 extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    SuPageCtx *obj_2 = (SuPageCtx *)arg1;
     SuStateObj *obj = (SuStateObj *)arg1;
     Sd8814 *o = (Sd8814 *)arg1;
     void *j = o->unk18;
@@ -325,7 +327,7 @@ extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     sp.s.len = 0;
     sp.s.Assign(D_0001FD84);
     if (arg3 == 1) {
-        paf::View *view = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView();
+        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001FDA4, -1);
         sp.s.Assign((const u16 *)txt);
     } else if (arg3 == 2) {
@@ -333,11 +335,11 @@ extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
             func_0000757C((s32)arg1);
             goto cleanup;
         }
-        paf::View *view = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView();
+        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001FD88, -1);
         sp.s.Assign((const u16 *)txt);
     }
-    root = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView()->PageRoot(D_0001FD5C);
+    root = ((ViewHost *)obj_2->host)->GetView()->PageRoot(D_0001FD5C);
     if (root != NULL) {
         goto show_dlg;
     }
@@ -709,6 +711,7 @@ s32 func_000092F8(void *arg0, s32 arg1) {
 
 void func_00009338(void *t, s32 idx)
 {
+    SuEntryTable *obj_2 = (SuEntryTable *)t;
     SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
@@ -718,15 +721,15 @@ void func_00009338(void *t, s32 idx)
     if (idx > obj->unk08) {
         goto clr;
     }
-    if (((SuEntryTable *)(t))->entries == 0) {
+    if (obj_2->entries == 0) {
         goto clr;
     }
-    e = ((SuEntryTable *)(t))->entries + idx * 0x34;
+    e = obj_2->entries + idx * 0x34;
     if (func_00011E08((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(((SuEntryTable *)(t))->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
 s32 func_000093CC(s32 arg0, s32 arg1) {
@@ -736,23 +739,24 @@ s32 func_000093CC(s32 arg0, s32 arg1) {
 
 s32 func_000093F0(void *self, s32 x, s32 n0)
 {
+    SuTable10 *obj = (SuTable10 *)self;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (((SuTable10 *)self)->buf != 0) {
-        delete[] ((SuTable10 *)self)->buf;
-        ((SuTable10 *)self)->buf = 0;
+    if (obj->buf != 0) {
+        delete[] obj->buf;
+        obj->buf = 0;
     }
     n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
     buf = new SuEntry34[n];
-    ((SuTable10 *)self)->buf = buf;
+    obj->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014398((u8 *) buf, n, x);
         if (ret >= 0) {
             M2C_FIELD(self, s32 *, 8) = n;
-            ((SuTable10 *)self)->items = ((SuTable10 *)self)->buf;
+            obj->items = obj->buf;
             func_000093CC((s32) self, n);
             M2C_FIELD(self, u8 *, 5) = 1;
             ret = M2C_FIELD(self, s32 *, 8);
@@ -1043,16 +1047,17 @@ SuEntry34 *func_00009C9C(SuTable10 *t, s32 i) {
 }
 
 s32 func_00009CCC(void *o, s32 i) {
+    SdNewData *obj_2 = (SdNewData *)o;
     SuStateObj *obj = (SuStateObj *)o;
     char buf[0x20];
     s32 x = obj->unk08;
     s32 n;
 
-    if (((SdNewData *)(o))->title == 0) {
+    if (obj_2->title == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(((SdNewData *)(o))->title + i * 0x34);
-    sce_paf_private_memcpy(buf, ((SdNewData *)(o))->title + i * 0x34, n);
+    n = sce_paf_private_strlen(obj_2->title + i * 0x34);
+    sce_paf_private_memcpy(buf, obj_2->title + i * 0x34, n);
     buf[n] = 0;
     func_00009EF0(obj->unk0C, x, buf);
     obj->unk08 = obj->unk08 - 1;
@@ -1364,19 +1369,20 @@ void Arr_0000A670::Clear() {
 
 void func_0000A764(void *arr, const void *e)
 {
+    SuVec *obj = (SuVec *)arr;
     SuElem20 *slot;
-    s32 n = ((SuVec *)arr)->count;
+    s32 n = obj->count;
 
-    if (((SuVec *)arr)->capacity < n + 1) {
-        func_0000A8C8((s32) arr, ((SuVec *)arr)->capacity + 10);
-        n = ((SuVec *)arr)->count;
+    if (obj->capacity < n + 1) {
+        func_0000A8C8((s32) arr, obj->capacity + 10);
+        n = obj->count;
     }
-    slot = (SuElem20 *)((SuVec *)arr)->data + n;
+    slot = (SuElem20 *)obj->data + n;
     if (slot != 0) {
         *slot = *(const SuElem20 *) e;
-        n = ((SuVec *)arr)->count;
+        n = obj->count;
     }
-    ((SuVec *)arr)->count = n + 1;
+    obj->count = n + 1;
 }
 
 void func_0000A808(void *arg0) {
@@ -1395,14 +1401,15 @@ void func_0000A808(void *arg0) {
 }
 
 void func_0000A84C(void *arr, const s32 *v) {
-    if (((SuVec *)arr)->capacity < ((SuVec *)arr)->count + 1) {
-        func_0000A9C0(arr, ((SuVec *)arr)->capacity + 10);
+    SuVec *obj = (SuVec *)arr;
+    if (obj->capacity < obj->count + 1) {
+        func_0000A9C0(arr, obj->capacity + 10);
     }
-    s32 *slot = &((s32 *)((SuVec *)arr)->data)[((SuVec *)arr)->count];
+    s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
         *slot = *v;
     }
-    ((SuVec *)arr)->count = ((SuVec *)arr)->count + 1;
+    obj->count = obj->count + 1;
 }
 
 struct Vec20Full {

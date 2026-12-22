@@ -479,9 +479,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
 #endif
 
 void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     s32 r;
     void *c;
-    SuKeyTable *tb = ((SuPageCtx *)o)->keyTable;
+    SuKeyTable *tb = obj->keyTable;
     r = func_0000C5D0(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
@@ -489,7 +490,7 @@ void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 7);
+    r = func_0000C5D0(obj->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
         if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
@@ -532,6 +533,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFB4);
 
 #if FW_VERSION == 100
 extern "C" void func_0000D534(s32 page, void *o, u8 flag) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     paf::PhWidget *w = (paf::PhWidget *) page;
     vec4 v;
     void *r;
@@ -542,15 +544,15 @@ extern "C" void func_0000D534(s32 page, void *o, u8 flag) {
     } else {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
     }
-    r = (void *) func_0000C5D0(((SuPageCtx *)o)->keyTable, 5);
+    r = (void *) func_0000C5D0(obj->keyTable, 5);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
-    r = (void *) func_0000C5D0(((SuPageCtx *)o)->keyTable, 7);
+    r = (void *) func_0000C5D0(obj->keyTable, 7);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
-    r = (void *) func_0000C5D0(((SuPageCtx *)o)->keyTable, 6);
+    r = (void *) func_0000C5D0(obj->keyTable, 6);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
@@ -727,6 +729,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D86C);
 #endif
 
 void func_0000DA54(s32 arg0, void **arg1, s32 arg2) {
+    paf::View *obj = (paf::View *)arg0;
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -743,24 +746,25 @@ void func_0000DA54(s32 arg0, void **arg1, s32 arg2) {
     }
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FEE4));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (&D_0001FEE4));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FEF4));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (&D_0001FEF4));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF08));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (&D_0001FF08));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 
 void func_0000DC6C(s32 arg0, void **arg1, s32 arg2) {
+    paf::View *obj = (paf::View *)arg0;
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -777,19 +781,19 @@ void func_0000DC6C(s32 arg0, void **arg1, s32 arg2) {
     }
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF1C));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (&D_0001FF1C));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF30));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (&D_0001FF30));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF44));
+        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (&D_0001FF44));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
@@ -1057,6 +1061,7 @@ void func_0000E834(void *arg0) {
 }
 
 s32 func_0000E870(void *o) {
+    SdSaveParam *obj = (SdSaveParam *)o;
     const char *name = M2C_FIELD(o, const char **, 4);
     s32 ret;
     s32 r;
@@ -1066,7 +1071,7 @@ s32 func_0000E870(void *o) {
         return 0x80102006;
     }
     ret = 0;
-    if (((SdSaveParam *)o)->unkA34 == 0) {
+    if (obj->unkA34 == 0) {
         ret = func_00014BE0(name, 0);
         if (ret < 0) {
             M2C_FIELD(o, s32 *, 0x10) = 2;
@@ -1075,7 +1080,7 @@ s32 func_0000E870(void *o) {
         if (ret == 0) {
             return 0x80102000;
         }
-        ((SdSaveParam *)o)->unkA34 = ret;
+        obj->unkA34 = ret;
         if (ret < 0) {
             return ret;
         }
@@ -1086,27 +1091,29 @@ s32 func_0000E870(void *o) {
 }
 
 void func_0000E900(void *arg0) {
+    SdSaveParam *obj_2 = (SdSaveParam *)arg0;
     SuStateObj *obj = (SuStateObj *)arg0;
     u8 buf[0x504];
 
     sce_paf_private_memset((M2C_UNK *) buf, 0, 0x504);
-    if (func_00009020(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
+    if (func_00009020(obj_2->unkA34, buf) != 0) {
         obj->unk10 = 2;
     }
-    ((SdSaveParam *)arg0)->unkA30 = buf[0x500];
+    obj_2->unkA30 = buf[0x500];
     func_0000EA3C((s32) arg0, (s32) buf);
 }
 
 s32 func_0000E95C(void *o) {
+    SdSaveParam *obj = (SdSaveParam *)o;
     s32 sz;
     if (func_00012000(M2C_FIELD(o, const char **, 4), 0, &sz) < 0) {
         goto clr;
     }
     func_0000E9F8(o);
-    ((SdSaveParam *)o)->unkA28 = sz;
+    obj->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        ((SdSaveParam *)(o))->unkA24 = ((SdSaveParam *)o)->unkA28;
+        obj->unkA24 = obj->unkA28;
         if (func_00016060(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000E9F8(o);
             return 0;
@@ -1114,9 +1121,9 @@ s32 func_0000E95C(void *o) {
     }
     return 1;
 clr:
-    ((SdSaveParam *)(o))->unkA20 = 0;
-    ((SdSaveParam *)(o))->unkA24 = 0;
-    ((SdSaveParam *)o)->unkA28 = 0;
+    obj->unkA20 = 0;
+    obj->unkA24 = 0;
+    obj->unkA28 = 0;
     return 0;
 }
 

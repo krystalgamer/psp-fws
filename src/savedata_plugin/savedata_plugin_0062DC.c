@@ -24,6 +24,7 @@ extern const float D_00020ECC;
 extern const float D_00020ED0;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 void func_00006504(void *o) {
+    SuPageCtx *obj_2 = (SuPageCtx *)o;
     SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *l;
@@ -31,22 +32,22 @@ void func_00006504(void *o) {
     void *p;
     void *pg;
     func_00010104(3, 0);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_00010260(((SuPageCtx *)(o))->unk2C);
-    l = ((SuPageCtx *)(o))->pageMgr;
+    func_00010260(obj_2->unk2C);
+    l = obj_2->pageMgr;
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (obj_2->list->itemCount != 0) {
+        idx = obj_2->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(((SuListItem *)(p))->entry);
     func_000111EC(obj->unk1C);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
     float t = D_00020ED0;
-    ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ECC, t, t);
-    v = (void **)((SuPageCtx *)o)->host;
+    obj_2->list->SetOtherItemAlpha(D_00020ECC, t, t);
+    v = (void **)obj_2->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
@@ -909,6 +910,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
 extern const float D_00020ED4;
 extern const float D_00020ED8;
 extern "C" void func_000080E0(void *o) {
+    SuPageCtx *obj_2 = (SuPageCtx *)o;
     SuStateObj *obj = (SuStateObj *)o;
     void **v;
     void *l;
@@ -917,20 +919,20 @@ extern "C" void func_000080E0(void *o) {
     void *pg;
     func_00010104(3, 0);
     if (o == 0) return;
-    l = ((SuPageCtx *)(o))->pageMgr;
+    l = obj_2->pageMgr;
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (obj_2->list->itemCount != 0) {
+        idx = obj_2->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(((SuListItem *)(p))->entry);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(obj->unk1C);
-    v = (void **)((SuPageCtx *)o)->host;
+    v = (void **)obj_2->host;
     ((SuHost *)v)->GetView24()->PageActivate((const char *) &D_00021FAC);
-    ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
-    v = (void **)((SuPageCtx *)o)->host;
+    obj_2->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
+    v = (void **)obj_2->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, o, 0);
@@ -941,6 +943,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED8);
 
 void func_000081E4(void *arg0, s32 arg1) {
+    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
     SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_v0;
     void **temp_a0;
@@ -950,15 +953,15 @@ void func_000081E4(void *arg0, s32 arg1) {
     func_00010104(3, 0);
     if (arg0 != NULL) {
         func_00010260(obj->unk2C);
-        temp_a0 = (void **)((SuPageCtx *)arg0)->host;
+        temp_a0 = (void **)obj_2->host;
         temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC)));
         if (temp_v0 == 0) {
 
         } else {
             func_0000E180((paf::PhWidget *) temp_v0, arg0, 0);
-            temp_a0_2 = (void **)((SuPageCtx *)arg0)->host;
+            temp_a0_2 = (void **)obj_2->host;
             ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
-            temp_s0 = (void **)((SuPageCtx *)arg0)->host;
+            temp_s0 = (void **)obj_2->host;
             func_00011224(temp_s0, (s32)((SuHost *)temp_s0)->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
             func_00000F20((s32) arg0);
             func_00001E10(1);

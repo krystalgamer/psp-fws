@@ -301,18 +301,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
 
 void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 {
+    SuPageCtx *obj = (SuPageCtx *)o;
     s32 idx;
     Class_00025348 *l;
     void *r;
 
     idx = -1;
-    l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    l = ((Class_00025348 *)obj->pageMgr);
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10(r) != 0
-        && func_0000BA10((void *) M2C_FIELD(((SuPageCtx *)(o))->pageMgr, s32 *, 0x50)) != 0) {
+        && func_0000BA10((void *) M2C_FIELD(obj->pageMgr, s32 *, 0x50)) != 0) {
         func_0000CC04(w, o);
         w->KillTimerCB(0xCA);
     }
@@ -489,9 +490,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 #endif
 
 void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     s32 r;
     void *c;
-    SuKeyTable *tb = ((SuPageCtx *)o)->keyTable;
+    SuKeyTable *tb = obj->keyTable;
     r = func_00013CDC(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
@@ -499,7 +501,7 @@ void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    r = func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
+    r = func_00013CDC(obj->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
         if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
@@ -545,6 +547,7 @@ extern const float D_0001FB80;
 extern const float D_0001FB84;
 
 extern "C" void func_0000D154(s32 page, void *o, u8 flag) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     paf::PhWidget *w = (paf::PhWidget *) page;
     vec4 v;
     void *r;
@@ -555,15 +558,15 @@ extern "C" void func_0000D154(s32 page, void *o, u8 flag) {
     } else {
         v.x = D_0001FB80; v.y = D_0001FB80; v.z = D_0001FB80; v.w = 0.0f;
     }
-    r = (void *) func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
+    r = (void *) func_00013CDC(obj->keyTable, 5);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
-    r = (void *) func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
+    r = (void *) func_00013CDC(obj->keyTable, 7);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
-    r = (void *) func_00013CDC(((SuPageCtx *)o)->keyTable, 6);
+    r = (void *) func_00013CDC(obj->keyTable, 6);
     if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
         { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
@@ -1013,6 +1016,7 @@ void func_0000E454(SdSaveParam *arg0) {
 }
 
 s32 func_0000E490(void *o) {
+    SdSaveParam *obj = (SdSaveParam *)o;
     const char *name = M2C_FIELD(o, const char **, 4);
     s32 ret;
     s32 r;
@@ -1022,7 +1026,7 @@ s32 func_0000E490(void *o) {
         return 0x80102006;
     }
     ret = 0;
-    if (((SdSaveParam *)o)->unkA34 == 0) {
+    if (obj->unkA34 == 0) {
         ret = func_00013F5C(name, 0);
         if (ret < 0) {
             M2C_FIELD(o, s32 *, 0x10) = 2;
@@ -1031,7 +1035,7 @@ s32 func_0000E490(void *o) {
         if (ret == 0) {
             return 0x80102000;
         }
-        ((SdSaveParam *)o)->unkA34 = ret;
+        obj->unkA34 = ret;
         if (ret < 0) {
             return ret;
         }
@@ -1042,27 +1046,29 @@ s32 func_0000E490(void *o) {
 }
 
 void func_0000E520(void *arg0) {
+    SdSaveParam *obj_2 = (SdSaveParam *)arg0;
     SuStateObj *obj = (SuStateObj *)arg0;
     u8 buf[0x504];
 
     sce_paf_private_memset((s32) buf, 0, 0x504);
-    if (func_000186CC(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
+    if (func_000186CC(obj_2->unkA34, buf) != 0) {
         obj->unk10 = 2;
     }
-    ((SdSaveParam *)arg0)->unkA30 = buf[0x500];
+    obj_2->unkA30 = buf[0x500];
     func_00015AAC(arg0, buf);
 }
 
 s32 func_000159B8(void *o) {
+    SdSaveParam *obj = (SdSaveParam *)o;
     s32 sz;
     if (func_0001137C(M2C_FIELD(o, const char **, 4), 0, &sz) < 0) {
         goto clr;
     }
     func_0000E618(o);
-    ((SdSaveParam *)o)->unkA28 = sz;
+    obj->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        ((SdSaveParam *)(o))->unkA24 = ((SdSaveParam *)o)->unkA28;
+        obj->unkA24 = obj->unkA28;
         if (func_0001B948(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000E618(o);
             return 0;
@@ -1070,21 +1076,22 @@ s32 func_000159B8(void *o) {
     }
     return 1;
 clr:
-    ((SdSaveParam *)(o))->unkA20 = 0;
-    ((SdSaveParam *)(o))->unkA24 = 0;
-    ((SdSaveParam *)o)->unkA28 = 0;
+    obj->unkA20 = 0;
+    obj->unkA24 = 0;
+    obj->unkA28 = 0;
     return 0;
 }
 
 void func_0000E618(void *arg0) {
+    SdSaveParam *obj = (SdSaveParam *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
+    temp_v0 = obj->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((SdSaveParam *)(arg0))->unkA20 = 0;
-        ((SdSaveParam *)(arg0))->unkA24 = 0;
-        ((SdSaveParam *)arg0)->unkA28 = 0;
+        obj->unkA20 = 0;
+        obj->unkA24 = 0;
+        obj->unkA28 = 0;
     }
 }
 

@@ -112,23 +112,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BDD0);
 
 #if FW_VERSION == 100
 s32 func_00013960(void *self, s32 arg1) {
-    s32 v = ((SdPreviewLoader *)self)->nextIndex;
+    SdPreviewLoader *obj = (SdPreviewLoader *)self;
+    s32 v = obj->nextIndex;
     s32 job;
     void *w;
-    if (v == -1 && ((SdPreviewLoader *)self)->state != 1) {
+    if (v == -1 && obj->state != 1) {
         return 0;
     }
     if (v != -1) {
-        ((SdPreviewLoader *)self)->curIndex = v;
-        ((SdPreviewLoader *)self)->nextIndex = -1;
+        obj->curIndex = v;
+        obj->nextIndex = -1;
     }
-    (s32)((SdPreviewLoader *)self)->item = (s32) func_000098BC(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->table, ((SdPreviewLoader *)self)->curIndex);
+    (s32)obj->item = (s32) func_000098BC(((SuPageCtx *)obj->owner)->table, obj->curIndex);
     func_0000B978(self, 2);
-    w = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
+    w = ((SuPageCtx *)obj->owner)->jobMgr;
     job = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
-    ((SdPreviewLoader *)self)->jobId = job;
+    obj->jobId = job;
     func_000126C0(w, job);
-    func_00012714(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, ((SdPreviewLoader *)self)->jobId, 2);
+    func_00012714(((SuPageCtx *)obj->owner)->jobMgr, obj->jobId, 2);
     return 1;
 }
 #else

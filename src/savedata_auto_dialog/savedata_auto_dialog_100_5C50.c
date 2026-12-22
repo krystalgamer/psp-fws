@@ -405,15 +405,16 @@ s32 func_000068B4(void *self, s32 a, s32 b)
 }
 
 s32 func_000069B0(void *arg0) {
+    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
     SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
 
-    func_0000F76C(((SuPageCtx *)(arg0))->pageMgr, 1);
+    func_0000F76C(obj_2->pageMgr, 1);
     temp_a1 = obj->unk54;
     var_v0 = func_00009668(obj->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(((SuPageCtx *)(arg0))->pageMgr, 0, obj->unk28), var_v1 = 0, (var_v0 < 0))) {
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0(obj_2->pageMgr, 0, obj->unk28), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -535,10 +536,11 @@ s32 func_00006CC4(void *self, s32 a, s32 b) {
 
 s32 func_00006E94(void *self)
 {
+    SuPageCtx *obj_2 = (SuPageCtx *)self;
     SuStateObj *obj = (SuStateObj *)self;
     s32 n;
     s32 lim;
-    void *p = ((SuPageCtx *)(self))->unk54;
+    void *p = obj_2->unk54;
 
     n = func_00009A68(obj->unk28, (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
     if (n == 0) {
@@ -547,11 +549,11 @@ s32 func_00006E94(void *self)
     if (n < 0) {
         return n;
     }
-    lim = ((SuPageCtx *)self)->list->unk334;
+    lim = obj_2->list->unk334;
     if (n < lim) {
-        func_0000F76C(((SuPageCtx *)(self))->pageMgr, n);
+        func_0000F76C(obj_2->pageMgr, n);
     } else {
-        func_0000F76C(((SuPageCtx *)(self))->pageMgr, lim);
+        func_0000F76C(obj_2->pageMgr, lim);
     }
     return 0;
 }
@@ -593,24 +595,25 @@ s32 func_00006F0C(s32 a) {
 
 s32 func_00007034(void *self)
 {
+    SuPageCtx *obj_2 = (SuPageCtx *)self;
     SuStateObj *obj = (SuStateObj *)self;
     s32 n;
     s32 idx;
-    void *p = ((SuPageCtx *)(self))->unk54;
+    void *p = obj_2->unk54;
     void *x;
 
     n = func_00009784(obj->unk28, (u8 *) p + 0x3C, M2C_FIELD(p, s32 *, 0x60));
-    x = ((SuPageCtx *)(self))->unk24;
+    x = obj_2->unk24;
     if (M2C_FIELD(x, u8 *, 0x29) != 0 && M2C_FIELD(x, s32 *, 0x20) == 1) {
         n = func_00008E80(x);
     }
-    func_000056A8(((SuPageCtx *)(self))->pageMgr);
+    func_000056A8(obj_2->pageMgr);
     if (n > 0) {
-        idx = ((SuPageCtx *)self)->list->unk334;
+        idx = obj_2->list->unk334;
         if (n < idx) {
-            func_0000F76C(((SuPageCtx *)(self))->pageMgr, n);
+            func_0000F76C(obj_2->pageMgr, n);
         } else {
-            func_0000F76C(((SuPageCtx *)(self))->pageMgr, idx);
+            func_0000F76C(obj_2->pageMgr, idx);
         }
         return 0;
     }

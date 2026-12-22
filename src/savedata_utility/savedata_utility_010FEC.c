@@ -375,19 +375,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 
 void func_00012000(void *arr, const void *e)
 {
+    SuVec *obj = (SuVec *)arr;
     SuElem20 *slot;
-    s32 n = ((SuVec *)arr)->count;
+    s32 n = obj->count;
 
-    if (((SuVec *)arr)->capacity < n + 1) {
-        func_000120E8((s32) arr, ((SuVec *)arr)->capacity + 10);
-        n = ((SuVec *)arr)->count;
+    if (obj->capacity < n + 1) {
+        func_000120E8((s32) arr, obj->capacity + 10);
+        n = obj->count;
     }
-    slot = (SuElem20 *)((SuVec *)arr)->data + n;
+    slot = (SuElem20 *)obj->data + n;
     if (slot != 0) {
         *slot = *(const SuElem20 *) e;
-        n = ((SuVec *)arr)->count;
+        n = obj->count;
     }
-    ((SuVec *)arr)->count = n + 1;
+    obj->count = n + 1;
 }
 
 #if FW_VERSION < 282
@@ -410,14 +411,15 @@ void func_0000A428(void *arg0) {
 #if FW_VERSION < 271
 #if FW_VERSION == 100
 void func_0000A46C(void *arr, const s32 *v) {
-    if (((SuVec *)arr)->capacity < ((SuVec *)arr)->count + 1) {
-        func_000121F0(arr, ((SuVec *)arr)->capacity + 10);
+    SuVec *obj = (SuVec *)arr;
+    if (obj->capacity < obj->count + 1) {
+        func_000121F0(arr, obj->capacity + 10);
     }
-    s32 *slot = &((s32 *)((SuVec *)arr)->data)[((SuVec *)arr)->count];
+    s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
         *slot = *v;
     }
-    ((SuVec *)arr)->count = ((SuVec *)arr)->count + 1;
+    obj->count = obj->count + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A46C);
@@ -2012,14 +2014,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000159B8);
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
 void func_0000E618(void *arg0) {
+    SdSaveParam *obj = (SdSaveParam *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
+    temp_v0 = obj->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((SdSaveParam *)(arg0))->unkA20 = 0;
-        ((SdSaveParam *)(arg0))->unkA24 = 0;
-        ((SdSaveParam *)arg0)->unkA28 = 0;
+        obj->unkA20 = 0;
+        obj->unkA24 = 0;
+        obj->unkA28 = 0;
     }
 }
 #endif
