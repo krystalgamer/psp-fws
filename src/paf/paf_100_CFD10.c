@@ -14,7 +14,6 @@ struct Hd { Nd *h; s32 c; };
 
 #if FW_VERSION == 100
 extern s32 D_001397E8;
-extern "C" void y4B5D0b(char *) __asm__("func_000D0D3C");
 
 extern "C" s32 func_000CFD10(char *self, u32 n) {
     if (*(u32 *)(self + 0x184) & 0x20) return -2;
@@ -23,12 +22,11 @@ extern "C" s32 func_000CFD10(char *self, u32 n) {
     u32 lim = *(u32 *)(self + 0x38);
     if (lim < cur + n) n = lim - cur;
     *(u32 *)(self + 0x158) = cur + n;
-    y4B5D0b(self);
+    ((void (*)(char *))func_000D0D3C)(self);
     D_001397E8 = 0;
     return n;
 }
 
-s32 a_func_000D0D3C(...) __asm__("func_000D0D3C");
 
 extern "C" u32 func_000CFD84(void *arg0, u32 arg1);
 
@@ -41,7 +39,7 @@ u32 func_000CFD84(void *arg0, u32 arg1) {
     if (temp_v1 < arg1) {
         M2C_FIELD(arg0, s32 *, 0x158) = 0;
         var_s0 = temp_v1;
-        a_func_000D0D3C(arg0);
+        func_000D0D3C((s32)arg0);
     }
     if (var_s0 != 0) {
         u32 c = M2C_FIELD(arg0, u32 *, 0x15C);
@@ -797,9 +795,9 @@ extern const u32 k_vthdr_D1390[2] = { 0, 0 };
 extern "C" void func_000D14B0(void **a);
 void func_000D14B0(void **a) { a[1] = 0; void **n = (void **)sce_paf_private_malloc2(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
 
-void func_000D14EC(N88 **p) __asm__("func_000D14EC");
 
-void func_000D14EC(N88 **p) {
+void func_000D14EC(void *p_) {
+    N88 **p = (N88 **)p_;
     N88 *h = *p;
     N88 *n = h->b;
     while (n != h) {

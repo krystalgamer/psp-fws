@@ -121,35 +121,35 @@ s32 func_00008E10(void) {
 
 s32 func_00008E1C(s32 a, s32 v)
 {
-    func_00004BD4_v(v);
+    ((void (*)(s32))func_00004BD4)(v);
     func_0000DCA0("page_connecting_apnet", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
     return 0;
 }
 
 s32 func_00008E74(s32 a, s32 v)
 {
-    func_00005E40_v(v);
+    ((void (*)(s32))func_00005E40)(v);
     func_0000DCA0("page_edit_apcnf", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
     return 0;
 }
 
 s32 func_00008ECC(s32 a, s32 v)
 {
-    func_0000C0F0_v(v);
+    ((void (*)(s32))func_0000C0F0)(v);
     func_0000DCA0("page_testing_apnet", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
     return 0;
 }
 
 s32 func_00008F24(s32 a, s32 v)
 {
-    func_0000A090_v(v);
+    ((void (*)(s32))func_0000A090)(v);
     func_0000DCA0("page_status_apcnf", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
     return 0;
 }
 
 s32 func_00008F7C(s32 a, s32 v)
 {
-    func_00008A40_v(v);
+    ((void (*)(s32))func_00008A40)(v);
     func_0000DCA0("page_delete_apcnf", 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
     return 0;
 }

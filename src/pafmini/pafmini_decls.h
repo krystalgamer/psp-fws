@@ -5368,10 +5368,18 @@ void func_0000E794(void *arg0, void *arg1);
 void func_0000E7B0(void *arg0);
 void func_0000E808(void);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void func_0000E824(void);
+#else
 M2C_UNK func_0000E824(...);
 #endif
+#endif
 #ifdef __cplusplus
+#ifdef PAFMINI_ED54_IMPL
+char *func_0000ED54(char *p);
+#else
 s32 *func_0000ED54(...);
+#endif
 #endif
 s32 func_0000EE38(s32);
 s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2);
@@ -5431,7 +5439,11 @@ void func_000117A4(void);
 s32 func_00011914(s32 arg0, s32 arg1);
 s32 func_00011928(s32 arg0, s32 arg1);
 s32 *func_0001195C(void);
+#if FW_VERSION == 100
+s32 func_00011C1C(void *arg0);
+#else
 s32 func_00011C1C(s32 arg0);
+#endif
 s32 func_00011E58(s32 arg0, s32 arg1);
 s32 func_00011E6C_v100(s32 arg0, s32 arg1);
 s32 *func_00011EA0(void);
@@ -5563,7 +5575,11 @@ s32 func_00018D50(struct Unk_func_00018D50_0 *arg0, s32 arg1);
 s32 func_00019014(struct Unk_func_00019014_0 *arg0);
 s32 func_00019054(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+int func_000191D0(void **p);
+#else
 M2C_UNK func_000191D0(...);
+#endif
 #endif
 void func_00019278(struct Unk_func_00019278_0 *arg0);
 void func_00019670(M2C_UNK **arg0);
@@ -6166,7 +6182,11 @@ s32 func_00066598(void *entry, void *p, float f);
 M2C_UNK func_0004A6D8(s32);
 #endif
 s32 func_0004A76C(s32, s32, s32);
+#if FW_VERSION == 100
+void func_0004B43C(char *p, float x);
+#else
 M2C_UNK func_0004B43C(s32);
+#endif
 #if FW_VERSION == 100
 s32 func_0004B508(void *arg0, u32 arg1);
 #endif
@@ -6242,7 +6262,11 @@ void func_00051184(s32);
 #else
 s32 func_00051184(s32);
 #endif
+#if FW_VERSION == 100
+void func_00051570(float x);
+#else
 void func_00051570(void);
+#endif
 void func_000515A4(float arg0);
 #if FW_VERSION == 100
 void func_000515BC(float fparg0);
@@ -6521,7 +6545,11 @@ s32 func_00066208(void);
 void func_00066414(struct Unk_func_00066414_0 *arg0);
 void func_00066450(struct Unk_func_00066450_0 *arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void func_00066980(void *arg0, void *arg1);
+#else
 void func_00066980(...);
+#endif
 #endif
 s32 func_000669F4(s32 arg0, s32 arg1);
 s32 func_00066A20(void);
@@ -6563,7 +6591,11 @@ M2C_UNK func_00068F38(...);
 #endif
 #endif
 #ifdef __cplusplus
+#if FW_VERSION == 100
+int func_00068FD4(int *p, int a, int *b);
+#else
 M2C_UNK func_00068FD4(...);
+#endif
 #endif
 void func_00069474(char *p, s32 v);
 s32 func_00069934(void *arg0, s32 arg1);
@@ -8347,7 +8379,11 @@ void scePaf_6DD28F44(void);
 void scePaf_6DFFCAAE(void);
 void scePaf_7796B70B(void);
 void scePaf_78192717(void);
+#if FW_VERSION == 100
+void scePaf_78219D10(s32 arg0);
+#else
 s32 scePaf_78219D10(s32 arg0);
+#endif
 void scePaf_86C87E62(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void scePaf_8D3EAEA3(s32 arg0);
 s32 scePaf_8D7FC7DB(struct Unk_scePaf_8D7FC7DB_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -8560,7 +8596,11 @@ s32 func_0003ECA4(void *);
 void func_000118A0(void *, char *, s32, s32);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_00011A68(void *p);
+#else
 void func_00011A68(void);
+#endif
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 s32 func_0003635C(int, int, void *, void *);
@@ -9723,7 +9763,11 @@ extern void sce_paf_private_snprintf(void);
 #endif
 extern void func_000509A0(void *, void *);
 extern s32 func_00050A30(void *);
+#if FW_VERSION == 100
+extern s32 func_0004B5D0(char *self, u32 n);
+#else
 extern int func_0004B5D0(void *);
+#endif
 extern void func_000C1D84(int, int, const u16 *, __builtin_va_list);
 extern u8 D_00138148[];
 

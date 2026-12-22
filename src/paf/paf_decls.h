@@ -7174,7 +7174,11 @@ M2C_UNK D_0012A100();
 s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
+#if FW_VERSION == 100
+s32 Heap_Destroy(void *p);
+#else
 s32 Heap_Destroy(s32);
+#endif
 #if FW_VERSION == 100
 void Heap_Free(s32, s32, s32);
 #else
@@ -10868,7 +10872,11 @@ s32 sceCccDecodeUTF16(const u16 **str);
 s32 sceCccDecodeUTF8(const u8 **str);
 u32 sceCccIsValidUCS4(s32 arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void sceCccSetCTable(s32 a, s32 b);
+#else
 M2C_UNK sceCccSetCTable(...);
+#endif
 #endif
 #ifdef __cplusplus
 #if FW_VERSION == 100

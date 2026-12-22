@@ -5,9 +5,8 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 x4B5D0c(char *self, u32 n) __asm__("func_0004B5D0");
 
-extern "C" s32 x4B5D0c(char *self, u32 n) {
+extern "C" s32 func_0004B5D0(char *self, u32 n) {
     if (*(u32 *)(self + 0x184) & 0x20) return -2;
     if (n == 0) return 0;
     u32 cur = *(u32 *)(self + 0x158);

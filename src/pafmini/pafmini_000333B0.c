@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAFMINI_ED54_IMPL
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
@@ -16,6 +17,5 @@ extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *p) {
     return r;
 }
 
-extern "C" char *ed54_def(char *p) __asm__("func_0000ED54");
-extern "C" char *ed54_def(char *p) { return p + 0x20; }
+extern "C" char *func_0000ED54(char *p) { return p + 0x20; }
 #endif

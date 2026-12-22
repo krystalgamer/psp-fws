@@ -34,7 +34,9 @@ void sceMePowerSelectAvcClock(s32 arg0);
 s32 sceMeWrapperEnd(void);
 s32 sceMeWrapperInit(void);
 void sceMeWrapper_driver_04AFF68E(void);
+#ifndef ME_WRAPPER_RPC_IMPL
 s32 sceMeWrapper_driver_3D5F109C(s32 cmd, ...);
+#endif
 void sceMeWrapper_driver_B97B15D7(void);
 M2C_UNK sceSysregAvcResetEnable();
 M2C_UNK sceSysregMeBusClockDisable();

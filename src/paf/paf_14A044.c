@@ -486,7 +486,6 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Create);
 #endif
 
 #if FW_VERSION == 100
-s32 Heap_Destroy(void *p) __asm__("Heap_Destroy");
 
 s32 Heap_Destroy(void *p) {
     if (p) func_0014BCD8(p);

@@ -511,8 +511,7 @@ paf::Module::~Module() {
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern s32 D_0010F1A0;
-extern "C" void dS1(s32 arg0) __asm__("scePaf_78219D10");
-extern "C" void dS1(s32 arg0) {
+extern "C" void scePaf_78219D10(s32 arg0) {
     D_0010F1A0 = arg0;
 }
 #else

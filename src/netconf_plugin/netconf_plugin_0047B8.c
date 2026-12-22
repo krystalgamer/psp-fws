@@ -72,7 +72,7 @@ void func_00004984(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         if (flags & 2) {
             func_0000CF24("page_connected_adhoc");
         } else {
-            D_000130D0 = func_00000D08_0();
+            D_000130D0 = ((s32 (*)(void))func_00000D08)();
             func_0000CF24(D_0001D390);
         }
     }

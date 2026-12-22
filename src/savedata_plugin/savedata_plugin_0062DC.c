@@ -1044,7 +1044,6 @@ void func_00009AB8(void *arg0) {
     }
 }
 
-void func_00009B10(void *arg0) __asm__("func_00009B10");
 void func_00009B10(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
@@ -1057,7 +1056,7 @@ void func_00009B10(void *arg0) {
 }
 
 void func_000086E8(void) {
-    func_00009B10();
+    ((void (*)(void))func_00009B10)();
 }
 
 void func_00009BA0(void *arg0) {

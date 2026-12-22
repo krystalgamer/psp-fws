@@ -120,7 +120,7 @@ void func_0000BF88(s32 err, s32 index)
     if (err == 0) {
         func_00016A7C(D_000155E0, 1);
         if ((u32) index < 2) {
-            func_0000EAF0_3(&D_0001F31C, index, 0);
+            func_0000EAF0(&D_0001F31C, index, 0);
         }
     } else {
         D_0001F320->PageActivate("page_security_config");
@@ -170,7 +170,7 @@ void func_0000C060(paf::PhXmList *w)
         param.unk4C = 0xC;
         paf::View::Load(param, (void (*)(paf::View *)) func_00014798);
     } else {
-        func_0000EAF0_3(&D_0001F31C, D_00013158, 0);
+        func_0000EAF0(&D_0001F31C, D_00013158, 0);
     }
 }
 
@@ -395,7 +395,7 @@ void func_0000CC88(paf::PhXmList *list)
         func_0000D430(list->unk1D0, 0x80108302, 0, 0);
     } else {
         func_00016A7C(list, 1);
-        func_0000EAF0_3(&D_0001F31C, D_0001319C, 0);
+        func_0000EAF0(&D_0001F31C, D_0001319C, 0);
     }
 }
 
@@ -555,7 +555,7 @@ void func_00015C5C(void) {
     func_0000D3BC();
 }
 
-s32 SysconfShowError(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
+s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
 {
     if (D_000155F8 != 0) {
         return D_000155F8;
@@ -779,7 +779,7 @@ void func_0000DFD8(bool flag, f32 t)
 }
 
 void func_0000E038(void) {
-    func_0000DFD8_1(0);
+    ((void (*)(bool))func_0000DFD8)(0);
 }
 
 void func_0000E054(bool flag)
@@ -1093,7 +1093,7 @@ s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx)
     return 0;
 }
 
-s32 func_0000EAF0_3(SysconfPageMgr *mgr, s32 index, s32 flags)
+s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags)
 {
     const char *page = func_0000E898(mgr, index);
     const char *title = func_0000E938(mgr, index);

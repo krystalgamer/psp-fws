@@ -9,9 +9,7 @@ typedef __builtin_va_list va_list;
 #define va_end(v) __builtin_va_end(v)
 
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
-#define LIBSYM_memcmp __asm__("memcmp")
-#else
-#define LIBSYM_memcmp
+#define func_00007D20 memcmp
 #endif
 
 typedef struct {
@@ -818,7 +816,7 @@ s32 func_00007A68(char c);
 char func_00007B50(char c);
 M2C_UNK *func_00007BBC(void);
 void *func_00007C0C(void *dst, const void *src, s32 n);
-int func_00007D20(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+int func_00007D20(const void *s1, const void *s2, int n);
 s32 func_00007E3C(void (*putc)(char **pp, s32 c), char **pp, const char *fmt, va_list ap);
 s32 func_00007E50(void (*putc)(char **pp, s32 c), char **pp, const char *fmt, va_list ap);
 s32 func_000080A0(void (*putc)(char **pp, s32 c), char **pp, const char *fmt, va_list ap);

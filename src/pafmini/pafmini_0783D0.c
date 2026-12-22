@@ -19,7 +19,7 @@ void func_00078408(struct Unk_func_00078408_0 *arg0, float farg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_0004B43C(temp_v0);
+        ((void (*)(s32))func_0004B43C)(temp_v0);
     }
 }
 

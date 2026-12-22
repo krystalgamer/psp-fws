@@ -7088,7 +7088,7 @@ void func_00016BEC(void *arg0) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DFD8);
 
 void func_0000E038(void) {
-    func_0000DFD8_1(0);
+    ((void (*)(bool))func_0000DFD8)(0);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E054);

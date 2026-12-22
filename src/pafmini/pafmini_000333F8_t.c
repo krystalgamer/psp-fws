@@ -1116,9 +1116,8 @@ fail:
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00036144);
 #endif
 
-extern "C" s32 func_00011A68_s92(void *p) __asm__("func_00011A68");
 
-extern "C" s32 func_00011A68_s92(void *p) {
+extern "C" s32 func_00011A68(void *p) {
     if (p) sce_paf_private_free(p);
     return 0;
 }
@@ -1182,9 +1181,8 @@ fail:
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003635C);
 #endif
 
-extern "C" s32 func_00011C1C_s92(void *p) __asm__("func_00011C1C");
 
-extern "C" s32 func_00011C1C_s92(void *p) {
+extern "C" s32 func_00011C1C(void *p) {
     if (p) sce_paf_private_free(p);
     return 0;
 }

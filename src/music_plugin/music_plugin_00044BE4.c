@@ -640,10 +640,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000460E0);
 
 extern "C" s32 func_000461E0(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
-        _ZN14Class_0005FC88C1Ev((void *)&D_0006312C);
+        new (&D_0006312C) Class_0005FC88();
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
-        _ZN14Class_0005FC88D1Ev((s32 **)&D_0006312C);
+        ((Class_0005FC88 *)&D_0006312C)->Class_0005FC88::~Class_0005FC88();
     }
 }
 
@@ -888,13 +888,12 @@ extern "C" s32 func_00046B68(char *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046B68);
 #endif
 
-extern "C" s32 func_000475A0_ret(void *) __asm__("func_000475A0");
 
 extern "C" s32 func_00046BD4(s32 *arg0) {
     s32 ret = 4;
     void *p = (void *) arg0[0x1A];
     if (p != 0) {
-        if (func_000475A0_ret(p) < 0) {
+        if (((s32 (*)(void *))func_000475A0)(p) < 0) {
             ret = 0x11;
         } else {
             arg0[0x16] = 0;
@@ -904,13 +903,12 @@ extern "C" s32 func_00046BD4(s32 *arg0) {
     return ret;
 }
 
-extern "C" s32 func_000475BC_ret(void *) __asm__("func_000475BC");
 
 extern "C" s32 func_00046C20(void *arg0) {
     s32 ret = 4;
     void *p = M2C_FIELD(arg0, void **, 0x68);
     if (p != 0) {
-        s32 r = func_000475BC_ret(p);
+        s32 r = ((s32 (*)(void *))func_000475BC)(p);
         ret = 0;
         if (r < 0) ret = 0x12;
     }

@@ -756,7 +756,7 @@ void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *p, s32 c, s32 n);
 s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
-void sceBzero(void *s, u32 n) __asm__("bzero");
+void bzero(void *s, u32 n);
 void sceKernelAssert(s32 test, u32 lvl);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));

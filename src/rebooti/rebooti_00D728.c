@@ -366,7 +366,7 @@ s32 func_0000E95C(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata
         return 0x80010016;
     if (info == NULL)
         return 0x80010016;
-    sceBzero(info, 0x44);
+    bzero(info, 0x44);
     info->unk10 = part->unk4;
     info->unk14 = part->unkC;
     info->unk18 = dev->pageSize;

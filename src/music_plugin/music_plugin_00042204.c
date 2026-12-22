@@ -640,10 +640,10 @@ extern "C" s32 func_00043470(void *arg0, void **arg1) {
 
 extern "C" s32 func_0004352C(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
-        _ZN14Class_0005FAC0C1Ev((void *)&D_000630FC);
+        new (&D_000630FC) Class_0005FAC0();
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
-        _ZN14Class_0005FAC0D1Ev((s32 **)&D_000630FC);
+        ((Class_0005FAC0 *)&D_000630FC)->Class_0005FAC0::~Class_0005FAC0();
     }
 }
 

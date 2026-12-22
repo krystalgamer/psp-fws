@@ -697,7 +697,6 @@ s32 func_000017D0(s32);
 void func_00001800(s32 arg0, s32 arg1);
 void func_0000186C(u8 arg0, float arg1);
 /* func_000018CC passes only the first argument (f12 left as is) */
-void func_0000186C_1(s32) __asm__("func_0000186C");
 void func_000018CC(void);
 #if FW_VERSION != 100
 M2C_UNK func_000018EC(s32, s32, s32);

@@ -4882,10 +4882,6 @@ void _ZN14Class_0005F628C2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);
-void _ZN14Class_0005FAC0C1Ev(s32 **arg0);
-void _ZN14Class_0005FAC0D1Ev(s32 **arg0);
-void _ZN14Class_0005FC88C1Ev(void *arg0);
-void _ZN14Class_0005FC88D1Ev(s32 **arg0);
 void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
@@ -4928,7 +4924,6 @@ void _ZN14Class_000610F0C2Ev(void *arg0);
 void _ZN14Class_00061168C2Ev(s32 **arg0);
 void _ZN14Class_00061208C2Ev(s32 **arg0);
 void _ZN14Class_00061220C2Ev(s32 **arg0);
-void _ZN16Class_0005D138_2D1Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
@@ -4975,8 +4970,13 @@ s32 func_00001340(s32 arg0, s32 arg1);
 void func_00001340(s32 arg0, s32 arg1);
 #endif
 void func_00001390(void);
+#if FW_VERSION == 100
+void *func_0000150C(void *self, const u16 *s, s32 n);
+void *func_000015C0(void *self, const char *s, s32 n);
+#else
 M2C_UNK func_0000150C(s32, s32, s32);
 M2C_UNK func_000015C0(s32, s32, s32);
+#endif
 void func_0000166C(void *arg0);
 void func_00001B64(void);
 M2C_UNK func_00001BBC(...);
@@ -5169,7 +5169,11 @@ s32 func_0001AE14(s32);
 void func_0001B4A4(void *arg0, s32 arg1);
 void func_0001B518(void *arg0, s32 arg1);
 s32 func_0001B800(void);
+#if FW_VERSION == 100
+s32 func_0001B850(char *arg0);
+#else
 s32 func_0001B850(void);
+#endif
 s8 *func_0001B8B0(s32 arg0, s32 arg1);
 s32 func_0001B920(s32 arg0);
 s32 func_0001B9C4(void);
@@ -6254,7 +6258,11 @@ extern "C" void func_0000F150(s32 arg0);
 extern u8 D_00061E2D;
 void func_00026E30(s32 *arg0);
 void func_00051580(s32 *arg0);
+#if FW_VERSION == 100
+void func_00050708(void *arg0, s32 arg1);
+#else
 void func_00050708(void *arg0);
+#endif
 void func_000515B8(s32 *arg0);
 #if FW_VERSION != 100
 s32 func_0002DAEC(s32 *arg0, const char *arg1);

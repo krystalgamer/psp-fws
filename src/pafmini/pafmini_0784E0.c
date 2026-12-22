@@ -29,7 +29,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078514);
 
 #if FW_VERSION == 100
 struct A_00078548 { char pad[0x1C]; void *q; };
-extern "C" s32 func_00078548(s32 t_) { A_00078548 *t = (A_00078548 *) t_; int r = -1; if (t->q) r = func_0004B5D0(t->q); return r; }
+extern "C" s32 func_00078548(s32 t_) { A_00078548 *t = (A_00078548 *) t_; int r = -1; if (t->q) r = ((s32 (*)(void *))func_0004B5D0)(t->q); return r; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078548);
 #endif

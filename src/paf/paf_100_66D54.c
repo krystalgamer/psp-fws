@@ -230,7 +230,6 @@ INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_0019872C);
 #if FW_VERSION == 100
 extern char *D_001A523C;
 extern s32 D_001A5240;
-extern "C" void *xB7Ca(void *, s32) __asm__("func_000B81E8");
 extern "C" s32 func_000B7878(s32);
 extern "C" void func_000B7C18(s32);
 struct X335 { s32 pad0; s32 a; s32 pad8; s32 padc; s32 b; void (*cb)(s32, s32, X335 *, s32); s32 pad18; s32 kind; };
@@ -240,7 +239,7 @@ extern "C" s32 func_000B7AE4(void) {
     s32 i;
     void *p;
     for (i = 0; i < D_001A5240; i++) {
-        p = xB7Ca(D_001A523C + i * 8, 0);
+        p = (void *)func_000B81E8((M2C_UNK **)(D_001A523C + i * 8), 0);
         if (p != 0) do {
             u8 *e = (u8 *)((void *(*)(void *))func_000B81D4)(p);
             s32 a;
@@ -267,7 +266,7 @@ extern "C" s32 func_000B7AE4(void) {
             s32 w = *(s32 *)(e + 4);
             (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
             sce_paf_private_free((void *)func_000B8224(D_001A523C + i * 8, 0));
-            p = xB7Ca(D_001A523C + i * 8, 0);
+            p = (void *)func_000B81E8((M2C_UNK **)(D_001A523C + i * 8), 0);
         } while (p != 0);
     }
     sce_paf_private_free((void *)D_001A523C);
@@ -283,7 +282,7 @@ INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7AE4);
 extern "C" void func_000B7C18(s32 i) {
     u8 *e;
 again:
-    e = (u8 *)((void *(*)(void *))func_000B81D4)(xB7Ca(D_001A523C + i * 8, 0));
+    e = (u8 *)((void *(*)(void *))func_000B81D4)((void *)func_000B81E8((M2C_UNK **)(D_001A523C + i * 8), 0));
     if (e == 0) {
         return;
     }
@@ -302,7 +301,7 @@ INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7C18);
 extern "C" s32 func_000B7CAC(void) {
     s32 i;
     for (i = 0; i < D_001A5240; i++) {
-        X335 *e = (X335 *)((void *(*)(void *))func_000B81D4)(xB7Ca(D_001A523C + i * 8, 0));
+        X335 *e = (X335 *)((void *(*)(void *))func_000B81D4)((void *)func_000B81E8((M2C_UNK **)(D_001A523C + i * 8), 0));
         if (e) {
             switch (*(u32 *)((u8 *)e + 0x18)) {
             case 0:

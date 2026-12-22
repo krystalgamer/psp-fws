@@ -10,7 +10,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-extern "C" void free2v(void *) __asm__("sce_paf_private_free2");
 struct LN132D8 {
     LN132D8 *next;
     LN132D8 *prev;
@@ -27,7 +26,7 @@ extern "C" void func_000132D8(LH132D8 *arg0) {
     LN132D8 *p = n->prev;
     p->next = n->next;
     n->next->prev = p;
-    free2v(n);
+    sce_paf_private_free2(n);
     arg0->count--;
 }
 
@@ -59,7 +58,7 @@ extern "C" void func_00013390(LH132D8 *arg0) {
     LN132D8 *p = n->prev;
     p->next = n->next;
     n->next->prev = p;
-    free2v(n);
+    sce_paf_private_free2(n);
     arg0->count--;
 }
 
@@ -82,7 +81,7 @@ extern "C" void func_0001346C(LH132D8 *arg0) {
     LN132D8 *p = n->prev;
     p->next = n->next;
     n->next->prev = p;
-    free2v(n);
+    sce_paf_private_free2(n);
     arg0->count--;
 }
 
@@ -135,8 +134,8 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) __asm__("func_0000150C");
-extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) {
+extern "C" void *func_0000150C(void *self_, const u16 *s, s32 n) {
+    VWStr178 *self = (VWStr178 *)self_;
     if (self->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(self->buf);
     }
@@ -154,8 +153,8 @@ extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) {
 
 struct VStr178 { char *buf; s32 len; };
 
-extern "C" VStr178 *Assign000015C0(VStr178 *self, const char *s, s32 n) __asm__("func_000015C0");
-extern "C" VStr178 *Assign000015C0(VStr178 *self, const char *s, s32 n) {
+extern "C" void *func_000015C0(void *self_, const char *s, s32 n) {
+    VStr178 *self = (VStr178 *)self_;
     if (self->buf != &PRX_ZERO) {
         sce_paf_private_free2(self->buf);
     }
@@ -1038,7 +1037,7 @@ s32 func_00015560(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1D4);
 }
 
-vec4 clamp4(const vec4 &, float, float) __asm__("_Z6clamp4RK4vec4ff");
+vec4 clamp4(const vec4 &, float, float);
 extern const float D_0005CD94[];
 extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
     *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_0005CD94[0]);
@@ -1144,13 +1143,12 @@ static inline MusicListIter lend(MusicList *l) {
     return r;
 }
 extern "C" void func_00018340(void *, RbIt34 *, RbIt34 *);
-extern "C" s32 func_000183B8_(void *) __asm__("func_000183B8");
 extern "C" void func_00015858(u8 *arg0) {
     MusicList *l = (MusicList *)arg0;
     func_000182AC(l, lbegin(l), lend(l));
     RbIt34 a;
     RbIt34 b;
-    a.n = func_000183B8_(arg0 + 0xC);
+    a.n = (s32)func_000183B8((void **)(arg0 + 0xC));
     b.n = 0;
     func_00018340(arg0 + 0xC, &a, &b);
     VObj36 *p = *(VObj36 **)(arg0 + 0x82C);
@@ -1171,7 +1169,7 @@ extern "C" void func_0001592C(u8 *arg0) {
     func_000182AC(l, lbegin(l), lend(l));
     RbIt34 a;
     RbIt34 b;
-    a.n = func_000183B8_(arg0 + 0xC);
+    a.n = (s32)func_000183B8((void **)(arg0 + 0xC));
     b.n = 0;
     func_00018340(arg0 + 0xC, &a, &b);
     VObj36 *p = *(VObj36 **)(arg0 + 0x82C);

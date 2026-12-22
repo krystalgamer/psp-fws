@@ -67,9 +67,9 @@ Class_00060B30::~Class_00060B30() {
 
 extern s32 D_00060B50;
 extern "C" void func_0004F6EC(char *);
-void f_4FF48(char *arg0) __asm__("func_0004FF48");
 
-void f_4FF48(char *arg0) {
+void func_0004FF48(void *arg0_) {
+    char *arg0 = (char *)arg0_;
     _ZN14Class_00060D70C2Ev((s32 **)arg0);
     _ZN14Class_00060D58C2Ev((s32 **)(arg0 + 4));
     func_0004F6EC(arg0 + 8);

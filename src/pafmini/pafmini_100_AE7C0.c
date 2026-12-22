@@ -449,9 +449,10 @@ s32 func_000AF230(void *) {
 }
 
 struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
-s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) __asm__("func_000972A8");
 
-s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
+s32 func_000972A8(s32 arg0_, s32 a, s32 b, s32 c, s32 out_) {
+    S972 *arg0 = (S972 *)arg0_;
+    u16 *out = (u16 *)out_;
     arg0->a = a;
     arg0->b = b;
     arg0->c = c;

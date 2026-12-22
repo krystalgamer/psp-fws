@@ -885,7 +885,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A44_v250);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000186C);
 
 void func_000018CC(void) {
-    func_0000186C_1(0);
+    ((void (*)(s32))func_0000186C)(0);
 }
 #endif
 

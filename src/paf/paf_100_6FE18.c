@@ -699,14 +699,14 @@ INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_00071160);
 #endif
 
 struct T_xCA494; struct W_xCA494;
-extern "C" void cbCA494x(W_xCA494 *, T_xCA494 *, int, void *) __asm__("func_000CA50C");
+extern "C" s32 func_000CA50C(char *, s32, s32, char *);
 extern "C" void func_000CA494(void *w, int, int, char *o);
 
 extern "C" void func_000CA494(void *w, int, int, char *o) {
     ((paf::PhWidget *)(*(void **)(o + 0x84)))->ShowFade(*(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     ((paf::PhWidget *)(w))->SetTimeout(1, 0.0f, 0, 0);
     char *q = *(char **)(o + 0xEC);
-    ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cbCA494x), (void *)(o));
+    ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(func_000CA50C), (void *)(o));
 }
 
 
@@ -1728,13 +1728,13 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
 }
 
 struct VP000CC7C8 { s32 *data; s32 n; s32 cap; };
-extern "C" void vg000CC7C8(VP000CC7C8 *, int) __asm__("func_000CC9CC");
+extern "C" void func_000CC9CC(void *, int);
 extern "C" void func_000CC7C8(VP000CC7C8 *, s32 *);
 
 void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        vg000CC7C8(v, v->cap + 10);
+        func_000CC9CC(v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1744,13 +1744,13 @@ void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
 }
 
 struct VP000CC83C { s32 *data; s32 n; s32 cap; };
-extern "C" void vg000CC83C(VP000CC83C *, int) __asm__("func_000CCA8C");
+extern "C" void func_000CCA8C(void *, int);
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
 
 void func_000CC83C(VP000CC83C *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        vg000CC83C(v, v->cap + 10);
+        func_000CCA8C(v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1795,7 +1795,8 @@ void func_000CC94C(Hd *p, s32 *q) {
 
 struct V_000CC9CC { void **d; int n; int cap; };
 
-extern "C" void func_000CC9CC(V_000CC9CC *a, int n) {
+extern "C" void func_000CC9CC(void *a_, int n) {
+    V_000CC9CC *a = (V_000CC9CC *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1823,7 +1824,8 @@ extern "C" void func_000CC9CC(V_000CC9CC *a, int n) {
 
 struct V_000CCA8C { void **d; int n; int cap; };
 
-extern "C" void func_000CCA8C(V_000CCA8C *a, int n) {
+extern "C" void func_000CCA8C(void *a_, int n) {
+    V_000CCA8C *a = (V_000CCA8C *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

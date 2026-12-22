@@ -395,10 +395,9 @@ void func_00001318(s32 arg0, void *arg1) {
     }
 }
 
-void NcpOnCancel(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00001374");
 
 // symbol: func_00001374
-void NcpOnCancel(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 ev = e->unk8;
 
     if (!((ev >> 8) & 0x80)) {

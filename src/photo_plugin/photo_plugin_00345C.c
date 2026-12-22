@@ -158,8 +158,7 @@ Class_000245B8::Class_000245B8() {
     ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, (const char *) &D_0002FCC8);
 }
 
-/* the ctor clones keep their C names (other versions call func_00009FD8) */
-__asm__(".globl func_00003994\nfunc_00003994 = _ZN14Class_000245B8C2Ev\n.globl func_00009FD8\nfunc_00009FD8 = _ZN14Class_000245B8C1Ev\n");
+/* the ctor clones keep their C names via config/100/vtables.photo_plugin.ld */
 
 Class_000245B8::~Class_000245B8() {
     if (this->obj != NULL && this->obj->IsBusy() == 0) {

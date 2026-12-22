@@ -204,7 +204,7 @@ void func_00008A34(paf::PhWidget *w)
         w->SetInterval(1, 1000.0f, func_00008AFC, 0);
     } else {
         D_000130E8 = err;
-        func_0000CC04_v();
+        ((void (*)(void))func_0000CC04)();
         func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
@@ -216,7 +216,7 @@ void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         vsh::BusyIcon_Dec();
         func_000004B4();
         D_000130E8 = 0x80110482;
-        func_0000CC04_v();
+        ((void (*)(void))func_0000CC04)();
         func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }

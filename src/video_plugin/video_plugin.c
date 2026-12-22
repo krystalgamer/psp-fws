@@ -257,7 +257,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000003A8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_00040F88C1Ei(s32 *arg0, s32 arg1);
 
 extern "C" void *func_000003EC(s32 arg0) {
     s32 temp_v0;

@@ -8978,7 +8978,7 @@ s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
         return 0x80010016;
     if (info == NULL)
         return 0x80010016;
-    sceBzero(info, sizeof(LFlashDevInfo));
+    bzero(info, sizeof(LFlashDevInfo));
     info->unk10 = part->unk4;
     info->unk14 = part->unkC;
     info->unk18 = dev->pageSize;

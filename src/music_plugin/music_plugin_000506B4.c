@@ -18,8 +18,8 @@ void func_000506EC(s32 arg0) {
 
 extern s32 D_00060BC0;
 extern "C" void func_0004F7FC(char *, s32);
-void f_50708(char *arg0, s32 arg1) __asm__("func_00050708");
-void f_50708(char *arg0, s32 arg1) {
+void func_00050708(void *arg0_, s32 arg1) {
+    char *arg0 = (char *)arg0_;
     _ZN14Class_00060D70C2Ev((s32 **)arg0);
     func_0004F7FC(arg0 + 4, arg1);
     *(char **)arg0 = (char *)&D_00060BC0;

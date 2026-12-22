@@ -107,7 +107,7 @@ s32 func_0000CCF0(void) {
             Str_000032BC s(name);
             ((VStrArray *) &D_000131C4)->PushBack(*(const VStr *) &s);
         }
-        ret = func_0000CB30_0();
+        ret = ((s32 (*)(void))func_0000CB30)();
         if (ret < 0) {
             ret = (s32) 0x80110400;
         } else {
@@ -150,6 +150,6 @@ s32 func_0000CE80(void)
         D_000131C0->PageClose(D_000131C4.top().name);
         func_0000DFB4(&D_000131C4);
     }
-    return func_0000CB30_0();
+    return ((s32 (*)(void))func_0000CB30)();
 }
 #endif

@@ -1088,7 +1088,11 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000688;
 extern M2C_UNK func_00001260;
 extern M2C_UNK func_00005CE8;
+#if FW_VERSION == 100
+void func_00005F40(s32 ev);
+#else
 extern M2C_UNK func_00005F40;
+#endif
 extern M2C_UNK func_000064F4;
 extern M2C_UNK func_0000669C;
 extern M2C_UNK func_000068E4;
@@ -1109,7 +1113,6 @@ static inline void GameHideLabel(paf::PhWidget *w)
 #ifdef __cplusplus
 #endif
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
-void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");
 s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);

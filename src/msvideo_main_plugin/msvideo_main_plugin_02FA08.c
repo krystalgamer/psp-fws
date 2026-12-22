@@ -259,37 +259,19 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00031648);
 
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2390C2Ev);
-#else
-void _ZN14Class_000B2390C2Ev(struct Unk_func_00031804_0 *arg0) {
-    arg0->unk0 = &D_000B2390;
-    func_0007484C((u8 *)arg0 + 8);
-    func_0007484C((u8 *)arg0 + 0x1C);
-    arg0->unk580 = 0;
-    arg0->unk584 = 0;
-    func_0003E3C0((s32) ((u8 *)arg0 + 0x598));
-    arg0->unk6D0 = 0;
-    arg0->unk6D4 = 0;
-    arg0->unk588 = sce_paf_private_malloc(4);
-    arg0->unk590 = 0;
-    arg0->unk58C = 0;
-}
-#endif
-
-#if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2390C1Ev);
 #else
-void _ZN14Class_000B2390C1Ev(struct Unk_func_0003186C_0 *arg0) {
-    arg0->unk0 = &D_000B2390;
-    func_0007484C((u8 *)arg0 + 8);
-    func_0007484C((u8 *)arg0 + 0x1C);
-    arg0->unk580 = 0;
-    arg0->unk584 = 0;
-    func_0003E3C0((s32) ((u8 *)arg0 + 0x598));
-    arg0->unk6D0 = 0;
-    arg0->unk6D4 = 0;
-    arg0->unk588 = sce_paf_private_malloc(4);
-    arg0->unk590 = 0;
-    arg0->unk58C = 0;
+Class_000B2390::Class_000B2390() {
+    func_0007484C((u8 *)this + 8);
+    func_0007484C((u8 *)this + 0x1C);
+    M2C_FIELD(this, s32 *, 0x580) = 0;
+    M2C_FIELD(this, s32 *, 0x584) = 0;
+    func_0003E3C0((s32) ((u8 *)this + 0x598));
+    M2C_FIELD(this, s32 *, 0x6D0) = 0;
+    M2C_FIELD(this, s32 *, 0x6D4) = 0;
+    M2C_FIELD(this, s32 *, 0x588) = sce_paf_private_malloc(4);
+    M2C_FIELD(this, s32 *, 0x590) = 0;
+    M2C_FIELD(this, s32 *, 0x58C) = 0;
 }
 #endif
 

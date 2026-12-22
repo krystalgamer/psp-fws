@@ -330,7 +330,7 @@ s32 func_0000386C(paf::PhWidget *w, s32 a)
 {
     char mac[0x20];
 
-    func_0000ED7C_n(mac, 0x13);
+    ((s32 (*)(char *, s32))func_0000ED7C)(mac, 0x13);
     return func_000037E0(w, mac, 0x13, a);
 }
 

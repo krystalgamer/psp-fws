@@ -18,7 +18,7 @@ void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     func_000004B4();
     if (err == 0) {
         if (func_0000941C()) {
-            func_0000C0F0_v(res->unk4);
+            ((void (*)(s32))func_0000C0F0)(res->unk4);
             func_0000DBB0("page_saved_apnet", 200.0f);
         } else {
             func_0000D9FC(200.0f);
