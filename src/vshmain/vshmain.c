@@ -11895,7 +11895,7 @@ void func_00012E3C(void) {
     if (D_0001A9F0 == 0) {
         func_000109A8(0, 0);
     } else {
-        func_000111F4();
+        ((void (*)(void))func_000111F4)();
     }
     func_00020C5C(0, 0.0f);
 }

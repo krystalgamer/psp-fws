@@ -9691,7 +9691,6 @@ s32 func_000FB18C(u8 *arg0, s16 arg1, s16 arg2);
 void func_000FB22C(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
 s32 func_000FB2DC(s8 arg0);
-s32 func_000FB2DC_kr(s32) __asm__("func_000FB2DC");
 s32 func_000FB354(u8 *arg0, s16 arg1, s16 arg2);
 s32 func_000FB448(s32 arg0, s16 arg1, s16 *arg2);
 s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2);
@@ -10025,9 +10024,7 @@ void *func_00104DA8(void *, u32, u32);
 M2C_UNK func_00104DA8(void *, s32, s32);
 #endif
 void func_00104F6C(void *arg0, s32 arg1);
-u8 *func_00104F6C_r(void *, s32) __asm__("func_00104F6C");
 void func_00104FB4(void *arg0, s32 arg1);
-u8 *func_00104FB4_r(void *, s32) __asm__("func_00104FB4");
 s32 func_00105570(u8 arg0, u8 arg1, u8 *arg2, s32 arg3);
 s32 func_0010566C(s32 arg0);
 s32 func_001056C4(s32 arg0, s32 arg1, s32 arg2);

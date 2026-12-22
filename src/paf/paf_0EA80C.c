@@ -160,7 +160,7 @@ void func_000EAE18(void) {
         k = 0;
         do {
             if (i >= len) break;
-            if (func_000FB2DC_kr(p[i])) {
+            if (((s32 (*)(s32))func_000FB2DC)(p[i])) {
                 ch = (p[i] << 8) + p[i + 1];
                 i += 2;
             } else {

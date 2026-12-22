@@ -1375,7 +1375,7 @@ s32 func_00005758(s32 *a, s32 *b) {
 }
 
 void func_0000E884(void) {
-    func_00023EF0(3, func_00001870, vsh_3E00F3B4, vsh_4A619A1D);
+    ((void (*)(s32, void (*)(void), s32 (*)(void), s32 (*)(void)))func_00023EF0)(3, func_00001870, vsh_3E00F3B4, vsh_4A619A1D);
     func_00015254(func_00005758);
     vsh_2695A5B8(1);
     func_000017C4(D_0001A9A8 == 1 ? 1 : (func_00005738() == 1) * 2);

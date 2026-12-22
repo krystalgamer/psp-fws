@@ -485,8 +485,7 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010EDC);
 #endif
 
 /* its callers pass no arguments (the caller leaves a0/a1 as they were) */
-void func_000111F4_body(s32 b, s32 c) __asm__("func_000111F4");
-void func_000111F4_body(s32 b, s32 c) {
+void func_000111F4(s32 b, s32 c) {
     VshJob *job;
 
     D_0001A9F0 = 1;
@@ -1024,7 +1023,7 @@ void func_00012E3C(void) {
     if (D_0001A9F0 == 0) {
         func_000109A8(0, 0);
     } else {
-        func_000111F4();
+        ((void (*)(void))func_000111F4)();
     }
     func_00020C5C(0, 0.0f);
 }

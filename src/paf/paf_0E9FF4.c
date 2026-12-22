@@ -22,7 +22,7 @@ void func_000E9FF4(s16 mode, u8 *s, s16 n, s16 m) {
         if (i >= len) break;
         ch = s[i];
         kind = 0;
-        if (!func_000FB2DC_kr(ch)) {
+        if (!((s32 (*)(s32))func_000FB2DC)(ch)) {
             delta = 0x20;
             if (ch >= 0x61 && ch <= 0x7A) kind = 1;
             else if (ch >= 0x41 && ch <= 0x5A) kind = 2;
