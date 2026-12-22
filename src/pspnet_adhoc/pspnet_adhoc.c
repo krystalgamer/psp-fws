@@ -4455,25 +4455,24 @@ void ptpCloseChildren(SceNetAdhocPtpPcb *arg0) {
     AdhocQueueCtx *obj = (AdhocQueueCtx *)arg0;
     s32 temp_s2;
     void *temp_a1;
-    void *var_s0;
-
-    var_s0 = obj->head;
+    AdhocQueueNode *var_s0;
+    var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
         do {
-            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
-            temp_s2 = ((AdhocQueueNode *)var_s0)->unk58;
+            temp_a1 = var_s0->next;
+            temp_s2 = var_s0->unk58;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
             } else {
-                obj->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                obj->tail = (void **) var_s0->prev;
             }
-            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            *var_s0->prev = temp_a1;
             obj->unkD8 = (s32) (obj->unkD8 - 1);
             ptpDrop(var_s0);
             ptpCloseChildren(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = obj->head;
+            var_s0 = (AdhocQueueNode *)(obj->head);
         } while (var_s0 != NULL);
     }
     sceNetMemset((u8 *)arg0 + 0x18, 0, 6);
@@ -4488,25 +4487,24 @@ void ptpCloseChildren(SceNetAdhocPtpPcb *arg0) {
     AdhocQueueCtx *obj = (AdhocQueueCtx *)arg0;
     s32 temp_s2;
     void *temp_a1;
-    void *var_s0;
-
-    var_s0 = obj->head;
+    AdhocQueueNode *var_s0;
+    var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
         do {
-            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
-            temp_s2 = ((AdhocQueueNode *)var_s0)->unk58;
+            temp_a1 = var_s0->next;
+            temp_s2 = var_s0->unk58;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
             } else {
-                obj->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                obj->tail = (void **) var_s0->prev;
             }
-            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            *var_s0->prev = temp_a1;
             obj->unkD8 = (s32) (obj->unkD8 - 1);
             ptpDrop(var_s0);
             ptpCloseChildren(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = obj->head;
+            var_s0 = (AdhocQueueNode *)(obj->head);
         } while (var_s0 != NULL);
     }
     obj->unk18 = 0;
@@ -4524,25 +4522,24 @@ void ptpCloseChildren(SceNetAdhocPtpPcb *arg0) {
     AdhocQueueCtx *obj = (AdhocQueueCtx *)arg0;
     s32 temp_s2;
     void *temp_a1;
-    void *var_s0;
-
-    var_s0 = obj->head;
+    AdhocQueueNode *var_s0;
+    var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
         do {
-            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
-            temp_s2 = ((AdhocQueueNode *)var_s0)->unk5C;
+            temp_a1 = var_s0->next;
+            temp_s2 = var_s0->unk5C;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
             } else {
-                obj->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                obj->tail = (void **) var_s0->prev;
             }
-            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            *var_s0->prev = temp_a1;
             obj->unkB8 = (s32) (obj->unkB8 - 1);
             ptpDrop(var_s0);
             ptpCloseChildren(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = obj->head;
+            var_s0 = (AdhocQueueNode *)(obj->head);
         } while (var_s0 != NULL);
     }
     obj->unk1C.s = 0;
@@ -4623,25 +4620,24 @@ void func_00005708(SceNetAdhocPtpPcb *arg0) {
     AdhocQueueCtx *obj = (AdhocQueueCtx *)arg0;
     s32 temp_s2;
     void *temp_a1;
-    void *var_s0;
-
-    var_s0 = obj->head;
+    AdhocQueueNode *var_s0;
+    var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
         do {
-            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
-            temp_s2 = ((AdhocQueueNode *)var_s0)->unk58;
+            temp_a1 = var_s0->next;
+            temp_s2 = var_s0->unk58;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
             } else {
-                obj->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
+                obj->tail = (void **) var_s0->prev;
             }
-            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            *var_s0->prev = temp_a1;
             obj->unkD8 = (s32) (obj->unkD8 - 1);
             ptpDrop(var_s0);
             func_00005708(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = obj->head;
+            var_s0 = (AdhocQueueNode *)(obj->head);
         } while (var_s0 != NULL);
     }
     sceNetMemset((u8 *)arg0 + 0x18, 0, 6);

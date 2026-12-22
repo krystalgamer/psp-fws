@@ -708,20 +708,18 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00039D74);
 
 #if FW_VERSION == 250
 s32 func_00039D74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_a1;
-
-    temp_a1 = (arg1 * 4) + arg0;
-    ((LftvMainObj *)temp_a1)->unk00 = arg2;
-    ((LftvMainObj *)temp_a1)->unk20 = arg3;
+    LftvMainObj *temp_a1;
+    temp_a1 = (LftvMainObj *)((arg1 * 4) + arg0);
+    temp_a1->unk00 = arg2;
+    temp_a1->unk20 = arg3;
     return 0;
 }
 
 s32 func_0002D234(s32 arg0, s32 arg1) {
-    void *temp_a1;
-
-    temp_a1 = (arg1 * 4) + arg0;
-    ((LftvMainObj *)temp_a1)->unk00 = 0;
-    ((LftvMainObj *)temp_a1)->unk20 = 0;
+    LftvMainObj *temp_a1;
+    temp_a1 = (LftvMainObj *)((arg1 * 4) + arg0);
+    temp_a1->unk00 = 0;
+    temp_a1->unk20 = 0;
     return 0;
 }
 #endif

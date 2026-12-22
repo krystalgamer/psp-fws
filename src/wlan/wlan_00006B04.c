@@ -797,11 +797,10 @@ void func_00008424(void *arg0) {
     SceWlanMac *obj = (SceWlanMac *)arg0;
     s32 *temp_a3;
     s32 *temp_t6;
-    void *temp_t9;
-
-    temp_t9 = arg0 + 0xC;
-    temp_t6 = (s32 *)((SceWlanBus *)temp_t9)->reg;
-    temp_a3 = (s32 *)((SceWlanBus *)temp_t9)->reg1C;
+    SceWlanBus *temp_t9;
+    temp_t9 = (SceWlanBus *)(arg0 + 0xC);
+    temp_t6 = (s32 *)temp_t9->reg;
+    temp_a3 = (s32 *)temp_t9->reg1C;
     *temp_t6 |= 0x2020;
     *temp_a3 |= 0x10000;
     obj->flags |= 4;
