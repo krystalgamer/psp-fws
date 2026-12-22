@@ -632,6 +632,9 @@ struct VCallback {
 
 #ifdef __cplusplus
 /* an array of VCallback (template instance; real class unknown) */
+class Arr_00004098;
+extern "C" void func_000042F8(Arr_00004098 *, s32);
+extern "C" void func_00004024(Arr_00004098 *, const VCallback &);
 class Arr_00004098 {
 public:
     VCallback *data;
@@ -661,8 +664,8 @@ public:
         return Iter(data + count);
     }
     void Clear();
-    void Reserve(s32 n) __asm__("func_000042F8");
-    void PushBack(const VCallback &v) __asm__("func_00004024");
+    inline void Reserve(s32 n) { func_000042F8(this, n); }
+    inline void PushBack(const VCallback &v) { func_00004024(this, v); }
 };
 #endif
 
@@ -767,20 +770,26 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap;
+extern "C" void *func_0000482C(void **);
+extern "C" s32 func_00004524(M2C_UNK, M2C_UNK);
+extern "C" VMapVal *func_00003E88(VMap *, const Str_00003E3C &);
+extern "C" VMapNode *func_000045F4(VMap *, const VMapPair &, bool *);
+extern "C" void func_00004864(void *, void *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_0000482C");
-    VMapNode *FindNode(const Str_00003E3C &key) __asm__("func_00004524");
+    inline VMapNode *First() { return (VMapNode *)func_0000482C((void **)this); }
+    inline VMapNode *FindNode(const Str_00003E3C &key) { return (VMapNode *)func_00004524((M2C_UNK)this, (M2C_UNK)&key); }
     void Clear();
     VMapIter Find(const Str_00003E3C &key) __asm__("func_000041D0");
     VMapIter End() {
         return VMapIter(0);
     }
-    VMapVal &operator[](const Str_00003E3C &key) __asm__("func_00003E88");
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000045F4");
-    void Rebalance(VMapNode *n) __asm__("func_00004864");
+    inline VMapVal &operator[](const Str_00003E3C &key) { return *func_00003E88(this, key); }
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_000045F4(this, kv, inserted); }
+    inline void Rebalance(VMapNode *n) { func_00004864(this, n); }
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
@@ -822,6 +831,9 @@ public:
 };
 }
 /* the pending opening-plugin calls (template instance; real class unknown) */
+class Arr_000040EC;
+extern "C" void func_000043B8(Arr_000040EC *, s32);
+extern "C" void func_00004140(Arr_000040EC *, const VOpenArg &);
 class Arr_000040EC {
 public:
     VOpenArg *data;
@@ -830,8 +842,8 @@ public:
     void Clear();
     VArrIter<VOpenArg> begin() const { return VArrIter<VOpenArg>(data); }
     VArrIter<VOpenArg> end() const { return VArrIter<VOpenArg>(data + count); }
-    void Reserve(s32 n) __asm__("func_000043B8");
-    void PushBack(const VOpenArg &v) __asm__("func_00004140");
+    inline void Reserve(s32 n) { func_000043B8(this, n); }
+    inline void PushBack(const VOpenArg &v) { func_00004140(this, v); }
 };
 #endif
 

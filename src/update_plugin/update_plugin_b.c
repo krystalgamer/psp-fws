@@ -48,13 +48,13 @@ void func_000023F8(VMap *m) {
 
 // symbol: func_00002414
 
-VMapVal &VMap::operator[](const VStr &key) {
-    VMapIter it = Find(key);
-    if (it == End()) {
+extern "C" VMapVal *func_00002414(VMap *self, const VStr &key) {
+    VMapIter it = self->Find(key);
+    if (it == self->End()) {
         VMapPairLocal p(key);
-        return Insert(p.kv).it.node->kv.val;
+        return &self->Insert(p.kv).it.node->kv.val;
     }
-    return it.node->kv.val;
+    return &it.node->kv.val;
 }
 
 VStr &VStr::Assign(const char *s) {
@@ -174,8 +174,8 @@ void VMap::Clear() {
 
 // symbol: func_00002920
 
-VMapNode *VMap::FindNode(const VStr &key) {
-    VMapNode *n = root;
+extern "C" VMapNode *func_00002920(VMap *self, const VStr &key) {
+    VMapNode *n = self->root;
     VMapLess less;
 
     while (n != 0) {
@@ -196,16 +196,16 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 // symbol: func_000029F0
 
-VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+extern "C" VMapNode *func_000029F0(VMap *self, const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
-    VMapNode *n = root;
+    VMapNode *n = self->root;
     VMapLess less;
 
     while (n != 0) {
         parent = n;
         if (VMapBothRed(n)) {
-            Rebalance(n);
+            self->Rebalance(n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -226,14 +226,14 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
         new (n) VMapNode(parent, kv);
     }
     if (dir == 0) {
-        root = n;
+        self->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    count++;
-    Rebalance(n);
+    self->count++;
+    self->Rebalance(n);
     if (inserted != 0) {
         *inserted = true;
     }

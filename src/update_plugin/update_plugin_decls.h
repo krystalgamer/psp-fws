@@ -80,6 +80,7 @@ extern "C" {
 extern char PRX_ZERO;
 }
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+extern "C" s32 func_000061EC(const void *, const char *, u32, u32);
 class VStr {
 public:
     VStr() : buf(&PRX_ZERO), len(0) {}
@@ -103,7 +104,7 @@ public:
     VStr &Assign(const char *s, s32 n);
     VStr &Assign(const char *s);
 #if FW_VERSION == 100
-    s32 Find(const char *s, u32 pos, u32 n) const __asm__("func_000061EC");
+    inline s32 Find(const char *s, u32 pos, u32 n) const { return func_000061EC(this, s, pos, n); }
 #endif
 };
 #endif
@@ -179,21 +180,27 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap;
+extern "C" void *func_00002C28(void **);
+extern "C" VMapNode *func_000029F0(VMap *, const VMapPair &, bool *);
+extern "C" void func_00002C60(void *, void *);
+extern "C" VMapNode *func_00002920(VMap *, const VStr &);
+extern "C" VMapVal *func_00002414(VMap *, const VStr &);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_00002C28");
+    inline VMapNode *First() { return (VMapNode *)func_00002C28((void **)this); }
     void Clear();
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000029F0");
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_000029F0(this, kv, inserted); }
     VMapInsertResult Insert(const VMapPair &kv);
-    void Rebalance(VMapNode *n) __asm__("func_00002C60");
-    VMapNode *FindNode(const VStr &key) __asm__("func_00002920");
+    inline void Rebalance(VMapNode *n) { func_00002C60(this, n); }
+    inline VMapNode *FindNode(const VStr &key) { return func_00002920(this, key); }
     VMapIter Find(const VStr &key) __asm__("func_000038C8");
     VMapIter End() {
         return VMapIter(0);
     }
-    VMapVal &operator[](const VStr &key) __asm__("func_00002414");
+    inline VMapVal &operator[](const VStr &key) { return *func_00002414(this, key); }
 };
 #endif
 #ifdef __cplusplus
@@ -208,6 +215,10 @@ public:
 
 #ifdef __cplusplus
 /* a growable array of VStr (vector-like), real name unknown */
+class VStrArray;
+extern "C" void func_00005130(s32, s32);
+extern "C" void func_00004E40(VStrArray *);
+extern "C" void func_00006170(VStrArray *);
 class VStrArray {
 public:
     VStr *data;
@@ -243,10 +254,10 @@ public:
         Destroy();
     }
 #endif
-    void Reserve(s32 n) __asm__("func_00005130");
+    inline void Reserve(s32 n) { func_00005130((s32)this, n); }
     void PushBack(const VStr &s);
-    void Clear() __asm__("func_00004E40");
-    void Destroy() __asm__("func_00006170");
+    inline void Clear() { func_00004E40(this); }
+    inline void Destroy() { func_00006170(this); }
 };
 #endif
 
@@ -904,7 +915,6 @@ void func_00004E40(VStrArray *arr);
 s32 func_00004EC0(s32, s32);
 void func_00004F5C(VStrArray *a);
 M2C_UNK func_00004FD0(s32, M2C_UNK);
-s32 func_00005130(s32, s32);
 void func_00005138(void *arg0);
 UpdApp *func_00005364(void);
 void func_000053BC(void);

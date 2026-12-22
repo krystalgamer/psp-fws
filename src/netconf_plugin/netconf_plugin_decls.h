@@ -431,20 +431,34 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap;
+extern "C" void *func_00002A24(void **);
+extern "C" VMapNode *func_000027EC(VMap *, const VMapPair &, bool *);
+extern "C" void func_00002A5C(void *, void *);
+extern "C" VMapNode *func_0000271C(VMap *, const Str_000032BC &);
+#if FW_VERSION == 100
+extern "C" void func_0000252C(VMap *);
+#else
+extern "C" void func_0000252C(void);
+#endif
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_00002A24");
+    inline VMapNode *First() { return (VMapNode *)func_00002A24((void **)this); }
     void Clear();
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000027EC");
-    void Rebalance(VMapNode *n) __asm__("func_00002A5C");
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_000027EC(this, kv, inserted); }
+    inline void Rebalance(VMapNode *n) { func_00002A5C(this, n); }
     VMapInsertResult Insert(const VMapPair &kv);
 #if FW_VERSION == 100
-    VMapNode *FindNode(const Str_000032BC &key) __asm__("func_0000271C");
+    inline VMapNode *FindNode(const Str_000032BC &key) { return func_0000271C(this, key); }
     VMapIter Find(const Str_000032BC &key) __asm__("func_00004FA8");
     /* the destructor of the map (template instance: only this clone is emitted) */
-    void Destroy() __asm__("func_0000252C");
+#if FW_VERSION == 100
+    inline void Destroy() { func_0000252C(this); }
+#else
+    inline void Destroy() { ((void (*)(VMap *))func_0000252C)(this); }
+#endif
     /* operator[]: the value of key, inserted (default) if missing */
     VMapVal &Get(const Str_000032BC &key) __asm__("func_00002390");
 #endif
@@ -575,12 +589,14 @@ namespace paf {
 
 #ifdef __cplusplus
 /* a growable array of VStr (vector-like), real name unknown */
+class VStrArray;
+extern "C" void func_0000E0BC(VStrArray *, s32);
 class VStrArray {
 public:
     VStr *data;
     s32 count;
     s32 capacity;
-    void Reserve(s32 n) __asm__("func_0000E0BC");
+    inline void Reserve(s32 n) { func_0000E0BC(this, n); }
     void PushBack(const VStr &s);
 };
 #endif
@@ -1759,7 +1775,6 @@ s32 func_00002320(void);
 void func_00002340(void);
 s32 func_000023EC(void);
 s32 func_000024FC(s32 a);
-void func_0000252C(void);
 void func_000025C8(NetconfCallback cb);
 s32 func_00002650(void);
 void func_0000265C(s32 arg0);
@@ -2500,7 +2515,6 @@ void func_0000DFB4(NetconfPageStack *stack);
 void func_0000DFE4(void);
 void func_0000DFEC(void);
 s32 func_0000E028_v201(s32, s32, s32, s32, s32);
-s32 func_0000E0BC(s32, s32);
 void func_0000E1E0(s32 arg0);
 void func_0000E1E8(void *arg0);
 void func_0000E1F8(NetconfStrVec *vec);

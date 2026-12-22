@@ -5802,17 +5802,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049A0C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049A48);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00094D20D2Ev);
-
-void _ZN14Class_00094D20D1Ev(s32 **arg0) {
-    *arg0 = &D_0009B208;
-    func_0001B28C((s32) arg0);
-}
-
-void _ZN14Class_00094D20D0Ev(s32 **arg0) {
-    *arg0 = &D_0009B208;
-    func_0001B28C((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00094D20::~Class_00094D20() {
+    func_0001B28C((s32) this);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049B0C);
@@ -5989,17 +5980,8 @@ void func_0004A2D4(struct Unk_func_0004A2D4_0 *arg0) {
     arg0->unk28 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00094D20D2Ev);
-
-void _ZN14Class_00094D20D1Ev(s32 **arg0) {
-    *arg0 = &D_0009E488;
-    func_0001B28C((s32) arg0);
-}
-
-void _ZN14Class_00094D20D0Ev(s32 **arg0) {
-    *arg0 = &D_0009E488;
-    func_0001B28C((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00094D20::~Class_00094D20() {
+    func_0001B28C((s32) this);
 }
 
 s32 func_0004A398(void) {
@@ -10909,17 +10891,8 @@ void func_000535D0(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00094D20D2Ev);
-
-void _ZN14Class_00094D20D1Ev(s32 **arg0) {
-    *arg0 = &D_00094D20;
-    func_0001B28C((s32) arg0);
-}
-
-void _ZN14Class_00094D20D0Ev(s32 **arg0) {
-    *arg0 = &D_00094D20;
-    func_0001B28C((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00094D20::~Class_00094D20() {
+    func_0001B28C((s32) this);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053694);

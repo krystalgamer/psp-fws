@@ -44,13 +44,13 @@ void func_00001B44(VMap *m) {
 
 // symbol: func_00003E88
 
-VMapVal &VMap::operator[](const Str_00003E3C &key) {
-    VMapIter it = Find(key);
-    if (it == End()) {
+extern "C" VMapVal *func_00003E88(VMap *self, const Str_00003E3C &key) {
+    VMapIter it = self->Find(key);
+    if (it == self->End()) {
         VMapPairLocal p(key);
-        return Insert(p.kv).it.node->kv.val;
+        return &self->Insert(p.kv).it.node->kv.val;
     }
-    return it.node->kv.val;
+    return &it.node->kv.val;
 }
 
 // symbol: func_00003F40
@@ -83,16 +83,16 @@ VStr &VStr::operator=(const VStr &o) {
 
 // symbol: func_00004024
 
-void Arr_00004098::PushBack(const VCallback &v) {
-    if (this->capacity < this->count + 1) {
-        Reserve(this->capacity + 10);
+extern "C" void func_00004024(Arr_00004098 *self, const VCallback &v) {
+    if (self->capacity < self->count + 1) {
+        self->Reserve(self->capacity + 10);
     }
-    s32 n = this->count;
-    VCallback *p = this->data + n;
+    s32 n = self->count;
+    VCallback *p = self->data + n;
     if (p != 0) {
         *p = v;
     }
-    this->count = n + 1;
+    self->count = n + 1;
 }
 
 void Arr_00004098::Clear() {
@@ -125,16 +125,16 @@ void Arr_000040EC::Clear() {
 
 // symbol: func_00004140
 
-void Arr_000040EC::PushBack(const VOpenArg &v) {
-    if (this->capacity < this->count + 1) {
-        Reserve(this->capacity + 10);
+extern "C" void func_00004140(Arr_000040EC *self, const VOpenArg &v) {
+    if (self->capacity < self->count + 1) {
+        self->Reserve(self->capacity + 10);
     }
-    s32 n = this->count;
-    VOpenArg *p = this->data + n;
+    s32 n = self->count;
+    VOpenArg *p = self->data + n;
     if (p != 0) {
         *p = v;
     }
-    this->count = n + 1;
+    self->count = n + 1;
 }
 
 void func_000041B4(VMap *m) {
@@ -174,58 +174,58 @@ extern "C" void *func_0000424C(void *self_raw, const char *s, s32 n) {
 
 // symbol: func_000042F8
 
-void Arr_00004098::Reserve(s32 n) {
-    if (data == 0) {
-        data = (VCallback *) sce_paf_private_malloc2(n * sizeof(VCallback));
-        capacity = n;
+extern "C" void func_000042F8(Arr_00004098 *self, s32 n) {
+    if (self->data == 0) {
+        self->data = (VCallback *) sce_paf_private_malloc2(n * sizeof(VCallback));
+        self->capacity = n;
         return;
     }
     VCallback *nd = (VCallback *) sce_paf_private_malloc2(n * sizeof(VCallback));
-    for (s32 i = 0; i < count; i++) {
-        VCallback *src = &data[i];
+    for (s32 i = 0; i < self->count; i++) {
+        VCallback *src = &self->data[i];
         VCallback *p = &nd[i];
         if (p != 0) {
             *p = *src;
         }
     }
-    for (s32 i = 0; i < count; i++) {
-        data[i].~VCallback();
+    for (s32 i = 0; i < self->count; i++) {
+        self->data[i].~VCallback();
     }
     {
-        VCallback *old = data;
+        VCallback *old = self->data;
         sce_paf_private_free2(old);
     }
-    data = nd;
-    capacity = n;
+    self->data = nd;
+    self->capacity = n;
 }
 
 // symbol: func_000043B8
 
-void Arr_000040EC::Reserve(s32 n) {
+extern "C" void func_000043B8(Arr_000040EC *self, s32 n) {
     typedef void *T;
 
-    if (data == 0) {
-        data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        capacity = n;
+    if (self->data == 0) {
+        self->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        self->capacity = n;
         return;
     }
     T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < count; i++) {
-        T *src = &((T *) data)[i];
+    for (s32 i = 0; i < self->count; i++) {
+        T *src = &((T *) self->data)[i];
         T *p = &nd[i];
         if (p != 0) {
             *p = *src;
         }
     }
-    for (s32 i = 0; i < count; i++) {
-        ((T *) data)[i].~T();
+    for (s32 i = 0; i < self->count; i++) {
+        ((T *) self->data)[i].~T();
     }
     {
-        T *old = (T *) data;
+        T *old = (T *) self->data;
         sce_paf_private_free2(old);
     }
-    data = (s32 *) nd;
-    capacity = n;
+    self->data = (s32 *) nd;
+    self->capacity = n;
 }
 
 void VMap::Clear() {
@@ -256,9 +256,11 @@ void VMap::Clear() {
 
 // symbol: func_00004524
 
-VMapNode *VMap::FindNode(const Str_00003E3C &key) {
+extern "C" s32 func_00004524(M2C_UNK self_raw, M2C_UNK key_raw) {
+    VMap *self = (VMap *)self_raw;
+    const Str_00003E3C &key = *(const Str_00003E3C *)key_raw;
     VStrLessCmp less;
-    VMapNode *node = this->root;
+    VMapNode *node = self->root;
 
     while (node != 0) {
         if (less(key, node->kv.key)) {
@@ -266,7 +268,7 @@ VMapNode *VMap::FindNode(const Str_00003E3C &key) {
         } else if (less(node->kv.key, key)) {
             node = node->right;
         } else {
-            return node;
+            return (s32)node;
         }
     }
     return 0;
@@ -278,16 +280,16 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 // symbol: func_000045F4
 
-VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+extern "C" VMapNode *func_000045F4(VMap *self, const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
-    VMapNode *n = root;
+    VMapNode *n = self->root;
     VStrLessCmp less;
 
     while (n != 0) {
         parent = n;
         if (VMapBothRed(n)) {
-            Rebalance(n);
+            self->Rebalance(n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -308,14 +310,14 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
         new (n) VMapNode(parent, kv);
     }
     if (dir == 0) {
-        root = n;
+        self->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    count++;
-    Rebalance(n);
+    self->count++;
+    self->Rebalance(n);
     if (inserted != 0) {
         *inserted = true;
     }

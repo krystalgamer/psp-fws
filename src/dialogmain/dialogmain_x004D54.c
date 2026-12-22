@@ -18,14 +18,15 @@ Str_000059C0::~Str_000059C0() {
 
 // symbol: func_000059F0
 
-Str_000059C0 &Str_000059C0::operator=(const u16 *s) {
+extern "C" void *func_000059F0(void *self_raw, const u16 *s) {
+    Str_000059C0 *self = (Str_000059C0 *)self_raw;
     s32 n;
 
     n = 0;
     if (s != 0) {
         n = sce_paf_private_wcslen(s);
     }
-    return Assign(s, n);
+    return &self->Assign(s, n);
 }
 
 void func_00004DD4(s32 *arg0, s32 arg1) {
@@ -46,37 +47,40 @@ template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::oper
 
 // symbol: func_00005AD8
 
-Str_000059C0 &Str_000059C0::operator=(const Str_000059C0 &o) {
-    if (buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(buf);
+extern "C" void *func_00005AD8(void *self_raw, const void *o_raw) {
+    Str_000059C0 *self = (Str_000059C0 *)self_raw;
+    const Str_000059C0 &o = *(const Str_000059C0 *)o_raw;
+    if (self->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (o.len == 0) {
-        buf = (u16 *) &PRX_ZERO;
-        len = 0;
+        self->buf = (u16 *) &PRX_ZERO;
+        self->len = 0;
     } else {
-        buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
-        len = o.len;
-        sce_paf_private_memcpy(buf, o.buf, (len + 1) * sizeof(u16));
+        self->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        self->len = o.len;
+        sce_paf_private_memcpy(self->buf, o.buf, (self->len + 1) * sizeof(u16));
     }
-    return *this;
+    return self;
 }
 
 // symbol: func_00005B94
 
-Str_000059C0 &Str_000059C0::Assign(const u16 *s, s32 n) {
-    if (buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(buf);
+extern "C" void *func_00005B94(void *self_raw, const u16 *s, s32 n) {
+    Str_000059C0 *self = (Str_000059C0 *)self_raw;
+    if (self->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (s != 0 && s[0] != 0) {
-        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        len = n;
-        sce_paf_private_memcpy(buf, s, n << 1);
-        buf[n] = 0;
+        self->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, s, n << 1);
+        self->buf[n] = 0;
     } else {
-        buf = (u16 *) &PRX_ZERO;
-        len = 0;
+        self->buf = (u16 *) &PRX_ZERO;
+        self->len = 0;
     }
-    return *this;
+    return self;
 }
 
 template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef() {
