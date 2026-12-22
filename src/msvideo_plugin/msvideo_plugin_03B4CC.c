@@ -1072,9 +1072,7 @@ typedef struct Mp4TfhdOut {
     u32 sampleFlags;
 } Mp4TfhdOut;
 
-extern "C" s32 func_0003D150(void *arg0_, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void *arg6_, ChunkInfo3CE2C *arg7) {
-    Mp4MoovBox *arg0 = (Mp4MoovBox *)arg0_;
-    Mp4TfhdOut *arg6 = (Mp4TfhdOut *)arg6_;
+extern "C" s32 func_0003D150(Mp4MoovBox *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, Mp4TfhdOut *arg6, ChunkInfo3CE2C *arg7) {
     u8 flags;
     u32 desc;
     u32 dur;
@@ -1613,9 +1611,7 @@ typedef struct Mp4TrafParse {
     s32 unk3C;
 } Mp4TrafParse;
 
-extern "C" s32 func_00030C38(void *arg0_, u32 arg1, void *arg2_) {
-    Mp4ContainerParse *arg0 = (Mp4ContainerParse *)arg0_;
-    Mp4ParseCtx *arg2 = (Mp4ParseCtx *)arg2_;
+extern "C" s32 func_00030C38(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
         if (sz < 8) {
@@ -1737,7 +1733,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003DD8C);
 struct List3FF80;
 struct Node3FF80;
 extern "C" s32 func_00049140(void *, u32, s32, u32, void *);
-extern "C" s32 func_0003E728(void *, u32, void *);
+extern "C" s32 func_0003E728(Mp4ContainerParse *, u32, Mp4ParseCtx *);
 extern "C" s32 func_0003FF80(List3FF80 *, Node3FF80 *);
 extern "C" void func_0003A1CC(s32, u32);
 
@@ -1761,7 +1757,7 @@ extern "C" s32 func_0003E0FC(s32 arg0, s32 rem_, s32 *ctx) {
             if (func_00049140(&box, 0x6D6F6F66, 0x22C, endPos, ctx) != 0x5001) {
                 box[0] = sz;
                 box[1] = tag;
-                if (func_0003E728(box, sz - 8, ctx) == 0x5001) {
+                if (func_0003E728((Mp4ContainerParse *) box, sz - 8, (Mp4ParseCtx *) ctx) == 0x5001) {
                     return 0x5001;
                 }
                 func_0003FF80((List3FF80 *) arg0, (Node3FF80 *) box);
@@ -1810,12 +1806,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003E30C);
 #if FW_VERSION == 100
 extern "C" {
 void func_0003AB98(void *, void *, u32, void *);
-s32 func_0003EC54(void *, u32, void *);
+s32 func_0003EC54(Mp4TrafParse *, u32, Mp4ParseCtx *);
 }
 
-extern "C" s32 func_0003E728(void *arg0_, u32 arg1, void *arg2_) {
-    Mp4ContainerParse *arg0 = (Mp4ContainerParse *)arg0_;
-    Mp4ParseCtx *arg2 = (Mp4ParseCtx *)arg2_;
+extern "C" s32 func_0003E728(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
         if (sz < 8) {
@@ -1859,7 +1853,7 @@ extern "C" s32 func_0003E728(void *arg0_, u32 arg1, void *arg2_) {
             }
             traf->size = sz;
             traf->type = tag;
-            if (func_0003EC54(traf, sz - 8, arg2) == 0x5001) {
+            if (func_0003EC54((Mp4TrafParse *) traf, sz - 8, arg2) == 0x5001) {
                 func_0003F9E8((Unk_func_0003F9E8_0 *)traf);
                 traf = 0;
                 return 0x5001;
@@ -1905,9 +1899,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003EA58);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" s32 func_0003EC54(void *arg0_, u32 arg1, void *arg2_) {
-    Mp4TrafParse *arg0 = (Mp4TrafParse *)arg0_;
-    Mp4ParseCtx *arg2 = (Mp4ParseCtx *)arg2_;
+extern "C" s32 func_0003EC54(Mp4TrafParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
         if (sz < 8) {
@@ -2072,7 +2064,7 @@ void func_0003F1F0(struct Unk_func_0003F1F0_0 *arg0, s32 arg1) {
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" void func_0003F378(void *, s32);
+extern "C" void func_0003F378(VideoStateObj *, s32);
 extern "C" void func_0003F238(s32 *o, s32 c) {
     u32 i;
     if (o[0] == 0) return;
@@ -2082,7 +2074,7 @@ extern "C" void func_0003F238(s32 *o, s32 c) {
 
     for (i = 0; i < (u32)o[6]; i++) {
         s32 q = o[7 + i];
-        if (q != 0) func_0003F378((void *)q, c);
+        if (q != 0) func_0003F378((VideoStateObj *)q, c);
     }
 }
 #else
@@ -2120,12 +2112,11 @@ void func_0003F2F8(struct Unk_func_0003F2F8_0 *arg0, s32 arg1) {
 #if FW_VERSION < 280
 #if FW_VERSION == 100
 extern char D_0004918C[];
-extern "C" void func_0003F378(void *arg0, s32 arg1);
-void func_0003F378(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+extern "C" void func_0003F378(VideoStateObj *obj, s32 arg1);
+void func_0003F378(VideoStateObj *obj, s32 arg1) {
     if (obj->unk00 == 0) {
     } else {
-        func_0003F09C((s32)D_0004918C, (s32)arg0, arg1);
+        func_0003F09C((s32)D_0004918C, (s32)obj, arg1);
         func_00059318(obj->unk18, (VideoStateObj *)(arg1));
         func_00059318(obj->unk20, (VideoStateObj *)(arg1));
     }
@@ -2984,10 +2975,7 @@ typedef struct Mp4MoofCtx {
     u32 moofOffset;
 } Mp4MoofCtx;
 
-extern "C" s32 func_0004056C(void *arg0_, void *arg1_, void *arg2_) {
-    Mp4TrafBox *arg0 = (Mp4TrafBox *)arg0_;
-    Mp4MoofCtx *arg1 = (Mp4MoofCtx *)arg1_;
-    Mp4TrafBox *arg2 = (Mp4TrafBox *)arg2_;
+extern "C" s32 func_0004056C(Mp4TrafBox *arg0, Mp4MoofCtx *arg1, Mp4TrafBox *arg2) {
     u32 base[2] = { 0, 0 };
     void *track;
     void *trex;
