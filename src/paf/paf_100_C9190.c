@@ -597,7 +597,6 @@ s32 func_000C9FC0(s32 path_, s32 buf_, s32 len) {
     }
     sceKernelPowerUnlock(0);
     s32 c = w < len;
-    __asm__("" : "+r"(c)); /* stand-in */
     return -c;
 }
 #endif

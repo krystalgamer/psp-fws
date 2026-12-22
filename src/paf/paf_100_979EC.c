@@ -627,7 +627,7 @@ extern const u32 D_0012FB50[1] = {0x3F800000};
 struct VF5FF4 { float x, y, z, w; };
 extern "C" void func_000F5FF4(void *self_, float a, float b) {
     void ***self = (void ***)self_;
-    register void **vt __asm__("$8") = *self; /* stand-in */
+    void **vt = *self;
     float one = (*(const float*)D_0012FB50);
     VF5FF4 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF5FF4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
@@ -637,7 +637,7 @@ extern const float D_0019B68C;
 struct VF6050 { float x, y, z, w; };
 extern "C" void func_000F6050(void *self_, float a, float b) {
     void ***self = (void ***)self_;
-    register void **vt __asm__("$8") = *self; /* stand-in */
+    void **vt = *self;
     float one = D_0019B68C;
     VF6050 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF6050 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);

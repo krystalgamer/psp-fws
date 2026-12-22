@@ -5563,7 +5563,7 @@ extern "C" void func_001169D8(void *arg0_) {
             s32 i = 0;
             s32 off = 0;
             if (arg0->unk44 > 0) {
-                register s32 n __asm__("$2"); /* stand-in */
+                s32 n;
                 do {
                     func_00116AA0(arg0, a1 + off);
                     i++;

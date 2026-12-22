@@ -616,7 +616,7 @@ struct V6BBD4 { float x, y, z, w; };
 
 extern "C" void func_0006BBD4(void *self_, float a, float b) {
     void ***self = (void ***)self_;
-    register void **vt __asm__("$8") = *self; /* stand-in */
+    void **vt = *self;
     float one = (*(const float*)D_00106610);
     V6BBD4 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, V6BBD4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
@@ -630,7 +630,7 @@ struct V6BC30 { float x, y, z, w; };
 
 extern "C" void func_0006BC30(void *self_, float a, float b) {
     void ***self = (void ***)self_;
-    register void **vt __asm__("$8") = *self; /* stand-in */
+    void **vt = *self;
     float one = D_000D95D4;
     V6BC30 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, V6BC30 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);

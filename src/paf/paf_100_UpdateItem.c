@@ -1577,10 +1577,8 @@ void func_000FEC50(void **arg0) {
     if (*(u8 *)((char *)arg0 + 0x20) != 0) {
         func_000CE0A8((s32)arg0[7]);
     }
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
-    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
-    arg0[0] = b;
-    arg0[2] = a;
+    arg0[0] = &D_00199C78;
+    arg0[2] = &D_0016EE58;
 }
 
 extern "C" void func_000FECAC(void *arg0) {

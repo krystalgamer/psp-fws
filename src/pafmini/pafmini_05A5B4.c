@@ -144,7 +144,6 @@ extern "C" void func_00042BAC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
     func_00044560(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad)); /* stand-in */
     *(s32 *)(self + 0x1AC) = 0;
 }
 

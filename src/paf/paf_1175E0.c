@@ -90,7 +90,7 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE408);
 extern const u32 D_001316D8[1] = {0x3F7FBE77};
 extern "C" s32 func_000BE488(float a, float b);
 extern "C" s32 func_000BE488(float a, float b) {
-    register float r __asm__("$f0"); /* stand-in */
+    float r;
     if (a < b) r = a / b; else r = b / a;
     return r > (*(const float*)D_001316D8);
 }
