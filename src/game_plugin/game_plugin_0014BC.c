@@ -202,9 +202,9 @@ void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
     D_000115B0.CancelJobs();
 }
 
-void func_00002A98(s32 arg0, void *arg1) {
-    if (((GpEvent *)arg1)->code == 0x401) {
-        if (((GpEvent *)arg1)->param == 0) {
+void func_00002A98(s32 arg0, GpEvent *arg1) {
+    if (arg1->code == 0x401) {
+        if (arg1->param == 0) {
             func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
         }
     }

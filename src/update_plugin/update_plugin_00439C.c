@@ -195,8 +195,8 @@ void func_00004B3C(UpdApp *app, const char *page) {
     w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004AB8, app);
 }
 
-void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_000043D4((UpdApp *) arg3, ((UpdApp *) arg3)->unk14.buf);
+void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, UpdApp *arg3) {
+    func_000043D4((UpdApp *) arg3, arg3->unk14.buf);
     func_0000493C((UpdApp *) arg3);
 }
 

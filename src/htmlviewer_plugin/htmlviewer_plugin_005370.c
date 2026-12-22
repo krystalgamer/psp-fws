@@ -120,9 +120,9 @@ void sceHtmlViewerHelper_8B77E777(s32 arg0) {
     func_000039C8((arg0 & 0xFF) ^ 1);
 }
 
-s32 sceHtmlViewerHelper_4FA8ECCA(s32 arg0) {
-    func_000052EC(arg0, arg0 + 4);
-    ((HvTriple *)arg0)->c = func_00005380();
+s32 sceHtmlViewerHelper_4FA8ECCA(HvTriple *arg0) {
+    func_000052EC(arg0, ((u8 *)arg0) + 4);
+    arg0->c = func_00005380();
     return 0;
 }
 
@@ -182,9 +182,9 @@ void sceHtmlViewerHelper_05E0C3D4(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
-s32 sceHtmlViewerHelper_B1B946C4(s32 arg0) {
-    func_0000450C(arg0, arg0 + 4);
-    ((HvTriple *)arg0)->c = func_000045A0();
+s32 sceHtmlViewerHelper_B1B946C4(HvTriple *arg0) {
+    func_0000450C(arg0, ((u8 *)arg0) + 4);
+    arg0->c = func_000045A0();
     return 0;
 }
 #endif

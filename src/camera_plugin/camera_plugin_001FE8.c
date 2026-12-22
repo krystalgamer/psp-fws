@@ -483,8 +483,8 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00022A30);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002DEC);
 
-void func_00003264(s32 arg0, void *arg1) {
-    if (((u32) ((CamEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00003264(s32 arg0, CamEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_0000E16C();
@@ -685,8 +685,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004560);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004728);
 
-void func_00004A18(s32 arg0, void *arg1) {
-    if (((CamEvent *)arg1)->key != 0x1A) {
+void func_00004A18(s32 arg0, CamEvent *arg1) {
+    if (arg1->key != 0x1A) {
         return;
     }
     D_00166ADE = 0;
@@ -698,8 +698,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000051D4);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005290);
 
-void func_000052E4(s32 arg0, void *arg1) {
-    if (((u32) ((CamEvent *)arg1)->flags >> 8) & 0x80) {
+void func_000052E4(s32 arg0, CamEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         vsh::ShowButtonNavigation_Enter((bool) 0);
@@ -803,15 +803,15 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005A64);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005B20);
 
-void func_00005CB4(s32 arg0) {
-    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
+void func_00005CB4(paf::PhSpin *arg0) {
+    arg0->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005CEC);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-void func_00005D48(s32 arg0) {
-    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
+void func_00005D48(paf::PhSpin *arg0) {
+    arg0->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
     (*D_00166AD0)->unkBC((void **) D_00166AD0, 0, 0);
     vsh::ShowButtonNavigation_Option((bool) 0);
     D_00166AD4 = 0;
@@ -819,8 +819,8 @@ void func_00005D48(s32 arg0) {
 #endif
 
 #if FW_VERSION < 350
-void func_00005D48(s32 arg0) {
-    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
+void func_00005D48(paf::PhSpin *arg0) {
+    arg0->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
     ((CamWidget *)D_00165590)->vtable->vBC(D_00165590, 0, 0);
     vsh::ShowButtonNavigation_Option((bool) 0);
     D_00165594 = 0;
@@ -828,8 +828,8 @@ void func_00005D48(s32 arg0) {
 #endif
 
 #if FW_VERSION == 352
-void func_00005D48(s32 arg0) {
-    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
+void func_00005D48(paf::PhSpin *arg0) {
+    arg0->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
     (*D_00166AD0)->unkBC(D_00166AD0, 0, 0);
     vsh::ShowButtonNavigation_Option((bool) 0);
     D_00166AD4 = 0;
@@ -857,17 +857,17 @@ Class_00022AE8::~Class_00022AE8() {
 }
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
-void func_00006050(void *arg0) {
+void func_00006050(CamObj *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    ((CamObj *)arg0)->vtable = &D_00022B28;
+    arg0->vtable = &D_00022B28;
     temp_v0 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0, &D_00022AA8, 0, 0, 0, 0);
-    ((CamObj *)arg0)->unk4 = temp_v0;
+    arg0->unk4 = temp_v0;
     temp_v0_2 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0_2, &D_00022AC0, 0, 0, 0, 0);
-    ((CamObj *)arg0)->unk8 = temp_v0_2;
+    arg0->unk8 = temp_v0_2;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000060E4);
@@ -1106,8 +1106,8 @@ s32 func_00006418(void) {
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00006470);
 #endif
 
-void func_0000651C(s32 arg0, void *arg1) {
-    if (((u32) ((CamEvent *)arg1)->flags >> 8) & 0x80) {
+void func_0000651C(s32 arg0, CamEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_0000E16C();
@@ -1977,10 +1977,10 @@ struct Unk_ret_func_0000C7E0 *func_0000C7E0(void) {
 }
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
-void func_0000C844(s32 arg0) {
+void func_0000C844(CamObj *arg0) {
     D_00166C38 = arg0;
     func_0000EBFC((s32) &D_00166BF0, func_00015020(arg0));
-    func_0000EBCC((s32) &D_00166BF0, ((CamObj *)arg0)->unk114);
+    func_0000EBCC((s32) &D_00166BF0, arg0->unk114);
 }
 #endif
 

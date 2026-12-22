@@ -38,10 +38,10 @@ void func_00006A80(Class_0000E6C0_2 *p) {
     p->unk1C = 0;
 }
 
-void func_00004D78(void *arg0) {
-    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageCloseAll();
-    ((NcpPageMgr *)arg0)->unk1C = 0;
-    func_00006D38(arg0 + 0x20);
+void func_00004D78(NcpPageMgr *arg0) {
+    ((paf::View *) (arg0->view))->paf::View::PageCloseAll();
+    arg0->unk1C = 0;
+    func_00006D38(((u8 *)arg0) + 0x20);
 }
 
 int PageManager::ReturnTopmenu(int a) {

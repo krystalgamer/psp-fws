@@ -259,8 +259,8 @@ void func_0000C5B8(void) {
 
 }
 
-void func_0000C5C0(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
+void func_0000C5C0(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
 }
 
 void func_00014CBC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -296,8 +296,8 @@ void func_0000C7E0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     func_0000C220(paf::WidgetCast<paf::PhXmList>(w), arg, e->unkC);
 }
 
-void func_00014E24(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
+void func_00014E24(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
 }
 
 void func_0000C87C(paf::PhWidget *w)
@@ -427,8 +427,8 @@ void func_0000CE70(void) {
 
 }
 
-void func_0000CE78(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
+void func_0000CE78(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
 }
 
 void func_0000CEA4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -464,8 +464,8 @@ void func_0000D098(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     func_0000CD10(paf::WidgetCast<paf::PhXmList>(w), arg, e->unkC);
 }
 
-void func_0000D108(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
+void func_0000D108(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
 }
 
 void func_0000D134(paf::PhWidget *w)
@@ -1154,48 +1154,48 @@ loop:
     }
 }
 
-s32 func_0000EDB4(void *arg0) {
-    return ((ScPageMgr *)arg0)->view;
+s32 func_0000EDB4(ScPageMgr *arg0) {
+    return arg0->view;
 }
 
-s32 func_0000EDBC(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk8;
+s32 func_0000EDBC(ScPageMgr *arg0) {
+    return arg0->unk8;
 }
 
-s32 func_0000EDC4(void *arg0) {
-    return ((ScPageMgr *)arg0)->unkC;
+s32 func_0000EDC4(ScPageMgr *arg0) {
+    return arg0->unkC;
 }
 
-s32 func_0000EDCC(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk10;
+s32 func_0000EDCC(ScPageMgr *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_0000EDD4(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk14;
+s32 func_0000EDD4(ScPageMgr *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_0000EDDC(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk18;
+s32 func_0000EDDC(ScPageMgr *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_0000EDE4(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk1C;
+s32 func_0000EDE4(ScPageMgr *arg0) {
+    return arg0->unk1C;
 }
 
-void func_0000EDEC(void *arg0, s32 *arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_0000EDEC(ScPageMgr *arg0, s32 * arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
-void func_00017B18(void *arg0, s32 arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
+void func_00017B18(ScPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_0000EE2C(void *arg0, s32 arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
+void func_0000EE2C(ScPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_0000EE48(void *arg0, s32 arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
+void func_0000EE48(ScPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
 }
 
 SysconfPageMgr::~SysconfPageMgr()

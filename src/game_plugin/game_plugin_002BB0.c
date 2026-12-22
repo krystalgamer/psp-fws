@@ -2257,10 +2257,10 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F40);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00006030(s32 arg0) {
+void func_00006030(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((GpIface *)temp_v0)->op04(&func_00006F0C);
     }
@@ -2268,11 +2268,11 @@ void func_00006030(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-void func_00006030(s32 arg0) {
+void func_00006030(paf::View *arg0) {
     void *temp_v0;
 
     D_00012AC8 = arg0;
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((GpIface *)temp_v0)->op04((M2C_UNK *)&func_00005F40);
     }
@@ -2284,11 +2284,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F0C);
 #endif
 
 #if FW_VERSION < 150
-void func_00006030(s32 arg0) {
+void func_00006030(paf::View *arg0) {
     void *temp_v0;
 
     D_000116AC_v100 = arg0;
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((GpIface *)temp_v0)->op04((M2C_UNK *)&func_00005F40);
     }
@@ -2312,10 +2312,10 @@ void func_0000610C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_0000612C(void *arg0) {
-    ((GpPageMgr *)arg0)->unk0 = 0;
-    ((GpPageMgr *)arg0)->view = 0;
-    ((GpPageMgr *)arg0)->unk8 = 0;
+void func_0000612C(GpPageMgr *arg0) {
+    arg0->unk0 = 0;
+    arg0->view = 0;
+    arg0->unk8 = 0;
 }
 
 Arr_0000613C::~Arr_0000613C() {
@@ -2331,10 +2331,10 @@ Arr_0000613C::~Arr_0000613C() {
 #endif
 
 #if FW_VERSION == 282
-void func_00007024(s32 arg0) {
+void func_00007024(paf::View *arg0) {
     struct Unk_func_00007024_temp_v0 *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(&func_00007058);
     }

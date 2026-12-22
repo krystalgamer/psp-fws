@@ -36,12 +36,12 @@ void func_00003F14(void *arg0) {
     sceIoClose(((UpdState *)arg0)->fd4C);
 }
 
-s32 func_00003F30(void *arg0) {
+s32 func_00003F30(UpdState *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((UpdState *)arg0)->fd4C;
+    temp_v0 = arg0->fd4C;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
