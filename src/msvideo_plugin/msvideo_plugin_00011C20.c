@@ -4,9 +4,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-#if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
-#endif
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -130,9 +127,7 @@ s32 func_00011E4C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001636C_v100(s32 a0, u32 a1, s32 a2, s32 a3) __asm__("func_0001636C");
-
-s32 func_0001636C_v100(s32 a0, u32 a1, s32 a2, s32 a3) {
+s32 func_0001636C(s32 a0, u32 a1, s32 a2, s32 a3) {
     s32 *p = (s32 *)(a1 * 12 + a0);
     s32 r = 1;
     if (a1 < 3) {
@@ -233,9 +228,8 @@ s32 func_00011F58(O11F58 *o, I11F58 *out) {
 }
 
 s32 func_0001FFF4_1(s32) __asm__("func_0001FFF4");
-s32 func_00016574_d(s32 arg0, s32 arg1) __asm__("func_00016574");
 
-s32 func_00016574_d(s32 arg0, s32 arg1) {
+s32 func_00016574(s32 arg0, s32 arg1) {
     register s32 r __asm__("$3") = 1; /* stand-in */
     if (__builtin_expect(arg1 != 0, 1)) {
         r = func_0001FFF4_1(arg0 + 0x40);
@@ -270,9 +264,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_000137E0);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00020064(s32, s32);
-s32 func_00016724_d(s32, s32 *) __asm__("func_00016724");
 
-s32 func_00016724_d(s32 a0, s32 *a1) {
+s32 func_00016724(s32 a0, s32 *a1) {
     a0 += 0x40;
     s32 r = 1;
     if (a1 != 0) {

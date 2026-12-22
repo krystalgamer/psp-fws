@@ -727,16 +727,16 @@ void func_000225C8(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
     o->arr.Clear();
-    PhArrDestroy(&o->arr);
+    func_00009658(&o->arr);
 }
 
 // symbol: func_00013350
 
-void PhArrOwnerDtor(PhArrOwner *o) {
+void func_00013350(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
     o->arr.Clear();
-    PhArrDestroy(&o->arr);
+    func_00009658(&o->arr);
 }
 
 // symbol: func_00022604
@@ -765,7 +765,7 @@ s32 func_00022604(s32 s_, void *item_) {
     if (w != NULL) {
         w->SetCallBack(0x10001, func_00015358, 0);
     }
-    PhSetAnalog((s32) D_00031B40, false);
+    func_0001DABC((s32) D_00031B40, 0);
     if (w != NULL) {
         w->SetInterval(2, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024C30, 0);
     }
@@ -812,7 +812,7 @@ void func_00022734(PhListModel *s, s32 item) {
             func_00003C40(D_00031B40);
             PhListFocus3(item, 0, 1);
         } else {
-            PhViewerBack((void **) D_00031B40);
+            func_00004028((M2C_UNK **) D_00031B40);
         }
         if (D_00031B40 != NULL) {
             ((PhotoTask *) D_00031B40)->Term();
@@ -975,7 +975,7 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
     for (i = 0; i < o->items.Size(); i++) {
         delete M2C_FIELD(o->items.At(i), PhOwned **, 0x14);
     }
-    o->list->Redraw(func_00022F64_r((s32) o));
+    o->list->Redraw(((s32 (*)(s32)) func_00022F64)((s32) o));
 }
 
 void func_00022F64(s32 arg0) {
@@ -1852,14 +1852,14 @@ void func_0002591C(struct Unk_func_0002591C_0 *arg0, s32 arg1) {
     }
 }
 
-void func_00025968(void) {
-    func_00025984();
+void func_00025968(PhPlaneList *arg0) {
+    func_00025984(arg0);
 }
 
 // symbol: func_00025984
 
-void PhPlaneListInit(PhPlaneList *o) {
-    o->plane = PhGetPlane(o->unk4, 0);
+void func_00025984(PhPlaneList *o) {
+    o->plane = func_00007000(o->unk4, 0);
     o->list = func_00027600(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
 }
 

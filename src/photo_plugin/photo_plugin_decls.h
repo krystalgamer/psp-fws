@@ -1975,7 +1975,6 @@ struct PhLoadable {
     u8 unk28[0x14];
     PhWaiter *waiters;          /* +0x3C */
 };
-void PhWhenLoaded(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) __asm__("func_0001A8A8");
 #endif
 
 #ifdef __cplusplus
@@ -2157,7 +2156,6 @@ extern "C" void func_0001FBB0(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
 #if FW_VERSION == 100
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, bool d, void *cb, void *arg, bool f);
 #else
@@ -2172,7 +2170,6 @@ struct PhPlaneList {
     s32 unk10;
     s32 list;
 };
-void PhPlaneListInit(PhPlaneList *o) __asm__("func_00025984");
 extern "C" void func_0001FF2C(paf::PhWidget *w);
 #endif
 
@@ -2196,7 +2193,6 @@ s32 InputDevice_PspPad_EnableAnalog(void);
 s32 InputDevice_PspPad_EnableAnalogThreshold(s32 t);
 s32 InputDevice_PspPad_DisableAnalog(void);
 void func_0001F444(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void PhSetAnalog(s32 unused, bool on) __asm__("func_0001DABC");
 #endif
 
 #ifdef __cplusplus
@@ -2229,13 +2225,11 @@ extern "C" s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n);
 #ifdef __cplusplus
 s32 PhListFocus3(s32 list, s32 a, s32 b) __asm__("func_0000C2A8");
 extern "C" void func_00003C40(void *v);
-void PhViewerBack(void **v) __asm__("func_00004028");
 extern "C" void func_00007EA8(void *v);
 void PhViewerUnzoom(void *v) __asm__("func_0001B74C");
 #endif
 
 #ifdef __cplusplus
-void PhCloseF680(void *p, s32 a) __asm__("func_0000F680");
 /* the host interface's fade callbacks (+0x2C/+0x34) */
 struct PhHostFade {
     u8 unk0[0x2C];
@@ -2243,7 +2237,6 @@ struct PhHostFade {
     void *unk30;
     void (*FadeB)(s32 a, float t);  /* +0x34 */
 };
-void PhCloseAll(bool f) __asm__("func_0000C548");
 #endif
 
 #ifdef __cplusplus
@@ -2256,7 +2249,6 @@ struct PhListPage {
     PhWidgetHolder *holder;     /* +0x10 */
 };
 void PhListHide(PhListPage *pg, bool anim, vec4 pos) __asm__("func_0000CC30");
-void PhListShow(PhListPage *pg, bool anim) __asm__("func_0000CD38");
 #endif
 
 #ifdef __cplusplus
@@ -2716,7 +2708,6 @@ struct PhEntryUser {
     u8 unk0[0x54];
     Class_000250E8 *entry;      /* +0x54 */
 };
-s32 PhCountName(PhEntryUser *u, const Str_0000389C *name) __asm__("func_0001A5EC");
 extern "C" s32 func_0001D9C8(PhEntryUser *u);
 extern "C" bool func_0001DC34(PhEntryUser *u);
 #endif
@@ -2760,19 +2751,16 @@ struct PhBrowse {
     s32 unkC;
     s32 view;                   /* +0x10 */
 };
-void PhBrowseOpenFirst(PhBrowse *b) __asm__("func_0000BD04");
 void func_0000BAA4(s32, void *, void *);
 #endif
 
 #ifdef __cplusplus
-void PhArrDestroy(Arr_0000970C *a) __asm__("func_00009658");
 /* the object func_00013074 builds (0x24 bytes): two words and an array */
 struct PhArrOwner {
     s32 unk0;
     s32 unk4;
     Arr_0000970C arr;
 };
-void PhArrOwnerDtor(PhArrOwner *o) __asm__("func_00013350");
 extern "C" void func_000225C8(PhArrOwner *o);
 #endif
 
@@ -2818,10 +2806,8 @@ public:
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
 extern char D_00023FE0[];
-void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
 extern "C" PhItem *func_000107EC(PhItem *self);
 extern "C" PhItem *func_000108FC(PhItem *self);
-void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
 #ifdef __cplusplus
@@ -3881,7 +3867,11 @@ void func_000094F8(void);
 void func_00009518(void);
 void func_00009538(struct Unk_func_00009538_0 *arg0);
 void func_00009648(struct Unk_func_00009648_0 *arg0);
+#if FW_VERSION == 100
+void func_00009658(Arr_0000970C *a);
+#else
 s32 func_00009658(s32);
+#endif
 s32 func_00009A68(s32);
 void func_00009B50(s32 arg0, s32 arg1);
 void func_00009BCC(...);
@@ -3965,7 +3955,11 @@ void func_0000BB6C(s32, s32);
 s32 func_0000BB98(s32, s32, s32, s32, s32, s32);
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
+#if FW_VERSION == 100
+void func_0000BD04(PhBrowse *b);
+#else
 s32 func_0000BD04(s32);
+#endif
 void func_0000BFBC(s32 arg0, void *arg1);
 #if FW_VERSION == 100
 s32 func_0000C2A8(void *, bool, bool, s32);
@@ -3975,12 +3969,20 @@ s32 func_0000C2A8(s32, s32, s32, s32);
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 void func_0000C488(void *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000C548(bool f);
+#else
 void func_0000C548(s32 a);
+#endif
 void func_0000C650(void);
 void func_0000C6D4(void);
 void func_0000C758(void *arg0, s32 arg1);
 void func_0000C77C(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_0000C974(PhListOwner2 *o);
+#else
 void func_0000C974(...);
+#endif
 void func_0000CAA8(PhWidgetHolder *h, u8 show);
 #ifdef __cplusplus
 void func_0000CAFC(PhListHolder *h, u8 global);
@@ -3990,7 +3992,11 @@ void func_0000CBD8(PhWidgetHolder *h);
 #ifdef __cplusplus
 void func_0000CC30(s32 p, s32 a, const vec4 &v);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000CD38(PhListPage *pg, bool anim);
+#else
 void func_0000CD38(s32 p, s32 a);
+#endif
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
 void func_0000CF88(void *self, s32 x, void *ev, s32 y);
@@ -4011,7 +4017,11 @@ void func_0000DBD0(PhListOwner2 *o);
 #else
 s32 func_0000DBD0(s32);
 #endif
+#if FW_VERSION == 100
+void func_0000DDC0(PhListOwner2 *o);
+#else
 M2C_UNK func_0000DDC0(s32);
+#endif
 void func_0000DE08_v260(s32 arg0, s32 arg1);
 void func_0000DE8C(s32 close);
 void func_0000DF20(void);
@@ -4048,7 +4058,11 @@ s32 func_0000F190(s32);
 void func_0000F280(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(void *arg0);
+#if FW_VERSION == 100
+void func_0000F680(void *p, s32 a);
+#else
 void func_0000F680(void);
+#endif
 #ifdef __cplusplus
 void func_0000F6C0(PhListHolder *h);
 #endif
@@ -4150,7 +4164,11 @@ s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
 void func_000132A4(void);
 void func_000132C4(void);
+#if FW_VERSION == 100
+void func_00013350(PhArrOwner *o);
+#else
 s32 func_00013350(s32);
+#endif
 void func_00013380(s32 *arg0, s32 arg1);
 void func_00013464(void);
 M2C_UNK func_000134E4(...);
@@ -4250,7 +4268,11 @@ s32 func_0001A738_v100(void **a, void **b);
 #endif
 void func_0001A7F0(u8 *obj, s32 v);
 void func_0001A814(s32, s32);
+#if FW_VERSION < 150
+void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg);
+#else
 s32 func_0001A8A8(s32, s32, s32);
+#endif
 s32 func_0001A984(s32);
 s32 func_0001AC08(s32);
 void func_0001AC50(void *arg0);
@@ -4320,7 +4342,11 @@ s32 func_0001D144(s32);
 #endif
 M2C_UNK func_0001D298(...);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 271 && defined(__cplusplus)
+void func_0001DABC(s32 unused, bool on);
+#else
 s32 func_0001DABC(s32, s32);
+#endif
 s32 func_0001DBF8(void *arg0);
 s32 func_0001DC68(void *arg0);
 void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -4470,7 +4496,6 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list);
 #endif
 void func_00022F64(s32 arg0);
 /* func_00022F64's result (the item count to redraw) */
-s32 func_00022F64_r(s32 arg0) __asm__("func_00022F64");
 s32 func_00022F88(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00024004(void *ret, Quad q, s32 dir);
@@ -4500,8 +4525,16 @@ void func_00025900(s32 arg0, s32 arg1, Unk_func_0002591C_0 *arg2);
 void func_0002591C(struct Unk_func_0002591C_0 *arg0, s32 arg1);
 s32 func_00025948(void *arg0);
 s32 func_00025950(void *arg0);
+#if FW_VERSION == 100
+void func_00025968(PhPlaneList *arg0);
+#else
 void func_00025968(void);
+#endif
+#if FW_VERSION == 100
+void func_00025984(PhPlaneList *o);
+#else
 M2C_UNK func_00025984(...);
+#endif
 M2C_UNK func_00025F14(M2C_UNK, M2C_UNK);
 void func_000262E4(void);
 void func_00026304(void);

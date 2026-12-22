@@ -653,7 +653,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019F60);
 
 // symbol: func_0001A8A8
 
-void PhWhenLoaded(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
+void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     if (o->result == 0) {
         if (cb != 0) {
             PhWaiter *w = new PhWaiter;
@@ -2184,7 +2184,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F58);
 
 #if FW_VERSION == 100
 // symbol: func_0001A8A8
-void PhWhenLoaded(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
+void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     if (o->result == 0) {
         if (cb != 0) {
             PhWaiter *w = new PhWaiter;

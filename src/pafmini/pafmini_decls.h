@@ -5870,7 +5870,11 @@ void func_00034084(void);
 void func_000340A4(void);
 s32 func_000340C4(s32, s32);
 s32 func_00034114(void);
+#if FW_VERSION == 100
+s32 func_00034148(s32 *arg0, s32 *arg1);
+#else
 extern M2C_UNK func_00034148;
+#endif
 s32 func_00034590(void);
 s32 func_00034834(void);
 s32 func_00034B84(void);
@@ -6787,9 +6791,17 @@ s32 func_00078498(s32 arg0);
 s32 func_000784B0(s32 arg0);
 s32 func_000784C8(s32 arg0);
 s32 func_000784E0(s32);
+#if FW_VERSION == 100
+s32 func_00078514(s32, u32);
+#else
 s32 func_00078514(s32);
+#endif
 s32 func_00078548(s32);
+#if FW_VERSION == 100
+s32 func_0007857C(s32, u32);
+#else
 s32 func_0007857C(s32);
+#endif
 s32 func_000785B0(s32);
 void func_000785E4(struct Unk_func_000785E4_0 *arg0);
 float func_00078614(void *arg0);
@@ -7509,7 +7521,11 @@ s32 func_000B5C50(s32 arg0);
 #endif
 void func_000B5E20(void);
 void func_000B5EA8(u8 *arg0, u8 *arg1);
+#if FW_VERSION == 100
+void func_000B6274(void);
+#else
 void func_000B6274(s32 arg0);
+#endif
 #ifdef __cplusplus
 M2C_UNK func_000B62A0(...);
 #endif
@@ -7848,7 +7864,11 @@ void func_000CE7D8(void);
 void func_000CE8CC(void);
 void func_000CE960(void);
 void func_000CEA9C(void);
+#if FW_VERSION == 100
+void func_000CEB14(s16 arg0);
+#else
 void func_000CEB14(s32 arg0);
+#endif
 void func_000CEB48(void);
 s16 func_000CEB9C(s32 arg0);
 s32 func_000CECD8(s32 arg0);
@@ -7861,19 +7881,47 @@ void func_000CF254(s16 arg0);
 void func_000CF37C(s16 arg0);
 s32 func_000CF5D4(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000CF6DC(s32, s32, s32, s32);
+#if FW_VERSION == 100
+void func_000CF7DC(s16 arg0);
+#else
 void func_000CF7DC(s32 arg0);
+#endif
+#if FW_VERSION == 100
+s32 func_000CF8FC(s16 arg0);
+#else
 s32 func_000CF8FC(s32 arg0);
+#endif
 void func_000CFD40(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void func_000CFD58(s16 arg0);
+#else
 void func_000CFD58(s32 arg0);
+#endif
 void func_000CFD5C(void);
+#if FW_VERSION == 100
+void func_000D134C(s32);
+#else
 s32 func_000D134C(s32);
+#endif
 s32 func_000D14A0(s32, s32, s32);
 s32 func_000D15B0(void);
+#if FW_VERSION == 100
+void func_000D16AC(s16);
+#else
 void func_000D16AC(s32);
+#endif
+#if FW_VERSION == 100
+void func_000D1904(s16);
+#else
 s32 func_000D1904(s32);
+#endif
 void func_000D1DB8(s16 arg0);
 s32 func_000D1EA4(void);
+#if FW_VERSION == 100
+s16 func_000D1EC4(void);
+#else
 void func_000D1EC4(void);
+#endif
 s32 func_000D1F5C(u8 arg0);
 s32 func_000D1FD4(void *arg0);
 s32 func_000D2934(s32);
@@ -7944,7 +7992,11 @@ char *func_000DDF6C(const char *s, int c);
 void func_000DE9F8(u32 *arg0);
 s32 func_000DEB9C(s32 arg0, s32 arg1, s32 arg2);
 void func_000DFA40(void);
+#if FW_VERSION == 100
+void func_000E05CC(u8 *arg0);
+#else
 void func_000E05CC(s32 arg0);
+#endif
 s32 func_000E06D8(u8 *arg0, s16 arg1, s16 arg2);
 void func_000E075C(u32 *arg0);
 s32 func_000E0994(s32 arg0, s16 arg1, s16 *arg2);
@@ -8729,7 +8781,11 @@ s32 func_000DA96C(s32);
 #if FW_VERSION != 100
 s32 func_000DA9D8(s32);
 #endif
+#if FW_VERSION == 100
+s32 func_000E0828(u8);
+#else
 s32 func_000E0828(s32);
+#endif
 extern s16 D_001360C6;
 extern s16 D_001360C8;
 extern s16 D_00137C4C[];
@@ -9511,15 +9567,15 @@ extern s16 func_000DD38C(s32, u8 *);
 #else
 s16 func_000DD38C(s16, s32);
 #endif
-extern u8 func_000D11CC[];
-extern u8 func_000CFA38[];
-extern u8 func_000CFC04[];
-extern u8 func_000CF9A0[];
-extern u8 func_000CE38C[];
-extern u8 func_000CE844[];
-extern u8 func_000D02BC[];
-extern u8 func_000D0364[];
-extern u8 func_000D0310[];
+void func_000D11CC(void);
+void func_000CFA38(void);
+void func_000CFC04(void);
+void func_000CF9A0(void);
+void func_000CE38C(void);
+void func_000CE844(void);
+void func_000D02BC(void);
+void func_000D0364(void);
+void func_000D0310(void);
 extern s32 func_000DBACC(u8 *, s16, void *, void *);
 extern s32 func_000DCE84(s32, s16, s32, s32, s32);
 #if FW_VERSION == 100

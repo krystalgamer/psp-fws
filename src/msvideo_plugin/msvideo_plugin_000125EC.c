@@ -4,9 +4,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-#if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
-#endif
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -486,7 +483,7 @@ void func_000131F0(s32 arg0) {
 }
 
 void func_0001320C(s32 arg0) {
-    func_0001636C(arg0 - 0x38);
+    ((void (*)(s32)) func_0001636C)(arg0 - 0x38);
 }
 
 void func_00013228(s32 arg0, s32 arg1) {
@@ -518,7 +515,7 @@ void func_000132D0(s32 arg0, s32 arg1) {
 }
 
 void func_000132EC(s32 arg0) {
-    func_00016574(arg0 - 0x38);
+    ((void (*)(s32)) func_00016574)(arg0 - 0x38);
 }
 
 void func_00013308(s32 arg0, s32 arg1) {
@@ -526,7 +523,7 @@ void func_00013308(s32 arg0, s32 arg1) {
 }
 
 void func_00013324(s32 arg0) {
-    func_00016724(arg0 - 0x38);
+    ((void (*)(s32)) func_00016724)(arg0 - 0x38);
 }
 
 void func_00013340(s32 arg0, s32 arg1) {
@@ -578,10 +575,10 @@ void func_000134E8(s32 a) { func_00012544(a - 0x38); }
 void func_00013504(s32 a) { func_0001254C(a - 0x38); }
 
 void func_00013520(s32 arg0) {
-    func_00016D1C(arg0 - 0x38);
+    ((void (*)(s32)) func_00016D1C)(arg0 - 0x38);
 }
 
 void func_0001353C(s32 arg0) {
-    func_00016D60(arg0 - 0x38);
+    ((void (*)(s32)) func_00016D60)(arg0 - 0x38);
 }
 #endif

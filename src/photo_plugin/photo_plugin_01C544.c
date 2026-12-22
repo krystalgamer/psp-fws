@@ -479,11 +479,11 @@ u16 PhOrientItem2::GetOrient2() {
 // symbol: func_0001D9C8
 
 s32 func_0001D9C8(PhEntryUser *u) {
-    s32 total = PhCountName(u, &((PhNamed *) u->entry->child)->GetName());
+    s32 total = func_0001A5EC((s32) u, (const char **) &((PhNamed *) u->entry->child)->GetName());
     Arr_0001F8C4 list(u->entry->items);
 
     for (u32 i = 0; i < list.Size(); i++) {
-        total += PhCountName(u, &((PhNamed *) list.At(i))->GetName());
+        total += func_0001A5EC((s32) u, (const char **) &((PhNamed *) list.At(i))->GetName());
     }
     return total;
 }

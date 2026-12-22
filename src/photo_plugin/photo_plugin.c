@@ -94,7 +94,7 @@ extern "C" void func_00000180(s32 widget, void *event) {
     if (__builtin_expect(D_00031DE0 != 0, 1)) {
         func_00020F80(0);
     } else if (D_00031B40 != NULL) {
-        PhViewerBack((void **) D_00031B40);
+        func_00004028((M2C_UNK **) D_00031B40);
         if (D_00031B40 != NULL) {
             ((PhotoTask *) D_00031B40)->Term();
         }
@@ -113,7 +113,7 @@ extern "C" void func_00000180(s32 widget, void *event) {
         D_00031B3C = NULL;
     }
     if (__builtin_expect(D_00031B38 != NULL, 0)) {
-        PhCloseF680(D_00031B38, 1);
+        func_0000F680(D_00031B38, 1);
         if (D_00031B38 != NULL) {
             ((PhotoTask *) D_00031B38)->Term();
         }
@@ -623,7 +623,7 @@ void func_000007B0(s32 widget, void *event) {
         return;
     }
     if (D_00031B38 != NULL) {
-        PhCloseF680(D_00031B38, 1);
+        func_0000F680(D_00031B38, 1);
         if (D_00031B38 != NULL) {
             ((PhotoTask *) D_00031B38)->Term();
         }
@@ -1820,7 +1820,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002F10);
 extern "C" {
 extern Str_0000389C D_00024698;
 extern char D_0002EDC0[];
-void func_0000C548(s32);
 }
 struct Iface2B70 {
     void *pad[8];

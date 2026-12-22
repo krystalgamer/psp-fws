@@ -116,7 +116,7 @@ s32 func_0002C274(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002D964(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0002D964)(arg0);
     }
     return var_v1;
 }
@@ -457,7 +457,7 @@ s32 func_0002C570(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B13C(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0003B13C)(arg0);
     }
     return var_v1;
 }
@@ -641,7 +641,7 @@ s32 func_000395EC(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B13C(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0003B13C)(arg0);
     }
     return var_v1;
 }
@@ -898,7 +898,7 @@ s32 func_0002C8E0(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002EAE4(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0002EAE4)(arg0);
     }
     return var_v1;
 }
@@ -975,7 +975,7 @@ s32 func_0002CA5C(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0003C088((s32) arg0);
+            var_v1 = ((s32 (*)(s32)) func_0003C088)((s32) arg0);
         }
     }
     return var_v1;
@@ -987,7 +987,7 @@ s32 func_0002CA94(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0003C118((s32) arg0);
+            var_v1 = ((s32 (*)(s32)) func_0003C118)((s32) arg0);
         }
     }
     return var_v1;
@@ -999,7 +999,7 @@ s32 func_0002CACC(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0002EF90((s32) arg0);
+            var_v1 = ((s32 (*)(s32)) func_0002EF90)((s32) arg0);
         }
     }
     return var_v1;
@@ -1033,7 +1033,7 @@ s32 func_00039BC4(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0003C088((s32) arg0);
+            var_v1 = ((s32 (*)(s32)) func_0003C088)((s32) arg0);
         }
     }
     return var_v1;
@@ -1045,7 +1045,7 @@ s32 func_00039BFC(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0003C118((s32) arg0);
+            var_v1 = ((s32 (*)(s32)) func_0003C118)((s32) arg0);
         }
     }
     return var_v1;

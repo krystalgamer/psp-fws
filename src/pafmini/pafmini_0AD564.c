@@ -7,7 +7,6 @@ extern Q88S1 *D_001362B8;
 typedef struct Q88R Q88R; struct Q88R { u8 p[10]; u8 b; u8 q[9]; s16 h14; };
 extern u8 D_00136CDE[];
 extern void func_000D1508(void);
-extern void func_000D16AC_v100(s16) __asm__("func_000D16AC");
 
 typedef struct Q88X Q88X; struct Q88X { s32 a, b, c; };
 typedef struct Q88Z4 Q88Z4; struct Q88Z4 { u8 p[4]; u8 a; };
@@ -23,7 +22,6 @@ extern void func_000D1A24(void);
 
 extern u16 D_001360C4;
 extern void func_000D1A24(void);
-extern void func_000D1904_v100(s16) __asm__("func_000D1904");
 
 typedef struct Q88U Q88U; struct Q88U { s16 p[5]; s16 a; };
 extern s16 D_0013808C[];
@@ -423,7 +421,7 @@ void func_000D1508(void) {
     }
 }
 
-void func_000D16AC_v100(s16 a) {
+void func_000D16AC(s16 a) {
     func_000D1508();
     if (D_00136108 == 1 && D_001360D2 != 3) {
         D_001360D2 = 3;
@@ -462,7 +460,7 @@ end:
     func_000B36C8();
 }
 
-void func_000D1904_v100(s16 a) {
+void func_000D1904(s16 a) {
     if (D_001360D2 != 8) {
         func_000D1E2C(0);
         func_000B6E30();

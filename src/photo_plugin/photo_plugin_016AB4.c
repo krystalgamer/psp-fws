@@ -15,7 +15,7 @@ Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
 }
 
 // symbol: func_00009658
-void PhArrDestroy(Arr_0000970C *a) {
+void func_00009658(Arr_0000970C *a) {
     typedef void *T;
     T *d = (T *) a->data;
 

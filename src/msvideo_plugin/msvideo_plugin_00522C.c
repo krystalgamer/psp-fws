@@ -4,9 +4,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-#if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
-#endif
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -9306,7 +9303,6 @@ extern "C" void func_000216C0(void *);
 extern "C" void func_0002F27C(void *);
 extern "C" void func_00025874(void *);
 extern "C" void func_00024B90(void *);
-extern "C" void _ZN14Class_000644E8C1Ev(void *);
 
 struct Obj126FC {
     void *vt0;
@@ -9334,8 +9330,8 @@ extern "C" void func_000126FC(Obj126FC *a0) {
     func_0002F27C(a0->m29C);
     func_00025874(a0->m418);
     func_00024B90(a0->m558);
-    _ZN14Class_00065060C1Ev((s32)a0->m770);
-    _ZN14Class_000644E8C1Ev(a0->m7B0);
+    new (a0->m770) Class_00065060();
+    new (a0->m7B0) Class_000644E8();
 }
 
 extern "C" void func_000127A0(Obj126FC *a0) {
@@ -9349,8 +9345,8 @@ extern "C" void func_000127A0(Obj126FC *a0) {
     func_0002F27C(a0->m29C);
     func_00025874(a0->m418);
     func_00024B90(a0->m558);
-    _ZN14Class_00065060C1Ev((s32)a0->m770);
-    _ZN14Class_000644E8C1Ev(a0->m7B0);
+    new (a0->m770) Class_00065060();
+    new (a0->m7B0) Class_000644E8();
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000126FC);
@@ -9390,14 +9386,14 @@ static inline __attribute__((always_inline)) void dtor47548_body(Obj47548 *a0) {
     a0->vt3C = vt + 0x2A8;
     if (a0->unk76C != 0) delete a0->unk76C;
     if (a0->unk7AC != 0) delete a0->unk7AC;
-    _ZN14Class_000644E8D1Ev((s32)a0->m7B0);
-    _ZN14Class_00065060D1Ev(a0->m770);
-    _ZN14Class_00064D88D1Ev((s32)a0->m558);
-    _ZN14Class_00048EB0D1Ev((s32)a0->m418);
-    _ZN14Class_00048EF0D1Ev((s32)a0->m29C);
-    _ZN14Class_00064B30D1Ev((s32)a0->m200);
-    _ZN14Class_00048C70D1Ev((s32)a0->m178);
-    _ZN14Class_00064AA0D1Ev((s32)a0->m40);
+    ((Class_000644E8 *)a0->m7B0)->Class_000644E8::~Class_000644E8();
+    ((Class_00065060 *)a0->m770)->Class_00065060::~Class_00065060();
+    ((Class_00064D88 *)a0->m558)->Class_00064D88::~Class_00064D88();
+    ((Class_00048EB0 *)a0->m418)->Class_00048EB0::~Class_00048EB0();
+    ((Class_00048EF0 *)a0->m29C)->Class_00048EF0::~Class_00048EF0();
+    ((Class_00064B30 *)a0->m200)->Class_00064B30::~Class_00064B30();
+    ((Class_00048C70 *)a0->m178)->Class_00048C70::~Class_00048C70();
+    ((Class_00064AA0 *)a0->m40)->Class_00064AA0::~Class_00064AA0();
     _ZN14Class_00064420D2Ev(&a0->vt3C);
     a0->vt38 = &D_00063588;
     _ZN14Class_00064400D2Ev((s32)a0);
@@ -9500,7 +9496,6 @@ struct ObjF7D4 {
     char f9A0[0x100];
 };
 
-extern "C" void _ZN14Class_000644E8C1EPKc(void *, const char *);
 extern "C" void func_00027118(void *);
 extern "C" void func_0002797C(void *);
 
@@ -9515,8 +9510,8 @@ static inline __attribute__((always_inline)) void ctor47548_path(ObjF7D4 *a0, co
     func_0002F27C(&a0->m29C);
     func_00025874(&a0->m418);
     func_00024B90(&a0->m558);
-    _ZN14Class_00065060C1Ev((s32) a0->m770);
-    _ZN14Class_000644E8C1EPKc(a0->m7B0, D_00062F08);
+    new (a0->m770) Class_00065060();
+    new (a0->m7B0) Class_000644E8(D_00062F08);
 
     a0->f95C = 0;
     a0->f7B8 = 0;

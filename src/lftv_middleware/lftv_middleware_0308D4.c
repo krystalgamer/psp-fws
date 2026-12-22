@@ -1,9 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 */
 
-#if FW_VERSION == 352
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
-#endif
 
 #include "common.h"
 #include "lftv_middleware_decls.h"

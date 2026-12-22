@@ -7,6 +7,9 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#if FW_VERSION >= 350
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
 #pragma interface
 extern "C" {
 #endif
@@ -5508,9 +5511,6 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 _ZN14Class_00047548D0Ev(s32 arg0);
 s32 _ZN14Class_00047548D1Ev(s32 arg0);
 s32 _ZN14Class_00048C70D0Ev(s32);
-s32 _ZN14Class_00048C70D1Ev(s32);
-s32 _ZN14Class_00048EB0D1Ev(s32);
-M2C_UNK _ZN14Class_00048EF0D1Ev(s32);
 M2C_UNK _ZN14Class_00049058D0Ev(s32);
 #if FW_VERSION == 100
 #endif
@@ -5532,22 +5532,16 @@ void _ZN14Class_00063EB0D0Ev(s32 arg0, s32 arg1, s32 arg2);
 #endif
 s32 _ZN14Class_00064400C2Eii(s32 arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_00064400D2Ev(s32);
-s32 _ZN14Class_000644E8D1Ev(s32 arg0);
 s32 _ZN14Class_000644E8D2Ev(s32 arg0);
 void _ZN14Class_00064670D1Ev(s32 **arg0);
 void _ZN14Class_00064930C1Ev(void *arg0);
 void _ZN14Class_00064930D1Ev(s32 **arg0);
-M2C_UNK _ZN14Class_00064AA0D1Ev(s32);
-s32 _ZN14Class_00064B30D1Ev(s32);
 s32 _ZN14Class_00064BB8D0Ev(s32);
 M2C_UNK _ZN14Class_00064C40D0Ev(s32);
 s32 _ZN14Class_00064CE0D0Ev(s32);
 s32 _ZN14Class_00064D88D0Ev(s32);
-s32 _ZN14Class_00064D88D1Ev(s32);
 M2C_UNK _ZN14Class_00064E08D0Ev(s32);
 M2C_UNK _ZN14Class_00065000D0Ev(s32);
-void _ZN14Class_00065060C1Ev(s32 arg0);
-void _ZN14Class_00065060D1Ev(void *arg0);
 M2C_UNK _ZN16Class_00049058_2D0Ev(s32);
 M2C_UNK _ZN16Class_00064AA0_2D0Ev(s32);
 M2C_UNK _ZN16Class_00064AA0_3D0Ev(s32);
@@ -6280,7 +6274,11 @@ M2C_UNK func_0001626C(s32);
 s32 func_00016300(s32 arg0);
 s32 func_00016320(s32 arg0);
 s32 func_00016340(struct Unk_func_00016340_0 *arg0);
+#if FW_VERSION == 100
+s32 func_0001636C(s32 a0, u32 a1, s32 a2, s32 a3);
+#else
 M2C_UNK func_0001636C(s32);
+#endif
 void func_000163A0(s32 a);
 void func_000163D0(struct Unk_func_000163D0_0 *arg0, M2C_UNK arg1);
 void func_000163EC(s32, s32);
@@ -6293,10 +6291,18 @@ void func_00016470(s32 arg0);
 void func_0001648C(s32 arg0);
 M2C_UNK func_000164A8(s32);
 void func_000164D0(s32 *a, s32 b);
+#if FW_VERSION == 100
+s32 func_00016574(s32 arg0, s32 arg1);
+#else
 M2C_UNK func_00016574(s32);
+#endif
 M2C_UNK func_000165A4(s32);
 M2C_UNK func_000166AC(s32);
+#if FW_VERSION == 100
+s32 func_00016724(s32 a0, s32 *a1);
+#else
 M2C_UNK func_00016724(s32);
+#endif
 s32 func_0001676C(void);
 s32 func_00016774(struct Unk_func_00016774_0 *arg0, s32 *arg1);
 s32 func_000167B4(void);
@@ -6326,8 +6332,16 @@ void func_00016AE0(s32 *a, s32 b);
 M2C_UNK func_00016AE4(s32);
 M2C_UNK func_00016B7C(s32);
 M2C_UNK func_00016C14(s32);
+#if FW_VERSION == 100
+s32 func_00016D1C(s32 a0, void *a1, u32 a2);
+#else
 M2C_UNK func_00016D1C(s32);
+#endif
+#if FW_VERSION == 100
+s32 func_00016D60(s32 a0, void *a1, s32 *a2);
+#else
 M2C_UNK func_00016D60(s32);
+#endif
 u8 func_00016DB4(struct Unk_func_00016DB4_0 *arg0);
 M2C_UNK func_00016DBC(s32);
 void func_00016E14(void *arg0);
@@ -6529,12 +6543,20 @@ void func_00019D8C(s32 **arg0);
 void *func_00019DB8(s32 arg0, s32 arg1);
 s32 func_00019E2C(s32 arg0);
 void func_0001A17C(void);
+#if FW_VERSION == 100
+void func_0001A184(s32 a0);
+#else
 void func_0001A184(void);
+#endif
 void func_0001A1C4(void *arg0);
 void func_0001A3A0(s32);
 void func_0001A454(s32);
 void func_0001A504(struct Unk_func_0001A504_0 *arg0);
+#if FW_VERSION == 100
+void func_0001A888(void *a0, u32 a1);
+#else
 void func_0001A888(void *, s32);
+#endif
 void func_0001AA28(void *arg0);
 void func_0001AB14(s32, s32, void *, M2C_UNK);
 void func_0001AC04(s32, s32, M2C_UNK, M2C_UNK);
@@ -7138,7 +7160,11 @@ void func_0002D6E4(s32 arg0);
 void func_0002D700(s32 arg0);
 s32 func_0002D71C(void);
 s16 func_0002D940(void *arg0);
+#if FW_VERSION == 100
+s32 func_0002D964(s32 a0, s32 *a1);
+#else
 s32 func_0002D964(s32);
+#endif
 s32 func_0002D9B4(s32 arg0);
 s32 func_0002D9E4(void *arg0);
 s32 func_0002D9EC(void *arg0);
@@ -7177,9 +7203,17 @@ s32 func_0002E5DC(s32);
 void func_0002E62C(void *arg0);
 s32 func_0002E820(s32);
 s32 func_0002E878(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_0002EAE4(u16 *a0, s32 a1);
+#else
 s32 func_0002EAE4(s32);
+#endif
 M2C_UNK func_0002EE78(s32);
+#if FW_VERSION == 100
+s32 func_0002EF90(s32 *a0, s32 *a1);
+#else
 s32 func_0002EF90(s32);
+#endif
 void func_0002F100(struct Unk_func_0002F100_0 *arg0);
 void func_0002F1FC(s32 arg0);
 void func_0002F218(s32 arg0);
@@ -7430,7 +7464,11 @@ s32 func_0003AF34(void **arg0, u16 *arg1);
 s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2);
 s32 func_0003AFC4(s32);
 s32 func_0003B020(s32);
+#if FW_VERSION == 100
+s32 func_0003B13C(s32 a0, s32 a1, u32 *a2);
+#else
 s32 func_0003B13C(s32);
+#endif
 #if !defined(MSVIDEO_3B180_IMPL)
 s32 func_0003B180(s32);
 #endif
@@ -7458,8 +7496,16 @@ s32 func_0003BAD0(s32, s32, s32, s32);
 void func_0003BB58(s32 arg0);
 s32 func_0003BB74(s32);
 s32 func_0003BCD8(struct Unk_func_00039A48_0 *arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_0003C088(s32 *a0, u32 a1, s32 *out);
+#else
 s32 func_0003C088(s32);
+#endif
+#if FW_VERSION == 100
+s32 func_0003C118(s32 *a0, u32 a1, s32 *out);
+#else
 s32 func_0003C118(s32);
+#endif
 s32 func_0003C1B8(void **arg0, s32 *arg1);
 s32 func_0003C1EC(s32, s32);
 s32 func_0003C284(s32, s32);
@@ -7904,8 +7950,6 @@ s32 sce_paf_private_wcslen(s32);
 #endif
 
 #if defined(__cplusplus) && FW_VERSION < 150
-s32 * func_0002674C_a(...) __asm__("func_0002674C");
-s32 * func_00025CC4_a(...) __asm__("func_00025CC4");
 #endif
 
 extern "C" void func_0000D8B0(s32, s32);
