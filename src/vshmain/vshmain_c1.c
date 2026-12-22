@@ -77,8 +77,8 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 }
 
 void func_00005ED8(s32 arg0) {
-    if (M2C_FIELD(D_0003089C, s32 *, 0xC) == 0) {
-        if (M2C_FIELD(D_0003089C, s32 *, 0x14) == 0) {
+    if (((VshMainObj *)D_0003089C)->unk0C.s == 0) {
+        if (((VshMainObj *)D_0003089C)->unk14 == 0) {
             if (D_0003089C->unk55 == 0) {
 
             } else {
@@ -146,7 +146,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 }
 
 void func_000060CC(s32 arg0, void *arg1) {
-    func_0000C128(D_0003089C, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), 0);
+    func_0000C128(D_0003089C, ((VshMainObj *)arg1)->unk0C.s, ((VshMainObj *)arg1)->unk10, 0);
 }
 
 void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
@@ -239,8 +239,8 @@ void func_000061D4(u32 mode) {
 void func_00006300(s32 arg0, void *arg1) {
     s32 temp_s0;
 
-    if ((D_0003089C->unk56 == 0) && (M2C_FIELD(arg1, s32 *, 0x10) >= 0)) {
-        if (M2C_FIELD(D_0003089C, s32 *, 0x60) == 0) {
+    if ((D_0003089C->unk56 == 0) && (((VshMainObj *)arg1)->unk10 >= 0)) {
+        if (((VshMainObj *)D_0003089C)->unk60 == 0) {
 
         } else {
             temp_s0 = func_000163A0(D_0003089C);
@@ -290,8 +290,8 @@ void func_00006378(s32 kind, s32 arg) {
 }
 
 void func_0000FDFC(void) {
-    M2C_FIELD(D_0003089C, s32 *, 0x4C) = 1;
-    func_00006654(M2C_FIELD(D_0003089C, s32 *, 0x120), M2C_FIELD(D_0003089C, s32 *, 0x124));
+    ((VshMainObj *)D_0003089C)->unk4C = 1;
+    func_00006654(((VshMainObj *)D_0003089C)->unk120, ((VshMainObj *)D_0003089C)->unk124);
 }
 
 void func_00006530(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
@@ -762,7 +762,7 @@ void func_000074EC(const char *arg0) {
 }
 
 void func_00007554(s32 arg0, void *arg1) {
-    if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (M2C_FIELD(arg1, s32 *, 0x10) >= 0)) {
+    if (!(((u32) ((VshMainObj *)arg1)->unk08.u >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (((VshMainObj *)arg1)->unk10 >= 0)) {
         if (func_00015A70((s32) D_0003089C) == 0) {
 
         } else {
@@ -1305,7 +1305,7 @@ extern "C" void func_0000840C(s32 mode) {
 }
 
 s32 func_00013780(void) {
-    return M2C_FIELD(D_0003089C, s32 *, (0x48 + LAYOUT_150_P12));
+    return ((VshMainVer150_48 *)D_0003089C)->unk48;
 }
 
 #if FW_VERSION == 100

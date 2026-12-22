@@ -153,6 +153,212 @@ struct D_00030398_s {
 #define LAYOUT_330_P4 0
 #endif
 
+typedef struct VshList {
+    void *head;
+    s32 count;
+} VshList;
+
+typedef struct VshMainVt {
+    u8 pad0[0x4];
+    M2C_UNK (*fn04)(M2C_UNK *);
+    M2C_UNK (*fn08)(M2C_UNK);
+    u8 padC[0x10];
+    s32 (*fn1C)();
+    u8 pad20[0x14];
+    M2C_UNK (*fn34)(M2C_UNK);
+    u8 pad38[0x20];
+    s32 (*fn58)();
+    u8 pad5C[0x10];
+    M2C_UNK (*fn6C)(void **, M2C_UNK, s32);
+    M2C_UNK (*fn70)(void **, M2C_UNK, M2C_UNK);
+    s32 (*fn74)();
+    s32 (*fn78)();
+    u8 pad7C[0x30];
+    M2C_UNK (*fnAC)(void **, s32 *, M2C_UNK);
+    M2C_UNK (*fnB0)(void **, s32 *, M2C_UNK);
+} VshMainVt;
+
+typedef struct VshMainObj {
+    union { s32 s; void *p; M2C_UNK *u; } unk00;
+    union { s32 s; void *p; void **pp; } unk04;
+    union { s32 s; u32 u; } unk08;
+    union { s32 s; M2C_UNK *u; } unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x4];
+    s32 unk2C;
+    u8 pad30[0x1C];
+    s32 unk4C;
+    u8 pad50[0x8];
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    u8 pad68[0x8];
+    s32 unk70;
+    u8 pad74[0x4];
+    s32 unk78;
+    s32 unk7C;
+    s32 unk80;
+    s32 unk84;
+    s32 unk88;
+    u8 pad8C[0x4];
+    s32 unk90;
+    u8 pad94[0x14];
+    s32 unkA8;
+    u8 padAC[0x10];
+    void *unkBC;
+    s32 unkC0;
+    s32 unkC4;
+    s32 unkC8;
+    s32 unkCC;
+    u8 padD0[0x4];
+    s32 unkD4;
+    s32 unkD8;
+    u8 padDC[0x4];
+    s32 unkE0;
+    s32 unkE4;
+    s32 unkE8;
+    u8 padEC[0x34];
+    s32 unk120;
+    s32 unk124;
+    u8 pad128[0x210];
+    s32 unk338;
+    u8 pad33C[0x178];
+    void *unk4B4;
+    void *unk4B8;
+    void *unk4BC;
+    u8 pad4C0[0x7C];
+    s32 unk53C;
+    u8 pad540[0xC];
+    s32 unk54C;
+    s32 unk550;
+    u8 pad554[0x38C];
+    void *unk8E0;
+    u8 pad8E4[0x10];
+    void *unk8F4;
+    u8 pad8F8[0x80];
+    void *unk978;
+    u8 pad97C[0x14];
+    s32 *unk990;
+} VshMainObj;
+
+typedef struct VshMainBytes {
+    u8 pad0[0x1D];
+    s8 s1D;
+    u8 pad1E[0x12];
+    u8 u30;
+    u8 pad31[0x23];
+    u8 u54;
+    u8 pad55[0x1F];
+    s8 s74;
+    u8 pad75[0x60];
+    u8 uD5;
+    u8 padD6[0x48];
+    s8 s11E;
+    u8 pad11F[0xDE];
+    s8 s1FD;
+    s8 s1FE;
+} VshMainBytes;
+
+typedef struct VshMainVer150 {
+    u8 pad0[0x2C + LAYOUT_150_P4];
+    u8 unk2C;
+    u8 pad2D[0x63];
+    s32 unk90; s32 unk94; s32 unk98; s32 unk9C;
+    s32 unkA0; s32 unkA4; s32 unkA8; s32 unkAC;
+    s32 unkB0; s32 unkB4; s32 unkB8; s32 unkBC;
+    s32 unkC0; s32 unkC4; s32 unkC8; s32 unkCC;
+    s32 unkD0; s32 unkD4; s32 unkD8; s32 unkDC;
+    s32 unkE0; s32 unkE4;
+} VshMainVer150;
+
+typedef struct VshMainVer150_48 {
+    u8 pad0[0x48 + LAYOUT_150_P12];
+    s32 unk48;
+} VshMainVer150_48;
+
+typedef struct VshMainVer152 {
+    u8 pad0[0x65 + LAYOUT_152_P4];
+    u8 unk65;
+    u8 pad66[0x2C2];
+    void *unk328;
+    u8 pad32C[8];
+    s32 unk334;
+    void *unk338;
+    u8 pad33C[0x50];
+    s32 unk38C;
+    s32 unk390;
+} VshMainVer152;
+
+typedef struct VshMainVer150_70 {
+    u8 pad0[0x70 + LAYOUT_150_P56 + LAYOUT_152_P4];
+    void *unk70;
+} VshMainVer150_70;
+
+typedef struct VshMainVer150_C0 {
+    u8 pad0[0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4];
+    s32 unkC0;
+} VshMainVer150_C0;
+
+typedef struct VshMainVer270A {
+    u8 pad0[0x11C + LAYOUT_270_P4 + LAYOUT_271_P4 + LAYOUT_300_P1060 + LAYOUT_310_P20 + LAYOUT_330_P132];
+    void *unk11C;
+    void *unk120;
+    u8 pad124[0x3A8];
+    union { s32 s; void *p; } unk4CC;
+} VshMainVer270A;
+
+typedef struct VshMainVer310 {
+    u8 pad0[0x130 + LAYOUT_310_P20 + LAYOUT_330_M4];
+    s32 unk130;
+    u8 pad134[0x408];
+    s32 unk53C;
+} VshMainVer310;
+
+typedef struct VshMainVer270B {
+    u8 pad0[0x88 + LAYOUT_270_P4 + LAYOUT_271_P4 + LAYOUT_300_P12 + LAYOUT_310_P12 + LAYOUT_330_P4];
+    s32 unk88;
+    s32 unk8C;
+    u8 pad90[0x45];
+    u8 unkD5;
+} VshMainVer270B;
+
+typedef struct VshMainVer260B8 {
+    u8 pad0[0xB8 + LAYOUT_260_P4 + LAYOUT_270_P4 + LAYOUT_271_P4 + LAYOUT_300_P12 + LAYOUT_310_P12 + LAYOUT_330_P4];
+    s32 unkB8;
+} VshMainVer260B8;
+
+typedef struct VshMainVer270C {
+    u8 pad0[0xB4 + LAYOUT_270_P4 + LAYOUT_271_P4 + LAYOUT_300_P12];
+    s32 unkB4;
+    u8 padB8[0xC];
+    s32 unkC4;
+} VshMainVer270C;
+
+typedef struct VshMainVer300AC {
+    u8 pad0[0xAC + LAYOUT_300_P12 + LAYOUT_310_P12];
+    s32 unkAC;
+} VshMainVer300AC;
+
+typedef struct VshMainVer310BC {
+    u8 pad0[0xBC + LAYOUT_310_P12];
+    s32 unkBC;
+} VshMainVer310BC;
+
+typedef struct VshMainVer330D4 {
+    u8 pad0[0xD4 + LAYOUT_330_P4];
+    s32 unkD4;
+    u8 padD8[8];
+    s32 unkE0;
+    s32 unkE4;
+} VshMainVer330D4;
+
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_0000F510) */
 class Rc_0000F510 {

@@ -631,7 +631,7 @@ void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x90);
+    temp_v1 = ((VshMainObj *)arg0)->unk90;
     if ((temp_v1 & 0x100) == 0) {
         if ((temp_v1 & 0x400) == 0) {
             if (temp_v1 & 0x200) {
@@ -1127,7 +1127,7 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4));
+    temp_v0 = ((VshMainVer150_C0 *)arg0)->unkC0;
     if (temp_v0 != 0) {
         var_v1 = ((VmMainC0 *) temp_v0)->GetFlag(arg1);
     }
@@ -1158,7 +1158,7 @@ void func_0000CA04(Unk_D_0003089C *m) {
 }
 
 void func_0000CABC(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
+    if (((VshMainObj *)arg0)->unk70 == 0) {
         func_0000CA04((Unk_D_0003089C *) arg0);
     }
     func_0000CAFC((s32) arg0);
@@ -1356,10 +1356,10 @@ u8 func_0000D5F4(void *arg0) {
     u8 var_v0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, (0x70 + LAYOUT_150_P56 + LAYOUT_152_P4));
+    temp_v1 = ((VshMainVer150_70 *)arg0)->unk70;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, u8 *, (0x2C + LAYOUT_150_P4));
+        var_v0 = ((VshMainVer150 *)temp_v1)->unk2C;
     }
     return var_v0;
 }
@@ -1433,8 +1433,8 @@ s32 func_0000D7C4(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, u8 *, 0x54) != 0) {
-        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xBC), s32 (**)(), 0x1C)() != 0xC;
+    if (((VshMainBytes *)arg0)->u54 != 0) {
+        var_v1 = ((VshMainVt *)((VshMainObj *)arg0)->unkBC)->fn1C() != 0xC;
     }
     return var_v1;
 }
@@ -1443,8 +1443,8 @@ s32 func_0000D804(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, u8 *, 0x54) != 0) {
-        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xBC), s32 (**)(), 0x1C)() != 0xC;
+    if (((VshMainBytes *)arg0)->u54 != 0) {
+        var_v1 = ((VshMainVt *)((VshMainObj *)arg0)->unkBC)->fn1C() != 0xC;
     }
     return var_v1;
 }
@@ -1561,13 +1561,13 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
 #endif
 
 void func_0000DC08(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x11E) = 0;
-    M2C_FIELD(arg0, s8 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    ((VshMainBytes *)arg0)->s11E = 0;
+    ((VshMainBytes *)arg0)->s74 = 0;
+    ((VshMainObj *)arg0)->unk78 = 0;
+    ((VshMainObj *)arg0)->unk7C = 0;
+    ((VshMainObj *)arg0)->unk80 = 0;
+    ((VshMainObj *)arg0)->unk84 = 0;
+    ((VshMainObj *)arg0)->unk88 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DC28);
@@ -1608,11 +1608,11 @@ void func_0000DCC0(Unk_D_0003089C *m) {
 void func_0000DD94(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4));
+    temp_s0 = ((VshMainVer150_C0 *)arg0)->unkC0;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
         operator delete((void *) (temp_s0));
-        M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4)) = 0;
+        ((VshMainVer150_C0 *)arg0)->unkC0 = 0;
     }
 }
 
@@ -1755,7 +1755,7 @@ s32 func_0000E1AC(s32 arg0) {
 // symbol: func_0000E204
 
 template <class T> static inline s32 MiconVal(T *p) {
-    return p != 0 ? M2C_FIELD(p, s32 *, 0x10) : 0;
+    return p != 0 ? ((VshMainObj *)p)->unk10 : 0;
 }
 
 s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
@@ -1792,31 +1792,31 @@ extern "C" void *func_0000E24C(const char **path, s32 *outSize) {
 }
 
 void func_0000E30C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    ((VshMainObj *)arg0)->unk00.s = -1;
+    ((VshMainObj *)arg0)->unk14 = arg1;
     func_0000F360(arg0 + 0x18, 0);
     func_0000F360(arg0 + 0x1C, 0);
     func_0000F360(arg0 + 0x20, 0);
     func_0000EFE0(arg0 + 0x24, 0);
     func_0000F000(arg0 + 0x28, 0);
     func_0001CA20((s32) arg0);
-    M2C_FIELD(arg0, s32 *, 4) = sce_paf_private_memalign(0x10, 0x7F800);
-    M2C_FIELD(arg0, s32 *, 8) = sce_paf_private_memalign(0x10, 0x38400);
-    M2C_FIELD(arg0, s32 *, 0xC) = sce_paf_private_memalign(0x10, 0xB400);
+    ((VshMainObj *)arg0)->unk04.s = sce_paf_private_memalign(0x10, 0x7F800);
+    ((VshMainObj *)arg0)->unk08.s = sce_paf_private_memalign(0x10, 0x38400);
+    ((VshMainObj *)arg0)->unk0C.s = sce_paf_private_memalign(0x10, 0xB400);
 }
 
 void func_0001C6D8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    ((VshMainObj *)arg0)->unk00.s = -1;
+    ((VshMainObj *)arg0)->unk14 = arg1;
     func_0000F360(arg0 + 0x18, 0);
     func_0000F360(arg0 + 0x1C, 0);
     func_0000F360(arg0 + 0x20, 0);
     func_0000EFE0(arg0 + 0x24, 0);
     func_0000F000(arg0 + 0x28, 0);
     func_0001CA20((s32) arg0);
-    M2C_FIELD(arg0, s32 *, 4) = sce_paf_private_memalign(0x10, 0x7F800);
-    M2C_FIELD(arg0, s32 *, 8) = sce_paf_private_memalign(0x10, 0x38400);
-    M2C_FIELD(arg0, s32 *, 0xC) = sce_paf_private_memalign(0x10, 0xB400);
+    ((VshMainObj *)arg0)->unk04.s = sce_paf_private_memalign(0x10, 0x7F800);
+    ((VshMainObj *)arg0)->unk08.s = sce_paf_private_memalign(0x10, 0x38400);
+    ((VshMainObj *)arg0)->unk0C.s = sce_paf_private_memalign(0x10, 0xB400);
 }
 
 #if FW_VERSION == 100

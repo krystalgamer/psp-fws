@@ -274,47 +274,47 @@ PageManager::~PageManager() {
 }
 
 s32 func_00014A3C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((VshMainObj *)arg0)->unk04.s;
 }
 
 s32 func_00014A44(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((VshMainObj *)arg0)->unk08.s;
 }
 
 s32 func_00014A4C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((VshMainObj *)arg0)->unk0C.s;
 }
 
 s32 func_00014A54(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((VshMainObj *)arg0)->unk10;
 }
 
 s32 func_00014A5C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((VshMainObj *)arg0)->unk14;
 }
 
 s32 func_00014A64(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((VshMainObj *)arg0)->unk18;
 }
 
 s32 func_00014A6C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((VshMainObj *)arg0)->unk1C;
 }
 
 void func_00023E78(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 
 void func_00014A98(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00014AB4(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00014AD0(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((VshMainObj *)arg0)->unk04.s))->paf::View::PageRoot((char const*) (arg1));
 }
 
 /* a zero word before the vtable (its offset-to-top word follows) */
