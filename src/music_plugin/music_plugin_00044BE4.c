@@ -786,7 +786,7 @@ extern "C" s32 func_0004681C(void *self_, const char *path) {
         func_0002DC98((s32) &self->lock);
         return 0x11;
     }
-    if (func_000477E0((s32) self->unk6C, &a, &b) == 0) {
+    if (func_000477E0((MusicDec477E0 *) self->unk6C, &a, &b) == 0) {
         func_000475BC((s32) self->unk6C);
         func_0002DC98((s32) &self->lock);
         return b;
@@ -860,7 +860,7 @@ extern "C" s32 func_00046AB4(char *arg0) {
         return -1;
     }
     s32 tmp = -1;
-    if (func_000477E0(*(s32 *)(arg0 + 0x68), (s32 *)(arg0 + 0x54), &tmp) == 0) {
+    if (func_000477E0(*(MusicDec477E0 **)(arg0 + 0x68), (s32 *)(arg0 + 0x54), &tmp) == 0) {
         func_000475BC(*(s32 *)(arg0 + 0x6C));
         func_0002DC98((s32)(arg0 + 0x14));
         return -1;
@@ -991,7 +991,7 @@ extern "C" s32 func_00046C64(Self46C64 *self, Out46C64 *out) {
     s32 ok;
 
     if (self->curTime < 0.0f) {
-        if (func_000477E0((s32)self->reader, &self->duration, &err) == 0) {
+        if (func_000477E0((MusicDec477E0 *)self->reader, &self->duration, &err) == 0) {
             return err;
         }
         if (self->duration < 0) {

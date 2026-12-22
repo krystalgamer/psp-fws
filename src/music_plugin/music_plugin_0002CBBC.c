@@ -124,24 +124,24 @@ u8 func_0002CF84(void *arg0, s32 arg1) {
 
 s32 func_0002CFB4(MusicMainObj *arg0, s32 arg1) {
     s32 var_v1;
-    void *temp_v0;
+    const u8 *temp_v0;
 
     var_v1 = 0;
     if ((arg1 >= 0) && (arg0->unk14 >= (arg1 + 2))) {
-        temp_v0 = arg0->unk0C + arg1;
-        var_v1 = (M2C_FIELD(temp_v0, u8 *, 0) << 8) | M2C_FIELD(temp_v0, u8 *, 1);
+        temp_v0 = (const u8 *) (arg0->unk0C + arg1);
+        var_v1 = (temp_v0[0] << 8) | temp_v0[1];
     }
     return var_v1;
 }
 
 s32 func_0002CFF0(MusicMainObj *arg0, s32 arg1) {
     s32 var_a2;
-    void *temp_v1;
+    const u8 *temp_v1;
 
     var_a2 = 0;
     if ((arg1 >= 0) && (arg0->unk14 >= (arg1 + 4))) {
-        temp_v1 = arg0->unk0C + arg1;
-        var_a2 = (M2C_FIELD(temp_v1, u8 *, 0) << 0x18) | (M2C_FIELD(temp_v1, u8 *, 1) << 0x10) | (M2C_FIELD(temp_v1, u8 *, 2) << 8) | M2C_FIELD(temp_v1, u8 *, 3);
+        temp_v1 = (const u8 *) (arg0->unk0C + arg1);
+        var_a2 = (temp_v1[0] << 0x18) | (temp_v1[1] << 0x10) | (temp_v1[2] << 8) | temp_v1[3];
     }
     return var_a2;
 }

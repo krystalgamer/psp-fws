@@ -16,7 +16,7 @@ s32 func_00040640(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0004CFF8((void *)(arg0 + 8)) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
         *arg3 = 0x1005;
     } else {
         var_v1 = 1;
@@ -31,7 +31,7 @@ s32 func_000406EC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0004CFF8((void *)(arg0 + 8)) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
         *arg3 = 0x1005;
     } else {
         var_v1 = func_00049E98(arg0 + 0x40DC, arg1, arg2, arg3);
@@ -43,7 +43,7 @@ s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0004CFF8((void *)(arg0 + 8)) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
         *arg4 = 0x1005;
     } else {
         var_v1 = func_0004A3A8(arg0 + 0x40DC, arg1, arg2, arg3, arg4);
@@ -55,11 +55,11 @@ s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 #if FW_VERSION == 100
 extern "C" s32 func_00040804(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 r;
-    if (func_0004CFF8((void *)(arg0 + 8)) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
         r = 0;
         *arg2 = 0x1005;
     } else {
-        s32 v = func_0004D008((void *)(arg0 + 8));
+        s32 v = func_0004D008((MusicIoBuf4000 *)(arg0 + 8));
         r = 1;
         if (v >= 0) {
             *arg1 = v;
@@ -124,7 +124,7 @@ extern "C" s32 func_00040878(s32 a0, s32 a1, s32 a2) {
     Obj40878 *self = (Obj40878 *) a0;
     u32 *out = (u32 *) a1;
     s32 *err = (s32 *) a2;
-    if (!func_0004CFF8(self->f08)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->f08)) {
         *err = 0x1005;
         return 0;
     }
@@ -183,7 +183,7 @@ extern "C" s32 func_00040B88(int self_, int out_, int err_) {
     Obj_40B88 *self = (Obj_40B88 *)self_;
     u16 *out = (u16 *)out_;
     s32 *err = (s32 *)err_;
-    if (!func_0004CFF8((void *)self->f08)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->f08)) {
         *err = 0x1005;
         return 0;
     }
@@ -219,7 +219,7 @@ extern "C" s32 func_00040C64(s32 self_, s32 out_, s32 err_) {
     Obj40C64 *self = (Obj40C64 *) self_;
     u32 *out = (u32 *) out_;
     s32 *err = (s32 *) err_;
-    if (!func_0004CFF8(self->f08)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->f08)) {
         *err = 0x1005;
         return 0;
     }
@@ -284,7 +284,7 @@ extern "C" s32 func_00040F30(s32 self_, s32 outVal_, s32 outErr_) {
     Self40F30 *self = (Self40F30 *) self_;
     u32 *outVal = (u32 *) outVal_;
     s32 *outErr = (s32 *) outErr_;
-    if (func_0004CFF8(self->sub8) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)self->sub8) == 0) {
         *outErr = 0x1005;
         return 0;
     }
@@ -326,7 +326,7 @@ extern "C" s32 func_000410C8(s32 self_, s32 outVal_, s32 outErr_) {
     Self40F30 *self = (Self40F30 *) self_;
     u32 *outVal = (u32 *) outVal_;
     s32 *outErr = (s32 *) outErr_;
-    if (func_0004CFF8(self->sub8) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)self->sub8) == 0) {
         *outErr = 0x1005;
         return 0;
     }
@@ -386,7 +386,7 @@ extern "C" s32 func_00041260(s32 a0, s32 a1) {
     if (*(s32 *)func_00048D58((s32)(self + 0x406C)) == 1) {
         offset += 0x80;
     }
-    *(s32 *)(self + 0x4180) = func_0004D008(self + 8) - offset;
+    *(s32 *)(self + 0x4180) = func_0004D008((MusicIoBuf4000 *)(self + 8)) - offset;
     return 1;
 }
 #else

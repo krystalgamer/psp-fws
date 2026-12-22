@@ -17,7 +17,7 @@ struct Id3Obj49000 {
 };
 extern "C" {
 s32 func_00048D60(void *, s32 *);
-s32 func_0004D008(void *);
+s32 func_0004D008(MusicIoBuf4000 *);
 void *func_0004D020(void *, s32, s32, s32, s32 *);
 s32 func_000491E8(Id3Obj49000 *, Id3Out49000 *, s32 *);
 }
@@ -72,7 +72,7 @@ extern "C" s32 func_00049000(Id3Obj49000 *self, s32 tag, Id3Out49000 *out, s32 *
     if (out->size < maxLen + 2) {
         maxLen = out->size - 2;
     }
-    s32 pos = func_0004D008(self->f04) + off - 0x80;
+    s32 pos = func_0004D008((MusicIoBuf4000 *)self->f04) + off - 0x80;
     if (pos < 0) {
         *outErr = 0x1006;
         return 0;

@@ -5,24 +5,24 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_0004CFC8(s32 arg0) {
+s32 func_0004CFC8(MusicIoBuf4000 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = sceIoClose(M2C_FIELD(arg0, s32 *, 0x405C));
-    M2C_FIELD(arg0, s32 *, 0x405C) = -1;
+    temp_v0 = sceIoClose(arg0->fd);
+    arg0->fd = -1;
     return temp_v0;
 }
 
-u32 func_0004CFF8(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x405C) >> 0x1F;
+u32 func_0004CFF8(MusicIoBuf4000 *arg0) {
+    return (u32) ~arg0->fd >> 0x1F;
 }
 
-s32 func_0004D008(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4060);
+s32 func_0004D008(MusicIoBuf4000 *arg0) {
+    return arg0->unk4060;
 }
 
-s32 func_0004D010(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4048);
+s32 func_0004D010(MusicIoBuf4000 *arg0) {
+    return arg0->unk4048;
 }
 
 s32 func_0004D018(s32 arg0) {

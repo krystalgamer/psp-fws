@@ -1801,7 +1801,7 @@ s32 func_00040608(s32 arg0) {
 }
 
 void func_00040624(s32 arg0) {
-    func_0004CFC8(arg0 + 8);
+    func_0004CFC8((MusicIoBuf4000 *)(arg0 + 8));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00040640);

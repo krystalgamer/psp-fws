@@ -9,6 +9,6 @@ s32 func_0004DA5C(s32 arg0) {
 }
 
 void func_0004DA78(s32 arg0) {
-    func_0004CFC8(arg0 + 0x14);
+    func_0004CFC8((MusicIoBuf4000 *)(arg0 + 0x14));
 }
 #endif

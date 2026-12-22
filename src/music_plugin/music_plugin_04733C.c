@@ -64,7 +64,7 @@ void func_000475A0(s32 arg0) {
 #endif
 
 void func_000475BC(s32 arg0) {
-    func_0005629C(arg0 + 4);
+    func_0005629C((MusicIoBuf8000 *)(arg0 + 4));
 }
 
 void func_000475D8(s32 arg0) {

@@ -25,12 +25,12 @@ extern "C" s32 func_000491E8(Src491E8 *arg0, StrBuf491E8 *arg1, s32 *arg2) {
         *arg2 = -1;
         return 0;
     }
-    n = func_0004D008(arg0->unk4) - 1;
+    n = func_0004D008((MusicIoBuf4000 *)arg0->unk4) - 1;
     if (n < 0) {
         *arg2 = 0x1006;
         return 0;
     }
-    q = (u8 *)func_0004D020(arg0->unk4, func_0004D008(arg0->unk4) - 1, 1, 0, arg2);
+    q = (u8 *)func_0004D020(arg0->unk4, func_0004D008((MusicIoBuf4000 *)arg0->unk4) - 1, 1, 0, arg2);
     if (q == 0)
         return 0;
     s = (char *)func_000492F0(*q);

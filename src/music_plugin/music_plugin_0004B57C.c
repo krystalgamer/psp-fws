@@ -261,16 +261,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CF60);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CFC8);
 
-u32 func_0004CFF8(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x405C) >> 0x1F;
+u32 func_0004CFF8(MusicIoBuf4000 *arg0) {
+    return (u32) ~arg0->fd >> 0x1F;
 }
 
-s32 func_0004D008(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4060);
+s32 func_0004D008(MusicIoBuf4000 *arg0) {
+    return arg0->unk4060;
 }
 
-s32 func_0004D010(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4048);
+s32 func_0004D010(MusicIoBuf4000 *arg0) {
+    return arg0->unk4048;
 }
 
 s32 func_0004D018(s32 arg0) {
@@ -300,6 +300,6 @@ void func_0004DA5C(s32 arg0) {
 }
 
 void func_0004DA78(s32 arg0) {
-    func_0004CFC8(arg0 + 0x14);
+    func_0004CFC8((MusicIoBuf4000 *)(arg0 + 0x14));
 }
 #endif

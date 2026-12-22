@@ -5,6 +5,37 @@
 #include "m2c_macros.h"
 #include "music_common.h"
 
+typedef struct MusicDec477E0 {
+    u8 pad0[0x804C];
+    s32 unk804C;
+    u8 pad8050[0x10];
+    float unk8060;
+    s32 unk8064;
+    s32 unk8068;
+} MusicDec477E0;
+
+typedef struct MusicIoBuf4000 {
+    u8 pad0[0x4048];
+    s32 unk4048;
+    u8 pad404C[0x10];
+    s32 fd;
+    s32 unk4060;
+} MusicIoBuf4000;
+
+typedef struct MusicIoBuf8000 {
+    u8 pad0[0x8004];
+    s32 unk8004;
+    u8 pad8008[0x10];
+    s32 fd;
+    s32 unk801C;
+} MusicIoBuf8000;
+
+typedef struct MusicTagHdr30 {
+    u8 pad0[0x30];
+    s32 unk30;
+    s32 unk34;
+} MusicTagHdr30;
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -86,6 +117,12 @@ public:
     void SetOtherLabelAlpha(float, float, float);
     void UpdateItem(int);
     void UpdateItems();
+#if FW_VERSION == 100
+    s32 itemCount;
+    s32 unk334;
+    s32 unk338;
+    s32 curIndex;
+#endif
 };
 }
 #endif
@@ -6108,11 +6145,11 @@ void func_000475A0(s32 arg0);
 void func_000475BC(s32 arg0);
 void func_000475D8(s32 arg0);
 s32 func_000476D8(s32, s32);
-s32 func_000477E0(s32 arg0, s32 *arg1, s32 *arg2);
-s32 func_00047858(s32 arg0, f32 *arg1, s32 *arg2);
+s32 func_000477E0(MusicDec477E0 *arg0, s32 *arg1, s32 *arg2);
+s32 func_00047858(MusicDec477E0 *arg0, f32 *arg1, s32 *arg2);
 void func_000478CC(s32 arg0, s32 arg1, s32 arg2);
-void func_000478F0(void *arg0, s32 arg1, s32 arg2);
-void func_00047928(void *arg0, s32 arg1, s32 arg2);
+void func_000478F0(MusicDec477E0 *arg0, s32 arg1, s32 arg2);
+void func_00047928(MusicDec477E0 *arg0, s32 arg1, s32 arg2);
 s32 func_00047A00(s32, s32, s32, s32);
 s32 func_00047B98(s32, s32);
 s32 func_00047C28(s32);
@@ -6368,10 +6405,10 @@ void func_0004CED4(M2C_UNK **arg0);
 void func_0004CEFC(M2C_UNK **arg0);
 void func_0004CF24(s32 **arg0);
 s32 func_0004CF60(s32);
-s32 func_0004CFC8(s32 arg0);
-u32 func_0004CFF8(void *arg0);
-s32 func_0004D008(void *arg0);
-s32 func_0004D010(void *arg0);
+s32 func_0004CFC8(MusicIoBuf4000 *arg0);
+u32 func_0004CFF8(MusicIoBuf4000 *arg0);
+s32 func_0004D008(MusicIoBuf4000 *arg0);
+s32 func_0004D010(MusicIoBuf4000 *arg0);
 s32 func_0004D018(s32 arg0);
 s32 func_0004D8FC(s32);
 s32 func_0004D9A8(s32);
@@ -6536,10 +6573,10 @@ void func_00056160(s32 arg0);
 VStr *func_0003F9D8(VStr *self, const VStr *o);
 #endif
 s32 func_0005620C(s32);
-s32 func_0005629C(s32 arg0);
-u32 func_000562D0(void *arg0);
-s32 func_000562E8(void *arg0);
-s32 func_000562F8(void *arg0);
+s32 func_0005629C(MusicIoBuf8000 *arg0);
+u32 func_000562D0(MusicIoBuf8000 *arg0);
+s32 func_000562E8(MusicIoBuf8000 *arg0);
+s32 func_000562F8(MusicIoBuf8000 *arg0);
 s32 func_00056308(s32 arg0);
 s32 func_00056608(void);
 s32 func_000568A0(s32, s32);

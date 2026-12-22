@@ -75,7 +75,7 @@ extern "C" s32 func_0004DAB0(s32 self_, s32 *out_, s32 *err) {
     Obj4DAB0 *self = (Obj4DAB0 *)self_;
     float sec;
     u32 *out = (u32 *)out_;
-    if (!func_0004CFF8(self->f14)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->f14)) {
         *err = 0x1005;
         return 0;
     }
@@ -137,7 +137,7 @@ extern "C" s32 func_0004DD94(int self_, int out_, int err_) {
     Obj_4DD94 *self = (Obj_4DD94 *)self_;
     u16 *out = (u16 *)out_;
     s32 *err = (s32 *)err_;
-    if (!func_0004CFF8((void *)self->f14)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->f14)) {
         *err = 0x1005;
         return 0;
     }
@@ -158,7 +158,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DD94);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0004DE70(u8 *self, u16 *out, s32 *err) {
-    if (func_0004CFF8((s32) (self + 0x14)) == 0) {
+    if (func_0004CFF8((MusicIoBuf4000 *)(self + 0x14)) == 0) {
         *err = 0x1005;
         return 0;
     }
@@ -217,7 +217,7 @@ s32 func_00057A14(void *, s32, s32, s32, u32, u32, void *, s32 *);
 }
 
 extern "C" s32 func_0004DF4C(Obj4DF4C *self, Out4DF4C *out, s32 *outErr) {
-    if (!func_0004CFF8((void *) self->f14)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->f14)) {
         *outErr = 0x1005;
         return 0;
     }
@@ -317,7 +317,7 @@ struct Self4E470 {
     s32 unk418C;
 };
 extern "C" s32 func_0004E244(Self4E470 *self, Out4E470 *arg1, s32 *outErr) {
-    if (!func_0004CFF8(self->unk14)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->unk14)) {
         *outErr = 0x1005;
         return 0;
     }
@@ -376,7 +376,7 @@ s32 func_0004E468(void) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_0004E470(Self4E470 *self, s32 arg1, Out4E470 *arg2, s32 *outErr) {
-    if (!func_0004CFF8(self->unk14)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)self->unk14)) {
         *outErr = 0x1005;
         return 0;
     }
@@ -441,7 +441,7 @@ extern "C" s32 func_0004E628(s32 a0, s32 a1) {
     if (*(s32 *)func_00048D58((s32)(self + 0x4078)) == 1) {
         offset += 0x80;
     }
-    *(s32 *)(self + 0x418C) = func_0004D008(self + 0x14) - offset;
+    *(s32 *)(self + 0x418C) = func_0004D008((MusicIoBuf4000 *)(self + 0x14)) - offset;
     return 1;
 }
 #else

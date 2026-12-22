@@ -22,15 +22,15 @@ s32 func_00041BDC(s32 arg0) {
 }
 
 s32 func_00041C04(MusicFlags *arg0) {
-    return (((MusicFlags *)arg0)->unk04 << 8) | M2C_FIELD(arg0, u8 *, 5);
+    return (arg0->unk04 << 8) | arg0->unk05;
 }
 
 s32 func_00041C18(MusicFlags *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 6) << 8) | M2C_FIELD(arg0, u8 *, 7);
+    return (arg0->unk06 << 8) | arg0->unk07;
 }
 
 s32 func_00041C2C(MusicFlags *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 8) << 8) | M2C_FIELD(arg0, u8 *, 9);
+    return (arg0->unk08 << 8) | arg0->unk09;
 }
 
 void func_00041C40(s32 arg0) {
@@ -68,6 +68,6 @@ extern "C" s32 func_00041CE8(char *arg0, char *arg1) {
 }
 
 u8 func_00041D4C(MusicFlags *arg0) {
-    return M2C_FIELD(arg0, u8 *, 26);
+    return arg0->unk1A;
 }
 #endif
