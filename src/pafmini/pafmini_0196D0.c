@@ -1066,14 +1066,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A5D4);
 #if FW_VERSION == 100
 extern const u32 D_000FF618[1] = {0x40490FDB};
 extern const u32 D_000FF61C[1] = {0x3F800000};
-float sn_3A65C(float) __asm__("sce_paf_private_sinf");
 
 extern "C" float func_0003A65C(float x) {
     register float p __asm__("$f0") = (*(const float*)D_000FF618); /* stand-in */
     float y = x * p;
     register float z __asm__("$f0") = 0.0f; /* stand-in */
     if (__builtin_expect(y == z, 0)) return (*(const float*)D_000FF61C);
-    return sn_3A65C(y) / y;
+    return sce_paf_private_sinf(y) / y;
 }
 #endif
 
@@ -1083,13 +1082,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A65C);
 
 #if FW_VERSION == 100
 extern "C" const Kf D_000FF620 = {3.0f};
-float sc_3A6B0(float) __asm__("func_0003A65C");
 
 extern "C" float func_0003A6B0(float x) {
     if (x < 0.0f) x = -x;
     if (x < D_000FF620.v) {
-        float a = sc_3A6B0(x);
-        return a * sc_3A6B0(x / D_000FF620.v);
+        float a = func_0003A65C(x);
+        return a * func_0003A65C(x / D_000FF620.v);
     }
     return 0.0f;
 }
@@ -1373,7 +1371,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF670);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void h3F5(void) __asm__("func_0003A6B0");
 
 extern "C" int func_0003B378(char *a0) {
     register char *self __asm__("$11") = a0; /* stand-in */
@@ -1384,7 +1381,7 @@ extern "C" int func_0003B378(char *a0) {
     case 2: f = D_000FF65C; p = ((void(*)(void))func_0003A56C); break;
     case 3: f = D_000FF660; p = func_0003A5D4; break;
     case 4: f = D_000FF658; p = func_0003A4EC; break;
-    case 5: f = D_000FF664; p = h3F5; break;
+    case 5: f = D_000FF664; p = (void (*)(void))func_0003A6B0; break;
     case 6: f = D_000FF660; p = ((void(*)(void))func_0003A720); break;
     default: return 0;
     }

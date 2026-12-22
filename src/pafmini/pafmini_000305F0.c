@@ -360,14 +360,13 @@ INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF2F0);
 INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF300);
 
 extern const char D_000FF27C[];
-int sl_31524(const char *) __asm__("sce_paf_private_strlen");
 psjsstring *func_00031524_s(psjsstring *out, int v) __asm__("func_00031524");
 
 psjsstring *func_00031524_s(psjsstring *out, int v) {
     unsigned char b[0x30];
     unsigned short w[0x28];
     ((int(*)(char *,int,const char *,int))sce_paf_private_snprintf)((char *)b, 0x21, D_000FF27C, v);
-    int n = sl_31524((char *)b) + 1;
+    int n = sce_paf_private_strlen((char *)b) + 1;
     for (int i = 0; i < n; i++) w[i] = b[i];
     return new (out) psjsstring(w);
 }

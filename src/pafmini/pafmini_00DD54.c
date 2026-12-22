@@ -132,12 +132,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DD14_v250);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *ins_0000F3AC(void *, void *, bool *) __asm__("func_0000F548");
+extern "C" void *func_0000F548(void *, const void *, bool *);
 extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k);
 
 extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k) {
     bool b;
-    It_0000F3AC it(ins_0000F3AC(t, k, &b));
+    It_0000F3AC it(func_0000F548(t, k, &b));
     return Pr_0000F3AC(it, b);
 }
 #endif

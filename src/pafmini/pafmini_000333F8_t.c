@@ -1197,7 +1197,7 @@ extern "C" s32 func_00011C40(s32 a, s32 b, s32 c) {
     return r;
 }
 
-void c_3657C(void *, int, void *, void *) __asm__("func_00012F68");
+extern "C" void func_00012F68(void *, int, void *, void *);
 void func_0003657C(char *p);
 
 void func_0003657C(char *p) {
@@ -1212,12 +1212,11 @@ void func_0003657C(char *p) {
     *(int *)(p + 0x88) = 0;
     *(int *)(p + 0x8C) = 0;
     x = 0;
-    c_3657C(p + 0x90, 0, &x, y);
+    func_00012F68(p + 0x90, 0, &x, y);
     *(int *)(p + 0xA0) = 0;
     *(int *)(p + 0xA4) = 0;
 }
 
-extern "C" void p11D00_12F68(void *, int, int *, void *) __asm__("func_00012F68");
 
 extern "C" void func_00011D00(int *t, int x) {
     char al[16];
@@ -1231,12 +1230,11 @@ extern "C" void func_00011D00(int *t, int x) {
     t[0x22] = 0;
     t[0x23] = 0;
     tmp = 0;
-    p11D00_12F68(t + 0x24, 0, &tmp, al);
+    func_00012F68(t + 0x24, 0, &tmp, al);
     t[0x28] = 0;
     t[0x29] = 0;
 }
 
-extern "C" void p11D74_12F68(void *, int, int *, void *) __asm__("func_00012F68");
 
 extern "C" void func_00011D74(int *t, int x) {
     char al[16];
@@ -1250,12 +1248,11 @@ extern "C" void func_00011D74(int *t, int x) {
     t[0x22] = 0;
     t[0x23] = 0;
     tmp = 0;
-    p11D74_12F68(t + 0x24, 0, &tmp, al);
+    func_00012F68(t + 0x24, 0, &tmp, al);
     t[0x28] = 0;
     t[0x29] = 0;
 }
 
-extern "C" void p11DF0_12F68(void *, int, int *, void *) __asm__("func_00012F68");
 
 extern "C" void func_00011DF0(int *t, int x) {
     char al[16];
@@ -1269,7 +1266,7 @@ extern "C" void func_00011DF0(int *t, int x) {
     t[0x22] = 0;
     t[0x23] = 0;
     tmp = 0;
-    p11DF0_12F68(t + 0x24, 0, &tmp, al);
+    func_00012F68(t + 0x24, 0, &tmp, al);
     t[0x28] = 0;
     t[0x29] = 0;
 }

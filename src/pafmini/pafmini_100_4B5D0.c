@@ -5,7 +5,6 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void x4B5D0b(char *) __asm__("func_0004C5FC");
 extern "C" s32 x4B5D0c(char *self, u32 n) __asm__("func_0004B5D0");
 
 extern "C" s32 x4B5D0c(char *self, u32 n) {
@@ -15,7 +14,7 @@ extern "C" s32 x4B5D0c(char *self, u32 n) {
     u32 lim = *(u32 *)(self + 0x38);
     if (lim < cur + n) n = lim - cur;
     *(u32 *)(self + 0x158) = cur + n;
-    x4B5D0b(self);
+    ((void (*)(char *))func_0004C5FC)(self);
     D_0010FA54 = 0;
     return n;
 }

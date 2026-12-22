@@ -471,9 +471,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem13SetLabelAlphaEfff);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0006B578_s92(int *p, float x, float y, float z) __asm__("func_0006B578");
 
-extern "C" void func_0006B578_s92(int *p, float x, float y, float z) {
+extern "C" void func_0006B578(void *p_, float x, float y, float z) {
+    int *p = (int *)p_;
     float v[4];
     v[0] = x;
     v[1] = x;
@@ -486,9 +486,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B578);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0006B5C4_s92(int *p, float x, float y, float z) __asm__("func_0006B5C4");
 
-extern "C" void func_0006B5C4_s92(int *p, float x, float y, float z) {
+extern "C" void func_0006B5C4(void *p_, float x, float y, float z) {
+    int *p = (int *)p_;
     float v[4];
     v[0] = x;
     v[1] = x;
@@ -613,9 +613,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BA5C);
 #if FW_VERSION == 100
 extern const u32 D_00106610[1] = {0x3F800000};
 struct V6BBD4 { float x, y, z, w; };
-extern "C" void d6BBD4(void ***self, float a, float b) __asm__("func_0006BBD4");
 
-extern "C" void d6BBD4(void ***self, float a, float b) {
+extern "C" void func_0006BBD4(void *self_, float a, float b) {
+    void ***self = (void ***)self_;
     register void **vt __asm__("$8") = *self; /* stand-in */
     float one = (*(const float*)D_00106610);
     V6BBD4 v = {one, one, one, one};
@@ -627,9 +627,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
 
 #if FW_VERSION == 100
 struct V6BC30 { float x, y, z, w; };
-extern "C" void d6BC30(void ***self, float a, float b) __asm__("func_0006BC30");
 
-extern "C" void d6BC30(void ***self, float a, float b) {
+extern "C" void func_0006BC30(void *self_, float a, float b) {
+    void ***self = (void ***)self_;
     register void **vt __asm__("$8") = *self; /* stand-in */
     float one = D_000D95D4;
     V6BC30 v = {one, one, one, one};

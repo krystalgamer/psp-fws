@@ -745,7 +745,7 @@ struct V_7344 { void **d; int n; int cap; };
 struct It_7344 { void **p; It_7344(void **q) : p(q) {} It_7344(const It_7344 &o) : p(o.p) {}
     int operator-(const It_7344 &o) const { return p - o.p; }
     It_7344 operator+(int n) const { return It_7344(p + n); } };
-extern "C" void gr_7344(V_7344 *, int) __asm__("func_000674A4");
+extern "C" void func_000674A4(void *, int);
 extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 &last);
 extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 &last) {
     typedef void *T;
@@ -761,7 +761,7 @@ extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        gr_7344(a, a->cap - 10);
+        func_000674A4(a, a->cap - 10);
     }
     return It_7344(a->d) + f;
 }
@@ -772,10 +772,10 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
 #if FW_VERSION == 100
 struct E_7430 { void *a; };
 struct V_7430 { E_7430 *d; int n; int cap; };
-extern "C" void gr_7430(V_7430 *, int) __asm__("func_000674A4");
-extern "C" void fp_7430(V_7430 *v, E_7430 *x) __asm__("func_00067430");
-extern "C" void fp_7430(V_7430 *v, E_7430 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7430(v, v->cap + 10);
+extern "C" void func_00067430(void *v_, void *x_) {
+    V_7430 *v = (V_7430 *)v_;
+    E_7430 *x = (E_7430 *)x_;
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000674A4(v, v->cap + 10);
     E_7430 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -786,7 +786,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);
 
 #if FW_VERSION == 100
 struct V_000674A4 { void **d; int n; int cap; };
-extern "C" void func_000674A4(V_000674A4 *a, int n) {
+extern "C" void func_000674A4(void *a_, int n) {
+    V_000674A4 *a = (V_000674A4 *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

@@ -108,16 +108,16 @@ Class_000D1930::~Class_000D1930() {
 }
 
 struct C0_0000CAD8 { int a, b, c, d; char e, f; int g; };
-extern "C" void f_CAD8(C0_0000CAD8 *o, int a, int b, int c) __asm__("func_0000CAD8");
 
-extern "C" void f_CAD8(C0_0000CAD8 *o, int a, int b, int c) {
+extern "C" void func_0000CAD8(void *o_, s32 a, s32 b, s32 c) {
+    C0_0000CAD8 *o = (C0_0000CAD8 *)o_;
     o->a = a; o->b = b; o->c = c; o->d = 0; o->e = 0; o->f = 0; o->g = 0;
 }
 
 struct C0_0000CB00 { int a, b, c, d; char e, f; int g; };
-extern "C" void f_CB00(C0_0000CB00 *o, int a, int b, int c) __asm__("func_0000CB00");
 
-extern "C" void f_CB00(C0_0000CB00 *o, int a, int b, int c) {
+extern "C" void func_0000CB00(void *o_, s32 a, s32 b, s32 c) {
+    C0_0000CB00 *o = (C0_0000CB00 *)o_;
     o->a = a; o->b = b; o->c = c; o->d = 0; o->e = 0; o->f = 0; o->g = 0;
 }
 

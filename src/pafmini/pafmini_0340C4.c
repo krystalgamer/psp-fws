@@ -25,14 +25,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0340C4", func_00034148);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void hI2(void (*)(void)) __asm__("InputDevice_PspPad_SetDigitalHandler");
 extern "C" s32 func_00034170(void);
 extern "C" s32 func_00034170(void) {
     D_000E1608 = 0;
     D_000E160C = 0;
     for (u32 i = 0; i < 13; i++) D_000E1610[i] = 0;
     D_000E1644 = 0;
-    hI2(((void(*)(void))func_00034114));
+    InputDevice_PspPad_SetDigitalHandler((s32)((void(*)(void))func_00034114));
     return 1;
 }
 #else

@@ -551,10 +551,9 @@ extern "C" M2C_UNK func_0004C4D8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C4D8);
 #endif
 
-extern "C" float x4C594a(float) __asm__("sce_paf_private_floorf");
 
 extern "C" void func_0004C594(char *self) {
-    float fl = x4C594a(*(float *)(self + 0x14C));
+    float fl = sce_paf_private_floorf(*(float *)(self + 0x14C));
     float fr = *(float *)(self + 0x14C) - fl;
     float w = *(float *)(self + 0x154);
     float t = w * fr;

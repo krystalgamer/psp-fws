@@ -4163,7 +4163,6 @@ s32 func_000E8FB8(W69_8FB8 *a) {
 
 typedef struct W72_T W72_T; struct W72_T { s32 f0; s32 f4; s32 f8; };
 typedef struct W72_O W72_O; struct W72_O { s32 f0; s32 f4; };
-extern u32 w72_8FB8(s32 *) __asm__("func_000E8FB8");
 extern u32 func_000E902C(s32 *, u16);
 
 u32 func_000E902C(s32 *a, u16 b) {
@@ -4173,7 +4172,7 @@ u32 func_000E902C(s32 *a, u16 b) {
     W72_T *tbl;
     u32 r;
     if (((W72_O *)a)->f4 != -1) {
-        if (w72_8FB8(a) <= b) goto z;
+        if ((u32)func_000E8FB8((W69_8FB8 *)a) <= b) goto z;
         tbl = (W72_T *)((u8 *)a + 0x20);
         if (tbl[b].f0 == 0) goto z;
         if (func_000E9960(a, tbl[b].f0, buf) == 0) goto z;
@@ -4275,7 +4274,6 @@ s32 func_000E93DC(s32 *a, s32 b, s32 *c) {
 }
 
 typedef struct W72_T2 W72_T2; struct W72_T2 { s32 f0; s32 f4; s32 f8; };
-extern u32 w72_8FB8b(s32 *) __asm__("func_000E8FB8");
 extern u32 func_000E944C(s32 *, u16, s32);
 
 u32 func_000E944C(s32 *a, u16 b, s32 c) {
@@ -4285,7 +4283,7 @@ u32 func_000E944C(s32 *a, u16 b, s32 c) {
     u8 *p;
     u32 r;
     if (((W72_O *)a)->f4 != -1) {
-        if (w72_8FB8b(a) <= b) goto z;
+        if ((u32)func_000E8FB8((W69_8FB8 *)a) <= b) goto z;
         tbl = (W72_T2 *)((u8 *)a + 0x20);
         v = func_000EA138(a, tbl[b].f8, c);
         if (v == 0xFF) goto z;
@@ -4471,7 +4469,6 @@ e:
 
 typedef struct W74D W74D; struct W74D { u32 a; u32 b; u32 c; };
 typedef struct W74F W74F; struct W74F { u8 b[4]; };
-extern u32 w74d_8FB8(u8 *) __asm__("func_000E8FB8");
 extern u32 func_000E9BAC(u8 *, u16, u8, u32 *);
 
 u32 func_000E9BAC(u8 *a, u16 n, u8 c, u32 *out) {
@@ -4482,7 +4479,7 @@ u32 func_000E9BAC(u8 *a, u16 n, u8 c, u32 *out) {
     u32 v;
 
     if (out == 0) goto z;
-    if (w74d_8FB8(a) <= n) goto z;
+    if ((u32)func_000E8FB8((W69_8FB8 *)a) <= n) goto z;
     base = (W74D *)(a + 0x20);
     p = func_000EA4B8(a, base[n].b);
     if (p != 0) {

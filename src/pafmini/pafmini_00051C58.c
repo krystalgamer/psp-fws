@@ -716,7 +716,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056FC8);
 
 struct x57048T { float a, b, c, d; };
 struct x57048U { char *p; float f; };
-extern "C" void x57048b(void *, x57048U *) __asm__("func_00057510");
+extern "C" void func_00057510(void *, void *);
 extern "C" void func_00057048(char *a, char *b, void *c);
 
 extern "C" void func_00057048(char *a, char *b, void *c) {
@@ -726,7 +726,7 @@ extern "C" void func_00057048(char *a, char *b, void *c) {
     *(float *)(b + 0x1F8) = t.c;
     u.p = b;
     u.f = t.c + *(float *)(b + 0x1F4);
-    x57048b(c, &u);
+    func_00057510(c, &u);
 }
 
 #if FW_VERSION == 100
@@ -892,9 +892,9 @@ extern "C" void func_00057324(H_00057324 *t) {
     t->a->b = t->a;
 }
 
-extern "C" void x57360c(char **self) __asm__("func_00057360");
 
-extern "C" void x57360c(char **self) {
+extern "C" void func_00057360(void *self_) {
+    char **self = (char **)self_;
     char *head = self[0];
     char *n = *(char **)(head + 4);
     while (n != head) {
@@ -914,9 +914,9 @@ void func_000573C8(struct Unk_func_000573C8_0 *arg0) {
 }
 
 struct S_000573D8 { void *p; s32 n; };
-extern "C" void func_000573D8_s92(S_000573D8 *t) __asm__("func_000573D8");
 
-extern "C" void func_000573D8_s92(S_000573D8 *t) {
+extern "C" void func_000573D8(void *t_) {
+    S_000573D8 *t = (S_000573D8 *)t_;
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
@@ -958,7 +958,9 @@ struct E_7510 { float a[2]; };
 struct V_7510 { E_7510 *d; int n; int cap; };
 extern "C" void func_000578B0(V_7510 *, int);
 
-extern "C" void func_00057510(V_7510 *v, E_7510 *x) {
+extern "C" void func_00057510(void *v_, void *x_) {
+    V_7510 *v = (V_7510 *)v_;
+    E_7510 *x = (E_7510 *)x_;
     if (__builtin_expect(v->cap < v->n + 1, 1)) func_000578B0(v, v->cap + 10);
     E_7510 *p = v->d + v->n;
     if (p) *p = *x;

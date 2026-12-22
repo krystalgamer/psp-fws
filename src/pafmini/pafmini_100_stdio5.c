@@ -5,8 +5,8 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern "C" int vsn_d(char *buf, int n, const char *fmt, __builtin_va_list ap) __asm__("func_000F01EC");
-extern "C" int sce_paf_private_printf(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = vsn_d(buf, 0x400, fmt, ap); if (n > 0) func_000F3954(buf, n); return n; }
+extern "C" int func_000F01EC(char *buf, int n, const char *fmt, __builtin_va_list ap);
+extern "C" int sce_paf_private_printf(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = func_000F01EC(buf, 0x400, fmt, ap); if (n > 0) func_000F3954(buf, n); return n; }
 
 extern "C" int sce_paf_private_wprintf(const char *fmt, ...);
 
