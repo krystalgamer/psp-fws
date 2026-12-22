@@ -8,11 +8,8 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
-s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
 
-s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 #if FW_VERSION == 100
 void func_00026F7C(s32 arg0) {
     D_00045B90 = arg0;

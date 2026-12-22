@@ -8,13 +8,9 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
-s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
 
-s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 
-void *** func_00025F44_a(...) __asm__("func_00025F44");
 
 #if FW_VERSION == 100
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1054,7 +1050,7 @@ s32 func_0002AA78(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002B02C_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002B02C)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {

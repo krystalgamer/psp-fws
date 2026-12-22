@@ -4,13 +4,9 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
-s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
 
-s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 
-void *** func_00025F44_a(...) __asm__("func_00025F44");
 #if FW_VERSION == 100
 void func_000362FC_a(s32, s32, s32) __asm__("func_000362FC");
 

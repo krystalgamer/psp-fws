@@ -8,13 +8,9 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
-s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
 
-s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 
-void *** func_00025F44_a(...) __asm__("func_00025F44");
 
 #if FW_VERSION == 100
 void func_000214F0(s32 arg0) {
@@ -5163,7 +5159,7 @@ void **func_00025EAC(void *arg0, s32 arg1) {
     void ***temp_v0;
     void **var_v0;
 
-    temp_v0 = func_00025F44_a();
+    temp_v0 = (void ***) func_00025F44((s32) arg0, arg1);
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -6928,7 +6924,7 @@ s32 func_0002AA78(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002B02C_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002B02C)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -7631,7 +7627,7 @@ s32 func_0002D2A0(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002D444_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002D444)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -7767,7 +7763,7 @@ s32 func_0002DD18(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002DEBC_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002DEBC)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {

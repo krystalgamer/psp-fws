@@ -1979,7 +1979,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" s32 func_00010F58(s32, s32);
 
@@ -1989,7 +1988,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
@@ -2002,7 +2000,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" s32 func_00010F58(s32, s32);
 
@@ -2027,7 +2024,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
@@ -2040,7 +2036,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_000350D0(s32);
 
@@ -2174,7 +2169,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_0000A584(s32, s32);
 extern "C" void func_0000C050(s32, s32);
@@ -2182,7 +2176,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_0000A584(s32, s32);
 extern "C" void func_0000C050(s32, s32);
@@ -2190,7 +2183,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_0000A584(s32, s32);
 extern "C" void func_0000C050(s32, s32);
@@ -2198,7 +2190,6 @@ extern "C" void func_000119A0(s32, s32);
 extern "C" void func_00011EB4(s32, s32);
 extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
-extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" void func_000350D0(s32);
 
@@ -2928,7 +2919,6 @@ void func_0002BA84(void *arg0);
 void func_0002BB34(void *arg0);
 void _ZN14Class_000440B8D1Ev(void *arg0);
 s32 _ZN14Class_00044158D2Ev(s32 arg0);
-void _ZN14Class_00044E58C1Ei(s32 arg0, s32 arg1);
 s32 _ZN14Class_00044EB8D0Ev(s32);
 s32 _ZN14Class_00044EB8D1Ev(s32);
 s32 _ZN14Class_00044F70D1Ev(s32);
