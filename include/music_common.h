@@ -30,14 +30,15 @@ typedef struct MusicFlags {
     u8 pad0;
     s8 unk01;
     u8 unk02;
-    u8 pad3;
+    u8 unk03;
     u8 unk04;
     u8 unk05;
     u8 unk06;
     u8 unk07;
     u8 unk08;
     u8 unk09;
-    u8 padA[2];
+    u8 unk0A;
+    u8 padB;
     u8 unk0C;
     u8 padD[7];
     u8 unk14;

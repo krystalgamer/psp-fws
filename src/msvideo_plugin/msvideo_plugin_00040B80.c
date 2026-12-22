@@ -7,8 +7,8 @@
 
 #if FW_VERSION == 100
 Class_00049300::~Class_00049300() {
-    if (M2C_FIELD(this, char **, 0xAB8)) {
-        delete[] M2C_FIELD(this, char **, 0xAB8);
+    if (this->unkAB8) {
+        delete[] this->unkAB8;
     }
     ((Str_000069E4 *) ((s32) ((u8 *) this + 4)))->~Str_000069E4();
 }

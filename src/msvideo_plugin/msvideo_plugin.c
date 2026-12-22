@@ -985,7 +985,7 @@ extern "C" void func_0001BCA0(void *, s32, s32, void (*)(void));
 
 extern "C" void func_00000C38(s32 a0, s32 a1, void (*a2)(void)) {
     if (D_00065E04 != 0) {
-        func_00016E14(D_00065E04);
+        func_00016E14((MsvCtrl10 *) D_00065E04);
         Page09D0 *p = (Page09D0 *)D_00065E04;
         if (!p->f10) {
             p->v8();
@@ -1100,7 +1100,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000E84);
 void func_00000EC8(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00065DFC;
     if (p != 0) {
-        func_0001B35C((void *)p, arg0, (paf::PhEvent *)((void *)arg1), arg2);
+        func_0001B35C((MsvDispState *)p, arg0, (paf::PhEvent *)((void *)arg1), arg2);
     }
 }
 

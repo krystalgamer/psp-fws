@@ -514,9 +514,9 @@ extern "C" s32 func_00028108(Req28108 *req) {
             }
             MusicStreamState *p = D_000617C8.cur;
             if (p != 0) {
-                if (((MusicMainObj *)p)->unk15C & 4) {
-                    func_000266B4(M2C_FIELD(p, s32 *, 0x138));
-                    ((MusicMainObj *)p)->unk15C &= ~4;
+                if (p->flags.h & 4) {
+                    func_000266B4(p->unk138);
+                    p->flags.h &= ~4;
                 }
                 func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x32A);
             }
@@ -560,9 +560,9 @@ extern "C" s32 func_000282CC(s32 arg0) {
     }
     MusicStreamState *p = D_000617C8.cur;
     if (p != 0) {
-        if (((MusicMainObj *)p)->unk15C & 4) {
-            func_000266B4(M2C_FIELD(p, s32 *, 0x138));
-            ((MusicMainObj *)p)->unk15C &= ~4;
+        if (p->flags.h & 4) {
+            func_000266B4(p->unk138);
+            p->flags.h &= ~4;
         }
         func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x378);
     }
@@ -575,7 +575,7 @@ extern "C" s32 func_000282CC(s32 arg0) {
         func_00024D58(D_0005D9C8, 0x385, "acf_play_stop", D_0005DA64);
     }
     MusicStreamState *st = &D_00062BF4;
-    M2C_FIELD(st, u8 *, 0x15E) &= ~1;
+    st->unk15E &= ~1;
     func_0002ED6C();
     func_000288E4(0, st);
     func_0002E724();

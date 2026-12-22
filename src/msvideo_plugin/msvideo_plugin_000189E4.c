@@ -1665,7 +1665,7 @@ Class_000641B0::~Class_000641B0() {
 }
 
 Class_00064118::~Class_00064118() {
-    M2C_FIELD(this, M2C_UNK **, 8) = &D_00062A70;
+    this->unk8 = &D_00062A70;
 }
 
 void func_0001C4A0(VideoStateObj *arg0, s32 arg1) {

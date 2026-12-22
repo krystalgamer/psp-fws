@@ -54,7 +54,7 @@ s8 *func_0001B8B0(s32 arg0, s32 arg1) {
 
     var_s0 = arg1;
     temp_v0 = sce_paf_private_strrchr(arg1, 0x3A);
-    if (((temp_v0 == NULL) || (var_s0 = (s32) (temp_v0 + 1), var_a0 = 0, (M2C_FIELD(temp_v0, s8 *, 1) != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == NULL)) || (var_s0 = (s32) (temp_v0_2 + 1), (M2C_FIELD(temp_v0_2, s8 *, 1) != 0)))) {
+    if (((temp_v0 == NULL) || (var_s0 = (s32) (temp_v0 + 1), var_a0 = 0, (temp_v0[1] != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == NULL)) || (var_s0 = (s32) (temp_v0_2 + 1), (temp_v0_2[1] != 0)))) {
         var_a0 = var_s0;
     }
     return (s8 *) var_a0;

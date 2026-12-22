@@ -25,9 +25,9 @@ s32 func_000387C4(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3) {
     *arg2 = 0;
     temp_v0 = func_00038D48(arg0->unk08, ((MusicMainObj *)&D_00063070)->unk00);
     if (temp_v0 == 0) {
-        ((MusicCommonObj *)&D_00063070)->unk44 = 1;
-        ((MusicCommonObj *)&D_00063070)->unk48 = (s32) arg0->unk08;
-        M2C_FIELD(&D_00063070, s32 *, 0x4C) = (s32) arg0->unk10;
+        D_00063070.unk44 = 1;
+        D_00063070.unk48 = (s32) arg0->unk08;
+        D_00063070.unk4C = (s32) arg0->unk10;
     }
     func_00038F5C(arg3, temp_v0);
     return temp_v0;

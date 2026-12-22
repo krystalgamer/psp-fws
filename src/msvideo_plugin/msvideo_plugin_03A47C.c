@@ -462,9 +462,9 @@ s32 func_0002E02C(void **arg0, u16 *arg1) {
 
     temp_a0 = *arg0;
     var_v1 = 0x2003;
-    if (M2C_FIELD(temp_a0, s32 *, 0) != 0) {
+    if (((VideoStateObj *)temp_a0)->unk00 != 0) {
         var_v1 = 0;
-        *arg1 = M2C_FIELD(temp_a0, u16 *, 8);
+        *arg1 = (u16)((VideoStateObj *)temp_a0)->unk08;
     }
     return var_v1;
 }
@@ -486,9 +486,9 @@ s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
     if (temp_v1 != 0) {
         temp_a0 = *arg0;
         var_a2 = 0x2003;
-        if (M2C_FIELD(temp_a0, s32 *, 0) != 0) {
+        if (((VideoStateObj *)temp_a0)->unk00 != 0) {
             var_a2 = 0x200B;
-            if ((u32) M2C_FIELD(temp_a0, u32 *, 8) >= temp_v1) {
+            if ((u32) ((VideoStateObj *)temp_a0)->unk08 >= temp_v1) {
                 temp_v0 = func_00042278((s32) temp_a0, temp_v1 - 1);
                 var_a2 = 0x2003;
                 if (temp_v0 != 0) {

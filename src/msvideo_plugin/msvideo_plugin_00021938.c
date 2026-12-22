@@ -65,12 +65,12 @@ extern "C" s32 func_00021B08(char *a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021B08);
 #endif
 
-s32 func_00021B64(void *arg0) {
+s32 func_00021B64(MsvWorkerA *arg0) {
     void *temp_s1;
 
-    temp_s1 = arg0 + (PAF_BASE_SIZE + 0xC);
+    temp_s1 = arg0->lock;
     func_000250D4((VideoStateObj *)((s32) temp_s1));
-    M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x25)) = 0;
+    arg0->flag25 = 0;
     func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
@@ -87,21 +87,21 @@ s32 func_00021BA8(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021BA8);
 #endif
 
-s32 func_00021BF0(VideoStateObj *arg0) {
+s32 func_00021BF0(MsvWorkerA *arg0) {
     void *temp_s1;
 
-    temp_s1 = ((u8 *)arg0) + (PAF_BASE_SIZE + 0xC);
+    temp_s1 = arg0->lock;
     func_000250D4((VideoStateObj *)((s32) temp_s1));
-    M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x2C)) = 0;
+    arg0->unk2C = 0;
     func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021C34);
 
-s32 func_00021D98(void *arg0) {
-    M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x3C)) = 0;
-    M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x38)) = 0;
+s32 func_00021D98(MsvWorkerA *arg0) {
+    arg0->unk3C = 0;
+    arg0->unk38 = 0;
     return 0;
 }
 

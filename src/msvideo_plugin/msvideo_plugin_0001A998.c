@@ -393,10 +393,10 @@ extern "C" s32 func_0001FB04(s32 a, s32 b);
 
 extern "C" void func_0001B1F4(s32 x, s32 a1) {
     s32 t;
-    if (D_0007E584 != 0 && (t = M2C_FIELD(D_0007E584, s32 *, 0x7C)) != 0) {
+    if (D_0007E584 != 0 && (t = ((VideoStateObj *)D_0007E584)->unk7C) != 0) {
         if (func_0001FB04(t, a1) != 0) {
-            if (!(M2C_FIELD(M2C_FIELD(D_0007E584, s32 *, 0x7C), s32 *, 4) & 5)) {
-                s32 e = M2C_FIELD(D_0007E584, s32 *, 0x24);
+            if (!(((VideoStateObj *)((VideoStateObj *)D_0007E584)->unk7C)->unk04 & 5)) {
+                s32 e = ((VideoStateObj *)D_0007E584)->unk24;
                 if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
             }
         }
@@ -429,12 +429,12 @@ void func_0001B278(void) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B278);
 #endif
 
-void func_0001B35C(void * arg0, s32 arg1, paf::PhEvent *arg2, s32 arg3) {
-    void *temp_a0;
+void func_0001B35C(MsvDispState *arg0, s32 arg1, paf::PhEvent *arg2, s32 arg3) {
+    VideoStateObj *temp_a0;
 
     if (!(((u32) arg2->unk8 >> 8) & 0x80)) {
-        temp_a0 = M2C_FIELD(arg0, void **, 0x7C);
-        if ((temp_a0 == NULL) || !(M2C_FIELD(temp_a0, s32 *, 4) & 5)) {
+        temp_a0 = arg0->sub7C;
+        if ((temp_a0 == NULL) || !(temp_a0->unk04 & 5)) {
             func_000004F8();
             func_00001200();
         }
@@ -528,13 +528,13 @@ struct Wgt1B5C8 {
 extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
 
 extern "C" void func_0001B5C8(void *arg0) {
-    paf::PhWidget *w = M2C_FIELD(arg0, paf::PhWidget **, 0x14);
+    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)arg0)->unk14;
     if (__builtin_expect(w != NULL, 0)) {
-        M2C_FIELD(arg0, paf::PhWidget **, 0x20) =
+        ((VideoStateObj *)arg0)->unk20 = (s32)(
             (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
-             ((Wgt1B5C8 *)M2C_FIELD(arg0, paf::PhWidget **, 0x14)->FindChild(s_msgbox_text, 0))->IsInherit(paf::PhText::WidgetType()))
-            ? M2C_FIELD(arg0, paf::PhWidget **, 0x14)->FindChild(s_msgbox_text, 0)
-            : NULL;
+             ((Wgt1B5C8 *)((paf::PhWidget *)((VideoStateObj *)arg0)->unk14)->FindChild(s_msgbox_text, 0))->IsInherit(paf::PhText::WidgetType()))
+            ? ((paf::PhWidget *)((VideoStateObj *)arg0)->unk14)->FindChild(s_msgbox_text, 0)
+            : NULL);
     }
 }
 
@@ -831,8 +831,8 @@ extern "C" void func_0001BCA0(Dlg1BCA0 *self, const u16 *text, u32 flags, s32 cb
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BCA0);
 #endif
 
-void func_00016E14(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x10) == 0) {
+void func_00016E14(MsvCtrl10 *arg0) {
+    if (arg0->active10 == 0) {
 
     } else {
         func_0001BF00((s32) arg0);

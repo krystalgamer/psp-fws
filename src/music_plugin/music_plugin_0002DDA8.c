@@ -1035,7 +1035,7 @@ s32 func_0002FAD8(void) {
 }
 
 extern "C" s32 func_0002FAF8(s32 arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x18) == 1) {
+    if (((MusicReadReq *)arg0)->unk18 == 1) {
         func_00026A6C(arg0, 0);
     }
     return 0;
@@ -1139,7 +1139,7 @@ extern "C" s32 func_0002FCE0(s32 arg0) {
         if (func_0002A5E4(&p, 0x44, &D_0005E328, 0xA7) != 0) {
             func_00024D58(&D_0005E328, 0xA9, "amf_read_start", "A_MSM08");
         }
-        M2C_FIELD(p, long *, 0x24) = 0;
+        ((MusicReadReq *)p)->unk24 = 0;
         func_000266EC(0xC01D, D_000617D0, 2, 0, p);
     }
     return r;

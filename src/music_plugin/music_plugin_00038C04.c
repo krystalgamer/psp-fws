@@ -49,10 +49,10 @@ s32 func_00038CA8(s32 arg0, s32 arg1, u32 arg2) {
 
     var_v1 = 0x5001;
     if (arg2 < 3U) {
-        ((MusicMainObj *)&D_00063070)->unk00 = arg0;
+        D_00063070.unk0 = arg0;
         var_v1 = 0;
-        ((MusicMainObj *)&D_00063070)->unk1C = arg1;
-        M2C_FIELD(&D_00063070, u32 *, 0x50) = arg2;
+        D_00063070.unk1C = (s32 *) arg1;
+        D_00063070.unk50 = arg2;
     }
     return var_v1;
 }
@@ -74,7 +74,7 @@ extern "C" s32 func_00038CD4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_00038D18(s32 arg0) {
-    return M2C_VFIELD(&D_00063070, s32, 0x30) == M2C_FIELD(((arg0 * 0xC) + M2C_VFIELD(&D_00063070, s32, 0x1C)), s32 *, -8);
+    return D_00063070.unk30 == D_00063070.unk1C[arg0 * 3 - 2];
 }
 
 extern "C" s32 func_00038D48(s32 arg0, s32 arg1) {

@@ -206,7 +206,7 @@ s32 func_000359B4(void *arg0) {
 
     temp_s1 = arg0 + 0x44;
     func_0002C600((VideoStateObj *)(temp_s1));
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
+    ((VideoWorkerCtrl *)arg0)->unk4C = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
@@ -238,12 +238,12 @@ s32 VidQueOwner_14::Post_00035A34(s32 a1) {
 }
 
 s32 func_00035A70(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x13C + LAYOUT_150_P12)) = arg1;
+    ((VideoWorker13C *)arg0)->unk13C = arg1;
     return 0;
 }
 
 s32 func_00035A7C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x8)) = arg1;
+    ((VideoPafBase *)arg0)->unkBase8 = arg1;
     func_0002B9C0((s32) (arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }

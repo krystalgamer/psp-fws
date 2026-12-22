@@ -10,21 +10,21 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001BA54(void *);
-extern "C" char *func_0001B780(char *arg0) {
+extern "C" char *func_0001B780(Class_0005CFA0 *arg0) {
     char *r;
     if (func_0001BA54(arg0) == 0) {
         r = 0;
         goto done;
     }
-    sce_paf_private_strcpy(M2C_FIELD(arg0, char **, 0x408), arg0 + 4);
+    sce_paf_private_strcpy(arg0->unk408, (char *)arg0->buf);
     {
-        s8 *p = sce_paf_private_strrchr(M2C_FIELD(arg0, s32 *, 0x408), 0x2F);
+        s8 *p = sce_paf_private_strrchr((s32)arg0->unk408, 0x2F);
         if (p == 0) {
             r = 0;
             goto done;
         }
         *p = 0;
-        s8 *q = sce_paf_private_strrchr(M2C_FIELD(arg0, s32 *, 0x408), 0x2F);
+        s8 *q = sce_paf_private_strrchr((s32)arg0->unk408, 0x2F);
         if (q == 0) {
             goto last;
         }
@@ -38,7 +38,7 @@ extern "C" char *func_0001B780(char *arg0) {
 done:
     return r;
 last:
-    r = M2C_FIELD(arg0, char **, 0x408);
+    r = arg0->unk408;
     goto done;
 }
 #endif

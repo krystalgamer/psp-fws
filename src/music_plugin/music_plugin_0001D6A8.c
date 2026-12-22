@@ -11,10 +11,10 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 s32 func_0001D6A8(void *arg0, s32 arg1) {
-    if (((M2C_FIELD(arg0, s32 *, (0x41C + LAYOUT_103_M764)) == arg1) | (arg1 == 0)) != 0) {
-        M2C_FIELD(arg0, s8 *, 0x15) = 0;
-        M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_103_M764)) = 0;
-        M2C_FIELD(arg0, s32 *, (0x41C + LAYOUT_103_M764)) = 0;
+    if (((((MusicPlayerObj *)arg0)->unk41C == arg1) | (arg1 == 0)) != 0) {
+        ((MusicPlayerObj *)arg0)->unk15 = 0;
+        ((MusicPlayerObj *)arg0)->unk418 = 0;
+        ((MusicPlayerObj *)arg0)->unk41C = 0;
     }
     return 0;
 }
@@ -340,7 +340,7 @@ void func_0001E368(void *arg0) {
 
     temp_s1 = arg0 + 0x14;
     func_0002DC5C(temp_s1);
-    M2C_FIELD(arg0, s8 *, 5) = 1;
+    ((MusicThreadCtrl *)arg0)->unk05 = 1;
     func_0002DA7C(arg0 + 0xC, -1U);
     func_0002DC98(temp_s1);
     func_0002DDA8(((MusicMainObj *)arg0)->unk08, arg0 + 0x1C, arg0 + 0x24, arg0 + 0x2C);

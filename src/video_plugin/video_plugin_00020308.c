@@ -22,7 +22,7 @@ s32 func_00020534(s32 arg0, s32 arg1, s32 arg2) {
 
     var_a4 = 1;
     if ((u32) arg2 < 0x41U) {
-        M2C_FIELD(arg0, s32 *, (0x808 + LAYOUT_150_P132)) = arg2;
+        ((VideoCoreBuf *)arg0)->unk808 = arg2;
         sce_paf_private_memcpy(arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
         var_a4 = 0;
     }
@@ -41,7 +41,7 @@ s32 func_00020578(s32 a0, void *a1, s32 *a2) {
 }
 
 u8 func_000205CC(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, (0x7D0 + LAYOUT_150_P80 + LAYOUT_260_P608));
+    return ((VideoCoreEngine *)arg0)->unk7D0;
 }
 
 typedef struct { s32 w[13]; } S34;

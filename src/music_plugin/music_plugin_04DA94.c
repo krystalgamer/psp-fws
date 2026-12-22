@@ -600,13 +600,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF00);
 
 #if FW_VERSION == 103 || FW_VERSION == 152
 void func_0004EF00(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_152_P12)) = arg1;
+    ((MusicRingCtx *)arg0)->unk2C = arg1;
 }
 #endif
 
 #if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 260)
 s32 func_0004EF08(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x30 + LAYOUT_152_P12));
+    return ((MusicRingCtx *)arg0)->unk30;
 }
 #endif
 
@@ -624,7 +624,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_00054A74);
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF10);
 
 s32 func_0004EF64(s32 arg0) {
-    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
+    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
 }
 #endif
 
@@ -634,7 +634,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF64);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0004EF74(s32 arg0) {
-    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
+    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
 }
 #endif
 

@@ -11,7 +11,7 @@ s32 func_0002C8DC(void *arg0, s32 arg1) {
     var_v1 = 0x80070057;
     if (arg1 != 0) {
         sce_paf_private_strncpy(arg0 + 0xC, arg1, 0x400);
-        M2C_FIELD(arg0, s8 *, 0x40C) = 0;
+        ((MusicPath40C *)arg0)->path[0x400] = 0;
         var_v1 = 0;
     }
     return var_v1;

@@ -56,11 +56,11 @@ s32 func_0004B640(s32 arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B650);
 
 void func_0004B910(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 10) = 0;
+    ((MusicFlags *)arg0)->unk0A = 0;
 }
 
 void func_0004B918(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xA) = 0;
+    ((MusicFlags *)arg0)->unk0A = 0;
 }
 
 void func_0004B920(void) {

@@ -93,7 +93,7 @@ s32 func_0002B638(void **arg0) {
     var_v0 = 0x80610103;
     if (arg0 != NULL) {
         temp_v0 = *arg0;
-        var_v0 = (-(func_00038820(M2C_FIELD(temp_v0, s32 *, 0), (VideoStateObj *)(M2C_FIELD(temp_v0, s32 *, 8))) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
+        var_v0 = (-(func_00038820(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
     }
     return var_v0;
 }
@@ -107,7 +107,7 @@ s32 func_0002B638(void **arg0) {
     var_v1 = 0x80610103;
     if (arg0 != NULL) {
         temp_v0 = *arg0;
-        var_v1 = (func_00038820(M2C_FIELD(temp_v0, s32 *, 0), (VideoStateObj *)(M2C_FIELD(temp_v0, s32 *, 8))) == 0) ? 0 : 0x80618006;
+        var_v1 = (func_00038820(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) ? 0 : 0x80618006;
     }
     return var_v1;
 }
@@ -158,7 +158,7 @@ s32 func_0002B6C8(void **arg0) {
     var_v0 = 0x80610103;
     if (arg0 != NULL) {
         temp_v0 = *arg0;
-        var_v0 = (-(func_0002BA14(M2C_FIELD(temp_v0, s32 *, 0), (VideoStateObj *)(M2C_FIELD(temp_v0, void **, 8))) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
+        var_v0 = (-(func_0002BA14(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
     }
     return var_v0;
 }
@@ -172,7 +172,7 @@ s32 func_0002B6C8(void **arg0) {
     var_v1 = 0x80610103;
     if (arg0 != NULL) {
         temp_v0 = *arg0;
-        var_v1 = (func_0002BA14(M2C_FIELD(temp_v0, s32 *, 0), (VideoStateObj *)(M2C_FIELD(temp_v0, void **, 8))) == 0) ? 0 : 0x80618006;
+        var_v1 = (func_0002BA14(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) ? 0 : 0x80618006;
     }
     return var_v1;
 }
@@ -237,14 +237,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038934);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002BAE0(void *arg0, s32 arg1) {
     s32 var_v0;
-    void *temp_a0;
+    VideoStateObj *temp_a0;
 
     var_v0 = 4;
     if (arg0 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, void **, 4);
+        temp_a0 = (VideoStateObj *)((VideoStateObj *)arg0)->unk04;
         if (temp_a0 != NULL) {
-            M2C_FIELD(temp_a0, s32 *, 0) = arg1;
-            M2C_FIELD(temp_a0, s32 *, 0x14) = 1;
+            temp_a0->unk00 = arg1;
+            temp_a0->unk14 = 1;
             var_v0 = 0;
         }
     }

@@ -15,14 +15,14 @@ void func_0005BAA4(struct Unk_func_0005BAA4_0 *arg0) {
 }
 
 Class_00065A58::~Class_00065A58() {
-    s32 **temp_s0;
-    s32 **var_v0;
+    MsvNode5B *temp_s0;
+    MsvNode5B *var_v0;
 
     if (this->unk4 != 0) {
-        var_v0 = this->unk8;
+        var_v0 = (MsvNode5B *)this->unk8;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -35,15 +35,15 @@ Class_00065A58::~Class_00065A58() {
 
 #if FW_VERSION < 201
 void func_0005BB6C(s32 **arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
+    MsvNode5B *temp_s0;
+    MsvNode5B *var_v0;
 
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+    *arg0 = &D_00065A58;
+    if (((VideoStateObj *)arg0)->unk04 != 0) {
+        var_v0 = (MsvNode5B *)((VideoStateObj *)arg0)->unk08;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -315,7 +315,7 @@ void func_00041E7C(s32 *a) {
 }
 
 Class_000493E0::~Class_000493E0() {
-    func_000252D4(M2C_FIELD(this, s32 *, 4));
+    func_000252D4(this->unk4);
 }
 
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
@@ -10177,7 +10177,7 @@ s32 func_0007089C(s32 arg0, s32 arg1, s32 *arg2) {
     var_v1 = 0x500F;
     if (arg0 != 0) {
         var_v1 = 0;
-        *arg2 = M2C_FIELD(((arg1 * 4) + arg0), s32 *, 0x1C);
+        *arg2 = ((MsvAtomTable *)arg0)->entries[arg1];
     }
     return var_v1;
 }

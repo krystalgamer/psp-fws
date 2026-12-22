@@ -155,11 +155,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003C814", func_0003D2C8);
 
 extern "C" s32 func_0003D3B0(s32 arg0) {
     s32 r;
-    char *p = M2C_FIELD(arg0, char **, 0x84);
+    char *p = ((MusicFileObj *)arg0)->path;
     if (p != 0) {
         if (*p != 0) {
             if (func_0003E870(p) != 0) {
-                r = sceIoRemove(M2C_FIELD(arg0, char **, 0x84)) >= 0 ? 0 : 0x80070005;
+                r = sceIoRemove(((MusicFileObj *)arg0)->path) >= 0 ? 0 : 0x80070005;
             } else r = 0;
         } else r = 0;
     } else r = 0;

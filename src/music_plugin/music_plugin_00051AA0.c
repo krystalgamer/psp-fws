@@ -5,7 +5,7 @@
 
 #if FW_VERSION == 100
 Class_00060CE8_2::~Class_00060CE8_2() {
-    delete[] ((MusicStrObj *)this)->buf;
-    delete[] M2C_FIELD(this, char **, 0x10);
+    delete[] this->f0C;
+    delete[] this->f10;
 }
 #endif

@@ -1198,7 +1198,7 @@ s32 func_0001387C(void) {
 }
 
 s32 func_00013884(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x95C + LAYOUT_103_P56));
+    return ((MsvCoreEngine *)arg0)->unk95C;
 }
 #endif
 

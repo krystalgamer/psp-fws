@@ -9,7 +9,7 @@
 
 #if FW_VERSION == 100
 s32 func_00030D84(s32 arg0) {
-    sce_paf_private_free(M2C_FIELD(arg0, void **, 4));
+    sce_paf_private_free((void *)((VideoStateObj *)arg0)->unk04);
     sce_paf_private_free((void *) arg0);
     return 0;
 }
@@ -107,7 +107,7 @@ void func_00026C18(u32 arg0) {
     temp_v1 = var_a0 + (0x80 + LAYOUT_103_M48);
     if (var_a0 < temp_v1) {
         do {
-            M2C_FIELD(var_a0, s32 *, 0xC) = 0;
+            ((VideoStateObj *)var_a0)->unk0C = 0;
             var_a0 += 0x10;
         } while (var_a0 < temp_v1);
     }
