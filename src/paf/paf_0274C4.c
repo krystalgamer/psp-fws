@@ -126,8 +126,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027740);
 #if FW_VERSION == 100
 struct R_77C8 { int rc; };
 struct V_77C8 { R_77C8 **d; int n; int cap; };
-extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) __asm__("func_000277C8");
-extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) {
+extern "C" void func_000277C8(void *v_, void *xp_) {
+    V_77C8 *v = (V_77C8 *)v_;
+    R_77C8 **xp = (R_77C8 **)xp_;
     if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_77C8 *,int))func_00027E50)(v, v->cap + 10);
     R_77C8 **p = ((R_77C8 **(*)(int,void *))func_000334DC)(4, v->d + v->n);
     R_77C8 *x = *xp;
@@ -934,8 +935,8 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022D34);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void f228(char *self, PSJSValue const *v) __asm__("func_0003BDD8");
-extern "C" void f228(char *self, PSJSValue const *v) {
+extern "C" void func_0003BDD8(void *self_, PSJSValue const *v) {
+    char *self = (char *)self_;
  PSJSContext const *c = *(PSJSContext const **)(self + 0x18); PSJSValue t(func_00030598(c, v->impl));
  func_000277C8(self + 0x1C, &t);
 }
@@ -2832,15 +2833,14 @@ s32 func_0002A248(s32 *arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap14private_mallocEj);
 #else
 #if FW_VERSION == 100
-extern "C" void *x27D60(unsigned int n) __asm__("func_00027D60");
-extern "C" void *x27D60(unsigned int n) {
+extern "C" s32 func_00027D60(s32 n) {
     void *p = (void *) Heap_Alloc(D_001A4E44, 0, n);
     if (p == 0 && D_001A4E48 == 0) {
         D_001A4E48 = 1;
         Heap_Free(D_001A4E44, 0, D_00138F5C);
         p = (void *) Heap_Alloc(D_001A4E44, 0, n);
     }
-    return p;
+    return (s32)p;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027D60);

@@ -2865,12 +2865,12 @@ void func_00007EA8(void *v) {
     }
     func_000072C0(v, 0.3f);
     if (M2C_FIELD(v, u8 *, 0x1D) != 0) {
-        PhViewerUnzoom(v);
+        ((void (*)(void *))func_0001B74C)(v);
     }
     if (M2C_FIELD(v, u8 *, 0x1E) != 0) {
         ((PhViewer *) v)->CloseZoom();
     }
-    PhListFocus3(M2C_FIELD(v, s32 *, 4), 0, 1);
+    ((s32 (*)(s32, s32, s32))func_0000C2A8)(M2C_FIELD(v, s32 *, 4), 0, 1);
     paf::View *p = (paf::View *) paf::View::Find((const char *) &D_000301E8);
     if (p != NULL) {
         p->PlaySound(D_00022A0C);
@@ -3793,9 +3793,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009B50);
 
 #if FW_VERSION == 100
 // symbol: func_00009BCC
-void PhBackOut(void **x) __asm__("func_00009BCC");
-
-void PhBackOut(void **x) {
+void func_00009BCC(void **x) {
     if (x[1] != 0) {
         func_00020778(200.0f, (M2C_UNK *) x[1]);
     }
@@ -3828,7 +3826,7 @@ void func_00009C28(void *arg0, void **arg1) {
 
 #if FW_VERSION < 201
 void func_00009C88(void) {
-    func_00009BCC();
+    ((void (*)(void))func_00009BCC)();
     ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_0003075C));
 }
 
@@ -3890,7 +3888,7 @@ void func_0000A550(s32 arg0, void **arg1) {
 
 #if FW_VERSION < 201
 void func_0000A5B4(void) {
-    func_00009BCC();
+    ((void (*)(void))func_00009BCC)();
     ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_00023A2C));
 }
 #endif
@@ -4807,7 +4805,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CBD8);
 #if FW_VERSION == 100
 // symbol: func_0000CC30
 
-void PhListHide(PhListPage *pg, bool anim, vec4 pos) {
+void func_0000CC30(PhListPage *pg, bool anim, vec4 pos) {
     pg->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     pg->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
     if (anim) {
@@ -5244,7 +5242,7 @@ extern "C" M2C_UNK func_0000DF58(s32 arg_) {
     PhListOwner2 *arg = (PhListOwner2 *) arg_;
     PhListPage *p = (PhListPage *) func_00012D5C();
     if (p != 0) {
-        PhListHide(p, false, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        func_0000CC30(p, false, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
 
     ((paf::View *) D_00031B30)->PageOpen(D_00022E94, 0, 0);
@@ -6212,7 +6210,7 @@ s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012CEC);
 
 void func_00012D60(s32 a) {
-    void *r = func_00012E9C_1(a);
+    void *r = ((void *(*)(s32))func_00012E9C)(a);
 
     if (r != NULL) {
         func_00012F24(a, (s32) r);
@@ -7703,7 +7701,6 @@ public:
     PhSubList(s32 owner) : Class_00024550_2(owner) {}
     virtual ~PhSubList();
 };
-void PhListDefault(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000CE48");
 extern "C" void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c);
 void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
     PhItem *it = func_0000EE48(o);
@@ -7713,7 +7710,7 @@ void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
         D_00031B3C = s;
         func_0000E2CC((PhListOwner2 *) s, (PhAsyncLoader *) it, true);
     } else {
-        PhListDefault(o, a, b, c);
+        ((void (*)(PhListOwner2 *, s32, s32, s32))func_0000CE48)(o, a, b, c);
     }
     u8 *g = (u8 *) D_00031B40;
     if (g != NULL && g[0x1C] == 0 && ((PhItem **) (*(u8 **) (g + 4)))[0x10 / 4] == it) {
@@ -7724,7 +7721,7 @@ void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
 
 // symbol: func_0001FFA8
 
-void PhOpenInfo(void) {
+void func_0001FFA8(void) {
     if (D_00031B40 != NULL) {
         func_000072C0(D_00031B40, 0.0f);
     }

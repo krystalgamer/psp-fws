@@ -1072,7 +1072,7 @@ void func_00001518(s32 arg0, void *arg1) {
     } else {
         temp_v0 = ((s32) operator new((unsigned int) (1)));
         D_00031B44 = temp_v0;
-        func_0001FFA8(temp_v0);
+        ((void (*)(s32))func_0001FFA8)(temp_v0);
     }
 }
 #else
@@ -1907,7 +1907,7 @@ void func_000033B4(paf::View *v) {
     sceVshCommonUtil_741C9BE1(1, &b, 1);
     D_000246FC = b;
     func_0000FF48();
-    PhSetEnterString(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
     PhSetBackString(vsh::GetString_Back((Locale) -1));
 }
 #else

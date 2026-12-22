@@ -228,7 +228,7 @@ void func_00003C40(void *arg0) {
         D_000246F0 = 0;
     }
     D_00031C48 = 0;
-    PhViewerUnzoom(self);
+    ((void (*)(void *))func_0001B74C)(self);
     func_0001D298(self);
     ClosePageWithTimer(D_00022620);
     ClosePageWithTimer(D_000301D4);
@@ -262,7 +262,6 @@ void func_00003C40(void *arg0) {
 
 // symbol: func_00003F04
 extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
-s32 PhViewerInit() __asm__("func_0001B7B4");
 extern "C" void func_0001B1CC(void *v);
 extern "C" void func_0001A988(void *v);
 extern "C" void func_00005534(void *v);
@@ -276,7 +275,7 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
         return;
     }
     if (M2C_FIELD(v, u8 *, 0x1C) == 0) {
-        PhViewerInit();
+        ((s32 (*)())func_0001B7B4)();
     }
     cur = M2C_FIELD(v, PhItem **, 4);
     if (it == cur) {
@@ -309,7 +308,7 @@ void func_00004028(M2C_UNK **v_) {
     void *l = v[1];
 
     func_00003C40(v);
-    PhListFocus3((s32) l, 0, 1);
+    ((s32 (*)(s32, s32, s32))func_0000C2A8)((s32) l, 0, 1);
 }
 
 void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {

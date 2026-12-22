@@ -1897,8 +1897,9 @@ struct PhBufTree {
     PhBufNode *root;
     s32 count;
 };
-void PhBufTreeClear(PhBufTree *t) __asm__("func_00012C1C");
-void PhJobForget(s32 job) __asm__("func_00011848");
+#if FW_VERSION == 100
+extern "C" void func_00012C1C(PhBufTree *t);
+#endif
 extern "C" void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg);
 #endif
 
@@ -1906,7 +1907,9 @@ extern "C" void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg);
 /* 1.00 list-item adders: forwarders with a by-value Quad; the callee's int result passes through */
 extern "C" s32 func_00011910(s32 a, s32 b, s32 c, const Quad &q, bool d, void *cb, s32 x, bool f);
 extern "C" s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f);
-s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
+#if FW_VERSION == 100
+extern "C" s32 func_0001036C(s32 a, s32 b, s32 c, Quad q, s32 x, bool f);
+#endif
 extern "C" void func_000124CC(s32, void *, void *);
 #endif
 
@@ -2115,7 +2118,9 @@ s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *tit
 extern char D_000308A4[];
 extern char D_000308B8[];
 extern "C" void func_000072C0(void *v, float t);
-void PhOpenInfo(void) __asm__("func_0001FFA8");
+#if FW_VERSION == 100
+extern "C" void func_0001FFA8(void);
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2204,7 +2209,11 @@ namespace vsh {
 }
 }
 /* vsh::SetButtonNavigationString_* return the previous string */
-Str_000038CC PhSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+extern "C++" {
+namespace vsh {
+    Str_000038CC SetButtonNavigationString_Enter(const wchar_t *s);
+}
+}
 Str_000038CC PhSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 /* the interface the main view publishes as interface 1 (real type unknown) */
 struct PhHostIface {
@@ -2223,10 +2232,8 @@ extern "C" s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n);
 #endif
 
 #ifdef __cplusplus
-s32 PhListFocus3(s32 list, s32 a, s32 b) __asm__("func_0000C2A8");
 extern "C" void func_00003C40(void *v);
 extern "C" void func_00007EA8(void *v);
-void PhViewerUnzoom(void *v) __asm__("func_0001B74C");
 #endif
 
 #ifdef __cplusplus
@@ -2248,7 +2255,9 @@ struct PhListPage {
     u8 menu;                    /* +0xC */
     PhWidgetHolder *holder;     /* +0x10 */
 };
-void PhListHide(PhListPage *pg, bool anim, vec4 pos) __asm__("func_0000CC30");
+#if FW_VERSION == 100
+extern "C" void func_0000CC30(PhListPage *pg, bool anim, vec4 pos);
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -3874,7 +3883,11 @@ s32 func_00009658(s32);
 #endif
 s32 func_00009A68(s32);
 void func_00009B50(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00009BCC(void **x);
+#else
 void func_00009BCC(...);
+#endif
 void func_00009C28(void *arg0, void **arg1);
 s32 func_00009C30(void);
 s32 func_00009C34(s32, s32);
@@ -3990,7 +4003,9 @@ void func_0000CAFC(PhListHolder *h, u8 global);
 void func_0000CB80(PhWidgetHolder *h);
 void func_0000CBD8(PhWidgetHolder *h);
 #ifdef __cplusplus
+#if FW_VERSION != 100
 void func_0000CC30(s32 p, s32 a, const vec4 &v);
+#endif
 #endif
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_0000CD38(PhListPage *pg, bool anim);
@@ -4080,7 +4095,9 @@ void func_0000FF48(void);
 Str_000038CC func_000101C4(const char *const *s);
 #endif
 void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1);
+#if FW_VERSION != 100
 void func_0001036C(struct Unk_func_0001036C_0 *arg0);
+#endif
 void func_000103F0(struct Unk_func_000103F0_0 *arg0);
 M2C_UNK func_0001040C(void *, void **);
 void func_00010424(s32 code, void (*cb)(void));
@@ -4138,7 +4155,9 @@ void *func_00012B74(void **arg0);
 #ifdef __cplusplus
 PhIntMapNode *func_00012BAC(PhIntMapNode *n);
 #endif
+#if FW_VERSION != 100
 s32 func_00012C1C(void);
+#endif
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 #ifdef __cplusplus
 void func_00012CEC(PArr_00018B30 *a, const s32 *v);
@@ -4156,8 +4175,6 @@ void func_00012DDC(PArr_00018B30 *a, s32 n);
 void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
 s32 func_00012E9C(s32 arg0, s32 arg1);
-/* func_00012E9C called with one argument (a C++ default argument?) */
-void *func_00012E9C_1(s32) __asm__("func_00012E9C");
 void func_00012F24(s32 a, s32 b);
 M2C_UNK func_00013074(s32, s32, M2C_UNK);
 s32 func_000130B0(s32, s32);
@@ -4412,7 +4429,9 @@ void func_0001FCA4(paf::PhWidget *w, u8 on);
 s32 func_0001FCBC(void *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
+#if FW_VERSION != 100
 M2C_UNK func_0001FFA8(s32);
+#endif
 void func_00020250(void *p);
 void func_000202FC(void);
 void func_0002042C(s32 arg0, void *arg1);

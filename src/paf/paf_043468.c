@@ -145,7 +145,6 @@ struct V_36F8 { void **d; int n; int cap; };
 struct It_36F8 { void **p; It_36F8(void **q) : p(q) {} It_36F8(const It_36F8 &o) : p(o.p) {}
     int operator-(const It_36F8 &o) const { return p - o.p; }
     It_36F8 operator+(int n) const { return It_36F8(p + n); } };
-extern "C" void gr_36F8(V_36F8 *, int) __asm__("func_000437E4");
 extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last);
 extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last) {
     typedef void *T;
@@ -161,7 +160,7 @@ extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        gr_36F8(a, a->cap - 10);
+        func_000437E4((V_000437E4 *)a, a->cap - 10);
     }
     return It_36F8(a->d) + f;
 }

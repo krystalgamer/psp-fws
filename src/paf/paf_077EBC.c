@@ -1960,11 +1960,10 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007B4E0);
 #endif
 
 struct V7B5D8 { void **d; int n; int cap; };
-extern "C" void hgr7B5D8(V7B5D8 *, int) __asm__("func_000D4F84");
 extern "C" void func_0007B5D8(V7B5D8 *a, void **x);
 
 void func_0007B5D8(V7B5D8 *a, void **x) {
-    if (a->cap < a->n + 1) hgr7B5D8(a, a->cap + 10);
+    if (a->cap < a->n + 1) func_000D4F84((V_000D4F84 *)a, a->cap + 10);
     void **p = &a->d[a->n];
     if (p) *p = *x;
     a->n++;
@@ -2049,7 +2048,7 @@ extern "C" void func_000D4F84(V_000D4F84 *a, int n) {
 }
 
 extern "C" void func_000BF2C4(void *, s32, s32, s32);
-extern "C" void c_50EC8(void *, void *) __asm__("func_000D5608");
+extern "C" void func_000D5608(void *, void *);
 extern "C" void func_000BF1AC(void *, void *, void *);
 extern "C" char D_001999F0[], D_001999FC[];
 struct S_677D0 {
@@ -2066,8 +2065,8 @@ extern "C" void func_0007B88C(S_677D0 *self, s32 a1) {
     char t[16];
     func_000BF2C4(self, a1, 0x1000, 0);
     self->vt = (char *)&D_00199A10;
-    c_50EC8(self->f8, t);
-    c_50EC8(self->f14, t);
+    func_000D5608(self->f8, t);
+    func_000D5608(self->f14, t);
     self->f20 = 0;
     self->f24 = ((s32(*)(char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
@@ -2081,8 +2080,8 @@ extern "C" void func_000D50E0(S_677D0 *self, s32 a1) {
     char t[16];
     func_000BF2C4(self, a1, 0x1000, 0);
     self->vt = (char *)&D_00199A10;
-    c_50EC8(self->f8, t);
-    c_50EC8(self->f14, t);
+    func_000D5608(self->f8, t);
+    func_000D5608(self->f14, t);
     self->f20 = 0;
     self->f24 = ((s32(*)(char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
@@ -2297,7 +2296,7 @@ extern "C" void func_000D5528(Mgr_D5528 *self) {
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D5528);
 #endif
 
-extern "C" void func_000D5608(void *p) {
+extern "C" void func_000D5608(void *p, void *unused) {
     struct LN { LN *next; LN *prev; };
     struct LH { LN *node; s32 n; };
     LH *l = (LH *)p;

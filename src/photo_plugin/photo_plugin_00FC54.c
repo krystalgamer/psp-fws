@@ -179,7 +179,7 @@ found:
 
 // symbol: func_0001036C
 
-s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
+s32 func_0001036C(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
     return func_000118C0(a, b, c, q, (void *) func_000124CC, x, f);
 }
 
@@ -443,7 +443,7 @@ s32 func_00012230(void *arg0, s32 arg1) {
 // symbol: func_00010C18
 
 void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg) {
-    PhJobForget(job);
+    ((void (*)(s32))func_00011848)(job);
     if (r == 0 && q->cb != 0) {
         q->cb(arg, q->unk8, q->unkC);
     }

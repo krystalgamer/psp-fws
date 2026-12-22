@@ -72,7 +72,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012BAC);
 
 // symbol: func_00012C1C
 
-void PhBufTreeClear(PhBufTree *t) {
+void func_00012C1C(PhBufTree *t) {
     PhBufNode *n = (PhBufNode *) func_00012B74((void **) t);
 
     while (n != 0) {
@@ -122,7 +122,7 @@ void func_00012CEC(PArr_00018B30 *a, const s32 *v) {
 }
 
 void func_00012D60(s32 a) {
-    void *r = func_00012E9C_1(a);
+    void *r = ((void *(*)(s32))func_00012E9C)(a);
 
     if (r != NULL) {
         func_00012F24(a, (s32) r);

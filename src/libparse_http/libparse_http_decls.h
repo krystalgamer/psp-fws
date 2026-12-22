@@ -16,27 +16,19 @@ typedef unsigned char SceUChar;
 typedef unsigned int SceUInt32;
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260
-#define LIBSYM_strchr __asm__("strchr")
-#else
-#define LIBSYM_strchr
+#define func_00000BD0 strchr
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260 || FW_VERSION == 271
-#define LIBSYM_strcpy __asm__("strcpy")
-#else
-#define LIBSYM_strcpy
+#define func_00000B4C strcpy
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260
-#define LIBSYM_strlen __asm__("strlen")
-#else
-#define LIBSYM_strlen
+#define func_00000954 strlen
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260
-#define LIBSYM_strrchr __asm__("strrchr")
-#else
-#define LIBSYM_strrchr
+#define func_0000090C strrchr
 #endif
 
 #define HTTP_ISDIGIT(c) (((const u8 *)&D_00000C41)[(u8)(c)] & 4)
@@ -53,11 +45,11 @@ M2C_UNK *func_0000065C(void);
 char func_000006C4(char c);
 s32 func_000006F0(s32 c);
 M2C_UNK *func_00000704(void);
-char *func_0000090C(const char *s, char c) LIBSYM_strrchr;
+char *func_0000090C(const char *s, char c);
 int func_000009F0(const char *s1, const char *s2, int n);
-s32 func_00000954(const char *s) LIBSYM_strlen;
-u8 *func_00000B4C(u8 *arg0, u8 *arg1) LIBSYM_strcpy;
-char *func_00000BD0(const char *s, char c) LIBSYM_strchr;
+s32 func_00000954(const char *s);
+u8 *func_00000B4C(u8 *arg0, u8 *arg1);
+char *func_00000BD0(const char *s, char c);
 u8 *func_00000C48(u8 *arg0, u8 *arg1);
 char http_toupper_ext(char c) __asm__("func_000006C4");
 s32 module_start(void);

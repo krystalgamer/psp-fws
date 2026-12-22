@@ -5,27 +5,19 @@
 #include "m2c_macros.h"
 
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
-#define LIBSYM_memchr __asm__("memchr")
-#else
-#define LIBSYM_memchr
+#define func_00001D28 memchr
 #endif
 
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
-#define LIBSYM_memcmp __asm__("memcmp")
-#else
-#define LIBSYM_memcmp
+#define func_00001DD4 memcmp
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
-#define LIBSYM_memcpy __asm__("memcpy")
-#else
-#define LIBSYM_memcpy
+#define func_00001E14 memcpy
 #endif
 
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
-#define LIBSYM_memset __asm__("memset")
-#else
-#define LIBSYM_memset
+#define func_00001E48 memset
 #endif
 
 typedef struct {
@@ -80,11 +72,11 @@ extern s32 D_00003D90;
 M2C_UNK D_00003BEC();
 #endif
 s32 *func_00000A9C(void *arg0);
-void *func_00001D28(const void *s, int c, int n) LIBSYM_memchr;
+void *func_00001D28(const void *s, int c, int n);
 void *func_00001D60(void *dst, const void *src, s32 n);
-int func_00001DD4(const void *s1, const void *s2, int n) LIBSYM_memcmp;
-u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
-void *func_00001E48(void *s, int c, int n) LIBSYM_memset;
+int func_00001DD4(const void *s1, const void *s2, int n);
+u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2);
+void *func_00001E48(void *s, int c, int n);
 void func_00001EB4(const void *src, void *dst, s32 n);
 void func_00001ED8(void *p, s32 n);
 s32 func_000020D4(s32 arg0);

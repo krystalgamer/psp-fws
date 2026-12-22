@@ -371,9 +371,9 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
 
 extern float D_001A47A0, D_001A47A4;
 struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
-extern "C" void pT_D5D14(PT *t, int mode, float a, float b) __asm__("func_000D5D14");
 
-extern "C" void pT_D5D14(PT *t, int mode, float a, float b) {
+extern "C" void func_000D5D14(paf::PhTimer *t_, int mode, float a, float b) {
+    PT *t = (PT *)t_;
     float f;
     int n;
     float mn = D_001A47A0;

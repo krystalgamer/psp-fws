@@ -7133,7 +7133,11 @@ extern s16 D_001E50C0;
 extern M2C_UNK D_001E7BE8;
 extern s16 D_001E7C64;
 extern M2C_UNK D_001E8ED8;
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00012530(paf::View *v, s32 a, s32 b, u8 f);
+#else
 extern M2C_UNK func_00012530;
+#endif
 #ifdef __cplusplus
 void func_00015644(void *, void *, void *, bool);
 void func_00015C30(void *, void *, void *, bool);

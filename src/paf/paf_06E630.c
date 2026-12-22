@@ -132,7 +132,7 @@ s32 func_000C72A0(void) {
     return D_001A4624;
 }
 
-extern "C" void xb000C72AC(void *, void *) __asm__("func_000C8C60");
+extern "C" void func_000C8C60(void *, void *);
 extern "C" void func_000C72AC(char *self, s32 a1);
 
 extern "C" void func_000C72AC(char *self, s32 a1) {
@@ -150,11 +150,10 @@ extern "C" void func_000C72AC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x170, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
-    xb000C72AC(self + 0x1A0, t2);
+    func_000C8C60(self + 0x1A0, t2);
     *(s32 *)(self + 0x1AC) = 0;
 }
 
-extern "C" void xb000C7358(void *, void *) __asm__("func_000C8C60");
 extern "C" void func_000C7358(char *self, s32 a1);
 
 extern "C" void func_000C7358(char *self, s32 a1) {
@@ -172,17 +171,17 @@ extern "C" void func_000C7358(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x170, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
-    xb000C7358(self + 0x1A0, t2);
+    func_000C8C60(self + 0x1A0, t2);
     *(s32 *)(self + 0x1AC) = 0;
 }
 
-extern "C" void s1_C7404(void *) __asm__("func_000C8C9C");
+extern "C" void func_000C8C9C(void *);
 extern "C" void func_000C8C20(PafPtrArray *);
 extern "C" void func_000C7404(char *t);
 
 extern "C" void func_000C7404(char *t) {
     *(void **)t = &D_00199230;
-    s1_C7404(t + 0x1A0);
+    func_000C8C9C(t + 0x1A0);
     func_000C8C20((PafPtrArray *) (t + 0x190));
     func_000C8C20((PafPtrArray *) (t + 0x180));
     func_000C8C20((PafPtrArray *) (t + 0x170));
@@ -191,13 +190,12 @@ extern "C" void func_000C7404(char *t) {
     ((void(*)(void *))func_00001DB4)(t + 4);
 }
 
-extern "C" void s1_C7470(void *) __asm__("func_000C8C9C");
 extern "C" void func_000C8C20(PafPtrArray *);
 extern "C" void func_000C7470(char *t);
 
 extern "C" void func_000C7470(char *t) {
     *(void **)t = &D_00199230;
-    s1_C7470(t + 0x1A0);
+    func_000C8C9C(t + 0x1A0);
     func_000C8C20((PafPtrArray *) (t + 0x190));
     func_000C8C20((PafPtrArray *) (t + 0x180));
     func_000C8C20((PafPtrArray *) (t + 0x170));
@@ -206,13 +204,12 @@ extern "C" void func_000C7470(char *t) {
     ((void(*)(void *))func_00001DB4)(t + 4);
 }
 
-extern "C" void s1_C74DC(void *) __asm__("func_000C8C9C");
 extern "C" void func_000C8C20(PafPtrArray *);
 extern "C" void func_000C74DC(char *t);
 
 extern "C" void func_000C74DC(char *t) {
     *(void **)t = &D_00199230;
-    s1_C74DC(t + 0x1A0);
+    func_000C8C9C(t + 0x1A0);
     func_000C8C20((PafPtrArray *) (t + 0x190));
     func_000C8C20((PafPtrArray *) (t + 0x180));
     func_000C8C20((PafPtrArray *) (t + 0x170));
