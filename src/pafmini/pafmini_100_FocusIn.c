@@ -1388,7 +1388,7 @@ void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
 }
 
 void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
-    func_000553F0(arg0 + 0x20, arg1);
+    func_000553F0(arg0 + 0x20, arg1, arg2);
 }
 
 void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
@@ -1396,7 +1396,7 @@ void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
-    func_00055438(arg0 + 0x20, arg1);
+    func_00055438(arg0 + 0x20, arg1, arg2);
 }
 
 void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
@@ -1493,15 +1493,15 @@ void func_0008B5C8(s32 arg0, s32 arg1, void* arg2) {
 }
 
 void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
-    func_000553F0(arg0 + 0x20, arg1);
+    func_000553F0(arg0 + 0x20, arg1, (bool *) arg2);
 }
 
-void func_0008B600(s32 arg0) {
-    func_0003DEDC(arg0 + 0x20);
+void func_0008B600(s32 arg0, int arg1, int *arg2) {
+    func_0003DEDC((int *) (arg0 + 0x20), arg1, arg2);
 }
 
-void func_0008B61C(s32 arg0, s32 arg1) {
-    func_00055438(arg0 + 0x20, arg1);
+void func_0008B61C(s32 arg0, s32 arg1, float *arg2) {
+    func_00055438(arg0 + 0x20, arg1, arg2);
 }
 
 extern "C" void func_0008B638(s32 arg0, s32 arg1, void *arg2) {

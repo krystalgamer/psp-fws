@@ -5919,11 +5919,20 @@ s32 func_0003DE84(s32, s32, s32);
 #else
 M2C_UNK func_0003DE84(s32);
 #endif
+#if FW_VERSION == 100
+int func_0003DEDC(int *, int, int *);
+void func_0003E584(u32, u32);
+void func_0003EA60(void *);
+void func_000408E0(void *);
+void func_00042BAC(char *, int);
+void func_00042D04(char *);
+#else
 M2C_UNK func_0003DEDC(s32);
 M2C_UNK func_0003E584(M2C_UNK, M2C_UNK);
+#endif
 void func_0003E5F0(void);
 void func_0003E610(void);
-#if defined(__cplusplus) && FW_VERSION >= 150
+#if defined(__cplusplus)
 void func_0003E7F0(s32 arg0, s32 arg1, bool arg2);
 #else
 void func_0003E7F0(s32 arg0, s32 arg1, s32 arg2);
@@ -5975,7 +5984,11 @@ s32 func_00040774(struct Unk_func_00040774_0 *arg0);
 void func_000408AC(void *arg0, s32 arg1);
 void func_000408D0(struct Unk_func_000408D0_0 *arg0);
 void func_00040A0C(void *, void *);
+#if FW_VERSION == 100
+void func_00040A80(void *, int);
+#else
 s32 func_00040A80(s32, s32);
+#endif
 void func_00040B40(struct Unk_func_00040B40_0 *arg0);
 s32 func_00040B4C(void);
 #if FW_VERSION == 100
@@ -6245,15 +6258,24 @@ s32 func_000550F4(s32, s32, s32);
 #else
 s32 func_000550F4(s32, s32);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_000551B8(s32, s32, bool);
+#else
 s32 func_000551B8(s32, s32, s32);
+#endif
 #if FW_VERSION == 100
 s32 func_00055204(s32, s32, float);
 #endif
 #if FW_VERSION == 100
 s32 func_0005537C(s32, s32, s32);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_000553F0(s32, s32, bool *);
+s32 func_00055438(s32, s32, float *);
+#else
 s32 func_000553F0(s32, s32);
 s32 func_00055438(s32, s32);
+#endif
 #if FW_VERSION == 100
 s32 func_00055480(s32, s32, s32);
 #else
@@ -7070,8 +7092,13 @@ void func_0008B5AC(s32 arg0);
 #endif
 void func_0008B5C8(s32 arg0, s32 arg1, void* arg2);
 void func_0008B5E4(s32 arg0, s32 arg1, void *arg2);
+#if FW_VERSION == 100
+void func_0008B600(s32 arg0, int arg1, int *arg2);
+void func_0008B61C(s32 arg0, s32 arg1, float *arg2);
+#else
 void func_0008B600(s32 arg0);
 void func_0008B61C(s32 arg0, s32 arg1);
+#endif
 #if FW_VERSION != 100
 void *func_0008B630(void *arg0, s32 arg1, void *arg2);
 #endif
