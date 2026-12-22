@@ -867,6 +867,7 @@ s32 func_000361D0(struct Unk_func_000361D0_0 *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_000361D0(struct Unk_func_000361D0_0 *arg0, s32 arg1, s32 arg2) {
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
     s32 temp_v0;
     u8 *temp_s0;
 
@@ -875,9 +876,9 @@ s32 func_000361D0(struct Unk_func_000361D0_0 *arg0, s32 arg1, s32 arg2) {
     func_00074A58((s32) temp_s0, arg1);
     func_00034114((s32) arg0, 0x2A);
     temp_v0 = func_00075590(temp_s0, 1, 0);
-    ((MsVideoMainObj *)arg0)->unk7E4 = temp_v0;
+    obj->unk7E4 = temp_v0;
     if (temp_v0 >= 0) {
-        func_000A7750((s8 *)((MsVideoMainObj *)arg0)->unk7E0, temp_v0, (s32) &func_00035F8C, (s32) &func_00035FC4, (s32) &func_00035FFC);
+        func_000A7750((s8 *)obj->unk7E0, temp_v0, (s32) &func_00035F8C, (s32) &func_00035FC4, (s32) &func_00035FFC);
     }
     return 0;
 }
@@ -956,9 +957,10 @@ s32 func_00036280(struct Unk_func_00036280_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_00036280(struct Unk_func_00036280_0 *arg0) {
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
     s32 temp_v0;
 
-    if (func_000A6894(((MsVideoMainObj *)arg0)->unk7E0) == 0) {
+    if (func_000A6894(obj->unk7E0) == 0) {
         arg0->unk34 = 0;
         arg0->unk38 = 0;
         temp_v0 = func_000365F4(arg0, &arg0->unk54);
@@ -966,11 +968,11 @@ s32 func_00036280(struct Unk_func_00036280_0 *arg0) {
         if (arg0->pad7A[3] == 0) {
             arg0->unk40 = temp_v0;
         } else {
-            arg0->unk40 = func_00036848(arg0, ((MsVideoMainObj *)arg0)->unk58, &arg0->pad7A[6]);
+            arg0->unk40 = func_00036848(arg0, obj->unk58, &arg0->pad7A[6]);
         }
         arg0->unk48 = func_00037FD4((s32) arg0, (s32) &arg0->pad7A[0x4FE]);
         arg0->unk44 = func_000369F4(arg0, &arg0->pad7A[0x4EE]);
-        ((MsVideoMainObj *)arg0)->unk4C = ((MsVideoMainVt *)arg0->unk0)->fn90(arg0);
+        obj->unk4C = ((MsVideoMainVt *)arg0->unk0)->fn90(arg0);
     }
     return 0;
 }
@@ -1035,12 +1037,13 @@ void func_000365A8(struct Unk_func_000365A8_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 void func_000365A8(struct Unk_func_000365A8_0 *arg0) {
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((MsVideoMainObj *)arg0)->unk7E4;
+    temp_v0 = obj->unk7E4;
     if (temp_v0 >= 0) {
         sceIoClose(temp_v0);
-        ((MsVideoMainObj *)arg0)->unk7E4 = -2;
+        obj->unk7E4 = -2;
     }
     func_00032D00(arg0);
 }

@@ -330,11 +330,12 @@ struct Pair8 {
 };
 
 s32 func_0002C0E8(s32 self, s32 a, s32 v) {
+    CMutex *obj = (CMutex *)self;
     u16 t = v;
-    ((CMutex *)self)->Lock();
+    obj->Lock();
     Pair8 p = { a, t };
     func_0002BBA0((L202 *)(self + 8), (R202 *)&p);
-    ((CMutex *)self)->Unlock();
+    obj->Unlock();
     return 1;
 }
 

@@ -3203,19 +3203,20 @@ struct W33DF8 {
 };
 
 extern "C" s32 func_00033DF8(paf::PhWidget *self, s32 style, s32 a2, s32 a3) {
+    W33DF8 *obj = (W33DF8 *)self;
     if (style <= 0) {
         return self->paf::PhWidget::SetStyle(style, a2, a3);
     }
     if ((u32)(style - 1) < 0x13) {
         s32 idx = (style & 0xFFFF) - 1;
-        paf::PhWidget *w = ((W33DF8 *)self)->arr[idx];
+        paf::PhWidget *w = obj->arr[idx];
         if (w == 0) {
             return -1;
         }
         return ((s32 (*)(paf::PhWidget *, s32, s32))(*(void ***)w)[0x6C / 4])(w, a2, a3);
     }
     if (style == 0x14) {
-        paf::PhWidget **arr = ((W33DF8 *)self)->arr;
+        paf::PhWidget **arr = obj->arr;
         for (s32 i = 0; i < 0x13; i++) {
             paf::PhWidget *w = arr[i];
             if (__builtin_expect(w != 0, 0)) {

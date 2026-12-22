@@ -448,6 +448,7 @@ u8 vsh_2695A5B8(u8 arg0) {
 }
 
 void func_00015598(VecHeader *arg0, s32 arg1) {
+    VshMainObj *obj = (VshMainObj *)arg0;
     s32 temp_v0;
 
     arg0->data = 0;
@@ -455,9 +456,9 @@ void func_00015598(VecHeader *arg0, s32 arg1) {
     arg0->capacity = 0;
     D_0001AAC8 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
-    ((VshMainObj *)arg0)->unk00 = temp_v0;
+    obj->unk00 = temp_v0;
     if (temp_v0 != 0) {
-        ((VshMainObj *)arg0)->unk04 = arg1;
+        obj->unk04 = arg1;
     }
 }
 

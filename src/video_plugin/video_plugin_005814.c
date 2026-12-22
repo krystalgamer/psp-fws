@@ -1369,7 +1369,8 @@ extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
 }
 
 extern "C" s32 func_00009D70(paf::PhWidget *self, paf::PhEvent *ev) {
-    ((paf::PhHandler *)self)->HandleKeycodeEvent(ev);
+    paf::PhHandler *obj = (paf::PhHandler *)self;
+    obj->HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
     if (t == 0x11) {
         u32 k = ev->unk8;
@@ -1380,8 +1381,8 @@ extern "C" s32 func_00009D70(paf::PhWidget *self, paf::PhEvent *ev) {
         }
     } else if (t == 0x12) {
         u32 k = ev->unk8 & 0xFF;
-        if (k == 3) ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
-        else if (k == 4) ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
+        if (k == 3) obj->KillTimerCB(0x100000A);
+        else if (k == 4) obj->KillTimerCB(0x1000009);
     }
     return 1;
 }

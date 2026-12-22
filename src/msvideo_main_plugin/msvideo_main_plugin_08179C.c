@@ -567,40 +567,42 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_08179C", func_0008EC84);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_08179C", func_0008ECF4);
 
 s32 func_0008ED64(s32 arg0) {
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
     s32 var_v0;
 
-    if (((MsVideoMainObj *)arg0)->unk18 == 0) {
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
+    if (obj->unk18 == 0) {
+        var_v0 = obj->unk1C;
     } else {
         func_0008950C(arg0 + 0x18);
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
+        var_v0 = obj->unk1C;
     }
     if (var_v0 == 0) {
-        ((MsVideoMainObj *)arg0)->unk24 = 0;
+        obj->unk24 = 0;
     } else {
         var_v0 = func_0008950C(arg0 + 0x1C);
-        ((MsVideoMainObj *)arg0)->unk24 = 0;
+        obj->unk24 = 0;
     }
-    ((MsVideoMainObj *)arg0)->unk20 = 0;
+    obj->unk20 = 0;
     return var_v0;
 }
 
 s32 func_0008EDC4(s32 arg0) {
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
     s32 var_v0;
 
-    if (((MsVideoMainObj *)arg0)->unk18 == 0) {
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
+    if (obj->unk18 == 0) {
+        var_v0 = obj->unk1C;
     } else {
         func_0008950C(arg0 + 0x18);
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
+        var_v0 = obj->unk1C;
     }
     if (var_v0 == 0) {
-        ((MsVideoMainObj *)arg0)->unk24 = 0;
+        obj->unk24 = 0;
     } else {
         var_v0 = func_0008950C(arg0 + 0x1C);
-        ((MsVideoMainObj *)arg0)->unk24 = 0;
+        obj->unk24 = 0;
     }
-    ((MsVideoMainObj *)arg0)->unk20 = 0;
+    obj->unk20 = 0;
     return var_v0;
 }
 

@@ -429,6 +429,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0003D194);
 
 #if FW_VERSION >= 310
 s32 func_0003D264(VideoMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    VideoMainVer128 *obj = (VideoMainVer128 *)arg0;
     s32 temp_s0;
     void **temp_a0;
     void **temp_v0;
@@ -440,9 +441,9 @@ s32 func_0003D264(VideoMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = (void **)arg0->unk50;
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))(*(VideoMainVt **)temp_v0)->fn0C)(temp_v0, 0, ((VideoMainVer128 *)arg0)->unk128);
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))(*(VideoMainVt **)temp_v0)->fn0C)(temp_v0, 0, obj->unk128);
             temp_a0 = (void **)arg0->unk50;
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))(*(VideoMainVt **)temp_a0)->fn0C)(temp_a0, 1, ((VideoMainVer128 *)arg0)->unk138);
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))(*(VideoMainVt **)temp_a0)->fn0C)(temp_a0, 1, obj->unk138);
         }
     }
     func_000250EC((s32) temp_s4);
@@ -509,13 +510,14 @@ s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
+    VideoMainObj *obj = (VideoMainObj *)arg0;
     void *temp_v0;
 
-    temp_v0 = ((VideoMainObj *)arg0)->unkA4;
+    temp_v0 = obj->unkA4;
     if (temp_v0 != NULL) {
         return ((VideoMainObj *)temp_v0)->unk08;
     }
-    return ((VideoMainObj *)arg0)->unkB4;
+    return obj->unkB4;
 }
 #endif
 
@@ -1061,8 +1063,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00041D60);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00042C90);
 
 s32 func_00042E1C(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk8C = 0;
-    ((VideoMainObj *)arg0)->unk88 = 0;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk8C = 0;
+    obj->unk88 = 0;
     return 0;
 }
 #endif
@@ -2421,8 +2424,9 @@ void func_0004C260(struct Unk_func_0004C260_0 *arg0, u32 arg1) {
 
 #if FW_VERSION >= 300
 void func_0004C28C(struct Unk_func_0004C28C_0 *arg0, s32 arg1, s32 arg2) {
-    ((VideoMainObj *)arg0)->unk524 = arg1;
-    ((VideoMainObj *)arg0)->unk528 = arg2;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk524 = arg1;
+    obj->unk528 = arg2;
     func_0004C484();
 }
 #else
@@ -3077,13 +3081,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00048DB4);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049084);
 
 s32 func_00049108(void *arg0, void *arg1) {
+    VideoMainObj *obj = (VideoMainObj *)arg0;
     s32 temp_s2;
     void **temp_v1;
 
     temp_s2 = arg0 + 0x54;
     func_000250D0(temp_s2);
-    temp_v1 = ((VideoMainObj *)arg0)->unk74;
-    ((VideoMainObj *)arg0)->unk74 = (void **) (arg1 + 0x24);
+    temp_v1 = obj->unk74;
+    obj->unk74 = (void **) (arg1 + 0x24);
     *temp_v1 = arg1;
     ((VideoMainObj *)arg1)->unk24 = 0;
     func_000250EC(temp_s2);
@@ -3159,8 +3164,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049DC0);
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049F3C);
 
 s32 func_00042E1C(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk8C = 0;
-    ((VideoMainObj *)arg0)->unk88 = 0;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk8C = 0;
+    obj->unk88 = 0;
     return 0;
 }
 
