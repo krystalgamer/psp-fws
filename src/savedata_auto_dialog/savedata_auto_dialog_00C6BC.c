@@ -1282,32 +1282,32 @@ s32 func_0000EFD4(void *o, s32 job) {
     return 0;
 }
 
-extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *self, s32 a2, s32 a3) {
+extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_0000B084(self->owner->jobMgr, a2, 3);
-    if (self->nextIndex != -1) goto bad;
+    func_0000B084(loader->owner->jobMgr, a2, 3);
+    if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
-        func_0000BD58((SuStateObj *)(self), 8);
+        func_0000BD58((SuStateObj *)(loader), 8);
     } else if (a3 == -2) {
         goto bad;
     } else {
-        func_0000BD58((SuStateObj *)(self), 0x10);
+        func_0000BD58((SuStateObj *)(loader), 0x10);
     }
-    if (self->cb28 == 0) return;
-    cb = self->cb28;
-    w = self->owner->list;
-    idx = self->curIndex;
+    if (loader->cb28 == 0) return;
+    cb = loader->cb28;
+    w = loader->owner->list;
+    idx = loader->curIndex;
     hi = w->curIndex;
     lo = w->unk338;
     if (idx < hi - lo) return;
     if (hi + (w->unk334 - lo) - 1 < idx) return;
-    cb(self->owner, self);
+    cb(loader->owner, loader);
     return;
 bad:
-    func_0000BD58((SuStateObj *) self, 0x10);
+    func_0000BD58((SuStateObj *) loader, 0x10);
 }
 
 s32 func_0000F198(SdPreviewLoader *o) {
