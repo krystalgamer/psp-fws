@@ -66,18 +66,18 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078838);
 #else
 float func_00078838(void *arg0) {
     float var_f0;
-    void *temp_v0;
+    struct PafTimerTarget *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_v0 = ((struct PafTimerOwner *) arg0)->unk1C;
     var_f0 = 0.0f;
     if (temp_v0 != NULL) {
-        var_f0 = M2C_FIELD(temp_v0, float *, 0x130);
+        var_f0 = temp_v0->unk130;
     }
     return var_f0;
 }
 
 void func_00078850(s32 arg0) {
-    s32 q = M2C_FIELD(arg0, s32 *, 0x1C);
+    s32 q = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
     if (q != 0) {
         func_0004BF08(q);
     }
@@ -88,7 +88,7 @@ void func_00078850(s32 arg0) {
 M2C_UNK func_00078850(s32 arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    var_v0 = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
     if (var_v0 == 0) {
 
     } else {
@@ -1058,11 +1058,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B4FC);
 extern "C" void func_0007B040(void *, s32);
 extern "C" void func_0007BE90(void *, s32);
 
-extern "C" void func_0007B728(void *self) {
+extern "C" void func_0007B728(void *self_) {
+    struct PafXmAppear *self = (struct PafXmAppear *) self_;
     func_0007B040(self, 0x10002);
-    M2C_FIELD(self, s32 *, 0x1538) = 10;
-    func_0007BE90(self, M2C_FIELD(self, s32 *, 0x1548) | M2C_FIELD(self, s32 *, 0x154C));
-    void *w = M2C_FIELD(self, void **, 0x280);
+    self->unk1538 = 10;
+    func_0007BE90(self, self->unk1548 | self->unk154C);
+    void *w = self->unk280;
     if (__builtin_expect(w != 0, 0)) {
         ((void (*)(void *, s32, s32))func_0004A0A4)(w, 0x22, 0);
         vec4 v;
@@ -1070,9 +1071,9 @@ extern "C" void func_0007B728(void *self) {
         v.y = 0.0f;
         v.z = 0.0f;
         v.w = 1.0f;
-        ((void (*)(void *, s32, const vec4 *))func_0004A290)(M2C_FIELD(self, void **, 0x280), 0x12, &v);
+        ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->unk280, 0x12, &v);
     }
-    void *w2 = M2C_FIELD(self, void **, 0x284);
+    void *w2 = self->unk284;
     if (__builtin_expect(w2 != 0, 0)) {
         ((void (*)(void *, s32, s32))func_0004A0A4)(w2, 0x22, 0);
         vec4 v;
@@ -1080,7 +1081,7 @@ extern "C" void func_0007B728(void *self) {
         v.y = 0.0f;
         v.z = 0.0f;
         v.w = 1.0f;
-        ((void (*)(void *, s32, const vec4 *))func_0004A290)(M2C_FIELD(self, void **, 0x284), 0x12, &v);
+        ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->unk284, 0x12, &v);
     }
 }
 #else
@@ -3104,22 +3105,23 @@ void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081414);
 #else
-void func_00081414(void *arg0, s32 arg1, float arg2) {
-    s32 var_a0;
+void func_00081414(void *arg0_, s32 arg1, float arg2) {
+    struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
+    void *var_a0;
 
     switch (arg1) {                                 /* irregular */
     case 4:
-        var_a0 = M2C_FIELD(arg0, s32 *, 0x280);
+        var_a0 = arg0->unk280;
 block_7:
-        if (var_a0 != 0) {
+        if (var_a0 != NULL) {
             ((paf::PhSText *) var_a0)->SetColumnOffset(arg2);
         }
         break;
     case 6:
-        var_a0 = M2C_FIELD(arg0, s32 *, 0x288);
+        var_a0 = arg0->unk288;
         goto block_7;
     case 5:
-        var_a0 = M2C_FIELD(arg0, s32 *, 0x284);
+        var_a0 = arg0->unk284;
         goto block_7;
     }
 }
@@ -3500,7 +3502,7 @@ extern "C" const float D_000DA35C;
 
 extern "C" void func_00082654(void *a0, void *a1, s32 a2, vec4 *a3) {
     float f0 = a3->x;
-    float f1 = M2C_FIELD(a1, float *, 0x10);
+    float f1 = ((struct PafAnimParam *) a1)->unk10;
     float v;
     if (f0 > f1) {
         v = f0;
@@ -3512,7 +3514,7 @@ extern "C" void func_00082654(void *a0, void *a1, s32 a2, vec4 *a3) {
         a3->w = k;
         v = f1;
     }
-    M2C_FIELD(a0, V24_82654 **, 0x1E8)->v24(7, 0x14, v);
+    ((V24_82654 *) ((struct PafXmAppear *) a0)->unk1E8)->v24(7, 0x14, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082654);
@@ -3634,7 +3636,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082BE8);
 #else
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
-    M2C_FIELD(arg3, s32 *, 0x788) = 0;
+    ((struct PafAnimState *) arg3)->unk788 = 0;
 }
 #endif
 
@@ -3691,12 +3693,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082C18);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082D88);
 #else
 void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    struct PafAnimState *st = (struct PafAnimState *) arg3;
     float temp_f2;
-    void **temp_a0;
+    struct PafAppearVtable **temp_a0;
 
-    temp_f2 = M2C_FIELD(arg1, float *, 0x10);
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x1E8);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, float), 0x24)(temp_a0, 6, 0x14, (M2C_FIELD(arg3, float *, 0x480) * (D_000DA37C - temp_f2)) + (M2C_FIELD(arg3, float *, 0x490) * temp_f2));
+    temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
+    temp_a0 = ((struct PafXmAppear *) arg0)->unk1E8;
+    (*temp_a0)->v24(temp_a0, 6, 0x14, (st->unk480 * (D_000DA37C - temp_f2)) + (st->unk490 * temp_f2));
 }
 
 struct B_2DD8 { char pad[0x4a0]; vec4 c0, c1; };
@@ -3789,12 +3792,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008304C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083510);
 #else
 void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    struct PafAnimState *st = (struct PafAnimState *) arg3;
     float temp_f2;
-    void **temp_a0;
+    struct PafAppearVtable **temp_a0;
 
-    temp_f2 = M2C_FIELD(arg1, float *, 0x10);
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x1E8);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, float), 0x24)(temp_a0, 2, 0x14, (M2C_FIELD(arg3, float *, 0x600) * (D_000DA398 - temp_f2)) + (M2C_FIELD(arg3, float *, 0x610) * temp_f2));
+    temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
+    temp_a0 = ((struct PafXmAppear *) arg0)->unk1E8;
+    (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (D_000DA398 - temp_f2)) + (st->unk610 * temp_f2));
 }
 #endif
 
@@ -4501,15 +4505,16 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008567C);
 #if FW_VERSION == 100
 extern "C" s32 func_000856F8(void *arg0, void *arg1, s32 arg2);
 
-extern "C" s32 func_000856F8(void *arg0, void *arg1, s32 arg2) {
-    void *t;
+extern "C" s32 func_000856F8(void *arg0_, void *arg1, s32 arg2) {
+    struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
+    struct PafAppearSubE0 *t;
     if (arg2 != 0x1A) {
         return -1;
     }
-    t = M2C_FIELD(arg0, void **, 0xE0);
+    t = arg0->unkE0;
     if (__builtin_expect(t != NULL, 0)) {
         func_0004A5A4(t);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), s8 *, 0xC) = (s8) (M2C_FIELD(arg1, s32 *, 4) != 0);
+        arg0->unkE0->unkC = (s8) (((struct PafAnimParam *) arg1)->unk04 != 0);
     }
     return 0;
 }
@@ -4538,38 +4543,40 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009B76C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0009B76C(void *arg0, s32 arg1, void *arg2) {
+s32 func_0009B76C(void *arg0_, s32 arg1, void *arg2_) {
+    struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
+    struct PafIvec4 *arg2 = (struct PafIvec4 *) arg2_;
     s32 var_v0;
 
     switch (arg1) {                                 /* irregular */
     case 0x46:
-        M2C_FIELD(arg0, s32 *, 0xB60) = (s32) M2C_FIELD(arg2, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 0xB64) = (s32) M2C_FIELD(arg2, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0xB68) = (s32) M2C_FIELD(arg2, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xB6C) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        arg0->unkB60.x = arg2->x;
+        arg0->unkB60.y = arg2->y;
+        arg0->unkB60.z = arg2->z;
+        arg0->unkB60.w = arg2->w;
 block_8:
         var_v0 = 0;
         break;
     default:
-        var_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(), 0x18)();
+        var_v0 = arg0->vtable->v18();
         break;
     case 0x48:
-        M2C_FIELD(arg0, s32 *, 0xB80) = (s32) M2C_FIELD(arg2, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 0xB84) = (s32) M2C_FIELD(arg2, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0xB88) = (s32) M2C_FIELD(arg2, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xB8C) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        arg0->unkB80.x = arg2->x;
+        arg0->unkB80.y = arg2->y;
+        arg0->unkB80.z = arg2->z;
+        arg0->unkB80.w = arg2->w;
         goto block_8;
     case 0x49:
-        M2C_FIELD(arg0, s32 *, 0xBA0) = (s32) M2C_FIELD(arg2, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 0xBA4) = (s32) M2C_FIELD(arg2, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0xBA8) = (s32) M2C_FIELD(arg2, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xBAC) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        arg0->unkBA0.x = arg2->x;
+        arg0->unkBA0.y = arg2->y;
+        arg0->unkBA0.z = arg2->z;
+        arg0->unkBA0.w = arg2->w;
         goto block_8;
     case 0x47:
-        M2C_FIELD(arg0, s32 *, 0xB70) = (s32) M2C_FIELD(arg2, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 0xB74) = (s32) M2C_FIELD(arg2, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0xB78) = (s32) M2C_FIELD(arg2, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xB7C) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        arg0->unkB70.x = arg2->x;
+        arg0->unkB70.y = arg2->y;
+        arg0->unkB70.z = arg2->z;
+        arg0->unkB70.w = arg2->w;
         goto block_8;
     }
     return var_v0;
@@ -5470,21 +5477,22 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000882DC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00088354(void *arg0) {
+extern "C" void func_00088354(void *arg0_) {
+    struct PafFontCache *arg0 = (struct PafFontCache *) arg0_;
     if (arg0 != NULL) {
-        s32 a1 = M2C_FIELD(arg0, s32 *, 0x4C);
+        s32 a1 = arg0->unk4C;
         if (a1 != 0) {
             s32 i = 0;
             s32 off = 0;
-            if (M2C_FIELD(arg0, s32 *, 0x44) > 0) {
+            if (arg0->unk44 > 0) {
                 register s32 n __asm__("$2"); /* stand-in */
                 do {
                     func_0008841C(arg0, a1 + off);
                     i++;
                     off += 0x34;
-                    n = M2C_FIELD(arg0, s32 *, 0x44);
+                    n = arg0->unk44;
                     if (i >= n) break;
-                    a1 = M2C_FIELD(arg0, s32 *, 0x4C);
+                    a1 = arg0->unk4C;
                 } while (1);
             }
         }
@@ -5507,35 +5515,35 @@ void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" void func_0008841C(s32 arg0_, s32 arg1_) {
-    void *arg0 = (void *) arg0_;
-    void *arg1 = (void *) arg1_;
+    struct PafFontCache *arg0 = (struct PafFontCache *) arg0_;
+    struct PafFontEntry *arg1 = (struct PafFontEntry *) arg1_;
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_a0_4;
 
     if (arg0 != NULL) { if (arg1 != NULL) {
-        temp_a0 = M2C_FIELD(arg1, s32 *, 0x18);
+        temp_a0 = arg1->unk18;
         if (temp_a0 != 0) {
-            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0);
-            M2C_FIELD(arg1, s32 *, 0x18) = 0;
+            arg0->free_fn(temp_a0);
+            arg1->unk18 = 0;
         }
-        temp_a0_2 = M2C_FIELD(arg1, s32 *, 0x20);
+        temp_a0_2 = arg1->unk20;
         if (temp_a0_2 != 0) {
-            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0_2);
-            M2C_FIELD(arg1, s32 *, 0x20) = 0;
+            arg0->free_fn(temp_a0_2);
+            arg1->unk20 = 0;
         }
-        temp_a0_3 = M2C_FIELD(arg1, s32 *, 0x28);
+        temp_a0_3 = arg1->unk28;
         if (temp_a0_3 != 0) {
-            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0_3);
-            M2C_FIELD(arg1, s32 *, 0x28) = 0;
+            arg0->free_fn(temp_a0_3);
+            arg1->unk28 = 0;
         }
-        temp_a0_4 = M2C_FIELD(arg1, s32 *, 0x30);
+        temp_a0_4 = arg1->unk30;
         if (temp_a0_4 != 0) {
-            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0_4);
-            M2C_FIELD(arg1, s32 *, 0x30) = 0;
+            arg0->free_fn(temp_a0_4);
+            arg1->unk30 = 0;
         }
-        M2C_FIELD(arg1, s32 *, 0) = 0;
+        arg1->unk0 = 0;
     }
     }
 }

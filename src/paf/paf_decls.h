@@ -4554,6 +4554,96 @@ struct Unk_func_0012480C_0 {
     s32 unk60C;
 };
 
+struct PafTimerTarget {
+    u8 pad0[0x130];
+    float unk130;
+};
+
+struct PafTimerOwner {
+    u8 pad0[0x1C];
+    struct PafTimerTarget *unk1C;
+};
+
+struct PafIvec4 {
+    s32 x, y, z, w;
+};
+
+struct PafAppearSubE0 {
+    u8 pad0[0xC];
+    s8 unkC;
+};
+
+struct PafAppearVtable {
+    u8 pad0[0x18];
+    s32 (*v18)();
+    u8 pad1C[0x8];
+    M2C_UNK (*v24)(void *, M2C_UNK, M2C_UNK, float);
+};
+
+struct PafXmAppear {
+    struct PafAppearVtable *vtable;
+    u8 pad4[0xDC];
+    struct PafAppearSubE0 *unkE0;
+    u8 padE4[0x104];
+    struct PafAppearVtable **unk1E8;
+    u8 pad1EC[0x94];
+    void *unk280;
+    void *unk284;
+    void *unk288;
+    u8 pad28C[0x8D4];
+    struct PafIvec4 unkB60;
+    struct PafIvec4 unkB70;
+    struct PafIvec4 unkB80;
+    u8 padB90[0x10];
+    struct PafIvec4 unkBA0;
+    u8 padBB0[0x988];
+    s32 unk1538;
+    u8 pad153C[0xC];
+    s32 unk1548;
+    s32 unk154C;
+};
+
+struct PafAnimParam {
+    u8 pad0[0x4];
+    s32 unk04;
+    u8 pad8[0x8];
+    float unk10;
+};
+
+struct PafAnimState {
+    u8 pad0[0x480];
+    float unk480;
+    u8 pad484[0xC];
+    float unk490;
+    u8 pad494[0x16C];
+    float unk600;
+    u8 pad604[0xC];
+    float unk610;
+    u8 pad614[0x174];
+    s32 unk788;
+};
+
+struct PafFontCache {
+    u8 pad0[0x38];
+    M2C_UNK (*free_fn)(s32);
+    u8 pad3C[0x8];
+    s32 unk44;
+    u8 pad48[0x4];
+    s32 unk4C;
+};
+
+struct PafFontEntry {
+    s32 unk0;
+    u8 pad4[0x14];
+    s32 unk18;
+    u8 pad1C[0x4];
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
+    u8 pad2C[0x4];
+    s32 unk30;
+};
+
 struct PafImeDict {
     u8 pad0[0x14];
     s32 unk14;
