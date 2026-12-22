@@ -7,11 +7,10 @@
 #include "game_plugin_decls.h"
 
 #if FW_VERSION == 100
-int Class_00012158::Shutdown()
-{
-    Clear();
-    paf::View::Unload(view, 0);
-    paf::View *v = (paf::View *) paf::View::Find(view->unk10);
+extern "C" int func_000081A4(Class_00012158 *self) {
+    self->Clear();
+    paf::View::Unload(self->view, 0);
+    paf::View *v = (paf::View *) paf::View::Find(self->view->unk10);
     if (v != 0) {
         v->PageActivate(v->unk1C8);
     }
@@ -22,9 +21,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000081A4);
 #endif
 
 #if FW_VERSION == 100
-const char *Class_00012158::GetPageName() const
-{
-    switch (unk30) {
+extern "C" const char *func_000081FC(const Class_00012158 *self) {
+    switch (self->unk30) {
     case 0:
         return "page_umd_load";
     case 1:

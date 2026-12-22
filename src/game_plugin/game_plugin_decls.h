@@ -377,6 +377,9 @@ struct VListNode {
 /* the list's (empty) allocator, passed by reference to the ctor */
 class VAlloc {
 };
+class VList;
+extern "C" void func_000066A4(VList *);
+extern "C" void func_00000D9C(VList *, void *const &);
 class VList {
 public:
     VListNode *head;
@@ -384,8 +387,8 @@ public:
     VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
     VList(const VAlloc &a = VAlloc());
     ~VList();
-    void Clear() __asm__("func_000066A4");
-    void PushBack(void *const &v) __asm__("func_00000D9C");
+    inline void Clear() { func_000066A4(this); }
+    inline void PushBack(void *const &v) { func_00000D9C(this, v); }
 
     class iterator {
     public:
@@ -428,6 +431,12 @@ public:
 
 #ifdef __cplusplus
 /* D_000115B0: a job/task list owner (vtable _ZTV14Class_00011F38 = D_00011F38 - 8); its list at +0x10 */
+class Class_00011F38;
+struct VListItem;
+extern "C" void func_0000744C(void *);
+extern "C" VListItem *func_00007400(Class_00011F38 *, s32);
+extern "C" void func_000074D0(Class_00011F38 *);
+extern "C" void func_00006578(Class_00011F38 *);
 class Class_00011F38 {
 public:
     Class_00011F38();
@@ -436,22 +445,24 @@ public:
     s32 unk08;              /* +0x08 job */
     s32 unk0C;
     VList list;             /* +0x10 */
-    void Reset() __asm__("func_0000744C");
-    VListItem *Find(s32 id) __asm__("func_00007400");
-    void CancelJobs() __asm__("func_000074D0");
-    void Dump() __asm__("func_00006578");    /* delete the items, clear the list and the state */
+    inline void Reset() { func_0000744C(this); }
+    inline VListItem *Find(s32 id) { return func_00007400(this, id); }
+    inline void CancelJobs() { func_000074D0(this); }
+    inline void Dump() { func_00006578(this); }    /* delete the items, clear the list and the state */
 };
 #endif
 
 #ifdef __cplusplus
 /* a cancellable job slot (state 1: running, 3: cancelled) */
+class GameJob;
+extern "C" void func_00007148(GameJob *);
 class GameJob {
 public:
     s32 unk00;
     s32 state;              /* +0x04 */
     s32 job;                /* +0x08 */
     s32 unk0C;
-    void Cancel() __asm__("func_00007148");
+    inline void Cancel() { func_00007148(this); }
     bool IsDone() const { return state == 2; }
 };
 /* the entries of D_000115B0's list */
@@ -494,11 +505,12 @@ struct VMapNode {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+extern "C" void *func_000010AC(void **);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_000010AC");
+    inline VMapNode *First() { return (VMapNode *)func_000010AC((void **)this); }
     void Clear();
 };
 void func_00000E6C(VMap *map);
@@ -672,13 +684,20 @@ public:
 
 #ifdef __cplusplus
 /* D_0001157C: the plugin's page manager (vtable D_00012158 - 8; D2 not in the binary) */
+class Class_00012158;
+#if FW_VERSION == 100
+extern "C" const char *func_000081FC(const Class_00012158 *);
+#else
+extern "C" s32 func_000081FC(...);
+#endif
+extern "C" int func_000081A4(Class_00012158 *);
 class Class_00012158 : public PageManager {
 public:
     Class_00012158(s32 arg1);
     virtual ~Class_00012158();
     virtual void Init(paf::View *view);
-    const char *GetPageName() const __asm__("func_000081FC");   /* the page for the mode unk30 */
-    int Shutdown() __asm__("func_000081A4");   /* clear, unload the view, reactivate the caller page */
+    inline const char *GetPageName() const { return (const char *)func_000081FC(this); }   /* the page for the mode unk30 */
+    inline int Shutdown() { return func_000081A4(this); }   /* clear, unload the view, reactivate the caller page */
     s32 unk30;              /* +0x30 page mode (-1: none) */
 };
 #endif
@@ -714,6 +733,8 @@ namespace paf {
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+extern "C" void *func_00003F78(void *, const u16 *, s32);
+extern "C" void *func_00003B64(void *, const u16 *);
 class Str_00000E88 {
 public:
     Str_00000E88() : buf(&PRX_ZERO), len(0) {}
@@ -721,8 +742,8 @@ public:
     s32 len;
     ~Str_00000E88();
     Str_00000E88 &operator=(const Str_00000E88 &o);
-    Str_00000E88 &Assign(const u16 *s, s32 n) __asm__("func_00003F78");
-    Str_00000E88 &operator=(const u16 *s) __asm__("func_00003B64");
+    inline Str_00000E88 &Assign(const u16 *s, s32 n) { return *(Str_00000E88 *)func_00003F78(this, s, n); }
+    inline Str_00000E88 &operator=(const u16 *s) { return *(Str_00000E88 *)func_00003B64(this, s); }
 };
 /* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
 class Str_00000E88Local {
@@ -1282,7 +1303,6 @@ void func_00003F08(M2C_UNK **arg0);
 #endif
 void func_00003F18(M2C_UNK **arg0);
 /* 2.82-3.40 callers (C-style) */
-M2C_UNK func_00003F78(s32 str, const u16 *s, s32 len);
 void func_0000403C(M2C_UNK **arg0);
 void func_000040DC(M2C_UNK **arg0);
 void func_0000412C(M2C_UNK **arg0);
@@ -1440,7 +1460,6 @@ void func_00008160(Class_00012158 *mgr, s32 mode);
 #ifdef __cplusplus
 void func_00008180(Class_00012158 *mgr);
 #endif
-s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
 s32 func_00008284(s32 idx, GameSfoInfo *out);
 #ifdef __cplusplus

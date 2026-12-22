@@ -864,7 +864,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001120);
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000011EC);
 
-Str_000010D4 &Str_000010D4::operator=(const Str_000010D4 &o) {
+VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }

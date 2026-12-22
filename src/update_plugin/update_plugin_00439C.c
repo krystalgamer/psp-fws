@@ -240,20 +240,20 @@ void func_00004E0C(VStrArray *arg0, s32 arg1) {
 
 // symbol: func_00004E40
 
-void VStrArray::Clear() {
-    if (data != NULL) {
-        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
-        if (count <= 0) {
-            sce_paf_private_free2(data);
+extern "C" void func_00004E40(VStrArray *self) {
+    if (self->data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded self->data pointer) */
+        if (self->count <= 0) {
+            sce_paf_private_free2(self->data);
         } else {
-            for (s32 i = 0; i < count; i++) {
-                data[i].~VStr();
+            for (s32 i = 0; i < self->count; i++) {
+                self->data[i].~VStr();
             }
-            sce_paf_private_free2(data);
+            sce_paf_private_free2(self->data);
         }
-        data = NULL;
-        count = 0;
-        capacity = 0;
+        self->data = NULL;
+        self->count = 0;
+        self->capacity = 0;
     }
 }
 
@@ -287,29 +287,30 @@ void func_00004F5C(VStrArray *a) {
 
 // symbol: func_00005130
 
-void VStrArray::Reserve(s32 n) {
-    if (data == 0) {
-        data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
-        capacity = n;
+extern "C" void func_00005130(s32 self_raw, s32 n) {
+    VStrArray *self = (VStrArray *)self_raw;
+    if (self->data == 0) {
+        self->data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
+        self->capacity = n;
         return;
     }
     VStr *nd = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
-    for (s32 i = 0; i < count; i++) {
-        VStr *src = &data[i];
+    for (s32 i = 0; i < self->count; i++) {
+        VStr *src = &self->data[i];
         VStr *p = &nd[i];
         if (p != 0) {
             new (p) VStr(*src);
         }
     }
-    for (s32 i = 0; i < count; i++) {
-        data[i].~VStr();
+    for (s32 i = 0; i < self->count; i++) {
+        self->data[i].~VStr();
     }
     {
-        VStr *old = data;
+        VStr *old = self->data;
         sce_paf_private_free2(old);
     }
-    data = nd;
-    capacity = n;
+    self->data = nd;
+    self->capacity = n;
 }
 
 #if FW_VERSION == 100

@@ -480,20 +480,19 @@ extern const char D_0002A070[];
 extern const char D_0002A098[];
 extern const char D_0002A0A4[];
 
-Arg6764 *func_00003E88(VMap *, const Str_00003E3C *);
 }
 
 static inline void setArgInt6764(VMap &m, const char *key, s32 v) {
     Str_00003E3C k;
     k = key;
-    Arg6764 *dst = func_00003E88(&m, &k);
+    Arg6764 *dst = (Arg6764 *)func_00003E88(&m, k);
     *dst = Arg6764(v);
 }
 
 static inline void setArgStr6764(VMap &m, const char *key, const char *s) {
     Str_00003E3C k;
     k = key;
-    Arg6764 *dst = func_00003E88(&m, &k);
+    Arg6764 *dst = (Arg6764 *)func_00003E88(&m, k);
     *dst = Arg6764(s);
 }
 
