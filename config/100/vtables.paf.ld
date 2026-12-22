@@ -321,3 +321,5 @@ func_001130D8 = _ZN13Appear_112B60C1EPN3paf8PhWidgetE;
 _ZN3paf8PhXmList16DeleteItem_timerEi = func_0009ABBC;
 func_00109DAC = _ZN11PafXmAppear15Method_00109DACEv;
 D_00135824 = 0x00135824;
+_ZTVN3paf7PhPlaneE = 0x0012F240;
+func_000EDF20 = _ZN3paf7PhPlaneC2EPNS_8PhWidgetEPNS_8PhAppearE;

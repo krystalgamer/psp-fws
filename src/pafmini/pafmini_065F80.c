@@ -53,21 +53,9 @@ struct App_65FC4 {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
-struct W_65FC4 {
-    void *vt;
-    u8 pad[0x10];
-    u32 f14;
-};
-extern "C" void func_00065FC4(W_65FC4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_65FC4(self));
-    self->vt = &D_000D8E30;
-    self->f14 |= 0x100;
-}
-
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(W_65FC4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_65FC4(self));
-    self->vt = &D_000D8E30;
-    self->f14 |= 0x100;
+paf::PhPlane::PhPlane(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_65FC4(this)) {
+    flags |= 0x100;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00065FC4);

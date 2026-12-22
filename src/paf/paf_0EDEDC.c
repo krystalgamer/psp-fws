@@ -49,21 +49,9 @@ struct App_EDF20 {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
-struct W_EDF20 {
-    void *vt;
-    u8 pad[0x10];
-    u32 f14;
-};
-extern "C" void func_000EDF20(W_EDF20 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_EDF20(self));
-    self->vt = &D_0019AD38;
-    self->f14 |= 0x100;
-}
-
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(W_EDF20 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_EDF20(self));
-    self->vt = &D_0019AD38;
-    self->f14 |= 0x100;
+paf::PhPlane::PhPlane(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_EDF20(this)) {
+    flags |= 0x100;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EDEDC", func_000EDF20);
