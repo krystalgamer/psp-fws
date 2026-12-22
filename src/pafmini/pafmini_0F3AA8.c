@@ -550,7 +550,7 @@ void func_000F4130(void)
 
 INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_000E0340);
 
-extern const float k_gu1 __asm__("D_0010D5F0");
+extern const float D_0010D5F0;
 
 void sceGuStart(int type, void *list, int size)
 {
@@ -573,7 +573,7 @@ void sceGuStart(int type, void *list, int size)
 		sceGuSetDither(dither_matrix.m);
 		sceGuPatchDivide(16, 16);
 		sceGuColorMaterial(7);
-		float one = k_gu1;
+		float one = D_0010D5F0;
 
 		sceGuSpecular(one);
 		sceGuTexScale(one, one);
@@ -1413,7 +1413,7 @@ void sceGuLightColor(int light, int component, unsigned int color)
 	}
 }
 
-extern const unsigned d_gu1[1] __asm__("D_0010D5F0") = {0x3F800000};
+const float D_0010D5F0 = 1.0f;
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {

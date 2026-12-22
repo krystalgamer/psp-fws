@@ -578,7 +578,7 @@ void func_00119F0C(void)
 
 INCLUDE_RODATA("nonmatchings/paf_libgu", D_001A29C8);
 
-extern const float k_gu1 __asm__("D_00137078");
+extern const float D_00137078;
 
 void sceGuStart(int type, void *list, int size)
 {
@@ -601,7 +601,7 @@ void sceGuStart(int type, void *list, int size)
 		func_0011A0B8(dither_matrix.m);
 		func_0011C0B0(16, 16);
 		func_0011C18C(7);
-		float one = k_gu1;
+		float one = D_00137078;
 
 		sceGuSpecular(one);
 		sceGuTexScale(one, one);
