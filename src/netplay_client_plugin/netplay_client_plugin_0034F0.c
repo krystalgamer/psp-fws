@@ -19,9 +19,7 @@ struct RbTree_000034F0 {
 };
 
 // symbol: func_000034F0
-extern "C" void func_000034F0(void *tree_raw, void *x_raw) {
-    RbTree_000034F0 *tree = (RbTree_000034F0 *)tree_raw;
-    RbNode_000034F0 *x = (RbNode_000034F0 *)x_raw;
+extern "C" void func_000034F0(RbTree_000034F0 *tree, RbNode_000034F0 *x) {
     RbNode_000034F0 *xl = x->left;
     x->color = 1;
     if (xl != 0) {
