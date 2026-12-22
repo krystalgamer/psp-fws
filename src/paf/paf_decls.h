@@ -4585,6 +4585,110 @@ struct Unk_func_0012480C_0 {
     s32 unk60C;
 };
 
+struct PafMiconRes {
+    u8 pad0[0x8];
+    s32 unk8;
+};
+
+struct PafMiconPlayer {
+    u8 pad0[0x4];
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[0x18];
+    struct PafMiconRes *unk48;
+    struct PafMiconRes *unk4C;
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+#if LAYOUT_270_P80 > 0
+    u8 pad60[LAYOUT_270_P80];
+#endif
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    u8 pad6C[0x4];
+    s32 unk70;
+    u8 pad74[0x30];
+    s32 unkA4;
+};
+
+struct PafMiconObj280 {
+    u8 pad0[0x1C + LAYOUT_280_P4];
+    void *unk1C;
+};
+
+struct PafMiconAudio {
+    u8 pad0[0xD8 + LAYOUT_200_P8];
+    s32 unkD8;
+    s32 unkDC;
+};
+
+struct PafScreenRef {
+    M2C_UNK *vtable;
+    u8 pad4[0x30];
+    struct PSJSRefObj *ref34;
+};
+
+struct PafCameraSub {
+    u8 pad0[0x344];
+    s32 unk344;
+};
+
+#ifdef __cplusplus
+struct PafCameraVtable {
+    u8 pad0[0xAC];
+    int (*vAC)(void *, paf::SurfaceRCPtr<paf::Surface> *, int);
+    u8 padB0[0x8];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void **, M2C_UNK);
+};
+
+struct PafCameraVtable200 {
+    u8 pad0[0xB8 + LAYOUT_200_P4];
+    M2C_UNK (*vB8)(void **, M2C_UNK, M2C_UNK);
+};
+#endif
+
+struct PafCameraObj {
+    void *vtable;
+    u8 pad4[0x32C];
+    float f330;
+    float f334;
+    float f338;
+    u8 pad33C[0x18];
+    s32 unk354;
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x30];
+    struct PafCameraSub *unk390;
+    u8 pad394[0x34];
+    void **unk3C8;
+};
+
+struct PafCameraInt {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+};
+
+struct PafDListHead {
+    struct PafDListNode *head;
+    s32 count;
+};
+
+struct PafEventRaw {
+    u8 pad0[0x8];
+    u32 flags8;
+    s32 paramC;
+};
+
 struct PSJSExecQueue {
     u8 pad0[0x18];
     u8 flag18;
