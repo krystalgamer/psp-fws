@@ -32,14 +32,14 @@ void func_00006504(void *o) {
     func_00010104(3, 0);
     v = (void **)((SuPageCtx *)o)->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_00010260(M2C_FIELD(o, void **, 0x2C));
-    l = M2C_FIELD(o, void **, 0x20);
+    func_00010260(((SuPageCtx *)(o))->unk2C);
+    l = ((SuPageCtx *)(o))->pageMgr;
     idx = -1;
     if (((SuPageCtx *)o)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o)->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64(M2C_FIELD(p, void **, 0x1C));
+    func_0000CE64(((SuListItem *)(p))->entry);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = (void **)((SuPageCtx *)o)->host;
     ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
@@ -81,7 +81,7 @@ s32 func_00006614(void *self, s32 job) {
         idx = ((SuPageCtx *)self)->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    return func_0000B124(M2C_FIELD(r, void **, 0x1C), M2C_FIELD(self, s32 *, 0x58), 0x800000);
+    return func_0000B124(((SuListItem *)(r))->entry, M2C_FIELD(self, s32 *, 0x58), 0x800000);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
@@ -213,7 +213,7 @@ s32 func_00007CB4(void *self, s32 job) {
         idx = ((SuPageCtx *)self)->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    return func_00009680(M2C_FIELD(r, void **, 0x1C));
+    return func_00009680(((SuListItem *)(r))->entry);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
@@ -380,7 +380,7 @@ extern "C" s32 func_00006CD4(void *self, s32 job) {
         idx = ((SuPageCtx *)self)->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    return func_000096D8(M2C_FIELD(r, void **, 0x1C));
+    return func_000096D8(((SuListItem *)(r))->entry);
 }
 
 #if FW_VERSION == 100
@@ -778,13 +778,13 @@ s32 func_00008DC4(s32 arg0, s32 arg1) {
     sp.s.len = 0;
     func_00010104(3, 1);
     func_000065FC(5);
-    l = M2C_FIELD((void *) arg1, void **, 0x20);
+    l = ((SuPageCtx *)((void *) arg1))->pageMgr;
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x33C);
+    if (M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x33C);
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000978C(M2C_FIELD(p, void **, 0x1C), &w, &h);
+    func_0000978C(((SuListItem *)(p))->entry, &w, &h);
     temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
     func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_00022294, -1), &sp.s, h, w);
     func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
@@ -811,13 +811,13 @@ s32 func_00008E98(s32 arg0, s32 arg1) {
     sp.s.len = 0;
     func_00010104(3, 1);
     func_000065FC(3);
-    l = M2C_FIELD((void *) arg1, void **, 0x20);
+    l = ((SuPageCtx *)((void *) arg1))->pageMgr;
     idx = -1;
-    if (M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x330) != 0) {
-        idx = M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x33C);
+    if (M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(((SuListPage *)((void *) arg1))->ctx, s32 *, 0x33C);
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000978C(M2C_FIELD(p, void **, 0x1C), &w, &h);
+    func_0000978C(((SuListItem *)(p))->entry, &w, &h);
     temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
     func_00009868(scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView24(), &D_000222B4, -1), &sp.s, h, w);
     func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
@@ -833,7 +833,7 @@ extern "C" void *func_00012D18(void *);
 extern "C" s32 func_00007E9C(void *arg0, s32 arg1) {
     if (arg0 == NULL) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
-    void *t = func_00012D18(M2C_FIELD(arg0, void **, 0x20));
+    void *t = func_00012D18(((SuPageCtx *)(arg0))->pageMgr);
     if (t == 0) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
     s32 u = M2C_FIELD(t, s32 *, 0x1C);
@@ -895,7 +895,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
 void func_00009438(void *arg0, void *arg1) {
     if (arg1 != NULL) {
         func_00010104(2, 1);
-        func_00010260(M2C_FIELD(arg1, void **, 0x2C));
+        func_00010260(((SuPageCtx *)(arg1))->unk2C);
         func_000081E4(arg1, 0);
     }
 }
@@ -913,13 +913,13 @@ extern "C" void func_000080E0(void *o) {
     void *pg;
     func_00010104(3, 0);
     if (o == 0) return;
-    l = M2C_FIELD(o, void **, 0x20);
+    l = ((SuPageCtx *)(o))->pageMgr;
     idx = -1;
     if (((SuPageCtx *)o)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o)->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64(M2C_FIELD(p, void **, 0x1C));
+    func_0000CE64(((SuListItem *)(p))->entry);
     v = (void **)((SuPageCtx *)o)->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
@@ -995,7 +995,7 @@ void func_00008448(void *arg0) {
 
 void func_00008494(void *arg0) {
     if (arg0 != NULL) {
-        func_00010260(M2C_FIELD(arg0, void **, 0x2C));
+        func_00010260(((SuPageCtx *)(arg0))->unk2C);
         func_00001ED0(arg0, 0);
     }
 }

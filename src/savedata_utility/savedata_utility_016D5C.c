@@ -12,7 +12,7 @@ void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg)
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8(M2C_FIELD(o->owner, void **, 0x18)) != 0) goto kill;
+    if (func_0000ABD8(((SuPageCtx *)(o->owner))->jobMgr) != 0) goto kill;
     {
         u32 cnt = 0;
         VList::iterator it = o->list.begin();

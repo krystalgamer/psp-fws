@@ -25,7 +25,7 @@ extern "C" void func_0000273C(void *arg0) {
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->SetOtherItemAlpha(one, t, 0.0f);
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->BlinkStart(0.0f);
     M2C_FIELD(arg0, paf::PhXmList **, 0x38)->SetAnim(0x1000001, t, 0.0f, 4, vec4(D_00020978, 0.0f, 0.0f, one));
-    sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 0x58), void **, 0x1C), t, 0.0f);
+    sceVshCommonGui_01B60A5C(((SuListItem *)(M2C_FIELD(((SuPageCtx *)(arg0))->pageMgr, void **, 0x58)))->entry, t, 0.0f);
     func_000022C8(3);
 }
 

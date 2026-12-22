@@ -349,7 +349,7 @@ go:
             idx = ((SuPageCtx *)g)->list->curIndex;
         }
         j = func_0000FC80(l, idx);
-        if (j != 0 && M2C_FIELD(M2C_FIELD(j, void **, 0x1C), s32 *, 0x10) == 2) {
+        if (j != 0 && M2C_FIELD(((SuListItem *)(j))->entry, s32 *, 0x10) == 2) {
             return;
         }
     }
@@ -409,10 +409,10 @@ s32 func_000069B0(void *arg0) {
     s32 var_v0;
     s32 var_v1;
 
-    func_0000F76C(M2C_FIELD(arg0, void **, 0x20), 1);
+    func_0000F76C(((SuPageCtx *)(arg0))->pageMgr, 1);
     temp_a1 = M2C_FIELD(arg0, s32 *, 0x54);
     var_v0 = func_00009668(M2C_FIELD(arg0, s32 *, 0x28), temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(M2C_FIELD(arg0, void **, 0x20), 0, M2C_FIELD(arg0, s32 *, 0x28)), var_v1 = 0, (var_v0 < 0))) {
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0(((SuPageCtx *)(arg0))->pageMgr, 0, M2C_FIELD(arg0, s32 *, 0x28)), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -462,7 +462,7 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
 void func_00006BB8(s32 arg0, void *arg1) {
     if (arg1 != NULL) {
         func_0000CAE4(3, 0);
-        func_0000CC40(M2C_FIELD(arg1, void **, 0x2C));
+        func_0000CC40(((SuPageCtx *)(arg1))->unk2C);
         if (arg0 == 0) {
             func_0000757C((s32) arg1);
         } else {
@@ -476,7 +476,7 @@ s32 func_00006C28(void *self)
     s32 r;
     s32 p;
 
-    func_0000F76C(M2C_FIELD(self, void **, 0x20), 1);
+    func_0000F76C(((SuPageCtx *)(self))->pageMgr, 1);
     p = M2C_FIELD(self, s32 *, 0x54);
     r = (s32) func_00001F34(func_00009668(M2C_FIELD(self, s32 *, 0x28), p + 0x3C, p + 0x4C, 1));
     if (r < 0 && r != 0x80102101) {
@@ -546,9 +546,9 @@ s32 func_00006E94(void *self)
     }
     lim = ((SuPageCtx *)self)->list->unk334;
     if (n < lim) {
-        func_0000F76C(M2C_FIELD(self, void **, 0x20), n);
+        func_0000F76C(((SuPageCtx *)(self))->pageMgr, n);
     } else {
-        func_0000F76C(M2C_FIELD(self, void **, 0x20), lim);
+        func_0000F76C(((SuPageCtx *)(self))->pageMgr, lim);
     }
     return 0;
 }
@@ -600,13 +600,13 @@ s32 func_00007034(void *self)
     if (M2C_FIELD(x, u8 *, 0x29) != 0 && M2C_FIELD(x, s32 *, 0x20) == 1) {
         n = func_00008E80(x);
     }
-    func_000056A8(M2C_FIELD(self, void **, 0x20));
+    func_000056A8(((SuPageCtx *)(self))->pageMgr);
     if (n > 0) {
         idx = ((SuPageCtx *)self)->list->unk334;
         if (n < idx) {
-            func_0000F76C(M2C_FIELD(self, void **, 0x20), n);
+            func_0000F76C(((SuPageCtx *)(self))->pageMgr, n);
         } else {
-            func_0000F76C(M2C_FIELD(self, void **, 0x20), idx);
+            func_0000F76C(((SuPageCtx *)(self))->pageMgr, idx);
         }
         return 0;
     }
@@ -646,12 +646,12 @@ extern const float D_0001FC24 = 200.0f;
 extern const float D_0001FC28 = 16.0f;
 
 void func_00007224(paf::PhWidget *h, paf::PhTimer *a, int b, void *o) {
-    void *p = M2C_FIELD(o, void **, 0x20);
+    void *p = ((SuPageCtx *)(o))->pageMgr;
     if (func_0000BDF0(M2C_FIELD(p, void **, 0x58))) {
-        if (func_0000BDF0(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x5C)) && h) {
-            register void *w __asm__("$6") = M2C_FIELD(o, void **, 0x20);
+        if (func_0000BDF0(M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x5C)) && h) {
+            register void *w __asm__("$6") = ((SuPageCtx *)(o))->pageMgr;
             (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
-            func_000059E4(M2C_FIELD(o, void **, 0x20));
+            func_000059E4(((SuPageCtx *)(o))->pageMgr);
             ((paf::PhWidget *) h)->KillTimerCB(0x32);
         }
     }
@@ -692,10 +692,10 @@ s32 func_00007308(void *self, s32 a, s32 b) {
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
     o->unk38->BlinkStart(0.0f);
-    void *w = M2C_FIELD(o, void **, 0x18);
+    void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = (s32) Job_Start(0, (void (*)()) func_00007458, (s32) o, -1, -1, (s32 (*)(s32)) func_000074A4);
     func_0000AFC4(w, job);
-    func_0000B084(M2C_FIELD(o, void **, 0x18), job, 2);
+    func_0000B084(((SuPageCtx *)(o))->jobMgr, job, 2);
     return 0;
 }
 

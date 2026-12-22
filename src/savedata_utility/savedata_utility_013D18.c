@@ -310,7 +310,7 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     }
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10(r) != 0
-        && func_0000BA10((void *) M2C_FIELD(M2C_FIELD(o, void **, 0x20), s32 *, 0x50)) != 0) {
+        && func_0000BA10((void *) M2C_FIELD(((SuPageCtx *)(o))->pageMgr, s32 *, 0x50)) != 0) {
         func_0000CC04(w, o);
         w->KillTimerCB(0xCA);
     }

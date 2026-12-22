@@ -288,7 +288,7 @@ extern "C" void func_0000DB9C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     }
     r = func_00012CB4(l, idx);
     if (r != 0 && func_0000CA3C(r) != 0
-        && func_0000CA3C((void *) M2C_FIELD(M2C_FIELD(o, void **, 0x20), s32 *, 0x50)) != 0) {
+        && func_0000CA3C((void *) M2C_FIELD(((SuPageCtx *)(o))->pageMgr, s32 *, 0x50)) != 0) {
         func_0000DC30(w, o);
         w->KillTimerCB(0xCA);
     }

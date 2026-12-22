@@ -299,7 +299,7 @@ extern "C" void func_0000CF50(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     }
     r = func_0000FC80(l, idx);
     if (r != 0 && func_0000BDF0(r) != 0
-        && func_0000BDF0((void *) M2C_FIELD(M2C_FIELD(o, void **, 0x20), s32 *, 0x50)) != 0) {
+        && func_0000BDF0((void *) M2C_FIELD(((SuPageCtx *)(o))->pageMgr, s32 *, 0x50)) != 0) {
         func_0000CFE4(w, o);
         w->KillTimerCB(0xCA);
     }
@@ -1296,7 +1296,7 @@ extern "C" void func_0000F0B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
     cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
-    w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
+    w = ((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx;
     idx = M2C_FIELD(self, s32 *, 0x10);
     hi = ((paf::PhXmList *)w)->curIndex;
     lo = ((paf::PhXmList *)w)->unk338;
@@ -1564,7 +1564,7 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
+    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
     s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
     s32 n = idx - ((SdJobView *) *it)->unk10;
     it.advance(n);

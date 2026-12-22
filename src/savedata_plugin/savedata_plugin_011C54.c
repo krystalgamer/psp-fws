@@ -309,7 +309,7 @@ extern "C" void func_0000FCFC(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
     cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
-    w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
+    w = ((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx;
     idx = M2C_FIELD(self, s32 *, 0x10);
     hi = ((paf::PhXmList *)w)->curIndex;
     lo = ((paf::PhXmList *)w)->unk338;

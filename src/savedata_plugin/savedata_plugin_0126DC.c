@@ -185,7 +185,7 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 
 extern "C" void *func_00012D18(Class_000227B8Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
+    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
     s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
     s32 n = idx - ((Class_00022578 *) *it)->unk10;
     it.advance(n);

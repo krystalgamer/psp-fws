@@ -356,7 +356,7 @@ extern "C" void func_00005FCC(s32 a0, s32 a1) {
     void *arg0 = (void *) a0;
     paf::PhWidget *w = (paf::PhWidget *) a1;
     void *t = M2C_FIELD(w, void **, 0x1CC);
-    func_00004670(t, M2C_FIELD(arg0, void **, 0x38), 1);
+    func_00004670(t, ((SuListPage *)(arg0))->ctx, 1);
     w->KillTimerCB(0x64);
     w->KillTimerCB(0x6E);
     M2C_FIELD(arg0, s32 *, 0x54) = -1;
@@ -370,7 +370,7 @@ void func_00006048(void *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void ***, 0x1C);
+    temp_a0 = M2C_FIELD(((SuListPage *)(arg0))->ctx, void ***, 0x1C);
     temp_v0 = (s32) ((SuHost *)temp_a0)->GetView24()->PageRoot("page_listdata");
     if (temp_v0 != 0) {
         func_000060B4(temp_v0, 0, 0, (s32) arg0);
@@ -383,12 +383,12 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, void *o
 void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
     paf::PhWidget *w = (paf::PhWidget *) a0;
     void *ctx = (void *) a3;
-    void *o = M2C_FIELD(ctx, void **, 0x38);
+    void *o = ((SuListPage *)(ctx))->ctx;
     s32 idx = ((SuPageCtx *)o)->list->GetFocus();
     if (M2C_FIELD(ctx, s32 *, 0x54) == idx) return;
     w->KillTimerCB(0xCC);
     if (((SuPageCtx *)o)->unk51 != 0) return;
-    if (func_0000BC04(M2C_FIELD(o, void **, 0x18)) != 0) return;
+    if (func_0000BC04(((SuPageCtx *)(o))->jobMgr) != 0) return;
     M2C_FIELD(ctx, s32 *, 0x54) = idx;
     func_000040D0(M2C_FIELD(ctx, void **, 0x58));
     func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(((SuPageCtx *)o)->table, idx), idx);

@@ -11,13 +11,13 @@ extern "C" s32 func_00009278(void *w, const char *key, void **out, s32 *size) {
     u32 max;
     s32 r;
 
-    if (func_0001BC10(M2C_FIELD(w, SfFile **, 8), key, &entry) != 0) {
+    if (func_0001BC10(((SuSfoWrap *)(w))->file, key, &entry) != 0) {
         return 0x80083006;
     }
-    if (func_0001BA68(M2C_FIELD(w, SfFile **, 8), entry, out) != 0) {
+    if (func_0001BA68(((SuSfoWrap *)(w))->file, entry, out) != 0) {
         return 0x80083007;
     }
-    r = func_0001CEAC(M2C_FIELD(w, SfFile **, 8), entry, &name, (u32 *) size, &max);
+    r = func_0001CEAC(((SuSfoWrap *)(w))->file, entry, &name, (u32 *) size, &max);
     r = r == 0;
     r = -r;
     r &= 0x7FF7CFF9;

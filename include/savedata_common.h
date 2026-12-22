@@ -66,6 +66,24 @@ typedef struct SdPreviewLoader {
     SuListItem *item;
 } SdPreviewLoader;
 
+typedef struct SuEntryTable {
+    void *vptr;
+    s32 unk04;
+    s32 count;
+    u8 *entries;
+} SuEntryTable;
+
+typedef struct SdNewData {
+    u8 pad0[0x10];
+    char *title;
+} SdNewData;
+
+struct SfFile;
+typedef struct SuSfoWrap {
+    u8 pad0[8];
+    struct SfFile *file;
+} SuSfoWrap;
+
 typedef struct SuVt {
     void *fn00;
     void *fn04;
@@ -141,6 +159,11 @@ struct SuPageCtx {
     void *unk54;
     void *unk58;
     void *unk5C;
+};
+
+struct SuListPage {
+    u8 pad0[0x38];
+    SuPageCtx *ctx;
 };
 }
 #endif

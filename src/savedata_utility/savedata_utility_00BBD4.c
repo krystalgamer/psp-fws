@@ -24,7 +24,7 @@ void func_0000BBD4(void *self, void *p, void *q, s32 idx) {
     if (q != 0) {
         void *w;
         M2C_FIELD(self, void **, 4) = p;
-        M2C_FIELD(self, void **, 0x1C) = q;
+        ((SuListItem *)(self))->entry = q;
         func_0000B978(self, 2);
         w = (void *) M2C_FIELD(p, s32 *, 0x18);
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
@@ -82,7 +82,7 @@ void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         return;
     }
     if (arg0 == 0) {
-        void *w = M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x38);
+        void *w = ((SuListPage *)(M2C_FIELD(arg1, void **, 4)))->ctx;
         s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
         s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
         if (cur == sel) {

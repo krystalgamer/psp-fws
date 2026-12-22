@@ -14,7 +14,7 @@ extern "C" void func_0000932C(void *o) {
     void **v;
     void *pg;
     if (o == 0) return;
-    func_00010260(M2C_FIELD(o, void **, 0x2C));
+    func_00010260(((SuPageCtx *)(o))->unk2C);
     func_00010104(2, 0);
     v = (void **)((SuPageCtx *)o)->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);

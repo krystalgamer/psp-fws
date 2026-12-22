@@ -34,7 +34,7 @@ void func_000038C8(s32 a0, void *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000C860(M2C_FIELD(arg1, void **, 0x2C));
+    func_0000C860(((SuPageCtx *)(arg1))->unk2C);
     o = (void **)((SuPageCtx *)arg1)->host;
     page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0002458C);
     if (page == 0) {
@@ -132,7 +132,7 @@ void func_00003AA0(void *arg0) {
     void **temp_a0;
 
     if (arg0 != NULL) {
-        func_0000C860(M2C_FIELD(arg0, void **, 0x2C));
+        func_0000C860(((SuPageCtx *)(arg0))->unk2C);
         func_000142C4(3, 1);
         temp_a0 = (void **)((SuPageCtx *)arg0)->host;
         temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
@@ -276,10 +276,10 @@ void func_00003C60(s32 arg0) {
 run:
     switch (func_000008C0((void *)arg0)) {
     case 5: {
-        void *w18 = M2C_FIELD((void *)arg0, void **, 0x18);
+        void *w18 = ((SuPageCtx *)((void *)arg0))->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
         func_000126C0(w18, job);
-        func_00012714(M2C_FIELD((void *)arg0, void **, 0x18), job, 2);
+        func_00012714(((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
         return;
     }
     case 6:
@@ -521,15 +521,15 @@ void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION == 100
 s32 func_00003FF8(void *arg0) {
     s32 idx = -1;
-    void *q = M2C_FIELD(arg0, void **, 0x38);
-    void *l = M2C_FIELD(arg0, void **, 0x20);
+    void *q = ((SuListPage *)(arg0))->ctx;
+    void *l = ((SuPageCtx *)(arg0))->pageMgr;
     void *r;
 
     if (((paf::PhXmList *)q)->itemCount != 0) {
         idx = ((paf::PhXmList *)q)->curIndex;
     }
     r = func_00016C7C(l, idx);
-    return func_0000998C(M2C_FIELD(M2C_FIELD(r, void **, 0x1C), s32 *, 4)) ? 1 : 2;
+    return func_0000998C(M2C_FIELD(((SuListItem *)(r))->entry, s32 *, 4)) ? 1 : 2;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003FF8);
@@ -595,7 +595,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004918);
 #if FW_VERSION == 100
 void func_000041B8(s32 arg0, void *arg1) {
     func_000142C4(3, 0);
-    func_0000C860(M2C_FIELD(arg1, void **, 0x2C));
+    func_0000C860(((SuPageCtx *)(arg1))->unk2C);
     if (arg0 == 0) {
         func_00002DA8((s32) arg1);
     } else {
@@ -1021,7 +1021,7 @@ s32 func_00004418(void *o, u8 flag)
             }
             r = func_00016C7C(l, idx);
         } else {
-            r = M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x5C);
+            r = M2C_FIELD(((SuPageCtx *)(o))->pageMgr, void **, 0x5C);
             if (r == 0) {
                 return 0;
             }
@@ -1272,7 +1272,7 @@ void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     s32 r;
     void *c;
 
-    if (((SuPageCtx *)o)->unk51 != 0 || func_0000ABD8(M2C_FIELD(o, void **, 0x18)) != 0) {
+    if (((SuPageCtx *)o)->unk51 != 0 || func_0000ABD8(((SuPageCtx *)(o))->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
