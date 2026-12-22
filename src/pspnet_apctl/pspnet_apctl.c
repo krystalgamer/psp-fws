@@ -1345,7 +1345,7 @@ s32 func_00000A30(SceNetApctlCtx *ctx, s32 event, s32 error) {
 #if FW_VERSION < 201
 s32 func_00000A30(void *arg0, s32 arg1) {
     if (arg1 == 6) {
-        if (M2C_FIELD(arg0, s32 *, 0x6C8) > 0) {
+        if (((SceNetApctlEapolCtx *)arg0)->unk6C8 > 0) {
             func_00002480((s32) arg0);
         }
     }

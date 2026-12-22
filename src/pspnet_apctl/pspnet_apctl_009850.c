@@ -33,25 +33,25 @@ s32 func_000098A4(s32 arg0) {
     s32 temp_v0_4;
     s32 temp_v0_5;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x24A0);
+    temp_v0 = ((SceNetApctlEapolCtx *)arg0)->timers.timer0;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24A0) = (s32) (temp_v0 - 1);
+        ((SceNetApctlEapolCtx *)arg0)->timers.timer0 = (s32) (temp_v0 - 1);
     }
-    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x24A4);
+    temp_v0_2 = ((SceNetApctlEapolCtx *)arg0)->timers.timer1;
     if (temp_v0_2 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24A4) = (s32) (temp_v0_2 - 1);
+        ((SceNetApctlEapolCtx *)arg0)->timers.timer1 = (s32) (temp_v0_2 - 1);
     }
-    temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x24A8);
+    temp_v0_3 = ((SceNetApctlEapolCtx *)arg0)->timers.timer2;
     if (temp_v0_3 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24A8) = (s32) (temp_v0_3 - 1);
+        ((SceNetApctlEapolCtx *)arg0)->timers.timer2 = (s32) (temp_v0_3 - 1);
     }
-    temp_v0_4 = M2C_FIELD(arg0, s32 *, 0x24AC);
+    temp_v0_4 = ((SceNetApctlEapolCtx *)arg0)->timers.timer3;
     if (temp_v0_4 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24AC) = (s32) (temp_v0_4 - 1);
+        ((SceNetApctlEapolCtx *)arg0)->timers.timer3 = (s32) (temp_v0_4 - 1);
     }
-    temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x30F8);
+    temp_v0_5 = ((SceNetApctlEapolCtx *)arg0)->resp.timer4;
     if (temp_v0_5 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x30F8) = (s32) (temp_v0_5 - 1);
+        ((SceNetApctlEapolCtx *)arg0)->resp.timer4 = (s32) (temp_v0_5 - 1);
     }
     return 0;
 }

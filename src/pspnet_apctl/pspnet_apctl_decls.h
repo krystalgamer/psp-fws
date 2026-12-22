@@ -4,6 +4,74 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceNetApctlEapolTimers {
+    s32 timer0;          /* 0x00 (0x24A0) */
+    s32 timer1;          /* 0x04 (0x24A4) */
+    s32 timer2;          /* 0x08 (0x24A8) */
+    s32 timer3;          /* 0x0C (0x24AC) */
+    s32 flag24B0;        /* 0x10 (0x24B0) */
+    s32 unk24B4;         /* 0x14 (0x24B4) */
+    s32 flag24B8;        /* 0x18 (0x24B8) */
+    u8 pad24BC[0x18];
+    s32 unk24D4;         /* 0x34 (0x24D4) */
+    s32 unk24D8;         /* 0x38 (0x24D8) */
+    s32 unk24DC;         /* 0x3C (0x24DC) */
+    s32 unk24E0;         /* 0x40 (0x24E0) */
+    s32 unk24E4;         /* 0x44 (0x24E4) */
+    s32 unk24E8;         /* 0x48 (0x24E8) */
+    u8 pad24EC[8];
+} SceNetApctlEapolTimers;
+
+typedef struct SceNetApctlEapolState {
+    s32 unk24F4;         /* 0x00 (0x24F4) */
+    s32 unk24F8;         /* 0x04 (0x24F8) */
+    s32 unk24FC;         /* 0x08 (0x24FC) */
+    s32 unk2500;         /* 0x0C (0x2500) */
+    s32 unk2504;         /* 0x10 (0x2504) */
+    s32 unk2508;         /* 0x14 (0x2508) */
+    s32 unk250C;         /* 0x18 (0x250C) */
+    s32 unk2510;         /* 0x1C (0x2510) */
+    s32 unk2514;         /* 0x20 (0x2514) */
+    s32 unk2518;         /* 0x24 (0x2518) */
+    s32 unk251C;         /* 0x28 (0x251C) */
+} SceNetApctlEapolState;
+
+typedef struct SceNetApctlEapolResp {
+    s32 unk2520;         /* 0x00 (0x2520) */
+    s32 unk2524;         /* 0x04 (0x2524) */
+    s32 unk2528;         /* 0x08 (0x2528) */
+    u8 pad252C[0xBC8 - 0xC];
+    s32 respLen;         /* 0xBC8 (0x30E8) */
+    s32 unk30EC;         /* 0xBCC (0x30EC) */
+    s32 unk30F0;         /* 0xBD0 (0x30F0) */
+    s32 unk30F4;         /* 0xBD4 (0x30F4) */
+    s32 timer4;          /* 0xBD8 (0x30F8) */
+    u8 pad30FC[0xC];
+    s32 unk3108;         /* 0xBE8 (0x3108) */
+} SceNetApctlEapolResp;
+
+typedef struct SceNetApctlEapolCtx {
+    s32 unk0;            /* 0x00 */
+    u8 pad4[0xC];
+    u32 evFlagId;        /* 0x10 */
+    s32 unk14;           /* 0x14 */
+    s32 sockId;          /* 0x18 */
+    u8 pad1C[0x28];
+    s32 unk44;           /* 0x44 */
+    u8 pad48[0x680];
+    s32 unk6C8;          /* 0x6C8 */
+    u8 pad6CC[0x1CA8];
+    void *queueHead;     /* 0x2374 */
+    void *queueTail;     /* 0x2378 */
+    u8 pad237C[0x14];
+    s32 unk2390;         /* 0x2390 */
+    u8 pad2394[0x10C];
+    SceNetApctlEapolTimers timers; /* 0x24A0 */
+    SceNetApctlEapolState state;   /* 0x24F4 */
+    SceNetApctlEapolResp resp;     /* 0x2520 */
+} SceNetApctlEapolCtx;
+
+
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
 union SceNetApctlBSSDescEntry;
 union SceNetApctlInfo;
