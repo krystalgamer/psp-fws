@@ -1349,7 +1349,9 @@ struct Unk_func_00040BBC_0 {
 };
 
 struct Unk_func_0004177C_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x8];
+    s32 unk8;
+    s32 unkC;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -2308,9 +2310,13 @@ struct PafWidgetAppearVt {
 };
 
 struct PafSTextObj {
-    u8 pad0[0x144 + LAYOUT_150_P4];
+    u8 pad0[0x130];
+    float unk130;
+    u8 pad134[0x10 + LAYOUT_150_P4];
     s32 unk144;
-    u8 pad148[0x4C - LAYOUT_150_P4];
+    u8 pad148[0xC - LAYOUT_150_P4];
+    float unk154;
+    u8 pad158[0x3C];
     s32 unk194;
 };
 
@@ -2353,6 +2359,49 @@ struct PafAppearB60 {
 struct PafAppearE60 {
     u8 pad0[0xE60];
     float unkE60;
+};
+struct PafCameraLayout {
+    u8 pad0[0x330];
+    float unk330;
+    float unk334;
+    float unk338;
+};
+#ifdef __cplusplus
+struct PafClockLayout {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[0x20];
+    s32 unk354;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    s32 unk364;
+    u8 pad368[0x60 + LAYOUT_150_P4];
+    paf::PhWidget *unk3C8;
+};
+struct PafIPAddrLayout {
+    u8 pad0[0x338];
+    s32 unk338[4];
+    u8 pad348[0x48];
+    paf::PhNumSpin *unk390[4];
+};
+#endif
+struct PafArrayHeader {
+    void *data;
+    s32 count;
+    s32 cap;
+};
+struct PafSpin334 {
+    u8 pad0[0x334];
+    s32 unk334;
+};
+struct PafSlot8 {
+    u8 pad0[0x8];
+    s32 unk8;
+};
+struct PafWidget360 {
+    u8 pad0[0x360 + LAYOUT_150_P4];
+    s32 unk360;
 };
 
 struct PafTextAppearVtbl {
@@ -7232,7 +7281,7 @@ void func_0005D30C(void);
 void func_0005D368(void *arg0, s32 arg1, s32 arg2);
 s32 func_0005D398(Class_000D8898 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 func_0005D8B4(s32, s32, s32);
-void ***func_0005D9A4(void ***arg0, void *arg1, void **arg2);
+void ***func_0005D9A4(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
 #ifdef __cplusplus
 M2C_UNK func_0005D9E4(...);
 #endif
@@ -7428,7 +7477,9 @@ s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2);
 void func_00070054(void *arg0);
 void func_00070260(s32 arg0);
 s32 func_0007028C(s32);
-s32 func_00070328(void *arg0, s32 *arg1, s32 *arg2);
+#ifdef __cplusplus
+s32 func_00070328(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
+#endif
 s32 func_000705E0(void *arg0);
 #if FW_VERSION == 100
 s32 func_000705F8(s32 arg0, s32 arg1);
@@ -7487,7 +7538,9 @@ void func_00071BF0(void);
 s32 func_00071BF8(struct Unk_func_00071BF8_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
 void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg2);
-s32 func_00071FA8(void *arg0, s32 *arg1, s32 *arg2);
+#ifdef __cplusplus
+s32 func_00071FA8(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
+#endif
 s32 func_00072338(char *p, s32 x, s32 k);
 s32 func_000735EC(void *, void *, s32);
 void func_00073210(struct PafAppearItem24 *arg0, s32 arg1);
@@ -7719,9 +7772,9 @@ M2C_UNK func_00078850(s32 arg0);
 M2C_UNK func_00078880(s32);
 void func_00078940(void *arg0, s32 arg1);
 s32 func_00079AB0(s32, s32, s32);
-void func_0007C7D8(void *arg0);
+void func_0007C7D8(struct PafArrayHeader *arg0);
 M2C_UNK func_0007CDB4(s32, s32);
-s32 func_0007D970(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0007D970(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
 s32 func_0007E18C(void *arg0, float fparg0);
 #endif

@@ -81,34 +81,34 @@ Class_001057D8::~Class_001057D8() {
 }
 
 s32 func_000767DC(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
+    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
 }
 
 void func_000767EC(void *arg0, s32 idx, s32 a) {
-    func_0004A6D8((struct PafDequeOwner *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C), idx, a);
+    func_0004A6D8((struct PafDequeOwner *) ((struct PafWidgetLayout *) arg0)->appear->stext, idx, a);
 }
 
 void paf::PhLabelText::ReleaseSurface() {
-    struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_0004BF08(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
+    struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
+    func_0004BF08((s32) arg0->appear->stext);
 }
 
 float func_0007682C(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x154);
+    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk154;
 }
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) M2C_FIELD(arg0->unk1E8, s32 *, 0x1C))->SetColumnOffset(cxxp1);
+    struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
+    ((paf::PhSText *) arg0->appear->stext)->SetColumnOffset(cxxp1);
 }
 
 float paf::PhLabelText::GetTextWidth() const {
-    void *arg0 = (void *) this;
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x130);
+    struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
+    return arg0->appear->stext->unk130;
 }
 
 void func_0007686C(void *arg0, s32 arg1) {
-    func_0008B798((struct PafTextAppear *) M2C_FIELD(arg0, void **, 0x1E8), arg1);
+    func_0008B798((struct PafTextAppear *) ((struct PafWidgetLayout *) arg0)->appear, arg1);
 }
 
 s32 func_00076888(s32 arg0, s32 arg1) {
