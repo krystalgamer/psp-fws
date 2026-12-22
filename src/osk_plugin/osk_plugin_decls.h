@@ -4,14 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct OskWidgetRaw {
-    u8 pad0[0x10];
-    u32 flags10;
-    u8 pad14[0x1EA];
-    s8 unk1FE;
-    s8 unk1FF;
-} OskWidgetRaw;
-
 typedef struct OskEvent {
     u8 pad0[8];
     u8 key;

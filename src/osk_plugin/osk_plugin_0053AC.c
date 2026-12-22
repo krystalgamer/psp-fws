@@ -400,7 +400,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000064E0);
 
 s32 func_000065EC(OskEdit *o) {
     if (o->unk41C != 0) {
-        if ((((OskWidgetRaw *)o->text418)->flags10 >> 12) & 1) {
+        if ((*(u32 *)&o->text418->handlerData[8] >> 12) & 1) {
             return -1;
         }
         o->unk41C = 0;
