@@ -2745,7 +2745,6 @@ s32 func_0001AFC4(s32 arg0, void *arg1) {
 extern "C" s32 sceKernelSuspendDispatchThread(void);
 extern "C" s32 sceKernelResumeDispatchThread(s32);
 extern "C" void func_0000A254(void *, float, float, float);
-extern "C" void *_ZN14Alloc_0001CB40nwEj(u32);
 extern const float D_00043088;
 extern const float D_0004308C;
 extern const float D_00043090;
@@ -2824,7 +2823,7 @@ extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal
     S28 s;
     func_00019FF4((ResumeInfo1C268 *)&s, p4, p5, p6, p7, p8, -1, -2);
     if (func_00017B14(obj->p28, p2, p3, p1, mode, s) == 8) {
-        PlayArg1AFE8 *arg = (PlayArg1AFE8 *)_ZN14Alloc_0001CB40nwEj(sizeof(PlayArg1AFE8));
+        PlayArg1AFE8 *arg = (PlayArg1AFE8 *)Alloc_0001CB40::operator new(sizeof(PlayArg1AFE8));
         arg->w0 = p2;
         arg->w4 = p3;
         arg->w8 = p1;
@@ -3483,7 +3482,6 @@ void func_00035EE0(void *);
 void func_00027714(void *);
 void func_000352C8(void *);
 void func_00026C1C(void *);
-void _ZN14Class_00044158C1Ev(void *);
 }
 
 extern "C" void func_0001CF9C(u8 *self) {
@@ -3498,7 +3496,7 @@ extern "C" void func_0001CF9C(u8 *self) {
     func_00027714(self + 0x29C);
     func_000352C8(self + 0x410);
     func_00026C1C(self + 0x550);
-    _ZN14Class_00044158C1Ev(self + 0x76C);
+    new ((void *)(self + 0x76C)) Class_00044158();
 }
 
 extern "C" void func_0001D028(u8 *self) {
@@ -3513,7 +3511,7 @@ extern "C" void func_0001D028(u8 *self) {
     func_00027714(self + 0x29C);
     func_000352C8(self + 0x410);
     func_00026C1C(self + 0x550);
-    _ZN14Class_00044158C1Ev(self + 0x76C);
+    new ((void *)(self + 0x76C)) Class_00044158();
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CF9C);
@@ -3522,7 +3520,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D028);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_00044158D1Ev(void *);
 extern "C" void _ZN14Class_00043FF0D2Ev(void *);
 struct VirtDel43250 { virtual ~VirtDel43250(); };
 struct Obj43250 {
@@ -3548,13 +3545,13 @@ static inline __attribute__((always_inline)) void dtor43250_body(Obj43250 *a0) {
     a0->vt3C = vt + 0x2A8;
     if (a0->unk764 != 0) delete a0->unk764;
     if (a0->unk768 != 0) delete a0->unk768;
-    _ZN14Class_00044158D1Ev(a0->m76C);
-    _ZN14Class_00043A60D1Ev((s32)a0->m550);
-    _ZN14Class_00044EB8D1Ev((s32)a0->m410);
-    _ZN14Class_00043B00D1Ev((s32)a0->m29C);
-    _ZN14Class_00044F70D1Ev((s32)a0->m200);
-    _ZN14Class_00043B98D1Ev((s32)a0->m178);
-    _ZN14Class_00044FE8D1Ev((s32)a0->m40);
+    ((Class_00044158 *)a0->m76C)->Class_00044158::~Class_00044158();
+    ((Class_00043A60 *)a0->m550)->Class_00043A60::~Class_00043A60();
+    ((Class_00044EB8 *)a0->m410)->Class_00044EB8::~Class_00044EB8();
+    ((Class_00043B00 *)a0->m29C)->Class_00043B00::~Class_00043B00();
+    ((Class_00044F70 *)a0->m200)->Class_00044F70::~Class_00044F70();
+    ((Class_00043B98 *)a0->m178)->Class_00043B98::~Class_00043B98();
+    ((Class_00044FE8 *)a0->m40)->Class_00044FE8::~Class_00044FE8();
     _ZN14Class_00043FF0D2Ev(&a0->vt3C);
     a0->vt38 = &D_00043510;
     _ZN14Class_00043FD0D2Ev((M2C_UNK **)a0);
@@ -3650,7 +3647,6 @@ extern "C" void func_00035EE0(void *);
 extern "C" void func_00027714(void *);
 extern "C" void func_000352C8(void *);
 extern "C" void func_00026C1C(void *);
-extern "C" void _ZN14Class_00044158C1EPKc(void *, const char *);
 extern "C" void *func_000219E4(const char *);
 extern "C" void func_0003936C(void *);
 
@@ -3665,7 +3661,7 @@ static inline __attribute__((always_inline)) void ctor43250_path(Obj1D344 *a0, c
     func_00027714(&a0->m29C);
     func_000352C8(&a0->m410);
     func_00026C1C(&a0->m550);
-    _ZN14Class_00044158C1EPKc(a0->m76C, D_00043164);
+    new ((void *)a0->m76C) Class_00044158(D_00043164);
 
     a0->f918 = 0;
     a0->f774 = 0;

@@ -1817,7 +1817,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023CE0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_00044158D1Ev(void *);
 struct Sub2189C {
     ~Sub2189C() { func_00029C38((s32)this); }
 };
@@ -1831,7 +1830,7 @@ struct Elem2189C {
 };
 struct M10_2189C {
     u8 d[8];
-    ~M10_2189C() { _ZN14Class_00044158D1Ev(this); }
+    ~M10_2189C() { ((Class_00044158 *)this)->Class_00044158::~Class_00044158(); }
 };
 struct Obj2189C {
     void *vt;
@@ -4444,8 +4443,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025150);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00025150(void *arg0, s32 arg1) {
-    return _ZN14Class_00043828C1Ev((s32) arg0);
+void func_00025150(void *arg0, s32 arg1) {
+    new ((void *) arg0) Class_00043828();
 }
 #endif
 

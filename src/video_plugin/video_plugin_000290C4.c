@@ -310,9 +310,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029694);
 
 #if FW_VERSION == 100
 extern "C" {
-    void _ZN14Class_00043F60C1Ev(void *);
-    void _ZN14Class_00043F50C1Ev(void *);
-    void _ZN14Class_00043F40C1Ev(void *);
     s32 func_0002E144(const char *, void *);
     s32 func_0002E3F8(void *, s32 *);
     void func_0002A9DC(void *);
@@ -324,9 +321,9 @@ extern "C" {
 
 extern "C" void func_00029768(s32 *self, const char *path) {
     u8 *b = (u8 *)self;
-    _ZN14Class_00043F60C1Ev(b + 0x10C);
-    _ZN14Class_00043F50C1Ev(b + 0x118);
-    _ZN14Class_00043F40C1Ev(b + 0x124);
+    new ((void *)(b + 0x10C)) Class_00043F60();
+    new ((void *)(b + 0x118)) Class_00043F50();
+    new ((void *)(b + 0x124)) Class_00043F40();
     func_0002E110((s32)(b + 4));
     *self = 0;
     if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
@@ -348,7 +345,7 @@ extern "C" void func_00029768(s32 *self, const char *path) {
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
         func_0002A9DC(p + 0x2F8);
-        _ZN14Class_00043828C1Ev((s32)(p + 0x304));
+        new ((void *)(p + 0x304)) Class_00043828();
         if ((*self = func_0002E408(b + 4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((s32)p);
@@ -375,9 +372,9 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
     s32 *self = (s32 *)arg0;
     const char *path = (const char *)arg1;
     u8 *b = (u8 *)self;
-    _ZN14Class_00043F60C1Ev(b + 0x10C);
-    _ZN14Class_00043F50C1Ev(b + 0x118);
-    _ZN14Class_00043F40C1Ev(b + 0x124);
+    new ((void *)(b + 0x10C)) Class_00043F60();
+    new ((void *)(b + 0x118)) Class_00043F50();
+    new ((void *)(b + 0x124)) Class_00043F40();
     func_0002E110((s32)(b + 4));
     *self = 0;
     if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
@@ -399,7 +396,7 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
         func_0002A9DC(p + 0x2F8);
-        _ZN14Class_00043828C1Ev((s32)(p + 0x304));
+        new ((void *)(p + 0x304)) Class_00043828();
         if ((*self = func_0002E408(b + 4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((s32)p);

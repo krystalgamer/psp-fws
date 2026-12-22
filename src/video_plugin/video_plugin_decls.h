@@ -2906,11 +2906,7 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 s32 _ZN14Class_00042AE0C2Eiiii(s32, s32, s32, s32, s32);
 s32 _ZN14Class_00043250D0Ev(s32);
 s32 _ZN14Class_00043250D1Ev(s32);
-s32 _ZN14Class_00043828C1Ev(s32 arg0);
 s32 _ZN14Class_00043A60D0Ev(s32);
-s32 _ZN14Class_00043A60D1Ev(s32);
-s32 _ZN14Class_00043B00D1Ev(s32);
-s32 _ZN14Class_00043B98D1Ev(s32);
 void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
 void func_0002BA54(void *arg0);
@@ -2920,11 +2916,6 @@ void func_0002BB34(void *arg0);
 void _ZN14Class_000440B8D1Ev(void *arg0);
 s32 _ZN14Class_00044158D2Ev(s32 arg0);
 s32 _ZN14Class_00044EB8D0Ev(s32);
-s32 _ZN14Class_00044EB8D1Ev(s32);
-s32 _ZN14Class_00044F70D1Ev(s32);
-s32 _ZN14Class_00044FE8D1Ev(s32);
-void _ZN14Class_00045238C1EPv(void *arg0, void *arg1);
-void _ZN14Class_00045238D1Ev(void *arg0);
 s32 _ZN16Class_00043250_2D0Ev(s32);
 s32 _ZN16Class_00043A60_2D0Ev(s32);
 s32 _ZN16Class_00043B00_2D0Ev(s32);
@@ -3889,7 +3880,11 @@ s32 func_000250FC(void);
 s32 func_00025104(void);
 void func_0002510C(M2C_UNK **arg0);
 void func_00025134(s32 arg0);
+#if FW_VERSION == 100
+void func_00025150(void *arg0, s32 arg1);
+#else
 s32 func_00025150(void *arg0, s32 arg1);
+#endif
 s32 func_000251C8(void *arg0);
 #if FW_VERSION == 100
 s32 func_000251D0(void *arg0, s32 arg1);

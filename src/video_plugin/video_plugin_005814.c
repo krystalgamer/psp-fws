@@ -108,7 +108,6 @@ struct A2_5A84;
 struct A4_5A84;
 
 extern "C" {
-void _ZN13psjsname_impl6DecRefEv(void *);
 void scePaf_DBD69B7B(void *, void *, const void *);
 void func_00018A64(void *, void *, void *, void *, void *, void *);
 void func_000083B8(void *, void *, void *, void *, void *);
@@ -160,7 +159,7 @@ extern "C" NameEntry5A84 D_00045318[];
 
 struct PsjsNameImpl5A84 {
     s32 ref;
-    void DecRef() { _ZN13psjsname_impl6DecRefEv(this); }
+    void DecRef() { ((psjsname_impl *)this)->DecRef(); }
 };
 
 struct PsjsName5A84 {
@@ -2265,7 +2264,6 @@ s32 func_0000BF00(s32 arg0) {
 
 #if FW_VERSION == 100
 extern char D_00041E10[];
-extern "C" void _ZN14Class_00042738C1Ev(s32);
 extern "C" void *func_0001CEC8(s32);
 struct PlayerBF64 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2284,7 +2282,7 @@ struct PlayerBF64 {
 };
 struct SubBF64 {
     u8 d[0x48];
-    SubBF64() { _ZN14Class_00042738C1Ev((s32)this); }
+    SubBF64() { new ((void *)this) Class_00042738(); }
 };
 struct ObjBF64 {
     void *vt;

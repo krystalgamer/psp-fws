@@ -2550,9 +2550,6 @@ extern char PRX_ZERO;
 extern const char D_00040B74[];
 extern const char D_000025EC[];
 extern "C" void func_000043BC();
-extern "C" void _ZN3paf4View9InitParamC1Ev(void *);
-extern "C" void _ZN12Str_00001834D1Ev(void *);
-extern "C" void _ZN4VStraSERKS_(void *, const void *);
 
 struct Alloc2BAC { Alloc2BAC() {} ~Alloc2BAC() {} };
 struct StrRaw {
@@ -2560,7 +2557,7 @@ struct StrRaw {
     s32 len;
     s32 unk8;
     void Assign(const void *s) { ((void *(*)(void *, const void *))func_00004D84)(this, s); }
-    ~StrRaw() { _ZN12Str_00001834D1Ev(this); }
+    ~StrRaw() { ((Str_00001834 *)this)->~Str_00001834(); }
 };
 struct Str2BAC {
     char *buf;
@@ -2568,8 +2565,8 @@ struct Str2BAC {
     s32 unk8;
     Str2BAC(const Alloc2BAC &a = Alloc2BAC()) : buf(&PRX_ZERO), len(0) {}
     Str2BAC(const char *s, const Alloc2BAC &a = Alloc2BAC()) : buf(&PRX_ZERO), len(0) { ((void *(*)(void *, const void *))func_00004D84)(this, s); }
-    ~Str2BAC() { _ZN12Str_00001834D1Ev(this); }
-    Str2BAC &operator=(const Str2BAC &o) { ((void *(*)(void *, const void *))_ZN4VStraSERKS_)(this, &o); return *this; }
+    ~Str2BAC() { ((Str_00001834 *)this)->~Str_00001834(); }
+    Str2BAC &operator=(const Str2BAC &o) { *(VStr *)this = *(const VStr *)&o; return *this; }
 };
 struct Val2BAC {
     enum Type { Int, Float, String };
@@ -2584,6 +2581,56 @@ struct Map2BAC {
 };
 extern "C" VMapVal &func_00004DF0(VMap *, const VStr &);
 
+struct Alloc3764 {
+    ~Alloc3764() {}
+};
+struct StrWrap3764 {
+    Str_00001834 s;
+    s32 len;
+    s32 cap;
+    inline StrWrap3764(const Alloc3764 & = Alloc3764()) : len(0) {
+        s.buf = (char *) &PRX_ZERO;
+    }
+    inline StrWrap3764(const char *p, const Alloc3764 & = Alloc3764()) {
+        s.buf = (char *) &PRX_ZERO;
+        len = 0;
+        ((StrWrap3764 &(*)(StrWrap3764 *, const char *)) func_00004D84)(this, p);
+    }
+    inline StrWrap3764 &operator=(const char *p) {
+        ((StrWrap3764 &(*)(StrWrap3764 *, const char *)) func_00004D84)(this, p);
+        return *this;
+    }
+    inline StrWrap3764 &operator=(const StrWrap3764 &o) {
+        *(VStr *) this = *(const VStr *) &o;
+        return *this;
+    }
+};
+struct MapVal3764 {
+    VMapVal::Type type;
+    s32 val;
+    StrWrap3764 str;
+    inline MapVal3764(s32 v) : type(VMapVal::Int), val(v) {}
+};
+struct paf::View::InitParam {
+    StrWrap3764 name;
+    StrWrap3764 path;
+    void (*fn18)();
+    s32 f1C;
+    void (*fn20)();
+    StrWrap3764 rco;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    VMap map;
+    s32 f48;
+    s32 f4C;
+    InitParam();
+    inline ~InitParam() {
+        func_00001AFC((s32) &map);
+    }
+};
+
 struct InitParam2BAC {
     StrRaw s0;
     StrRaw sC;
@@ -2595,7 +2642,7 @@ struct InitParam2BAC {
     s32 f38;
     s32 f3C;
     Map2BAC map40;
-    InitParam2BAC() { _ZN3paf4View9InitParamC1Ev(this); }
+    InitParam2BAC() { new ((void *)this) paf::View::InitParam(); }
 };
 
 extern "C" void func_00002BAC(s32 arg0) {
@@ -2888,56 +2935,6 @@ extern "C" void func_000036BC(void) {
 #endif
 
 #if FW_VERSION == 100
-struct Alloc3764 {
-    ~Alloc3764() {}
-};
-struct StrWrap3764 {
-    Str_00001834 s;
-    s32 len;
-    s32 cap;
-    inline StrWrap3764(const Alloc3764 & = Alloc3764()) : len(0) {
-        s.buf = (char *) &PRX_ZERO;
-    }
-    inline StrWrap3764(const char *p, const Alloc3764 & = Alloc3764()) {
-        s.buf = (char *) &PRX_ZERO;
-        len = 0;
-        ((StrWrap3764 &(*)(StrWrap3764 *, const char *)) func_00004D84)(this, p);
-    }
-    inline StrWrap3764 &operator=(const char *p) {
-        ((StrWrap3764 &(*)(StrWrap3764 *, const char *)) func_00004D84)(this, p);
-        return *this;
-    }
-    inline StrWrap3764 &operator=(const StrWrap3764 &o) {
-        *(VStr *) this = *(const VStr *) &o;
-        return *this;
-    }
-};
-struct MapVal3764 {
-    VMapVal::Type type;
-    s32 val;
-    StrWrap3764 str;
-    inline MapVal3764(s32 v) : type(VMapVal::Int), val(v) {}
-};
-struct paf::View::InitParam {
-    StrWrap3764 name;
-    StrWrap3764 path;
-    void (*fn18)();
-    s32 f1C;
-    void (*fn20)();
-    StrWrap3764 rco;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    VMap map;
-    s32 f48;
-    s32 f4C;
-    InitParam();
-    inline ~InitParam() {
-        func_00001AFC((s32) &map);
-    }
-};
-
 extern "C" s32 sceVshCommonUtil_8727574A(void *, s32 *);
 extern "C" void *memset(void *, s32, u32);
 extern "C" VMapVal &func_00004DF0(VMap *, const VStr &);

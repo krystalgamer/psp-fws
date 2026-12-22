@@ -98,7 +98,6 @@ struct Self13BA8 {
 };
 
 extern "C" {
-void _ZN5VWStrD1Ev(VWStr *);
 void func_0000BDFC(s32, s32);
 }
 
@@ -112,7 +111,7 @@ struct VWStr13BA8 {
     VWStr13BA8(const WAlloc13BA8 &a = WAlloc13BA8()) : buf((u16 *)&PRX_ZERO), len(0) {
         (void)a;
     }
-    ~VWStr13BA8() { _ZN5VWStrD1Ev((VWStr *)this); }
+    ~VWStr13BA8() { ((VWStr *)this)->~VWStr(); }
     void Assign(const u16 *s) { ((void *(*)(void *, const u16 *))func_0000BDFC)(this, s); }
 };
 

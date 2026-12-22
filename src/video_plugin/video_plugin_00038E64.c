@@ -3180,7 +3180,6 @@ s32 func_0003E6D4(void) {
 extern "C" void ctor_43FD0_a(...) __asm__("_ZN14Class_00043FD0C2Eii");
 extern "C" void func_0002C6B0_a(...) __asm__("func_0002C6B0");
 
-extern "C" void ctor_45238v_a(...) __asm__("_ZN14Class_00045238C1EPv");
 extern "C" void func_0003F130_a(...) __asm__("func_0003F130");
 extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[], D_00045218[];
 extern "C" void func_0003E6DC(char *p) {
@@ -3189,7 +3188,7 @@ extern "C" void func_0003E6DC(char *p) {
     func_0002C6B0_a(p + 0x3C, D_000451D8);
     func_0002C6B0_a(p + 0x44, D_000451E4);
     char *q = p + 0x4C;
-    ctor_45238v_a(q, D_000451F4);
+    new ((void *)q) Class_00045238(D_000451F4);
     func_0002C688(p + 0x5C, D_00045204);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
     new ((void *) (p + 0x64)) Class_000440B8();
@@ -3206,7 +3205,7 @@ extern "C" void func_0003E79C(char *p) {
     func_0002C6B0_a(p + 0x3C, D_000451D8);
     func_0002C6B0_a(p + 0x44, D_000451E4);
     char *q = p + 0x4C;
-    ctor_45238v_a(q, D_000451F4);
+    new ((void *)q) Class_00045238(D_000451F4);
     func_0002C688(p + 0x5C, D_00045204);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
     new ((void *) (p + 0x64)) Class_000440B8();
@@ -3222,10 +3221,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
 #endif
 #if FW_VERSION == 100
-extern "C" void d_440B8_a(...) __asm__("_ZN14Class_000440B8D1Ev");
 extern "C" void d_44158_2_a(...) __asm__("_ZN14Class_00044158D2Ev");
-extern "C" void d_45238_a(...) __asm__("_ZN14Class_00045238D1Ev");
-extern "C" void d_44158_1_a(...) __asm__("_ZN14Class_00044158D1Ev");
 extern "C" void d_43FD0_a(...) __asm__("_ZN14Class_00043FD0D2Ev");
 extern "C" s32 sceMpegRingbufferDestruct(...);
 extern char D_00045218[];
@@ -3236,11 +3232,11 @@ extern "C" void func_0003E85C(char *p) {
     register void *r __asm__("$3") = *(void **) (p + 0x54); /* stand-in */
     if (r != 0) operator delete(r);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    d_440B8_a(p + 0x64);
+    ((Class_000440B8 *)(p + 0x64))->Class_000440B8::~Class_000440B8();
     d_44158_2_a(q);
-    d_45238_a(p + 0x4C);
-    d_44158_1_a(p + 0x44);
-    d_44158_1_a(p + 0x3C);
+    ((Class_00045238 *)(p + 0x4C))->Class_00045238::~Class_00045238();
+    ((Class_00044158 *)(p + 0x44))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0x3C))->Class_00044158::~Class_00044158();
     d_43FD0_a(p);
 }
 extern "C" void func_0003E8F4(char *p) {
@@ -3250,11 +3246,11 @@ extern "C" void func_0003E8F4(char *p) {
     register void *r __asm__("$3") = *(void **) (p + 0x54); /* stand-in */
     if (r != 0) operator delete(r);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    d_440B8_a(p + 0x64);
+    ((Class_000440B8 *)(p + 0x64))->Class_000440B8::~Class_000440B8();
     d_44158_2_a(q);
-    d_45238_a(p + 0x4C);
-    d_44158_1_a(p + 0x44);
-    d_44158_1_a(p + 0x3C);
+    ((Class_00045238 *)(p + 0x4C))->Class_00045238::~Class_00045238();
+    ((Class_00044158 *)(p + 0x44))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0x3C))->Class_00044158::~Class_00044158();
     d_43FD0_a(p);
 }
 #else
@@ -3282,11 +3278,11 @@ extern "C" void func_0003E98C(Obj3E98C *p) {
         operator delete(p->m54);
     }
     p->m5C = &D_00043A98;
-    d_440B8_a(p->m64);
+    ((Class_000440B8 *)p->m64)->Class_000440B8::~Class_000440B8();
     d_44158_2_a(q);
-    d_45238_a(p->m4C);
-    d_44158_1_a(p->m44);
-    d_44158_1_a(p->m3C);
+    ((Class_00045238 *)p->m4C)->Class_00045238::~Class_00045238();
+    ((Class_00044158 *)p->m44)->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)p->m3C)->Class_00044158::~Class_00044158();
     d_43FD0_a(p);
     operator delete(p);
 }

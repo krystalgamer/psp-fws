@@ -3778,7 +3778,6 @@ extern "C" void func_00034EE8(s32 a0, s32 *a1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN5VWStrD1Ev(void *);
 
 struct StrAlloc34F20 {
     ~StrAlloc34F20() {}
@@ -3790,7 +3789,7 @@ struct VWStr34F20 {
     VWStr34F20(const u16 *p, const StrAlloc34F20 &a = StrAlloc34F20()) : ptr(&PRX_ZERO), len(0) {
         ((void *(*)(void *, const u16 *))func_0000BDFC)(this, p);
     }
-    ~VWStr34F20() { _ZN5VWStrD1Ev(this); }
+    ~VWStr34F20() { ((VWStr *)this)->~VWStr(); }
 };
 
 struct Dlg34F20 {
