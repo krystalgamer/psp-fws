@@ -2953,7 +2953,7 @@ void func_0000B86C(s32 arg0);
 #endif
 void func_0000B978(void *arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_0000B9D8(SuStateObj *arg0, s32 arg1);
+s32 func_0000B9D8(void *arg0, s32 arg1);
 #endif
 s32 func_0000BA00(void *arg0);
 s32 func_0000BA10(void *arg0);
