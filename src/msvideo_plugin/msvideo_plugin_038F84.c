@@ -590,6 +590,17 @@ s32 func_0002C7AC(s32 arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+s32 func_0002C7D8(u8 *arg0, void *arg1) {
+    s32 var_v1;
+
+    var_v1 = 4;
+    if (arg0 != 0) {
+        var_v1 = func_0002E820(arg0, arg1);
+    }
+    return var_v1;
+}
+#else
 s32 func_0002C7D8(s32 arg0) {
     s32 var_v1;
 
@@ -599,6 +610,7 @@ s32 func_0002C7D8(s32 arg0) {
     }
     return var_v1;
 }
+#endif
 
 s32 func_0002C804(s32 arg0, s32 arg1) {
     s32 var_v1;
