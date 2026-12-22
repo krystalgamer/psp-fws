@@ -1344,8 +1344,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001B00);
 
 #if FW_VERSION == 250
 void func_00001B00(void *arg0) {
-    func_0000BE0C(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 8), 0x80101001, (s32) func_00001470);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x58) = 1;
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    func_0000BE0C(wrap->owner->unk08, 0x80101001, (s32) func_00001470);
+    wrap->owner->unk58 = 1;
 }
 #endif
 
@@ -1363,8 +1364,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001E18);
 
 #if FW_VERSION == 250
 void func_00001DE8(void *arg0) {
-    func_0000BE0C(M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 8), 0x8010100C, (s32) func_00001470);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x58) = 7;
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    func_0000BE0C(wrap->owner->unk08, 0x8010100C, (s32) func_00001470);
+    wrap->owner->unk58 = 7;
 }
 #endif
 
@@ -1409,24 +1411,27 @@ void func_00002114(void * arg0, VWStr *arg1) {
 
 #if FW_VERSION == 271
 void func_00002198(void * arg0, VWStr *arg1) {
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026BDC))));
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    arg1->Assign((const u16 *) ((s32) wrap->owner->view04->paf::View::GetString((char const*) (&D_00026BDC))));
 }
 #endif
 
 #if FW_VERSION == 260
 void func_00002198(void * arg0, VWStr *arg1) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     arg1->Assign((const u16 *) ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::GetString((char const*) (&D_00026BDC))));
 }
 #endif
 
 #if FW_VERSION == 250
 void func_00002198(void * arg0, VWStr *arg1) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026BDC, -1));
 }
 #endif
@@ -1486,13 +1491,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002B44);
 
 #if FW_VERSION == 260
 void func_00002CD0(void *arg0, s32 arg1) {
-    func_0000B634(arg1, M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x54));
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    func_0000B634(arg1, wrap->owner->unk54);
 }
 #endif
 
 #if FW_VERSION == 250
 void func_00002CD0(void *arg0, s32 arg1) {
-    func_0000B580_v250(arg1, M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x54));
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    func_0000B580_v250(arg1, wrap->owner->unk54);
 }
 #endif
 
@@ -1543,24 +1550,27 @@ void func_000031E8(void * arg0, VWStr *arg1) {
 
 #if FW_VERSION == 271
 void func_0000326C(void * arg0, VWStr *arg1) {
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026D1C))));
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    arg1->Assign((const u16 *) ((s32) wrap->owner->view04->paf::View::GetString((char const*) (&D_00026D1C))));
 }
 #endif
 
 #if FW_VERSION == 260
 void func_0000326C(void * arg0, VWStr *arg1) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     arg1->Assign((const u16 *) ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::GetString((char const*) (&D_00026D1C))));
 }
 #endif
 
 #if FW_VERSION == 250
 void func_0000326C(void * arg0, VWStr *arg1) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026D1C, -1));
 }
 #endif
@@ -1727,24 +1737,27 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00005728);
 
 #if FW_VERSION == 271
 void func_000057D8(void * arg0, VWStr *arg1) {
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026E70))));
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
+    arg1->Assign((const u16 *) ((s32) wrap->owner->view04->paf::View::GetString((char const*) (&D_00026E70))));
 }
 #endif
 
 #if FW_VERSION == 260
 void func_000057D8(void * arg0, VWStr *arg1) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     arg1->Assign((const u16 *) ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::GetString((char const*) (&D_00026E70))));
 }
 #endif
 
 #if FW_VERSION == 250
 void func_000057D8(void * arg0, VWStr *arg1) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026E70, -1));
 }
 #endif
@@ -1773,11 +1786,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00005CB0);
 
 #if FW_VERSION == 271
 void func_00005E30(void *arg0) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::PageRoot((char const*) (&D_00026AAC)));
+    temp_v0 = ((s32) wrap->owner->view04->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
-        func_00005F30(temp_v0, (s32) M2C_FIELD(arg0, void **, 4), 0);
+        func_00005F30(temp_v0, (s32) wrap->owner, 0);
     }
     func_00001B00(arg0);
 }
@@ -1785,13 +1799,14 @@ void func_00005E30(void *arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00005E30(void *arg0) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
-        func_00005F30(temp_v0, (s32) M2C_FIELD(arg0, void **, 4), 0);
+        func_00005F30(temp_v0, (s32) wrap->owner, 0);
     }
     func_00001B00(arg0);
 }
@@ -1799,11 +1814,12 @@ void func_00005E30(void *arg0) {
 
 #if FW_VERSION == 271
 void func_00005E9C(void *arg0) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::PageRoot((char const*) (&D_00026AAC)));
+    temp_v0 = ((s32) wrap->owner->view04->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
-        func_00005F30(temp_v0, (s32) M2C_FIELD(arg0, void **, 4), 0);
+        func_00005F30(temp_v0, (s32) wrap->owner, 0);
     }
     func_00001B48((s32) arg0);
 }
@@ -1811,13 +1827,14 @@ void func_00005E9C(void *arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00005E9C(void *arg0) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
-        func_00005F30(temp_v0, (s32) M2C_FIELD(arg0, void **, 4), 0);
+        func_00005F30(temp_v0, (s32) wrap->owner, 0);
     }
     func_00001B48((s32) arg0);
 }
@@ -1825,11 +1842,12 @@ void func_00005E9C(void *arg0) {
 
 #if FW_VERSION == 271
 void func_00005F08(void *arg0) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::PageRoot((char const*) (&D_00026AAC)));
+    temp_v0 = ((s32) wrap->owner->view04->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
-        func_00005F30(temp_v0, (s32) M2C_FIELD(arg0, void **, 4), 0);
+        func_00005F30(temp_v0, (s32) wrap->owner, 0);
     }
     func_00001C40((s32) arg0);
 }
@@ -1837,13 +1855,14 @@ void func_00005F08(void *arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00005F08(void *arg0) {
+    SuPageWrap *wrap = (SuPageWrap *)arg0;
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
+    temp_a0 = (void **)wrap->owner->host10;
     temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
-        func_00005F30(temp_v0, (s32) M2C_FIELD(arg0, void **, 4), 0);
+        func_00005F30(temp_v0, (s32) wrap->owner, 0);
     }
     func_00001C40((s32) arg0);
 }

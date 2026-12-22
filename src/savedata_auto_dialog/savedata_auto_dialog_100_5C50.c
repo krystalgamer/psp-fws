@@ -90,16 +90,15 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001F9F8);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FA18);
 
 void func_00005EB4(void) {
-    s32 temp_s0;
-
-    temp_s0 = D_00020A20;
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 0, (s32) "page_listdata");
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 2, (s32) "savedata_title_text");
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 3, (s32) "detail_text");
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 4, (s32) "detail_sub_text");
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 5, (s32) "mini_title_name");
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 6, (s32) "mini_size");
-    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 7, (s32) "mini_makedate");
+    SuStateObj *temp_s0;
+    temp_s0 = (SuStateObj *)(D_00020A20);
+    func_0000C524(temp_s0->unk30, 0, (s32) "page_listdata");
+    func_0000C524(temp_s0->unk30, 2, (s32) "savedata_title_text");
+    func_0000C524(temp_s0->unk30, 3, (s32) "detail_text");
+    func_0000C524(temp_s0->unk30, 4, (s32) "detail_sub_text");
+    func_0000C524(temp_s0->unk30, 5, (s32) "mini_title_name");
+    func_0000C524(temp_s0->unk30, 6, (s32) "mini_size");
+    func_0000C524(temp_s0->unk30, 7, (s32) "mini_makedate");
     func_0000623C((void *) temp_s0, func_00001870((void *) temp_s0));
 }
 

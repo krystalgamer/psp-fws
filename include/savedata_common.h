@@ -39,6 +39,11 @@ typedef struct SdSaveParam {
     u8 unkA30;
     u8 padA31[3];
     s32 unkA34;
+    s32 unkA38;
+    s32 unkA3C;
+    s32 unkA40;
+    s32 unkA44;
+    s32 unkA48;
 } SdSaveParam;
 
 typedef struct SuStateObj {
@@ -231,6 +236,22 @@ struct SuPageCtx {
     void *unk54;
     void *unk58;
     void *unk5C;
+};
+
+struct SuPageOwner {
+    void **vptr;
+    paf::View *view04;
+    s32 unk08;
+    s32 unk0C;
+    SuHost *host10;
+    u8 pad14[0x40];
+    s32 unk54;
+    s32 unk58;
+};
+
+struct SuPageWrap {
+    void *vptr;
+    SuPageOwner *owner;
 };
 
 struct SuListPage {
