@@ -8289,7 +8289,6 @@ void _ZN14Class_0019D238D2Ev(void *arg0);
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
-void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus

@@ -1,6 +1,7 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -13,16 +14,16 @@ INCLUDE_RODATA("nonmatchings/paf_020C50", D_00170F78);
 
 INCLUDE_RODATA("nonmatchings/paf_020C50", D_00126064);
 
-extern "C" void _ZN14PSJSValueArrayD1Ev(PSJSValueArray *a) {
-    PSJSValueImpl **p = a->data;
+PSJSValueArray::~PSJSValueArray() {
+    PSJSValueImpl **p = data;
     if (p) {
-        s32 i = a->count - 1;
+        s32 i = count - 1;
         s32 o = i * 4;
         if (i >= 0) {
             do {
                 PSJSValueImpl *s = *(PSJSValueImpl **)((u8 *)p + o);
                 i--;
-                if (__builtin_expect(s != 0, 0)) { s->DecRef(); p = a->data; }
+                if (__builtin_expect(s != 0, 0)) { s->DecRef(); p = data; }
                 o = i * 4;
             } while (i >= 0);
         }
