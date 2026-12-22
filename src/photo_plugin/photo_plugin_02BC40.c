@@ -586,7 +586,7 @@ void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_v0, s32 *, 0) = arg0;
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
     M2C_FIELD(temp_v0, s32 *, 8) = arg2;
-    Job_Start(0, func_0001AD18, temp_v0, -1, -1, &func_0001AD40);
+    Job_Start(0, func_0001AD18, temp_v0, -1, -1, (M2C_UNK *) &func_0001AD40);
 }
 #endif
 
@@ -741,9 +741,7 @@ void func_0001AD18(void ***arg0) {
 
 #if FW_VERSION == 103
 // symbol: func_0001AD40
-void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) __asm__("func_0001AD40");
-
-void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
+extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     if (cancelled == 0) {
         rec->done(status, rec->arg);
         if (status == 0) {
@@ -2335,9 +2333,7 @@ void func_0001AD18(void ***arg0) {
 }
 
 // symbol: func_0001AD40
-void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) __asm__("func_0001AD40");
-
-void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
+extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     if (cancelled == 0) {
         rec->done(status, rec->arg);
         if (status == 0) {

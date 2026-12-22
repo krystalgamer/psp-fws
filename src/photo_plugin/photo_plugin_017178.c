@@ -1038,9 +1038,9 @@ vec4 func_000045F4(const PhNamedGroup *o) {
 }
 
 // symbol: func_00004690
-void PhClampImagePos(PhNamedView *o) __asm__("func_00004690");
 /* keep the image widget "<name>..." inside half of the view on both axes */
-void PhClampImagePos(PhNamedView *o) {
+void func_00004690(void *o_) {
+    PhNamedView *o = (PhNamedView *) o_;
     vec4 lim = func_000086F0(o);
     char name[0x20];
 
@@ -2251,7 +2251,6 @@ void func_0001B350(void) {
 // symbol: func_0001B35C
 extern const char D_00030504[];
 extern const char D_00030520[];
-void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
 extern "C" void func_0001B35C(void *v);
 void func_0001B35C(void *v) {
     PhItem *cur = M2C_FIELD(v, PhItem **, 4);
@@ -2261,7 +2260,7 @@ void func_0001B35C(void *v) {
     }
     PhItem *it = func_000107EC(M2C_FIELD(v, PhItem **, 4));
     if (it != NULL) {
-        PhViewerShow(v, it, 0);
+        func_00003F04(v, it, 0);
         func_000183B8((struct Unk_D_00031B40 *) v, D_00030504, 0, 1, 0);
         ((paf::View *) D_00031B30)->PlaySound(D_00022654);
         return;
@@ -2283,7 +2282,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
 // symbol: func_0001B4E8
 extern const char D_00030538[];
 extern const char D_00030544[];
-void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
 extern "C" void func_0001B4E8(void *v);
 void func_0001B4E8(void *v) {
     PhItem *cur = M2C_FIELD(v, PhItem **, 4);
@@ -2293,7 +2291,7 @@ void func_0001B4E8(void *v) {
     }
     PhItem *it = func_000108FC(M2C_FIELD(v, PhItem **, 4));
     if (it != NULL) {
-        PhViewerShow(v, it, 1);
+        func_00003F04(v, it, 1);
         func_000183B8((struct Unk_D_00031B40 *) v, D_00030538, 0, 1, 0);
         ((paf::View *) D_00031B30)->PlaySound(D_00022654);
         return;
@@ -2671,8 +2669,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C924);
 // symbol: func_00007974
 extern const char D_000229C8[];
 extern "C" void func_00008B50(s32 err, PhSaveReq *r);
-void PhViewerSave(void *v) __asm__("func_00007974");
-void PhViewerSave(void *v) {
+void func_00007974(s32 v_) {
+    void *v = (void *) v_;
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000305F4));
 
     if (scene == NULL) {
@@ -3085,11 +3083,10 @@ void func_0001D0D8(s32 arg0) {
 #if FW_VERSION == 100
 // symbol: func_0001D144
 extern "C" void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void PhViewerKey2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0002042C");
 extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 extern "C" void func_0001D564(void *v);
-void PhViewerOpenPage(void *v) __asm__("func_0001D144");
-void PhViewerOpenPage(void *v) {
+void func_0001D144(s32 v_) {
+    void *v = (void *) v_;
     const char *page = D_00030568;
 
     if (__builtin_expect(D_00031DE0 == 0, 0)) {
@@ -3104,7 +3101,7 @@ void PhViewerOpenPage(void *v) {
             w->SetCallBack(0x10001, func_00015358, 0);
         } else {
             w->SetCallBack(0x10001, func_000202C0, 0);
-            w->SetCallBack(0x10002, PhViewerKey2, 0);
+            w->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0002042C, 0);
         }
         M2C_FIELD(w, u32 *, 0x14) |= 0x20;
         w->SetCallBack(0x10006, func_0001F444, 0);
@@ -3922,8 +3919,7 @@ extern const char D_00023A44[];
 extern const char D_00023A54[];
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
 Str_000038CC PhSizeString(u32 bytes) __asm__("func_00010AAC");
-void PhFolderInfo(void *o) __asm__("func_0000A584");
-void PhFolderInfo(void *o) {
+void func_0000A584(void *o) {
     void *w = ((paf::View *) D_00031B30)->FindWidget(D_00023A44);
     paf::PhInfoList *info = PHOTO_WIDGET_CAST(paf::PhInfoList, w);
 
@@ -4018,8 +4014,7 @@ s32 func_0000A960(void *arg0) {
 // symbol: func_0000A810
 extern const char D_00023A58[];
 extern const char D_00023A6C[];
-void PhItemSetIcons(void *o) __asm__("func_0000A810");
-void PhItemSetIcons(void *o) {
+void func_0000A810(void *o) {
     s32 idx = func_0000A960(o);
     s32 base = idx << 16;
 
@@ -5077,8 +5072,8 @@ void func_0000D990(void *arg0) {
 #if FW_VERSION == 100
 // symbol: func_0000D9C8
 extern const char D_00023E28[];
-void PhListSelect(PhListOwner2 *o) __asm__("func_0000D9C8");
-void PhListSelect(PhListOwner2 *o) {
+void func_0000D9C8(s32 o_) {
+    PhListOwner2 *o = (PhListOwner2 *) o_;
     PhItem *it = func_0000EE48(o);
 
     if (it == NULL) {
@@ -5130,9 +5125,7 @@ void func_0000DB98(void *arg0) {
 #if FW_VERSION == 100
 // symbol: func_0000DBD0
 extern "C" void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void PhViewerKey2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0002042C");
-void PhListOpenItem(PhListOwner2 *o) __asm__("func_0000DBD0");
-void PhListOpenItem(PhListOwner2 *o) {
+void func_0000DBD0(PhListOwner2 *o) {
     PhItem *it = func_0000EE48(o);
 
     if (it == NULL || it->IsBusy() != 0) {
@@ -5157,7 +5150,7 @@ void PhListOpenItem(PhListOwner2 *o) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
     if (w != NULL) {
         w->SetCallBack(0x10001, func_000202C0, 0);
-        w->SetCallBack(0x10002, PhViewerKey2, 0);
+        w->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0002042C, 0);
     }
 }
 #else
@@ -7608,8 +7601,8 @@ void func_0000E2CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
 // symbol: func_0000E904
 extern char D_00023FA4[];
 extern char D_00023FD4[];
-void PhListClose(PhListOwner2 *o, bool anim) __asm__("func_0000E904");
-void PhListClose(PhListOwner2 *o, bool anim) {
+void func_0000E904(void *o_, bool anim) {
+    PhListOwner2 *o = (PhListOwner2 *) o_;
     PhListReset(o);
     for (u32 i = 0; i < o->items->Count(); i++) {
         PhItem *it = o->items->GetItem(i);

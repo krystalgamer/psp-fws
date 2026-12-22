@@ -363,7 +363,6 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000693F8);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0006946C(char *p, s32 id, u8 *out) __asm__("func_0006946C");
 s32 func_0006946C(char *p, s32 id, u8 *out) {
     s32 r;
     if (id < 0xD) r = ((paf::PhSRender *)*(char **)(p + 8))->GetStyle(id, *(bool *)out);
@@ -375,7 +374,6 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_0006946C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000694B4(char *p, s32 id, float *out) __asm__("func_000694B4");
 s32 func_000694B4(char *p, s32 id, float *out) {
     s32 r;
     if (id < 0xD) r = ((paf::PhSRender *)*(char **)(p + 8))->GetStyle(id, *out);
@@ -1204,7 +1202,7 @@ void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
 }
 #else
 void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
-    func_0006946C((s32) arg0, arg1);
+    func_0006946C((char *) arg0, arg1, (u8 *) arg2);
 }
 #endif
 
@@ -1214,7 +1212,7 @@ void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
 }
 #else
 void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
-    func_000694B4((s32) arg0, arg1);
+    func_000694B4((char *) arg0, arg1, arg2);
 }
 #endif
 

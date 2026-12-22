@@ -498,7 +498,6 @@ extern "C" char *func_0006DE6C(s32 arg0, const s32 *key) {
 
 void *g2_(void *) __asm__("func_000C68EC");
 extern "C" void func_0006DFAC(void *, void *);
-void func_000C68A8(void *a) __asm__("func_000C68A8");
 void func_000C68A8(void *a) { void *r = g2_(a); if (r) func_0006DFAC(a, r); }
 
 extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
