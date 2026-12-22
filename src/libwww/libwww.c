@@ -11,8 +11,8 @@ s32 func_00000000(struct Unk_func_00000000_0 *arg0) {
     return arg0->unkB54->unkC->unk8;
 }
 #else
-s32 func_00000000(struct Unk_func_00000000_0 *arg0) {
-    return ((NfBrowserCtx *)arg0)->peerHost->ops->unk08;
+s32 func_00000000(NfBrowserCtx *arg0) {
+    return arg0->peerHost->ops->unk08;
 }
 #endif
 
@@ -29,11 +29,11 @@ s32 func_00000010(struct Unk_func_00000010_0 *arg0, s32 arg1, s32 arg2, s32 arg3
     return var_v0;
 }
 #else
-s32 func_00000010(struct Unk_func_00000010_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_00000010(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 (*temp_v1)(s32, s32, s32, s32);
     s32 var_v0;
 
-    temp_v1 = ((NfBrowserCtx *)arg0)->peerHost->ops->fn0C;
+    temp_v1 = arg0->peerHost->ops->fn0C;
     var_v0 = 0;
     if (temp_v1 != NULL) {
         var_v0 = temp_v1(arg1, arg2, arg3, arg4);
@@ -47,8 +47,8 @@ void func_00000050(struct Unk_func_00000050_0 *arg0) {
     arg0->unkB54->unkC->unk10(arg0->unkB5C);
 }
 #else
-void func_00000050(struct Unk_func_00000050_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn10(arg0->unkB54);
+void func_00000050(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn10(arg0->unkB54);
 }
 #endif
 
@@ -57,8 +57,8 @@ void func_00000078(struct Unk_func_00000078_0 *arg0, M2C_UNK arg1) {
     arg0->unkB54->unkC->unk14(arg1);
 }
 #else
-void func_00000078(struct Unk_func_00000078_0 *arg0, s32 arg1) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn14(arg1);
+void func_00000078(NfBrowserCtx *arg0, s32 arg1) {
+    arg0->peerHost->ops->fn14(arg1);
 }
 #endif
 
@@ -67,8 +67,8 @@ void func_000000A0(struct Unk_func_000000A0_0 *arg0) {
     arg0->unkB54->unkC->unk18(arg0->unkB5C);
 }
 #else
-void func_000000A0(struct Unk_func_000000A0_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn18(arg0->unkB54);
+void func_000000A0(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn18(arg0->unkB54);
 }
 #endif
 
@@ -77,8 +77,8 @@ void func_000000C8(struct Unk_func_000000C8_0 *arg0) {
     arg0->unkB54->unkC->unk1C(arg0->unkB5C);
 }
 #else
-void func_000000C8(struct Unk_func_000000C8_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn1C(arg0->unkB54);
+void func_000000C8(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn1C(arg0->unkB54);
 }
 #endif
 
@@ -87,8 +87,8 @@ void func_000000F0(struct Unk_func_000000F0_0 *arg0) {
     arg0->unkB54->unkC->unk20(arg0->unkB5C);
 }
 #else
-void func_000000F0(struct Unk_func_000000F0_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn20(arg0->unkB54);
+void func_000000F0(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn20(arg0->unkB54);
 }
 #endif
 
@@ -97,8 +97,8 @@ void func_00000118(struct Unk_func_00000118_0 *arg0) {
     arg0->unkB54->unkC->unkC0(arg0->unkB5C);
 }
 #else
-void func_00000118(struct Unk_func_00000118_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnC0(arg0->unkB54);
+void func_00000118(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnC0(arg0->unkB54);
 }
 #endif
 
@@ -114,14 +114,14 @@ s32 func_00000140(struct Unk_func_00000140_0 *arg0) {
     return temp_s2;
 }
 #else
-s32 func_00000140(struct Unk_func_00000140_0 *arg0) {
+s32 func_00000140(NfBrowserCtx *arg0) {
     s32 temp_s2;
     u8 *temp_s1;
 
-    temp_s1 = &arg0->pad0[0xA88];
-    temp_s2 = ((NfBrowserCtx *)arg0)->peerHost->ops->fn24(arg0->unkB54, 0);
-    func_00096EB0(&arg0->pad0[0x940], (s32) temp_s1);
-    sceHVNetfront_Module_D5A24BD1(&arg0->pad0[0xA98], (s32) temp_s1);
+    temp_s1 = ((u8 *)arg0 + 0xA88);
+    temp_s2 = arg0->peerHost->ops->fn24(arg0->unkB54, 0);
+    func_00096EB0(((u8 *)arg0 + 0x940), (s32) temp_s1);
+    sceHVNetfront_Module_D5A24BD1(((u8 *)arg0 + 0xA98), (s32) temp_s1);
     return temp_s2;
 }
 #endif
@@ -131,8 +131,8 @@ void func_000001B0(struct Unk_func_000001B0_0 *arg0) {
     arg0->unkB54->unkC->unk28(arg0->unkB5C);
 }
 #else
-void func_000001B0(struct Unk_func_000001B0_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn28(arg0->unkB54);
+void func_000001B0(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn28(arg0->unkB54);
 }
 #endif
 
@@ -146,12 +146,12 @@ void func_000001D8(struct Unk_func_000001D8_0 *arg0, s32 arg1, s32 arg2, s32 arg
     }
 }
 #else
-void func_000001D8(struct Unk_func_000001D8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, s32 arg_sp8, s32 arg_spC) {
+void func_000001D8(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, s32 arg_sp8, s32 arg_spC) {
     s32 sp10;
 
     sceHVNetfront_Module_8AF2F499(&sp10, arg6, arg7, arg_sp0, arg_sp4);
-    if (sceHVNetfront_Module_21E620AF((s32) &sp10, (s32) &arg0->pad0[0xA98], 0) != 0) {
-        ((NfBrowserCtx *)arg0)->peerHost->ops->fn2C(arg0->unkB54, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp4, arg_sp8, arg_spC);
+    if (sceHVNetfront_Module_21E620AF((s32) &sp10, (s32) ((u8 *)arg0 + 0xA98), 0) != 0) {
+        arg0->peerHost->ops->fn2C(arg0->unkB54, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp4, arg_sp8, arg_spC);
     }
 }
 #endif
@@ -164,10 +164,10 @@ void func_000002D4(struct Unk_func_000002D4_0 *arg0, s32 arg1, s32 arg2, s32 arg
     }
 }
 #else
-void func_000002D4(struct Unk_func_000002D4_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_000002D4(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *sp0;
-    if ((sceHVNetfront_Module_21E620AF(arg2, (s32) &arg0->pad0[0xA98], &sp0) != 0) && (sceHVNetfront_Module_D38CE2BC(&sp0) == 0)) {
-        ((NfBrowserCtx *)arg0)->peerHost->ops->fn38(arg0->unkB54, arg1, &sp0, arg3);
+    if ((sceHVNetfront_Module_21E620AF(arg2, (s32) ((u8 *)arg0 + 0xA98), &sp0) != 0) && (sceHVNetfront_Module_D38CE2BC(&sp0) == 0)) {
+        arg0->peerHost->ops->fn38(arg0->unkB54, arg1, &sp0, arg3);
     }
 }
 #endif
@@ -184,10 +184,10 @@ void func_000004FC(struct Unk_func_000004FC_0 *arg0, s32 arg1, s32 arg2, s32 arg
     }
 }
 #else
-void func_000004FC(struct Unk_func_000004FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_000004FC(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *sp0;
-    if ((sceHVNetfront_Module_21E620AF(arg2, (s32) &arg0->pad0[0xA98], &sp0) != 0) && (sceHVNetfront_Module_D38CE2BC(&sp0) == 0)) {
-        ((NfBrowserCtx *)arg0)->peerHost->ops->fnA4(arg0->unkB54, arg1, arg2, arg3, arg4, arg5);
+    if ((sceHVNetfront_Module_21E620AF(arg2, (s32) ((u8 *)arg0 + 0xA98), &sp0) != 0) && (sceHVNetfront_Module_D38CE2BC(&sp0) == 0)) {
+        arg0->peerHost->ops->fnA4(arg0->unkB54, arg1, arg2, arg3, arg4, arg5);
     }
 }
 #endif
@@ -202,10 +202,10 @@ void func_0000066C(struct Unk_func_0000066C_0 *arg0, s32 arg1, s32 arg2, s32 arg
     }
 }
 #else
-void func_0000066C(struct Unk_func_0000066C_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_0000066C(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *sp0;
-    if ((sceHVNetfront_Module_21E620AF(arg3, (s32) &arg0->pad0[0xA98], &sp0) != 0) && (sceHVNetfront_Module_D38CE2BC(&sp0) == 0)) {
-        ((NfBrowserCtx *)arg0)->peerHost->ops->fnC4(arg0->unkB54, arg1, arg2, arg3, arg4);
+    if ((sceHVNetfront_Module_21E620AF(arg3, (s32) ((u8 *)arg0 + 0xA98), &sp0) != 0) && (sceHVNetfront_Module_D38CE2BC(&sp0) == 0)) {
+        arg0->peerHost->ops->fnC4(arg0->unkB54, arg1, arg2, arg3, arg4);
     }
 }
 #endif
@@ -215,8 +215,8 @@ void func_00000708(struct Unk_func_00000708_0 *arg0) {
     arg0->unkB54->unkC->unkC8(arg0->unkB5C);
 }
 #else
-void func_00000708(struct Unk_func_00000708_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnC8(arg0->unkB54);
+void func_00000708(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnC8(arg0->unkB54);
 }
 #endif
 
@@ -234,19 +234,19 @@ void func_00000870(struct Unk_func_00000870_0 *arg0) {
 #endif
 
 #if FW_VERSION < 282
-void func_00000870(struct Unk_func_00000870_0 *arg0) {
-    if (!(arg0->unk4 & 0x1000)) {
-        ((NfBrowserCtx *)arg0)->peerHost->ops->fn48(arg0->unkB54);
-        arg0->unk4 &= 0xFFEFFFFF;
+void func_00000870(NfBrowserCtx *arg0) {
+    if (!((u32)arg0->unk04 & 0x1000)) {
+        arg0->peerHost->ops->fn48(arg0->unkB54);
+        arg0->unk04 = (void *)((u32)arg0->unk04 & 0xFFEFFFFF);
     }
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00000870(struct Unk_func_00000870_0 *arg0) {
-    if (!(arg0->unk4 & 0x1000)) {
-        ((NfBrowserCtx *)arg0)->peerHost->ops->fn48(arg0->unkB54);
-        arg0->unk4 = __builtin_allegrex_ins(arg0->unk4, 0, 0x14, 1);
+void func_00000870(NfBrowserCtx *arg0) {
+    if (!((u32)arg0->unk04 & 0x1000)) {
+        arg0->peerHost->ops->fn48(arg0->unkB54);
+        arg0->unk04 = (void *)__builtin_allegrex_ins((u32)arg0->unk04, 0, 0x14, 1);
     }
 }
 #endif
@@ -269,9 +269,9 @@ void func_00000910(struct Unk_func_00000910_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
 #endif
 
 #if FW_VERSION < 303
-void func_00000910(struct Unk_func_00000910_0 *arg0, s32 arg1, s32 arg2) {
-    sceHVNetfront_Module_21E620AF(arg2, (s32) &arg0->pad0[0xA88], (s32) &arg0->pad0[0xA98]);
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnAC(arg0->unkB54, arg1, arg2);
+void func_00000910(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
+    sceHVNetfront_Module_21E620AF(arg2, (s32) ((u8 *)arg0 + 0xA88), (s32) ((u8 *)arg0 + 0xA98));
+    arg0->peerHost->ops->fnAC(arg0->unkB54, arg1, arg2);
 }
 #else
 void func_00000978(struct Unk_func_00000978_0 *arg0) {
@@ -280,8 +280,8 @@ void func_00000978(struct Unk_func_00000978_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_00000978(struct Unk_func_00000978_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn54(arg0->unkB54);
+void func_00000978(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn54(arg0->unkB54);
 }
 #else
 void func_000009A0(struct Unk_func_000009A0_0 *arg0) {
@@ -290,8 +290,8 @@ void func_000009A0(struct Unk_func_000009A0_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_000009A0(struct Unk_func_000009A0_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn58(arg0->unkB54);
+void func_000009A0(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn58(arg0->unkB54);
 }
 #else
 void func_000009C8(struct Unk_func_000009C8_0 *arg0) {
@@ -300,8 +300,8 @@ void func_000009C8(struct Unk_func_000009C8_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_000009C8(struct Unk_func_000009C8_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn5C(arg0->unkB54);
+void func_000009C8(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn5C(arg0->unkB54);
 }
 #else
 void func_000009F0(struct Unk_func_000009F0_0 *arg0) {
@@ -310,8 +310,8 @@ void func_000009F0(struct Unk_func_000009F0_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_000009F0(struct Unk_func_000009F0_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn34(arg0->unkB54);
+void func_000009F0(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn34(arg0->unkB54);
 }
 #else
 void func_00000A18(struct Unk_func_00000A18_0 *arg0) {
@@ -320,8 +320,8 @@ void func_00000A18(struct Unk_func_00000A18_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_00000A18(struct Unk_func_00000A18_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnB0(arg0->unkB54);
+void func_00000A18(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnB0(arg0->unkB54);
 }
 #else
 void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
@@ -345,8 +345,8 @@ void func_00000A7C(struct Unk_func_00000A7C_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_00000A7C(struct Unk_func_00000A7C_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn64(arg0->unkB54);
+void func_00000A7C(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn64(arg0->unkB54);
 }
 #endif
 
@@ -397,8 +397,8 @@ void func_00000BB0(struct Unk_func_00000BB0_0 *arg0, M2C_UNK arg1, M2C_UNK arg2,
     arg0->unkB54->unkC->unk7C(arg1, arg2, arg3);
 }
 #else
-void func_00000BB0(struct Unk_func_00000BB0_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn7C(arg1, arg2, arg3);
+void func_00000BB0(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    arg0->peerHost->ops->fn7C(arg1, arg2, arg3);
 }
 #endif
 
@@ -407,8 +407,8 @@ void sceHVWWW_Library_F22D3CC3(struct Unk_sceHVWWW_Library_F22D3CC3_0 *arg0, M2C
     arg0->unkB54->unkC->unk80(arg1, arg2);
 }
 #else
-void sceHVWWW_Library_F22D3CC3(struct Unk_sceHVWWW_Library_F22D3CC3_0 *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn80(arg1, arg2);
+void sceHVWWW_Library_F22D3CC3(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->peerHost->ops->fn80(arg1, arg2);
 }
 #endif
 
@@ -417,8 +417,8 @@ void func_00000C0C(struct Unk_func_00000C0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
     arg0->unkB54->unkC->unk84(arg1, arg2);
 }
 #else
-void func_00000C0C(struct Unk_func_00000C0C_0 *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn84(arg1, arg2);
+void func_00000C0C(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->peerHost->ops->fn84(arg1, arg2);
 }
 #endif
 
@@ -427,8 +427,8 @@ void func_00000C38(struct Unk_func_00000C38_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
     arg0->unkB54->unkC->unk88(arg1, arg2);
 }
 #else
-void func_00000C38(struct Unk_func_00000C38_0 *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn88(arg1, arg2);
+void func_00000C38(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->peerHost->ops->fn88(arg1, arg2);
 }
 #endif
 
@@ -437,8 +437,8 @@ void func_00000C64(struct Unk_func_00000C64_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
     arg0->unkB54->unkC->unk8C(arg1, arg2);
 }
 #else
-void func_00000C64(struct Unk_func_00000C64_0 *arg0, s32 arg1, s32 arg2) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn8C(arg1, arg2);
+void func_00000C64(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->peerHost->ops->fn8C(arg1, arg2);
 }
 #endif
 
@@ -447,8 +447,8 @@ void func_00000C90(struct Unk_func_00000C90_0 *arg0) {
     arg0->unkB54->unkC->unk98(arg0->unkB5C);
 }
 #else
-void func_00000C90(struct Unk_func_00000C90_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn98(arg0->unkB54);
+void func_00000C90(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn98(arg0->unkB54);
 }
 #endif
 
@@ -457,8 +457,8 @@ void func_00000CB8(struct Unk_func_00000CB8_0 *arg0) {
     arg0->unkB54->unkC->unk9C(arg0->unkB5C);
 }
 #else
-void func_00000CB8(struct Unk_func_00000CB8_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fn9C(arg0->unkB54);
+void func_00000CB8(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fn9C(arg0->unkB54);
 }
 #endif
 
@@ -467,8 +467,8 @@ void func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
     arg0->unkB54->unkC->unkA0(arg0->unkB5C);
 }
 #else
-void func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnA0(arg0->unkB54);
+void func_00000CE0(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnA0(arg0->unkB54);
 }
 #endif
 
@@ -477,8 +477,8 @@ void sceHVWWW_Library_C71B2574(struct Unk_sceHVWWW_Library_C71B2574_0 *arg0) {
     arg0->unkB54->unkC->unkB8(arg0->unkB5C);
 }
 #else
-void sceHVWWW_Library_C71B2574(struct Unk_sceHVWWW_Library_C71B2574_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnB8(arg0->unkB54);
+void sceHVWWW_Library_C71B2574(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnB8(arg0->unkB54);
 }
 #endif
 
@@ -487,8 +487,8 @@ void func_00000D30(struct Unk_func_00000D30_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unkB54->unkC->unkBC(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 #else
-void func_00000D30(struct Unk_func_00000D30_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnBC(arg1, arg2, arg3, arg4, arg5, arg6);
+void func_00000D30(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    arg0->peerHost->ops->fnBC(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 #endif
 
@@ -497,8 +497,8 @@ void func_00000D6C(struct Unk_func_00000D6C_0 *arg0) {
     arg0->unkB54->unkC->unkD0(arg0->unkB5C);
 }
 #else
-void func_00000D6C(struct Unk_func_00000D6C_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnD0(arg0->unkB54);
+void func_00000D6C(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnD0(arg0->unkB54);
 }
 #endif
 
@@ -507,8 +507,8 @@ void func_00000D94(struct Unk_func_00000D94_0 *arg0) {
     arg0->unkB54->unkC->unkD4(arg0->unkB5C);
 }
 #else
-void func_00000D94(struct Unk_func_00000D94_0 *arg0) {
-    ((NfBrowserCtx *)arg0)->peerHost->ops->fnD4(arg0->unkB54);
+void func_00000D94(NfBrowserCtx *arg0) {
+    arg0->peerHost->ops->fnD4(arg0->unkB54);
 }
 #endif
 

@@ -3172,40 +3172,132 @@ extern M2C_UNK func_000BBE8C;
 extern M2C_UNK func_000BBF90;
 extern M2C_UNK func_000BBFC8;
 
+#if FW_VERSION >= 303
 s32 func_00000000(struct Unk_func_00000000_0 *arg0);
+#else
+s32 func_00000000(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 s32 func_00000010(struct Unk_func_00000010_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
+s32 func_00000010(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#endif
+#if FW_VERSION >= 303
 void func_00000050(struct Unk_func_00000050_0 *arg0);
+#else
+void func_00000050(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000078(struct Unk_func_00000078_0 *arg0, s32 arg1);
+#else
+void func_00000078(NfBrowserCtx *arg0, s32 arg1);
+#endif
+#if FW_VERSION >= 303
 void func_000000A0(struct Unk_func_000000A0_0 *arg0);
+#else
+void func_000000A0(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000000C8(struct Unk_func_000000C8_0 *arg0);
+#else
+void func_000000C8(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000000F0(struct Unk_func_000000F0_0 *arg0);
+#else
+void func_000000F0(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000118(struct Unk_func_00000118_0 *arg0);
+#else
+void func_00000118(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 s32 func_00000140(struct Unk_func_00000140_0 *arg0);
+#else
+s32 func_00000140(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000001B0(struct Unk_func_000001B0_0 *arg0);
+#else
+void func_000001B0(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000001D8(struct Unk_func_000001D8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, s32 arg_sp8, s32 arg_spC);
+#else
+void func_000001D8(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, s32 arg_sp8, s32 arg_spC);
+#endif
+#if FW_VERSION >= 303
 void func_000002D4(struct Unk_func_000002D4_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
+void func_000002D4(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+#if FW_VERSION >= 303
 void func_000004FC(struct Unk_func_000004FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#else
+void func_000004FC(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#endif
+#if FW_VERSION >= 303
 void func_0000066C(struct Unk_func_0000066C_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
+void func_0000066C(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#endif
+#if FW_VERSION >= 303
 void func_00000708(struct Unk_func_00000708_0 *arg0);
+#else
+void func_00000708(NfBrowserCtx *arg0);
+#endif
 s32 func_00000804(s32, s32);
+#if FW_VERSION >= 303
 void func_00000870(struct Unk_func_00000870_0 *arg0);
+#else
+void func_00000870(NfBrowserCtx *arg0);
+#endif
 #if FW_VERSION < 303
 void func_000008BC(NfBrowserCtx *obj, s32 arg1, s32 arg2);
 #else
 void func_000008BC(NfWwwObj *obj, s32 arg1, s32 arg2);
 #endif
+#if FW_VERSION >= 303
 void func_00000910(struct Unk_func_00000910_0 *arg0, s32 arg1, s32 arg2);
+#else
+void func_00000910(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION >= 303
 void func_00000978(struct Unk_func_00000978_0 *arg0);
+#else
+void func_00000978(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000009A0(struct Unk_func_000009A0_0 *arg0);
+#else
+void func_000009A0(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000009C8(struct Unk_func_000009C8_0 *arg0);
+#else
+void func_000009C8(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_000009F0(struct Unk_func_000009F0_0 *arg0);
+#else
+void func_000009F0(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000A18(struct Unk_func_00000A18_0 *arg0);
+#else
+void func_00000A18(NfBrowserCtx *arg0);
+#endif
 #if FW_VERSION < 303
 void func_00000A40(NfBrowserCtx *obj, s32 arg1, s32 arg2);
 #else
 void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2);
 #endif
+#if FW_VERSION >= 303
 void func_00000A7C(struct Unk_func_00000A7C_0 *arg0);
+#else
+void func_00000A7C(NfBrowserCtx *arg0);
+#endif
 #if FW_VERSION < 303
 void func_00000AE4(NfBrowserCtx *obj);
 #else
@@ -3226,16 +3318,56 @@ void func_00000B78(NfBrowserCtx *obj, s32 arg1, s32 arg2);
 #else
 void func_00000B78(struct Unk_func_00000B78_0 *arg0, s32 arg1, s32 arg2);
 #endif
+#if FW_VERSION >= 303
 void func_00000BB0(struct Unk_func_00000BB0_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
+void func_00000BB0(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+#if FW_VERSION >= 303
 void func_00000C0C(struct Unk_func_00000C0C_0 *arg0, s32 arg1, s32 arg2);
+#else
+void func_00000C0C(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION >= 303
 void func_00000C38(struct Unk_func_00000C38_0 *arg0, s32 arg1, s32 arg2);
+#else
+void func_00000C38(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION >= 303
 void func_00000C64(struct Unk_func_00000C64_0 *arg0, s32 arg1, s32 arg2);
+#else
+void func_00000C64(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION >= 303
 void func_00000C90(struct Unk_func_00000C90_0 *arg0);
+#else
+void func_00000C90(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000CB8(struct Unk_func_00000CB8_0 *arg0);
+#else
+void func_00000CB8(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000CE0(struct Unk_func_00000CE0_0 *arg0);
+#else
+void func_00000CE0(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000D30(struct Unk_func_00000D30_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+#else
+void func_00000D30(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+#endif
+#if FW_VERSION >= 303
 void func_00000D6C(struct Unk_func_00000D6C_0 *arg0);
+#else
+void func_00000D6C(NfBrowserCtx *arg0);
+#endif
+#if FW_VERSION >= 303
 void func_00000D94(struct Unk_func_00000D94_0 *arg0);
+#else
+void func_00000D94(NfBrowserCtx *arg0);
+#endif
 void func_00000DBC(struct Unk_func_00000DBC_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00000DE4(struct Unk_func_00000DE4_0 *arg0);
 void func_00000E98(struct Unk_func_00000E98_0 *arg0, s32 arg1);
@@ -3944,11 +4076,11 @@ void func_0005CCE4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0005D6C8(struct Unk_vt_func_0005D6C8_arg0 **arg0, s32 arg1);
 void func_0005D7A4(s32 **arg0);
 s32 func_0005D96C(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
-s32 func_0005DBAC(void *arg0, void *arg1, s32 arg2, s32 arg3);
+s32 func_0005DBAC(NfBrowserCtx *arg0, void *arg1, s32 arg2, s32 arg3);
 s32 func_0005FD10(s32, s32, s32, s32, s32, s32, s32);
 s32 func_0005FEE4(s32, s32, s32, s32, s32, s32);
 s32 func_0005FFC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_0006003C(void * arg0, s32 arg1, s32 arg2, NfWwwObj *arg3);
+s32 func_0006003C(NfBrowserCtx *arg0, s32 arg1, s32 arg2, NfWwwObj *arg3);
 M2C_UNK func_00060FE0(M2C_UNK, s32);
 s32 func_00061F04(s32, s32, s32, s32);
 s32 func_00062470(s32, s32, s32, s32, s32, s32, s32);
@@ -4013,7 +4145,7 @@ s32 func_00076E30(NfWwwObj *arg0, s32 arg1, s32 arg2);
 s32 func_00076EAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_000778DC(s32, s32, s32);
 s32 func_00077AF8(struct Unk_func_00077AF8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
-s32 func_00077B58(void *arg0);
+s32 func_00077B58(NfBrowserCtx *arg0);
 s32 func_00077ECC(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
 s32 func_00079068(s32, s32, s32);
 void func_0007A9C0(struct Unk_func_0007A9C0_0 *arg0);
@@ -4028,51 +4160,51 @@ s32 func_0007C1A8(struct Unk_func_0007C1A8_0 *arg0, s32 arg1);
 s32 func_0007C2D8(s32, s32);
 s32 func_0007C388(s32, s32);
 s32 func_0007C430(s32, s32, s32);
-s32 func_0007C784(s32 arg0);
-s32 func_0007C7F0(s32 arg0);
-s32 func_0007C8C8(s32 arg0);
+s32 func_0007C784(NfBrowserCtx *arg0);
+s32 func_0007C7F0(NfBrowserCtx *arg0);
+s32 func_0007C8C8(NfBrowserCtx *arg0);
 s32 func_0007C93C(s32, s32);
 s32 func_0007C9E0(s32, s32);
 s32 func_0007CA94(NfBrowserCtx *arg0, s32 arg1);
 s32 func_0007CB0C();
-s32 func_0007CB80(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_0007CC18(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_0007CCB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_0007CB80(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_0007CC18(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_0007CCB0(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0007CD48(s32, s32, s32);
-s32 func_0007CDE4(s32 arg0, s32 arg1, s32 arg2);
-s32 func_0007CE8C(s32 arg0, s32 arg1, s32 arg2);
-s32 func_0007CF2C(s32 arg0, s32 arg1, s32 arg2);
-s32 func_0007CFCC(s32 arg0, s32 arg1);
+s32 func_0007CDE4(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+s32 func_0007CE8C(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+s32 func_0007CF2C(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+s32 func_0007CFCC(NfBrowserCtx *arg0, s32 arg1);
 s32 func_0007D0B0(s32, s32, s32);
 s32 func_0007D208();
-s32 func_0007D274(s32 arg0, s32 arg1, s32 arg2);
-s32 func_0007D300(s32 arg0, s32 arg1);
-s32 func_0007D3A8(s32 arg0, s32 arg1);
+s32 func_0007D274(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+s32 func_0007D300(NfBrowserCtx *arg0, s32 arg1);
+s32 func_0007D3A8(NfBrowserCtx *arg0, s32 arg1);
 s32 func_0007D450(NfBrowserCtx *arg0, s32 arg1);
 s32 func_0007D4C8(NfBrowserCtx *arg0, s32 arg1);
-s32 func_0007D548(s32 arg0);
+s32 func_0007D548(NfBrowserCtx *arg0);
 s32 func_0007D5B4(s32, s32, s32, s32, s32);
-s32 func_0007D680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 func_0007D680(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_0007D874(s32, s32);
-M2C_UNK *func_0007D9D8(void *arg0, s32 arg1);
+M2C_UNK *func_0007D9D8(NfBrowserCtx *arg0, s32 arg1);
 void func_0007DA34(void *arg0, s32 arg1);
-M2C_UNK *func_0007DA54(void *arg0, s32 arg1);
-M2C_UNK *func_0007DB84(void *arg0, s32 arg1);
-M2C_UNK *func_0007DCB4(void *arg0, s32 arg1);
+M2C_UNK *func_0007DA54(NfBrowserCtx *arg0, s32 arg1);
+M2C_UNK *func_0007DB84(NfBrowserCtx *arg0, s32 arg1);
+M2C_UNK *func_0007DCB4(NfBrowserCtx *arg0, s32 arg1);
 void func_0007DDC4(void *arg0, s32 arg1);
-M2C_UNK *func_0007DE98(void *arg0, s32 arg1);
+M2C_UNK *func_0007DE98(NfBrowserCtx *arg0, s32 arg1);
 void func_0007DEF4(void *arg0, s32 arg1);
-M2C_UNK *func_0007DF14(void *arg0, s32 arg1);
+M2C_UNK *func_0007DF14(NfBrowserCtx *arg0, s32 arg1);
 void func_0007E024(void *arg0, s32 arg1);
 void func_0007E3D8(struct Unk_func_0007E3D8_0 *arg0, struct Unk_func_0007E3D8_1 *arg1, s32 arg2);
 s32 func_0007E4A4(s32, s32);
 s32 func_0007E4CC(s32, s32);
 s32 func_0007E508(s32, s32, s32);
 void func_0007E858(struct Unk_func_0007E858_0 *arg0, s32 arg1, s32 *arg2, s32 *arg3);
-M2C_UNK *func_0007F418(void *arg0, s32 arg1);
-M2C_UNK *func_0007F96C(void *arg0, s32 arg1);
-M2C_UNK *func_0007FA08(void *arg0, s32 arg1);
-M2C_UNK *func_0007FC64(void *arg0, s32 arg1);
+M2C_UNK *func_0007F418(NfBrowserCtx *arg0, s32 arg1);
+M2C_UNK *func_0007F96C(NfBrowserCtx *arg0, s32 arg1);
+M2C_UNK *func_0007FA08(NfBrowserCtx *arg0, s32 arg1);
+M2C_UNK *func_0007FC64(NfBrowserCtx *arg0, s32 arg1);
 s32 func_0007FD14(s32, s32, s32, s32, s32);
 s32 func_00080474(s32, s32, s32);
 s32 func_000808F4(s32 arg0);
@@ -4108,7 +4240,7 @@ void func_0008BED8(s32 arg0, s32 arg1);
 void func_0008BEF4(s32 arg0, s32 arg1);
 void func_0008BF10(s32 arg0, s32 arg1);
 void func_0008BF2C(s32 arg0, s32 arg1);
-void *func_0008C440(void *arg0, s32 arg1, void *arg2);
+void *func_0008C440(NfBrowserCtx *arg0, s32 arg1, void *arg2);
 void func_000920EC(struct Unk_func_000920EC_0 *arg0, s32 arg1);
 void func_00093AD8(s32 arg0, NfWwwObj *arg1);
 void func_00094BDC(struct Unk_func_00094BDC_0 *arg0, s32 arg1, s32 arg2);
@@ -4417,9 +4549,9 @@ s32 func_000B29DC(s32 arg0);
 s32 func_000B2B8C(s32, s32, s32, s32);
 void func_000B2D6C(s32 *arg0);
 s32 func_000B3218(NfBrowserCtx *arg0, s32 arg1);
-s32 func_000B328C(void *arg0, s32 arg1, s32 arg2);
-s32 func_000B332C(void *arg0, s32 arg1, s32 arg2);
-s32 func_000B33CC(void *arg0, s32 arg1, s32 arg2);
+s32 func_000B328C(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+s32 func_000B332C(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+s32 func_000B33CC(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
 void func_000B346C(s32 *arg0);
 void func_000B3478(void);
 void func_000B3480(struct Unk_func_000B3480_0 *arg0, s32 arg1);
@@ -4831,7 +4963,7 @@ void sceHVWWW_Library_031DE469(s32 arg0, struct Unk_sceHVWWW_Library_031DE469_1 
 void sceHVWWW_Library_082F1A05(struct Unk_sceHVWWW_Library_082F1A05_0 *arg0);
 s32 sceHVWWW_Library_0A1CBB42(s32 arg0, s32 arg1);
 s32 sceHVWWW_Library_0D438DC5(s32, s32, s32, s32);
-void *sceHVWWW_Library_138615C3(void *arg0, s32 arg1);
+void *sceHVWWW_Library_138615C3(NfBrowserCtx *arg0, s32 arg1);
 void sceHVWWW_Library_15ED26D6(s32 arg0, NfWwwObj *arg1, s32 arg2);
 void sceHVWWW_Library_1A67BE04(s32 arg0, struct Unk_func_00039630_0 *arg1);
 void sceHVWWW_Library_228AC196(s32 arg0, struct Unk_sceHVWWW_Library_228AC196_1 *arg1, s32 arg2);
@@ -4859,7 +4991,7 @@ s32 sceHVWWW_Library_53E892BF(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceHVWWW_Library_5C7AD1E0(s32, s32, s32, s32);
 void sceHVWWW_Library_5F5E3ACB(struct Unk_sceHVWWW_Library_5F5E3ACB_0 *arg0, s32 arg1, s16 arg2);
 void sceHVWWW_Library_62FB650D(void);
-M2C_UNK *sceHVWWW_Library_63E5C01F(void *arg0, s32 arg1);
+M2C_UNK *sceHVWWW_Library_63E5C01F(NfBrowserCtx *arg0, s32 arg1);
 void sceHVWWW_Library_64CB56DC(s32 arg0, struct Unk_sceHVWWW_Library_64CB56DC_1 *arg1);
 void sceHVWWW_Library_68822481(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3);
 void sceHVWWW_Library_6B62A71F(s32 arg0);
@@ -4897,7 +5029,11 @@ s32 sceHVWWW_Library_BF5437BC(struct Unk_sceHVWWW_Library_BF5437BC_0 *arg0, s32 
 s32 sceHVWWW_Library_BF864242(struct Unk_sceHVWWW_Library_BF864242_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void sceHVWWW_Library_BFD277DF(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
 void sceHVWWW_Library_C55FC86E(struct Unk_sceHVWWW_Library_C55FC86E_0 *arg0);
+#if FW_VERSION >= 303
 void sceHVWWW_Library_C71B2574(struct Unk_sceHVWWW_Library_C71B2574_0 *arg0);
+#else
+void sceHVWWW_Library_C71B2574(NfBrowserCtx *arg0);
+#endif
 s32 sceHVWWW_Library_C8A6043B(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void sceHVWWW_Library_D1E5ACD9(s32 arg0, struct Unk_func_00019784_0 *arg1);
 void sceHVWWW_Library_D4BBE8DC(s32 *arg0, s32 *arg1, u32 *arg2, s32 *arg3);
@@ -4909,7 +5045,11 @@ void sceHVWWW_Library_E3FEA7A9(s32 arg0, struct Unk_sceHVWWW_Library_E3FEA7A9_1 
 void sceHVWWW_Library_E6EC04AB(s32 arg0);
 s32 sceHVWWW_Library_E8C26016(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void sceHVWWW_Library_EDC81542(s32 arg0, s32 arg1);
+#if FW_VERSION >= 303
 void sceHVWWW_Library_F22D3CC3(struct Unk_sceHVWWW_Library_F22D3CC3_0 *arg0, s32 arg1, s32 arg2);
+#else
+void sceHVWWW_Library_F22D3CC3(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
+#endif
 M2C_UNK sceHVWWW_Library_F528E308();
 s32 sceHVWWW_Library_F5BD403A(s32 arg0);
 void sceHVWWW_Library_FC93BCB3(s32 arg0, s32 arg1, s32 arg2);
