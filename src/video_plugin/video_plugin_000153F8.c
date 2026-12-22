@@ -195,11 +195,11 @@ void func_00015934(s32 arg0) {
 extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
 extern "C" s32 func_00015950(s32 arg0, s32 arg1, VideoStateObj *arg2, s32 arg3) {
-    void *o = M2C_FIELD((void *)arg0, void **, 0x20);
+    void *o = (void *)((VideoCtrlHost *)arg0)->unk20;
     if (__builtin_expect(o != 0, 0)) {
         s32 id = arg2->unk0C;
         if (((s32 (*)(s32, s32, s32))func_0000FA94)((s32)o, id, (s32)func_00016348) != 0) {
-            func_000152E8((VideoStateObj *)(arg0), func_0000EC50((s32)M2C_FIELD((void *)arg0, void **, 0x20), id));
+            func_000152E8((VideoStateObj *)(arg0), func_0000EC50(((VideoCtrlHost *)arg0)->unk20, id));
             func_000159E0(arg0);
             func_00014A1C((void *)arg0);
         } else {
@@ -687,11 +687,11 @@ extern "C" void func_00016348(void) {
 }
 
 void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2) {
-    void *temp_a0;
+    VideoStateObj *temp_a0;
 
     if (!(((u32) arg2->unk8 >> 8) & 0x80)) {
-        temp_a0 = M2C_FIELD(arg0, void **, 0xB4);
-        if ((temp_a0 == NULL) || !(M2C_FIELD(temp_a0, s32 *, 4) & 5)) {
+        temp_a0 = ((VideoPlayerApp *)arg0)->unkB4;
+        if ((temp_a0 == NULL) || !(temp_a0->unk04 & 5)) {
             func_00011CA8();
             func_0001698C();
         }

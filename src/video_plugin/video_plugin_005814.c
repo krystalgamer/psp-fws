@@ -348,19 +348,19 @@ u8 func_00007BDC(void *arg0, const char *arg1) {
     void **temp_a0_2;
     void **temp_v0_2;
 
-    temp_v0 = func_00017DEC(M2C_FIELD(arg0, s32 *, 0x98), arg1);
-    M2C_FIELD(arg0, u8 *, 0xAC) = temp_v0;
+    temp_v0 = func_00017DEC(((VideoPlayerApp *)arg0)->unk98, arg1);
+    ((VideoPlayerApp *)arg0)->unkAC = temp_v0;
     if (temp_v0 == 0) {
 
     } else {
-        temp_v0_2 = M2C_FIELD(arg0, void ***, 0xA0);
+        temp_v0_2 = ((VideoPlayerApp *)arg0)->unkA0;
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_v0_2)))->fnB4)(temp_v0_2, 2, 0, 0);
-        temp_a0 = M2C_FIELD(arg0, void ***, 0xA0);
+        temp_a0 = ((VideoPlayerApp *)arg0)->unkA0;
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_a0)))->fnB4)(temp_a0, 1, 0, 0);
-        temp_a0_2 = M2C_FIELD(arg0, void ***, 0xA0);
+        temp_a0_2 = ((VideoPlayerApp *)arg0)->unkA0;
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_a0_2)))->fnB4)(temp_a0_2, 0, 0, 0);
     }
-    return M2C_FIELD(arg0, u8 *, 0xAC);
+    return ((VideoPlayerApp *)arg0)->unkAC;
 }
 
 #if FW_VERSION == 100
@@ -2088,14 +2088,14 @@ extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     case 13: idx = 0xD; break;
     default: return 0;
     }
-    paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x74);
+    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
     if (w == 0) return 1;
     if (idx >= 0) {
         char *p = self + idx * 4;
         ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x8C, 0);
-        ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*M2C_FIELD(self, void ***, 0x74)))->fnA8)(M2C_FIELD(self, void **, 0x74), p + 0xC4, 3);
-        M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_000418FC));
-        w = M2C_FIELD(self, paf::PhWidget **, 0x74);
+        ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)self)->unk74))->fnA8)((void *)((VideoStateObj *)self)->unk74, p + 0xC4, 3);
+        ((paf::PhWidget *)((VideoStateObj *)self)->unk74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_000418FC));
+        w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
     }
     ((char *) w)[0x1FE] = 1;
     ((char *) w)[0x1FF] = 1;
@@ -2138,14 +2138,14 @@ void func_0000B73C(void) {
 
 
 extern "C" void func_0000B744(s32 b0) {
-    void *a0 = (void *)b0;
-    void *t = M2C_FIELD(a0, void **, 0x74);
+    VideoStateObj *a0 = (VideoStateObj *)b0;
+    paf::PhWidget *t = (paf::PhWidget *)a0->unk74;
     if (__builtin_expect(t != 0, 0)) {
-        M2C_FIELD(t, s8 *, 0x1FE) = 0;
-        M2C_FIELD(t, s8 *, 0x1FF) = 0;
-        ((paf::PhWidget *)t)->UpdateCameras();
+        t->unk1FE = 0;
+        t->unk1FF = 0;
+        t->UpdateCameras();
     }
-    M2C_FIELD(a0, s32 *, 0xFC) = -1;
+    a0->unkFC = -1;
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);

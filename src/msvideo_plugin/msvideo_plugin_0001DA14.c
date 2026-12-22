@@ -37,7 +37,7 @@ Class_000644E8::Class_000644E8(const char *) {
 #endif
 
 Class_000644E8::~Class_000644E8() {
-    func_00025708(M2C_FIELD(this, s32 *, 4));
+    func_00025708(this->mutexId);
 }
 
 void func_0001DB9C(void) {
@@ -412,7 +412,7 @@ s32 func_0001E408(void) {
 #if FW_VERSION == 100
 extern "C" s32 func_00025A64(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
-        func_00025D0C((s32 **)&D_000CD700);
+        func_00025D0C((struct Unk_func_00025D0C_0 *)&D_000CD700);
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
         ((Class_00064670 *)&D_000CD700)->Class_00064670::~Class_00064670();
@@ -537,10 +537,10 @@ s32 func_00025CC4(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void func_00025D0C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00064670;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_00025D0C(struct Unk_func_00025D0C_0 *arg0) {
+    arg0->unk0 = (M2C_UNK *) &D_00064670;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
 }
 
 Class_00064670::~Class_00064670() {
@@ -580,7 +580,7 @@ s32 func_00025DEC(s32 arg0, void **arg1) {
         func_000267E4((s32) str1, (s32) &D_000646AC, 0x45, (s32) str2);
     }
     temp_v1 = *arg1;
-    ((M2C_UNK (*)(s32))((VideoPluginVt *)(temp_v1))->fn24)(M2C_FIELD(temp_v1, s32 *, 0));
+    ((M2C_UNK (*)(s32))((VideoPluginVt *)(temp_v1))->fn24)(*(s32 *)(temp_v1));
     return 0;
 }
 

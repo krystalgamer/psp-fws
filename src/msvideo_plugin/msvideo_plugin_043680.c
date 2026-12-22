@@ -245,13 +245,14 @@ extern "C" s32 func_0005DADC(s32 arg0) {
 #if FW_VERSION == 100
 struct E43BC4 { s32 w0; u8 p4[0x30]; };
 struct O43BC4 { u8 p0[0xC]; u32 n; s32 w10; E43BC4 *arr; };
-extern "C" void func_00043C68(void *);
+struct O43C68;
+extern "C" void func_00043C68(O43C68 *);
 extern "C" void func_00043BC4(s32 arg0) {
     O43BC4 *o = (O43BC4 *) arg0;
     u32 i;
     for (i = 0; i < o->n; i++) {
         if (o->arr != 0 && o->arr[i].w0 != 0) {
-            func_00043C68(&o->arr[i]);
+            func_00043C68((O43C68 *) &o->arr[i]);
         }
     }
     if (o->arr != 0) {
@@ -264,15 +265,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043BC4);
 
 #if FW_VERSION == 100
 struct O43C68 { u8 p0[0x20]; void *w20; void *w24; void *w28[3]; };
-extern "C" void func_0005DC90(void *);
-extern "C" void func_00043C68(void *arg0) {
-    O43C68 *o = (O43C68 *) arg0;
+extern "C" void func_0005DC90(VideoStateObj *);
+extern "C" void func_00043C68(O43C68 *o) {
     u32 i;
     if (o->w20 != 0) {
         func_00041C08(o->w20);
     }
     if (o->w24 != 0) {
-        func_0005DC90(o->w24);
+        func_0005DC90((VideoStateObj *) o->w24);
     }
     for (i = 0; i < 3; i++) {
         if (o->w28[i] != 0) {
@@ -294,17 +294,16 @@ void func_0005DC4C(VideoStateObj *arg0) {
     func_00041C08(arg0);
 }
 
-extern "C" void func_0005DC90(void *arg0);
+extern "C" void func_0005DC90(VideoStateObj *obj);
 
-void func_0005DC90(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+void func_0005DC90(VideoStateObj *obj) {
     s32 temp_v0;
 
     temp_v0 = obj->unk0C;
     if (temp_v0 != 0) {
         func_00041C08(temp_v0);
     }
-    func_00041C08(arg0);
+    func_00041C08(obj);
 }
 
 struct Msv43D88 {
@@ -727,8 +726,7 @@ void func_0005E964(Mp4UdtaBox *arg0_) {
     }
 }
 
-void func_0005E9DC(s32 arg0) {
-    u8 *a0 = (u8 *)arg0;
+void func_0005E9DC(u8 *a0) {
     u32 n = *(u16 *)(a0 + 8);
     u32 i = 0;
     *(s32 *)a0 = 10;
@@ -744,8 +742,7 @@ void func_0005E9DC(s32 arg0) {
     }
 }
 
-void func_0005EA1C(void *arg0) {
-    u8 *a0 = (u8 *)arg0;
+void func_0005EA1C(u8 *a0) {
     u32 n = *(u16 *)(a0 + 8);
     u32 i = 0;
     *(s32 *)a0 = 10;
@@ -838,7 +835,7 @@ s32 func_0005EC60(void *arg0, s32 arg1) {
         strcpy_3((s32)arg0 + 0x20, arg1, 0x3F);
     } else {
         sce_paf_private_strncpy((s32)arg0 + 0x20, arg1, 0x3F);
-        M2C_FIELD(arg0, s8 *, 0x5F) = 0;
+        ((MsvFlag34 *)arg0)->unk5F = 0;
     }
     return 1;
 }

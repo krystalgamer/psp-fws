@@ -263,21 +263,21 @@ extern "C" s32 func_0001FB50(s32 self, s32 a1, s32 a2, s32 a3, s32 fl) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FB50);
 #endif
 
-s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_0001FC0C(MsvAvFilter *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
     s32 temp_s4;
     void **temp_a0;
     void **temp_v0;
 
-    temp_s4 = arg0 + (PAF_BASE_SIZE + 0x20);
+    temp_s4 = (s32) ((u8 *) arg0 + (PAF_BASE_SIZE + 0x20));
     func_000250D4((VideoStateObj *)(temp_s4));
-    temp_s0 = func_00020B70(arg0, arg1, arg2, arg3);
+    temp_s0 = func_00020B70((s32) arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
-            temp_v0 = M2C_FIELD(arg0, void ***, (PAF_BASE_SIZE + 0x10));
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_v0))->fn14)(temp_v0, 0, M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0xB4)));
-            temp_a0 = M2C_FIELD(arg0, void ***, (PAF_BASE_SIZE + 0x10));
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0xC4)));
+            temp_v0 = arg0->sink;
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_v0))->fn14)(temp_v0, 0, arg0->unkB4);
+            temp_a0 = arg0->sink;
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, arg0->unkC4);
         }
     }
     func_000250F0((VideoStateObj *)(temp_s4));
@@ -430,24 +430,24 @@ extern "C" s32 func_0001FF88(s32 arg0) {
     return 0;
 }
 
-s32 func_0001FFBC(void *arg0) {
-    void *temp_v0;
+s32 func_0001FFBC(MsvAvFilter *arg0) {
+    MsvDimPair *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, (PAF_BASE_SIZE + 0x50));
+    temp_v0 = arg0->dimPtr;
     if (temp_v0 != NULL) {
-        return M2C_FIELD(temp_v0, s32 *, 4);
+        return temp_v0->width;
     }
-    return M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x5C));
+    return arg0->width;
 }
 
-s32 func_0001FFD8(void *arg0) {
-    void *temp_v0;
+s32 func_0001FFD8(MsvAvFilter *arg0) {
+    MsvDimPair *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, (PAF_BASE_SIZE + 0x50));
+    temp_v0 = arg0->dimPtr;
     if (temp_v0 != NULL) {
-        return M2C_FIELD(temp_v0, s32 *, 8);
+        return temp_v0->height;
     }
-    return M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x60));
+    return arg0->height;
 }
 
 #if FW_VERSION == 100
@@ -506,9 +506,9 @@ extern "C" s32 func_00020064(Obj26E08 *self, s32 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020064);
 #endif
 
-s32 func_0002011C(void *arg0, s32 *arg1) {
+s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1) {
     if (arg1 != NULL) {
-        *arg1 = M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0xA4));
+        *arg1 = arg0->unkA4;
     }
     return 0;
 }
@@ -734,7 +734,6 @@ struct Obj_21024 {
     volatile s32 fDC;
     s32 fE0;
 };
-extern "C" s32 func_0001FFBC(void *);
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 extern "C" void func_000213E4(void *, void *);
@@ -842,7 +841,7 @@ extern "C" void func_000212D0(Obj_21024 *self, Arg_212D0 *arg) {
     out.f20 = self->fDC;
     out.f24 = (self->st60 == 2);
     switch (self->st60) {
-        case 0: out.f28 = D_00049668[func_0001FFBC(self)]; break;
+        case 0: out.f28 = D_00049668[func_0001FFBC((MsvAvFilter *) self)]; break;
         case 1: out.f28 = 1; break;
         case 2:
         case 3: out.f28 = 0; break;
@@ -903,7 +902,6 @@ struct Out_213E4 {
     s32 f2C;
 };
 
-extern "C" s32 func_0001FFBC(void *);
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 
@@ -927,7 +925,7 @@ extern "C" void func_000213E4(void *self_, void *arg_) {
     out.f28 = (self->st60 == 2);
     switch (self->st60) {
         case 0:
-            out.f2C = D_00049668[func_0001FFBC(self)];
+            out.f2C = D_00049668[func_0001FFBC((MsvAvFilter *) self)];
             break;
         case 1:
             out.f2C = 1;

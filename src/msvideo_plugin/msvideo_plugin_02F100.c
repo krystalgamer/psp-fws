@@ -165,7 +165,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F56C);
 s32 func_0002F954(void *arg0, s32 *arg1) {
     s32 var_v0;
 
-    var_v0 = func_0002B638(M2C_FIELD(arg0, void ***, (PAF_BASE_SIZE + 0xA8)));
+    var_v0 = func_0002B638(((MsvPafWorker *)arg0)->unkBaseA8);
     if (var_v0 != 0) {
         var_v0 = 0x302;
     }

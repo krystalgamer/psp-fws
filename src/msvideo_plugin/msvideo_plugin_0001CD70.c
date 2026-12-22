@@ -14,7 +14,7 @@ Class_000643C8::~Class_000643C8() {
     }
     (((Class_000644E8 *) ((s32) this + 0x1C)))->Class_000644E8::~Class_000644E8();
     s32 a = this->unkC;
-    M2C_FIELD(this, void **, 8) = (void *) &D_000643D8;
+    this->unk8 = (void *) &D_000643D8;
     func_000252D4(a);
 }
 #endif

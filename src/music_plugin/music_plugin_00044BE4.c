@@ -77,8 +77,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044DA8);
 extern "C" void func_00044E60(void *arg0, s32 arg1, s32 arg2) {
     if (D_00063108 != 0) {
         func_0002DC5C(arg0 + 0xC);
-        M2C_FIELD(arg0, void **, 0x1C) = arg2;
-        M2C_FIELD(arg0, void **, 0x20) = arg1;
+        ((MusicMsgSlot *)arg0)->unk1C = (void *)arg2;
+        ((MusicMsgSlot *)arg0)->unk20 = (void *)arg1;
         func_0002DA7C(arg0 + 4, D_00061C90);
         func_0002DC98(arg0 + 0xC);
     }
@@ -805,11 +805,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_0004681C);
 #endif
 
 void func_0004699C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    ((MusicDecCtx *)arg0)->unk48 = arg1;
 }
 
 s32 func_000469A4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
+    return ((MusicDecCtx *)arg0)->unk48;
 }
 
 extern "C" s32 func_000469AC(char *arg0, s32 arg1) {
@@ -837,7 +837,7 @@ extern "C" s32 func_00046A28(char *arg0, s32 arg1) {
 }
 
 s32 func_00046AA4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return ((MusicDecCtx *)arg0)->unk4C;
 }
 
 s32 func_00046AAC(MusicMainObj *arg0) {
@@ -906,7 +906,7 @@ extern "C" s32 func_00046BD4(s32 *arg0) {
 
 extern "C" s32 func_00046C20(void *arg0) {
     s32 ret = 4;
-    void *p = M2C_FIELD(arg0, void **, 0x68);
+    void *p = ((MusicDecCtx *)arg0)->unk68;
     if (p != 0) {
         s32 r = ((s32 (*)(void *))func_000475BC)(p);
         ret = 0;

@@ -279,7 +279,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043E88);
 
 extern "C" s32 func_00043EF4(void *arg0) {
     s32 ret = 4;
-    void *p = M2C_FIELD(arg0, void **, 0x58);
+    void *p = ((MusicCommonObj *)arg0)->unk58;
     if (p != 0) {
         s32 r = ((s32 (*)(void *))func_0004DA5C)(p);
         ret = 0;
@@ -290,7 +290,7 @@ extern "C" s32 func_00043EF4(void *arg0) {
 
 s32 func_00043F38(void *arg0) {
     s32 ret = 4;
-    void *p = M2C_FIELD(arg0, void **, 0x58);
+    void *p = ((MusicCommonObj *)arg0)->unk58;
     if (p != 0) {
         func_0004DA78(p);
         ret = 0;

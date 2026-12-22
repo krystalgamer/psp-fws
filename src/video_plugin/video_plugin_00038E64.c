@@ -1051,13 +1051,13 @@ s32 func_0003AA24(void *arg0, s32 arg1) {
     var_v1 = 0;
     switch (arg1) {                                 /* irregular */
     case 1:
-        M2C_FIELD(arg0, s8 *, (0x120 + LAYOUT_103_P4)) = 0;
+        ((VideoWorker103 *)arg0)->unk120 = 0;
         break;
     default:
         var_v1 = 1;
         break;
     case 0:
-        M2C_FIELD(arg0, s8 *, (0x114 + LAYOUT_103_P4)) = 0;
+        ((VideoWorker103 *)arg0)->unk114 = 0;
         break;
     }
     return var_v1;

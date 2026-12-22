@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 extern "C" s32 func_0001C8B8(void *arg0, s32 arg1) {
     s32 c = arg1 & 0xFF;
     if (func_0001C8A8(arg0) != c) {
-        if (M2C_FIELD(arg0, u8 *, 0x14) != 0) {
+        if (((MusicPlayerObj *)arg0)->unk14 != 0) {
             func_0001F0A8();
         }
         return 0;

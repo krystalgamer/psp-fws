@@ -27,7 +27,7 @@ s32 func_0001C918(s32 arg0, s32 arg1) {
 }
 
 s32 func_0001C970(s32 arg0) {
-    return ((u32) M2C_FIELD(arg0, u32 *, 0x10) >> 3) & 1;
+    return (((MusicPlayerObj *)arg0)->unk10 >> 3) & 1;
 }
 
 s32 func_0001C980(s32 arg0, s32 arg1) {

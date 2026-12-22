@@ -35,16 +35,16 @@ void func_000181E0(MusicList *arg0) {
     arg0->head->prev = arg0->head;
 }
 
-void func_0001821C(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+void func_0001821C(MusicMainListNode **arg0) {
+    MusicMainListNode *temp_s0;
+    MusicMainListNode *var_a0;
+    MusicMainListNode *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
+    var_v0 = (MusicMainListNode *)var_a0->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (void *)((MusicMainObj *)var_v0)->unk04;
+            temp_s0 = (MusicMainListNode *)var_v0->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;

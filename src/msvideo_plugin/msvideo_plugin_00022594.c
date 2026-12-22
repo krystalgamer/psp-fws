@@ -90,12 +90,12 @@ s32 func_00022854(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022854);
 #endif
 
-s32 func_0002289C(void *arg0) {
+s32 func_0002289C(MsvWorkerB *arg0) {
     void *temp_s1;
 
-    temp_s1 = arg0 + (PAF_BASE_SIZE + 0x10);
+    temp_s1 = arg0->lock;
     func_000250D4((VideoStateObj *)((s32) temp_s1));
-    M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x18)) = 0;
+    arg0->flag18 = 0;
     func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }

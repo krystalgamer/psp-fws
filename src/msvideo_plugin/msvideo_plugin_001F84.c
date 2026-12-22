@@ -914,8 +914,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003948);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00003868(void) {
-    M2C_FIELD(&D_0004CE9C, s8 *, 0) = 0;
-    M2C_FIELD(&D_0004CE9C, s32 *, 0x80) = -1;
+    ((MsvGlobalCE9C *)&D_0004CE9C)->unk00 = 0;
+    ((MsvGlobalCE9C *)&D_0004CE9C)->unk80 = -1;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003880);

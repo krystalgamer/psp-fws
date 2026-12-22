@@ -702,11 +702,11 @@ s32 func_0004AD44(s32 arg0) {
 }
 
 s32 func_0004AD6C(void *arg0) {
-    return (((MusicFlags *)arg0)->unk04 + (M2C_FIELD(arg0, u8 *, 3) << 8)) & 0xFFFF;
+    return (((MusicFlags *)arg0)->unk04 + (((MusicFlags *)arg0)->unk03 << 8)) & 0xFFFF;
 }
 
 u8 func_0004AD84(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 5);
+    return ((MusicFlags *)arg0)->unk05;
 }
 
 void func_0004AD8C(s32 arg0) {

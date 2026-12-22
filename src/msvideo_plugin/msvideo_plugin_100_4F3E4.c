@@ -254,11 +254,11 @@ extern "C" void func_0003FBE8(void *arg0, C505B0 *arg1) {
 void func_000501C8(void *arg0, s32 arg1) {
     s32 temp_v1;
 
-    func_00059318(M2C_FIELD(arg0, s32 *, 0), (VideoStateObj *)(arg1));
-    func_00059318(M2C_FIELD(arg0, s32 *, 4), (VideoStateObj *)(arg1));
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+    func_00059318(((VideoStateObj *)arg0)->unk00, (VideoStateObj *)(arg1));
+    func_00059318(((VideoStateObj *)arg0)->unk04, (VideoStateObj *)(arg1));
+    temp_v1 = ((VideoStateObj *)arg0)->unk00;
     if (temp_v1 != 8) {
-        func_00059450(M2C_FIELD(arg0, void **, 8), temp_v1 - 8, (VideoStateObj *)(arg1));
+        func_00059450((void *)((VideoStateObj *)arg0)->unk08, temp_v1 - 8, (VideoStateObj *)(arg1));
     }
 }
 #endif

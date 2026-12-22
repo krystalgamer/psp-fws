@@ -95,7 +95,7 @@ s32 func_00028D1C(void *arg0) {
 
     temp_s1 = arg0 + 0x48;
     func_0002C600((VideoStateObj *)(temp_s1));
-    M2C_FIELD(arg0, s8 *, 0x50) = 0;
+    ((VideoWorkerCtrl *)arg0)->unk50 = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }

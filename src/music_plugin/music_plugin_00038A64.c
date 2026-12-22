@@ -9,7 +9,7 @@ extern "C" s32 func_00038A64(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 ret = 0;
     u32 v;
     *arg2 = 0;
-    v = M2C_FIELD(arg0, u32 *, 0x20);
+    v = (u32) arg0[8];
     if (v >= 3) {
         ret = 0x5001;
     } else {

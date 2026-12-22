@@ -307,7 +307,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055708);
 #endif
 
 void func_000557FC(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), s32 *, 0x28) = 4;
+    ((MusicPlayCtx *)arg0)->sub->unk28 = 4;
 }
 
 extern "C" char D_00060FB8[];

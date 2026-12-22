@@ -161,7 +161,7 @@ Class_00060540_2::Class_00060540_2() {
     this->unk1C = -1;
     this->unk10 = 0xFF;
     this->unk14 = 0;
-    M2C_FIELD(this, s8 *, 0x18) = 0;
+    this->unk18 = 0;
     this->unk20 = 0xFF;
     this->unk24 = 0xFF;
     this->unk28 = 0;
@@ -172,7 +172,7 @@ Class_00060540_2::Class_00060540_2(s32 arg1) {
     this->unk1C = -1;
     this->unk10 = 0xFF;
     this->unk14 = 0;
-    M2C_FIELD(this, s8 *, 0x18) = 0;
+    this->unk18 = 0;
     this->unk20 = 0xFF;
     this->unk24 = 0xFF;
     this->unk28 = arg1;

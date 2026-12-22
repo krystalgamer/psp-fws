@@ -86,14 +86,14 @@ struct VObj1FA94 {
 };
 
 extern "C" s32 func_0001FA94(s32 a0, s32 mode) {
-    void *arg0 = (void *)a0;
+    VideoCoreEngine *arg0 = (VideoCoreEngine *)a0;
     switch (mode) {
     case 0: {
-        s32 r = M2C_FIELD(arg0, VObj1FA94 **, 0x764)->v18(mode);
+        s32 r = ((VObj1FA94 *)arg0->unk764)->v18(mode);
         if (r != 0) {
             return r;
         }
-        r = M2C_FIELD(arg0, VObj1FA94 **, 0x764)->v18(1);
+        r = ((VObj1FA94 *)arg0->unk764)->v18(1);
         if (r != 0) {
             return r;
         }
@@ -123,21 +123,21 @@ s32 func_0001FB58(s32 arg0) {
 
 s32 func_0001FB78(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 var_a0;
-    void *temp_v0;
+    VideoCoreSlots *temp_v0;
 
-    temp_v0 = (arg1 * 0xC) + arg0;
+    temp_v0 = (VideoCoreSlots *)((arg1 * 0xC) + arg0);
     var_a0 = 1;
     if (arg1 < 3U) {
         var_a0 = 0;
-        M2C_FIELD(temp_v0, u32 *, (0x93C + LAYOUT_150_P132 + LAYOUT_260_P612)) = arg1;
-        M2C_FIELD(temp_v0, s32 *, (0x938 + LAYOUT_150_P132 + LAYOUT_260_P612)) = arg2;
-        M2C_FIELD(temp_v0, s32 *, (0x940 + LAYOUT_150_P132 + LAYOUT_260_P612)) = arg3;
+        temp_v0->slots[0].unk4 = arg1;
+        temp_v0->slots[0].unk0 = arg2;
+        temp_v0->slots[0].unk8 = arg3;
     }
     return var_a0;
 }
 
 s32 func_0001FBAC(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x934) = arg1;
+    ((VideoCoreSlots *)arg0)->unk934 = arg1;
     func_00038470((VideoStateObj *)(arg0 + 0x40), arg1);
     return 0;
 }

@@ -476,8 +476,8 @@ s32 func_00035204(void *arg0, s32 *arg1) {
 
     var_v0 = 0x2002;
     if (arg0 != NULL) {
-        *arg1 = M2C_FIELD(arg0, s32 *, 0x284);
-        var_v0 = -(M2C_FIELD(arg0, s32 *, 0x284) == 0) & 0x2002;
+        *arg1 = ((MsvAtom21C *)arg0)->unk284;
+        var_v0 = -(((MsvAtom21C *)arg0)->unk284 == 0) & 0x2002;
     }
     return var_v0;
 }
@@ -1267,18 +1267,18 @@ s32 func_0003648C(s32 arg0) {
     var_s4 = 0;
     temp_s0 = arg0 + 0x178;
     var_s2 = 0;
-    if (M2C_FIELD(temp_s0, u32 *, 0x14) != 0) {
+    if ((u32)((VideoStateObj *)temp_s0)->unk14 != 0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            temp_a2 = var_s1 + M2C_FIELD(temp_s0, s32 *, 0x1C);
-            temp_a0 = M2C_FIELD(temp_a2, u16 *, 0xE);
+            temp_a2 = var_s1 + ((VideoStateObj *)temp_s0)->unk1C;
+            temp_a0 = ((MsvSubEntry34 *)temp_a2)->unk0E;
             temp_a2_2 = temp_a2 + 0x14;
             var_s1 += 0x34;
             if (func_00044204(temp_a0, arg0 + 0x160, temp_a2_2) != 0) {
                 var_s4 = 1;
             }
-        } while (var_s2 < (u32) M2C_FIELD(temp_s0, u32 *, 0x14));
+        } while (var_s2 < (u32) ((VideoStateObj *)temp_s0)->unk14);
     }
     return -var_s4 & 0x5001;
 }
@@ -5376,8 +5376,8 @@ extern "C" s32 func_0004B6A8(void *arg0, s32 a1, s32 a2);
 
 s32 func_0004B6A8(void *arg0, s32 a1, s32 a2) {
     s32 sp0;
-    if (arg0 == NULL || M2C_FIELD(arg0, s32 *, 0xD8) == 0) return -1;
-    s32 t = func_0005CFDC(M2C_FIELD(arg0, s32 *, 0xEC), a1, a2, (s32) &sp0);
+    if (arg0 == NULL || ((MsvAtom21C *)arg0)->unkD8 == 0) return -1;
+    s32 t = func_0005CFDC(((MsvAtom21C *)arg0)->unkEC, a1, a2, (s32) &sp0);
     if (t != 0) return -1;
     return sp0;
 }
@@ -5432,7 +5432,7 @@ s32 func_0003CF0C(void *arg0, u32 arg1, s32 arg2) {
 
     var_v0 = 0x500F;
     if (arg0 != NULL) {
-        if (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0x10)) {
+        if (arg1 >= (u32) ((VideoStateObj *)arg0)->unk10) {
             var_v0 = func_0005E090((s32) arg0, arg2);
         } else {
             var_v0 = func_0005CF38((s32) (arg0 + 0x14), (s32) arg1, 1, 0, arg2);
@@ -5513,7 +5513,7 @@ s32 func_0003D034(void *arg0, u32 arg1, s32 arg2) {
 
     var_v0 = 0x500F;
     if (arg0 != NULL) {
-        if (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0x10)) {
+        if (arg1 >= (u32) ((VideoStateObj *)arg0)->unk10) {
             var_v0 = func_0005E1D4((s32) arg0, arg2);
         } else {
             var_v0 = func_0005CF38((s32) (arg0 + 0x14), (s32) arg1, 1, 0, arg2);
@@ -6222,12 +6222,12 @@ s32 func_0003E62C(void *arg0, s32 *arg1, s32 *arg2) {
     s32 *temp_v1;
     s32 var_a3;
 
-    temp_v1 = M2C_FIELD(arg0, s32 **, 0x108);
+    temp_v1 = ((MsvAtom21C *)arg0)->unk108;
     var_a3 = 7;
     if (temp_v1 != NULL) {
         var_a3 = 0;
         *arg1 = *temp_v1;
-        *arg2 = M2C_FIELD(arg0, s32 *, 0xA0);
+        *arg2 = ((MsvAtom21C *)arg0)->unkA0;
     }
     return var_a3;
 }
@@ -6237,7 +6237,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003E654);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003E6F4);
 
 s32 func_0003E788(void *arg0, s32 *arg1) {
-    *arg1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x108), s32 *, 4) + M2C_FIELD(arg0, s32 *, 0xC4);
+    *arg1 = ((MsvAtom21C *)arg0)->unk108[1] + ((MsvAtom21C *)arg0)->unkC4;
     return 0;
 }
 #endif
@@ -7045,11 +7045,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000501C8);
 void func_000501C8(void *arg0, s32 arg1) {
     s32 temp_v1;
 
-    func_00059318(M2C_FIELD(arg0, s32 *, 0), (VideoStateObj *)(arg1));
-    func_00059318(M2C_FIELD(arg0, s32 *, 4), (VideoStateObj *)(arg1));
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+    func_00059318(((VideoStateObj *)arg0)->unk00, (VideoStateObj *)(arg1));
+    func_00059318(((VideoStateObj *)arg0)->unk04, (VideoStateObj *)(arg1));
+    temp_v1 = ((VideoStateObj *)arg0)->unk00;
     if (temp_v1 != 8) {
-        func_00059450(M2C_FIELD(arg0, void **, 8), temp_v1 - 8, (VideoStateObj *)(arg1));
+        func_00059450((void *)((VideoStateObj *)arg0)->unk08, temp_v1 - 8, (VideoStateObj *)(arg1));
     }
 }
 

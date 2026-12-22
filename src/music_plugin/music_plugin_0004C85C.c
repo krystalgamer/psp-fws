@@ -5,9 +5,9 @@
 
 #if FW_VERSION == 100
 Class_00060938::~Class_00060938() {
-    if (M2C_FIELD(this, char **, 0x24)) {
-        delete[] M2C_FIELD(this, char **, 0x24);
+    if (this->unk24) {
+        delete[] this->unk24;
     }
-    M2C_FIELD(this, char **, 0x24) = 0;
+    this->unk24 = 0;
 }
 #endif

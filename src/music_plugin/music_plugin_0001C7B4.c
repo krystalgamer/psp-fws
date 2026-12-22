@@ -71,6 +71,6 @@ extern "C" s32 func_0001C7C4(s32 self_i, s32 mode_i) {
 }
 
 s32 func_0001C8A8(void *arg0) {
-    return ((u32) M2C_FIELD(arg0, u32 *, 0x10) >> 1) & 1;
+    return (((MusicPlayerObj *)arg0)->unk10 >> 1) & 1;
 }
 #endif
