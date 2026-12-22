@@ -99,7 +99,7 @@ float func_0007682C(void *arg0) {
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
     struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
+    ((paf::PhSText *) M2C_FIELD(arg0->unk1E8, s32 *, 0x1C))->SetColumnOffset(cxxp1);
 }
 
 float paf::PhLabelText::GetTextWidth() const {

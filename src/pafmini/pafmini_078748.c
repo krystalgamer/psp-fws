@@ -3119,7 +3119,7 @@ void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081414);
 #else
-void func_00081414(void *arg0, s32 arg1) {
+void func_00081414(void *arg0, s32 arg1, float arg2) {
     s32 var_a0;
 
     switch (arg1) {                                 /* irregular */
@@ -3127,7 +3127,7 @@ void func_00081414(void *arg0, s32 arg1) {
         var_a0 = M2C_FIELD(arg0, s32 *, 0x280);
 block_7:
         if (var_a0 != 0) {
-            _ZN3paf7PhSText15SetColumnOffsetEf(var_a0);
+            ((paf::PhSText *) var_a0)->SetColumnOffset(arg2);
         }
         break;
     case 6:

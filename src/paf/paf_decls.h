@@ -7236,7 +7236,6 @@ void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
-M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 #endif
@@ -9999,7 +9998,7 @@ s32 func_0010E364(void);
 u8 func_0010F1A0(void *arg0);
 void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 *arg1);
 #if FW_VERSION == 100
-void func_0010FA98(void *arg0, s32 arg1);
+void func_0010FA98(void *arg0, s32 arg1, float arg2);
 #endif
 s32 func_0010FAFC(s32);
 #if FW_VERSION == 100

@@ -5136,7 +5136,6 @@ void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
 #endif
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
-M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
@@ -6831,7 +6830,7 @@ s32 func_000805DC(u8 *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
 #if FW_VERSION == 100
-void func_00081414(void *arg0, s32 arg1);
+void func_00081414(void *arg0, s32 arg1, float arg2);
 #endif
 s32 func_00081478(s32);
 #if FW_VERSION == 100
