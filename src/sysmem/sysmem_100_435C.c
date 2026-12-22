@@ -17,7 +17,7 @@ static inline void protectionAssert(s32 ok, const char *file, const char *func, 
 
 #if FW_VERSION == 100
 s32 func_0000435C(void *arg0) {
-    return ((((u32) (M2C_FIELD(arg0, s32 *, 4) - 0x10) >> 3) - M2C_FIELD(arg0, s32 *, 8)) * 8) - 8;
+    return ((((u32) (((SceSysmemObj *)arg0)->unk4 - 0x10) >> 3) - ((SceSysmemObj *)arg0)->unk8) * 8) - 8;
 }
 
 void func_0000437C(void) {
@@ -990,7 +990,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 8)();
+        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op08();
     }
     return var_v0;
 }
@@ -1002,7 +1002,7 @@ s32 func_0000832C(void) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0x10)();
+        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op10();
     }
     return var_v0;
 }
@@ -1014,7 +1014,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0xC)();
+        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op0C();
     }
     return var_v0;
 }
@@ -1026,7 +1026,7 @@ s32 func_000083B8(void) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0x14)();
+        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op14();
     }
     return var_v0;
 }
@@ -1038,7 +1038,7 @@ s32 sceKernelPowerTick(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 4)();
+        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op04();
     }
     return var_v0;
 }
@@ -1805,8 +1805,8 @@ s32 func_00009554(void) {
 }
 
 s32 func_00009610(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000A6E4;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0000A734;
+    ((SceSysmemPtrPair *)arg0)->first = &D_0000A6E4;
+    ((SceSysmemPtrPair *)arg0)->second = &D_0000A734;
     return 2;
 }
 
