@@ -7,9 +7,7 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003B13C_v100(s32 a0, s32 a1, u32 *a2) __asm__("func_0003B13C");
-
-s32 func_0003B13C_v100(s32 a0, s32 a1, u32 *a2) {
+s32 func_0003B13C(s32 a0, s32 a1, u32 *a2) {
     s32 r = 0x2002;
     s32 p = *(s32 *)(a0 + 0x28C);
     if (p != 0) {

@@ -10,13 +10,9 @@ extern PsLL D_00045BA8;
 s32 *func_0002D2A0_b(PsLL *, s32) __asm__("func_0002D2A0");
 s32 *func_0002DD18_b(PsLL *, s32) __asm__("func_0002DD18");
 
-s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
-s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
 
-s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 
-void *** func_00025F44_a(...) __asm__("func_00025F44");
 
 #if FW_VERSION == 100
 struct Msg_2B524 { void *w[4]; };
@@ -912,7 +908,7 @@ s32 func_0002D2A0(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002D444_a();
+    temp_v0 = ((s32 *(*)(void)) func_0002D444)();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {

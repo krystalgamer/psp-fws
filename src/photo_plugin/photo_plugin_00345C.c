@@ -239,7 +239,7 @@ void func_00003C40(void *arg0) {
             pw->SetCallBack(0x10002, 0, 0);
         }
     }
-    PhSetAnalog((s32) self, false);
+    func_0001DABC((s32) self, 0);
     ((paf::View *) D_00031B30)->PageClose((const char *) &D_000301C4);
     paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
     if (v != NULL) {
@@ -304,7 +304,8 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
 }
 
 // symbol: func_00004028
-void PhViewerBack(void **v) {
+void func_00004028(M2C_UNK **v_) {
+    void **v = (void **) v_;
     void *l = v[1];
 
     func_00003C40(v);
