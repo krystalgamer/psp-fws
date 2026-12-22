@@ -138,7 +138,7 @@ s32 func_0001FB78(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 
 s32 func_0001FBAC(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x934) = arg1;
-    func_00038470(arg0 + 0x40, arg1);
+    func_00038470((VideoStateObj *)(arg0 + 0x40), arg1);
     return 0;
 }
 

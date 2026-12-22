@@ -32,14 +32,13 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B90);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000225A8);
 
 #if FW_VERSION == 100
-void func_00022760(void *arg0_, s32 arg1, s32 arg2, s32 arg3) {
-    MsvQueOwner_18700 *arg0 = (MsvQueOwner_18700 *) arg0_;
+void func_00022760(MsvQueOwner_18700 *arg0_, s32 arg1, s32 arg2, s32 arg3) {
     switch (arg2) {
     case 2:
-        arg0->Post_00022B24(arg3);
+        arg0_->Post_00022B24(arg3);
         break;
     case 1:
-        arg0->Post_00022AE8(arg3);
+        arg0_->Post_00022AE8(arg3);
         break;
     }
 }
@@ -95,9 +94,9 @@ s32 func_0002289C(void *arg0) {
     void *temp_s1;
 
     temp_s1 = arg0 + (PAF_BASE_SIZE + 0x10);
-    func_000250D4((s32) temp_s1);
+    func_000250D4((VideoStateObj *)((s32) temp_s1));
     M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x18)) = 0;
-    func_000250F0((s32) temp_s1);
+    func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
 
@@ -105,9 +104,9 @@ s32 func_0002289C(void *arg0) {
 extern "C" s32 func_000228E0(s32 a0, u8 a1);
 s32 func_000228E0(s32 a0, u8 a1) {
     s32 o = a0 + 0x48;
-    func_000250D4(o);
+    func_000250D4((VideoStateObj *)(o));
     *(u8 *)(a0 + 0x58) = a1;
-    func_000250F0(o);
+    func_000250F0((VideoStateObj *)(o));
     return 0;
 }
 #else

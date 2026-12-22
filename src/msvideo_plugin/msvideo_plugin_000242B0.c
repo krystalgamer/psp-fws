@@ -28,7 +28,7 @@ extern "C" s32 func_000242B0(Q_242B0 *self, Msg_242B0 *out) {
     s32 got = 0;
     Ev_242B0 *ev = &self->ev;
     while (!got) {
-        func_000250D4((s32)self->mtx);
+        func_000250D4((VideoStateObj *)((s32)self->mtx));
         ev->Clear(-4);
         s32 h = self->head;
         if (h != self->tail) {
@@ -38,7 +38,7 @@ extern "C" s32 func_000242B0(Q_242B0 *self, Msg_242B0 *out) {
             got = 1;
             if (next >= self->cap) self->head = 0;
         }
-        func_000250F0((s32)self->mtx);
+        func_000250F0((VideoStateObj *)((s32)self->mtx));
         if (!got) {
             u32 dummy = 0;
             ev->Wait(3, 0x11, &dummy);

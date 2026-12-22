@@ -171,7 +171,7 @@ extern "C" void func_0004105C(void *self_v) {
                 fileSize = st.size_lo;
                 func_000415B4((u8 *)self, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
             }
-            func_000416AC(self, i, fileSize);
+            func_000416AC((MsvChapterList *)(self), i, fileSize);
         } while (++i < self->countAC4);
     }
     sce_paf_private_qsort(self->entriesAB8, self->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
@@ -278,7 +278,7 @@ void func_000415B4(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     }
 }
 
-void func_00041618(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_00041618(MsvChapterList *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *temp_v0;
 
     if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
@@ -288,7 +288,7 @@ void func_00041618(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void func_00041678(void *arg0, u32 arg1, s32 arg2) {
+void func_00041678(MsvChapterList *arg0, u32 arg1, s32 arg2) {
     void *temp_v1;
 
     if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
@@ -298,7 +298,7 @@ void func_00041678(void *arg0, u32 arg1, s32 arg2) {
     }
 }
 
-void func_000416AC(void *arg0, u32 arg1, s32 arg2) {
+void func_000416AC(MsvChapterList *arg0, u32 arg1, s32 arg2) {
     void *temp_v1;
 
     if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
@@ -308,7 +308,7 @@ void func_000416AC(void *arg0, u32 arg1, s32 arg2) {
     }
 }
 
-s32 func_000416E0(void *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
+s32 func_000416E0(MsvChapterList *arg0, u32 arg1, s32 * arg2, s32 * arg3, s32 * arg4, s32 * arg5, s32 * arg6, s32 * arg7) {
     void *temp_v1;
 
     if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {

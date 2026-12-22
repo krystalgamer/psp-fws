@@ -291,7 +291,7 @@ extern "C" void func_000144B8(s32 self_) {
     self->unkB0 = func_0000ED38((s32) self->player);
     float total = (float) (u32) func_0000EB70((Obj0E84C *) self->player);
     if (self->unk40 != 0 || self->unk44 != 0 || self->unk48 != 0) {
-        func_000152E8(self, func_0000EC0C((s32) self->player));
+        func_000152E8((VideoStateObj *)(self), func_0000EC0C((s32) self->player));
         func_00015334((s32) self, (u32) (total / 90000.0f), self->unk5C, self->unk60, self->unk64);
     }
     if (self->spin != 0) {
@@ -722,13 +722,12 @@ extern "C" void func_0001518C(s32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_0001518C);
 #endif
 
-void func_000152E8(void *arg0, u32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+void func_000152E8(VideoStateObj *arg0, u32 arg1) {
     s32 temp_v1;
 
     temp_v1 = arg1 / 90000;
-    if (temp_v1 != obj->unk90) {
-        obj->unk90 = temp_v1;
-        func_00015334((s32) arg0, temp_v1, obj->unk40, obj->unk44, obj->unk48);
+    if (temp_v1 != arg0->unk90) {
+        arg0->unk90 = temp_v1;
+        func_00015334((s32) arg0, temp_v1, arg0->unk40, arg0->unk44, arg0->unk48);
     }
 }

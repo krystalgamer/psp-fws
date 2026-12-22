@@ -205,9 +205,9 @@ s32 func_000359B4(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x44;
-    func_0002C600(temp_s1);
+    func_0002C600((VideoStateObj *)(temp_s1));
     M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    func_0002C61C(temp_s1);
+    func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
 

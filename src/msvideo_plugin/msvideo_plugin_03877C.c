@@ -19,7 +19,7 @@ extern "C" s32 func_0003877C(s32 *d, s32 *s, s32 *o) {
     if (r != 0) return 0xF0000001;
     o[2] = 7;
     o[4] = 0;
-    return func_00038820((s32)d, (s32)s);
+    return func_00038820((s32)d, (VideoStateObj *)((s32)s));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03877C", func_0003877C);

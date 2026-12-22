@@ -251,14 +251,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042278);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00034724(void *arg0, s32 *arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+s32 func_00034724(VideoStateObj *arg0, s32 * arg1) {
     s32 var_v1;
 
     var_v1 = 0x2002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = obj->unk20;
+        *arg1 = arg0->unk20;
     }
     return var_v1;
 }

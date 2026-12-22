@@ -311,7 +311,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029694);
 #if FW_VERSION == 100
 extern "C" {
     s32 func_0002E144(const char *, void *);
-    s32 func_0002E3F8(void *, s32 *);
+    s32 func_0002E3F8(VideoStateObj *, s32 *);
     void func_0002A9DC(void *);
     s32 func_0002E408(void *, s32, void *);
     s32 func_0002A9F4(PsLL *, s32);
@@ -339,7 +339,7 @@ extern "C" void func_00029768(s32 *self, const char *path) {
         goto fail;
     }
     s32 count;
-    if (__builtin_expect((*self = func_0002E3F8(b + 4, &count)) != 0, 0)) {
+    if (__builtin_expect((*self = func_0002E3F8((VideoStateObj *)(b + 4), &count)) != 0, 0)) {
         goto fail;
     }
     for (s32 i = 0; i < count; i++) {
@@ -390,7 +390,7 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
         goto fail;
     }
     s32 count;
-    if (__builtin_expect((*self = func_0002E3F8(b + 4, &count)) != 0, 0)) {
+    if (__builtin_expect((*self = func_0002E3F8((VideoStateObj *)(b + 4), &count)) != 0, 0)) {
         goto fail;
     }
     for (s32 i = 0; i < count; i++) {
@@ -580,8 +580,8 @@ extern "C" void func_00029EAC(void *self, void **a1) {
         u32 *p = &out;
         do {
             R2F23C_29EAC r;
-            r = func_0002F23C(func_0002F224(tbl, i));
-            func_0002F268(func_0002F224(*a1, i), p);
+            r = func_0002F23C(func_0002F224((VideoStateObj *)(tbl), i));
+            func_0002F268(func_0002F224((VideoStateObj *)(*a1), i), p);
             i++;
             tbl = *a1;
         } while (i < *(s32 *)((u8 *)tbl + 8));
@@ -607,7 +607,7 @@ extern "C" s32 func_00029F7C(void *arg0, void *arg1) {
         goto done;
     }
     s32 count;
-    if ((*self = func_0002EBC0(self + 3, &count)) != 0) {
+    if ((*self = func_0002EBC0((VideoStateObj *)(self + 3), &count)) != 0) {
         goto done;
     }
     for (s32 i = 0; i < count; i++) {

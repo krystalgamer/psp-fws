@@ -33,7 +33,7 @@ extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
     s32 got = 0;
     Ev_2B524 *ev = &self->ev;
     while (!got) {
-        func_0002C600((s32)self->mtx);
+        func_0002C600((VideoStateObj *)((s32)self->mtx));
         ev->Clear(-4);
         s32 h = self->head;
         if (h != self->tail) {
@@ -43,7 +43,7 @@ extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
             got = 1;
             if (next >= self->cap) self->head = 0;
         }
-        func_0002C61C((s32)self->mtx);
+        func_0002C61C((VideoStateObj *)((s32)self->mtx));
         if (!got) {
             u32 dummy = 0;
             ev->Wait(3, 0x11, &dummy);
@@ -421,9 +421,8 @@ s32 func_0002C390(s32 *arg0) {
     return r;
 }
 
-s32 func_0002C3C8(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002DB58(obj->unk04, arg1);
+s32 func_0002C3C8(VideoStateObj *arg0, s32 arg1) {
+    func_0002DB58(arg0->unk04, arg1);
     return 1;
 }
 
@@ -459,14 +458,12 @@ extern "C" void func_0002C5DC(s32 arg0) {
     func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
 }
 
-void func_0002C600(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002CF20(obj->unk04);
+void func_0002C600(VideoStateObj *arg0) {
+    func_0002CF20(arg0->unk04);
 }
 
-void func_0002C61C(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002D0C0(obj->unk04);
+void func_0002C61C(VideoStateObj *arg0) {
+    func_0002D0C0(arg0->unk04);
 }
 
 Class_00044158::Class_00044158() {

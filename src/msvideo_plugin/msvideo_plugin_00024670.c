@@ -224,15 +224,13 @@ s32 func_0001D7C8(s32 a) {
 }
 
 #if FW_VERSION == 100
-s32 func_0001D800(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_000263E8(obj->unk04, arg1);
+s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
+    func_000263E8(arg0->unk04, arg1);
     return 1;
 }
 #else
-s32 func_0001D800(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_000263E8(obj->unk04);
+s32 func_0001D800(VideoStateObj *arg0) {
+    func_000263E8(arg0->unk04);
     return 1;
 }
 #endif

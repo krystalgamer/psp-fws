@@ -60,7 +60,7 @@ extern "C" void func_000153F8(void *a0, s32 a1) {
             self->p4C->SetSelected(info->sel);
         }
         if (self->p40 != 0 || self->p44 != 0 || self->p48 != 0) {
-            func_000152E8(self, info->time);
+            func_000152E8((VideoStateObj *)(self), info->time);
         }
         if (self->p78 != 0) {
             U16_8 buf = D_00042A38;
@@ -194,13 +194,12 @@ void func_00015934(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
-extern "C" s32 func_00015950(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
-    VideoStateObj *obj = (VideoStateObj *)arg2;
+extern "C" s32 func_00015950(s32 arg0, s32 arg1, VideoStateObj *arg2, s32 arg3) {
     void *o = M2C_FIELD((void *)arg0, void **, 0x20);
     if (__builtin_expect(o != 0, 0)) {
-        s32 id = obj->unk0C;
+        s32 id = arg2->unk0C;
         if (((s32 (*)(s32, s32, s32))func_0000FA94)((s32)o, id, (s32)func_00016348) != 0) {
-            func_000152E8(arg0, func_0000EC50((s32)M2C_FIELD((void *)arg0, void **, 0x20), id));
+            func_000152E8((VideoStateObj *)(arg0), func_0000EC50((s32)M2C_FIELD((void *)arg0, void **, 0x20), id));
             func_000159E0(arg0);
             func_00014A1C((void *)arg0);
         } else {
@@ -687,11 +686,10 @@ extern "C" void func_00016348(void) {
     if (D_00045B60 != 0) func_00005884(D_00045B60);
 }
 
-void func_00016384(void *arg0, s32 arg1, void *arg2) {
-    paf::PhEvent *ev = (paf::PhEvent *)arg2;
+void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2) {
     void *temp_a0;
 
-    if (!(((u32) ev->unk8 >> 8) & 0x80)) {
+    if (!(((u32) arg2->unk8 >> 8) & 0x80)) {
         temp_a0 = M2C_FIELD(arg0, void **, 0xB4);
         if ((temp_a0 == NULL) || !(M2C_FIELD(temp_a0, s32 *, 4) & 5)) {
             func_00011CA8();
@@ -729,18 +727,16 @@ extern "C" void func_00016460(char *a0) {
     }
 }
 
-void func_000164DC(s32 arg0, void *arg1, M2C_UNK arg2) {
-    paf::PhEvent *ev = (paf::PhEvent *)arg1;
-    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
+void func_000164DC(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
+    if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_000155BC(D_00045B40, arg0, arg1, arg2);
     }
 }
 
-void func_00016530(s32 arg0, void *arg1, M2C_UNK arg2) {
-    paf::PhEvent *ev = (paf::PhEvent *)arg1;
-    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
+void func_00016530(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
+    if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_000156E0(D_00045B40, arg0, arg1, arg2);
@@ -785,21 +781,19 @@ s32 func_000165BC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000165BC);
 #endif
 
-void func_00016680(s32 arg0, void *arg1, M2C_UNK arg2) {
-    paf::PhEvent *ev = (paf::PhEvent *)arg1;
-    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
+void func_00016680(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
+    if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_00015824(D_00045B40, arg0, arg1, arg2);
     }
 }
 
-void func_000166D4(s32 arg0, void *arg1, M2C_UNK arg2) {
-    paf::PhEvent *ev = (paf::PhEvent *)arg1;
-    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
+void func_000166D4(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
+    if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
-        func_00015950(D_00045B40, arg0, arg1, arg2);
+        func_00015950(D_00045B40, arg0, (VideoStateObj *)arg1, arg2);
     }
 }
 
@@ -1533,7 +1527,7 @@ extern "C" u8 func_00017DEC(s32 a0, const char *name) {
     s32 r1 = func_0000C7A0((s32)self->p0);
     s32 r2 = func_0000E84C((s32)self->p0);
     if (r1 == 1 && (r2 == 1 || r2 == 2)) {
-        func_00018398(self);
+        func_00018398((VideoCallbackTable *)(self));
         if (Job_Start(0, (M2C_UNK *)func_00017F58, 0, -1, -1, (void (*)(void))func_00017F88) != 0) {
             return 1;
         }
@@ -1673,7 +1667,7 @@ extern "C" void func_000180A8(const char *) {
     param.f4C = 0xC;
     ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8(D_00045B84);
     ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_core")) = MapVal180A8((s32)((Player180A8 *)D_00045B84)->p0->core8);
-    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_plane")) = MapVal180A8(func_00001008(((Player180A8 *)D_00045B84)->p0->plane10));
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_plane")) = MapVal180A8(func_00001008((VideoStateObj *)(((Player180A8 *)D_00045B84)->p0->plane10)));
     param.f38 = 0;
     param.f3C = func_00007F48();
     paf::View::Load(param, (void (*)(paf::View *))func_000180A0);
@@ -1697,24 +1691,23 @@ extern "C" s32 func_0001830C(void *o, s32 i, s32 a, s32 b) {
     return 0;
 }
 
-s32 func_00018398(void *arg0) {
-    VideoCallbackTable *cb = (VideoCallbackTable *)arg0;
-    cb->fn[0] = 0;
-    cb->fn[1] = 0;
-    cb->fn[2] = 0;
-    cb->fn[3] = 0;
-    cb->fn[4] = 0;
-    cb->fn[5] = 0;
-    cb->fn[6] = 0;
-    cb->fn[7] = 0;
-    cb->arg[0] = 0;
-    cb->arg[1] = 0;
-    cb->arg[2] = 0;
-    cb->arg[3] = 0;
-    cb->arg[4] = 0;
-    cb->arg[5] = 0;
-    cb->arg[6] = 0;
-    cb->arg[7] = 0;
+s32 func_00018398(VideoCallbackTable *arg0) {
+    arg0->fn[0] = 0;
+    arg0->fn[1] = 0;
+    arg0->fn[2] = 0;
+    arg0->fn[3] = 0;
+    arg0->fn[4] = 0;
+    arg0->fn[5] = 0;
+    arg0->fn[6] = 0;
+    arg0->fn[7] = 0;
+    arg0->arg[0] = 0;
+    arg0->arg[1] = 0;
+    arg0->arg[2] = 0;
+    arg0->arg[3] = 0;
+    arg0->arg[4] = 0;
+    arg0->arg[5] = 0;
+    arg0->arg[6] = 0;
+    arg0->arg[7] = 0;
     return 0;
 }
 
@@ -2726,9 +2719,8 @@ s32 func_0001AECC(s32 *arg0, void *arg1) {
     return func_00017C0C(M2C_FIELD(arg1, s32 **, 0x28), *arg0);
 }
 
-s32 func_0001AEF0(void *arg0, void *arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg1;
-    return func_00017C44(obj->unk28, M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
+s32 func_0001AEF0(void * arg0, VideoStateObj *arg1) {
+    return func_00017C44(arg1->unk28, M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
 }
 
 extern "C" s32 func_0001AF18(void *a0, void *a1) {
@@ -3712,10 +3704,10 @@ static inline __attribute__((always_inline)) void ctor43250_path(Obj1D344 *a0, c
     if ((a0->f918 = a0->m410.GetErr()) != 0) goto done;
     if ((a0->f918 = a0->m550.GetErr()) != 0) goto done;
 
-    func_0003B37C(v764, (s32) a0->f768);
+    func_0003B37C((VideoStateObj *)(v764), (s32) a0->f768);
     a0->f764->v64(a0->f95C);
-    func_0002803C(&a0->m29C, (s32) a0->f764);
-    func_000272A4(&a0->m550, (s32) a0->f764);
+    func_0002803C((VideoStateObj *)(&a0->m29C), (s32) a0->f764);
+    func_000272A4((VideoStateObj *)(&a0->m550), (s32) a0->f764);
     func_00035A7C(&a0->m410, (s32) a0->f764);
     func_00035A70(&a0->m410, ((s32 (*)(void)) func_00038E80)());
     func_0002903C((s32) &a0->m178, (s32) &a0->m29C);
@@ -3724,8 +3716,8 @@ static inline __attribute__((always_inline)) void ctor43250_path(Obj1D344 *a0, c
     func_00038418((s32) &a0->m40, (s32) &a0->m178);
     func_00038444((s32) &a0->m40, (s32) &a0->m200);
     func_000383E0((s32) &a0->m40, (s32) a0->f764);
-    func_0003840C((s32) &a0->m40, (s32) a0->f768);
-    func_0003847C((s32) &a0->m40, (s32) a0->m938);
+    func_0003840C((VideoStateObj *)((s32) &a0->m40), (s32) a0->f768);
+    func_0003847C((VideoStateObj *)((s32) &a0->m40), (s32) a0->m938);
     func_0002B9C0((s32) &a0->vt3C, (s32) a0->m40.m150, 0);
     func_0002B9C0((s32) &a0->vt3C, (s32) a0->m40.m164, 1);
 
@@ -3737,13 +3729,13 @@ static inline __attribute__((always_inline)) void ctor43250_path(Obj1D344 *a0, c
     ((CThread *) &a0->m40)->Start(D_000431C4, 0x8000);
     ((CThread *) a0->f764->th54)->Start(D_000431D4, 0x8000);
 
-    func_0002C3C8(&a0->m178, 0x19);
-    func_0002C3C8(&a0->m200, 0x8);
-    func_0002C3C8(&a0->m29C, 0x17);
-    func_0002C3C8(&a0->m410, 0x14);
-    func_0002C3C8(&a0->m550, 0x19);
-    func_0002C3C8(&a0->m40, 0x16);
-    func_0002C3C8(a0->f764->th54, 0x12);
+    func_0002C3C8((VideoStateObj *)(&a0->m178), 0x19);
+    func_0002C3C8((VideoStateObj *)(&a0->m200), 0x8);
+    func_0002C3C8((VideoStateObj *)(&a0->m29C), 0x17);
+    func_0002C3C8((VideoStateObj *)(&a0->m410), 0x14);
+    func_0002C3C8((VideoStateObj *)(&a0->m550), 0x19);
+    func_0002C3C8((VideoStateObj *)(&a0->m40), 0x16);
+    func_0002C3C8((VideoStateObj *)(a0->f764->th54), 0x12);
 done:;
 }
 
@@ -4099,7 +4091,7 @@ extern "C" s32 func_0001E9DC(void *selfArg, s32 title, s32 chapter, s32 startMod
         case -1:
             break;
         case 0:
-            func_000365B8(self->sub200);
+            func_000365B8((VideoStateObj *)(self->sub200));
             break;
         case 1:
             func_000365C8((volatile s32 *) self->sub200);

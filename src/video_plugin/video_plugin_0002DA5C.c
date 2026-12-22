@@ -248,10 +248,9 @@ s32 func_0002E074(s32 a0, s32 *a1) {
     return r;
 }
 
-void func_0002E0A8(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk00 = (s32) (func_0002F2C8(arg1) & 1);
-    obj->unk04 = func_0002F2E0(arg1 + 2);
+void func_0002E0A8(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
+    arg0->unk04 = func_0002F2E0(arg1 + 2);
 }
 
 void func_0002E0F4(s32 *arg0, void *arg1) {
@@ -372,9 +371,8 @@ s32 func_0002E3B8(s32 *arg0, void *arg1) {
     return 0;
 }
 
-s32 func_0002E3F8(void *arg0, s32 *arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    *arg1 = obj->unk04;
+s32 func_0002E3F8(VideoStateObj *arg0, s32 * arg1) {
+    *arg1 = arg0->unk04;
     return 0;
 }
 
@@ -479,7 +477,7 @@ extern "C" s32 func_0002E704(s32 a0, s32 idx, Rec_2E704 *out) {
         sce_paf_private_memcpy(out->str, p + 0x10, out->len);
         out->str[out->len] = 0;
         out->f8 = func_0002F2C8(p + 2);
-        func_0002E0A8(out->fc, p + 4);
+        func_0002E0A8((VideoStateObj *)(out->fc), p + 4);
         out->f14 = p[0xA];
         out->f18 = func_0002F2E0(p + 0xC);
     } else {
@@ -640,14 +638,13 @@ s32 func_0002EB70(s32 *arg0, void *arg1) {
     s32 temp_s1;
 
     temp_s1 = *arg0;
-    func_0002E0A8(arg1, temp_s1 + 4);
-    func_0002E0A8(arg1 + 8, temp_s1 + 0xA);
+    func_0002E0A8((VideoStateObj *)(arg1), temp_s1 + 4);
+    func_0002E0A8((VideoStateObj *)(arg1 + 8), temp_s1 + 0xA);
     return 0;
 }
 
-s32 func_0002EBC0(void *arg0, s32 *arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    *arg1 = obj->unk04;
+s32 func_0002EBC0(VideoStateObj *arg0, s32 * arg1) {
+    *arg1 = arg0->unk04;
     return 0;
 }
 
@@ -881,9 +878,8 @@ err_free:
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EFD8);
 #endif
 
-s32 func_0002F224(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    return obj->unk04 + (arg1 * 0xA);
+s32 func_0002F224(VideoStateObj *arg0, s32 arg1) {
+    return arg0->unk04 + (arg1 * 0xA);
 }
 
 struct R2F23C {
@@ -3058,28 +3054,24 @@ typedef struct VideoDispRect100 {
     VideoQuad4 rect[4];
 } VideoDispRect100;
 
-void func_00033AA0(void *arg0_, void *arg1_, void *arg2_, void *arg3_, void *arg4_) {
+void func_00033AA0(void * arg0_, VideoQuad4 *arg1_, VideoQuad4 *arg2_, VideoQuad4 *arg3_, VideoQuad4 *arg4_) {
     VideoDispRect100 *arg0 = (VideoDispRect100 *)arg0_;
-    VideoQuad4 *arg1 = (VideoQuad4 *)arg1_;
-    VideoQuad4 *arg2 = (VideoQuad4 *)arg2_;
-    VideoQuad4 *arg3 = (VideoQuad4 *)arg3_;
-    VideoQuad4 *arg4 = (VideoQuad4 *)arg4_;
-    arg0->rect[0].w[0] = arg1->w[0];
-    arg0->rect[0].w[1] = arg1->w[1];
-    arg0->rect[0].w[2] = arg1->w[2];
-    arg0->rect[0].w[3] = arg1->w[3];
-    arg0->rect[1].w[0] = arg2->w[0];
-    arg0->rect[1].w[1] = arg2->w[1];
-    arg0->rect[1].w[2] = arg2->w[2];
-    arg0->rect[1].w[3] = arg2->w[3];
-    arg0->rect[2].w[0] = arg3->w[0];
-    arg0->rect[2].w[1] = arg3->w[1];
-    arg0->rect[2].w[2] = arg3->w[2];
-    arg0->rect[2].w[3] = arg3->w[3];
-    arg0->rect[3].w[0] = arg4->w[0];
-    arg0->rect[3].w[1] = arg4->w[1];
-    arg0->rect[3].w[2] = arg4->w[2];
-    arg0->rect[3].w[3] = arg4->w[3];
+    arg0->rect[0].w[0] = arg1_->w[0];
+    arg0->rect[0].w[1] = arg1_->w[1];
+    arg0->rect[0].w[2] = arg1_->w[2];
+    arg0->rect[0].w[3] = arg1_->w[3];
+    arg0->rect[1].w[0] = arg2_->w[0];
+    arg0->rect[1].w[1] = arg2_->w[1];
+    arg0->rect[1].w[2] = arg2_->w[2];
+    arg0->rect[1].w[3] = arg2_->w[3];
+    arg0->rect[2].w[0] = arg3_->w[0];
+    arg0->rect[2].w[1] = arg3_->w[1];
+    arg0->rect[2].w[2] = arg3_->w[2];
+    arg0->rect[2].w[3] = arg3_->w[3];
+    arg0->rect[3].w[0] = arg4_->w[0];
+    arg0->rect[3].w[1] = arg4_->w[1];
+    arg0->rect[3].w[2] = arg4_->w[2];
+    arg0->rect[3].w[3] = arg4_->w[3];
     func_00033DA4((s32) arg0);
 }
 
@@ -3522,7 +3514,7 @@ void func_000344FC(void) {
     func_000002D0();
     s32 q = *(s32 *)(D_00046370 + 0x20);
     if (q != 0) {
-        func_0000D8D4((void *)q);
+        func_0000D8D4((VideoStateObj *)((void *)q));
     }
 }
 
