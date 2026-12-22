@@ -30,6 +30,8 @@ extern "C" {
 namespace vsh {
 class RebootLock {
 public:
+    RebootLock();
+    ~RebootLock();
     void Init();
     void Exit();
     void Reboot();
@@ -205,10 +207,6 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
-void _ZN3vsh10RebootLockC1Ev(void);
-void _ZN3vsh10RebootLockD1Ev(void);
-void _ZN3vsh9PowerLockC1Ev(void);
-void _ZN3vsh9PowerLockD1Ev(s32 *arg0);
 M2C_UNK func_00000000(...);
 s32 func_00000168(const char *path, char *dir, char *name);
 int func_00000920(void *value);
