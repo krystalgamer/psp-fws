@@ -741,7 +741,6 @@ extern "C" s32 func_0000D60C(void);
 void gFE40(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0000FE40");
 void gEA7C(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0001EA7C");
 extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
-struct CInfo { void DeleteMotion(float, float) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff"); };
 void func_0000B560(Unk_D_0003089C *m) {
     paf::PhWidget *w;
     if (m->unk11D == 0) {
@@ -754,7 +753,7 @@ void func_0000B560(Unk_D_0003089C *m) {
     m->disc.unk0 = 0;
     paf::PhEvent ev;
     if (m->unk70) {
-        ((CInfo *) m->unk70)->DeleteMotion(200.0f, 0.0f);
+        ((vsh::ContentInfo *) m->unk70)->DeleteMotion(200.0f, 0.0f);
     }
     if (m->unk70) {
         sceVshCommonGui_4016357A(m->unk70, 0.0f, 180.0f);
@@ -1207,12 +1206,6 @@ struct ContentCAFC {
     s32 f24;
     s32 f28;
 };
-
-namespace vsh {
-struct ContentInfo {
-    void InitPos();
-};
-}
 
 extern "C" {
 extern char D_0002A688[];

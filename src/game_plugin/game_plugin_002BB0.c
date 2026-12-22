@@ -901,7 +901,7 @@ void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
         } else {
             func_00006330(&D_000115B0, req->item->id);
             D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
-            vsh::ContentInfo::DeleteMotion(D_00011678, 200.0f, 0.0f);
+            ((vsh::ContentInfo *) D_00011678)->DeleteMotion(200.0f, 0.0f);
             sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
             GameHideLabel(D_00011688_v100);
             GameHideLabel(D_0001168C);

@@ -493,8 +493,8 @@ void *vsh::FixedAlloc::Lock(const char *who) {
     return this->buffer;
 }
 
-void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0) {
-    arg0->unk8 = 0;
+void vsh::FixedAlloc::Unlock(const char *who) {
+    this->owner = NULL;
 }
 
 void * vsh::FixedAlloc::Instance() {

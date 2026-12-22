@@ -1189,9 +1189,9 @@ void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
     }
 }
 
-void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1) {
-    D_000080C0 = arg0;
-    D_000080C4 = arg1;
+void vsh::PowerLock::SetHandler(int (*arg0)(int), int (*arg1)(int)) {
+    D_000080C0 = (s32) arg0;
+    D_000080C4 = (s32) arg1;
 }
 #endif
 
@@ -1234,9 +1234,9 @@ void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
     }
 }
 
-void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1) {
-    D_00008BF0 = arg0;
-    D_00008BF4 = arg1;
+void vsh::PowerLock::SetHandler(int (*arg0)(int), int (*arg1)(int)) {
+    D_00008BF0 = (s32) arg0;
+    D_00008BF4 = (s32) arg1;
 }
 #endif
 
@@ -1416,9 +1416,9 @@ void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1) {
-    D_0000E79C = arg0;
-    D_0000E7A0 = arg1;
+void vsh::PowerLock::SetHandler(int (*arg0)(int), int (*arg1)(int)) {
+    D_0000E79C = (s32) arg0;
+    D_0000E7A0 = (s32) arg1;
 }
 #endif
 

@@ -191,7 +191,6 @@ M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
 void _ZN3vsh10RebootLockC1Ev(void);
 void _ZN3vsh10RebootLockD1Ev(void);
-void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1);
 void _ZN3vsh9PowerLockC1Ev(void);
 void _ZN3vsh9PowerLockD1Ev(s32 *arg0);
 M2C_UNK func_00000000(...);

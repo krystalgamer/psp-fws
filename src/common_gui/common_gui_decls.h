@@ -269,6 +269,7 @@ public:
     void Delete(float t1, float t2);
     void Hide(float t1, float t2);
     void DeleteMotion(float t1, float t2);
+    void SetOnplayFunc(void (*fn)(void *), void *arg);
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
     int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
@@ -482,9 +483,7 @@ extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;
 
-s32 *_ZN3vsh10OptionMenu12ShadowRenderEv(void);
-void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2);
-void _ZN3vsh13MessageDialog16SetDeleteHandlerEPFvPvES1_(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
+
 M2C_UNK func_00000000(...);
 #if FW_VERSION < 260
 const wchar_t *func_000005CC(const char *name, Locale locale);

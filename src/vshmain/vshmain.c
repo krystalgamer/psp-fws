@@ -3031,9 +3031,10 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_14D4EAE6);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
-void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk1C = arg1;
-    arg0->unk20 = arg2;
+void vsh::ContentInfo::SetOnplayFunc(void (*fn)(void *), void *arg) {
+    struct Unk_vsh_FA1DE461_0 *arg0 = (struct Unk_vsh_FA1DE461_0 *) this;
+    arg0->unk1C = (s32) fn;
+    arg0->unk20 = (s32) arg;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000928C);
@@ -3286,14 +3287,14 @@ s32 func_00009704(void) {
 #endif
 
 #if FW_VERSION >= 350
-s32 vsh_EBF37120(void) {
+void vsh_EBF37120(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(3);
     func_00009704();
     sceAtracReinit(2, 2);
-    return _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void vsh_CA0FB42F(void) {
@@ -3405,26 +3406,26 @@ void func_000028EC(void) {
     ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
-s32 func_00002AA0(void) {
+void func_00002AA0(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
     D_00020934 = func_00002750("flash0:/kd/usbstor.prx", 0);
     D_00020938 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
     D_0002093C = func_00002750("flash0:/kd/usbstorms.prx", 0);
     D_00020940 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
-    return _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION == 103
-s32 func_00002AA0(void) {
+void func_00002AA0(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
     D_0001DC54 = func_00002750("flash0:/kd/usbstor.prx", 0);
     D_0001DC58 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
     D_0001DC5C = func_00002750("flash0:/kd/usbstorms.prx", 0);
     D_0001DC60 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
-    return _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3813,11 +3814,11 @@ void vsh_7485813E(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
-void _ZN3vsh15RaiseFatalErrorENS_14FatalErrorTypeE(s32 arg0) {
+void vsh::RaiseFatalError(vsh::FatalErrorType arg0) {
     s32 temp_a0;
 
     temp_a0 = sceKernelSuspendDispatchThread();
-    D_00030390 = arg0;
+    D_00030390 = (s32) arg0;
     sceKernelResumeDispatchThread(temp_a0);
 }
 #endif
@@ -13942,8 +13943,8 @@ void *vsh::FixedAlloc::Lock(const char *who) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
-void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0) {
-    arg0->unk8 = 0;
+void vsh::FixedAlloc::Unlock(const char *who) {
+    this->owner = NULL;
 }
 #endif
 

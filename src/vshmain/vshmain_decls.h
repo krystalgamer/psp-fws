@@ -1179,9 +1179,17 @@ namespace vsh {
     void BusyIcon_Dec();
     void FormatFileSizeString(wchar_t *buf, int n, unsigned int size);
     int ShowButtonNavigation_Back(bool);
+    enum FatalErrorType {};
+    void RaiseFatalError(FatalErrorType);
 }
 }
 namespace vsh {
+class ContentInfo {
+public:
+    void InitPos();
+    void DeleteMotion(float, float);
+    void SetOnplayFunc(void (*)(void *), void *);
+};
 class FixedAlloc {
 public:
     void *buffer;
@@ -1189,6 +1197,7 @@ public:
     const char *owner;
     void * Instance();
     void *Lock(const char *who);
+    void Unlock(const char *who);
 };
 }
 #endif
@@ -2131,10 +2140,7 @@ s32 Job_isCanceled(s32 job);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 #if FW_VERSION == 100
 #endif
-void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
-void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2);
-void _ZN3vsh15RaiseFatalErrorENS_14FatalErrorTypeE(s32 arg0);
-M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
+
 M2C_UNK func_00000000(...);
 void func_0000010C(s32 arg);
 s32 func_000002B4(void);
@@ -2202,7 +2208,11 @@ void func_00002A34(void);
 void func_00002A40(void);
 void func_00002A6C(void);
 void func_00002A80(void);
+#if FW_VERSION == 100
 s32 func_00002AA0(void);
+#else
+void func_00002AA0(void);
+#endif
 void func_00002AC8(s32 arg0);
 void func_00002B14(void);
 void func_00002B18(s32 arg0);
@@ -3118,7 +3128,7 @@ void vsh_D3FCBDD4(void *arg0);
 void vsh_D4854F34(void);
 void vsh_E7C72B2B(void);
 void vsh_EB0F68C2(void);
-s32 vsh_EBF37120(void);
+void vsh_EBF37120(void);
 void vsh_F1A72B42(const char *path);
 void vsh_FD170E9D(s32 arg0);
 void vsh_FDEE4109(void);

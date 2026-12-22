@@ -529,7 +529,7 @@ namespace vsh {
     int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
     class ContentInfo {
     public:
-        static void DeleteMotion(s32 gui, float time, float delay) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff");
+        void DeleteMotion(float time, float delay);
     };
 }
 }

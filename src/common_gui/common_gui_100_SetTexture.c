@@ -119,9 +119,9 @@ s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind) {
     return ret;
 }
 
-void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+void vsh::ContentInfo::SetOnplayFunc(void (*fn)(void *), void *arg) {
+    this->unk1C = fn;
+    this->unk20 = arg;
 }
 
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {

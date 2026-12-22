@@ -19,6 +19,7 @@ public:
     static void Close(paf::View *view, const char *page, const char *name);
     static void UpdateItems();
     static s32 IsOpen();
+    static s32 *ShadowRender();
 };
 
 class PowerLock {
@@ -26,12 +27,14 @@ public:
     PowerLock(int);
     ~PowerLock();
     PowerLock();
+    static void SetHandler(int (*)(int), int (*)(int));
 };
 
 class MessageDialog {
 public:
     int HideDelete();
     paf::PhWidget *GetBasePlane();
+    void SetDeleteHandler(void (*)(void *), void *);
 };
 
 } // namespace vsh

@@ -354,9 +354,9 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo12PlayAnimIcon
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+void vsh::ContentInfo::SetOnplayFunc(void (*fn)(void *), void *arg) {
+    this->unk1C = fn;
+    this->unk20 = arg;
 }
 #endif
 

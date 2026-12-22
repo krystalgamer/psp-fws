@@ -444,9 +444,10 @@ void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 ar
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
-void _ZN3vsh13MessageDialog16SetDeleteHandlerEPFvPvES1_(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk14 = arg2;
-    arg0->unkC = arg1;
+void vsh::MessageDialog::SetDeleteHandler(void (*fn)(void *), void *arg) {
+    struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0 = (struct Unk_sceVshCommonGui_88F5E3A8_0 *) this;
+    arg0->unk14 = (s32) arg;
+    arg0->unkC = (s32) fn;
 }
 #endif
 

@@ -362,13 +362,13 @@ s32 *func_00006DB8(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 *_ZN3vsh10OptionMenu12ShadowRenderEv(void) {
+s32 *vsh::OptionMenu::ShadowRender() {
     return &D_0000826C;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-M2C_UNK *_ZN3vsh10OptionMenu12ShadowRenderEv(void) {
+s32 *vsh::OptionMenu::ShadowRender() {
     return &D_00003920;
 }
 #endif
