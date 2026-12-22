@@ -46,7 +46,7 @@ extern "C" s32 func_00011C68(s32 a0, s32 a1) {
     if (arg1 != NULL) {
         *arg1 = M2C_FIELD(arg0, u32 *, 0x9E4);
     }
-    temp_v0 = func_0001FC0C(temp_s0, 3, M2C_FIELD(arg0, u32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4));
+    temp_v0 = func_0001FC0C((MsvAvFilter *) temp_s0, 3, M2C_FIELD(arg0, u32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4));
     if (temp_v0 != 0) {
 
     } else {
@@ -101,12 +101,12 @@ extern "C" s32 func_00011D88(s32 a0, s32 mode) {
         if (r != 0) {
             return r;
         }
-        return func_0001FC0C((char *)arg0 + 0x40, 0, 0, 0);
+        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + 0x40), 0, 0, 0);
     }
     case 1:
-        return func_0001FC0C((char *)arg0 + 0x40, 1, 0, 0);
+        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + 0x40), 1, 0, 0);
     case 2:
-        return func_0001FC0C((char *)arg0 + 0x40, 2, 0, 0);
+        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + 0x40), 2, 0, 0);
     default:
         return 1;
     }
@@ -276,7 +276,7 @@ s32 func_00016724(s32 a0, s32 *a1) {
 s32 func_00012134(s32 a0, s32 *a1) {
     s32 r = 1;
     if (a1 != 0) {
-        r = func_0002011C((void *)(a0 + 0x40), a1);
+        r = func_0002011C((MsvAvFilter *)(a0 + 0x40), a1);
         if (*a1 == 0) r = 6;
     }
     return r;

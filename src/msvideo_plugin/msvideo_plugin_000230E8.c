@@ -200,12 +200,12 @@ s32 func_00023408(u8 *a) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000230E8", func_00023408);
 #endif
 
-s32 func_0002346C(void *arg0) {
+s32 func_0002346C(MsvWorkerC *arg0) {
     void *temp_s1;
 
-    temp_s1 = arg0 + (PAF_BASE_SIZE + 0xC);
+    temp_s1 = arg0->lock;
     func_000250D4((VideoStateObj *)((s32) temp_s1));
-    M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x14)) = 0;
+    arg0->flag14 = 0;
     func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
@@ -236,14 +236,14 @@ s32 MsvQueOwner_18700::Post_000234EC(s32 a1) {
     return 0;
 }
 
-s32 func_00023528(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x13C + LAYOUT_103_P20)) = arg1;
+s32 func_00023528(MsvWorkerC *arg0, s32 arg1) {
+    arg0->unk150 = arg1;
     return 0;
 }
 
-s32 func_00023534(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x8)) = arg1;
-    func_0001D340((s32) (arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
+s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
+    arg0->owner = arg1;
+    func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
 

@@ -110,7 +110,7 @@ extern "C" void func_00012794(MixObj *self, s32 mode) {
         sub = (u8 *)self + 0x40;
         if (*(s32 *)(sub + 0xE8) == mode) {
             if (func_00020064(sub, &a) != 0) return;
-            if (func_0002011C(sub, &b) != 0) return;
+            if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
             self->v7(a, b, 0, 0, &k);
         } else if (*(s32 *)(sub + 0xE8) == 3) {
             if (func_00020064(sub, &a) != 0) return;

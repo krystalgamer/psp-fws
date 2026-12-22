@@ -9540,9 +9540,9 @@ static inline __attribute__((always_inline)) void ctor47548_path(ObjF7D4 *a0, co
     a0->f76C->v6C(a0->m770);
     func_000266EC(a0->m770, a0->f76C);
     a0->f76C->v64(a0->f9A0);
-    func_00024324(&a0->m29C, (s32) a0->f76C);
+    func_00024324((MsvWorkerC *) &a0->m29C, (s32) a0->f76C);
     func_00025218((VideoStateObj *)(&a0->m558), (s32) a0->f76C);
-    func_00023534(&a0->m418, (s32) a0->f76C);
+    func_00023534((MsvWorkerC *) &a0->m418, (s32) a0->f76C);
     func_00022BBC((s32) &a0->m178, (s32) &a0->m29C);
     func_00022BE4((s32) &a0->m178, (s32) &a0->m558);
     func_0002214C((s32) &a0->m200, (s32) &a0->m418);
@@ -10028,7 +10028,7 @@ extern "C" s32 func_00010E3C(void *selfArg, s32 title, s32 chapter, s32 startMod
         if (title != curTitle || curState == 3) {
             chapter = 1;
         } else {
-            func_0002011C((s32) sub40, &chapter);
+            func_0002011C((MsvAvFilter *) sub40, &chapter);
         }
     }
     if (title != curTitle || curState == 3) {
@@ -10095,7 +10095,7 @@ extern "C" s32 func_00010E3C(void *selfArg, s32 title, s32 chapter, s32 startMod
         case -1:
             break;
         case 0:
-            func_00021D98(self->sub200);
+            func_00021D98((MsvWorkerA *) self->sub200);
             break;
         case 1:
             func_00021DA8((volatile s32 *) self->sub200);
@@ -10186,7 +10186,7 @@ extern "C" s32 func_0001121C(s32 self_) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
         if (ret == 0) {
-            ret = func_0002011C(sub, (s32 *) &chap);
+            ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
             if (ret == 0) {
                 ret = func_0001FFF4((s32) sub, (s32) &curTime);
                 if (ret == 0) {
@@ -10234,7 +10234,7 @@ extern "C" s32 func_0001139C(s32 self_) {
         u32 title, chap;
         ret = func_00020064((s32) sub, (s32) &title);
         if (ret == 0) {
-            ret = func_0002011C(sub, (s32 *) &chap);
+            ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
             if (ret == 0) {
                 if (chap >= self->f7AC->v38()) {
                     ret = 0x102;
@@ -10352,7 +10352,7 @@ extern "C" s32 func_0001155C(s32 a0, s32 a1) {
     self->p76C->v10();
     if (r == 0) {
         if (func_00020064((s32)&self->m40, (s32)&msg[1]) == 0) {
-            func_0002011C(&self->m40, &msg[2]);
+            func_0002011C((MsvAvFilter *) &self->m40, &msg[2]);
         }
     }
     msg[4] = 6;
@@ -10791,18 +10791,18 @@ extern "C" s32 func_00015CE8(u8 *self, s32 *outA, s32 *outB) {
     u8 *sub = self + 0x40;
     switch (*(s32 *)(sub + 0x60)) {
     case 0:
-        switch (func_0001FFBC(sub)) {
+        switch (func_0001FFBC((MsvAvFilter *) sub)) {
         case 0:
             *outA = 2;
             *outB = 1;
             break;
         case 2:
             *outA = 3;
-            *outB = tbl.w[func_0001FFD8(sub)];
+            *outB = tbl.w[func_0001FFD8((MsvAvFilter *) sub)];
             break;
         case 3:
             *outA = -3;
-            *outB = tbl.w[func_0001FFD8(sub)];
+            *outB = tbl.w[func_0001FFD8((MsvAvFilter *) sub)];
             break;
         }
         break;

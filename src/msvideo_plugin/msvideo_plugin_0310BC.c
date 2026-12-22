@@ -67,7 +67,6 @@ public:
 
 struct Mutex49058 {
     Class_000644E8 m;
-    u32 pad04;
     void Lock() { func_000250D4((VideoStateObj *)((s32)this)); }
     void Unlock() { func_000250F0((VideoStateObj *)((s32)this)); }
 };
