@@ -150,25 +150,25 @@ extern "C" Mat4Ops func_0011985C(const Mat4Ops &a, float f) {
 extern "C" void *func_001199AC(void *p);
 void *func_001199AC(void *p) { ((void(*)(float))func_00119BD0)(1.0f); return p; }
 
-void a_8BEC(void *, void *) __asm__("func_00118BEC");
+extern "C" void func_00118BEC(void *, void *);
 extern "C" void *func_001199DC(char *dst, char *src);
 
 void *func_001199DC(char *dst, char *src) {
-    a_8BEC(dst, src);
-    a_8BEC(dst + 0x10, src + 0x10);
-    a_8BEC(dst + 0x20, src + 0x20);
-    a_8BEC(dst + 0x30, src + 0x30);
+    func_00118BEC(dst, src);
+    func_00118BEC(dst + 0x10, src + 0x10);
+    func_00118BEC(dst + 0x20, src + 0x20);
+    func_00118BEC(dst + 0x30, src + 0x30);
     return dst;
 }
 
-void a_8C34(void *, void *) __asm__("func_00118C34");
+extern "C" void func_00118C34(void *, void *);
 extern "C" void *func_00119A38(char *dst, char *src);
 
 void *func_00119A38(char *dst, char *src) {
-    a_8C34(dst, src);
-    a_8C34(dst + 0x10, src + 0x10);
-    a_8C34(dst + 0x20, src + 0x20);
-    a_8C34(dst + 0x30, src + 0x30);
+    func_00118C34(dst, src);
+    func_00118C34(dst + 0x10, src + 0x10);
+    func_00118C34(dst + 0x20, src + 0x20);
+    func_00118C34(dst + 0x30, src + 0x30);
     return dst;
 }
 

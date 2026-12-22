@@ -5,7 +5,7 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void c_36C60(void *, int, void *, void *) __asm__("func_00043554");
+extern "C" void func_00043554(void *, int, void *, void *);
 extern "C" void func_00036C60(char *p);
 
 void func_00036C60(char *p) {
@@ -20,12 +20,11 @@ void func_00036C60(char *p) {
     *(int *)(p + 0x88) = 0;
     *(int *)(p + 0x8C) = 0;
     x = 0;
-    c_36C60(p + 0x90, 0, &x, y);
+    func_00043554(p + 0x90, 0, &x, y);
     *(int *)(p + 0xA0) = 0;
     *(int *)(p + 0xA4) = 0;
 }
 
-void c_422EC(void *, int, void *, void *) __asm__("func_00043554");
 extern "C" void func_000422EC(char *p);
 
 void func_000422EC(char *p) {
@@ -40,12 +39,11 @@ void func_000422EC(char *p) {
     *(int *)(p + 0x88) = 0;
     *(int *)(p + 0x8C) = 0;
     x = 0;
-    c_422EC(p + 0x90, 0, &x, y);
+    func_00043554(p + 0x90, 0, &x, y);
     *(int *)(p + 0xA0) = 0;
     *(int *)(p + 0xA4) = 0;
 }
 
-extern "C" void p42360_12F68(void *, int, int *, void *) __asm__("func_00043554");
 
 extern "C" void func_00042360(int *t, int x) {
     char al[16];
@@ -59,12 +57,11 @@ extern "C" void func_00042360(int *t, int x) {
     t[0x22] = 0;
     t[0x23] = 0;
     tmp = 0;
-    p42360_12F68(t + 0x24, 0, &tmp, al);
+    func_00043554(t + 0x24, 0, &tmp, al);
     t[0x28] = 0;
     t[0x29] = 0;
 }
 
-extern "C" void p423DC_12F68(void *, int, int *, void *) __asm__("func_00043554");
 
 extern "C" void func_000423DC(int *t, int x) {
     char al[16];
@@ -78,7 +75,7 @@ extern "C" void func_000423DC(int *t, int x) {
     t[0x22] = 0;
     t[0x23] = 0;
     tmp = 0;
-    p423DC_12F68(t + 0x24, 0, &tmp, al);
+    func_00043554(t + 0x24, 0, &tmp, al);
     t[0x28] = 0;
     t[0x29] = 0;
 }

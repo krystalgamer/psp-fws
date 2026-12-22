@@ -1120,13 +1120,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD40);
 
 #if FW_VERSION == 100
 extern "C" const Kf D_00126F10 = {3.0f};
-float sc_3A6B0(float) __asm__("func_0003AD40");
 
 extern "C" float func_0003AD94(float x) {
     if (x < 0.0f) x = -x;
     if (x < D_00126F10.v) {
-        float a = sc_3A6B0(x);
-        return a * sc_3A6B0(x / D_00126F10.v);
+        float a = func_0003AD40(x);
+        return a * func_0003AD40(x / D_00126F10.v);
     }
     return 0.0f;
 }
@@ -1410,7 +1409,6 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F60);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void h3F5(void) __asm__("func_0003AD94");
 extern const float D_00126F48;
 extern const float D_00126F4C;
 extern const float D_00126F50;
@@ -1426,7 +1424,7 @@ int func_0003BA5C(char *a0) {
     case 2: f = D_00126F4C; p = ((void(*)(void))func_0003AC50); break;
     case 3: f = D_00126F50; p = ((void(*)(void))func_0003ACB8); break;
     case 4: f = D_00126F48; p = ((void(*)(void))func_0003ABD0); break;
-    case 5: f = D_00126F54; p = h3F5; break;
+    case 5: f = D_00126F54; p = (void (*)(void))func_0003AD94; break;
     case 6: f = D_00126F50; p = ((void(*)(void))func_0003AE04); break;
     default: return 0;
     }

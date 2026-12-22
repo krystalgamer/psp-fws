@@ -869,7 +869,6 @@ struct V_4258 { void **d; int n; int cap; };
 struct It_4258 { void **p; It_4258(void **q) : p(q) {} It_4258(const It_4258 &o) : p(o.p) {}
     int operator-(const It_4258 &o) const { return p - o.p; }
     It_4258 operator+(int n) const { return It_4258(p + n); } };
-extern "C" void gr_4258(V_4258 *, int) __asm__("func_000C44C8");
 extern "C" It_4258 func_000C4258(V_4258 *a, const It_4258 &first, const It_4258 &last);
 extern "C" It_4258 func_000C4258(V_4258 *a, const It_4258 &first, const It_4258 &last) {
     typedef void *T;
@@ -885,7 +884,7 @@ extern "C" It_4258 func_000C4258(V_4258 *a, const It_4258 &first, const It_4258 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        gr_4258(a, a->cap - 10);
+        func_000C44C8((V_000C44C8 *)a, a->cap - 10);
     }
     return It_4258(a->d) + f;
 }
@@ -894,11 +893,10 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4258);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void g4344(V4344 *, int) __asm__("func_000C44C8");
 void func_000C4344(V4344 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        g4344(v, v->cap + 10);
+        func_000C44C8((V_000C44C8 *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1438,8 +1436,9 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
 
 #if FW_VERSION == 100
 struct VP000C5108 { s32 *data; s32 n; s32 cap; };
-void vp000C5108(VP000C5108 *, s32 *) __asm__("func_000C5108");
-void vp000C5108(VP000C5108 *v, s32 *x) {
+void func_000C5108(void *v_, void *x_) {
+    VP000C5108 *v = (VP000C5108 *)v_;
+    s32 *x = (s32 *)x_;
     s32 n = v->n;
     if (v->cap < n + 1) {
         func_000C517C(v, v->cap + 10);

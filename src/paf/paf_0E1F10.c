@@ -3,7 +3,6 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void func_000CA2D4_d(s32 arg0, u8 *arg1, u8 *arg2) __asm__("func_000CA2D4");
 extern u8 D_00178033, D_00178032;
 extern struct S6 D_0019DB70[];
 extern u16 D_001A0614[];
@@ -1114,7 +1113,7 @@ s16 func_000E5C34(s16 arg0, s16 arg1) {
         func_000E5BC8();
         break;
     case 1:
-        func_000CA2D4_d(D_00175E30 = (*(u16*)&D_00175E32), D_00177E32, D_00177E52);
+        func_000CA2D4(D_00175E30 = (*(u16*)&D_00175E32), D_00177E32, D_00177E52);
         D_00177E52[D_00175E30] = 0; break;
     case 2:
         func_000E6378();
@@ -2002,6 +2001,7 @@ void func_000E8784(u16 arg0) {
     }
     func_000E8800((u8)(arg0 >> 8), (u8)arg0, c, b, 0);
 }
+
 
 void func_000E8800_d(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) __asm__("func_000E8800");
 

@@ -68,9 +68,9 @@ void func_00010774(void *arg0) {
     func_00010790();
 }
 
-void func_000102CC() __asm__("func_000102CC");
+extern "C" void func_000102CC(s32 *a0);
 extern "C" void func_00010790(void);
-void func_00010790(void) { func_000102CC(); }
+void func_00010790(void) { ((void (*)(void))func_000102CC)(); }
 
 extern "C" void func_000102CC(s32 *a0) {
     s32 *n = (s32 *) func_00010364(a0);
@@ -959,9 +959,8 @@ void PSJSPageTable::PageCloseAll(paf::View *) {
     func_00010420((s32) this + 0xF0, (s32) &func_00012530, (s32) this, 0, 0, 0);
 }
 
-extern "C" void d117E0(paf::View *v, s32 a, s32 b, u8 f) __asm__("func_00012530");
 
-extern "C" void d117E0(paf::View *v, s32 a, s32 b, u8 f) {
+extern "C" void func_00012530(paf::View *v, s32 a, s32 b, u8 f) {
     if (f != 0) {
         PafDispatchLock lk;
         v->PageCloseAll();

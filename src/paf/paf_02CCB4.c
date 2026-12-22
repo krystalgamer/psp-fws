@@ -1072,13 +1072,13 @@ extern "C" unsigned short *func_00031F3C(const char *s) {
     return d;
 }
 
-extern "C" u8 *f_31FA4(u16 *s) __asm__("func_00031FA4");
 
-extern "C" u8 *f_31FA4(u16 *s) {
+extern "C" char *func_00031FA4(s32 s_) {
+    u16 *s = (u16 *)s_;
     s32 n = func_00031DB0(s) + 1;
     u8 *buf = (u8 *) PSJS_Malloc(n);
     for (s32 i = 0; i < n; i++) buf[i] = (u8) s[i];
-    return buf;
+    return (char *)buf;
 }
 
 
