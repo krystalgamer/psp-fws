@@ -9,7 +9,7 @@
 
 #if FW_VERSION == 100
 void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
-    func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
+    ((void (*)(s32, s32, s32)) func_00022760)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 
 extern "C" {

@@ -32,8 +32,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B90);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000225A8);
 
 #if FW_VERSION == 100
-extern "C" void func_00022760_v100(MsvQueOwner_18700 *, s32, s32, s32) __asm__("func_00022760");
-void func_00022760_v100(MsvQueOwner_18700 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_00022760(void *arg0_, s32 arg1, s32 arg2, s32 arg3) {
+    MsvQueOwner_18700 *arg0 = (MsvQueOwner_18700 *) arg0_;
     switch (arg2) {
     case 2:
         arg0->Post_00022B24(arg3);

@@ -86,9 +86,8 @@ extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
 }
 
 extern "C" s32 func_0003528C(void);
-s32 func_0003A460_d(void) __asm__("func_0003A460");
 
-s32 func_0003A460_d(void) {
+s32 func_0003A460(void) {
     s32 t = func_0003528C();
     if (t != 0) return t; return 0;
 }

@@ -772,9 +772,9 @@ extern "C" void func_0004CD70(H_0004CD70 *t) {
 
 struct N_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
 struct H_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
-extern "C" void func_0004CDAC_s92(H_0004CDAC *t) __asm__("func_0004CDAC");
 
-extern "C" void func_0004CDAC_s92(H_0004CDAC *t) {
+extern "C" void func_0004CDAC(void *t_) {
+    H_0004CDAC *t = (H_0004CDAC *) t_;
     N_0004CDAC *h = t->a;
     N_0004CDAC *n = h->b;
     while (n != h) {

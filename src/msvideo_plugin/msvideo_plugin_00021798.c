@@ -9,10 +9,8 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_00022218_a(void *) __asm__("func_00022218");
-
 Class_00064B30::~Class_00064B30() {
-    func_00022218_a(this);
+    func_00022218((s32) this);
 }
 
 #endif

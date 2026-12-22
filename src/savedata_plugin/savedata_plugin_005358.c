@@ -131,15 +131,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021E38);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021E48);
 
-extern "C" void a5AA8_57D4(void *, s32) __asm__("func_00005AA8");
-
 extern "C" void func_000057D4(void *arg0) {
     s32 *p = (s32 *)arg0;
     s32 *q = p + 1;
     if (q[1] != 0 && func_0000BC04((void *)p[0xD]) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
-        a5AA8_57D4(q, t);
+        ((void (*)(void *, s32)) func_00005AA8)(q, t);
         func_0000BDF0(p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
@@ -332,12 +330,11 @@ void func_00005EF8(s32 arg0) {
 }
 
 extern "C" void func_00003F78(void);
-extern "C" void c22488_5F3C(void *) __asm__("_ZN14Class_00022488C1Ev");
 
 extern "C" s32 func_00005F3C(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x10) < M2C_FIELD(arg0, s32 *, 0x3C)) {
         void *o = operator new(0xA44);
-        c22488_5F3C(o);
+        new (o) Class_00022488();
         if (o != 0) {
             return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00003F78);
         }

@@ -2423,9 +2423,9 @@ extern "C" void i4_51128(void *arg0) {
 
 struct N_00051184 { N_00051184 *a; N_00051184 *b; };
 struct H_00051184 { N_00051184 *a; N_00051184 *b; };
-extern "C" void func_00051184_s92(H_00051184 *t) __asm__("func_00051184");
 
-extern "C" void func_00051184_s92(H_00051184 *t) {
+extern "C" void func_00051184(s32 t_) {
+    H_00051184 *t = (H_00051184 *) t_;
     N_00051184 *h = t->a;
     N_00051184 *n = h->b;
     while (n != h) {
