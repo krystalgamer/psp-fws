@@ -215,10 +215,10 @@ u32 func_00002D4C(void *arg0) {
     u32 temp_a1;
     u32 var_a2;
 
-    temp_a1 = M2C_FIELD(arg0, u32 *, 0x3C);
+    temp_a1 = ((SceAtracCtx *)arg0)->curSize;
     var_a2 = -2U;
-    if (temp_a1 < (u32) (M2C_FIELD(arg0, s32 *, 0x30) - M2C_FIELD(arg0, s32 *, 0x28))) {
-        var_a2 = temp_a1 / (u32) M2C_FIELD(arg0, u32 *, 8);
+    if (temp_a1 < (u32) ((s32)((SceAtracCtx *)arg0)->endSample - (s32)((SceAtracCtx *)arg0)->decodePos)) {
+        var_a2 = temp_a1 / (u32) ((SceAtracCtx *)arg0)->frameSize;
     }
     return var_a2;
 }
@@ -229,11 +229,11 @@ s32 func_00002D84(s32 arg0) {
     u32 temp_a3;
 
     var_s2 = func_00002E3C(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x24) >= 0) {
-        temp_v0 = func_000020B4(arg0, M2C_FIELD(arg0, s32 *, 0x1C));
-        temp_a3 = M2C_FIELD(arg0, s32 *, 0x28) + M2C_FIELD(arg0, s32 *, 0x3C);
+    if (((SceAtracCtx *)arg0)->loopCount >= 0) {
+        temp_v0 = func_000020B4(arg0, (s32)((SceAtracCtx *)arg0)->loopEnd);
+        temp_a3 = (s32)((SceAtracCtx *)arg0)->decodePos + (s32)((SceAtracCtx *)arg0)->curSize;
         if (temp_a3 >= (u32) (temp_v0 + 1)) {
-            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044(arg0, M2C_FIELD(arg0, s32 *, 0x18))) + 1)) >= M2C_FIELD(arg0, s32 *, 0x24)) ? -3 : var_s2;
+            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044(arg0, ((SceAtracCtx *)arg0)->loopStart)) + 1)) >= ((SceAtracCtx *)arg0)->loopCount) ? -3 : var_s2;
         }
     }
     return var_s2;
@@ -340,8 +340,8 @@ s32 func_000030A8(void *arg0) {
     u32 temp_a0;
     u32 temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x28) + M2C_FIELD(arg0, s32 *, 0x3C);
-    temp_a0 = M2C_FIELD(arg0, u32 *, 0x30);
+    temp_a1 = (s32)((SceAtracCtx *)arg0)->decodePos + (s32)((SceAtracCtx *)arg0)->curSize;
+    temp_a0 = ((SceAtracCtx *)arg0)->endSample;
     var_a2 = 0;
     if (temp_a1 < temp_a0) {
         var_a2 = temp_a0 - temp_a1;
