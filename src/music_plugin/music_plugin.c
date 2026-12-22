@@ -3468,7 +3468,8 @@ Class_0005CE78::~Class_0005CE78() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_000191EC(MusicMainObj *arg0) {
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    MusicFlags *f = (MusicFlags *)arg0;
+    f->unk04 = 0;
     arg0->unk08 = 0;
     arg0->unk0C = 0;
     arg0->unk10 = 0;
@@ -3481,7 +3482,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000191EC);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00019200(MusicMainObj *arg0) {
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    MusicFlags *f = (MusicFlags *)arg0;
+    f->unk04 = 0;
     arg0->unk08 = 0;
     arg0->unk0C = 0;
     arg0->unk10 = 0;
@@ -3587,7 +3589,8 @@ s32 func_000197C8(s32 *arg0, s32 arg1) {
 }
 
 s32 func_00019800(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x80C);
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    return obj->unk80C;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019808);
@@ -3841,7 +3844,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001A428);
 
 #if FW_VERSION == 103 || FW_VERSION == 152
 s32 func_0001A428(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x60 + LAYOUT_152_P4));
+    MusicBoxCounts *b = (MusicBoxCounts *)arg0;
+    return b->countA;
 }
 #endif
 
@@ -3867,7 +3871,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001A468);
 
 #if FW_VERSION == 103 || FW_VERSION == 152
 s32 func_0001A468(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x70 + LAYOUT_152_P4));
+    MusicBoxCounts *b = (MusicBoxCounts *)arg0;
+    return b->countB;
 }
 #endif
 
@@ -3881,7 +3886,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001A4CC);
 
 #if FW_VERSION == 103 || FW_VERSION == 152
 s32 func_0001A4CC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x60 + LAYOUT_152_P4)) + M2C_FIELD(arg0, s32 *, (0x70 + LAYOUT_152_P4));
+    MusicBoxCounts *b = (MusicBoxCounts *)arg0;
+    return b->countA + b->countB;
 }
 #endif
 
@@ -3929,7 +3935,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001B44C);
 
 #if FW_VERSION == 103
 u32 func_0001AA60(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 124) != 0;
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    return obj->unk7C != 0;
 }
 #endif
 

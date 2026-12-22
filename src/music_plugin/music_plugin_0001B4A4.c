@@ -22,10 +22,11 @@ void func_0001B4A4(MusicMainObj *arg0, s32 arg1) {
 }
 
 void func_0001B518(void *arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     void *temp_s1;
 
     ((MusicMainObj *)arg0)->unk00 = (s32)&D_0005CFA0;
-    M2C_FIELD(arg0, s32 *, 0x408) = 0;
+    obj->unk408 = 0;
     temp_s1 = arg0 + 4;
     sce_paf_private_memset(temp_s1, 0, 0x401);
     if (arg1 != 0) {

@@ -1934,12 +1934,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041A1C);
 
 void func_00041A60(MusicMainObj *arg0) {
     arg0->unk00 = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    MusicFlags *f = (MusicFlags *)arg0;
+    f->unk04 = 0;
 }
 
 void func_00041A6C(void *arg0) {
     ((MusicMainObj *)arg0)->unk00 = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    MusicFlags *f = (MusicFlags *)arg0;
+    f->unk04 = 0;
 }
 
 void func_00041A78(void) {
@@ -1972,15 +1974,18 @@ s32 func_00041BDC(s32 arg0) {
 }
 
 s32 func_00041C04(void *arg0) {
-    return (((MusicFlags *)arg0)->unk04 << 8) | M2C_FIELD(arg0, u8 *, 5);
+    MusicFlags *f = (MusicFlags *)arg0;
+    return (f->unk04 << 8) | f->unk05;
 }
 
 s32 func_00041C18(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 6) << 8) | M2C_FIELD(arg0, u8 *, 7);
+    MusicFlags *f = (MusicFlags *)arg0;
+    return (f->unk06 << 8) | f->unk07;
 }
 
 s32 func_00041C2C(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 8) << 8) | M2C_FIELD(arg0, u8 *, 9);
+    MusicFlags *f = (MusicFlags *)arg0;
+    return (f->unk08 << 8) | f->unk09;
 }
 
 void func_00041C40(s32 arg0) {
@@ -2010,6 +2015,7 @@ void func_00041CCC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041CE8);
 
 u8 func_00041D4C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 26);
+    MusicFlags *f = (MusicFlags *)arg0;
+    return f->unk1A;
 }
 #endif
