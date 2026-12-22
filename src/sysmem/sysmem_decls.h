@@ -526,7 +526,7 @@ u32 func_00003FBC(SceUID id);
 s32 func_000041A8(SceSysmemLowheap *lowh, void *addr);
 void func_00004238(s32 arg0, s32 arg1);
 s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_0000435C(void *lowheap);
+s32 func_0000435C(SceSysmemObj *lowheap);
 void func_0000437C(void);
 void func_000043DC(void);
 s32 func_000044C0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
@@ -534,7 +534,7 @@ s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00004788(SceSysmemUidCB *arg0, SceSysmemUidCB *arg1, s32 arg2, s32 arg3);
-s32 func_000048E0(void *arg0);
+s32 func_000048E0(SceSysmemObj *arg0);
 void func_000049E0(SceSysmemLowheap *lowh, u32 size);
 s32 func_00004A38(SceSysmemLowheap *lowh);
 s32 func_00004A60(struct Unk_func_00004A60_0 *arg0);

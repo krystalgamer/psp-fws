@@ -16,8 +16,8 @@ static inline void protectionAssert(s32 ok, const char *file, const char *func, 
 }
 
 #if FW_VERSION == 100
-s32 func_0000435C(void *arg0) {
-    return ((((u32) (((SceSysmemObj *)arg0)->unk4 - 0x10) >> 3) - ((SceSysmemObj *)arg0)->unk8) * 8) - 8;
+s32 func_0000435C(SceSysmemObj *arg0) {
+    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
 }
 
 void func_0000437C(void) {

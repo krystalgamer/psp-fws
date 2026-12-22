@@ -2980,8 +2980,8 @@ s32 func_00004A38(SceSysmemLowheap *lowh) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000048E0(void *arg0) {
-    return ((((u32) (((SceSysmemObj *)arg0)->unk4 - 0x10) >> 3) - ((SceSysmemObj *)arg0)->unk8) * 8) - 8;
+s32 func_000048E0(SceSysmemObj *arg0) {
+    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
 }
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemset);
@@ -3150,8 +3150,8 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetDdrMemoryProtection);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000435C(void *arg0) {
-    return ((((u32) (((SceSysmemObj *)arg0)->unk4 - 0x10) >> 3) - ((SceSysmemObj *)arg0)->unk8) * 8) - 8;
+s32 func_0000435C(SceSysmemObj *arg0) {
+    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
 }
 
 void func_0000437C(void) {

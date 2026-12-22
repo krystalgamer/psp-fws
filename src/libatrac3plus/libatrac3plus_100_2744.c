@@ -91,8 +91,7 @@ void func_00002918(AtracInfo *info)
     }
 }
 
-void func_000029CC(void *arg0)
-{
+void func_000029CC(SceAtracCtx *arg0) {
     AtracInfo *info = (AtracInfo *)arg0;
     unsigned int sz = info->sampleSize;
 
@@ -211,14 +210,14 @@ unsigned int func_00002CE0(AtracInfo *info)
 	return a;
 }
 
-u32 func_00002D4C(void *arg0) {
+u32 func_00002D4C(SceAtracCtx *arg0) {
     u32 temp_a1;
     u32 var_a2;
 
-    temp_a1 = ((SceAtracCtx *)arg0)->curSize;
+    temp_a1 = arg0->curSize;
     var_a2 = -2U;
-    if (temp_a1 < (u32) ((s32)((SceAtracCtx *)arg0)->endSample - (s32)((SceAtracCtx *)arg0)->decodePos)) {
-        var_a2 = temp_a1 / (u32) ((SceAtracCtx *)arg0)->frameSize;
+    if (temp_a1 < (u32) ((s32)arg0->endSample - (s32)arg0->decodePos)) {
+        var_a2 = temp_a1 / (u32) arg0->frameSize;
     }
     return var_a2;
 }
@@ -335,13 +334,13 @@ s32 func_0000302C(s32 arg0)
 	return ret;
 }
 
-s32 func_000030A8(void *arg0) {
+s32 func_000030A8(SceAtracCtx *arg0) {
     s32 var_a2;
     u32 temp_a0;
     u32 temp_a1;
 
-    temp_a1 = (s32)((SceAtracCtx *)arg0)->decodePos + (s32)((SceAtracCtx *)arg0)->curSize;
-    temp_a0 = ((SceAtracCtx *)arg0)->endSample;
+    temp_a1 = (s32)arg0->decodePos + (s32)arg0->curSize;
+    temp_a0 = arg0->endSample;
     var_a2 = 0;
     if (temp_a1 < temp_a0) {
         var_a2 = temp_a0 - temp_a1;

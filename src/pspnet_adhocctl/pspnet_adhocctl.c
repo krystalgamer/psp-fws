@@ -1982,11 +1982,11 @@ s32 _sce_pspnet_adhocctl_get_state(s32 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000022A4(void *arg0) {
-    ((AdhocctlQuad *)arg0)->w[0] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6DC);
-    ((AdhocctlQuad *)arg0)->w[1] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E0);
-    ((AdhocctlQuad *)arg0)->w[2] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E4);
-    ((AdhocctlQuad *)arg0)->w[3] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E8);
+s32 func_000022A4(AdhocctlQuad *arg0) {
+    arg0->w[0] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6DC);
+    arg0->w[1] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E0);
+    arg0->w[2] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E4);
+    arg0->w[3] = (s32) M2C_VFIELD(&D_00005BE4, s32, 0x6E8);
     return 0;
 }
 #endif
@@ -1996,11 +1996,11 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000022A4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000022A4(void *arg0) {
-    ((AdhocctlQuad *)arg0)->w[0] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D4);
-    ((AdhocctlQuad *)arg0)->w[1] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D8);
-    ((AdhocctlQuad *)arg0)->w[2] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6DC);
-    ((AdhocctlQuad *)arg0)->w[3] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6E0);
+s32 func_000022A4(AdhocctlQuad *arg0) {
+    arg0->w[0] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D4);
+    arg0->w[1] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6D8);
+    arg0->w[2] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6DC);
+    arg0->w[3] = (s32) M2C_VFIELD(&D_000063F4, s32, 0x6E0);
     return 0;
 }
 #endif

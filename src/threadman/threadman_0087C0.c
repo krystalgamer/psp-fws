@@ -9,9 +9,9 @@
 #include "threadman_inline.h"
 
 #if FW_VERSION == 100
-s32 func_000087C0(void *arg0) {
+s32 func_000087C0(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_000087E8(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -427,9 +427,9 @@ s32 sceKernelReferVplStatus(SceUID vplid, SceKernelVplInfo *info) {
     return 0;
 }
 
-s32 func_00009874(void *arg0) {
+s32 func_00009874(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000989C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -734,9 +734,9 @@ s32 func_0000BBD0(s32 *fpl) {
     return ret;
 }
 
-s32 func_0000A8A8(void *arg0) {
+s32 func_0000A8A8(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -2036,9 +2036,9 @@ s32 sceKernelReferVTimerStatus(SceUID uid, SceKernelVTimerInfo *info) {
     return 0;
 }
 
-s32 func_0000DDDC(void *arg0) {
+s32 func_0000DDDC(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DE04(void) {
@@ -2046,9 +2046,9 @@ s32 func_0000DE04(void) {
     return 0;
 }
 
-s32 func_0000DE24(void *arg0) {
+s32 func_0000DE24(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DE4C(void) {
@@ -2056,9 +2056,9 @@ s32 func_0000DE4C(void) {
     return 0;
 }
 
-s32 func_0000DE6C(void *arg0) {
+s32 func_0000DE6C(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DE94(void) {
@@ -2066,7 +2066,7 @@ s32 func_0000DE94(void) {
     return 0;
 }
 
-s32 func_0000E674(void *arg0, void *arg1) {
+s32 func_0000E674(SceSysmemUidCB *arg0, void * arg1) {
     void *temp_v1;
 
     sceKernelCallUIDObjCommonFunction();
@@ -2074,7 +2074,7 @@ s32 func_0000E674(void *arg0, void *arg1) {
     t->unk10 = 0;
     t->prev = t;
     t->next = t;
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DF00(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {

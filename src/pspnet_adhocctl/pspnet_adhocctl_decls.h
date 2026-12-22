@@ -268,7 +268,7 @@ s32 func_00001BD4(s32, s32, s32, s32);
 void func_00002014(struct Unk_func_00002014_0 *arg0);
 s32 func_00002068(s32, s32, s32, s32);
 void func_00002280(s32 arg0, s32 arg1);
-s32 func_000022A4(void *arg0);
+s32 func_000022A4(AdhocctlQuad *arg0);
 s32 func_000022D4(void *arg0);
 s32 func_000023B4(s32 *arg0);
 s32 func_00002650(void *arg0);

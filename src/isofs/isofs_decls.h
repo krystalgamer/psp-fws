@@ -417,7 +417,7 @@ s32 func_00000DA8(IsofsFile *file);
 s32 func_00000DB4(const char *umdId, u32 lbn, u32 size);
 s32 func_00000E6C(void);
 s32 func_00000EBC(IsofsFdw *fdw, u32 idx, s32 filesCount);
-s32 func_00001A4C(void *arg0);
+s32 func_00001A4C(SceIsofsMgr *arg0);
 s32 func_00001B0C(const char *path, s32 flag);
 IsofsFile *func_00001BBC(IsofsUnit *unit, u32 lbn, s32 *outRet);
 s32 func_00001C5C(const char *path);
@@ -448,7 +448,7 @@ u16 func_00005048(void);
 u8 func_00005054(void);
 u8 func_00005060(void);
 s32 func_0000506C(u32 arg0);
-void func_000050CC(void *arg0);
+void func_000050CC(SceIsofsMgr *arg0);
 s32 func_000054D4(s32 arg0);
 #if FW_VERSION >= 280
 s32 func_00005908(void *arg0);

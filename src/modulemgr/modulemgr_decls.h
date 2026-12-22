@@ -394,7 +394,7 @@ s32 func_00004A7C(SceModule *mod, SceResidentLibraryEntryTable *ent);
 s32 func_00004BA4(s32);
 s32 func_0000552C(s32);
 #if FW_VERSION == 352
-s32 func_0000631C(void *arg0);
+s32 func_0000631C(SceModLoadCtx *arg0);
 #endif
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);

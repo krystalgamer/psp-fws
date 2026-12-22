@@ -468,7 +468,7 @@ s32 func_0000299C(SceMSstorDev *dev, s32 block, void *arg2);
 u32 func_00003130(SceMSstorDev *dev);
 s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg);
 u32 func_00003298(SceMSstorDev *dev);
-s32 func_000034CC(void *arg0, s32 arg1, s32 *arg2);
+s32 func_000034CC(MsstorDev *arg0, s32 arg1, s32 * arg2);
 s32 func_0000366C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra);
 s32 func_00003BD4(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3);
 s32 func_00003C2C(SceMSstorDev *dev);

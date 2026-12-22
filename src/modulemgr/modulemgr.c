@@ -891,14 +891,14 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000051E4);
 #endif
 
 #if FW_VERSION >= 350
-s32 func_0000631C(void *arg0) {
+s32 func_0000631C(SceModLoadCtx *arg0) {
     s32 temp_v0;
     u32 temp_s1;
     u32 var_s0;
 
-    temp_v0 = ((SceModLoadCtx *)arg0)->entSize;
+    temp_v0 = arg0->entSize;
     if (temp_v0 != 0) {
-        var_s0 = ((SceModLoadCtx *)arg0)->entTop;
+        var_s0 = arg0->entTop;
         temp_s1 = var_s0 + temp_v0;
         if (var_s0 < temp_s1) {
             do {

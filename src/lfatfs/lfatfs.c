@@ -2492,7 +2492,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", UFatDopen);
 #endif
 
 #if FW_VERSION == 100
-s32 UFatDclose(void *arg0) {
+s32 UFatDclose(UFatIob *arg0) {
     s32 ret;
     SceUID sema;
     s32 r;
@@ -2508,7 +2508,7 @@ s32 UFatDclose(void *arg0) {
         r = 0x80010005;
     } else {
         func_00008914();
-        node = (UFatNode *)((UFatIob *)arg0)->priv;
+        node = (UFatNode *)arg0->priv;
         if (node != NULL) {
             next = node->next;
             prev = node->prev;
@@ -2538,7 +2538,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", UFatDclose);
 #endif
 
 #if FW_VERSION == 271
-s32 UFatDclose(void *arg0) {
+s32 UFatDclose(UFatIob *arg0) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v0;
@@ -2553,7 +2553,7 @@ s32 UFatDclose(void *arg0) {
         var_v0 = 0x80010005;
     } else {
         func_00009150();
-        func_000019B4(((UFatIob *)arg0)->priv);
+        func_000019B4(arg0->priv);
         func_00009150();
         sceKernelSignalSema(D_0000EC14, 1);
         sceKernelPowerUnlock(0);
@@ -2564,7 +2564,7 @@ s32 UFatDclose(void *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-s32 UFatDclose(void *arg0) {
+s32 UFatDclose(UFatIob *arg0) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v0;
@@ -2579,7 +2579,7 @@ s32 UFatDclose(void *arg0) {
         var_v0 = 0x80010005;
     } else {
         func_00009150();
-        func_000019B4(((UFatIob *)arg0)->priv);
+        func_000019B4(arg0->priv);
         func_00009150();
         sceKernelSignalSema(D_0000EC14, 1);
         sceKernelPowerUnlock(0);
@@ -2590,7 +2590,7 @@ s32 UFatDclose(void *arg0) {
 #endif
 
 #if FW_VERSION == 201
-s32 UFatDclose(void *arg0) {
+s32 UFatDclose(UFatIob *arg0) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v0;
@@ -2605,7 +2605,7 @@ s32 UFatDclose(void *arg0) {
         var_v0 = 0x80010005;
     } else {
         func_00009150();
-        func_000019B4(((UFatIob *)arg0)->priv);
+        func_000019B4(arg0->priv);
         func_00009150();
         sceKernelSignalSema(D_0000E554, 1);
         sceKernelPowerUnlock(0);
@@ -2616,7 +2616,7 @@ s32 UFatDclose(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 UFatDclose(void *arg0) {
+s32 UFatDclose(UFatIob *arg0) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v0;
@@ -2636,7 +2636,7 @@ s32 UFatDclose(void *arg0) {
         var_v0 = 0x80010005;
     } else {
         func_00009150();
-        temp_a0 = ((UFatIob *)arg0)->priv;
+        temp_a0 = arg0->priv;
         if (temp_a0 != NULL) {
             temp_a3 = M2C_FIELD(temp_a0, void **, 8);
             temp_a1 = M2C_FIELD(temp_a0, void **, 0);
@@ -3808,28 +3808,28 @@ s32 func_000035AC(SceIoIob *iob, s32 arg1, s32 cmd) {
 #endif
 
 #if FW_VERSION < 282
-void func_00002D98(void *arg0) {
-    func_00003214(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2, ((UFatKstackArgs *)arg0)->a3);
+void func_00002D98(UFatKstackArgs *arg0) {
+    func_00003214(arg0->a0, arg0->a1, arg0->a2, arg0->a3);
 }
 
 void func_00002DC4(s32 arg0) {
     func_0000362C(arg0);
 }
 
-void func_00002DE0(void *arg0) {
-    func_0000168C((s32)((UFatIob *)((UFatKstackArgs *)arg0)->a0)->priv, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2, 0);
+void func_00002DE0(UFatKstackArgs *arg0) {
+    func_0000168C((s32)((UFatIob *)arg0->a0)->priv, arg0->a1, arg0->a2, 0);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00002E0C(void *arg0) {
-    func_00004458(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2);
+void func_00002E0C(UFatKstackArgs *arg0) {
+    func_00004458(arg0->a0, arg0->a1, arg0->a2);
 }
 #endif
 
 #if FW_VERSION < 150
-void func_00002E0C(void *arg0) {
-    func_0000372C_v100(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2);
+void func_00002E0C(UFatKstackArgs *arg0) {
+    func_0000372C_v100(arg0->a0, arg0->a1, arg0->a2);
 }
 #endif
 
@@ -3864,28 +3864,28 @@ void func_00003B70(s32 *args) {
 }
 
 #if FW_VERSION < 282
-void func_00002E88(void *arg0) {
-    func_00003AD8(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2);
+void func_00002E88(UFatKstackArgs *arg0) {
+    func_00003AD8(arg0->a0, arg0->a1, arg0->a2);
 }
 
-void func_00002EB0(void *arg0) {
-    func_00003F94(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1);
+void func_00002EB0(UFatKstackArgs *arg0) {
+    func_00003F94(arg0->a0, arg0->a1);
 }
 
-void func_00002ED0(void *arg0) {
-    ufat_dopen(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1);
+void func_00002ED0(UFatKstackArgs *arg0) {
+    ufat_dopen(arg0->a0, arg0->a1);
 }
 
-void func_00002EF0(void *arg0) {
-    func_00004398(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1);
+void func_00002EF0(UFatKstackArgs *arg0) {
+    func_00004398(arg0->a0, arg0->a1);
 }
 
-void func_00002F10(void *arg0) {
-    func_00004510(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2);
+void func_00002F10(UFatKstackArgs *arg0) {
+    func_00004510(arg0->a0, arg0->a1, arg0->a2);
 }
 
-void func_00002F38(void *arg0) {
-    func_0000464C(((UFatKstackArgs *)arg0)->a0, ((UFatKstackArgs *)arg0)->a1, ((UFatKstackArgs *)arg0)->a2, ((UFatKstackArgs *)arg0)->a3);
+void func_00002F38(UFatKstackArgs *arg0) {
+    func_0000464C(arg0->a0, arg0->a1, arg0->a2, arg0->a3);
 }
 #else
 void func_00003B90(struct Unk_func_00003B90_0 *arg0) {
@@ -6233,22 +6233,22 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008128);
 #endif
 
 #if FW_VERSION >= 310
-void func_000081AC(void *arg0) {
-    ((LFlashSpare *)arg0)->bA = (u8) (((LFlashSpare *)arg0)->bA | ~0x7F);
+void func_000081AC(LFlashSpare *arg0) {
+    arg0->bA = (u8) (arg0->bA | ~0x7F);
 }
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_000081C0);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_000081D4);
 
-void func_000081E8(void *arg0) {
-    ((LFlashSpare *)arg0)->bB = -1;
+void func_000081E8(LFlashSpare *arg0) {
+    arg0->bB = -1;
 }
 #endif
 
 #if FW_VERSION < 282
-s32 func_00007F58(void *arg0) {
-    return (((LFlashSpare *)arg0)->b2 << 8) | ((LFlashSpare *)arg0)->b3;
+s32 func_00007F58(LFlashSpare *arg0) {
+    return (arg0->b2 << 8) | arg0->b3;
 }
 #endif
 
@@ -6492,11 +6492,11 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008A68);
 #endif
 
 #if FW_VERSION >= 310
-void func_000085D8(void *arg0, s32 arg1, void *arg2) {
+void func_000085D8(LFlashCache *arg0, s32 arg1, void * arg2) {
     u32 temp_a5;
 
-    temp_a5 = ((LFlashCache *)arg0)->pageSize;
-    memcpy(((LFlashCache *)arg0)->buf + (arg1 * temp_a5), arg2, temp_a5);
+    temp_a5 = arg0->pageSize;
+    memcpy(arg0->buf + (arg1 * temp_a5), arg2, temp_a5);
 }
 #endif
 
@@ -7974,40 +7974,40 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000A520);
 #endif
 
 #if FW_VERSION >= 310
-void func_0000A098(void *arg0) {
+void func_0000A098(LFlashCache *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((LFlashCache *)arg0)->unk244;
+    temp_v1 = arg0->unk244;
     if (temp_v1 == 0) {
 
     } else if (sceKernelDeleteFpl(temp_v1) >= 0) {
-        ((LFlashCache *)arg0)->unk244 = 0;
+        arg0->unk244 = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 300
-void func_0000A4E4(void *arg0) {
+void func_0000A4E4(LFlashCache *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((LFlashCache *)arg0)->unk24C;
+    temp_v1 = arg0->unk24C;
     if (temp_v1 == 0) {
 
     } else if (sceKernelDeleteFpl(temp_v1) >= 0) {
-        ((LFlashCache *)arg0)->unk24C = 0;
+        arg0->unk24C = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
-void func_0000A528(void *arg0) {
+void func_0000A528(LFlashCache *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((LFlashCache *)arg0)->unk254;
+    temp_v1 = arg0->unk254;
     if (temp_v1 == 0) {
 
     } else if (sceKernelDeleteFpl(temp_v1) >= 0) {
-        ((LFlashCache *)arg0)->unk254 = 0;
+        arg0->unk254 = 0;
     }
 }
 #endif
@@ -9030,13 +9030,13 @@ s32 df_dopen(SceIoIob *iob, char *name) {
 
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D084);
 
-s32 df_dclose(void *arg0) {
-    Kprintf(D_0000D084, "df_dclose", **((UFatIob *)arg0)->dev);
+s32 df_dclose(UFatIob *arg0) {
+    Kprintf(D_0000D084, "df_dclose", **arg0->dev);
     return LFATFS_ENOTSUP;
 }
 
-s32 df_dread(void *arg0) {
-    Kprintf(D_0000D084, "df_dread", **((UFatIob *)arg0)->dev);
+s32 df_dread(UFatIob *arg0) {
+    Kprintf(D_0000D084, "df_dread", **arg0->dev);
     return LFATFS_ENOTSUP;
 }
 
@@ -9479,27 +9479,27 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000B87C);
 #endif
 
 #if FW_VERSION >= 310
-void func_0000B9D4(void *arg0) {
+void func_0000B9D4(LFlashCache *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((LFlashCache *)arg0)->unk248;
+    temp_v1 = arg0->unk248;
     if (temp_v1 == 0) {
 
     } else if (sceKernelDeleteFpl(temp_v1) >= 0) {
-        ((LFlashCache *)arg0)->unk248 = 0;
+        arg0->unk248 = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
-void func_0000B9D4(void *arg0) {
+void func_0000B9D4(LFlashCache *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((LFlashCache *)arg0)->unk250;
+    temp_v1 = arg0->unk250;
     if (temp_v1 == 0) {
 
     } else if (sceKernelDeleteFpl(temp_v1) >= 0) {
-        ((LFlashCache *)arg0)->unk250 = 0;
+        arg0->unk250 = 0;
     }
 }
 #endif
