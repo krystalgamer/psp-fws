@@ -104,7 +104,7 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
-    u8 unk0[0x20];
+    u8 unk0[8];
 };
 
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
@@ -126,6 +126,7 @@ public:
     u8 unk0[0x14];
     CMsgQue que;
     CMutex mutex;
+    u8 pad4C[0x18];
     s32 unk64;
 };
 

@@ -184,7 +184,7 @@ struct Obj2715C {
     s32 p40;
     s32 p44;
     u8 pad48[0x10];
-    u8 mtx58[8];
+    CMutex mtx58;
     volatile s32 st60;
     u8 pad64[0x14];
     volatile u8 b78;
@@ -198,7 +198,7 @@ struct Obj2715C {
     volatile s32 wC8;
 };
 extern "C" s32 func_0002715C(Obj2715C *o, u8 flag) {
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     o->st60 = 3;
     o->b82 = flag;
     o->b78 = 0;
@@ -208,7 +208,7 @@ extern "C" s32 func_0002715C(Obj2715C *o, u8 flag) {
     ((MsvQueOwner_18700 *)o->p40)->Post_0002281C();
     sce_paf_private_memset(o->z88, 0, 8);
     sce_paf_private_memset(o->z90, 0, 0x38);
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return 0;
 }
 #else
@@ -320,7 +320,7 @@ struct Obj1FD6C {
     u8 pad00[0x44];
     s32 m44;
     u8 pad48[0x10];
-    u8 mtx58[8];
+    CMutex mtx58;
     volatile s32 m60;
     u8 pad64[0xC];
     volatile s32 m70;
@@ -338,7 +338,7 @@ struct Obj1FD6C {
 };
 extern "C" s32 func_0001FD6C(Obj1FD6C *o) {
     s32 r = 0;
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     if (o->mE5 != 0) {
         r = 2;
     } else {
@@ -354,7 +354,7 @@ extern "C" s32 func_0001FD6C(Obj1FD6C *o) {
         }
         o->m60 = 2;
     }
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return r;
 }
 #else
@@ -364,7 +364,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FD6C);
 #if FW_VERSION == 100
 extern "C" s32 func_0001FE14(Obj1FD6C *o) {
     s32 r = 0;
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     if (o->mE5 != 0) {
         r = 2;
     } else {
@@ -386,7 +386,7 @@ extern "C" s32 func_0001FE14(Obj1FD6C *o) {
             goto z;
         }
     }
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return r;
 }
 #else
@@ -396,7 +396,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FE14);
 #if FW_VERSION == 100
 extern "C" s32 func_0001FEC4(Obj1FD6C *o, u8 flag) {
     s32 r = 0;
-    ((CMutex *)o->mtx58)->Lock();
+    o->mtx58.Lock();
     if (o->mE5 != 0 && flag == 0) {
         r = 2;
     } else if (o->mE5 != 0 && flag != 0) {
@@ -416,7 +416,7 @@ extern "C" s32 func_0001FEC4(Obj1FD6C *o, u8 flag) {
             break;
         }
     }
-    ((CMutex *)o->mtx58)->Unlock();
+    o->mtx58.Unlock();
     return r;
 }
 #else
