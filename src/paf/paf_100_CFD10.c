@@ -680,8 +680,7 @@ struct PafDeque_D0EF0 {
     PafDequeElem_D0EF0 **blocks;
 };
 
-extern "C" void func_000D0EF0(void *arg0) {
-    PafDeque_D0EF0 *self = (PafDeque_D0EF0 *) arg0;
+extern "C" void func_000D0EF0(PafDeque_D0EF0 *self) {
     for (u32 i = 0; i < self->numBlocks; i++) {
         delete[] self->blocks[i];
     }

@@ -2133,8 +2133,8 @@ s32 func_000FB354(u8 *arg0, s16 arg1, s16 arg2) {
     return 0;
 }
 
-s32 func_000FB448(s32 arg0, s16 arg1, s16 *arg2) {
-    u8 *p = (u8 *) arg0;
+s32 func_000FB448(u8 *arg0, s16 arg1, s16 *arg2) {
+    u8 *p = arg0;
 
     if (arg1 > 0x32) {
         *arg2 = 0x32;
@@ -2154,7 +2154,7 @@ s32 func_000FB448(s32 arg0, s16 arg1, s16 *arg2) {
     } while (--arg1 > 0);
     return 0;
 found:
-    *arg2 = (s16) ((s32) p - arg0 - 1);
+    *arg2 = (s16) (p - arg0 - 1);
     return 1;
 }
 

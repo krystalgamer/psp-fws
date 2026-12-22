@@ -9930,7 +9930,7 @@ void func_000CD528(struct Unk_func_000CD528_0 *arg0);
 void func_000CD538(struct Unk_func_000CD538_0 *arg0, s32 arg1);
 void func_000CD6A0(u32 arg0, u8 *arg1);
 s32 func_000CD848(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_000CD8B4(void *arg0);
+s32 func_000CD8B4(struct PafImeEngine *arg0);
 s32 func_000CD96C(s32, s32);
 s32 func_000CD978(void *arg0, s16 arg1);
 void func_000CDBF8(void *, int);
@@ -10762,7 +10762,7 @@ void func_000FB22C(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
 s32 func_000FB2DC(s8 arg0);
 s32 func_000FB354(u8 *arg0, s16 arg1, s16 arg2);
-s32 func_000FB448(s32 arg0, s16 arg1, s16 *arg2);
+s32 func_000FB448(u8 *arg0, s16 arg1, s16 *arg2);
 s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2);
 s32 func_000FB634(u8 arg0);
 s32 func_000FB71C(s32 arg0, s32 arg1, s32 *arg2);
@@ -11472,7 +11472,7 @@ s32 func_00124830(char *, char *);
 #else
 M2C_UNK func_00124830(s32);
 #endif
-s32 func_00124B74(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00124B74(struct PafImeEngine *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00124BD8(void);
 s32 func_00124BE0(struct Unk_func_00124BE0_0 *arg0);
 s32 func_00124CA4(struct Unk_func_00124CA4_0 *arg0, s16 arg1);

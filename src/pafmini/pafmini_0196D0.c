@@ -1945,12 +1945,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C6D0);
 #endif
 
 #if FW_VERSION < 201
-void func_0003C95C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct PafFileStream *fs = (struct PafFileStream *) arg0;
+void func_0003C95C(struct PafFileStream *fs, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v1;
 
     fs->vtable = &D_000FF7E8;
-    temp_v1 = arg0 + 4;
+    temp_v1 = (u8 *) fs + 4;
     fs->strBuf = &D_000E6030;
     ((struct PafStreamObj *) temp_v1)->unk4 = 0;
     func_00002F1C((s32) temp_v1, arg1);
@@ -2083,12 +2082,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A6D0);
 #endif
 
 #if FW_VERSION < 201
-void func_0003C9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct PafFileStream *fs = (struct PafFileStream *) arg0;
+void func_0003C9C8(struct PafFileStream *fs, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v1;
 
     fs->vtable = &D_000FF7E8;
-    temp_v1 = arg0 + 4;
+    temp_v1 = (u8 *) fs + 4;
     fs->strBuf = &D_000E6030;
     ((struct PafStreamObj *) temp_v1)->unk4 = 0;
     func_00002F1C((s32) temp_v1, arg1);

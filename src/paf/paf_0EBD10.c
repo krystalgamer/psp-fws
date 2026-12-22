@@ -476,8 +476,7 @@ struct ObjECA00 {
     SubECA00 sub;
 };
 
-extern "C" void func_000ECA00(s32 arg0) {
-    ObjECA00 *self = (ObjECA00 *) arg0;
+extern "C" void func_000ECA00(ObjECA00 *self) {
     u8 st = self->state;
     if (st < 2) {
         if (st == 0) {
@@ -505,7 +504,7 @@ extern "C" void func_000ECA00(s32 arg0) {
             sceGumPopMatrix();
         }
     }
-    func_000F0D20(arg0);
+    func_000F0D20((s32) self);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECA00);
@@ -548,8 +547,7 @@ struct ObjECB18 {
     VecF_ECB18 vec;
 };
 
-extern "C" s32 func_000ECB18(s32 arg0, s32 style, float val) {
-    ObjECB18 *self = (ObjECB18 *) arg0;
+extern "C" s32 func_000ECB18(ObjECB18 *self, s32 style, float val) {
     if (style != 0x33) {
         return ((paf::PhWidget *) self)->SetStyle(style, val);
     }

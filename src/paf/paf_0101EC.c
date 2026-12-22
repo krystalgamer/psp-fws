@@ -1003,11 +1003,10 @@ struct Obj126C8 {
     s32 f24;
 };
 extern "C" PSJSValue func_000095AC(void *, s32);
-extern "C" s32 func_000126C8(PSJSObject *arg0, const psjsname &name, PSJSValue *out) {
-    Obj126C8 *self = (Obj126C8 *)arg0;
+extern "C" s32 func_000126C8(Obj126C8 *self, const psjsname &name, PSJSValue *out) {
     void *ctx = self->f1C;
     if (__builtin_expect(*(const s32 *)&name != ((struct PSJSContextObj *) ctx)->unk184, 0)) {
-        return arg0->PSJSObject::GetAttr(name, out);
+        return ((PSJSObject *) self)->PSJSObject::GetAttr(name, out);
     }
     if (out != 0) {
         Lock126C8 lk;

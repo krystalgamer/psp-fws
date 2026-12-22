@@ -552,9 +552,8 @@ struct C26Sub {
     s32 fC;
     s32 f10;
 };
-extern "C" void func_000A5880(s32 arg0, void *a1);
-void func_000A5880(s32 arg0, void *a1) {
-    char *p = (char *) arg0;
+extern "C" void func_000A5880(char *p, void *a1);
+void func_000A5880(char *p, void *a1) {
     C26Sub *sub = (C26Sub *) (p + 8);
     s32 i;
     sub->vt = ((char*)&D_0016EE58);
