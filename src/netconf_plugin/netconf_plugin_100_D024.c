@@ -58,7 +58,7 @@ s32 func_0000D180(void)
     if (D_000131C4.count == 0) {
         return func_0000CDF8();
     }
-    return func_0000CB30_0();
+    return ((s32 (*)(void))func_0000CB30)();
 }
 
 s32 func_0000D204(void) {

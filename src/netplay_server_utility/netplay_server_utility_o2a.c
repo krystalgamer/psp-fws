@@ -83,7 +83,7 @@ void func_0000186C(u8 arg0, float arg1) {
 }
 
 void func_000018CC(void) {
-    func_0000186C_1(0);
+    ((void (*)(s32))func_0000186C)(0);
 }
 
 void func_00001A78(u8 ok) {

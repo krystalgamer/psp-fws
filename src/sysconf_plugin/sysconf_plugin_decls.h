@@ -324,7 +324,9 @@ Str_00000B48 SysconfSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonN
 #endif
 #ifdef __cplusplus
 /* paf::FormatString(fmt, a1..a9) returns the formatted string */
-Str_00000B48 SysconfFormatString(const u16 *fmt, const u16 *a1, const u16 *a2, const u16 *a3, const u16 *a4, const u16 *a5, const u16 *a6, const u16 *a7, const u16 *a8, const u16 *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
+extern "C++" { namespace paf { Str_00000B48 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9); } }
+#define SysconfFormatString(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) \
+    paf::FormatString((const wchar_t *)(a0), (const wchar_t *)(a1), (const wchar_t *)(a2), (const wchar_t *)(a3), (const wchar_t *)(a4), (const wchar_t *)(a5), (const wchar_t *)(a6), (const wchar_t *)(a7), (const wchar_t *)(a8), (const wchar_t *)(a9))
 #endif
 
 /* D_0001D0AC: the time zone city table (0x6D entries of 0x44 bytes, "samoa" first) */
@@ -380,9 +382,10 @@ public:
 
 #ifdef __cplusplus
 /* func_0000EAF0 (1.00) with the three arguments the list callbacks pass */
-s32 func_0000EAF0_3(SysconfPageMgr *mgr, s32 index, s32 flags) __asm__("func_0000EAF0");
+#if FW_VERSION == 100
+extern "C" s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags);
+#endif
 /* func_0000DFD8 for the callers that leave the time in $f12 as it is */
-void func_0000DFD8_1(bool flag) __asm__("func_0000DFD8");
 #endif
 
 #ifdef __cplusplus
@@ -1149,11 +1152,9 @@ s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 #ifdef __cplusplus
 /* func_00004E4C: the child widget (its second argument is unused) */
-paf::PhWidget *SysconfGetChild(paf::PhWidget *w, s32 id) __asm__("func_00004E4C");
 #endif
 #ifdef __cplusplus
 /* func_0000D430 with its result (the dialog id; callers ignore it) */
-extern "C++" s32 SysconfShowError(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg) __asm__("func_0000D430");
 #endif
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
@@ -1627,7 +1628,11 @@ void func_0000D3BC(void);
 void func_0000D3C8(s32 job, s32 err);
 void func_0000D3F4(void);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg);
+#else
 void func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), s32 arg);
+#endif
 #endif
 s32 func_0000D604(struct Unk_func_0000D604_0 *arg0);
 #ifdef __cplusplus
@@ -1690,7 +1695,9 @@ const char *func_0000E9EC(SysconfPageMgr *mgr, s32 idx);
 #ifdef __cplusplus
 s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);
 #endif
+#if FW_VERSION != 100
 s32 func_0000EAF0(s32, s32, s32, s32);
+#endif
 void func_0000EBEC(...);
 #ifdef __cplusplus
 void func_0000EC2C(SysconfPageMgr *mgr, f32 a, f32 b);

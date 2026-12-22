@@ -141,7 +141,7 @@ void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         w->SetInterval(1, 1000.0f, func_00018030, 0);
     } else {
         D_000131A0 = r;
-        func_0000CC04_v();
+        ((void (*)(void))func_0000CC04)();
         func_0000DBB0(D_0001F338, 200.0f);
     }
 }
@@ -152,7 +152,7 @@ void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         w->KillTimerCB(1);
         vsh::BusyIcon_Dec();
         func_000004B4();
-        func_0000CC04_v();
+        ((void (*)(void))func_0000CC04)();
         func_0000DBB0(D_0001F338, 200.0f);
     }
 }

@@ -111,7 +111,7 @@ void func_00002F14(paf::PhXmList *list)
     }
     func_00016A7C(list, 1);
     if ((u32) D_00012FBC < 3) {
-        func_0000EAF0_3(&D_0001F31C, D_00012FBC, 0);
+        func_0000EAF0(&D_0001F31C, D_00012FBC, 0);
         if (D_00014F5C != 0) {
             sceVshCommonGui_ADB52779(1);
         }
@@ -119,7 +119,7 @@ void func_00002F14(paf::PhXmList *list)
             sceVshCommonGui_ADB52779(1);
         }
     } else {
-        func_0000EAF0_3(&D_0001F31C, D_00012FBC, 0);
+        func_0000EAF0(&D_0001F31C, D_00012FBC, 0);
     }
 }
 
@@ -384,7 +384,7 @@ void func_00003B10(paf::PhXmList *list)
         D_0001F31C.unk8->PlaySound(D_0001117C);
         func_0000EAB4(&D_0001F31C, D_0001F3FC);
     } else {
-        func_0000EAF0_3(&D_0001F31C, D_0001F3FC, 0);
+        func_0000EAF0(&D_0001F31C, D_0001F3FC, 0);
     }
 }
 
@@ -964,7 +964,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B4DC);
 
 void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
-    paf::PhWidget *child = SysconfGetChild(paf::WidgetCast<paf::PhScene>(w), D_0001309C);
+    paf::PhWidget *child = ((paf::PhWidget *(*)(paf::PhWidget *, s32))func_00004E4C)(paf::WidgetCast<paf::PhScene>(w), D_0001309C);
 
     if (D_00014F80 == 1) {
         child->SetPos(vec4(D_0001B654, 0.0f, 0.0f, D_0001B658));
@@ -1054,7 +1054,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B66C);
 
 void func_00007E28(paf::PhWidget *arg)
 {
-    paf::PhWidget *w = SysconfGetChild(paf::WidgetCast<paf::PhScene>(arg), D_0001309C);
+    paf::PhWidget *w = ((paf::PhWidget *(*)(paf::PhWidget *, s32))func_00004E4C)(paf::WidgetCast<paf::PhScene>(arg), D_0001309C);
 
     w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
@@ -1104,7 +1104,7 @@ void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
             break;
         }
         if (D_0001309C < 5) {
-            paf::PhWidget *c = SysconfGetChild(static_cast<paf::PhXmList *>(w)->unk1D0, D_0001309C);
+            paf::PhWidget *c = ((paf::PhWidget *(*)(paf::PhWidget *, s32))func_00004E4C)(static_cast<paf::PhXmList *>(w)->unk1D0, D_0001309C);
             c->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-440.0f, 0.0f, 0.0f, 1.0f));
             c->HideFade(200.0f, true, 0);
             InputDevice_PspPad_Lock();
@@ -1122,7 +1122,7 @@ void func_000082D0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         D_0001F31C.unk8->PlaySound(D_0001B5B0);
         D_00014F80 = 1;
         if (D_0001309C > 0) {
-            paf::PhWidget *c = SysconfGetChild(static_cast<paf::PhXmList *>(w)->unk1D0, D_0001309C);
+            paf::PhWidget *c = ((paf::PhWidget *(*)(paf::PhWidget *, s32))func_00004E4C)(static_cast<paf::PhXmList *>(w)->unk1D0, D_0001309C);
             c->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(440.0f, 0.0f, 0.0f, 1.0f));
             c->HideFade(200.0f, true, 0);
             InputDevice_PspPad_Lock();
@@ -1254,7 +1254,7 @@ void func_00006814(paf::PhXmList *list)
         func_0000D430(list->unk1D0, 0x80108302, 0, 0);
     } else {
         func_00016A7C(list, 1);
-        func_0000EAF0_3(&D_0001F31C, D_0001F584, 0);
+        func_0000EAF0(&D_0001F31C, D_0001F584, 0);
     }
 }
 
@@ -1460,7 +1460,7 @@ void func_000074F0(paf::PhXmList *list)
         func_0000D430(list->unk1D0, 0x80108302, 0, 0);
     } else {
         func_00016A7C(list, 1);
-        func_0000EAF0_3(&D_0001F31C, D_0001F5A8, 0);
+        func_0000EAF0(&D_0001F31C, D_0001F5A8, 0);
     }
 }
 

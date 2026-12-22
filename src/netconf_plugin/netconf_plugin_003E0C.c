@@ -148,7 +148,7 @@ void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         if (sel == 0) {
             if (n < 10) {
                 D_0001FFE4 = 0;
-                func_00005E40_v(0);
+                ((void (*)(s32))func_00005E40)(0);
                 func_0000DCA0(D_0001102C, 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
             }
         } else {

@@ -898,7 +898,11 @@ extern s32 D_0000EB04;
 extern s32 D_0000EB08;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00001210;
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#else
 extern s32 func_00001374;
+#endif
 extern M2C_UNK func_000014F4;
 extern M2C_UNK func_00001540;
 

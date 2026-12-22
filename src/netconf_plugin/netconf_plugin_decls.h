@@ -11,18 +11,10 @@ extern "C" {
 #endif
 
 /* the module setters return the old value, but their callers here see void declarations (codegen: v0 stays free) */
-void func_00004BD4_v(s32 v) __asm__("func_00004BD4");
-void func_00005E40_v(s32 v) __asm__("func_00005E40");
-void func_000093DC_v(s32 v) __asm__("func_000093DC");
-void func_0000C0F0_v(s32 v) __asm__("func_0000C0F0");
-void func_0000CC04_v(void) __asm__("func_0000CC04");
 /* func_0000CB30 ignores its argument; the 1.00 callers disagree on passing one */
-s32 func_0000CB30_0(void) __asm__("func_0000CB30");
 /* func_0000ED7C (1.00) formats the MAC address; its callers pass a buffer size it ignores */
-s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
 /* func_0000E2A8 (1.00): format an integer as a wide string */
 extern "C" void func_0000E2A8(s32 v, u16 *out, s32 size);
-s32 func_00000D08_0(void) __asm__("func_00000D08");
 
 
 struct D_000207F0_s {
@@ -2111,7 +2103,6 @@ void func_00008914(paf::PhWidget *w);
 void func_000089C0(void);
 void func_00008A34(paf::PhWidget *w);
 s32 func_00008A40(s32 v);
-void func_00008A40_v(s32 v) __asm__("func_00008A40");
 s32 func_00008A58(void);
 void func_00008A64(s32 a);
 void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -2245,7 +2236,6 @@ s32 func_0000A018(s32 arg0);
 void func_0000A028(void);
 void func_0000A048(void);
 s32 func_0000A090(s32 v);
-void func_0000A090_v(s32 v) __asm__("func_0000A090");
 s32 func_0000A094(s32, s32);
 s32 func_0000A0A8(void);
 void func_0000A0B4(void *arg0);

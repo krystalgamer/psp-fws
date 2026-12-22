@@ -1004,7 +1004,7 @@ void func_0000D838(void) {
 void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
-        func_000093DC_v(func_00005E58());
+        ((void (*)(s32))func_000093DC)(func_00005E58());
         func_0000DBB0(D_0001DEAC, 200.0f);
     }
 }

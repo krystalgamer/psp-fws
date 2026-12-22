@@ -275,9 +275,7 @@ public:
 #ifdef __cplusplus
 #if FW_VERSION < 260
 /* paf::FormatString(fmt, a1..a9) returns the formatted string */
-VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
-                      const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9)
-    __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
+extern "C++" { namespace paf { VWStr FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9); } }
 #endif
 #endif
 
@@ -711,7 +709,11 @@ extern s32 func_000011A8;
 extern s32 func_00001290;
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
+#if FW_VERSION == 100
+void func_000016A4(s32 mode);
+#else
 extern M2C_UNK func_000016A4;
+#endif
 extern M2C_UNK func_0000175C;
 extern M2C_UNK func_00001940;
 extern M2C_UNK func_00001E3C;
@@ -724,10 +726,8 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 extern "C" void func_000003D4(s32 arg);
-VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 #if defined(__cplusplus) && FW_VERSION == 100
 #endif
-VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 #if defined(__cplusplus) && FW_VERSION == 100
 /* SetButtonNavigationString_Back seen as returning the 0x14-byte string local (frame layout) */
 UpdWStrLocal UpdSetBackStringL(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");

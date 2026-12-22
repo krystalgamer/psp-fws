@@ -1015,7 +1015,7 @@ void func_000003D4(s32 arg) {
         }
         w = (paf::PhWidget *) app->unk0->PageRoot(page);
         w->SetFocus(0, false);
-        D_00005AB0 = UpdSetBackString((const wchar_t *) D_00005AB0.buf);
+        D_00005AB0 = vsh::SetButtonNavigationString_Back((const wchar_t *) D_00005AB0.buf);
         vsh::ShowButtonNavigation_Enter(D_00005AAC);
         vsh::ShowButtonNavigation_Back(D_00005AAD);
     } else {
@@ -1268,7 +1268,7 @@ void func_00000A78(paf::PhWidget *w) {
     }
     sce_paf_private_memset(buf, 0, 4);
     sce_paf_private_swprintf(buf, 3, D_00007670, mb);
-    VWStr s = UpdFormatString((const wchar_t *) scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    VWStr s = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
     ((paf::PhWidget *) w->FindChild(D_0000768C, 0))->vfuncB0(&s, 0);
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
@@ -1320,7 +1320,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000013D8);
 
 #if FW_VERSION < 150
 void func_000015D8(paf::PhWidget *w) {
-    VWStr text = UpdFormatString(scePaf_BB3CBD19(func_00005364()->unk0, D_0000541C, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    VWStr text = paf::FormatString(scePaf_BB3CBD19(func_00005364()->unk0, D_0000541C, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
     ((paf::PhWidget *) w->FindChild(D_00005430, 0))->vfuncB0(&text, 0);
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
@@ -1911,10 +1911,9 @@ void func_0000214C(s32 arg0) {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-void UpdStart(s32 mode) __asm__("func_000016A4");
 
 // symbol: func_000016A4
-void UpdStart(s32 mode) {
+void func_000016A4(s32 mode) {
     UpdApp *app;
     const char *page;
     paf::PhWidget *w;
@@ -2163,7 +2162,7 @@ void func_000018C0(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 0x10)(&func_000016A4);
+        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 0x10)((M2C_UNK *) &func_000016A4);
     }
 }
 #endif
@@ -2317,7 +2316,7 @@ void func_000019CC(const void *msg_v, s32 err, s32 flag) {
         VWStr num(buf);
         text.str.Append(num.buf, num.len);
     }
-    D_00005AB0 = UpdSetBackString(vsh::GetString_Back((Locale) -1));
+    D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
     D_00005AAC = vsh::ShowButtonNavigation_Enter(false);
     D_00005AAD = vsh::ShowButtonNavigation_Back(true);
     sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 0, 0, &D_00005ACC);
@@ -2540,7 +2539,7 @@ void func_00001E14(s32 a, s32 b) {
         }
         {
             UpdStrLocal key(D_00005850);
-            param.map[key.str] = VMapVal(0, (s32) UpdStart);
+            param.map[key.str] = VMapVal(0, (s32) func_000016A4);
         }
         param.unk4C = 0xC;
         paf::View::Load(param, (void (*)(paf::View *))func_000018C0);
