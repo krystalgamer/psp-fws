@@ -457,12 +457,17 @@ s32 func_000584E4(Bmp_565E8 *);
 Pal_56708 *func_000585F0(Bmp_565E8 *);
 s32 func_00056708(void *, u8 *, Pal_56708 *, s32);
 s32 func_000567D4(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
-s32 func_00056908(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
-s32 func_00056B7C(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+struct Bmp_56908;
+struct Size_56908;
+struct Bmp_57000;
+struct Info_57000;
+struct Bmp_57358;
+s32 func_00056908(void *, Bmp_56908 *, u8 *, Size_56908 *, s32 (*)(void *), void *);
+s32 func_00056B7C(void *, Bmp_56908 *, u8 *, Size_56908 *, s32 (*)(void *), void *);
 s32 func_00056D04(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
-s32 func_00056E58(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
-s32 func_00057000(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
-s32 func_00057358(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00056E58(void *, Bmp_56908 *, u8 *, Size_56908 *, s32 (*)(void *), void *);
+s32 func_00057000(void *, Bmp_57000 *, u8 *, Info_57000 *, s32 (*)(void *), void *);
+s32 func_00057358(void *, Bmp_57358 *, u8 *, Size_56908 *, s32 (*)(void *), void *);
 }
 
 extern "C" s32 func_000565E8(void *self, Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6) {
@@ -520,22 +525,22 @@ extern "C" s32 func_000567D4(void *self, Bmp_565E8 *bmp, void *dst, Info_565E8 *
     u16 bpp = bmp->bpp;
     u32 comp = bmp->comp;
     if (bpp == 1 && comp == 0) {
-        return func_00056908(self, bmp, dst, info, a4, a5);
+        return func_00056908(self, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 4 && comp == 0) {
-        return func_00056B7C(self, bmp, dst, info, a4, a5);
+        return func_00056B7C(self, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 8 && comp == 0) {
         return func_00056D04(self, bmp, dst, info, a4, a5);
     }
     if (bpp == 24 && comp == 0) {
-        return func_00056E58(self, bmp, dst, info, a4, a5);
+        return func_00056E58(self, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 16 && (comp == 0 || comp == 3)) {
-        return func_00057000(self, bmp, dst, info, a4, a5);
+        return func_00057000(self, (Bmp_57000 *) bmp, (u8 *) dst, (Info_57000 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 32 && (comp == 0 || comp == 3)) {
-        return func_00057358(self, bmp, dst, info, a4, a5);
+        return func_00057358(self, (Bmp_57358 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     return 0;
 }
@@ -563,13 +568,8 @@ static inline u8 test_bit_56908(u8 b, u8 mask) {
     return r;
 }
 
-extern "C" s32 func_00056908(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
-    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
-    u8 *dst = (u8 *)arg2;
+extern "C" s32 func_00056908(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
-    Size_56908 *sz = (Size_56908 *)arg3;
-    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
-    void *cbArg = (void *)arg5;
     u32 w = sz->w;
     u32 h = sz->h;
     s32 stride = func_0004A074(sz, 0);
@@ -632,13 +632,8 @@ extern "C" s32 func_00056908(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8
     return 1;
 }
 
-extern "C" s32 func_00056B7C(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
-    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
-    u8 *dst = (u8 *)arg2;
+extern "C" s32 func_00056B7C(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
-    Size_56908 *sz = (Size_56908 *)arg3;
-    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
-    void *cbArg = (void *)arg5;
     u32 w1 = sz->w + 1;
     u32 h = sz->h;
     s32 stride = func_0004A074(sz, 0);
@@ -712,13 +707,8 @@ extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8
     return 1;
 }
 
-extern "C" s32 func_00056E58(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
-    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
-    u8 *dst = (u8 *)arg2;
+extern "C" s32 func_00056E58(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
-    Size_56908 *sz = (Size_56908 *)arg3;
-    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
-    void *cbArg = (void *)arg5;
     u32 w = sz->w;
     u32 h = sz->h;
     s32 stride = func_0004A074(sz, 0);
@@ -785,13 +775,8 @@ struct Info_57000 {
     u8 pad8[0x30];
     s32 format;
 };
-extern "C" s32 func_00057000(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
-    Bmp_57000 *bmp = (Bmp_57000 *)arg1;
-    u8 *dst = (u8 *)arg2;
+extern "C" s32 func_00057000(void *self, Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
-    Info_57000 *info = (Info_57000 *)arg3;
-    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
-    void *cbArg = (void *)arg5;
     u32 w = info->w;
     u32 h = info->h;
     u32 x, y;
@@ -884,13 +869,8 @@ struct Bmp_57358 {
     u8 pad2[0x5A];
     Chan_57358 ch[3];
 };
-extern "C" s32 func_00057358(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
-    Bmp_57358 *bmp = (Bmp_57358 *)arg1;
-    u8 *dst = (u8 *)arg2;
+extern "C" s32 func_00057358(void *self, Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
-    Size_56908 *sz = (Size_56908 *)arg3;
-    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
-    void *cbArg = (void *)arg5;
     u32 w = sz->w;
     u32 h = sz->h;
     s32 stride = func_0004A074(sz, 0);

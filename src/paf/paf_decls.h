@@ -9485,7 +9485,11 @@ s32 func_000B36D8(s32);
 M2C_UNK func_000B3E20(void *);
 s32 func_000B5D0C(s32, s32);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_000B6220(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
+#else
 s32 func_000B6220(void *arg0, s32 arg1, void *arg2);
+#endif
 #endif
 s32 func_000B6F50(u32 arg0);
 s32 func_000B77C4(s32 arg0);
@@ -11042,7 +11046,7 @@ s32 func_0010E364(void);
 u8 func_0010F1A0(void *arg0);
 void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 *arg1);
 #if FW_VERSION == 100
-void func_0010FA98(void *arg0, s32 arg1, float arg2);
+void func_0010FA98(struct PafXmAppear *arg0, s32 arg1, float arg2);
 #endif
 s32 func_0010FAFC(s32);
 #if FW_VERSION == 100
@@ -11052,10 +11056,10 @@ M2C_UNK func_0010FB50(s32);
 #endif
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
-void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3);
+void func_0011140C(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 #if FW_VERSION == 100
-void func_00111B94(void *arg0, void *arg1, s32 arg2, void *arg3);
+void func_00111B94(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00112AE8(M2C_UNK, M2C_UNK);
 void func_00112B40(void);
@@ -11066,13 +11070,13 @@ s32 func_001167FC(s32, s32);
 #if FW_VERSION == 100
 void func_00116858(char *p);
 void func_00116904(void *, s32);
-void func_001169D8(void *);
+void func_001169D8(struct PafFontCache *arg0);
 #else
 s32 func_00116858(s32);
 #endif
 void func_00116A60(struct Unk_func_00116A60_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_00116AA0(s32, s32);
+void func_00116AA0(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 #else
 s32 func_00116AA0(s32, s32);
 #endif
