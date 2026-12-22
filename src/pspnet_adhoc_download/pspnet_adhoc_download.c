@@ -79,11 +79,11 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A58);
 M2C_UNK *func_00000A74(void *arg0) {
     M2C_UNK *p;
 
-    p = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
+    p = (M2C_UNK *)((AdhocDlQueue *)arg0)->head;
     if (p != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = (M2C_UNK *)*p;
-        if (M2C_FIELD(arg0, M2C_UNK **, 0xA8) == NULL)
-            M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+        ((AdhocDlQueue *)arg0)->head = (M2C_UNK *)*p;
+        if (((AdhocDlQueue *)arg0)->head == NULL)
+            ((AdhocDlQueue *)arg0)->tail = 0;
         *p = 0;
     }
     return p;
@@ -286,11 +286,11 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A9C);
 s32 *func_00000A9C(void *arg0) {
     s32 *p;
 
-    p = M2C_FIELD(arg0, s32 **, 0xA8);
+    p = (s32 *)((AdhocDlQueue *)arg0)->head;
     if (p != NULL) {
-        M2C_FIELD(arg0, s32 **, 0xA8) = (s32 *)*p;
-        if (M2C_FIELD(arg0, s32 **, 0xA8) == NULL)
-            M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+        ((AdhocDlQueue *)arg0)->head = (s32 *)*p;
+        if (((AdhocDlQueue *)arg0)->head == NULL)
+            ((AdhocDlQueue *)arg0)->tail = 0;
         *p = 0;
     }
     return p;
@@ -301,11 +301,11 @@ s32 *func_00000A9C(void *arg0) {
 M2C_UNK *func_00000A9C(void *arg0) {
     M2C_UNK *p;
 
-    p = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
+    p = (M2C_UNK *)((AdhocDlQueue *)arg0)->head;
     if (p != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = (M2C_UNK *)*p;
-        if (M2C_FIELD(arg0, M2C_UNK **, 0xA8) == NULL)
-            M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+        ((AdhocDlQueue *)arg0)->head = (M2C_UNK *)*p;
+        if (((AdhocDlQueue *)arg0)->head == NULL)
+            ((AdhocDlQueue *)arg0)->tail = 0;
         *p = 0;
     }
     return p;

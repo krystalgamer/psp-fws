@@ -1986,7 +1986,7 @@ s32 func_00001C48(s32 arg0, s32 arg1, void *arg2) {
     if (arg0 == 1) {
         var_s0 = 0x380000;
         if (var_a3 == 0) {
-            var_a3 = M2C_FIELD(var_a2, s32 *, 0x4C);
+            var_a3 = ((UtilModCtx *)var_a2)->flags4C;
             var_a2 = (void *) (var_a3 & 0x400);
             var_s0 = (var_a2 != NULL) ? 0x480000 : 0x380000;
         }
@@ -2798,7 +2798,7 @@ s32 func_00001D3C(s32 arg0, s32 arg1, void *arg2) {
     if (arg0 == 1) {
         var_a0 = 0x380000;
         if (arg1 >= 0x10E) {
-            var_a0 = (M2C_FIELD(arg2, s32 *, 0x4C) & 0x400) ? 0x480000 : 0x380000;
+            var_a0 = (((UtilModCtx *)arg2)->flags4C & 0x400) ? 0x480000 : 0x380000;
         }
         var_v1 = var_a0;
     }
@@ -3139,12 +3139,12 @@ s32 func_00002E88(void *arg0) {
     void *sp0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v1 = ((UtilModCtx *)arg0)->modId;
     if (temp_v1 >= 0) {
         sceKernelStopModule(temp_v1, 0U, NULL, &sp0, NULL);
-        sceKernelUnloadModule(M2C_FIELD(arg0, s32 *, 8));
+        sceKernelUnloadModule(((UtilModCtx *)arg0)->modId);
     }
-    M2C_FIELD(arg0, s32 *, 8) = -1;
+    ((UtilModCtx *)arg0)->modId = -1;
     return 0;
 }
 
@@ -3155,17 +3155,17 @@ s32 func_00002FA0(void *arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v1 = ((UtilModCtx *)arg0)->modId;
     if (temp_v1 >= 0) {
         sceKernelStopModule(temp_v1, 0U, NULL, &sp0, NULL);
-        sceKernelUnloadModule(M2C_FIELD(arg0, s32 *, 8));
+        sceKernelUnloadModule(((UtilModCtx *)arg0)->modId);
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v1_2 = ((UtilModCtx *)arg0)->modId2;
     if (temp_v1_2 >= 0) {
         sceKernelFreePartitionMemory(temp_v1_2);
     }
-    M2C_FIELD(arg0, s32 *, 8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC) = -1;
+    ((UtilModCtx *)arg0)->modId = -1;
+    ((UtilModCtx *)arg0)->modId2 = -1;
     return 0;
 }
 #endif
@@ -5436,11 +5436,11 @@ s32 func_000041CC(void *arg0) {
     temp_v0 = func_00005230();
     var_s0 = temp_v0;
     if (temp_v0 >= 0) {
-        var_s0 = func_000046B8(M2C_FIELD(arg0, s32 *, 0));
+        var_s0 = func_000046B8(((UtilModCtx *)arg0)->unk0);
     }
     func_0000532C();
     func_000052B0();
-    M2C_FIELD(arg0, s32 *, 4) = var_s0;
+    ((UtilModCtx *)arg0)->unk4 = var_s0;
     return var_s0;
 }
 
@@ -5542,14 +5542,14 @@ s32 func_00004F98(void *arg0) {
     temp_v0 = func_000060B4();
     var_s0 = temp_v0;
     if (temp_v0 >= 0) {
-        temp_v0_2 = func_000048D4(M2C_FIELD(arg0, s32 *, 0), &sp0, 0);
+        temp_v0_2 = func_000048D4(((UtilModCtx *)arg0)->unk0, &sp0, 0);
         var_s0 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             func_00004C00(&sp0);
         }
     }
     func_0000613C();
-    M2C_FIELD(arg0, s32 *, 4) = var_s0;
+    ((UtilModCtx *)arg0)->unk4 = var_s0;
     return var_s0;
 }
 #endif
@@ -6302,7 +6302,7 @@ s32 func_000054BC(void) {
 
     var_v0 = 0;
     if (D_00006D74 != 0) {
-        var_v0 = M2C_FIELD(D_00006D74, s32 *, 0xC);
+        var_v0 = ((UtilModCtx *)D_00006D74)->modId2;
     }
     return var_v0;
 }

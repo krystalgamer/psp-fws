@@ -4,6 +4,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UsbReqNode {
+    u8 pad0[0x10];
+    s32 (*op10)(void *);
+    u8 pad14[0x2C];
+    struct UsbReqNode *next;
+} UsbReqNode;
+
+
 typedef struct SceUsbdDeviceRequest {
     u8 bmRequestType;
     u8 bRequest;

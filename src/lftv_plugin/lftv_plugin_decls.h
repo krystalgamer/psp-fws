@@ -4,6 +4,24 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct LftvRbNode {
+    struct LftvRbNode *parent;
+    struct LftvRbNode *left;
+    struct LftvRbNode *right;
+} LftvRbNode;
+
+typedef struct LftvIface {
+    void *unk0;
+    union {
+        M2C_UNK (*op04_2)(M2C_UNK *, M2C_UNK);
+        M2C_UNK (*op04_0)();
+    };
+    u8 pad8[0x64];
+    M2C_UNK (*op6C)();
+    M2C_UNK (*op70)();
+} LftvIface;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
