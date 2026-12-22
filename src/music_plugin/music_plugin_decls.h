@@ -398,10 +398,10 @@ public:
     s32 unk60;
     s32 unk64;
     s32 unk68;
-    s32 unk6C;
-    s32 unk70;
-    s32 unk74;
-    s32 unk78;
+    Class_0005D078 *unk6C;
+    Class_0005D078 *unk70;
+    Class_0005D078 *unk74;
+    Class_0005D078 *unk78;
     s32 unk7C;
     Class_0005E500_2();
     virtual ~Class_0005E500_2();

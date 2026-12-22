@@ -8,21 +8,21 @@ extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
 Class_0005E500_2::~Class_0005E500_2() {
-    if (M2C_FIELD(this, Class_0005D078 **, 0x6C)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x6C);
-        M2C_FIELD(this, Class_0005D078 **, 0x6C) = 0;
+    if (this->unk6C) {
+        delete this->unk6C;
+        this->unk6C = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0x70)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x70);
-        M2C_FIELD(this, Class_0005D078 **, 0x70) = 0;
+    if (this->unk70) {
+        delete this->unk70;
+        this->unk70 = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0x74)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x74);
-        M2C_FIELD(this, Class_0005D078 **, 0x74) = 0;
+    if (this->unk74) {
+        delete this->unk74;
+        this->unk74 = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0x78)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x78);
-        M2C_FIELD(this, Class_0005D078 **, 0x78) = 0;
+    if (this->unk78) {
+        delete this->unk78;
+        this->unk78 = 0;
     }
 }
 

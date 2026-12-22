@@ -1932,12 +1932,14 @@ void func_00012F80(s32 *arg0, s32 *arg1) {
 #if FW_VERSION == 103
 void ***func_0001457C(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
@@ -1946,12 +1948,14 @@ void ***func_0001457C(void ***arg0, void *arg1, void **arg2) {
 
 void ***func_000145E4(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
@@ -1962,12 +1966,14 @@ void ***func_000145E4(void ***arg0, void *arg1, void **arg2) {
 #if FW_VERSION == 150
 void ***func_000144B4(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
@@ -1976,12 +1982,14 @@ void ***func_000144B4(void ***arg0, void *arg1, void **arg2) {
 
 void ***func_0001451C(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
@@ -1992,12 +2000,14 @@ void ***func_0001451C(void ***arg0, void *arg1, void **arg2) {
 #if FW_VERSION == 152
 void ***func_000143D8(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
@@ -2006,12 +2016,14 @@ void ***func_000143D8(void ***arg0, void *arg1, void **arg2) {
 
 void ***func_00014440(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
@@ -3203,12 +3215,14 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00012EB8);
 #if FW_VERSION >= 103 && FW_VERSION < 260
 void ***func_00018574(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    MusicListLink *temp_v1;
+    MusicListLink *next;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    *temp_s0 = ((MusicListLink *)temp_v1)->next;
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (MusicListLink *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    next = (MusicListLink *)temp_v1->next;
+    next->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((MusicMainList *)arg1)->count -= 1;
