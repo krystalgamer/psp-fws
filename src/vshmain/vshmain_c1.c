@@ -244,7 +244,7 @@ void func_00006300(s32 arg0, VshMainObj *arg1) {
 
         } else {
             temp_s0 = func_000163A0(D_0003089C);
-            func_00006378(temp_s0, func_00016458((s32) D_0003089C));
+            func_00006378(temp_s0, func_00016458(D_0003089C));
         }
     }
 }
@@ -763,7 +763,7 @@ void func_000074EC(const char *arg0) {
 
 void func_00007554(s32 arg0, VshMainObj *arg1) {
     if (!(((u32) arg1->unk08 >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (arg1->unk10 >= 0)) {
-        if (func_00015A70((s32) D_0003089C) == 0) {
+        if (func_00015A70(D_0003089C) == 0) {
 
         } else {
             func_00006378(1, 4);
@@ -1102,7 +1102,7 @@ s32 func_00007F34(s32 kind) {
         D_0001A9C0->PageActivate(D_00017FF0);
         break;
     case 4:
-        if (func_00015A70((s32) D_0003089C)) {
+        if (func_00015A70(D_0003089C)) {
             s32 flag = 0;
             float a = 200.0f;
             D_0003089C->xmbar->SetTopAlpha(1.0f, a, 0.0f);

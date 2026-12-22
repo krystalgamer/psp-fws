@@ -88,7 +88,7 @@ Unk_D_0003089C::Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar)
     unkBC = (VmMainIfaceBC *)view->GetInterface(1);
     func_0000CA04(this);
     func_0000DC28(this, &disc);
-    func_0000DC08(this);
+    func_0000DC08((VshMainObj *)this);
     for (s32 i = 0; i < 4; i++) {
         slots[i].unk0 = 0;
         slots[i].state = 0;
@@ -99,7 +99,7 @@ Unk_D_0003089C::~Unk_D_0003089C() {
     this->unk68 = 0;
     this->unk6C = 0;
     delete this->unk70;
-    func_0000DD94(this);
+    func_0000DD94((VshMainVer150_C0 *)this);
     this->resume.valid = 1;
     this->resume.column = this->unk30 >> 16;
     this->resume.item = this->unk30 & 0xFFFF;
@@ -245,8 +245,7 @@ void func_00015950(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
 #endif
 
-s32 func_00015A70(s32 arg0) {
-    Unk_D_0003089C *m = (Unk_D_0003089C *)arg0;
+s32 func_00015A70(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
     if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
         return 0;
@@ -290,37 +289,22 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
 }
 
 #if FW_VERSION == 100
-struct XmColA548 { u8 pad[0x330]; s32 count; };
-struct XmBarA548 {
-    u8 pad0[0x334];
-    s32 colCount;
-    s32 curList;
-    u8 pad33C[0x24];
-    XmColA548 **cols;
-    inline s32 GetItemCount(s32 col) {
-        if (col >= 0 && col < colCount) return (*(XmColA548 **)((u32)cols + (col << 2)))->count;
-        return -1;
-    }
-};
-struct VshObjA548 {
-    u8 pad0[0x60];
-    XmBarA548 *bar;
-    u8 pad64[0x70];
-    VList lists[16];
-};
+static inline s32 xmbar_item_count(paf::PhXmBar *bar, s32 col) {
+    if (col >= 0 && col < bar->numColumns) return (*(paf::PhXmBar **)((u32)bar->columns + (col << 2)))->unk330;
+    return -1;
+}
 static inline void advance_it(VListIter &it, s32 n) {
     for (; n > 0; n--) {
         it.node = it.node->next;
     }
 }
-extern "C" s32 func_0000A548(Unk_D_0003089C *arg0, s32 col, s32 idx) {
-    VshObjA548 *self = (VshObjA548 *)arg0;
-    if (col < 0 || col >= self->bar->colCount) return 0;
-    if (idx < 0 || idx >= self->bar->GetItemCount(self->bar->curList)) return 0;
-    if ((*(VList *)((char *)self->lists + ((col * 3) << 2))).count == 0) return 0;
-    VListIter it = (*(VList *)((char *)self->lists + ((col * 3) << 2))).begin();
+extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
+    if (col < 0 || col >= m->xmbar->numColumns) return 0;
+    if (idx < 0 || idx >= xmbar_item_count(m->xmbar, m->xmbar->curList)) return 0;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) return 0;
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
     advance_it(it, idx);
-    if (it == (*(VList *)((char *)self->lists + ((col * 3) << 2))).end()) return 0;
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) return 0;
     return ((u8 *)(*it))[0x18];
 }
 #else
@@ -420,25 +404,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018398);
 #endif
 
 #if FW_VERSION == 100
-struct XmCol16208 { u8 pad[0x330]; s32 count; };
-struct XmBar16208 {
-    u8 pad0[0x334];
-    s32 colCount;
-    u8 pad338[0x28];
-    XmCol16208 **cols;
-    inline s32 GetItemCount(s32 col) {
-        if (col >= 0 && col < colCount) return (*(XmCol16208 **)((u32)cols + (col << 2)))->count;
-        return -1;
-    }
-};
-struct VshObj16208 {
-    u8 pad0[0x60];
-    XmBar16208 *bar;
-    u8 pad64[0x70];
-    VList lists[16];
-};
-extern "C" s32 func_00016208(Unk_D_0003089C *arg0, s32 key, s32 col) {
-    VshObj16208 *self = (VshObj16208 *)arg0;
+extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     s32 ret = -1010;
     if (col < 0) {
         col = 0;
@@ -446,7 +412,7 @@ extern "C" s32 func_00016208(Unk_D_0003089C *arg0, s32 key, s32 col) {
         return -1;
     }
     s32 i = 0;
-    for (VListIter it = self->lists[col].begin(); it != self->lists[col].end() && i < self->bar->GetItemCount(col); it++, i++) {
+    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < xmbar_item_count(m->xmbar, col); it++, i++) {
         if (((s32 *)(*it))[0] == key) {
             ret = i;
             break;
@@ -488,8 +454,7 @@ s32 func_000163A0(Unk_D_0003089C *m) {
     return ((VmBarItem *)(*it))->unk4;
 }
 
-s32 func_00016458(s32 arg0) {
-    Unk_D_0003089C *m = (Unk_D_0003089C *)arg0;
+s32 func_00016458(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return -1;
     }
@@ -509,8 +474,7 @@ s32 func_00016510(Unk_D_0003089C *m) {
     return ((VmBarItem *)(*it))->unk14;
 }
 
-s32 func_000165C8(s32 arg0) {
-    Unk_D_0003089C *m = (Unk_D_0003089C *)arg0;
+s32 func_000165C8(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return 0;
     }
@@ -795,10 +759,10 @@ extern u8 D_0001A5F8[];
 extern "C" void func_000184DC(Unk_D_0003089C *m) {
     if (!m->unk11E) {
         *(bool *)&m->unk11E = true;
-        func_000174C0(m, 1, ((XmBar16208 *)m->xmbar)->GetItemCount(1), D_0001A130);
-        func_000174C0(m, 2, ((XmBar16208 *)m->xmbar)->GetItemCount(2), D_0001A240);
-        func_000174C0(m, 3, ((XmBar16208 *)m->xmbar)->GetItemCount(3), D_0001A3D8);
-        func_000174C0(m, 4, ((XmBar16208 *)m->xmbar)->GetItemCount(4), D_0001A5F8);
+        func_000174C0(m, 1, xmbar_item_count(m->xmbar, 1), D_0001A130);
+        func_000174C0(m, 2, xmbar_item_count(m->xmbar, 2), D_0001A240);
+        func_000174C0(m, 3, xmbar_item_count(m->xmbar, 3), D_0001A3D8);
+        func_000174C0(m, 4, xmbar_item_count(m->xmbar, 4), D_0001A5F8);
     }
     func_0000C4DC(m);
 }
@@ -934,7 +898,7 @@ extern char D_0002A694[];
 void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, void *item_) {
     if (m->xmbar == 0) return;
     if (col > m->xmbar->numColumns) return;
-    if (idx > ((XmBar16208 *)m->xmbar)->GetItemCount(col)) return;
+    if (idx > xmbar_item_count(m->xmbar, col)) return;
     if (m->view == 0) return;
     BarItemC128 *item = (BarItemC128 *)item_;
     if (item_ == 0) {
@@ -1336,7 +1300,7 @@ void func_0001AC5C(Unk_D_0003089C *m) {
     m->unk11C = 0;
     m->unk68 = 0;
     m->unk6C = 0;
-    func_0000DD94(m);
+    func_0000DD94((VshMainVer150_C0 *)m);
 }
 
 void func_0000D560(Unk_D_0003089C *m) {
@@ -1560,8 +1524,7 @@ s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
 #endif
 
-void func_0000DC08(void *arg0) {
-    VshMainObj *obj = (VshMainObj *)arg0;
+void func_0000DC08(VshMainObj *obj) {
     obj->unk11E = 0;
     obj->unk74 = 0;
     obj->unk78 = 0;
@@ -1588,7 +1551,7 @@ void func_0000DCC0(Unk_D_0003089C *m) {
     }
     if (m->unkC0 == 0) {
         VmMainC0 *c = (VmMainC0 *) operator new(sizeof(VmMainC0));
-        func_0001C6D8(c, m->view->unk1B4);
+        func_0001C6D8((VshMainObj *)c, m->view->unk1B4);
         c->unk0 = id;
         m->unkC0 = c;
     } else if (m->unkC0->unk0 != id) {
@@ -1606,8 +1569,7 @@ void func_0000DCC0(Unk_D_0003089C *m) {
     }
 }
 
-void func_0000DD94(void *arg0) {
-    VshMainVer150_C0 *obj = (VshMainVer150_C0 *)arg0;
+void func_0000DD94(VshMainVer150_C0 *obj) {
     s32 temp_s0;
 
     temp_s0 = obj->unkC0;
@@ -1807,16 +1769,15 @@ void func_0000E30C(VshMainObj *arg0, s32 arg1) {
     arg0->unk0C = sce_paf_private_memalign(0x10, 0xB400);
 }
 
-void func_0001C6D8(void *arg0, s32 arg1) {
-    VshMainObj *obj = (VshMainObj *)arg0;
+void func_0001C6D8(VshMainObj *obj, s32 arg1) {
     obj->unk00 = -1;
     obj->unk14 = arg1;
-    func_0000F360(arg0 + 0x18, 0);
-    func_0000F360(arg0 + 0x1C, 0);
-    func_0000F360(arg0 + 0x20, 0);
-    func_0000EFE0(arg0 + 0x24, 0);
-    func_0000F000(arg0 + 0x28, 0);
-    func_0001CA20((s32) arg0);
+    func_0000F360((s32 *)((u8 *)obj + 0x18), 0);
+    func_0000F360((s32 *)((u8 *)obj + 0x1C), 0);
+    func_0000F360((s32 *)((u8 *)obj + 0x20), 0);
+    func_0000EFE0((s32 *)((u8 *)obj + 0x24), 0);
+    func_0000F000((s32 *)((u8 *)obj + 0x28), 0);
+    func_0001CA20((s32) obj);
     obj->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
     obj->unk08 = sce_paf_private_memalign(0x10, 0x38400);
     obj->unk0C = sce_paf_private_memalign(0x10, 0xB400);

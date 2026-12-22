@@ -2695,7 +2695,7 @@ void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 #ifdef __cplusplus
 s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path);
 #endif
-void func_0000DC08(void *arg0);
+void func_0000DC08(VshMainObj *arg0);
 #ifdef __cplusplus
 void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
 #endif
@@ -2703,7 +2703,7 @@ void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
 void func_0000DCC0(Unk_D_0003089C *m);
 #endif
 void func_0000DD70(void);
-void func_0000DD94(void *arg0);
+void func_0000DD94(VshMainVer150_C0 *arg0);
 #ifdef __cplusplus
 void func_0000E06C(PmPageArray *pages, const VAlloc &a);
 #endif
@@ -2924,16 +2924,16 @@ void func_00015598(VecHeader *arg0, s32 arg1);
 void func_00015640(void **arg0);
 M2C_UNK func_00015838(...);
 void func_00015950(Unk_D_0003089C *);
-s32 func_00015A70(s32);
+s32 func_00015A70(Unk_D_0003089C *);
 s32 func_00015B4C(Unk_D_0003089C *m);
 s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n);
 s32 func_00016208(Unk_D_0003089C *m, s32 lo, s32 hi);
 void func_000162C8(struct Unk_func_000162C8_0 *arg0);
 M2C_UNK func_00016310(void *, s32, s32);
 s32 func_000163A0(Unk_D_0003089C *m);
-s32 func_00016458(s32);
+s32 func_00016458(Unk_D_0003089C *);
 s32 func_00016510(Unk_D_0003089C *m);
-s32 func_000165C8(s32);
+s32 func_000165C8(Unk_D_0003089C *);
 s32 func_000166FC(Unk_D_0003089C *m, s32 v);
 s32 func_00016814(Unk_D_0003089C *m, s32 v);
 s32 func_00016904(void);
@@ -2963,7 +2963,11 @@ s32 func_0001A2A8(void);
 s32 func_0001A2E8(void);
 void func_0001A594(s32 arg0);
 s32 func_0001A5B0(void);
+#if FW_VERSION >= 260
+void func_0001AAA0(VshMainVer270B *arg0);
+#else
 void func_0001AAA0(struct Unk_func_0001AAA0_0 *arg0);
+#endif
 #if FW_VERSION == 100
 void func_0001AC5C(Unk_D_0003089C *m);
 #endif
@@ -2974,11 +2978,15 @@ s32 func_0001B030(Unk_D_0003089C *m, s32 a);
 s32 func_0001BCE4(s32, s32);
 s32 func_0001BD80(void);
 s32 func_0001BF38(Unk_D_0003089C *arg0);
+#if FW_VERSION >= 250
+void func_0001C118(VshMainVer270A *arg0);
+#else
 void func_0001C118(struct Unk_func_0001C118_0 *arg0);
+#endif
 void func_0001C164(struct Unk_func_0001C164_0 *arg0);
 void func_0001C198(VshMainVer270A *arg0);
 s32 func_0001C534(s32, s32);
-void func_0001C6D8(void *arg0, s32 arg1);
+void func_0001C6D8(VshMainObj *arg0, s32 arg1);
 M2C_UNK func_0001C8D4(s32);
 void func_0001CA20(s32);
 s32 func_0001CA98(s32);
