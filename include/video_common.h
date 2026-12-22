@@ -280,4 +280,242 @@ typedef struct VideoMainVerD2C {
     s32 unkD2C;
 } VideoMainVerD2C;
 
+
+typedef struct MsVideoMainVt {
+    u8 pad0[0x8];
+    M2C_UNK (*fn08)(void **);
+    u8 padC[0x4];
+    M2C_UNK (*fn10)(void **);
+    M2C_UNK (*fn14)(void **);
+    M2C_UNK (*fn18)(void **);
+    M2C_UNK (*fn1C)(void **, s32);
+    s32 (*fn20)();
+    u8 pad24[0xC];
+    M2C_UNK (*fn30)(s32);
+    M2C_UNK (*fn34)(s32);
+    u8 pad38[0x54];
+    M2C_UNK (*fn8C)();
+    s32 (*fn90)(void *);
+    u8 pad94[0xC];
+    M2C_UNK (*fnA0)();
+} MsVideoMainVt;
+
+typedef struct MsVideoMainObj {
+    union { s32 s; u32 u; M2C_UNK *m; } unk00;
+    union { s32 s; u32 u; } unk04;
+    union { s32 s; u32 u; void *p; } unk08;
+    s32 unk0C;
+    s32 unk10;
+    union { s32 s; s32 *sp; void *p; } unk14;
+    union { s32 s; u32 u; } unk18;
+    union { s32 s; void *p; } unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x8];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    union { s32 s; u32 u; } unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x4];
+    s32 unk58;
+    s32 unk5C;
+    u8 pad60[0x18];
+    s32 unk78;
+    s32 unk7C;
+    u8 pad80[0x4];
+    s32 unk84;
+    s32 unk88;
+    void *unk8C;
+    s32 unk90;
+    u8 pad94[0x4];
+    s32 unk98;
+    s32 unk9C;
+    void *unkA0;
+    void *unkA4;
+    u8 padA8[0x4];
+    union { s32 s; void *p; } unkAC;
+    u8 padB0[0x4];
+    s32 unkB4;
+    u8 padB8[0x1C];
+    s32 unkD4;
+    u8 padD8[0xD0];
+    s32 unk1A8;
+    u8 pad1AC[0x8];
+    s32 unk1B4;
+    u8 pad1B8[0x68];
+    s32 unk220;
+    u8 pad224[0xD8];
+    s32 unk2FC;
+    s32 unk300;
+    void *unk304;
+    s32 unk308;
+    u8 pad30C[0x8];
+    s32 unk314;
+    u8 pad318[0x144];
+    u32 unk45C;
+    u32 unk460;
+    u8 pad464[0x100];
+    s32 unk564;
+    u8 pad568[0x18];
+    s32 unk580;
+    s32 unk584;
+    s32 unk588;
+    s32 unk58C;
+    s32 unk590;
+    u8 pad594[0xE4];
+    s32 unk678;
+    u8 pad67C[0x14];
+    s32 unk690;
+    u8 pad694[0x3C];
+    s32 unk6D0;
+    s32 unk6D4;
+    u8 pad6D8[0x100];
+    s32 unk7D8;
+    u8 pad7DC[0x4];
+    union { s32 s; s8 *cp; void *p; } unk7E0;
+    s32 unk7E4;
+    u8 pad7E8[0x6B8];
+    s32 unkEA0;
+    s32 unkEA4;
+    u8 padEA8[0x58];
+    s32 unkF00;
+    s32 unkF04;
+    s32 unkF08;
+    s32 unkF0C;
+    s32 unkF10;
+    s32 unkF14;
+    s32 unkF18;
+    s32 unkF1C;
+    u8 padF20[0x78];
+    s32 unkF98;
+    s32 unkF9C;
+    s32 unkFA0;
+    s32 unkFA4;
+    s32 unkFA8;
+    s32 unkFAC;
+    s32 unkFB0;
+    s32 unkFB4;
+    u8 padFB8[0x3BC];
+    s32 unk1374;
+    u8 pad1378[0x3C];
+    s32 unk13B4;
+    u8 pad13B8[0x3C];
+    s32 unk13F4;
+    u8 pad13F8[0x30];
+    s32 unk1428;
+} MsVideoMainObj;
+
+typedef struct PafFrameworkBytes {
+    u8 pad0[0x94];
+    u8 u94;
+} PafFrameworkBytes;
+
+typedef struct MsVideoMainBytes {
+    u8 pad0[0x4];
+    u8 u04;
+    u8 u05;
+    u8 pad6[0x2];
+    u8 u08;
+    u8 u09;
+    u8 padA[0x5B];
+    s8 s65;
+    u8 pad66[0xE];
+    u8 u74;
+    u8 u75;
+    u8 u76;
+    u8 u77;
+    u8 pad78[0x1C];
+    u8 u94;
+    u8 pad95[0x37];
+    u8 uCC;
+    u8 padCD[0x3];
+    u8 uD0;
+    u8 padD1[0x208];
+    s8 s2D9;
+    u8 pad2DA[0xBD6];
+    union { s8 s; u8 u; } bEB0;
+    u8 uEB1;
+    u8 padEB2[0x12];
+    s8 sEC4;
+} MsVideoMainBytes;
+
+typedef struct MsVideoMainVer68 {
+    u8 pad0[0x68];
+#if FW_VERSION >= 310
+    u8 pad_310[4];
+#endif
+    s32 unk68;
+    u8 pad6C[0x34];
+    union { s32 s; void *p; } unkA0;
+    u8 padA4[0x10];
+    s32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+} MsVideoMainVer68;
+
+typedef struct MsVideoMainVer450 {
+#if FW_VERSION >= 310
+    u8 pad0[0x450 - 192];
+#else
+    u8 pad0[0x450];
+#endif
+    s32 unk450;
+} MsVideoMainVer450;
+
+typedef struct MsVideoMainVer678 {
+    u8 pad0[0x678];
+#if FW_VERSION >= 310
+    u8 pad_310[96];
+#endif
+    s32 unk678;
+} MsVideoMainVer678;
+
+typedef struct MsVideoMainVer8E4 {
+    u8 pad0[0x8E4];
+#if FW_VERSION >= 310
+    u8 pad_310[32];
+#endif
+#if FW_VERSION >= 350
+    u8 pad_350[52];
+#endif
+    union { s32 s; void *p; } unk8E4;
+} MsVideoMainVer8E4;
+
+typedef struct MsVideoMainVer990 {
+    u8 pad0[0x990];
+#if FW_VERSION >= 310
+    u8 pad_310[32];
+#endif
+    s8 unk990;
+    u8 pad991[0x143];
+    s32 unkAD4;
+    u8 padAD8[0x18];
+    union { s32 s; void **pp; } unkAF0;
+} MsVideoMainVer990;
+
+typedef struct MsVideoMainVerFB8 {
+#if FW_VERSION >= 350
+    u8 pad0[0xFB8 - 12];
+#else
+    u8 pad0[0xFB8];
+#endif
+    s32 unkFB8;
+    s32 unkFBC;
+    s32 unkFC0;
+    s32 unkFC4;
+} MsVideoMainVerFB8;
+
+typedef struct MsVideoMainVer13D8 {
+    u8 pad0[0x13D8];
+#if FW_VERSION >= 310
+    u8 pad_310[52];
+#endif
+    s32 unk13D8;
+} MsVideoMainVer13D8;
+
 #endif /* VIDEO_COMMON_H */

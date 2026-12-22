@@ -158,7 +158,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_0000EB7C);
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 s32 func_00010644(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((MsVideoMainObj *)arg0)->unk18.s;
 }
 
 void func_0000ECCC(struct Unk_func_0000ECCC_0 *arg0) {
@@ -213,9 +213,9 @@ void func_000115CC(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = ((MsVideoMainObj *)arg0)->unk08.s;
+    temp_v0 = ((MsVideoMainObj *)arg0)->unk04.s - 1;
+    ((MsVideoMainObj *)arg0)->unk04.s = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {

@@ -180,7 +180,7 @@ s32 func_0007F190(struct Unk_func_0007F190_0 *arg0, s32 arg1) {
         if (var_v0 == 0) {
             arg0->unk38 = arg1;
         } else {
-            M2C_FIELD(func_0007F32C(arg0, var_v0 - 1), s32 *, 0x20) = arg1;
+            ((MsVideoMainObj *)func_0007F32C(arg0, var_v0 - 1))->unk20 = arg1;
             var_v0 = arg0->unk34;
         }
         arg0->unk34 = (s32) (var_v0 + 1);
@@ -229,9 +229,9 @@ s32 func_0007FFE8(void *arg0, u32 arg1, s32 *arg2) {
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < (u32) ((MsVideoMainObj *)arg0)->unk18.u) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x3C);
+            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C.p)->unk3C;
         }
     }
     return var_a3;
@@ -243,9 +243,9 @@ s32 func_00080020(void *arg0, u32 arg1, s32 *arg2) {
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < (u32) ((MsVideoMainObj *)arg0)->unk18.u) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x40);
+            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C.p)->unk40.s;
         }
     }
     return var_a3;
@@ -257,9 +257,9 @@ s32 func_00080058(void *arg0, u32 arg1, s32 *arg2) {
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < (u32) ((MsVideoMainObj *)arg0)->unk18.u) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x14);
+            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C.p)->unk14.s;
         }
     }
     return var_a3;
@@ -275,7 +275,7 @@ s32 func_00080140(s32 arg0, s32 arg1, s32 *arg2) {
     var_v1 = 0x500F;
     if (arg0 != 0) {
         var_v1 = 0;
-        *arg2 = M2C_FIELD(((arg1 * 4) + arg0), s32 *, 0x1C);
+        *arg2 = ((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C.s;
     }
     return var_v1;
 }

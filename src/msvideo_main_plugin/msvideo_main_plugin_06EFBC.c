@@ -19,23 +19,23 @@ s32 func_0006F7EC(struct Unk_func_0006F7EC_0 *arg0) {
 
     var_s2 = 0;
     var_s1 = arg0->unkF4;
-    if (M2C_FIELD(arg0, u32 *, 0x45C) == 0) {
+    if (((MsVideoMainObj *)arg0)->unk45C == 0) {
 
     } else {
         do {
             func_0006F158((s32) arg0, var_s1);
             var_s2 += 1;
             var_s1 += 0x68;
-        } while (var_s2 < (u32) M2C_FIELD(arg0, u32 *, 0x45C));
+        } while (var_s2 < (u32) ((MsVideoMainObj *)arg0)->unk45C);
     }
-    var_s1_2 = M2C_FIELD(arg0, s32 *, 0x1A8);
+    var_s1_2 = ((MsVideoMainObj *)arg0)->unk1A8;
     var_s2_2 = 0;
-    if (M2C_FIELD(arg0, u32 *, 0x460) != 0) {
+    if (((MsVideoMainObj *)arg0)->unk460 != 0) {
         do {
             func_0006F1D0((s32) arg0, var_s1_2);
             var_s2_2 += 1;
             var_s1_2 += 0x24;
-        } while (var_s2_2 < (u32) M2C_FIELD(arg0, u32 *, 0x460));
+        } while (var_s2_2 < (u32) ((MsVideoMainObj *)arg0)->unk460);
     }
     func_0007013C(&arg0->pad0[0xB4]);
     func_0007013C(&arg0->padF8[0x70]);
@@ -114,7 +114,7 @@ s32 func_0006FB1C(struct Unk_func_0006FB1C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006FB1C(struct Unk_func_0006FB1C_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1B4);
+    return ((MsVideoMainObj *)arg0)->unk1B4;
 }
 #endif
 
@@ -126,31 +126,31 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_0006FBE8);
 
 #if FW_VERSION < 310
 s32 func_0006ED7C(void *arg0) {
-    return func_00072314(M2C_FIELD(arg0, s32 *, 0xAC)) == 1;
+    return func_00072314(((MsVideoMainObj *)arg0)->unkAC.s) == 1;
 }
 #endif
 
 #if FW_VERSION == 300
 s32 func_0006EDA0(void *arg0) {
-    return func_00072370(M2C_FIELD(arg0, Unk_func_00072370_0 **, 0xAC)) == 1;
+    return func_00072370((Unk_func_00072370_0 *)((MsVideoMainObj *)arg0)->unkAC.p) == 1;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006EDA0(void *arg0) {
-    return func_00072370(M2C_FIELD(arg0, struct Unk_func_00072370_0 **, 0xAC)) == 1;
+    return func_00072370((struct Unk_func_00072370_0 *)((MsVideoMainObj *)arg0)->unkAC.p) == 1;
 }
 #endif
 
 #if FW_VERSION == 300
 s32 func_0006EDC4(void *arg0) {
-    return func_00072368(M2C_FIELD(arg0, Unk_func_00072368_0 **, 0xAC)) == 1;
+    return func_00072368((Unk_func_00072368_0 *)((MsVideoMainObj *)arg0)->unkAC.p) == 1;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006EDC4(void *arg0) {
-    return func_00072368(M2C_FIELD(arg0, struct Unk_func_00072368_0 **, 0xAC)) == 1;
+    return func_00072368((struct Unk_func_00072368_0 *)((MsVideoMainObj *)arg0)->unkAC.p) == 1;
 }
 #endif
 
@@ -201,10 +201,10 @@ s32 func_0006FE08(struct Unk_func_0006FE08_0 *arg0) {
     s32 var_a0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x304);
+    temp_v1 = ((MsVideoMainObj *)arg0)->unk304;
     var_a0 = 0;
-    if (M2C_FIELD(temp_v1, u8 *, 8) != 0) {
-        var_a0 = M2C_FIELD(temp_v1, u8 *, 9) != 0;
+    if (((MsVideoMainBytes *)temp_v1)->u08 != 0) {
+        var_a0 = ((MsVideoMainBytes *)temp_v1)->u09 != 0;
     }
     return var_a0;
 }
@@ -226,7 +226,7 @@ s32 func_0006FE4C(struct Unk_func_0006FE4C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006FE4C(struct Unk_func_0006FE4C_0 *arg0) {
-    return ~M2C_FIELD(arg0, s32 *, 0x300) != 0;
+    return ~((MsVideoMainObj *)arg0)->unk300 != 0;
 }
 #endif
 
@@ -244,7 +244,7 @@ s32 func_0006FE64(struct Unk_func_0006FE64_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006FE64(struct Unk_func_0006FE64_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x300);
+    return ((MsVideoMainObj *)arg0)->unk300;
 }
 #endif
 
@@ -260,7 +260,7 @@ void func_0006FE6C(struct Unk_func_0006FE6C_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 void func_0006FE6C(struct Unk_func_0006FE6C_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2FC) = arg1;
+    ((MsVideoMainObj *)arg0)->unk2FC = arg1;
 }
 #endif
 
@@ -276,7 +276,7 @@ void func_0006FE74(struct Unk_func_0006FE74_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 void func_0006FE74(struct Unk_func_0006FE74_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x300) = arg1;
+    ((MsVideoMainObj *)arg0)->unk300 = arg1;
 }
 #endif
 
@@ -341,7 +341,7 @@ s32 func_0007006C(struct Unk_func_0007006C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0007006C(struct Unk_func_0007006C_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x308);
+    return ((MsVideoMainObj *)arg0)->unk308;
 }
 #endif
 
@@ -366,7 +366,7 @@ s32 func_00070094(struct Unk_func_00070094_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_00070094(struct Unk_func_00070094_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x314) = arg1;
+    ((MsVideoMainObj *)arg0)->unk314 = arg1;
     return 0;
 }
 #endif
@@ -516,7 +516,7 @@ s32 func_000722C4(struct Unk_func_000722C4_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
 s32 func_000722C4(struct Unk_func_000722C4_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x98);
+    return ((MsVideoMainObj *)arg0)->unk98;
 }
 #endif
 
@@ -650,13 +650,14 @@ s32 func_0007391C(u32 arg0) {
 
 #if FW_VERSION == 300
 s32 func_00072B80(void *arg0, u32 arg1) {
-    return ((u32) M2C_FIELD(arg0, u32 *, 0x40) < arg1) == 0;
+    s32 cmp_tmp = (u32) ((MsVideoMainObj *)arg0)->unk40.u < arg1;
+    return cmp_tmp == 0;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_00072B80(void *arg0, u32 arg1) {
-    s32 cmp_tmp = (u32) M2C_FIELD(arg0, u32 *, 0x40) < arg1;
+    s32 cmp_tmp = (u32) ((MsVideoMainObj *)arg0)->unk40.u < arg1;
     return cmp_tmp == 0;
 }
 #endif

@@ -662,7 +662,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD00);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD40);
 
 s32 func_0002CD88(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) != 0;
+    return ((MsVideoMainObj *)arg0)->unk0C != 0;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD94);
@@ -672,15 +672,15 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CE1C);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CEF4);
 
 paf::SurfaceRCPtr<paf::Surface> func_0002CF88(void *arg1, const char *arg2) {
-    return ((paf::View *)M2C_FIELD(arg1, s32 *, 4))->GetTexture(arg2);
+    return ((paf::View *)((MsVideoMainObj *)arg1)->unk04.s)->GetTexture(arg2);
 }
 
 void func_0002CFB4(void *arg0, s32 arg1) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 8), M2C_UNK (**)(s32), 0x30)(arg1);
+    ((MsVideoMainVt *)((MsVideoMainObj *)arg0)->unk08.p)->fn30(arg1);
 }
 
 void func_0002CFD8(void *arg0, s32 arg1) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 8), M2C_UNK (**)(s32), 0x34)(arg1);
+    ((MsVideoMainVt *)((MsVideoMainObj *)arg0)->unk08.p)->fn34(arg1);
 }
 #endif
 
@@ -692,7 +692,7 @@ void func_0002B460(void) {
 
     temp_v0 = func_0002AFEC();
     if (temp_v0 != NULL) {
-        scePaf_C9686A21(M2C_FIELD(temp_v0, s32 *, 4));
+        scePaf_C9686A21(((MsVideoMainObj *)temp_v0)->unk04.s);
     }
 }
 #endif
@@ -768,7 +768,7 @@ void func_0002B788(void) {
 }
 
 s32 func_0002B7B8(void) {
-    return M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
+    return ((MsVideoMainObj *) paf::Framework::Instance())->unk9C;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B7D8);
@@ -903,7 +903,7 @@ void func_0002B788(void) {
 }
 
 s32 func_0002B7B8(void) {
-    return M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
+    return ((MsVideoMainObj *) paf::Framework::Instance())->unk9C;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B7D8);
@@ -1171,11 +1171,11 @@ void func_0002CC5C(void *arg0) {
 
     func_0002D084();
     temp_v0 = ((void *) paf::Framework::Instance());
-    temp_a0 = M2C_FIELD(temp_v0, u8 *, 0x94);
-    M2C_FIELD(temp_v0, u8 *, 0x94) = 1U;
-    M2C_FIELD(arg0, u8 *, 4) = temp_a0;
-    M2C_FIELD(((void *) paf::Framework::Instance()), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
-    M2C_FIELD(arg0, u8 *, 5) = (u8) M2C_FIELD(arg0, u8 *, 4);
+    temp_a0 = ((PafFrameworkBytes *)temp_v0)->u94;
+    ((PafFrameworkBytes *)temp_v0)->u94 = 1U;
+    ((MsVideoMainBytes *)arg0)->u04 = temp_a0;
+    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) ((MsVideoMainBytes *)arg0)->u04;
+    ((MsVideoMainBytes *)arg0)->u05 = (u8) ((MsVideoMainBytes *)arg0)->u04;
 }
 #else
 void func_0002CC5C(void *arg0) {
@@ -1184,11 +1184,11 @@ void func_0002CC5C(void *arg0) {
 
     func_0002B460();
     temp_v0 = ((void *) paf::Framework::Instance());
-    temp_a0 = M2C_FIELD(temp_v0, u8 *, 0x94);
-    M2C_FIELD(temp_v0, u8 *, 0x94) = 1U;
-    M2C_FIELD(arg0, u8 *, 4) = temp_a0;
-    M2C_FIELD(((void *) paf::Framework::Instance()), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
-    M2C_FIELD(arg0, u8 *, 5) = (u8) M2C_FIELD(arg0, u8 *, 4);
+    temp_a0 = ((PafFrameworkBytes *)temp_v0)->u94;
+    ((PafFrameworkBytes *)temp_v0)->u94 = 1U;
+    ((MsVideoMainBytes *)arg0)->u04 = temp_a0;
+    ((PafFrameworkBytes *) paf::Framework::Instance())->u94 = (u8) ((MsVideoMainBytes *)arg0)->u04;
+    ((MsVideoMainBytes *)arg0)->u05 = (u8) ((MsVideoMainBytes *)arg0)->u04;
 }
 #endif
 

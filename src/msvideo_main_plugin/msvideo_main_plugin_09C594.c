@@ -409,14 +409,14 @@ s32 func_0009F83C(s32 arg0, s32 arg1, s32 *arg2) {
         temp_v0 = sce_paf_private_malloc(0x1C);
         var_v1 = 1;
         if (temp_v0 != 0) {
-            M2C_FIELD(temp_v0, s32 *, 0) = arg0;
+            ((MsVideoMainObj *)temp_v0)->unk00.s = arg0;
             var_v1 = 0;
-            M2C_FIELD(temp_v0, s32 *, 0xC) = arg1;
-            M2C_FIELD(temp_v0, s32 *, 4) = 0;
-            M2C_FIELD(temp_v0, s32 *, 8) = 0;
-            M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
-            M2C_FIELD(temp_v0, s32 *, 0x14) = 0;
-            M2C_FIELD(temp_v0, s32 *, 0x18) = 0;
+            ((MsVideoMainObj *)temp_v0)->unk0C = arg1;
+            ((MsVideoMainObj *)temp_v0)->unk04.s = 0;
+            ((MsVideoMainObj *)temp_v0)->unk08.s = 0;
+            ((MsVideoMainObj *)temp_v0)->unk10 = 0;
+            ((MsVideoMainObj *)temp_v0)->unk14.s = 0;
+            ((MsVideoMainObj *)temp_v0)->unk18.s = 0;
             *arg2 = temp_v0;
         }
     }
@@ -428,7 +428,7 @@ void func_0009F8C4(s32 *arg0) {
     s32 temp_s0;
     s32 var_s1;
 
-    var_s1 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_s1 = ((MsVideoMainObj *)arg0)->unk14.s;
     if (var_s1 != 0) {
         do {
             temp_s0 = func_000A0020(var_s1);
@@ -445,7 +445,7 @@ void func_0009F8C4(s32 *arg0) {
     s32 temp_s0;
     s32 var_s1;
 
-    var_s1 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_s1 = ((MsVideoMainObj *)arg0)->unk14.s;
     if (var_s1 != 0) {
         do {
             temp_s0 = func_000A0020(var_s1);
