@@ -457,7 +457,7 @@ void func_00045BA4(void) {
 }
 
 Class_0005FC88::Class_0005FC88() {
-    ((MusicMainObj *)this)->unk04 = 0;
+    this->unk4 = 0;
 }
 
 Class_0005FC88::~Class_0005FC88() {

@@ -4812,16 +4812,16 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C840);
 
 
 extern "C" void func_00011228(s32 arg0) {
-    void **temp_v0;
-    temp_v0 = ((void **) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C7E4), 0));
+    paf::PhWidget *temp_v0;
+    temp_v0 = (paf::PhWidget *) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C7E4), 0);
     if ((u8) arg0 != 0) {
-        ((MusicMainObj *)temp_v0)->unk1FE = 0;
-        ((MusicMainObj *)temp_v0)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+        temp_v0->unk1FE = 0;
+        temp_v0->unk1FF = 0;
+        temp_v0->paf::PhWidget::UpdateCameras();
     } else {
-        ((MusicMainObj *)temp_v0)->unk1FE = 1;
-        ((MusicMainObj *)temp_v0)->unk1FF = 1;
-        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+        temp_v0->unk1FE = 1;
+        temp_v0->unk1FF = 1;
+        temp_v0->paf::PhWidget::UpdateCameras();
     }
 }
 
@@ -4829,47 +4829,47 @@ extern M2C_UNK D_0005C804;
 extern M2C_UNK D_0005C820;
 extern M2C_UNK D_0005C840;
 extern "C" void func_00011290(s32 arg0) {
-    void **a = D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
-    void **b = D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
-    void **c = D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C840), 0);
-    ((MusicMainObj *)a)->unk1FE = 0;
-    ((MusicMainObj *)a)->unk1FF = 0;
-    ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
-    ((MusicMainObj *)b)->unk1FE = 0;
-    ((MusicMainObj *)b)->unk1FF = 0;
-    ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
-    ((MusicMainObj *)c)->unk1FE = 0;
-    ((MusicMainObj *)c)->unk1FF = 0;
-    ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
+    paf::PhWidget *a = (paf::PhWidget *) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
+    paf::PhWidget *b = (paf::PhWidget *) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
+    paf::PhWidget *c = (paf::PhWidget *) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C840), 0);
+    a->unk1FE = 0;
+    a->unk1FF = 0;
+    a->paf::PhWidget::UpdateCameras();
+    b->unk1FE = 0;
+    b->unk1FF = 0;
+    b->paf::PhWidget::UpdateCameras();
+    c->unk1FE = 0;
+    c->unk1FF = 0;
+    c->paf::PhWidget::UpdateCameras();
     switch (arg0) {
     case 0:
     case 4:
         break;
     case 5:
-        ((MusicMainObj *)a)->unk1FE = 1;
-        ((MusicMainObj *)a)->unk1FF = 1;
-        ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
-        ((MusicMainObj *)b)->unk1FE = 1;
-        ((MusicMainObj *)b)->unk1FF = 1;
-        ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
+        a->unk1FE = 1;
+        a->unk1FF = 1;
+        a->paf::PhWidget::UpdateCameras();
+        b->unk1FE = 1;
+        b->unk1FF = 1;
+        b->paf::PhWidget::UpdateCameras();
         break;
     case 1:
-        ((MusicMainObj *)b)->unk1FE = 1;
-        ((MusicMainObj *)b)->unk1FF = 1;
-        ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
+        b->unk1FE = 1;
+        b->unk1FF = 1;
+        b->paf::PhWidget::UpdateCameras();
         break;
     case 2:
-        ((MusicMainObj *)c)->unk1FE = 1;
-        ((MusicMainObj *)c)->unk1FF = 1;
-        ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
+        c->unk1FE = 1;
+        c->unk1FF = 1;
+        c->paf::PhWidget::UpdateCameras();
         break;
     case 3:
-        ((MusicMainObj *)b)->unk1FE = 1;
-        ((MusicMainObj *)b)->unk1FF = 1;
-        ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
-        ((MusicMainObj *)c)->unk1FE = 1;
-        ((MusicMainObj *)c)->unk1FF = 1;
-        ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
+        b->unk1FE = 1;
+        b->unk1FF = 1;
+        b->paf::PhWidget::UpdateCameras();
+        c->unk1FE = 1;
+        c->unk1FF = 1;
+        c->paf::PhWidget::UpdateCameras();
         break;
     }
 }

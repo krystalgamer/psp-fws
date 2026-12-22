@@ -851,6 +851,7 @@ public:
 /* vtable _ZTV14Class_0005FC88 is data (vptr = label - 8 + 8) */
 class Class_0005FC88 {
 public:
+    s32 unk4;
     Class_0005FC88();
     virtual ~Class_0005FC88();
 };
@@ -1769,6 +1770,9 @@ public:
 #if FW_VERSION == 100
     s32 unk80;
     SemaBox *unk84;
+#else
+    s32 unk04;
+    s32 unk08;
 #endif
     Class_00062E20();
     virtual ~Class_00062E20();
