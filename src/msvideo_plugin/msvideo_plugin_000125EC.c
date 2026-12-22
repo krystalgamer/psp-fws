@@ -554,9 +554,15 @@ void func_0001343C(s32 arg0, s32 arg1, s32 arg2) {
     func_000168FC(arg0 - 0x38, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+void func_00013458(s32 arg0, s32 arg1, s32 arg2) {
+    func_000169B8(arg0 - 0x38, arg1, arg2);
+}
+#else
 void func_00013458(s32 arg0) {
     func_000169B8(arg0 - 0x38);
 }
+#endif
 
 void func_00013474(s32 a) { func_00012524(a - 0x38); }
 

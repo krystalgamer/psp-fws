@@ -25,6 +25,55 @@ extern "C" s32 func_000168FC(s32 a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000168FC", func_000168FC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct VObj169B8 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual s32 v24(s32, u32 *, u32 *);
+    virtual void v28(); virtual void v2C(); virtual void v30();
+    virtual s32 v34(s32, u32 *, u32 *);
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+};
+
+struct Obj169B8 {
+    u8 pad0[0x7AC];
+    VObj169B8 *obj7AC;
+};
+
+extern "C" s32 func_000169B8(s32 self_i, s32 a1, s32 out_i) {
+    Obj169B8 *self = (Obj169B8 *)self_i;
+    s32 *out = (s32 *)out_i;
+    s32 ret = 1;
+    if (__builtin_expect(out != 0, 1)) {
+        self->obj7AC->v5C();
+        u32 sp0, sp4;
+        ret = self->obj7AC->v24(a1, &sp0, &sp4);
+        if (ret != 0) {
+            ret = 1;
+        } else {
+            s32 n = self->obj7AC->v38();
+            ret = 0x302;
+            for (s32 i = n; i > 0; i--) {
+                u32 sp8, spC;
+                ret = self->obj7AC->v34(i, &sp8, &spC);
+                if (ret != 0) {
+                    continue;
+                }
+                if (sp8 == sp0 && sp4 >= spC) {
+                    *out = i;
+                    break;
+                }
+            }
+        }
+        self->obj7AC->v60();
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000168FC", func_000169B8);
 #endif
