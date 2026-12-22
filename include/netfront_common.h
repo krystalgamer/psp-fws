@@ -151,4 +151,60 @@ typedef struct NfLayoutNode {
     s32 unk24;
 } NfLayoutNode;
 
+typedef struct NfViewInner {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x14];
+    s32 unk3C;
+} NfViewInner;
+
+typedef struct NfViewObj {
+    u8 pad0[0x8];
+    s32 flags;
+    u8 padC[0x10];
+    s32 unk1C;
+    u8 pad20[0x30];
+    s32 unk50;
+    s32 unk54;
+    NfViewInner **inner;
+    u8 pad5C[0x4C];
+    void *unkA8;
+    u8 padAC[0x260];
+    s32 unk30C;
+    u8 pad310[0x1C0];
+    void *unk4D0;
+    u8 pad4D4[0x10];
+    void *unk4E4;
+} NfViewObj;
+
+typedef struct NfFrameSub {
+    u8 pad0[0x64];
+    s32 unk64;
+} NfFrameSub;
+
+typedef struct NfFrameState {
+    u8 pad0[0x10];
+    s32 *unk10;
+    u8 pad14[8];
+    s32 *unk1C;
+    u8 pad20[0x10];
+    NfFrameSub *unk30;
+} NfFrameState;
+
+typedef struct NfFrameSlotData {
+    u8 pad0[0x8];
+    s32 unk08;
+    s32 unk0C;
+    u8 pad10[4];
+    s32 (*fn14)();
+} NfFrameSlotData;
+
 #endif /* NETFRONT_COMMON_H */

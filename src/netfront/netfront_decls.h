@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "netfront_common.h"
 
 struct D_00133BC8_s {
     u8 pad0[0x8];

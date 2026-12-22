@@ -172,7 +172,7 @@ s32 func_000EE5C0(struct Unk_func_000EE5C0_0 *arg0) {
     s32 temp_s0;
 
     temp_s0 = (u8 *)arg0 + 0x8C;
-    return M2C_FIELD((sceHVNetfront_Module_234F9191(temp_s0, sceHVNetfront_Module_1461AF80(temp_s0)) + arg0->unk98), s32 *, 8);
+    return ((NfDomNode *)(sceHVNetfront_Module_234F9191(temp_s0, sceHVNetfront_Module_1461AF80(temp_s0)) + arg0->unk98))->unk08;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0EC398", func_000EE60C);

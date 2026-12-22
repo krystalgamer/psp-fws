@@ -347,7 +347,7 @@ s32 func_000D45F4(s32 arg0, s32 arg1, M2C_UNK arg2) {
     s32 (*temp_v1)(M2C_UNK, M2C_UNK);
     s32 var_v0;
 
-    temp_v1 = M2C_FIELD(M2C_FIELD(((arg1 * 0xC) + arg0), void **, 0xA8), s32 (**)(M2C_UNK, M2C_UNK), 0x14);
+    temp_v1 = ((NfFrameSlotData *)((NfViewObj *)((arg1 * 0xC) + arg0))->unkA8)->fn14;
     var_v0 = 0;
     if (temp_v1 != NULL) {
         var_v0 = temp_v1(0, arg2);

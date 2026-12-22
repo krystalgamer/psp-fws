@@ -3281,7 +3281,7 @@ s32 func_000304E0(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (func_000C9E40(arg0) == 0) {
         temp_v0 = *arg0;
         temp_a2 = temp_v0->unk54;
-        var_v1 = M2C_FIELD(M2C_FIELD(((temp_a2 * 0xC) + *temp_v0->unk0), void **, 0xA8), s32 (**)(void **, s32, s32), 0x14)(arg0, arg4, temp_a2);
+        var_v1 = ((NfFrameSlotData *)((NfViewObj *)((temp_a2 * 0xC) + *temp_v0->unk0))->unkA8)->fn14(arg0, arg4, temp_a2);
     } else {
         var_v1 = 0;
         if (func_000B2858((s32) arg0) & 4) {
@@ -3305,7 +3305,7 @@ s32 func_000305E8(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (func_000C9E40(arg0) == 0) {
         temp_v0 = *arg0;
         temp_a2 = temp_v0->unk54;
-        var_v1 = M2C_FIELD(M2C_FIELD(((temp_a2 * 0xC) + *temp_v0->unk0), void **, 0xA8), s32 (**)(void **, s32, s32), 0x14)(arg0, arg4, temp_a2);
+        var_v1 = ((NfFrameSlotData *)((NfViewObj *)((temp_a2 * 0xC) + *temp_v0->unk0))->unkA8)->fn14(arg0, arg4, temp_a2);
     } else {
         var_v1 = 0;
         if (func_000B2858((s32) arg0) & 4) {
