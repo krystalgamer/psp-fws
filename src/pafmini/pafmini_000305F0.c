@@ -360,9 +360,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF2F0);
 INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF300);
 
 extern const char D_000FF27C[];
-psjsstring *func_00031524_s(psjsstring *out, int v) __asm__("func_00031524");
 
-psjsstring *func_00031524_s(psjsstring *out, int v) {
+extern "C" psjsstring *func_00031524(psjsstring *out, int v) {
     unsigned char b[0x30];
     unsigned short w[0x28];
     ((int(*)(char *,int,const char *,int))sce_paf_private_snprintf)((char *)b, 0x21, D_000FF27C, v);
@@ -371,21 +370,16 @@ psjsstring *func_00031524_s(psjsstring *out, int v) {
     return new (out) psjsstring(w);
 }
 
-extern "C" void *func_000315A0(void *t, float f);
-
-extern "C" void *func_000315A0(void *t, float f) {
+extern "C" psjsstring func_000315A0(float f) {
     u8 buf[64];
     u16 w[64];
     func_0002F2D0(buf, 0x3F, f);
     s32 n = sce_paf_private_strlen(buf) + 1;
     for (s32 i = 0; i < n; i++) w[i] = buf[i];
-    new (t) psjsstring(w);
-    return t;
+    return psjsstring(w);
 }
 
-extern "C" psjsstring *func_00031610(psjsstring *out, unsigned k);
-
-extern "C" psjsstring *func_00031610(psjsstring *out, unsigned k) {
+extern "C" psjsstring func_00031610(unsigned k) {
     const unsigned short *p = 0;
     switch (k) {
     case 0: p = D_000FF280; break;
@@ -398,8 +392,7 @@ extern "C" psjsstring *func_00031610(psjsstring *out, unsigned k) {
     case 8: p = D_000FF2F0; break;
     case 9: p = D_000FF300; break;
     }
-    new (out) psjsstring(p);
-    return out;
+    return psjsstring(p);
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF338);
@@ -408,8 +401,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF344);
 
 extern const unsigned short D_000FF338[];
 extern const unsigned short D_000FF344[];
-psjsstring func_000315A0_s(float) __asm__("func_000315A0");
-psjsstring func_00031610_s(unsigned) __asm__("func_00031610");
 
 psjsstring PSJSValue::ToString() const {
     PSJSValueImpl *v = impl;
@@ -418,7 +409,7 @@ psjsstring PSJSValue::ToString() const {
         switch (v->type) {
         case 2: if (v->b) return psjsstring(D_000FF338); return psjsstring(D_000FF344);
         case 3: return psjsstring(v->i);
-        case 4: return func_000315A0_s(v->f);
+        case 4: return func_000315A0(v->f);
         case 8: return psjsstring(*v->str);
         case 9: {
             PSJSValue p = func_00030C18(this);
@@ -427,7 +418,7 @@ psjsstring PSJSValue::ToString() const {
         default: t = *(PSJSValueType *)&v->type; break;
         }
     }
-    return func_00031610_s(t);
+    return func_00031610(t);
 }
 
 static inline bool PsjsStrEmpty(const psjsstring *s) {

@@ -621,8 +621,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000161A0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" u8 D_000FF5B4_00013B68[] __asm__("D_000FF5B4");
-extern "C" void func_00013B68(struct Unk_func_00013B68_0 *p_) { void **p = (void **) p_; p[0] = D_000FF5B4_00013B68; p[1] = 0; }
+extern "C" void func_00013B68(struct Unk_func_00013B68_0 *p_) { void **p = (void **) p_; p[0] = &D_000FF5B4; p[1] = 0; }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
