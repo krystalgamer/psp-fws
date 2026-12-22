@@ -925,7 +925,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001B00);
 
 #if FW_VERSION >= 282
 void func_00001C50(void) {
-    func_000042DC(D_000A4064, 1);
+    func_000042DC((MusicMainObj *)D_000A4064, 1);
 }
 #endif
 
@@ -935,7 +935,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001C50);
 
 #if FW_VERSION == 260
 void func_00001C50(void) {
-    func_00030AD0((s32) &D_00099090, 1);
+    func_00030AD0((MusicMainObj *) &D_00099090, 1);
 }
 #endif
 
@@ -945,7 +945,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001D2C);
 
 #if FW_VERSION >= 282
 void func_00001D98(void) {
-    func_000042DC(D_000A4064, 3);
+    func_000042DC((MusicMainObj *)D_000A4064, 3);
 }
 #endif
 
@@ -955,7 +955,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001D98);
 
 #if FW_VERSION == 260
 void func_00001D98(void) {
-    func_00030AD0((s32) &D_00099090, 3);
+    func_00030AD0((MusicMainObj *) &D_00099090, 3);
 }
 #endif
 
@@ -1888,8 +1888,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004240);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_000042DC(void *arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+void func_000042DC(MusicMainObj *obj, s32 arg1) {
     void **temp_v0;
     void **temp_v0_2;
 

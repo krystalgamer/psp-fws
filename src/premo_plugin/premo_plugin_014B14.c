@@ -441,15 +441,14 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
     return 0;
 }
 #else
-s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
-    PremoObj *obj = (PremoObj *)arg0;
+s32 func_00017F2C(PremoObj *obj) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = arg0->unk9C;
+    temp_v0 = *(s32 *)((u8 *)obj + 0x9C);
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        arg0->unk9C = 0;
+        *(s32 *)((u8 *)obj + 0x9C) = 0;
     }
     temp_v0_2 = obj->unk94;
     if (temp_v0_2 != 0) {
@@ -472,8 +471,7 @@ s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
     return temp_a1;
 }
 #else
-s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
-    PremoObj *obj = (PremoObj *)arg0;
+s32 func_00018058(PremoObj *obj) {
     s32 temp_a1;
 
     temp_a1 = obj->unk74;

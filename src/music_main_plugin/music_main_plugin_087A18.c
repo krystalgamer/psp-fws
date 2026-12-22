@@ -344,8 +344,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_000899FC);
 #endif
 
 #if FW_VERSION == 260
-s32 func_00089BDC(s32 arg0) {
-    MusicFlags *obj = (MusicFlags *)arg0;
+s32 func_00089BDC(MusicFlags *obj) {
     return (obj->unk04 << 8) | obj->unk05;
 }
 #endif
@@ -357,13 +356,11 @@ s32 func_00089BDC(s32 arg0) {
 #endif
 
 #if FW_VERSION == 260
-s32 func_000783EC(void *arg0) {
-    MusicFlags *obj = (MusicFlags *)arg0;
+s32 func_000783EC(MusicFlags *obj) {
     return (obj->unk06 << 8) | obj->unk07;
 }
 
-s32 func_00078400(void *arg0) {
-    MusicFlags *obj = (MusicFlags *)arg0;
+s32 func_00078400(MusicFlags *obj) {
     return (obj->unk08 << 8) | obj->unk09;
 }
 #endif

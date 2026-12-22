@@ -308,8 +308,7 @@ void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
     }
 }
 #else
-void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
-    PremoObj *obj = (PremoObj *)arg0;
+void func_0000A91C(PremoObj *obj) {
     s32 temp_v0;
 
     temp_v0 = obj->unk10;
