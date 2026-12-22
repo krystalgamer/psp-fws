@@ -27,9 +27,7 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
-    ImposeWidget *w = (ImposeWidget *) arg0;
-
+void func_0000015C(ImposeWidget *w) {
     w->unk1FE = 0;
     w->unk1FF = 0;
     w->UpdateCameras();
@@ -49,9 +47,7 @@ void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_00000180(struct Unk_func_00000180_0 *arg0) {
-    ImposeWidget *w = (ImposeWidget *) arg0;
-
+void func_00000180(ImposeWidget *w) {
     w->unk1FE = 0;
     w->unk1FF = 0;
     w->UpdateCameras();

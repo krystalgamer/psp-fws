@@ -32,8 +32,8 @@ s32 func_000058D8(UpdApp *app) {
     return 0;
 }
 
-void func_00003F14(void *arg0) {
-    sceIoClose(((UpdState *)arg0)->fd4C);
+void func_00003F14(UpdState *arg0) {
+    sceIoClose(arg0->fd4C);
 }
 
 s32 func_00003F30(UpdState *arg0) {

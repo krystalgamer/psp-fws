@@ -1872,7 +1872,7 @@ M2C_UNK func_00017560(...);
 void func_00017644(SysconfPageMgr *mgr);
 #endif
 void func_00017668(struct Unk_func_00017668_0 *arg0);
-void func_00017694(s32 arg0, s32 arg1);
+void func_00017694(ScPageMgr *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000176C4(SysconfPageMgr *mgr);
 #endif

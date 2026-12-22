@@ -963,8 +963,7 @@ void func_0000E6A4(void *arg0) {
     ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 
-void func_00017694(s32 arg0, s32 arg1) {
-    ScPageMgr *obj = (ScPageMgr *)arg0;
+void func_00017694(ScPageMgr *obj, s32 arg1) {
     obj->unk30 = arg1;
     ((paf::View *)obj->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
 }

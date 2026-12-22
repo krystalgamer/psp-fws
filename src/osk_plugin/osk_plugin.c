@@ -4865,8 +4865,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A064);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
-void func_000079F0(void *arg0, s32 arg1) {
-    OskInputBox *obj = (OskInputBox *)arg0;
+void func_000079F0(OskInputBox *obj, s32 arg1) {
     scePaf_D1EE972C(obj->text, arg1, 0, ((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength()));
 }
 #endif

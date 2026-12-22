@@ -1638,21 +1638,20 @@ void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
 #endif
 
 #if FW_VERSION < 150
-void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
-    CuRegHandle *obj = (CuRegHandle *)arg0;
+void func_00001550(CuRegHandle *obj) {
     s32 temp_a0;
     s32 temp_a0_2;
 
-    temp_a0 = arg0->unk4;
+    temp_a0 = obj->regOrFd;
     if (temp_a0 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushCategory(temp_a0);
         }
-        sceRegCloseCategory(arg0->unk4);
+        sceRegCloseCategory(obj->regOrFd);
     }
     temp_a0_2 = obj->regHandle;
     if (temp_a0_2 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
         sceRegCloseRegistry(obj->regHandle);
@@ -1685,21 +1684,20 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_63FFE887);
 #endif
 
 #if FW_VERSION < 150
-void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
-    CuRegHandle *obj = (CuRegHandle *)arg0;
+void sceVshCommonUtil_98E57F6D(CuRegHandle *obj) {
     s32 temp_a0;
     s32 temp_a0_2;
 
-    temp_a0 = arg0->unk4;
+    temp_a0 = obj->regOrFd;
     if (temp_a0 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushCategory(temp_a0);
         }
-        sceRegCloseCategory(arg0->unk4);
+        sceRegCloseCategory(obj->regOrFd);
     }
     temp_a0_2 = obj->regHandle;
     if (temp_a0_2 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
         sceRegCloseRegistry(obj->regHandle);

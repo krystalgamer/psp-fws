@@ -585,8 +585,8 @@ s32 func_00003588(s32);
 #if FW_VERSION != 100
 s32 func_000035B8(s32);
 #endif
-void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_00003878(CgObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_00003894(CgObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000038B0(CgPageSwitch *p);
 bool func_00003A50(s32 type);
 CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg);
@@ -635,7 +635,7 @@ void sceVshCommonGui_82535BC4(s32 *arg0);
 void sceVshCommonGui_87B1CFE5(s32 *arg0);
 void sceVshCommonGui_8F414E35(s32 *arg0);
 void sceVshCommonGui_9F196654(s32 *arg0);
-void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2);
+void sceVshCommonGui_9F41313E(CgObj *arg0, s32 arg1, s32 arg2);
 s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f);
 s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind);
 s32 sceVshCommonGui_C1660004(void);

@@ -1137,7 +1137,7 @@ void func_00007944(void);
 void func_000079F0(OskEdit *o, VWStr *out);
 #endif
 #else
-void func_000079F0(void *arg0, s32 arg1);
+void func_000079F0(OskInputBox *arg0, s32 arg1);
 #endif
 s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
