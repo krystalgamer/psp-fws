@@ -64,29 +64,29 @@ void VStrArray::PushBack(const VStr &s) {
     this->count++;
 }
 
-void VStrArray::Reserve(s32 n) {
-    if (data == 0) {
-        data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
-        capacity = n;
+extern "C" void func_0000E0BC(VStrArray *self, s32 n) {
+    if (self->data == 0) {
+        self->data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
+        self->capacity = n;
         return;
     }
     Str_000032BC *nd = (Str_000032BC *) sce_paf_private_malloc2(n * sizeof(Str_000032BC));
-    for (s32 i = 0; i < count; i++) {
-        Str_000032BC *src = (Str_000032BC *) &data[i];
+    for (s32 i = 0; i < self->count; i++) {
+        Str_000032BC *src = (Str_000032BC *) &self->data[i];
         Str_000032BC *p = &nd[i];
         if (p != 0) {
             new (p) Str_000032BC(*src);
         }
     }
-    for (s32 i = 0; i < count; i++) {
-        ((Str_000032BC *) &data[i])->~Str_000032BC();
+    for (s32 i = 0; i < self->count; i++) {
+        ((Str_000032BC *) &self->data[i])->~Str_000032BC();
     }
     {
-        VStr *old = data;
+        VStr *old = self->data;
         sce_paf_private_free2(old);
     }
-    data = (VStr *) nd;
-    capacity = n;
+    self->data = (VStr *) nd;
+    self->capacity = n;
 }
 
 void func_0000E1E0(s32 arg0) {
