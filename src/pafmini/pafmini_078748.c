@@ -1058,12 +1058,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B4FC);
 extern "C" void func_0007B040(void *, s32);
 extern "C" void func_0007BE90(void *, s32);
 
-extern "C" void func_0007B728(void *self_) {
-    struct PafXmAppear *self = (struct PafXmAppear *) self_;
-    func_0007B040(self, 0x10002);
-    self->unk1538 = 10;
-    func_0007BE90(self, self->unk1548 | self->unk154C);
-    void *w = self->unk280;
+extern "C" void func_0007B728(void *, s32);
+void PafXmAppear::Method_0007B728() {
+    func_0007B040(this, 0x10002);
+    this->unk1538 = 10;
+    func_0007BE90(this, this->unk1548 | this->unk154C);
+    void *w = this->unk280;
     if (__builtin_expect(w != 0, 0)) {
         ((void (*)(void *, s32, s32))func_0004A0A4)(w, 0x22, 0);
         vec4 v;
@@ -1071,9 +1071,9 @@ extern "C" void func_0007B728(void *self_) {
         v.y = 0.0f;
         v.z = 0.0f;
         v.w = 1.0f;
-        ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->unk280, 0x12, &v);
+        ((void (*)(void *, s32, const vec4 *))func_0004A290)(this->unk280, 0x12, &v);
     }
-    void *w2 = self->unk284;
+    void *w2 = this->unk284;
     if (__builtin_expect(w2 != 0, 0)) {
         ((void (*)(void *, s32, s32))func_0004A0A4)(w2, 0x22, 0);
         vec4 v;
@@ -1081,7 +1081,7 @@ extern "C" void func_0007B728(void *self_) {
         v.y = 0.0f;
         v.z = 0.0f;
         v.w = 1.0f;
-        ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->unk284, 0x12, &v);
+        ((void (*)(void *, s32, const vec4 *))func_0004A290)(this->unk284, 0x12, &v);
     }
 }
 #else

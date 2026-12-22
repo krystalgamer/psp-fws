@@ -11,8 +11,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004099C);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002053C);
 
 s32 func_000205F4(s32 arg0, void *arg1, float *arg2) {
-    if (((arg0 != 0) & (arg1 != NULL)) && (M2C_FIELD(arg1, s32 *, 8) & 1) && (arg2 != NULL)) {
-        *arg2 = M2C_FIELD(arg1, float *, 0x28);
+    if (((arg0 != 0) & (arg1 != NULL)) && (((struct PafPngInfo *) arg1)->valid & 1) && (arg2 != NULL)) {
+        *arg2 = ((struct PafPngInfo *) arg1)->gamma;
         return 1;
     }
     return 0;
@@ -62,7 +62,7 @@ u8 func_000411D4(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, u8 *, 0x5E4);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk5E4;
     }
     return var_v0;
 }
@@ -72,7 +72,7 @@ s32 func_000411E8(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x5D4);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk5D4;
     }
     return var_v0;
 }
@@ -84,7 +84,7 @@ s32 func_00042048(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x470);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk470;
     }
     return var_v0;
 }
@@ -96,7 +96,7 @@ s32 func_000411FC_v100(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x470);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk470;
     }
     return var_v0;
 }
@@ -108,7 +108,7 @@ s32 func_00041210(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x5FC);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk5FC;
     }
     return var_v0;
 }
@@ -132,7 +132,7 @@ u8 func_00041264(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, u8 *, 0x5F5);
+        var_v0 = (u8) ((struct PafPngStruct *) arg0)->unk5F5;
     }
     return var_v0;
 }
@@ -142,7 +142,7 @@ s32 func_00041278(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x5F8);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk5F8;
     }
     return var_v0;
 }
@@ -152,7 +152,7 @@ s32 func_0004128C(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x620);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk620;
     }
     return var_v0;
 }
@@ -162,7 +162,7 @@ s32 func_000412A0(void *arg0) {
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x624);
+        var_v0 = ((struct PafPngStruct *) arg0)->unk624;
     }
     return var_v0;
 }
@@ -385,8 +385,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_000437CC);
 s32 func_00023060(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x400;
-    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x400;
+    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
     return temp_v0;
 }
 #endif
@@ -395,8 +395,8 @@ s32 func_00023060(s32 arg0) {
 s32 func_00023070(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x40000;
-    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x40000;
+    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
     return temp_v0;
 }
 #endif
@@ -485,14 +485,14 @@ void func_00023AAC(struct Unk_func_00023AAC_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000442D8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x1000);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x1000);
 }
 
 s32 func_00023AC0(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x1000;
+    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
     return temp_v0;
 }
 #endif
@@ -503,7 +503,7 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00023AC0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000442F8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x1000);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x1000);
 }
 #endif
 
@@ -517,8 +517,8 @@ void func_00023AD8(struct Unk_func_00023AD8_0 *arg0) {
 s32 func_00023AF0(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x4000;
-    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x4000;
+    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
     return temp_v0;
 }
 
@@ -560,9 +560,9 @@ void func_00045A1C(void *arg0, s32 arg1) {
     u8 *var_a1_3;
     u8 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 9);
+    temp_v1 = ((struct PafPngRowInfo *) arg0)->bit_depth;
     if (temp_v1 < 8U) {
-        temp_a2 = M2C_FIELD(arg0, u32 *, 0);
+        temp_a2 = ((struct PafPngRowInfo *) arg0)->width;
         switch (temp_v1) {                          /* irregular */
         case 1:
             var_a1 = arg1 + ((u32) (temp_a2 - 1) >> 3);
@@ -622,9 +622,9 @@ void func_00045A1C(void *arg0, s32 arg1) {
             }
             break;
         }
-        M2C_FIELD(arg0, u8 *, 9) = 8U;
-        M2C_FIELD(arg0, s8 *, 0xB) = (s8) (M2C_FIELD(arg0, u8 *, 0xA) * 8);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_a2 * M2C_FIELD(arg0, u8 *, 0xA));
+        ((struct PafPngRowInfo *) arg0)->bit_depth = 8U;
+        ((struct PafPngRowInfo *) arg0)->pixel_depth = (s8) (((struct PafPngRowInfo *) arg0)->channels * 8);
+        ((struct PafPngRowInfo *) arg0)->rowbytes = (s32) (temp_a2 * ((struct PafPngRowInfo *) arg0)->channels);
     }
 }
 
@@ -887,8 +887,8 @@ void func_0002BEAC(s32 arg0, void *arg1) {
     u8 temp_v1_3;
     u8 temp_v1_4;
 
-    temp_v1 = M2C_FIELD(arg1, u8 *, 0);
-    if (((((u32) (temp_v1 - 0x41) >= 0x3AU) | ((u32) (temp_v1 - 0x5B) < 6U)) != 0) || (temp_v1_2 = M2C_FIELD(arg1, u8 *, 1), ((((u32) (temp_v1_2 - 0x41) >= 0x3AU) | ((u32) (temp_v1_2 - 0x5B) < 6U)) != 0)) || (temp_v1_3 = M2C_FIELD(arg1, u8 *, 2), ((((u32) (temp_v1_3 - 0x41) >= 0x3AU) | ((u32) (temp_v1_3 - 0x5B) < 6U)) != 0)) || (temp_v1_4 = M2C_FIELD(arg1, u8 *, 3), ((((u32) (temp_v1_4 - 0x41) >= 0x3AU) | ((u32) (temp_v1_4 - 0x5B) < 6U)) != 0))) {
+    temp_v1 = ((u8 *) arg1)[0];
+    if (((((u32) (temp_v1 - 0x41) >= 0x3AU) | ((u32) (temp_v1 - 0x5B) < 6U)) != 0) || (temp_v1_2 = ((u8 *) arg1)[1], ((((u32) (temp_v1_2 - 0x41) >= 0x3AU) | ((u32) (temp_v1_2 - 0x5B) < 6U)) != 0)) || (temp_v1_3 = ((u8 *) arg1)[2], ((((u32) (temp_v1_3 - 0x41) >= 0x3AU) | ((u32) (temp_v1_3 - 0x5B) < 6U)) != 0)) || (temp_v1_4 = ((u8 *) arg1)[3], ((((u32) (temp_v1_4 - 0x41) >= 0x3AU) | ((u32) (temp_v1_4 - 0x5B) < 6U)) != 0))) {
         func_000404A8(arg0, (s32) "invalid chunk type");
     }
 }
@@ -901,8 +901,8 @@ void func_0002BEAC(s32 arg0, void *arg1) {
     u8 temp_v1_3;
     u8 temp_v1_4;
 
-    temp_v1 = M2C_FIELD(arg1, u8 *, 0);
-    if (((((u32) (temp_v1 - 0x41) >= 0x3AU) | ((u32) (temp_v1 - 0x5B) < 6U)) != 0) || (temp_v1_2 = M2C_FIELD(arg1, u8 *, 1), ((((u32) (temp_v1_2 - 0x41) >= 0x3AU) | ((u32) (temp_v1_2 - 0x5B) < 6U)) != 0)) || (temp_v1_3 = M2C_FIELD(arg1, u8 *, 2), ((((u32) (temp_v1_3 - 0x41) >= 0x3AU) | ((u32) (temp_v1_3 - 0x5B) < 6U)) != 0)) || (temp_v1_4 = M2C_FIELD(arg1, u8 *, 3), ((((u32) (temp_v1_4 - 0x41) >= 0x3AU) | ((u32) (temp_v1_4 - 0x5B) < 6U)) != 0))) {
+    temp_v1 = ((u8 *) arg1)[0];
+    if (((((u32) (temp_v1 - 0x41) >= 0x3AU) | ((u32) (temp_v1 - 0x5B) < 6U)) != 0) || (temp_v1_2 = ((u8 *) arg1)[1], ((((u32) (temp_v1_2 - 0x41) >= 0x3AU) | ((u32) (temp_v1_2 - 0x5B) < 6U)) != 0)) || (temp_v1_3 = ((u8 *) arg1)[2], ((((u32) (temp_v1_3 - 0x41) >= 0x3AU) | ((u32) (temp_v1_3 - 0x5B) < 6U)) != 0)) || (temp_v1_4 = ((u8 *) arg1)[3], ((((u32) (temp_v1_4 - 0x41) >= 0x3AU) | ((u32) (temp_v1_4 - 0x5B) < 6U)) != 0))) {
         func_0001FF44(arg0, (s32) "invalid chunk type");
     }
 }
@@ -1106,8 +1106,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002EAC4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0002EAC4(void *arg0, s8 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, 0x5F5) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x5F8) = arg2;
+    ((struct PafPngStruct *) arg0)->unk5F5 = arg1;
+    ((struct PafPngStruct *) arg0)->unk5F8 = arg2;
 }
 #endif
 
@@ -1156,15 +1156,15 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002EBB8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0004F394(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x20000);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20000);
 }
 
 void func_0004F3A8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x80000);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x80000);
 }
 
 void func_0004F3BC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) | 0x20);
+    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F3CC);
@@ -1176,15 +1176,15 @@ void func_0004F488(void *arg0, void *arg1) {
     void *var_a1;
 
     var_a1 = arg1;
-    if (M2C_FIELD(arg0, u8 *, 9) == 0x10) {
-        temp_lo = M2C_FIELD(arg0, s32 *, 0) * M2C_FIELD(arg0, u8 *, 0xA);
+    if (((struct PafPngRowInfo *) arg0)->bit_depth == 0x10) {
+        temp_lo = (s32) ((struct PafPngRowInfo *) arg0)->width * ((struct PafPngRowInfo *) arg0)->channels;
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
-                temp_v0 = M2C_FIELD(var_a1, u8 *, 0);
+                temp_v0 = ((u8 *) var_a1)[0];
                 var_a2 += 1;
-                M2C_FIELD(var_a1, u8 *, 0) = (u8) M2C_FIELD(var_a1, u8 *, 1);
-                M2C_FIELD(var_a1, u8 *, 1) = temp_v0;
+                ((u8 *) var_a1)[0] = (u8) ((u8 *) var_a1)[1];
+                ((u8 *) var_a1)[1] = temp_v0;
                 var_a1 += 2;
             } while (var_a2 < temp_lo);
         }
@@ -1206,13 +1206,13 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F560);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F8A8);
 
 void func_0004F9D4(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x420) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x424) = arg2;
-    M2C_FIELD(arg0, s8 *, 0x425) = arg3;
+    ((struct PafPngStruct *) arg0)->unk420 = arg1;
+    ((struct PafPngStruct *) arg0)->unk424 = arg2;
+    ((struct PafPngStruct *) arg0)->unk425 = arg3;
 }
 
 s32 func_0004F9E4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x420);
+    return ((struct PafPngStruct *) arg0)->unk420;
 }
 
 M2C_UNK *get_crc_table(void) {
@@ -1254,10 +1254,10 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_000503E4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_000503E4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_000D5E64;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 9;
-    M2C_FIELD(arg0, M2C_UNK **, 0x48) = &D_000D6664;
-    M2C_FIELD(arg0, s32 *, 0x50) = 5;
+    ((struct PafPngStruct *) arg0)->lencode = &D_000D5E64;
+    ((struct PafPngStruct *) arg0)->lenbits = 9;
+    ((struct PafPngStruct *) arg0)->distcode = &D_000D6664;
+    ((struct PafPngStruct *) arg0)->distbits = 5;
 }
 #endif
 
@@ -1292,10 +1292,10 @@ void png_do_swap(struct Unk_png_do_swap_0 *arg0, void *arg1) {
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
-                temp_v0 = M2C_FIELD(var_a1, u8 *, 0);
+                temp_v0 = ((u8 *) var_a1)[0];
                 var_a2 += 1;
-                M2C_FIELD(var_a1, u8 *, 0) = (u8) M2C_FIELD(var_a1, u8 *, 1);
-                M2C_FIELD(var_a1, u8 *, 1) = temp_v0;
+                ((u8 *) var_a1)[0] = (u8) ((u8 *) var_a1)[1];
+                ((u8 *) var_a1)[1] = temp_v0;
                 var_a1 += 2;
             } while (var_a2 < temp_lo);
         }

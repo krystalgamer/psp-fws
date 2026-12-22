@@ -1180,8 +1180,8 @@ void func_000C2EEC(s32 arg0, s32 arg1, bool arg2) {
     ((paf::PhSPrim *)(arg0))->SetStyle(arg1, arg2);
 }
 #else
-void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {
-    ((s32 (*)(char *, s32, s32))func_00069234)((char *)arg0, arg1, arg2 & 0xFF);
+void func_000C2EEC(s32 arg0, s32 arg1, bool arg2) {
+    func_00069234((char *)arg0, arg1, arg2);
 }
 #endif
 

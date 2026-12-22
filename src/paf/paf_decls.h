@@ -4686,6 +4686,9 @@ struct PafXmAppear {
     u8 pad153C[0xC];
     s32 unk1548;
     s32 unk154C;
+#ifdef __cplusplus
+    void Method_00109DAC();
+#endif
 };
 
 struct PafAnimParam {
@@ -8958,7 +8961,7 @@ void func_000C2D0C(void);
 #if FW_VERSION == 100
 void func_000C2D68(void *arg0);
 #endif
-#if defined(__cplusplus) && FW_VERSION >= 150
+#ifdef __cplusplus
 void func_000C2EEC(s32 arg0, s32 arg1, bool arg2);
 #else
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2);
