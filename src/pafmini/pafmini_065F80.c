@@ -416,35 +416,17 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8
 #if FW_VERSION == 100
 struct S_00067304 { void *p; s32 n; };
 extern "C" void func_00067304(S_00067304 *t);
-void func_0007E574(char *self) {
-    *(void **)self = &D_000D9050;
+class Class_000D9050 : public paf::PhWidget {
+public:
+    virtual ~Class_000D9050();
+};
+Class_000D9050::~Class_000D9050() {
+    char *self = (char *) this;
     func_0003F754((s32)self);
     if (*(s32 *)(self + 0x1CC) != 0) {
         func_0003F504(self);
     }
     func_00067304((S_00067304 *)(self + 0x550));
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-void func_00066DB4(char *self) {
-    *(void **)self = &D_000D9050;
-    func_0003F754((s32)self);
-    if (*(s32 *)(self + 0x1CC) != 0) {
-        func_0003F504(self);
-    }
-    func_00067304((S_00067304 *)(self + 0x550));
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-void func_00066E10(char *self) {
-    *(void **)self = &D_000D9050;
-    func_0003F754((s32)self);
-    if (*(s32 *)(self + 0x1CC) != 0) {
-        func_0003F504(self);
-    }
-    func_00067304((S_00067304 *)(self + 0x550));
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-    ::operator delete((void *)self);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E574);
