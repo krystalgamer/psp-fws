@@ -187,15 +187,15 @@ INCLUDE_ASM("nonmatchings/music_common", func_00000AA4);
 #endif
 
 #if FW_VERSION < 282
-void music_common_AD4A8D7D(void *arg0, void *arg1) {
+void music_common_AD4A8D7D(MusicCommonObj *arg0, MusicCommonObj *arg1) {
     s32 temp_a0;
     s32 temp_v0;
 
-    temp_a0 = ((MusicCommonObj *)arg0)->unk04;
-    if ((temp_a0 == 0) || (temp_v0 = ((MusicCommonObj *)arg1)->unk04, (temp_v0 == 0))) {
-        func_00000324(((MusicCommonObj *)arg0)->unk08, ((MusicCommonObj *)arg1)->unk08);
+    temp_a0 = arg0->unk04;
+    if ((temp_a0 == 0) || (temp_v0 = arg1->unk04, (temp_v0 == 0))) {
+        func_00000324(arg0->unk08, arg1->unk08);
     } else if (sce_paf_private_strcasecmp(temp_a0, temp_v0) == 0) {
-        sce_paf_private_strcmp(((MusicCommonObj *)arg0)->unk04, ((MusicCommonObj *)arg1)->unk04);
+        sce_paf_private_strcmp(arg0->unk04, arg1->unk04);
     }
 }
 #endif
