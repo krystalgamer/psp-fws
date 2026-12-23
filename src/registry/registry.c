@@ -3343,9 +3343,78 @@ end:
 INCLUDE_ASM("nonmatchings/registry", func_00004F2C);
 #endif
 
-INCLUDE_ASM("nonmatchings/registry", sceRegGetKeysNum);
+#if FW_VERSION < 150
+s32 sceRegGetKeysNum(SceRegIndexEntry *cat, s32 *num) {
+    s32 res;
+    s32 ret;
+    u32 oldK1 = shiftK1();
 
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto err;
+    }
+    if (regIsCategoryOpen(cat) == NULL) {
+        ret = 0x8008272E;
+        goto err;
+    }
+    if (cat->opened == NULL && cat->opened->buf == NULL) {
+        ret = 0x80082725;
+        goto err;
+    }
+    *num = ((SceRegCatData *)cat->opened->buf)->numKeys;
+    ret = 0;
+    goto out;
+err:
+    *num = 0;
+out:
+    res = sceKernelSignalSema(g_semaId, 1);
+    if (res != 0) {
+        ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/registry", sceRegGetKeysNum);
+#endif
+
+#if FW_VERSION < 150
+s32 sceRegGetKeys(SceRegIndexEntry *cat, char *buf, s32 num) {
+    s32 res;
+    s32 ret;
+    s32 i;
+    SceRegCatData *d;
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto out;
+    }
+    if (regIsCategoryOpen(cat) == NULL) {
+        ret = 0x8008272E;
+        goto out;
+    }
+    d = cat->opened->buf;
+    for (i = 0; i < num; i++) {
+        SceRegKeyEntry *e = (SceRegKeyEntry *)d + i + 1;
+
+        memset(buf + i * 0x1B, 0, 0x1B);
+        memcpy(buf + i * 0x1B, e->name, 26);
+    }
+    ret = 0;
+out:
+    res = sceKernelSignalSema(g_semaId, 1);
+    if (res != 0) {
+        ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegGetKeys);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000052C0);
