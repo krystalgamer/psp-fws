@@ -4021,11 +4021,16 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008330);
 #if FW_VERSION == 100
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *, s32);
 
-extern "C" void func_0000853C(paf::View *self, paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
+struct View100_Ops : public paf::View {
+    void SetWidgetTex(paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt);
+    void SetWidgetStyle(paf::PhWidget *w, s32 a, s32 name);
+    s32 FindSound(const char *name);
+};
+void View100_Ops::SetWidgetTex(paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
     int h;
-    func_0003419C((u8 *)self->resource, (u8 *)name, (u32 *)&h);
+    func_0003419C((u8 *)this->resource, (u8 *)name, (u32 *)&h);
     if (h != 0) {
-        paf::SurfaceRCPtr<paf::Surface> tex = func_0000A614(self, h);
+        paf::SurfaceRCPtr<paf::Surface> tex = func_0000A614(this, h);
         w->SetTexture(tex, id);
     } else {
         w->SetTexture(*deflt, id);
@@ -4039,14 +4044,14 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000853C);
 extern "C" s32 *func_0000A928(s32 *, const u16 *, s32);
 extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *, u32 *);
 
-extern "C" void func_00008618(paf::View *self, paf::PhWidget *w, s32 a, s32 name) {
+void View100_Ops::SetWidgetStyle(paf::PhWidget *w, s32 a, s32 name) {
     u16 type;
     s32 t[2];
     s32 pad[4];
     s32 str;
     u32 len;
     s32 k = ((s32 *) D_000E15A8)[0x90 / 4];
-    PAF_Resource_ResolveRefString((s32) self->resource, name, k, &type, &str, &len);
+    PAF_Resource_ResolveRefString((s32) this->resource, name, k, &type, &str, &len);
     if (str != 0 && type != 0) {
         if (type == 1)
             len >>= 1;
@@ -4756,7 +4761,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000090CC);
 #if FW_VERSION == 100
 extern char D_000D17C8[];
 
-extern "C" s32 func_00009178(paf::View *self, const char *name) {
+s32 View100_Ops::FindSound(const char *name) {
     PafMapRef it(0);
     {
     PafMapTmp_9178 tmp;
@@ -4765,7 +4770,7 @@ extern "C" s32 func_00009178(paf::View *self, const char *name) {
     key[0] = (s32) &D_000E6030;
     key[1] = 0;
     func_00002464((s32) key, (s32) name);
-    func_0000AC08((s32 *) &tmp, (s32) self + 0x2C, (s32) key);
+    func_0000AC08((s32 *) &tmp, (s32) this + 0x2C, (s32) key);
     it.node = tmp.node;
     ((void (*)(s32 *)) func_000021EC)(key);
     }
@@ -4773,7 +4778,7 @@ extern "C" s32 func_00009178(paf::View *self, const char *name) {
         sce_paf_private_printf(D_000D17C8, name);
         return 0;
     }
-    return *(s32 *) (*(char **) ((char *) self + 0x28) + it.node[6] * 12 + 4);
+    return *(s32 *) (*(char **) ((char *) this + 0x28) + it.node[6] * 12 + 4);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009178);

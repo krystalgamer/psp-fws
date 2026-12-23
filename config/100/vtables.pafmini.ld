@@ -987,3 +987,11 @@ func_00073454 = _ZN10S_0007345411Fn_00073454Ev;
 func_000A2F60 = _ZN11Glyph_A2F6011Fn_000A2F60EPviii;
 func_000A1A7C = _ZN14GlyphObj_A1A7C11Fn_000A1A7CEji;
 func_00054964 = _ZN6W5496411Fn_00054964Eii;
+/* w-neon320: Batch 10 PhXmBar/PhWidget/View/PhHandler/Obj_49EB8 1.00 methods */
+func_000194EC = _ZN9Obj_193309GetStrideEi;
+func_00053194 = _ZN10PhW_RC_Ops12ResetRecurseEv;
+func_00054334 = _ZN12Widget_5433412UpdateMatrixEv;
+func_0000853C = _ZN11View100_Ops12SetWidgetTexEPN3paf8PhWidgetEiiPKNS0_12SurfaceRCPtrINS0_7SurfaceEEE;
+func_00008618 = _ZN11View100_Ops14SetWidgetStyleEPN3paf8PhWidgetEii;
+func_00009178 = _ZN11View100_Ops9FindSoundEPKc;
+func_00043008 = _ZN15PhHandler_430088HandleEvEP13PhEvent_43008;

@@ -275,13 +275,14 @@ struct PhEvent_43008 {
     u8 type;
 };
 
-extern "C" s32 func_00043008(paf::PhHandler *self, PhEvent_43008 *ev) {
+struct PhHandler_43008 : public paf::PhHandler { s32 HandleEv(PhEvent_43008 *ev); };
+s32 PhHandler_43008::HandleEv(PhEvent_43008 *ev) {
     switch ((u32)ev->type) {
-        case 1: self->DoCallBack(0x20003, (paf::PhEvent *)ev); break;
-        case 2: self->DoCallBack(0x20004, (paf::PhEvent *)ev); break;
-        case 3: self->DoCallBack(0x20005, (paf::PhEvent *)ev); break;
-        case 4: self->DoCallBack(0x20006, (paf::PhEvent *)ev); break;
-        default: self->DoCallBack(0x20007, (paf::PhEvent *)ev); break;
+        case 1: this->DoCallBack(0x20003, (paf::PhEvent *)ev); break;
+        case 2: this->DoCallBack(0x20004, (paf::PhEvent *)ev); break;
+        case 3: this->DoCallBack(0x20005, (paf::PhEvent *)ev); break;
+        case 4: this->DoCallBack(0x20006, (paf::PhEvent *)ev); break;
+        default: this->DoCallBack(0x20007, (paf::PhEvent *)ev); break;
     }
     ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
     return 1;
