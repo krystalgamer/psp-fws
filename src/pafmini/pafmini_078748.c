@@ -6254,14 +6254,14 @@ s32 func_000A3DF0(void *, s32, ItemA8_DF0 *);
 
 struct Appear_9EE88 { s32 Method(u8 *out, s32 maxCount); };
 s32 Appear_9EE88::Method(u8 *out, s32 maxCount) {
-    if (__builtin_expect(((u8 *)this) == 0, 0)) {
+    if (__builtin_expect(this == 0, 0)) {
         return 0x80460002;
     }
     if (__builtin_expect(out == 0, 0)) {
         return 0x80460003;
     }
     s32 err;
-    s32 cnt = func_0009EE28(((u8 *)this), &err);
+    s32 cnt = func_0009EE28((u8 *)this, &err);
     if (__builtin_expect(err != 0, 0)) {
         return err;
     }
