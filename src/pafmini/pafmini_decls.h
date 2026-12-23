@@ -4407,6 +4407,7 @@ public:
     ~Image();
     ImageBuffer ToBuffer(bool);
     ImageBuffer ToCLUTBuffer(bool);
+    s32 ClearEdgeAlpha();
     int SetClip(const paf::ImageRect &);
     int SetSubRect(const paf::ImageRect &);
 #endif

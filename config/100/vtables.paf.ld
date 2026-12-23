@@ -372,3 +372,4 @@ _ZTVN3paf7PhMiconE = 0x0012ED50;
 func_000E9100 = _ZN3paf7PhMiconC2EPNS_8PhWidgetEPNS_8PhAppearE;
 func_00069608 = _ZN15PhSRender_696085SetupEv;
 func_0003EB5C = _ZN13JpegDec_3EB5C10ReadHeaderEPviiP13ImgAttr_3EB5CS0_;
+scePaf_891B7F7F = _ZN3paf5Image14ClearEdgeAlphaEv;
