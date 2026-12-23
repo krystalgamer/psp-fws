@@ -1107,6 +1107,8 @@ struct Obj2F654 {
     s32 unk580;
     s32 unk584;
     s32 unk588;
+    void InitC2(void *arg1);
+    void InitC1(void *arg1);
 };
 
 static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, void *arg1) {
@@ -1157,12 +1159,12 @@ static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, voi
     func_00030040((u8 *) self);
 }
 
-extern "C" void func_0002F654(Obj2F654 *self, void *arg1) {
-    init_2F654(self, arg1);
+void Obj2F654::InitC2(void *arg1) {
+    init_2F654(this, arg1);
 }
 
-extern "C" void func_0002F7A4(Obj2F654 *self, void *arg1) {
-    init_2F654(self, arg1);
+void Obj2F654::InitC1(void *arg1) {
+    init_2F654(this, arg1);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F654);
@@ -1821,9 +1823,11 @@ struct Obj31094 {
     u32 src564[8];
     u32 w584;
     u32 w588;
+    void Method_31094(s32 idx, bool odd);
 };
 
-extern "C" void func_00031094(Obj31094 *self, s32 idx, bool odd) {
+void Obj31094::Method_31094(s32 idx, bool odd) {
+    Obj31094 *self = this;
     if (self->count530 == 2) {
         u32 d0 = self->w584;
         u32 d1 = self->w588;
@@ -1988,9 +1992,11 @@ struct Obj312EC {
             ((paf::PhSPrim *)(prim30))->Render((const paf::PhWidget *)(w), *(const vec4 *)(&col));
         }
     }
+    void Method_312EC(s32 idx, s32 flag1_i, s32 odd_i);
 };
 
-extern "C" void func_000312EC(Obj312EC *self, s32 idx, s32 flag1_i, s32 odd_i) {
+void Obj312EC::Method_312EC(s32 idx, s32 flag1_i, s32 odd_i) {
+    Obj312EC *self = this;
     u8 flag1 = (u8)flag1_i;
     u8 odd = (u8)odd_i;
     if (idx < 0 || idx >= self->count530) {
@@ -2135,9 +2141,11 @@ struct Render31828 {
     void *render1C8;
     u8 pad1CC[0x58];
     void *surf224;
+    void Method_31828(SubWrap31828 *wrap);
 };
 
-extern "C" void func_00031828(Render31828 *self, SubWrap31828 *wrap) {
+void Render31828::Method_31828(SubWrap31828 *wrap) {
+    Render31828 *self = this;
     s32 split = 0;
     SurfPtr31828 surf1(0);
     ClutPtr31828 clut1(0);
@@ -2636,11 +2644,13 @@ struct Obj_32DE0 {
     u8 pad[0x460];
     Item_32DE0 *items[0x2B];
     float f50C;
+    s32 Method_32DE0(u32 idx);
 };
 
 static inline bool le_32DE0(s32 a, s32 b) { return a <= b; }
 
-extern "C" s32 func_00032DE0(Obj_32DE0 *self, u32 idx) {
+s32 Obj_32DE0::Method_32DE0(u32 idx) {
+    Obj_32DE0 *self = this;
     if (idx >= 3) {
         return -1;
     }
@@ -2694,12 +2704,14 @@ struct Panel32EAC : public paf::PhHandler {
     u8 pad4B4[0x50C - 0x4B4];
     float m50C;
     s32 m510;
+    s32 Method_32EAC(struct Ev32EAC *ev);
 };
 static inline vec4 mkvec4_32EAC(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-extern "C" s32 func_00032EAC(Panel32EAC *self, Ev32EAC *ev) {
+s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
+    Panel32EAC *self = this;
     self->HandleKeycodeEvent((paf::PhEvent *)ev);
     if (self->m1FE && ev->m4 == 0x11) {
         switch ((u32)ev->b8) {
@@ -2708,7 +2720,7 @@ extern "C" s32 func_00032EAC(Panel32EAC *self, Ev32EAC *ev) {
             if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
             s32 row = self->m510 - 1;
             if (row < 0) row = 2;
-            s32 idx = func_00032DE0((Obj_32DE0 *)self, row);
+            s32 idx = ((Obj_32DE0 *)self)->Method_32DE0(row);
             if (idx >= 0) {
                 self->m4B0 = idx;
                 self->m510 = row;
@@ -2721,7 +2733,7 @@ extern "C" s32 func_00032EAC(Panel32EAC *self, Ev32EAC *ev) {
             if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
             s32 row = self->m510 + 1;
             if (row >= 3) row = 0;
-            s32 idx = func_00032DE0((Obj_32DE0 *)self, row);
+            s32 idx = ((Obj_32DE0 *)self)->Method_32DE0(row);
             if (idx >= 0) {
                 self->m4B0 = idx;
                 self->m510 = row;
@@ -2832,6 +2844,7 @@ struct Obj33558 : public paf::PhWidget {
     s32 f504;
     u8 f508;
     u8 f509;
+    void Method_33558(s32 idx, void *arg2);
 };
 extern s32 D_0004599C;
 extern u8 D_00044860[][0x13];
@@ -2846,7 +2859,8 @@ static inline Item33558 *cast_33558(Item33558 *it, Item33558 *&slot) {
     return NULL;
 }
 
-extern "C" void func_00033558(Obj33558 *self, s32 idx, void *arg2) {
+void Obj33558::Method_33558(s32 idx, void *arg2) {
+    Obj33558 *self = this;
     if ((u32) idx >= 0x13) {
         return;
     }
@@ -2896,8 +2910,10 @@ struct Item_33764 {
 struct Obj_33764 : public paf::PhHandler {
     u8 pad[0x460 - sizeof(paf::PhHandler)];
     Item_33764 *items[19];
+    void Method_33764(s32 idx_, struct P32 *);
 };
-extern "C" void func_00033764(Obj_33764 *self, s32 idx_, P32 *) {
+void Obj_33764::Method_33764(s32 idx_, P32 *) {
+    Obj_33764 *self = this;
     u32 idx = (u32)idx_;
     if (idx >= 19) return;
     Item_33764 *item = self->items[idx];
@@ -2963,13 +2979,15 @@ struct Item_338EC {
 struct Obj_338EC {
     u8 pad[0x460];
     Item_338EC *items[0x13];
+    s32 Method_338EC(const struct VWStr &str, s32 flags);
 };
 
 static inline Item_338EC *cast_338EC(Item_338EC *it, Item_338EC *&slot) {
     return it->IsType(D_0004599C) ? slot : 0;
 }
 
-extern "C" s32 func_000338EC(Obj_338EC *self, const VWStr &str, s32 flags) {
+s32 Obj_338EC::Method_338EC(const VWStr &str, s32 flags) {
+    Obj_338EC *self = this;
     u32 idx = (flags & 0xFFFF) - 1;
     if (idx < 0x13) {
         Item_338EC *it = self->items[idx];
@@ -3017,8 +3035,10 @@ struct Obj_339C4 {
     u8 pad4B4[0x58];
     float f50C;
     s32 f510;
+    void Method_339C4(u32 idx);
 };
-extern "C" void func_000339C4(Obj_339C4 *self, u32 idx) {
+void Obj_339C4::Method_339C4(u32 idx) {
+    Obj_339C4 *self = this;
     if (idx >= 19) return;
     self->f4B0 = idx;
     paf::PhWidget *w = self->items[idx];
@@ -3068,10 +3088,10 @@ struct VObj33B38 {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void Set(s32 id, float v);
 };
-struct Q33B38 { u8 pad[0x4AC]; VObj33B38 *obj; };
+struct Q33B38 { u8 pad[0x4AC]; VObj33B38 *obj; void SetScale(float f); };
 
-extern "C" void func_00033B38(Q33B38 *self, float f) {
-    VObj33B38 *o = self->obj;
+void Q33B38::SetScale(float f) {
+    VObj33B38 *o = this->obj;
     if (__builtin_expect(o != 0, 0)) o->Set(0x1B, f * 0.585f);
 }
 
@@ -3616,10 +3636,11 @@ struct Obj349AC {
     paf::PhWidget *w14;
     u8 pad18[8];
     RCPtr349AC surf20;
+    void Method_349AC();
 };
 
-
-extern "C" void func_000349AC(Obj349AC *self) {
+void Obj349AC::Method_349AC() {
+    Obj349AC *self = this;
     paf::PhScene *scene = (self->w14 != 0 && ((s32 (*)(void *, const char *))(*(void ***)self->w14)[0])(self->w14, paf::PhScene::WidgetType()))
                           ? (paf::PhScene *)self->w14 : 0;
     if (scene == 0) {
@@ -3771,11 +3792,13 @@ struct Dlg34F20 {
     void *cb;
     s32 dlg;
     s32 res;
+    void Method_34F20(const u16 *text, u32 flags, void *cb);
 };
 
 extern "C" s32 sceVshCommonGui_1A6F3382(paf::PhWidget *, const VWStr34F20 &, s32, void (*)(s32, s32 *), s32, s32, Dlg34F20 *);
 
-extern "C" void func_00034F20(Dlg34F20 *self, const u16 *text, u32 flags, void *cb) {
+void Dlg34F20::Method_34F20(const u16 *text, u32 flags, void *cb) {
+    Dlg34F20 *self = this;
     if (!self->active) {
         return;
     }
