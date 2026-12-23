@@ -11,7 +11,7 @@ s32 func_00041CE8(s32 arg0, s32 arg1) {
 
     var_v0 = 0x5001;
     if (arg0 != 0) {
-        func_0005E278(arg0);
+        func_0005E278((struct Moov5E278 *)arg0);
         var_v0 = func_0004EEB4(arg0, arg1);
     }
     return var_v0;
@@ -35,7 +35,7 @@ struct O41D5C { u8 pad[0x98]; s32 f98; };
 extern "C" s32 func_00041D5C(O41D5C *o, s32 x) {
     s32 r = 0;
     if (o->f98 != 0) {
-        func_0005EBB0(&o->f98);
+        func_0005EBB0((struct S5EBB0 *)&o->f98);
         r = func_00050974(&o->f98, x);
     }
     return r;

@@ -271,17 +271,16 @@ struct Ctx_8BE8 {
     u8 b1D;
 };
 
-void func_00008BE8(paf::PhWidget *, paf::PhEvent *arg1, void *arg2) {
-    Evt_8BE8 *evt = (Evt_8BE8 *)arg1;
-    Ctx_8BE8 *ctx = (Ctx_8BE8 *)arg2;
-    u16 type = evt->f4;
+void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
+    Ctx_8BE8 *ctx = (Ctx_8BE8 *)userData;
+    u16 type = evt->type;
     if (ctx == 0) return;
     if (type != 0x401) return;
     if ((ctx->b1D & 1) == 0) return;
-    switch (evt->fC) {
+    switch (evt->unkC) {
         case 0:
             ctx->f8->b51 = true;
-            if (evt->f10 == 2) {
+            if (evt->unk10 == 2) {
                 ctx->b4 = false;
                 func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101003);
             } else {
@@ -575,10 +574,7 @@ struct Obj_93A4 {
     bool *f14;
 };
 
-s32 func_000093A4(s32 arg0, void *arg1, s32 arg2) {
-    Obj_93A4 *self = (Obj_93A4 *)arg0;
-    const char *dir = (const char *)arg1;
-    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
@@ -593,16 +589,16 @@ s32 func_000093A4(s32 arg0, void *arg1, s32 arg2) {
         return -1;
     }
     s32 nDir = r;
-    self->fC = new DirEnt_93A4[count];
-    if (self->fC == 0) {
+    obj->fC = new DirEnt_93A4[count];
+    if (obj->fC == 0) {
         delete[] dirBuf;
         return -0x64;
     }
-    self->f14 = new bool[count];
-    if (self->f14 == 0) {
+    obj->f14 = new bool[count];
+    if (obj->f14 == 0) {
         delete[] dirBuf;
-        if (self->fC != 0) delete[] self->fC;
-        self->fC = 0;
+        if (obj->fC != 0) delete[] obj->fC;
+        obj->fC = 0;
         return -0x64;
     }
     for (i = 0; i < count; i++) {
@@ -621,20 +617,20 @@ s32 func_000093A4(s32 arg0, void *arg1, s32 arg2) {
             }
         }
         if (j == nDir) {
-            self->f14[i] = false;
-            sce_paf_private_memset(self->fC[i].info, 0, 0x10);
-            self->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&self->fC[i], full, 0x20);
+            obj->f14[i] = false;
+            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
+            obj->fC[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
         } else {
-            self->f14[i] = true;
-            sce_paf_private_memcpy(&self->fC[i], &dirBuf[j], sizeof(DirEnt_93A4));
-            self->fC[i].origName = names[i];
+            obj->f14[i] = true;
+            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_93A4));
+            obj->fC[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    self->f8 = count;
-    self->f10 = self->fC;
-    self->b5 = true;
+    obj->f8 = count;
+    obj->f10 = obj->fC;
+    obj->b5 = true;
     return count;
 }
 #else
@@ -666,10 +662,7 @@ struct Obj_9688 {
     DirEnt_9688 *f10;
 };
 
-s32 func_00009688(s32 arg0, void *arg1, s32 arg2) {
-    Obj_9688 *self = (Obj_9688 *)arg0;
-    const char *dir = (const char *)arg1;
-    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -685,8 +678,8 @@ s32 func_00009688(s32 arg0, void *arg1, s32 arg2) {
         return r;
     }
     s32 nDir = r;
-    self->fC = new DirEnt_9688[count];
-    if (self->fC == 0) {
+    obj->fC = new DirEnt_9688[count];
+    if (obj->fC == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -703,17 +696,17 @@ s32 func_00009688(s32 arg0, void *arg1, s32 arg2) {
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&self->fC[matched], &dirBuf[j], sizeof(DirEnt_9688));
-                    self->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9688));
+                    obj->fC[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    self->b5 = true;
-    self->f10 = self->fC;
-    self->f8 = matched;
+    obj->b5 = true;
+    obj->f10 = obj->fC;
+    obj->f8 = matched;
     return matched;
 }
 #else

@@ -21,7 +21,7 @@ void func_000189E4(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_0000B178(temp_v0);
+        func_0000B178((struct ObjB178 *)temp_v0);
     }
 }
 
@@ -986,7 +986,7 @@ void func_0001FD64(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00004208(temp_v0, 0);
+        func_00004208((struct Obj4208 *)temp_v0, 0);
     }
 }
 
@@ -1238,10 +1238,9 @@ struct Obj20360 {
     Vec20360 vec;
 };
 
-extern "C" void func_00020360(s32 arg0, s32 a, s32 b) {
-    Obj20360 *self = (Obj20360 *) arg0;
+extern "C" void func_00020360(Obj20360 *obj, s32 a, s32 b) {
     s32 found = 0;
-    for (Iter20360 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (Iter20360 it = obj->vec.begin(); it != obj->vec.end(); it++) {
         if ((*it).a == a && (*it).b == b) {
             found = 1;
             break;
@@ -1251,7 +1250,7 @@ extern "C" void func_00020360(s32 arg0, s32 a, s32 b) {
         Pair20360 item;
         item.a = a;
         item.b = b;
-        func_000205D0((V_205D0 *) &self->vec, (E_205D0 *) &item);
+        func_000205D0((V_205D0 *) &obj->vec, (E_205D0 *) &item);
     }
 }
 #else

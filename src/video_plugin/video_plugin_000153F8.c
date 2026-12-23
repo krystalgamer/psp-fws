@@ -298,46 +298,44 @@ extern const float D_000427A4;
 void func_00014684(void *, void *, float *);
 }
 
-extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
-    Self15B90 *self = (Self15B90 *)self_;
-    Arg15B90 *arg1 = (Arg15B90 *)arg1_;
+extern "C" void func_00015B90(Self15B90 *obj, Arg15B90 *arg1, M2C_UNK, M2C_UNK) {
     const char *name = arg1->name;
     if (sce_paf_private_strcmp(name, D_00042828) == 0) {
-        func_00014684(self, (void *)&D_00045B10, (float *)&D_00045B10);
-        if (self->f88 != 0) {
-            Wgt15B90 *w88 = self->f88;
+        func_00014684(obj, (void *)&D_00045B10, (float *)&D_00045B10);
+        if (obj->f88 != 0) {
+            Wgt15B90 *w88 = obj->f88;
             w88->f1FE = 1;
             w88->f1FF = 1;
             ((paf::PhWidget *)w88)->UpdateCameras();
-            w88 = self->f88;
+            w88 = obj->f88;
             float a = D_000427A0;
             w88->v54(1, a);
             ((paf::PhHandler *)w88)->KillTimerCB(0x1000003);
             float dur = D_000427A4;
-            self->f88->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
+            obj->f88->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
         }
     } else {
-        Wgt15B90 *w = self->f4C;
+        Wgt15B90 *w = obj->f4C;
         if (__builtin_expect(w != 0, 0)) {
             w->v84(0xA, 0x25, D_00045B10);
             w->v84(0xA, 0x26, D_00045B10);
         }
-        if (__builtin_expect(self->f50 != 0, 0)) {
-            Wgt15B90 *w50 = self->f50;
+        if (__builtin_expect(obj->f50 != 0, 0)) {
+            Wgt15B90 *w50 = obj->f50;
             w50->v50(D_00045B10);
             ((paf::PhHandler *)w50)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect(self->f84 != 0, 0)) {
-            Wgt15B90 *w84 = self->f84;
+        if (__builtin_expect(obj->f84 != 0, 0)) {
+            Wgt15B90 *w84 = obj->f84;
             w84->f1FE = 1;
             w84->f1FF = 1;
             ((paf::PhWidget *)w84)->UpdateCameras();
-            w84 = self->f84;
+            w84 = obj->f84;
             float a = D_000427A0;
             w84->v54(1, a);
             ((paf::PhHandler *)w84)->KillTimerCB(0x1000003);
             float dur = D_000427A4;
-            self->f84->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
+            obj->f84->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
         }
     }
 }
@@ -619,7 +617,7 @@ extern "C" void func_000160E0(void *arg0, Ev160E0 *ev) {
         func_00011524();
         if (func_0000D48C(p) == 0) {
             if (func_0000E84C(p) == 0) {
-                func_0000D6FC(p);
+                func_0000D6FC((struct ObjD6FC *)p);
             } else {
                 func_0000D56C(p);
             }
@@ -744,11 +742,11 @@ void func_00016530(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
 }
 
 void func_00016584(s32 arg0) {
-    func_000165BC(arg0);
+    func_000165BC((struct Wgt_165BC *)arg0);
 }
 
 void func_000165A0(s32 arg0) {
-    func_000165BC(arg0);
+    func_000165BC((struct Wgt_165BC *)arg0);
 }
 
 #if FW_VERSION == 100
@@ -767,8 +765,7 @@ struct Wgt_165BC {
     virtual s32 SetStyle(s32, s32, const vec4&);
 };
 extern "C" const float D_000427A8;
-s32 func_000165BC(s32 arg0) {
-    Wgt_165BC *w = (Wgt_165BC *)arg0;
+s32 func_000165BC(Wgt_165BC *w) {
     if (__builtin_expect(w != 0, 1)) {
         w->SetStyle(2, 0xF, 0xFF);
         float one = D_000427A8;
@@ -815,7 +812,7 @@ void func_000167B8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00045B40 == 0) {
 
     } else {
-        func_00015B90(D_00045B40, arg0, arg1, arg2);
+        func_00015B90((struct Self15B90 *)D_00045B40, (struct Arg15B90 *)arg0, arg1, arg2);
     }
 }
 
@@ -1075,12 +1072,11 @@ struct Mgr1729C {
     LayerVec1729C layers[1];
 };
 
-extern "C" s32 func_000171C8(s32 arg0) {
-    PageItem1729C *self = (PageItem1729C *) arg0;
+extern "C" s32 func_000171C8(PageItem1729C *obj) {
     VecIter1729C it;
     PageItem1729C *found = 0;
     if (D_00045B70 != 0) {
-        s32 selfLayer = self->layer;
+        s32 selfLayer = obj->layer;
         if (selfLayer >= 0 && selfLayer < D_00045B74) {
             s32 layer = D_00045B74 - 1;
             while (layer > selfLayer) {
@@ -1150,24 +1146,23 @@ struct LayerVec1735C {
     }
 };
 
-extern "C" void func_0001735C(s32 arg0, bool flag) {
-    PageItem1735C *self = (PageItem1735C *) arg0;
-    if (self->unk18 == flag) return;
-    self->unk18 = flag;
+extern "C" void func_0001735C(PageItem1735C *obj, bool flag) {
+    if (obj->unk18 == flag) return;
+    obj->unk18 = flag;
     if (D_00045B70 == 0) return;
-    s32 layer = self->layer;
+    s32 layer = obj->layer;
     if (layer < 0 || layer >= D_00045B74) return;
     VecIter1735C it;
     s32 src, dst;
     if (flag) { src = 0; dst = layer + 1; }
     else { src = layer + 1; dst = 0; }
     for (it = ((LayerVec1735C *) D_00045B70)[src].begin(); it != ((LayerVec1735C *) D_00045B70)[src].end(); it++) {
-        if (*it == self) {
+        if (*it == obj) {
             ((LayerVec1735C *) D_00045B70)[src].erase(it);
             break;
         }
     }
-    s32 val = (s32) self;
+    s32 val = (s32) obj;
     ((PArr_000174B8 *) &((LayerVec1735C *) D_00045B70)[dst])->PushBack(val);
 }
 #else
@@ -1442,7 +1437,7 @@ s32 func_00017C0C(s32 *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        var_v1 = func_0000CA70(temp_v0, arg1);
+        var_v1 = func_0000CA70((struct ObjC8A8 *)temp_v0, arg1);
     }
     return var_v1;
 }
@@ -1469,7 +1464,7 @@ s32 func_00017CFC(s32 *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        var_v1 = func_0000D0B4(temp_v0, arg1);
+        var_v1 = func_0000D0B4((struct ObjD0B4 *)temp_v0, (struct ArgD0B4 *)arg1);
     }
     return var_v1;
 }
@@ -2225,16 +2220,17 @@ extern "C" s32 func_00019494(s32 a0, void *a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019494);
 #endif
 
-extern "C" void func_0001A2E8(s32, PSJSContext const &, s32, PSJSValue *, s32 *);
-extern "C" void func_0001A770(s32, PSJSContext const &, s32, PSJSValue *, s32 *);
-extern "C" void func_0001ABF4(s32, PSJSContext const &, s32, PSJSValue *, s32 *);
+struct NamesPSJS;
+extern "C" void func_0001A2E8(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+extern "C" void func_0001A770(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+extern "C" void func_0001ABF4(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
 #define PS_EXEC_CB2(NAME, OFF, SUB, DEL) \
 extern "C" void NAME(char *t, s32 p, s32 a2, u8 flag) { \
     if (flag) { \
         PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x24) + 0x10)); \
         PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
         PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
-        SUB(p, ctx, *(s32 *)(t + 0x24), &arg, (s32 *)(t + 0x48)); \
+        SUB((u8 *)p, ctx, *(struct NamesPSJS **)(t + 0x24), &arg, (s32 *)(t + 0x48)); \
         PSJSValue ret; \
         ret.impl = 0; \
         PSJS_ExecFunc(ctx, *(PSJSValue *)(t + OFF), self, 1, &arg, &ret); \
@@ -2519,9 +2515,7 @@ static inline void SetStrPSJS(PSJSValue *obj, psjsname const &name, PSJSContext 
     obj->SetAttr(name, PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(s))));
 }
 
-extern "C" void func_0001A2E8(s32 arg0, PSJSContext const &ctx, s32 namesArg, PSJSValue *obj, s32 *out) {
-    u8 *p = (u8 *)arg0;
-    NamesPSJS *n = (NamesPSJS *)namesArg;
+extern "C" void func_0001A2E8(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
     SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x0));
     SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0x8));
     SetIntPSJS(obj, n->f68, ctx, *(s32 *)(p + 0x3C));
@@ -2624,9 +2618,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A690);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0001A770(s32 arg0, PSJSContext const &ctx, s32 namesArg, PSJSValue *obj, s32 *out) {
-    u8 *p = (u8 *)arg0;
-    NamesPSJS *n = (NamesPSJS *)namesArg;
+extern "C" void func_0001A770(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
     SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x4));
     SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0xC));
     SetIntPSJS(obj, n->f34, ctx, *(s32 *)(p + 0x0));
@@ -2694,9 +2686,7 @@ extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0001ABF4(s32 arg0, PSJSContext const &ctx, s32 namesArg, PSJSValue *obj, s32 *out) {
-    u8 *p = (u8 *)arg0;
-    NamesPSJS *n = (NamesPSJS *)namesArg;
+extern "C" void func_0001ABF4(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
     SetIntPSJS(obj, n->f30, ctx, *(s32 *)(p + 0x0));
     SetIntPSJS(obj, n->f38, ctx, *(s32 *)(p + 0x8));
     SetIntPSJS(obj, n->f3C, ctx, *(s32 *)(p + 0xC));

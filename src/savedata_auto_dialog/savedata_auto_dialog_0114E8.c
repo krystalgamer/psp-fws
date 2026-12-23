@@ -25,9 +25,9 @@ void func_00007FCC(s32 arg0) {
 
 /* int: the caller (func_0000037C) schedules as for an int callee; the body returns nothing */
 
-int func_0001151C(s32 arg0) {
+int func_0001151C(SuStateObj *obj) {
     sce_paf_private_memset((M2C_UNK *) &D_00047D24, 0, 0x10);
-    sce_paf_private_memcpy((M2C_UNK *) &D_00047D24, arg0, 0x10);
+    sce_paf_private_memcpy((M2C_UNK *) &D_00047D24, obj, 0x10);
 }
 
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
@@ -330,10 +330,7 @@ s32 func_0000869C(const char *pFilePath, s32 *size) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADEC);
 
-s32 func_00008724(s32 arg0, s32 arg1, s32 arg2) {
-    const char *pDirName = (const char *) arg0;
-    const char *pFileName = (const char *) arg1;
-    s32 *size = (s32 *) arg2;
+s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size) {
     u8 st[0x60];
     char path[0x100];
     s32 r;

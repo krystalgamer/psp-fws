@@ -498,9 +498,7 @@ struct V3C1EC { s32 w0; P3C1EC *p; };
 struct R3C1EC { u8 b0; u8 b1; u8 p2[2]; s32 w4; s32 w8; s32 wC; s32 w10; };
 struct O3C1EC { u8 p0[0x24]; s32 *w24; };
 extern "C" s32 func_0005C228(s32, s32, s32 **);
-extern "C" s32 func_0003C1EC(s32 arg0, s32 arg1) {
-    O3C1EC *o = (O3C1EC *) arg0;
-    R3C1EC *out = (R3C1EC *) arg1;
+extern "C" s32 func_0003C1EC(O3C1EC *o, R3C1EC *out) {
     V3C1EC *v;
     s32 ret;
     s32 t;
@@ -2338,7 +2336,7 @@ void func_0003FA1C(s32 *arg0) {
             a = arg0[7];
             next = (s32 *) arg0[8];
             if (a != 0) {
-                func_0005DADC(a);
+                func_0005DADC((s32 *)a);
             }
             func_00041C08(arg0);
             arg0 = next;
@@ -3664,7 +3662,7 @@ extern "C" s32 func_00033DBC(void *arg0, u32 fourcc) {
         func_0003FA1C((s32 *) *p);
         break;
     case 0x7674626C:
-        func_0005DADC((s32) *p);
+        func_0005DADC((s32 *) *p);
         break;
     default:
         return 0x5001;
@@ -3700,7 +3698,7 @@ s32 func_00033FFC(s32 arg0, VideoStateObj *arg1) {
     arg1->unk10 = 0;
     temp_v0 = func_0004461C();
     if (temp_v0 != 0x5001) {
-        func_00035B14(arg0);
+        func_00035B14((VideoStateObj *)arg0);
     }
     return temp_v0;
 }
@@ -3733,7 +3731,7 @@ s32 func_00041C80(s32 arg0, s32 arg1, VideoStateObj *arg2) {
         var_s2 = 0x5001;
     }
     if (var_s2 != 0x5001) {
-        func_00035B14(arg0);
+        func_00035B14((VideoStateObj *)arg0);
     }
     return var_s2;
 }
@@ -3766,7 +3764,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000340B8);
 extern "C" s32 func_0003413C(s32 arg0, s32 arg1);
 s32 func_0003413C(s32 arg0, s32 arg1) {
     if (arg0 == 0) return 0x5001;
-    func_0005E278(arg0);
+    func_0005E278((struct Moov5E278 *)arg0);
     return func_0004EEB4(arg0, arg1);
 }
 #else

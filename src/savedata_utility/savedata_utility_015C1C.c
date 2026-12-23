@@ -188,7 +188,7 @@ s32 func_00016138(SdPreviewLoader *self, SuTable10 * t) {
     w = self->owner->jobMgr;
     self->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
     func_000126C0(w, self->jobId);
-    func_00012714(self->owner->jobMgr, self->jobId, 2);
+    func_00012714((struct SdMgr12714 *)self->owner->jobMgr, self->jobId, 2);
     return 1;
 }
 #else
@@ -242,7 +242,7 @@ extern "C" void func_0000ECD0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_00012714(loader->owner->jobMgr, a2, 3);
+    func_00012714((struct SdMgr12714 *)loader->owner->jobMgr, a2, 3);
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -297,7 +297,7 @@ s32 func_0000EDB8(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, o, -1, -1, (M2C_UNK *) func_0000ECD0);
     func_000126C0((void *) r, o->jobId);
-    func_00012714(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_00012714((struct SdMgr12714 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
     return 1;
 }
 #else

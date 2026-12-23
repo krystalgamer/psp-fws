@@ -347,8 +347,7 @@ s32 func_0003984C(char *p) {
     d44158_d2(m4);
 }
 
-s32 func_00039AE4(s32 arg0) {
-    char *p = (char *) arg0;
+s32 func_00039AE4(char *p) {
     char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;
@@ -446,8 +445,7 @@ s32 func_00039AE4(s32 arg0) {
     d44158_d2(m4);
 }
 
-s32 func_00039D7C(s32 arg0) {
-    char *p = (char *) arg0;
+s32 func_00039D7C(char *p) {
     char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;
@@ -3016,19 +3014,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E2BC);
 #endif
 
 void func_0003E414(s32 arg0) {
-    func_00039AE4(arg0 - (0x8C + LAYOUT_150_M36));
+    func_00039AE4((char *)(arg0 - (0x8C + LAYOUT_150_M36)));
 }
 
 void func_0003E430(s32 arg0) {
-    func_00039AE4(arg0 - 0x54);
+    func_00039AE4((char *)(arg0 - 0x54));
 }
 
 void func_0003E44C(s32 arg0) {
-    func_00039D7C(arg0 - (0x8C + LAYOUT_150_M36));
+    func_00039D7C((char *)(arg0 - (0x8C + LAYOUT_150_M36)));
 }
 
 void func_0003E468(s32 arg0) {
-    func_00039D7C(arg0 - 0x54);
+    func_00039D7C((char *)(arg0 - 0x54));
 }
 
 void func_0003E484(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

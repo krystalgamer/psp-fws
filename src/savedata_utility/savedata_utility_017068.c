@@ -885,7 +885,7 @@ s32 func_0001233C(void) {
 }
 
 void func_00012344(s32 arg0, s32 arg1) {
-    func_00017DD0(arg0, (s32) &D_0001FDAC, arg1);
+    func_00017DD0((const char *)arg0, (const char *) &D_0001FDAC, (s32 *)arg1);
 }
 #endif
 
@@ -913,7 +913,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018C30);
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00018C30(s32 arg0, s32 arg1) {
-    func_00017DD0(arg0, (s32) &D_00025458, arg1);
+    func_00017DD0((const char *)arg0, (const char *) &D_00025458, (s32 *)arg1);
 }
 #endif
 

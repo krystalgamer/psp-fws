@@ -466,9 +466,7 @@ struct V1FFF4 {
 };
 struct A1FFF4 { u8 p[0x18]; s32 w18; s32 w1C; };
 struct O1FFF4 { u8 p[0x4C]; V1FFF4 *w4C; u8 q[0x38]; A1FFF4 *w88; u8 r[0x1C]; s32 wA8; s32 wAC; };
-s32 func_0001FFF4(s32 arg0, s32 arg1) {
-    O1FFF4 *o = (O1FFF4 *)arg0;
-    s32 *out = (s32 *)arg1;
+s32 func_0001FFF4(O1FFF4 *o, s32 *out) {
     if (o->w88 != 0) {
         o->w4C->v10(o->w88->w18, o->w88->w1C, out);
     } else if (o->wA8 != 0) {

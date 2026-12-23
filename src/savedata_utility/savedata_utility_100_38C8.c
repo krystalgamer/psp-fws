@@ -279,7 +279,7 @@ run:
         void *w18 = ((SuPageCtx *)((void *)arg0))->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
         func_000126C0(w18, job);
-        func_00012714(((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
+        func_00012714((struct SdMgr12714 *)((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
         return;
     }
     case 6:
@@ -292,7 +292,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000C784((s32)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
+            func_0000C784((SuUtilDlg103 *)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
             ((Str_000015CC *)&sp)->~Str_000015CC();
         }
         return;
@@ -542,7 +542,7 @@ extern M2C_UNK D_0001F608;
 extern M2C_UNK D_00024784;
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_00012714(j, arg2, 3);
+    func_00012714((struct SdMgr12714 *)j, arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -575,7 +575,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784((s32)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784((SuUtilDlg103 *)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else

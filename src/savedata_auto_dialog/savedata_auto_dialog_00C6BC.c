@@ -134,9 +134,8 @@ void func_0000CAE4(u8 mask, bool on) {
     }
 }
 
-void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    func_0000CC04((SuStateObj *)(arg0));
+void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000CC04(obj);
     obj->unk08 = arg3;
     obj->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
@@ -612,9 +611,10 @@ struct Ctx_D718 {
     u8 b51;
 };
 
-extern "C" void func_0000D86C(s32, s32, s32);
-void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, void *arg3) {
-    Ctx_D718 *ctx = (Ctx_D718 *)arg3;
+struct Ctx_D86C;
+extern "C" void func_0000D86C(s32, Ctx_D86C *, s32);
+void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, void *userData) {
+    Ctx_D718 *ctx = (Ctx_D718 *)userData;
     Class_00020098Ex *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
@@ -634,7 +634,7 @@ void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, void *arg3) {
     {
         s32 cur2 = ((Mgr_D718 *)ctx->f20)->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000D86C((s32)w, (s32)ctx, ((Mgr_D718 *)ctx->f20)->f50->f18);
+            func_0000D86C((s32)w, (Ctx_D86C *)ctx, ((Mgr_D718 *)ctx->f20)->f50->f18);
         }
     }
 kill:
@@ -702,8 +702,7 @@ struct Ctx_D86C {
 extern "C" M2C_UNK D_0001AD3C[];
 extern "C" u16 D_0001FEDC[];
 
-extern "C" void func_0000D86C(s32, s32 arg1, s32 size) {
-    Ctx_D86C *ctx = (Ctx_D86C *)arg1;
+extern "C" void func_0000D86C(s32, Ctx_D86C *ctx, s32 size) {
     Class_00020098Ex *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
@@ -1226,7 +1225,6 @@ void func_0000EF10(SuStateObj *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }
 
-extern "C" void func_0000B084(void *, s32, s32);
 
 extern "C" s32 func_0000EF18(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
@@ -1239,7 +1237,7 @@ extern "C" s32 func_0000EF18(SdPreviewLoader *self, SuTable10 * t) {
     w = self->owner->jobMgr;
     self->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) self, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4(w, self->jobId);
-    func_0000B084(self->owner->jobMgr, self->jobId, 2);
+    func_0000B084((struct SdMgrB084 *)self->owner->jobMgr, self->jobId, 2);
     return 1;
 }
 
@@ -1284,7 +1282,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_0000B084(loader->owner->jobMgr, a2, 3);
+    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, a2, 3);
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -1329,7 +1327,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4((void *) r, o->jobId);
-    func_0000B084(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
     return 1;
 }
 

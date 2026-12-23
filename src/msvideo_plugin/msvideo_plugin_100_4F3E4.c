@@ -113,11 +113,10 @@ void func_0004F7C0(struct Unk_func_0004F7C0_0 *arg0, s32 arg1) {
 struct O4F868 { u8 p0[0x20]; char name[0x40]; u8 b60; };
 extern M2C_UNK D_000491F4;
 
-extern "C" void func_0004F868(s32 arg0, s32 arg1) {
-    O4F868 *o = (O4F868 *) arg0;
+extern "C" void func_0004F868(O4F868 *o, s32 arg1) {
     s8 len;
     s32 n;
-    func_0003F09C((s32) &D_000491F4, arg0, arg1);
+    func_0003F09C((s32) &D_000491F4, (s32) o, arg1);
     if (o->b60 == 0) {
         len = sce_paf_private_strlen(o->name);
         func_00059450(&len, 1, (VideoStateObj *)(arg1));
@@ -145,7 +144,7 @@ void func_0003F928(VideoStateObj *arg0, s32 arg1) {
     if (arg0->unk08 == 0) {
 
     } else {
-        func_0003F988((s32) (((u8 *)arg0) + 8), arg1);
+        func_0003F988((struct O3F988 *) (((u8 *)arg0) + 8), arg1);
     }
 }
 
@@ -154,10 +153,9 @@ extern "C" void func_0003FA20(B3FA20 *, s32);
 struct E3F988 { s32 w0; u8 p4[0x10]; };
 struct O3F988 { u8 p0[0xC]; u32 n; s32 w10; E3F988 *arr; };
 
-extern "C" void func_0003F988(s32 arg0, s32 arg1) {
-    O3F988 *o = (O3F988 *) arg0;
+extern "C" void func_0003F988(O3F988 *o, s32 arg1) {
     u32 i;
-    func_0003F09C((s32) &D_00049194, arg0, arg1);
+    func_0003F09C((s32) &D_00049194, (s32) o, arg1);
     for (i = 0; i < o->n; i++) {
         if (o->arr[i].w0 != 0) {
             func_0003FA20((B3FA20 *) &o->arr[i], arg1);
@@ -180,14 +178,16 @@ extern "C" void func_0003FA20(B3FA20 *a, s32 arg1) {
 }
 
 struct O4FC6C { s32 f0; s32 f4; s32 f8; u8 pad[0x18]; s32 f24; u8 pad2[0x20]; s32 f48; u8 pad3[0x20]; s32 f6C; u8 pad4[0x20]; s32 f90; u8 pad5[0x20]; s32 fB4; u8 pad6[0x20]; s32 fD8; };
-extern "C" void func_0003FBE8(void *, C505B0 *);
+struct Stsd3FBE8;
+struct Out3FBE8;
+extern "C" void func_0003FBE8(struct Stsd3FBE8 *, struct Out3FBE8 *);
 extern "C" void func_0005024C(void *, C505B0 *);
 extern "C" void func_00050330(void *, C505B0 *);
 
 extern "C" void func_0004FC6C(O4FC6C *o, C505B0 *c) {
     func_00059318(o->f0, (s32)c);
     func_00059318(o->f4, (VideoStateObj *)((s32)c));
-    if (o->f8 != 0) func_0003FBE8(&o->f8, c);
+    if (o->f8 != 0) func_0003FBE8((struct Stsd3FBE8 *)&o->f8, (struct Out3FBE8 *)c);
     if (c->err != 0) return;
     if (o->f24 != 0) func_0005024C(&o->f24, c);
     if (c->err != 0) return;
@@ -219,12 +219,10 @@ struct Stsd3FBE8 {
 };
 extern "C" void func_0003FDD8(void *, void *);
 
-extern "C" void func_0003FBE8(void *arg0, C505B0 *arg1) {
-    Stsd3FBE8 *self = (Stsd3FBE8 *)arg0;
-    Out3FBE8 *out = (Out3FBE8 *)arg1;
-    func_0003F09C((s32)&D_00049194, (s32)self, (s32)out);
-    for (u32 i = 0; i < self->count; i++) {
-        Track3FBE8 *t = &self->tracks[i];
+extern "C" void func_0003FBE8(Stsd3FBE8 *obj, Out3FBE8 *out) {
+    func_0003F09C((s32)&D_00049194, (s32)obj, (s32)out);
+    for (u32 i = 0; i < obj->count; i++) {
+        Track3FBE8 *t = &obj->tracks[i];
         func_0003F09C((s32)&D_0004922C, (s32)t, (s32)out);
         if (t->type == 0x736F756E) {
             if (*t->m20 == 0) {

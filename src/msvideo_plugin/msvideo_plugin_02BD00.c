@@ -54,10 +54,7 @@ struct ObjB_2BD00 {
     Holder2BD00 *holder;
 };
 
-extern "C" s32 func_0002BD00(s32 arg0, s32 arg1, s32 arg2) {
-    ObjA_2BD00 **pA = (ObjA_2BD00 **)arg0;
-    ObjB_2BD00 *pB = (ObjB_2BD00 *)arg1;
-    u32 id = (u32)arg2;
+extern "C" s32 func_0002BD00(ObjA_2BD00 **pA, ObjB_2BD00 *pB, u32 id) {
     if (pA == NULL && pB == NULL) {
         return 4;
     }
@@ -139,10 +136,7 @@ extern "C" s32 func_0002BD00(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-extern "C" s32 func_0002BF44(s32 arg0, s32 arg1, s32 arg2) {
-    ObjA_2BD00 **pA = (ObjA_2BD00 **)arg0;
-    ObjB_2BD00 *pB = (ObjB_2BD00 *)arg1;
-    u32 id = (u32)arg2;
+extern "C" s32 func_0002BF44(ObjA_2BD00 **pA, ObjB_2BD00 *pB, u32 id) {
     if (pA == NULL && pB == NULL) {
         return 4;
     }
@@ -225,7 +219,7 @@ s32 func_0002C154(s32 *arg0) {
     if (*arg0 == 0) {
         return 4;
     }
-    return func_0002D26C((s32) arg0);
+    return func_0002D26C((struct Outer2D26C *) arg0);
 }
 
 s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {

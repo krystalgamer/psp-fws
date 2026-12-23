@@ -29,7 +29,7 @@ void func_0000BBD4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
         w = p->jobMgr;
         self->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
         func_000126C0(w, self->jobId);
-        func_00012714(self->owner->jobMgr, self->jobId, 2);
+        func_00012714((struct SdMgr12714 *)self->owner->jobMgr, self->jobId, 2);
     }
 }
 
@@ -75,7 +75,7 @@ void func_0000BDD0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
     }
-    func_00012714(arg1->owner->jobMgr, arg2, 3);
+    func_00012714((struct SdMgr12714 *)arg1->owner->jobMgr, arg2, 3);
     if (arg1->owner->unk51 != 0) {
         ((Class_00025160 *)arg1)->Reset();
         arg1->nextIndex = -1;
@@ -127,7 +127,7 @@ s32 func_00013960(SdPreviewLoader *obj, s32 arg1) {
     job = Job_Start(0, (M2C_UNK *) func_0000BD50, obj, -1, -1, (M2C_UNK *) func_0000BDD0);
     obj->jobId = job;
     func_000126C0(w, job);
-    func_00012714(obj->owner->jobMgr, obj->jobId, 2);
+    func_00012714((struct SdMgr12714 *)obj->owner->jobMgr, obj->jobId, 2);
     return 1;
 }
 #else

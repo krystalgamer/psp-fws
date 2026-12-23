@@ -228,7 +228,7 @@ extern "C" void func_000002D0(void) {
         self->v0C();
     }
     if (self->f18) {
-        if (func_000171C8(self) != 0) {
+        if (func_000171C8((struct PageItem1729C *)self) != 0) {
             return;
         }
         self->v14();
@@ -606,7 +606,7 @@ extern "C" void func_00000730(void *arg) {
             ((void (*)(VO730 *))vt[3])(o);
         }
         if (o->b18 == 0) return;
-        if (func_000171C8((s32)o) != 0) return;
+        if (func_000171C8((struct PageItem1729C *)o) != 0) return;
         ((void (*)(VO730 *))o->vt[5])(o);
         if (o->v4 != 0 && o->wC != 0) o->v4->PageActivate(o->wC);
     } else {
@@ -636,7 +636,7 @@ extern "C" void func_00000854(s32 a0) {
         o->v3();
     }
     if (o->b18) {
-        if (func_000171C8((s32)o) == 0) {
+        if (func_000171C8((struct PageItem1729C *)o) == 0) {
             o->v5();
             if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
         }
@@ -1061,7 +1061,8 @@ extern const float D_00040E70;
 void func_0000156C(void *, Evt156C *);
 void func_00001B98(void);
 void func_00009AD4(s32, s32, s32);
-void func_00001D88(void *, s32);
+struct Obj1D88;
+void func_00001D88(struct Obj1D88 *, s32);
 }
 
 extern const char kVideoPlaneDegrade_119C[] = "video_plane_degrade";
@@ -1117,7 +1118,7 @@ extern "C" void func_0000119C(Self119C *self) {
     if (__builtin_expect(deg != 0, 0)) {
         (*(paf::PhWidget **)((u8 *)deg + 0x1CC))->ReorderChildren(deg, 0, 0x20);
     }
-    func_00001D88(self, 0);
+    func_00001D88((struct Obj1D88 *)self, 0);
     if (self->obj30 == 0) {
         if (self->f20 != 0) {
             self->obj30 = (void *)func_00010D44((s32)self->root14, self->f20);
@@ -1165,7 +1166,6 @@ struct Evt156C {
 extern "C" s32 func_00010E4C(s32, Evt156C *);
 extern "C" void func_000116B4(void);
 extern "C" void func_00011524(void);
-extern "C" void func_0000DBAC(s32, s32);
 extern "C" void func_0000DDF8(s32, s32);
 extern "C" void func_000022CC(u8);
 extern "C" void func_00011CA8(void);
@@ -1194,7 +1194,7 @@ extern "C" void func_0000156C(void *arg0, Evt156C *evt) {
         func_00011524();
         if (func_0000D48C(player) == 0) {
             if (func_0000E84C(player) == 0) {
-                func_0000D6FC(player);
+                func_0000D6FC((struct ObjD6FC *)player);
             } else {
                 func_0000D56C((void *) player);
             }
@@ -1204,7 +1204,7 @@ extern "C" void func_0000156C(void *arg0, Evt156C *evt) {
     case 3:
         func_000116B4();
         func_00011524();
-        func_0000DBAC(player, 0);
+        func_0000DBAC((struct ObjDBAC *)player, 0);
         ((Obj45A48_156C *) D_00045A48)->f35 = 1;
         break;
     case 4:
@@ -1306,7 +1306,7 @@ extern "C" void func_00001814(s32 arg0, void *ev_arg) {
                 }
             } else if (st == 5) {
                 if (((Obj1814 *)D_00045A48)->b38) {
-                    func_0000D6FC(p20);
+                    func_0000D6FC((struct ObjD6FC *)p20);
                 }
             }
             func_0000D4C8(p20);
@@ -1595,15 +1595,14 @@ public:
     u8 pad19[0xF];
     PhW1D88 *w28;
 };
-extern "C" void func_00001D88(void *arg0, s32 flag_arg) {
-    Obj1D88 *p = (Obj1D88 *)arg0;
+extern "C" void func_00001D88(Obj1D88 *p, s32 flag_arg) {
     u8 flag = flag_arg;
     if (flag != 0) {
         if (p->b10 && p->w14 != 0) {
             p->w14->SetVis(false);
-            if (p->b18 && func_000171C8((s32)p) == 0) {
+            if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
                 Obj1D88 *q = (Obj1D88 *)func_0001729C(p);
-                if (q != 0 && func_000171C8((s32)q) == 0) {
+                if (q != 0 && func_000171C8((struct PageItem1729C *)q) == 0) {
                     q->v5();
                     if (q->view != 0 && q->page != 0) {
                         q->view->PageActivate(q->page);
@@ -1615,7 +1614,7 @@ extern "C" void func_00001D88(void *arg0, s32 flag_arg) {
     } else {
         if (p->b10 && p->w14 != 0) {
             p->w14->SetVis(true);
-            if (p->b18 && func_000171C8((s32)p) == 0) {
+            if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
                 p->v5();
                 if (p->view != 0 && p->page != 0) {
                     p->view->PageActivate(p->page);
@@ -1755,9 +1754,9 @@ extern "C" s32 func_00002188(s32 flag_arg) {
     Obj2188 *p = (Obj2188 *)D_00045A3C;
     if (p != 0 && p->b10 && p->w14 != 0) {
         p->w14->SetVis(false);
-        if (p->b18 && func_000171C8((s32)p) == 0) {
+        if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
             Obj2188 *q = (Obj2188 *)func_0001729C(p);
-            if (q != 0 && func_000171C8((s32)q) == 0) {
+            if (q != 0 && func_000171C8((struct PageItem1729C *)q) == 0) {
                 q->v5();
                 if (q->view != 0 && q->page != 0) {
                     q->view->PageActivate(q->page);
@@ -1831,7 +1830,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00045BB0);
 
 #if FW_VERSION == 100
 extern "C" {
-void func_00001D88(void *, s32);
+struct Obj1D88;
+void func_00001D88(struct Obj1D88 *, s32);
 void func_000023F0(s32, s32);
 }
 
@@ -1868,7 +1868,7 @@ struct VFw_236C {
 
 extern "C" void func_0000236C(void) {
     if (D_00045A3C != 0) {
-        func_00001D88(D_00045A3C, 1);
+        func_00001D88((struct Obj1D88 *)D_00045A3C, 1);
     }
     ((VFw_236C *) paf::Framework::Instance())->flag8C = *(bool *) &D_00045A22;
     s32 r = ((VWrap_236C *) D_00045A38)->core->sleepAudioRenderer();
@@ -2697,7 +2697,7 @@ struct PageCtl2CFC {
     bool b18;
 
     void Activate() {
-        if (func_000171C8((s32)this) == 0) {
+        if (func_000171C8((struct PageItem1729C *)this) == 0) {
             ((void (*)(PageCtl2CFC *))vt[5])(this);
             if (view != 0 && page != 0) {
                 view->PageActivate(page);
@@ -2792,7 +2792,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                 }
                 if (D_00045A3C != 0) {
                     ((PageCtl2CFC *)D_00045A3C)->Activate();
-                    func_00001D88(D_00045A3C, 0);
+                    func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
                 }
                 if (p74 != 0) {
                     p74->Open();
@@ -2815,7 +2815,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                     if (D_00045A3C != 0) {
                         ((PageCtl2CFC *)D_00045A3C)->Open();
                         ((PageCtl2CFC *)D_00045A3C)->Show();
-                        func_00001D88(D_00045A3C, 0);
+                        func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
                     }
                     if (p74 != 0) {
                         p74->Open();
@@ -2842,7 +2842,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
             if (D_00045A3C != 0) {
                 ((PageCtl2CFC *)D_00045A3C)->Open();
                 ((PageCtl2CFC *)D_00045A3C)->Show();
-                func_00001D88(D_00045A3C, 0);
+                func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
             }
             if (p74 != 0) {
                 p74->Open();
@@ -2859,7 +2859,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
             }
             if (D_00045A3C != 0) {
                 ((PageCtl2CFC *)D_00045A3C)->Activate();
-                func_00001D88(D_00045A3C, 0);
+                func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
             }
             if (p74 != 0) {
                 p74->Open();
@@ -3246,7 +3246,7 @@ extern "C" void func_0000407C(paf::View *view) {
             p->b10 = 1;
             p->v3();
         }
-        if (p->b18 && func_000171C8((s32)p) == 0) {
+        if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
             p->v5();
             if (p->view != 0 && p->page != 0) {
                 p->view->PageActivate(p->page);
@@ -3255,9 +3255,9 @@ extern "C" void func_0000407C(paf::View *view) {
         Obj2188 *p2 = (Obj2188 *)D_00045A3C;
         if (p2->b10 && p2->w14 != 0) {
             p2->w14->SetVis(false);
-            if (p2->b18 && func_000171C8((s32)p2) == 0) {
+            if (p2->b18 && func_000171C8((struct PageItem1729C *)p2) == 0) {
                 Obj2188 *q = (Obj2188 *)func_0001729C(p2);
-                if (q != 0 && func_000171C8((s32)q) == 0) {
+                if (q != 0 && func_000171C8((struct PageItem1729C *)q) == 0) {
                     q->v5();
                     if (q->view != 0 && q->page != 0) {
                         q->view->PageActivate(q->page);
@@ -5872,7 +5872,7 @@ void func_0000DFF0(VideoStateObj *arg0) {
     if (arg0->unk24 != 2) {
         func_0000D56C((VideoPlayerCtrl *) arg0);
     } else {
-        func_0000D6FC((s32) arg0);
+        func_0000D6FC((struct ObjD6FC *) arg0);
     }
 }
 #endif
@@ -6643,7 +6643,7 @@ void func_0001121C(VideoStateObj *arg0) {
         temp_v0_2 = func_0000E84C(arg0->unk0C);
         if (temp_v0_2 != 4) {
             if (temp_v0_2 == 5) {
-                func_0000D6FC(arg0->unk0C);
+                func_0000D6FC((struct ObjD6FC *)arg0->unk0C);
             }
         } else {
             func_0000D56C((void *) arg0->unk0C);
@@ -6665,7 +6665,7 @@ void func_000112A8(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_0000DBAC(temp_v0, 0);
+        func_0000DBAC((struct ObjDBAC *)temp_v0, 0);
     }
 }
 #endif
@@ -7688,7 +7688,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000187F8);
 #if FW_VERSION == 260
 void func_000187F8(VideoPlayerApp *arg0) {
     arg0->unk96 = 0;
-    func_0001735C((s32) arg0, 0);
+    func_0001735C((struct PageItem1735C *) arg0, 0);
 }
 #endif
 
@@ -7911,11 +7911,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00016530);
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 void func_00016584(s32 arg0) {
-    func_000165BC(arg0);
+    func_000165BC((struct Wgt_165BC *)arg0);
 }
 
 void func_000165A0(s32 arg0) {
-    func_000165BC(arg0);
+    func_000165BC((struct Wgt_165BC *)arg0);
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000165BC);
@@ -7980,7 +7980,7 @@ void func_000167B8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00045B40 == 0) {
 
     } else {
-        func_00015B90(D_00045B40, arg0, arg1, arg2);
+        func_00015B90((struct Self15B90 *)D_00045B40, (struct Arg15B90 *)arg0, arg1, arg2);
     }
 }
 #endif
@@ -8353,7 +8353,7 @@ s32 func_00017C0C(s32 *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        var_v1 = func_0000CA70(temp_v0, arg1);
+        var_v1 = func_0000CA70((struct ObjC8A8 *)temp_v0, arg1);
     }
     return var_v1;
 }
@@ -8404,7 +8404,7 @@ s32 func_00017CFC(s32 *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        var_v1 = func_0000D0B4(temp_v0, arg1);
+        var_v1 = func_0000D0B4((struct ObjD0B4 *)temp_v0, (struct ArgD0B4 *)arg1);
     }
     return var_v1;
 }

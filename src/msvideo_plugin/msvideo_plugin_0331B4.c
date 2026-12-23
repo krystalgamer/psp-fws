@@ -60,7 +60,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033840);
 
 #if FW_VERSION == 100
 extern "C" void func_000247F4(s32, s32);
-extern "C" s32 func_0003470C(void *, s32);
+struct Q3470C;
+extern "C" s32 func_0003470C(struct Q3470C *, s32);
 
 struct Msg_338E8 {
     s32 a;
@@ -84,7 +85,7 @@ extern "C" s32 func_000338E8(Self_338E8 *self, s32 a1, s32 a2, s32 a3) {
     if (self->flag) {
         func_000247F4((s32) m2C, (s32) &msg);
     } else {
-        func_0003470C(self->m23C, a1);
+        func_0003470C((struct Q3470C *)self->m23C, a1);
     }
     return 0;
 }
@@ -789,11 +790,10 @@ struct Q3470C {
     u32 m0C;
     u32 lock;
 };
-extern "C" s32 func_0003470C(void *arg0, s32 key) {
-    Q3470C *self = (Q3470C *)arg0;
-    func_000250D4((VideoStateObj *)((s32)&self->lock));
+extern "C" s32 func_0003470C(Q3470C *obj, s32 key) {
+    func_000250D4((VideoStateObj *)((s32)&obj->lock));
     Node3470C *prev = NULL;
-    Node3470C *head = self->used;
+    Node3470C *head = obj->used;
     Node3470C *n = head;
     s32 found = 0;
     while (n != NULL) {
@@ -805,22 +805,22 @@ extern "C" s32 func_0003470C(void *arg0, s32 key) {
         n = n->next;
     }
     if (!found) {
-        func_000250F0((VideoStateObj *)((s32)&self->lock));
+        func_000250F0((VideoStateObj *)((s32)&obj->lock));
         return 1;
     }
     if (prev == NULL) {
         if (n->next == NULL) {
-            self->used = NULL;
+            obj->used = NULL;
         } else {
-            self->used = n->next;
+            obj->used = n->next;
         }
     } else {
         prev->next = n->next;
     }
     n->m08 = 0;
-    n->next = self->free;
-    self->free = n;
-    func_000250F0((VideoStateObj *)((s32)&self->lock));
+    n->next = obj->free;
+    obj->free = n;
+    func_000250F0((VideoStateObj *)((s32)&obj->lock));
     return 0;
 }
 #else

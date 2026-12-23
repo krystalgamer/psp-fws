@@ -362,14 +362,14 @@ extern "C" void func_00014A1C(PageCtl *);
 extern "C" void func_00014948(s32 a0) {
     PageCtl94 *o = (PageCtl94 *)a0;
     o->b94 = 0;
-    func_0001735C((s32)o, 0);
+    func_0001735C((struct PageItem1735C *)o, 0);
     if (!o->opened) {
         if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
         o->opened = 1;
         o->v3();
     }
     if (o->b18) {
-        if (func_000171C8((s32)o) == 0) {
+        if (func_000171C8((struct PageItem1729C *)o) == 0) {
             o->v5();
             if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
         }
@@ -443,14 +443,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014A1C);
 extern "C" void func_00014BA4(s32 a0) {
     PageCtl94 *o = (PageCtl94 *)a0;
     o->b94 = o->opened;
-    func_0001735C((s32)o, 1);
+    func_0001735C((struct PageItem1735C *)o, 1);
     if (!o->opened) {
         if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
         o->opened = 1;
         o->v3();
     }
     if (o->b18) {
-        if (func_000171C8((s32)o) == 0) {
+        if (func_000171C8((struct PageItem1729C *)o) == 0) {
             o->v5();
             if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
         }

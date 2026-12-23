@@ -55,14 +55,14 @@ extern "C" void func_00005884(s32 a0) {
         self->view->PageClose(self->page);
     }
     if (self->b18 != 0) {
-        if (func_000171C8((s32)self) == 0) {
+        if (func_000171C8((struct PageItem1729C *)self) == 0) {
             next = func_0001729C(self);
         }
     }
     self->b10 = 0;
     self->w14 = 0;
     if (next != 0) {
-        if (func_000171C8((s32)next) == 0) {
+        if (func_000171C8((struct PageItem1729C *)next) == 0) {
             ((void (*)(void *))next->vt[0x14 / 4])(next);
             if (next->view != 0 && next->page != 0) {
                 next->view->PageActivate(next->page);
@@ -322,21 +322,20 @@ struct VObj_7B24 {
     s32 h;
 };
 
-void func_00007B24(s32 arg0, s32 w, s32 h) {
-    VObj_7B24 *self = (VObj_7B24 *) arg0;
+void func_00007B24(VObj_7B24 *obj, s32 w, s32 h) {
     void *table;
     void *node;
-    void *dom = self->view->dom;
+    void *dom = obj->view->dom;
 
-    self->w = w;
-    self->h = h;
+    obj->w = w;
+    obj->h = h;
     if (PAF_Resource_DOMGetNodeTable(dom, 0x800, &table) != 0) {
         return;
     }
     PAF_Resource_DOMGetNodeFirstChild(table, &node);
     while (node != 0) {
-        if (((paf::View *) self->view)->PageRoot(node) != 0) {
-            ((paf::View *) self->view)->SetVirtualScreenSize(node, w, h);
+        if (((paf::View *) obj->view)->PageRoot(node) != 0) {
+            ((paf::View *) obj->view)->SetVirtualScreenSize(node, w, h);
         }
         PAF_Resource_DOMGetNodeNext(node, &node);
     }

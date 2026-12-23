@@ -1016,7 +1016,7 @@ s32 func_0002CB04(s32 arg0, s32 arg1) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003C1EC(arg0, arg1);
+        var_v1 = func_0003C1EC((struct O3C1EC *)arg0, (struct R3C1EC *)arg1);
     }
     return var_v1;
 }
@@ -1106,7 +1106,7 @@ s32 func_00039C6C(s32 arg0, s32 arg1) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003C1EC(arg0, arg1);
+        var_v1 = func_0003C1EC((struct O3C1EC *)arg0, (struct R3C1EC *)arg1);
     }
     return var_v1;
 }

@@ -635,7 +635,7 @@ extern "C" s32 func_00019258(void) {
         }
     }
     if (__builtin_expect(D_0007E598 != 0, 1)) {
-        func_0001CDA0(D_0007E598, -1);
+        func_0001CDA0((struct Obj1CDA0 *)D_0007E598, -1);
     }
     paf::View *v = paf::View::Find(D_00047B88);
     if (v != 0) {
@@ -1836,7 +1836,7 @@ void func_000189E4(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_0000B178(temp_v0);
+        func_0000B178((struct ObjB178 *)temp_v0);
     }
 }
 
@@ -2250,7 +2250,7 @@ void func_0001FD64(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00004208(temp_v0, 0);
+        func_00004208((struct Obj4208 *)temp_v0, 0);
     }
 }
 

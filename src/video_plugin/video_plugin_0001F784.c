@@ -34,9 +34,7 @@ struct Obj1F784 {
     u32 w920;
     s32 w924;
 };
-extern "C" s32 func_0001F784(s32 arg0, s32 arg1) {
-    Obj1F784 *a = (Obj1F784 *)arg0;
-    u32 *out = (u32 *)arg1;
+extern "C" s32 func_0001F784(Obj1F784 *a, u32 *out) {
     s32 ret = func_0003790C((Class_00043250_Sub *)a->m40, (s32 *)&a->w920);
     if (ret == 0) {
         ret = func_0003797C((Class_00043250_Sub *)a->m40, (s32 *)&a->w91C);
