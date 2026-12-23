@@ -1297,18 +1297,9 @@ Class_00041598::Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear)
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009AD4);
 #endif
 
-extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
-
-void Class_00041598::Method_9BBC() {
-    *(s32 *)this = (s32)&D_00041598;
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
-    func_phw_d2(this);
-}
-
 Class_00041598::~Class_00041598() {
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    this->KillTimerCB(0x01000009);
+    this->KillTimerCB(0x0100000A);
 }
 
 extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {

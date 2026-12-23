@@ -369,7 +369,6 @@ public:
     s32 unk358;
     Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_00041598();
-    void Method_9BBC();
     void Method_A254(float x, float y, float z);
 };
 #endif
