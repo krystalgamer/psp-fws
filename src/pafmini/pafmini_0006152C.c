@@ -28,34 +28,18 @@ void scePaf_6DD28F44(void) {
     func_00074B60();
 }
 
-void func_0006158C(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_a2;
-
-    var_a2 = arg2;
-    if (var_a2 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x70)));
-        func_00074BEC(temp_v0, arg0);
-        var_a2 = temp_v0;
+static inline paf::PhAppear *mkApp_6158C(void *self, paf::PhAppear *appear) {
+    if (appear == 0) {
+        s32 p = (s32) operator new(0x70);
+        func_00074BEC(p, (s32) self);
+        appear = (paf::PhAppear *) p;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(arg0, arg1, var_a2);
-    arg0->unk0 = &D_000D8990;
-    arg0->unk14 = 0x100;
+    return appear;
 }
 
-void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_a2;
-
-    var_a2 = arg2;
-    if (var_a2 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x70)));
-        func_00074BEC(temp_v0, arg0);
-        var_a2 = temp_v0;
-    }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(arg0, arg1, var_a2);
-    arg0->unk0 = &D_000D8990;
-    arg0->unk14 = 0x100;
+paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, mkApp_6158C(this, appear)) {
+    flags = 0x100;
 }
 
 Class_000D8990::~Class_000D8990() {
