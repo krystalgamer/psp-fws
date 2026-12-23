@@ -159,9 +159,7 @@ extern char D_00003164[];
 extern SceBtcnfEntry100 D_00003364;
 extern u32 D_00003050;
 
-s32 func_00000280(void *ctx_arg, char **file_arg) {
-    SceLoadExecBoot100 *param = (SceLoadExecBoot100 *)ctx_arg;
-    SceBtcnfEntry100 *info = (SceBtcnfEntry100 *)file_arg;
+s32 func_00000280(SceLoadExecBoot100 *param, SceBtcnfEntry100 *info) {
     u32 next_addr = 0;
     char *p;
     char *end;
@@ -249,8 +247,7 @@ s32 func_00000280(void *ctx_arg, char **file_arg) {
     return 0;
 }
 
-s32 func_000005F0(char **file_arg, const char *key, char *out1, char *out2) {
-    SceBtcnfEntry100 *info = (SceBtcnfEntry100 *)file_arg;
+s32 func_000005F0(SceBtcnfEntry100 *info, const char *key, char *out1, char *out2) {
     s32 found1 = 0;
     s32 found2 = 0;
     char *p;
@@ -312,8 +309,8 @@ INCLUDE_ASM("nonmatchings/loadexec", func_000005F0);
 #if FW_VERSION == 100
 extern char D_00003370[];
 extern char D_00003064[];
-s32 func_00000280(void *ctx, char **file);
-s32 func_000005F0(char **file, const char *name, char *conf, char *path);
+s32 func_00000280(SceLoadExecBoot100 *ctx, SceBtcnfEntry100 *file);
+s32 func_000005F0(SceBtcnfEntry100 *file, const char *name, char *conf, char *path);
 
 s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
 {
@@ -397,9 +394,8 @@ typedef struct {
     u32 buf;
     s32 size;
 } LoadExecFile;
-s32 func_00000AD0(char **file)
+s32 func_00000AD0(LoadExecFile *f)
 {
-    LoadExecFile *f = (LoadExecFile *)file;
     s32 fd;
     s32 total = 0;
     s32 n;
@@ -460,9 +456,8 @@ s32 func_00000A68(void)
 extern s32 D_0000305C;
 extern u32 D_00003044;
 extern char D_00003470[];
-s32 func_00000C18(char **file)
+s32 func_00000C18(LoadExecFile *f)
 {
-    LoadExecFile *f = (LoadExecFile *)file;
     s32 fd;
     s32 total = 0;
     s32 n;

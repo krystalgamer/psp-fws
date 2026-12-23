@@ -16,7 +16,7 @@ s32 FlashInitialize(void) {
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
+typedef struct BootLoadFile {
     const char *path;
     u32 buf;
     s32 size;
@@ -27,8 +27,7 @@ extern u32 D_00014990;
 s32 func_000070A4(const char *path);
 s32 func_000072BC(u32 buf, s32 size);
 
-s32 func_00000000(s32 a0) {
-    BootLoadFile *info = (BootLoadFile *)a0;
+s32 func_00000000(BootLoadFile *info) {
     s32 ret;
     s32 total = 0;
     s32 chunk = 0x8000;
@@ -354,7 +353,7 @@ u32 func_00000684(char **pp) {
 }
 
 s32 func_00000768(void *arg0) {
-    return func_00000000((s32)arg0);
+    return func_00000000((BootLoadFile *)arg0);
 }
 
 typedef struct {
@@ -388,9 +387,7 @@ extern char D_00016D24[];
 extern SceRebootBtcnfEntry D_00016EA4;
 u32 func_00004B70(void *buf, u32 size);
 
-s32 func_00000784(void *ctx_arg, char **file_arg) {
-    SceRebootBoot100 *param = (SceRebootBoot100 *)ctx_arg;
-    SceRebootBtcnfEntry *info = (SceRebootBtcnfEntry *)file_arg;
+s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
     u32 next_addr = 0;
     char *p;
     char *end;
@@ -478,8 +475,7 @@ s32 func_00000784(void *ctx_arg, char **file_arg) {
     return 0;
 }
 
-s32 func_00000AF4(char **file_arg, const char *key, char *out1, char *out2) {
-    SceRebootBtcnfEntry *info = (SceRebootBtcnfEntry *)file_arg;
+s32 func_00000AF4(SceRebootBtcnfEntry *info, const char *key, char *out1, char *out2) {
     s32 found1 = 0;
     s32 found2 = 0;
     char *p;
