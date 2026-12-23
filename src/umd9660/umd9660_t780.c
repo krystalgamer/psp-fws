@@ -6,7 +6,36 @@
 #include "umd9660_int.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00000780);
+s32 func_00000780(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, s32 *outdata, u32 outlen) {
+    s32 ret;
+    s32 *priv;
+
+    priv = iob->i_private;
+    if (iob == NULL || iob->i_private == NULL) {
+        ret = 0x80010016;
+    } else {
+        switch (cmd) {
+        case 0x8001:
+        case 0x8003:
+        case 0x8010:
+        case 0x8012:
+            ret = 0;
+            break;
+        case 0x01D20001:
+            if (outdata == NULL || outlen < 4) {
+                ret = 0x80010016;
+            } else {
+                *outdata = *priv;
+                ret = 0;
+            }
+            break;
+        default:
+            ret = 0x8001B000;
+            break;
+        }
+    }
+    return ret;
+}
 
 s32 umd9660_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     SceUmd9660Drive *drive;
@@ -354,7 +383,88 @@ SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     return pos;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", sceUmd9660Init);
+static inline void *pspGetGp(void) {
+    void *gp;
+    __asm__ volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+
+s32 sceUmd9660Init(void) {
+    s32 i;
+    s32 ret;
+
+    ret = sceKernelCreateHeap(1, 0x1000, 1, "SceUmd9660Heap");
+    if (ret < 0) {
+        return ret;
+    }
+    D_00005D90.heapId = ret;
+    for (i = 0; i < 2; i++) {
+        g_umd9660Drives[i].unk828 = 1;
+        g_umd9660Drives[i].unk824 = -1;
+        g_umd9660Drives[i].openCount = 0;
+        g_umd9660Drives[i].umdDrive = sceUmdManGetUmdDrive(0);
+        g_umd9660Drives[i].unk82C = 0;
+        g_umd9660Drives[i].unk830 = 0;
+        g_umd9660Drives[i].unk834 = 0;
+        memset(g_umd9660Drives[i].name, 0, sizeof(g_umd9660Drives[i].name));
+        sprintf(g_umd9660Drives[i].name, D_00005B34, D_00005B30, i);
+        ret = sceKernelCreateSema(D_00005B4C, 0, 1, 1, NULL);
+        if (ret < 0) {
+            s32 j;
+
+            for (j = 0; j < 2; j++) {
+                if (g_umd9660Drives[j].semaId >= 0) {
+                    sceKernelDeleteSema(g_umd9660Drives[j].semaId);
+                }
+            }
+            sceKernelDeleteHeap(D_00005D90.heapId);
+            return ret;
+        }
+        g_umd9660Drives[i].semaId = ret;
+    }
+    ret = sceKernelCreateSema(D_00005B60, 0, 1, 1, NULL);
+    if (ret < 0) {
+        for (i = 0; i < 2; i++) {
+            if (g_umd9660Drives[i].semaId >= 0) {
+                sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+            }
+        }
+        sceKernelDeleteHeap(D_00005D90.heapId);
+        return ret;
+    }
+    D_00005D90.semaId = ret;
+    for (i = 0; i < 2; i++) {
+        D_00006EC0[i].open = func_000023E4;
+        D_00006EC0[i].sync = func_00002694;
+        D_00006EC0[i].close = func_00003ED0;
+        D_00006EC0[i].gp = pspGetGp();
+        D_00006EC0[i].attr = 0x80000003;
+        ret = sceBLKRegister(g_umd9660Drives[i].name, 1, i, &g_umd9660Drives[i], &D_00006EC0[i]);
+        if (ret != 0) {
+            s32 j;
+
+            for (j = 0; j < 2; j++) {
+                if (g_umd9660Drives[j].semaId >= 0) {
+                    sceKernelDeleteSema(g_umd9660Drives[j].semaId);
+                }
+            }
+            sceKernelDeleteHeap(D_00005D90.heapId);
+            return ret;
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        D_00007000[i].drive = &g_umd9660Drives[0];
+        D_00007000[i].state = 1;
+        D_00007000[i].iob = NULL;
+        D_00007000[i].mode = 0;
+        D_00007000[i].size = 0;
+        D_00007000[i].numSectors = 0;
+        D_00007000[i].pos = 0;
+        memset(D_00007000[i].devName, 0, sizeof(D_00007000[i].devName));
+        memset(D_00007000[i].path, 0, sizeof(D_00007000[i].path));
+    }
+    return 0;
+}
 
 #if FW_VERSION == 100
 void func_000022E8(void) {
@@ -510,7 +620,7 @@ s32 func_000023E4(s32 *arg0, void *arg1, s32 *unit, s32 arg3) {
     if (ret != 0) {
         return ret;
     }
-    drive->unk830[2]++;
+    drive->openCount++;
     drive->umdDrive = umd;
     return 0;
 }
@@ -957,7 +1067,24 @@ s32 func_00002CE4(SceUmd9660Drive *drive, u32 *arg, SceSize size) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", sceUmd9660Term);
+s32 sceUmd9660Term(void) {
+    s32 ret = func_00002778();
+    s32 i;
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < 2; i++) {
+        sceBLKUnRegister(g_umd9660Drives[i].name, i);
+        sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+        g_umd9660Drives[i].unk82C = 0;
+        g_umd9660Drives[i].unk830 = 0;
+        g_umd9660Drives[i].unk834 = 0;
+    }
+    D_00005D90.maxFiles = 0;
+    sceKernelDeleteSema(D_00005D90.semaId);
+    sceKernelDeleteHeap(D_00005D90.heapId);
+    return 0;
+}
 
 s32 func_00003690(void *drive, u8 *buf, void *cmdArg) {
     struct {
@@ -1358,7 +1485,19 @@ s32 func_00004004(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnPara
     return func_00002974(drive, buf, size, param);
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003DEC);
+s32 func_00003DEC(SceUmd9660Drive *drive, s32 *out, u32 size) {
+    SceUmdDrive *umd;
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || out == NULL || size < 4) {
+        return ret;
+    }
+    umd = drive->umdDrive;
+    ret = sceUmdManGetPowerStat(umd->ataDrive->driveId);
+    umd = sceUmdManGetUmdDrive(umd->ataDrive->driveId);
+    *out = umd->unk4;
+    return ret;
+}
 
 s32 func_000040C8(SceUmd9660Drive *drive, s32 *mode, SceSize size) {
     if (drive == NULL || mode == NULL || size < 4) {

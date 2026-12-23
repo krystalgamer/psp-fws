@@ -495,9 +495,47 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdIsUMD);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterSuspendResumeUMDCallBack);
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterSuspendResumeUMDCallBack);
+s32 sceUmdUnRegisterSuspendResumeUMDCallBack(s32 id) {
+    s32 intr;
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterInsertEjectUMDCallBack);
+    if (D_00002980.suspendCount == 0 || id < 0 || id >= 9)
+        return 0x80010001;
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00002980.slot[1][id] != 0x10) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80010016;
+    }
+    D_00002980.slot[1][id] = 0x80;
+    D_00002980.slotFunc[1][id] = 0;
+    D_00002980.slotArg[1][id] = 0;
+    D_00002980.suspendCount--;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+s32 sceUmdRegisterInsertEjectUMDCallBack(void *func, void *arg) {
+    s32 intr;
+    s32 i;
+    s32 id;
+
+    if ((u32)D_00002980.insertCount >= 8)
+        return 0x80010001;
+    intr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 8; i++) {
+        if (D_00002980.slot[0][i] == 0x80) {
+            id = D_00002980.insertCount;
+            D_00002980.slot[2][id] = pspGetGpMem();
+            D_00002980.slotArg[0][id] = (s32)arg;
+            D_00002980.slotFunc[0][id] = (s32)func;
+            D_00002980.slot[0][id] = 0x10;
+            D_00002980.insertCount++;
+            sceKernelCpuResumeIntr(intr);
+            return id;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0x80010001;
+}
 
 s32 sceUmdUnRegisterInsertEjectUMDCallBack(s32 id) {
     s32 intr;

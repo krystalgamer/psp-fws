@@ -68,6 +68,12 @@ static inline u32 pspSetGp(u32 gp) {
     asm volatile("move $gp, %0" : : "r"(gp));
     return old;
 }
+/* gp read with a memory clobber: the register functions reload their counter after it */
+static inline u32 pspGetGpMem(void) {
+    u32 gp;
+    asm volatile("move %0, $gp" : "=r"(gp) : : "memory");
+    return gp;
+}
 /* 1.50+: gp switch with a memory clobber (uOFW pspSetGp) */
 static inline u32 pspSetGpMem(u32 gp) {
     u32 old;
@@ -89,7 +95,8 @@ extern s32 D_00001304;
 extern s32 D_00001328;
 extern s32 D_0000132C;
 extern s32 D_00002920[];
-extern SceUmdCbState D_00002980;
+/* the .bss objects sit on 16-byte boundaries; the address split of slot[1..3][i] needs the alignment to be known */
+extern SceUmdCbState D_00002980 __attribute__((aligned(16)));
 extern s32 D_00002AE0;
 extern s32 D_00002AF0;
 extern s32 D_00002B00;

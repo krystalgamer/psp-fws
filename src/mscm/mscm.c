@@ -274,7 +274,109 @@ s32 func_00000244(s32 ev)
 INCLUDE_ASM("nonmatchings/mscm", func_00000244);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMScmStartModule(SceSize args, void *argp) {
+    s32 ret = 0;
+    s32 i, j;
+    s32 tmp;
+
+    sceKernelUSec2SysClock(1, &D_00007190);
+
+    D_00006F14[0].index = 0;
+    tmp = 0xBD200000;
+    D_00006F14[0].reg = (SceMScmHCReg *)tmp;
+    D_00006F14[0].evf = sceKernelCreateEventFlag("SceMScmAl", 1, 0, NULL);
+    if (D_00006F14[0].evf < 0) {
+        ret = 0xC0220000;
+        goto err;
+    }
+    tmp = -1;
+    D_00006F14[0].writeSize = tmp;
+    D_00006F14[0].writeAddr = tmp;
+    D_00006F14[0].readSize = tmp;
+    D_00006F14[0].inService = 1;
+    D_00006F14[0].readAddr = tmp;
+    D_00006F14[0].hc = &D_00006F14[0];
+
+    for (i = 0; i < 1; i++) {
+        D_00006ECC[i] = sceKernelCreateSema("SceMScmCLDMList", 1, 1, 1, NULL);
+        for (j = 0; j < 3; j++) {
+            SceMScmCLDM *l = &D_00006B54[i][j];
+            D_00006F00[i * 3 + j] = 0;
+            l->unk124 = 0;
+            l->next = l;
+            l->prev = l;
+        }
+    }
+
+    D_00006ED8[0].attached = 0;
+    g_mainEvf[0] = sceKernelCreateEventFlag("SceMScmMain", 1, 0, NULL);
+    if (g_mainEvf[0] <= 0) {
+        goto err_c022;
+    }
+    g_mediaEvf[0] = sceKernelCreateEventFlag("SceMScmMedia", 1, 0, NULL);
+    if (g_mediaEvf[0] <= 0) {
+        goto err_c022;
+    }
+
+    func_000059D8();
+    for (i = 0; i < 2; i++) {
+        if (func_000059E0(i) < 0) {
+            goto err;
+        }
+    }
+
+    D_00006B50 = sceKernelCreateVpl(D_00007120, 1, 1, 0x800, NULL);
+    if (D_00006B50 <= 0) {
+        D_00006B50 = 0;
+        ret = 0xC0220000;
+        goto err;
+    }
+
+    D_00006F10 = sceKernelCreateThread("SceMScmMain", func_0000179C, 0x10, 0x800, 0, NULL);
+    if (D_00006F10 <= 0) {
+        goto err_vpl;
+    }
+    D_00006ED0 = sceKernelCreateThread("SceMScmMedia", func_00002238, 0x10, 0xC00, 0, NULL);
+    if (D_00006ED0 <= 0) {
+        goto err_vpl;
+    }
+    if (sceKernelStartThread(D_00006F10, sizeof(SceMScmHC), &D_00006F14[0]) < 0) {
+        goto err_vpl;
+    }
+    if (sceKernelStartThread(D_00006ED0, sizeof(SceMScmHC), &D_00006F14[0]) < 0) {
+        goto err_vpl;
+    }
+
+    D_00006ED4[0] = 1;
+    func_00005094(0, 3, 0);
+    func_00005C58(0);
+    if (func_00004F60(0) < 0) {
+        ret = 0xC0220000;
+        goto err_del;
+    }
+    ret = func_00000000(0);
+    if (ret != 0) {
+        ret = 0xC0220000;
+        goto err_del;
+    }
+    func_00005094(0, 3, 1);
+    sceKernelRegisterSysEventHandler(D_000069A0);
+    return 0;
+
+err_c022:
+    ret = 0xC0220000;
+    goto err;
+err_vpl:
+    ret = 0xC0220000;
+err_del:
+    sceKernelDeleteVpl(D_00006B50);
+err:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmStartModule);
+#endif
 
 #if FW_VERSION < 150
 s32 sceMScmStopModule(SceSize args, void *argp) {

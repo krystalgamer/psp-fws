@@ -15,9 +15,9 @@ struct D_00004600_s {
     struct SceSysconPacket *volatile queue[2][4]; /* 0x04: [0] heads, [1] tails per priority */
     volatile s32 unk24;
     volatile s32 unk28;
-    u8 pad2C[0x4];
+    volatile s32 busy; /* 0x2C */
     volatile s32 unk30;
-    u8 pad34[0x4];
+    volatile s32 nextPrio; /* 0x34: round robin over priorities 1-3 */
     volatile u8 unk38;
     volatile u8 unk39;
     volatile u8 unk3A;
@@ -45,7 +45,7 @@ struct D_00004600_s {
             SceSysconCallback cb[16];
         } cbs;
     };
-    u8 pad108[0x4];
+    volatile s32 baryonVersion; /* 0x108 */
     volatile s32 unk10C;
     u8 pad110[0x10];
     volatile u64 unk120; /* baryon timestamp */
