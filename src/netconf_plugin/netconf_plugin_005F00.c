@@ -165,8 +165,8 @@ void func_0000A368(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
     }
 }
 
-void func_00006434(s32 arg0, s32 arg1) {
-    func_0000647C(((paf::PhWidget *)((NcWidget *)arg0)->sub1D0));
+void func_00006434(paf::PhWidget *arg0, s32 arg1) {
+    func_0000647C(arg0->unk1D0);
     func_00006458();
 }
 
@@ -207,7 +207,7 @@ void func_0000653C(paf::PhWidget *w)
 
 void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
-    paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+    paf::PhWidget *root = w->unk1D0;
     paf::PhItemSpin *spin = (root->FindChild(D_000116DC, 0) != 0 &&
                              ((paf::PhWidget *) root->FindChild(D_000116DC, 0))->vIsInherit(paf::PhItemSpin::WidgetType()))
                                 ? (paf::PhItemSpin *) root->FindChild(D_000116DC, 0) : 0;

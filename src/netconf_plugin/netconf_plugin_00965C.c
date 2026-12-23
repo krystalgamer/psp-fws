@@ -21,7 +21,7 @@ void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00001D28();
     if (r == 0) {
         {
-            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+            paf::PhWidget *root = w->unk1D0;
             const u16 *text = (const u16 *) func_0000D230("msgnetconf_searching", -1);
             VWStrLocal msg;
             msg.str.Assign(text);
@@ -110,7 +110,7 @@ void func_000098D0(paf::PhWidget *w)
     w->SetStyle(0x66, 0xE, 0x32);
     w->vfunc84(0x66, 0x10, vec4(190.0f, 0.0f, 0.0f, 1.0f));
     w->SetStyle(0x66, 0x24, 2);
-    ((paf::PhWidget *) ((paf::PhWidget *)((NcWidget *)w)->sub1D0)->FindChild(D_00011CD0, 0))->vfunc6C(0xF, 0x20);
+    ((paf::PhWidget *) w->unk1D0->FindChild(D_00011CD0, 0))->vfunc6C(0xF, 0x20);
 }
 
 void func_00009A48(paf::PhWidget *w, paf::PhEvent *e, void *arg)

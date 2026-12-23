@@ -60,7 +60,7 @@ void func_00008914(paf::PhWidget *w)
     if (D_00013108.unk08 < 0) {
         sceVshCommonUtil_7EEFA381(&msg.str, D_00013108.unk08);
     }
-    sceVshCommonGui_1A6F3382(((paf::PhWidget *)((NcWidget *)w)->sub1D0), &msg.str, 2, (void (*)(void)) func_000089C0, 0, 0, 0);
+    sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 2, (void (*)(void)) func_000089C0, 0, 0, 0);
     func_00002C90(2);
 }
 

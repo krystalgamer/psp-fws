@@ -345,14 +345,14 @@ s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a)
     return w->vfuncB0(&str.str, a);
 }
 
-s32 func_00006538(s32 w, s32 v, s32 a)
+s32 func_00006538(paf::PhWidget *w, s32 v, s32 a)
 {
     const wchar_t *fmt = (const wchar_t *) func_0000D230(D_0001D084, -1);
     u16 num[0x10];
 
     func_0000E2A8(v, num, 0x20);
     VWStr text = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
-    return ((paf::PhWidget *) w)->vfuncB0(&text, a);
+    return w->vfuncB0(&text, a);
 }
 
 /* static-init globals (the module's icon and title; func_00006668/3B24/3B44 are their init/destroy and end
