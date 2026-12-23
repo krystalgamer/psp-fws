@@ -1001,7 +1001,25 @@ void bpfattach(struct bpf_if **driverp, struct ifnet *ifp, u32 dlt, u32 hdrlen) 
     bp->bif_hdrlen = BPF_WORDALIGN(hdrlen + SIZEOF_BPF_HDR) - hdrlen;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_bpf", bpf_mcpy);
+/* the inlined body keeps the scheduler from moving code across the call (bpf_mcpy, all versions) */
+static __inline void *net_memcpy(void *dst, const void *src, u32 len) {
+    return sceNetMemcpy(dst, (u8 *)src, len);
+}
+
+u8 *bpf_mcpy(u8 *dst_arg, void *src_arg, u32 len) {
+    SceNetMbuf *m = src_arg;
+    u8 *dst = dst_arg;
+    u32 count;
+
+    while (len > 0) {
+        count = min(m->m_len, len);
+        net_memcpy(dst, m->m_data, count);
+        m = m->m_next;
+        dst += count;
+        len -= count;
+    }
+    return dst_arg;
+}
 
 void catchpacket(struct bpf_d *d, u8 *pkt, u32 pktlen, u32 snaplen, u8 *(*cpfn)()) {
     struct bpf_hdr *hp;
@@ -2480,7 +2498,31 @@ void sceNetEtherNtostr(const u8 *mac, char *buf) {
     sceNetSprintf(buf, "%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_bpf", sceNetEtherStrton);
+static __inline s32 xdigit_value(char c) {
+    if (c >= '0' && c <= '9')
+        return c - '0';
+    else if (c >= 'A' && c <= 'Z')
+        return c - 'A' + 10;
+    else if (c >= 'a' && c <= 'z')
+        return c - 'a' + 10;
+    else
+        return 9999999;
+}
+
+void sceNetEtherStrton(const char *str, u8 *mac) {
+    char buf[3];
+    s32 val;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        __builtin_memcpy(buf, str, 2);
+        buf[2] = '\0';
+        val = xdigit_value(str[0]) << 4;
+        val += xdigit_value(str[1]);
+        mac[i] = val;
+        str += 3;
+    }
+}
 
 s32 sceNetGetMallocStat(void *stat) {
     return sceNetGetMallocStatInternal(stat);
