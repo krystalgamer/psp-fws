@@ -51,19 +51,19 @@ void func_00055BA4(void *arg0, int arg1, void *arg2) {
     ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, *(vec4 const *)(arg2));
 }
 
-extern "C" int func_00055BC0(int *self, int a, int b, unsigned char c);
 
-extern "C" int func_00055BC0(int *self, int a, int b, unsigned char c) {
+struct W_55BC0 { int Method(int a, int b, unsigned char c); };
+int W_55BC0::Method(int a, int b, unsigned char c) {
     if (a != 0) return -1;
-    return ((int (*)(int *, int, int))((int *)self[0])[3])(self, b, c);
+    return ((int (*)(int *, int, int))((int *)((int *)this)[0])[3])(((int *)this), b, c);
 }
 
-struct V_00055C04 { void **vt; };
-extern "C" s32 func_00055C04(V_00055C04 *self, s32 a, s32 b, s32 c);
+struct V_00055C04 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
+};
 
-extern "C" s32 func_00055C04(V_00055C04 *self, s32 a, s32 b, s32 c) {
+s32 V_00055C04::Call(s32 a, s32 b, s32 c) {
     if (a != 0) return -1;
-    return ((s32 (*)(V_00055C04 *, s32, s32)) self->vt[4])(self, b, c);
+    return ((s32 (*)(V_00055C04 *, s32, s32)) this->vt[4])(this, b, c);
 }
 
 extern "C" s32 func_00055C44(char **o, s32 a, s32 b);
@@ -74,17 +74,17 @@ extern "C" s32 func_00055C44(char **o, s32 a, s32 b) {
     return r;
 }
 
-struct V_00055C80 { void **vt; };
-extern "C" s32 func_00055C80(V_00055C80 *self, s32 a, s32 b, s32 c);
+struct V_00055C80 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
+};
 
-extern "C" s32 func_00055C80(V_00055C80 *self, s32 a, s32 b, s32 c) {
+s32 V_00055C80::Call(s32 a, s32 b, s32 c) {
     if (a != 0) return -1;
-    return ((s32 (*)(V_00055C80 *, s32, s32)) self->vt[6])(self, b, c);
+    return ((s32 (*)(V_00055C80 *, s32, s32)) this->vt[6])(this, b, c);
 }
 
-struct V_00055CC0 { void **vt; };
-extern "C" void func_00055CC0(V_00055CC0 *self, s32 a, u8 b);
-extern "C" void func_00055CC0(V_00055CC0 *self, s32 a, u8 b) { ((void (*)(V_00055CC0 *, s32, s32)) self->vt[0xC / 4])(self, a, b); }
+struct V_00055CC0 { void **vt;     void Call(s32 a, u8 b);
+};
+void V_00055CC0::Call(s32 a, u8 b) { ((void (*)(V_00055CC0 *, s32, s32)) this->vt[0xC / 4])(this, a, b); }
 
 void func_00055CE4(struct Unk_vt_func_00055CE4_arg0 **arg0) {
     (*arg0)->unk10();
@@ -98,9 +98,9 @@ void func_00055D2C(struct Unk_vt_func_00055D2C_arg0 **arg0) {
     (*arg0)->unk18();
 }
 
-struct V_00055D50 { void **vt; };
-extern "C" void func_00055D50(V_00055D50 *self, s32 a, s32 b, u8 c);
-extern "C" void func_00055D50(V_00055D50 *self, s32 a, s32 b, u8 c) { ((void (*)(V_00055D50 *, s32, s32, s32)) self->vt[0x1C / 4])(self, a, b, c); }
+struct V_00055D50 { void **vt;     void Call(s32 a, s32 b, u8 c);
+};
+void V_00055D50::Call(s32 a, s32 b, u8 c) { ((void (*)(V_00055D50 *, s32, s32, s32)) this->vt[0x1C / 4])(this, a, b, c); }
 
 void func_00055D74(struct Unk_vt_func_00055D74_arg0 **arg0) {
     (*arg0)->unk20();
@@ -132,36 +132,36 @@ struct V_00055E34;
 extern "C" int func_00055E34(char *o, int a, V_00055E34 *v);
 extern "C" int func_00055E34(char *o, int a, V_00055E34 *v) { return ((paf::PhSRender const *)(o + 8))->GetStyle(a, *(vec4 *)(v)); }
 
-struct V_00055E50 { void **vt; };
-extern "C" s32 func_00055E50(V_00055E50 *self, s32 a, s32 b, s32 c);
+struct V_00055E50 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
+};
 
-extern "C" s32 func_00055E50(V_00055E50 *self, s32 a, s32 b, s32 c) {
+s32 V_00055E50::Call(s32 a, s32 b, s32 c) {
     if (a != 0) return -1;
-    return ((s32 (*)(V_00055E50 *, s32, s32)) self->vt[19])(self, b, c);
+    return ((s32 (*)(V_00055E50 *, s32, s32)) this->vt[19])(this, b, c);
 }
 
-struct V_00055E90 { void **vt; };
-extern "C" s32 func_00055E90(V_00055E90 *self, s32 a, s32 b, s32 c);
+struct V_00055E90 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
+};
 
-extern "C" s32 func_00055E90(V_00055E90 *self, s32 a, s32 b, s32 c) {
+s32 V_00055E90::Call(s32 a, s32 b, s32 c) {
     if (a != 0) return -1;
-    return ((s32 (*)(V_00055E90 *, s32, s32)) self->vt[20])(self, b, c);
+    return ((s32 (*)(V_00055E90 *, s32, s32)) this->vt[20])(this, b, c);
 }
 
-struct V_00055ED0 { void **vt; };
-extern "C" s32 func_00055ED0(V_00055ED0 *self, s32 a, s32 b, s32 c);
+struct V_00055ED0 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
+};
 
-extern "C" s32 func_00055ED0(V_00055ED0 *self, s32 a, s32 b, s32 c) {
+s32 V_00055ED0::Call(s32 a, s32 b, s32 c) {
     if (a != 0) return -1;
-    return ((s32 (*)(V_00055ED0 *, s32, s32)) self->vt[21])(self, b, c);
+    return ((s32 (*)(V_00055ED0 *, s32, s32)) this->vt[21])(this, b, c);
 }
 
-struct V_00055F10 { void **vt; };
-extern "C" s32 func_00055F10(V_00055F10 *self, s32 a, s32 b, s32 c);
+struct V_00055F10 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
+};
 
-extern "C" s32 func_00055F10(V_00055F10 *self, s32 a, s32 b, s32 c) {
+s32 V_00055F10::Call(s32 a, s32 b, s32 c) {
     if (a != 0) return -1;
-    return ((s32 (*)(V_00055F10 *, s32, s32)) self->vt[22])(self, b, c);
+    return ((s32 (*)(V_00055F10 *, s32, s32)) this->vt[22])(this, b, c);
 }
 
 void func_00055F50(void) {
@@ -457,26 +457,27 @@ struct Obj_56764 {
     s32 x, y, w, h;
     Surf_56764 *surf;
     u32 flags38;
+    s32 Update();
 };
-extern "C" s32 func_00056764(Obj_56764 *self) {
-    if (self->surf == 0) return 0;
-    if (func_0003EC3C(&self->surf) != 0) {
-        func_0008ED1C(self->surf);
-        ((void (*)(Surf_56764 *))self->surf->vt[2])(self->surf);
-        sceGuOffset(self->x + 0x710, self->y + 0x778);
-        sceGuViewport(0x800, 0x800, self->w, self->h);
+s32 Obj_56764::Update() {
+    if (this->surf == 0) return 0;
+    if (func_0003EC3C(&this->surf) != 0) {
+        func_0008ED1C(this->surf);
+        ((void (*)(Surf_56764 *))this->surf->vt[2])(this->surf);
+        sceGuOffset(this->x + 0x710, this->y + 0x778);
+        sceGuViewport(0x800, 0x800, this->w, this->h);
         sceGuDepthRange(0xC350, 0x2710);
-        func_000F6ED4(self->x, self->y, self->w, self->h);
+        func_000F6ED4(this->x, this->y, this->w, this->h);
         ((void (*)(s32))sceGuEnable)(2);
     }
     sceGuClearDepth(0);
     sceGuClearStencil(0);
-    u32 col = (s32)(self->r * 255.0f);
-    col |= ((s32)(self->g * 255.0f) << 8);
-    col |= ((s32)(self->b * 255.0f) << 16);
-    col |= ((s32)(self->a * 255.0f) << 24);
+    u32 col = (s32)(this->r * 255.0f);
+    col |= ((s32)(this->g * 255.0f) << 8);
+    col |= ((s32)(this->b * 255.0f) << 16);
+    col |= ((s32)(this->a * 255.0f) << 24);
     sceGuClearColor(col);
-    if (self->flags38 & 4) {
+    if (this->flags38 & 4) {
         sceGuClear(7);
     }
     return 1;
@@ -610,24 +611,25 @@ struct Obj_56D38 {
     Obj_56764 render420;
     u8 pad45C[0x24];
     u8 flag480;
+    s32 Update();
 };
-extern "C" s32 func_00056D38(Obj_56D38 *self) {
-    s32 r = func_00056764(&self->render420);
+s32 Obj_56D38::Update() {
+    s32 r = ((Obj_56764 *)&this->render420)->Update();
     if (r != 1) return 0;
-    if (self->f410 == 0) {
+    if (this->f410 == 0) {
         sceGuDepthFunc(7);
         ((void (*)(s32))sceGuEnable)(1);
-        self->flag480 = r;
+        this->flag480 = r;
     } else {
         sceGuDisable(1);
     }
-    if (self->f414 == 0) return 0;
+    if (this->f414 == 0) return 0;
     func_000F865C(0);
-    sceGumLoadMatrix(&self->proj3D0);
-    self->view350 = Mat4_56D38(neg_vec4_56D38(self->v2A0), self->v2B0, neg_vec4_56D38(self->v2C0), self->v2D0);
-    self->invView390 = func_0008B988(self->view350);
+    sceGumLoadMatrix(&this->proj3D0);
+    this->view350 = Mat4_56D38(neg_vec4_56D38(this->v2A0), this->v2B0, neg_vec4_56D38(this->v2C0), this->v2D0);
+    this->invView390 = func_0008B988(this->view350);
     func_000F865C(1);
-    sceGumLoadMatrix(&self->invView390);
+    sceGumLoadMatrix(&this->invView390);
     func_000F865C(2);
     func_000F7A30();
     return 1;
@@ -653,8 +655,9 @@ struct Cam_56EE8 {
 extern "C" Mat4_56EE8 func_0008C880(float, float, float, float);
 extern "C" float func_000EFAF4(float);
 extern const float D_000D82AC;
-extern "C" void func_00056EE8(s32 self_i) {
-    Cam_56EE8 *self = (Cam_56EE8 *)self_i;
+struct W_56EE8 { void Method(); };
+void W_56EE8::Method() {
+    Cam_56EE8 *self = (Cam_56EE8 *)((s32)this);
     float h = self->f334;
     float f = (h * 0.5f) / self->f338;
     self->f33C = f;
@@ -669,26 +672,27 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
 
 struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
 struct Lsq_00057484 { Ndq_00057484 *head; int n; };
-extern "C" char **func_00057418(char **self);
 extern "C" void func_00057484(Lsq_00057484 *l, void *x);
 
 #if FW_VERSION == 100
 extern "C" void func_000570B0(char *, int, char *);
 extern "C" void func_000571F4(char *);
 
-extern "C" void func_00056FC8(char *self) {
-    if (*(u8 *) (self + 0x480) != 0) {
+struct W_57418 { char ** Method(); };
+struct W_56FC8 { void Method(); };
+void W_56FC8::Method() {
+    if (*(u8 *) (((char *)this) + 0x480) != 0) {
         char *head;
         struct { char *p; int pad[3]; } it;
-        func_00057418((char **) (self + 0x460));
-        func_00057484((Lsq_00057484 *) (self + 0x460), self + 0x470);
-        head = *(char **) (self + 0x460);
+        ((W_57418 *)(((char *)this) + 0x460))->Method();
+        func_00057484((Lsq_00057484 *) (((char *)this) + 0x460), ((char *)this) + 0x470);
+        head = *(char **) (((char *)this) + 0x460);
         it.p = *(char **) (head + 4);
-        *(char **) (self + 0x46C) = it.p;
-        func_000570B0(self, *(int *) (self + 0x1D0), *(char **) (head + 4) + 8);
-        *(u8 *) (self + 0x480) = 0;
+        *(char **) (((char *)this) + 0x46C) = it.p;
+        func_000570B0(((char *)this), *(int *) (((char *)this) + 0x1D0), *(char **) (head + 4) + 8);
+        *(u8 *) (((char *)this) + 0x480) = 0;
     }
-    func_000571F4(self);
+    func_000571F4(((char *)this));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056FC8);
@@ -735,8 +739,9 @@ struct Ls_7618;
 extern "C" void func_0005758C(Lsq_0005758C *l, void *x);
 extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x);
 
-extern "C" void func_000570B0(char *self_v, s32 w_v, char *q) {
-    Obj_570B0 *self = (Obj_570B0 *) self_v;
+struct W_570B0 { void Method(s32 w_v, char *q); };
+void W_570B0::Method(s32 w_v, char *q) {
+    Obj_570B0 *self = (Obj_570B0 *) ((char *)this);
     paf::PhWidget *w = (paf::PhWidget *) w_v;
     s32 t = *(s32 *) ((u8 *) w + 0x1F0);
     if (t != 0) {
@@ -840,8 +845,9 @@ struct Widget_571F4 {
     u8 mat[0x40];
 };
 
-extern "C" void func_000571F4(char *self_raw) {
-    PhScene_571F4 *self = (PhScene_571F4 *)self_raw;
+struct W_571F4 { void Method(); };
+void W_571F4::Method() {
+    PhScene_571F4 *self = (PhScene_571F4 *)((char *)this);
     ListIter_571F4 it;
     for (it = self->list.begin(); it != self->list.end(); it++) {
         DrawVec_571F4 &vec = *it;
@@ -873,8 +879,9 @@ extern "C" void func_00057324(H_00057324 *t) {
 }
 
 
-extern "C" void func_00057360(void *self_) {
-    char **self = (char **)self_;
+struct W_57360 { void Method(); };
+void W_57360::Method() {
+    char **self = (char **)((void *)this);
     char *head = self[0];
     char *n = *(char **)(head + 4);
     while (n != head) {
@@ -904,21 +911,21 @@ extern "C" void func_000573D8(void *t_) {
     }
 }
 
-extern "C" char **func_00057418(char **self) {
-    register char *head __asm__("$2") = self[0]; /* stand-in */
+char ** W_57418::Method() {
+    register char *head __asm__("$2") = ((char **)this)[0]; /* stand-in */
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
         func_000573D8(n + 8);
         sce_paf_private_free2(n);
-        head = self[0];
+        head = ((char **)this)[0];
         n = next;
     }
     __asm__("" : "+r"(head)); /* stand-in */
     *(char **)(head + 4) = head;
-    self[1] = 0;
+    ((char **)this)[1] = 0;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    register char **r __asm__("$2") = (char **)self[0]; /* stand-in */
+    register char **r __asm__("$2") = (char **)((char **)this)[0]; /* stand-in */
     *r = (char *)r;
     return r;
 }

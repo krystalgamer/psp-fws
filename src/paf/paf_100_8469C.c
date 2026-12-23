@@ -36,8 +36,9 @@ struct Obj_DDEDC {
     W_DDEDC *unk3F4;
 };
 
-extern "C" s32 func_000DDEDC(s32 self_v, s32 dir) {
-    Obj_DDEDC *self = (Obj_DDEDC *) self_v;
+struct Info_DDEDC { s32 Method(s32 dir); };
+s32 Info_DDEDC::Method(s32 dir) {
+    Obj_DDEDC *self = (Obj_DDEDC *) ((s32)this);
     if (self->unk330 == 0) return -1;
     if (dir > 0) {
         if (self->unk334 < 6) {
@@ -90,8 +91,9 @@ struct Obj_DDFC8 {
     W_DDFC8 *unk3F4;
 };
 
-extern "C" s32 func_000DDFC8(void *self_v, s32 mode) {
-    Obj_DDFC8 *self = (Obj_DDFC8 *) self_v;
+struct Info_DDFC8 { s32 Method(s32 mode); };
+s32 Info_DDFC8::Method(s32 mode) {
+    Obj_DDFC8 *self = (Obj_DDFC8 *) ((void *)this);
     if (self->unk330 == 0) return -1;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     switch (mode) {
@@ -158,8 +160,9 @@ struct Obj_DE1C0 {
     paf::PhSpin *unk3E8;
 };
 
-extern "C" s32 func_000DE1C0(s32 self_v, s32 arg1) {
-    Obj_DE1C0 *self = (Obj_DE1C0 *) self_v;
+struct Info_DE1C0 { s32 Method(s32 arg1); };
+s32 Info_DE1C0::Method(s32 arg1) {
+    Obj_DE1C0 *self = (Obj_DE1C0 *) ((s32)this);
     if (self->unk330 == 0) return -1;
     if (self->unk35C == 0) return 0;
     if ((u32) self->unk338[self->unk334] < 2) {
@@ -206,14 +209,14 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE328);
 
 #if FW_VERSION == 100
 extern "C" void func_000DE398(s32 a, s32 b, s32 c);
-void func_000DE398(s32 a, s32 b, s32 c) { func_000DDEDC(c, 0); }
+void func_000DE398(s32 a, s32 b, s32 c) { ((Info_DDEDC *)c)->Method(0); }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE398);
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_000DE3B8(s32 a, s32 b, s32 c);
-void func_000DE3B8(s32 a, s32 b, s32 c) { func_000DDEDC(c, 1); }
+void func_000DE3B8(s32 a, s32 b, s32 c) { ((Info_DDEDC *)c)->Method(1); }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE3B8);
 #endif
@@ -379,20 +382,21 @@ struct Obj_DE7CC : public paf::PhHandler {
     float f338;
     float f33C;
     float f340;
+    s32 OnEv(Ev_DE7CC *ev);
 };
-extern "C" s32 func_000DE7CC(Obj_DE7CC *self, Ev_DE7CC *ev) {
-    self->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
+s32 Obj_DE7CC::OnEv(Ev_DE7CC *ev) {
+    this->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
     if (ev->type4 == 0x11) {
         u32 key = ev->key8;
         switch (key & 0xFF) {
         case 1:
-            if (self->f340 > 0.0f) func_000DFEEC(self, self->f340 - 12.0f);
+            if (this->f340 > 0.0f) func_000DFEEC(this, this->f340 - 12.0f);
             break;
         case 2:
-            if (self->f340 < self->f338 - self->f324) func_000DFEEC(self, self->f340 + 12.0f);
+            if (this->f340 < this->f338 - this->f324) func_000DFEEC(this, this->f340 + 12.0f);
             break;
         case 0x1B:
-            if (((key >> 8) & 0x80) == 0) self->DoCallBack(0x80001, (paf::PhEvent *)ev);
+            if (((key >> 8) & 0x80) == 0) this->DoCallBack(0x80001, (paf::PhEvent *)ev);
             break;
         }
     }
@@ -462,6 +466,7 @@ struct Obj_850D8 : public paf::PhWidget {
     u8 pad354[0x360 - 0x354];
     Vec_850D8<Item_850D8> items;
     Vec_850D8<Vec_850D8<W_850D8 *> > arr370;
+    void Update();
 };
 
 struct ScrollHost_E10F8;
@@ -475,25 +480,25 @@ extern "C" void func_000E1628(V_1628 *, E_1628 *);
 extern "C" void func_000E0E78(char *);
 extern "C" void func_000E10F8(ScrollHost_E10F8 *);
 
-extern "C" void func_000850D8(Obj_850D8 *self) {
-    if (self->b331 != 0 && func_000E019C((Obj_E019C *)self) != 0) {
-        func_000E15D4((s32 *)&self->items);
-        for (u32 i = 0; i < self->arr370.size(); i++) {
-            float y = (self->items.size() != 0) ? (self->items.back().y + self->f334) : 0.0f;
+void Obj_850D8::Update() {
+    if (this->b331 != 0 && func_000E019C((Obj_E019C *)this) != 0) {
+        func_000E15D4((s32 *)&this->items);
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            float y = (this->items.size() != 0) ? (this->items.back().y + this->f334) : 0.0f;
             u32 max_lines = 1;
             float max_h = 0.0f;
-            for (u32 j = 0; j < self->arr370[i].size(); j++) {
-                W_850D8 *w = self->arr370[i][j];
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
+                W_850D8 *w = this->arr370[i][j];
                 ((paf::PhWidget *)w)->SetPos_ontimer(vec4(0.0f, -y, 0.0f, 1.0f), 0);
                 w->KillTimerCB(0x01000001);
-                u32 lines = func_0008A898(self->arr370[i][j]);
+                u32 lines = func_0008A898(this->arr370[i][j]);
                 if (max_lines < lines) {
                     max_lines = lines;
                 }
-                self->arr370[i][j]->v70(0x14, 1.0f);
+                this->arr370[i][j]->v70(0x14, 1.0f);
                 float val;
-                self->arr370[i][j]->v90(0x20, &val);
-                float h = func_0008A8E8(self->arr370[i][j]) + val * 128.0f / 72.0f;
+                this->arr370[i][j]->v90(0x20, &val);
+                float h = func_0008A8E8(this->arr370[i][j]) + val * 128.0f / 72.0f;
                 if (max_h < h) {
                     max_h = h;
                 }
@@ -503,20 +508,20 @@ extern "C" void func_000850D8(Obj_850D8 *self) {
                 it.f0 = i;
                 it.f4 = k;
                 it.y = y + max_h * (float)k;
-                func_000E1628((V_1628 *)&self->items, (E_1628 *)&it);
+                func_000E1628((V_1628 *)&this->items, (E_1628 *)&it);
             }
         }
-        self->b331 = 0;
-        self->f338 = self->items.back().y;
-        self->last = self->items.size() - 1;
-        self->b332 = 0;
-        self->first = 0;
-        func_000E0E78((char *)self);
-        func_000E10F8((ScrollHost_E10F8 *)self);
+        this->b331 = 0;
+        this->f338 = this->items.back().y;
+        this->last = this->items.size() - 1;
+        this->b332 = 0;
+        this->first = 0;
+        func_000E0E78((char *)this);
+        func_000E10F8((ScrollHost_E10F8 *)this);
         paf::PhEvent ev(0x105, 0x100000, 0, 0, 0, 0, 0);
-        self->DoCallBack(0x2000C, &ev);
+        this->DoCallBack(0x2000C, &ev);
     }
-    self->paf::PhWidget::UpdateState();
+    this->paf::PhWidget::UpdateState();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000850D8);
@@ -558,17 +563,18 @@ struct ObjDEDC4 : public paf::PhWidget {
     bool flag331;
     u8 pad332[2];
     float val334;
+    s32 SetFloat(s32 id, float val);
 };
 
-extern "C" s32 func_000DEDC4(ObjDEDC4 *self, s32 id, float val) {
+s32 ObjDEDC4::SetFloat(s32 id, float val) {
     if (id == 0x30) {
         if (val > 0.0f) {
-            self->val334 = val;
-            self->flag331 = true;
+            this->val334 = val;
+            this->flag331 = true;
         }
         return 0;
     }
-    return self->paf::PhWidget::SetStyle(id, val);
+    return this->paf::PhWidget::SetStyle(id, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DEDC4);
@@ -601,10 +607,11 @@ struct PhListGrpWrap_DEEF0 {
     inline u32 size() const { return (u32) count; }
 };
 
-#define PHL_GR (*(PafArray<PhListGroup> *) (self + 0x370))
-#define PHL_GW (*(PhListGrpWrap_DEEF0 *) (self + 0x370))
+#define PHL_GR (*(PafArray<PhListGroup> *) (((char *)this) + 0x370))
+#define PHL_GW (*(PhListGrpWrap_DEEF0 *) (((char *)this) + 0x370))
 
-extern "C" s32 func_000DEEF0(char *self, s32 id, s32 val, bool b) {
+struct Info_DEEF0 { s32 Method(s32 id, s32 val, bool b); };
+s32 Info_DEEF0::Method(s32 id, s32 val, bool b) {
     int ret = 0;
     int idx = id & 0xFFFF;
     u32 grp = (u32) id >> 16;
@@ -635,10 +642,11 @@ extern "C" s32 func_000DEEF0(char *self, s32 id, s32 val, bool b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, b);
+    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, b);
 }
 
-extern "C" s32 func_000DF0E8(char *self, s32 id, s32 val, s32 b) {
+struct Info_DF0E8 { s32 Method(s32 id, s32 val, s32 b); };
+s32 Info_DF0E8::Method(s32 id, s32 val, s32 b) {
     int ret = 0;
     int idx = id & 0xFFFF;
     u32 grp = (u32) id >> 16;
@@ -669,10 +677,11 @@ extern "C" s32 func_000DF0E8(char *self, s32 id, s32 val, s32 b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, (int)(b));
+    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (int)(b));
 }
 
-extern "C" s32 func_000DF2E0(char *self, s32 id, s32 val, float b) {
+struct Info_DF2E0 { s32 Method(s32 id, s32 val, float b); };
+s32 Info_DF2E0::Method(s32 id, s32 val, float b) {
     int ret = 0;
     int idx = id & 0xFFFF;
     u32 grp = (u32) id >> 16;
@@ -703,10 +712,11 @@ extern "C" s32 func_000DF2E0(char *self, s32 id, s32 val, float b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, (float)(b));
+    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (float)(b));
 }
 
-extern "C" s32 func_000DF4D4(char *self, s32 id, s32 val, void *b) {
+struct Info_DF4D4 { s32 Method(s32 id, s32 val, void *b); };
+s32 Info_DF4D4::Method(s32 id, s32 val, void *b) {
     int ret = 0;
     int idx = id & 0xFFFF;
     u32 grp = (u32) id >> 16;
@@ -737,10 +747,11 @@ extern "C" s32 func_000DF4D4(char *self, s32 id, s32 val, void *b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
+    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
 }
 
-extern "C" s32 func_000DF6CC(char *self, s32 *val, s32 id) {
+struct Info_DF6CC { s32 Method(s32 *val, s32 id); };
+s32 Info_DF6CC::Method(s32 *val, s32 id) {
     int ret = 0;
     int idx = id & 0xFFFF;
     u32 grp = (u32) id >> 16;
@@ -771,7 +782,7 @@ extern "C" s32 func_000DF6CC(char *self, s32 *val, s32 id) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)self)->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
+    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
 }
 
 #undef PHL_GR
@@ -821,50 +832,51 @@ struct Obj_DF8B0 {
     u8 b331;
     u8 pad2[0x370 - 0x332];
     PafArr_DF8B0<PafArr_DF8B0<W_DF8B0 *> > arr370;
+    s32 SetData(void *arg1, u32 arg2);
 };
 
-extern "C" s32 func_000DF8B0(Obj_DF8B0 *self, void *arg1, u32 arg2) {
+s32 Obj_DF8B0::SetData(void *arg1, u32 arg2) {
     s32 lo = arg2 & 0xFFFF;
     s32 hi = arg2 >> 16;
     s32 ret = 0;
     if (lo >= 200) {
         s32 col = lo - 200;
-        if (hi < (s32)self->arr370.size() && col < (s32)self->arr370[hi].size()) {
+        if (hi < (s32)this->arr370.size() && col < (s32)this->arr370[hi].size()) {
             bool flag;
-            self->arr370[hi][col]->v88(0x21, &flag);
+            this->arr370[hi][col]->v88(0x21, &flag);
             if (flag) {
-                self->b331 = 1;
+                this->b331 = 1;
             }
-            return self->arr370[hi][col]->vB0(arg1, 0);
+            return this->arr370[hi][col]->vB0(arg1, 0);
         }
     } else if (lo >= 100) {
         s32 col = lo - 100;
-        if (hi < (s32)self->arr370.size() && col < (s32)self->arr370[hi].size()) {
-            for (u32 i = 0; i < self->arr370.size(); i++) {
+        if (hi < (s32)this->arr370.size() && col < (s32)this->arr370[hi].size()) {
+            for (u32 i = 0; i < this->arr370.size(); i++) {
                 bool flag;
-                self->arr370[i][col]->v88(0x21, &flag);
+                this->arr370[i][col]->v88(0x21, &flag);
                 if (flag) {
-                    self->b331 = 1;
+                    this->b331 = 1;
                 }
-                ret |= self->arr370[i][col]->vB0(arg1, 0);
+                ret |= this->arr370[i][col]->vB0(arg1, 0);
             }
             return ret;
         }
     }
     if (lo == 1) {
-        for (u32 i = 0; i < self->arr370.size(); i++) {
-            for (u32 j = 0; j < self->arr370[i].size(); j++) {
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
                 bool flag;
-                self->arr370[i][j]->v88(0x21, &flag);
+                this->arr370[i][j]->v88(0x21, &flag);
                 if (flag) {
-                    self->b331 = 1;
+                    this->b331 = 1;
                 }
-                ret |= self->arr370[i][j]->vB0(arg1, 0);
+                ret |= this->arr370[i][j]->vB0(arg1, 0);
             }
         }
         return ret;
     }
-    return ((s32 (*)(void *, void *, u32))scePaf_DB230BE1)(self, arg1, arg2);
+    return ((s32 (*)(void *, void *, u32))scePaf_DB230BE1)(this, arg1, arg2);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DF8B0);
@@ -897,17 +909,17 @@ struct Obj_DFB68 {
     u8 b330;
     u8 pad3[0x370 - 0x331];
     PafArr_DFB68<PafArr_DFB68<W_DFB68 *> > arr370;
+    void SetCol(const vec4 &c);
 };
 
 extern vec4 clamp4(const vec4 &, float, float);
 
-extern "C" void func_000DFB68(Obj_DFB68 *self, const vec4 &c);
-extern "C" void func_000DFB68(Obj_DFB68 *self, const vec4 &c) {
-    self->color = clamp4(c, 0.0f, 1.0f);
-    if (self->b330 != 0) {
-        for (u32 i = 0; i < self->arr370.size(); i++) {
-            for (u32 j = 0; j < self->arr370[i].size(); j++) {
-                self->arr370[i][j]->v50(c);
+void Obj_DFB68::SetCol(const vec4 &c) {
+    this->color = clamp4(c, 0.0f, 1.0f);
+    if (this->b330 != 0) {
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
+                this->arr370[i][j]->v50(c);
             }
         }
     }
@@ -952,34 +964,34 @@ struct Obj_86270 {
     float f340;
     u8 pad344[0x35C - 0x344];
     Child_86270 *scroll;
+    s32 SetRows(s32 count, float h);
 };
 
 struct ScrollHost_E10F8;
 extern "C" void func_000E10F8(ScrollHost_E10F8 *);
 
-extern "C" s32 func_00086270(Obj_86270 *self, s32 count, float h);
-extern "C" s32 func_00086270(Obj_86270 *self, s32 count, float h) {
-    if (self->b330 != 0) {
+s32 Obj_86270::SetRows(s32 count, float h) {
+    if (this->b330 != 0) {
         return -1;
     }
     if (count < 0 || h < 0.0f) {
         return -1;
     }
-    self->b330 = 1;
-    self->f33C = h;
-    self->f340 = h;
-    if (self->f324 == 0.0f) {
-        self->f324 = 124.0f;
+    this->b330 = 1;
+    this->f33C = h;
+    this->f340 = h;
+    if (this->f324 == 0.0f) {
+        this->f324 = 124.0f;
     }
-    for (ChildIt_86270 it = self->children.begin(); it < self->children.end(); it++) {
+    for (ChildIt_86270 it = this->children.begin(); it < this->children.end(); it++) {
         if ((*it)->IsType(paf::PhScroll::WidgetType())) {
-            self->scroll = *it;
+            this->scroll = *it;
             break;
         }
     }
-    func_000E0308(self, count);
-    func_00086FB8((Layout_86FB8 *)self);
-    func_000E10F8((ScrollHost_E10F8 *)self);
+    func_000E0308(this, count);
+    func_00086FB8((Layout_86FB8 *)this);
+    func_000E10F8((ScrollHost_E10F8 *)this);
     return 0;
 }
 #else
@@ -1026,23 +1038,24 @@ struct Obj_86428 {
     float target;
     u8 pad344[0x35C - 0x344];
     void *unk35C;
+    s32 SetVal(float val);
 };
-extern "C" s32 func_00086428(Obj_86428 *self, float val) {
-    if (!self->enabled) return -1;
+s32 Obj_86428::SetVal(float val) {
+    if (!this->enabled) return -1;
     if (val < 0.0f) {
         val = 0.0f;
     } else {
-        float lim = self->maxVal - self->page;
+        float lim = this->maxVal - this->page;
         if (lim < val) val = lim;
     }
-    ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
-    self->unk332 = 0;
-    self->cur = val;
-    self->target = val;
-    ((void (*)(void *))func_00086FB8)(self);
-    ((void (*)(void *))func_000E0E78)(self);
-    if (self->unk35C != 0) {
-        ((void (*)(void *, float))func_000935D8)(self->unk35C, val);
+    ((paf::PhHandler *)this)->KillTimerCB(0x1000009);
+    this->unk332 = 0;
+    this->cur = val;
+    this->target = val;
+    ((void (*)(void *))func_00086FB8)(this);
+    ((void (*)(void *))func_000E0E78)(this);
+    if (this->unk35C != 0) {
+        ((void (*)(void *, float))func_000935D8)(this->unk35C, val);
     }
     return 0;
 }
@@ -1052,7 +1065,6 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_00086428);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000E1188(char *self, char *p);
 extern "C" void func_000EF900(void *, float, float, s32);
 struct Obj_DFEEC {
     u8 pad0[0x324];
@@ -1071,8 +1083,10 @@ struct Obj_DFEEC {
     u8 pad34C[0x10];
     void *bar35C;
 };
-extern "C" s32 func_000DFEEC(void *self_, float y) {
-    Obj_DFEEC *self = (Obj_DFEEC *)self_;
+struct Info_E1188 { static void Method(char *self, char *p); };
+struct Info_DFEEC { s32 Method(float y); };
+s32 Info_DFEEC::Method(float y) {
+    Obj_DFEEC *self = (Obj_DFEEC *)((void *)this);
     if (self->flag330 == 0) return -1;
     if (y < 6.0f) {
         y = 0.0f;
@@ -1083,7 +1097,7 @@ extern "C" s32 func_000DFEEC(void *self_, float y) {
     self->f340 = y;
     self->flag332 = 1;
     self->f344 = self->f33C;
-    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)func_000E1188, 0);
+    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)Info_E1188::Method, 0);
     if (self->bar35C != 0) {
         func_000EF900(self->bar35C, y, 200.0f, 0);
     }
@@ -1139,16 +1153,17 @@ struct Item_E019C {
 struct Obj_E019C {
     u8 pad[0x370];
     PafArr_DFB68<PafArr_DFB68<Item_E019C *> > arr370;
+    s32 Update();
 };
 
 extern const u16 D_0019A0CC[];
 
-extern "C" s32 func_000E019C(Obj_E019C *self) {
-    for (u32 i = 0; i < self->arr370.size(); i++) {
-        for (u32 j = 0; j < self->arr370[i].size(); j++) {
+s32 Obj_E019C::Update() {
+    for (u32 i = 0; i < this->arr370.size(); i++) {
+        for (u32 j = 0; j < this->arr370[i].size(); j++) {
             WStr_E019C ws;
-            self->arr370[i][j]->vB4(ws, 0);
-            if (ws != D_0019A0CC && ((self->arr370[i][j]->flags10 >> 12) & 1)) {
+            this->arr370[i][j]->vB4(ws, 0);
+            if (ws != D_0019A0CC && ((this->arr370[i][j]->flags10 >> 12) & 1)) {
                 return 0;
             }
         }
@@ -1219,8 +1234,9 @@ extern s32 D_0019A0D8[];
 extern u8 D_0019A0E0[];
 extern s32 D_0019A0E4[];
 
-extern "C" void func_000E0308(void *self_, s32 count) {
-    Obj_E0308 *self = (Obj_E0308 *)self_;
+struct Info_E0308 { void Method(s32 count); };
+void Info_E0308::Method(s32 count) {
+    Obj_E0308 *self = (Obj_E0308 *)((void *)this);
     for (s32 i = 0; i < count; i++) {
         PhLabelText_E0308 *zero = 0;
         RowVec_E0308 row(2, zero);
@@ -1280,8 +1296,9 @@ struct Obj_E0650 {
     Items_E0650 items;
     Rows_E0650 rows;
 };
-extern "C" void func_000E0650(void *self_, int count) {
-    Obj_E0650 *self = (Obj_E0650 *)self_;
+struct Info_E0650 { void Method(int count); };
+void Info_E0650::Method(int count) {
+    Obj_E0650 *self = (Obj_E0650 *)((void *)this);
     for (s32 i = 0; i < count; i++) {
         Row_E0650 row = self->rows.back();
         for (s32 j = 0; j < 2; j++) {
@@ -1334,46 +1351,48 @@ struct Obj_86BC8 {
     u8 pad333[0x360 - 0x333];
     Vec_86BC8<Item_86BC8> items;
     Vec_86BC8<Vec_86BC8<paf::PhHandler *> > vecs;
+    void ShowItem(s32 idx);
+    void HideItem(s32 idx);
 };
 
 extern "C" void func_000873CC(void *, float *, void *, s32 *);
 extern "C" void func_00087408(void *, float *, void *, s32 *);
 
-extern "C" void func_00086BC8(Obj_86BC8 *self, s32 idx) {
-    u32 row = self->items[idx].row;
-    u32 id = self->items[idx].id;
-    if (self->b332 != 0) {
-        for (u32 i = 0; i < self->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(self->vecs[row][i])) {
-                scePaf_DDA68BE8(self->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_000873CC, &self->items[idx]);
+void Obj_86BC8::ShowItem(s32 idx) {
+    u32 row = this->items[idx].row;
+    u32 id = this->items[idx].id;
+    if (this->b332 != 0) {
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+                scePaf_DDA68BE8(this->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_000873CC, &this->items[idx]);
             }
         }
     } else {
-        for (u32 i = 0; i < self->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(self->vecs[row][i])) {
-                self->vecs[row][i]->KillTimerCB(id + 0x1000009);
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+                this->vecs[row][i]->KillTimerCB(id + 0x1000009);
                 vec4 one(1.0f, 1.0f, 1.0f, 1.0f);
-                func_0008A8A8(self->vecs[row][i], id, (s32)&one);
+                func_0008A8A8(this->vecs[row][i], id, (s32)&one);
             }
         }
     }
 }
 
-extern "C" void func_00086DC0(Obj_86BC8 *self, s32 idx) {
-    u32 row = self->items[idx].row;
-    u32 id = self->items[idx].id;
-    if (self->b332 != 0) {
-        for (u32 i = 0; i < self->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(self->vecs[row][i])) {
-                scePaf_DDA68BE8(self->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_00087408, &self->items[idx]);
+void Obj_86BC8::HideItem(s32 idx) {
+    u32 row = this->items[idx].row;
+    u32 id = this->items[idx].id;
+    if (this->b332 != 0) {
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+                scePaf_DDA68BE8(this->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_00087408, &this->items[idx]);
             }
         }
     } else {
-        for (u32 i = 0; i < self->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(self->vecs[row][i])) {
-                self->vecs[row][i]->KillTimerCB(id + 0x1000009);
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+                this->vecs[row][i]->KillTimerCB(id + 0x1000009);
                 vec4 color(1.0f, 1.0f, 1.0f, 0.0f);
-                func_0008A8A8(self->vecs[row][i], id, (s32)&color);
+                func_0008A8A8(this->vecs[row][i], id, (s32)&color);
             }
         }
     }
@@ -1458,8 +1477,9 @@ struct List_E0E78 {
     Vec_E0E78<Item_E0E78> items;
 };
 
-extern "C" void func_000E0E78(char *self_) {
-    List_E0E78 *self = (List_E0E78 *)self_;
+struct Info_E0E78 { void Method(); };
+void Info_E0E78::Method() {
+    List_E0E78 *self = (List_E0E78 *)((char *)this);
     float lo = self->f33C - 0.1f;
     float hi = self->f33C + self->f324 + 0.1f;
     if (lo < self->items[self->first].y) {
@@ -1468,7 +1488,7 @@ extern "C" void func_000E0E78(char *self_) {
                 self->first = i + 1;
                 break;
             }
-            ((void (*)(void *, s32))func_00086BC8)(self, i);
+            ((Obj_86BC8 *)self)->ShowItem(i);
             if (i == 0) {
                 self->first = 0;
             }
@@ -1479,7 +1499,7 @@ extern "C" void func_000E0E78(char *self_) {
                 self->first = i;
                 break;
             }
-            ((void (*)(void *, s32))func_00086DC0)(self, i);
+            ((Obj_86BC8 *)self)->HideItem(i);
             if (i == self->items.size() - 1) {
                 self->first = i;
             }
@@ -1491,7 +1511,7 @@ extern "C" void func_000E0E78(char *self_) {
                 self->last = i;
                 break;
             }
-            ((void (*)(void *, s32))func_00086DC0)(self, i);
+            ((Obj_86BC8 *)self)->HideItem(i);
             if (i == 0) {
                 self->last = 0;
             }
@@ -1502,7 +1522,7 @@ extern "C" void func_000E0E78(char *self_) {
                 self->last = i - 1;
                 break;
             }
-            ((void (*)(void *, s32))func_00086BC8)(self, i);
+            ((Obj_86BC8 *)self)->ShowItem(i);
             if (i == self->items.size() - 1) {
                 self->last = i;
             }
@@ -1526,22 +1546,23 @@ struct ScrollHost_E10F8 {
     float f340;
     u8 pad344[0x35C - 0x344];
     paf::PhWidget *scroll;
+    void Update();
 };
 
-extern "C" void func_000E10F8(ScrollHost_E10F8 *self) {
-    if (self->scroll == 0) {
+void ScrollHost_E10F8::Update() {
+    if (this->scroll == 0) {
         return;
     }
-    if (self->f324 < self->f338) {
-        func_00093450(self->scroll, self->f338);
-        func_00093514(self->scroll, self->f324);
-        ((s32 (*)(int, float))func_000935D8)((int)self->scroll, self->f340);
-        paf::PhWidget *sc = self->scroll;
+    if (this->f324 < this->f338) {
+        func_00093450(this->scroll, this->f338);
+        func_00093514(this->scroll, this->f324);
+        ((s32 (*)(int, float))func_000935D8)((int)this->scroll, this->f340);
+        paf::PhWidget *sc = this->scroll;
         *(u8 *)((char *)sc + 0x1FE) = 1;
         *(u8 *)((char *)sc + 0x1FF) = 1;
         sc->UpdateCameras();
     } else {
-        paf::PhWidget *sc = self->scroll;
+        paf::PhWidget *sc = this->scroll;
         *(u8 *)((char *)sc + 0x1FE) = 0;
         *(u8 *)((char *)sc + 0x1FF) = 0;
         sc->UpdateCameras();
@@ -1554,8 +1575,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E10F8);
 #if FW_VERSION == 100
 extern const u32 D_0012E66C[1] = {0x3F800000};
 extern "C" void func_000E0E78(char *);
-extern "C" void func_000E1188(char *self, char *p);
-extern "C" void func_000E1188(char *self, char *p) {
+void Info_E1188::Method(char *self, char *p) {
     float t = *(float *)(p + 0x10);
     float r;
     if (t < (*(const float*)D_0012E66C)) {
@@ -2128,8 +2148,9 @@ struct PhIPAddr_87DA4 {
     WidgetV_87DA4 *dots[3];
 };
 
-extern "C" s32 func_00087DA4(void *self_) {
-    PhIPAddr_87DA4 *self = (PhIPAddr_87DA4 *)self_;
+struct Info_87DA4 { s32 Method(); };
+s32 Info_87DA4::Method() {
+    PhIPAddr_87DA4 *self = (PhIPAddr_87DA4 *)((void *)this);
     WidgetV_87DA4 *bg = (WidgetV_87DA4 *)::operator new(0x330);
     AppearBg_87DA4 *app = new AppearBg_87DA4();
     func_0008A498(bg, self, app);
@@ -2338,13 +2359,14 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1DB0);
 
 #if FW_VERSION < 270
 #if FW_VERSION == 100
-extern "C" int func_00088710(char *self, paf::SurfaceRCPtr<paf::Surface> const *tex, int id) {
+struct Info_88710 { int Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id); };
+int Info_88710::Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id) {
     int r = 0;
     char *p;
     int i;
     switch (id & 0xFFFF) {
     case 7:
-        p = self + 0x390;
+        p = ((char *)this) + 0x390;
         i = 3;
         do {
             void *child = *(void **) p;
@@ -2354,7 +2376,7 @@ extern "C" int func_00088710(char *self, paf::SurfaceRCPtr<paf::Surface> const *
         } while (i >= 0);
         return r;
     case 6:
-        p = self + 0x390;
+        p = ((char *)this) + 0x390;
         i = 3;
         do {
             void *child = *(void **) p;
@@ -2364,11 +2386,11 @@ extern "C" int func_00088710(char *self, paf::SurfaceRCPtr<paf::Surface> const *
         } while (i >= 0);
         return r;
     case 8: {
-        void *child = *(void **) (self + 0x388);
+        void *child = *(void **) (((char *)this) + 0x388);
         return (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 0);
     }
     default:
-        return ((paf::PhWidget *) self)->paf::PhWidget::SetTexture(*tex, id);
+        return ((paf::PhWidget *) ((char *)this))->paf::PhWidget::SetTexture(*tex, id);
     }
 }
 #else
@@ -2471,8 +2493,9 @@ struct Obj_8887C {
     paf::PhWidget *w38C;
     paf::PhWidget *fields[4];
 };
-extern "C" s32 func_0008887C(s32 self_, s32 dir) {
-    Obj_8887C *self = (Obj_8887C *)self_;
+struct Info_8887C { s32 Method(s32 dir); };
+s32 Info_8887C::Method(s32 dir) {
+    Obj_8887C *self = (Obj_8887C *)((s32)this);
     s32 ok = 0;
     if (dir > 0) {
         if (self->cur334 < 3) {
@@ -2522,8 +2545,9 @@ struct Obj_E2B1C {
     paf::PhWidget *w38C;
     paf::PhWidget *fields[4];
 };
-extern "C" s32 func_000E2B1C(s32 self_, s32 mode) {
-    Obj_E2B1C *self = (Obj_E2B1C *)self_;
+struct Info_E2B1C { s32 Method(s32 mode); };
+s32 Info_E2B1C::Method(s32 mode) {
+    Obj_E2B1C *self = (Obj_E2B1C *)((s32)this);
     vec4 pos;
     switch (mode) {
     case 1:
@@ -2581,7 +2605,8 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E23F8);
 
 #if FW_VERSION < 270
 #if FW_VERSION == 100
-extern "C" void func_00088CB4(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
+struct Info_88CB4 { static void Method(void *a0, paf::PhEvent *ev, paf::PhHandler *self); };
+void Info_88CB4::Method(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
     if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return;
     paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));

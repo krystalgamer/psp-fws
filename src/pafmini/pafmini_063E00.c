@@ -58,22 +58,22 @@ extern "C" Itq_0004D140 *func_0004D140(Itq_0004D140 *r, Lsq_0004D140 *l, Itq_000
     return r;
 }
 
-extern "C" char **func_0004D1D0(char **self);
 
-extern "C" char **func_0004D1D0(char **self) {
-    register char *head __asm__("$3") = self[0]; /* stand-in */
+struct ListHost_4D1D0 { char ** Method(); };
+char ** ListHost_4D1D0::Method() {
+    register char *head __asm__("$3") = ((char **)this)[0]; /* stand-in */
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
         sce_paf_private_free2(n);
-        head = self[0];
+        head = ((char **)this)[0];
         n = next;
     }
     __asm__("" : "+r"(head)); /* stand-in */
     *(char **)(head + 4) = head;
-    self[1] = 0;
+    ((char **)this)[1] = 0;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    register char **r __asm__("$2") = (char **)self[0]; /* stand-in */
+    register char **r __asm__("$2") = (char **)((char **)this)[0]; /* stand-in */
     *r = (char *)r;
     return r;
 }
@@ -247,18 +247,20 @@ struct Obj_4D3D4 {
     Vec3_4D3D4 unk0C;
     float unk18;
     float unk1C;
+    void Copy1(const Obj_4D3D4 *other);
+    void Copy2(const Obj_4D3D4 *other);
 };
-extern "C" void func_0004D3D4(Obj_4D3D4 *self, const Obj_4D3D4 *other) {
+void Obj_4D3D4::Copy1(const Obj_4D3D4 *other) {
     u32 n = other->count;
-    self->unk00 = other->unk00;
-    self->count = n;
-    self->arr = (Elem_4D3D4 *) sce_paf_private_calloc(n, 0x10);
-    self->unk0C = other->unk0C;
-    self->unk18 = other->unk18;
-    self->unk1C = other->unk1C;
-    if (self->arr != 0) {
-        for (u32 i = 0; i < self->count; i++) {
-            Elem_4D3D4 *dst = &self->arr[i];
+    unk00 = other->unk00;
+    count = n;
+    arr = (Elem_4D3D4 *) sce_paf_private_calloc(n, 0x10);
+    unk0C = other->unk0C;
+    unk18 = other->unk18;
+    unk1C = other->unk1C;
+    if (arr != 0) {
+        for (u32 i = 0; i < count; i++) {
+            Elem_4D3D4 *dst = &arr[i];
             Elem_4D3D4 *src = &other->arr[i];
             func_0000AC60((s32) &dst->ptr, src->ptr);
             dst->f4 = src->f4;
@@ -266,20 +268,20 @@ extern "C" void func_0004D3D4(Obj_4D3D4 *self, const Obj_4D3D4 *other) {
             dst->fC = src->fC;
         }
     } else {
-        self->count = 0;
+        count = 0;
     }
 }
-extern "C" void func_0004D4D0(Obj_4D3D4 *self, const Obj_4D3D4 *other) {
+void Obj_4D3D4::Copy2(const Obj_4D3D4 *other) {
     u32 n = other->count;
-    self->unk00 = other->unk00;
-    self->count = n;
-    self->arr = (Elem_4D3D4 *) sce_paf_private_calloc(n, 0x10);
-    self->unk0C = other->unk0C;
-    self->unk18 = other->unk18;
-    self->unk1C = other->unk1C;
-    if (self->arr != 0) {
-        for (u32 i = 0; i < self->count; i++) {
-            Elem_4D3D4 *dst = &self->arr[i];
+    unk00 = other->unk00;
+    count = n;
+    arr = (Elem_4D3D4 *) sce_paf_private_calloc(n, 0x10);
+    unk0C = other->unk0C;
+    unk18 = other->unk18;
+    unk1C = other->unk1C;
+    if (arr != 0) {
+        for (u32 i = 0; i < count; i++) {
+            Elem_4D3D4 *dst = &arr[i];
             Elem_4D3D4 *src = &other->arr[i];
             func_0000AC60((s32) &dst->ptr, src->ptr);
             dst->f4 = src->f4;
@@ -287,7 +289,7 @@ extern "C" void func_0004D4D0(Obj_4D3D4 *self, const Obj_4D3D4 *other) {
             dst->fC = src->fC;
         }
     } else {
-        self->count = 0;
+        count = 0;
     }
 }
 #else
@@ -344,6 +346,7 @@ struct Obj_646A8 {
     float sz;
     float f18;
     float f1C;
+    s32 DrawVerts(s32 vtype, s32 count, void *verts);
 };
 
 extern "C" {
@@ -354,11 +357,11 @@ void sceGumScale(const void *);
 s32 func_0008EC24(void *, float, float, float, float);
 }
 
-extern "C" s32 func_000646A8(Obj_646A8 *self, s32 vtype, s32 count, void *verts) {
+s32 Obj_646A8::DrawVerts(s32 vtype, s32 count, void *verts) {
     ((void (*)(s32))sceGuEnable)(9);
-    for (u32 i = 0; i < self->count; i++) {
-        Item_646A8 *it = &self->arr[i];
-        if (it->tex == 0 || func_0008EC24(it->tex, it->u, self->f18, it->v, self->f1C) != 0) {
+    for (u32 i = 0; i < this->count; i++) {
+        Item_646A8 *it = &arr[i];
+        if (it->tex == 0 || func_0008EC24(it->tex, it->u, f18, it->v, f1C) != 0) {
             return 0;
         }
         Vec3_646A8 sc;
@@ -366,14 +369,14 @@ extern "C" s32 func_000646A8(Obj_646A8 *self, s32 vtype, s32 count, void *verts)
         if (it->w > 0.0f) {
             sceGumPushMatrix();
             tr.x = it->w;
-            tr.y = self->sy;
-            tr.z = self->sz;
+            tr.y = sy;
+            tr.z = sz;
             sc = tr;
             sceGumScale(&sc);
             sceGumDrawArray(4, vtype, count, 0, verts);
             sceGumPopMatrix();
         }
-        if (i + 1 < self->count) {
+        if (i + 1 < this->count) {
             tr.x = it->w;
             tr.y = 0.0f;
             tr.z = 0.0f;
@@ -408,17 +411,17 @@ struct Font_D1F58 {
     float f14;
     float f18;
     float f1C;
+    void SetClip(u32 x, u32 y, u32 w, u32 h, float scale);
 };
-extern "C" void func_0004D818(void *self_, u32 x, u32 y, u32 w, u32 h, float scale) {
-    Font_D1F58 *self = (Font_D1F58 *)self_;
+void Font_D1F58::SetClip(u32 x, u32 y, u32 w, u32 h, float scale) {
     x = x + ((w + 0x3F) >> 6) - 1;
     y = y + ((h + 0x3F) >> 6) - 1;
-    self->f0C = (float)x * scale;
-    self->f10 = (float)y * scale;
-    self->f14 = 1.0f;
+    f0C = (float)x * scale;
+    f10 = (float)y * scale;
+    f14 = 1.0f;
     float inv = 1.0f / (float)(y + 2);
-    self->f18 = inv;
-    self->f1C = 1.0f - (inv + inv);
+    f18 = inv;
+    f1C = 1.0f - (inv + inv);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D818);
@@ -602,14 +605,15 @@ struct Obj79054 {
     s32 f00;
     u32 count;
     struct Entry79054 *entries;
+    float Measure(float arg1, float arg2, float arg3);
 };
 
-extern "C" float func_00064F98(struct Obj79054 *self, float arg1, float arg2, float arg3) {
+float Obj79054::Measure(float arg1, float arg2, float arg3) {
     u32 i;
     float cur = arg2;
 
-    for (i = 0; i < self->count; i++) {
-        struct Entry79054 *e = &self->entries[i];
+    for (i = 0; i < count; i++) {
+        struct Entry79054 *e = &entries[i];
         if (e->p == 0) {
             continue;
         }
@@ -686,17 +690,16 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E1D8);
 struct Vec3_65154 { float x, y, z; };
 struct Pos3_65154 { float x, y, z; };
 struct Owner_65154 { s32 pad[2]; Vec3_65154 off; };
-struct Obj_65154 { Owner_65154 *owner; u8 sub[0x20]; };
+struct Obj_65154 { Owner_65154 *owner; u8 sub[0x20];     s32 DrawShadow(const Pos3_65154 *pos, u32 col1, u32 col2);
+};
 
 extern "C" {
 extern u8 D_00104BB4[];
 }
 
-extern "C" s32 func_00065154(void *self_, void *pos_, u32 col1, u32 col2) {
-    Obj_65154 *self = (Obj_65154 *)self_;
-    const Pos3_65154 *pos = (const Pos3_65154 *)pos_;
+s32 Obj_65154::DrawShadow(const Pos3_65154 *pos, u32 col1, u32 col2) {
     float px = pos->x, py = pos->y, pz = pos->z;
-    float ox = self->owner->off.x, oy = self->owner->off.y, oz = self->owner->off.z;
+    float ox = owner->off.x, oy = owner->off.y, oz = owner->off.z;
     Vec3_65154 tr;
     tr.x = px + ox;
     tr.y = py + oy;
@@ -722,7 +725,7 @@ extern "C" s32 func_00065154(void *self_, void *pos_, u32 col1, u32 col2) {
 draw:
     sceGumPushMatrix();
     sceGumTranslate(&tr);
-    func_000646A8((Obj_646A8 *)self->sub, vtype, count, verts);
+    ((Obj_646A8 *)sub)->DrawVerts(vtype, count, verts);
     sceGumPopMatrix();
     return 1;
 }
@@ -756,12 +759,11 @@ struct Obj_65258 {
     Owner_65258 *owner;
     u8 pad4[0x20];
     u8 sub24[0x20];
+    s32 DrawGlyph(const Pos3_65258 *pos, u32 col);
 };
 
-extern "C" s32 func_00065258(void *self_, void *pos_, u32 col) {
-    Obj_65258 *self = (Obj_65258 *)self_;
-    const Pos3_65258 *pos = (const Pos3_65258 *)pos_;
-    Owner_65258 *o = self->owner;
+s32 Obj_65258::DrawGlyph(const Pos3_65258 *pos, u32 col) {
+    Owner_65258 *o = owner;
     Cfg_65258 *c = o->cfg;
     Sub_65258 *s = &c->sub40;
     const Off3_65258 *off = &c->offF0;
@@ -779,7 +781,7 @@ extern "C" s32 func_00065258(void *self_, void *pos_, u32 col) {
     ((void (*)(u32))func_000F6390)(col);
     sceGumPushMatrix();
     sceGumTranslate(&tr);
-    func_000646A8((Obj_646A8 *)self->sub24, 0x1E3, 4, D_00104BB4);
+    ((Obj_646A8 *)sub24)->DrawVerts(0x1E3, 4, D_00104BB4);
     sceGumPopMatrix();
     return 1;
 }
@@ -788,12 +790,13 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065258);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0004E470(s32 **self, s32 a, s32 b) {
-    u8 *cfg = (u8 *) **self + 0x40;
+struct ClipHost_4E470 { void Method(s32 a, s32 b); };
+void ClipHost_4E470::Method(s32 a, s32 b) {
+    u8 *cfg = (u8 *) **((s32 **)this) + 0x40;
     float v = *(float *) (cfg + 0x14);
-    func_0004D818(self + 1, a, b, 0, 0, v);
+    ((Font_D1F58 *)(((s32 **)this) + 1))->SetClip(a, b, 0, 0, v);
     if (*(u8 *) (cfg + 0xA0) != 0) {
-        func_0004D818(self + 9, a, b, *(s32 *) (cfg + 0x20), *(s32 *) (cfg + 0x24), v);
+        ((Font_D1F58 *)(((s32 **)this) + 9))->SetClip(a, b, *(s32 *) (cfg + 0x20), *(s32 *) (cfg + 0x24), v);
     }
 }
 #else
@@ -803,18 +806,19 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E470);
 #if FW_VERSION == 100
 extern "C" s32 func_000648F8(void *, void *, s32, s32, s32, s32, s32, s32);
 
-extern "C" s32 func_0004E50C(void *self, s32 a1, s32 a2, s32 a3, s32 a4) {
-    void *o = ((struct PafSurfInfo *) self)->ptr0;
+struct SurfHost_4E50C { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4); };
+s32 SurfHost_4E50C::Method(s32 a1, s32 a2, s32 a3, s32 a4) {
+    void *o = ((struct PafSurfInfo *) ((void *)this))->ptr0;
     u8 *info = (u8 *) ((struct PafSurfInfo *) o)->ptr0 + 0x40;
-    if (func_000648F8((u8 *)self + 4, o, a1, a2, a3, a4, 0, 0) == 0) {
+    if (func_000648F8((u8 *)((void *)this) + 4, o, a1, a2, a3, a4, 0, 0) == 0) {
         return 0;
     }
     if (__builtin_expect(info[0xA0] != 0, 1)) {
         s32 x20 = (s32) ((struct PafSurfInfo *) info)->unk20;
         s32 x24 = ((struct PafSurfInfo *) info)->sema24;
-        return func_000648F8((u8 *)self + 0x24, ((struct PafSurfInfo *) self)->ptr0, a1, a2, a3, a4, x20, x24);
+        return func_000648F8((u8 *)((void *)this) + 0x24, ((struct PafSurfInfo *) ((void *)this))->ptr0, a1, a2, a3, a4, x20, x24);
     }
-    func_0004D604((PafVec *)((u8 *)self + 0x24));
+    func_0004D604((PafVec *)((u8 *)((void *)this) + 0x24));
     return 1;
 }
 #else
@@ -829,12 +833,14 @@ struct Sub0_65504 {
     float z;
 };
 
+struct Cfg_65504;
 struct Obj_65504 {
     Sub0_65504 *sub;
     u8 f04[0x0C];
     float f10;
     u8 f14[0x10];
     u8 f24[0x10];
+    s32 Setup(Cfg_65504 *cfg, u32 width, float ofs);
 };
 
 struct Cfg_65504 {
@@ -851,10 +857,10 @@ struct Cfg_65504 {
     u8 bA0;
 };
 
-extern "C" s32 func_00065504(Obj_65504 *self, Cfg_65504 *cfg, u32 width, float ofs) {
+s32 Obj_65504::Setup(Cfg_65504 *cfg, u32 width, float ofs) {
     float f14 = cfg->f14;
     float w = (float)width * f14;
-    Sub0_65504 *s = self->sub;
+    Sub0_65504 *s = sub;
     s->y = 0.0f;
     s->z = 0.0f;
     switch (cfg->align) {
@@ -866,17 +872,17 @@ extern "C" s32 func_00065504(Obj_65504 *self, Cfg_65504 *cfg, u32 width, float o
         }
         break;
     case 0:
-        s->x = (w - self->f10) * 0.5f - ofs;
+        s->x = (w - f10) * 0.5f - ofs;
         if (cfg->b3C || cfg->b3D) {
             if (s->x < s->y) {
                 s->x = s->y;
-            } else if (w < s->x + self->f10) {
-                s->x = w - self->f10;
+            } else if (w < s->x + f10) {
+                s->x = w - f10;
             }
         }
         break;
     case 2:
-        s->x = w - self->f10;
+        s->x = w - f10;
         if ((!cfg->b3C && !cfg->b3D) || s->y < ofs) {
             s->x -= ofs;
         }
@@ -885,9 +891,9 @@ extern "C" s32 func_00065504(Obj_65504 *self, Cfg_65504 *cfg, u32 width, float o
     if (!cfg->b3C && !cfg->b3D) {
         if (cfg->bA0 != 0) {
             float d = (float)(cfg->f20 - 0x40) * 0.015625f * f14;
-            func_00064F98((Obj79054 *)self->f24, w + d, s->x, f14);
+            ((Obj79054 *)f24)->Measure(w + d, s->x, f14);
         }
-        self->sub->x = func_00064F98((Obj79054 *)self->f04, w, self->sub->x, f14);
+        sub->x = ((Obj79054 *)f04)->Measure(w, sub->x, f14);
     }
     return 1;
 }
@@ -954,6 +960,7 @@ struct Obj_4E830 {
     float f10;
     u8 pad14[0x44 - 0x14];
     u8 arr44[0x10];
+    s32 Init(Owner_4E830 *owner);
 };
 
 struct TextLine100;
@@ -964,18 +971,18 @@ extern "C" void func_000672A0(S_000672A0 *);
 extern "C" bool func_000663D0(TextLine100 *, u32, u32, float *, float *);
 extern "C" void func_000506E0(V_06E0 *, E_06E0 *);
 
-extern "C" s32 func_0004E830(Obj_4E830 *self, Owner_4E830 *owner) {
+s32 Obj_4E830::Init(Owner_4E830 *owner) {
     SemaLock_4E830 lock(&owner->sema);
-    float *p10 = &self->f10;
+    float *p10 = &f10;
     ListIt_4E830 it;
     it = owner->list.begin();
-    func_000672A0((S_000672A0 *)self->arr44);
-    if (self->sub->f2C == 0) {
+    func_000672A0((S_000672A0 *)arr44);
+    if (sub->f2C == 0) {
         return 0;
     }
     for (; it != owner->list.end(); it++) {
         Entry_4E830 e;
-        if (func_000663D0((TextLine100 *)self->sub, (*it)->f04, (*it)->f08, &e.x, &e.w)) {
+        if (func_000663D0((TextLine100 *)sub, (*it)->f04, (*it)->f08, &e.x, &e.w)) {
             if (e.x < 0.0f) {
                 e.x = 0.0f;
             }
@@ -983,7 +990,7 @@ extern "C" s32 func_0004E830(Obj_4E830 *self, Owner_4E830 *owner) {
                 e.w = *p10 - e.x;
             }
             e.id = (*it)->id;
-            func_000506E0((V_06E0 *)self->arr44, (E_06E0 *)&e);
+            func_000506E0((V_06E0 *)arr44, (E_06E0 *)&e);
         }
     }
     return 1;
@@ -1019,24 +1026,25 @@ struct Obj_65898 {
     Vec3_65898 scale;
     u8 pad1C[0x28];
     Vec_65898 vec;
+    void Render(s32 key, const Pos3_65898 *pos, s32 prim, s32 count, void *verts);
 };
 
 static inline void copy_vec3_65898(Vec3_65898 *dst, const Vec3_65898 *src) {
     *dst = *src;
 }
 
-extern "C" void func_00065898(Obj_65898 *self, s32 key, const Pos3_65898 *pos, s32 prim, s32 count, void *verts) {
+void Obj_65898::Render(s32 key, const Pos3_65898 *pos, s32 prim, s32 count, void *verts) {
     Vec3_65898 scale;
-    copy_vec3_65898(&scale, &self->scale);
+    copy_vec3_65898(&scale, &this->scale);
     Vec3_65898 trans;
-    float ty = self->owner->y + pos->y;
-    float tz = self->owner->z + pos->z;
+    float ty = owner->y + pos->y;
+    float tz = owner->z + pos->z;
     trans.y = ty;
     trans.z = tz;
-    for (u32 i = 0; i < self->vec.size(); i++) {
-        Entry_65898 *e = &self->vec.data[i];
+    for (u32 i = 0; i < vec.size(); i++) {
+        Entry_65898 *e = &vec.data[i];
         if (e->key == key) {
-            trans.x = (self->owner->x + pos->x) + e->x;
+            trans.x = (owner->x + pos->x) + e->x;
             scale.x = e->sx;
             sceGumPushMatrix();
             sceGumTranslate(&trans);
@@ -1090,16 +1098,18 @@ static inline void Slot_4EB9C_Free(u8 *p) {
     }
 }
 
-extern "C" void func_0004EB9C(u8 *self) {
-    Slot_4EB9C_Free(*(u8 **)(self + 0x14));
-    Slot_4EB9C_Free(*(u8 **)(self + 0x18));
-    func_00067390((S_00067390 *)(self + 0x28));
+struct SlotHost_4EB9C { void Method(); };
+void SlotHost_4EB9C::Method() {
+    Slot_4EB9C_Free(*(u8 **)(((u8 *)this) + 0x14));
+    Slot_4EB9C_Free(*(u8 **)(((u8 *)this) + 0x18));
+    func_00067390((S_00067390 *)(((u8 *)this) + 0x28));
 }
 
-extern "C" void func_0004EC48(u8 *self) {
-    Slot_4EB9C_Free(*(u8 **)(self + 0x14));
-    Slot_4EB9C_Free(*(u8 **)(self + 0x18));
-    func_00067390((S_00067390 *)(self + 0x28));
+struct SlotHost_4EC48 { void Method(); };
+void SlotHost_4EC48::Method() {
+    Slot_4EB9C_Free(*(u8 **)(((u8 *)this) + 0x14));
+    Slot_4EB9C_Free(*(u8 **)(((u8 *)this) + 0x18));
+    func_00067390((S_00067390 *)(((u8 *)this) + 0x28));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004EB9C);
@@ -1150,16 +1160,17 @@ struct Obj_65F6C {
     s32 f24;
     Vec_65F6C<s32> arr28;
     s32 f38;
+    s32 GetRange(s32 arg1, u32 *outStart, u32 *outEnd);
 };
 
 extern "C" s32 func_000414B0(Cfg_65F6C *, s32, u32, s32, s32 *, s32 *);
 extern "C" s32 func_000512A8(s32, const void *, s32, s32, Cfg_65F6C *, s32);
 extern s32 D_000E1F58[];
 
-extern "C" s32 func_00065F6C(Obj_65F6C *self, s32 arg1, u32 *outStart, u32 *outEnd) {
-    Owner_65F6C *owner = self->owner;
+s32 Obj_65F6C::GetRange(s32 arg1, u32 *outStart, u32 *outEnd) {
+    Owner_65F6C *owner = this->owner;
     Cfg_65F6C *cfg = &owner->cfg;
-    s32 total = self->f38;
+    s32 total = f38;
     s32 orig = total;
     s32 ofs = (s32)((owner->f148 / cfg->f14) * 64.0f);
     if (cfg->b3C || cfg->b3D) {
@@ -1177,29 +1188,29 @@ extern "C" s32 func_00065F6C(Obj_65F6C *self, s32 arg1, u32 *outStart, u32 *outE
         }
         if (ofs > 0) {
             total -= ofs;
-            self->f24 = -ofs;
+            f24 = -ofs;
         } else {
-            self->f24 = 0;
+            f24 = 0;
         }
         if (total < 0) {
             total = 0;
         }
     } else {
-        self->f24 = 0;
+        f24 = 0;
     }
 
     u32 i = 1;
-    while (i < self->arr28.size()) {
-        if (self->f24 + self->arr28[i] >= 0) {
+    while (i < arr28.size()) {
+        if (f24 + arr28[i] >= 0) {
             break;
         }
         i++;
     }
-    *outStart = self->f1C + i - 1;
+    *outStart = f1C + i - 1;
 
-    i = self->arr28.size();
+    i = arr28.size();
     while (i-- > 1) {
-        if (self->f24 + self->arr28[i - 1] <= total) {
+        if (f24 + arr28[i - 1] <= total) {
             break;
         }
     }
@@ -1207,26 +1218,26 @@ extern "C" s32 func_00065F6C(Obj_65F6C *self, s32 arg1, u32 *outStart, u32 *outE
     if (!cfg->b3C && cfg->b3D && cfg->align == 1 && orig - ofs >= arg1) {
         s32 ew = func_000512A8(0, D_000E1F58, 0, D_000E1F58[1], cfg, 0);
         while (i != 0) {
-            if (self->f24 + self->arr28[i] + ew <= total) {
+            if (f24 + arr28[i] + ew <= total) {
                 break;
             }
             i--;
         }
     }
 
-    *outEnd = self->f1C + i;
+    *outEnd = f1C + i;
     if (cfg->fD0 != 0) {
         u32 ch = 0;
-        if (*outEnd > self->f1C && func_0004D22C((VecU16_0004D22C *)self->owner->f34, *outEnd - 1, &self->owner->sema) == 0xA) {
+        if (*outEnd > f1C && func_0004D22C((VecU16_0004D22C *)this->owner->f34, *outEnd - 1, &this->owner->sema) == 0xA) {
             ch = 0x21E9;
-        } else if (func_0004D22C((VecU16_0004D22C *)self->owner->f34, *outEnd, &self->owner->sema) == 0) {
+        } else if (func_0004D22C((VecU16_0004D22C *)this->owner->f34, *outEnd, &this->owner->sema) == 0) {
             ch = 0x25C1;
         }
         if (ch != 0) {
             s32 a, b;
             if (func_000414B0(cfg, 0, ch, 0, &a, &b) != 0) {
                 s32 m = (a > b) ? a : b;
-                total = self->f24 + self->arr28[i] + m;
+                total = f24 + arr28[i] + m;
             }
         }
     }
@@ -1262,6 +1273,7 @@ struct TextLine100 {
     u8 pad34[8];
     u32 selStart;
     u32 selEnd;
+    bool GetBounds(u32 start, u32 end, float *outX, float *outW);
 };
 #endif
 
@@ -1278,27 +1290,28 @@ struct Obj_7A2F8 {
     u32 end;
     u8 pad24[4];
     Vec28_7A2F8 vec;
+    s32 CalcLine(s32 arg1, s32 arg2, u32 arg3, u32 *out1, u32 *out2);
 };
 
-extern "C" s32 func_0006623C(Obj_7A2F8 *self, s32 arg1, s32 arg2, u32 arg3, u32 *out1, u32 *out2) {
+s32 Obj_7A2F8::CalcLine(s32 arg1, s32 arg2, u32 arg3, u32 *out1, u32 *out2) {
     u32 idx;
-    if (arg3 < self->start || (arg3 != self->start && arg3 >= self->end)) {
+    if (arg3 < start || (arg3 != start && arg3 >= end)) {
         return 0;
     }
-    for (idx = arg3 - self->start + 1; idx < self->vec.size(); idx++) {
-        if (self->vec[idx] >= arg1) {
+    for (idx = arg3 - start + 1; idx < vec.size(); idx++) {
+        if (vec[idx] >= arg1) {
             break;
         }
     }
-    *out1 = self->start + idx - 1;
-    u32 lim = self->vec.size() - 1;
+    *out1 = start + idx - 1;
+    u32 lim = vec.size() - 1;
     s32 diff = arg2 - arg1;
     for (; idx < lim; idx++) {
-        if (self->vec[idx] >= diff) {
+        if (vec[idx] >= diff) {
             break;
         }
     }
-    *out2 = self->start + idx;
+    *out2 = start + idx;
     return 1;
 }
 #else
@@ -1327,18 +1340,18 @@ s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" bool func_000663D0(TextLine100 *self, u32 start, u32 end, float *outX, float *outW) {
-    if (self->selStart < end && start < self->selEnd) {
-        float scale = self->ctx->scale;
-        if (start < self->selStart) {
-            start = self->selStart;
+bool TextLine100::GetBounds(u32 start, u32 end, float *outX, float *outW) {
+    if (selStart < end && start < selEnd) {
+        float scale = ctx->scale;
+        if (start < selStart) {
+            start = selStart;
         }
-        if (end > self->selEnd) {
-            end = self->selEnd;
+        if (end > selEnd) {
+            end = selEnd;
         }
-        s32 base = self->baseX;
-        float x0 = (float)(base + self->advances[start - self->start]) * (1.0f / 64.0f) * scale;
-        float x1 = (float)(base + self->advances[end - self->start]) * (1.0f / 64.0f) * scale;
+        s32 base = baseX;
+        float x0 = (float)(base + advances[start - this->start]) * (1.0f / 64.0f) * scale;
+        float x1 = (float)(base + advances[end - this->start]) * (1.0f / 64.0f) * scale;
         *outX = x0;
         *outW = x1 - x0;
         return true;
@@ -1383,26 +1396,27 @@ struct Obj_4F6EC {
     u8 pad2C[0x3C - 0x2C];
     u32 f3C;
     u32 f40;
+    s32 GetOffset(u32 idx, float *out);
 };
 
 struct TextFont100;
 extern "C" s32 func_00068010(TextFont100 *, const float *, u16, u16);
 
-extern "C" s32 func_0004F6EC(Obj_4F6EC *self, u32 idx, float *out) {
-    if (self->f14 == 0 || self->state < 3) {
+s32 Obj_4F6EC::GetOffset(u32 idx, float *out) {
+    if (f14 == 0 || state < 3) {
         return 0;
     }
-    if (idx < self->f3C || idx > self->f40 + 1) {
+    if (idx < f3C || idx > f40 + 1) {
         return 0;
     }
-    s32 pos = self->f24 + self->arr28[idx - self->f3C];
-    if (idx > self->f3C) {
-        u16 c0 = self->sub->str34[idx - 1];
-        u16 c1 = self->sub->str34[idx];
-        s32 k = func_00068010((TextFont100 *)self->sub->f40, (const float *)self->sub->f68, c0, c1);
+    s32 pos = f24 + arr28[idx - f3C];
+    if (idx > f3C) {
+        u16 c0 = sub->str34[idx - 1];
+        u16 c1 = sub->str34[idx];
+        s32 k = func_00068010((TextFont100 *)sub->f40, (const float *)sub->f68, c0, c1);
         pos -= k / 2;
     }
-    *out = (float)pos * 0.015625f * self->sub->f54 + self->f08;
+    *out = (float)pos * 0.015625f * sub->f54 + f08;
     return 1;
 }
 #else
@@ -1429,26 +1443,25 @@ struct Obj66598 {
     s32 f20;
     s32 f24;
     Vec66598 vec;
+    s32 HitTest(s32 *outIdx, float x);
 };
 static inline s32 diff_abs_66598(s32 a, s32 b) {
     return (a >= b) ? (a - b) : (b - a);
 }
-extern "C" s32 func_00066598(void *self_, void *outIdx_, float x) {
-    Obj66598 *self = (Obj66598 *)self_;
-    s32 *outIdx = (s32 *)outIdx_;
-    if (self->f04 >= 3) {
-        if (self->vec.size() != 0) {
-            float scale = self->f00->f54;
+s32 Obj66598::HitTest(s32 *outIdx, float x) {
+    if (f04 >= 3) {
+        if (vec.size() != 0) {
+            float scale = f00->f54;
             if (scale > 0.0f) {
-                s32 target = (s32)(((x - self->f08) / scale) * 64.0f) - self->f24;
-                s32 best = diff_abs_66598(target, self->vec[0]);
+                s32 target = (s32)(((x - f08) / scale) * 64.0f) - f24;
+                s32 best = diff_abs_66598(target, vec[0]);
                 u32 i;
-                for (i = 1; i < self->vec.size(); i++) {
-                    s32 d = diff_abs_66598(target, self->vec[i]);
+                for (i = 1; i < vec.size(); i++) {
+                    s32 d = diff_abs_66598(target, vec[i]);
                     if (d >= best) break;
                     best = d;
                 }
-                *outIdx = self->f1C + i - 1;
+                *outIdx = f1C + i - 1;
                 return 1;
             }
         }
@@ -1473,7 +1486,7 @@ extern "C" void func_00067590_v100(Vec_67590 *, const Vec_67590 *);
 struct SubBuf_66680 {
     u8 data[0x20];
     SubBuf_66680() {}
-    SubBuf_66680(const SubBuf_66680 &o) { ((void (*)(void *, const void *))func_0004D4D0)(this, &o); }
+    SubBuf_66680(const SubBuf_66680 &o) { ((Obj_4D3D4 *)this)->Copy2((const Obj_4D3D4 *)&o); }
 };
 
 struct SubArr_66680 {
@@ -1510,32 +1523,33 @@ struct Obj_66680 {
     u8 pad1C[0x3C - 0x1C];
     s32 f3C;
     s32 f40;
+    void SetFlag(s32 arg1, bool flag);
 };
 
-extern "C" void func_00066680(Obj_66680 *self, s32 arg1, bool flag) {
-    s32 res = func_00065F6C((Obj_65F6C *)self, arg1, (u32 *)&self->f3C, (u32 *)&self->f40);
-    s32 f5C = self->owner->f5C;
+void Obj_66680::SetFlag(s32 arg1, bool flag) {
+    s32 res = ((Obj_65F6C *)this)->GetRange(arg1, (u32 *)&f3C, (u32 *)&f40);
+    s32 f5C = owner->f5C;
     if (flag) {
-        if (self->state < 4) {
-            if (self->f18 == 0) {
-                SemaLock_66680 lock(&self->owner->sema);
-                if (self->f14 != 0 && self->state >= 2) {
-                    self->f18 = new CacheObj_66680(*self->f14);
+        if (state < 4) {
+            if (f18 == 0) {
+                SemaLock_66680 lock(&owner->sema);
+                if (f14 != 0 && state >= 2) {
+                    f18 = new CacheObj_66680(*f14);
                 } else {
-                    self->f18 = new CacheObj_66680(self);
+                    f18 = new CacheObj_66680(this);
                 }
             }
         }
-        if (self->f18 != 0) {
-            func_0004E470((s32 **)self->f18, res, f5C);
-            if (self->state < 2) {
-                func_0004E50C(self->f18, res, f5C, self->f3C, self->f40);
+        if (f18 != 0) {
+            ((ClipHost_4E470 *)f18)->Method(res, f5C);
+            if (state < 2) {
+                ((SurfHost_4E50C *)f18)->Method(res, f5C, f3C, f40);
             }
-            if (self->state < 3) {
-                func_00065504((Obj_65504 *)self->f18, (Cfg_65504 *)self->owner->f40, arg1, self->owner->f148);
+            if (state < 3) {
+                ((Obj_65504 *)f18)->Setup((Cfg_65504 *)owner->f40, arg1, owner->f148);
             }
-            if (self->state < 4) {
-                func_0004E830((Obj_4E830 *)self->f18, (Owner_4E830 *)self->owner);
+            if (state < 4) {
+                ((Obj_4E830 *)f18)->Init((Owner_4E830 *)owner);
             }
         }
     }
@@ -1556,6 +1570,7 @@ struct Owner_4FAC4 {
     s32 sema;
 };
 
+struct Param_4FAC4;
 struct Obj_4FAC4 {
     Owner_4FAC4 *owner;
     s32 state;
@@ -1565,6 +1580,7 @@ struct Obj_4FAC4 {
     u8 pad1C[0x50 - 0x1C];
     vec4 color50;
     float f60;
+    s32 DrawBox(void *arg1, const vec4 *arg2, Param_4FAC4 *arg3);
 };
 
 struct Param_4FAC4 {
@@ -1576,19 +1592,19 @@ struct Param_4FAC4 {
 extern "C" vec4 func_000A4B28(const vec4 &, const vec4 &);
 extern "C" s32 func_00065154(void *, void *, u32, u32);
 
-extern "C" s32 func_0004FAC4(Obj_4FAC4 *self, void *arg1, const vec4 *arg2, Param_4FAC4 *arg3) {
-    SemaLock_4FAC4 lock(&self->owner->sema);
+s32 Obj_4FAC4::DrawBox(void *arg1, const vec4 *arg2, Param_4FAC4 *arg3) {
+    SemaLock_4FAC4 lock(&owner->sema);
     vec4 c1, c2, base;
-    base = func_000A4B28(*arg2, self->color50);
+    base = func_000A4B28(*arg2, color50);
     c1 = func_000A4B28(base, arg3->color50);
-    c1.w *= self->f60;
+    c1.w *= f60;
     c2 = func_000A4B28(base, arg3->color60);
-    c2.w *= self->f60;
+    c2.w *= f60;
     if (c1.w < 0.03f && c2.w < 0.03f) {
         return 1;
     }
     s32 ok = 0;
-    if (self->f14 != 0) {
+    if (f14 != 0) {
         u32 col1 = (u32)(s32)(c1.x * 255.0f);
         col1 |= (u32)(s32)(c1.y * 255.0f) << 8;
         col1 |= (u32)(s32)(c1.z * 255.0f) << 16;
@@ -1597,13 +1613,13 @@ extern "C" s32 func_0004FAC4(Obj_4FAC4 *self, void *arg1, const vec4 *arg2, Para
         col2 |= (u32)(s32)(c2.y * 255.0f) << 8;
         col2 |= (u32)(s32)(c2.z * 255.0f) << 16;
         col2 |= (u32)(s32)(c2.w * 255.0f) << 24;
-        ok = func_00065154(self->f14, arg1, col1, col2);
+        ok = func_00065154(f14, arg1, col1, col2);
     }
     if (ok == 0) {
-        func_00050290((Unk_func_0004F5D4_0 *)self, 1);
+        func_00050290((Unk_func_0004F5D4_0 *)this, 1);
     }
     s32 ret = 0;
-    if (self->f18 != 0 || self->state == 5) {
+    if (f18 != 0 || state == 5) {
         ret = 1;
     }
     return ret;
@@ -1631,6 +1647,7 @@ struct Owner_4FD48 {
     s32 sema;
 };
 
+struct Param_4FD48;
 struct Obj_4FD48 {
     Owner_4FD48 *owner;
     u8 pad04[0x14 - 0x04];
@@ -1638,6 +1655,7 @@ struct Obj_4FD48 {
     u8 pad18[0x5C - 0x18];
     float f5C;
     float f60;
+    s32 DrawText(void *arg1, Param_4FD48 *arg2, float alpha);
 };
 
 struct Param_4FD48 {
@@ -1651,18 +1669,18 @@ struct Param_4FD48 {
 
 extern "C" s32 func_00065258(void *, void *, u32);
 
-extern "C" s32 func_0004FD48(Obj_4FD48 *self, void *arg1, Param_4FD48 *arg2, float alpha) {
-    SemaLock_4FD48 lock(&self->owner->sema);
-    if (self->f14 == 0) {
+s32 Obj_4FD48::DrawText(void *arg1, Param_4FD48 *arg2, float alpha) {
+    SemaLock_4FD48 lock(&owner->sema);
+    if (f14 == 0) {
         return 0;
     }
     vec4 c = arg2->color;
-    float a = self->f60 * alpha * self->f5C * (arg2->f5C + arg2->f6C) * 0.5f;
+    float a = f60 * alpha * f5C * (arg2->f5C + arg2->f6C) * 0.5f;
     func_000A4D30(&c, a);
     if (c.w < 0.03f) {
         return 1;
     }
-    u16 fmt = self->owner->f30->fmt;
+    u16 fmt = owner->f30->fmt;
     if (fmt == 3 || fmt == 9) {
         func_000A4D30(&c, c.w);
     }
@@ -1670,7 +1688,7 @@ extern "C" s32 func_0004FD48(Obj_4FD48 *self, void *arg1, Param_4FD48 *arg2, flo
     col |= (u32)(s32)(c.y * 255.0f) << 8;
     col |= (u32)(s32)(c.z * 255.0f) << 16;
     col |= (u32)(s32)(c.w * 255.0f) << 24;
-    return func_00065258(self->f14, arg1, col);
+    return func_00065258(f14, arg1, col);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004FD48);
@@ -1682,14 +1700,17 @@ void func_0004FF24(struct Unk_func_0004FF24_0 *arg0, s32 arg1, s32 arg2, s32 arg
     } else {
         func_000F6390(arg2);
         sceGuDisable(9);
-        func_00065898(((struct PafSurfInfo *) arg0)->unk14, arg3, arg1, arg4, arg5, arg6);
+        ((Obj_65898 *)((struct PafSurfInfo *) arg0)->unk14)->Render(arg3, (const Pos3_65898 *)arg1, arg4, arg5, (void *)arg6);
     }
 }
 
 #if FW_VERSION == 100
+struct TextStyle100;
 struct TextRender100 {
     u8 pad0[0x60];
     float alpha60;
+    void RenderPass1(s32 a1, const TextStyle100 *style, float alpha);
+    void RenderPass2(s32 a1, const TextStyle100 *style, float alpha);
 };
 
 struct TextStyle100 {
@@ -1703,24 +1724,24 @@ extern u8 D_00104B1C[];
 extern u8 D_00104B7C[];
 }
 
-extern "C" void func_0004FFCC(TextRender100 *self, s32 a1, const TextStyle100 *style, float alpha) {
+void TextRender100::RenderPass1(s32 a1, const TextStyle100 *style, float alpha) {
     vec4 c = style->col80;
-    c.w *= self->alpha60 * alpha;
+    c.w *= alpha60 * alpha;
     s32 rgba = (s32)(c.x * 255.0f);
     rgba |= (s32)(c.y * 255.0f) << 8;
     rgba |= (s32)(c.z * 255.0f) << 16;
     rgba |= (s32)(c.w * 255.0f) << 24;
-    func_0004FF24((struct Unk_func_0004FF24_0 *)self, a1, rgba, 0, 4, 4, (s32)D_00104B1C);
+    func_0004FF24((struct Unk_func_0004FF24_0 *)this, a1, rgba, 0, 4, 4, (s32)D_00104B1C);
 }
 
-extern "C" void func_00050088(TextRender100 *self, s32 a1, const TextStyle100 *style, float alpha) {
+void TextRender100::RenderPass2(s32 a1, const TextStyle100 *style, float alpha) {
     vec4 c = style->col90;
-    c.w *= self->alpha60 * alpha;
+    c.w *= alpha60 * alpha;
     s32 rgba = (s32)(c.x * 255.0f);
     rgba |= (s32)(c.y * 255.0f) << 8;
     rgba |= (s32)(c.z * 255.0f) << 16;
     rgba |= (s32)(c.w * 255.0f) << 24;
-    func_0004FF24((struct Unk_func_0004FF24_0 *)self, a1, rgba, 1, 1, 2, (s32)D_00104B7C);
+    func_0004FF24((struct Unk_func_0004FF24_0 *)this, a1, rgba, 1, 1, 2, (s32)D_00104B7C);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004FFCC);
@@ -1771,28 +1792,30 @@ struct Obj_66EB8 {
     u8 pad[0xC];
     Item_66EB8 *f14;
     Item_66EB8 *f18;
+    void Cleanup();
 };
-extern "C" void func_00066EB8(Obj_66EB8 *self) {
-    SemaLock_66EB8 lk(&self->owner->sema);
-    if (self->f18 != 0) {
-        if (self->f14 != self->f18) {
-            delete self->f14;
+void Obj_66EB8::Cleanup() {
+    SemaLock_66EB8 lk(&owner->sema);
+    if (f18 != 0) {
+        if (f14 != f18) {
+            delete f14;
         }
-        self->f14 = self->f18;
-        self->f18 = 0;
+        f14 = f18;
+        f18 = 0;
     }
-    self->state = STATE_66EB8_5;
+    state = STATE_66EB8_5;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00066EB8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00066F64(char *self, s32 which) {
-    PafSemaLock lock((s32 *)(*(char **)self + 0x18C));
-    u8 **slot = (u8 **)(self + 0x14);
+struct SlotHost_66F64 { void Method(s32 which); };
+void SlotHost_66F64::Method(s32 which) {
+    PafSemaLock lock((s32 *)(*(char **)((char *)this) + 0x18C));
+    u8 **slot = (u8 **)(((char *)this) + 0x14);
     if (which != 0) {
-        slot = (u8 **)(self + 0x18);
+        slot = (u8 **)(((char *)this) + 0x18);
     }
     Slot_4EB9C_Free(*slot);
     *slot = 0;
@@ -1956,34 +1979,35 @@ struct Vec_67424 {
     void **data;
     s32 size;
     s32 cap;
+    void Resize(s32 new_size);
 };
 
-extern "C" void func_00067424(Vec_67424 *self, s32 new_size) {
-    if (new_size < self->size) {
-        s32 cap = self->cap;
-        while (new_size < self->size) {
-            self->size--;
-            if (self->size < cap - 20) {
+void Vec_67424::Resize(s32 new_size) {
+    if (new_size < size) {
+        s32 cap = this->cap;
+        while (new_size < size) {
+            size--;
+            if (size < cap - 20) {
                 cap -= 10;
             }
         }
-        if (self->cap != cap) {
-            func_00050844((V_00050844 *) self, cap);
+        if (this->cap != cap) {
+            func_00050844((V_00050844 *) this, cap);
         }
-    } else if (self->size < new_size) {
-        s32 cap = self->cap;
+    } else if (size < new_size) {
+        s32 cap = this->cap;
         while (cap < new_size) {
             cap += 10;
         }
-        if (self->cap != cap) {
-            func_00050844((V_00050844 *) self, cap);
+        if (this->cap != cap) {
+            func_00050844((V_00050844 *) this, cap);
         }
         void *val;
-        for (s32 i = self->size; i < new_size; i++) {
-            void **p = &self->data[i];
+        for (s32 i = size; i < new_size; i++) {
+            void **p = &data[i];
             if (p != 0) *p = val;
         }
-        self->size = new_size;
+        size = new_size;
     }
 }
 #else
@@ -2090,34 +2114,35 @@ struct S_677D0 {
     s32 f20, f24;
     char f28[8];
     char f30;
+    void Push(s32 a1);
+    void Erase(void *a1_);
 };
 
-extern "C" void func_000677D0(S_677D0 *self, s32 a1) {
+void S_677D0::Push(s32 a1) {
     char t[16];
-    func_000A4810(self, a1, 0x1000, 0);
-    self->vt = (char *)&D_000D7E70;
-    func_00050EC8(self->f8, t);
-    func_00050EC8(self->f14, t);
-    self->f20 = 0;
-    self->f24 = sceKernelCreateSema(D_000D7E50, 0x100, 1, 1, 0);
-    s32 *sp_ = &self->f24;
-    func_000A46F8(self->f28, sp_, D_000D7E5C);
-    self->f30 = 0;
+    func_000A4810(this, a1, 0x1000, 0);
+    vt = (char *)&D_000D7E70;
+    func_00050EC8(f8, t);
+    func_00050EC8(f14, t);
+    f20 = 0;
+    f24 = sceKernelCreateSema(D_000D7E50, 0x100, 1, 1, 0);
+    s32 *sp_ = &f24;
+    func_000A46F8(f28, sp_, D_000D7E5C);
+    f30 = 0;
 }
 
-extern "C" void func_000509A0(void *self_, void *a1_) {
-    S_677D0 *self = (S_677D0 *) self_;
+void S_677D0::Erase(void *a1_) {
     s32 a1 = (s32) a1_;
     char t[16];
-    func_000A4810(self, a1, 0x1000, 0);
-    self->vt = (char *)&D_000D7E70;
-    func_00050EC8(self->f8, t);
-    func_00050EC8(self->f14, t);
-    self->f20 = 0;
-    self->f24 = sceKernelCreateSema(D_000D7E50, 0x100, 1, 1, 0);
-    s32 *sp_ = &self->f24;
-    func_000A46F8(self->f28, sp_, D_000D7E5C);
-    self->f30 = 0;
+    func_000A4810(this, a1, 0x1000, 0);
+    vt = (char *)&D_000D7E70;
+    func_00050EC8(f8, t);
+    func_00050EC8(f14, t);
+    f20 = 0;
+    f24 = sceKernelCreateSema(D_000D7E50, 0x100, 1, 1, 0);
+    s32 *sp_ = &f24;
+    func_000A46F8(f28, sp_, D_000D7E5C);
+    f30 = 0;
 }
 
 extern "C" s32 func_00050A30(void *p_) {
@@ -2169,36 +2194,37 @@ struct JobQueue_50B3C {
     s32 cond;
     u8 pad2C[0x4];
     bool stop;
+    void Process();
 };
 
-extern "C" void func_00050B3C(JobQueue_50B3C *self) {
+void JobQueue_50B3C::Process() {
     void *item;
-    sceKernelWaitSema(self->sema, 1, 0);
-    while (!self->stop) {
-        while (!self->stop && self->queue.empty()) {
-            func_000A476C((struct PafCond *)&self->cond);
+    sceKernelWaitSema(sema, 1, 0);
+    while (!stop) {
+        while (!stop && queue.empty()) {
+            func_000A476C((struct PafCond *)&cond);
         }
-        if (self->stop) {
+        if (stop) {
             break;
         }
-        item = self->queue.back();
-        self->queue.pop_back();
-        self->current = item;
-        sceKernelSignalSema(self->sema, 1);
+        item = queue.back();
+        queue.pop_back();
+        current = item;
+        sceKernelSignalSema(sema, 1);
         if (item != NULL) {
             func_0004A7D4(item);
         }
-        sceKernelWaitSema(self->sema, 1, 0);
+        sceKernelWaitSema(sema, 1, 0);
         if (item != NULL) {
-            if (self->current == item) {
-                func_00050F60((H_00050F60 *) &self->doneList, (s32 *) &item);
+            if (current == item) {
+                func_00050F60((H_00050F60 *) &doneList, (s32 *) &item);
             } else {
                 func_00062E08((PafDequeOwner *) item);
             }
-            self->current = NULL;
+            current = NULL;
         }
     }
-    sceKernelSignalSema(self->sema, 1);
+    sceKernelSignalSema(sema, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00050B3C);
@@ -2305,19 +2331,20 @@ struct Mgr_50DE8 {
     u8 pad18[0x20 - 0x18];
     Item_50DE8 *cur;
     s32 sema;
+    void Shutdown();
 };
-extern "C" void func_00050DE8(Mgr_50DE8 *self) {
-    PafSemaLock lock(&self->sema);
-    ListIter_50DE8 it = self->list.begin();
-    while (it != self->list.end()) {
+void Mgr_50DE8::Shutdown() {
+    PafSemaLock lock(&sema);
+    ListIter_50DE8 it = list.begin();
+    while (it != list.end()) {
         Item_50DE8 *item = *it;
-        if (self->cur != item) {
+        if (cur != item) {
             if (item->f188 != 0) {
                 delete item;
             } else {
                 func_00060A3C(item);
             }
-            it = ((ListIter_50DE8 (*)(List_50DE8 *, ListIter_50DE8))func_0005106C)(&self->list, it);
+            it = ((ListIter_50DE8 (*)(List_50DE8 *, ListIter_50DE8))func_0005106C)(&list, it);
         } else {
             it++;
         }
@@ -2367,11 +2394,12 @@ extern "C" void func_00050F60(H_00050F60 *t, s32 *s) {
     t->h->a = n;
 }
 
-extern "C" void func_00050FE0(PafList<int> *self, int *key) {
-    PafListIter<int> it(self->head->next);
-    while (it != PafListIter<int>(self->head)) {
+struct IntList_50FE0 : PafList<int> { void Remove(int *key); };
+void IntList_50FE0::Remove(int *key) {
+    PafListIter<int> it(head->next);
+    while (it != PafListIter<int>(head)) {
         if (*it == *key) {
-            it = func_0005106C(self, PafListIter<int>(it));
+            it = func_0005106C(this, PafListIter<int>(it));
         } else {
             it++;
         }
@@ -2429,10 +2457,11 @@ INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7E70);
 struct TextFont100 {
     u8 pad0[0x14];
     float scale;
+    s32 GetKern(const float *kern, u16 c1, u16 c2);
 };
 
-extern "C" s32 func_00068010(TextFont100 *self, const float *kern, u16 c1, u16 c2) {
-    float scale = self->scale;
+s32 TextFont100::GetKern(const float *kern, u16 c1, u16 c2) {
+    float scale = this->scale;
     if (kern != NULL && scale > 0.0f) {
         bool b1 = (c1 & 0xFF00) == 0;
         bool b2 = (c2 & 0xFF00) == 0;
@@ -2471,7 +2500,7 @@ extern "C" s32 func_000512A8(s32 a0, const void *str_p, s32 start_s, s32 end_s, 
         if (func_000414B0(a4, a0, cur, 0, 0, &w) != 0) {
             total += w;
             if (i < end - 1) {
-                total += func_00068010((TextFont100 *)a4, (const float *)a5, cur, next);
+                total += ((TextFont100 *)a4)->GetKern((const float *)a5, cur, next);
             }
         }
         cur = next;
@@ -2559,7 +2588,7 @@ extern "C" s32 func_000681A8(void *a0, void *surfPtr_, s32 x, s32 y, const void 
                     }
                     x += g.advance;
                     if (n > 1) {
-                        x += ((s32 (*)(Font_681A8 *, void *, u16, u16))func_00068010)(font, kernCtx, str[0], str[1]);
+                        x += ((TextFont100 *)font)->GetKern((const float *)kernCtx, str[0], str[1]);
                     }
                 }
             }

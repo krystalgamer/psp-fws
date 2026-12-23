@@ -1600,11 +1600,12 @@ struct JobArg_14E4 {
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
 
-extern "C" void func_000014E4(void *self, const Param_14E4 *param, void *cb) {
+struct App_14E4 { void Method(const Param_14E4 *param, void *cb); };
+void App_14E4::Method(const Param_14E4 *param, void *cb) {
     DispLock_14E4 lock;
     InputDevice_PspPad_Lock();
     JobArg_14E4 *arg = (JobArg_14E4 *)::operator new(0x10);
-    arg->self = self;
+    arg->self = ((void *)this);
     arg->unk4 = 0;
     arg->param = new Param_14E4(*param);
     arg->cb = cb;
@@ -1646,8 +1647,8 @@ struct JobArg_102C { void *a; void *b; };
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void func_0000B054(s32 *);
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
-extern "C" void func_0000102C(Unk_D_000E15A8 *self_u, void *view, void (*cb)(const char *)) {
-    Vec_102C *self = (Vec_102C *) self_u;
+void Unk_D_000E15A8::ExecCb(void *view, void (*cb)(const char *)) {
+    Vec_102C *self = (Vec_102C *) this;
     DispatchLock_102C lock;
     InputDevice_PspPad_Lock();
     func_0000B054((s32 *) view);
@@ -1771,8 +1772,8 @@ struct Fw_1930 {
     Vec_1930 vec;
 };
 
-extern "C" void func_00001930(struct Unk_D_000E15A8 *self_v, paf::View *a1, void *w_v, s32 pri, s32 sub) {
-    Fw_1930 *self = (Fw_1930 *)self_v;
+void Unk_D_000E15A8::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
+    Fw_1930 *self = (Fw_1930 *)this;
     paf::PhWidget *w = (paf::PhWidget *)w_v;
     for (It_1930 it = self->vec.begin(); it != self->vec.end(); it++) {
         if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
@@ -1845,8 +1846,8 @@ struct Fw_1A4C {
     Vec_1A4C vec;
 };
 
-extern "C" void func_00001A4C(Unk_D_000E15A8 *self_v, void *view, s32 pri) {
-    Fw_1A4C *self = (Fw_1A4C *)self_v;
+void Unk_D_000E15A8::SetViewPri(void *view, s32 pri) {
+    Fw_1A4C *self = (Fw_1A4C *)this;
     Vec_1A4C tmp;
     It_1A4C it;
     for (it = self->vec.begin(); it != self->vec.end(); ) {
@@ -1907,8 +1908,8 @@ struct Vec_1C84 {
     Iter_1C84 erase(Iter_1C84 it) { return ((Iter_1C84 (*)(Vec_1C84 *, Iter_1C84, Iter_1C84)) func_000028F0)(this, it, it + 1); }
 };
 struct Obj_1C84 { u8 pad[0x10]; Vec_1C84 vec; };
-extern "C" void func_00001C84(Unk_D_000E15A8 *self_u, paf::PhWidget *key_w) {
-    Obj_1C84 *self = (Obj_1C84 *) self_u;
+void Unk_D_000E15A8::RemoveWidget(paf::PhWidget *key_w) {
+    Obj_1C84 *self = (Obj_1C84 *) this;
     s32 key = (s32) key_w;
     for (Iter_1C84 it = self->vec.begin(); it != self->vec.end(); it++) {
         if (it->f4 == key) {
@@ -1973,8 +1974,9 @@ struct FW_1D1C {
     u8 enabled;
 };
 
-extern "C" void func_00001D1C(void *self_, void *node_, u8 *data, s32 size) {
-    FW_1D1C *self = (FW_1D1C *)self_;
+struct App_1D1C { void Method(void *node_, u8 *data, s32 size); };
+void App_1D1C::Method(void *node_, u8 *data, s32 size) {
+    FW_1D1C *self = (FW_1D1C *)((void *)this);
     s32 node = (s32)node_;
     if (!self->enabled) {
         return;
@@ -2044,8 +2046,9 @@ struct FW_1EC0 {
     u8 enabled;
 };
 
-extern "C" void func_00001EC0(void *self_, void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
-    FW_1EC0 *self = (FW_1EC0 *)self_;
+struct App_1EC0 { void Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR); };
+void App_1EC0::Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
+    FW_1EC0 *self = (FW_1EC0 *)((void *)this);
     void *node = node_;
     if (!self->enabled) {
         return;
@@ -2307,32 +2310,33 @@ struct Vec_24B4 {
     s32 size;
     s32 cap;
     VecIter_24B4 begin() { return VecIter_24B4(data); }
+    VecIter_24B4 Insert(VecIter_24B4 pos, const Elem16_24B4 &val);
 };
 
-extern "C" VecIter_24B4 func_000024B4(Vec_24B4 *self, VecIter_24B4 pos, const Elem16_24B4 &val) {
+VecIter_24B4 Vec_24B4::Insert(VecIter_24B4 pos, const Elem16_24B4 &val) {
     s32 idx;
-    if (self->size == 0) {
+    if (this->size == 0) {
         idx = 0;
     } else {
-        VecIter_24B4 b = self->begin();
+        VecIter_24B4 b = this->begin();
         VecIter_24B4 tmp;
         idx = pos - b;
     }
-    if (self->cap < self->size + 1) {
-        func_00002C40((V_2630 *) self, self->cap + 10);
+    if (this->cap < this->size + 1) {
+        func_00002C40((V_2630 *) this, this->cap + 10);
     }
-    if (self->size > 0) {
-        Elem16_24B4 *p = self->data + self->size;
+    if (this->size > 0) {
+        Elem16_24B4 *p = this->data + this->size;
         const Elem16_24B4 *src = p - 1;
         if (p != 0) *p = *src;
-        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
-        self->data[idx] = val;
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
     } else {
-        Elem16_24B4 *p = self->data;
+        Elem16_24B4 *p = this->data;
         if (p != 0) *p = val;
     }
-    self->size++;
-    return VecIter_24B4(self->data + idx);
+    this->size++;
+    return VecIter_24B4(this->data + idx);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_000024B4);
@@ -2769,7 +2773,7 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9InitParamC1Ev);
 
 void paf::View::Load(const paf::View::InitParam &param, void (*cb)(paf::View *)) {
 #if FW_VERSION == 100
-    func_000014E4(D_000E15A8, (const Param_14E4 *) &param, (void *) cb);
+    ((App_14E4 *)D_000E15A8)->Method((const Param_14E4 *) &param, (void *) cb);
 #else
     func_000014E4(D_000E15A8, (s32) &param, (s32) cb);
 #endif
@@ -4087,6 +4091,7 @@ struct View_86DC {
     void *f50;
     u8 pad54[0x94];
     u8 fE8[4];
+    void ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6);
 };
 
 struct Str_8918;
@@ -4098,20 +4103,20 @@ PSJSValue func_00008E78(void *, void *);
 PSJSValue func_0001ADF8(void *, void *);
 }
 
-extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6) {
+void View_86DC::ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6) {
     switch (a6->type) {
     case 0x400: {
         void *str;
-        func_00034270(self->f50, a6, &str);
+        func_00034270(this->f50, a6, &str);
         if (str != 0) {
             Str_86DC s0, s1;
-            s32 kind = func_00008918(self, (const char *)str, (Str_8918 *)&s0, (Str_8918 *)&s1);
+            s32 kind = func_00008918(this, (const char *)str, (Str_8918 *)&s0, (Str_8918 *)&s1);
             if (kind == 1) {
-                s32 cb = func_00009178((paf::View *)self, s1.data);
+                s32 cb = func_00009178((paf::View *)this, s1.data);
                 ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)a1);
             } else if (kind == 2) {
-                PSJSValue v0 = func_00008E78(self, a1);
-                PSJSValue v1 = func_0001ADF8(&self->fE8, (void *)s1.data);
+                PSJSValue v0 = func_00008E78(this, a1);
+                PSJSValue v1 = func_0001ADF8(&this->fE8, (void *)s1.data);
                 ((PSJSValue *)(&v0))->SetAttr(*(const psjsname *)(a4), *(const PSJSValue *)(&v1));
             }
         }
@@ -4119,7 +4124,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
     }
     case 0x407: {
         s32 val;
-        func_0003419C((u8 *)self->f50, (u8 *)a6, (u32 *)&val);
+        func_0003419C((u8 *)this->f50, (u8 *)a6, (u32 *)&val);
         if (val != 0) {
             ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005518, (void *)val);
         }
@@ -4127,7 +4132,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
     }
     case 0x408: {
         s32 val;
-        func_0003419C((u8 *)self->f50, (u8 *)a6, (u32 *)&val);
+        func_0003419C((u8 *)this->f50, (u8 *)a6, (u32 *)&val);
         if (val != 0) {
             ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000055A4, (void *)val);
         }
@@ -4283,10 +4288,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00008E10(void *self, s32 key, void *out);
 
-extern "C" s32 func_00008E10(void *self_, s32 key, void *out) {
-    char *self = (char *)self_;
+struct View_8E10 { s32 Method(s32 key, void *out); };
+s32 View_8E10::Method(s32 key, void *out) {
+    char *self = (char *)((void *)this);
     s32 sp0[4];
     s32 sp10[4];
     s32 r;
@@ -4336,10 +4341,11 @@ struct Self_8E78 {
     u8 map[0x10];
 };
 
-extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
-    Self_8E78 *self = (Self_8E78 *)self_p;
+struct View_8E78 { PSJSValue Method(void *key); };
+PSJSValue View_8E78::Method(void *key) {
+    Self_8E78 *self = (Self_8E78 *)((void *)this);
     PSJSValue found((PSJSValueImpl *)0);
-    if (func_00008E10(self, key, &found) != 0) {
+    if (((View_8E10 *)self)->Method(key, &found) != 0) {
         return found;
     }
     if (key == 0) {
@@ -4436,6 +4442,7 @@ struct Self_90C0 {
     u8 pad0[0xE8];
     u8 ctx[0xA4];
     u8 map[0x10];
+    Val_90C0 GetVal(s32 key);
 };
 
 static inline MapIt_90C0 find_90C0(void *map, s32 *key) {
@@ -4444,10 +4451,10 @@ static inline MapIt_90C0 find_90C0(void *map, s32 *key) {
     return ret;
 }
 
-extern "C" Val_90C0 func_000090C0(Self_90C0 *self, s32 key) {
+Val_90C0 Self_90C0::GetVal(s32 key) {
     MapIt_90C0 it(0);
     {
-        MapIt_90C0 f = find_90C0(self->map, &key);
+        MapIt_90C0 f = find_90C0(this->map, &key);
         it.p = f.p;
         f.p = 0;
     }
@@ -4455,19 +4462,19 @@ extern "C" Val_90C0 func_000090C0(Self_90C0 *self, s32 key) {
         return Val_90C0(it.p->val);
     }
     RCPtr_90C0 rc;
-    ((void (*)(RCPtr_90C0 *, Self_90C0 *, s32))func_0000A614)(&rc, self, key);
+    ((void (*)(RCPtr_90C0 *, Self_90C0 *, s32))func_0000A614)(&rc, this, key);
     if (rc.ptr != 0) {
         void *obj = PSJSObject::operator new(0x20);
         {
             RCPtr_90C0 tmp;
             ((void (*)(RCPtr_90C0 *, RCPtr_90C0 *))func_0000A8D8)(&tmp, &rc);
-            ::new (obj) Class_000FDDA0((char *)self, (int *)&tmp);
+            ::new (obj) Class_000FDDA0((char *)this, (int *)&tmp);
         }
-        PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx), (PSJSObject *)(obj));
-        *((PSJSValue *(*)(void *, void *))func_0000BBF8)(self->map, &key) = impl;
+        PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(this->ctx), (PSJSObject *)(obj));
+        *((PSJSValue *(*)(void *, void *))func_0000BBF8)(this->map, &key) = impl;
         return Val_90C0((s32 *)impl);
     }
-    return Val_90C0((s32 *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx)));
+    return Val_90C0((s32 *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(this->ctx)));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);
@@ -4475,9 +4482,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 **func_00009268(s32 **out, char *self, s32 key);
 
-extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
+struct View_9268 { static s32 ** Method(s32 **out, char *self, s32 key); };
+s32 ** View_9268::Method(s32 **out, char *self, s32 key) {
     s32 sp0[4];
     s32 sp10[4];
     sp0[0] = 0;
@@ -4525,6 +4532,7 @@ extern const char D_0010D77C[], D_0010D8CC[], D_0010D9DC[], D_0010DB1C[],
 }
 
 struct View_9350 {
+    s32 Method(void *a1, u32 a2);
     u8 pad0[0x50];
     s32 f50;
     u8 pad54[0xE8 - 0x54];
@@ -4562,8 +4570,8 @@ static inline void assign_name_9350(psjsname &dst, const psjsname &src) {
     }
 }
 
-extern "C" s32 func_00009350(void *self_, void *a1, u32 a2) {
-    View_9350 *self = (View_9350 *)self_;
+s32 View_9350::Method(void *a1, u32 a2) {
+    View_9350 *self = (View_9350 *)((void *)this);
     func_0001AC68(&self->ctx, a1, a2);
     if (*(void **)&self->ctx == 0) {
         return 0;
@@ -4725,15 +4733,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A164);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int func_000090CC(void *self, void *node, int (*cb)(void *, void *), void *arg);
 
-extern "C" int func_000090CC(void *self, void *node, int (*cb)(void *, void *), void *arg) {
+struct View_90CC { int Method(void *node, int (*cb)(void *, void *), void *arg); };
+int View_90CC::Method(void *node, int (*cb)(void *, void *), void *arg) {
     s32 c;
     if (!cb(node, arg)) return 0;
     PAF_Resource_DOMGetNodeFirstChild((s32)node, (s32)&c);
     if (!c) return 1;
     do {
-        if (!func_000090CC(self, (void *)c, cb, arg)) return 0;
+        if (!func_000090CC(((void *)this), (void *)c, cb, arg)) return 0;
         PAF_Resource_DOMGetNodeNext(c, &c);
     } while (c);
     return 1;
@@ -4840,34 +4848,35 @@ struct View_9234 {
     void *f50;
     u8 pad54[0x9C];
     PSJSExec exec;
+    void DispatchEv(Ev_9234 *ev, u8 *node);
 };
 
-extern "C" void func_00009234(View_9234 *self, Ev_9234 *ev, u8 *node) {
+void View_9234::DispatchEv(Ev_9234 *ev, u8 *node) {
     s32 tag = ((u32)node[1] << 8) | node[0];
     switch (tag) {
     case 0x400: {
         void *ref;
-        ((void (*)(void *, u8 *, void **))func_00034270)(self->f50, node, &ref);
+        ((void (*)(void *, u8 *, void **))func_00034270)(this->f50, node, &ref);
         if (ref != 0) {
             Str_9234 s1;
             Str_9234 s2;
-            s32 m = ((s32 (*)(View_9234 *, void *, Str_9234 *, Str_9234 *))func_00008918)(self, ref, &s1, &s2);
+            s32 m = ((s32 (*)(View_9234 *, void *, Str_9234 *, Str_9234 *))func_00008918)(this, ref, &s1, &s2);
             if (m == 1) {
-                void (*cb)(Ev_9234 *, s32, s32) = (void (*)(Ev_9234 *, s32, s32))((void *(*)(View_9234 *, const char *))func_00009178)(self, s2.c_str());
+                void (*cb)(Ev_9234 *, s32, s32) = (void (*)(Ev_9234 *, s32, s32))((void *(*)(View_9234 *, const char *))func_00009178)(this, s2.c_str());
                 cb(ev, 0, 0);
             } else if (m == 2) {
                 void *w = ev->f1C;
                 s32 len = sce_paf_private_strlen(s2.c_str()) + 1;
                 char *cp = new char[len];
                 sce_paf_private_memcpy(cp, s2.c_str(), len);
-                self->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00008EC8, cp, self, w, false);
+                this->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00008EC8, cp, this, w, false);
             }
         }
         break;
     }
     case 0x407: {
         void *ref;
-        ((void (*)(void *, u8 *, void **))func_0003419C)(self->f50, node, &ref);
+        ((void (*)(void *, u8 *, void **))func_0003419C)(this->f50, node, &ref);
         if (ref != 0) {
             Widget_9234 *w = *(Widget_9234 **)func_0000ED54(ref);
             if (w != 0) {
@@ -4880,9 +4889,9 @@ extern "C" void func_00009234(View_9234 *self, Ev_9234 *ev, u8 *node) {
     }
     case 0x408: {
         void *ref;
-        ((void (*)(void *, u8 *, void **))func_0003419C)(self->f50, node, &ref);
+        ((void (*)(void *, u8 *, void **))func_0003419C)(this->f50, node, &ref);
         if (ref != 0) {
-            ((void (*)(View_9234 *, Ev_9234 *, void *))func_00005D80)(self, ev, ref);
+            ((void (*)(View_9234 *, Ev_9234 *, void *))func_00005D80)(this, ev, ref);
         }
         break;
     }
@@ -5335,8 +5344,9 @@ extern "C" void func_0003495C(void *, void *, void *, s32 *, u8 **, s32 *, u8 **
 extern "C" void func_00001D1C(void *, void *, u8 *, s32);
 extern "C" void func_00001EC0(void *, void *, u8 *, s32, u8 *, s32);
 
-void func_00009D9C(void *self_, s32 node_) {
-    Obj_9D9C *self = (Obj_9D9C *)self_;
+struct View_9D9C { void Method(s32 node_); };
+void View_9D9C::Method(s32 node_) {
+    Obj_9D9C *self = (Obj_9D9C *)((void *)this);
     void *node = (void *)node_;
     if (self->b1D0 == 0) {
         return;
