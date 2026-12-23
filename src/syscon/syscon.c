@@ -26,7 +26,7 @@ s32 sceSysconInit(void) {
     spi->unk14 = 0;
     spi->unk24 = 0;
     memset(&D_00004600, 0, 0x128);
-    *(volatile u32 *)D_00004600.pad2C = 0;
+    D_00004600.busy = 0;
     D_00004600.unk38 = 0xFF;
     D_00004600.unk39 = 0xFF;
     D_00004600.unk3A = 0xFF;
@@ -48,7 +48,7 @@ s32 sceSysconInit(void) {
     sceKernelRegisterSubIntrHandler(4, 4, func_00000360, NULL);
     sceKernelEnableSubIntr(4, 4);
     sceKernelRegisterSysEventHandler(D_000045C0);
-    sceSysconGetBaryonVersion((s32 *)D_00004600.pad108);
+    sceSysconGetBaryonVersion((s32 *)&D_00004600.baryonVersion);
     sceSysconGetTimeStamp((s8 *)&D_00004600.unk10C);
     ts = 0;
     p = (volatile u8 *)&D_00004600 + 0x100;

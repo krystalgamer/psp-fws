@@ -68,6 +68,12 @@ static inline u32 pspSetGp(u32 gp) {
     asm volatile("move $gp, %0" : : "r"(gp));
     return old;
 }
+/* gp read with a memory clobber: the register functions reload their counter after it */
+static inline u32 pspGetGpMem(void) {
+    u32 gp;
+    asm volatile("move %0, $gp" : "=r"(gp) : : "memory");
+    return gp;
+}
 /* 1.50+: gp switch with a memory clobber (uOFW pspSetGp) */
 static inline u32 pspSetGpMem(u32 gp) {
     u32 old;

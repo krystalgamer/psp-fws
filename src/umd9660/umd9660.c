@@ -218,7 +218,36 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000007CC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/umd9660", func_00000780);
+s32 func_00000780(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, s32 *outdata, u32 outlen) {
+    s32 ret;
+    s32 *priv;
+
+    priv = iob->i_private;
+    if (iob == NULL || iob->i_private == NULL) {
+        ret = 0x80010016;
+    } else {
+        switch (cmd) {
+        case 0x8001:
+        case 0x8003:
+        case 0x8010:
+        case 0x8012:
+            ret = 0;
+            break;
+        case 0x01D20001:
+            if (outdata == NULL || outlen < 4) {
+                ret = 0x80010016;
+            } else {
+                *outdata = *priv;
+                ret = 0;
+            }
+            break;
+        default:
+            ret = 0x8001B000;
+            break;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1157,7 +1186,28 @@ s32 func_00002CE4(SceUmd9660Drive *drive, u32 *arg, SceSize size) {
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION < 201
+s32 sceUmd9660Term(void) {
+    s32 ret = func_00002778();
+    s32 i;
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < 2; i++) {
+        sceBLKUnRegister(g_umd9660Drives[i].name, i);
+        sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+        g_umd9660Drives[i].unk82C = 0;
+        g_umd9660Drives[i].unk830 = 0;
+        g_umd9660Drives[i].unk834 = 0;
+    }
+    D_00005D90.maxFiles = 0;
+    sceKernelDeleteSema(D_00005D90.semaId);
+    sceKernelDeleteHeap(D_00005D90.heapId);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660Term);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1844,7 +1894,21 @@ s32 func_00004004(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnPara
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 350
+s32 func_00003DEC(SceUmd9660Drive *drive, s32 *out, u32 size) {
+    SceUmdDrive *umd;
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || out == NULL || size < 4) {
+        return ret;
+    }
+    umd = drive->umdDrive;
+    ret = sceUmdManGetPowerStat(umd->ataDrive->driveId);
+    umd = sceUmdManGetUmdDrive(umd->ataDrive->driveId);
+    *out = umd->unk4;
+    return ret;
+}
+#elif FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/umd9660", func_00003DEC);
 #endif
 

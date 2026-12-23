@@ -788,7 +788,48 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000010C8);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
+#if FW_VERSION < 150
+int send_query_message(struct _sce_pspnet_resolver_ctx_list *entry, const char *buf, size_t buflen, const struct SceNetInetInAddr *server, u_int timeout) {
+    struct SceNetInetSockaddrIn sin;
+    int s;
+    int ret;
+    u32 addr;
+
+    if (entry->stopped > 0) {
+        ret = 0x8041040E;
+        goto err;
+    }
+    s = sceNetInetSocket(2, 2, 0);
+    if (s < 0) {
+        goto err_40f;
+    }
+    entry->sockid = s;
+    ret = sceNetInetSetsockopt(s, 0xFFFF, 0x1006, &timeout, 4);
+    if (ret < 0) {
+        goto err_40f;
+    }
+    addr = (((const u8 *)server)[3] << 24) | ((((const u8 *)server)[2] << 16) | ((((const u8 *)server)[1] << 8) | ((const u8 *)server)[0]));
+    memset(&sin, 0, sizeof(sin));
+    sin.sin_port = __builtin_allegrex_wsbh(53);
+    sin.sin_family = 2;
+    sin.sin_len = sizeof(sin);
+    sin.sin_addr.s_addr = addr;
+    ret = sceNetInetSendto(entry->sockid, buf, buflen, 0, (void *)&sin, sizeof(sin));
+    if (ret >= 0) {
+        return ret;
+    }
+err_40f:
+    ret = 0x8041040F;
+err:
+    if (entry->sockid > 0) {
+        sceNetInetClose(entry->sockid);
+        entry->sockid = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", send_query_message);
+#endif
 #endif
 
 s32 func_000011E8(SceNetResolverCtx *ctx, void *buf, s32 *len)
