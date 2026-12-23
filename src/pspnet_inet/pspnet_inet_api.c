@@ -1451,10 +1451,7 @@ s32 sceNetInetSocketAbort(s32 s) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocketAbort);
 #endif
 
-s32 func_00008704(s32 a0, s32 a1, s32 a2, s32 a3)
-{
-    struct SceNetInetWaiter *w = (struct SceNetInetWaiter *)a0;
-    u32 *ibitp = (u32 *)a1;
+s32 func_00008704(struct SceNetInetWaiter *w, u32 *ibitp, s32 a2, s32 a3){
     s32 nfd = a2;
     s32 msk, i, j, fd;
     s32 bits;

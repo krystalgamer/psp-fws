@@ -3846,8 +3846,7 @@ void func_00005744(struct Unk_func_00005744_0 *arg0) {
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_ifioctl);
 
-s32 ifconf(u32 cmd, void *data) {
-    struct ifconf *ifc = (struct ifconf *)data;
+s32 ifconf(u32 cmd, struct ifconf *ifc){
     struct ifnet *ifp;
     struct ifaddr *ifa;
     struct ifreq ifr, *ifrp;

@@ -866,7 +866,7 @@ s32 func_0000B71C(const char *cwd, char *path);
 s32 func_0000B738(s32, s32, s32, s32);
 s32 func_0000B7E4(void *arg0);
 s32 func_0000B818(char *path); /* normalise a path in place */
-s32 func_0000B978(s32 arg0, s32 arg1);
+s32 func_0000B978(const u8 *start, const u8 *p);
 void func_0000BA20(void *arg0);
 void func_0000BA44(char *end);
 s32 func_0000BA78(void);
@@ -913,12 +913,12 @@ s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
 PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
-s32 func_00010238(s32, s32, s32);
+s32 func_00010238(char *path, s32 attr_i, s32 rec_i);
 s32 func_00010A64(s32);
 void func_00010BB0(u16 *date, u16 *time);
 s32 func_00011318(s32);
 void func_000113C4(s32 arg0);
-s32 func_00011430(s32, s32, s32);
+s32 func_00011430(const char *pat, const char *str, s32 arg2);
 s32 func_000118E4(const char *s);
 s32 func_00012280(void);
 void func_000122FC(void);

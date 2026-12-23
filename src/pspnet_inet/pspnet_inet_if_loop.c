@@ -715,8 +715,8 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010874);
 
 #if FW_VERSION < 151
 #if FW_VERSION == 100
-s32 func_0001184C(struct socket *so, u32 cmd, void *data, struct ifnet *ifp);
-void in_purgeaddr(struct ifaddr *ifa, struct ifnet *ifp);
+s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct ifnet *ifp);
+void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp);
 
 s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
     struct ifreq *ifr = (struct ifreq *)data;
@@ -887,7 +887,7 @@ s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
         return 0;
 
     case 0x80206919:
-        in_purgeaddr(&ia->ia_ifa, ifp);
+        in_purgeaddr(ia, ifp);
         break;
 
     default:
@@ -921,8 +921,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010B84);
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010C08);
 #endif
 
-void in_purgeaddr(struct ifaddr *ifa, struct ifnet *ifp) {
-    struct in_ifaddr *ia = (void *)ifa;
+void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp){
 
     func_00011D04((u8 *)ifp, (u8 *)ia);
     LIST_REMOVE(ia, ia_hash);
@@ -961,8 +960,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011968);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-static __inline void in_prefixlen2mask(struct in_addr *mask, s32 len) {
-    u8 *p = (u8 *)mask;
+static __inline void in_prefixlen2mask(u8 *p, s32 len){
     s32 i;
 
     p[0] = 0;
@@ -977,8 +975,7 @@ static __inline void in_prefixlen2mask(struct in_addr *mask, s32 len) {
     }
 }
 
-s32 func_0001184C(struct socket *so, u32 cmd, void *data, struct ifnet *ifp) {
-    struct if_laddrreq *iflr = (struct if_laddrreq *)data;
+s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct ifnet *ifp){
     struct ifaddr *ifa;
     struct sockaddr *sa;
 
@@ -1535,7 +1532,7 @@ void in_purgeif(struct ifnet *ifp) {
         nifa = ifa->ifa_list.tqe_next;
         if (ifa->ifa_addr->sa_family != AF_INET)
             continue;
-        in_purgeaddr(ifa, ifp);
+        in_purgeaddr((struct in_ifaddr *)ifa, ifp);
     }
     in_purgemkludge(ifp);
 }

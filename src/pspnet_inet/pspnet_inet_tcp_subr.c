@@ -5181,9 +5181,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029C28);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-void func_00029F28(struct sppp *sp)
-{
-    struct pppoe_softc *sc = (struct pppoe_softc *)sp;
+void func_00029F28(struct pppoe_softc *sc){
 
     if (sc->sc_state != 0)
         return;
@@ -5210,9 +5208,7 @@ void func_00029F28(struct sppp *sp)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-void func_0002BD24(struct sppp *sp)
-{
-    struct pppoe_softc *sc = (struct pppoe_softc *)sp;
+void func_0002BD24(struct pppoe_softc *sc){
 
     if (sc->sc_state != 0)
         return;
