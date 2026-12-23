@@ -838,3 +838,12 @@ func_0004C148 = _ZN9Txt_4C1486MethodEjjj;
 func_0004C310 = _ZN9Txt_4C3106MethodEjjj;
 func_0004C594 = _ZN9Txt_4C5946MethodEv;
 func_000634EC = _ZN9Txt_634EC6MethodEv;
+/* w-neon320: FontObj_100 / FontSlot_100 / FontMap_100 1.00 methods */
+func_000413B4 = _ZN11FontObj_10012GetGlyphInfoEitPv;
+func_000414B0 = _ZN11FontObj_10014GetCharMetricsEitPjS0_S0_;
+func_00041604 = _ZN11FontObj_10011RenderGlyphEitPv;
+func_00059784 = _ZN11FontObj_1008LoadSlotEif;
+func_00041A98 = _ZN12FontSlot_1007ReleaseEv;
+func_000599A0 = _ZN11FontObj_1006GetKeyEif;
+func_00059A5C = _ZN11FontObj_1006UpdateEv;
+func_00059DF0 = _ZN11FontMap_10012FindOrInsertEPKi;

@@ -123,10 +123,44 @@ struct FontFn_C5AB4 {
 };
 extern FontFn_C5AB4 D_001991F0[];
 
-struct FontSlot_C5AB4 {
-    void *h;
-    u32 pad;
+struct FontHandleSub_100 {
+    u8 pad00[0x180];
+    u32 f180;
+    u32 f184;
+};
+struct FontHandleInner_100 {
+    u8 pad00[0x58];
+    FontHandleSub_100 sub;
+};
+struct FontHandle_100 {
+    u32 pad0;
+    FontHandleInner_100 *inner;
+};
+
+struct FontSlot_100 {
+    FontHandle_100 *h;
+    u32 key;
     s32 ref;
+    void Release();
+};
+
+struct FontObj_100 {
+    FontSlot_100 *slot[2];
+    u16 f8;
+    u16 fA;
+    u32 pad0C;
+    float size;
+    float scale;
+    s32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+    s32 GetGlyphInfo(s32 idx, u16 ch, void *arg3);
+    s32 GetCharMetrics(s32 idx, u16 ch, u32 *out0, u32 *out1, u32 *out2);
+    s32 RenderGlyph(s32 idx, u16 ch, void *arg3);
+    void LoadSlot(s32 idx, float sz);
+    s32 GetKey(s32 mode, float f);
+    s32 Update();
 };
 
 struct GlyphInfo_C5BB0 {
@@ -138,12 +172,12 @@ struct GlyphInfo_C5BB0 {
     u8 pad34[0xC];
 };
 
-extern "C" s32 func_000C5AB4(void **self, s32 idx, u16 ch, void *arg3) {
+s32 FontObj_100::GetGlyphInfo(s32 idx, u16 ch, void *arg3) {
     if (idx >= 2) return 0;
     PafSemaLock lock(&D_001A5B48);
-    void **slot = ((ch & 0xFF00) == 0) ? (void **) self[0] : (void **) self[1];
+    FontSlot_100 *slot = ((ch & 0xFF00) == 0) ? this->slot[0] : this->slot[1];
     if (slot != 0) {
-        void *h = *slot;
+        void *h = slot->h;
         if (h != 0 && ch >= 0x20) {
             return D_001991F0[idx].fn(h, ch, arg3) == 0;
         }
@@ -151,12 +185,12 @@ extern "C" s32 func_000C5AB4(void **self, s32 idx, u16 ch, void *arg3) {
     return 0;
 }
 
-extern "C" s32 func_000C5BB0(void **self, s32 idx, u16 ch, u32 *out0, u32 *out1, u32 *out2) {
+s32 FontObj_100::GetCharMetrics(s32 idx, u16 ch, u32 *out0, u32 *out1, u32 *out2) {
     if (idx >= 2) return 0;
     PafSemaLock lock(&D_001A5B48);
-    void **slot = ((ch & 0xFF00) == 0) ? (void **) self[0] : (void **) self[1];
+    FontSlot_100 *slot = ((ch & 0xFF00) == 0) ? this->slot[0] : this->slot[1];
     if (slot != 0) {
-        void *h = *slot;
+        void *h = slot->h;
         if (h != 0 && ch >= 0x20) {
             GlyphInfo_C5BB0 info;
             if (D_001991F0[idx].fn(h, ch, &info) == 0) {
@@ -173,11 +207,11 @@ extern "C" s32 func_000C5BB0(void **self, s32 idx, u16 ch, u32 *out0, u32 *out1,
     return 0;
 }
 
-extern "C" s32 func_000C5D04(FontSlot_C5AB4 **self, s32 idx, u16 ch, void *arg3) {
+s32 FontObj_100::RenderGlyph(s32 idx, u16 ch, void *arg3) {
     if (idx >= 2) return 0;
     s32 ret = 0;
     sceKernelWaitSema(D_001A5B48, 1, 0);
-    FontSlot_C5AB4 *slot = ((ch & 0xFF00) == 0) ? self[0] : self[1];
+    FontSlot_100 *slot = ((ch & 0xFF00) == 0) ? this->slot[0] : this->slot[1];
     if (slot != 0) {
         slot->ref++;
         sceKernelSignalSema(*(u32 *)&D_001A5B48, 1);
@@ -212,25 +246,18 @@ extern "C" s32 func_000C5EAC(u8 *p, s32 a) {
 }
 
 extern char D_001A5B38;
-struct Obj6DA1C;
 struct MapIter_6D800 {
     void *node;
     u32 pad[3];
 };
-struct FontSlot_6D800 {
-    void *h;
-    u32 key;
-    s32 ref;
-};
-extern "C" s32 func_0006DA1C(Obj6DA1C *, s32, float);
 extern "C" char *func_0006DE6C(s32, const s32 *);
 extern "C" void *func_000BA18C(s32, u32, s32, s32 *);
 extern "C" void *func_000BA300(s32, u32, u32, s32 *);
 
-extern "C" void func_0006D800(FontSlot_6D800 **self, s32 idx, float sz) {
-    FontSlot_6D800 **slotPtr = &self[idx != 0];
+void FontObj_100::LoadSlot(s32 idx, float sz) {
+    FontSlot_100 **slotPtr = &this->slot[idx != 0];
     PafSemaLock lock(&D_001A5B48);
-    u32 key = (u32) func_0006DA1C((Obj6DA1C *) self, idx, sz);
+    u32 key = (u32) this->GetKey(idx, sz);
     if (*slotPtr != 0) {
         if ((*slotPtr)->key == key) return;
         func_000C6198((s32) *slotPtr);
@@ -241,39 +268,37 @@ extern "C" void func_0006D800(FontSlot_6D800 **self, s32 idx, float sz) {
     func_000C6840((s32 *) &it, (s32) &D_001A5B38, (s32) &k1);
     end.node = 0;
     if (it.node == end.node) {
-        FontSlot_6D800 *ns = (FontSlot_6D800 *) sce_paf_private_malloc(sizeof(FontSlot_6D800));
+        FontSlot_100 *ns = (FontSlot_100 *) sce_paf_private_malloc(sizeof(FontSlot_100));
         *slotPtr = ns;
         if (ns == 0) return;
         ns->ref = 1;
         ns->key = key;
         s32 err;
         if (*(bool *) &D_00138868) {
-            ns->h = func_000BA18C(D_001A5B34, key, 0, &err);
+            ns->h = (FontHandle_100 *) func_000BA18C(D_001A5B34, key, 0, &err);
         } else {
             u32 *p = (idx == 0) ? D_001397A8 : D_001397A0;
-            (*slotPtr)->h = func_000BA300(D_001A5B34, p[0], p[1], &err);
+            (*slotPtr)->h = (FontHandle_100 *) func_000BA300(D_001A5B34, p[0], p[1], &err);
         }
         s32 k2 = (s32) key;
-        *(FontSlot_6D800 **) func_0006DE6C((s32) &D_001A5B38, &k2) = *slotPtr;
+        *(FontSlot_100 **) func_0006DE6C((s32) &D_001A5B38, &k2) = *slotPtr;
     } else {
         s32 k3 = (s32) key;
-        FontSlot_6D800 *found = *(FontSlot_6D800 **) func_0006DE6C((s32) &D_001A5B38, &k3);
+        FontSlot_100 *found = *(FontSlot_100 **) func_0006DE6C((s32) &D_001A5B38, &k3);
         *slotPtr = found;
         found->ref++;
     }
 }
 
-struct R_C6198 { int *p; int q; int cnt; };
-extern "C" void func_000C6198(s32 o_i) {
-    R_C6198 *o = (R_C6198 *)o_i;
-    if (o) {
-        if (--o->cnt <= 0) {
-            if (o->p) {
-                ((void(*)(void *))func_000BA36C)(o->p);
+void FontSlot_100::Release() {
+    if (this) {
+        if (--this->ref <= 0) {
+            if (this->h) {
+                ((void(*)(void *))func_000BA36C)(this->h);
             }
-            int t = o->q;
+            int t = (int) this->key;
             ((void (*)(void *, void *))func_000C68A8)(&D_001A5B38, &t);
-            sce_paf_private_free(o);
+            sce_paf_private_free(this);
         }
     }
 }
@@ -289,15 +314,9 @@ struct Param6DA1C {
     u8 pad1C[0x8C];
 };
 
-struct Obj6DA1C {
-    u8 pad0[8];
-    u16 f8;
-    u16 fA;
-};
-
 extern "C" s32 func_000B9A44(s32, void *, s32 *);
 
-extern "C" s32 func_0006DA1C(Obj6DA1C *self, s32 mode, float f) {
+s32 FontObj_100::GetKey(s32 mode, float f) {
     Param6DA1C p;
     s32 out;
 
@@ -313,8 +332,8 @@ extern "C" s32 func_0006DA1C(Obj6DA1C *self, s32 mode, float f) {
     }
     sce_paf_private_memset(&p, 0, sizeof(p));
     p.f0 = f;
-    p.f14 = self->f8;
-    p.f16 = self->fA;
+    p.f14 = this->f8;
+    p.f16 = this->fA;
     p.f18 = 0;
     p.f1A = 2;
     s32 r = func_000B9A44(D_001A5B34, &p, &out);
@@ -327,34 +346,6 @@ extern "C" s32 func_0006DA1C(Obj6DA1C *self, s32 mode, float f) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_0006DA1C);
 #endif
 
-struct FontHandleSub_6DAD8 {
-    u8 pad00[0x180];
-    u32 f180;
-    u32 f184;
-};
-struct FontHandleInner_6DAD8 {
-    u8 pad00[0x58];
-    FontHandleSub_6DAD8 sub;
-};
-struct FontHandle_6DAD8 {
-    u32 pad0;
-    FontHandleInner_6DAD8 *inner;
-};
-struct FontSlot_6DAD8 {
-    FontHandle_6DAD8 *h;
-};
-struct FontObj_6DAD8 {
-    FontSlot_6DAD8 *slot0;
-    FontSlot_6DAD8 *slot1;
-    u32 pad08;
-    u32 pad0C;
-    float size;
-    float scale;
-    s32 f18;
-    u32 f1C;
-    u32 f20;
-    u32 f24;
-};
 struct FontInfo_6DAD8 {
     u8 pad00[0x8];
     s32 f08;
@@ -366,42 +357,41 @@ struct FontInfo_6DAD8 {
 };
 extern "C" s32 func_000BA3D0(s32, s32);
 
-extern "C" s32 func_0006DAD8(s32 self_) {
-    FontObj_6DAD8 *self = (FontObj_6DAD8 *) self_;
+s32 FontObj_100::Update() {
     FontInfo_6DAD8 info;
-    FontHandleSub_6DAD8 *sub;
-    float sz = self->size;
-    self->f18 = 0;
-    self->f1C = 0;
-    self->f20 = 0;
-    self->f24 = 0;
-    func_0006D800((FontSlot_6D800 **) self, 1, sz);
-    if (self->slot1 != 0 && self->slot1->h != 0) {
-        if (func_000BA3D0((s32) self->slot1->h, (s32) &info) == 0) {
-            if (info.f5C != self->size) {
+    FontHandleSub_100 *sub;
+    float sz = this->size;
+    this->f18 = 0;
+    this->f1C = 0;
+    this->f20 = 0;
+    this->f24 = 0;
+    this->LoadSlot(1, sz);
+    if (this->slot[1] != 0 && this->slot[1]->h != 0) {
+        if (func_000BA3D0((s32) this->slot[1]->h, (s32) &info) == 0) {
+            if (info.f5C != this->size) {
                 sz = info.f5C;
             }
-            self->f18 = info.f08;
-            self->f1C = info.f52;
-            sub = &self->slot1->h->inner->sub;
-            self->f20 = sub->f180;
-            self->f24 = sub->f184;
+            this->f18 = info.f08;
+            this->f1C = info.f52;
+            sub = &this->slot[1]->h->inner->sub;
+            this->f20 = sub->f180;
+            this->f24 = sub->f184;
         }
     }
-    func_0006D800((FontSlot_6D800 **) self, 0, sz);
-    if (self->slot0 != 0 && self->slot0->h != 0) {
-        if (func_000BA3D0((s32) self->slot0->h, (s32) &info) == 0) {
-            if (self->f18 < info.f08) self->f18 = info.f08;
-            if (self->f1C < info.f52) self->f1C = info.f52;
-            sub = &self->slot1->h->inner->sub;
-            if (self->f20 < sub->f180) self->f20 = sub->f180;
-            if (self->f24 < sub->f184) self->f24 = sub->f184;
+    this->LoadSlot(0, sz);
+    if (this->slot[0] != 0 && this->slot[0]->h != 0) {
+        if (func_000BA3D0((s32) this->slot[0]->h, (s32) &info) == 0) {
+            if (this->f18 < info.f08) this->f18 = info.f08;
+            if (this->f1C < info.f52) this->f1C = info.f52;
+            sub = &this->slot[1]->h->inner->sub;
+            if (this->f20 < sub->f180) this->f20 = sub->f180;
+            if (this->f24 < sub->f184) this->f24 = sub->f184;
         }
     }
-    if (self->size == 0.0f) {
-        self->size = sz;
+    if (this->size == 0.0f) {
+        this->size = sz;
     }
-    self->scale = (sz != 0.0f) ? (self->size / sz) : 0.0f;
+    this->scale = (sz != 0.0f) ? (this->size / sz) : 0.0f;
 }
 
 extern "C" float func_000C6500(float);

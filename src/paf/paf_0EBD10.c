@@ -338,8 +338,39 @@ struct Arr_EC398 {
     u32 size() const { return count; }
 };
 
-struct PhNumSpin_EC398 {
-    u8 p0[0x333];
+struct Child_ECE64 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70();
+    virtual s32 SetStyle74(s32, const vec4 &);
+};
+
+struct PhNumSpin100 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual void vC4();
+    virtual void vC8();
+    u8 pad04[0x20C];
+    vec4 f210;
+    u8 pad220[0x100];
+    float sizeX320;
+    u8 pad324[0xE];
+    u8 f332;
     u8 f333;
     u8 p334[4];
     s32 f338;
@@ -351,31 +382,40 @@ struct PhNumSpin_EC398 {
     u32 f350;
     float f354;
     float f358;
-    u8 p35C[0x319];
+    u8 p35C[0x314];
+    Child_ECE64 *child670;
+    u8 pad674;
     bool f675;
     u8 p676[0x16];
-    void *f68C[10];
+    s32 f68C[10];
     Arr_EC398<float> f6B4;
     Arr_EC398<u8> f6C4;
     Arr_EC398<u8> f6D4;
     Arr_EC398<LblV_EC398 *> f6E4[2];
+    void UpdateDigits();
+    s32 SetStyleBool(u32 key, s32 prop, bool val);
+    s32 SetStyleInt(u32 key, s32 prop, s32 val);
+    s32 SetStyleFloat(u32 key, s32 prop, float val);
+    s32 SetStyleVec4(u32 key, s32 prop, const vec4 &val);
+    s32 ResetStyle(s32 prop, u32 key);
+    void SetColor(const vec4 &col);
 };
 
-extern "C" void func_000EC398(PhNumSpin_EC398 *self) {
-    if (self->f348 != self->f344) {
-        s32 prevVal = self->f348;
+void PhNumSpin100::UpdateDigits() {
+    if (this->f348 != this->f344) {
+        s32 prevVal = this->f348;
         if (prevVal == -1) {
-            prevVal = self->f338;
+            prevVal = this->f338;
         }
-        s32 curVal = self->f344;
-        u32 prevDigits = self->f6E4[0].size();
-        u32 curDigits = self->f6E4[0].size();
-        float totalWidth = self->f354;
-        if (self->f675) {
+        s32 curVal = this->f344;
+        u32 prevDigits = this->f6E4[0].size();
+        u32 curDigits = this->f6E4[0].size();
+        float totalWidth = this->f354;
+        if (this->f675) {
             prevDigits = 0;
             {
-                s32 v = self->f348;
-                for (u32 i = 0; i < self->f6B4.size(); i++) {
+                s32 v = this->f348;
+                for (u32 i = 0; i < this->f6B4.size(); i++) {
                     v /= 10;
                     prevDigits++;
                     if (v == 0) {
@@ -386,10 +426,10 @@ extern "C" void func_000EC398(PhNumSpin_EC398 *self) {
             curDigits = 0;
             totalWidth = 0.0f;
             {
-                s32 v = self->f344;
-                for (u32 i = 0; i < self->f6B4.size(); i++) {
+                s32 v = this->f344;
+                for (u32 i = 0; i < this->f6B4.size(); i++) {
                     v /= 10;
-                    totalWidth += self->f6B4[i];
+                    totalWidth += this->f6B4[i];
                     curDigits++;
                     if (v == 0) {
                         break;
@@ -398,53 +438,53 @@ extern "C" void func_000EC398(PhNumSpin_EC398 *self) {
             }
         }
         float x;
-        if (self->f350 & 1) {
+        if (this->f350 & 1) {
             x = totalWidth;
-        } else if (self->f350 & 2) {
+        } else if (this->f350 & 2) {
             x = 0.0f;
         } else {
             x = totalWidth * 0.5f;
         }
-        for (u32 i = 0; i < self->f6E4[0].size(); i++) {
-            u8 base = self->f6C4[i];
+        for (u32 i = 0; i < this->f6E4[0].size(); i++) {
+            u8 base = this->f6C4[i];
             u8 prevD = prevVal % base;
             u8 curD = curVal % base;
-            x -= self->f6B4[i];
-            if (prevD != curD || i >= prevDigits || self->f348 == -1) {
-                u8 oldSlot = self->f6D4[i];
-                u8 newSlot = self->f6D4[i] ^ 1;
-                ((void (*)(void *, s32))func_0008A928)(self->f6E4[newSlot][i], (s32)self->f68C[curD]);
-                if (self->f333 != 0) {
-                    vec4 pos = ((paf::PhWidget *)self->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_EC398(0.0f, 0.0f, 0.0f, 1.0f));
+            x -= this->f6B4[i];
+            if (prevD != curD || i >= prevDigits || this->f348 == -1) {
+                u8 oldSlot = this->f6D4[i];
+                u8 newSlot = this->f6D4[i] ^ 1;
+                ((void (*)(void *, s32))func_0008A928)(this->f6E4[newSlot][i], this->f68C[curD]);
+                if (this->f333 != 0) {
+                    vec4 pos = ((paf::PhWidget *)this->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_EC398(0.0f, 0.0f, 0.0f, 1.0f));
                     pos.y = 0.0f;
-                    self->f6E4[oldSlot][i]->SetPos(pos, 0);
-                    pos.y = 10.0f * (float)self->f34C;
-                    self->f6E4[oldSlot][i]->SetAnim(0x01000001, self->f358, 0.0f, 4, pos);
-                    self->f6E4[newSlot][i]->SetPos(mkv_EC398(x, -10.0f * (float)self->f34C, 0.0f, 1.0f), 0);
-                    self->f6E4[newSlot][i]->SetAnim(0x01000001, self->f358, 0.0f, 4, mkv_EC398(x, 0.0f, 0.0f, 1.0f));
-                    self->f6E4[oldSlot][i]->SetAnim(0x01000002, self->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
-                    self->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
-                    self->f6E4[newSlot][i]->SetAnim(0x01000002, self->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
+                    this->f6E4[oldSlot][i]->SetPos(pos, 0);
+                    pos.y = 10.0f * (float)this->f34C;
+                    this->f6E4[oldSlot][i]->SetAnim(0x01000001, this->f358, 0.0f, 4, pos);
+                    this->f6E4[newSlot][i]->SetPos(mkv_EC398(x, -10.0f * (float)this->f34C, 0.0f, 1.0f), 0);
+                    this->f6E4[newSlot][i]->SetAnim(0x01000001, this->f358, 0.0f, 4, mkv_EC398(x, 0.0f, 0.0f, 1.0f));
+                    this->f6E4[oldSlot][i]->SetAnim(0x01000002, this->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetAnim(0x01000002, this->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
                 } else {
-                    self->f6E4[newSlot][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
-                    self->f6E4[oldSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
-                    self->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
+                    this->f6E4[newSlot][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
+                    this->f6E4[oldSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
                 }
-                self->f6D4[i] = newSlot;
+                this->f6D4[i] = newSlot;
             } else {
                 if (prevDigits != curDigits) {
-                    self->f6E4[self->f6D4[i]][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
+                    this->f6E4[this->f6D4[i]][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
                 }
             }
             if (i >= curDigits) {
-                self->f6E4[self->f6D4[i]][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                this->f6E4[this->f6D4[i]][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
             }
-            u8 b2 = self->f6C4[i];
+            u8 b2 = this->f6C4[i];
             prevVal /= b2;
             curVal /= b2;
         }
     }
-    func_000F0C3C(self);
+    func_000F0C3C(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC398);
@@ -580,48 +620,45 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECC4C);
 #endif
 
 #if FW_VERSION == 100
-struct PhNumSpin_ECC98 {
-    u8 pad0[0x68C];
-    s32 arr[10];
-};
 extern "C" s32 func_000F0F6C(void *, u32, s32, bool);
 extern "C" s32 func_000F1080(void *, u32, s32, s32);
+extern "C" s32 func_000F1194(void *, u32, s32, float);
 extern "C" s32 func_000F129C(void *, u32, s32, const vec4 &);
 extern "C" s32 func_000F14FC(void *, s32, u32);
 extern "C" s32 func_000CE728(s32, s32, bool);
 
-extern "C" s32 func_000ECC98(PhNumSpin_ECC98 *self, u32 key, s32 prop, bool val) {
+s32 PhNumSpin100::SetStyleBool(u32 key, s32 prop, bool val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_000F0F6C(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_000F0F6C(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, bool))func_000CE728)(self->arr[idx], prop, val);
+            return ((s32 (*)(s32, s32, bool))func_000CE728)(this->f68C[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, bool))func_000CE728)(self->arr[i], prop, val);
+                r |= ((s32 (*)(s32, s32, bool))func_000CE728)(this->f68C[i], prop, val);
             }
             return r;
     }
-    return func_000F0F6C(self, key, prop, val);
+    return func_000F0F6C(this, key, prop, val);
 }
 
-extern "C" s32 func_000ECD7C(PhNumSpin_ECC98 *self, u32 key, s32 prop, s32 val) {
+s32 PhNumSpin100::SetStyleInt(u32 key, s32 prop, s32 val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_000F1080(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_000F1080(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, s32))func_000CE7E4)(self->arr[idx], prop, val);
+            return ((s32 (*)(s32, s32, s32))func_000CE7E4)(this->f68C[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, s32))func_000CE7E4)(self->arr[i], prop, val);
+                r |= ((s32 (*)(s32, s32, s32))func_000CE7E4)(this->f68C[i], prop, val);
             }
             return r;
     }
-    return func_000F1080(self, key, prop, val);
+    return func_000F1080(this, key, prop, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECC98);
@@ -630,119 +667,73 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECD7C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000F1194(void *, u32, s32, float);
-
-struct Child_ECE64 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70();
-    virtual s32 SetStyle74(s32, const vec4 &);
-};
-
-struct FloatArr_ECE64 {
-    float *data;
-    s32 count;
-    inline float &operator[](s32 i) { return *(data + i); }
-};
-
-struct NumSpin_ECE64 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0(); virtual void vC4();
-    virtual void vC8();
-    u8 pad04[0x31C];
-    float sizeX320;
-    u8 pad324[0x30];
-    float totalW354;
-    u8 pad358[0x318];
-    Child_ECE64 *child670;
-    u8 pad674[0x18];
-    s32 texts68C[10];
-    FloatArr_ECE64 widths6B4;
-};
-
-extern "C" s32 func_000ECE64(NumSpin_ECE64 *self, u32 key, s32 prop, float val) {
+s32 PhNumSpin100::SetStyleFloat(u32 key, s32 prop, float val) {
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
     s32 idx = (s32)(key >> 16);
     if (prop == 0x33) {
-        if (idx < 0 || idx >= self->widths6B4.count) return 0;
-        self->widths6B4[idx] = val;
-        self->totalW354 = 0.0f;
-        for (u32 i = 0; i < (u32)self->widths6B4.count; i++) {
-            self->totalW354 += self->widths6B4[i];
+        if (idx < 0 || idx >= (s32)this->f6B4.count) return 0;
+        this->f6B4[idx] = val;
+        this->f354 = 0.0f;
+        for (u32 i = 0; i < this->f6B4.count; i++) {
+            this->f354 += this->f6B4[i];
         }
-        if (self->sizeX320 == 0.0f) {
-            vec4 v(self->totalW354 + 44.0f, 0.0f, 0.0f, 1.0f);
-            self->child670->SetStyle74(0x12, v);
+        if (this->sizeX320 == 0.0f) {
+            vec4 v(this->f354 + 44.0f, 0.0f, 0.0f, 1.0f);
+            this->child670->SetStyle74(0x12, v);
         }
-        self->vC8();
+        this->vC8();
         return 0;
     }
-    if (idx < 0 || idx >= 10) return func_000F1194(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_000F1194(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, float))func_000CE8C4)(self->texts68C[idx], prop, val);
+            return ((s32 (*)(s32, s32, float))func_000CE8C4)(this->f68C[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, float))func_000CE8C4)(self->texts68C[i], prop, val);
+                r |= ((s32 (*)(s32, s32, float))func_000CE8C4)(this->f68C[i], prop, val);
             }
             return r;
     }
-    return func_000F1194(self, key, prop, val);
+    return func_000F1194(this, key, prop, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECE64);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000ED018(PhNumSpin_ECC98 *self, u32 key, s32 prop, const vec4 &val) {
+s32 PhNumSpin100::SetStyleVec4(u32 key, s32 prop, const vec4 &val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_000F129C(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_000F129C(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, const vec4 &))func_000CE9D0)(self->arr[idx], prop, val);
+            return ((s32 (*)(s32, s32, const vec4 &))func_000CE9D0)(this->f68C[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, const vec4 &))func_000CE9D0)(self->arr[i], prop, val);
+                r |= ((s32 (*)(s32, s32, const vec4 &))func_000CE9D0)(this->f68C[i], prop, val);
             }
             return r;
     }
-    return func_000F129C(self, key, prop, val);
+    return func_000F129C(this, key, prop, val);
 }
 
-extern "C" s32 func_000ED100(PhNumSpin_ECC98 *self, s32 prop, u32 key) {
+s32 PhNumSpin100::ResetStyle(s32 prop, u32 key) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_000F14FC(self, prop, key);
+    if (idx < 0 || idx >= 10) return func_000F14FC(this, prop, key);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32))func_000CECE4)(self->arr[idx], prop);
+            return ((s32 (*)(s32, s32))func_000CECE4)(this->f68C[idx], prop);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32))func_000CECE4)(self->arr[i], prop);
+                r |= ((s32 (*)(s32, s32))func_000CECE4)(this->f68C[i], prop);
             }
             return r;
     }
-    return func_000F14FC(self, prop, key);
+    return func_000F14FC(this, prop, key);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED018);
@@ -751,21 +742,13 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED100);
 #endif
 
 #if FW_VERSION == 100
-struct PhNumSpin_9156C {
-    u8 p0[0x210];
-    vec4 f210;
-    u8 p1[0x112];
-    u8 f332;
-    u8 p2[0x359];
-    s32 f68C[10];
-};
 struct Kf_0EBD10 { float v; };
 extern "C" const Kf_0EBD10 D_0012F144 = {1.0f};
-extern "C" void func_0009156C(PhNumSpin_9156C *self, const vec4 &col) {
-    self->f210 = clamp4(col, 0.0f, D_0012F144.v);
-    if (self->f332 != 0) {
+void PhNumSpin100::SetColor(const vec4 &col) {
+    this->f210 = clamp4(col, 0.0f, D_0012F144.v);
+    if (this->f332 != 0) {
         for (s32 i = 0; i < 10; i++) {
-            func_000CEE18(self->f68C[i], 0, (s32) &col);
+            func_000CEE18(this->f68C[i], 0, (s32) &col);
         }
     }
 }
