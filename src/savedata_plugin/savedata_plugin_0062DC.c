@@ -57,7 +57,7 @@ void func_000065FC(s32 arg0) {
     D_00021CA8 = arg0;
 }
 
-s32 func_00006608(s32 arg0) {
+s32 func_00006608(void) {
     return D_00021CA8;
 }
 
@@ -141,7 +141,7 @@ struct Obj6688 {
 
 extern M2C_UNK D_000221BC;
 extern "C" void func_000097D4(s32, VWStr *, s32);
-extern "C" void func_00007B18(s32, void *);
+extern "C" void func_00007B18(s32, SuPageCtx *);
 
 extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
     vsh::BusyIcon_Dec();
@@ -191,7 +191,70 @@ extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 #endif
 
+#if FW_VERSION == 100
+/* a wide string that starts empty or from a text */
+struct WStrPl {
+    Str_000020C4 s;
+    WStrPl(const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *) &PRX_ZERO;
+        s.len = 0;
+    }
+    WStrPl(const u16 *src, const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *) &PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
+    }
+};
+
+static inline s32 ListFocus(const paf::PhXmList *l) {
+    return l->itemCount != 0 ? l->curIndex : -1;
+}
+
+/* open the page's dialog with a text */
+static inline void OpenDialog(SuAskDialog *dlg, paf::PhWidget *parent, const WStrPl &msg, s32 kind, s32 cb, s32 a5, s32 a6, SuPageCtx *ctx) {
+    func_0000D7B0((s32) dlg, (s32) parent, (s32) &msg, kind, cb, a5, a6, (s32) ctx);
+}
+
+extern "C" void func_000080E0(SuPageCtx *, s32);
+extern "C" void func_000076E0(s32, struct Obj76E0 *a1);
+extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
+extern "C" void func_00006A64(s32, struct Obj6A64 *, s32, u32);
+extern M2C_UNK D_00022200;
+
+/* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
+extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
+    if (ctx == NULL) {
+        return;
+    }
+    func_00010260(ctx->unk2C);
+    if (cancel == 0) {
+        if (func_00006608() == 2 || func_00006608() == 1) {
+            paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
+            if (root == NULL) {
+                return;
+            }
+            func_00010104(1, 0);
+            func_000065FC(2);
+            WStrPl msg;
+            Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+            s32 a, b;
+            SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+            func_0000978C(item->entry, &a, &b);
+            func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_00022200, -1), &msg.s, b, a);
+            OpenDialog(ctx->unk2C, root->unk1D0, msg, 2, (s32) func_000076E0, 2, 0, ctx);
+            vsh::BusyIcon_Inc();
+            void *jobMgr = ctx->jobMgr;
+            D_00021CB0 = Job_Start(0, (M2C_UNK *) func_00007CB4, ctx, -1, -1, (M2C_UNK *) func_00006A64);
+            func_0000E500(jobMgr, D_00021CB0);
+            func_0000E554((struct SdMgrE554 *) ctx->jobMgr, D_00021CB0, 2);
+        }
+    } else {
+        func_000080E0(ctx, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
+#endif
 
 #if FW_VERSION == 100
 s32 SuPageCtx::HandleJob7CB4(s32 job) {
@@ -391,10 +454,10 @@ extern M2C_UNK D_00022200;
 extern M2C_UNK D_00022254;
 extern "C" void func_000076E0(s32, struct Obj76E0 *a1);
 extern "C" void func_00007798(s32, SuStateObj *);
-extern "C" void func_000080E0(SuPageCtx *);
+extern "C" void func_000080E0(SuPageCtx *, s32);
 extern "C" void func_000081E4(SuPageCtx *, s32);
 extern "C" void func_00008494(void *);
-extern "C" void func_00008AC8(s32, void *);
+extern "C" void func_00008AC8(s32, SuPageCtx *);
 extern "C" void func_00008C2C(void *, void *);
 extern "C" s32 func_00008DC4(s32, s32);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
@@ -543,7 +606,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
     func_0000978C(((SuListItem *)item)->entry, &sp20, &sp24);
     struct { VWStr s; s32 pad[6]; } sp;
     if (arg0 == 0) {
-        if (((s32 (*)(void))func_00006608)() != 3) {
+        if (func_00006608() != 3) {
             return;
         }
         if (arg1->unk24->unk4 == 0) {
@@ -568,7 +631,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         if (arg1->unk24->unk4 == 0) {
             func_000081E4((SuPageCtx *)(arg1), 0);
         } else {
-            ((void (*)(void *, s32))func_000080E0)(arg1, 0);
+            func_000080E0((SuPageCtx *) arg1, 0);
         }
     } else {
         func_00010104(3, 0);
@@ -597,7 +660,7 @@ extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
     paf::PhWidget *root = (paf::PhWidget *)arg1->unk1C->GetView()->PageRoot((const char *)&D_000221AC);
     struct { VWStr s; s32 pad[6]; } sp;
     if (arg0 == 0) {
-        if (((s32 (*)(void))func_00006608)() != 5) {
+        if (func_00006608() != 5) {
             return;
         }
         if (arg1->unk24->unk4 == 0) {
@@ -642,7 +705,39 @@ extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000072F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00006CD4(SuPageCtx *, s32);
+
+/* answer of the retry dialog: show the progress text and start the job again, or go back */
+extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
+    if (ctx == NULL) {
+        return;
+    }
+    func_00010260(ctx->unk2C);
+    if (cancel == 0) {
+        func_00010104(1, 0);
+        func_00010104(2, 1);
+        paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
+        WStrPl msg;
+        Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+        s32 a, b;
+        SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+        func_0000978C(item->entry, &a, &b);
+        func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, b, a);
+        OpenDialog(ctx->unk2C, root->unk1D0, msg, 2, (s32) func_00007798, 2, 0, ctx);
+        vsh::BusyIcon_Inc();
+        void *jobMgr = ctx->jobMgr;
+        s32 job = Job_Start(0, (M2C_UNK *) func_00006CD4, ctx, -1, -1, (M2C_UNK *) func_00006D58);
+        func_0000E500(jobMgr, job);
+        func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+    } else {
+        func_000065FC(0);
+        func_000081E4(ctx, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
+#endif
 
 #if FW_VERSION == 100
 struct Sub38_76E0 {
@@ -672,7 +767,7 @@ struct Obj76E0 {
     Sub38_76E0 *unk38;
 };
 
-extern "C" void func_000080E0(SuPageCtx *);
+extern "C" void func_000080E0(SuPageCtx *, s32);
 
 extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
     if (a1 == 0) {
@@ -825,7 +920,67 @@ s32 func_00008E98(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1);
+extern "C" void func_000092F0(s32 a0, struct Obj6A64 *self, s32 a2, u32 code);
+extern "C" s32 func_00009838(void *);
+extern M2C_UNK D_000222D4;
+
+/* answer of the overwrite-ask dialog: check the medium, then show the progress text and start the job */
+void func_00007C24(s32 cancel, SuPageCtx *ctx) {
+    if (ctx == NULL) {
+        return;
+    }
+    func_00010260(ctx->unk2C);
+    if (cancel == 0) {
+        if (ctx->unk24->unk04 != 0) {
+            u8 flags = ctx->unk24->unk1C;
+            if ((flags >> 2) & 1) {
+                func_00010104(1, 0);
+                func_0000B22C(ctx->unk14, 0x80105008, (s32) func_0000878C);
+            } else if (flags & 1) {
+                func_00010104(1, 0);
+                func_0000B22C(ctx->unk14, 0x80105005, (s32) func_0000878C);
+            } else if ((flags >> 1) & 1) {
+                func_00010104(1, 0);
+                func_0000B22C(ctx->unk14, 0x80105009, (s32) func_0000878C);
+            } else {
+                Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+                SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+                if (func_00009838(item->entry) == 0) {
+                    func_00010104(1, 0);
+                    func_0000B22C(ctx->unk14, 0x80101011, (s32) func_00008770);
+                } else {
+                    paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
+                    if (root == NULL) {
+                        return;
+                    }
+                    func_00010104(3, 0);
+                    func_000065FC(0x11);
+                    {
+                        paf::PhWidget *w = root->unk1D0;
+                        s32 dlg = (s32) ctx->unk2C;
+                        WStrPl msg((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_000222D4, -1));
+                        func_0000D7B0(dlg, (s32) w, (s32) &msg, 3, 0, 2, 0, (s32) ctx);
+                    }
+                    vsh::BusyIcon_Inc();
+                    void *jobMgr = ctx->jobMgr;
+                    s32 job = Job_Start(0, (M2C_UNK *) func_00007E9C, ctx, -1, -1, (M2C_UNK *) func_000092F0);
+                    func_0000E500(jobMgr, job);
+                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+                }
+            }
+        } else {
+            func_00010104(1, 0);
+            func_0000B22C(ctx->unk14, 0x80101015, (s32) func_00009BA0);
+        }
+    } else {
+        func_000081E4(ctx, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
+#endif
 
 extern "C" void *func_00012D18(void *);
 extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
@@ -903,7 +1058,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
 
 extern const float D_00020ED4;
 extern const float D_00020ED8;
-extern "C" void func_000080E0(SuPageCtx *obj) {
+extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     void **v;
     void *l;
     s32 idx;

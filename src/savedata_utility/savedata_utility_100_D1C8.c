@@ -819,7 +819,7 @@ Class_000119A0::Class_000119A0(s32 arg1, s32 arg2) {
     unk34 = arg2;
     unk18 = 0;
     unk1C = 0;
-    ((Arr_00005B6C *) &unk4)->Clear();
+    unk4.Clear();
     unk14 = 0;
     unk20 = 0;
     unk21 = 0;

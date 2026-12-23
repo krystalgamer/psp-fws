@@ -1878,7 +1878,101 @@ s32 func_0000B9D8(void) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct SdEntryE554 {
+    s32 job;
+    s32 state;
+    void (*cb)(s32, s32);
+    s32 cbArg0;
+    s32 cbArg1;
+};
+
+struct SdNodeE554 {
+    SdNodeE554 *prev;
+    SdNodeE554 *next;
+    SdEntryE554 val;
+};
+
+struct SdIterE554 {
+    SdNodeE554 *p;
+    SdIterE554() : p(0) {}
+    SdIterE554(SdNodeE554 *x) : p(x) {}
+    ~SdIterE554() {}
+    bool operator==(const SdIterE554 &o) const { return p == o.p; }
+    bool operator!=(const SdIterE554 &o) const { return p != o.p; }
+    SdIterE554 operator++(int) {
+        SdIterE554 t = *this;
+        p = p->next;
+        return t;
+    }
+    SdEntryE554 *operator->() const { return &p->val; }
+};
+
+struct SdListE554 {
+    SdNodeE554 *head;
+    s32 count;
+    s32 unk8;
+    SdIterE554 begin() { return SdIterE554(head->next); }
+    SdIterE554 end() { return SdIterE554(head); }
+    SdIterE554 erase(SdIterE554 pos);
+};
+
+struct SdVecE554 {
+    SdListE554 *lists;
+    s32 count;
+    inline s32 size() const { return count; }
+    SdListE554 &operator[](s32 i) { return lists[i]; }
+};
+
+struct SdMgrE554 {
+    u8 pad0[8];
+    SdVecE554 vec;
+};
+
+extern PafMutex D_00021CB4;
+extern "C" s32 sceKernelWaitSema(s32 id, s32 count, void *timeout);
+extern "C" s32 sceKernelSignalSema(s32 id, s32 count);
+namespace paf { void Sleep(int ms); }
+
+/* holds the job mutex for the current scope */
+class PafMutexLock {
+public:
+    PafMutex *mutex;
+    PafMutexLock(PafMutex *m) : mutex(m) { sceKernelWaitSema(mutex->id, 1, 0); }
+    ~PafMutexLock() { sceKernelSignalSema(mutex->id, 1); }
+};
+
+/* wait until every job of the last list is finished (state 0, 3 or 4), dropping the finished ones */
+s32 func_0000B9D8(SdMgrE554 *mgr, s32 job) {
+    s32 last = mgr->vec.count - 1;
+    if (last < 0) {
+        return 0;
+    }
+    SdIterE554 it;
+    PafMutexLock lock(&D_00021CB4);
+    it = mgr->vec[last].begin();
+    while (mgr->vec[last].count != 0) {
+        if (Job_isCanceled(job)) {
+            return -1;
+        }
+        it = mgr->vec[last].begin();
+        while (it != mgr->vec[last].end()) {
+            if (it == mgr->vec[last].end()) {
+                break;
+            }
+            if (it->state == 3 || it->state == 0 || it->state == 4) {
+                it = mgr->vec[last].erase(it);
+            } else {
+                it++;
+            }
+        }
+        paf::Sleep(500);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B9D8);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1976,54 +2070,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BC60);
 #endif
 
 #if FW_VERSION == 100
-struct SdEntryE554 {
-    s32 job;
-    s32 state;
-    void (*cb)(s32, s32);
-    s32 cbArg0;
-    s32 cbArg1;
-};
-
-struct SdNodeE554 {
-    SdNodeE554 *prev;
-    SdNodeE554 *next;
-    SdEntryE554 val;
-};
-
-struct SdIterE554 {
-    SdNodeE554 *p;
-    SdIterE554() : p(0) {}
-    SdIterE554(SdNodeE554 *x) : p(x) {}
-    ~SdIterE554() {}
-    bool operator==(const SdIterE554 &o) const { return p == o.p; }
-    bool operator!=(const SdIterE554 &o) const { return p != o.p; }
-    SdIterE554 operator++(int) {
-        SdIterE554 t = *this;
-        p = p->next;
-        return t;
-    }
-    SdEntryE554 *operator->() const { return &p->val; }
-};
-
-struct SdListE554 {
-    SdNodeE554 *head;
-    s32 count;
-    s32 unk8;
-    SdIterE554 begin() { return SdIterE554(head->next); }
-    SdIterE554 end() { return SdIterE554(head); }
-};
-
-struct SdVecE554 {
-    SdListE554 *lists;
-    s32 count;
-    inline s32 size() const { return count; }
-};
-
-struct SdMgrE554 {
-    u8 pad0[8];
-    SdVecE554 vec;
-};
-
 extern "C" void func_0000E554(SdMgrE554 *mgr, s32 job, s32 state) {
     SdIterE554 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
@@ -2038,7 +2084,7 @@ extern "C" void func_0000E554(SdMgrE554 *mgr, s32 job, s32 state) {
             it->state = state;
             if (it->state == 3 || it->state == 0) {
                 if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
-                it = ((SdIterE554 (*)(SdListE554 *, SdIterE554))func_0000C38C)(&mgr->vec.lists[i], it);
+                it = mgr->vec.lists[i].erase(it);
             } else {
                 it++;
             }

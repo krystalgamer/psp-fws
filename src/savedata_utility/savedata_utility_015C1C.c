@@ -342,14 +342,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D2Ev);
 #endif
 
 #if FW_VERSION == 100
-union VListIterU_25348 {
-    VListNode *p;
-    unsigned char b[4];
-};
-
 Class_00025348::~Class_00025348() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
-        UnkPolyObj *p = (UnkPolyObj *)((VListIterU_25348 *)&it)->p->value;
+        UnkPolyObj *p = (UnkPolyObj *) *it;
         if (p != NULL) {
             delete p;
         }

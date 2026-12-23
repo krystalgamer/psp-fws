@@ -284,9 +284,13 @@ typedef struct SuLinkedNode {
 } SuLinkedNode;
 
 typedef struct SuDialogFlag {
-    u8 pad0[0x10];
+    u8 pad0[4];
+    u8 unk04;
+    u8 pad05[0xB];
     u8 unk10;
-    u8 pad11[0xF];
+    u8 pad11[0xB];
+    u8 unk1C;
+    u8 pad1D[3];
     s32 unk20;
     u8 pad24[5];
     u8 unk29;
@@ -408,8 +412,31 @@ public:
     virtual void vslot07();
     virtual paf::View *GetView20(); /* +0x20 */
     virtual paf::View *GetView24(); /* +0x24 */
+    virtual paf::View *GetView28(); /* +0x28 */
     u8 pad04[0x2C];
     s32 mode30;
+};
+
+/* the page with the save list and its two icon loaders (real class name unknown) */
+struct SuListPage {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10(paf::PhWidget *w);
+    s32 unk04;
+    u8 pad08[0x30];
+    SuPageCtx *ctx;
+    u8 pad3C[0x1C];
+    SuStateObj *unk58;
+    SuStateObj *unk5C;
+    void AddTimerWidget(paf::PhWidget *w, s32 a3);
+};
+
+/* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
+struct SuAskDialog {
+    u8 pad0[0x10];
+    bool unk10;
 };
 
 struct SuPageCtx {
@@ -421,10 +448,10 @@ struct SuPageCtx {
     s32 unk14;
     void *jobMgr;
     SuHost *host;
-    void *pageMgr;
+    SuListPage *pageMgr;
     SuDialogFlag *unk24;
     SuTable10 *table;
-    void *unk2C;
+    SuAskDialog *unk2C;
     SuKeyTable *keyTable;
     void *unk34;
     paf::PhXmList *list;
@@ -434,7 +461,7 @@ struct SuPageCtx {
     bool unk52;
     u8 pad53;
     void *unk54;
-    void *unk58;
+    s32 unk58;
     void *unk5C;
 
     s32 RefreshPreview(u8 flag);
@@ -470,11 +497,6 @@ struct SuPageWrap {
     SuPageOwner *owner;
 };
 
-struct SuListPage {
-    u8 pad0[0x38];
-    SuPageCtx *ctx;
-    void AddTimerWidget(paf::PhWidget *w, s32 a3);
-};
 }
 #endif
 

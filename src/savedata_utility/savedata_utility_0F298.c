@@ -186,7 +186,35 @@ void func_00016A44(s32 arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00016A78(Class_00025348 *o, s32 idx) {
+    s32 ret = func_0000F7E8(o, idx);
+    if (ret < 0) {
+        return ret;
+    }
+    VList::iterator it = o->list.begin();
+    for (; it != o->list.end(); it++) {
+        SuStateObj *item = (SuStateObj *) *it;
+        if (item->unk10 == idx) {
+            if (__builtin_expect(item != NULL, 0)) {
+                delete (UnkPolyObj *) item;
+            }
+            it = o->list.erase(it);
+            break;
+        }
+    }
+    for (it = o->list.begin(); it != o->list.end(); it++) {
+        SuStateObj *item = (SuStateObj *) *it;
+        ret = item->unk10;
+        if (ret > idx) {
+            func_00013458(item, ret - 1, 0);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
+#endif
 #endif
 
 #if FW_VERSION == 100

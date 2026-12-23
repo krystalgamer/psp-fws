@@ -1034,7 +1034,76 @@ void func_0002216C(paf::View *view) {
     view->SetEventHandler(D_00030204);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00012EB8);
+extern "C" {
+extern const char D_0002B240[], D_00018840[], D_00018848[], D_0002B4F8[];
+extern const char D_0002B484[], D_00018CF4[], D_0002ADF4[], D_0002B360[];
+extern const char D_0002B4B0[], D_0002B4C0[], D_0002B4D0[];
+void func_000104F4(paf::PhWidget *, paf::PhTimer *, int, void *);
+void func_00010714(paf::PhWidget *, paf::PhTimer *, int, void *);
+}
+/* set or clear both camera-update flags of a widget and apply them */
+static inline void SetCameraFlags(paf::PhWidget *w, bool on) {
+    w->unk1FE = on ? 1 : 0;
+    w->unk1FF = on ? 1 : 0;
+    w->UpdateCameras();
+}
+
+void func_00012EB8(void) {
+    if (D_0001A9EC == 0) {
+        D_000308BC->PageOpen(D_0002B240, 0, 0);
+        D_0001A9FC = 1;
+        paf::PhWidget *w1 = D_000308BC->FindWidget(D_00018840);
+        paf::PhWidget *w2 = D_000308BC->FindWidget(D_00018848);
+        if (w1 != 0) {
+            w1->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        }
+        if (w2 != 0) {
+            w2->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+            w2->vfunc6C(6, 9);
+        }
+        paf::PhWidget *w3 = D_000308BC->FindWidget(D_0002B4F8);
+        if (w3 != 0) {
+            w3->SetInterval(100, 1000.0f, func_000104F4, 0);
+            func_000104F4(w3, 0, 0, 0);
+        }
+        paf::PhWidget *w4 = D_000308BC->FindWidget(D_00018840);
+        if (w4 != 0) {
+            w4->SetInterval(100, 1000.0f, func_00010714, 0);
+            func_00010714(w4, 0, 0, 0);
+        }
+    } else {
+        D_0001A9FC = 0;
+    }
+    D_0001AA00 = 0;
+    D_000308BC->PageOpen(D_0002B484, 0, 0);
+    paf::PhWidget *w = D_000308BC->FindWidget(D_00018CF4);
+    if (w != 0) {
+        SetCameraFlags(w, false);
+    }
+    paf::PhWidget *w5 = D_000308BC->FindWidget(D_0002ADF4);
+    if (w5 != 0) {
+        w5->vfunc6C(6, 9);
+        SetCameraFlags(w5, false);
+    }
+    D_000308BC->PageOpen(D_0002B360, 0, 0);
+    w = D_000308BC->FindWidget(D_0002B360);
+    if (w != 0) {
+        w->SetVisible(1, 0.0f);
+    }
+    w = D_000308BC->FindWidget(D_0002B4B0);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+    }
+    w = D_000308BC->FindWidget(D_0002B4C0);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+    }
+    w = D_000308BC->FindWidget(D_0002B4D0);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+    }
+    func_00020E2C(0, 0.0f);
+}
 
 void func_000131F4(void) {
 
@@ -1048,7 +1117,6 @@ extern const char D_0002B528[], D_00018E7C[], D_0002B534[], D_00018EA0[];
 extern const char D_0002B544[], D_0002B558[], D_0002B584[];
 void func_00012E3C(void);
 void func_00012E88(void);
-void func_00012EB8(void);
 }
 void func_000131FC(paf::View *view) {
     D_000308B4 = view;

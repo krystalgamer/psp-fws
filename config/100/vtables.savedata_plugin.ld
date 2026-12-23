@@ -72,3 +72,4 @@ func_0000DA2C = _ZN10SuListPage14AddTimerWidgetEPN3paf8PhWidgetEi;
 func_000102C4 = _ZN8SuJobCtx5ResetEii;
 func_000126DC = _ZN8SuJobCtx10ClearItemsEi;
 func_000131FC = _ZN5VList6SpliceE15VListSpliceIterRS_S0_S0_j;
+_ZN10SdListE5545eraseE10SdIterE554 = func_0000C38C;

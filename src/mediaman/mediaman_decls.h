@@ -30,7 +30,8 @@ typedef struct {
 typedef struct {
     s32 insertCount;        /* 0x00 */
     s32 suspendCount;       /* 0x04 */
-    s32 slot[4][8];         /* 0x08: [0] insert/eject state, [1] suspend/resume state, [2]/[3] their gp */
+    s32 slotState[2][8];    /* 0x08: insert/eject, suspend/resume state */
+    u32 slotGp[2][8];       /* 0x48: their gp */
     u32 infoGp;             /* 0x88 */
     u32 powerOnOffGp;       /* 0x8C */
     u32 activateGp;         /* 0x90 */

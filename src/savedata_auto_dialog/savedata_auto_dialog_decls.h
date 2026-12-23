@@ -101,7 +101,7 @@ public:
     class iterator {
     public:
         iterator(VListNode *n) : node(n) {}
-        iterator(const iterator &o) : node(o.node) {}
+        ~iterator() {}
         bool operator!=(const iterator &o) const { return node != o.node; }
         iterator &operator++() {
             node = node->next;
@@ -277,12 +277,34 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00004210 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+    s32 size() const { return count; }
+    VArrElem &operator[](s32 i) { return data[i]; }
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FE30 is data (vptr = label - 8 + 8) */
 class Class_0001FE30 {
 public:
     Class_0001FE30(s32 arg1, s32 arg2);
     virtual ~Class_0001FE30();
-    u8 unk4[0x10];
+    Arr_00004210 unk4;
+    u8 pad10[4];
     s32 unk14;
     s32 unk18;
     s32 unk1C;
@@ -310,6 +332,7 @@ class Class_0001F988_2 : public Class_0001FE30 {
 public:
     Class_0001F988_2(s32 arg1, s32 arg2);
     virtual ~Class_0001F988_2();
+    virtual void vfunc_last();
 };
 #endif
 
@@ -817,25 +840,6 @@ struct Unk_func_00018204_0 {
     s32 unk4;
     s32 unk8;
 };
-
-#ifdef __cplusplus
-/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
-struct VArrElem {
-    s32 v;
-    ~VArrElem() {}
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00004210 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
 
 #ifdef __cplusplus
 /* the three array members of Class_0001FE50 (template instances; real classes unknown). Each has its own
@@ -1902,7 +1906,7 @@ s32 func_00007308(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(SuStateObj *arg0, s32 arg1);
 void func_0000757C(s32 arg0);
-void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj7C6C *obj);
 #if FW_VERSION < 282
 void func_00007824(SuStateObj *arg0, s32 arg1);
 #else
@@ -2202,6 +2206,7 @@ s32 func_0000F860(void);
 void func_0000F9C0(Class_00020098Ex *o);
 void func_0000FA24(s32 arg0, paf::PhWidget *arg1);
 void func_0000FA7C(s32 arg0, s32 arg1);
+s32 func_0000FAB0(Class_00020098Ex *o, s32 idx);
 s32 func_0000FBC8(Class_00020098Ex *o, s32 idx);
 void *func_0000FC80(Class_00020098Ex *o, s32 idx);
 s32 func_0000FD48(SuStateObj *arg0);
@@ -2766,4 +2771,8 @@ extern "C" void func_0000C1B0();
 struct SdMgrB084;
 extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
-extern "C" s32 func_0000AD8C(void);
+#if FW_VERSION == 100
+extern "C" s32 func_0000AD8C(struct SdMgrB084 *mgr, s32 job);
+#else
+s32 func_0000AD8C(void);
+#endif
