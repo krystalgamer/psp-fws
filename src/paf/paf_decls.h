@@ -8496,7 +8496,7 @@ M2C_UNK func_00001288(s32, s32);
 s32 func_00001358(s32, s32);
 #endif
 void func_00001614(struct Unk_D_001A4E1C *, void *, int);
-void func_00001BE0(void *arg0, void *arg1);
+void func_00001BE0(struct PafRbTree *arg0, struct PafRbTree *arg1);
 void func_00001DB4(void **arg0, void *arg1);
 void func_00001DE4(struct Unk_func_00001DE4_0 *arg0);
 void func_00001E34(struct Unk_func_00001E34_0 *arg0);
@@ -8506,7 +8506,7 @@ void func_00002000(void);
 #endif
 s32 func_0000202C(s32, s32);
 s32 func_000022F0(s32, s32, s32);
-void func_000024CC(void *arg0, void *arg1);
+void func_000024CC(struct PafRbTree *arg0, struct PafRbTree *arg1);
 PafRbNode *func_00002578(PafRbNode **root);
 s32 func_000025BC(s32, s32, s32);
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
@@ -8646,12 +8646,12 @@ void func_0000E344(PafRbNode **root, PafRbNode *node);
 void func_0000E384(PafRbNode **root, PafRbNode *node);
 void func_0000E3C4(PafRbNode **root, PafRbNode *node);
 void func_0000E404(PafRbNode **root, PafRbNode *node);
-void func_0000E9CC(void *arg0);
+void func_0000E9CC(struct PafAnimTimer *arg0);
 void func_0000E9D4(M2C_UNK **arg0);
 void func_0000E9E4(M2C_UNK **arg0);
 void func_0000EA0C(M2C_UNK **arg0);
 void func_0000EA1C(M2C_UNK **arg0);
-void func_0000EA20(void *arg0);
+void func_0000EA20(struct PafAnimTimer *arg0);
 void func_0000EA94(struct Unk_func_0000EA94_0 *arg0);
 s32 func_0000EAD4(void *arg0);
 void func_0000EB14(struct Unk_func_0000EB14_0 *arg0);
@@ -8673,7 +8673,7 @@ M2C_UNK func_000100A4(s32, void *);
 void func_000101EC(PafRbNode **root, PafRbNode *node);
 void func_0001022C(PafRbNode **root, PafRbNode *node);
 s32 func_00010364(s32 *arg0);
-s32 func_0001039C(void *arg0);
+s32 func_0001039C(struct PafMemHooks *arg0);
 s32 *func_000103D4(s32 arg0);
 #ifndef PAF_OWN_func_00010420
 s32 func_00010420(s32, s32, s32, s32, s32, s32);

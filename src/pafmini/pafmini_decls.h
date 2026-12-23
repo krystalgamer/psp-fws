@@ -6228,7 +6228,7 @@ M2C_UNK func_000016C0(s32, s32);
 s32 func_00001790(s32, s32);
 #endif
 void func_00001A4C(struct Unk_D_000E15A8 *, void *, int);
-void func_00001CE0(void *arg0, void *arg1);
+void func_00001CE0(struct PafRbTree *arg0, struct PafRbTree *arg1);
 void func_000021EC(void **arg0, void *arg1);
 void func_0000221C(struct Unk_func_0000221C_0 *arg0);
 void func_0000226C(struct Unk_func_0000226C_0 *arg0);
@@ -6241,7 +6241,7 @@ s32 func_00002464(s32, s32);
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_000024F0(void);
 #endif
-void func_000025CC(void *arg0, void *arg1);
+void func_000025CC(struct PafRbTree *arg0, struct PafRbTree *arg1);
 PafRbNode *func_00002678(PafRbNode **root);
 s32 func_000026BC(s32, s32, s32);
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
@@ -6310,12 +6310,12 @@ M2C_UNK func_0000ACD8(s32, M2C_UNK);
 s32 *func_0000ADB8(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0000ADD0(s32 arg0, s32 arg1);
 void **func_0000ADF0(void *, int *);
-void func_0000AE20(void *arg0);
-void func_0000AE78(void *arg0);
+void func_0000AE20(struct PafRbTree *arg0);
+void func_0000AE78(struct PafRbTree *arg0);
 void func_0000AED0(void);
-void func_0000AEFC(void *arg0);
+void func_0000AEFC(struct PafRbTree *arg0);
 void func_0000AF54(void);
-void func_0000AF80(void *arg0);
+void func_0000AF80(struct PafRbTree *arg0);
 #ifdef __cplusplus
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 M2C_UNK func_0000AFD8(...);
@@ -6324,7 +6324,7 @@ M2C_UNK func_0000AFD8(...);
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B004(void *arg0);
 #endif
-void func_0000B024(void *arg0);
+void func_0000B024(struct PafRbTree *arg0);
 s32 func_0000B050(M2C_UNK, M2C_UNK);
 int func_0000B0CC(int arg0, int arg1);
 #ifdef __cplusplus
@@ -6398,8 +6398,8 @@ void func_0000DDF4(s32 arg0, s32 arg1);
 s32 *func_0000DE38(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_0000DE70(M2C_UNK, M2C_UNK);
 M2C_UNK func_0000E138(s32, void *);
-void func_0000E2E8(void *arg0);
-void func_0000E33C(void *arg0);
+void func_0000E2E8(struct PafAnimTimer *arg0);
+void func_0000E33C(struct PafAnimTimer *arg0);
 s32 func_0000E74C(s32, s32);
 void func_0000E794(void *arg0, void *arg1);
 void func_0000E7B0(void *arg0);

@@ -115,12 +115,12 @@ s32 func_00010364(s32 *arg0) {
     return var_v0;
 }
 
-s32 func_0001039C(void *arg0) {
-    ((struct PafMemHooks *) &D_00138F34)->f[0] = ((struct PafMemHooks *) arg0)->f[0];
-    ((struct PafMemHooks *) &D_00138F34)->f[1] = ((struct PafMemHooks *) arg0)->f[1];
-    ((struct PafMemHooks *) &D_00138F34)->f[2] = ((struct PafMemHooks *) arg0)->f[2];
-    ((struct PafMemHooks *) &D_00138F34)->f[3] = ((struct PafMemHooks *) arg0)->f[3];
-    ((struct PafMemHooks *) &D_00138F34)->f[4] = ((struct PafMemHooks *) arg0)->f[4];
+s32 func_0001039C(struct PafMemHooks *arg0) {
+    ((struct PafMemHooks *) &D_00138F34)->f[0] = arg0->f[0];
+    ((struct PafMemHooks *) &D_00138F34)->f[1] = arg0->f[1];
+    ((struct PafMemHooks *) &D_00138F34)->f[2] = arg0->f[2];
+    ((struct PafMemHooks *) &D_00138F34)->f[3] = arg0->f[3];
+    ((struct PafMemHooks *) &D_00138F34)->f[4] = arg0->f[4];
     return 0;
 }
 
