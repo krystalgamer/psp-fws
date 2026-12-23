@@ -67,11 +67,11 @@ void func_00005DE8(s32 arg0) {
     s32 o;
     s32 a;
 
-    func_0000A2F4((SuStateObj *)(*(void **) (D_00020A20 + 0x14)), (paf::PhWidget *) arg0, (s32) func_00001B9C, D_00020A20);
-    ((void (*)(s32, s32, s32)) func_00010930)(D_00020A20, arg0, D_00020A20);
-    func_00009204(*(s32 *) (D_00020A20 + 0x28));
-    o = *(s32 *) (D_00020A20 + 0x1C);
-    a = *(s32 *) (D_00020A20 + 0x24);
+    func_0000A2F4((SuStateObj *) D_00020A20->unk14, (paf::PhWidget *) arg0, (s32) func_00001B9C, (s32) D_00020A20);
+    ((void (*)(void *, s32, void *)) func_00010930)(D_00020A20, arg0, D_00020A20);
+    func_00009204((s32) D_00020A20->table);
+    o = (s32) D_00020A20->host;
+    a = (s32) D_00020A20->unk24;
     func_00008D54(a, arg0, (*(s32 (**)(s32)) (*(s32 *) o + 0x30))(o));
 }
 
@@ -262,17 +262,17 @@ extern const float D_0001FB60;
 struct SdXm6360 { u8 pad0[0x20]; void *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
 
 extern "C" void func_00006360(paf::PhWidget *w) {
-    SdXm6360 *o = (SdXm6360 *) D_00020A20;
+    SuPageCtx *o = D_00020A20;
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
-    void *t = o->unk20;
-    o->unk38 = l;
+    void *t = o->pageMgr;
+    o->list = l;
     func_0000F76C((SuStateObj *)(t), l->unk334);
-    o->unk38->SetItemType(7, 0xFFFF);
-    o->unk38->SetItemNum(0);
-    paf::PhXmList *y = o->unk38;
+    o->list->SetItemType(7, 0xFFFF);
+    o->list->SetItemNum(0);
+    paf::PhXmList *y = o->list;
     y->vfunc54(1, 0.0f);
     y->KillTimerCB(0x1000003);
-    paf::PhXmList *z = o->unk38;
+    paf::PhXmList *z = o->list;
     z->ShowFade(D_0001FB60, 1, 0);
 }
 
@@ -283,26 +283,26 @@ extern "C" char D_0001FB30[], D_0001FB40[], D_0001FB50[];
 extern "C" s32 func_0000F868(void *list, s32 id, void *tbl);
 
 extern "C" void func_0000642C(void *arg0, SdItem642C *item) {
-    Sd642C *o = (Sd642C *) D_00020A20;
+    SuPageCtx *o = D_00020A20;
     if (func_00001870(o) == 2) return;
-    if (func_000092F0((SuStateObj *)(o->unk28)) > 0) {
-        o->unk38->SetStyle(item->id << 16, 0x19, 0);
+    if (func_000092F0((SuStateObj *)(o->table)) > 0) {
+        o->list->SetStyle(item->id << 16, 0x19, 0);
         {
-            paf::PhWidget *l = o->unk38;
-            l->SetTexture(o->unk1C->GetView()->GetTexture(D_0001FB30), item->id << 16);
+            paf::PhWidget *l = o->list;
+            l->SetTexture(o->host->GetView24()->GetTexture(D_0001FB30), item->id << 16);
         }
-        o->unk38->SetStyle((item->id << 16) | 7, 0x19, 0);
+        o->list->SetStyle((item->id << 16) | 7, 0x19, 0);
         {
-            paf::PhWidget *l = o->unk38;
-            l->SetTexture(o->unk1C->GetView()->GetTexture(D_0001FB40), (item->id << 16) | 7);
+            paf::PhWidget *l = o->list;
+            l->SetTexture(o->host->GetView24()->GetTexture(D_0001FB40), (item->id << 16) | 7);
         }
-        o->unk38->SetStyle((item->id << 16) | 0xE, 0x19, 0);
+        o->list->SetStyle((item->id << 16) | 0xE, 0x19, 0);
         {
-            paf::PhWidget *l = o->unk38;
-            l->SetTexture(o->unk1C->GetView()->GetTexture(D_0001FB50), (item->id << 16) | 0xE);
+            paf::PhWidget *l = o->list;
+            l->SetTexture(o->host->GetView24()->GetTexture(D_0001FB50), (item->id << 16) | 0xE);
         }
     }
-    func_0000F868(o->unk20, item->id, o->unk28);
+    func_0000F868(o->pageMgr, item->id, o->table);
 }
 
 void func_0000456C(M2C_UNK arg0) {
@@ -594,7 +594,7 @@ s32 func_00007034(SuPageCtx *self)
     if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
         n = func_00008E80((SuStateObj *)x);
     }
-    func_000056A8(self->pageMgr);
+    ((SuPageCtx *)self->pageMgr)->InitNewEntry();
     if (n > 0) {
         idx = self->list->unk334;
         if (n < idx) {

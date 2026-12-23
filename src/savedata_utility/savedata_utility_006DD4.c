@@ -316,7 +316,7 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 extern const char D_00024DB4[];
 extern const char D_00024DC4[];
-extern "C" void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+extern "C" void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 
 struct Sub1C_4E20 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
@@ -543,9 +543,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A720);
 #endif
 
 #if FW_VERSION == 100
-void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
-    if (o != 0) {
+void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
+    if (obj != 0) {
         if (obj->unk51 == 0) {
             Class_00025348 *l = ((Class_00025348 *)obj->pageMgr);
             s32 idx = -1;
@@ -574,7 +573,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
                     }
                 }
             }
-            func_0000A940(w, o, 1);
+            func_0000A940(w, obj, 1);
             w->KillTimerCB(0xC9);
         } else {
             w->KillTimerCB(0xC9);

@@ -78,15 +78,14 @@ struct VMapIterDef {
     inline VMapIterDef(VMapNode *n) : node(n) {}
     inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
 };
-extern "C" u8 *func_000183F0(u8 *self_, s32 *key) {
-    VMap *self = (VMap *) self_;
+u8 *VMap::FindOrInsert(s32 *key) {
     VMapIterDef it;
-    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, self, key);
+    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
     VMapIter end(0);
     if (it.node == end.node) {
         VMapPair kv;
         kv.key = *key;
-        VMapInsertResult res = self->Insert(kv);
+        VMapInsertResult res = this->Insert(kv);
         return (u8 *) res.it.node + 0x10;
     }
     return (u8 *) it.node + 0x10;

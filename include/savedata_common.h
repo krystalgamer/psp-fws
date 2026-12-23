@@ -413,6 +413,10 @@ struct SuPageCtx {
     void *unk54;
     void *unk58;
     void *unk5C;
+
+    s32 RefreshPreview(u8 flag);
+    s32 InitNewEntry();
+    void UpdateSelection();
 };
 
 struct SuPageOwner {

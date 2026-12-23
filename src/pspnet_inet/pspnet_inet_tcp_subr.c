@@ -495,7 +495,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_respond);
 #endif
 
 #if FW_VERSION < 201
-struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
+struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp) {
     struct tcpcb *tp;
 
     switch (family) {
@@ -531,7 +531,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->t_flags |= 0x1000; /* TF_CANT_TXSACK */
     switch (family) {
     case AF_INET:
-        tp->t_inpcb = (struct inpcb *)aux;
+        tp->t_inpcb = inp;
         tp->t_mtudisc = ip_mtudisc;
         break;
     }
@@ -547,7 +547,6 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->snd_cwnd = 65535 << 14;
     tp->snd_ssthresh = 65535 << 14;
     if (family == AF_INET) {
-        struct inpcb *inp = (struct inpcb *)aux;
         inp->inp_ip.ip_ttl = D_0002E7B0;
         inp->inp_ppcb = tp;
     }
@@ -556,7 +555,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
 #endif
 
 #if FW_VERSION == 201
-struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
+struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp) {
     struct tcpcb *tp;
 
     switch (family) {
@@ -592,7 +591,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->t_flags |= 0x1000; /* TF_CANT_TXSACK */
     switch (family) {
     case AF_INET:
-        tp->t_inpcb = (struct inpcb *)aux;
+        tp->t_inpcb = inp;
         tp->t_mtudisc = ip_mtudisc;
         break;
     }
@@ -608,7 +607,6 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->snd_cwnd = 65535 << 14;
     tp->snd_ssthresh = 65535 << 14;
     if (family == AF_INET) {
-        struct inpcb *inp = (struct inpcb *)aux;
         inp->inp_ip.ip_ttl = D_0002C240;
         inp->inp_ppcb = tp;
     }
@@ -617,7 +615,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
+struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp) {
     struct tcpcb *tp;
 
     switch (family) {
@@ -653,7 +651,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->t_flags |= 0x1000; /* TF_CANT_TXSACK */
     switch (family) {
     case AF_INET:
-        tp->t_inpcb = (struct inpcb *)aux;
+        tp->t_inpcb = inp;
         tp->t_mtudisc = ip_mtudisc;
         break;
     }
@@ -669,7 +667,6 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->snd_cwnd = 65535 << 14;
     tp->snd_ssthresh = 65535 << 14;
     if (family == AF_INET) {
-        struct inpcb *inp = (struct inpcb *)aux;
         inp->inp_ip.ip_ttl = D_0002C240;
         inp->inp_ppcb = tp;
     }
@@ -678,7 +675,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
 #endif
 
 #if FW_VERSION >= 282
-struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
+struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp) {
     struct tcpcb *tp;
 
     switch (family) {
@@ -714,7 +711,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->t_flags |= 0x1000; /* TF_CANT_TXSACK */
     switch (family) {
     case AF_INET:
-        tp->t_inpcb = (struct inpcb *)aux;
+        tp->t_inpcb = inp;
         tp->t_mtudisc = ip_mtudisc;
         break;
     }
@@ -730,7 +727,6 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     tp->snd_cwnd = 65535 << 14;
     tp->snd_ssthresh = 65535 << 14;
     if (family == AF_INET) {
-        struct inpcb *inp = (struct inpcb *)aux;
         inp->inp_ip.ip_ttl = D_0002C1F0;
         inp->inp_ppcb = tp;
     }
@@ -2507,7 +2503,7 @@ s32 tcp_attach(struct socket *so) {
         return (error);
     inp = (struct inpcb *)so->so_pcb;
     if (inp)
-        tp = tcp_newtcpcb(family, (void *)inp);
+        tp = tcp_newtcpcb(family, inp);
     else
         tp = NULL;
     if (tp == 0) {
@@ -2737,7 +2733,7 @@ void sppp_flush(struct sppp *sp) {
     struct mbuf *m;
 
     for (;;) {
-        IF_DEQUEUE(&sp->pp_fastq, m);
+        IF_DEQUEUE(&sp->pp_if.if_snd, m);
         if (m == NULL) {
             break;
         }
@@ -2759,7 +2755,7 @@ struct mbuf *sppp_dequeue(struct sppp *sp) {
     s = _sce_pspnet_spllock();
     IF_DEQUEUE(&sp->pp_cpq, m);
     if (m == NULL && sppp_ncp_check(sp)) {
-        IF_DEQUEUE(&sp->pp_fastq, m);
+        IF_DEQUEUE(&sp->pp_if.if_snd, m);
     }
     _sce_pspnet_splunlock(s);
     return m;
@@ -2827,7 +2823,7 @@ s32 func_000253FC(struct ifnet *ifp, u32 cmd, void *data) {
 
 #if FW_VERSION == 100
 void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void *data) {
-    struct ifnet *ifp = (struct ifnet *)sp;
+    struct ifnet *ifp = &sp->pp_if;
     struct mbuf *m;
     char *p;
     u32 hlen;
@@ -2872,7 +2868,7 @@ void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void 
         func_0002C9B8(data, p, len);
     }
     if (sp->pp_cpq.ifq_len >= sp->pp_cpq.ifq_maxlen) {
-        sp->pp_fastq.ifq_drops++;
+        sp->pp_if.if_snd.ifq_drops++;
         sceNetMFreem(m);
         ifp->if_data.ifi_oerrors++;
         return;
@@ -2932,7 +2928,7 @@ struct lcp_hdr_27304 {
 } __attribute__((packed));
 
 void func_00027304(const struct cp *cp, struct sppp *sp, struct mbuf *m) {
-    struct ifnet *ifp = (struct ifnet *)sp;
+    struct ifnet *ifp = &sp->pp_if;
     struct lcp_hdr_27304 *h;
     int len = m->m_pkthdr.len;
     int rv;
@@ -3670,7 +3666,7 @@ union mbuf_pkthdr_auth {
 #define MPKTHDR_AUTH(m) (((union mbuf_pkthdr_auth *)&(m)->m_pkthdr)->pkthdr)
 
 void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ...) {
-    struct ifnet *ifp = (struct ifnet *)sp;
+    struct ifnet *ifp = &sp->pp_if;
     struct mbuf *m;
     u8 *p;
     u8 *lenp;
@@ -3730,7 +3726,7 @@ void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ..
     memcpy(lenp, &nlen, 2);
 
     if (sp->pp_cpq.ifq_len >= sp->pp_cpq.ifq_maxlen) {
-        sp->pp_fastq.ifq_drops++;
+        sp->pp_if.if_snd.ifq_drops++;
         sceNetMFreem(m);
         ifp->if_data.ifi_oerrors++;
         return;
@@ -3754,7 +3750,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026FF4);
 
 void func_00027260(void *dummy) {
     struct sppp *sp = dummy;
-    struct ifnet *ifp = (struct ifnet *)sp;
+    struct ifnet *ifp = &sp->pp_if;
     struct mbuf *m;
     s32 s;
 
@@ -4482,7 +4478,7 @@ void sppp_ipcp_RCN_rej(struct sppp *sp, u8 *h, s32 len) {
 }
 
 void sppp_ipcp_tlu(struct sppp *sp) {
-    struct ifnet *ifp = (struct ifnet *)sp;
+    struct ifnet *ifp = &sp->pp_if;
 
     sp->unk174 = 2;
     sp->ipcp_flags |= 0x10;
@@ -5098,7 +5094,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029B94);
 s32 func_0002B640(const char *ethname) {
     static const char name[] = "pppoe0";
     struct pppoe_softc *sc = &D_0002C628;
-    struct ifnet *ifp = (struct ifnet *)sc;
+    struct ifnet *ifp = &sc->sc_sppp.pp_if;
 
     D_0002C600.ifq_head = NULL;
     D_0002C600.ifq_tail = NULL;
@@ -5139,7 +5135,7 @@ s32 func_0002B640(const char *ethname) {
 s32 func_0002B640(const char *ethname) {
     static const char name[] = "pppoe0";
     struct pppoe_softc *sc = &D_0002C628;
-    struct ifnet *ifp = (struct ifnet *)sc;
+    struct ifnet *ifp = &sc->sc_sppp.pp_if;
 
     D_0002C600.ifq_head = NULL;
     D_0002C600.ifq_tail = NULL;
