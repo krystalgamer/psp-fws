@@ -328,6 +328,7 @@ struct OskSub {
     paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
     void *cbArg;                            /* +0x1414 */
     void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
+    void UpdateCandidates();
 };
 typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
 #endif
@@ -1171,9 +1172,6 @@ s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
 VWStr *func_000088B0(VWStr *s, u32 pos, u32 n);
 void func_000089A4(OskSub *s);
-#ifdef __cplusplus
-void func_00008AE0(OskSub *s);
-#endif
 #ifdef __cplusplus
 s32 func_00008D44(OskEdit *o);
 #endif
