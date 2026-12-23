@@ -575,7 +575,19 @@ void *mymemset(void *dst, u8 c, s32 n) {
     return dst;
 }
 
-INCLUDE_ASM("nonmatchings/interruptman_A54", IntrDisableLevels);
+void IntrDisableLevels(s32 intrNum) {
+    u64 m = 1;
+    s32 i;
+    m <<= intrNum;
+    m = ~m;
+    for (i = 0; i < 4; i++) {
+        union { u64 v; u32 w[2]; } cur;
+        volatile u32 *p = (volatile u32 *)&g_intrInfo.levelMasks[i];
+        cur.v = g_intrInfo.levelMasks[i] & m;
+        p[1] = cur.w[1];
+        p[0] = cur.w[0];
+    }
+}
 
 #if FW_VERSION == 100
 void IntrEnableLevels(s32 intrNum) {
@@ -602,7 +614,21 @@ INCLUDE_ASM("nonmatchings/interruptman_A54", IntrEnableLevels);
 
 INCLUDE_ASM("nonmatchings/interruptman_A54", IntrIsEnabled);
 
-INCLUDE_ASM("nonmatchings/interruptman_A54", IntrDisableAll);
+void IntrDisableAll(s32 intrNum) {
+    u64 m = 1;
+    s32 i;
+    m <<= intrNum;
+    m = ~m;
+    for (i = 0; i < 12; i++) {
+        union { u64 v; u32 w[2]; } cur;
+        volatile u32 *p = (volatile u32 *)&g_intrInfo.levelMasks[i];
+        cur.v = g_intrInfo.levelMasks[i] & m;
+        p[1] = cur.w[1];
+        p[0] = cur.w[0];
+    }
+    m &= func_00003970();
+    func_00003980(m);
+}
 
 void IntrUpdateMask(void) {
     s32 isIntr = sceKernelIsIntrContext();
