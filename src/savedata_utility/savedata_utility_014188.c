@@ -292,7 +292,6 @@ s32 func_0001492C(void *arg0) {
 }
 
 #if FW_VERSION == 100
-namespace {
 struct SdReadObj {
     void *m0;
     s32 m4;
@@ -300,7 +299,10 @@ struct SdReadObj {
     char dir[0xE0];
     char name[0xE];
     u16 openFlags;
+    s32 ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5);
+    s32 WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg);
 };
+namespace {
 struct SdIoStat {
     u32 w0, w4;
     s64 size;
@@ -313,7 +315,8 @@ extern "C" s32 sceSdCreateList(void *, s32, s32, void *, s32);
 extern "C" s32 sceSdCleanList(void *);
 extern "C" s32 func_00014C34(s32, u8 *, u32, void *, void *, s32 (*)(void *, f32), void *);
 
-extern "C" s32 func_00014940(SdReadObj *self, const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+    SdReadObj *self = this;
     s32 fd = -1;
     if (self == 0) return (s32)0x80082002;
     if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
@@ -452,7 +455,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014C34);
 extern "C" s32 func_00015064(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
 extern "C" s32 func_0001523C(struct SfoCtx14188 *a0, const char *entry);
 
-extern "C" s32 func_00014E0C(SdReadObj *self, const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
+s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
+    SdReadObj *self = this;
     char path[0x100];
     u8 mac[0x10];
     u8 entry[0x20];

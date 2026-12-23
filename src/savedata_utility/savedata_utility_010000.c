@@ -175,12 +175,14 @@ struct C10654 {
     void *cb[4];
     void *f4C;
     u8 f50;
+    s32 Init(s32 arg1, s32 arg2);
 };
 extern const char D_0001FCF0[];
 extern "C" s32 func_000108E8(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 
-extern "C" s32 func_00010654(C10654 *self, s32 arg1, s32 arg2) {
+s32 C10654::Init(s32 arg1, s32 arg2) {
+    C10654 *self = this;
     self->f04.Assign(D_0001FCF0);
     self->f38 = 0;
     self->f20 = 0;

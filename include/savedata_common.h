@@ -149,6 +149,10 @@ typedef struct SdPreviewLoader {
     void *tex;
     s32 unk24;
     void (*cb28)(void *, void *);
+#ifdef __cplusplus
+    void Start(struct SuPageCtx *p, void *q, s32 idx);
+    s32 CalcDirSize(s32 b, s32 x, s32 c);
+#endif
 } SdPreviewLoader;
 
 typedef struct SuEntryTable {
