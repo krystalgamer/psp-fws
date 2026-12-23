@@ -43,7 +43,7 @@ s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 PhMapInsertResult func_000179C8(PhIntMap *m, const void *kv) {
     bool inserted;
-    PhMapIt it = func_0002CF10(m, kv, &inserted);
+    PhMapIt it = func_0002CF10((RbTree_2CF10 *)m, kv, &inserted);
 
     return PhMapInsertResult(it, inserted);
 }
@@ -100,8 +100,7 @@ struct RbTree100;
 struct RbTreeNode100;
 extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
 
-extern "C" PhIntMapNode *func_0002CF10(PhIntMap *tree_, const void *kv_, bool *inserted) {
-    RbTree_2CF10 *tree = (RbTree_2CF10 *) tree_;
+extern "C" PhIntMapNode *func_0002CF10(RbTree_2CF10 *tree, const void *kv_, bool *inserted) {
     const RbPair_2CF10 &kv = *(const RbPair_2CF10 *) kv_;
     RbNode_2CF10 *parent = 0;
     s32 dir = 0;

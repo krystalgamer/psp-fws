@@ -2077,7 +2077,11 @@ void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006220(paf::PhWidget *w, NetconfListItem *item);
 void func_0000629C(paf::PhWidget *w, NetconfListItem *item);
 void func_00006318(void **arg0);
+#if FW_VERSION == 100
+void func_00006434(paf::PhWidget *arg0, s32 arg1);
+#else
 void func_00006434(s32 arg0, s32 arg1);
+#endif
 void func_00006458(void);
 void func_00006478(void);
 #ifdef __cplusplus
@@ -2085,7 +2089,7 @@ void func_0000647C(paf::PhWidget *root);
 #endif
 void func_00006480(void);
 s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a);
-s32 func_00006538(s32 w, s32 v, s32 a);
+s32 func_00006538(paf::PhWidget *w, s32 v, s32 a);
 void func_0000653C(paf::PhWidget *w);
 s32 func_000065A0(s32, s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
@@ -2124,7 +2128,7 @@ void func_00006BA4(paf::PhWidget *root);
 #endif
 void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006D20(s32 arg0, NcVec *arg1);
-void func_00006D54(s32 arg0);
+void func_00006D54(paf::PhWidget *arg0);
 void func_00006D54_v201(s8 arg0);
 u8 func_00006D60(void);
 M2C_UNK func_00006D90(s32, void *, M2C_UNK);

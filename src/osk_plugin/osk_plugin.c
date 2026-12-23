@@ -4863,7 +4863,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A064);
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_000079F0(OskInputBox *obj, s32 arg1) {
-    scePaf_D1EE972C(obj->text, arg1, 0, ((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength()));
+    scePaf_D1EE972C(obj->text, arg1, 0, ((s32) obj->text->GetTextLength()));
 }
 #endif
 
@@ -4873,7 +4873,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000079F0);
 
 #if FW_VERSION >= 282
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1) {
-    scePaf_D1EE972C(arg0->unk41C, arg1, 0, ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength()));
+    scePaf_D1EE972C(arg0->unk41C, arg1, 0, ((s32) arg0->unk41C->GetTextLength()));
 }
 #endif
 
@@ -4987,7 +4987,7 @@ s32 func_0000AA0C(OskInputBox *arg0) {
     if (temp_v0 == 0) {
 
     } else if (func_00009FF0((s32) arg0, temp_v0 - 1) == 0) {
-        ((paf::PhText *) (arg0->text))->paf::PhText::EraseText((unsigned int) (arg0->textLen - 1), 1);
+        arg0->text->EraseText((unsigned int) (arg0->textLen - 1), 1);
         temp_v1 = arg0->textLen;
         temp_v0_2 = arg0->curPos;
         if (temp_v0_2 >= temp_v1) {
@@ -4998,9 +4998,9 @@ s32 func_0000AA0C(OskInputBox *arg0) {
             arg0->unk488 = (s32) (temp_v0_3 - 1);
         }
         arg0->textLen = (s32) (temp_v1 - 1);
-        ((paf::PhText *) (arg0->text))->paf::PhText::SetCurrentPos((unsigned int) (arg0->curPos));
-        ((paf::PhText *) (arg0->text))->paf::PhText::EnsureVisible();
-        arg0->curPos = ((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetCurrentPos());
+        arg0->text->SetCurrentPos((unsigned int) (arg0->curPos));
+        arg0->text->EnsureVisible();
+        arg0->curPos = ((s32) arg0->text->GetCurrentPos());
         func_0000AD68((s32) arg0, arg0->unk470);
     }
     return 1;
@@ -5024,10 +5024,10 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
     } else {
         if (arg0->unk41C == 0) {
-            arg0->unk41C = ((s32) ((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
+            arg0->unk41C = (paf::PhText *)(((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
         }
         if (arg0->unk410 == 0) {
-            arg0->unk410 = ((s32) ((paf::View *) (arg0->unk418))->paf::View::FindWidget((char const*) (&D_00012228)));
+            arg0->unk410 = (paf::PhWidget *)(arg0->unk418->FindWidget((char const*) (&D_00012228)));
         }
         if ((arg0->unk41C != 0) && (arg0->unk410 != 0)) {
             if (arg0->unk470 == 1) {
@@ -5054,10 +5054,10 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
     } else {
         if (arg0->unk41C == 0) {
-            arg0->unk41C = ((s32) ((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
+            arg0->unk41C = (paf::PhText *)(((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
         }
         if (arg0->unk410 == 0) {
-            arg0->unk410 = ((s32) ((paf::View *) (arg0->unk418))->paf::View::FindWidget((char const*) (&D_00012228)));
+            arg0->unk410 = (paf::PhWidget *)(arg0->unk418->FindWidget((char const*) (&D_00012228)));
         }
         if ((arg0->unk41C != 0) && (arg0->unk410 != 0)) {
             if (arg0->unk470 == 1) {
@@ -5122,8 +5122,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008408);
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_00008588(OskInputBox *arg0) {
-    ((paf::PhText *) (arg0->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetTextLength())));
-    ((paf::PhText *) (arg0->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetTextLength())));
+    arg0->text->RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) arg0->text->GetTextLength())));
+    arg0->text->RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) arg0->text->GetTextLength())));
 }
 #endif
 
@@ -5133,7 +5133,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008588);
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_000085E0(OskInputBox *arg0) {
-    ((paf::PhText *) (arg0->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetTextLength())));
+    arg0->text->EraseText(0, (unsigned int) (((s32) arg0->text->GetTextLength())));
 }
 #endif
 
@@ -5145,8 +5145,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000085E0);
 s32 func_00008618(OskInputBox *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = ((s32) ((paf::PhText *) (arg0->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
-    ((paf::PhText *) (arg0->text))->paf::PhText::EnsureVisible();
+    temp_s1 = ((s32) arg0->text->SetCurrentPos((unsigned int) (arg1)));
+    arg0->text->EnsureVisible();
     return temp_s1;
 }
 #endif
@@ -5167,19 +5167,19 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008658);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AD68);
 
 void func_0000AEF8(struct Unk_func_0000AEF8_0 *arg0) {
-    ((paf::PhText *) (arg0->unk41C))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength())));
-    ((paf::PhText *) (arg0->unk41C))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength())));
+    arg0->unk41C->RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) arg0->unk41C->GetTextLength())));
+    arg0->unk41C->RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) arg0->unk41C->GetTextLength())));
 }
 
 void func_0000AF50(struct Unk_func_0000AF50_0 *arg0) {
-    ((paf::PhText *) (arg0->unk41C))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength())));
+    arg0->unk41C->EraseText(0, (unsigned int) (((s32) arg0->unk41C->GetTextLength())));
 }
 
 s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
-    ((paf::PhText *) (arg0->unk41C))->paf::PhText::EnsureVisible();
+    temp_s1 = ((s32) arg0->unk41C->SetCurrentPos((unsigned int) (arg1)));
+    arg0->unk41C->EnsureVisible();
     return temp_s1;
 }
 

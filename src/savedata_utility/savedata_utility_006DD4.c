@@ -400,8 +400,7 @@ struct WStr4E20 {
     }
 };
 
-extern "C" void func_00004E20(paf::PhWidget *w, void *o_v) {
-    Obj4E20 *o = (Obj4E20 *)o_v;
+extern "C" void func_00004E20(paf::PhWidget *w, Obj4E20 *o) {
     if (o == 0) {
         return;
     }
@@ -534,7 +533,7 @@ void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o) 
             return;
         }
         if (func_0000BA10((SuStateObj *)(item2)) != 0 && func_0000BA10((SuStateObj *)(item)) != 0) {
-            func_00004E20(w, o);
+            func_00004E20(w, (Obj4E20 *)o);
             w->KillTimerCB(0xCA);
         }
     }
@@ -1028,25 +1027,25 @@ extern "C" s32 func_00005E90(u8 *o, s32 fd, s32 c, s32 d, s32 e) {
     ((SuIoJob *)o)->unk7C = ret;
     ((SuIoJob *)o)->unk34 = func_0001492C((void *) fd);
     func_000186CC(fd, o + 0x80);
-    r = func_0001B948(c, o + 0x584, 0);
+    r = func_0001B948(c, (SuStateObj *)(o + 0x584), 0);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, o + 0x594, 1);
+    r = func_0001B948(c, (SuStateObj *)(o + 0x594), 1);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, o + 0x5A4, 2);
+    r = func_0001B948(c, (SuStateObj *)(o + 0x5A4), 2);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, o + 0x5B4, 3);
+    r = func_0001B948(c, (SuStateObj *)(o + 0x5B4), 3);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
@@ -1154,19 +1153,19 @@ s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask) {
     s32 total = 0;
     n = 0;
     *mask = 0;
-    if (func_000064D0(a, obj + 0x584, 0, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x584), 0, d, &n) == 0) {
         *mask |= 1;
         total = n;
     }
-    if (func_000064D0(a, obj + 0x594, 1, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x594), 1, d, &n) == 0) {
         *mask |= 2;
         total += n;
     }
-    if (func_000064D0(a, obj + 0x5A4, 2, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x5A4), 2, d, &n) == 0) {
         *mask |= 4;
         total += n;
     }
-    if (func_000064D0(a, obj + 0x5B4, 3, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x5B4), 3, d, &n) == 0) {
         *mask |= 8;
         total += n;
     }
@@ -1217,8 +1216,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000641C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out) {
-    SuStateObj *obj = (SuStateObj *)b;
+s32 func_000064D0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out) {
     s32 tmp = 0;
     u32 q = 0;
     s32 r;
@@ -1230,7 +1228,7 @@ s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out) {
     if (tmp != 0) {
         q = (tmp + d - 1) / d;
     }
-    r = func_000063D4(a, (SuStateObj *)(b), d);
+    r = func_000063D4(a, obj, d);
     if (r == 0) {
         return -1;
     }
@@ -1991,7 +1989,7 @@ s32 func_0000C0F8(SuC0F8Obj *obj, M2C_UNK arg1, s32 arg2) {
     if (r < 0) {
         func_0000B978((SuStateObj *)(it.node->value), 0x10);
     } else {
-        func_0000C7B0(obj->unk38, it.node->value);
+        func_0000C7B0((SuC7B0Self *)obj->unk38, (SuC7B0Item *)it.node->value);
         func_0000B978((SuStateObj *)(it.node->value), 8);
     }
     SuC0F8Item *item = (SuC0F8Item *)it.node->value;
@@ -2144,7 +2142,7 @@ s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
-        func_0000C7B0(obj->unk38, item);
+        func_0000C7B0((SuC7B0Self *)obj->unk38, (SuC7B0Item *)item);
         func_0000B978((SuStateObj *)(item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
@@ -2213,9 +2211,7 @@ extern "C" {
 s32 func_0000C868(void *, void *, s32, s32);
 }
 
-extern "C" void func_0000C7B0(void *self_v, void *item_v) {
-    SuC7B0Self *self = (SuC7B0Self *)self_v;
-    SuC7B0Item *item = (SuC7B0Item *)item_v;
+extern "C" void func_0000C7B0(SuC7B0Self *self, SuC7B0Item *item) {
     SuC7B0Buf *p = item->unk1C;
     if (func_000159B8((SdSaveEntry *)p) != 0) {
         SuC7B0Buf *buf = item->unk1C;
@@ -3320,10 +3316,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000912C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009188);
 
-s32 func_000091D4(const char *a0, const char *b0)
+s32 func_000091D4(const u16 *p, const u16 *q)
 {
-    const u16 *p = (const u16 *) a0;
-    const u16 *q = (const u16 *) b0;
     u32 a;
     u32 b;
 

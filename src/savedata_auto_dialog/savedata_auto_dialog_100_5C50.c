@@ -318,7 +318,7 @@ void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
         if (arg1_->code != -1) {
             if (temp_s0->state >= 3) {
                 func_0000C6BC(temp_s0->widgetMap, arg0->unk1CC);
-                func_0000C82C(temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
+                func_0000C82C((ObjC82C *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
                 temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
                 func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
@@ -351,7 +351,7 @@ go:
         }
     }
     func_00003328((paf::PhHandler *)(a));
-    func_000082F8(g, func_00001870(g));
+    func_000082F8((Obj82F8 *)g, func_00001870(g));
 }
 
 s32 func_000067C8(void *self) {
@@ -438,7 +438,7 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     }
     paf::PhXmList *l = o->unk38;
     Class_00020098Ex *t = (Class_00020098Ex *) o->unk20;
-    func_00002888(o, func_0000FC80(t, l->itemCount != 0 ? l->curIndex : -1));
+    func_00002888((SuPageCtx *)o, (SdPreviewLoader *)func_0000FC80(t, l->itemCount != 0 ? l->curIndex : -1));
     paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
     if (page != 0) {
         page->KillTimerCB(0xCA);

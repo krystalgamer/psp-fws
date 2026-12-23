@@ -80,7 +80,7 @@ s32 func_000095E4(SuStateObj *arg0) {
 }
 
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
-    return (func_00017FD4(arg0->unk04, arg1, 2) > 0) - 1;
+    return (func_00017FD4(arg0->unk04, (SuStateObj *)arg1, 2) > 0) - 1;
 }
 
 struct Sd0B124 {

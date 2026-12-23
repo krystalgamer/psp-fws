@@ -2647,10 +2647,11 @@ s32 func_00009CD8(void);
 void func_00009D4C(void);
 void func_00009D54(s32 arg0);
 void func_00009D74(void);
+struct MgrA0A8;
 #if FW_VERSION == 100
-void func_0000A0A8(Unk_D_0003089C *m_);
+void func_0000A0A8(struct MgrA0A8 *m_);
 #else
-s32 func_0000A0A8(Unk_D_0003089C *m_);
+s32 func_0000A0A8(struct MgrA0A8 *m_);
 #endif
 s32 func_0000A620(Unk_D_0003089C *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
@@ -2690,7 +2691,8 @@ struct Unk_ret_func_0000BA80 *func_0000BA80(M2C_UNK);
 s32 func_0000BB08(void *arg0);
 void func_0000BCA8(Unk_D_0003089C *m);
 #if FW_VERSION == 100
-void func_0000C128(Unk_D_0003089C *, s32, s32, void *);
+struct BarItemC128;
+void func_0000C128(Unk_D_0003089C *, s32, s32, struct BarItemC128 *);
 #else
 M2C_UNK func_0000C128(Unk_D_0003089C *, s32, s32, M2C_UNK);
 #endif
@@ -2700,7 +2702,8 @@ void func_0000C600(s32 arg0);
 void func_0000C61C(s32 arg0);
 void func_0000C638(void);
 s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg);
-void func_0000C7D8(void *m, s32 mode, s32 arg);
+struct MgrC7D8;
+void func_0000C7D8(struct MgrC7D8 *m, s32 mode, s32 arg);
 s32 func_0000C958(void);
 void func_0000C99C(void *a, Unk_D_0003089C *m);
 s32 func_0000C9CC(void *arg0, s32 arg1);
@@ -2852,11 +2855,12 @@ void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
 void func_000109A8(s32 a, s32 b);
-s32 func_00010CE8(s32 a, s32 job);
+struct VshJob;
+s32 func_00010CE8(struct VshJob *a, s32 job);
 void func_00010D9C(s32 *arg0, s32 arg1);
 s32 func_00010DEC(void);
 s32 func_00010DF4(void);
-void func_00010EDC(s32 result, s32 b, s32 c, s32 err);
+void func_00010EDC(s32 result, struct VshJob *b, s32 c, s32 err);
 void func_00010F10(s32 *arg0, s32 arg1);
 void func_00011194(void **arg0);
 #if FW_VERSION == 100

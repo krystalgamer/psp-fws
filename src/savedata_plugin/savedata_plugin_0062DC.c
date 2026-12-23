@@ -16,7 +16,7 @@ extern "C" {
     void func_000065FC(s32);
     void func_0000E500(void *, s32);
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
-    void func_00006688(s32, void *, s32, u32);
+    void func_00006688(s32, struct Obj6688 *, s32, u32);
 }
 
 extern const float D_00020ECC;
@@ -143,8 +143,7 @@ extern M2C_UNK D_000221BC;
 extern "C" void func_000097D4(s32, VWStr *, s32);
 extern "C" void func_00007B18(s32, void *);
 
-extern "C" void func_00006688(s32 a0, void *p1, s32 a2, u32 code) {
-    Obj6688 *self = (Obj6688 *) p1;
+extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
     vsh::BusyIcon_Dec();
     if (self == 0) {
         return;
@@ -1074,8 +1073,8 @@ void func_00009CC8(s32 arg0, s32 arg1, void *arg2) {
     static const char str1[] = "ope_title_name";
     static const char str2[] = "ope_size";
     static const char str3[] = "ope_makedate";
-    func_0000FA70(((SuPageCtx *)arg2)->keyTable, 5, str1);
-    func_0000FA70(((SuPageCtx *)arg2)->keyTable, 6, str2);
-    func_0000FA70(((SuPageCtx *)arg2)->keyTable, 7, str3);
+    func_0000FA70((Sd_FA70 *)((SuPageCtx *)arg2)->keyTable, 5, str1);
+    func_0000FA70((Sd_FA70 *)((SuPageCtx *)arg2)->keyTable, 6, str2);
+    func_0000FA70((Sd_FA70 *)((SuPageCtx *)arg2)->keyTable, 7, str3);
 }
 #endif

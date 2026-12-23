@@ -102,7 +102,7 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00001CD0(func_00004BEC());
     if (r == 0) {
         {
-            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+            paf::PhWidget *root = w->unk1D0;
             const u16 *text = (const u16 *) func_0000D230("msgnetconf_connecting", -1);
             VWStrLocal msg;
             msg.str.Assign(text);
@@ -166,7 +166,7 @@ void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00001CFC();
     if (r == 0) {
         {
-            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+            paf::PhWidget *root = w->unk1D0;
             const u16 *text = (const u16 *) func_0000D230("msgshare_canceling", -1);
             VWStrLocal msg;
             msg.str.Assign(text);

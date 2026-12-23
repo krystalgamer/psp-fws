@@ -5004,7 +5004,7 @@ void func_000022C4(paf::PhWidget *w, s32 a, s32 b, u8 *job)
         return;
     }
     w->KillTimerCB(3);
-    paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+    paf::PhWidget *root = w->unk1D0;
     if (root != 0) {
         root->ShowFade(200.0f, true, 0);
     }
@@ -6134,21 +6134,21 @@ void func_000071A0(s32 arg0, struct Unk_func_000071A0_1 *arg1) {
 }
 
 void func_000071D8(paf::PhWidget *arg0) {
-    void **temp_s0;
-    void **temp_s1;
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
 
-    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
     func_00005B54();
     if (temp_s1 != NULL) {
-        ((NcWidget *)temp_s1)->unk1FD = 0;
-        ((NcWidget *)temp_s1)->unk1FE = 0;
-        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+        temp_s1->unk1FD = 0;
+        temp_s1->unk1FE = 0;
+        temp_s1->UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        ((NcWidget *)temp_s0)->unk1FD = 0;
-        ((NcWidget *)temp_s0)->unk1FE = 0;
-        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+        temp_s0->unk1FD = 0;
+        temp_s0->unk1FE = 0;
+        temp_s0->UpdateCameras();
     }
 }
 #endif
@@ -6175,21 +6175,21 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000046EC);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000476C);
 
 void func_0000489C(paf::PhWidget *arg0) {
-    void **temp_s0;
-    void **temp_s1;
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
 
-    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
     func_00003060();
     if (temp_s1 != NULL) {
-        ((NcWidget *)temp_s1)->unk1FE = 0;
-        ((NcWidget *)temp_s1)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+        temp_s1->unk1FE = 0;
+        temp_s1->unk1FF = 0;
+        temp_s1->UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        ((NcWidget *)temp_s0)->unk1FE = 0;
-        ((NcWidget *)temp_s0)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+        temp_s0->unk1FE = 0;
+        temp_s0->unk1FF = 0;
+        temp_s0->UpdateCameras();
     }
 }
 
@@ -6221,42 +6221,42 @@ void func_000049D8(s32 arg0, NcEvent *arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00004A10(paf::PhWidget *arg0) {
-    void **temp_s0;
-    void **temp_s1;
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
 
-    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
     func_00003060();
     if (temp_s1 != NULL) {
-        ((NcWidget *)temp_s1)->unk1FE = 0;
-        ((NcWidget *)temp_s1)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+        temp_s1->unk1FE = 0;
+        temp_s1->unk1FF = 0;
+        temp_s1->UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        ((NcWidget *)temp_s0)->unk1FE = 0;
-        ((NcWidget *)temp_s0)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+        temp_s0->unk1FE = 0;
+        temp_s0->unk1FF = 0;
+        temp_s0->UpdateCameras();
     }
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00004A10(paf::PhWidget *arg0) {
-    void **temp_s0;
-    void **temp_s1;
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
 
-    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
     func_00003060();
     if (temp_s1 != NULL) {
-        ((NcWidget *)temp_s1)->unk1FD = 0;
-        ((NcWidget *)temp_s1)->unk1FE = 0;
-        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+        temp_s1->unk1FD = 0;
+        temp_s1->unk1FE = 0;
+        temp_s1->UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        ((NcWidget *)temp_s0)->unk1FD = 0;
-        ((NcWidget *)temp_s0)->unk1FE = 0;
-        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+        temp_s0->unk1FD = 0;
+        temp_s0->unk1FE = 0;
+        temp_s0->UpdateCameras();
     }
 }
 #endif
@@ -6309,21 +6309,21 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004390);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004410);
 
 void func_00004540(paf::PhWidget *arg0) {
-    void **temp_s0;
-    void **temp_s1;
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
 
-    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
     func_00003060();
     if (temp_s1 != NULL) {
-        ((NcWidget *)temp_s1)->unk1FE = 0;
-        ((NcWidget *)temp_s1)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+        temp_s1->unk1FE = 0;
+        temp_s1->unk1FF = 0;
+        temp_s1->UpdateCameras();
     }
     if (temp_s0 != NULL) {
-        ((NcWidget *)temp_s0)->unk1FE = 0;
-        ((NcWidget *)temp_s0)->unk1FF = 0;
-        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+        temp_s0->unk1FE = 0;
+        temp_s0->unk1FF = 0;
+        temp_s0->UpdateCameras();
     }
 }
 
@@ -7766,10 +7766,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006D54);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00006D54(s32 arg0) {
+void func_00006D54(paf::PhWidget *arg0) {
     D_00013DC0 = 1;
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
-    func_0000647C(((paf::PhWidget *)((NcWidget *)arg0)->sub1D0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
+    func_0000647C(arg0->unk1D0);
     func_00006458();
 }
 #endif

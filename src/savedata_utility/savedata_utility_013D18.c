@@ -82,8 +82,7 @@ void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
     }
 }
 extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1);
-s32 func_00013F4C(s32 a0, s32 a1, s32 arg2) {
-    Obj13F4C *arg0 = (Obj13F4C *)a0;
+s32 func_00013F4C(Obj13F4C *arg0, s32 a1, s32 arg2) {
     {
         Wgt13F4C *w = arg0->unk4->unk38;
         w->vB0(WStr15CC(0), (arg2 << 16) | 4);
@@ -92,7 +91,7 @@ s32 func_00013F4C(s32 a0, s32 a1, s32 arg2) {
         Wgt13F4C *w = arg0->unk4->unk38;
         w->vB0(WStr15CC(0), (arg2 << 16) | 5);
     }
-    return func_00014034(a0, a1);
+    return func_00014034(arg0, (paf::PhWidget *)a1);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013F4C);
@@ -222,9 +221,7 @@ public:
 };
 }
 
-extern "C" s32 func_0000C868(void *o_v, paf::SurfaceRCPtr<paf::Surface> *out, s32 buf_v, s32 size_v) {
-    C868Obj *o = (C868Obj *)o_v;
-    void *buf = (void *)buf_v;
+extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (paf::Surface *)0;
@@ -308,7 +305,7 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10((SuStateObj *)(r)) != 0
         && func_0000BA10((SuStateObj *)(((SuJobCtx *)obj->pageMgr)->unk50)) != 0) {
-        func_0000CC04(w, o);
+        func_0000CC04(w, (SuCC04Obj *)o);
         w->KillTimerCB(0xCA);
     }
 }
@@ -395,8 +392,7 @@ namespace vsh {
 void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 
-extern "C" void func_0000CC04(paf::PhWidget *w, void *o_v) {
-    SuCC04Obj *o = (SuCC04Obj *)o_v;
+extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
     Class_00025348 *l = (Class_00025348 *)o->unk20;
     s32 idx = -1;
     if (o->unk38->unk330 != 0) {
@@ -861,7 +857,7 @@ void func_00015404(Arr_00015310 *a, SuNamedStr *s) {
     SuStrEntry *d;
     SuMem_00000464 *m;
     if (a->capacity < a->count + 1) {
-        func_000155C8(a, a->capacity + 10);
+        func_000155C8((Vec16 *)a, a->capacity + 10);
     }
     d = a->data + a->count;
     if (d != 0) {
@@ -915,8 +911,7 @@ struct Vec16 {
     s32 cap;
 };
 
-void func_000155C8(Arr_00015310 *a, s32 n) {
-    Vec16 *self = (Vec16 *) a;
+void func_000155C8(Vec16 *self, s32 n) {
     if (self->data == NULL) {
         self->data = (Pair16 *) sce_paf_private_malloc2(n * sizeof(Pair16));
         self->cap = n;
@@ -1055,7 +1050,7 @@ s32 func_000159B8(SdSaveEntry *obj) {
     obj->iconBuf = new char[sz];
     if (obj->iconBuf != 0) {
         obj->iconBufSize = obj->iconSize;
-        if (func_0001B948((s32) obj->name, &obj->iconBuf, 0) <= 0) {
+        if (func_0001B948((s32) obj->name, (SuStateObj *)&obj->iconBuf, 0) <= 0) {
             func_0000E618((SdSaveParam *)(obj));
             return 0;
         }

@@ -440,7 +440,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015E20);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00016250(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
-extern "C" s32 func_00016428(void *a0, const char *entry);
+extern "C" s32 func_00016428(struct SfoCtx15374 *a0, const char *entry);
 
 extern "C" s32 func_00015FF8(SdReadObj *self, const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
     char path[0x100];
@@ -505,7 +505,7 @@ extern "C" s32 func_00015FF8(SdReadObj *self, const char *filename, u8 *buf, u32
     sce_paf_private_memcpy(entry, self->name, len);
     entry[len] = 0;
     sce_paf_private_memcpy(entry + 0xD, mac, 0x10);
-    r = func_00016428(self, (const char *) entry);
+    r = func_00016428((SfoCtx15374 *)self, (const char *) entry);
     if (r != 0) {
         return (s32) 0x80082003;
     }
@@ -580,8 +580,7 @@ err_2003:
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016250);
 #endif
 
-extern "C" s32 func_00016428(void *a0, const char *entry) {
-    SfoCtx15374 *self = (SfoCtx15374 *)a0;
+extern "C" s32 func_00016428(SfoCtx15374 *self, const char *entry) {
     char table[99][0x20];
     u32 outSz;
     void *id;
@@ -630,15 +629,14 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_000229A0);
 #if FW_VERSION == 100
 extern const char D_00021760[0x14] = "libsavedata_rw.c";
 
-s32 func_00017FD4(s32 dir, void *req, s32 idx) {
-    SuStateObj *obj = (SuStateObj *)req;
+s32 func_00017FD4(s32 dir, SuStateObj *obj, s32 idx) {
     char path[0x100];
     s32 ret;
 
     if (dir == 0) {
         sce_paf_private___assert(D_00021760, 0x313, D_000229F0, D_00022A18);
     }
-    if (req == 0) {
+    if (obj == 0) {
         sce_paf_private___assert(D_00021760, 0x314, D_000229F0, D_00022A08);
         return 0x80084002;
     }

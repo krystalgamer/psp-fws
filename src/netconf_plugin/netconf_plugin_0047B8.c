@@ -44,7 +44,7 @@ void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     r = func_00000C60();
     if (r == 0) {
         {
-            paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+            paf::PhWidget *root = w->unk1D0;
             const u16 *text = (const u16 *) func_0000D230("msgnetconf_connecting", -1);
             VWStrLocal msg;
             msg.str.Assign(text);

@@ -13,18 +13,18 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 void func_00004540(paf::PhWidget *arg0) {
-    void **temp_s0;
-    void **temp_s1;
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
 
-    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
     func_00003060();
-    ((NcWidget *)temp_s1)->unk1FE = 0;
-    ((NcWidget *)temp_s1)->unk1FF = 0;
-    ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
-    ((NcWidget *)temp_s0)->unk1FE = 0;
-    ((NcWidget *)temp_s0)->unk1FF = 0;
-    ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+    temp_s1->unk1FE = 0;
+    temp_s1->unk1FF = 0;
+    temp_s1->UpdateCameras();
+    temp_s0->unk1FE = 0;
+    temp_s0->unk1FF = 0;
+    temp_s0->UpdateCameras();
 }
 
 void func_000045B8(void) {
@@ -65,7 +65,7 @@ void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 void func_000073F0(paf::PhWidget *w)
 {
     paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
-    paf::PhWidget *root = ((paf::PhWidget *)((NcWidget *)w)->sub1D0);
+    paf::PhWidget *root = w->unk1D0;
     s32 sel = l->unk6D0;
     paf::PhWidget *a = (paf::PhWidget *) root->FindChild((const char *) &D_0001D20C, 0);
     paf::PhWidget *b = (paf::PhWidget *) root->FindChild((const char *) &D_0001D228, 0);

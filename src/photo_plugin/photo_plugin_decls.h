@@ -2151,7 +2151,8 @@ struct PhMapInsertResult {
     PhMapInsertResult(const PhMapIt &i, const bool &b) : it(i), inserted(b) {}
     PhMapInsertResult(const PhMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
 };
-extern "C" PhIntMapNode *func_0002CF10(PhIntMap *m, const void *kv, bool *inserted);
+struct RbTree_2CF10;
+extern "C" PhIntMapNode *func_0002CF10(struct RbTree_2CF10 *m, const void *kv, bool *inserted);
 extern "C" PhMapInsertResult func_000179C8(PhIntMap *m, const void *kv);
 struct PhIntMapPair {
     s32 key;
@@ -2370,7 +2371,8 @@ extern "C" void func_0001FBB0(paf::PhWidget *w);
 
 #ifdef __cplusplus
 #if FW_VERSION == 100
-extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, bool d, void *cb, void *arg, bool f);
+struct Holder27600;
+extern "C" s32 func_00027600(struct Holder27600 *plane, s32 w, s32 h, bool d, void *cb, void *arg, bool f);
 #else
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
 #endif
@@ -2722,7 +2724,8 @@ public:
     Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
 };
 void func_00019BC0(Class_00024F70 *self);
-void func_0001A384(Class_00024F70 *self);
+struct Obj1A384;
+void func_0001A384(struct Obj1A384 *self);
 #endif
 
 #ifdef __cplusplus
@@ -4530,7 +4533,8 @@ void func_0001A738(u8 *obj, const Quad *q);
 s32 func_0001A738_v100(void **a, void **b);
 #endif
 void func_0001A7F0(u8 *obj, s32 v);
-void func_0001A814(s32, s32);
+struct PhJobVecOwner;
+void func_0001A814(struct PhJobVecOwner *, s32);
 #if FW_VERSION < 150
 void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg);
 #else

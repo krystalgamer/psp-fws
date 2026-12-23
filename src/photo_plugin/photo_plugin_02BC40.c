@@ -777,7 +777,7 @@ void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
-        func_0001A814(arg1, arg2);
+        func_0001A814((PhJobVecOwner *)arg1, arg2);
         arg1->unk24 = arg3;
         func_00018B64(arg1);
     }
@@ -789,7 +789,7 @@ void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
-        func_0001A814(arg1, arg2);
+        func_0001A814((PhJobVecOwner *)arg1, arg2);
         arg1->unk20 = arg3;
         func_0001AC08(arg1);
     }
@@ -2086,8 +2086,7 @@ struct PhJobVecOwner {
     PhJobVec vec;
 };
 
-void func_0001A814(s32 obj_, s32 val) {
-    PhJobVecOwner *obj = (PhJobVecOwner *) obj_;
+void func_0001A814(PhJobVecOwner *obj, s32 val) {
     for (PhJobVecIt it = obj->vec.begin(); it != obj->vec.end(); ++it) {
         if (*it == val) {
             obj->vec.erase(it);
@@ -2311,7 +2310,7 @@ void func_00018C2C(PhotoObj *arg0) {
 
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode) {
     if (flag == 0) {
-        func_0001A814(rec->node, x);
+        func_0001A814((PhJobVecOwner *)rec->node, x);
         if (mode == 1) {
             func_00017DC4(rec->node);
         }
@@ -2366,7 +2365,7 @@ void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
-        func_0001A814(arg1, arg2);
+        func_0001A814((PhJobVecOwner *)arg1, arg2);
         if (arg3 == 0) {
             func_00017DC4(arg1);
         }
@@ -2381,7 +2380,7 @@ void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
-        func_0001A814(arg1, arg2);
+        func_0001A814((PhJobVecOwner *)arg1, arg2);
         arg1->unk24 = arg3;
         func_00018B64(arg1);
     }
@@ -2567,7 +2566,7 @@ void func_00019544(s32 arg0, s32 arg1) {
 Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
     ((PArr_00018B30 *) &items)->PushBack((s32) new Class_00025068(name2, (s32) this));
     func_00019BC0(this);
-    func_0001A384(this);
+    func_0001A384((Obj1A384 *)this);
 }
 
 
@@ -2669,8 +2668,7 @@ struct Obj1A384 {
     u8 pad48[4];
     Arr1A384 arr4C;
 };
-extern "C" void func_0001A384(Class_00024F70 *o_) {
-    Obj1A384 *o = (Obj1A384 *)o_;
+extern "C" void func_0001A384(Obj1A384 *o) {
     Arr1A384 *a1 = &o->arr3C;
     u32 n1 = (u32)a1->count;
     s32 tmp1[n1];

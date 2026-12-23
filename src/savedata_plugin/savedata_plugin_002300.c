@@ -41,7 +41,7 @@ void func_000028C8(paf::PhWidget *w) {
 }
 
 extern "C" char D_00021B70[], D_00021B80[], D_00021B8C[];
-extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
 extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     void **host;
     if ((ev->unk8 >> 8) & 0x80) return;
@@ -51,7 +51,7 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     host = (void **)((SuPageCtx *)D_00022EE0)->host;
     paf::PhWidget *page = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot(D_00021B70);
     if (__builtin_expect(page == 0, 1)) return;
-    func_00004670(page, D_00022EE0, 2);
+    func_00004670(page, (Obj4670 *)D_00022EE0, 2);
     paf::PhXmList *xl = ((SuPageCtx *)D_00022EE0)->list;
     xl->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     func_00001E10(0);
@@ -296,7 +296,7 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     func_00005B38(&arg0->pad20[8], 0);
     arg0->unk2C = 0;
     arg0->unk30 = 0;
-    func_000040D0(arg0);
+    func_000040D0((SuStateObj *)arg0);
 }
 
 #if FW_VERSION == 100
@@ -306,15 +306,14 @@ s32 sceVshCommonGui_C4D809CB(s32 gui, paf::MiconRCPtr<Mp_00005B94> *p, s32 n);
 s32 sceVshCommonGui_72C75A14(s32 gui, paf::MiconRCPtr<Mp_00005BC4> *p);
 }
 
-void func_000040D0(void *o) {
-    SuStateObj *obj = (SuStateObj *)o;
+void func_000040D0(SuStateObj *obj) {
     if (obj->unk1C != 0) {
         goto L_reset;
     }
 L_cont:
-    func_00005A64((u8 *) o + 0x20, 0);
-    func_00005ADC((u8 *) o + 0x24, 0);
-    func_00005B38((u8 *) o + 0x28, 0);
+    func_00005A64((u8 *) obj + 0x20, 0);
+    func_00005ADC((u8 *) obj + 0x24, 0);
+    func_00005B38((u8 *) obj + 0x28, 0);
     return;
 L_reset:
     {
@@ -444,7 +443,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
         if (tmp.buf == 0) {
             return -1;
         }
-        if (func_00017FD4((s32)obj->f18, &tmp, 2) <= 0) {
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 2) <= 0) {
             delete[] tmp.buf;
             return -1;
         }
@@ -465,7 +464,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
         if (tmp.buf == 0) {
             return 0;
         }
-        if (func_00017FD4((s32)obj->f18, &tmp, 1) <= 0) {
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 1) <= 0) {
             delete[] tmp.buf;
             return -1;
         }
@@ -482,7 +481,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
         if (tmp.buf == 0) {
             return 0;
         }
-        if (func_00017FD4((s32)obj->f18, &tmp, 3) <= 0) {
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 3) <= 0) {
             delete[] tmp.buf;
             return -1;
         }
@@ -829,7 +828,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 #if FW_VERSION == 100
 extern "C" s32 func_00010C74(void *, void *, s32);
 extern "C" s32 func_0000EDCC(void *, void *, s32);
-extern "C" void func_000040D0(void *);
+extern "C" void func_000040D0(SuStateObj *);
 extern "C" void func_0000459C(paf::PhWidget *, paf::PhTimer *, s32, void *);
 
 struct SurfRC4158 {
@@ -980,7 +979,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     }
     if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
         if (__builtin_expect(o->f20->f58 != 0, 1)) {
-            func_000040D0(o->f20->f58);
+            func_000040D0((SuStateObj *)o->f20->f58);
         }
         ((paf::PhXmList *)(o->list38))->SetLabelAlpha(D_00020AC8, D_00020AC4, 0.0f);
         XmListVt4158 *lw = (XmListVt4158 *)o->list38;
@@ -1023,7 +1022,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004158);
 #endif
 
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
 
 extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
     SuPageCtx *obj = (SuPageCtx *)o;
@@ -1051,7 +1050,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
         w->KillTimerCB(0xC8);
         return;
     }
-    func_00004670(w, o, 0);
+    func_00004670(w, (Obj4670 *)o, 0);
     w->KillTimerCB(0xC8);
 }
 
@@ -1134,8 +1133,7 @@ struct KF1_4670 { float v; };
 extern const KF200_4670 kF200_4670 = { 200.0f };
 extern const KF1_4670 kF1_4670 = { 1.0f };
 
-extern "C" void func_00004670(paf::PhWidget *w, void *o_, s32 mode) {
-    Obj4670 *o = (Obj4670 *) o_;
+extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
     if (o == NULL) {
         return;
     }
@@ -1188,7 +1186,7 @@ extern "C" void func_00004670(paf::PhWidget *w, void *o_, s32 mode) {
         }
         return;
     } else {
-        func_000049E4(w, o, 0);
+        func_000049E4(w, (Ctx49E4 *)o, 0);
         ((paf::PhXmList *)(o->xl))->SetLabelAlpha(0.0f, kF200_4670.v, 0.0f);
         ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
     }
@@ -1206,7 +1204,7 @@ void func_00004980(SuPageCtx *arg0) {
     s32 page = (s32) o->GetView24()->PageRoot(D_00020A4C);
 
     if (page != 0) {
-        func_000049E4((void *) page, arg0, 1);
+        func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
     }
 }
 
@@ -1248,9 +1246,7 @@ struct Ctx49E4 {
     SuKeyTable *id30;
 };
 
-void func_000049E4(void *page_, void *arg_, s32 show_) {
-    paf::PhWidget *page = (paf::PhWidget *) page_;
-    Ctx49E4 *ctx = (Ctx49E4 *) arg_;
+void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
     u8 show = (u8) show_;
     if (ctx == NULL) {
         return;
@@ -1352,7 +1348,7 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
     w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
 }
 
-extern "C" void func_00004E58(paf::PhWidget *w, void *o);
+extern "C" void func_00004E58(paf::PhWidget *w, struct Obj4E58 *o);
 
 extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPageCtx *o) {
     void *p;
@@ -1374,7 +1370,7 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
     }
     if (func_0000CA3C((SuStateObj *)(p)) == 0) return;
     w->KillTimerCB(0xD2);
-    func_00004E58(w, o);
+    func_00004E58(w, (Obj4E58 *)o);
 }
 
 #if FW_VERSION == 100
@@ -1460,8 +1456,7 @@ extern "C" void func_00006080(const u16 *, VWStr *, u8);
 extern "C" void func_000052DC(paf::PhWidget *, paf::PhTimer *, s32, void *);
 extern "C" void func_00005464(paf::PhWidget *, paf::PhTimer *, s32, void *);
 
-extern "C" void func_00004E58(paf::PhWidget *w, void *o_) {
-    Obj4E58 *o = (Obj4E58 *)o_;
+extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
     if (o == 0 || o->f51 != 0) {
         return;
     }

@@ -168,8 +168,7 @@ struct Sd_FA70 {
     Vec_FA70 arr;
 };
 
-extern "C" s32 func_0000FA70(void *self_, s32 id, const char *str) {
-    Sd_FA70 *self = (Sd_FA70 *)self_;
+extern "C" s32 func_0000FA70(Sd_FA70 *self, s32 id, const char *str) {
     if (id >= 9) {
         return 0;
     }

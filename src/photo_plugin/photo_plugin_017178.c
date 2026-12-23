@@ -2033,7 +2033,7 @@ extern "C" void func_0001A988(Arg1A988 *arg0) {
         xm->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
         xm->SetTexture(D_00031B30->GetTexture(D_000304A4), 0);
     }
-    D_000246F0 = (s32)func_00027600((void *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
+    D_000246F0 = (s32)func_00027600((Holder27600 *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001A988);
@@ -4071,7 +4071,7 @@ extern "C" s32 func_0000ABB4(SelfABB4 *obj, s32 arg1) {
         }
         obj->w->SetTexture(D_00031B30->GetTexture(D_00023B44), (idx << 16) | 0xA);
         obj->w->SetTexture(D_00031B30->GetTexture(D_00023B50), (idx << 16) | 0xB);
-        obj->unkC = (s32) func_00027600(obj->item, 0x48, 0x36, 1, (void *) func_0000B154, obj, 1);
+        obj->unkC = (s32) func_00027600((Holder27600 *)obj->item, 0x48, 0x36, 1, (void *) func_0000B154, obj, 1);
     }
 }
 #else
@@ -4308,7 +4308,7 @@ void func_0000BD04(PhBrowse *b) {
     }
     if (i < b->list->Count()) {
         b->cur = b->list->At(i);
-        b->view = func_00027600((s32) b->cur, 0x26, 0x1D, 0, (void *) func_0000BAA4, b, 1);
+        b->view = func_00027600((Holder27600 *) b->cur, 0x26, 0x1D, 0, (void *) func_0000BAA4, b, 1);
     }
 }
 #endif

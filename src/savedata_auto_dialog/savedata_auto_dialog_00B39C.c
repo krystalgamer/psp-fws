@@ -137,7 +137,7 @@ void func_0000B644(Vec12 *arg0, const void * e) {
     }
     Elem12 *p = &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
-        func_0000BA24(p, e);
+        func_0000BA24((List20 *)p, (const List20 *)e);
     }
     arg0->count++;
 }
@@ -224,9 +224,7 @@ struct List20 {
         return n;
     }
 };
-void func_0000B7EC(void *a0, void *a1) {
-    List20 *l = (List20 *) a0;
-    const Val20 *v = (const Val20 *) a1;
+void func_0000B7EC(List20 *l, const Val20 *v) {
     Node20 *n = List20::createNode(*v);
     l->size++;
     n->prev = l->head->prev;
@@ -261,7 +259,7 @@ s32 func_0000B914(Vec12 *a, s32 n) {
         Elem12 *src = &a->data[i];
         Elem12 *p = &nd[i];
         if (p != 0) {
-            func_0000BA24(p, src);
+            func_0000BA24((List20 *)p, (const List20 *)src);
         }
     }
     for (s32 i = 0; i < a->count; i++) {
@@ -279,9 +277,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B914);
 #endif
 
 #if FW_VERSION == 100
-void func_0000BA24(void *a0, const void *a1) {
-    List20 *dst = (List20 *) a0;
-    const List20 *src = (const List20 *) a1;
+void func_0000BA24(List20 *dst, const List20 *src) {
     dst->size = src->size;
     Node20 *h = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
     dst->head = h;
