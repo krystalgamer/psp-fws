@@ -33,11 +33,10 @@ struct VAlloc4A3A8 {
 };
 
 struct VStr4A3A8 {
-    char *buf;
+    MuBuf_00001290 b;
     s32 len;
     s32 unk8;
-    inline VStr4A3A8(const VAlloc4A3A8 &a = VAlloc4A3A8()) : buf(&PRX_ZERO), len(0) {}
-    inline ~VStr4A3A8() { ((MuBuf_00001290 *)this)->~MuBuf_00001290(); }
+    inline VStr4A3A8(const VAlloc4A3A8 &a = VAlloc4A3A8()) { b.buf = &PRX_ZERO; len = 0; }
 };
 
 struct TextOut4A9E0 {

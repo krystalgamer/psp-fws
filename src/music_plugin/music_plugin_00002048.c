@@ -569,13 +569,12 @@ struct StrAlloc3600 {
     ~StrAlloc3600() {}
 };
 struct Str3600 {
-    const char *buf;
+    Str_000012C0 b;
     s32 len;
-    Str3600(const char *s, const StrAlloc3600 &a = StrAlloc3600()) : buf(&PRX_ZERO), len(0) {
+    Str3600(const char *s, const StrAlloc3600 &a = StrAlloc3600()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_000012F0((s32) this, (s32) s);
-    }
-    ~Str3600() {
-        ((Str_000012C0 *) this)->~Str_000012C0();
     }
 };
 extern "C" void func_00003600(paf::PhXmList *arg0) {
@@ -629,15 +628,15 @@ s32 func_00013EA0(s32);
 
 struct Alloc3784 { ~Alloc3784() {} };
 struct Str3784 {
-    char *p;
+    Str_000012C0 b;
     s32 len;
     s32 pad;
-    inline Str3784(const void *s, const Alloc3784 & = Alloc3784()) : p(&PRX_ZERO), len(0) {
+    inline Str3784(const void *s, const Alloc3784 & = Alloc3784()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         ((void *(*)(void *, const void *))func_000012F0)(this, s);
     }
-    inline ~Str3784() {
-        ((Str_000012C0 *)this)->~Str_000012C0();
-    }
+    inline ~Str3784() {}
 };
 
 static inline void clearSubIcons3784(paf::PhXmList *arg0, s32 i) {
@@ -722,10 +721,9 @@ s32 func_00003E74(s32 arg0) {
 #if FW_VERSION == 100
 struct StrAlloc3E94 { ~StrAlloc3E94() {} };
 struct WStr3E94 {
-    u16 *buf;
+    Str_000012C0 b;
     s32 len;
-    WStr3E94(const u16 *s, const StrAlloc3E94 & = StrAlloc3E94()) : buf((u16 *) &PRX_ZERO), len(0) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
-    ~WStr3E94() { ((Str_000012C0 *)this)->~Str_000012C0(); }
+    WStr3E94(const u16 *s, const StrAlloc3E94 & = StrAlloc3E94()) { b.buf = &PRX_ZERO; len = 0; ((void *(*)(void *, const void *))func_000012F0)(this, s); }
     void Assign(const u16 *s) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
 };
 struct Ops3E94 {
@@ -825,13 +823,12 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
 
 struct Alloc4200 { ~Alloc4200() {} };
 struct WStr4200 {
-    char *buf;
+    Str_000012C0 b;
     s32 len;
-    WStr4200(const char *s, const Alloc4200 &a = Alloc4200()) : buf(&PRX_ZERO), len(0) {
+    WStr4200(const char *s, const Alloc4200 &a = Alloc4200()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         ((void *(*)(void *, const void *))func_000012F0)(this, s);
-    }
-    ~WStr4200() {
-        ((Str_000012C0 *) this)->~Str_000012C0();
     }
     void Assign(const u16 *s) {
         ((void *(*)(void *, const void *))func_000012F0)(this, s);
@@ -1931,10 +1928,9 @@ extern void *D_00061F94;
 extern "C" char PRX_ZERO;
 struct Alloc_7C28 { ~Alloc_7C28() {} };
 struct Str_7C28 {
-    char *p;
+    Str_000012C0 b;
     s32 len;
-    Str_7C28(void *s, const Alloc_7C28 & = Alloc_7C28()) : p(&PRX_ZERO), len(0) { func_000012F0((s32) this, (s32) s); }
-    ~Str_7C28() { ((Str_000012C0 *)this)->~Str_000012C0(); }
+    Str_7C28(void *s, const Alloc_7C28 & = Alloc_7C28()) { b.buf = &PRX_ZERO; len = 0; func_000012F0((s32) this, (s32) s); }
 };
 extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
     vsh::BusyIcon_Dec();
@@ -2421,12 +2417,13 @@ struct Info8D10 {
 };
 
 struct Str8D10 {
-    char *p;
+    Str_000012C0 b;
     s32 len;
-    Str8D10(const void *s, const Alloc_7C28 & = Alloc_7C28()) : p(&PRX_ZERO), len(0) {
+    Str8D10(const void *s, const Alloc_7C28 & = Alloc_7C28()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         ((Str8D10 &(*)(Str8D10 *, const void *))func_000012F0)(this, s);
     }
-    ~Str8D10() { ((Str_000012C0 *)this)->~Str_000012C0(); }
     void Assign(const void *s) { func_000012F0((s32)this, (s32)s); }
 };
 
@@ -3592,15 +3589,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BDF4);
 
 #if FW_VERSION == 100
 struct WStrC63C {
-    void *ptr;
+    Str_000012C0 b;
     s32 len;
-    WStrC63C(const StrAlloc3600 &a = StrAlloc3600()) : ptr(&PRX_ZERO), len(0) {}
-    WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) : ptr(&PRX_ZERO), len(0) { func_000012F0((s32)this, (s32)p); }
-    WStrC63C(const WStrC63C &o) : ptr(&PRX_ZERO), len(0) { func_000130D8(this, &o); }
-    ~WStrC63C() { ((Str_000012C0 *)this)->~Str_000012C0(); }
+    WStrC63C(const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; }
+    WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; func_000012F0((s32)this, (s32)p); }
+    WStrC63C(const WStrC63C &o) { b.buf = &PRX_ZERO; len = 0; func_000130D8(this, &o); }
     WStrC63C &operator=(const WStrC63C &o) { func_000130D8(this, &o); return *this; }
     bool operator==(const u16 *p) const {
-        const u16 *a = (const u16 *)ptr;
+        const u16 *a = (const u16 *)b.buf;
         return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
     }
     bool operator!=(const u16 *p) const {
@@ -4088,17 +4084,18 @@ struct JobArgDAB4 {
 };
 
 struct WStrDAB4 {
-    const u16 *buf;
+    Str_000012C0 b;
     s32 len;
-    WStrDAB4(const StrAlloc3600 &a = StrAlloc3600()) : buf((const u16 *) &PRX_ZERO), len(0) {}
-    WStrDAB4(const u16 *s, const StrAlloc3600 &a = StrAlloc3600()) : buf((const u16 *) &PRX_ZERO), len(0) {
+    WStrDAB4(const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; }
+    WStrDAB4(const u16 *s, const StrAlloc3600 &a = StrAlloc3600()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_000012F0((s32) this, (s32) s);
     }
-    WStrDAB4(const WStrDAB4 &o) : buf((const u16 *) &PRX_ZERO), len(0) {
+    WStrDAB4(const WStrDAB4 &o) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_000130D8(this, &o);
-    }
-    ~WStrDAB4() {
-        ((Str_000012C0 *) this)->~Str_000012C0();
     }
     WStrDAB4 &operator=(const WStrDAB4 &o) {
         func_000130D8(this, &o);
@@ -4106,8 +4103,9 @@ struct WStrDAB4 {
     }
     bool operator==(const u16 *o) const {
         bool eq = false;
-        if (*buf == *o) {
-            if (sce_paf_private_wcscmp(buf, o) == 0) {
+        const u16 *p = (const u16 *)b.buf;
+        if (*p == *o) {
+            if (sce_paf_private_wcscmp(p, o) == 0) {
                 eq = true;
             }
         }
@@ -4198,15 +4196,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
 
 #if FW_VERSION == 100
 struct WStrE1A8 {
-    char *ptr;
+    Str_000012C0 b;
     s32 len;
-    WStrE1A8(const StrAlloc3600 &a = StrAlloc3600()) { ptr = (char *)&PRX_ZERO; len = 0; }
-    WStrE1A8(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { ptr = (char *)&PRX_ZERO; len = 0; ((void *(*)(void *, const u16 *))func_000012F0)(this, p); }
-    WStrE1A8(const WStrE1A8 &o) { ptr = (char *)&PRX_ZERO; len = 0; func_000130D8(this, &o); }
-    ~WStrE1A8() { ((Str_000012C0 *)this)->~Str_000012C0(); }
+    WStrE1A8(const StrAlloc3600 &a = StrAlloc3600()) { b.buf = (char *)&PRX_ZERO; len = 0; }
+    WStrE1A8(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { b.buf = (char *)&PRX_ZERO; len = 0; ((void *(*)(void *, const u16 *))func_000012F0)(this, p); }
+    WStrE1A8(const WStrE1A8 &o) { b.buf = (char *)&PRX_ZERO; len = 0; func_000130D8(this, &o); }
     WStrE1A8 &operator=(const WStrE1A8 &o) { func_000130D8(this, &o); return *this; }
     bool operator==(const u16 *p) const {
-        const u16 *a = (const u16 *)ptr;
+        const u16 *a = (const u16 *)b.buf;
         return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
     }
     bool operator!=(const u16 *p) const { return !(*this == p); }
@@ -4457,7 +4454,7 @@ extern "C" void func_0000F150(s32 item) {
     const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C798, -1);
     sub = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf1, (const wchar_t *) buf2, 0, 0, 0, 0, 0, 0, 0);
     paf::SurfaceRCPtr<paf::Surface> tex = D_00061DFC->GetTexture(D_0005C7A8);
-    sceVshCommonGui_D4353F96(&tex, (title != (const u16 *) D_000021EC) ? title.buf : (const u16 *) D_00061F94, (s32) sub.buf);
+    sceVshCommonGui_D4353F96(&tex, (title != (const u16 *) D_000021EC) ? (const u16 *) title.b.buf : (const u16 *) D_00061F94, (s32) sub.b.buf);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F150);

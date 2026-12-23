@@ -38,13 +38,12 @@ struct Alloc4392C {
     ~Alloc4392C() {}
 };
 struct Str4392C {
-    char *buf;
+    MuBuf_00001290 b;
     s32 len;
-    Str4392C(const char *s, const Alloc4392C &a = Alloc4392C()) : buf(&PRX_ZERO), len(0) {
+    Str4392C(const char *s, const Alloc4392C &a = Alloc4392C()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_00001340((s32) this, (s32) s);
-    }
-    ~Str4392C() {
-        ((MuBuf_00001290 *) this)->~MuBuf_00001290();
     }
 };
 extern "C" void func_0004D6E0(Sub4392C *, Str4392C *);
@@ -63,7 +62,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         s32 cmp;
         {
             Str4392C tmp(path);
-            cmp = sce_paf_private_strcmp(*s, tmp.buf);
+            cmp = sce_paf_private_strcmp(*s, tmp.b.buf);
         }
         if (cmp == 0) {
             func_0002DC98((s32) this->lock14);
@@ -78,7 +77,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         s32 cmp;
         {
             Str4392C tmp(path);
-            cmp = sce_paf_private_strcmp(*s, tmp.buf);
+            cmp = sce_paf_private_strcmp(*s, tmp.b.buf);
         }
         if (cmp == 0) {
             this->unk58 = this->unk5C;
@@ -111,13 +110,12 @@ struct VStrAlloc43B24 {
 };
 
 struct VStr43B24 {
-    const char *buf;
+    MuBuf_00001290 b;
     s32 len;
-    VStr43B24(const char *s, const VStrAlloc43B24 &a = VStrAlloc43B24()) : buf(&PRX_ZERO), len(0) {
+    VStr43B24(const char *s, const VStrAlloc43B24 &a = VStrAlloc43B24()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_00001340((s32) this, (s32) s);
-    }
-    ~VStr43B24() {
-        ((MuBuf_00001290 *) this)->~MuBuf_00001290();
     }
 };
 

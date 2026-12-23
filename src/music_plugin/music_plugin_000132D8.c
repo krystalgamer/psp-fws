@@ -878,15 +878,16 @@ extern "C" s32 scePaf_DB230BE1(void *, const void *, s32);
 extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
 
 struct Str1519C {
-    u16 *buf;
+    Str_000012C0 b;
     s32 len;
     s32 pad[6];
-    Str1519C() : buf((u16 *) &PRX_ZERO), len(0) {}
-    ~Str1519C() { ((Str_000012C0 *) this)->~Str_000012C0(); }
+    Str1519C() { b.buf = &PRX_ZERO; len = 0; }
     bool operator==(const Str1519C &o) const {
         bool eq = false;
-        if (*buf == *o.buf) {
-            if (sce_paf_private_wcscmp(buf, o.buf) == 0) {
+        const u16 *p = (const u16 *) b.buf;
+        const u16 *q = (const u16 *) o.b.buf;
+        if (*p == *q) {
+            if (sce_paf_private_wcscmp(p, q) == 0) {
                 eq = true;
             }
         }
@@ -897,8 +898,9 @@ struct Str1519C {
     }
     bool operator==(const u16 *o) const {
         bool eq = false;
-        if (*buf == *o) {
-            if (sce_paf_private_wcscmp(buf, o) == 0) {
+        const u16 *p = (const u16 *) b.buf;
+        if (*p == *o) {
+            if (sce_paf_private_wcscmp(p, o) == 0) {
                 eq = true;
             }
         }
