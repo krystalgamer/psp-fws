@@ -747,7 +747,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000148C);
 
 #if FW_VERSION == 100
 int func_00001580(struct adhocctl_ctx *p) {
-    u8 ssid[33];
+    struct adhocctl_ssid ssid;
     u32 prp_param[5];
     char nickname[0x80];
     struct {
@@ -798,8 +798,8 @@ int func_00001580(struct adhocctl_ctx *p) {
     if (ret < 0) {
         goto err;
     }
-    __builtin_memset(ssid, 0, sizeof(ssid));
-    ret = func_00001498(p, ssid, &ch);
+    __builtin_memset(&ssid, 0, sizeof(ssid));
+    ret = func_00001498(p, &ssid, &ch);
     if (ret < 0) {
         goto err;
     }
@@ -809,7 +809,7 @@ int func_00001580(struct adhocctl_ctx *p) {
         goto err;
     }
     func_00004A64(&req, 0, sizeof(req));
-    func_00004A30(req.ssid, ssid, len);
+    func_00004A30(req.ssid, &ssid, len);
     req.ssidlen = len;
     req.bsstype = 2;
     req.beacon = 100;
@@ -1117,12 +1117,12 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BD4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-int func_00001498(s32 arg0, s32 arg1, int *channel)
+int func_00001498(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, int *channel)
 {
 	int val;
 	int ret;
 
-	func_00004A64((void *)arg1, 0, 0x21);
+	func_00004A64(ssid, 0, 0x21);
 	ret = sceUtilityGetSystemParamInt(2, &val);
 	if (ret < 0)
 		return ret;
@@ -1135,17 +1135,17 @@ int func_00001498(s32 arg0, s32 arg1, int *channel)
 	}
 	if ((u32)(*channel - 1) >= 14)
 		return 0x80410B81;
-	return func_000015AC(arg0, arg1, 0x4C, arg0 + 0x28);
+	return func_000015AC(p, ssid, 'L', &p->group_name);
 }
 #endif
 
 #if FW_VERSION == 100
-s32 func_00001498(char *dst, char *buf, s32 *chan)
+s32 func_00001498(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, s32 *chan)
 {
 	s32 ch;
 	s32 ret;
 
-	func_00004A64(buf, 0, 0x21);
+	func_00004A64(ssid, 0, 0x21);
 	ret = sceUtilityGetSystemParamInt(2, &ch);
 	if (ret < 0)
 		return ret;
@@ -1157,7 +1157,7 @@ s32 func_00001498(char *dst, char *buf, s32 *chan)
 		*chan = 11;
 	if ((u32)(*chan - 1) >= 14)
 		return 0x80410B81;
-	return func_000015AC((s32)dst, (s32)buf, 0x4C, (s32)(dst + 0x24));
+	return func_000015AC(p, ssid, 'L', &p->group_name);
 }
 #endif
 
@@ -1165,28 +1165,68 @@ s32 func_00001498(char *dst, char *buf, s32 *chan)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001498);
 #endif
 
-#if FW_VERSION == 100
-s32 func_0000155C(s32 arg0, s32 arg1) {
-    func_00004A64(arg1, 0, 0x21);
-    return func_000015AC(arg0, arg1, 0x47, arg0 + 0x24);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_0000155C(s32 arg0, s32 arg1) {
-    func_00004A64(arg1, 0, 0x21);
-    return func_000015AC(arg0, arg1, 0x47, arg0 + 0x28);
+#if FW_VERSION < 201
+s32 func_0000155C(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid) {
+    func_00004A64(ssid, 0, 0x21);
+    return func_000015AC(p, ssid, 'G', &p->group_name);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_0000155C(s32 arg0, s32 arg1) {
-    sceNetMemset(arg1, 0, 0x21);
-    return func_00001BD4(arg0, arg1, 0x47, arg0 + 0x24);
+s32 func_0000155C(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid) {
+    sceNetMemset(ssid, 0, 0x21);
+    return func_00001BD4(p, ssid, 'G', &p->group_name);
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 260 || FW_VERSION >= 282
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000610C);
+#endif
+
+#if FW_VERSION < 151
+/* "PSP_<A|X|S>product_<L|G>_group"; returns the length */
+s32 func_000015AC(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, const char lobby_type,
+                  const struct SceNetAdhocctlGroupName *group_name)
+{
+    s32 index;
+    s32 i;
+    char type;
+
+    if (p->adhoc_id.type == 0)
+        type = 'A';
+    else if (p->adhoc_id.type == 1)
+        type = 'X';
+#if FW_VERSION == 100
+    else if (p->adhoc_id.type == 0x80)
+#else
+    else if (p->adhoc_id.type == 2)
+#endif
+        type = 'S';
+    else
+        return 0x80410B04;
+
+    func_00004A64(ssid, 0, 0x21);
+    __builtin_memcpy(&ssid->data[0], "PSP", 3);
+    __builtin_memcpy(&ssid->data[3], "_", 1);
+    __builtin_memcpy(&ssid->data[4], &type, 1);
+    __builtin_memcpy(&ssid->data[5], p->adhoc_id.data, 9);
+    __builtin_memcpy(&ssid->data[14], "_", 1);
+    __builtin_memcpy(&ssid->data[15], &lobby_type, 1);
+    __builtin_memcpy(&ssid->data[16], "_", 1);
+    index = 17;
+    if (group_name != NULL && group_name->data[0] != 0) {
+        for (i = 0; i < 8; i++) {
+            if (group_name->data[i] == 0)
+                break;
+            ssid->data[index] = group_name->data[i];
+            index++;
+        }
+    }
+    return index;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000015AC);
 #endif
 
@@ -1199,10 +1239,6 @@ void func_00002014(struct Unk_func_00002014_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000610C);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BD4);
 #endif
@@ -1211,7 +1247,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BD4);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002E70);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006240);
 #endif
 
