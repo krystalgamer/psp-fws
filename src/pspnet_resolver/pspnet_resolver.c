@@ -1219,8 +1219,49 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000019A4);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001B9C);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 282
+#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", set_domain_name);
+#endif
+
+#if FW_VERSION == 100
+int set_domain_name(char **top_ptr, char *border, const char *hostname) {
+    int ret = 0;
+    int last = 0;
+    char *buf = *top_ptr;
+    char *next;
+    const char *ptr1 = hostname;
+    const char *ptr2;
+    u_int8_t label_len;
+
+    do {
+        ptr2 = func_00001FB0(ptr1, '.');
+        if (ptr2 == NULL) {
+            ptr2 = func_00001FB0(ptr1, '\0');
+            last = 1;
+        }
+        label_len = ptr2 - ptr1;
+        next = buf + label_len + 1;
+        if (next > border) {
+            ret = 0x8041040C;
+            goto out;
+        }
+        memcpy(buf, &label_len, 1);
+        buf++;
+        memcpy(buf, ptr1, label_len);
+        ptr1 += label_len;
+        buf += label_len;
+        ptr1++;
+    } while (!last);
+    next = buf + 1;
+    if (next > border) {
+        ret = 0x8041040C;
+        goto out;
+    }
+    *buf = '\0';
+    *top_ptr = next;
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
