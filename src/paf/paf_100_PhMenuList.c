@@ -279,25 +279,25 @@ INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", _ZN3paf10PhMenuList10UpdateItemEi
 
 #if FW_VERSION == 100
 extern "C" void func_0008F7A4(void *, s32);
-extern "C" s32 func_000E9AF0(u8 *self, paf::PhEvent *ev) {
-    ((paf::PhHandler *) self)->HandleKeycodeEvent(ev);
+s32 paf::PhMenuList::HandleKeyEvent(paf::PhEvent *ev) {
+    paf::PhHandler::HandleKeycodeEvent(ev);
     if ((u16) ev->type == 0x11) {
         u32 key = ev->unk8;
         switch (key & 0xFF) {
         case 1:
-            if (*(s32 *) (self + 0x6D0) > 0) {
-                ((paf::PhHandler *) self)->DoCallBack(0x80008, ev);
-                func_0008F7A4(self, *(s32 *) (self + 0x6D0) - 1);
+            if (unk6D0 > 0) {
+                DoCallBack(0x80008, ev);
+                func_0008F7A4(this, unk6D0 - 1);
             } else {
-                self[0x331] = 1;
+                unk331 = 1;
             }
             break;
         case 2:
-            if (*(s32 *) (self + 0x6D0) < *(s32 *) (self + 0x338) - 1) {
-                ((paf::PhHandler *) self)->DoCallBack(0x80008, ev);
-                func_0008F7A4(self, *(s32 *) (self + 0x6D0) + 1);
+            if (unk6D0 < unk338 - 1) {
+                DoCallBack(0x80008, ev);
+                func_0008F7A4(this, unk6D0 + 1);
             } else {
-                self[0x331] = 1;
+                unk331 = 1;
             }
             break;
         case 26:
@@ -305,26 +305,26 @@ extern "C" s32 func_000E9AF0(u8 *self, paf::PhEvent *ev) {
                 break;
             }
             {
-                s32 idx = *(s32 *) (self + 0x6D0);
-                s32 m = idx % (*(s32 *) (self + 0x33C) + 1);
-                u8 *o = **(u8 ***) (*(u8 **) (self + 0x6B8) + (m << 4));
+                s32 idx = unk6D0;
+                s32 m = idx % (unk33C + 1);
+                u8 *o = **(u8 ***) ((u8 *) unk6B8 + (m << 4));
                 if (*(s32 *) (o + 0x1EC) == 2) {
-                    ((paf::PhHandler *) self)->DoCallBack(0x80007, ev);
-                    idx = *(s32 *) (self + 0x6D0);
+                    DoCallBack(0x80007, ev);
+                    idx = unk6D0;
                 }
                 ev->unkC = idx;
-                ((paf::PhHandler *) self)->DoCallBack(0x80004, ev);
+                DoCallBack(0x80004, ev);
             }
             break;
         case 27:
             if (!((key >> 8) & 0x80)) {
-                ((paf::PhHandler *) self)->DoCallBack(0x80003, ev);
+                DoCallBack(0x80003, ev);
             }
             break;
         case 28:
             if (!((key >> 8) & 0x80)) {
-                ev->unkC = *(s32 *) (self + 0x6D0);
-                ((paf::PhHandler *) self)->DoCallBack(0x80005, ev);
+                ev->unkC = unk6D0;
+                DoCallBack(0x80005, ev);
             }
             break;
         }
@@ -393,31 +393,31 @@ struct PhMenuList100 {
 };
 
 extern "C" {
-void func_0008B430(PhMenuList100 *self, paf::PhEvent *ev);
-void func_0008B5B0(PhMenuList100 *self, s32 a1, u8 a2);
-void func_0008B784(PhMenuList100 *self);
-vec4 func_0008FC90(PhMenuList100 *self);
-s32 func_0008CE10(PhMenuList100 *self, s32 a1, s32 a2, s32 a3);
-void func_0008D798(PhMenuList100 *self, s32 a1, s32 a2);
-void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col);
+void func_0008B430(paf::PhMenuList *, paf::PhEvent *);
+void func_0008B5B0(paf::PhMenuList *, s32, u8);
+void func_0008B784(paf::PhMenuList *);
+vec4 func_0008FC90(paf::PhMenuList *);
+s32 func_0008CE10(paf::PhMenuList *, s32, s32, s32);
+void func_0008D798(paf::PhMenuList *, s32, s32);
+void func_0008FB88(paf::PhMenuList *, s32, vec4);
 }
 
-extern "C" void func_0008EDEC(PhMenuList100 *self, paf::PhEvent *ev) {
+void paf::PhMenuList::OnMenuEvent(paf::PhEvent *ev) {
     vec4 col;
     col.x = 1.0f;
     col.y = 1.0f;
     col.z = 1.0f;
     col.w = 0.0f;
-    self->unk6FC->SetAnim(0x1000002, 100.0f, 0.0f, 0, col);
-    if (self->unk330 != 0 && self->unk331 != 0) {
-        ((paf::PhHandler *)self)->DoCallBack(0x80008, (paf::PhEvent *)ev);
+    unk6FC->SetAnim(0x1000002, 100.0f, 0.0f, 0, col);
+    if (unk330 != 0 && unk331 != 0) {
+        DoCallBack(0x80008, ev);
         col.x = 0.9f;
         col.y = 0.9f;
         col.z = 0.9f;
         col.w = 1.0f;
-        func_0008FB88(self, self->unk6D0, col);
+        func_0008FB88(this, unk6D0, col);
     }
-    func_0008B430(self, ev);
+    func_0008B430(this, ev);
 }
 #elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_0008EDEC);
@@ -428,8 +428,8 @@ INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000E9CA8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000E9ED8(PhMenuList100 *self, s32 a1, u8 a2) {
-    paf::PhWidget *w = self->unk6FC;
+void paf::PhMenuList::SetMenuState(s32 a1, u8 a2) {
+    paf::PhWidget *w = unk6FC;
     vec4 col;
     col.x = 1.0f;
     col.y = 1.0f;
@@ -441,15 +441,15 @@ extern "C" void func_000E9ED8(PhMenuList100 *self, s32 a1, u8 a2) {
     col.y = 1.0f;
     col.z = 1.0f;
     col.w = 1.0f;
-    self->unk6FC->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, col);
-    if (self->unk330 != 0) {
+    unk6FC->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, col);
+    if (unk330 != 0) {
         col.x = 1.0f;
         col.y = 1.0f;
         col.z = 1.0f;
         col.w = 1.0f;
-        func_0008FB88(self, self->unk6D0, col);
+        func_0008FB88(this, unk6D0, col);
     }
-    func_0008B5B0(self, a1, a2);
+    func_0008B5B0(this, a1, a2);
 }
 #elif FW_VERSION < 250 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000E9ED8);
@@ -481,21 +481,21 @@ s32 func_00091BD4(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0008EFCC(PhMenuList100 *self) {
-    func_0008B784(self);
-    if (self->unk6C8 != 0) {
-        if (!((paf::PhHandler *)self)->IsTimerCB(0x100000C)) {
-            vec4 sz = func_0008FC90(self);
+void paf::PhMenuList::UpdateMenuLayout() {
+    func_0008B784(this);
+    if (unk6C8 != 0) {
+        if (!IsTimerCB(0x100000C)) {
+            vec4 sz = func_0008FC90(this);
             if (sz.x != 0.0f) {
-                self->unk6E0 = sz.x;
-                self->unk6EC = sz.y;
+                unk6E0 = sz.x;
+                unk6EC = sz.y;
                 vec4 v;
                 v.x = sz.x + 40.0f;
                 v.y = sz.y;
                 v.z = 0.0f;
                 v.w = 1.0f;
-                self->unk6FC->vfunc74(0x12, v);
-                self->unk6C8 = 0;
+                unk6FC->vfunc74(0x12, v);
+                unk6C8 = 0;
             }
         }
     }
@@ -563,21 +563,14 @@ s32 func_000EA314(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void func_000E54F4(void *, s32, float);
-struct Obj_EA3B4 {
-    u8 pad[0x6D0];
-    s32 unk6D0;
-    float unk6D4;
-    u8 pad6D8[0x6FC - 0x6D8];
-    paf::PhWidget *w6FC;
-};
-extern "C" s32 func_000EA3B4(Obj_EA3B4 *self, s32 arg1, float val) {
-    ((void (*)(void *, s32, float))func_000E54F4)(self, arg1, val);
+s32 paf::PhMenuList::SetMenuStyleFloat(s32 arg1, float val) {
+    ((void (*)(void *, s32, float))func_000E54F4)(this, arg1, val);
     if (arg1 == 0x30 && val > 0.0f) {
-        float y = -val * (float)self->unk6D0;
-        self->unk6D4 = y;
+        float y = -val * (float)unk6D0;
+        unk6D4 = y;
         vec4 pos;
         pos.x = 0.0f; pos.y = y; pos.z = 0.0f; pos.w = 1.0f;
-        paf::PhWidget *w = self->w6FC;
+        paf::PhWidget *w = unk6FC;
         w->SetPos_ontimer(pos, 0);
         w->KillTimerCB(0x1000001);
     }
@@ -775,37 +768,37 @@ INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_00092094);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0008F378(PhMenuList100 *self, const vec4 &sz) {
-    ((paf::PhWidget *)self)->SetSize_ontimer(sz);
+void paf::PhMenuList::SetMenuSize(const vec4 &sz) {
+    SetSize_ontimer(sz);
     float x = sz.x;
     if (x != 0.0f) {
-        self->unk6E8 = x;
-        self->unk6E4 = x;
-        self->unk6E0 = x;
+        unk6E8 = x;
+        unk6E4 = x;
+        unk6E0 = x;
         float y = sz.y;
-        self->unk6F4 = y;
-        self->unk6F0 = y;
-        self->unk6EC = y;
+        unk6F4 = y;
+        unk6F0 = y;
+        unk6EC = y;
         vec4 v;
         v.x = x + 40.0f;
         v.y = y;
         v.z = 0.0f;
         v.w = 1.0f;
-        self->unk6FC->vfunc74(0x12, v);
-        self->unk6C8 = 0;
+        unk6FC->vfunc74(0x12, v);
+        unk6C8 = 0;
     }
 }
 
-extern "C" s32 func_0008F420(PhMenuList100 *self, s32 a1, s32 a2, s32 a3) {
-    s32 r = func_0008CE10(self, a1, a2, a3);
+s32 paf::PhMenuList::SetMenuItemStyle(s32 a1, s32 a2, s32 a3) {
+    s32 r = func_0008CE10(this, a1, a2, a3);
     if (r != 0) {
         return r;
     }
-    paf::PhWidget *w = self->unk6FC;
-    self->unk6C8 = 1;
-    self->unk6D0 = a3;
-    float y = -self->unk334 * (float)a3;
-    self->unk6D4 = y;
+    paf::PhWidget *w = unk6FC;
+    unk6C8 = 1;
+    unk6D0 = a3;
+    float y = -unk334 * (float)a3;
+    unk6D4 = y;
     vec4 pos;
     pos.x = 0.0f;
     pos.y = y;

@@ -171,22 +171,21 @@ Class_0019B548::~Class_0019B548() {
 
 #if FW_VERSION == 100
 extern const float D_0012F9D4;
-extern "C" int func_000F2D88(char *self, char *ev);
 
-int func_000F2D88(char *self, char *ev) {
-    if (*(u16 *) (ev + 4) == 0x11) {
-        switch (*(u8 *) (ev + 8)) {
+int paf::PhXmBar::HandleKeyEvent(paf::PhEvent *ev) {
+    if (*(u16 *) ((char *) ev + 4) == 0x11) {
+        switch (*(u8 *) ((char *) ev + 8)) {
         case 3:
-            if (*(s32 *) (self + 0x338) > 0) {
-                ((paf::PhHandler *)(self))->DoCallBack(0x80007, (paf::PhEvent *)(ev));
+            if (curList > 0) {
+                DoCallBack(0x80007, ev);
             }
-            ((paf::PhXmBar *)(self))->ScrollLeft(D_0012F9D4, (paf::PhEvent *)(0));
+            ScrollLeft(D_0012F9D4, 0);
             break;
         case 4:
-            if (*(s32 *) (self + 0x338) < *(s32 *) (self + 0x334) - 1) {
-                ((paf::PhHandler *)(self))->DoCallBack(0x80007, (paf::PhEvent *)(ev));
+            if (curList < numColumns - 1) {
+                DoCallBack(0x80007, ev);
             }
-            ((paf::PhXmBar *)(self))->ScrollRight(D_0012F9D4, (paf::PhEvent *)(0));
+            ScrollRight(D_0012F9D4, 0);
             break;
         case 0: case 1: case 2: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13:
         case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
@@ -195,7 +194,7 @@ int func_000F2D88(char *self, char *ev) {
             break;
         }
     }
-    ((paf::PhHandler *)(self))->HandleKeycodeEvent((paf::PhEvent *)(ev));
+    paf::PhHandler::HandleKeycodeEvent(ev);
     return 1;
 }
 #else
@@ -206,11 +205,6 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 extern const float D_0012F9D8;
 extern "C" void func_000F64EC(void *, void *, void *);
 extern "C" void func_000F4D70(void *, void *);
-extern "C" void func_000F4A98(paf::PhWidget *, paf::PhEvent *, void *);
-extern "C" void func_000F4AFC(paf::PhWidget *, paf::PhEvent *, void *);
-extern "C" void func_000F4B60(paf::PhWidget *, paf::PhEvent *, void *);
-extern "C" void func_000F4BD4(paf::PhWidget *, paf::PhEvent *, void *);
-extern "C" void func_000F4C38(paf::PhWidget *, paf::PhEvent *, void *);
 
 typedef void (*XmCB_SetListNum)(paf::PhWidget *, paf::PhEvent *, void *);
 
@@ -225,11 +219,11 @@ void paf::PhXmBar::SetListNum(int num) {
             func_000F64EC(tmp, *(void **) ((u8 *) this + 0x330), 0);
             paf::PhXmList *l = tmp;
             func_000F4D70((u8 *) this + 0x360, &l);
-            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80001, func_000F4A98, this);
-            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80002, func_000F4AFC, this);
-            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80003, func_000F4B60, this);
-            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80004, func_000F4BD4, this);
-            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80005, func_000F4C38, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80001, (XmCB_SetListNum) &paf::PhXmBar::OnListCb1, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80002, (XmCB_SetListNum) &paf::PhXmBar::OnListCb2, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80003, (XmCB_SetListNum) &paf::PhXmBar::OnListCb3, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80004, (XmCB_SetListNum) &paf::PhXmBar::OnListCb4, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80005, (XmCB_SetListNum) &paf::PhXmBar::OnListCb5, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80006, (XmCB_SetListNum) func_000F4C9C, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80007, (XmCB_SetListNum) func_000F4CC8, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80008, (XmCB_SetListNum) func_000F4CF4, this);
@@ -255,11 +249,9 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000F3100(char *self, s32 i, s32 n);
-
-s32 func_000F3100(char *self, s32 i, s32 n) {
+s32 paf::PhXmBar::SetListItemNum(s32 i, s32 n) {
     s32 off = i << 2;
-    return (s32)(((paf::PhXmList *)(*(void **)(*(s32 *)(self + 0x360) + off)))->SetItemNum(n));
+    return (s32)(((paf::PhXmList *)(*(void **)((u8 *)columns + off)))->SetItemNum(n));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3100);
@@ -284,42 +276,36 @@ struct Obj_F3180 {
     s32 CallA8(s32 a1, s32 a2) { return ((s32 (*)(void *, s32, s32))vtbl[0xA8 / 4])(this, a1, a2); }
     s32 CallC8(s32 a1, s32 a2) { return ((s32 (*)(void *, s32, s32))vtbl[0xC8 / 4])(this, a1, a2); }
 };
-struct List_F3180 {
-    u8 pad0[0x334];
-    s32 f334;
-    u8 pad338[0x360 - 0x338];
-    PafArray<Obj_F3180 *> arr360;
-};
 
-extern "C" s32 func_000F3180(List_F3180 *self, s32 arg1, u32 arg2) {
+s32 paf::PhXmBar::SetBarTexture(s32 arg1, u32 arg2) {
     s32 idx = arg2 >> 24;
     s32 lo = arg2 & 0xFFFF;
-    if (idx >= 0 && idx < self->f334) {
+    if (idx >= 0 && idx < numColumns) {
         if (lo < 0x26) {
-            return self->arr360[idx]->CallA8(arg1, arg2 & 0xFFFFFF);
+            return (*(PafArray<Obj_F3180 *> *) &columns)[idx]->CallA8(arg1, arg2 & 0xFFFFFF);
         }
         switch (lo) {
         case 0x26:
-            return self->arr360[idx]->CallA8(arg1, 0x19);
+            return (*(PafArray<Obj_F3180 *> *) &columns)[idx]->CallA8(arg1, 0x19);
         case 0x27:
-            return self->arr360[idx]->CallA8(arg1, 0x1A);
+            return (*(PafArray<Obj_F3180 *> *) &columns)[idx]->CallA8(arg1, 0x1A);
         }
     }
     return -1;
 }
 
-extern "C" s32 func_000F3218(List_F3180 *self, s32 arg1, u32 arg2) {
+s32 paf::PhXmBar::GetBarTexture(s32 arg1, u32 arg2) {
     s32 idx = arg2 >> 24;
     s32 lo = arg2 & 0xFFFF;
-    if (idx >= 0 && idx < self->f334) {
+    if (idx >= 0 && idx < numColumns) {
         if (lo < 0x26) {
-            return self->arr360[idx]->CallC8(arg1, arg2 & 0xFFFFFF);
+            return (*(PafArray<Obj_F3180 *> *) &columns)[idx]->CallC8(arg1, arg2 & 0xFFFFFF);
         }
         switch (lo) {
         case 0x26:
-            return self->arr360[idx]->CallC8(arg1, 0x19);
+            return (*(PafArray<Obj_F3180 *> *) &columns)[idx]->CallC8(arg1, 0x19);
         case 0x27:
-            return self->arr360[idx]->CallC8(arg1, 0x1A);
+            return (*(PafArray<Obj_F3180 *> *) &columns)[idx]->CallC8(arg1, 0x1A);
         }
     }
     return -1;
@@ -334,25 +320,19 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3218);
 struct PhXmChild_96C98 {
     void **vt;
 };
-struct PhXmBar_96C98 {
-    u8 pad0[0x334];
-    s32 count334;
-    u8 pad338[0x360 - 0x338];
-    PhXmChild_96C98 **arr360;
-};
 
-extern "C" s32 func_00096C98(PhXmBar_96C98 *self, void *arg1, u32 id) {
+s32 paf::PhXmBar::ReleaseBarTexture(void *arg1, u32 id) {
     s32 idx = id >> 24;
     s32 lo = id & 0xFFFF;
-    if (idx < 0 || idx >= self->count334) {
+    if (idx < 0 || idx >= numColumns) {
         return -1;
     }
     if (__builtin_expect(lo < 0x26, 1)) {
-        PhXmChild_96C98 *c = *(PhXmChild_96C98 **)((u8 *) self->arr360 + (idx << 2));
+        PhXmChild_96C98 *c = *(PhXmChild_96C98 **)((u8 *) columns + (idx << 2));
         return ((s32 (*)(PhXmChild_96C98 *, void *, u32)) c->vt[0xB0 / 4])(c, arg1, id & 0xFFFFFF);
     }
     if (__builtin_expect(lo == 0x27, 0)) {
-        PhXmChild_96C98 *c = *(PhXmChild_96C98 **)((u8 *) self->arr360 + (idx << 2));
+        PhXmChild_96C98 *c = *(PhXmChild_96C98 **)((u8 *) columns + (idx << 2));
         return ((s32 (*)(PhXmChild_96C98 *, void *, u32)) c->vt[0xB0 / 4])(c, arg1, 0x1A);
     }
     return -1;
@@ -600,15 +580,11 @@ void paf::PhXmBar::UpdateItems(int i) {
 struct PhXmChild_977A8 {
     void **vt;
 };
-struct PhXmBar_977A8 {
-    u8 pad[0x360];
-    PhXmChild_977A8 **arr360;
-};
 
-extern "C" s32 func_000977A8(PhXmBar_977A8 *self, u32 style, s32 v) {
+s32 paf::PhXmBar::SetBarStyleInt(u32 style, s32 v) {
     u32 lo = style & 0xFFFF;
     if ((s32) lo < 0x2F) {
-        return ((paf::PhWidget *) self)->paf::PhWidget::SetStyle(lo, v);
+        return paf::PhWidget::SetStyle(lo, v);
     }
     if ((s32) lo < 0x4F) {
         u32 hi = style >> 24;
@@ -616,16 +592,16 @@ extern "C" s32 func_000977A8(PhXmBar_977A8 *self, u32 style, s32 v) {
         if (mid == 0xFF) {
             mid = 0xFFFF;
         }
-        PhXmChild_977A8 *c = *(PhXmChild_977A8 **)((u8 *) self->arr360 + (hi << 2));
+        PhXmChild_977A8 *c = *(PhXmChild_977A8 **)((u8 *) columns + (hi << 2));
         return ((s32 (*)(PhXmChild_977A8 *, u32, s32)) c->vt[0x6C / 4])(c, (mid << 16) | lo, v);
     }
     return -1;
 }
 
-extern "C" s32 func_00097834(PhXmBar_977A8 *self, u32 style, vec4 const &v) {
+s32 paf::PhXmBar::SetBarStyleVec4(u32 style, vec4 const &v) {
     u32 lo = style & 0xFFFF;
     if ((s32) lo < 0x2F) {
-        return ((paf::PhWidget *) self)->paf::PhWidget::SetStyle(lo, v);
+        return paf::PhWidget::SetStyle(lo, v);
     }
     if ((s32) lo < 0x4F) {
         u32 hi = style >> 24;
@@ -633,7 +609,7 @@ extern "C" s32 func_00097834(PhXmBar_977A8 *self, u32 style, vec4 const &v) {
         if (mid == 0xFF) {
             mid = 0xFFFF;
         }
-        PhXmChild_977A8 *c = *(PhXmChild_977A8 **)((u8 *) self->arr360 + (hi << 2));
+        PhXmChild_977A8 *c = *(PhXmChild_977A8 **)((u8 *) columns + (hi << 2));
         return ((s32 (*)(PhXmChild_977A8 *, u32, vec4 const &)) c->vt[0x74 / 4])(c, (mid << 16) | lo, v);
     }
     return -1;

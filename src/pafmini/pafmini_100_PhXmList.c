@@ -427,7 +427,6 @@ s32 paf::PhXmList::SetItemType(int type, int idx) {
 
 
 
-extern "C" void func_0006AF3C(void ***self, float a, float b);
 
 void paf::PhXmList::IconSize(int i, vec4 const &v, float a, float b) {
     PafListNode<paf::PhXmItem *> *it;
@@ -558,7 +557,7 @@ static inline void setPosNow_XI(paf::PhWidget *w, const vec4 &p) {
     } \
     itemIt.node = items->next; \
     PafListAdvance(itemIt.node, ItemIndex(idx)); \
-    func_0006AF3C((void ***)itemIt.node->value, 0.0f, 0.0f); \
+    itemIt.node->value->FocusOut(0.0f, 0.0f); \
     itemIt.node->value->IconSize(vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f); \
     setPosNow_XI(itemIt.node->value, pos); \
 } while (0)
@@ -577,7 +576,7 @@ void paf::PhXmList::InsertItem(int idx) {
         DispatchEvent(0x80004, 0, 0);
         PafListIter<paf::PhXmItem *> itemIt;
         itemIt.node = items->next;
-        func_0006AF3C((void ***)itemIt.node->value, 0.0f, 0.0f);
+        itemIt.node->value->FocusOut(0.0f, 0.0f);
         itemIt.node->value->IconSize(vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
         setPosNow_XI(itemIt.node->value, zero);
     } else {
@@ -675,7 +674,7 @@ void paf::PhXmList::ScrollUp(float t, paf::PhEvent *ev) {
         if (unk3A9 != 0) {
             (*it)->BlinkEnd(10.0f);
         }
-        func_0006AF3C((void ***) *(it--), 200.0f, 0.0f);
+        (*(it--))->FocusOut(200.0f, 0.0f);
         (*it)->FocusIn(200.0f, 0.0f);
         if (unk3A9 != 0) {
             (*it)->BlinkStart(t);
@@ -706,7 +705,7 @@ void paf::PhXmList::ScrollDown(float t, paf::PhEvent *ev) {
         if (unk3A9 != 0) {
             (*it)->BlinkEnd(10.0f);
         }
-        func_0006AF3C((void ***) *(it++), 200.0f, 0.0f);
+        (*(it++))->FocusOut(200.0f, 0.0f);
         (*it)->FocusIn(200.0f, 0.0f);
         if (unk3A9 != 0) {
             (*it)->BlinkStart(t);
@@ -821,7 +820,7 @@ void paf::PhXmList::RecycleTopItem() {
     item->SetPos_ontimer(vec4(pos.x, pos.y, pos.z, 1.0f), 0);
     ((paf::PhHandler *)item)->KillTimerCB(0x1000001);
     scePaf_F577BC82((s32)*it);
-    func_0006AF3C((void ***)*it, 0.0f, 0.0f);
+    ((paf::PhXmItem *)*it)->FocusOut(0.0f, 0.0f);
     MoveItemToBack(0);
 }
 #else
@@ -847,7 +846,7 @@ void paf::PhXmList::RecycleBottomItem() {
     item->SetPos_ontimer(vec4(pos.x, pos.y, pos.z, 1.0f), 0);
     ((paf::PhHandler *)item)->KillTimerCB(0x1000001);
     scePaf_F577BC82((s32)*it);
-    func_0006AF3C((void ***)*it, 0.0f, 0.0f);
+    ((paf::PhXmItem *)*it)->FocusOut(0.0f, 0.0f);
     MoveItemToFront(itemCount - 1);
 }
 #else
@@ -1445,7 +1444,7 @@ void paf::PhXmList::LayoutItems(float arg1) {
                     (*it)->BlinkStart(arg1);
                 }
             } else {
-                func_0006AF3C((void ***) *it, arg1, 0.0f);
+                (*it)->FocusOut(arg1, 0.0f);
                 if (unk3A9) {
                     (*it)->BlinkEnd(10.0f);
                 }
@@ -1672,7 +1671,7 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     }
     it = items->next;
     PafListAdvance(it, idx);
-    func_0006B1C0(it->value, a, b);
+    it->value->CloseOff(a, b);
     unk3B0 = 0;
     LayoutItems(200.0f);
 }
@@ -1743,7 +1742,7 @@ void paf::PhXmList::IconMove(int i, vec4 const &v, float a, float b, bool rel) {
     it = items->next;
     PafListAdvance(it, ItemIndex(i));
     paf::PhXmItem *item = it->value;
-    func_0006B610(item, v - base, a, b, 0);
+    item->IconMove(v - base, a, b, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb);
@@ -1890,14 +1889,14 @@ void paf::PhXmList::InfoEnter(float a, float b) {
     PafListNode<paf::PhXmItem *> *it = items->next;
 
     PafListAdvance(it, focusIndex);
-    func_0006BBD4(it->value, a, b);
+    it->value->InfoEnter(a, b);
 }
 
 void paf::PhXmList::InfoExit(float a, float b) {
     PafListNode<paf::PhXmItem *> *it = items->next;
 
     PafListAdvance(it, focusIndex);
-    func_0006BC30(it->value, a, b);
+    it->value->InfoExit(a, b);
 }
 
 int paf::PhXmList::CreateExtendedItemPtr(int i) {
@@ -1909,7 +1908,7 @@ int paf::PhXmList::CreateExtendedItemPtr(int i) {
     }
     it = items->next;
     PafListAdvance(it, idx);
-    return func_0006BE44(it->value);
+    return it->value->CreateExtendedItemPtr();
 }
 
 s32 paf::PhXmList::GetExtendedItemPtr(int i) {
