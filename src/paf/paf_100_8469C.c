@@ -70,8 +70,7 @@ struct W_DDFC8 {
     u8 pad[0x340];
     s32 unk344;
 };
-struct Obj_DDFC8 {
-    u8 pad0[0x330];
+struct Obj_DDFC8 : public paf::PhWidget {
     s32 unk330;
     void *unk334;
     s32 unk338[8];
@@ -101,7 +100,7 @@ s32 Obj_DDFC8::Method(s32 mode) {
     case 1: {
         if (this->unk35C != 0) return -1;
         this->unk35C = 1;
-        ((paf::PhHandler *) this)->DoCallBack(0x80000, &ev);
+        DoCallBack(0x80000, &ev);
         this->unk334 = 0;
         W_DDFC8 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
         return ((s32 (*)(W_DDFC8 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
@@ -119,13 +118,13 @@ s32 Obj_DDFC8::Method(s32 mode) {
             if (this->unk380 == 12) this->unk380 = 0;
             if (this->unk3F4->unk344 == 0) this->unk380 += 12;
         }
-        ((paf::PhHandler *) this)->DoCallBack(0x80001, &ev);
+        DoCallBack(0x80001, &ev);
         break;
     }
     case -1: {
         if (this->unk35C == 0) return -1;
         this->unk35C = 0;
-        ((paf::PhHandler *) this)->DoCallBack(0x80002, &ev);
+        DoCallBack(0x80002, &ev);
         break;
     }
     default:
@@ -1014,8 +1013,8 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", _ZN3paf10PhInfoList10SetItemNumEi);
 #else
 #if FW_VERSION == 100
 extern "C" void func_000E0E78(char *);
-struct Obj_86428 {
-    u8 pad[0x324];
+struct Obj_86428 : public paf::PhHandler {
+    u8 pad18[0x324 - sizeof(paf::PhHandler)];
     float page;
     u8 pad328[8];
     u8 enabled;
@@ -1037,7 +1036,7 @@ s32 Obj_86428::SetVal(float val) {
         float lim = this->maxVal - this->page;
         if (lim < val) val = lim;
     }
-    ((paf::PhHandler *)this)->KillTimerCB(0x1000009);
+    KillTimerCB(0x1000009);
     this->unk332 = 0;
     this->cur = val;
     this->target = val;

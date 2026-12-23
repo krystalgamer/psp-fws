@@ -56,10 +56,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhApp
 struct AppearF1DD0 {
     void **vt;
 };
-struct ObjF1DD0 {
-    u8 pad0[0x1E8];
-    AppearF1DD0 *appear;
-    u8 pad1EC[0x144];
+struct ObjF1DD0 : public paf::PhWidget {
     void *vscroll;
     u8 dirtyMax;
     u8 dirtyVis;
@@ -71,11 +68,11 @@ extern "C" void func_00093450(void *, float);
 extern "C" void func_00093514(void *, float);
 
 void ObjF1DD0::Update() {
-    ((paf::PhWidget *)this)->UpdateState();
+    UpdateState();
     if (this->vscroll == 0) {
         return;
     }
-    if (((s32 (*)(void *)) this->appear->vt[0x88 / 4])(this->appear) == 0) {
+    if (((s32 (*)(void *)) (*(void ***) this->appear)[0x88 / 4])(this->appear) == 0) {
         return;
     }
     if (this->dirtyMax) {
