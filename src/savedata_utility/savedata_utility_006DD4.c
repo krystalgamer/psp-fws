@@ -1102,13 +1102,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006BC0);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000611C(SuStateObj *self, SuStateObj *p) {
-    s32 r = ((s32 (*)(s32)) func_000066BC)(self->unk04);
+s32 SuStateObj::CompareEntry(SuStateObj *p) {
+    s32 r = ((s32 (*)(s32)) func_000066BC)(this->unk04);
 
     if (r != 0) {
         goto err;
     }
-    func_00006064(self, (u8 *) p + 0x80);
+    func_00006064(this, (u8 *) p + 0x80);
     return p->unk78;
 err:
     if (r == 0x80083015) {

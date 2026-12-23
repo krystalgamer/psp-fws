@@ -106,22 +106,22 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
     func_0000C9A4((SuStateObj *)(arg1), 0x10);
 }
 
-s32 func_0000F7A0(SdPreviewLoader *self, s32 unused) {
+s32 SdPreviewLoader::ClearSlot(s32 unused) {
     void *p;
-    s32 t = self->nextIndex;
+    s32 t = this->nextIndex;
     if (t == -1) {
-        if (self->state != 1) return 0;
+        if (this->state != 1) return 0;
     }
     if (t != -1) {
-        self->curIndex = t;
-        self->nextIndex = -1;
+        this->curIndex = t;
+        this->nextIndex = -1;
     }
-    self->item = func_0000A958(self->owner->table, self->curIndex);
-    func_0000C9A4((SuStateObj *)(self), 2);
-    p = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
-    func_0000E500(p, self->jobId);
-    func_0000E554((struct SdMgrE554 *)self->owner->jobMgr, self->jobId, 2);
+    this->item = func_0000A958(this->owner->table, this->curIndex);
+    func_0000C9A4((SuStateObj *)(this), 2);
+    p = this->owner->jobMgr;
+    this->jobId = Job_Start(0, (M2C_UNK *) func_0000CD7C, this, -1, -1, (M2C_UNK *) func_0000CDFC);
+    func_0000E500(p, this->jobId);
+    func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, this->jobId, 2);
     return 1;
 }
 

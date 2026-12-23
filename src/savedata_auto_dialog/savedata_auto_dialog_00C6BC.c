@@ -1212,18 +1212,18 @@ void func_0000EF10(SuStateObj *arg0, s32 arg1) {
 }
 
 
-extern "C" s32 func_0000EF18(SdPreviewLoader *self, SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0000E7E0((SdSaveEntry *) self->item);
-    name = (VStr *) ((u8 *) self->item + 4);
-    name->Assign((const char *) func_00009C9C(t, self->curIndex));
-    func_0000BD58((SuStateObj *)(self), 2);
-    w = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) self, -1, -1, (s32 (*)(s32)) func_0000F0B0);
-    func_0000AFC4(w, self->jobId);
-    func_0000B084((struct SdMgrB084 *)self->owner->jobMgr, self->jobId, 2);
+    func_0000E7E0((SdSaveEntry *) this->item);
+    name = (VStr *) ((u8 *) this->item + 4);
+    name->Assign((const char *) func_00009C9C(t, this->curIndex));
+    func_0000BD58((SuStateObj *)(this), 2);
+    w = this->owner->jobMgr;
+    this->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) this, -1, -1, (s32 (*)(s32)) func_0000F0B0);
+    func_0000AFC4(w, this->jobId);
+    func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, this->jobId, 2);
     return 1;
 }
 

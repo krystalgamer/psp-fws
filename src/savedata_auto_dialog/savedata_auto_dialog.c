@@ -1263,13 +1263,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000C48);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00000A2C(SuStateObj *self, SuStateObj *p) {
-    s32 r = ((s32 (*)(s32)) func_00000FCC)(self->unk04);
+s32 SuStateObj::CompareEntry(SuStateObj *p) {
+    s32 r = ((s32 (*)(s32)) func_00000FCC)(this->unk04);
 
     if (r != 0) {
         goto err;
     }
-    func_00000974((SdSaveEntry *) self, (u8 *) p + 0x80);
+    func_00000974((SdSaveEntry *) this, (u8 *) p + 0x80);
     return p->unk78;
 err:
     if (r == 0x80083015) {
@@ -1780,31 +1780,31 @@ Class_000201C8_v102::~Class_000201C8_v102() {
 extern const char D_0001F608[];
 extern "C" s32 func_00010A34(void *, s32, s32);
 
-s32 func_000016F8(SuPageCtx *self, s32 arg1, s32 arg2) {
+s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
-    if (func_00010A34(self, arg1, arg2) == 0) {
+    if (func_00010A34(this, arg1, arg2) == 0) {
         return 0;
     }
-    ((VStr *) ((u8 *) self + 4))->Assign(D_0001F608);
-    ((SuJobCtx *)self)->unk54 = arg2;
-    o = new Class_0001FE08((s32) self, true, true);
-    self->unk24 = o;
+    ((VStr *) ((u8 *) this + 4))->Assign(D_0001F608);
+    ((SuJobCtx *)this)->unk54 = arg2;
+    o = new Class_0001FE08((s32) this, true, true);
+    this->unk24 = o;
     if (o == 0) {
         return 0;
     }
-    o = new Class_0001F9F8((s32) self, 0);
-    self->pageMgr = o;
+    o = new Class_0001F9F8((s32) this, 0);
+    this->pageMgr = o;
     if (o == 0) {
         return 0;
     }
-    o = new Class_0001F790((s32) self);
-    self->unk2C = o;
+    o = new Class_0001F790((s32) this);
+    this->unk2C = o;
     if (o == 0) {
         return 0;
     }
     func_0000CA7C(0);
-    o = new Class_0001F988_2((s32) self, ((SuJobCtx *)self)->unk18);
-    ((SuJobCtx *)self)->unk14 = o;
+    o = new Class_0001F988_2((s32) this, ((SuJobCtx *)this)->unk18);
+    ((SuJobCtx *)this)->unk14 = o;
     return o != 0;
 }
 
@@ -3681,17 +3681,17 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D0Ev);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00004470(SdPreviewLoader *self, SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries(SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0000E7E0((SdSaveEntry *) self->item);
-    name = (VStr *) ((u8 *) self->item + 4);
-    name->Assign((const char *) func_00009C9C(t, self->curIndex));
-    func_0000BD58((SuStateObj *)(self), 2);
-    w = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) self, -1, -1, (s32 (*)(s32)) func_000045D0);
-    func_0000AFC4(w, self->jobId);
+    func_0000E7E0((SdSaveEntry *) this->item);
+    name = (VStr *) ((u8 *) this->item + 4);
+    name->Assign((const char *) func_00009C9C(t, this->curIndex));
+    func_0000BD58((SuStateObj *)(this), 2);
+    w = this->owner->jobMgr;
+    this->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) this, -1, -1, (s32 (*)(s32)) func_000045D0);
+    func_0000AFC4(w, this->jobId);
     return 1;
 }
 #endif

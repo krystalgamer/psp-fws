@@ -960,11 +960,11 @@ Class_0001F6D0::~Class_0001F6D0() {
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
+s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
     s32 ret = 0;
-    if (self != 0 && self->unk51 == 0) {
-        SuHost *o = self->host;
-        paf::PhWidget *w = (paf::PhWidget *)self->list;
+    if (this != 0 && this->unk51 == 0) {
+        SuHost *o = this->host;
+        paf::PhWidget *w = (paf::PhWidget *)this->list;
         paf::View *view = o->GetView24();
         void *item = (void *)obj2->item;
         s32 kind = ((SuListItem *)item)->id;
@@ -973,12 +973,12 @@ s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
             func_0000D674(view, w, obj2->curIndex);
         } else {
             u8 x;
-            u8 lim = self->unk50;
+            u8 lim = this->unk50;
             if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
                 func_0000D88C(view, w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = ((SuPageCtx *)self->pageMgr)->unk58;
+                    void *r = ((SuPageCtx *)this->pageMgr)->unk58;
                     if (r != 0) {
                         p = r;
                     }

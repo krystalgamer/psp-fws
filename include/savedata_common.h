@@ -114,6 +114,9 @@ typedef struct SuStateObj {
     u8 pad84[0xB0];
     s32 unk134;
     s32 unk138;
+#ifdef __cplusplus
+    s32 CompareEntry(struct SuStateObj *p);
+#endif
 } SuStateObj;
 
 typedef struct SuListItem {
@@ -152,6 +155,9 @@ typedef struct SdPreviewLoader {
 #ifdef __cplusplus
     void Start(struct SuPageCtx *p, void *q, s32 idx);
     s32 CalcDirSize(s32 b, s32 x, s32 c);
+    s32 ClearSlot(s32 unused);
+    s32 LoadEntries(struct SuTable10 *t);
+    s32 LoadEntries2(struct SuTable10 *t);
 #endif
 } SdPreviewLoader;
 
@@ -164,6 +170,9 @@ typedef struct SuEntryTable {
     u8 *entries;
     u8 *curEntry;
     void *unk14;
+#ifdef __cplusplus
+    s32 LoadEntry(s32 a, s32 b);
+#endif
 } SuEntryTable;
 
 typedef struct SuMemBuf {
@@ -290,6 +299,9 @@ struct SfFile;
 typedef struct SuSfoWrap {
     u8 pad0[8];
     struct SfFile *file;
+#ifdef __cplusplus
+    s32 ReadSfo(u8 *buf);
+#endif
 } SuSfoWrap;
 
 typedef struct SuConfig8 {
@@ -417,6 +429,14 @@ struct SuPageCtx {
     s32 RefreshPreview(u8 flag);
     s32 InitNewEntry();
     void UpdateSelection();
+    s32 StartJob(s32 arg1, s32 arg2);
+    s32 UpdateList();
+    s32 SetupList();
+    s32 PopulateList();
+    s32 QueuePreview(SdPreviewLoader *obj2);
+    s32 HandleJob(s32 job);
+    s32 HandleJob7CB4(s32 job);
+    s32 HandleJob6CD4(s32 job);
 };
 
 struct SuPageOwner {

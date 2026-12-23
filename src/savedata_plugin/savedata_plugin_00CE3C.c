@@ -912,29 +912,29 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-s32 func_0000A324(SuEntryTable *self, s32 a, s32 b) {
+s32 SuEntryTable::LoadEntry(s32 a, s32 b) {
     u8 buf[0x30];
     s32 r;
     r = func_00014D5C(a, b, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
-    if (self->entries != 0) {
-        delete[] self->entries;
+    if (this->entries != 0) {
+        delete[] this->entries;
     }
-    self->entries = new u8[0x34];
-    if (self->entries == 0) {
+    this->entries = new u8[0x34];
+    if (this->entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(self->entries, buf, 0x20);
-    sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
-    self->count = 1;
-    self->curEntry = self->entries;
+    sce_paf_private_memcpy(this->entries, buf, 0x20);
+    sce_paf_private_memset(this->entries + 0x20, 0, 0x10);
+    this->count = 1;
+    this->curEntry = this->entries;
     if (func_0000AA28((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00014358((const char *) buf, self->entries + 0x20);
-    self->ready = 1;
+    func_00014358((const char *) buf, this->entries + 0x20);
+    this->ready = 1;
     return 0;
 }
 #else
