@@ -2785,7 +2785,7 @@ void func_00002CD0(SuPageWrap *arg0, s32 arg1);
 void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2);
 void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2);
 void func_00002DA8(s32 arg0);
-void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj3498 *obj);
 void func_00002E54(SuUtilFlags *arg0, s32 arg1, s8 arg2);
 void func_00002EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2);
 void func_00002F68(void);

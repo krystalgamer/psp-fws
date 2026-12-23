@@ -3190,7 +3190,7 @@ void func_00002DA8(s32 arg0) {
     s32 page = (s32) o->GetView24()->PageRoot((const char *) &D_0002458C);
 
     if (page != 0) {
-        ((paf::PhWidget *) page)->SetInterval(0x1F4, D_0001F5B8, func_00002E18, (void *) arg0);
+        ((paf::PhWidget *) page)->SetInterval(0x1F4, D_0001F5B8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002E18, (void *) arg0);
     }
 }
 #elif FW_VERSION < 250

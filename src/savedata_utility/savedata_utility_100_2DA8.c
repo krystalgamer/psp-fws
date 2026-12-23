@@ -17,18 +17,131 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F4DC);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F4F4);
 
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F514);
-
 void func_00002DA8(s32 arg0) {
     void **o = (void **)((SuPageCtx *)arg0)->host;
     s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0002458C);
 
     if (page != 0) {
-        ((paf::PhWidget *) page)->SetInterval(0x1F4, 16.0f, func_00002E18, (void *) arg0);
+        ((paf::PhWidget *) page)->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002E18, (void *) arg0);
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_2DA8", func_00002E18);
+extern "C" {
+extern u16 D_000245A4[];
+extern char D_0001F4DC[];
+extern char D_0001F4F4[];
+s32 func_000030FC(struct Su30FC *o, s32 job);
+void func_00003498(s32 a0, struct Obj3498 *obj, s32 job, s32 res);
+}
+namespace vsh { void BusyIcon_Inc(); }
+
+struct Su30FCW20 {
+    u8 pad0[0x50];
+    void *unk50;
+    u8 pad54[0x14];
+    s32 unk68;
+};
+
+struct Obj3498 {
+    u8 pad0[0x14];
+    void *unk14;
+    void *unk18;
+    SuHost *unk1C;
+    Su30FCW20 *unk20;
+    u8 pad24[8];
+    s32 unk2C;
+    u8 pad30[8];
+    paf::PhXmList *list38;
+    u8 pad3C[0x15];
+    u8 unk51;
+    u8 pad52[6];
+    long state58;
+    s32 GetFocus() const { return list38->itemCount != 0 ? list38->curIndex : -1; }
+};
+
+struct VWAlloc3498 { ~VWAlloc3498() {} };
+struct WStr3498 {
+    Str_000015CC s;
+    VWAlloc3498 alloc;
+    WStr3498(const u16 *src, const VWAlloc3498 &a = VWAlloc3498()) : alloc(a) {
+        s.buf = (u16 *) &PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
+    }
+    void Assign(const u16 *src) { s.Assign(src); }
+};
+
+/* 16 ms timer: once the focused item and the list icon are loaded, ask for confirmation and start the job */
+void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, Obj3498 *obj) {
+    if (obj == NULL) {
+        w->KillTimerCB(0x1F4);
+        return;
+    }
+    SuStateObj *item = (SuStateObj *) func_00016CE0((Class_00024FA8 *) obj->unk20);
+    if (item == NULL) {
+        w->KillTimerCB(0x1F4);
+        return;
+    }
+    SuStateObj *icon = (SuStateObj *) obj->unk20->unk50;
+    if (icon == NULL) {
+        w->KillTimerCB(0x1F4);
+        return;
+    }
+    if (!func_0000BA10(item)) {
+        return;
+    }
+    s32 idx = item->unk10;
+    if (idx != obj->GetFocus()) {
+        return;
+    }
+    if (!func_0000BA10(icon)) {
+        return;
+    }
+    idx = icon->unk10;
+    if (idx != obj->GetFocus()) {
+        return;
+    }
+    if (obj->state58 < 3) {
+        return;
+    }
+    obj->state58 = 5;
+    WStr3498 msg((const u16 *) &D_000245A4);
+    switch (func_000008C0(obj)) {
+    case 2:
+    case 4:
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) &D_000245CC, -1));
+        break;
+    case 3:
+    case 5:
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) &D_0001F4DC, -1));
+        break;
+    case 6:
+    case 7: {
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) &D_0001F4F4, -1));
+        paf::PhXmList *l = obj->list38;
+        s32 focus = (l->itemCount != 0) ? l->curIndex : -1;
+        l->ItemScale(focus, vec4(0.5f, 0.5f, 1.0f, 1.0f), 200.0f, 0.0f);
+        break;
+    }
+    case 0:
+    case 1:
+    default:
+        return;
+    }
+    func_000142C4(3, false);
+    paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
+    if (root == NULL) {
+        return;
+    }
+    func_0000C784((SuUtilDlg103 *) obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
+    InputDevice_PspPad_Lock();
+    vsh::BusyIcon_Inc();
+    void *jobMgr = obj->unk18;
+    s32 job = Job_Start(0, (M2C_UNK *) func_000030FC, obj, -1, -1, (M2C_UNK *) func_00003498);
+    func_000126C0(jobMgr, job);
+    func_00012714((struct SdMgr12714 *) obj->unk18, job, 2);
+    root->KillTimerCB(0x1F4);
+}
 
 struct Su30FCCtx {
     u8 pad0[4];
@@ -40,13 +153,6 @@ struct Su30FCItem {
     s32 unk10;
     u8 pad14[8];
     Su30FCCtx *unk1C;
-};
-
-struct Su30FCW20 {
-    u8 pad0[0x50];
-    void *unk50;
-    u8 pad54[0x14];
-    s32 unk68;
 };
 
 struct Su30FCW24 {
@@ -191,60 +297,16 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0002474C);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F584);
 
 extern "C" {
-extern u16 D_000245A4[];
 extern char D_0001F584[];
 s32 InputDevice_PspPad_Unlock(void);
 void func_00014E34(void *, void *, s32);
 }
-
-struct Sub1C_3498 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
-
-struct List38_3498 {
-    u8 pad[0x330];
-    s32 unk330;
-    s32 unk334;
-    s32 unk338;
-    s32 unk33C;
-};
 
 struct Item3498 {
     u8 pad0[0x10];
     s32 idx10;
     u8 pad14[8];
     void *unk1C;
-};
-
-struct Obj3498 {
-    u8 pad0[0x14];
-    void *unk14;
-    void *unk18;
-    Sub1C_3498 *unk1C;
-    void *unk20;
-    u8 pad24[8];
-    s32 unk2C;
-    u8 pad30[8];
-    List38_3498 *list38;
-    u8 pad3C[0x15];
-    u8 unk51;
-    u8 pad52[6];
-    long state58;
-};
-
-struct VWAlloc3498 { ~VWAlloc3498() {} };
-struct WStr3498 {
-    Str_000015CC s;
-    VWAlloc3498 alloc;
-    WStr3498(const u16 *src, const VWAlloc3498 &a = VWAlloc3498()) : alloc(a) {
-        s.buf = (u16 *) &PRX_ZERO;
-        s.len = 0;
-        s.Assign(src);
-    }
-    void Assign(const u16 *src) { s.Assign(src); }
 };
 
 extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
@@ -254,7 +316,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     vsh::BusyIcon_Dec();
     func_0000C824((SuStateObj *)((s32) obj->unk2C));
 
-    paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView()->PageRoot((const char *) &D_0002458C);
+    paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
     if (root == 0) return;
 
     func_00012714((struct SdMgr12714 *)obj->unk18, job, 3);
@@ -265,9 +327,9 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
         switch (func_000008C0(obj)) {
         case 6:
         case 7: {
-            List38_3498 *l = obj->list38;
-            s32 idx = (l->unk330 != 0) ? l->unk33C : -1;
-            ((paf::PhXmList *)(l))->ItemScale(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            paf::PhXmList *l = obj->list38;
+            s32 idx = (l->itemCount != 0) ? l->curIndex : -1;
+            l->ItemScale(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             if (res != (s32) 0x80101005 && res != (s32) 0x80101008 && res != (s32) 0x80101009) {
                 Item3498 *it = (Item3498 *) func_00016CE0((Class_00024FA8 *) obj->unk20);
                 if (it == 0) return;
@@ -305,12 +367,12 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     switch (func_000008C0(obj)) {
     case 2:
     case 4:
-        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView(), (M2C_UNK *) &D_000245E4, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) &D_000245E4, -1));
         break;
     case 3:
     case 5: {
-        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView(), (M2C_UNK *) &D_0002474C, -1));
-        paf::PhWidget *p = (paf::PhWidget *) obj->unk1C->GetView()->PageRoot((const char *) &D_0002458C);
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) &D_0002474C, -1));
+        paf::PhWidget *p = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
         if (p != 0) {
             void *it = func_00016CE0((Class_00024FA8 *) obj->unk20);
             if (it != 0) {
@@ -322,11 +384,11 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     }
     case 6:
     case 7: {
-        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView(), (M2C_UNK *) &D_0001F584, -1));
-        List38_3498 *l = obj->list38;
-        s32 idx = (l->unk330 != 0) ? l->unk33C : -1;
-        ((paf::PhXmList *)(l))->DeleteItem(idx, 15.0f);
-        ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) &D_0001F584, -1));
+        paf::PhXmList *l = obj->list38;
+        s32 idx = (l->itemCount != 0) ? l->curIndex : -1;
+        l->DeleteItem(idx, 15.0f);
+        obj->list38->HideItems(0.0f, 0.0f);
         ((u8 *) obj->unk2C)[0x10] = 0;
         if (root == 0) return;
         func_0000D154(root, (SuPageCtx *)obj, 0);

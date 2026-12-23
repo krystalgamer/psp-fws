@@ -1902,7 +1902,7 @@ s32 func_00007308(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(SuStateObj *arg0, s32 arg1);
 void func_0000757C(s32 arg0);
-void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj7C6C *obj);
 #if FW_VERSION < 282
 void func_00007824(SuStateObj *arg0, s32 arg1);
 #else
