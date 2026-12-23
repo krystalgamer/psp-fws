@@ -2527,7 +2527,6 @@ struct Vec_3ECA4 {
 struct SceneVec_3F07C;
 extern "C" {
 extern SceneVec_3F07C D_000E1774;
-extern s32 D_000E1788;
 }
 
 s32 Ev_3ECA4::Fn_0003ECA4() {
@@ -2938,8 +2937,8 @@ extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F5B4);
 #endif
 
-s32 func_0003F624(s32 arg0) {
-    s32 temp_v0;
+paf::PhWidget *func_0003F624(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
 
     temp_v0 = D_000E1788;
     D_000E1788 = arg0;
@@ -2947,7 +2946,7 @@ s32 func_0003F624(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003F634(s32 a, u8 f) {
+extern "C" s32 func_0003F634(paf::PhWidget *a, u8 f) {
     if (D_000E1788 == 0) return 0;
     if (a == 0 || a == D_000E1788) {
         D_000E1788 = 0;
@@ -6405,13 +6404,8 @@ void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
 
 void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
-    struct Unk_scePaf_58BFC2AC_0 *arg0 = (struct Unk_scePaf_58BFC2AC_0 *) this;
-    struct Unk_scePaf_58BFC2AC_1 *arg1 = (struct Unk_scePaf_58BFC2AC_1 *) &cxxp1;
-    arg0->unk230 = (s32) arg1->unk0;
-    arg0->unk234 = (s32) arg1->unk4;
-    arg0->unk238 = (s32) arg1->unk8;
-    arg0->unk23C = (s32) arg1->unkC;
-    func_00054270((s32) arg0, 1);
+    this->scale = cxxp1;
+    func_00054270((s32) this, 1);
 }
 
 void paf::PhWidget::SetSize_ontimer(vec4 const &size) {

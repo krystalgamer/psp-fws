@@ -5881,7 +5881,11 @@ extern s32 D_000E174C;
 extern M2C_UNK D_000E1750;
 extern s32 D_000E1768;
 extern s32 D_000E1784;
+#ifdef __cplusplus
+extern paf::PhWidget *D_000E1788;
+#else
 extern s32 D_000E1788;
+#endif
 extern s32 D_000E178C;
 extern void *D_000E17A8;
 extern s32 D_000E17AC;
@@ -7110,7 +7114,11 @@ s32 func_0003EB28(s32);
 void func_0003ECC8(struct Unk_func_0001E4F0_0 *arg0);
 s32 func_0003F488(void);
 void func_0003F58C(s32 arg0);
+#ifdef __cplusplus
+paf::PhWidget *func_0003F624(paf::PhWidget *arg0);
+#else
 s32 func_0003F624(s32 arg0);
+#endif
 #if FW_VERSION == 100
 void func_0003F784(int, int);
 #else
@@ -7442,7 +7450,9 @@ s32 func_00052610(void);
 void func_00052638(s32 arg0, s32 arg1, s32 arg2);
 void func_00052658(s32 arg0, s32 arg1);
 void func_00052F88(void *);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00054270(paf::PhWidget *, s32);
+#elif FW_VERSION == 100
 void func_00054270(void *, s32);
 #else
 s32 func_00054270(s32, s32);

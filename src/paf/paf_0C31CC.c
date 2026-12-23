@@ -258,7 +258,6 @@ struct Vec_C33A0 {
 struct SceneVec_C3778;
 extern "C" {
 extern SceneVec_C3778 D_001A53EC;
-extern s32 D_001A5400;
 }
 
 s32 Ev_C33A0::Fn_000C33A0() {
@@ -662,17 +661,27 @@ extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3CB0);
 #endif
 
-s32 func_000C3D20(s32 arg0) {
-    s32 temp_v0;
+#if FW_VERSION == 100
+paf::PhWidget *func_000C3D20(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
 
     temp_v0 = D_001A5400;
     D_001A5400 = arg0;
     return temp_v0;
 }
+#else
+paf::PhWidget *func_000C3D20(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
+
+    temp_v0 = D_001A5400;
+    D_001A5400 = arg0;
+    return temp_v0;
+}
+#endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000C3D30(s32 a, u8 f);
-s32 func_000C3D30(s32 a, u8 f) {
+extern "C" s32 func_000C3D30(paf::PhWidget *a, u8 f);
+s32 func_000C3D30(paf::PhWidget *a, u8 f) {
     if (D_001A5400 == 0) return 0;
     if (a != 0 && a != D_001A5400) return -1;
     D_001A5400 = 0;
