@@ -7850,8 +7850,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000229D8);
 #endif
 
 #if FW_VERSION == 352
-s32 func_000229D8(struct Unk_func_000229D8_0 *arg0) {
-    HvUiWidget *obj = (HvUiWidget *)arg0;
+s32 func_000229D8(HvUiWidget *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_v0;
@@ -7866,18 +7865,18 @@ s32 func_000229D8(struct Unk_func_000229D8_0 *arg0) {
     if (temp_v0_2 != 0) {
         func_0001B3E4(temp_v0_2);
     }
-    var_v0 = obj->unk14;
+    var_v0 = arg0->unk14;
     arg0->unk10 = 0;
     if (var_v0 != 0) {
         var_v0 = func_0001B3E4(var_v0);
     }
-    obj->unk14 = 0;
+    arg0->unk14 = 0;
     return var_v0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 352
-s32 func_000229D8(struct Unk_func_000229D8_0 *arg0) {
+s32 func_000229D8(HvUiWidget *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -15100,8 +15099,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00043A0C);
 #endif
 
 #if FW_VERSION < 271
-s32 func_00043A0C(s32 arg0, struct Unk_func_00043A0C_1 *arg1) {
-    HvUiWidget *obj = (HvUiWidget *)arg1;
+s32 func_00043A0C(s32 arg0, HvUiWidget *arg1) {
     s32 temp_s0;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -15112,7 +15110,7 @@ s32 func_00043A0C(s32 arg0, struct Unk_func_00043A0C_1 *arg1) {
     if ((temp_v0 != 0) && (temp_v0_2 = arg1->unkB4, (temp_v0_2 != 0)) && (var_s3 = 1, temp_s0 = func_0001941C(temp_v0, sceHVSlim_Library_E459881C(temp_v0_2), 0, 0, (s32) &func_00043738, arg0, 0), sceHVSlim_Library_08549708(arg1->unkB4), (temp_s0 != 0))) {
         arg1->unkCC += 1;
         func_00044470((s32) arg1);
-        if ((obj->unk100 == 0) && (obj->unk104 == 0)) {
+        if ((arg1->unk100 == 0) && (arg1->unk104 == 0)) {
             func_00044678((s32) arg1);
         }
     }
@@ -15122,7 +15120,7 @@ s32 func_00043A0C(s32 arg0, struct Unk_func_00043A0C_1 *arg1) {
 #endif
 
 #if FW_VERSION >= 303 && FW_VERSION < 352
-s32 func_00043A0C(s32 arg0, struct Unk_func_00043A0C_1 *arg1) {
+s32 func_00043A0C(s32 arg0, HvUiWidget *arg1) {
     s32 temp_s0;
     s32 temp_v0;
     s32 temp_v0_2;
