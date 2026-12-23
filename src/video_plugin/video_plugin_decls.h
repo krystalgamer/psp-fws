@@ -4353,7 +4353,8 @@ void func_00023EAC(s32 arg0, s32 arg1);
 void func_00023EC8(s32 arg0, s32 arg1);
 void func_00023EE4(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00023F00(s32 arg0);
+struct V23F00;
+s32 func_00023F00(struct V23F00 *self);
 #else
 void func_00023F00(s32 arg0);
 #endif
@@ -4437,7 +4438,8 @@ s32 func_000251F0(s32, s32, s32);
 #endif
 s32 func_00025248(s32 a0, s32 a1, s32 *a2);
 s32 func_00025298(s32 arg0);
-M2C_UNK func_000252B0(s32 **, s32);
+struct PsLL;
+M2C_UNK func_000252B0(struct PsLL *, s32);
 #if FW_VERSION == 100
 s32 func_00025380(struct PsLL *l, s32 v);
 #else
@@ -4453,7 +4455,9 @@ s32 func_000254B8(s32 *arg0);
 s32 func_000254C4(s32 *arg0, s32 arg1);
 s32 func_000254FC(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00025518(s32, u32, void *);
+struct Obj25518;
+struct Pair25518;
+s32 func_00025518(struct Obj25518 *, u32, struct Pair25518 *);
 #endif
 s32 func_000255B0(s32, s32, s32);
 void func_00025670(VideoStateObj *arg0);
@@ -5247,7 +5251,8 @@ extern u8 D_00045968[];
 
 extern "C" s32 func_00037A34(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000227C4(s32 *, s32, s32, u8 *);
-extern "C" s32 func_00022714(s32 *, s32, u8 *);
+struct Obj22714;
+extern "C" s32 func_00022714(struct Obj22714 *, s32, u8 *);
 
 extern "C" s32 sceKernelReferEventFlagStatus(s32, s32 *);
 extern "C" s32 sceKernelWaitSema(s32, s32, s32);

@@ -2450,8 +2450,7 @@ struct S22204 {
     s32 f8;
     s32 fC;
 };
-extern "C" s32 func_00022204(s32 self_i, u32 id, void *dst) {
-    S22204 *self = (S22204 *)self_i;
+extern "C" s32 func_00022204(S22204 *self, u32 id, void *dst) {
     u8 b1[0x10];
     u8 b2[0x10];
     u32 type;
@@ -2459,12 +2458,12 @@ extern "C" s32 func_00022204(s32 self_i, u32 id, void *dst) {
     self->f4 = r;
     if (r != 0) return r;
     if ((type == 0x10) | (type == 0xA0)) {
-        r = func_00022714((s32 *)self_i, id, b1);
+        r = func_00022714((Obj22714 *)self, id, b1);
         self->f4 = r;
         if (r != 0) return 6;
         sce_paf_private_memcpy(dst, &b1[1], 2);
     } else if (type == 0xB1) {
-        r = func_000228D8((u8 *)self_i, id, (s32)b2);
+        r = func_000228D8((u8 *)self, id, (s32)b2);
         self->f4 = r;
         if (r != 0) return 6;
         sce_paf_private_memcpy(dst, &b2[1], 2);
@@ -2472,19 +2471,18 @@ extern "C" s32 func_00022204(s32 self_i, u32 id, void *dst) {
     return 0;
 }
 
-extern "C" s32 func_000222C8(s32 self_i, void *dst, s32 type) {
-    S22204 *self = (S22204 *)self_i;
+extern "C" s32 func_000222C8(S22204 *self, void *dst, s32 type) {
     u8 b1[0x10];
     u8 b2[0x10];
     if ((type == 0x10) | (type == 0xA0)) {
-        s32 r = func_00026960((Mp4PsTag *)(self_i + (self->fC << 6) + 0x38), (u8 *)b1);
+        s32 r = func_00026960((Mp4PsTag *)((u8 *)self + (self->fC << 6) + 0x38), (u8 *)b1);
         self->f4 = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(dst, &b1[1], 2);
         return 0;
     }
     if (type == 0xB1) {
-        s32 r = func_00026A6C((Mp4PsTag *)(self_i + (self->fC << 6) + 0x40), (u8 *)b2);
+        s32 r = func_00026A6C((Mp4PsTag *)((u8 *)self + (self->fC << 6) + 0x40), (u8 *)b2);
         self->f4 = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(dst, &b2[1], 2);
@@ -2562,7 +2560,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000224A8);
 extern "C" s32 func_000224F8(s32 *a0, s32 a1, u32 *a2);
 s32 func_000224F8(s32 *a0, s32 a1, u32 *a2) {
     u8 b[4];
-    s32 r = func_00022714(a0, a1, b);
+    s32 r = func_00022714((Obj22714 *)a0, a1, b);
     a0[1] = r;
     if (r != 0) return r;
     *a2 = b[3];
@@ -2685,8 +2683,7 @@ struct Obj22714 {
     Slot22714 f24[1];
 };
 
-extern "C" s32 func_00022714(s32 *self_, s32 a1, u8 *a2) {
-    Obj22714 *self = (Obj22714 *) self_;
+extern "C" s32 func_00022714(Obj22714 *self, s32 a1, u8 *a2) {
     s32 sp0[4];
     s32 a1_copy = a1;
     s32 type;
@@ -2829,7 +2826,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022A7C);
 
 #if FW_VERSION == 100
 s32 func_00022B38(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_00025518(arg0 + (*(s32 *) (arg0 + 0xC) << 6) + 0x48, arg1, (void *) arg2) != 0) {
+    if (func_00025518((Obj25518 *)(arg0 + (*(s32 *) (arg0 + 0xC) << 6) + 0x48), arg1, (Pair25518 *) arg2) != 0) {
         *(s32 *) arg2 = ((s32 (*)(void *)) func_00021EDC)((void *) arg0);
         *(s32 *) (arg2 + 4) = ((s32 (*)(void *)) func_000220C0)((void *) arg0);
     }
@@ -3002,7 +2999,7 @@ extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32 a1, s32 a2, s32 a3, s32 *
     }
     *out = func_000254FC((s32)&sub.m24) - 1;
     for (s32 i = 0; i < func_000254FC((s32)&sub.m24) - 1; i++) {
-        func_00025518((s32)&sub.m24, i, &tmp);
+        func_00025518((Obj25518 *)&sub.m24, i, (Pair25518 *)&tmp);
         if (target < tmp.w4) {
             if (i <= 0) return 6;
             *out = i - 1;
@@ -3106,13 +3103,13 @@ public:
     virtual s32 v13(s32, s32 *, s32 *);
     s32 w4;
 };
-extern "C" s32 func_000231D0(void *, s32, s32, s32, s32);
+extern "C" s32 func_000231D0(struct Obj231D0 *, s32, s32, s32, s32);
 extern "C" s32 func_0002304C(O2304C *o, s32 a, s32 b, s32 c) {
     s32 x, y;
     s32 r = o->v9(a, &x, &y);
     o->w4 = r;
     if (r != 0) return r;
-    return func_000231D0(o, x, y, b, c);
+    return func_000231D0((Obj231D0 *)o, x, y, b, c);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002304C);
@@ -3146,15 +3143,13 @@ struct Obj230C8 {
     u8 pad10[8];
     Ch230C8 ch[1];
 };
-extern "C" s32 func_000230C8(void *a0, u32 target, void *a2) {
-    Obj230C8 *self = (Obj230C8 *)a0;
-    Pair230C8 *out = (Pair230C8 *)a2;
-    func_00025518((s32)self->ch[self->idx].sub30, 0, out);
+extern "C" s32 func_000230C8(Obj230C8 *self, u32 target, Pair230C8 *out) {
+    func_00025518((Obj25518 *)self->ch[self->idx].sub30, 0, (Pair25518 *)out);
     if (out->b < target) {
         bool found = false;
         for (s32 i = 1; i < func_000254FC((s32)self->ch[self->idx].sub30); i++) {
             Pair230C8 tmp;
-            func_00025518((s32)self->ch[self->idx].sub30, i, &tmp);
+            func_00025518((Obj25518 *)self->ch[self->idx].sub30, i, (Pair25518 *)&tmp);
             if (target < tmp.b) {
                 found = true;
                 break;
@@ -3180,8 +3175,7 @@ struct Obj231D0 {
     u8 pad10[8];
     u8 ch[1][0x40];
 };
-extern "C" s32 func_000231D0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Obj231D0 *self = (Obj231D0 *)a0;
+extern "C" s32 func_000231D0(Obj231D0 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
     u8 buf[0x30];
     s32 id = a3;
     s32 type;
@@ -3196,7 +3190,7 @@ extern "C" s32 func_000231D0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     self->err = ret;
     if (ret != 0) return ret;
     if (__builtin_expect(type == 0x1B, 0)) {
-        return func_000230C8(self, a2, (void *)a4);
+        return func_000230C8((Obj230C8 *)self, a2, (Pair230C8 *)a4);
     }
     self->err = 6;
     return 6;
@@ -3303,7 +3297,7 @@ extern "C" s32 func_00023548(O2304C *o, s32 a, s32 b, s32 c) {
     s32 r = o->v13(a, &x, &y);
     o->w4 = r;
     if (r != 0) return r;
-    return func_000231D0(o, x, y, b, c);
+    return func_000231D0((Obj231D0 *)o, x, y, b, c);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023548);
@@ -3799,8 +3793,8 @@ extern "C" s32 func_00023E24(S_23E24 *self) {
     func_000228B0((Mp4StreamCtx *)((s32) self), (s32) buf0);
     func_000228D8((s32) self, 0xBD80, (s32) buf0);
     func_00022978((u8 *) self, 0, 0xBD80, (s32) buf0);
-    func_00022204((s32) self, 0xBD80, (s32) buf1);
-    func_000222C8((s32) self, (s32) buf1, 0xB1);
+    func_00022204((S22204 *) self, 0xBD80, (void *) buf1);
+    func_000222C8((S22204 *) self, (void *) buf1, 0xB1);
     func_00022380((S_22380 *) self, 0, 0xBD80, buf1);
     return 0;
 }
@@ -3820,8 +3814,7 @@ struct V23F00 {
 };
 struct S10_23F00 { u8 b[16]; };
 
-extern "C" s32 func_00023F00(s32 a0) {
-    V23F00 *self = (V23F00 *)a0;
+extern "C" s32 func_00023F00(V23F00 *self) {
     S10_23F00 s0, s10, s20;
     u32 s30;
     self->v3(1);
@@ -3831,13 +3824,13 @@ extern "C" s32 func_00023F00(s32 a0) {
     func_00022548((Mp4StreamCtx *)((void *)self), (s32)&s10);
     func_000226EC((Mp4StreamCtx *)((void *)self), (s32)&s20);
     func_00022570((s32)self, 0xE000, (s32)&s10);
-    func_00022714((s32 *)self, 0xBD00, s20.b);
+    func_00022714((Obj22714 *)self, 0xBD00, s20.b);
     func_00022610((s32)self, 0, 0xE000, (s32)&s10);
     func_00022610((s32)self, 1, 0xE000, (s32)&s10);
     func_000227C4((s32 *)self, 0, 0xBD00, s20.b);
     func_000227C4((s32 *)self, 1, 0xBD00, s20.b);
-    func_00022204((s32)self, 0xBD00, &s0);
-    func_000222C8((s32)self, &s0, 0xA0);
+    func_00022204((S22204 *)self, 0xBD00, &s0);
+    func_000222C8((S22204 *)self, &s0, 0xA0);
     func_00022380((S_22380 *)self, 0, 0xBD, &s0);
     func_000224F8((s32 *)self, 0xBD00, &s30);
     func_000224A8((s32 *)self, 0, 0xBD00, &s30);
@@ -3971,8 +3964,8 @@ extern "C" s32 func_00024414(Obj24738 *self) {
         self->v0C(0);
         self->v18(0);
         func_000220E8((Mp4StreamCtx *)(self), 0xE000);
-        func_000230C8((O2304C *) self, ((s32 (*)(void *)) func_00021F04)(self), (s32) buf0);
-        func_000231D0((O2304C *) self, 0x15F90, ((s32 (*)(void *)) func_00021F04)(self), 0xE000, (s32) buf0);
+        func_000230C8((Obj230C8 *) self, ((s32 (*)(void *)) func_00021F04)(self), (Pair230C8 *) buf0);
+        func_000231D0((Obj231D0 *) self, 0x15F90, ((s32 (*)(void *)) func_00021F04)(self), 0xE000, (s32) buf0);
         func_0002304C((O2304C *) self, 0, 0xE000, (s32) buf0);
         self->err = self->v30(1, &a20);
         self->err = self->v34(1, &a18, &a1C);
@@ -4458,7 +4451,7 @@ extern "C" s32 func_0002516C(s32 *a0);
 s32 func_0002516C(s32 *a0) {
     s32 i;
     for (i = a0[1] - 1; i >= 0; i--) {
-        func_000252B0((s32 **)a0, i);
+        func_000252B0((PsLL *)a0, i);
     }
     return a0[1] != 0 ? 0xA : 0;
 }
@@ -4532,8 +4525,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00043828);
 
 
 #if FW_VERSION == 100
-extern "C" s32 func_000252B0(s32 **l_, s32 i) {
-    PsLL *l = (PsLL *) l_;
+extern "C" s32 func_000252B0(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     s32 r;
@@ -4664,9 +4656,7 @@ struct Inner25518 { void *p0; };
 struct Obj25518 { Inner25518 *p0; };
 extern "C" Pair25518 func_0002F23C(s32);
 typedef s32 (*Fn2F2AC)(s32);
-extern "C" s32 func_00025518(s32 a0, u32 idx, void *a2) {
-    Obj25518 *self = (Obj25518 *)a0;
-    Pair25518 *out = (Pair25518 *)a2;
+extern "C" s32 func_00025518(Obj25518 *self, u32 idx, Pair25518 *out) {
     if (idx >= (u32)func_000254FC((s32)self)) return 6;
     Pair25518 p;
     p = func_0002F23C(func_0002F224((VideoStateObj *)(self->p0->p0), idx));
@@ -5266,7 +5256,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026004);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00026698(VideoStateObj *, s32);
-extern "C" s32 func_00026250(void *);
+extern "C" s32 func_00026250(struct T26 *);
 extern "C" s32 func_00026070(VideoStateObj *, s32, s32);
 s32 func_00026070(VideoStateObj *obj, s32 arg1, s32 arg2) {
     s32 sp;
@@ -5278,7 +5268,7 @@ s32 func_00026070(VideoStateObj *obj, s32 arg1, s32 arg2) {
     r = func_00026698(obj, sp);
     if (r == 0) {
         func_000261A0((s32 *) obj, 0);
-        func_00026250(obj);
+        func_00026250((T26 *)obj);
         return 0;
     }
     return r;
@@ -5385,8 +5375,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027D30);
 struct L26 { s32 p0; s32 count; };
 struct T26 { u8 *m0; u8 pad[0x30]; u8 m34[4]; };
 static inline L26 *lst26(T26 *t) { return (L26 *)(t->m0 + 0x304); }
-extern "C" s32 func_00026250(void *tt) {
-    T26 *t = (T26 *)tt;
+extern "C" s32 func_00026250(T26 *t) {
     s32 i;
     for (i = 0; i < lst26(t)->count; i++) {
         s32 *p = (s32 *)func_00025404((s32 **)lst26(t), i);
