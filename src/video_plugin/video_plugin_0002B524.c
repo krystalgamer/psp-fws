@@ -28,22 +28,23 @@ struct Q_2B524 {
     s32 tail;
     s32 cap;
     u8 mtx[4];
+    s32 Method_2B524(Msg_2B524 *out);
 };
-extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
+s32 Q_2B524::Method_2B524(Msg_2B524 *out) {
     s32 got = 0;
-    Ev_2B524 *ev = &self->ev;
+    Ev_2B524 *ev = &this->ev;
     while (!got) {
-        func_0002C600((VideoStateObj *)((s32)self->mtx));
+        func_0002C600((VideoStateObj *)((s32)this->mtx));
         ev->Clear(-4);
-        s32 h = self->head;
-        if (h != self->tail) {
+        s32 h = this->head;
+        if (h != this->tail) {
             s32 next = h + 1;
-            self->head = next;
-            *out = self->buf[h];
+            this->head = next;
+            *out = this->buf[h];
             got = 1;
-            if (next >= self->cap) self->head = 0;
+            if (next >= this->cap) this->head = 0;
         }
-        func_0002C61C((VideoStateObj *)((s32)self->mtx));
+        func_0002C61C((VideoStateObj *)((s32)this->mtx));
         if (!got) {
             u32 dummy = 0;
             ev->Wait(3, 0x11, &dummy);
@@ -258,23 +259,24 @@ struct ObserverList2 {
     void *vt;
     s32 count;
     ObserverNode *head;
+    bool Method_2BED8(s32 idx, ObserverRec val);
 };
 
-extern "C" bool func_0002BED8(ObserverList2 *self, s32 idx, ObserverRec val) {
-    if (idx < 0 || idx > self->count) {
+bool ObserverList2::Method_2BED8(s32 idx, ObserverRec val) {
+    if (idx < 0 || idx > this->count) {
         return false;
     }
     ObserverNode *node = new ObserverNode();
     node->val = val;
     if (idx == 0) {
-        node->next = self->head;
-        self->head = node;
+        node->next = this->head;
+        this->head = node;
     } else {
-        ObserverNode *prev = (ObserverNode *) func_0002BC30((u8 *) self, idx - 1);
+        ObserverNode *prev = (ObserverNode *) func_0002BC30((u8 *) this, idx - 1);
         node->next = prev->next;
         prev->next = node;
     }
-    self->count++;
+    this->count++;
     return true;
 }
 #else

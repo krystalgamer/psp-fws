@@ -2535,11 +2535,11 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
 
 extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
 
-extern "C" void func_00032A90(Class_000449D8 *self) {
-    *(s32 *)self = (s32)&D_000449D8;
-    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x0100000A);
-    func_phw_d2(self);
+void Class_000449D8::Method_32A90() {
+    *(s32 *)this = (s32)&D_000449D8;
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    func_phw_d2(this);
 }
 
 Class_000449D8::~Class_000449D8() {

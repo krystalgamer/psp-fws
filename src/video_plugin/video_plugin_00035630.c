@@ -77,54 +77,55 @@ public:
     Node60_35644 **tail;
     u8 pad68[0xA0];
     Q_35644 q;
+    void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
 };
 
-extern "C" void func_00035644(Obj35644 *self, u32 cmd, s32 a2, s32 a3, Node60_35644 *item) {
+void Obj35644::Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item) {
     switch (cmd) {
     case 0:
         break;
     case 4:
-        self->mtx.Lock();
+        this->mtx.Lock();
         if (a2 != 0) {
-            self->unk50 = a2;
+            this->unk50 = a2;
         }
         if (a3 != 0) {
-            self->unk54 = a3;
+            this->unk54 = a3;
         }
-        if (self->unk5C != 0 && item->b0 == 0) {
-            self->sink->Put(item);
+        if (this->unk5C != 0 && item->b0 == 0) {
+            this->sink->Put(item);
         } else {
             if (item->b0 != 0) {
-                self->q.Clear();
+                this->q.Clear();
             }
-            if (self->q.Full() || self->head != 0) {
-                *self->tail = item;
-                self->tail = &item->next;
+            if (this->q.Full() || this->head != 0) {
+                *this->tail = item;
+                this->tail = &item->next;
                 item->next = 0;
             } else {
-                self->mtx.Unlock();
-                self->vfunc1C(item);
-                self->mtx.Lock();
-                self->sink->Put(item);
+                this->mtx.Unlock();
+                this->vfunc1C(item);
+                this->mtx.Lock();
+                this->sink->Put(item);
             }
         }
-        self->mtx.Unlock();
+        this->mtx.Unlock();
         break;
     case 5:
-        self->mtx.Lock();
-        self->q.Remove(a2);
-        if (self->head != 0) {
-            Node60_35644 *n = self->head;
-            self->head = n->next;
-            if (self->head == 0) {
-                self->tail = &self->head;
+        this->mtx.Lock();
+        this->q.Remove(a2);
+        if (this->head != 0) {
+            Node60_35644 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
             }
-            self->mtx.Unlock();
-            self->vfunc1C(n);
-            self->mtx.Lock();
-            self->sink->Put(n);
+            this->mtx.Unlock();
+            this->vfunc1C(n);
+            this->mtx.Lock();
+            this->sink->Put(n);
         }
-        self->mtx.Unlock();
+        this->mtx.Unlock();
         break;
     }
 }
@@ -153,32 +154,33 @@ struct Obj35888 {
     Slot35888 slots[4];
     u8 pad118[0x24];
     s32 mpeg;
+    s32 Method_35888();
 };
 
-extern "C" s32 func_00035888(Obj35888 *self) {
+s32 Obj35888::Method_35888() {
     s32 esSize;
     s32 outSize;
     s32 ret = 0;
 
-    ((void (*)(void *))func_0002C600)(&self->lock);
-    if (!self->inited) {
-        self->inited = true;
-        if (sceMpegQueryAtracEsSize(self->mpeg, &esSize, &outSize) != 0) {
+    ((void (*)(void *))func_0002C600)(&this->lock);
+    if (!this->inited) {
+        this->inited = true;
+        if (sceMpegQueryAtracEsSize(this->mpeg, &esSize, &outSize) != 0) {
             ret = 4;
         } else {
             for (s32 i = 0; i < 4; i++) {
-                self->slots[i].buf = sce_paf_private_memalign(0x40, outSize);
-                if (self->slots[i].buf == NULL) {
+                this->slots[i].buf = sce_paf_private_memalign(0x40, outSize);
+                if (this->slots[i].buf == NULL) {
                     ret = 7;
                     break;
                 }
-                self->slots[i].fC = 0;
-                self->slots[i].f4 = outSize;
-                self->slots[i].f8 = outSize;
+                this->slots[i].fC = 0;
+                this->slots[i].f4 = outSize;
+                this->slots[i].f8 = outSize;
             }
         }
     }
-    ((void (*)(void *))func_0002C61C)(&self->lock);
+    ((void (*)(void *))func_0002C61C)(&this->lock);
     return ret;
 }
 #else
