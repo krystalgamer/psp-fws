@@ -400,7 +400,7 @@ void func_00015298(s32 arg0) {
 }
 
 void func_000152B4(s32 arg0, s32 arg1) {
-    func_00011C20(arg0 - 0x3C, arg1);
+    func_00011C20((MsvCoreState *)(arg0 - 0x3C), arg1);
 }
 
 void func_000152D0(s32 arg0, s32 arg1) {
@@ -428,11 +428,11 @@ void func_0001535C(s32 arg0) {
 }
 
 void func_00015378(s32 arg0, s32 arg1) {
-    func_00011EA0(arg0 - 0x3C, arg1);
+    func_00011EA0((MsvCoreState *)(arg0 - 0x3C), arg1);
 }
 
 void func_00015394(s32 arg0, s32 arg1) {
-    func_00013E04(arg0 - 0x3C, arg1);
+    func_00013E04((MsvCoreState *)(arg0 - 0x3C), arg1);
 }
 
 void func_000153B0(s32 arg0) {

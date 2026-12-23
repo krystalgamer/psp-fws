@@ -483,7 +483,7 @@ s32 func_0002C5F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B240(arg0, arg1, arg2, arg3, arg4);
+        var_v1 = func_0003B240((u8 *) arg0, arg1, arg2, arg3, arg4);
     }
     return var_v1;
 }
@@ -677,7 +677,7 @@ s32 func_00039670(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B240(arg0, arg1, arg2, arg3, arg4);
+        var_v1 = func_0003B240((u8 *) arg0, arg1, arg2, arg3, arg4);
     }
     return var_v1;
 }

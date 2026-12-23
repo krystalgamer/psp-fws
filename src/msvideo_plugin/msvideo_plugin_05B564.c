@@ -34,13 +34,13 @@ Class_00065A58::~Class_00065A58() {
 #endif
 
 #if FW_VERSION < 201
-void func_0005BB6C(s32 **arg0) {
+void func_0005BB6C(VideoStateObj *arg0) {
     MsvNode5B *temp_s0;
     MsvNode5B *var_v0;
 
-    *arg0 = &D_00065A58;
-    if (((VideoStateObj *)arg0)->unk04 != 0) {
-        var_v0 = (MsvNode5B *)((VideoStateObj *)arg0)->unk08;
+    arg0->unk00 = (s32) &D_00065A58;
+    if (arg0->unk04 != 0) {
+        var_v0 = (MsvNode5B *)arg0->unk08;
         if (var_v0 != NULL) {
             do {
                 temp_s0 = var_v0->next;
@@ -6001,15 +6001,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006BA74);
 
 #if FW_VERSION < 280
 s32 func_0005C178(struct Unk_func_0005C178_0 *arg0) {
-    func_0005C1B0(arg0->unk4, arg0->unk0);
+    func_0005C1B0((s32 *) arg0->unk4, arg0->unk0);
     func_00041C08(arg0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
-s32 func_0005C1B0(s32 arg0, u8 arg1) {
-    s32 *p = (s32 *) arg0;
+s32 func_0005C1B0(s32 *p, u8 arg1) {
     if (arg1 == 3) {
         if (p[6] != 0) {
             func_00041C08((void *) p[6]);

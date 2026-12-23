@@ -236,8 +236,8 @@ s32 func_0002BEE0(VideoStateObj *arg0) {
     return func_0002A754((VideoStateObj *)(arg0->unk98)) == 1;
 }
 
-void func_00028E0C(s32 arg0) {
-    func_0002D9F4((void *)((VideoStateObj *)arg0)->unk98);
+void func_00028E0C(VideoStateObj *arg0) {
+    func_0002D9F4((void *)arg0->unk98);
 }
 #endif
 
@@ -246,8 +246,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00028E0C);
 #endif
 
 #if FW_VERSION == 100
-void func_00028E0C(s32 arg0) {
-    ((Class_00049058 *) (arg0 - 0x8C))->Class_00049058::~Class_00049058();
+void func_00028E0C(VideoStateObj *arg0) {
+    ((Class_00049058 *) ((u8 *)arg0 - 0x8C))->Class_00049058::~Class_00049058();
 }
 #endif
 
@@ -959,7 +959,7 @@ struct Ctx34A3C {
 };
 extern "C" s32 func_00013974(const char *, s32 *);
 extern "C" s32 func_00038890(Ctx34A3C *);
-extern "C" s32 func_0002BAE0(void *, s32);
+extern "C" s32 func_0002BAE0(VideoStateObj *, s32);
 
 extern "C" s32 func_00034A3C(Ctx34A3C *self, const char *path) {
     if (self == NULL || path == NULL) {
@@ -980,7 +980,7 @@ extern "C" s32 func_00034A3C(Ctx34A3C *self, const char *path) {
     }
     self->fd = fd;
     if (func_00038890(self) != 0) goto err1;
-    if (func_0002BAE0(self->mp4, self->fd) != 0) goto err1;
+    if (func_0002BAE0((VideoStateObj *) self->mp4, self->fd) != 0) goto err1;
     if (func_0002C304((VideoStateObj *)(self->mp4), (s32)&v54) != 0) goto err1;
     if (func_0002C18C((s32 *)self->mp4, 0x4D534E56, (s32 *)&v58) != 0) goto err1;
     if (v58 != 1) goto err5;
