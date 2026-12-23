@@ -4,9 +4,14 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00078294(s32 self, s32 a, s32 b) {
+struct Appear_78294 {
+    u8 pad0[0x1C];
+    s32 stext;
+    s32 Method(s32 a, s32 b);
+};
+s32 Appear_78294::Method(s32 a, s32 b) {
     s32 r = -1;
-    s32 w = *(s32 *) (self + 0x1C);
+    s32 w = stext;
     if (w != 0) {
         if (b == 0) {
             ((void (*)(s32, s32)) func_000481B0)(a, w + 0x34);

@@ -207,8 +207,11 @@ void paf::PhText::GetFirstLine() const {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText15SetColumnOffsetEf);
 #else
 #if FW_VERSION == 100
-extern "C" void func_00095D40(s32 *self) {
-    s32 p = self[0x1E8 / 4];
+struct PhText_95D40 : public paf::PhWidget {
+    void SetColumnOffset();
+};
+void PhText_95D40::SetColumnOffset() {
+    s32 p = (s32) this->appear;
     if (p != 0) {
         ((void(*)(s32))func_00106AD4)(p);
     }

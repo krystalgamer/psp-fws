@@ -121,21 +121,33 @@ extern "C" s32 func_0001EE00(PngCtx_1EBF4 *ctx, u8 *buf, s32 stride, s32 (*cb)(v
 
 extern "C" s32 func_00042134(void *png, void *dst, s32 w, s32 h, s32 stride);
 
-extern "C" s32 func_0003F764(char *self, void *dst, s32 stride) {
-    if (*(u8 *)(self + 0x11) == 0 && func_0001E80C((PngReader_1E80C *) self) == 0) {
+struct PngReader_3F764 {
+    u8 pad0[4];
+    struct Unk_scePaf_DB1549DF_0 *png;
+    u8 pad8[4];
+    void *info;
+    u8 pad10;
+    u8 ready;
+    u8 pad12[0x24 - 0x12];
+    s32 w;
+    s32 h;
+    s32 Read(void *dst, s32 stride);
+};
+s32 PngReader_3F764::Read(void *dst, s32 stride) {
+    if (ready == 0 && func_0001E80C((PngReader_1E80C *) this) == 0) {
         return 0;
     }
-    if (sce_paf_private_setjmp(*(void **)(self + 4)) != 0) {
+    if (sce_paf_private_setjmp((void *)png) != 0) {
         return 0;
     }
     if (dst == 0) {
         return 0;
     }
-    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(self + 4));
-    if (func_00042134(*(void **)(self + 4), dst, *(s32 *)(self + 0x24), *(s32 *)(self + 0x28), stride) != 0) {
+    png_start_read_image(png);
+    if (func_00042134(png, dst, w, h, stride) != 0) {
         return 0;
     }
-    png_read_end(*(void **)(self + 4), *(void **)(self + 0xC));
+    png_read_end(png, info);
     return 1;
 }
 

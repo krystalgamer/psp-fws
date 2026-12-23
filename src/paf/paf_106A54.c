@@ -3,9 +3,13 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void func_00106A54(char *self, s32 a1);
-void func_00106A54(char *self, s32 a1) {
-    void *o = *(void **)(self + 0x1C);
+struct Appear_106A54 {
+    u8 pad0[0x1C];
+    void *stext;
+    void SetSize(s32 a1);
+};
+void Appear_106A54::SetSize(s32 a1) {
+    void *o = stext;
     if (__builtin_expect(o != 0, 0))
         ((void (*)(void *, s32, s32))func_000CE9D0)(o, 0x12, a1);
 }

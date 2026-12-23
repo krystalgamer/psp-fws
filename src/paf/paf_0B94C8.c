@@ -26,17 +26,17 @@ struct Obj_B97C0 {
     void (*cb)(void *, void *);
     char pad2[0x30];
     void *cbdata;
+    s32 Close();
 };
 extern "C" s32 func_000BB308(s32 *);
 
-s32 func_000B97C0(s32 self) {
-    Obj_B97C0 *o = (Obj_B97C0 *) self;
-    if (o == 0) return 0x80460002;
-    func_000BB2A4(o);
-    if (o->cbdata != 0) {
-        o->cb(o->arg, o->cbdata);
+s32 Obj_B97C0::Close() {
+    if (this == 0) return 0x80460002;
+    func_000BB2A4(this);
+    if (this->cbdata != 0) {
+        this->cb(this->arg, this->cbdata);
     }
-    return func_000BB308((s32 *) o);
+    return func_000BB308((s32 *) this);
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
@@ -413,14 +413,18 @@ s32 func_000BB308(s32 *p) {
 }
 extern const char D_001314E8[];
 extern "C" s32 func_000B98DC(u8 *, s32 *);
-extern "C" u8 *func_000BB35C(u8 *self, s32 idx, s32 *out);
-u8 *func_000BB35C(u8 *self, s32 idx, s32 *out) {
+struct Obj_BB35C {
+    u8 pad0[0x44];
+    u8 *items;
+    u8 *GetName(s32 idx, s32 *out);
+};
+u8 *Obj_BB35C::GetName(s32 idx, s32 *out) {
     *out = 0;
-    if (idx < 0 || idx >= func_000B98DC(self, out)) {
+    if (idx < 0 || idx >= func_000B98DC((u8 *)this, out)) {
         if (*out != 0) return (u8 *)D_001314E8;
         idx = 0;
     }
-    return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
+    return this->items + idx * 0xA8 + 0x60;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB3E0);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB818);
@@ -1117,15 +1121,20 @@ struct ThreadOpt_BF2C4 {
 };
 extern const char D_001316E0[];
 extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
-extern "C" void func_000BF2C4(void **self, s32 priority, s32 stackSize, const char *name) {
-    self[0] = (void *) &D_0019D238;
+struct Thread_BF2C4 {
+    void *vt;
+    void *thid;
+    void Init(s32 priority, s32 stackSize, const char *name);
+};
+void Thread_BF2C4::Init(s32 priority, s32 stackSize, const char *name) {
+    this->vt = (void *) &D_0019D238;
     if (name == 0) {
         name = D_001316E0;
     }
     ThreadOpt_BF2C4 opt;
     opt.size = 8;
     opt.mpid = ((s32 *(*)(void)) func_000103D4)()[1];
-    self[1] = (void *) sceKernelCreateThread(name, (void *) func_0011896C, priority, stackSize, 8, &opt);
+    this->thid = (void *) sceKernelCreateThread(name, (void *) func_0011896C, priority, stackSize, 8, &opt);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF2C4);

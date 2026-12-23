@@ -4,8 +4,13 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_001068D8(s32 self, s32 a, s32 b) {
-    s32 w = *(s32 *) (self + 0x1C);
+struct Appear_1068D8 {
+    u8 pad0[0x1C];
+    s32 stext;
+    s32 Method(s32 a, s32 b);
+};
+s32 Appear_1068D8::Method(s32 a, s32 b) {
+    s32 w = stext;
     s32 r = -1;
     if (w != 0 && b == 0)
         r = func_000CECE4(w);
