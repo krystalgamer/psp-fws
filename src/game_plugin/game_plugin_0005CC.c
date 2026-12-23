@@ -1159,7 +1159,7 @@ void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    s32 temp_s1;
+    paf::View *temp_s1;
 
     if (func_00002B38() == 0) {
         if (D_00012A98 == 0) {
@@ -1167,8 +1167,8 @@ void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         } else {
             w->KillTimerCB(2);
             temp_s1 = D_00011580;
-            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
-            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
+            temp_s1->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+            temp_s1->paf::View::PageActivate((char const*) ((s32) &D_00011980));
             InputDevice_PspPad_Unlock();
         }
     }
