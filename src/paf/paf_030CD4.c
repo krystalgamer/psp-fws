@@ -928,7 +928,78 @@ extern "C" s32 func_00035904(const PSJSValue &a, const PSJSValue &b) {
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035904);
 #endif
 
+#if FW_VERSION == 100
+static inline bool isObj_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 9; }
+static inline bool isStr_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 8; }
+static inline bool isNaN_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 5; }
+static inline bool isPosInf_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 6; }
+static inline bool isNegInf_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 7; }
+static inline bool isFloat_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 4; }
+static inline bool isInt_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 3; }
+
+extern "C" s32 func_00035AB8(const PSJSContext &ctx, const PSJSValue &a, const PSJSValue &b) {
+    if (isObj_35AB8(a)) {
+        PSJSValue pa = func_00033CF8(&a);
+        return func_00035AB8(ctx, pa, b);
+    }
+    if (isObj_35AB8(b)) {
+        PSJSValue pb = func_00033CF8(&b);
+        return func_00035AB8(ctx, a, pb);
+    }
+    if (isStr_35AB8(a) && isStr_35AB8(b)) {
+        return func_0002F5B8(a.impl->str, b.impl->str) < 0 ? 1 : 2;
+    }
+    PSJSValue na = func_00032134(&a, ctx);
+    PSJSValue nb = func_00032134(&b, ctx);
+    if (isNaN_35AB8(na)) {
+        return 0;
+    }
+    if (isNaN_35AB8(nb)) {
+        return 0;
+    }
+    if (isPosInf_35AB8(na) && isPosInf_35AB8(nb)) {
+        return 2;
+    }
+    if (isNegInf_35AB8(na) && isNegInf_35AB8(nb)) {
+        return 2;
+    }
+    if (isPosInf_35AB8(na)) {
+        return 2;
+    }
+    if (isPosInf_35AB8(nb)) {
+        return 1;
+    }
+    if (isNegInf_35AB8(nb)) {
+        return 2;
+    }
+    if (isNegInf_35AB8(na)) {
+        return 1;
+    }
+    if (isFloat_35AB8(na)) {
+        if (isFloat_35AB8(nb)) {
+            if (na.impl->f - nb.impl->f < 0.0f) return 1;
+            return 2;
+        }
+        if (isInt_35AB8(nb)) {
+            if (na.impl->f - (float)nb.impl->i < 0.0f) return 1;
+            return 2;
+        }
+    }
+    if (isInt_35AB8(na)) {
+        if (isFloat_35AB8(nb)) {
+            if ((float)na.impl->i - nb.impl->f < 0.0f) return 1;
+            return 2;
+        }
+        if (isInt_35AB8(nb)) {
+            if (na.impl->i - nb.impl->i < 0) return 1;
+            return 2;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035AB8);
+#endif
 
 void PSJSValue::Assign(PSJSContext const &ctx, PSJSValueImpl *src) {
     PSJSValueImpl *d = impl;
