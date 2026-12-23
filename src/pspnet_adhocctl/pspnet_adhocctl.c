@@ -659,7 +659,7 @@ void sceNetAdhocctlRequestSuspend(void) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlHostDiscoverStart);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int func_00000F98(struct adhocctl_ctx *p)
 {
     struct adhocctl_ssid ssid;
@@ -674,6 +674,11 @@ int func_00000F98(struct adhocctl_ctx *p)
 
     if (p->state != 0)
         return 0x80410B02;
+#if FW_VERSION > 100
+    ret = sceWlanGetSwitchState();
+    if (ret == 0)
+        return 0x80410B03;
+#endif
     while (1) {
         ret = sceWlanDevAttach();
         if (ret == 0 || ret == 0x80410D0F)
@@ -720,7 +725,11 @@ int func_00000F98(struct adhocctl_ctx *p)
         goto err;
     prp_param[0] = 1000000;
     prp_param[1] = 500000;
+#if FW_VERSION == 100
     prp_param[2] = 10;
+#else
+    prp_param[2] = 5;
+#endif
     prp_param[3] = 30000000;
     prp_param[4] = 300000000;
     ret = _sce_pspnet_adhoc_prp_start((const char *)&D_0000610C, 0x30, 0x2000, prp_param, 0x10, username.data);
