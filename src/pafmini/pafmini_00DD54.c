@@ -2248,7 +2248,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSHeapC1EPvj);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027F48);
 
-void _ZN8PSJSHeapD1Ev(void) {
+PSJSHeap::~PSJSHeap() {
     s32 temp_v0;
 
     temp_v0 = D_000FC9B4 - 1;

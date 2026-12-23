@@ -135,7 +135,7 @@ void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
 
 }
 
-void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void) {
+paf::PhModel::PhModel(paf::PhWidget *, paf::PhAppear *) {
 
 }
 
@@ -605,7 +605,7 @@ void paf::PhModel::SetModel(void* cxxp1, int cxxp2) {
 void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
 }
 
-void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void) {
+paf::PhModel::PhModel(paf::PhWidget *, paf::PhAppear *) {
 }
 
 void paf::PhModel::GetMotionCount() const {
@@ -752,7 +752,7 @@ void paf::PhClock::GetTime(datetime_t &) {
 void paf::PhClock::SetTime(datetime_t const &) {
 }
 
-void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void) {
+paf::PhClock::PhClock(paf::PhWidget *) {
 }
 
 void paf::PhClock::SetShadowRender(paf::PhSRender* cxxp1) {
@@ -863,7 +863,7 @@ int PSJSValueImpl::DecRef() {
 int PSJSExec::RegistFinalExecWithClearSync(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
-void _ZN8psjsnameC1ERK11PSJSContextPKti(void) {
+psjsname::psjsname(PSJSContext const &, unsigned short const *, int) {
 }
 
 void PSJSValue::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
@@ -908,7 +908,7 @@ void PSJSValue::ToInt32() const {
 void PSJSValue::ToUint32() const {
 }
 
-void _ZN10psjsstringC1EPKt(void) {
+psjsstring::psjsstring(unsigned short const *) {
 }
 
 void psjsname_impl::DecRef() {
@@ -953,13 +953,13 @@ int PSJSPage::IsOpen() const {
 void PSJSValue::ToString() const {
 }
 
-void _ZN8PSJSHeapC1Ev(void) {
+PSJSHeap::PSJSHeap() {
 }
 
-void _ZN8PSJSHeapC1EPvj(void) {
+PSJSHeap::PSJSHeap(void *, unsigned int) {
 }
 
-void _ZN8PSJSHeapD1Ev(void) {
+PSJSHeap::~PSJSHeap() {
 }
 
 void PSJSContext::Load(PSJSFile const* cxxp1) {
@@ -974,10 +974,10 @@ void PSJS_Exec(PSJSContext const& cxxp1) {
 void PSJS_Exec(PSJSContext const& cxxp1, PSJSValue* cxxp2) {
 }
 
-void _ZN11PSJSContextD1Ev(void) {
+PSJSContext::~PSJSContext() {
 }
 
-void _ZN11PSJSContextC1Ev(void) {
+PSJSContext::PSJSContext() {
 }
 
 void PSJSContext::operator=(PSJSContext const &) {
@@ -998,7 +998,7 @@ void PSJSContext::RegistMethodToObj(PSJSValue& cxxp1, PSJSAPIEntry const* cxxp2)
 void PSJSContext::RegistExtensionVector() {
 }
 
-void _ZN11PSJSContextC1ERKS_(void) {
+PSJSContext::PSJSContext(PSJSContext const &) {
 }
 
 void PSJSValue::SetPrototype(PSJSValue const& cxxp1) {
@@ -1010,7 +1010,7 @@ void PSJSValue::IsSubClass(unsigned short const* cxxp1) const {
 void PSJSValue::TypeToPsjsstring(PSJSValueType cxxp1) {
 }
 
-void _ZN10psjsvectorC1EjPf(void) {
+psjsvector::psjsvector(unsigned int, float *) {
 }
 
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsvector const& cxxp2) {
@@ -1028,7 +1028,7 @@ void PSJSError::IsSubClass(unsigned short const* cxxp1) const {
 void PSJSContext::FindGlobal(char const* cxxp1) const {
 }
 
-void _ZN10psjsvectorC1EjPfPNS_12ELEMENT_TYPEE(void) {
+psjsvector::psjsvector(unsigned int, float *, psjsvector::ELEMENT_TYPE *) {
 }
 
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSValueType cxxp2) {

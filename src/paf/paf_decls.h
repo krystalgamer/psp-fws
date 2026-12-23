@@ -865,6 +865,10 @@ namespace paf { class PhFontStyle; }
 class PSJSValueImpl;
 class PSJSContext {
 public:
+    s32 *impl;
+    PSJSContext();
+    PSJSContext(PSJSContext const&);
+    ~PSJSContext();
 #if FW_VERSION == 100
     int RegistGlobal(char const*, PSJSValueImpl*);
 #endif
@@ -1445,6 +1449,7 @@ public:
 inline PSJSAttrMap::PSJSAttrMap() { int cmp[2]; func_0002E9C0(this, cmp); }
 class PSJSHeap {
 public:
+    ~PSJSHeap();
     static void private_free(void *);
 };
 struct PSJSValueListNode {
@@ -8458,9 +8463,6 @@ void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
 #if FW_VERSION == 100
 #endif
-void _ZN11PSJSContextC1ERKS_(s32 **arg0, s32 **arg1);
-void _ZN11PSJSContextC1Ev(s32 *arg0);
-void _ZN11PSJSContextD1Ev(s32 **arg0);
 void _ZN14Class_0019D238D2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
@@ -8474,8 +8476,6 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
 #endif
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-void _ZN8PSJSHeapD1Ev(void);
-void _ZN8psjsnameC1ERK11PSJSContextPKti(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus
 #endif
 void __cxa_pure_virtual(void);
