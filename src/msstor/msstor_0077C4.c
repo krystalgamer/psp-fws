@@ -272,17 +272,16 @@ INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000086F4);
 
 #if FW_VERSION < 103
-s32 func_00008A54(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, u8 *extra)
 {
     SceMScmHCReg *reg;
-    u8 *extra = (u8 *)a5;
     u16 n;
     s32 ret;
 
     ret = -1;
-    if (a2 < 0)
+    if (page < 0)
         goto end;
-    if (a3 < a2)
+    if (endPage < page)
         goto end;
     ret = -13;
     if (dev->writable == 0)
@@ -297,16 +296,16 @@ s32 func_00008A54(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
     else
         sceMScmIconLoadUcode(dev->hc, 0, D_00009588, 0x52);
     reg = dev->hc->reg;
-    ret = a2; /* FAKE */
-    n = a3 - ret + 1;
+    ret = page; /* FAKE */
+    n = endPage - ret + 1;
     reg->unk10 = n;
-    reg->unk14 = a1;
-    reg->unk16 = a2;
+    reg->unk14 = block;
+    reg->unk16 = page;
     reg->unk18 = (extra[0] << 8) | extra[1];
     reg->unk1A = (extra[2] << 8) | extra[3];
     reg->unk0 = 0x10;
     asm volatile("sync");
-    sceMScmStartWriteDataDMA(dev->hc, 0, 0, (void *)a4, n << 9, 2, 4, (n << 10) + 0x18A88);
+    sceMScmStartWriteDataDMA(dev->hc, 0, 0, buf, n << 9, 2, 4, (n << 10) + 0x18A88);
     ret = sceMScmIconStartUcode(dev->hc, 0, 1000);
     if (ret < 0) {
         sceMScmWaitAndEndDMA(dev->hc, 2, 1);
