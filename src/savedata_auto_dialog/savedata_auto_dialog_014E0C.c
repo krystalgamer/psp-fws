@@ -122,8 +122,7 @@ void func_0000AC74(u8 *flags, u8 bits) {
     *flags &= ~bits;
 }
 
-extern "C" s32 func_000150EC(void *a0) {
-    SfoCtx14E0C *self = (SfoCtx14E0C *)a0;
+extern "C" s32 func_000150EC(struct SfoCtx14E0C *obj) {
     u8 buf[0x80];
     void *ptr;
     u32 sz;
@@ -131,7 +130,7 @@ extern "C" s32 func_000150EC(void *a0) {
     s32 r;
     s32 ret;
 
-    r = func_00009278((s32)self, (s32)D_0002097C[7], (s32)&ptr, (s32)&sz);
+    r = func_00009278((s32)obj, (s32)D_0002097C[7], (s32)&ptr, (s32)&sz);
     if (r < 0) {
         ret = (s32)0x80083007;
         goto out;
@@ -143,28 +142,28 @@ extern "C" s32 func_000150EC(void *a0) {
     sce_paf_private_memcpy(buf, ptr, 0x80);
     sce_paf_private_memset(buf, 0, 0x10);
     sce_paf_private_memset(buf + 0x20, 0, 0x20);
-    r = func_0000AF6C(buf + 0x20, self->data, self->size, ((self->size + 15) >> 4) << 4, 2);
+    r = func_0000AF6C(buf + 0x20, obj->data, obj->size, ((obj->size + 15) >> 4) << 4, 2);
     if (r < 0) {
         ret = (s32)0x80083008;
         goto out;
     }
     func_0000AC50(buf, 1);
-    r = func_0001BC10(self->sf, D_0002097C[7], &out88);
+    r = func_0001BC10(obj->sf, D_0002097C[7], &out88);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_00018B90(self->sf, (SfEntryRef *)out88, buf, 0x80);
+    r = func_00018B90(obj->sf, (SfEntryRef *)out88, buf, 0x80);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_0000AF6C(buf + 0x10, self->data, self->size, ((self->size + 15) >> 4) << 4, 1);
+    r = func_0000AF6C(buf + 0x10, obj->data, obj->size, ((obj->size + 15) >> 4) << 4, 1);
     if (r < 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_00018B90(self->sf, (SfEntryRef *)out88, buf, 0x80);
+    r = func_00018B90(obj->sf, (SfEntryRef *)out88, buf, 0x80);
     ret = (r == 0) ? 0 : (s32)0x80083008;
 out:
     return ret;

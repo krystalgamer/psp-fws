@@ -353,8 +353,7 @@ s32 func_000139D0(SuRdr *p, const char *dir) {
     return n;
 }
 
-s32 func_00013AD8(void *self, const char *dir) {
-    SuRdr *p = (SuRdr *) self;
+s32 func_00013AD8(SuRdr *p, const char *dir) {
     char path[0x100];
     u8 de[0x160];
     s32 fd;
@@ -402,8 +401,7 @@ s32 func_00013C3C(s32 a, s32 b) {
     return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
 }
 
-s32 func_00013C6C(const char *dir, const char *tag, s32 a, s32 b) {
-    char *out = (char *) a;
+s32 func_00013C6C(const char *dir, const char *tag, char *out, s32 b) {
     u32 t[2];
     char path[0xE0];
 
@@ -434,8 +432,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013D1C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00013D80(s32 arg0) {
-    const char *name = (const char *) arg0;
+s32 func_00013D80(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
@@ -525,8 +522,7 @@ s32 func_0001400C(const char *a, const char *b) {
     return 0;
 }
 
-s32 func_0001409C(s32 arg0) {
-    const char *name = (const char *) arg0;
+s32 func_0001409C(const char *name) {
     if (name[0] == '.') {
         return 0;
     }
@@ -692,8 +688,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020530);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0002053C);
 
-s32 func_00014554(s32 arg0) {
-    const char *pDirName = (const char *) arg0;
+s32 func_00014554(const char *pDirName) {
     char path[0xE0];
 
     if (pDirName == NULL) {

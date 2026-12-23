@@ -110,8 +110,7 @@ void func_0001A320(u8 *flags, u8 bits) {
     *flags &= ~bits;
 }
 
-extern "C" s32 func_00014468(void *a0) {
-    SfoCtx14188 *self = (SfoCtx14188 *)a0;
+extern "C" s32 func_00014468(SfoCtx14188 *obj) {
     u8 buf[0x80];
     void *ptr;
     u32 sz;
@@ -119,7 +118,7 @@ extern "C" s32 func_00014468(void *a0) {
     s32 r;
     s32 ret;
 
-    r = func_00018924((s32)self, (s32)D_00020530[7], (s32)&ptr, (s32)&sz);
+    r = func_00018924((s32)obj, (s32)D_00020530[7], (s32)&ptr, (s32)&sz);
     if (r < 0) {
         ret = (s32)0x80083007;
         goto out;
@@ -131,28 +130,28 @@ extern "C" s32 func_00014468(void *a0) {
     sce_paf_private_memcpy(buf, ptr, 0x80);
     sce_paf_private_memset(buf, 0, 0x10);
     sce_paf_private_memset(buf + 0x20, 0, 0x20);
-    r = func_0001A618(buf + 0x20, self->data, self->size, ((self->size + 15) >> 4) << 4, 2);
+    r = func_0001A618(buf + 0x20, obj->data, obj->size, ((obj->size + 15) >> 4) << 4, 2);
     if (r < 0) {
         ret = (s32)0x80083008;
         goto out;
     }
     func_0001A2FC(buf, 1);
-    r = func_0001B830(self->sf, D_00020530[7], &out88);
+    r = func_0001B830(obj->sf, D_00020530[7], &out88);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_000187B0(self->sf, (SfEntryRef *)out88, buf, 0x80);
+    r = func_000187B0(obj->sf, (SfEntryRef *)out88, buf, 0x80);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_0001A618(buf + 0x10, self->data, self->size, ((self->size + 15) >> 4) << 4, 1);
+    r = func_0001A618(buf + 0x10, obj->data, obj->size, ((obj->size + 15) >> 4) << 4, 1);
     if (r < 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_000187B0(self->sf, (SfEntryRef *)out88, buf, 0x80);
+    r = func_000187B0(obj->sf, (SfEntryRef *)out88, buf, 0x80);
     ret = (r == 0) ? 0 : (s32)0x80083008;
 out:
     return ret;
@@ -908,10 +907,8 @@ s32 func_00015B7C(s32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-s32 func_00015BC8(s32 a0, s32 a1) {
-    Class_000202C8 *self = (Class_000202C8 *) a0;
-    const char *page = (const char *) a1;
-    VStrArray *a = &self->unk20;
+s32 func_00015BC8(Class_000202C8 *obj, const char *page) {
+    VStrArray *a = &obj->unk20;
     s32 root;
 
     if (a->count == 0) {
@@ -919,20 +916,20 @@ s32 func_00015BC8(s32 a0, s32 a1) {
         ((VStr *) &s)->Assign(page);
         a->PushBack(*(VStr *) &s);
     } else {
-        VStr *top = self->unk20.data + a->count;
+        VStr *top = obj->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
             SuMem_00000464 s;
             ((VStr *) &s)->Assign(page);
             a->PushBack(*(VStr *) &s);
         }
     }
-    self->unk4->PageOpen(page, 0, 0);
-    root = self->unk4->PageRoot(page);
+    obj->unk4->PageOpen(page, 0, 0);
+    root = obj->unk4->PageRoot(page);
     if (root != 0) {
-        self->unk1C = root;
-        self->unk4->PageActivate(page);
+        obj->unk1C = root;
+        obj->unk4->PageActivate(page);
     } else {
-        VStr *top = self->unk20.data + a->count;
+        VStr *top = obj->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
             func_00016058((SuStateObj *)(a));
         }
@@ -944,27 +941,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015BC8);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00015CD4(s32 a0) {
-    Class_000202C8 *self = (Class_000202C8 *) a0;
-    VStrArray *a = &self->unk20;
+s32 func_00015CD4(Class_000202C8 *obj) {
+    VStrArray *a = &obj->unk20;
 
     if ((u32) a->count < 2) {
-        (*(s32 (***)(Class_000202C8 *, s32)) self)[5](self, 2);
+        (*(s32 (***)(Class_000202C8 *, s32)) obj)[5](obj, 2);
     } else {
-        VStr *top = self->unk20.data + a->count;
+        VStr *top = obj->unk20.data + a->count;
         const char *name;
         s32 page;
 
-        self->unk4->PageClose(top[-1].buf);
+        obj->unk4->PageClose(top[-1].buf);
         func_00016058((SuStateObj *)(a));
-        VStr *top2 = self->unk20.data + a->count;
+        VStr *top2 = obj->unk20.data + a->count;
         name = top2[-1].buf;
-        page = self->unk4->PageRoot(name);
+        page = obj->unk4->PageRoot(name);
         if (__builtin_expect(page != 0, 1)) {
-            self->unk1C = page;
-            self->unk4->PageActivate(name);
+            obj->unk1C = page;
+            obj->unk4->PageActivate(name);
         } else {
-            self->unk1C = 0;
+            obj->unk1C = 0;
         }
     }
     return 0;

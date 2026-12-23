@@ -252,8 +252,7 @@ struct Obj12D94 {
     Sub38_12D94 *unk38;
 };
 
-extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, void *a3_) {
-    Obj12D94 *a3 = (Obj12D94 *)a3_;
+extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj12D94 *a3) {
     if (a3 == 0) {
         a0->KillTimerCB(0x70);
         return;

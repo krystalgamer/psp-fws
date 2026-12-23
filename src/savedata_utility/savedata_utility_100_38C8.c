@@ -91,8 +91,7 @@ struct Sd39A8 {
     s32 unk58;
 };
 
-void func_000039A8(s32 a) {
-    Sd39A8 *o = (Sd39A8 *) a;
+void func_000039A8(struct Sd39A8 *o) {
     func_0000C860(o->unk2C);
     if (func_00008F10((SuStateObj *)(o->unk28)) == 0) {
         func_000142C4(1, 0);
@@ -213,7 +212,7 @@ struct Obj3B24 {
     paf::PhXmList *unk38;
 };
 
-extern "C" void func_0000A720(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_0000A720(paf::PhWidget *, paf::PhTimer *, s32, struct SuA720 *o);
 extern "C" void func_00003DF0(void *);
 
 void func_00003B24(void *self_, u32 mode) {

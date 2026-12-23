@@ -421,12 +421,11 @@ extern M2C_UNK D_0001ACB8;
 extern "C" const char D_0001FBB4[28] = "msgsavedata_cmn_load_ask";
 extern const float D_0001FC10;
 extern const float D_0001FC14;
-extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
 struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
 
 /* load mode: fill the list, focus the stored item and ask before loading */
-s32 func_00006A1C(void *self, s32 a, s32 b) {
-    Sd6A1C *o = (Sd6A1C *) self;
+s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     {
@@ -497,8 +496,7 @@ extern const float D_0001FC18;
 extern const float D_0001FC1C;
 
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
-s32 func_00006CC4(void *self, s32 a, s32 b) {
-    Sd6A1C *o = (Sd6A1C *) self;
+s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     o->unk38->SetItemNum(1);
@@ -564,8 +562,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC1C);
 typedef paf::PhXmList XmL2738;
 struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
 
-s32 func_00006F0C(s32 a) {
-    Sd2738 *o = (Sd2738 *) a;
+s32 func_00006F0C(struct Sd2738 *o) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
@@ -621,8 +618,7 @@ s32 func_00007034(void *self)
 extern const float D_0001FC24;
 extern const float D_0001FC28;
 
-s32 func_000070E4(void *self, s32 a, s32 b) {
-    Sd2738 *o = (Sd2738 *) self;
+s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
@@ -675,8 +671,7 @@ extern const float D_0001FC2C;
 struct Sd74A4;
 extern "C" void func_000074A4(s32 arg0, struct Sd74A4 *o, s32 arg2, s32 arg3);
 
-s32 func_00007308(void *self, s32 a, s32 b) {
-    Sd2738 *o = (Sd2738 *) self;
+s32 func_00007308(struct Sd2738 *o, s32 a, s32 b) {
     s32 n = func_000092F0((SuStateObj *)(o->unk28));
     s32 m = ((paf::PhXmList *)o->unk38)->unk334;
     if (n < m) {
