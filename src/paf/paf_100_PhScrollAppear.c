@@ -145,14 +145,14 @@ public:
 PhApp_1052FC_D::~PhApp_1052FC_D() {
 }
 
-extern "C" s32 func_001059C4(char *self, s32 type, s32 v);
-s32 func_001059C4(char *self, s32 type, s32 v) {
+struct Scr_1059C4 { s32 Method(s32 type, s32 v); };
+s32 Scr_1059C4::Method(s32 type, s32 v) {
     if (type == 0xE) {
-        *(s32 *)(self + 0xE68) = v;
-        func_000A901C(self);
+        *(s32 *)(((char *)this) + 0xE68) = v;
+        func_000A901C(((char *)this));
         return 0;
     }
-    return (*(s32 (**)(char *, s32, s32))(*(char **)self + 0x10))(self, type, v);
+    return (*(s32 (**)(char *, s32, s32))(*(char **)((char *)this) + 0x10))(((char *)this), type, v);
 }
 
 extern "C" s32 func_00105A04(u8 *arg0, s32 sel, s32 v, bool w) {
@@ -261,38 +261,39 @@ struct Obj_105E3C {
     Spr_105E3C sCE0;
     u8 padCE0[0xDA0 - 0xCE0 - sizeof(Spr_105E3C)];
     Spr_105E3C sDA0;
+    s32 SetTex(void **tex, s32 idx);
 };
 
-extern "C" s32 func_00105E3C(Obj_105E3C *self, void **tex, s32 idx) {
+s32 Obj_105E3C::SetTex(void **tex, s32 idx) {
     switch (idx) {
     case 1:
-        self->s20.SetTex(tex);
+        this->s20.SetTex(tex);
         break;
     case 2:
-        self->s3E0.SetTex(tex);
+        this->s3E0.SetTex(tex);
         break;
     case 3:
-        self->s7A0.SetTex(tex);
+        this->s7A0.SetTex(tex);
         break;
     case 4:
-        self->sB60.SetTex(tex);
-        self->sCE0.SetTex(tex);
+        this->sB60.SetTex(tex);
+        this->sCE0.SetTex(tex);
         break;
     case 5:
-        self->sC20.SetTex(tex);
-        self->sDA0.SetTex(tex);
+        this->sC20.SetTex(tex);
+        this->sDA0.SetTex(tex);
         break;
     case 6:
-        self->sB60.SetTex(tex);
+        this->sB60.SetTex(tex);
         break;
     case 7:
-        self->sC20.SetTex(tex);
+        this->sC20.SetTex(tex);
         break;
     case 8:
-        self->sCE0.SetTex(tex);
+        this->sCE0.SetTex(tex);
         break;
     case 9:
-        self->sDA0.SetTex(tex);
+        this->sDA0.SetTex(tex);
         break;
     default:
         return -1;
@@ -331,19 +332,20 @@ struct Obj_106140 {
     u8 pCE0[0xC0];
     u8 pDA0[0xD0];
     u8 posE70[0x10];
+    void Draw();
 };
-extern "C" void func_00106140(Obj_106140 *self) {
-    if (self->w == 0) return;
-    vec4 c = self->w->color;
-    c.w *= self->w->alpha;
-    ((void (*)(void *))sceGumTranslate)(&self->posE70);
-    ((void (*)(void *, void *, void *))func_000C2990)(&self->p3E0, self->w, &c);
-    ((void (*)(void *, void *, void *))func_000C2990)(&self->p20, self->w, &c);
-    ((void (*)(void *, void *, void *))func_000C2990)(&self->p7A0, self->w, &c);
-    ((paf::PhSPrim *)&self->pC20)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pB60)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pDA0)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pCE0)->Render((const paf::PhWidget *)self->w, c);
+void Obj_106140::Draw() {
+    if (this->w == 0) return;
+    vec4 c = this->w->color;
+    c.w *= this->w->alpha;
+    ((void (*)(void *))sceGumTranslate)(&this->posE70);
+    ((void (*)(void *, void *, void *))func_000C2990)(&this->p3E0, this->w, &c);
+    ((void (*)(void *, void *, void *))func_000C2990)(&this->p20, this->w, &c);
+    ((void (*)(void *, void *, void *))func_000C2990)(&this->p7A0, this->w, &c);
+    ((paf::PhSPrim *)&this->pC20)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pB60)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pDA0)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pCE0)->Render((const paf::PhWidget *)this->w, c);
 }
 
 void func_00106210(void *arg0, float fparg0) {
@@ -381,8 +383,9 @@ struct Obj_106380 {
 static inline void set_v4_106380(vec4 &v, float x, float y, float z, float w) {
     v.x = x; v.y = y; v.z = z; v.w = w;
 }
-extern "C" s32 func_00106380(s32 self_i) {
-    Obj_106380 *self = (Obj_106380 *) self_i;
+struct Scr_106380 { s32 Method(); };
+s32 Scr_106380::Method() {
+    Obj_106380 *self = (Obj_106380 *) ((s32)this);
     vec4 sz;
     ((s32 (*)(void *, s32, vec4 *)) func_000694FC)(self->unk20, 0x12, &sz);
     vec4 v;
@@ -422,14 +425,16 @@ struct Obj_106454 : Base_106454 {
         func_00074818(p, &sub, 0);
         f1C = p;
     }
+    void Attach1(paf::PhWidget *a1);
+    void Attach2(paf::PhWidget *a1);
 };
 
-extern "C" void func_00106454(Obj_106454 *self, paf::PhWidget *a1) {
-    new (self) Obj_106454(a1);
+void Obj_106454::Attach1(paf::PhWidget *a1) {
+    new (this) Obj_106454(a1);
 }
 
-extern "C" void func_001064E0(Obj_106454 *self, paf::PhWidget *a1) {
-    new (self) Obj_106454(a1);
+void Obj_106454::Attach2(paf::PhWidget *a1) {
+    new (this) Obj_106454(a1);
 }
 
 extern "C" void func_0010656C(void **p);
@@ -457,10 +462,11 @@ void func_00106604(void **p) {
     ::operator delete((void *)(p));
 }
 
-extern "C" s32 func_00106658(s32 **self, s32 a, u8 b) {
-    s32 p = (s32) self[7];
+struct Scr_106658 { s32 Method(s32 a, u8 b); };
+s32 Scr_106658::Method(s32 a, u8 b) {
+    s32 p = (s32) ((s32 **)this)[7];
     if (p == 0 || func_000CE728(p, a, b) != 0) {
-        return ((s32 (*)(s32 **, s32, s32)) self[0][3])(self, a, b);
+        return ((s32 (*)(s32 **, s32, s32)) ((s32 **)this)[0][3])(((s32 **)this), a, b);
     }
     return 0;
 }

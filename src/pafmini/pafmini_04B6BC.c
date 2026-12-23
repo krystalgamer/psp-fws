@@ -56,8 +56,9 @@ struct Obj_4B744 {
 
 extern "C" float func_000EFB84(float);
 
-extern "C" void func_0004B744(s32 self_) {
-    Obj_4B744 *self = (Obj_4B744 *)self_;
+struct Txt_4B744 { void Method(); };
+void Txt_4B744::Method() {
+    Obj_4B744 *self = (Obj_4B744 *)((s32)this);
     if (func_0004BE34((Unk_func_0004BE34_0 *)self) != 0) {
         if ((float)self->f15C < self->f14C) {
             ((void (*)(Obj_4B744 *, float))func_0004B43C)(self, (float)self->f15C);
@@ -255,8 +256,9 @@ struct Obj_62BC4 {
 extern s32 D_0010FA54;
 extern "C" s32 func_0004F574(DeqElem_62BC4 *, u32, u32, s32);
 
-extern "C" void func_00062BC4(void *self_, u32 arg1, u32 arg2, s32 arg3) {
-    Obj_62BC4 *self = (Obj_62BC4 *)self_;
+struct Txt_62BC4 { void Method(u32 arg1, u32 arg2, s32 arg3); };
+void Txt_62BC4::Method(u32 arg1, u32 arg2, s32 arg3) {
+    Obj_62BC4 *self = (Obj_62BC4 *)((void *)this);
     D_0010FA54 = 0;
     if (self->b142 != 0) {
         func_000494B8((PhText100_494B8 *)self, 0);
@@ -335,17 +337,18 @@ struct PhText100_4C098 {
     Deque16C_4C098 deq;
     u8 pad178[0xC];
     u32 flags184;
+    void SetRange(u32 a1, u32 a2);
 };
 
-extern "C" void func_0004C098(PhText100_4C098 *self, u32 a1, u32 a2) {
-    s32 i = self->count;
+void PhText100_4C098::SetRange(u32 a1, u32 a2) {
+    s32 i = this->count;
     while (i-- > 0) {
-        Deque16C_4C098 *deq = &self->deq;
+        Deque16C_4C098 *deq = &this->deq;
         if (((s32 (*)(void *, u32, u32)) func_0004F5D4)(&deq->chunks[i >> 3][i & 7], a1, a2) != 0) {
             break;
         }
     }
-    self->flags184 |= 0x8001;
+    this->flags184 |= 0x8001;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C098);
@@ -393,8 +396,9 @@ static inline SpanIt_4C148 insert_4C148(SpanList_4C148 *lst, SpanIt_4C148 it, Sp
     return ret;
 }
 
-extern "C" s32 func_0004C148(void *self_p, u32 id, u32 start, u32 len) {
-    Obj_4C148 *self = (Obj_4C148 *)self_p;
+struct Txt_4C148 { s32 Method(u32 id, u32 start, u32 len); };
+s32 Txt_4C148::Method(u32 id, u32 start, u32 len) {
+    Obj_4C148 *self = (Obj_4C148 *)((void *)this);
     SemaLock_4B9F0 lock(&self->sema18C);
     u32 end = start + len;
     if (start >= self->strLen) {
@@ -436,12 +440,13 @@ extern "C" s32 func_0004C148(void *self_p, u32 id, u32 start, u32 len) {
     } else {
         insert_4C148(&self->list178, it, ns);
     }
-    func_0004C098((PhText100_4C098 *)self, start, end);
+    ((PhText100_4C098 *)self)->SetRange(start, end);
     return 1;
 }
 
-extern "C" s32 func_0004C310(void *self_p, u32 id, u32 start, u32 len) {
-    Obj_4C148 *self = (Obj_4C148 *)self_p;
+struct Txt_4C310 { s32 Method(u32 id, u32 start, u32 len); };
+s32 Txt_4C310::Method(u32 id, u32 start, u32 len) {
+    Obj_4C148 *self = (Obj_4C148 *)((void *)this);
     SemaLock_4B9F0 lock(&self->sema18C);
     u32 end = start + len;
     if (start >= self->strLen) {
@@ -482,7 +487,7 @@ extern "C" s32 func_0004C310(void *self_p, u32 id, u32 start, u32 len) {
         }
         it++;
     }
-    func_0004C098((PhText100_4C098 *)self, start, end);
+    ((PhText100_4C098 *)self)->SetRange(start, end);
     return 1;
 }
 #else
@@ -533,7 +538,7 @@ extern "C" M2C_UNK func_0004C4D8(PhText_4C4D8 *text) {
             ((void (*)(void *)) sce_paf_private_free)(*it);
         }
         func_0004D1D0(lst);
-        func_0004C098((PhText100_4C098 *) text, 0, text->unk38);
+        ((PhText100_4C098 *) text)->SetRange(0, text->unk38);
     }
 }
 #else
@@ -541,16 +546,17 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C4D8);
 #endif
 
 
-extern "C" void func_0004C594(char *self) {
-    float fl = sce_paf_private_floorf(*(float *)(self + 0x14C));
-    float fr = *(float *)(self + 0x14C) - fl;
-    float w = *(float *)(self + 0x154);
+struct Txt_4C594 { void Method(); };
+void Txt_4C594::Method() {
+    float fl = sce_paf_private_floorf(*(float *)(((char *)this) + 0x14C));
+    float fr = *(float *)(((char *)this) + 0x14C) - fl;
+    float w = *(float *)(((char *)this) + 0x154);
     float t = w * fr;
     if (0.0f < w) {
-        float k = *(float *)(self + 0x78);
-        *(float *)(self + 0x150) = (*(float *)(self + 0x124) + k + t) / (w + k);
+        float k = *(float *)(((char *)this) + 0x78);
+        *(float *)(((char *)this) + 0x150) = (*(float *)(((char *)this) + 0x124) + k + t) / (w + k);
     } else {
-        *(float *)(self + 0x150) = 0.0f;
+        *(float *)(((char *)this) + 0x150) = 0.0f;
     }
 }
 
@@ -597,13 +603,14 @@ extern "C" s32 func_0004C5FC(PhText_4C5FC *text) {
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C5FC);
 #endif
 
-extern "C" s32 func_000634EC(u8 *self) {
-    s32 idx = *(s32 *)(self + 0x15C);
-    if ((u32)idx >= *(u32 *)(self + 0x144)) {
+struct Txt_634EC { s32 Method(); };
+s32 Txt_634EC::Method() {
+    s32 idx = *(s32 *)(((u8 *)this) + 0x15C);
+    if ((u32)idx >= *(u32 *)(((u8 *)this) + 0x144)) {
         return 0;
     }
-    *(u32 *)(self + 0x184) &= ~0x20;
-    return func_00066598(*(u8 **)(*(u8 **)(self + 0x174) + (idx >> 3) * 4) + (idx & 7) * 0x70, self + 0x158, *(float *)(self + 0x168));
+    *(u32 *)(((u8 *)this) + 0x184) &= ~0x20;
+    return func_00066598(*(u8 **)(*(u8 **)(((u8 *)this) + 0x174) + (idx >> 3) * 4) + (idx & 7) * 0x70, ((u8 *)this) + 0x158, *(float *)(((u8 *)this) + 0x168));
 }
 
 void func_00063564(s32 *arg0) {
