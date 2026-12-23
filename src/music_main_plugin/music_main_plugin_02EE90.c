@@ -10792,17 +10792,7 @@ Class_000A08B8_2::~Class_000A08B8_2() {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_000A08B8D2Ev);
-
-void _ZN14Class_000A08B8D1Ev(s32 **arg0) {
-    *arg0 = &D_000A08B8;
-    func_0004D60C(arg0);
-}
-
-void _ZN14Class_000A08B8D0Ev(s32 **arg0) {
-    *arg0 = &D_000A08B8;
-    func_0004D60C(arg0);
-    operator delete((void *) (arg0));
+Class_000A08B8::~Class_000A08B8() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000514C4);
