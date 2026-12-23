@@ -889,7 +889,138 @@ s32 sceIoGetDevType(SceUID fd) {
     return iob->d_type;
 }
 
-INCLUDE_ASM("nonmatchings/iofilemgr_tail", sceIoAssign);
+s32 sceIoAssign(const char *aliasname, const char *physdevname, const char *fsdevname, s32 mode, void *argp, s32 arglen) {
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    SceIoIob *iob;
+    SceIoAlias *alias;
+    const char *curDev;
+    char *colon;
+    s32 fsset;
+    s32 attr;
+    s32 ret;
+    s32 tmp;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)aliasname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer aliasname: 0x%x\n", "sceIoAssign", aliasname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)physdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer physdevname: 0x%x\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)fsdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer fsdevname: 0x%x\n", "sceIoAssign", fsdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)argp | (u32)arglen | ((u32)argp + (u32)arglen)) < 0) {
+        Kprintf(D_0000466C, "sceIoAssign", argp, arglen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (aliasname == NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname != NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname == NULL) {
+        physdevname = "dummy_drv_iofile:";
+    }
+    alias = parse_alias(aliasname);
+    if (alias != NULL) {
+        setK1(oldK1);
+        return 0x80020326;
+    }
+    curDev = physdevname;
+    attr = 0x20;
+    fsset = 0;
+    if (fsdevname != NULL) {
+        attr = 0x10;
+        curDev = fsdevname;
+        fsset = 1;
+    }
+    if (parsedev(curDev, &dev, &unit) == NULL) {
+        Kprintf("iofilemgr.c:%s:No such FS(device) name:%s\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    alias = alloc_alias_tbl();
+    if (alias == NULL) {
+        setK1(oldK1);
+        return 0x80020320;
+    }
+    ret = alloc_iob(&iob);
+    if (ret < 0) {
+        free_alias_tbl(alias);
+        setK1(oldK1);
+        return ret;
+    }
+    iob->i_de = dev;
+    tmp = unit;
+    iob->i_unit = tmp;
+    tmp = 0x1000000;
+    iob->i_flgs = tmp;
+    if (fsset) {
+        if (dev->d_dp->dt_func->df_mount == NULL) {
+            ret = 0x80020325;
+        } else {
+            ret = dev->d_dp->dt_func->df_mount(iob, fsdevname, physdevname, mode, argp, arglen);
+        }
+        if (ret < 0) {
+            Kprintf("iofilemgr.c:%s:df_mount():err:0x%x\n", "sceIoAssign", ret);
+            free_iob(iob);
+            free_alias_tbl(alias);
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    alias->attr = attr;
+    alias->dev = dev;
+    alias->i_unit = unit;
+    while (*aliasname == ' ') {
+        aliasname++;
+    }
+    colon = strchr(aliasname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        free_iob(iob);
+        free_alias_tbl(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    strncpy(alias->alias, aliasname, colon - aliasname);
+    alias->alias[colon - aliasname] = '\0';
+    strcpy(alias->blockDev, curDev);
+    while (*physdevname == ' ') {
+        physdevname++;
+    }
+    colon = strchr(physdevname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        free_iob(iob);
+        free_alias_tbl(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    colon--;
+    while ((look_ctype_table(*colon) & 4) == 0) {
+        colon--;
+    }
+    strncpy(alias->fs, physdevname, colon - physdevname);
+    alias->fs[colon - physdevname] = '\0';
+    add_alias_tbl(alias);
+    free_iob(iob);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 sceIoUnassign(const char *dev) {
     SceIoIob *iob;
