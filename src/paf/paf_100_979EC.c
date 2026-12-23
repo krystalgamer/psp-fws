@@ -156,9 +156,9 @@ void paf::PhXmBar::SetFade(float alpha, float a, float b) {
     SetTopAlpha(alpha, a, b);
     for (i = 0; i < *(s32 *) ((u8 *) this + 0x334); i++) {
         if (i == *(s32 *) ((u8 *) this + 0x338)) {
-            func_000FABDC((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], alpha, a, b);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetItemsAlpha(alpha, a, b);
         } else {
-            func_000FABDC((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], 0.0f, a, b);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetItemsAlpha(0.0f, a, b);
         }
     }
 }
