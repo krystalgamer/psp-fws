@@ -2444,48 +2444,92 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025238);
 #if FW_VERSION == 100
 extern "C" s32 func_0002EBD0(void *, void *);
 extern "C" s32 func_000228D8(u8 *, s32, s32);
-struct S22204 {
-    s32 f0;
-    s32 f4;
+struct Pair230C8 { u32 a; u32 b; };
+struct Ch230C8 {
+    u8 pad0[0xC];
+    u8 subC[0x24];
+    u8 sub30[0x10];
+};
+struct Ent24B6C;
+struct Obj24738 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v8();
+    virtual void v0C(s32);
+    virtual s32 v10();
+    virtual s32 v14(s32);
+    virtual s32 v18(s32);
+    virtual s32 v1C(s32 *);
+    virtual s32 v20(s32 *, s32);
+    virtual s32 v24(s32, long *, long *);
+    virtual s32 v28(long, long, s32 *);
+    virtual s32 v2C(s32, s32 *);
+    virtual s32 v30(s32, s32 *);
+    virtual s32 v34(s32, long *, long *);
+    virtual s32 v38();
+    virtual s32 v3C(s32);
+    virtual s32 v40(s32, void *);
+    virtual s32 v44();
+    virtual s32 v48(s32);
+    virtual void v4C();
+    virtual s32 v50(s32, Ent24B6C **);
+    virtual s32 v54(s32, s32, Ent24B6C **);
+    virtual void v58();
+    virtual s32 v5C();
+    virtual void v60();
+    s32 err;
     s32 f8;
-    s32 fC;
+    long idx;
+    u8 pad10[8];
+    Ch230C8 ch[1];
     s32 Method_22204(u32 id, void *dst);
     s32 Method_222C8(void *dst, s32 type);
+    s32 Method_22380(s32 a1, s32 a2, void *out);
+    s32 Method_22C18(u32 a1, s32 *out);
+    s32 Method_230C8(u32 target, Pair230C8 *out);
+    s32 Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 Method_23E24();
+    s32 Method_23F00();
+    s32 Method_24104();
+    s32 Method_24414();
+    s32 Method_24738();
+    s32 Method_248BC();
+    s32 Method_24B6C();
 };
-s32 S22204::Method_22204(u32 id, void *dst) {
+s32 Obj24738::Method_22204(u32 id, void *dst) {
     u8 b1[0x10];
     u8 b2[0x10];
     u32 type;
     s32 r = func_0002EBD0(&id, &type);
-    this->f4 = r;
+    this->err = r;
     if (r != 0) return r;
     if ((type == 0x10) | (type == 0xA0)) {
         r = func_00022714((Obj22714 *)this, id, b1);
-        this->f4 = r;
+        this->err = r;
         if (r != 0) return 6;
         sce_paf_private_memcpy(dst, &b1[1], 2);
     } else if (type == 0xB1) {
         r = func_000228D8((u8 *)this, id, (s32)b2);
-        this->f4 = r;
+        this->err = r;
         if (r != 0) return 6;
         sce_paf_private_memcpy(dst, &b2[1], 2);
     }
     return 0;
 }
 
-s32 S22204::Method_222C8(void *dst, s32 type) {
+s32 Obj24738::Method_222C8(void *dst, s32 type) {
     u8 b1[0x10];
     u8 b2[0x10];
     if ((type == 0x10) | (type == 0xA0)) {
-        s32 r = func_00026960((Mp4PsTag *)((u8 *)this + (this->fC << 6) + 0x38), (u8 *)b1);
-        this->f4 = r;
+        s32 r = func_00026960((Mp4PsTag *)((u8 *)this + (this->idx << 6) + 0x38), (u8 *)b1);
+        this->err = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(dst, &b1[1], 2);
         return 0;
     }
     if (type == 0xB1) {
-        s32 r = func_00026A6C((Mp4PsTag *)((u8 *)this + (this->fC << 6) + 0x40), (u8 *)b2);
-        this->f4 = r;
+        s32 r = func_00026A6C((Mp4PsTag *)((u8 *)this + (this->idx << 6) + 0x40), (u8 *)b2);
+        this->err = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(dst, &b2[1], 2);
         return 0;
@@ -2494,31 +2538,26 @@ s32 S22204::Method_222C8(void *dst, s32 type) {
 }
 
 #if FW_VERSION == 100
-struct S_22380 {
-    s32 w0;
-    s32 w4;
-    s32 Method_22380(s32 a1, s32 a2, void *out);
-};
 extern "C" s32 func_00022978(u8 *, s32, s32, s32);
 
-s32 S_22380::Method_22380(s32 a1, s32 a2, void *out) {
+s32 Obj24738::Method_22380(s32 a1, s32 a2, void *out) {
     u8 buf0[0x10];
     u8 buf1[0x10];
     s32 v20 = a2;
     s32 v24;
     s32 r = func_0002EBD0(&v20, &v24);
-    this->w4 = r;
+    this->err = r;
     if (r != 0) return r;
     if (v24 == 0x10 || v24 == 0xA0) {
         r = func_000227C4((s32 *) this, a1, v20, buf0);
-        this->w4 = r;
+        this->err = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(out, buf0 + 1, 2);
         return 0;
     }
     if (v24 == 0xB1) {
         r = func_00022978((u8 *) this, a1, v20, (s32) buf1);
-        this->w4 = r;
+        this->err = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(out, buf1 + 1, 2);
         return 0;
@@ -2922,24 +2961,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B64);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-struct Ch_22C18 { u8 d[0x40]; };
-struct S_22C18 {
-    u8 pad0[0xC];
-    s32 idx;
-    u8 pad10[0x38];
-    Ch_22C18 ch[1];
-    s32 Method_22C18(u32 a1, s32 *out);
-};
-s32 S_22C18::Method_22C18(u32 a1, s32 *out) {
+s32 Obj24738::Method_22C18(u32 a1, s32 *out) {
     u32 tmp[4];
     func_00022B38((s32) this, 0, (s32) tmp);
     if (tmp[1] >= a1) {
         *out = 0;
         return 6;
     }
-    *out = func_000254FC((s32) &this->ch[this->idx]) - 1;
-    for (s32 i = 0; i < func_000254FC((s32) &this->ch[this->idx]); i++) {
-        ((s32 (*)(void *, s32, u32 *)) func_00025518)(&this->ch[this->idx], i, tmp);
+    *out = func_000254FC((s32) this->ch[this->idx].sub30) - 1;
+    for (s32 i = 0; i < func_000254FC((s32) this->ch[this->idx].sub30); i++) {
+        ((s32 (*)(void *, s32, u32 *)) func_00025518)(this->ch[this->idx].sub30, i, tmp);
         if (a1 < tmp[1]) {
             if (i <= 0) {
                 return 6;
@@ -3137,20 +3168,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025F54);
 #endif
 
 #if FW_VERSION == 100
-struct Pair230C8 { u32 a; u32 b; };
-struct Ch230C8 {
-    u8 pad0[0xC];
-    u8 subC[0x24];
-    u8 sub30[0x10];
-};
-struct Obj230C8 {
-    s32 w0, w4, w8;
-    long idx;
-    u8 pad10[8];
-    Ch230C8 ch[1];
-    s32 Method_230C8(u32 target, Pair230C8 *out);
-};
-s32 Obj230C8::Method_230C8(u32 target, Pair230C8 *out) {
+s32 Obj24738::Method_230C8(u32 target, Pair230C8 *out) {
     func_00025518((Obj25518 *)this->ch[this->idx].sub30, 0, (Pair25518 *)out);
     if (out->b < target) {
         bool found = false;
@@ -3174,16 +3192,7 @@ s32 Obj230C8::Method_230C8(u32 target, Pair230C8 *out) {
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-struct Obj231D0 {
-    s32 w0;
-    s32 err;
-    s32 w8;
-    s32 idx;
-    u8 pad10[8];
-    u8 ch[1][0x40];
-    s32 Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4);
-};
-s32 Obj231D0::Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 Obj24738::Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4) {
     u8 buf[0x30];
     s32 id = a3;
     s32 type;
@@ -3198,7 +3207,7 @@ s32 Obj231D0::Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4) {
     this->err = ret;
     if (ret != 0) return ret;
     if (__builtin_expect(type == 0x1B, 0)) {
-        return ((Obj230C8 *)this)->Method_230C8(a2, (Pair230C8 *)a4);
+        return this->Method_230C8(a2, (Pair230C8 *)a4);
     }
     this->err = 6;
     return 6;
@@ -3629,40 +3638,6 @@ struct Ent24B6C {
     s32 f10;
 };
 
-struct Obj24738 {
-    virtual void v0();
-    virtual void v4();
-    virtual s32 v8();
-    virtual void v0C(s32);
-    virtual s32 v10();
-    virtual s32 v14(s32);
-    virtual s32 v18(s32);
-    virtual s32 v1C(s32 *);
-    virtual s32 v20(s32 *, s32);
-    virtual s32 v24(s32, long *, long *);
-    virtual s32 v28(long, long, s32 *);
-    virtual s32 v2C(s32, s32 *);
-    virtual s32 v30(s32, s32 *);
-    virtual s32 v34(s32, long *, long *);
-    virtual s32 v38();
-    virtual s32 v3C(s32);
-    virtual s32 v40(s32, void *);
-    virtual s32 v44();
-    virtual s32 v48(s32);
-    virtual void v4C();
-    virtual s32 v50(s32, Ent24B6C **);
-    virtual s32 v54(s32, s32, Ent24B6C **);
-    virtual void v58();
-    virtual s32 v5C();
-    virtual void v60();
-    s32 err;
-    s32 Method_24104();
-    s32 Method_24414();
-    s32 Method_24738();
-    s32 Method_248BC();
-    s32 Method_24B6C();
-};
-
 extern "C" s32 func_00023924(Obj24738 *obj) {
     s32 s0;
     s32 s4;
@@ -3789,18 +3764,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023C74);
 #endif
 
 #if FW_VERSION == 100
-struct S_23E24 {
-    virtual int v0(); virtual int v1(); virtual int v2();
-    virtual int vC(s32);
-    virtual int v4(); virtual int v5();
-    virtual int v18(s32);
-    s32 Method_23E24();
-};
-
-s32 S_23E24::Method_23E24() {
+s32 Obj24738::Method_23E24() {
     u8 buf0[0x10];
     u8 buf1[0x10];
-    this->vC(1);
+    this->v0C(1);
     this->v18(0);
     func_000220E8((Mp4StreamCtx *)((s32) this), 0xE000);
     func_000220E8((Mp4StreamCtx *)((s32) this), 0xBD00);
@@ -3808,9 +3775,9 @@ s32 S_23E24::Method_23E24() {
     func_000228B0((Mp4StreamCtx *)((s32) this), (s32) buf0);
     func_000228D8((s32) this, 0xBD80, (s32) buf0);
     func_00022978((u8 *) this, 0, 0xBD80, (s32) buf0);
-    ((S22204 *) this)->Method_22204(0xBD80, (void *) buf1);
-    ((S22204 *) this)->Method_222C8((void *) buf1, 0xB1);
-    ((S_22380 *) this)->Method_22380(0, 0xBD80, buf1);
+    this->Method_22204(0xBD80, (void *) buf1);
+    this->Method_222C8((void *) buf1, 0xB1);
+    this->Method_22380(0, 0xBD80, buf1);
     return 0;
 }
 #else
@@ -3818,36 +3785,26 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023E24);
 #endif
 
 #if FW_VERSION == 100
-struct V23F00 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(s32); /* +0xC */
-    virtual void v4();
-    virtual void v5();
-    virtual void v6(s32); /* +0x18 */
-    s32 Method_23F00();
-};
 struct S10_23F00 { u8 b[16]; };
 
-s32 V23F00::Method_23F00() {
+s32 Obj24738::Method_23F00() {
     S10_23F00 s0, s10, s20;
     u32 s30;
-    this->v3(1);
-    this->v6(0);
-    func_000220E8((Mp4StreamCtx *)((void *)this), 0xE000);
-    func_000220E8((Mp4StreamCtx *)((void *)this), 0xBD00);
-    func_00022548((Mp4StreamCtx *)((void *)this), (s32)&s10);
-    func_000226EC((Mp4StreamCtx *)((void *)this), (s32)&s20);
+    this->v0C(1);
+    this->v18(0);
+    func_000220E8((Mp4StreamCtx *)((s32)this), 0xE000);
+    func_000220E8((Mp4StreamCtx *)((s32)this), 0xBD00);
+    func_00022548((Mp4StreamCtx *)((s32)this), (s32)&s10);
+    func_000226EC((Mp4StreamCtx *)((s32)this), (s32)&s20);
     func_00022570((s32)this, 0xE000, (s32)&s10);
     func_00022714((Obj22714 *)this, 0xBD00, s20.b);
     func_00022610((s32)this, 0, 0xE000, (s32)&s10);
     func_00022610((s32)this, 1, 0xE000, (s32)&s10);
     func_000227C4((s32 *)this, 0, 0xBD00, s20.b);
     func_000227C4((s32 *)this, 1, 0xBD00, s20.b);
-    ((S22204 *)this)->Method_22204(0xBD00, &s0);
-    ((S22204 *)this)->Method_222C8(&s0, 0xA0);
-    ((S_22380 *)this)->Method_22380(0, 0xBD, &s0);
+    this->Method_22204(0xBD00, &s0);
+    this->Method_222C8(&s0, 0xA0);
+    this->Method_22380(0, 0xBD, &s0);
     func_000224F8((s32 *)this, 0xBD00, &s30);
     func_000224A8((s32 *)this, 0, 0xBD00, &s30);
     func_00022458((s32 *)this, &s30);
@@ -3898,12 +3855,12 @@ s32 Obj24738::Method_24104() {
     func_00022BF0((Mp4StreamCtx *)(this), 4, (s32) &out10);
     func_00022BF0((Mp4StreamCtx *)(this), 5, (s32) &out10);
     func_00022BF0((Mp4StreamCtx *)(this), 6, (s32) &out10);
-    ((S_22C18 *) this)->Method_22C18(0x15F90, &out14);
-    ((S_22C18 *) this)->Method_22C18(0x15F91, &out14);
-    ((S_22C18 *) this)->Method_22C18(0x14C08, &out14);
-    ((S_22C18 *) this)->Method_22C18(0x29D591, &out14);
-    ((S_22C18 *) this)->Method_22C18(0x2DC6C0, &out14);
-    ((S_22C18 *) this)->Method_22C18(0x15F90, &out14);
+    this->Method_22C18(0x15F90, &out14);
+    this->Method_22C18(0x15F91, &out14);
+    this->Method_22C18(0x14C08, &out14);
+    this->Method_22C18(0x29D591, &out14);
+    this->Method_22C18(0x2DC6C0, &out14);
+    this->Method_22C18(0x15F90, &out14);
     func_00022D64((s32) this, 0, 0xE000, 0x15F90, (s32) &out14);
     func_00022D64((s32) this, 0, 0xE000, 0x15F91, (s32) &out14);
     func_00022D64((s32) this, 0, 0xE000, 0x14C08, (s32) &out14);
@@ -3980,8 +3937,8 @@ s32 Obj24738::Method_24414() {
         this->v0C(0);
         this->v18(0);
         func_000220E8((Mp4StreamCtx *)(this), 0xE000);
-        ((Obj230C8 *) this)->Method_230C8(((s32 (*)(void *)) func_00021F04)(this), (Pair230C8 *) buf0);
-        func_000231D0((Obj231D0 *) this, 0x15F90, ((s32 (*)(void *)) func_00021F04)(this), 0xE000, (s32) buf0);
+        this->Method_230C8(((s32 (*)(void *)) func_00021F04)(this), (Pair230C8 *) buf0);
+        this->Method_231D0(0x15F90, ((s32 (*)(void *)) func_00021F04)(this), 0xE000, (s32) buf0);
         func_0002304C((O2304C *) this, 0, 0xE000, (s32) buf0);
         this->err = this->v30(1, &a20);
         this->err = this->v34(1, &a18, &a1C);
