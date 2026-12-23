@@ -144,7 +144,7 @@ VStrC func_0001E5D8(const PhStrHolder *h) {
 
 /* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
 
-u64 func_0001C9E8(void *self) {
+u64 Class_00024EC8::Method_1C9E8() {
     VAlloc a;
     return 0;
 }
@@ -480,11 +480,11 @@ u16 PhOrientItem2::GetOrient2() {
 // symbol: func_0001D9C8
 
 s32 func_0001D9C8(PhEntryUser *u) {
-    s32 total = func_0001A5EC((s32) u, (const char **) &((PhNamed *) u->entry->child)->GetName());
+    s32 total = u->GetFileSize((const char **) &((PhNamed *) u->entry->child)->GetName());
     Arr_0001F8C4 list(u->entry->items);
 
     for (u32 i = 0; i < list.Size(); i++) {
-        total += func_0001A5EC((s32) u, (const char **) &((PhNamed *) list.At(i))->GetName());
+        total += u->GetFileSize((const char **) &((PhNamed *) list.At(i))->GetName());
     }
     return total;
 }
