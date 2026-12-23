@@ -282,6 +282,7 @@ public:
 /* vtable _ZTV14Class_0019A170 is data (vptr = label - 8 + 8) */
 class Class_0019A170 : public paf::PhWidget {
 public:
+    Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_0019A170();
 };
 #endif
@@ -290,6 +291,7 @@ public:
 /* vtable _ZTV14Class_0019A4A0 is data (vptr = label - 8 + 8) */
 class Class_0019A4A0 : public paf::PhWidget {
 public:
+    Class_0019A4A0(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_0019A4A0();
 };
 #endif
@@ -338,7 +340,14 @@ public:
 /* vtable _ZTV14Class_0019AE48 is data (vptr = label - 8 + 8) */
 class Class_0019AE48 : public paf::PhWidget {
 public:
+    Class_0019AE48(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_0019AE48();
+    s32 f330;
+    float f334;
+    s32 f338;
+    s32 f33C;
+    s32 f340;
+    float f344;
 };
 #endif
 
@@ -356,6 +365,7 @@ public:
 /* vtable _ZTV14Class_0019B058 is data (vptr = label - 8 + 8) */
 class Class_0019B058 : public paf::PhWidget {
 public:
+    Class_0019B058(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_0019B058();
 };
 #endif

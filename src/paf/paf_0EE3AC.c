@@ -674,12 +674,15 @@ struct W_EF504 {
     s32 f344;
     float f348;
 };
-extern "C" void func_000EF504(W_EF504 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+static inline paf::PhAppear *mkApp_EF504(W_EF504 *self, paf::PhAppear *appear) {
     if (appear == 0) {
         appear = (paf::PhAppear *) new App_EF504(self);
     }
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
-    self->vt = &D_0019B058;
+    return appear;
+}
+Class_0019B058::Class_0019B058(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, mkApp_EF504((W_EF504 *) this, appear)) {
+    W_EF504 *self = (W_EF504 *) this;
     self->f14 |= 0x100;
     self->f334 = 100.0f;
     self->f338 = 100.0f;
@@ -702,23 +705,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000E88B0);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
-extern "C" void func_0009331C(W_EF504 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    if (appear == 0) {
-        appear = (paf::PhAppear *) new App_EF504(self);
-    }
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
-    self->vt = &D_0019B058;
-    self->f14 |= 0x100;
-    self->f334 = 100.0f;
-    self->f338 = 100.0f;
-    self->f348 = 250.0f;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f344 = 0;
-    self->f330 = 0;
-}
-#else
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_0009331C);
 #endif
 

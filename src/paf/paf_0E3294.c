@@ -660,15 +660,9 @@ struct W_E41AC {
     u8 pad[0x10];
     u32 f14;
 };
-extern "C" void func_000E41AC(W_E41AC *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_E41AC(self));
-    self->vt = D_0019A4A0;
-    self->f14 |= 0x100;
-}
-
-extern "C" void func_0008A498(W_E41AC *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_E41AC(self));
-    self->vt = D_0019A4A0;
+Class_0019A4A0::Class_0019A4A0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_E41AC((W_E41AC *) this)) {
+    W_E41AC *self = (W_E41AC *) this;
     self->f14 |= 0x100;
 }
 #else

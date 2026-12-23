@@ -61,34 +61,16 @@ struct W_EE17C {
     s32 f340;
     float f344;
 };
-extern "C" void func_000EE17C(W_EE17C *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+static inline paf::PhAppear *mkApp_EE17C(W_EE17C *self, paf::PhAppear *appear) {
     if (appear == 0) {
         appear = (paf::PhAppear *) new App_EE17C(self);
     }
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
-    self->f14 |= 0x100;
-    self->vt = &D_0019AE48;
-    self->f334 = 100.0f;
-    self->f344 = 250.0f;
-    self->f338 = 0;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f330 = 0;
+    return appear;
 }
-
-extern "C" void func_000EE258(W_EE17C *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    if (appear == 0) {
-        appear = (paf::PhAppear *) new App_EE17C(self);
-    }
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
-    self->f14 |= 0x100;
-    self->vt = &D_0019AE48;
-    self->f334 = 100.0f;
-    self->f344 = 250.0f;
-    self->f338 = 0;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f330 = 0;
+Class_0019AE48::Class_0019AE48(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, mkApp_EE17C((W_EE17C *) this, appear)),
+      f330(0), f334(100.0f), f338(0), f33C(0), f340(0), f344(250.0f) {
+    flags |= 0x100;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE100", func_000EE17C);

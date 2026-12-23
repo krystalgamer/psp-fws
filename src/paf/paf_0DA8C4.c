@@ -2093,35 +2093,8 @@ struct W_DE558 {
     u8 f360[0x10];
     u8 f370[0x10];
 };
-extern "C" void func_000DE558(W_DE558 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
-    self->vt = &D_0019A170;
-    self->f330 = 0;
-    self->f331 = 0;
-    self->f332 = 0;
-    self->f334 = 20.0f;
-    self->f338 = 0;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f344 = 0;
-    self->f348 = 0;
-    self->f34C = 0;
-    self->f350 = 0;
-    self->f354 = 0;
-    void *w = operator new(0x330);
-    new (w) paf::PhWidget((paf::PhWidget *)(paf::PhWidget *) self, (paf::PhAppear *)0);
-    self->f358 = w;
-    self->f35C = 0;
-    Alloc_DE558_1 a1;
-    ((void (*)(void *, void *)) func_000E1510)(self->f360, &a1);
-    Alloc_DE558_2 a2;
-    ((void (*)(void *, void *)) func_00087550)(self->f370, &a2);
-    self->f14 |= 0x590;
-}
-
-extern "C" void func_00084DE8(W_DE558 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
-    self->vt = &D_0019A170;
+Class_0019A170::Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear) : paf::PhWidget(parent, appear) {
+    W_DE558 *self = (W_DE558 *) this;
     self->f330 = 0;
     self->f331 = 0;
     self->f332 = 0;
@@ -3748,19 +3721,13 @@ struct Obj_E1B4C {
     u8 pad338[0x10];
     SRender_E1B4C sr;
 };
-extern "C" void func_000E1B4C(Obj_E1B4C *self, paf::PhWidget *parent) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
-    self->vt = D_0019A2B0;
-    self->f330 = 1;
-    self->f334 = 0;
-    new (&self->sr) SRender_E1B4C();
-    self->f14 |= 0x590;
-    func_00087DA4(self);
-}
-
-extern "C" void func_000E1BD0(Obj_E1B4C *self, paf::PhWidget *parent) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
-    self->vt = D_0019A2B0;
+class Class_0019A2B0 : public paf::PhWidget {
+public:
+    Class_0019A2B0(paf::PhWidget *parent);
+    virtual ~Class_0019A2B0();
+};
+Class_0019A2B0::Class_0019A2B0(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
+    Obj_E1B4C *self = (Obj_E1B4C *) this;
     self->f330 = 1;
     self->f334 = 0;
     new (&self->sr) SRender_E1B4C();
@@ -3775,10 +3742,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1BD0);
 
 #if FW_VERSION == 100
 extern "C" void func_000E1C54(void **arg0);
-class Class_0019A2B0 : public paf::PhWidget {
-public:
-    virtual ~Class_0019A2B0();
-};
 Class_0019A2B0::~Class_0019A2B0() {
     void **arg0 = (void **) this;
     s32 i = 9;
