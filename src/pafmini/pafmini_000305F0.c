@@ -926,7 +926,78 @@ extern "C" s32 func_00032668(const PSJSValue &a, const PSJSValue &b) {
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00032668);
 #endif
 
+#if FW_VERSION == 100
+static inline bool isObj_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 9; }
+static inline bool isStr_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 8; }
+static inline bool isNaN_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 5; }
+static inline bool isPosInf_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 6; }
+static inline bool isNegInf_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 7; }
+static inline bool isFloat_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 4; }
+static inline bool isInt_3281C(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 3; }
+
+extern "C" s32 func_0003281C(const PSJSContext &ctx, const PSJSValue &a, const PSJSValue &b) {
+    if (isObj_3281C(a)) {
+        PSJSValue pa = func_00030E88(&a);
+        return func_0003281C(ctx, pa, b);
+    }
+    if (isObj_3281C(b)) {
+        PSJSValue pb = func_00030E88(&b);
+        return func_0003281C(ctx, a, pb);
+    }
+    if (isStr_3281C(a) && isStr_3281C(b)) {
+        return func_0002EED4(a.impl->str, b.impl->str) < 0 ? 1 : 2;
+    }
+    PSJSValue na = func_00031A50(&a, ctx);
+    PSJSValue nb = func_00031A50(&b, ctx);
+    if (isNaN_3281C(na)) {
+        return 0;
+    }
+    if (isNaN_3281C(nb)) {
+        return 0;
+    }
+    if (isPosInf_3281C(na) && isPosInf_3281C(nb)) {
+        return 2;
+    }
+    if (isNegInf_3281C(na) && isNegInf_3281C(nb)) {
+        return 2;
+    }
+    if (isPosInf_3281C(na)) {
+        return 2;
+    }
+    if (isPosInf_3281C(nb)) {
+        return 1;
+    }
+    if (isNegInf_3281C(nb)) {
+        return 2;
+    }
+    if (isNegInf_3281C(na)) {
+        return 1;
+    }
+    if (isFloat_3281C(na)) {
+        if (isFloat_3281C(nb)) {
+            if (na.impl->f - nb.impl->f < 0.0f) return 1;
+            return 2;
+        }
+        if (isInt_3281C(nb)) {
+            if (na.impl->f - (float)nb.impl->i < 0.0f) return 1;
+            return 2;
+        }
+    }
+    if (isInt_3281C(na)) {
+        if (isFloat_3281C(nb)) {
+            if ((float)na.impl->i - nb.impl->f < 0.0f) return 1;
+            return 2;
+        }
+        if (isInt_3281C(nb)) {
+            if (na.impl->i - nb.impl->i < 0) return 1;
+            return 2;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_0003281C);
+#endif
 
 void PSJSValue::Assign(PSJSContext const &ctx, PSJSValueImpl *src) {
     PSJSValueImpl *d = impl;
