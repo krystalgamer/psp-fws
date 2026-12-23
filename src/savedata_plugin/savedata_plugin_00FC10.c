@@ -938,9 +938,11 @@ struct Vec16 {
     Pair16 *data;
     s32 count;
     s32 cap;
+    void Reserve(s32 n);
 };
 
-extern "C" void func_00011554(Vec16 *self, s32 n) {
+void Vec16::Reserve(s32 n) {
+    Vec16 *self = this;
     if (self->data == NULL) {
         self->data = (Pair16 *) sce_paf_private_malloc2(n * sizeof(Pair16));
         self->cap = n;
