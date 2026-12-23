@@ -612,7 +612,7 @@ extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
             pos.z = 0.0f;
             pos.w = 1.0f;
             w->SetPos_ontimer(pos, 0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
             paf::PhWidget *w2 = self->rows[row][j];
             *(u8 *)((char *)w2 + 0x1FE) = 1;
             *(u8 *)((char *)w2 + 0x1FF) = 1;
@@ -796,7 +796,7 @@ extern "C" void func_00060BA0(PhListLayout_60BA0 *list) {
     pos.z = 0.0f;
     pos.w = 1.0f;
     w->SetPos_ontimer(pos, 0);
-    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+    w->KillTimerCB(0x1000001);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060BA0);

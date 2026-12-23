@@ -6320,7 +6320,11 @@ int func_0001075C(s32, void (*)(void*, void*, void*, bool), void *, void *, void
 void func_00010A38(struct S12 *arg0, struct S12 *arg1);
 s32 func_00010E38(struct Unk_func_00010E38_0 *arg0);
 s32 func_00010FE0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00010FF4(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00010FF4(s32 arg0, s32 arg1);
+#endif
 s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 void func_0003E8D0(void **p);
 struct Res_11418;
@@ -6331,21 +6335,37 @@ s32 func_00011418(s32 *, s32, s32, s32, s32, s32);
 #endif
 s32 *func_00011028(void);
 s32 func_00011258(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0001126C(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_0001126C(s32 arg0, s32 arg1);
+#endif
 s32 *func_000112A0(void);
 s32 func_00011374(void);
 void func_000113E8(void);
 void func_000113F0(void);
 s32 func_000114D0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_000114E4(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_000114E4(s32 arg0, s32 arg1);
+#endif
 s32 *func_00011518(void);
 s32 func_0001160C(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00011620(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00011620(s32 arg0, s32 arg1);
+#endif
 s32 *func_00011654(void);
 void func_0001179C(void);
 void func_000117A4(void);
 s32 func_00011914(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00011928(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00011928(s32 arg0, s32 arg1);
+#endif
 s32 *func_0001195C(void);
 #if FW_VERSION == 100
 s32 func_00011C1C(void *arg0);
@@ -6358,16 +6378,28 @@ s32 *func_00011EA0(void);
 void func_00011FD0(void);
 void func_00011FD8(void);
 s32 func_000120C0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_000120D4(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_000120D4(s32 arg0, s32 arg1);
+#endif
 s32 *func_00012108(void);
 s32 func_00012214(s32, s32, s32);
 s32 func_00012300(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00012314(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00012314(s32 arg0, s32 arg1);
+#endif
 s32 *func_00012348(void);
 void func_00012478(void);
 void func_00012480(void);
 s32 func_00012568(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0001257C(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_0001257C(s32 arg0, s32 arg1);
+#endif
 s32 *func_000125B0(void);
 s32 func_000125D4(s32 arg0);
 s32 func_00012654(void *arg0);
@@ -6386,7 +6418,11 @@ s32 func_00012E6C(s32 arg0);
 PafRbNode *func_00012E8C(PafRbNode **root);
 s32 func_00012F40(struct Unk_func_00012F40_0 *arg0);
 s32 func_00012F9C(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00012FB0(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00012FB0(s32 arg0, s32 arg1);
+#endif
 s32 *func_00012FE4(void);
 void func_00013410(M2C_UNK **arg0);
 void func_00013440(M2C_UNK **arg0);
@@ -6400,7 +6436,11 @@ void func_00013BA4(struct Unk_func_00013BA4_0 *arg0);
 void func_00013BB8(struct Unk_func_00013BB8_0 *arg0);
 s32 func_00013BE4(struct Unk_func_00013BE4_0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_00013BE4_v100(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00013BF8(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00013BF8(s32 arg0, s32 arg1);
+#endif
 M2C_UNK *func_00013C2C(void);
 #if FW_VERSION == 100
 void func_00013DA8(Class_000D0798 *arg0, void *arg1);
@@ -6680,10 +6720,18 @@ void func_00025A58(s32 **arg0);
 s32 func_00025A88(s32 arg0, s32 arg1);
 s32 *func_00025AD0(void);
 s32 func_000261C8(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_000261DC(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_000261DC(s32 arg0, s32 arg1);
+#endif
 s32 *func_00026210(void);
 s32 func_00026B48(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00026B5C(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00026B5C(s32 arg0, s32 arg1);
+#endif
 s32 *func_00026B90(void);
 s32 func_00027400(s32 arg0, s32 arg1);
 M2C_UNK *func_00027448(void);
@@ -6725,7 +6773,11 @@ s32 func_0002A0C0(s32, s32, s32, s32);
 #endif
 void *func_0002A298(void *, const char *);
 s32 func_0002A8E0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0002A8F4(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_0002A8F4(s32 arg0, s32 arg1);
+#endif
 s32 *func_0002A928(void);
 void func_0002B024(void *, PSJSContext const *);
 s32 func_0002B094(s32 arg0, s32 arg1);
@@ -6743,11 +6795,19 @@ void func_0002C5D0(PafRbNode **root, PafRbNode *node);
 void func_0002C610(PafRbNode **root, PafRbNode *node);
 void func_0002C650(void *arg0);
 s32 func_0002C7F0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0002C804(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_0002C804(s32 arg0, s32 arg1);
+#endif
 s32 *func_0002C838(void);
 s32 func_0002CD7C(s32);
 s32 func_0002CEB4(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0002CEC8(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_0002CEC8(s32 arg0, s32 arg1);
+#endif
 s32 *func_0002CEFC(void);
 void func_0002D0C8(s32 arg0, struct Unk_func_0002D0C8_1 *arg1, M2C_UNK arg2);
 void func_0002DE84(s32 arg0, struct Unk_func_0002DE84_1 *arg1, M2C_UNK arg2);
@@ -7408,7 +7468,11 @@ void func_0005C3EC(s32 arg0, void *arg1, s32 arg2);
 void func_0005C460(s32 arg0, void *arg1, s32 arg2);
 void func_0005C4D4(s32 arg0, void *arg1, s32 arg2);
 void func_0005C55C(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+void func_0005C5C8(s32 arg0, s32 arg1, paf::PhHandler *arg2);
+#else
 void func_0005C5C8(s32 arg0, s32 arg1, s32 arg2);
+#endif
 #ifdef __cplusplus
 s32 func_0005C5F4(paf::PhWidget *arg0, s32 arg1);
 #else

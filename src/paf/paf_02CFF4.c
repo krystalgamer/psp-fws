@@ -67,12 +67,12 @@ s32 func_0002D524(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001702B8;
 }
 
-s32 func_0002D538(s32 arg0, s32 arg1) {
+s32 func_0002D538(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_001702B8) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }

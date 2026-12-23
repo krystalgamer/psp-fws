@@ -461,7 +461,7 @@ extern "C" s32 func_00017AA4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             ((paf::PhWidget *)w)->SetPos_ontimer(v, (paf::PhWidget *)0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
@@ -547,7 +547,7 @@ extern "C" s32 func_00017E48(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             ((paf::PhWidget *)w)->SetScale_ontimer(v);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000005);
+            w->KillTimerCB(0x1000005);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
@@ -602,7 +602,7 @@ extern "C" s32 func_000180C4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             ((paf::PhWidget *)w)->SetRot_ontimer(v, (paf::PhWidget *)0, 0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000006);
+            w->KillTimerCB(0x1000006);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));

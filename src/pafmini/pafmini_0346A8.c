@@ -7738,8 +7738,8 @@ void func_0005C55C(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void func_0005C5C8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
+void func_0005C5C8(s32 arg0, s32 arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
 }
 #endif
 

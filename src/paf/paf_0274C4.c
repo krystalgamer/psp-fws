@@ -511,12 +511,12 @@ s32 func_00022404(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0012600C;
 }
 
-s32 func_00022418(s32 arg0, s32 arg1) {
+s32 func_00022418(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0012600C) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -741,12 +741,12 @@ s32 func_00022A64(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00170F78;
 }
 
-s32 func_00022A78(s32 arg0, s32 arg1) {
+s32 func_00022A78(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_00170F78) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -1827,12 +1827,12 @@ s32 func_00025D6C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001261A0;
 }
 
-s32 func_00025D80(s32 arg0, s32 arg1) {
+s32 func_00025D80(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_001261A0) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2058,12 +2058,12 @@ s32 PSJSError::IsSubClass(unsigned short const* cxxp1) const {
 #endif
 
 #if FW_VERSION < 200
-s32 func_00026180(s32 arg0, s32 arg1) {
+s32 func_00026180(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016FC7C) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2300,12 +2300,12 @@ s32 func_00028C24(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016FD08;
 }
 
-s32 func_00028C38(s32 arg0, s32 arg1) {
+s32 func_00028C38(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016FD08) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2496,12 +2496,12 @@ s32 func_000295A4(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016FE80;
 }
 
-s32 func_000295B8(s32 arg0, s32 arg1) {
+s32 func_000295B8(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016FE80) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }

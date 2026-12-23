@@ -1441,7 +1441,7 @@ struct PhClockLayout_SDF {
 
 static inline void setPosNow_SDF(paf::PhWidget *w, const vec4 &p) {
     w->SetPos_ontimer(p, 0);
-    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+    w->KillTimerCB(0x1000001);
 }
 
 struct W3_SDF {
@@ -3190,7 +3190,7 @@ extern "C" void func_00086FB8(Layout_86FB8 *layout) {
     pos.z = 0.0f;
     pos.w = 1.0f;
     w->SetPos_ontimer(pos, 0);
-    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+    w->KillTimerCB(0x1000001);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086FB8);
@@ -4241,8 +4241,8 @@ void func_000E30F8(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void func_000E3164(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
+void func_000E3164(s32 arg0, s32 arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
 }
 
 #if FW_VERSION < 270

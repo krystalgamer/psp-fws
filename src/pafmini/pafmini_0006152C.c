@@ -414,7 +414,7 @@ extern "C" s32 func_00062840(Obj_62840 *self, s32 arg1, float val) {
         pos.x = 0.0f; pos.y = y; pos.z = 0.0f; pos.w = 1.0f;
         paf::PhWidget *w = self->w6FC;
         w->SetPos_ontimer(pos, 0);
-        ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+        w->KillTimerCB(0x1000001);
     }
     return 0;
 }
