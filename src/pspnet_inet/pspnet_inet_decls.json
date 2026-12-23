@@ -551,7 +551,7 @@
   "tcp_mtudisc_callback": "void tcp_mtudisc_callback(struct in_addr addr);",
   "tcp_new_iss": "u32 tcp_new_iss(void *m, u32 len, u32 addin);",
   "tcp_newreno": "s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th);",
-  "tcp_newtcpcb": "struct tcpcb *tcp_newtcpcb(s32 family, void *aux);",
+  "tcp_newtcpcb": "struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp);",
   "tcp_notify": "void tcp_notify(struct inpcb *inp, s32 error);",
   "tcp_optlen": "s32 tcp_optlen(struct tcpcb *tp);",
   "tcp_output": "s32 tcp_output(struct tcpcb *tp);",
