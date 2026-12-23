@@ -1525,9 +1525,8 @@ s32 func_000F8C84(s32);
 }
 
 int paf::Framework::Run(int t) {
-    Fw_Run *self = (Fw_Run *)this;
     ((s32 (*)(void))func_000335A0)();
-    for (It_Run it = self->begin(); it != self->end(); it++) {
+    for (It_Run it = It_Run(this->m00.data); it != It_Run(this->m00.data + this->m00.size); it++) {
         ((void (*)(void *, float))func_00008DCC)(*it, (float)t);
     }
     s32 tmp = -1;
@@ -1535,9 +1534,9 @@ int paf::Framework::Run(int t) {
     func_00034898((float)t, &tmp);
     func_00048754((float)t);
     for (s32 i = 0; i < 8; i++) {
-        if (self->slots[i].active != 0) {
+        if (this->arr28[i].a != 0) {
             if (func_000F8C84(i) == 0) {
-                self->slots[i].active = 0;
+                this->arr28[i].a = 0;
             }
         }
     }
@@ -1722,9 +1721,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00001790);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000186C);
 
 void paf::Framework::SetLocale(Locale cxxp1) {
-    struct Unk_scePaf_6C6979F0_0 *arg0 = (struct Unk_scePaf_6C6979F0_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    arg0->unk98 = arg1;
+    this->locale = arg1;
     scePaf_462E5873(arg1);
 }
 #endif

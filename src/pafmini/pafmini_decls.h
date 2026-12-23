@@ -4475,7 +4475,7 @@ public:
 #if FW_VERSION == 100
     struct Alloc1 { u8 pad[16]; Alloc1() {} };
     struct Alloc2 { u8 pad[16]; Alloc2() {} };
-    struct Map00 { u8 data[0x10]; Map00(); };
+    struct Map00 { void **data; u32 size; u32 cap; u32 unk; Map00(); };
     struct Map10 { u8 data[0x10]; Map10(); };
     struct Vec28 { s32 a, b, c; Vec28(); };
     Map00 m00;
@@ -4487,6 +4487,9 @@ public:
     u8 b8C;
     s32 unk90;
     Framework(const InitParam &);
+#elif FW_VERSION == 282
+    u8 pad0[0x98];
+    s32 locale;
 #endif
     s32 Instance();
     int Begin(int);
