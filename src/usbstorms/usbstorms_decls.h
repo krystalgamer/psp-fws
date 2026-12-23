@@ -15,10 +15,10 @@ typedef struct {
     u8 unk18;
     u8 unk19;
     u8 pad1A[2];
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
+    void *ioBuf; /* 0x1C: request to the transfer thread */
+    s32 ioSize; /* 0x20 */
+    s32 ioResult; /* 0x24 */
+    s32 ioPending; /* 0x28 */
     s32 unk2C;
     s32 unk30;
     s32 unk34;
@@ -28,12 +28,24 @@ typedef struct {
     s32 unk44;
     s32 unk48;
     s32 unk4C;
-    s32 unk50;
-    s32 unk54;
+    u8 *buf[2]; /* 0x50: transfer buffers, used alternately */
     u8 sense[4]; /* 0x58: [1] sense key, [2] ASC, [3] ASCQ */
     s8 unk5C[4];
 } UsbStorMsState;
 typedef char chk_UsbStorMsState[(sizeof(UsbStorMsState) == 0x60) ? 1 : -1];
+
+/* handler passed to sceUsbstor_internal_489E6BF1/2CAFEFF1 */
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 busy;                            /* 0x2: a command is using the medium */
+    u8 unk3;
+    s32 (*command)(u8 *cdb);            /* 0x4 */
+    s32 (*event)(u32 ev, s32 arg);      /* 0x8 */
+    s32 (*unkC)(void);
+    s32 (*unk10)(void);
+} UsbStorMsHandler;
+typedef char chk_UsbStorMsHandler[(sizeof(UsbStorMsHandler) == 0x14) ? 1 : -1];
 
 #if FW_VERSION == 100
 #endif
@@ -47,7 +59,7 @@ typedef char chk_UsbStorMsState[(sizeof(UsbStorMsState) == 0x60) ? 1 : -1];
 #endif
 
 extern s32 D_00002A14;
-extern s32 D_00002D00;
+extern UsbStorMsHandler D_00002D00;
 extern UsbStorMsState D_00002D20;
 extern s32 D_00002DB0;
 extern s32 D_00002DD0;
