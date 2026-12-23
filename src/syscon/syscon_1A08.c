@@ -278,7 +278,25 @@ s32 sceSysconCtrlPower(u32 dev, u32 on) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconCtrlLED);
+s32 sceSysconCtrlLED(s32 led, s32 state) {
+    s32 val;
+
+    if (led != 1) {
+        if (led != 0) {
+            if (led == 2) {
+                val = (state & 1) ? 0x30 : 0x20;
+            } else {
+                return 0x80000102;
+            }
+        } else {
+            val = (state & 1) ? 0x50 : 0x40;
+        }
+    } else {
+        val = (state & 1) ? 0x90 : 0x80;
+        func_00001C00(state);
+    }
+    return func_0000193C(val, 0x47, 3);
+}
 
 s32 sceSysconGetPommelVersion(s32 *arg0) {
     return func_00001444(arg0, 0x40);

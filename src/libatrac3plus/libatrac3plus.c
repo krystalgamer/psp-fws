@@ -974,7 +974,192 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_000016A4);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern Guid D_000038A4;
+unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsigned int size);
+
+int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned int *a, unsigned int *c, unsigned int *d, int *e, int *f, int *g) {
+    unsigned int pos = 0;
+    unsigned int chunkId;
+    unsigned int chunkSize;
+    int ret = -1;
+
+    *a = 0;
+    *e = 0;
+    *c = 0;
+    *d = 0;
+
+    do {
+        if (func_00001E8C(buf, &pos, size) != 0x46464952) {
+            return -1;
+        }
+        chunkSize = func_00001E8C(buf, &pos, size) - 4;
+        if ((chunkSize % 2) == 1) {
+            chunkSize++;
+        }
+        if (func_00001E8C(buf, &pos, size) == 0x45564157) {
+            break;
+        }
+        if (pos + chunkSize <= size) {
+            pos += chunkSize;
+        } else {
+            pos = size;
+        }
+    } while (pos < size);
+
+    while (pos < size) {
+        chunkId = func_00001E8C(buf, &pos, size);
+        if (pos >= size) {
+            break;
+        }
+        chunkSize = func_00001E8C(buf, &pos, size);
+        if ((chunkSize % 2) == 1) { chunkSize++; }
+        switch (chunkId) {
+        case 0x20746D66: {
+            unsigned short tag = func_00001F20(buf, &pos, size);
+            ret = tag;
+            switch (tag) {
+            case 1:
+                fmt->tag = tag;
+                fmt->nChannels = func_00001F20(buf, &pos, size);
+                fmt->rate = func_00001E8C(buf, &pos, size);
+                fmt->bytesPerSec = func_00001E8C(buf, &pos, size);
+                fmt->nBlockAlign = func_00001F20(buf, &pos, size);
+                fmt->bits = func_00001F20(buf, &pos, size);
+                chunkSize -= 0x10;
+                break;
+            case 0x270:
+                fmt->tag = tag;
+                fmt->nChannels = func_00001F20(buf, &pos, size);
+                fmt->rate = func_00001E8C(buf, &pos, size);
+                fmt->bytesPerSec = func_00001E8C(buf, &pos, size);
+                fmt->nBlockAlign = func_00001F20(buf, &pos, size);
+                fmt->bits = func_00001F20(buf, &pos, size);
+                fmt->cbSize = func_00001F20(buf, &pos, size);
+                if (func_00001F20(buf, &pos, size) != 1) {
+                    return -1;
+                }
+                func_00001E8C(buf, &pos, size);
+                fmt->unk14 = func_00001F20(buf, &pos, size);
+                if (fmt->unk14 != func_00001F20(buf, &pos, size)) {
+                    return -1;
+                }
+                if (func_00001F20(buf, &pos, size) != 1) {
+                    return -1;
+                }
+                if (func_00001F20(buf, &pos, size) != 0) {
+                    return -1;
+                }
+                chunkSize -= 0x20;
+                ret = 3;
+                break;
+            case 0xFFFE: {
+                unsigned short validBits;
+                int i;
+                fmt->tag = tag;
+                fmt->nChannels = func_00001F20(buf, &pos, size);
+                fmt->rate = func_00001E8C(buf, &pos, size);
+                fmt->bytesPerSec = func_00001E8C(buf, &pos, size);
+                fmt->nBlockAlign = func_00001F20(buf, &pos, size);
+                fmt->bits = func_00001F20(buf, &pos, size);
+                fmt->cbSize = func_00001F20(buf, &pos, size);
+                validBits = func_00001F20(buf, &pos, size);
+                fmt->unk14 = func_00001E8C(buf, &pos, size);
+                fmt->guid1 = func_00001E8C(buf, &pos, size);
+                fmt->guid2[0] = func_00001F20(buf, &pos, size);
+                fmt->guid2[1] = func_00001F20(buf, &pos, size);
+                for (i = 0; i < 8; i++) {
+                    if (pos < size) {
+                        fmt->guid4[i] = buf[pos++];
+                    } else {
+                        fmt->guid4[i] = 0;
+                    }
+                }
+                if (func_00001E24((Guid *)&fmt->guid1, (Guid *)&D_000038B4)) {
+                    fmt->validBits = validBits;
+                    fmt->unk28 = func_00001F20(buf, &pos, size);
+                    for (i = 0; i < 2; i++) {
+                        if (pos < size) {
+                            fmt->unk2A[i] = buf[pos++];
+                        } else {
+                            fmt->unk2A[i] = 0;
+                        }
+                    }
+                    for (i = 0; i < 8; i++) {
+                        if (pos < size) {
+                            fmt->unk2C[i] = buf[pos++];
+                        } else {
+                            fmt->unk2C[i] = 0;
+                        }
+                    }
+                    chunkSize -= 0x34;
+                } else if (func_00001E24((Guid *)&fmt->guid1, &D_000038A4)) {
+                    fmt->validBits = validBits;
+                    chunkSize -= 0x28;
+                } else {
+                    return -1;
+                }
+                ret = 5;
+                break;
+            }
+            default:
+                return -1;
+            }
+            break;
+        }
+        case 0x74636166:
+            *c = func_00001E8C(buf, &pos, size);
+            chunkSize -= 4;
+            if (chunkSize >= 4) {
+                *e = func_00001E8C(buf, &pos, size);
+                chunkSize -= 4;
+            }
+            break;
+        case 0x61746164:
+            *d = chunkSize;
+            if (ret == 1) {
+                *c = chunkSize / ((fmt->bits >> 3) * fmt->nChannels);
+            }
+            if (*a != 0) {
+                return -1;
+            }
+            *a = pos;
+            return ret;
+        case 0x6C706D73:
+            if (*f < 0) {
+                unsigned int numLoops;
+                if (pos + 0x1C > size) {
+                    return -1;
+                }
+                pos += 0x1C;
+                numLoops = func_00001E8C(buf, &pos, size);
+                if (numLoops != 0) {
+                    if (pos + 0xC > size) {
+                        return -1;
+                    }
+                    pos += 0xC;
+                    *f = func_00001E8C(buf, &pos, size);
+                    *g = func_00001E8C(buf, &pos, size);
+                    chunkSize -= 0x14;
+                    if (*g < *f) {
+                        return -1;
+                    }
+                }
+                chunkSize -= 0x20;
+            }
+            break;
+        }
+        if (pos + chunkSize > size) {
+            pos = size;
+            return -1;
+        }
+        pos += chunkSize;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001748);
+#endif
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
