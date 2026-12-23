@@ -36,6 +36,8 @@
   "func_00002C08": "s32 func_00002C08();",
   "func_00002CE4": "s32 func_00002CE4();",
   "func_00002F24": "s32 func_00002F24(void *buf, SceUmdLbnParam *param);",
+  "func_00002994": "s32 func_00002994(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param);",
+  "func_00002E88": "s32 func_00002E88(void *buf, SceUmdLbnParam *param);",
   "func_00002FCC": "s32 func_00002FCC(SceUmdLbnParam *param, void *buf);",
   "func_00003120": "s32 func_00003120(SceUmdLbnParam *param, void *buf);",
   "func_00003370": "s32 func_00003370(SceUmd9660Drive *drive, SceUmd9660MediaInfo *info, u32 size);",
