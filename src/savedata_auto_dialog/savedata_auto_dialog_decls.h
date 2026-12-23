@@ -85,6 +85,7 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+struct VListSpliceIter;
 class VList {
 public:
     class iterator;
@@ -95,6 +96,7 @@ public:
     void Clear();
     iterator erase(iterator pos) __asm__("func_00010048");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_00005B90");
+    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -1891,13 +1893,11 @@ void func_00006674(SuWidget * arg0, SuEventArg *arg1);
 M2C_UNK *func_000066AC(void);
 void func_00006714(s32 a);
 s32 func_000067C8(void *);
-s32 func_000068B4(void *self, s32 a, s32 b);
 s32 func_000069B0(SuPageCtx *arg0);
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, SuPageCtx *arg1);
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b);
-s32 func_00006E94(SuPageCtx *self);
 s32 func_00006F0C(struct Sd2738 *o);
 s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b);
 void func_00007224(paf::PhWidget * w, paf::PhTimer * a, int b, SuPageCtx *o);
@@ -2006,7 +2006,6 @@ s32 func_00009D8C(s32 a, s32 b);
 s32 func_00009DC8(s32 arg0);
 s32 func_00009DE0(s32, s32, s32);
 s32 func_00009DE8(s32 a, s32 b);
-s32 func_00009E24(void *self, s32 x, VStr *out);
 void func_00009E38(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00009EF0(struct SaveDirEntry *arr, s32 b, const char *name);
@@ -2136,7 +2135,6 @@ void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(SuStateObj *arg0);
 s32 func_0000BF88(s32 job);
-void func_0000BFB4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx);
 s32 func_0000C130(SdPreviewLoader *o, s32 job);
 s32 func_0000C2A0(SdPreviewLoader *arg0, s32 arg1);
 void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3);
@@ -2706,8 +2704,6 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 #endif
 
 extern "C" s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out);
-
-extern "C" s32 func_0000C088(SdPreviewLoader *self, s32 b, s32 x, s32 c);
 
 extern "C" s32 func_00000DE0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out);
 

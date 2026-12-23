@@ -165,7 +165,7 @@ extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
 
 #if FW_VERSION == 100
 extern u16 D_00021E48[];
-extern "C" void func_000058E4(void *self, void *view, u32 err, VWStr *out) {
+void SuPageCtx::FormatError(void *view, u32 err, VWStr *out) {
     out->Assign(D_00021E48);
     if ((err & 0x100000) == 0) {
         return;
@@ -282,7 +282,7 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    func_000102C4((SuJobCtx *) arg0, arg1, arg2);
+    ((SuJobCtx *) arg0)->Reset(arg1, arg2);
 #if FW_VERSION == 100
     temp_v0 = (s32) new Class_00021DA8(arg1);
 #else

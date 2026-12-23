@@ -161,6 +161,10 @@ typedef struct SdPreviewLoader {
 #endif
 } SdPreviewLoader;
 
+#ifdef __cplusplus
+class VStr;
+class VWStr;
+#endif
 typedef struct SuEntryTable {
     void *vptr;
     u8 loaded;
@@ -172,6 +176,8 @@ typedef struct SuEntryTable {
     void *unk14;
 #ifdef __cplusplus
     s32 LoadEntry(s32 a, s32 b);
+    s32 LoadSingleEntry(s32 a, s32 b, s32 c);
+    s32 ReadEntryName(s32 x, VStr *out);
 #endif
 } SuEntryTable;
 
@@ -253,6 +259,10 @@ typedef struct SuJobCtx {
     s32 unk54;
     void *unk58;
     void *unk5C;
+#ifdef __cplusplus
+    void Reset(s32 arg1, s32 arg2);
+    void ClearItems(s32 arg1);
+#endif
 } SuJobCtx;
 
 typedef struct SuFlagEntry {
@@ -382,6 +392,7 @@ struct SuTable10;
 struct SuPageCtx;
 namespace paf {
 class View;
+class PhWidget;
 class PhXmList;
 }
 
@@ -437,6 +448,10 @@ struct SuPageCtx {
     s32 HandleJob(s32 job);
     s32 HandleJob7CB4(s32 job);
     s32 HandleJob6CD4(s32 job);
+    s32 DispatchMode();
+    s32 DispatchAction(s32 a, s32 b);
+    void FormatError(void *view, u32 err, VWStr *out);
+    void ShowList(u32 mode);
 };
 
 struct SuPageOwner {
@@ -458,6 +473,7 @@ struct SuPageWrap {
 struct SuListPage {
     u8 pad0[0x38];
     SuPageCtx *ctx;
+    void AddTimerWidget(paf::PhWidget *w, s32 a3);
 };
 }
 #endif

@@ -1369,8 +1369,8 @@ void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
-extern "C" void func_0000F6C0(void *self, s32 arg1) {
-    char *o = (char *)self;
+void SuJobCtx::ClearItems(s32 arg1) {
+    char *o = (char *)this;
     M133It t[3];
     M133N *n;
     M133N *end = *(M133N **)(o + 0xC);
@@ -1655,7 +1655,7 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
     s32 first = ((SdJobView *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000BFB4((s32) o->unk50, o->owner, (s32)((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
     }
 }
 

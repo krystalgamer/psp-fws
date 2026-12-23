@@ -1571,17 +1571,17 @@ void func_0000BAD8(Class_00025160 *arg0) {
 #endif
 
 #if FW_VERSION < 250
-s32 func_00006C9C(SdPreviewLoader *self, SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries(SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_00015834((SdSaveEntry *) self->item);
-    name = (VStr *) ((u8 *) self->item + 4);
-    name->Assign((const char *) func_000098BC(t, self->curIndex));
-    func_0000B978((SuStateObj *)(self), 2);
-    w = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, self, -1, -1, (M2C_UNK *) func_00006DFC);
-    func_000126C0(w, self->jobId);
+    func_00015834((SdSaveEntry *) item);
+    name = (VStr *) ((u8 *) item + 4);
+    name->Assign((const char *) func_000098BC(t, curIndex));
+    func_0000B978((SuStateObj *)(this), 2);
+    w = owner->jobMgr;
+    jobId = Job_Start(0, (M2C_UNK *) func_0000B580, this, -1, -1, (M2C_UNK *) func_00006DFC);
+    func_000126C0(w, jobId);
     return 1;
 }
 #endif
@@ -2258,7 +2258,7 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     } else {
         func_0000B978((SuStateObj *)(obj), 0x10);
     }
-    func_00004318(self->ctx, (s32) obj);
+    self->ctx->QueuePreview((SdPreviewLoader *) obj);
 }
 #endif
 
@@ -3456,13 +3456,13 @@ s32 func_00009A08(s32 a, s32 b) {
     return func_00013A48((s32) path) != 0;
 }
 
-s32 func_00009A44(void *self, s32 x, VStr *out)
+s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 {
     char buf[0x20];
     s32 r;
 
     out->Assign((const char *) &D_00024FF8);
-    r = func_00013B70((s32) self, x, (s32) buf, 0x20);
+    r = func_00013B70((s32) this, x, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }

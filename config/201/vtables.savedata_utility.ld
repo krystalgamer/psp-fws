@@ -1,3 +1,7 @@
 _ZTV14Class_00024FC8 = 0x00024F38;
 _ZTV14Class_00024FE8 = 0x00024FE0;
 _ZTV14Class_00025160 = 0x00025158;
+func_00006C9C = _ZN15SdPreviewLoader11LoadEntriesEP9SuTable10;
+func_00009A44 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
+func_00016138 = _ZN15SdPreviewLoader12LoadEntries2EP9SuTable10;
+_ZN9SuPageCtx12QueuePreviewEP15SdPreviewLoader = func_00004318;

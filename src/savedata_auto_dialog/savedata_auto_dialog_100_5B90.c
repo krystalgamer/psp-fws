@@ -34,7 +34,7 @@ struct VListSpliceIter {
     }
 };
 
-extern "C" void func_00005B90(VList *self, VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
+void VList::Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
     if (count == 0) {
         for (VListSpliceIter it(first); it != last; it++) {
             count++;
@@ -43,7 +43,7 @@ extern "C" void func_00005B90(VList *self, VListSpliceIter pos, VList &other, VL
     VListSpliceIter prev(last);
     prev--;
     other.count -= count;
-    self->count += count;
+    this->count += count;
     first.node->prev->next = last.node;
     last.node->prev = first.node->prev;
     pos.node->prev->next = first.node;

@@ -513,30 +513,29 @@ s32 func_000091D4(const u16 *p, const u16 *q)
     return 0;
 }
 
-s32 func_00009288(s32 self_, s32 a, s32 b, s32 c) {
-    SuEntryTable *self = (SuEntryTable *)((void *) self_);
+s32 SuEntryTable::LoadSingleEntry(s32 a, s32 b, s32 c) {
     u8 buf[0x30];
     s32 r;
     r = func_00013B70(a, b, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
-    if (self->entries != 0) {
-        delete[] self->entries;
+    if (entries != 0) {
+        delete[] entries;
     }
-    self->entries = new u8[0x34];
-    if (self->entries == 0) {
+    entries = new u8[0x34];
+    if (entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(self->entries, buf, 0x20);
-    sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
-    self->count = 1;
-    self->curEntry = self->entries;
+    sce_paf_private_memcpy(entries, buf, 0x20);
+    sce_paf_private_memset(entries + 0x20, 0, 0x10);
+    count = 1;
+    curEntry = entries;
     if (func_0000998C((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00017CCC((const char *) buf, self->entries + 0x20);
-    self->ready = 1;
+    func_00017CCC((const char *) buf, entries + 0x20);
+    ready = 1;
     return 0;
 }
 
@@ -756,13 +755,13 @@ s32 func_00009A08(s32 a, s32 b) {
     return func_00013A48((s32) path) != 0;
 }
 
-s32 func_00009A44(void *self, s32 x, VStr *out)
+s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 {
     char buf[0x20];
     s32 r;
 
     out->Assign((const char *) &D_00024FF8);
-    r = func_00013B70((s32) self, x, (s32) buf, 0x20);
+    r = func_00013B70((s32) this, x, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }

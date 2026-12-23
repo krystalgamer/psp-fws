@@ -146,7 +146,7 @@ extern "C" void func_000060A0(s32 err, SdAuto60A0 *o, s32 job, s32 res) {
         func_0000A570(m, (s32) func_00001F34(res), (s32) func_00001EC8);
         return;
     }
-    s32 r = func_000068B4(o, 0, res);
+    s32 r = ((SuPageCtx *)o)->DispatchAction(0, res);
     if (r < 0) {
         o->unk58 = 7;
         void *m = o->unk14;
@@ -354,48 +354,48 @@ go:
     func_000082F8((Obj82F8 *)g, func_00001870(g));
 }
 
-s32 func_000067C8(void *self) {
+s32 SuPageCtx::DispatchMode() {
     u8 b = 0;
-    s32 r = func_0000189C(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
+    s32 r = func_0000189C((SdSaveParam *) unk54, &b);
     if (r < 0) {
         return (s32) func_00001F34(r);
     }
-    u8 *p = *(u8 **) ((u8 *) self + 0x24);
+    u8 *p = (u8 *) unk24;
     u8 c = b;
     p[0x29] = c;
-    switch (func_00001870(self)) {
+    switch (func_00001870(this)) {
     case 2:
-        return func_000069B0((SuPageCtx *)(self));
+        return func_000069B0(this);
     case 3:
-        return ((SuPageCtx *)self)->UpdateList();
+        return UpdateList();
     case 4:
-        return ((SuPageCtx *)self)->SetupList();
+        return SetupList();
     case 5:
-        return ((SuPageCtx *)self)->PopulateList();
+        return PopulateList();
     case 6:
-        return ((s32 (*)(void *)) func_00004D0C)(self);
+        return ((s32 (*)(void *)) func_00004D0C)(this);
     case 7:
-        return ((s32 (*)(void *)) func_000072E4)(self);
+        return ((s32 (*)(void *)) func_000072E4)(this);
     default:
         return 0x80103008;
     }
 }
 
-s32 func_000068B4(void *self, s32 a, s32 b)
+s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
-    switch (func_00001870(self)) {
+    switch (func_00001870(this)) {
     case 2:
-        return func_00006A1C(self, a, b);
+        return func_00006A1C((struct Sd6A1C *) this, a, b);
     case 3:
-        return func_00006CC4(self, a, b);
+        return func_00006CC4((struct Sd6A1C *) this, a, b);
     case 4:
-        return ((s32 (*)(void *, s32, s32)) func_00006F0C)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00006F0C)(this, a, b);
     case 5:
-        return func_000070E4(self, a, b);
+        return func_000070E4((struct Sd2738 *) this, a, b);
     case 6:
-        return ((s32 (*)(void *, s32, s32)) func_00004D50)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00004D50)(this, a, b);
     case 7:
-        return func_00007308(self, a, b);
+        return func_00007308((struct Sd2738 *) this, a, b);
     default:
         return 0x80103008;
     }

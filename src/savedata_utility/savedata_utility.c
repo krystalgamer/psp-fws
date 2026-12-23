@@ -412,7 +412,7 @@ extern const char D_0001F254[0x14] = "dialog";
 
 s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
-    if (func_00010654((C10654 *)this, arg1, arg2) == 0) {
+    if (((C10654 *)this)->Init(arg1, arg2) == 0) {
         return 0;
     }
     ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
@@ -592,7 +592,7 @@ s32 func_000008EC(SdSaveParam *o, u8 *out) {
     }
     if (o->mode == 2 || o->mode == 0) {
         SuMem_00000464 s;
-        s32 r = func_00009A44((u8 *)o + 0x3C, (s32) ((u8 *)o + 0x4C), (VStr *) &s);
+        s32 r = ((SuEntryTable *)((u8 *)o + 0x3C))->ReadEntryName((s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
         if (func_0000998C((s32) s.unk0) == 0) return 0x80102101;
         r = func_00013970(s.unk0, (const char *) ((u8 *)o + 0x64));
@@ -808,7 +808,7 @@ s32 func_00000E3C(void *arg0, s32 arg1) {
         temp_v0 = func_00000F90((struct SdObj_0F90 *)arg0, func_000008C0(arg0));
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
-            var_v1 = func_00001FF4(arg0);
+            var_v1 = ((SuPageCtx *) arg0)->DispatchMode();
         }
     }
     return var_v1;
@@ -854,7 +854,7 @@ extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
         func_0000A190(m, func_00001A98(res), (void *) func_00001438);
         return;
     }
-    s32 r = func_000020E0(o, 0, res);
+    s32 r = ((SuPageCtx *)o)->DispatchAction(0, res);
     if (r < 0) {
         o->unk58 = 7;
         void *m = o->unk14;
@@ -2425,28 +2425,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00001FF4(void *self) {
+s32 SuPageCtx::DispatchMode() {
     u8 b = 0;
-    s32 r = func_000008EC(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
+    s32 r = func_000008EC((SdSaveParam *) unk54, &b);
     if (r < 0) {
         return func_00001A98(r);
     }
-    u8 *p = *(u8 **) ((u8 *) self + 0x24);
+    u8 *p = (u8 *) unk24;
     u8 c = b;
     p[0x29] = c;
-    switch (func_000008C0(self)) {
+    switch (func_000008C0(this)) {
     case 2:
-        return func_000021DC((SuPageCtx *)(self));
+        return func_000021DC(this);
     case 3:
-        return ((SuPageCtx *)self)->UpdateList();
+        return UpdateList();
     case 4:
-        return ((SuPageCtx *)self)->SetupList();
+        return SetupList();
     case 5:
-        return ((SuPageCtx *)self)->PopulateList();
+        return PopulateList();
     case 6:
-        return ((s32 (*)(void *)) func_00002AD8)(self);
+        return ((s32 (*)(void *)) func_00002AD8)(this);
     case 7:
-        return ((s32 (*)(void *)) func_00002B10)(self);
+        return ((s32 (*)(void *)) func_00002B10)(this);
     default:
         return 0x80103008;
     }
@@ -2455,21 +2455,21 @@ s32 func_00001FF4(void *self) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001FF4);
 #endif
 
-s32 func_000020E0(void *self, s32 a, s32 b)
+s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
-    switch (func_000008C0(self)) {
+    switch (func_000008C0(this)) {
     case 2:
-        return func_00002248(self, a, b);
+        return func_00002248((struct Sd2248 *) this, a, b);
     case 3:
-        return func_000024F0(self, a, b);
+        return func_000024F0((struct Sd2248 *) this, a, b);
     case 4:
-        return ((s32 (*)(void *, s32, s32)) func_00002738)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00002738)(this, a, b);
     case 5:
-        return func_00002910(self, a, b);
+        return func_00002910((struct Sd2738 *) this, a, b);
     case 6:
-        return ((s32 (*)(void *, s32, s32)) func_00002AF4)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00002AF4)(this, a, b);
     case 7:
-        return func_00002B34(self, a, b);
+        return func_00002B34((struct Sd2738 *) this, a, b);
     default:
         return 0x80103008;
     }
@@ -2641,7 +2641,7 @@ s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     }
     paf::PhXmList *l = o->unk38;
     Class_00025348 *t = (Class_00025348 *) o->unk20;
-    func_00004318((SuPageCtx *)o, (SdPreviewLoader *)func_00016C7C(t, l->itemCount != 0 ? l->curIndex : -1));
+    ((SuPageCtx *)o)->QueuePreview((SdPreviewLoader *)func_00016C7C(t, l->itemCount != 0 ? l->curIndex : -1));
     paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_00024494);
     if (page != 0) {
         page->KillTimerCB(0xCA);
@@ -4183,7 +4183,7 @@ s32 func_00004418(SuPageCtx *obj, u8 flag)
                 return 0;
             }
         }
-        func_00004318(obj, (SdPreviewLoader *)r);
+        obj->QueuePreview((SdPreviewLoader *)r);
     }
     return 0;
 }

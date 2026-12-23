@@ -1220,13 +1220,13 @@ s32 func_0000AAA4(s32 a, s32 b) {
     return func_00014C34((s32) path) != 0;
 }
 
-s32 func_0000AAE0(void *self, s32 x, VStr *out)
+s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 {
     char buf[0x20];
     s32 r;
 
     out->Assign((const char *) &D_00020FF4);
-    r = func_00014D5C((s32) self, x, (s32) buf, 0x20);
+    r = func_00014D5C((s32) this, x, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
@@ -1396,15 +1396,15 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022518);
 
 
 #if FW_VERSION == 100
-void func_0000DA2C(void *self, paf::PhWidget *w, s32 a3) {
+void SuListPage::AddTimerWidget(paf::PhWidget *w, s32 a3) {
     SuElem20 e;
     void *arr;
     func_0000D9B0((SuStateObj *)(&e), (s32) w);
-    arr = (u8 *) self + 0x24;
+    arr = (u8 *) this + 0x24;
     e.unk4 = ((SuVec *)arr)->count + 0x12C;
     e.unk10 = a3;
     func_0000DE50(arr, &e);
-    w->SetInterval(e.unk4, 16.0f, func_0000DB00, ((SuListPage *)(self))->ctx);
+    w->SetInterval(e.unk4, 16.0f, func_0000DB00, ctx);
 }
 extern const u32 D_0002102C[3] = {0, 0, 0};
 #else

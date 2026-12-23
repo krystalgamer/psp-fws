@@ -1850,7 +1850,7 @@ s32 func_0000189C(SdSaveParam *o, u8 *out) {
     }
     if (o->mode == 2 || o->mode == 0) {
         Str_0000053C s;
-        s32 r = func_00009E24((u8 *)o + 0x3C, (s32) ((u8 *)o + 0x4C), (VStr *) &s);
+        s32 r = ((SuEntryTable *)((u8 *)o + 0x3C))->ReadEntryName((s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
         if (func_00009D6C((s32) s.buf) == 0) return 0x80102101;
         r = func_000145F4(s.buf, (const char *) ((u8 *)o + 0x64));
@@ -2669,8 +2669,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002888);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00002888(SuPageCtx *self, SdPreviewLoader *job);
-
 s32 SuPageCtx::RefreshPreview(u8 flag)
 {
     s32 idx;
@@ -4160,21 +4158,21 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000070CC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000070F8);
 
-s32 func_000068B4(void *self, s32 a, s32 b)
+s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
-    switch (func_00001870(self)) {
+    switch (func_00001870(this)) {
     case 2:
-        return func_00006A1C(self, a, b);
+        return func_00006A1C((struct Sd6A1C *) this, a, b);
     case 3:
-        return func_00006CC4(self, a, b);
+        return func_00006CC4((struct Sd6A1C *) this, a, b);
     case 4:
-        return ((s32 (*)(void *, s32, s32)) func_00006F0C)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00006F0C)(this, a, b);
     case 5:
-        return func_000070E4(self, a, b);
+        return func_000070E4((struct Sd2738 *) this, a, b);
     case 6:
-        return ((s32 (*)(void *, s32, s32)) func_00004D50)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00004D50)(this, a, b);
     case 7:
-        return func_00007308(self, a, b);
+        return func_00007308((struct Sd2738 *) this, a, b);
     default:
         return 0x80103008;
     }
@@ -4273,7 +4271,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004CB8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00004D0C(s32 arg0) {
-    func_00006E94((SuPageCtx *)arg0);
+    ((SuPageCtx *)arg0)->SetupList();
 }
 #endif
 
@@ -4648,13 +4646,13 @@ s32 func_00009DE8(s32 a, s32 b) {
     return func_000146CC((s32) path) != 0;
 }
 
-s32 func_00009E24(void *self, s32 x, VStr *out)
+s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 {
     char buf[0x20];
     s32 r;
 
     out->Assign((const char *) &D_0001FDE8);
-    r = func_000147F4((s32) self, x, (s32) buf, 0x20);
+    r = func_000147F4((s32) this, x, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }

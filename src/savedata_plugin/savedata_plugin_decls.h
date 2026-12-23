@@ -95,6 +95,7 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+struct VListSpliceIter;
 class VList {
 public:
     class iterator;
@@ -105,6 +106,7 @@ public:
     void Clear();
     iterator erase(iterator pos) __asm__("func_00010E54");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_000131FC");
+    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -2806,7 +2808,6 @@ void func_0000AA2C(M2C_UNK **arg0);
 s32 func_0000AA48(s32 a, s32 b);
 s32 func_0000AA84(s32 arg0);
 s32 func_0000AAA4(s32 a, s32 b);
-s32 func_0000AAE0(void *self, s32 x, VStr *out);
 void func_0000AB0C(M2C_UNK **arg0);
 void func_0000AB44(M2C_UNK **arg0);
 void func_0000AB78(M2C_UNK **arg0);
@@ -2936,11 +2937,7 @@ void func_0000D9C8(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
 #else
 s32 func_0000D9C8(SuStateObj *s32,  s32,  s32,  s32);
 #endif
-#if FW_VERSION == 100
-void func_0000DA2C(void *self, paf::PhWidget *w, s32 a3);
-#else
 M2C_UNK func_0000DA2C(s32);
-#endif
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000DD2C(s32 arg0, void *arg1);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
@@ -3497,12 +3494,11 @@ extern "C" s32 func_0000FDE4(SdPreviewLoader *o);
 
 extern "C" s32 func_0000FC20(Class_000212C0 *obj, s32 job);
 
-
-extern "C" s32 func_00007CB4(SuPageCtx *self, s32 job);
+extern "C" s32 func_00007CB4(SuPageCtx *, s32);
 
 extern "C" s32 func_00001C2C(s32 a, s32 b, s32 c);
 
-extern "C" s32 func_00006614(SuPageCtx *self, s32 job);
+extern "C" s32 func_00006614(SuPageCtx *, s32);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
