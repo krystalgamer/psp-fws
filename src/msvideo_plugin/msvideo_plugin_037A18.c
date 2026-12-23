@@ -301,7 +301,7 @@ s32 func_0002C154(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0002D26C((s32) arg0);
+            var_v1 = func_0002D26C((struct Outer2D26C *) arg0);
         }
     }
     return var_v1;

@@ -71,7 +71,8 @@ struct Wid_1CCA0;
 struct S_1CCA0;
 extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
 extern "C" void func_0001CE9C(ObjCE9C *, WidC5D0 *);
-extern "C" void func_0001D61C(void *, WidC5D0 *);
+struct Obj1D61C;
+extern "C" void func_0001D61C(struct Obj1D61C *, WidC5D0 *);
 extern "C" const f32 D_00063E7C;
 
 #define FIND_TYPE_C5D0(field, name, typefn) do { \
@@ -106,7 +107,7 @@ extern "C" void func_0001C5D0(ObjC5D0 *self) {
         ((paf::PhWidget *)self->m50)->UpdateCameras();
     }
     func_0001CE9C((ObjCE9C *)self, self->m14);
-    func_0001D61C(self, self->m14);
+    func_0001D61C((struct Obj1D61C *)self, self->m14);
 }
 
 extern const float D_00063E80;
@@ -334,8 +335,7 @@ struct Obj1CDA0 {
     u8 pad18[8];
     s32 p20;
 };
-extern "C" s32 func_0001CDA0(s32 arg0, s32 mode) {
-    Obj1CDA0 *a = (Obj1CDA0 *)arg0;
+extern "C" s32 func_0001CDA0(Obj1CDA0 *a, s32 mode) {
     if (mode == -1) {
         if (a->p20 != 0) {
             mode = (func_00004B24(a->p20) != 0) ? -1 : 0;
@@ -518,25 +518,24 @@ extern const char D_00063E60[];
 
 #define FIND_BTN_1D61C(field, name) do { \
     const char *_nm = name; \
-    self->field = (self->f78->FindChild(_nm, 0) != 0 && \
-        ((WidC5D0 *) self->f78->FindChild(_nm, 0))->IsType((void *)paf::PhButton::WidgetType()) != 0) \
-        ? (paf::PhWidget *) self->f78->FindChild(_nm, 0) : 0; \
+    obj->field = (obj->f78->FindChild(_nm, 0) != 0 && \
+        ((WidC5D0 *) obj->f78->FindChild(_nm, 0))->IsType((void *)paf::PhButton::WidgetType()) != 0) \
+        ? (paf::PhWidget *) obj->f78->FindChild(_nm, 0) : 0; \
 } while (0)
 
-extern "C" void func_0001D61C(void *arg0, WidC5D0 *parent) {
-    Obj1D61C *self = (Obj1D61C *) arg0;
-    self->f78 = ((paf::PhWidget *) parent)->FindChild(D_00063E08, 0);
-    if (self->f78 == NULL) {
+extern "C" void func_0001D61C(Obj1D61C *obj, WidC5D0 *parent) {
+    obj->f78 = ((paf::PhWidget *) parent)->FindChild(D_00063E08, 0);
+    if (obj->f78 == NULL) {
         return;
     }
     FIND_BTN_1D61C(f7C, D_00063E28);
-    if (self->f7C != NULL) {
-        self->f7C->flags &= 0xFFFF000F;
+    if (obj->f7C != NULL) {
+        obj->f7C->flags &= 0xFFFF000F;
     }
     FIND_BTN_1D61C(f80, D_00063E44);
     FIND_BTN_1D61C(f84, D_00063E60);
-    ((paf::PhWidget *)*(WidC5D0 **) ((u8 *) self->f78 + 0x1CC))->ReorderChildren((const paf::PhWidget *)(WidC5D0 *) self->f78, (const paf::PhWidget *)NULL, 0x20);
-    func_0001D8E4((s32) self);
+    ((paf::PhWidget *)*(WidC5D0 **) ((u8 *) obj->f78 + 0x1CC))->ReorderChildren((const paf::PhWidget *)(WidC5D0 *) obj->f78, (const paf::PhWidget *)NULL, 0x20);
+    func_0001D8E4((s32) obj);
 }
 #undef FIND_BTN_1D61C
 #else

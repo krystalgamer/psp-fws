@@ -185,14 +185,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_00057C04);
 #endif
 
 void func_00057D04(s32 *arg0) {
-    func_0004FF48(arg0);
+    func_0004FF48((char *)arg0);
     arg0[0] = (s32) D_00061198;
     arg0[1] = (s32) (D_00061198 + 0x34);
     arg0[2] = (s32) (D_00061198 + 0x4C);
 }
 
 void func_00057D44(s32 *arg0) {
-    func_0004FF48(arg0);
+    func_0004FF48((char *)arg0);
     arg0[0] = (s32) D_00061198;
     arg0[1] = (s32) (D_00061198 + 0x34);
     arg0[2] = (s32) (D_00061198 + 0x4C);

@@ -10,8 +10,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-s32 func_0001C918(s32 arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0001C918(MusicMainObj *obj, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -22,7 +21,7 @@ s32 func_0001C918(s32 arg0, s32 arg1) {
         var_v1 = temp_v0 | 8;
     }
     obj->unk10 = var_v1;
-    func_0001C7C4(arg0, func_0001C7B4(arg0));
+    func_0001C7C4((s32)obj, func_0001C7B4((s32)obj));
     return 0;
 }
 
@@ -82,7 +81,7 @@ extern "C" s32 func_0001C9EC(s32 self_, s32 mode) {
     if (self->f14 == 0) {
         return (s32) 0x80040A00;
     }
-    Node1C9EC *node = (Node1C9EC *) func_0001C370(self);
+    Node1C9EC *node = (Node1C9EC *) func_0001C370((struct Obj1C1A0 *)self);
     func_0001D6A8(self, 0);
     s32 ret = (s32) 0x80004005;
     switch (mode) {
@@ -101,7 +100,7 @@ extern "C" s32 func_0001C9EC(s32 self_, s32 mode) {
             ret = func_0001D56C(self, n, 0);
         } else {
         do_stop:
-            ret = func_0001D56C(self, (void *) func_0001C370(self), 1);
+            ret = func_0001D56C(self, (void *) func_0001C370((struct Obj1C1A0 *)self), 1);
         }
         break;
     case 2:

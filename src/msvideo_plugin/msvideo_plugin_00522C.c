@@ -31,7 +31,7 @@ extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
     func_00005304(arg0);
     s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
-        func_0001CDA0(p, -1);
+        func_0001CDA0((struct Obj1CDA0 *)p, -1);
     }
 }
 #else
@@ -61,7 +61,7 @@ extern "C" void func_00005420(s32 a0) {
 done:
     s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
-        func_0001CDA0(p, -1);
+        func_0001CDA0((struct Obj1CDA0 *)p, -1);
     }
 }
 #else
@@ -470,14 +470,13 @@ struct Obj5A70 {
     TextWidget5A70 *f28;
 };
 
-extern "C" void func_00005A70(void *arg0) {
-    Obj5A70 *self = (Obj5A70 *) arg0;
+extern "C" void func_00005A70(Obj5A70 *obj) {
     u16 buf[0x100];
     Info5A70 info;
-    if (self->f14 != NULL) {
-        self->f20 = (TextWidget5A70 *) self->f14->FindChild("msvideo_delete_title", 0);
-        self->f24 = (TextWidget5A70 *) self->f14->FindChild(D_00061960, 0);
-        self->f28 = (TextWidget5A70 *) self->f14->FindChild(D_0006197C, 0);
+    if (obj->f14 != NULL) {
+        obj->f20 = (TextWidget5A70 *) obj->f14->FindChild("msvideo_delete_title", 0);
+        obj->f24 = (TextWidget5A70 *) obj->f14->FindChild(D_00061960, 0);
+        obj->f28 = (TextWidget5A70 *) obj->f14->FindChild(D_0006197C, 0);
     }
     Global5A70 *g = (Global5A70 *) D_000663E8;
     if (g == NULL) {
@@ -489,25 +488,25 @@ extern "C" void func_00005A70(void *arg0) {
     }
     s32 idx = g->idx;
     func_00018EF0(list, idx, &info);
-    if (self->f20 != NULL) {
+    if (obj->f20 != NULL) {
         const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
-        self->f20->SetText(Str5A70(title != NULL ? title : (const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
+        obj->f20->SetText(Str5A70(title != NULL ? title : (const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_0006194C, -1)), 0);
     }
-    if (self->f24 != NULL) {
+    if (obj->f24 != NULL) {
         if (info.flags & 2) {
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
             ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061944);
-            self->f24->SetText(Str5A70(buf), 0);
+            obj->f24->SetText(Str5A70(buf), 0);
         } else {
-            self->f24->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
+            obj->f24->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_0006194C, -1)), 0);
         }
     }
-    if (self->f28 != NULL) {
+    if (obj->f28 != NULL) {
         if (info.flags & 8) {
             vsh::FormatFileSizeString((wchar_t *)buf, 0x100, info.size);
-            self->f28->SetText(Str5A70(buf), 0);
+            obj->f28->SetText(Str5A70(buf), 0);
         } else {
-            self->f28->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
+            obj->f28->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_0006194C, -1)), 0);
         }
     }
 }
@@ -536,7 +535,8 @@ struct Obj5D00 {
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28();
 };
-extern "C" s32 func_0000EF10(void *);
+struct PageItemEFE4;
+extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 extern "C" void func_0000D7B8(VideoStateObj *, float);
 extern "C" void func_00000C38(s32, s32, void (*)(void));
 extern "C" void func_00005F88(void);
@@ -545,7 +545,7 @@ extern "C" const float D_00061A8C;
 extern "C" void func_00005D00(s32 *self) {
     Obj5D00 *o = (Obj5D00 *) D_000663E8;
     if (o != 0) {
-        if (func_0000EF10(o) == 0) {
+        if (func_0000EF10((struct PageItemEFE4 *)(o)) == 0) {
             o->v28();
             o->v18();
         }
@@ -661,7 +661,7 @@ extern "C" void func_00005E30(s32 a0) {
     Page5E30 *g = (Page5E30 *)D_00065FB8;
     if (g != 0 && g->m10) {
         g->v4();
-        if (g->m18 && func_0000EF10(g) == 0) {
+        if (g->m18 && func_0000EF10((struct PageItemEFE4 *)(g)) == 0) {
             g->v10();
             g->v6();
         }
@@ -669,12 +669,12 @@ extern "C" void func_00005E30(s32 a0) {
     if (self->m10 && self->v9() != 0) {
         self->v3();
         Page5E30 *next = 0;
-        if (self->m18 && func_0000EF10(self) == 0) {
+        if (self->m18 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
             next = (Page5E30 *)func_0000EFE4((PageItemEFE4 *)self);
         }
         self->m10 = 0;
         self->m14 = 0;
-        if (next != 0 && func_0000EF10(next) == 0) {
+        if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
             next->v10();
             next->v6();
         }
@@ -974,13 +974,13 @@ struct Dlg6628 {
             ((Fn0C)d->vt[0x0C / 4])(d); \
             Dlg6628 *next = 0; \
             if (d->unk18 != 0) { \
-                if (func_0000EF10((PageItemEFE4 *)d) == 0) { \
+                if (func_0000EF10((struct PageItemEFE4 *)d) == 0) { \
                     next = (Dlg6628 *)func_0000EFE4((PageItemEFE4 *)d); \
                 } \
             } \
             d->unk10 = 0; \
             d->unk14 = 0; \
-            if (next != 0 && func_0000EF10((PageItemEFE4 *)next) == 0) { \
+            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)next) == 0) { \
                 ((Fn28)next->vt[0x28 / 4])(next); \
                 ((Fn18)next->vt[0x18 / 4])(next); \
             } \
@@ -1497,12 +1497,11 @@ extern "C" {
 #define CAST_INFOLIST(W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(paf::PhInfoList::WidgetType())) ? (TextWidget5A70 *) (W) : (TextWidget5A70 *) 0)
 
-extern "C" void func_000070BC(void *arg0) {
-    Obj5A70 *self = (Obj5A70 *) arg0;
+extern "C" void func_000070BC(Obj5A70 *obj) {
     u16 buf[0x100];
     Info5A70 info;
-    self->f20 = CAST_INFOLIST(self->f14->FindChild("msvideo_opt_info_list", 0));
-    if (self->f20 == NULL) {
+    obj->f20 = CAST_INFOLIST(obj->f14->FindChild("msvideo_opt_info_list", 0));
+    if (obj->f20 == NULL) {
         return;
     }
     Global5A70 *g = (Global5A70 *) D_000663E8;
@@ -1517,27 +1516,27 @@ extern "C" void func_000070BC(void *arg0) {
     func_00018EF0(list, idx, &info);
     {
         const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
-        self->f20->SetText(Str5A70(title != NULL ? title : (const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0xC9);
+        obj->f20->SetText(Str5A70(title != NULL ? title : (const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0xC9);
     }
     if (info.flags & 2) {
         DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
         ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061B08);
-        self->f20->SetText(Str5A70(buf), 0x100C9);
+        obj->f20->SetText(Str5A70(buf), 0x100C9);
     } else {
-        self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x100C9);
+        obj->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0x100C9);
     }
     if (info.flags & 8) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, info.size);
-        self->f20->SetText(Str5A70(buf), 0x200C9);
+        obj->f20->SetText(Str5A70(buf), 0x200C9);
     } else {
-        self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x200C9);
+        obj->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0x200C9);
     }
     if (info.flags & 4) {
         s32 *w = (s32 *) info.pad10;
         func_00001FE0(buf, 0x100, w[0], w[1], w[2]);
-        self->f20->SetText(Str5A70(buf), 0x300C9);
+        obj->f20->SetText(Str5A70(buf), 0x300C9);
     } else {
-        self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x300C9);
+        obj->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0x300C9);
     }
 }
 #else
@@ -1665,7 +1664,8 @@ struct S762C {
     u8 f18;
 };
 extern "C" void func_0000D888(Unk_D_000663E8 *o, bool a, float t);
-extern "C" s32 func_0000EF10(void *);
+struct PageItemEFE4;
+extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 
 /* leave the page: hide the back button, close the panel and resume the page below */
 extern "C" s32 func_0000762C(void) {
@@ -1678,7 +1678,7 @@ extern "C" s32 func_0000762C(void) {
     }
     if (page != 0 && page->f10) {
         page->vt->v10(page);
-        if (page->f18 != 0 && func_0000EF10(page) == 0) {
+        if (page->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(page)) == 0) {
             page->vt->v28(page);
             page->vt->v18(page);
         }
@@ -2043,7 +2043,7 @@ s32 func_0000C83C(void *);
             p->unk10 = 1; \
             VCALL_7B78(p, 0x20); \
         } \
-        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+        if (p->unk18 != 0 && func_0000EF10((struct PageItemEFE4 *)p) == 0) { \
             VCALL_7B78(p, 0x28); \
             VCALL_7B78(p, 0x18); \
         } \
@@ -2054,9 +2054,9 @@ s32 func_0000C83C(void *);
     Dlg7B78 *p = (Dlg7B78 *)(ptr); \
     if (p->unk10 != 0) { \
         VCALL_7B78(p, 0x14); \
-        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+        if (p->unk18 != 0 && func_0000EF10((struct PageItemEFE4 *)p) == 0) { \
             Dlg7B78 *n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
-            if (n != 0 && func_0000EF10((PageItemEFE4 *)n) == 0) { \
+            if (n != 0 && func_0000EF10((struct PageItemEFE4 *)n) == 0) { \
                 VCALL_7B78(n, 0x28); \
                 VCALL_7B78(n, 0x18); \
             } \
@@ -2069,12 +2069,12 @@ s32 func_0000C83C(void *);
     if (p->unk10 != 0 && VCALL_R_7B78(p, 0x24) != 0) { \
         VCALL_7B78(p, 0x0C); \
         Dlg7B78 *n = 0; \
-        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+        if (p->unk18 != 0 && func_0000EF10((struct PageItemEFE4 *)p) == 0) { \
             n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
         } \
         p->unk10 = 0; \
         p->unk14 = 0; \
-        if (n != 0 && func_0000EF10((PageItemEFE4 *)n) == 0) { \
+        if (n != 0 && func_0000EF10((struct PageItemEFE4 *)n) == 0) { \
             VCALL_7B78(n, 0x28); \
             VCALL_7B78(n, 0x18); \
         } \
@@ -2155,12 +2155,12 @@ extern "C" void func_00007F20(void *a0, Ev7F20 *ev) {
     if (o->v9() == 0) return;
     o->v3();
     Obj7F20 *next = 0;
-    if (o->m18 != 0 && func_0000EF10(o) == 0) {
+    if (o->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(o)) == 0) {
         next = (Obj7F20 *)func_0000EFE4((PageItemEFE4 *)o);
     }
     o->m10 = 0;
     o->m14 = 0;
-    if (next != 0 && func_0000EF10(next) == 0) {
+    if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
         next->v10();
         next->v6();
     }
@@ -2341,7 +2341,7 @@ extern "C" void func_00008238(Obj8238 *self) {
         }
     }
     if (self->unk24 != 0) {
-        func_0001CDA0(self->unk24, -1);
+        func_0001CDA0((struct Obj1CDA0 *)self->unk24, -1);
     }
     func_000011CC();
 }
@@ -2380,12 +2380,12 @@ extern "C" void func_00006F5C(s32 a0, s32 *a1) {
             if (p->f10 && p->v24() != 0) {
                 Page6F5C *next = 0;
                 p->vC();
-                if (p->f18 && func_0000EF10(p) == 0) {
+                if (p->f18 && func_0000EF10((struct PageItemEFE4 *)(p)) == 0) {
                     next = (Page6F5C *)func_0000EFE4((PageItemEFE4 *)p);
                 }
                 p->f10 = false;
                 p->f14 = 0;
-                if (next != 0 && func_0000EF10(next) == 0) {
+                if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                     next->v28();
                     next->v18();
                 }
@@ -2436,12 +2436,12 @@ extern "C" void func_000084A0(s32 a0) {
         if (self->m10 != 0 && self->v9() != 0) {
             self->v3();
             Obj84A0 *next = 0;
-            if (self->m18 != 0 && func_0000EF10(self) == 0) {
+            if (self->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
                 next = (Obj84A0 *)func_0000EFE4((PageItemEFE4 *)self);
             }
             self->m10 = 0;
             self->m14 = 0;
-            if (next != 0 && func_0000EF10(next) == 0) {
+            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -2453,7 +2453,7 @@ extern "C" void func_000084A0(s32 a0) {
             self->m10 = 1;
             self->v8();
         }
-        if (self->m18 != 0 && func_0000EF10(self) == 0) {
+        if (self->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
             self->v10();
             self->v6();
         }
@@ -2480,7 +2480,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000084A0);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" s32 func_0000EF10(void *);
+struct PageItemEFE4;
+extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 struct V8644 {
     void *f0[2];
     void (*v8)(void *);
@@ -2508,7 +2509,7 @@ extern "C" void func_00008644(S8644 *self) {
         self->vt->v20(self);
     }
     if (self->f18 != 0) {
-        if (func_0000EF10(self) == 0) {
+        if (func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
             self->vt->v28(self);
             self->vt->v18(self);
         }
@@ -2946,7 +2947,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
         break;
     case 5:
         func_00000AD0();
-        func_00004208(p, 0);
+        func_00004208((struct Obj4208 *)p, 0);
         ((Obj8CD8 *) D_00065FC0)->f34 |= 2;
         break;
     case 6:
@@ -4296,7 +4297,7 @@ extern "C" void func_00009C08(s32 self_) {
         self->v20();
     }
     if (self->b18) {
-        if (func_0000EF10((void *)self) == 0) {
+        if (func_0000EF10((struct PageItemEFE4 *)self) == 0) {
             self->v28();
             self->v18();
         }
@@ -4375,9 +4376,9 @@ extern "C" M2C_UNK func_0000BC20(float f, s32 a0) {
         }
         if (self->f10 != 0) {
             self->v14();
-            if (self->f18 != 0 && func_0000EF10(self) == 0) {
+            if (self->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
                 PageBC20 *next = (PageBC20 *)func_0000EFE4((PageItemEFE4 *)self);
-                if (next != 0 && func_0000EF10(next) == 0) {
+                if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                     next->v28();
                     next->v18();
                 }
@@ -4414,7 +4415,7 @@ extern "C" void func_0000BD10(void *a0, float f) {
     ObjBD10 *self = (ObjBD10 *)a0;
     if (self->m10) {
         self->v4();
-        if (self->m18 && func_0000EF10(self) == 0) {
+        if (self->m18 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
             self->v10();
             self->v6();
         }
@@ -4596,7 +4597,7 @@ extern "C" void func_0000C06C(s32 self_, s32 a1, void *ev_, M2C_UNK a3) {
             p->v20();
         }
         if (p->b18) {
-            if (func_0000EF10((void *)p) == 0) {
+            if (func_0000EF10((struct PageItemEFE4 *)p) == 0) {
                 p->v28();
                 p->v18();
             }
@@ -5124,12 +5125,12 @@ struct PageAC7C {
         if (this->m10 && this->v9() != 0) {
             this->v3();
             PageAC7C *next = 0;
-            if (this->m18 && func_0000EF10(this) == 0) {
+            if (this->m18 && func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
                 next = (PageAC7C *)func_0000EFE4((PageItemEFE4 *)this);
             }
             this->m10 = 0;
             this->m14 = 0;
-            if (next != 0 && func_0000EF10(next) == 0) {
+            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -5197,12 +5198,12 @@ struct PageAE30 {
         if (this->m10 && this->v9() != 0) {
             this->v3();
             PageAE30 *next = 0;
-            if (this->m18 && func_0000EF10(this) == 0) {
+            if (this->m18 && func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
                 next = (PageAE30 *)func_0000EFE4((PageItemEFE4 *)this);
             }
             this->m10 = 0;
             this->m14 = 0;
-            if (next != 0 && func_0000EF10(next) == 0) {
+            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -5340,8 +5341,7 @@ struct ObjB178 {
     u8 pad2C[0x2C];
     bool b58;
 };
-extern "C" void func_0000B178(s32 arg0) {
-    ObjB178 *a = (ObjB178 *)arg0;
+extern "C" void func_0000B178(ObjB178 *a) {
     if (a->list == 0 || a->p24 == 0) return;
     ((paf::PhXmList *)(a->list))->SetItemNum(a->p24->w10);
     if (a->p24->w10 == 0) {
@@ -5897,12 +5897,12 @@ struct PageB9D4 {
         if (this->m10 && this->v9() != 0) {
             this->v3();
             PageB9D4 *next = 0;
-            if (this->m18 && func_0000EF10(this) == 0) {
+            if (this->m18 && func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
                 next = (PageB9D4 *)func_0000EFE4((PageItemEFE4 *)this);
             }
             this->m10 = 0;
             this->m14 = 0;
-            if (next != 0 && func_0000EF10(next) == 0) {
+            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -6201,14 +6201,14 @@ extern "C" void func_0000E98C(void) {
                     PageE98C *next = 0;
                     p->vC();
                     if (p->f18) {
-                        if (func_0000EF10(p) == 0) {
+                        if (func_0000EF10((struct PageItemEFE4 *)(p)) == 0) {
                             next = (PageE98C *)func_0000EFE4((PageItemEFE4 *)p);
                         }
                     }
                     p->f10 = false;
                     p->f14 = 0;
                     if (next != 0) {
-                        if (__builtin_expect(func_0000EF10(next) == 0, 1)) {
+                        if (__builtin_expect(func_0000EF10((struct PageItemEFE4 *)(next)) == 0, 1)) {
                             next->v28();
                             next->v18();
                         }
@@ -6342,12 +6342,11 @@ struct MgrEFE4 {
     LayerVecEFE4 layers[1];
 };
 
-extern "C" s32 func_0000EF10(void *arg0) {
-    PageItemEFE4 *self = (PageItemEFE4 *) arg0;
+extern "C" s32 func_0000EF10(PageItemEFE4 *obj) {
     VecIterEFE4 it;
     PageItemEFE4 *found = 0;
     if (D_000663F0 != 0) {
-        s32 selfLayer = self->layer;
+        s32 selfLayer = obj->layer;
         if (selfLayer >= 0 && selfLayer < D_000663F4) {
             s32 layer = D_000663F4 - 1;
             while (layer > selfLayer) {
@@ -6799,7 +6798,6 @@ struct GF82C {
     u8 m34;
     u8 m35;
 };
-extern "C" void func_00004208(s32, s32);
 extern "C" void func_000004F8(void);
 
 extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
@@ -6823,7 +6821,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 3:
         func_00000480();
-        func_00004208(m20, 0);
+        func_00004208((struct Obj4208 *)m20, 0);
         ((GF82C *)D_000663F8)->m35 = 1;
         break;
     case 4:
@@ -7026,7 +7024,7 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2) {
 
     temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
     if (temp_v0 != 0) {
-        func_00020360(temp_v0, a1, a2);
+        func_00020360((struct Obj20360 *)temp_v0, a1, a2);
     }
 }
 
@@ -10185,7 +10183,7 @@ extern "C" s32 func_0001121C(s32 self_) {
         if (ret == 0) {
             ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
             if (ret == 0) {
-                ret = func_0001FFF4((s32) sub, (s32) &curTime);
+                ret = func_0001FFF4((struct O1FFF4 *) sub, (s32 *) &curTime);
                 if (ret == 0) {
                     ret = self->f7AC->v30(chap, &chapTime);
                     if (ret == 0) {
@@ -10345,7 +10343,7 @@ extern "C" s32 func_0001155C(s32 a0, s32 a1) {
     }
     msg[0] = 3;
     msg[5] = 0;
-    s32 r = func_0001FFF4((s32)&self->m40, (s32)&msg[3]);
+    s32 r = func_0001FFF4((struct O1FFF4 *)&self->m40, (s32 *)&msg[3]);
     self->p76C->v10();
     if (r == 0) {
         if (func_00020064((s32)&self->m40, (s32)&msg[1]) == 0) {

@@ -134,11 +134,8 @@ extern "C" void func_0004CD9C(void *);
 #define S(o) ((s32 *)(arg0 + (o)))
 #define V(o) ((void *)(arg0 + (o)))
 
-extern "C" void func_0004D2A0(char *arg0) {
-    _ZN14Class_00061168C2Ev((s32 **)arg0);
-    _ZN14Class_000610F0C2Ev(V(4));
-    *(char **)arg0 = D_00060968;
-    *(char **)(arg0 + 4) = D_00060968 + 0x20;
+Class_00060968::Class_00060968() {
+    char *arg0 = (char *)this;
     func_0004CD9C(V(0x14));
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
@@ -155,59 +152,8 @@ extern "C" void func_0004D2A0(char *arg0) {
     *(s32 *)(arg0 + 0x418C) = -1;
 }
 
-extern "C" void func_0004D408(char *arg0) {
-    _ZN14Class_00061168C2Ev((s32 **)arg0);
-    _ZN14Class_000610F0C2Ev(V(4));
-    *(char **)arg0 = D_00060968;
-    *(char **)(arg0 + 4) = D_00060968 + 0x20;
-    func_0004CD9C(V(0x14));
-    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
-    func_0004BF4C(S(0x40B0), I(0x14));
-    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
-    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
-    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
-    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
-    *(s32 *)(arg0 + 0x418C) = -1;
-}
-
-extern "C" char D_00060968[];
-extern "C" void func_0004CE58(void *, s32);
-#define I(o) ((s32)(arg0 + (o)))
-#define S(o) ((s32 *)(arg0 + (o)))
-#define V(o) ((void *)(arg0 + (o)))
-
-extern "C" void func_0004D570(char *arg0, s32 arg1) {
-    _ZN14Class_00061168C2Ev((s32 **)arg0);
-    _ZN14Class_000610F0C2Ev(V(4));
-    *(char **)arg0 = D_00060968;
-    *(char **)(arg0 + 4) = D_00060968 + 0x20;
-    func_0004CE58(V(0x14), arg1);
-    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
-    func_0004BF4C(S(0x40B0), I(0x14));
-    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
-    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
-    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
-    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
-    *(s32 *)(arg0 + 0x418C) = -1;
-}
-
-extern "C" void func_0004D6E0(char *arg0, s32 arg1) {
-    _ZN14Class_00061168C2Ev((s32 **)arg0);
-    _ZN14Class_000610F0C2Ev(V(4));
-    *(char **)arg0 = D_00060968;
-    *(char **)(arg0 + 4) = D_00060968 + 0x20;
+Class_00060968::Class_00060968(s32 arg1) {
+    char *arg0 = (char *)this;
     func_0004CE58(V(0x14), arg1);
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));

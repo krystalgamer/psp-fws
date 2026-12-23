@@ -36,7 +36,7 @@ extern "C" s32 func_00037164(s32 a0, s32 a1, s32 *a2, s32 a3) {
     if (z == 4 && func_00038D18(x) == 1) {
         ret = ((Ops_37164 *)D_0006306C)->fn04(g.f1C[x - 1].f00);
     }
-    func_00038F5C(a3, ret);
+    func_00038F5C((s32 *)(a3), ret);
     return ret;
 }
 
@@ -44,7 +44,7 @@ extern "C" s32 func_00037238(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 r;
     *arg2 = 0;
     r = ((s32 (*)(s32))((MusicPluginVt *)(D_0006306C))->fn04)(D_00063070.unk1C[D_00063070.unk4 * 3 - 3]);
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return r;
 }
 #endif

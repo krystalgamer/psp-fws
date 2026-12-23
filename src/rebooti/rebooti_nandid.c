@@ -63,8 +63,7 @@ wait2:
     return ret;
 }
 
-s32 func_0001056C(u32 ppn, void *buf, s32 len) {
-    u8 *p = (u8 *)buf;
+s32 func_0001056C(u32 ppn, u8 *p, s32 len){
     s32 i;
     s32 cmd;
 

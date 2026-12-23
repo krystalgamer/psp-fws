@@ -10,16 +10,15 @@ struct IoFile4CF60 {
     volatile s32 size;
 };
 
-s32 func_0004CF60(s32 arg0) {
+s32 func_0004CF60(IoFile4CF60 *f) {
     s32 st[24];
-    IoFile4CF60 *f = (IoFile4CF60 *)arg0;
-    s32 r = sceIoGetstat(*(char **)(arg0 + 0x4050), st);
+    s32 r = sceIoGetstat(*(char **)((u8 *)f + 0x4050), st);
     if (r < 0) {
         f->size = -1;
         return r;
     }
     f->size = st[2];
-    f->h = sceIoOpen(*(char **)(arg0 + 0x4050), 1, 0x100);
+    f->h = sceIoOpen(*(char **)((u8 *)f + 0x4050), 1, 0x100);
     return f->h;
 }
 #else

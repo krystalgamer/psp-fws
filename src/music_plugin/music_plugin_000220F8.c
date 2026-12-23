@@ -12,7 +12,7 @@ extern "C" s32 func_000220F8(s32 arg0) {
     s32 x;
     s32 y;
     if (func_00026B20(arg0, &x, &y) == 0) {
-        if (func_0002A6A8(y, (M2C_UNK *)D_0005D33C, 0x169) != 0) {
+        if (func_0002A6A8((void *)(y), (M2C_UNK *)D_0005D33C, 0x169) != 0) {
             func_00024D58(D_0005D33C, 0x16A, fn, "A_BUF04");
         }
     } else {

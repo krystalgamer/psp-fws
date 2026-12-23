@@ -14,7 +14,7 @@ extern "C" s32 func_0003753C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     } else {
         D_00063070.unk8 = arg0->unk10;
     }
-    func_00038F5C(arg3, arg0->unk20);
+    func_00038F5C((s32 *)(arg3), arg0->unk20);
     arg3[0xB] = 0;
     return 0;
 }

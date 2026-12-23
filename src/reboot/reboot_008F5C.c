@@ -246,9 +246,7 @@ s32 func_00007978(const u8 *a, const char *b) {
 s32 func_00009C58(UFatNode *node, s32 isDir);
 s32 func_0000983C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size);
 
-s32 func_000079E4(s32 a0, s32 a1, s32 len, s32 isDir) {
-    UFatNode *node = (UFatNode *)a0;
-    u8 *buf = (u8 *)a1;
+s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     UFatUnit *unit = node->unit;
     s32 total = 0;
     s32 n;
@@ -1042,8 +1040,7 @@ static inline s32 get_start_cluster_na(UFatUnit *unit, const u8 *ent) {
     return clus;
 }
 
-s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 a3) {
-    s32 *outParentCluster = (s32 *)a3;
+s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster){
     u8 ent[0x20];
     s32 parentClus = 0;
     s32 dirOff = 0;
@@ -1123,9 +1120,7 @@ s32 func_0000A2AC(UFatNode *node, s32 newClus);
 s32 func_000099D0(UFatUnit *unit);
 s32 func_0000C678(UFatNode *node, const u8 *buf, s32 len, s32 isDir);
 
-s32 func_0000A3B4(s32 a0, s32 a1, s32 len) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const u8 *buf = (const u8 *)a1;
+s32 func_0000A3B4(SceIoIob *iob, const u8 *buf, s32 len){
     UFatNode *node = iob->i_private;
     UFatUnit *unit = node->unit;
     s32 newClus = 0;
@@ -1214,7 +1209,7 @@ extern s32 D_0001733C;
 extern UFatUnit *D_00017340;
 extern char D_000155A8[];
 extern char D_000155D4[];
-s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 flags);
+s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
 s32 func_0000CA14(UFatNode *node);
 s32 func_00009BC8(UFatUnit *unit, u32 cluster);
 s32 func_000099D0(UFatUnit *unit);
@@ -1236,9 +1231,7 @@ static inline s32 iob2unit_v100(SceIoIob *iob, UFatUnit **out) {
     return 0;
 }
 
-s32 func_0000A654(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
+s32 func_0000A654(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
     s32 ret;
@@ -1304,9 +1297,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A654);
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A7F4);
 
 #if FW_VERSION == 100
-s32 func_0000ABCC(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
+s32 func_0000ABCC(SceIoIob *iob, const char *path){
     u8 ent[0x20];
     u32 tmp[2];
     UFatNode *node = NULL;
@@ -1419,7 +1410,7 @@ extern s32 D_0001733C;
 extern UFatUnit *D_00017340;
 extern char D_000155A8[];
 extern char D_000155D4[];
-s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 flags);
+s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
 
 static inline s32 iob2unit_dopen(SceIoIob *iob, UFatUnit **out) {
     s32 unitNum = iob->i_unit;
@@ -1437,9 +1428,7 @@ static inline s32 iob2unit_dopen(SceIoIob *iob, UFatUnit **out) {
     return 0;
 }
 
-s32 func_0000AE8C(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
+s32 func_0000AE8C(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
     s32 ret;
@@ -1487,9 +1476,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AE8C);
 void func_0000AD20(const u8 *sfn, u8 *dst);
 void func_0000C244(UFatUnit *unit, const u8 *de, SceIoStat *stat);
 
-s32 func_0000AFCC(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    SceIoDirent *dir = (SceIoDirent *)a1;
+s32 func_0000AFCC(SceIoIob *iob, SceIoDirent *dir){
     u8 ent[0x20];
     UFatNode *node = iob->i_private;
     UFatUnit *unit = node->unit;
@@ -1549,10 +1536,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AFCC);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000B148(s32 a0, s32 a1, s32 a2) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
-    SceIoStat *stat = (SceIoStat *)a2;
+s32 func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat){
     UFatUnit *unit = NULL;
     UFatNode *node;
     s32 ret;

@@ -137,10 +137,10 @@ s32 MssReader1934C::Load(const char *path) {
         ret = 0x80070005;
     }
     sceIoRead(fd, hdr, 0x20);
-    if (func_0001E000((s32) hdr) != 0x2E4D5353) {
+    if (func_0001E000((u8 *) hdr) != 0x2E4D5353) {
         return 0x80070005;
     }
-    s32 dataOff = func_0001E0C8((s32) (hdr + 4)) + 6;
+    s32 dataOff = func_0001E0C8((u8 *) (hdr + 4)) + 6;
     u8 b6 = hdr[6];
     u32 encFlag = b6 >> 7;
     s32 ver = b6 & 0xF;
@@ -153,11 +153,11 @@ s32 MssReader1934C::Load(const char *path) {
     if (!verOk) {
         return 0x80004002;
     }
-    this->dataLen = func_0001E000((s32) (hdr + 8));
-    if (func_0001E0C8((s32) (hdr + 0x10)) != 0) {
+    this->dataLen = func_0001E000((u8 *) (hdr + 8));
+    if (func_0001E0C8((u8 *) (hdr + 0x10)) != 0) {
         return 0x80004002;
     }
-    s32 fringeCnt = func_0001E0C8((s32) (hdr + 0x12));
+    s32 fringeCnt = func_0001E0C8((u8 *) (hdr + 0x12));
     u8 fringe[fringeCnt * 0x20];
     sceIoLseek(this->fd, 0x20, 0);
     sceIoRead(this->fd, fringe, fringeCnt * 0x20);
@@ -895,8 +895,8 @@ u32 func_0001AA60(MusicMainObj *arg0) {
 }
 
 s32 func_0001AA6C(s32 arg0) {
-    func_0001AA9C(arg0);
-    func_0001AC18(arg0);
+    func_0001AA9C((struct Self1AA9C *)arg0);
+    func_0001AC18((struct Self1AA9C *)arg0);
     return 0;
 }
 
@@ -951,13 +951,12 @@ struct Self1AA9C {
 extern "C" VecIter1AA9C func_0001B074(Vec1AA9C *, VecIter1AA9C, Item1AA9C **);
 extern "C" VecIter1AA9C func_0001B214(Vec1AC18 *, VecIter1AA9C, Item1AA9C **);
 
-extern "C" s32 func_0001AA9C(s32 arg0_) {
-    Self1AA9C *self = (Self1AA9C *) arg0_;
-    Vec1AA9C copy(self->arr5C);
-    self->arr5C.Clear();
+extern "C" s32 func_0001AA9C(Self1AA9C *obj) {
+    Vec1AA9C copy(obj->arr5C);
+    obj->arr5C.Clear();
     for (VecIter1AA9C it = copy.begin(); it != copy.end(); it++) {
         bool inserted = false;
-        for (VecIter1AA9C jt = self->arr5C.begin(); jt != self->arr5C.end(); jt++) {
+        for (VecIter1AA9C jt = obj->arr5C.begin(); jt != obj->arr5C.end(); jt++) {
             const char *a = (*it)->name;
             if (a == 0) {
                 a = (*it)->alt;
@@ -971,25 +970,24 @@ extern "C" s32 func_0001AA9C(s32 arg0_) {
                 c = sce_paf_private_strcmp(a, b);
             }
             if (c < 0) {
-                func_0001B074(&self->arr5C, jt, &(*it));
+                func_0001B074(&obj->arr5C, jt, &(*it));
                 inserted = true;
                 break;
             }
         }
         if (!inserted) {
-            self->arr5C.PushBack(*it);
+            obj->arr5C.PushBack(*it);
         }
     }
     return 0;
 }
 
-extern "C" s32 func_0001AC18(s32 arg0_) {
-    Self1AA9C *self = (Self1AA9C *) arg0_;
-    Vec1AC18 copy(self->arr6C);
-    self->arr6C.Clear();
+extern "C" s32 func_0001AC18(Self1AA9C *obj) {
+    Vec1AC18 copy(obj->arr6C);
+    obj->arr6C.Clear();
     for (VecIter1AA9C it = copy.begin(); it != copy.end(); it++) {
         bool inserted = false;
-        for (VecIter1AA9C jt = self->arr6C.begin(); jt != self->arr6C.end(); jt++) {
+        for (VecIter1AA9C jt = obj->arr6C.begin(); jt != obj->arr6C.end(); jt++) {
             const char *a = (*it)->name;
             if (a == 0) {
                 a = (*it)->alt;
@@ -1003,13 +1001,13 @@ extern "C" s32 func_0001AC18(s32 arg0_) {
                 c = sce_paf_private_strcmp(a, b);
             }
             if (c < 0) {
-                func_0001B214(&self->arr6C, jt, &(*it));
+                func_0001B214(&obj->arr6C, jt, &(*it));
                 inserted = true;
                 break;
             }
         }
         if (!inserted) {
-            self->arr6C.PushBack(*it);
+            obj->arr6C.PushBack(*it);
         }
     }
     return 0;

@@ -27,7 +27,7 @@ extern "C" s32 func_00038AB4(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
         }
     }
     M2C_VFIELD(&D_00063070, s32, 0x58) = 0;
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return 0;
 }
 
@@ -51,7 +51,7 @@ extern "C" s32 func_00038B5C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
         }
     }
     M2C_VFIELD(&D_00063070, s32, 0x58) = 0;
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return 0;
 }
 #endif

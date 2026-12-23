@@ -135,11 +135,11 @@ extern "C" s32 func_00028654(void *a0_, void *a1_) {
                 ret = func_000266EC(0xC018, D_000617D8, 1, 0, msg);
                 a0->f15C |= 0x20;
             } else {
-                func_0002A6A8((s32)msg, (M2C_UNK *)D_0005D9C8, 0x49C);
-                func_0002A6A8(sp0, (M2C_UNK *)D_0005D9C8, 0x49D);
+                func_0002A6A8((void *)((s32)msg), (M2C_UNK *)D_0005D9C8, 0x49C);
+                func_0002A6A8((void *)(sp0), (M2C_UNK *)D_0005D9C8, 0x49D);
             }
         } else {
-            func_0002A6A8(sp0, (M2C_UNK *)D_0005D9C8, 0x4A1);
+            func_0002A6A8((void *)(sp0), (M2C_UNK *)D_0005D9C8, 0x4A1);
             func_00024D58(D_0005D9C8, 0x4A3, "acf_play_decrypt_exe", "A_PLAY09");
         }
     } else {

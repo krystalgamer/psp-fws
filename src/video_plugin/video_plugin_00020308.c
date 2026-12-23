@@ -378,7 +378,7 @@ void func_000210C4(s32 a) { func_0001F774(a - 0x38); }
 void func_000210E0(s32 a) { func_0001F77C(a - 0x38); }
 
 void func_000210FC(s32 arg0, s32 arg1) {
-    func_0001F784(arg0 - 0x38, arg1);
+    func_0001F784((struct Obj1F784 *)(arg0 - 0x38), (u32 *)arg1);
 }
 
 void func_00021118(s32 arg0, s32 arg1) {

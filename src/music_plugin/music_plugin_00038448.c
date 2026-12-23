@@ -17,7 +17,6 @@ struct Mu38448V {
     s32 (*v1C)(s32 *);
 };
 
-extern "C" void func_00038F5C(s32, s32);
 
 extern "C" s32 func_00038448(s32 a0, s32 a1, s32 *out_changed, s32 a3) {
     s32 *g = (s32 *) &D_00063070;
@@ -42,7 +41,7 @@ extern "C" s32 func_00038448(s32 a0, s32 a1, s32 *out_changed, s32 a3) {
         g[10] = -1;
         *out_changed = 1;
     }
-    func_00038F5C(a3, res);
+    func_00038F5C((s32 *)(a3), res);
     return 0;
 }
 
@@ -88,7 +87,7 @@ extern "C" s32 func_00038528(MusicCmd *arg0, s32 arg1, s32 *arg2, MusicCmd *arg3
         ST38528.unk28 = -1;
         ST38528.unk24 = -1;
     }
-    func_00038F5C((s32) arg3, res);
+    func_00038F5C((s32 *)((s32) arg3), res);
     ((s32 *) arg3)[0x2C / 4] = 0;
     return 0;
 }
@@ -97,14 +96,14 @@ extern "C" s32 func_00038618(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
     D_00063070.unkC = -1;
     D_00063070.unk10 = -1;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
 extern "C" s32 func_00038654(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
     D_00063070.unkC = -1;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
@@ -118,7 +117,7 @@ s32 func_00038688(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0xC) = -1;
-    func_00038F5C(arg3, temp_a1);
+    func_00038F5C((s32 *)(arg3), temp_a1);
     return 0;
 }
 #endif

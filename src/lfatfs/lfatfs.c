@@ -724,9 +724,7 @@ s32 func_00001620(const u8 *a, const char *b) {
 #if FW_VERSION == 100
 s32 func_00003674(UFatNode *node, s32 isDir);
 
-s32 func_0000168C(s32 a0, s32 a1, s32 len, s32 isDir) {
-    UFatNode *node = (UFatNode *)a0;
-    u8 *buf = (u8 *)a1;
+s32 func_0000168C(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     UFatUnit *unit = node->unit;
     s32 total = 0;
     s32 n;
@@ -4220,9 +4218,7 @@ s32 func_00005EC4(UFatUnit *unit);
 s32 func_00007274(UFatNode *node, s32 newClus);
 s32 func_00005DC0(UFatUnit *unit);
 
-s32 func_0000372C_v100(s32 a0, s32 a1, s32 len) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const u8 *buf = (const u8 *)a1;
+s32 func_0000372C_v100(SceIoIob *iob, const u8 *buf, s32 len){
     UFatNode *node = iob->i_private;
     UFatUnit *unit = node->unit;
     s32 newClus = 0;
@@ -4313,7 +4309,7 @@ extern s32 D_0000D604;
 extern UFatUnit *D_0000D608;
 extern char D_0000D218[];
 extern char D_0000D244[];
-s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 flags);
+s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
 s32 func_00006DFC(UFatNode *node);
 s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size);
 
@@ -4333,9 +4329,7 @@ static inline s32 iob2unit_v100(SceIoIob *iob, UFatUnit **out) {
     return 0;
 }
 
-s32 func_00004BA8(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
+s32 func_00004BA8(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
     s32 ret;
@@ -4409,9 +4403,7 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D244);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-s32 func_00003F94(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
+s32 func_00003F94(SceIoIob *iob, const char *path){
     u8 ent[0x20];
     u32 tmp[2];
     UFatNode *node = NULL;
@@ -4524,7 +4516,7 @@ extern s32 D_0000D604;
 extern UFatUnit *D_0000D608;
 extern char D_0000D218[];
 extern char D_0000D244[];
-s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 flags);
+s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
 
 static inline s32 iob2unit_dopen(SceIoIob *iob, UFatUnit **out) {
     s32 unitNum = iob->i_unit;
@@ -4542,9 +4534,7 @@ static inline s32 iob2unit_dopen(SceIoIob *iob, UFatUnit **out) {
     return 0;
 }
 
-s32 ufat_dopen(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
+s32 ufat_dopen(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
     s32 ret;
@@ -4592,9 +4582,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", ufat_dopen);
 void func_00006098(const u8 *sfn, u8 *dst);
 void func_000061A8(UFatUnit *unit, const u8 *de, SceIoStat *stat);
 
-s32 func_00004398(s32 a0, s32 a1) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    SceIoDirent *dir = (SceIoDirent *)a1;
+s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
     u8 ent[0x20];
     UFatNode *node = iob->i_private;
     UFatUnit *unit = node->unit;
@@ -4654,10 +4642,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00004398);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00004510(s32 a0, s32 a1, s32 a2) {
-    SceIoIob *iob = (SceIoIob *)a0;
-    const char *path = (const char *)a1;
-    SceIoStat *stat = (SceIoStat *)a2;
+s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat){
     UFatUnit *unit = NULL;
     UFatNode *node;
     s32 ret;
@@ -5498,8 +5483,7 @@ static inline s32 get_start_cluster_inline(UFatUnit *unit, const u8 *ent) {
     return clus;
 }
 
-s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 a3) {
-    s32 *outParentCluster = (s32 *)a3;
+s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster){
     u8 ent[0x20];
     s32 parentClus = 0;
     s32 dirOff = 0;
@@ -7752,8 +7736,7 @@ static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
     return ret;
 }
 
-s32 func_00008C9C(s32 a0) {
-    LFlashDev *dev = (LFlashDev *)a0;
+s32 func_00008C9C(LFlashDev *dev){
     u8 extra[0x10];
     LFlashSegment *seg;
     u32 segIdx;

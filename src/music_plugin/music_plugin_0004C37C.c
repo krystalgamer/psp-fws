@@ -135,13 +135,13 @@ extern "C" s32 func_0004C4C8(Self4C4C8 *self, s32 arg1, s32 *outErr) {
             self->table[i] = (*p) * vbriScaleFactor(self->hdr);
             break;
         case 2:
-            self->table[i] = func_0001E0C8((s32) p) * vbriScaleFactor(self->hdr);
+            self->table[i] = func_0001E0C8((u8 *) p) * vbriScaleFactor(self->hdr);
             break;
         case 3:
-            self->table[i] = func_0001E064((s32) p) * vbriScaleFactor(self->hdr);
+            self->table[i] = func_0001E064((u8 *) p) * vbriScaleFactor(self->hdr);
             break;
         case 4:
-            self->table[i] = func_0001E000((s32) p) * vbriScaleFactor(self->hdr);
+            self->table[i] = func_0001E000((u8 *) p) * vbriScaleFactor(self->hdr);
             break;
         default:
             if (self->table != 0) {

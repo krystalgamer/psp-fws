@@ -10,7 +10,7 @@ extern "C" s32 func_00047960(s32 arg0, u32 arg1, s32 arg2, s32 *arg3) {
         *arg3 = 0xF1;
         return 0;
     }
-    return func_00047A00(arg0, __builtin_allegrex_max((s32)((f32)arg1 / M2C_VFIELD(arg0, f32, 0x8060)) - 1, 0), arg2, arg3);
+    return func_00047A00((struct Oma47C28 *)arg0, __builtin_allegrex_max((s32)((f32)arg1 / M2C_VFIELD(arg0, f32, 0x8060)) - 1, 0), (struct FrameOut47A00 *)arg2, (s32 *)arg3);
 }
 
 struct Oma47C28 {
@@ -47,42 +47,39 @@ s32 func_00047784(void *, s32);
 s32 func_00048124(void *);
 }
 
-extern "C" s32 func_00047A00(s32 arg0, s32 frameIdx, s32 arg2, s32 arg3) {
-    Oma47C28 *self = (Oma47C28 *)arg0;
-    FrameOut47A00 *out = (FrameOut47A00 *)arg2;
-    s32 *outErr = (s32 *)arg3;
-    s32 r = func_00047C28(arg0);
-    *outErr = func_000476D8(arg0, r);
+extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
+    s32 r = func_00047C28(obj);
+    *outErr = func_000476D8((s32)obj, r);
     if (r < 0) {
         return 0;
     }
-    if (frameIdx < 0 || frameIdx >= (s32)self->unk8054) {
+    if (frameIdx < 0 || frameIdx >= (s32)obj->unk8054) {
         *outErr = 5;
         return 0;
     }
-    u32 off = frameIdx * self->unk8048 + self->unk8038 + self->unk803C;
-    self->unk8068 = frameIdx;
+    u32 off = frameIdx * obj->unk8048 + obj->unk8038 + obj->unk803C;
+    obj->unk8068 = frameIdx;
     s32 status;
-    u8 *src = func_000564A0(self->base4, off, self->unk8048, 0, &status);
+    u8 *src = func_000564A0(obj->base4, off, obj->unk8048, 0, &status);
     if (status != 0x1000) {
-        *outErr = func_0004771C(self, status);
+        *outErr = func_0004771C(obj, status);
         return 0;
     }
-    if (self->unk8040 == 0x4002900) {
+    if (obj->unk8040 == 0x4002900) {
         u8 *dst = out->buf;
-        for (u32 i = 0; i < self->unk8048; ) {
+        for (u32 i = 0; i < obj->unk8048; ) {
             dst[i] = src[i + 1];
             i++;
             dst[i] = src[i - 1];
             i++;
         }
     } else {
-        sce_paf_private_memcpy(out->buf, src, self->unk8048);
+        sce_paf_private_memcpy(out->buf, src, obj->unk8048);
     }
-    out->size = self->unk8048;
-    out->sampleRate = self->unk8044;
-    out->samplesPerFrame = self->unk8050;
-    out->msPerFrame = self->unk8060;
+    out->size = obj->unk8048;
+    out->sampleRate = obj->unk8044;
+    out->samplesPerFrame = obj->unk8050;
+    out->msPerFrame = obj->unk8060;
     out->unk14 = 0;
     return 1;
 }
@@ -91,102 +88,101 @@ INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
 
-extern "C" s32 func_00047C28(s32 arg0) {
-    Oma47C28 *self = (Oma47C28 *)arg0;
-    if (!func_000562D0((MusicIoBuf8000 *)self->base4)) {
+extern "C" s32 func_00047C28(Oma47C28 *obj) {
+    if (!func_000562D0((MusicIoBuf8000 *)obj->base4)) {
         return (s32)0x80041005;
     }
-    if (self->unk8064 < 0) {
-        return self->unk8064;
+    if (obj->unk8064 < 0) {
+        return obj->unk8064;
     }
-    switch (self->unk8040) {
+    switch (obj->unk8040) {
     case 0xF0000000U: {
-        self->unk8040 = 0xF0000002U;
+        obj->unk8040 = 0xF0000002U;
         s32 status;
-        u8 *p = func_000564A0(self->base4, 0, 3, 0, &status);
+        u8 *p = func_000564A0(obj->base4, 0, 3, 0, &status);
         if (status != 0x1000) {
-            self->unk8064 = 0x96B2;
-            return self->unk8064;
+            obj->unk8064 = 0x96B2;
+            return obj->unk8064;
         }
-        u32 magic = (u32)func_0001E064((s32)p);
+        u32 magic = (u32)func_0001E064((u8 *)p);
         if (magic == 0x656133 || magic == 0x494433) {
-            u8 *ver = func_000564A0(self->base4, 3, 2, 0, &status);
+            u8 *ver = func_000564A0(obj->base4, 3, 2, 0, &status);
             if (status != 0x1000) {
-                self->unk8064 = func_00047784(self, status);
-                return self->unk8064;
+                obj->unk8064 = func_00047784(obj, status);
+                return obj->unk8064;
             }
-            if (func_0001E0C8((s32)ver) != 0x300) {
-                self->unk8064 = 0x96B2;
-                return self->unk8064;
+            if (func_0001E0C8((u8 *)ver) != 0x300) {
+                obj->unk8064 = 0x96B2;
+                return obj->unk8064;
             }
-            p = func_000564A0(self->base4, 6, 4, 0, &status);
-            self->unk8038 = (u32)func_0004AFCC((s32)p);
-            u32 rem = self->unk8038 & 0xF;
+            p = func_000564A0(obj->base4, 6, 4, 0, &status);
+            obj->unk8038 = (u32)func_0004AFCC((s32)p);
+            u32 rem = obj->unk8038 & 0xF;
             if (rem != 0) {
-                self->unk8038 = (self->unk8038 - rem) + 0x10;
+                obj->unk8038 = (obj->unk8038 - rem) + 0x10;
             }
-            if (self->unk8038 != 0) {
-                self->unk8064 = func_00048124(self);
-                if (self->unk8064 < 0) {
-                    return self->unk8064;
+            if (obj->unk8038 != 0) {
+                obj->unk8064 = func_00048124(obj);
+                if (obj->unk8064 < 0) {
+                    return obj->unk8064;
                 }
             }
         } else if (magic != 0x454133) {
-            self->unk8064 = 0x96B2;
-            return self->unk8064;
+            obj->unk8064 = 0x96B2;
+            return obj->unk8064;
         }
-        p = func_000564A0(self->base4, self->unk8038, 0x24, 0, &status);
+        p = func_000564A0(obj->base4, obj->unk8038, 0x24, 0, &status);
         if (status != 0x1000) {
-            self->unk8064 = 0x96B2;
-            return self->unk8064;
+            obj->unk8064 = 0x96B2;
+            return obj->unk8064;
         }
-        self->unk803C = (u32)func_0001E0C8((s32)(p + 4));
-        s32 codec = func_0001E000((s32)(p + 0x20));
-        u32 dataSize = (u32)func_000562E8((MusicIoBuf8000 *)self->base4) - self->unk803C - self->unk8038;
+        obj->unk803C = (u32)func_0001E0C8((u8 *)(p + 4));
+        s32 codec = func_0001E000((u8 *)(p + 0x20));
+        u32 dataSize = (u32)func_000562E8((MusicIoBuf8000 *)obj->base4) - obj->unk803C - obj->unk8038;
         switch (codec) {
         case 0x4002900:
-            self->unk8044 = 44100;
-            self->unk8048 = 0x1000;
-            self->unk8050 = 0x400;
-            self->unk8054 = dataSize / self->unk8048;
-            self->unk804C = (u32)(((u64)((s64)(s32)dataSize * 1000)) / (self->unk8044 * 4));
-            self->unk8060 = ((f32)self->unk8050 * 1000.0f) / (f32)self->unk8044;
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x1000;
+            obj->unk8050 = 0x400;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)((s64)(s32)dataSize * 1000)) / (obj->unk8044 * 4));
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
             break;
         case 0x10028B9:
-            self->unk8044 = 44100;
-            self->unk8048 = 0x5D0;
-            self->unk8050 = 0x800;
-            self->unk8054 = dataSize / self->unk8048;
-            self->unk804C = (u32)(((u64)(self->unk8054 * self->unk8050) * 1000) / self->unk8044);
-            self->unk8060 = ((f32)self->unk8050 * 1000.0f) / (f32)self->unk8044;
-            sce_paf_private_memcpy(self->unk805C, p + 0x22, 2);
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x5D0;
+            obj->unk8050 = 0x800;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)(obj->unk8054 * obj->unk8050) * 1000) / obj->unk8044);
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
+            sce_paf_private_memcpy(obj->unk805C, p + 0x22, 2);
             break;
         case 0x100282E:
-            self->unk8044 = 44100;
-            self->unk8048 = 0x178;
-            self->unk8050 = 0x800;
-            self->unk8054 = dataSize / self->unk8048;
-            self->unk804C = (u32)(((u64)(self->unk8054 * self->unk8050) * 1000) / self->unk8044);
-            self->unk8060 = ((f32)self->unk8050 * 1000.0f) / (f32)self->unk8044;
-            sce_paf_private_memcpy(self->unk805C, p + 0x22, 2);
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x178;
+            obj->unk8050 = 0x800;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)(obj->unk8054 * obj->unk8050) * 1000) / obj->unk8044);
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
+            sce_paf_private_memcpy(obj->unk805C, p + 0x22, 2);
             break;
         case 0x0002030:
-            self->unk8044 = 44100;
-            self->unk8048 = 0x180;
-            self->unk8050 = 0x400;
-            self->unk8054 = dataSize / self->unk8048;
-            self->unk804C = (u32)(((u64)(self->unk8054 * self->unk8050) * 1000) / self->unk8044);
-            self->unk8060 = ((f32)self->unk8050 * 1000.0f) / (f32)self->unk8044;
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x180;
+            obj->unk8050 = 0x400;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)(obj->unk8054 * obj->unk8050) * 1000) / obj->unk8044);
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
             break;
         case 0x4002901:
         default:
-            self->unk8040 = 0xF0000001U;
-            self->unk8064 = 0x96B2;
-            return self->unk8064;
+            obj->unk8040 = 0xF0000001U;
+            obj->unk8064 = 0x96B2;
+            return obj->unk8064;
         }
-        self->unk8040 = (u32)codec;
-        self->unk8068 = 0;
-        return self->unk8064;
+        obj->unk8040 = (u32)codec;
+        obj->unk8068 = 0;
+        return obj->unk8064;
     }
     case 0xF0000001U:
         return 0x96B2;
@@ -225,8 +221,8 @@ extern "C" s32 func_00048124(void *selfp) {
             self->unk8064 = func_00047784(self, status);
             return self->unk8064;
         }
-        u32 tag = func_0001E000((s32)buf);
-        s32 size = func_0001E000((s32)(buf + 4));
+        u32 tag = func_0001E000((u8 *)buf);
+        s32 size = func_0001E000((u8 *)(buf + 4));
         if (tag == 0x54585858) {
             if (size <= 0x7FFF) {
                 buf = func_000564A0(self->base4, pos + 10, size, 0, &status);
@@ -402,10 +398,10 @@ extern "C" s32 func_0004870C(s32 self, s32 *out) {
     if (M2C_VFIELD(self, s32, 0x8040) == (s32)0xF0000000) {
         if (func_000562D0((MusicIoBuf8000 *)(self + 4)) == 0) {
             func_000475A0(self);
-            *out = func_00047C28(self);
+            *out = func_00047C28((struct Oma47C28 *)self);
             func_000475BC(self);
         } else {
-            *out = func_00047C28(self);
+            *out = func_00047C28((struct Oma47C28 *)self);
         }
     }
     return M2C_VFIELD(self, s32, 0x8058);

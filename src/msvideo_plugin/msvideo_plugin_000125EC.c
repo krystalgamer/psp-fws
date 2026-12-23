@@ -218,7 +218,7 @@ struct MvPlayer12994 {
 extern "C" s32 func_00012994(MvPlayer12994 *self) {
     S12994_Out out;
     S12994_In in;
-    if (func_0001FFF4(self->m40, &out.f2C) == 0) {
+    if (func_0001FFF4((struct O1FFF4 *)self->m40, (s32 *)&out.f2C) == 0) {
         s32 r = self->m76C->v9(&in);
         if (r == 0) {
             out.f8 = in.f0;

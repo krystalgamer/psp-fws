@@ -110,7 +110,7 @@ s32 func_00006038(void *arg0, s32 arg1) {
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        temp_v0 = func_0000618C(arg0, func_00001870(arg0));
+        temp_v0 = func_0000618C((struct SdObj_618C *)arg0, func_00001870(arg0));
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
             var_v1 = func_000067C8(arg0);
@@ -131,7 +131,7 @@ struct SdAuto60A0 {
 
 extern "C" void func_000060A0(s32 err, SdAuto60A0 *o, s32 job, s32 res) {
     void *j = o->unk18;
-    func_0000B084(j, job, 3);
+    func_0000B084((struct SdMgrB084 *)j, job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {
@@ -173,9 +173,8 @@ struct SdObj_618C {
     SdInner_618C *unk24;
 };
 
-extern "C" s32 func_0000618C(void *arg0, s32 mode) {
-    SdObj_618C *self = (SdObj_618C *) arg0;
-    SdInner_618C *p = self->unk24;
+extern "C" s32 func_0000618C(SdObj_618C *obj, s32 mode) {
+    SdInner_618C *p = obj->unk24;
     s32 r;
 
     if (!p->unk04) {
@@ -203,7 +202,7 @@ extern "C" s32 func_0000618C(void *arg0, s32 mode) {
             r = 0;
             break;
         default:
-            func_0000A570(self->unk14, 0x80103008, (s32) func_00001EC8);
+            func_0000A570(obj->unk14, 0x80103008, (s32) func_00001EC8);
             r = 0;
             break;
         }
@@ -410,7 +409,7 @@ s32 func_000069B0(SuPageCtx *arg0) {
     func_0000F76C((SuStateObj *)(arg0->pageMgr), 1);
     temp_a1 = (s32) arg0->unk54;
     var_v0 = func_00009668((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0((struct Sd4EB0Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -451,7 +450,7 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(msg);
-    func_0000CB64(o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
+    func_0000CB64((SuStateObj *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
     func_0000CAE4(3, 1);
     ((Str_00003AAC *) &sp)->~Str_00003AAC();
     return 0;
@@ -524,7 +523,7 @@ s32 func_00006CC4(void *self, s32 a, s32 b) {
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
-        func_0000CB64(o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
+        func_0000CB64((SuStateObj *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
     }
     ((Str_00003AAC *) &sp)->~Str_00003AAC();
     return 0;
@@ -538,7 +537,7 @@ s32 func_00006E94(void *self)
     s32 lim;
     void *p = obj_2->unk54;
 
-    n = func_00009A68(obj->unk28, (u8 *) p + 0x3C, ((SdSaveParam *)p)->unk60);
+    n = func_00009A68((struct Obj_9A68 *)obj->unk28, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -598,7 +597,7 @@ s32 func_00007034(void *self)
     void *p = obj_2->unk54;
     void *x;
 
-    n = func_00009784(obj->unk28, (u8 *) p + 0x3C, ((SdSaveParam *)p)->unk60);
+    n = func_00009784((struct Obj_9784 *)obj->unk28, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
     x = obj_2->unk24;
     if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
         n = func_00008E80(x);
@@ -673,7 +672,8 @@ s32 func_000072E4(SuStateObj *arg0) {
 }
 
 extern const float D_0001FC2C;
-extern "C" void func_000074A4(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+struct Sd74A4;
+extern "C" void func_000074A4(s32 arg0, struct Sd74A4 *o, s32 arg2, s32 arg3);
 
 s32 func_00007308(void *self, s32 a, s32 b) {
     Sd2738 *o = (Sd2738 *) self;
@@ -698,7 +698,7 @@ s32 func_00007308(void *self, s32 a, s32 b) {
     void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = (s32) Job_Start(0, (void (*)()) func_00007458, (s32) o, -1, -1, (s32 (*)(s32)) func_000074A4);
     func_0000AFC4(w, job);
-    func_0000B084(((SuPageCtx *)(o))->jobMgr, job, 2);
+    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)(o))->jobMgr, job, 2);
     return 0;
 }
 
@@ -744,11 +744,10 @@ struct Sd74A4 {
     s32 unk58;
 };
 
-extern "C" void func_000074A4(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    Sd74A4 *o = (Sd74A4 *)arg1;
+extern "C" void func_000074A4(s32 arg0, Sd74A4 *o, s32 arg2, s32 arg3) {
     void *root;
     void *j = o->unk18;
-    func_0000B084(j, arg2, 3);
+    func_0000B084((struct SdMgrB084 *)j, arg2, 3);
     if (o->unk51 != 0) {
         return;
     }

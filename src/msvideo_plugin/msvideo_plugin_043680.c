@@ -41,7 +41,7 @@ s32 func_00043750(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
@@ -129,7 +129,7 @@ void func_00043948(VideoStateObj *arg0) {
 
 void func_00043978(s32 arg0) {
     func_00049388((void *)arg0);
-    func_00043BC4(arg0 + 8);
+    func_00043BC4((struct O43BC4 *)(arg0 + 8));
     func_0005D9EC((VideoStateObj *)(arg0 + 0x24));
     func_0005DA1C((VideoStateObj *)(arg0 + 0x48));
     func_0005DA4C((VideoStateObj *)(arg0 + 0x6C));
@@ -161,7 +161,7 @@ s32 func_0005D9BC(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
@@ -173,7 +173,7 @@ s32 func_0005D9EC(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
@@ -185,7 +185,7 @@ s32 func_0005DA1C(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
@@ -197,7 +197,7 @@ s32 func_0005DA4C(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
@@ -209,7 +209,7 @@ s32 func_0005DA7C(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
@@ -221,13 +221,12 @@ s32 func_0005DAAC(VideoStateObj *arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005DADC(var_v0);
+        var_v0 = func_0005DADC((s32 *)var_v0);
     }
     return var_v0;
 }
 
-extern "C" s32 func_0005DADC(s32 arg0) {
-    s32 *p = (s32 *) arg0;
+extern "C" s32 func_0005DADC(s32 *p) {
     s32 *next;
     do {
         next = (s32 *) p[3];
@@ -247,8 +246,7 @@ struct E43BC4 { s32 w0; u8 p4[0x30]; };
 struct O43BC4 { u8 p0[0xC]; u32 n; s32 w10; E43BC4 *arr; };
 struct O43C68;
 extern "C" void func_00043C68(O43C68 *);
-extern "C" void func_00043BC4(s32 arg0) {
-    O43BC4 *o = (O43BC4 *) arg0;
+extern "C" void func_00043BC4(O43BC4 *o) {
     u32 i;
     for (i = 0; i < o->n; i++) {
         if (o->arr != 0 && o->arr[i].w0 != 0) {
@@ -408,7 +406,7 @@ extern "C" s32 func_0005DFFC(S5DFFC *s) {
     s32 v = s->w0C;
     for (i = 0; i < s->n10; i++) {
         if (func_0005CD48((s32) &s->w14, 1, (s32) &v, 0x3E8) != 0) {
-            func_0005DADC(s->w14);
+            func_0005DADC((s32 *)s->w14);
             s->w14 = 0;
             return 1;
         }
@@ -514,29 +512,28 @@ struct Moov5E278 {
 };
 extern "C" void func_0005E398(s32);
 
-extern "C" void func_0005E278(s32 arg0) {
-    Moov5E278 *self = (Moov5E278 *)arg0;
-    if (self == NULL || self->size == 0) {
+extern "C" void func_0005E278(Moov5E278 *obj) {
+    if (obj == NULL || obj->size == 0) {
         return;
     }
-    self->size = 8;
-    if (self->mvhd != 0) {
-        self->mvhd = 0x6C;
-        self->size = 0x74;
+    obj->size = 8;
+    if (obj->mvhd != 0) {
+        obj->mvhd = 0x6C;
+        obj->size = 0x74;
     }
-    for (u32 i = 0; i < self->count; i++) {
-        if (func_00042278((s32)self, i) != 0) {
-            func_0005E398(func_00042278((s32)self, i));
-            self->size += *(u32 *)func_00042278((s32)self, i);
+    for (u32 i = 0; i < obj->count; i++) {
+        if (func_00042278((s32)obj, i) != 0) {
+            func_0005E398(func_00042278((s32)obj, i));
+            obj->size += *(u32 *)func_00042278((s32)obj, i);
         }
     }
-    if (self->mvex != NULL) {
-        func_0003FB3C((s32 *)self->mvex);
-        self->size += *self->mvex;
+    if (obj->mvex != NULL) {
+        func_0003FB3C((s32 *)obj->mvex);
+        obj->size += *obj->mvex;
     }
-    if (self->udta != NULL) {
-        func_0005E964((Mp4UdtaBox *)((s32)self->udta));
-        self->size += *self->udta;
+    if (obj->udta != NULL) {
+        func_0005E964((Mp4UdtaBox *)((s32)obj->udta));
+        obj->size += *obj->udta;
     }
 }
 #else
@@ -655,7 +652,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E5BC);
 void func_0005E698(Mp4StblBox *arg0_) {
     func_0003EB88(arg0_);
     if (arg0_->stsdSize != 0) {
-        func_000446AC((u8 *)arg0_ + 8);
+        func_000446AC((struct Stsd446AC *)((u8 *)arg0_ + 8));
         arg0_->size = (s32) (arg0_->size + arg0_->stsdSize);
     }
 }
@@ -679,11 +676,10 @@ struct Stsd446AC {
     Track446AC *tracks;
 };
 
-extern "C" void func_000446AC(void *arg0) {
-    Stsd446AC *self = (Stsd446AC *)arg0;
-    self->size = 0x10;
-    for (u16 i = 0; i < self->count; i++) {
-        Track446AC *t = (Track446AC *)(i * sizeof(Track446AC) + (u32)self->tracks);
+extern "C" void func_000446AC(Stsd446AC *obj) {
+    obj->size = 0x10;
+    for (u16 i = 0; i < obj->count; i++) {
+        Track446AC *t = (Track446AC *)(i * sizeof(Track446AC) + (u32)obj->tracks);
         if (t->size == 0) {
             continue;
         }
@@ -707,7 +703,7 @@ extern "C" void func_000446AC(void *arg0) {
         if (t->m24 != NULL) {
             t->size += *t->m24;
         }
-        self->size += t->size;
+        obj->size += t->size;
     }
 }
 #else
@@ -761,7 +757,7 @@ void func_0005EA1C(u8 *a0) {
 void func_0005EA5C(Mp4DinfBox *arg0_) {
     arg0_->size = 8;
     if (arg0_->drefSize != 0) {
-        func_0005EAAC((u8 *)arg0_ + 8);
+        func_0005EAAC((struct O5EAAC *)((u8 *)arg0_ + 8));
         arg0_->size = (s32) (arg0_->size + arg0_->drefSize);
     }
 }
@@ -770,8 +766,7 @@ void func_0005EA5C(Mp4DinfBox *arg0_) {
 struct E5EAAC { s32 w0; u8 p4[0x10]; };
 struct O5EAAC { s32 w0; u8 p4[8]; u32 n; s32 w10; E5EAAC *arr; };
 extern "C" void func_0005EB40(s32 *a0);
-extern "C" void func_0005EAAC(s32 arg0) {
-    O5EAAC *o = (O5EAAC *) arg0;
+extern "C" void func_0005EAAC(O5EAAC *o) {
     u16 i;
     o->w0 = 0x10;
     for (i = 0; i < o->n; i++) {
@@ -805,8 +800,7 @@ struct C5EBB0 { s32 w0; u8 p4[0x30]; };
 struct S5EBB0 {
     s32 w0; u8 p4[0x18]; u32 n1C; u32 n20; u32 n24; A5EBB0 *a28; B5EBB0 *a2C; C5EBB0 *a30;
 };
-extern "C" void func_0005EBB0(void *arg0) {
-    S5EBB0 *s = (S5EBB0 *) arg0;
+extern "C" void func_0005EBB0(S5EBB0 *s) {
     u32 i;
     if (s != 0 && s->w0 != 0) {
         s->w0 = 0x20;

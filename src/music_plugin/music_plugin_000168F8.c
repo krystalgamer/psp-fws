@@ -87,45 +87,43 @@ struct Self168F8 {
     u8 f24[4];
 };
 
-extern "C" s32 func_000168F8(s32 arg0, s32 arg1_in, s32 arg2) {
-    Self168F8 *self = (Self168F8 *)arg0;
-    Obj168F8 *arg1 = (Obj168F8 *)arg1_in;
+extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
     if (arg1 == NULL) {
         return 0x80070057;
     }
 
-    MusicListIter it = ((MusicListIter (*)(void *, void *))func_0001744C)(self, arg1);
+    MusicListIter it = ((MusicListIter (*)(void *, void *))func_0001744C)(obj, arg1);
     MusicListIter end;
     end.node = 0;
     if (it.node != end.node) {
-        func_00018574((MusicList *)self, it);
-        func_000185DC((s32)self, (s32)&arg1);
+        func_00018574((MusicList *)obj, it);
+        func_000185DC((s32)obj, (s32)&arg1);
         if (arg2 == (s32)0x80040A06) {
-            u8 *v = func_000183F0((u8 *)&self->map, (s32 *)&arg1);
+            u8 *v = func_000183F0((u8 *)&obj->map, (s32 *)&arg1);
             arg2 = *(s32 *)(v + 0x34);
         } else {
-            func_00017B44((s32)self, (s32)arg1, arg2);
+            func_00017B44((s32)obj, (s32)arg1, arg2);
         }
         return arg2;
     }
 
-    if (self->f4 > self->f18) {
-        func_00016FB8((s32)self, 0);
+    if (obj->f4 > obj->f18) {
+        func_00016FB8((s32)obj, 0);
     }
     if (arg2 == (s32)0x80040A06) {
-        arg2 = func_00017104((s32)self, (s32)arg1);
+        arg2 = func_00017104((s32)obj, (struct Obj17104 *)arg1);
     }
 
     VMapVal168F8 val;
-    val.s04 = ((StrWrap168F8 (*)(void *, void *, s32))func_00017F9C)(self->f24, arg1->vC(2, 1, 0), self->f1C);
-    val.s10 = ((StrWrap168F8 (*)(void *, void *, s32))func_00017F9C)(self->f24, arg1->vC(2, 3, 0), self->f20);
-    func_000185DC((s32)self, (s32)&arg1);
-    self->map.Insert(VMapPair(arg1, val));
-    func_00017B44((s32)self, (s32)arg1, arg2);
+    val.s04 = ((StrWrap168F8 (*)(void *, void *, s32))func_00017F9C)(obj->f24, arg1->vC(2, 1, 0), obj->f1C);
+    val.s10 = ((StrWrap168F8 (*)(void *, void *, s32))func_00017F9C)(obj->f24, arg1->vC(2, 3, 0), obj->f20);
+    func_000185DC((s32)obj, (s32)&arg1);
+    obj->map.Insert(VMapPair(arg1, val));
+    func_00017B44((s32)obj, (s32)arg1, arg2);
     return arg2;
 }
 
 s32 func_00016CEC(s32 arg0, s32 arg1) {
-    return func_000168F8(arg0, arg1, 0x80040A06);
+    return func_000168F8((struct Self168F8 *)arg0, (struct Obj168F8 *)arg1, 0x80040A06);
 }
 #endif

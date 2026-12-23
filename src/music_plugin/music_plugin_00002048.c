@@ -1261,7 +1261,7 @@ extern "C" void func_00005894(paf::PhWidget * arg0, paf::PhTimer * arg1, int arg
 }
 
 void func_000058D8(s32 *arg0) {
-    func_00017104(D_00061E34, *arg0);
+    func_00017104(D_00061E34, (struct Obj17104 *)*arg0);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005900);
@@ -2397,8 +2397,8 @@ extern "C" s32 func_00008B9C(void) {
         ret = 0;
     }
     if (ret != 0) {
-        s32 x = func_00017104(D_00061E34, (s32) obj);
-        func_000168F8(D_00061E34, (s32) obj, x);
+        s32 x = func_00017104(D_00061E34, (struct Obj17104 *) obj);
+        func_000168F8((struct Self168F8 *)D_00061E34, (struct Obj168F8 *) obj, x);
     }
     if (flag != 0) {
         if (ret == (s32) 0x80040001) {
@@ -2929,12 +2929,11 @@ struct EventA42C {
 };
 
 extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    EventA42C *ev = (EventA42C *) arg1;
-    u32 lo = ev->f8 & 0xFF;
+    u32 lo = arg1->unk8 & 0xFF;
     if (lo == 3 || lo == 4) {
         D_00061E0C = 0;
     }
-    if ((ev->f8 >> 8) & 0x80) {
+    if ((arg1->unk8 >> 8) & 0x80) {
         if (D_00061E2C != 0) {
             if (lo == 0x52) {
                 func_0001C524((void *) D_00061E1C);
@@ -2949,7 +2948,7 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         D_00061E3C->HideDelete();
         D_00061E3C = 0;
     }
-    switch (ev->f8 & 0xFF) {
+    switch (arg1->unk8 & 0xFF) {
         case 0x07:
         case 0x50:
             func_0001C4E8((void *) D_00061E1C);
@@ -3155,7 +3154,7 @@ extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
         func_00011178();
     } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
-        func_0001C918((void *) D_00061E1C, 1);
+        func_0001C918((MusicMainObj *) D_00061E1C, 1);
         func_00011228(1);
         func_0001C7C4((void *) D_00061E1C, 0);
         func_00011290(0);
@@ -4705,7 +4704,7 @@ extern "C" s32 func_00010C84(void) {
     case 1:
         if (func_0001415C((s32) tr) == 0) {
             r = func_0001BE08(D_00061E1C, (s32) tr, &p, 0, 0, 1);
-            s32 idx = func_0001C370((void *) D_00061E1C);
+            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
@@ -4721,7 +4720,7 @@ extern "C" s32 func_00010C84(void) {
     case 2:
         if (func_000140FC(tr, D_00061E24) == 0) {
             r = func_0001BE08(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1);
-            s32 idx = func_0001C370((void *) D_00061E1C);
+            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
@@ -4779,7 +4778,7 @@ void func_00011130(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = func_0001C970(D_00061E1C) == 0;
-    func_0001C918(D_00061E1C, temp_s0);
+    func_0001C918((MusicMainObj *)D_00061E1C, temp_s0);
     func_00011228(temp_s0);
 }
 
@@ -4957,7 +4956,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
         return 0;
     }
     s32 prev20 = D_00061E20;
-    *(void **)&D_00061E20 = (void *)func_0001C370((void *) D_00061E1C);
+    *(void **)&D_00061E20 = (void *)func_0001C370((struct Obj1C1A0 *) D_00061E1C);
     D_00061E24 = p.f0;
     if (p.f8 != 5) {
         D_000613D8 = p.f8;

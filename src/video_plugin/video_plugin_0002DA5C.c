@@ -648,8 +648,7 @@ s32 func_0002EBC0(VideoStateObj *arg0, s32 * arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002EBD0(void *arg0, s32 *out) {
-    u32 *in = (u32 *)arg0;
+extern "C" s32 func_0002EBD0(u32 *in, s32 *out) {
     if ((*in & 0xFF00) >= 0xE000 && (*in & 0xFF00) <= 0xE800) {
         *out = 0x1B;
     } else if ((*in & 0xFF00) == 0xBD00 && (*in & 0xFF) < 8) {
@@ -681,7 +680,7 @@ struct StreamInfo_2EC84 {
     u8 *extra;
 };
 
-extern "C" s32 func_0002EBD0(void *, s32 *);
+extern "C" s32 func_0002EBD0(u32 *, s32 *);
 
 extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
     u8 *base = obj[0];
@@ -694,7 +693,7 @@ extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
     }
     func_0002E0F4((s32 *)out, p);
     s32 type;
-    if (func_0002EBD0(out, &type) != 0) {
+    if (func_0002EBD0((u32 *)out, &type) != 0) {
         return 6;
     }
     out->type = type;
@@ -815,7 +814,7 @@ s32 func_0002EFB8(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002EBD0(void *, s32 *);
+extern "C" s32 func_0002EBD0(u32 *, s32 *);
 
 struct Out2EFD8 {
     s32 id;
@@ -828,7 +827,7 @@ extern "C" s32 func_0002EFD8(void *a0, s32 idx, u8 *base, s32 baseOff, void *fp,
     func_0002E0F4((s32 *) out, entry);
     s32 type;
     s32 nread;
-    s32 r = func_0002EBD0(out, &type);
+    s32 r = func_0002EBD0((u32 *)out, &type);
     if (r != 0) {
         goto done;
     }
@@ -3338,16 +3337,8 @@ s32 func_00034170(s32 arg0) {
     return var_v0;
 }
 
-void func_000341D4(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00044D30, 0x1, 0x3);
-    a[0] = (s32)&D_00044D80;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-}
-
-void func_00034218(s32 a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)(a, b, (s32)&D_00044D30, 0x1, 0x3);
-    *(s32 *)a = (s32)&D_00044D80;
-    *(s32 *)(a + 0x20) = 0;
+Class_00044D80::Class_00044D80(s32 b) : Class_00042AE0(b, (s32)&D_00044D30, 1, 3) {
+    unk20 = 0;
 }
 
 extern "C" void func_0003425C(u8 *a) { s32 v = D_00045A78; *(s32 *)(a + 0x20) = v; func_00034080((s32)a, v); }
@@ -3540,22 +3531,7 @@ s32 func_00034610(s32 arg0) {
     return var_v0;
 }
 
-extern "C" void func_c42(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) __asm__("_ZN14Class_00042AE0C2Eiiii");
-
-extern "C" void func_00034674(s32 a0, s32 a1) {
-    char *self = (char *)a0;
-    func_c42(self, a1, (s32)&D_00044D98, 0, 3);
-    *(s32 *)self = (s32)&D_00044DF0;
-    func_00004D64((s32 *) (self + 0x20), 0);
-    *(s32 *)(self + 0x24) = 0;
-}
-
-extern "C" void func_000346C4(s32 a0, s32 a1) {
-    char *self = (char *)a0;
-    func_c42(self, a1, (s32)&D_00044D98, 0, 3);
-    *(s32 *)self = (s32)&D_00044DF0;
-    func_00004D64((s32 *) (self + 0x20), 0);
-    *(s32 *)(self + 0x24) = 0;
+Class_00044DF0::Class_00044DF0(s32 a1) : Class_00042AE0(a1, (s32)&D_00044D98, 0, 3), rc20(0), unk24(0) {
 }
 
 #if FW_VERSION == 100
@@ -3718,14 +3694,7 @@ s32 func_00034BB8(s32 arg0) {
     return var_v0;
 }
 
-void func_00034C1C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00044E08, 0x1, 0x4);
-    a[0] = (s32)&D_00044E20;
-}
-
-void func_00034C5C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00044E08, 0x1, 0x4);
-    a[0] = (s32)&D_00044E20;
+Class_00044E20::Class_00044E20(s32 arg1) : Class_00042AE0(arg1, (s32)&D_00044E08, 1, 4) {
 }
 
 void func_00034C9C(VideoStateObj *arg0) {

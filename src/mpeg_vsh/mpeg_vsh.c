@@ -54,10 +54,7 @@ INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B0C);
 #if FW_VERSION < 201
 extern const StreamTypeInfo D_00007A30[];
 
-s32 sceMpegFlushStream(void * _p0, void * _p1)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	MpegStream * stream = (MpegStream *)_p1;
+s32 sceMpegFlushStream(SceMpeg *mp, MpegStream *stream){
 	MpegSys *sys = mp->sys;
 	StreamEntry *e;
 	StreamEntry *pair;
@@ -109,9 +106,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFlushStream);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegFlushAllStream(void * _p0)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
+s32 sceMpegFlushAllStream(SceMpeg *mp){
 	MpegSys *sys = mp->sys;
 	int ret;
 	int i;
@@ -139,9 +134,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegUnRegistStream);
 #endif
 
 #if FW_VERSION < 201
-void * sceMpegRegistStream(void * _p0, s32 _p1, s32 _p2)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
+void * sceMpegRegistStream(SceMpeg *mp, s32 _p1, s32 _p2){
 	int type = (int)_p1;
 	int ch = (int)_p2;
 	MpegSys *sys = mp->sys;
@@ -322,11 +315,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegDelete);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegInitAu(void * _p0, s32 _p1, void * _p2)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	void * hEsBuf = (void *)_p1;
-	SceMpegAu * au = (SceMpegAu *)_p2;
+s32 sceMpegInitAu(SceMpeg *mp, void *hEsBuf, SceMpegAu *au){
 	int ret;
 
 	ret = func_00001FC8(mp);
@@ -447,10 +436,7 @@ void func_00001430(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegAvcDecodeMode(void * _p0, void * _p1)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	int * mode = (int *)_p1;
+s32 sceMpegAvcDecodeMode(SceMpeg *mp, int *mode){
 	VideoCtx *video = mp->sys->video;
 	int ret;
 
@@ -501,10 +487,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeGetDecodeSEI);
 #endif
 
 #if FW_VERSION < 150
-s32 sceMpegAvcDecodeDetail(void * _p0, void * _p1)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	int * detail = (int *)_p1;
+s32 sceMpegAvcDecodeDetail(SceMpeg *mp, int *detail){
 	MpegSys *sys;
 	int ret;
 
@@ -540,11 +523,8 @@ typedef struct AvcCscParam {
     void *bufs[8];
 } AvcCscParam;
 
-s32 sceMpegAvcDecode(void *_p0, void *_p1, s32 iFrameWidth, void *_ppBuffer, void *_piInit) {
-    SceMpeg *mp = (SceMpeg *)_p0;
-    SceMpegAu *au = (SceMpegAu *)_p1;
+s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffer, s32 *piInit){
     void **ppBuffer = (void **)_ppBuffer;
-    s32 *piInit = (s32 *)_piInit;
     MpegSys *sys;
     s32 ret;
     u8 *esBuf;
@@ -612,11 +592,8 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
 #endif
 
 #if FW_VERSION == 100
-s32 sceMpegAvcDecodeStop(void *_mp, s32 width, void *_bufs, void *_num)
-{
-	SceMpeg *mp = (SceMpeg *)_mp;
+s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 	void **bufs = (void **)_bufs;
-	int *num = (int *)_num;
 	MpegSys *sys;
 	VideoInfo *info;
 	Buf694 *buf694;
@@ -672,9 +649,7 @@ s32 sceMpegAvcDecodeDetail(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegAvcDecodeDetail2(s32 _p0, s32 _p1)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
+s32 sceMpegAvcDecodeDetail2(SceMpeg *mp, s32 _p1){
 	VideoCtx ** out = (VideoCtx **)_p1;
 	int ret;
 
@@ -759,10 +734,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001DE4);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegAtracDecode(void * _p0, void * _p1, void *pcm, s32 _p3)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	SceMpegAu * au = (SceMpegAu *)_p1;
+s32 sceMpegAtracDecode(SceMpeg *mp, SceMpegAu *au, void *pcm, s32 _p3){
 	int init = (int)_p3;
 	AudioCtx *actx;
 	int ret;
@@ -1271,8 +1243,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00003B90);
 #endif
 
 #if FW_VERSION == 100
-s32 sceMpegRingbufferAvailableSize(void *_rb) {
-    SceMpegRingbuffer *rb = (SceMpegRingbuffer *)_rb;
+s32 sceMpegRingbufferAvailableSize(SceMpegRingbuffer *rb){
     SceMpeg *mp = rb->mp;
     MpegSys *sys = mp->sys;
     s32 pos;
@@ -1485,11 +1456,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_5AC68A41);
 #endif
 
 #if FW_VERSION == 100
-s32 sceMpegGetPcmAu(void *_p0, void *_p1, void *_p2, void *_p3) {
-    SceMpeg *mp = (SceMpeg *)_p0;
-    MpegStream *stream = (MpegStream *)_p1;
-    SceMpegAu *au = (SceMpegAu *)_p2;
-    u32 *attrOut = (u32 *)_p3;
+s32 sceMpegGetPcmAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, u32 *attrOut){
     MpegSys *sys = mp->sys;
     SceMpegAuInfo auInfo;
     s32 count;
@@ -1579,11 +1546,7 @@ typedef struct AuInfoTyped {
     u32 unk24[2];
 } AuInfoTyped;
 
-s32 sceMpeg_D4DD6E75(void *_p0, void *_p1, void *_p2, void *_p3) {
-    SceMpeg *mp = (SceMpeg *)_p0;
-    MpegStream *stream = (MpegStream *)_p1;
-    SceMpegAu *au = (SceMpegAu *)_p2;
-    s32 *outPtr = (s32 *)_p3;
+s32 sceMpeg_D4DD6E75(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, s32 *outPtr){
     MpegSys *sys = mp->sys;
     AuInfoTyped auInfo;
     s32 count;
@@ -1736,10 +1699,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_C345DED2);
 #endif
 
 #if FW_VERSION == 100
-s32 sceMpegGetAtracAu(void *_p0, void *_p1, void *_p2, void *_p3) {
-    SceMpeg *mp = (SceMpeg *)_p0;
-    MpegStream *stream = (MpegStream *)_p1;
-    SceMpegAu *au = (SceMpegAu *)_p2;
+s32 sceMpegGetAtracAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, void *_p3){
     void **outPtr = (void **)_p3;
     MpegSys *sys = mp->sys;
     AuInfoTyped auInfo;
@@ -2205,9 +2165,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegMallocAvcEsBuf);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegFreeAvcEsBuf(void * _p0, s32 _p1)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
+s32 sceMpegFreeAvcEsBuf(SceMpeg *mp, s32 _p1){
 	int h = (int)_p1;
 	MpegSys *sys = mp->sys;
 	int ret;
@@ -2230,11 +2188,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFreeAvcEsBuf);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegQueryAtracEsSize(void *_p0, void *_p1, void *_p2)
-{
-	SceMpeg *mp = (SceMpeg *)_p0;
-	s32 *esSize = (s32 *)_p1;
-	s32 *outSize = (s32 *)_p2;
+s32 sceMpegQueryAtracEsSize(SceMpeg *mp, s32 *esSize, s32 *outSize){
 	MpegSys *sys = mp->sys;
 	int ret;
 
@@ -2334,11 +2288,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00005A40);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpegQueryPcmEsSize(void * _p0, void * _p1, void * _p2)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	int * esSize = (int *)_p1;
-	int * outSize = (int *)_p2;
+s32 sceMpegQueryPcmEsSize(SceMpeg *mp, int *esSize, int *outSize){
 	int ret;
 
 	ret = func_00001FC8(mp);
@@ -2355,11 +2305,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryPcmEsSize);
 #endif
 
 #if FW_VERSION < 201
-s32 sceMpeg_11CAB459(s32 _p0, s32 _p1, s32 _p2)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	int * a = (int *)_p1;
-	int * b = (int *)_p2;
+s32 sceMpeg_11CAB459(SceMpeg *mp, int *a, int *b){
 	int ret;
 
 	ret = func_00001FC8(mp);
@@ -2720,10 +2666,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_B27711A8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-s32 sceMpegChangeGetAvcAuMode(s32 _p0, s32 _p1, s32 _p2)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	MpegStream * stream = (MpegStream *)_p1;
+s32 sceMpegChangeGetAvcAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2){
 	int mode = (int)_p2;
 	MpegSys *sys = mp->sys;
 	int ret;
@@ -2773,10 +2716,7 @@ s32 sceMpegChangeGetAvcAuMode(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-s32 sceMpegChangeGetAuMode(void * _p0, void * _p1, s32 _p2)
-{
-	SceMpeg * mp = (SceMpeg *)_p0;
-	MpegStream * stream = (MpegStream *)_p1;
+s32 sceMpegChangeGetAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2){
 	int mode = (int)_p2;
 	MpegSys *sys = mp->sys;
 	int ret;
