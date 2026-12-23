@@ -673,35 +673,35 @@ extern "C" s32 func_0000299C(Obj299C *self) {
                 if (hasA != 0) {
                     if (evA.type == 2) {
                         if (evA.sub == 0) {
-                            func_0001CDA0((s32)self->f14, 2);
+                            func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 2);
                             self->f40 = 0;
                         } else if (evA.sub == 1) {
                             func_0001CE70((s32)self->f14);
                             self->f40 = 0;
                         } else if (self->f40 != 2 && self->f40 != 0) {
-                            func_0001CDA0((s32)self->f14, 2);
+                            func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 2);
                         }
                     } else if (evA.type == 1) {
                         if (evA.sub == 2 || evA.sub == 5) {
                             if (self->f14->fF0 != -1 && self->f14->fF0 != 0) {
-                                func_0001CDA0((s32)self->f14, 0);
+                                func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0);
                             }
                             self->f40 = 0;
                         } else if (evA.sub == 3 || evA.sub == 4) {
-                            func_0001CDA0((s32)self->f14, 0);
+                            func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0);
                             self->f40 = 0;
                         } else if (self->f40 == 4 || self->f40 == 0xB) {
-                            func_0001CDA0((s32)self->f14, 0);
+                            func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0);
                         } else if (self->f40 == 1) {
                             if (self->f14->fF0 != -1 && self->f14->fF0 != 0) {
-                                func_0001CDA0((s32)self->f14, 0);
+                                func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0);
                             }
                         }
                     }
                 }
                 if (hasB != 0 && evB.f00 == 0 && self->f38 != 0) {
                     self->f38 = 0;
-                    func_0001CDA0((s32)self->f14, -1);
+                    func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), -1);
                 }
                 if (self->f14->f10 != 0 && self->f14->f70 == 6) {
                     if ((u32)(evType - 0x10) >= 3 && (u32)(evType - 0x20) >= 3) {
@@ -709,7 +709,7 @@ extern "C" s32 func_0000299C(Obj299C *self) {
                     }
                 }
                 if (needUpdate != 0) {
-                    func_0001CDA0((s32)self->f14, -1);
+                    func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), -1);
                 }
             }
             if (clearState != 0) {
@@ -837,7 +837,7 @@ extern "C" void func_00003798(Obj464C *self) {
     if (self->p8 != 0) {
         if (self->p8->vC(1, 0, 0, 0, self->param454) == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0(self->p14, 0);
+                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0);
             }
             self->state40 = 0xB;
             func_00004858((MsvPlayerCtrl *) self);
@@ -900,7 +900,7 @@ extern "C" void func_00003948(s32 self_) {
     if (self->p8 != 0) {
         if (self->p8->vC(1, pos, 0, 0, self->param454) == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0(self->p14, 0);
+                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0);
             }
             self->state40 = 0xB;
             func_00004858((MsvPlayerCtrl *) self);
@@ -1022,7 +1022,7 @@ extern "C" void func_00003194(s32 self_i) {
     }
     if ((*self->f8)->v2C(self->f8, 2, 1) == 0) {
         if (self->f20 != 0 && self->f14 != 0) {
-            func_0001CDA0((s32)self->f14, 0);
+            func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0);
         }
         self->f40 = 1;
     }
@@ -1038,7 +1038,7 @@ extern "C" void func_00003238(s32 self_) {
         self->w30 = 0;
     }
     if (self->p8->v74(0) == 0) {
-        if (self->p14 != 0) func_0001CDA0(self->p14, 2);
+        if (self->p14 != 0) func_0001CDA0((struct Obj1CDA0 *)(self->p14), 2);
         self->state40 = 2;
     }
     self->p8->vB0();
@@ -1131,7 +1131,7 @@ s32 func_00003EFC(s32 self_i) {
         }
         if (self->w8->v70(0) == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0((s32) self->p14, 1);
+                func_0001CDA0((struct Obj1CDA0 *)((s32) self->p14), 1);
             }
             self->w40 = 3;
         }
@@ -1197,13 +1197,12 @@ struct Obj4208 {
     s32 m40;
 };
 
-extern "C" void func_00004208(s32 arg0, s32 arg1) {
-    Obj4208 *self = (Obj4208 *)arg0;
+extern "C" void func_00004208(Obj4208 *obj, s32 arg1) {
     (void)arg1;
-    if (self->m8 != 0) {
-        self->m8->vAC();
+    if (obj->m8 != 0) {
+        obj->m8->vAC();
         s32 mode, speed;
-        if (self->m8->v80(&mode, &speed) == 0) {
+        if (obj->m8->v80(&mode, &speed) == 0) {
             bool valid = true;
             switch (mode) {
             case -3:
@@ -1222,8 +1221,8 @@ extern "C" void func_00004208(s32 arg0, s32 arg1) {
                 break;
             }
             if (valid) {
-                if (self->m8->v7C(-3, speed) == 0) {
-                    if (self->m14 != 0) {
+                if (obj->m8->v7C(-3, speed) == 0) {
+                    if (obj->m14 != 0) {
                         s32 p5, p17;
                         switch (speed) {
                         case 2:
@@ -1240,17 +1239,17 @@ extern "C" void func_00004208(s32 arg0, s32 arg1) {
                             p5 = 6;
                             break;
                         }
-                        if (self->m14 != 0) {
-                            func_0001CDA0(self->m14, p5);
+                        if (obj->m14 != 0) {
+                            func_0001CDA0((struct Obj1CDA0 *)(obj->m14), p5);
                         }
-                        self->m40 = 8;
-                        func_0000412C((char *)self, p17);
+                        obj->m40 = 8;
+                        func_0000412C((char *)obj, p17);
                     }
                 }
-                self->m1C = (mode == 0) ? 2 : 0;
+                obj->m1C = (mode == 0) ? 2 : 0;
             }
         }
-        self->m8->vB0();
+        obj->m8->vB0();
     }
 }
 #else
@@ -1285,7 +1284,7 @@ struct S_3684 {
     u8 pad48[0x4D - 0x48];
     u8 b4D;
 };
-extern "C" void func_000044D4(s32, s32);
+extern "C" void func_000044D4(Obj4208 *, s32);
 s32 func_00003684(s32 self_i) {
     S_3684 *self = (S_3684 *) self_i;
     if (self->w38 == 1 && self->b4D != 0) {
@@ -1315,14 +1314,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004370);
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_000044D4(s32 a0, s32 a1);
+extern "C" void func_000044D4(Obj4208 *obj, s32 a1);
 extern "C" void func_00004440(s32 *a0, s32 a1);
 void func_00004440(s32 *a0, s32 a1) {
     void ***o = (void ***)a0[2];
     if (__builtin_expect(o != 0, 0)) {
         register void **vt __asm__("$3") = *o; /* stand-in */
         ((void (*)(void *))vt[0xAC / 4])(o);
-        func_000044D4((s32)a0, a1);
+        func_000044D4((Obj4208 *)a0, a1);
         void ***o2 = (void ***)a0[2];
         void **vt2 = *o2;
         ((void (*)(void *))vt2[0xB0 / 4])(o2);
@@ -1333,12 +1332,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004440);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000044D4(s32 arg0, s32 arg1) {
-    Obj4208 *self = (Obj4208 *)arg0;
+extern "C" void func_000044D4(Obj4208 *obj, s32 arg1) {
     (void)arg1;
-    if (self->m8 != 0) {
+    if (obj->m8 != 0) {
         s32 mode, speed;
-        if (self->m8->v80(&mode, &speed) == 0) {
+        if (obj->m8->v80(&mode, &speed) == 0) {
             bool valid = true;
             switch (mode) {
             case 3:
@@ -1355,7 +1353,7 @@ extern "C" void func_000044D4(s32 arg0, s32 arg1) {
                 valid = false;
                 break;
             }
-            if (valid && self->m8->v7C(3, speed) == 0) {
+            if (valid && obj->m8->v7C(3, speed) == 0) {
                 s32 p5, p17;
                 switch (speed) {
                 case 2:
@@ -1372,11 +1370,11 @@ extern "C" void func_000044D4(s32 arg0, s32 arg1) {
                     p5 = 3;
                     break;
                 }
-                if (self->m14 != 0) {
-                    func_0001CDA0(self->m14, p5);
+                if (obj->m14 != 0) {
+                    func_0001CDA0((struct Obj1CDA0 *)(obj->m14), p5);
                 }
-                self->m40 = 7;
-                func_0000412C((char *)self, p17);
+                obj->m40 = 7;
+                func_0000412C((char *)obj, p17);
             }
         }
     }
@@ -1415,7 +1413,7 @@ extern "C" void func_0000464C(s32 self_) {
     if (self->p8 != 0) {
         if (self->p8->vC(1, 0, 0, 2, self->param454) == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0(self->p14, 9);
+                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 9);
             }
             self->state40 = 4;
             func_00004858((MsvPlayerCtrl *) self);
@@ -1430,7 +1428,7 @@ extern "C" s32 func_00004720(s32 self_, s32 a1, s32 a2) {
         r = self->p8->v10(0, a1, 0, 2, self->param454);
         if (r == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0(self->p14, 0xC);
+                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0xC);
             }
             self->w47C = a2;
             self->state40 = 4;
@@ -1452,7 +1450,7 @@ extern "C" s32 func_0000480C(s32 self_, s32 a1_, s32 a2) {
         s32 r = self->p8->v5C(1, a1, 0, 2, self->param454);
         if (r == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0(self->p14, 0xC);
+                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0xC);
             }
             self->w47C = a2;
             self->state40 = 4;
@@ -1507,7 +1505,7 @@ extern "C" void func_00003C18(S3C18 *self) {
     if (self->f8 != 0) {
         if ((*self->f8)->v1C(self->f8, 1) == 0) {
             if (self->f14 != 0) {
-                func_0001CDA0((s32)self->f14, 0xB);
+                func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0xB);
             }
             self->f40 = 5;
         }
@@ -1568,7 +1566,7 @@ void func_00003D44(MsvPlayerCtrl *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            func_0001CDA0(temp_v0, 0xA);
+            func_0001CDA0((struct Obj1CDA0 *)(temp_v0), 0xA);
         }
         arg0->unk40 = 6;
     }

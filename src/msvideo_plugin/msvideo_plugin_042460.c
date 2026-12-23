@@ -815,8 +815,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043850);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00035B14(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+s32 func_00035B14(VideoStateObj *obj) {
     s32 var_v0;
 
     if ((u32) (obj->unkCC - 1) < 0xFU) {
@@ -825,13 +824,13 @@ s32 func_00035B14(s32 arg0) {
     if (obj->unk98 == 0) {
         var_v0 = obj->unk00;
     } else {
-        func_0005EBB0(arg0 + 0x98);
+        func_0005EBB0((struct S5EBB0 *)((u8 *)obj + 0x98));
         var_v0 = obj->unk00;
     }
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0005E278(arg0);
+        var_v0 = func_0005E278((struct Moov5E278 *)obj);
     }
     return var_v0;
 }
@@ -876,7 +875,7 @@ void func_0004396C(struct Unk_func_0004396C_0 *arg0) {
     if (arg0->unkA0 == 0) {
 
     } else {
-        func_0005EBB0(&arg0->unkA0);
+        func_0005EBB0((struct S5EBB0 *)&arg0->unkA0);
     }
 }
 #endif
@@ -4410,7 +4409,8 @@ struct Stbl498A4 {
 struct O4B7F4;
 
 extern "C" {
-s32 func_0004B6EC(char *, u32, s32);
+struct S4B6EC;
+s32 func_0004B6EC(struct S4B6EC *, u32, s32);
 s32 func_0004B7F4(O4B7F4 *, u32, u32, s32);
 s32 func_0004B91C(O4B7F4 *, u32, u32, s32);
 }
@@ -4498,7 +4498,7 @@ extern "C" s32 func_000498A4(s32 self_in, s32 count_in, s32 dur_in, s32 off_in, 
     }
     if (self->stszType == 0x7374737A) {
         for (sum = 0; sum < count; sum++) {
-            if (func_0004B6EC((char *)&self->stszSize, self->fA0, (s32)size) != 0) {
+            if (func_0004B6EC((struct S4B6EC *)&self->stszSize, self->fA0, (s32)size) != 0) {
                 return 1;
             }
         }
@@ -4676,23 +4676,22 @@ struct Obj4A140 {
 };
 extern "C" s32 func_0004B068(s32, u32, u32 *, u32 *);
 
-extern "C" s32 func_0004A140(s32 arg0) {
-    Obj4A140 *self = (Obj4A140 *)arg0;
-    if (self == NULL || self->m108 == NULL) {
+extern "C" s32 func_0004A140(Obj4A140 *obj) {
+    if (obj == NULL || obj->m108 == NULL) {
         return 7;
     }
-    Sub4A140 *sub = self->m108;
+    Sub4A140 *sub = obj->m108;
     u32 diff = sub->m30->m0C - sub->m20;
     u32 count = 1;
     if (diff == 0) {
         u32 sp0, sp4;
-        if (sub->m14 == sub->m00 + self->mA0) {
+        if (sub->m14 == sub->m00 + obj->mA0) {
             count = sub->m20;
         } else {
-            func_0004B068((s32)self, sub->m14, &sp0, &sp4);
+            func_0004B068((s32)obj, sub->m14, &sp0, &sp4);
             count = 0;
-            for (u32 i = 0; i < self->m108->m20; i++) {
-                func_0005CFDC(self->m108->m1C, i, 0, (s32)&sp4);
+            for (u32 i = 0; i < obj->m108->m20; i++) {
+                func_0005CFDC(obj->m108->m1C, i, 0, (s32)&sp4);
                 if (sp4 >= sp0) {
                     count = i;
                     break;
@@ -4708,7 +4707,7 @@ extern "C" s32 func_0004A140(s32 arg0) {
         }
     }
     for (u32 i = 0; i < count; i++) {
-        s32 r = func_0003BB74((s32)self);
+        s32 r = func_0003BB74((s32)obj);
         if (r != 0) {
             return r;
         }
@@ -5391,8 +5390,7 @@ struct S4B6EC { u8 p0[0xC]; s32 w0C; u32 n10; s32 w14; };
 extern "C" s32 func_0005DF48(S4B6EC *, s32);
 extern "C" s32 func_0005DFFC(S4B6EC *);
 
-extern "C" s32 func_0004B6EC(char *arg0, u32 a1, s32 a2) {
-    S4B6EC *s = (S4B6EC *) arg0;
+extern "C" s32 func_0004B6EC(S4B6EC *s, u32 a1, s32 a2) {
     s32 ret = 0x500F;
     u32 n;
     s32 w;
@@ -5847,19 +5845,18 @@ struct MsvObj4BFF4 {
     MsvSub4BFF4 *sub;
 };
 
-s32 func_0004BFF4(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    MsvObj4BFF4 *self = (MsvObj4BFF4 *) arg0;
-    if (self->sub == 0) {
+s32 func_0004BFF4(MsvObj4BFF4 *obj, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (obj->sub == 0) {
         return 7;
     }
-    if (arg1 < self->sub->limit) {
+    if (arg1 < obj->sub->limit) {
         return 0x2009;
     }
-    s32 r = func_0004BE54(arg0, arg1, arg4);
+    s32 r = func_0004BE54((s32) obj, arg1, arg4);
     if (r != 0) {
         return r;
     }
-    return func_0004C088(arg0, arg1, (s32 *) arg2, arg3);
+    return func_0004C088((s32) obj, arg1, (s32 *) arg2, arg3);
 }
 #endif
 
@@ -6168,7 +6165,7 @@ extern "C" s32 func_0004CD8C(Obj4CD8C *self, u32 sample, s32 dir, u32 *outSample
         }
     }
     u32 t0, dur, isSync, t1;
-    s32 r = func_0004BFF4((s32) self, sample, (s32) &t0, (s32) &dur, 1);
+    s32 r = func_0004BFF4((struct MsvObj4BFF4 *) self, sample, (s32) &t0, (s32) &dur, 1);
     if (r != 0) {
         return r;
     }
@@ -6371,7 +6368,7 @@ extern "C" s32 func_0003E96C(char *a0, u32 a1) {
         u32 t = *(u32 *)(o + 0);
         r = 0x2002;
         if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xA0)) {
-            func_0004B6EC(a0 + 0x90, a1 - t, junk);
+            func_0004B6EC((struct S4B6EC *)(a0 + 0x90), a1 - t, junk);
             r = 0;
         }
     }
@@ -6947,7 +6944,7 @@ void func_0003F928(VideoStateObj *arg0, s32 arg1) {
     if (arg0->unk08 == 0) {
 
     } else {
-        func_0003F988((s32) (((u8 *)arg0) + 8), arg1);
+        func_0003F988((struct O3F988 *) (((u8 *)arg0) + 8), arg1);
     }
 }
 

@@ -12,7 +12,7 @@
 s32 func_00011C20(MsvCoreState *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_0001FFF4((s32) ((u8 *)arg0 + 0x40), (s32) &arg0->unk9E0);
+    temp_v0 = func_0001FFF4((struct O1FFF4 *) ((u8 *)arg0 + 0x40), (s32 *) &arg0->unk9E0);
     if (arg1 != 0) {
         (*(void **)(arg1)) = (void *) arg0->unk9E0;
     }
@@ -36,7 +36,7 @@ extern "C" s32 func_00011C68(s32 a0, s32 a1) {
     void **temp_v0_2;
 
     temp_s0 = a0 + 0x40;
-    func_0001FFF4(temp_s0, a0 + 0x9E4);
+    func_0001FFF4((struct O1FFF4 *)temp_s0, (s32 *)(a0 + 0x9E4));
     temp_v1 = ((MsvCoreState *)arg0)->unk9E0;
     temp_a2 = ((MsvCoreState *)arg0)->unk9E4;
     if (temp_v1 > temp_a2) {
@@ -224,13 +224,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013EB0);
 s32 func_00011F58(O11F58 *o, I11F58 *out) {
     if (out == 0) return 1;
     *(B28 *)out = o->x7BC;
-    return func_0001FFF4((s32)o->x40, (s32)out->x24);
+    return func_0001FFF4((struct O1FFF4 *)o->x40, (s32 *)out->x24);
 }
 
 s32 func_00016574(s32 arg0, s32 arg1) {
     register s32 r __asm__("$3") = 1; /* stand-in */
     if (__builtin_expect(arg1 != 0, 1)) {
-        r = func_0001FFF4(arg0 + 0x40, arg1);
+        r = func_0001FFF4((struct O1FFF4 *)(arg0 + 0x40), (s32 *)arg1);
     }
     return r;
 }

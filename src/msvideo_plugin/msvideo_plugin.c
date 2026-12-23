@@ -1124,7 +1124,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000F10);
 
 #if FW_VERSION == 100
 void func_00000E5C(s32 arg0) {
-    func_00000FA8(arg0);
+    func_00000FA8((struct Wgt_0FA8 *)arg0);
 }
 #elif FW_VERSION < 201
 void func_00000E5C(void) {
@@ -1349,8 +1349,7 @@ struct Wgt_0FA8 {
     virtual void v32();
     virtual s32 SetStyle(s32, s32, const vec4&);
 };
-void func_00000FA8(s32 arg0) {
-    Wgt_0FA8 *w = (Wgt_0FA8 *)arg0;
+void func_00000FA8(Wgt_0FA8 *w) {
     if (__builtin_expect(w != 0, 1)) {
         w->SetStyle(2, 0xF, 0xFF);
         w->SetStyle(0xA, 0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));

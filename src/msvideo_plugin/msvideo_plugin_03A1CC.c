@@ -120,30 +120,29 @@ extern "C" void func_0002D8C0(Outer2D26C *);
 extern "C" void *func_00041908(s32);
 extern "C" s32 func_0002D440(Outer2D26C *, s32, s32, s32 *);
 
-extern "C" s32 func_0002D26C(s32 arg0) {
-    Outer2D26C *self = (Outer2D26C *) arg0;
-    if (self->p->f0 == 0) {
+extern "C" s32 func_0002D26C(Outer2D26C *obj) {
+    if (obj->p->f0 == 0) {
         return 0x2003;
     }
-    if (self->p->fE4 != 0) {
-        func_0002D800(self);
+    if (obj->p->fE4 != 0) {
+        func_0002D800(obj);
     }
-    self->p->fE4 = func_00041908(8);
-    if (self->p->fE4 == 0) {
+    obj->p->fE4 = func_00041908(8);
+    if (obj->p->fE4 == 0) {
         return 1;
     }
-    if (self->p->fFC != 0) {
-        func_0002D8C0(self);
+    if (obj->p->fFC != 0) {
+        func_0002D8C0(obj);
     }
-    self->p->fFC = (SFC_2D26C *) func_00041908(0xC);
-    if (self->p->fFC == 0) {
+    obj->p->fFC = (SFC_2D26C *) func_00041908(0xC);
+    if (obj->p->fFC == 0) {
         return 1;
     }
-    self->p->fFC->f8 = 0;
-    self->p->fFC->f0 = 1;
-    self->p->fFC->f4 = 0;
-    for (u32 i = 0; i < self->p->count; i++) {
-        Sub2D26C *sub = (Sub2D26C *) func_00042278((s32) self->p, i);
+    obj->p->fFC->f8 = 0;
+    obj->p->fFC->f0 = 1;
+    obj->p->fFC->f4 = 0;
+    for (u32 i = 0; i < obj->p->count; i++) {
+        Sub2D26C *sub = (Sub2D26C *) func_00042278((s32) obj->p, i);
         if (sub != 0) {
             sub->f290 = (S290_2D26C *) func_00041908(0x10);
             if (sub->f290 == 0) {
@@ -162,7 +161,7 @@ extern "C" s32 func_0002D26C(s32 arg0) {
         }
     }
     s32 tmp[4];
-    s32 r = func_0002D440(self, 0, self->p->f24, tmp);
+    s32 r = func_0002D440(obj, 0, obj->p->f24, tmp);
     if (r != 0) {
         return r;
     }
