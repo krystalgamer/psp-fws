@@ -1026,7 +1026,7 @@ void func_000034C0(void);
 #ifdef __cplusplus
 s32 func_000035CC(OskWidget *w, s32 key, void *arg);
 #endif
-void func_000035EC(void *w);
+void func_000035EC(OskWidget *w);
 void func_0000382C(void);
 void func_00003AFC(paf::PhWidget *w);
 void func_00003BAC(OskWidget *w);
@@ -1073,10 +1073,10 @@ s32 func_00005684(OskEdit *o, s32 mode);
 #endif
 void func_000057A8(OskRepeat *r);
 #ifdef __cplusplus
-void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, OskRepeat *r);
 #endif
 #ifdef __cplusplus
-void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, OskRepeat *r);
 #endif
 void func_000058A0(void);
 void func_000059A4(s32 arg0, s32 arg1);
@@ -1088,9 +1088,9 @@ s32 func_00005BA4(OskWidget *w, s32 key, void *arg);
 void func_00005E8C(void);
 s32 func_0000601C(struct Unk_func_0000601C_0 *arg0, s32 arg1);
 M2C_UNK func_00006134(...);
-void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00006318(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o);
 void func_00006344(void);
-void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00006384(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o);
 #if FW_VERSION == 100
 void func_000063F0(OskInputBox *arg0);
 #endif
@@ -1290,7 +1290,7 @@ s32 func_0000DEBC(s32);
 s32 func_0000DF5C(s32);
 s32 func_0000DF88(s32);
 void func_0000E0B0(void);
-const char *func_0000E0B8(const char *s);
+const char *func_0000E0B8(const u8 *s);
 s32 func_0000E41C(OskInputBox *arg0);
 s32 func_0000E424(OskInputBox *arg0);
 void func_0000E42C(OskInputBox *arg0, OskQuad *arg1);

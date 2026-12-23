@@ -63,7 +63,7 @@ int sceKernelDelayThread(unsigned int delay);
 int sceKernelWaitThreadEnd(int thid, unsigned int *timeout);
 int sceKernelDeleteThread(int thid);
 int sceKernelExitThread(int status);
-static int func_00054C94(unsigned int args, void *argp);
+static int func_00054C94(unsigned int args, SceWaveMain *m);
 
 static __inline__ void wclr(void *dst, int n)
 {
@@ -117,7 +117,7 @@ static int func_0004ACF0(char *buf);
 static int func_00054F94(short *dst, unsigned char *vag, int *hist1, int *hist2);
 static void func_0004B00C(int ch, void *buf);
 static void func_0004B2A8(int ch, void *buf);
-static void func_0004B7C0(int ch, char *dst, void *src);
+static void func_0004B7C0(int ch, short *out, short *src);
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 
@@ -335,9 +335,8 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_ui_libwave", D_00060438);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_libwave", func_00054BF0);
 
-static int func_00054C94(unsigned int args, void *argp)
+static int func_00054C94(unsigned int args, SceWaveMain *m)
 {
-	SceWaveMain *m = (SceWaveMain *)argp;
 	int i = 0;
 	int j;
 
@@ -600,10 +599,8 @@ static void func_0004B2A8(int ch, void *dst)
 	}
 }
 
-static void func_0004B7C0(int ch, char *out_, void *src_)
+static void func_0004B7C0(int ch, short *out, short *src)
 {
-	short *out = (short *)out_;
-	short *src = (short *)src_;
 	int i;
 	int l, r, x;
 

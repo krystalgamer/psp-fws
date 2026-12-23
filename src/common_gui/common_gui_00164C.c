@@ -300,8 +300,7 @@ void vsh::ContentInfo::DeleteMotion(float t1, float t2) {
     }
 }
 
-void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
-    vsh::ContentInfo *info = (vsh::ContentInfo *) arg;
+void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, vsh::ContentInfo *info) {
     paf::PhWidget *icon;
 
     icon = info->unk10;

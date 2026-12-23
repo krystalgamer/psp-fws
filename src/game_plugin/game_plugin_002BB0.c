@@ -851,9 +851,8 @@ void func_00004638(void) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000465C(void *arg)
+s32 func_0000465C(GameDelReq *req)
 {
-    GameDelReq *req = (GameDelReq *) arg;
     vsh::PowerLock lock;
     s32 r;
 

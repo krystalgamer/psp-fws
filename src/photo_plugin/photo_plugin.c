@@ -1386,7 +1386,7 @@ void func_0000215C(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_000182F8((PhotoObj *)D_00031B40);
+        func_000182F8(D_00031B40);
     }
 }
 
@@ -1433,7 +1433,7 @@ void func_000022C8(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017AD4((PhotoObj *) D_00031B40, 0);
+            func_00017AD4(D_00031B40, 0);
         }
     }
 }
@@ -1443,7 +1443,7 @@ void func_00002314(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017AD4((PhotoObj *) D_00031B40, 1);
+            func_00017AD4(D_00031B40, 1);
         }
     }
 }
@@ -1453,7 +1453,7 @@ void func_00002360(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017ECC((s32) D_00031B40, 0);
+            func_00017ECC(D_00031B40, 0);
         }
     }
 }
@@ -1463,7 +1463,7 @@ void func_000023AC(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017ECC((s32) D_00031B40, 1);
+            func_00017ECC(D_00031B40, 1);
         }
     }
 }
@@ -1473,7 +1473,7 @@ void func_000023F8(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017ECC((s32) D_00031B40, 2);
+            func_00017ECC(D_00031B40, 2);
         }
     }
 }
@@ -1483,7 +1483,7 @@ void func_00002444(s32 arg0, PhotoObj *arg1) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_00017ECC((s32) D_00031B40, 3);
+            func_00017ECC(D_00031B40, 3);
         }
     }
 }
@@ -1614,17 +1614,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
 #endif
 
 void func_00002914(void * arg0, PhotoObj *arg1) {
-    void *p = (void *)D_00031DE0;
+    s32 p = D_00031DE0;
 
-    if (p != NULL) {
-        func_00021B78((s32)p, arg1->unk0C);
+    if (__builtin_expect(p != 0, 1)) {
+        func_00021B78(p, arg1->unk0C);
     }
 }
 
 void func_00002940(void * arg0, PhotoObj *arg1) {
-    void *p = (void *)D_00031DE0;
+    s32 p = D_00031DE0;
 
-    if (p != NULL) {
+    if (__builtin_expect(p != 0, 1)) {
         func_00021E58((PhListModel *)p, arg1->unk0C);
     }
 }
@@ -1679,7 +1679,7 @@ void func_0000293C(s32 close) {
     if (close) {
         D_00031B30->PageClose(D_00021DD0);
         if (D_00031B40 != NULL) {
-            func_0001B7B4((s32) D_00031B40);
+            func_0001B7B4(D_00031B40);
         }
     } else {
         if (D_00031B40 != NULL) {

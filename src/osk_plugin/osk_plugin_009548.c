@@ -430,8 +430,7 @@ void func_00009C14(void) {
 }
 
 #if FW_VERSION == 100
-const char *func_0000E0B8(const char *s_) {
-    const u8 *s = (const u8 *) s_;
+const char *func_0000E0B8(const u8 *s) {
     const u8 *ret;
     if (*s == 0) {
         ret = s;

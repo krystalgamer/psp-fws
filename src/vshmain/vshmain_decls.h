@@ -10,6 +10,8 @@
 #define PM_DTOR_OUTOFLINE 1
 #include "vsh_pagemanager.h"
 #pragma interface
+struct VmTexSet;
+
 extern "C" {
 #endif
 
@@ -2646,9 +2648,9 @@ void func_00009D4C(void);
 void func_00009D54(s32 arg0);
 void func_00009D74(void);
 #if FW_VERSION == 100
-void func_0000A0A8(s32);
+void func_0000A0A8(Unk_D_0003089C *m_);
 #else
-s32 func_0000A0A8(s32);
+s32 func_0000A0A8(Unk_D_0003089C *m_);
 #endif
 s32 func_0000A620(Unk_D_0003089C *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
@@ -2669,7 +2671,7 @@ s32 func_0000B0F0(s32 arg0);
 void func_0000B150(Unk_D_0003089C *arg0, s32 arg1);
 void func_0000B1BC(s32 arg0);
 #ifdef __cplusplus
-void func_0000B22C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000B22C(paf::PhXmBar *bar, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_0000B47C(Unk_D_0003089C *m);
 void func_0000B560(Unk_D_0003089C *m);
@@ -3125,7 +3127,7 @@ s32 func_000230FC(void);
 s32 func_00023260(void);
 s32 func_00023394(void);
 s32 func_000233B8(s32 n);
-s32 func_000233F4(s32, s32, s32, s32);
+s32 func_000233F4(s32, s32, s32, const u8 *src);
 s32 func_00023660(void);
 #ifdef __cplusplus
 void func_00023688(const char *path, paf::Image *img);

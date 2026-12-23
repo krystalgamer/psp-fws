@@ -73,7 +73,7 @@ static int func_00054F94(short *dst, unsigned char *src, int *h1, int *h2);
 static void func_0004A834(int ch, void *dst);
 static void func_0004AAE0(int ch, void *dst);
 static void func_0004B7C0(int ch, short *out, short *src);
-static int func_00054C94(unsigned int args, void *argp);
+static int func_00054C94(unsigned int args, SceWaveMain *m);
 
 
 
@@ -381,9 +381,8 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_ui_271_libwave", D_00060438);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_271_libwave", func_00054BF0);
 
-static int func_00054C94(unsigned int args, void *argp)
+static int func_00054C94(unsigned int args, SceWaveMain *m)
 {
-	SceWaveMain *m = (SceWaveMain *)argp;
 	int i = 0;
 	int j;
 

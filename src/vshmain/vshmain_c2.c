@@ -170,8 +170,7 @@ struct MgrA0A8 {
     s32 unkC8;
     s32 unkCC;
 };
-void func_0000A0A8(s32 m__) {
-    Unk_D_0003089C *m_ = (Unk_D_0003089C *)m__;
+void func_0000A0A8(Unk_D_0003089C *m_) {
     MgrA0A8 *m = (MgrA0A8 *)m_;
     s32 col;
     s32 item;
@@ -622,8 +621,7 @@ void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
     }
 }
 
-void func_0000B22C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    paf::PhXmBar *bar = (paf::PhXmBar *) w;
+void func_0000B22C(paf::PhXmBar *bar, paf::PhTimer *t, int id, void *arg) {
     s32 target = *(s32 *) arg;
     s32 col = target >> 16;
     s32 item = target & 0xFFFF;

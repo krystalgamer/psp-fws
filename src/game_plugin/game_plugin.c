@@ -115,8 +115,7 @@ struct PageCb015C {
     s32 (*fn64)(void);
 };
 
-extern "C" s32 func_0000015C(void *arg) {
-    s32 *out = (s32 *) arg;
+extern "C" s32 func_0000015C(s32 *out) {
     sceVshCommonUtil_5A3449D5(&D_000115CC);
     if (D_000115D4 != 0) {
         if (D_000115D0 == ((PageCb015C *) D_0001157C.unk10)->fn64() && D_000115B0.unk04 == 2) {

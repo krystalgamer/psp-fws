@@ -374,8 +374,7 @@ s32 *vsh::OptionMenu::ShadowRender() {
 #endif
 
 #if FW_VERSION < 350
-void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
-    paf::View *view = (paf::View *) arg;
+void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, paf::View *view) {
 
     if (view != 0) {
         view->PageClose(D_0000393C);
@@ -391,8 +390,7 @@ struct CgSysIface34 {
     void (*unk34)(s32 dir, float time);
 };
 
-void func_00002988(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    paf::View *view = (paf::View *) arg;
+void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view) {
 
     if (view != 0) {
         view->PageClose(D_0000393C);

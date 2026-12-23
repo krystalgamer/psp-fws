@@ -550,9 +550,9 @@ void func_000018B0(vsh::ContentInfo *info);
 #ifdef __cplusplus
 void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info);
 #endif
-void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, paf::View *view);
 #if FW_VERSION == 100 && defined(__cplusplus)
-void func_00002988(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view);
 #endif
 void func_00002C7C(s32 initialize, s32 priority);
 void func_00002CE8(void);
@@ -565,7 +565,7 @@ M2C_UNK func_00002DB8(...);
 void func_00002DC0(vsh::ContentInfo *info, const vec4 &v, float t1, float t2);
 #endif
 #ifdef __cplusplus
-void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, vsh::ContentInfo *info);
 #endif
 #ifdef __cplusplus
 s32 func_00003028(vsh::ContentInfo *info, void *model);

@@ -262,7 +262,7 @@ void func_00003C40(PhViewer3C40 *viewer) {
 extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
 extern "C" void func_0001B1CC(void *v);
 extern "C" void func_0001A988(void *v);
-extern "C" void func_00005534(void *v);
+extern "C" void func_00005534(struct Unk_D_00031B40 *v);
 void func_00003F04(void *v, PhItem *it, s32 dir) {
     PhItem *cur;
     PhItem *old;
@@ -309,22 +309,20 @@ void func_00004028(M2C_UNK **v_) {
     ((s32 (*)(s32, s32, s32))func_0000C2A8)((s32) l, 0, 1);
 }
 
-void func_00017AD4(PhotoObj *arg0, s32 arg1) {
-    s32 *mode = (s32 *) ((u8 *) arg0 + 0x14);
-
+void func_00017AD4(struct Unk_D_00031B40 *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        if (*mode == 0) {
-            *mode = 3;
+        if (arg0->unk14 == 0) {
+            arg0->unk14 = 3;
         } else {
-            *mode = *mode - 1;
+            arg0->unk14 = arg0->unk14 - 1;
         }
         break;
     case 1:
-        if (*mode == 3) {
-            *mode = 0;
+        if (arg0->unk14 == 3) {
+            arg0->unk14 = 0;
         } else {
-            *mode = *mode + 1;
+            arg0->unk14 = arg0->unk14 + 1;
         }
         break;
     }

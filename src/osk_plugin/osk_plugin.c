@@ -3433,8 +3433,7 @@ static inline void osk_set_color_35ec(s8 i, float r, float g, float b, float a) 
     btn->SetColor(vec4(r, g, b, a));
 }
 
-void func_000035EC(void *w_) {
-    OskWidget *w = (OskWidget *) w_;
+void func_000035EC(OskWidget *w) {
     float a = 1.0f;
     s8 kind = func_00004FB4(w->name);
     s32 done = 0;
@@ -4377,15 +4376,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B90_v150);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    OskRepeat *r = (OskRepeat *) arg;
+void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, OskRepeat *r) {
 
     r->repeating = 1;
     r->active0 = 0;
 }
 
-void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    OskRepeat *r = (OskRepeat *) arg;
+void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, OskRepeat *r) {
 
     r->active1 = 0;
     r->repeating = 0;
