@@ -6478,7 +6478,6 @@ s32 func_00010FF4(PSJSObject *arg0, s32 arg1);
 #else
 s32 func_00010FF4(s32 arg0, s32 arg1);
 #endif
-s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 void func_0003E8D0(void **p);
 struct Res_11418;
 #if FW_VERSION == 100
@@ -7520,13 +7519,8 @@ s32 func_000564E8(paf::PhWidget *arg0, s32 arg1);
 s32 func_000564E8(s32 arg0, s32 arg1);
 #endif
 s32 func_00056514(void);
-void func_00066DB4(char *self);
-void func_00066E10(char *self);
-void func_0007E574(char *self);
 s32 func_0003F754(s32);
 s32 func_0003F504(void *);
-void func_00056BD8(char *self);
-void func_00056C30(char *self);
 void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
@@ -9948,7 +9942,11 @@ extern const float D_000D7EF4;
 float func_00051BF8(void *, float, float);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100 && defined(__cplusplus)
+void *func_0008CE5C(vec4 *, const vec4 *, float, const vec4 *);
+#else
 void *func_0008CE5C(void *, const void *, float, const void *);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000539F8(s32 *, s32 *, s32);
