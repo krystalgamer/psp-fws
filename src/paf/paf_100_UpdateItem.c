@@ -241,20 +241,21 @@ struct O_FC69C {
     Spr_FC69C s30;
     u8 p1[0xC0 - sizeof(Spr_FC69C)];
     Spr_FC69C sF0;
+    s32 SetTex(void **tex, s32 idx);
 };
 struct Obj_FD920;
 extern "C" s32 func_000FD920(Obj_FD920 *, void **, s32);
-extern "C" s32 func_000FC69C(O_FC69C *self, void **tex, s32 idx) {
+s32 O_FC69C::SetTex(void **tex, s32 idx) {
     switch (idx) {
         case 3:
-            self->s30.SetTex(tex);
-            if (*tex == 0) self->s30.fC = 0; else self->s30.fC = 1;
+            this->s30.SetTex(tex);
+            if (*tex == 0) this->s30.fC = 0; else this->s30.fC = 1;
         case 4:
-            self->sF0.SetTex(tex);
-            if (*tex == 0) self->sF0.fC = 0; else self->sF0.fC = 1;
+            this->sF0.SetTex(tex);
+            if (*tex == 0) this->sF0.fC = 0; else this->sF0.fC = 1;
             break;
         default:
-            func_000FD920((Obj_FD920 *)self, tex, idx);
+            func_000FD920((Obj_FD920 *)this, tex, idx);
             break;
     }
     return 0;
@@ -314,19 +315,20 @@ struct Obj_FC970 {
     u8 pad28[8];
     u8 p30[0xC0];
     u8 pF0[0xC0];
+    void Update();
 };
-extern "C" void func_000FC970(Obj_FC970 *self) {
-    if (self->w == 0) return;
-    vec4 c = self->w->color;
-    c.w *= self->w->alpha;
-    ((paf::PhSPrim *)&self->p30)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pF0)->Render((const paf::PhWidget *)self->w, c);
-    if (__builtin_expect(self->p20 != 0, 0)) {
-        ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))self->p20->vt[2])(self->p20, self->w, c);
+void Obj_FC970::Update() {
+    if (this->w == 0) return;
+    vec4 c = this->w->color;
+    c.w *= this->w->alpha;
+    ((paf::PhSPrim *)&this->p30)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pF0)->Render((const paf::PhWidget *)this->w, c);
+    if (__builtin_expect(this->p20 != 0, 0)) {
+        ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))this->p20->vt[2])(this->p20, this->w, c);
     }
-    ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))self->p24->vt[2])(self->p24, self->w, c);
-    if (self->p1C != 0) {
-        ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))self->p1C->vt[2])(self->p1C, self->w, c);
+    ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))this->p24->vt[2])(this->p24, this->w, c);
+    if (this->p1C != 0) {
+        ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))this->p1C->vt[2])(this->p1C, this->w, c);
     }
 }
 #else
@@ -432,13 +434,15 @@ struct Obj_FCDE4 : Base_FCDE4 {
     SubPrim_FCDE4 p30;
     SubPrim_FCDE4 pF0;
     ~Obj_FCDE4() { vt = D_0019BA68; }
+    void Draw1();
+    void Draw2();
 };
-extern "C" void func_000FCCEC(Obj_FCDE4 *self) {
-    self->~Obj_FCDE4();
+void Obj_FCDE4::Draw1() {
+    this->~Obj_FCDE4();
 }
-extern "C" void func_000FCDE4(Obj_FCDE4 *self) {
-    self->~Obj_FCDE4();
-    ::operator delete(self);
+void Obj_FCDE4::Draw2() {
+    this->~Obj_FCDE4();
+    ::operator delete(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCCEC);
@@ -460,45 +464,47 @@ struct Obj_FCEE4 {
     u8 pad28[8];
     u8 unk30[0xC0];
     u8 unkF0[0xC0];
+    s32 SetStyleBool(s32 style, bool val);
+    s32 SetStyleInt(s32 style, s32 val);
 };
 static inline s32 set_txt_FCEE4(Obj_FCEE4 *self, s32 style, bool val) {
     if (func_000FDD50((StyleHost *) self) < 0) return -1;
     return ((s32 (*)(void *, s32, bool)) func_000CE728)(self->unk1C, style, val);
 }
-extern "C" s32 func_000FCEE4(Obj_FCEE4 *self, s32 style, bool val) {
+s32 Obj_FCEE4::SetStyleBool(s32 style, bool val) {
     if (style < 0xC) {
-        return ((paf::PhSRender *)self->unk08)->SetStyle(style, val);
+        return ((paf::PhSRender *)this->unk08)->SetStyle(style, val);
     }
     if (style < 0x19) {
-        s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk24)[0xC / 4])(self->unk24, style, val);
-        r |= ((s32 (*)(void *, s32, bool)) func_00069234)(self->unk30, style, val);
-        r |= ((s32 (*)(void *, s32, bool)) func_00069234)(self->unkF0, style, val);
-        if (self->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk20)[0xC / 4])(self->unk20, style, val);
-        if (self->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_000CE728)(self->unk1C, style, val);
+        s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk24)[0xC / 4])(this->unk24, style, val);
+        r |= ((s32 (*)(void *, s32, bool)) func_00069234)(this->unk30, style, val);
+        r |= ((s32 (*)(void *, s32, bool)) func_00069234)(this->unkF0, style, val);
+        if (this->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk20)[0xC / 4])(this->unk20, style, val);
+        if (this->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_000CE728)(this->unk1C, style, val);
         return r;
     }
-    return set_txt_FCEE4(self, style, val);
+    return set_txt_FCEE4(this, style, val);
 }
 static inline s32 set_txt_FCFFC(Obj_FCEE4 *self, s32 style, s32 val) {
     if (func_000FDD50((StyleHost *) self) < 0) return -1;
     return ((s32 (*)(void *, s32, s32)) func_000CE7E4)(self->unk1C, style, val);
 }
-extern "C" s32 func_000FCFFC(Obj_FCEE4 *self, s32 style, s32 val) {
+s32 Obj_FCEE4::SetStyleInt(s32 style, s32 val) {
     if (style == 0x19) {
-        ((void (*)(void *, s32)) self->vt[0x90 / 4])(self, val);
+        ((void (*)(void *, s32)) this->vt[0x90 / 4])(this, val);
     }
     if (style < 0xC) {
-        return ((paf::PhSRender *)self->unk08)->SetStyle(style, val);
+        return ((paf::PhSRender *)this->unk08)->SetStyle(style, val);
     }
     if (style < 0x19) {
-        s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk24)[0x10 / 4])(self->unk24, style, val);
-        r |= ((s32 (*)(void *, s32, s32)) func_00069170)(self->unk30, style, val);
-        r |= ((s32 (*)(void *, s32, s32)) func_00069170)(self->unkF0, style, val);
-        if (self->unk20 != 0) r |= ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk20)[0x10 / 4])(self->unk20, style, val);
-        if (self->unk1C != 0) r |= ((s32 (*)(void *, s32, s32)) func_000CE7E4)(self->unk1C, style, val);
+        s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk24)[0x10 / 4])(this->unk24, style, val);
+        r |= ((s32 (*)(void *, s32, s32)) func_00069170)(this->unk30, style, val);
+        r |= ((s32 (*)(void *, s32, s32)) func_00069170)(this->unkF0, style, val);
+        if (this->unk20 != 0) r |= ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk20)[0x10 / 4])(this->unk20, style, val);
+        if (this->unk1C != 0) r |= ((s32 (*)(void *, s32, s32)) func_000CE7E4)(this->unk1C, style, val);
         return r;
     }
-    return set_txt_FCFFC(self, style, val);
+    return set_txt_FCFFC(this, style, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCEE4);
@@ -513,7 +519,8 @@ typedef s32 (*PhSVf0)(void *);
 typedef s32 (*PhSVfF)(void *, s32, float);
 typedef s32 (*PhSVfV)(void *, s32, vec4 const *);
 
-extern "C" s32 func_000FD138(u8 *self, s32 id, float v) {
+struct Appear_FD138 { s32 Method(s32 id, float v); };
+s32 Appear_FD138::Method(s32 id, float v) {
     s32 var_s2;
     s32 var_v0;
     s32 var_v1;
@@ -522,32 +529,33 @@ extern "C" s32 func_000FD138(u8 *self, s32 id, float v) {
 
     if (id >= 0xC) {
         if (id < 0x19) {
-            o = *(void **) (self + 0x24);
+            o = *(void **) (((u8 *)this) + 0x24);
             var_s2 = (*(PhSVf0 **) o)[5](o);
-            var_s2 |= ((s32 (*)(s32, s32, float)) func_00069280)((s32) self + 0x30, id, v);
-            var_s2 |= ((s32 (*)(s32, s32, float)) func_00069280)((s32) self + 0xF0, id, v);
-            o2 = *(void **) (self + 0x20);
+            var_s2 |= ((s32 (*)(s32, s32, float)) func_00069280)((s32) ((u8 *)this) + 0x30, id, v);
+            var_s2 |= ((s32 (*)(s32, s32, float)) func_00069280)((s32) ((u8 *)this) + 0xF0, id, v);
+            o2 = *(void **) (((u8 *)this) + 0x20);
             if (__builtin_expect(o2 != 0, 0)) {
                 var_s2 |= (*(PhSVfF **) o2)[5](o2, id, v);
             }
-            if (__builtin_expect(*(s32 *) (self + 0x1C) != 0, 0)) {
-                var_s2 |= ((s32 (*)(s32, s32, float)) func_000CE8C4)(*(s32 *) (self + 0x1C), id, v);
+            if (__builtin_expect(*(s32 *) (((u8 *)this) + 0x1C) != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, float)) func_000CE8C4)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
             }
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_000FDD50((StyleHost *) self) >= 0) {
-                var_v1 = ((s32 (*)(s32, s32, float)) func_000CE8C4)(*(s32 *) (self + 0x1C), id, v);
+            if (func_000FDD50((StyleHost *) ((u8 *)this)) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, float)) func_000CE8C4)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
             }
             var_v0 = var_v1;
         }
     } else {
-        var_v0 = ((paf::PhSRender *) (self + 8))->SetStyle(id, v);
+        var_v0 = ((paf::PhSRender *) (((u8 *)this) + 8))->SetStyle(id, v);
     }
     return var_v0;
 }
 
-extern "C" s32 func_000FD24C(u8 *self, s32 id, vec4 const *v) {
+struct Appear_FD24C { s32 Method(s32 id, vec4 const *v); };
+s32 Appear_FD24C::Method(s32 id, vec4 const *v) {
     s32 var_s2;
     s32 var_v0;
     s32 var_v1;
@@ -556,27 +564,27 @@ extern "C" s32 func_000FD24C(u8 *self, s32 id, vec4 const *v) {
 
     if (id >= 0xC) {
         if (id < 0x19) {
-            o = *(void **) (self + 0x24);
+            o = *(void **) (((u8 *)this) + 0x24);
             var_s2 = (*(PhSVf0 **) o)[6](o);
-            var_s2 |= ((paf::PhSPrim *) (self + 0x30))->SetStyle(id, *v);
-            var_s2 |= ((paf::PhSPrim *) (self + 0xF0))->SetStyle(id, *v);
-            o2 = *(void **) (self + 0x20);
+            var_s2 |= ((paf::PhSPrim *) (((u8 *)this) + 0x30))->SetStyle(id, *v);
+            var_s2 |= ((paf::PhSPrim *) (((u8 *)this) + 0xF0))->SetStyle(id, *v);
+            o2 = *(void **) (((u8 *)this) + 0x20);
             if (__builtin_expect(o2 != 0, 0)) {
                 var_s2 |= (*(PhSVfV **) o2)[6](o2, id, v);
             }
-            if (__builtin_expect(*(s32 *) (self + 0x1C) != 0, 0)) {
-                var_s2 |= ((s32 (*)(s32, s32, vec4 const *)) func_000CE9D0)(*(s32 *) (self + 0x1C), id, v);
+            if (__builtin_expect(*(s32 *) (((u8 *)this) + 0x1C) != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, vec4 const *)) func_000CE9D0)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
             }
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_000FDD50((StyleHost *) self) >= 0) {
-                var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_000CE9D0)(*(s32 *) (self + 0x1C), id, v);
+            if (func_000FDD50((StyleHost *) ((u8 *)this)) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_000CE9D0)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
             }
             var_v0 = var_v1;
         }
     } else {
-        var_v0 = ((paf::PhSRender *) (self + 8))->SetStyle(id, *v);
+        var_v0 = ((paf::PhSRender *) (((u8 *)this) + 8))->SetStyle(id, *v);
     }
     return var_v0;
 }
@@ -840,8 +848,9 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD920);
 #if FW_VERSION == 100
 struct Sub_FDA0C { u8 pad[0x64]; s32 unk64; };
 struct Obj_FDA0C { u8 pad[0x20]; Sub_FDA0C *unk20; Sub_FDA0C *unk24; };
-extern "C" s32 func_000FDA0C(void *self_v, void *out, s32 idx) {
-    Obj_FDA0C *self = (Obj_FDA0C *) self_v;
+struct Appear_FDA0C { s32 Method(void *out, s32 idx); };
+s32 Appear_FDA0C::Method(void *out, s32 idx) {
+    Obj_FDA0C *self = (Obj_FDA0C *) ((void *)this);
     if (idx == 0) goto def;
     if (idx == 2) {
         Sub_FDA0C *p = self->unk20;
@@ -872,21 +881,22 @@ public:
     bool flag;
 };
 
-extern "C" s32 func_000FDA60(u8 *self) {
+struct Appear_FDA60 { s32 Method(); };
+s32 Appear_FDA60::Method() {
     s32 r = 0;
     StyleW *o;
 
-    if (*(StyleW **) (self + 0x20) == 0) {
+    if (*(StyleW **) (((u8 *)this) + 0x20) == 0) {
         o = (StyleW *) operator new(0x3C0);
-        func_000C24C8(o, self + 8);
-        *(StyleW **) (self + 0x20) = o;
+        func_000C24C8(o, ((u8 *)this) + 8);
+        *(StyleW **) (((u8 *)this) + 0x20) = o;
         r = -1;
         if (o != 0) {
-            o->SetV(0x12, (vec4 const *) (*(u8 **) (self + 0x24) + 0x30));
-            (*(StyleW **) (self + 0x20))->SetI(0xE, *(s32 *) (*(u8 **) (self + 0x24) + 0x60));
-            (*(StyleW **) (self + 0x20))->flag = 0;
-            (*(StyleW **) (self + 0x20))->SetI(0xF, 0x20);
-            (*(StyleW **) (self + 0x20))->SetI(0x19, 1);
+            o->SetV(0x12, (vec4 const *) (*(u8 **) (((u8 *)this) + 0x24) + 0x30));
+            (*(StyleW **) (((u8 *)this) + 0x20))->SetI(0xE, *(s32 *) (*(u8 **) (((u8 *)this) + 0x24) + 0x60));
+            (*(StyleW **) (((u8 *)this) + 0x20))->flag = 0;
+            (*(StyleW **) (((u8 *)this) + 0x20))->SetI(0xF, 0x20);
+            (*(StyleW **) (((u8 *)this) + 0x20))->SetI(0x19, 1);
             r = 1;
         }
     }
@@ -897,20 +907,26 @@ extern "C" s32 func_000FDA60(u8 *self) {
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDB34);
 
 struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); virtual int SetVec4(int, vec4 const &); };
-struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
+struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o;     s32 GetStyle1(s32 *p);
+    int Update1();
+    int SetStyleBool(int id, bool v);
+    int SetStyleInt(int id, int v);
+    int SetStyleFloat(int id, float v);
+    int SetStyleVec4(int id, vec4 const *v);
+};
 extern "C" int func_000FDD50(StyleHost *);
 extern "C" void func_000CE728(s32, s32, u8);
 
-extern "C" s32 func_000FDCD8(StyleHost *self, s32 *p) {
+s32 StyleHost::GetStyle1(s32 *p) {
     s32 r = 0;
     if (p[1] == 0) {
-        if (self->w != 0)
-            *(u8 *)(self->w + 0xC) = 0;
-    } else if (func_000FDD50(self) < 0) {
+        if (this->w != 0)
+            *(u8 *)(this->w + 0xC) = 0;
+    } else if (func_000FDD50(this) < 0) {
         r = -1;
     } else {
-        func_000CECE4(self->w, (s32) p);
-        *(u8 *)(self->w + 0xC) = 1;
+        func_000CECE4(this->w, (s32) p);
+        *(u8 *)(this->w + 0xC) = 1;
         r = 1;
     }
     return r;
@@ -926,8 +942,8 @@ struct Obj_FDD50 {
     void *unk20;
     void *unk24;
 };
-extern "C" int func_000FDD50(StyleHost *self_h) {
-    Obj_FDD50 *self = (Obj_FDD50 *) self_h;
+int StyleHost::Update1() {
+    Obj_FDD50 *self = (Obj_FDD50 *) this;
     if (self->unk1C != 0) return 0;
     void *p = ::operator new(0x190);
     func_00074818(p, self->unk08, 0);
@@ -988,34 +1004,35 @@ struct Appear_FDEC8 {
     Prim_FDEC8 *p1C;
     Prim_FDEC8 *p20;
     Prim_FDEC8 *p24;
+    void Draw();
 };
 
-extern "C" void func_000FDEC8(Appear_FDEC8 *self) {
-    if (self->w04 == 0) {
+void Appear_FDEC8::Draw() {
+    if (this->w04 == 0) {
         return;
     }
-    if (((self->w04->flags10 >> 12) & 1) == 0) {
-        vec4 *p320 = &self->w04->v320;
+    if (((this->w04->flags10 >> 12) & 1) == 0) {
+        vec4 *p320 = &this->w04->v320;
         vec4 sz = *p320;
         if (sz.x == 0.0f && sz.y == 0.0f) {
-            if (self->p20 != 0 && self->p1C != 0) {
-                ((void (*)(void *, s32, void *)) func_000CE5EC)(self->p1C, 0x12, &self->p20->v30);
-                self->p20->flags04 |= 0x40000;
-                if (self->p20->v30.x != 0.0f || self->p20->v30.y != 0.0f) {
-                    vec4 nv = self->p20->v30 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
-                    self->p20->v18(0x12, nv);
+            if (this->p20 != 0 && this->p1C != 0) {
+                ((void (*)(void *, s32, void *)) func_000CE5EC)(this->p1C, 0x12, &this->p20->v30);
+                this->p20->flags04 |= 0x40000;
+                if (this->p20->v30.x != 0.0f || this->p20->v30.y != 0.0f) {
+                    vec4 nv = this->p20->v30 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
+                    this->p20->v18(0x12, nv);
                 }
             }
         }
     }
-    vec4 col = self->w04->v210;
-    col.w *= self->w04->f208;
-    if (self->p20 != 0) {
-        self->p20->v08(self->w04, col);
+    vec4 col = this->w04->v210;
+    col.w *= this->w04->f208;
+    if (this->p20 != 0) {
+        this->p20->v08(this->w04, col);
     }
-    self->p24->v08(self->w04, col);
-    if (self->p1C != 0) {
-        self->p1C->v08(self->w04, col);
+    this->p24->v08(this->w04, col);
+    if (this->p1C != 0) {
+        this->p1C->v08(this->w04, col);
     }
 }
 extern const u32 k_vthdr_130004[3] = { 0, 0, 0 };
@@ -1056,8 +1073,9 @@ struct StyleTargetHost {
     }
 };
 
-extern "C" s32 func_000FE114(s32 self_v, s32 target, s32 id, bool v) {
-    StyleTargetHost *self = (StyleTargetHost *) self_v;
+struct Appear_FE114 { s32 Method(s32 target, s32 id, bool v); };
+s32 Appear_FE114::Method(s32 target, s32 id, bool v) {
+    StyleTargetHost *self = (StyleTargetHost *) ((s32)this);
     switch (target) {
     case 0:
         if (id != 0x19) {
@@ -1076,8 +1094,9 @@ extern "C" s32 func_000FE114(s32 self_v, s32 target, s32 id, bool v) {
     return self->BaseSetStyleBool(target, id, v);
 }
 
-extern "C" s32 func_000FE20C(s32 self_v, s32 target, s32 id, s32 v) {
-    StyleTargetHost *self = (StyleTargetHost *) self_v;
+struct Appear_FE20C { s32 Method(s32 target, s32 id, s32 v); };
+s32 Appear_FE20C::Method(s32 target, s32 id, s32 v) {
+    StyleTargetHost *self = (StyleTargetHost *) ((s32)this);
     if (target == 0 && id == 0x19) {
         ((void (*)(StyleTargetHost *, s32)) self->vt[0x90 / 4])(self, v);
     }
@@ -1099,8 +1118,9 @@ extern "C" s32 func_000FE20C(s32 self_v, s32 target, s32 id, s32 v) {
     return self->BaseSetStyleInt(target, id, v);
 }
 
-extern "C" s32 func_000FE33C(s32 self_v, s32 target, s32 id, float v) {
-    StyleTargetHost *self = (StyleTargetHost *) self_v;
+struct Appear_FE33C { s32 Method(s32 target, s32 id, float v); };
+s32 Appear_FE33C::Method(s32 target, s32 id, float v) {
+    StyleTargetHost *self = (StyleTargetHost *) ((s32)this);
     switch (target) {
     case 0:
         if (id != 0x19) {
@@ -1119,8 +1139,9 @@ extern "C" s32 func_000FE33C(s32 self_v, s32 target, s32 id, float v) {
     return self->BaseSetStyleFloat(target, id, v);
 }
 
-extern "C" s32 func_000FE438(s32 self_v, s32 target, s32 id, vec4 const *v) {
-    StyleTargetHost *self = (StyleTargetHost *) self_v;
+struct Appear_FE438 { s32 Method(s32 target, s32 id, vec4 const *v); };
+s32 Appear_FE438::Method(s32 target, s32 id, vec4 const *v) {
+    StyleTargetHost *self = (StyleTargetHost *) ((s32)this);
     switch (target) {
     case 0:
         if (id != 0x19) {
@@ -1148,56 +1169,56 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE33C);
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE438);
 #endif
 
-extern "C" int func_000FE530(StyleHost *self, int id, bool v) {
+int StyleHost::SetStyleBool(int id, bool v) {
     if (id < 12)
-        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+        return ((paf::PhSRender *) this->r)->SetStyle(id, v);
     if (id < 25) {
-        self->o->SetBool(id, v);
-        s32 w = self->w;
+        this->o->SetBool(id, v);
+        s32 w = this->w;
         if (w != 0) func_000CE728(w, id, v);
         return 0;
     }
-    if (func_000FDD50(self) >= 0) func_000CE728(self->w, id, v);
+    if (func_000FDD50(this) >= 0) func_000CE728(this->w, id, v);
     return 0;
 }
 
-extern "C" int func_000FE5F0(StyleHost *self, int id, int v) {
-    if (id == 25) (*(void (***)(void *, int)) self)[0x24](self, v);
+int StyleHost::SetStyleInt(int id, int v) {
+    if (id == 25) (*(void (***)(void *, int)) this)[0x24](this, v);
     if (id < 12)
-        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+        return ((paf::PhSRender *) this->r)->SetStyle(id, v);
     if (id < 25) {
-        self->o->SetInt(id, v);
-        s32 w = self->w;
+        this->o->SetInt(id, v);
+        s32 w = this->w;
         if (w != 0) ((void (*)(s32, s32, int)) func_000CE7E4)(w, id, v);
         return 0;
     }
-    if (func_000FDD50(self) >= 0) ((void (*)(s32, s32, int)) func_000CE7E4)(self->w, id, v);
+    if (func_000FDD50(this) >= 0) ((void (*)(s32, s32, int)) func_000CE7E4)(this->w, id, v);
     return 0;
 }
 
-extern "C" int func_000FE6C4(StyleHost *self, int id, float v) {
+int StyleHost::SetStyleFloat(int id, float v) {
     if (id < 12)
-        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+        return ((paf::PhSRender *) this->r)->SetStyle(id, v);
     if (id < 25) {
-        self->o->SetFloat(id, v);
-        s32 w = self->w;
+        this->o->SetFloat(id, v);
+        s32 w = this->w;
         if (w != 0) ((void (*)(s32, s32, float)) func_000CE8C4)(w, id, v);
         return 0;
     }
-    if (func_000FDD50(self) >= 0) ((void (*)(s32, s32, float)) func_000CE8C4)(self->w, id, v);
+    if (func_000FDD50(this) >= 0) ((void (*)(s32, s32, float)) func_000CE8C4)(this->w, id, v);
     return 0;
 }
 
-extern "C" int func_000FE780(StyleHost *self, int id, vec4 const *v) {
+int StyleHost::SetStyleVec4(int id, vec4 const *v) {
     if (id < 12)
-        return ((paf::PhSRender *) self->r)->SetStyle(id, *v);
+        return ((paf::PhSRender *) this->r)->SetStyle(id, *v);
     if (id < 25) {
-        self->o->SetVec4(id, *v);
-        s32 w = self->w;
+        this->o->SetVec4(id, *v);
+        s32 w = this->w;
         if (w != 0) ((void (*)(s32, s32, vec4 const *)) func_000CE9D0)(w, id, v);
         return 0;
     }
-    if (func_000FDD50(self) >= 0) ((void (*)(s32, s32, vec4 const *)) func_000CE9D0)(self->w, id, v);
+    if (func_000FDD50(this) >= 0) ((void (*)(s32, s32, vec4 const *)) func_000CE9D0)(this->w, id, v);
     return 0;
 }
 
@@ -1551,14 +1572,15 @@ struct Obj_FED10 {
     W_FED10 *widget;
     u8 pad8[0x14];
     Ap_FED10 *appear;
+    void Draw();
 };
 extern const u16 D_0019BC08[];
 
-extern "C" void func_000FED10(Obj_FED10 *self) {
-    if (!(self->appear->name == D_0019BC08) && self->widget != 0) {
-        vec4 c = self->widget->color;
-        c.w = c.w * self->widget->alpha;
-        self->appear->Render(self->widget, c);
+void Obj_FED10::Draw() {
+    if (!(this->appear->name == D_0019BC08) && this->widget != 0) {
+        vec4 c = this->widget->color;
+        c.w = c.w * this->widget->alpha;
+        this->appear->Render(this->widget, c);
     }
 }
 
