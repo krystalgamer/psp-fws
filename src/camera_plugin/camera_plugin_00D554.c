@@ -571,10 +571,10 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000157FC);
 Class_00023D78::~Class_00023D78() {
     s32 temp_v1;
 
-    temp_v1 = ((CamObj *)this)->unk4;
+    temp_v1 = this->unk4;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        ((CamObj *)this)->unk4 = 0;
+        this->unk4 = 0;
     }
 }
 #endif
@@ -926,8 +926,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018940);
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023F70);
 
 Class_00023FC0::Class_00023FC0() {
-    ((CamObj *)this)->s10 = 0;
-    ((CamObj *)this)->s11 = 0;
+    this->s10 = 0;
+    this->s11 = 0;
 }
 
 Class_00023FC0::~Class_00023FC0() {
@@ -1307,7 +1307,7 @@ s32 func_0001A948(s32 arg0) {
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A974);
 
 Class_00024148::~Class_00024148() {
-    ((CamObj *)this)->vtable8 = &D_00022AE8;
+    this->vtable8 = &D_00022AE8;
 }
 
 void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1) {

@@ -8,9 +8,9 @@ extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
 Class_0005E548::~Class_0005E548() {
-    if (((MusicStrObj *)this)->buf) {
-        delete[] ((MusicStrObj *)this)->buf;
-        ((MusicStrObj *)this)->buf = 0;
+    if (this->buf) {
+        delete[] this->buf;
+        this->buf = 0;
         this->unk18 = 0;
         this->unk10 = 0;
     }

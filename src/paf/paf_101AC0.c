@@ -795,15 +795,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102FCC);
 #if FW_VERSION == 100
 extern "C" s32 func_0015215C(s32, s32);
 
-struct Appear_103008 { s32 Method(s32 x); };
+struct Appear_103008 {
+    u8 pad0[0x1C];
+    s32 unk1C;
+    s32 unk20;
+    s32 Method(s32 x);
+};
 s32 Appear_103008::Method(s32 x) {
-    if (*(s32 *)(((char *)this) + 0x1C) != x) {
-        ((void(*)(s32))func_00152108)(*(s32 *)(((char *)this) + 0x1C));
+    if (unk1C != x) {
+        ((void(*)(s32))func_00152108)(unk1C);
         s32 t = func_0015215C(x, 2);
-        *(s32 *)(((char *)this) + 0x1C) = t;
-        *(s32 *)(((char *)this) + 0x20) = ((s32(*)(s32,s32))func_00153164)(t, 0);
-        ((void(*)(s32,s32,float))func_00152E8C)(*(s32 *)(((char *)this) + 0x1C), 0, 0.0f);
-        ((void(*)(s32,s32,s32))func_00152F64)(*(s32 *)(((char *)this) + 0x1C), 2, 0);
+        unk1C = t;
+        unk20 = ((s32(*)(s32,s32))func_00153164)(t, 0);
+        ((void(*)(s32,s32,float))func_00152E8C)(unk1C, 0, 0.0f);
+        ((void(*)(s32,s32,s32))func_00152F64)(unk1C, 2, 0);
     }
     return 0;
 }
@@ -820,10 +825,15 @@ s32 func_00103094(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct Appear_1030B0 { void Method(void *b, float x); };
+struct Appear_1030B0 {
+    u8 pad0[0x1C];
+    void *unk1C;
+    s32 unk20;
+    void Method(void *b, float x);
+};
 void Appear_1030B0::Method(void *b, float x) {
-    *(s32 *)(((char *)this) + 0x20) = ((s32(*)(void *))func_00153164)(*(void **)(((char *)this) + 0x1C));
-    ((void(*)(void *,void *,float))func_00152E8C)(*(void **)(((char *)this) + 0x1C), b, x);
+    unk20 = ((s32(*)(void *))func_00153164)(unk1C);
+    ((void(*)(void *,void *,float))func_00152E8C)(unk1C, b, x);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001030B0);
@@ -1520,14 +1530,19 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001043F0);
 
 #if FW_VERSION == 100
 extern "C" void func_000A7A94(void *);
-struct Appear_104520 { s32 Method(s32 type, s32 v); };
+struct Appear_104520 {
+    void **vt;
+    u8 pad4[0xB60];
+    s32 flagsB64;
+    s32 Method(s32 type, s32 v);
+};
 s32 Appear_104520::Method(s32 type, s32 v) {
     if (type == 0xE) {
-        *(s32 *)(((char *)this) + 0xB64) = v;
-        func_000A7A94(((char *)this));
+        flagsB64 = v;
+        func_000A7A94(this);
         return 0;
     }
-    return (*(s32 (**)(char *, s32, s32))(*(char **)((char *)this) + 0x10))(((char *)this), type, v);
+    return ((s32 (*)(Appear_104520 *, s32, s32))vt[0x10 / 4])(this, type, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104520);
@@ -1671,14 +1686,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
 #if FW_VERSION == 100
 extern "C" void func_000A7A94(void *);
 extern "C" s32 func_00104D9C(s32);
-struct Appear_104AE8 { void Method(vec4 *v); };
+struct Appear_104AE8 {
+    u8 pad0[0x20];
+    paf::PhSPrim prim20;
+    u8 padE0[0x3E0 - 0xE0];
+    paf::PhSPrim prim3E0;
+    void Method(vec4 *v);
+};
 void Appear_104AE8::Method(vec4 *v) {
-    ((paf::PhSPrim *)(((char *)this) + 0x20))->SetStyle(0x12, *(const vec4 *)(v));
-    char *q = ((char *)this) + 0x3E0;
+    prim20.SetStyle(0x12, *(const vec4 *)(v));
+    paf::PhSPrim *q = &prim3E0;
     vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
-    ((paf::PhSPrim *)(q))->SetStyle(0x12, *(const vec4 *)(&r));
-    func_000A7A94(((char *)this));
-    func_00104D9C((s32) ((char *)this));
+    q->SetStyle(0x12, *(const vec4 *)(&r));
+    func_000A7A94(this);
+    func_00104D9C((s32)this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104AE8);
@@ -1686,15 +1707,25 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104AE8);
 
 #if FW_VERSION == 100
 extern "C" void sceGumTranslate(void *);
-struct Appear_104B98 { void Method(); };
+struct Appear_104B98 {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0x18];
+    u8 text20[0x3C0];
+    u8 text3E0[0x3C0];
+    u8 text7A0[0x3C0];
+    u8 padB60[0x10];
+    float trB70[3];
+    void Method();
+};
 void Appear_104B98::Method() {
-    if (*(char **) (((char *)this) + 4) == 0) return;
-    vec4 v = *(vec4 *) (*(char **) (((char *)this) + 4) + 0x210);
-    v.w = v.w * *(float *) (*(char **) (((char *)this) + 4) + 0x208);
-    sceGumTranslate(((char *)this) + 0xB70);
-    ((void (*)(void *, void *, void *)) func_000C2990)(((char *)this) + 0x3E0, *(char **) (((char *)this) + 4), &v);
-    ((void (*)(void *, void *, void *)) func_000C2990)(((char *)this) + 0x20, *(char **) (((char *)this) + 4), &v);
-    ((void (*)(void *, void *, void *)) func_000C2990)(((char *)this) + 0x7A0, *(char **) (((char *)this) + 4), &v);
+    if (widget == 0) return;
+    vec4 v = widget->color;
+    v.w = v.w * widget->metaAlpha;
+    sceGumTranslate(trB70);
+    ((void (*)(void *, void *, void *)) func_000C2990)(text3E0, widget, &v);
+    ((void (*)(void *, void *, void *)) func_000C2990)(text20, widget, &v);
+    ((void (*)(void *, void *, void *)) func_000C2990)(text7A0, widget, &v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104B98);

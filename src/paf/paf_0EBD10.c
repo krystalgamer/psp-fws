@@ -288,29 +288,14 @@ static inline vec4 mkv_EC398(float a, float b, float c, float d) {
     return v;
 }
 
-struct LblV_EC398 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual s32 v20(const vec4 &);
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
-    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
-    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual s32 SetAnim(s32 id, float dur, float delay, s32 ease, const vec4 &val);
-
+struct LblV_EC398 : public paf::PhWidget {
     void SetPos(const vec4 &p, void *parent) {
-        ((paf::PhWidget *)this)->SetPos_ontimer(p, (paf::PhWidget *)parent);
-        ((paf::PhHandler *)this)->KillTimerCB(0x01000001);
+        SetPos_ontimer(p, (paf::PhWidget *)parent);
+        KillTimerCB(0x01000001);
     }
     void SetColor(const vec4 &c) {
-        v20(c);
-        ((paf::PhHandler *)this)->KillTimerCB(0x01000002);
+        vfunc50(c);
+        KillTimerCB(0x01000002);
     }
 };
 
@@ -562,14 +547,7 @@ struct VecF_ECB18 {
 struct WidgetECB18 {
     void **vt;
 };
-struct ObjECB18 {
-    void **vt;
-    u8 pad04[0x31C];
-    float f320;
-    u8 pad324[0x30];
-    float f354;
-    u8 pad358[0x318];
-    WidgetECB18 *f670;
+struct ObjECB18 : public paf::PhSpin {
     u8 pad674[0x40];
     VecF_ECB18 vec;
     s32 Method_000ECB18(s32 style, float val);
@@ -577,19 +555,19 @@ struct ObjECB18 {
 
 s32 ObjECB18::Method_000ECB18(s32 style, float val) {
     if (style != 0x33) {
-        return ((paf::PhWidget *) this)->SetStyle(style, val);
+        return paf::PhWidget::SetStyle(style, val);
     }
     if (val > 0.0f) {
         for (u32 i = 1; i < vec.size(); i++) {
             vec[i] = val;
         }
         float w = val * (float) (vec.size() - 1);
-        f354 = w;
-        if (f320 == 0.0f) {
+        unk354 = w;
+        if (unk320.x == 0.0f) {
             vec4 tmp(w + 44.0f, 0.0f, 0.0f, 1.0f);
-            ((void (*)(void *, s32, const vec4 &)) f670->vt[0x74 / 4])(f670, 0x12, tmp);
+            text->vfunc74(0x12, tmp);
         }
-        ((void (*)(void *)) vt[0xC8 / 4])(this);
+        ((void (*)(void *)) (*(void ***) this)[0xC8 / 4])(this);
     }
     return 0;
 }

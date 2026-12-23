@@ -320,17 +320,22 @@ extern "C" s32 func_00042C04(char *arg0, P42C04 *arg1) {
 struct O12808;
 extern "C" void func_000423DC(int *, int);
 extern "C" void func_00042DF4(O12808 *, s32);
-extern "C" int func_00042C70(void *self, void *decoder) {
+struct ImgOp_42C70 {
+    u8 pad0[8];
+    int pool;
+    int Apply(void *decoder);
+};
+int ImgOp_42C70::Apply(void *decoder) {
     paf::Image *img = (paf::Image *) operator new(0xA8);
-    func_000423DC((int *) img, *(int *) ((char *) self + 8));
+    func_000423DC((int *) img, this->pool);
     if (img == 0) {
         return 0;
     }
     *(void **) img = decoder;
-    if (func_000441D0((Unk_func_000441D0_0 *) decoder, self, (s32) img + 4, (s32) img + 0x18, (s32) img + 0x2C) == 0) {
+    if (func_000441D0((Unk_func_000441D0_0 *) decoder, this, (s32) img + 4, (s32) img + 0x18, (s32) img + 0x2C) == 0) {
         goto fail;
     }
-    func_00042DF4((O12808 *) self, (s32) img);
+    func_00042DF4((O12808 *) this, (s32) img);
     return (int) img;
 fail:
     img->~Image();

@@ -17,16 +17,16 @@ s32 func_0003F7CC(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern "C" s32 func_000354FC(s32 res, u16 id);
 
-struct Res_3F7F0 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+struct Res_3F7F0 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
 s32 Res_3F7F0::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*((s32 *)this) != 0) goto fail;
+    if (this->type != 0) goto fail;
     ptr = 0;
-    err = func_0004051C((s32)((s32 *)this), a1, 0x400, 0, (s32)&ptr);
+    err = func_0004051C((s32)this, a1, 0x400, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_000354FC((s32)((s32 *)this), 0xF004);
+        u32 base = func_000354FC((s32)this, 0xF004);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -55,16 +55,16 @@ s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-struct Res_3F8E0 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+struct Res_3F8E0 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
 s32 Res_3F8E0::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*((s32 *)this) != 0) goto fail;
+    if (this->type != 0) goto fail;
     ptr = 0;
-    err = func_0004051C((s32)((s32 *)this), a1, 0x500, 0, (s32)&ptr);
+    err = func_0004051C((s32)this, a1, 0x500, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_000354FC((s32)((s32 *)this), 0xF006);
+        u32 base = func_000354FC((s32)this, 0xF006);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -113,16 +113,16 @@ s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
 }
 
 #if FW_VERSION == 100
-struct Res_3FA68 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+struct Res_3FA68 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
 s32 Res_3FA68::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*((s32 *)this) != 0) goto fail;
+    if (this->type != 0) goto fail;
     ptr = 0;
-    err = func_0004051C((s32)((s32 *)this), a1, 0x600, 0, (s32)&ptr);
+    err = func_0004051C((s32)this, a1, 0x600, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_000354FC((s32)((s32 *)this), 0xF005);
+        u32 base = func_000354FC((s32)this, 0xF005);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;

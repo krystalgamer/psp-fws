@@ -46,6 +46,8 @@ namespace vsh {
 /* vtable _ZTV14Class_00092948 is data (vptr = label - 8 + 8) */
 class Class_00092948 {
 public:
+    s32 unk04;
+    s32 unk08;
     Class_00092948();
     virtual ~Class_00092948();
 };
@@ -382,6 +384,8 @@ public:
 /* vtable _ZTV14Class_00097CF0 (vptr D_00097CF0) */
 class Class_00097CF0 {
 public:
+    s32 unk04;
+    s32 unk08;
     Class_00097CF0();
     Class_00097CF0(s32 arg1, s32 arg2);
     virtual ~Class_00097CF0();
@@ -407,6 +411,8 @@ public:
 /* vtable _ZTV14Class_00097D48 (vptr D_00097D48) */
 class Class_00097D48 {
 public:
+    s32 unk04;
+    s32 unk08;
     Class_00097D48();
     Class_00097D48(s32 arg1, s32 arg2);
     virtual ~Class_00097D48();
@@ -602,6 +608,9 @@ public:
 /* vtable _ZTV14Class_00097F88 (vptr D_00097F88) */
 class Class_00097F88 : public Class_00097D00 {
 public:
+    s16 unk18;
+    u8 pad1A[2];
+    s32 unk1C;
     Class_00097F88(s32 arg1);
     Class_00097F88();
     virtual ~Class_00097F88();
@@ -612,6 +621,9 @@ public:
 /* vtable _ZTV14Class_00097D30 (vptr D_00097D30) */
 class Class_00097D30 : public Class_00097F88 {
 public:
+    s16 unk20;
+    u8 pad22[2];
+    s32 unk24;
     Class_00097D30();
     virtual ~Class_00097D30();
 };
@@ -648,6 +660,7 @@ public:
 /* vtable _ZTV14Class_00098198 (vptr D_00098198) */
 class Class_00098198 : public Class_00097D00 {
 public:
+    s32 unk18;
     Class_00098198();
     virtual ~Class_00098198();
 };
@@ -851,6 +864,8 @@ public:
 /* vtable _ZTV14Class_000936E8 is data (vptr = label - 8 + 8) */
 class Class_000936E8 : public Class_0009BCC8 {
 public:
+    u8 pad_b[0x8C - sizeof(Class_0009BCC8)];
+    s32 unk8C;
     virtual ~Class_000936E8();
 };
 #endif
@@ -983,6 +998,9 @@ public:
 /* vtable _ZTV14Class_0009D960 is data (vptr = label - 8 + 8) */
 class Class_0009D960 : public Class_00092948 {
 public:
+    u8 unk0C;
+    u8 pad0D[3];
+    s32 unk10;
     Class_0009D960();
     virtual ~Class_0009D960();
 };
@@ -2138,6 +2156,12 @@ public:
 /* vtable _ZTV14Class_00097CB8 is data (vptr = label - 8 + 8) */
 class Class_00097CB8 : public Class_000A2130 {
 public:
+    u8 pad_b[0x20 - sizeof(Class_000A2130)];
+    s32 unk20;
+    s16 unk24;
+    u8 unk26;
+    u8 pad27;
+    s32 unk28;
     Class_00097CB8();
     virtual ~Class_00097CB8();
 };

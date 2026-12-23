@@ -1773,16 +1773,16 @@ Class_000B2CE8::~Class_000B2CE8() {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = ((MsVideoMainObj *)this)->unk10;
+    temp_v1 = this->unk10;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        ((MsVideoMainObj *)this)->unk10 = 0;
+        this->unk10 = 0;
     }
-    temp_v0 = ((MsVideoMainObj *)this)->unk14;
-    ((MsVideoMainObj *)this)->unk0C = 0;
+    temp_v0 = this->unk14;
+    this->unk0C = 0;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((MsVideoMainObj *)this)->unk14 = 0;
+        this->unk14 = 0;
     }
 }
 
@@ -1929,12 +1929,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003D058);
 Class_000B2CE8_2::~Class_000B2CE8_2() {
     s32 temp_v1;
 
-    temp_v1 = ((MsVideoMainObj *)this)->unk10;
+    temp_v1 = this->unk10;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        ((MsVideoMainObj *)this)->unk10 = 0;
+        this->unk10 = 0;
     }
-    ((MsVideoMainObj *)this)->unk0C = 0;
+    this->unk0C = 0;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003D1A4);
@@ -2029,12 +2029,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003D058);
 Class_000B2CE8_2::~Class_000B2CE8_2() {
     s32 temp_v1;
 
-    temp_v1 = ((MsVideoMainObj *)this)->unk10;
+    temp_v1 = this->unk10;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        ((MsVideoMainObj *)this)->unk10 = 0;
+        this->unk10 = 0;
     }
-    ((MsVideoMainObj *)this)->unk0C = 0;
+    this->unk0C = 0;
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2A7C);

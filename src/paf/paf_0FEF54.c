@@ -26,8 +26,8 @@ void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
 
 void paf::MiconPointee::AddRef() {
     sceKernelWaitSema(D_001A5C80, 1, NULL);
-    ((s32 *) this)[1] = ((s32 *) this)[1] + 1;
-    sceKernelSignalSema((s32) D_001A5C80, 1);
+    refCount = refCount + 1;
+    sceKernelSignalSema((s32) *(volatile u32 *)&D_001A5C80, 1);
 }
 
 #if FW_VERSION == 100
@@ -436,15 +436,21 @@ s32 func_000FFAA0(s32 arg0) {
 
 #if FW_VERSION == 100
 
-struct Mov_FFAA8 { s32 Method(s32 n); };
+struct Mov_FFAA8 {
+    u8 pad0[0x1C];
+    s32 f1C;
+    s32 f20;
+    u8 f24;
+    s32 Method(s32 n);
+};
 s32 Mov_FFAA8::Method(s32 n) {
     if (n) {
-        if (((s32(*)(s32,s32))func_00100C44)(*(s32 *)(((char *)this) + 0x1C), n)) {
+        if (((s32(*)(s32,s32))func_00100C44)(this->f1C, n)) {
             return 1;
         }
-        return ((s32(*)(s32,s32))func_00101818)(*(s32 *)(((char *)this) + 0x20), n) != 0;
+        return ((s32(*)(s32,s32))func_00101818)(this->f20, n) != 0;
     }
-    return ((u8 *)((char *)this))[0x24];
+    return this->f24;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
@@ -492,13 +498,20 @@ s32 func_000FFB88(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct Mov_FFB90 { void Method(s32 v); };
+struct Mov_FFB90 {
+    u8 pad0[0x1C];
+    void *f1C;
+    void *f20;
+    u8 pad24[0x8];
+    s32 f2C;
+    void Method(s32 v);
+};
 void Mov_FFB90::Method(s32 v) {
-    void *o = *(void **)(((char *)this) + 0x1C);
-    *(s32 *)(((char *)this) + 0x2C) = v;
+    void *o = this->f1C;
+    this->f2C = v;
     if (o != 0)
         ((void(*)(void *))func_00100C90)(o);
-    void *p = *(void **)(((char *)this) + 0x20);
+    void *p = this->f20;
     if (p != 0)
         ((void(*)(void *,s32))func_00101850)(p, v);
 }
@@ -511,13 +524,20 @@ s32 func_000FFBEC(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct Mov_FFBF4 { void Method(float v); };
+struct Mov_FFBF4 {
+    u8 pad0[0x1C];
+    void *f1C;
+    void *f20;
+    u8 pad24[0xC];
+    float f30;
+    void Method(float v);
+};
 void Mov_FFBF4::Method(float v) {
-    void *o = *(void **)(((char *)this) + 0x1C);
-    *(float *)(((char *)this) + 0x30) = v;
+    void *o = this->f1C;
+    this->f30 = v;
     if (o != 0)
         ((void(*)(void *))func_00100CA0)(o);
-    void *p = *(void **)(((char *)this) + 0x20);
+    void *p = this->f20;
     if (p != 0)
         ((void(*)(void *,float))func_0010187C)(p, v);
 }
@@ -533,12 +553,19 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
 #endif
 
 #if FW_VERSION == 100
-struct Mov_FFC58 { void Method(float a, float b); };
+struct Mov_FFC58 {
+    u8 pad0[0x1C];
+    void *f1C;
+    u8 pad20[0x14];
+    float f34;
+    float f38;
+    void Method(float a, float b);
+};
 void Mov_FFC58::Method(float a, float b) {
-    *(float *)(((char *)this) + 0x34) = a;
-    *(float *)(((char *)this) + 0x38) = b;
-    if (__builtin_expect(*(void **)(((char *)this) + 0x1C) != 0, 1))
-        ((void (*)(void *))func_00100CC0)(*(void **)(((char *)this) + 0x1C));
+    this->f34 = a;
+    this->f38 = b;
+    if (__builtin_expect(this->f1C != 0, 1))
+        ((void (*)(void *))func_00100CC0)(this->f1C);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
@@ -1072,11 +1099,16 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000A4058(void *, float);
-struct Mov_100CC0 { void Method(float a, float b); };
+struct Mov_100CC0 {
+    u8 pad0[0xA8];
+    s32 fA8;
+    s32 fAC;
+    void Method(float a, float b);
+};
 void Mov_100CC0::Method(float a, float b) {
-    if (((char *)this) != 0) {
-        *(s32 *)(((char *)this) + 0xA8) = func_000A4058(((char *)this), a) / 2048;
-        *(s32 *)(((char *)this) + 0xAC) = func_000A4058(((char *)this), b) / 2048;
+    if (this != 0) {
+        this->fA8 = func_000A4058(this, a) / 2048;
+        this->fAC = func_000A4058(this, b) / 2048;
     }
 }
 #else
@@ -1178,16 +1210,15 @@ struct EpEnt_A4058 {
     u32 pos;
 };
 
-struct Mov_A4058 { s32 Method(float sec); };
+struct Mov_A4058 : MpegObj_A4058 { s32 Method(float sec); };
 s32 Mov_A4058::Method(float sec) {
-    MpegObj_A4058 *self = (MpegObj_A4058 *)((void *)this);
-    if (self == NULL) {
+    if (this == NULL) {
         return 0;
     }
-    u32 curOff = self->unk98 - self->unk94;
-    u32 bestPos = curOff + (self->unk9C << 11);
+    u32 curOff = this->unk98 - this->unk94;
+    u32 bestPos = curOff + (this->unk9C << 11);
     u32 startPts, curPts;
-    void *ep = self->epB0;
+    void *ep = this->epB0;
     func_00167DA0(ep, &startPts);
     func_00167DF8(ep, &curPts);
     u32 targetPts = startPts + (s32)(sec * 90000.0f);
@@ -1508,17 +1539,25 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
 #endif
 #if FW_VERSION == 100
-struct Mov_101718 { void Method(); };
+struct Mov_101718 {
+    u8 pad0[8];
+    s32 atracId;
+    void *bufC;
+    void *buf10;
+    s32 pad14;
+    s32 f18;
+    paf::MiconPointee *f1C;
+    void Method();
+};
 void Mov_101718::Method() {
-    char *self = (char *)((void *)this);
-    ((void(*)(s32))func_001020E4)(*(s32 *)(self + 0x18));
-    ((s32(*)(s32))sceAtracReleaseAtracID)(*(s32 *)(self + 8));
-    sce_paf_private_free(*(void **)(self + 0xC));
-    sce_paf_private_free(*(void **)(self + 0x10));
-    void *o = *(void **)(self + 0x1C);
+    ((void(*)(s32))func_001020E4)(this->f18);
+    ((s32(*)(s32))sceAtracReleaseAtracID)(this->atracId);
+    sce_paf_private_free(this->bufC);
+    sce_paf_private_free(this->buf10);
+    paf::MiconPointee *o = this->f1C;
     D_001A5C85 = 0;
     if (__builtin_expect(o != 0, 0))
-        ((paf::MiconPointee *)o)->Release();
+        o->Release();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);

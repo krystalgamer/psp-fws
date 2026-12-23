@@ -11,14 +11,18 @@ s32 func_0016888C(s32 arg0, s32 arg1, s32 *arg2) {
 #if FW_VERSION == 100
 extern "C" s32 func_001687AC(s32);
 extern "C" s32 func_001687E0(s32);
-extern "C" s32 func_001688A4(s32 self, s32 *out);
-s32 func_001688A4(s32 self, s32 *out) {
-    s32 r = func_001687AC(self);
+struct Psmf_1688A4 {
+    u8 pad0[8];
+    u8 hdr[4];
+    s32 GetSize(s32 *out);
+};
+s32 Psmf_1688A4::GetSize(s32 *out) {
+    s32 r = func_001687AC((s32)this);
     if (r != 0) goto fail;
-    r = func_001687E0(self);
+    r = func_001687E0((s32)this);
     if (r < 0) goto fail;
     {
-        s32 v = func_0016B084(self + 8);
+        s32 v = func_0016B084((s32)this->hdr);
         *out = v;
         if ((v & 0x7FF) == 0) {
             if (v != 0) {
@@ -75,11 +79,13 @@ INCLUDE_ASM("nonmatchings/paf_16888C", func_0012137C);
 #if FW_VERSION == 100
 extern "C" u32 func_0016AD78(s32, s32);
 extern "C" s32 func_00168A88(s32, s32, s32);
-extern "C" s32 func_001213A0(s32 self, s32 x, s32 y);
-s32 func_001213A0(s32 self, s32 x, s32 y) {
+struct Psmf_1213A0 {
+    s32 Method(s32 x, s32 y);
+};
+s32 Psmf_1213A0::Method(s32 x, s32 y) {
     u32 v = func_0016AD78(x, y);
     if (v == 0x806101FE) return 0x806151FE;
-    return func_00168A88(self, v >> 24, (v >> 16) & 0xFF);
+    return func_00168A88((s32)this, v >> 24, (v >> 16) & 0xFF);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_16888C", func_001213A0);

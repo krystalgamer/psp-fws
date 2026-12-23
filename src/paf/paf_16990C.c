@@ -57,9 +57,13 @@ s32 func_00121AD8(s32 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00121B48(char *self, s32 *out);
-s32 func_00121B48(char *self, s32 *out) {
-    u8 *p = *(u8 **)(self + 0x20);
+struct Psmf_121B48 {
+    u8 pad0[0x20];
+    u8 *hdr;
+    s32 GetDim(s32 *out);
+};
+s32 Psmf_121B48::GetDim(s32 *out) {
+    u8 *p = this->hdr;
     s32 r = 0;
     s32 v = func_0012172C(p[0], p[1]);
     __asm__("" : "+r"(p)); /* stand-in */

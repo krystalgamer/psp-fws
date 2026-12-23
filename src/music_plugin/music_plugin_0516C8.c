@@ -590,7 +590,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00058A50);
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00058A6C);
 
 Class_0005E098::~Class_0005E098() {
-    sceKernelDeleteSema(((MusicMainObj *)this)->unk04);
+    sceKernelDeleteSema(this->id);
 }
 
 s32 func_00058B14(s32 arg0) {

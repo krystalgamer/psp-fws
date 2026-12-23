@@ -296,14 +296,13 @@ struct XmNode_SIT {
     struct XmItem_SIT *val;
 };
 
-struct XmItem_SIT {
-    void **vtbl;
+struct XmItem_SIT : public paf::PhWidget {
     inline s32 v6C(s32 a, s32 b) {
-        return ((s32 (*)(XmItem_SIT *, s32, s32))vtbl[0x6C / 4])(this, a, b);
+        return vfunc6C(a, b);
     }
     inline void SetRot(const vec4 &v) {
-        ((paf::PhWidget *)this)->SetRot_ontimer(v, 0, 0);
-        ((paf::PhHandler *)this)->KillTimerCB(0x1000006);
+        SetRot_ontimer(v, 0, 0);
+        KillTimerCB(0x1000006);
     }
 };
 

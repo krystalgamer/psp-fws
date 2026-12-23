@@ -33,6 +33,7 @@ class vec4;
 /* vtable _ZTV14Class_0000CE40 is data (vptr = label - 8 + 8) */
 class Class_0000CE40 : public paf::PhWidget {
 public:
+    s32 unk330;
     virtual ~Class_0000CE40();
 };
 #endif
@@ -42,6 +43,7 @@ public:
 class Class_0000CEB0 {
 public:
     s32 unk4;
+    s32 unk8;
     Class_0000CEB0(s32 arg1, s32 arg2);
     virtual ~Class_0000CEB0();
 };

@@ -144,13 +144,14 @@ s32 paf::Image::Copy() {
     return var_v0;
 }
 
-int func_000375A0(void *self, int a, int b);
-
-int func_000375A0(void *self, int a, int b) {
+struct ImgOp_375A0 {
+    int Method(int a, int b);
+};
+int ImgOp_375A0::Method(int a, int b) {
     void *o = (void *)(::operator new((unsigned int)(0x14)));
     ((void (*)(void *, int, int))func_0001A9F8)(o, a, b);
     if (o) {
-        return func_00012684(self, o);
+        return func_00012684(this, o);
     }
     return 0;
 }

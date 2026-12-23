@@ -6,14 +6,23 @@
 
 #if FW_VERSION == 100
 
-extern "C" s32 func_0004B5D0(char *self, u32 n) {
-    if (*(u32 *)(self + 0x184) & 0x20) return -2;
+struct TextEdit_4B5D0 {
+    u8 pad0[0x38];
+    u32 lim;
+    u8 pad3C[0x158 - 0x3C];
+    u32 cur;
+    u8 pad15C[0x184 - 0x15C];
+    u32 flags;
+    s32 MoveRight(u32 n);
+};
+s32 TextEdit_4B5D0::MoveRight(u32 n) {
+    if (flags & 0x20) return -2;
     if (n == 0) return 0;
-    u32 cur = *(u32 *)(self + 0x158);
-    u32 lim = *(u32 *)(self + 0x38);
-    if (lim < cur + n) n = lim - cur;
-    *(u32 *)(self + 0x158) = cur + n;
-    ((void (*)(char *))func_0004C5FC)(self);
+    u32 c = cur;
+    u32 l = lim;
+    if (l < c + n) n = l - c;
+    cur = c + n;
+    ((void (*)(TextEdit_4B5D0 *))func_0004C5FC)(this);
     D_0010FA54 = 0;
     return n;
 }

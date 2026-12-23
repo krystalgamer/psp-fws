@@ -787,19 +787,24 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D2BB0);
 
 #if FW_VERSION == 100
 extern "C" s32 func_000789B4(void *, void *, s32, s32, s32, s32, s32, s32);
-struct SurfHost_D2C4C { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4); };
+struct SurfHost_D2C4C {
+    void *ptr0;
+    u8 f04[0x20];
+    PafVec f24;
+    s32 Method(s32 a1, s32 a2, s32 a3, s32 a4);
+};
 s32 SurfHost_D2C4C::Method(s32 a1, s32 a2, s32 a3, s32 a4) {
-    void *o = ((struct PafSurfInfo *) this)->ptr0;
+    void *o = this->ptr0;
     u8 *info = (u8 *) ((struct PafSurfInfo *) o)->ptr0 + 0x40;
-    if (func_000789B4((u8 *)((void *)this) + 4, o, a1, a2, a3, a4, 0, 0) == 0) {
+    if (func_000789B4(this->f04, o, a1, a2, a3, a4, 0, 0) == 0) {
         return 0;
     }
     if (__builtin_expect(info[0xA0] != 0, 1)) {
         s32 x20 = (s32) ((struct PafSurfInfo *) info)->unk20;
         s32 x24 = (s32) ((struct PafSurfInfo *) info)->sema24;
-        return func_000789B4((u8 *)((void *)this) + 0x24, ((struct PafSurfInfo *) this)->ptr0, a1, a2, a3, a4, x20, x24);
+        return func_000789B4(&this->f24, this->ptr0, a1, a2, a3, a4, x20, x24);
     }
-    func_000D1D44((PafVec *)((u8 *)((void *)this) + 0x24));
+    func_000D1D44(&this->f24);
     return 1;
 }
 #else
@@ -1076,18 +1081,32 @@ static inline void Slot_D32DC_Free(u8 *p) {
     }
 }
 
-struct SlotHost_D32DC { void Method(); };
+struct SlotHost_D32DC {
+    u8 pad0[0x14];
+    u8 *slot14;
+    u8 *slot18;
+    u8 pad1C[0xC];
+    s32 f28;
+    void Method();
+};
 void SlotHost_D32DC::Method() {
-    Slot_D32DC_Free(*(u8 **)(((u8 *)this) + 0x14));
-    Slot_D32DC_Free(*(u8 **)(((u8 *)this) + 0x18));
-    func_0007B44C((s32 *)(((u8 *)this) + 0x28));
+    Slot_D32DC_Free(this->slot14);
+    Slot_D32DC_Free(this->slot18);
+    func_0007B44C(&this->f28);
 }
 
-struct SlotHost_D3388 { void Method(); };
+struct SlotHost_D3388 {
+    u8 pad0[0x14];
+    u8 *slot14;
+    u8 *slot18;
+    u8 pad1C[0xC];
+    s32 f28;
+    void Method();
+};
 void SlotHost_D3388::Method() {
-    Slot_D32DC_Free(*(u8 **)(((u8 *)this) + 0x14));
-    Slot_D32DC_Free(*(u8 **)(((u8 *)this) + 0x18));
-    func_0007B44C((s32 *)(((u8 *)this) + 0x28));
+    Slot_D32DC_Free(this->slot14);
+    Slot_D32DC_Free(this->slot18);
+    func_0007B44C(&this->f28);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D32DC);
@@ -1779,12 +1798,18 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007AF74);
 #endif
 
 #if FW_VERSION == 100
-struct SlotHost_7B020 { void Method(s32 which); };
+struct SlotHost_7B020 {
+    char *owner;
+    u8 pad4[0x10];
+    u8 *slot14;
+    u8 *slot18;
+    void Method(s32 which);
+};
 void SlotHost_7B020::Method(s32 which) {
-    PafSemaLock lock((s32 *)(*(char **)((char *)this) + 0x18C));
-    u8 **slot = (u8 **)(((char *)this) + 0x14);
+    PafSemaLock lock((s32 *)(this->owner + 0x18C));
+    u8 **slot = &this->slot14;
     if (which != 0) {
-        slot = (u8 **)(((char *)this) + 0x18);
+        slot = &this->slot18;
     }
     Slot_D32DC_Free(*slot);
     *slot = 0;

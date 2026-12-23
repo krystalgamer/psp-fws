@@ -7,13 +7,14 @@
 #if FW_VERSION == 100
 struct VAlloc5FD60 { u8 dummy; };
 struct VStrTmp5FD60 {
-    char *buf;
+    MuBuf_00001290 b;
     s32 len;
     s32 unk8;
-    VStrTmp5FD60(const char *s, const VAlloc5FD60 &a = VAlloc5FD60()) : buf(&PRX_ZERO), len(0) {
+    VStrTmp5FD60(const char *s, const VAlloc5FD60 &a = VAlloc5FD60()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_00001340((s32)this, (s32)s);
     }
-    ~VStrTmp5FD60() { ((MuBuf_00001290 *)this)->~MuBuf_00001290(); }
 };
 Class_0005FD60::Class_0005FD60() : base4() {
     Class_0005FD60((const VStr &)VStrTmp5FD60(0));

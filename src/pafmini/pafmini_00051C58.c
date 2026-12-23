@@ -52,10 +52,13 @@ void func_00055BA4(void *arg0, int arg1, void *arg2) {
 }
 
 
-struct W_55BC0 { int Method(int a, int b, unsigned char c); };
+struct W_55BC0 {
+    int (**vtable)(W_55BC0 *, int, int);
+    int Method(int a, int b, unsigned char c);
+};
 int W_55BC0::Method(int a, int b, unsigned char c) {
     if (a != 0) return -1;
-    return ((int (*)(int *, int, int))((int *)((int *)this)[0])[3])(((int *)this), b, c);
+    return this->vtable[3](this, b, c);
 }
 
 struct V_00055C04 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
@@ -675,24 +678,34 @@ struct Lsq_00057484 { Ndq_00057484 *head; int n; };
 extern "C" void func_00057484(Lsq_00057484 *l, void *x);
 
 #if FW_VERSION == 100
-extern "C" void func_000570B0(char *, int, char *);
-extern "C" void func_000571F4(char *);
+extern "C" void func_000570B0(void *, int, char *);
+extern "C" void func_000571F4(void *);
 
 struct W_57418 { char ** Method(); };
-struct W_56FC8 { void Method(); };
+struct W_56FC8 {
+    u8 pad0[0x1D0];
+    int f1D0;
+    u8 pad1D4[0x460 - 0x1D4];
+    char *f460;
+    u8 pad464[0x8];
+    char *f46C;
+    u8 f470[0x10];
+    u8 f480;
+    void Method();
+};
 void W_56FC8::Method() {
-    if (*(u8 *) (((char *)this) + 0x480) != 0) {
+    if (this->f480 != 0) {
         char *head;
         struct { char *p; int pad[3]; } it;
-        ((W_57418 *)(((char *)this) + 0x460))->Method();
-        func_00057484((Lsq_00057484 *) (((char *)this) + 0x460), ((char *)this) + 0x470);
-        head = *(char **) (((char *)this) + 0x460);
+        ((W_57418 *)&this->f460)->Method();
+        func_00057484((Lsq_00057484 *)&this->f460, this->f470);
+        head = this->f460;
         it.p = *(char **) (head + 4);
-        *(char **) (((char *)this) + 0x46C) = it.p;
-        func_000570B0(((char *)this), *(int *) (((char *)this) + 0x1D0), *(char **) (head + 4) + 8);
-        *(u8 *) (((char *)this) + 0x480) = 0;
+        this->f46C = it.p;
+        func_000570B0(this, this->f1D0, *(char **) (head + 4) + 8);
+        this->f480 = 0;
     }
-    func_000571F4(((char *)this));
+    func_000571F4(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056FC8);
@@ -701,12 +714,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056FC8);
 struct x57048T { float a, b, c, d; };
 struct x57048U { char *p; float f; };
 extern "C" void func_00057510(void *, void *);
-extern "C" void func_00057048(char *a, char *b, void *c);
+extern "C" void func_00057048(void *a, char *b, void *c);
 
-extern "C" void func_00057048(char *a, char *b, void *c) {
+extern "C" void func_00057048(void *a, char *b, void *c) {
     x57048T t;
     x57048U u;
-    ((void(*)(x57048T *,char *,char *))func_0008B328)(&t, a + 0x390, b + 0x2D0);
+    ((void(*)(x57048T *,char *,char *))func_0008B328)(&t, (char *)a + 0x390, b + 0x2D0);
     *(float *)(b + 0x1F8) = t.c;
     u.p = b;
     u.f = t.c + *(float *)(b + 0x1F4);
@@ -739,32 +752,31 @@ struct Ls_7618;
 extern "C" void func_0005758C(Lsq_0005758C *l, void *x);
 extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x);
 
-struct W_570B0 { void Method(s32 w_v, char *q); };
+struct W_570B0 : Obj_570B0 { void Method(s32 w_v, char *q); };
 void W_570B0::Method(s32 w_v, char *q) {
-    Obj_570B0 *self = (Obj_570B0 *) ((char *)this);
     paf::PhWidget *w = (paf::PhWidget *) w_v;
     s32 t = *(s32 *) ((u8 *) w + 0x1F0);
     if (t != 0) {
         if (t == 3) {
-            func_0005758C((Lsq_0005758C *) &self->list_head, self->unk470);
-            q = (char *) self->list_head->prev->val;
+            func_0005758C((Lsq_0005758C *) &this->list_head, this->unk470);
+            q = (char *) this->list_head->prev->val;
         } else if (t == 4) {
-            Iter_570B0 it = ((Iter_570B0 (*)(void *, Iter_570B0 const &, void *)) func_00057618)(&self->list_head, Iter_570B0(self->unk46C), self->unk470);
+            Iter_570B0 it = ((Iter_570B0 (*)(void *, Iter_570B0 const &, void *)) func_00057618)(&this->list_head, Iter_570B0(this->unk46C), this->unk470);
             q = (char *) it.node->val;
         }
     }
     if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) != 0) {
-        func_00057048((char *) self, (char *) w, q);
+        func_00057048(this, (char *) w, q);
     }
     if (*((u8 *) w + 0x1FF) != 0) {
         s32 n = *(s32 *) ((u8 *) w + 0x1DC);
         if (n == 0) goto out;
         for (s32 i = 0; i < n; i++) {
-            func_000570B0((char *) self, (s32) w->GetChild(i), q);
+            func_000570B0(this, (s32) w->GetChild(i), q);
         }
     }
     if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) == 0) {
-        func_00057048((char *) self, (char *) w, q);
+        func_00057048(this, (char *) w, q);
     }
 out:;
 }
@@ -845,13 +857,12 @@ struct Widget_571F4 {
     u8 mat[0x40];
 };
 
-struct W_571F4 { void Method(); };
+struct W_571F4 : PhScene_571F4 { void Method(); };
 void W_571F4::Method() {
-    PhScene_571F4 *self = (PhScene_571F4 *)((char *)this);
     ListIter_571F4 it;
-    for (it = self->list.begin(); it != self->list.end(); it++) {
+    for (it = this->list.begin(); it != this->list.end(); it++) {
         DrawVec_571F4 &vec = *it;
-        if (self->unk410 == 0) {
+        if (this->unk410 == 0) {
             ((void (*)(VecIter_571F4, VecIter_571F4))func_000576B4)(vec.begin(), vec.end());
         }
         VecIter_571F4 vit;
@@ -879,16 +890,18 @@ extern "C" void func_00057324(H_00057324 *t) {
 }
 
 
-struct W_57360 { void Method(); };
+struct W_57360 {
+    char *head;
+    void Method();
+};
 void W_57360::Method() {
-    char **self = (char **)((void *)this);
-    char *head = self[0];
+    char *head = this->head;
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
         func_000573D8(n + 8);
         sce_paf_private_free2(n);
-        head = self[0];
+        head = this->head;
         n = next;
     }
     sce_paf_private_free2(head);

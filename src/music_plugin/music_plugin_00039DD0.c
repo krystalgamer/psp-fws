@@ -71,7 +71,7 @@ struct Parser39DD0 {
     s32 f30;    // 0x30 (sp+0x40)
     u8 pad34[0xC];
 
-    Parser39DD0() { new ((void *)this) Class_0005F7C8(); }
+    Parser39DD0() { new (this) Class_0005F7C8(); }
     ~Parser39DD0() { ((Class_0005F7C8 *)this)->Class_0005F7C8::~Class_0005F7C8(); }
     s32 Open(const char *p) { return ((Class_0005E718 *)this)->Class_0005E718::Open(p); }
     s32 Load() { return ((Class_0005F7C8 *)this)->Class_0005F7C8::Load(); }

@@ -389,16 +389,13 @@ s32 func_00045A04(void) {
 #if FW_VERSION == 100
 extern "C" s32 func_0004870C(void *, s32 *);
 struct MuStr45A2C {
-    char *buf;
+    MuBuf_00001290 b;
     s32 len;
     s32 pad[6];
     MuStr45A2C(const char *p) {
-        buf = (char *) &PRX_ZERO;
+        b.buf = (char *) &PRX_ZERO;
         len = 0;
         func_00001340(this, p);
-    }
-    ~MuStr45A2C() {
-        ((MuBuf_00001290 *) this)->~MuBuf_00001290();
     }
 };
 

@@ -2092,22 +2092,16 @@ struct Obj_153A8 {
     void SetAttr1(const psjsname &name, const PSJSValue &val);
 };
 
-struct Widget_153A8 {
-    u8 pad0[0x1FE];
-    bool f1FE;
-    bool f1FF;
-    void SetCallBack(s32 id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {
-        ((paf::PhHandler *)this)->SetCallBack(id, cb, arg);
-    }
+struct Widget_153A8 : public paf::PhWidget {
     void Show() {
-        f1FE = true;
-        f1FF = true;
-        ((paf::PhWidget *)this)->UpdateCameras();
+        unk1FE = 1;
+        unk1FF = 1;
+        UpdateCameras();
     }
     void Hide() {
-        f1FE = false;
-        f1FF = false;
-        ((paf::PhWidget *)this)->UpdateCameras();
+        unk1FE = 0;
+        unk1FF = 0;
+        UpdateCameras();
     }
 };
 

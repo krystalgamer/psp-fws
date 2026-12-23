@@ -130,12 +130,12 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000534);
 Class_0000CEB0::Class_0000CEB0(s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    ((VisObj *)this)->unk8 = arg2;
-    ((VisObj *)this)->unk4 = 0;
+    this->unk8 = arg2;
+    this->unk4 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x340)));
-    func_00000948(temp_v0, ((VisObj *)this)->unk8, 0);
-    ((VisObj *)this)->unk4 = temp_v0;
-    func_00000CC0(((VisObj *)this)->unk4, ((s32) paf::View::Find((char const*) (&D_0000CE90))));
+    func_00000948(temp_v0, this->unk8, 0);
+    this->unk4 = temp_v0;
+    func_00000CC0(this->unk4, ((s32) paf::View::Find((char const*) (&D_0000CE90))));
 }
 #else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000564);
@@ -225,8 +225,8 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000008C4);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000948);
 
 Class_0000CE40::~Class_0000CE40() {
-    ((VisObj *)this)->unk330 = 0;
-    ((paf::PhHandler *) (this))->paf::PhHandler::KillTimerCB(0);
+    this->unk330 = 0;
+    paf::PhHandler::KillTimerCB(0);
 }
 
 #if FW_VERSION >= 350

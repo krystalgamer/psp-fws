@@ -334,7 +334,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A91C);
 Class_00056EA0::~Class_00056EA0() {
     s32 temp_a1;
 
-    temp_a1 = ((LftvMwSmall *)this)->unk04;
+    temp_a1 = this->unk04;
     if (temp_a1 > 0) {
         sceKernelDeleteSema((u32) temp_a1);
     }

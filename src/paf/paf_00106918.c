@@ -4,9 +4,14 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00106918(s32 self, s32 a, s32 b) {
+struct Appear_106918 {
+    u8 pad0[0x1C];
+    s32 stext;
+    s32 Method(s32 a, s32 b);
+};
+s32 Appear_106918::Method(s32 a, s32 b) {
     s32 r = -1;
-    s32 w = *(s32 *) (self + 0x1C);
+    s32 w = stext;
     if (w != 0) {
         if (b == 0) {
             ((void (*)(s32, s32)) func_000CC8B0)(a, w + 0x34);

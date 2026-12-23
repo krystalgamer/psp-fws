@@ -1978,20 +1978,29 @@ s32 func_000961A4(void) {
 }
 
 #if FW_VERSION == 100
-s32 func_000961AC(s32 *self, s32 *src) {
-    s32 cnt = self[0x182];
-    s32 cap = self[0x183];
+struct EvQueue_961AC {
+    s32 buf[0x180];
+    s32 head;
+    s32 tail;
+    s32 cnt;
+    s32 cap;
+    s32 Push(s32 *src);
+    s32 Pop(s32 *out);
+};
+s32 EvQueue_961AC::Push(s32 *src) {
+    s32 c = cnt;
+    s32 cp = cap;
     s32 r = 2;
-    if (cnt != cap) {
-        s32 head = self[0x180];
-        s32 *d = (s32 *)(head * 12 + (s32)self);
+    if (c != cp) {
+        s32 h = head;
+        s32 *d = (s32 *)(h * 12 + (s32)buf);
         r = 0;
         d[0] = src[0];
         d[1] = src[1];
         d[2] = src[2];
-        s32 m = (head + 1) % cap;
-        self[0x182] = cnt + 1;
-        self[0x180] = m;
+        s32 m = (h + 1) % cp;
+        cnt = c + 1;
+        head = m;
     }
     return r;
 }
@@ -2000,20 +2009,20 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000961AC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0009621C(s32 *self, s32 *out) {
-    s32 cnt = self[0x182];
+s32 EvQueue_961AC::Pop(s32 *out) {
+    s32 c = cnt;
     s32 r = 3;
-    if (cnt != 0) {
-        s32 head = self[0x181];
-        s32 cap = self[0x183];
+    if (c != 0) {
+        s32 h = tail;
+        s32 cp = cap;
         r = 0;
-        s32 *d = (s32 *)(head * 12 + (s32)self);
+        s32 *d = (s32 *)(h * 12 + (s32)buf);
         out[0] = d[0];
         out[1] = d[1];
         out[2] = d[2];
-        s32 m = (head + 1) % cap;
-        self[0x182] = cnt - 1;
-        self[0x181] = m;
+        s32 m = (h + 1) % cp;
+        cnt = c - 1;
+        tail = m;
     }
     return r;
 }

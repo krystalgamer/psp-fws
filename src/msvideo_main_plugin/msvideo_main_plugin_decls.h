@@ -519,6 +519,9 @@ public:
 /* vtable _ZTV14Class_000B2CE8 is data (vptr = label - 8 + 8) */
 class Class_000B2CE8 : public Class_000B27F8 {
 public:
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
     virtual ~Class_000B2CE8();
 };
 #endif
@@ -527,6 +530,8 @@ public:
 /* vtable _ZTV16Class_000B2CE8_2 is data (vptr = label - 8 + 8) */
 class Class_000B2CE8_2 : public Class_000B27F8 {
 public:
+    s32 unk0C;
+    s32 unk10;
     virtual ~Class_000B2CE8_2();
 };
 #endif
@@ -737,6 +742,9 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000B40C8 {
 public:
+    s32 unk04;
+    s32 unk08;
+    u8 unk0C[4];
     virtual void vf0();
     virtual ~Class_000B40C8();
     virtual void vf3();
@@ -747,7 +755,7 @@ public:
 /* vtable _ZTV14Class_000B4080 is data (vptr = label - 8 + 8) */
 class Class_000B4080 : public Class_000B40C8 {
 public:
-    u8 pad4[0x38];
+    u8 pad10[0x3C - sizeof(Class_000B40C8)];
     virtual ~Class_000B4080();
     virtual void vf4();
 };

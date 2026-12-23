@@ -17,16 +17,16 @@ s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern "C" s32 func_00034E18(s32 res, u16 id);
 
-struct Res_F204 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+struct Res_F204 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
 s32 Res_F204::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*((s32 *)this) != 0) goto fail;
+    if (this->type != 0) goto fail;
     ptr = 0;
-    err = func_0000FF30((s32)((s32 *)this), a1, 0x400, 0, (s32)&ptr);
+    err = func_0000FF30((s32)this, a1, 0x400, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_00034E18((s32)((s32 *)this), 0xF004);
+        u32 base = func_00034E18((s32)this, 0xF004);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -55,16 +55,16 @@ s32 func_0000F2D0(s32 *arg0, s32 arg1, s32 *arg2) {
 }
 
 #if FW_VERSION == 100
-struct Res_F2F4 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+struct Res_F2F4 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
 s32 Res_F2F4::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*((s32 *)this) != 0) goto fail;
+    if (this->type != 0) goto fail;
     ptr = 0;
-    err = func_0000FF30((s32)((s32 *)this), a1, 0x500, 0, (s32)&ptr);
+    err = func_0000FF30((s32)this, a1, 0x500, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_00034E18((s32)((s32 *)this), 0xF006);
+        u32 base = func_00034E18((s32)this, 0xF006);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -113,16 +113,16 @@ s32 func_0000F458(s32 arg0, const char *name, s32 *out) {
 }
 
 #if FW_VERSION == 100
-struct Res_F47C { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+struct Res_F47C { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
 s32 Res_F47C::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*((s32 *)this) != 0) goto fail;
+    if (this->type != 0) goto fail;
     ptr = 0;
-    err = func_0000FF30((s32)((s32 *)this), a1, 0x600, 0, (s32)&ptr);
+    err = func_0000FF30((s32)this, a1, 0x600, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_00034E18((s32)((s32 *)this), 0xF005);
+        u32 base = func_00034E18((s32)this, 0xF005);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -911,14 +911,20 @@ s32 func_00011374(void) {
     return 0;
 }
 
-struct Res_1137C { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5); };
+struct Res_11418 {
+    s32 type;
+    s32 fd;
+    s32 f08;
+    u8 *hdr;
+};
+struct Res_1137C : Res_11418 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5); };
 s32 Res_1137C::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
-    if (((s32 *)this)[0] == 1) {
-        r = func_0000F1E0((s32)((s32 *)this), p1, (s32)&loc);
+    if (this->type == 1) {
+        r = func_0000F1E0((s32)this, p1, (s32)&loc);
         if (r == 0) {
-            r = func_00011418((Res_11418 *)((s32 *)this), loc, p2, p3, p4, p5);
+            r = func_00011418(this, loc, p2, p3, p4, p5);
         }
     }
     return r;
@@ -926,12 +932,6 @@ s32 Res_1137C::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
 
 #if FW_VERSION == 100
 extern "C" s64 sceIoLseek(s32, s64, s32);
-struct Res_11418 {
-    s32 type;
-    s32 fd;
-    s32 f08;
-    u8 *hdr;
-};
 static inline u16 mk2_11418(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
 }
@@ -984,14 +984,14 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00011418);
 #endif
 
 
-struct Res_35D7C { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7); };
+struct Res_35D7C : Res_11418 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7); };
 s32 Res_35D7C::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
-    if (((s32 *)this)[0] == 1) {
-        r = func_0000F458((s32) ((s32 *)this), (const char *) p1, &loc);
+    if (this->type == 1) {
+        r = func_0000F458((s32)this, (const char *) p1, &loc);
         if (r == 0) {
-            r = func_00035E38((Res_11418 *)((s32 *)this), loc, p2, p3, p4, p5, p6, p7);
+            r = func_00035E38(this, loc, p2, p3, p4, p5, p6, p7);
         }
     }
     return r;
@@ -1053,14 +1053,14 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035E38);
 #endif
 
 
-struct Res_360A8 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5); };
+struct Res_360A8 : Res_11418 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5); };
 s32 Res_360A8::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
-    if (((s32 *)this)[0] == 1) {
-        r = func_0000F2D0(((s32 *)this), p1, &loc);
+    if (this->type == 1) {
+        r = func_0000F2D0(&this->type, p1, &loc);
         if (r == 0) {
-            r = func_00036144((Res_11418 *)((s32 *)this), loc, p2, p3, p4, p5);
+            r = func_00036144(this, loc, p2, p3, p4, p5);
         }
     }
     return r;

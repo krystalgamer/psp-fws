@@ -124,45 +124,79 @@ s32 func_000C72A0(void) {
 
 extern "C" void func_000C8C60(void *, void *);
 
-struct H_C72AC { void Method(s32 a1); };
+struct H_C72AC {
+    const void *vt0;
+    const void *f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    char f18;
+    u8 pad19[0x150 - 0x19];
+    u8 arr150[0x10];
+    u8 arr160[0x10];
+    u8 arr170[0x10];
+    u8 arr180[0x10];
+    u8 arr190[0x10];
+    u8 arr1A0[0xC];
+    s32 f1AC;
+    void Method(s32 a1);
+};
 void H_C72AC::Method(s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
-    *(const void **)((char *)this) = D_00199230;
-    *(const void **)(((char *)this) + 4) = ((char*)&D_001ABCF0);
-    *(s32 *)(((char *)this) + 0x14) = a1;
-    *(s32 *)(((char *)this) + 8) = 0;
-    *(s32 *)(((char *)this) + 0x10) = 0;
-    *(char *)(((char *)this) + 0x18) = 0;
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x150, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x160, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x170, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x180, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x190, t1);
-    func_000C8C60(((char *)this) + 0x1A0, t2);
-    *(s32 *)(((char *)this) + 0x1AC) = 0;
+    vt0 = D_00199230;
+    f4 = ((char*)&D_001ABCF0);
+    f14 = a1;
+    f8 = 0;
+    f10 = 0;
+    f18 = 0;
+    ((void(*)(void *,void *))func_000C8C10)(arr150, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr160, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr170, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr180, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr190, t1);
+    func_000C8C60(arr1A0, t2);
+    f1AC = 0;
 }
 
 
-struct H_C7358 { void Method(s32 a1); };
+struct H_C7358 {
+    const void *vt0;
+    const void *f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    char f18;
+    u8 pad19[0x150 - 0x19];
+    u8 arr150[0x10];
+    u8 arr160[0x10];
+    u8 arr170[0x10];
+    u8 arr180[0x10];
+    u8 arr190[0x10];
+    u8 arr1A0[0xC];
+    s32 f1AC;
+    void Method(s32 a1);
+};
 void H_C7358::Method(s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
-    *(const void **)((char *)this) = D_00199230;
-    *(const void **)(((char *)this) + 4) = ((char*)&D_001ABCF0);
-    *(s32 *)(((char *)this) + 0x14) = a1;
-    *(s32 *)(((char *)this) + 8) = 0;
-    *(s32 *)(((char *)this) + 0x10) = 0;
-    *(char *)(((char *)this) + 0x18) = 0;
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x150, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x160, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x170, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x180, t1);
-    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x190, t1);
-    func_000C8C60(((char *)this) + 0x1A0, t2);
-    *(s32 *)(((char *)this) + 0x1AC) = 0;
+    vt0 = D_00199230;
+    f4 = ((char*)&D_001ABCF0);
+    f14 = a1;
+    f8 = 0;
+    f10 = 0;
+    f18 = 0;
+    ((void(*)(void *,void *))func_000C8C10)(arr150, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr160, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr170, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr180, t1);
+    ((void(*)(void *,void *))func_000C8C10)(arr190, t1);
+    func_000C8C60(arr1A0, t2);
+    f1AC = 0;
 }
 
 extern "C" void func_000C8C9C(void *);

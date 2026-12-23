@@ -217,15 +217,18 @@ s32 func_000B98DC(u8 *, s32 *);
 s32 func_000BE828(void *);
 s32 func_000BE8A4(void *, s32, ItemA8_BE8A4 *);
 }
-extern "C" s32 func_000B993C(u8 *self, u8 *out, s32 maxCount) {
-    if (__builtin_expect(self == 0, 0)) {
+struct Obj_B993C {
+    s32 GetList(u8 *out, s32 maxCount);
+};
+s32 Obj_B993C::GetList(u8 *out, s32 maxCount) {
+    if (__builtin_expect(this == 0, 0)) {
         return 0x80460002;
     }
     if (__builtin_expect(out == 0, 0)) {
         return 0x80460003;
     }
     s32 err;
-    s32 cnt = func_000B98DC(self, &err);
+    s32 cnt = func_000B98DC((u8 *)this, &err);
     if (__builtin_expect(err != 0, 0)) {
         return err;
     }

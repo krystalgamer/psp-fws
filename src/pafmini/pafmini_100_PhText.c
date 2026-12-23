@@ -56,10 +56,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhText", _ZN3paf6PhTextC1EPNS_8PhWidgetEPN
 struct Appear69E74 {
     void **vt;
 };
-struct Obj69E74 {
-    u8 pad0[0x1E8];
-    Appear69E74 *appear;
-    u8 pad1EC[0x144];
+struct Obj69E74 : public paf::PhWidget {
     void *vscroll;
     u8 dirtyMax;
     u8 dirtyVis;
@@ -70,11 +67,11 @@ extern "C" void func_0007EFAC(void *, float);
 extern "C" void func_0007F070(void *, float);
 
 void Obj69E74::Update() {
-    ((paf::PhWidget *)this)->UpdateState();
+    UpdateState();
     if (this->vscroll == 0) {
         return;
     }
-    if (((s32 (*)(void *)) this->appear->vt[0x88 / 4])(this->appear) == 0) {
+    if (((s32 (*)(void *)) (*(void ***) this->appear)[0x88 / 4])(this->appear) == 0) {
         return;
     }
     if (this->dirtyMax) {
@@ -207,8 +204,11 @@ void paf::PhText::GetFirstLine() const {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhText", _ZN3paf6PhText15SetColumnOffsetEf);
 #else
 #if FW_VERSION == 100
-extern "C" void func_0008189C(s32 *self) {
-    s32 p = self[0x1E8 / 4];
+struct PhText_8189C : public paf::PhWidget {
+    void SetColumnOffset();
+};
+void PhText_8189C::SetColumnOffset() {
+    s32 p = (s32) this->appear;
     if (p != 0) {
         ((void(*)(s32))func_00078450)(p);
     }

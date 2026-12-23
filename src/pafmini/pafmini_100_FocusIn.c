@@ -521,7 +521,17 @@ typedef s32 (*PhSVf0)(void *);
 typedef s32 (*PhSVfF)(void *, s32, float);
 typedef s32 (*PhSVfV)(void *, s32, vec4 const *);
 
-struct Appear_72D18 { s32 Method(s32 id, float v); };
+struct Appear_72D18 {
+    u8 pad0[8];
+    paf::PhSRender sr;
+    s32 unk1C;
+    void *unk20;
+    void *unk24;
+    u8 pad28[8];
+    paf::PhSPrim prim0;
+    paf::PhSPrim prim1;
+    s32 Method(s32 id, float v);
+};
 s32 Appear_72D18::Method(s32 id, float v) {
     s32 var_s2;
     s32 var_v0;
@@ -531,32 +541,42 @@ s32 Appear_72D18::Method(s32 id, float v) {
 
     if (id >= 0xC) {
         if (id < 0x19) {
-            o = *(void **) (((u8 *)this) + 0x24);
+            o = unk24;
             var_s2 = (*(PhSVf0 **) o)[5](o);
-            var_s2 |= ((s32 (*)(s32, s32, float)) func_00055204)((s32) ((u8 *)this) + 0x30, id, v);
-            var_s2 |= ((s32 (*)(s32, s32, float)) func_00055204)((s32) ((u8 *)this) + 0xF0, id, v);
-            o2 = *(void **) (((u8 *)this) + 0x20);
+            var_s2 |= ((s32 (*)(s32, s32, float)) func_00055204)((s32) &prim0, id, v);
+            var_s2 |= ((s32 (*)(s32, s32, float)) func_00055204)((s32) &prim1, id, v);
+            o2 = unk20;
             if (__builtin_expect(o2 != 0, 0)) {
                 var_s2 |= (*(PhSVfF **) o2)[5](o2, id, v);
             }
-            if (__builtin_expect(*(s32 *) (((u8 *)this) + 0x1C) != 0, 0)) {
-                var_s2 |= ((s32 (*)(s32, s32, float)) func_0004A184)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
+            if (__builtin_expect(unk1C != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, float)) func_0004A184)(unk1C, id, v);
             }
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_00073930((StyleHost *) ((u8 *)this)) >= 0) {
-                var_v1 = ((s32 (*)(s32, s32, float)) func_0004A184)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
+            if (func_00073930((StyleHost *) this) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, float)) func_0004A184)(unk1C, id, v);
             }
             var_v0 = var_v1;
         }
     } else {
-        var_v0 = ((paf::PhSRender *) (((u8 *)this) + 8))->SetStyle(id, v);
+        var_v0 = sr.SetStyle(id, v);
     }
     return var_v0;
 }
 
-struct Appear_72E2C { s32 Method(s32 id, vec4 const *v); };
+struct Appear_72E2C {
+    u8 pad0[8];
+    paf::PhSRender sr;
+    s32 unk1C;
+    void *unk20;
+    void *unk24;
+    u8 pad28[8];
+    paf::PhSPrim prim0;
+    paf::PhSPrim prim1;
+    s32 Method(s32 id, vec4 const *v);
+};
 s32 Appear_72E2C::Method(s32 id, vec4 const *v) {
     s32 var_s2;
     s32 var_v0;
@@ -566,27 +586,27 @@ s32 Appear_72E2C::Method(s32 id, vec4 const *v) {
 
     if (id >= 0xC) {
         if (id < 0x19) {
-            o = *(void **) (((u8 *)this) + 0x24);
+            o = unk24;
             var_s2 = (*(PhSVf0 **) o)[6](o);
-            var_s2 |= ((paf::PhSPrim *) (((u8 *)this) + 0x30))->SetStyle(id, *v);
-            var_s2 |= ((paf::PhSPrim *) (((u8 *)this) + 0xF0))->SetStyle(id, *v);
-            o2 = *(void **) (((u8 *)this) + 0x20);
+            var_s2 |= prim0.SetStyle(id, *v);
+            var_s2 |= prim1.SetStyle(id, *v);
+            o2 = unk20;
             if (__builtin_expect(o2 != 0, 0)) {
                 var_s2 |= (*(PhSVfV **) o2)[6](o2, id, v);
             }
-            if (__builtin_expect(*(s32 *) (((u8 *)this) + 0x1C) != 0, 0)) {
-                var_s2 |= ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
+            if (__builtin_expect(unk1C != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(unk1C, id, v);
             }
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_00073930((StyleHost *) ((u8 *)this)) >= 0) {
-                var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(*(s32 *) (((u8 *)this) + 0x1C), id, v);
+            if (func_00073930((StyleHost *) this) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(unk1C, id, v);
             }
             var_v0 = var_v1;
         }
     } else {
-        var_v0 = ((paf::PhSRender *) (((u8 *)this) + 8))->SetStyle(id, *v);
+        var_v0 = sr.SetStyle(id, *v);
     }
     return var_v0;
 }
@@ -870,22 +890,29 @@ public:
     bool flag;
 };
 
-struct Appear_73640 { s32 Method(); };
+struct Appear_73640 {
+    u8 pad0[8];
+    paf::PhSRender sr;
+    s32 unk1C;
+    StyleW *unk20;
+    u8 *unk24;
+    s32 Method();
+};
 s32 Appear_73640::Method() {
     s32 r = 0;
     StyleW *o;
 
-    if (*(StyleW **) (((u8 *)this) + 0x20) == 0) {
+    if (unk20 == 0) {
         o = (StyleW *) operator new(0x3C0);
-        func_0003DDCC(o, ((u8 *)this) + 8);
-        *(StyleW **) (((u8 *)this) + 0x20) = o;
+        func_0003DDCC(o, &sr);
+        unk20 = o;
         r = -1;
         if (o != 0) {
-            o->SetV(0x12, (vec4 const *) (*(u8 **) (((u8 *)this) + 0x24) + 0x30));
-            (*(StyleW **) (((u8 *)this) + 0x20))->SetI(0xE, *(s32 *) (*(u8 **) (((u8 *)this) + 0x24) + 0x60));
-            (*(StyleW **) (((u8 *)this) + 0x20))->flag = 0;
-            (*(StyleW **) (((u8 *)this) + 0x20))->SetI(0xF, 0x20);
-            (*(StyleW **) (((u8 *)this) + 0x20))->SetI(0x19, 1);
+            o->SetV(0x12, (vec4 const *) (unk24 + 0x30));
+            unk20->SetI(0xE, *(s32 *) (unk24 + 0x60));
+            unk20->flag = 0;
+            unk20->SetI(0xF, 0x20);
+            unk20->SetI(0x19, 1);
             r = 1;
         }
     }
@@ -1702,40 +1729,58 @@ struct AP_74B68 : APb_74B68 {
     void Construct2(s32 o);
 };
 void AP_74B68::Construct1(void *o) { new (this) AP_74B68(o); }
-void AP_74B68::Construct2(s32 o) { new ((void *)this) AP_74B68((void *)o); }
+void AP_74B68::Construct2(s32 o) { new (this) AP_74B68((void *)o); }
 
 struct RC_74C70 { virtual ~RC_74C70(); int refCount; };
 
-struct Appear_74C70 { void Method(); };
+struct Appear_74C70 {
+    void *vt0;
+    u8 pad4[4];
+    void *vt8;
+    u8 padC[0x44 - 0xC];
+    RC_74C70 *rc44;
+    paf::MiconPointee *mp48;
+    paf::MiconPointee *mp4C;
+    void Method();
+};
 void Appear_74C70::Method() {
-    *(void **) ((char *)this) = D_000D9BF8;
-    paf::MiconPointee *a = *(paf::MiconPointee **) (((char *)this) + 0x4C);
+    vt0 = D_000D9BF8;
+    paf::MiconPointee *a = mp4C;
     if (a != 0)
         a->Release();
-    paf::MiconPointee *b = *(paf::MiconPointee **) (((char *)this) + 0x48);
+    paf::MiconPointee *b = mp48;
     if (b != 0)
         b->Release();
-    RC_74C70 *c = *(RC_74C70 **) (((char *)this) + 0x44);
+    RC_74C70 *c = rc44;
     if (c != 0 && --c->refCount <= 0)
         delete c;
-    *(void **) ((char *)this) = (void *) &D_000D80D8;
-    *(void **) (((char *)this) + 8) = (void *) &D_000D1930;
+    vt0 = (void *) &D_000D80D8;
+    vt8 = (void *) &D_000D1930;
 }
 
-struct Appear_74D14 { void Method(); };
+struct Appear_74D14 {
+    void *vt0;
+    u8 pad4[4];
+    void *vt8;
+    u8 padC[0x44 - 0xC];
+    RC_74C70 *rc44;
+    paf::MiconPointee *mp48;
+    paf::MiconPointee *mp4C;
+    void Method();
+};
 void Appear_74D14::Method() {
-    *(void **) ((char *)this) = D_000D9BF8;
-    paf::MiconPointee *a = *(paf::MiconPointee **) (((char *)this) + 0x4C);
+    vt0 = D_000D9BF8;
+    paf::MiconPointee *a = mp4C;
     if (a != 0)
         a->Release();
-    paf::MiconPointee *b = *(paf::MiconPointee **) (((char *)this) + 0x48);
+    paf::MiconPointee *b = mp48;
     if (b != 0)
         b->Release();
-    RC_74C70 *c = *(RC_74C70 **) (((char *)this) + 0x44);
+    RC_74C70 *c = rc44;
     if (c != 0 && --c->refCount <= 0)
         delete c;
-    *(void **) ((char *)this) = (void *) &D_000D80D8;
-    *(void **) (((char *)this) + 8) = (void *) &D_000D1930;
+    vt0 = (void *) &D_000D80D8;
+    vt8 = (void *) &D_000D1930;
 }
 
 struct Ref_74DB8 {
@@ -2296,27 +2341,43 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008CE0C);
 
 extern "C" void func_0008CFE0(char *);
 
-struct Appear_8CE94 { void Method(vec4 *v); };
+struct Appear_8CE94 {
+    u8 pad0[0x20];
+    paf::PhSPrim prim20;
+    u8 padE0[0x3E0 - 0xE0];
+    paf::PhSPrim prim3E0;
+    void Method(vec4 *v);
+};
 void Appear_8CE94::Method(vec4 *v) {
-    ((paf::PhSPrim *)(((char *)this) + 0x20))->SetStyle(0x12, *(const vec4 *)(v));
-    char *q = ((char *)this) + 0x3E0;
+    prim20.SetStyle(0x12, *(const vec4 *)(v));
+    paf::PhSPrim *q = &prim3E0;
     vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
-    ((paf::PhSPrim *)(q))->SetStyle(0x12, *(const vec4 *)(&r));
-    func_0008CFE0(((char *)this));
-    func_0008D0B8((s32) ((char *)this));
+    q->SetStyle(0x12, *(const vec4 *)(&r));
+    func_0008CFE0((char *)this);
+    func_0008D0B8((s32)this);
 }
 
 extern "C" void sceGumTranslate(void *);
 
-struct Appear_8CF28 { void Method(); };
+struct Appear_8CF28 {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0x18];
+    u8 text20[0x3C0];
+    u8 text3E0[0x3C0];
+    u8 text7A0[0x3C0];
+    u8 padB60[0x10];
+    float trB70[3];
+    void Method();
+};
 void Appear_8CF28::Method() {
-    if (*(char **) (((char *)this) + 4) == 0) return;
-    vec4 v = *(vec4 *) (*(char **) (((char *)this) + 4) + 0x210);
-    v.w = v.w * *(float *) (*(char **) (((char *)this) + 4) + 0x208);
-    sceGumTranslate(((char *)this) + 0xB70);
-    func_0003E294(((char *)this) + 0x3E0, *(char **) (((char *)this) + 4), &v);
-    func_0003E294(((char *)this) + 0x20, *(char **) (((char *)this) + 4), &v);
-    func_0003E294(((char *)this) + 0x7A0, *(char **) (((char *)this) + 4), &v);
+    if (widget == 0) return;
+    vec4 v = widget->color;
+    v.w = v.w * widget->metaAlpha;
+    sceGumTranslate(trB70);
+    func_0003E294(text3E0, widget, &v);
+    func_0003E294(text20, widget, &v);
+    func_0003E294(text7A0, widget, &v);
 }
 
 void func_0008CFC0(struct PafAppearB60 *arg0, float fparg0) {
@@ -2324,19 +2385,29 @@ void func_0008CFC0(struct PafAppearB60 *arg0, float fparg0) {
     func_0008D0B8((s32) arg0);
 }
 
-struct Appear_8CFE0 { void Method(); };
+struct Appear_8CFE0 {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0xB64 - 8];
+    u32 flagsB64;
+    u8 padB68[8];
+    float txB70;
+    float tyB74;
+    float tzB78;
+    void Method();
+};
 void Appear_8CFE0::Method() {
-    char *p = *(char **) (((char *)this) + 4);
+    paf::PhWidget *p = widget;
     if (p == 0) return;
-    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 *szp = (vec4 *)&p->unk320;
     vec4 sz = *szp;
-    u32 fl = *(u32 *) (((char *)this) + 0xB64);
-    if (fl & 1) *(float *) (((char *)this) + 0xB70) = sz.x * 0.5f;
-    else if (fl & 2) *(float *) (((char *)this) + 0xB70) = -sz.x * 0.5f;
-    if (fl & 0x20) *(float *) (((char *)this) + 0xB74) = sz.y * 0.5f;
-    else if (fl & 0x10) *(float *) (((char *)this) + 0xB74) = -sz.y * 0.5f;
-    if (fl & 0x200) *(float *) (((char *)this) + 0xB78) = sz.z * 0.5f;
-    else if (fl & 0x100) *(float *) (((char *)this) + 0xB78) = -sz.z * 0.5f;
+    u32 fl = flagsB64;
+    if (fl & 1) txB70 = sz.x * 0.5f;
+    else if (fl & 2) txB70 = -sz.x * 0.5f;
+    if (fl & 0x20) tyB74 = sz.y * 0.5f;
+    else if (fl & 0x10) tyB74 = -sz.y * 0.5f;
+    if (fl & 0x200) tzB78 = sz.z * 0.5f;
+    else if (fl & 0x100) tzB78 = -sz.z * 0.5f;
 }
 
 struct K8D0B8 { float v; };

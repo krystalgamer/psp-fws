@@ -17,8 +17,8 @@ void func_00039E04(struct Unk_func_00039E04_0 *arg0) {
 }
 #else
 Class_00056628::Class_00056628() {
-    ((LftvMwSmall *)this)->unk08 = 0;
-    ((LftvMwSmall *)this)->unk04 = 0;
+    this->unk08 = 0;
+    this->unk04 = 0;
 }
 #endif
 

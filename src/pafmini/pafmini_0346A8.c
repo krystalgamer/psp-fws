@@ -1612,26 +1612,39 @@ extern "C" void sceGumLoadMatrix(void *);
 extern "C" void sceGumTranslate(void *);
 extern "C" void sceGumScale(void *);
 extern "C" void sceGumStoreMatrix(void *);
-struct W_559E8 { s32 Method(char *parent); };
+struct W_559E8 {
+    u32 f00;
+    u32 flags;
+    u8 pad8[0x18];
+    vec4 t;
+    vec4 s;
+    u8 pad40[0x20];
+    s32 fl;
+    s32 *res;
+    u8 pad68[0x8];
+    u8 mat[0x40];
+    s32 m;
+    s32 Method(char *parent);
+};
 s32 W_559E8::Method(char *parent) {
-    if ((*(u32 *) (((char *)this) + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
-        sceGumLoadMatrix(((char *)this) + 0x70);
+    if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
+        sceGumLoadMatrix(this->mat);
         return 0;
     }
-    vec4 t = *(vec4 *) (((char *)this) + 0x20);
+    vec4 t = this->t;
     vec4 s;
-    s = *(vec4 *) (((char *)this) + 0x30);
-    s32 *res = *(s32 **) (((char *)this) + 0x64);
+    s = this->s;
+    s32 *res = this->res;
     s32 fl;
     if (res != 0) {
-        fl = *(s32 *) (((char *)this) + 0x60);
+        fl = this->fl;
         s32 hi = fl >> 16;
         if (hi & 0x10) s.x = (float) res[6];
         if (hi & 0x20) s.y = (float) res[7];
     } else {
-        fl = *(s32 *) (((char *)this) + 0x60);
+        fl = this->fl;
     }
-    s32 m = *(s32 *) (((char *)this) + 0xB0);
+    s32 m = this->m;
     if (m != 0 && m != 2) {
         float tmp = s.x;
         s.x = s.y;
@@ -1646,8 +1659,8 @@ s32 W_559E8::Method(char *parent) {
     else if (lo & 0x100) t.z -= s.z * 0.5f;
     sceGumTranslate(&t);
     sceGumScale(&s);
-    sceGumStoreMatrix(((char *)this) + 0x70);
-    *(u32 *) (((char *)this) + 4) &= 0xFDFA3FFF;
+    sceGumStoreMatrix(this->mat);
+    this->flags &= 0xFDFA3FFF;
     return 0;
 }
 #else
@@ -3524,31 +3537,30 @@ struct Disp_403DC {
     FocusObj_403DC *focus;
     Vec_403DC list;
 };
-struct W_403DC { s32 Method(void *w_); };
+struct W_403DC : Disp_403DC { s32 Method(void *w_); };
 s32 W_403DC::Method(void *w_) {
-    Disp_403DC *self = (Disp_403DC *)((void *)this);
     FocusObj_403DC *w = (FocusObj_403DC *)w_;
     if (w == 0) {
         return 0;
     }
-    if (self->focus == w) {
+    if (this->focus == w) {
         return 1;
     }
-    It_403DC it = self->list.begin();
-    for (; it != self->list.end(); it++) {
+    It_403DC it = this->list.begin();
+    for (; it != this->list.end(); it++) {
         if (*it == w) {
             break;
         }
     }
-    if (it == self->list.end()) {
+    if (it == this->list.end()) {
         return 0;
     }
     paf::PhEvent ev(0x102, 0x100000, 0, 0, 0, 0, 0);
-    if (self->focus != 0) {
-        self->focus->v5(&ev);
+    if (this->focus != 0) {
+        this->focus->v5(&ev);
     }
     ev.type = 0x110101;
-    self->focus = w;
+    this->focus = w;
     w->v5(&ev);
     return 1;
 }
@@ -3559,11 +3571,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
 
 #if FW_VERSION == 100
-struct W_58918 { s32 Method(s32 idx); };
+struct W_58918 {
+    u8 pad0[0x1B4];
+    s32 base;
+    s32 count;
+    s32 Method(s32 idx);
+};
 s32 W_58918::Method(s32 idx) {
-    if (idx < ((s32 *)this)[0x1B8 / 4]) {
+    if (idx < this->count) {
         s32 off = idx << 2;
-        s32 base = ((s32 *)this)[0x1B4 / 4];
+        s32 base = this->base;
         return *(s32 *) (base + off);
     }
     return 0;

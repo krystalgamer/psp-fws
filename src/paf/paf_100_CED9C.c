@@ -18,22 +18,19 @@ struct Range4A65C {
 struct Owner4A65C {
     char pad[0x34];
     Range4A65C seq;
+    s32 Substr(char *out, unsigned start, unsigned len);
 };
 extern "C" void func_000D1544(Seq4A65C *, Range4A65C *, unsigned, unsigned);
 extern "C" void func_0000C4F0(char *, int, int);
 
-extern "C" s32 func_000CED9C(s32 self, s32 dst, s32 first, s32 count) {
-    Owner4A65C *p = (Owner4A65C *) self;
-    char *out = (char *) dst;
-    unsigned start = first;
-    unsigned len = count;
-    Range4A65C *seq = &p->seq;
-    unsigned cnt = seq->count;
+s32 Owner4A65C::Substr(char *out, unsigned start, unsigned len) {
+    Range4A65C *s = &this->seq;
+    unsigned cnt = s->count;
     if (start < cnt) {
         Seq4A65C t;
         unsigned n = cnt - start;
         if (n < len) len = n;
-        func_000D1544(&t, seq, start, len);
+        func_000D1544(&t, s, start, len);
         ((void (*)(char *, Seq4A65C *)) func_000CC8B0)(out, &t);
         ((void (*)(Seq4A65C *)) func_0000C450)(&t);
     } else {

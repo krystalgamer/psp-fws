@@ -1062,15 +1062,23 @@ s32 func_000C46E0(void) {
 #if FW_VERSION == 100
 extern M2C_UNK D_00199188;
 extern "C" void func_000C72AC(void *, s32);
-struct W_C46EC { void Method(); };
+struct W_C46EC {
+    void *vtable;
+    u8 pad4[0x1AC];
+    s32 f1B0;
+    u8 f1B4[0x10];
+    s32 f1C4;
+    s32 f1C8;
+    void Method();
+};
 void W_C46EC::Method() {
     s32 loc[4];
-    func_000C72AC(((char *)this), 0);
-    *(void **)((char *)this) = &D_00199188;
-    *(s32 *)(((char *)this) + 0x1B0) = 0;
-    ((void(*)(void *,void *))func_000C4FCC)(((char *)this) + 0x1B4, loc);
-    *(s32 *)(((char *)this) + 0x1C4) = 0;
-    *(s32 *)(((char *)this) + 0x1C8) = 0;
+    func_000C72AC(this, 0);
+    this->vtable = &D_00199188;
+    this->f1B0 = 0;
+    ((void(*)(void *,void *))func_000C4FCC)(this->f1B4, loc);
+    this->f1C4 = 0;
+    this->f1C8 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C46EC);
@@ -1078,15 +1086,23 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C46EC);
 
 #if FW_VERSION == 100
 extern "C" void func_000C72AC(void *, s32);
-struct W_C4738 { void Method(); };
+struct W_C4738 {
+    void *vtable;
+    u8 pad4[0x1AC];
+    s32 f1B0;
+    u8 f1B4[0x10];
+    s32 f1C4;
+    s32 f1C8;
+    void Method();
+};
 void W_C4738::Method() {
     s32 loc[4];
-    func_000C72AC(((char *)this), 0);
-    *(void **)((char *)this) = &D_00199188;
-    *(s32 *)(((char *)this) + 0x1B0) = 0;
-    ((void(*)(void *,void *))func_000C4FCC)(((char *)this) + 0x1B4, loc);
-    *(s32 *)(((char *)this) + 0x1C4) = 0;
-    *(s32 *)(((char *)this) + 0x1C8) = 0;
+    func_000C72AC(this, 0);
+    this->vtable = &D_00199188;
+    this->f1B0 = 0;
+    ((void(*)(void *,void *))func_000C4FCC)(this->f1B4, loc);
+    this->f1C4 = 0;
+    this->f1C8 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4738);
@@ -1276,31 +1292,30 @@ struct Disp_C4AD8 {
     FocusObj_C4AD8 *focus;
     Vec_C4AD8 list;
 };
-struct W_C4AD8 { s32 Method(void *w_); };
+struct W_C4AD8 : Disp_C4AD8 { s32 Method(void *w_); };
 s32 W_C4AD8::Method(void *w_) {
-    Disp_C4AD8 *self = (Disp_C4AD8 *)((void *)this);
     FocusObj_C4AD8 *w = (FocusObj_C4AD8 *)w_;
     if (w == 0) {
         return 0;
     }
-    if (self->focus == w) {
+    if (this->focus == w) {
         return 1;
     }
-    It_C4AD8 it = self->list.begin();
-    for (; it != self->list.end(); it++) {
+    It_C4AD8 it = this->list.begin();
+    for (; it != this->list.end(); it++) {
         if (*it == w) {
             break;
         }
     }
-    if (it == self->list.end()) {
+    if (it == this->list.end()) {
         return 0;
     }
     paf::PhEvent ev(0x102, 0x100000, 0, 0, 0, 0, 0);
-    if (self->focus != 0) {
-        self->focus->v5(&ev);
+    if (this->focus != 0) {
+        this->focus->v5(&ev);
     }
     ev.type = 0x110101;
-    self->focus = w;
+    this->focus = w;
     w->v5(&ev);
     return 1;
 }

@@ -440,7 +440,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00031490);
 #endif
 
 Class_00056230::Class_00056230() {
-    ((LftvMwSmall *)this)->unk04 = 0;
+    this->unk4 = 0;
     func_00030544((s32) this + 8);
 }
 

@@ -70,8 +70,7 @@ struct W_DDFC8 {
     u8 pad[0x340];
     s32 unk344;
 };
-struct Obj_DDFC8 {
-    u8 pad0[0x330];
+struct Obj_DDFC8 : public paf::PhWidget {
     s32 unk330;
     void *unk334;
     s32 unk338[8];
@@ -101,7 +100,7 @@ s32 Obj_DDFC8::Method(s32 mode) {
     case 1: {
         if (this->unk35C != 0) return -1;
         this->unk35C = 1;
-        ((paf::PhHandler *) this)->DoCallBack(0x80000, &ev);
+        DoCallBack(0x80000, &ev);
         this->unk334 = 0;
         W_DDFC8 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
         return ((s32 (*)(W_DDFC8 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
@@ -119,13 +118,13 @@ s32 Obj_DDFC8::Method(s32 mode) {
             if (this->unk380 == 12) this->unk380 = 0;
             if (this->unk3F4->unk344 == 0) this->unk380 += 12;
         }
-        ((paf::PhHandler *) this)->DoCallBack(0x80001, &ev);
+        DoCallBack(0x80001, &ev);
         break;
     }
     case -1: {
         if (this->unk35C == 0) return -1;
         this->unk35C = 0;
-        ((paf::PhHandler *) this)->DoCallBack(0x80002, &ev);
+        DoCallBack(0x80002, &ev);
         break;
     }
     default:
@@ -596,10 +595,14 @@ struct PhListGrpWrap_DEEF0 {
     inline u32 size() const { return (u32) count; }
 };
 
-#define PHL_GR (*(PafArray<PhListGroup> *) (((char *)this) + 0x370))
-#define PHL_GW (*(PhListGrpWrap_DEEF0 *) (((char *)this) + 0x370))
+struct InfoList_370 : public paf::PhWidget {
+    u8 pad330[0x40];
+    PafArray<PhListGroup> groups;
+};
+#define PHL_GR (this->groups)
+#define PHL_GW (*(PhListGrpWrap_DEEF0 *) &this->groups)
 
-struct Info_DEEF0 { s32 Method(s32 id, s32 val, bool b); };
+struct Info_DEEF0 : public InfoList_370 { s32 Method(s32 id, s32 val, bool b); };
 s32 Info_DEEF0::Method(s32 id, s32 val, bool b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -631,10 +634,10 @@ s32 Info_DEEF0::Method(s32 id, s32 val, bool b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, b);
+    return paf::PhWidget::SetStyle(id, val, b);
 }
 
-struct Info_DF0E8 { s32 Method(s32 id, s32 val, s32 b); };
+struct Info_DF0E8 : public InfoList_370 { s32 Method(s32 id, s32 val, s32 b); };
 s32 Info_DF0E8::Method(s32 id, s32 val, s32 b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -666,10 +669,10 @@ s32 Info_DF0E8::Method(s32 id, s32 val, s32 b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (int)(b));
+    return paf::PhWidget::SetStyle(id, val, (int)(b));
 }
 
-struct Info_DF2E0 { s32 Method(s32 id, s32 val, float b); };
+struct Info_DF2E0 : public InfoList_370 { s32 Method(s32 id, s32 val, float b); };
 s32 Info_DF2E0::Method(s32 id, s32 val, float b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -701,10 +704,10 @@ s32 Info_DF2E0::Method(s32 id, s32 val, float b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (float)(b));
+    return paf::PhWidget::SetStyle(id, val, (float)(b));
 }
 
-struct Info_DF4D4 { s32 Method(s32 id, s32 val, void *b); };
+struct Info_DF4D4 : public InfoList_370 { s32 Method(s32 id, s32 val, void *b); };
 s32 Info_DF4D4::Method(s32 id, s32 val, void *b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -736,10 +739,10 @@ s32 Info_DF4D4::Method(s32 id, s32 val, void *b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
+    return paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
 }
 
-struct Info_DF6CC { s32 Method(s32 *val, s32 id); };
+struct Info_DF6CC : public InfoList_370 { s32 Method(s32 *val, s32 id); };
 s32 Info_DF6CC::Method(s32 *val, s32 id) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -771,7 +774,7 @@ s32 Info_DF6CC::Method(s32 *val, s32 id) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
+    return paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
 }
 
 #undef PHL_GR
@@ -1014,8 +1017,8 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", _ZN3paf10PhInfoList10SetItemNumEi);
 #else
 #if FW_VERSION == 100
 extern "C" void func_000E0E78(char *);
-struct Obj_86428 {
-    u8 pad[0x324];
+struct Obj_86428 : public paf::PhHandler {
+    u8 pad18[0x324 - sizeof(paf::PhHandler)];
     float page;
     u8 pad328[8];
     u8 enabled;
@@ -1037,7 +1040,7 @@ s32 Obj_86428::SetVal(float val) {
         float lim = this->maxVal - this->page;
         if (lim < val) val = lim;
     }
-    ((paf::PhHandler *)this)->KillTimerCB(0x1000009);
+    KillTimerCB(0x1000009);
     this->unk332 = 0;
     this->cur = val;
     this->target = val;
@@ -2086,25 +2089,13 @@ struct AppearDot_87DA4 : AppearBase_NV {
 };
 
 struct WidgetV_87DA4 : public paf::PhWidget {
-    void call68(s32 a, s32 b) {
-        typedef void (*Fn)(void *, s32, s32);
-        (*(Fn **)((u8 *)this))[0x68 / 4](this, a, b);
-    }
-    void call6C(s32 a, s32 b) {
-        typedef void (*Fn)(void *, s32, s32);
-        (*(Fn **)((u8 *)this))[0x6C / 4](this, a, b);
-    }
-    void call74(s32 a, const vec4 &v) {
-        typedef void (*Fn)(void *, s32, const vec4 &);
-        (*(Fn **)((u8 *)this))[0x74 / 4](this, a, v);
-    }
-    void call80(s32 a, s32 b, float c) {
-        typedef void (*Fn)(void *, s32, s32, float);
-        (*(Fn **)((u8 *)this))[0x80 / 4](this, a, b, c);
-    }
+    void call68(s32 a, s32 b) { vfunc68(a, (bool)b); }
+    void call6C(s32 a, s32 b) { vfunc6C(a, b); }
+    void call74(s32 a, const vec4 &v) { vfunc74(a, v); }
+    void call80(s32 a, s32 b, float c) { vfunc80(a, b, c); }
     inline void SetDisp(u8 a, u8 b) {
-        ((u8 *)this)[0x1FE] = a;
-        ((u8 *)this)[0x1FF] = b;
+        unk1FE = a;
+        unk1FF = b;
         UpdateCameras();
     }
 };
@@ -2335,38 +2326,40 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1DB0);
 
 #if FW_VERSION < 270
 #if FW_VERSION == 100
-struct Info_88710 { int Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id); };
+struct Info_88710 : public paf::PhWidget {
+    u8 pad330[0x58];
+    paf::PhWidget *child388;
+    u8 pad38C[4];
+    paf::PhWidget *children390[4];
+    int Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id);
+};
 int Info_88710::Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id) {
     int r = 0;
-    char *p;
+    paf::PhWidget **p;
     int i;
     switch (id & 0xFFFF) {
     case 7:
-        p = ((char *)this) + 0x390;
+        p = children390;
         i = 3;
         do {
-            void *child = *(void **) p;
-            r |= (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 3);
-            p += 4;
+            r |= (*p)->SetTexture(*tex, 3);
+            p++;
             i--;
         } while (i >= 0);
         return r;
     case 6:
-        p = ((char *)this) + 0x390;
+        p = children390;
         i = 3;
         do {
-            void *child = *(void **) p;
-            r |= (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 2);
-            p += 4;
+            r |= (*p)->SetTexture(*tex, 2);
+            p++;
             i--;
         } while (i >= 0);
         return r;
-    case 8: {
-        void *child = *(void **) (((char *)this) + 0x388);
-        return (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 0);
-    }
+    case 8:
+        return child388->SetTexture(*tex, 0);
     default:
-        return ((paf::PhWidget *) ((char *)this))->paf::PhWidget::SetTexture(*tex, id);
+        return paf::PhWidget::SetTexture(*tex, id);
     }
 }
 #else

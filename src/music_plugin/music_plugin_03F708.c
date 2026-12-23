@@ -8,15 +8,18 @@
 extern char D_0005F850[];
 struct VAlloc3F708 { u8 dummy; };
 struct VStr3F708 {
-    char *buf;
+    MuBuf_00001290 b;
     s32 len;
-    VStr3F708(const char *s, const VAlloc3F708 &a = VAlloc3F708()) : buf(&PRX_ZERO), len(0) {
+    VStr3F708(const char *s, const VAlloc3F708 &a = VAlloc3F708()) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_00001340((s32)this, (s32)s);
     }
-    VStr3F708(const VStr &s) : buf(&PRX_ZERO), len(0) {
+    VStr3F708(const VStr &s) {
+        b.buf = &PRX_ZERO;
+        len = 0;
         func_0003F9D8((VStr *)this, &s);
     }
-    ~VStr3F708() { ((MuBuf_00001290 *)this)->~MuBuf_00001290(); }
 };
 struct Obj3F708 { s32 unk0; s32 unk4; };
 

@@ -74,8 +74,7 @@ struct W_706E4 {
     u8 pad[0x340];
     s32 unk344;
 };
-struct Obj_706E4 {
-    u8 pad0[0x330];
+struct Obj_706E4 : public paf::PhWidget {
     s32 unk330;
     void *unk334;
     s32 unk338[8];
@@ -105,7 +104,7 @@ s32 Obj_706E4::Method(s32 mode) {
     case 1: {
         if (this->unk35C != 0) return -1;
         this->unk35C = 1;
-        ((paf::PhHandler *) this)->DoCallBack(0x80000, &ev);
+        DoCallBack(0x80000, &ev);
         this->unk334 = 0;
         W_706E4 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
         return ((s32 (*)(W_706E4 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
@@ -123,13 +122,13 @@ s32 Obj_706E4::Method(s32 mode) {
             if (this->unk380 == 12) this->unk380 = 0;
             if (this->unk3F4->unk344 == 0) this->unk380 += 12;
         }
-        ((paf::PhHandler *) this)->DoCallBack(0x80001, &ev);
+        DoCallBack(0x80001, &ev);
         break;
     }
     case -1: {
         if (this->unk35C == 0) return -1;
         this->unk35C = 0;
-        ((paf::PhHandler *) this)->DoCallBack(0x80002, &ev);
+        DoCallBack(0x80002, &ev);
         break;
     }
     default:
@@ -533,10 +532,14 @@ struct PhListGrpWrap_58354 {
     inline u32 size() const { return (u32) count; }
 };
 
-#define PHL_GR (*(PafArray<PhListGroup> *) (((char *)this) + 0x370))
-#define PHL_GW (*(PhListGrpWrap_58354 *) (((char *)this) + 0x370))
+struct InfoList_370 : public paf::PhWidget {
+    u8 pad330[0x40];
+    PafArray<PhListGroup> groups;
+};
+#define PHL_GR (this->groups)
+#define PHL_GW (*(PhListGrpWrap_58354 *) &this->groups)
 
-struct Info_58354 { s32 Method(s32 id, s32 val, bool b); };
+struct Info_58354 : public InfoList_370 { s32 Method(s32 id, s32 val, bool b); };
 s32 Info_58354::Method(s32 id, s32 val, bool b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -568,10 +571,10 @@ s32 Info_58354::Method(s32 id, s32 val, bool b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, b);
+    return paf::PhWidget::SetStyle(id, val, b);
 }
 
-struct Info_5854C { s32 Method(s32 id, s32 val, s32 b); };
+struct Info_5854C : public InfoList_370 { s32 Method(s32 id, s32 val, s32 b); };
 s32 Info_5854C::Method(s32 id, s32 val, s32 b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -603,7 +606,7 @@ s32 Info_5854C::Method(s32 id, s32 val, s32 b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (int)(b));
+    return paf::PhWidget::SetStyle(id, val, (int)(b));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00058354);
@@ -612,7 +615,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005854C);
 #endif
 
 #if FW_VERSION == 100
-struct Info_58744 { s32 Method(s32 id, s32 val, float b); };
+struct Info_58744 : public InfoList_370 { s32 Method(s32 id, s32 val, float b); };
 s32 Info_58744::Method(s32 id, s32 val, float b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -644,10 +647,10 @@ s32 Info_58744::Method(s32 id, s32 val, float b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (float)(b));
+    return paf::PhWidget::SetStyle(id, val, (float)(b));
 }
 
-struct Info_58938 { s32 Method(s32 id, s32 val, void *b); };
+struct Info_58938 : public InfoList_370 { s32 Method(s32 id, s32 val, void *b); };
 s32 Info_58938::Method(s32 id, s32 val, void *b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -679,10 +682,10 @@ s32 Info_58938::Method(s32 id, s32 val, void *b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
+    return paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
 }
 
-struct Info_58B30 { s32 Method(s32 *val, s32 id); };
+struct Info_58B30 : public InfoList_370 { s32 Method(s32 *val, s32 id); };
 s32 Info_58B30::Method(s32 *val, s32 id) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -714,7 +717,7 @@ s32 Info_58B30::Method(s32 *val, s32 id) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
+    return paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
 }
 
 #undef PHL_GR
@@ -945,8 +948,8 @@ int paf::PhInfoList::SetItemNum(int n) {
 }
 
 #if FW_VERSION == 100
-struct Obj_7236C {
-    u8 pad[0x324];
+struct Obj_7236C : public paf::PhHandler {
+    u8 pad18[0x324 - sizeof(paf::PhHandler)];
     float page;
     u8 pad328[8];
     u8 enabled;
@@ -968,7 +971,7 @@ s32 Obj_7236C::SetVal(float val) {
         float lim = this->maxVal - this->page;
         if (lim < val) val = lim;
     }
-    ((paf::PhHandler *)this)->KillTimerCB(0x1000009);
+    KillTimerCB(0x1000009);
     this->unk332 = 0;
     this->cur = val;
     this->target = val;
@@ -1913,25 +1916,13 @@ struct AppearDot_73CE8 : AppearBase_NV {
 };
 
 struct WidgetV_73CE8 : public paf::PhWidget {
-    void call68(s32 a, s32 b) {
-        typedef void (*Fn)(void *, s32, s32);
-        (*(Fn **)((u8 *)this))[0x68 / 4](this, a, b);
-    }
-    void call6C(s32 a, s32 b) {
-        typedef void (*Fn)(void *, s32, s32);
-        (*(Fn **)((u8 *)this))[0x6C / 4](this, a, b);
-    }
-    void call74(s32 a, const vec4 &v) {
-        typedef void (*Fn)(void *, s32, const vec4 &);
-        (*(Fn **)((u8 *)this))[0x74 / 4](this, a, v);
-    }
-    void call80(s32 a, s32 b, float c) {
-        typedef void (*Fn)(void *, s32, s32, float);
-        (*(Fn **)((u8 *)this))[0x80 / 4](this, a, b, c);
-    }
+    void call68(s32 a, s32 b) { vfunc68(a, (bool)b); }
+    void call6C(s32 a, s32 b) { vfunc6C(a, b); }
+    void call74(s32 a, const vec4 &v) { vfunc74(a, v); }
+    void call80(s32 a, s32 b, float c) { vfunc80(a, b, c); }
     inline void SetDisp(u8 a, u8 b) {
-        ((u8 *)this)[0x1FE] = a;
-        ((u8 *)this)[0x1FF] = b;
+        unk1FE = a;
+        unk1FF = b;
         UpdateCameras();
     }
 };
@@ -2488,48 +2479,30 @@ static inline vec4 mkv_7527c(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-struct Item_7527C {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void SetColor_ontimer(const vec4 &);
-    virtual void v54();
-    virtual void SetSize_ontimer(const vec4 &);
-    virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90();
-    virtual void GetStyle(s32, vec4 *);
-    virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0();
-    virtual s32 SetAnim(s32, float, float, s32, const vec4 &);
-    u8 pad04[0x0C];
-    u32 flags10;
+struct Item_7527C : public paf::PhWidget {
     inline void SetPos(const vec4 &v) {
-        ((paf::PhWidget *)this)->SetPos_ontimer(v, 0);
-        ((paf::PhHandler *)this)->KillTimerCB(0x1000001);
+        SetPos_ontimer(v, 0);
+        KillTimerCB(0x1000001);
     }
     inline void SetPos(const vec4 &v, const float &dur, s32 mode = 4, float delay = 0.0f) {
         SetAnim(0x1000001, dur, delay, mode, v);
     }
     inline void SetColor(const vec4 &v) {
-        SetColor_ontimer(v);
-        ((paf::PhHandler *)this)->KillTimerCB(0x1000002);
+        vfunc50(v);
+        KillTimerCB(0x1000002);
     }
     inline void SetColor(const vec4 &v, const float &dur, s32 mode = 4, float delay = 0.0f) {
         SetAnim(0x1000002, dur, delay, mode, v);
     }
     inline void SetSize(const vec4 &v) {
-        SetSize_ontimer(v);
-        ((paf::PhHandler *)this)->KillTimerCB(0x1000004);
+        vfunc58(v);
+        KillTimerCB(0x1000004);
     }
     inline void SetSize(const vec4 &v, const float &dur, s32 mode = 4, float delay = 0.0f) {
         SetAnim(0x1000004, dur, delay, mode, v);
+    }
+    inline void GetStyleV(s32 id, vec4 *v) {
+        vfunc94(id, *(float *)v);
     }
 };
 
@@ -2576,9 +2549,9 @@ void Spin_7527C::Update() {
     func_00068CE0(this);
     if (this->f320 == 0.0f && this->f674 != 0) {
         Item_7527C *w = this->items678[this->f344];
-        if (((w->flags10 >> 12) & 1) == 0) {
+        if (((w->unk10 >> 12) & 1) == 0) {
             vec4 sz;
-            w->GetStyle(0x12, &sz);
+            w->GetStyleV(0x12, &sz);
             if (sz.x != 0.0f || sz.y != 0.0f) {
                 vec4 pad = mkv_7527c(34.0f, 0.0f, 0.0f, 1.0f);
                 func_0008A568(&sz, &pad);
