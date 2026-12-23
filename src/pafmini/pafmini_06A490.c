@@ -238,12 +238,12 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AA1C);
 Class_000D9490::~Class_000D9490() {
 }
 
-s32 func_0006AABC(s32 arg0, s32 arg1) {
+s32 func_0006AABC(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1288 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -832,12 +832,12 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D95D4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D95E8);
 #else
-s32 func_0006BED0(s32 arg0, s32 arg1) {
+s32 func_0006BED0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E128C != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -1246,12 +1246,12 @@ void paf::PhXmList::ScrollUp(float t, paf::PhEvent *ev) {
         if (ev != 0) {
             ev->unkC = unk33C;
             ev->unk10 = unk33C + 1;
-            ((paf::PhHandler *) this)->DoCallBack(0x80003, ev);
+            this->DoCallBack(0x80003, ev);
         } else {
             paf::PhEvent e(0x200, 0x100000, 0, 0, 0, 0, 0);
             e.unkC = unk33C;
             e.unk10 = unk33C + 1;
-            ((paf::PhHandler *) this)->DoCallBack(0x80003, &e);
+            this->DoCallBack(0x80003, &e);
         }
     }
 }
@@ -1277,12 +1277,12 @@ void paf::PhXmList::ScrollDown(float t, paf::PhEvent *ev) {
         if (ev != 0) {
             ev->unkC = unk33C;
             ev->unk10 = unk33C - 1;
-            ((paf::PhHandler *) this)->DoCallBack(0x80003, ev);
+            this->DoCallBack(0x80003, ev);
         } else {
             paf::PhEvent e(0x200, 0x100000, 0, 0, 0, 0, 0);
             e.unkC = unk33C;
             e.unk10 = unk33C - 1;
-            ((paf::PhHandler *) this)->DoCallBack(0x80003, &e);
+            this->DoCallBack(0x80003, &e);
         }
     }
 }

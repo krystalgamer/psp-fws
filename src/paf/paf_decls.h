@@ -10240,7 +10240,11 @@ s32 func_000DA784(s16 arg0, s16 arg1, s16 arg2);
 s32 func_000DA7E8(s16 arg0, s16 arg1, s16 arg2);
 void func_000DA89C(M2C_UNK **arg0);
 void func_000DA8C4(M2C_UNK **arg0);
+#ifdef __cplusplus
+s32 func_000DAC28(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000DAC28(s32 arg0, s32 arg1);
+#endif
 s32 func_000DAC54(void);
 s32 func_000DAC60(void);
 #if FW_VERSION == 100
@@ -10252,7 +10256,11 @@ void func_000DB628(s32);
 s32 func_000DB944(s32 arg0);
 s32 func_000DB98C(u8 *arg0, s32 arg1);
 void func_000DBB08(struct Unk_func_000DBB08_0 *arg0);
+#ifdef __cplusplus
+s32 func_000DC0B8(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000DC0B8(s32 arg0, s32 arg1);
+#endif
 s32 func_000DC0E4(void);
 void func_000DCB58(s32 arg0);
 s32 func_000DD424(void);
@@ -10289,7 +10297,11 @@ void func_000DE418(s32 arg0, void *arg1, s32 arg2);
 void func_000DE490(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE4BC(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE4E8(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_000DE514(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000DE514(s32 arg0, s32 arg1);
+#endif
 s32 func_000DE540(void);
 void func_000DE6F8(M2C_UNK **arg0);
 void func_000DE73C(M2C_UNK **arg0);
@@ -10340,7 +10352,11 @@ void func_000E1930(void *, s32);
 void func_000E1A18(void *, s32);
 s32 func_000E1A30(void);
 void func_000E1AFC(void);
+#ifdef __cplusplus
+s32 func_000E1B08(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000E1B08(s32 arg0, s32 arg1);
+#endif
 s32 func_000E1B34(void);
 void func_000E1B98(void);
 void func_000E1BF0(void);
@@ -10380,7 +10396,11 @@ void func_000E326C(s32 **arg0);
 void func_000E3294(s32 **arg0);
 s32 func_000E4118(s32);
 void func_000E414C(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_000E4168(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000E4168(s32 arg0, s32 arg1);
+#endif
 s32 func_000E4194(void);
 s32 func_000E41A0(void);
 void func_000E42DC(M2C_UNK **arg0);
@@ -10448,7 +10468,11 @@ void func_000E8784(u16 arg0);
 s32 func_000E88BC(s32);
 void func_000E8C68(struct Unk_func_000E8C68_0 *arg0);
 void func_000E8EDC(struct Unk_func_000E8EDC_0 *arg0);
+#ifdef __cplusplus
+s32 func_000E90A0(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000E90A0(s32 arg0, s32 arg1);
+#endif
 s32 func_000E90CC(void);
 s32 func_000E90D8(void);
 void func_000E9100(struct Unk_func_000E9100_0 *arg0, s32 arg1, s32 arg2);
@@ -10495,7 +10519,11 @@ s32 func_000EB508(s32);
 #endif
 s32 func_000EB590(s32);
 void func_000EBB58(void);
+#ifdef __cplusplus
+s32 func_000EBB74(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000EBB74(s32 arg0, s32 arg1);
+#endif
 s32 func_000EBBA0(void);
 void func_000EBBB8(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2);
 void func_000EBCE8(M2C_UNK **arg0);
@@ -10552,11 +10580,19 @@ s32 func_000EDE60(void);
 #endif
 void func_000EDEA4(void);
 void func_000EDEC0(void);
+#ifdef __cplusplus
+s32 func_000EDEDC(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000EDEDC(s32 arg0, s32 arg1);
+#endif
 s32 func_000EDF08(void);
 void func_000EE0D8(M2C_UNK **arg0);
 void func_000EE100(M2C_UNK **arg0);
+#ifdef __cplusplus
+s32 func_000EE138(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000EE138(s32 arg0, s32 arg1);
+#endif
 s32 func_000EE164(void);
 void func_000EE370(struct Unk_func_000EE370_0 *arg0);
 void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0);
@@ -10573,7 +10609,11 @@ void func_000EE8DC(void *arg0, void *arg1);
 void func_000EE8DC(...);
 #endif
 #endif
+#ifdef __cplusplus
+s32 func_000EE950(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000EE950(s32 arg0, s32 arg1);
+#endif
 s32 func_000EE97C(void);
 s32 func_000EEB64(u16 arg0);
 #if FW_VERSION == 100
@@ -10592,7 +10632,11 @@ s32 func_000EF01C(s32, s32, s32);
 void func_000EF13C(s32);
 s32 func_000EF208(s32 arg0, s32 arg1);
 void func_000EF250(struct Unk_func_000EF250_0 *arg0);
+#ifdef __cplusplus
+s32 func_000EF4C0(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000EF4C0(s32 arg0, s32 arg1);
+#endif
 void func_000EF4D8(s16 arg0);
 s32 func_000EF4EC(void);
 void func_000EF684(M2C_UNK **arg0);
@@ -10660,7 +10704,11 @@ void func_000F1B14(void *, int);
 #endif
 M2C_UNK func_000F1BF4(M2C_UNK, M2C_UNK);
 void func_000F1C54(void);
+#ifdef __cplusplus
+s32 func_000F1C74(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000F1C74(s32 arg0, s32 arg1);
+#endif
 s32 func_000F1CA0(void);
 #ifdef __cplusplus
 void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, bool arg2);
@@ -10680,7 +10728,11 @@ s32 func_000F2800(s16 arg0, u8 *arg1);
 void func_000F289C(void);
 void func_000F29B8(M2C_UNK **arg0);
 void func_000F29E0(M2C_UNK **arg0);
+#ifdef __cplusplus
+s32 func_000F2A18(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000F2A18(s32 arg0, s32 arg1);
+#endif
 s32 func_000F2A44(void);
 s32 func_000F2BE0(s32, s32, s32);
 void func_000F2CD0(void *arg0, s32 arg1);
@@ -10718,7 +10770,11 @@ void func_000F4CC8(s32 arg0, s32 arg1, s32 arg2);
 void func_000F4CF4(s32 arg0, s32 arg1, s32 arg2);
 void func_000F4D20(struct Unk_func_000F4D20_0 *arg0);
 void func_000F4D30(struct PafPtrArray *);
+#ifdef __cplusplus
+s32 func_000F4EDC(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000F4EDC(s32 arg0, s32 arg1);
+#endif
 void func_000F4EE8(s32 arg0, s32 arg1);
 s32 func_000F4F08(void);
 void func_000F514C(s32 arg0, s16 arg1);
@@ -10782,7 +10838,11 @@ extern "C++" vec4 clamp4(vec4 const &, float, float);
 #endif
 int func_000F6264(void *);
 void func_000F62C0(struct Unk_func_000F62C0_0 *arg0);
+#ifdef __cplusplus
+s32 func_000F62F0(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000F62F0(s32 arg0, s32 arg1);
+#endif
 void func_000F62F8(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F631C(void);
 s32 func_000F633C(s32 arg0, s16 arg1, s32 arg2);
@@ -11324,13 +11384,21 @@ s32 func_00116AA0(s32, s32);
 s32 func_00116B6C(struct Unk_func_00116B6C_0 *arg0, struct Unk_func_00116B6C_1 *arg1);
 s32 func_00116BB8(struct Unk_func_00116BB8_0 *arg0);
 s32 func_00116BD8(struct Unk_func_00116BD8_0 *arg0);
+#ifdef __cplusplus
+s32 func_00117274(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_00117274(s32 arg0, s32 arg1);
+#endif
 s32 func_001172A0(void);
 s32 func_001172AC(void);
 void func_001173E0(M2C_UNK **arg0);
 void func_00117408(M2C_UNK **arg0);
 void func_00117440(struct Unk_func_00117440_0 *arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_0011744C(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_0011744C(s32 arg0, s32 arg1);
+#endif
 s32 func_00117478(void);
 s32 func_00117484(void);
 void func_001175B8(M2C_UNK **arg0);

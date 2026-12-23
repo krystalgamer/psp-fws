@@ -18,12 +18,12 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_0011744C);
 #endif
 
 #if FW_VERSION == 282
-s32 func_0011744C(s32 arg0, s32 arg1) {
+s32 func_0011744C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4934 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

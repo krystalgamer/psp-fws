@@ -5,12 +5,12 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-s32 func_000E90A0(s32 arg0, s32 arg1) {
+s32 func_000E90A0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47D4 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

@@ -9,12 +9,12 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-s32 func_00065F80(s32 arg0, s32 arg1) {
+s32 func_00065F80(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1270 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -70,12 +70,12 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DD48);
 Class_000D8E30::~Class_000D8E30() {
 }
 
-s32 func_000661DC(s32 arg0, s32 arg1) {
+s32 func_000661DC(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1274 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -174,7 +174,7 @@ int paf::PhProgress::SetMaxValue(float max) {
     }
     *(float *) ((u8 *) this + 0x334) = max;
     if (max < *(float *) ((u8 *) this + 0x340)) {
-        ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+        this->KillTimerCB(0x1000009);
         *(float *) ((u8 *) this + 0x330) = max;
         *(float *) ((u8 *) this + 0x340) = max;
     }
@@ -192,7 +192,7 @@ int paf::PhProgress::SetValue(float v) {
     } else if (*(float *) ((u8 *) this + 0x334) < v) {
         v = *(float *) ((u8 *) this + 0x334);
     }
-    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    this->KillTimerCB(0x1000009);
     *(float *) ((u8 *) this + 0x330) = v;
     *(float *) ((u8 *) this + 0x340) = v;
     func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
@@ -285,12 +285,12 @@ extern "C" void func_00066980(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066980);
 #endif
 
-s32 func_000669F4(s32 arg0, s32 arg1) {
+s32 func_000669F4(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1278 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -767,12 +767,12 @@ extern "C" void func_000674A4(void *a_, int n) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000674A4);
 #endif
 
-s32 func_00067564(s32 arg0, s32 arg1) {
+s32 func_00067564(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E127C != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -1710,7 +1710,7 @@ int paf::PhSpin::SetSelected(int val) {
     *((u8 *) this + 0x333) = 0;
     ((void (*)(void *)) func_00069BB8)(this);
     *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
-    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    this->DoCallBack(0x80004, &ev);
     return 0;
 }
 #else
@@ -1728,7 +1728,7 @@ int paf::PhSpin::ChangeSelected(int val, int dir) {
     *((s8 *) this + 0x34C) = dir;
     ((void (*)(void *)) func_00069BB8)(this);
     *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
-    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    this->DoCallBack(0x80004, &ev);
     return 0;
 }
 #else
@@ -1877,12 +1877,12 @@ void func_00069CF8(void) {
 }
 #endif
 
-s32 func_00069D18(s32 arg0, s32 arg1) {
+s32 func_00069D18(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1284 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -1976,7 +1976,7 @@ void paf::PhText::SetSize(float x, float y, float z) {
     v.y = y;
     v.z = z;
     v.w = 1.0f;
-    ((paf::PhWidget *) this)->SetSize(v);
+    this->paf::PhWidget::SetSize(v);
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
 }
@@ -1988,7 +1988,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeEfff);
 void paf::PhText::SetSize(const vec4 &v) {
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
-    ((paf::PhWidget *) this)->SetSize(v);
+    this->paf::PhWidget::SetSize(v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeERK4vec4);

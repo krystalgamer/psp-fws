@@ -606,12 +606,12 @@ void func_000E414C(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-s32 func_000E4168(s32 arg0, s32 arg1) {
+s32 func_000E4168(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47CC != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

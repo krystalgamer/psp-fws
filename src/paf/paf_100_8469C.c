@@ -253,12 +253,12 @@ void func_000DE4E8(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));
 }
 
-s32 func_000DE514(s32 arg0, s32 arg1) {
+s32 func_000DE514(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47C0 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -1902,12 +1902,12 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1930);
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1A18);
 #endif
 
-s32 func_000E1B08(s32 arg0, s32 arg1) {
+s32 func_000E1B08(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47C4 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

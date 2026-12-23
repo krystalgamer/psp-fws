@@ -1097,7 +1097,7 @@ int paf::PhSpin::SetSelected(int val) {
     *((u8 *) this + 0x333) = 0;
     ((void (*)(void *)) func_000F1B14)(this);
     *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
-    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    this->DoCallBack(0x80004, &ev);
     return 0;
 }
 #else
@@ -1115,7 +1115,7 @@ int paf::PhSpin::ChangeSelected(int val, int dir) {
     *((s8 *) this + 0x34C) = dir;
     ((void (*)(void *)) func_000F1B14)(this);
     *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
-    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    this->DoCallBack(0x80004, &ev);
     return 0;
 }
 #else
@@ -1311,12 +1311,12 @@ void func_000F1C54(void) {
 #endif
 
 #if FW_VERSION != 100
-s32 func_000F1C74(s32 arg0, s32 arg1) {
+s32 func_000F1C74(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4820 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -1413,7 +1413,7 @@ void paf::PhText::SetSize(float x, float y, float z) {
     v.z = z;
     float w = D_0012F868;
     v.w = w;
-    ((paf::PhWidget *) this)->SetSize(v);
+    this->paf::PhWidget::SetSize(v);
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
 }
@@ -1425,7 +1425,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText7SetSizeEfff);
 void paf::PhText::SetSize(const vec4 &v) {
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
-    ((paf::PhWidget *) this)->SetSize(v);
+    this->paf::PhWidget::SetSize(v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText7SetSizeERK4vec4);

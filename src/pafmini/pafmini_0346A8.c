@@ -6263,7 +6263,7 @@ void paf::PhWidget::PauseAnim(bool recurse) {
 #if FW_VERSION == 100
     func_0005BD9C(this);
 #else
-    ((paf::PhHandler *) this)->PauseTimerAll();
+    this->PauseTimerAll();
 #endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
@@ -6277,7 +6277,7 @@ void paf::PhWidget::StartAnim(bool recurse) {
 #if FW_VERSION == 100
     func_0005BDC8(this);
 #else
-    ((paf::PhHandler *) this)->StartTimerAll();
+    this->StartTimerAll();
 #endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
@@ -6786,7 +6786,7 @@ s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
 one:
     *((u8 *) this + 0x330) = 1;
 done:
-    ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    this->paf::PhWidget::HandleFocusSwitchEvent(e);
     *((u8 *) this + 0x330) = 0;
     return 0;
 }
@@ -6797,13 +6797,13 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
     s8 state = *(s8 *) ((u8 *) this + 0x330);
 
     if (state == 1) {
-        ((paf::PhHandler *) this)->DoCallBack(0x80005, e);
+        this->DoCallBack(0x80005, e);
     } else if (state == 2) {
-        ((paf::PhHandler *) this)->DoCallBack(0x80006, e);
+        this->DoCallBack(0x80006, e);
     }
-    ((paf::PhWidget *) this)->SetStyle(2, 0xD, false);
-    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
-    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(e);
+    this->SetStyle(2, 0xD, false);
+    this->KillTimerCB(0x1000009);
+    return this->paf::PhHandler::HandleFocusOutEvent(e);
 }
 #endif
 
@@ -6816,12 +6816,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton8SetFocusEPNS_7PhEven
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000564BC);
 
-s32 func_000564E8(s32 arg0, s32 arg1) {
+s32 func_000564E8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1228 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -6922,12 +6922,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057818);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000578B0);
 
-s32 func_00057978(s32 arg0, s32 arg1) {
+s32 func_00057978(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E122C != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -7187,12 +7187,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070BD8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070C04);
 
-s32 func_00070C30(s32 arg0, s32 arg1) {
+s32 func_00070C30(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_0010EF10 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -7496,12 +7496,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005AD94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005AE7C);
 
-s32 func_0005AF6C(s32 arg0, s32 arg1) {
+s32 func_0005AF6C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1230 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -7900,12 +7900,12 @@ void func_0007838C(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150
-s32 func_0005C5F4(s32 arg0, s32 arg1) {
+s32 func_0005C5F4(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1234 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -8572,12 +8572,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006149C);
 #endif
 
 #if FW_VERSION >= 150
-s32 func_0006152C(s32 arg0, s32 arg1) {
+s32 func_0006152C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E123C != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

@@ -75,7 +75,7 @@ void paf::PhXmBar::CloseOff(int i, int j, float a, float b) {
 void paf::PhXmBar::IconMove(vec4 const &pos, float a, float b, bool flag) {
     vec4 base;
     if (flag) {
-        base = ((paf::PhWidget *) this)->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        base = this->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     } else {
         base.x = 0.0f;
         base.y = 0.0f;
@@ -376,12 +376,12 @@ s32 func_000F4EA4(char *self, s32 a1, s32 a2) {
     return (*(s32 (**)(char *, s32, s32))(*(char **)o + 0xB8))(o, a1, a2 & 0xFF);
 }
 
-s32 func_000F4EDC(s32 arg0, s32 arg1) {
+s32 func_000F4EDC(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4828 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

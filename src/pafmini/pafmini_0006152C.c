@@ -6,12 +6,12 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-s32 func_0006152C(s32 arg0, s32 arg1) {
+s32 func_0006152C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E123C != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

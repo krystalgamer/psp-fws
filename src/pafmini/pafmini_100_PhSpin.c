@@ -881,7 +881,7 @@ int paf::PhSpin::SetSelected(int val) {
     *((u8 *) this + 0x333) = 0;
     ((void (*)(void *)) func_00069BB8)(this);
     *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
-    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    this->DoCallBack(0x80004, &ev);
     return 0;
 }
 #else
@@ -899,7 +899,7 @@ int paf::PhSpin::ChangeSelected(int val, int dir) {
     *((s8 *) this + 0x34C) = dir;
     ((void (*)(void *)) func_00069BB8)(this);
     *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
-    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    this->DoCallBack(0x80004, &ev);
     return 0;
 }
 #else

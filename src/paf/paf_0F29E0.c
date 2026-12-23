@@ -11,12 +11,12 @@
 paf::PhText::~PhText() {
 }
 
-s32 func_000F2A18(s32 arg0, s32 arg1) {
+s32 func_000F2A18(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4824 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -841,12 +841,12 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4DE4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4EA4);
 
-s32 func_000F4EDC(s32 arg0, s32 arg1) {
+s32 func_000F4EDC(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4828 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -1155,12 +1155,12 @@ void func_000F62C0(struct Unk_func_000F62C0_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150
-s32 func_000F62F0(s32 arg0, s32 arg1) {
+s32 func_000F62F0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A482C != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

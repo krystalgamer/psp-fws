@@ -47,7 +47,7 @@ int paf::PhProgress::SetMaxValue(float max) {
     }
     *(float *) ((u8 *) this + 0x334) = max;
     if (max < *(float *) ((u8 *) this + 0x340)) {
-        ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+        this->KillTimerCB(0x1000009);
         *(float *) ((u8 *) this + 0x330) = max;
         *(float *) ((u8 *) this + 0x340) = max;
     }
@@ -71,7 +71,7 @@ int paf::PhProgress::SetValue(float v) {
     } else if (*(float *) ((u8 *) this + 0x334) < v) {
         v = *(float *) ((u8 *) this + 0x334);
     }
-    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    this->KillTimerCB(0x1000009);
     *(float *) ((u8 *) this + 0x330) = v;
     *(float *) ((u8 *) this + 0x340) = v;
     func_00104C54(*(void **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
@@ -156,12 +156,12 @@ extern "C" void func_000EE8DC(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE8DC);
 #endif
 
-s32 func_000EE950(s32 arg0, s32 arg1) {
+s32 func_000EE950(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4814 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -631,12 +631,12 @@ extern "C" void func_000EF400(void *a_, int n) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF400);
 #endif
 
-s32 func_000EF4C0(s32 arg0, s32 arg1) {
+s32 func_000EF4C0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4818 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

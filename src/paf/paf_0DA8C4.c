@@ -84,23 +84,23 @@ paf::PhButton::~PhButton() {
 
 #if FW_VERSION == 100
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
-    ((paf::PhHandler *) this)->paf::PhHandler::HandleKeycodeEvent(e);
+    this->paf::PhHandler::HandleKeycodeEvent(e);
     if ((u16) e->type == 0x11) {
         u32 k = e->unk8;
         switch (k & 0xFF) {
         case 0x1A:
             if (((k >> 8) & 0x80) == 0) {
-                ((paf::PhHandler *) this)->DoCallBack(0x80003, e);
+                this->DoCallBack(0x80003, e);
             }
-            ((paf::PhHandler *) this)->DoCallBack(0x80001, e);
+            this->DoCallBack(0x80001, e);
             break;
         case 0x1B:
             if (((k >> 8) & 0x80) == 0) {
-                ((paf::PhHandler *) this)->DoCallBack(0x80004, e);
+                this->DoCallBack(0x80004, e);
             }
             break;
         case 0x1C:
-            ((paf::PhHandler *) this)->DoCallBack(0x80002, e);
+            this->DoCallBack(0x80002, e);
             break;
         }
     }
@@ -125,7 +125,7 @@ s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
 one:
     *((u8 *) this + 0x330) = 1;
 done:
-    ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    this->paf::PhWidget::HandleFocusSwitchEvent(e);
     *((u8 *) this + 0x330) = 0;
     return 0;
 }
@@ -135,13 +135,13 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
     s8 state = *(s8 *) ((u8 *) this + 0x330);
 
     if (state == 1) {
-        ((paf::PhHandler *) this)->DoCallBack(0x80005, e);
+        this->DoCallBack(0x80005, e);
     } else if (state == 2) {
-        ((paf::PhHandler *) this)->DoCallBack(0x80006, e);
+        this->DoCallBack(0x80006, e);
     }
-    ((paf::PhWidget *) this)->SetStyle(2, 0xD, false);
-    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
-    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(e);
+    this->SetStyle(2, 0xD, false);
+    this->KillTimerCB(0x1000009);
+    return this->paf::PhHandler::HandleFocusOutEvent(e);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
@@ -155,12 +155,12 @@ int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
     ((struct PafCameraVtable *) ((struct PafCameraObj *) this)->vtable)->vAC(this, &tex, 2);
     if (tex.ptr != 0) {
-        ((paf::PhWidget *) this)->SetStyle(2, 0xD, true);
+        this->SetStyle(2, 0xD, true);
         float a = D_00199D14;
         float z = 0.0f;
         scePaf_DDA68BE8(this, 0x1000009, a, z, 0x400, (void *) func_000DABFC, 0);
     }
-    return ((paf::PhWidget *) this)->paf::PhWidget::SetFocus(e, force);
+    return this->paf::PhWidget::SetFocus(e, force);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
@@ -172,12 +172,12 @@ void func_000DABFC(void *p, void *q) { (*(void (**)(void *, s32, s32, float)) (*
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DABFC);
 #endif
 
-s32 func_000DAC28(s32 arg0, s32 arg1) {
+s32 func_000DAC28(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47B8 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -997,12 +997,12 @@ extern "C" void func_000DBFF0(V_BC50 *a, int n) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBFF0);
 #endif
 
-s32 func_000DC0B8(s32 arg0, s32 arg1) {
+s32 func_000DC0B8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47BC != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -2031,12 +2031,12 @@ void func_000DE4E8(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));
 }
 
-s32 func_000DE514(s32 arg0, s32 arg1) {
+s32 func_000DE514(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47C0 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -3673,12 +3673,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1930);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1A18);
 #endif
 
-s32 func_000E1B08(s32 arg0, s32 arg1) {
+s32 func_000E1B08(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47C4 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

@@ -292,7 +292,7 @@ void paf::PhWidget::DestroyWidget() {
             (*it)->DestroyWidget();
         }
         paf::PhEvent ev(0x104, 0x100000, 0, 0, 0, 0, 0);
-        ((paf::PhHandler *) this)->DoCallBack(0x2000B, &ev);
+        this->DoCallBack(0x2000B, &ev);
         func_000C83C0(this);
         func_000C3D30(this, 0);
         w->destroyed = 1;
@@ -586,7 +586,7 @@ void paf::PhWidget::PauseAnim(bool recurse) {
 #if FW_VERSION == 100
     func_0006FE18(this);
 #else
-    ((paf::PhHandler *) this)->PauseTimerAll();
+    this->PauseTimerAll();
 #endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
@@ -600,7 +600,7 @@ void paf::PhWidget::StartAnim(bool recurse) {
 #if FW_VERSION == 100
     func_0006FE44(this);
 #else
-    ((paf::PhHandler *) this)->StartTimerAll();
+    this->StartTimerAll();
 #endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);

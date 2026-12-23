@@ -8,12 +8,12 @@
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_PhText", D_001064C8);
 
-s32 func_00069D18(s32 arg0, s32 arg1) {
+s32 func_00069D18(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1284 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -107,7 +107,7 @@ void paf::PhText::SetSize(float x, float y, float z) {
     v.y = y;
     v.z = z;
     v.w = 1.0f;
-    ((paf::PhWidget *) this)->SetSize(v);
+    this->paf::PhWidget::SetSize(v);
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
 }
@@ -119,7 +119,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhText", _ZN3paf6PhText7SetSizeEfff);
 void paf::PhText::SetSize(const vec4 &v) {
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
-    ((paf::PhWidget *) this)->SetSize(v);
+    this->paf::PhWidget::SetSize(v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhText", _ZN3paf6PhText7SetSizeERK4vec4);

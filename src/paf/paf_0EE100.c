@@ -8,12 +8,12 @@
 Class_0019AD38::~Class_0019AD38() {
 }
 
-s32 func_000EE138(s32 arg0, s32 arg1) {
+s32 func_000EE138(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A4810 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

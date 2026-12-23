@@ -6270,12 +6270,12 @@ extern "C" s32 func_0009EE88(u8 *self, u8 *out, s32 maxCount) {
 #endif
 
 #if FW_VERSION == 282
-s32 func_00088BF0(s32 arg0, s32 arg1) {
+s32 func_00088BF0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1290 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -6306,12 +6306,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088DC8);
 #endif
 
 #if FW_VERSION == 282
-s32 func_00088DC8(s32 arg0, s32 arg1) {
+s32 func_00088DC8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1294 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
