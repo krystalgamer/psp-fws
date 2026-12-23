@@ -137,6 +137,7 @@ public:
     MsvItem **tail;
     u8 pad108[0x38];
     MsvQueue q;
+    s32 SubmitItem(MsvItem *item);
 };
 
 extern "C" s32 func_0002487C(MsvPlayer *, MsvItem *);
@@ -416,7 +417,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024810);
 
 extern "C" void func_000247F4(u8 *a0, s32);
 
-extern "C" s32 func_0002487C(MsvPlayer *self, MsvItem *item) {
+s32 MsvPlayer::SubmitItem(MsvItem *item) {
+    MsvPlayer *self = this;
     s32 ret = 1;
     if (self->b64) {
         if (self->m60 < self->m78) {

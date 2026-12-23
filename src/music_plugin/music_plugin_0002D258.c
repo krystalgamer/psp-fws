@@ -24,9 +24,12 @@ struct Self2D258 {
     inline void ReadBytes(void *dst, s32 off, s32 len) {
         sce_paf_private_memcpy(dst, buf + off, len);
     }
+    s32 Init();
+    s32 Find(s32 id, Class_0005E7F8 **out, s32 baseOff);
 };
 
-extern "C" s32 func_0002D258(Self2D258 *self) {
+s32 Self2D258::Init() {
+    Self2D258 *self = this;
     s32 r = func_0002CE88((s32) self, 0, 0);
     if (__builtin_expect(r < 0, 0)) return r;
     r = func_0002CDB0(self, 0x1010);
@@ -54,7 +57,8 @@ extern "C" s32 func_0002D258(Self2D258 *self) {
     return 0;
 }
 
-extern "C" s32 func_0002D41C(Self2D258 *self, s32 id, Class_0005E7F8 **out, s32 baseOff) {
+s32 Self2D258::Find(s32 id, Class_0005E7F8 **out, s32 baseOff) {
+    Self2D258 *self = this;
     if (self->unk24 == 0) {
         return 0x8000FFFF;
     }
@@ -107,9 +111,12 @@ struct S_2D67C {
     u8 pad0[0x20];
     s32 count20;
     Ent_2D67C *items24;
+    s32 LoadEntry(s32 id, s32 idx);
+    s32 GetEntry(s32 id, s32 idx);
 };
 
-extern "C" s32 func_0002D58C(S_2D67C *self, s32 id, s32 idx) {
+s32 S_2D67C::LoadEntry(s32 id, s32 idx) {
+    S_2D67C *self = this;
     Ent_2D67C *found = 0;
     for (s32 i = 0; i < self->count20; i++) {
         if (self->items24[i].w4 == id) {
@@ -135,7 +142,8 @@ extern "C" s32 func_0002D58C(S_2D67C *self, s32 id, s32 idx) {
     return 0x80070057;
 }
 
-extern "C" s32 func_0002D67C(S_2D67C *self, s32 id, s32 idx) {
+s32 S_2D67C::GetEntry(s32 id, s32 idx) {
+    S_2D67C *self = this;
     Ent_2D67C *found = 0;
     for (s32 i = 0; i < self->count20; i++) {
         if (self->items24[i].w4 == id) {

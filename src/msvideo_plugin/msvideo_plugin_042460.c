@@ -1474,6 +1474,7 @@ struct Top446CC {
     u32 ftypSize;         /* +0xCC */
     u8 padD0[0x24];
     u32 fF4;              /* +0xF4 */
+    s32 ParseTop(s32 rem, struct Stream446CC *st, s32 mode);
 };
 
 struct Stream446CC {
@@ -1499,7 +1500,8 @@ void func_0003FF80(Top446CC *, Moof446CC *);
 void func_0004056C(void *, Moof446CC *, void *);
 }
 
-extern "C" s32 func_000446CC(Top446CC *self, s32 rem, Stream446CC *st, s32 mode) {
+s32 Top446CC::ParseTop(s32 rem, Stream446CC *st, s32 mode) {
+    Top446CC *self = this;
     u32 uuid[4];
     u8 ver;
     u32 totalSize = (u32) rem;
@@ -3005,9 +3007,11 @@ struct Dref471C4 {
     u16 cap;
     u16 pad12;
     Url471C4 *entries;
+    s32 ParseDref(u32 rem, Stream46FB4 *st);
 };
 
-extern "C" s32 func_000471C4(Dref471C4 *self, u32 rem, Stream46FB4 *st) {
+s32 Dref471C4::ParseDref(u32 rem, Stream46FB4 *st) {
+    Dref471C4 *self = this;
     u32 idx = 0;
     u8 ver;
     u32 maxEntries = (self->size - 16) / 12;
@@ -3119,10 +3123,12 @@ struct Stbl396AC {
     Stbl396AC *stsdParent;
     u8 pad24[0xDC];
     void *m100;
+    s32 ParseStbl(u32 rem, Stream46C88 *st, u32 handler);
 };
 extern "C" s32 func_00039CD8(struct Stsd39CD8 *, u32, Stream46C88 *, u32);
 
-extern "C" s32 func_000396AC(Stbl396AC *self, u32 rem, Stream46C88 *st, u32 handler) {
+s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
+    Stbl396AC *self = this;
     TblBox396AC *tbl = NULL;
     u8 ver;
     while (rem >= 8) {
@@ -3352,12 +3358,14 @@ struct Stsd39CD8 {
     u32 count;
     u32 m10;
     Entry39CD8 *entries;
+    s32 ParseStsd(u32 rem, Stream46C88 *st, u32 handler);
 };
 struct Entry3A040;
 struct Stream3A040;
 extern "C" s32 func_0003A040(Entry3A040 *, u32, u32, Stream3A040 *);
 
-extern "C" s32 func_00039CD8(Stsd39CD8 *self, u32 rem, Stream46C88 *st, u32 handler) {
+s32 Stsd39CD8::ParseStsd(u32 rem, Stream46C88 *st, u32 handler) {
+    Stsd39CD8 *self = this;
     u32 maxEntries = self->count;
     self->count = 0;
     while (rem >= 8) {
@@ -3677,13 +3685,15 @@ struct Top4878C {
     u8 profFlags[3];
     u8 padB4[0x18];
     u32 ftypSize;
+    s32 ParseTopFlags(s32 flags_in, struct Stream4878C *st);
 };
 struct Stream4878C {
     s32 fd;
     u32 err;
 };
 
-extern "C" s32 func_0004878C(Top4878C *self, s32 flags_in, Stream4878C *st) {
+s32 Top4878C::ParseTopFlags(s32 flags_in, Stream4878C *st) {
+    Top4878C *self = this;
     u32 flags = (u32) flags_in;
     u32 uuid[4];
     u8 ver;
@@ -4116,12 +4126,14 @@ struct Obj3AE0C {
     u8 mFC;
     u8 padFD[0xB];
     s32 sub;
+    s32 InitStream(struct Strm3AE0C *stream);
 };
 
 struct Obj3AF68;
 extern "C" s32 func_0003AF68(Obj3AF68 *);
 
-extern "C" s32 func_0003AE0C(Obj3AE0C *self, Strm3AE0C *stream) {
+s32 Obj3AE0C::InitStream(Strm3AE0C *stream) {
+    Obj3AE0C *self = this;
     if (self == NULL || stream == NULL) {
         return 0x500F;
     }
@@ -4382,6 +4394,7 @@ struct Stbl498A4 {
     u8 bFC;             /* +0xFC */
     u8 padFD[0xB];
     Sub108_498A4 *f108; /* +0x108 */
+    s32 GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc);
 };
 
 struct O4B7F4;
@@ -4958,13 +4971,15 @@ struct Track4A75C {
     u32 cttsIdxF0;
     u8 padF4[0x14];
     Base4A75C *base108;
+    s32 AdvanceChunks(s32 count_raw);
 };
 
 extern "C" s32 func_0005CC0C(s32, u32, s32, s32 *);
 extern "C" s32 func_0005CCA4(s32, s32, s32, s32 *);
 extern "C" s32 func_0004AC04(struct Stbl498A4 *, u32, s32 *, s32 *, s32 *);
 
-extern "C" s32 func_0004A75C(Track4A75C *self, s32 count_raw) {
+s32 Track4A75C::AdvanceChunks(s32 count_raw) {
+    Track4A75C *self = this;
     u32 count = (u32)count_raw;
     u32 chunk;
     u32 sampleStart;
@@ -5104,7 +5119,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AB74);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004AC04(Stbl498A4 *self, u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc) {
+s32 Stbl498A4::GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc) {
+    Stbl498A4 *self = this;
     if (chunk >= self->f108->f4 + self->stcoCnt || chunk < self->f108->f4) {
         return 0x100E;
     }

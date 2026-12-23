@@ -129,9 +129,11 @@ struct ObjC40C {
     bool f44;
     u8 pad45[3];
     void (*f48)(void);
+    s32 Method_C40C();
 };
 
-extern "C" s32 func_0000C40C(ObjC40C *self) {
+s32 ObjC40C::Method_C40C() {
+    ObjC40C *self = this;
     s32 ret = 0;
     if (self->f0C != 0) {
         Msg1_C40C msg1;
@@ -282,17 +284,19 @@ struct ObjC8A8 {
     s32 m40;
     s32 m44, m48;
     s32 m4C;
+    s32 Method_C7A8(s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag);
+    s32 Method_C8A8(s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag);
 };
 extern "C" s32 D_00045684[2][2][2];
 extern "C" s32 D_000456A4[2][2][2];
 extern "C" const char D_00041928[];
 extern "C" const char D_00041940[];
-extern "C" s32 func_0000C8A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag);
 
-extern "C" s32 func_0000C7A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
+s32 ObjC8A8::Method_C7A8(s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
+    ObjC8A8 *self = this;
     if (self->m8 != 0) {
         if (self->m8->v43() == 0) {
-            func_0000C8A8(self, a1, a2, a3, a4, s, flag);
+            self->Method_C8A8(a1, a2, a3, a4, s, flag);
             self->m8->v44();
         }
     }
@@ -309,7 +313,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041928);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041940);
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000C8A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
+s32 ObjC8A8::Method_C8A8(s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
+    ObjC8A8 *self = this;
     s32 ret = 2;
     if (a3 == -1) a3 = self->m4C;
     if (self->m14 != 0) {
@@ -393,11 +398,13 @@ struct ObjCB8C {
     s32 m40;
     s32 m44, m48;
     s32 m4C;
+    s32 Method_CB8C(s32 a1, s32 a2);
 };
 extern "C" s32 D_000456C4[][6];
 extern "C" s32 D_000456E4[][6];
 
-extern "C" s32 func_0000CB8C(ObjCB8C *self, s32 a1, s32 a2) {
+s32 ObjCB8C::Method_CB8C(s32 a1, s32 a2) {
+    ObjCB8C *self = this;
     u8 flag = (u8)a2;
     s32 ret = 2;
     if (a1 == -1) a1 = self->m4C;
@@ -453,10 +460,12 @@ struct ObjCCD8 {
     s32 m40;
     s32 m44, m48;
     s32 m4C;
+    s32 Method_CCD8(s32 a1, s32 a2, s32 a3, s32 a4, S28_CCD8 s);
 };
 extern "C" s32 D_00045684[2][2][2];
 
-extern "C" s32 func_0000CCD8(ObjCCD8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_CCD8 s) {
+s32 ObjCCD8::Method_CCD8(s32 a1, s32 a2, s32 a3, s32 a4, S28_CCD8 s) {
+    ObjCCD8 *self = this;
     s32 ret = 2;
     if (a3 == -1) a3 = self->m4C;
     if (self->m14 != 0) {
@@ -530,7 +539,7 @@ extern "C" s32 func_0000CE60(struct ObjCE60 *obj, s32 a1) {
                 arg6 = false;
             }
         }
-        ret = func_0000C8A8((ObjC8A8 *)obj, info.w0, info.buf.w[9], 0, 0, info.buf, arg6);
+        ret = ((ObjC8A8 *)obj)->Method_C8A8(info.w0, info.buf.w[9], 0, 0, *(S28_C8A8 *)&info.buf, arg6);
         obj->m8->vB0();
     }
     return ret;
@@ -949,11 +958,13 @@ struct S_D9F8 {
     s32 w40;
     u8 pad44[8];
     s32 w4C;
+    void Method_D9F8(s32 flag_raw);
 };
 extern "C" s32 D_000456E4[][6];
 extern "C" s32 D_000456C4[][6];
 
-extern "C" void func_0000D9F8(S_D9F8 *self, s32 flag_raw) {
+void S_D9F8::Method_D9F8(s32 flag_raw) {
+    S_D9F8 *self = this;
     u8 flag = (u8) flag_raw;
     s32 v = func_0000E84C((s32) self);
     if (v != 1) v = 0;
@@ -2013,6 +2024,7 @@ struct ObjF07C {
     VideoCoreF07C *m8;
     s32 mC, m10;
     s32 m14;
+    s32 Method_F07C();
 };
 extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
 extern "C" const u16 D_00041C58[];
@@ -2020,7 +2032,8 @@ extern "C" const u16 D_00041C60[];
 extern "C" const char D_00041C6C[];
 extern "C" const char D_00041CA4[];
 
-extern "C" s32 func_0000F07C(ObjF07C *self) {
+s32 ObjF07C::Method_F07C() {
+    ObjF07C *self = this;
     S0_F07C s0;
     S20_F07C s20;
     u16 buf[0x40];
@@ -2110,6 +2123,7 @@ struct ObjF268 {
     PlayerF268 *m8;
     s32 mC, m10;
     s32 m14;
+    s32 Method_F268();
 };
 extern "C" const u16 D_00041C58[];
 extern "C" const u16 D_00041C60[];
@@ -2117,7 +2131,8 @@ extern "C" const char D_00041CD8[];
 extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
 extern "C" void sce_paf_private_wcscpy(u16 *, const u16 *);
 
-extern "C" s32 func_0000F268(ObjF268 *self) {
+s32 ObjF268::Method_F268() {
+    ObjF268 *self = this;
     InfoF268 info;
     ParamF268 param;
     u16 buf[0x40];
@@ -2205,13 +2220,15 @@ struct ObjF43C {
     s32 m14;
     u8 pad18[0x24];
     s32 m3C;
+    void Method_F43C();
 };
 extern "C" const char D_00041CE8[];
 extern "C" const char D_00041D04[];
 extern "C" const char D_00041D20[];
 extern "C" const char D_00041D3C[];
 
-extern "C" void func_0000F43C(ObjF43C *self) {
+void ObjF43C::Method_F43C() {
+    ObjF43C *self = this;
     if (self->m10 == 0) return;
     s32 mode = func_00001AFC_v100(self->m10);
     s32 txt;
@@ -2302,11 +2319,13 @@ struct ObjF5F8 {
     s32 f38;
     u8 pad3C[0x10];
     s32 f4C;
+    void Method_F5F8();
+    void Method_F728();
 };
-extern "C" void func_0000F728(ObjF5F8 *);
 extern "C" void func_0000F7D8(u8 *);
 
-extern "C" void func_0000F5F8(ObjF5F8 *self) {
+void ObjF5F8::Method_F5F8() {
+    ObjF5F8 *self = this;
     if (self->obj != 0 && self->obj->vAC() == 0) {
         s32 sp0;
         s32 sp4 = 0;
@@ -2318,7 +2337,7 @@ extern "C" void func_0000F5F8(ObjF5F8 *self) {
                     func_0000EB68((u8 *)self);
                 }
                 func_0000F5C0((VideoStateObj *)((s32)self));
-                func_0000F728(self);
+                self->Method_F728();
                 if (self->f14 != 0) {
                     func_0000B160(self->f14, -1);
                 }
@@ -2337,7 +2356,8 @@ extern char D_00041D58[];
 extern char D_00041D7C[];
 extern char D_00041D98[];
 
-extern "C" void func_0000F728(ObjF5F8 *self) {
+void ObjF5F8::Method_F728() {
+    ObjF5F8 *self = this;
     s32 s;
     switch (func_0000F5B8((VideoStateObj *)((s32) self))) {
     case 0:
@@ -2466,9 +2486,11 @@ struct ObjF944 {
     s32 m38;
     u8 pad3C[0x10];
     s32 m4C;
+    void Method_F944();
 };
 
-extern "C" void func_0000F944(ObjF944 *self) {
+void ObjF944::Method_F944() {
+    ObjF944 *self = this;
     s32 st = func_0000F5B8((s32)self);
     if (self->m8 == 0 || self->m8->v43() != 0) return;
     s32 out0;
@@ -2524,8 +2546,10 @@ struct S0FACC {
     s32 f4;
     u8 p8[0xC];
     void *f14;
+    void Method_FACC();
 };
-extern "C" void func_0000FACC(S0FACC *self) {
+void S0FACC::Method_FACC() {
+    S0FACC *self = this;
     s32 mode = func_0000E92C((VideoStateObj *)((s32)self)) + 1;
     if (mode >= 3) mode = 0;
     func_0000E934((u8 *)self, mode);
@@ -3134,10 +3158,12 @@ struct KO10E4C {
     virtual void v3();
     u32 flags;
     paf::PhWidget *w;
+    s32 Method_10E4C(paf::PhEvent *ev);
 };
 extern "C" void func_00010DC4(paf::PhWidget *, paf::PhTimer *, int, void *);
 
-extern "C" s32 func_00010E4C(KO10E4C *self, paf::PhEvent *ev) {
+s32 KO10E4C::Method_10E4C(paf::PhEvent *ev) {
+    KO10E4C *self = this;
     s32 r = 1;
     s32 ret = 0;
     u32 k = ev->unk8;
@@ -3868,6 +3894,7 @@ struct Obj11F1C {
     u8 b36;
     u8 pad37;
     s32 m38;
+    void Method_11F1C();
 };
 
 extern "C" {
@@ -3882,7 +3909,8 @@ s32 sce_paf_private_sprintf(char *, const char *, ...);
 
 typedef void (*PhCb11F1C)(paf::PhWidget *, paf::PhEvent *, void *);
 
-extern "C" void func_00011F1C(Obj11F1C *self) {
+void Obj11F1C::Method_11F1C() {
+    Obj11F1C *self = this;
     BtnTbl11F1C tbl = D_000424E4;
     self->m24 = (void *)D_00045A78;
     self->m28 = D_00045B84;
@@ -4044,10 +4072,10 @@ extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
         break;
     case 4:
         func_00011524();
-        func_0000FACC((S0FACC *) player);
+        ((S0FACC *) player)->Method_FACC();
         break;
     case 5:
-        func_0000F43C((void *) player);
+        ((ObjF43C *) player)->Method_F43C();
         break;
     case 6:
         func_00011524();
@@ -4107,7 +4135,7 @@ extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
         break;
     case 17:
         func_00011524();
-        func_0000F5F8((ObjF5F8 *) player);
+        ((ObjF5F8 *) player)->Method_F5F8();
         break;
     case 18:
         func_00011524();
@@ -4533,9 +4561,11 @@ struct Queue13360 {
     bool b28;
     u8 pad29[0x1B];
     s32 sema44;
+    s32 Push(Msg13360 msg);
 };
 
-extern "C" s32 func_00013360(Queue13360 *self, Msg13360 msg) {
+s32 Queue13360::Push(Msg13360 msg) {
+    Queue13360 *self = this;
     SemaLock13360 lock(&self->sema44);
     s32 cur = self->w8;
     if (msg.w[1] != cur) {
@@ -4620,6 +4650,10 @@ struct VpMbox1366C {
     volatile bool flag40;
     u8 pad41[3];
     s32 sema44;
+    bool Take2C(long *out);
+    bool Take34(s32 *out);
+    bool Take3C(s32 *out);
+    bool Take08(s32 *out);
 };
 
 extern "C" bool func_000135F0(struct VpMbox1366C *obj, void *out) {
@@ -4630,35 +4664,35 @@ extern "C" bool func_000135F0(struct VpMbox1366C *obj, void *out) {
     return ret;
 }
 
-extern "C" bool func_0001366C(VpMbox1366C *self_, long *out) {
-    VpSemaLock1366C lock(&self_->sema44);
-    bool ret = self_->flag30;
-    *out = self_->val2C;
-    self_->flag30 = false;
+bool VpMbox1366C::Take2C(long *out) {
+    VpSemaLock1366C lock(&this->sema44);
+    bool ret = this->flag30;
+    *out = this->val2C;
+    this->flag30 = false;
     return ret;
 }
 
-extern "C" bool func_000136E0(VpMbox1366C *self_, s32 *out) {
-    VpSemaLock1366C lock(&self_->sema44);
-    bool ret = self_->flag38;
-    *out = self_->val34;
-    self_->flag38 = false;
+bool VpMbox1366C::Take34(s32 *out) {
+    VpSemaLock1366C lock(&this->sema44);
+    bool ret = this->flag38;
+    *out = this->val34;
+    this->flag38 = false;
     return ret;
 }
 
-extern "C" bool func_00013754(VpMbox1366C *self_, s32 *out) {
-    VpSemaLock1366C lock(&self_->sema44);
-    bool ret = self_->flag40;
-    *out = self_->val3C;
-    self_->flag40 = false;
+bool VpMbox1366C::Take3C(s32 *out) {
+    VpSemaLock1366C lock(&this->sema44);
+    bool ret = this->flag40;
+    *out = this->val3C;
+    this->flag40 = false;
     return ret;
 }
 
-extern "C" bool func_000137C8(VpMbox1366C *self_, s32 *out) {
-    VpSemaLock1366C lock(&self_->sema44);
-    bool ret = self_->flag0C;
-    *out = self_->val08;
-    self_->flag0C = false;
+bool VpMbox1366C::Take08(s32 *out) {
+    VpSemaLock1366C lock(&this->sema44);
+    bool ret = this->flag0C;
+    *out = this->val08;
+    this->flag0C = false;
     return ret;
 }
 #else
@@ -4837,9 +4871,11 @@ struct Obj14A1C {
     paf::PhWidget *m84;
     paf::PhWidget *m88;
     u8 m8C;
+    void Method_14A1C();
 };
 
-extern "C" void func_00014A1C(Obj14A1C *self) {
+void Obj14A1C::Method_14A1C() {
+    Obj14A1C *self = this;
     self->m8C = 0;
     float f = D_0004278C;
     vec4 v;
@@ -4860,7 +4896,7 @@ extern "C" void func_00014A1C(Obj14A1C *self) {
         *(bool *)((u8 *)self->m88 + 0x1FE) = false;
         *(bool *)((u8 *)self->m88 + 0x1FF) = false;
         self->m88->UpdateCameras();
-        if ((u8)((paf::PhHandler *)self->m88)->IsTimerCB(0x1000003) != 0) {
+        if ((u8)self->m88->IsTimerCB(0x1000003) != 0) {
             self->m88->KillTimerCB(0x1000003);
         }
     }
@@ -4868,7 +4904,7 @@ extern "C" void func_00014A1C(Obj14A1C *self) {
         *(bool *)((u8 *)self->m84 + 0x1FE) = false;
         *(bool *)((u8 *)self->m84 + 0x1FF) = false;
         self->m84->UpdateCameras();
-        if ((u8)((paf::PhHandler *)self->m84)->IsTimerCB(0x1000003) != 0) {
+        if ((u8)self->m84->IsTimerCB(0x1000003) != 0) {
             self->m84->KillTimerCB(0x1000003);
         }
     }
@@ -4939,9 +4975,11 @@ struct Obj14C78 {
     u8 pad40[0xC];
     V14C78_4C *p4C;
     V14C78_50 *p50;
+    void Method_14C78();
 };
 
-extern "C" void func_00014C78(Obj14C78 *self) {
+void Obj14C78::Method_14C78() {
+    Obj14C78 *self = this;
     func_00014684(self, &D_00045B20, (float *)&D_00045B20);
     V14C78_4C *p4 = self->p4C;
     if (p4 != 0) {
@@ -4964,9 +5002,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014C78);
 
 extern "C" s32 func_00014D64(Class_00042AC0 *o) {
     if (o->unk88 != 0)
-        ((paf::PhHandler *)o->unk88)->KillTimerCB(0x01000003);
+        o->unk88->KillTimerCB(0x01000003);
     if (o->unk84 != 0)
-        ((paf::PhHandler *)o->unk84)->KillTimerCB(0x01000003);
+        o->unk84->KillTimerCB(0x01000003);
     if (o->unk94 != 0) {
         func_000159E0((s32)o);
         func_00014948((s32)o);

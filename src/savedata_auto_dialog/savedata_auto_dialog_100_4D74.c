@@ -279,9 +279,11 @@ struct Sd5438Item {
 struct Sd5438Self {
     u8 pad0[0x1C];
     SdAuto501C_1C *unk1C;
+    void LoadIcon(Sd5438Item *item);
 };
 
-extern "C" void func_00005438(Sd5438Self *self, Sd5438Item *item) {
+void Sd5438Self::LoadIcon(Sd5438Item *item) {
+    Sd5438Self *self = this;
     Sd5438Buf *p = item->unk1C;
     if (func_0000E95C((SdSaveEntry *)p) != 0) {
         Sd5438Buf *buf = item->unk1C;

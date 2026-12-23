@@ -2527,7 +2527,7 @@ INCLUDE_ASM("nonmatchings/usb", func_00004908);
 #endif
 
 #if FW_VERSION == 100
-extern s32 func_00004F58(void *arg);
+extern s32 func_00004F58(UsbbdHwEpBf *arg);
 extern s32 func_0000526C(s32 ep);
 extern s32 func_00005400(s32 ep);
 
@@ -2669,8 +2669,7 @@ s32 func_00004E94(UsbbdHwEp *ep) {
 }
 
 #if FW_VERSION == 100
-s32 func_00004F58(void *arg) {
-    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)arg;
+s32 func_00004F58(UsbbdHwEpBf *hw) {
     s32 n = hw->rec->endpoint->busEndpointNumber;
     u32 sts = *(volatile u32 *)(0xBD800204 + n * 32);
     u32 ctrl = *(volatile u32 *)0xBD800404;
@@ -2808,7 +2807,7 @@ INCLUDE_ASM("nonmatchings/usb", func_0000526C);
 #endif
 
 #if FW_VERSION == 100
-extern s32 func_00006694(UsbbdHwEp *hw);
+extern s32 func_00006694(UsbbdHwEpBf *hw);
 extern void func_00005E7C(void);
 extern s32 func_00005F58(void);
 
@@ -3450,8 +3449,7 @@ finish:
     return 0;
 }
 
-s32 func_00006694(UsbbdHwEp *hw_) {
-    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)hw_;
+s32 func_00006694(UsbbdHwEpBf *hw) {
     UsbbdEpRec *rec = hw->rec;
     s32 ep = rec->endpoint->busEndpointNumber;
     UsbbdDmaDesc *desc = hw->desc[hw->unk18];
@@ -3486,7 +3484,7 @@ s32 func_00006694(UsbbdHwEp *hw_) {
     if (desc->rxsts == 0) {
         desc->bs = 3;
         if (((g_usbbdHw.unk21C | g_usbbdHw.unk21E) >> ep) & 1) {
-            func_000048A4(hw_, 1);
+            func_000048A4((UsbbdHwEp *)hw, 1);
             return 0;
         }
         if (hw->b6 || hw->b7) {
@@ -3546,10 +3544,10 @@ s32 func_00006694(UsbbdHwEp *hw_) {
                 hw->b3 = 0;
                 ((volatile u32 *)0xBD800200)[ep * 8] |= 0x80;
                 if (rec->type == 1) {
-                    func_000048A4(hw_, 1);
+                    func_000048A4((UsbbdHwEp *)hw, 1);
                 } else {
                     hw->b4 = 1;
-                    func_000048A4(hw_, 0);
+                    func_000048A4((UsbbdHwEp *)hw, 0);
                 }
                 return 0;
             }
@@ -3582,7 +3580,7 @@ s32 func_00006694(UsbbdHwEp *hw_) {
         }
         return 0;
     }
-    func_000044AC(hw_);
+    func_000044AC((UsbbdHwEp *)hw);
     return 0;
 }
 #elif FW_VERSION < 271

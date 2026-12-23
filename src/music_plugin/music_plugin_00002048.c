@@ -986,7 +986,7 @@ extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) 
     List47AC *list = WCAST_47AC(List47AC, D_00061E44->GetChild(D_000613D0 + 1));
     func_00003600(list);
     list->SetAnim(0x1000003, 100.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
-    ((paf::PhXmList *)(list))->FocusOut(100.0f);
+    list->FocusOut(100.0f);
     func_0000370C(list);
     func_00017A80(D_00061E34, D_00061E14, list->GetFocus());
     func_00006764();
@@ -1003,8 +1003,8 @@ extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) 
             D_00061E08->fn18(D_00061358);
         }
         D_00061E14 = func_0001689C(D_00061E34, D_00061E14);
-        ((paf::PhXmList *)(list))->UpdateItems();
-        ((paf::PhXmList *)(list))->FocusIn(0.0f);
+        list->UpdateItems();
+        list->FocusIn(0.0f);
     } else {
         func_000046B8();
         func_0000BBE4();
@@ -1164,8 +1164,7 @@ void sceVshCommonGui_7B52F0E6(s32, char *, char *, s32, char *, s32);
 }
 extern vec4 operator+(const vec4 &, const vec4 &);
 
-#define WIDGET_CAST_50F0(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *) (expr) : (T *) 0)
+#define WIDGET_CAST_50F0(T, expr) WIDGET_CAST_2840(T, expr)
 
 extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     if ((arg1->unk8 >> 8) & 0x80) {
@@ -1432,8 +1431,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
 #endif
 
 #if FW_VERSION == 100
-#define WIDGET_CAST_68D4(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WIDGET_CAST_68D4(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct Surf68D4 {
     u8 pad0[0x18];
@@ -1967,8 +1965,7 @@ extern "C" void func_00007D04(void) {
 }
 
 #if FW_VERSION == 100
-#define WIDGET_CAST_7D44(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WIDGET_CAST_7D44(T, expr) WIDGET_CAST_2840(T, expr)
 
 namespace paf {
 struct DateTime {
@@ -2184,8 +2181,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
 
 #if FW_VERSION == 100
 static inline bool rc_ok_82f8(const paf::SurfaceRCPtr<paf::Surface> &r) { return r.ptr != 0; }
-#define WCAST_82F8(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WCAST_82F8(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct Surf82F8 {
     u8 pad0[0x18];
@@ -2258,8 +2254,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
 #endif
 
 #if FW_VERSION == 100
-#define WIDGET_CAST_8698(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WIDGET_CAST_8698(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct PhXmList8698 : public paf::PhXmList {
 };
@@ -2412,8 +2407,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008B9C);
 #endif
 
 #if FW_VERSION == 100
-#define WCAST_8D10(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit((const char *)T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WCAST_8D10(T, expr) WIDGET_CAST_2840(T, expr)
 
 namespace vsh {
 int ShowButtonNavigation_Enter(bool);
@@ -2534,8 +2528,7 @@ extern "C" void func_00009180(void) {
 }
 
 #if FW_VERSION == 100
-#define WIDGET_CAST_91C0(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WIDGET_CAST_91C0(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct WgtVirt91C0 {
     virtual void vp0(); virtual void vp1(); virtual void vp2(); virtual void vp3();
@@ -2844,17 +2837,17 @@ void func_000011A0(void) {
 }
 
 void func_00009B40(paf::PhWidget *arg0) {
-    void **temp_v0;
-    void **temp_v0_2;
+    paf::PhWidget *temp_v0;
+    paf::PhWidget *temp_v0_2;
 
-    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
-    ((MusicMainObj *)temp_v0)->unk1FE = 1;
-    ((MusicMainObj *)temp_v0)->unk1FF = 1;
-    ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
-    temp_v0_2 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
-    ((MusicMainObj *)temp_v0_2)->unk1FE = 0;
-    ((MusicMainObj *)temp_v0_2)->unk1FF = 0;
-    ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+    temp_v0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0);
+    temp_v0->unk1FE = 1;
+    temp_v0->unk1FF = 1;
+    temp_v0->paf::PhWidget::UpdateCameras();
+    temp_v0_2 = arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0);
+    temp_v0_2->unk1FE = 0;
+    temp_v0_2->unk1FF = 0;
+    temp_v0_2->paf::PhWidget::UpdateCameras();
 }
 
 extern "C" void func_00009BA8(paf::PhWidget *a0, s32 a1, s32 a2, paf::PhXmList *a3) {
@@ -3403,8 +3396,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B3CC);
 #endif
 
 #if FW_VERSION == 100
-#define WIDGET_CAST_B608(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WIDGET_CAST_B608(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct FwB608 {
     u8 pad0[0x8C];
@@ -4126,16 +4118,15 @@ struct WStrDAB4 {
     }
 };
 
+static inline s32 setTextDAB4(paf::PhWidget *w, const WStrDAB4 &s, s32 id) {
+    return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) w)[0xB0 / 4])(w, s, id);
+}
+
 extern "C" void func_0000DAB4(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
     name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
-    struct WWidget : public paf::PhWidget {
-        s32 SetText(const WStrDAB4 &s, s32 id) {
-            return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, id);
-        }
-    };
-    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), 0xC9);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), 0xC9);
     s32 count = func_000165FC(D_00061E34, (s32) item);
     sce_paf_private_swprintf(buf, 10, D_000021F8, count);
     {
@@ -4172,39 +4163,34 @@ extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
     s32 info = func_000179E4(D_00061E34, (s32) item);
-    struct WWidget : public paf::PhWidget {
-        s32 SetText(const WStrDAB4 &s, s32 id) {
-            return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, id);
-        }
-    };
     s32 row = 0;
     name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
-    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     row++;
     name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 3, 0x80);
-    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     row++;
     name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4, 0x80);
-    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     row++;
     s32 count = func_000165FC(D_00061E34, (s32) item);
     sce_paf_private_swprintf(buf, 10, D_000021F8, count);
-    ((WWidget *) w)->SetText(WStrDAB4(buf), (row << 16) | 0xC9);
+    setTextDAB4(w, WStrDAB4(buf), (row << 16) | 0xC9);
     row++;
     s32 bitrate = func_000178C0(D_00061E34, item, info);
     if (bitrate > 0) {
         sce_paf_private_swprintf(buf, 10, D_0005C6C0, bitrate / 1000, bitrate % 1000);
         const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1);
         name = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
-        ((WWidget *) w)->SetText(name, (row << 16) | 0xC9);
+        setTextDAB4(w, name, (row << 16) | 0xC9);
     } else {
-        ((WWidget *) w)->SetText(WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+        setTextDAB4(w, WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     }
     row++;
     s32 codec = func_000177DC(D_00061E34, item, info);
     const u16 *codecStr = ((const u16 *(*)(s32)) func_00003434)(codec);
     func_000012F0((s32) &name, (s32) codecStr);
-    ((WWidget *) w)->SetText(name, (row << 16) | 0xC9);
+    setTextDAB4(w, name, (row << 16) | 0xC9);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
@@ -4480,8 +4466,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F150);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F394);
 
 #if FW_VERSION == 100
-#define WIDGET_CAST_101A8(T, expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+#define WIDGET_CAST_101A8(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct Ops101A8 {
     u8 pad0[0x18];
@@ -4544,11 +4529,11 @@ extern "C" void func_000101A8(void) {
             list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
         }
     }
-    ((Ops101A8 *)D_00061E08)->fn18(D_00061358);
-    ((Ops101A8 *)D_00061E08)->fn18(4);
-    ((Ops101A8 *)D_00061E08)->fn18(0xB);
-    ((Ops101A8 *)D_00061E08)->fn20(2, 1, 99.9f);
-    ((Ops101A8 *)D_00061E08)->fn20(2, 0, 99.9f);
+    D_00061E08->fn18(D_00061358);
+    D_00061E08->fn18(4);
+    D_00061E08->fn18(0xB);
+    D_00061E08->fn20(2, 1, 99.9f);
+    D_00061E08->fn20(2, 0, 99.9f);
     D_00061DFC->PageOpen((const char *)&D_0005C2B8, 0, 0);
     D_00061DFC->PageActivate((const char *)&D_0005C2B8);
     paf::PhWidget *panel = D_00061E48->FindChild((const char *)D_0005C0C4, 0);
@@ -4562,7 +4547,8 @@ extern "C" void func_000101A8(void) {
     w2->unk1FF = 0;
     w2->UpdateCameras();
     D_00061E48->KillTimerCB(2);
-    ((paf::PhWidget *)D_00061E48->FindChild((const char *)D_0005C0DC, 0))->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    paf::PhWidget *w3 = (paf::PhWidget *)D_00061E48->FindChild((const char *)D_0005C0DC, 0);
+    w3->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     void *curItem = (void *)func_00016774(D_00061E34, D_00061E20, D_00061E24);
     paf::PhXmItem *xmItem = WIDGET_CAST_101A8(paf::PhXmItem, D_00061E48->FindChild((const char *)D_0005C124, 0));
     ((void (*)(void *, s32, float))(*(void ***)xmItem)[0x54 / 4])(xmItem, 1, 0.0f);
@@ -4665,8 +4651,7 @@ void func_000101A8(void);
 s32 func_00016774(s32, s32, s32);
 }
 
-#define WCAST_10C84(typefn, expr) \
-    (((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(typefn())) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+#define WCAST_10C84(typefn, expr) WIDGET_CAST_2840(paf::PhWidget, expr)
 
 extern "C" s32 func_00010C84(void) {
     Track10C84 *tr;
@@ -4735,12 +4720,12 @@ extern "C" s32 func_00010C84(void) {
             if (total != 0) {
                 frac = ((float) p.f4 / 1000.0f) / (float) total;
             }
-            paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
-            paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C0F4, 0));
-            ((paf::PhProgress *)prog)->SetValue(frac);
-            ((paf::PhSpin *)spin)->SetSelected(p.f4 / 1000);
-            spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C10C, 0));
-            ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
+            paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+            paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
+            prog->SetValue(frac);
+            spin->SetSelected(p.f4 / 1000);
+            spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C10C, 0));
+            spin->SetSelected(D_00061E28);
             if (info != 0) {
                 info->v4();
             }
@@ -4978,9 +4963,9 @@ extern "C" s32 func_00011558(Param10C84 p) {
         return 0;
     }
     if (D_00061E2F != 0) {
-        paf::PhWidget *xm = WCAST_10C84(paf::PhXmItem::WidgetType, D_00061E48->FindChild(D_0005C124, 0));
+        paf::PhXmItem *xm = WIDGET_CAST_2840(paf::PhXmItem, D_00061E48->FindChild(D_0005C124, 0));
         func_0000D0C8(item, (WgtVirtC63C *)xm, D_00061E24 + 1);
-        ((paf::PhXmItem *)xm)->PlayerStart(0.0f, 0.0f);
+        xm->PlayerStart(0.0f, 0.0f);
         if (D_00061E2D != 0 && D_00061E30 == 0) {
             func_0000F150(item);
         }
@@ -4993,17 +4978,17 @@ extern "C" s32 func_00011558(Param10C84 p) {
         if (total != 0) {
             frac = ((float) p.f4 / 1000.0f) / (float) total;
         }
-        paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
-        paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C0F4, 0));
+        paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+        paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
         if (D_000613D8 == 2 && p.f4 == 0) {
-            ((paf::PhProgress *)prog)->SetValue(1.0f);
-            ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
+            prog->SetValue(1.0f);
+            spin->SetSelected(D_00061E28);
         } else {
-            ((paf::PhProgress *)prog)->SetValue(frac);
-            ((paf::PhSpin *)spin)->SetSelected(p.f4 / 1000);
+            prog->SetValue(frac);
+            spin->SetSelected(p.f4 / 1000);
         }
-        spin = WCAST_10C84(paf::PhNumSpin::WidgetType, D_00061E48->FindChild(D_0005C10C, 0));
-        ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
+        spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C10C, 0));
+        spin->SetSelected(D_00061E28);
         if (info != 0) {
             info->v4();
         }
@@ -5030,8 +5015,8 @@ extern "C" s32 func_00011A74(s32 arg0) {
     const char *a = 0;
     const char *b = 0;
     paf::PhWidget *w = (paf::PhWidget *) D_00061E48->FindChild((char const *) &D_0005C2F0, 0);
-    ((MusicMainObj *)w)->unk1FE = 0;
-    ((MusicMainObj *)w)->unk1FF = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
     D_00061E48->KillTimerCB(2);
     D_000613D8 = arg0;
@@ -5076,8 +5061,8 @@ extern "C" s32 func_00011A74(s32 arg0) {
         paf::SurfaceRCPtr<paf::Surface> t = D_00061DFC->GetTexture(b);
         c->SetTexture(t, 3);
     }
-    ((MusicMainObj *)c)->unk1FE = 1;
-    ((MusicMainObj *)c)->unk1FF = 1;
+    c->unk1FE = 1;
+    c->unk1FF = 1;
     c->UpdateCameras();
     return 0;
 }
@@ -5107,9 +5092,7 @@ extern const char D_0005C0F4[];
 s32 sceKernelPowerTick(s32);
 }
 
-#define FIND_WIDGET_11D40(T, p, name) \
-    ((((paf::PhWidget *)(p))->FindChild((name), 0) && ((paf::PhWidget *)((paf::PhWidget *)(p))->FindChild((name), 0))->vIsInherit(T::WidgetType())) \
-        ? (T *)((paf::PhWidget *)(p))->FindChild((name), 0) : (T *)0)
+#define FIND_WIDGET_11D40(T, p, name) WIDGET_CAST_2840(T, (p)->FindChild((name), 0))
 
 extern "C" s32 func_00011D40(s32 arg0) {
     s32 total = D_00061E28;

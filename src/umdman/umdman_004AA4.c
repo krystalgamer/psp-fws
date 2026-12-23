@@ -342,9 +342,7 @@ s32 func_000029AC(SceUmdDrive *drive, SceUmdModeParam *param) {
     return ret;
 }
 
-s32 func_000054FC(s32 cmd, SceUmdDrive *drive, void *paramPtr) {
-    SceUmdRead10Param *param = (SceUmdRead10Param *)paramPtr;
-
+s32 func_000054FC(s32 cmd, SceUmdDrive *drive, SceUmdRead10Param *param) {
     if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL || param == NULL) {
         return 0x80010016;
     }
@@ -2777,9 +2775,8 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     return 0;
 }
 
-s32 func_00008410(s32 n, void *buf)
+s32 func_00008410(s32 n, struct UmdManBuf8410 *out)
 {
-    UmdManBuf8410 *out = (UmdManBuf8410 *)buf;
     u8 *base;
 
     if (n == 4) {
@@ -3003,9 +3000,7 @@ s32 func_00008A3C(SceUmdDrive *drive, u32 *param)
     return ret;
 }
 
-s32 func_0000B1C0(s32 cmd, SceUmdDrive *drive, void *param) {
-    u8 *p = (u8 *)param;
-
+s32 func_0000B1C0(s32 cmd, SceUmdDrive *drive, u8 *p) {
     if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL || p == NULL) {
         return 0x80010016;
     }
@@ -3630,8 +3625,7 @@ s32 func_0000FB38(void) {
     return 0;
 }
 
-s32 func_0000C424(s32 intr, s32 arg1Ptr, s32 arg2) {
-    s32 *arg1 = (s32 *)arg1Ptr;
+s32 func_0000C424(s32 intr, s32 *arg1, s32 arg2) {
     u32 stat;
     s32 ret;
 

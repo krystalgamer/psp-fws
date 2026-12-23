@@ -52,19 +52,19 @@ extern "C" void func_0001307C(LH12FA0 *arg0) {
     arg0->count--;
 }
 
-extern "C" VWStr178 *func_000130D8(VWStr178 *self, const VWStr178 *o) {
-    if (self->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+VWStr178 *VWStr178::CopyFrom(const VWStr178 *o) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
     }
     if (o->len == 0) {
-        self->buf = (u16 *) &PRX_ZERO;
-        self->len = 0;
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
     } else {
-        self->buf = (u16 *) sce_paf_private_malloc2((o->len + 1) << 1);
-        self->len = o->len;
-        sce_paf_private_memcpy(self->buf, o->buf, (self->len + 1) * sizeof(u16));
+        buf = (u16 *) sce_paf_private_malloc2((o->len + 1) << 1);
+        len = o->len;
+        sce_paf_private_memcpy(buf, o->buf, (len + 1) * sizeof(u16));
     }
-    return self;
+    return this;
 }
 
 void func_00013174(MusicMainList *arg0) {

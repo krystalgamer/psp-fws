@@ -204,7 +204,7 @@ struct PhVshIface {
 static inline void ClosePageWithTimer(const char *name) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(name);
     if (w != NULL) {
-        if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
+        if ((u8) w->IsTimerCB(1)) {
             w->KillTimerCB(1);
         }
         D_00031B30->PageClose(name);

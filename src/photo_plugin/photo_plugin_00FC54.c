@@ -523,7 +523,7 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
 
         w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
         ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-        ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+        w->KillTimerCB(0x1000002);
     }
 }
 #else
