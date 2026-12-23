@@ -73,7 +73,7 @@ typedef struct {
     u16 unkA;
     u8 unkC[0x10 - 0xC];
     volatile u16 unk10;     /* 0x10: icon ucode parameter (sector count) */
-    u16 unk12;
+    volatile u16 unk12;     /* 0x12: icon ucode parameter (block count) */
     volatile u16 unk14;     /* 0x14: icon ucode parameter (block) */
     volatile u16 unk16;     /* 0x16: icon ucode parameter (page) */
     volatile u16 unk18;     /* 0x18: icon ucode parameter (extra data) */
@@ -363,7 +363,9 @@ extern const u16 D_0000931C[];
 extern const u16 D_00009398[];
 extern const u16 D_00009414[];
 extern const u16 D_00009588[];
+extern const u16 D_0000962C[];
 extern const u16 D_00009758[];
+extern const u16 D_000097E8[];
 extern SceMSstorOps D_00009850;
 extern SceMSstorOps D_0000986C;
 #if FW_VERSION < 201

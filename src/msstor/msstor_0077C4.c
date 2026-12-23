@@ -267,7 +267,260 @@ end:
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007F38);
 #endif
 
+#if FW_VERSION < 201
+/* Build the logical -> physical table and the free block lists: read the extra data of every block after the
+ * boot block (0x200 blocks per segment, skipping the initial bad blocks), resolve duplicates, erase the rest. */
+s32 func_000080E4(SceMSstorDev *dev) {
+    u8 extra[16];
+    s32 seg;
+    s32 numSegs;
+    u16 *l2p;
+    u16 lbnMin;
+    u16 lbnMax;
+    u8 *bad;
+    u8 *extraTbl;
+    s32 blk;
+    s32 i;
+    s32 num;
+    u32 val;
+    u8 flag;
+    u8 *p;
+    s32 j;
+    s32 segEnd;
+    s32 ret;
+    s32 cnt;
+    s32 n;
+    u16 *freeBlk;
+
+    blk = dev->unkC;
+    if (blk == -1) {
+        blk = dev->unk8;
+    }
+    blk++;
+    numSegs = ((dev->boot[0x1A4] << 8) | dev->boot[0x1A5]) / 512u;
+    l2p = dev->l2p;
+    func_00004300((u8 *)l2p, 0xFF, numSegs << 10);
+    func_00004300(dev->workArea, 0xFF, numSegs << 10);
+    cnt = 0;
+    bad = (u8 *)&dev->l2p[0x1F00];
+    extraTbl = &dev->unk4460[0x200];
+    p = extraTbl;
+    func_0000432C(bad, dev->unk4460, 0x200);
+    /* sort the initial bad block list (big-endian u16) */
+    n = ((dev->boot[0x176] << 8) | dev->boot[0x177]) | (((dev->boot[0x174] << 8) | dev->boot[0x175]) << 16);
+    for (i = 0; i < n - 2; i += 2) {
+        num = (bad[i] << 8) | bad[i + 1];
+        for (j = i + 2; j < n; j += 2) {
+            val = (bad[j] << 8) | bad[j + 1];
+            if (val < num) {
+                num = bad[i];
+                bad[i] = bad[j];
+                bad[j] = num;
+                num = bad[i + 1];
+                bad[i + 1] = bad[j + 1];
+                bad[j + 1] = num;
+                num = val;
+            }
+        }
+    }
+    for (i = 0; i < n; i += 2) {
+        num = (bad[i] << 8) | bad[i + 1];
+        if (num >= blk) {
+            break;
+        }
+        cnt += 2;
+    }
+
+    for (j = 0; j < blk; j++) {
+        *p++ = 0xFF;
+        *p++ = 0xFE;
+        *p++ = 0xFF;
+        *p++ = 0xFE;
+    }
+
+    dev->hc->reg->unk16 = 0x4000;
+    sceMScmClearALEvents(dev->hc);
+    if (dev->parallel == 1) {
+        sceMScmIconLoadUcode(dev->hc, 0, D_000097E8, 0x34);
+    } else {
+        sceMScmIconLoadUcode(dev->hc, 0, D_0000962C, 0x36);
+    }
+    i = cnt;
+    lbnMin = 0;
+    lbnMax = 0x1ED;
+    for (seg = 0; seg < numSegs; seg++) {
+        p = &dev->unk4460[0x200 + ((blk & 0x1FF) << 2)];
+        j = seg << 9;
+        do {
+            segEnd = j + 0x200;
+            num = (bad[i] << 8) | bad[i + 1];
+            cnt = j - blk + 0x200;
+            if (num < segEnd) {
+                cnt = num - blk;
+                if (cnt == 0) {
+                    p = &dev->unk4460[0x200 + ((blk & 0x1FF) << 2)];
+                    *p++ = 0xFF;
+                    *p++ = 0xFE;
+                    *p++ = 0xFF;
+                    *p++ = 0xFE;
+                    i += 2;
+                    blk++;
+                }
+            }
+            while (cnt != 0) {
+                dev->hc->reg->unk12 = cnt;
+                dev->hc->reg->unk14 = blk;
+                asm volatile("sync");
+                sceMScmClearALEvents(dev->hc);
+                if (sceMScmStartReadDataDMA(dev->hc, p, cnt << 2, NULL, 0, 10, 1, 500000) < 0) {
+                    break;
+                }
+                ret = sceMScmIconStartUcode(dev->hc, 0, 1000000);
+                if (ret < 0) {
+                    sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+                    return ret;
+                }
+                ret = func_000019C8(dev, 5000, 4);
+                sceMScmWaitAndEndDMA(dev->hc, 2, 0);
+                if (ret == 0) {
+                    break;
+                }
+                if (ret != -9 && ret != -8) {
+                    return ret;
+                }
+                cnt = dev->hc->reg->unk12;
+                n = dev->hc->reg->unk14;
+                p += (n - blk) << 2;
+                *p++ = 0xFF;
+                *p++ = 0xFE;
+                *p++ = 0xFF;
+                *p++ = 0xFE;
+                blk = n + 1;
+                cnt--;
+                extra[0] = 0x7F;
+                ret = func_0000366C(dev, n, 0, extra);
+                if (ret != 0) {
+                    if (ret != -13 && ret != -12) {
+                        return ret;
+                    }
+                }
+            }
+            blk += cnt;
+        } while (blk & 0x1FF);
+        freeBlk = (u16 *)dev->workArea + j;
+        cnt = 0;
+        p = extraTbl;
+        for (blk = j; blk < segEnd; blk++, p += 4) {
+            if (p[0] == 0xFF && p[1] == 0xFE && p[2] == 0xFF && p[3] == 0xFE) {
+                continue;
+            }
+            if (!(p[1] & 8)) {
+                ret = func_0000299C(dev, blk);
+                if (ret != 0) {
+                    if (ret != -13 && ret != -12) {
+                        if (ret != -11) {
+                            return ret;
+                        }
+                    }
+                } else {
+                    *freeBlk++ = blk;
+                    cnt++;
+                }
+                continue;
+            }
+            flag = p[0];
+            if (!(flag & 0x80)) {
+                continue;
+            }
+            if ((flag & 0x60) != 0x60) {
+                continue;
+            }
+            num = (p[2] << 8) | p[3];
+            if (num == 0xFFFF) {
+                ret = func_0000299C(dev, blk);
+                if (ret != 0) {
+                    if (ret != -13 && ret != -12) {
+                        if (ret != -11) {
+                            return ret;
+                        }
+                    }
+                } else {
+                    *freeBlk++ = blk;
+                    cnt++;
+                }
+                continue;
+            }
+            if ((u32)(lbnMax - lbnMin) < (u32)(num - lbnMin)) {
+                ret = func_0000299C(dev, blk);
+                if (ret != 0) {
+                    if (ret != -13 && ret != -12) {
+                        if (ret != -11) {
+                            return ret;
+                        }
+                    }
+                } else {
+                    *freeBlk++ = blk;
+                    cnt++;
+                }
+                continue;
+            }
+            n = l2p[num];
+            if (n == 0xFFFF) {
+                l2p[num] = blk;
+                continue;
+            }
+            if (!(flag & 0x10)) {
+                l2p[num] = blk;
+                ret = func_0000299C(dev, n);
+                if (ret != 0) {
+                    if (ret != -13 && ret != -12) {
+                        if (ret != -11) {
+                            return ret;
+                        }
+                    }
+                } else {
+                    *freeBlk++ = n;
+                    cnt++;
+                }
+                continue;
+            }
+            flag = p[-((blk - n) * 4)];
+            if (!(flag & 0x10)) {
+                ret = func_0000299C(dev, blk);
+                if (ret != 0) {
+                    if (ret != -13 && ret != -12) {
+                        if (ret != -11) {
+                            return ret;
+                        }
+                    }
+                } else {
+                    *freeBlk++ = blk;
+                    cnt++;
+                }
+                continue;
+            }
+            l2p[num] = blk;
+            ret = func_0000299C(dev, n);
+            if (ret != 0) {
+                if (ret != -13 && ret != -12) {
+                    if (ret != -11) {
+                        return ret;
+                    }
+                }
+            } else {
+                *freeBlk++ = n;
+                cnt++;
+            }
+        }
+        dev->freeCount[seg] = cnt;
+        lbnMin = lbnMax + 1;
+        lbnMax = lbnMax + 0x1F0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000086F4);
 
