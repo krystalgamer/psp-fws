@@ -3507,26 +3507,13 @@ s32 func_000118EC(s32 arg0) {
     return var_v0;
 }
 
-extern "C" void func_c42(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) __asm__("_ZN14Class_00042AE0C2Eiiii");
 extern "C" s32 D_00042188;
 
-extern "C" void func_00011950(char *self, s32 a1) {
-    func_c42(self, a1, (s32)&D_00042188, 0, 0);
-    *(s32 *)self = (s32)&D_00042708;
-    *(s32 *)(self + 0x20) = 0;
-    *(s32 *)(self + 0x24) = 0;
-    *((u8 *)self + 0x28) = 0;
-    *(s32 *)(self + 0x2C) = 0;
-}
-
-extern "C" void func_000119A0(s32 self_, s32 a1) {
-    char *self = (char *)self_;
-    func_c42(self, a1, (s32)&D_00042188, 0, 0);
-    *(s32 *)self = (s32)&D_00042708;
-    *(s32 *)(self + 0x20) = 0;
-    *(s32 *)(self + 0x24) = 0;
-    *((u8 *)self + 0x28) = 0;
-    *(s32 *)(self + 0x2C) = 0;
+Class_00042708::Class_00042708(s32 a1) : Class_00042AE0(a1, (s32)&D_00042188, 0, 0) {
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041F30);

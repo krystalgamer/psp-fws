@@ -931,21 +931,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001008);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00001024(s32 arg, s32 a) {
-    char *p = (char *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_00040988, 1, 0);
-    *(void **)p = &D_00040E98;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s32 *)(p + 0x2C) = 0;
-    *(s32 *)(p + 0x30) = 0;
-    *(u8 *)(p + 0x34) = 0;
-    *(u8 *)(p + 0x35) = 0;
-    *(u8 *)(p + 0x36) = 0;
-    *(u8 *)(p + 0x37) = 0;
-    *(u8 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0x32;
+Class_00040E98::Class_00040E98(s32 a) : Class_00042AE0(a, (s32)&D_00040988, 1, 0) {
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
+    unk30 = 0;
+    unk34 = 0;
+    unk35 = 0;
+    unk36 = 0;
+    unk37 = 0;
+    unk38 = 0;
+    unk3C = 0x32;
 }
 #endif
 
@@ -955,25 +952,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001024);
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", func_000011C0);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00001094(s32 arg, s32 a) {
-    char *p = (char *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_00040988, 1, 0);
-    *(void **)p = &D_00040E98;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s32 *)(p + 0x2C) = 0;
-    *(s32 *)(p + 0x30) = 0;
-    *(u8 *)(p + 0x34) = 0;
-    *(u8 *)(p + 0x35) = 0;
-    *(u8 *)(p + 0x36) = 0;
-    *(u8 *)(p + 0x37) = 0;
-    *(u8 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0x32;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250

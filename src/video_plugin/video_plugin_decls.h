@@ -401,6 +401,21 @@ public:
 /* vtable _ZTV14Class_00040E98 is data (vptr = label - 8 + 8) */
 class Class_00040E98 : public Class_00042AE0 {
 public:
+#if FW_VERSION == 100
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 unk37;
+    u8 unk38;
+    u8 pad39[3];
+    s32 unk3C;
+    Class_00040E98(s32 a);
+#endif
     virtual ~Class_00040E98();
 };
 #endif
@@ -531,6 +546,14 @@ public:
 /* vtable _ZTV14Class_00042708 is data (vptr = label - 8 + 8) */
 class Class_00042708 : public Class_00042AE0 {
 public:
+#if FW_VERSION == 100
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 pad29[3];
+    s32 unk2C;
+    Class_00042708(s32 a1);
+#endif
     virtual ~Class_00042708();
 };
 #endif
@@ -1365,6 +1388,10 @@ public:
 /* vtable _ZTV14Class_00044D80 is data (vptr = label - 8 + 8) */
 class Class_00044D80 : public Class_00042AE0 {
 public:
+#if FW_VERSION == 100
+    s32 unk20;
+    Class_00044D80(s32 b);
+#endif
     virtual ~Class_00044D80();
 };
 #endif
@@ -1375,6 +1402,8 @@ class Class_00044DF0 : public Class_00042AE0 {
 public:
 #if FW_VERSION == 100
     paf::SurfaceRCPtr<paf::Surface> rc20;
+    s32 unk24;
+    Class_00044DF0(s32 a1);
 #endif
     virtual ~Class_00044DF0();
 };
