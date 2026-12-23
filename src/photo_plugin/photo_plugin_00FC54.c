@@ -200,8 +200,7 @@ static inline Quad ZeroQuad2() {
     return q;
 }
 
-extern "C" s32 func_00027600(s32 o_, s32 w, s32 h, bool a3, void *cb, void *x_, bool f) {
-    Holder27600 *o = (Holder27600 *)o_;
+extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, void *x_, bool f) {
     paf::ImageExtent sz = func_0001A430(o);
     if (sz.w <= 0) {
         return 0;

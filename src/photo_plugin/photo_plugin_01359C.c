@@ -364,8 +364,8 @@ extern vec4 D_000247D0;
 extern vec4 D_000247E0;
 
 extern "C" void func_00024298(void *);
-extern "C" void func_00013D8C(void *, void *, void *);
-extern "C" void func_00015E08(void *, void *);
+extern "C" void func_00013D8C(struct Self13D8C *, struct Item13D8C *, struct Item13D8C *);
+extern "C" void func_00015E08(struct Self15E08 *, struct Item15E08 *);
 
 struct View214B8 {
     virtual void v0();
@@ -442,9 +442,9 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
         Item214B8 *it = (Item214B8 *) D_00031B40->unk4;
         func_00023A5C(0, 0, -1, (void *) (it->v10() == 1));
         if (it->v10() == 0) {
-            func_00013D8C(obj, 0, it);
+            func_00013D8C((Self13D8C *)obj, 0, (Item13D8C *)it);
         } else {
-            func_00015E08(obj, it);
+            func_00015E08((Self15E08 *)obj, (Item15E08 *)it);
         }
         break;
     }
@@ -911,13 +911,13 @@ extern "C" bool func_000136B8(struct Self136B8 *obj, s32 dir, bool wrapOrAuto) {
 
     if (cur->v10() != 0 && next->v10() == 0) {
         ((void (*)(void *)) func_00023F14)(obj);
-        func_00013D8C(obj, obj->prev4, next);
+        func_00013D8C((Self13D8C *)obj, (Item13D8C *)obj->prev4, (Item13D8C *)next);
     } else if (cur->v10() == 0 && next->v10() != 0) {
         ((void (*)(void *)) func_00023E24)(obj);
-        func_00015E08(obj, next);
+        func_00015E08((Self15E08 *)obj, (Item15E08 *)next);
         obj->prev4 = cur;
     } else if (cur->v10() == 0 && next->v10() == 0) {
-        func_00013D8C(obj, cur, next);
+        func_00013D8C((Self13D8C *)obj, (Item13D8C *)cur, (Item13D8C *)next);
     }
 
     ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
@@ -1017,10 +1017,7 @@ struct Self13D8C {
     s32 unk1C;
 };
 
-extern "C" void func_00013D8C(void *self_, void *prev_, void *cur_) {
-    Self13D8C *self = (Self13D8C *) self_;
-    Item13D8C *prev = (Item13D8C *) prev_;
-    Item13D8C *cur = (Item13D8C *) cur_;
+extern "C" void func_00013D8C(Self13D8C *self, Item13D8C *prev, Item13D8C *cur) {
     if (self->unk1C == 0) return;
     if (cur == 0) return;
 
@@ -1120,9 +1117,7 @@ struct Self15E08 {
     s32 unkC;
 };
 
-extern "C" void func_00015E08(void *self_, void *item_) {
-    Self15E08 *self = (Self15E08 *) self_;
-    Item15E08 *item = (Item15E08 *) item_;
+extern "C" void func_00015E08(Self15E08 *self, Item15E08 *item) {
 
     paf::PhText *w = (paf::PhText *) D_00031B30->FindWidget(D_00030E64);
     if (w != 0) {
@@ -1849,7 +1844,7 @@ void func_00025968(PhPlaneList *arg0) {
 
 void func_00025984(PhPlaneList *o) {
     o->plane = func_00007000(o->unk4, 0);
-    o->list = func_00027600(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
+    o->list = func_00027600((Holder27600 *)o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
 }
 
 struct Self16250 {
