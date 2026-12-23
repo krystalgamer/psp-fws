@@ -1977,11 +1977,10 @@ struct FW_1D1C {
     u8 enabled;
 };
 
-struct App_1D1C { void Method(void *node_, u8 *data, s32 size); };
+struct App_1D1C : FW_1D1C { void Method(void *node_, u8 *data, s32 size); };
 void App_1D1C::Method(void *node_, u8 *data, s32 size) {
-    FW_1D1C *self = (FW_1D1C *)((void *)this);
     s32 node = (s32)node_;
-    if (!self->enabled) {
+    if (!this->enabled) {
         return;
     }
     if (data == NULL) {
@@ -1992,16 +1991,16 @@ void App_1D1C::Method(void *node_, u8 *data, s32 size) {
     s32 oldestIdx = -1;
     u32 oldestSeq = 0xFFFFFFFF;
     for (s32 i = 0; i < 8; i++) {
-        if (self->slots[i].state == SLOT_PLAYING && __builtin_expect(self->slots[i].node == node, 0)) {
-            if (self->slots[i].seq <= oldestSeq) {
-                oldestSeq = self->slots[i].seq;
+        if (this->slots[i].state == SLOT_PLAYING && __builtin_expect(this->slots[i].node == node, 0)) {
+            if (this->slots[i].seq <= oldestSeq) {
+                oldestSeq = this->slots[i].seq;
                 oldestIdx = i;
             }
             active++;
         }
     }
     if (active >= 2) {
-        self->slots[oldestIdx].state = SLOT_STOPPING;
+        this->slots[oldestIdx].state = SLOT_STOPPING;
         s32 err = func_000F93EC(oldestIdx);
         if (err != 0) {
             sce_paf_private_printf(D_000D130C, err);
@@ -2009,12 +2008,12 @@ void App_1D1C::Method(void *node_, u8 *data, s32 size) {
         }
     }
     s32 i = 0;
-    Slot_1D1C *p = self->slots;
+    Slot_1D1C *p = this->slots;
     for (; i < 8; i++, p++) {
         if (p->state == SLOT_FREE) {
-            self->slots[i].state = SLOT_PLAYING;
-            self->slots[i].seq = self->seqCounter++;
-            self->slots[i].node = node;
+            this->slots[i].state = SLOT_PLAYING;
+            this->slots[i].seq = this->seqCounter++;
+            this->slots[i].node = node;
             s32 err = func_000F89D0(i, data, size, 0);
             if (err != 0) {
                 sce_paf_private_printf("sceWaveSetVoice failed - 0x%x\n", err);
@@ -2049,11 +2048,10 @@ struct FW_1EC0 {
     u8 enabled;
 };
 
-struct App_1EC0 { void Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR); };
+struct App_1EC0 : FW_1EC0 { void Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR); };
 void App_1EC0::Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
-    FW_1EC0 *self = (FW_1EC0 *)((void *)this);
     void *node = node_;
-    if (!self->enabled) {
+    if (!this->enabled) {
         return;
     }
     s32 ch[2] = { -1, -1 };
@@ -2063,8 +2061,8 @@ void App_1EC0::Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
     DispatchLock_1D1C lock;
     s32 count = 0;
     for (s32 i = 0; i < 8; i++) {
-        if (self->slots[i].state == SLOT_PLAYING && self->slots[i].node == node) {
-            self->slots[i].state = SLOT_STOPPING;
+        if (this->slots[i].state == SLOT_PLAYING && this->slots[i].node == node) {
+            this->slots[i].state = SLOT_STOPPING;
             count++;
             s32 err = func_000F93EC(i);
             if (err != 0) {
@@ -2078,7 +2076,7 @@ void App_1EC0::Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
     }
     count = 0;
     for (s32 i = 0; i < 8; i++) {
-        if (self->slots[i].state == SLOT_FREE) {
+        if (this->slots[i].state == SLOT_FREE) {
             ch[count++] = i;
             if (count >= 2) {
                 goto play;
@@ -2091,9 +2089,9 @@ void App_1EC0::Method(void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
 play:
     {
         s32 c = ch[0];
-        self->slots[c].seq = self->seqCounter++;
-        self->slots[c].node = node;
-        self->slots[c].state = SLOT_PLAYING;
+        this->slots[c].seq = this->seqCounter++;
+        this->slots[c].node = node;
+        this->slots[c].state = SLOT_PLAYING;
     }
     if (func_000F89D0(ch[0], dataL, sizeL, 0) != 0) {
         sce_paf_private_printf("sceWaveSetVoice failed.\n");
@@ -2105,9 +2103,9 @@ play:
     }
     {
         s32 c = ch[1];
-        self->slots[c].seq = self->seqCounter++;
-        self->slots[c].node = node;
-        self->slots[c].state = SLOT_PLAYING;
+        this->slots[c].seq = this->seqCounter++;
+        this->slots[c].node = node;
+        this->slots[c].state = SLOT_PLAYING;
     }
     if (func_000F89D0(ch[1], dataR, sizeR, 0) != 0) {
         sce_paf_private_printf("sceWaveSetVoice failed.\n");
@@ -4297,14 +4295,17 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 
 #if FW_VERSION == 100
 
-struct View_8E10 { s32 Method(s32 key, void *out); };
+struct View_8E10 {
+    u8 pad0[0x1A4];
+    u8 map[0x10];
+    s32 Method(s32 key, void *out);
+};
 s32 View_8E10::Method(s32 key, void *out) {
-    char *self = (char *)((void *)this);
     s32 sp0[4];
     s32 sp10[4];
     s32 r;
     sp0[0] = 0;
-    func_0000BBC0(sp10, (s32) (self + 0x1A4), (s32) &key);
+    func_0000BBC0(sp10, (s32) this->map, (s32) &key);
     r = 0;
     s32 t = sp10[0];
     sp10[0] = 0;
@@ -5347,11 +5348,10 @@ extern "C" void func_0003495C(void *, void *, void *, s32 *, u8 **, s32 *, u8 **
 extern "C" void func_00001D1C(void *, void *, u8 *, s32);
 extern "C" void func_00001EC0(void *, void *, u8 *, s32, u8 *, s32);
 
-struct View_9D9C { void Method(s32 node_); };
+struct View_9D9C : Obj_9D9C { void Method(s32 node_); };
 void View_9D9C::Method(s32 node_) {
-    Obj_9D9C *self = (Obj_9D9C *)((void *)this);
     void *node = (void *)node_;
-    if (self->b1D0 == 0) {
+    if (this->b1D0 == 0) {
         return;
     }
     u8 *data = (u8 *)PAF_Resource_DOMGetNodeData(node);
@@ -5364,13 +5364,13 @@ void View_9D9C::Method(s32 node_) {
     s32 sz1;
     u8 *p2;
     s32 sz2;
-    if (self->f1E0 == 0) {
-        if (self->f5C == 0) {
+    if (this->f1E0 == 0) {
+        if (this->f5C == 0) {
             return;
         }
-        func_0003495C(self->f50, self->f5C, node, &a0, &p1, &sz1, &p2, &sz2);
+        func_0003495C(this->f50, this->f5C, node, &a0, &p1, &sz1, &p2, &sz2);
     } else {
-        func_00033D54(self->f50, node, &p1, &sz1, &p2, &sz2);
+        func_00033D54(this->f50, node, &p1, &sz1, &p2, &sz2);
     }
     switch (data[2]) {
     case 1:
