@@ -233,11 +233,12 @@ extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
 struct Obj31D20 {
     u8 pad[0x64];
     s32 f64;
+    void *Method_31D20(s32 a1);
 };
 extern "C" void func_00031E7C(s32 *, s32, s32, s32);
 
-extern "C" void *func_00031D20(Obj31D20 *self, s32 a1) {
-    s32 t = self->f64;
+void *Obj31D20::Method_31D20(s32 a1) {
+    s32 t = this->f64;
     if (t == 0) return 0;
     switch (t) {
     case 0x0:

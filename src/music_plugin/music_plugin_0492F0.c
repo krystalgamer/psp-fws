@@ -75,26 +75,27 @@ struct S_49504 {
     s32 w10;
     s32 w14;
     void *p18;
+    s32 Method_49504(s32 a1, s32 *err);
 };
 extern "C" s32 func_000493F8(Obj493F8 *, s32 *);
 extern "C" s32 func_000495C4(struct Self495C4 *, const char *, s32 *);
 
-extern "C" s32 func_00049504(S_49504 *self, s32 a1, s32 *err) {
-    if (self->w14 == 0 || self->p18 == 0) {
+s32 S_49504::Method_49504(s32 a1, s32 *err) {
+    if (this->w14 == 0 || this->p18 == 0) {
         *err = -1;
         return 0;
     }
-    if (func_000499B4(self->p18) == 0) {
-        if (func_000493F8((Obj493F8 *)self, err) == 0) {
+    if (func_000499B4(this->p18) == 0) {
+        if (func_000493F8((Obj493F8 *)this, err) == 0) {
             return 0;
         }
     }
-    s32 old = self->w10;
-    self->w10 = *(s32 *) func_000499DC((s32) self->p18) + 10;
-    if (func_000495C4((Self495C4 *)self, (const char *)a1, err) != 0) {
+    s32 old = this->w10;
+    this->w10 = *(s32 *) func_000499DC((s32) this->p18) + 10;
+    if (func_000495C4((Self495C4 *)this, (const char *)a1, err) != 0) {
         return 1;
     }
-    self->w10 = old;
+    this->w10 = old;
     return 0;
 }
 

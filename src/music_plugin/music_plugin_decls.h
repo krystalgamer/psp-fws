@@ -282,6 +282,7 @@ public:
     float unk334;
     paf::PhWidget *unk338;
     paf::PhWidget *unk33C;
+    void Method_14D7C();
 };
 #endif
 
@@ -610,6 +611,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005E718 is data (vptr = label - 8 + 8) */
+struct Arr_00035FC8;
 class Class_0005E718 {
 public:
     u8 unk4;
@@ -629,6 +631,7 @@ public:
     u8 GetU8(s32 off);
     s32 GetU16(s32 off);
     s32 GetU32(s32 off);
+    s32 Method_361BC(Arr_00035FC8 *arr);
 };
 #endif
 
@@ -1032,6 +1035,8 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060578 is data (vptr = label - 8 + 8) */
+struct ApicOut49E98;
+struct TextOut4A9E0;
 class Class_00060578 {
 public:
     s32 unk4;
@@ -1040,6 +1045,9 @@ public:
     Class_00060578();
     Class_00060578(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_00060578();
+    s32 Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr);
+    s32 Method_4A3A8(s32 arg1, s32 *outOff, s32 *outSize, s32 *outErr);
+    s32 Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr);
 };
 #endif
 
@@ -3364,6 +3372,7 @@ public:
     char *buf;
     s32 len;
     VStr &Append(const char *s, s32 n);
+    VStr *Method_3F9D8(const VStr *o);
 };
 #endif
 

@@ -63,20 +63,21 @@ struct List16FB8 {
     Node16FB8 *head;
     Iter16FB8 begin() { return Iter16FB8(head->next); }
     Iter16FB8 end() { return Iter16FB8(head); }
+    s32 Method_16FB8(u8 arg1);
 };
 
-extern "C" s32 func_00016FB8(List16FB8 *self, u8 arg1) {
+s32 List16FB8::Method_16FB8(u8 arg1) {
     s32 ret = 0;
-    Iter16FB8 it = self->begin();
-    while (it != self->end()) {
-        ret = func_000171A8((s32) self, *it, arg1);
+    Iter16FB8 it = this->begin();
+    while (it != this->end()) {
+        ret = func_000171A8((s32) this, *it, arg1);
         if (ret == 0) {
             break;
         }
         ++it;
     }
     Iter16FB8 copy(it);
-    func_000174E0((s32) self, (s32) &copy);
+    func_000174E0((s32) this, (s32) &copy);
     return ret;
 }
 

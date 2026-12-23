@@ -196,6 +196,7 @@ struct S_3DDC0 {
     void *pC;
     const char *p10;
     char buf14[4];
+    s32 Method_3DDC0(s32 a1, s32 a2);
 };
 struct Path_3DDC0 {
     u8 data[0x410];
@@ -205,8 +206,8 @@ struct Path_3DDC0 {
 extern "C" S_3DDC0 *func_00013858(void *);
 extern "C" void *func_0001B66C(void *, const char *);
 
-extern "C" s32 func_0003DDC0(S_3DDC0 *self, s32 a1, s32 a2) {
-    S_3DDC0 *p = self->pC ? func_00013858(self->pC) : self;
+s32 S_3DDC0::Method_3DDC0(s32 a1, s32 a2) {
+    S_3DDC0 *p = this->pC ? func_00013858(this->pC) : this;
     if (p == 0) return 0x8000FFFF;
     Path_3DDC0 path(p->p10 ? p->p10 : p->buf14);
     void *f = func_0001B66C(&path, "/HIFI/PBLIST.MSF");

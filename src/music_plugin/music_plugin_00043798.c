@@ -32,6 +32,7 @@ struct Self4392C {
     u8 pad50[0x8];
     Sub4392C *unk58;
     Sub4392C *unk5C;
+    s32 Method_4392C(const char *path);
 };
 struct Alloc4392C {
     ~Alloc4392C() {}
@@ -48,56 +49,56 @@ struct Str4392C {
 };
 extern "C" void func_0004D6E0(Sub4392C *, Str4392C *);
 
-extern "C" s32 func_0004392C(Self4392C *self, const char *path) {
+s32 Self4392C::Method_4392C(const char *path) {
     if (path == 0) {
         return 0xF1;
     }
-    func_0002DC5C((volatile s32 *) self->lock14);
-    if (self->state20 != 2) {
-        func_0002DC98((s32) self->lock14);
+    func_0002DC5C((volatile s32 *) this->lock14);
+    if (this->state20 != 2) {
+        func_0002DC98((s32) this->lock14);
         return 0x21;
     }
-    if (self->unk58 != 0) {
-        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(self->unk58);
+    if (this->unk58 != 0) {
+        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(this->unk58);
         s32 cmp;
         {
             Str4392C tmp(path);
             cmp = sce_paf_private_strcmp(*s, tmp.buf);
         }
         if (cmp == 0) {
-            func_0002DC98((s32) self->lock14);
+            func_0002DC98((s32) this->lock14);
             return 0;
         }
-        delete self->unk58;
-        self->unk58 = 0;
+        delete this->unk58;
+        this->unk58 = 0;
     }
-    self->unk4C = -1.0f;
-    if (self->unk5C != 0) {
-        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(self->unk5C);
+    this->unk4C = -1.0f;
+    if (this->unk5C != 0) {
+        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(this->unk5C);
         s32 cmp;
         {
             Str4392C tmp(path);
             cmp = sce_paf_private_strcmp(*s, tmp.buf);
         }
         if (cmp == 0) {
-            self->unk58 = self->unk5C;
-            self->unk5C = 0;
-            func_0002DC98((s32) self->lock14);
+            this->unk58 = this->unk5C;
+            this->unk5C = 0;
+            func_0002DC98((s32) this->lock14);
             return 0;
         }
-        delete self->unk5C;
-        self->unk5C = 0;
+        delete this->unk5C;
+        this->unk5C = 0;
     }
     Str4392C tmp(path);
     Sub4392C *obj = (Sub4392C *) operator new(0x4190);
     func_0004D6E0(obj, &tmp);
-    self->unk58 = obj;
+    this->unk58 = obj;
     if (obj == 0) {
-        func_0002DC98((s32) self->lock14);
+        func_0002DC98((s32) this->lock14);
         return 4;
     }
-    self->unk48 = -1;
-    func_0002DC98((s32) self->lock14);
+    this->unk48 = -1;
+    func_0002DC98((s32) this->lock14);
     return 0;
 }
 #else

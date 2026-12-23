@@ -795,37 +795,37 @@ struct Ev15488;
 extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
 extern "C" void func_00015488(Obj15488 *, Ev15488 *, s32, paf::PhLabelText *);
 
-extern "C" void func_00014D7C(Class_0005CDA0 *self) {
-    if (self->unk330 != 0) {
-        paf::PhLabelText *l1 = (paf::PhLabelText *) self->unk338;
+void Class_0005CDA0::Method_14D7C() {
+    if (this->unk330 != 0) {
+        paf::PhLabelText *l1 = (paf::PhLabelText *) this->unk338;
         if (((*(u32 *) ((u8 *) l1 + 0x10) >> 12) & 1) == 0) {
-            paf::PhLabelText *l2 = (paf::PhLabelText *) self->unk33C;
+            paf::PhLabelText *l2 = (paf::PhLabelText *) this->unk33C;
             if (((*(u32 *) ((u8 *) l2 + 0x10) >> 12) & 1) == 0) {
                 l1->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-                self->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-                if (((paf::PhLabelText *) self->unk338)->GetTextWidth() > 395.0f &&
-                    ((paf::PhLabelText *) self->unk33C)->GetTextWidth() > 325.0f) {
-                    self->unk334 = ((paf::PhLabelText *) self->unk338)->GetTextWidth();
-                    if (self->unk334 < ((paf::PhLabelText *) self->unk33C)->GetTextWidth()) {
-                        self->unk334 = ((paf::PhLabelText *) self->unk33C)->GetTextWidth();
+                this->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                if (((paf::PhLabelText *) this->unk338)->GetTextWidth() > 395.0f &&
+                    ((paf::PhLabelText *) this->unk33C)->GetTextWidth() > 325.0f) {
+                    this->unk334 = ((paf::PhLabelText *) this->unk338)->GetTextWidth();
+                    if (this->unk334 < ((paf::PhLabelText *) this->unk33C)->GetTextWidth()) {
+                        this->unk334 = ((paf::PhLabelText *) this->unk33C)->GetTextWidth();
                     }
-                    f32 dur = self->unk334 * 20.0f;
-                    scePaf_DDA68BE8(self, 0x100000A, dur, 500.0f, 0, (void *) func_00015488, self->unk338);
-                    scePaf_DDA68BE8(self, 0x100000B, dur, 500.0f, 0, (void *) func_00015488, self->unk33C);
-                } else if (((paf::PhLabelText *) self->unk338)->GetTextWidth() > 395.0f) {
-                    f32 w = ((paf::PhLabelText *) self->unk338)->GetTextWidth();
-                    self->unk334 = w;
-                    scePaf_DDA68BE8(self, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_00015488, self->unk338);
-                } else if (((paf::PhLabelText *) self->unk33C)->GetTextWidth() > 325.0f) {
-                    f32 w = ((paf::PhLabelText *) self->unk33C)->GetTextWidth();
-                    self->unk334 = w;
-                    scePaf_DDA68BE8(self, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_00015488, self->unk33C);
+                    f32 dur = this->unk334 * 20.0f;
+                    scePaf_DDA68BE8(this, 0x100000A, dur, 500.0f, 0, (void *) func_00015488, this->unk338);
+                    scePaf_DDA68BE8(this, 0x100000B, dur, 500.0f, 0, (void *) func_00015488, this->unk33C);
+                } else if (((paf::PhLabelText *) this->unk338)->GetTextWidth() > 395.0f) {
+                    f32 w = ((paf::PhLabelText *) this->unk338)->GetTextWidth();
+                    this->unk334 = w;
+                    scePaf_DDA68BE8(this, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_00015488, this->unk338);
+                } else if (((paf::PhLabelText *) this->unk33C)->GetTextWidth() > 325.0f) {
+                    f32 w = ((paf::PhLabelText *) this->unk33C)->GetTextWidth();
+                    this->unk334 = w;
+                    scePaf_DDA68BE8(this, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_00015488, this->unk33C);
                 }
-                self->unk330 = 0;
+                this->unk330 = 0;
             }
         }
     }
-    self->paf::PhWidget::UpdateState();
+    this->paf::PhWidget::UpdateState();
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);
@@ -1073,6 +1073,8 @@ struct Obj155E8 {
     s32 pool1_sz;
     s32 pool2_sz;
     s32 unk850;
+    void Method_155E8(s32 a1, s32 a2, s32 a3, s32 a4);
+    void Method_15720(s32 a1, s32 a2, s32 a3, s32 a4);
 };
 
 static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -1111,12 +1113,12 @@ static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32
     }
 }
 
-extern "C" void func_000155E8(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
-    init_155E8(self, a1, a2, a3, a4);
+void Obj155E8::Method_155E8(s32 a1, s32 a2, s32 a3, s32 a4) {
+    init_155E8(this, a1, a2, a3, a4);
 }
 
-extern "C" void func_00015720(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
-    init_155E8(self, a1, a2, a3, a4);
+void Obj155E8::Method_15720(s32 a1, s32 a2, s32 a3, s32 a4) {
+    init_155E8(this, a1, a2, a3, a4);
 }
 
 struct RbIt34 {

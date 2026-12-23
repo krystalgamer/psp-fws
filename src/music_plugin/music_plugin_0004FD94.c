@@ -28,29 +28,30 @@ struct Obj_4FD94 {
     u32 f14;
     u32 f18;
     volatile s32 state;
+    void Method_4FD94();
 };
 
-extern "C" void func_0004FD94(Obj_4FD94 *self) {
+void Obj_4FD94::Method_4FD94() {
     s32 prev = 2;
     while (1) {
-        func_0002DC5C(&self->f10);
-        if (self->state == 2) {
+        func_0002DC5C(&this->f10);
+        if (this->state == 2) {
             if (prev != 2) {
                 prev = 2;
-                if (self->cb) self->cb->v08(2, self, 0);
+                if (this->cb) this->cb->v08(2, this, 0);
             }
-            func_0002D9D0(&self->f08, (void *)&self->f10, 1, 0);
-            func_0002DC98(&self->f10);
-        } else if (self->state == 3) {
-            func_0002DC98(&self->f10);
+            func_0002D9D0(&this->f08, (void *)&this->f10, 1, 0);
+            func_0002DC98(&this->f10);
+        } else if (this->state == 3) {
+            func_0002DC98(&this->f10);
             break;
-        } else if (self->state == 1) {
+        } else if (this->state == 1) {
             if (prev != 1) {
                 prev = 1;
-                if (self->cb) self->cb->v08(1, self, 0);
+                if (this->cb) this->cb->v08(1, this, 0);
             }
-            func_0002DC98(&self->f10);
-            self->v18();
+            func_0002DC98(&this->f10);
+            this->v18();
         }
     }
 }

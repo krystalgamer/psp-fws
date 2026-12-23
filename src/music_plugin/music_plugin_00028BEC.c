@@ -37,16 +37,17 @@ struct Self28D8C {
     u8 pad148[0x14];
     u16 unk15C;
     u8 unk15E;
+    s32 Method_28BEC(Info28D8C *info);
 };
 
-extern "C" s32 func_00028BEC(Self28D8C *self, Info28D8C *info) {
+s32 Self28D8C::Method_28BEC(Info28D8C *info) {
     s32 total = 0;
     s32 start = 1;
     s16 i = 0;
     s32 done = 1;
-    self->unk15E |= 2;
-    u8 *p = self->unk110;
-    s32 pos = self->unk11C;
+    this->unk15E |= 2;
+    u8 *p = this->unk110;
+    s32 pos = this->unk11C;
     s16 count = (s16) ((p[0x16] << 8) | p[0x17]);
     p += 0x370;
     s32 nBlocks = 0;
@@ -57,20 +58,20 @@ extern "C" s32 func_00028BEC(Self28D8C *self, Info28D8C *info) {
         u16 be2 = (u16) (((raw2 & 0xFF) << 8) | (raw2 >> 8));
         s32 skip = be2 >> 8;
         s32 tail = be2 & 0xFF;
-        s32 len = nBlocks * self->unk120;
+        s32 len = nBlocks * this->unk120;
         len -= skip;
-        s32 d = tail - self->unk120;
+        s32 d = tail - this->unk120;
         len = (len + d) + 1;
-        if (total + len >= self->unk11C + 1) {
+        if (total + len >= this->unk11C + 1) {
             pos += skip;
-            s16 rem = pos % self->unk120;
-            if (self->unk0 == 0) {
-                self->unk124 = self->unk120 - rem;
+            s16 rem = pos % this->unk120;
+            if (this->unk0 == 0) {
+                this->unk124 = this->unk120 - rem;
             } else {
-                self->unk124 = rem + 1;
+                this->unk124 = rem + 1;
             }
-            self->unk128 = self->unk122 * rem + 0x20;
-            self->unk144 = start + pos / self->unk120;
+            this->unk128 = this->unk122 * rem + 0x20;
+            this->unk144 = start + pos / this->unk120;
             done = 0;
         } else {
             total += len;

@@ -12,15 +12,16 @@ struct S3C26C {
     s32 fB8;
     s32 fBC;
     const char *c_str() const { return f10 ? f10 : f14; }
+    void *Method_3C26C(s32 arg1);
 };
 
-extern "C" void *func_0003C26C(S3C26C *self, s32 arg1) {
-    if (self->fB8 < 0) {
+void *S3C26C::Method_3C26C(s32 arg1) {
+    if (this->fB8 < 0) {
         return 0;
     }
     void *r = 0;
     if (arg1 == 6) {
-        r = new Class_0005E538_b2((s32)self->c_str(), sce_paf_private_strlen(self->c_str()), 0x90, self->fB8, self->fBC);
+        r = new Class_0005E538_b2((s32)this->c_str(), sce_paf_private_strlen(this->c_str()), 0x90, this->fB8, this->fBC);
     }
     return r;
 }

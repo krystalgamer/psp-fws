@@ -132,16 +132,17 @@ struct Vec3D2C8 {
 struct Obj3D2C8 {
     u8 pad[0x6C];
     Vec3D2C8 vec;
+    s32 Method_3D2C8(Item3D2C8 *target);
 };
 
-extern "C" s32 func_0003D2C8(Obj3D2C8 *self, Item3D2C8 *target) {
+s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
     if (target == 0) return (s32)0x80070057;
-    for (Iter3D2C8 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (Iter3D2C8 it = this->vec.begin(); it != this->vec.end(); it++) {
         Item3D2C8 *cur = *it;
         if (cur == target) {
             s32 r = cur->close();
             if (r >= 0) {
-                self->vec.erase(it);
+                this->vec.erase(it);
                 cur->release();
             }
             return r;

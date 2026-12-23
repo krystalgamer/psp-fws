@@ -14,6 +14,7 @@ struct Id3Obj49000 {
     s32 f00;
     void *f04;
     void *f08;
+    s32 Method_49000(s32 tag, Id3Out49000 *out, s32 *outErr);
 };
 extern "C" {
 s32 func_00048D60(void *, s32 *);
@@ -22,8 +23,8 @@ void *func_0004D020(void *, s32, s32, s32, s32 *);
 s32 func_000491E8(Id3Obj49000 *, Id3Out49000 *, s32 *);
 }
 
-extern "C" s32 func_00049000(Id3Obj49000 *self, s32 tag, Id3Out49000 *out, s32 *outErr) {
-    if (self->f04 == 0 || self->f08 == 0) {
+s32 Id3Obj49000::Method_49000(s32 tag, Id3Out49000 *out, s32 *outErr) {
+    if (this->f04 == 0 || this->f08 == 0) {
         *outErr = -1;
         return 0;
     }
@@ -35,12 +36,12 @@ extern "C" s32 func_00049000(Id3Obj49000 *self, s32 tag, Id3Out49000 *out, s32 *
         *outErr = 0x100B;
         return 0;
     }
-    if (*(s32 *)func_00048D58((s32)self->f08) == 0xFF) {
-        if (func_00048D60(self->f08, outErr) == 0) {
+    if (*(s32 *)func_00048D58((s32)this->f08) == 0xFF) {
+        if (func_00048D60(this->f08, outErr) == 0) {
             return 0;
         }
     }
-    if (*(s32 *)func_00048D58((s32)self->f08) == 0) {
+    if (*(s32 *)func_00048D58((s32)this->f08) == 0) {
         *outErr = 0x1008;
         return 0;
     }
@@ -60,7 +61,7 @@ extern "C" s32 func_00049000(Id3Obj49000 *self, s32 tag, Id3Out49000 *out, s32 *
         maxLen = 0x1E;
         break;
     case 0x30:
-        return func_000491E8(self, out, outErr);
+        return func_000491E8(this, out, outErr);
     case 0x50:
         off = 0x5D;
         maxLen = 4;
@@ -72,12 +73,12 @@ extern "C" s32 func_00049000(Id3Obj49000 *self, s32 tag, Id3Out49000 *out, s32 *
     if (out->size < maxLen + 2) {
         maxLen = out->size - 2;
     }
-    s32 pos = func_0004D008((MusicIoBuf4000 *)self->f04) + off - 0x80;
+    s32 pos = func_0004D008((MusicIoBuf4000 *)this->f04) + off - 0x80;
     if (pos < 0) {
         *outErr = 0x1006;
         return 0;
     }
-    void *p = func_0004D020(self->f04, pos, maxLen, 0, outErr);
+    void *p = func_0004D020(this->f04, pos, maxLen, 0, outErr);
     if (p == 0) {
         return 0;
     }

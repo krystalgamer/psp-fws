@@ -62,18 +62,19 @@ struct Box28_3C010 {
 struct Obj_3C010 {
     u8 pad[0x98];
     s32 sec;
+    void *Method_3C010(s32 mode);
 };
 
-extern "C" void *func_0003C010(Obj_3C010 *self, s32 mode) {
-    if (self->sec < 0) return 0;
+void *Obj_3C010::Method_3C010(s32 mode) {
+    if (this->sec < 0) return 0;
     void *r;
     switch (mode) {
         case 1:
-            r = new Box24_3C010(self->sec);
+            r = new Box24_3C010(this->sec);
             break;
         case 2: {
             char buf[0x80];
-            s32 sec = self->sec;
+            s32 sec = this->sec;
             s32 h = sec / 3600;
             s32 rem = sec % 3600;
             s32 m = rem / 60;

@@ -24,34 +24,36 @@ struct M516C8 {
     s32 f24;
     s32 f28;
     u8 f2C[4];
+    void Method_516C8();
+    void Method_5172C();
 };
 
-extern "C" void func_000516C8(M516C8 *self) {
-    _ZN14Class_00060D20C2Ev((s32 **) self);
-    self->f28 = -1;
-    self->f18 = -1;
-    self->f14 = -1;
-    self->vt = D_00060CE8;
-    self->f04 = 0;
-    self->f08 = 0;
-    self->f1C = 0;
-    self->f20 = 0;
-    self->f24 = 0;
-    new (self->f2C) Class_0005E098(D_00060CB8);
+void M516C8::Method_516C8() {
+    _ZN14Class_00060D20C2Ev((s32 **) this);
+    this->f28 = -1;
+    this->f18 = -1;
+    this->f14 = -1;
+    this->vt = D_00060CE8;
+    this->f04 = 0;
+    this->f08 = 0;
+    this->f1C = 0;
+    this->f20 = 0;
+    this->f24 = 0;
+    new (this->f2C) Class_0005E098(D_00060CB8);
 }
 
-extern "C" void func_0005172C(M516C8 *self) {
-    _ZN14Class_00060D20C2Ev((s32 **) self);
-    self->f28 = -1;
-    self->f18 = -1;
-    self->f14 = -1;
-    self->vt = D_00060CE8;
-    self->f04 = 0;
-    self->f08 = 0;
-    self->f1C = 0;
-    self->f20 = 0;
-    self->f24 = 0;
-    new (self->f2C) Class_0005E098(D_00060CB8);
+void M516C8::Method_5172C() {
+    _ZN14Class_00060D20C2Ev((s32 **) this);
+    this->f28 = -1;
+    this->f18 = -1;
+    this->f14 = -1;
+    this->vt = D_00060CE8;
+    this->f04 = 0;
+    this->f08 = 0;
+    this->f1C = 0;
+    this->f20 = 0;
+    this->f24 = 0;
+    new (this->f2C) Class_0005E098(D_00060CB8);
 }
 #elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_000516C8);

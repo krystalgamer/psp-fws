@@ -117,20 +117,21 @@ struct Obj3E628 {
     char path14[0x58];
     Vec3E628 vec;
     const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    s32 Method_3E628(Item3E628 *target, u8 flag);
 };
 struct PathArg3E628 {
     const char *s;
     s32 zero;
 };
 
-extern "C" s32 func_0003E628(Obj3E628 *self, Item3E628 *target, u8 flag) {
+s32 Obj3E628::Method_3E628(Item3E628 *target, u8 flag) {
     s32 err = 0;
     if (target == 0) {
         return (s32)0x80070057;
     }
     Item3E628 *found = 0;
-    Iter3E628 it = self->vec.begin();
-    for (; it != self->vec.end(); it++) {
+    Iter3E628 it = this->vec.begin();
+    for (; it != this->vec.end(); it++) {
         if (*it == target) {
             found = *it;
             break;
@@ -140,9 +141,9 @@ extern "C" s32 func_0003E628(Obj3E628 *self, Item3E628 *target, u8 flag) {
         return (s32)0x80070057;
     }
     if (__builtin_expect(found->type04 == 2, 0)) {
-        Obj3E628 *parent = self;
-        if (self->f0C != 0) {
-            parent = (Obj3E628 *)func_00013858(self->f0C);
+        Obj3E628 *parent = this;
+        if (this->f0C != 0) {
+            parent = (Obj3E628 *)func_00013858(this->f0C);
         }
         if (__builtin_expect(parent == 0, 0)) {
             return (s32)0x8000FFFF;
@@ -157,11 +158,11 @@ extern "C" s32 func_0003E628(Obj3E628 *self, Item3E628 *target, u8 flag) {
             }
         }
         s32 id = func_0003B014(found);
-        err = func_0003E844(self, (s32)&id, 1);
+        err = func_0003E844(this, (s32)&id, 1);
         if (__builtin_expect(err < 0, 0)) {
             return err;
         }
-        self->vec.erase(it);
+        this->vec.erase(it);
         PathArg3E628 pa;
         pa.s = found->GetPath();
         pa.zero = 0;

@@ -43,6 +43,8 @@ struct Self56128 {
     s32 Open();
     volatile s32 f802C;
     s32 f8030;
+    void Method_56198();
+    void Method_56314(s32 a1, s32 a2, s32 a3);
 };
 
 extern "C" {
@@ -51,7 +53,7 @@ extern volatile s32 D_00061CD4;
 extern volatile s32 D_00061CD8;
 }
 
-extern "C" void func_00056198(Self56128 *self) {
+void Self56128::Method_56198() {
     s32 buf[6];
     buf[0] = 0;
     buf[1] = 0;
@@ -116,23 +118,23 @@ struct Devctl56314 {
     s32 f18;
 };
 
-extern "C" void func_00056314(Self56128 *self, s32 a1, s32 a2, s32 a3) {
+void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
     Devctl56314 cmd;
     func_0002DC5C((volatile s32 *) &D_00063144);
-    self->f8024 = a1;
-    switch (self->f8024) {
+    this->f8024 = a1;
+    switch (this->f8024) {
     case 1:
     case 2:
-        func_00056160((s32) self);
-        func_00056198(self);
-        self->f8028 = a2;
-        self->f802C = a3;
-        (void) self->f802C;
+        func_00056160((s32) this);
+        this->Method_56198();
+        this->f8028 = a2;
+        this->f802C = a3;
+        (void) this->f802C;
         cmd.h2 = 0;
         cmd.fC = 0xFFFF;
-        self->f8004 = -1;
-        cmd.f14 = self->f802C / 0x800 + 1;
-        self->f8008 = 0;
+        this->f8004 = -1;
+        cmd.f14 = this->f802C / 0x800 + 1;
+        this->f8008 = 0;
         cmd.b0 = 0;
         cmd.b1 = 0;
         cmd.f4 = 0;
@@ -140,7 +142,7 @@ extern "C" void func_00056314(Self56128 *self, s32 a1, s32 a2, s32 a3) {
     case 0:
     default:
         if (D_00063138 == 0) {
-            func_00056160((s32) self);
+            func_00056160((s32) this);
         }
         cmd.fC = 0xFFFF;
         cmd.b0 = 0;
@@ -148,14 +150,14 @@ extern "C" void func_00056314(Self56128 *self, s32 a1, s32 a2, s32 a3) {
         cmd.f4 = 0;
         cmd.f14 = 0x800;
         cmd.h2 = 0;
-        self->f8028 = 0;
-        self->f802C = 0x400000;
+        this->f8028 = 0;
+        this->f802C = 0x400000;
         break;
     }
     cmd.f8 = 0;
     cmd.f10 = 0;
     cmd.f18 = 0;
-    self->f8030 = -1;
+    this->f8030 = -1;
     vshIoDevctl((M2C_UNK *) &D_00061090, 0x01E180D6, (s32) &cmd, 0x1C, 0, 0);
     func_0002DC98((s32) &D_00063144);
 }

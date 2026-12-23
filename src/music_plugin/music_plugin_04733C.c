@@ -77,21 +77,22 @@ struct S_475F4 {
     s32 w4;
     u8 pad8[0x8040];
     volatile s32 w8048;
+    s32 Method_475F4(s32 mode, s32 a2, s32 a3);
 };
 extern "C" void func_00056314(void *, s32, s32, s32);
-extern "C" s32 func_000475F4(S_475F4 *self, s32 mode, s32 a2, s32 a3) {
-    if (func_00047C28((struct Oma47C28 *) self) < 0) {
+s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
+    if (func_00047C28((struct Oma47C28 *) this) < 0) {
         return 0;
     }
     switch (mode) {
     case 0:
-        func_00056314(&self->w4, 0, 0, 0);
+        func_00056314(&this->w4, 0, 0, 0);
         return 1;
     case 1:
-        func_00056314(&self->w4, 1, a2 * self->w8048, a3 * self->w8048);
+        func_00056314(&this->w4, 1, a2 * this->w8048, a3 * this->w8048);
         return 1;
     case 2:
-        func_00056314(&self->w4, 2, a2 * self->w8048, a3 * self->w8048);
+        func_00056314(&this->w4, 2, a2 * this->w8048, a3 * this->w8048);
         return 1;
     default:
         return 0;

@@ -265,6 +265,7 @@ struct Self16088 {
     u8 map[0x82C - 0xC];
     paf::SurfacePool *pool0;
     paf::SurfacePool *pool1;
+    s32 Method_16088(s32 key, const V16_16088 &info_, u8 flag);
 };
 
 struct Surf16088 {
@@ -277,9 +278,9 @@ struct Surf16088 {
 
 extern "C" s32 func_00017304(Self16088 *, s32, s32);
 
-extern "C" s32 func_00016088(Self16088 *self, s32 key, const V16_16088 &info_, u8 flag) {
+s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     V16_16088 info = info_;
-    s32 r = func_00016CEC((s32) self, key);
+    s32 r = func_00016CEC((s32) this, key);
     if (r != 0) {
         return r;
     }
@@ -300,7 +301,7 @@ extern "C" s32 func_00016088(Self16088 *self, s32 key, const V16_16088 &info_, u
             paf::ImageExtent e2 = sub4->f8;
             e1 = e2;
             ImageMode mode = sub2c->mode;
-            paf::SurfacePool *pool = flag ? self->pool1 : self->pool0;
+            paf::SurfacePool *pool = flag ? this->pool1 : this->pool0;
             ::new (raw) paf::Surface(pool, sz1.w, sz1.h, mode, (ImageOrder) 2, false, e1.h);
             sp = raw;
             ok = 0;
@@ -312,7 +313,7 @@ extern "C" s32 func_00016088(Self16088 *self, s32 key, const V16_16088 &info_, u
                 break;
             }
             sp = (paf::Surface *) 0;
-        } while (func_00017304(self, 1, flag) != 0);
+        } while (func_00017304(this, 1, flag) != 0);
         if (ok) {
             paf::Surface *s = sp.ptr;
             ImageOrder ord = sub2c->order;
@@ -326,11 +327,11 @@ extern "C" s32 func_00016088(Self16088 *self, s32 key, const V16_16088 &info_, u
         delete img;
     }
     if (flag) {
-        *(s32 *) (func_000183F0(self->map, &key) + 0x20) = status;
-        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->map, &key) + 0x28) = sp.ptr;
+        *(s32 *) (func_000183F0(this->map, &key) + 0x20) = status;
+        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->map, &key) + 0x28) = sp.ptr;
     } else {
-        *(s32 *) (func_000183F0(self->map, &key) + 0x1C) = status;
-        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->map, &key) + 0x24) = sp.ptr;
+        *(s32 *) (func_000183F0(this->map, &key) + 0x1C) = status;
+        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->map, &key) + 0x24) = sp.ptr;
     }
     return r;
 }
@@ -338,7 +339,7 @@ extern "C" s32 func_00016088(Self16088 *self, s32 key, const V16_16088 &info_, u
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
-        func_00016088((Self16088 *) arg1, arg2, *(V16_16088 *) &obj, arg3);
+        ((Self16088 *) arg1)->Method_16088(arg2, *(V16_16088 *) &obj, arg3);
     }
     s32 *src;
     if (arg3) {

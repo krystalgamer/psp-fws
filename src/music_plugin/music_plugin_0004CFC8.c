@@ -38,20 +38,22 @@ struct Self4D020 {
     u8 pad4050[0xC];
     volatile s32 fd;
     volatile s32 fileSize;
+    void *Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr);
+    s32 Method_4D1E4(s32 offset, s32 size, s32 whence, void *buf, s32 *outErr);
 };
 
 extern "C" s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 
-extern "C" void *func_0004D020(Self4D020 *self, s32 offset, s32 len, s32 whence, s32 *outErr) {
-    if (self->fd < 0) {
+void *Self4D020::Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr) {
+    if (this->fd < 0) {
         *outErr = 0x1005;
         return 0;
     }
-    if (self->fileSize < 0) {
+    if (this->fileSize < 0) {
         *outErr = -1;
         return 0;
     }
-    if (offset < 0 || offset > self->fileSize) {
+    if (offset < 0 || offset > this->fileSize) {
         *outErr = 0x1007;
         return 0;
     }
@@ -65,46 +67,46 @@ extern "C" void *func_0004D020(Self4D020 *self, s32 offset, s32 len, s32 whence,
             *outErr = 0x10FF;
             return 0;
         }
-        pos = self->fileSize - offset;
+        pos = this->fileSize - offset;
         offset = pos;
     }
-    if (self->bufPos >= 0 && pos >= self->bufPos) {
-        s32 end = self->bufPos + self->bufLen;
+    if (this->bufPos >= 0 && pos >= this->bufPos) {
+        s32 end = this->bufPos + this->bufLen;
         if (pos + len <= end) {
-            u8 *ret = self->buf + (pos - self->bufPos);
+            u8 *ret = this->buf + (pos - this->bufPos);
             *outErr = 0x1000;
             return ret;
         }
     }
-    if (self->fileSize >= 0x4000 && pos + 0x4000 > self->fileSize) {
-        pos = self->fileSize - 0x4000;
+    if (this->fileSize >= 0x4000 && pos + 0x4000 > this->fileSize) {
+        pos = this->fileSize - 0x4000;
     }
-    if (sceIoLseek(self->fd, (s64) pos, 0) < 0) {
+    if (sceIoLseek(this->fd, (s64) pos, 0) < 0) {
         *outErr = 0x1004;
         return 0;
     }
-    s32 n = sceIoRead(self->fd, self->buf, 0x4000);
+    s32 n = sceIoRead(this->fd, this->buf, 0x4000);
     if (n < 0) {
         *outErr = 0x1003;
         return 0;
     }
     if (n >= len) {
         *outErr = 0x1000;
-        self->bufLen = n;
-        self->bufPos = pos;
-        return self->buf + (offset - pos);
+        this->bufLen = n;
+        this->bufPos = pos;
+        return this->buf + (offset - pos);
     }
     if (n > 0) {
-        self->bufLen = n;
+        this->bufLen = n;
         *outErr = 0x1007;
-        self->bufPos = pos;
+        this->bufPos = pos;
         return 0;
     }
     *outErr = 0x1007;
     return 0;
 }
 
-extern "C" s32 func_0004D1E4(Self4D020 *self, s32 offset, s32 size, s32 whence, void *buf, s32 *outErr) {
+s32 Self4D020::Method_4D1E4(s32 offset, s32 size, s32 whence, void *buf, s32 *outErr) {
     s32 w;
     if (whence == 0) {
         w = 0;
@@ -114,11 +116,11 @@ extern "C" s32 func_0004D1E4(Self4D020 *self, s32 offset, s32 size, s32 whence, 
         *outErr = 0x10FF;
         return -1;
     }
-    if (sceIoLseek(self->fd, (u32) offset, w) < 0) {
+    if (sceIoLseek(this->fd, (u32) offset, w) < 0) {
         *outErr = 0x1004;
         return -1;
     }
-    s32 n = sceIoRead(self->fd, buf, size);
+    s32 n = sceIoRead(this->fd, buf, size);
     if (n < 0) {
         *outErr = 0x1003;
         return -1;
