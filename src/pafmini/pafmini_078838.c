@@ -299,12 +299,12 @@ s32 PhList_78D54::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
             {
                 Widget_78D54 *w = this->rows[r][c];
                 w->SetScale(vec4(1.0f, 1.0f, 1.0f, 1.0f));
-                ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+                w->KillTimerCB(0x1000002);
             }
             {
                 Widget_78D54 *w = this->rows[r][c];
                 w->SetAlpha(1, this->f208);
-                ((paf::PhHandler *)w)->KillTimerCB(0x1000003);
+                w->KillTimerCB(0x1000003);
             }
             this->rows[r][c]->SetShowState(2);
             this->rows[r][c]->Hide();

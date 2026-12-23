@@ -421,7 +421,7 @@ struct Obj_10838 {
 };
 #else
 #endif
-extern "C" void func_000108FC(void *, M2C_UNK (*)(s32, s32, s32, s32));
+extern "C" void func_000108FC(struct PSJSExecQueue *, M2C_UNK (*)(s32, s32, s32, s32));
 struct L10C00;
 extern "C" void func_00010C00(L10C00 *, void *);
 extern "C" void func_000A47CC(void *);
@@ -522,19 +522,19 @@ void Obj_10838::Cancel(Obj_10838 *obj, void (*cb)(s32, s32, s32, bool)) {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010838);
 #endif
 
-extern "C" void func_000108FC(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+extern "C" void func_000108FC(struct PSJSExecQueue *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
     register s32 a __asm__("$18");
     register s32 b __asm__("$19");
     register s32 c __asm__("$20");
     s32 d;
 
-    sceKernelWaitSema(((struct PSJSExecQueue *) arg0)->sema, 1, 0);
-    a = ((struct PSJSExecQueue *) arg0)->unk20;
-    b = ((struct PSJSExecQueue *) arg0)->unk24;
-    c = ((struct PSJSExecQueue *) arg0)->unk28;
-    ((struct PSJSExecQueue *) arg0)->unk1C = 0;
-    d = ((struct PSJSExecQueue *) arg0)->flag18 ^ 1;
-    sceKernelSignalSema(((struct PSJSExecQueue *) arg0)->sema, 1);
+    sceKernelWaitSema(arg0->sema, 1, 0);
+    a = arg0->unk20;
+    b = arg0->unk24;
+    c = arg0->unk28;
+    arg0->unk1C = 0;
+    d = arg0->flag18 ^ 1;
+    sceKernelSignalSema(arg0->sema, 1);
     if (arg1 != NULL) {
         arg1(a, b, c, d);
     }
@@ -545,7 +545,7 @@ struct S10A6C;
 struct L10C8C;
 extern "C" void func_00010A6C(S10A6C *dst, const S10A6C *src);
 extern "C" void func_00010C8C(L10C8C *l);
-extern "C" s32 func_00010AA0(void *);
+extern "C" s32 func_00010AA0(struct PSJSExecTask *);
 
 void PSJSExecThread::Run() {
     u8 item[0x20];
@@ -557,7 +557,7 @@ void PSJSExecThread::Run() {
         func_00010A6C((S10A6C *) item, (const S10A6C *) (*(char **) q.f0 + 8));
         func_00010C8C((L10C8C *) &q);
         mtx.Unlock();
-    } while (func_00010AA0(item) == 0);
+    } while (func_00010AA0((struct PSJSExecTask *)item) == 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010998);
@@ -588,14 +588,14 @@ extern "C" void func_00010A6C(S10A6C *dst, const S10A6C *src) {
     dst->f = src->f;
 }
 
-extern "C" s32 func_00010AA0(void *arg0) {
+extern "C" s32 func_00010AA0(struct PSJSExecTask *arg0) {
     register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8");
     s32 var_v0;
 
-    temp_a4 = ((struct PSJSExecTask *) arg0)->fn;
+    temp_a4 = arg0->fn;
     var_v0 = 1;
     if (__builtin_expect(temp_a4 != NULL, 0)) {
-        temp_a4(((struct PSJSExecTask *) arg0)->a0, ((struct PSJSExecTask *) arg0)->a1, ((struct PSJSExecTask *) arg0)->a2, ((struct PSJSExecTask *) arg0)->a3, temp_a4);
+        temp_a4(arg0->a0, arg0->a1, arg0->a2, arg0->a3, temp_a4);
         var_v0 = 0;
     }
     return var_v0;

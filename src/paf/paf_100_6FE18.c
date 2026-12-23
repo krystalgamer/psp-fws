@@ -271,9 +271,9 @@ struct MsgDlg_C9540 {
 struct ObjCAC78;
 extern "C" void func_000CAC78(void *, void *, ObjCAC78 *);
 
-static inline void set_v58_C9540(void *w, vec4 const &v) {
+static inline void set_v58_C9540(paf::PhWidget *w, vec4 const &v) {
     ((void (*)(void *, vec4 const &))(*(void ***)w)[0x58 / 4])(w, v);
-    ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
+    w->KillTimerCB(0x1000004);
 }
 
 static inline __attribute__((always_inline)) void init_MsgDlg_C9540(MsgDlg_C9540 *self, paf::PhWidget *parent, s32 a2, M2C_UNK *a3, void *a4, s32 a5) {
@@ -501,14 +501,14 @@ struct Obj_C9B0C {
 
     void Method();
 };
-static inline void set_v58_C9B0C(void *w, vec4 const &v) {
+static inline void set_v58_C9B0C(paf::PhWidget *w, vec4 const &v) {
     ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x58 / 4])(w, v);
-    ((paf::PhHandler *) w)->KillTimerCB(0x1000004);
+    w->KillTimerCB(0x1000004);
 }
 struct Dlg_C9B0C { void Method(); };
 void Obj_C9B0C::Method() {
     if (__builtin_expect(this->unk8C != 0, 0)) {
-        set_v58_C9B0C(this->unk8C, vec4(this->unk60, this->unk64, 0.0f, 1.0f));
+        set_v58_C9B0C((paf::PhWidget *)this->unk8C, vec4(this->unk60, this->unk64, 0.0f, 1.0f));
         ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x68 / 4])(this->unk8C, 0x21, 1);
         ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x68 / 4])(this->unk8C, 0x23, 1);
         ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x6C / 4])(this->unk8C, 0x24, 1);
@@ -974,9 +974,9 @@ s32 Obj_CAD94::SetTex(void *str, void **tex) {
     if (this->unk84 == 0) return 0;
     Vec_CAD94 *v = &this->vecB8;
     if (v->size >= 3) return 0;
-    void *q = ::operator new(0x340);
+    paf::PhWidget *q = (paf::PhWidget *) ::operator new(0x340);
     func_00080E7C(q, this->unk84, 0);
-    void *p = q;
+    paf::PhWidget *p = q;
     if (p == 0) return 0;
     ((s32 (*)(void *, void *, s32)) (*(void ***) p)[0xB0 / 4])(p, str, 0);
     ((s32 (*)(void *, s32, s32)) (*(void ***) p)[0x6C / 4])(p, 0xF, 0x70);
@@ -985,11 +985,11 @@ s32 Obj_CAD94::SetTex(void *str, void **tex) {
     if (*tex != 0) {
         ((void (*)(void *, void *, s32)) (*(void ***) p)[0xA8 / 4])(p, tex, 2);
     }
-    ((paf::PhHandler *) p)->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAAD4, this);
-    ((paf::PhHandler *) p)->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAADC, this);
-    ((paf::PhHandler *) p)->SetCallBack(0x20005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAAE4, this);
-    ((paf::PhHandler *) p)->SetCallBack(0x20006, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAB8C, this);
-    ((paf::PhHandler *) p)->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_CA544::OnEv, this);
+    p->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAAD4, this);
+    p->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAADC, this);
+    p->SetCallBack(0x20005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAAE4, this);
+    p->SetCallBack(0x20006, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CAB8C, this);
+    p->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_CA544::OnEv, this);
     char buf[0x20];
     sce_paf_private_sprintf(buf, D_00199290, v->size);
     func_0000202C((s32) ((u8 *) p + 4), (s32) buf);
@@ -1062,9 +1062,9 @@ struct Obj_CB0D4 {
 s32 Obj_CB0D4::SetTex(void *tex) {
     Vec_CB0D4 *v = &this->vecC8;
     if (this->unk80 == 0 || v->size >= 2) return 0;
-    void *q = ::operator new(0x330);
+    paf::PhWidget *q = (paf::PhWidget *) ::operator new(0x330);
     new (q) paf::PhPlane(this->unk80, 0);
-    void *p = q;
+    paf::PhWidget *p = q;
     if (p == 0) return 0;
     ((s32 (*)(void *, s32, s32)) (*(void ***) p)[0x6C / 4])(p, 0xF, 0x70);
     ((void (*)(void *, void *, s32)) (*(void ***) p)[0xA8 / 4])(p, tex, 0);
@@ -1092,24 +1092,24 @@ s32 Dlg_CB1C8::Method(void *a1) {
     return this->Update();
 }
 
-static inline void set_v50_CB2F0(void *w, vec4 const &v) {
+static inline void set_v50_CB2F0(paf::PhWidget *w, vec4 const &v) {
     ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x50 / 4])(w, v);
-    ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+    w->KillTimerCB(0x1000002);
 }
-static inline void set_v54_CB2F0(void *w, s32 a, float f) {
+static inline void set_v54_CB2F0(paf::PhWidget *w, s32 a, float f) {
     ((s32 (*)(void *, s32, float)) (*(void ***) w)[0x54 / 4])(w, a, f);
-    ((paf::PhHandler *) w)->KillTimerCB(0x1000003);
+    w->KillTimerCB(0x1000003);
 }
-static inline void set_v58_CB2F0(void *w, vec4 const &v) {
+static inline void set_v58_CB2F0(paf::PhWidget *w, vec4 const &v) {
     ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x58 / 4])(w, v);
-    ((paf::PhHandler *) w)->KillTimerCB(0x1000004);
+    w->KillTimerCB(0x1000004);
 }
 s32 Obj_CB0D4::Update() {
     Vec_CB0D4 *v = &this->vecC8;
     if (this->unk80 == 0 || v->size >= 2) return 0;
-    void *q = ::operator new(0x330);
+    paf::PhWidget *q = (paf::PhWidget *) ::operator new(0x330);
     new (q) paf::PhPlane(this->unk80, 0);
-    void *p = q;
+    paf::PhWidget *p = q;
     if (p == 0) return 0;
     set_v50_CB2F0(p, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     set_v54_CB2F0(p, 1, 0.0f);
@@ -1263,13 +1263,13 @@ extern "C" void scePaf_6741C662(V_6741 *self, float x, float y) {
 }
 
 void paf::MessageBox::SetColor(float r, float g, float b, float a) {
-    s32 p = *(s32 *) ((u8 *) this + 0x88);
+    paf::PhWidget *p = *(paf::PhWidget **) ((u8 *) this + 0x88);
 
-    if (p != 0) {
+    if (__builtin_expect(p != 0, 0)) {
         vec4 color(r, g, b, a);
 
-        (*(struct PafWidgetVt50 **) p)->v50(p, color);
-        ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
+        (*(struct PafWidgetVt50 **) p)->v50((s32) p, color);
+        p->KillTimerCB(0x1000002);
     }
 }
 
@@ -1340,7 +1340,7 @@ s32 Obj_CB990::Method() {
     s32 ret = 0;
     if (this->unk8C != 0 && this->unk80 != 0) {
         func_000C9B0C(this);
-        set_v54_CB2F0(this->unk80, 1, 0.0f);
+        set_v54_CB2F0((paf::PhWidget *)this->unk80, 1, 0.0f);
         W80_CB990 *w = this->unk80;
         w->unk1FE = 1;
         w->unk1FF = 1;
@@ -1412,10 +1412,10 @@ INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_000CBAD0);
 #endif
 
 int paf::MessageBox::HideDelete() {
-    s32 p = *(s32 *) ((u8 *) this + 0x90);
+    paf::PhWidget *p = *(paf::PhWidget **) ((u8 *) this + 0x90);
 
-    if (p != 0) {
-        ((paf::PhHandler *) p)->SetCallBack(0x100001, 0, 0);
+    if (__builtin_expect(p != 0, 0)) {
+        p->SetCallBack(0x100001, 0, 0);
         if (*(u32 *) (*(u8 **) ((u8 *) this + 0x80) + 0x14) & 0x80) {
             (*(paf::PhWidget **) ((u8 *) this + 0x90))->SetFocus(0, true);
         }
@@ -1462,7 +1462,7 @@ struct Obj_6840 {
 };
 
 extern "C" s32 scePaf_6840D208(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, float f12, s32 a9) {
-    void *w = ::operator new(0x330);
+    paf::PhWidget *w = (paf::PhWidget *) ::operator new(0x330);
     new ((void *)w) paf::PhWidget((paf::PhWidget *)a0, (paf::PhAppear *)0);
     if (w == 0) return 0;
     func_0000202C((s32)((u8 *)w + 4), (s32)D_001992C4);
@@ -1475,31 +1475,31 @@ extern "C" s32 scePaf_6840D208(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
             ((Dlg_CAF88 *)mb)->Method((void *)0);
             ((Dlg_CAF88 *)mb)->Method((void *)1);
             *(u32 *)((u8 *)w + 0x14) |= 0x90;
-            ((paf::PhHandler *)w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
+            w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
             break;
         case 1:
             ((Dlg_CAF88 *)mb)->Method((void *)0);
             *(u32 *)((u8 *)w + 0x14) |= 0x90;
-            ((paf::PhHandler *)w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
+            w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
             break;
         case 2:
             *(u32 *)((u8 *)w + 0x14) |= 0x90;
-            ((paf::PhHandler *)w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
+            w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
             break;
         case 3:
             break;
         case 4:
             ((Self_CB458 *)mb)->Update();
             *(u32 *)((u8 *)w + 0x14) |= 0x90;
-            ((paf::PhHandler *)w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
+            w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv1, mb);
             break;
         case 5:
             *(u32 *)((u8 *)w + 0x14) |= 0x90;
-            ((paf::PhHandler *)w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv3, mb);
+            w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv3, mb);
             break;
         case 6:
             *(u32 *)((u8 *)w + 0x14) |= 0x90;
-            ((paf::PhHandler *)w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv2, mb);
+            w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))Obj_CA670::OnEv2, mb);
             break;
         }
         func_000CBC30((Unk_func_000CBC30_0 *)mb, a3);
@@ -1535,12 +1535,12 @@ INCLUDE_RODATA("nonmatchings/paf_100_6FE18", D_001992FC);
 #if FW_VERSION == 100
 extern const char D_001992C4[];
 extern "C" void func_000C9540(void *, void *, void *, void *, s32, void *);
-static inline void set_v50_CBF80(void *w, vec4 const &v) {
+static inline void set_v50_CBF80(paf::PhWidget *w, vec4 const &v) {
     ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x50 / 4])(w, v);
-    ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+    w->KillTimerCB(0x1000002);
 }
 extern "C" void *func_000CBF80(paf::PhWidget *parent, void *a1, s32 a2, void *a3, void *a4) {
-    void *w = ::operator new(0x330);
+    paf::PhWidget *w = (paf::PhWidget *) ::operator new(0x330);
     new ((void *)w) paf::PhWidget((paf::PhWidget *)parent, (paf::PhAppear *)0);
     if (w == 0) return 0;
     func_0000202C((s32) ((u8 *) w + 4), (s32) D_001992C4);
@@ -1550,7 +1550,7 @@ extern "C" void *func_000CBF80(paf::PhWidget *parent, void *a1, s32 a2, void *a3
     if (__builtin_expect(mb != 0, 0)) {
         ((void (*)(void *, void *)) func_000CB824)(mb, a1);
         *(u32 *) ((u8 *) w + 0x14) |= 0x90;
-        ((paf::PhHandler *) w)->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_CA670::OnEv1, mb);
+        w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_CA670::OnEv1, mb);
         func_000CBC30((Unk_func_000CBC30_0 *) mb, a2);
         ((Dlg_CB1C8 *)mb)->Method((void *)0);
         ((Dlg_CB1C8 *)mb)->Method((void *)1);
