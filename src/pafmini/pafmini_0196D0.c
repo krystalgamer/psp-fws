@@ -788,12 +788,13 @@ struct ImageDecoder_13DD8 {
     paf::Image *img;
     s32 Decode(s32 a, s32 b, s32 c, bool unload);
 };
-extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *, void *, void *, void *, s32, s32, s32);
+struct Grid_39FAC;
+extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *, void *, Grid_39FAC *, void *, s32, s32, s32);
 s32 ImageDecoder_13DD8::Decode(s32 a, s32 b, s32 c, bool unload) {
     s32 r = 0;
     if (this->img->Load(unload) != 0) {
         u8 *img = (u8 *) this->img;
-        s32 ret = func_00039FAC(this, img + 0x2C, img + 4, img + 0x18, c, a, b);
+        s32 ret = func_00039FAC(this, img + 0x2C, (Grid_39FAC *)(img + 4), img + 0x18, c, a, b);
         if (unload) {
             this->img->UnLoad();
         }
@@ -840,9 +841,8 @@ s32 func_00018D84(void *, Pt_39FAC *);
 void func_000189B4(s32, void *);
 }
 
-extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
+extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *a0, void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s32 a6) {
     Dec_39FAC *self = (Dec_39FAC *)a0;
-    Grid_39FAC *g2 = (Grid_39FAC *)a2;
     Grid_39FAC *g3 = (Grid_39FAC *)a3;
     Grid_39FAC *g6 = (Grid_39FAC *)a6;
     func_000381E0(a5, a4);
@@ -1468,9 +1468,10 @@ struct Img_3B43C {
     u8 pad[0x38];
     u32 fmt;
 };
-extern "C" void func_0003B548(Img_3B43C *, s32, s32, s32, s32);
-extern "C" void func_0003B808(Img_3B43C *, s32, s32, s32, s32);
-extern "C" void func_0003BAC8(Img_3B43C *, s32, s32, s32, s32);
+struct Info_3B548;
+extern "C" void func_0003B548(Info_3B548 *, Info_3B548 *, s32, u16 *, u16 *);
+extern "C" void func_0003B808(Info_3B548 *, Info_3B548 *, s32, u32 *, u32 *);
+extern "C" void func_0003BAC8(Info_3B548 *, Info_3B548 *, s32, u8 *, u8 *);
 
 s32 Obj_3B43C::Scale(s32 *p1, Img_3B43C *img, s32 *p3, s32 unused, s32 a4, s32 *p5) {
     if (this->f10 == 0) {
@@ -1479,14 +1480,14 @@ s32 Obj_3B43C::Scale(s32 *p1, Img_3B43C *img, s32 *p3, s32 unused, s32 a4, s32 *
         case 1:
         case 2:
         case 6:
-            func_0003B548(img, a4, *p1, *p3, *p5);
+            func_0003B548((Info_3B548 *)img, (Info_3B548 *)a4, *p1, (u16 *)*p3, (u16 *)*p5);
             return 1;
         case 3:
         case 7:
-            func_0003B808(img, a4, *p1, *p3, *p5);
+            func_0003B808((Info_3B548 *)img, (Info_3B548 *)a4, *p1, (u32 *)*p3, (u32 *)*p5);
             return 1;
         case 5:
-            func_0003BAC8(img, a4, *p1, *p3, *p5);
+            func_0003BAC8((Info_3B548 *)img, (Info_3B548 *)a4, *p1, (u8 *)*p3, (u8 *)*p5);
             return 1;
         case 4:
         default:
@@ -1534,12 +1535,8 @@ struct Info_3B548 {
     s32 mode;
 };
 
-extern "C" void func_0003B548(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Info_3B548 *srcInfo = (Info_3B548 *)a0;
-    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+extern "C" void func_0003B548(Info_3B548 *srcInfo, Info_3B548 *dstInfo, s32 a2, u16 *srcBuf, u16 *dstBuf) {
     s32 arg2 = a2;
-    u16 *srcBuf = (u16 *)a3;
-    u16 *dstBuf = (u16 *)a4;
     s32 *xMap = new s32[dstInfo->w];
     Rect_19A00 srcRect;
     ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
@@ -1575,12 +1572,8 @@ extern "C" void func_0003B548(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     delete[] xMap;
 }
 
-extern "C" void func_0003B808(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Info_3B548 *srcInfo = (Info_3B548 *)a0;
-    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+extern "C" void func_0003B808(Info_3B548 *srcInfo, Info_3B548 *dstInfo, s32 a2, u32 *srcBuf, u32 *dstBuf) {
     s32 arg2 = a2;
-    u32 *srcBuf = (u32 *)a3;
-    u32 *dstBuf = (u32 *)a4;
     s32 *xMap = new s32[dstInfo->w];
     Rect_19A00 srcRect;
     ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
@@ -1616,12 +1609,8 @@ extern "C" void func_0003B808(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     delete[] xMap;
 }
 
-extern "C" void func_0003BAC8(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Info_3B548 *srcInfo = (Info_3B548 *)a0;
-    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+extern "C" void func_0003BAC8(Info_3B548 *srcInfo, Info_3B548 *dstInfo, s32 a2, u8 *srcBuf, u8 *dstBuf) {
     s32 arg2 = a2;
-    u8 *srcBuf = (u8 *)a3;
-    u8 *dstBuf = (u8 *)a4;
     s32 *xMap = new s32[dstInfo->w];
     Rect_19A00 srcRect;
     ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
@@ -1773,14 +1762,14 @@ s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     case 1:
     case 2:
     case 6:
-        func_0003C130(obj, x, *a, *b, *c, ((s32 *)this)[2]);
+        func_0003C130(obj, x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
         return 1;
     case 3:
     case 7:
-        func_0003C400(obj, x, *a, *b, *c, ((s32 *)this)[2]);
+        func_0003C400(obj, x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
         return 1;
     case 5:
-        func_0003C6D0(obj, x, *a, *b, *c, ((s32 *)this)[2]);
+        func_0003C6D0(obj, x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
         return 1;
     default:
         return 0;
@@ -1795,11 +1784,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
 #if FW_VERSION == 100
 extern "C" s32 func_000192D8(s32);
 
-extern "C" void func_0003C130(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+extern "C" void func_0003C130(void *srcImg_, s32 dstImg_, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
     u8 *srcImg = (u8 *) srcImg_;
     u8 *dstImg = (u8 *) dstImg_;
-    u16 *srcBuf = (u16 *) srcBuf_;
-    u16 *dstBuf = (u16 *) dstBuf_;
     Size_19A00 sz = func_00019330(dstImg_, page);
     Rect_19A00 r;
     ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
@@ -1857,11 +1844,9 @@ extern "C" void func_0003C130(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_,
     }
 }
 
-extern "C" void func_0003C400(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+extern "C" void func_0003C400(void *srcImg_, s32 dstImg_, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
     u8 *srcImg = (u8 *) srcImg_;
     u8 *dstImg = (u8 *) dstImg_;
-    u32 *srcBuf = (u32 *) srcBuf_;
-    u32 *dstBuf = (u32 *) dstBuf_;
     Size_19A00 sz = func_00019330(dstImg_, page);
     Rect_19A00 r;
     ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
@@ -1919,11 +1904,9 @@ extern "C" void func_0003C400(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_,
     }
 }
 
-extern "C" void func_0003C6D0(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+extern "C" void func_0003C6D0(void *srcImg_, s32 dstImg_, s32 page, u8 *srcBuf, u8 *dstBuf, s32 rot) {
     u8 *srcImg = (u8 *) srcImg_;
     u8 *dstImg = (u8 *) dstImg_;
-    u8 *srcBuf = (u8 *) srcBuf_;
-    u8 *dstBuf = (u8 *) dstBuf_;
     Size_19A00 sz = func_00019330(dstImg_, page);
     Rect_19A00 r;
     ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
