@@ -659,7 +659,90 @@ void sceNetAdhocctlRequestSuspend(void) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlHostDiscoverStart);
 #endif
 
+#if FW_VERSION == 100
+int func_00000F98(struct adhocctl_ctx *p)
+{
+    struct adhocctl_ssid ssid;
+    u32 prp_param[5];
+    struct SceNetAdhocctlNickname username;
+    int channel;
+    int unk;
+    int i = 0;
+    int ret;
+    int result;
+    u32 ssidlen;
+
+    if (p->state != 0)
+        return 0x80410B02;
+    while (1) {
+        ret = sceWlanDevAttach();
+        if (ret == 0 || ret == 0x80410D0F)
+            break;
+        if (ret < 0 && ret != 0x80410D0E)
+            return ret;
+        if (++i >= p->unk20)
+            return 0x80410B05;
+        sceKernelDelayThread(1000000);
+    }
+
+    p->unk18 = 0;
+    ret = sceNetConfigUpInterface((const char *)&D_0000610C);
+    if (ret < 0)
+        goto err;
+    ret = sceNetConfigSetIfEventFlag((const char *)&D_0000610C, p->evf, 8);
+    if (ret < 0)
+        goto err;
+
+    __builtin_memset(&ssid, 0, sizeof(ssid));
+    ret = func_00001498(p, &ssid, &channel);
+    if (ret < 0)
+        goto err;
+    ssidlen = ret;
+    ret = sceWlanGetSwitchState();
+    if (ret == 0) {
+        ret = 0x80410B03;
+        goto err;
+    }
+    ret = sceNetConfig80211ScanCreateRequest((const char *)&D_0000610C, (const char *)ssid.data, ssidlen, channel);
+    result = func_00003978(p);
+    if (ERROR_FACILITY(result) == 0x41) {
+        ret = result;
+        goto done;
+    }
+    if (ret < 0)
+        goto err;
+
+    ret = sceUtilityGetSystemParamString(1, username.data, sizeof(username));
+    if (ret < 0)
+        goto err;
+    ret = func_00003978(p);
+    if (ret < 0)
+        goto err;
+    prp_param[0] = 1000000;
+    prp_param[1] = 500000;
+    prp_param[2] = 10;
+    prp_param[3] = 30000000;
+    prp_param[4] = 300000000;
+    ret = _sce_pspnet_adhoc_prp_start((const char *)&D_0000610C, 0x30, 0x2000, prp_param, 0x10, username.data);
+    if (ret < 0)
+        goto err;
+    p->state = 1;
+    p->channel = channel;
+done:
+    if (ret < 0) {
+err:
+        _sce_pspnet_adhoc_prp_stop();
+        sceNetConfigSetIfEventFlag((const char *)&D_0000610C, 0, 0);
+        unk = 0;
+        sceNetConfig80211LeaveRequest((const char *)&D_0000610C, &unk);
+        sceNetConfigDownInterface((const char *)&D_0000610C);
+        sceWlanDevDetach();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00000F98);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00000B74);
