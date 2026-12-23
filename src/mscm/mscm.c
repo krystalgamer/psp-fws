@@ -747,7 +747,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
     if (strncmp(cb->drv.name, cld->name, 0xFF) != 0) {
         return 0x80220081;
     }
-    func_00002194(cb->drv.cmd, (s32)&D_00006F14[slot], 4, (s32)buf, 0, cb->drv.cmdArg);
+    func_00002194(cb->drv.cmd, &D_00006F14[slot], 4, buf, 0, cb->drv.cmdArg);
     stop = (s32 (*)(s32, s32, s32))cb->cldm->unload;
     if (stop != NULL) {
         stop(0, 0, 0);
@@ -773,7 +773,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
     if (strncmp(cb->drv.name, cld->name, 0xFF) != 0) {
         return 0x80220081;
     }
-    func_00002194(cb->drv.cmd, (s32)&D_00006F14[slot], 4, (s32)buf, 0, cb->drv.cmdArg);
+    func_00002194(cb->drv.cmd, &D_00006F14[slot], 4, buf, 0, cb->drv.cmdArg);
     stop = (s32 (*)(s32, s32, s32))cb->cldm->unload;
     if (stop != NULL) {
         stop(0, 0, 0);
@@ -1287,7 +1287,7 @@ s32 func_000018B8(s32 slot) {
     s32 intr;
     SceMScmSlotCB *cb;
     u32 entry;
-    s32 (*cmd)(s32, s32, s32, s32, s32);
+    s32 (*cmd)(SceMScmHC *hc, s32 cmd, s32 *result, s32 unk, void *arg);
 
     st = 0;
     sceLedSetMode(0, 0, 0);
@@ -1332,9 +1332,9 @@ s32 func_000018B8(s32 slot) {
         return 0;
     }
     cmd = cb->drv.cmd;
-    func_00002194(cmd, (s32)&D_00006F14[slot], 3, (s32)buf, 0, cb->drv.cmdArg);
+    func_00002194(cmd, &D_00006F14[slot], 3, buf, 0, cb->drv.cmdArg);
     cb->attached = 0;
-    func_00002194(cmd, (s32)&D_00006F14[slot], 4, (s32)buf, 0, cb->drv.cmdArg);
+    func_00002194(cmd, &D_00006F14[slot], 4, buf, 0, cb->drv.cmdArg);
     entry = (u32)cb->cldm->unload;
     if (entry != 0) {
         ((s32 (*)(s32, s32, s32))entry)(0, 0, 0);
@@ -1410,7 +1410,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_00001BA0);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm", func_00001D18);
 
-s32 func_00002194(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 func_00002194(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5) {
     s32 temp_s0;
     s32 temp_v0;
 
@@ -1423,7 +1423,7 @@ s32 func_00002194(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00002194(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 func_00002194(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5) {
     s32 temp_s2;
     s32 temp_v0;
 
@@ -1485,7 +1485,7 @@ s32 func_00002238(SceSize args, void *argp) {
 #endif
 
 #if FW_VERSION >= 282
-s32 func_0000254C(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 func_0000254C(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5) {
     s32 temp_s2;
     s32 temp_v0;
 

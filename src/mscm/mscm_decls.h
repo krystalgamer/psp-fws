@@ -134,13 +134,13 @@ typedef char chk_SceMScmHC[(sizeof(SceMScmHC) == 0x284) ? 1 : -1];
 /* class driver (CLD) registration block, copied into D_00006ED8[slot] */
 typedef struct {
     char *name;                                  /* 0x00 */
-    s32 (*cmd)(s32, s32, s32, s32, s32);         /* 0x04: driver command entry (4 = detach), run via func_00002194 */
+    s32 (*cmd)(SceMScmHC *hc, s32 cmd, s32 *result, s32 unk, void *arg); /* 0x04: driver command entry (4 = detach), run via func_00002194 */
     s32 (*intrCb)(SceMScmHC *hc, void *arg);     /* 0x08: called from the MSIF irq handler */
     s32 (*insertCb)(SceMScmHC *hc, void *arg);   /* 0x0C: called from the GPIO (insert/eject) handler */
-    s32 cmdArg;             /* 0x10 */
+    void *cmdArg;           /* 0x10 */
     void *intrArg;          /* 0x14 */
     void *insertArg;        /* 0x18 */
-    u32 unk1C;
+    SceMScmHC *hc;          /* 0x1C */
 } SceMScmCLD;
 
 /* medium identification a CLDM claims (-1 = any) */
@@ -261,9 +261,9 @@ s32 func_00001804(s32 slot, s32 n, SceMScmCLDMInfo **out);
 s32 func_000018B8(s32 slot);
 s32 func_00001BA0(s32 slot);
 s32 func_00001D18(s32 slot);
-s32 func_00002194(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 func_00002194(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5);
 s32 func_00002238(SceSize args, void *argp);
-s32 func_0000254C(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 func_0000254C(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5);
 s32 func_000029F8(SceMScmHC *hc, s32 timeout);
 s32 func_00002FE0(SceMScmHC *hc, s32 timeout);
 s32 func_00002FF0(s32 a0, s32 a1, s32 a2, u32 *arg);
