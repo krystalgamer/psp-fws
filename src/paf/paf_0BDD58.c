@@ -436,7 +436,66 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000694FC);
 #endif
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_0011C708(s32, s32);
+struct PhSRender_69608 {
+    u8 pad0[8];
+    u16 blendMode;
+    u16 padA;
+    u32 flags;
+    void Setup();
+};
+
+void PhSRender_69608::Setup() {
+    u32 f = flags;
+    u32 a = f >> 16;
+    if (a == 0x111) {
+        func_0011C6E4(7, 1);
+        f = flags;
+    }
+    a = f & 0xFF;
+    a >>= 4;
+    a ^= 1;
+    a &= 1;
+    func_0011C708(f & 1, a);
+    a = blendMode;
+    switch (a) {
+    case 2:
+        sceGuBlendFunc(0, 2, 10, 0, -1);
+        break;
+    case 3:
+        sceGuBlendFunc(2, 2, 10, 0, -1);
+        break;
+    case 7:
+        sceGuBlendFunc(0, 10, 0, 0, 0);
+        break;
+    case 9:
+        sceGuBlendFunc(2, 1, 10, 0, -1);
+        break;
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    default:
+        sceGuBlendFunc(0, 2, 3, 0, 0);
+        break;
+    }
+    s32 g = (s32)flags >> 8;
+    if (g & 1) {
+        if (g & 0x40) {
+            func_0011C784(1, 1);
+        } else if (g & 0x10) {
+            func_0011C784(1, 0);
+        } else if (g & 0x20) {
+            func_0011C784(0, 1);
+        }
+    } else {
+        func_0011C784(0, 0);
+    }
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
 #endif
 
