@@ -4551,7 +4551,7 @@ s32 func_0001A984(struct PhFmtItem *);
 s32 func_0001A984(s32);
 #endif
 s32 func_0001AC08(s32);
-void func_0001AC50(void *arg0);
+void func_0001AC50(paf::PhWidget *arg0);
 void func_0001ACB0(PhotoObj *obj);
 void func_0001AD18(void ***arg0);
 #ifdef __cplusplus
