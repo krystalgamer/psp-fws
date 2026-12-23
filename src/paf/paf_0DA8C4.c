@@ -1061,28 +1061,8 @@ struct Clock_DC0FC {
     u8 pad398[0x30];
     s32 f3C8;
 };
-extern "C" void func_000DC0FC(Clock_DC0FC *self, paf::PhWidget *parent) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
-    self->vt = D_00199FF0;
-    self->f330 = 0;
-    self->f334 = 0;
-    self->f354 = -1;
-    self->f358 = -1;
-    self->f35C = 1;
-    self->f360 = 1;
-    new (&self->f364) VStr_DC0FC();
-    new (&self->f370) VStr_DC0FC();
-    new (&self->sr) SRender_DC0FC();
-    self->f14 |= 0x590;
-    self->f3C8 = 0;
-    for (s32 i = 0; i < 7; i++) {
-        self->arr[i] = i;
-    }
-}
-
-extern "C" void _ZN3paf7PhClockC1EPNS_8PhWidgetE(Clock_DC0FC *self, paf::PhWidget *parent) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
-    self->vt = D_00199FF0;
+paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
+    Clock_DC0FC *self = (Clock_DC0FC *) this;
     self->f330 = 0;
     self->f334 = 0;
     self->f354 = -1;
@@ -1105,11 +1085,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 #endif
 
 #if FW_VERSION == 100
-class Class_00199FF0 : public paf::PhWidget {
-public:
-    virtual ~Class_00199FF0();
-};
-Class_00199FF0::~Class_00199FF0() {
+paf::PhClock::~PhClock() {
     char *self = (char *) this;
     void **p = (void **) (self + 0x398);
     for (s32 i = 9; i >= 0; i--) {

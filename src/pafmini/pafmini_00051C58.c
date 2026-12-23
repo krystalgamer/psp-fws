@@ -1155,29 +1155,8 @@ struct Clock_6E704 {
     u8 pad398[0x30];
     s32 f3C8;
 };
-extern "C" extern char D_00105268[];
-extern "C" void func_0006E704(Clock_6E704 *self, paf::PhWidget *parent) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
-    self->vt = D_00105268;
-    self->f330 = 0;
-    self->f334 = 0;
-    self->f354 = -1;
-    self->f358 = -1;
-    self->f35C = 1;
-    self->f360 = 1;
-    new (&self->f364) VStr_6E704();
-    new (&self->f370) VStr_6E704();
-    new (&self->sr) SRender_6E704();
-    self->f14 |= 0x590;
-    self->f3C8 = 0;
-    for (s32 i = 0; i < 7; i++) {
-        self->arr[i] = i;
-    }
-}
-
-extern "C" void _ZN3paf7PhClockC1EPNS_8PhWidgetE(Clock_6E704 *self, paf::PhWidget *parent) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
-    self->vt = D_00105268;
+paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
+    Clock_6E704 *self = (Clock_6E704 *) this;
     self->f330 = 0;
     self->f334 = 0;
     self->f354 = -1;
@@ -1200,9 +1179,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 #endif
 
 #if FW_VERSION == 100
-extern char D_00105268[];
-extern "C" void func_0006E884(char *self) {
-    *(char **) self = D_00105268;
+paf::PhClock::~PhClock() {
+    char *self = (char *) this;
     void **p = (void **) (self + 0x398);
     for (s32 i = 9; i >= 0; i--) {
         func_00049968(*p);
@@ -1221,66 +1199,12 @@ extern "C" void func_0006E884(char *self) {
             ((void (*)(void *)) func_0000A8F8)(e);
         }
     }
-    _ZN3paf8PhWidgetD2Ev((s32) self);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E884);
-#endif
 
-#if FW_VERSION == 100
-extern char D_00105268[];
-extern "C" void func_0006E92C(char *self) {
-    *(char **) self = D_00105268;
-    void **p = (void **) (self + 0x398);
-    for (s32 i = 9; i >= 0; i--) {
-        func_00049968(*p);
-        p++;
-    }
-    func_00049968(*(void **) (self + 0x3C0));
-    func_00049968(*(void **) (self + 0x3C4));
-    *(char **) (self + 0x384) = (char *) &D_000D1930;
-    if (self != (char *) -0x364) {
-        char *e = self + 0x37C;
-        char *b = self + 0x364;
-        for (;;) {
-            if (b == e)
-                break;
-            e -= 0xC;
-            ((void (*)(void *)) func_0000A8F8)(e);
-        }
-    }
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E92C);
-#endif
 
-#if FW_VERSION == 100
-extern char D_00105268[];
-extern "C" void func_0006E9D4(char *self) {
-    *(char **) self = D_00105268;
-    void **p = (void **) (self + 0x398);
-    for (s32 i = 9; i >= 0; i--) {
-        func_00049968(*p);
-        p++;
-    }
-    func_00049968(*(void **) (self + 0x3C0));
-    func_00049968(*(void **) (self + 0x3C4));
-    *(char **) (self + 0x384) = (char *) &D_000D1930;
-    if (self != (char *) -0x364) {
-        char *e = self + 0x37C;
-        char *b = self + 0x364;
-        for (;;) {
-            if (b == e)
-                break;
-            e -= 0xC;
-            ((void (*)(void *)) func_0000A8F8)(e);
-        }
-    }
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-    ::operator delete((void *) self);
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E9D4);
 #endif
 

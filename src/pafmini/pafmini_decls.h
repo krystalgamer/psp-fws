@@ -4453,23 +4453,30 @@ public:
 };
 }
 namespace paf {
-class PhClock {
-public:
 #if FW_VERSION == 100
+class PhClock : public PhWidget {
+public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
+    PhClock(PhWidget *parent);
+    virtual ~PhClock();
     s32 WidgetType();
     s32 GetTime(datetime_t &);
     s32 SetTime(datetime_t const &);
     int SetDateFormat(int);
+    void SetFormat(int, int);
+    void SetShadowRender(paf::PhSRender*);
+};
 #else
+class PhClock {
+public:
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
     void GetTime(datetime_t &);
     void SetTime(datetime_t const &);
-#endif
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
 };
+#endif
 }
 namespace paf {
 }
