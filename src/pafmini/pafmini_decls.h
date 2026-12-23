@@ -9146,7 +9146,8 @@ char *func_000C0C74(const char *s, char c);
 s32 func_000C0C84(s32 arg0);
 s32 func_000C0CCC(u8 *arg0, s32 arg1);
 u32 func_000C0FDC(const char *s, const char *set);
-void func_000C1434(s32 arg0);
+struct S_DBEE8;
+void func_000C1434(struct S_DBEE8 *arg0);
 void func_000C20A4(s32 arg0);
 s16 func_000C20D8(s32 arg0, s16 arg1);
 s32 func_000C2764(void);
@@ -10524,7 +10525,8 @@ extern u8 D_00137F8A;
 extern s16 D_00137F8C;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-s16 func_000C2C1C(void *);
+struct S_DD6D0;
+s16 func_000C2C1C(struct S_DD6D0 *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_00137E1A;
@@ -10587,13 +10589,15 @@ extern u16 D_00134914;
 extern struct S5DB0 D_00134B04[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C6260(void *);
+struct S_E0D14;
+void func_000C6260(struct S_E0D14 *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00134A98[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-extern u8 *D_00135994;
+struct Buf_CCA28;
+extern struct Buf_CCA28 *D_00135994;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00137D6C;
