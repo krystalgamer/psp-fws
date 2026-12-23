@@ -516,7 +516,9 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C048);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C090);
 
+#if FW_VERSION != 100 /* the jump table of func_00009A94 */
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011ACC);
+#endif
 
 void func_0000C994(void)
 {
@@ -842,7 +844,94 @@ void func_00009A78(void) {
     InputDevice_PspPad_Unlock();
 }
 
+#if FW_VERSION == 100
+void func_00009A94(paf::PhXmList *w) {
+    D_0001F5D4 = w->GetFocus();
+    if (D_0001F5D4 < 0 || D_0001F5D4 >= 7) {
+        func_0000D430(w->unk1D0, 0x80108302, 0, 0);
+        return;
+    }
+    func_00016A7C(w, 1);
+    switch (D_0001F5D4) {
+    case 0: {
+        char buf[0x81];
+        D_0001F5C0->HideFade(200.0f, true, 0);
+        func_0000E098();
+        sce_paf_private_memset(buf, 0, sizeof(buf));
+        sceVshCommonUtil_29278272(buf);
+        sceCccUTF8toUTF16(D_000154DC, 0x102, (u8 *) buf);
+        u16 *desc = (u16 *) scePaf_BB3CBD19(D_0001F320, D_0001BFCC, -1);
+        func_00007FD8(D_000154DC, desc, D_00015250, 0x40, (SceUtilityOskData *) &D_000152D0, &D_00015304);
+        paf::View *osk = paf::View::Find(D_0001BFE0);
+        if (osk != 0) {
+            osk->PageActivate(osk->unk1C8);
+        } else {
+            InputDevice_PspPad_Lock();
+            paf::Module mod(D_00011A24, 0, 0);
+            SysconfPluginIface *iface = (SysconfPluginIface *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name.Assign(D_0001BFE0);
+            param.module.Assign(D_0001BFE4);
+            param.iface = *iface;
+            param.rco.Assign(D_0001BFF4);
+            param.unk38 = 0x89800;
+            param.unk34 = 0x28;
+            {
+                Str_0000077CLocal key(D_0001C018);
+                param.map[key.str] = VMapValue(VMapValue::Int, (s32) &D_00015304);
+            }
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *)) func_00009A78);
+        }
+        w->SetInterval(0x03000003, 16.6f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_000098E0, 0);
+        break;
+    }
+    case 1:
+    default:
+        func_0000EAF0(&D_0001F31C, D_0001F5D4, 0);
+        break;
+    case 5:
+        D_0001F31C.unk8->PlaySound(D_00011980);
+        func_0000EAB4(&D_0001F31C, D_0001F5D4);
+        break;
+    case 2:
+        D_0001F31C.unk8->PlaySound(D_00011980);
+        func_0000EAB4(&D_0001F31C, D_0001F5D4);
+        break;
+    case 3: {
+        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        D_0001F5C0->HideFade(200.0f, true, 0);
+        func_0000E098();
+        paf::PhWidget *plane = w->unk1D0;
+        D_0001F31C.unk8->PlaySound(D_0001BDF8);
+        s32 unused[2];
+        sceVshCommonGui_1A6F3382(plane, &Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001C048, -1)), 0, (void (*)(void)) func_00009264, 1, 1, (s32) w);
+        break;
+    }
+    case 4: {
+        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        D_0001F5C0->HideFade(200.0f, true, 0);
+        func_0000E098();
+        paf::PhWidget *plane = w->unk1D0;
+        D_0001F31C.unk8->PlaySound(D_0001BDF8);
+        s32 unused[2];
+        sceVshCommonGui_1A6F3382(plane, &Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001C090, -1)), 0, (void (*)(void)) func_0000973C, 1, 1, (s32) w);
+        break;
+    }
+    case 6:
+        func_0000EAB4(&D_0001F31C, D_0001F5D4);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009A94);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
 
