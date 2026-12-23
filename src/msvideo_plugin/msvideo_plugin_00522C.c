@@ -1246,11 +1246,11 @@ void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
 #if FW_VERSION < 201
 
 extern "C" void func_00006E68(void *a0) {
-    void *t = (void *)((VideoStateObj *)a0)->unk14;
+    paf::PhWidget *t = (paf::PhWidget *)((VideoStateObj *)a0)->unk14;
     if (__builtin_expect(t != 0, 0)) {
-        M2C_FIELD(t, s8 *, 0x1FE) = 1;
-        M2C_FIELD(t, s8 *, 0x1FF) = 1;
-        ((paf::PhWidget *)t)->UpdateCameras();
+        t->unk1FE = 1;
+        t->unk1FF = 1;
+        t->UpdateCameras();
     }
 }
 #endif
@@ -1274,11 +1274,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001B628);
 #if FW_VERSION < 201
 
 extern "C" void func_00006EA0(void *a0) {
-    void *t = (void *)((VideoStateObj *)a0)->unk14;
+    paf::PhWidget *t = (paf::PhWidget *)((VideoStateObj *)a0)->unk14;
     if (__builtin_expect(t != 0, 0)) {
-        M2C_FIELD(t, s8 *, 0x1FE) = 0;
-        M2C_FIELD(t, s8 *, 0x1FF) = 0;
-        ((paf::PhWidget *)t)->UpdateCameras();
+        t->unk1FE = 0;
+        t->unk1FF = 0;
+        t->UpdateCameras();
     }
 }
 #endif

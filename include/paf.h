@@ -288,27 +288,29 @@ public:
 #endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
-#if FW_VERSION == 100 || defined(PAF_INTERNAL)   /* derived classes declare their members after 0x330 */
     union {
         const char *name;       /* 0x04: the widget name (osk key widgets) */
         s32 pageId;             /* or its resource page id (sysconf lists) */
     };
-    u8 handlerData[0xC];
+    u8 handlerData[8];
+    u32 unk10;                  /* 0x10 */
     u32 flags;                  /* 0x14 */
     u8 unk18[0x1D0 - 0x18];
     PhWidget *unk1D0;           /* 0x1D0 */
     s32 unk1D4;
-    u8 unk1D8[0x1E8 - 0x1D8];
+    s32 unk1D8;
+    s32 unk1DC;                 /* 0x1DC */
+    u8 unk1E0[0x1E8 - 0x1E0];
     PhAppear *appear;           /* 0x1E8 */
     s32 unk1EC;
-    u8 unk1F0[0x1FE - 0x1F0];
+    u8 unk1F0[0x1FD - 0x1F0];
+    u8 unk1FD;                  /* camera update flags (2.xx) */
     u8 unk1FE;                  /* camera update flags */
     u8 unk1FF;
     s32 unk200;
     s32 unk204;
     u8 unk208[0x320 - 0x208];
     struct { float x, y, z, w; } unk320;
-#endif
 };
 
 class PhScene : public PhWidget {
@@ -316,19 +318,12 @@ public:
     PhScene(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
     PhWidget *GetCamera(int i) const;
-#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
-    u8 unk4[0x1D0 - sizeof(PhWidget)];
-    s32 unk1D0;
-#endif
 };
 
 class PhPlane : public PhWidget {
 public:
     PhPlane(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
-#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
-    u8 unk4[0x330 - sizeof(PhWidget)];
-#endif
 };
 
 class PhList : public PhWidget {
@@ -350,13 +345,7 @@ public:
     int SetItemNum(int);
 #endif
     int SetSelected(int);
-#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
-    u8 unk004[0x1D0 - sizeof(PhList)];
-    PhWidget *unk1D0;
-    u8 unk1D4[0x6D0 - 0x1D4];
-#else
     u8 unk330[0x6D0 - sizeof(PhList)];
-#endif
     s32 unk6D0;
 };
 
@@ -377,18 +366,9 @@ public:
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
-#if FW_VERSION == 100 || defined(PAF_INTERNAL)
     u8 unk330[0x344 - sizeof(PhSpin)];
     s32 value;
     u8 unk348[0x710 - 0x348];
-#else
-    const char *name;
-    u8 unk8[0x1D0 - 0x8];
-    PhWidget *unk1D0;
-    u8 unk1D4[0x344 - 0x1D4];
-    s32 value;
-    u8 unk348[0x710 - 0x348];
-#endif
 };
 
 class PhFontStyle;
@@ -403,9 +383,6 @@ public:
 class PhLabelText : public PhWidget {
 public:
     PhLabelText(PhWidget *parent, PhAppear *appear);
-#if FW_VERSION != 100 && !defined(PAF_INTERNAL)
-    u8 unk4[0x330 - sizeof(PhWidget)];
-#endif
     void ReleaseSurface();
     void SetPrivateSurfacePool(SurfacePool *);
     float GetTextWidth() const;
@@ -428,14 +405,10 @@ class PhXmItem : public PhWidget {
 public:
     PhXmItem(PhWidget *parent, PhAppear *appear);
     virtual ~PhXmItem();
-#if FW_VERSION == 100 || defined(PAF_INTERNAL)
     s32 unk330;
     s32 unk334;
     s32 unk338;
     s32 unk33C;
-#else
-    u8 unk4[0x340 - sizeof(PhWidget)];
-#endif
     static const char *WidgetType();
     void FocusIn(float, float);
     int BlinkStart(float);
@@ -518,20 +491,11 @@ public:
     void ShowLabel(int, float, float);
     void IconSize(int, int, vec4 const &, float, float);
     void IconMove(vec4 const &, float, float, bool);
-#if FW_VERSION == 100
     s32 unk330;
     s32 numColumns;
     s32 curList;
     u8 unk33C[0x360 - 0x33C];
     PhXmBar **columns;
-#else
-    u8 unk4[0x330 - sizeof(paf::PhWidget)];
-    s32 unk330;
-    s32 numColumns;
-    s32 curList;
-    u8 unk33C[0x360 - 0x33C];
-    PhXmBar **columns;
-#endif
 };
 
 class PhDispatcher {
@@ -648,7 +612,8 @@ public:
     u8 unk1B8[0x1C8 - 0x1B8];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
-    u8 unk1D0[0x1D8 - 0x1D0];
+    s32 unk1D0;
+    void *unk1D4;                   /* 0x1D4 */
     void (*pageActivated)(View *, void *);  /* 0x1D8 (1.00): called after PageActivate */
     void (*pageClosed)(View *, void *);     /* 0x1DC (1.00): called after PageClose */
     static void Unload(paf::View*, void (*)(char const*));

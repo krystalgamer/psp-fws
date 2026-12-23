@@ -145,7 +145,7 @@ public:
 /* vtable _ZTV19Class_000AFCF0_v300 is data (vptr = label - 8 + 8) */
 class Class_000AFCF0_v300 : public paf::PhWidget {
 public:
-    u8 pad4[0x35C];
+    u8 pad330[0x360 - sizeof(paf::PhWidget)];
     s32 unk360;
     virtual ~Class_000AFCF0_v300();
 };
@@ -310,10 +310,6 @@ public:
 /* vtable _ZTV14Class_000B2040 is data (vptr = label - 8 + 8) */
 class Class_000B2040 : public paf::PhWidget {
 public:
-    u8 pad4[0x1D0];
-    s32 unk1D4;
-    u8 pad1D8[0x14];
-    s32 unk1EC;
     virtual ~Class_000B2040();
 };
 #endif

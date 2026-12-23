@@ -301,7 +301,7 @@ extern "C" void func_0000314C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
+        s32 n = w->unk1DC - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -316,7 +316,7 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
+        s32 n = w->unk1DC - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -331,7 +331,7 @@ extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
+        s32 n = w->unk1DC - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -1419,7 +1419,7 @@ extern "C" void func_0000680C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         D_00061E00->PlaySound((char const *) &D_0005BD48);
         paf::PhWidget *parent = arg0->unk1D0;
         paf::PhWidget *w = (paf::PhWidget *) parent->FindChild((char const *) &D_0005BE3C, 0);
-        if (w != NULL && ((M2C_FIELD(w, u32 *, 0x10) >> 4) & 1)) {
+        if (w != NULL && ((w->unk10 >> 4) & 1)) {
             sceVshCommonGui_ADB52779(0);
             ((paf::PhWidget *) parent->FindChild((char const *) &D_0005BE58, 0))->SetFocus(0, false);
         } else {
@@ -1647,7 +1647,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000717C);
 void func_00007254(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0005BF2C), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) arg0)->unk1D0->paf::PhWidget::FindChild((char const*) (&D_0005BF2C), 0));
     ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((MusicPluginVt *)(*(void **)(temp_v0)))->fn7C)(temp_v0, 0, 0x18, 1);
     ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((MusicPluginVt *)(*(void **)(temp_v0)))->fn7C)(temp_v0, 3, 0x18, 1);
 }
@@ -1770,7 +1770,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000075C0);
 void func_000076D0(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0005BF2C), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) arg0)->unk1D0->paf::PhWidget::FindChild((char const*) (&D_0005BF2C), 0));
     ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((MusicPluginVt *)(*(void **)(temp_v0)))->fn7C)(temp_v0, 0, 0x18, 3);
     ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((MusicPluginVt *)(*(void **)(temp_v0)))->fn7C)(temp_v0, 3, 0x18, 3);
 }

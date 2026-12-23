@@ -142,11 +142,6 @@ public:
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
-#if FW_VERSION != 100
-    u8 unk004[0x1D0 - sizeof(paf::PhWidget)];
-    paf::PhWidget *unk1D0;  /* +0x1D0 */
-    u8 unk1D4[0x330 - 0x1D4];
-#endif
     s32 unk330;             /* +0x330 item count? */
     u8 unk334[0x33C - 0x334];
     s32 unk33C;             /* +0x33C focused item */

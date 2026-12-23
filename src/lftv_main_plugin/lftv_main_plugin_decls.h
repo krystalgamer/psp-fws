@@ -802,10 +802,6 @@ public:
 /* vtable _ZTV14Class_0005C018 is data (vptr = label - 8 + 8) */
 class Class_0005C018 : public paf::PhWidget {
 public:
-    u8 pad4[0x1D0];
-    s32 unk1D4;
-    u8 pad1D8[0x14];
-    s32 unk1EC;
     virtual ~Class_0005C018();
 };
 #endif

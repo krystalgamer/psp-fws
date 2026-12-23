@@ -9129,8 +9129,8 @@ void func_00034938(VideoThumbCtx *arg0) {
         temp_v0_2 = (paf::PhWidget *) temp_v0->FindChild("video_home_menu_plane", 0);
         arg0->plane = temp_v0_2;
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-            M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+            temp_v0_2->unk1FE = 0;
+            temp_v0_2->unk1FF = 0;
             temp_v0_2->UpdateCameras();
         }
     }
@@ -9146,8 +9146,8 @@ void func_00034938(VideoThumbCtx *arg0) {
         temp_v0_2 = (paf::PhWidget *) temp_v0->FindChild("video_home_menu_plane", 0);
         arg0->plane = temp_v0_2;
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-            M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+            temp_v0_2->unk1FD = 0;
+            temp_v0_2->unk1FE = 0;
             temp_v0_2->UpdateCameras();
         }
     }

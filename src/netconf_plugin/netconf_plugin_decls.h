@@ -643,11 +643,6 @@ struct NetconfPage {
 /* a page root widget (PhWidget layout not in paf.h yet; flags at 0x1FE/0x1FF set before UpdateCameras) */
 class NetconfRootWidget : public paf::PhWidget {
 public:
-#if FW_VERSION != 100
-    u8 unk004[0x1FE - sizeof(paf::PhWidget)];
-    u8 unk1FE;
-    u8 unk1FF;
-#endif
 };
 #endif
 
