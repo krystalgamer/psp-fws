@@ -60,7 +60,7 @@ extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
     if (!obj->unk70) {
         if (func_00004B24(obj->player) != -1) {
             if (obj->unk34 != 0 || obj->unk38 != 0 || obj->unk3C != 0) {
-                func_0001A888(obj, arg1[1]);
+                func_0001A888((s32 *)obj, arg1[1]);
             }
             if (obj->text != 0) {
                 Buf16 buf = D_00047DE0;

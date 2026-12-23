@@ -609,8 +609,7 @@ struct PsLL;
 extern "C" s32 func_000265F8(PsLL *, s32);
 extern "C" char *sce_paf_private_strncpy(char *, const char *, s32);
 
-extern "C" s32 func_00025E50(s32 p_) {
-    OswTaskParam *p = (OswTaskParam *) p_;
+extern "C" s32 func_00025E50(OswTaskParam *p) {
     OswTaskObj *obj = new OswTaskObj;
     obj->running = 0;
     obj->f0 = p->arg;

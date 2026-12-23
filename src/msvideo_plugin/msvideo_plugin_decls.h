@@ -1151,21 +1151,11 @@ public:
     volatile s32 e8, eC, e10, e14;
     Class_000644E8 m18;
     Cp_paf() {}
-    Cp_paf(void *b, u32 n, s32 sz) {
-        char *c = (char *)b;
-        base = c;
-        char **arr = (char **) sce_paf_private_malloc(n * 4);
-        p = arr;
-        for (u32 i = 0; i < n; i++) { arr[i] = c; c += sz; }
-        e8 = 0;
-        eC = n;
-        e14 = sz;
-    }
     Cp_paf(char *b, u32 n, s32 sz) {
-        base = b;
+        char *cur = b;
+        base = cur;
         char **arr = (char **) sce_paf_private_malloc(n * 4);
         p = arr;
-        char *cur = b;
         for (u32 i = 0; i < n; i++) { arr[i] = cur; cur += sz; }
         e8 = 0;
         eC = n;
@@ -6830,7 +6820,7 @@ s32 func_00016774(struct Unk_func_00016774_0 *arg0, s32 *arg1);
 s32 func_000167B4(void);
 s32 func_000167BC(void);
 #if FW_VERSION == 100
-s32 func_000167C4(s32, s32, s32);
+s32 func_000167C4(struct Q1FF50 *self, s32, s32);
 #else
 M2C_UNK func_000167C4(s32);
 #endif
@@ -6842,7 +6832,7 @@ M2C_UNK func_00016880(s32);
 #endif
 s32 func_000168F4(void);
 #if FW_VERSION == 100
-s32 func_000168FC(s32, s32, s32);
+s32 func_000168FC(struct Q1FF50 *self, s32, s32);
 #else
 M2C_UNK func_000168FC(s32);
 #endif
@@ -7100,7 +7090,7 @@ void func_0001A3A0(struct S1A3A0 *obj);
 void func_0001A454(struct S1A454 *obj);
 void func_0001A504(struct Unk_func_0001A504_0 *arg0);
 #if FW_VERSION == 100
-void func_0001A888(void *a0, u32 a1);
+void func_0001A888(s32 *a0, u32 a1);
 #else
 void func_0001A888(void *, s32);
 #endif

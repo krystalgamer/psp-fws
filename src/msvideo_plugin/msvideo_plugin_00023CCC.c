@@ -139,7 +139,7 @@ public:
     MsvQueue q;
 };
 
-extern "C" s32 func_0002487C(MsvPlayer *, s32);
+extern "C" s32 func_0002487C(MsvPlayer *, MsvItem *);
 
 extern "C" void func_00023CE0(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem *item) {
     switch (cmd) {
@@ -199,7 +199,7 @@ extern "C" void func_00023CE0(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
                 if (n == 0) {
                     break;
                 }
-                func_0002487C(self, n);
+                func_0002487C(self, (MsvItem *)n);
                 if (self->m50 == 0) {
                     self->Start(0);
                 }
@@ -239,7 +239,7 @@ extern "C" void func_00023CE0(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
             if (self->m70 > 0) {
                 s32 n = self->Next();
                 if (n != 0) {
-                    func_0002487C(self, n);
+                    func_0002487C(self, (MsvItem *)n);
                     if (self->m50 == 0) {
                         self->Start(0);
                     }
@@ -356,7 +356,7 @@ s32 func_00024324(MsvWorkerC *arg0, s32 arg1) {
 
 extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
 extern "C" s32 sceMpegAvcDecodeDetail2(s32, s32 *);
-extern "C" s32 func_0002487C(MsvPlayer *, s32);
+extern "C" s32 func_0002487C(MsvPlayer *, MsvItem *);
 
 extern "C" s32 func_00024350(MsvPlayer *self, MsvInfo *info) {
     s32 detail;
@@ -385,7 +385,7 @@ extern "C" s32 func_00024350(MsvPlayer *self, MsvInfo *info) {
         if (next == 0) {
             return -1;
         }
-        func_0002487C(self, next);
+        func_0002487C(self, (MsvItem *)next);
         if (self->m50 == 0) {
             self->Start(0);
         }
@@ -416,8 +416,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024810);
 
 extern "C" void func_000247F4(u8 *a0, s32);
 
-extern "C" s32 func_0002487C(MsvPlayer *self, s32 arg) {
-    MsvItem *item = (MsvItem *)arg;
+extern "C" s32 func_0002487C(MsvPlayer *self, MsvItem *item) {
     s32 ret = 1;
     if (self->b64) {
         if (self->m60 < self->m78) {
@@ -428,7 +427,7 @@ extern "C" s32 func_0002487C(MsvPlayer *self, s32 arg) {
         } else {
             MsvQueue *q = &self->q;
             q->mtx.Lock();
-            q->Remove(arg);
+            q->Remove((s32)item);
             q->mtx.Unlock();
             self->m60 -= self->m78;
             ret = 0;
@@ -447,7 +446,7 @@ extern "C" s32 func_0002487C(MsvPlayer *self, s32 arg) {
             self->m68 -= self->m78;
         }
     }
-    func_000247F4((u8 *)self + 0x160, arg);
+    func_000247F4((u8 *)self + 0x160, (s32)item);
     return ret;
 }
 #endif

@@ -1347,7 +1347,9 @@ struct B2AC40;
 
 extern "C" {
 s32 func_0002AC40(A2AC40 *, B2AC40 *, s32);
-s32 func_00036294(s32, s32, s32);
+struct Ctx36294;
+struct Trk36294;
+s32 func_00036294(Ctx36294 *, Trk36294 *, s32);
 s32 func_000368D4(s32, s32, s32, s32, s32 *, s32 *);
 }
 
@@ -1388,7 +1390,7 @@ extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
         case 0:
             break;
         case 2:
-            if (func_00036294((s32)&s18, (s32)&s48, (s32)info[2]) != 0) {
+            if (func_00036294((Ctx36294 *)&s18, (Trk36294 *)&s48, (s32)info[2]) != 0) {
                 return 1;
             }
             break;
@@ -1447,7 +1449,7 @@ extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
         case 2:
             s48.w[11] = 1;
             s30.w[9] = 1;
-            if (func_00036294((s32)&s18, (s32)&s48, (s32)info[2]) != 0) {
+            if (func_00036294((Ctx36294 *)&s18, (Trk36294 *)&s48, (s32)info[2]) != 0) {
                 return 1;
             }
             break;
@@ -1937,9 +1939,7 @@ struct Trk36294 {
     u16 f34;
 };
 
-extern "C" s32 func_00036294(s32 a0, s32 a1, s32 a2) {
-    Ctx36294 *arg0 = (Ctx36294 *)a0;
-    Trk36294 *arg1 = (Trk36294 *)a1;
+extern "C" s32 func_00036294(Ctx36294 *arg0, Trk36294 *arg1, s32 a2) {
     u32 info[12];
     u32 delta;
     u32 sample;
@@ -1988,13 +1988,13 @@ extern "C" s32 func_00036294(s32 a0, s32 a1, s32 a2) {
             if (saved_f14 >= sync_sample) {
                 if (sample == arg1->f8) {
                     arg1->f30 = 1;
-                    func_00036254(a0, a1, a2);
+                    func_00036254((s32)arg0, (s32)arg1, a2);
                     return 0;
                 }
                 ret = func_00036E44((s32)arg1->f4, sample, 1, &sync_sample, &sync_off);
                 if (ret == 0x2008) {
                     arg1->f30 = 1;
-                    func_00036254(a0, a1, a2);
+                    func_00036254((s32)arg0, (s32)arg1, a2);
                     return 0;
                 }
                 if (ret != 0) {
@@ -2011,7 +2011,7 @@ extern "C" s32 func_00036294(s32 a0, s32 a1, s32 a2) {
         arg1->f24 = cur_ts;
         arg1->f34--;
     } else {
-        func_00036254(a0, a1, a2);
+        func_00036254((s32)arg0, (s32)arg1, a2);
         if (arg1->f30 == 0 && arg1->f1C <= arg1->f20) {
             arg1->f34--;
         }
@@ -2280,10 +2280,7 @@ struct Trk36BD4 {
     u32 f18;
 };
 
-extern "C" s32 func_00036BD4(s32 a0, s32 a1, s32 *outp) {
-    Ctx36BD4 *arg0 = (Ctx36BD4 *)a0;
-    Trk36BD4 *arg1 = (Trk36BD4 *)a1;
-    long *out = (long *)outp;
+extern "C" s32 func_00036BD4(Ctx36BD4 *arg0, Trk36BD4 *arg1, long *out) {
     u32 info[12];
     u32 delta;
     u32 sample;

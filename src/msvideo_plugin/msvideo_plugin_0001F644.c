@@ -729,7 +729,7 @@ struct Obj_21024 {
 };
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
-extern "C" void func_000213E4(void *, void *);
+extern "C" void func_000213E4(struct Obj_213E4 *, struct Arg_213E4 *);
 extern "C" void func_000212D0(Obj_21024 *self, Arg_212D0 *arg);
 
 extern "C" void func_00020E74(Obj_21024 *self) {
@@ -754,7 +754,7 @@ extern "C" void func_00020E74(Obj_21024 *self) {
                 }
                 func_000212D0(self, (Arg_212D0 *)ent);
             } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
-                func_000213E4(self, ent);
+                func_000213E4((Obj_213E4 *)self, (Arg_213E4 *)ent);
             }
         }
         i++;
@@ -779,7 +779,7 @@ extern "C" void func_00021024(Obj_21024 *self) {
             if (ent->f10 >= st->f1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
-                        func_000213E4(self, ent);
+                        func_000213E4((Obj_213E4 *)self, (Arg_213E4 *)ent);
                     }
                 } else {
                     self->fE0 = i;
@@ -898,9 +898,7 @@ struct Out_213E4 {
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 
-extern "C" void func_000213E4(void *self_, void *arg_) {
-    Obj_213E4 *self = (Obj_213E4 *)self_;
-    Arg_213E4 *arg = (Arg_213E4 *)arg_;
+extern "C" void func_000213E4(Obj_213E4 *self, Arg_213E4 *arg) {
     Cb_213E4 *cb = &self->f54[2];
     if (cb->fn == 0) {
         return;

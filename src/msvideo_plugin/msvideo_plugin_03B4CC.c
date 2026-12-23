@@ -2180,7 +2180,7 @@ void func_0003F4DC(struct Unk_func_0003F4DC_0 *arg0, s32 arg1) {
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" void func_0003F74C(s32 *, s32);
+extern "C" void func_0003F74C(struct O3F74C *, s32);
 extern "C" void func_0003F55C(s32 *o, s32 c) {
     if (o[0] != 0) {
         u32 i = 0;
@@ -2189,7 +2189,7 @@ extern "C" void func_0003F55C(s32 *o, s32 c) {
         func_0003F614((Unk_func_0003F614_0 *)(o + 2), c);
         if (o[0x34 / 4] != 0) {
             do {
-                if (func_00040020(o, i) != 0) func_0003F74C(func_00040020(o, i), c);
+                if (func_00040020(o, i) != 0) func_0003F74C((O3F74C *)func_00040020(o, i), c);
                 i++;
             } while (i < (u32)o[0x34 / 4]);
         }
@@ -2263,8 +2263,7 @@ void func_0003F614(struct Unk_func_0003F614_0 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 extern "C" s32 func_00040068(void *, u32, s32 *);
 struct O3F74C { s32 f0; u8 pad4[6]; u8 bA; u8 bB; u32 nC; s32 w10; s32 w14; };
-extern "C" void func_0003F74C(s32 *a0, s32 a1) {
-    O3F74C *o = (O3F74C *)a0;
+extern "C" void func_0003F74C(O3F74C *o, s32 a1) {
     s32 ctx = a1;
     s32 v[4];
     u32 i;

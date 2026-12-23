@@ -1413,8 +1413,7 @@ extern "C" void func_0000464C(struct Obj464C *obj) {
     }
 }
 
-extern "C" s32 func_00004720(s32 self_, s32 a1, s32 a2) {
-    Obj464C *self = (Obj464C *)self_;
+extern "C" s32 func_00004720(Obj464C *self, s32 a1, s32 a2) {
     s32 r = -1;
     if (self->p8 != 0) {
         r = self->p8->v10(0, a1, 0, 2, self->param454);
