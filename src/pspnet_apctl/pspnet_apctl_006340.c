@@ -747,16 +747,16 @@ s8 *func_00006FC8(void *pkt, s32 len, s8 tag)
     u32 overload = 0;
     s8 *ret;
 
-    ret = (s8 *)func_00007244(pkt, (void *)len, tag, 0, &overload);
+    ret = func_00007244(pkt, len, tag, OVERLOAD_NONE, &overload);
     if (ret != NULL)
         return ret;
     if (overload & 1) {
-        ret = (s8 *)func_00007244(pkt, (void *)len, tag, 1, NULL);
+        ret = func_00007244(pkt, len, tag, OVERLOAD_FILE, NULL);
         if (ret != NULL)
             return ret;
     }
     if (overload & 2) {
-        ret = (s8 *)func_00007244(pkt, (void *)len, tag, 2, NULL);
+        ret = func_00007244(pkt, len, tag, OVERLOAD_SNAME, NULL);
         if (ret != NULL)
             return ret;
     }
@@ -803,7 +803,64 @@ void func_000070C0(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000070E8);
 
+#if FW_VERSION < 150
+/* the first option of the given kind in one option area, or NULL */
+s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload)
+{
+    SceNetBootp *bp = pkt;
+    s32 optSize;
+    s8 *opt;
+    s32 i;
+
+    switch (area) {
+    case OVERLOAD_NONE:
+        opt = (s8 *)&bp->options[4];
+        optSize = len - 0xF0;
+        break;
+    case OVERLOAD_FILE:
+        opt = (s8 *)bp->file;
+        optSize = sizeof(bp->file);
+        break;
+    case OVERLOAD_SNAME:
+        opt = (s8 *)bp->sname;
+        optSize = sizeof(bp->sname);
+        break;
+    default:
+        return NULL;
+    }
+    for (i = 0; i < optSize; i++) {
+        if (opt[i] == tag)
+            return &opt[i];
+        if (opt[i] == -1)
+            return NULL;
+        if (opt[i] == 0)
+            continue;
+        if (opt[i] == 52 && area == OVERLOAD_NONE) {
+            i += 2;
+            if (i >= optSize)
+                return NULL;
+            switch (opt[i]) {
+            case 1:
+                *overload &= 1;
+                break;
+            case 2:
+                *overload &= 2;
+                break;
+            case 3:
+                *overload = 0;
+                break;
+            }
+        } else {
+            if (i + 1 >= optSize)
+                return NULL;
+            i += (u8)opt[i + 1] + 1;
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007244);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007358);
 

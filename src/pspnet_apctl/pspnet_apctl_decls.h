@@ -409,6 +409,13 @@ typedef struct {
     u8 options[4];              /* 0xEC magic cookie */
 } SceNetBootp;
 
+/* which area of a DHCP message holds the options (devkit 0.6.0 DWARF) */
+enum overload {
+    OVERLOAD_NONE = 0,
+    OVERLOAD_FILE = 1,
+    OVERLOAD_SNAME = 2,
+};
+
 typedef struct {
     u8 hl : 4;
     u8 v : 4;
@@ -976,10 +983,10 @@ s32 func_00006F34(s8 *opt, SceNetDhcpLease *l);
 s8 *func_00006FC8(void *pkt, s32 len, s8 tag);
 void func_0000708C(const u8 *src, u8 *dst, s32 n);
 void func_000070C0(s32 *arg0);
-s32 func_000070E8(void *pkt, s32 len, s32 area, u32 *overload);
-s32 func_00007244(void *pkt, void *arg, s8 tag, s32 area, u32 *overload);
+s32 func_000070E8(void *pkt, s32 len, enum overload area, u32 *overload);
+s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload);
 s32 func_00007324(void);
-s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, s32 area, u32 *overload);
+s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload area, u32 *overload);
 void *func_000073E4(const void *s, int c, int n);
 void *func_0000741C(void *dst, const void *src, s32 n);
 int func_00007490(const void *s1, const void *s2, int n);
