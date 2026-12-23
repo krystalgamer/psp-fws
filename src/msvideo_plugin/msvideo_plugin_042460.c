@@ -3685,10 +3685,8 @@ struct Stream4878C {
     u32 err;
 };
 
-extern "C" s32 func_0004878C(s32 self_in, s32 flags_in, s32 st_in) {
-    Top4878C *self = (Top4878C *) self_in;
+extern "C" s32 func_0004878C(Top4878C *self, s32 flags_in, Stream4878C *st) {
     u32 flags = (u32) flags_in;
-    Stream4878C *st = (Stream4878C *) st_in;
     u32 uuid[4];
     u8 ver;
     u32 rem = func_00018B7C(st->fd);
@@ -4173,8 +4171,7 @@ struct Obj49388 {
     Sub49388 *unk108;
 };
 
-s32 func_00049388(void *a0) {
-    Obj49388 *arg0 = (Obj49388 *)a0;
+s32 func_00049388(Obj49388 *arg0) {
     if (arg0 == 0) {
         return 0x500F;
     }
@@ -6382,7 +6379,7 @@ extern "C" s32 func_0004D44C(Obj4D44C *self, Strm4D44C *stream) {
     if (self->m00 == 0) return 0x2003;
     if (self->m6C == 0 || self->m24 == 0 || self->m90 == 0 || self->mB4 == 0) return 0x2003;
     if (self->sub != NULL) {
-        func_00049388((s32)self);
+        func_00049388((Obj49388 *)self);
     }
     self->sub = (Sub4D44C *)func_00041908(0x40);
     if (self->sub == NULL) return 1;
@@ -6434,8 +6431,7 @@ struct Ob3EB88 {
     u8 pA4[0x10]; s32 sB4; u8 pB8[0xC]; s32 nC4; u8 pC8[0x10]; s32 sD8; u8 pDC[0xC]; s32 nE8;
 };
 
-extern "C" s32 func_0003EB88(void *a0) {
-    Ob3EB88 *o = (Ob3EB88 *)a0;
+extern "C" s32 func_0003EB88(Ob3EB88 *o) {
     s32 t;
     o->total = 8;
     if (o->sD8 != 0) {

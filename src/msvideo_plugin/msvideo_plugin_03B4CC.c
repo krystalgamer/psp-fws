@@ -922,7 +922,7 @@ extern "C" s32 func_0002F7CC(Obj2F7CC *self, s32 *arr, MoofBox **outMoof) {
             moof->trafs[idx] = traf;
         }
     }
-    func_0003FBA8(moof);
+    func_0003FBA8((N3FBA8 *)moof);
     moof->parent = self;
     r = 0;
 done:
@@ -2362,7 +2362,7 @@ extern "C" s32 func_00032474(Obj32474 *self) {
             Sub32474 *a = (Sub32474 *) func_00042278((s32) self, i);
             Sub32474 *b = (Sub32474 *) func_00042278((s32) self, i);
             if (a->f284 != (void *) b->f178) {
-                func_0005D964((s32 *) ((Sub32474 *) func_00042278((s32) self, i))->f284);
+                func_0005D964((O5D964 *) ((Sub32474 *) func_00042278((s32) self, i))->f284);
             }
             ((Sub32474 *) func_00042278((s32) self, i))->f284 = 0;
         }
@@ -2400,8 +2400,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FB3C);
 
 #if FW_VERSION == 100
 struct N3FBA8 { s32 w0; s32 w4; s32 w8; u8 p[0x10]; Unk_func_0003FC30_0 *tab[0x7F]; };
-extern "C" void func_0003FBA8(void *arg) {
-    N3FBA8 *n = (N3FBA8 *)arg;
+extern "C" void func_0003FBA8(N3FBA8 *n) {
     if (n != 0) {
         n->w8 = 0x10;
         n->w0 = 0x18;
@@ -2424,14 +2423,14 @@ void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
 
     arg0->unk0 = 8;
     var_s1 = 0;
-    func_000326E4(&arg0->unk8);
+    func_000326E4((Ob326E4 *)&arg0->unk8);
     arg0->unk0 += arg0->unk8;
     if (arg0->unk34 == 0) {
 
     } else {
         do {
             if (func_00040020(arg0, var_s1) != NULL) {
-                func_0003FDAC(func_00040020(arg0, var_s1));
+                func_0003FDAC((Ob3FDAC *)func_00040020(arg0, var_s1));
                 arg0->unk0 += *func_00040020(arg0, var_s1);
             }
             var_s1 += 1;
@@ -2440,8 +2439,7 @@ void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
 }
 #if FW_VERSION == 100
 struct Ob326E4 { s32 w0; u8 p4[7]; u8 kind; };
-extern "C" void func_000326E4(s32 *a) {
-    Ob326E4 *o = (Ob326E4 *)a;
+extern "C" void func_000326E4(Ob326E4 *o) {
     o->w0 = 0x10;
     if (func_00043614(o->kind, 0) != 0) o->w0 += 8;
     if (func_00043614(o->kind, 1) != 0) o->w0 += 4;
@@ -2467,7 +2465,7 @@ void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
     } else {
         do {
             if (func_00040020(arg0, var_s1) != NULL) {
-                func_0003FDAC(func_00040020(arg0, var_s1));
+                func_0003FDAC((Ob3FDAC *)func_00040020(arg0, var_s1));
                 arg0->unk0 = (s32) (arg0->unk0 + *func_00040020(arg0, var_s1));
             }
             var_s1 += 1;
@@ -2498,8 +2496,7 @@ void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0) {
 #if FW_VERSION < 280
 #if FW_VERSION == 100
 struct Ob3FDAC { s32 w0; u8 p4[6]; u8 kA; u8 kB; s32 wC; u8 p10[0xC]; s32 w1C; };
-extern "C" void func_0003FDAC(s32 *a) {
-    Ob3FDAC *o = (Ob3FDAC *)a;
+extern "C" void func_0003FDAC(Ob3FDAC *o) {
     s32 n = 0;
     o->w0 = 0x10;
     if (func_00043614(o->kB, 0) != 0) o->w0 += 4;
@@ -3464,7 +3461,7 @@ s32 func_00040EA8(s32 *arg0, s32 *arg1) {
 
     var_v1 = 0x500F;
     if (arg0 != NULL) {
-        func_0003FBA8(arg0);
+        func_0003FBA8((N3FBA8 *)arg0);
         var_v1 = 0;
         *arg1 = *arg0;
     }
@@ -3720,7 +3717,7 @@ s32 func_00041C80(s32 arg0, s32 arg1, VideoStateObj *arg2) {
     s32 var_s2;
 
     arg2->unk10 = 0;
-    var_s2 = func_0004878C(arg0, arg1, (s32) arg2);
+    var_s2 = func_0004878C((Top4878C *)arg0, arg1, (Stream4878C *)arg2);
     if (arg2->unk04 & 0xE0000000) {
         var_s2 = 0x5001;
     }

@@ -1507,7 +1507,7 @@ void func_00016E14(MsvCtrl10 *arg0) {
     if (arg0->active10 == 0) {
 
     } else {
-        func_0001BF00((s32) arg0);
+        func_0001BF00((Page1BF00 *) arg0);
     }
 }
 #endif
@@ -1517,7 +1517,7 @@ void func_0001BED0(struct Unk_func_0001BED0_0 *arg0) {
     if (arg0->unk10 == 0) {
 
     } else {
-        func_0001BF00((s32) arg0);
+        func_0001BF00((Page1BF00 *) arg0);
     }
 }
 #endif
