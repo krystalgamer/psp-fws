@@ -4609,17 +4609,63 @@ public:
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
     s32 unk33C;
-    s32 unk340;
+    float unk340;
     s32 unk344;
     s32 unk348;
     float unk34C;
-    u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
+#if FW_VERSION >= 150
+    u8 unk350_150[0x10];
+#endif
+    float unk350;                               /* 0x350 (1.00) */
+    paf::PhWidget *itemContainer;               /* 0x354 (1.00) */
+    s32 deletingIdx;                            /* 0x358 (1.00) */
+    s32 unk35C;                                 /* 0x35C (1.00) */
+    vec4 unk360;                                /* 0x360 (1.00) */
+    vec4 unk370;                                /* 0x370 (1.00) */
+    void *tex380[4];                            /* 0x380 (1.00) */
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
-    u8 unk394[0x3A9 - 0x394];
-    u8 unk3A9;
-    u8 unk3AA[0x3AC - 0x3AA];
+    s32 itemsCount;                             /* 0x394 (1.00) */
+    s32 itemsPad;                               /* 0x398 (1.00) */
+    PafListNode<int> *delItems;                 /* 0x39C (1.00) */
+    s32 delItemsCount;                          /* 0x3A0 (1.00) */
+    s32 delItemsPad;                            /* 0x3A4 (1.00) */
+    u8 unk3A8;                                  /* 0x3A8 (1.00) */
+    u8 unk3A9;                                  /* 0x3A9 (1.00) */
+    u8 unk3AA[2];
     float labelOffset;                          /* 0x3AC (1.00) */
     s32 unk3B0;
+    int HandleKeyEvent(paf::PhEvent *);
+    s32 HandleFocusSwitch(paf::PhEvent *);
+    s32 SetVisibleRange(s32, s32);
+    static void DeleteItemTimerCB(paf::PhXmList *);
+    void ScrollUpAnim(float);
+    void ScrollDownAnim(float);
+    void ShiftWindow(paf::PhEvent *);
+    void RecycleTopItem();
+    void RecycleBottomItem();
+    s32 SetXmTexture(void *, u32);
+    s32 GetXmTexture(void *, u32);
+    s32 ReleaseXmTexture(void *, u32);
+    s32 SetXmStyleBool(u32, bool);
+    s32 SetXmStyleInt(u32, s32);
+    s32 SetXmStyleFloat(u32, float);
+    s32 SetXmStyleVec4(u32, vec4 const &);
+    s32 SetXmItemStyleBool(u32, s32, bool);
+    s32 SetXmItemStyleInt(u32, s32, s32);
+    s32 SetXmItemStyleFloat(u32, s32, float);
+    s32 SetXmItemStyleVec4(u32, s32, s32);
+    void LayoutItems(float);
+    void SetSubLabel(s32, bool, float);
+    void SetIconAlpha(float, float, float);
+    void SetItemsAlpha(float, float, float);
+    void SetItemsColor(vec4 const &, float, float);
+    vec4 GetItemPos(s32);
+    vec4 GetItemSize(s32);
+    s32 MoveItemToBack(s32);
+    s32 MoveItemToFront(s32);
+    s32 MoveItem(s32, s32);
+    s32 SwapItems(s32, s32);
+    s32 DispatchEvent(int, int, paf::PhEvent *);
     paf::PhXmItem *GetItemWidget(int);
     void PlayerStart(float, float, vec4 const&);
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
