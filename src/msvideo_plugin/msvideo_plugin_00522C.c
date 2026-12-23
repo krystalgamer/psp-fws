@@ -7842,6 +7842,7 @@ struct Obj110C8 : public paf::PhWidget {
     u8 pad[0x410 - sizeof(paf::PhWidget)];
     Item110C8 *tab[0xE];
     Sub448_110C8 *f448;
+    void OnPress(s32 idx, void *arg2);
 };
 extern s32 D_000495D4;
 
@@ -7854,7 +7855,8 @@ static inline Item110C8 *cast_110C8(Item110C8 *it, Item110C8 *&slot) {
     return NULL;
 }
 
-extern "C" void func_000110C8(Obj110C8 *self, s32 idx, void *arg2) {
+void Obj110C8::OnPress(s32 idx, void *arg2) {
+    Obj110C8 *self = this;
     if ((u32) idx >= 0xE) {
         return;
     }
@@ -9888,6 +9890,7 @@ struct PlayObj10E3C {
     volatile s32 f7B8;
     u8 pad7BC[0x58];
     u8 f814;
+    s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
 };
 extern "C" s32 func_00012994(s32);
 extern "C" s32 func_00020064(s32, s32);
@@ -9897,7 +9900,8 @@ extern "C" s32 func_0002715C(s32, s32);
 extern "C" void func_00027090(void *, s32);
 extern "C" void func_000228E0(void *, s32);
 
-extern "C" s32 func_00010E3C(PlayObj10E3C *self, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+s32 PlayObj10E3C::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
     if (title == 0) {
         return 1;
     }

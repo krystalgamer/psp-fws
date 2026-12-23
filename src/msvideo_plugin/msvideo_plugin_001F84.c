@@ -829,6 +829,7 @@ struct Obj464C {
     s32 w450;
     Param464C param454;
     s32 w47C;
+    s32 SeekTo(s32 a1, s32 a2);
 };
 
 extern "C" void func_00003798(Obj464C *self) {
@@ -1413,7 +1414,8 @@ extern "C" void func_0000464C(struct Obj464C *obj) {
     }
 }
 
-extern "C" s32 func_00004720(Obj464C *self, s32 a1, s32 a2) {
+s32 Obj464C::SeekTo(s32 a1, s32 a2) {
+    Obj464C *self = this;
     s32 r = -1;
     if (self->p8 != 0) {
         r = self->p8->v10(0, a1, 0, 2, self->param454);
