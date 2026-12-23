@@ -671,7 +671,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001250C);
 void func_000126C0(void *arg0, s32 arg1) {
     Elem20 t;
     func_00012434((SuStateObj *)(&t), arg1, 1);
-    func_00012E6C(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+    func_00012E6C((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000126C0);
@@ -684,7 +684,7 @@ void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00012434((SuStateObj *)(&t), arg1, 1);
     t.unk8 = arg2;
     ((SuJobCtx *)&t)->unk0C = arg3;
-    func_00012E6C(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+    func_00012E6C((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AC34);

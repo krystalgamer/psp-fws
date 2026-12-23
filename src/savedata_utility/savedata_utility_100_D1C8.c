@@ -455,7 +455,7 @@ s32 func_000090CC(SuStateObj *arg0, s32 idx, s32 n) {
 s32 func_0000912C(const char *a, const char *b) {
     s32 r;
 
-    if ((r = func_000091D4(a + 0x20, b + 0x20)) != 0) {
+    if ((r = func_000091D4((const u16 *)(a + 0x20), (const u16 *)(b + 0x20))) != 0) {
         return r;
     }
     return func_00009188(a, b);
@@ -481,10 +481,8 @@ s32 func_00009188(const char *a, const char *b) {
     return 0;
 }
 
-s32 func_000091D4(const char *a0, const char *b0)
+s32 func_000091D4(const u16 *p, const u16 *q)
 {
-    const u16 *p = (const u16 *) a0;
-    const u16 *q = (const u16 *) b0;
     u32 a;
     u32 b;
 

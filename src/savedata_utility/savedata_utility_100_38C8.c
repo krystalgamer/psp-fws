@@ -375,7 +375,7 @@ extern "C" void func_00003DF0(SuPageCtx *obj) {
         pg = obj->host->GetView24()->PageRoot(D_0001F5DC);
     if (pg != 0) {
         if (((SdSaveEntry *)x)->state == 3) {
-            func_00004E20(pg, obj);
+            func_00004E20(pg, (Obj4E20 *)obj);
         } else {
             pg->KillTimerCB(0xCA);
             float t = D_0001F650;

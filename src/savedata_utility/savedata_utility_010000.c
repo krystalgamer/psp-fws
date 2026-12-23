@@ -180,8 +180,7 @@ extern const char D_0001FCF0[];
 extern "C" s32 func_000108E8(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 
-extern "C" s32 func_00010654(void *self_p, s32 arg1, s32 arg2) {
-    C10654 *self = (C10654 *)self_p;
+extern "C" s32 func_00010654(C10654 *self, s32 arg1, s32 arg2) {
     self->f04.Assign(D_0001FCF0);
     self->f38 = 0;
     self->f20 = 0;
