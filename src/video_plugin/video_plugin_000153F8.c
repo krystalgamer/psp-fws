@@ -1039,6 +1039,7 @@ struct PageItem1729C {
         if (!unk10) return 0;
         return unk14 ? unk14[0x1FE] : unk10;
     }
+    PageItem1729C *FindNext();
 };
 struct VecIter1729C {
     PageItem1729C **p;
@@ -1086,7 +1087,8 @@ extern "C" s32 func_000171C8(PageItem1729C *obj) {
     return (s32) found;
 }
 
-extern "C" PageItem1729C *func_0001729C(PageItem1729C *self) {
+PageItem1729C *PageItem1729C::FindNext() {
+    PageItem1729C *self = this;
     s32 layer = self->layer;
     VecIter1729C it;
     PageItem1729C *found = 0;
@@ -1271,9 +1273,12 @@ struct Class_00017430 {
     char unk48[4];
     char unk4C[4];
     void *unk50[16];
+    void InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
+    void InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
 };
 
-extern "C" void func_0001773C(Class_00017430 *self, s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+void Class_00017430::InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    Class_00017430 *self = this;
     self->unk0 = arg1;
     sce_paf_private_sprintf(self->unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
     sce_paf_private_sprintf(self->unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
@@ -1297,7 +1302,8 @@ extern "C" void func_0001773C(Class_00017430 *self, s32 arg1, u32 arg2, u32 arg3
     D_00045B84 = (s32) self;
 }
 
-extern "C" void func_00017828(Class_00017430 *self, s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+void Class_00017430::InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    Class_00017430 *self = this;
     self->unk0 = arg1;
     sce_paf_private_sprintf(self->unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
     sce_paf_private_sprintf(self->unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
@@ -1715,8 +1721,10 @@ struct Obj18454 {
     u8 pad0[0x50];
     Cb18454 cb[8];
     void *ud[8];
+    s32 Invoke(s32 idx, s32 arg2);
 };
-extern "C" s32 func_00018454(Obj18454 *self, s32 idx, s32 arg2) {
+s32 Obj18454::Invoke(s32 idx, s32 arg2) {
+    Obj18454 *self = this;
     switch (idx) {
     case 0: if (self->cb[0] != 0) return self->cb[0](idx, self->ud[0], 0); return -1;
     case 1: if (self->cb[1] != 0) return self->cb[1](idx, self->ud[1], 0); return -1;
@@ -1878,6 +1886,8 @@ struct Obj18908 {
     PSJSVal18908 v40;
     PSJSVal18908 v44;
     s32 unk48;
+    void InitC2(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5);
+    void InitC1(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5);
 };
 
 static inline __attribute__((always_inline)) void init_18908(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
@@ -1905,12 +1915,12 @@ static inline __attribute__((always_inline)) void init_18908(Obj18908 *self, u8 
     self->v44.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
 }
 
-extern "C" void func_00018908(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
-    init_18908(self, a1, a2, a3, a4, a5);
+void Obj18908::InitC2(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
+    init_18908(this, a1, a2, a3, a4, a5);
 }
 
-extern "C" void func_00018A64(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
-    init_18908(self, a1, a2, a3, a4, a5);
+void Obj18908::InitC1(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
+    init_18908(this, a1, a2, a3, a4, a5);
 }
 
 s32 func_00018BC0(s32 arg0, s32 arg1) {
@@ -1948,6 +1958,9 @@ struct Obj19200 {
     void *p28;
     void *p2C;
     s32 v30, v34, v38, v3C, v40, v44;
+    s32 GetProp(const s32 *name, void *out);
+    void SetProp(const s32 *name, void *const *val);
+    void DelProp(const s32 *name);
 };
 
 static inline void SetWStr18C14(void *out, PSJSContext *ctx, const unsigned short *w) {
@@ -1955,7 +1968,8 @@ static inline void SetWStr18C14(void *out, PSJSContext *ctx, const unsigned shor
     (*(PSJSValue *)(out) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*ctx, s)));
 }
 
-extern "C" s32 func_00018C14(Obj19200 *self, const s32 *name, void *out) {
+s32 Obj19200::GetProp(const s32 *name, void *out) {
+    Obj19200 *self = this;
     Names19200 *n = self->names;
     s32 nm = *name;
     if (__builtin_expect(nm == n->w1C, 1)) {
@@ -2042,7 +2056,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
 extern "C" s32 func_0001939C(s32, void *, void *);
 extern "C" s32 func_00019494(s32, void *);
 
-extern "C" void func_00018EA8(Obj19200 *self, const s32 *name, void *const *val) {
+void Obj19200::SetProp(const s32 *name, void *const *val) {
+    Obj19200 *self = this;
     Names19200 *n = self->names;
     s32 id = *name;
     if (id == n->w6C) {
@@ -2103,7 +2118,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00019200(Obj19200 *self, const s32 *name) {
+void Obj19200::DelProp(const s32 *name) {
+    Obj19200 *self = this;
     Names19200 *n = self->names;
     s32 id = *name;
     if (id == n->w6C) {
@@ -3958,6 +3974,7 @@ struct PlayObj1E9DC {
     volatile s32 f7B8;
     u8 pad778[0x58];
     u8 f814;
+    s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
 };
 extern "C" void func_00028C2C(char *a0);
 extern "C" void func_00036328(void *);
@@ -3965,7 +3982,8 @@ extern "C" void func_000372F0(void *, s32);
 extern "C" void func_00037238(void *, s32);
 extern "C" void func_00028D60(void *, s32);
 
-extern "C" s32 func_0001E9DC(PlayObj1E9DC *self, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+s32 PlayObj1E9DC::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj1E9DC *self = this;
     if (title == 0) {
         return 1;
     }
@@ -4143,9 +4161,12 @@ struct ChapterSelf1EDBC {
     volatile s32 f774;
 
     inline bool Get1D0() const { return f1D0 != 0; }
+    s32 PrevChapter();
+    s32 NextChapter();
 };
 
-extern "C" s32 func_0001EDBC(ChapterSelf1EDBC *self) {
+s32 ChapterSelf1EDBC::PrevChapter() {
+    ChapterSelf1EDBC *self = this;
     s32 ret = 0x101;
     ChapterSub1EDBC *sub = &self->f40;
     if (sub->f60 != 3) {
@@ -4192,7 +4213,8 @@ extern "C" s32 func_0001EDBC(ChapterSelf1EDBC *self) {
     return ret;
 }
 
-extern "C" s32 func_0001EF3C(ChapterSelf1EDBC *self) {
+s32 ChapterSelf1EDBC::NextChapter() {
+    ChapterSelf1EDBC *self = this;
     s32 ret = 0x102;
     ChapterSub1EDBC *sub = &self->f40;
     if (sub->f60 != 3) {
@@ -4255,7 +4277,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F088);
 
 #if FW_VERSION == 100
 extern "C" void func_000372F0(void *, s32);
-extern "C" s32 func_0001F0FC(Class_00043250 *self, s32 mode) {
+s32 Class_00043250::Method_1F0FC(s32 mode) {
+    Class_00043250 *self = this;
     Class_00043250_Evt ev;
     switch (mode) {
     case 0:
@@ -4289,7 +4312,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F0FC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001F1F8(Class_00043250 *self, s32 mode) {
+s32 Class_00043250::Method_1F1F8(s32 mode) {
+    Class_00043250 *self = this;
     switch (self->m774) {
     case -3:
     case -2:
@@ -4332,7 +4356,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F1F8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001F2E8(Class_00043250 *self, u8 arg1) {
+s32 Class_00043250::Method_1F2E8(u8 arg1) {
+    Class_00043250 *self = this;
     switch (self->m774) {
     case -3:
     case -2:
@@ -4397,9 +4422,11 @@ struct Obj1F364 {
     V764_1F364 *f764;
     u8 pad768[0x774 - 0x768];
     volatile s32 f774;
+    s32 SetSpeed(s32 mode, s32 speed);
 };
 
-extern "C" s32 func_0001F364(Obj1F364 *self, s32 mode, s32 speed) {
+s32 Obj1F364::SetSpeed(s32 mode, s32 speed) {
+    Obj1F364 *self = this;
     Tbl4 tbl = D_000431E0;
     s32 curMode, curSpeed;
     self->f764->v20(&curMode, &curSpeed);
@@ -4483,7 +4510,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F364);
 #if FW_VERSION == 100
 extern "C" s32 func_000378D4(Class_00043250_Sub *);
 extern "C" s32 func_000378F0(Class_00043250_Sub *);
-extern "C" s32 func_0001F590(Class_00043250 *self, s32 *outA, s32 *outB) {
+s32 Class_00043250::GetPos(s32 *outA, s32 *outB) {
+    Class_00043250 *self = this;
     Tbl4 tbl = D_000431E0;
     if (outA == 0 || outB == 0) return 1;
     Class_00043250_Sub *sub = &self->m40;

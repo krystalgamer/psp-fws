@@ -1230,6 +1230,10 @@ public:
     virtual void v45();
     virtual void v46();
     virtual void v47();
+    s32 Method_1F0FC(s32 mode);
+    s32 Method_1F1F8(s32 mode);
+    s32 Method_1F2E8(u8 arg1);
+    s32 GetPos(s32 *outA, s32 *outB);
 };
 extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
 extern "C" void func_0001DB58(Class_00043250 *, u32);
