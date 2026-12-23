@@ -288,3 +288,6 @@ func_0003797C = _ZN8Obj36F7012Method_3797CEPi;
 func_0003AB08 = _ZN13VideoStateObj12Method_3AB08EPi;
 func_0003ABF0 = _ZN13VideoStateObj12Method_3ABF0EP16StreamInfo_3ABF0;
 func_00009D70 = _ZN16VideoThumbWidget14HandleKeyEventEPN3paf7PhEventE;
+func_0002ACFC = _ZN10PsLL_2ACFC6RemoveEi;
+func_0000B160 = _ZN6O_B16011Method_B160Ei;
+func_00014684 = _ZN10Obj14684_M12Method_14684EPvPf;

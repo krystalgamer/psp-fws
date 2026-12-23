@@ -320,33 +320,32 @@ extern "C" {
 }
 
 void Mp4PlaylistMgr::Method_29768(const char *path) {
-    u8 *b = (u8 *)this;
-    new ((void *)(b + 0x10C)) Class_00043F60();
-    new ((void *)(b + 0x118)) Class_00043F50();
-    new ((void *)(b + 0x124)) Class_00043F40();
-    func_0002E110((VideoStateObj *)(b + 4));
+    new ((void *)&list10C) Class_00043F60();
+    new ((void *)&list118) Class_00043F50();
+    new ((void *)&list124) Class_00043F40();
+    func_0002E110((VideoStateObj *)pad4);
     err = 0;
-    if (__builtin_expect((err = func_0002E144(path, b + 4)) != 0, 0)) {
+    if (__builtin_expect((err = func_0002E144(path, pad4)) != 0, 0)) {
         goto fail;
     }
     if (__builtin_expect((err = Method_29694()) != 0, 0)) {
         goto fail;
     }
-    func_0002E3B8((s32 *)(b + 4), (char *)(b + 0x130));
-    if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
-        sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
+    func_0002E3B8((s32 *)pad4, (char *)((u8 *)this + 0x130));
+    if (sce_paf_private_memcmp((u8 *)this + 0x130, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp((u8 *)this + 0x130, D_00043C04, 4) != 0) {
         err = 3;
         goto fail;
     }
     s32 count;
-    if (__builtin_expect((err = func_0002E3F8((VideoStateObj *)(b + 4), &count)) != 0, 0)) {
+    if (__builtin_expect((err = func_0002E3F8((VideoStateObj *)pad4, &count)) != 0, 0)) {
         goto fail;
     }
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
         func_0002A9DC((IntrusiveListHead *)(p + 0x2F8));
         new ((void *)(p + 0x304)) Class_00043828();
-        if ((err = func_0002E408(b + 4, i, p)) != 0) {
+        if ((err = func_0002E408(pad4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
@@ -360,7 +359,7 @@ void Mp4PlaylistMgr::Method_29768(const char *path) {
             }
             goto fail;
         }
-        func_0002A9F4((PsLL *)(b + 0x118), (s32)p);
+        func_0002A9F4(&list118, (s32)p);
     }
     err = 0;
     return;
@@ -678,14 +677,14 @@ extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
 extern "C" s32 *func_0002A194(s32 a, s32 b) {
     Mp4PlaylistObj *t = (Mp4PlaylistObj *)operator new(0x54);
     func_0002A43C(t, (void *)a, (void *)b);
-    s32 *o = (s32 *)t;
+    Mp4PlaylistObj *o = t;
     if (o == 0) return 0;
-    if (*o != 0) {
+    if (*(s32 *)o != 0) {
         func_0002A108((s32)o);
         operator delete(o);
         o = 0;
     }
-    return o;
+    return (s32 *)o;
 }
 
 s32 func_0002A20C(Mp4PlaylistObj *arg0, u32 arg1) {
@@ -1136,8 +1135,12 @@ void func_0002ACEC(s32 **arg0) {
     *arg0 = &D_00043F30;
 }
 
-extern "C" s32 func_0002ACFC(s32 **l_, s32 i) {
-    PsLL *l = (PsLL *) l_;
+struct PsLL_2ACFC : PsLL {
+    s32 Remove(s32 i);
+};
+
+s32 PsLL_2ACFC::Remove(s32 i) {
+    PsLL *l = this;
     s32 v;
     PsLN *c;
     s32 r;

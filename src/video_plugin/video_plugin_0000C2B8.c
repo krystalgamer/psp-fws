@@ -1680,9 +1680,8 @@ void VideoStateObj::SetVolumeLevel(u32 vol) {
     if (vol >= 3) {
         return;
     }
-    void *core = (void *) unk08;
-    if (__builtin_expect(core != 0, 0)) {
-        s32 r = ((s32 (*)(void *, u32))(*(void ***)core)[0xD4 / 4])(core, vol);
+    if (__builtin_expect(unk08 != 0, 0)) {
+        s32 r = ((s32 (*)(void *, u32))(*(void ***)unk08)[0xD4 / 4])((void *) unk08, vol);
         if (r != 0) {
             sce_paf_private_printf(D_00041928, D_00041940, 0x6FF);
             sce_paf_private_printf("VideoCore::setVolumeLevel() returns error(%08x)\n", r);

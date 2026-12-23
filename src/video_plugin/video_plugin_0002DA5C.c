@@ -1267,14 +1267,13 @@ extern "C" {
 }
 
 void VideoStateObj::Method_301A4(vec4 *v) {
-    u8 *b = (u8 *) this;
-    *(vec4 *)(b + 0x20) = *v;
+    *(vec4 *)((u8 *) this + 0x20) = *v;
     bool full = (v->x == 480.0f && v->y == 272.0f);
-    b[0x412] = full;
-    paf::PhHandler *h = *(paf::PhHandler **)(b + 4);
+    ((u8 *) this)[0x412] = full;
+    paf::PhHandler *h = *(paf::PhHandler **)((u8 *) this + 4);
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (b[0x412] != 0);
+        ev.unkC = (((u8 *) this)[0x412] != 0);
         h->DoCallBack(0x80005, &ev);
     }
     func_00030E7C(this);
@@ -2046,16 +2045,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
 void VideoStateObj::Method_31740() {
-    u8 *b = (u8 *) this;
-    void *scene = *(void **)(*(u8 **)(b + 4) + 0x1D0);
+    void *scene = *(void **)(*(u8 **)((u8 *) this + 4) + 0x1D0);
     u8 *cam = (u8 *)((paf::PhScene *)scene)->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
     if (surf.ptr != 0) {
-        paf::Surface *dst = *(paf::Surface **)(b + 0x424);
+        paf::Surface *dst = *(paf::Surface **)((u8 *) this + 0x424);
         if (__builtin_expect(dst != 0, 0)) {
             s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, surf, page);
-            b[0x428] = 1;
+            ((u8 *) this)[0x428] = 1;
         }
     }
 }

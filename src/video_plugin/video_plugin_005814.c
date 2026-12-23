@@ -1951,10 +1951,16 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
 
 extern const float D_000418F0;
 extern "C" s32 func_0000B78C(s32);
-struct O_B160 { u8 pad0[0x14]; paf::PhWidget *w; u8 pad18[8]; s32 k20; };
+struct O_B160 {
+    u8 pad0[0x14];
+    paf::PhWidget *w;
+    u8 pad18[8];
+    s32 k20;
+    s32 Method_B160(s32 id);
+};
 
-extern "C" s32 func_0000B160(s32 oo, s32 id) {
-    O_B160 *o = (O_B160 *)oo;
+s32 O_B160::Method_B160(s32 id) {
+    O_B160 *o = this;
     if (id == -1) {
         if (o->k20 != 0) {
             s32 r = func_0000E84C(o->k20);
@@ -1966,7 +1972,7 @@ extern "C" s32 func_0000B160(s32 oo, s32 id) {
         }
     }
     if (o->w != 0) {
-        if (func_0000B78C(oo) == 0 || id != 0) {
+        if (func_0000B78C((s32) o) == 0 || id != 0) {
             ((paf::PhHandler *)o->w)->KillTimerCB(0x3000003);
         } else {
             paf::PhWidget *w = o->w;
@@ -1974,7 +1980,7 @@ extern "C" s32 func_0000B160(s32 oo, s32 id) {
             w->SetTimeout(0x3000003, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B54C, 0);
         }
     }
-    if (id != -1) func_0000B514((VideoStateObj *)oo, id);
+    if (id != -1) func_0000B514((VideoStateObj *)o, id);
 }
 
 void func_0000B240(s32 arg0) {
