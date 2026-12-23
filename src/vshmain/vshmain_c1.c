@@ -82,7 +82,7 @@ void func_00005ED8(paf::PhHandler *arg0) {
             if (D_0003089C->unk55 == 0) {
 
             } else {
-                func_0000A0A8((s32) D_0003089C);
+                func_0000A0A8((MgrA0A8 *) D_0003089C);
                 arg0->paf::PhHandler::KillTimerCB(0x76);
             }
         }
@@ -840,13 +840,13 @@ void func_0000775C(paf::PhEvent *ev) {
         case 1:
             break;
         case 2:
-            func_0000C7D8(D_0003089C, 4, 0);
+            func_0000C7D8((MgrC7D8 *)D_0003089C, 4, 0);
             break;
         case 4:
-            func_0000C7D8(D_0003089C, 8, 0);
+            func_0000C7D8((MgrC7D8 *)D_0003089C, 8, 0);
             break;
         case 8:
-            func_0000C7D8(D_0003089C, 6, 0);
+            func_0000C7D8((MgrC7D8 *)D_0003089C, 6, 0);
             break;
         case 3:
         case 5:
@@ -1382,13 +1382,13 @@ void func_00008D2C(s32 kind, s32 arg) {
     case 0:
         break;
     case 1:
-        func_0000C7D8(D_0003089C, 0, arg);
+        func_0000C7D8((MgrC7D8 *)D_0003089C, 0, arg);
         break;
     case 2:
-        func_0000C7D8(D_0003089C, 7, arg);
+        func_0000C7D8((MgrC7D8 *)D_0003089C, 7, arg);
         break;
     case 3:
-        func_0000C7D8(D_0003089C, 3, arg);
+        func_0000C7D8((MgrC7D8 *)D_0003089C, 3, arg);
         break;
     case 4:
         break;

@@ -367,8 +367,7 @@ void func_000109A8(s32, s32) {
     delete img;
 }
 
-s32 func_00010CE8(s32 a, s32) {
-    VshJob *job = (VshJob *) a;
+s32 func_00010CE8(VshJob *job, s32) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_0002AEE8, 0, (paf::ImageFormat) 0, 0, 0);
     }
@@ -419,8 +418,7 @@ s32 func_00010CE8(s32 a, s32) {
     return 0;
 }
 
-void func_00010EDC(s32, s32 b, s32, s32 err) {
-    VshJob *job = (VshJob *) b;
+void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     paf::Image *img = (paf::Image *) job->a;
     VmSurfPtr surf(0);
     float w, h;

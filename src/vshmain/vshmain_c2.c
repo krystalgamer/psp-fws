@@ -170,40 +170,39 @@ struct MgrA0A8 {
     s32 unkC8;
     s32 unkCC;
 };
-void func_0000A0A8(Unk_D_0003089C *m_) {
-    MgrA0A8 *m = (MgrA0A8 *)m_;
+void func_0000A0A8(MgrA0A8 *m) {
     s32 col;
     s32 item;
     if (m->unkC4 != 0) {
         col = m->unkC8;
-        item = func_00016208(m_, m->unkCC, col);
+        item = func_00016208((Unk_D_0003089C *)m, m->unkCC, col);
         if (item == -0x3F2) {
-            item = func_0000A620(m_, 0xB);
+            item = func_0000A620((Unk_D_0003089C *)m, 0xB);
             col = 4;
         }
     } else if (m->unk90 & 0x100) {
-        item = func_0000A620(m_, 8);
+        item = func_0000A620((Unk_D_0003089C *)m, 8);
         col = 4;
     } else if (m->unk90 & 0x400) {
-        item = func_0000A620(m_, 4);
+        item = func_0000A620((Unk_D_0003089C *)m, 4);
         col = 3;
     } else if (m->unk90 & 0x200) {
-        item = func_0000A620(m_, 1);
+        item = func_0000A620((Unk_D_0003089C *)m, 1);
         col = 2;
     } else {
-        item = func_0000A620(m_, 0xB);
+        item = func_0000A620((Unk_D_0003089C *)m, 0xB);
         col = 4;
     }
     m->xmbar->Redraw(col, item);
     ((XmBarA0A8 *)m->xmbar)->vfuncB8(0, 0);
     if (m->unkC4 != 0) {
-        if (func_00015B4C(m_) != 0) {
+        if (func_00015B4C((Unk_D_0003089C *)m) != 0) {
             m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
         }
     } else if (m->unk90 & 0x400) {
     } else if (m->unk90 & 0x200) {
     } else {
-        if (func_00015B4C(m_) != 0) {
+        if (func_00015B4C((Unk_D_0003089C *)m) != 0) {
             m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
         }
     }
@@ -698,7 +697,7 @@ void func_0000B47C(Unk_D_0003089C *m) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, struct MgrBEB0 *);
 extern "C" s32 func_0000D60C(void);
 extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 void func_0000B560(Unk_D_0003089C *m) {
@@ -822,10 +821,9 @@ struct MgrBEB0 {
     u8 padC0[0x14];
     VList lists[5];
 };
-extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m_) {
-    MgrBEB0 *m = (MgrBEB0 *)m_;
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, MgrBEB0 *m) {
     VListIter it(0);
-    m->xmbar->DeleteItem(1, func_00016208(m_, 0xA, 1), 0.0f);
+    m->xmbar->DeleteItem(1, func_00016208((Unk_D_0003089C *)m, 0xA, 1), 0.0f);
     it = m->lists[1].begin();
     while (it != m->lists[1].end()) {
         if (*(s32 *)(*it) == 0xA) {
@@ -834,7 +832,7 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
         }
         it++;
     }
-    m->xmbar->DeleteItem(2, func_00016208(m_, 0xC, 2), 0.0f);
+    m->xmbar->DeleteItem(2, func_00016208((Unk_D_0003089C *)m, 0xC, 2), 0.0f);
     it = m->lists[2].begin();
     while (it != m->lists[2].end()) {
         if (*(s32 *)(*it) == 0xC) {
@@ -843,7 +841,7 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
         }
         it++;
     }
-    m->xmbar->DeleteItem(3, func_00016208(m_, 0xF, 3), 0.0f);
+    m->xmbar->DeleteItem(3, func_00016208((Unk_D_0003089C *)m, 0xF, 3), 0.0f);
     it = m->lists[3].begin();
     while (it != m->lists[3].end()) {
         if (*(s32 *)(*it) == 0xF) {
@@ -852,7 +850,7 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
         }
         it++;
     }
-    m->xmbar->DeleteItem(4, func_00016208(m_, 0x13, 4), 0.0f);
+    m->xmbar->DeleteItem(4, func_00016208((Unk_D_0003089C *)m, 0x13, 4), 0.0f);
     it = m->lists[4].begin();
     while (it != m->lists[4].end()) {
         if (*(s32 *)(*it) == 0x13) {
@@ -893,12 +891,12 @@ struct XmBarC128 {
 };
 extern char D_0002A688[];
 extern char D_0002A694[];
-void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, void *item_) {
+void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, BarItemC128 *item_) {
     if (m->xmbar == 0) return;
     if (col > m->xmbar->numColumns) return;
     if (idx > xmbar_item_count(m->xmbar, col)) return;
     if (m->view == 0) return;
-    BarItemC128 *item = (BarItemC128 *)item_;
+    BarItemC128 *item = item_;
     if (item_ == 0) {
         VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
         advance_it(it, idx);
@@ -1021,8 +1019,7 @@ struct MgrC7D8 {
     u8 padC0[0x10];
     paf::View *unkD0;
 };
-extern "C" void func_0000C7D8(void *m_, s32 err, s32) {
-    MgrC7D8 *m = (MgrC7D8 *)m_;
+extern "C" void func_0000C7D8(MgrC7D8 *m, s32 err, s32) {
     if (m->unk57 != 0 || m->unk54 == 0) {
         return;
     }
@@ -1044,7 +1041,7 @@ extern "C" void func_0000C7D8(void *m_, s32 err, s32) {
     case 9: name = D_0002A864; break;
     }
     void *w = *(void **)((u8 *)m->xmbar + 0x1D0);
-    sceVshCommonGui_1A6F3382(w, Str_0000F020(scePaf_BB3CBD19(m->unkD0, name.buf, -1)), 2, (void *)func_0000C99C, 0, 0, m_);
+    sceVshCommonGui_1A6F3382(w, Str_0000F020(scePaf_BB3CBD19(m->unkD0, name.buf, -1)), 2, (void *)func_0000C99C, 0, 0, m);
     vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(m->view, D_0002A718, -1));
     vsh::ShowButtonNavigation_Back(true);
 }
@@ -1597,19 +1594,18 @@ struct MgrDDE0 {
     u8 pad38[0x88];
     UnkC0_DDE0 *unkC0;
 };
-extern "C" s32 func_0000DDE0(Unk_D_0003089C *m_, s32 slot, s32 maxSize) {
-    MgrDDE0 *m = (MgrDDE0 *)m_;
+extern "C" s32 func_0000DDE0(MgrDDE0 *m, s32 slot, s32 maxSize) {
     if (m->unk34 == 3) {
         m->unkC0->loaded[slot] = 0;
         return -1;
     }
     Str_00003E3C path;
     switch (slot) {
-    case 0: path = func_0000B058(m_, D_0002AA1C); break;
-    case 1: path = func_0000B058(m_, D_0002AA2C); break;
-    case 2: path = func_0000B058(m_, D_0002AA3C); break;
-    case 4: path = func_0000B058(m_, D_0002AA48); break;
-    case 5: path = func_0000B058(m_, D_0002AA4C); break;
+    case 0: path = func_0000B058((Unk_D_0003089C *)m, D_0002AA1C); break;
+    case 1: path = func_0000B058((Unk_D_0003089C *)m, D_0002AA2C); break;
+    case 2: path = func_0000B058((Unk_D_0003089C *)m, D_0002AA3C); break;
+    case 4: path = func_0000B058((Unk_D_0003089C *)m, D_0002AA48); break;
+    case 5: path = func_0000B058((Unk_D_0003089C *)m, D_0002AA4C); break;
     default: return -1;
     }
     switch (slot) {
@@ -1663,8 +1659,7 @@ struct MgrDFEC {
     u8 pad64[0x5C];
     UnkC0_DFEC *unkC0;
 };
-extern "C" s32 func_0000DFEC(Unk_D_0003089C *m_, s32 slot) {
-    MgrDFEC *m = (MgrDFEC *)m_;
+extern "C" s32 func_0000DFEC(MgrDFEC *m, s32 slot) {
     switch (slot) {
     case 0:
         m->unkC0->surf18 = 0;
