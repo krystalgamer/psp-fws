@@ -1297,13 +1297,12 @@ struct Obj30294 {
     void *f5E8;
 };
 
-extern "C" s32 func_00030294(s32 self_v, s32 surf_v, s32 mode) {
-    Obj30294 *self = (Obj30294 *)self_v;
+extern "C" s32 func_00030294(struct Obj30294 *obj, s32 surf_v, s32 mode) {
     paf::Surface **surf = (paf::Surface **)surf_v;
     if (mode == 0) {
-        func_00004FD4((s32)self->sF0, (s32)*surf);
+        func_00004FD4((s32)obj->sF0, (s32)*surf);
     } else if (mode == 2) {
-        func_00004FD4((s32)self->s424, (s32)*surf);
+        func_00004FD4((s32)obj->s424, (s32)*surf);
         u32 p = (u32)(*surf)->Lock();
         if (p == 0) {
             return 0;
@@ -1311,20 +1310,20 @@ extern "C" s32 func_00030294(s32 self_v, s32 surf_v, s32 mode) {
         if ((p & 0xF) != 0) {
             p = (p - (p & 0xF)) + 0x10;
         }
-        self->f5CC = (void *)p;
+        obj->f5CC = (void *)p;
         p += 0x15900;
-        self->f5D0 = (void *)p;
+        obj->f5D0 = (void *)p;
         p += 0x14A00;
-        self->f5DC = (void *)p;
+        obj->f5DC = (void *)p;
         p += 0xAC80;
-        self->f5E0 = (void *)p;
-        self->f5D4 = self->f5CC;
-        self->f5D8 = self->f5D0;
-        self->f5E4 = self->f5DC;
-        self->f5E8 = self->f5E0;
+        obj->f5E0 = (void *)p;
+        obj->f5D4 = obj->f5CC;
+        obj->f5D8 = obj->f5D0;
+        obj->f5E4 = obj->f5DC;
+        obj->f5E8 = obj->f5E0;
         paf::Surface *s = *surf;
-        self->f5C4 = 1;
-        self->f5C8 = 1;
+        obj->f5C4 = 1;
+        obj->f5C8 = 1;
         s->Unlock();
     }
     return 0;
@@ -1674,42 +1673,41 @@ extern "C" {
     void func_000312EC(void *, s32, s32, s32);
 }
 
-void func_00030BD8(s32 a0, s32 a1_in) {
-    u8 *self = (u8 *)a0;
+void func_00030BD8(u8 *obj, s32 a1_in) {
     u8 a1 = (u8)a1_in;
-    if (self[0x410] != 0) {
-        if (self[0x414] != 0) {
-            func_0002FFE0((s32)self);
+    if (obj[0x410] != 0) {
+        if (obj[0x414] != 0) {
+            func_0002FFE0((s32)obj);
         }
         bool odd = false;
-        for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
-            func_00031094(self, i, odd);
-            if (i == *(s32 *)(self + 0x530) - 1) {
-                func_0003050C((s32 *)self);
+        for (s32 i = 0; i < *(s32 *)(obj + 0x530); i++) {
+            func_00031094(obj, i, odd);
+            if (i == *(s32 *)(obj + 0x530) - 1) {
+                func_0003050C((s32 *)obj);
             }
-            func_000312EC(self, i, a1, odd);
+            func_000312EC(obj, i, a1, odd);
             odd = !odd;
-            if (i == *(s32 *)(self + 0x530) - 1) {
+            if (i == *(s32 *)(obj + 0x530) - 1) {
                 vec4 v;
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-                ((paf::PhSPrim *)(self + 0x280))->Render((const paf::PhWidget *)(*(void **)(self + 4)), *(const vec4 *)(&v));
+                ((paf::PhSPrim *)(obj + 0x280))->Render((const paf::PhWidget *)(*(void **)(obj + 4)), *(const vec4 *)(&v));
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-                ((paf::PhSPrim *)(self + 0x340))->Render((const paf::PhWidget *)(*(void **)(self + 4)), *(const vec4 *)(&v));
+                ((paf::PhSPrim *)(obj + 0x340))->Render((const paf::PhWidget *)(*(void **)(obj + 4)), *(const vec4 *)(&v));
             }
-            if (i == *(s32 *)(self + 0x530) - 1 || (i & 1) != 0) {
-                func_00031804((s32)self);
+            if (i == *(s32 *)(obj + 0x530) - 1 || (i & 1) != 0) {
+                func_00031804((s32)obj);
             }
         }
     } else {
-        for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
-            func_00031094(self, i, 0);
+        for (s32 i = 0; i < *(s32 *)(obj + 0x530); i++) {
+            func_00031094(obj, i, 0);
             if (i == 3) {
-                func_0003050C((s32 *)self);
+                func_0003050C((s32 *)obj);
             }
-            func_000312EC(self, i, 0, 0);
-            func_00031804((s32)self);
+            func_000312EC(obj, i, 0, 0);
+            func_00031804((s32)obj);
         }
-        self[0x414] = 1;
+        obj[0x414] = 1;
     }
 }
 #else
@@ -2072,7 +2070,7 @@ extern const f32 D_000446AC;
 extern const f32 D_000446B0;
 extern const f32 D_000446B4;
 extern const f32 D_000446B8;
-s32 func_00004F5C(void *, void *);
+s32 func_00004F5C(void *, Rc_00005294 *p);
 }
 
 struct RcObj31828 {
@@ -3303,8 +3301,7 @@ extern "C" {
     extern Pair_34080 D_000459A0[9];
 }
 
-extern "C" void func_00034080(s32 a0, s32 a1) {
-    u8 *o = (u8 *) a0;
+extern "C" void func_00034080(u8 *o, s32 a1) {
     paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
     paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
     if (root != 0 && v != 0) {

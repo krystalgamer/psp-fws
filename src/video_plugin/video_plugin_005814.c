@@ -46,21 +46,20 @@ struct Obj5884 {
     u8 b18;
 };
 extern "C" Obj5884 *func_0001729C(void *);
-extern "C" void func_00005884(s32 a0) {
-    Obj5884 *self = (Obj5884 *)a0;
-    if (self->b10 == 0) return;
-    if (((s32 (*)(void *))self->vt[0x10 / 4])(self) == 0) return;
+extern "C" void func_00005884(struct Obj5884 *obj) {
+    if (obj->b10 == 0) return;
+    if (((s32 (*)(void *))obj->vt[0x10 / 4])(obj) == 0) return;
     Obj5884 *next = 0;
-    if (self->view != 0 && self->page != 0) {
-        self->view->PageClose(self->page);
+    if (obj->view != 0 && obj->page != 0) {
+        obj->view->PageClose(obj->page);
     }
-    if (self->b18 != 0) {
-        if (func_000171C8((struct PageItem1729C *)self) == 0) {
-            next = func_0001729C(self);
+    if (obj->b18 != 0) {
+        if (func_000171C8((struct PageItem1729C *)obj) == 0) {
+            next = func_0001729C(obj);
         }
     }
-    self->b10 = 0;
-    self->w14 = 0;
+    obj->b10 = 0;
+    obj->w14 = 0;
     if (next != 0) {
         if (func_000171C8((struct PageItem1729C *)next) == 0) {
             ((void (*)(void *))next->vt[0x14 / 4])(next);
@@ -671,7 +670,7 @@ s32 *func_00008528(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0001830C(s32, s32, s32, s32);
+extern "C" void func_0001830C(VideoCallbackTable *cb, s32, s32, s32);
 extern "C" void func_00018000(s32);
 struct PSJSObj8534 : public PSJSObject {
     u8 pad[0x18 - sizeof(PSJSObject)];
@@ -825,7 +824,7 @@ extern "C" void func_00008A34(char *, s32, s32, u8);
 extern "C" void func_00008B1C(char *, s32, s32, u8);
 extern "C" void func_00008C04(char *, s32, s32, u8);
 extern "C" void func_00008CEC(char *, s32, s32, u8);
-extern "C" void func_00008DD4(void *, s32, s32, u8);
+extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32, s32, u8);
 
 extern "C" s32 func_0000896C(s32 sel, char *o) {
     switch (sel) {
@@ -863,8 +862,7 @@ PS_EXEC_CB(func_00008C04, 0x34)
 PS_EXEC_CB(func_00008CEC, 0x38)
 
 #if FW_VERSION == 100
-extern "C" void func_00008DD4(void *a0, s32 arg1, s32 arg2, u8 arg3) {
-    PSJSObj8534 *arg0 = (PSJSObj8534 *)a0;
+extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     if (arg3 != 0) {
         PSJSValue self(*(PSJSValue *)((char *)arg0->tbl + 0x18));
         PSJSContext &ctx = *arg0->ctx;
@@ -1124,8 +1122,7 @@ void func_000096C0(void *a) { func_000096DC(a); }
 struct PAN96DC { PAN96DC *parent, *left, *right; psjsname_impl *name; PSJSValueImpl *val; };
 struct PAM96DC { PAN96DC *root; s32 count; };
 
-extern "C" void func_000096DC(void *mm) {
-    PAM96DC *m = (PAM96DC *)mm;
+extern "C" void func_000096DC(struct PAM96DC *m) {
     PAN96DC *n = (PAN96DC *)func_000097A4((void **)m);
     while (n != 0) {
         if (n->left != 0) {
@@ -1410,49 +1407,48 @@ struct Obj9EA4 : public paf::PhHandler {
     s32 unk344;
 };
 
-extern "C" void func_00009EA4(void *self_, u32 w_in, u32 h_in, u32 aspect) {
-    Obj9EA4 *self = (Obj9EA4 *)self_;
+extern "C" void func_00009EA4(struct Obj9EA4 *obj, u32 w_in, u32 h_in, u32 aspect) {
     u32 w = 0;
     u32 h = 0;
     switch (aspect) {
         case 3:
             if (h_in == 480 && w_in == 720) {
-                w = 360; h = 270; self->unk344 = 0;
+                w = 360; h = 270; obj->unk344 = 0;
             } else if (h_in == 240 && w_in == 352) {
-                w = 360; h = 270; self->unk344 = 1;
+                w = 360; h = 270; obj->unk344 = 1;
             } else {
-                self->mode = 0;
+                obj->mode = 0;
             }
             break;
         case 5:
             if (__builtin_expect(h_in == 480 && w_in == 720, 1)) {
-                w = 480; h = 270; self->unk344 = 2;
+                w = 480; h = 270; obj->unk344 = 2;
             } else if (h_in == 240 && w_in == 352) {
-                w = 480; h = 270; self->unk344 = 3;
+                w = 480; h = 270; obj->unk344 = 3;
             } else {
-                self->mode = 0;
+                obj->mode = 0;
             }
             break;
         case 7:
             if (h_in == 480 && w_in == 352) {
-                w = 360; h = 270; self->unk344 = 0;
+                w = 360; h = 270; obj->unk344 = 0;
             } else {
-                self->mode = 0;
+                obj->mode = 0;
             }
             break;
         case 9:
             if (h_in == 480 && w_in == 352) {
-                w = 480; h = 270; self->unk344 = 2;
+                w = 480; h = 270; obj->unk344 = 2;
             } else {
-                self->mode = 0;
+                obj->mode = 0;
             }
             break;
         default:
-            self->mode = 0;
+            obj->mode = 0;
             break;
     }
     float vw, vh;
-    switch (self->mode) {
+    switch (obj->mode) {
         case 1:
             vw = (float)(w * 480) / 480.0f;
             vh = (float)(w * 272) / 480.0f;
@@ -1474,15 +1470,15 @@ extern "C" void func_00009EA4(void *self_, u32 w_in, u32 h_in, u32 aspect) {
             vw = 480.0f; vh = 272.0f;
             break;
     }
-    paf::PhCamera *cam = (paf::PhCamera *)self->scene->GetCamera(0);
+    paf::PhCamera *cam = (paf::PhCamera *)obj->scene->GetCamera(0);
     if (__builtin_expect(cam != 0, 1)) {
         cam->SetVirtualScreen(vw, vh, -1.0f);
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         *(s32 *)((u8 *)&ev + 0xC) = (s32)vw;
         *(s32 *)((u8 *)&ev + 0x10) = (s32)vh;
-        self->DoCallBack(0x80004, &ev);
+        obj->DoCallBack(0x80004, &ev);
     }
-    self->flag340 = 0;
+    obj->flag340 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009EA4);
@@ -2065,8 +2061,7 @@ extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
 extern "C" const float D_000418F8;
 extern "C" const float D_000418FC;
 
-extern "C" s32 func_0000B58C(s32 b0, s32 k) {
-    char *self = (char *) b0;
+extern "C" s32 func_0000B58C(char *obj, s32 k) {
     float f = 0.0f;
     int idx;
     switch (k) {
@@ -2086,14 +2081,14 @@ extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     case 13: idx = 0xD; break;
     default: return 0;
     }
-    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
+    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk74;
     if (w == 0) return 1;
     if (idx >= 0) {
-        char *p = self + idx * 4;
+        char *p = obj + idx * 4;
         ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x8C, 0);
-        ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)self)->unk74))->fnA8)((void *)((VideoStateObj *)self)->unk74, p + 0xC4, 3);
-        ((paf::PhWidget *)((VideoStateObj *)self)->unk74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_000418FC));
-        w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
+        ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)obj)->unk74))->fnA8)((void *)((VideoStateObj *)obj)->unk74, p + 0xC4, 3);
+        ((paf::PhWidget *)((VideoStateObj *)obj)->unk74)->SetPos(*(vec4 *) (obj + 0x100) + vec4(f, 0.0f, 0.0f, D_000418FC));
+        w = (paf::PhWidget *)((VideoStateObj *)obj)->unk74;
     }
     ((char *) w)[0x1FE] = 1;
     ((char *) w)[0x1FF] = 1;
@@ -2135,8 +2130,7 @@ void func_0000B73C(void) {
 }
 
 
-extern "C" void func_0000B744(s32 b0) {
-    VideoStateObj *a0 = (VideoStateObj *)b0;
+extern "C" void func_0000B744(struct VideoStateObj *a0) {
     paf::PhWidget *t = (paf::PhWidget *)a0->unk74;
     if (__builtin_expect(t != 0, 0)) {
         t->unk1FE = 0;
@@ -2209,8 +2203,7 @@ void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1) {
 }
 
 
-extern "C" s32 func_0000BDA0(s32 a0_) {
-    char *a0 = (char *)a0_;
+extern "C" s32 func_0000BDA0(char *a0) {
     char *o = *(char **)(a0 + 0x78);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;

@@ -41,22 +41,20 @@ struct Obj201DC {
     VObj201DC *obj768;
 };
 
-extern "C" s32 func_000201DC(s32 self_i, s32 a1, s32 out_i) {
-    Obj201DC *self = (Obj201DC *)self_i;
-    s32 *out = (s32 *)out_i;
+extern "C" s32 func_000201DC(struct Obj201DC *obj, s32 a1, s32 *out) {
     s32 ret = 1;
     if (__builtin_expect(out != 0, 1)) {
-        self->obj768->v5C();
+        obj->obj768->v5C();
         u32 sp0, sp4;
-        ret = self->obj768->v24(a1, &sp0, &sp4);
+        ret = obj->obj768->v24(a1, &sp0, &sp4);
         if (ret != 0) {
             ret = 1;
         } else {
-            s32 n = self->obj768->v38();
+            s32 n = obj->obj768->v38();
             ret = 0x302;
             for (s32 i = n; i > 0; i--) {
                 u32 sp8, spC;
-                ret = self->obj768->v34(i, &sp8, &spC);
+                ret = obj->obj768->v34(i, &sp8, &spC);
                 if (ret != 0) {
                     continue;
                 }
@@ -66,7 +64,7 @@ extern "C" s32 func_000201DC(s32 self_i, s32 a1, s32 out_i) {
                 }
             }
         }
-        self->obj768->v60();
+        obj->obj768->v60();
     }
     return ret;
 }

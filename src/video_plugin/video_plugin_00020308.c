@@ -60,8 +60,7 @@ s32 func_000205D4(s32 a0, void *a1_) {
 
 struct Blk34 { s32 w[13]; };
 
-extern "C" s32 func_00020634(u8 *a, void *b_) {
-    Blk34 *b = (Blk34 *)b_;
+extern "C" s32 func_00020634(u8 *a, struct Blk34 *b) {
     s32 r = 1;
     if (b != 0) {
         *(Blk34 *)(a + 0x7A0) = *b;

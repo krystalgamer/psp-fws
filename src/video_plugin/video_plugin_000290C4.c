@@ -196,7 +196,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
 
 s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 
-extern "C" void func_00029910(s32 *obj, s32 a);
+extern "C" void func_00029910(s32 *obj, const char *path);
 
 extern "C" s32 func_0002951C(s32 a) {
     s32 *t = (s32 *)operator new(0x138);
@@ -368,8 +368,7 @@ fail:
     func_00029BB8((s32)self);
 }
 
-extern "C" void func_00029910(s32 *obj, s32 arg1) {
-    const char *path = (const char *)arg1;
+extern "C" void func_00029910(s32 *obj, const char *path) {
     u8 *b = (u8 *)obj;
     new ((void *)(b + 0x10C)) Class_00043F60();
     new ((void *)(b + 0x118)) Class_00043F50();
@@ -931,8 +930,7 @@ void *func_0002A7C0(void *arg0, s32 arg1) {
     return var_v0;
 }
 
-extern "C" s32 func_0002A810(void *l_, s32 i) {
-    PsLL *l = (PsLL *) l_;
+extern "C" s32 func_0002A810(struct PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     s32 r;
@@ -1081,8 +1079,7 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     return r;
 }
 
-extern "C" s32 func_0002AB98(void *l_, s32 i) {
-    PsLL *l = (PsLL *) l_;
+extern "C" s32 func_0002AB98(struct PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     s32 r;
@@ -1195,8 +1192,7 @@ extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
 
 extern const char D_00043EE4[60] = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
 
-extern "C" s32 func_0002AE50(void *l_, s32 i) {
-    PsLL *l = (PsLL *) l_;
+extern "C" s32 func_0002AE50(struct PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     s32 r;

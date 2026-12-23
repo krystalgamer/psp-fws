@@ -584,8 +584,7 @@ extern "C" void func_000006E0(s32 a, s32 *b) { if (b[7] == 2) { s32 o = D_00045A
 #if FW_VERSION == 100
 struct VO730 { void **vt; paf::View *v4; s32 w8; void *wC; bool b10; u8 p11[7]; u8 b18; u8 p19[7]; s32 w20; };
 
-extern "C" void func_00000730(void *arg) {
-    VO730 *o = (VO730 *)arg;
+extern "C" void func_00000730(struct VO730 *o) {
     s32 s = o->w20;
     if (s == 0) {
         s = 2;
@@ -627,8 +626,7 @@ void func_00000848(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00000854(s32 a0) {
-    PageCtl *o = (PageCtl *)a0;
+extern "C" void func_00000854(PageCtl *o) {
     o->w20 = 0;
     if (!o->opened) {
         if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
@@ -1144,7 +1142,7 @@ struct Evt156C {
 extern "C" s32 func_00010E4C(s32, Evt156C *);
 extern "C" void func_000116B4(void);
 extern "C" void func_00011524(void);
-extern "C" void func_0000DDF8(s32, s32);
+extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32);
 extern "C" void func_000022CC(u8);
 extern "C" void func_00011CA8(void);
 extern "C" s32 func_0000FD34(void);
@@ -1244,7 +1242,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000156C);
 
 #if FW_VERSION < 260
 #if FW_VERSION == 100
-extern "C" s32 func_0000D48C(s32);
+extern "C" s32 func_0000D48C(struct VideoStateObj *obj);
 struct Obj1814 {
     u8 pad0[0x20];
     s32 p20;
@@ -1257,8 +1255,7 @@ struct Obj1814 {
     bool b38;
 };
 struct Ev1814 { u8 pad0[8]; u8 b8; };
-extern "C" void func_00001814(s32 arg0, void *ev_arg) {
-    Ev1814 *ev = (Ev1814 *)ev_arg;
+extern "C" void func_00001814(s32 arg0, struct Ev1814 *ev) {
     Obj1814 *p = (Obj1814 *)D_00045A48;
     if (p == 0 || p->p20 == 0) return;
     if (p->p30 != 0 && ((s32 (*)(s32))func_00010F58)(p->p30) != 0) return;
@@ -1625,7 +1622,7 @@ s32 func_00001F04(s32 arg0) {
 extern u8 D_00045A20;
 extern u8 D_00045A28;
 extern s32 D_00045A2C;
-extern "C" s32 func_0000C2B8(void *, s32, s32);
+extern "C" s32 func_0000C2B8(struct ObjC2B8 *ctx_obj, s32, s32);
 extern "C" void func_00017828(void *, void *, s32, s32, s32);
 struct Obj1F68 {
     u8 pad0[0x10];
@@ -3429,7 +3426,7 @@ struct Img46D0 {
     u8 pad0[0x7C];
     s32 mode;
 };
-extern "C" s32 func_00004F5C(s32, s32);
+extern "C" s32 func_00004F5C(s32, Rc_00005294 *p);
 
 struct Rc46D0 {
     virtual void v0();
@@ -4014,9 +4011,8 @@ void func_00004F3C(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00004F5C(s32 a, s32 b) {
+extern "C" s32 func_00004F5C(s32 a, Rc_00005294 *p) {
     paf::SurfaceRCPtr<Rc_00005294> *t = (paf::SurfaceRCPtr<Rc_00005294> *)a;
-    Rc_00005294 *p = (Rc_00005294 *)b;
     if (t->ptr != p) {
         if (t->ptr != 0) {
             if (--t->ptr->refCount <= 0) delete t->ptr;
@@ -4033,9 +4029,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00004F5C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00004FD4(s32 a, s32 b) {
+extern "C" s32 func_00004FD4(s32 a, Rc_0000504C *p) {
     paf::SurfaceRCPtr<Rc_0000504C> *t = (paf::SurfaceRCPtr<Rc_0000504C> *)a;
-    Rc_0000504C *p = (Rc_0000504C *)b;
     if (t->ptr != p) {
         if (t->ptr != 0) {
             if (--t->ptr->refCount <= 0) delete t->ptr;
@@ -5641,8 +5636,7 @@ s32 func_0000FDFC(VideoStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-s32 func_0000D48C(s32 self) {
-    VideoStateObj *obj = (VideoStateObj *)self;
+s32 func_0000D48C(struct VideoStateObj *obj) {
     s32 r = 2;
     s32 p = obj->unk08;
 
@@ -5658,8 +5652,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000D48C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-s32 func_0000D4C8(s32 self) {
-    VideoStateObj *obj = (VideoStateObj *)self;
+s32 func_0000D4C8(struct VideoStateObj *obj) {
     s32 r = 2;
     s32 p = obj->unk08;
 

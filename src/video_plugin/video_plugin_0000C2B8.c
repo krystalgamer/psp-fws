@@ -40,28 +40,27 @@ struct ObjC2B8 {
     u8 f44;
 };
 
-extern "C" s32 func_0000C2B8(s32 a0, s32 a1, s32 a2) {
-    ObjC2B8 *self = (ObjC2B8 *)a0;
+extern "C" s32 func_0000C2B8(struct ObjC2B8 *ctx_obj, s32 a1, s32 a2) {
     s32 r = 0;
-    self->f44 = 0;
-    if (self->obj != 0) {
-        r = self->obj->vEC();
+    ctx_obj->f44 = 0;
+    if (ctx_obj->obj != 0) {
+        r = ctx_obj->obj->vEC();
         if (r != 0) {
-            if (self->obj != 0) {
-                delete self->obj;
+            if (ctx_obj->obj != 0) {
+                delete ctx_obj->obj;
             }
-            self->obj = 0;
+            ctx_obj->obj = 0;
         } else {
             s32 p[3];
             p[0] = 0;
             p[1] = a1;
             p[2] = a2;
-            r = self->obj->vD0(p);
+            r = ctx_obj->obj->vD0(p);
             if (r != 0) {
-                if (self->obj != 0) {
-                    delete self->obj;
+                if (ctx_obj->obj != 0) {
+                    delete ctx_obj->obj;
                 }
-                self->obj = 0;
+                ctx_obj->obj = 0;
             }
         }
     }
@@ -91,7 +90,7 @@ void func_0000C3CC(VideoPlayerCtrl *arg0) {
 
 #if FW_VERSION == 100
 extern "C" {
-bool func_000135F0(s32, void *);
+bool func_000135F0(struct VpMbox1366C *obj, void *);
 bool func_0001366C(s32, void *);
 s32 sceKernelPowerTick(s32);
 }
@@ -512,28 +511,27 @@ struct InfoCE60 {
 };
 extern "C" s32 func_0000FB88(s32, s32);
 
-extern "C" s32 func_0000CE60(s32 a0, s32 a1) {
-    ObjCE60 *self = (ObjCE60 *)a0;
+extern "C" s32 func_0000CE60(struct ObjCE60 *obj, s32 a1) {
     u8 flag = (u8)a1;
     bool arg6 = true;
     s32 ret = 2;
-    if (self->m8 != 0 && self->m8->vAC() == 0) {
+    if (obj->m8 != 0 && obj->m8->vAC() == 0) {
         InfoCE60 info;
-        ret = self->m8->vC8(&info);
+        ret = obj->m8->vC8(&info);
         if (ret != 0) {
-            self->m8->vB0();
+            obj->m8->vB0();
             return ret;
         }
         info.w4 = 2;
-        self->m8->vCC(&info);
+        obj->m8->vCC(&info);
         if (!flag) {
-            if (func_0000FB88((s32)self, info.w0) == 1) {
+            if (func_0000FB88((s32)obj, info.w0) == 1) {
                 info.buf.w[9] = 0;
                 arg6 = false;
             }
         }
-        ret = func_0000C8A8((ObjC8A8 *)self, info.w0, info.buf.w[9], 0, 0, info.buf, arg6);
-        self->m8->vB0();
+        ret = func_0000C8A8((ObjC8A8 *)obj, info.w0, info.buf.w[9], 0, 0, info.buf, arg6);
+        obj->m8->vB0();
     }
     return ret;
 }
@@ -544,8 +542,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CE60);
 struct VO { void **vt; };
 struct CF { u8 pad0[8]; VO *m8; u8 padC[8]; s32 m14; u8 pad18[0x28]; s32 m40; };
 
-extern "C" s32 func_0000CFB0(s32 a, u8 b) {
-    CF *t = (CF *)a;
+extern "C" s32 func_0000CFB0(struct CF *t, u8 b) {
     s32 r = 2;
     if (t->m14 != 0) { func_0000B240(t->m14); t->m40 = 0; }
     if (t->m8 != 0) r = ((s32 (*)(void *, u32))t->m8->vt[7])(t->m8, b);
@@ -619,10 +616,7 @@ struct DevVt0D1FC { u8 p[0xAC]; s32 (*f0AC)(Dev0D1FC *); s32 (*f0B0)(Dev0D1FC *)
 struct Dev0D1FC { DevVt0D1FC *vt; };
 struct Ob0D1FC { u8 p0[8]; Dev0D1FC *dev; u8 pC[0x40]; s32 w4C; };
 
-extern "C" s32 func_0000D1FC(s32 p0, s32 p1, s32 a2, s32 p3, s32 a4) {
-    Ob0D1FC *o = (Ob0D1FC *)p0;
-    s32 *out = (s32 *)p1;
-    s32 *a3 = (s32 *)p3;
+extern "C" s32 func_0000D1FC(struct Ob0D1FC *o, s32 *out, s32 a2, s32 *a3, s32 a4) {
     s32 r = 2;
     Dev0D1FC *d = o->dev;
     *out = o->w4C;
@@ -694,8 +688,7 @@ s32 func_0000D484(s32 arg0) {
     return arg0 + (0x50 + LAYOUT_150_P4);
 }
 
-s32 func_0000D48C(s32 self) {
-    VideoStateObj *obj = (VideoStateObj *)self;
+s32 func_0000D48C(struct VideoStateObj *obj) {
     s32 r = 2;
     s32 p = obj->unk08;
 
@@ -705,8 +698,7 @@ s32 func_0000D48C(s32 self) {
     return r;
 }
 
-s32 func_0000D4C8(s32 self) {
-    VideoStateObj *obj = (VideoStateObj *)self;
+s32 func_0000D4C8(struct VideoStateObj *obj) {
     s32 r = 2;
     s32 p = obj->unk08;
 
@@ -865,18 +857,17 @@ struct S0D7FC {
     s32 f2C;
     void *f30;
 };
-extern "C" s32 func_0000D7FC(s32 self_i) {
-    S0D7FC *self = (S0D7FC *)self_i;
+extern "C" s32 func_0000D7FC(struct S0D7FC *obj) {
     s32 ret = 0;
-    if (self->f8 != 0) {
-        if ((*self->f8)->vAC(self->f8) == 0) {
+    if (obj->f8 != 0) {
+        if ((*obj->f8)->vAC(obj->f8) == 0) {
             u32 a, b;
-            if ((*self->f8)->v80(self->f8, &a, &b) == 0) {
-                self->f2C = (a == 0) ? 2 : 0;
-                self->f30 = 0;
+            if ((*obj->f8)->v80(obj->f8, &a, &b) == 0) {
+                obj->f2C = (a == 0) ? 2 : 0;
+                obj->f30 = 0;
             }
-            ret = ((*self->f8)->v74(self->f8, 0) == 0);
-            (*self->f8)->vB0(self->f8);
+            ret = ((*obj->f8)->v74(obj->f8, 0) == 0);
+            (*obj->f8)->vB0(obj->f8);
         }
     }
     return ret;
@@ -1151,17 +1142,16 @@ struct ObjDDF8 {
 };
 extern "C" void func_000001DC(s32);
 
-extern "C" void func_0000DDF8(s32 a0, s32 a1) {
-    ObjDDF8 *self = (ObjDDF8 *)a0;
+extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32 a1) {
     struct { s32 v0; s32 v4; s32 mode; s32 speed; } st;
     st.v4 = 0;
-    if (self->m8->v63(&st.v0) != 0) return;
-    if (self->m8->v70(st.v0, &st.v4) != 0) return;
-    if (st.v4 == 1 || self->m4C != 0) {
+    if (obj->m8->v63(&st.v0) != 0) return;
+    if (obj->m8->v70(st.v0, &st.v4) != 0) return;
+    if (st.v4 == 1 || obj->m4C != 0) {
         func_000001DC(2);
         return;
     }
-    if (self->m8->v32(&st.mode, &st.speed) != 0) return;
+    if (obj->m8->v32(&st.mode, &st.speed) != 0) return;
     bool do_set = false;
     switch (st.mode) {
     case 3:
@@ -1179,7 +1169,7 @@ extern "C" void func_0000DDF8(s32 a0, s32 a1) {
     default:
         return;
     }
-    if (do_set && self->m8->v31(3, st.speed) != 0) return;
+    if (do_set && obj->m8->v31(3, st.speed) != 0) return;
     s32 icon, msg;
     switch (st.speed) {
     case 2:
@@ -1196,11 +1186,11 @@ extern "C" void func_0000DDF8(s32 a0, s32 a1) {
         icon = 3;
         break;
     }
-    if (self->m14 != 0) {
-        func_0000B160(self->m14, icon);
+    if (obj->m14 != 0) {
+        func_0000B160(obj->m14, icon);
     }
-    self->m40 = 7;
-    func_0000DAD0((char *)self, msg);
+    obj->m40 = 7;
+    func_0000DAD0((char *)obj, msg);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DDF8);
@@ -1230,7 +1220,7 @@ void func_0000DFF0(VideoStateObj *arg0) {
     }
 }
 
-extern "C" void func_0000E094(void *);
+extern "C" void func_0000E094(struct ObjE094 *a0);
 typedef s32 (*VFAC_E02C)(void *);
 typedef void (*VFB0_E02C)(void *);
 extern "C" void func_0000E02C(s32 a0);
@@ -1283,8 +1273,7 @@ struct ObjE094 {
     s32 unk4C;
 };
 
-extern "C" void func_0000E094(void *a0_) {
-    ObjE094 *a0 = (ObjE094 *)a0_;
+extern "C" void func_0000E094(struct ObjE094 *a0) {
     s32 sp0;
     s32 sp4 = 0;
     if (a0->unk8->vFC(&sp0) != 0) return;
@@ -1305,7 +1294,7 @@ extern "C" void func_0000E094(void *a0_) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E094);
 #endif
 
-extern "C" void func_0000E1D8(void *);
+extern "C" void func_0000E1D8(struct ObjE094 *a0);
 typedef s32 (*VFAC_E170)(void *);
 typedef void (*VFB0_E170)(void *);
 extern "C" void func_0000E170(s32 a0);
@@ -1323,8 +1312,7 @@ void func_0000E170(s32 a0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0000E1D8(void *a0_) {
-    ObjE094 *a0 = (ObjE094 *)a0_;
+extern "C" void func_0000E1D8(struct ObjE094 *a0) {
     s32 sp0;
     s32 sp4 = 0;
     if (a0->unk8->vFC(&sp0) != 0) return;
@@ -1387,8 +1375,7 @@ struct ParamE2B4 {
     s32 f00, f04, f08, f0C, f10, f14, f18, f1C, f20;
 };
 
-extern "C" s32 func_0000E2B4(s32 a0_, s32 a1, s32 a2) {
-    ObjE2B4 *a0 = (ObjE2B4 *)a0_;
+extern "C" s32 func_0000E2B4(struct ObjE2B4 *a0, s32 a1, s32 a2) {
     s32 ret = -1;
     if (a0->unk8 != 0 && a0->unk8->vAC() == 0) {
         s32 sp30;
@@ -1464,8 +1451,7 @@ struct ObjE420 {
     s32 unk4C;
 };
 
-extern "C" s32 func_0000E420(s32 a0_, s32 a1, s32 a2) {
-    ObjE420 *a0 = (ObjE420 *)a0_;
+extern "C" s32 func_0000E420(struct ObjE420 *a0, s32 a1, s32 a2) {
     bool ok = false;
     if (a0->unk8 != 0 && a0->unk8->vAC() == 0) {
         s32 sp30;
@@ -1636,8 +1622,7 @@ struct Obj0E84C {
     s32 unk4;
     Core0E84C *unk8;
 };
-s32 func_0000E84C(s32 a0) {
-    Obj0E84C *arg0 = (Obj0E84C *)a0;
+s32 func_0000E84C(struct Obj0E84C *arg0) {
     s32 st[2];
     if (arg0->unk8 != 0) {
         if (arg0->unk8->vF8(st) == 0) {
@@ -2606,19 +2591,18 @@ struct S0FC58 {
     u8 p0[8];
     V0FC58 **f8;
 };
-extern "C" s32 func_0000FC58(s32 self_i) {
-    S0FC58 *self = (S0FC58 *)self_i;
+extern "C" s32 func_0000FC58(struct S0FC58 *obj) {
     s32 ret = 0;
-    if (self->f8 != 0) {
-        (*self->f8)->vAC(self->f8);
+    if (obj->f8 != 0) {
+        (*obj->f8)->vAC(obj->f8);
         u32 info[4];
         u8 buf[0x30];
-        if ((*self->f8)->vF8(self->f8, info) == 0) {
+        if ((*obj->f8)->vF8(obj->f8, info) == 0) {
             if (info[0] == 1) {
-                ret = ((*self->f8)->v5C(self->f8, 1, info[3], 0, 2, buf) == 0);
+                ret = ((*obj->f8)->v5C(obj->f8, 1, info[3], 0, 2, buf) == 0);
             }
         }
-        (*self->f8)->vB0(self->f8);
+        (*obj->f8)->vB0(obj->f8);
     }
     return ret;
 }
@@ -2819,8 +2803,8 @@ extern "C" void func_00011524(void);
 extern "C" void func_000022CC(s32);
 extern "C" s32 func_0000C7A0(VideoPlayerCtrl *);
 extern "C" void func_000001DC(s32);
-extern "C" void func_0000E1D8(void *);
-extern "C" void func_0000E094(void *);
+extern "C" void func_0000E1D8(struct ObjE094 *a0);
+extern "C" void func_0000E094(struct ObjE094 *a0);
 
 extern "C" void func_00010160(paf::PhWidget *arg0, paf::PhEvent *evtArg, void *user) {
     Evt10160 *evt = (Evt10160 *) evtArg;
@@ -3200,36 +3184,34 @@ struct Obj_10F58 {
     u32 flags;
     paf::PhHandler *handler;
 };
-extern "C" s32 func_00010F58(s32 self_, s32 ev_) {
-    Obj_10F58 *self = (Obj_10F58 *)self_;
-    Ev_10F58 *ev = (Ev_10F58 *)ev_;
+extern "C" s32 func_00010F58(struct Obj_10F58 *obj, struct Ev_10F58 *ev) {
     s32 ret = 1;
     switch (ev->key) {
         case 0x52:
-            if (self->handler != 0) {
-                self->handler->KillTimerCB(0x3000008);
+            if (obj->handler != 0) {
+                obj->handler->KillTimerCB(0x3000008);
             }
-            if (self->flags & 1) {
-                if (self->flags & 2) {
-                    self->v20();
+            if (obj->flags & 1) {
+                if (obj->flags & 2) {
+                    obj->v20();
                 } else {
-                    self->v10();
+                    obj->v10();
                 }
             }
-            self->flags &= ~3U;
+            obj->flags &= ~3U;
             break;
         case 0x53:
-            if (self->handler != 0) {
-                self->handler->KillTimerCB(0x3000009);
+            if (obj->handler != 0) {
+                obj->handler->KillTimerCB(0x3000009);
             }
-            if (self->flags & 4) {
-                if (self->flags & 8) {
-                    self->v24();
+            if (obj->flags & 4) {
+                if (obj->flags & 8) {
+                    obj->v24();
                 } else {
-                    self->v14();
+                    obj->v14();
                 }
             }
-            self->flags &= ~0xCU;
+            obj->flags &= ~0xCU;
             break;
         default:
             ret = 0;
@@ -4026,7 +4008,7 @@ extern "C" void func_0001865C(s32);
 extern "C" void func_000185D0(s32);
 extern "C" void func_0001874C(s32);
 extern "C" void func_00000234(void);
-extern "C" void func_0000DDF8(s32, s32);
+extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32);
 
 extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
     G45B04_123E4 *g = (G45B04_123E4 *) D_00045B04;
@@ -4225,7 +4207,7 @@ extern "C" void func_000126E4(void *arg0, Evt126E4 *evt) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000126E4);
 #endif
 
-extern "C" s32 func_00010F58(s32 a, s32 b);
+extern "C" s32 func_00010F58(struct Obj_10F58 *obj, struct Ev_10F58 *ev);
 
 extern "C" void func_000128B0(s32 x, s32 a1) {
     s32 t;
@@ -4331,8 +4313,7 @@ void func_00012B54(s32 a0, s32 *a1) {
 
 struct O12B90 { u8 p[0x20]; void *w20; s32 w24; };
 
-void func_00012B90(s32 a0, s32 a1) {
-    O12B90 *o = (O12B90 *)a0;
+void func_00012B90(struct O12B90 *o, s32 a1) {
     u32 t = func_0000FB88(o->w24, a1);
     if (o->w20 != 0) {
         s32 x;
@@ -4643,12 +4624,11 @@ struct VpMbox1366C {
     s32 sema44;
 };
 
-extern "C" bool func_000135F0(s32 self_, void *out) {
-    VpMbox1366C *self = (VpMbox1366C *)self_;
-    VpSemaLock1366C lock(&self->sema44);
-    bool ret = self->flag28;
-    sce_paf_private_memcpy(out, self->buf10, 0x18);
-    self->flag28 = false;
+extern "C" bool func_000135F0(struct VpMbox1366C *obj, void *out) {
+    VpSemaLock1366C lock(&obj->sema44);
+    bool ret = obj->flag28;
+    sce_paf_private_memcpy(out, obj->buf10, 0x18);
+    obj->flag28 = false;
     return ret;
 }
 
@@ -4828,8 +4808,7 @@ struct PageCtl94 : PageCtl {
 };
 extern "C" void func_00014A1C(PageCtl *);
 
-extern "C" void func_00014948(s32 a0) {
-    PageCtl94 *o = (PageCtl94 *)a0;
+extern "C" void func_00014948(struct PageCtl94 *o) {
     o->b94 = 0;
     func_0001735C((struct PageItem1735C *)o, 0);
     if (!o->opened) {
@@ -4909,8 +4888,7 @@ extern "C" void func_00014A1C(PageCtl *a0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014A1C);
 #endif
 
-extern "C" void func_00014BA4(s32 a0) {
-    PageCtl94 *o = (PageCtl94 *)a0;
+extern "C" void func_00014BA4(struct PageCtl94 *o) {
     o->b94 = o->opened;
     func_0001735C((struct PageItem1735C *)o, 1);
     if (!o->opened) {
@@ -5123,21 +5101,20 @@ static inline vec4 mkvec4_1518C(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-extern "C" void func_0001518C(s32 a0, s32 a1) {
-    Obj1518C *self = (Obj1518C *)a0;
+extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
     u32 cur = (u32)a1;
-    if (self->m20 == 0) return;
-    float fTotal = (float)(u32)func_0000EB70(self->m20);
+    if (obj->m20 == 0) return;
+    float fTotal = (float)(u32)func_0000EB70(obj->m20);
     float fCur = (float)cur;
     if (fTotal > 0.0f) {
         float one = D_0004279C;
         float ratio = fCur / fTotal;
         if (ratio > one) ratio = one;
-        if (self->m7C != 0 && self->m80 != 0) {
-            vec4 pos = self->m80->GetPos(0, mkvec4_1518C(0.0f, 0.0f, 0.0f, one));
-            vec4 sz = self->m7C->GetSize();
+        if (obj->m7C != 0 && obj->m80 != 0) {
+            vec4 pos = obj->m80->GetPos(0, mkvec4_1518C(0.0f, 0.0f, 0.0f, one));
+            vec4 sz = obj->m7C->GetSize();
             pos.x = sz.x * ratio;
-            self->m80->SetPos(pos);
+            obj->m80->SetPos(pos);
         }
     }
 }
