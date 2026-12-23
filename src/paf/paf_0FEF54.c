@@ -162,52 +162,55 @@ struct Obj_FF220 {
     Ref_FF220 *f44;
     paf::MiconPointee *f48;
     paf::MiconPointee *f4C;
+    void Update1();
+    void Update2();
+    void Update3();
 };
 
-extern "C" void func_000FF220(Obj_FF220 *self) {
-    Unk_func_00100A88_0 *x = self->f1C;
-    self->vt0 = D_0019BD60;
+void Obj_FF220::Update1() {
+    Unk_func_00100A88_0 *x = this->f1C;
+    this->vt0 = D_0019BD60;
     func_00100A88(x);
-    func_001017B4(self->f20);
-    if (self->f4C != 0)
-        self->f4C->Release();
-    if (self->f48 != 0)
-        self->f48->Release();
-    if (self->f44 != 0)
-        self->f44->Release();
-    self->vt0 = &D_00199C78;
-    self->vt8 = &D_0016EE58;
+    func_001017B4(this->f20);
+    if (this->f4C != 0)
+        this->f4C->Release();
+    if (this->f48 != 0)
+        this->f48->Release();
+    if (this->f44 != 0)
+        this->f44->Release();
+    this->vt0 = &D_00199C78;
+    this->vt8 = &D_0016EE58;
 }
 
-extern "C" void func_000FF2E4(Obj_FF220 *self) {
-    Unk_func_00100A88_0 *x = self->f1C;
-    self->vt0 = D_0019BD60;
+void Obj_FF220::Update2() {
+    Unk_func_00100A88_0 *x = this->f1C;
+    this->vt0 = D_0019BD60;
     func_00100A88(x);
-    func_001017B4(self->f20);
-    if (self->f4C != 0)
-        self->f4C->Release();
-    if (self->f48 != 0)
-        self->f48->Release();
-    if (self->f44 != 0)
-        self->f44->Release();
-    self->vt0 = &D_00199C78;
-    self->vt8 = &D_0016EE58;
+    func_001017B4(this->f20);
+    if (this->f4C != 0)
+        this->f4C->Release();
+    if (this->f48 != 0)
+        this->f48->Release();
+    if (this->f44 != 0)
+        this->f44->Release();
+    this->vt0 = &D_00199C78;
+    this->vt8 = &D_0016EE58;
 }
 
-extern "C" void func_000FF3A8(Obj_FF220 *self) {
-    Unk_func_00100A88_0 *x = self->f1C;
-    self->vt0 = D_0019BD60;
+void Obj_FF220::Update3() {
+    Unk_func_00100A88_0 *x = this->f1C;
+    this->vt0 = D_0019BD60;
     func_00100A88(x);
-    func_001017B4(self->f20);
-    if (self->f4C != 0)
-        self->f4C->Release();
-    if (self->f48 != 0)
-        self->f48->Release();
-    if (self->f44 != 0)
-        self->f44->Release();
-    self->vt0 = &D_00199C78;
-    self->vt8 = &D_0016EE58;
-    ::operator delete(self);
+    func_001017B4(this->f20);
+    if (this->f4C != 0)
+        this->f4C->Release();
+    if (this->f48 != 0)
+        this->f48->Release();
+    if (this->f44 != 0)
+        this->f44->Release();
+    this->vt0 = &D_00199C78;
+    this->vt8 = &D_0016EE58;
+    ::operator delete(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF220);
@@ -265,54 +268,55 @@ struct MovieAppear_FF474 {
     void *audioSrc;
     vec4 fallbackColor;
     void *curFrame;
+    void Draw();
 };
 
-extern "C" void func_000FF474(MovieAppear_FF474 *self) {
-    if (self->widget == 0) {
+void MovieAppear_FF474::Draw() {
+    if (this->widget == 0) {
         return;
     }
     s32 step = 1;
-    if (self->flags & 2) {
+    if (this->flags & 2) {
         u32 now = sceKernelGetSystemTimeLow();
-        if (self->lastTime != 0 && (s32) (now - self->lastTime) >= 25001) {
+        if (this->lastTime != 0 && (s32) (now - this->lastTime) >= 25001) {
             step = 2;
         }
-        self->lastTime = now;
+        this->lastTime = now;
     }
-    if (self->active != 0) {
-        if (self->player == 0) {
-            void **vp = &self->videoSrc;
+    if (this->active != 0) {
+        if (this->player == 0) {
+            void **vp = &this->videoSrc;
             if (*vp != 0 && D_001A5C84 == 0) {
                 void *p = ::operator new(0xE8);
-                func_0010028C(p, vp, self->f28);
-                self->player = p;
-                ((void (*)(void *, s32)) func_00100C90)(p, self->f2C);
-                ((void (*)(void *, float)) func_00100CA0)(p, self->f30);
-                func_00100CC0((char *) p, self->f34, self->f38);
+                func_0010028C(p, vp, this->f28);
+                this->player = p;
+                ((void (*)(void *, s32)) func_00100C90)(p, this->f2C);
+                ((void (*)(void *, float)) func_00100CA0)(p, this->f30);
+                func_00100CC0((char *) p, this->f34, this->f38);
                 func_00100A50((s32 *) p);
-                self->curFrame = 0;
+                this->curFrame = 0;
             }
         }
-        if (self->audioPlayer == 0) {
-            void **ap_src = &self->audioSrc;
+        if (this->audioPlayer == 0) {
+            void **ap_src = &this->audioSrc;
             if (*ap_src != 0 && D_001A5C85 == 0) {
                 void *ap = ::operator new(0x20);
-                func_00101578((Obj_A4700 *) ap, (Buf_A4700 **) ap_src, self->f28);
-                self->audioPlayer = ap;
-                ((void (*)(void *, s32)) func_00101850)(ap, self->f2C);
-                ((void (*)(void *, float)) func_0010187C)(ap, self->f30);
+                func_00101578((Obj_A4700 *) ap, (Buf_A4700 **) ap_src, this->f28);
+                this->audioPlayer = ap;
+                ((void (*)(void *, s32)) func_00101850)(ap, this->f2C);
+                ((void (*)(void *, float)) func_0010187C)(ap, this->f30);
                 func_0010177C((s32 *) ap);
             }
         }
     }
-    void *player = self->player;
+    void *player = this->player;
     void *frame = func_00100AF4((VidObj_100AF4 *) player, step);
-    if (self->curFrame == 0 && frame != 0) {
+    if (this->curFrame == 0 && frame != 0) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        self->widget->DoCallBack(0x80001, &ev);
+        this->widget->DoCallBack(0x80001, &ev);
     }
-    self->curFrame = frame;
-    if (self->flags & 1) {
+    this->curFrame = frame;
+    if (this->flags & 1) {
         if (frame == 0) {
             return;
         }
@@ -322,7 +326,7 @@ extern "C" void func_000FF474(MovieAppear_FF474 *self) {
         s32 h = ((s32 (*)(void *)) func_00100D40)(player);
         func_0011B718(3, 0, 0, w, h, w, frame, 0, 0, 0x200, vram);
     } else {
-        paf::PhWidget *w = self->widget;
+        paf::PhWidget *w = this->widget;
         vec4 col;
         vec4 tmp = *(vec4 *) ((u8 *) w + 0x210);
         tmp.w *= *(float *) ((u8 *) w + 0x208);
@@ -330,13 +334,13 @@ extern "C" void func_000FF474(MovieAppear_FF474 *self) {
         if (frame != 0) {
             ((void (*)(s32)) sceGuEnable)(9);
             func_0011C708(0, 0);
-        } else if (self->fallbackSurf != 0) {
-            func_0011D2A8(self->fallbackSurf, 0.0f, 0.0f, 1.0f, 1.0f);
+        } else if (this->fallbackSurf != 0) {
+            func_0011D2A8(this->fallbackSurf, 0.0f, 0.0f, 1.0f, 1.0f);
             ((void (*)(s32)) sceGuEnable)(9);
             func_0011C708(0, 1);
         } else {
             ((void (*)(s32)) sceGuDisable)(9);
-            func_00118C7C(&col, &self->fallbackColor);
+            func_00118C7C(&col, &this->fallbackColor);
         }
         u32 rgba = (s32) (col.x * 255.0f);
         rgba |= (s32) (col.y * 255.0f) << 8;
@@ -344,7 +348,7 @@ extern "C" void func_000FF474(MovieAppear_FF474 *self) {
         rgba |= (s32) (col.w * 255.0f) << 24;
         ((void (*)(s32, u32)) sceGuMaterial)(1, rgba);
         func_0011C0B0(8, 8);
-        sceGumScale((void *) ((u8 *) self->widget + 0x320));
+        sceGumScale((void *) ((u8 *) this->widget + 0x320));
         ((void (*)(u32, s32, s32, void *, void *)) sceGumDrawBezier)(D_00138AB4, 4, 4, 0, D_00138AB8);
         func_0011C708(0, 1);
         sceGuTexOffset(0.0f, 0.0f);
@@ -432,23 +436,25 @@ s32 func_000FFAA0(s32 arg0) {
 
 #if FW_VERSION == 100
 
-extern "C" s32 func_000FFAA8(char *self, s32 n) {
+struct Mov_FFAA8 { s32 Method(s32 n); };
+s32 Mov_FFAA8::Method(s32 n) {
     if (n) {
-        if (((s32(*)(s32,s32))func_00100C44)(*(s32 *)(self + 0x1C), n)) {
+        if (((s32(*)(s32,s32))func_00100C44)(*(s32 *)(((char *)this) + 0x1C), n)) {
             return 1;
         }
-        return ((s32(*)(s32,s32))func_00101818)(*(s32 *)(self + 0x20), n) != 0;
+        return ((s32(*)(s32,s32))func_00101818)(*(s32 *)(((char *)this) + 0x20), n) != 0;
     }
-    return ((u8 *)self)[0x24];
+    return ((u8 *)((char *)this))[0x24];
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
 #endif
 
 #if FW_VERSION == 100
-void func_000FFB04(s32 self) {
-    u8 *o = (u8 *)self;
-    if (o[0x24]) func_000FFB44((Obj_FFB44 *)self);
+struct Mov_FFB04 { void Method(); };
+void Mov_FFB04::Method() {
+    u8 *o = (u8 *)((s32)this);
+    if (o[0x24]) func_000FFB44((Obj_FFB44 *)((s32)this));
     o[0x24] = 1;
 }
 #else
@@ -486,12 +492,13 @@ s32 func_000FFB88(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_000FFB90(char *self, s32 v) {
-    void *o = *(void **)(self + 0x1C);
-    *(s32 *)(self + 0x2C) = v;
+struct Mov_FFB90 { void Method(s32 v); };
+void Mov_FFB90::Method(s32 v) {
+    void *o = *(void **)(((char *)this) + 0x1C);
+    *(s32 *)(((char *)this) + 0x2C) = v;
     if (o != 0)
         ((void(*)(void *))func_00100C90)(o);
-    void *p = *(void **)(self + 0x20);
+    void *p = *(void **)(((char *)this) + 0x20);
     if (p != 0)
         ((void(*)(void *,s32))func_00101850)(p, v);
 }
@@ -504,12 +511,13 @@ s32 func_000FFBEC(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_000FFBF4(char *self, float v) {
-    void *o = *(void **)(self + 0x1C);
-    *(float *)(self + 0x30) = v;
+struct Mov_FFBF4 { void Method(float v); };
+void Mov_FFBF4::Method(float v) {
+    void *o = *(void **)(((char *)this) + 0x1C);
+    *(float *)(((char *)this) + 0x30) = v;
     if (o != 0)
         ((void(*)(void *))func_00100CA0)(o);
-    void *p = *(void **)(self + 0x20);
+    void *p = *(void **)(((char *)this) + 0x20);
     if (p != 0)
         ((void(*)(void *,float))func_0010187C)(p, v);
 }
@@ -525,11 +533,12 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000FFC58(char *self, float a, float b) {
-    *(float *)(self + 0x34) = a;
-    *(float *)(self + 0x38) = b;
-    if (__builtin_expect(*(void **)(self + 0x1C) != 0, 1))
-        ((void (*)(void *))func_00100CC0)(*(void **)(self + 0x1C));
+struct Mov_FFC58 { void Method(float a, float b); };
+void Mov_FFC58::Method(float a, float b) {
+    *(float *)(((char *)this) + 0x34) = a;
+    *(float *)(((char *)this) + 0x38) = b;
+    if (__builtin_expect(*(void **)(((char *)this) + 0x1C) != 0, 1))
+        ((void (*)(void *))func_00100CC0)(*(void **)(((char *)this) + 0x1C));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
@@ -820,25 +829,26 @@ struct Obj_A3AC8 {
     void *unk6C;
     u8 pad70[0x20];
     void *unk90;
+    void Update();
 };
-extern "C" void func_000A3AC8(Obj_A3AC8 *self) {
-    func_0015A5E4((s32) self->unk6C);
-    func_00101C14((Unk_func_00101BC4_0 *) self->unk64);
-    func_001020E4((Unk_func_00102094_0 *) self->unk68);
-    if (self->mpeg != 0) {
-        if (self->esBuf != 0) sceMpegFreeAvcEsBuf(self->mpeg, self->esBuf);
-        if (self->unk54 != 0) sce_paf_private_free(self->unk54);
-        if (self->strm10 != 0) sceMpegUnRegistStream(self->mpeg, self->strm10);
-        if (self->strm14 != 0) sceMpegUnRegistStream(self->mpeg, self->strm14);
-        sceMpegDelete(self->mpeg);
+void Obj_A3AC8::Update() {
+    func_0015A5E4((s32) this->unk6C);
+    func_00101C14((Unk_func_00101BC4_0 *) this->unk64);
+    func_001020E4((Unk_func_00102094_0 *) this->unk68);
+    if (this->mpeg != 0) {
+        if (this->esBuf != 0) sceMpegFreeAvcEsBuf(this->mpeg, this->esBuf);
+        if (this->unk54 != 0) sce_paf_private_free(this->unk54);
+        if (this->strm10 != 0) sceMpegUnRegistStream(this->mpeg, this->strm10);
+        if (this->strm14 != 0) sceMpegUnRegistStream(this->mpeg, this->strm14);
+        sceMpegDelete(this->mpeg);
     }
-    sce_paf_private_free(self->mpeg);
-    sce_paf_private_free(self->unk48);
-    if (self->ring != 0) sceMpegRingbufferDestruct(self->ring);
-    sce_paf_private_free(self->ring);
-    sce_paf_private_free(self->unk4C);
+    sce_paf_private_free(this->mpeg);
+    sce_paf_private_free(this->unk48);
+    if (this->ring != 0) sceMpegRingbufferDestruct(this->ring);
+    sce_paf_private_free(this->ring);
+    sce_paf_private_free(this->unk4C);
     *(bool *) &D_001A5C84 = false;
-    if (self->unk90 != 0) ((paf::MiconPointee *)self->unk90)->Release();
+    if (this->unk90 != 0) ((paf::MiconPointee *)this->unk90)->Release();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
@@ -846,8 +856,9 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" M2C_UNK func_00100918(void *self_v) {
-    Obj_A3AC8 *self = (Obj_A3AC8 *) self_v;
+struct Mov_100918 { M2C_UNK Method(); };
+M2C_UNK Mov_100918::Method() {
+    Obj_A3AC8 *self = (Obj_A3AC8 *) ((void *)this);
     func_0015A5E4((s32) self->unk6C);
     func_00101C14((Unk_func_00101BC4_0 *) self->unk64);
     func_001020E4((Unk_func_00102094_0 *) self->unk68);
@@ -942,45 +953,46 @@ struct VidObj_100AF4 {
     s32 f80;
     s32 f84;
     s32 f88;
+    void * Step(s32 step);
 };
 
-extern "C" void *func_00100AF4(VidObj_100AF4 *self, s32 step) {
-    if (self == 0 || !self->active) {
+void * VidObj_100AF4::Step(s32 step) {
+    if (this == 0 || !this->active) {
         return 0;
     }
-    void *cur = self->f70;
-    self->f78 -= step;
-    if (self->f78 <= 0) {
+    void *cur = this->f70;
+    this->f78 -= step;
+    if (this->f78 <= 0) {
         if (cur != 0) {
-            func_00101DF8(self->f64);
+            func_00101DF8(this->f64);
         }
-        void *next = func_00101D94(self->f64);
-        if (next != 0 && self->f64 != 0) {
-            self->f70 = next;
-            sceGimPictureSetImagePixels(self->f6C, 0, 0, next);
+        void *next = func_00101D94(this->f64);
+        if (next != 0 && this->f64 != 0) {
+            this->f70 = next;
+            sceGimPictureSetImagePixels(this->f6C, 0, 0, next);
         }
-        s32 rem = self->f78;
-        self->f78 = rem + 2;
-        if (self->f7C == 3) {
-            if (self->f80 > 0) {
-                self->f88 -= self->f80;
-                if (self->f88 <= 0) {
-                    self->f78 = rem + 3;
-                    self->f88 += self->f84;
+        s32 rem = this->f78;
+        this->f78 = rem + 2;
+        if (this->f7C == 3) {
+            if (this->f80 > 0) {
+                this->f88 -= this->f80;
+                if (this->f88 <= 0) {
+                    this->f78 = rem + 3;
+                    this->f88 += this->f84;
                 }
             } else {
-                self->f88 += self->f80;
-                if (self->f88 <= 0) {
-                    self->f78 = rem + 1;
-                    self->f88 += self->f84;
+                this->f88 += this->f80;
+                if (this->f88 <= 0) {
+                    this->f78 = rem + 1;
+                    this->f88 += this->f84;
                 }
             }
         }
     }
-    self->f74 += step;
+    this->f74 += step;
     if (cur != 0) {
-        sceGimPictureActivate(self->f6C);
-        CropRect_100AF4 *crop = (CropRect_100AF4 *)sceGimPictureGetImageCrop(self->f6C);
+        sceGimPictureActivate(this->f6C);
+        CropRect_100AF4 *crop = (CropRect_100AF4 *)sceGimPictureGetImageCrop(this->f6C);
         if (crop == 0) {
             crop = &D_00138B78;
         }
@@ -1059,10 +1071,11 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000A4058(void *, float);
-extern "C" void func_00100CC0(char *self, float a, float b) {
-    if (self != 0) {
-        *(s32 *)(self + 0xA8) = func_000A4058(self, a) / 2048;
-        *(s32 *)(self + 0xAC) = func_000A4058(self, b) / 2048;
+struct Mov_100CC0 { void Method(float a, float b); };
+void Mov_100CC0::Method(float a, float b) {
+    if (((char *)this) != 0) {
+        *(s32 *)(((char *)this) + 0xA8) = func_000A4058(((char *)this), a) / 2048;
+        *(s32 *)(((char *)this) + 0xAC) = func_000A4058(((char *)this), b) / 2048;
     }
 }
 #else
@@ -1164,8 +1177,9 @@ struct EpEnt_A4058 {
     u32 pos;
 };
 
-extern "C" s32 func_000A4058(void *self_v, float sec) {
-    MpegObj_A4058 *self = (MpegObj_A4058 *)self_v;
+struct Mov_A4058 { s32 Method(float sec); };
+s32 Mov_A4058::Method(float sec) {
+    MpegObj_A4058 *self = (MpegObj_A4058 *)((void *)this);
     if (self == NULL) {
         return 0;
     }
@@ -1361,8 +1375,9 @@ struct Obj_101370 {
     s32 unkA4;
     s32 unkA8;
     s32 unkAC;
+    static s32 Read(u8 *dst, s32 n, Obj_101370 *self);
 };
-extern "C" s32 func_00101370(u8 *dst, s32 n, Obj_101370 *self) {
+s32 Obj_101370::Read(u8 *dst, s32 n, Obj_101370 *self) {
     s32 pos = self->unkA0;
     s32 copied = 0;
     for (s32 i = 0; i < n; i++) {
@@ -1404,33 +1419,35 @@ struct Obj_A4700 {
     bool unk14;
     void *unk18;
     s32 unk1C;
+    void Proc1(Buf_A4700 **a1, u32 flags);
+    void Proc2(Buf_A4700 **a1, u32 flags);
 };
-extern "C" void func_000A4700(Obj_A4700 *self, Buf_A4700 **a1, u32 flags) {
-    func_00102494(&self->unk1C, 0);
-    self->unk00 = false;
-    self->thid = 0;
-    self->atracId = 0;
-    self->buf0C = 0;
-    self->buf10 = 0;
-    self->unk14 = false;
-    self->unk18 = 0;
-    func_00102510(&self->unk1C, *a1);
-    self->atracId = sceAtracSetDataAndGetID((*a1)->data, (*a1)->size);
-    if (self->atracId < 0) return;
-    sceAtracSetLoopNum(self->atracId, -1);
-    self->buf0C = (void *) sce_paf_private_memalign(0x40, 0x4000);
-    if (self->buf0C == 0) return;
-    self->buf10 = (void *) sce_paf_private_memalign(0x40, 0x4000);
-    if (self->buf10 == 0) return;
+void Obj_A4700::Proc1(Buf_A4700 **a1, u32 flags) {
+    func_00102494(&this->unk1C, 0);
+    this->unk00 = false;
+    this->thid = 0;
+    this->atracId = 0;
+    this->buf0C = 0;
+    this->buf10 = 0;
+    this->unk14 = false;
+    this->unk18 = 0;
+    func_00102510(&this->unk1C, *a1);
+    this->atracId = sceAtracSetDataAndGetID((*a1)->data, (*a1)->size);
+    if (this->atracId < 0) return;
+    sceAtracSetLoopNum(this->atracId, -1);
+    this->buf0C = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (this->buf0C == 0) return;
+    this->buf10 = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (this->buf10 == 0) return;
     if ((flags & 0x20) != 0) {
         void *q = ::operator new(0x28);
         func_00101F40(q, 0x2000, 1);
-        self->unk18 = q;
+        this->unk18 = q;
         if (q == 0) return;
     }
-    self->thid = sceKernelCreateThread(D_0019BCEC, (void *) func_0010189C, 0x1E, 0x4000, 0, 0);
-    if (self->thid > 0) {
-        self->unk00 = true;
+    this->thid = sceKernelCreateThread(D_0019BCEC, (void *) func_0010189C, 0x1E, 0x4000, 0, 0);
+    if (this->thid > 0) {
+        this->unk00 = true;
         D_001A5C85 = 1;
     }
 }
@@ -1440,32 +1457,32 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00101578(Obj_A4700 *self, Buf_A4700 **a1, u32 flags) {
-    func_00102494(&self->unk1C, 0);
-    self->unk00 = false;
-    self->thid = 0;
-    self->atracId = 0;
-    self->buf0C = 0;
-    self->buf10 = 0;
-    self->unk14 = false;
-    self->unk18 = 0;
-    func_00102510(&self->unk1C, *a1);
-    self->atracId = sceAtracSetDataAndGetID((*a1)->data, (*a1)->size);
-    if (self->atracId < 0) return;
-    sceAtracSetLoopNum(self->atracId, -1);
-    self->buf0C = (void *) sce_paf_private_memalign(0x40, 0x4000);
-    if (self->buf0C == 0) return;
-    self->buf10 = (void *) sce_paf_private_memalign(0x40, 0x4000);
-    if (self->buf10 == 0) return;
+void Obj_A4700::Proc2(Buf_A4700 **a1, u32 flags) {
+    func_00102494(&this->unk1C, 0);
+    this->unk00 = false;
+    this->thid = 0;
+    this->atracId = 0;
+    this->buf0C = 0;
+    this->buf10 = 0;
+    this->unk14 = false;
+    this->unk18 = 0;
+    func_00102510(&this->unk1C, *a1);
+    this->atracId = sceAtracSetDataAndGetID((*a1)->data, (*a1)->size);
+    if (this->atracId < 0) return;
+    sceAtracSetLoopNum(this->atracId, -1);
+    this->buf0C = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (this->buf0C == 0) return;
+    this->buf10 = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (this->buf10 == 0) return;
     if ((flags & 0x20) != 0) {
         void *q = ::operator new(0x28);
         func_00101F40(q, 0x2000, 1);
-        self->unk18 = q;
+        this->unk18 = q;
         if (q == 0) return;
     }
-    self->thid = sceKernelCreateThread(D_0019BCEC, (void *) func_0010189C, 0x1E, 0x4000, 0, 0);
-    if (self->thid > 0) {
-        self->unk00 = true;
+    this->thid = sceKernelCreateThread(D_0019BCEC, (void *) func_0010189C, 0x1E, 0x4000, 0, 0);
+    if (this->thid > 0) {
+        this->unk00 = true;
         D_001A5C85 = 1;
     }
 }
@@ -1490,8 +1507,9 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
 #endif
 #if FW_VERSION == 100
-extern "C" void func_00101718(void *self_) {
-    char *self = (char *)self_;
+struct Mov_101718 { void Method(); };
+void Mov_101718::Method() {
+    char *self = (char *)((void *)this);
     ((void(*)(s32))func_001020E4)(*(s32 *)(self + 0x18));
     ((s32(*)(s32))sceAtracReleaseAtracID)(*(s32 *)(self + 8));
     sce_paf_private_free(*(void **)(self + 0xC));
@@ -1527,7 +1545,11 @@ void func_001017B4(struct Unk_func_001017B4_0 *arg0) {
         if (arg0->unk4 != 0) {
 
         } else {
+#if FW_VERSION == 100
+            ((Mov_101718 *)(arg0))->Method();
+#else
             func_00101718(arg0);
+#endif
             operator delete((void *) (arg0));
         }
     }
@@ -1630,7 +1652,11 @@ extern "C" s32 func_0010189C(s32 argsize, void *argp) {
             acc += samples;
         }
     }
+#if FW_VERSION == 100
+    ((Mov_101718 *)(self))->Method();
+#else
     func_00101718(self);
+#endif
     ::operator delete((void *)(self));
     sceKernelExitDeleteThread(0);
     return 0;

@@ -1886,6 +1886,12 @@ public:
 struct Unk_D_001A4E1C {
     u8 pad0[0x98];
     s32 unk98;
+#ifdef __cplusplus
+    void ExecCb(void *view, void (*cb)(const char *));
+    void AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub);
+    void SetViewPri(void *view, s32 pri);
+    void RemoveWidget(paf::PhWidget *key_w);
+#endif
 };
 
 struct Unk_D_001A7EE0 {
