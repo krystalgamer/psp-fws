@@ -698,7 +698,7 @@ void func_0000B47C(Unk_D_0003089C *m) {
 
 #if FW_VERSION == 100
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, struct MgrBEB0 *);
-extern "C" s32 func_0000D60C(void);
+extern "C" s32 func_0000D60C(struct Unk_D_0003089C *m);
 extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 void func_0000B560(Unk_D_0003089C *m) {
     paf::PhWidget *w;
@@ -773,7 +773,7 @@ void func_0000BCA8(Unk_D_0003089C *m) {
     if (m->unk11E == 0) {
         return;
     }
-    if (func_0000D60C() == 0) {
+    if (func_0000D60C(m) == 0) {
         *(u8 *) &m->unk74 = 1;
         return;
     }
@@ -1071,8 +1071,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
-
 // symbol: func_0000C99C
 
 void func_0000C99C(void *a, Unk_D_0003089C *m) {
@@ -1323,7 +1321,34 @@ u8 func_0000D5F4(void *arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D60C);
+s32 func_0000D60C(struct Unk_D_0003089C *m) {
+    if (m->unk54 == 1) {
+        return 1;
+    }
+    s32 cur = m->unk30;
+    s32 item;
+    switch (cur >> 16) {
+    case 2:
+    case 3:
+        if ((cur & 0xFFFF) == 0xE && func_00016208(m, 0xF, 3) != 0) {
+            return 1;
+        }
+        break;
+    case 1:
+        break;
+    case 0:
+        return 1;
+    case 4:
+        item = cur & 0xFFFF;
+        if (item != 0x10) {
+            if (item != 0x11) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_0000D6C0(struct Unk_D_0003089C *m) {
     if (m->unk54 == 1) {
