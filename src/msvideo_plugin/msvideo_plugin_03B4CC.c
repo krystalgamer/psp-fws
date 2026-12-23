@@ -3738,7 +3738,7 @@ extern "C" s32 func_000340B8(VideoStateObj *arg0, s32 arg1) {
     s32 r;
     ((void (*)(void *, s32))func_00035B14)(arg0, arg1);
     if (__builtin_expect(arg0->unkCC != 0, 0)) {
-        r = func_0004008C((s32)((u8 *)arg0 + 0xCC), arg1);
+        r = func_0004008C((Atom4008C *)((u8 *)arg0 + 0xCC), (Writer503E4 *)arg1);
         if (r != 0) return r;
     }
     if (__builtin_expect(arg0->unk00 != 0, 0)) {
@@ -3766,6 +3766,6 @@ s32 func_00034184(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 0x5001;
     }
-    return func_0004008C(arg0, arg1);
+    return func_0004008C((Atom4008C *)arg0, (Writer503E4 *)arg1);
 }
 #endif

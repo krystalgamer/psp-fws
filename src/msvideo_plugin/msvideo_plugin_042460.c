@@ -926,9 +926,7 @@ typedef struct Ctx43A14 {
     Sub84_43A14 *f84;
 } Ctx43A14;
 
-s32 func_00043A14(s32 ctx_, s32 outDur_, s32 waitFlag) {
-    Ctx43A14 *ctx = (Ctx43A14 *) ctx_;
-    u32 *outDur = (u32 *) outDur_;
+s32 func_00043A14(Ctx43A14 *ctx, u32 *outDur, s32 waitFlag) {
     s32 t[4];
     s32 dur;
     u32 *pending;

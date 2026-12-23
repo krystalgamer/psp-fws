@@ -404,7 +404,7 @@ void func_00012E9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
 }
 
 void func_00012F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00010E3C((void *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_00010E3C((PlayObj10E3C *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012F84(s32 arg0) {
@@ -425,7 +425,7 @@ void func_00012FF8(s32 arg0, s32 arg1) {
     func_00011658(arg0 - 0x38, arg1);
 }
 
-void func_00013014(s32 a, u8 b) { func_00011748_v100(a - 0x38, b); }
+void func_00013014(s32 a, u8 b) { func_00011748_v100((Obj11748 *)(a - 0x38), b); }
 
 void func_00013034(s32 arg0, s32 arg1, s32 arg2) {
     func_000117C4(arg0 - 0x38, arg1, arg2);

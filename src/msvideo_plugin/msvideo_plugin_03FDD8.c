@@ -91,9 +91,7 @@ struct Atom4008C {
     u32 *entries;
 };
 
-extern "C" s32 func_0004008C(s32 atom_, s32 writer_) {
-    Atom4008C *atom = (Atom4008C *)atom_;
-    Writer503E4 *writer = (Writer503E4 *)writer_;
+extern "C" s32 func_0004008C(Atom4008C *atom, Writer503E4 *writer) {
     writer->err = 0;
     if (atom == 0) return 0x5001;
     if (atom->size < 0x10) return 0x5001;

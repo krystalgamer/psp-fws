@@ -9885,8 +9885,7 @@ extern "C" s32 func_0002715C(s32, s32);
 extern "C" void func_00027090(void *, s32);
 extern "C" void func_000228E0(void *, s32);
 
-extern "C" s32 func_00010E3C(void *selfArg, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
-    PlayObj10E3C *self = (PlayObj10E3C *) selfArg;
+extern "C" s32 func_00010E3C(PlayObj10E3C *self, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
     if (title == 0) {
         return 1;
     }
@@ -10327,8 +10326,7 @@ struct Obj11748 {
     volatile s32 state;
 };
 
-extern "C" s32 func_00011748_v100(s32 a0, u8 a1) {
-    Obj11748 *self = (Obj11748 *)a0;
+extern "C" s32 func_00011748_v100(Obj11748 *self, u8 a1) {
     switch (self->state) {
     case -3:
     case -2:
