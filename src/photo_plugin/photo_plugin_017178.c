@@ -1391,31 +1391,26 @@ struct VWAlloc4B2C {
     ~VWAlloc4B2C() {}
 };
 
-struct VWStr4B2C {
-    const u16 *buf;
-    s32 len;
-    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) : buf(&PRX_ZERO_W), len(0) {}
-    VWStr4B2C(const u16 *s, const VWAlloc4B2C &a = VWAlloc4B2C()) : buf(&PRX_ZERO_W), len(0) {
-        ((VWStr *)this)->Assign(s);
+struct VWStr4B2C : VWStr {
+    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) { buf = (u16 *)&PRX_ZERO_W; len = 0; }
+    VWStr4B2C(const u16 *str, const VWAlloc4B2C &a = VWAlloc4B2C()) {
+        buf = (u16 *)&PRX_ZERO_W; len = 0;
+        Assign(str);
     }
     ~VWStr4B2C() {
         ((Str_000038CC *)this)->~Str_000038CC();
     }
     VWStr4B2C &operator=(const VWStr4B2C &o) {
-        ((VWStr *)this)->operator=(*(const VWStr *)&o);
+        VWStr::operator=(o);
         return *this;
-    }
-    void Append(const u16 *s, s32 n) {
-        ((VWStr *)this)->Append(s, n);
     }
 };
 
-struct VStr4B2C {
-    const char *buf;
-    s32 len;
+struct VStr4B2C : VStr {
     VStr4B2C() {}
-    VStr4B2C(const char *s, const VStrAlloc183B8 &a = VStrAlloc183B8()) : buf(&PRX_ZERO), len(0) {
-        ((VStr *)this)->Assign(s);
+    VStr4B2C(const char *str, const VStrAlloc183B8 &a = VStrAlloc183B8()) {
+        buf = &PRX_ZERO; len = 0;
+        Assign(str);
     }
     ~VStr4B2C() {
         ((Str_0000389C *)this)->~Str_0000389C();
@@ -1425,7 +1420,7 @@ struct VStr4B2C {
 static inline Str_000038CC FormatPct4B2C(float scale) {
     char pctBuf[0x10];
     sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
-    return func_000101C4(&VStr4B2C(pctBuf).buf);
+    return func_000101C4((const char *const *)&VStr4B2C(pctBuf).buf);
 }
 
 static inline paf::PhWidget *FindText4B2C(const char *name) {
@@ -1466,7 +1461,7 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
             }
             char pctBuf[0x10];
             sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
-            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)(&VStr4B2C(pctBuf).buf);
+            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)((const char *const *)&VStr4B2C(pctBuf).buf);
             full.Append(pctW.buf, pctW.len);
             ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.buf), 0);
             paf::PhWidget *icon = (paf::PhWidget *)D_00031B30->FindWidget(D_00030324);
@@ -2715,9 +2710,7 @@ struct VWAlloc7BF0 {
     ~VWAlloc7BF0() {}
 };
 
-struct WStr7BF0 {
-    u16 *buf;
-    s32 len;
+struct WStr7BF0 : VWStr {
     VWAlloc7BF0 alloc;
     WStr7BF0(const VWAlloc7BF0 &a = VWAlloc7BF0()) : alloc(a) {
         buf = (u16 *) &PRX_ZERO_W;
@@ -2726,15 +2719,15 @@ struct WStr7BF0 {
     WStr7BF0(const WStr7BF0 &o) {
         buf = (u16 *) &PRX_ZERO_W;
         len = 0;
-        ((Str_000038CC *) this)->Set(*(const Str_000038CC *) &o);
+        VWStr::operator=(o);
     }
     ~WStr7BF0() { ((Str_000038CC *) this)->~Str_000038CC(); }
     WStr7BF0 &operator=(const WStr7BF0 &o) {
-        ((Str_000038CC *) this)->Set(*(const Str_000038CC *) &o);
+        VWStr::operator=(o);
         return *this;
     }
     WStr7BF0 &Append(const WStr7BF0 &b) {
-        return *(WStr7BF0 *) &((VWStr *)this)->Append(b.buf, b.len);
+        return *(WStr7BF0 *) &VWStr::Append(b.buf, b.len);
     }
 };
 

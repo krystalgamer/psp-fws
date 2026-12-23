@@ -5331,7 +5331,8 @@ struct S_886C0; struct N_886C0; struct N_88790; struct N_88860; struct N_88930;
 struct S_88A00; struct N_88A00; struct N_88A7C; struct N_88AF8; struct N_88B74;
 extern "C" {
 void func_00088218(s32 *);
-void *func_00088570(void *, u32, void *, s32 *);
+struct Cache_88570;
+void *func_00088570(Cache_88570 *, u32, void *, s32 *);
 s32 func_000886C0(S_886C0 *, N_886C0 *, s32, s32);
 s32 func_00088790(S_886C0 *, N_88790 *, s32, s32);
 s32 func_00088860(S_886C0 *, N_88860 *, s32, s32);
@@ -5644,8 +5645,7 @@ struct Cache_88570 {
     Entry_88570 *entries;
 };
 
-extern "C" void *func_00088570(void *cache_, u32 hash, void *key, s32 *hit) {
-    Cache_88570 *cache = (Cache_88570 *)cache_;
+extern "C" void *func_00088570(Cache_88570 *cache, u32 hash, void *key, s32 *hit) {
     if (hit == 0) {
         return 0;
     }

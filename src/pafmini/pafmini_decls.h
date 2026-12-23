@@ -4625,9 +4625,7 @@ class MusicResource;
 namespace paf {
 class PhMicon : public PhWidget {
 public:
-#if FW_VERSION == 100
     PhMicon(PhWidget *parent, PhAppear *appear);
-#endif
     void SetMovie(MiconRCPtr<MovieResource> const&);
     void GetMovie(MiconRCPtr<MovieResource>&) const;
     void SetMusic(MiconRCPtr<MusicResource> const&);
@@ -6203,14 +6201,12 @@ void _ZN10psjsvector13element_shiftE(void);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
-void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
 void _ZN8psjsname18null_psjs_char_strE(void);
 void _ZN9PSJSErrorC2ERK11PSJSContext(void);
@@ -6482,7 +6478,6 @@ s32 func_00010FF4(PSJSObject *arg0, s32 arg1);
 #else
 s32 func_00010FF4(s32 arg0, s32 arg1);
 #endif
-s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 void func_0003E8D0(void **p);
 struct Res_11418;
 #if FW_VERSION == 100
@@ -7524,13 +7519,8 @@ s32 func_000564E8(paf::PhWidget *arg0, s32 arg1);
 s32 func_000564E8(s32 arg0, s32 arg1);
 #endif
 s32 func_00056514(void);
-void func_00066DB4(char *self);
-void func_00066E10(char *self);
-void func_0007E574(char *self);
 s32 func_0003F754(s32);
 s32 func_0003F504(void *);
-void func_00056BD8(char *self);
-void func_00056C30(char *self);
 void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
@@ -9156,7 +9146,8 @@ char *func_000C0C74(const char *s, char c);
 s32 func_000C0C84(s32 arg0);
 s32 func_000C0CCC(u8 *arg0, s32 arg1);
 u32 func_000C0FDC(const char *s, const char *set);
-void func_000C1434(s32 arg0);
+struct S_DBEE8;
+void func_000C1434(struct S_DBEE8 *arg0);
 void func_000C20A4(s32 arg0);
 s16 func_000C20D8(s32 arg0, s16 arg1);
 s32 func_000C2764(void);
@@ -9952,7 +9943,11 @@ extern const float D_000D7EF4;
 float func_00051BF8(void *, float, float);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100 && defined(__cplusplus)
+void *func_0008CE5C(vec4 *, const vec4 *, float, const vec4 *);
+#else
 void *func_0008CE5C(void *, const void *, float, const void *);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000539F8(s32 *, s32 *, s32);
@@ -10530,7 +10525,8 @@ extern u8 D_00137F8A;
 extern s16 D_00137F8C;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-s16 func_000C2C1C(void *);
+struct S_DD6D0;
+s16 func_000C2C1C(struct S_DD6D0 *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_00137E1A;
@@ -10593,13 +10589,15 @@ extern u16 D_00134914;
 extern struct S5DB0 D_00134B04[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C6260(void *);
+struct S_E0D14;
+void func_000C6260(struct S_E0D14 *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00134A98[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-extern u8 *D_00135994;
+struct Buf_CCA28;
+extern struct Buf_CCA28 *D_00135994;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00137D6C;

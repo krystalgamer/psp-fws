@@ -8687,22 +8687,19 @@ void scePaf_6DD28F44(void) {
     func_00074B60();
 }
 
-void func_0006158C(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_a2;
-
-    var_a2 = arg2;
-    if (var_a2 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x70)));
-        func_00074BEC(temp_v0, arg0);
-        var_a2 = temp_v0;
+static inline paf::PhAppear *mkApp_6158C(paf::PhMicon *m, paf::PhAppear *appear) {
+    if (appear == 0) {
+        s32 temp_v0 = (s32) operator new((unsigned int) 0x70);
+        func_00074BEC(temp_v0, m);
+        appear = (paf::PhAppear *) temp_v0;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(arg0, arg1, var_a2);
-    arg0->unk0 = &D_000D8990;
-    arg0->unk14 = 0x100;
+    return appear;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
+paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, mkApp_6158C(this, appear)) {
+    flags = 0x100;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007A33C);
 

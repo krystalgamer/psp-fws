@@ -1082,9 +1082,7 @@ class MusicResource;
 namespace paf {
 class PhMicon : public PhWidget {
 public:
-#if FW_VERSION == 100
     PhMicon(PhWidget *parent, PhAppear *appear);
-#endif
     void SetMovie(MiconRCPtr<MovieResource> const&);
     void GetMovie(MiconRCPtr<MovieResource>&) const;
     void SetMusic(MiconRCPtr<MusicResource> const&);
@@ -8467,14 +8465,12 @@ void _ZN14Class_0019D238D2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
-void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
 #ifdef __cplusplus
 #endif

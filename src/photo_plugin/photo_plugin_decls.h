@@ -221,6 +221,8 @@ public:
 class Class_00025008_2 {
 public:
     virtual ~Class_00025008_2();
+    s32 unk04;
+    s32 unk08;
 };
 #endif
 

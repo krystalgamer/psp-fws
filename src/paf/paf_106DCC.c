@@ -5407,7 +5407,8 @@ extern "C" {
 void func_0011689C(s32 *);
 s32 func_000B8E04(s32 *);
 s32 func_000B8E4C(s32 *);
-void *func_00116BF4(void *, u32, void *, s32 *);
+struct Cache_116BF4;
+void *func_00116BF4(Cache_116BF4 *, u32, void *, s32 *);
 s32 func_00116D44(S_886C0 *, N_886C0 *, s32, s32);
 s32 func_00116E14(S_886C0 *, N_88790 *, s32, s32);
 s32 func_00116EE4(S_886C0 *, N_88860 *, s32, s32);
@@ -5781,8 +5782,7 @@ struct Cache_116BF4 {
     Entry_116BF4 *entries;
 };
 
-extern "C" void *func_00116BF4(void *cache_, u32 hash, void *key, s32 *hit) {
-    Cache_116BF4 *cache = (Cache_116BF4 *)cache_;
+extern "C" void *func_00116BF4(Cache_116BF4 *cache, u32 hash, void *key, s32 *hit) {
     if (hit == 0) {
         return 0;
     }
