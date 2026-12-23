@@ -162,15 +162,11 @@ extern "C" {
     s32 func_00006F40(s32);
     s32 func_00005974(s32);
     s32 func_000028A8(s32);
-    extern s32 D_00065DF4;
-    extern s32 D_00065DF8;
     extern s32 D_00065E08;
-    extern s32 D_00065E0C;
     extern s32 D_000496D0;
 }
 struct S_E08 { u8 pad[0x20]; s32 f20; };
 struct S_6A4 { u8 pad[0x50]; s32 f50; void *f54; };
-struct S_DEC { u8 pad[0x24]; s32 f24; };
 struct S_DE0 { u8 pad[0x10]; s32 f10; s32 f14; };
 
 extern "C" void func_0000230C(s32 arg0) {
@@ -178,15 +174,15 @@ extern "C" void func_0000230C(s32 arg0) {
     func_0000E828(4);
     D_000496A4 = (s32) func_00009C54(arg0, D_00065DE0);
     D_00065DE4 = func_0000F42C(arg0, D_00065DE0);
-    D_00065DEC = func_000080A4(arg0);
+    D_00065DEC = (MsvPageCtl *) func_000080A4(arg0);
     D_00065DF0 = func_0001C08C(arg0, D_00065DE0);
-    D_00065DF4 = func_00008744(arg0, D_00065DE0);
-    D_00065DFC = func_00014608(arg0, D_00065DE0);
-    D_00065DF8 = func_00019014(arg0);
-    D_00065E00 = func_0001B4C4(arg0);
-    D_00065E04 = (Unk_D_00065E04 *) func_0001BAD4(arg0);
+    D_00065DF4 = (MsvPageCtl *) func_00008744(arg0, D_00065DE0);
+    D_00065DFC = (MsvPageCtl *) func_00014608(arg0, D_00065DE0);
+    D_00065DF8 = (MsvPageCtl *) func_00019014(arg0);
+    D_00065E00 = (MsvPageCtl *) func_0001B4C4(arg0);
+    D_00065E04 = (MsvPageCtl *) func_0001BAD4(arg0);
     D_00065E08 = func_00007798(arg0);
-    D_00065E0C = func_00006F40(arg0);
+    D_00065E0C = (MsvPageCtl *) func_00006F40(arg0);
     D_000496D0 = func_00005974(arg0);
     if (D_00065E08 != 0) {
         ((S_E08 *) D_00065E08)->f20 = D_000496A4;
@@ -196,7 +192,7 @@ extern "C" void func_0000230C(s32 arg0) {
         ((S_6A4 *) D_000496A4)->f54 = (void *) D_00065DF0;
     }
     if (D_00065DEC != 0) {
-        ((S_DEC *) D_00065DEC)->f24 = D_00065DF0;
+        D_00065DEC->f24 = D_00065DF0;
     }
     if (D_00065DE0 != 0) {
         ((S_DE0 *) D_00065DE0)->f10 = D_00065DE4;

@@ -5868,11 +5868,25 @@ extern s32 D_00065D4C;
 extern s32 D_00065DDC;
 extern s32 D_00065DE0;
 extern s32 D_00065DE4;
+#ifdef __cplusplus
+extern MsvPageCtl *D_00065DEC;
+extern s32 D_00065DF0;
+extern MsvPageCtl *D_00065DF4;
+extern MsvPageCtl *D_00065DF8;
+extern MsvPageCtl *D_00065DFC;
+extern MsvPageCtl *D_00065E00;
+extern MsvPageCtl *D_00065E04;
+extern MsvPageCtl *D_00065E0C;
+#else
 extern s32 D_00065DEC;
 extern s32 D_00065DF0;
+extern s32 D_00065DF4;
+extern s32 D_00065DF8;
 extern s32 D_00065DFC;
 extern s32 D_00065E00;
 extern struct Unk_D_00065E04 *D_00065E04;
+extern s32 D_00065E0C;
+#endif
 extern s32 D_00065E18;
 extern struct D_00065E24_s D_00065E24;
 extern M2C_UNK D_00065EB0;
