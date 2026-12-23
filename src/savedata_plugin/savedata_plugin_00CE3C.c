@@ -541,17 +541,16 @@ struct Ctx_9C84 {
 
 extern "C" s32 func_00014C7C(s32 *, s32 *, s32 *, s32 *);
 
-void func_00009C84(paf::PhWidget *, paf::PhEvent *arg1, void *arg2) {
-    Evt_9C84 *evt = (Evt_9C84 *)arg1;
-    Ctx_9C84 *ctx = (Ctx_9C84 *)arg2;
-    u16 type = evt->f4;
+void func_00009C84(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
+    Ctx_9C84 *ctx = (Ctx_9C84 *)userData;
+    u16 type = evt->type;
     if (ctx == 0) return;
     if (type != 0x401) return;
     if ((ctx->b1D & 1) == 0) return;
-    switch (evt->fC) {
+    switch (evt->unkC) {
         case 0:
             ctx->f8->b51 = true;
-            if (evt->f10 == 2) {
+            if (evt->unk10 == 2) {
                 ctx->b4 = false;
                 func_0000B258((SuStateObj *)(ctx->f8->f14), 0x80101003);
             } else {
@@ -995,10 +994,7 @@ struct Obj_A440 {
 };
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 
-extern "C" s32 func_0000A440(s32 arg0, void *arg1, s32 arg2) {
-    Obj_A440 *self = (Obj_A440 *)arg0;
-    const char *dir = (const char *)arg1;
-    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+extern "C" s32 func_0000A440(Obj_A440 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
@@ -1013,16 +1009,16 @@ extern "C" s32 func_0000A440(s32 arg0, void *arg1, s32 arg2) {
         return -1;
     }
     s32 nDir = r;
-    self->fC = new DirEnt_A440[count];
-    if (self->fC == 0) {
+    obj->fC = new DirEnt_A440[count];
+    if (obj->fC == 0) {
         delete[] dirBuf;
         return -0x64;
     }
-    self->f14 = new bool[count];
-    if (self->f14 == 0) {
+    obj->f14 = new bool[count];
+    if (obj->f14 == 0) {
         delete[] dirBuf;
-        if (self->fC != 0) delete[] self->fC;
-        self->fC = 0;
+        if (obj->fC != 0) delete[] obj->fC;
+        obj->fC = 0;
         return -0x64;
     }
     for (i = 0; i < count; i++) {
@@ -1041,20 +1037,20 @@ extern "C" s32 func_0000A440(s32 arg0, void *arg1, s32 arg2) {
             }
         }
         if (j == nDir) {
-            self->f14[i] = false;
-            sce_paf_private_memset(self->fC[i].info, 0, 0x10);
-            self->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&self->fC[i], full, 0x20);
+            obj->f14[i] = false;
+            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
+            obj->fC[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
         } else {
-            self->f14[i] = true;
-            sce_paf_private_memcpy(&self->fC[i], &dirBuf[j], sizeof(DirEnt_A440));
-            self->fC[i].origName = names[i];
+            obj->f14[i] = true;
+            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_A440));
+            obj->fC[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    self->f8 = count;
-    self->f10 = self->fC;
-    self->b5 = true;
+    obj->f8 = count;
+    obj->f10 = obj->fC;
+    obj->b5 = true;
     return count;
 }
 #elif FW_VERSION < 201
@@ -1100,10 +1096,7 @@ struct Obj_A724 {
 };
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 
-extern "C" s32 func_0000A724(s32 arg0, void *arg1, s32 arg2) {
-    Obj_A724 *self = (Obj_A724 *)arg0;
-    const char *dir = (const char *)arg1;
-    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+extern "C" s32 func_0000A724(Obj_A724 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -1119,8 +1112,8 @@ extern "C" s32 func_0000A724(s32 arg0, void *arg1, s32 arg2) {
         return r;
     }
     s32 nDir = r;
-    self->fC = new DirEnt_A724[count];
-    if (self->fC == 0) {
+    obj->fC = new DirEnt_A724[count];
+    if (obj->fC == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -1137,17 +1130,17 @@ extern "C" s32 func_0000A724(s32 arg0, void *arg1, s32 arg2) {
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&self->fC[matched], &dirBuf[j], sizeof(DirEnt_A724));
-                    self->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_A724));
+                    obj->fC[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    self->b5 = true;
-    self->f10 = self->fC;
-    self->f8 = matched;
+    obj->b5 = true;
+    obj->f10 = obj->fC;
+    obj->f8 = matched;
     return matched;
 }
 #elif FW_VERSION < 201
@@ -1561,7 +1554,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B22C);
 #if FW_VERSION == 100
 void func_0000B258(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk18 != 0) {
-        func_0000B55C((u8 *) arg0 + 4, &arg1);
+        func_0000B55C((SuVec *)((u8 *) arg0 + 4), &arg1);
         ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
 }
@@ -1722,10 +1715,9 @@ void func_0000B518(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION < 271
-void func_0000B55C(void *arr, const s32 *v) {
-    SuVec *obj = (SuVec *)arr;
+void func_0000B55C(SuVec *obj, const s32 *v) {
     if (obj->capacity < obj->count + 1) {
-        func_00005AEC((s32) arr, obj->capacity + 10);
+        func_00005AEC((struct M67A *) obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
@@ -2045,8 +2037,7 @@ struct SdMgrE554 {
     SdVecE554 vec;
 };
 
-extern "C" void func_0000E554(void *arg0, s32 job, s32 state) {
-    SdMgrE554 *mgr = (SdMgrE554 *)arg0;
+extern "C" void func_0000E554(SdMgrE554 *mgr, s32 job, s32 state) {
     SdIterE554 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
         it = mgr->vec.lists[i].begin();
@@ -2839,18 +2830,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010104);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000E840(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    func_0000D850(arg0);
+void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000D850((s32)obj);
     obj->unk0C = arg3;
     obj->unk10 = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000E840(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    func_0000D850(arg0);
+void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000D850((s32)obj);
     obj->unk0C = arg3;
     obj->unk10 = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
@@ -2911,7 +2900,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010B84);
 void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     ((SuStateObj *)arg0)->unk18 = arg4;
     ((SpPageFlags *)arg0)->unk1C = 1;
-    func_0000E840((s32) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+    func_0000E840((SuStateObj *) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
 }
 #endif
 

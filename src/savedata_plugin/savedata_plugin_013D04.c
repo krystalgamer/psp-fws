@@ -328,10 +328,7 @@ s32 func_000143D4(const char *pFilePath, s32 *size) {
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022838);
 
-s32 func_0001445C(s32 arg0, s32 arg1, s32 arg2) {
-    const char *pDirName = (const char *) arg0;
-    const char *pFileName = (const char *) arg1;
-    s32 *size = (s32 *) arg2;
+s32 func_0001445C(const char *pDirName, const char *pFileName, s32 *size) {
     u8 st[0x60];
     char path[0x100];
     s32 r;

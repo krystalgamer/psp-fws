@@ -15,7 +15,6 @@ extern "C" {
     extern s32 D_00021CB0;
     void func_000065FC(s32);
     void func_0000E500(void *, s32);
-    void func_0000E554(void *, s32, s32);
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
     void func_00006688(s32, void *, s32, u32);
 }
@@ -153,7 +152,7 @@ extern "C" void func_00006688(s32 a0, void *p1, s32 a2, u32 code) {
     if (self == 0) {
         return;
     }
-    func_0000E554((void *) self->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *) self->f18, a2, 3);
     if (self->f51 != 0) {
         return;
     }
@@ -257,7 +256,7 @@ extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     }
     func_0000D850(self->f2C);
     D_00021CB0 = 0;
-    func_0000E554(self->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *)self->f18, a2, 3);
     if (self->f51 != 0) {
         return;
     }
@@ -451,7 +450,7 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
     }
     D_00021CB0 = 0;
     func_0000D850(self->unk2C);
-    func_0000E554(self->unk18, job, 3);
+    func_0000E554((struct SdMgrE554 *)self->unk18, job, 3);
     if (self->unk51 != 0) {
         return;
     }
@@ -565,7 +564,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         void *obj18 = arg1->unk18;
         s32 job = Job_Start(0, (s32 *)func_00006B8C, arg1, -1, -1, (s32 *)func_00006D58);
         func_0000E500(obj18, job);
-        func_0000E554(arg1->unk18, job, 2);
+        func_0000E554((struct SdMgrE554 *)arg1->unk18, job, 2);
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     } else if (sp24 == 1) {
         if (arg1->unk24->unk4 == 0) {
@@ -860,7 +859,7 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     }
     func_00010104(2, 1);
     func_0000D850(self->f2C);
-    func_0000E554(self->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *)self->f18, a2, 3);
     if (self->f51 != 0) {
         return;
     }
