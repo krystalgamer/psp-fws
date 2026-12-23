@@ -981,7 +981,68 @@ free_tmp:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007F24);
+s32 func_00007F24(s32 fd, s32 *blks, s32 pos, s32 valid, u8 *buf) {
+    u8 tmp[0x10];
+    s32 idx;
+    s32 ret;
+    s32 sec;
+    s32 tries = 6;
+
+    ret = pos;
+    if (valid == 0 || (sec = func_00008EB0(&idx, ret)) < 0) {
+        idx = 1;
+        buf = 0;
+    } else if (blks[idx] < 0) {
+        buf = 0;
+    } else {
+        ret = func_00006C40(fd, blks[idx], sec, buf, tmp);
+        if (ret < 0) {
+            if (ret != (s32)0x80505003) {
+                return ret;
+            }
+            buf = 0;
+            blks[idx] = -1;
+        } else if ((tmp[0] & 0x40) == 0) {
+            buf = 0;
+            blks[idx] = -1;
+        } else {
+            blks[idx] = -1;
+        }
+    }
+    if (blks[idx ^ 1] < 0) {
+        ret = func_00006B3C(fd);
+        if (ret < 0) {
+            return ret;
+        }
+        blks[idx ^ 1] = ret;
+    }
+    if (blks[idx] < 0) {
+        s32 id;
+        for (;;) {
+            ret = func_00006B3C(fd);
+            if (ret < 0) {
+                return ret;
+            }
+            id = ret;
+            ret = 0;
+            if (buf != 0) {
+                ret = func_00006EAC(fd, id, 0, buf, tmp);
+                if (ret < 0) {
+                    if (ret == (s32)0x80505003) {
+                        if (tries-- <= 0) {
+                            return 0x80504003;
+                        }
+                        continue;
+                    }
+                }
+            }
+            break;
+        }
+        blks[idx] = id;
+        return ret;
+    }
+    return 0;
+}
 
 s32 func_000080F8(s32 fd, s32 *out, s32 arg2, u8 *buf) {
     u8 extra[16];
