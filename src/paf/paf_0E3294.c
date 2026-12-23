@@ -166,30 +166,31 @@ struct Spin_E32CC {
     u8 f674;
     u8 pad675[3];
     struct { Item_E32CC **p; inline Item_E32CC *&operator[](s32 i) { return *(p + i); } } items678;
+    void Update();
 };
 
-extern "C" void func_000E32CC(Spin_E32CC *self) {
-    if (self->f348 != self->f344) {
-        s32 prev = (self->f348 == -1) ? self->f338 : self->f348;
-        s32 cur = self->f344;
-        if (self->f333 != 0) {
-            self->items678[prev]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
-            self->items678[prev]->SetPos(mkv_e32cc(0.0f, (float)self->f34C * 10.0f, 0.0f, 1.0f), self->f358);
-            self->items678[cur]->SetPos(mkv_e32cc(0.0f, (float)self->f34C * -10.0f, 0.0f, 1.0f));
-            self->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f), self->f358);
-            self->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f), self->f358);
-            self->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
-            self->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 1.0f), self->f358);
+void Spin_E32CC::Update() {
+    if (this->f348 != this->f344) {
+        s32 prev = (this->f348 == -1) ? this->f338 : this->f348;
+        s32 cur = this->f344;
+        if (this->f333 != 0) {
+            this->items678[prev]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
+            this->items678[prev]->SetPos(mkv_e32cc(0.0f, (float)this->f34C * 10.0f, 0.0f, 1.0f), this->f358);
+            this->items678[cur]->SetPos(mkv_e32cc(0.0f, (float)this->f34C * -10.0f, 0.0f, 1.0f));
+            this->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f), this->f358);
+            this->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f), this->f358);
+            this->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
+            this->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 1.0f), this->f358);
         } else {
-            self->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
-            self->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
-            self->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 1.0f));
+            this->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
+            this->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
+            this->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 1.0f));
         }
-        self->f674 = 1;
+        this->f674 = 1;
     }
-    func_000F0C3C(self);
-    if (self->f320 == 0.0f && self->f674 != 0) {
-        Item_E32CC *w = self->items678[self->f344];
+    func_000F0C3C(this);
+    if (this->f320 == 0.0f && this->f674 != 0) {
+        Item_E32CC *w = this->items678[this->f344];
         if (((w->flags10 >> 12) & 1) == 0) {
             vec4 sz;
             w->GetStyle(0x12, &sz);
@@ -197,12 +198,12 @@ extern "C" void func_000E32CC(Spin_E32CC *self) {
                 vec4 pad = mkv_e32cc(34.0f, 0.0f, 0.0f, 1.0f);
                 func_00118BEC(&sz, &pad);
             }
-            if (self->f333 != 0) {
-                self->f670->SetSize(sz, self->f358);
+            if (this->f333 != 0) {
+                this->f670->SetSize(sz, this->f358);
             } else {
-                self->f670->SetSize(sz);
+                this->f670->SetSize(sz);
             }
-            self->f674 = 0;
+            this->f674 = 0;
         }
     }
 }
@@ -239,6 +240,12 @@ struct Vec_89834 {
 struct Obj_89834 {
     u8 pad[0x678];
     Vec_89834 vec;
+    s32 SetPropBool(u32 key, s32 prop, bool val);
+    s32 SetPropInt(u32 key, s32 prop, s32 val);
+    s32 SetPropFloat(u32 key, s32 prop, float val);
+    s32 SetPropVec(u32 key, s32 prop, const vec4 &val);
+    s32 SetTex1(paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3);
+    s32 SetTex2(paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3);
 };
 extern "C" s32 func_000F0F6C(void *, u32, s32, bool);
 extern "C" s32 func_000F1080(void *, u32, s32, s32);
@@ -247,92 +254,92 @@ extern "C" s32 func_000F129C(void *, u32, s32, const vec4 &);
 extern "C" s32 func_000F13B0(void *, void *, u32, s32);
 extern "C" s32 func_000F14FC(void *, void *, u32, s32);
 
-extern "C" s32 func_00089834(Obj_89834 *self, u32 key, s32 prop, bool val) {
+s32 Obj_89834::SetPropBool(u32 key, s32 prop, bool val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000F0F6C(self, key, prop, val);
+    if (idx < 0 || idx >= (s32)this->vec.size()) return func_000F0F6C(this, key, prop, val);
     switch (cmd) {
-        case 9: return ((s32 (*)(void *, s32, bool))(*(void ***)self->vec[idx])[0x68 / 4])(self->vec[idx], prop, val);
+        case 9: return ((s32 (*)(void *, s32, bool))(*(void ***)this->vec[idx])[0x68 / 4])(this->vec[idx], prop, val);
         case 10:
-            for (u32 i = 0; i < self->vec.size(); i++)
-                r |= ((s32 (*)(void *, s32, bool))(*(void ***)self->vec[i])[0x68 / 4])(self->vec[i], prop, val);
+            for (u32 i = 0; i < this->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, bool))(*(void ***)this->vec[i])[0x68 / 4])(this->vec[i], prop, val);
             return r;
     }
-    return func_000F0F6C(self, key, prop, val);
+    return func_000F0F6C(this, key, prop, val);
 }
 
-extern "C" s32 func_0008993C(Obj_89834 *self, u32 key, s32 prop, s32 val) {
+s32 Obj_89834::SetPropInt(u32 key, s32 prop, s32 val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000F1080(self, key, prop, val);
+    if (idx < 0 || idx >= (s32)this->vec.size()) return func_000F1080(this, key, prop, val);
     switch (cmd) {
-        case 9: return ((s32 (*)(void *, s32, s32))(*(void ***)self->vec[idx])[0x6C / 4])(self->vec[idx], prop, val);
+        case 9: return ((s32 (*)(void *, s32, s32))(*(void ***)this->vec[idx])[0x6C / 4])(this->vec[idx], prop, val);
         case 10:
-            for (u32 i = 0; i < self->vec.size(); i++)
-                r |= ((s32 (*)(void *, s32, s32))(*(void ***)self->vec[i])[0x6C / 4])(self->vec[i], prop, val);
+            for (u32 i = 0; i < this->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, s32))(*(void ***)this->vec[i])[0x6C / 4])(this->vec[i], prop, val);
             return r;
     }
-    return func_000F1080(self, key, prop, val);
+    return func_000F1080(this, key, prop, val);
 }
 
-extern "C" s32 func_00089A44(Obj_89834 *self, u32 key, s32 prop, float val) {
+s32 Obj_89834::SetPropFloat(u32 key, s32 prop, float val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000F1194(self, key, prop, val);
+    if (idx < 0 || idx >= (s32)this->vec.size()) return func_000F1194(this, key, prop, val);
     switch (cmd) {
-        case 9: return ((s32 (*)(void *, s32, float))(*(void ***)self->vec[idx])[0x70 / 4])(self->vec[idx], prop, val);
+        case 9: return ((s32 (*)(void *, s32, float))(*(void ***)this->vec[idx])[0x70 / 4])(this->vec[idx], prop, val);
         case 10:
-            for (u32 i = 0; i < self->vec.size(); i++)
-                r |= ((s32 (*)(void *, s32, float))(*(void ***)self->vec[i])[0x70 / 4])(self->vec[i], prop, val);
+            for (u32 i = 0; i < this->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, float))(*(void ***)this->vec[i])[0x70 / 4])(this->vec[i], prop, val);
             return r;
     }
-    return func_000F1194(self, key, prop, val);
+    return func_000F1194(this, key, prop, val);
 }
 
-extern "C" s32 func_00089B48(Obj_89834 *self, u32 key, s32 prop, const vec4 &val) {
+s32 Obj_89834::SetPropVec(u32 key, s32 prop, const vec4 &val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000F129C(self, key, prop, val);
+    if (idx < 0 || idx >= (s32)this->vec.size()) return func_000F129C(this, key, prop, val);
     switch (cmd) {
-        case 9: return ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[idx])[0x74 / 4])(self->vec[idx], prop, val);
+        case 9: return ((s32 (*)(void *, s32, const vec4 &))(*(void ***)this->vec[idx])[0x74 / 4])(this->vec[idx], prop, val);
         case 10:
-            for (u32 i = 0; i < self->vec.size(); i++)
-                r |= ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[i])[0x74 / 4])(self->vec[i], prop, val);
+            for (u32 i = 0; i < this->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, const vec4 &))(*(void ***)this->vec[i])[0x74 / 4])(this->vec[i], prop, val);
             return r;
     }
-    return func_000F129C(self, key, prop, val);
+    return func_000F129C(this, key, prop, val);
 }
 
-extern "C" s32 func_00089C50(Obj_89834 *self, paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
+s32 Obj_89834::SetTex1(paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000F13B0(self, &tex, key, a3);
-    if (cmd == 9) return ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[idx])[0xA8 / 4])(self->vec[idx], tex, 0);
+    if (idx < 0 || idx >= (s32)this->vec.size()) return func_000F13B0(this, &tex, key, a3);
+    if (cmd == 9) return ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this->vec[idx])[0xA8 / 4])(this->vec[idx], tex, 0);
     if (cmd == 10) {
-        for (u32 i = 0; i < self->vec.size(); i++)
-            r |= ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[i])[0xA8 / 4])(self->vec[i], tex, 0);
+        for (u32 i = 0; i < this->vec.size(); i++)
+            r |= ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this->vec[i])[0xA8 / 4])(this->vec[i], tex, 0);
         return r;
     }
-    return func_000F13B0(self, &tex, key, a3);
+    return func_000F13B0(this, &tex, key, a3);
 }
 
-extern "C" s32 func_00089D48(Obj_89834 *self, paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
+s32 Obj_89834::SetTex2(paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000F14FC(self, &tex, key, a3);
-    if (cmd == 9) return ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[idx])[0xB0 / 4])(self->vec[idx], tex, 0);
+    if (idx < 0 || idx >= (s32)this->vec.size()) return func_000F14FC(this, &tex, key, a3);
+    if (cmd == 9) return ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this->vec[idx])[0xB0 / 4])(this->vec[idx], tex, 0);
     if (cmd == 10) {
-        for (u32 i = 0; i < self->vec.size(); i++)
-            r |= ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[i])[0xB0 / 4])(self->vec[i], tex, 0);
+        for (u32 i = 0; i < this->vec.size(); i++)
+            r |= ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this->vec[i])[0xB0 / 4])(this->vec[i], tex, 0);
         return r;
     }
-    return func_000F14FC(self, &tex, key, a3);
+    return func_000F14FC(this, &tex, key, a3);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089834);
@@ -368,13 +375,14 @@ struct Obj_89E40 {
     u8 b332;
     u8 pad333[0x345];
     Vec_89E40 vec;
+    void SetVec(const vec4 &v);
 };
 vec4 clamp4(const vec4 &, float, float);
-extern "C" void func_00089E40(Obj_89E40 *self, const vec4 &v) {
-    self->v210 = clamp4(v, 0.0f, 1.0f);
-    if (self->b332 != 0) {
-        for (u32 i = 0; i < self->vec.size(); i++) {
-            ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(self->vec[i], 0, &v);
+void Obj_89E40::SetVec(const vec4 &v) {
+    this->v210 = clamp4(v, 0.0f, 1.0f);
+    if (this->b332 != 0) {
+        for (u32 i = 0; i < this->vec.size(); i++) {
+            ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(this->vec[i], 0, &v);
         }
     }
 }
@@ -399,6 +407,7 @@ struct Obj_89F00 {
     u32 f350;
     u8 pad354[0x324];
     Vec_89F00 vec;
+    s32 SetCount(s32 count, bool flag);
 };
 extern "C" s32 func_000F1840(void *, s32, s32, bool);
 struct Vec_8A1D8;
@@ -408,41 +417,41 @@ struct Lbl_89F00 {
     u8 raw[0x330];
     Lbl_89F00(void *p, void *a) { new (this) paf::PhLabelText((paf::PhWidget *)p, (paf::PhAppear *)a); }
 };
-extern "C" s32 func_00089F00(Obj_89F00 *self, s32 count, bool flag) {
-    s32 ret = func_000F1840(self, 0, count - 1, flag);
+s32 Obj_89F00::SetCount(s32 count, bool flag) {
+    s32 ret = func_000F1840(this, 0, count - 1, flag);
     if (ret != 0) return ret;
-    func_0008A1D8((Vec_8A1D8 *)&self->vec, count);
+    func_0008A1D8((Vec_8A1D8 *)&this->vec, count);
     for (s32 i = 0; i < count; i++) {
-        self->vec[i] = new Lbl_89F00(self, 0);
-        ((s32 (*)(void *, s32, u32))(*(void ***)self->vec[i])[0x6C / 4])(self->vec[i], 0xE, (self->f350 & ~0xF0) | 0x30);
-        ((s32 (*)(void *, s32, s32))(*(void ***)self->vec[i])[0x6C / 4])(self->vec[i], 0xF, 0x70);
-        ((s32 (*)(void *, s32, float))(*(void ***)self->vec[i])[0x70 / 4])(self->vec[i], 0x1B, 7.605f);
+        this->vec[i] = new Lbl_89F00(this, 0);
+        ((s32 (*)(void *, s32, u32))(*(void ***)this->vec[i])[0x6C / 4])(this->vec[i], 0xE, (this->f350 & ~0xF0) | 0x30);
+        ((s32 (*)(void *, s32, s32))(*(void ***)this->vec[i])[0x6C / 4])(this->vec[i], 0xF, 0x70);
+        ((s32 (*)(void *, s32, float))(*(void ***)this->vec[i])[0x70 / 4])(this->vec[i], 0x1B, 7.605f);
         {
             vec4 one;
             one.x = 1.0f; one.y = 1.0f; one.z = 1.0f; one.w = 1.0f;
-            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[i])[0x74 / 4])(self->vec[i], 0x25, one);
+            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)this->vec[i])[0x74 / 4])(this->vec[i], 0x25, one);
         }
         {
             vec4 one;
             one.x = 1.0f; one.y = 1.0f; one.z = 1.0f; one.w = 1.0f;
-            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[i])[0x74 / 4])(self->vec[i], 0x26, one);
+            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)this->vec[i])[0x74 / 4])(this->vec[i], 0x26, one);
         }
-        ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(self->vec[i], 0, &self->v210);
+        ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(this->vec[i], 0, &this->v210);
         {
-            void *p = self->vec[i];
+            void *p = this->vec[i];
             vec4 sc;
             sc.x = 1.0f; sc.y = 1.0f; sc.z = 1.0f; sc.w = 0.0f;
             ((s32 (*)(void *, const vec4 &))(*(void ***)p)[0x50 / 4])(p, sc);
             ((paf::PhWidget *)p)->KillTimerCB(0x1000002);
         }
         {
-            paf::PhWidget *p = (paf::PhWidget *)self->vec[i];
-            float f = self->f208;
+            paf::PhWidget *p = (paf::PhWidget *)this->vec[i];
+            float f = this->f208;
             ((void (*)(void *, s32, float))(*(void ***)p)[0x54 / 4])(p, 1, f);
             p->KillTimerCB(0x1000003);
         }
     }
-    func_000F18E8(self);
+    func_000F18E8(this);
     return 0;
 }
 #else
@@ -487,11 +496,12 @@ struct Host_E40D0 {
     u32 flags;
     u8 pad354[0x670 - 0x354];
     Sub_E40D0 *sub;
+    void Update();
 };
 
-extern "C" void func_000E40D0(Host_E40D0 *self) {
+void Host_E40D0::Update() {
     float x = 0.0f;
-    u32 f = self->flags;
+    u32 f = this->flags;
     if (f & 1) {
         x = -17.0f;
     } else if (f & 2) {
@@ -502,7 +512,7 @@ extern "C" void func_000E40D0(Host_E40D0 *self) {
     v.y = 0.0f;
     v.z = 0.0f;
     v.w = 1.0f;
-    Sub_E40D0 *s = self->sub;
+    Sub_E40D0 *s = this->sub;
     s->vptr->v74(s, 0x10, &v);
 }
 extern const u32 D_0012E8C4_pad[3] = {0, 0, 0};
@@ -527,34 +537,35 @@ struct Vec_8A1D8 {
     void **data;
     s32 size;
     s32 cap;
+    void Resize(s32 new_size);
 };
 
-extern "C" void func_0008A1D8(Vec_8A1D8 *self, s32 new_size) {
-    if (new_size < self->size) {
-        s32 cap = self->cap;
-        while (new_size < self->size) {
-            self->size--;
-            if (self->size < cap - 20) {
+void Vec_8A1D8::Resize(s32 new_size) {
+    if (new_size < this->size) {
+        s32 cap = this->cap;
+        while (new_size < this->size) {
+            this->size--;
+            if (this->size < cap - 20) {
                 cap -= 10;
             }
         }
-        if (self->cap != cap) {
-            func_0008A2D0((s32) self, cap);
+        if (this->cap != cap) {
+            func_0008A2D0((s32) this, cap);
         }
-    } else if (self->size < new_size) {
-        s32 cap = self->cap;
+    } else if (this->size < new_size) {
+        s32 cap = this->cap;
         while (cap < new_size) {
             cap += 10;
         }
-        if (self->cap != cap) {
-            func_0008A2D0((s32) self, cap);
+        if (this->cap != cap) {
+            func_0008A2D0((s32) this, cap);
         }
         void *val;
-        for (s32 i = self->size; i < new_size; i++) {
-            void **p = &self->data[i];
+        for (s32 i = this->size; i < new_size; i++) {
+            void **p = &this->data[i];
             if (p != 0) *p = val;
         }
-        self->size = new_size;
+        this->size = new_size;
     }
 }
 #elif FW_VERSION < 151
