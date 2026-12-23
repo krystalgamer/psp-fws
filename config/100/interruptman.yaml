@@ -56,6 +56,8 @@ segments:
       - [0x80, c, interruptman]
       - [0xA34, c, interruptman_9B4]
       - [0xAD4, c, interruptman_A54]
+      - [0x1F1C, c, interruptman_1E9C]
+      - [0x1F84, c, interruptman_1F04]
       - { start: 0x3630, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3678, type: prxpad, order: .text }
       - { start: 0x3680, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
