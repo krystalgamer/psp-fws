@@ -26,14 +26,12 @@ static inline void init_3FF60_members(u8 *self) {
 }
 
 Class_0005F880::Class_0005F880() {
-    u8 *self = (u8 *)this;
-    func_0004CD9C(self + 8);
-    init_3FF60_members(self);
+    func_0004CD9C((u8 *)this + 8);
+    init_3FF60_members((u8 *)this);
 }
 
 Class_0005F880::Class_0005F880(const void *arg1) {
-    u8 *self = (u8 *)this;
-    func_0004CE58(self + 8, arg1);
-    init_3FF60_members(self);
+    func_0004CE58((u8 *)this + 8, arg1);
+    init_3FF60_members((u8 *)this);
 }
 #endif
