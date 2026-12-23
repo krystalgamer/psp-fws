@@ -3489,7 +3489,8 @@ s32 func_00005A38(void);
 s32 func_00006128(s32, s32, s32);
 void func_00006BA8(void);
 void func_00006BB0(void);
-void func_00007B24(s32, s32, s32);
+struct VObj_7B24;
+void func_00007B24(struct VObj_7B24 *obj, s32 w, s32 h);
 u8 func_00007BDC(void *arg0, const char *arg1);
 void func_00007EDC(void);
 extern "C" void func_00007EFC(void);
@@ -3546,10 +3547,13 @@ void func_0000C780(VideoStateObj *arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_0000C7A0(VideoPlayerCtrl *arg0);
 #endif
-s32 func_0000CA70(s32, s32);
+struct ObjC8A8;
+s32 func_0000CA70(struct ObjC8A8 *, s32);
 s32 func_0000CE60(s32, M2C_UNK);
 s32 func_0000CFB0(s32, u8);
-s32 func_0000D0B4(s32, s32);
+struct ObjD0B4;
+struct ArgD0B4;
+s32 func_0000D0B4(struct ObjD0B4 *, struct ArgD0B4 *);
 s32 func_0000D1FC(s32, s32, s32, s32, s32);
 s32 func_0000D30C(s32 *arg0);
 s32 func_0000D348(s32 *arg0);
@@ -3565,9 +3569,11 @@ void func_0000D56C(VideoPlayerCtrl *arg0);
 #endif
 s32 func_0000D650(s32 arg0);
 #if FW_VERSION == 100
-void func_0000D6FC(s32);
+struct ObjD6FC;
+void func_0000D6FC(struct ObjD6FC *);
 #else
-s32 func_0000D6FC(s32);
+struct ObjD6FC;
+s32 func_0000D6FC(struct ObjD6FC *);
 #endif
 s32 func_0000D7FC(s32);
 #ifdef __cplusplus
@@ -3576,7 +3582,8 @@ void func_0000D8CC(VideoPlayerCtrl *arg0);
 #endif
 void func_0000D8D4(VideoStateObj *arg0);
 void func_0000D980(void **, M2C_UNK);
-void func_0000DBAC(s32, M2C_UNK);
+struct ObjDBAC;
+void func_0000DBAC(struct ObjDBAC *, s32);
 void func_0000DDF8(s32, s32);
 void func_0000DFF0(VideoStateObj *arg0);
 void func_0000E02C(s32);
@@ -3746,9 +3753,13 @@ void func_00015934(s32 arg0);
 M2C_UNK func_00015950( s32,  s32, VideoStateObj *,  M2C_UNK);
 void func_00015B74(s32 arg0);
 #if FW_VERSION == 100
-void func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
+struct Self15B90;
+struct Arg15B90;
+void func_00015B90(struct Self15B90 *, struct Arg15B90 *, M2C_UNK, M2C_UNK);
 #else
-M2C_UNK func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
+struct Self15B90;
+struct Arg15B90;
+M2C_UNK func_00015B90(struct Self15B90 *, struct Arg15B90 *, M2C_UNK, M2C_UNK);
 #endif
 #if FW_VERSION == 100
 void func_00015D6C(s32, s32, M2C_UNK, M2C_UNK);
@@ -3764,7 +3775,8 @@ void func_000164DC(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_00016530(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_00016584(s32 arg0);
 void func_000165A0(s32 arg0);
-s32 func_000165BC(s32);
+struct Wgt_165BC;
+s32 func_000165BC(struct Wgt_165BC *);
 void func_00016680(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_000166D4(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_00016728(s32 arg0, s32 arg1, s32 arg2);
@@ -3793,11 +3805,14 @@ M2C_UNK func_00016C04(...);
 #endif
 s32 func_00016DBC(s32, s32, s32, s32, s32);
 s32 func_00016F3C(s32);
-s32 func_000171C8(s32);
+struct PageItem1729C;
+s32 func_000171C8(struct PageItem1729C *);
 #if FW_VERSION == 100
-void func_0001735C(s32, bool);
+struct PageItem1735C;
+void func_0001735C(struct PageItem1735C *, bool);
 #else
-void func_0001735C(s32, s32);
+struct PageItem1735C;
+void func_0001735C(struct PageItem1735C *, s32);
 #endif
 void func_000174A8(VecHeader *arg0);
 s32 func_000176D8(void);
@@ -3942,7 +3957,8 @@ s32 func_0001F764(s32 arg0);
 s32 func_0001F76C(s32 arg0);
 s32 func_0001F774(s32 arg0);
 s32 func_0001F77C(s32 arg0);
-s32 func_0001F784(s32, s32);
+struct Obj1F784;
+s32 func_0001F784(struct Obj1F784 *, u32 *);
 s32 func_0001F890(s32, s32);
 #if FW_VERSION == 100
 s32 func_0001FA40(void **a0, s32 a1);
@@ -4220,7 +4236,8 @@ void func_000238E8(s32 arg0);
 s32 func_00023904(s32 arg0);
 void func_0002390C(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_00023924(s32 arg0);
+struct Obj24738;
+s32 func_00023924(struct Obj24738 *obj);
 #else
 void func_00023924(s32 arg0);
 #endif
@@ -4393,7 +4410,7 @@ extern "C" void **func_00025EFC(u8 *l, s32 i);
 s32 func_00025F44(s32 arg0, s32 arg1);
 void func_00025F8C(VecHeader *arg0);
 void func_00025FC8(VecHeader *arg0);
-s32 func_00026004(s32);
+s32 func_00026004(s32 *);
 s32 func_000260F8(VideoStateObj *arg0);
 s32 func_00026100(s32 *arg0, u8 *arg1);
 s32 func_00026164(s32 arg0, s32 arg1);
@@ -4965,11 +4982,11 @@ void func_00038E64(s32 arg0, s32 arg1, s32 arg2);
 #endif
 s32 func_00038E80(s32 arg0);
 void func_00039014(VideoListHead *arg0);
-s32 func_00039AE4(s32);
+s32 func_00039AE4(char *);
 s32 func_00039B64(s32);
 s32 func_00039C00(s32);
 void func_00039CB0(VideoListHead *arg0);
-s32 func_00039D7C(s32);
+s32 func_00039D7C(char *);
 void func_0003A01C(s32 arg0);
 void func_0003A028(s32 arg0);
 s32 func_0003A110(s32, s32, s32, s32);

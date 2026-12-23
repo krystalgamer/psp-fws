@@ -648,8 +648,7 @@ s32 func_0002EBC0(VideoStateObj *arg0, s32 * arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002EBD0(void *arg0, s32 *out) {
-    u32 *in = (u32 *)arg0;
+extern "C" s32 func_0002EBD0(u32 *in, s32 *out) {
     if ((*in & 0xFF00) >= 0xE000 && (*in & 0xFF00) <= 0xE800) {
         *out = 0x1B;
     } else if ((*in & 0xFF00) == 0xBD00 && (*in & 0xFF) < 8) {
@@ -681,7 +680,7 @@ struct StreamInfo_2EC84 {
     u8 *extra;
 };
 
-extern "C" s32 func_0002EBD0(void *, s32 *);
+extern "C" s32 func_0002EBD0(u32 *, s32 *);
 
 extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
     u8 *base = obj[0];
@@ -694,7 +693,7 @@ extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
     }
     func_0002E0F4((s32 *)out, p);
     s32 type;
-    if (func_0002EBD0(out, &type) != 0) {
+    if (func_0002EBD0((u32 *)out, &type) != 0) {
         return 6;
     }
     out->type = type;
@@ -815,7 +814,7 @@ s32 func_0002EFB8(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002EBD0(void *, s32 *);
+extern "C" s32 func_0002EBD0(u32 *, s32 *);
 
 struct Out2EFD8 {
     s32 id;
@@ -828,7 +827,7 @@ extern "C" s32 func_0002EFD8(void *a0, s32 idx, u8 *base, s32 baseOff, void *fp,
     func_0002E0F4((s32 *) out, entry);
     s32 type;
     s32 nread;
-    s32 r = func_0002EBD0(out, &type);
+    s32 r = func_0002EBD0((u32 *)out, &type);
     if (r != 0) {
         goto done;
     }
