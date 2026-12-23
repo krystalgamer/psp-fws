@@ -299,30 +299,31 @@ struct S_16020 {
     u8 pad64[8];
     Wid_16020 *p6C;
     bool b70;
+    void Method_16020();
 };
 
-extern "C" void func_00016020(S_16020 *self) {
-    if (self->p24 != 0) {
-        self->p24->b1FE = true;
-        self->p24->b1FF = true;
-        ((paf::PhWidget *)self->p24)->UpdateCameras();
+void S_16020::Method_16020() {
+    if (this->p24 != 0) {
+        this->p24->b1FE = true;
+        this->p24->b1FF = true;
+        ((paf::PhWidget *)this->p24)->UpdateCameras();
     }
-    if (self->p28 != 0) {
-        self->p28->b1FE = true;
-        self->p28->b1FF = true;
-        ((paf::PhWidget *)self->p28)->UpdateCameras();
+    if (this->p28 != 0) {
+        this->p28->b1FE = true;
+        this->p28->b1FF = true;
+        ((paf::PhWidget *)this->p28)->UpdateCameras();
     }
-    if (self->p60 != 0) {
-        self->p60->b1FE = true;
-        self->p60->b1FF = true;
-        ((paf::PhWidget *)self->p60)->UpdateCameras();
+    if (this->p60 != 0) {
+        this->p60->b1FE = true;
+        this->p60->b1FF = true;
+        ((paf::PhWidget *)this->p60)->UpdateCameras();
     }
-    if (self->p6C != 0) {
-        self->p6C->b1FE = false;
-        self->p6C->b1FF = false;
-        ((paf::PhWidget *)self->p6C)->UpdateCameras();
+    if (this->p6C != 0) {
+        this->p6C->b1FE = false;
+        this->p6C->b1FF = false;
+        ((paf::PhWidget *)this->p6C)->UpdateCameras();
     }
-    self->b70 = false;
+    this->b70 = false;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_00016020);
@@ -694,9 +695,10 @@ struct Obj_1BBE8 {
     paf::PhWidget *w14;
     u8 pad18[0xC];
     paf::PhWidget *w24;
+    void Method_1BBE8();
 };
 
-extern "C" void func_0001BBE8(Obj_1BBE8 *self) {
+void Obj_1BBE8::Method_1BBE8() {
     {
         RetByValue tmp = vsh::SetButtonNavigationString_Enter((const wchar_t *) vsh::GetString_Enter((Locale)-1));
         ((Str_00006A14 *)&tmp)->~Str_00006A14();
@@ -705,8 +707,8 @@ extern "C" void func_0001BBE8(Obj_1BBE8 *self) {
         RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale)-1));
         ((Str_00006A14 *)&tmp)->~Str_00006A14();
     }
-    if (self->w14 != 0) {
-        self->w24 = self->w14->FindChild("msvideo_model_msgbox_plane", 0);
+    if (this->w14 != 0) {
+        this->w24 = this->w14->FindChild("msvideo_model_msgbox_plane", 0);
     }
 }
 
@@ -747,12 +749,13 @@ struct Dlg1BCA0 {
     s32 dlg;
     s32 res;
     bool b30;
+    void Method_1BCA0(const u16 *text, u32 flags, s32 cb);
 };
 
 extern "C" s32 sceVshCommonGui_1A6F3382(paf::PhWidget *, const VWStr1BCA0 &, s32, void (*)(s32, s32 *), s32, s32, Dlg1BCA0 *);
 
-extern "C" void func_0001BCA0(Dlg1BCA0 *self, const u16 *text, u32 flags, s32 cb) {
-    if (!self->active) {
+void Dlg1BCA0::Method_1BCA0(const u16 *text, u32 flags, s32 cb) {
+    if (!this->active) {
         return;
     }
     s32 type;
@@ -772,8 +775,8 @@ extern "C" void func_0001BCA0(Dlg1BCA0 *self, const u16 *text, u32 flags, s32 cb
     if ((flags & 0x100) != 0) {
         opt2 = 1;
     }
-    if (self->w24 != 0) {
-        paf::PhWidget *w = self->w24;
+    if (this->w24 != 0) {
+        paf::PhWidget *w = this->w24;
         if ((flags & 0x200) != 0) {
             ((u8 *)w)[0x1FE] = 1;
             ((u8 *)w)[0x1FF] = 1;
@@ -784,17 +787,17 @@ extern "C" void func_0001BCA0(Dlg1BCA0 *self, const u16 *text, u32 flags, s32 cb
             w->UpdateCameras();
         }
     }
-    paf::PhWidget *scene = (self->scene != 0 && self->scene->vIsInherit(paf::PhScene::WidgetType())) ? self->scene : 0;
-    self->dlg = sceVshCommonGui_1A6F3382(scene, VWStr1BCA0(text), type, func_0001BC68, opt1, opt2, self);
+    paf::PhWidget *scene = (this->scene != 0 && this->scene->vIsInherit(paf::PhScene::WidgetType())) ? this->scene : 0;
+    this->dlg = sceVshCommonGui_1A6F3382(scene, VWStr1BCA0(text), type, func_0001BC68, opt1, opt2, this);
     if ((flags & 1) != 0) {
         vsh::ShowButtonNavigation_Back(true);
     }
     if ((flags & 2) != 0) {
         vsh::ShowButtonNavigation_Enter(true);
     }
-    self->res = -1;
-    self->cb = cb;
-    self->b30 = true;
+    this->res = -1;
+    this->cb = cb;
+    this->b30 = true;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BCA0);

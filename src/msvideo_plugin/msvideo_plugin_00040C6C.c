@@ -20,23 +20,24 @@ struct Obj_40C6C {
     s32 f08;
     s32 f0C;
     u32 bits[32];
+    void Method_40C6C();
 };
 extern "C" s32 sceIoDopen(const char *);
 extern "C" s32 sceIoDread(s32, Dirent_40C6C *);
 extern "C" s32 sceIoDclose(s32);
 
-extern "C" void func_00040C6C(Obj_40C6C *self) {
-    s32 dfd = sceIoDopen(self->path);
+void Obj_40C6C::Method_40C6C() {
+    s32 dfd = sceIoDopen(this->path);
     if (dfd < 0) return;
     Dirent_40C6C dir;
     u8 extra[0x110];
     dir.priv = extra;
     while (sceIoDread(dfd, &dir) > 0) {
         if (dir.attr & 0x1000) {
-            s32 n = func_00040D1C((s32)self, (s32)dir.name);
+            s32 n = func_00040D1C((s32)this, (s32)dir.name);
             if (n != 0) {
                 u32 idx = n - 100;
-                self->bits[idx >> 5] |= (1 << (idx & 0x1F));
+                this->bits[idx >> 5] |= (1 << (idx & 0x1F));
             }
         }
     }
