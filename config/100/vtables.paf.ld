@@ -682,7 +682,7 @@ func_000CBAD0 = _ZN9Obj_CBAD06MethodEv;
 /* Batch 9a: View/Movie/Img/Surf 1.00 methods */
 func_000010AC = _ZN8App_10AC6MethodEPK10Param_10ACPv;
 func_00000F2C = _ZN14Unk_D_001A4E1C6ExecCbEPvPFvPKcE;
-func_000014F8 = _ZN7Fw_14F89AddWidgetEPN3paf4ViewEPvii;
+func_000014F8 = _ZN7Fw_14F89AddWidgetEPN3paf4ViewEPNS0_8PhWidgetEii;
 func_00001614 = _ZN7Fw_161410SetViewPriEPvi;
 func_0000184C = _ZN8Obj_184C12RemoveWidgetEPN3paf8PhWidgetE;
 func_000018E4 = _ZN8App_18E46MethodEPvPhi;
@@ -697,7 +697,7 @@ func_00009768 = _ZN9View_97686MethodEPvj;
 func_0000A950 = _ZN9View_A9506MethodEPvPFiS0_S0_ES0_;
 func_0000AAB8 = _ZN9View_AAB810DispatchEvEP7Ev_AAB8Ph;
 func_0000B5AC = _ZN9View_B5AC6MethodEi;
-func_0000B914 = _ZN9View_B9146MethodEi;
+func_0000B914 = _ZN9View_B9146MethodEPv;
 func_0000BAEC = _ZN9View_BAEC6MethodEPKc;
 func_000FF220 = _ZN9Obj_FF2207Update1Ev;
 func_000FF2E4 = _ZN9Obj_FF2207Update2Ev;

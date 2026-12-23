@@ -4146,7 +4146,12 @@ struct PafDequeOwner {
     PafDequeRef dq;
 };
 class vec4;
-class psjsvector;
+class psjsvector {
+public:
+    enum ELEMENT_TYPE {};
+    psjsvector(unsigned int, float *);
+    psjsvector(unsigned int, float *, ELEMENT_TYPE *);
+};
 class psjsstring_impl;
 class psjsstring;
 class psjsname;
@@ -4162,6 +4167,9 @@ class PSJSContext;
 class PSJSAPIEntry;
 class PSJSContext {
 public:
+    PSJSContext();
+    PSJSContext(PSJSContext const &);
+    ~PSJSContext();
     void operator=(PSJSContext const &);
     void *SetUserData(void*);
 #if FW_VERSION == 100
@@ -4197,6 +4205,9 @@ public:
 };
 class PSJSHeap {
 public:
+    PSJSHeap();
+    PSJSHeap(void *, unsigned int);
+    ~PSJSHeap();
     static void *private_malloc(unsigned int);
     static void private_free(void*);
 };
@@ -4591,6 +4602,7 @@ public:
 #else
 class PhClock {
 public:
+    PhClock(PhWidget *);
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
     void GetTime(datetime_t &);
@@ -4643,6 +4655,7 @@ public:
 namespace paf {
 class PhModel {
 public:
+    PhModel(PhWidget *, PhAppear *);
     void WidgetType();
     void SetPatchDivide(int);
     void SetModel(void*, int);
@@ -6176,13 +6189,7 @@ s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
 s32 PAF_Resource_GetWidgetNodeByID(s32 arg0, s32 arg1, s32 *arg2);
 s32 PAF_Resource_SetLocale(s32, s32);
 void _ZN10PSJSObjectC2ERK11PSJSContext(void);
-void _ZN10psjsstringC1EPKt(void);
 void _ZN10psjsvector13element_shiftE(void);
-void _ZN10psjsvectorC1EjPf(void);
-void _ZN10psjsvectorC1EjPfPNS_12ELEMENT_TYPEE(void);
-void _ZN11PSJSContextC1ERKS_(void);
-void _ZN11PSJSContextC1Ev(void);
-void _ZN11PSJSContextD1Ev(void);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
@@ -6193,15 +6200,10 @@ void _ZN11PSJSContextD1Ev(void);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_000DAFE8D2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
-#if FW_VERSION != 100
-void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
-#endif
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
-void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
@@ -6210,11 +6212,7 @@ void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 #endif
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-void _ZN8PSJSHeapC1EPvj(void);
-void _ZN8PSJSHeapC1Ev(void);
-void _ZN8PSJSHeapD1Ev(void);
 void _ZN8psjsname18null_psjs_char_strE(void);
-void _ZN8psjsnameC1ERK11PSJSContextPKti(void);
 void _ZN9PSJSErrorC2ERK11PSJSContext(void);
 #ifdef __cplusplus
 #endif
@@ -6275,7 +6273,11 @@ void func_00001C84(struct Unk_D_000E15A8 *, paf::PhWidget *);
 #endif
 s32 func_0000355C(s32, s32);
 M2C_UNK func_00003AEC(s32, s32);
-void func_00004EC0(s32, s32);
+#ifdef __cplusplus
+void func_00004EC0(paf::View *, s32);
+#else
+void func_00004EC0(void *, s32);
+#endif
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000050EC(s32, s32);
 #endif

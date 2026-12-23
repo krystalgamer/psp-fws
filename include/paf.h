@@ -18,7 +18,14 @@ struct RetByValue {
     RetByValue(const RetByValue &);
 };
 namespace paf { class PhAppear; }
-namespace paf { class EventFunctionEntry; }
+namespace paf {
+class EventFunctionEntry {
+public:
+    const char *name;
+    void *fn;
+    s32 unk08;
+};
+}
 inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */
 
 /* forward declarations (tools/cxx_methods.py) */
@@ -724,7 +731,9 @@ public:
     /* layout checked for 1.00-1.52 only */
     u8 unk0[0x10];
     const char *unk10;              /* 0x10 (1.00): the name of the current page/event? (opening: "__main__") */
-    u8 unk14[0x38 + PAF_P4_150 - 0x14];
+    u8 unk14[0x28 - 0x14];
+    const EventFunctionEntry *eventEntries; /* 0x28 (1.00) */
+    u8 eventMap[0x38 + PAF_P4_150 - 0x2C];
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     u8 unk54[0x90 - 0x54];
@@ -740,12 +749,15 @@ public:
     s32 unkBC;                      /* 0xBC (1.00; game_plugin: cleared on load; vshmain: cleared by a plugin's load callback) */
     u8 unkC0[0xD0 - 0xC0];
     s32 unkD0;                      /* 0xD0 (1.00; sysconf_plugin: cleared on load) */
-    u8 unkD4[0x1B4 - 0xD4];
+    u8 unkD4[0xEC - 0xD4];
+    void *psjsNode;                 /* 0xEC (1.00) */
+    u8 unkF0[0x1B4 - 0xF0];
     s32 unk1B4;                     /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
     u8 unk1B8[0x1C8 - 0x1B8];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
-    s32 unk1D0;
+    u8 unk1D0;
+    u8 pad1D1[3];
     void *unk1D4;                   /* 0x1D4 */
     void (*pageActivated)(View *, void *);  /* 0x1D8 (1.00): called after PageActivate */
     void (*pageClosed)(View *, void *);     /* 0x1DC (1.00): called after PageClose */

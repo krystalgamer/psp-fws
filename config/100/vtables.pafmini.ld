@@ -639,7 +639,7 @@ func_000473D0 = _ZN9Obj_473D06MethodEv;
 /* Batch 9a: View 1.00 methods */
 func_000014E4 = _ZN8App_14E46MethodEPK10Param_14E4Pv;
 func_0000102C = _ZN14Unk_D_000E15A86ExecCbEPvPFvPKcE;
-func_00001930 = _ZN7Fw_19309AddWidgetEPN3paf4ViewEPvii;
+func_00001930 = _ZN7Fw_19309AddWidgetEPN3paf4ViewEPNS0_8PhWidgetEii;
 func_00001A4C = _ZN7Fw_1A4C10SetViewPriEPvi;
 func_00001C84 = _ZN8Obj_1C8412RemoveWidgetEPN3paf8PhWidgetE;
 func_00001D1C = _ZN8App_1D1C6MethodEPvPhi;
@@ -653,7 +653,7 @@ func_00009268 = _ZN9View_92686MethodEPPiPci;
 func_00009350 = _ZN9View_93506MethodEPvj;
 func_000090CC = _ZN9View_90CC6MethodEPvPFiS0_S0_ES0_;
 func_00009234 = _ZN9View_923410DispatchEvEP7Ev_9234Ph;
-func_00009D9C = _ZN9View_9D9C6MethodEi;
+func_00009D9C = _ZN9View_9D9C6MethodEPv;
 /* Batch 9b: Surf/Widget/MenuList/NumSpin 1.00 methods */
 func_0008B410 = _ZN7Mat4Ops3MulEPKS_;
 func_0008B47C = _ZN9Mat_8B47C6MethodEf;
