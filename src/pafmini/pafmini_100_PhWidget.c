@@ -996,17 +996,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054334);
 #endif
 
 s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
-    struct Unk_func_0005D398_0 *arg0 = (struct Unk_func_0005D398_0 *) this;
-    struct Unk_func_0005D398_1 *arg1 = (struct Unk_func_0005D398_1 *) cxxp1;
     u8 temp_a2;
 
     func_00043008();
-    temp_a2 = arg1->unk8;
+    temp_a2 = (u8) cxxp1->unk8;
     if ((u32) (temp_a2 - 1) >= 4U) {
-        if (arg0->unk1D4 == 0) {
+        if (this->unk1D4 == 0) {
 
         } else {
-            func_00054964(arg0, 0, temp_a2);
+            func_00054964((struct Unk_func_0005D398_0 *) this, 0, temp_a2);
         }
     }
     return 1;

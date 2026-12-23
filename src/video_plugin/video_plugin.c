@@ -902,17 +902,17 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000F6C);
 
 #if FW_VERSION < 250
 s32 func_00000FA4(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
+    VideoCtrlHost *temp_v0;
+    VideoCtrlHost *var_v0;
 
     var_v0 = D_00045A48;
     if (var_v0 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x40)));
-        func_00001094(temp_v0, arg0);
+        temp_v0 = (VideoCtrlHost *) operator new((unsigned int) (0x40));
+        func_00001094((s32) temp_v0, arg0);
         D_00045A48 = temp_v0;
         var_v0 = temp_v0;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 #endif
 
@@ -1128,14 +1128,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001D60);
 #endif
 
 #if FW_VERSION == 100
-struct Obj45A48_156C {
-    u8 pad0[0x20];
-    s32 f20;
-    u8 pad24[0xC];
-    s32 f30;
-    u8 f34;
-    u8 f35;
-};
 struct Evt156C {
     s32 f0;
     u32 f4;
@@ -1156,17 +1148,17 @@ extern "C" void func_0000156C(void *arg0, Evt156C *evt) {
     if ((evt->f8 >> 8) & 0x80) {
         return;
     }
-    Obj45A48_156C *g = (Obj45A48_156C *) D_00045A48;
-    if (g == 0 || g->f20 == 0 || g->f34 != 0) {
+    VideoCtrlHost *g = D_00045A48;
+    if (g == 0 || g->unk20 == 0 || g->unk34 != 0) {
         return;
     }
-    if (g->f35 != 0) {
+    if (g->unk35 != 0) {
         return;
     }
-    if (g->f30 != 0 && func_00010E4C(g->f30, evt) != 0) {
+    if (g->unk30 != 0 && func_00010E4C(g->unk30, evt) != 0) {
         return;
     }
-    s32 player = ((Obj45A48_156C *) D_00045A48)->f20;
+    s32 player = D_00045A48->unk20;
     switch (evt->f8 & 0xFF) {
     case 7:
         func_000116B4();
@@ -1184,7 +1176,7 @@ extern "C" void func_0000156C(void *arg0, Evt156C *evt) {
         func_000116B4();
         func_00011524();
         func_0000DBAC((struct ObjDBAC *)player, 0);
-        ((Obj45A48_156C *) D_00045A48)->f35 = 1;
+        D_00045A48->unk35 = 1;
         break;
     case 4:
         func_000116B4();
@@ -1195,7 +1187,7 @@ extern "C" void func_0000156C(void *arg0, Evt156C *evt) {
             } else {
                 func_0000DDF8(player, 0);
             }
-            ((Obj45A48_156C *) D_00045A48)->f34 = 1;
+            D_00045A48->unk34 = 1;
             func_0000D4C8(player);
         }
         break;
@@ -1246,51 +1238,40 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000156C);
 #if FW_VERSION < 260
 #if FW_VERSION == 100
 extern "C" s32 func_0000D48C(struct VideoStateObj *obj);
-struct Obj1814 {
-    u8 pad0[0x20];
-    s32 p20;
-    u8 pad24[0xC];
-    s32 p30;
-    bool b34;
-    bool b35;
-    bool b36;
-    bool b37;
-    bool b38;
-};
 struct Ev1814 { u8 pad0[8]; u8 b8; };
 extern "C" void func_00001814(s32 arg0, struct Ev1814 *ev) {
-    Obj1814 *p = (Obj1814 *)D_00045A48;
-    if (p == 0 || p->p20 == 0) return;
-    if (p->p30 != 0 && ((s32 (*)(s32))func_00010F58)(p->p30) != 0) return;
+    VideoCtrlHost *p = D_00045A48;
+    if (p == 0 || p->unk20 == 0) return;
+    if (p->unk30 != 0 && ((s32 (*)(s32))func_00010F58)(p->unk30) != 0) return;
     u8 cmd = ev->b8;
-    s32 p20 = ((Obj1814 *)D_00045A48)->p20;
+    s32 p20 = D_00045A48->unk20;
     if (cmd == 3) {
-        ((Obj1814 *)D_00045A48)->b35 = false;
+        D_00045A48->unk35 = 0;
         if (func_0000D48C(p20) == 0) {
             s32 st = func_0000E84C(p20);
-            if ((st == 2 || st == 3) && ((Obj1814 *)D_00045A48)->b37) {
+            if ((st == 2 || st == 3) && D_00045A48->unk37) {
                 func_0000DFF0((VideoStateObj *)((void *)p20));
             }
             func_0000D4C8(p20);
         }
-        ((Obj1814 *)D_00045A48)->b37 = false;
+        D_00045A48->unk37 = 0;
     } else if (cmd == 4) {
-        ((Obj1814 *)D_00045A48)->b34 = false;
+        D_00045A48->unk34 = 0;
         if (func_0000D48C(p20) == 0) {
             s32 st = func_0000E84C(p20);
             if (st == 4) {
-                if (((Obj1814 *)D_00045A48)->b36) {
+                if (D_00045A48->unk36) {
                     func_0000D56C((void *)p20);
                 }
             } else if (st == 5) {
-                if (((Obj1814 *)D_00045A48)->b38) {
+                if (D_00045A48->unk38) {
                     func_0000D6FC((struct ObjD6FC *)p20);
                 }
             }
             func_0000D4C8(p20);
         }
-        ((Obj1814 *)D_00045A48)->b36 = false;
-        ((Obj1814 *)D_00045A48)->b38 = false;
+        D_00045A48->unk36 = 0;
+        D_00045A48->unk38 = 0;
     }
 }
 #else
@@ -1302,7 +1283,7 @@ void func_00001984(s32 arg0, void *arg1) {
     s32 temp_v0;
     u8 temp_s0;
 
-    if ((D_00045A48 != 0) && (temp_s1 = ((VideoCtrlHost *)D_00045A48)->unk20, (temp_s1 != 0))) {
+    if ((D_00045A48 != 0) && (temp_s1 = D_00045A48->unk20, (temp_s1 != 0))) {
         temp_s0 = (u8)((paf::PhEvent *)arg1)->unk8;
         switch (temp_s0) {                          /* irregular */
         case 4:
@@ -1310,17 +1291,17 @@ void func_00001984(s32 arg0, void *arg1) {
                 temp_v0 = func_0000E84C(temp_s1);
                 if (temp_v0 != temp_s0) {
                     if (temp_v0 == 5) {
-                        ((VideoCtrlHost *)D_00045A48)->unk38 = 1;
+                        D_00045A48->unk38 = 1;
                     }
                 } else {
-                    ((VideoCtrlHost *)D_00045A48)->unk36 = 1;
+                    D_00045A48->unk36 = 1;
                 }
                 func_0000D4C8(temp_s1);
             }
             break;
         case 3:
             if ((u32) (func_0000E84C(temp_s1) - 2) < 2U) {
-                ((VideoCtrlHost *)D_00045A48)->unk37 = 1;
+                D_00045A48->unk37 = 1;
             }
             break;
         }
@@ -1334,12 +1315,12 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001C2C);
 
 #if FW_VERSION < 150
 void func_00001A60_v100(void) {
-    s32 p = D_00045A48;
-    *(u8 *) (p + 0x34) = 0;
-    *(u8 *) (p + 0x35) = 0;
-    *(u8 *) (p + 0x36) = 0;
-    *(u8 *) (p + 0x37) = 0;
-    *(u8 *) (p + 0x38) = 0;
+    VideoCtrlHost *p = D_00045A48;
+    p->unk34 = 0;
+    p->unk35 = 0;
+    p->unk36 = 0;
+    p->unk37 = 0;
+    p->unk38 = 0;
 }
 #endif
 
@@ -1417,14 +1398,14 @@ extern "C" void func_00001B34(s32 a0, s32 a1, s32 a2, float f) {
 
 #if FW_VERSION == 100
 extern "C" void func_00001B98(void) {
-    u8 *o = (u8 *) D_00045A48;
+    VideoCtrlHost *o = D_00045A48;
     if (o == 0) return;
-    s32 *a = *(s32 **) (o + 0x20);
+    s32 *a = (s32 *) o->unk20;
     if (a == 0) return;
-    if (*(u8 **) (o + 0x24) == 0) return;
+    if (o->unk24 == 0) return;
     Vec4i v = D_00040A2C;
     func_0000FBE0(a, &v);
-    *(Vec4i *) (*(u8 **) ((u8 *) D_00045A48 + 0x24) + 0x34C) = v;
+    *(Vec4i *) ((u8 *) D_00045A48->unk24 + 0x34C) = v;
 }
 #endif
 
@@ -1437,7 +1418,7 @@ void func_00001C30(void) {
     s32 temp_v0;
 
     if (D_00045A48 != 0) {
-        temp_v0 = ((VideoCtrlHost *)D_00045A48)->unk20;
+        temp_v0 = D_00045A48->unk20;
         if (temp_v0 == 0) {
 
         } else {
@@ -1463,7 +1444,7 @@ void func_00001C94(void) {
     s32 temp_v0;
 
     if (D_00045A48 != 0) {
-        temp_v0 = ((VideoCtrlHost *)D_00045A48)->unk20;
+        temp_v0 = D_00045A48->unk20;
         if (temp_v0 == 0) {
 
         } else {

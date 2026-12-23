@@ -110,17 +110,17 @@ PafRbNode *func_0000FC80(PafRbNode **root) {
     return res;
 }
 
-s32 func_0000FCB8(void *arg0) {
-    ((struct PafMemHooks5 *) &D_0010F1A4)->f[0] = ((struct PafMemHooks5 *) arg0)->f[0];
-    ((struct PafMemHooks5 *) &D_0010F1A4)->f[1] = ((struct PafMemHooks5 *) arg0)->f[1];
-    ((struct PafMemHooks5 *) &D_0010F1A4)->f[2] = ((struct PafMemHooks5 *) arg0)->f[2];
-    ((struct PafMemHooks5 *) &D_0010F1A4)->f[3] = ((struct PafMemHooks5 *) arg0)->f[3];
-    ((struct PafMemHooks5 *) &D_0010F1A4)->f[4] = ((struct PafMemHooks5 *) arg0)->f[4];
+s32 func_0000FCB8(struct PafMemHooks *arg0) {
+    D_0010F1A4.f[0] = arg0->f[0];
+    D_0010F1A4.f[1] = arg0->f[1];
+    D_0010F1A4.f[2] = arg0->f[2];
+    D_0010F1A4.f[3] = arg0->f[3];
+    D_0010F1A4.f[4] = arg0->f[4];
     return 0;
 }
 
 s32 *func_0000FCF0(void) {
-    return &D_0010F1A4;
+    return (M2C_UNK *) &D_0010F1A4;
 }
 
 int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool top) {
@@ -421,7 +421,7 @@ struct Obj_10838 {
 };
 #else
 #endif
-extern "C" void func_000108FC(void *, M2C_UNK (*)(s32, s32, s32, s32));
+extern "C" void func_000108FC(struct PSJSExecQueue *, M2C_UNK (*)(s32, s32, s32, s32));
 struct L10C00;
 extern "C" void func_00010C00(L10C00 *, void *);
 extern "C" void func_000A47CC(void *);
@@ -522,19 +522,19 @@ void Obj_10838::Cancel(Obj_10838 *obj, void (*cb)(s32, s32, s32, bool)) {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010838);
 #endif
 
-extern "C" void func_000108FC(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+extern "C" void func_000108FC(struct PSJSExecQueue *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
     register s32 a __asm__("$18");
     register s32 b __asm__("$19");
     register s32 c __asm__("$20");
     s32 d;
 
-    sceKernelWaitSema(((struct PSJSExecQueue *) arg0)->sema, 1, 0);
-    a = ((struct PSJSExecQueue *) arg0)->unk20;
-    b = ((struct PSJSExecQueue *) arg0)->unk24;
-    c = ((struct PSJSExecQueue *) arg0)->unk28;
-    ((struct PSJSExecQueue *) arg0)->unk1C = 0;
-    d = ((struct PSJSExecQueue *) arg0)->flag18 ^ 1;
-    sceKernelSignalSema(((struct PSJSExecQueue *) arg0)->sema, 1);
+    sceKernelWaitSema(arg0->sema, 1, 0);
+    a = arg0->unk20;
+    b = arg0->unk24;
+    c = arg0->unk28;
+    arg0->unk1C = 0;
+    d = arg0->flag18 ^ 1;
+    sceKernelSignalSema(arg0->sema, 1);
     if (arg1 != NULL) {
         arg1(a, b, c, d);
     }
@@ -545,7 +545,7 @@ struct S10A6C;
 struct L10C8C;
 extern "C" void func_00010A6C(S10A6C *dst, const S10A6C *src);
 extern "C" void func_00010C8C(L10C8C *l);
-extern "C" s32 func_00010AA0(void *);
+extern "C" s32 func_00010AA0(struct PSJSExecTask *);
 
 void PSJSExecThread::Run() {
     u8 item[0x20];
@@ -557,7 +557,7 @@ void PSJSExecThread::Run() {
         func_00010A6C((S10A6C *) item, (const S10A6C *) (*(char **) q.f0 + 8));
         func_00010C8C((L10C8C *) &q);
         mtx.Unlock();
-    } while (func_00010AA0(item) == 0);
+    } while (func_00010AA0((struct PSJSExecTask *)item) == 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010998);
@@ -588,14 +588,14 @@ extern "C" void func_00010A6C(S10A6C *dst, const S10A6C *src) {
     dst->f = src->f;
 }
 
-extern "C" s32 func_00010AA0(void *arg0) {
+extern "C" s32 func_00010AA0(struct PSJSExecTask *arg0) {
     register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8");
     s32 var_v0;
 
-    temp_a4 = ((struct PSJSExecTask *) arg0)->fn;
+    temp_a4 = arg0->fn;
     var_v0 = 1;
     if (__builtin_expect(temp_a4 != NULL, 0)) {
-        temp_a4(((struct PSJSExecTask *) arg0)->a0, ((struct PSJSExecTask *) arg0)->a1, ((struct PSJSExecTask *) arg0)->a2, ((struct PSJSExecTask *) arg0)->a3, temp_a4);
+        temp_a4(arg0->a0, arg0->a1, arg0->a2, arg0->a3, temp_a4);
         var_v0 = 0;
     }
     return var_v0;
@@ -2160,8 +2160,8 @@ extern "C" void func_00014700(char *p, int *n) {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014700);
 #endif
 
-void func_000147C4(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000147F4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000147C4(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000147F4), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
 extern "C" void func_000147F4(void *arg0, void *arg1, void *arg2, bool arg3) {
@@ -2755,28 +2755,28 @@ extern "C" void func_000163A4(int *a, int *b, char *c) {
     if (!(((unsigned)b[2] >> 8) & 0x80)) ((PSJSExec *)(c + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))((void *)func_00016510), c, (void *)a[7], 0, 0);
 }
 
-void func_000163F0(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016608), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000163F0(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016608), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
-void func_00016420(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016700), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_00016420(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016700), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
-void func_00016450(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000167F8), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_00016450(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000167F8), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
-void func_00016480(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000168F0), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_00016480(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000168F0), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
-void func_000164B0(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000169E8), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000164B0(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000169E8), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
-void func_000164E0(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016AE0), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000164E0(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016AE0), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
 extern "C" void func_00016510(void *arg0, void *arg1, void *arg2, bool arg3) {
@@ -3658,36 +3658,36 @@ INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE2A0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE2B4);
 
-void func_00018618(void *arg0) {
+void func_00018618(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSDomObj *) arg0)->val24;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FE208;
+    temp_v1 = arg0->val24;
+    arg0->vtable = &D_000FE208;
     if (temp_v1 == 0) {
 
     } else {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_000FEF30;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
 
-void func_00018690(void *arg0) {
+void func_00018690(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSDomObj *) arg0)->val24;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FE208;
+    temp_v1 = arg0->val24;
+    arg0->vtable = &D_000FE208;
     if (temp_v1 == 0) {
 
     } else {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_000FEF30;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);

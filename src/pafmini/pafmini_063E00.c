@@ -1505,7 +1505,8 @@ extern "C" void func_00067590_v100(Vec_67590 *, const Vec_67590 *);
 struct SubBuf_66680 {
     u8 data[0x20];
     SubBuf_66680() {}
-    SubBuf_66680(const SubBuf_66680 &o) { ((Obj_4D3D4 *)this)->Copy2((const Obj_4D3D4 *)&o); }
+    void Copy2(const SubBuf_66680 *o);
+    SubBuf_66680(const SubBuf_66680 &o) { this->Copy2(&o); }
 };
 
 struct SubArr_66680 {
@@ -1542,11 +1543,12 @@ struct Obj_66680 {
     u8 pad1C[0x3C - 0x1C];
     s32 f3C;
     s32 f40;
+    s32 GetRange(s32, u32 *, u32 *);
     void SetFlag(s32 arg1, bool flag);
 };
 
 void Obj_66680::SetFlag(s32 arg1, bool flag) {
-    s32 res = ((Obj_65F6C *)this)->GetRange(arg1, (u32 *)&f3C, (u32 *)&f40);
+    s32 res = this->GetRange(arg1, (u32 *)&f3C, (u32 *)&f40);
     s32 f5C = owner->f5C;
     if (flag) {
         if (state < 4) {

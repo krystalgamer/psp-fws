@@ -550,19 +550,19 @@ PafRbNode *func_0000FC80(PafRbNode **root) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000FCB8(void *arg0) {
-    ((struct PafMemHooks *) &D_0010F1A4)->f[0] = ((struct PafMemHooks *) arg0)->f[0];
-    ((struct PafMemHooks *) &D_0010F1A4)->f[1] = ((struct PafMemHooks *) arg0)->f[1];
-    ((struct PafMemHooks *) &D_0010F1A4)->f[2] = ((struct PafMemHooks *) arg0)->f[2];
-    ((struct PafMemHooks *) &D_0010F1A4)->f[3] = ((struct PafMemHooks *) arg0)->f[3];
-    ((struct PafMemHooks *) &D_0010F1A4)->f[4] = ((struct PafMemHooks *) arg0)->f[4];
-    ((struct PafMemHooks *) &D_0010F1A4)->f[5] = ((struct PafMemHooks *) arg0)->f[5];
-    ((struct PafMemHooks *) &D_0010F1A4)->f[6] = ((struct PafMemHooks *) arg0)->f[6];
+s32 func_0000FCB8(struct PafMemHooks *arg0) {
+    D_0010F1A4.f[0] = arg0->f[0];
+    D_0010F1A4.f[1] = arg0->f[1];
+    D_0010F1A4.f[2] = arg0->f[2];
+    D_0010F1A4.f[3] = arg0->f[3];
+    D_0010F1A4.f[4] = arg0->f[4];
+    D_0010F1A4.f[5] = arg0->f[5];
+    D_0010F1A4.f[6] = arg0->f[6];
     return 0;
 }
 
 M2C_UNK *func_0000FCF0(void) {
-    return &D_0010F1A4;
+    return (M2C_UNK *) &D_0010F1A4;
 }
 
 int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool top) {

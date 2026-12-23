@@ -3527,9 +3527,9 @@ struct Self_95AC {
     u8 map[0x10];
 };
 
-struct View_95AC { PSJSValue Method(void *key); };
+struct View_95AC : Self_95AC { PSJSValue Method(void *key); };
 PSJSValue View_95AC::Method(void *key) {
-    Self_95AC *self = (Self_95AC *)((void *)this);
+    Self_95AC *self = this;
     PSJSValue found((PSJSValueImpl *)0);
     if (((View_9228 *)self)->Method(key, &found) != 0) {
         return found;
@@ -5650,7 +5650,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CD84);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    PafRbNode *n = *(PafRbNode **) arg0;
     u32 key;
     u32 k;
     s32 pad[2];
@@ -5658,11 +5658,11 @@ extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = ((PafRbNode *) n)->key;
+            k = n->key;
             if (key < k) {
-                n = (void *) ((PafRbNode *) n)->left;
+                n = n->left;
             } else if (k < key) {
-                n = (void *) ((PafRbNode *) n)->right;
+                n = n->right;
             } else {
                 return (s32) n;
             }
@@ -5713,7 +5713,7 @@ void func_0000CF4C(s32 arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    PafRbNode *n = *(PafRbNode **) arg0;
     u32 key;
     u32 k;
     s32 pad[2];
@@ -5721,11 +5721,11 @@ extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = ((PafRbNode *) n)->key;
+            k = n->key;
             if (key < k) {
-                n = (void *) ((PafRbNode *) n)->left;
+                n = n->left;
             } else if (k < key) {
-                n = (void *) ((PafRbNode *) n)->right;
+                n = n->right;
             } else {
                 return (s32) n;
             }
@@ -5899,7 +5899,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CB78);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    PafRbNode *n = *(PafRbNode **) arg0;
     s32 key;
     s32 k;
     s32 pad[2];
@@ -5907,11 +5907,11 @@ extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(s32 *) arg1;
         do {
-            k = (s32) ((PafRbNode *) n)->key;
+            k = (s32) n->key;
             if (key < k) {
-                n = (void *) ((PafRbNode *) n)->left;
+                n = n->left;
             } else if (k < key) {
-                n = (void *) ((PafRbNode *) n)->right;
+                n = n->right;
             } else {
                 return (s32) n;
             }
@@ -6186,27 +6186,27 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D680);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 s32 func_0000D7EC(s32 *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    PafRbNode *temp_v0;
+    PafRbNode *temp_v0_2;
+    PafRbNode *var_a0;
+    PafRbNode *var_v0;
+    PafRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (PafRbNode *) *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *) ((PafRbNode *) var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *) ((PafRbNode *) var_v1)->left;
+                temp_v0_2 = var_v1->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 
 PafRbNode *func_0000D824(PafRbNode **root) {
@@ -6858,59 +6858,59 @@ INCLUDE_ASM("nonmatchings/paf", func_000106AC);
 INCLUDE_ASM("nonmatchings/paf", func_000102CC);
 
 s32 func_00010364(s32 *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    PafRbNode *temp_v0;
+    PafRbNode *temp_v0_2;
+    PafRbNode *var_a0;
+    PafRbNode *var_v0;
+    PafRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (PafRbNode *) *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *) ((PafRbNode *) var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *) ((PafRbNode *) var_v1)->left;
+                temp_v0_2 = var_v1->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 #endif
 
 #if FW_VERSION == 152
 s32 func_0001039C(struct PafMemHooks *arg0) {
-    ((struct PafMemHooks *) &D_00138F34)->f[0] = arg0->f[0];
-    ((struct PafMemHooks *) &D_00138F34)->f[1] = arg0->f[1];
-    ((struct PafMemHooks *) &D_00138F34)->f[2] = arg0->f[2];
-    ((struct PafMemHooks *) &D_00138F34)->f[3] = arg0->f[3];
-    ((struct PafMemHooks *) &D_00138F34)->f[4] = arg0->f[4];
-    ((struct PafMemHooks *) &D_00138F34)->f[5] = arg0->f[5];
-    ((struct PafMemHooks *) &D_00138F34)->f[6] = arg0->f[6];
+    D_00138F34.f[0] = arg0->f[0];
+    D_00138F34.f[1] = arg0->f[1];
+    D_00138F34.f[2] = arg0->f[2];
+    D_00138F34.f[3] = arg0->f[3];
+    D_00138F34.f[4] = arg0->f[4];
+    D_00138F34.f[5] = arg0->f[5];
+    D_00138F34.f[6] = arg0->f[6];
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_0001039C(struct PafMemHooks *arg0) {
-    ((struct PafMemHooks *) &D_00138F34)->f[0] = arg0->f[0];
-    ((struct PafMemHooks *) &D_00138F34)->f[1] = arg0->f[1];
-    ((struct PafMemHooks *) &D_00138F34)->f[2] = arg0->f[2];
-    ((struct PafMemHooks *) &D_00138F34)->f[3] = arg0->f[3];
-    ((struct PafMemHooks *) &D_00138F34)->f[4] = arg0->f[4];
-    ((struct PafMemHooks *) &D_00138F34)->f[5] = arg0->f[5];
-    ((struct PafMemHooks *) &D_00138F34)->f[6] = arg0->f[6];
+    D_00138F34.f[0] = arg0->f[0];
+    D_00138F34.f[1] = arg0->f[1];
+    D_00138F34.f[2] = arg0->f[2];
+    D_00138F34.f[3] = arg0->f[3];
+    D_00138F34.f[4] = arg0->f[4];
+    D_00138F34.f[5] = arg0->f[5];
+    D_00138F34.f[6] = arg0->f[6];
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 *func_000103D4(s32 arg0) {
-    return &D_00138F34;
+    return (s32 *) &D_00138F34;
 }
 #endif
 

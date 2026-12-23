@@ -10,7 +10,7 @@ extern "C" s32 func_000DD220(void *, s32, s32);
 extern const u32 k_vthdr_12E520[2] = { 0, 0 };
 
 #if FW_VERSION < 200
-s32 func_0008469C(void *arg0) {
+s32 func_0008469C(struct PafCameraObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
@@ -196,7 +196,7 @@ void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION < 200
 void func_000DE328(void **arg0, s32 arg1, void **arg2) {
-    if (func_0008469C(arg2) != 0) {
+    if (func_0008469C((struct PafCameraObj *) arg2) != 0) {
 
     } else {
         ((struct PafMenuListVt *) *arg0)->vBC(arg0, 1);
@@ -229,7 +229,7 @@ void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2) {
     func_000DDFC8(arg2, 0);
 }
 
-void func_000DE418(s32 arg0, void *arg1, s32 arg2) {
+void func_000DE418(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
     func_000DE1C0(arg2, ((struct PafItemParam *) arg1)->unkC);
 }
 
@@ -523,7 +523,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000D85A0);
 #endif
 
 #if FW_VERSION < 200
-s32 func_00085428(void *arg0, s32 arg1, s32 arg2) {
+s32 func_00085428(struct PafCameraObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     if (arg1 != 0xE) {
@@ -2545,7 +2545,7 @@ s32 Info_E2B1C::Method(s32 mode) {
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2B1C);
 #endif
 
-void func_000E2D44(s32 arg0, void *arg1, s32 arg2) {
+void func_000E2D44(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
     if (((u32) ((struct PafItemParam *) arg1)->flags8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 0) != -1) {
@@ -2640,7 +2640,7 @@ void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION < 270
-void func_000E2F88(s32 arg0, void *arg1, s32 arg2) {
+void func_000E2F88(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
     if (func_0008887C(arg2, 0) == 0) {
 
     } else {
@@ -2653,7 +2653,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2F88);
 #endif
 
 #if FW_VERSION < 270
-void func_000E2FFC(s32 arg0, void *arg1, s32 arg2) {
+void func_000E2FFC(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
     if (func_0008887C(arg2, 1) == 0) {
 
     } else {
@@ -2665,7 +2665,7 @@ void func_000E2FFC(s32 arg0, void *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2FFC);
 #endif
 
-void func_000E3070(s32 arg0, void *arg1, s32 arg2) {
+void func_000E3070(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
     if (((u32) ((struct PafItemParam *) arg1)->flags8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 2) != -1) {

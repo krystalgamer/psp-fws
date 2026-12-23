@@ -116,16 +116,16 @@ s32 func_00010364(s32 *arg0) {
 }
 
 s32 func_0001039C(struct PafMemHooks *arg0) {
-    ((struct PafMemHooks *) &D_00138F34)->f[0] = arg0->f[0];
-    ((struct PafMemHooks *) &D_00138F34)->f[1] = arg0->f[1];
-    ((struct PafMemHooks *) &D_00138F34)->f[2] = arg0->f[2];
-    ((struct PafMemHooks *) &D_00138F34)->f[3] = arg0->f[3];
-    ((struct PafMemHooks *) &D_00138F34)->f[4] = arg0->f[4];
+    D_00138F34.f[0] = arg0->f[0];
+    D_00138F34.f[1] = arg0->f[1];
+    D_00138F34.f[2] = arg0->f[2];
+    D_00138F34.f[3] = arg0->f[3];
+    D_00138F34.f[4] = arg0->f[4];
     return 0;
 }
 
 M2C_UNK *func_000103D4(s32 arg0) {
-    return &D_00138F34;
+    return (M2C_UNK *) &D_00138F34;
 }
 
 int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool top) {
@@ -439,7 +439,7 @@ struct Obj_114CC {
 };
 #else
 #endif
-extern "C" void func_00011590(void *, M2C_UNK (*)(s32, s32, s32, s32));
+extern "C" void func_00011590(struct PSJSExecQueue *, M2C_UNK (*)(s32, s32, s32, s32));
 struct L10C00;
 extern "C" void func_00011940(L10C00 *, void *);
 extern "C" void func_000BF280(void *);
@@ -540,19 +540,19 @@ void Obj_114CC::Cancel(Obj_114CC *obj, void (*cb)(s32, s32, s32, bool)) {
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000114CC);
 #endif
 
-extern "C" void func_00011590(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+extern "C" void func_00011590(struct PSJSExecQueue *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
     register s32 a __asm__("$18"); /* stand-in */
     register s32 b __asm__("$19"); /* stand-in */
     register s32 c __asm__("$20"); /* stand-in */
     s32 d;
 
-    sceKernelWaitSema(((struct PSJSExecQueue *) arg0)->sema, 1, 0);
-    a = ((struct PSJSExecQueue *) arg0)->unk20;
-    b = ((struct PSJSExecQueue *) arg0)->unk24;
-    c = ((struct PSJSExecQueue *) arg0)->unk28;
-    ((struct PSJSExecQueue *) arg0)->unk1C = 0;
-    d = ((struct PSJSExecQueue *) arg0)->flag18 ^ 1;
-    sceKernelSignalSema(((struct PSJSExecQueue *) arg0)->sema, 1);
+    sceKernelWaitSema(arg0->sema, 1, 0);
+    a = arg0->unk20;
+    b = arg0->unk24;
+    c = arg0->unk28;
+    arg0->unk1C = 0;
+    d = arg0->flag18 ^ 1;
+    sceKernelSignalSema(arg0->sema, 1);
     if (arg1 != NULL) {
         arg1(a, b, c, d);
     }
@@ -562,7 +562,7 @@ extern "C" void func_00011590(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
 struct SP00011708;
 extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
 extern "C" void func_000119CC(s32 *t);
-extern "C" s32 func_00011744(void *);
+extern "C" s32 func_00011744(struct PSJSExecTask *);
 
 void PSJSExecThread::Run() {
     u8 item[0x20];
@@ -574,7 +574,7 @@ void PSJSExecThread::Run() {
         func_00011708((SP00011708 *) item, (const SP00011708 *) (*(char **) q.f0 + 8));
         func_000119CC((s32 *) &q);
         mtx.Unlock();
-    } while (func_00011744(item) == 0);
+    } while (func_00011744((struct PSJSExecTask *)item) == 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001162C);
@@ -604,14 +604,14 @@ extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src) {
     dst->f = src->f;
 }
 
-extern "C" s32 func_00011744(void *arg0) {
+extern "C" s32 func_00011744(struct PSJSExecTask *arg0) {
     register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8"); /* stand-in */
     s32 var_v0;
 
-    temp_a4 = ((struct PSJSExecTask *) arg0)->fn;
+    temp_a4 = arg0->fn;
     var_v0 = 1;
     if (__builtin_expect(temp_a4 != NULL, 0)) {
-        temp_a4(((struct PSJSExecTask *) arg0)->a0, ((struct PSJSExecTask *) arg0)->a1, ((struct PSJSExecTask *) arg0)->a2, ((struct PSJSExecTask *) arg0)->a3, temp_a4);
+        temp_a4(arg0->a0, arg0->a1, arg0->a2, arg0->a3, temp_a4);
         var_v0 = 0;
     }
     return var_v0;
@@ -1442,47 +1442,47 @@ Class_0016F288::~Class_0016F288() {
 extern M2C_UNK D_0016F250;
 extern M2C_UNK D_001704C0;
 
-extern "C" void func_00013698(void *arg0);
+extern "C" void func_00013698(struct PSJSDomObj *arg0);
 
-void func_00013698(void *arg0) {
+void func_00013698(struct PSJSDomObj *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = (void *) ((struct PSJSDomObj *) arg0)->ref1C;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_0016F250;
+    temp_v1 = (void *) arg0->ref1C;
+    arg0->vtable = &D_0016F250;
     if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *)(((struct PSJSDomObj *) arg0)->val14))->DecRef();
+    arg0->vtable = &D_001704C0;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *)(arg0->val14))->DecRef();
     }
-    ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
+    ((PSJSAttrMap *)((u8 *)arg0 + 8))->~PSJSAttrMap();
 }
 
 extern M2C_UNK D_0016F250;
 extern M2C_UNK D_001704C0;
 
-extern "C" void func_00013728(void *arg0);
+extern "C" void func_00013728(struct PSJSDomObj *arg0);
 
-void func_00013728(void *arg0) {
+void func_00013728(struct PSJSDomObj *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = (void *) ((struct PSJSDomObj *) arg0)->ref1C;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_0016F250;
+    temp_v1 = (void *) arg0->ref1C;
+    arg0->vtable = &D_0016F250;
     if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *)(((struct PSJSDomObj *) arg0)->val14))->DecRef();
+    arg0->vtable = &D_001704C0;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *)(arg0->val14))->DecRef();
     }
-    ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
+    ((PSJSAttrMap *)((u8 *)arg0 + 8))->~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
 
