@@ -114,7 +114,48 @@ SceUID do_open(const char *path, s32 flags, SceMode mode, s32 async) {
 
 INCLUDE_RODATA("nonmatchings/iofilemgr_tail", D_00005130);
 
-INCLUDE_ASM("nonmatchings/iofilemgr_tail", open_main);
+s32 open_main(SceIoIob *iob) {
+    SceIoDeviceEntry *dev;
+    SceIoDeviceTable *dp;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    s32 dtype;
+
+    ret = (s32)alloc_pathbuf();
+    buf = (char *)ret;
+    if (ret == 0) {
+        Kprintf(D_00005130, "open_main");
+        return 0x80020190;
+    }
+    path = (char *)ret;
+    dtype = parsefile((const char *)iob->asyncArgs[0], &dev, &unit, &path);
+    if (dtype < 0) {
+        ret = dtype;
+        goto out;
+    }
+    iob->d_type = dtype;
+    iob->i_unit = unit;
+    iob->i_flgs = iob->asyncArgs[1];
+    iob->i_de = dev;
+    ret = 0x80020325;
+    dp = dev->d_dp;
+    if (dp->dt_func->df_open != NULL) {
+        if (iob->asyncArgs[1] & 0x2000000) {
+            iob_power_lock(iob);
+        }
+        ret = dp->dt_func->df_open(iob, path, iob->asyncArgs[1], iob->asyncArgs[2]);
+        if (ret >= 0) {
+            ret = iob->fd;
+        }
+    }
+out:
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    return ret;
+}
 
 SceUID sceIoOpen(const char *file, s32 flags, SceMode mode) {
     return do_open(file, flags, mode, 0);
