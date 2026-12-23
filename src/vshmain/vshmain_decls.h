@@ -1108,8 +1108,8 @@ typedef struct VmCtrlData {
 #ifdef __cplusplus
 /* the main object's disc/content info at 0x8C (filled by func_0000D93C) */
 struct VmDiscInfo {
-    u8 unk0;
-    u8 unk1;
+    bool unk0;
+    bool unk1;
     u8 pad2[2];
     s32 unk4;
     Str_0000F020 title;     /* +0x08 */
@@ -1118,7 +1118,7 @@ struct VmDiscInfo {
     s32 unk18;
     Str_0000F020 unk1C;
     s32 unk24;
-    u8 unk28;
+    bool unk28;
 };
 #endif
 
@@ -1575,7 +1575,7 @@ struct Unk_D_0003089C {
     paf::View *view;        /* 0xD0 */
     VList lists[6];         /* 0xD4: the item lists of the bar columns */
     u8 unk11C;
-    u8 unk11D;
+    bool unk11D;
     u8 unk11E;
     s32 unk120;
     s32 unk124;

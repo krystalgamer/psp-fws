@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/310/.splat_cache.mscm
   symbol_addrs_path:
     - config/310/symbol_addrs.mscm.txt
+    - config/310/func_starts.mscm.txt
     - tmp/build/310/prx_syms.mscm.txt
   reloc_addrs_path: [tmp/build/310/reloc_addrs.mscm.txt]
   asset_path: tmp/assets/310/mscm
@@ -53,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0xA0, c, mscm]
+      - [0x1BAC, c, mainthread]
+      - [0x2A58, c, mscm_22F8]
       - { start: 0x6960, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x6BD0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x6BD4, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +67,7 @@ segments:
       - { start: 0x6D2C, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x7014, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x714C, .rodata, mscm]
+      - [0x71C8, .rodata, mscm_22F8]
   - name: mscm_seg1
     type: code
     start: 0x7340

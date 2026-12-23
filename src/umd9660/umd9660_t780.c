@@ -929,7 +929,6 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
 
 extern u8 D_00007300[];
 extern u8 D_00007B00[];
-extern u8 D_00008300[];
 
 s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode) {
     u8 *dst = (u8 *)buf;
@@ -946,13 +945,13 @@ s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode) {
         sceKernelDcacheWritebackRange(dst, param->size);
         break;
     case 3:
-        memcpy(dst, D_00008300 - param->byteSizeFirst, param->byteSizeFirst);
+        memcpy(dst, &D_00007B00[0x800] - param->byteSizeFirst, param->byteSizeFirst);
         break;
     case 4:
         memcpy(dst, D_00007300, param->size);
         break;
     case 5:
-        memcpy(dst, D_00008300 - param->byteSizeFirst, param->byteSizeFirst);
+        memcpy(dst, &D_00007B00[0x800] - param->byteSizeFirst, param->byteSizeFirst);
         memcpy(dst + param->byteSizeFirst, D_00007300, param->byteSizeLast);
         sceKernelDcacheWritebackRange(dst, param->size);
         break;
@@ -969,7 +968,40 @@ s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003120);
+s32 func_00003120(SceUmdLbnParam *param, u8 *buf, s32 mode) {
+    u32 off;
+
+    if (param == NULL || buf == NULL || mode >= 8) {
+        return 0x80010016;
+    }
+    switch (mode) {
+    case 3:
+        if (param->byteSizeFirst > 4) {
+            off = param->byteSizeFirst & 3;
+            memmove(buf + param->byteSizeFirst, buf + (param->byteSizeFirst - off), param->byteSizeMiddle);
+        } else if (param->byteSizeFirst < 4) {
+            memmove(buf + param->byteSizeFirst, buf, param->byteSizeMiddle);
+        }
+        sceKernelDcacheWritebackRange(buf + param->byteSizeFirst, param->byteSizeMiddle);
+        memcpy(buf, &D_00007B00[0x800] - param->byteSizeFirst, param->byteSizeFirst);
+        sceKernelDcacheWritebackRange(buf, param->byteSizeFirst);
+        break;
+    case 7:
+        off = 0x800 - param->byteSizeFirst;
+        if (param->byteSizeFirst > 4) {
+            memmove(buf + param->byteSizeFirst, buf + (param->byteSizeFirst - (param->byteSizeFirst & 3)), param->byteSizeMiddle);
+        } else if (param->byteSizeFirst < 4) {
+            memmove(buf + param->byteSizeFirst, buf, param->byteSizeMiddle);
+        }
+        sceKernelDcacheWritebackRange(buf + param->byteSizeFirst, param->byteSizeMiddle);
+        memcpy(buf, D_00007B00 + off, param->byteSizeFirst);
+        sceKernelDcacheWritebackRange(buf, param->byteSizeFirst);
+        memcpy(buf + (param->byteSizeFirst + param->byteSizeMiddle), D_00007300, param->byteSizeLast);
+        sceKernelDcacheWritebackRange(buf + (param->byteSizeFirst + param->byteSizeMiddle), param->byteSizeLast);
+        break;
+    }
+    return 0;
+}
 
 s32 sceUmd9660InvalidateDeviceName(const char *name) {
     const char *p = name;
@@ -1807,7 +1839,102 @@ s32 sceUmd9660ReadRootDir4DVD(const char *name, SceUmdLbnParam *param) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", dvd_get_controlimg_lbn);
+extern u8 *D_00008300; /* DVD structure buffer (0x800 bytes) */
+
+/* 24-bit big-endian sector number of the DVD physical format information */
+static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
+    return ((p[ofs] << 16) | (p[ofs + 1] << 8) | p[ofs + 2]) & 0xFFFFFF;
+}
+
+s32 dvd_get_controlimg_lbn(const char *name) {
+    SceUmdLbnParam param;
+    char fname[0x20];
+    u32 off = 0;
+    u8 *rec;
+    u32 len;
+    u32 v;
+    u32 psn;
+    u32 start;
+    u32 sector;
+    s32 ret;
+
+    fordvdAssert(name != NULL, D_00005BF0, "dvd_get_controlimg_lbn", 0x132);
+    if (name == NULL) {
+        return 0;
+    }
+    for (;;) {
+        rec = g_umd9660DvdDirBuf + off;
+        if (rec[0] == 0) {
+            return 0x80010002;
+        }
+        memcpy(fname, rec + 0x21, rec[0x20]);
+        len = rec[0x20];
+        fname[len] = '\0';
+        if (strncmp(fname, "CONT_L0.IMG;1", len) == 0 || strncmp(fname, "CONT_L0.IMG", len) == 0) {
+            param.byteSizeLast = 0;
+            param.byteSizeFirst = 0;
+            param.size = 0x20;
+            param.lbn = rec[2] | (rec[3] << 8) | (rec[4] << 16) | (rec[5] << 24);
+            param.lbnSize = 1;
+            param.byteSizeLast = 0x20;
+            param.byteSizeMiddle = 0;
+            D_00008300 = sceKernelAllocHeapMemory(D_00008310, 0x800);
+            if (D_00008300 == NULL) {
+                D_00008300 = NULL;
+                return 0x8001000C;
+            }
+            ret = sceIoDevctl(name, 0x1E380C0, &param, sizeof(param), D_00008300, param.size);
+            if (ret != 0) {
+                sceKernelFreeHeapMemory(D_00008310, D_00008300);
+                D_00008300 = NULL;
+                return ret;
+            }
+            D_00008340.bookType = D_00008300[0] & 0xF;
+            D_00008340.partVersion = D_00008300[0] >> 4;
+            D_00008340.trackPath = (D_00008300[2] >> 4) & 1;
+            D_00008340.numLayers = (D_00008300[2] >> 5) & 3;
+            D_00008340.density = D_00008300[3];
+            v = (D_00008300[0x12] << 8) | D_00008300[0x11];
+            if (v == 0) {
+                D_00008340.regions = 0;
+            } else {
+                if (v & 1) {
+                    D_00008340.regions |= 0x10;
+                }
+                if (v & 2) {
+                    D_00008340.regions |= 0x20;
+                }
+                if (v & 4) {
+                    D_00008340.regions |= 0x40;
+                }
+                if (v & 8) {
+                    D_00008340.regions |= 0x80;
+                }
+            }
+            if (D_00008340.numLayers != 0) {
+                if (D_00008340.trackPath != 0) {
+                    sector = dvdGetSector(D_00008300, 0xD);
+                    start = dvdGetSector(D_00008300, 9);
+                    psn = ~sector & 0xFFFFFF;
+                    D_00008340.layer0End = sector - 0x30000;
+                    D_00008340.lastSector = D_00008340.layer0End + (start - psn) - 1;
+                } else {
+                    sector = dvdGetSector(D_00008300, 9);
+                    D_00008340.layer0End = sector - 0x30000;
+                    sector = ~sector & 0xFFFFFF;
+                    D_00008340.lastSector = D_00008340.layer0End - sector - 1;
+                }
+            } else {
+                psn = dvdGetSector(D_00008300, 9);
+                D_00008340.layer0End = psn - 0x30000;
+                D_00008340.lastSector = D_00008340.layer0End;
+            }
+            sceKernelFreeHeapMemory(D_00008310, D_00008300);
+            return 0;
+        }
+        off += rec[0];
+    }
+}
 
 s32 func_00004C88(void) {
     char name[0x20];
@@ -1936,31 +2063,31 @@ s32 func_00004FE4(void) {
 }
 
 s32 func_000053B4(void) {
-    return D_000083A8;
+    return D_00008340.regions;
 }
 
 s32 sceUmd9660_driver_F42C0AEE(void) {
-    return D_000083B0;
+    return D_00008340.lastSector;
 }
 
 u8 func_000053CC(void) {
-    return D_000083A4;
+    return D_00008340.bookType;
 }
 
 u8 func_000053D8(void) {
-    return D_000083A6;
+    return D_00008340.trackPath;
 }
 
 u8 func_000053E4(void) {
-    return D_000083A5;
+    return D_00008340.partVersion;
 }
 
 u8 func_000053F0(void) {
-    return D_000083A7;
+    return D_00008340.density;
 }
 
 s32 sceUmd9660_driver_2C6C3F4C(void) {
-    return D_000083AC;
+    return D_00008340.layer0End;
 }
 
 s32 sceUmd9660_driver_C7CD9CE8(void) {
@@ -1974,8 +2101,8 @@ s32 sceUmd9660_driver_44EF600C(void) {
 u32 func_00005420(u32 lbn) {
     s32 off;
 
-    if ((u32)D_000083AC < lbn) {
-        off = lbn - D_000083AC - 1;
+    if ((u32)D_00008340.layer0End < lbn) {
+        off = lbn - D_00008340.layer0End - 1;
         return D_000083D0 + off;
     }
     return D_000083C0 + lbn;

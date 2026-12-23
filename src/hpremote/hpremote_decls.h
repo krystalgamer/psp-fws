@@ -46,17 +46,19 @@ struct D_00002080_s {
             u8 rxBuf[0x80];     /* 0x098 */
             s32 evf;            /* 0x118 */
             s32 thread;         /* 0x11C */
-            u8 pad120[4];
+            s32 state;          /* 0x120 */
             SceUID cbIds[32];   /* 0x124 */
-            u8 pad1A4[2];
+            u8 txSeq;           /* 0x1A4: packet toggle bit */
+            u8 unk1A5;
             s8 unk1A6;
             s8 unk1A7;
-            u8 pad1A8[4];
+            s32 retry;          /* 0x1A8 */
             s32 model[3];       /* 0x1AC */
-            u8 pad1B8[0x10];
+            s32 unk1B8[3];
+            u32 key;            /* 0x1C4: current key bits */
             u32 latch[4];       /* 0x1C8 */
             s32 latchCount;     /* 0x1D8 */
-            u8 pad1DC[4];
+            s32 idleCancelKey;  /* 0x1DC */
             u8 connectPending;  /* 0x1E0 */
             s8 connect[3];      /* 0x1E1 */
             void *connectFunc;  /* 0x1E4 */
@@ -93,6 +95,8 @@ static inline u32 pspSetGp(u32 gp) {
     return old;
 }
 
+extern u8 D_00001F50[2];
+extern u8 D_00001F54[2];
 extern s32 D_00002030[];
 extern s32 D_00002078;
 extern struct D_00002080_s D_00002080;
@@ -120,6 +124,8 @@ s32 func_00000AE4(void);
 s32 func_00000AF4(void);
 s32 func_00001250(s32 ev);
 s32 func_0000134C(s32 arg0);
+s32 func_00001418(u8 *data, s32 len);
+s32 func_00001658(u8 *buf, s32 len, s32 wait);
 void func_000016EC(s8 arg0);
 s32 func_00001924(void);
 s32 module_start(void);
