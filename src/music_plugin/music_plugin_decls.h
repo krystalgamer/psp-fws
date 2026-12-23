@@ -503,12 +503,15 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005E548 : public Class_0005F628 {
 public:
-    s32 unkC;
+    char *buf;
     s32 unk10;
     s32 unk14;
-    s32 unk18;
+    u32 unk18;
     Class_0005E548();
     Class_0005E548(s32 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION == 100
+    Class_0005E548(const Class_0005E548 &o);
+#endif
     virtual ~Class_0005E548();
 };
 #endif
@@ -705,6 +708,11 @@ public:
 /* vtable _ZTV17Class_0005E528_b2 is data (vptr = label - 8 + 8) */
 class Class_0005E528_b2 : public Class_0005F628 {
 public:
+#if FW_VERSION == 100
+    s32 unkC;
+    s64 unk10;
+    Class_0005E528_b2(s64 val);
+#endif
     virtual ~Class_0005E528_b2();
 };
 #endif
@@ -1109,6 +1117,18 @@ public:
 /* vtable _ZTV14Class_00060B08 is data (vptr = label - 8 + 8) */
 class Class_00060B08 : public Class_00060B30 {
 public:
+#if FW_VERSION == 100
+    s32 unk4;
+    Class_0005E088 m08;
+    Class_0005E098 m10;
+    s32 unk18;
+    s32 unk1C;
+    Class_0005E088 m20;
+    Class_0005E098 m28;
+    s8 unk30;
+    Class_00060B08();
+    Class_00060B08(s32 arg1);
+#endif
     virtual ~Class_00060B08();
 };
 #endif
@@ -1281,6 +1301,11 @@ public:
 /* vtable _ZTV14Class_00060BC0 is data (vptr = label - 8 + 8) */
 class Class_00060BC0 : public Class_00060D70, public Class_00060B08 {
 public:
+#if FW_VERSION == 100
+    s32 unk38;
+    Class_00060BC0();
+    Class_00060BC0(s32 arg1);
+#endif
     virtual ~Class_00060BC0();
     virtual void v08();
     virtual void v0C();
@@ -1324,7 +1349,6 @@ public:
 #endif
     virtual ~Class_0005FB00();
 #if FW_VERSION == 100
-    u8 pad8[0x34];
     volatile s32 speed;
     volatile s32 startMs;
     volatile s32 endMs;
@@ -1348,7 +1372,11 @@ public:
 class Class_0005FB00_2 : public Class_00060C48 {
 public:
     virtual ~Class_0005FB00_2();
+#if FW_VERSION == 100
+    u8 pad3C[0x1C];
+#else
     u8 pad8[0x50];
+#endif
     Class_00060D70 *unk58;
     Class_00060D70 *unk5C;
 };
@@ -1375,7 +1403,9 @@ public:
     Class_0005FCC0(s32 arg);
 #endif
     virtual ~Class_0005FCC0();
+#if FW_VERSION != 100
     u8 pad8[0x34];
+#endif
 #if FW_VERSION == 100
     MuStr5FCC0 unk3C;
     volatile s32 speed;
@@ -1662,7 +1692,11 @@ public:
 class Class_00060EF0 : public Class_00061198 {
 public:
     virtual ~Class_00060EF0();
+#if FW_VERSION == 100
+    u8 pad3C[0x08];
+#else
     u8 padC[0x38];
+#endif
     s32 unk44;
 };
 #endif
@@ -1672,7 +1706,11 @@ public:
 class Class_00060FB8 : public Class_00061198 {
 public:
     virtual ~Class_00060FB8();
+#if FW_VERSION == 100
+    u8 pad3C[0x08];
+#else
     u8 padC[0x38];
+#endif
     s32 unk44;
 };
 #endif
@@ -1682,7 +1720,11 @@ public:
 class Class_00061028 : public Class_00061198 {
 public:
     virtual ~Class_00061028();
+#if FW_VERSION == 100
+    u8 pad3C[0x08];
+#else
     u8 padC[0x38];
+#endif
     s32 unk44;
 };
 #endif
@@ -5070,7 +5112,6 @@ M2C_UNK _ZN14Class_0005CF48C2Ev(void *self);
 #if FW_VERSION == 100
 #endif
 void _ZN14Class_0005E670C2Ev(void *arg0);
-void _ZN14Class_0005F628C2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);
@@ -5099,7 +5140,6 @@ void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
 #endif
 void _ZN14Class_00060900C2Ev(s32 **arg0);
 s32 _ZN14Class_00060968D0Ev(s32);
-void _ZN14Class_00060B30C2Ev(s32 **arg0);
 s32 _ZN14Class_00060B50D0Ev(s32);
 s32 _ZN14Class_00060BC0D0Ev(s32);
 void _ZN14Class_00060D20C2Ev(s32 **arg0);

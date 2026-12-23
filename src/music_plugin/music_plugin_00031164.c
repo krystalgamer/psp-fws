@@ -277,22 +277,9 @@ s32 func_00031E1C(void) {
     return 0;
 }
 
-extern "C" void func_00031E24(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    register s32 *self __asm__("$18") = arg0;
-    _ZN14Class_0005F628C2Ev(arg0);
-    self[5] = arg3;
-    self[0] = (s32)&D_0005E528;
-    self[1] = 1;
-    self[4] = arg2;
-}
-
-extern "C" void func_00031E7C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    register s32 *self __asm__("$18") = arg0;
-    _ZN14Class_0005F628C2Ev(arg0);
-    self[5] = arg3;
-    self[0] = (s32)&D_0005E528;
-    self[1] = 1;
-    self[4] = arg2;
+Class_0005E528_b2::Class_0005E528_b2(s64 val) {
+    this->unk4 = 1;
+    this->unk10 = val;
 }
 
 Class_0005E528_b2::~Class_0005E528_b2() {
@@ -310,14 +297,14 @@ Class_0005E538_b2::~Class_0005E538_b2() {
 Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
     this->unk4 = 2;
     this->unk14 = 0;
-    ((MusicStrObj *)this)->buf = 0;
+    this->buf = 0;
     this->unk10 = 0;
     this->unk18 = 0;
     if (__builtin_expect(arg1 != 0, 1)) {
-        ((MusicStrObj *)this)->buf = new char[arg2 + 3];
-        if (((MusicStrObj *)this)->buf) {
-            sce_paf_private_memset(((MusicStrObj *)this)->buf, 0, arg2 + 3);
-            sce_paf_private_memcpy(((MusicStrObj *)this)->buf, (void *)arg1, arg2);
+        this->buf = new char[arg2 + 3];
+        if (this->buf) {
+            sce_paf_private_memset(this->buf, 0, arg2 + 3);
+            sce_paf_private_memcpy(this->buf, (void *)arg1, arg2);
             this->unk10 = arg2;
             this->unk18 = arg2 + 3;
         }
@@ -325,56 +312,20 @@ Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
     this->unk14 = arg3;
 }
 
-extern "C" char D_0005E548[];
-struct S3221C {
-    const void *vptr;
-    s32 unk4;
-    s32 pad8;
-    char *buf;
-    s32 unk10;
-    s32 unk14;
-    u32 len;
-};
-
-extern "C" void func_0003221C(void *dst, void *src) {
-    S3221C *t = (S3221C *) dst;
-    const S3221C *o = (const S3221C *) src;
-    _ZN14Class_0005F628C2Ev(t);
-    t->buf = 0;
-    t->unk4 = 2;
-    t->vptr = D_0005E548;
-    t->unk14 = 0;
-    t->len = 0;
-    t->unk10 = 0;
-    if (o->buf != 0) {
-        t->buf = new char[o->len];
-        if (t->buf != 0) {
-            sce_paf_private_memcpy(t->buf, o->buf, o->len);
-            t->unk10 = o->unk10;
-            t->len = o->len;
+Class_0005E548::Class_0005E548(const Class_0005E548 &o) {
+    this->buf = 0;
+    this->unk4 = 2;
+    this->unk14 = 0;
+    this->unk18 = 0;
+    this->unk10 = 0;
+    if (o.buf != 0) {
+        this->buf = new char[o.unk18];
+        if (this->buf != 0) {
+            sce_paf_private_memcpy(this->buf, o.buf, o.unk18);
+            this->unk10 = o.unk10;
+            this->unk18 = o.unk18;
         }
     }
-    t->unk14 = o->unk14;
-}
-
-extern "C" void func_000322B4(void *dst, s32 src) {
-    S3221C *t = (S3221C *) dst;
-    const S3221C *o = (const S3221C *) src;
-    _ZN14Class_0005F628C2Ev(t);
-    t->buf = 0;
-    t->unk4 = 2;
-    t->vptr = D_0005E548;
-    t->unk14 = 0;
-    t->len = 0;
-    t->unk10 = 0;
-    if (o->buf != 0) {
-        t->buf = new char[o->len];
-        if (t->buf != 0) {
-            sce_paf_private_memcpy(t->buf, o->buf, o->len);
-            t->unk10 = o->unk10;
-            t->len = o->len;
-        }
-    }
-    t->unk14 = o->unk14;
+    this->unk14 = o.unk14;
 }
 #endif
