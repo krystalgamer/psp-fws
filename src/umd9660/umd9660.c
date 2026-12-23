@@ -218,7 +218,36 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000007CC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/umd9660", func_00000780);
+s32 func_00000780(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, s32 *outdata, u32 outlen) {
+    s32 ret;
+    s32 *priv;
+
+    priv = iob->i_private;
+    if (iob == NULL || iob->i_private == NULL) {
+        ret = 0x80010016;
+    } else {
+        switch (cmd) {
+        case 0x8001:
+        case 0x8003:
+        case 0x8010:
+        case 0x8012:
+            ret = 0;
+            break;
+        case 0x01D20001:
+            if (outdata == NULL || outlen < 4) {
+                ret = 0x80010016;
+            } else {
+                *outdata = *priv;
+                ret = 0;
+            }
+            break;
+        default:
+            ret = 0x8001B000;
+            break;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

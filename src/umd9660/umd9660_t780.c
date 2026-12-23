@@ -6,7 +6,36 @@
 #include "umd9660_int.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00000780);
+s32 func_00000780(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, s32 *outdata, u32 outlen) {
+    s32 ret;
+    s32 *priv;
+
+    priv = iob->i_private;
+    if (iob == NULL || iob->i_private == NULL) {
+        ret = 0x80010016;
+    } else {
+        switch (cmd) {
+        case 0x8001:
+        case 0x8003:
+        case 0x8010:
+        case 0x8012:
+            ret = 0;
+            break;
+        case 0x01D20001:
+            if (outdata == NULL || outlen < 4) {
+                ret = 0x80010016;
+            } else {
+                *outdata = *priv;
+                ret = 0;
+            }
+            break;
+        default:
+            ret = 0x8001B000;
+            break;
+        }
+    }
+    return ret;
+}
 
 s32 umd9660_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     SceUmd9660Drive *drive;
