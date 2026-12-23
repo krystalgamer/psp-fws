@@ -495,7 +495,23 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdIsUMD);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterSuspendResumeUMDCallBack);
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterSuspendResumeUMDCallBack);
+s32 sceUmdUnRegisterSuspendResumeUMDCallBack(s32 id) {
+    s32 intr;
+
+    if (D_00002980.suspendCount == 0 || id < 0 || id >= 9)
+        return 0x80010001;
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00002980.slot[1][id] != 0x10) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80010016;
+    }
+    D_00002980.slot[1][id] = 0x80;
+    D_00002980.slotFunc[1][id] = 0;
+    D_00002980.slotArg[1][id] = 0;
+    D_00002980.suspendCount--;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterInsertEjectUMDCallBack);
 

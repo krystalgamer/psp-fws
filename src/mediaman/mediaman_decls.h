@@ -89,7 +89,8 @@ extern s32 D_00001304;
 extern s32 D_00001328;
 extern s32 D_0000132C;
 extern s32 D_00002920[];
-extern SceUmdCbState D_00002980;
+/* the .bss objects sit on 16-byte boundaries; the address split of slot[1..3][i] needs the alignment to be known */
+extern SceUmdCbState D_00002980 __attribute__((aligned(16)));
 extern s32 D_00002AE0;
 extern s32 D_00002AF0;
 extern s32 D_00002B00;
