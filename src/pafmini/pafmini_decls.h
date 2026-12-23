@@ -4223,6 +4223,16 @@ public:
     inline PSJSValue(PSJSValueImpl *p);
     inline PSJSValue(PSJSValue const &o);
     inline PSJSObject *GetObject() const;
+    #ifdef __cplusplus
+    int ToNumber(int *outInt, float *outFloat) const;
+    PSJSValue ToPrimitive() const;
+    PSJSValue ToStringVal() const;
+    unsigned short ToUint16() const;
+    PSJSValue Eval1(const struct PSJSContext &ctx) const;
+    PSJSValue Eval2(const struct PSJSContext &ctx) const;
+    PSJSValue Eval3(const struct PSJSContext &ctx) const;
+    void SetProto(const PSJSValue &proto);
+#endif
 };
 class PSJSObject {
 public:

@@ -423,8 +423,9 @@ struct PhW_Del {
     virtual ~PhW_Del();
 };
 
-extern "C" s32 func_00069C78(s32 self) {
-    PhW_RC *w = (PhW_RC *) self;
+struct Wdg_69C78 { s32 Method(); };
+s32 Wdg_69C78::Method() {
+    PhW_RC *w = (PhW_RC *) ((s32)this);
     ChildIt_RC it = w->children.begin();
     while (it != w->children.end()) {
         if (func_00069C78((s32) *it) == 0) {
@@ -434,7 +435,7 @@ extern "C" s32 func_00069C78(s32 self) {
         it = w->children.begin();
     }
     if (w->destroyed != 0) {
-        delete (PhW_Del *) self;
+        delete (PhW_Del *) ((s32)this);
         return 1;
     }
     return 0;
@@ -445,8 +446,9 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00069C78);
 
 #if FW_VERSION == 100
 // symbol: func_00052F88
-extern "C" void func_00052F88(void *self_) {
-    paf::PhHandler *self = (paf::PhHandler *) self_;
+struct Wdg_52F88 { void Method(); };
+void Wdg_52F88::Method() {
+    paf::PhHandler *self = (paf::PhHandler *) ((void *)this);
     void *sub = *(void **) ((u8 *) self + 0x1E8);
     if (sub == 0) {
         return;
@@ -566,14 +568,15 @@ struct Wdg_534E0 {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void SetColor(const Vec4_534E0 *);
+    void SetCol(u32 rgba);
 };
-extern "C" void func_000534E0(Wdg_534E0 *self, u32 rgba) {
+void Wdg_534E0::SetCol(u32 rgba) {
     Vec4_534E0 c((float)(rgba & 0xFF) / 255.0f,
                  (float)((rgba >> 8) & 0xFF) / 255.0f,
                  (float)((rgba >> 16) & 0xFF) / 255.0f,
                  (float)((rgba >> 24) & 0xFF) / 255.0f);
-    self->SetColor(&c);
-    ((paf::PhHandler *)self)->KillTimerCB(0x1000002);
+    this->SetColor(&c);
+    ((paf::PhHandler *)this)->KillTimerCB(0x1000002);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000534E0);
@@ -684,15 +687,16 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget14SetRot_ontime
 #if FW_VERSION == 100
 struct Obj53B60;
 extern "C" vec4 *func_00053B60(vec4 *, Obj53B60 *, Obj53B60 *);
-extern "C" void func_000539F8(s32 *self_, s32 *v_, s32 ref_) {
+struct Wdg_539F8 { void Method(s32 *v_, s32 ref_); };
+void Wdg_539F8::Method(s32 *v_, s32 ref_) {
     const vec4 &v = *(const vec4 *)v_;
     void *ref = (void *)ref_;
     if (ref != 0) {
-        *(vec4 *)((u8 *)self_ + 0x240) = ((vec4 (*)(void *, void *, const vec4 &))func_00053B60)(ref, *(void **)((u8 *)self_ + 0x1CC), v);
+        *(vec4 *)((u8 *)((s32 *)this) + 0x240) = ((vec4 (*)(void *, void *, const vec4 &))func_00053B60)(ref, *(void **)((u8 *)((s32 *)this) + 0x1CC), v);
     } else {
-        *(vec4 *)((u8 *)self_ + 0x240) = ((vec4 (*)(const vec4 &))func_0008CD8C)(v);
+        *(vec4 *)((u8 *)((s32 *)this) + 0x240) = ((vec4 (*)(const vec4 &))func_0008CD8C)(v);
     }
-    func_00054270((s32)self_, 1);
+    func_00054270((s32)((s32 *)this), 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000539F8);
@@ -783,10 +787,11 @@ struct Obj_6A948 : public paf::PhHandler {
     vec4 pos220;
     vec4 pad230;
     vec4 rot240;
+    void LookAt(const vec4 &target, const vec4 &up);
 };
-extern "C" void func_0006A948(Obj_6A948 *self, const vec4 &target, const vec4 &up) {
-    vec4 z = target - self->pos220;
-    vec4 y = up - self->pos220;
+void Obj_6A948::LookAt(const vec4 &target, const vec4 &up) {
+    vec4 z = target - this->pos220;
+    vec4 y = up - this->pos220;
     if (up.w == -10.0f) {
         y.w = 0.0f;
         y.x = 0.0f;
@@ -798,9 +803,9 @@ extern "C" void func_0006A948(Obj_6A948 *self, const vec4 &target, const vec4 &u
     vec4 zn = func_0008A790(z);
     vec4 x = func_0008A790(func_0008A700(y, zn));
     vec4 yn = func_0008A700(zn, x);
-    self->rot240 = func_0008CFF0(LookMat(x, yn, zn, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
-    func_00054270((s32)self, 1);
-    self->KillTimerCB(0x1000006);
+    this->rot240 = func_0008CFF0(LookMat(x, yn, zn, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
+    func_00054270((s32)this, 1);
+    this->KillTimerCB(0x1000006);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_0006A948);
@@ -833,15 +838,16 @@ struct Widget_53FF8 {
     u8 pad0[0x240];
     vec4 rot240;
     vec4 rot250;
+    void LookAtRef(const vec4 &dir, const vec4 &up, Widget_53FF8 *ref);
 };
 
 extern "C" LookMat func_0008CC94(const vec4 &);
 
-extern "C" void func_00053FF8(Widget_53FF8 *self, const vec4 &dir, const vec4 &up, Widget_53FF8 *ref) {
+void Widget_53FF8::LookAtRef(const vec4 &dir, const vec4 &up, Widget_53FF8 *ref) {
     vec4 d, u;
     if (ref != 0) {
-        func_00054334((paf::PhWidget *)self);
-        vec4 q = ((vec4 (*)(const vec4 &))func_0008A400)(self->rot250);
+        func_00054334((paf::PhWidget *)this);
+        vec4 q = ((vec4 (*)(const vec4 &))func_0008A400)(this->rot250);
         q.w = -q.w;
         LookMat m = func_0008CC94(((vec4 (*)(const vec4 &, const vec4 &))func_0008CDB4)(q, ref->rot250));
         d = ((vec4 (*)(const LookMat &, const vec4 &))func_0008B328)(m, dir);
@@ -855,9 +861,9 @@ extern "C" void func_00053FF8(Widget_53FF8 *self, const vec4 &dir, const vec4 &u
     vec4 z = func_0008A790(d);
     vec4 x = func_0008A790(func_0008A700(u, z));
     vec4 y = func_0008A700(z, x);
-    self->rot240 = func_0008CFF0(LookMat(x, y, z, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
-    func_00054270((s32)self, 1);
-    ((paf::PhHandler *)self)->KillTimerCB(0x1000006);
+    this->rot240 = func_0008CFF0(LookMat(x, y, z, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
+    func_00054270((s32)this, 1);
+    ((paf::PhHandler *)this)->KillTimerCB(0x1000006);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00053FF8);
@@ -1571,31 +1577,32 @@ struct Vec_5597C {
     s32 size;
     s32 cap;
     VecIter_5597C begin() { return VecIter_5597C(data); }
+    VecIter_5597C Insert(VecIter_5597C pos, void *const &val);
 };
 
-extern "C" VecIter_5597C func_0005597C(Vec_5597C *self, VecIter_5597C pos, void *const &val) {
+VecIter_5597C Vec_5597C::Insert(VecIter_5597C pos, void *const &val) {
     s32 idx;
-    if (self->size == 0) {
+    if (this->size == 0) {
         idx = 0;
     } else {
-        VecIter_5597C b = self->begin();
+        VecIter_5597C b = this->begin();
         VecIter_5597C tmp;
         idx = pos - b;
     }
-    if (self->cap < self->size + 1) {
-        func_00040A80((s32) self, self->cap + 10);
+    if (this->cap < this->size + 1) {
+        func_00040A80((s32) this, this->cap + 10);
     }
-    if (self->size > 0) {
-        void **p = self->data + self->size;
-        if (p != 0) *p = self->data[self->size - 1];
-        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
-        self->data[idx] = val;
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
     } else {
-        void **p = self->data;
+        void **p = this->data;
         if (p != 0) *p = val;
     }
-    self->size++;
-    return VecIter_5597C(self->data + idx);
+    this->size++;
+    return VecIter_5597C(this->data + idx);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_0005597C);
@@ -1607,10 +1614,10 @@ s32 func_00055A8C(Class_000D8898 *arg0) {
 
 extern const u32 pafmini_phwidget_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 vec4 clamp4(const vec4 &, float, float);
-extern "C" void func_00055A94(char *self, const vec4 *v);
 
-extern "C" void func_00055A94(char *self, const vec4 *v) {
-    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, 1.0f);
+struct Wdg_55A94 { void Method(const vec4 *v); };
+void Wdg_55A94::Method(const vec4 *v) {
+    *(vec4 *)(((char *)this) + 0x210) = clamp4(*v, 0.0f, 1.0f);
 }
 
 #endif

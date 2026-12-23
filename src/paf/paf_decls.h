@@ -1424,6 +1424,16 @@ public:
         if (impl && impl->type == 9) return impl->obj;
         return 0;
     }
+    #ifdef __cplusplus
+    int ToNumber(int *outInt, float *outFloat) const;
+    PSJSValue ToPrimitive() const;
+    PSJSValue ToStringVal() const;
+    unsigned short ToUint16() const;
+    PSJSValue Eval1(const struct PSJSContext &ctx) const;
+    PSJSValue Eval2(const struct PSJSContext &ctx) const;
+    PSJSValue Eval3(const struct PSJSContext &ctx) const;
+    void SetProto(const PSJSValue &proto);
+#endif
 };
 extern "C" void func_0002E9C0(void *, void *);
 /* name -> value tree (nodes: parent, left, right, psjsname, PSJSValueImpl); name guessed */
