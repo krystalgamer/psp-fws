@@ -956,3 +956,28 @@ func_0008BDE8 = _ZN15PhListStyle_10011SetStyleIntEiii;
 func_0008C09C = _ZN15PhListStyle_10013SetStyleFloatEiif;
 func_0008C34C = _ZN15PhListStyle_10012SetStyleVec4EiiRK4vec4;
 func_0008C600 = _ZN15PhListStyle_10010SetTextureERN3paf12SurfaceRCPtrINS0_7SurfaceEEEi;
+/* w-neon320: PhTextCtor / Obj_74AF8 / Buf_18 1.00 methods */
+func_000746CC = _ZN16PhTextCtor_746CC5Init1EiPv;
+func_00074818 = _ZN16PhTextCtor_746CC5Init2EiPv;
+func_000CE0A8 = _ZN16PhTextCtor_746CC7DestroyEv;
+func_00074AF8 = _ZN9Obj_74AF86UpdateEv;
+func_0004953C = _ZN6Buf_184CopyEPS_;
+func_000496E4 = _ZN6Buf_184InitEii;
+func_00049978 = _ZN6Buf_185AllocEv;
+func_00049AA4 = _ZN6Buf_185ClearEv;
+/* w-neon320: Mod_F5B0 1.00 methods */
+func_0000F150 = _ZN8Mod_F5B05Stop1Ev;
+func_0000F5B0 = _ZN8Mod_F5B05Stop2Ev;
+func_0000F670 = _ZN8Mod_F5B05StartEiii;
+/* w-neon320: PhClock 1.00 methods */
+func_000841B0 = _ZN9Obj_841B08SetColorERK4vec4;
+func_000DDA68 = _ZN9Obj_841B017HandleFocusSwitchEPN3paf7PhEventE;
+func_000DDB1C = _ZN9Obj_841B09SyncSpinsEv;
+func_000DCDD8 = _ZN14PhClockMid_10010SetAmPmStrEii;
+func_000837C8 = _ZN14PhClockMid_1008SetFieldEji;
+func_00083920 = _ZN14PhClockMid_10013ClampDateTimeEv;
+/* w-neon320: Action_ED28 / Text_CEF14 / Text_CF368 / Obj_CFA94 1.00 methods */
+func_0000ED28 = _ZN11Action_ED283RunEv;
+func_000CEF14 = _ZN10Text_CEF146LayoutEv;
+func_000CF368 = _ZN10Text_CF3686RenderEiPK4vec4;
+func_000CFA94 = _ZN9Obj_CFA949DrawCaretEPK4vec4i;
