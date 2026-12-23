@@ -231,7 +231,7 @@ typedef char chk_SceNetApctlBssDesc[(sizeof(SceNetApctlBssDesc) == 0x50) ? 1 : -
 
 /* sceNetApctlGetBSSDescIDList output entry */
 typedef struct SceNetApctlBssId {
-    struct SceNetApctlBssId *next;
+    void *next;                 /* SceNetApctlBssId * (untyped in 1.00: it aliases the scan list's next) */
     s32 id;
 } SceNetApctlBssId;
 
@@ -362,7 +362,7 @@ typedef union {
 } SceNetApctlNetParam;
 
 typedef struct SceNetApctlScanEntry {
-    struct SceNetApctlScanEntry *next;
+    void *next; /* SceNetApctlScanEntry * */
     SceNetApctlBssDesc desc;
 } SceNetApctlScanEntry;
 
