@@ -1462,12 +1462,12 @@ s32 func_00017CFC(s32 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 extern "C" s32 func_00017D34(s32 *self) {
     if (*self != 0 && func_0000F5B8(*self) == 1) {
-        if (func_000183E0((s32) self, 1) != 0) {
+        if (func_000183E0((VideoCallbackTable *) self, 1) != 0) {
             func_00018454((s32) self, 1, 0);
         }
         return 0;
     }
-    if (func_000183E0((s32) self, 0) != 0) {
+    if (func_000183E0((VideoCallbackTable *) self, 0) != 0) {
         func_00018454((s32) self, 0, 0);
         return 0;
     }
@@ -1553,7 +1553,7 @@ void func_0001801C(s32 arg0) {
 void func_00018038(VideoStateObj *arg0) {
     if ((arg0 == NULL) || (arg0->unkE8 == 0)) {
 
-    } else if (func_000183E0(D_00045B84, 7) != 0) {
+    } else if (func_000183E0((VideoCallbackTable *)D_00045B84, 7) != 0) {
         func_00018454(D_00045B84, 7, 0);
     } else {
         func_000176E8(0);
@@ -1694,8 +1694,7 @@ s32 func_00018398(VideoCallbackTable *arg0) {
     return 0;
 }
 
-s32 func_000183E0(void *o, s32 i) {
-    VideoCallbackTable *cb = (VideoCallbackTable *)o;
+s32 func_000183E0(VideoCallbackTable *cb, s32 i) {
     s32 r = 0;
     switch (i) {
     case 0: r = cb->fn[0] != 0; break;
@@ -1754,7 +1753,7 @@ extern "C" s32 func_000185D0(s32 *t) {
     O18 buf;
     s32 m = *t;
     if (m == 0) return 2;
-    if (func_000183E0(t, 4) == 0) { func_0000F420(m); return 2; }
+    if (func_000183E0((VideoCallbackTable *)t, 4) == 0) { func_0000F420(m); return 2; }
     s32 r = func_00018550(t, &buf);
     if (r != 0) return r;
     return func_00018454(t, 4, &buf);
@@ -1778,7 +1777,7 @@ extern "C" s32 func_0001865C(s32 *t) {
     s32 m = *t;
     if (m == 0) return 2;
     s32 r;
-    if (func_000183E0(t, 5) != 0) {
+    if (func_000183E0((VideoCallbackTable *)t, 5) != 0) {
         r = func_00018550(t, &buf);
         if (r != 0) {
             sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x384);
@@ -1806,7 +1805,7 @@ extern "C" s32 func_0001874C(s32 *t) {
     s32 m = *t;
     if (m == 0) return 2;
     s32 r;
-    if (func_000183E0(t, 6) != 0) {
+    if (func_000183E0((VideoCallbackTable *)t, 6) != 0) {
         r = func_00018550(t, &buf);
         if (r != 0) {
             sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x3B9);

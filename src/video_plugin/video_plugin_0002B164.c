@@ -47,8 +47,7 @@ void func_0002B2E8(Class_00043F98 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern s32 D_00043F98;
 extern s32 D_00043FA8;
 
-extern "C" M2C_UNK func_0002B36C(void *b0, M2C_UNK a1, M2C_UNK a2, M2C_UNK a3) {
-    s32 *a0 = (s32 *)b0;
+extern "C" M2C_UNK func_0002B36C(s32 *a0, M2C_UNK a1, M2C_UNK a2, M2C_UNK a3) {
     a0[0] = (s32)&D_00043F98;
     a0[2] = (s32)&D_00043FA8;
     func_0002C998(a0 + 3, (void *)a3);
