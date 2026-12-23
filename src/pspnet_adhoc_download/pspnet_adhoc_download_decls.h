@@ -78,7 +78,7 @@ extern s32 D_00003D90;
 #if FW_VERSION == 100
 M2C_UNK D_00003BEC();
 #endif
-s32 *func_00000A9C(void *arg0);
+s32 *func_00000A9C(AdhocDlQueue *arg0);
 void *func_00001D28(const void *s, int c, int n);
 void *func_00001D60(void *dst, const void *src, s32 n);
 int func_00001DD4(const void *s1, const void *s2, int n);

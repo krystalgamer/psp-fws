@@ -427,11 +427,11 @@ s32 func_000044C0(); /* 1.x: (SceUmd9660Drive *), 2.x: other layout */
 s32 func_00004544(void);
 s32 func_00004568(void);
 void func_000046C4(void);
-s32 func_00004ADC(void *arg0);
-s32 func_00004B30(void *arg0);
-s32 func_00004B84(void *arg0);
-s32 func_00004BD8(void *arg0);
-s32 func_00004C2C(void *arg0, s32 arg1);
+s32 func_00004ADC(Umd9660Drive *arg0);
+s32 func_00004B30(Umd9660Drive *arg0);
+s32 func_00004B84(Umd9660Drive *arg0);
+s32 func_00004BD8(Umd9660Drive *arg0);
+s32 func_00004C2C(Umd9660Drive *arg0, s32 arg1);
 s32 func_00004C88(void);
 s32 func_00004DDC(void);
 void func_00004E14(void);

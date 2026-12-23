@@ -200,8 +200,8 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000005F4);
 #endif
 
 #if FW_VERSION < 330
-void func_0000061C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    sceHtmlViewerHelper_E26BCED1(((DhuCtx *)arg0)->connOrHelper, arg1, arg2, arg3, arg4, (s32) arg0);
+void func_0000061C(DhuCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    sceHtmlViewerHelper_E26BCED1(arg0->connOrHelper, arg1, arg2, arg3, arg4, (s32) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_0000061C);
@@ -675,8 +675,8 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000035E0);
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000035FC);
 
-void func_00003618(void *arg0) {
-    func_000006AC((struct Unk_func_000006AC_0 *)((DhuCtx *)arg0)->reqId);
+void func_00003618(DhuCtx *arg0) {
+    func_000006AC((struct Unk_func_000006AC_0 *)arg0->reqId);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003634);
@@ -753,24 +753,24 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000040F8);
 #endif
 
 #if FW_VERSION >= 300
-void func_000039A0(void *arg0, void *arg1) {
-    sceHttpGetStatusCode(((DhuCtx *)arg0)->reqId, arg1);
+void func_000039A0(DhuCtx *arg0, void *arg1) {
+    sceHttpGetStatusCode(arg0->reqId, arg1);
 }
 
-void func_000039BC(void *arg0, void *arg1) {
-    sceHttpGetNetworkPspError(((DhuCtx *)arg0)->reqId, arg1);
+void func_000039BC(DhuCtx *arg0, void *arg1) {
+    sceHttpGetNetworkPspError(arg0->reqId, arg1);
 }
 
-void func_000039D8(void *arg0, void *arg1, void *arg2) {
-    sceHttpsGetSslError(((DhuCtx *)arg0)->reqId, arg1, arg2);
+void func_000039D8(DhuCtx *arg0, void *arg1, void *arg2) {
+    sceHttpsGetSslError(arg0->reqId, arg1, arg2);
 }
 
-void func_000039F4(void *arg0, void *arg1, u32 arg2) {
-    sceHttpReadData(((DhuCtx *)arg0)->reqId, arg1, arg2);
+void func_000039F4(DhuCtx *arg0, void *arg1, u32 arg2) {
+    sceHttpReadData(arg0->reqId, arg1, arg2);
 }
 
-void func_00003A10(void *arg0, void *arg1) {
-    sceHttpGetContentLength(((DhuCtx *)arg0)->reqId, arg1);
+void func_00003A10(DhuCtx *arg0, void *arg1) {
+    sceHttpGetContentLength(arg0->reqId, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003A2C);
@@ -779,24 +779,24 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003A84);
 #endif
 
 #if FW_VERSION >= 330
-void func_00004294(void *arg0) {
+void func_00004294(DhuCtx *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = ((DhuCtx *)arg0)->reqId;
+    temp_v0 = arg0->reqId;
     if (temp_v0 > 0) {
         sceHttpDeleteRequest(temp_v0);
     }
-    temp_v0_2 = ((DhuCtx *)arg0)->connOrHelper;
+    temp_v0_2 = arg0->connOrHelper;
     if (temp_v0_2 > 0) {
         sceHttpDeleteConnection(temp_v0_2);
     }
 }
 
-void func_000042DC(void *arg0) {
-    if (((DhuCtx *)arg0)->reqId > 0) {
+void func_000042DC(DhuCtx *arg0) {
+    if (arg0->reqId > 0) {
         func_00003A2C((s32) arg0);
-        sceHttpAbortRequest(((DhuCtx *)arg0)->reqId);
+        sceHttpAbortRequest(arg0->reqId);
     }
 }
 #endif
