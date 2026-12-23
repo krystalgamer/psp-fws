@@ -828,7 +828,82 @@ s32 func_000013F0(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00001720);
 #endif
 
+#if FW_VERSION < 200
+s32 func_00001418(u8 *data, s32 len) {
+    u8 buf[0x40];
+    s32 pos;
+    s32 i;
+    u8 sum;
+    s32 retry;
+
+    buf[0] = 0xFD;
+    buf[1] = (data[0] & 0xFE) | D_00002080.pad1A4[0];
+    sum = buf[1];
+    pos = 2;
+    for (i = 1; i < len; i++) {
+        if (data[i] >= 0xF0) {
+            buf[pos++] = 0xFF;
+            sum = ~sum;
+        }
+        buf[pos++] = data[i];
+        sum ^= data[i];
+    }
+    i = pos++;
+    buf[i++] = sum;
+    buf[i++] = 0xFE;
+    pos++;
+
+    retry = 0;
+    while (retry < 10) {
+        s32 intr = sceKernelCpuSuspendIntr();
+        s32 rxCount;
+        s32 c;
+
+        func_0000030C();
+        rxCount = HP->rxCount;
+        sceKernelCpuResumeIntr(intr);
+        if (rxCount != 0) {
+            return -1;
+        }
+        if (func_0000181C(0xF0) < 0) {
+            continue;
+        }
+        c = func_000019D0(40000);
+        if (c < 0) {
+            retry++;
+            continue;
+        }
+        if (c == 0xF0) {
+            return -1;
+        }
+        if (c == 0xF8) {
+            u8 *p = buf;
+            s32 txIntr = sceKernelCpuSuspendIntr();
+            s32 n;
+
+            for (n = 0; n < pos; n++) {
+                D_00002080.txBuf[HP->txTail] = *p++;
+                HP->txTail = (HP->txTail + 1) % 128;
+                HP->txCount++;
+            }
+            func_0000030C();
+            sceKernelCpuResumeIntr(txIntr);
+            c = func_000019D0(40000);
+            if (c >= 0 && ((c ^ (s8)D_00002080.pad1A4[0]) ^ 0xFA) == 0) {
+                break;
+            }
+        }
+        retry++;
+    }
+    if (retry >= 10) {
+        return -2;
+    }
+    D_00002080.pad1A4[0] ^= 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001658(u8 *buf, s32 len, s32 wait) {
