@@ -44,10 +44,9 @@ u8 func_000205CC(void *arg0) {
     return ((VideoCoreEngine *)arg0)->unk7D0;
 }
 
-typedef struct { s32 w[13]; } S34;
+struct S34 { s32 w[13]; };
 
-s32 func_000205D4(s32 a0, void *a1_) {
-    S34 *a1 = (S34 *)a1_;
+s32 func_000205D4(s32 a0, S34 *a1) {
     if (a1 == 0) {
         return 1;
     }
@@ -327,15 +326,15 @@ void func_00020E34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
 }
 
 void func_00020EA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_0001E9DC((void *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_0001E9DC((PlayObj1E9DC *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00020F1C(s32 arg0) {
-    func_0001EDBC((Class_00043250 *)(arg0 - 0x38));
+    func_0001EDBC((ChapterSelf1EDBC *)(arg0 - 0x38));
 }
 
 void func_00020F38(s32 arg0) {
-    func_0001EF3C((Class_00043250 *)(arg0 - 0x38));
+    func_0001EF3C((ChapterSelf1EDBC *)(arg0 - 0x38));
 }
 
 void func_00020F54(s32 a, u8 b) { func_0001F088((Class_00043250 *)(a - 0x38), b); }
@@ -351,7 +350,7 @@ void func_00020F90(s32 arg0, s32 arg1) {
 void func_00020FAC(s32 a, u8 b) { func_0001F2E8((Class_00043250 *)(a - 0x38), b); }
 
 void func_00020FCC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0001F364((Class_00043250 *)(arg0 - 0x38), arg1, arg2);
+    func_0001F364((Obj1F364 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_00020FE8(s32 arg0, s32 arg1, s32 arg2) {
@@ -465,11 +464,11 @@ void func_0002132C(s32 a) { func_0001FF40(a - 0x38); }
 void func_00021348(s32 a) { func_0001FF48(a - 0x38); }
 
 void func_00021364(s32 arg0, s32 arg1, s32 arg2) {
-    func_0001FF50(arg0 - 0x38, arg1, arg2);
+    func_0001FF50((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_00021380(s32 arg0, s32 arg1, s32 arg2) {
-    func_00020004(arg0 - 0x38, arg1, arg2);
+    func_00020004((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_0002139C(s32 arg0, s32 arg1) {
@@ -479,7 +478,7 @@ void func_0002139C(s32 arg0, s32 arg1) {
 void func_000213B8(s32 a) { func_00020118(a - 0x38); }
 
 void func_000213D4(s32 arg0, s32 arg1, s32 arg2) {
-    func_00020120(arg0 - 0x38, arg1, arg2);
+    func_00020120((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_000213F0(s32 arg0, s32 arg1, s32 arg2) {

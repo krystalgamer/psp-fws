@@ -5,7 +5,7 @@
 
 #if FW_VERSION == 100
 extern "C" s32 func_0004B930(u8 *a, s32 b) {
-    if (func_0004AD0C(b)) {
+    if (func_0004AD0C((const void *)b)) {
         sce_paf_private_memcpy(a, (void *)b, 10);
         a[10] = 1;
         return 1;

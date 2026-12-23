@@ -397,8 +397,7 @@ struct ObjCB8C {
 extern "C" s32 D_000456C4[][6];
 extern "C" s32 D_000456E4[][6];
 
-extern "C" s32 func_0000CB8C(s32 a0, s32 a1, s32 a2) {
-    ObjCB8C *self = (ObjCB8C *)a0;
+extern "C" s32 func_0000CB8C(ObjCB8C *self, s32 a1, s32 a2) {
     u8 flag = (u8)a2;
     s32 ret = 2;
     if (a1 == -1) a1 = self->m4C;
@@ -913,7 +912,7 @@ void func_0000D8D4(VideoStateObj *arg0) {
     arg0->unk2C = -1;
 }
 
-extern "C" void func_0000D9F8(void *, s32);
+extern "C" void func_0000D9F8(struct S_D9F8 *, s32);
 
 extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
     u8 b = a1;
@@ -922,7 +921,7 @@ extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
         void **v = o;
         void **vt = (void **)*v;
         if (((s32 (*)(void *))vt[0xAC / 4])(v) == 0) {
-            func_0000D9F8(a0, b);
+            func_0000D9F8((S_D9F8 *)a0, b);
             void **o2 = (void **)a0[2];
             register void **vt2 __asm__("$3") = (void **)*o2; /* stand-in */
             ((void (*)(void *))vt2[0xB0 / 4])(o2);
@@ -954,8 +953,7 @@ struct S_D9F8 {
 extern "C" s32 D_000456E4[][6];
 extern "C" s32 D_000456C4[][6];
 
-extern "C" void func_0000D9F8(void *self_raw, s32 flag_raw) {
-    S_D9F8 *self = (S_D9F8 *) self_raw;
+extern "C" void func_0000D9F8(S_D9F8 *self, s32 flag_raw) {
     u8 flag = (u8) flag_raw;
     s32 v = func_0000E84C((s32) self);
     if (v != 1) v = 0;
@@ -2621,7 +2619,7 @@ s32 func_0000FD34(void) {
         var_v0 = 0;
     } else {
         func_00000268();
-        func_00018454(D_00045A84, 0, 0);
+        func_00018454((Obj18454 *)D_00045A84, 0, 0);
         var_v0 = 1;
     }
     return var_v0;
@@ -4798,7 +4796,7 @@ struct PageCtl94 : PageCtl {
     u8 p24[0x94 - 0x24];
     u8 b94;
 };
-extern "C" void func_00014A1C(PageCtl *);
+extern "C" void func_00014A1C(struct Obj14A1C *);
 
 extern "C" void func_00014948(struct PageCtl94 *o) {
     o->b94 = 0;
@@ -4814,7 +4812,7 @@ extern "C" void func_00014948(struct PageCtl94 *o) {
             if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
         }
     }
-    func_00014A1C(o);
+    func_00014A1C((Obj14A1C *)o);
 }
 
 #if FW_VERSION == 100
@@ -4841,8 +4839,7 @@ struct Obj14A1C {
     u8 m8C;
 };
 
-extern "C" void func_00014A1C(PageCtl *a0) {
-    Obj14A1C *self = (Obj14A1C *)a0;
+extern "C" void func_00014A1C(Obj14A1C *self) {
     self->m8C = 0;
     float f = D_0004278C;
     vec4 v;

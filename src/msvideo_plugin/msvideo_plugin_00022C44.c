@@ -21,7 +21,7 @@ extern const char D_00064BA0[];
 
 Class_00064BB8::Class_00064BB8()
     : Class_00064400((M2C_UNK)D_00048CB0, (M2C_UNK)D_00048CA0),
-      m44(D_00048CC0), m108((void *)m68, 4, 0x28), m128(D_00064BA0) {
+      m44(D_00048CC0), m108((char *)m68, 4, 0x28), m128(D_00064BA0) {
     f5C = 1;
     f64 = &f60;
     f4C = 0;

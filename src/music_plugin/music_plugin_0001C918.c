@@ -73,11 +73,10 @@ extern s32 D_00061FEC;
 extern "C" s32 func_0001D56C(void *, void *, s32);
 extern "C" Node1C9EC *func_00013858(s32);
 extern "C" s32 func_0001BE08(void *, void *, s32, s32, s32, s32);
-extern "C" s32 func_0001CCB0(s32, s32);
+extern "C" s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
 extern "C" s32 func_0001CD80(s32, s32);
 
-extern "C" s32 func_0001C9EC(s32 self_, s32 mode) {
-    Obj1C9EC *self = (Obj1C9EC *) self_;
+extern "C" s32 func_0001C9EC(Obj1C9EC *self, s32 mode) {
     if (self->f14 == 0) {
         return (s32) 0x80040A00;
     }
@@ -105,7 +104,7 @@ extern "C" s32 func_0001C9EC(s32 self_, s32 mode) {
         break;
     case 2:
         do {
-            ret = func_0001CCB0((s32) self, (s32) &node);
+            ret = func_0001CCB0((Obj1CCB0 *) self, (Node1CCB0 **) &node);
             if (((func_0001C7B4((s32) self) ^ 1) & 1) && ret != 0) {
                 goto do_stop;
             }
@@ -147,7 +146,7 @@ extern "C" s32 func_0001CBE0(s32 self, void *node) {
     bool f2 = true;
     s32 ret = 0;
     bool f1 = true;
-    if (func_0001CCB0(self, (s32) &n1) == 1) {
+    if (func_0001CCB0((Obj1CCB0 *)self, (Node1CCB0 **) &n1) == 1) {
         ret = 2;
         f1 = false;
     }
@@ -187,9 +186,7 @@ struct Obj1CCB0 {
 extern "C" Node1CCB0 *func_0001CE3C(void *, void *);
 extern "C" s32 func_0001D5F8(void *, void *);
 
-extern "C" s32 func_0001CCB0(s32 self_, s32 pnode_) {
-    Obj1CCB0 *self = (Obj1CCB0 *) self_;
-    Node1CCB0 **pnode = (Node1CCB0 **) pnode_;
+extern "C" s32 func_0001CCB0(Obj1CCB0 *self, Node1CCB0 **pnode) {
     s32 flag = 0;
     func_00017D88(self->f4, (s32) *pnode);
     Node1CCB0 *cur = *pnode;

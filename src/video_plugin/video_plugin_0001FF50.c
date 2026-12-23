@@ -11,8 +11,7 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001FF50(s32 a0, s32 a1, s32 a2) {
-    Q1FF50 *self = (Q1FF50 *)a0;
+extern "C" s32 func_0001FF50(Q1FF50 *self, s32 a1, s32 a2) {
     s32 r = 0;
     if (a2 && a1) {
         self->obj->v23();
@@ -25,8 +24,7 @@ extern "C" s32 func_0001FF50(s32 a0, s32 a1, s32 a2) {
     return r;
 }
 
-extern "C" s32 func_00020004(s32 a0, s32 a1, s32 a2) {
-    Q1FF50 *self = (Q1FF50 *)a0;
+extern "C" s32 func_00020004(Q1FF50 *self, s32 a1, s32 a2) {
     s32 r = 1;
     if (a2 && a1) {
         self->obj->v23();

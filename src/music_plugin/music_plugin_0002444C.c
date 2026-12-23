@@ -78,8 +78,7 @@ struct Obj2461C {
     u32 unk8;
     u8 unkC;
 };
-extern "C" s32 func_0002461C(s32 arg0_in) {
-    Obj2461C *arg0 = (Obj2461C *)arg0_in;
+extern "C" s32 func_0002461C(Obj2461C *arg0) {
     u32 ret = 0x96A9;
     s32 done = 0;
     u8 *p = arg0->ptr;

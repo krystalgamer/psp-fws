@@ -926,9 +926,7 @@ typedef struct Ctx43A14 {
     Sub84_43A14 *f84;
 } Ctx43A14;
 
-s32 func_00043A14(s32 ctx_, s32 outDur_, s32 waitFlag) {
-    Ctx43A14 *ctx = (Ctx43A14 *) ctx_;
-    u32 *outDur = (u32 *) outDur_;
+s32 func_00043A14(Ctx43A14 *ctx, u32 *outDur, s32 waitFlag) {
     s32 t[4];
     s32 dur;
     u32 *pending;
@@ -1412,11 +1410,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000444B4);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00018B7C(s32);
-extern "C" s32 func_000446CC(s32, s32, s32 *, s32);
+extern "C" s32 func_000446CC(struct Top446CC *, s32, struct Stream446CC *, s32);
 
 extern "C" s32 func_0004461C(s32 a0, s32 *a1, s32 a2) {
     a1[1] = 0;
-    s32 r = func_000446CC(a0, func_00018B7C(a1[0]), a1, a2);
+    s32 r = func_000446CC((Top446CC *)a0, func_00018B7C(a1[0]), (Stream446CC *)a1, a2);
     if (r == 0x5001) return 0x5001;
     if ((a1[1] & 0xE0000000) != 0) return 0x5001;
     if ((a1[1] & 0xFF) != 0) return 0x5005;
@@ -1494,16 +1492,14 @@ extern "C" {
 s32 func_0003A1CC(s32, s32);
 s32 func_00044CFC(Moov44CFC *, u32, Stream44CFC *);
 s32 func_00046510(Ftyp46510 *, u32 *, u32 *, s32 *);
-s32 func_00046694(void *, u32, void *);
+s32 func_00046694(struct Prof46694 *, u32, struct St46694 *);
 s32 func_00049140(void **, s32, s32, s32, s32 *);
 s32 func_0003E728(Moof446CC *, u32, Stream446CC *);
 void func_0003FF80(Top446CC *, Moof446CC *);
 void func_0004056C(void *, Moof446CC *, void *);
 }
 
-extern "C" s32 func_000446CC(s32 self_in, s32 rem, s32 *st_in, s32 mode) {
-    Top446CC *self = (Top446CC *) self_in;
-    Stream446CC *st = (Stream446CC *) st_in;
+extern "C" s32 func_000446CC(Top446CC *self, s32 rem, Stream446CC *st, s32 mode) {
     u32 uuid[4];
     u8 ver;
     u32 totalSize = (u32) rem;
@@ -1635,7 +1631,7 @@ extern "C" s32 func_000446CC(s32 self_in, s32 rem, s32 *st_in, s32 mode) {
                         self->profVer = ver;
                         func_00059210((s32 *) self->profFlags, 3, (s32) st);
                         u32 cnt = func_000590D0((s32) st);
-                        if (func_00046694(&self->profSize, cnt, st) != 0) {
+                        if (func_00046694((Prof46694 *)&self->profSize, cnt, (St46694 *)st) != 0) {
                             return 0x5001;
                         }
                     } else {
@@ -2542,9 +2538,7 @@ struct St46694 {
     u32 flags;
 };
 
-extern "C" s32 func_00046694(void *prof_, u32 count, void *st_) {
-    Prof46694 *prof = (Prof46694 *)prof_;
-    St46694 *st = (St46694 *)st_;
+extern "C" s32 func_00046694(Prof46694 *prof, u32 count, St46694 *st) {
     u32 rem = prof->size - 0x20;
     u32 tag = 0x50524F46;
     for (u32 i = 0; i < count; i++) {
@@ -2803,7 +2797,7 @@ struct Stream46C88 {
 struct Dinf46FB4;
 struct Stream46FB4;
 extern "C" s32 func_00046FB4(Dinf46FB4 *, u32, Stream46FB4 *);
-extern "C" s32 func_000396AC(void *, u32, Stream46C88 *, u32);
+extern "C" s32 func_000396AC(struct Stbl396AC *, u32, Stream46C88 *, u32);
 
 extern "C" s32 func_00046C88(Minf46C88 *self, u32 rem, Stream46C88 *st, u32 handler) {
     u8 ver;
@@ -2881,7 +2875,7 @@ extern "C" s32 func_00046C88(Minf46C88 *self, u32 rem, Stream46C88 *st, u32 hand
             } else {
                 self->stblSize = boxSize;
                 self->stblType = boxType;
-                if (func_000396AC(&self->stblSize, boxSize - 8, st, handler) == 0x5001) {
+                if (func_000396AC((Stbl396AC *)&self->stblSize, boxSize - 8, st, handler) == 0x5001) {
                     return 0x5001;
                 }
             }
@@ -2927,7 +2921,7 @@ struct Stream46FB4 {
     s32 fd;
     u32 err;
 };
-extern "C" s32 func_000471C4(void *, u32, Stream46FB4 *);
+extern "C" s32 func_000471C4(struct Dref471C4 *, u32, Stream46FB4 *);
 
 extern "C" s32 func_00046FB4(Dinf46FB4 *self, u32 rem, Stream46FB4 *st) {
     while (rem >= 8) {
@@ -2963,7 +2957,7 @@ extern "C" s32 func_00046FB4(Dinf46FB4 *self, u32 rem, Stream46FB4 *st) {
                     func_00059210((s32 *)self->flags, 3, (s32)st);
                     self->entryCount = func_000590D0((s32)st);
                     if (self->entryCount != 0) {
-                        if (func_000471C4(&self->drefSize, boxSize - 16, st) == 0x5001) {
+                        if (func_000471C4((Dref471C4 *)&self->drefSize, boxSize - 16, st) == 0x5001) {
                             return 0x5001;
                         }
                     }
@@ -3013,8 +3007,7 @@ struct Dref471C4 {
     Url471C4 *entries;
 };
 
-extern "C" s32 func_000471C4(void *self_in, u32 rem, Stream46FB4 *st) {
-    Dref471C4 *self = (Dref471C4 *)self_in;
+extern "C" s32 func_000471C4(Dref471C4 *self, u32 rem, Stream46FB4 *st) {
     u32 idx = 0;
     u8 ver;
     u32 maxEntries = (self->size - 16) / 12;
@@ -3127,10 +3120,9 @@ struct Stbl396AC {
     u8 pad24[0xDC];
     void *m100;
 };
-extern "C" s32 func_00039CD8(void *, u32, Stream46C88 *, u32);
+extern "C" s32 func_00039CD8(struct Stsd39CD8 *, u32, Stream46C88 *, u32);
 
-extern "C" s32 func_000396AC(void *self_in, u32 rem, Stream46C88 *st, u32 handler) {
-    Stbl396AC *self = (Stbl396AC *)self_in;
+extern "C" s32 func_000396AC(Stbl396AC *self, u32 rem, Stream46C88 *st, u32 handler) {
     TblBox396AC *tbl = NULL;
     u8 ver;
     while (rem >= 8) {
@@ -3177,7 +3169,7 @@ extern "C" s32 func_000396AC(void *self_in, u32 rem, Stream46C88 *st, u32 handle
                     } else {
                         self->stsdCap = self->stsdCount;
                         if (self->stsdCount != 0) {
-                            if (func_00039CD8(&self->stsdSize, boxSize - 16, st, handler) == 0x5001) {
+                            if (func_00039CD8((Stsd39CD8 *)&self->stsdSize, boxSize - 16, st, handler) == 0x5001) {
                                 return 0x5001;
                             }
                             self->m100 = self->stsdEntries;
@@ -3365,8 +3357,7 @@ struct Entry3A040;
 struct Stream3A040;
 extern "C" s32 func_0003A040(Entry3A040 *, u32, u32, Stream3A040 *);
 
-extern "C" s32 func_00039CD8(void *self_in, u32 rem, Stream46C88 *st, u32 handler) {
-    Stsd39CD8 *self = (Stsd39CD8 *)self_in;
+extern "C" s32 func_00039CD8(Stsd39CD8 *self, u32 rem, Stream46C88 *st, u32 handler) {
     u32 maxEntries = self->count;
     self->count = 0;
     while (rem >= 8) {
@@ -3668,7 +3659,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000484CC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00046694(void *, u32, void *);
+extern "C" s32 func_00046694(Prof46694 *, u32, St46694 *);
 extern "C" void func_0005D5C4(void *);
 struct Top4878C {
     u32 moovSize;
@@ -3692,10 +3683,8 @@ struct Stream4878C {
     u32 err;
 };
 
-extern "C" s32 func_0004878C(s32 self_in, s32 flags_in, s32 st_in) {
-    Top4878C *self = (Top4878C *) self_in;
+extern "C" s32 func_0004878C(Top4878C *self, s32 flags_in, Stream4878C *st) {
     u32 flags = (u32) flags_in;
-    Stream4878C *st = (Stream4878C *) st_in;
     u32 uuid[4];
     u8 ver;
     u32 rem = func_00018B7C(st->fd);
@@ -3786,7 +3775,7 @@ extern "C" s32 func_0004878C(s32 self_in, s32 flags_in, s32 st_in) {
                         func_00059210((s32 *) self->profFlags, 3, (s32) st);
                         flags -= 2;
                         u32 cnt = func_000590D0((s32) st);
-                        r = func_00046694(&self->profSize, cnt, st);
+                        r = func_00046694((Prof46694 *)&self->profSize, cnt, (St46694 *)st);
                         st->err &= 0xE000000B;
                         if (r != 0) {
                             return 0x5001;
@@ -4039,7 +4028,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00049140);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003AE0C(void *, s32);
+extern "C" s32 func_0003AE0C(struct Obj3AE0C *, struct Strm3AE0C *);
 
 struct Sub491EC {
     u8 pad0[0x24];
@@ -4083,7 +4072,7 @@ extern "C" s32 func_000491EC(Obj491EC *a0, s32 a1) {
     a0->unkB8 = 0x7374636F;
     a0->unk48 = 0;
     a0->unkD8 = 0;
-    if (func_0003AE0C(a0, a1) != 0) {
+    if (func_0003AE0C((Obj3AE0C *)a0, (Strm3AE0C *)a1) != 0) {
         return 1;
     }
     a0->unk108->unk24 = 1;
@@ -4132,9 +4121,7 @@ struct Obj3AE0C {
 struct Obj3AF68;
 extern "C" s32 func_0003AF68(Obj3AF68 *);
 
-extern "C" s32 func_0003AE0C(void *a0, s32 a1) {
-    Obj3AE0C *self = (Obj3AE0C *)a0;
-    Strm3AE0C *stream = (Strm3AE0C *)a1;
+extern "C" s32 func_0003AE0C(Obj3AE0C *self, Strm3AE0C *stream) {
     if (self == NULL || stream == NULL) {
         return 0x500F;
     }
@@ -4182,8 +4169,7 @@ struct Obj49388 {
     Sub49388 *unk108;
 };
 
-s32 func_00049388(void *a0) {
-    Obj49388 *arg0 = (Obj49388 *)a0;
+s32 func_00049388(Obj49388 *arg0) {
     if (arg0 == 0) {
         return 0x500F;
     }
@@ -4592,7 +4578,7 @@ struct Obj49F08 {
     Sub49F08 *m108;
 };
 struct S_3EF80;
-extern "C" s32 func_0004A75C(Obj49F08 *, s32);
+extern "C" s32 func_0004A75C(struct Track4A75C *, s32);
 extern "C" s32 func_0003EF80(S_3EF80 *, u32);
 
 extern "C" s32 func_00049F08(Obj49F08 *self, s32 flag) {
@@ -4633,7 +4619,7 @@ extern "C" s32 func_00049F08(Obj49F08 *self, s32 flag) {
         u32 val = self->mC4 + self->m108->m04 - 1;
         func_0005CD48((s32)&self->m108->m1C, 1, (s32)&val, 2);
         if (self->m108->m20 > self->m108->m30->m0C) {
-            func_0004A75C(self, 1);
+            func_0004A75C((Track4A75C *)self, 1);
             func_0003EF80((S_3EF80 *)self, self->m108->m00 - 1);
         }
     } else {
@@ -4866,7 +4852,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
             }
         }
         if (obj->base108->count20 == obj->base108->cfg30->maxChunksC) {
-            func_0004A75C((Obj49F08 *)obj, 1);
+            func_0004A75C((Track4A75C *)obj, 1);
         }
         func_00034724((VideoStateObj *)(obj->parent104), (s32 *)&trackId);
         if (func_00030BF0(moof, trackId, &traf) != 0) {
@@ -4976,10 +4962,9 @@ struct Track4A75C {
 
 extern "C" s32 func_0005CC0C(s32, u32, s32, s32 *);
 extern "C" s32 func_0005CCA4(s32, s32, s32, s32 *);
-extern "C" s32 func_0004AC04(s32, u32, s32 *, s32 *, s32 *);
+extern "C" s32 func_0004AC04(struct Stbl498A4 *, u32, s32 *, s32 *, s32 *);
 
-extern "C" s32 func_0004A75C(Obj49F08 *self_raw, s32 count_raw) {
-    Track4A75C *self = (Track4A75C *)self_raw;
+extern "C" s32 func_0004A75C(Track4A75C *self, s32 count_raw) {
     u32 count = (u32)count_raw;
     u32 chunk;
     u32 sampleStart;
@@ -5006,7 +4991,7 @@ extern "C" s32 func_0004A75C(Obj49F08 *self_raw, s32 count_raw) {
     if (func_0005CFDC((s32)base->tbl1C, lastIdx, 0, (s32 *)&chunk) != 0) {
         return 0x101A;
     }
-    if (func_0004AC04((s32)self, chunk, (s32 *)&sampleStart, (s32 *)&sampleCnt, (s32 *)&tmpC) != 0) {
+    if (func_0004AC04((Stbl498A4 *)self, chunk, (s32 *)&sampleStart, (s32 *)&sampleCnt, (s32 *)&tmpC) != 0) {
         return 0x101A;
     }
     sampleStart += sampleCnt;
@@ -5110,7 +5095,7 @@ extern "C" s32 func_0004AB74(s32 self, u32 idx, s32 a2, s32 a3) {
     if (idx < o->f3C) return 0x2009;
     r = func_0004BD80(self, idx, a3);
     if (r != 0) return r;
-    return func_0004AC04(self, idx, a2, &sp0, &sp4);
+    return func_0004AC04((Stbl498A4 *)self, idx, a2, &sp0, &sp4);
 }
 #endif
 
@@ -5119,8 +5104,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AB74);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004AC04(s32 self_in, u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc) {
-    Stbl498A4 *self = (Stbl498A4 *)self_in;
+extern "C" s32 func_0004AC04(Stbl498A4 *self, u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc) {
     if (chunk >= self->f108->f4 + self->stcoCnt || chunk < self->f108->f4) {
         return 0x100E;
     }
@@ -5211,7 +5195,7 @@ extern "C" s32 func_0004AF50(s32 self, u32 idx, s32 a2, s32 a3) {
     if (idx < o->f3C) return 0x2009;
     r = func_0004BD80(self, idx, a3);
     if (r != 0) return r;
-    return func_0004AC04(self, idx, &sp0, a2, &sp4);
+    return func_0004AC04((Stbl498A4 *)self, idx, &sp0, a2, &sp4);
 }
 #endif
 
@@ -5649,7 +5633,7 @@ extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32 idx_, u32 *out) {
     if (idx < base || idx > obj->wC4 + base) return 0x2009;
     *out = 0;
     u32 a, b, c;
-    s32 r = func_0004AC04(obj, idx, &a, &b, &c);
+    s32 r = func_0004AC04((Stbl498A4 *)obj, idx, &a, &b, &c);
     if (r != 0) return r;
     a -= obj->p108->w0;
     for (u32 i = a; i < a + b; i++) {
@@ -5951,7 +5935,7 @@ extern "C" s32 func_0003DF58(Obj3DF58 *self, u32 sample, s32 mode, Out3DF58 *out
     } else {
         out->m10 = 0;
     }
-    if (func_0004AC04((s32)self, sp0, &sp8, &spC, &out->m20) != 0) {
+    if (func_0004AC04((Stbl498A4 *)self, sp0, &sp8, &spC, &out->m20) != 0) {
         return 0x2003;
     }
     if (mode == 1) {
@@ -6393,7 +6377,7 @@ extern "C" s32 func_0004D44C(Obj4D44C *self, Strm4D44C *stream) {
     if (self->m00 == 0) return 0x2003;
     if (self->m6C == 0 || self->m24 == 0 || self->m90 == 0 || self->mB4 == 0) return 0x2003;
     if (self->sub != NULL) {
-        func_00049388((s32)self);
+        func_00049388((Obj49388 *)self);
     }
     self->sub = (Sub4D44C *)func_00041908(0x40);
     if (self->sub == NULL) return 1;
@@ -6445,8 +6429,7 @@ struct Ob3EB88 {
     u8 pA4[0x10]; s32 sB4; u8 pB8[0xC]; s32 nC4; u8 pC8[0x10]; s32 sD8; u8 pDC[0xC]; s32 nE8;
 };
 
-extern "C" s32 func_0003EB88(void *a0) {
-    Ob3EB88 *o = (Ob3EB88 *)a0;
+extern "C" s32 func_0003EB88(Ob3EB88 *o) {
     s32 t;
     o->total = 8;
     if (o->sD8 != 0) {
@@ -6520,7 +6503,7 @@ s32 func_0004D784(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     if (r != 0) {
         return r;
     }
-    r = func_0004AC04(arg0, arg1, &v0, &v1, arg2);
+    r = func_0004AC04((Stbl498A4 *)arg0, arg1, &v0, &v1, arg2);
     if (r != 0) {
         return r;
     }

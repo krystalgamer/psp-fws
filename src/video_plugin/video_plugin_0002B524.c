@@ -55,9 +55,7 @@ extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
 struct Item2B610 { s32 a, b, c, d; };
 struct Q2B610 { u8 p0[4]; s32 head; u8 p8[4]; s32 w0C; Item2B610 *buf; s32 tail; s32 cap; CMutex mtx; };
 
-extern "C" s32 func_0002B610(s32 a0, s32 *a1) {
-    Q2B610 *q = (Q2B610 *)a0;
-    Item2B610 *in = (Item2B610 *)a1;
+extern "C" s32 func_0002B610(Q2B610 *q, Item2B610 *in) {
     q->mtx.Lock();
     s32 r = 0;
     s32 h = q->head;
@@ -99,7 +97,7 @@ void func_0002B964(void) {
 
 }
 
-s32 func_0002B96C(s32 arg0) { s32 v[4]; v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; func_0002B610(arg0 + 0x14, v); func_0002D6D8(*(s32 *)(arg0 + 4)); *(s32 *)(arg0 + 4) = 0; return 1; }
+s32 func_0002B96C(s32 arg0) { s32 v[4]; v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; func_0002B610((Q2B610 *)(arg0 + 0x14), (Item2B610 *)v); func_0002D6D8(*(s32 *)(arg0 + 4)); *(s32 *)(arg0 + 4) = 0; return 1; }
 
 void func_0002B9B8(void) {
 
@@ -372,7 +370,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440B8);
 
 #if FW_VERSION == 100
 struct TaskParam2C234 { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
-extern "C" s32 func_0002D5D0(TaskParam2C234 *);
+extern "C" s32 func_0002D5D0(struct OswTaskParam *);
 
 bool CThread::Start(const char *name, int stack) {
     mutex.Lock();
@@ -384,7 +382,7 @@ bool CThread::Start(const char *name, int stack) {
         p.prio = 0x10;
         p.stack = stack;
         p.out = &task;
-        if (func_0002D5D0(&p) != 0) {
+        if (func_0002D5D0((OswTaskParam *)&p) != 0) {
             func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) "VideoCore/Shell/System/CThread.cpp", 0x32, (M2C_UNK *) "task start error!\n");
         }
         func_0002D914(task);
@@ -1033,8 +1031,7 @@ extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, s32 **), s32, s3
 extern "C" char *sce_paf_private_strcpy(char *, const char *);
 extern "C" s32 func_0002DD68(void *, void *);
 
-extern "C" s32 func_0002D5D0(TaskParam2C234 *p_) {
-    OswTaskParam *p = (OswTaskParam *) p_;
+extern "C" s32 func_0002D5D0(OswTaskParam *p) {
     OswTaskObj *obj = new OswTaskObj;
     obj->running = 0;
     obj->f0 = p->arg;

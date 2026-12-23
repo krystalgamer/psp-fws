@@ -411,8 +411,7 @@ Class_00060588::Class_00060588(s32 arg1, s32 arg2, s32 arg3) {
 Class_00060588::~Class_00060588() {
 }
 
-extern "C" s32 func_0004A9E0(Class_00060588 *self_, s32 id, TextOut4A9E0 *out, s32 *outErr) {
-    Class_00060578 *self = (Class_00060578 *)self_;
+extern "C" s32 func_0004A9E0(Class_00060578 *self, s32 id, TextOut4A9E0 *out, s32 *outErr) {
     if (self->unk4 == 0 || self->unk8 == 0 || self->unkC == 0) {
         *outErr = -1;
         return 0;
@@ -777,8 +776,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060578);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060588);
 
-s32 func_0004AD0C(s32 arg0) {
-    const void *p = (const void *) arg0;
+s32 func_0004AD0C(const void *p) {
     if (p == 0) {
         return 0;
     }

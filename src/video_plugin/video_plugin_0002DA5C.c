@@ -1338,8 +1338,8 @@ extern "C" {
     extern s32 D_000453A8;
     s32 sceKernelGetThreadCurrentPriority(void);
     s32 sceKernelChangeThreadPriority(s32, s32);
-    void func_0003057C(s32, s32);
-    void func_00031828(s32, s32);
+    void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
+    void func_00031828(struct Render31828 *, struct SubWrap31828 *);
     void func_0003049C(C3049C *);
 }
 
@@ -1360,8 +1360,8 @@ extern "C" void func_00030378(u8 *o) {
         w2->DoCallBack(0x80002, &ev);
         u8 *sub = (u8 *)w2 + 0x34C;
         if (sub != 0 && *(s32 *)(sub + 0xC) != 2) {
-            func_0003057C((s32)o, (s32)sub);
-            func_00031828((s32)o, (s32)sub);
+            func_0003057C((Obj_3057C *)o, (Sub_3057C *)sub);
+            func_00031828((Render31828 *)o, (SubWrap31828 *)sub);
         } else {
             func_0003049C((C3049C *)o);
         }
@@ -1471,9 +1471,7 @@ void func_00030A50(Yuv_30A50 *, u32 *, bool);
 void func_00031740(u8 *);
 }
 
-extern "C" void func_0003057C(s32 a0, s32 a1) {
-    Obj_3057C *o = (Obj_3057C *)a0;
-    Sub_3057C *sub = (Sub_3057C *)a1;
+extern "C" void func_0003057C(Obj_3057C *o, Sub_3057C *sub) {
     Frame_3057C *f = sub->frame;
     Widget_3057C *w = o->w;
 
@@ -1669,8 +1667,8 @@ void func_00030B7C(VideoDispState100 *arg0) {
 
 #if FW_VERSION == 100
 extern "C" {
-    void func_00031094(void *, s32, bool);
-    void func_000312EC(void *, s32, s32, s32);
+    void func_00031094(struct Obj31094 *, s32, bool);
+    void func_000312EC(struct Obj312EC *, s32, s32, s32);
 }
 
 void func_00030BD8(u8 *obj, s32 a1_in) {
@@ -1681,11 +1679,11 @@ void func_00030BD8(u8 *obj, s32 a1_in) {
         }
         bool odd = false;
         for (s32 i = 0; i < *(s32 *)(obj + 0x530); i++) {
-            func_00031094(obj, i, odd);
+            func_00031094((Obj31094 *)obj, i, odd);
             if (i == *(s32 *)(obj + 0x530) - 1) {
                 func_0003050C((s32 *)obj);
             }
-            func_000312EC(obj, i, a1, odd);
+            func_000312EC((Obj312EC *)obj, i, a1, odd);
             odd = !odd;
             if (i == *(s32 *)(obj + 0x530) - 1) {
                 vec4 v;
@@ -1700,11 +1698,11 @@ void func_00030BD8(u8 *obj, s32 a1_in) {
         }
     } else {
         for (s32 i = 0; i < *(s32 *)(obj + 0x530); i++) {
-            func_00031094(obj, i, 0);
+            func_00031094((Obj31094 *)obj, i, 0);
             if (i == 3) {
                 func_0003050C((s32 *)obj);
             }
-            func_000312EC(obj, i, 0, 0);
+            func_000312EC((Obj312EC *)obj, i, 0, 0);
             func_00031804((s32)obj);
         }
         obj[0x414] = 1;
@@ -1825,8 +1823,7 @@ struct Obj31094 {
     u32 w588;
 };
 
-extern "C" void func_00031094(void *self_v, s32 idx, bool odd) {
-    Obj31094 *self = (Obj31094 *)self_v;
+extern "C" void func_00031094(Obj31094 *self, s32 idx, bool odd) {
     if (self->count530 == 2) {
         u32 d0 = self->w584;
         u32 d1 = self->w588;
@@ -1993,8 +1990,7 @@ struct Obj312EC {
     }
 };
 
-extern "C" void func_000312EC(void *self_v, s32 idx, s32 flag1_i, s32 odd_i) {
-    Obj312EC *self = (Obj312EC *)self_v;
+extern "C" void func_000312EC(Obj312EC *self, s32 idx, s32 flag1_i, s32 odd_i) {
     u8 flag1 = (u8)flag1_i;
     u8 odd = (u8)odd_i;
     if (idx < 0 || idx >= self->count530) {
@@ -2141,9 +2137,7 @@ struct Render31828 {
     void *surf224;
 };
 
-extern "C" void func_00031828(s32 self_, s32 wrap_) {
-    Render31828 *self = (Render31828 *)self_;
-    SubWrap31828 *wrap = (SubWrap31828 *)wrap_;
+extern "C" void func_00031828(Render31828 *self, SubWrap31828 *wrap) {
     s32 split = 0;
     SurfPtr31828 surf1(0);
     ClutPtr31828 clut1(0);
@@ -2471,7 +2465,7 @@ void func_00032B88(s32, paf::PhEvent *, Q32B88 *);
 void func_00032C24(s32, P32 *, Q32 *);
 void func_00032CB0(void *, s32, VideoDispRect *);
 void func_00032D44(Obj32D44 *, s32, paf::PhHandler *);
-void func_00033C20(void *, s32, s32);
+void func_00033C20(struct Obj_33C20 *, s32, s32);
 }
 
 namespace paf {
@@ -2518,7 +2512,7 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
         btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032B88, this);
         btns[i]->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032BF4, this);
         btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032C24, this);
-        func_00033C20(this, i, 0);
+        func_00033C20((Obj_33C20 *)this, i, 0);
         btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032CB0, this);
         btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032D44, this);
         btns[i]->vfunc6C(0xF, 0xFF);
@@ -2546,7 +2540,7 @@ Class_000449D8::~Class_000449D8() {
 }
 
 struct Q32B88 { u8 pad0[0x460]; s32 tab[0x13]; };
-extern "C" void func_00033558(void *, s32, void *);
+extern "C" void func_00033558(struct Obj33558 *, s32, void *);
 
 extern "C" void func_00032B88(s32 key, paf::PhEvent *ev, Q32B88 *t) {
     if (((ev->unk8 >> 8) & 0x80) == 0) {
@@ -2555,7 +2549,7 @@ extern "C" void func_00032B88(s32 key, paf::PhEvent *ev, Q32B88 *t) {
             for (s32 i = 0; i < 0x13; i++) {
                 if (key == t->tab[i]) { idx = i; break; }
             }
-            if (idx >= 0) func_00033558(t, idx, ev);
+            if (idx >= 0) func_00033558((Obj33558 *)t, idx, ev);
         }
     }
 }
@@ -2566,7 +2560,7 @@ void func_00032BF4(s32 arg0, P32 *arg1) {
     }
 }
 
-struct Q32; extern "C" void func_00033764(Q32 *, s32, P32 *);
+struct Obj_33764; extern "C" void func_00033764(struct Obj_33764 *, s32, P32 *);
 struct Q32 { u8 pad[0x460]; s32 tab[0x13]; };
 
 extern "C" void func_00032C24(s32 key, P32 *p, Q32 *q) {
@@ -2581,7 +2575,7 @@ extern "C" void func_00032C24(s32 key, P32 *p, Q32 *q) {
         if (key == q->tab[i]) { idx = i; break; }
     }
     if (idx < 0) return;
-    func_00033764(q, idx, p);
+    func_00033764((Obj_33764 *)q, idx, p);
 }
 
 typedef s32 (*VFn)(void *, s32);
@@ -2600,7 +2594,7 @@ extern "C" void func_00032CB0(void *arg0, s32 arg1, VideoDispRect *arg2) {
     }
     if (o != NULL) {
     if (arg2 != NULL) {
-        func_00033C20(arg2, o->unk348, 1);
+        func_00033C20((Obj_33C20 *)arg2, o->unk348, 1);
         s32 r = ((VFn1 *) o->vt)[0xC8 / 4](o);
         void *t = arg2->unk4AC;
         ((void (**)(void *, s32, s32)) *(void **) t)[0xB0 / 4](t, r, 0);
@@ -2610,7 +2604,7 @@ extern "C" void func_00032CB0(void *arg0, s32 arg1, VideoDispRect *arg2) {
 
 #if FW_VERSION == 100
 extern s32 D_00045998;
-extern "C" void func_00033C20(void *, s32, s32);
+extern "C" void func_00033C20(struct Obj_33C20 *, s32, s32);
 struct Obj32D44 {
     virtual s32 v0(s32);
     u8 pad4[0x344];
@@ -2619,7 +2613,7 @@ struct Obj32D44 {
 extern "C" void func_00032D44(Obj32D44 *arg0, s32 arg1, paf::PhHandler *arg2) {
     Obj32D44 *o = (arg0 != 0 && arg0->v0(D_00045998) != 0) ? arg0 : 0;
     if (__builtin_expect((arg2 != 0) && (o != 0), 0)) {
-        func_00033C20(arg2, o->unk348, 0);
+        func_00033C20((Obj_33C20 *)arg2, o->unk348, 0);
         arg2->KillTimerCB(0x1000009);
         arg2->KillTimerCB(0x100000A);
     }
@@ -2852,8 +2846,7 @@ static inline Item33558 *cast_33558(Item33558 *it, Item33558 *&slot) {
     return NULL;
 }
 
-extern "C" void func_00033558(void *selfArg, s32 idx, void *arg2) {
-    Obj33558 *self = (Obj33558 *) selfArg;
+extern "C" void func_00033558(Obj33558 *self, s32 idx, void *arg2) {
     if ((u32) idx >= 0x13) {
         return;
     }
@@ -2904,8 +2897,7 @@ struct Obj_33764 : public paf::PhHandler {
     u8 pad[0x460 - sizeof(paf::PhHandler)];
     Item_33764 *items[19];
 };
-extern "C" void func_00033764(Q32 *self_, s32 idx_, P32 *) {
-    Obj_33764 *self = (Obj_33764 *)self_;
+extern "C" void func_00033764(Obj_33764 *self, s32 idx_, P32 *) {
     u32 idx = (u32)idx_;
     if (idx >= 19) return;
     Item_33764 *item = self->items[idx];
@@ -3103,12 +3095,12 @@ void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2) {
 
 void func_00033BCC(VideoDispRect *arg0, s8 arg1) {
     arg0->flag0 = arg1;
-    func_00033C20(arg0, 0, arg0->mode == 0);
+    func_00033C20((Obj_33C20 *)arg0, 0, arg0->mode == 0);
 }
 
 void func_00033BF4(VideoDispRect *arg0, s8 arg1) {
     arg0->flag1 = arg1;
-    func_00033C20(arg0, 2, arg0->mode == 2);
+    func_00033C20((Obj_33C20 *)arg0, 2, arg0->mode == 2);
 }
 
 #if FW_VERSION == 100
@@ -3135,8 +3127,7 @@ extern "C" {
     extern u8 D_0004489C[19];
 }
 
-extern "C" void func_00033C20(void *a0, s32 a1, s32 a2) {
-    Obj_33C20 *o = (Obj_33C20 *)a0;
+extern "C" void func_00033C20(Obj_33C20 *o, s32 a1, s32 a2) {
     u32 idx = (u32)a1;
     u8 active = (u8)a2;
     if (o->widgets != 0 && idx < 0x13) {
@@ -3174,7 +3165,7 @@ s32 func_00033DA4(VideoDispRect *arg0) {
         temp_a1 = var_s0;
         temp_a2 = var_s0 == arg0->mode;
         var_s0 += 1;
-        func_00033C20(arg0, temp_a1, temp_a2);
+        func_00033C20((Obj_33C20 *)arg0, temp_a1, temp_a2);
         temp_v0 = var_s0 < 0x13;
     } while (temp_v0 != 0);
     return temp_v0;
@@ -3858,7 +3849,7 @@ extern const char D_00044EA0[];
 
 Class_00044EB8::Class_00044EB8()
     : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
-      m44(D_00044E90), m108((void *)m68, 4, 0x28), m128(D_00044EA0) {
+      m44(D_00044E90), m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
     f5C = 1;
     f64 = &f60;
     f4C = 0;

@@ -2796,7 +2796,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                         p74->Open();
                     }
                     if (func_000183E0((VideoCallbackTable *)D_00045A34, 2) != 0) {
-                        func_00018454((void *)D_00045A34, 2, 0);
+                        func_00018454((Obj18454 *)D_00045A34, 2, 0);
                     } else if (D_00045A38 != 0) {
                         func_0000CE60((s32)D_00045A38, 0);
                     }
@@ -2823,7 +2823,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                 p74->Open();
             }
             if (func_000183E0((VideoCallbackTable *)D_00045A34, 1) != 0) {
-                func_00018454((void *)D_00045A34, 1, 0);
+                func_00018454((Obj18454 *)D_00045A34, 1, 0);
             }
             D_00045A20 = 0;
             break;
@@ -2896,7 +2896,7 @@ extern "C" void func_000036BC(void) {
     if (v) {
         PSJSPageTable::PageCloseAll(v);
         if (D_00045A34 != 0) {
-            if (func_000183E0((VideoCallbackTable *)D_00045A34, 3) != 0) func_00018454((void *)D_00045A34, 3, 0);
+            if (func_000183E0((VideoCallbackTable *)D_00045A34, 3) != 0) func_00018454((Obj18454 *)D_00045A34, 3, 0);
             func_00018398((VideoCallbackTable *)((void *)D_00045A34));
         }
         paf::View::Unload(v, (void (*)(char const *))func_00003F9C);
@@ -6285,7 +6285,7 @@ s32 func_0000FD34(void) {
         var_v0 = 0;
     } else {
         func_00000268();
-        func_00018454(D_00045A84, 0, 0);
+        func_00018454((Obj18454 *)D_00045A84, 0, 0);
         var_v0 = 1;
     }
     return var_v0;
@@ -8335,7 +8335,7 @@ s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2) {
     s32 r = 0;
     s32 p = *arg0;
     if (p != 0) {
-        r = func_0000CB8C(p, arg1, arg2);
+        r = func_0000CB8C((ObjCB8C *)p, arg1, arg2);
     }
     return r;
 }

@@ -76,7 +76,7 @@ void func_0005D7EC(s32 arg0) {
     v = *(s32 **) (arg0 + 0x158);
     if (v != (s32 *) (arg0 + 0x4C)) {
         if (__builtin_expect(v != 0, 0)) {
-            func_0005D964(v);
+            func_0005D964((O5D964 *)v);
         }
     }
     *(s32 *) (arg0 + 0x158) = 0;
@@ -127,7 +127,7 @@ void func_00043948(VideoStateObj *arg0) {
 }
 
 void func_00043978(s32 arg0) {
-    func_00049388((void *)arg0);
+    func_00049388((Obj49388 *)arg0);
     func_00043BC4((struct O43BC4 *)(arg0 + 8));
     func_0005D9EC((VideoStateObj *)(arg0 + 0x24));
     func_0005DA1C((VideoStateObj *)(arg0 + 0x48));
@@ -139,9 +139,8 @@ void func_00043978(s32 arg0) {
 
 struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
 
-extern "C" void func_0005D964(s32 *a) {
-    O5D964 *o = (O5D964 *)a;
-    func_00049388((void *)o);
+extern "C" void func_0005D964(O5D964 *o) {
+    func_00049388((Obj49388 *)o);
     u32 n = o->n;
     u32 i = 0;
     if (n != 0) {
@@ -646,7 +645,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E5BC);
 #endif
 
 void func_0005E698(Mp4StblBox *arg0_) {
-    func_0003EB88(arg0_);
+    func_0003EB88((Ob3EB88 *)arg0_);
     if (arg0_->stsdSize != 0) {
         func_000446AC((struct Stsd446AC *)((u8 *)arg0_ + 8));
         arg0_->size = (s32) (arg0_->size + arg0_->stsdSize);

@@ -7373,7 +7373,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E5BC);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0005E698(Mp4StblBox *arg0_) {
-    func_0003EB88(arg0_);
+    func_0003EB88((Ob3EB88 *)arg0_);
     if (arg0_->stsdSize != 0) {
         func_000446AC((struct Stsd446AC *)((u8 *)arg0_ + 8));
         arg0_->size = (s32) (arg0_->size + arg0_->stsdSize);

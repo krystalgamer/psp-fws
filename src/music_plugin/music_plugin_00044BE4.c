@@ -137,21 +137,21 @@ struct Deletable_45250 {
     virtual ~Deletable_45250();
 };
 extern Deletable_45250 *D_00063128;
-extern "C" s32 func_00045C40(s32 *, s32, s32);
+extern "C" s32 func_00045C40(struct Factory45C40 *, s32, s32);
 extern "C" void func_000448EC(Deletable_45250 *, s32);
-extern "C" s32 func_000460E0(void *, s32);
+extern "C" s32 func_000460E0(struct Self460E0 *, struct Deletable_45250 *);
 extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
     if (D_00063100 != 0) return 0x961E;
     s32 *fac = func_00045C34();
     if (fac == 0) return 0x9624;
-    D_00063100 = func_00045C40(fac, a1, a2);
+    D_00063100 = func_00045C40((Factory45C40 *)fac, a1, a2);
     if (D_00063100 == 0) return 0x9624;
     Deletable_45250 *cb = (Deletable_45250 *)operator new(0x38);
     func_000448EC(cb, 0x32);
     D_00063128 = cb;
     if (cb == 0) return 0x9624;
     if (func_00044BE4((MusicMainObj *) cb) == 0) {
-        func_000460E0(fac, D_00063100);
+        func_000460E0((Self460E0 *)fac, (Deletable_45250 *)D_00063100);
         delete D_00063128;
         D_00063128 = 0;
         return 0x9624;
@@ -168,7 +168,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045148);
 extern Deletable_45250 *D_00063128;
 extern "C" {
 s32 func_00053380(s32);
-s32 func_000460E0(void *, s32);
+s32 func_000460E0(struct Self460E0 *, struct Deletable_45250 *);
 }
 
 extern "C" s32 func_00045250(void) {
@@ -198,7 +198,7 @@ extern "C" s32 func_00045250(void) {
             return 0x8300;
     }
     func_0002DC98((s32)&D_00063114);
-    if (func_000460E0(obj, D_00063100) != 0) {
+    if (func_000460E0((Self460E0 *)obj, (Deletable_45250 *)D_00063100) != 0) {
         return 0x8300;
     }
     if (D_00063128 != 0) {
@@ -519,8 +519,7 @@ struct Factory45C40 {
 
 extern "C" s32 func_00052EF8(void *);
 
-extern "C" s32 func_00045C40(s32 *self_v, s32 a1, s32 mode) {
-    Factory45C40 *self = (Factory45C40 *)self_v;
+extern "C" s32 func_00045C40(Factory45C40 *self, s32 a1, s32 mode) {
     self->mode = mode;
     Reader45C40 *reader = new Reader45C40(0x28);
     Ring45C40 *ring = 0;
@@ -599,9 +598,7 @@ struct Self460E0 {
     s32 unk4;
 };
 
-extern "C" s32 func_000460E0(void *self_, s32 obj_) {
-    Self460E0 *self = (Self460E0 *) self_;
-    Deletable_45250 *obj = (Deletable_45250 *) obj_;
+extern "C" s32 func_000460E0(Self460E0 *self, Deletable_45250 *obj) {
     if (obj == 0) {
         return 0xF1;
     }
@@ -760,8 +757,7 @@ extern "C" s32 func_00046618(struct Self44BE4 *ctx_obj, const char *path) {
     return 0;
 }
 
-extern "C" s32 func_0004681C(void *self_, const char *path) {
-    Self44BE4 *self = (Self44BE4 *) self_;
+extern "C" s32 func_0004681C(Self44BE4 *self, const char *path) {
     if (path == 0) {
         return 0xF1;
     }

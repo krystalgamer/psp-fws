@@ -5238,7 +5238,8 @@ void func_00001340(s32 arg0, s32 arg1);
 #endif
 void func_00001390(void);
 #if FW_VERSION == 100
-void *func_0000150C(void *self, const u16 *s, s32 n);
+struct VWStr178;
+void *func_0000150C(struct VWStr178 *self, const u16 *s, s32 n);
 void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
 #else
 M2C_UNK func_0000150C(s32, s32, s32);
@@ -5399,7 +5400,8 @@ s32 func_000197C8(s32 *arg0, s32 arg1);
 s32 func_00019800(MusicMainObj *arg0);
 void *func_00019878(MusicMainListNode **arg0);
 s32 func_0001992C(void *arg0);
-s32 func_00019948(void *arg0, s32 arg1);
+struct Self19948;
+s32 func_00019948(struct Self19948 *arg0, s32 arg1);
 void *func_00019974(MusicMainListNode **arg0);
 s32 func_00019A84(s32 arg0, s32 arg1);
 void func_00019ADC(VecHeader *arg0);
@@ -5729,7 +5731,7 @@ s32 func_00026400(s32);
 s32 func_00026410(s32, s32);
 s32 func_00026428(s32);
 s32 func_00026438(s32, s32);
-s32 func_0002647C(s32, s32);
+s32 func_0002647C(s32, const u8 *);
 void func_000265A0(s32 arg0, s32 arg1);
 s32 func_000265BC(void);
 s32 func_00026618(s32, s32, s32, s32, s32);
@@ -6331,7 +6333,8 @@ s32 func_000464F8(s32);
 s32 func_00046584(s32);
 s32 func_000466B4(void);
 #if FW_VERSION == 100
-s32 func_0004681C(void *, const char *);
+struct Self44BE4;
+s32 func_0004681C(struct Self44BE4 *, const char *);
 #else
 s32 func_0004681C(void);
 #endif
@@ -6442,7 +6445,7 @@ void func_0004A97C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0004A998(s32 **arg0);
 void func_0004A9A8(s32 **arg0);
 void func_0004A9B8(s32 **arg0);
-s32 func_0004AD0C(s32 arg0);
+s32 func_0004AD0C(const void *p);
 s32 func_0004AD44(s32 arg0);
 s32 func_0004AD6C(void *arg0);
 u8 func_0004AD84(void *arg0);
@@ -6505,7 +6508,8 @@ extern "C" s32 func_00011CF4(s32 arg0);
 extern "C" s32 func_00003E74(s32 arg0);
 extern "C" void func_00007B24(s32 arg0);
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
-extern "C" void func_0000E1A8(void *arg0, s32 arg1);
+struct WgtVirtE1A8;
+extern "C" void func_0000E1A8(void *arg0, struct WgtVirtE1A8 *arg1);
 extern "C" void func_0000DCFC(void *arg0, paf::PhWidget *w);
 extern "C" void func_0000DAB4(void *arg0, paf::PhWidget *w);
 extern u8 D_000613D5;
@@ -6784,7 +6788,8 @@ void func_00056160(s32 arg0);
 #if FW_VERSION == 100
 VStr *func_0003F9D8(VStr *self, const VStr *o);
 #endif
-s32 func_0005620C(s32);
+struct Self56128;
+s32 func_0005620C(struct Self56128 *);
 s32 func_0005629C(MusicIoBuf8000 *arg0);
 u32 func_000562D0(MusicIoBuf8000 *arg0);
 s32 func_000562E8(MusicIoBuf8000 *arg0);

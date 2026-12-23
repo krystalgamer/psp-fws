@@ -104,7 +104,7 @@ void func_00056BE4(s32 arg0) {
 extern "C" {
 s32 func_0005757C(struct Obj5757C *obj, s32, s32, s32 *, s32 *, s32 *);
 s32 func_0005710C(void *, s32, s32, s32 *, s32 *, s32 *);
-s32 func_00056E08(void *, s32, s32, s32 *, s32 *, s32 *);
+s32 func_00056E08(struct Obj56E08 *, s32, s32, s32 *, s32 *, s32 *);
 s32 func_00041800(s32);
 }
 struct Obj56BEC {
@@ -141,7 +141,7 @@ extern "C" s32 func_00056BEC(Obj56BEC *self, s32 a1, s32 a2, s32 *a3, s32 *a4, u
     if (*outErr == 0x1007) {
         return 0;
     }
-    if (func_00056E08(self->unk0, a1, a2, a3, a4, outErr) == 0) {
+    if (func_00056E08((Obj56E08 *)self->unk0, a1, a2, a3, a4, outErr) == 0) {
         return 0;
     }
     if (*a3 + func_00041800(*a4) >= a2) {
@@ -182,8 +182,7 @@ s32 func_0004BD18(s32, s32, s32);
 s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 
-extern "C" s32 func_00056E08(void *self_, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
-    Obj56E08 *self = (Obj56E08 *) self_;
+extern "C" s32 func_00056E08(Obj56E08 *self, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
     u32 ms = (u32) ms_;
     if (self->f04 == 0 || self->f08 == 0) {
         *err = -1;

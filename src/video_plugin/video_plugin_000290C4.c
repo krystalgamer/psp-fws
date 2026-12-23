@@ -51,7 +51,7 @@ void func_000290E8(Mp4PlaylistEntry *arg0) {
             operator delete((void *) (func_00025404((s32 **) temp_s1, var_a1_2)));
             temp_a1_2 = var_s0_2;
             var_s0_2 -= 1;
-            func_000252B0((s32 **) temp_s1, temp_a1_2);
+            func_000252B0((PsLL *) temp_s1, temp_a1_2);
             var_a1_2 = var_s0_2;
         } while (var_s0_2 >= 0);
     }
@@ -89,7 +89,7 @@ void func_000291A0(Mp4PlaylistEntry *arg0) {
             operator delete((void *) (func_00025404((s32 **) temp_s1, var_a1_2)));
             temp_a1_2 = var_s0_2;
             var_s0_2 -= 1;
-            func_000252B0((s32 **) temp_s1, temp_a1_2);
+            func_000252B0((PsLL *) temp_s1, temp_a1_2);
             var_a1_2 = var_s0_2;
         } while (var_s0_2 >= 0);
     }

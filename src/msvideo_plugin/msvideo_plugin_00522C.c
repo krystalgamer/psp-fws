@@ -556,12 +556,11 @@ s32 func_00005DA8(struct Unk_func_00005DA8_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00005DA8(struct Unk_func_00005DA8_0 *a0_) {
-    s32 *a0 = (s32 *) a0_;
+s32 func_00005DA8(struct Unk_func_00005DA8_0 *a0) {
     func_00001B80(0, 0);
-    a0[0x20 / 4] = 0;
-    a0[0x24 / 4] = 0;
-    a0[0x28 / 4] = 0;
+    a0->unk20 = 0;
+    a0->unk24 = 0;
+    a0->unk28 = 0;
     func_00000AD0();
     return 1;
 }
@@ -636,13 +635,13 @@ struct Page5E30 {
 };
 
 struct PageItemEFE4;
-extern "C" void func_0000D888(Unk_D_000663E8 *o, bool a, float t);
+extern "C" void func_0000D888(struct ObjD888 *o, bool a, float t);
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
 extern "C" void func_00005E30(struct Page5E30 *obj) {
     Unk_D_000663E8 *d = D_000663E8;
     if (d != 0) {
-        func_0000D888(d, 0, 200.0f);
+        func_0000D888((ObjD888 *)d, 0, 200.0f);
     }
     Page5E30 *g = (Page5E30 *)D_00065FB8;
     if (g != 0 && g->m10) {
@@ -1639,7 +1638,7 @@ struct S762C {
     u8 p11[7];
     u8 f18;
 };
-extern "C" void func_0000D888(Unk_D_000663E8 *o, bool a, float t);
+extern "C" void func_0000D888(struct ObjD888 *o, bool a, float t);
 struct PageItemEFE4;
 extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 
@@ -1650,7 +1649,7 @@ extern "C" s32 func_0000762C(void) {
     vsh::ShowButtonNavigation_Back(false);
     func_00001B80(0, 0);
     if (panel != 0) {
-        func_0000D888(panel, 1, 200.0f);
+        func_0000D888((ObjD888 *)panel, 1, 200.0f);
     }
     if (page != 0 && page->f10) {
         page->vt->v10(page);
@@ -4202,7 +4201,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000ACDC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000BD10(void *, f32);
+extern "C" void func_0000BD10(struct ObjBD10 *, f32);
 namespace {
 extern const f32 k_9c08_200f;
 extern const f32 k_bb50_0p5f;
@@ -4242,7 +4241,7 @@ extern "C" void func_00009C08(struct Obj9C08 *obj) {
     if (obj->list28 != 0 && obj->b34) {
         ((paf::PhXmList *)(obj->list28))->Redraw(obj->w30);
     }
-    func_0000BD10(obj, k_9c08_200f);
+    func_0000BD10((ObjBD10 *)obj, k_9c08_200f);
 }
 #endif
 
@@ -4256,7 +4255,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BA60);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" void func_0000BD10(void *, f32);
+extern "C" void func_0000BD10(struct ObjBD10 *, f32);
 struct ObjBB50 {
     u8 pad0[0x28];
     paf::PhXmList *unk28;
@@ -4276,7 +4275,7 @@ extern "C" void func_0000BB50(ObjBB50 *arg0, u8 arg1) {
             arg0->unk30 = -1;
         }
     }
-    func_0000BD10(arg0, 0.0f);
+    func_0000BD10((ObjBD10 *)arg0, 0.0f);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BB50);
@@ -4334,7 +4333,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C4B4);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" void func_0000BE28(void *, float);
+extern "C" void func_0000BE28(struct ObjBE28 *, float);
 struct ObjBD10 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -4347,8 +4346,7 @@ struct ObjBD10 {
     paf::PhXmList *m28;
 };
 
-extern "C" void func_0000BD10(void *a0, float f) {
-    ObjBD10 *self = (ObjBD10 *)a0;
+extern "C" void func_0000BD10(ObjBD10 *self, float f) {
     if (self->m10) {
         self->v4();
         if (self->m18 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
@@ -4365,7 +4363,7 @@ extern "C" void func_0000BD10(void *a0, float f) {
         }
         ((paf::PhWidget *)(paf::PhWidget *)self->m28)->ShowFade(f, true, 0);
     }
-    func_0000BE28(self, f);
+    func_0000BE28((ObjBE28 *)self, f);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BD10);
@@ -4378,8 +4376,7 @@ struct ObjBE28 {
     paf::PhWidget *m28;
 };
 
-extern "C" void func_0000BE28(void *a0, float f) {
-    ObjBE28 *self = (ObjBE28 *)a0;
+extern "C" void func_0000BE28(ObjBE28 *self, float f) {
     if (self->m28 == 0) return;
     paf::View *v = (paf::View *)paf::View::Find(D_00062330);
     if (v == 0) return;
@@ -4628,7 +4625,7 @@ extern "C" {
     extern const char D_000624B8[];
     extern const char D_000624CC[];
     s32 func_000192F4(void *, s32);
-    s32 func_0000DAF4(void *);
+    s32 func_0000DAF4(struct ObjDAF4 *);
     void func_0000B7C4(void *, ArgB7C4 *, s32, s32);
     void func_0000C6E4(void *, u16 *, s32, void *);
 }
@@ -5080,8 +5077,7 @@ struct ObjAC7C {
 };
 extern "C" void func_00002DE0(struct C2D *t);
 
-extern "C" void func_0000AC7C(void *a0) {
-    ObjAC7C *self = (ObjAC7C *)a0;
+extern "C" void func_0000AC7C(ObjAC7C *self) {
     if (self->m50 != 0) {
         self->m50->Close();
     }
@@ -5419,7 +5415,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D59C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000BE28(void *, f32);
+extern "C" void func_0000BE28(ObjBE28 *, f32);
 struct ObjD698 {
     u8 pad0[0x28];
     paf::PhXmList *unk28;
@@ -5428,7 +5424,7 @@ struct ObjD698 {
 };
 M2C_UNK func_0000D698(struct ObjD698 *arg0) {
     arg0->unk35 = 0;
-    func_0000BE28(arg0, 200.0f);
+    func_0000BE28((ObjBE28 *)arg0, 200.0f);
     if (arg0->unk28 != 0) {
         arg0->unk28->SetLabelAlpha(1.0f, 200.0f, 0.0f);
         arg0->unk28->SetOtherItemAlpha(1.0f, 1.0f, 0.0f);
@@ -5533,8 +5529,7 @@ struct ObjD888 {
     u8 pad0[0x28];
     ListD888 *m28;
 };
-extern "C" void func_0000D888(Unk_D_000663E8 *self_, bool arg1, float t) {
-    ObjD888 *self = (ObjD888 *)self_;
+extern "C" void func_0000D888(ObjD888 *self, bool arg1, float t) {
     ListD888 *m28 = self->m28;
     if (m28 != 0) {
         if (arg1) {
@@ -5639,8 +5634,7 @@ struct ObjDAF4 {
     void *f18;
 };
 
-extern "C" s32 func_0000DAF4(void *self_) {
-    ObjDAF4 *self = (ObjDAF4 *) self_;
+extern "C" s32 func_0000DAF4(ObjDAF4 *self) {
     if (D_000663E8 != NULL && self != NULL) {
         if (sce_paf_private_strlen(self->name) != 0) {
             char buf[0x400];
@@ -5749,7 +5743,7 @@ void func_0000D72C(void) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000AC7C(void *a);
+extern "C" void func_0000AC7C(ObjAC7C *a);
 extern "C" s32 func_00005730(s32 a, s32 b);
 extern "C" void func_00002DE0(struct C2D *t);
 
@@ -5759,7 +5753,7 @@ extern "C" void func_0000B950(struct Unk_D_000663E8 *arg0, s32 x) {
     MsvXmList *p;
     if (a2 >= 0 && (p = arg0->list28, a3 = -1, p != 0)) {
         if (p->itemCount != 0) a3 = p->curIndex;
-        if (a2 == a3) { func_0000AC7C(arg0); return; }
+        if (a2 == a3) { func_0000AC7C((ObjAC7C *)arg0); return; }
     }
     s32 o = arg0->unk20;
     if (o) {
@@ -7512,7 +7506,7 @@ Class_000628C0::~Class_000628C0() {
 
 #if FW_VERSION == 100
 struct Q10734 { u8 pad0[0x410]; s32 tab[0xE]; };
-extern "C" void func_000110C8(void *, s32, void *);
+extern "C" void func_000110C8(struct Obj110C8 *, s32, void *);
 
 extern "C" void func_00010734(s32 key, paf::PhEvent *ev, Q10734 *t) {
     if (((ev->unk8 >> 8) & 0x80) == 0) {
@@ -7521,7 +7515,7 @@ extern "C" void func_00010734(s32 key, paf::PhEvent *ev, Q10734 *t) {
             for (s32 i = 0; i < 0xE; i++) {
                 if (key == t->tab[i]) { idx = i; break; }
             }
-            if (idx >= 0) func_000110C8(t, idx, ev);
+            if (idx >= 0) func_000110C8((Obj110C8 *)t, idx, ev);
         }
     }
 }
@@ -7534,7 +7528,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010734);
 #if FW_VERSION == 100
 struct O107A0 { u8 p[0x410]; s32 tab[14]; };
 struct E107A0 { u8 p[8]; u8 b8; };
-extern "C" void func_00011254(O107A0 *, s32, E107A0 *);
+extern "C" void func_00011254(struct Obj_11254 *, s32, E107A0 *);
 
 extern "C" void func_000107A0(s32 key, E107A0 *e, O107A0 *o) {
     if (e->b8 == 0x1A) {
@@ -7545,7 +7539,7 @@ extern "C" void func_000107A0(s32 key, E107A0 *e, O107A0 *o) {
                 if (key == o->tab[i]) { idx = i; break; }
                 i++;
             } while (i < 14);
-            if (idx >= 0) func_00011254(o, idx, e);
+            if (idx >= 0) func_00011254((Obj_11254 *)o, idx, e);
         }
     }
 }
@@ -7850,8 +7844,7 @@ static inline Item110C8 *cast_110C8(Item110C8 *it, Item110C8 *&slot) {
     return NULL;
 }
 
-extern "C" void func_000110C8(void *selfArg, s32 idx, void *arg2) {
-    Obj110C8 *self = (Obj110C8 *) selfArg;
+extern "C" void func_000110C8(Obj110C8 *self, s32 idx, void *arg2) {
     if ((u32) idx >= 0xE) {
         return;
     }
@@ -7890,8 +7883,7 @@ struct Obj_11254 : public paf::PhHandler {
     u8 pad[0x410 - sizeof(paf::PhHandler)];
     Item_11254 *items[14];
 };
-extern "C" void func_00011254(O107A0 *self_, int idx_, E107A0 *) {
-    Obj_11254 *self = (Obj_11254 *)self_;
+extern "C" void func_00011254(Obj_11254 *self, int idx_, E107A0 *) {
     u32 idx = (u32)idx_;
     if (idx >= 14) return;
     Item_11254 *item = self->items[idx];
@@ -9893,8 +9885,7 @@ extern "C" s32 func_0002715C(s32, s32);
 extern "C" void func_00027090(void *, s32);
 extern "C" void func_000228E0(void *, s32);
 
-extern "C" s32 func_00010E3C(void *selfArg, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
-    PlayObj10E3C *self = (PlayObj10E3C *) selfArg;
+extern "C" s32 func_00010E3C(PlayObj10E3C *self, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
     if (title == 0) {
         return 1;
     }
@@ -10335,8 +10326,7 @@ struct Obj11748 {
     volatile s32 state;
 };
 
-extern "C" s32 func_00011748_v100(s32 a0, u8 a1) {
-    Obj11748 *self = (Obj11748 *)a0;
+extern "C" s32 func_00011748_v100(Obj11748 *self, u8 a1) {
     switch (self->state) {
     case -3:
     case -2:

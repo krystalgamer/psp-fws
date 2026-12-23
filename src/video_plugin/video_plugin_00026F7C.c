@@ -78,7 +78,7 @@ struct Obj26F90 {
     u8 pad58[0x188];
     Q_26F90 q;
 };
-extern "C" s32 func_000272D0(Obj26F90 *, Node50_26F90 *);
+extern "C" s32 func_000272D0(struct Obj272D0 *, struct Req272D0 *);
 
 extern "C" void func_00026F90(Obj26F90 *self, u32 cmd, Node50_26F90 *item) {
     switch (cmd) {
@@ -94,7 +94,7 @@ extern "C" void func_00026F90(Obj26F90 *self, u32 cmd, Node50_26F90 *item) {
             self->tail = &item->next;
             item->next = 0;
         } else {
-            func_000272D0(self, item);
+            func_000272D0((Obj272D0 *)self, (Req272D0 *)item);
             self->sink->Put(item);
         }
         self->mtx.Unlock();
@@ -108,7 +108,7 @@ extern "C" void func_00026F90(Obj26F90 *self, u32 cmd, Node50_26F90 *item) {
             if (self->head == 0) {
                 self->tail = &self->head;
             }
-            func_000272D0(self, n);
+            func_000272D0((Obj272D0 *)self, (Req272D0 *)n);
             self->sink->Put(n);
         }
         self->mtx.Unlock();
@@ -243,9 +243,7 @@ void sceMpeg_988E9E12(s32, void *, void *);
 void func_0002BF9C(u8 *a0, s32);
 }
 
-extern "C" s32 func_000272D0(Obj26F90 *self_v, Node50_26F90 *req_v) {
-    Obj272D0 *self = (Obj272D0 *)self_v;
-    Req272D0 *req = (Req272D0 *)req_v;
+extern "C" s32 func_000272D0(Obj272D0 *self, Req272D0 *req) {
     u8 *clut = 0;
     Item272D0 *item;
     Pool272D0 *pool = &self->pool;

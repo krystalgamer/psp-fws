@@ -356,7 +356,7 @@ struct PageCtl94 : PageCtl {
     u8 p24[0x94 - 0x24];
     u8 b94;
 };
-extern "C" void func_00014A1C(PageCtl *);
+extern "C" void func_00014A1C(struct Obj14A1C *);
 
 extern "C" void func_00014948(struct PageCtl94 *o) {
     o->b94 = 0;
@@ -372,7 +372,7 @@ extern "C" void func_00014948(struct PageCtl94 *o) {
             if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
         }
     }
-    func_00014A1C(o);
+    func_00014A1C((Obj14A1C *)o);
 }
 
 #if FW_VERSION == 100
@@ -399,8 +399,7 @@ struct Obj14A1C {
     u8 m8C;
 };
 
-extern "C" void func_00014A1C(PageCtl *a0) {
-    Obj14A1C *self = (Obj14A1C *)a0;
+extern "C" void func_00014A1C(Obj14A1C *self) {
     self->m8C = 0;
     float f = 1.0f;
     vec4 v;

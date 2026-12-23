@@ -60,7 +60,7 @@ extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
     if (!obj->unk70) {
         if (func_00004B24(obj->player) != -1) {
             if (obj->unk34 != 0 || obj->unk38 != 0 || obj->unk3C != 0) {
-                func_0001A888(obj, arg1[1]);
+                func_0001A888((s32 *)obj, arg1[1]);
             }
             if (obj->text != 0) {
                 Buf16 buf = D_00047DE0;
@@ -714,10 +714,10 @@ extern const u32 k_vthdr_47EE8[2] = { 0, 0 };
 extern "C" void func_0001BC68(s32 a0, s32 *a1) {
     if (__builtin_expect(a0 == 0, 1)) {
         ((volatile s32 *)a1)[11] = 0;
-        func_0001BF00(a1);
+        func_0001BF00((Page1BF00 *)a1);
     } else {
         a1[11] = 1;
-        func_0001BF00(a1);
+        func_0001BF00((Page1BF00 *)a1);
     }
 }
 
@@ -803,12 +803,11 @@ void func_00016E14(MsvCtrl10 *arg0) {
     if (arg0->active10 == 0) {
 
     } else {
-        func_0001BF00((s32) arg0);
+        func_0001BF00((Page1BF00 *) arg0);
     }
 }
 
-extern "C" void func_0001BF00(s32 self_) {
-    Page1BF00 *self = (Page1BF00 *)self_;
+extern "C" void func_0001BF00(Page1BF00 *self) {
     self->Close();
     if (self->cb20 != 0) {
         self->b30 = false;

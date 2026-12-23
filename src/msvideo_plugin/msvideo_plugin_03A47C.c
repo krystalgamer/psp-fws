@@ -418,7 +418,7 @@ s32 func_0002DFD8(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = func_00043A14(*arg0, arg1, 1);
+    temp_v0 = func_00043A14((Ctx43A14 *)*arg0, (u32 *)arg1, 1);
     var_a1 = 0x2003;
     if (temp_v0 != 7) {
         var_a1 = ((((u32) (temp_v0 - 0x1018) < 2U) | (temp_v0 == 0x101B)) == 0) ? temp_v0 : 8;
@@ -432,7 +432,7 @@ s32 func_0002DFD8(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = func_00043A14(*arg0, arg1, 1);
+    temp_v0 = func_00043A14((Ctx43A14 *)*arg0, (u32 *)arg1, 1);
     var_a1 = 0x2003;
     if (temp_v0 != 7) {
         var_a1 = 8;
@@ -509,7 +509,7 @@ s32 func_0003AEE4(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = func_00043A14(*arg0, arg1, 1);
+    temp_v0 = func_00043A14((Ctx43A14 *)*arg0, (u32 *)arg1, 1);
     var_a1 = 0x2003;
     if (temp_v0 != 7) {
         var_a1 = ((((u32) (temp_v0 - 0x1018) < 2U) | (temp_v0 == 0x101B)) == 0) ? temp_v0 : 8;

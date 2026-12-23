@@ -919,21 +919,11 @@ public:
     volatile s32 e8, eC, e10, e14;
     Class_00044158 m18;
     Cp_paf() {}
-    Cp_paf(void *b, u32 n, s32 sz) {
-        char *c = (char *)b;
-        base = c;
-        char **arr = (char **) sce_paf_private_malloc(n * 4);
-        p = arr;
-        for (u32 i = 0; i < n; i++) { arr[i] = c; c += sz; }
-        e8 = 0;
-        eC = n;
-        e14 = sz;
-    }
     Cp_paf(char *b, u32 n, s32 sz) {
-        base = b;
+        char *cur = b;
+        base = cur;
         char **arr = (char **) sce_paf_private_malloc(n * 4);
         p = arr;
-        char *cur = b;
         for (u32 i = 0; i < n; i++) { arr[i] = cur; cur += sz; }
         e8 = 0;
         eC = n;
@@ -1256,10 +1246,12 @@ extern "C" void func_00016890(s32, void *);
 struct Tbl4 { s32 w[4]; };
 extern "C" const Tbl4 D_000431E0;
 extern "C" s32 func_0001F590(Class_00043250 *, s32 *, s32 *);
-extern "C" s32 func_0001EF3C(Class_00043250 *);
-extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
+struct ChapterSelf1EDBC;
+struct Obj1F364;
+extern "C" s32 func_0001EF3C(struct ChapterSelf1EDBC *);
+extern "C" s32 func_0001F364(struct Obj1F364 *, s32, s32);
 extern "C" s32 func_000377DC(Class_00043250_Sub *, u8);
-extern "C" s32 func_0001EDBC(Class_00043250 *);
+extern "C" s32 func_0001EDBC(struct ChapterSelf1EDBC *);
 extern "C" s32 func_0003790C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_0003797C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
@@ -2536,36 +2528,16 @@ extern "C" void func_00016924(void);
 extern "C" s32 func_0002D8B0(s32);
 extern "C" s32 func_0002D914(s32);
 
-extern "C" s32 func_0000CB8C(s32, s32, s32);
+struct ObjCB8C;
+struct PlayObj1E9DC;
+extern "C" s32 func_0000CB8C(struct ObjCB8C *, s32, s32);
 
 extern "C" void func_000350D0(s32);
 
 extern "C" s32 func_0001CF80(void);
 
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
-extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
+extern "C" s32 func_0001E9DC(struct PlayObj1E9DC *, s32, s32, s32, s32, S40);
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
 
@@ -2606,41 +2578,25 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" s32 func_0002D828(s32);
 
-extern "C" s32 func_0002B610(s32, s32 *);
+struct Q2B610;
+struct Item2B610;
+extern "C" s32 func_0002B610(struct Q2B610 *, struct Item2B610 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" s32 func_0002D828(s32);
 
 extern "C" int sce_paf_private_atoi(const char *);
-
-extern "C" int sce_paf_private_atoi(const char *);
-
-extern "C" s32 func_0002B610(s32, s32 *);
-extern "C" s32 func_0002D6D8(s32);
-extern "C" s32 func_00021C6C(s32, s32, u8 *);
-
-extern "C" s32 func_0002D828(s32);
-
-extern "C" s32 func_0002D8B0(s32);
-extern "C" s32 func_0002D914(s32);
 
 extern "C" s32 func_0002D8B0(s32);
 extern "C" s32 func_0002D914(s32);
 
 extern "C" s32 func_0001CF80(void);
-
-extern "C" s32 func_0000CB8C(s32, s32, s32);
-
-extern "C" s32 func_0000CB8C(s32, s32, s32);
-
-extern "C" s32 func_0000CB8C(s32, s32, s32);
 
 extern "C" void func_0000A584(s32, s32);
 extern "C" void func_0000C050(s32, s32);
@@ -3941,7 +3897,8 @@ void func_00018038(VideoStateObj *arg0);
 void func_000180A0(void);
 s32 func_00018398(VideoCallbackTable *arg0);
 s32 func_000183E0(VideoCallbackTable *, M2C_UNK);
-M2C_UNK func_00018454(void *, M2C_UNK, M2C_UNK);
+struct Obj18454;
+M2C_UNK func_00018454(struct Obj18454 *, M2C_UNK, M2C_UNK);
 void func_000187D4(VideoPlayerApp *arg0);
 void func_000187F8(VideoPlayerApp *arg0);
 s32 func_0001883C(s32, s32);
@@ -4071,11 +4028,11 @@ s32 func_0001FEF8(s32 arg0);
 s32 func_0001FF00(VideoCoreEngine *, s32 *);
 s32 func_0001FF40(s32 arg0);
 s32 func_0001FF48(s32 arg0);
-s32 func_0001FF50(s32, s32, s32);
-s32 func_00020004(s32, s32, s32);
+s32 func_0001FF50(struct Q1FF50 *self, s32, s32);
+s32 func_00020004(struct Q1FF50 *self, s32, s32);
 s32 func_000200A4(struct Q200A4 *ctx_obj, s32 *out);
 s32 func_00020118(s32 arg0);
-s32 func_00020120(s32, s32, s32);
+s32 func_00020120(struct Q1FF50 *self, s32, s32);
 s32 func_000201DC(struct Obj201DC *obj, s32, s32 *out);
 s32 func_000202F0(s32 arg0);
 s32 func_000202F8(s32 arg0, s32 arg1, s8 arg2);
@@ -4087,7 +4044,8 @@ s32 func_00020534(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00020578(s32 a0, void *a1, s32 *a2);
 u8 func_000205CC(void *arg0);
 #if FW_VERSION == 100
-s32 func_000205D4(s32 a0, void *a1);
+struct S34;
+s32 func_000205D4(s32 a0, struct S34 *a1);
 s32 func_00020634(u8 *a, struct Blk34 *b);
 #else
 s32 func_000205D4(s32, s32);
@@ -4362,7 +4320,8 @@ void func_00023EAC(s32 arg0, s32 arg1);
 void func_00023EC8(s32 arg0, s32 arg1);
 void func_00023EE4(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00023F00(s32 arg0);
+struct V23F00;
+s32 func_00023F00(struct V23F00 *self);
 #else
 void func_00023F00(s32 arg0);
 #endif
@@ -4446,7 +4405,8 @@ s32 func_000251F0(s32, s32, s32);
 #endif
 s32 func_00025248(s32 a0, s32 a1, s32 *a2);
 s32 func_00025298(s32 arg0);
-M2C_UNK func_000252B0(s32 **, s32);
+struct PsLL;
+M2C_UNK func_000252B0(struct PsLL *, s32);
 #if FW_VERSION == 100
 s32 func_00025380(struct PsLL *l, s32 v);
 #else
@@ -4462,7 +4422,9 @@ s32 func_000254B8(s32 *arg0);
 s32 func_000254C4(s32 *arg0, s32 arg1);
 s32 func_000254FC(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00025518(s32, u32, void *);
+struct Obj25518;
+struct Pair25518;
+s32 func_00025518(struct Obj25518 *, u32, struct Pair25518 *);
 #endif
 s32 func_000255B0(s32, s32, s32);
 void func_00025670(VideoStateObj *arg0);
@@ -4962,7 +4924,8 @@ void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2);
 #endif
 void func_00033BCC(VideoDispRect *arg0, s8 arg1);
 void func_00033BF4(VideoDispRect *arg0, s8 arg1);
-void func_00033C20(void *, s32, s32);
+struct Obj_33C20;
+void func_00033C20(struct Obj_33C20 *, s32, s32);
 s32 func_00033DA4(VideoDispRect *arg0);
 s32 func_00033EE0(s32, s32);
 void func_00033F68(void);
@@ -5055,7 +5018,8 @@ s32 func_00038418(s32 arg0, s32 arg1);
 s32 func_00038444(s32 arg0, s32 arg1);
 s32 func_00038470(VideoStateObj *arg0, s32 arg1);
 s32 func_0003847C(VideoStateObj *arg0, s32 arg1);
-s32 func_00038488(void *, s32, M2C_UNK, M2C_UNK);
+struct Obj38488;
+s32 func_00038488(struct Obj38488 *, s32, M2C_UNK, M2C_UNK);
 void func_00038E2C(s32 arg0);
 void func_00038E48(s32 arg0);
 #if FW_VERSION == 100
@@ -5074,7 +5038,8 @@ void func_0003A01C(s32 arg0);
 void func_0003A028(struct Obj3A028 *obj);
 s32 func_0003A110(struct Obj3A110 *obj, s32, s32, s32);
 #if FW_VERSION == 100
-void func_0003A400(void *, s32, s32, u32);
+struct Obj3A400;
+void func_0003A400(struct Obj3A400 *, s32, s32, u32);
 #else
 s32 func_0003A400(s32);
 #endif
@@ -5254,7 +5219,8 @@ extern u8 D_00045968[];
 
 extern "C" s32 func_00037A34(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000227C4(s32 *, s32, s32, u8 *);
-extern "C" s32 func_00022714(s32 *, s32, u8 *);
+struct Obj22714;
+extern "C" s32 func_00022714(struct Obj22714 *, s32, u8 *);
 
 extern "C" s32 sceKernelReferEventFlagStatus(s32, s32 *);
 extern "C" s32 sceKernelWaitSema(s32, s32, s32);

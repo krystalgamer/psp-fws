@@ -75,18 +75,17 @@ extern "C" s32 func_0004C958(Obj4C958 *self, s32 a1, s32 *err) {
     return 0;
 }
 
-extern "C" s32 func_0004CA9C(Obj4C958 *self, s32 a1, s32 *outErr) {
-    struct Obj4CA9C {
-        u8 pad0[0xF];
-        u8 flagF;
-        u8 pad10[0xC];
-        s32 f1C;
-        s32 f20;
-        u8 *f24;
-        s32 f28;
-        s32 f2C;
-    };
-    Obj4CA9C *o = (Obj4CA9C *)self;
+struct Obj4CA9C {
+    u8 pad0[0xF];
+    u8 flagF;
+    u8 pad10[0xC];
+    s32 f1C;
+    s32 f20;
+    u8 *f24;
+    s32 f28;
+    s32 f2C;
+};
+extern "C" s32 func_0004CA9C(Obj4CA9C *o, s32 a1, s32 *outErr) {
     if (o->f28 == 0 || o->f2C == 0) {
         *outErr = -1;
         return 0;
@@ -99,7 +98,7 @@ extern "C" s32 func_0004CA9C(Obj4C958 *self, s32 a1, s32 *outErr) {
         *outErr = 0x1008;
         return 0;
     }
-    if (func_0004C958(self, a1, outErr) == 0) {
+    if (func_0004C958((Obj4C958 *)o, a1, outErr) == 0) {
         return 0;
     }
     if (((o->flagF >> 2) & 1) == 0) {
@@ -129,17 +128,16 @@ s32 func_0004CBAC(MusicMainObj *arg0) {
     return arg0->unk24;
 }
 
-extern "C" s32 func_0004CBB4(Obj4C958 *self, s32 a1, s32 *outErr) {
-    struct Obj4CBB4 {
-        u8 pad0[0x1C];
-        s32 f1C;
-        u8 pad20[8];
-        s32 f28;
-        s32 f2C;
-        s32 f30;
-        s32 f34;
-    };
-    Obj4CBB4 *o = (Obj4CBB4 *)self;
+struct Obj4CBB4 {
+    u8 pad0[0x1C];
+    s32 f1C;
+    u8 pad20[8];
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+};
+extern "C" s32 func_0004CBB4(Obj4CBB4 *o, s32 a1, s32 *outErr) {
     if (o->f28 == 0 || o->f2C == 0) {
         *outErr = -1;
         return 0;
@@ -148,7 +146,7 @@ extern "C" s32 func_0004CBB4(Obj4C958 *self, s32 a1, s32 *outErr) {
         *outErr = 0x1000;
         return 1;
     }
-    if (func_0004C958(self, a1, outErr) == 0) {
+    if (func_0004C958((Obj4C958 *)o, a1, outErr) == 0) {
         return 0;
     }
     s32 off = o->f1C + 0x8D;

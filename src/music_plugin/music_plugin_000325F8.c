@@ -573,8 +573,7 @@ s32 func_000361BC(Class_0005E718 *, Arr_00035FC8 *);
 s32 func_00035EF0(Class_0005E718 *, Arr_00035FC8 *);
 }
 
-extern "C" s32 func_00033AA8(void *root, void *outList_v, s32 *outTotal) {
-    Arr33AA8 *outList = (Arr33AA8 *) outList_v;
+extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
     Class_0005CFA0 path((s32) root);
     const char *p = func_0001B66C(&path, D_0005E6A4);
     if (p == NULL) {
@@ -820,7 +819,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00034608);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00033988(void *, void *);
-extern "C" s32 func_00033AA8(void *, void *, s32 *);
+extern "C" s32 func_00033AA8(void *, Arr33AA8 *, s32 *);
 struct Alloc_347F0 { ~Alloc_347F0() {} };
 struct Arr_347F0 {
     s32 w0, w4, w8, wC;
@@ -835,7 +834,7 @@ extern "C" s32 func_000347F0(void *a0) {
     }
     Arr_347F0 arr1;
     s32 cnt = 0;
-    if (func_00033AA8(a0, &arr1, &cnt) == 0 && cnt == arr0.w4) {
+    if (func_00033AA8(a0, (Arr33AA8 *)&arr1, &cnt) == 0 && cnt == arr0.w4) {
         return 0;
     }
     return 1;
@@ -913,7 +912,7 @@ extern "C" s32 func_000348C8(const char *arg0) {
     Arr348C8 arr1;
     char path[0x410];
     Stat348C8 st;
-    if (func_00033AA8((void *)arg0, &arr1, &flag) == 0 && arr1.size() < 400) {
+    if (func_00033AA8((void *)arg0, (Arr33AA8 *)&arr1, &flag) == 0 && arr1.size() < 400) {
         s32 slot = 0;
         s32 ok = 1;
         for (s32 i = 1; i <= 400; i++) {
