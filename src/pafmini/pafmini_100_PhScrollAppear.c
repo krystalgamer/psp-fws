@@ -1,0 +1,498 @@
+/* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
+/* cst[100]: unmerged */
+/* cst4[100]: first */
+#include "common.h"
+#include "pafmini_decls.h"
+
+extern "C" {
+void func_0003DDCC(void *, void *);
+vec4 func_0008A400(const vec4 &);
+void func_0008E568(void *);
+extern M2C_UNK D_000D1930;
+extern M2C_UNK D_000D80D8;
+extern M2C_UNK D_000DA040;
+void *func_0006075C(void *, void *, s32);
+s32 func_00049FE8(s32, s32, s32);
+void sceGumTranslate(void *);
+}
+
+struct Vec4_A6 {
+    float x, y, z, w;
+    Vec4_A6() {}
+    Vec4_A6(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct PhSRender_A6 {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    PhSRender_A6() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+
+struct PhAppear_Base_A6 {
+    void *id;
+    PhSRender_A6 r;
+    virtual void key_anchor();
+    PhAppear_Base_A6(void *a1) : id(a1), r() {}
+};
+
+struct PhSText_A6 {
+    u8 pad[0x3C0];
+    PhSText_A6(void *r) { func_0003DDCC(this, r); }
+};
+
+struct PhSPrim_A6 {
+    u8 pad[0xC0];
+    PhSPrim_A6(paf::PhSRender &r);
+};
+
+struct Appear_104 : public PhAppear_Base_A6 {
+    PhSText_A6 t0;
+    PhSText_A6 t1;
+    PhSText_A6 t2;
+    PhSPrim_A6 p0;
+    PhSPrim_A6 p1;
+    PhSPrim_A6 p2;
+    PhSPrim_A6 p3;
+    float fE60;
+    float fE64;
+    s32 fE68;
+    u8 padE6C[4];
+    Vec4_A6 fE70;
+    virtual void key_anchor();
+    Appear_104(void *a1);
+    void SetSize(const vec4 &v);
+};
+
+Appear_104::Appear_104(void *a1)
+    : PhAppear_Base_A6(a1),
+      t0(&r), t1(&D_000E1750), t2(&r),
+      p0(*(paf::PhSRender *)&r), p1(*(paf::PhSRender *)&D_000E1750),
+      p2(*(paf::PhSRender *)&r), p3(*(paf::PhSRender *)&D_000E1750),
+      fE60(0.0f), fE64(0.0f), fE68(0), fE70(0.0f, 0.0f, 0.0f, 1.0f) {
+    func_0003DE84((s32)&t0, 0x19, 2);
+    func_0003DE84((s32)&t0, 0xF, 0x10);
+    func_0003DE84((s32)&t1, 0x19, 2);
+    func_0003DE84((s32)&t1, 0xF, 0x10);
+    Vec4_A6 off(3.0f, -3.0f, 0.0f, 1.0f);
+    ((paf::PhSPrim *)&t1)->paf::PhSPrim::SetStyle(0x10, *(const vec4 *)&off);
+    func_0003DE84((s32)&t2, 0x19, 2);
+    func_0003DE84((s32)&t2, 0xF, 0x10);
+    func_000550F4((s32)&p0, 0xF, 0x70);
+    func_000550F4((s32)&p1, 0xF, 0x70);
+    func_000550F4((s32)&p2, 0xF, 0x70);
+    func_000550F4((s32)&p2, 0x18, 2);
+    func_000550F4((s32)&p3, 0xF, 0x70);
+    func_000550F4((s32)&p3, 0x18, 2);
+}
+
+struct RefObj_76C78 {
+    virtual ~RefObj_76C78();
+    s32 refCount;
+};
+struct RCPtr_76C78 {
+    RefObj_76C78 *ptr;
+    inline ~RCPtr_76C78() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_76C78 {
+    virtual ~SPrimBase_76C78() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_76C78 : public SPrimBase_76C78 {
+    u8 pad4[0x60];
+    RCPtr_76C78 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_76C78() {}
+    virtual void key_anchor();
+};
+class SRender_76C78 {
+public:
+    u8 pad[0x14];
+    virtual ~SRender_76C78() {}
+    virtual void key_anchor();
+};
+class PhAppBase_76C78 {
+public:
+    u8 pad4[4];
+    SRender_76C78 sr;
+    virtual ~PhAppBase_76C78() {}
+    virtual void key_anchor();
+};
+class PhApp_76C78_D : public PhAppBase_76C78 {
+public:
+    PhSPrim_76C78 prim0;
+    u8 padE0[0x300];
+    PhSPrim_76C78 prim1;
+    u8 pad4A0[0x300];
+    PhSPrim_76C78 prim2;
+    u8 pad860[0x300];
+    PhSPrim_76C78 prim3;
+    PhSPrim_76C78 prim4;
+    PhSPrim_76C78 prim5;
+    PhSPrim_76C78 prim6;
+    virtual ~PhApp_76C78_D();
+    virtual void key_anchor();
+};
+PhApp_76C78_D::~PhApp_76C78_D() {
+}
+
+struct V_00077340 { void **vt; char pad[0xE68 - 4]; s32 x; };
+extern "C" s32 func_00077340(V_00077340 *t, s32 a, s32 b);
+
+extern "C" s32 func_00077340(V_00077340 *t, s32 a, s32 b) {
+    if (a != 0xE) return ((s32 (*)(V_00077340 *, s32, s32)) t->vt[0x10 / 4])(t, a, b);
+    t->x = b;
+    func_0008E568(t);
+    return 0;
+}
+
+extern "C" s32 func_00077380(u8 *arg0, s32 sel, s32 v, bool w) {
+    s32 r;
+    switch (sel) {
+    case 1: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x20, v, w);
+    case 2: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x3E0, v, w);
+    case 3: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x7A0, v, w);
+    case 4:
+        r = ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xB60, v, w);
+        return r | ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xCE0, v, w);
+    case 5:
+        r = ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xC20, v, w);
+        return r | ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xDA0, v, w);
+    case 6: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xB60, v, w);
+    case 7: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xC20, v, w);
+    case 8: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xCE0, v, w);
+    case 9: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xDA0, v, w);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, bool)) (*(u8 **) arg0 + 0x1C))(arg0, sel, v, w);
+}
+
+extern "C" s32 func_0007748C(u8 *arg0, s32 sel, s32 v, s32 w) {
+    s32 r;
+    switch (sel) {
+    case 1: return func_0003DE84((s32) (arg0 + 0x20), v, w);
+    case 2: return func_0003DE84((s32) (arg0 + 0x3E0), v, w);
+    case 3: return func_0003DE84((s32) (arg0 + 0x7A0), v, w);
+    case 4:
+        r = ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xB60, v, w);
+        return r | ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xCE0, v, w);
+    case 5:
+        r = ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xC20, v, w);
+        return r | ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xDA0, v, w);
+    case 6: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xB60, v, w);
+    case 7: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xC20, v, w);
+    case 8: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xCE0, v, w);
+    case 9: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xDA0, v, w);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
+}
+
+extern "C" s32 func_000775A8(u8 *arg0, s32 sel, s32 v, float f) {
+    s32 r;
+    switch (sel) {
+    case 1: return func_00055204((s32) (arg0 + 0x20), v, f);
+    case 2: return func_00055204((s32) (arg0 + 0x3E0), v, f);
+    case 3: return func_00055204((s32) (arg0 + 0x7A0), v, f);
+    case 4:
+        r = func_00055204((s32) (arg0 + 0xB60), v, f);
+        return r | func_00055204((s32) (arg0 + 0xCE0), v, f);
+    case 5:
+        r = func_00055204((s32) (arg0 + 0xC20), v, f);
+        return r | func_00055204((s32) (arg0 + 0xDA0), v, f);
+    case 6: return func_00055204((s32) (arg0 + 0xB60), v, f);
+    case 7: return func_00055204((s32) (arg0 + 0xC20), v, f);
+    case 8: return func_00055204((s32) (arg0 + 0xCE0), v, f);
+    case 9: return func_00055204((s32) (arg0 + 0xDA0), v, f);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
+}
+
+extern "C" s32 func_000776AC(u8 *arg0, s32 sel, s32 v, s32 *w) {
+    s32 r;
+    switch (sel) {
+    case 1: return ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w));
+    case 2: return ((paf::PhSPrim *)(arg0 + 0x3E0))->SetStyle(v, *(vec4 const *)(w));
+    case 3: return ((paf::PhSPrim *)(arg0 + 0x7A0))->SetStyle(v, *(vec4 const *)(w));
+    case 4:
+        r = ((paf::PhSPrim *)(arg0 + 0xB60))->SetStyle(v, *(vec4 const *)(w));
+        return r | ((paf::PhSPrim *)(arg0 + 0xCE0))->SetStyle(v, *(vec4 const *)(w));
+    case 5:
+        r = ((paf::PhSPrim *)(arg0 + 0xC20))->SetStyle(v, *(vec4 const *)(w));
+        return r | ((paf::PhSPrim *)(arg0 + 0xDA0))->SetStyle(v, *(vec4 const *)(w));
+    case 6: return ((paf::PhSPrim *)(arg0 + 0xB60))->SetStyle(v, *(vec4 const *)(w));
+    case 7: return ((paf::PhSPrim *)(arg0 + 0xC20))->SetStyle(v, *(vec4 const *)(w));
+    case 8: return ((paf::PhSPrim *)(arg0 + 0xCE0))->SetStyle(v, *(vec4 const *)(w));
+    case 9: return ((paf::PhSPrim *)(arg0 + 0xDA0))->SetStyle(v, *(vec4 const *)(w));
+    }
+    return (*(s32 (**)(u8 *, s32, s32, s32 *)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
+}
+
+struct Spr_777B8 {
+    void *vt;
+    u32 flags4;
+    u8 pad8[0x64 - 8];
+    u32 tex64;
+    void SetTex(void **t) {
+        flags4 |= 0x8000;
+        func_0000AC60((s32)&tex64, (s32)*t);
+    }
+};
+
+struct Obj_777B8 {
+    u8 pad0[0x20];
+    Spr_777B8 s20;
+    u8 pad20[0x3E0 - 0x20 - sizeof(Spr_777B8)];
+    Spr_777B8 s3E0;
+    u8 pad3E0[0x7A0 - 0x3E0 - sizeof(Spr_777B8)];
+    Spr_777B8 s7A0;
+    u8 pad7A0[0xB60 - 0x7A0 - sizeof(Spr_777B8)];
+    Spr_777B8 sB60;
+    u8 padB60[0xC20 - 0xB60 - sizeof(Spr_777B8)];
+    Spr_777B8 sC20;
+    u8 padC20[0xCE0 - 0xC20 - sizeof(Spr_777B8)];
+    Spr_777B8 sCE0;
+    u8 padCE0[0xDA0 - 0xCE0 - sizeof(Spr_777B8)];
+    Spr_777B8 sDA0;
+};
+
+extern "C" s32 func_000777B8(Obj_777B8 *self, void **tex, s32 idx) {
+    switch (idx) {
+    case 1:
+        self->s20.SetTex(tex);
+        break;
+    case 2:
+        self->s3E0.SetTex(tex);
+        break;
+    case 3:
+        self->s7A0.SetTex(tex);
+        break;
+    case 4:
+        self->sB60.SetTex(tex);
+        self->sCE0.SetTex(tex);
+        break;
+    case 5:
+        self->sC20.SetTex(tex);
+        self->sDA0.SetTex(tex);
+        break;
+    case 6:
+        self->sB60.SetTex(tex);
+        break;
+    case 7:
+        self->sC20.SetTex(tex);
+        break;
+    case 8:
+        self->sCE0.SetTex(tex);
+        break;
+    case 9:
+        self->sDA0.SetTex(tex);
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+
+void Appear_104::SetSize(const vec4 &v) {
+    ((paf::PhSPrim *)&t0)->paf::PhSPrim::SetStyle(0x12, v);
+    paf::PhSPrim *q = (paf::PhSPrim *)&t1;
+    q->paf::PhSPrim::SetStyle(0x12, v + vec4(0.0f, 9.0f, 0.0f, 1.0f));
+    vec4 off(0.0f, v.y * 0.5f + 7.0f, 0.0f, 1.0f);
+    ((paf::PhSPrim *)&p0)->paf::PhSPrim::SetStyle(0x10, off);
+    ((paf::PhSPrim *)&p1)->paf::PhSPrim::SetStyle(0x10, off + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    ((paf::PhSPrim *)&p2)->paf::PhSPrim::SetStyle(0x10, func_0008A400(off));
+    ((paf::PhSPrim *)&p3)->paf::PhSPrim::SetStyle(0x10, func_0008A400(off) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    func_0008E568(this);
+    func_00077CFC((s32)this);
+}
+
+struct W_77ABC {
+    u8 pad[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+struct Obj_77ABC {
+    void *vt;
+    W_77ABC *w;
+    u8 pad8[0x20 - 8];
+    u8 p20[0x3C0];
+    u8 p3E0[0x3C0];
+    u8 p7A0[0x3C0];
+    u8 pB60[0xC0];
+    u8 pC20[0xC0];
+    u8 pCE0[0xC0];
+    u8 pDA0[0xD0];
+    u8 posE70[0x10];
+};
+extern "C" void func_00077ABC(Obj_77ABC *self) {
+    if (self->w == 0) return;
+    vec4 c = self->w->color;
+    c.w *= self->w->alpha;
+    ((void (*)(void *))sceGumTranslate)(&self->posE70);
+    func_0003E294(&self->p3E0, self->w, &c);
+    func_0003E294(&self->p20, self->w, &c);
+    func_0003E294(&self->p7A0, self->w, &c);
+    ((paf::PhSPrim *)&self->pC20)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pB60)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pDA0)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pCE0)->Render((const paf::PhWidget *)self->w, c);
+}
+
+void func_00077B8C(struct PafAppearE60 *arg0, float fparg0) {
+    arg0->unkE60 = fparg0;
+    func_00077CFC((s32) arg0);
+}
+
+extern "C" void func_00077BAC(char *p, float x);
+extern "C" void func_00077BAC(char *p, float x) { *(float *)(p + 0xE64) = x; func_00077CFC((s32) p); }
+
+extern "C" void func_0008E568(void *s) {
+    char *self = (char *) s;
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xE68);
+    if (fl & 1) *(float *) (self + 0xE70) = sz.x * 0.5f;
+    else if (fl & 2) *(float *) (self + 0xE70) = -sz.x * 0.5f;
+    if (fl & 0x20) *(float *) (self + 0xE74) = sz.y * 0.5f;
+    else if (fl & 0x10) *(float *) (self + 0xE74) = -sz.y * 0.5f;
+    if (fl & 0x200) *(float *) (self + 0xE78) = sz.z * 0.5f;
+    else if (fl & 0x100) *(float *) (self + 0xE78) = -sz.z * 0.5f;
+}
+
+struct Obj_77CFC {
+    u8 pad0[0x20];
+    u8 unk20[0x780];
+    u8 unk7A0[0x6C0];
+    float unkE60;
+    float unkE64;
+};
+static inline void set_v4_77CFC(vec4 &v, float x, float y, float z, float w) {
+    v.x = x; v.y = y; v.z = z; v.w = w;
+}
+extern "C" s32 func_00077CFC(s32 self_i) {
+    Obj_77CFC *self = (Obj_77CFC *) self_i;
+    vec4 sz;
+    ((s32 (*)(void *, s32, vec4 *)) func_00055480)(self->unk20, 0x12, &sz);
+    vec4 v;
+    set_v4_77CFC(v, 0.0f, sz.y * ((0.5f - self->unkE60) - self->unkE64 * 0.5f), 0.0f, 1.0f);
+    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x10, *(const vec4 *)(&v));
+    set_v4_77CFC(v, sz.x, sz.y * self->unkE64, sz.z, 1.0f);
+    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x12, *(const vec4 *)(&v));
+}
+
+struct Base_77DD0 {
+    void *vt;
+    paf::PhWidget *parent;
+    inline Base_77DD0(paf::PhWidget *a1) : parent(a1) {}
+};
+
+struct Sub_77DD0 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline Sub_77DD0() {
+        vt = &D_000D1930;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x1110140;
+        f10 = 0;
+    }
+};
+
+struct Obj_77DD0 : Base_77DD0 {
+    Sub_77DD0 sub;
+    void *f1C;
+    inline Obj_77DD0(paf::PhWidget *a1) : Base_77DD0(a1) {
+        vt = &D_000DA040;
+        void *p = operator new(0x190);
+        func_0006075C(p, &sub, 0);
+        f1C = p;
+    }
+};
+
+extern "C" void func_00077DD0(Obj_77DD0 *self, paf::PhWidget *a1) {
+    new (self) Obj_77DD0(a1);
+}
+
+extern "C" void func_00077E5C(Obj_77DD0 *self, paf::PhWidget *a1) {
+    new (self) Obj_77DD0(a1);
+}
+
+extern "C" void func_00077EE8(struct PafTextAppear *arg0);
+
+extern "C" void func_00077EE8(struct PafTextAppear *arg0) {
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000DA040;
+    func_00049968(arg0->stext);
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000D80D8;
+    arg0->renderVptr = &D_000D1930;
+}
+
+extern "C" void func_00077F34(struct PafTextAppear *arg0);
+
+extern "C" void func_00077F34(struct PafTextAppear *arg0) {
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000DA040;
+    func_00049968(arg0->stext);
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000D80D8;
+    arg0->renderVptr = &D_000D1930;
+}
+
+extern "C" void func_00077F80(void **p) {
+    p[0] = &D_000DA040;
+    func_00049968((s32)p[7]);
+    p[0] = &D_000D80D8;
+    p[2] = &D_000D1930;
+    ::operator delete((void *)(p));
+}
+
+extern "C" s32 func_00077FD4(s32 **self, s32 a, u8 b) {
+    s32 p = (s32) self[7];
+    if (p == 0 || func_00049FE8(p, a, b) != 0) {
+        return ((s32 (*)(s32 **, s32, s32)) self[0][3])(self, a, b);
+    }
+    return 0;
+}
+
+s32 func_0007804C(struct PafTextAppear *arg0, s32 arg1, float fparg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = arg0->stext;
+    if ((temp_v0 == 0) || (var_v1 = 0, (func_0004A184(temp_v0, arg1, fparg0) != 0))) {
+        var_v1 = arg0->vptr->unk14(arg0, arg1, fparg0);
+    }
+    return var_v1;
+}
+
+s32 func_000780C0(struct Unk_func_000780C0_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = arg0->unk1C;
+    if ((temp_v0 == 0) || (var_v1 = 0, (func_0004A0A4(temp_v0, arg1, arg2) != 0))) {
+        var_v1 = arg0->unk0->unk10(arg0, arg1, arg2);
+    }
+    return var_v1;
+}
+
+s32 func_00078134(struct Unk_func_00078134_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = arg0->unk1C;
+    if ((temp_v0 == 0) || (var_v1 = 0, (func_0004A290(temp_v0, arg1, arg2) != 0))) {
+        var_v1 = arg0->unk0->unk18(arg0, arg1, arg2);
+    }
+    return var_v1;
+}

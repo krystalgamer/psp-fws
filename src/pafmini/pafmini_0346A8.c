@@ -1426,7 +1426,66 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055480);
 #endif
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void sceGuTexFunc(s32, s32);
+struct PhSRender_5558C {
+    u8 pad0[8];
+    u16 blendMode;
+    u16 padA;
+    u32 flags;
+    void Setup();
+};
+
+void PhSRender_5558C::Setup() {
+    u32 f = flags;
+    u32 a = f >> 16;
+    if (a == 0x111) {
+        sceGuTexFilter(7, 1);
+        f = flags;
+    }
+    a = f & 0xFF;
+    a >>= 4;
+    a ^= 1;
+    a &= 1;
+    sceGuTexFunc(f & 1, a);
+    a = blendMode;
+    switch (a) {
+    case 2:
+        sceGuBlendFunc(0, 2, 10, 0, -1);
+        break;
+    case 3:
+        sceGuBlendFunc(2, 2, 10, 0, -1);
+        break;
+    case 7:
+        sceGuBlendFunc(0, 10, 0, 0, 0);
+        break;
+    case 9:
+        sceGuBlendFunc(2, 1, 10, 0, -1);
+        break;
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    default:
+        sceGuBlendFunc(0, 2, 3, 0, 0);
+        break;
+    }
+    s32 g = (s32)flags >> 8;
+    if (g & 1) {
+        if (g & 0x40) {
+            sceGuTexWrap(1, 1);
+        } else if (g & 0x10) {
+            sceGuTexWrap(1, 0);
+        } else if (g & 0x20) {
+            sceGuTexWrap(0, 1);
+        }
+    } else {
+        sceGuTexWrap(0, 0);
+    }
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005558C);
 #endif
 
