@@ -558,13 +558,14 @@ public:
 
 #ifdef __cplusplus
 /* job slot: vtable _ZTV14Class_00025160 [D1, D0] (vptr D_00025160) */
+struct SuPageCtx;
 class Class_00025160 {
 public:
     Class_00025160(s32 owner);
     virtual ~Class_00025160();
     void Reset();
 
-    s32 owner;  /* 0x04 */
+    SuPageCtx *owner;  /* 0x04 */
     u32 state;  /* 0x08 (flags: bit 0, bit 4, 0x18, 0x19 tested) */
     s32 jobId;  /* 0x0C (Job_Cancel) */
     s32 unk10;  /* 0x10 */
@@ -723,6 +724,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00025348 is data (vptr = label - 8 + 8) */
+struct SuPageCtx;
 class Class_00025348 {
 public:
     Class_00025348();
@@ -734,7 +736,7 @@ public:
     VList list;             /* 0x0C */
     s32 unk14;
     Class_00025148 unk18;   /* 0x18 */
-    s32 owner;              /* 0x38 */
+    SuPageCtx *owner;       /* 0x38 */
     s32 unk3C;
     u8 *unk40;
     s32 unk44;
@@ -1223,10 +1225,15 @@ typedef struct SuElem20 {
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
-    s32 unk4;
+    u8 loaded;
+    u8 ready;
+    u8 pad06[2];
     s32 count;
     SuEntry34 *buf;
     SuEntry34 *items;
+#ifdef __cplusplus
+    s32 Load(s32 x, s32 n0);
+#endif
 } SuTable10;
 
 /* a callback event with flags at 8 (real type unknown) */
@@ -3049,7 +3056,7 @@ void func_0000AF9C(void);
 void func_0000AFB8(M2C_UNK **arg0);
 void func_0000AFE0(M2C_UNK **arg0);
 void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 *arg1);
-void ***func_0000B360(void ***arg0, void *arg1, void **arg2);
+void ***func_0000B360(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000B3C8(SuStateObj *arg0);
 void func_0000B560(struct Unk_func_0000B560_0 *arg0);
 s32 func_0000B580(Class_0001FC80 *o, s32 job);
@@ -3092,7 +3099,7 @@ void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
 void func_0000BEC0(void *a, s32 b, s32 c, void *d);
-void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2);
+void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3);
 struct SuC0F8Obj;
 s32 func_0000C0F8(struct SuC0F8Obj *, M2C_UNK, s32);
@@ -3111,7 +3118,7 @@ s32 func_0000CD18(s32, s32);
 void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0);
 s32 func_0000CF6C(s32);
 s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0);
-void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2);
+void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000D154(paf::PhWidget *page, SuPageCtx *arg0, u8 a2);
 void func_0000D1C8(s32 *arg0, s32 *arg1);
 void func_0000D1E8(VList *l, void *const *v);
@@ -3165,7 +3172,7 @@ void func_0000F970(Class_00025348 *o);
 u32 func_0000F9CC(SuStateObj *arg0, u32 arg1);
 M2C_UNK func_0000FAF4(...);
 void func_0000FBB4(void **arg0);
-void ***func_0000FC68(void ***arg0, void *arg1, void **arg2);
+void ***func_0000FC68(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
 void func_0000FDD4(s32 a, s32 b, const char *page);
@@ -3513,7 +3520,7 @@ void func_0001A320(u8 *flags, u8 bits);
 s32 func_0001A37C(char *buf, u32 size, s32 a);
 s32 func_0001A3E4(s32 fd, s32 a);
 s32 func_0001A43C(SfFile *f, u32 *out);
-void func_0001A59C(void *arg0);
+void func_0001A59C(SuSfoData *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
 s32 func_0001A618(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 s32 func_0001A6EC(const void *a, const void *b);

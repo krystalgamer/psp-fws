@@ -91,7 +91,8 @@ void func_0000C3CC(VideoPlayerCtrl *arg0) {
 #if FW_VERSION == 100
 extern "C" {
 bool func_000135F0(struct VpMbox1366C *obj, void *);
-bool func_0001366C(s32, void *);
+struct VpMbox1366C;
+bool func_0001366C(VpMbox1366C *, long *);
 s32 sceKernelPowerTick(s32);
 }
 struct Msg1_C40C {
@@ -136,7 +137,7 @@ extern "C" s32 func_0000C40C(ObjC40C *self) {
         Msg1_C40C msg1;
         Msg2_C40C msg2;
         s32 has1 = func_000135F0(self->f0C, &msg1);
-        s32 has2 = func_0001366C(self->f0C, &msg2);
+        s32 has2 = func_0001366C((VpMbox1366C *)self->f0C, (long *)&msg2);
         bool edge = (!self->f29 && self->f28);
         if (has1) goto run;
         if (has2) goto run;
@@ -224,13 +225,13 @@ s32 func_0000C6DC(VideoStateObj *arg0, s32 * arg1) {
         temp_v0 = arg0->unk0C;
         if (temp_v0 != 0) {
             *arg1 = 0;
-            if (func_000136E0(temp_v0, ((char *)arg1 + 8)) != 0) {
+            if (func_000136E0((VpMbox1366C *)temp_v0, (s32 *)((char *)arg1 + 8)) != 0) {
                 *arg1 |= 2;
             }
-            if (func_00013754(arg0->unk0C, ((char *)arg1 + 4)) != 0) {
+            if (func_00013754((VpMbox1366C *)arg0->unk0C, (s32 *)((char *)arg1 + 4)) != 0) {
                 *arg1 |= 1;
             }
-            if (func_000137C8(arg0->unk0C, ((char *)arg1 + 0x10)) != 0) {
+            if (func_000137C8((VpMbox1366C *)arg0->unk0C, (s32 *)((char *)arg1 + 0x10)) != 0) {
                 *arg1 |= 8;
             }
             var_v1 = *arg1 != 0;
@@ -2615,7 +2616,7 @@ u8 func_0000FD18(void) { u8 r = 0; if (D_00045A80 != 0) { r = D_00045A80->unk10;
 s32 func_0000FD34(void) {
     s32 var_v0;
 
-    if ((D_00045A84 == NULL) || (func_000183E0(D_00045A84, 0) == 0)) {
+    if ((D_00045A84 == NULL) || (func_000183E0((VideoCallbackTable *)D_00045A84, 0) == 0)) {
         func_000001DC(0);
         var_v0 = 0;
     } else {
@@ -2807,8 +2808,7 @@ extern "C" void func_0000E1D8(struct ObjE094 *a0);
 extern "C" void func_0000E094(struct ObjE094 *a0);
 
 extern "C" void func_00010160(paf::PhWidget *arg0, paf::PhEvent *evtArg, void *user) {
-    Evt10160 *evt = (Evt10160 *) evtArg;
-    if ((*(u32 *) ((u8 *) evt + 8) >> 8) & 0x80) {
+    if ((evtArg->unk8 >> 8) & 0x80) {
         return;
     }
     Sub10160 *sub = (Sub10160 *) ((s32 (*)(void)) func_00010DB8)();
@@ -2821,7 +2821,7 @@ extern "C" void func_00010160(paf::PhWidget *arg0, paf::PhEvent *evtArg, void *u
         }
         return;
     }
-    switch (evt->key) {
+    switch (evtArg->unk8 & 0xFF) {
     case 28:
         func_00011CA8();
         break;
@@ -2871,7 +2871,7 @@ extern "C" void func_00010160(paf::PhWidget *arg0, paf::PhEvent *evtArg, void *u
         }
         break;
     default:
-        evt->f4 = (evt->f4 & 0xFFF0FFFF) | 0x40000;
+        evtArg->type = (evtArg->type & 0xFFF0FFFF) | 0x40000;
         break;
     }
 }
@@ -4632,43 +4632,35 @@ extern "C" bool func_000135F0(struct VpMbox1366C *obj, void *out) {
     return ret;
 }
 
-extern "C" bool func_0001366C(s32 self_, void *out_) {
-    VpMbox1366C *self = (VpMbox1366C *)self_;
-    long *out = (long *)out_;
-    VpSemaLock1366C lock(&self->sema44);
-    bool ret = self->flag30;
-    *out = self->val2C;
-    self->flag30 = false;
+extern "C" bool func_0001366C(VpMbox1366C *self_, long *out) {
+    VpSemaLock1366C lock(&self_->sema44);
+    bool ret = self_->flag30;
+    *out = self_->val2C;
+    self_->flag30 = false;
     return ret;
 }
 
-extern "C" bool func_000136E0(s32 self_, void *out_) {
-    VpMbox1366C *self = (VpMbox1366C *)self_;
-    s32 *out = (s32 *)out_;
-    VpSemaLock1366C lock(&self->sema44);
-    bool ret = self->flag38;
-    *out = self->val34;
-    self->flag38 = false;
+extern "C" bool func_000136E0(VpMbox1366C *self_, s32 *out) {
+    VpSemaLock1366C lock(&self_->sema44);
+    bool ret = self_->flag38;
+    *out = self_->val34;
+    self_->flag38 = false;
     return ret;
 }
 
-extern "C" bool func_00013754(s32 self_, void *out_) {
-    VpMbox1366C *self = (VpMbox1366C *)self_;
-    s32 *out = (s32 *)out_;
-    VpSemaLock1366C lock(&self->sema44);
-    bool ret = self->flag40;
-    *out = self->val3C;
-    self->flag40 = false;
+extern "C" bool func_00013754(VpMbox1366C *self_, s32 *out) {
+    VpSemaLock1366C lock(&self_->sema44);
+    bool ret = self_->flag40;
+    *out = self_->val3C;
+    self_->flag40 = false;
     return ret;
 }
 
-extern "C" bool func_000137C8(s32 self_, void *out_) {
-    VpMbox1366C *self = (VpMbox1366C *)self_;
-    s32 *out = (s32 *)out_;
-    VpSemaLock1366C lock(&self->sema44);
-    bool ret = self->flag0C;
-    *out = self->val08;
-    self->flag0C = false;
+extern "C" bool func_000137C8(VpMbox1366C *self_, s32 *out) {
+    VpSemaLock1366C lock(&self_->sema44);
+    bool ret = self_->flag0C;
+    *out = self_->val08;
+    self_->flag0C = false;
     return ret;
 }
 #else

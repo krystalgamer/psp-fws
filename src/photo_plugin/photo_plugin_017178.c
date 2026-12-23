@@ -2515,7 +2515,8 @@ struct Iface72C0 {
     void *pad[11];
     void (*fn2C)(s32, float);
 };
-extern "C" void func_000072C0(void *self, float alpha) {
+void Unk_D_00031B40::ShowOverlay(float alpha) {
+    Unk_D_00031B40 *self = this;
     paf::PhWidget *w = (paf::PhWidget *)D_00031B30->FindWidget((const char *)&D_000301C4);
     if (w != 0) {
         w->SetVisible(1, 1.0f);
@@ -2871,6 +2872,7 @@ struct Obj7FE0 {
     u8 pad0[0x20];
     s32 f20;
     paf::PhWidget *f24;
+    void SetMode(s32 mode, bool dir);
 };
 extern const char D_00030620[];
 extern const char D_0003063C[];
@@ -2879,7 +2881,8 @@ extern s32 D_0002332C;
 extern s32 D_00023344;
 extern s32 D_000246F4;
 
-extern "C" void func_00007FE0(Obj7FE0 *self, s32 mode, bool dir) {
+void Obj7FE0::SetMode(s32 mode, bool dir) {
+    Obj7FE0 *self = this;
     if (self->f24 != NULL) {
         vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
         vec4 dst;

@@ -120,8 +120,7 @@ s32 func_000365C8(volatile s32 *arg0) {
 
 #if FW_VERSION == 100
 extern "C" const s32 D_00044F58[3];
-extern "C" s32 func_000365E0(s32 b0, s32 b1) {
-    char *a0 = (char *)b0; u32 a1 = b1;
+extern "C" s32 func_000365E0(char *a0, u32 a1) {
     s32 t[3];
     s32 r = 0;
     t[0] = D_00044F58[0]; t[1] = D_00044F58[1]; t[2] = D_00044F58[2];

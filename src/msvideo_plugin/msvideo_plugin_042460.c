@@ -6857,7 +6857,7 @@ void func_0003F6B0(VideoStateObj *arg0, s32 arg1) {
     if (arg0->unk08 == 0) {
 
     } else {
-        func_0004F6B4(((u8 *)arg0) + 8, arg1);
+        func_0004F6B4((s32 *)(((u8 *)arg0) + 8), arg1);
     }
 }
 #endif

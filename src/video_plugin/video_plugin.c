@@ -2795,7 +2795,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                     if (p74 != 0) {
                         p74->Open();
                     }
-                    if (func_000183E0((void *)D_00045A34, 2) != 0) {
+                    if (func_000183E0((VideoCallbackTable *)D_00045A34, 2) != 0) {
                         func_00018454((void *)D_00045A34, 2, 0);
                     } else if (D_00045A38 != 0) {
                         func_0000CE60((s32)D_00045A38, 0);
@@ -2822,7 +2822,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
             if (p74 != 0) {
                 p74->Open();
             }
-            if (func_000183E0((void *)D_00045A34, 1) != 0) {
+            if (func_000183E0((VideoCallbackTable *)D_00045A34, 1) != 0) {
                 func_00018454((void *)D_00045A34, 1, 0);
             }
             D_00045A20 = 0;
@@ -2896,7 +2896,7 @@ extern "C" void func_000036BC(void) {
     if (v) {
         PSJSPageTable::PageCloseAll(v);
         if (D_00045A34 != 0) {
-            if (func_000183E0((void *)D_00045A34, 3) != 0) func_00018454((void *)D_00045A34, 3, 0);
+            if (func_000183E0((VideoCallbackTable *)D_00045A34, 3) != 0) func_00018454((void *)D_00045A34, 3, 0);
             func_00018398((VideoCallbackTable *)((void *)D_00045A34));
         }
         paf::View::Unload(v, (void (*)(char const *))func_00003F9C);
@@ -5472,13 +5472,13 @@ s32 func_0000C6DC(VideoStateObj *arg0, s32 * arg1) {
         temp_v0 = arg0->unk0C;
         if (temp_v0 != 0) {
             *arg1 = 0;
-            if (func_000136E0(temp_v0, ((char *)arg1 + 8)) != 0) {
+            if (func_000136E0((VpMbox1366C *)temp_v0, (s32 *)((char *)arg1 + 8)) != 0) {
                 *arg1 |= 2;
             }
-            if (func_00013754(arg0->unk0C, ((char *)arg1 + 4)) != 0) {
+            if (func_00013754((VpMbox1366C *)arg0->unk0C, (s32 *)((char *)arg1 + 4)) != 0) {
                 *arg1 |= 1;
             }
-            if (func_000137C8(arg0->unk0C, ((char *)arg1 + 0x10)) != 0) {
+            if (func_000137C8((VpMbox1366C *)arg0->unk0C, (s32 *)((char *)arg1 + 0x10)) != 0) {
                 *arg1 |= 8;
             }
             var_v1 = *arg1 != 0;
@@ -6280,7 +6280,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000113A8);
 s32 func_0000FD34(void) {
     s32 var_v0;
 
-    if ((D_00045A84 == NULL) || (func_000183E0(D_00045A84, 0) == 0)) {
+    if ((D_00045A84 == NULL) || (func_000183E0((VideoCallbackTable *)D_00045A84, 0) == 0)) {
         func_000001DC(0);
         var_v0 = 0;
     } else {

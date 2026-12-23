@@ -27,7 +27,7 @@ void func_00017068(VList *list) {
 }
 
 #if FW_VERSION < 282
-void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000FC68(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -37,7 +37,7 @@ void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif
@@ -158,9 +158,11 @@ struct Obj_FE58 {
     u8 pad04[0x1C];
     Entry_FE58 *items;
     s32 count;
+    s32 Find(const CStr_FE58 &name);
 };
 
-extern "C" s32 func_0000FE58(Obj_FE58 *self, const CStr_FE58 &name) {
+s32 Obj_FE58::Find(const CStr_FE58 &name) {
+    Obj_FE58 *self = this;
     s32 n = self->count;
     for (s32 i = 0; i < n; i++) {
         if (self->items[i].s.IsEq(name)) {
@@ -1442,14 +1444,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A338);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-void func_0001A59C(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
-    ((SuSfoData *)arg0)->unk0C = 0;
-    ((SuSfoData *)arg0)->unkEC = 0;
-    ((SuSfoData *)arg0)->unkFA = 0;
-    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
+void func_0001A59C(SuSfoData *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+    arg0->unk0C = 0;
+    arg0->unkEC = 0;
+    arg0->unkFA = 0;
+    arg0->unk100 = 0xFFF;
 }
 #endif
 

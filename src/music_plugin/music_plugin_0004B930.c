@@ -107,7 +107,7 @@ s32 func_000499B4(void *);
 s32 func_000499F4(struct Obj499F4 *obj, s32, s32 *);
 void func_0004B918(void *);
 void *func_0004D020(void *, s32, s32, s32, s32 *);
-s32 func_0004BF64(void *, s32, s32, void *, s32, s32, s32 *, void *, s32 *, s32 *);
+s32 func_0004BF64(s32 *, s32, s32, s32 *, s32, s32, s32 *, void *, s32 *, s32 *);
 }
 
 struct Mp3Sync4BD18 {
@@ -170,7 +170,7 @@ extern "C" s32 func_0004BD18(Mp3Sync4BD18 *self, s32 limit, long *outErr) {
         }
     }
     s32 cnt = 0;
-    if (func_0004BF64(self->f1C, basePos, basePos + 0x5A1, 0, 0, limit, &outPos, self->hdrC, &cnt, (s32 *)outErr) == 0) {
+    if (func_0004BF64((s32 *)self->f1C, basePos, basePos + 0x5A1, 0, 0, limit, &outPos, self->hdrC, &cnt, (s32 *)outErr) == 0) {
         *outErr = 0x1008;
         self->f4 = MP3_SYNC_NONE;
         func_0004B928((s32)id3);
@@ -218,9 +218,7 @@ s32 func_00041A1C(s32, s32);
 s32 func_00041800(s32);
 }
 
-extern "C" s32 func_0004BF64(void *self_, s32 start, s32 end, void *refHdr_, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr) {
-    s32 *self = (s32 *)self_;
-    s32 *refHdr = (s32 *)refHdr_;
+extern "C" s32 func_0004BF64(s32 *self, s32 start, s32 end, s32 *refHdr, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr) {
     if (*self == 0) {
         *outErr = -1;
         return 0;

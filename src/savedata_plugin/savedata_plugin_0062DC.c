@@ -44,8 +44,7 @@ void func_00006504(SuPageCtx *obj) {
     ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
     float t = D_00020ED0;
     obj->list->SetOtherItemAlpha(D_00020ECC, t, t);
-    v = (void **)obj->host;
-    pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
+        pg = obj->host->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, obj, 0);
     }
@@ -921,11 +920,9 @@ extern "C" void func_000080E0(SuPageCtx *obj) {
     v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC((s32)obj->host);
-    v = (void **)obj->host;
-    ((SuHost *)v)->GetView24()->PageActivate((const char *) &D_00021FAC);
+        obj->host->GetView24()->PageActivate((const char *) &D_00021FAC);
     obj->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
-    v = (void **)obj->host;
-    pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
+        pg = obj->host->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, obj, 0);
     }

@@ -53,8 +53,8 @@ s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
     func_0000F298(p, pos, 1);
     func_0000FB5C((SuStateObj *)(p), b);
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
         func_000130FC(&o->list, (void *const *) &p);
@@ -70,6 +70,7 @@ s32 func_000104AC(void) {
 
 #if FW_VERSION == 100
 struct Obj_12868 {
+    s32 Seek(s32 pos);
     virtual void v00();
     virtual void v04();
     virtual s32 v08(s32);
@@ -94,7 +95,8 @@ static inline void list_splice1_12868(VList *l, VList::iterator pos, VList &x, V
     }
 }
 
-extern "C" s32 func_00012868(Obj_12868 *self, s32 pos) {
+s32 Obj_12868::Seek(s32 pos) {
+    Obj_12868 *self = this;
     if (self->f3C == 0) {
         return 0;
     }
@@ -283,8 +285,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021298);
 void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
 {
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
     s32 first = ((Class_00022578 *) *it)->unk10;

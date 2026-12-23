@@ -2316,12 +2316,12 @@ void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1) {
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-extern "C" s32 func_000261F8(s32, void *, s32);
+extern "C" s32 func_000261F8(s32 *, s32 *, s32);
 extern "C" s32 func_00022014(s32 *a0, s32 a1, s32 a2);
 s32 func_00022014(s32 *a0, s32 a1, s32 a2) {
     s32 sp[12];
     func_00025670((VideoStateObj *)(sp));
-    s32 r = func_000261F8((s32)a0 + (a0[3] << 6) + 0x18, sp, a1);
+    s32 r = func_000261F8((s32 *)((u8 *)a0 + (a0[3] << 6) + 0x18), (s32 *)sp, a1);
     a0[1] = r;
     if (r != 0) return r;
     return func_00025CF4((s32)sp, a2);
@@ -2393,7 +2393,7 @@ extern "C" s32 func_00022138(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_00022138(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 sp[12];
     func_00025670((VideoStateObj *)(sp));
-    s32 r = func_000261F8((s32)a0 + (a0[3] << 6) + 0x18, sp, a1);
+    s32 r = func_000261F8((s32 *)((u8 *)a0 + (a0[3] << 6) + 0x18), (s32 *)sp, a1);
     a0[1] = r;
     if (r != 0) return r;
     return func_00025D94((s32)sp, a2, a3, a4);
@@ -2634,7 +2634,7 @@ extern "C" s32 func_00022610(u8 *a, s32 b, s32 c, s32 d) {
     s32 r;
     args[0] = c;
     func_00025670((VideoStateObj *)(&buf));
-    r = func_000261F8((s32)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), &buf, b);
+    r = func_000261F8((s32 *)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), (s32 *)&buf, b);
     *(s32 *)(a + 4) = r;
     if (r != 0) return r;
     func_000257E4((s32)&buf, args[0]);
@@ -2754,7 +2754,7 @@ extern "C" s32 func_00022978(u8 *a, s32 b, s32 c, s32 d) {
     s32 r;
     args[0] = c;
     func_00025670((VideoStateObj *)(&buf));
-    r = func_000261F8((s32)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), &buf, b);
+    r = func_000261F8((s32 *)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), (s32 *)&buf, b);
     *(s32 *)(a + 4) = r;
     if (r != 0) return r;
     func_000257E4((s32)&buf, args[0]);
@@ -2812,7 +2812,7 @@ extern "C" s32 func_00022A7C(S22A7C *self, s32 a1, s32 a2) {
     u32 buf[12];
     s32 v34;
     func_00025670((VideoStateObj *)((s32)buf));
-    self->err = func_000261F8((s32)&self->items[self->idx], buf, a2);
+    self->err = func_000261F8((s32 *)&self->items[self->idx], (s32 *)buf, a2);
     if (self->err != 0) return 0;
     self->err = func_0002EBD0(&a1, &v34);
     if (self->err != 0) return 0;
@@ -2985,7 +2985,7 @@ extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32 a1, s32 a2, s32 a3, s32 *
     s32 v40 = a2;
     s32 v44;
     func_00025670((VideoStateObj *)(&sub));
-    s32 r = func_000261F8((s32)obj->arr18[obj->idx], &sub, a1);
+    s32 r = func_000261F8((s32 *)obj->arr18[obj->idx], (s32 *)&sub, a1);
     obj->err = r;
     if (r != 0) return r;
     r = func_0002EBD0(&v40, &v44);
@@ -3186,7 +3186,7 @@ extern "C" s32 func_000231D0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 id = a3;
     s32 type;
     func_00025670((VideoStateObj *)(buf));
-    s32 ret = func_000261F8((s32)&self->ch[self->idx], buf, a1);
+    s32 ret = func_000261F8((s32 *)&self->ch[self->idx], (s32 *)buf, a1);
     self->err = ret;
     if (ret != 0) return ret;
     ret = func_0002EBD0(&id, &type);
@@ -3430,7 +3430,7 @@ void func_00023700(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 void func_00023700(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
-    func_00026370((s32) (&arg0->tracks[arg0->trackIdx]), arg1, arg2);
+    func_00026370((s32 *) (&arg0->tracks[arg0->trackIdx]), arg1, arg2);
 }
 #endif
 
@@ -5355,9 +5355,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000261A0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000261F8(s32 a0_, void *a1_, s32 a2) {
-    s32 *a0 = (s32 *) a0_;
-    s32 *a1 = (s32 *) a1_;
+extern "C" s32 func_000261F8(s32 *a0, s32 *a1, s32 a2) {
     s32 r = func_00026114(a0, a2);
     if (r == 0) {
         return 6;
@@ -5415,12 +5413,11 @@ s32 func_000262F0(s32 a0, s32 a1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00026370(s32 a0, s32 key, s32 mode) {
-    s32 *self = (s32 *)a0;
+extern "C" s32 func_00026370(s32 *a0, s32 key, s32 mode) {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < func_000262E4(a0); i++) {
-        s32 *e = (s32 *)func_00025404((s32 **)(*self + 0x304), i);
+    for (i = 0; i < func_000262E4((s32)a0); i++) {
+        s32 *e = (s32 *)func_00025404((s32 **)(*a0 + 0x304), i);
         if (e[2] == key) {
             s32 f = e[5];
             s32 m = f & 0xFF00;
@@ -5485,7 +5482,7 @@ struct Obj2657C { u8 *p0; };
 extern "C" s32 func_0002657C(struct Obj2657C *obj, s32 a1, s32 a2, s32 a3, s32 a4) {
     void **out = (void **)a4;
     s32 cnt = 0;
-    if (a3 < 0 || a3 >= func_00026370((s32)obj, a1, a2)) return 6;
+    if (a3 < 0 || a3 >= func_00026370((s32 *)obj, a1, a2)) return 6;
     bool found = false;
     for (s32 i = 0; i < func_000262E4((s32)obj); i++) {
         Ent2657C *e = (Ent2657C *)func_00025404((s32 **)(obj->p0 + 0x304), i);

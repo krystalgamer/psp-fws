@@ -26,8 +26,7 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
         return;
     }
     func_0000CC40((SuStateObj *)(arg1->unk2C));
-    o = (void **)arg1->host;
-    page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0001FC30);
+        page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
         return;
     }
@@ -238,8 +237,7 @@ extern "C" void func_000085C4(void *o) {
     x = (u8 *)((SuListItem *)r)->entry;
     if (x == 0) return;
     func_00002988(o, (((SdSaveEntry *)x)->state ^ 3) != 0);
-    v = (void **)obj->host;
-    pg = ((SuHost *)v)->GetView24()->PageRoot(D_0001FD5C);
+        pg = obj->host->GetView24()->PageRoot(D_0001FD5C);
     if (pg != 0) {
         if (((SdSaveEntry *)x)->state == 3) {
             func_00003390(pg, o);
@@ -269,8 +267,8 @@ void func_000086F8(s32 a0, SuPageCtx *arg1) {
 
     func_0000CC40((SuStateObj *)((void *) x));
     if (a0 != 0) {
-        void **o = (void **)arg1->host;
-        s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot(D_0001FD5C);
+        SuHost *o = arg1->host;
+        s32 page = (s32) o->GetView24()->PageRoot(D_0001FD5C);
 
         if (page != 0) {
             func_0000D534((paf::PhWidget *)page, (SuPageCtx *)arg1, 0);
@@ -722,8 +720,9 @@ s32 func_000093CC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_000093F0(SuTable10 *self, s32 x, s32 n0)
+s32 SuTable10::Load(s32 x, s32 n0)
 {
+    SuTable10 *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
@@ -732,18 +731,18 @@ s32 func_000093F0(SuTable10 *self, s32 x, s32 n0)
         delete[] self->buf;
         self->buf = 0;
     }
-    n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
+    n = n0 > self->count ? self->count : n0;
     buf = new SuEntry34[n];
     self->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014398((u8 *) buf, n, x);
         if (ret >= 0) {
-            ((SuEntryTable *)self)->count = n;
+            self->count = n;
             self->items = self->buf;
             func_000093CC((s32) self, n);
-            ((SuEntryTable *)self)->ready = 1;
-            ret = ((SuEntryTable *)self)->count;
+            self->ready = 1;
+            ret = self->count;
         }
     }
     return ret;

@@ -61,8 +61,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC((s32)obj->host);
-    v = (void **)obj->host;
-    ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
+        obj->host->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
         paf::PhXmList *l = obj->list;
         l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
@@ -70,8 +69,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         paf::PhXmList *l = obj->list;
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
-    v = (void **)obj->host;
-    pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
+        pg = obj->host->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, obj, 0);
     }

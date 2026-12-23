@@ -228,7 +228,7 @@ extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     if (obj == NULL) {
         return 0;
     }
-    func_00016C28(obj);
+    func_00016C28((SuSfoData *)obj);
     if (func_0001C38C(&sfo) < 0) {
         goto fail;
     }
@@ -612,8 +612,9 @@ s32 func_00012E90(SuSfoWrap *self, u8 * buf) {
 }
 
 #if FW_VERSION == 100
-struct Obj12F9C { u32 m00, m04; s32 m08; };
-extern "C" s32 func_00012F9C(Obj12F9C *self, u32 idx, void *buf, s32 size) {
+struct Obj12F9C { u32 m00, m04; s32 m08; s32 Read(u32 idx, void *buf, s32 size); };
+s32 Obj12F9C::Read(u32 idx, void *buf, s32 size) {
+    Obj12F9C *self = this;
     s32 r;
     s32 key, a, b, len;
     if (__builtin_expect(idx >= 4, 0)) return 0x8008400D;

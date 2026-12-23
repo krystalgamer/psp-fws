@@ -27,7 +27,7 @@ void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
 
     temp_s0 = arg1[0x34C];
     arg0->sampleCount = (s32) ((arg1[0x18] << 0x18) | (arg1[0x19] << 0x10) | (arg1[0x1A] << 8) | arg1[0x1B]);
-    func_0002716C((s32) arg1, &sp0, (s32) ((u8 *)arg0 + 0x134));
+    func_0002716C((const u8 *) arg1, (s32 *)&sp0, (u8 *)arg0 + 0x134);
     arg0->flag = 0;
     arg0->codec = (u8)(u32)sp0;
     if (func_00024D50((s32) sp0) != 0) {

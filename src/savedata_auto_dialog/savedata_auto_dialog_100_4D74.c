@@ -387,8 +387,8 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
         func_0000BD60((SuStateObj *)(p), pos, 1);
         func_0000EF10((SuStateObj *)(p), (s32) a);
         s32 idx = -1;
-        if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-            idx = ((SuPageCtx *)o->owner)->list->curIndex;
+        if (o->owner->list->itemCount != 0) {
+            idx = o->owner->list->curIndex;
         }
         if (pos < idx) {
             ListPushFront5854(l, p);

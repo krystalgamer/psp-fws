@@ -106,6 +106,7 @@ struct Item1BD2C {
     s32 kind;
     u8 pad28[0x2C];
     Class_000250D0 *child;
+    Str_0000389C GetTag(s32 tag);
 };
 static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
     if (m == 0) {
@@ -115,7 +116,8 @@ static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
     PhMapIt it = PhMapFind((PhIntMap *)m, k);
     return (it != PhMapIt(0)) ? it.Value() : 0;
 }
-extern "C" Str_0000389C func_0001BD2C(Item1BD2C *self, s32 tag) {
+Str_0000389C Item1BD2C::GetTag(s32 tag) {
+    Item1BD2C *self = this;
     if (self->kind == 2 || self->kind == 3) {
         if (self->child != 0) {
             Class_000250D0 *exif = self->child;

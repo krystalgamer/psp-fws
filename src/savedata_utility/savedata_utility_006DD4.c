@@ -1600,7 +1600,7 @@ void func_0000B560(struct Unk_func_0000B560_0 *arg0) {
 s32 func_0000B580(Class_0001FC80 *o, s32 job)
 {
     if (func_000008C0((void *) o->owner) == 5) {
-        if (((Class_000250E0 *)((SuPageCtx *)o->owner)->table)->Get(o->unk10) == 0) {
+        if (((Class_000250E0 *)o->owner->table)->Get(o->unk10) == 0) {
             o->LoadTexture();
             func_0000B978((SuStateObj *)(o), 4);
             if (o->unk1C == 0) {
@@ -1653,7 +1653,7 @@ s32 func_00006E18(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
-    func_00012714((struct SdMgr12714 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
 #endif
@@ -2354,8 +2354,8 @@ s32 func_0000CBFC(Class_00025348 *o, s32 pos)
         func_00013458((SuStateObj *)(p), pos, 1);
         func_0000EB30((SuStateObj *)(p), a);
         s32 idx = -1;
-        if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-            idx = ((SuPageCtx *)o->owner)->list->curIndex;
+        if (o->owner->list->itemCount != 0) {
+            idx = o->owner->list->curIndex;
         }
         if (pos < idx) {
             ListPushFront(l, p);

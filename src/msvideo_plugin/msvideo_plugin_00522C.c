@@ -7194,8 +7194,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D6E0);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 extern "C" s32 func_0000D79C(paf::PhWidget *self, paf::PhEvent *ev) {
-    paf::PhHandler *obj = (paf::PhHandler *)self;
-    obj->HandleKeycodeEvent(ev);
+    self->HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
     if (t == 0x11) {
         u32 k = ev->unk8;
@@ -7206,8 +7205,8 @@ extern "C" s32 func_0000D79C(paf::PhWidget *self, paf::PhEvent *ev) {
         }
     } else if (t == 0x12) {
         u32 k = ev->unk8 & 0xFF;
-        if (k == 3) obj->KillTimerCB(0x100000A);
-        else if (k == 4) obj->KillTimerCB(0x1000009);
+        if (k == 3) self->KillTimerCB(0x100000A);
+        else if (k == 4) self->KillTimerCB(0x1000009);
     }
     return 1;
 }
@@ -7396,7 +7395,7 @@ struct Ctx_10814;
 struct Obj108D0;
 extern "C" {
 extern s32 D_00064080;
-void func_00010734(s32, void *, Q10734 *);
+void func_00010734(s32, paf::PhEvent *, Q10734 *);
 void func_000107A0(s32, E107A0 *, O107A0 *);
 void func_00010814(W_10814 *, s32, Ctx_10814 *);
 void func_000108D0(Obj108D0 *, s32, paf::PhHandler *);
@@ -7515,15 +7514,14 @@ Class_000628C0::~Class_000628C0() {
 struct Q10734 { u8 pad0[0x410]; s32 tab[0xE]; };
 extern "C" void func_000110C8(void *, s32, void *);
 
-extern "C" void func_00010734(s32 key, void *obj, Q10734 *t) {
-    paf::PhEvent *ev = (paf::PhEvent *)obj;
+extern "C" void func_00010734(s32 key, paf::PhEvent *ev, Q10734 *t) {
     if (((ev->unk8 >> 8) & 0x80) == 0) {
         if (t != 0) {
             s32 idx = -1;
             for (s32 i = 0; i < 0xE; i++) {
                 if (key == t->tab[i]) { idx = i; break; }
             }
-            if (idx >= 0) func_000110C8(t, idx, obj);
+            if (idx >= 0) func_000110C8(t, idx, ev);
         }
     }
 }

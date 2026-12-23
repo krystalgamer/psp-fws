@@ -1316,7 +1316,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4((void *) r, o->jobId);
-    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
 
@@ -1418,8 +1418,8 @@ s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c)
     func_0000BD60((SuStateObj *)(p), pos, 1);
     func_0000EF10((SuStateObj *)(p), b);
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
         func_00005CE8(&o->list, (void *const *) &p);
@@ -1435,6 +1435,7 @@ s32 func_0000F860(void) {
 
 #if FW_VERSION == 100
 struct Obj_F868 {
+    s32 Seek(s32 pos);
     virtual void v00();
     virtual void v04();
     virtual s32 v08(s32);
@@ -1459,7 +1460,8 @@ static inline void list_splice1_F868(VList *l, VList::iterator pos, VList &x, VL
     }
 }
 
-extern "C" s32 func_0000F868(Obj_F868 *self, s32 pos) {
+s32 Obj_F868::Seek(s32 pos) {
+    Obj_F868 *self = this;
     if (self->f3C == 0) {
         return 0;
     }
@@ -1650,8 +1652,8 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 {
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
     s32 first = ((SdJobView *) *it)->unk10;
@@ -1709,7 +1711,7 @@ void func_0000FFEC(VList *arg0) {
     temp_v0->prev = temp_v0;
 }
 
-void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
+void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -1719,7 +1721,7 @@ void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 

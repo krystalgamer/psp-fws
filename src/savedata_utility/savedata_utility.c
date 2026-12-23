@@ -3239,8 +3239,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
         return;
     }
     func_0000C860(arg1->unk2C);
-    o = (void **)arg1->host;
-    page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0002458C);
+        page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0002458C);
     if (page == 0) {
         return;
     }
@@ -3524,8 +3523,7 @@ extern "C" void func_00003DF0(SuPageCtx *obj) {
     x = (u8 *)((SuListItem *)r)->entry;
     if (x == 0) return;
     func_00004418(obj, (((SdSaveEntry *)x)->state ^ 3) != 0);
-    v = (void **)obj->host;
-    pg = ((SuHost *)v)->GetView24()->PageRoot(D_0001F5DC);
+        pg = obj->host->GetView24()->PageRoot(D_0001F5DC);
     if (pg != 0) {
         if (((SdSaveEntry *)x)->state == 3) {
             func_00004E20(pg, obj);
@@ -3638,8 +3636,8 @@ void func_00003F24(s32 a0, SuPageCtx *arg1) {
 
     func_0000C860((void *) x);
     if (a0 != 0) {
-        void **o = (void **)arg1->host;
-        s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot(D_0001F5DC);
+        SuHost *o = arg1->host;
+        s32 page = (s32) o->GetView24()->PageRoot(D_0001F5DC);
 
         if (page != 0) {
             func_0000D154((paf::PhWidget *)page, (SuPageCtx *)arg1, 0);
@@ -4116,9 +4114,9 @@ Class_0001F6D0::~Class_0001F6D0() {
 s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
     s32 ret = 0;
     if (self != 0 && self->unk51 == 0) {
-        void **o = (void **)self->host;
+        SuHost *o = self->host;
         paf::PhWidget *w = (paf::PhWidget *)self->list;
-        paf::View *view = (paf::View *) (void *)((SuHost *)o)->GetView24();
+        paf::View *view = o->GetView24();
         void *item = (void *)obj2->item;
         s32 kind = ((SuListItem *)item)->id;
         void *p = obj2;

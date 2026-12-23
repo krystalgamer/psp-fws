@@ -11,8 +11,7 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001FF00(s32 b0, s32 b1) {
-    VideoCoreEngine *a0 = (VideoCoreEngine *)b0; s32 *a1 = (s32 *)b1;
+extern "C" s32 func_0001FF00(VideoCoreEngine *a0, s32 *a1) {
     if (__builtin_expect(a1 != 0, 1)) {
         s32 *p = a0->unk768;
         *a1 = ((s32 (*)(s32 *))(*(s32 **)p)[2])(p);

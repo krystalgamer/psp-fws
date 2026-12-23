@@ -32,10 +32,7 @@ extern u8 D_0005D9A0[];
 s32 func_00024710(void);
 }
 
-extern "C" s32 func_0002716C(s32 hdr_, s32 outCodec_, s32 outBytes_) {
-    const u8 *hdr = (const u8 *) hdr_;
-    s32 *outCodec = (s32 *) outCodec_;
-    u8 *outBytes = (u8 *) outBytes_;
+extern "C" s32 func_0002716C(const u8 *hdr, s32 *outCodec, u8 *outBytes) {
     s32 isAtrac = func_00024710();
     s32 ret = 0x9625;
     s32 b = hdr[0x34C];
@@ -150,7 +147,7 @@ extern "C" s32 func_000273D4(const char *path, const u8 *hdr, u32 size) {
                         const char *fname = path + sce_paf_private_strlen((s32) path) - sce_paf_private_strlen((s32) "A3D00000.MSA");
                         sce_paf_private_sprintf(buf, "A3D%05X.MSA", trackNo);
                         if (func_000249E4(buf, fname) == 0) {
-                            s32 r = func_0002716C((s32) hdr, (s32) &outCodec, (s32) outBytes);
+                            s32 r = func_0002716C(hdr, &outCodec, outBytes);
                             if (r == 0) {
                                 u32 allZero = 1;
                                 if (isAtrac != 0) {

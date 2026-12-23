@@ -84,8 +84,10 @@ struct Su86FC {
     Su86FCSub *unk4;
     u8 pad8[0x10];
     u32 unk18;
+    s32 Run();
 };
-extern "C" s32 func_000086FC(Su86FC *self) {
+s32 Su86FC::Run() {
+    Su86FC *self = this;
     Su86FCSub *sub = self->unk4;
     if (sub == NULL) {
         func_0000B978((SuStateObj *)(self), 0x10);
@@ -414,8 +416,9 @@ s32 func_00008FEC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_00009010(SuTable10 *self, s32 x, s32 n0)
+s32 SuTable10::Load(s32 x, s32 n0)
 {
+    SuTable10 *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
@@ -424,18 +427,18 @@ s32 func_00009010(SuTable10 *self, s32 x, s32 n0)
         delete[] self->buf;
         self->buf = 0;
     }
-    n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
+    n = n0 > self->count ? self->count : n0;
     buf = new SuEntry34[n];
     self->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00013714((u8 *) buf, n, x);
         if (ret >= 0) {
-            ((SuEntryTable *)self)->count = n;
+            self->count = n;
             self->items = self->buf;
             func_00008FEC((s32) self, n);
-            ((SuEntryTable *)self)->ready = 1;
-            ret = ((SuEntryTable *)self)->count;
+            self->ready = 1;
+            ret = self->count;
         }
     }
     return ret;

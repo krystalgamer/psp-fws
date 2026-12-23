@@ -43,3 +43,9 @@ func_0001130C = _ZN4VStr6AssignEPKc;
 func_00000890 = _ZN4VStr6AssignEPKci;
 func_000190E0 = _ZN9VStrArray7ReserveEi;
 _ZN9VStrArray14ReserveAtLeastEi = func_0001717C;
+
+func_0000A0AC = _ZN9SuTable104LoadEii;
+func_00009838 = _ZN7Obj98383RunEv;
+func_00011044 = _ZN9Obj_110444FindERK10CStr_11044;
+func_00012868 = _ZN9Obj_128684SeekEi;
+func_00012F9C = _ZN8Obj12F9C4ReadEjPvi;

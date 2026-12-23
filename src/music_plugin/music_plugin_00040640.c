@@ -102,7 +102,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F860);
 
 #if FW_VERSION == 100
 extern "C" {
-s32 func_00041260(s32, s32);
+s32 func_00041260(char *, s32);
 s32 func_0004BD18(s32, s32, s32);
 s32 func_0004C958(void *, s32, s32 *);
 s32 func_0004C38C(void *, s32, s32 *);
@@ -126,7 +126,7 @@ extern "C" s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err) {
         return 0;
     }
     if (obj->f4180 < 0) {
-        if (!func_00041260((s32) obj, (s32) err)) {
+        if (!func_00041260((char *) obj, (s32) err)) {
             return 0;
         }
     }
@@ -168,7 +168,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040878);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00041260(s32, s32);
+extern "C" s32 func_00041260(char *, s32);
 extern "C" s32 func_0004BD18(s32, s32, s32);
 struct Obj_40B88 {
     u8 pad0[8];
@@ -182,7 +182,7 @@ extern "C" s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err) {
         return 0;
     }
     if (obj->f4180 < 0) {
-        if (!func_00041260((s32)obj, (s32)err)) return 0;
+        if (!func_00041260((char *)obj, (s32)err)) return 0;
     }
     if (!func_0004BD18((s32)obj->f40F0, obj->f4180, (s32)err)) {
         if (*err == 0x1008) *err = 0x1006;
@@ -215,7 +215,7 @@ extern "C" s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err) {
         return 0;
     }
     if (obj->f4180 < 0) {
-        if (!func_00041260((s32) obj, (s32) err)) {
+        if (!func_00041260((char *) obj, (s32) err)) {
             return 0;
         }
     }
@@ -277,7 +277,7 @@ extern "C" s32 func_00040F30(struct Self40F30 *obj, u32 *outVal, s32 *outErr) {
         return 0;
     }
     if (obj->fileSize < 0) {
-        if (func_00041260((s32) obj, (s32) outErr) == 0) {
+        if (func_00041260((char *) obj, (s32) outErr) == 0) {
             return 0;
         }
     }
@@ -316,7 +316,7 @@ extern "C" s32 func_000410C8(struct Self40F30 *obj, u32 *outVal, s32 *outErr) {
         return 0;
     }
     if (obj->fileSize < 0) {
-        if (func_00041260((s32) obj, (s32) outErr) == 0) {
+        if (func_00041260((char *) obj, (s32) outErr) == 0) {
             return 0;
         }
     }
@@ -352,26 +352,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_000410C8);
 extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
 extern "C" s32 func_00048E5C(s32, s32);
 
-extern "C" s32 func_00041260(s32 a0, s32 a1) {
-    char *self = (char *)a0;
+extern "C" s32 func_00041260(char *a0, s32 a1) {
     s32 offset = 0;
-    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 0xFF) {
-        if (!func_00049C90((s32)(self + 0x4084), 0, a1)) {
+    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 0xFF) {
+        if (!func_00049C90((s32)(a0 + 0x4084), 0, a1)) {
             return 0;
         }
     }
-    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 1) {
-        offset = func_0004B9F8(func_000499D4((s32)(self + 0x4084))) + 10;
+    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 1) {
+        offset = func_0004B9F8(func_000499D4((s32)(a0 + 0x4084))) + 10;
     }
-    if (*(s32 *)func_00048D58((s32)(self + 0x406C)) == 0xFF) {
-        if (!func_00048E5C((s32)(self + 0x406C), a1)) {
+    if (*(s32 *)func_00048D58((s32)(a0 + 0x406C)) == 0xFF) {
+        if (!func_00048E5C((s32)(a0 + 0x406C), a1)) {
             return 0;
         }
     }
-    if (*(s32 *)func_00048D58((s32)(self + 0x406C)) == 1) {
+    if (*(s32 *)func_00048D58((s32)(a0 + 0x406C)) == 1) {
         offset += 0x80;
     }
-    *(s32 *)(self + 0x4180) = func_0004D008((MusicIoBuf4000 *)(self + 8)) - offset;
+    *(s32 *)(a0 + 0x4180) = func_0004D008((MusicIoBuf4000 *)(a0 + 8)) - offset;
     return 1;
 }
 #else

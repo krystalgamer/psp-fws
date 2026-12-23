@@ -29,13 +29,15 @@ static inline void pushItem1AEE8(PArr_00018B30 *a, Class_00023FE0_v100 *v) {
 
 struct Dir1AEE8 : public Class_00024FA8 {
     PArr_00018B30 items; /* +0x3C */
+    void Scan();
 };
 
 static inline bool phStrEq(const Str_0000389C &a, const char *b) {
     return PhStrEq(a.buf, b);
 }
 
-extern "C" void func_0001AEE8(Dir1AEE8 *self) {
+void Dir1AEE8::Scan() {
+    Dir1AEE8 *self = this;
     PhIoDirent dent;
     PhIoStat st;
     u8 priv[0x110];
