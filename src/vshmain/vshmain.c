@@ -3029,9 +3029,8 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_14D4EAE6);
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void vsh::ContentInfo::SetOnplayFunc(void (*fn)(void *), void *arg) {
-    struct Unk_vsh_FA1DE461_0 *arg0 = (struct Unk_vsh_FA1DE461_0 *) this;
-    arg0->unk1C = (s32) fn;
-    arg0->unk20 = (s32) arg;
+    onplayFunc = fn;
+    onplayArg = arg;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000928C);
@@ -13011,7 +13010,7 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_1122D59B);
 void vsh_C7D1D06C(VshMainObj *arg0) {
     scePaf_D1447DB7(arg0->unk04);
     arg0->unk1C = 0;
-    func_00023B28(((u8 *)arg0) + 0x20);
+    func_00023B28((PmPageArray *)(((u8 *)arg0) + 0x20));
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", vsh_5EA86D1F);
@@ -13043,10 +13042,9 @@ void PageManager::Clear() {
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void PageManager::Clear() {
-    struct Unk_vsh_7ADF6A69_0 *arg0 = (struct Unk_vsh_7ADF6A69_0 *) this;
-    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
-    arg0->unk1C = 0;
-    func_00023B28((u8 *)arg0 + 0x20);
+    view->PageCloseAll();
+    unk1C = 0;
+    func_00023B28(&pages);
 }
 #endif
 
@@ -13079,8 +13077,7 @@ void func_00023AF4(PmPageArray *pages, s32 n) {
 
 // symbol: func_00023B28
 
-void func_00023B28(void *pages) {
-    PmPageArray *a = (PmPageArray *) pages;
+void func_00023B28(PmPageArray *a) {
     if (a->items != NULL) {
         if (a->count <= 0) {
             sce_paf_private_free2(a->items);

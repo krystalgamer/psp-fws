@@ -202,8 +202,7 @@ void func_00023AF4(PmPageArray *pages, s32 n) {
 
 // symbol: func_00023B28
 
-void func_00023B28(void *pages) {
-    PmPageArray *a = (PmPageArray *) pages;
+void func_00023B28(PmPageArray *a) {
     if (a->items != NULL) {
         if (a->count <= 0) {
             sce_paf_private_free2(a->items);
