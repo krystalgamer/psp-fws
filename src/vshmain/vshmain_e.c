@@ -140,32 +140,28 @@ s32 func_000139D0(void) {
         if (temp_s0 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
+            delete (paf::Module *) temp_s0;
         }
         temp_s0_2 = D_0001AA7C;
         D_0001AA70 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
+            delete (paf::Module *) temp_s0_2;
         }
         temp_s0_3 = D_0001AA78;
         D_0001AA7C = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
+            delete (paf::Module *) temp_s0_3;
         }
         temp_s0_4 = D_0001AA74;
         D_0001AA78 = 0;
         if (temp_s0_4 == 0) {
             D_0001AA74 = 0;
         } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
+            delete (paf::Module *) temp_s0_4;
             D_0001AA74 = 0;
         }
     }

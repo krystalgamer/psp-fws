@@ -293,7 +293,7 @@ extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPage
     void *r;
 
     idx = -1;
-    l = (Class_00020098Ex *)((SuPageCtx *)o)->pageMgr;
+    l = (Class_00020098Ex *)o->pageMgr;
     if (o->list->itemCount != 0) {
         idx = o->list->curIndex;
     }
@@ -1080,21 +1080,20 @@ s32 func_0000E870(void *o) {
             return ret;
         }
     }
-    func_0000E900((SuStateObj *)(o));
+    func_0000E900(obj);
     obj->state = 1;
     return 0;
 }
 
-void func_0000E900(SuStateObj *arg0) {
-    SdSaveParam *obj_2 = (SdSaveParam *)arg0;
+void func_0000E900(SdSaveEntry *arg0) {
     u8 buf[0x504];
 
     sce_paf_private_memset((M2C_UNK *) buf, 0, 0x504);
-    if (func_00009020(obj_2->unkA34, buf) != 0) {
-        arg0->unk10 = 2;
+    if (func_00009020(arg0->sfoHandle, buf) != 0) {
+        arg0->state = 2;
     }
-    obj_2->unkA30 = buf[0x500];
-    func_0000EA3C((SdSaveEntry *) arg0, buf);
+    arg0->unkA30 = buf[0x500];
+    func_0000EA3C(arg0, buf);
 }
 
 s32 func_0000E95C(void *o) {
@@ -1335,14 +1334,14 @@ s32 func_0000F198(SdPreviewLoader *o) {
 }
 
 Class_00020098::Class_00020098() : unk18(0) {
-    func_0000F678(this, 0, 0);
+    func_0000F678((SuJobCtx *)this, 0, 0);
     unk4 = -1;
 }
 
 Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     unk4 = -1;
     this->owner = owner;
-    func_0000F678(this, owner, arg2);
+    func_0000F678((SuJobCtx *)this, owner, arg2);
 }
 
 #if FW_VERSION == 100
@@ -1374,15 +1373,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D1Ev)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev);
 #endif
 
-void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
-    ((SuJobCtx *)arg0)->unk38 = arg1;
-    ((SuJobCtx *)arg0)->unk3C = arg2;
-    ((SuJobCtx *)arg0)->unk08 = 0;
-    func_0000FFEC((VList *)(arg0 + 0xC));
-    ((SuJobCtx *)arg0)->unk54 = -1;
-    ((SuJobCtx *)arg0)->unk44 = 0;
-    ((SuJobCtx *)arg0)->unk4C = 0;
-    ((SuJobCtx *)arg0)->unk40 = 0;
+void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->unk38 = arg1;
+    arg0->unk3C = arg2;
+    arg0->unk08 = 0;
+    func_0000FFEC((VList *)((u8 *)arg0 + 0xC));
+    arg0->unk54 = -1;
+    arg0->unk44 = 0;
+    arg0->unk4C = 0;
+    arg0->unk40 = 0;
 }
 
 struct M133N { M133N *prev; M133N *next; void **item; };

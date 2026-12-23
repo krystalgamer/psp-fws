@@ -1007,7 +1007,7 @@ s32 func_00009098(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_000090A4(s32 arg0);
 s32 func_00009328(void);
 s32 func_00009348(void);
-s32 *func_0000936C(void *arg0);
+s32 *func_0000936C(SceNetApctlEapolCtx *arg0);
 s32 func_0000939C(s32 arg0);
 s32 func_000093C0(SceNetApctlEapolCtx *arg0);
 s32 func_00009500(void);

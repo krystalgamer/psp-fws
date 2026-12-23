@@ -105,8 +105,7 @@ void func_0000E9F4(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
-void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0) {
-    VList *list = (VList *)arg0;
+void func_0000EA4C(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -139,8 +138,7 @@ void func_0000EAA8(Vec12 *arg0, const void * e) {
     arg0->count++;
 }
 
-s32 func_0000EB30(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000EB30(SuStateObj *obj) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
@@ -153,7 +151,7 @@ s32 func_0000EB30(s32 arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0000EE4C(arg0, temp_v0 - 0xA);
+        var_v0 = func_0000EE4C((s32) obj, temp_v0 - 0xA);
     }
     return var_v0;
 }
@@ -416,11 +414,11 @@ s32 func_0000CA3C(SuStateObj *arg0) {
     return (arg0->unk08 & 0x18) != 0;
 }
 
-s32 func_0000CA4C(void *arg0, s32 arg1) {
+s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
+    if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;

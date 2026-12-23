@@ -123,43 +123,43 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000000B8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_000004B0(void *arg0, void *arg1) {
+void func_000004B0(SceModLoadCtx *arg0, SceModParam *arg1) {
     if (arg1 != NULL) {
-        ((SceModLoadCtx *)arg0)->mpidtext = (s32) ((SceModParam *)arg1)->mpidtext;
-        ((SceModLoadCtx *)arg0)->mpiddata = (s32) ((SceModParam *)arg1)->mpiddata;
-        ((SceModLoadCtx *)arg0)->flags = (u8) ((SceModParam *)arg1)->flags;
-        ((SceModLoadCtx *)arg0)->position = (u8) ((SceModParam *)arg1)->position;
+        arg0->mpidtext = (s32) arg1->mpidtext;
+        arg0->mpiddata = (s32) arg1->mpiddata;
+        arg0->flags = (u8) arg1->flags;
+        arg0->position = (u8) arg1->position;
     } else {
-        ((SceModLoadCtx *)arg0)->position = 1U;
-        ((SceModLoadCtx *)arg0)->mpidtext = 0;
-        ((SceModLoadCtx *)arg0)->mpiddata = 0;
-        ((SceModLoadCtx *)arg0)->flags = 0U;
+        arg0->position = 1U;
+        arg0->mpidtext = 0;
+        arg0->mpiddata = 0;
+        arg0->flags = 0U;
     }
-    ((SceModLoadCtx *)arg0)->unk4C = 0;
-    ((SceModLoadCtx *)arg0)->unk50 = 0;
-    ((SceModLoadCtx *)arg0)->unk60 = 0;
-    ((SceModLoadCtx *)arg0)->unk3C = 0;
+    arg0->unk4C = 0;
+    arg0->unk50 = 0;
+    arg0->unk60 = 0;
+    arg0->unk3C = 0;
     func_00004BA4((s32) arg0);
 }
 #endif
 
 #if FW_VERSION == 201
-void func_000004B0(void *arg0, void *arg1) {
+void func_000004B0(SceModLoadCtx *arg0, SceModParam *arg1) {
     if (arg1 != NULL) {
-        ((SceModLoadCtx *)arg0)->mpidtext = (s32) ((SceModParam *)arg1)->mpidtext;
-        ((SceModLoadCtx *)arg0)->mpiddata = (s32) ((SceModParam *)arg1)->mpiddata;
-        ((SceModLoadCtx *)arg0)->flags = (u8) ((SceModParam *)arg1)->flags;
-        ((SceModLoadCtx *)arg0)->position = (u8) ((SceModParam *)arg1)->position;
+        arg0->mpidtext = (s32) arg1->mpidtext;
+        arg0->mpiddata = (s32) arg1->mpiddata;
+        arg0->flags = (u8) arg1->flags;
+        arg0->position = (u8) arg1->position;
     } else {
-        ((SceModLoadCtx *)arg0)->position = 1U;
-        ((SceModLoadCtx *)arg0)->mpidtext = 0;
-        ((SceModLoadCtx *)arg0)->mpiddata = 0;
-        ((SceModLoadCtx *)arg0)->flags = 0U;
+        arg0->position = 1U;
+        arg0->mpidtext = 0;
+        arg0->mpiddata = 0;
+        arg0->flags = 0U;
     }
-    ((SceModLoadCtx *)arg0)->unk48 = 0;
-    ((SceModLoadCtx *)arg0)->unk4C = 0;
-    ((SceModLoadCtx *)arg0)->unk5C = 0;
-    ((SceModLoadCtx *)arg0)->unk38 = 0;
+    arg0->unk48 = 0;
+    arg0->unk4C = 0;
+    arg0->unk5C = 0;
+    arg0->unk38 = 0;
     func_00004BA4((s32) arg0);
 }
 #endif

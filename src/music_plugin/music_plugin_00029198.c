@@ -3892,8 +3892,8 @@ s32 func_00031E1C(void) {
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
 Class_00062E20::Class_00062E20() {
-    ((MusicMainObj *)this)->unk04 = 0;
-    ((MusicMainObj *)this)->unk08 = 0;
+    this->unk04 = 0;
+    this->unk08 = 0;
 }
 #endif
 
@@ -4419,7 +4419,7 @@ s32 func_00035D8C(const char *arg0) {
 }
 
 Class_0005E738::Class_0005E738() {
-    ((MusicMainObj *)this)->unk28 = 0;
+    this->unk28 = 0;
 }
 
 Class_0005E738::~Class_0005E738() {

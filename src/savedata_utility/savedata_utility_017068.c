@@ -4,9 +4,7 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-void func_00017068(void *self) {
-    struct Unk_func_00012C0C_0 *arg0 = (struct Unk_func_00012C0C_0 *) self;
-    VList *list = (VList *)arg0;
+void func_00017068(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -110,7 +108,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 
 #if FW_VERSION == 100
 void func_0000FDD4(s32 a, s32 b, const char *page) {
-    func_00015A90((void *) a, b);
+    func_00015A90((s32 *) a, b);
     if (page != NULL) {
         func_00015BC8(a, (s32) page);
     }
@@ -122,8 +120,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
 #endif
 
 #if FW_VERSION < 271
-s32 func_0000FE18(SuStateObj *arg0) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+s32 func_0000FE18(Class_000202C8 *arg0) {
+    arg0->unk4->PageCloseAll();
     return 0;
 }
 
@@ -186,14 +184,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FF24);
 #endif
 
 #if FW_VERSION < 150 || (FW_VERSION >= 250 && FW_VERSION < 271)
-void func_0000FF24(SuStateObj *arg0) {
-    void *temp_s1;
+void func_0000FF24(Class_000202C8 *arg0) {
+    VStrArray *temp_s1;
 
-    temp_s1 = ((u8 *)arg0) + 0x20;
-    if (((SuStateObj *)temp_s1)->unk04 == 0) {
+    temp_s1 = &arg0->unk20;
+    if (temp_s1->count == 0) {
         arg0->unk1C = 0;
     } else {
-        ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+        arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
     func_000100F4((SuArrM *)((s32) temp_s1));
@@ -280,20 +278,20 @@ s32 func_000101AC(SuStateObj *arg0) {
     return arg0->unk1C;
 }
 
-void func_000101B4(SuStateObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_000101B4(Class_000202C8 *arg0, s32 arg1) {
+    arg0->unk4->PageOpen((char const*) (arg1), 0, 0);
 }
 
-void func_000101D8(SuStateObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageActivate((char const*) (arg1));
+void func_000101D8(Class_000202C8 *arg0, s32 arg1) {
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
-void func_000101F4(SuStateObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageClose((char const*) (arg1));
+void func_000101F4(Class_000202C8 *arg0, s32 arg1) {
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
-void func_00010210(SuStateObj *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) (arg1));
+void func_00010210(Class_000202C8 *arg0, s32 * arg1) {
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -391,25 +389,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011294);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_000124D0(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk4D = 0;
-    ((SuUtilFlags *)arg0)->unk4E = 0;
+s32 func_000124D0(SuUtilFlags *arg0) {
+    arg0->unk4D = 0;
+    arg0->unk4E = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION == 250
-s32 func_000124D0(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk4D = 0;
-    ((SuUtilFlags *)arg0)->unk4F = 0;
+s32 func_000124D0(SuUtilFlags *arg0) {
+    arg0->unk4D = 0;
+    arg0->unk4F = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_000124D0(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk51 = 0;
-    ((SuUtilFlags *)arg0)->unk53 = 0;
+s32 func_000124D0(SuUtilFlags *arg0) {
+    arg0->unk51 = 0;
+    arg0->unk53 = 0;
     return 1;
 }
 #endif
@@ -448,8 +446,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000175D0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00012504(void *arg0, s8 arg1) {
-    ((SuUtilFlag51_250 *)arg0)->unk51 = arg1;
+void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
+    arg0->unk51 = arg1;
 }
 #endif
 
@@ -461,8 +459,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000279C8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00018BC0(void *arg0) {
-    return ((SuUtil1C_271 *)arg0)->unk1C;
+s32 func_00018BC0(SuUtil1C_271 *arg0) {
+    return arg0->unk1C;
 }
 
 M2C_UNK *func_00018BC8(void) {
@@ -2106,10 +2104,10 @@ void func_00015B24(SuStateObj *arg0) {
     arg0->unk1C = 0;
 }
 
-void func_00015B44(SuStateObj *arg0) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+void func_00015B44(Class_000202C8 *arg0) {
+    arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_000100F4((SuArrM *)((s32) (((u8 *)arg0) + 0x20)));
+    func_000100F4((SuArrM *)((s32) (&arg0->unk20)));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015B7C);

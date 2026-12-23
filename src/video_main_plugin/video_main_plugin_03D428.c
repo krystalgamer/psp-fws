@@ -2426,7 +2426,7 @@ void func_0004C28C(VideoMainObj *obj, s32 arg1, s32 arg2) {
     func_0004C484();
 }
 #else
-void func_0004C28C(struct Unk_func_0004C28C_0 *arg0, s32 arg1, s32 arg2) {
+void func_0004C28C(VideoMainObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk534 = arg1;
     arg0->unk538 = arg2;
     func_0004C484();

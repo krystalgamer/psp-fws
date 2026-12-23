@@ -383,7 +383,7 @@ public:
 
 struct SuPageCtx {
     void *vptr;
-    void *unk04;
+    paf::View *unk04;
     s32 unk08;
     s32 unk0C;
     s32 unk10;

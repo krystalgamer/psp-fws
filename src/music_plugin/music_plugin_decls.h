@@ -851,6 +851,7 @@ public:
 /* vtable _ZTV14Class_0005FC88 is data (vptr = label - 8 + 8) */
 class Class_0005FC88 {
 public:
+    s32 unk4;
     Class_0005FC88();
     virtual ~Class_0005FC88();
 };
@@ -1769,6 +1770,9 @@ public:
 #if FW_VERSION == 100
     s32 unk80;
     SemaBox *unk84;
+#else
+    s32 unk04;
+    s32 unk08;
 #endif
     Class_00062E20();
     virtual ~Class_00062E20();
@@ -5479,7 +5483,7 @@ void func_0001F6D8(void);
 void func_0001F71C(s32 msg);
 void func_0001F754(s32 msg);
 s32 func_0001F7E8(s32 msg);
-void func_0001F820(void *arg0);
+void func_0001F820(MusicThreadCtrl *arg0);
 void func_0001F840(void);
 void func_0001F848(void);
 s32 func_0001F85C(s32);
@@ -5487,7 +5491,7 @@ void func_0001F8B4(s32 msg);
 s32 func_0001F910(MusicMainObj *arg0);
 s32 func_0001F918(MusicMainObj *arg0);
 s32 func_0001F92C(void);
-void func_0001F960(void *arg0);
+void func_0001F960(MusicThreadCtrl *arg0);
 void func_0001F988(void);
 s32 func_0001F99C(s32);
 void func_0001F9F8(s32 msg);
@@ -6195,7 +6199,7 @@ void func_00043CBC(MusicMainObj *arg0, s32 arg1);
 s32 func_00043CC4(MusicMainObj *arg0);
 s32 func_00043DC4(MusicMainObj *arg0);
 s32 func_00043DCC(MusicMainObj *arg0);
-s32 func_00043F38(void *arg0);
+s32 func_00043F38(MusicCommonObj *arg0);
 s32 func_00044620(s32);
 s32 func_00044694(s32);
 void func_000447F8(s32 arg0);
@@ -6237,9 +6241,9 @@ s32 func_0004681C(void *, const char *);
 #else
 s32 func_0004681C(void);
 #endif
-void func_0004699C(void *arg0, s32 arg1);
-s32 func_000469A4(void *arg0);
-s32 func_00046AA4(void *arg0);
+void func_0004699C(MusicDecCtx *arg0, s32 arg1);
+s32 func_000469A4(MusicDecCtx *arg0);
+s32 func_00046AA4(MusicDecCtx *arg0);
 s32 func_00046AAC(MusicMainObj *arg0);
 s32 func_000472B4(MusicMainObj *arg0, s32 arg1);
 void func_00047304(s32 arg0);
@@ -6357,7 +6361,7 @@ u32 func_0004B098(s32 arg0);
 s32 func_0004B0A4(s32 arg0);
 s32 func_0004B204(s32 arg0);
 s32 func_0004B640(s32 arg0, s32 *arg1);
-void func_0004B910(void *arg0);
+void func_0004B910(MusicFlags *arg0);
 void func_0004B918(void *arg0);
 void func_0004B920(void);
 void func_0004B928(s32 arg0);
@@ -6664,7 +6668,7 @@ void func_00055148(s32 arg0);
 s32 func_000555A0(s32);
 s32 func_000555E4(s32);
 s32 func_00055700(void);
-void func_000557FC(void *arg0);
+void func_000557FC(MusicPlayCtx *arg0);
 s32 func_000559A8(s32);
 s32 func_000559EC(s32);
 s32 func_00055B1C(void);

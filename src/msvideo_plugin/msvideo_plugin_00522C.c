@@ -2521,10 +2521,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008644);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000086E4(void *arg0);
+extern "C" s32 func_000086E4(VideoStateObj *obj);
 
-s32 func_000086E4(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+s32 func_000086E4(VideoStateObj *obj) {
     s32 temp_v0;
 
     vsh::Infobar_Close();

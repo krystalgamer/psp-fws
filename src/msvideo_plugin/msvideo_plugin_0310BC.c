@@ -319,12 +319,12 @@ extern "C" s32 func_000283D8(Obj283D8 *self, const char *str) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
 #endif
 
-s32 func_00028498(void *arg0, s32 arg1) {
+s32 func_00028498(MsvPafWorker *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = -1;
-    if (((MsvPafWorker *)arg0)->unkBase58 == 0) {
-        ((MsvPafWorker *)arg0)->unkBase58 = arg1;
+    if (arg0->unkBase58 == 0) {
+        arg0->unkBase58 = arg1;
         var_v1 = 0;
     }
     return var_v1;
@@ -353,8 +353,8 @@ extern "C" s32 func_000284B4(O284B4 *o, s32 a, s32 c) {
     return 0;
 }
 
-s32 func_0002852C(void *arg0) {
-    ((MsvWorker36C *)arg0)->unk391 = 0;
+s32 func_0002852C(MsvWorker36C *arg0) {
+    arg0->unk391 = 0;
     return 0;
 }
 

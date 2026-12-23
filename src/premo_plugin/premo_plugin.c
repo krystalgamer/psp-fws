@@ -1277,14 +1277,12 @@ void func_00001F34(PremoObj *arg0) {
 
     temp_s0 = arg0->unk68;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         arg0->unk68 = 0;
     }
     temp_s0_2 = arg0->unk6C;
     if (temp_s0_2 != 0) {
-        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-        operator delete((void *) (temp_s0_2));
+        delete (paf::Module *) temp_s0_2;
         arg0->unk6C = 0;
     }
 }
@@ -1456,14 +1454,12 @@ void func_000048EC(struct Unk_func_000048EC_0 *arg0) {
     }
     temp_s0 = arg0->unk108;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         arg0->unk108 = 0;
     }
     temp_s0_2 = arg0->unk104;
     if (temp_s0_2 != 0) {
-        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-        operator delete((void *) (temp_s0_2));
+        delete (paf::Module *) temp_s0_2;
         arg0->unk104 = 0;
     }
     func_00004CF8(arg0);
@@ -1487,14 +1483,12 @@ void func_0000499C(struct Unk_func_0000499C_0 *arg0) {
     }
     temp_s0 = arg0->unk108;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         arg0->unk108 = 0;
     }
     temp_s0_2 = arg0->unk104;
     if (temp_s0_2 != 0) {
-        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-        operator delete((void *) (temp_s0_2));
+        delete (paf::Module *) temp_s0_2;
         arg0->unk104 = 0;
     }
     func_00004CF8(arg0);
@@ -2409,14 +2403,12 @@ void func_00003988(struct Unk_func_00003988_0 *arg0) {
 
     temp_s0 = arg0->unk258;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         arg0->unk258 = 0;
     }
     temp_s0_2 = arg0->unk25C;
     if (temp_s0_2 != 0) {
-        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-        operator delete((void *) (temp_s0_2));
+        delete (paf::Module *) temp_s0_2;
         arg0->unk25C = 0;
     }
 }
@@ -2537,14 +2529,12 @@ void func_000048EC(struct Unk_func_000048EC_0 *arg0) {
     }
     temp_s0 = arg0->unk108;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         arg0->unk108 = 0;
     }
     temp_s0_2 = arg0->unk104;
     if (temp_s0_2 != 0) {
-        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-        operator delete((void *) (temp_s0_2));
+        delete (paf::Module *) temp_s0_2;
         arg0->unk104 = 0;
     }
     func_00004CF8(arg0);
@@ -2568,14 +2558,12 @@ void func_0000499C(struct Unk_func_0000499C_0 *arg0) {
     }
     temp_s0 = arg0->unk108;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         arg0->unk108 = 0;
     }
     temp_s0_2 = arg0->unk104;
     if (temp_s0_2 != 0) {
-        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-        operator delete((void *) (temp_s0_2));
+        delete (paf::Module *) temp_s0_2;
         arg0->unk104 = 0;
     }
     func_00004CF8(arg0);

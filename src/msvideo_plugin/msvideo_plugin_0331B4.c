@@ -232,8 +232,8 @@ s32 func_0002BEBC(VideoStateObj *arg0) {
     return func_0002DA90(arg0->unk98) == 1;
 }
 
-s32 func_0002BEE0(void *arg0) {
-    return func_0002A754((VideoStateObj *)(((VideoStateObj *)arg0)->unk98)) == 1;
+s32 func_0002BEE0(VideoStateObj *arg0) {
+    return func_0002A754((VideoStateObj *)(arg0->unk98)) == 1;
 }
 
 void func_00028E0C(s32 arg0) {
@@ -1659,20 +1659,20 @@ s32 func_0002D9FC(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 152
-s16 func_0002D940(void *arg0) {
-    return ((MsvSampleHdr *)arg0)->unk58;
+s16 func_0002D940(MsvSampleHdr *arg0) {
+    return arg0->unk58;
 }
 #endif
 
 #if FW_VERSION == 150
-s16 func_0002DA04_v150(void *arg0) {
-    return ((MsvSampleHdr *)arg0)->unk58;
+s16 func_0002DA04_v150(MsvSampleHdr *arg0) {
+    return arg0->unk58;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s16 func_0002DA0C(void *arg0) {
-    return ((MsvSampleHdr *)arg0)->unk56;
+s16 func_0002DA0C(MsvSampleHdr *arg0) {
+    return arg0->unk56;
 }
 #endif
 

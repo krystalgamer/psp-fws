@@ -56,7 +56,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
         break;
     case 6:
     case 7:
-        func_00013DD0((s32)((SuPageCtx *)arg1)->unk2C, page);
+        func_00013DD0((s32)arg1->unk2C, page);
         func_000142C4(3, 1);
         func_000039A8((s32) arg1);
         break;
@@ -249,7 +249,7 @@ void func_00003B24(void *self_, u32 mode) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3);
+extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001F5EC;
 struct ScopedVWStr {
     VWStr s;
@@ -284,7 +284,7 @@ run:
     }
     case 6:
     case 7: {
-        void *root = ((ViewHost *)((SuPageCtx *)((void *)arg0))->host)->GetView()->PageRoot(D_0001F5DC);
+        void *root = ((SuPageCtx *)((void *)arg0))->host->GetView24()->PageRoot(D_0001F5DC);
         if (root != NULL) {
             void **v1c = (void **)((SuPageCtx *)arg0)->host;
             s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001F5EC, -1);
@@ -485,7 +485,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000043C4);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F654);
 
 void func_00003F24(s32 a0, SuPageCtx *arg1) {
-    s32 x = (s32)((SuPageCtx *)arg1)->unk2C;
+    s32 x = (s32)arg1->unk2C;
 
     func_0000C860((void *) x);
     if (a0 != 0) {
@@ -540,12 +540,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003FF8);
 extern const u16 D_0001F604[];
 extern M2C_UNK D_0001F608;
 extern M2C_UNK D_00024784;
-extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg1;
-    Su0EA4 *o = (Su0EA4 *)arg1;
-    void *j = o->unk18;
+extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
+    void *j = arg1->jobMgr;
     func_00012714(j, arg2, 3);
-    if (o->unk51 != 0) {
+    if (arg1->unk51 != 0) {
         return;
     }
     if (arg0 != 0) {
@@ -557,7 +555,7 @@ extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
     sp.s.len = 0;
     sp.s.Assign(D_0001F604);
     if (arg3 == 1) {
-        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
+        paf::View *view = arg1->host->GetView24();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_00024784, -1);
         sp.s.Assign((const u16 *)txt);
     } else if (arg3 == 2) {
@@ -565,11 +563,11 @@ extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
             func_00002DA8((s32)arg1);
             goto cleanup;
         }
-        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
+        paf::View *view = arg1->host->GetView24();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001F608, -1);
         sp.s.Assign((const u16 *)txt);
     }
-    root = ((ViewHost *)obj_2->host)->GetView()->PageRoot(D_0001F5DC);
+    root = arg1->host->GetView24()->PageRoot(D_0001F5DC);
     if (root != NULL) {
         goto show_dlg;
     }
@@ -577,7 +575,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784(arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784((s32)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else

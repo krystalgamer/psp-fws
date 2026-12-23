@@ -570,8 +570,7 @@ void func_000182F8_v100(PhotoObj *obj) {
         if (temp_s1 == 0) {
             obj->unk50 = 0;
         } else {
-            ((paf::Image *) (temp_s1))->paf::Image::~Image();
-            operator delete((void *) (temp_s1));
+            delete (paf::Image *) temp_s1;
             obj->unk50 = 0;
         }
     }
@@ -2780,10 +2779,10 @@ s32 func_0001A738_v100(void **a, void **b) {
     Quad qa = func_0001A6C8(pa);
     Quad qb = func_0001A6C8(pb);
 
-    if (func_00018CFC(&qa, &qb) != 0) {
+    if (func_00018CFC((PhotoDateTime *)&qa, (PhotoDateTime *)&qb) != 0) {
         return -1;
     }
-    return func_00018CFC(&qb, &qa) != 0;
+    return func_00018CFC((PhotoDateTime *)&qb, (PhotoDateTime *)&qa) != 0;
 }
 
 Class_00024F30::~Class_00024F30() {

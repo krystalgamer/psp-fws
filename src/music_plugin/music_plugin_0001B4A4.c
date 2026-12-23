@@ -1162,8 +1162,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F8BC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F924);
 
-void func_0001F960(void *arg0) {
-    ((MusicThreadCtrl *)arg0)->unk05 = 0;
+void func_0001F960(MusicThreadCtrl *arg0) {
+    arg0->unk05 = 0;
     func_0001F99C((s32) arg0);
 }
 
@@ -1215,8 +1215,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F7E4);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
-void func_0001F820(void *arg0) {
-    ((MusicThreadCtrl *)arg0)->unk05 = 0;
+void func_0001F820(MusicThreadCtrl *arg0) {
+    arg0->unk05 = 0;
     func_0001F85C((s32) arg0);
 }
 

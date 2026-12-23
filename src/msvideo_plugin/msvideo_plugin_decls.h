@@ -104,7 +104,7 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
-    u8 unk0[0x20];
+    u8 unk0[8];
 };
 
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
@@ -126,6 +126,7 @@ public:
     u8 unk0[0x14];
     CMsgQue que;
     CMutex mutex;
+    u8 pad4C[0x18];
     s32 unk64;
 };
 
@@ -7360,8 +7361,8 @@ s32 func_000265A8(s32, s32);
 #else
 s32 func_000265A8(void);
 #endif
-s32 func_000266AC(void *arg0);
-s32 func_000266CC(void *arg0);
+s32 func_000266AC(MsvPafWorker *arg0);
+s32 func_000266CC(MsvPafWorker *arg0);
 #if FW_VERSION == 100
 s32 func_000266EC(void *arg0, void *arg1);
 #else
@@ -7405,8 +7406,8 @@ M2C_UNK func_0002834C(s32);
 s32 func_000283D4(struct Unk_func_000283D4_0 *arg0, s32 arg1);
 s32 func_00028438(struct Unk_func_00028438_0 *arg0, s32 arg1);
 s32 func_00028444(struct Unk_func_00028444_0 *arg0, s32 arg1);
-s32 func_00028498(void *arg0, s32 arg1);
-s32 func_0002852C(void *arg0);
+s32 func_00028498(MsvPafWorker *arg0, s32 arg1);
+s32 func_0002852C(MsvWorker36C *arg0);
 void func_00028538(s32 a, s32 b, s32 c);
 void func_00028678(void);
 s32 func_00028784(VideoStateObj *arg0);
@@ -7501,7 +7502,7 @@ s32 func_0002BBCC(MsvPoolPair *arg0);
 s32 func_0002BC78(VideoStateObj *arg0);
 s32 func_0002BE98(VideoStateObj *arg0);
 s32 func_0002BEBC(VideoStateObj *arg0);
-s32 func_0002BEE0(void *arg0);
+s32 func_0002BEE0(VideoStateObj *arg0);
 void func_0002BF20(s32 arg0);
 M2C_UNK func_0002BFD8(s32);
 M2C_UNK func_0002C0CC(s32);
@@ -7581,7 +7582,7 @@ void func_0002D6C8(s32 arg0);
 void func_0002D6E4(s32 arg0);
 void func_0002D700(s32 arg0);
 s32 func_0002D71C(void);
-s16 func_0002D940(void *arg0);
+s16 func_0002D940(MsvSampleHdr *arg0);
 #if FW_VERSION == 100
 s32 func_0002D964(s32 a0, s32 *a1, s32 *a2);
 #else
@@ -7593,8 +7594,8 @@ s32 func_0002D9EC(VideoStateObj *arg0);
 s32 func_0002D9F4(VideoStateObj *arg0);
 s32 func_0002D9FC(VideoStateObj *arg0);
 s32 func_0002DA04(s32, s32, s32);
-s16 func_0002DA04_v150(void *arg0);
-s16 func_0002DA0C(void *arg0);
+s16 func_0002DA04_v150(MsvSampleHdr *arg0);
+s16 func_0002DA0C(MsvSampleHdr *arg0);
 s32 func_0002DA34(s32);
 M2C_UNK func_0002DA58(s32);
 s32 func_0002DA90(s32);
@@ -7659,7 +7660,7 @@ M2C_UNK func_0002F2F4(s32);
 M2C_UNK func_0002F324(s32);
 s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_0002F954(void *arg0, s32 *arg1);
+s32 func_0002F954(MsvPafWorker *arg0, s32 *arg1);
 void func_0002F994(s32 arg0);
 void func_0002F9B0(s32 arg0);
 M2C_UNK func_0002FC30(s32);
@@ -7718,7 +7719,7 @@ s32 func_000336F8(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00033730(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00033750(s32 arg0);
 s32 func_00033768(VideoStateObj *arg0, s32 * arg1);
-s32 func_000337D0(void *arg0, s32 *arg1);
+s32 func_000337D0(MsvAtom21C *arg0, s32 *arg1);
 s32 func_000337FC(struct Unk_func_000337FC_0 *arg0);
 s32 func_00033820(struct Unk_func_00033820_0 *arg0);
 void func_00033970(struct Unk_func_00033970_0 *arg0);
@@ -8003,7 +8004,7 @@ s32 func_00040B88(s32, s32, s32 *, s32 *);
 s32 func_00040CD8(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00040D10(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00040D48(MsvTrackList *arg0, u32 arg1, s32 *arg2);
-s32 func_00040E30(s32 arg0, s32 arg1, s32 *arg2);
+s32 func_00040E30(MsvAtomTable *arg0, s32 arg1, s32 *arg2);
 s32 func_00040E54(struct Unk_func_00040E54_0 *arg0, s32 *arg1);
 s32 func_00040E70(struct Unk_func_00040E70_0 *arg0, s32 *arg1);
 s32 func_00040E8C(struct Unk_func_00040E8C_0 *arg0, s32 *arg1);
@@ -8343,7 +8344,7 @@ M2C_UNK func_0006BB70(void *, M2C_UNK, s32);
 void func_0006F750(struct Unk_func_0003FCE8_0 *arg0);
 M2C_UNK func_0006F814(s32 *);
 s32 *func_0006FB64(void *, u32);
-s32 func_0007089C(s32 arg0, s32 arg1, s32 *arg2);
+s32 func_0007089C(MsvAtomTable *arg0, s32 arg1, s32 *arg2);
 void func_0007137C(s32 arg0);
 s32 func_00073118(u8 arg0, s32 arg1);
 s32 func_00073538(s32, s32, s32);

@@ -1338,9 +1338,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024004);
 
 void func_00024208(void *ret, Quad a, Quad b) {
 #if FW_VERSION == 100
-    func_00024004(ret, b, func_00018CFC(&a, &b) ? -1 : 1);
+    func_00024004(ret, b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
 #else
-    func_00024004(ret, &b, func_00018CFC(&a, &b) ? -1 : 1);
+    func_00024004(ret, &b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
 #endif
 }
 

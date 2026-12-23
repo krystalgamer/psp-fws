@@ -38,26 +38,26 @@ INCLUDE_ASM("nonmatchings/mcore_02404C", func_0002490C);
 
 INCLUDE_ASM("nonmatchings/mcore_02404C", func_00024994);
 
-s32 func_00024A24(void *arg0, u32 arg1) {
+s32 func_00024A24(McoreBitTable *arg0, u32 arg1) {
     s32 var_v0;
     u32 temp_a1;
 
     temp_a1 = arg1 >> 5;
     var_v0 = 0;
-    if (temp_a1 < (u16) ((McoreBitTable *)arg0)->count) {
-        var_v0 = ((u32) ((McoreBitTable *)arg0)->words[temp_a1] >> (arg1 & 0x1F)) & 1;
+    if (temp_a1 < (u16) arg0->count) {
+        var_v0 = ((u32) arg0->words[temp_a1] >> (arg1 & 0x1F)) & 1;
     }
     return var_v0;
 }
 
-s32 func_00024A58(void *arg0, u32 arg1) {
+s32 func_00024A58(McoreBitTable *arg0, u32 arg1) {
     s32 var_v0;
     u32 temp_a1;
 
     temp_a1 = arg1 >> 2;
     var_v0 = 0;
-    if (temp_a1 < (u16) ((McoreBitTable *)arg0)->count) {
-        var_v0 = ((u32) ((McoreBitTable *)arg0)->words[temp_a1] >> ((arg1 & 3) * 8)) & 0xFF;
+    if (temp_a1 < (u16) arg0->count) {
+        var_v0 = ((u32) arg0->words[temp_a1] >> ((arg1 & 3) * 8)) & 0xFF;
     }
     return var_v0;
 }

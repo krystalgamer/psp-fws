@@ -5374,10 +5374,10 @@ s32 func_0004B670(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern "C" s32 func_0004B6A8(void *arg0, s32 a1, s32 a2);
 
-s32 func_0004B6A8(void *arg0, s32 a1, s32 a2) {
+s32 func_0004B6A8(MsvAtom21C *arg0, s32 a1, s32 a2) {
     s32 sp0;
-    if (arg0 == NULL || ((MsvAtom21C *)arg0)->unkD8 == 0) return -1;
-    s32 t = func_0005CFDC(((MsvAtom21C *)arg0)->unkEC, a1, a2, (s32) &sp0);
+    if (arg0 == NULL || arg0->unkD8 == 0) return -1;
+    s32 t = func_0005CFDC(arg0->unkEC, a1, a2, (s32) &sp0);
     if (t != 0) return -1;
     return sp0;
 }

@@ -270,7 +270,7 @@ struct Unk_func_000004C0_1 {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000004B0(SceModuleMgrParam *modParams, SceKernelLMOption *option);
 #else
-void func_000004B0(void *arg0, void *arg1);
+void func_000004B0(SceModLoadCtx *arg0, SceModParam *arg1);
 #endif
 
 extern char D_00004C90[];

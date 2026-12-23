@@ -97,11 +97,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000978C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00009804(void *arg0) {
+s32 func_00009804(SdSaveEntry *arg0) {
     s32 a = 0;
     s32 b = 0;
 
-    func_00013E84((SuStateObj *)(((SdSaveEntry *) arg0)->unkA38), &a, &b);
+    func_00013E84((SuStateObj *)(arg0->unkA38), &a, &b);
     return b & 1;
 }
 #endif
@@ -134,12 +134,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009838);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_0000B74C(void *arg0) {
+s32 func_0000B74C(SpSaveA40 *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x80103002;
-    temp_v0 = ((SpSaveA40 *)arg0)->unkA40;
+    temp_v0 = arg0->unkA40;
     if (temp_v0 != 0) {
         var_v1 = __builtin_allegrex_min(func_0000CB48(temp_v0), 0);
     }
@@ -281,13 +281,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D18C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D304);
 
-s32 func_0000D47C(void *arg0, u32 arg1) {
+s32 func_0000D47C(SuStateObj *arg0, u32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
-    temp_v1 = ((SuStateObj *)arg0)->unk0C;
+    temp_v1 = arg0->unk0C;
     var_a2 = 0;
-    if ((temp_v1 != 0) && ((u32) ((SuStateObj *)arg0)->unk04 >= arg1)) {
+    if ((temp_v1 != 0) && ((u32) arg0->unk04 >= arg1)) {
         var_a2 = temp_v1 + (arg1 * 0x68);
     }
     return var_a2;
@@ -366,8 +366,8 @@ void func_0000A798(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0000A7C8(void *arg0) {
-    return ((SpPage1C_271 *)arg0)->unk20;
+s32 func_0000A7C8(SpPage1C_271 *arg0) {
+    return arg0->unk20;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
@@ -1074,10 +1074,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AEF0);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000A708(void *arg0, s32 arg1) {
+s32 func_0000A708(SuEntryTable *arg0, s32 arg1) {
     u8 *p;
 
-    p = (u8 *)((SuEntryTable *)arg0)->unk14;
+    p = (u8 *)arg0->unk14;
     if (p == NULL) {
         return 0;
     }
@@ -1596,8 +1596,7 @@ Arr_0000E83C::Arr_0000E83C(const VAlloc_0000E83C &) : data(NULL), count(0), capa
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
-void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    SuVec *obj = (SuVec *)arg0;
+void func_0000E83C(SuVec *obj) {
     obj->data = 0;
     obj->count = 0;
     obj->capacity = 0;
@@ -1880,7 +1879,7 @@ void func_0000E28C(void *o, s32 x) {
     SuList l;
     SuList l2;
     ((void (*)(SuList *, SuList *)) func_0000E9B8)(&l, &l2);
-    func_0000EA4C((Unk_func_0000EA4C_0 *) &l);
+    func_0000EA4C((VList *) &l);
     *(s32 *) ((u8 *) o + 0x38) = 0;
     func_0000EAA8((Vec12 *)((u8 *) o + 8), &l);
     func_0000E9F4((void **) &l);
@@ -1888,7 +1887,7 @@ void func_0000E28C(void *o, s32 x) {
 
 #if FW_VERSION < 282
 void func_0000B9BC(s32 arg0) {
-    func_0000EB30(arg0 + 8);
+    func_0000EB30((SuStateObj *)(arg0 + 8));
 }
 #endif
 
@@ -1965,7 +1964,7 @@ s32 func_0000BC04(SuStateObj *arg0) {
 
 #if FW_VERSION >= 282
 void func_0000E2DC(s32 arg0) {
-    func_0000EB30(arg0 + 8);
+    func_0000EB30((SuStateObj *)(arg0 + 8));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E2F8);
@@ -2155,8 +2154,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E7C0);
 #endif
 
 #if FW_VERSION == 271
-void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    SuVec *obj = (SuVec *)arg0;
+void func_0000E83C(SuVec *obj) {
     obj->data = 0;
     obj->count = 0;
     obj->capacity = 0;
@@ -2164,10 +2162,10 @@ void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 282
-void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+void func_0000E83C(SuVec *obj) {
+    obj->data = 0;
+    obj->count = 0;
+    obj->capacity = 0;
 }
 #endif
 
@@ -2264,8 +2262,7 @@ void func_0000E9F4(void **arg0) {
 #endif
 
 #if FW_VERSION >= 102
-void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0) {
-    VList *list = (VList *)arg0;
+void func_0000EA4C(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -2289,8 +2286,7 @@ void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EAA8);
 
-s32 func_0000EB30(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000EB30(SuStateObj *obj) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
@@ -2303,7 +2299,7 @@ s32 func_0000EB30(s32 arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0000EE4C(arg0, temp_v0 - 0xA);
+        var_v0 = func_0000EE4C((s32) obj, temp_v0 - 0xA);
     }
     return var_v0;
 }
@@ -2588,11 +2584,11 @@ s32 func_0000CA3C(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000CA4C(void *arg0, s32 arg1) {
+s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
+    if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -3475,7 +3471,7 @@ void func_0000F644(SdSaveParam *arg0) {
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
         ((SpSaveA40 *)arg0)->unkA30 = 0;
-        ((SdSaveParam *)arg0)->unkA34 = 0;
+        arg0->unkA34 = 0;
         arg0->unkA38 = 0;
     }
 }

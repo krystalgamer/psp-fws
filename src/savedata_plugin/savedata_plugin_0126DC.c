@@ -38,8 +38,8 @@ extern "C" void func_000126DC(void *self, s32 arg1) {
     *(u8 *)(o + 0x4C) = 0;
 }
 
-void func_000103B8(void *arg0, s32 arg1) {
-    ((SpJob3C_271 *)arg0)->unk3C = arg1;
+void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {
+    arg0->unk3C = arg1;
 }
 
 s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
