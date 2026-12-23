@@ -989,7 +989,28 @@ void func_00001980(void) {
     sceKernelIsIntrContext();
 }
 
-INCLUDE_ASM("nonmatchings/mgr", func_0000199C);
+s32 func_0000199C(void) {
+    s32 ret;
+    func_00001980();
+    if (g_mgrIb2Ctrl.sema <= 0) {
+        ret = sceKernelCreateSema("SceMgrIb2Drv", 0, 1, 1, NULL);
+        if (ret < 0) {
+            goto end;
+        }
+        g_mgrIb2Ctrl.sema = ret;
+    }
+    if (g_mgrIb2Ctrl.evf <= 0) {
+        ret = sceKernelCreateEventFlag("SceMgrIb2Dev", 0x200, 0, NULL);
+        if (ret < 0) {
+            goto end;
+        }
+        g_mgrIb2Ctrl.evf = ret;
+    }
+    func_0000015C(func_00001AC8, &g_mgrIb2Ctrl);
+    return 0;
+end:
+    return ret;
+}
 
 void func_00001A44(void) {
     func_0000015C(0, 0);
