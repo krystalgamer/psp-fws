@@ -1584,12 +1584,12 @@ struct Obj04B24 {
     s32 unk0;
     s32 unk4;
     void **unk8;
+    s32 Method_4B24();
 };
-s32 func_00004B24(s32 a0) {
-    Obj04B24 *arg0 = (Obj04B24 *)a0;
+s32 Obj04B24::Method_4B24() {
     s32 st[2];
-    if (arg0->unk8 != 0) {
-        if (((s32 (*)(void *, s32 *))((void **)(*arg0->unk8))[0xF8 / 4])(arg0->unk8, st) == 0) {
+    if (unk8 != 0) {
+        if (((s32 (*)(void *, s32 *))((void **)(*unk8))[0xF8 / 4])(unk8, st) == 0) {
             if (st[0] == 0) {
                 switch (st[1]) {
                 case -3: return 3;

@@ -4394,6 +4394,10 @@ struct Sub108_498A4 {
     u32 f8;
     u32 fC;
     u32 f10;
+    u8 pad14[0x20];
+    u32 f34;
+    u32 f38;
+    u32 f3C;
 };
 
 struct Stbl498A4 {
@@ -5139,10 +5143,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A75C);
 #endif
 
 #if FW_VERSION == 100
-struct O4AB74 { u8 pad[0x3C]; u32 f3C; };
-
 s32 Stbl498A4::Method_4AB74(u32 idx, s32 a2, s32 a3) {
-    O4AB74 *o = (O4AB74 *) f108;
+    Sub108_498A4 *o = f108;
     s32 sp0, sp4;
     s32 r;
     if (o == 0) return 7;
@@ -5243,7 +5245,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AC04);
 
 #if FW_VERSION == 100
 s32 Stbl498A4::Method_4AF50(u32 idx, s32 a2, s32 a3) {
-    O4AB74 *o = (O4AB74 *) f108;
+    Sub108_498A4 *o = f108;
     s32 sp0, sp4;
     s32 r;
     if (o == 0) return 7;
@@ -5259,10 +5261,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
 #endif
 
 #if FW_VERSION == 100
-struct O4AFE0 { u8 pad[0x34]; u32 f34; };
-
 s32 Stbl498A4::Method_4AFE0(u32 idx, s32 a2, s32 a3) {
-    O4AFE0 *o = (O4AFE0 *) f108;
+    Sub108_498A4 *o = f108;
     u32 sp0;
     if (o == 0) return 7;
     if (idx < o->f34) return 0x2009;

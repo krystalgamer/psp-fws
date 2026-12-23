@@ -2630,12 +2630,12 @@ struct LList_40020 {
     u8 pad0[0x34];
     u32 count;
     LNode_40020 *head;
+    s32 *GetAt(u32 n);
 };
-s32 *func_00040020(void *a, u32 n) {
+s32 *LList_40020::GetAt(u32 n) {
     LNode_40020 *r = 0;
-    LList_40020 *l = (LList_40020 *)a;
-    if (n >= l->count) return 0;
-    LNode_40020 *p = l->head;
+    if (n >= count) return 0;
+    LNode_40020 *p = head;
     u32 i = 0;
     if (n != 0) {
         do {
