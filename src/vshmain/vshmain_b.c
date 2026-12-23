@@ -323,20 +323,20 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
 void *func_0000482C(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    VshPtrNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    VshPtrNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (VshPtrNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((VshPtrNode *)var_a0)->unk04;
+        temp_v0 = var_a0->unk04;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (VshPtrNode *)(temp_v0);
             do {
-                temp_v0_2 = ((VshPtrNode *)var_v1)->unk04;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->unk04;
+                var_a0 = (VshPtrNode *)(var_v1);
+                var_v1 = (VshPtrNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;

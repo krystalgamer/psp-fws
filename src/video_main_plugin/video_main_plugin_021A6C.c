@@ -213,10 +213,10 @@ void func_00022A04(s32 arg0) {
     s32 var_a1;
     s32 var_s1;
     void **temp_v0;
-    void *temp_s2;
+    VideoMainObj *temp_s2;
 
-    temp_s2 = arg0 + 0x20;
-    var_s1 = ((VideoMainObj *)temp_s2)->unk04 - 1;
+    temp_s2 = (VideoMainObj *)(arg0 + 0x20);
+    var_s1 = temp_s2->unk04 - 1;
     if (var_s1 >= 0) {
         var_a1 = var_s1;
         do {

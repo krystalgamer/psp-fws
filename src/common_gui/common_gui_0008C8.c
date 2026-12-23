@@ -344,12 +344,12 @@ void sceVshCommonGui_87B1CFE5(s32 *arg0) {
 
 s32 sceVshCommonGui_37296C55(void **arg0) {
     s32 var_v0;
-    void *temp_a0;
+    CgObj *temp_a0;
 
-    temp_a0 = *arg0;
+    temp_a0 = (CgObj *)(*arg0);
     var_v0 = 0;
     if (temp_a0 != NULL) {
-        var_v0 = (s32)((CgObj *)temp_a0)->widget84;
+        var_v0 = (s32)temp_a0->widget84;
     }
     return var_v0;
 }

@@ -224,12 +224,12 @@ VListIter VList::Insert(VListIter pos, void *const &value) {
 
 void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    VshListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((VshListNode *)temp_v1)->prev;
-    *temp_s0 = ((VshListNode *)temp_v1)->next;
-    ((VshListNode *)((VshListNode *)temp_v1)->next)->prev = temp_s0;
+    temp_v1 = (VshListNode *)(*arg2);
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    ((VshListNode *)temp_v1->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     ((VshList *)arg1)->count -= 1;

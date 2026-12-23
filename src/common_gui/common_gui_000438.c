@@ -38,13 +38,13 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000488);
 #if FW_VERSION >= 350
 void sceVshCommonGui_6F4C9FDB(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    CgIfaceOps *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (CgIfaceOps *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((CgIfaceOps *)temp_v0_2)->op6C();
+            temp_v0_2->op6C();
         }
     }
 }
@@ -83,13 +83,13 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh12BusyIcon_IncEv);
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void vsh::BusyIcon_Inc() {
     s32 temp_v0;
-    void *temp_v0_2;
+    CgIfaceOps *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (CgIfaceOps *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((CgIfaceOps *)temp_v0_2)->op50();
+            temp_v0_2->op50();
         }
     }
 }
@@ -117,13 +117,13 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh12BusyIcon_DecEv);
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void vsh::BusyIcon_Dec() {
     s32 temp_v0;
-    void *temp_v0_2;
+    CgIfaceOps *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (CgIfaceOps *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((CgIfaceOps *)temp_v0_2)->op54();
+            temp_v0_2->op54();
         }
     }
 }
@@ -401,11 +401,11 @@ void func_00003548(s32 *arg0, s32 arg1) {
 }
 
 void func_000008A8(void **arg0) {
-    void *temp_a0;
+    CgObj *temp_a0;
 
-    temp_a0 = *arg0;
+    temp_a0 = (CgObj *)(*arg0);
     if (temp_a0 != NULL) {
-        ((CgObj *)temp_a0)->unk4 = (s32) (((CgObj *)temp_a0)->unk4 + 1);
+        temp_a0->unk4 = (s32) (temp_a0->unk4 + 1);
     }
 }
 
@@ -577,11 +577,11 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_0000545C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000008A8(void **arg0) {
-    void *temp_a0;
+    CgObj *temp_a0;
 
-    temp_a0 = *arg0;
+    temp_a0 = (CgObj *)(*arg0);
     if (temp_a0 != NULL) {
-        ((CgObj *)temp_a0)->unk4 = (s32) (((CgObj *)temp_a0)->unk4 + 1);
+        temp_a0->unk4 = (s32) (temp_a0->unk4 + 1);
     }
 }
 #endif

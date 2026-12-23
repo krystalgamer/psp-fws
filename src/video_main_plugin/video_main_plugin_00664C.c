@@ -986,12 +986,12 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051068);
 
 s32 func_00011CC0(VideoMainObj *arg0) {
     s32 var_v0;
-    void *temp_v1;
+    VideoMainObj *temp_v1;
 
-    temp_v1 = (void *)arg0->unk0C;
+    temp_v1 = (VideoMainObj *)(arg0->unk0C);
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((VideoMainObj *)temp_v1)->unk08;
+        var_v0 = temp_v1->unk08;
     }
     return var_v0;
 }
@@ -1140,17 +1140,17 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013794);
 
 void func_000137D0(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    VideoMainObj *var_a0;
+    VideoMainObj *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = (void *)((VideoMainObj *)var_a0)->unk04;
+    var_a0 = (VideoMainObj *)(*arg0);
+    var_v0 = (VideoMainObj *)(var_a0->unk04);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (void *)((VideoMainObj *)var_v0)->unk04;
+            temp_s0 = (void *)var_v0->unk04;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (VideoMainObj *)(*arg0);
+            var_v0 = (VideoMainObj *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);
@@ -1505,12 +1505,12 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00014E90);
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0001523C);
 
 s32 func_00015338(VideoMainObj *arg0) {
-    void *temp_v1;
+    VideoMainObj *temp_v1;
 
     func_000001B8((s32) &func_00015CD8, arg0);
-    temp_v1 = (void *)arg0->unk20;
+    temp_v1 = (VideoMainObj *)(arg0->unk20);
     if (temp_v1 != NULL) {
-        arg0->unk30 = (s32) ((VideoMainObj *)temp_v1)->unk4D8;
+        arg0->unk30 = (s32) temp_v1->unk4D8;
     }
     arg0->unk20 = (s32)(NULL);
     arg0->unk2C = 0;
@@ -2411,17 +2411,17 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00020C3C);
 
 void func_00020C78(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    VideoMainObj *var_a0;
+    VideoMainObj *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = (void *)((VideoMainObj *)var_a0)->unk04;
+    var_a0 = (VideoMainObj *)(*arg0);
+    var_v0 = (VideoMainObj *)(var_a0->unk04);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (void *)((VideoMainObj *)var_v0)->unk04;
+            temp_s0 = (void *)var_v0->unk04;
             PSJSHeap::private_free((void*) (var_v0));
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (VideoMainObj *)(*arg0);
+            var_v0 = (VideoMainObj *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     PSJSHeap::private_free((void*) (var_a0));

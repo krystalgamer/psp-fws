@@ -1318,12 +1318,12 @@ void func_0000D5B0(Unk_D_0003089C *m) {
 
 u8 func_0000D5F4(void *arg0) {
     u8 var_v0;
-    void *temp_v1;
+    VshMainVer150 *temp_v1;
 
-    temp_v1 = ((VshMainVer150_70 *)arg0)->unk70;
+    temp_v1 = (VshMainVer150 *)(((VshMainVer150_70 *)arg0)->unk70);
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((VshMainVer150 *)temp_v1)->unk2C;
+        var_v0 = temp_v1->unk2C;
     }
     return var_v0;
 }
