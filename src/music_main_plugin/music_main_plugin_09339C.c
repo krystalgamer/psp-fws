@@ -283,7 +283,7 @@ Class_00098158::~Class_00098158() {
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008BBEC);
 
 Class_00098198::Class_00098198() : Class_00097D00((s32) &D_00098178) {
-    ((MusicMainObj *)this)->unk18 = 0;
+    this->unk18 = 0;
 }
 
 Class_00098198::~Class_00098198() {

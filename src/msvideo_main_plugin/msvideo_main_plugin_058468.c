@@ -1296,10 +1296,10 @@ void func_0006014C_v301(MsVideoMainObj *arg0) {
 
 #if FW_VERSION == 300
 Class_000B40C8::~Class_000B40C8() {
-    if (((MsVideoMainObj *) this)->unk08 != 0) {
+    if (this->unk08 != 0) {
         func_00060B44((s32) this);
     }
-    func_000611B4((MsVideoMainObj *)((s32) (((u8 *) this) + 0xC)));
+    func_000611B4((MsVideoMainObj *) this->unk0C);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060238_v300);
@@ -1315,17 +1315,17 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060DBC);
 
 #if FW_VERSION < 350
 Class_000B40E0::Class_000B40E0() {
-    func_00061220((s32) ((u8 *) this + 4));
-    func_000612DC(((MsVideoMainObj *)this)->unk04, 0);
+    func_00061220((s32) &this->unk4);
+    func_000612DC(this->unk4, 0);
 }
 
 Class_000B40E0::Class_000B40E0(s32 arg1) {
-    func_0006126C((s32*) ((u8 *) this + 4), arg1);
-    func_000612DC(((MsVideoMainObj *)this)->unk04, 0);
+    func_0006126C(&this->unk4, arg1);
+    func_000612DC(this->unk4, 0);
 }
 
 Class_000B40E0::~Class_000B40E0() {
-    func_000612B4(((MsVideoMainObj *)this)->unk04);
+    func_000612B4(this->unk4);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060FA4);

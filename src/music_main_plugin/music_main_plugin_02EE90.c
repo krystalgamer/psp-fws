@@ -3687,8 +3687,8 @@ void func_00041A2C(void **arg0) {
 
 #if FW_VERSION == 260
 Class_0009D960::Class_0009D960() {
-    ((MusicFlags *)this)->unk0C = 0;
-    ((MusicMainObj *)this)->unk10 = 0;
+    this->unk0C = 0;
+    this->unk10 = 0;
 }
 
 Class_0009D960::~Class_0009D960() {
@@ -4359,8 +4359,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000331B0);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003322C);
 
 Class_00092948::Class_00092948() {
-    ((MusicMainObj *)this)->unk04 = 0;
-    ((MusicMainObj *)this)->unk08 = 0;
+    this->unk04 = 0;
+    this->unk08 = 0;
 }
 
 Class_00092948::~Class_00092948() {
@@ -5010,7 +5010,7 @@ Class_000936E8_2::~Class_000936E8_2() {
 #if FW_VERSION == 260
 Class_000936E8::~Class_000936E8() {
     func_0003BB54((s32) this);
-    sceKernelDeleteSema(((MusicMainObj *)this)->unk8C);
+    sceKernelDeleteSema(this->unk8C);
 }
 #endif
 

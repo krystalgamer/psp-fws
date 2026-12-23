@@ -612,11 +612,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00041A58);
 
 Class_00056AD0::~Class_00056AD0() {
     func_0003DC80((s32) ((u8 *) this + 0x34));
-    ((LftvMwBuf *)this)->unk1C = &D_00056AA0;
+    this->unk1C = &D_00056AA0;
     _ZN14Class_00056AF0D2Ev((s32) ((u8 *) this + 0x1C));
     ((Class_00056BF0 *) ((s32) ((u8 *) this + 8)))->Class_00056BF0::~Class_00056BF0();
     ((LftvMwBuf *)this)->unk00.p = &D_00056878;
-    ((LftvMwBuf *)this)->unk04 = 0;
+    this->unk4 = 0;
 }
 
 s32 func_00041CEC(struct Unk_func_00041CEC_0 *arg0) {
@@ -673,14 +673,14 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00042110);
 
 #if FW_VERSION < 352
 Class_00056AF0::~Class_00056AF0() {
-    func_00045EA4(((LftvMwBuf *)this)->unk08, ((LftvMwBuf *)this)->unk10);
-    ((LftvMwBuf *)this)->unk08 = 0;
-    func_00045EA4(((LftvMwBuf *)this)->unk0C, ((LftvMwBuf *)this)->unk10);
+    func_00045EA4(this->unk08, this->unk10);
+    this->unk08 = 0;
+    func_00045EA4(this->unk0C, this->unk10);
     ((LftvMwBuf *)this)->unk00.p = &D_00056878;
-    ((LftvMwBuf *)this)->unk0C = 0;
-    ((LftvMwBuf *)this)->unk10 = 0;
-    ((LftvMwBuf *)this)->unk14 = 0;
-    ((LftvMwBuf *)this)->unk04 = 0;
+    this->unk0C = 0;
+    this->unk10 = 0;
+    this->unk14 = 0;
+    this->unk04 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D2Ev);
@@ -935,12 +935,12 @@ s32 func_000442A8(struct Unk_func_000442A8_0 *arg0) {
 }
 
 Class_00056BF0::Class_00056BF0(s32 arg1, s32 arg2, s32 arg3) {
-    ((LftvMwBuf *)this)->unk08 = 0;
-    ((LftvMwBuf *)this)->unk0C = 0;
-    ((LftvMwBuf *)this)->unk10 = 0;
-    ((LftvMwBuf *)this)->unk04 = 0;
+    this->unk08 = 0;
+    this->unk0C = 0;
+    this->unk10 = 0;
+    this->unk04 = 0;
     if (func_000441CC((s32) this, arg1, arg2, arg3) == 0) {
-        ((LftvMwBuf *)this)->unk04 = 1;
+        this->unk04 = 1;
     }
 }
 

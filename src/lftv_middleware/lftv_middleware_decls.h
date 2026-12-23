@@ -208,6 +208,7 @@ public:
 /* vtable _ZTV14Class_00056230 is data (vptr = label - 8 + 8) */
 class Class_00056230 : public Class_00056190 {
 public:
+    u32 unk4;
     Class_00056230();
     virtual ~Class_00056230();
 };
@@ -217,7 +218,6 @@ public:
 /* vtable _ZTV14Class_000561B8 is data (vptr = label - 8 + 8) */
 class Class_000561B8 : public Class_00056230 {
 public:
-    s32 unk4;
     u8 pad8[0x10];
     s32 unk18;
     s32 unk1C;
@@ -232,7 +232,8 @@ public:
 /* vtable _ZTV14Class_000561E0 is data (vptr = label - 8 + 8) */
 class Class_000561E0 : public Class_00056230 {
 public:
-    u32 unk4;
+    u8 pad08[0x10];
+    s32 unk18;
     Class_000561E0(s32 arg1, s32 arg2);
     virtual ~Class_000561E0();
 };
@@ -242,7 +243,8 @@ public:
 /* vtable _ZTV14Class_00056208 is data (vptr = label - 8 + 8) */
 class Class_00056208 : public Class_00056230 {
 public:
-    u32 unk4;
+    u8 pad08[0x10];
+    s32 unk18;
     Class_00056208(s32 arg1, s32 arg2);
     virtual ~Class_00056208();
 };
@@ -308,6 +310,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_00056628 {
 public:
+    s32 unk04;
+    s32 unk08;
     Class_00056628();
     virtual ~Class_00056628();
 };
@@ -333,7 +337,7 @@ public:
 /* vtable _ZTV14Class_00056460 is data (vptr = label - 8 + 8) */
 class Class_00056460 : public Class_00056628 {
 public:
-    u8 pad4[0xA8];
+    u8 padC[0xAC - sizeof(Class_00056628)];
     s32 unkAC;
     s32 unkB0;
     s32 unkB4;
@@ -431,6 +435,12 @@ public:
 /* vtable _ZTV14Class_00056AF0 is data (vptr = label - 8 + 8) */
 class Class_00056AF0 {
 public:
+    s8 unk04;
+    u8 pad05[3];
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
     virtual ~Class_00056AF0();
 };
 #endif
@@ -494,6 +504,11 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_00056BF0 {
 public:
+    s8 unk04;
+    u8 pad05[3];
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
     Class_00056BF0();
     Class_00056BF0(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_00056BF0();
@@ -594,6 +609,7 @@ public:
 /* vtable _ZTV14Class_00056EA0 is data (vptr = label - 8 + 8) */
 class Class_00056EA0 {
 public:
+    s32 unk04;
     virtual ~Class_00056EA0();
 };
 #endif
