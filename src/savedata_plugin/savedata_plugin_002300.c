@@ -48,25 +48,25 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     s32 item = ev->unkC;
     paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
     if (list->GetShowState((item << 16) | 0xC8) == 1) return;
-    host = (void **)((SuPageCtx *)D_00022EE0)->host;
+    host = (void **)D_00022EE0->host;
     paf::PhWidget *page = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot(D_00021B70);
     if (__builtin_expect(page == 0, 1)) return;
     func_00004670(page, (Obj4670 *)D_00022EE0, 2);
-    paf::PhXmList *xl = ((SuPageCtx *)D_00022EE0)->list;
+    paf::PhXmList *xl = D_00022EE0->list;
     xl->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     func_00001E10(0);
-    func_00011208((s32) ((SuPageCtx *)D_00022EE0)->host);
+    func_00011208((s32) D_00022EE0->host);
     switch (item) {
     case 0:
-        host = (void **)((SuPageCtx *)D_00022EE0)->host;
+        host = (void **)D_00022EE0->host;
         ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B8C, 0);
         break;
     case 1:
-        host = (void **)((SuPageCtx *)D_00022EE0)->host;
+        host = (void **)D_00022EE0->host;
         ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B8C, 1);
         break;
     case 2:
-        host = (void **)((SuPageCtx *)D_00022EE0)->host;
+        host = (void **)D_00022EE0->host;
         ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B80, 0);
         break;
     }
@@ -89,7 +89,7 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
     s32 item = ev->unkC;
     u8 work[0x10];
     s32 lang = paf::Framework::Instance()->unk90;
-    s32 res = ((SdHost2554 *) ((SuPageCtx *)D_00022EE0)->host)->GetResource();
+    s32 res = ((SdHost2554 *) D_00022EE0->host)->GetResource();
     s32 child;
     const u16 *str;
     s32 len;
@@ -104,8 +104,8 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
         ((Str_000020C4 *) &sp)->~Str_000020C4();
     }
     if (item != 0) return;
-    Class_000227B8Ex *tbl = (Class_000227B8Ex *) ((SuPageCtx *)D_00022EE0)->pageMgr;
-    void *e = func_00012CB4(tbl, ((SuPageCtx *)D_00022EE0)->list->GetFocus());
+    Class_000227B8Ex *tbl = (Class_000227B8Ex *) D_00022EE0->pageMgr;
+    void *e = func_00012CB4(tbl, D_00022EE0->list->GetFocus());
     SdSaveParam *sub = (SdSaveParam *) ((SuListItem *)(e))->entry;
     if (sub == 0) return;
     if (sub->unk10 == 2) list->SetShowState((item << 16) | 0xC8, 1);
@@ -191,7 +191,7 @@ extern "C" void func_00003934(paf::PhWidget *w) {
 }
 
 extern "C" void func_000039E4(s32 a, s32 b) {
-    SuPageCtx *d = (SuPageCtx *) D_00022EE0;
+    SuPageCtx *d = D_00022EE0;
     s32 m;
     func_000139B8((SuStateObj *)(d), a, d);
     func_00001E10(0);
@@ -211,7 +211,7 @@ extern "C" void func_00003A80(s32 a, paf::PhEvent *ev) {
     s32 m;
     if ((ev->unk8 >> 8) & 0x80) return;
     func_00010104(3, 0);
-    d = (SuPageCtx *) D_00022EE0;
+    d = D_00022EE0;
     m = d->host->mode30;
     switch (m) {
     case 0:
@@ -228,7 +228,7 @@ extern "C" void func_000062DC(s32, s32, void *);
 
 extern "C" void func_00003B70(s32 arg0, s32 arg1) {
     func_00010104(3, 1);
-    switch (((SuPageCtx *) D_00022EE0)->host->mode30) {
+    switch (D_00022EE0->host->mode30) {
     case 1:
         func_0000882C(arg0, arg1, D_00022EE0);
         break;

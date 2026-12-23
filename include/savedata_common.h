@@ -284,9 +284,13 @@ typedef struct SuLinkedNode {
 } SuLinkedNode;
 
 typedef struct SuDialogFlag {
-    u8 pad0[0x10];
+    u8 pad0[4];
+    u8 unk04;
+    u8 pad05[0xB];
     u8 unk10;
-    u8 pad11[0xF];
+    u8 pad11[0xB];
+    u8 unk1C;
+    u8 pad1D[3];
     s32 unk20;
     u8 pad24[5];
     u8 unk29;
@@ -408,6 +412,7 @@ public:
     virtual void vslot07();
     virtual paf::View *GetView20(); /* +0x20 */
     virtual paf::View *GetView24(); /* +0x24 */
+    virtual paf::View *GetView28(); /* +0x28 */
     u8 pad04[0x2C];
     s32 mode30;
 };
@@ -419,7 +424,8 @@ struct SuListPage {
     virtual void v8();
     virtual void vC();
     virtual void v10(paf::PhWidget *w);
-    u8 pad4[0x34];
+    s32 unk04;
+    u8 pad08[0x30];
     SuPageCtx *ctx;
     u8 pad3C[0x1C];
     SuStateObj *unk58;

@@ -13,7 +13,7 @@ extern "C" {
 
 extern "C" s32 func_000063BC(void *a0, SuStateObj *obj, s32 code) {
     if (code == (s32) 0x80101003) {
-        switch (((u32 (*)(void)) func_00006608)()) {
+        switch ((u32) func_00006608()) {
         case 3:
             D_00021CAC++;
             break;
@@ -42,7 +42,7 @@ extern "C" s32 func_000063BC(void *a0, SuStateObj *obj, s32 code) {
             break;
         }
     } else if (code == (s32) 0x80101004) {
-        u32 st = ((u32 (*)(void)) func_00006608)();
+        u32 st = (u32) func_00006608();
         if (st == 5) {
         } else if (st < 6) {
         } else if (st == 8) {
