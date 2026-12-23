@@ -593,7 +593,49 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00015794);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000159D8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct ImageAttr_891B7F7F {
+    paf::ImageExtent extent;
+    u8 pad08[0x30];
+    s32 fmt;
+    s32 mip;
+    u8 pad40[0x08];
+    u16 alignX;
+    u16 alignY;
+};
+
+s32 paf::Image::ClearEdgeAlpha() {
+    ImageAttr_891B7F7F *info = (ImageAttr_891B7F7F *)&extent;
+    paf::ImageExtent d2;
+    paf::ImageExtent d = info->extent;
+    d2 = d;
+    s32 w = d2.w;
+    s32 h = d2.h;
+    s32 rowBytes = w * 4;
+    s32 stride = (rowBytes + info->alignX - 1) / info->alignX;
+    s32 ret = 0;
+    if (w < 0 || h < 0) {
+    } else if (info->fmt == 3 && info->mip == 1) {
+        paf::Image::ImageBuffer buf = ToBuffer(true);
+        u8 *p = (u8 *)buf.a;
+        s32 x;
+        for (x = 0; x < w; x++) {
+            p[x * 4 + 3] = 0;
+        }
+        p += stride;
+        for (s32 y = 1; y < h - 1; y++) {
+            p[3] = 0;
+            p[w * 4 - 1] = 0;
+            p += stride;
+        }
+        for (x = 0; x < w; x++) {
+            p[x * 4 + 3] = 0;
+        }
+        ret = 1;
+    }
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", scePaf_891B7F7F);
 #endif
 

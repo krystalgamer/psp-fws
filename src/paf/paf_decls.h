@@ -1004,6 +1004,7 @@ public:
     int Load(bool);
     ImageBuffer ToBuffer(bool);
     ImageBuffer ToCLUTBuffer(bool);
+    s32 ClearEdgeAlpha();
 #endif
 #if FW_VERSION == 100
     static Image *OpenGIM(void*, unsigned int);
