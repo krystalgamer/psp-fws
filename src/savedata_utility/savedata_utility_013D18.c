@@ -290,9 +290,8 @@ extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
 #endif
 
-void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
+void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj)
 {
-    SuPageCtx *obj = (SuPageCtx *)o;
     s32 idx;
     Class_00025348 *l;
     void *r;
@@ -305,7 +304,7 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10((SuStateObj *)(r)) != 0
         && func_0000BA10((SuStateObj *)(((SuJobCtx *)obj->pageMgr)->unk50)) != 0) {
-        func_0000CC04(w, (SuCC04Obj *)o);
+        func_0000CC04(w, (SuCC04Obj *)obj);
         w->KillTimerCB(0xCA);
     }
 }
@@ -385,7 +384,7 @@ struct PhTextCC04 {
 extern "C" {
 extern const float D_0001FB7C;
 extern M2C_UNK D_0001FA84[];
-void func_0000D088(paf::PhWidget *, paf::PhTimer *, int, void *);
+void func_0000D088(paf::PhWidget *, paf::PhTimer *, int, SuPageCtx *);
 }
 
 namespace vsh {
@@ -479,8 +478,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 #endif
 
-void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     s32 r;
     SuWidget *c;
     SuKeyTable *tb = obj->keyTable;
@@ -498,7 +496,7 @@ void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_0000D154(w, (SuPageCtx *)o, 1);
+    func_0000D154(w, obj, 1);
     w->KillTimerCB(0xC9);
 }
 
