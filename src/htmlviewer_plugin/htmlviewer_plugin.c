@@ -106,107 +106,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000010C_v260);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000018C);
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 282
-void func_0000020C(HvThreadObj *arg0) {
-    paf::Cond *temp_s1;
-
-    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
-    arg0->vtable = &D_000063C0;
-    sceKernelWaitSema(arg0->semaId, 1, NULL);
-    arg0->stopping = 1;
-    temp_s1->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->semaId, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    temp_s1->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->semaId);
-    _ZN3paf6ThreadD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION == 260
-void func_0000020C(HvThreadObj *arg0) {
-    paf::Cond *temp_s1;
-
-    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
-    arg0->vtable = &D_00005C40_v260;
-    sceKernelWaitSema(arg0->semaId, 1, NULL);
-    arg0->stopping = 1;
-    temp_s1->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->semaId, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    temp_s1->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->semaId);
-    _ZN3paf6ThreadD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION >= 270 && FW_VERSION < 282
-void func_00000290(HvThreadObj *arg0) {
-    paf::Cond *temp_s1;
-
-    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
-    arg0->vtable = &D_000063C0;
-    sceKernelWaitSema(arg0->semaId, 1, NULL);
-    arg0->stopping = 1;
-    temp_s1->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->semaId, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    temp_s1->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->semaId);
-    _ZN3paf6ThreadD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION == 260
-void func_00000290(HvThreadObj *arg0) {
-    paf::Cond *temp_s1;
-
-    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
-    arg0->vtable = &D_00005C40_v260;
-    sceKernelWaitSema(arg0->semaId, 1, NULL);
-    arg0->stopping = 1;
-    temp_s1->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->semaId, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    temp_s1->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->semaId);
-    _ZN3paf6ThreadD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION >= 270 && FW_VERSION < 282
-void func_00000314(HvThreadObj *arg0) {
-    paf::Cond *temp_s1;
-
-    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
-    arg0->vtable = &D_000063C0;
-    sceKernelWaitSema(arg0->semaId, 1, NULL);
-    arg0->stopping = 1;
-    temp_s1->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->semaId, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    temp_s1->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->semaId);
-    _ZN3paf6ThreadD2Ev(arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION == 260
-void func_00000314(HvThreadObj *arg0) {
-    paf::Cond *temp_s1;
-
-    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
-    arg0->vtable = &D_00005C40_v260;
-    sceKernelWaitSema(arg0->semaId, 1, NULL);
-    arg0->stopping = 1;
-    temp_s1->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->semaId, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    temp_s1->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->semaId);
-    _ZN3paf6ThreadD2Ev(arg0);
-    operator delete((void *) (arg0));
+#if FW_VERSION >= 260 && FW_VERSION < 282
+HvThread::~HvThread() {
+    sceKernelWaitSema(sema.id, 1, NULL);
+    stopping = 1;
+    cond.Notify();
+    sceKernelSignalSema(sema.id, 1);
+    Join();
 }
 #endif
 
@@ -346,50 +252,12 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000140);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000001F4);
 
-void func_00000274(struct Unk_func_00000274_0 *arg0) {
-    s32 temp_s1;
-
-    temp_s1 = (u8 *)arg0 + 0x14;
-    arg0->unk0 = &D_00007200;
-    sceKernelWaitSema(arg0->unk10, 1, NULL);
-    arg0->unkC = 1;
-    ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->unk10, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk10);
-    _ZN3paf6ThreadD2Ev(arg0);
-}
-
-void func_000002F8(struct Unk_func_000002F8_0 *arg0) {
-    s32 temp_s1;
-
-    temp_s1 = (u8 *)arg0 + 0x14;
-    arg0->unk0 = &D_00007200;
-    sceKernelWaitSema(arg0->unk10, 1, NULL);
-    arg0->unkC = 1;
-    ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->unk10, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk10);
-    _ZN3paf6ThreadD2Ev(arg0);
-}
-
-void func_0000037C(struct Unk_func_0000037C_0 *arg0) {
-    s32 temp_s1;
-
-    temp_s1 = (u8 *)arg0 + 0x14;
-    arg0->unk0 = &D_00007200;
-    sceKernelWaitSema(arg0->unk10, 1, NULL);
-    arg0->unkC = 1;
-    ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(arg0->unk10, 1);
-    ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk10);
-    _ZN3paf6ThreadD2Ev(arg0);
-    operator delete((void *) (arg0));
+HvThread::~HvThread() {
+    sceKernelWaitSema(sema.id, 1, NULL);
+    stopping = 1;
+    cond.Notify();
+    sceKernelSignalSema(sema.id, 1);
+    Join();
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000408);

@@ -263,8 +263,7 @@ s32 func_0001DFEC(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001E000(s32 arg0_) {
-    u8 *arg0 = (u8 *)arg0_;
+extern "C" s32 func_0001E000(u8 *arg0) {
     s32 res = 0;
     u8 i = 0;
     for (i = 0; i < 4; i++) {
@@ -273,8 +272,7 @@ extern "C" s32 func_0001E000(s32 arg0_) {
     return res;
 }
 
-extern "C" s32 func_0001E064(s32 arg0_) {
-    u8 *arg0 = (u8 *)arg0_;
+extern "C" s32 func_0001E064(u8 *arg0) {
     s32 res = 0;
     u8 i = 0;
     for (i = 0; i < 3; i++) {
@@ -283,8 +281,7 @@ extern "C" s32 func_0001E064(s32 arg0_) {
     return res;
 }
 
-extern "C" s32 func_0001E0C8(s32 arg0_) {
-    u8 *arg0 = (u8 *)arg0_;
+extern "C" s32 func_0001E0C8(u8 *arg0) {
     s32 res = 0;
     u8 i = 0;
     for (i = 0; i < 2; i++) {

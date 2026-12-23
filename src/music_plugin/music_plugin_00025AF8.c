@@ -53,7 +53,7 @@ extern "C" s32 func_00025B28(u32 *outId) {
                 ret = 0x9616;
             }
         }
-        func_0002A6A8((s32) buf, &D_0005D7E0, 0x349);
+        func_0002A6A8((void *)((s32) buf), &D_0005D7E0, 0x349);
     }
     return ret;
 }
@@ -95,7 +95,7 @@ extern "C" s32 func_00025CC8(s32 arg0, u32 *arg1, s32 *outAuth) {
                 }
             }
         }
-        func_0002A6A8((s32) buf, &D_0005D7E0, 0x399);
+        func_0002A6A8((void *)((s32) buf), &D_0005D7E0, 0x399);
     }
     return ret;
 }

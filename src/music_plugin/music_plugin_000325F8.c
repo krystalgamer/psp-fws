@@ -430,7 +430,7 @@ extern "C" s32 func_00033488(Self33488 *self) {
             func_0001AEFC(&self->arr5C, it.p);
         }
     }
-    func_0001AC18((s32)self);
+    func_0001AC18((struct Self1AA9C *)self);
     func_0001ADC4((s32)&tmp);
     return 0;
 }

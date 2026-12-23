@@ -367,7 +367,7 @@ s32 func_0002E79C(void) {
         s32 a0, a4;
         if (func_00026B20(8, &a0, &a4) == 0) {
             state = func_0002488C(a4, D_0005E0FC);
-            if (func_0002A6A8(a4, &D_0005E0B8, 0x5B) != 0) {
+            if (func_0002A6A8((void *)(a4), &D_0005E0B8, 0x5B) != 0) {
                 func_00024D58(&D_0005E0B8, 0x5C, "ms_au_cr_access_main", D_0005E0D4);
             }
         } else {
@@ -408,7 +408,7 @@ extern "C" s32 func_0002E8D4(void) {
 
 s32 func_0002E934(s32 arg0) {
     func_0002E968();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -420,14 +420,14 @@ s32 func_0002E970(MusicMainObj *arg0) {
     s32 temp_s1;
 
     temp_s1 = func_0002F3D4(arg0->unk24, arg0->unk2C, arg0->unk30);
-    func_0002A6A8(arg0->unk28, &D_0005E0B8, 0xD4);
-    func_00026A6C((s32) arg0, (-(temp_s1 == 0) & 0xFFFF69F7) + 0x9609);
+    func_0002A6A8((void *)(arg0->unk28), &D_0005E0B8, 0xD4);
+    func_00026A6C((struct Obj26A6C *)((s32) arg0), (-(temp_s1 == 0) & 0xFFFF69F7) + 0x9609);
     func_00022308(temp_s1);
     return 0;
 }
 
 s32 func_0002E9F0(s32 arg0) {
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 4;
 }
 
@@ -456,7 +456,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EA10);
 #endif
 
 extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
-M2C_UNK func_0002A6A8(s32, M2C_UNK *, M2C_UNK);     /* extern */
 extern M2C_UNK D_0005E11C;
 
 extern "C" s32 func_0002EA88(MusicMainObj *arg0) {
@@ -468,7 +467,7 @@ extern "C" s32 func_0002EA88(MusicMainObj *arg0) {
     if (arg0->unk70 == 0) {
         temp_v0 = arg0->unk6C;
         if (temp_v0 != 0) {
-            func_0002A6A8(temp_v0, &D_0005E11C, 0x90);
+            func_0002A6A8((void *)(temp_v0), &D_0005E11C, 0x90);
             arg0->unk6C = 0;
         }
     } else {
@@ -758,7 +757,7 @@ extern s32 D_00062EC0;
 extern "C" s32 func_0002F19C(void) {
     func_000208E8(D_00061834, -1);
     if (D_00062EC0 != 0) {
-        func_0002A6A8(D_00062EC0, &D_0005E14C, 0x66);
+        func_0002A6A8((void *)(D_00062EC0), &D_0005E14C, 0x66);
         D_00062EC0 = 0;
     }
     D_00062F1C = 0;
@@ -884,7 +883,7 @@ extern "C" s32 func_0002F550(s32 arg0) {
         func_00027134(0x961B);
         if (func_00026B20(2, &tmp0, &msg) == 0) {
             st = func_0002488C(msg, D_0005E27C);
-            if (func_0002A6A8(msg, (M2C_UNK *) D_0005E18C, 0x66) != 0) {
+            if (func_0002A6A8((void *)(msg), (M2C_UNK *) D_0005E18C, 0x66) != 0) {
                 func_00024D58((void *) D_0005E18C, 0x67, "ms_au_code_main", D_0005E1A8);
             }
         } else {
@@ -973,7 +972,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F680);
 
 s32 func_0002F8D0(s32 arg0) {
     func_0002F904();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -1015,7 +1014,7 @@ s32 func_0002F9C0(void) {
         s32 a0, a4;
         if (func_00026B20(4, &a0, &a4) == 0) {
             state = func_0002488C(a4, D_0005E2F8);
-            if (func_0002A6A8(a4, (M2C_UNK *) D_0005E2B4, 0x50) != 0) {
+            if (func_0002A6A8((void *)(a4), (M2C_UNK *) D_0005E2B4, 0x50) != 0) {
                 func_00024D58(D_0005E2B4, 0x51, "ms_au_ms_access_main", D_0005E2D0);
             }
         } else {
@@ -1036,7 +1035,7 @@ s32 func_0002FAD8(void) {
 
 extern "C" s32 func_0002FAF8(s32 arg0) {
     if (((MusicReadReq *)arg0)->unk18 == 1) {
-        func_00026A6C(arg0, 0);
+        func_00026A6C((struct Obj26A6C *)(arg0), 0);
     }
     return 0;
 }
@@ -1064,7 +1063,7 @@ extern "C" s32 func_0002FB30(void) {
 
 s32 func_0002FB90(s32 arg0) {
     func_0002FBC4();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -1099,7 +1098,7 @@ extern "C" s32 func_0002FBCC(s32 arg0) {
         do {
             if (func_00026B20((((Ctx2FBCC *)&D_00062F20)->eof == 0) ? 0x104 : 4, &msg0, &msg1) == 0) {
                 r = func_0002488C(msg1, D_0005E380);
-                if (func_0002A6A8(msg1, &D_0005E328, 0x70) != 0) {
+                if (func_0002A6A8((void *)(msg1), &D_0005E328, 0x70) != 0) {
                     func_00024D58(&D_0005E328, 0x72, "ms_au_read_main", D_0005E340);
                 }
             } else {
@@ -1133,7 +1132,7 @@ extern "C" s32 func_0002FCE0(MusicMainObj *obj) {
         M2C_VFIELD(&D_00062F20, s32, 0x10C) = obj->unk30;
         M2C_VFIELD(&D_00062F20, s32, 0x110) = obj->unk34;
     }
-    func_00026A6C((s32) obj, 0);
+    func_00026A6C((struct Obj26A6C *)((s32) obj), 0);
     if (r != 0) {
         if (func_0002A5E4(&p, 0x44, &D_0005E328, 0xA7) != 0) {
             func_00024D58(&D_0005E328, 0xA9, "amf_read_start", "A_MSM08");
@@ -1215,19 +1214,19 @@ s32 func_0002FF3C(MusicMainObj *arg0) {
     if (M2C_VFIELD(&D_00062F20, u8, 0x100) != 0) {
         M2C_VFIELD(&D_00062F20, u8, 0x100) = 0U;
     }
-    func_00026A6C((s32) arg0, 0);
+    func_00026A6C((struct Obj26A6C *)((s32) arg0), 0);
     return 0;
 }
 
 s32 func_0002FFB4(s32 arg0) {
     func_00021E34(1);
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 2;
 }
 
 extern "C" s32 func_0002FFEC(s32 arg0) {
     func_0002FBC4();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 

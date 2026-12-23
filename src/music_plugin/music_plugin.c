@@ -1276,7 +1276,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000011D8);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_000058D8(s32 *arg0) {
-    func_00017104(D_00061E34, *arg0);
+    func_00017104(D_00061E34, (struct Obj17104 *)*arg0);
 }
 #endif
 
@@ -1789,7 +1789,7 @@ void func_00011130(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = func_0001C970(D_00061E1C) == 0;
-    func_0001C918(D_00061E1C, temp_s0);
+    func_0001C918((MusicMainObj *)D_00061E1C, temp_s0);
     func_00011228(temp_s0);
 }
 
@@ -2879,7 +2879,7 @@ s32 func_0001689C(s32 arg0, s32 arg1) {
         temp_v0 = ((s32 (*)(s32))((MusicPluginVt *)(*(void **)(arg1)))->fn08)(arg1);
         var_v1 = 0;
         if (temp_v0 != 0) {
-            var_v1 = func_000164F0(arg0, temp_v0);
+            var_v1 = func_000164F0(arg0, (struct Node34 *)temp_v0);
         }
         var_v0 = var_v1;
     }
@@ -2897,7 +2897,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00004AFC);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00016CEC(s32 arg0, s32 arg1) {
-    return func_000168F8(arg0, arg1, 0x80040A06);
+    return func_000168F8((struct Self168F8 *)arg0, (struct Obj168F8 *)arg1, 0x80040A06);
 }
 #endif
 
@@ -3929,8 +3929,8 @@ u32 func_0001AA60(MusicMainObj *arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_0001AA6C(s32 arg0) {
-    func_0001AA9C(arg0);
-    func_0001AC18(arg0);
+    func_0001AA9C((struct Self1AA9C *)arg0);
+    func_0001AC18((struct Self1AA9C *)arg0);
     return 0;
 }
 

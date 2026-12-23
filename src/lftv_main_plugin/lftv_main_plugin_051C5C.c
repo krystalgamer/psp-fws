@@ -5,11 +5,6 @@
 
 #if FW_VERSION >= 282
 Class_0005DAA0::~Class_0005DAA0() {
-    this->unk2C = &D_0005DAD0;
-    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) &this->unk2C);
-    this->unk14 = &D_0005DAD0;
-    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) &this->unk14);
-    func_00051884((s32) ((u8 *)this + 4));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_051C5C", func_00051D34);

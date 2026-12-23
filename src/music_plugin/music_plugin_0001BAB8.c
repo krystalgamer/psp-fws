@@ -31,7 +31,7 @@ extern "C" void func_0001BB04(char *arg0, s32 arg1) {
     D_00061FD0 = 0;
     D_00061FD4 = 0;
     func_0001D6A8(arg0, 0);
-    func_0001C918((s32)arg0, 1);
+    func_0001C918((MusicMainObj *)arg0, 1);
 }
 
 extern "C" void func_0001BB90(char *arg0, s32 arg1) {
@@ -49,7 +49,7 @@ extern "C" void func_0001BB90(char *arg0, s32 arg1) {
     D_00061FD0 = 0;
     D_00061FD4 = 0;
     func_0001D6A8(arg0, 0);
-    func_0001C918((s32)arg0, 1);
+    func_0001C918((MusicMainObj *)arg0, 1);
 }
 
 Class_0005D078::~Class_0005D078() {

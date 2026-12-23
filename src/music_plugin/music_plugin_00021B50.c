@@ -38,7 +38,7 @@ extern "C" s32 func_00021BC8(void) {
             D_000620A8[i].unk0 = ptr;
         } else {
             for (s8 j = 0; j <= i; j++) {
-                if (func_0002A6A8(D_000620A8[j].unk0, &D_0005D33C, 0x59) != 0) {
+                if (func_0002A6A8((void *)(D_000620A8[j].unk0), &D_0005D33C, 0x59) != 0) {
                     func_00024D58(&D_0005D33C, 0x5A, "ms_au_buf_reserve", (const char *) &D_0005D354);
                 }
                 D_000620A8[j].unk0 = 0;
@@ -63,7 +63,7 @@ extern "C" s32 func_00021D3C(void) {
     func_000208E8(D_00061830, -1);
     MusicPair_000620A8 *arr = D_000620A8;
     for (s32 i = 0; i < 5; i++) {
-        if (func_0002A6A8(arr[i].unk0, &D_0005D33C, 0x84) != 0) {
+        if (func_0002A6A8((void *)(arr[i].unk0), &D_0005D33C, 0x84) != 0) {
             func_00024D58(&D_0005D33C, 0x85, "ms_au_buf_release", "A_BUF03");
         }
         arr[i].unk0 = 0;

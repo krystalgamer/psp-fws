@@ -16,7 +16,7 @@ extern "C" s32 func_000383D8(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
         D_00063070.unkC = D_00063070.unk8;
         r = 0;
     }
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return 0;
 }
 #endif

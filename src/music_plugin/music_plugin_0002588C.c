@@ -83,7 +83,7 @@ extern "C" s32 func_000258F0(u32 id) {
             }
         }
     }
-    func_0002A6A8((s32)buf, &D_0005D7E0, 0x2EF);
+    func_0002A6A8((void *)((s32)buf), &D_0005D7E0, 0x2EF);
     return ret;
 }
 #endif

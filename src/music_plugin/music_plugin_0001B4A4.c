@@ -270,14 +270,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C1A0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-s32 func_0001C370(void *arg0) {
+s32 func_0001C370(struct Obj1C1A0 *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
     temp_v0 = ((MusicVer201 *)arg0)->unk08;
     if (temp_v0 != 0) {
-        var_v1 = func_000164F0(((MusicMainObj *)arg0)->unk04, temp_v0);
+        var_v1 = func_000164F0(((MusicMainObj *)arg0)->unk04, (struct Node34 *)temp_v0);
     }
     return var_v1;
 }
@@ -555,8 +555,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C8B8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C918(s32 arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_0001C918(MusicMainObj *obj, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -567,7 +566,7 @@ s32 func_0001C918(s32 arg0, s32 arg1) {
         var_v1 = temp_v0 | 8;
     }
     obj->unk10 = var_v1;
-    func_0001C7C4(arg0, func_0001C7B4(arg0));
+    func_0001C7C4((s32)obj, func_0001C7B4((s32)obj));
     return 0;
 }
 #endif

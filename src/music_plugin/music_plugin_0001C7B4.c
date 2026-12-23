@@ -43,7 +43,7 @@ extern "C" s32 func_0001C7C4(s32 self_i, s32 mode_i) {
     u32 mode = (u32)mode_i;
     func_0001C8B8(self, (mode >> 1) & 1);
     self->flags = mode | (self->flags & 8);
-    s32 x = func_0001C370(self);
+    s32 x = func_0001C370((struct Obj1C1A0 *)self);
     s32 y = func_0001CBE0(self, x);
     s32 v = 1;
     switch (mode) {

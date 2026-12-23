@@ -12,7 +12,7 @@ extern "C" s32 func_00022480(void) {
         FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + i * 0x138);
         func_000208E8(e->sema, -1);
         if (e->page != 0) {
-            if (func_0002A6A8((s32)e->page, (M2C_UNK *)D_0005D458, 0x86) != 0) {
+            if (func_0002A6A8((void *)((s32)e->page), (M2C_UNK *)D_0005D458, 0x86) != 0) {
                 func_00024D58(D_0005D458, 0x88, "ms_au_file_all_clear", "A_FILE01");
             }
         }

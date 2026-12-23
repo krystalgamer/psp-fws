@@ -378,12 +378,12 @@ extern "C" s32 func_00027924(Msg27924 *arg0) {
         if (((s32 (*)(u8, s32)) func_0002F3AC)(((State27924 *) &D_00062BF4)->unk12C, 0) < 0) {
             func_00024D58(D_0005D9C8, 0x161, "ms_au_play_main", D_0005D9F8);
         }
-        func_00026A6C((s32) arg0, err);
+        func_00026A6C((struct Obj26A6C *)((s32) arg0), err);
         if (ret == 0) {
             do {
                 if (func_00026B20(0x202, &cmd, &msg) == 0) {
                     ret = func_0002488C((s32) msg, D_0005DB94);
-                    if (func_0002A6A8((s32) msg, (M2C_UNK *) D_0005D9C8, 0x174) != 0) {
+                    if (func_0002A6A8((void *)((s32) msg), (M2C_UNK *) D_0005D9C8, 0x174) != 0) {
                         func_00024D58(D_0005D9C8, 0x175, "ms_au_play_main", D_0005D9E0);
                     }
                 } else {
@@ -393,7 +393,7 @@ extern "C" s32 func_00027924(Msg27924 *arg0) {
         }
         func_00029C78();
     } else {
-        func_00026A6C((s32) arg0, err);
+        func_00026A6C((struct Obj26A6C *)((s32) arg0), err);
         ret = 3;
         func_00024D58(D_0005D9C8, 0x187, "ms_au_play_main", D_0005DA20);
     }
@@ -409,7 +409,7 @@ s32 func_00027B58(s32 arg0) {
     func_000288E4(0, &D_00062BF4);
     func_0002E724();
     func_0002F904();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -475,7 +475,7 @@ extern "C" s32 func_00027F5C(void) {
         }
         if (func_00026CC4(2, &a, &b) == 0) {
             r = func_0002488C(b, D_0005DB94);
-            if (func_0002A6A8(b, (M2C_UNK *) D_0005D9C8, 0x2EC) != 0) {
+            if (func_0002A6A8((void *)(b), (M2C_UNK *) D_0005D9C8, 0x2EC) != 0) {
                 func_00024D58(D_0005D9C8, 0x2EE, "acf_play_exec", "A_PLAY05");
             }
         }
@@ -518,7 +518,7 @@ extern "C" s32 func_00028108(Req28108 *req) {
                     func_000266B4(p->unk138);
                     p->flags.h &= ~4;
                 }
-                func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x32A);
+                func_0002A6A8((void *)((s32) p), (M2C_UNK *) D_0005D9C8, 0x32A);
             }
             if (D_000617C8.flag != 0xFF) {
                 func_00021E7C(0, D_000617C8.flag);
@@ -537,7 +537,7 @@ extern "C" s32 func_00028108(Req28108 *req) {
             func_00029690(ST28108);
         }
     }
-    func_00026A6C((s32) req, err);
+    func_00026A6C((struct Obj26A6C *)((s32) req), err);
     return 0;
 }
 #undef ST28108
@@ -564,7 +564,7 @@ extern "C" s32 func_000282CC(s32 arg0) {
             func_000266B4(p->unk138);
             p->flags.h &= ~4;
         }
-        func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x378);
+        func_0002A6A8((void *)((s32) p), (M2C_UNK *) D_0005D9C8, 0x378);
     }
     if (D_000617C8.flag != 0xFF) {
         func_00021E7C(0, D_000617C8.flag);
@@ -579,7 +579,7 @@ extern "C" s32 func_000282CC(s32 arg0) {
     func_0002ED6C();
     func_000288E4(0, st);
     func_0002E724();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 2;
 }
 #else

@@ -8,7 +8,7 @@
 #if FW_VERSION == 100
 s32 func_000375A8(s32 arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, func_000396B4(arg2, 1));
+    func_00038F5C((s32 *)(arg3), func_000396B4(arg2, 1));
     arg3->unk2C = 0;
     return 0;
 }
@@ -21,14 +21,14 @@ s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
-    func_00038F5C(arg3, temp_a1);
+    func_00038F5C((s32 *)(arg3), temp_a1);
     return 0;
 }
 
 extern "C" s32 func_0003764C(MusicMainObj *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
     D_00063070.unk8 = arg0->unk10;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     ((MusicMainObj *)arg3)->unk2C = 0;
     return 0;
 }
@@ -44,7 +44,7 @@ extern "C" s32 func_00037690(MusicMainObj *arg0, s32 arg1, s32 *arg2, s32 arg3) 
         w = D_00063070.unkC;
     }
     p->unk8 = w;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     ((MusicMainObj *)arg3)->unk2C = 0;
     return 0;
 }
@@ -57,7 +57,7 @@ s32 func_000376FC(MusicMainObj *arg0, s32 arg1, s32 * arg2, M2C_UNK arg3) {
     if (temp_v0 == 0) {
         D_000630C8 = 2;
     }
-    func_00038F5C(arg3, temp_v0);
+    func_00038F5C((s32 *)(arg3), temp_v0);
     return temp_v0;
 }
 
@@ -67,7 +67,7 @@ extern "C" s32 func_00037760(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     if (r == 0) {
         M2C_VFIELD(&D_00063070, s32, 0x58) = 2;
     }
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return r;
 }
 
@@ -79,7 +79,7 @@ extern "C" s32 func_000377D0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     D_00063070.unk10 = -1;
     D_00063070.unk20 = 0;
     D_00063070.unk3C = 0;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
@@ -127,7 +127,7 @@ extern "C" s32 func_0003781C(MusicCmd *arg0, s32 arg1, s32 *arg2, MusicCmd *arg3
         res = 0x5001;
     }
     arg3->unk1C = arg0->unk1C;
-    func_00038F5C((s32) arg3, res);
+    func_00038F5C((s32 *)((s32) arg3), res);
     return 0;
 }
 #else
@@ -142,14 +142,14 @@ s32 func_00037984(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
-    func_00038F5C(arg3, temp_a1);
+    func_00038F5C((s32 *)(arg3), temp_a1);
     return 0;
 }
 
 s32 func_000379E4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
     M2C_VFIELD(&D_00063070, s32, 8) = (s32) M2C_VFIELD(&D_00063070, s32, 0xC);
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
@@ -209,7 +209,7 @@ extern "C" s32 func_00037A1C(Cmd37A1C *arg0, s32 arg1, s32 *arg2, Cmd37A1C *arg3
         }
     }
     arg3->unk1C = arg0->unk1C;
-    func_00038F5C((s32) arg3, res);
+    func_00038F5C((s32 *)((s32) arg3), res);
     return 0;
 }
 #else
@@ -218,13 +218,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037A1C);
 
 s32 func_00037BC0(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
 s32 func_00037BE8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
@@ -253,7 +253,7 @@ extern "C" s32 func_00037C10(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
             D_00063070.unk8 = arg0->unk10;
         }
     }
-    func_00038F5C((s32) arg3, r);
+    func_00038F5C((s32 *)((s32) arg3), r);
     return 0;
 }
 
@@ -280,7 +280,7 @@ extern "C" s32 func_00037D0C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
             *(s32 *)((char *)&D_00063070 + 0x58) = 1;
         }
     }
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return 0;
 }
 
@@ -303,13 +303,13 @@ extern "C" s32 func_00037DF8(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
             *(s32 *)((char *)&D_00063070 + 0x58) = 1;
         }
     }
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     return 0;
 }
 
 s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, func_000397EC(arg0->unk10, -1, -1, (s32) arg2, 1));
+    func_00038F5C((s32 *)(arg3), func_000397EC(arg0->unk10, -1, -1, (s32) arg2, 1));
     arg3->unk2C = 0;
     return 0;
 }
@@ -317,7 +317,7 @@ s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) 
 extern "C" s32 func_00037F3C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     *arg2 = 0;
     s32 r = func_000397EC(arg0->unk10, D_00063070.unkC, D_00063070.unk10, arg2, 1);
-    func_00038F5C(arg3, r);
+    func_00038F5C((s32 *)(arg3), r);
     arg3[0xB] = 0;
     return 0;
 }
@@ -348,7 +348,7 @@ extern "C" s32 func_00037F98(s32 a0, s32 a1, s32 *a2, s32 a3) {
         ST38078.f18 = st;
         *a2 = 2;
     }
-    func_00038F5C(a3, val);
+    func_00038F5C((s32 *)(a3), val);
     return 0;
 }
 
@@ -368,7 +368,7 @@ extern "C" s32 func_00038078(s32 a0, s32 a1, s32 *a2, s32 a3) {
         ST38078.f18 = st;
         *a2 = 2;
     }
-    func_00038F5C(a3, val);
+    func_00038F5C((s32 *)(a3), val);
     return 0;
 }
 #else
@@ -417,7 +417,7 @@ extern "C" s32 func_00038158(s32 a0, s32 a1, s32 *a2, s32 a3) {
             *a2 = 2;
         }
     }
-    func_00038F5C(a3, r);
+    func_00038F5C((s32 *)(a3), r);
     return 0;
 }
 #else
@@ -440,7 +440,7 @@ extern "C" s32 func_00038264(s32 a0, s32 a1, s32 *a2, s32 a3) {
         D_00063070.unk28 = -1;
         *a2 = 1;
     }
-    func_00038F5C(a3, val);
+    func_00038F5C((s32 *)(a3), val);
     return 0;
 }
 
@@ -459,7 +459,7 @@ extern "C" s32 func_00038318(s32 a0, s32 a1, s32 *a2, s32 a3) {
     } else {
         val = 0x500D;
     }
-    func_00038F5C(a3, val);
+    func_00038F5C((s32 *)(a3), val);
     return 0;
 }
 #else

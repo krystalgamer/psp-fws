@@ -76,15 +76,14 @@ s32 Obj1C1A0::Method_0001C1A0(s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4) {
     return 0;
 }
 
-s32 func_0001C370(void *arg0) {
-    Obj1C1A0 *self = (Obj1C1A0 *)arg0;
+s32 func_0001C370(Obj1C1A0 *obj) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = self->f08;
+    temp_v0 = obj->f08;
     if (__builtin_expect(temp_v0 != 0, 1)) {
-        var_v1 = func_000164F0(self->f04, temp_v0);
+        var_v1 = func_000164F0(obj->f04, (struct Node34 *)temp_v0);
     }
     return var_v1;
 }

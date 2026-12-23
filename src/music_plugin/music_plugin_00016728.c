@@ -79,7 +79,7 @@ s32 func_0001689C(s32 arg0, s32 arg1) {
         temp_v0 = ((s32 (*)(s32))((MusicPluginVt *)(*(void **)(arg1)))->fn08)(arg1);
         var_v1 = 0;
         if (temp_v0 != 0) {
-            var_v1 = func_000164F0(arg0, temp_v0);
+            var_v1 = func_000164F0(arg0, (struct Node34 *)temp_v0);
         }
         var_v0 = var_v1;
     }

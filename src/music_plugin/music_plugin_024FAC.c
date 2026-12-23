@@ -133,7 +133,7 @@ extern "C" s32 func_00025518(char *a0, s32 mode1, s32 mode2, s32 val, u8 *outFla
             ret = func_00025348(a0, (s32) buf, sz);
         }
     }
-    func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x221);
+    func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D7E0, 0x221);
     return ret;
 }
 #endif

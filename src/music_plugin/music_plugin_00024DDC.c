@@ -23,8 +23,8 @@ void func_00024DF4(void) {
 
 extern "C" s32 sce_paf_private_printf(const char *, ...);
 
-extern "C" s32 func_00024DFC(void *arg0, s32 len) {
-    u8 *buf = (u8 *)arg0;
+extern "C" s32 func_00024DFC(u8 *data, s32 len) {
+    u8 *buf = data;
     sce_paf_private_printf("---- dump(%08X) ----\n", len);
     for (s32 i = 0; i < len; i++) {
         if ((i & 0xF) == 0) {
