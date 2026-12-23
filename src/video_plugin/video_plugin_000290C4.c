@@ -196,11 +196,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
 
 s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 
-extern "C" void func_00029910(void *p, s32 a);
+extern "C" void func_00029910(s32 *obj, s32 a);
 
 extern "C" s32 func_0002951C(s32 a) {
     s32 *t = (s32 *)operator new(0x138);
-    func_00029910(t, a);
+    func_00029910((s32 *) t, a);
     s32 *o = t;
     if (*o != 0) {
         func_00029C38((s32)o);
@@ -368,43 +368,42 @@ fail:
     func_00029BB8((s32)self);
 }
 
-extern "C" void func_00029910(void *arg0, s32 arg1) {
-    s32 *self = (s32 *)arg0;
+extern "C" void func_00029910(s32 *obj, s32 arg1) {
     const char *path = (const char *)arg1;
-    u8 *b = (u8 *)self;
+    u8 *b = (u8 *)obj;
     new ((void *)(b + 0x10C)) Class_00043F60();
     new ((void *)(b + 0x118)) Class_00043F50();
     new ((void *)(b + 0x124)) Class_00043F40();
     func_0002E110((VideoStateObj *)(b + 4));
-    *self = 0;
-    if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
+    *obj = 0;
+    if (__builtin_expect((*obj = func_0002E144(path, b + 4)) != 0, 0)) {
         goto fail;
     }
-    if (__builtin_expect((*self = func_00029694(self)) != 0, 0)) {
+    if (__builtin_expect((*obj = func_00029694(obj)) != 0, 0)) {
         goto fail;
     }
     func_0002E3B8((s32 *)(b + 4), (char *)(b + 0x130));
     if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
         sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
-        *self = 3;
+        *obj = 3;
         goto fail;
     }
     s32 count;
-    if (__builtin_expect((*self = func_0002E3F8((VideoStateObj *)(b + 4), &count)) != 0, 0)) {
+    if (__builtin_expect((*obj = func_0002E3F8((VideoStateObj *)(b + 4), &count)) != 0, 0)) {
         goto fail;
     }
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
         func_0002A9DC((IntrusiveListHead *)(p + 0x2F8));
         new ((void *)(p + 0x304)) Class_00043828();
-        if ((*self = func_0002E408(b + 4, i, p)) != 0) {
+        if ((*obj = func_0002E408(b + 4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
         }
-        if ((*self = func_00029320(self, p)) != 0) {
+        if ((*obj = func_00029320(obj, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
@@ -413,10 +412,10 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
         }
         func_0002A9F4((PsLL *)(b + 0x118), (s32)p);
     }
-    *self = 0;
+    *obj = 0;
     return;
 fail:
-    func_00029BB8((s32)self);
+    func_00029BB8((s32)obj);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029768);
@@ -600,26 +599,24 @@ extern "C" {
     s32 func_0002ADCC(PsLL *, s32);
 }
 
-extern "C" s32 func_00029F7C(void *arg0, void *arg1) {
-    s32 *self = (s32 *)arg0;
-    u8 *a1 = (u8 *)arg1;
-    if ((*self = ((s32 (*)(void *))func_0002EB70)(self + 3)) != 0) {
+extern "C" s32 func_00029F7C(s32 *obj, u8 *a1) {
+    if ((*obj = ((s32 (*)(void *))func_0002EB70)(obj + 3)) != 0) {
         goto done;
     }
     s32 count;
-    if ((*self = func_0002EBC0((VideoStateObj *)(self + 3), &count)) != 0) {
+    if ((*obj = func_0002EBC0((VideoStateObj *)(obj + 3), &count)) != 0) {
         goto done;
     }
     for (s32 i = 0; i < count; i++) {
         void *p = ::operator new(0x14);
-        if ((*self = func_0002EC84(self + 3, i, p)) != 0) {
+        if ((*obj = func_0002EC84(obj + 3, i, p)) != 0) {
             ::operator delete(p);
-            return *self;
+            return *obj;
         }
         func_0002ADCC((PsLL *)(a1 + 0x10), (s32)p);
     }
 done:
-    return *self;
+    return *obj;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029F7C);

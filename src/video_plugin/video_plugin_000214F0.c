@@ -3236,7 +3236,7 @@ extern "C" s32 func_000232B8(void *a0, u32 target, s32 *outIdx, u32 *outTime) {
     Obj232B8 *self = (Obj232B8 *)a0;
     u32 acc = 0;
     s32 i = 0;
-    self->err = func_00026738(&self->ch[self->idx], target);
+    self->err = func_00026738((VideoStateObj *) &self->ch[self->idx], target);
     if (self->err != 0) {
         s32 last = func_00026194((s32)&self->ch[self->idx]) - 1;
         *outIdx = last;
@@ -4016,8 +4016,7 @@ typedef struct VideoStreamBase {
     s32 status;
 } VideoStreamBase;
 
-s32 func_00024808(void *arg0_) {
-    VideoStreamBase *arg0 = (VideoStreamBase *)arg0_;
+s32 func_00024808(VideoStreamBase *arg0) {
     void *sp0;
     func_00021BC0(arg0, 0);
     ((M2C_UNK (*)(void *, M2C_UNK))arg0->vt->fn0C)(arg0, 1);
@@ -5565,14 +5564,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000266A4);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 271
-s32 func_00026738(void *arg0, u32 arg1) {
-    return (arg1 < (u32) ((VideoStateObj *)arg0)->unk08) ? 0 : 6;
+s32 func_00026738(VideoStateObj *arg0, u32 arg1) {
+    return (arg1 < (u32) arg0->unk08) ? 0 : 6;
 }
 #endif
 
 #if FW_VERSION < 152
-s32 func_00026738(void *arg0, u32 arg1) {
-    return ~-(arg1 < (u32) ((VideoStateObj *)arg0)->unk08) & 6;
+s32 func_00026738(VideoStateObj *arg0, u32 arg1) {
+    return ~-(arg1 < (u32) arg0->unk08) & 6;
 }
 #endif
 
@@ -8312,8 +8311,7 @@ typedef struct VideoDispState150 {
     s32 src[8];
 } VideoDispState150;
 
-void func_000343FC(void *arg0_) {
-    VideoDispState150 *arg0 = (VideoDispState150 *)arg0_;
+void func_000343FC(VideoDispState150 *arg0) {
     arg0->dst[0] = arg0->src[0];
     arg0->dst[4] = arg0->src[1];
     arg0->dst[2] = arg0->src[4];
@@ -9304,12 +9302,12 @@ Class_00044E58::Class_00044E58(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00044E3
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034DFC);
 #endif
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_00034E4C(s32 arg0, s32 arg1) {
+void func_00034E4C(VideoStateObj *arg0, s32 arg1) {
     func_00016DBC(arg0, arg1, (s32) &D_00044E38, 1, 3);
-    ((VideoStateObj *)arg0)->unk28 = -1;
-    ((VideoStateObj *)arg0)->unk00 = (s32) &D_00044E58;
-    ((VideoStateObj *)arg0)->unk24 = 0;
-    ((VideoStateObj *)arg0)->unk20 = 0;
+    arg0->unk28 = -1;
+    arg0->unk00 = (s32) &D_00044E58;
+    arg0->unk24 = 0;
+    arg0->unk20 = 0;
 }
 #endif
 #if FW_VERSION == 260

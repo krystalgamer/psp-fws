@@ -8480,7 +8480,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001A264);
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 void func_0001801C(s32 arg0) {
-    func_00010608(arg0);
+    func_00010608((paf::View *) arg0);
 }
 #endif
 
