@@ -4,6 +4,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+struct SceMpeg;
+struct MpegStream;
+struct SceMpegAu;
+struct SceMpegRingbuffer;
+
 typedef struct MvRingBuf {
     s32 cap;
     s32 unk4;
@@ -367,34 +372,98 @@ s32 sceKernelDeleteSema(s32);
 s32 sceKernelPollSema(s32, s32);
 s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelWaitSema(s32, s32, void *);
+#if FW_VERSION < 201
+s32 sceMpegAtracDecode(struct SceMpeg *mp, struct SceMpegAu *au, void *pcm, s32 _p3);
+#else
 s32 sceMpegAtracDecode(void *arg0, void *arg1, void *arg2, s32 arg3);
+#endif
 s32 sceMpegAvcCopyYCbCr(void *arg0, void *arg1, void *arg2);
+#if FW_VERSION < 201
+s32 sceMpegAvcDecode(struct SceMpeg *mp, struct SceMpegAu *au, s32 iFrameWidth, void *_ppBuffer, s32 *piInit);
+#else
 s32 sceMpegAvcDecode(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4);
+#endif
+#if FW_VERSION < 150
+s32 sceMpegAvcDecodeDetail(struct SceMpeg *mp, int *detail);
+#else
 s32 sceMpegAvcDecodeDetail(void *arg0, void *arg1);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegAvcDecodeDetail2(struct SceMpeg *mp, s32 _p1);
+#else
 s32 sceMpegAvcDecodeDetail2(s32 arg0, s32 arg1);
+#endif
 s32 sceMpegAvcDecodeDetailIndex(void *arg0, s32 arg1, void *arg2);
 s32 sceMpegAvcDecodeGetDecodeSEI(s32 arg0, s32 arg1);
+#if FW_VERSION < 201
+s32 sceMpegAvcDecodeMode(struct SceMpeg *mp, int *mode);
+#else
 s32 sceMpegAvcDecodeMode(void *arg0, void *arg1);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegAvcDecodeStop(struct SceMpeg *mp, s32 width, void *_bufs, int *num);
+#else
 s32 sceMpegAvcDecodeStop(void *arg0, s32 arg1, void *arg2, void *arg3);
+#endif
 s32 sceMpegAvcDecodeStopYCbCr(void *arg0, void *arg1, void *arg2);
 s32 sceMpegAvcDecodeYCbCr(void *arg0, void *arg1, void *arg2, void *arg3);
 s32 sceMpegAvcQueryYCbCrSize(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+#if FW_VERSION < 201
+s32 sceMpegChangeGetAuMode(struct SceMpeg *mp, struct MpegStream *stream, s32 _p2);
+#else
 s32 sceMpegChangeGetAuMode(void *arg0, void *arg1, s32 arg2);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegChangeGetAvcAuMode(struct SceMpeg *mp, struct MpegStream *stream, s32 _p2);
+#else
 s32 sceMpegChangeGetAvcAuMode(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 sceMpegFinish(void);
+#if FW_VERSION < 201
+s32 sceMpegFlushAllStream(struct SceMpeg *mp);
+#else
 s32 sceMpegFlushAllStream(void *arg0);
+#endif
 s32 sceMpegFlushAu(s32 arg0, s32 arg1);
+#if FW_VERSION < 201
+s32 sceMpegFlushStream(struct SceMpeg *mp, struct MpegStream *stream);
+#else
 s32 sceMpegFlushStream(void *arg0, void *arg1);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegFreeAvcEsBuf(struct SceMpeg *mp, s32 _p1);
+#else
 s32 sceMpegFreeAvcEsBuf(void *arg0, s32 arg1);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegGetAtracAu(struct SceMpeg *mp, struct MpegStream *stream, struct SceMpegAu *au, void *_p3);
+#else
 s32 sceMpegGetAtracAu(void *arg0, void *arg1, void *arg2, void *arg3);
+#endif
 s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3);
 s32 sceMpegGetAvcNalAu(void *arg0, void *arg1, void *arg2);
+#if FW_VERSION < 201
+s32 sceMpegGetPcmAu(struct SceMpeg *mp, struct MpegStream *stream, struct SceMpegAu *au, u32 *attrOut);
+#else
 s32 sceMpegGetPcmAu(void *arg0, void *arg1, void *arg2, void *arg3);
+#endif
 s32 sceMpegInit(void);
+#if FW_VERSION < 201
+s32 sceMpegInitAu(struct SceMpeg *mp, void *hEsBuf, struct SceMpegAu *au);
+#else
 s32 sceMpegInitAu(void *arg0, s32 arg1, void *arg2);
+#endif
 s32 sceMpegNextAvcRpAu(void *arg0, void *arg1);
+#if FW_VERSION < 201
+s32 sceMpegQueryAtracEsSize(struct SceMpeg *mp, s32 *esSize, s32 *outSize);
+#else
 s32 sceMpegQueryAtracEsSize(void *_p0, void *_p1, void *_p2);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegQueryPcmEsSize(struct SceMpeg *mp, int *esSize, int *outSize);
+#else
 s32 sceMpegQueryPcmEsSize(void *arg0, void *arg1, void *arg2);
+#endif
 #if FW_VERSION < 271
 s32 sceMpegQueryStreamOffset(void *arg0, u8 *buf, u32 *offset);
 #else
@@ -402,14 +471,26 @@ s32 sceMpegQueryStreamOffset(void *arg0, void *arg1, void *arg2);
 #endif
 s32 sceMpegQueryStreamSize(void *arg0, void *arg1);
 s32 sceMpegQueryUserdataEsSize(void *arg0, void *arg1, void *arg2);
+#if FW_VERSION < 201
+void *sceMpegRegistStream(struct SceMpeg *mp, s32 _p1, s32 _p2);
+#else
 void *sceMpegRegistStream(void *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegRingbufferAvailableSize(struct SceMpegRingbuffer *rb);
+#else
 s32 sceMpegRingbufferAvailableSize(void *arg0);
+#endif
 s32 sceMpegRingbufferConstruct(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, void *arg5);
 s32 sceMpegRingbufferDestruct(void *arg0);
 s32 sceMpegRingbufferQueryMemSize(s32 arg0);
 s32 sceMpegRingbufferQueryPackNum(s32 arg0);
 s32 sceMpegUnRegistStream(void *arg0, void *arg1);
+#if FW_VERSION < 201
+s32 sceMpeg_11CAB459(struct SceMpeg *mp, int *a, int *b);
+#else
 s32 sceMpeg_11CAB459(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 sceMpeg_5AC68A41(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceMpeg_988E9E12(s32 arg0, s32 arg1, s32 arg2);
 s32 sceMpeg_AE693D0B(s32 arg0, s32 arg1);
@@ -423,7 +504,7 @@ s32 sceMpeg_B27711A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceMpeg_C2F02CDD(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceMpeg_C345DED2(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 sceMpeg_D4DD6E75(void *arg0, void *arg1, void *arg2, void *arg3);
+s32 sceMpeg_D4DD6E75(struct SceMpeg *mp, struct MpegStream *stream, struct SceMpegAu *au, s32 *outPtr);
 #else
 void sceMpeg_D4DD6E75(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif

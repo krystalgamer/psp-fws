@@ -80,10 +80,8 @@ s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
     return ret;
 }
 
-s32 sceMpegChangeGetAvcAuMode(s32 _p0, s32 _p1, s32 _p2)
+s32 sceMpegChangeGetAvcAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2)
 {
-	SceMpeg * mp = (SceMpeg *)_p0;
-	MpegStream * stream = (MpegStream *)_p1;
 	int mode = (int)_p2;
 	MpegSys *sys = mp->sys;
 	int ret;
@@ -115,10 +113,8 @@ s32 sceMpegChangeGetAvcAuMode(s32 _p0, s32 _p1, s32 _p2)
 	return ret;
 }
 
-s32 sceMpegChangeGetAuMode(void * _p0, void * _p1, s32 _p2)
+s32 sceMpegChangeGetAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2)
 {
-	SceMpeg * mp = (SceMpeg *)_p0;
-	MpegStream * stream = (MpegStream *)_p1;
 	int mode = (int)_p2;
 	MpegSys *sys = mp->sys;
 	int ret;
