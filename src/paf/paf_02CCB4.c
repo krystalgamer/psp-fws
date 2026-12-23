@@ -94,29 +94,29 @@ M2C_UNK *func_0002F5CC(void) {
     return &D_001704F0;
 }
 
-extern "C" s32 func_0002F5D8(PSJSObject *self, psjsname const *n, PSJSValue *out) {
-    PSJSContext const *ctx = *(PSJSContext const **)((char *)self + 0x18);
-    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
-        return self->PSJSObject::GetAttr(*n, out);
+s32 PSJSObject::GetAttrProp3(psjsname const *n, PSJSValue *out) {
+    PSJSContext const *ctx = *(PSJSContext const **)((char *)this + 0x18);
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        return PSJSObject::GetAttr(*n, out);
     }
-    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *((u8 *)self + 0x20));
+    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *((u8 *)this + 0x20));
     return 1;
 }
 
-extern "C" void func_0002F640(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
-    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
-        self->PSJSObject::SetAttr(*n, *v);
+void PSJSObject::SetAttrProp3(psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        PSJSObject::SetAttr(*n, *v);
     }
 }
 
-extern "C" void func_0002F680(PSJSObject *self, psjsname const *n) {
-    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
-        self->PSJSObject::DelAttr(*n);
+void PSJSObject::DelAttrProp3(psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        PSJSObject::DelAttr(*n);
     }
 }
 
 extern "C" PSJSValue func_00031F70(const PSJSValue *, const PSJSContext &);
-extern "C" int func_0002F6C0(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn1(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int n = 0;
     PSJSValue *args = 0;
     int res = 1;
@@ -161,7 +161,7 @@ struct PSJSValInit_2f7fc : PSJSValue {
 extern "C" int func_000324B4(const PSJSValue *, const unsigned short *);
 extern "C" int func_000351A0(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
 
-extern "C" int func_0002F7FC(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn2(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int n = 0;
     PSJSValInit_2f7fc *args = 0;
     int res = 1;
@@ -255,19 +255,19 @@ extern "C" int func_0002FCE0(int *p, int *n, void *out) {
     return 1;
 }
 
-extern "C" void func_0002FD58(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
-    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
-        self->PSJSObject::SetAttr(*n, *v);
+void PSJSObject::SetAttrProp4(psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        PSJSObject::SetAttr(*n, *v);
     }
 }
 
-extern "C" void func_0002FD98(PSJSObject *self, psjsname const *n) {
-    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
-        self->PSJSObject::DelAttr(*n);
+void PSJSObject::DelAttrProp4(psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        PSJSObject::DelAttr(*n);
     }
 }
 
-extern "C" int func_0002FDD8(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn3(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (!isCall) {
         if (argc > 0) {
             Class_00170818 *obj = new Class_00170818(ctx, (s32 **)&argv[0].ToString());
@@ -296,7 +296,7 @@ INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170570);
 
 INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001705A0);
 
-extern "C" int func_0002FF30(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+int PSJSBuiltins::Str_Fn4(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_001705A0)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.toString()");
         return 0;
@@ -309,7 +309,7 @@ extern "C" int func_0002FF30(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_0003002C(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+int PSJSBuiltins::Str_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_001705A0)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.valueOf()");
         return 0;
@@ -381,7 +381,7 @@ static inline void psjsstring_assign(psjsstring &dst, const psjsstring &src) {
     }
 }
 
-extern "C" int func_000302DC(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn6(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *buf = s.c_str();
     PSJSValue pos((PSJSValueImpl *)0);
@@ -401,7 +401,7 @@ extern "C" int func_000302DC(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_0003045C(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn7(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *src = s.c_str();
     int len = func_00031DB0((u16 *)src);
@@ -427,7 +427,7 @@ extern "C" int func_0003045C(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_00030648(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn8(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *str = s.c_str();
     psjsstring search((const u16 *)0);
@@ -469,7 +469,7 @@ extern "C" int func_00030648(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_00030890(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn9(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *str = s.c_str();
     psjsstring search((const u16 *)0);
@@ -512,7 +512,7 @@ extern "C" int func_00030890(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_0002E468(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn10(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s1 = self.ToString();
     psjsstring s2((const u16 *)0);
     if (argc > 0) {
@@ -526,7 +526,7 @@ extern "C" int func_0002E468(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_00030C60(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn11(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *str = s.c_str();
     int len = func_00031DB0((u16 *)str);
@@ -581,7 +581,7 @@ extern "C" int func_00030C60(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_00030EB0(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+int PSJSBuiltins::Str_Fn12(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *str = s.c_str();
     int len = func_00031DB0((u16 *)str);
@@ -632,7 +632,7 @@ extern "C" int func_00030EB0(const PSJSContext &ctx, const PSJSValue &self, int,
     return 1;
 }
 
-extern "C" int func_000310F0(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+int PSJSBuiltins::Str_Fn13(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
     psjsstring s = self->ToString();
     const u16 *src = s.c_str();
     int len = func_00031DB0((u16 *) src);
@@ -652,7 +652,7 @@ extern "C" int func_000310F0(PSJSContext *ctx, PSJSValue *self, int, int, int, P
     return 1;
 }
 
-extern "C" int func_00031234(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+int PSJSBuiltins::Str_Fn14(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
     psjsstring s = self->ToString();
     const u16 *src = s.c_str();
     int len = func_00031DB0((u16 *) src);
@@ -672,7 +672,7 @@ extern "C" int func_00031234(PSJSContext *ctx, PSJSValue *self, int, int, int, P
     return 1;
 }
 
-extern "C" int func_00031378(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+int PSJSBuiltins::Str_Fn15(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
     psjsstring s = self->ToString();
     const u16 *src = s.c_str();
     int len = func_00031DB0((u16 *) src);
@@ -692,7 +692,7 @@ extern "C" int func_00031378(PSJSContext *ctx, PSJSValue *self, int, int, int, P
     return 1;
 }
 
-extern "C" int func_000314BC(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+int PSJSBuiltins::Str_Fn16(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
     psjsstring s = self->ToString();
     const u16 *src = s.c_str();
     int len = func_00031DB0((u16 *) src);
@@ -1510,9 +1510,11 @@ struct PSJSBlock30828 {
 struct PSJSPool30828 {
     PSJSBlock30828 *head;
     void *freeList;
+    void Reset();
+    void Clear();
 };
-extern "C" void func_00030828(PSJSPool30828 *self) {
-    for (PSJSBlock30828 *b = self->head; b != 0; b = b->next) {
+void PSJSPool30828::Reset() {
+    for (PSJSBlock30828 *b = head; b != 0; b = b->next) {
         PSJSItem30828 *v = b->items;
         for (s32 i = 0; i < 100; i++, v++) {
             if (v->type == 9 && v->obj != 0) {
@@ -1522,14 +1524,14 @@ extern "C" void func_00030828(PSJSPool30828 *self) {
             }
         }
     }
-    while (self->head != 0) {
-        PSJSBlock30828 *b = self->head;
-        self->head = b->next;
+    while (head != 0) {
+        PSJSBlock30828 *b = head;
+        head = b->next;
         delete b;
     }
 }
-extern "C" void func_000330B8(PSJSPool30828 *self) {
-    for (PSJSBlock30828 *b = self->head; b != 0; b = b->next) {
+void PSJSPool30828::Clear() {
+    for (PSJSBlock30828 *b = head; b != 0; b = b->next) {
         PSJSItem30828 *v = b->items;
         for (s32 i = 0; i < 100; i++, v++) {
             if (v->type == 9 && v->obj != 0) {
@@ -1539,9 +1541,9 @@ extern "C" void func_000330B8(PSJSPool30828 *self) {
             }
         }
     }
-    while (self->head != 0) {
-        PSJSBlock30828 *b = self->head;
-        self->head = b->next;
+    while (head != 0) {
+        PSJSBlock30828 *b = head;
+        head = b->next;
         delete b;
     }
 }

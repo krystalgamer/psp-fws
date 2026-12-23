@@ -277,65 +277,65 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_000685B0);
 
 #if FW_VERSION == 100
 
-extern "C" s32 func_00068728(u8 *self, u8 *ev) {
-    ((paf::PhHandler *) self)->HandleKeycodeEvent((paf::PhEvent *) ev);
-    if (*(u16 *) (ev + 4) == 0x11) {
-        u32 k = *(u32 *) (ev + 8);
+s32 paf::PhSpin::HandleKeyEvent(paf::PhEvent *ev) {
+    paf::PhHandler::HandleKeycodeEvent(ev);
+    if (*(u16 *) ((u8 *) ev + 4) == 0x11) {
+        u32 k = *(u32 *) ((u8 *) ev + 8);
         switch (k & 0xFF) {
         case 1:
-            if (*(s32 *) (self + 0x1EC) != 5) {
-                *(u8 *) (self + 0x334) = 1;
+            if (*(s32 *) (((u8 *)this) + 0x1EC) != 5) {
+                *(u8 *) (((u8 *)this) + 0x334) = 1;
                 break;
             }
-            if (*(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
-                ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
-                ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x344) + 1, -1);
+            if (*(s32 *) (((u8 *)this) + 0x344) < *(s32 *) (((u8 *)this) + 0x340)) {
+                DoCallBack(0x80009, ev);
+                ChangeSelected(*(s32 *) (((u8 *)this) + 0x344) + 1, -1);
                 break;
             }
-            if (*(u8 *) (self + 0x330) == 0) {
+            if (*(u8 *) (((u8 *)this) + 0x330) == 0) {
                 break;
             }
-            ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
-            ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x338), -1);
+            DoCallBack(0x80009, ev);
+            ChangeSelected(*(s32 *) (((u8 *)this) + 0x338), -1);
             break;
         case 2:
-            if (*(s32 *) (self + 0x1EC) != 5) {
-                *(u8 *) (self + 0x334) = 1;
+            if (*(s32 *) (((u8 *)this) + 0x1EC) != 5) {
+                *(u8 *) (((u8 *)this) + 0x334) = 1;
                 break;
             }
-            if (*(s32 *) (self + 0x344) > *(s32 *) (self + 0x338)) {
-                ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
-                ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x344) - 1, 1);
+            if (*(s32 *) (((u8 *)this) + 0x344) > *(s32 *) (((u8 *)this) + 0x338)) {
+                DoCallBack(0x80009, ev);
+                ChangeSelected(*(s32 *) (((u8 *)this) + 0x344) - 1, 1);
                 break;
             }
-            if (*(u8 *) (self + 0x330) == 0) {
+            if (*(u8 *) (((u8 *)this) + 0x330) == 0) {
                 break;
             }
-            ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
-            ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x340), 1);
+            DoCallBack(0x80009, ev);
+            ChangeSelected(*(s32 *) (((u8 *)this) + 0x340), 1);
             break;
         case 3:
         case 4:
-            if (*(s32 *) (self + 0x1EC) == 5) {
-                *(u8 *) (self + 0x334) = 1;
+            if (*(s32 *) (((u8 *)this) + 0x1EC) == 5) {
+                *(u8 *) (((u8 *)this) + 0x334) = 1;
             }
             break;
         case 26:
             if ((k >> 8) & 0x80) {
                 break;
             }
-            ((paf::PhHandler *) self)->DoCallBack(0x80007, (paf::PhEvent *) ev);
-            if (*(s32 *) (self + 0x1EC) == 5) {
-                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
-                ((paf::PhHandler *) self)->DoCallBack(0x80002, (paf::PhEvent *) ev);
-                if (*(u8 *) (self + 0x331) != 0) {
-                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 6);
+            DoCallBack(0x80007, ev);
+            if (*(s32 *) (((u8 *)this) + 0x1EC) == 5) {
+                *(s32 *) ((u8 *) ev + 0xC) = *(s32 *) (((u8 *)this) + 0x344);
+                DoCallBack(0x80002, ev);
+                if (*(u8 *) (((u8 *)this) + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) ((u8 *)this))[0x64 / 4](((u8 *)this), 6);
                 }
-            } else if (*(s32 *) (self + 0x1EC) == 6) {
-                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
-                ((paf::PhHandler *) self)->DoCallBack(0x80001, (paf::PhEvent *) ev);
-                if (*(u8 *) (self + 0x331) != 0) {
-                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 5);
+            } else if (*(s32 *) (((u8 *)this) + 0x1EC) == 6) {
+                *(s32 *) ((u8 *) ev + 0xC) = *(s32 *) (((u8 *)this) + 0x344);
+                DoCallBack(0x80001, ev);
+                if (*(u8 *) (((u8 *)this) + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) ((u8 *)this))[0x64 / 4](((u8 *)this), 5);
                 }
             }
             break;
@@ -343,12 +343,12 @@ extern "C" s32 func_00068728(u8 *self, u8 *ev) {
             if ((k >> 8) & 0x80) {
                 break;
             }
-            ((paf::PhHandler *) self)->DoCallBack(0x80008, (paf::PhEvent *) ev);
-            if (*(s32 *) (self + 0x1EC) == 5) {
-                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
-                ((paf::PhHandler *) self)->DoCallBack(0x80003, (paf::PhEvent *) ev);
-                if (*(u8 *) (self + 0x331) != 0) {
-                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 6);
+            DoCallBack(0x80008, ev);
+            if (*(s32 *) (((u8 *)this) + 0x1EC) == 5) {
+                *(s32 *) ((u8 *) ev + 0xC) = *(s32 *) (((u8 *)this) + 0x344);
+                DoCallBack(0x80003, ev);
+                if (*(u8 *) (((u8 *)this) + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) ((u8 *)this))[0x64 / 4](((u8 *)this), 6);
                 }
             }
             break;
@@ -424,11 +424,11 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068A1C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00068B64(u8 *self, paf::PhEvent *ev, bool flag) {
-    if (self[0x331] == 0) {
-        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 5);
+s32 paf::PhSpin::SetSpinFocus(paf::PhEvent *ev, bool flag) {
+    if (((u8 *)this)[0x331] == 0) {
+        ((s32 (*)(void *, s32)) (*(void ***) ((u8 *)this))[0x64 / 4])(((u8 *)this), 5);
     }
-    paf::PhWidget *w = *(paf::PhWidget **) (self + 0x670);
+    paf::PhWidget *w = *(paf::PhWidget **) (((u8 *)this) + 0x670);
     {
         vec4 v;
         v.x = 1.0f;
@@ -444,59 +444,59 @@ extern "C" s32 func_00068B64(u8 *self, paf::PhEvent *ev, bool flag) {
         v.y = 1.0f;
         v.z = 1.0f;
         v.w = 1.0f;
-        (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
+        (*(paf::PhWidget **) (((u8 *)this) + 0x670))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
     }
-    return ((paf::PhWidget *) self)->paf::PhWidget::SetFocus(ev, flag);
+    return paf::PhWidget::SetFocus(ev, flag);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068B64);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00068CE0(u8 *self) {
-    if (*(s32 *) (self + 0x348) != *(s32 *) (self + 0x344)) {
+void paf::PhSpin::ReleaseSpinFocus() {
+    if (*(s32 *) (((u8 *)this) + 0x348) != *(s32 *) (((u8 *)this) + 0x344)) {
         {
             paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-            if (*(s32 *) (self + 0x348) != -1) {
-                ev.unkC = *(s32 *) (self + 0x348);
-                ((paf::PhHandler *) self)->DoCallBack(0x80006, &ev);
+            if (*(s32 *) (((u8 *)this) + 0x348) != -1) {
+                ev.unkC = *(s32 *) (((u8 *)this) + 0x348);
+                DoCallBack(0x80006, &ev);
             }
-            ev.unkC = *(s32 *) (self + 0x344);
-            ((paf::PhHandler *) self)->DoCallBack(0x80005, &ev);
+            ev.unkC = *(s32 *) (((u8 *)this) + 0x344);
+            DoCallBack(0x80005, &ev);
         }
-        *(s32 *) (self + 0x348) = *(s32 *) (self + 0x344);
+        *(s32 *) (((u8 *)this) + 0x348) = *(s32 *) (((u8 *)this) + 0x344);
     }
-    ((paf::PhWidget *) self)->UpdateState();
+    UpdateState();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068CE0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00068DC4(paf::PhWidget *self) {
-    vec4 col = *(vec4 *)((char *)self + 0x210);
-    col.w *= *(float *)((char *)self + 0x208);
-    ((paf::PhSPrim *)((char *)self + 0x430))->Render(self, col);
-    ((paf::PhSPrim *)((char *)self + 0x370))->Render(self, col);
-    ((paf::PhSPrim *)((char *)self + 0x5B0))->Render(self, col);
-    ((paf::PhSPrim *)((char *)self + 0x4F0))->Render(self, col);
-    self->paf::PhWidget::DrawThis();
+void paf::PhSpin::UpdateSpinState() {
+    vec4 col = *(vec4 *)((char *)this + 0x210);
+    col.w *= *(float *)((char *)this + 0x208);
+    ((paf::PhSPrim *)((char *)this + 0x430))->Render(this, col);
+    ((paf::PhSPrim *)((char *)this + 0x370))->Render(this, col);
+    ((paf::PhSPrim *)((char *)this + 0x5B0))->Render(this, col);
+    ((paf::PhSPrim *)((char *)this + 0x4F0))->Render(this, col);
+    paf::PhWidget::DrawThis();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068DC4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000805DC(u8 *self, s32 id) {
+s32 paf::PhSpin::GetSpinStyleInt(s32 id) {
     float f = 0.0f;
     if (id == 5) {
         f = 1.0f;
     }
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x370, 0x14, f);
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x430, 0x14, f);
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x4f0, 0x14, f);
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x5b0, 0x14, f);
-    *(s32 *) (self + 0x1ec) = id;
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x370, 0x14, f);
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x430, 0x14, f);
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x4f0, 0x14, f);
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x5b0, 0x14, f);
+    *(s32 *) (((u8 *)this) + 0x1ec) = id;
     return 0;
 }
 #elif FW_VERSION < 282
@@ -536,13 +536,13 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068EE0);
 
 #if FW_VERSION == 100
 extern "C" void func_0006998C(void *);
-extern "C" s32 func_00068F38(u8 *self, s32 id, s32 v) {
+s32 paf::PhSpin::SetSpinStyleInt(s32 id, s32 v) {
     if (id != 0xE) {
-        return ((paf::PhWidget *) self)->SetStyle(id, v);
+        return SetStyle(id, v);
     }
-    *(s32 *)(self + 0x350) = v;
-    func_0006998C(self);
-    (*(void (***)(void *)) self)[0xC8 / 4](self);
+    *(s32 *)(((u8 *)this) + 0x350) = v;
+    func_0006998C(((u8 *)this));
+    (*(void (***)(void *)) ((u8 *)this))[0xC8 / 4](((u8 *)this));
     return 0;
 }
 #else
@@ -550,16 +550,16 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F38);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out) {
+s32 paf::PhSpin::GetSpinStyleBool(s32 id, bool *out) {
     switch (id) {
     case 0x30:
-        *(u8 *) out = self[0x330];
+        *(u8 *) out = ((u8 *)this)[0x330];
         return 0;
     case 0x31:
-        *(u8 *) out = self[0x331];
+        *(u8 *) out = ((u8 *)this)[0x331];
         return 0;
     default:
-        return (s32) ((paf::PhWidget *)self)->paf::PhWidget::GetStyle(id, *(bool *)(out));
+        return (s32) paf::PhWidget::GetStyle(id, *(bool *)(out));
     }
 }
 #else
@@ -576,29 +576,29 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068FD4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00069010(u8 *self, s32 id, s32 v, bool b) {
+s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = func_000551B8((s32) (self + 0x370), v, b);
-        return r | func_000551B8((s32) (self + 0x4F0), v, b);
+        r = func_000551B8((s32) (((u8 *)this) + 0x370), v, b);
+        return r | func_000551B8((s32) (((u8 *)this) + 0x4F0), v, b);
     case 3:
-        r = func_000551B8((s32) (self + 0x430), v, b);
-        return r | func_000551B8((s32) (self + 0x5B0), v, b);
+        r = func_000551B8((s32) (((u8 *)this) + 0x430), v, b);
+        return r | func_000551B8((s32) (((u8 *)this) + 0x5B0), v, b);
     case 4:
-        return func_000551B8((s32) (self + 0x370), v, b);
+        return func_000551B8((s32) (((u8 *)this) + 0x370), v, b);
     case 5:
-        return func_000551B8((s32) (self + 0x430), v, b);
+        return func_000551B8((s32) (((u8 *)this) + 0x430), v, b);
     case 6:
-        return func_000551B8((s32) (self + 0x4F0), v, b);
+        return func_000551B8((s32) (((u8 *)this) + 0x4F0), v, b);
     case 7:
-        return func_000551B8((s32) (self + 0x5B0), v, b);
+        return func_000551B8((s32) (((u8 *)this) + 0x5B0), v, b);
     case 8: {
-        void *o = *(void **) (self + 0x670);
+        void *o = *(void **) (((u8 *)this) + 0x670);
         return (*(s32 (***)(void *, s32, s32)) o)[0x68 / 4](o, v, b);
     }
     default:
-        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, (bool)(b));
+        return paf::PhWidget::SetStyle(id, v, (bool)(b));
     }
 }
 #else
@@ -620,29 +620,29 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080894);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00069124(u8 *self, s32 id, s32 v, s32 w) {
+s32 paf::PhSpin::SetSpinItemStyleInt(s32 id, s32 v, s32 w) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x370, v, w);
-        return r | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x4f0, v, w);
+        r = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x370, v, w);
+        return r | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x4f0, v, w);
     case 3:
-        r = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x430, v, w);
-        return r | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x5b0, v, w);
+        r = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x430, v, w);
+        return r | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x5b0, v, w);
     case 4:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x370, v, w);
+        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x370, v, w);
     case 5:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x430, v, w);
+        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x430, v, w);
     case 6:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x4f0, v, w);
+        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x4f0, v, w);
     case 7:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(self + 0x5b0, v, w);
+        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x5b0, v, w);
     case 8: {
-        void *o = *(void **) (self + 0x670);
+        void *o = *(void **) (((u8 *)this) + 0x670);
         return (*(s32 (***)(void *, s32, s32)) o)[0x6c / 4](o, v, w);
     }
     default:
-        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, (int)(w));
+        return paf::PhWidget::SetStyle(id, v, (int)(w));
     }
 }
 #else
@@ -664,29 +664,29 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_000809A8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00069238(u8 *self, s32 id, s32 v, float f) {
+s32 paf::PhSpin::SetSpinItemStyleFloat(s32 id, s32 v, float f) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x370, v, f);
-        return r | ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x4f0, v, f);
+        r = ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x370, v, f);
+        return r | ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x4f0, v, f);
     case 3:
-        r = ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x430, v, f);
-        return r | ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x5b0, v, f);
+        r = ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x430, v, f);
+        return r | ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x5b0, v, f);
     case 4:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x370, v, f);
+        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x370, v, f);
     case 5:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x430, v, f);
+        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x430, v, f);
     case 6:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x4f0, v, f);
+        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x4f0, v, f);
     case 7:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x5b0, v, f);
+        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x5b0, v, f);
     case 8: {
-        void *o = *(void **) (self + 0x670);
+        void *o = *(void **) (((u8 *)this) + 0x670);
         return (*(s32 (***)(void *, s32, float)) o)[0x70 / 4](o, v, f);
     }
     default:
-        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, (float)(f));
+        return paf::PhWidget::SetStyle(id, v, (float)(f));
     }
 }
 #else
@@ -708,29 +708,29 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080AB4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00069340(u8 *self, s32 id, s32 v, void *vec) {
+s32 paf::PhSpin::SetSpinItemStyleVec4(s32 id, s32 v, void *vec) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = ((paf::PhSPrim *)(self + 0x370))->SetStyle(v, *(const vec4 *)(vec));
-        return r | ((paf::PhSPrim *)(self + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
+        r = ((paf::PhSPrim *)(((u8 *)this) + 0x370))->SetStyle(v, *(const vec4 *)(vec));
+        return r | ((paf::PhSPrim *)(((u8 *)this) + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
     case 3:
-        r = ((paf::PhSPrim *)(self + 0x430))->SetStyle(v, *(const vec4 *)(vec));
-        return r | ((paf::PhSPrim *)(self + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
+        r = ((paf::PhSPrim *)(((u8 *)this) + 0x430))->SetStyle(v, *(const vec4 *)(vec));
+        return r | ((paf::PhSPrim *)(((u8 *)this) + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
     case 4:
-        return ((paf::PhSPrim *)(self + 0x370))->SetStyle(v, *(const vec4 *)(vec));
+        return ((paf::PhSPrim *)(((u8 *)this) + 0x370))->SetStyle(v, *(const vec4 *)(vec));
     case 5:
-        return ((paf::PhSPrim *)(self + 0x430))->SetStyle(v, *(const vec4 *)(vec));
+        return ((paf::PhSPrim *)(((u8 *)this) + 0x430))->SetStyle(v, *(const vec4 *)(vec));
     case 6:
-        return ((paf::PhSPrim *)(self + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
+        return ((paf::PhSPrim *)(((u8 *)this) + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
     case 7:
-        return ((paf::PhSPrim *)(self + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
+        return ((paf::PhSPrim *)(((u8 *)this) + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
     case 8: {
-        void *o = *(void **) (self + 0x670);
+        void *o = *(void **) (((u8 *)this) + 0x670);
         return (*(s32 (***)(void *, s32, void *)) o)[0x74 / 4](o, v, vec);
     }
     default:
-        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, *(const vec4 *)(vec));
+        return paf::PhWidget::SetStyle(id, v, *(const vec4 *)(vec));
     }
 }
 #else
@@ -753,42 +753,42 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080BC4);
 
 #if FW_VERSION == 100
 struct FlagComp_69454 { s32 f0; unsigned long f4; };
-extern "C" s32 func_00069454(u8 *self, s32 *v, s32 id) {
+s32 paf::PhSpin::SetSpinTexture(s32 *v, s32 id) {
     switch ((u16) id) {
     case 2:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x370); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x3D4), *v);
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x4F0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x554), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x370); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x3D4), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x4F0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x554), *v);
         return 0;
     case 0:
     case 1:
     default:
-        return ((paf::PhWidget *)self)->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(v), id);
+        return paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(v), id);
     case 3:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x494), *v);
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x5B0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x614), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x430); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x494), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x5B0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x614), *v);
         return 0;
     case 4:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x370); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x3D4), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x370); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x3D4), *v);
         return 0;
     case 5:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x494), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x430); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x494), *v);
         return 0;
     case 6:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x4F0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x554), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x4F0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x554), *v);
         return 0;
     case 7:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x5B0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (self + 0x614), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x5B0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (((u8 *)this) + 0x614), *v);
         return 0;
     case 8: {
-        void *o = *(void **) (self + 0x670);
+        void *o = *(void **) (((u8 *)this) + 0x670);
         return (*(s32 (***)(void *, s32 *, s32)) o)[0xA8 / 4](o, v, 0);
     }
     }
@@ -984,8 +984,8 @@ struct PhSpin_6998C {
 
 extern const float D_001063E8;
 
-extern "C" void func_0006998C(void *self_p) {
-    PhSpin_6998C *self = (PhSpin_6998C *)self_p;
+void paf::PhSpin::InitSpin() {
+    PhSpin_6998C *self = (PhSpin_6998C *)this;
     float x;
     if (self->flags350 & 1) {
         x = self->f354 * 0.5f;

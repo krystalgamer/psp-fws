@@ -1250,8 +1250,9 @@ struct PhSPrimStyleFields {
     u32 fB0;
 };
 
-s32 func_000550F4(s32 self, s32 style, s32 v) {
-    PhSPrimStyleFields *s = (PhSPrimStyleFields *)self;
+struct W_550F4 { s32 Method(s32 style, s32 v); };
+s32 W_550F4::Method(s32 style, s32 v) {
+    PhSPrimStyleFields *s = (PhSPrimStyleFields *)((s32)this);
     if (style < 13) {
         return s->render->SetStyle(style, v);
     }
@@ -1379,8 +1380,9 @@ extern "C" s32 func_00055438(s32 p_, s32 s, float *v) {
 }
 
 #if FW_VERSION == 100
-s32 func_00055480(s32 self, s32 style, s32 out) {
-    const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)self;
+struct W_55480 { s32 Method(s32 style, s32 out); };
+s32 W_55480::Method(s32 style, s32 out) {
+    const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)((s32)this);
     vec4 &v = *(vec4 *)out;
     if (__builtin_expect(style < 13, 0)) {
         return s->render->GetStyle(style, v);
@@ -1490,9 +1492,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005558C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000556C4(char *self, void **o, float *v);
 
-extern "C" s32 func_000556C4(char *self, void **o, float *v) {
+struct W_556C4 { s32 Method(void **o, float *v); };
+s32 W_556C4::Method(void **o, float *v) {
     func_0005558C();
     if (*o) {
         if (((s32(*)(void *,float,float,float,float))func_0008EC24)(*o, v[0], v[1], v[2], v[3]) == 0) {
@@ -1610,25 +1612,26 @@ extern "C" void sceGumLoadMatrix(void *);
 extern "C" void sceGumTranslate(void *);
 extern "C" void sceGumScale(void *);
 extern "C" void sceGumStoreMatrix(void *);
-extern "C" s32 func_000559E8(char *self, char *parent) {
-    if ((*(u32 *) (self + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
-        sceGumLoadMatrix(self + 0x70);
+struct W_559E8 { s32 Method(char *parent); };
+s32 W_559E8::Method(char *parent) {
+    if ((*(u32 *) (((char *)this) + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
+        sceGumLoadMatrix(((char *)this) + 0x70);
         return 0;
     }
-    vec4 t = *(vec4 *) (self + 0x20);
+    vec4 t = *(vec4 *) (((char *)this) + 0x20);
     vec4 s;
-    s = *(vec4 *) (self + 0x30);
-    s32 *res = *(s32 **) (self + 0x64);
+    s = *(vec4 *) (((char *)this) + 0x30);
+    s32 *res = *(s32 **) (((char *)this) + 0x64);
     s32 fl;
     if (res != 0) {
-        fl = *(s32 *) (self + 0x60);
+        fl = *(s32 *) (((char *)this) + 0x60);
         s32 hi = fl >> 16;
         if (hi & 0x10) s.x = (float) res[6];
         if (hi & 0x20) s.y = (float) res[7];
     } else {
-        fl = *(s32 *) (self + 0x60);
+        fl = *(s32 *) (((char *)this) + 0x60);
     }
-    s32 m = *(s32 *) (self + 0xB0);
+    s32 m = *(s32 *) (((char *)this) + 0xB0);
     if (m != 0 && m != 2) {
         float tmp = s.x;
         s.x = s.y;
@@ -1643,8 +1646,8 @@ extern "C" s32 func_000559E8(char *self, char *parent) {
     else if (lo & 0x100) t.z -= s.z * 0.5f;
     sceGumTranslate(&t);
     sceGumScale(&s);
-    sceGumStoreMatrix(self + 0x70);
-    *(u32 *) (self + 4) &= 0xFDFA3FFF;
+    sceGumStoreMatrix(((char *)this) + 0x70);
+    *(u32 *) (((char *)this) + 4) &= 0xFDFA3FFF;
     return 0;
 }
 #else
@@ -1803,8 +1806,9 @@ struct Obj3DE84 {
     s32 unk68;
 };
 
-extern "C" s32 func_0003DE84(s32 self_, s32 id, s32 val) {
-    Obj3DE84 *self = (Obj3DE84 *) self_;
+struct W_3DE84 { s32 Method(s32 id, s32 val); };
+s32 W_3DE84::Method(s32 id, s32 val) {
+    Obj3DE84 *self = (Obj3DE84 *) ((s32)this);
     s32 r;
     if (id == 0x19) {
         self->unk68 = val;
@@ -1851,6 +1855,7 @@ struct Vert_3DF18 {
     u32 f1C;
 };
 
+struct Ctx_3DF18;
 struct Prim_3DF18 {
     u32 f00;
     u32 flags04;
@@ -1866,6 +1871,7 @@ struct Prim_3DF18 {
     s32 rotB0;
     u8 padB4[0x0C];
     Vert_3DF18 v[24];
+    s32 Draw(Ctx_3DF18 *ctx);
 };
 
 struct Ctx_3DF18 {
@@ -1873,22 +1879,22 @@ struct Ctx_3DF18 {
     u32 flags204;
 };
 
-extern "C" s32 func_0003DF18(Prim_3DF18 *self, Ctx_3DF18 *ctx) {
-    if ((self->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
-        sceGumLoadMatrix(&self->mat70);
+s32 Prim_3DF18::Draw(Ctx_3DF18 *ctx) {
+    if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
+        sceGumLoadMatrix(&this->mat70);
         return 0;
     }
-    vec4 sz = self->size30;
-    if (self->tex64 != 0) {
-        s32 f = self->h62;
+    vec4 sz = this->size30;
+    if (this->tex64 != 0) {
+        s32 f = this->h62;
         if (f & 0x10) {
-            sz.x = (float)self->tex64->w18;
+            sz.x = (float)this->tex64->w18;
         }
         if (f & 0x20) {
-            sz.y = (float)self->tex64->h1C;
+            sz.y = (float)this->tex64->h1C;
         }
     }
-    if (self->rotB0 != 0 && self->rotB0 != 2) {
+    if (this->rotB0 != 0 && this->rotB0 != 2) {
         float t = sz.x;
         sz.x = sz.y;
         sz.y = t;
@@ -1899,36 +1905,36 @@ extern "C" s32 func_0003DF18(Prim_3DF18 *self, Ctx_3DF18 *ctx) {
     border.y = 0.0f;
     border.z = 0.0f;
     border.w = 1.0f;
-    if (self->tex64 != 0) {
-        if (self->flags68 & 1) {
-            border.x = (float)(self->tex64->w18 / 3);
+    if (this->tex64 != 0) {
+        if (this->flags68 & 1) {
+            border.x = (float)(this->tex64->w18 / 3);
             if (half.x < border.x) {
                 border.x = half.x;
             }
         }
-        if (self->flags68 & 2) {
-            border.y = (float)(self->tex64->h1C / 3);
+        if (this->flags68 & 2) {
+            border.y = (float)(this->tex64->h1C / 3);
             if (half.y < border.y) {
                 border.y = half.y;
             }
         }
     }
-    self->v[0].x = self->v[1].x = self->v[8].x = self->v[9].x = self->v[16].x = self->v[17].x = -half.x;
-    self->v[2].x = self->v[3].x = self->v[10].x = self->v[11].x = self->v[18].x = self->v[19].x = border.x - half.x;
-    self->v[4].x = self->v[5].x = self->v[12].x = self->v[13].x = self->v[20].x = self->v[21].x = half.x - border.x;
-    self->v[6].x = self->v[7].x = self->v[14].x = self->v[15].x = self->v[22].x = self->v[23].x = half.x;
+    this->v[0].x = this->v[1].x = this->v[8].x = this->v[9].x = this->v[16].x = this->v[17].x = -half.x;
+    this->v[2].x = this->v[3].x = this->v[10].x = this->v[11].x = this->v[18].x = this->v[19].x = border.x - half.x;
+    this->v[4].x = this->v[5].x = this->v[12].x = this->v[13].x = this->v[20].x = this->v[21].x = half.x - border.x;
+    this->v[6].x = this->v[7].x = this->v[14].x = this->v[15].x = this->v[22].x = this->v[23].x = half.x;
 
-    self->v[0].y = self->v[2].y = self->v[4].y = self->v[6].y = half.y;
-    self->v[1].y = self->v[3].y = self->v[5].y = self->v[7].y =
-    self->v[8].y = self->v[10].y = self->v[12].y = self->v[14].y = half.y - border.y;
-    self->v[9].y = self->v[11].y = self->v[13].y = self->v[15].y =
-    self->v[16].y = self->v[18].y = self->v[20].y = self->v[22].y = border.y - half.y;
-    self->v[17].y = self->v[19].y = self->v[21].y = self->v[23].y = -half.y;
+    this->v[0].y = this->v[2].y = this->v[4].y = this->v[6].y = half.y;
+    this->v[1].y = this->v[3].y = this->v[5].y = this->v[7].y =
+    this->v[8].y = this->v[10].y = this->v[12].y = this->v[14].y = half.y - border.y;
+    this->v[9].y = this->v[11].y = this->v[13].y = this->v[15].y =
+    this->v[16].y = this->v[18].y = this->v[20].y = this->v[22].y = border.y - half.y;
+    this->v[17].y = this->v[19].y = this->v[21].y = this->v[23].y = -half.y;
 
     sceKernelDcacheWritebackAll();
 
-    vec4 pos = self->pos20;
-    u32 w60 = self->w60;
+    vec4 pos = this->pos20;
+    u32 w60 = this->w60;
     u16 align = (u16)w60;
     if (w60 & 1) {
         pos.x += half.x;
@@ -1946,8 +1952,8 @@ extern "C" s32 func_0003DF18(Prim_3DF18 *self, Ctx_3DF18 *ctx) {
         pos.z -= half.z;
     }
     sceGumTranslate(&pos);
-    sceGumStoreMatrix(&self->mat70);
-    self->flags04 &= ~0x0205C000;
+    sceGumStoreMatrix(&this->mat70);
+    this->flags04 &= ~0x0205C000;
     return 0;
 }
 #else
@@ -1993,8 +1999,9 @@ struct Obj_3E294 {
     u8 vtx2[0x100];
 };
 
-extern "C" s32 func_0003E294(void *self_, void *arg1, void *arg2) {
-    Obj_3E294 *self = (Obj_3E294 *) self_;
+struct W_3E294 { s32 Method(void *arg1, void *arg2); };
+s32 W_3E294::Method(void *arg1, void *arg2) {
+    Obj_3E294 *self = (Obj_3E294 *) ((void *)this);
     if (self->visible == 0) {
         return 1;
     }
@@ -2012,7 +2019,7 @@ extern "C" s32 func_0003E294(void *self_, void *arg1, void *arg2) {
     rgba |= (s32) (col.z * 255.0f) << 16;
     rgba |= (s32) (col.w * 255.0f) << 24;
     func_000F6390(rgba);
-    func_000556C4((char *) self->tex, self->f64, self->f50);
+    ((W_556C4 *)self->tex)->Method(self->f64, self->f50);
     sceGumPushMatrix();
     self->v2C(arg1);
     sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx0);
@@ -2890,10 +2897,11 @@ struct Vec_3FCBC {
     s32 size;
     s32 cap;
     VecIter_3FCBC begin() { return VecIter_3FCBC(data); }
+    VecIter_3FCBC Insert(VecIter_3FCBC pos, void *const &val);
 };
 
-extern "C" VecIter_3FCBC func_0003FCBC(Vec_3FCBC *self, VecIter_3FCBC pos, void *const &val);
 
+extern "C" void func_0003FCBC(void *, T_0003F458 *, void *, s32 *);
 extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
     void *ret[4];
     void *pos[4];
@@ -2905,7 +2913,7 @@ extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
     cpy[0] = p;
     pos[0] = p;
     beg[0] = D_000E1764.a;
-    ((void (*)(void *, T_0003F458 *, void *, s32 *)) func_0003FCBC)(ret, &D_000E1764, pos, &v);
+    func_0003FCBC(ret, &D_000E1764, pos, &v);
     return 1;
 }
 #else
@@ -3176,29 +3184,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FC48);
 struct V_0003FDCC;
 extern "C" void func_0003FDCC(V_0003FDCC *a, int n);
 
-extern "C" VecIter_3FCBC func_0003FCBC(Vec_3FCBC *self, VecIter_3FCBC pos, void *const &val) {
+VecIter_3FCBC Vec_3FCBC::Insert(VecIter_3FCBC pos, void *const &val) {
     s32 idx;
-    if (self->size == 0) {
+    if (this->size == 0) {
         idx = 0;
     } else {
-        VecIter_3FCBC b = self->begin();
+        VecIter_3FCBC b = this->begin();
         VecIter_3FCBC tmp;
         idx = pos - b;
     }
-    if (self->cap < self->size + 1) {
-        func_0003FDCC((V_0003FDCC *) self, self->cap + 10);
+    if (this->cap < this->size + 1) {
+        func_0003FDCC((V_0003FDCC *) this, this->cap + 10);
     }
-    if (self->size > 0) {
-        void **p = self->data + self->size;
-        if (p != 0) *p = self->data[self->size - 1];
-        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
-        self->data[idx] = val;
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
     } else {
-        void **p = self->data;
+        void **p = this->data;
         if (p != 0) *p = val;
     }
-    self->size++;
-    return VecIter_3FCBC(self->data + idx);
+    this->size++;
+    return VecIter_3FCBC(this->data + idx);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FCBC);
@@ -3512,8 +3520,9 @@ struct Disp_403DC {
     FocusObj_403DC *focus;
     Vec_403DC list;
 };
-extern "C" s32 func_000403DC(void *self_, void *w_) {
-    Disp_403DC *self = (Disp_403DC *)self_;
+struct W_403DC { s32 Method(void *w_); };
+s32 W_403DC::Method(void *w_) {
+    Disp_403DC *self = (Disp_403DC *)((void *)this);
     FocusObj_403DC *w = (FocusObj_403DC *)w_;
     if (w == 0) {
         return 0;
@@ -3546,10 +3555,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
 
 #if FW_VERSION == 100
-extern "C" s32 func_00058918(s32 *self, s32 idx) {
-    if (idx < self[0x1B8 / 4]) {
+struct W_58918 { s32 Method(s32 idx); };
+s32 W_58918::Method(s32 idx) {
+    if (idx < ((s32 *)this)[0x1B8 / 4]) {
         s32 off = idx << 2;
-        s32 base = self[0x1B4 / 4];
+        s32 base = ((s32 *)this)[0x1B4 / 4];
         return *(s32 *) (base + off);
     }
     return 0;
@@ -3621,14 +3631,15 @@ struct Obj_40808 {
     u8 pad0[0x1B0];
     void *cur;
     Vec_40808 vec;
+    s32 Update(void *arg1);
 };
-extern "C" s32 func_00040808(Obj_40808 *self, void *arg1) {
-    for (VecIter_40808 it = self->vec.begin(); it != self->vec.end(); it++) {
+s32 Obj_40808::Update(void *arg1) {
+    for (VecIter_40808 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (*it == arg1) {
-            if (*it == self->cur) {
-                self->cur = 0;
+            if (*it == this->cur) {
+                this->cur = 0;
             }
-            self->vec.erase(it);
+            this->vec.erase(it);
             return 1;
         }
     }
@@ -6333,11 +6344,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053224);
 
 #if FW_VERSION >= 150
 void paf::PhWidget::PauseAnim(bool recurse) {
-#if FW_VERSION == 100
-    func_0005BD9C(this);
-#else
     this->PauseTimerAll();
-#endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
         for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
@@ -6347,11 +6354,7 @@ void paf::PhWidget::PauseAnim(bool recurse) {
 }
 
 void paf::PhWidget::StartAnim(bool recurse) {
-#if FW_VERSION == 100
-    func_0005BDC8(this);
-#else
     this->StartTimerAll();
-#endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
         for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {

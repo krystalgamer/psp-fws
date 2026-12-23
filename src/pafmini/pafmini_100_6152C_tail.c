@@ -58,16 +58,12 @@ struct PhMenuList100 {
     float unk6F4;
     u8 pad6F8[4];
     paf::PhWidget *unk6FC;
+    void SwapItems(s32 from, s32 to);
+    void SetItemCol(s32 idx, vec4 col);
+    vec4 GetItemSize();
 };
 
 extern "C" {
-void func_00077374(PhMenuList100 *self, paf::PhEvent *ev);
-void func_000774F4(PhMenuList100 *self, s32 a1, u8 a2);
-void func_000776C8(PhMenuList100 *self);
-vec4 func_0007BBD4(PhMenuList100 *self);
-s32 func_00078D54(PhMenuList100 *self, s32 a1, s32 a2, s32 a3);
-void func_000796DC(PhMenuList100 *self, s32 a1, s32 a2);
-void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col);
 }
 
 #if FW_VERSION == 100
@@ -106,9 +102,9 @@ s32 paf::PhMenuList::SetSelected(int idx) {
         return -1;
     }
     if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        func_0007BACC((PhMenuList100 *)self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        ((PhMenuList100 *)self)->SetItemCol(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    func_0007BACC((PhMenuList100 *)self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    ((PhMenuList100 *)self)->SetItemCol(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     self->sel6D0 = idx;
     ((paf::PhHandler *)self)->KillTimerCB(0x100000C);
     self->dirty6C8 = 1;
@@ -183,8 +179,9 @@ extern "C" void func_0007BD40(Menu_7BD40 *, Timer_7BD40 *);
 extern "C" void func_000610A4(void *, void *);
 extern "C" void func_000679A4(void *, float, float, s32);
 
-extern "C" s32 func_0007B6E8(void *self_, s32 idx) {
-    PhMenuList_7B6E8 *self = (PhMenuList_7B6E8 *)self_;
+struct Menu_7B6E8 { s32 Method(s32 idx); };
+s32 Menu_7B6E8::Method(s32 idx) {
+    PhMenuList_7B6E8 *self = (PhMenuList_7B6E8 *)((void *)this);
     float bottom = self->f354 + (float)(self->f33C - 1);
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;
@@ -195,9 +192,9 @@ extern "C" s32 func_0007B6E8(void *self_, s32 idx) {
         return -1;
     }
     if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        func_0007BACC((PhMenuList100 *)self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        ((PhMenuList100 *)self)->SetItemCol(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    func_0007BACC((PhMenuList100 *)self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    ((PhMenuList100 *)self)->SetItemCol(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     self->startY = self->curY;
     self->endY = -self->step334 * fidx;
     self->startW = self->curW;
@@ -242,19 +239,20 @@ extern "C" s32 func_0007B6E8(void *self_, s32 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_0007B6E8);
 #endif
 
-extern "C" void func_0007BA0C(PhMenuList100 *self, s32 from, s32 to) {
-    func_000796DC(self, from, to);
-    if (((self->flags >> 4) & 1) == 0) {
+extern "C" void func_000796DC(PhMenuList100 *, s32, s32);
+void PhMenuList100::SwapItems(s32 from, s32 to) {
+    func_000796DC(this, from, to);
+    if (((this->flags >> 4) & 1) == 0) {
         return;
     }
     for (s32 i = from; i <= to; i++) {
-        if (i >= 0 && i < self->unk338 && i == self->unk6D0) {
+        if (i >= 0 && i < this->unk338 && i == this->unk6D0) {
             vec4 col;
             col.x = 1.0f;
             col.y = 1.0f;
             col.z = 1.0f;
             col.w = 1.0f;
-            func_0007BACC(self, i, col);
+            this->SetItemCol(i, col);
         }
     }
 }
@@ -268,31 +266,31 @@ static inline vec4 mk_vec4(float x, float y, float z, float w) {
     return v;
 }
 
-extern "C" void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col) {
-    if (idx < self->unk344 || idx > self->unk348) {
+void PhMenuList100::SetItemCol(s32 idx, vec4 col) {
+    if (idx < this->unk344 || idx > this->unk348) {
         return;
     }
-    s32 slot = idx % (self->unk33C + 1);
-    for (u32 i = 0; i < self->unk6B8[slot].count; i++) {
-        PhMenuItemWidget *w = self->unk6B8[slot][i];
+    s32 slot = idx % (this->unk33C + 1);
+    for (u32 i = 0; i < this->unk6B8[slot].count; i++) {
+        PhMenuItemWidget *w = this->unk6B8[slot][i];
         if (w->unk1EC == 2) {
             func_000767EC(w, 0, (s32)&col);
         }
     }
 }
 
-extern "C" vec4 func_0007BBD4(PhMenuList100 *self) {
+vec4 PhMenuList100::GetItemSize() {
     vec4 res = mk_vec4(0.0f, 0.0f, 0.0f, 1.0f);
-    s32 sel = self->unk6D0;
-    if (sel < self->unk344 || sel > self->unk348) {
+    s32 sel = this->unk6D0;
+    if (sel < this->unk344 || sel > this->unk348) {
         return res;
     }
-    s32 slot = sel % (self->unk33C + 1);
-    PhMenuItemWidget *w = self->unk6B8[slot][0];
+    s32 slot = sel % (this->unk33C + 1);
+    PhMenuItemWidget *w = this->unk6B8[slot][0];
     if (((w->flags >> 12) & 1) == 0) {
         ((paf::PhWidget *)w)->vfunc94(0x12, res.x);
     }
-    float f = self->unk320;
+    float f = this->unk320;
     if (f != 0.0f) {
         res.x = f;
     }
@@ -347,39 +345,40 @@ struct Menu_7BD40 {
     float endH;
     float t0;
     paf::PhWidget *cursor;
+    void OnTimer(Timer_7BD40 *timer);
 };
 
-extern "C" void func_0007BD40(Menu_7BD40 *self, Timer_7BD40 *timer) {
+void Menu_7BD40::OnTimer(Timer_7BD40 *timer) {
     float t = timer->t;
-    if (self->dirty != 0) {
-        vec4 sz = func_0007BBD4((PhMenuList100 *)self);
+    if (this->dirty != 0) {
+        vec4 sz = func_0007BBD4((PhMenuList100 *)this);
         if (sz.x != 0.0f) {
-            self->startW = self->curW;
-            self->endW = sz.x;
-            self->startH = self->curH;
-            self->endH = sz.y;
-            self->t0 = t;
-            self->dirty = 0;
+            this->startW = this->curW;
+            this->endW = sz.x;
+            this->startH = this->curH;
+            this->endH = sz.y;
+            this->t0 = t;
+            this->dirty = 0;
         }
     }
     if (t < 1.0f) {
-        self->curY = (self->endY - self->startY) * t + self->startY;
-        t = (t - self->t0) / (1.0f - self->t0);
-        self->curW = (self->endW - self->startW) * t + self->startW;
-        self->curH = (self->endH - self->startH) * t + self->startH;
+        this->curY = (this->endY - this->startY) * t + this->startY;
+        t = (t - this->t0) / (1.0f - this->t0);
+        this->curW = (this->endW - this->startW) * t + this->startW;
+        this->curH = (this->endH - this->startH) * t + this->startH;
     } else {
-        paf::PhWidget *c0 = self->cursor;
-        self->curY = self->endY;
-        self->curW = self->endW;
-        self->curH = self->endH;
+        paf::PhWidget *c0 = this->cursor;
+        this->curY = this->endY;
+        this->curW = this->endW;
+        this->curH = this->endH;
         if (!((u8)((paf::PhHandler *)c0)->IsTimerCB(0x1000002))) {
-            self->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+            this->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 0.0f));
         }
     }
-    paf::PhWidget *c = self->cursor;
-    c->SetPos_ontimer(vec4(0.0f, self->curY, 0.0f, 1.0f), 0);
+    paf::PhWidget *c = this->cursor;
+    c->SetPos_ontimer(vec4(0.0f, this->curY, 0.0f, 1.0f), 0);
     ((paf::PhHandler *)c)->KillTimerCB(0x1000001);
-    ((s32 (*)(paf::PhWidget *, s32, const vec4 &))(*(void ***)self->cursor)[0x74 / 4])(self->cursor, 0x12, vec4(self->curW + D_000D8BE8, self->curH, 0.0f, 1.0f));
+    ((s32 (*)(paf::PhWidget *, s32, const vec4 &))(*(void ***)this->cursor)[0x74 / 4])(this->cursor, 0x12, vec4(this->curW + D_000D8BE8, this->curH, 0.0f, 1.0f));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_0007BD40);
@@ -600,23 +599,24 @@ struct PhNumSpin_6443C {
     Arr_6443C<u8> f6C4;
     Arr_6443C<u8> f6D4;
     Arr_6443C<LblV_6443C *> f6E4[2];
+    void Update();
 };
 
-extern "C" void func_0006443C(PhNumSpin_6443C *self) {
-    if (self->f348 != self->f344) {
-        s32 prevVal = self->f348;
+void PhNumSpin_6443C::Update() {
+    if (this->f348 != this->f344) {
+        s32 prevVal = this->f348;
         if (prevVal == -1) {
-            prevVal = self->f338;
+            prevVal = this->f338;
         }
-        s32 curVal = self->f344;
-        u32 prevDigits = self->f6E4[0].size();
-        u32 curDigits = self->f6E4[0].size();
-        float totalWidth = self->f354;
-        if (self->f675) {
+        s32 curVal = this->f344;
+        u32 prevDigits = this->f6E4[0].size();
+        u32 curDigits = this->f6E4[0].size();
+        float totalWidth = this->f354;
+        if (this->f675) {
             prevDigits = 0;
             {
-                s32 v = self->f348;
-                for (u32 i = 0; i < self->f6B4.size(); i++) {
+                s32 v = this->f348;
+                for (u32 i = 0; i < this->f6B4.size(); i++) {
                     v /= 10;
                     prevDigits++;
                     if (v == 0) {
@@ -627,10 +627,10 @@ extern "C" void func_0006443C(PhNumSpin_6443C *self) {
             curDigits = 0;
             totalWidth = 0.0f;
             {
-                s32 v = self->f344;
-                for (u32 i = 0; i < self->f6B4.size(); i++) {
+                s32 v = this->f344;
+                for (u32 i = 0; i < this->f6B4.size(); i++) {
                     v /= 10;
-                    totalWidth += self->f6B4[i];
+                    totalWidth += this->f6B4[i];
                     curDigits++;
                     if (v == 0) {
                         break;
@@ -639,53 +639,53 @@ extern "C" void func_0006443C(PhNumSpin_6443C *self) {
             }
         }
         float x;
-        if (self->f350 & 1) {
+        if (this->f350 & 1) {
             x = totalWidth;
-        } else if (self->f350 & 2) {
+        } else if (this->f350 & 2) {
             x = 0.0f;
         } else {
             x = totalWidth * 0.5f;
         }
-        for (u32 i = 0; i < self->f6E4[0].size(); i++) {
-            u8 base = self->f6C4[i];
+        for (u32 i = 0; i < this->f6E4[0].size(); i++) {
+            u8 base = this->f6C4[i];
             u8 prevD = prevVal % base;
             u8 curD = curVal % base;
-            x -= self->f6B4[i];
-            if (prevD != curD || i >= prevDigits || self->f348 == -1) {
-                u8 oldSlot = self->f6D4[i];
-                u8 newSlot = self->f6D4[i] ^ 1;
-                func_0007686C(self->f6E4[newSlot][i], (s32)self->f68C[curD]);
-                if (self->f333 != 0) {
-                    vec4 pos = ((paf::PhWidget *)self->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_6443C(0.0f, 0.0f, 0.0f, 1.0f));
+            x -= this->f6B4[i];
+            if (prevD != curD || i >= prevDigits || this->f348 == -1) {
+                u8 oldSlot = this->f6D4[i];
+                u8 newSlot = this->f6D4[i] ^ 1;
+                func_0007686C(this->f6E4[newSlot][i], (s32)this->f68C[curD]);
+                if (this->f333 != 0) {
+                    vec4 pos = ((paf::PhWidget *)this->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_6443C(0.0f, 0.0f, 0.0f, 1.0f));
                     pos.y = 0.0f;
-                    self->f6E4[oldSlot][i]->SetPos(pos, 0);
-                    pos.y = 10.0f * (float)self->f34C;
-                    self->f6E4[oldSlot][i]->SetAnim(0x01000001, self->f358, 0.0f, 4, pos);
-                    self->f6E4[newSlot][i]->SetPos(mkv_6443C(x, -10.0f * (float)self->f34C, 0.0f, 1.0f), 0);
-                    self->f6E4[newSlot][i]->SetAnim(0x01000001, self->f358, 0.0f, 4, mkv_6443C(x, 0.0f, 0.0f, 1.0f));
-                    self->f6E4[oldSlot][i]->SetAnim(0x01000002, self->f358, 0.0f, 4, mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
-                    self->f6E4[newSlot][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
-                    self->f6E4[newSlot][i]->SetAnim(0x01000002, self->f358, 0.0f, 4, mkv_6443C(1.0f, 1.0f, 1.0f, 1.0f));
+                    this->f6E4[oldSlot][i]->SetPos(pos, 0);
+                    pos.y = 10.0f * (float)this->f34C;
+                    this->f6E4[oldSlot][i]->SetAnim(0x01000001, this->f358, 0.0f, 4, pos);
+                    this->f6E4[newSlot][i]->SetPos(mkv_6443C(x, -10.0f * (float)this->f34C, 0.0f, 1.0f), 0);
+                    this->f6E4[newSlot][i]->SetAnim(0x01000001, this->f358, 0.0f, 4, mkv_6443C(x, 0.0f, 0.0f, 1.0f));
+                    this->f6E4[oldSlot][i]->SetAnim(0x01000002, this->f358, 0.0f, 4, mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetAnim(0x01000002, this->f358, 0.0f, 4, mkv_6443C(1.0f, 1.0f, 1.0f, 1.0f));
                 } else {
-                    self->f6E4[newSlot][i]->SetPos(mkv_6443C(x, 0.0f, 0.0f, 1.0f), 0);
-                    self->f6E4[oldSlot][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
-                    self->f6E4[newSlot][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 1.0f));
+                    this->f6E4[newSlot][i]->SetPos(mkv_6443C(x, 0.0f, 0.0f, 1.0f), 0);
+                    this->f6E4[oldSlot][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 1.0f));
                 }
-                self->f6D4[i] = newSlot;
+                this->f6D4[i] = newSlot;
             } else {
                 if (prevDigits != curDigits) {
-                    self->f6E4[self->f6D4[i]][i]->SetPos(mkv_6443C(x, 0.0f, 0.0f, 1.0f), 0);
+                    this->f6E4[this->f6D4[i]][i]->SetPos(mkv_6443C(x, 0.0f, 0.0f, 1.0f), 0);
                 }
             }
             if (i >= curDigits) {
-                self->f6E4[self->f6D4[i]][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
+                this->f6E4[this->f6D4[i]][i]->SetColor(mkv_6443C(1.0f, 1.0f, 1.0f, 0.0f));
             }
-            u8 b2 = self->f6C4[i];
+            u8 b2 = this->f6C4[i];
             prevVal /= b2;
             curVal /= b2;
         }
     }
-    func_00068CE0(self);
+    func_00068CE0(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_0006443C);
@@ -812,44 +812,48 @@ INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064BBC);
 struct PhNumSpin_64D3C {
     u8 pad0[0x68C];
     s32 arr[10];
+    s32 SetPropBool(u32 key, s32 prop, bool val);
+    s32 SetPropInt(u32 key, s32 prop, s32 val);
+    s32 SetPropVec(u32 key, s32 prop, const vec4 &val);
+    s32 GetProp(s32 prop, u32 key);
 };
 extern "C" s32 func_00069010(void *, u32, s32, bool);
 extern "C" s32 func_00069124(void *, u32, s32, s32);
 extern "C" s32 func_00069340(void *, u32, s32, const vec4 &);
 extern "C" s32 func_000695A0(void *, s32, u32);
 
-extern "C" s32 func_00064D3C(PhNumSpin_64D3C *self, u32 key, s32 prop, bool val) {
+s32 PhNumSpin_64D3C::SetPropBool(u32 key, s32 prop, bool val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_00069010(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_00069010(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, bool))func_00049FE8)(self->arr[idx], prop, val);
+            return ((s32 (*)(s32, s32, bool))func_00049FE8)(this->arr[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, bool))func_00049FE8)(self->arr[i], prop, val);
+                r |= ((s32 (*)(s32, s32, bool))func_00049FE8)(this->arr[i], prop, val);
             }
             return r;
     }
-    return func_00069010(self, key, prop, val);
+    return func_00069010(this, key, prop, val);
 }
 
-extern "C" s32 func_00064E20(PhNumSpin_64D3C *self, u32 key, s32 prop, s32 val) {
+s32 PhNumSpin_64D3C::SetPropInt(u32 key, s32 prop, s32 val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_00069124(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_00069124(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, s32))func_0004A0A4)(self->arr[idx], prop, val);
+            return ((s32 (*)(s32, s32, s32))func_0004A0A4)(this->arr[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, s32))func_0004A0A4)(self->arr[i], prop, val);
+                r |= ((s32 (*)(s32, s32, s32))func_0004A0A4)(this->arr[i], prop, val);
             }
             return r;
     }
-    return func_00069124(self, key, prop, val);
+    return func_00069124(this, key, prop, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064D3C);
@@ -902,75 +906,76 @@ struct NumSpin_64F08 {
     u8 pad674[0x18];
     s32 texts68C[10];
     FloatArr_64F08 widths6B4;
+    s32 SetPropFloat(u32 key, s32 prop, float val);
 };
 
-extern "C" s32 func_00064F08(NumSpin_64F08 *self, u32 key, s32 prop, float val) {
+s32 NumSpin_64F08::SetPropFloat(u32 key, s32 prop, float val) {
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
     s32 idx = (s32)(key >> 16);
     if (prop == 0x33) {
-        if (idx < 0 || idx >= self->widths6B4.count) return 0;
-        self->widths6B4[idx] = val;
-        self->totalW354 = 0.0f;
-        for (u32 i = 0; i < (u32)self->widths6B4.count; i++) {
-            self->totalW354 += self->widths6B4[i];
+        if (idx < 0 || idx >= this->widths6B4.count) return 0;
+        this->widths6B4[idx] = val;
+        this->totalW354 = 0.0f;
+        for (u32 i = 0; i < (u32)this->widths6B4.count; i++) {
+            this->totalW354 += this->widths6B4[i];
         }
-        if (self->sizeX320 == 0.0f) {
-            vec4 v(self->totalW354 + 44.0f, 0.0f, 0.0f, 1.0f);
-            self->child670->SetStyle74(0x12, v);
+        if (this->sizeX320 == 0.0f) {
+            vec4 v(this->totalW354 + 44.0f, 0.0f, 0.0f, 1.0f);
+            this->child670->SetStyle74(0x12, v);
         }
-        self->vC8();
+        this->vC8();
         return 0;
     }
-    if (idx < 0 || idx >= 10) return func_00069238(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_00069238(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, float))func_0004A184)(self->texts68C[idx], prop, val);
+            return ((s32 (*)(s32, s32, float))func_0004A184)(this->texts68C[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, float))func_0004A184)(self->texts68C[i], prop, val);
+                r |= ((s32 (*)(s32, s32, float))func_0004A184)(this->texts68C[i], prop, val);
             }
             return r;
     }
-    return func_00069238(self, key, prop, val);
+    return func_00069238(this, key, prop, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064F08);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000650BC(PhNumSpin_64D3C *self, u32 key, s32 prop, const vec4 &val) {
+s32 PhNumSpin_64D3C::SetPropVec(u32 key, s32 prop, const vec4 &val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_00069340(self, key, prop, val);
+    if (idx < 0 || idx >= 10) return func_00069340(this, key, prop, val);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32, const vec4 &))func_0004A290)(self->arr[idx], prop, val);
+            return ((s32 (*)(s32, s32, const vec4 &))func_0004A290)(this->arr[idx], prop, val);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32, const vec4 &))func_0004A290)(self->arr[i], prop, val);
+                r |= ((s32 (*)(s32, s32, const vec4 &))func_0004A290)(this->arr[i], prop, val);
             }
             return r;
     }
-    return func_00069340(self, key, prop, val);
+    return func_00069340(this, key, prop, val);
 }
 
-extern "C" s32 func_000651A4(PhNumSpin_64D3C *self, s32 prop, u32 key) {
+s32 PhNumSpin_64D3C::GetProp(s32 prop, u32 key) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;
-    if (idx < 0 || idx >= 10) return func_000695A0(self, prop, key);
+    if (idx < 0 || idx >= 10) return func_000695A0(this, prop, key);
     switch (cmd) {
         case 9:
-            return ((s32 (*)(s32, s32))func_0004A5A4)(self->arr[idx], prop);
+            return ((s32 (*)(s32, s32))func_0004A5A4)(this->arr[idx], prop);
         case 10:
             for (s32 i = 0; i < 10; i++) {
-                r |= ((s32 (*)(s32, s32))func_0004A5A4)(self->arr[i], prop);
+                r |= ((s32 (*)(s32, s32))func_0004A5A4)(this->arr[i], prop);
             }
             return r;
     }
-    return func_000695A0(self, prop, key);
+    return func_000695A0(this, prop, key);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_000650BC);
@@ -986,14 +991,15 @@ struct PhNumSpin_7D0C8 {
     u8 f332;
     u8 p2[0x359];
     struct PafDequeOwner *f68C[10];
+    void SetCol(const vec4 &col);
 };
 struct Kf_6152C { float v; };
 extern "C" const Kf_6152C D_00105DA8 = {1.0f};
-extern "C" void func_0007D0C8(PhNumSpin_7D0C8 *self, const vec4 &col) {
-    self->f210 = clamp4(col, 0.0f, D_00105DA8.v);
-    if (self->f332 != 0) {
+void PhNumSpin_7D0C8::SetCol(const vec4 &col) {
+    this->f210 = clamp4(col, 0.0f, D_00105DA8.v);
+    if (this->f332 != 0) {
         for (s32 i = 0; i < 10; i++) {
-            func_0004A6D8(self->f68C[i], 0, (s32) &col);
+            func_0004A6D8(this->f68C[i], 0, (s32) &col);
         }
     }
 }
@@ -1037,19 +1043,20 @@ struct PhNumSpin_65908 {
     float f354;
     u8 p1[0x318];
     PhNumSpinV_65908 *f670;
+    void Update();
 };
 struct Kf4_6152C { float v[4]; };
 extern "C" const Kf_6152C D_00105DBC = {0.5f};
 extern "C" const Kf4_6152C D_00105DC0 = {{1.0f, 0.0f, 0.0f, 0.0f}};
-extern "C" void func_00065908(PhNumSpin_65908 *self) {
+void PhNumSpin_65908::Update() {
     float x = 0.0f;
-    if (self->f350 & 1) {
-        x = self->f354 * D_00105DBC.v;
-    } else if (self->f350 & 2) {
-        x = -self->f354 * D_00105DBC.v;
+    if (this->f350 & 1) {
+        x = this->f354 * D_00105DBC.v;
+    } else if (this->f350 & 2) {
+        x = -this->f354 * D_00105DBC.v;
     }
     vec4 v(x, 0.0f, 0.0f, D_00105DC0.v[0]);
-    self->f670->v29(0x10, v);
+    this->f670->v29(0x10, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00065908);

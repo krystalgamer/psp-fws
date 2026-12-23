@@ -124,21 +124,22 @@ extern "C" s32 func_000530E4(PngCtx_52ED8 *ctx, u8 *buf, s32 stride, s32 (*cb)(v
 
 extern "C" s32 func_00056170(void *png, void *dst, s32 w, s32 h, s32 stride);
 
-extern "C" s32 func_00041A5C(char *self, void *dst, s32 stride) {
-    if (*(u8 *)(self + 0x11) == 0 && func_00052AF0((PngReader_52AF0 *) self) == 0) {
+struct BmpDec_41A5C { s32 Method(void *dst, s32 stride); };
+s32 BmpDec_41A5C::Method(void *dst, s32 stride) {
+    if (*(u8 *)(((char *)this) + 0x11) == 0 && func_00052AF0((PngReader_52AF0 *) ((char *)this)) == 0) {
         return 0;
     }
-    if (sce_paf_private_setjmp(*(s32 *)(self + 4)) != 0) {
+    if (sce_paf_private_setjmp(*(s32 *)(((char *)this) + 4)) != 0) {
         return 0;
     }
     if (dst == 0) {
         return 0;
     }
-    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(self + 4));
-    if (func_00056170(*(void **)(self + 4), dst, *(s32 *)(self + 0x24), *(s32 *)(self + 0x28), stride) != 0) {
+    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(((char *)this) + 4));
+    if (func_00056170(*(void **)(((char *)this) + 4), dst, *(s32 *)(((char *)this) + 0x24), *(s32 *)(((char *)this) + 0x28), stride) != 0) {
         return 0;
     }
-    png_read_end(*(void **)(self + 4), *(void **)(self + 0xC));
+    png_read_end(*(void **)(((char *)this) + 4), *(void **)(((char *)this) + 0xC));
     return 1;
 }
 
@@ -260,7 +261,8 @@ struct Arg_41C90 {
     s32 f4;
 };
 
-extern "C" s32 func_00041C90(void *self, Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+struct BmpDec_41C90 { s32 Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6); };
+s32 BmpDec_41C90::Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     if (a1->f4 == 0) {
         return 0;
     }
@@ -272,9 +274,9 @@ extern "C" s32 func_00041C90(void *self, Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, 
         return 0;
     }
 #if FW_VERSION == 100
-    if (func_00041D40(self, (BmpDec_41D40 *)&obj, (void *)a4, (void *)a5, (ImgAttr_41D40 *)a6) == 0) {
+    if (func_00041D40(((void *)this), (BmpDec_41D40 *)&obj, (void *)a4, (void *)a5, (ImgAttr_41D40 *)a6) == 0) {
 #else
-    if (func_00041D40(self, &obj, a4, a5, a6) == 0) {
+    if (func_00041D40(((void *)this), &obj, a4, a5, a6) == 0) {
 #endif
         return 0;
     }
@@ -390,7 +392,8 @@ struct BmpReader_41ED0 {
     ~BmpReader_41ED0() { func_00058420((Unk_func_00058420_0 *)this); }
 };
 
-extern "C" s32 func_00041ED0(void *self, void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg) {
+struct BmpDec_41ED0 { s32 Method(void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg); };
+s32 BmpDec_41ED0::Method(void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg) {
     if (buf == 0 || size == 0 || surf == 0 || info == 0) {
         return 0;
     }
@@ -402,7 +405,7 @@ extern "C" s32 func_00041ED0(void *self, void *surf, void *clut, Info_565E8 *inf
     if (obj.err != 0) {
         return 0;
     }
-    if (func_000565E8(self, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+    if (func_000565E8(((void *)this), (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
         return 0;
     }
     return 1;
@@ -420,7 +423,8 @@ struct BmpReader_41FE0 {
     ~BmpReader_41FE0() { func_00058420((Unk_func_00058420_0 *)this); }
 };
 
-extern "C" s32 func_00041FE0(void *self, void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg) {
+struct BmpDec_41FE0 { s32 Method(void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg); };
+s32 BmpDec_41FE0::Method(void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg) {
     if (st->f4 == 0 || ((surf == NULL) | (info == NULL))) {
         return 0;
     }
@@ -428,7 +432,7 @@ extern "C" s32 func_00041FE0(void *self, void *surf, void *clut, Info_565E8 *inf
     if (obj.err != 0) {
         return 0;
     }
-    if (func_000565E8(self, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+    if (func_000565E8(((void *)this), (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
         return 0;
     }
     return 1;
@@ -470,7 +474,8 @@ s32 func_00057000(void *, Bmp_57000 *, u8 *, Info_57000 *, s32 (*)(void *), void
 s32 func_00057358(void *, Bmp_57358 *, u8 *, Size_56908 *, s32 (*)(void *), void *);
 }
 
-extern "C" s32 func_000565E8(void *self, Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6) {
+struct BmpDec_565E8 { s32 Method(Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6); };
+s32 BmpDec_565E8::Method(Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6) {
     if (!func_000584B8(bmp)) {
         return 0;
     }
@@ -489,12 +494,12 @@ extern "C" s32 func_000565E8(void *self, Bmp_565E8 *bmp, void *surf, void *clut,
         if (!pal) {
             return 0;
         }
-        if (!func_00056708(self, p, pal, info->numColors)) {
+        if (!func_00056708(((void *)this), p, pal, info->numColors)) {
             return 0;
         }
     }
     void *dst = *(void **)func_000498D8((Unk_func_000498D8_0 *)surf, 0);
-    return func_000567D4(self, bmp, dst, info, a5, a6) != 0;
+    return func_000567D4(((void *)this), bmp, dst, info, a5, a6) != 0;
 }
 
 extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total);
@@ -521,26 +526,27 @@ extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total) {
     return 1;
 }
 
-extern "C" s32 func_000567D4(void *self, Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s32 a5) {
+struct BmpDec_567D4 { s32 Method(Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s32 a5); };
+s32 BmpDec_567D4::Method(Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s32 a5) {
     u16 bpp = bmp->bpp;
     u32 comp = bmp->comp;
     if (bpp == 1 && comp == 0) {
-        return func_00056908(self, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00056908(((void *)this), (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 4 && comp == 0) {
-        return func_00056B7C(self, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00056B7C(((void *)this), (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 8 && comp == 0) {
-        return func_00056D04(self, bmp, dst, info, a4, a5);
+        return func_00056D04(((void *)this), bmp, dst, info, a4, a5);
     }
     if (bpp == 24 && comp == 0) {
-        return func_00056E58(self, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00056E58(((void *)this), (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 16 && (comp == 0 || comp == 3)) {
-        return func_00057000(self, (Bmp_57000 *) bmp, (u8 *) dst, (Info_57000 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00057000(((void *)this), (Bmp_57000 *) bmp, (u8 *) dst, (Info_57000 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 32 && (comp == 0 || comp == 3)) {
-        return func_00057358(self, (Bmp_57358 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00057358(((void *)this), (Bmp_57358 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     return 0;
 }
@@ -568,7 +574,8 @@ static inline u8 test_bit_56908(u8 b, u8 mask) {
     return r;
 }
 
-extern "C" s32 func_00056908(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
+struct BmpDec_56908 { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+s32 BmpDec_56908::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = sz->w;
     u32 h = sz->h;
@@ -632,7 +639,8 @@ extern "C" s32 func_00056908(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz
     return 1;
 }
 
-extern "C" s32 func_00056B7C(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
+struct BmpDec_56B7C { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+s32 BmpDec_56B7C::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w1 = sz->w + 1;
     u32 h = sz->h;
@@ -673,7 +681,8 @@ extern "C" s32 func_00056B7C(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz
     return 1;
 }
 
-extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
+struct BmpDec_56D04 { s32 Method(Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i); };
+s32 BmpDec_56D04::Method(Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
     u8 *dst = (u8 *)dst_v;
     s32 (*cb)(void *) = (s32 (*)(void *))cb_i;
     void *cbArg = (void *)cbArg_i;
@@ -707,7 +716,8 @@ extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8
     return 1;
 }
 
-extern "C" s32 func_00056E58(void *self, Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
+struct BmpDec_56E58 { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+s32 BmpDec_56E58::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = sz->w;
     u32 h = sz->h;
@@ -775,7 +785,8 @@ struct Info_57000 {
     u8 pad8[0x30];
     s32 format;
 };
-extern "C" s32 func_00057000(void *self, Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg) {
+struct BmpDec_57000 { s32 Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg); };
+s32 BmpDec_57000::Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = info->w;
     u32 h = info->h;
@@ -840,9 +851,9 @@ extern "C" s32 func_00057000(void *self, Bmp_57000 *bmp, u8 *dst, Info_57000 *in
             p = buf;
             for (x = 0; x < w; x++) {
                 px = mk16_57000(p);
-                *out++ = func_00043228((s32)self, (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
-                *out++ = func_00043228((s32)self, (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[0].fC, 8);
-                *out++ = func_00043228((s32)self, (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)((void *)this), (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)((void *)this), (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)((void *)this), (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[0].fC, 8);
                 *out++ = 0xFF;
                 p += 2;
             }
@@ -869,7 +880,8 @@ struct Bmp_57358 {
     u8 pad2[0x5A];
     Chan_57358 ch[3];
 };
-extern "C" s32 func_00057358(void *self, Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
+struct BmpDec_57358 { s32 Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = sz->w;
     u32 h = sz->h;
@@ -903,9 +915,9 @@ extern "C" s32 func_00057358(void *self, Bmp_57358 *bmp, u8 *dst, Size_56908 *sz
         if (w == 0) continue;
         do {
             u32 px = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
-            *out++ = func_00043228((s32)self, (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
-            *out++ = func_00043228((s32)self, (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[1].fC, 8);
-            *out++ = func_00043228((s32)self, (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[2].fC, 8);
+            *out++ = func_00043228((s32)((void *)this), (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
+            *out++ = func_00043228((s32)((void *)this), (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[1].fC, 8);
+            *out++ = func_00043228((s32)((void *)this), (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[2].fC, 8);
             *out++ = 0xFF;
             p += 4;
             x++;

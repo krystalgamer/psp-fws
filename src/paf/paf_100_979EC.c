@@ -10,15 +10,10 @@
 struct PhXmChild_979EC {
     void **vt;
 };
-struct PhXmBar_979EC {
-    u8 pad[0x360];
-    PhXmChild_979EC **arr360;
-};
-
-extern "C" s32 func_000979EC(PhXmBar_979EC *self, u32 style, float v) {
+s32 paf::PhXmBar::SetBarStyleFloat(u32 style, float v) {
     u32 lo = style & 0xFFFF;
     if ((s32) lo < 0x2F) {
-        return ((paf::PhWidget *) self)->paf::PhWidget::SetStyle(lo, (s32) lo);
+        return paf::PhWidget::SetStyle(lo, (s32) lo);
     }
     if ((s32) lo < 0x4F) {
         u32 hi = style >> 24;
@@ -26,7 +21,7 @@ extern "C" s32 func_000979EC(PhXmBar_979EC *self, u32 style, float v) {
         if (mid == 0xFF) {
             mid = 0xFFFF;
         }
-        PhXmChild_979EC *c = *(PhXmChild_979EC **)((u8 *) self->arr360 + (hi << 2));
+        PhXmChild_979EC *c = *(PhXmChild_979EC **)((u8 *) columns + (hi << 2));
         return ((s32 (*)(PhXmChild_979EC *, u32, float)) c->vt[0x70 / 4])(c, (mid << 16) | lo, v);
     }
     return -1;
@@ -219,81 +214,71 @@ int func_00098404(paf::PhHandler *h, int i, s32 a, s32 b) {
     return 0;
 }
 
-extern "C" void func_000F4A98(void *a, char *ev, char *self);
-
-void func_000F4A98(void *a, char *ev, char *self) {
-    s32 off = *(s32 *)(self + 0x338) << 2;
-    void *o = *(void **)(*(s32 *)(self + 0x360) + off);
+void paf::PhXmBar::OnListCb1(paf::PhWidget *a, paf::PhEvent *ev, paf::PhXmBar *bar) {
+    s32 off = bar->curList << 2;
+    void *o = *(void **)((u8 *)bar->columns + off);
     if (o == a) {
-        *(s32 *)(ev + 0x10) = *(s32 *)(ev + 0xC);
-        *(s32 *)(ev + 0xC) = *(s32 *)(self + 0x338);
-        ((paf::PhHandler *)(self))->DoCallBack(0x80001, (paf::PhEvent *)(ev));
+        ev->unk10 = ev->unkC;
+        ev->unkC = bar->curList;
+        bar->DoCallBack(0x80001, ev);
     }
 }
 
-extern "C" void func_000F4AFC(void *a, char *ev, char *self);
-
-void func_000F4AFC(void *a, char *ev, char *self) {
-    s32 off = *(s32 *)(self + 0x338) << 2;
-    void *o = *(void **)(*(s32 *)(self + 0x360) + off);
+void paf::PhXmBar::OnListCb2(paf::PhWidget *a, paf::PhEvent *ev, paf::PhXmBar *bar) {
+    s32 off = bar->curList << 2;
+    void *o = *(void **)((u8 *)bar->columns + off);
     if (o == a) {
-        *(s32 *)(ev + 0x10) = *(s32 *)(ev + 0xC);
-        *(s32 *)(ev + 0xC) = *(s32 *)(self + 0x338);
-        ((paf::PhHandler *)(self))->DoCallBack(0x80002, (paf::PhEvent *)(ev));
+        ev->unk10 = ev->unkC;
+        ev->unkC = bar->curList;
+        bar->DoCallBack(0x80002, ev);
     }
 }
 
-extern "C" void func_000F4B60(void *a, char *ev, char *self);
-
-void func_000F4B60(void *a, char *ev, char *self) {
-    s32 off = *(s32 *)(self + 0x338) << 2;
-    void *o = *(void **)(*(s32 *)(self + 0x360) + off);
+void paf::PhXmBar::OnListCb3(paf::PhWidget *a, paf::PhEvent *ev, paf::PhXmBar *bar) {
+    s32 off = bar->curList << 2;
+    void *o = *(void **)((u8 *)bar->columns + off);
     if (o == a) {
-        s32 t = *(s32 *)(ev + 0x10);
-        s32 u = *(s32 *)(ev + 0xC);
-        *(s32 *)(ev + 0x18) = t;
-        s32 c = *(s32 *)(self + 0x338);
-        *(s32 *)(ev + 0x10) = u;
-        *(s32 *)(ev + 0x14) = c;
-        *(s32 *)(ev + 0xC) = *(s32 *)(self + 0x338);
-        ((paf::PhHandler *)(self))->DoCallBack(0x80005, (paf::PhEvent *)(ev));
+        s32 t = ev->unk10;
+        s32 u = ev->unkC;
+        *(s32 *)((char *)ev + 0x18) = t;
+        s32 c = bar->curList;
+        ev->unk10 = u;
+        *(s32 *)((char *)ev + 0x14) = c;
+        ev->unkC = bar->curList;
+        bar->DoCallBack(0x80005, ev);
     }
 }
 
-extern "C" void func_000F4BD4(void *a, char *ev, char *self);
-
-void func_000F4BD4(void *a, char *ev, char *self) {
-    s32 n = *(s32 *)(self + 0x334);
+void paf::PhXmBar::OnListCb4(paf::PhWidget *a, paf::PhEvent *ev, paf::PhXmBar *bar) {
+    s32 n = bar->numColumns;
     s32 i = 0;
     if (n > 0) {
-        void **p = *(void ***)(self + 0x360);
+        void **p = (void **)bar->columns;
         for (; i < n; i++, p++) {
             if (*p == a)
                 break;
         }
     }
-    s32 old = *(s32 *)(ev + 0xC);
-    *(s32 *)(ev + 0xC) = i;
-    *(s32 *)(ev + 0x10) = old;
-    ((paf::PhHandler *)(self))->DoCallBack(0x80003, (paf::PhEvent *)(ev));
+    s32 old = ev->unkC;
+    ev->unkC = i;
+    ev->unk10 = old;
+    bar->DoCallBack(0x80003, ev);
 }
 
-extern "C" void func_000F4C38(void *a, char *ev, char *self);
-
-void func_000F4C38(void *a, char *ev, char *self) {
-    s32 n = *(s32 *)(self + 0x334);
+void paf::PhXmBar::OnListCb5(paf::PhWidget *a, paf::PhEvent *ev, paf::PhXmBar *bar) {
+    s32 n = bar->numColumns;
     s32 i = 0;
     if (n > 0) {
-        void **p = *(void ***)(self + 0x360);
+        void **p = (void **)bar->columns;
         for (; i < n; i++, p++) {
             if (*p == a)
                 break;
         }
     }
-    s32 old = *(s32 *)(ev + 0xC);
-    *(s32 *)(ev + 0xC) = i;
-    *(s32 *)(ev + 0x10) = old;
-    ((paf::PhHandler *)(self))->DoCallBack(0x80004, (paf::PhEvent *)(ev));
+    s32 old = ev->unkC;
+    ev->unkC = i;
+    ev->unk10 = old;
+    bar->DoCallBack(0x80004, ev);
 }
 
 void func_000F4C9C(s32 arg0, s32 arg1, s32 arg2) {
@@ -367,12 +352,10 @@ extern "C" void func_000F4DE4(void *a_, int n) {
     a->cap = n;
 }
 
-extern "C" s32 func_000F4EA4(char *self, s32 a1, s32 a2);
-
-s32 func_000F4EA4(char *self, s32 a1, s32 a2) {
-    s32 idx = *(s32 *)(self + 0x338);
+s32 paf::PhXmBar::SetBarFocus(s32 a1, s32 a2) {
+    s32 idx = curList;
     s32 off = idx << 2;
-    char *o = *(char **)(*(s32 *)(self + 0x360) + off);
+    char *o = *(char **)((u8 *)columns + off);
     return (*(s32 (**)(char *, s32, s32))(*(char **)o + 0xB8))(o, a1, a2 & 0xFF);
 }
 
@@ -442,13 +425,12 @@ void paf::PhXmItem::FocusIn(float a, float b) {
 
 extern const u32 D_0012FAF8[1] = {0x3F800000};
 struct VF535C { float x, y, z, w; };
-extern "C" void func_000F535C(void ***self, float a, float b);
 
-extern "C" void func_000F535C(void ***self, float a, float b) {
-    void **vt = *self;
+void paf::PhXmItem::FocusOut(float a, float b) {
+    void **vt = *(void ***)this;
     float one = (*(const float*)D_0012FAF8);
     VF535C v = {one, one, one, one};
-    ((void (*)(void ***, s32, float, float, s32, VF535C *)) vt[0xC4 / 4])(self, 0x100000B, a, b, 4, &v);
+    ((void (*)(paf::PhXmItem *, s32, float, float, s32, VF535C *)) vt[0xC4 / 4])(this, 0x100000B, a, b, 4, &v);
 }
 
 void func_000F53A4(void) {
@@ -473,19 +455,18 @@ int paf::PhXmItem::LabelScrollSet(vec4 const &v, float a, float b) {
     return SetAnim(0x100001D, a, b, 0, v);
 }
 
-extern "C" void func_000F54B0(paf::PhXmItem *self, bool flag, float a, float b) {
-    self->SetAnim(0x100001F, a + a / 3.0f, b + a / 6.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
-    self->SetAnim(0x1000021, a, b, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+void paf::PhXmItem::SetSubLabel(bool flag, float a, float b) {
+    SetAnim(0x100001F, a + a / 3.0f, b + a / 6.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    SetAnim(0x1000021, a, b, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
     if (flag) {
-        self->SetAnim(0x1000017, a + a / 6.0f, b, 0, vec4(-137.0f, 0.0f, 0.0f, 1.0f));
+        SetAnim(0x1000017, a + a / 6.0f, b, 0, vec4(-137.0f, 0.0f, 0.0f, 1.0f));
     }
 }
 
-extern "C" void func_000F55E0(void *self_, float a, float b) {
-    paf::PhXmItem *self = (paf::PhXmItem *)self_;
-    self->SetAnim(0x100001F, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    self->SetAnim(0x1000021, a, b + a / 6.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    self->SetAnim(0x1000017, a * 0.5f, b, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+void paf::PhXmItem::CloseOff(float a, float b) {
+    SetAnim(0x100001F, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000021, a, b + a / 6.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000017, a * 0.5f, b, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
 void paf::PhXmItem::PlayerStart(float a, float b) {
@@ -545,18 +526,17 @@ extern "C" void func_000F59E4(void *o_, float x, float y, float z) {
     (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000C, 4, v, y, z);
 }
 
-extern "C" void func_000F5A30(void *self_, vec4 const &v, float a, float b, int flag) {
-    paf::PhXmItem *self = (paf::PhXmItem *)self_;
+void paf::PhXmItem::IconMove(vec4 const &v, float a, float b, int flag) {
     vec4 base;
     if ((u8)flag) {
-        base = self->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        base = GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     } else {
         base.x = 0.0f;
         base.y = 0.0f;
         base.z = 0.0f;
         base.w = 0.0f;
     }
-    self->SetAnim(0x1000017, a, b, 4, v - base);
+    SetAnim(0x1000017, a, b, 4, v - base);
 }
 
 int paf::PhXmItem::IconSize(vec4 const &v, float a, float b) {
@@ -625,22 +605,20 @@ void func_0009984C(s32 arg0, float a, float b, float c) {
 
 extern const u32 D_0012FB50[1] = {0x3F800000};
 struct VF5FF4 { float x, y, z, w; };
-extern "C" void func_000F5FF4(void *self_, float a, float b) {
-    void ***self = (void ***)self_;
-    void **vt = *self;
+void paf::PhXmItem::InfoEnter(float a, float b) {
+    void **vt = *(void ***)this;
     float one = (*(const float*)D_0012FB50);
     VF5FF4 v = {one, one, one, one};
-    ((void (*)(void ***, s32, float, float, s32, VF5FF4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
+    ((void (*)(paf::PhXmItem *, s32, float, float, s32, VF5FF4 *)) vt[0xC4 / 4])(this, 0x1000024, a, b, 4, &v);
 }
 
 extern const float D_0019B68C;
 struct VF6050 { float x, y, z, w; };
-extern "C" void func_000F6050(void *self_, float a, float b) {
-    void ***self = (void ***)self_;
-    void **vt = *self;
+void paf::PhXmItem::InfoExit(float a, float b) {
+    void **vt = *(void ***)this;
     float one = D_0019B68C;
     VF6050 v = {one, one, one, one};
-    ((void (*)(void ***, s32, float, float, s32, VF6050 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);
+    ((void (*)(paf::PhXmItem *, s32, float, float, s32, VF6050 *)) vt[0xC4 / 4])(this, 0x1000025, a, b, 4, &v);
 }
 
 void *func_000F60AC(void *arg0, void *arg1) {
@@ -736,11 +714,11 @@ void func_000F6234(struct Unk_func_000F6234_0 *arg0, s32 arg1) {
     }
 }
 
-extern "C" int func_000F6264(void *self) {
+int paf::PhXmItem::CreateExtendedItemPtr() {
     paf::PhWidget *w = 0;
-    if (__builtin_expect(*(paf::PhWidget **) ((u8 *) self + 0x33C) == 0, 1)) {
-        w = new (operator new(0x330)) paf::PhWidget((paf::PhWidget *) self, 0);
-        *(paf::PhWidget **) ((u8 *) self + 0x33C) = w;
+    if (__builtin_expect(*(paf::PhWidget **) &unk33C == 0, 1)) {
+        w = new (operator new(0x330)) paf::PhWidget(this, 0);
+        *(paf::PhWidget **) &unk33C = w;
     }
     return (int) w;
 }

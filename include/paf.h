@@ -345,8 +345,43 @@ public:
     int SetItemNum(int);
 #endif
     int SetSelected(int);
+    s32 HandleKeyEvent(paf::PhEvent *);
+    void OnMenuEvent(paf::PhEvent *);
+    void SetMenuState(s32, u8);
+    void UpdateMenuLayout();
+    s32 SetMenuStyleFloat(s32, float);
+    void SetMenuSize(vec4 const &);
+    s32 SetMenuItemStyle(s32, s32, s32);
+#if FW_VERSION == 100
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float unk334;
+    s32 unk338;
+    s32 unk33C;
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x6B8 - 0x34C];
+    void *unk6B8;
+    u8 pad6BC[0x6C8 - 0x6BC];
+    bool unk6C8;
+    u8 pad6C9[7];
+    s32 unk6D0;
+    float unk6D4;
+    u8 pad6D8[8];
+    float unk6E0;
+    float unk6E4;
+    float unk6E8;
+    float unk6EC;
+    float unk6F0;
+    float unk6F4;
+    u8 pad6F8[4];
+    PhWidget *unk6FC;
+#else
     u8 unk330[0x6D0 - sizeof(PhList)];
     s32 unk6D0;
+#endif
 };
 
 class PhSText;
@@ -358,6 +393,19 @@ public:
     int SetMaxSelected(int);
     int SetAnimTime(float);
     int ChangeSelected(int, int);
+    s32 HandleKeyEvent(paf::PhEvent *);
+    s32 SetSpinFocus(paf::PhEvent *, bool);
+    void ReleaseSpinFocus();
+    void UpdateSpinState();
+    s32 GetSpinStyleInt(s32);
+    s32 SetSpinStyleInt(s32, s32);
+    s32 GetSpinStyleBool(s32, bool *);
+    s32 SetSpinItemStyleBool(s32, s32, bool);
+    s32 SetSpinItemStyleInt(s32, s32, s32);
+    s32 SetSpinItemStyleFloat(s32, s32, float);
+    s32 SetSpinItemStyleVec4(s32, s32, void *);
+    s32 SetSpinTexture(s32 *, s32);
+    void InitSpin();
 };
 
 class PhNumSpin : public PhSpin {
@@ -423,6 +471,13 @@ public:
     int AnimIconMove(vec4 const&, float, float);
     void PlayerStart(float, float, vec4 const&);
     void AnimIconPlay(float);
+    void FocusOut(float, float);
+    void SetSubLabel(bool, float, float);
+    void CloseOff(float, float);
+    void IconMove(vec4 const &, float, float, int);
+    void InfoEnter(float, float);
+    void InfoExit(float, float);
+    int CreateExtendedItemPtr();
 };
 
 class PhInfoList : public PhWidget {
@@ -491,6 +546,20 @@ public:
     void ShowLabel(int, float, float);
     void IconSize(int, int, vec4 const &, float, float);
     void IconMove(vec4 const &, float, float, bool);
+    int HandleKeyEvent(paf::PhEvent *);
+    s32 SetListItemNum(s32, s32);
+    s32 SetBarTexture(s32, u32);
+    s32 GetBarTexture(s32, u32);
+    s32 ReleaseBarTexture(void *, u32);
+    s32 SetBarStyleInt(u32, s32);
+    s32 SetBarStyleVec4(u32, vec4 const &);
+    s32 SetBarStyleFloat(u32, float);
+    s32 SetBarFocus(s32, s32);
+    static void OnListCb1(paf::PhWidget *, paf::PhEvent *, paf::PhXmBar *);
+    static void OnListCb2(paf::PhWidget *, paf::PhEvent *, paf::PhXmBar *);
+    static void OnListCb3(paf::PhWidget *, paf::PhEvent *, paf::PhXmBar *);
+    static void OnListCb4(paf::PhWidget *, paf::PhEvent *, paf::PhXmBar *);
+    static void OnListCb5(paf::PhWidget *, paf::PhEvent *, paf::PhXmBar *);
     s32 unk330;
     s32 numColumns;
     s32 curList;
