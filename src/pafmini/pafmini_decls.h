@@ -10026,16 +10026,16 @@ s32 func_000EC45C(s32, s32, s32, s32);
 #endif
 #endif
 #if (FW_VERSION == 100)
-void func_0001A5DC(void *, s32, s32, s32, s32, s32);
+void func_0001A5DC(void *, s32, s32, s32, u16 *, s32);
 #endif
 #if (FW_VERSION == 100)
-void func_000398D8(void *, s32, s32, s32, s32, s32);
+void func_000398D8(void *, s32, s32, s32, u8 *, s32);
 #endif
 #if (FW_VERSION == 100)
-void func_0001A8B8(void *, s32, s32, s32, s32, s32);
+void func_0001A8B8(void *, s32, s32, s32, u8 *, s32);
 #endif
 #if (FW_VERSION == 100)
-void func_00039788(void *, s32, s32, s32, s32, s32);
+void func_00039788(void *, s32, s32, s32, u32 *, s32);
 #endif
 #if (FW_VERSION == 100)
 s32 func_0003A7E0(void *, s32, s32, s32, u8 *, u8 *, float (*)(float), float);
@@ -10063,13 +10063,13 @@ extern const float D_000FF660;
 extern const float D_000FF664;
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
-void func_0003C130(void *, s32, s32, u16 *, u16 *, s32);
+void func_0003C130(u8 *, u8 *, s32, u16 *, u16 *, s32);
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
-void func_0003C400(void *, s32, s32, u32 *, u32 *, s32);
+void func_0003C400(u8 *, u8 *, s32, u32 *, u32 *, s32);
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
-void func_0003C6D0(void *, s32, s32, u8 *, u8 *, s32);
+void func_0003C6D0(u8 *, u8 *, s32, u8 *, u8 *, s32);
 #endif
 #if (FW_VERSION == 100)
 extern s32 D_000E160C;
