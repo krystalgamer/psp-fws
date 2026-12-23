@@ -1015,9 +1015,11 @@ struct Item13D8C {
 struct Self13D8C {
     u8 pad[0x1C];
     s32 unk1C;
+    void UpdateClock(Item13D8C *prev, Item13D8C *cur);
 };
 
-extern "C" void func_00013D8C(Self13D8C *self, Item13D8C *prev, Item13D8C *cur) {
+void Self13D8C::UpdateClock(Item13D8C *prev, Item13D8C *cur) {
+    Self13D8C *self = this;
     if (self->unk1C == 0) return;
     if (cur == 0) return;
 
@@ -1115,9 +1117,11 @@ struct Self15E08 {
     s32 unk4;
     s32 unk8;
     s32 unkC;
+    void UpdateInfo(Item15E08 *item);
 };
 
-extern "C" void func_00015E08(Self15E08 *self, Item15E08 *item) {
+void Self15E08::UpdateInfo(Item15E08 *item) {
+    Self15E08 *self = this;
 
     paf::PhText *w = (paf::PhText *) D_00031B30->FindWidget(D_00030E64);
     if (w != 0) {

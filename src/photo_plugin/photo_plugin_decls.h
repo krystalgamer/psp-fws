@@ -1044,6 +1044,7 @@ public:
     Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
     virtual ~Class_000250D0();
     void LoadExif();
+    struct PhPair2010C GetPair();
     s32 unk10;
     PhOwnedMap *map0;           /* +0x14 */
     PhOwnedMap *map1;           /* +0x18 */
@@ -1912,6 +1913,7 @@ public:
     virtual ~Class_00023FE0_v100();
     Class_00024FE0 *child;      /* +0x54 */
     Str_0000389C name;          /* +0x58 */
+    Class_00024FE0 *GetEntry();
 };
 #endif
 
@@ -2838,6 +2840,8 @@ public:
     u8 unk4[0xC];
     void *data;                 /* +0x10 */
     PhOwned *owned;             /* +0x14 */
+    PhItem *GetPrev();
+    PhItem *GetNext();
 };
 /* a list whose vtable slot 7 returns an item by index (real class unknown) */
 class PhItemList {

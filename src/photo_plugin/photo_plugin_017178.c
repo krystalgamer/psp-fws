@@ -7951,7 +7951,8 @@ Str_000038CC func_000205C0(const PhDateTime *p) {
 }
 
 // symbol: func_000107EC
-PhItem *func_000107EC(PhItem *self) {
+PhItem *PhItem::GetPrev() {
+    PhItem *self = this;
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];
     u32 i = 0;
     PhItem *c;
@@ -7983,7 +7984,8 @@ fail:
 }
 
 // symbol: func_000108FC
-PhItem *func_000108FC(PhItem *self) {
+PhItem *PhItem::GetNext() {
+    PhItem *self = this;
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];
     u32 i = 0;
     PhItem *c;
