@@ -618,13 +618,13 @@ s32 func_000156F8(SceWlanSoftc250 *arg0, s32 arg1, s32 arg2) {
     s32 (*temp_v0)(void *, s32, s32);
     s32 temp_v0_2;
     s32 var_s0;
-    void *temp_s2;
+    SceWlanMac250 *temp_s2;
 
     temp_s2 = arg0->mac250;
     func_000022C0(arg0);
     var_s0 = 0x80410D14;
     if ((arg0->flags & 0x3800) == 0x800) {
-        temp_v0 = ((SceWlanMac250 *)temp_s2)->prevEstablish;
+        temp_v0 = temp_s2->prevEstablish;
         var_s0 = 0x80410D13;
         if (temp_v0 != NULL) {
             temp_v0_2 = temp_v0(temp_s2, arg1, arg2);
@@ -905,13 +905,13 @@ s32 func_00017BCC(struct Unk_func_00003114_0 *arg0, s32 arg1, s32 arg2) {
     s32 (*temp_v0)(void *, s32, s32);
     s32 temp_v0_2;
     s32 var_s0;
-    void *temp_s2;
+    SceWlanMac250 *temp_s2;
 
     temp_s2 = ((SceWlanSoftc250 *)arg0)->mac282;
     func_00003114(arg0);
     var_s0 = 0x80410D14;
     if ((arg0->unk0 & 0x3800) == 0x800) {
-        temp_v0 = ((SceWlanMac250 *)temp_s2)->prevEstablish;
+        temp_v0 = temp_s2->prevEstablish;
         var_s0 = 0x80410D13;
         if (temp_v0 != NULL) {
             temp_v0_2 = temp_v0(temp_s2, arg1, arg2);

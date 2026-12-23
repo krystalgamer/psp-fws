@@ -13,7 +13,7 @@ extern "C" s32 func_0001BE08(s32, s32, s32, s32, s32, s32);
 extern "C" void func_0001CCB0(s32, s32 *);
 extern "C" void func_0001CD80(s32, s32 *);
 
-extern "C" s32 func_0001C6A4(s32 arg0) {
+extern "C" s32 func_0001C6A4(MusicMainObj *arg0) {
     s32 sp[4];
     s32 temp_s0;
 
@@ -21,7 +21,7 @@ extern "C" s32 func_0001C6A4(s32 arg0) {
     func_0001CCB0(arg0, sp);
     register s32 t __asm__("$2") = sp[0];
     if (t == 0) {
-        t = ((MusicMainObj *)arg0)->unk08;
+        t = arg0->unk08;
         sp[0] = t;
     }
     temp_s0 = func_0001BE08(arg0, t, 0, 1, 0, 1);
@@ -31,7 +31,7 @@ extern "C" s32 func_0001C6A4(s32 arg0) {
     return temp_s0;
 }
 
-extern "C" s32 func_0001C72C(s32 arg0) {
+extern "C" s32 func_0001C72C(MusicMainObj *arg0) {
     s32 sp[4];
     s32 temp_s0;
 
@@ -39,7 +39,7 @@ extern "C" s32 func_0001C72C(s32 arg0) {
     func_0001CD80(arg0, sp);
     register s32 t __asm__("$2") = sp[0];
     if (t == 0) {
-        t = ((MusicMainObj *)arg0)->unk08;
+        t = arg0->unk08;
         sp[0] = t;
     }
     temp_s0 = func_0001BE08(arg0, t, 0, 1, 0, 1);

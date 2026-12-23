@@ -579,11 +579,7 @@ Class_00023D78::~Class_00023D78() {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D2Ev);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 Class_00023D78::~Class_00023D78() {
     s32 temp_v1;
 
@@ -592,22 +588,6 @@ Class_00023D78::~Class_00023D78() {
         operator delete[]((void *) (temp_v1));
         this->unk4 = 0;
     }
-}
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D1Ev);
-
-void _ZN14Class_00023D78D0Ev(CamObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->vtable = &D_00023D78;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        arg0->unk4 = 0;
-    }
-    operator delete((void *) ((s32 **) arg0));
 }
 #endif
 

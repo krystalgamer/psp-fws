@@ -610,9 +610,10 @@ struct Ctx_E364 {
     u8 b51;
 };
 
-extern "C" void func_0000E4B8(s32, s32, s32);
-extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, void *arg3) {
-    Ctx_E364 *ctx = (Ctx_E364 *)arg3;
+struct Ctx_E4B8;
+extern "C" void func_0000E4B8(s32, Ctx_E4B8 *, s32);
+extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, void *userData) {
+    Ctx_E364 *ctx = (Ctx_E364 *)userData;
     Class_000227B8Ex *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
@@ -632,7 +633,7 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, void *arg3)
     {
         s32 cur2 = ((Mgr_E364 *)ctx->f20)->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000E4B8((s32)w, (s32)ctx, ((Mgr_E364 *)ctx->f20)->f50->f18);
+            func_0000E4B8((s32)w, (Ctx_E4B8 *)ctx, ((Mgr_E364 *)ctx->f20)->f50->f18);
         }
     }
 kill:
@@ -700,8 +701,7 @@ struct Ctx_E4B8 {
 extern "C" M2C_UNK D_000210C4[];
 extern "C" u16 D_000210E4[];
 
-extern "C" void func_0000E4B8(s32, s32 arg1, s32 size) {
-    Ctx_E4B8 *ctx = (Ctx_E4B8 *)arg1;
+extern "C" void func_0000E4B8(s32, Ctx_E4B8 *ctx, s32 size) {
     Class_000227B8Ex *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);

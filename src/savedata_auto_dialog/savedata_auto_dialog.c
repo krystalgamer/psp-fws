@@ -4718,27 +4718,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A09C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A13C);
 
-s32 _ZN14Class_0001FE30D2Ev(s32 arg0) {
-    s32 temp_s1;
-
-    (*(void **)(arg0)) = &D_0001FE30;
-    temp_s1 = arg0 + 0x24;
-    func_0000A710(temp_s1);
+Class_0001FE30::~Class_0001FE30() {
+    u8 *temp_s1 = (u8 *) this + 0x24;
+    func_0000A710((s32) temp_s1);
     func_0000A6D0((SuStateObj *)(temp_s1));
-    return func_0000A680(arg0 + 4);
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30D1Ev);
-
-void _ZN14Class_0001FE30D0Ev(s32 arg0) {
-    s32 temp_s0;
-
-    (*(void **)(arg0)) = &D_0001FE30;
-    temp_s0 = arg0 + 0x24;
-    func_0000A710(temp_s0);
-    func_0000A6D0((SuStateObj *)(temp_s0));
-    func_0000A680(arg0 + 4);
-    ::operator delete((void *)arg0);
+    func_0000A680((s32) ((u8 *) this + 4));
 }
 
 void func_0000A2DC(SuStateObj *arg0, s32 arg1) {

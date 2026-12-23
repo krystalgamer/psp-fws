@@ -150,14 +150,14 @@ s32 func_0007CB40(struct Unk_func_000753DC_0 *arg0) {
     s32 temp_v0;
     s32 temp_v0_3;
     s32 var_s0;
-    void *temp_v0_2;
+    MmFlashObj *temp_v0_2;
 
     temp_v0 = func_000753DC(arg0, 1);
     var_s0 = temp_v0;
     temp_v0_2 = func_000608F4(temp_v0, "System");
     if (temp_v0_2 != NULL) {
-        if (((MmFlashObj *)temp_v0_2)->unk00 == 3) {
-            temp_v0_3 = ((MmFlashObj *)temp_v0_2)->unk08;
+        if (temp_v0_2->unk00 == 3) {
+            temp_v0_3 = temp_v0_2->unk08;
             var_s0 = (temp_v0_3 != 0) ? temp_v0_3 : var_s0;
         }
     }

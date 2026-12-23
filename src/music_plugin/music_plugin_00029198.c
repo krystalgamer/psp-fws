@@ -4359,13 +4359,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035A8C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035B00);
 
-s32 func_00035B4C(void *arg0, s32 arg1) {
+s32 func_00035B4C(MusicMainObj *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if ((((MusicFlags *)arg0)->unk04 != 0) && ((((MusicMainObj *)arg0)->unk10 >= arg1) || (func_00035C84((s32) arg0), temp_v0 = func_00035C14((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
-        ((MusicMainObj *)arg0)->unk14 = sceIoRead(((MusicMainObj *)arg0)->unk08, (void *)((MusicMainObj *)arg0)->unk0C, (u32) arg1);
+    if ((((MusicFlags *)arg0)->unk04 != 0) && ((arg0->unk10 >= arg1) || (func_00035C84((s32) arg0), temp_v0 = func_00035C14((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
+        arg0->unk14 = sceIoRead(arg0->unk08, (void *)arg0->unk0C, (u32) arg1);
         var_v1 = 0;
     }
     return var_v1;

@@ -5,20 +5,20 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_00052F7C(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk08;
+s32 func_00052F7C(MusicMainObj *arg0) {
+    return arg0->unk08;
 }
 
-s32 func_00052F84(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10;
+s32 func_00052F84(MusicMainObj *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_00052F8C(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk18;
+s32 func_00052F8C(MusicMainObj *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_00052F94(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+s32 func_00052F94(MusicMainObj *arg0) {
+    return arg0->unk0C;
 }
 
 s32 func_00052F9C(void) {

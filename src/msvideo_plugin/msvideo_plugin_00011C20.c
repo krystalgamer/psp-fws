@@ -9,12 +9,12 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_00011C20(s32 arg0, s32 arg1) {
+s32 func_00011C20(MsvCoreState *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_0001FFF4(arg0 + 0x40, arg0 + 0x9E0);
+    temp_v0 = func_0001FFF4((s32) ((u8 *)arg0 + 0x40), (s32) &arg0->unk9E0);
     if (arg1 != 0) {
-        (*(void **)(arg1)) = (void *) ((MsvCoreState *)arg0)->unk9E0;
+        (*(void **)(arg1)) = (void *) arg0->unk9E0;
     }
     return temp_v0;
 }
@@ -143,17 +143,17 @@ s32 func_0001636C(s32 a0, u32 a1, s32 a2, s32 a3) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_0001636C);
 
-s32 func_00011EA0(s32 arg0, s32 arg1) {
-    ((MsvCoreState *)arg0)->unk9B0 = arg1;
-    func_00020B64((VideoStateObj *)(arg0 + 0x44), arg1);
+s32 func_00011EA0(MsvCoreState *arg0, s32 arg1) {
+    arg0->unk9B0 = arg1;
+    func_00020B64((VideoStateObj *)((u8 *)arg0 + 0x44), arg1);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
-s32 func_00011EA0(s32 arg0, s32 arg1) {
-    ((MsvCoreState *)arg0)->unk978 = arg1;
-    func_00020B58((VideoStateObj *)(arg0 + 0x40), arg1);
+s32 func_00011EA0(MsvCoreState *arg0, s32 arg1) {
+    arg0->unk978 = arg1;
+    func_00020B58((VideoStateObj *)((u8 *)arg0 + 0x40), arg1);
     return 0;
 }
 #endif
@@ -163,16 +163,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013570);
 #endif
 
 #if FW_VERSION == 150
-void func_00013E04(void *arg0, s32 arg1) {
-    func_00022B20((s32) (arg0 + 0x44), arg1);
-    ((MsvCoreState *)arg0)->unkA2C = ((MsvCoreState *)arg0)->unkA2C + 1;
+void func_00013E04(MsvCoreState *arg0, s32 arg1) {
+    func_00022B20((s32) ((u8 *)arg0 + 0x44), arg1);
+    arg0->unkA2C = arg0->unkA2C + 1;
 }
 #endif
 
 #if FW_VERSION == 152
-void func_00013E04(void *arg0, s32 arg1) {
-    func_00022B20(arg0 + 0x44, arg1);
-    ((MsvCoreState *)arg0)->unkA2C = ((MsvCoreState *)arg0)->unkA2C + 1;
+void func_00013E04(MsvCoreState *arg0, s32 arg1) {
+    func_00022B20((u8 *)arg0 + 0x44, arg1);
+    arg0->unkA2C = arg0->unkA2C + 1;
 }
 #endif
 

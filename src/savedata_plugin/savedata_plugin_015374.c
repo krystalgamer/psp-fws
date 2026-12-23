@@ -15,8 +15,7 @@ struct SfoCtx15374 {
 
 extern "C" s32 func_00013118(SfFile *f, const char *key, void **out, u32 *size);
 
-extern "C" s32 func_00015374(void *arg0) {
-    SfoCtx15374 *sfo = (SfoCtx15374 *)arg0;
+extern "C" s32 func_00015374(SfoCtx15374 *sfo) {
     u8 buf0[0x80];
     u8 buf1[0x80];
     u8 hash1[0x10];

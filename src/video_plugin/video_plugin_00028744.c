@@ -12,7 +12,7 @@
 
 #if FW_VERSION == 100
 void func_00028744(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_00027E74(arg0 - 0x38, arg1, arg2, arg3);
+    func_00027E74(arg0 - 0x38, arg1, arg2, (s32 *) arg3);
 }
 
 extern "C" void ctor_43FD0_a(...) __asm__("_ZN14Class_00043FD0C2Eii");

@@ -198,12 +198,20 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+class Class_00053718 {
+public:
+    virtual ~Class_00053718();
+};
+
 class Class_000536F0 {
 public:
+    s32 unk4;
+    s32 unk8;
+    Class_00053718 unkC;
     virtual void vf0();
     virtual ~Class_000536F0();
     virtual void vf3();
+    void Print();
 };
 #endif
 
@@ -230,13 +238,6 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00053718 is data (vptr = label - 8 + 8) */
-class Class_00053718 {
-public:
-    virtual ~Class_00053718();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000538B8 is data (vptr = label - 8 + 8) */
 class Class_000538B8 {
 public:
@@ -2635,8 +2636,7 @@ extern M2C_UNK func_000324B8;
 M2C_UNK _ZN14Class_000512C8D0Ev(s32);
 M2C_UNK _ZN14Class_00052BC0D0Ev(s32);
 M2C_UNK _ZN14Class_00052C10D0Ev(s32);
-void _ZN14Class_000536F0D1Ev(struct Unk_func_00024D90_0 *arg0);
-void _ZN14Class_000536F0D2Ev(struct Unk_func_00024D44_0 *arg0);
+/* Class_000536F0::~Class_000536F0() declared in class */
 s32 _ZN14Class_00054670D0Ev(s32);
 s32 _ZN14Class_000546F8D0Ev(s32);
 s32 _ZN14Class_00054778D0Ev(s32);

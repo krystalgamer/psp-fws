@@ -267,8 +267,7 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
     }
 }
 
-s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *p = (s32 *)arg3;
+s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 *p) {
     return ((VidQueOwner_14 *)arg0)->Post_00027FC4(p[0], p[1], p[2]);
 }
 

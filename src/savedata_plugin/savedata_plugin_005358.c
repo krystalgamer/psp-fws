@@ -229,14 +229,13 @@ void func_00005AA8(SuStateObj *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_00005AEC((s32) arg0, temp_v1 - 0xA);
+        func_00005AEC((struct M67A *) arg0, temp_v1 - 0xA);
     }
 }
 
 struct M67E { s32 v; ~M67E() {} };
 struct M67A { M67E *data; s32 count; s32 capacity; };
-extern "C" void func_00005AEC(s32 arg0, s32 n) {
-    M67A *a = (M67A *) arg0;
+extern "C" void func_00005AEC(M67A *a, s32 n) {
     if (a->data == 0) {
         a->data = (M67E *) sce_paf_private_malloc2(n * 4);
         a->capacity = n;

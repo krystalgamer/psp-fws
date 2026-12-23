@@ -1016,7 +1016,6 @@ extern s32 func_0000C628;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, void (*)());
-void _ZN14Class_00023D78D0Ev(CamObj *arg0);
 void _ZN14Class_00023D78D2Ev(struct Unk_func_000158EC_0 *arg0);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);

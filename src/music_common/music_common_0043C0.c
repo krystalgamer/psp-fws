@@ -79,7 +79,7 @@ s32 func_00004520(s32 arg0, s32 arg1) {
 
     var_v1 = 0x8000C0FF;
     if (arg0 != 0) {
-        var_v1 = func_00012C7C(arg0, arg1);
+        var_v1 = func_00012C7C((MusicCommonObj *)arg0, arg1);
     }
     return var_v1;
 }
@@ -107,14 +107,14 @@ s32 func_000045C8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 260
-void func_00004C6C(void *arg0, s32 arg1, s8 arg2) {
-    ((MusicCommonObj *)arg0)->unk00 = arg1;
-    ((MusicFlags *)arg0)->unk04 = arg2;
+void func_00004C6C(struct MusicCommonPair *arg0, s32 arg1, s8 arg2) {
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
 }
 
-void func_00004C78(void *arg0, s32 arg1, s8 arg2) {
-    ((MusicCommonObj *)arg0)->unk00 = arg1;
-    ((MusicFlags *)arg0)->unk04 = arg2;
+void func_00004C78(struct MusicCommonPair *arg0, s32 arg1, s8 arg2) {
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
 }
 
 void func_00004C84(void) {
@@ -143,7 +143,7 @@ Class_0001EF10::~Class_0001EF10() {
     func_00006A08((s32) this);
     func_00005D08((s32) this);
     func_0000640C((s32) this);
-    ((MusicCommonObj *)this)->unkAF = 0;
+    this->unkAF = 0;
     ((Class_0001EF20 *) ((u8 *) this + 0x90))->Class_0001EF20::~Class_0001EF20();
 }
 
@@ -182,12 +182,12 @@ INCLUDE_ASM("nonmatchings/music_common_0043C0", func_00012844);
 
 INCLUDE_ASM("nonmatchings/music_common_0043C0", func_00012A24);
 
-s32 func_00012C7C(s32 arg0, s32 arg1) {
+s32 func_00012C7C(MusicCommonObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0x8000C0FF;
     if (arg1 < 3) {
-        ((MusicCommonObj *)arg0)->unkA8 = arg1;
+        arg0->unkA8 = arg1;
         var_v1 = 0;
     }
     return var_v1;
@@ -680,8 +680,7 @@ INCLUDE_ASM("nonmatchings/music_common_0043C0", func_00005BE4);
 
 INCLUDE_ASM("nonmatchings/music_common_0043C0", music_common_866C28C1);
 
-void music_common_9054BC13(void *arg0) {
-    MusicCommonObj *obj = (MusicCommonObj *)arg0;
+void music_common_9054BC13(MusicCommonObj *obj) {
     obj->unk00 = (s32)&D_0001F2C8;
     obj->unk04 = 0;
     obj->unk08 = 0;

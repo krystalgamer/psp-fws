@@ -53,9 +53,8 @@ extern "C" {
     s32 func_00004B24(s32);
 }
 
-extern "C" void func_0001A998(s32 self_, s32 arg1_) {
+extern "C" void func_0001A998(s32 self_, u32 *arg1) {
     Ui1A998 *self = (Ui1A998 *) self_;
-    u32 *arg1 = (u32 *) arg1_;
     if (!self->unk10 || self->player == 0) {
         return;
     }
@@ -441,12 +440,12 @@ void func_0001B35C(MsvDispState *arg0, s32 arg1, paf::PhEvent *arg2, s32 arg3) {
     }
 }
 
-extern "C" void func_0001A998(s32, s32);
+extern "C" void func_0001A998(s32, u32 *);
 extern "C" void func_0001B3AC(s32 a0, s32 a1);
 
 extern "C" void func_0001B3AC(s32 a0, s32 a1) {
     if (__builtin_expect(a1 != 0, 1)) {
-        func_0001A998(a1, a0);
+        func_0001A998(a1, (u32 *) a0);
     }
 }
 

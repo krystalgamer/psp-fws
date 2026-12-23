@@ -264,86 +264,44 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2390C1Ev);
 Class_000B2390::Class_000B2390() {
     func_0007484C((u8 *)this + 8);
     func_0007484C((u8 *)this + 0x1C);
-    ((MsVideoMainObj *)this)->unk580 = 0;
-    ((MsVideoMainObj *)this)->unk584 = 0;
+    this->unk580 = 0;
+    this->unk584 = 0;
     func_0003E3C0((s32) ((u8 *)this + 0x598));
-    ((MsVideoMainObj *)this)->unk6D0 = 0;
-    ((MsVideoMainObj *)this)->unk6D4 = 0;
-    ((MsVideoMainObj *)this)->unk588 = sce_paf_private_malloc(4);
-    ((MsVideoMainObj *)this)->unk590 = 0;
-    ((MsVideoMainObj *)this)->unk58C = 0;
+    this->unk6D0 = 0;
+    this->unk6D4 = 0;
+    this->unk588 = sce_paf_private_malloc(4);
+    this->unk590 = 0;
+    this->unk58C = 0;
 }
 #endif
 
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2390D2Ev);
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00031944);
-#endif
 
-#if FW_VERSION < 310
-void _ZN14Class_000B2390D1Ev(MsVideoMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk7D8;
-    arg0->unk00 = (s32)(&D_000B2390);
-    if (temp_v1 != 0) {
-        sce_paf_private_free(temp_v1);
-        arg0->unk7D8 = 0;
-    }
-    sce_paf_private_free(arg0->unk690);
-    func_00035350((s32) arg0);
-    func_00033E94((s32) arg0);
-    ((Class_000B2EB8 *) ((s32) (((u8 *)arg0) + 0x6A0)))->Class_000B2EB8::~Class_000B2EB8();
-    ((Class_000B48E0 *) (((u8 *)arg0) + 0x1C))->Class_000B48E0::~Class_000B48E0();
-    ((Class_000B48E0 *) (((u8 *)arg0) + 8))->Class_000B48E0::~Class_000B48E0();
-}
-#endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2390D1Ev);
-#endif
-
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000319B4);
-#endif
-
+#else
+Class_000B2390::~Class_000B2390() {
+    s32 temp_v1;
 #if FW_VERSION < 310
-void _ZN14Class_000B2390D0Ev(MsVideoMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk7D8;
-    arg0->unk00 = (s32)(&D_000B2390);
+    temp_v1 = this->unk7D8;
     if (temp_v1 != 0) {
         sce_paf_private_free(temp_v1);
-        arg0->unk7D8 = 0;
+        this->unk7D8 = 0;
     }
-    sce_paf_private_free(arg0->unk690);
-    func_00035350((s32) arg0);
-    func_00033E94((s32) arg0);
-    ((Class_000B2EB8 *) ((s32) (((u8 *)arg0) + 0x6A0)))->Class_000B2EB8::~Class_000B2EB8();
-    ((Class_000B48E0 *) (((u8 *)arg0) + 0x1C))->Class_000B48E0::~Class_000B48E0();
-    ((Class_000B48E0 *) (((u8 *)arg0) + 8))->Class_000B48E0::~Class_000B48E0();
-    operator delete((void *) ((s32) arg0));
-}
+    sce_paf_private_free(this->unk690);
+    func_00035350((s32) this);
+    func_00033E94((s32) this);
+#else
+    temp_v1 = this->unk6D0;
+    if (temp_v1 != 0) {
+        sce_paf_private_free(temp_v1);
+        this->unk6D0 = 0;
+    }
+    sce_paf_private_free(this->unk588);
+    func_00033E94((s32) this);
 #endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 350
-void _ZN14Class_000B2390D0Ev(MsVideoMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk6D0;
-    arg0->unk00 = (s32)(&D_000B2390);
-    if (temp_v1 != 0) {
-        sce_paf_private_free(temp_v1);
-        arg0->unk6D0 = 0;
-    }
-    sce_paf_private_free(arg0->unk588);
-    func_00033E94((s32) arg0);
-    ((Class_000B2EB8 *) ((s32) (((u8 *)arg0) + 0x598)))->Class_000B2EB8::~Class_000B2EB8();
-    ((Class_000B48E0 *) (((u8 *)arg0) + 0x1C))->Class_000B48E0::~Class_000B48E0();
-    ((Class_000B48E0 *) (((u8 *)arg0) + 8))->Class_000B48E0::~Class_000B48E0();
-    operator delete((void *) ((s32) arg0));
 }
 #endif
 

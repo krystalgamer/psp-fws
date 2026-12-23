@@ -35,8 +35,7 @@ INCLUDE_ASM("nonmatchings/music_common_0055B4", music_common_9E5A3EE2);
 #endif
 
 #if FW_VERSION < 350
-s32 music_common_74CC985E(s32 arg0) {
-    MusicCommonObj *obj = (MusicCommonObj *)arg0;
+s32 music_common_74CC985E(MusicCommonObj *obj) {
     obj->unk0C = 0;
     obj->unk04 = 0;
     obj->unk08 = 0;

@@ -244,21 +244,21 @@ extern "C" void func_0003FBE8(void *arg0, C505B0 *arg1) {
         if (out->err != 0) return;
         for (u32 j = 0; j < 3; j++) {
             if (t->m28[j] != NULL) {
-                func_000501C8(t->m28[j], (s32)out);
+                func_000501C8((VideoStateObj *) t->m28[j], (s32)out);
                 if (out->err != 0) return;
             }
         }
     }
 }
 
-void func_000501C8(void *arg0, s32 arg1) {
+void func_000501C8(VideoStateObj *arg0, s32 arg1) {
     s32 temp_v1;
 
-    func_00059318(((VideoStateObj *)arg0)->unk00, (VideoStateObj *)(arg1));
-    func_00059318(((VideoStateObj *)arg0)->unk04, (VideoStateObj *)(arg1));
-    temp_v1 = ((VideoStateObj *)arg0)->unk00;
+    func_00059318(arg0->unk00, (VideoStateObj *)(arg1));
+    func_00059318(arg0->unk04, (VideoStateObj *)(arg1));
+    temp_v1 = arg0->unk00;
     if (temp_v1 != 8) {
-        func_00059450((void *)((VideoStateObj *)arg0)->unk08, temp_v1 - 8, (VideoStateObj *)(arg1));
+        func_00059450((void *)arg0->unk08, temp_v1 - 8, (VideoStateObj *)(arg1));
     }
 }
 #endif

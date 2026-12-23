@@ -5,9 +5,9 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00044BE4(void *arg0) {
+extern "C" s32 func_00044BE4(MusicMainObj *arg0) {
     s32 r = 0;
-    if (((MusicMainObj *)arg0)->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+    if (arg0->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
         if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
             if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
                 r = 1;
@@ -151,13 +151,13 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
     func_000448EC(cb, 0x32);
     D_00063128 = cb;
     if (cb == 0) return 0x9624;
-    if (func_00044BE4(cb) == 0) {
+    if (func_00044BE4((MusicMainObj *) cb) == 0) {
         func_000460E0(fac, D_00063100);
         delete D_00063128;
         D_00063128 = 0;
         return 0x9624;
     }
-    func_00052EF0((void *)D_00063100, (s32)D_00063128);
+    func_00052EF0((MusicMainObj *)D_00063100, (s32)D_00063128);
     return 0;
 }
 #else
@@ -542,8 +542,8 @@ extern "C" s32 func_00045C40(s32 *self_v, s32 a1, s32 mode) {
             func_0005090C(reader, (s32)ring);
         }
         if (dec != 0) {
-            func_000501CC(dec, (s32)ring);
-            func_000501D4(dec, (s32)(Sink45C40 *)aud);
+            func_000501CC((MusicMainObj *) dec, (s32)ring);
+            func_000501D4((MusicMainObj *) dec, (s32)(Sink45C40 *)aud);
         }
         break;
     }
@@ -606,24 +606,24 @@ extern "C" s32 func_000460E0(void *self_, s32 obj_) {
     if (obj == 0) {
         return 0xF1;
     }
-    Deletable_45250 *p = (Deletable_45250 *) func_00052F7C((void *) obj);
+    Deletable_45250 *p = (Deletable_45250 *) func_00052F7C((MusicMainObj *) obj);
     if (p != 0) {
         goto L_del;
     }
 L1:
     switch (self->unk4) {
     case 0:
-        delete (Deletable_45250 *) func_00052F84((void *) obj);
+        delete (Deletable_45250 *) func_00052F84((MusicMainObj *) obj);
         break;
     case 2:
-        delete (Deletable_45250 *) func_00052F84((void *) obj);
+        delete (Deletable_45250 *) func_00052F84((MusicMainObj *) obj);
         break;
     case 3:
     case 4:
         break;
     }
-    delete (Deletable_45250 *) func_00052F8C((void *) obj);
-    delete (Deletable_45250 *) func_00052F94((void *) obj);
+    delete (Deletable_45250 *) func_00052F8C((MusicMainObj *) obj);
+    delete (Deletable_45250 *) func_00052F94((MusicMainObj *) obj);
     if (obj == 0) {
         goto L_ret;
     }

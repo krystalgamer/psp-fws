@@ -639,18 +639,18 @@ INCLUDE_ASM("nonmatchings/videocodec", func_00000D50);
 
 #if FW_VERSION < 201
 void func_00000D48(void *arg0, s32 arg1) {
-    void *temp_s1;
+    VcSubCtx *temp_s1;
     void *temp_v0;
 
     if (arg1 != 0) {
 
     } else {
         temp_s1 = ((VcBufCtx *)arg0)->sub;
-        sceKernelDcacheInvalidateRange(((VcBufCtx *)arg0)->buf2C, ((((VcSubCtx *)temp_s1)->count * 0x2C) + 0x3F) & ~0x3F);
+        sceKernelDcacheInvalidateRange(((VcBufCtx *)arg0)->buf2C, ((temp_s1->count * 0x2C) + 0x3F) & ~0x3F);
         sceKernelDcacheInvalidateRange(((VcBufCtx *)arg0)->buf30, 0x40U);
         temp_v0 = ((VcBufCtx *)arg0)->buf38;
         if (temp_v0 != NULL) {
-            sceKernelDcacheInvalidateRange(temp_v0, ((((VcSubCtx *)temp_s1)->count * 0x148) + 0x3F) & ~0x3F);
+            sceKernelDcacheInvalidateRange(temp_v0, ((temp_s1->count * 0x148) + 0x3F) & ~0x3F);
         }
     }
 }

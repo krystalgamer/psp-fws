@@ -1174,11 +1174,11 @@ s32 func_000015F0(SdPreviewLoader *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000163C);
 
 void func_00001668(SuStateObj *arg0, s32 arg1) {
-    void *temp_v0;
+    SdSaveParam *temp_v0;
 
-    temp_v0 = ((SuUtil54_271 *)arg0->unk04)->unk54;
+    temp_v0 = (SdSaveParam *)(((SuUtil54_271 *)arg0->unk04)->unk54);
     if (temp_v0 != NULL) {
-        ((SdSaveParam *)temp_v0)->result = arg1;
+        temp_v0->result = arg1;
     }
 }
 

@@ -781,17 +781,17 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002FF74);
 #if FW_VERSION >= 350
 void func_0002FFB0(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    VideoMainObj *var_a0;
+    VideoMainObj *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = (void *)((VideoMainObj *)var_a0)->unk04;
+    var_a0 = (VideoMainObj *)(*arg0);
+    var_v0 = (VideoMainObj *)(var_a0->unk04);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (void *)((VideoMainObj *)var_v0)->unk04;
+            temp_s0 = (void *)var_v0->unk04;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (VideoMainObj *)(*arg0);
+            var_v0 = (VideoMainObj *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);

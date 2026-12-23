@@ -104,7 +104,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041948_h);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041A1C);
 
-void func_00041A60(MusicMainObj *arg0) {
+void func_00041A60(MusicFlagObj *arg0) {
     arg0->unk00 = 0;
     ((MusicOpt41A60 *)arg0)->unk04 = 0;
 }

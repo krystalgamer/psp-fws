@@ -323,12 +323,61 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_000B48E0 is data (vptr = label - 8 + 8) */
+class Class_000B48E0 : public Class_000AF3E8 {
+public:
+    virtual ~Class_000B48E0();
+};
+/* vtable _ZTV14Class_000B2EB8 is data (vptr = label - 8 + 8) */
+class Class_000B2EB8 : public Class_000B48E0 {
+public:
+    virtual ~Class_000B2EB8();
+};
+
 class Class_000B2390 {
 public:
+#if FW_VERSION < 310
+    u8 pad4[4];
+    Class_000B48E0 unk08;
+    u8 pad0C[0x10];
+    Class_000B48E0 unk1C;
+    u8 pad20[0x53C];
+    s32 unk55C;
+    s32 unk560;
+    u8 pad564[0x12C];
+    s32 unk690;
+    u8 pad694[0xC];
+    Class_000B2EB8 unk6A0;
+    u8 pad6A4[0x134];
+    s32 unk7D8;
+#elif FW_VERSION < 350
+    u8 pad4[4];
+    Class_000B48E0 unk08;
+    u8 pad0C[0x10];
+    Class_000B48E0 unk1C;
+    u8 pad20[0x53C];
+    s32 unk55C;
+    s32 unk560;
+    u8 pad564[0x24];
+    s32 unk588;
+    u8 pad58C[0xC];
+    Class_000B2EB8 unk598;
+    u8 pad59C[0x134];
+    s32 unk6D0;
+#else
     u8 pad4[0x558];
     s32 unk55C;
     s32 unk560;
+    u8 pad564[0x1C];
+    s32 unk580;
+    s32 unk584;
+    s32 unk588;
+    s32 unk58C;
+    s32 unk590;
+    u8 pad594[0x13C];
+    s32 unk6D0;
+    s32 unk6D4;
+#endif
     Class_000B2390();
     virtual ~Class_000B2390();
 };
@@ -371,7 +420,11 @@ public:
 /* vtable _ZTV14Class_000B25E0 is data (vptr = label - 8 + 8) */
 class Class_000B25E0 : public Class_000B2390 {
 public:
-    u8 pad564[0x178];
+#if FW_VERSION >= 350
+    u8 pad6D8[4];
+#elif FW_VERSION >= 310
+    u8 pad6D4[8];
+#endif
     s32 * unk6DC;
     virtual ~Class_000B25E0();
 };
@@ -865,13 +918,7 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000B48E0 is data (vptr = label - 8 + 8) */
-class Class_000B48E0 : public Class_000AF3E8 {
-public:
-    virtual ~Class_000B48E0();
-};
-#endif
+/* Class_000B48E0 moved above Class_000B2390 */
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000B2C48 is data (vptr = label - 8 + 8) */
@@ -889,13 +936,7 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000B2EB8 is data (vptr = label - 8 + 8) */
-class Class_000B2EB8 : public Class_000B48E0 {
-public:
-    virtual ~Class_000B2EB8();
-};
-#endif
+/* Class_000B2EB8 moved above Class_000B2390 */
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000B30B8 is data (vptr = label - 8 + 8) */
@@ -4881,8 +4922,6 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, struct Unk_func_0002B144_0 *, M2C_UNK, M2C_UNK, M2C_UNK *);
 void _ZN14Class_000B2390C2Ev(struct Unk_func_00031804_0 *arg0);
-void _ZN14Class_000B2390D0Ev(MsVideoMainObj *arg0);
-void _ZN14Class_000B2390D1Ev(MsVideoMainObj *arg0);
 M2C_UNK _ZN14Class_000B3D28D0Ev(s32);
 M2C_UNK _ZN14Class_000B3ED0D0Ev(s32);
 void _ZN14Class_000B40C8D2Ev(MsVideoMainObj *arg0);

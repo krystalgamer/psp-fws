@@ -140,7 +140,7 @@ extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
         void *w = *(void **) (ctx + 0x18);
         s32 job = Job_Start(0, (M2C_UNK *) func_00008C80, ctx, -1, -1, (M2C_UNK *) func_00008E44);
         func_0000E500(w, job);
-        func_0000E554(*(void **) (ctx + 0x18), job, 2);
+        func_0000E554(*(struct SdMgrE554 **) (ctx + 0x18), job, 2);
         vsh::BusyIcon_Inc();
     } else {
         paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
@@ -252,7 +252,7 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
     vsh::BusyIcon_Dec();
     func_0000D850(*(s32 *) (ctx + 0x2C));
     InputDevice_PspPad_Unlock();
-    func_0000E554(*(void **) (ctx + 0x18), job, 3);
+    func_0000E554(*(struct SdMgrE554 **) (ctx + 0x18), job, 3);
     if (ctx[0x51] != 0) {
         return;
     }

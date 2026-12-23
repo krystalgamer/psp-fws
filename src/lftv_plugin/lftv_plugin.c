@@ -143,13 +143,13 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_00000C78);
 #if FW_VERSION < 271
 void func_00000C8C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    LftvIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (LftvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((LftvIface *)temp_v0_2)->op6C();
+            temp_v0_2->op6C();
         }
     }
     func_00000F1C();
@@ -336,19 +336,19 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_0000138C);
 #if FW_VERSION < 271
 void func_000016F4(s32 arg0) {
     s32 temp_v0_2;
-    void *temp_v0;
-    void *temp_v0_3;
+    LftvIface *temp_v0;
+    LftvIface *temp_v0_3;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = (LftvIface *)(((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((LftvIface *)temp_v0)->op04_2(&func_00001640, 0);
+        temp_v0->op04_2(&func_00001640, 0);
     }
     func_000012C0();
     temp_v0_2 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0_2 != 0) {
-        temp_v0_3 = ((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1));
+        temp_v0_3 = (LftvIface *)(((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1)));
         if (temp_v0_3 != NULL) {
-            ((LftvIface *)temp_v0_3)->op70();
+            temp_v0_3->op70();
         }
     }
 }
@@ -361,20 +361,20 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_000016F4);
 #if FW_VERSION >= 350
 void func_000016F4(s32 arg0) {
     s32 temp_v0_2;
-    void *temp_v0;
-    void *temp_v0_3;
+    LftvIface *temp_v0;
+    LftvIface *temp_v0_3;
 
     func_00003138(0x10000, 0);
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = (LftvIface *)(((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((LftvIface *)temp_v0)->op04_2(&func_00001770, 0);
+        temp_v0->op04_2(&func_00001770, 0);
     }
     func_000012C0();
     temp_v0_2 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0_2 != 0) {
-        temp_v0_3 = ((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1));
+        temp_v0_3 = (LftvIface *)(((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1)));
         if (temp_v0_3 != NULL) {
-            ((LftvIface *)temp_v0_3)->op70();
+            temp_v0_3->op70();
         }
     }
     func_00000AC0(0);
@@ -395,13 +395,13 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_0000186C);
 void func_0000186C(void) {
     s32 temp_v0;
     s32 temp_v0_3;
-    void *temp_v0_2;
+    LftvIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (LftvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((LftvIface *)temp_v0_2)->op70();
+            temp_v0_2->op70();
         }
     }
     temp_v0_3 = ((s32) paf::View::Find((char const*) (&D_0000329C)));
@@ -451,13 +451,13 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_00001C54);
 #if FW_VERSION == 250
 void func_00001C54(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    LftvIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (LftvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((LftvIface *)temp_v0_2)->op6C();
+            temp_v0_2->op6C();
         }
     }
     vsh::ShowButtonNavigation_Enter((bool) 0);
@@ -569,20 +569,20 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_000026D4);
 void *func_00002848(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    LftvRbNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    LftvRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (LftvRbNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((LftvRbNode *)var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (LftvRbNode *)(temp_v0);
             do {
-                temp_v0_2 = ((LftvRbNode *)var_v1)->left;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->left;
+                var_a0 = (LftvRbNode *)(var_v1);
+                var_v1 = (LftvRbNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
@@ -622,14 +622,14 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_00003164);
 
 s32 func_000031CC(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    LftvIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (( M2C_UNK*) ("netconf_plugin"))));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (LftvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
             func_000030E8(0x04000000, -1);
-            ((LftvIface *)temp_v0_2)->op04_0();
+            temp_v0_2->op04_0();
             func_00003138(0x04000000, 0);
         }
     }
@@ -638,14 +638,14 @@ s32 func_000031CC(void) {
 
 s32 func_0000323C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    LftvIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (( M2C_UNK*) ("osk"))));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (LftvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
             func_000030E8(0x400000, -1);
-            ((LftvIface *)temp_v0_2)->op04_0();
+            temp_v0_2->op04_0();
             func_00003138(0x400000, 0);
         }
     }

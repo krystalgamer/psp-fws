@@ -539,7 +539,7 @@ s32 func_0004EE18(MusicMainObj *arg0) {
     s32 var_a0;
 
     var_a0 = 0;
-    if (func_00058B1C(((u8 *)arg0) + 0x40) != 0) {
+    if (func_00058B1C((MusicMainObj *)(((u8 *)arg0) + 0x40)) != 0) {
         if (arg0->unk14 != 0) {
             var_a0 = arg0->unk18 != 0;
         }

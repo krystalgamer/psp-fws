@@ -688,11 +688,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B408);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_0002B460(void) {
-    void *temp_v0;
+    MsVideoMainObj *temp_v0;
 
-    temp_v0 = func_0002AFEC();
+    temp_v0 = (MsVideoMainObj *)(func_0002AFEC());
     if (temp_v0 != NULL) {
-        scePaf_C9686A21(((MsVideoMainObj *)temp_v0)->unk04);
+        scePaf_C9686A21(temp_v0->unk04);
     }
 }
 #endif

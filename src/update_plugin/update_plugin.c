@@ -1850,7 +1850,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001E88);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00001E88(paf::View *arg0) {
     struct UpdApp *temp_s0;
-    void *temp_v0;
+    UpdIface *temp_v0;
 
     temp_s0 = func_00005364();
     vsh::Infobar_Close((bool) 0);
@@ -1859,9 +1859,9 @@ void func_00001E88(paf::View *arg0) {
     sceKernelPowerUnlock(0);
     func_00005138(temp_s0);
     InputDevice_PspPad_Unlock();
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((UpdIface *)temp_v0)->op04(&func_00001E3C, 0);
+        temp_v0->op04(&func_00001E3C, 0);
     }
 }
 
@@ -2152,11 +2152,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000028A8);
 
 #if FW_VERSION < 282
 void func_000018C0(paf::View *arg0) {
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((UpdIface *)temp_v0)->op10((M2C_UNK *) &func_000016A4);
+        temp_v0->op10((M2C_UNK *) &func_000016A4);
     }
 }
 #endif
@@ -2171,11 +2171,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001810);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00001C64(paf::View *arg0) {
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((UpdIface *)temp_v0)->op0C(&D_00005BB0, &func_00000D8C, 0);
+        temp_v0->op0C(&D_00005BB0, &func_00000D8C, 0);
     }
 }
 #endif
@@ -2190,11 +2190,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002464);
 
 #if FW_VERSION >= 350
 void func_0000292C(paf::View *arg0) {
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((UpdIface *)temp_v0)->op10((void *)func_000027B8);
+        temp_v0->op10((void *)func_000027B8);
     }
     sceVshCommonUtil_0587F20C(&D_00008454, 4, 0);
 }
@@ -2202,11 +2202,11 @@ void func_0000292C(paf::View *arg0) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_0000292C(paf::View *arg0) {
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((UpdIface *)temp_v0)->op10((void *)func_000027B8);
+        temp_v0->op10((void *)func_000027B8);
     }
     sceVshCommonUtil_0587F20C(&D_00008474, 4, 0);
 }
@@ -3090,20 +3090,20 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000029F0);
 void *func_00002C28(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    UpdRbNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    UpdRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (UpdRbNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((UpdRbNode *)var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (UpdRbNode *)(temp_v0);
             do {
-                temp_v0_2 = ((UpdRbNode *)var_v1)->left;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->left;
+                var_a0 = (UpdRbNode *)(var_v1);
+                var_v1 = (UpdRbNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
@@ -3718,12 +3718,12 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00005D10);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 s32 func_00004010(void) {
     s32 var_v1;
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = ((UpdIface *)temp_v0)->op7C();
+        var_v1 = temp_v0->op7C();
     }
     return var_v1;
 }
@@ -3732,12 +3732,12 @@ s32 func_00004010(void) {
 #if FW_VERSION == 201
 s32 func_00004010(void) {
     s32 var_v1;
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (D_000073BC)))))->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (D_000073BC)))))->paf::View::GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = ((UpdIface *)temp_v0)->op78();
+        var_v1 = temp_v0->op78();
     }
     return var_v1;
 }
@@ -3746,12 +3746,12 @@ s32 func_00004010(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00004010(void) {
     s32 var_v1;
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = ((UpdIface *)temp_v0)->op5C();
+        var_v1 = temp_v0->op5C();
     }
     return var_v1;
 }
@@ -3760,12 +3760,12 @@ s32 func_00004010(void) {
 #if FW_VERSION >= 300
 s32 func_00005DD4(void) {
     s32 var_v1;
-    void *temp_v0;
+    UpdIface *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
+    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = ((UpdIface *)temp_v0)->op7C();
+        var_v1 = temp_v0->op7C();
     }
     return var_v1;
 }

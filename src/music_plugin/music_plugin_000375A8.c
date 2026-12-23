@@ -25,17 +25,17 @@ s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-extern "C" s32 func_0003764C(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+extern "C" s32 func_0003764C(MusicMainObj *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
-    D_00063070.unk8 = ((MusicMainObj *)arg0)->unk10;
+    D_00063070.unk8 = arg0->unk10;
     func_00038F5C(arg3, 0);
     ((MusicMainObj *)arg3)->unk2C = 0;
     return 0;
 }
 
-extern "C" s32 func_00037690(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+extern "C" s32 func_00037690(MusicMainObj *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
-    s32 v = ((MusicMainObj *)arg0)->unk10;
+    s32 v = arg0->unk10;
     MusicEngineState *p = &D_00063070;
     s32 w;
     if (v >= D_00063070.unkC && v <= D_00063070.unk10) {

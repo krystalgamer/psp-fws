@@ -961,20 +961,20 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001804);
 void *func_00001A3C(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    DialogRbNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    DialogRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (DialogRbNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((DialogRbNode *)var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (DialogRbNode *)(temp_v0);
             do {
-                temp_v0_2 = ((DialogRbNode *)var_v1)->left;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->left;
+                var_a0 = (DialogRbNode *)(var_v1);
+                var_v1 = (DialogRbNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;

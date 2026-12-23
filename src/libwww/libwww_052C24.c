@@ -4419,15 +4419,15 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_0007CDE4);
 #if FW_VERSION != 282
 s32 func_0007CE8C(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
-    void *temp_v0_2;
+    NfDomNode *temp_v0_2;
 
     temp_v0 = sceHVNetfront_Module_24614BB0(arg0, 0x2C);
     if (temp_v0 != 0) {
         temp_v0_2 = sceHVNetfront_Module_234F9191(arg0, (temp_v0 & 0x3FFFFF) * 4) + arg0->nodeOffset;
-        ((NfDomNode *)temp_v0_2)->unk00 = (s32)&D_000D0548;
-        ((NfDomNode *)temp_v0_2)->unk04 = arg1;
-        ((NfDomNode *)temp_v0_2)->unk28 = arg2;
-        sceHVNetfront_Module_8AF2F499(temp_v0_2 + 8, 0, 0x80000000, 0, 0);
+        temp_v0_2->unk00 = (s32)&D_000D0548;
+        temp_v0_2->unk04 = arg1;
+        temp_v0_2->unk28 = arg2;
+        sceHVNetfront_Module_8AF2F499((u8 *)temp_v0_2 + 8, 0, 0x80000000, 0, 0);
     }
     return temp_v0;
 }
@@ -4438,15 +4438,15 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_0007CE8C);
 #if FW_VERSION != 282
 s32 func_0007CF2C(NfBrowserCtx *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
-    void *temp_v0_2;
+    NfDomNode *temp_v0_2;
 
     temp_v0 = sceHVNetfront_Module_24614BB0(arg0, 0x2C);
     if (temp_v0 != 0) {
         temp_v0_2 = sceHVNetfront_Module_234F9191(arg0, (temp_v0 & 0x3FFFFF) * 4) + arg0->nodeOffset;
-        ((NfDomNode *)temp_v0_2)->unk00 = (s32)&D_000D0550;
-        ((NfDomNode *)temp_v0_2)->unk04 = arg1;
-        ((NfDomNode *)temp_v0_2)->unk28 = arg2;
-        sceHVNetfront_Module_8AF2F499(temp_v0_2 + 8, 0, 0x80000000, 0, 0);
+        temp_v0_2->unk00 = (s32)&D_000D0550;
+        temp_v0_2->unk04 = arg1;
+        temp_v0_2->unk28 = arg2;
+        sceHVNetfront_Module_8AF2F499((u8 *)temp_v0_2 + 8, 0, 0x80000000, 0, 0);
     }
     return temp_v0;
 }
@@ -4499,16 +4499,16 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_0007D274);
 #if FW_VERSION != 282
 s32 func_0007D300(NfBrowserCtx *arg0, s32 arg1) {
     s32 temp_v0;
-    void *temp_s0;
+    NfDomNode *temp_s0;
 
     temp_v0 = sceHVNetfront_Module_24614BB0(arg0, 0x20);
     if (temp_v0 != 0) {
         temp_s0 = sceHVNetfront_Module_234F9191(arg0, (temp_v0 & 0x3FFFFF) * 4) + arg0->nodeOffset;
-        ((NfDomNode *)temp_s0)->unk00 = (s32)&D_000D0570;
-        ((NfDomNode *)temp_s0)->unk04 = arg1;
-        sceHVNetfront_Module_8AF2F499(temp_s0 + 8, 0, 0, 0, 0);
-        ((NfDomNode *)temp_s0)->unk1C = 0x80000000;
-        ((NfDomNode *)temp_s0)->unk18 = 0;
+        temp_s0->unk00 = (s32)&D_000D0570;
+        temp_s0->unk04 = arg1;
+        sceHVNetfront_Module_8AF2F499((u8 *)temp_s0 + 8, 0, 0, 0, 0);
+        temp_s0->unk1C = 0x80000000;
+        temp_s0->unk18 = 0;
     }
     return temp_v0;
 }
@@ -4519,15 +4519,15 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_0007D300);
 #if FW_VERSION != 282
 s32 func_0007D3A8(NfBrowserCtx *arg0, s32 arg1) {
     s32 temp_v0;
-    void *temp_s0;
+    NfDomNode *temp_s0;
 
     temp_v0 = sceHVNetfront_Module_24614BB0(arg0, 0x1C);
     if (temp_v0 != 0) {
         temp_s0 = sceHVNetfront_Module_234F9191(arg0, (temp_v0 & 0x3FFFFF) * 4) + arg0->nodeOffset;
-        ((NfDomNode *)temp_s0)->unk00 = (s32)&D_000D0578;
-        ((NfDomNode *)temp_s0)->unk04 = arg1;
-        sceHVNetfront_Module_8AF2F499(temp_s0 + 8, 0, 0, 0, 0);
-        ((NfDomNode *)temp_s0)->unk18 = 0x7FFFFFFF;
+        temp_s0->unk00 = (s32)&D_000D0578;
+        temp_s0->unk04 = arg1;
+        sceHVNetfront_Module_8AF2F499((u8 *)temp_s0 + 8, 0, 0, 0, 0);
+        temp_s0->unk18 = 0x7FFFFFFF;
     }
     return temp_v0;
 }
@@ -8754,16 +8754,16 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", sceHVWWW_Library_80A9D3D0);
 void func_000B43FC(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_s0;
     s32 temp_v0;
-    void *temp_s0_2;
+    NfWwwObj *temp_s0_2;
 
     if (arg1 != 0) {
         temp_s0 = sceHVNetfront_Module_234F9191(arg0, (arg1 & 0x3FFFFF) * 4) + arg0->nodeOffset;
         temp_v0 = func_000B2B8C(temp_s0, arg2, arg3, arg4);
         temp_s0_2 = temp_s0 + (temp_v0 * 0x10);
         if (temp_v0 >= 0) {
-            func_000B2990(temp_s0_2 + 4);
-            ((NfWwwObj *)temp_s0_2)->unk10 = 0;
-            ((NfWwwObj *)temp_s0_2)->unk0C = 0;
+            func_000B2990((u8 *)temp_s0_2 + 4);
+            temp_s0_2->unk10 = 0;
+            temp_s0_2->unk0C = 0;
         }
     }
 }
@@ -9008,15 +9008,15 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_000B930C);
 
 void func_000B94A4(void *arg0) {
     s32 var_v1;
-    void *var_a0;
+    NfWwwObj *var_a0;
 
     var_a0 = arg0;
-    ((NfWwwObj *)var_a0)->unk50 = (s32)(&func_000B999C);
+    var_a0->unk50 = (s32)(&func_000B999C);
     var_v1 = 0xA;
     do {
         var_v1 -= 1;
-        ((NfWwwObj *)var_a0)->unk24 = (s32) (((NfWwwObj *)var_a0)->unk24 | 1);
-        var_a0 += 4;
+        var_a0->unk24 = (s32) (var_a0->unk24 | 1);
+        var_a0 = (NfWwwObj *)((u8 *)var_a0 + 4);
     } while (var_v1 >= 0);
 }
 
@@ -11622,7 +11622,7 @@ void func_000C8750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 var_a7;
     s32 var_t4;
     struct Unk_func_000C8750_temp_v1 *temp_v1;
-    void *var_v1;
+    NfWwwObj *var_v1;
 
     var_a6 = arg3;
     var_t4 = -1;
@@ -11630,14 +11630,14 @@ void func_000C8750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg2 > 0) {
         var_v1 = (arg1 * 0x18) + arg0;
         do {
-            if (((NfWwwObj *)var_v1)->unk14 == arg4) {
+            if (var_v1->unk14 == arg4) {
                 var_t4 = var_a7;
-                temp_lo = (s32) (arg3 * ((NfWwwObj *)var_v1)->unk10) / arg5;
-                ((NfWwwObj *)var_v1)->unk24 = temp_lo;
+                temp_lo = (s32) (arg3 * var_v1->unk10) / arg5;
+                var_v1->unk24 = temp_lo;
                 var_a6 -= temp_lo;
             }
             var_a7 += 1;
-            var_v1 += 0x18;
+            var_v1 = (NfWwwObj *)((u8 *)var_v1 + 0x18);
         } while (var_a7 < arg2);
     }
     if (var_a6 != 0) {
@@ -11652,7 +11652,7 @@ void func_000C87E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 var_a7;
     s32 var_t4;
     struct Unk_func_000C87E0_temp_v1 *temp_v1;
-    void *var_v1;
+    NfWwwObj *var_v1;
 
     var_a6 = arg3;
     var_t4 = -1;
@@ -11660,14 +11660,14 @@ void func_000C87E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg2 > 0) {
         var_v1 = (arg1 * 0x18) + arg0 + 0x10;
         do {
-            if (((NfWwwObj *)var_v1)->unk04 == arg4) {
+            if (var_v1->unk04 == arg4) {
                 temp_lo = arg3 / arg5;
                 var_t4 = var_a7;
-                ((NfWwwObj *)var_v1)->unk14 = temp_lo;
+                var_v1->unk14 = temp_lo;
                 var_a6 -= temp_lo;
             }
             var_a7 += 1;
-            var_v1 += 0x18;
+            var_v1 = (NfWwwObj *)((u8 *)var_v1 + 0x18);
         } while (var_a7 < arg2);
     }
     if (var_a6 != 0) {
@@ -11684,7 +11684,7 @@ void sceHVWWW_Library_3A60593D(NfWwwObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v1;
     s32 var_a1;
     s32 var_v1;
-    void *var_a0;
+    NfWwwObj *var_a0;
     void *var_v0;
 
     temp_v1 = arg0->unk04;
@@ -11699,9 +11699,9 @@ void sceHVWWW_Library_3A60593D(NfWwwObj *arg0, s32 arg1, s32 arg2) {
         var_v1 = var_a1;
         do {
             var_v1 -= 1;
-            ((NfWwwObj *)var_a0)->unk04 = 0;
-            ((NfWwwObj *)var_a0)->unk00 = (s32) ((NfWwwObj *)var_a0)->unk14;
-            var_a0 += 0x18;
+            var_a0->unk04 = 0;
+            var_a0->unk00 = (s32) var_a0->unk14;
+            var_a0 = (NfWwwObj *)((u8 *)var_a0 + 0x18);
         } while (var_v1 != 0);
     }
 }

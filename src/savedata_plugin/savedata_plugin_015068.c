@@ -115,7 +115,7 @@ s32 func_00013528(void) {
     return 0x1330;
 }
 
-void func_00013530(s32 arg0, s32 arg1) {
-    func_0001445C(arg0, (s32) &D_000213EC, arg1);
+void func_00013530(const char *arg0, s32 *arg1) {
+    func_0001445C(arg0, (const char *) &D_000213EC, arg1);
 }
 #endif

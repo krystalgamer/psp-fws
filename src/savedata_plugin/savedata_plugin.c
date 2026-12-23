@@ -944,7 +944,7 @@ void func_00000B18(void *o, s32 err) {
             job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
             func_0000E500(jm, job);
         }
-        func_0000E554(obj->jobMgr, job, 2);
+        func_0000E554((struct SdMgrE554 *)obj->jobMgr, job, 2);
         break;
     }
     }
@@ -2655,7 +2655,7 @@ Class_00022070_b2::~Class_00022070_b2() {
 void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     ((SuStateObj *)arg0)->unk18 = arg4;
     ((SpPageFlags *)arg0)->unk1C = 0;
-    func_0000E840(arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+    func_0000E840((SuStateObj *)arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
 }
 #endif
 
@@ -2663,7 +2663,7 @@ void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 void func_000061E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     ((SuStateObj *)arg0)->unk18 = arg4;
     ((SpPageFlags *)arg0)->unk1C = 1;
-    func_0000E840((s32) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+    func_0000E840((SuStateObj *) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
 }
 #endif
 
@@ -2953,7 +2953,7 @@ void func_00005AA8(SuStateObj *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_00005AEC((s32) arg0, temp_v1 - 0xA);
+        func_00005AEC((struct M67A *) arg0, temp_v1 - 0xA);
     }
 }
 

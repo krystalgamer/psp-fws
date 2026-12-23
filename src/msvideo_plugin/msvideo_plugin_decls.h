@@ -671,10 +671,14 @@ extern "C" void func_00002868(s32 *, s32);
 struct SurfPtr_63EB0 {
     s32 v;
     SurfPtr_63EB0() { func_00002868(&v, 0); }
+    ~SurfPtr_63EB0() { ((paf::SurfaceRCPtr<paf::Surface> *)&v)->~SurfaceRCPtr(); }
 };
-#endif
+/* vtable _ZTV14Class_00063EB0 is data (vptr = label - 8 + 8) */
+class Class_00063EB0 : public Class_00062138_B {
+#else
 /* vtable _ZTV14Class_00063EB0 is data (vptr = label - 8 + 8) */
 class Class_00063EB0 : public Class_00062640 {
+#endif
 public:
 #if FW_VERSION == 100
     s32 unk20;
@@ -6048,7 +6052,7 @@ void func_00005420(s32);
 #else
 s32 func_00005420(s32);
 #endif
-void func_000055AC(void *arg0, u32 arg1, s32 arg2);
+void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2);
 s32 func_00005648(s32 a);
 s32 func_00005684(s32 a);
 s32 func_000056C0(s32 a);
@@ -6262,13 +6266,13 @@ s32 func_00011C00(s32 arg0);
 s32 func_00011C08(s32 arg0);
 s32 func_00011C10(s32 arg0);
 s32 func_00011C18(s32 arg0);
-s32 func_00011C20(s32 arg0, s32 arg1);
+s32 func_00011C20(MsvCoreState *arg0, s32 arg1);
 s32 func_00011C68(s32, s32);
 s32 func_00011CB8(s32);
 s32 func_00011D88(s32, s32);
 s32 func_00011E2C(s32 arg0);
 s32 func_00011E4C(s32 arg0);
-s32 func_00011EA0(s32 arg0, s32 arg1);
+s32 func_00011EA0(MsvCoreState *arg0, s32 arg1);
 void func_00011EE0(s32 arg0);
 s32 func_00011EFC(s32 a);
 s32 func_00011F1C(s32 a);
@@ -6460,7 +6464,7 @@ s32 func_00013BB0(struct Unk_vt_func_00013BB0_arg0 **arg0);
 s32 func_00013C70(struct Unk_vt_func_00013C70_arg0 **arg0, M2C_UNK arg1);
 s32 func_00013CD4(struct Unk_vt_func_00013CD4_arg0 **arg0, M2C_UNK arg1);
 s32 func_00013D9C(struct Unk_vt_func_00013D9C_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
-void func_00013E04(void *arg0, s32 arg1);
+void func_00013E04(MsvCoreState *arg0, s32 arg1);
 s32 func_00013E10(struct Unk_vt_func_00013E10_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 #if FW_VERSION == 100
 s32 func_00013E70(void *arg0, s32 arg1);
@@ -7420,7 +7424,7 @@ s32 func_00028C3C(VideoStateObj *arg0);
 s32 func_00028D04(void);
 void func_00028D38(VideoStateObj *arg0);
 s32 func_00028D54(void *arg0);
-void func_00028E0C(s32 arg0);
+void func_00028E0C(VideoStateObj *arg0);
 void func_00028E28(s32 arg0);
 void func_00028E44(s32 arg0);
 void func_00028E60(s32 arg0);
@@ -7493,7 +7497,7 @@ s32 func_0002B804(VideoStateObj *arg0, s32 arg1, s32 arg2);
 void func_0002B824(void *arg0, s32 arg1, s32 arg2);
 s32 func_0002B980(struct Unk_func_0002B980_0 *arg0, struct Unk_func_0002B980_1 *arg1);
 s32 func_0002BA14(s32 arg0, VideoStateObj *arg1);
-s32 func_0002BAE0(void *arg0, s32 arg1);
+s32 func_0002BAE0(VideoStateObj *arg0, s32 arg1);
 void func_0002BB18(struct Unk_func_0002BB18_0 *arg0, s32 arg1);
 void func_0002BB70(s32 arg0);
 void func_0002BB8C(s32 arg0);
@@ -7924,7 +7928,7 @@ s32 func_0003B13C(s32);
 s32 func_0003B180(s32);
 #endif
 s32 func_0003B214(struct Unk_func_00039644_0 *arg0, s32 *arg1);
-s32 func_0003B240(s32, s32, s32, s32, s32);
+s32 func_0003B240(u8 *obj, s32 arg1, s32 a2, s32 a3, s32 a4);
 s32 func_0003B314(struct Unk_func_0003969C_0 *arg0, s32 *arg1);
 #if FW_VERSION == 100
 s32 func_0003B334(s32 a0, s32 a1);
@@ -8149,7 +8153,7 @@ void func_0004FA80(struct Unk_func_0004FA80_0 *arg0, s32 arg1);
 M2C_UNK func_0004FAE0(void *, s32);
 void func_0004FBB8(struct Unk_func_0004FBB8_0 *arg0, s32 arg1);
 void func_0004FF88(struct Unk_func_0004FF88_0 *arg0, s32 arg1);
-void func_000501C8(void *arg0, s32 arg1);
+void func_000501C8(VideoStateObj *arg0, s32 arg1);
 s32 func_000504D4(s32, s32);
 s32 func_00050AF4(struct Unk_func_00050AF4_0 *arg0, s32 arg1);
 s32 func_00050B70(struct Unk_func_00050B70_0 *arg0, s32 arg1);
@@ -8252,7 +8256,7 @@ void func_0005B47C(M2C_UNK **arg0);
 void func_0005BAA4(struct Unk_func_0005BAA4_0 *arg0);
 void func_0005BABC(struct Unk_func_0005BABC_0 *arg0);
 void func_0005BB14(struct Unk_func_0005BB14_0 *arg0);
-void func_0005BB6C(s32 **arg0);
+void func_0005BB6C(VideoStateObj *arg0);
 #if FW_VERSION == 100
 void func_0005BFD4(s32 arg0);
 #endif
@@ -8263,7 +8267,7 @@ s32 func_0005C160(void);
 s32 func_0005C168(void);
 void func_0005C170(void);
 s32 func_0005C178(struct Unk_func_0005C178_0 *arg0);
-M2C_UNK func_0005C1B0(s32, u8);
+M2C_UNK func_0005C1B0(s32 *p, u8 arg1);
 s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1);
 s32 func_0005CD48(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_0005CF38(s32, s32, s32, s32, s32);

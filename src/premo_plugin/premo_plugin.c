@@ -605,13 +605,13 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000017EC);
 
 #if FW_VERSION < 330
 void func_0000097C(M2C_UNK (*arg0)(M2C_UNK)) {
-    void *temp_v0;
+    PremoObj *temp_v0;
 
-    temp_v0 = func_00002478();
-    ((PremoObj *)temp_v0)->unkAE = 1;
+    temp_v0 = (PremoObj *)(func_00002478());
+    temp_v0->unkAE = 1;
     func_00001FA4((s32) temp_v0, 4);
     func_00001FE4((s32) temp_v0, 4, 0);
-    ((PremoObj *)temp_v0)->unkA5 = 0;
+    temp_v0->unkA5 = 0;
     arg0(0);
 }
 #endif
@@ -1791,13 +1791,13 @@ void func_00002C4C(void) {
 
 s32 func_00002C68(void) {
     s32 var_v0;
-    void *temp_v1;
+    PremoObj *temp_v1;
 
     var_v0 = 0;
     if (D_00027108 != 0) {
-        temp_v1 = ((PremoObj *)D_00027108)->unk64;
+        temp_v1 = (PremoObj *)(((PremoObj *)D_00027108)->unk64);
         if (temp_v1 != NULL) {
-            var_v0 = ((PremoObj *)temp_v1)->unk344;
+            var_v0 = temp_v1->unk344;
         }
     }
     return var_v0;
