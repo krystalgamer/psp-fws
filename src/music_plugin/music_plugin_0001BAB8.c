@@ -71,8 +71,27 @@ extern "C" {
     extern s32 D_00061FE0, D_00061FE4, D_00061FE8, D_00061FEC, D_00061FF0, D_00061FF4, D_0006201C, D_0006204C;
 }
 
-extern "C" s32 func_0001BD04(u8 *self) {
-    *(u8 *) (self + 0x14) = 1;
+struct Entry1BE08 {
+    void *f00;
+    s32 f04;
+    s32 f08;
+};
+struct Obj1BE08 {
+    void *vt;
+    s32 f04;
+    s32 f08;
+    Entry1BE08 *f0C;
+    s32 f10;
+    u8 f14;
+    u8 f15[0x401];
+    u8 pad416[2];
+    s32 f418;
+    s32 Method_1BD04();
+    s32 Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5);
+};
+
+s32 Obj1BE08::Method_1BD04() {
+    f14 = 1;
     s32 r = func_0001E840();
     func_0001E978((s32) func_0001DF68);
     func_0001E8C0((s32) func_0001DBF0);
@@ -105,23 +124,6 @@ struct Item1BE08 {
     u8 pad0[0x10];
     void *f10;
     u8 f14;
-};
-struct Entry1BE08 {
-    void *f00;
-    s32 f04;
-    s32 f08;
-};
-struct Obj1BE08 {
-    void *vt;
-    s32 f04;
-    s32 f08;
-    Entry1BE08 *f0C;
-    s32 f10;
-    u8 f14;
-    u8 f15[0x401];
-    u8 pad416[2];
-    s32 f418;
-    s32 Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5);
 };
 extern "C" {
 s32 func_0001D144(void *);

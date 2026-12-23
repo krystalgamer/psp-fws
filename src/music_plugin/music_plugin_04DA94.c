@@ -130,6 +130,7 @@ struct Obj_4DD94 {
     u8 f14[0x40A0];
     u8 f40B4[0xD8];
     s32 f418C;
+    s32 Method_4DE70(u16 *out, s32 *err);
 };
 extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
@@ -152,23 +153,23 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DD94);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004DE70(u8 *self, u16 *out, s32 *err) {
-    if (func_0004CFF8((MusicIoBuf4000 *)(self + 0x14)) == 0) {
+s32 Obj_4DD94::Method_4DE70(u16 *out, s32 *err) {
+    if (func_0004CFF8((MusicIoBuf4000 *)f14) == 0) {
         *err = 0x1005;
         return 0;
     }
-    if (*(s32 *) (self + 0x418C) < 0) {
-        if (func_0004E628((char *) self, (s32) err) == 0) {
+    if (f418C < 0) {
+        if (func_0004E628((char *) this, (s32) err) == 0) {
             return 0;
         }
     }
-    if (func_0004BD18((s32) (self + 0x40B4), *(s32 *) (self + 0x418C), (s32) err) == 0) {
+    if (func_0004BD18((s32) f40B4, f418C, (s32) err) == 0) {
         if (*err == 0x1008) {
             *err = 0x1006;
         }
         return 0;
     }
-    *out = func_0004178C(*(u32 *) func_0004BD10((s32) (self + 0x40B4)));
+    *out = func_0004178C(*(u32 *) func_0004BD10((s32) f40B4));
     *err = 0x1000;
     return 1;
 }

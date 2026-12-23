@@ -139,7 +139,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001C9EC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001CBE0(s32 self, void *node) {
+struct Node1CCB0 {
+    u8 pad0[0x58];
+    s32 f58;
+};
+
+struct Obj1CCB0 {
+    s32 f0;
+    s32 f4;
+    s32 Method_1CBE0(void *node);
+    s32 Step(Node1CCB0 **pnode);
+};
+
+s32 Obj1CCB0::Method_1CBE0(void *node) {
     if (node == NULL) {
         return -2;
     }
@@ -148,11 +160,11 @@ extern "C" s32 func_0001CBE0(s32 self, void *node) {
     bool f2 = true;
     s32 ret = 0;
     bool f1 = true;
-    if (func_0001CCB0((Obj1CCB0 *)self, (Node1CCB0 **) &n1) == 1) {
+    if (Step((Node1CCB0 **) &n1) == 1) {
         ret = 2;
         f1 = false;
     }
-    if (func_0001CD80(self, (s32) &n2) == 1) {
+    if (func_0001CD80((s32) this, (s32) &n2) == 1) {
         ret = 1;
         f2 = false;
     }
@@ -160,11 +172,11 @@ extern "C" s32 func_0001CBE0(s32 self, void *node) {
         ret = -1;
         goto done;
     }
-    if (func_0001C970(self) == 0) {
+    if (func_0001C970((s32) this) == 0) {
         ret = -1;
         goto done;
     }
-    if ((func_0001C7B4(self) & 1) != 0) {
+    if ((func_0001C7B4((s32) this) & 1) != 0) {
         ret = 0;
     }
 done:
@@ -175,17 +187,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CBE0);
 #endif
 
 #if FW_VERSION == 100
-struct Node1CCB0 {
-    u8 pad0[0x58];
-    s32 f58;
-};
-
-struct Obj1CCB0 {
-    s32 f0;
-    s32 f4;
-    s32 Step(Node1CCB0 **pnode);
-};
-
 extern "C" Node1CCB0 *func_0001CE3C(void *, void *);
 extern "C" s32 func_0001D5F8(void *, void *);
 

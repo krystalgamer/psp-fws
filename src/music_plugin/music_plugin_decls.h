@@ -6795,7 +6795,6 @@ s32 func_00055FF4(s32);
 void func_00056128(s32 arg0);
 void func_00056160(s32 arg0);
 #if FW_VERSION == 100
-VStr *func_0003F9D8(VStr *self, const VStr *o);
 #endif
 struct Self56128;
 s32 func_0005620C(struct Self56128 *);

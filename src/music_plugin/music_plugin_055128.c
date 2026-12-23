@@ -27,11 +27,11 @@ void func_00055148(s32 arg0) {
 #if FW_VERSION == 100
 extern char D_00060F65[];
 extern char D_00060F72[];
-extern "C" s32 func_0005526C(void *, u8 *, s32);
 struct Obj55150 {
     u8 *buf;
     s32 len;
     s32 Method_55150();
+    s32 Method_5526C(u8 *buf, s32 count);
 };
 s32 Obj55150::Method_55150() {
     u8 *p = this->buf;
@@ -54,7 +54,7 @@ s32 Obj55150::Method_55150() {
             }
         }
         if (sce_paf_private_memcmp(p, D_00060F72, 0xC) == 0) {
-            return func_0005526C(this, p, cnt);
+            return Method_5526C(p, cnt);
         }
         p += step;
     }
@@ -66,7 +66,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055150);
 
 #if FW_VERSION == 100
 extern "C" s32 func_000553B4(s32, s32);
-extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
+s32 Obj55150::Method_5526C(u8 *buf, s32 count) {
     u8 *p = buf;
     for (s32 i = 0; i < count; i++) {
         p += 0x10;
@@ -77,22 +77,22 @@ extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
             case 1:
                 return 1;
             case 0x80:
-                if (func_000553B4((s32) self, (s32) p) != 0) {
+                if (func_000553B4((s32) this, (s32) p) != 0) {
                     return 1;
                 }
                 break;
             case 0x81:
-                if (func_000553B4((s32) self, (s32) p) != 0) {
+                if (func_000553B4((s32) this, (s32) p) != 0) {
                     return 0;
                 }
                 break;
             case 0x82:
-                if (func_000553B4((s32) self, (s32) p) == 0) {
+                if (func_000553B4((s32) this, (s32) p) == 0) {
                     return 1;
                 }
                 break;
             case 0x83:
-                if (func_000553B4((s32) self, (s32) p) == 0) {
+                if (func_000553B4((s32) this, (s32) p) == 0) {
                     return 0;
                 }
                 break;
@@ -100,7 +100,7 @@ extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
                 if ((s8) tag < 0) {
                     return 1;
                 }
-                if (__builtin_expect(func_000553B4((s32) self, (s32) p) == 0, 1)) {
+                if (__builtin_expect(func_000553B4((s32) this, (s32) p) == 0, 1)) {
                     p += tag << 4;
                 }
                 break;
