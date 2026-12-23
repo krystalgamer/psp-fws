@@ -8,8 +8,7 @@ extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
 extern "C" s32 D_0005E618;
-void func_000325F8(void *a0) {
-    char *arg0 = (char *)a0;
+void func_000325F8(char *arg0) {
     s32 *p;
     s32 v;
     func_0003245C((MusicMainObj *)(arg0));

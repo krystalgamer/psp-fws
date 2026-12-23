@@ -252,8 +252,7 @@ struct WStr7C6C {
     void Assign(const u16 *s) { ((VWStr *) this)->Assign(s); }
 };
 
-extern "C" void func_00007C6C(s32 a0, void *obj_, s32 job, s32 res) {
-    Obj7C6C *obj = (Obj7C6C *) obj_;
+extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
     if (obj == 0) return;
 
     InputDevice_PspPad_Unlock();

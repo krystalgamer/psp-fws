@@ -279,14 +279,13 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023CFC);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
 #endif
 
-void func_00012108(s32 p, u8 notify) {
-    PhotoObj *obj = (PhotoObj *)p;
+void func_00012108(PhotoObj *obj, u8 notify) {
     paf::PhWidget *w;
-    s32 r = func_000120D0(p);
+    s32 r = func_000120D0((s32)obj);
 
-    ((u8 *) p)[0x19] = r;
+    ((u8 *) obj)[0x19] = r;
     if (r != 0) {
-        func_0001202C(p, notify);
+        func_0001202C((s32)obj, notify);
     }
     if (obj->unk1C <= 0) {
         return;
@@ -304,12 +303,11 @@ void func_00012108(s32 p, u8 notify) {
     }
 }
 
-void func_000121D8(s32 p) {
-    PhotoObj *obj = (PhotoObj *)p;
+void func_000121D8(PhotoObj *obj) {
     paf::PhWidget *w;
 
-    if (((u8 *) p)[0x19] != 0) {
-        func_00021004(p);
+    if (((u8 *) obj)[0x19] != 0) {
+        func_00021004((s32)obj);
     }
     if (obj->unk1C <= 0) {
         return;
@@ -394,14 +392,13 @@ struct Self214B8 {
     s32 mode1C;
 };
 
-extern "C" void func_000214B8(s32 self_) {
-    Self214B8 *self = (Self214B8 *) self_;
-    self->mode1C++;
-    if (self->mode1C == 3) {
-        self->mode1C = 0;
+extern "C" void func_000214B8(struct Self214B8 *obj) {
+    obj->mode1C++;
+    if (obj->mode1C == 3) {
+        obj->mode1C = 0;
     }
 
-    switch (self->mode1C) {
+    switch (obj->mode1C) {
     case 0:
     default: {
         paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
@@ -417,8 +414,8 @@ extern "C" void func_000214B8(s32 self_) {
             w->SetPos(D_000247D0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247E0);
         }
-        for (u32 i = 0; i < self->arr.Size(); i++) {
-            Item214B8 *it = *(Item214B8 **) ((u8 *) self->arr.data + (i << 2));
+        for (u32 i = 0; i < obj->arr.Size(); i++) {
+            Item214B8 *it = *(Item214B8 **) ((u8 *) obj->arr.data + (i << 2));
             View214B8 *v = it->view14;
             if (v != 0) {
                 func_0001A2C0(it, 0);
@@ -426,12 +423,12 @@ extern "C" void func_000214B8(s32 self_) {
                 ::operator delete(v);
             }
         }
-        func_00022EB8((PhListModel *) self, 0);
+        func_00022EB8((PhListModel *) obj, 0);
         break;
     }
     case 1: {
         D_00031B30->PageOpen(D_00030C94, 0, 0);
-        func_00024298(self);
+        func_00024298(obj);
         paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
             ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
@@ -445,9 +442,9 @@ extern "C" void func_000214B8(s32 self_) {
         Item214B8 *it = (Item214B8 *) D_00031B40->unk4;
         func_00023A5C(0, 0, -1, (void *) (it->v10() == 1));
         if (it->v10() == 0) {
-            func_00013D8C(self, 0, it);
+            func_00013D8C(obj, 0, it);
         } else {
-            func_00015E08(self, it);
+            func_00015E08(obj, it);
         }
         break;
     }
@@ -471,7 +468,7 @@ extern "C" void func_000214B8(s32 self_) {
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247D0);
         }
         paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, D_00031B30->FindWidget(D_00030D2C));
-        func_00022EB8((PhListModel *) self, list);
+        func_00022EB8((PhListModel *) obj, list);
         break;
     }
     }
@@ -566,26 +563,25 @@ public:
     PhSlideView1(paf::PhWidget *w_, s32 idx_) : unk4(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
 };
 
-extern "C" void func_00021B78(s32 self_, s32 idx) {
-    Self21B78 *self = (Self21B78 *) self_;
-    if (self->w20 == 0) return;
+extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
+    if (obj->w20 == 0) return;
 
-    Item21B78 *it = *(Item21B78 **) ((u8 *) self->items + (idx << 2));
+    Item21B78 *it = *(Item21B78 **) ((u8 *) obj->items + (idx << 2));
     s32 type = it->v10();
     if (type == 2) {
-        self->w20->SetTexture(D_00031B30->GetTexture(D_00030D94), idx << 16);
-        self->w20->SetTexture(D_00031B30->GetTexture(D_00030DBC), (idx << 16) | 0xE);
-        self->w20->vfunc84((idx << 16) | 0xE, 0x10, vec4(2.0f, -2.0f, 0.0f, 1.0f));
-        self->w20->SetTexture(D_00031B30->GetTexture(D_00030D94), (idx << 16) | 3);
-        self->w20->vfunc84((idx << 16) | 3, 0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        obj->w20->SetTexture(D_00031B30->GetTexture(D_00030D94), idx << 16);
+        obj->w20->SetTexture(D_00031B30->GetTexture(D_00030DBC), (idx << 16) | 0xE);
+        obj->w20->vfunc84((idx << 16) | 0xE, 0x10, vec4(2.0f, -2.0f, 0.0f, 1.0f));
+        obj->w20->SetTexture(D_00031B30->GetTexture(D_00030D94), (idx << 16) | 3);
+        obj->w20->vfunc84((idx << 16) | 3, 0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         return;
     }
 
     View21B78 *view = it->view14;
     if (view == 0) {
         void *v = 0;
-        if (type == 0) v = new PhSlideView0(self->w20, idx);
-        else if (type == 1) v = new PhSlideView1(self->w20, idx);
+        if (type == 0) v = new PhSlideView0(obj->w20, idx);
+        else if (type == 1) v = new PhSlideView1(obj->w20, idx);
         func_0001A2C0(it, (s32) v);
         view = it->view14;
         if (view == 0) return;
@@ -849,8 +845,7 @@ struct Self136B8 {
     paf::PhXmList *list20;
 };
 
-extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
-    Self136B8 *self = (Self136B8 *) self_;
+extern "C" bool func_000136B8(struct Self136B8 *obj, s32 dir, bool wrapOrAuto) {
     if (dir != -1 && dir != 1) {
         return false;
     }
@@ -860,22 +855,22 @@ extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
         return false;
     }
 
-    s32 curIdx = func_00022F88((PhListModel *) self, (s32) cur);
+    s32 curIdx = func_00022F88((PhListModel *) obj, (s32) cur);
     s32 nextIdx = curIdx + dir;
-    s32 lastIdx = self->arr.Size() - 1;
+    s32 lastIdx = obj->arr.Size() - 1;
     Item214B8 *next = 0;
 
     if (curIdx != -1 && nextIdx >= 0 && nextIdx <= lastIdx) {
-        next = *(Item214B8 **) ((u8 *) self->arr.data + (nextIdx << 2));
+        next = *(Item214B8 **) ((u8 *) obj->arr.data + (nextIdx << 2));
     }
     if (next == 0) {
-        if (self->unk18 != 0) {
+        if (obj->unk18 != 0) {
             if (nextIdx < 0) {
                 nextIdx = lastIdx;
-                next = *(Item214B8 **) ((u8 *) self->arr.data + (lastIdx << 2));
-            } else if (nextIdx >= (s32) self->arr.Size()) {
+                next = *(Item214B8 **) ((u8 *) obj->arr.data + (lastIdx << 2));
+            } else if (nextIdx >= (s32) obj->arr.Size()) {
                 nextIdx = 0;
-                next = self->arr.data[0];
+                next = obj->arr.data[0];
             }
         }
     }
@@ -885,9 +880,9 @@ extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
             Item214B8 *found;
             u32 i = 0;
             do {
-                found = self->arr[i++];
+                found = obj->arr[i++];
                 if (found->v10() == 0) break;
-            } while (i < self->arr.Size());
+            } while (i < obj->arr.Size());
             func_00020F80((s32) found);
         } else {
             paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00030C74));
@@ -903,38 +898,38 @@ extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
     }
 
     if ((dir == -1 && nextIdx == lastIdx) || (dir == 1 && nextIdx == 0)) {
-        if (self->list20 != 0) {
-            for (u32 i = 0; i < self->arr.Size(); i++) {
-                View214B8 *v = (*(Item214B8 **) ((u8 *) self->arr.data + (i << 2)))->view14;
+        if (obj->list20 != 0) {
+            for (u32 i = 0; i < obj->arr.Size(); i++) {
+                View214B8 *v = (*(Item214B8 **) ((u8 *) obj->arr.data + (i << 2)))->view14;
                 if (v != 0) v->v4();
             }
-            self->list20->Redraw(nextIdx);
+            obj->list20->Redraw(nextIdx);
         }
     } else if (dir == -1) {
-        func_00021EC4((PhListOwner *) self);
+        func_00021EC4((PhListOwner *) obj);
     } else if (dir == 1) {
-        func_00012D9C((PhListOwner *) self);
+        func_00012D9C((PhListOwner *) obj);
     }
 
     if (cur->v10() != 0 && next->v10() == 0) {
-        ((void (*)(void *)) func_00023F14)(self);
-        func_00013D8C(self, self->prev4, next);
+        ((void (*)(void *)) func_00023F14)(obj);
+        func_00013D8C(obj, obj->prev4, next);
     } else if (cur->v10() == 0 && next->v10() != 0) {
-        ((void (*)(void *)) func_00023E24)(self);
-        func_00015E08(self, next);
-        self->prev4 = cur;
+        ((void (*)(void *)) func_00023E24)(obj);
+        func_00015E08(obj, next);
+        obj->prev4 = cur;
     } else if (cur->v10() == 0 && next->v10() == 0) {
-        func_00013D8C(self, cur, next);
+        func_00013D8C(obj, cur, next);
     }
 
     ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
     D_00031B30->PlaySound(D_00030DF4);
-    if (func_000120D0((s32) self) != 0) {
-        func_00022E30((s32) self);
+    if (func_000120D0((s32) obj) != 0) {
+        func_00022E30((s32) obj);
     }
 
-    if (dir == 1 && nextIdx + 1 < (s32) self->arr.Size()) {
-        Item214B8 *preload = *(Item214B8 **) ((u8 *) self->arr.data + ((nextIdx + 1) << 2));
+    if (dir == 1 && nextIdx + 1 < (s32) obj->arr.Size()) {
+        Item214B8 *preload = *(Item214B8 **) ((u8 *) obj->arr.data + ((nextIdx + 1) << 2));
         if (preload->v10() == 0) {
             if (D_000248C0 != 0) {
                 func_00027044(D_000248C0);
@@ -1683,11 +1678,9 @@ struct Self25028 {
 
 extern const char D_00031218[];
 
-extern "C" void func_00025028(s32 status, void *img_, void *self_) {
-    Image25028 *img = (Image25028 *) img_;
-    Self25028 *self = (Self25028 *) self_;
+extern "C" void func_00025028(s32 status, struct Image25028 *img, struct Self25028 *obj) {
     if (status == 0 && img != 0) {
-        self->unk10 = 0;
+        obj->unk10 = 0;
         paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo25028 *info = &img->info2C;
@@ -1702,19 +1695,19 @@ extern "C" void func_00025028(s32 status, void *img_, void *self_) {
         surf->Copy(0, ibuf.ptr, order, pitch);
 
         {
-            paf::PhWidget *w = self->w;
-            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), self->idx << 16);
+            paf::PhWidget *w = obj->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), obj->idx << 16);
         }
 
         typedef int (*VFunc7C)(paf::PhWidget *, int, int, int);
-        ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, (self->idx << 16) | 0xE, 0x19, 3);
+        ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, (obj->idx << 16) | 0xE, 0x19, 3);
 
         {
-            paf::PhWidget *w = self->w;
-            w->SetTexture(D_00031B30->GetTexture(D_00031218), (self->idx << 16) | 0xE);
+            paf::PhWidget *w = obj->w;
+            w->SetTexture(D_00031B30->GetTexture(D_00031218), (obj->idx << 16) | 0xE);
         }
 
-        s32 orient = self->item->v20();
+        s32 orient = obj->item->v20();
         switch (orient) {
         case 0:
         case 1:
@@ -1722,13 +1715,13 @@ extern "C" void func_00025028(s32 status, void *img_, void *self_) {
         case 6:
         case 8:
         default:
-            self->w->vfunc84(self->idx << 16, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+            obj->w->vfunc84(obj->idx << 16, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
             break;
         case 2:
         case 4:
         case 5:
         case 7:
-            self->w->vfunc84(self->idx << 16, 0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
+            obj->w->vfunc84(obj->idx << 16, 0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
             break;
         }
 
@@ -1737,19 +1730,19 @@ extern "C" void func_00025028(s32 status, void *img_, void *self_) {
         case 1:
         case 2:
         default:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 0);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 0);
             break;
         case 3:
         case 4:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 2);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 2);
             break;
         case 5:
         case 6:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 1);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 1);
             break;
         case 7:
         case 8:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 3);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 3);
             break;
         }
     }
@@ -1872,11 +1865,9 @@ struct Self16250 {
 
 extern const char D_000312DC[];
 
-extern "C" void func_00016250(s32 status, void *img_, void *self_) {
-    Image25028 *img = (Image25028 *) img_;
-    Self16250 *self = (Self16250 *) self_;
+extern "C" void func_00016250(s32 status, struct Image25028 *img, struct Self16250 *obj) {
     if (status == 0 && img != 0) {
-        self->unk14 = 0;
+        obj->unk14 = 0;
         paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo25028 *info = &img->info2C;
@@ -1891,18 +1882,18 @@ extern "C" void func_00016250(s32 status, void *img_, void *self_) {
         surf->Copy(0, ibuf.ptr, order, pitch);
 
         {
-            paf::PhWidget *w = self->w;
-            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (self->idx << 16) | 1);
+            paf::PhWidget *w = obj->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (obj->idx << 16) | 1);
         }
         {
-            paf::PhWidget *w = self->w;
-            w->SetTexture(D_00031B30->GetTexture(D_000312DC), self->idx << 16);
+            paf::PhWidget *w = obj->w;
+            w->SetTexture(D_00031B30->GetTexture(D_000312DC), obj->idx << 16);
         }
 
-        if (self->item != 0) {
+        if (obj->item != 0) {
             vec4 v1;
             vec4 v2;
-            switch (self->item->v20()) {
+            switch (obj->item->v20()) {
             case 0:
             case 1:
             default:
@@ -1938,8 +1929,8 @@ extern "C" void func_00016250(s32 status, void *img_, void *self_) {
                 v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
                 break;
             }
-            self->w->vfunc84(self->idx << 16, 0x17, v1);
-            self->w->vfunc84(self->idx << 16, 0x18, v2);
+            obj->w->vfunc84(obj->idx << 16, 0x17, v1);
+            obj->w->vfunc84(obj->idx << 16, 0x18, v2);
         }
     }
 }

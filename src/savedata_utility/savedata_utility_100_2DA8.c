@@ -249,8 +249,7 @@ struct WStr3498 {
     void Assign(const u16 *s) { ((VWStr *) this)->Assign(s); }
 };
 
-extern "C" void func_00003498(s32 a0, void *obj_, s32 job, s32 res) {
-    Obj3498 *obj = (Obj3498 *) obj_;
+extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     if (obj == 0) return;
 
     InputDevice_PspPad_Unlock();

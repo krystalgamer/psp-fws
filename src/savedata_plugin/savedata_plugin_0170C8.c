@@ -9,8 +9,7 @@ extern const char D_000218A8_v100[8];
 extern const char D_000218B0[0x28];
 extern const char D_000218D8[0x30];
 struct M66It { char **p; int x[3]; };
-extern "C" void func_000170C8(void *self) {
-    Class_00022B58 *s = (Class_00022B58 *)self;
+extern "C" void func_000170C8(Class_00022B58 *s) {
     VStrArray *a = &s->unk20;
     sce_paf_private_printf(D_000218B0, a->count);
     M66It t[3];
