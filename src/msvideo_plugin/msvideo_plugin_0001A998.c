@@ -730,12 +730,10 @@ struct StrAlloc1BCA0 {
 };
 
 struct VWStr1BCA0 {
-    void *ptr;
-    s32 len;
-    VWStr1BCA0(const u16 *p, const StrAlloc1BCA0 &a = StrAlloc1BCA0()) : ptr(&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(p);
+    VWStr s;
+    VWStr1BCA0(const u16 *p, const StrAlloc1BCA0 &a = StrAlloc1BCA0()) {
+        s.Assign(p);
     }
-    ~VWStr1BCA0() { ((Str_00006A14 *)this)->~Str_00006A14(); }
 };
 
 struct Dlg1BCA0 {

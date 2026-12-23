@@ -725,20 +725,20 @@ extern "C" const char D_00061A0C[];
 extern "C" const char D_00061A1C[];
 
 struct VStr6080 {
-    char *buf;
-    s32 len;
-    VStr6080() : buf((char *)&PRX_ZERO), len(0) {}
-    VStr6080(const char *s, const Alloc6080 & = Alloc6080()) : buf((char *)&PRX_ZERO), len(0) {
-        ((VStr *)this)->Assign(s);
+    Str_000069E4 s;
+    VStr6080() { s.buf = (char *)&PRX_ZERO; s.len = 0; }
+    VStr6080(const char *src, const Alloc6080 & = Alloc6080()) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    VStr6080(const VStr6080 &o) : buf((char *)&PRX_ZERO), len(0) {
-        *(VStr *)this = *(const VStr *)&o;
-    }
-    ~VStr6080() {
-        ((Str_000069E4 *)this)->~Str_000069E4();
+    VStr6080(const VStr6080 &o) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
     }
     VStr6080 &append(const char *b, s32 n) {
-        return *(VStr6080 *)&((VStr *)this)->Append(b, n);
+        return *(VStr6080 *)&s.Append(b, n);
     }
     VStr6080 operator+(const char *b) const {
         VStr6080 r(*this);
@@ -769,10 +769,10 @@ extern "C" void func_00006080(struct Obj6080 *obj) {
     VStr6080 path(D_00061A0C);
     {
         VStr6080 name = func_00019250(p, idx);
-        path.append(name.buf, name.len);
+        path.append(name.s.buf, name.s.len);
     }
-    sce_paf_private_strcpy(D_000496D8, path.buf);
-    func_0000B950((struct Unk_D_000663E8 *) g, (s32)(VStr6080(D_000496D8) + D_00061A1C).buf);
+    sce_paf_private_strcpy(D_000496D8, path.s.buf);
+    func_0000B950((struct Unk_D_000663E8 *) g, (s32)(VStr6080(D_000496D8) + D_00061A1C).s.buf);
     Job_Start(0, (M2C_UNK *)func_000051E0, (M2C_UNK *)D_000496D8, -1, -1, (M2C_UNK *)&func_000064B0);
 }
 #else
@@ -801,25 +801,25 @@ extern "C" s32 sceIoOpen(const char *, s32, s32);
 extern "C" s32 sceIoClose(s32);
 
 struct Str51E0 {
-    char *buf;
-    s32 len;
-    void init() { buf = (char *)&PRX_ZERO; len = 0; }
+    Str_000069E4 s;
+    void init() { s.buf = (char *)&PRX_ZERO; s.len = 0; }
     Str51E0(const Alloc51E0 & = Alloc51E0()) { init(); }
-    Str51E0(const char *s, const Alloc51E0 & = Alloc51E0()) : buf((char *)&PRX_ZERO), len(0) {
-        ((VStr *)this)->Assign(s);
+    Str51E0(const char *src, const Alloc51E0 & = Alloc51E0()) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    Str51E0(const Str51E0 &o) : buf((char *)&PRX_ZERO), len(0) {
-        *(VStr *)this = *(const VStr *)&o;
-    }
-    ~Str51E0() {
-        ((Str_000069E4 *)this)->~Str_000069E4();
+    Str51E0(const Str51E0 &o) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
     }
     Str51E0 &operator=(const Str51E0 &o) {
-        *(VStr *)this = *(const VStr *)&o;
+        (VStr &)s = (const VStr &)o.s;
         return *this;
     }
     Str51E0 &append(const char *b) {
-        return *(Str51E0 *)&((VStr *)this)->Append(b, sce_paf_private_strlen((s32)b));
+        return *(Str51E0 *)&s.Append(b, sce_paf_private_strlen((s32)b));
     }
     Str51E0 operator+(const char *b) const {
         return Str51E0(*this).append(b);
@@ -832,14 +832,14 @@ extern "C" s32 func_000051E0(const char *path) {
     }
     Str51E0 s;
     s = Str51E0(path) + D_00061A1C;
-    if (sceIoRemove(s.buf) != 0) {
+    if (sceIoRemove(s.s.buf) != 0) {
         return -1;
     }
     s = Str51E0(path) + D_00061A24;
-    s32 fd = sceIoOpen(s.buf, 1, 0);
+    s32 fd = sceIoOpen(s.s.buf, 1, 0);
     if (fd >= 0) {
         sceIoClose(fd);
-        if (sceIoRemove(s.buf) != 0) {
+        if (sceIoRemove(s.s.buf) != 0) {
             return -1;
         }
     }
@@ -1825,13 +1825,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6CC);
 #if FW_VERSION == 100
 struct VAlloc7988 { ~VAlloc7988() {} };
 struct WStr6A14 {
-    char *buf;
-    s32 len;
+    VWStr s;
     s32 unk8;
-    WStr6A14(const u16 *t, const VAlloc7988 &a = VAlloc7988()) : buf(&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(t);
+    WStr6A14(const u16 *t, const VAlloc7988 &a = VAlloc7988()) {
+        s.Assign(t);
     }
-    ~WStr6A14() { ((Str_00006A14 *)this)->~Str_00006A14(); }
 };
 struct Obj7988 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2638,13 +2636,11 @@ struct VAlloc8898 {
 };
 
 struct WStr8898 {
-    char *buf;
-    s32 len;
+    VWStr s;
     s32 cap;
-    WStr8898(const u16 *t, const VAlloc8898 &a = VAlloc8898()) : buf(&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(t);
+    WStr8898(const u16 *t, const VAlloc8898 &a = VAlloc8898()) {
+        s.Assign(t);
     }
-    ~WStr8898() { ((Str_00006A14 *)this)->~Str_00006A14(); }
 };
 
 struct TbWid8898 : public paf::PhWidget {
@@ -4664,7 +4660,7 @@ extern "C" M2C_UNK func_0000A2E4(struct ObjA2E4 *obj, s32 a1, struct EvA2E4 *ev,
                     job->idx = idx;
                     {
                         VStr6080 path = func_00019250(obj->list, idx);
-                        sce_paf_private_strcpy(job->path, path.buf);
+                        sce_paf_private_strcpy(job->path, path.s.buf);
                     }
                     Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
                 }
@@ -4915,7 +4911,6 @@ struct ObjC9E8 {
 };
 struct StrC9E8 {
     Str_000069E4 s;
-    s32 len;
     s32 cap;
 };
 
@@ -4963,7 +4958,7 @@ extern "C" s32 func_0000C9E8(struct ObjC9E8 *obj, s32 mode) {
                         s32 flag = *(s32 *) (info + 0x1C);
                         StrC9E8 path;
                         ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, obj->f24, sel);
-                        if (path.len != 0) {
+                        if (path.s.len != 0) {
                             if (!((s32 (*)(void *, char *)) func_00005730)(obj->f20, path.s.buf)) {
                                 ((void (*)(void *, char *, s32)) func_00002CB0)(obj->f20, path.s.buf, flag);
                             }

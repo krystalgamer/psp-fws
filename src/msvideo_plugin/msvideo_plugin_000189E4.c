@@ -92,35 +92,34 @@ struct AllocW18AAC {
 };
 struct VStr18AAC {
     Str_000069E4 s;
-    s32 len;
     s32 cap;
     inline VStr18AAC(const AllocC18AAC & = AllocC18AAC()) {
         s.buf = (char *) &PRX_ZERO;
-        len = 0;
+        s.len = 0;
     }
     inline VStr18AAC(const VStr18AAC &o) {
         s.buf = (char *) &PRX_ZERO;
-        len = 0;
-        *(VStr *) this = *(const VStr *) &o;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
     }
     inline VStr18AAC(const char *p, const AllocC18AAC & = AllocC18AAC()) {
         s.buf = (char *) &PRX_ZERO;
-        len = 0;
-        ((VStr *) this)->Assign(p);
+        s.len = 0;
+        s.Assign(p);
     }
     inline VStr18AAC &operator=(const VStr18AAC &o) {
-        *(VStr *) this = *(const VStr *) &o;
+        (VStr &)s = (const VStr &)o.s;
         return *this;
     }
     inline VStr18AAC &append(const char *p, s32 n) {
-        return *(VStr18AAC *) &((VStr *) this)->Append(p, n);
+        return *(VStr18AAC *) &s.Append(p, n);
     }
 };
 static inline VStr18AAC operator+(const VStr18AAC &a, const char *b) {
     return VStr18AAC(a).append(b, sce_paf_private_strlen(b));
 }
 static inline VStr18AAC operator+(const VStr18AAC &a, const VStr18AAC &b) {
-    return ((VStr18AAC &) ((VStr &) VStr18AAC(a)).Append(b.s.buf, b.len));
+    return ((VStr18AAC &) ((VStr &) VStr18AAC(a).s).Append(b.s.buf, b.s.len));
 }
 extern char PRX_ZERO_W;
 struct WStr18AAC {

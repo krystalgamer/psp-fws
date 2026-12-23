@@ -118,11 +118,9 @@ extern const float D_00063E88;
 extern char PRX_ZERO;
 struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
 struct WStrC8A4 {
-    char *buf;
-    s32 len;
+    VWStr s;
     s32 cap;
-    WStrC8A4(const u16 *s, const AllocC8A4 &a = AllocC8A4()) : buf(&PRX_ZERO), len(0) { ((VWStr *)this)->Assign(s); }
-    ~WStrC8A4() { ((Str_00006A14 *)this)->~Str_00006A14(); }
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
 };
 struct WidgetC8A4 : public paf::PhWidget {
     void SetText(const WStrC8A4 &s, s32 a) {
