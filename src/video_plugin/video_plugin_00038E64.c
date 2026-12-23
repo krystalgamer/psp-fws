@@ -1044,19 +1044,19 @@ extern "C" s32 func_0003A8F8(Obj3A8F8 *self, s32 idx, s32 a2) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8F8);
 #endif
 
-s32 func_0003AA24(void *arg0, s32 arg1) {
+s32 func_0003AA24(VideoWorker103 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
     switch (arg1) {                                 /* irregular */
     case 1:
-        ((VideoWorker103 *)arg0)->unk120 = 0;
+        arg0->unk120 = 0;
         break;
     default:
         var_v1 = 1;
         break;
     case 0:
-        ((VideoWorker103 *)arg0)->unk114 = 0;
+        arg0->unk114 = 0;
         break;
     }
     return var_v1;

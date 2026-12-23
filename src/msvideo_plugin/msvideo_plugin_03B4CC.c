@@ -3421,13 +3421,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040D80);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040DD0);
 
-s32 func_00040E30(s32 arg0, s32 arg1, s32 *arg2) {
+s32 func_00040E30(MsvAtomTable *arg0, s32 arg1, s32 *arg2) {
     s32 var_v1;
 
     var_v1 = 0x500F;
     if (arg0 != 0) {
         var_v1 = 0;
-        *arg2 = ((MsvAtomTable *)arg0)->entries[arg1];
+        *arg2 = arg0->entries[arg1];
     }
     return var_v1;
 }
@@ -3481,13 +3481,13 @@ s32 func_00040EA8(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_000337D0(void *arg0, s32 *arg1) {
+s32 func_000337D0(MsvAtom21C *arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 0x500F;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = ((MsvAtom21C *)arg0)->unk21C;
+        *arg1 = arg0->unk21C;
     }
     return var_v1;
 }

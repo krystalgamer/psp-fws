@@ -29,13 +29,13 @@ s32 MsvQueOwner_30680::Post_000309A8(s32 a1) {
     return 0;
 }
 
-s32 func_000266AC(void *arg0) {
-    func_00030CCC(((MsvPafWorker *)arg0)->unkBase0);
+s32 func_000266AC(MsvPafWorker *arg0) {
+    func_00030CCC(arg0->unkBase0);
     return 0;
 }
 
-s32 func_000266CC(void *arg0) {
-    func_00030CE8(((MsvPafWorker *)arg0)->unkBase0);
+s32 func_000266CC(MsvPafWorker *arg0) {
+    func_00030CE8(arg0->unkBase0);
     return 0;
 }
 

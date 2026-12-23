@@ -306,8 +306,8 @@ extern "C" s32 func_00055708(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBu
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055708);
 #endif
 
-void func_000557FC(void *arg0) {
-    ((MusicPlayCtx *)arg0)->sub->unk28 = 4;
+void func_000557FC(MusicPlayCtx *arg0) {
+    arg0->sub->unk28 = 4;
 }
 
 extern "C" char D_00060FB8[];

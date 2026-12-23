@@ -10171,13 +10171,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000707EC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0007083C);
 
-s32 func_0007089C(s32 arg0, s32 arg1, s32 *arg2) {
+s32 func_0007089C(MsvAtomTable *arg0, s32 arg1, s32 *arg2) {
     s32 var_v1;
 
     var_v1 = 0x500F;
     if (arg0 != 0) {
         var_v1 = 0;
-        *arg2 = ((MsvAtomTable *)arg0)->entries[arg1];
+        *arg2 = arg0->entries[arg1];
     }
     return var_v1;
 }

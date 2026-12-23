@@ -55,8 +55,8 @@ s32 func_0004B640(s32 arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B650);
 
-void func_0004B910(void *arg0) {
-    ((MusicFlags *)arg0)->unk0A = 0;
+void func_0004B910(MusicFlags *arg0) {
+    arg0->unk0A = 0;
 }
 
 void func_0004B918(void *arg0) {

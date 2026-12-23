@@ -137,13 +137,13 @@ s32 MsvQueOwner_30680::Post_000309A8(s32 a1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_000266AC(void *arg0) {
-    func_00030CCC(((MsvPafWorker *)arg0)->unkBase0);
+s32 func_000266AC(MsvPafWorker *arg0) {
+    func_00030CCC(arg0->unkBase0);
     return 0;
 }
 
-s32 func_000266CC(void *arg0) {
-    func_00030CE8(((MsvPafWorker *)arg0)->unkBase0);
+s32 func_000266CC(MsvPafWorker *arg0) {
+    func_00030CE8(arg0->unkBase0);
     return 0;
 }
 
@@ -428,12 +428,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00027A40);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000283D8);
 
-s32 func_00028498(void *arg0, s32 arg1) {
+s32 func_00028498(MsvPafWorker *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = -1;
-    if (((MsvPafWorker *)arg0)->unkBase58 == 0) {
-        ((MsvPafWorker *)arg0)->unkBase58 = arg1;
+    if (arg0->unkBase58 == 0) {
+        arg0->unkBase58 = arg1;
         var_v1 = 0;
     }
     return var_v1;
@@ -441,8 +441,8 @@ s32 func_00028498(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000284B4);
 
-s32 func_0002852C(void *arg0) {
-    ((MsvWorker36C *)arg0)->unk391 = 0;
+s32 func_0002852C(MsvWorker36C *arg0) {
+    arg0->unk391 = 0;
     return 0;
 }
 
