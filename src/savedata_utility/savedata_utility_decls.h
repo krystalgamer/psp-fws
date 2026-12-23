@@ -2547,7 +2547,7 @@ extern s32 D_00020510[];
 extern const char *D_00020530[];  /* SFO key names */
 extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
-extern s32 D_000205B0;
+extern SuPageCtx *D_000205B0;
 extern s8 D_000205B4;
 extern u8 D_000205B5;
 extern s32 D_000205BC;

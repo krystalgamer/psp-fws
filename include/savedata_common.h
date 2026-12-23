@@ -412,6 +412,27 @@ public:
     s32 mode30;
 };
 
+/* the page with the save list and its two icon loaders (real class name unknown) */
+struct SuListPage {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10(paf::PhWidget *w);
+    u8 pad4[0x34];
+    SuPageCtx *ctx;
+    u8 pad3C[0x1C];
+    SuStateObj *unk58;
+    SuStateObj *unk5C;
+    void AddTimerWidget(paf::PhWidget *w, s32 a3);
+};
+
+/* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
+struct SuAskDialog {
+    u8 pad0[0x10];
+    bool unk10;
+};
+
 struct SuPageCtx {
     void *vptr;
     paf::View *unk04;
@@ -421,10 +442,10 @@ struct SuPageCtx {
     s32 unk14;
     void *jobMgr;
     SuHost *host;
-    void *pageMgr;
+    SuListPage *pageMgr;
     SuDialogFlag *unk24;
     SuTable10 *table;
-    void *unk2C;
+    SuAskDialog *unk2C;
     SuKeyTable *keyTable;
     void *unk34;
     paf::PhXmList *list;
@@ -434,7 +455,7 @@ struct SuPageCtx {
     bool unk52;
     u8 pad53;
     void *unk54;
-    void *unk58;
+    s32 unk58;
     void *unk5C;
 
     s32 RefreshPreview(u8 flag);
@@ -470,11 +491,6 @@ struct SuPageWrap {
     SuPageOwner *owner;
 };
 
-struct SuListPage {
-    u8 pad0[0x38];
-    SuPageCtx *ctx;
-    void AddTimerWidget(paf::PhWidget *w, s32 a3);
-};
 }
 #endif
 

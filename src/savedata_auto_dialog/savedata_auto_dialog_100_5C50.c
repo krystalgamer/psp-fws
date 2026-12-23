@@ -17,7 +17,8 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 extern "C" s32 func_00002988(void *o, u8 flag);
 extern "C" s32 func_0000927C(s32);
-extern "C" s32 func_00001870(void *arg0) __attribute__((pure));
+extern "C" void func_00005F78(void);
+extern "C" void func_000060A0(s32 err, struct SdAuto60A0 *o, s32 job, s32 res);
 
 void func_00005C50(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
@@ -102,7 +103,21 @@ void func_00005EB4(void) {
     func_0000623C((void *) temp_s0, func_00001870((void *) temp_s0));
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00005F78);
+/* D_00020A20: start the list-loading job of the current page */
+void func_00005F78(void) {
+    SuPageCtx *ctx = D_00020A20;
+    ctx->unk58 = 2;
+    ctx->unk2C->unk10 = true;
+    if (func_00001870(ctx) == 2) {
+        D_00020A20->unk2C->unk10 = false;
+    } else if (func_00001870(D_00020A20) == 3) {
+        D_00020A20->unk2C->unk10 = false;
+    }
+    void *jobMgr = D_00020A20->jobMgr;
+    s32 job = Job_Start(0, (void (*)()) func_00006038, (s32) D_00020A20, -1, -1, (s32 (*)(s32)) func_000060A0);
+    func_0000AFC4(jobMgr, job);
+    func_0000B084((struct SdMgrB084 *) D_00020A20->jobMgr, job, 2);
+}
 
 s32 func_00006038(void *arg0, s32 arg1) {
     s32 temp_v0;
@@ -636,12 +651,11 @@ extern const float D_0001FC24 = 200.0f;
 extern const float D_0001FC28 = 16.0f;
 
 void func_00007224(paf::PhWidget * h, paf::PhTimer * a, int b, SuPageCtx *o) {
-    void *p = o->pageMgr;
-    if (func_0000BDF0((SuStateObj *)(((SuPageCtx *)(p))->unk58))) {
-        if (func_0000BDF0((SuStateObj *)(((SuPageCtx *)(o->pageMgr))->unk5C)) && h) {
-            register void *w __asm__("$6") = o->pageMgr;
-            (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
-            func_000059E4(o->pageMgr);
+    if (func_0000BDF0(o->pageMgr->unk58)) {
+        if (func_0000BDF0(o->pageMgr->unk5C) && h) {
+            o->pageMgr->v10(h);
+            SuListPage *page = o->pageMgr;
+            func_000059E4(page);
             h->KillTimerCB(0x32);
         }
     }
