@@ -6692,9 +6692,7 @@ s32 func_0001676C(void);
 s32 func_00016774(struct Unk_func_00016774_0 *arg0, s32 *arg1);
 s32 func_000167B4(void);
 s32 func_000167BC(void);
-#if FW_VERSION == 100
-s32 func_000167C4(struct Q1FF50 *self, s32, s32);
-#else
+#if FW_VERSION != 100
 M2C_UNK func_000167C4(s32);
 #endif
 s32 func_00016878(void);
@@ -6704,9 +6702,7 @@ s32 func_00016880(struct Q200A4 *ctx_obj, s32 *out);
 M2C_UNK func_00016880(s32);
 #endif
 s32 func_000168F4(void);
-#if FW_VERSION == 100
-s32 func_000168FC(struct Q1FF50 *self, s32, s32);
-#else
+#if FW_VERSION != 100
 M2C_UNK func_000168FC(s32);
 #endif
 #if FW_VERSION == 100
@@ -8542,7 +8538,12 @@ struct VObj1FF50 {
     virtual s32 v23();
     virtual s32 v24();
 };
-struct Q1FF50 { u8 pad0[0x7AC]; VObj1FF50 *obj; };
+struct Q1FF50 {
+    u8 pad0[0x7AC];
+    VObj1FF50 *obj;
+    s32 Method_167C4(s32 a1, s32 a2);
+    s32 Method_168FC(s32 a1, s32 a2);
+};
 struct C505B0 { u8 pad[8]; s32 err; };
 #endif
 

@@ -537,7 +537,7 @@ void func_00013394(s32 a) { func_000121C4(a - 0x38); }
 void func_000133B0(s32 a) { func_000121CC(a - 0x38); }
 
 void func_000133CC(s32 arg0, s32 arg1, s32 arg2) {
-    func_000167C4((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
+    ((Q1FF50 *)(arg0 - 0x38))->Method_167C4(arg1, arg2);
 }
 
 void func_000133E8(s32 arg0, s32 arg1, s32 arg2) {
@@ -551,7 +551,7 @@ void func_00013404(s32 arg0, s32 arg1) {
 void func_00013420(s32 a) { func_0001234C(a - 0x38); }
 
 void func_0001343C(s32 arg0, s32 arg1, s32 arg2) {
-    func_000168FC((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
+    ((Q1FF50 *)(arg0 - 0x38))->Method_168FC(arg1, arg2);
 }
 
 #if FW_VERSION == 100

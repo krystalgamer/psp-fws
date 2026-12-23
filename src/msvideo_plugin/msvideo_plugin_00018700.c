@@ -982,11 +982,14 @@ struct Ui19E54 {
     u8 pad54[0x14];
     paf::PhProgress *progress;
     paf::PhWidget *cursor;
+    void UpdateProgress();
+    void UpdateCursor(u32 pos);
 };
 
 extern "C" void func_0001A8D4(s32 *, u32, s32, s32, s32);
 
-extern "C" void func_00019E54(Ui19E54 *self) {
+void Ui19E54::UpdateProgress() {
+    Ui19E54 *self = this;
     if (self->player == 0 || self->unk14 == 0) {
         return;
     }
@@ -1022,6 +1025,7 @@ struct S19FCC {
     paf::PhWidget *f2C;
     u8 p30[0x3C];
     paf::PhWidget *f6C;
+    void ShowControls();
 };
 static inline void show_w19fcc(paf::PhWidget *w) {
     w->unk1FE = 1;
@@ -1033,7 +1037,8 @@ static inline void hide_w19fcc(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
-extern "C" void func_00019FCC(S19FCC *self) {
+void S19FCC::ShowControls() {
+    S19FCC *self = this;
     if (self->f24 != 0) show_w19fcc(self->f24);
     if (self->f28 != 0) show_w19fcc(self->f28);
     if (self->f2C != 0) show_w19fcc(self->f2C);
@@ -1304,7 +1309,8 @@ struct Prog1A72C {
     const vec4 &GetSize() const { return size; }
 };
 
-extern "C" void func_0001A72C(Ui19E54 *self, u32 pos) {
+void Ui19E54::UpdateCursor(u32 pos) {
+    Ui19E54 *self = this;
     if (self->player == 0) {
         return;
     }

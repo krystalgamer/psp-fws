@@ -883,6 +883,7 @@ struct Obj_213E4 {
     Cb_213E4 *f54;
     u8 pad58[8];
     volatile long st60;
+    void NotifyEvent(Arg_213E4 *arg);
 };
 
 struct Out_213E4 {
@@ -898,7 +899,8 @@ struct Out_213E4 {
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 
-extern "C" void func_000213E4(Obj_213E4 *self, Arg_213E4 *arg) {
+void Obj_213E4::NotifyEvent(Arg_213E4 *arg) {
+    Obj_213E4 *self = this;
     Cb_213E4 *cb = &self->f54[2];
     if (cb->fn == 0) {
         return;

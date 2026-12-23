@@ -4344,9 +4344,11 @@ struct ObjBD10 {
     bool m18;
     u8 pad19[0xF];
     paf::PhXmList *m28;
+    void ShowList(float f);
 };
 
-extern "C" void func_0000BD10(ObjBD10 *self, float f) {
+void ObjBD10::ShowList(float f) {
+    ObjBD10 *self = this;
     if (self->m10) {
         self->v4();
         if (self->m18 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
@@ -4374,9 +4376,11 @@ extern "C" const char D_00062330[];
 struct ObjBE28 {
     u8 pad[0x28];
     paf::PhWidget *m28;
+    void MoveList(float f);
 };
 
-extern "C" void func_0000BE28(ObjBE28 *self, float f) {
+void ObjBE28::MoveList(float f) {
+    ObjBE28 *self = this;
     if (self->m28 == 0) return;
     paf::View *v = (paf::View *)paf::View::Find(D_00062330);
     if (v == 0) return;
@@ -5074,10 +5078,12 @@ struct ObjAC7C {
     PageAC7C *m54;
     u8 m58;
     u8 m59;
+    void CloseDialogs();
 };
 extern "C" void func_00002DE0(struct C2D *t);
 
-extern "C" void func_0000AC7C(ObjAC7C *self) {
+void ObjAC7C::CloseDialogs() {
+    ObjAC7C *self = this;
     if (self->m50 != 0) {
         self->m50->Close();
     }
@@ -5528,8 +5534,10 @@ struct ListD888 {
 struct ObjD888 {
     u8 pad0[0x28];
     ListD888 *m28;
+    void SetFocusAlpha(bool arg1, float t);
 };
-extern "C" void func_0000D888(ObjD888 *self, bool arg1, float t) {
+void ObjD888::SetFocusAlpha(bool arg1, float t) {
+    ObjD888 *self = this;
     ListD888 *m28 = self->m28;
     if (m28 != 0) {
         if (arg1) {
@@ -5632,9 +5640,11 @@ struct ObjDAF4 {
     s32 f00;
     char name[0x14];
     void *f18;
+    s32 LoadThumb();
 };
 
-extern "C" s32 func_0000DAF4(ObjDAF4 *self) {
+s32 ObjDAF4::LoadThumb() {
+    ObjDAF4 *self = this;
     if (D_000663E8 != NULL && self != NULL) {
         if (sce_paf_private_strlen(self->name) != 0) {
             char buf[0x400];
@@ -7882,8 +7892,10 @@ struct Item_11254 {
 struct Obj_11254 : public paf::PhHandler {
     u8 pad[0x410 - sizeof(paf::PhHandler)];
     Item_11254 *items[14];
+    void OnRelease(int idx_, E107A0 *);
 };
-extern "C" void func_00011254(Obj_11254 *self, int idx_, E107A0 *) {
+void Obj_11254::OnRelease(int idx_, E107A0 *) {
+    Obj_11254 *self = this;
     u32 idx = (u32)idx_;
     if (idx >= 14) return;
     Item_11254 *item = self->items[idx];
@@ -10324,9 +10336,11 @@ struct Obj11748 {
     V11748 *p76C;
     u8 pad770[0x48];
     volatile s32 state;
+    s32 StopPlay(u8 a1);
 };
 
-extern "C" s32 func_00011748_v100(Obj11748 *self, u8 a1) {
+s32 Obj11748::StopPlay(u8 a1) {
+    Obj11748 *self = this;
     switch (self->state) {
     case -3:
     case -2:
