@@ -27,6 +27,7 @@ struct DirCtx40F20 {
     u32 unkABC;
     u32 count;
     s32 Method_40F20(s32 dir_num, u32 skip);
+    char *FormatPath(u32 idx, char *out, u32 out_len);
     s32 Method_41828(u32 idx, u32 *out);
 };
 
@@ -201,9 +202,9 @@ extern "C" {
     s32 sce_paf_private_sprintf(char *, const char *, ...);
 }
 
-extern "C" char *func_000413A8(u8 *self, u32 idx, char *out, u32 out_len) {
-    if (out != 0 && idx < *(u32 *) (self + 0xAC0)) {
-        u8 *e = (u8 *) ((idx << 5) + (u32) *(u8 **) (self + 0xAB8));
+char *DirCtx40F20::FormatPath(u32 idx, char *out, u32 out_len) {
+    if (out != 0 && idx < count) {
+        u8 *e = (u8 *) ((idx << 5) + (u32) (u8 *) entries);
         sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d", *(u16 *) (e + 2), *(u8 *) (e + 1), *(u16 *) (e + 6));
         if ((u32) sce_paf_private_strlen((s32) D_0005315C) < out_len) {
             sce_paf_private_strcpy(out, D_0005315C);

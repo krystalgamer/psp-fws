@@ -7,35 +7,33 @@
 #if FW_VERSION == 100
 extern "C" s32 func_00013AF0(void *, u32, s32);
 
-extern "C" s32 func_0003A1CC(void *self, u32 off) {
+s32 VideoStateObj::SeekStream(u32 off) {
     s32 r;
     if (off == 0xFFFFFFFF) {
-        r = func_00013AF0(self, 0x7FFFFFFF, 0);
-        r += func_00013AF0(self, 0x7FFFFFFF, 1);
-        r += func_00013AF0(self, 1, 1);
+        r = func_00013AF0(this, 0x7FFFFFFF, 0);
+        r += func_00013AF0(this, 0x7FFFFFFF, 1);
+        r += func_00013AF0(this, 1, 1);
     } else if ((s32) off < 0) {
-        r = func_00013AF0(self, 0x7FFFFFFF, 0);
-        r += func_00013AF0(self, off - 0x7FFFFFFF, 1);
+        r = func_00013AF0(this, 0x7FFFFFFF, 0);
+        r += func_00013AF0(this, off - 0x7FFFFFFF, 1);
     } else {
-        r = func_00013AF0(self, off, 0);
+        r = func_00013AF0(this, off, 0);
     }
     return (r != 0) ? 2 : 0;
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0003A288(s32 dst_, s32 src_, s32 len_) {
-    u8 *dst = (u8 *) dst_;
-    u8 *src = (u8 *) src_;
+extern "C" void func_0003A288(u8 *dst, u8 *src, s32 len_) {
     u32 len = (u32) len_;
     u8 *d = dst;
     u8 *s = src;
     if (src == dst) {
         return;
     }
-    if (src < dst && dst < src + len) {
-        d = dst + len;
+    if (src < dst && dst < src + len_) {
+        d = dst + len_;
         u32 step = dst - src;
-        s = src + len;
+        s = src + len_;
         while (dst < d) {
             if (len < step) {
                 step = len;
@@ -45,8 +43,8 @@ extern "C" void func_0003A288(s32 dst_, s32 src_, s32 len_) {
             sce_paf_private_memcpy(d, s, step);
             len -= step;
         }
-    } else if (dst < src && src < dst + len) {
-        u8 *end = dst + len;
+    } else if (dst < src && src < dst + len_) {
+        u8 *end = dst + len_;
         u32 step = src - dst;
         while (d < end) {
             if (len < step) {
@@ -58,7 +56,7 @@ extern "C" void func_0003A288(s32 dst_, s32 src_, s32 len_) {
             s += step;
         }
     } else {
-        sce_paf_private_memcpy(dst, src, len);
+        sce_paf_private_memcpy(dst, src, len_);
     }
 }
 #else

@@ -2355,6 +2355,7 @@ struct Obj32474 {
     s32 f04;
     u32 count;
     s32 Method_32474();
+    s32 Method_40068(u32 a1, s32 *out);
 };
 
 struct Sub32474 {
@@ -2629,12 +2630,12 @@ struct LList_40020 {
     u8 pad0[0x34];
     u32 count;
     LNode_40020 *head;
+    s32 *GetAt(u32 n);
 };
-s32 *func_00040020(void *a, u32 n) {
+s32 *LList_40020::GetAt(u32 n) {
     LNode_40020 *r = 0;
-    LList_40020 *l = (LList_40020 *)a;
-    if (n >= l->count) return 0;
-    LNode_40020 *p = l->head;
+    if (n >= count) return 0;
+    LNode_40020 *p = head;
     u32 i = 0;
     if (n != 0) {
         do {
@@ -2652,11 +2653,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040020);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00040068(void *self, u32 a1, s32 *out) {
-    if (func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 0, (s32) out) != 0) return 0x5001;
-    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 1, (s32) (out + 1));
-    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 2, (s32) (out + 2));
-    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 3, (s32) (out + 3));
+s32 Obj32474::Method_40068(u32 a1, s32 *out) {
+    if (func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 0, (s32) out) != 0) return 0x5001;
+    func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 1, (s32) (out + 1));
+    func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 2, (s32) (out + 2));
+    func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 3, (s32) (out + 3));
     return 0;
 }
 #else

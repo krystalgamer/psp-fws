@@ -333,8 +333,11 @@ static inline void set_text_color_14684(paf::PhWidget *w, const vec4 &c) {
         w->vfunc84(10, 38, c);
     }
 }
-extern "C" void func_00014684(void *p, void *a, float *b) {
-    Obj14684 *s = (Obj14684 *) p;
+struct Obj14684_M : Obj14684 {
+    void Method_14684(void *a, float *b);
+};
+void Obj14684_M::Method_14684(void *a, float *b) {
+    Obj14684 *s = this;
     const vec4 &ca = *(const vec4 *) a;
     const vec4 &cb = *(const vec4 *) b;
     set_text_color_14684(s->w40, ca);

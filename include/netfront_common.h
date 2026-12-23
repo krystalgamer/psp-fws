@@ -85,7 +85,8 @@ typedef struct NfBrowserCtx {
     s16 poolCOffset;
     s16 unk1E;
     s32 unk20;
-    u8 pad24[0x18];
+    u8 pad24[0x14];
+    s32 unk38;
     void *unk3C;
     u8 pad40[0x60];
     s16 pool90Offset;

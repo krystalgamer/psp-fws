@@ -9,10 +9,9 @@ struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
 void SuJobCtx::ClearItems(s32 arg1) {
-    char *o = (char *)this;
     M133It t[3];
     M133N *n;
-    M133N *end = *(M133N **)(o + 0xC);
+    M133N *end = (M133N *) unk0C;
     t[0].p = end->next;
     t[1].p = end;
     if (t[0].p != end) {
@@ -20,7 +19,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
             void **it = ((M133U *)&t[0])->p->item;
             if (it != 0) {
                 ((void (*)(void **))(*(void ***)it)[1])(it);
-                end = *(M133N **)(o + 0xC);
+                end = (M133N *) unk0C;
             }
             t[2].p = t[0].p;
             n = t[0].p->next;
@@ -28,14 +27,14 @@ void SuJobCtx::ClearItems(s32 arg1) {
             t[0].p = n;
         } while (n != end);
     }
-    if (*(char **)(o + 0x40) != 0) {
-        delete[] *(char **)(o + 0x40);
-        *(char **)(o + 0x40) = 0;
+    if ((char *) unk40 != 0) {
+        delete[] (char *) unk40;
+        unk40 = 0;
     }
-    *(s32 *)(o + 0x44) = 0;
-    func_00010C38((s32)(o + 0xC));
-    *(s32 *)(o + 0x3C) = arg1;
-    *(u8 *)(o + 0x4C) = 0;
+    unk44 = 0;
+    func_00010C38((s32) &unk0C);
+    unk3C = arg1;
+    unk4C = 0;
 }
 
 void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {

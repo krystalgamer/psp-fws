@@ -3262,16 +3262,16 @@ extern "C" s32 func_000232B8(Obj232B8 *obj, u32 target, s32 *outIdx, u32 *outTim
 #if FW_VERSION == 100
 extern "C" s32 func_00026114(s32 *, s32);
 
-extern "C" s32 func_000233DC(u8 *self, s32 n, s32 base, s32 *out) {
+s32 VideoStateObj::Method_233DC(s32 n, s32 base, s32 *out) {
     s32 sum = 0;
-    s32 r = ((s32 (*)(s32, s32)) func_00026164)((s32) (self + (*(s32 *) (self + 0xC) << 6) + 0x18), n);
-    *(s32 *) (self + 4) = r;
+    s32 r = ((s32 (*)(s32, s32)) func_00026164)((s32) ((u8 *) this + (unk0C << 6) + 0x18), n);
+    unk04 = r;
     if (r != 0) return r;
     for (s32 i = 0; i < n; i++) {
-        s32 *e = (s32 *) func_00026114((s32 *) (self + (*(s32 *) (self + 0xC) << 6) + 0x18), i);
+        s32 *e = (s32 *) func_00026114((s32 *) ((u8 *) this + (unk0C << 6) + 0x18), i);
         sum += e[0xC] - e[0xA];
     }
-    s32 *e = (s32 *) func_00026114((s32 *) (self + (*(s32 *) (self + 0xC) << 6) + 0x18), n);
+    s32 *e = (s32 *) func_00026114((s32 *) ((u8 *) this + (unk0C << 6) + 0x18), n);
     *out = sum + base - e[0xA];
     return 0;
 }

@@ -74,6 +74,7 @@ struct Obj36F70 {
     volatile s32 fD0;
     volatile u32 fD4;
     volatile s32 fD8;
+    s32 Method_3797C(s32 *out);
 };
 
 extern "C" void func_00036F70(struct Obj36F70 *obj) {
@@ -447,19 +448,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003790C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003797C(Class_00043250_Sub *self_, s32 *out) {
-    Obj36F70 *self = (Obj36F70 *) self_;
+s32 Obj36F70::Method_3797C(s32 *out) {
     s32 ret = 0;
-    if (self->f60 == 3 || out == NULL) {
+    if (f60 == 3 || out == NULL) {
         ret = 1;
-    } else if (self->f88 != NULL) {
-        *out = self->f88->f14;
+    } else if (f88 != NULL) {
+        *out = f88->f14;
     } else {
-        *out = self->fA4;
+        *out = fA4;
         if (*out == 0) {
-            self->f4C->v5C();
+            f4C->v5C();
             *out = 1;
-            self->f4C->v60();
+            f4C->v60();
         }
     }
     if (*out == 0) {

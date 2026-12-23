@@ -786,8 +786,8 @@ void func_00000EA8(void) {
     func_00013C30(temp_s1->strMap, 8, (s32) "empty_space");
     temp_s0 = ((SuUtil60_260 *)temp_s1)->unk60;
     if (temp_s0 != NULL) {
-        temp_v0 = (void **)((SuStateObj *)temp_s1)->unk10;
-        ((M2C_UNK (*)(void **, s32))((SuVt *)(*temp_s0))->fn24)(temp_s0, (s32)((SuHost *)temp_v0)->GetView20());
+        SuHost *host = (SuHost *)((SuStateObj *)temp_s1)->unk10;
+        ((M2C_UNK (*)(void **, s32))((SuVt *)(*temp_s0))->fn24)(temp_s0, (s32)host->GetView20());
     }
 }
 #endif
@@ -1388,11 +1388,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002114);
 
 #if FW_VERSION == 250
 void func_00002114(SuUtilFlags *arg0, VWStr *arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
     void **temp_a0_2;
 
-    temp_a0 = (void **)((SuStateObj *)arg0->unk04)->unk10;
-    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026BC4, -1));
+    temp_a0 = (SuHost *)((SuStateObj *)arg0->unk04)->unk10;
+    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)temp_a0->GetView20(), &D_00026BC4, -1));
     temp_a0_2 = arg0->unk04;
     func_00003F08(((s32 (*)(void **))((SuVt *)(*temp_a0_2))->fn10)(temp_a0_2));
     func_0001D04C(0x20000);
@@ -1407,19 +1407,19 @@ void func_00002198(SuPageWrap *arg0, VWStr * arg1) {
 
 #if FW_VERSION == 260
 void func_00002198(SuPageWrap *arg0, VWStr * arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    arg1->Assign((const u16 *) ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::GetString((char const*) (&D_00026BDC))));
+    temp_a0 = arg0->owner->host10;
+    arg1->Assign((const u16 *) ((s32) temp_a0->GetView20()->paf::View::GetString((char const*) (&D_00026BDC))));
 }
 #endif
 
 #if FW_VERSION == 250
 void func_00002198(SuPageWrap *arg0, VWStr * arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026BDC, -1));
+    temp_a0 = arg0->owner->host10;
+    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)temp_a0->GetView20(), &D_00026BDC, -1));
 }
 #endif
 
@@ -1522,11 +1522,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000031E8);
 
 #if FW_VERSION == 250
 void func_000031E8(SuUtilFlags *arg0, VWStr *arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
     void **temp_a0_2;
 
-    temp_a0 = (void **)((SuStateObj *)arg0->unk04)->unk10;
-    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026D04, -1));
+    temp_a0 = (SuHost *)((SuStateObj *)arg0->unk04)->unk10;
+    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)temp_a0->GetView20(), &D_00026D04, -1));
     temp_a0_2 = arg0->unk04;
     func_00003F08(((s32 (*)(void **))((SuVt *)(*temp_a0_2))->fn10)(temp_a0_2));
     func_0001D04C(0x20000);
@@ -1541,19 +1541,19 @@ void func_0000326C(SuPageWrap *arg0, VWStr * arg1) {
 
 #if FW_VERSION == 260
 void func_0000326C(SuPageWrap *arg0, VWStr * arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    arg1->Assign((const u16 *) ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::GetString((char const*) (&D_00026D1C))));
+    temp_a0 = arg0->owner->host10;
+    arg1->Assign((const u16 *) ((s32) temp_a0->GetView20()->paf::View::GetString((char const*) (&D_00026D1C))));
 }
 #endif
 
 #if FW_VERSION == 250
 void func_0000326C(SuPageWrap *arg0, VWStr * arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026D1C, -1));
+    temp_a0 = arg0->owner->host10;
+    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)temp_a0->GetView20(), &D_00026D1C, -1));
 }
 #endif
 
@@ -1725,19 +1725,19 @@ void func_000057D8(SuPageWrap *arg0, VWStr * arg1) {
 
 #if FW_VERSION == 260
 void func_000057D8(SuPageWrap *arg0, VWStr * arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    arg1->Assign((const u16 *) ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::GetString((char const*) (&D_00026E70))));
+    temp_a0 = arg0->owner->host10;
+    arg1->Assign((const u16 *) ((s32) temp_a0->GetView20()->paf::View::GetString((char const*) (&D_00026E70))));
 }
 #endif
 
 #if FW_VERSION == 250
 void func_000057D8(SuPageWrap *arg0, VWStr * arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026E70, -1));
+    temp_a0 = arg0->owner->host10;
+    arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)temp_a0->GetView20(), &D_00026E70, -1));
 }
 #endif
 
@@ -1778,10 +1778,10 @@ void func_00005E30(SuPageWrap *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00005E30(SuPageWrap *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
+    temp_a0 = arg0->owner->host10;
+    temp_v0 = ((s32) temp_a0->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
         func_00005F30(temp_v0, (s32) arg0->owner, 0);
     }
@@ -1804,10 +1804,10 @@ void func_00005E9C(SuPageWrap *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00005E9C(SuPageWrap *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
+    temp_a0 = arg0->owner->host10;
+    temp_v0 = ((s32) temp_a0->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
         func_00005F30(temp_v0, (s32) arg0->owner, 0);
     }
@@ -1830,10 +1830,10 @@ void func_00005F08(SuPageWrap *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_00005F08(SuPageWrap *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->owner->host10;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
+    temp_a0 = arg0->owner->host10;
+    temp_v0 = ((s32) temp_a0->GetView20()->paf::View::PageRoot((char const*) (&D_00026AAC)));
     if (temp_v0 != 0) {
         func_00005F30(temp_v0, (s32) arg0->owner, 0);
     }
@@ -2431,9 +2431,9 @@ s32 SuPageCtx::DispatchMode() {
     if (r < 0) {
         return func_00001A98(r);
     }
-    u8 *p = (u8 *) unk24;
+    SuDialogFlag *p = unk24;
     u8 c = b;
-    p[0x29] = c;
+    p->unk29 = c;
     switch (func_000008C0(this)) {
     case 2:
         return func_000021DC(this);
@@ -3186,8 +3186,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002168C);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F5B8);
 
 void func_00002DA8(s32 arg0) {
-    void **o = (void **)((SuPageCtx *)arg0)->host;
-    s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0002458C);
+    SuHost *o = ((SuPageCtx *)arg0)->host;
+    s32 page = (s32) o->GetView24()->PageRoot((const char *) &D_0002458C);
 
     if (page != 0) {
         ((paf::PhWidget *) page)->SetInterval(0x1F4, D_0001F5B8, func_00002E18, (void *) arg0);
@@ -3346,8 +3346,7 @@ void func_00003AA0(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         func_0000C860(arg0->unk2C);
         func_000142C4(3, 1);
-        temp_a0 = (void **)arg0->host;
-        temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
+        temp_v0 = ((s32) arg0->host->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
         if (temp_v0 != 0) {
             func_0000A940((paf::PhWidget *) temp_v0, (void *) arg0, 0);
         }
@@ -3445,8 +3444,8 @@ run:
     case 7: {
         void *root = ((SuPageCtx *)((void *)arg0))->host->GetView24()->PageRoot(D_0001F5DC);
         if (root != NULL) {
-            void **v1c = (void **)((SuPageCtx *)arg0)->host;
-            s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001F5EC, -1);
+            SuHost *v1c = ((SuPageCtx *)arg0)->host;
+            s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001F5EC, -1);
             struct { VWStr s; s32 pad[6]; } sp;
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;

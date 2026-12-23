@@ -1108,42 +1108,42 @@ struct StreamInfo_3ABF0 {
     u8 isFirst;
 };
 
-extern "C" s32 func_0003AB08(u8 *self, s32 *out) {
-    ((CMutex *)(self + 0x9C))->Lock();
-    s32 i0 = *(s32 *)(self + 0x3C0);
+s32 VideoStateObj::Method_3AB08(s32 *out) {
+    ((CMutex *)((u8 *) this + 0x9C))->Lock();
+    s32 i0 = *(s32 *)((u8 *) this + 0x3C0);
     if (i0 != -1) {
-        u32 v = ((u32 *)(self + 0x128))[i0];
+        u32 v = ((u32 *)((u8 *) this + 0x128))[i0];
         out[0] = (v >> 8) & 0xFF;
         out[1] = v & 0xFF;
     } else {
         out[0] = 0;
         out[1] = 0;
     }
-    s32 i1 = *(s32 *)(self + 0x3CC);
+    s32 i1 = *(s32 *)((u8 *) this + 0x3CC);
     if (i1 != -1) {
-        u32 v = ((u32 *)(self + 0x14C))[i1];
+        u32 v = ((u32 *)((u8 *) this + 0x14C))[i1];
         out[2] = (v >> 8) & 0xFF;
         out[3] = v & 0xFF;
     } else {
         out[2] = 0;
         out[3] = 0;
     }
-    s32 i2 = *(s32 *)(self + 0x3D8);
+    s32 i2 = *(s32 *)((u8 *) this + 0x3D8);
     if (i2 != -1) {
-        u32 v = ((u32 *)(self + 0x16C))[i2];
+        u32 v = ((u32 *)((u8 *) this + 0x16C))[i2];
         out[4] = (v >> 8) & 0xFF;
         out[5] = v & 0xFF;
     } else {
         out[4] = 0;
         out[5] = 0;
     }
-    ((CMutex *)(self + 0x9C))->Unlock();
+    ((CMutex *)((u8 *) this + 0x9C))->Unlock();
     return 0;
 }
 
-extern "C" s32 func_0003ABF0(u8 *self, StreamInfo_3ABF0 *out) {
+s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
     s32 ret = 0;
-    if (*(s32 *)(self + 0x12C) == 0) {
+    if (*(s32 *)((u8 *) this + 0x12C) == 0) {
         ret = 0x501;
         out->cur = 1;
         out->total = 0;
@@ -1151,16 +1151,16 @@ extern "C" s32 func_0003ABF0(u8 *self, StreamInfo_3ABF0 *out) {
         out->langLo = 0;
         out->isFirst = 0;
     } else {
-        s32 idx = *(s32 *)(self + 0x3C0) + 1;
-        if (*(s32 *)(self + idx * 4 + 0x128) == 0) {
+        s32 idx = *(s32 *)((u8 *) this + 0x3C0) + 1;
+        if (*(s32 *)((u8 *) this + idx * 4 + 0x128) == 0) {
             idx = 0;
         }
         s32 n = idx + 1;
         out->cur = n;
         out->total = n;
-        out->langHi = self[idx * 4 + 0x129];
+        out->langHi = ((u8 *) this)[idx * 4 + 0x129];
         out->isFirst = (idx == 0);
-        out->langLo = self[idx * 4 + 0x128];
+        out->langLo = ((u8 *) this)[idx * 4 + 0x128];
     }
     out->extra = 0x3031;
     return ret;

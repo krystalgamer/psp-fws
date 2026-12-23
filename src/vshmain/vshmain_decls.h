@@ -1417,6 +1417,9 @@ namespace vsh {
 namespace vsh {
 class ContentInfo {
 public:
+    u8 pad0[0x1C];
+    void (*onplayFunc)(void *);
+    void *onplayArg;
     void InitPos();
     void DeleteMotion(float, float);
     void SetOnplayFunc(void (*)(void *), void *);
@@ -3142,7 +3145,7 @@ void func_000236E8(s32 arg0);
 #ifdef __cplusplus
 void func_00023AF4(PmPageArray *pages, s32 n);
 #endif
-void func_00023B28(void *pages);
+void func_00023B28(PmPageArray *a);
 void func_00023CB8(s32, s32);
 void func_00023DDC(M2C_UNK **arg0);
 void func_00023E04(M2C_UNK **arg0);

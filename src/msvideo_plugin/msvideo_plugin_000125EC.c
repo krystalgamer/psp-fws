@@ -435,7 +435,7 @@ void func_00013034(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_00013050(s32 arg0, s32 *arg1, s32 *arg2) {
-    func_00015CE8((u8 *)(arg0 - 0x38), arg1, arg2);
+    ((VideoStateObj *)(arg0 - 0x38))->GetPlayMode(arg1, arg2);
 }
 
 void func_0001306C(s32 a) { func_00011B54(a - 0x38); }

@@ -1465,20 +1465,21 @@ s32 func_00017CFC(s32 *arg0, s32 arg1) {
     return var_v1;
 }
 
+struct Obj18454;
 #if FW_VERSION == 100
-extern "C" s32 func_00017D34(s32 *self) {
-    if (*self != 0 && func_0000F5B8(*self) == 1) {
-        if (func_000183E0((VideoCallbackTable *) self, 1) != 0) {
-            func_00018454((Obj18454 *) self, 1, 0);
+s32 VideoStateObj::Method_17D34() {
+    if (unk00 != 0 && func_0000F5B8(unk00) == 1) {
+        if (func_000183E0((VideoCallbackTable *) this, 1) != 0) {
+            func_00018454((Obj18454 *) this, 1, 0);
         }
         return 0;
     }
-    if (func_000183E0((VideoCallbackTable *) self, 0) != 0) {
-        func_00018454((Obj18454 *) self, 0, 0);
+    if (func_000183E0((VideoCallbackTable *) this, 0) != 0) {
+        func_00018454((Obj18454 *) this, 0, 0);
         return 0;
     }
-    if (*self != 0) {
-        func_0000D980(*self, 1);
+    if (unk00 != 0) {
+        func_0000D980(unk00, 1);
         return 0;
     }
     return 1;
@@ -3473,34 +3474,34 @@ void func_000352C8(void *);
 void func_00026C1C(void *);
 }
 
-extern "C" void func_0001CF9C(u8 *self) {
-    _ZN14Class_00043FD0C2Eii((M2C_UNK **) self, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
+void Class_00043250::InitC2() {
+    _ZN14Class_00043FD0C2Eii((M2C_UNK **) this, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
     u8 *vt = D_00043250;
-    *(void **) (self + 0x00) = vt;
-    *(void **) (self + 0x38) = vt + 0x15C;
-    *(void **) (self + 0x3C) = vt + 0x2A8;
-    func_00036C40(self + 0x40);
-    func_00028808(self + 0x178);
-    func_00035EE0(self + 0x200);
-    func_00027714(self + 0x29C);
-    func_000352C8(self + 0x410);
-    func_00026C1C(self + 0x550);
-    new ((void *)(self + 0x76C)) Class_00044158();
+    *(void **) ((u8 *) this + 0x00) = vt;
+    *(void **) ((u8 *) this + 0x38) = vt + 0x15C;
+    *(void **) ((u8 *) this + 0x3C) = vt + 0x2A8;
+    func_00036C40((u8 *) this + 0x40);
+    func_00028808((u8 *) this + 0x178);
+    func_00035EE0((u8 *) this + 0x200);
+    func_00027714((u8 *) this + 0x29C);
+    func_000352C8((u8 *) this + 0x410);
+    func_00026C1C((u8 *) this + 0x550);
+    new ((void *)((u8 *) this + 0x76C)) Class_00044158();
 }
 
-extern "C" void func_0001D028(u8 *self) {
-    _ZN14Class_00043FD0C2Eii((M2C_UNK **) self, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
+void Class_00043250::InitC1() {
+    _ZN14Class_00043FD0C2Eii((M2C_UNK **) this, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
     u8 *vt = D_00043250;
-    *(void **) (self + 0x00) = vt;
-    *(void **) (self + 0x38) = vt + 0x15C;
-    *(void **) (self + 0x3C) = vt + 0x2A8;
-    func_00036C40(self + 0x40);
-    func_00028808(self + 0x178);
-    func_00035EE0(self + 0x200);
-    func_00027714(self + 0x29C);
-    func_000352C8(self + 0x410);
-    func_00026C1C(self + 0x550);
-    new ((void *)(self + 0x76C)) Class_00044158();
+    *(void **) ((u8 *) this + 0x00) = vt;
+    *(void **) ((u8 *) this + 0x38) = vt + 0x15C;
+    *(void **) ((u8 *) this + 0x3C) = vt + 0x2A8;
+    func_00036C40((u8 *) this + 0x40);
+    func_00028808((u8 *) this + 0x178);
+    func_00035EE0((u8 *) this + 0x200);
+    func_00027714((u8 *) this + 0x29C);
+    func_000352C8((u8 *) this + 0x410);
+    func_00026C1C((u8 *) this + 0x550);
+    new ((void *)((u8 *) this + 0x76C)) Class_00044158();
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CF9C);

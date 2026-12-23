@@ -1150,18 +1150,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000043D4);
 #if FW_VERSION < 300
 #if FW_VERSION == 100
 extern "C" void func_0001C8A4(s32, s32);
-extern "C" void func_0000412C(char *self, s32 code) {
+void VideoStateObj::ShowTrickSpeed(s32 code) {
     s32 r = 0;
     switch (code) {
-    case 0x10: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_1", -1); break;
-    case 0x11: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_2", -1); break;
-    case 0x12: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_3", -1); break;
-    case 0x20: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_1", -1); break;
-    case 0x21: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_2", -1); break;
-    case 0x22: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_3", -1); break;
+    case 0x10: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastforward_1", -1); break;
+    case 0x11: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastforward_2", -1); break;
+    case 0x12: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastforward_3", -1); break;
+    case 0x20: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastreverse_1", -1); break;
+    case 0x21: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastreverse_2", -1); break;
+    case 0x22: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastreverse_3", -1); break;
     default: break;
     }
-    s32 h = *(s32 *)(self + 0x14);
+    s32 h = unk14;
     if (h != 0 && r != 0) func_0001C8A4(h, 6);
 }
 #else
@@ -1243,7 +1243,7 @@ extern "C" void func_00004208(Obj4208 *obj, s32 arg1) {
                             func_0001CDA0((struct Obj1CDA0 *)(obj->m14), p5);
                         }
                         obj->m40 = 8;
-                        func_0000412C((char *)obj, p17);
+                        ((VideoStateObj *)obj)->ShowTrickSpeed(p17);
                     }
                 }
                 obj->m1C = (mode == 0) ? 2 : 0;
@@ -1373,7 +1373,7 @@ extern "C" void func_000044D4(Obj4208 *obj, s32 arg1) {
                     func_0001CDA0((struct Obj1CDA0 *)(obj->m14), p5);
                 }
                 obj->m40 = 7;
-                func_0000412C((char *)obj, p17);
+                ((VideoStateObj *)obj)->ShowTrickSpeed(p17);
             }
         }
     }
@@ -1584,12 +1584,12 @@ struct Obj04B24 {
     s32 unk0;
     s32 unk4;
     void **unk8;
+    s32 Method_4B24();
 };
-s32 func_00004B24(s32 a0) {
-    Obj04B24 *arg0 = (Obj04B24 *)a0;
+s32 Obj04B24::Method_4B24() {
     s32 st[2];
-    if (arg0->unk8 != 0) {
-        if (((s32 (*)(void *, s32 *))((void **)(*arg0->unk8))[0xF8 / 4])(arg0->unk8, st) == 0) {
+    if (unk8 != 0) {
+        if (((s32 (*)(void *, s32 *))((void **)(*unk8))[0xF8 / 4])(unk8, st) == 0) {
             if (st[0] == 0) {
                 switch (st[1]) {
                 case -3: return 3;

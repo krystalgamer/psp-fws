@@ -1368,20 +1368,20 @@ extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
     }
 }
 
-extern "C" s32 func_00009D70(paf::PhWidget *self, paf::PhEvent *ev) {
-    self->HandleKeycodeEvent(ev);
+s32 VideoThumbWidget::HandleKeyEvent(paf::PhEvent *ev) {
+    ((paf::PhWidget *) this)->HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
     if (t == 0x11) {
         u32 k = ev->unk8;
         if ((k & 0xFF) == 3) {
-            if (!((k >> 8) & 0x80)) self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
+            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
         } else if ((k & 0xFF) == 4) {
-            if (!((k >> 8) & 0x80)) self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
+            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
         }
     } else if (t == 0x12) {
         u32 k = ev->unk8 & 0xFF;
-        if (k == 3) self->KillTimerCB(0x100000A);
-        else if (k == 4) self->KillTimerCB(0x1000009);
+        if (k == 3) ((paf::PhWidget *) this)->KillTimerCB(0x100000A);
+        else if (k == 4) ((paf::PhWidget *) this)->KillTimerCB(0x1000009);
     }
     return 1;
 }
@@ -1951,10 +1951,16 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
 
 extern const float D_000418F0;
 extern "C" s32 func_0000B78C(s32);
-struct O_B160 { u8 pad0[0x14]; paf::PhWidget *w; u8 pad18[8]; s32 k20; };
+struct O_B160 {
+    u8 pad0[0x14];
+    paf::PhWidget *w;
+    u8 pad18[8];
+    s32 k20;
+    s32 Method_B160(s32 id);
+};
 
-extern "C" s32 func_0000B160(s32 oo, s32 id) {
-    O_B160 *o = (O_B160 *)oo;
+s32 O_B160::Method_B160(s32 id) {
+    O_B160 *o = this;
     if (id == -1) {
         if (o->k20 != 0) {
             s32 r = func_0000E84C(o->k20);
@@ -1966,7 +1972,7 @@ extern "C" s32 func_0000B160(s32 oo, s32 id) {
         }
     }
     if (o->w != 0) {
-        if (func_0000B78C(oo) == 0 || id != 0) {
+        if (func_0000B78C((s32) o) == 0 || id != 0) {
             ((paf::PhHandler *)o->w)->KillTimerCB(0x3000003);
         } else {
             paf::PhWidget *w = o->w;
@@ -1974,7 +1980,7 @@ extern "C" s32 func_0000B160(s32 oo, s32 id) {
             w->SetTimeout(0x3000003, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B54C, 0);
         }
     }
-    if (id != -1) func_0000B514((VideoStateObj *)oo, id);
+    if (id != -1) func_0000B514((VideoStateObj *)o, id);
 }
 
 void func_0000B240(s32 arg0) {

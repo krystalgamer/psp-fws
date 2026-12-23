@@ -223,14 +223,14 @@ struct LList {
     u32 count;
     u8 pad0C[0x74];
     LNode *head;
+    s32 GetAt(s32 n0);
 };
 
-extern "C" s32 func_00042278(s32 a, s32 n0) {
+s32 LList::GetAt(s32 n0) {
     u32 n = n0;
-    LList *l = (LList *)a;
     LNode *r = 0;
-    if (n < l->count) {
-        LNode *p = l->head;
+    if (n < count) {
+        LNode *p = head;
         if (n != 0) {
             do {
                 LNode *nx = p->next;

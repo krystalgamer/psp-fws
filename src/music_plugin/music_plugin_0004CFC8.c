@@ -132,12 +132,11 @@ s32 Self4D020::Method_4D1E4(s32 offset, s32 size, s32 whence, void *buf, s32 *ou
 extern "C" char D_00060968[];
 extern "C" void func_0004CE58(void *, s32);
 extern "C" void func_0004CD9C(void *);
-#define I(o) ((s32)(arg0 + (o)))
-#define S(o) ((s32 *)(arg0 + (o)))
-#define V(o) ((void *)(arg0 + (o)))
+#define I(o) ((s32)((char *)this + (o)))
+#define S(o) ((s32 *)((char *)this + (o)))
+#define V(o) ((void *)((char *)this + (o)))
 
 Class_00060968::Class_00060968() {
-    char *arg0 = (char *)this;
     func_0004CD9C(V(0x14));
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
@@ -151,11 +150,10 @@ Class_00060968::Class_00060968() {
     new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
     func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
     new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
-    *(s32 *)(arg0 + 0x418C) = -1;
+    *S(0x418C) = -1;
 }
 
 Class_00060968::Class_00060968(s32 arg1) {
-    char *arg0 = (char *)this;
     func_0004CE58(V(0x14), arg1);
     new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
@@ -169,6 +167,6 @@ Class_00060968::Class_00060968(s32 arg1) {
     new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
     func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
     new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
-    *(s32 *)(arg0 + 0x418C) = -1;
+    *S(0x418C) = -1;
 }
 #endif

@@ -181,6 +181,7 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
+    s32 Method_24940(s32 a, s32 v);
     u8 unk0[8];
 };
 
@@ -1233,6 +1234,8 @@ public:
 class Class_00048EB0 : public Class_00064BB8 {
 public:
     virtual ~Class_00048EB0();
+    void InitC2();
+    void InitC1();
 };
 #endif
 
@@ -1311,6 +1314,8 @@ public:
 class Class_00048EF0 : public Class_00064CE0 {
 public:
     virtual ~Class_00048EF0();
+    void InitC2();
+    void InitC1();
 };
 #endif
 
@@ -6656,7 +6661,6 @@ s32 func_00015A80(void);
 #if FW_VERSION == 100
 struct Tbl4_15CE8 { s32 w[4]; };
 extern const Tbl4_15CE8 D_000630EC;
-s32 func_00015CE8(u8 *self, s32 *outA, s32 *outB);
 #else
 M2C_UNK func_00015CE8(s32);
 #endif
@@ -7932,7 +7936,7 @@ s32 func_00039BFC(s32 *arg0);
 s32 func_00039C34(void **arg0, s32 *arg1);
 s32 func_00039C6C(s32 arg0, s32 arg1);
 s32 func_00039C98(s32 arg0, s32 arg1);
-void func_0003A288(s32, s32, s32);
+void func_0003A288(u8 *, u8 *, s32);
 s32 func_0003A3E4(void **arg0);
 #if FW_VERSION == 100
 s32 func_0003A404(void *, s32, s32 *);

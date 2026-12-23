@@ -1295,29 +1295,22 @@ void func_0006014C_v301(MsVideoMainObj *arg0) {
 #endif
 
 #if FW_VERSION == 300
-void _ZN14Class_000B40C8D2Ev(MsVideoMainObj *arg0) {
-    arg0->unk00 = (s32)(&D_000B40C8);
-    if (arg0->unk08 != 0) {
-        func_00060B44((s32) arg0);
+Class_000B40C8::~Class_000B40C8() {
+    if (((MsVideoMainObj *) this)->unk08 != 0) {
+        func_00060B44((s32) this);
     }
-    func_000611B4((MsVideoMainObj *)((s32) (((u8 *)arg0) + 0xC)));
+    func_000611B4((MsVideoMainObj *)((s32) (((u8 *) this) + 0xC)));
 }
+
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060238_v300);
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060D70);
 #endif
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", _ZN14Class_000B40C8D1Ev);
-#endif
-
 #if FW_VERSION >= 301 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060DBC);
-#endif
-
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", _ZN14Class_000B40C8D0Ev);
 #endif
 
 #if FW_VERSION < 350
