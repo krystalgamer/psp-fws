@@ -11,13 +11,13 @@
 /* libgcc2 __fixunsdfsi: (a >= -(DFtype)Wtype_MIN) ? (Wtype)(a + Wtype_MIN) - Wtype_MIN : (Wtype)a.
    The soft-float helpers are this module's own copies (__gedf2, __adddf3, __fixdfsi). */
 int func_000055E4(double a, double b);
-double func_00005190(double a, double b);
-int func_00005748(double a);
+double __adddf3(double a, double b);
+int __fixdfsi(double a);
 
-unsigned int func_00004DC4(double a)
+unsigned int __fixunsdfsi(double a)
 {
     if (func_000055E4(a, 2147483648.0) >= 0)
-        return (int)func_00005748(func_00005190(a, -2147483648.0)) + 0x80000000;
-    return func_00005748(a);
+        return (int)__fixdfsi(__adddf3(a, -2147483648.0)) + 0x80000000;
+    return __fixdfsi(a);
 }
 #endif

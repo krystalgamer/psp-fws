@@ -338,7 +338,7 @@ extern void __unpack_d (FLO_union_type *, fp_number_type *);
 # 435 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
 extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
 # 474 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
-extern FLO_type func_0000566C (SItype);
+extern FLO_type __floatsidf (SItype);
 # 511 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 51 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c" 2
@@ -393,7 +393,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type func_00005818 ( fp_number_type * );
 # 1287 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 FLO_type
-func_0000566C (SItype arg_a)
+__floatsidf (SItype arg_a)
 {
   fp_number_type in;
 

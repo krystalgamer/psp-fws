@@ -171,7 +171,8 @@ struct bss_desc {
 
 struct bss_req {
 	struct bss_desc desc;
-	unsigned char unk50[0x14];
+	unsigned char unk50[0x10];
+	int unk60;
 };
 
 struct scan_entry {
@@ -183,7 +184,8 @@ struct scan_req {
 	int type;			
 	unsigned char unk4[6];		
 	unsigned char channels[14];	
-	unsigned char unk18[0x24];	
+	unsigned char ssid_len;
+	char ssid[32] __attribute__((aligned(4)));
 	int unk3C;			
 	int unk40;			
 	int unk44;			
@@ -227,9 +229,24 @@ struct gm_channel {
 
 
 struct gm_param {
-	unsigned char data[0x44];
+	unsigned char unk0[6];
+	unsigned char mcastaddr[6];
+	unsigned char ssidlen;
+	unsigned char channel;
+	char ssid[32];
+	unsigned short keysize;
+	unsigned char enckey[16];
+	unsigned short maxpdu;
+	unsigned char pwrsave;
+	unsigned char mystaid;
 	unsigned char max;
-	unsigned char data2[0xB];
+	unsigned char ifstype;
+	unsigned char ifs0;
+	unsigned char ifsslot;
+	unsigned char bcastdisable;
+	unsigned short aggregation;
+	unsigned short unk4C;
+	unsigned short beacon;
 };
 
 struct adhocctl_ctx {
@@ -281,6 +298,10 @@ struct handler {
 extern int D_000062B0;
 extern struct gm_request D_00006AD8;
 extern struct handler D_00006B94[2];
+extern const unsigned char D_00006140[3] __attribute__((aligned(4)));
+extern struct gm_channel D_00006BAC[3];
+extern char D_00006BD4[0x400];
+extern unsigned char D_00006FD4[0xA80];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern struct handler D_0000638C[2];	/* 1.50: D_00006B94 */
 extern struct handler D_000063A4;	/* 1.50: notify_handler (D_00007060) */
@@ -344,6 +365,14 @@ int func_000047FC(struct gm_request *gm, SceUInt64 start, int id, void *data, in
 int func_00004BB4(struct gm_request *gm, SceUInt64 start, int id, unsigned char *buf, int len);
 
 
+int sceNetAdhocPtpListen(const struct SceNetEtherAddr *addr, unsigned short port, int bufsize, unsigned int delay, int count, int backlog, int flag);
+int sceNetAdhocPtpOpen(const struct SceNetEtherAddr *saddr, unsigned short sport, const struct SceNetEtherAddr *daddr, unsigned short dport, int bufsize, unsigned int delay, int count, int flag);
+int sceNetAdhocPtpConnect(int id, unsigned int timeout, int flag);
+int sceNetConfig80211EnterGameMode(const char *ifname, struct gm_param *param, const struct SceNetEtherAddr *host, int *unk);
+int sceNetGetLocalEtherAddr(struct SceNetEtherAddr *addr);
+int sceNetAdhocAuth_lib_6CE209A3(void);
+int sceWlanDrv_lib_56F467CA(unsigned short *param);
+int sceWlanDrv_lib_2D0FAE4E(unsigned short *param);
 int sceNetAdhocPtpAccept(int id, struct SceNetEtherAddr *mac, unsigned short *port, unsigned int timeout, int flag);
 int sceNetAdhocPtpSend(int id, const void *data, int *len, unsigned int timeout, int flag);
 int sceNetAdhocPtpFlush(int id, unsigned int timeout, int flag);
@@ -439,5 +468,10 @@ static inline int get_timeout(struct gm_request *gm, SceUInt64 start, unsigned i
 static inline unsigned short ntohs16(unsigned short x)
 {
 	return __builtin_allegrex_wsbh(x);
+}
+
+static inline unsigned int ntohl32(unsigned int x)
+{
+	return __builtin_allegrex_wsbw(x);
 }
 #endif
