@@ -3,7 +3,10 @@
 /* cflags[250,260,201]: -O2 -frename-registers */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103,150,151,152]: -O2 -frename-registers */
+/* cflags[100,102,103]: -O2 -frename-registers -msoft-float */
+/* 1.00-1.03 DHCP/PPPoE clients: loops with a call keep their constants inside, which needs fewer allocatable registers
+   than hard float leaves (func_000070E8, func_00007358); every other function here matches with either setting */
+/* cflags[150,151,152]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "pspnet_apctl_decls.h"
@@ -801,7 +804,78 @@ void func_000070C0(s32 *arg0) {
 }
 #endif
 
+#if FW_VERSION < 150
+static inline s32 optRemains(const s8 *optp, const s8 *endofopt)
+{
+    if (optp >= endofopt)
+        return 0;
+    return 1;
+}
+
+/* checks the lengths in one option area; -1 bad value, -2 truncated */
+s32 func_000070E8(void *pkt, s32 len, enum overload area, u32 *overload)
+{
+    SceNetBootp *bp = pkt;
+    s8 *optp;
+    s8 *endofopt;
+    s8 tag;
+    s32 left;
+    u8 optlen;
+
+    switch (area) {
+    case OVERLOAD_NONE:
+        optp = (s8 *)&bp->options[4];
+        endofopt = (s8 *)bp + len;
+        break;
+    case OVERLOAD_FILE:
+        optp = (s8 *)bp->file;
+        endofopt = (s8 *)bp->file + sizeof(bp->file);
+        break;
+    case OVERLOAD_SNAME:
+        optp = (s8 *)bp->sname;
+        endofopt = (s8 *)bp->sname + sizeof(bp->sname);
+        break;
+    default:
+        return -1;
+    }
+    while (optRemains(optp, endofopt)) {
+        left = endofopt - optp;
+        tag = *optp;
+        if (tag == 0) {
+            optp++;
+            continue;
+        }
+        if (tag == -1)
+            break;
+        if (left < 2)
+            return -2;
+        optp++;
+        optlen = *optp;
+        if (left < optlen + 2)
+            return -2;
+        if (func_00006BD8(tag, optlen) < 0)
+            return -1;
+        if (tag == 52 && area == OVERLOAD_NONE) {
+            switch (optp[1]) {
+            case 1:
+                *overload &= 1;
+                break;
+            case 2:
+                *overload &= 2;
+                break;
+            case 3:
+                *overload = 0;
+                break;
+            }
+        }
+        optp += optlen;
+        optp++;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000070E8);
+#endif
 
 #if FW_VERSION < 150
 /* the first option of the given kind in one option area, or NULL */
@@ -862,7 +936,74 @@ s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload)
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007244);
 #endif
 
+#if FW_VERSION < 150
+/* stores the options of one area into the lease */
+s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload area, u32 *overload)
+{
+    s8 *optp;
+    s8 *endofopt;
+    s8 tag;
+    s32 left;
+    u8 optlen;
+    s32 ret;
+
+    switch (area) {
+    case OVERLOAD_NONE:
+        optp = (s8 *)&bp->options[4];
+        endofopt = (s8 *)bp + len;
+        break;
+    case OVERLOAD_FILE:
+        endofopt = (s8 *)bp->file + sizeof(bp->file);
+        optp = (s8 *)bp->file;
+        break;
+    case OVERLOAD_SNAME:
+        endofopt = (s8 *)bp->sname + sizeof(bp->sname);
+        optp = (s8 *)bp->sname;
+        break;
+    default:
+        return 0;
+    }
+    while (optRemains(optp, endofopt)) {
+        left = endofopt - optp;
+        tag = *optp;
+        if (tag == 0) {
+            optp++;
+            continue;
+        }
+        if (tag == -1)
+            break;
+        if (left < 2)
+            break;
+        if (tag == 52 && area == OVERLOAD_NONE) {
+            optlen = optp[1];
+            if (left < optlen + 2)
+                return 0;
+            switch (optp[2]) {
+            case 1:
+                *overload &= 1;
+                break;
+            case 2:
+                *overload &= 2;
+                break;
+            case 3:
+                *overload = 0;
+                break;
+            }
+        } else {
+            ret = func_00006C50(optp, l);
+            if (ret < 0)
+                return ret;
+        }
+        optp++;
+        optlen = *optp;
+        optp += optlen;
+        optp++;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007358);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005434);
