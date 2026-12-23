@@ -63,7 +63,7 @@ struct Obj4DAB0 {
     s32 f418C;
 };
 extern "C" {
-s32 func_0004E628(s32, s32);
+s32 func_0004E628(char *, s32);
 s32 func_0004BD18(s32, s32, s32);
 s32 func_0004C958(void *, s32, s32 *);
 s32 func_0004C38C(void *, s32, s32 *);
@@ -78,7 +78,7 @@ extern "C" s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *err) {
         return 0;
     }
     if (obj->f418C < 0) {
-        if (!func_0004E628((s32)obj, (s32)err)) {
+        if (!func_0004E628((char *)obj, (s32)err)) {
             return 0;
         }
     }
@@ -123,7 +123,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004E628(s32, s32);
+extern "C" s32 func_0004E628(char *, s32);
 extern "C" s32 func_0004BD18(s32, s32, s32);
 struct Obj_4DD94 {
     u8 pad0[0x14];
@@ -137,7 +137,7 @@ extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {
         return 0;
     }
     if (obj->f418C < 0) {
-        if (!func_0004E628((s32)obj, (s32)err)) return 0;
+        if (!func_0004E628((char *)obj, (s32)err)) return 0;
     }
     if (!func_0004BD18((s32)obj->f40B4, obj->f418C, (s32)err)) {
         if (*err == 0x1008) *err = 0x1006;
@@ -158,7 +158,7 @@ extern "C" s32 func_0004DE70(u8 *self, u16 *out, s32 *err) {
         return 0;
     }
     if (*(s32 *) (self + 0x418C) < 0) {
-        if (func_0004E628((s32) self, (s32) err) == 0) {
+        if (func_0004E628((char *) self, (s32) err) == 0) {
             return 0;
         }
     }
@@ -216,7 +216,7 @@ extern "C" s32 func_0004DF4C(Obj4DF4C *self, Out4DF4C *out, s32 *outErr) {
         *outErr = 0x1005;
         return 0;
     }
-    if (self->f418C < 0 && !func_0004E628((s32) self, (s32) outErr)) {
+    if (self->f418C < 0 && !func_0004E628((char *) self, (s32) outErr)) {
         return 0;
     }
     if (!func_0004BD18((s32) self->f40B4, self->f418C, (s32) outErr)) {
@@ -316,7 +316,7 @@ extern "C" s32 func_0004E244(Self4E470 *self, Out4E470 *arg1, s32 *outErr) {
         *outErr = 0x1005;
         return 0;
     }
-    if (self->unk418C < 0 && !func_0004E628((s32) self, (s32) outErr)) {
+    if (self->unk418C < 0 && !func_0004E628((char *) self, (s32) outErr)) {
         return 0;
     }
     s32 a = -1;
@@ -375,7 +375,7 @@ extern "C" s32 func_0004E470(Self4E470 *self, s32 arg1, Out4E470 *arg2, s32 *out
         *outErr = 0x1005;
         return 0;
     }
-    if (self->unk418C < 0 && !func_0004E628((s32) self, (s32) outErr)) {
+    if (self->unk418C < 0 && !func_0004E628((char *) self, (s32) outErr)) {
         return 0;
     }
     s32 a = -1;
@@ -417,26 +417,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E470);
 extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
 extern "C" s32 func_00048E5C(s32, s32);
 
-extern "C" s32 func_0004E628(s32 a0, s32 a1) {
-    char *self = (char *)a0;
+extern "C" s32 func_0004E628(char *a0, s32 a1) {
     s32 offset = 0;
-    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 0xFF) {
-        if (!func_00049C90((s32)(self + 0x4084), 0, a1)) {
+    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 0xFF) {
+        if (!func_00049C90((s32)(a0 + 0x4084), 0, a1)) {
             return 0;
         }
     }
-    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 1) {
-        offset = func_0004B9F8(func_000499D4((s32)(self + 0x4084))) + 10;
+    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 1) {
+        offset = func_0004B9F8(func_000499D4((s32)(a0 + 0x4084))) + 10;
     }
-    if (*(s32 *)func_00048D58((s32)(self + 0x4078)) == 0xFF) {
-        if (!func_00048E5C((s32)(self + 0x4078), a1)) {
+    if (*(s32 *)func_00048D58((s32)(a0 + 0x4078)) == 0xFF) {
+        if (!func_00048E5C((s32)(a0 + 0x4078), a1)) {
             return 0;
         }
     }
-    if (*(s32 *)func_00048D58((s32)(self + 0x4078)) == 1) {
+    if (*(s32 *)func_00048D58((s32)(a0 + 0x4078)) == 1) {
         offset += 0x80;
     }
-    *(s32 *)(self + 0x418C) = func_0004D008((MusicIoBuf4000 *)(self + 0x14)) - offset;
+    *(s32 *)(a0 + 0x418C) = func_0004D008((MusicIoBuf4000 *)(a0 + 0x14)) - offset;
     return 1;
 }
 #else

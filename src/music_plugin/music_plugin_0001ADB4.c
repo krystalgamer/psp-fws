@@ -71,7 +71,7 @@ void Arr_0001AEA8::Clear() {
     }
 }
 
-extern "C" void func_0001B324(void *, s32);
+extern "C" void func_0001B324(PushArr *, s32);
 
 extern "C" void func_0001AEFC(PushArr *arr, const s32 *v) {
     s32 *p;
@@ -88,7 +88,7 @@ extern "C" void func_0001AEFC(PushArr *arr, const s32 *v) {
     arr->count = n + 1;
 }
 
-extern "C" void func_0001B3E4(void *, s32);
+extern "C" void func_0001B3E4(PushArr *, s32);
 
 extern "C" void func_0001AF70(PushArr *arr, const s32 *v) {
     s32 *p;
@@ -105,10 +105,8 @@ extern "C" void func_0001AF70(PushArr *arr, const s32 *v) {
     arr->count = n + 1;
 }
 
-extern "C" void func_0001AFE4(void *dst, void *src) {
+extern "C" void func_0001AFE4(PushArr *d, const PushArr *o) {
     typedef void *T;
-    PushArr *d = (PushArr *) dst;
-    const PushArr *o = (const PushArr *) src;
 
     d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
     d->count = o->count;
@@ -147,7 +145,7 @@ extern "C" VecIter_1B074 func_0001B074(Vec_1B074 *self, VecIter_1B074 pos, void 
         idx = pos - b;
     }
     if (self->cap < self->size + 1) {
-        func_0001B324(self, self->cap + 10);
+        func_0001B324((PushArr *)self, self->cap + 10);
     }
     if (self->size > 0) {
         void **p = self->data + self->size;
@@ -162,10 +160,8 @@ extern "C" VecIter_1B074 func_0001B074(Vec_1B074 *self, VecIter_1B074 pos, void 
     return VecIter_1B074(self->data + idx);
 }
 
-extern "C" void func_0001B184(void *dst, void *src) {
+extern "C" void func_0001B184(PushArr *d, const PushArr *o) {
     typedef void *T;
-    PushArr *d = (PushArr *) dst;
-    const PushArr *o = (const PushArr *) src;
 
     d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
     d->count = o->count;
@@ -188,7 +184,7 @@ extern "C" VecIter_1B074 func_0001B214(Vec_1B074 *self, VecIter_1B074 pos, void 
         idx = pos - b;
     }
     if (self->cap < self->size + 1) {
-        func_0001B3E4(self, self->cap + 10);
+        func_0001B3E4((PushArr *)self, self->cap + 10);
     }
     if (self->size > 0) {
         void **p = self->data + self->size;
@@ -203,8 +199,7 @@ extern "C" VecIter_1B074 func_0001B214(Vec_1B074 *self, VecIter_1B074 pos, void 
     return VecIter_1B074(self->data + idx);
 }
 
-extern "C" void func_0001B324(void *arg, s32 n) {
-    PushArr *a = (PushArr *) arg;
+extern "C" void func_0001B324(PushArr *a, s32 n) {
     typedef void *T;
 
     if (a->data == 0) {
@@ -231,8 +226,7 @@ extern "C" void func_0001B324(void *arg, s32 n) {
     a->capacity = n;
 }
 
-extern "C" void func_0001B3E4(void *arg, s32 n) {
-    PushArr *a = (PushArr *) arg;
+extern "C" void func_0001B3E4(PushArr *a, s32 n) {
     typedef void *T;
 
     if (a->data == 0) {
