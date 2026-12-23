@@ -8471,7 +8471,6 @@ s32 _ZN3paf6ThreadD2Ev(s32);
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
 #ifdef __cplusplus
 #endif

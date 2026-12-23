@@ -43,3 +43,5 @@ func_000DA8C4 = _ZN3paf8PhButtonD0Ev;
 
 _ZTVN3paf7PhMiconE = 0x0011A850;
 func_000E9100 = _ZN3paf7PhMiconC2EPNS_8PhWidgetEPNS_8PhAppearE;
+_ZTVN3paf7PhModelE = 0x0011AB70;
+func_000EBBB8 = _ZN3paf7PhModelC2EPNS_8PhWidgetEPNS_8PhAppearE;
