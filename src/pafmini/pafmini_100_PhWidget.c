@@ -446,27 +446,30 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00069C78);
 
 #if FW_VERSION == 100
 // symbol: func_00052F88
-struct Wdg_52F88 { void Method(); };
+struct Wdg_52F88 : paf::PhHandler {
+    u8 pad18[0x1E8 - sizeof(paf::PhHandler)];
+    void *sub1E8;
+    void Method();
+};
 void Wdg_52F88::Method() {
-    paf::PhHandler *self = (paf::PhHandler *) this;
-    void *sub = *(void **) ((u8 *) self + 0x1E8);
+    void *sub = this->sub1E8;
     if (sub == 0) {
         return;
     }
-    if ((*(u32 *) ((u8 *) self + 0x10) >> 12) & 1) {
+    if ((*(u32 *) ((u8 *) this + 0x10) >> 12) & 1) {
         if ((*(s32 (***)(void *)) sub)[0x88 / 4](sub) != 0) {
-            *(u32 *) ((u8 *) self + 0x10) &= ~0x1000;
+            *(u32 *) ((u8 *) this + 0x10) &= ~0x1000;
             paf::PhEvent ev(0x105, 0x100000, 0, 0, 0, 0, 0);
-            self->DoCallBack(0x2000C, &ev);
+            this->DoCallBack(0x2000C, &ev);
             return;
         }
     }
-    if (((*(u32 *) ((u8 *) self + 0x10) >> 12) & 1) == 0) {
-        void *sub2 = *(void **) ((u8 *) self + 0x1E8);
+    if (((*(u32 *) ((u8 *) this + 0x10) >> 12) & 1) == 0) {
+        void *sub2 = this->sub1E8;
         if ((*(s32 (***)(void *)) sub2)[0x88 / 4](sub2) == 0) {
-            *(u32 *) ((u8 *) self + 0x10) |= 0x1000;
+            *(u32 *) ((u8 *) this + 0x10) |= 0x1000;
             paf::PhEvent ev(0x106, 0x100000, 0, 0, 0, 0, 0);
-            self->DoCallBack(0x2000D, &ev);
+            this->DoCallBack(0x2000D, &ev);
         }
     }
 }
@@ -677,16 +680,21 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget14SetRot_ontime
 #if FW_VERSION == 100
 struct Obj53B60;
 extern "C" vec4 *func_00053B60(vec4 *, Obj53B60 *, Obj53B60 *);
-struct Wdg_539F8 { void Method(s32 *v_, s32 ref_); };
-void Wdg_539F8::Method(s32 *v_, s32 ref_) {
+struct Wdg_539F8 {
+    u8 pad0[0x1CC];
+    void *f1CC;
+    u8 pad1D0[0x70];
+    vec4 f240;
+    void Method(s32 *v_, void *ref);
+};
+void Wdg_539F8::Method(s32 *v_, void *ref) {
     const vec4 &v = *(const vec4 *)v_;
-    void *ref = (void *)ref_;
     if (ref != 0) {
-        *(vec4 *)((u8 *)((s32 *)this) + 0x240) = ((vec4 (*)(void *, void *, const vec4 &))func_00053B60)(ref, *(void **)((u8 *)((s32 *)this) + 0x1CC), v);
+        this->f240 = ((vec4 (*)(void *, void *, const vec4 &))func_00053B60)(ref, this->f1CC, v);
     } else {
-        *(vec4 *)((u8 *)((s32 *)this) + 0x240) = ((vec4 (*)(const vec4 &))func_0008CD8C)(v);
+        this->f240 = ((vec4 (*)(const vec4 &))func_0008CD8C)(v);
     }
-    func_00054270((s32)((s32 *)this), 1);
+    func_00054270((s32)this, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000539F8);

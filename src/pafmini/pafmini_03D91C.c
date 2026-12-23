@@ -558,21 +558,20 @@ s32 PngCtx1D5BC::ReadPal(u8 *dst, u8 *src, s32 maxEntries) {
 }
 
 #if FW_VERSION == 100
-struct PngDec_1DAA0 : PngCtx1D5BC {
-    s32 Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7);
-};
 struct Img_1DAA0 {
     u8 pad0[0x4C];
     s32 f4C;
+};
+struct PngDec_1DAA0 : PngCtx1D5BC {
+    s32 Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_1DAA0 *a5, s32 a6, s32 a7);
 };
 extern "C" {
 s32 func_0001E80C(void *);
 s32 func_000194EC(void *, s32);
 s32 func_0001E9D0(void *, void *, s32, void *, void *);
 }
-s32 PngDec_1DAA0::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7) {
+s32 PngDec_1DAA0::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_1DAA0 *a5, s32 a6, s32 a7) {
     u32 flags = (u32)flags_s;
-    Img_1DAA0 *a5 = (Img_1DAA0 *)a5_s;
     if (func_0001E80C(this) == 0) {
         return 0;
     }

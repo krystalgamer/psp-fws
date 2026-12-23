@@ -685,12 +685,9 @@ struct BufData_3F0E8 {
     s32 size;
 };
 
-struct Img_3F0E8 : JpegDec_3F0E8 { s32 Method(void *bufInfo_, s32 a2, void *attr_, s32 cancelCb_, s32 cancelArg_); };
-s32 Img_3F0E8::Method(void *bufInfo_, s32 a2, void *attr_, s32 cancelCb_, s32 cancelArg_) {
-    BufInfo_3F0E8 *bufInfo = (BufInfo_3F0E8 *)bufInfo_;
-    paf::ImageExtent *attr = (paf::ImageExtent *)attr_;
+struct Img_3F0E8 : JpegDec_3F0E8 { s32 Method(BufInfo_3F0E8 *bufInfo, s32 a2, paf::ImageExtent *attr, s32 cancelCb_, void *cancelArg); };
+s32 Img_3F0E8::Method(BufInfo_3F0E8 *bufInfo, s32 a2, paf::ImageExtent *attr, s32 cancelCb_, void *cancelArg) {
     bool (*cancelCb)(void *) = (bool (*)(void *))cancelCb_;
-    void *cancelArg = (void *)cancelArg_;
     func_00037D88(1);
     s32 jmp = sce_paf_private_setjmp((s32)this->jmpbuf);
     if (jmp != 0) {
@@ -786,12 +783,9 @@ struct Attr_3F4E4 {
     paf::ImageRect sub;
 };
 
-struct Img_3F4E4 : JpegDec_3F0E8 { s32 Method(void *bufInfo_, s32 a2, void *attr_, s32 cancelCb_, s32 cancelArg_); };
-s32 Img_3F4E4::Method(void *bufInfo_, s32 a2, void *attr_, s32 cancelCb_, s32 cancelArg_) {
-    BufInfo_3F0E8 *bufInfo = (BufInfo_3F0E8 *)bufInfo_;
-    Attr_3F4E4 *attr = (Attr_3F4E4 *)attr_;
+struct Img_3F4E4 : JpegDec_3F0E8 { s32 Method(BufInfo_3F0E8 *bufInfo, s32 a2, Attr_3F4E4 *attr, s32 cancelCb_, void *cancelArg); };
+s32 Img_3F4E4::Method(BufInfo_3F0E8 *bufInfo, s32 a2, Attr_3F4E4 *attr, s32 cancelCb_, void *cancelArg) {
     bool (*cancelCb)(void *) = (bool (*)(void *))cancelCb_;
-    void *cancelArg = (void *)cancelArg_;
     func_00037D88(1);
     s32 jmp = sce_paf_private_setjmp((s32)this->jmpbuf);
     if (jmp != 0) {
@@ -1418,21 +1412,20 @@ s32 PngCtx518A0::ReadPal(u8 *dst, u8 *src, s32 maxEntries) {
 }
 
 #if FW_VERSION == 100
-struct PngDec_51D84 : PngCtx518A0 {
-    s32 Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7);
-};
 struct Img_51D84 {
     u8 pad0[0x4C];
     s32 f4C;
+};
+struct PngDec_51D84 : PngCtx518A0 {
+    s32 Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_51D84 *a5, s32 a6, s32 a7);
 };
 extern "C" {
 s32 func_00052AF0(void *);
 s32 func_0004A074(void *, s32);
 s32 func_00052CB4(void *, void *, s32, void *, void *);
 }
-s32 PngDec_51D84::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7) {
+s32 PngDec_51D84::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_51D84 *a5, s32 a6, s32 a7) {
     u32 flags = (u32)flags_s;
-    Img_51D84 *a5 = (Img_51D84 *)a5_s;
     if (func_00052AF0(this) == 0) {
         return 0;
     }
