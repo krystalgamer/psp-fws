@@ -400,11 +400,10 @@ void func_000BF280(void *arg0) {
 
 #if FW_VERSION == 282
 s32 paf::Cond::Wait() {
-    struct Unk_scePaf_0B0959FC_0 *arg0 = (struct Unk_scePaf_0B0959FC_0 *) this;
     void *sp0;
-    sceKernelSignalSema(*arg0->unk0, 1);
-    sceKernelWaitEventFlag(arg0->unk4, 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*arg0->unk0, 1, NULL);
+    sceKernelSignalSema(*this->sema, 1);
+    sceKernelWaitEventFlag(this->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*this->sema, 1, NULL);
     return 0;
 }
 #endif
@@ -415,8 +414,7 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf4Cond6NotifyEv);
 
 #if FW_VERSION == 282
 void paf::Cond::Notify() {
-    struct Unk_scePaf_CA5EF446_0 *arg0 = (struct Unk_scePaf_CA5EF446_0 *) this;
-    sceKernelSetEventFlag(arg0->unk4, 1);
+    sceKernelSetEventFlag(this->evflag, 1);
 }
 #endif
 
@@ -443,18 +441,17 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf15CriticalSection5EnterEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void paf::CriticalSection::Enter() {
-    struct Unk_scePaf_C1F72218_0 *arg0 = (struct Unk_scePaf_C1F72218_0 *) this;
     u32 temp_v0;
 
-    sceKernelWaitEventFlag(arg0->unk0, 1U, 0x20, NULL, NULL);
+    sceKernelWaitEventFlag(this->evflag, 1U, 0x20, NULL, NULL);
     temp_v0 = sceKernelGetThreadId();
-    if (arg0->unk4 != temp_v0) {
-        sceKernelSetEventFlag((s32) arg0->unk0, 1);
-        sceKernelWaitEventFlag(arg0->unk0, 3U, 0x20, NULL, NULL);
-        arg0->unk4 = temp_v0;
+    if (this->unk4 != temp_v0) {
+        sceKernelSetEventFlag((s32) this->evflag, 1);
+        sceKernelWaitEventFlag(this->evflag, 3U, 0x20, NULL, NULL);
+        this->unk4 = temp_v0;
     }
-    arg0->unk8 += 1;
-    sceKernelSetEventFlag((s32) arg0->unk0, 1);
+    this->unk8 += 1;
+    sceKernelSetEventFlag((s32) this->evflag, 1);
 }
 #endif
 
@@ -464,17 +461,16 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf15CriticalSection5LeaveEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void paf::CriticalSection::Leave() {
-    struct Unk_scePaf_539F2583_0 *arg0 = (struct Unk_scePaf_539F2583_0 *) this;
     s32 temp_v1;
 
-    sceKernelWaitEventFlag(arg0->unk0, 1U, 0x20, NULL, NULL);
-    temp_v1 = arg0->unk8 - 1;
-    arg0->unk8 = temp_v1;
+    sceKernelWaitEventFlag(this->evflag, 1U, 0x20, NULL, NULL);
+    temp_v1 = this->unk8 - 1;
+    this->unk8 = temp_v1;
     if (temp_v1 == 0) {
-        sceKernelSetEventFlag((s32) arg0->unk0, 2);
-        arg0->unk4 = 0;
+        sceKernelSetEventFlag((s32) this->evflag, 2);
+        this->unk4 = 0;
     }
-    sceKernelSetEventFlag((s32) arg0->unk0, 1);
+    sceKernelSetEventFlag((s32) this->evflag, 1);
 }
 #endif
 

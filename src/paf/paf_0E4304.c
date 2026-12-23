@@ -33,8 +33,7 @@ void func_000E4368(struct Unk_func_000E4368_0 *arg0) {
 }
 
 void paf::PhLabelText::ReleaseSurface() {
-    struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_000D0648(arg0->unk1E8->unk20);
+    func_000D0648((s32) ((struct PafTextAppear280 *) this->appear)->stext);
 }
 
 void func_000E43A8(struct Unk_func_000E43A8_0 *arg0) {
@@ -44,8 +43,7 @@ void func_000E43A8(struct Unk_func_000E43A8_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E43C8);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) arg0->unk1E8->unk20)->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) ((struct PafTextAppear280 *) this->appear)->stext)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
@@ -55,9 +53,8 @@ void func_000E4408(struct Unk_func_000E4408_0 *arg0) {
 }
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
-    struct Unk_scePaf_7116224C_0 *arg0 = (struct Unk_scePaf_7116224C_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    arg0->unk1E8->unk20->unk194 = arg1;
+    ((struct PafTextAppear280 *) this->appear)->stext->unk194 = arg1;
 }
 
 void func_000E4438(struct Unk_func_000E4438_0 *arg0, s32 arg1, s32 arg2) {
@@ -173,8 +170,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
 
 #if FW_VERSION < 200
 void paf::PhLabelText::ReleaseSurface() {
-    struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_000D0648((s32) ((struct PafTextAppear *) arg0->unk1E8)->stext);
+    func_000D0648((s32) ((struct PafTextAppear *) ((s32) this->appear))->stext);
 }
 #endif
 
@@ -194,8 +190,7 @@ float func_0008A8E8(void *arg0) {
 
 #if FW_VERSION < 280
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) (s32) ((struct PafTextAppear280 *) arg0->unk1E8)->stext)->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) (s32) ((struct PafTextAppear280 *) ((s32) this->appear))->stext)->SetColumnOffset(cxxp1);
 }
 #endif
 
@@ -222,9 +217,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText21SetPrivateSurfacePo
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
-    struct Unk_scePaf_7116224C_0 *arg0 = (struct Unk_scePaf_7116224C_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    ((struct PafTextAppear *) arg0->unk1E8)->stext->unk194 = arg1;
+    ((struct PafTextAppear *) ((s32) this->appear))->stext->unk194 = arg1;
 }
 #endif
 
@@ -258,8 +252,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E40DC);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E40FC);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) (s32) ((struct PafTextAppear280 *) arg0->unk1E8)->stext)->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) (s32) ((struct PafTextAppear280 *) ((s32) this->appear))->stext)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);

@@ -66,13 +66,11 @@ void paf::PhMicon::SetBGColor(vec4 const &c) {
 }
 
 void paf::PhMicon::GetBGColor() const {
-    struct Unk_scePaf_86A5AE7D_0 *arg0 = (struct Unk_scePaf_86A5AE7D_0 *) this;
-    func_00074EA4(arg0->unk1E8);
+    func_00074EA4(((s32) this->appear));
 }
 
 void paf::PhMicon::IsPlaying(int cxxp1) const {
-    struct Unk_scePaf_5A8D4BDB_0 *arg0 = (struct Unk_scePaf_5A8D4BDB_0 *) this;
-    func_00074ED8(arg0->unk1E8);
+    func_00074ED8(((s32) this->appear));
 }
 
 void paf::PhMicon::Play() {
@@ -88,8 +86,7 @@ void paf::PhMicon::SetChannels(int n) {
 }
 
 void paf::PhMicon::GetChannels() const {
-    struct Unk_scePaf_05073826_0 *arg0 = (struct Unk_scePaf_05073826_0 *) this;
-    func_00074EF8(arg0->unk1E8);
+    func_00074EF8(((s32) this->appear));
 }
 
 void paf::PhMicon::SetRepeat(int n) {
@@ -97,8 +94,7 @@ void paf::PhMicon::SetRepeat(int n) {
 }
 
 void paf::PhMicon::GetRepeat() const {
-    struct Unk_scePaf_224C33F0_0 *arg0 = (struct Unk_scePaf_224C33F0_0 *) this;
-    func_00074F08(arg0->unk1E8);
+    func_00074F08(((s32) this->appear));
 }
 
 void paf::PhMicon::SetVolume(float v) {
@@ -106,8 +102,7 @@ void paf::PhMicon::SetVolume(float v) {
 }
 
 void paf::PhMicon::GetVolume() const {
-    struct Unk_scePaf_FA78AF39_0 *arg0 = (struct Unk_scePaf_FA78AF39_0 *) this;
-    func_00074F18(arg0->unk1E8);
+    func_00074F18(((s32) this->appear));
 }
 
 void paf::PhMicon::SetLoop(float a, float b) {
@@ -115,8 +110,7 @@ void paf::PhMicon::SetLoop(float a, float b) {
 }
 
 void paf::PhMicon::GetLoop() const {
-    struct Unk_scePaf_DE75C2BA_0 *arg0 = (struct Unk_scePaf_DE75C2BA_0 *) this;
-    func_00074F2C(arg0->unk1E8);
+    func_00074F2C(((s32) this->appear));
 }
 
 void paf::PhMicon::Enable(int id, bool on) {
@@ -124,23 +118,19 @@ void paf::PhMicon::Enable(int id, bool on) {
 }
 
 void paf::PhMicon::IsEnabled(int cxxp1) const {
-    struct Unk_scePaf_8A51BA1E_0 *arg0 = (struct Unk_scePaf_8A51BA1E_0 *) this;
-    func_00074F3C(arg0->unk1E8);
+    func_00074F3C(((s32) this->appear));
 }
 
 void paf::PhMicon::GetWidth() const {
-    struct Unk_scePaf_0FFA3ECE_0 *arg0 = (struct Unk_scePaf_0FFA3ECE_0 *) this;
-    func_00074F44(arg0->unk1E8);
+    func_00074F44(((s32) this->appear));
 }
 
 void paf::PhMicon::GetHeight() const {
-    struct Unk_scePaf_89582FD0_0 *arg0 = (struct Unk_scePaf_89582FD0_0 *) this;
-    func_00074F4C(arg0->unk1E8);
+    func_00074F4C(((s32) this->appear));
 }
 
 void paf::PhMicon::GetTime() const {
-    struct Unk_scePaf_84913A3A_0 *arg0 = (struct Unk_scePaf_84913A3A_0 *) this;
-    func_00074F54(arg0->unk1E8);
+    func_00074F54(((s32) this->appear));
 }
 
 #if FW_VERSION == 100

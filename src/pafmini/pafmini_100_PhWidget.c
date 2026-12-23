@@ -1552,10 +1552,9 @@ s32 scePaf_C2E4423A(Class_000D8898 *arg0) {
 }
 
 void paf::PhWidget::UpdateCameras() {
-    struct Unk_scePaf_86B41BA3_0 *arg0 = (struct Unk_scePaf_86B41BA3_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1D0;
+    temp_v0 = this->unk1D0;
     if (temp_v0 == 0) {
 
     } else {

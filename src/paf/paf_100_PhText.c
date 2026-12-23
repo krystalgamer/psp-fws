@@ -203,8 +203,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText12SetFirstLineEf);
 #endif
 
 void paf::PhText::GetFirstLine() const {
-    struct Unk_scePaf_FA758B05_0 *arg0 = (struct Unk_scePaf_FA758B05_0 *) this;
-    func_00106ABC(arg0->unk1E8);
+    func_00106ABC(((s32) this->appear));
 }
 
 #if FW_VERSION >= 260
@@ -223,12 +222,11 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095D40);
 #endif
 
 s32 paf::PhText::GetTextLength() const {
-    struct Unk_scePaf_DC8B0309_0 *arg0 = (struct Unk_scePaf_DC8B0309_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_00106B1C(temp_v0);
     }
@@ -236,12 +234,11 @@ s32 paf::PhText::GetTextLength() const {
 }
 
 s32 paf::PhText::GetLineCount() const {
-    struct Unk_scePaf_FA87D725_0 *arg0 = (struct Unk_scePaf_FA87D725_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_00106B34(temp_v0);
     }
@@ -249,12 +246,11 @@ s32 paf::PhText::GetLineCount() const {
 }
 
 s32 paf::PhText::GetCurrentPos() const {
-    struct Unk_scePaf_409E25A3_0 *arg0 = (struct Unk_scePaf_409E25A3_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_00106B4C(temp_v0);
     }

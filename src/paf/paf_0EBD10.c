@@ -9,43 +9,38 @@ Class_0019AB08::~Class_0019AB08() {
 }
 
 void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
-    struct Unk_scePaf_22B0D7D8_0 *arg0 = (struct Unk_scePaf_22B0D7D8_0 *) this;
 #if FW_VERSION == 100
-    func_00102B50((void *) arg0->unk1E8, (void *) &cxxp1, (u32) cxxp2);
+    func_00102B50((void *) ((s32) this->appear), (void *) &cxxp1, (u32) cxxp2);
 #else
-    func_00102B50(arg0->unk1E8);
+    func_00102B50(((s32) this->appear));
 #endif
 }
 
 void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
-    struct Unk_scePaf_FCABD0E7_0 *arg0 = (struct Unk_scePaf_FCABD0E7_0 *) this;
 #if FW_VERSION == 100
-    func_00102CFC((void *) arg0->unk1E8, (void *) &cxxp1, (u32) cxxp2);
+    func_00102CFC((void *) ((s32) this->appear), (void *) &cxxp1, (u32) cxxp2);
 #else
-    func_00102CFC(arg0->unk1E8);
+    func_00102CFC(((s32) this->appear));
 #endif
 }
 
 void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
-    struct Unk_scePaf_CA8CDF32_0 *arg0 = (struct Unk_scePaf_CA8CDF32_0 *) this;
-    func_00102D38(arg0->unk1E8);
+    func_00102D38(((s32) this->appear));
 }
 
 void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
-    struct Unk_scePaf_EE10AEF1_0 *arg0 = (struct Unk_scePaf_EE10AEF1_0 *) this;
 #if FW_VERSION == 100
-    func_00102FCC((void *) arg0->unk1E8, (void *) &cxxp1, (u32) cxxp2);
+    func_00102FCC((void *) ((s32) this->appear), (void *) &cxxp1, (u32) cxxp2);
 #else
-    func_00102FCC(arg0->unk1E8);
+    func_00102FCC(((s32) this->appear));
 #endif
 }
 
 void paf::PhModel::SetModel(void* cxxp1, int cxxp2) {
-    struct Unk_scePaf_E15A64EA_0 *arg0 = (struct Unk_scePaf_E15A64EA_0 *) this;
 #if FW_VERSION == 100
-    func_00103008((char *) arg0->unk1E8, (s32) cxxp1);
+    func_00103008((char *) ((s32) this->appear), (s32) cxxp1);
 #else
-    func_00103008(arg0->unk1E8);
+    func_00103008(((s32) this->appear));
 #endif
 }
 
@@ -54,37 +49,31 @@ void func_000EBDD4(struct Unk_func_000EBDD4_0 *arg0) {
 }
 
 void paf::PhModel::GetMotionCount() const {
-    struct Unk_scePaf_4C5F6657_0 *arg0 = (struct Unk_scePaf_4C5F6657_0 *) this;
-    func_00103094(arg0->unk1E8);
+    func_00103094(((s32) this->appear));
 }
 
 void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
-    struct Unk_scePaf_6A772BF7_0 *arg0 = (struct Unk_scePaf_6A772BF7_0 *) this;
 #if FW_VERSION == 100
-    func_001030B0((char *) arg0->unk1E8, (void *) cxxp1, cxxp2);
+    func_001030B0((char *) ((s32) this->appear), (void *) cxxp1, cxxp2);
 #else
-    func_001030B0(arg0->unk1E8);
+    func_001030B0(((s32) this->appear));
 #endif
 }
 
 void paf::PhModel::GetCurrentMotion() const {
-    struct Unk_scePaf_8CDEDC6F_0 *arg0 = (struct Unk_scePaf_8CDEDC6F_0 *) this;
-    func_00103104(arg0->unk1E8);
+    func_00103104(((s32) this->appear));
 }
 
 void paf::PhModel::SetFrame(float cxxp1) {
-    struct Unk_scePaf_CFAF88AB_0 *arg0 = (struct Unk_scePaf_CFAF88AB_0 *) this;
-    func_00103120(arg0->unk1E8);
+    func_00103120(((s32) this->appear));
 }
 
 void paf::PhModel::GetFrame() const {
-    struct Unk_scePaf_DFB912CB_0 *arg0 = (struct Unk_scePaf_DFB912CB_0 *) this;
-    func_0010313C(arg0->unk1E8);
+    func_0010313C(((s32) this->appear));
 }
 
 void paf::PhModel::SetFrameRate(float cxxp1) {
-    struct Unk_scePaf_D34D0B82_0 *arg0 = (struct Unk_scePaf_D34D0B82_0 *) this;
-    func_00103158(arg0->unk1E8);
+    func_00103158(((s32) this->appear));
 }
 
 void func_000EBE98(struct Unk_func_000EBE98_0 *arg0) {
@@ -92,8 +81,7 @@ void func_000EBE98(struct Unk_func_000EBE98_0 *arg0) {
 }
 
 void paf::PhModel::SetFrameLoop(float cxxp1, float cxxp2) {
-    struct Unk_scePaf_BAA76FDE_0 *arg0 = (struct Unk_scePaf_BAA76FDE_0 *) this;
-    func_00103190(arg0->unk1E8);
+    func_00103190(((s32) this->appear));
 }
 
 void func_000EBED0(struct Unk_func_000EBED0_0 *arg0) {
@@ -101,11 +89,10 @@ void func_000EBED0(struct Unk_func_000EBED0_0 *arg0) {
 }
 
 void paf::PhModel::SetFrameRepeat(int cxxp1) {
-    struct Unk_scePaf_6CF44237_0 *arg0 = (struct Unk_scePaf_6CF44237_0 *) this;
 #if FW_VERSION == 100
-    func_001031C8((u8 *) arg0->unk1E8, cxxp1);
+    func_001031C8((u8 *) ((s32) this->appear), cxxp1);
 #else
-    func_001031C8(arg0->unk1E8);
+    func_001031C8(((s32) this->appear));
 #endif
 }
 
@@ -118,11 +105,10 @@ void func_000EBF24(struct Unk_func_000EBF24_0 *arg0) {
 }
 
 void paf::PhModel::SetPatchDivide(int cxxp1) {
-    struct Unk_scePaf_6B678D44_0 *arg0 = (struct Unk_scePaf_6B678D44_0 *) this;
 #if FW_VERSION == 100
-    func_00103208((u8 *) arg0->unk1E8, cxxp1);
+    func_00103208((u8 *) ((s32) this->appear), cxxp1);
 #else
-    func_00103208(arg0->unk1E8);
+    func_00103208(((s32) this->appear));
 #endif
 }
 

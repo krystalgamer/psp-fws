@@ -6677,10 +6677,9 @@ s32 scePaf_C2E4423A(Class_000D8898 *arg0) {
 }
 
 void paf::PhWidget::UpdateCameras() {
-    struct Unk_scePaf_86B41BA3_0 *arg0 = (struct Unk_scePaf_86B41BA3_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1D0;
+    temp_v0 = this->unk1D0;
     if (temp_v0 == 0) {
 
     } else {
@@ -8036,8 +8035,7 @@ void func_0005C7F4(struct Unk_func_0005C7F4_0 *arg0) {
 }
 
 void paf::PhLabelText::ReleaseSurface() {
-    struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_0004BF08(arg0->unk1E8->unk20);
+    func_0004BF08(((struct Unk_Unk_scePaf_6E1B5B50_0_1E8 *) this->appear)->unk20);
 }
 
 void func_0005C834(struct Unk_func_0005C834_0 *arg0) {
@@ -8047,8 +8045,7 @@ void func_0005C834(struct Unk_func_0005C834_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C854);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) arg0->unk1E8->unk20)->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) ((struct Unk_Unk_scePaf_6E1B5B50_0_1E8 *) this->appear)->unk20)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
@@ -8058,9 +8055,8 @@ void func_0005C894(struct Unk_func_0005C894_0 *arg0) {
 }
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
-    struct Unk_scePaf_7116224C_0 *arg0 = (struct Unk_scePaf_7116224C_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    arg0->unk1E8->unk20->unk194 = arg1;
+    ((struct Unk_Unk_scePaf_7116224C_0_1E8 *) this->appear)->unk20->unk194 = arg1;
 }
 
 void func_0005C8C4(struct Unk_func_0005C8C4_0 *arg0, s32 arg1, s32 arg2) {
@@ -8107,8 +8103,7 @@ void func_000767EC(void *arg0) {
 }
 
 void paf::PhLabelText::ReleaseSurface() {
-    struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
-    func_0004BF08((s32) ((struct PafWidgetAppear *) arg0->unk1E8)->stext);
+    func_0004BF08((s32) ((struct PafWidgetAppear *) ((s32) this->appear))->stext);
 }
 #endif
 
@@ -8120,8 +8115,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D2D8);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007682C);
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
-    ((paf::PhSText *) (s32) ((struct PafWidgetAppear *) arg0->unk1E8)->stext)->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) (s32) ((struct PafWidgetAppear *) ((s32) this->appear))->stext)->SetColumnOffset(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
@@ -8131,9 +8125,8 @@ void func_00078940(void *arg0, s32 arg1) {
 }
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
-    struct Unk_scePaf_7116224C_0 *arg0 = (struct Unk_scePaf_7116224C_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    ((struct PafWidgetAppear *) arg0->unk1E8)->stext->unk194 = arg1;
+    ((struct PafWidgetAppear *) ((s32) this->appear))->stext->unk194 = arg1;
 }
 #endif
 
@@ -8717,13 +8710,11 @@ void paf::PhMicon::SetBGColor(vec4 const &c) {
 }
 
 void paf::PhMicon::GetBGColor() const {
-    struct Unk_scePaf_86A5AE7D_0 *arg0 = (struct Unk_scePaf_86A5AE7D_0 *) this;
-    func_00074EA4(arg0->unk1E8);
+    func_00074EA4(((s32) this->appear));
 }
 
 void paf::PhMicon::IsPlaying(int cxxp1) const {
-    struct Unk_scePaf_5A8D4BDB_0 *arg0 = (struct Unk_scePaf_5A8D4BDB_0 *) this;
-    func_00074ED8(arg0->unk1E8);
+    func_00074ED8(((s32) this->appear));
 }
 
 void paf::PhMicon::Play() {
@@ -8739,8 +8730,7 @@ void paf::PhMicon::SetChannels(int n) {
 }
 
 void paf::PhMicon::GetChannels() const {
-    struct Unk_scePaf_05073826_0 *arg0 = (struct Unk_scePaf_05073826_0 *) this;
-    func_00074EF8(arg0->unk1E8);
+    func_00074EF8(((s32) this->appear));
 }
 
 void paf::PhMicon::SetRepeat(int n) {
@@ -8748,8 +8738,7 @@ void paf::PhMicon::SetRepeat(int n) {
 }
 
 void paf::PhMicon::GetRepeat() const {
-    struct Unk_scePaf_224C33F0_0 *arg0 = (struct Unk_scePaf_224C33F0_0 *) this;
-    func_00074F08(arg0->unk1E8);
+    func_00074F08(((s32) this->appear));
 }
 
 void paf::PhMicon::SetVolume(float v) {
@@ -8757,8 +8746,7 @@ void paf::PhMicon::SetVolume(float v) {
 }
 
 void paf::PhMicon::GetVolume() const {
-    struct Unk_scePaf_FA78AF39_0 *arg0 = (struct Unk_scePaf_FA78AF39_0 *) this;
-    func_00074F18(arg0->unk1E8);
+    func_00074F18(((s32) this->appear));
 }
 
 void paf::PhMicon::SetLoop(float a, float b) {
@@ -8766,8 +8754,7 @@ void paf::PhMicon::SetLoop(float a, float b) {
 }
 
 void paf::PhMicon::GetLoop() const {
-    struct Unk_scePaf_DE75C2BA_0 *arg0 = (struct Unk_scePaf_DE75C2BA_0 *) this;
-    func_00074F2C(arg0->unk1E8);
+    func_00074F2C(((s32) this->appear));
 }
 
 void paf::PhMicon::Enable(int id, bool on) {
@@ -8775,23 +8762,19 @@ void paf::PhMicon::Enable(int id, bool on) {
 }
 
 void paf::PhMicon::IsEnabled(int cxxp1) const {
-    struct Unk_scePaf_8A51BA1E_0 *arg0 = (struct Unk_scePaf_8A51BA1E_0 *) this;
-    func_00074F3C(arg0->unk1E8);
+    func_00074F3C(((s32) this->appear));
 }
 
 void paf::PhMicon::GetWidth() const {
-    struct Unk_scePaf_0FFA3ECE_0 *arg0 = (struct Unk_scePaf_0FFA3ECE_0 *) this;
-    func_00074F44(arg0->unk1E8);
+    func_00074F44(((s32) this->appear));
 }
 
 void paf::PhMicon::GetHeight() const {
-    struct Unk_scePaf_89582FD0_0 *arg0 = (struct Unk_scePaf_89582FD0_0 *) this;
-    func_00074F4C(arg0->unk1E8);
+    func_00074F4C(((s32) this->appear));
 }
 
 void paf::PhMicon::GetTime() const {
-    struct Unk_scePaf_84913A3A_0 *arg0 = (struct Unk_scePaf_84913A3A_0 *) this;
-    func_00074F54(arg0->unk1E8);
+    func_00074F54(((s32) this->appear));
 }
 #endif
 

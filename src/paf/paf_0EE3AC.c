@@ -131,9 +131,8 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress15SetShadowRenderEPNS_
 
 #if FW_VERSION == 282
 void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
-    struct Unk_scePaf_2A5DDF04_0 *arg0 = (struct Unk_scePaf_2A5DDF04_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    arg0->unk1E8->unk3F8 = arg1;
+    ((struct Unk_Unk_scePaf_2A5DDF04_0_1E8 *) this->appear)->unk3F8 = arg1;
 }
 #endif
 

@@ -260,9 +260,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress15SetShadowRenderE
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress9StopValueEi);
 
 void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
-    struct Unk_scePaf_2A5DDF04_0 *arg0 = (struct Unk_scePaf_2A5DDF04_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    arg0->unk1E8->unk3F8 = arg1;
+    ((struct Unk_Unk_scePaf_2A5DDF04_0_1E8 *) this->appear)->unk3F8 = arg1;
 }
 #endif
 
@@ -955,8 +954,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll15SetShadowRenderEPNS
 
 #if FW_VERSION == 282
 void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
-    struct Unk_scePaf_C07B7162_0 *arg0 = (struct Unk_scePaf_C07B7162_0 *) this;
-    func_00077BCC(arg0->unk1E8);
+    func_00077BCC(((s32) this->appear));
 }
 #endif
 
@@ -1468,8 +1466,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFirstLineEf);
 #endif
 
 void paf::PhText::GetFirstLine() const {
-    struct Unk_scePaf_FA758B05_0 *arg0 = (struct Unk_scePaf_FA758B05_0 *) this;
-    func_00078438(arg0->unk1E8);
+    func_00078438(((s32) this->appear));
 }
 
 #if FW_VERSION == 282
@@ -1479,12 +1476,11 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0008189C);
 #endif
 
 s32 paf::PhText::GetTextLength() const {
-    struct Unk_scePaf_DC8B0309_0 *arg0 = (struct Unk_scePaf_DC8B0309_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_00078498(temp_v0);
     }
@@ -1492,12 +1488,11 @@ s32 paf::PhText::GetTextLength() const {
 }
 
 s32 paf::PhText::GetLineCount() const {
-    struct Unk_scePaf_FA87D725_0 *arg0 = (struct Unk_scePaf_FA87D725_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_000784B0(temp_v0);
     }
@@ -1505,12 +1500,11 @@ s32 paf::PhText::GetLineCount() const {
 }
 
 s32 paf::PhText::GetCurrentPos() const {
-    struct Unk_scePaf_409E25A3_0 *arg0 = (struct Unk_scePaf_409E25A3_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_000784C8(temp_v0);
     }
