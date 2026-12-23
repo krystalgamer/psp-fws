@@ -3527,9 +3527,9 @@ struct Self_95AC {
     u8 map[0x10];
 };
 
-struct View_95AC { PSJSValue Method(void *key); };
+struct View_95AC : Self_95AC { PSJSValue Method(void *key); };
 PSJSValue View_95AC::Method(void *key) {
-    Self_95AC *self = (Self_95AC *)((void *)this);
+    Self_95AC *self = this;
     PSJSValue found((PSJSValueImpl *)0);
     if (((View_9228 *)self)->Method(key, &found) != 0) {
         return found;

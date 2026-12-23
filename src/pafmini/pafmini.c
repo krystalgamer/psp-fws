@@ -4333,9 +4333,9 @@ struct Self_8E78 {
     u8 map[0x10];
 };
 
-struct View_8E78 { PSJSValue Method(void *key); };
+struct View_8E78 : Self_8E78 { PSJSValue Method(void *key); };
 PSJSValue View_8E78::Method(void *key) {
-    Self_8E78 *self = (Self_8E78 *)((void *)this);
+    Self_8E78 *self = this;
     PSJSValue found((PSJSValueImpl *)0);
     if (((View_8E10 *)self)->Method(key, &found) != 0) {
         return found;
