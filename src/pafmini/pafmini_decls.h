@@ -3890,6 +3890,7 @@ public:
     s32 count;
     s32 unk8;
     ~PSJSValueArray();
+    void Resize(s32);
 };
 #endif
 
@@ -4254,6 +4255,37 @@ public:
     PSJSValue proto;
     PSJSContext const *context;
     static void *operator new(unsigned int);
+    s32 GetAttrLength(psjsname const *, PSJSValue *);
+    PSJSValue DefaultValueArray(int);
+    void PushElem(PSJSValue const *);
+    PSJSValue DefaultValueBool(int);
+    PSJSValue DefaultValueNumber(int);
+    PSJSValue DefaultValueString(int);
+};
+struct PSJSBuiltins {
+    static int Array_ToString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Array_ToLocaleString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Array_Concat(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Join(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Pop(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Push(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Reverse(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Shift(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static bool Array_Slice(const PSJSContext &, PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Sort(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Array_Splice(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Bool_ToString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Bool_ValueOf(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Number_Call(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Number_ToString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Number_ValueOf(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int String_Call(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int String_FromCharCode(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int String_ToString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Func_Apply(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Func_Call(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Obj_ToString(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static s32 Obj_ValueOf(const PSJSContext &, const PSJSValue &, s32, s32, PSJSValue *, PSJSValue *);
 };
 class PSJSPage {
 public:
