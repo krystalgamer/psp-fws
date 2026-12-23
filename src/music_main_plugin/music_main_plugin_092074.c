@@ -789,17 +789,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088538);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_000876B8);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_00097E58D2Ev);
-
-void _ZN14Class_00097E58D1Ev(s32 **arg0) {
-    *arg0 = &D_00097E58;
-    _ZN14Class_00097D00D2Ev();
-}
-
-void _ZN14Class_00097E58D0Ev(s32 **arg0) {
-    *arg0 = &D_00097E58;
-    _ZN14Class_00097D00D2Ev();
-    operator delete((void *) (arg0));
+Class_00097E58::~Class_00097E58() {
 }
 
 u8 func_00087780(MusicFlags *arg0) {
@@ -817,14 +807,8 @@ void func_000877C0(s32 **arg0, s32 arg1, s32 arg2) {
     *arg0 = &D_00097E48;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_00097E48D2Ev);
-
-void _ZN14Class_00097E48D1Ev(s32 **arg0) {
-    *arg0 = &D_00097E48;
-    _ZN14Class_00097CF0D2Ev();
+Class_00097E48::~Class_00097E48() {
 }
-
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_00097E48D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00087878);
 

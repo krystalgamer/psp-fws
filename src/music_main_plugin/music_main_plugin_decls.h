@@ -1924,8 +1924,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+#if FW_VERSION < 282
+class Class_00097E48 : public Class_00097CF0 {
+#else
 class Class_00097E48 : public Class_000A2078 {
+#endif
 public:
     Class_00097E48();
     virtual ~Class_00097E48();
@@ -2007,8 +2010,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+#if FW_VERSION < 282
+class Class_00097E58 : public Class_00097D00 {
+#else
 class Class_00097E58 : public Class_000A2088 {
+#endif
 public:
     virtual ~Class_00097E58();
 };
@@ -7642,12 +7648,7 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 s32 Job_isCanceled(...);
 void _ZN14Class_00097CF0C2Eii(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK _ZN14Class_00097CF0D2Ev(void);
-M2C_UNK _ZN14Class_00097D00D2Ev(void);
 void _ZN14Class_00097E48C1Ev(s32 **arg0, s32 arg1, s32 arg2);
-void _ZN14Class_00097E48D1Ev(s32 **arg0);
-void _ZN14Class_00097E58D0Ev(s32 **arg0);
-void _ZN14Class_00097E58D1Ev(s32 **arg0);
 s32 _ZN14Class_0009BCC8C2Ev(void);
 M2C_UNK _ZN14Class_0009C318D0Ev(s32);
 M2C_UNK _ZN14Class_0009EAF0D0Ev(s32);
