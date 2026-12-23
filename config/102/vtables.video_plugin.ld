@@ -1,0 +1,2 @@
+func_000009A0 = _ZN14Class_00040EB86InitC2Eii;
+func_000009EC = _ZN14Class_00040EB86InitC1Eii;

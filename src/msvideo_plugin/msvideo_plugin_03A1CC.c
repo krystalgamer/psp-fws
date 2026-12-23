@@ -7,17 +7,17 @@
 #if FW_VERSION == 100
 extern "C" s32 func_00013AF0(void *, u32, s32);
 
-extern "C" s32 func_0003A1CC(void *self, u32 off) {
+s32 VideoStateObj::SeekStream(u32 off) {
     s32 r;
     if (off == 0xFFFFFFFF) {
-        r = func_00013AF0(self, 0x7FFFFFFF, 0);
-        r += func_00013AF0(self, 0x7FFFFFFF, 1);
-        r += func_00013AF0(self, 1, 1);
+        r = func_00013AF0(this, 0x7FFFFFFF, 0);
+        r += func_00013AF0(this, 0x7FFFFFFF, 1);
+        r += func_00013AF0(this, 1, 1);
     } else if ((s32) off < 0) {
-        r = func_00013AF0(self, 0x7FFFFFFF, 0);
-        r += func_00013AF0(self, off - 0x7FFFFFFF, 1);
+        r = func_00013AF0(this, 0x7FFFFFFF, 0);
+        r += func_00013AF0(this, off - 0x7FFFFFFF, 1);
     } else {
-        r = func_00013AF0(self, off, 0);
+        r = func_00013AF0(this, off, 0);
     }
     return (r != 0) ? 2 : 0;
 }

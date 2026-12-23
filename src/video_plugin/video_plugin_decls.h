@@ -300,6 +300,7 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
+    s32 Method_2C0E8(s32 a, s32 v);
     u8 unk0[8];
 };
 
@@ -1185,6 +1186,8 @@ public:
     s32 m920;
     u8 pad924[0x10];
     Class_00043250_Obs *m934;
+    void InitC2();
+    void InitC1();
     virtual void v0();
     virtual ~Class_00043250();
     virtual void v3();
@@ -2138,6 +2141,9 @@ typedef struct VideoThumbWidget {
     s8 unk340;
     u8 pad341[3];
     s32 unk344;
+#ifdef __cplusplus
+    s32 HandleKeyEvent(paf::PhEvent *ev);
+#endif
 } VideoThumbWidget;
 
 typedef struct MnvTitleInfo {
@@ -2327,6 +2333,8 @@ public:
     u8 pad33C[0x4];
     Arr_00005A44 unk340;
     virtual ~Class_00040EB8();
+    void InitC2(s32 a1, s32 a2);
+    void InitC1(s32 a1, s32 a2);
 };
 #endif
 

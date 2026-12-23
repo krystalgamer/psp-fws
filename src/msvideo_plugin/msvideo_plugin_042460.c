@@ -4429,6 +4429,9 @@ struct Stbl498A4 {
     u8 padFD[0xB];
     Sub108_498A4 *f108; /* +0x108 */
     s32 GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc);
+    s32 Method_4AB74(u32 idx, s32 a2, s32 a3);
+    s32 Method_4AF50(u32 idx, s32 a2, s32 a3);
+    s32 Method_4AFE0(u32 idx, s32 a2, s32 a3);
 };
 
 struct O4B7F4;
@@ -5138,15 +5141,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A75C);
 #if FW_VERSION == 100
 struct O4AB74 { u8 pad[0x3C]; u32 f3C; };
 
-extern "C" s32 func_0004AB74(s32 self, u32 idx, s32 a2, s32 a3) {
-    O4AB74 *o = *(O4AB74 **) (self + 0x108);
+s32 Stbl498A4::Method_4AB74(u32 idx, s32 a2, s32 a3) {
+    O4AB74 *o = (O4AB74 *) f108;
     s32 sp0, sp4;
     s32 r;
     if (o == 0) return 7;
     if (idx < o->f3C) return 0x2009;
-    r = func_0004BD80(self, idx, a3);
+    r = func_0004BD80((s32) this, idx, a3);
     if (r != 0) return r;
-    return func_0004AC04((Stbl498A4 *)self, idx, a2, &sp0, &sp4);
+    return GetChunkSamples(idx, (s32 *) a2, &sp0, &sp4);
 }
 #endif
 
@@ -5239,15 +5242,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AC04);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004AF50(s32 self, u32 idx, s32 a2, s32 a3) {
-    O4AB74 *o = *(O4AB74 **) (self + 0x108);
+s32 Stbl498A4::Method_4AF50(u32 idx, s32 a2, s32 a3) {
+    O4AB74 *o = (O4AB74 *) f108;
     s32 sp0, sp4;
     s32 r;
     if (o == 0) return 7;
     if (idx < o->f3C) return 0x2009;
-    r = func_0004BD80(self, idx, a3);
+    r = func_0004BD80((s32) this, idx, a3);
     if (r != 0) return r;
-    return func_0004AC04((Stbl498A4 *)self, idx, &sp0, a2, &sp4);
+    return GetChunkSamples(idx, &sp0, (s32 *) a2, &sp4);
 }
 #endif
 
@@ -5258,13 +5261,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
 #if FW_VERSION == 100
 struct O4AFE0 { u8 pad[0x34]; u32 f34; };
 
-extern "C" s32 func_0004AFE0(s32 self, u32 idx, s32 a2, s32 a3) {
-    O4AFE0 *o = *(O4AFE0 **) (self + 0x108);
+s32 Stbl498A4::Method_4AFE0(u32 idx, s32 a2, s32 a3) {
+    O4AFE0 *o = (O4AFE0 *) f108;
     u32 sp0;
     if (o == 0) return 7;
     if (idx < o->f34) return 0x2009;
-    if (func_0004BE54(self, idx, a3) != 0) return 0x2009;
-    return func_0004B068(self, idx, (u32 *)a2, &sp0);
+    if (func_0004BE54((s32) this, idx, a3) != 0) return 0x2009;
+    return func_0004B068((s32) this, idx, (u32 *)a2, &sp0);
 }
 #endif
 

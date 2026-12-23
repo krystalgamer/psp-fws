@@ -55,6 +55,7 @@ struct Obj18A1C {
     u8 pad0[0xC];
     Arr18A1C arr;
     void Method_18A1C();
+    void Method_1E1E4(const u16 *str, s32 a2);
 };
 
 void Obj18A1C::Method_18A1C() {
@@ -237,7 +238,7 @@ struct Node1E1E4 { u32 f0; u16 *f4; s32 f8; };
 extern "C" void func_000195C8(V_195C8 *, E_195C8 *);
 extern "C" u16 *sce_paf_private_wcscpy(u16 *, const u16 *);
 
-extern "C" void func_0001E1E4(u8 *self, const u16 *str, s32 a2) {
+void Obj18A1C::Method_1E1E4(const u16 *str, s32 a2) {
     Node1E1E4 n;
     n.f0 = 0;
     if (str != 0 && str[0] != 0) {
@@ -249,7 +250,7 @@ extern "C" void func_0001E1E4(u8 *self, const u16 *str, s32 a2) {
         n.f4 = 0;
     }
     n.f8 = a2;
-    func_000195C8((V_195C8 *)(self + 0xC), (E_195C8 *) &n);
+    func_000195C8((V_195C8 *) &arr, (E_195C8 *) &n);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E1E4);

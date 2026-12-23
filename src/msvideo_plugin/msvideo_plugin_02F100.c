@@ -27,20 +27,20 @@ void func_0002F218(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" s32 D_00048EF0;
 extern "C" void func_000238C0(void *a0);
-extern "C" void func_0002F234(char *self) {
-    func_000238C0(self);
-    *(s32 *)self = (s32)&D_00048EF0;
-    *(s32 *)(self + 0x38) = (s32)&D_00048EF0 + 0x2C;
-    *(s32 *)(self + 0x174) = 2;
-    *(s32 *)(self + 0x178) = 2;
+void Class_00048EF0::InitC2() {
+    func_000238C0(this);
+    *(s32 *)this = (s32)&D_00048EF0;
+    *(s32 *)((char *)this + 0x38) = (s32)&D_00048EF0 + 0x2C;
+    *(s32 *)((char *)this + 0x174) = 2;
+    *(s32 *)((char *)this + 0x178) = 2;
 }
 
-extern "C" void func_0002F27C(char *self) {
-    func_000238C0(self);
-    *(s32 *)self = (s32)&D_00048EF0;
-    *(s32 *)(self + 0x38) = (s32)&D_00048EF0 + 0x2C;
-    *(s32 *)(self + 0x174) = 2;
-    *(s32 *)(self + 0x178) = 2;
+void Class_00048EF0::InitC1() {
+    func_000238C0(this);
+    *(s32 *)this = (s32)&D_00048EF0;
+    *(s32 *)((char *)this + 0x38) = (s32)&D_00048EF0 + 0x2C;
+    *(s32 *)((char *)this + 0x174) = 2;
+    *(s32 *)((char *)this + 0x178) = 2;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F234);

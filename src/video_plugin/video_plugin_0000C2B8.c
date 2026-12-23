@@ -982,18 +982,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D9F8);
 
 extern "C" void func_0000AC14(s32, s32);
 
-extern "C" void func_0000DAD0(char *self, s32 code) {
+void VideoStateObj::ShowTrickSpeed(s32 code) {
     s32 r = 0;
     switch (code) {
-    case 0x10: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_1", -1); break;
-    case 0x11: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_2", -1); break;
-    case 0x12: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_3", -1); break;
-    case 0x20: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_1", -1); break;
-    case 0x21: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_2", -1); break;
-    case 0x22: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_3", -1); break;
+    case 0x10: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastforward_1", -1); break;
+    case 0x11: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastforward_2", -1); break;
+    case 0x12: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastforward_3", -1); break;
+    case 0x20: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastreverse_1", -1); break;
+    case 0x21: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastreverse_2", -1); break;
+    case 0x22: r = scePaf_BB3CBD19(unk04, (s32) "msgvideo_ctrlpnl_fastreverse_3", -1); break;
     default: break;
     }
-    s32 h = *(s32 *)(self + 0x14);
+    s32 h = unk14;
     if (h != 0 && r != 0) func_0000AC14(h, 6);
 }
 
@@ -1087,7 +1087,7 @@ extern "C" void func_0000DBAC(ObjDBAC *obj, s32 arg1) {
                         func_0000B160(obj->m14, p5);
                     }
                     obj->m40 = 7;
-                    func_0000DAD0((char *)obj, p17);
+                    ((VideoStateObj *)obj)->ShowTrickSpeed(p17);
                 }
             }
             obj->m24 = (st.mode == 0) ? 2 : 0;
@@ -1200,7 +1200,7 @@ extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32 a1) {
         func_0000B160(obj->m14, icon);
     }
     obj->m40 = 7;
-    func_0000DAD0((char *)obj, msg);
+    ((VideoStateObj *)obj)->ShowTrickSpeed(msg);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DDF8);
@@ -1676,18 +1676,18 @@ extern "C" {
     extern const char D_00041940[];
 }
 
-extern "C" void func_0000E934(u8 *self, u32 vol) {
+void VideoStateObj::SetVolumeLevel(u32 vol) {
     if (vol >= 3) {
         return;
     }
-    void *core = *(void **)(self + 8);
+    void *core = (void *) unk08;
     if (__builtin_expect(core != 0, 0)) {
         s32 r = ((s32 (*)(void *, u32))(*(void ***)core)[0xD4 / 4])(core, vol);
         if (r != 0) {
             sce_paf_private_printf(D_00041928, D_00041940, 0x6FF);
             sce_paf_private_printf("VideoCore::setVolumeLevel() returns error(%08x)\n", r);
         } else {
-            *(u32 *)(self + 0x1C) = vol;
+            unk1C = (s32) vol;
         }
     }
 }
@@ -2552,7 +2552,7 @@ void S0FACC::Method_FACC() {
     S0FACC *self = this;
     s32 mode = func_0000E92C((VideoStateObj *)((s32)self)) + 1;
     if (mode >= 3) mode = 0;
-    func_0000E934((u8 *)self, mode);
+    ((VideoStateObj *)self)->SetVolumeLevel(mode);
     u16 buf[16];
     if (mode == 0) {
         sce_paf_private_swprintf(buf, 16, D_00041C58, scePaf_BB3CBD19(self->f4, D_00041DB8, -1));

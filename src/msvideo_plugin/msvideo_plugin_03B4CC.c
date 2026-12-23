@@ -2355,6 +2355,7 @@ struct Obj32474 {
     s32 f04;
     u32 count;
     s32 Method_32474();
+    s32 Method_40068(u32 a1, s32 *out);
 };
 
 struct Sub32474 {
@@ -2652,11 +2653,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040020);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00040068(void *self, u32 a1, s32 *out) {
-    if (func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 0, (s32) out) != 0) return 0x5001;
-    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 1, (s32) (out + 1));
-    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 2, (s32) (out + 2));
-    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 3, (s32) (out + 3));
+s32 Obj32474::Method_40068(u32 a1, s32 *out) {
+    if (func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 0, (s32) out) != 0) return 0x5001;
+    func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 1, (s32) (out + 1));
+    func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 2, (s32) (out + 2));
+    func_0005CFDC(*(s32 *) ((u8 *) this + 0x1C), a1, 3, (s32) (out + 3));
     return 0;
 }
 #else

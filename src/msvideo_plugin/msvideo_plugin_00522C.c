@@ -530,7 +530,7 @@ extern "C" void func_00000C38(s32, s32, void (*)(void));
 extern "C" void func_00005F88(void);
 extern "C" const float D_00061A8C;
 
-extern "C" void func_00005D00(s32 *self) {
+void VideoStateObj::PromptDelete() {
     Obj5D00 *o = (Obj5D00 *) D_000663E8;
     if (o != 0) {
         if (func_0000EF10((struct PageItemEFE4 *)(o)) == 0) {
@@ -539,7 +539,7 @@ extern "C" void func_00005D00(s32 *self) {
         }
         func_0000D7B8((VideoStateObj *) o, D_00061A8C);
     }
-    func_00000C38(scePaf_BB3CBD19(self[1], (s32) "msgvideoms_del_video_ask", -1), 0x12B, func_00005F88);
+    func_00000C38(scePaf_BB3CBD19(unk04, (s32) "msgvideoms_del_video_ask", -1), 0x12B, func_00005F88);
 }
 #elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005D00);
@@ -7211,28 +7211,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D6E0);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_0000D79C(paf::PhWidget *self, paf::PhEvent *ev) {
-    self->HandleKeycodeEvent(ev);
-    u32 t = (u16)ev->type;
-    if (t == 0x11) {
-        u32 k = ev->unk8;
-        if ((k & 0xFF) == 3) {
-            if (!((k >> 8) & 0x80)) self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
-        } else if ((k & 0xFF) == 4) {
-            if (!((k >> 8) & 0x80)) self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
-        }
-    } else if (t == 0x12) {
-        u32 k = ev->unk8 & 0xFF;
-        if (k == 3) self->KillTimerCB(0x100000A);
-        else if (k == 4) self->KillTimerCB(0x1000009);
-    }
-    return 1;
-}
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D79C);
-#endif
-
-#if FW_VERSION == 100
 struct ObjD8B0 : paf::PhHandler {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -7242,7 +7220,31 @@ struct ObjD8B0 : paf::PhHandler {
     virtual void SetColor(const vec4 &);
     u8 pad[0x334 - sizeof(paf::PhHandler) - 3];
     u8 unk334;
+    s32 HandleKeyEvent(paf::PhEvent *ev);
 };
+
+s32 ObjD8B0::HandleKeyEvent(paf::PhEvent *ev) {
+    ((paf::PhWidget *) this)->HandleKeycodeEvent(ev);
+    u32 t = (u16)ev->type;
+    if (t == 0x11) {
+        u32 k = ev->unk8;
+        if ((k & 0xFF) == 3) {
+            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
+        } else if ((k & 0xFF) == 4) {
+            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
+        }
+    } else if (t == 0x12) {
+        u32 k = ev->unk8 & 0xFF;
+        if (k == 3) KillTimerCB(0x100000A);
+        else if (k == 4) KillTimerCB(0x1000009);
+    }
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D79C);
+#endif
+
+#if FW_VERSION == 100
 void func_0000D8B0(struct ObjD8B0 *arg0, s32 a1) {
     u8 arg1 = (u8)a1;
     if (arg0->unk334 == arg1) {
@@ -10703,10 +10705,10 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006314C);
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-extern "C" s32 func_00015CE8(u8 *self, s32 *outA, s32 *outB) {
+s32 VideoStateObj::GetPlayMode(s32 *outA, s32 *outB) {
     Tbl4_15CE8 tbl = D_000630EC;
     if (outA == 0 || outB == 0) return 1;
-    u8 *sub = self + 0x40;
+    u8 *sub = (u8 *) this + 0x40;
     switch (*(s32 *)(sub + 0x60)) {
     case 0:
         switch (func_0001FFBC((MsvAvFilter *) sub)) {

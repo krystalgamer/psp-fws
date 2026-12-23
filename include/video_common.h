@@ -169,6 +169,21 @@ typedef struct VideoStateObj {
     s32 unk1D4;
     u8 pad1D8[0x14];
     s32 unk1EC;
+#ifdef __cplusplus
+    void SetTimeSpins(u32 secs, s32 hSpin, s32 mSpin, s32 sSpin);
+    void ShowTrickSpeed(s32 code);
+    void PromptDelete();
+    s32 GetPlayMode(s32 *outA, s32 *outB);
+    s32 SeekStream(u32 off);
+    void SetVolumeLevel(u32 vol);
+    s32 Method_17D34();
+    s32 Method_233DC(s32 n, s32 base, s32 *out);
+    s32 Method_2E408(s32 idx, struct Cur2E408 *out);
+    void Method_301A4(struct vec4 *v);
+    void Method_31740();
+    s32 Method_3AB08(s32 *out);
+    s32 Method_3ABF0(struct StreamInfo_3ABF0 *out);
+#endif
 } VideoStateObj;
 
 typedef struct VideoListNode {
@@ -829,10 +844,18 @@ typedef struct Mp4PlaylistEntry {
 } Mp4PlaylistEntry;
 
 typedef struct Mp4PlaylistMgr {
-    u8 pad0[0x10C];
+    s32 err;
+    u8 pad4[0x108];
     PsLL list10C;
     PsLL list118;
     PsLL list124;
+#ifdef __cplusplus
+    s32 Method_29320(u8 *a1);
+    s32 Method_2957C(const void *key, s32 *out);
+    s32 Method_29694();
+    void Method_29768(const char *path);
+    void Method_29EAC(void **a1);
+#endif
 } Mp4PlaylistMgr;
 
 typedef struct MsvPoolNode {

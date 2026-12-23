@@ -377,11 +377,11 @@ s32 func_0002E3F8(VideoStateObj *arg0, s32 * arg1) {
 
 struct Cur2E408 { s32 p; s32 *owner; };
 
-extern "C" s32 func_0002E408(s32 *self, s32 idx, Cur2E408 *out) {
+s32 VideoStateObj::Method_2E408(s32 idx, Cur2E408 *out) {
     s32 r = 0;
-    s32 base = *self;
+    s32 base = unk00;
     s32 a = func_0002F2E0(base + 8) + base;
-    if (idx >= 0 && idx < self[1]) {
+    if (idx >= 0 && idx < unk04) {
         s32 p = a + 6;
         if (idx > 0) {
             s32 i = idx;
@@ -391,7 +391,7 @@ extern "C" s32 func_0002E408(s32 *self, s32 idx, Cur2E408 *out) {
             } while (i != 0);
         }
         out->p = p;
-        out->owner = self;
+        out->owner = (s32 *) this;
     } else {
         r = 6;
     }
@@ -1266,17 +1266,18 @@ extern "C" {
     void func_00030E7C(void *);
 }
 
-extern "C" void func_000301A4(u8 *self, vec4 *v) {
-    *(vec4 *)(self + 0x20) = *v;
+void VideoStateObj::Method_301A4(vec4 *v) {
+    u8 *b = (u8 *) this;
+    *(vec4 *)(b + 0x20) = *v;
     bool full = (v->x == 480.0f && v->y == 272.0f);
-    self[0x412] = full;
-    paf::PhHandler *h = *(paf::PhHandler **)(self + 4);
+    b[0x412] = full;
+    paf::PhHandler *h = *(paf::PhHandler **)(b + 4);
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (self[0x412] != 0);
+        ev.unkC = (b[0x412] != 0);
         h->DoCallBack(0x80005, &ev);
     }
-    func_00030E7C(self);
+    func_00030E7C(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000301A4);
@@ -2044,16 +2045,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
-extern "C" void func_00031740(u8 *self) {
-    void *scene = *(void **)(*(u8 **)(self + 4) + 0x1D0);
+void VideoStateObj::Method_31740() {
+    u8 *b = (u8 *) this;
+    void *scene = *(void **)(*(u8 **)(b + 4) + 0x1D0);
     u8 *cam = (u8 *)((paf::PhScene *)scene)->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
     if (surf.ptr != 0) {
-        paf::Surface *dst = *(paf::Surface **)(self + 0x424);
+        paf::Surface *dst = *(paf::Surface **)(b + 0x424);
         if (__builtin_expect(dst != 0, 0)) {
             s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, surf, page);
-            self[0x428] = 1;
+            b[0x428] = 1;
         }
     }
 }
@@ -2934,9 +2936,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033764);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00033834(paf::PhWidget *self, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
+struct W33DF8 : paf::PhWidget {
+    u8 pad[0x460 - sizeof(paf::PhWidget)];
+    paf::PhWidget *arr[19];
+    s32 SetTextureSub(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx);
+    s32 SetStyleSub(s32 style, s32 a2, s32 a3);
+};
+
+s32 W33DF8::SetTextureSub(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
     if (idx <= 0) {
-        self->paf::PhWidget::SetTexture(tex, idx);
+        paf::PhWidget::SetTexture(tex, idx);
         return 0;
     }
     s32 n = (idx & 0xFFFF) - 1;
@@ -2945,7 +2954,7 @@ extern "C" s32 func_00033834(paf::PhWidget *self, const paf::SurfaceRCPtr<paf::S
             return -1;
         }
     }
-    paf::PhWidget *w = ((paf::PhWidget **)((u8 *)self + 0x460))[n];
+    paf::PhWidget *w = arr[n];
     if (w == 0) {
         return -1;
     }
@@ -3192,28 +3201,22 @@ s32 func_00033DA4(VideoDispRect *arg0) {
 }
 
 #if FW_VERSION == 100
-struct W33DF8 {
-    u8 pad[0x460];
-    paf::PhWidget *arr[19];
-};
-
-extern "C" s32 func_00033DF8(paf::PhWidget *self, s32 style, s32 a2, s32 a3) {
-    W33DF8 *obj = (W33DF8 *)self;
+s32 W33DF8::SetStyleSub(s32 style, s32 a2, s32 a3) {
     if (style <= 0) {
-        return self->paf::PhWidget::SetStyle(style, a2, a3);
+        return paf::PhWidget::SetStyle(style, a2, a3);
     }
     if ((u32)(style - 1) < 0x13) {
         s32 idx = (style & 0xFFFF) - 1;
-        paf::PhWidget *w = obj->arr[idx];
+        paf::PhWidget *w = arr[idx];
         if (w == 0) {
             return -1;
         }
         return ((s32 (*)(paf::PhWidget *, s32, s32))(*(void ***)w)[0x6C / 4])(w, a2, a3);
     }
     if (style == 0x14) {
-        paf::PhWidget **arr = obj->arr;
+        paf::PhWidget **a = arr;
         for (s32 i = 0; i < 0x13; i++) {
-            paf::PhWidget *w = arr[i];
+            paf::PhWidget *w = a[i];
             if (__builtin_expect(w != 0, 0)) {
                 w->SetStyle(3, a2, a3);
             }
