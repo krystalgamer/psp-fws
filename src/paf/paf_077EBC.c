@@ -1479,7 +1479,8 @@ extern "C" void func_0007B64C(Vec_7B64C *, const Vec_7B64C *);
 struct SubBuf_7A73C {
     u8 data[0x20];
     SubBuf_7A73C() {}
-    SubBuf_7A73C(const SubBuf_7A73C &o) { ((Obj_D1B14 *)this)->Copy2((const Obj_D1B14 *)&o); }
+    void Copy2(const SubBuf_7A73C *o);
+    SubBuf_7A73C(const SubBuf_7A73C &o) { this->Copy2(&o); }
 };
 
 struct SubArr_7A73C {
@@ -1516,11 +1517,12 @@ struct Obj_7A73C {
     u8 pad1C[0x3C - 0x1C];
     s32 f3C;
     s32 f40;
+    s32 GetRange(s32, u32 *, u32 *);
     void SetFlag(s32 arg1, bool flag);
 };
 
 void Obj_7A73C::SetFlag(s32 arg1, bool flag) {
-    s32 res = ((Obj_7A028 *)this)->GetRange(arg1, (u32 *)&f3C, (u32 *)&f40);
+    s32 res = this->GetRange(arg1, (u32 *)&f3C, (u32 *)&f40);
     s32 f5C = owner->f5C;
     if (flag) {
         if (state < 4) {

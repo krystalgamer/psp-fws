@@ -4333,9 +4333,9 @@ struct Self_8E78 {
     u8 map[0x10];
 };
 
-struct View_8E78 { PSJSValue Method(void *key); };
+struct View_8E78 : Self_8E78 { PSJSValue Method(void *key); };
 PSJSValue View_8E78::Method(void *key) {
-    Self_8E78 *self = (Self_8E78 *)((void *)this);
+    Self_8E78 *self = this;
     PSJSValue found((PSJSValueImpl *)0);
     if (((View_8E10 *)self)->Method(key, &found) != 0) {
         return found;
@@ -6285,7 +6285,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B128);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000B298(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    PafRbNode *n = *(PafRbNode **) arg0;
     u32 key;
     u32 k;
     s32 pad[2];
@@ -6293,11 +6293,11 @@ extern "C" s32 func_0000B298(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = ((PafRbNode *) n)->key;
+            k = n->key;
             if (key < k) {
-                n = (void *) ((PafRbNode *) n)->left;
+                n = n->left;
             } else if (k < key) {
-                n = (void *) ((PafRbNode *) n)->right;
+                n = n->right;
             } else {
                 return (s32) n;
             }
@@ -6333,7 +6333,7 @@ extern "C" void func_0000B2F0(s32 arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000B334(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    PafRbNode *n = *(PafRbNode **) arg0;
     u32 key;
     u32 k;
     s32 pad[2];
@@ -6341,11 +6341,11 @@ extern "C" s32 func_0000B334(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = ((PafRbNode *) n)->key;
+            k = n->key;
             if (key < k) {
-                n = (void *) ((PafRbNode *) n)->left;
+                n = n->left;
             } else if (k < key) {
-                n = (void *) ((PafRbNode *) n)->right;
+                n = n->right;
             } else {
                 return (s32) n;
             }
@@ -6455,7 +6455,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C494);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    PafRbNode *n = *(PafRbNode **) arg0;
     s32 key;
     s32 k;
     s32 pad[2];
@@ -6463,11 +6463,11 @@ extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(s32 *) arg1;
         do {
-            k = (s32) ((PafRbNode *) n)->key;
+            k = (s32) n->key;
             if (key < k) {
-                n = (void *) ((PafRbNode *) n)->left;
+                n = n->left;
             } else if (k < key) {
-                n = (void *) ((PafRbNode *) n)->right;
+                n = n->right;
             } else {
                 return (s32) n;
             }
@@ -6740,27 +6740,27 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000CF9C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0000D108(s32 *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    PafRbNode *temp_v0;
+    PafRbNode *temp_v0_2;
+    PafRbNode *var_a0;
+    PafRbNode *var_v0;
+    PafRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (PafRbNode *) *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *) ((PafRbNode *) var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *) ((PafRbNode *) var_v1)->left;
+                temp_v0_2 = var_v1->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 
 PafRbNode *func_0000D140(PafRbNode **root) {

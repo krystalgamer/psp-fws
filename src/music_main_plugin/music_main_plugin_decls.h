@@ -1949,6 +1949,7 @@ class Class_00097E48 : public Class_000A2078 {
 #endif
 public:
     Class_00097E48();
+    Class_00097E48(s32 arg1, s32 arg2);
     virtual ~Class_00097E48();
 };
 #endif
@@ -2377,6 +2378,7 @@ public:
 class Class_000A24E0 : public Class_000A2078 {
 public:
     Class_000A24E0();
+    Class_000A24E0(s32 arg1, s32 arg2);
     virtual ~Class_000A24E0();
 };
 #endif
@@ -7671,8 +7673,6 @@ extern M2C_UNK func_00072530;
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 s32 Job_isCanceled(...);
-void _ZN14Class_00097CF0C2Eii(void *arg0, s32 arg1, s32 arg2);
-void _ZN14Class_00097E48C1Ev(s32 **arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_0009BCC8C2Ev(void);
 M2C_UNK _ZN14Class_0009C318D0Ev(s32);
 M2C_UNK _ZN14Class_0009EAF0D0Ev(s32);
@@ -7685,11 +7685,9 @@ M2C_UNK _ZN14Class_000A1818D0Ev(s32);
 M2C_UNK _ZN14Class_000A19C0D0Ev(s32);
 M2C_UNK _ZN14Class_000A1B90D0Ev(s32);
 M2C_UNK _ZN14Class_000A2000D0Ev(s32);
-void _ZN14Class_000A2078C2Eii(struct Unk_func_00086B4C_0 *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000A20E0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A20E0D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000A24E0C1Ev(s32 **arg0, s32 arg1, s32 arg2);
 M2C_UNK _ZN14Class_000A25E8D0Ev(s32);
 M2C_UNK _ZN14Class_000A26A0D0Ev(s32);
 s32 _ZN14Class_000A2720D0Ev(s32, s32, s32);

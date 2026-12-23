@@ -2239,7 +2239,6 @@ void _ZN14Class_00056480D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00056628D0Ev(s32 **arg0);
 void _ZN14Class_00056628D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00056628D2Ev(M2C_UNK **arg0);
-void _ZN14Class_00056AF0D0Ev(LftvMwBuf *arg0);
 s32 _ZN14Class_00056AF0D2Ev(s32);
 void _ZN14Class_00056D48D2Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);

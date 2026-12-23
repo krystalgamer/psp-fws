@@ -356,8 +356,19 @@ public:
 /* vtable _ZTV14Class_00041598 is data (vptr = label - 8 + 8) */
 class Class_00041598 : public paf::PhWidget {
 public:
+    s32 unk330;
+    float unk334;
+    bool unk338;
+    s32 unk33C;
+    bool unk340;
+    s32 unk344;
+    bool unk348;
+    s32 unk34C;
+    s32 unk350;
+    s32 unk354;
+    s32 unk358;
+    Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_00041598();
-    void Method_9BBC();
     void Method_A254(float x, float y, float z);
 };
 #endif
@@ -1966,10 +1977,21 @@ typedef struct VideoCtrlHost {
     u8 pad0[0x20];
     s32 unk20;
     VideoCtrlSub *unk24;
-    u8 pad28[0xE];
-    s8 unk36;
-    s8 unk37;
-    s8 unk38;
+    u8 pad28[0x8];
+    s32 unk30;
+#ifdef __cplusplus
+    bool unk34;
+    bool unk35;
+    bool unk36;
+    bool unk37;
+    bool unk38;
+#else
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 unk37;
+    u8 unk38;
+#endif
 } VideoCtrlHost;
 
 typedef struct VideoSlotC {
@@ -3286,7 +3308,7 @@ extern void **D_00045A38;
 extern void *D_00045A3C;
 extern void *D_00045A40;
 extern s32 D_00045A44;
-extern s32 D_00045A48;
+extern VideoCtrlHost *D_00045A48;
 struct Vec4i { s32 a, b, c, d; };
 extern const Vec4i D_00040A2C;
 extern u8 D_00045A4C;

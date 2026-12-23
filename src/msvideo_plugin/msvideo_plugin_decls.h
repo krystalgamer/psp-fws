@@ -237,8 +237,13 @@ public:
 /* vtable _ZTV14Class_00047050 is data (vptr = label - 8 + 8) */
 class Class_00047050 : public paf::PhWidget {
 public:
+    float unk330;
+    bool unk334;
+    s32 unk338;
+    bool unk33C;
+    s32 unk340;
+    Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_00047050();
-    void Method_D5E8();
 };
 #endif
 
@@ -5863,11 +5868,25 @@ extern s32 D_00065D4C;
 extern s32 D_00065DDC;
 extern s32 D_00065DE0;
 extern s32 D_00065DE4;
+#ifdef __cplusplus
+extern MsvPageCtl *D_00065DEC;
+extern s32 D_00065DF0;
+extern MsvPageCtl *D_00065DF4;
+extern MsvPageCtl *D_00065DF8;
+extern MsvPageCtl *D_00065DFC;
+extern MsvPageCtl *D_00065E00;
+extern MsvPageCtl *D_00065E04;
+extern MsvPageCtl *D_00065E0C;
+#else
 extern s32 D_00065DEC;
 extern s32 D_00065DF0;
+extern s32 D_00065DF4;
+extern s32 D_00065DF8;
 extern s32 D_00065DFC;
 extern s32 D_00065E00;
 extern struct Unk_D_00065E04 *D_00065E04;
+extern s32 D_00065E0C;
+#endif
 extern s32 D_00065E18;
 extern struct D_00065E24_s D_00065E24;
 extern M2C_UNK D_00065EB0;
@@ -5947,12 +5966,7 @@ s32 _ZN14Class_0004B7F8D0Ev(s32);
 /* Class_00062640(s32, s32, s32, s32) declared on class */
 #else
 #endif
-s32 _ZN14Class_00062640D2Ev(s32);
-#if FW_VERSION == 100
-void _ZN14Class_00063EB0D0Ev(s32 arg0);
-#else
-void _ZN14Class_00063EB0D0Ev(s32 arg0, s32 arg1, s32 arg2);
-#endif
+
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_00064400C2Eii(s32 arg0, s32 arg1, s32 arg2);

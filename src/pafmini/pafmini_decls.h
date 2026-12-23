@@ -6207,7 +6207,6 @@ s32 _ZN3paf6ThreadD2Ev(s32);
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetD2Ev(s32);
 void _ZN8psjsname18null_psjs_char_strE(void);
 void _ZN9PSJSErrorC2ERK11PSJSContext(void);
 #ifdef __cplusplus

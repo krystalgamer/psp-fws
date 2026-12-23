@@ -800,11 +800,7 @@ s32 func_00087788(s32 arg0) {
     return arg0 + 0x19;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088650);
-
-void func_000877C0(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00097E48;
+Class_00097E48::Class_00097E48(s32 arg1, s32 arg2) : Class_00097CF0(arg1, arg2) {
 }
 
 Class_00097E48::~Class_00097E48() {

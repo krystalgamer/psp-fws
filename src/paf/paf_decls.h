@@ -7727,7 +7727,7 @@ extern M2C_UNK D_0013886C;
 extern M2C_UNK D_00138878;
 extern s32 D_00138A54;
 extern s32 D_00138CC5;
-extern s32 D_00138F34;
+extern struct PafMemHooks D_00138F34;
 extern s32 D_00138F4C;
 extern s32 D_00138F5C;
 extern s32 D_00138F94;

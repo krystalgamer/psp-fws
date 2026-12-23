@@ -7098,24 +7098,16 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0004A74C);
 #if FW_VERSION == 100
 struct AppearD448 { u8 pad[0x4E0]; };
 extern "C" void func_0001AEA4(AppearD448 *, void *);
-extern "C" void _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(void *, paf::PhWidget *, paf::PhAppear *);
-struct WidgetD448 : public paf::PhWidget {
-    float unk330;
-    bool unk334;
-    s32 unk338;
-    bool unk33C;
-    s32 unk340;
-    void Method_D448(paf::PhWidget *parent, paf::PhAppear *appear);
-    void Method_D518(paf::PhWidget *parent, paf::PhAppear *appear);
-};
-void WidgetD448::Method_D448(paf::PhWidget *parent, paf::PhAppear *appear) {
+static inline paf::PhAppear *makeAppearD448(void *self, paf::PhAppear *appear) {
     if (appear == 0) {
         AppearD448 *a = (AppearD448 *)::operator new(0x4E0);
-        func_0001AEA4(a, this);
+        func_0001AEA4(a, self);
         appear = (paf::PhAppear *)a;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(this, parent, appear);
-    *(void ***)this = (void **)&D_00047050;
+    return appear;
+}
+Class_00047050::Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, makeAppearD448(this, appear)) {
     this->unk330 = 0.0f;
     this->unk334 = 0;
     this->unk338 = 0;
@@ -7132,29 +7124,7 @@ void WidgetD448::Method_D448(paf::PhWidget *parent, paf::PhAppear *appear) {
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
-void WidgetD448::Method_D518(paf::PhWidget *parent, paf::PhAppear *appear) {
-    if (appear == 0) {
-        AppearD448 *a = (AppearD448 *)::operator new(0x4E0);
-        func_0001AEA4(a, this);
-        appear = (paf::PhAppear *)a;
-    }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(this, parent, appear);
-    *(void ***)this = (void **)&D_00047050;
-    this->unk330 = 0.0f;
-    this->unk334 = 0;
-    this->unk338 = 0;
-    this->unk33C = 0;
-    this->unk340 = 1;
-    this->flags |= 0x590;
-    vec4 c;
-    c.x = 1.0f;
-    c.y = 1.0f;
-    c.z = 1.0f;
-    c.w = 1.0f;
-    this->SetColor(c);
-}
-#else
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D518);
 #endif
 #endif
@@ -7163,21 +7133,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D518);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E6E8);
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
-
-void Class_00047050::Method_D5E8() {
-    *(s32 *)this = (s32)&D_00047050;
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
-    func_phw_d2(this);
-}
-#endif
-
 #if FW_VERSION < 201
 Class_00047050::~Class_00047050() {
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    this->KillTimerCB(0x01000009);
+    this->KillTimerCB(0x0100000A);
 }
 #endif
 

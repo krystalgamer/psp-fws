@@ -2787,6 +2787,16 @@ struct XmItemV_7E638 {
     u8 pD70[0x7E0];
     s32 f1550;
     s32 SetStyle(s32 style, s32 val);
+    void Draw_0(s32);
+    void Draw_1(s32);
+    void Draw_2(s32);
+    void Draw_3(s32);
+    void Draw_4(s32);
+    void Draw_5(s32);
+    void Draw_6(s32);
+    void Draw_7(s32);
+    void Draw_8(s32);
+    void Draw_9(s32);
 };
 
 static inline vec4 mkv_7E638(float a, float b, float c, float d) {
@@ -2803,34 +2813,34 @@ s32 XmItemV_7E638::SetStyle(s32 style, s32 val) {
     case 0x2F:
         switch (val) {
         case 0:
-            ((Obj_7A5D0 *)this)->Draw1(val);
+            this->Draw_0(val);
             return 0;
         case 1:
-            ((Obj_7A5D0 *)this)->Draw2(val);
+            this->Draw_1(val);
             return 0;
         case 2:
-            ((Obj_7A86C *)this)->Draw1(val);
+            this->Draw_2(val);
             return 0;
         case 3:
-            ((Obj_7A86C *)this)->Draw2(val);
+            this->Draw_3(val);
             return 0;
         case 4:
-            ((Appear_7B040 *)this)->Method(val);
+            this->Draw_4(val);
             return 0;
         case 5:
-            ((Obj_7B4FC *)this)->Draw1(val);
+            this->Draw_5(val);
             return 0;
         case 6:
-            ((Obj_7B4FC *)this)->Draw2(val);
+            this->Draw_6(val);
             return 0;
         case 7:
-            ((Obj_7B4FC *)this)->Draw3(val);
+            this->Draw_7(val);
             return 0;
         case 8:
-            ((Obj_7A86C *)this)->Draw3(val);
+            this->Draw_8(val);
             return 0;
         case 9:
-            ((Obj_7A5D0 *)this)->Draw3(val);
+            this->Draw_9(val);
             return 0;
         case 10:
             ((void (*)(void *, s32))func_0007B728)(this, val);

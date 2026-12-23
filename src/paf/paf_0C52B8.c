@@ -814,14 +814,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler13PauseTimerAllEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 paf::PhHandler::PauseTimerAll() {
-    struct Unk_scePaf_01CF521E_0 *arg0 = (struct Unk_scePaf_01CF521E_0 *) this;
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = arg0->unk10;
+    temp_v0 = this->unk10;
     var_a1 = 1;
     if ((((u32) temp_v0 >> 0x10) & 1) == 0) {
-        arg0->unk10 = temp_v0 | 0x10000;
+        this->unk10 = temp_v0 | 0x10000;
         var_a1 = 0;
     }
     return var_a1;
@@ -834,14 +833,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler13StartTimerAllEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 paf::PhHandler::StartTimerAll() {
-    void *arg0 = (void *) this;
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = ((struct PafWidgetFlags10 *) arg0)->flags10;
+    temp_v0 = this->unk10;
     var_a1 = 1;
     if ((temp_v0 >> 0x10) & 1) {
-        ((struct PafWidgetFlags10 *) arg0)->flags10 = (u32) (temp_v0 & 0xFFFEFFFF);
+        this->unk10 = temp_v0 & 0xFFFEFFFF;
         var_a1 = 0;
     }
     return var_a1;
@@ -868,14 +866,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071550);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8894);
 
 s32 paf::PhHandler::PauseTimerAll() {
-    struct Unk_scePaf_01CF521E_0 *arg0 = (struct Unk_scePaf_01CF521E_0 *) this;
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = arg0->unk10;
+    temp_v0 = this->unk10;
     var_a1 = 1;
     if (__builtin_allegrex_ext(temp_v0, 0x10, 1) == 0) {
-        arg0->unk10 = (s32) (temp_v0 | 0x10000);
+        this->unk10 = temp_v0 | 0x10000;
         var_a1 = 0;
     }
     return var_a1;

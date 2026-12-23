@@ -567,8 +567,11 @@ public:
 
 #ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
-class Class_0005E558 {
+class Class_0005E558 : public Class_0005CF48 {
 public:
+    s32 unk80;
+    s32 unk84;
+    Class_0005E558();
     virtual ~Class_0005E558();
 };
 #endif
@@ -732,14 +735,34 @@ public:
 class Class_0005F600 : public Class_0005E670 {
 public:
     char *buf5C;
-    u8 pad60[8];
+    s32 unk60;
+    s32 unk64;
     char *buf68;
-    u8 pad6C[8];
+    s32 unk6C;
+    s32 unk70;
     char *buf74;
-    u8 pad78[8];
+    s32 unk78;
+    s32 unk7C;
     char *buf80;
-    u8 pad84[8];
+    s32 unk84;
+    s32 unk88;
     char *buf8C;
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    s16 unkA8;
+    s16 unkAA;
+    s16 unkAC;
+    s16 unkAE;
+    s16 unkB0;
+    s16 unkB2;
+    s32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+    Class_0005F600();
     virtual ~Class_0005F600();
 };
 #endif
@@ -1302,6 +1325,7 @@ public:
     s32 f24;
     s32 f28;
     Class_0005E098 unk2C;
+    Class_00060CE8_2();
     Class_00060CE8_2(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #endif
     virtual ~Class_00060CE8_2();
@@ -1799,8 +1823,39 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060EB8 is data (vptr = label - 8 + 8) */
 #if FW_VERSION == 100
+struct VObj52868;
 class Class_00060EB8 : public Class_00061208, public Class_00061220 {
 public:
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 sema28[8];
+    u8 evf30[8];
+    u16 unk38;
+    u16 pad3A;
+    s32 unk3C;
+    char *str40_buf;
+    s32 str40_len;
+    u8 pad48[0x14];
+    char *str5C_buf;
+    s32 str5C_len;
+    s32 unk64;
+    u16 unk68;
+    u16 pad6A;
+    u8 buf6C[0xC0];
+    u8 obj12C[0x14];
+    u8 evf140[8];
+    u8 sema148[8];
+    volatile u8 unk150;
+    u8 pad151[3];
+    s32 unk154;
+    Class_00060EB8();
+    Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5);
     virtual ~Class_00060EB8();
     virtual void v08();
     virtual void v0C();
@@ -5191,7 +5246,6 @@ s32 _ZN14Class_0005F880D0Ev(s32);
 s32 _ZN14Class_00060968D0Ev(s32);
 s32 _ZN14Class_00060B50D0Ev(s32);
 s32 _ZN14Class_00060BC0D0Ev(s32);
-void _ZN14Class_00060D20C2Ev(s32 **arg0);
 s32 _ZN14Class_00060EB8D0Ev(s32);
 #if FW_VERSION == 100
 #endif
@@ -5199,8 +5253,6 @@ s32 _ZN14Class_00060EB8D0Ev(s32);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00061208C2Ev(s32 **arg0);
-void _ZN14Class_00061220C2Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
