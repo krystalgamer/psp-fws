@@ -1369,19 +1369,19 @@ extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
 }
 
 s32 VideoThumbWidget::HandleKeyEvent(paf::PhEvent *ev) {
-    ((paf::PhWidget *) this)->HandleKeycodeEvent(ev);
+    this->HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
     if (t == 0x11) {
         u32 k = ev->unk8;
         if ((k & 0xFF) == 3) {
-            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
+            if (!((k >> 8) & 0x80)) this->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
         } else if ((k & 0xFF) == 4) {
-            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
+            if (!((k >> 8) & 0x80)) this->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
         }
     } else if (t == 0x12) {
         u32 k = ev->unk8 & 0xFF;
-        if (k == 3) ((paf::PhWidget *) this)->KillTimerCB(0x100000A);
-        else if (k == 4) ((paf::PhWidget *) this)->KillTimerCB(0x1000009);
+        if (k == 3) this->KillTimerCB(0x100000A);
+        else if (k == 4) this->KillTimerCB(0x1000009);
     }
     return 1;
 }
@@ -1507,7 +1507,7 @@ void Class_00041598::Method_A254(float x, float y, float z) {
     this->KillTimerCB(0x1000001);
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     ev.unkC = w->flag != 0;
-    ((paf::PhHandler *)this)->DoCallBack(0x80005, &ev);
+    this->DoCallBack(0x80005, &ev);
 }
 
 Class_00041668::~Class_00041668() {

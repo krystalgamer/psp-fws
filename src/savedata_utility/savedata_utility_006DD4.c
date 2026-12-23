@@ -388,15 +388,13 @@ struct Obj4E20 {
 };
 
 struct WStr4E20 {
-    u16 *ptr;
-    s32 len;
+    Str_000015CC s;
     s32 pad[4];
-    WStr4E20() : ptr((u16 *)&PRX_ZERO), len(0) {}
-    WStr4E20(const u16 *s) : ptr((u16 *)&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(s);
-    }
-    ~WStr4E20() {
-        ((Str_000015CC *)this)->~Str_000015CC();
+    WStr4E20() { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
+    WStr4E20(const u16 *src) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
 };
 
@@ -433,7 +431,7 @@ extern "C" void func_00004E20(paf::PhWidget *w, Obj4E20 *o) {
         const char *n7 = (const char *)func_00013CDC(o->m30, 7);
         if (n7 != 0) {
             c = (List38_4E20 *)w->FindChild(n7, 0);
-            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+            if (c != 0 && __builtin_expect(s.s.len != 0, 0)) {
                 c->vB0(&s, 0);
             }
         }
@@ -445,17 +443,17 @@ extern "C" void func_00004E20(paf::PhWidget *w, Obj4E20 *o) {
         }
         WStr4E20 s;
         if ((func_000008C0(o) == 3 && func_000008C0(o) == 5) || info->type10 == 3) {
-            ((VWStr *)&s)->Assign((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DB4, -1));
+            s.s.Assign((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DB4, -1));
         } else {
             const paf::DateTime *dt = (const paf::DateTime *)func_00008F18(o->m28, ent->idx10);
             if (dt != 0) {
-                func_00014428(dt, scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DC4, -1), (VWStr *)&s);
+                func_00014428(dt, scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DC4, -1), &s.s);
             }
         }
         const char *n7 = (const char *)func_00013CDC(o->m30, 7);
         if (n7 != 0) {
             c = (List38_4E20 *)w->FindChild(n7, 0);
-            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+            if (c != 0 && __builtin_expect(s.s.len != 0, 0)) {
                 c->vB0(&s, 0);
             }
         }
@@ -734,9 +732,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F6D0);
 extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
 
 struct WStr573C {
-    u16 *ptr;
-    s32 len;
-    ~WStr573C() { ((Str_000015CC *)this)->~Str_000015CC(); }
+    Str_000015CC s;
 };
 
 struct Sub24_573C {

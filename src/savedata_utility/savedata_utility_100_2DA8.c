@@ -237,16 +237,14 @@ struct Obj3498 {
 
 struct VWAlloc3498 { ~VWAlloc3498() {} };
 struct WStr3498 {
-    u16 *buf;
-    s32 len;
+    Str_000015CC s;
     VWAlloc3498 alloc;
-    WStr3498(const u16 *s, const VWAlloc3498 &a = VWAlloc3498()) : alloc(a) {
-        buf = (u16 *) &PRX_ZERO;
-        len = 0;
-        ((VWStr *) this)->Assign(s);
+    WStr3498(const u16 *src, const VWAlloc3498 &a = VWAlloc3498()) : alloc(a) {
+        s.buf = (u16 *) &PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    ~WStr3498() { ((Str_000015CC *) this)->~Str_000015CC(); }
-    void Assign(const u16 *s) { ((VWStr *) this)->Assign(s); }
+    void Assign(const u16 *src) { s.Assign(src); }
 };
 
 extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {

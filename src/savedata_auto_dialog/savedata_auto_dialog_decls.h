@@ -650,10 +650,18 @@ SaArg SaViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4Vi
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00003AAC {
+class VWStr {
 public:
-    char *buf;
+    u16 *buf;
+    s32 len;
+    VWStr &operator=(const VWStr &o);
+    VWStr &Append(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s);
+};
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00003AAC : public VWStr {
+public:
     ~Str_00003AAC();
 };
 #endif
@@ -969,19 +977,6 @@ public:
     u8 pad2C[0x4];
     s32 unk30;
     s8 unk34;
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
-class VWStr {
-public:
-    u16 *buf;
-    s32 len;
-    VWStr &operator=(const VWStr &o);
-    VWStr &Append(const u16 *s, s32 n);
-    VWStr &Assign(const u16 *s, s32 n);
-    VWStr &Assign(const u16 *s);
 };
 #endif
 

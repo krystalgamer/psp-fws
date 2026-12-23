@@ -627,26 +627,39 @@ extern "C" void sceGumLoadMatrix(void *);
 extern "C" void sceGumTranslate(void *);
 extern "C" void sceGumScale(void *);
 extern "C" void sceGumStoreMatrix(void *);
-struct W_69A64 { s32 Method(char *parent); };
+struct W_69A64 {
+    u32 f00;
+    u32 flags;
+    u8 pad8[0x18];
+    vec4 t;
+    vec4 s;
+    u8 pad40[0x20];
+    s32 fl;
+    s32 *res;
+    u8 pad68[0x8];
+    u8 mat[0x40];
+    s32 m;
+    s32 Method(char *parent);
+};
 s32 W_69A64::Method(char *parent) {
-    if ((*(u32 *) (((char *)this) + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
-        sceGumLoadMatrix(((char *)this) + 0x70);
+    if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
+        sceGumLoadMatrix(this->mat);
         return 0;
     }
-    vec4 t = *(vec4 *) (((char *)this) + 0x20);
+    vec4 t = this->t;
     vec4 s;
-    s = *(vec4 *) (((char *)this) + 0x30);
-    s32 *res = *(s32 **) (((char *)this) + 0x64);
+    s = this->s;
+    s32 *res = this->res;
     s32 fl;
     if (res != 0) {
-        fl = *(s32 *) (((char *)this) + 0x60);
+        fl = this->fl;
         s32 hi = fl >> 16;
         if (hi & 0x10) s.x = (float) res[6];
         if (hi & 0x20) s.y = (float) res[7];
     } else {
-        fl = *(s32 *) (((char *)this) + 0x60);
+        fl = this->fl;
     }
-    s32 m = *(s32 *) (((char *)this) + 0xB0);
+    s32 m = this->m;
     if (m != 0 && m != 2) {
         float tmp = s.x;
         s.x = s.y;
@@ -661,8 +674,8 @@ s32 W_69A64::Method(char *parent) {
     else if (lo & 0x100) t.z -= s.z * 0.5f;
     sceGumTranslate(&t);
     sceGumScale(&s);
-    sceGumStoreMatrix(((char *)this) + 0x70);
-    *(u32 *) (((char *)this) + 4) &= 0xFDFA3FFF;
+    sceGumStoreMatrix(this->mat);
+    this->flags &= 0xFDFA3FFF;
     return 0;
 }
 #else

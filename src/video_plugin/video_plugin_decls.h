@@ -2131,6 +2131,19 @@ typedef struct VideoCmdMsg {
     u8 unkD;
 } VideoCmdMsg;
 
+#ifdef __cplusplus
+typedef struct VideoThumbWidget : public paf::PhWidget {
+    s32 unk330;
+    u8 pad334[4];
+    u8 unk338;
+    u8 pad339[3];
+    s32 unk33C;
+    s8 unk340;
+    u8 pad341[3];
+    s32 unk344;
+    s32 HandleKeyEvent(paf::PhEvent *ev);
+} VideoThumbWidget;
+#else
 typedef struct VideoThumbWidget {
     u8 pad0[0x330];
     s32 unk330;
@@ -2141,10 +2154,8 @@ typedef struct VideoThumbWidget {
     s8 unk340;
     u8 pad341[3];
     s32 unk344;
-#ifdef __cplusplus
-    s32 HandleKeyEvent(paf::PhEvent *ev);
-#endif
 } VideoThumbWidget;
+#endif
 
 typedef struct MnvTitleInfo {
     const u8 *data;

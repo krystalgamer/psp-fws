@@ -1006,22 +1006,21 @@ struct Obj_59350 {
     void *bar35C;
 };
 struct Info_5A5EC { static void Method(char *self, char *p); };
-struct Info_59350 { s32 Method(float y); };
+struct Info_59350 : Obj_59350 { s32 Method(float y); };
 s32 Info_59350::Method(float y) {
-    Obj_59350 *self = (Obj_59350 *)((void *)this);
-    if (self->flag330 == 0) return -1;
+    if (this->flag330 == 0) return -1;
     if (y < 6.0f) {
         y = 0.0f;
-    } else if (self->f338 - self->f324 - 6.0f < y) {
-        y = self->f338 - self->f324;
+    } else if (this->f338 - this->f324 - 6.0f < y) {
+        y = this->f338 - this->f324;
     }
-    self->f348 = y;
-    self->f340 = y;
-    self->flag332 = 1;
-    self->f344 = self->f33C;
-    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)Info_5A5EC::Method, 0);
-    if (self->bar35C != 0) {
-        func_000679A4(self->bar35C, y, 200.0f, 0);
+    this->f348 = y;
+    this->f340 = y;
+    this->flag332 = 1;
+    this->f344 = this->f33C;
+    scePaf_DDA68BE8(this, 0x1000009, 200.0f, 0.0f, 0, (void *)Info_5A5EC::Method, 0);
+    if (this->bar35C != 0) {
+        func_000679A4(this->bar35C, y, 200.0f, 0);
     }
     return 0;
 }
@@ -1136,14 +1135,13 @@ extern s32 D_000D83B8[];
 extern bool D_000D83C0[];
 extern s32 D_000D83C4[];
 
-struct Info_5976C { void Method(s32 count); };
+struct Info_5976C : Obj_5976C { void Method(s32 count); };
 void Info_5976C::Method(s32 count) {
-    Obj_5976C *self = (Obj_5976C *)((void *)this);
     for (s32 i = 0; i < count; i++) {
         PhLabelText_5976C *zero = 0;
         RowVec_5976C row(2, zero);
         for (s32 j = 0; j < 2; j++) {
-            row[j] = (PhLabelText_5976C *)new paf::PhLabelText(self->w358, 0);
+            row[j] = (PhLabelText_5976C *)new paf::PhLabelText(this->w358, 0);
             row[j]->vfunc70(0x1B, 7.02f);
             row[j]->vfunc70(0x20, 1.17f);
             row[j]->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1155,10 +1153,10 @@ void Info_5976C::Method(s32 count) {
             row[j]->vfunc68(0x21, D_000D83C0[j]);
             row[j]->vfunc6C(0x24, D_000D83C4[j]);
             row[j]->vfunc70(0x14, 0.0f);
-            row[j]->SetColor(self->color210);
-            row[j]->SetAlpha(1, self->f208);
+            row[j]->SetColor(this->color210);
+            row[j]->SetAlpha(1, this->f208);
         }
-        func_0005ABD4((V_ABD4 *)self->arr370, (E_ABD4 *)&row);
+        func_0005ABD4((V_ABD4 *)this->arr370, (E_ABD4 *)&row);
     }
 }
 #else
@@ -1198,21 +1196,20 @@ struct Obj_59AB4 {
     Items_59AB4 items;
     Rows_59AB4 rows;
 };
-struct Info_59AB4 { void Method(int count); };
+struct Info_59AB4 : Obj_59AB4 { void Method(int count); };
 void Info_59AB4::Method(int count) {
-    Obj_59AB4 *self = (Obj_59AB4 *)((void *)this);
     for (s32 i = 0; i < count; i++) {
-        Row_59AB4 row = self->rows.back();
+        Row_59AB4 row = this->rows.back();
         for (s32 j = 0; j < 2; j++) {
             row[j]->DestroyWidget();
         }
-        self->rows.pop_back();
+        this->rows.pop_back();
     }
-    func_00069C78((s32)self);
-    while (self->items.size() != 0) {
-        Item_59AB4 item = self->items.back();
-        if (item.idx < self->rows.size()) break;
-        self->items.pop_back();
+    func_00069C78((s32)this);
+    while (this->items.size() != 0) {
+        Item_59AB4 item = this->items.back();
+        if (item.idx < this->rows.size()) break;
+        this->items.pop_back();
     }
 }
 #else
@@ -2104,38 +2101,44 @@ int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
 }
 
 #if FW_VERSION == 100
-struct Info_74654 { int Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id); };
+struct Info_74654 : paf::PhWidget {
+    u8 pad320[0x388 - sizeof(paf::PhWidget)];
+    void *child388;
+    u8 pad38C[4];
+    void *children390[4];
+    int Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id);
+};
 int Info_74654::Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id) {
     int r = 0;
-    char *p;
+    void **p;
     int i;
     switch (id & 0xFFFF) {
     case 7:
-        p = ((char *)this) + 0x390;
+        p = this->children390;
         i = 3;
         do {
-            void *child = *(void **) p;
+            void *child = *p;
             r |= (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 3);
-            p += 4;
+            p++;
             i--;
         } while (i >= 0);
         return r;
     case 6:
-        p = ((char *)this) + 0x390;
+        p = this->children390;
         i = 3;
         do {
-            void *child = *(void **) p;
+            void *child = *p;
             r |= (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 2);
-            p += 4;
+            p++;
             i--;
         } while (i >= 0);
         return r;
     case 8: {
-        void *child = *(void **) (((char *)this) + 0x388);
+        void *child = this->child388;
         return (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 0);
     }
     default:
-        return ((paf::PhWidget *) ((char *)this))->paf::PhWidget::SetTexture(*tex, id);
+        return this->paf::PhWidget::SetTexture(*tex, id);
     }
 }
 #else

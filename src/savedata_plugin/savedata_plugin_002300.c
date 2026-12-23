@@ -849,14 +849,15 @@ struct SurfRC4158 {
     }
 };
 
-struct VWStr4158 : public VWStr {
+struct VWStr4158 {
+    Str_000020C4 s;
     u8 pad[0x18];
-    VWStr4158(const u16 *s) {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
-        Assign(s);
+    VWStr4158(const u16 *src) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    ~VWStr4158() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+    operator const VWStr &() const { return s; }
 };
 
 struct Host4158 {
@@ -1209,14 +1210,15 @@ void func_00004980(SuPageCtx *arg0) {
 #if FW_VERSION == 100
 extern u16 D_00020A5C[];
 
-struct VWStr49E4 : public VWStr {
+struct VWStr49E4 {
+    Str_000020C4 s;
     u8 pad[0x18];
-    VWStr49E4(const u16 *s) {
-        buf = (u16 *) &PRX_ZERO;
-        len = 0;
-        Assign(s);
+    VWStr49E4(const u16 *src) {
+        s.buf = (u16 *) &PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    ~VWStr49E4() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+    operator const VWStr &() const { return s; }
 };
 
 struct PhTextV49E4 : public paf::PhText {
@@ -1372,22 +1374,25 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
 }
 
 #if FW_VERSION == 100
-struct VWStr4E58_Big : public VWStr {
+struct VWStr4E58_Big {
+    Str_000020C4 s;
     u8 pad[0x18];
     VWStr4E58_Big() {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
     }
-    ~VWStr4E58_Big() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+    operator const VWStr &() const { return s; }
+    operator VWStr &() { return s; }
 };
 
-struct VWStr4E58 : public VWStr {
-    VWStr4E58(const u16 *s) {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
-        Assign(s);
+struct VWStr4E58 {
+    Str_000020C4 s;
+    VWStr4E58(const u16 *src) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    ~VWStr4E58() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+    operator const VWStr &() const { return s; }
 };
 
 struct Host4E58 {
@@ -1473,8 +1478,8 @@ extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
         if (o->f50 != 0 && o->f50 < lvl) {
             if (info->fA30 != 0) {
                 list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0xC9);
-                func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str, info->fA30);
-                if (str.len != 0) {
+                func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str.s, info->fA30);
+                if (str.s.len != 0) {
                     list->SetTextV(str, 0x100C9);
                 }
                 goto after_text;
@@ -1484,8 +1489,8 @@ extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
         if (info->len114 > 0) {
             list->SetTextV(VWStr4E58(info->str14), 0xC9);
         }
-        func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str, info->fA30);
-        if (str.len != 0) {
+        func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str.s, info->fA30);
+        if (str.s.len != 0) {
             list->SetTextV(str, 0x100C9);
         }
         if (info->lenA1C > 0) {
@@ -1504,7 +1509,7 @@ after_text:
             entry = (const paf::DateTime *)func_00009FB4(o->f28, e->f10);
         }
         if (entry != 0) {
-            func_00010268(entry, scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A98, -1), &str);
+            func_00010268(entry, scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A98, -1), &str.s);
             list->SetTextV(str, 0x400C9);
         } else {
             list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0x400C9);
