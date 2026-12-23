@@ -539,7 +539,7 @@ void func_0001820C(PhImageHolder *o, paf::Image *img) {
     o->img = img;
 }
 
-s32 func_0001A5EC(s32 self, const char **path) {
+s32 PhEntryUser::GetFileSize(const char **path) {
     void *fp = sce_paf_private_fopen(*path, "rb");
     s32 size;
 
@@ -828,9 +828,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B180);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_0001B1E8
-extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path);
-
-extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path) {
+VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
     if (i < 0) {
@@ -1230,7 +1228,7 @@ s32 func_0001DC68(PhotoObj *arg0) {
 
     temp_a1 = (void **)arg0->unk4C;
     ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
+    temp_s0 = ((PhEntryUser *) arg0)->GetFileSize((const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
@@ -1280,7 +1278,7 @@ s32 func_0001C054(PhotoVer103M4 *arg0) {
 
     temp_a1 = (void **)arg0->unk54;
     ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
+    temp_s0 = ((PhEntryUser *) arg0)->GetFileSize((const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
@@ -1409,7 +1407,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E5D8);
 #if FW_VERSION == 103
 /* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
 
-u64 func_0001C9E8(void *self) {
+u64 Class_00024EC8::Method_1C9E8() {
     VAlloc a;
     return 0;
 }
@@ -2391,9 +2389,7 @@ Class_00024FA8::~Class_00024FA8() {
 }
 
 // symbol: func_0001B1E8
-extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path);
-
-extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path) {
+VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
     if (i < 0) {
@@ -2565,8 +2561,8 @@ void func_00019544(s32 arg0, s32 arg1) {
 
 Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
     ((PArr_00018B30 *) &items)->PushBack((s32) new Class_00025068(name2, (s32) this));
-    func_00019BC0(this);
-    func_0001A384((Obj1A384 *)this);
+    ScanDir();
+    SortItems();
 }
 
 
@@ -2660,21 +2656,13 @@ struct Arr1A384 {
     void Clear() { ((Arr_0000970C *)this)->Clear(); }
     void PushBack(const s32 &v) { ((PArr_00018B30 *)this)->PushBack(v); }
 };
-struct Obj1A384 {
-    u8 pad0[0x28];
-    s32 unk28;
-    u8 pad2C[0x10];
-    Arr1A384 arr3C;
-    u8 pad48[4];
-    Arr1A384 arr4C;
-};
-extern "C" void func_0001A384(Obj1A384 *o) {
-    Arr1A384 *a1 = &o->arr3C;
+void Class_00024F70::SortItems() {
+    Arr1A384 *a1 = (Arr1A384 *)&items;
     u32 n1 = (u32)a1->count;
     s32 tmp1[n1];
     if (n1 >= 2) {
         for (u32 i = 0; i < n1; i++) {
-            tmp1[i] = o->arr3C[i];
+            tmp1[i] = (*a1)[i];
         }
         sce_paf_private_qsort(&tmp1[1], n1 - 1, 4, (s32 (*)(const void *, const void *))func_0001A6B8);
         a1->Clear();
@@ -2682,12 +2670,12 @@ extern "C" void func_0001A384(Obj1A384 *o) {
             a1->PushBack(tmp1[i]);
         }
     }
-    Arr1A384 *a2 = &o->arr4C;
+    Arr1A384 *a2 = (Arr1A384 *)&items2;
     u32 n2 = (u32)a2->count;
     if (n2 != 0) {
         s32 tmp2[n2];
         for (u32 i = 0; i < n2; i++) {
-            tmp2[i] = o->arr4C[i];
+            tmp2[i] = (*a2)[i];
         }
         sce_paf_private_qsort(tmp2, n2, 4, (s32 (*)(const void *, const void *))func_0001A738_v100);
         a2->Clear();
@@ -2695,7 +2683,7 @@ extern "C" void func_0001A384(Obj1A384 *o) {
             a2->PushBack(tmp2[i]);
         }
     }
-    o->unk28 = 4;
+    unk28 = 4;
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A384);

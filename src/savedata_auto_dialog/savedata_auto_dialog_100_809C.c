@@ -128,37 +128,38 @@ struct Obj82F8 {
     Sub2C_82F8 *unk2C;
     u8 pad30[0x8];
     paf::PhXmList *unk38;
+    void Method_82F8(s32 mode);
 };
 
 extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, struct SdAuto372C *o);
 extern "C" void func_000085C4(void *);
 
-void func_000082F8(Obj82F8 *self, s32 mode) {
-    paf::PhWidget *root = (paf::PhWidget *) self->unk1C->v24()->PageRoot(D_0001FD5C);
+void Obj82F8::Method_82F8(s32 mode) {
+    paf::PhWidget *root = (paf::PhWidget *) this->unk1C->v24()->PageRoot(D_0001FD5C);
     if (root != NULL) {
-        func_00002EE4(root, (SuPageCtx *) self, 0);
+        func_00002EE4(root, (SuPageCtx *) this, 0);
     }
-    paf::PhXmList *l = self->unk38;
+    paf::PhXmList *l = this->unk38;
     float t = 200.0f;
-    self->unk2C->unk10 = false;
+    this->unk2C->unk10 = false;
     l->SetOtherItemAlpha(0.0f, t, 0.0f);
-    ((paf::PhXmList *)(self->unk38))->BlinkEnd(10.0f);
+    ((paf::PhXmList *)(this->unk38))->BlinkEnd(10.0f);
     if (root != NULL) {
         root->KillTimerCB(0xCA);
-        root->SetInterval(0xCA, 16.0f, func_0000372C, self);
+        root->SetInterval(0xCA, 16.0f, func_0000372C, this);
     }
     switch ((u32) mode) {
     case 4:
-        func_00004D94((s32) self);
+        func_00004D94((s32) this);
         break;
     case 5:
-        ((SuPageCtx *) self)->UpdateSelection();
+        ((SuPageCtx *) this)->UpdateSelection();
         break;
     case 6:
-        func_00004DD8((s32) self);
+        func_00004DD8((s32) this);
         break;
     case 7:
-        func_000086DC((s32) self);
+        func_000086DC((s32) this);
         break;
     }
 }
@@ -815,30 +816,29 @@ s32 func_000095B4(const u16 *p, const u16 *q)
     return 0;
 }
 
-s32 func_00009668(s32 self_, s32 a, s32 b, M2C_UNK c) {
-    SuEntryTable *self = (SuEntryTable *)((void *) self_);
+s32 SuEntryTable::LoadSingleEntry(s32 a, s32 b, s32 c) {
     u8 buf[0x30];
     s32 r;
     r = func_000147F4(a, b, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
-    if (self->entries != 0) {
-        delete[] self->entries;
+    if (entries != 0) {
+        delete[] entries;
     }
-    self->entries = new u8[0x34];
-    if (self->entries == 0) {
+    entries = new u8[0x34];
+    if (entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(self->entries, buf, 0x20);
-    sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
-    self->count = 1;
-    self->curEntry = self->entries;
+    sce_paf_private_memcpy(entries, buf, 0x20);
+    sce_paf_private_memset(entries + 0x20, 0, 0x10);
+    count = 1;
+    curEntry = entries;
     if (func_00009D6C((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00011E08((const char *) buf, self->entries + 0x20);
-    self->ready = 1;
+    func_00011E08((const char *) buf, entries + 0x20);
+    ready = 1;
     return 0;
 }
 
@@ -1059,13 +1059,13 @@ s32 func_00009DE8(s32 a, s32 b) {
     return func_000146CC((s32) path) != 0;
 }
 
-s32 func_00009E24(void *self, s32 x, VStr *out)
+s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 {
     char buf[0x20];
     s32 r;
 
     out->Assign((const char *) &D_0001FDE8);
-    r = func_000147F4((s32) self, x, (s32) buf, 0x20);
+    r = func_000147F4((s32) this, x, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }

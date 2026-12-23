@@ -578,11 +578,15 @@ struct MsvStblBox {
 };
 
 struct Mvex2F36C;
+struct Tfhd3D464;
+struct ChunkInfo3CE2C;
 struct Obj2F36C {
     u8 pad00[8];
     u32 trackCount;
     u8 pad0C[0x78];
     Mvex2F36C *mvex;
+    s32 Method_2F36C();
+    s32 Method_3D464(Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInfo3CE2C *chunks);
 };
 
 extern "C" s32 func_0002F0D4(Obj2F36C *arg0, u32 *arg1, void *arg2) {
@@ -686,22 +690,22 @@ extern "C" void *func_00041908(s32);
 extern "C" s32 func_00033DBC(void *, u32);
 extern "C" s32 func_0004D2A4(void *, s32, u32 *);
 
-extern "C" s32 func_0002F36C(Obj2F36C *self) {
-    if (self == 0) {
+s32 Obj2F36C::Method_2F36C() {
+    if (this == 0) {
         return 0x500F;
     }
     Mvex2F36C *mvex = (Mvex2F36C *) func_00041908(0x218);
-    self->mvex = mvex;
+    this->mvex = mvex;
     if (mvex == 0) {
         return 1;
     }
     mvex->size = 8;
     mvex->type = 0x6D766578;
-    for (u32 i = 0; i < self->trackCount; i++) {
-        Track2F36C *tr = (Track2F36C *) func_00042278((s32) self, i);
+    for (u32 i = 0; i < this->trackCount; i++) {
+        Track2F36C *tr = (Track2F36C *) func_00042278((s32) this, i);
         Trex2F36C *trex = (Trex2F36C *) func_00041908(0x24);
         if (trex == 0) {
-            func_00033DBC(&self->mvex, 0x6D766578);
+            func_00033DBC(&this->mvex, 0x6D766578);
             return 1;
         }
         trex->size = 0x24;
@@ -724,11 +728,11 @@ extern "C" s32 func_0002F36C(Obj2F36C *self) {
         } else {
             trex->f20 = 0;
         }
-        if (self->mvex->trex[i] != 0) {
-            func_00033DBC(&self->mvex->trex[i], 0x74726578);
+        if (this->mvex->trex[i] != 0) {
+            func_00033DBC(&this->mvex->trex[i], 0x74726578);
         }
-        self->mvex->count++;
-        self->mvex->trex[i] = trex;
+        this->mvex->count++;
+        this->mvex->trex[i] = trex;
     }
     return 0;
 }
@@ -864,6 +868,7 @@ struct Mvex2F7CC {
     u32 count;
 };
 
+struct MoofBox;
 struct Obj2F7CC {
     u8 pad00[8];
     u32 trackCount;
@@ -871,6 +876,7 @@ struct Obj2F7CC {
     Mvex2F7CC *mvex;
     u8 pad88[0x68];
     s32 seqNum;
+    s32 Method_2F7CC(s32 *arr, MoofBox **outMoof);
 };
 
 struct MoofBox {
@@ -888,13 +894,13 @@ struct MoofBox {
 extern "C" void *func_00041908(s32);
 extern "C" s32 func_0003CB00(Obj2F7CC *, u32, s32, void **);
 
-extern "C" s32 func_0002F7CC(Obj2F7CC *self, s32 *arr, MoofBox **outMoof) {
+s32 Obj2F7CC::Method_2F7CC(s32 *arr, MoofBox **outMoof) {
     s32 r = 7;
     MoofBox *moof;
-    if (self->mvex == 0) {
+    if (this->mvex == 0) {
         goto done;
     }
-    if (__builtin_expect(self->trackCount != self->mvex->count, 0)) {
+    if (__builtin_expect(this->trackCount != this->mvex->count, 0)) {
         goto done;
     }
     *outMoof = (MoofBox *) func_00041908(0x22C);
@@ -907,11 +913,11 @@ extern "C" s32 func_0002F7CC(Obj2F7CC *self, s32 *arr, MoofBox **outMoof) {
     moof->type = 0x6D6F6F66;
     moof->mfhdSize = 0x10;
     moof->mfhdType = 0x6D666864;
-    moof->seqNum = self->seqNum;
-    for (u32 i = 0; i < self->trackCount; i++) {
+    moof->seqNum = this->seqNum;
+    for (u32 i = 0; i < this->trackCount; i++) {
         if (arr[i] != 0) {
             void *traf;
-            s32 err = func_0003CB00(self, i, arr[i], &traf);
+            s32 err = func_0003CB00(this, i, arr[i], &traf);
             if (err != 0) {
                 func_00033DBC(&moof, 0x6D6F6F66);
                 r = err;
@@ -923,7 +929,7 @@ extern "C" s32 func_0002F7CC(Obj2F7CC *self, s32 *arr, MoofBox **outMoof) {
         }
     }
     func_0003FBA8((N3FBA8 *)moof);
-    moof->parent = self;
+    moof->parent = this;
     r = 0;
 done:
     return r;
@@ -1177,7 +1183,7 @@ s32 func_0004CD8C(void *, u32, u32, u32 *, u32 *, s32);
 s32 func_0003FEF8(O3FEF8 *, M3FEF8 *);
 }
 
-extern "C" s32 func_0003D464(Obj2F36C *self, Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInfo3CE2C *chunks) {
+s32 Obj2F36C::Method_3D464(Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInfo3CE2C *chunks) {
     TrunEnt3D464 ent;
     u8 flagsLo;
     u8 flagsHi;
@@ -1189,7 +1195,7 @@ extern "C" s32 func_0003D464(Obj2F36C *self, Tfhd3D464 *tfhd, u32 trackIdx, u32 
     u32 isSync;
     u32 sampleSync;
 
-    void *stbl = (u8 *)func_00042278((s32)self, trackIdx) + 0x178;
+    void *stbl = (u8 *)func_00042278((s32)this, trackIdx) + 0x178;
     func_0004D224((s32)stbl, &stts_a, &stts_b);
     func_0004D24C((s32)stbl, &stss_a, &stss_b);
     func_0004D278((s32)stbl, &ctts_a, &ctts_b);
@@ -1240,7 +1246,7 @@ extern "C" s32 func_0003D464(Obj2F36C *self, Tfhd3D464 *tfhd, u32 trackIdx, u32 
             }
         }
         if (func_00043614(tfhd->flags, 3) == 0) {
-            if (self->mvex->trex[trackIdx]->f14 != val) {
+            if (this->mvex->trex[trackIdx]->f14 != val) {
                 func_0004362C(&flagsHi, 0, 1);
                 s = last + 1;
             }
@@ -1256,7 +1262,7 @@ extern "C" s32 func_0003D464(Obj2F36C *self, Tfhd3D464 *tfhd, u32 trackIdx, u32 
             }
         }
         if (func_00043614(tfhd->flags, 4) == 0) {
-            if (self->mvex->trex[trackIdx]->f18 != val) {
+            if (this->mvex->trex[trackIdx]->f18 != val) {
                 func_0004362C(&flagsHi, 1, 1);
                 s = last + 1;
             }
@@ -2348,6 +2354,7 @@ struct Obj32474 {
     s32 f00;
     s32 f04;
     u32 count;
+    s32 Method_32474();
 };
 
 struct Sub32474 {
@@ -2356,15 +2363,15 @@ struct Sub32474 {
     void *f284;
 };
 
-extern "C" s32 func_00032474(Obj32474 *self) {
-    for (u32 i = 0; i < self->count; i++) {
-        if (func_00042278((s32) self, i) != 0) {
-            Sub32474 *a = (Sub32474 *) func_00042278((s32) self, i);
-            Sub32474 *b = (Sub32474 *) func_00042278((s32) self, i);
+s32 Obj32474::Method_32474() {
+    for (u32 i = 0; i < this->count; i++) {
+        if (func_00042278((s32) this, i) != 0) {
+            Sub32474 *a = (Sub32474 *) func_00042278((s32) this, i);
+            Sub32474 *b = (Sub32474 *) func_00042278((s32) this, i);
             if (a->f284 != (void *) b->f178) {
-                func_0005D964((O5D964 *) ((Sub32474 *) func_00042278((s32) self, i))->f284);
+                func_0005D964((O5D964 *) ((Sub32474 *) func_00042278((s32) this, i))->f284);
             }
-            ((Sub32474 *) func_00042278((s32) self, i))->f284 = 0;
+            ((Sub32474 *) func_00042278((s32) this, i))->f284 = 0;
         }
     }
     return 0;

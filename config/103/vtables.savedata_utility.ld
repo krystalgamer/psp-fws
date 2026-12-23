@@ -30,3 +30,7 @@ _ZN14Class_000250E05ClearEv = func_00008E40;
 func_0000966C = _ZN14Class_000250E03GetEi;
 _ZN14Class_000252B85ClearEv = func_0000E454;
 _ZN9VStrArray7ReserveEi = func_000160CC;
+func_00006C9C = _ZN15SdPreviewLoader11LoadEntriesEP9SuTable10;
+func_00009A44 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
+func_00016138 = _ZN15SdPreviewLoader12LoadEntries2EP9SuTable10;
+_ZN9SuPageCtx12QueuePreviewEP15SdPreviewLoader = func_00004318;

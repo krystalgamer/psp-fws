@@ -113,14 +113,19 @@ typedef struct NfDomNode {
     s32 unk20;
     s32 unk24;
     s32 unk28;
-    u8 pad2C[0x4C];
+    s32 unk2C;
+    s32 unk30;
+    u8 pad34[0x44];
     s32 unk78;
 } NfDomNode;
 
 typedef struct NfStyleBox {
     u8 pad0[0x14];
     s32 unk14;
-    u8 pad18[0x18];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0xC];
     s32 marginTop;    /* 0x30 */
     s32 marginLeft;   /* 0x34 */
     s32 marginRight;  /* 0x38 */

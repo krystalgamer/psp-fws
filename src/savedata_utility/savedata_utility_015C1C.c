@@ -177,18 +177,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00015FD0);
 #endif
 
 #if FW_VERSION < 250
-s32 func_00016138(SdPreviewLoader *self, SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_00015834((SdSaveEntry *) self->item);
-    name = (VStr *) ((u8 *) self->item + 4);
-    name->Assign((const char *) func_000098BC(t, self->curIndex));
-    func_0000B978((SuStateObj *)(self), 2);
-    w = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
-    func_000126C0(w, self->jobId);
-    func_00012714((struct SdMgr12714 *)self->owner->jobMgr, self->jobId, 2);
+    func_00015834((SdSaveEntry *) item);
+    name = (VStr *) ((u8 *) item + 4);
+    name->Assign((const char *) func_000098BC(t, curIndex));
+    func_0000B978((SuStateObj *)(this), 2);
+    w = owner->jobMgr;
+    jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, this, -1, -1, (M2C_UNK *) func_0000ECD0);
+    func_000126C0(w, jobId);
+    func_00012714((struct SdMgr12714 *)owner->jobMgr, jobId, 2);
     return 1;
 }
 #else

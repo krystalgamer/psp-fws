@@ -42,6 +42,7 @@ struct ObjC5D0 {
     u8 pad54[0xC];
     vec4 pos60;
     s32 m70;
+    void Method_1C5D0();
 };
 struct RcCE9C {
     virtual void v0();
@@ -66,6 +67,7 @@ struct ObjCE9C {
     RcCE9C *texB[13];
     u8 padF0[0x10];
     vec4 pos100;
+    void Method_1CE9C(WidC5D0 *parent);
 };
 struct Wid_1CCA0;
 struct S_1CCA0;
@@ -77,37 +79,37 @@ extern "C" const f32 D_00063E7C;
 
 #define FIND_TYPE_C5D0(field, name, typefn) do { \
     const char *_nm = name; \
-    self->field = (((paf::PhWidget *)self->m14)->FindChild(_nm, 0) != 0 && \
-                   ((WidC5D0 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0))->IsType(typefn()) != 0) \
-                  ? (WidC5D0 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0) : 0; \
+    this->field = (((paf::PhWidget *)this->m14)->FindChild(_nm, 0) != 0 && \
+                   ((WidC5D0 *)((paf::PhWidget *)this->m14)->FindChild(_nm, 0))->IsType(typefn()) != 0) \
+                  ? (WidC5D0 *)((paf::PhWidget *)this->m14)->FindChild(_nm, 0) : 0; \
 } while (0)
 
-extern "C" void func_0001C5D0(ObjC5D0 *self) {
+void ObjC5D0::Method_1C5D0() {
     FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", paf::PhPlane::WidgetType);
     FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
     FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", paf::PhPlane::WidgetType);
-    self->m70 = 0;
-    if (__builtin_expect(self->m28 != 0, 0)) {
-        ((paf::PhHandler *)self->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)self);
-        self->pos40 = ((paf::PhWidget *)self->m28)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
-        self->m28->m1FE = false;
-        self->m28->m1FF = false;
-        ((paf::PhWidget *)self->m28)->UpdateCameras();
+    this->m70 = 0;
+    if (__builtin_expect(this->m28 != 0, 0)) {
+        ((paf::PhHandler *)this->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)this);
+        this->pos40 = ((paf::PhWidget *)this->m28)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m28->m1FE = false;
+        this->m28->m1FF = false;
+        ((paf::PhWidget *)this->m28)->UpdateCameras();
     }
-    if (__builtin_expect(self->m24 != 0, 0)) {
-        self->pos30 = self->m24->getPos320();
-        self->m24->m1FE = false;
-        self->m24->m1FF = false;
-        ((paf::PhWidget *)self->m24)->UpdateCameras();
+    if (__builtin_expect(this->m24 != 0, 0)) {
+        this->pos30 = this->m24->getPos320();
+        this->m24->m1FE = false;
+        this->m24->m1FF = false;
+        ((paf::PhWidget *)this->m24)->UpdateCameras();
     }
-    if (__builtin_expect(self->m50 != 0, 0)) {
-        self->pos60 = ((paf::PhWidget *)self->m50)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
-        self->m50->m1FE = false;
-        self->m50->m1FF = false;
-        ((paf::PhWidget *)self->m50)->UpdateCameras();
+    if (__builtin_expect(this->m50 != 0, 0)) {
+        this->pos60 = ((paf::PhWidget *)this->m50)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m50->m1FE = false;
+        this->m50->m1FF = false;
+        ((paf::PhWidget *)this->m50)->UpdateCameras();
     }
-    func_0001CE9C((ObjCE9C *)self, self->m14);
-    func_0001D61C((struct Obj1D61C *)self, self->m14);
+    func_0001CE9C((ObjCE9C *)this, this->m14);
+    func_0001D61C((struct Obj1D61C *)this, this->m14);
 }
 
 extern const float D_00063E80;
@@ -150,6 +152,7 @@ struct ObjC8A4 {
     u8 pad54[0xC];
     vec4 v60;
     s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
 };
 
 static inline void SetVisOn(paf::PhWidget *w) {
@@ -163,35 +166,35 @@ static inline void SetVisOff(paf::PhWidget *w) {
     w->UpdateCameras();
 }
 
-extern "C" void func_0001C8A4(ObjC8A4 *self, s32 mode, const u16 *text) {
-    if (!self->f10) return;
-    self->f70 = mode;
-    if (self->w24 != 0) {
-        SetVisOff(self->w24);
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
     }
-    if (self->w28 != 0) {
-        { WStrC8A4 s(0); self->w28->SetText(s, 0); }
-        SetVisOn(self->w28);
-        { WStrC8A4 s(text); self->w28->SetText(s, 0); }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
     }
-    if (self->w14 != 0) {
-        self->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
     }
-    if (self->w50 != 0) {
+    if (this->w50 != 0) {
         paf::SurfaceRCPtr<paf::Surface> tex;
         if (mode == 5) {
-            paf::SurfaceRCPtr<paf::Surface> tmp = self->view4->GetTexture("change_screen_mode");
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
             func_0000E7B0((s32)&tex, (s32)tmp.ptr);
         }
         float z = 0.0f;
         if (tex.ptr != 0) {
-            SetVisOn(self->w50);
-            self->w50->SetTex(tex, 0);
-            self->w50->SetPosNow(self->v60 + vec4(-z, z, z, D_00063E88));
-            self->w28->SetPosNow(self->v40 + vec4(self->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
         } else {
-            SetVisOff(self->w50);
-            self->w28->SetPosNow(self->v40);
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
         }
     }
 }
@@ -372,31 +375,31 @@ extern "C" const f32 D_00048144;
 
 struct NamesCE9C { const char *n[13]; };
 
-extern "C" void func_0001CE9C(ObjCE9C *self, WidC5D0 *parent) {
+void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
     WidC5D0 *w = (WidC5D0 *)((paf::PhWidget *)parent)->FindChild(D_00063D9C, 0);
     if (w == 0) return;
     WidC5D0 *btn = (((paf::PhWidget *)w)->FindChild(D_00063DB4, 0) != 0 &&
                     ((WidC5D0 *)((paf::PhWidget *)w)->FindChild(D_00063DB4, 0))->IsType((void *)paf::PhButton::WidgetType()) != 0)
                    ? (WidC5D0 *)((paf::PhWidget *)w)->FindChild(D_00063DB4, 0) : 0;
-    self->m74 = btn;
+    this->m74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
         btn->flags &= 0xFFFF000F;
-        self->pos100 = ((paf::PhWidget *)btn)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
+        this->pos100 = ((paf::PhWidget *)btn)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
     }
-    func_0001D38C((void *)self);
+    func_0001D38C((void *)this);
     ((paf::PhWidget *)w->parent)->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
-    if (self->view == 0) return;
+    if (this->view == 0) return;
     for (int i = 0; i < 13; i++) {
         {
-            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)self->view)->GetTexture(names.n[i]);
-            func_0000E7B0((s32)&self->texA[i], (s32)t.ptr);
+            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)this->view)->GetTexture(names.n[i]);
+            func_0000E7B0((s32)&this->texA[i], (s32)t.ptr);
         }
         char buf[32];
         sce_paf_private_sprintf(buf, D_00063DC8, names.n[i]);
         {
-            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)self->view)->GetTexture(buf);
-            func_0000E7B0((s32)&self->texB[i], (s32)t.ptr);
+            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)this->view)->GetTexture(buf);
+            func_0000E7B0((s32)&this->texB[i], (s32)t.ptr);
         }
     }
 }

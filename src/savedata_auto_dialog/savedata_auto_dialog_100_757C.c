@@ -158,7 +158,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
                 func_00007824((SuStateObj *)(ctx), 1);
                 func_00009338((SuEntryTable *)o->unk28, item->unk10);
                 func_00005438(o, item);
-                func_0000C088(w50, (s32) o, cur->unk1C->unk4, cur->unk10);
+                ((SdPreviewLoader *) w50)->CalcDirSize((s32) o, (s32) cur->unk1C->unk4, cur->unk10);
             }
             return sret;
         }

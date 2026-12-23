@@ -21,6 +21,7 @@ struct Obj4C958 {
     s32 unk24;
     void *unk28;
     void *unk2C;
+    s32 Method_4C958(s32 a1, s32 *err);
 };
 
 extern "C" {
@@ -29,12 +30,12 @@ s32 func_0004D020(s32, s32, s32, s32, s32);
 s32 func_00041B78(s32, s32);
 }
 
-extern "C" s32 func_0004C958(Obj4C958 *self, s32 a1, s32 *err) {
-    if (self->unk28 == 0 || self->unk2C == 0) {
+s32 Obj4C958::Method_4C958(s32 a1, s32 *err) {
+    if (this->unk28 == 0 || this->unk2C == 0) {
         *err = -1;
         return 0;
     }
-    s32 st = self->state4;
+    s32 st = this->state4;
     if (st == 1) {
         *err = 0x1000;
         return 1;
@@ -43,10 +44,10 @@ extern "C" s32 func_0004C958(Obj4C958 *self, s32 a1, s32 *err) {
         *err = 0x1008;
         return 0;
     }
-    if (func_0004BD18((s32) self->unk2C) == 0) {
+    if (func_0004BD18((s32) this->unk2C) == 0) {
         return 0;
     }
-    s32 *p = (s32 *) func_0004BD08((s32) self->unk2C);
+    s32 *p = (s32 *) func_0004BD08((s32) this->unk2C);
     s32 pos = *p + 4;
     u8 i = 0;
     do {
@@ -54,21 +55,21 @@ extern "C" s32 func_0004C958(Obj4C958 *self, s32 a1, s32 *err) {
             *err = 0x1006;
             return 0;
         }
-        s32 r = func_0004D020((s32) self->unk28, pos, 0x10, 0, (s32) err);
+        s32 r = func_0004D020((s32) this->unk28, pos, 0x10, 0, (s32) err);
         if (r == 0) {
             break;
         }
-        if (func_00041B78((s32) self->unk8, r) != 0) {
-            self->state4 = 1;
+        if (func_00041B78((s32) this->unk8, r) != 0) {
+            this->state4 = 1;
             *err = 0x1000;
-            self->pos1C = pos;
+            this->pos1C = pos;
             return 1;
         }
         i++;
         pos++;
     } while (i != 0xFF);
     s32 e = *err;
-    self->state4 = 0;
+    this->state4 = 0;
     if (e == 0x1007) {
         *err = 0x1008;
     }
@@ -98,7 +99,7 @@ extern "C" s32 func_0004CA9C(Obj4CA9C *o, s32 a1, s32 *outErr) {
         *outErr = 0x1008;
         return 0;
     }
-    if (func_0004C958((Obj4C958 *)o, a1, outErr) == 0) {
+    if (((Obj4C958 *)o)->Method_4C958(a1, outErr) == 0) {
         return 0;
     }
     if (((o->flagF >> 2) & 1) == 0) {
@@ -146,7 +147,7 @@ extern "C" s32 func_0004CBB4(Obj4CBB4 *o, s32 a1, s32 *outErr) {
         *outErr = 0x1000;
         return 1;
     }
-    if (func_0004C958((Obj4C958 *)o, a1, outErr) == 0) {
+    if (((Obj4C958 *)o)->Method_4C958(a1, outErr) == 0) {
         return 0;
     }
     s32 off = o->f1C + 0x8D;

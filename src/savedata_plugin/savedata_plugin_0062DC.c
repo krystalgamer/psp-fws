@@ -63,23 +63,23 @@ s32 func_00006608(s32 arg0) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000B124(void *self, s32 a, s32 b);
-s32 func_00006614(SuPageCtx *self, s32 job) {
+s32 SuPageCtx::HandleJob(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
     void *r;
-    if (self == NULL) {
+    if (this == NULL) {
         return -1;
     }
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
     idx = -1;
-    l = (Class_000227B8Ex *)self->pageMgr;
-    if (self->list->itemCount != 0) {
-        idx = self->list->curIndex;
+    l = (Class_000227B8Ex *)this->pageMgr;
+    if (this->list->itemCount != 0) {
+        idx = this->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    return func_0000B124(((SuListItem *)(r))->entry, (s32)self->unk58, 0x800000);
+    return func_0000B124(((SuListItem *)(r))->entry, (s32)this->unk58, 0x800000);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
@@ -194,20 +194,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
 
 #if FW_VERSION == 100
-s32 func_00007CB4(SuPageCtx *self, s32 job) {
+s32 SuPageCtx::HandleJob7CB4(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
     void *r;
-    if (self == NULL) {
+    if (this == NULL) {
         return -1;
     }
     if (Job_isCanceled(job) != 0) {
         return 0;
     }
     idx = -1;
-    l = (Class_000227B8Ex *)self->pageMgr;
-    if (self->list->itemCount != 0) {
-        idx = self->list->curIndex;
+    l = (Class_000227B8Ex *)this->pageMgr;
+    if (this->list->itemCount != 0) {
+        idx = this->list->curIndex;
     }
     r = func_00012CB4(l, idx);
     return func_00009680((SdSaveParam *)(((SuListItem *)(r))->entry));
@@ -306,6 +306,7 @@ struct Obj6B8C {
     Sub24_6B8C *f24;
     u8 pad28[0x10];
     Sub38_6B8C *f38;
+    s32 Method_6B8C(s32 job);
 };
 
 struct Ent6B8C {
@@ -320,17 +321,18 @@ struct Wrap6B8C {
 
 extern "C" void func_0001130C(void *, const char *);
 
-extern "C" s32 func_00006B8C(Obj6B8C *self, s32 job) {
-    if (self == 0) {
+extern "C" s32 func_00006B8C(Obj6B8C *, s32);
+s32 Obj6B8C::Method_6B8C(s32 job) {
+    if (this == 0) {
         return -1;
     }
-    Class_000227B8Ex *l = (Class_000227B8Ex *) self->f20;
+    Class_000227B8Ex *l = (Class_000227B8Ex *) this->f20;
     s32 idx = -1;
-    if (self->f38->f330 != 0) {
-        idx = self->f38->f33C;
+    if (this->f38->f330 != 0) {
+        idx = this->f38->f33C;
     }
     Ent6B8C *e = ((Wrap6B8C *) func_00012CB4(l, idx))->f1C;
-    if ((self->f24->f1C & 1) != 0) {
+    if ((this->f24->f1C & 1) != 0) {
         return 0x80105005;
     }
     if (Job_isCanceled(job)) {
@@ -348,7 +350,7 @@ extern "C" s32 func_00006B8C(Obj6B8C *self, s32 job) {
         if (func_0000AA28((void *) e->f04) != 0) {
             return 0x80102102;
         }
-        if (func_00009B04((SuStateObj *)(self->f24), self->f20->f50->f18) == 0) {
+        if (func_00009B04((SuStateObj *)(this->f24), this->f20->f50->f18) == 0) {
             return 0x80105002;
         }
     }
@@ -358,23 +360,23 @@ extern "C" s32 func_00006B8C(Obj6B8C *self, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B8C);
 #endif
 
-extern "C" s32 func_00006CD4(SuPageCtx *self, s32 job) {
+s32 SuPageCtx::HandleJob6CD4(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
     void *r;
-    if (self == NULL) {
+    if (this == NULL) {
         return -1;
     }
     if (Job_isCanceled(job) != 0) {
         return 0;
     }
-    if (((SpPageFlags *)self->unk24)->unk1C & 1) {
+    if (((SpPageFlags *)this->unk24)->unk1C & 1) {
         return 0x80105005;
     }
     idx = -1;
-    l = (Class_000227B8Ex *)self->pageMgr;
-    if (self->list->itemCount != 0) {
-        idx = self->list->curIndex;
+    l = (Class_000227B8Ex *)this->pageMgr;
+    if (this->list->itemCount != 0) {
+        idx = this->list->curIndex;
     }
     r = func_00012CB4(l, idx);
     return func_000096D8((SdSaveParam *)(((SuListItem *)(r))->entry));

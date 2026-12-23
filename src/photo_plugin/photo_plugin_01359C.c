@@ -1016,6 +1016,7 @@ struct Self13D8C {
     u8 pad[0x1C];
     s32 unk1C;
     void UpdateClock(Item13D8C *prev, Item13D8C *cur);
+    void SetDateTime(Quad q, s32 dir);
 };
 
 void Self13D8C::UpdateClock(Item13D8C *prev, Item13D8C *cur) {
@@ -1299,7 +1300,7 @@ extern char D_00031034[];
 extern char D_00030F6C[];
 extern s32 D_000256E8;
 }
-extern "C" void func_00024004(void *self, Quad q, s32 dir) {
+void Self13D8C::SetDateTime(Quad q, s32 dir) {
     u16 *dt = (u16 *)&q;
     paf::PhSpin *sYear = (paf::PhSpin *)func_00024B1C(D_00030FC8);
     paf::PhSpin *sMonth = (paf::PhSpin *)func_00024B1C(D_00030FE4);
@@ -1330,7 +1331,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024004);
 
 void func_00024208(void *ret, Quad a, Quad b) {
 #if FW_VERSION == 100
-    func_00024004(ret, b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
+    ((Self13D8C *)ret)->SetDateTime(b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
 #else
     func_00024004(ret, &b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
 #endif

@@ -263,6 +263,7 @@ struct Self5354C {
     u8 pad58[0xD4];
     u8 queue[0x28]; /* 0x12C */
     s32 unk154;
+    void Method_5354C(s32 cmd);
 };
 extern "C" {
 extern u16 D_00061CCC;
@@ -271,34 +272,34 @@ extern u16 D_00061CD0;
 extern u16 D_00061CD2;
 void func_00052430(void *, void *);
 }
-extern "C" void func_0005354C(Self5354C *self, s32 cmd) {
+void Self5354C::Method_5354C(s32 cmd) {
     switch (cmd) {
     case 0x10001: {
         u16 mask = 0;
-        self->unk8->v20(self->unk40);
-        self->unk8->v2C(self->unk54);
-        self->unk8->v30(self->unk4C);
-        self->unk8->v34(self->unk50);
-        if (self->unk54 > 0) {
-            self->unk154 = (self->unk4C > 0) ? self->unk4C : 0;
-        } else if (self->unk54 < 0) {
-            if (self->unk50 >= 0) {
-                self->unk154 = self->unk50;
+        this->unk8->v20(this->unk40);
+        this->unk8->v2C(this->unk54);
+        this->unk8->v30(this->unk4C);
+        this->unk8->v34(this->unk50);
+        if (this->unk54 > 0) {
+            this->unk154 = (this->unk4C > 0) ? this->unk4C : 0;
+        } else if (this->unk54 < 0) {
+            if (this->unk50 >= 0) {
+                this->unk154 = this->unk50;
             } else {
-                self->unk154 = self->unk8->v38();
+                this->unk154 = this->unk8->v38();
             }
         }
         s32 tmp = 0;
-        if (self->unk10 != 0) {
-            s32 p = self->unk8->v28(&tmp);
-            self->unk10->v28(p, tmp);
+        if (this->unk10 != 0) {
+            s32 p = this->unk8->v28(&tmp);
+            this->unk10->v28(p, tmp);
         }
-        s32 r1 = self->unk8->bv10();
+        s32 r1 = this->unk8->bv10();
         s32 r2 = 0;
-        if (self->unk10 != 0) {
-            r2 = self->unk10->bv10();
+        if (this->unk10 != 0) {
+            r2 = this->unk10->bv10();
         }
-        s32 r3 = self->unk18->v10();
+        s32 r3 = this->unk18->v10();
         if (r1 == 0) {
             mask = D_00061CCE;
         }
@@ -310,14 +311,14 @@ extern "C" void func_0005354C(Self5354C *self, s32 cmd) {
         }
         if ((D_00061CCC & mask) == 0) {
             if (D_00061CD2 == (D_00061CD2 & mask)) {
-                self->unk18->v14();
+                this->unk18->v14();
             }
-            if (self->unk1C != 0) {
-                self->unk1C->v14(r1);
+            if (this->unk1C != 0) {
+                this->unk1C->v14(r1);
             }
         } else {
             if (D_00061CCC != (D_00061CCC & mask)) {
-                func_0002DC5C((volatile s32 *) &self->lock);
+                func_0002DC5C((volatile s32 *) &this->lock);
                 Msg5354C msg;
                 msg.unk0 = -1;
                 if (r1 != 0) {
@@ -330,38 +331,38 @@ extern "C" void func_0005354C(Self5354C *self, s32 cmd) {
                     msg.unk4 = r3;
                     msg.unk8 = 3;
                 }
-                msg.unkA = self->unk38;
-                func_00052430(self->queue, &msg);
-                func_0002DC98((s32) &self->lock);
+                msg.unkA = this->unk38;
+                func_00052430(this->queue, &msg);
+                func_0002DC98((s32) &this->lock);
             }
-            self->state = 0x110;
+            this->state = 0x110;
         }
         break;
     }
     case 0x10002:
-        if (self->unkC != 0) {
-            self->unkC->v14();
+        if (this->unkC != 0) {
+            this->unkC->v14();
         }
-        if (self->unk14 != 0) {
-            self->unk14->v20();
+        if (this->unk14 != 0) {
+            this->unk14->v20();
         }
-        if (self->unk1C != 0) {
-            self->unk1C->v18(0);
+        if (this->unk1C != 0) {
+            this->unk1C->v18(0);
         }
         break;
     case 0x10003:
-        if (self->unk1C != 0) {
-            self->unk1C->v1C(0x21);
+        if (this->unk1C != 0) {
+            this->unk1C->v1C(0x21);
         }
         break;
     case 0x10004:
-        if (self->unk1C != 0) {
-            self->unk1C->v20(0x21);
+        if (this->unk1C != 0) {
+            this->unk1C->v20(0x21);
         }
         break;
     case 0x10005:
-        if (self->unk1C != 0) {
-            self->unk1C->v24(-1, 0x21);
+        if (this->unk1C != 0) {
+            this->unk1C->v24(-1, 0x21);
         }
         break;
     }
@@ -450,69 +451,70 @@ struct Self538AC {
     u8 pad24[0x34];
     s32 unk58;
     s32 unk5C;
+    void Method_538AC(s32 cmd);
 };
-extern "C" void func_000538AC(Self538AC *self, s32 cmd) {
+void Self538AC::Method_538AC(s32 cmd) {
     switch (cmd) {
     case 0x10001:
-        if (self->unk1C != 0) {
-            self->unk1C->v14(0x21);
+        if (this->unk1C != 0) {
+            this->unk1C->v14(0x21);
         }
         break;
     case 0x10002:
-        self->unk18->v14();
-        if (self->unk10 != 0) {
-            self->unk10->bv14();
+        this->unk18->v14();
+        if (this->unk10 != 0) {
+            this->unk10->bv14();
         }
-        self->unk8->bv14();
-        self->state = 0x220;
+        this->unk8->bv14();
+        this->state = 0x220;
         break;
     case 0x10003: {
-        s32 r = self->unk8->v24(self->unk5C);
-        if (self->unk1C != 0) {
-            self->unk1C->v1C(r);
+        s32 r = this->unk8->v24(this->unk5C);
+        if (this->unk1C != 0) {
+            this->unk1C->v1C(r);
         }
         break;
     }
     case 0x10004:
-        if (self->unk8->v40() * self->unk58 < 0) {
-            self->unk18->v14();
-            if (self->unk10 != 0) {
-                self->unk10->bv14();
+        if (this->unk8->v40() * this->unk58 < 0) {
+            this->unk18->v14();
+            if (this->unk10 != 0) {
+                this->unk10->bv14();
             }
-            self->unk8->bv14();
-            self->state = 0x41;
+            this->unk8->bv14();
+            this->state = 0x41;
         } else {
-            self->unk8->v2C(self->unk58);
-            if (self->unk1C != 0) {
-                self->unk1C->v20(0);
+            this->unk8->v2C(this->unk58);
+            if (this->unk1C != 0) {
+                this->unk1C->v20(0);
             }
         }
         break;
     case 0x10005:
-        if (self->unk1C != 0) {
-            s32 v = self->unk14->v1C();
+        if (this->unk1C != 0) {
+            s32 v = this->unk14->v1C();
             if (v < 0) {
-                s32 dir = self->unk8->v40();
+                s32 dir = this->unk8->v40();
                 if (dir > 0) {
-                    v = self->unk8->v44();
+                    v = this->unk8->v44();
                     if (v < 0) {
                         v = 0;
                     }
                 } else if (dir < 0) {
-                    v = self->unk8->v48();
+                    v = this->unk8->v48();
                     if (v < 0) {
-                        v = self->unk8->v38();
+                        v = this->unk8->v38();
                         if (v < 0) {
-                            self->unk1C->v24(-1, -1);
+                            this->unk1C->v24(-1, -1);
                             break;
                         }
                     }
                 } else {
-                    self->unk1C->v24(-1, -1);
+                    this->unk1C->v24(-1, -1);
                     break;
                 }
             }
-            self->unk1C->v24(v, 0);
+            this->unk1C->v24(v, 0);
         }
         break;
     }
@@ -554,29 +556,30 @@ struct Obj53B24 {
     s32 f20;
     u8 pad24[0x38];
     s32 f5C;
+    void Method_53B24(s32 cmd);
 };
-extern "C" void func_00053B24(Obj53B24 *self, s32 cmd) {
+void Obj53B24::Method_53B24(s32 cmd) {
     switch (cmd) {
         case 0x10001:
-            if (self->f1C != 0) {
-                self->f1C->v5(0x21);
+            if (this->f1C != 0) {
+                this->f1C->v5(0x21);
             }
             break;
         case 0x10002:
-            self->f20 = 0x220;
+            this->f20 = 0x220;
             break;
         case 0x10003:
-            self->f08->v9(self->f5C);
-            if (self->f1C != 0) {
-                self->f1C->v7(0);
+            this->f08->v9(this->f5C);
+            if (this->f1C != 0) {
+                this->f1C->v7(0);
             }
             break;
         case 0x10004:
-            self->f20 = 0x240;
+            this->f20 = 0x240;
             break;
         case 0x10005:
-            if (self->f1C != 0) {
-                self->f1C->v9(-1, 0x21);
+            if (this->f1C != 0) {
+                this->f1C->v9(-1, 0x21);
             }
             break;
     }
@@ -657,116 +660,117 @@ struct Obj53CB8 {
     volatile u16 flags38;
     u8 pad3A[0xF2];
     s32 q12C;
+    void Method_53CB8(u32 type, Iface53CB8 *src, s32 param);
 };
 
-extern "C" void func_00053CB8(Obj53CB8 *self, u32 type, Iface53CB8 *src, s32 param) {
+void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
     if (type == 5) {
         return;
     }
-    func_0002DC5C(&self->lock28);
+    func_0002DC5C(&this->lock28);
     s32 needNotify = 0;
     u16 id = 0;
     Msg53CB8 msg;
     switch (type) {
     case 1:
-        if (src == (Iface53CB8 *)self->p08) {
-            self->flags38 |= D_00061CBC;
+        if (src == (Iface53CB8 *)this->p08) {
+            this->flags38 |= D_00061CBC;
             id = 1;
-        } else if (src == (Iface53CB8 *)self->p10) {
-            self->flags38 |= D_00061CBE;
+        } else if (src == (Iface53CB8 *)this->p10) {
+            this->flags38 |= D_00061CBE;
             id = 2;
-        } else if (src == (Iface53CB8 *)self->p18) {
-            self->flags38 |= D_00061CC0;
+        } else if (src == (Iface53CB8 *)this->p18) {
+            this->flags38 |= D_00061CC0;
             id = 3;
         }
-        if (D_00061CC8 == (D_00061CC8 & self->flags38)) {
+        if (D_00061CC8 == (D_00061CC8 & this->flags38)) {
             msg.type = 0x20001;
             msg.param = param;
-            msg.flags = self->flags38;
+            msg.flags = this->flags38;
             msg.id = id;
-            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&this->q12C, msg);
             needNotify = 1;
         }
         break;
     case 2:
-        if (src == (Iface53CB8 *)self->p08) {
-            self->flags38 &= ~D_00061CBC;
-            self->flags38 &= ~D_00061CC2;
+        if (src == (Iface53CB8 *)this->p08) {
+            this->flags38 &= ~D_00061CBC;
+            this->flags38 &= ~D_00061CC2;
             id = 1;
-        } else if (src == (Iface53CB8 *)self->p10) {
-            self->flags38 &= ~D_00061CBE;
-            self->flags38 &= ~D_00061CC4;
+        } else if (src == (Iface53CB8 *)this->p10) {
+            this->flags38 &= ~D_00061CBE;
+            this->flags38 &= ~D_00061CC4;
             id = 2;
-        } else if (src == (Iface53CB8 *)self->p18) {
-            self->flags38 &= ~D_00061CC0;
-            self->flags38 &= ~D_00061CC6;
+        } else if (src == (Iface53CB8 *)this->p18) {
+            this->flags38 &= ~D_00061CC0;
+            this->flags38 &= ~D_00061CC6;
             id = 3;
         }
-        if ((D_00061CC8 & self->flags38) == 0) {
+        if ((D_00061CC8 & this->flags38) == 0) {
             msg.type = 0x20002;
             msg.param = param;
-            msg.flags = self->flags38;
+            msg.flags = this->flags38;
             msg.id = id;
-            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&this->q12C, msg);
             needNotify = 1;
         }
         break;
     case 3:
-        if (src == (Iface53CB8 *)self->p08) {
-            self->flags38 |= D_00061CC2;
+        if (src == (Iface53CB8 *)this->p08) {
+            this->flags38 |= D_00061CC2;
             id = 1;
             msg.type = 0x20005;
-            msg.flags = self->flags38;
+            msg.flags = this->flags38;
             msg.param = param;
             msg.id = id;
             needNotify = 1;
-            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
-        } else if (src == (Iface53CB8 *)self->p10) {
-            self->flags38 |= D_00061CC4;
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&this->q12C, msg);
+        } else if (src == (Iface53CB8 *)this->p10) {
+            this->flags38 |= D_00061CC4;
             id = 2;
-        } else if (src == (Iface53CB8 *)self->p18) {
-            self->flags38 |= D_00061CC6;
+        } else if (src == (Iface53CB8 *)this->p18) {
+            this->flags38 |= D_00061CC6;
             id = 3;
         }
-        if (D_00061CCA == (D_00061CCA & self->flags38)) {
+        if (D_00061CCA == (D_00061CCA & this->flags38)) {
             msg.type = 0x20003;
             msg.param = param;
-            msg.flags = self->flags38;
+            msg.flags = this->flags38;
             msg.id = id;
             needNotify = 1;
-            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&this->q12C, msg);
         }
         break;
     case 4:
-        if (src == (Iface53CB8 *)self->p08) {
-            self->flags38 &= ~D_00061CC2;
-        } else if (src == (Iface53CB8 *)self->p10) {
-            self->flags38 &= ~D_00061CC4;
-        } else if (src == (Iface53CB8 *)self->p18) {
-            self->flags38 &= ~D_00061CC6;
+        if (src == (Iface53CB8 *)this->p08) {
+            this->flags38 &= ~D_00061CC2;
+        } else if (src == (Iface53CB8 *)this->p10) {
+            this->flags38 &= ~D_00061CC4;
+        } else if (src == (Iface53CB8 *)this->p18) {
+            this->flags38 &= ~D_00061CC6;
         }
-        (void)self->flags38;
+        (void)this->flags38;
         break;
     case 0xFFFFFFFFU:
-        if (src == (Iface53CB8 *)self->p08) {
+        if (src == (Iface53CB8 *)this->p08) {
             id = 1;
-        } else if (src == (Iface53CB8 *)self->p10) {
+        } else if (src == (Iface53CB8 *)this->p10) {
             id = 2;
-        } else if (src == (Iface53CB8 *)self->p18) {
+        } else if (src == (Iface53CB8 *)this->p18) {
             id = 3;
         }
         msg.type = -1;
         msg.param = param;
-        msg.flags = self->flags38;
+        msg.flags = this->flags38;
         msg.id = id;
         needNotify = 1;
-        ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+        ((s32 (*)(void *, Msg53CB8))func_00052430)(&this->q12C, msg);
         break;
     }
     if (needNotify) {
-        func_0002DA7C(&self->ev30, 2);
+        func_0002DA7C(&this->ev30, 2);
     }
-    func_0002DC98((s32)&self->lock28);
+    func_0002DC98((s32)&this->lock28);
 }
 
 extern "C" void func_00054154(void) {
@@ -818,8 +822,9 @@ struct Self54160 {
     long state;
     u8 pad24[0x13C - 0x24];
     s32 unk13C;
+    void Method_54160(const Ev54160 *ev_);
 };
-extern "C" void func_00054160(Self54160 *self, const Ev54160 *ev_) {
+void Self54160::Method_54160(const Ev54160 *ev_) {
     Ev54160 ev = *ev_;
     switch (ev.type) {
     case 0x20001:
@@ -828,28 +833,28 @@ extern "C" void func_00054160(Self54160 *self, const Ev54160 *ev_) {
     case 0x20006:
         break;
     case 0x20003:
-        if (self->unkC != 0 && self->unkC->v18() != 0) {
+        if (this->unkC != 0 && this->unkC->v18() != 0) {
             return;
         }
-        self->state = 0x200;
-        if (self->unk10 != 0) {
-            self->unk10->Stop();
+        this->state = 0x200;
+        if (this->unk10 != 0) {
+            this->unk10->Stop();
         }
-        self->unk8->Stop();
+        this->unk8->Stop();
         break;
     case 0x20005:
-        if (self->unk1C != 0) {
-            self->unk1C->v8();
+        if (this->unk1C != 0) {
+            this->unk1C->v8();
         }
         break;
     case 0xFFFFFFFFU:
-        self->unk18->v14();
-        if (self->unk10 != 0) {
-            self->unk10->Stop();
+        this->unk18->v14();
+        if (this->unk10 != 0) {
+            this->unk10->Stop();
         }
-        self->unk8->Stop();
-        self->unk13C = ev.param;
-        self->state = 0x1200;
+        this->unk8->Stop();
+        this->unk13C = ev.param;
+        this->state = 0x1200;
         break;
     }
 }
@@ -905,8 +910,9 @@ struct Self542D4 {
     s32 unk13C;
     u8 pad140[0x14];
     s32 unk154;
+    void Method_542D4(Msg542D4 msg);
 };
-extern "C" void func_000542D4(Self542D4 *self, Msg542D4 msg) {
+void Self542D4::Method_542D4(Msg542D4 msg) {
     switch (msg.type) {
     case 0x20001:
     case 0x20003:
@@ -915,51 +921,51 @@ extern "C" void func_000542D4(Self542D4 *self, Msg542D4 msg) {
     case 0x20006:
         break;
     case 0x20002: {
-        s32 pos = self->unk14->v1C();
+        s32 pos = this->unk14->v1C();
         if (pos < 0) {
-            pos = self->unk154;
+            pos = this->unk154;
         }
-        if (self->unk1C != 0) {
-            switch (self->state20) {
+        if (this->unk1C != 0) {
+            switch (this->state20) {
             case 0x200:
-                self->unk1C->vC(pos, 0);
+                this->unk1C->vC(pos, 0);
                 break;
             case 0x220:
-                if (self->unkC != 0) {
-                    self->unkC->v14();
+                if (this->unkC != 0) {
+                    this->unkC->v14();
                 }
-                if (self->unk14 != 0) {
-                    self->unk14->v20();
+                if (this->unk14 != 0) {
+                    this->unk14->v20();
                 }
-                self->unk1C->vC(pos, 0);
-                self->unk1C->v18(0);
+                this->unk1C->vC(pos, 0);
+                this->unk1C->v18(0);
                 break;
             case 0x240:
-                if (self->unkC != 0) {
-                    self->unkC->v14();
+                if (this->unkC != 0) {
+                    this->unkC->v14();
                 }
-                if (self->unk14 != 0) {
-                    self->unk14->v20();
+                if (this->unk14 != 0) {
+                    this->unk14->v20();
                 }
-                self->unk1C->vC(pos, 0);
-                self->unk1C->v20(0x21);
+                this->unk1C->vC(pos, 0);
+                this->unk1C->v20(0x21);
                 break;
             }
         }
-        self->state20 = 1;
+        this->state20 = 1;
         break;
     }
     case 0xFFFFFFFFU:
-        self->unk13C = msg.arg4;
-        switch (self->state20) {
+        this->unk13C = msg.arg4;
+        switch (this->state20) {
         case 0x200:
-            self->state20 = 0x1200;
+            this->state20 = 0x1200;
             break;
         case 0x220:
-            self->state20 = 0x1210;
+            this->state20 = 0x1210;
             break;
         case 0x240:
-            self->state20 = 0x1240;
+            this->state20 = 0x1240;
             break;
         }
         break;
@@ -981,14 +987,15 @@ struct Self54508 {
     long state20;
     u8 pad24[0x118];
     s32 unk13C;
+    void Method_54508(Msg542D4 msg);
 };
 
-extern "C" void func_00054508(Self54508 *self, Msg542D4 msg) {
+void Self54508::Method_54508(Msg542D4 msg) {
     switch (msg.type) {
     case 0x20001:
-        self->state20 = 2;
-        if (self->unk1C != 0) {
-            self->unk1C->v14(0);
+        this->state20 = 2;
+        if (this->unk1C != 0) {
+            this->unk1C->v14(0);
         }
         break;
     case 0x20002:
@@ -998,13 +1005,13 @@ extern "C" void func_00054508(Self54508 *self, Msg542D4 msg) {
     case 0x20006:
         break;
     case 0xFFFFFFFFU:
-        self->unk18->v14();
-        if (self->unk10 != 0) {
-            self->unk10->Stop();
+        this->unk18->v14();
+        if (this->unk10 != 0) {
+            this->unk10->Stop();
         }
-        self->unk8->Stop();
-        self->unk13C = msg.arg4;
-        self->state20 = 0x1210;
+        this->unk8->Stop();
+        this->unk13C = msg.arg4;
+        this->state20 = 0x1210;
         break;
     }
 }
@@ -1072,33 +1079,35 @@ struct Self54600 {
     s32 unk13C;
     u8 pad140[0x14];
     s32 unk154;
+    void Method_54600(Msg542D4 msg);
+    void Method_54960(Msg542D4 msg);
 };
-extern "C" void func_00054600(Self54600 *self, Msg542D4 msg) {
+void Self54600::Method_54600(Msg542D4 msg) {
     switch (msg.type) {
     case 0x20001:
-        if (self->state20 == 0x42) {
-            self->state20 = 2;
-            if (self->unk1C != 0) {
-                self->unk1C->v20(0);
+        if (this->state20 == 0x42) {
+            this->state20 = 2;
+            if (this->unk1C != 0) {
+                this->unk1C->v20(0);
             }
         }
         break;
     case 0x20002:
-        if (self->state20 == 0x41) {
+        if (this->state20 == 0x41) {
             u16 mask = 0;
-            if (self->unkC != 0) {
-                self->unkC->v14();
+            if (this->unkC != 0) {
+                this->unkC->v14();
             }
-            if (self->unk14 != 0) {
-                self->unk14->v20();
+            if (this->unk14 != 0) {
+                this->unk14->v20();
             }
-            self->unk8->bv2C(self->unk58);
+            this->unk8->bv2C(this->unk58);
             s32 r10 = 0;
-            s32 r18 = self->unk18->v10();
-            if (self->unk10 != 0) {
-                r10 = self->unk10->v10();
+            s32 r18 = this->unk18->v10();
+            if (this->unk10 != 0) {
+                r10 = this->unk10->v10();
             }
-            s32 r8 = self->unk8->v10();
+            s32 r8 = this->unk8->v10();
             if (r8 == 0) {
                 mask = D_00061CD2;
             }
@@ -1110,20 +1119,20 @@ extern "C" void func_00054600(Self54600 *self, Msg542D4 msg) {
             }
             if ((D_00061CCC & mask) == 0) {
                 if (D_00061CD2 == (D_00061CD2 & mask)) {
-                    self->unk18->v14();
+                    this->unk18->v14();
                 }
-                if (self->unk1C != 0) {
-                    s32 x = self->unk14->v1C();
+                if (this->unk1C != 0) {
+                    s32 x = this->unk14->v1C();
                     if (x < 0) {
-                        x = self->unk154;
+                        x = this->unk154;
                     }
-                    self->unk1C->vC(x, r18);
-                    self->unk1C->v20(r18);
+                    this->unk1C->vC(x, r18);
+                    this->unk1C->v20(r18);
                 }
-                self->state20 = 1;
+                this->state20 = 1;
             } else {
                 if (D_00061CCC != (D_00061CCC & mask)) {
-                    func_0002DC5C((volatile s32 *)&self->unk28);
+                    func_0002DC5C((volatile s32 *)&this->unk28);
                     Ev54600 ev;
                     ev.a = -1;
                     if (r8 != 0) {
@@ -1136,17 +1145,17 @@ extern "C" void func_00054600(Self54600 *self, Msg542D4 msg) {
                         ev.b = r18;
                         ev.c = 1;
                     }
-                    ev.d = self->unk38;
-                    func_00052430(&self->unk12C, &ev);
-                    func_0002DC98((s32)&self->unk28);
+                    ev.d = this->unk38;
+                    func_00052430(&this->unk12C, &ev);
+                    func_0002DC98((s32)&this->unk28);
                 }
-                self->state20 = 0x42;
+                this->state20 = 0x42;
             }
         }
         break;
     case 0x20003:
-        if (self->state20 == 0x41) {
-            self->state20 = 0x240;
+        if (this->state20 == 0x41) {
+            this->state20 = 0x240;
         }
         break;
     case 0x20004:
@@ -1154,15 +1163,15 @@ extern "C" void func_00054600(Self54600 *self, Msg542D4 msg) {
     case 0x20006:
         break;
     case 0xFFFFFFFFU:
-        if (self->state20 == 0x42) {
-            self->unk18->v14();
-            if (self->unk10 != 0) {
-                self->unk10->v14();
+        if (this->state20 == 0x42) {
+            this->unk18->v14();
+            if (this->unk10 != 0) {
+                this->unk10->v14();
             }
-            self->unk8->v14();
+            this->unk8->v14();
         }
-        self->unk13C = msg.arg4;
-        self->state20 = 0x1240;
+        this->unk13C = msg.arg4;
+        this->state20 = 0x1240;
         break;
     }
 }
@@ -1171,41 +1180,41 @@ INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054600);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00054960(Self54600 *self, Msg542D4 msg) {
+void Self54600::Method_54960(Msg542D4 msg) {
     switch (msg.type) {
     case 0x20001:
         break;
     case 0x20002: {
-        s32 pos = self->unk14->v1C();
+        s32 pos = this->unk14->v1C();
         if (pos < 0) {
-            pos = self->unk154;
+            pos = this->unk154;
         }
-        if (self->unkC != 0) {
-            self->unkC->v14();
+        if (this->unkC != 0) {
+            this->unkC->v14();
         }
-        if (self->unk14 != 0) {
-            self->unk14->v20();
+        if (this->unk14 != 0) {
+            this->unk14->v20();
         }
-        if (self->unk1C != 0) {
-            switch (self->state20) {
+        if (this->unk1C != 0) {
+            switch (this->state20) {
             case 0x1200:
-                self->unk1C->vC(pos, self->unk13C);
+                this->unk1C->vC(pos, this->unk13C);
                 break;
             case 0x1210:
-                self->unk1C->v14(self->unk13C);
+                this->unk1C->v14(this->unk13C);
                 break;
             case 0x1220:
-                self->unk1C->vC(pos, self->unk13C);
-                self->unk1C->v18(self->unk13C);
+                this->unk1C->vC(pos, this->unk13C);
+                this->unk1C->v18(this->unk13C);
                 break;
             case 0x1240:
-                self->unk1C->vC(pos, self->unk13C);
-                self->unk1C->v20(self->unk13C);
+                this->unk1C->vC(pos, this->unk13C);
+                this->unk1C->v20(this->unk13C);
                 break;
             }
         }
-        self->state20 = 1;
-        self->unk13C = -1;
+        this->state20 = 1;
+        this->unk13C = -1;
         break;
     }
     case 0x20003:

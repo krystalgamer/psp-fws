@@ -105,15 +105,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025100);
 
 
 #if FW_VERSION == 100
-void func_00011BDC(void *self, paf::PhWidget *w, s32 a3) {
+void SuListPage::AddTimerWidget(paf::PhWidget *w, s32 a3) {
     SuElem20 e;
     void *arr;
     func_00009EFC((SuStateObj *)(&e), (s32) w);
-    arr = (u8 *) self + 0x24;
+    arr = (u8 *) this + 0x24;
     e.unk4 = ((SuVec *)arr)->count + 0x12C;
     e.unk10 = a3;
     func_00012000(arr, &e);
-    w->SetInterval(e.unk4, 16.0f, func_00011CB0, ((SuListPage *)(self))->ctx);
+    w->SetInterval(e.unk4, 16.0f, func_00011CB0, ctx);
 }
 extern const u32 D_0001F9EC[3] = {0, 0, 0};
 #else

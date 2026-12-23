@@ -272,18 +272,19 @@ struct S_4F36C {
     u8 pad14[4];
     Item_4F36C *items;
     volatile s32 cur;
+    s32 Method_4F36C(s32 key);
 };
 
-extern "C" s32 func_0004F36C(S_4F36C *self, s32 key) {
-    if (self->cur < 0) {
+s32 S_4F36C::Method_4F36C(s32 key) {
+    if (this->cur < 0) {
         return 0;
     }
-    if (self->items[self->cur].id != key) {
-        for (s32 i = 0; i < self->count; i++) {
+    if (this->items[this->cur].id != key) {
+        for (s32 i = 0; i < this->count; i++) {
         }
         return 0x8300;
     }
-    s32 r = ((s32 (*)(S_4F36C *, Item_4F36C *)) self->vt[0x38 / 4])(self, &self->items[self->cur]);
+    s32 r = ((s32 (*)(S_4F36C *, Item_4F36C *)) this->vt[0x38 / 4])(this, &this->items[this->cur]);
     if (r != 0) {
         return 0x8300;
     }

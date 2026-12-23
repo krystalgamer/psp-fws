@@ -79,7 +79,18 @@ void func_00019230(s32 arg0) {
     func_00019308(arg0);
 }
 
-extern "C" s32 func_0001924C(u8 *self, const char *path) {
+struct MssReader1934C {
+    s32 f00;
+    u8 f04;
+    u8 pad05[3];
+    s32 fd;      /* 0x8 */
+    s32 dataLen; /* 0xC */
+    u8 *data;    /* 0x10 */
+    s32 LoadHeader(const char *path);
+    s32 Load(const char *path);
+};
+
+s32 MssReader1934C::LoadHeader(const char *path) {
     u8 buf[0xA0];
     s32 fd = sceIoOpen((void *) path, 1, 0);
     if (fd == 0) {
@@ -91,9 +102,9 @@ extern "C" s32 func_0001924C(u8 *self, const char *path) {
     } else if (sceIoRead(fd, buf, 0xA0) <= 0) {
         ret = 0x80070005;
     } else {
-        ret = ((s32 (*)(void *, void *)) func_000219C4)(self, buf);
+        ret = ((s32 (*)(void *, void *)) func_000219C4)(this, buf);
         if (ret == 0) {
-            self[4] = 1;
+            f04 = 1;
         }
     }
     sceIoClose(fd);
@@ -110,14 +121,6 @@ extern "C" s32 func_00019308(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct MssReader1934C {
-    s32 f00;
-    u8 pad04[4];
-    s32 fd;      /* 0x8 */
-    s32 dataLen; /* 0xC */
-    u8 *data;    /* 0x10 */
-    s32 Load(const char *path);
-};
 
 extern "C" {
 s64 sceIoLseek(s32, s64, s32);

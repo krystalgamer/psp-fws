@@ -98,7 +98,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A4C);
 INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00002104);
 
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    s32 temp_s1;
+    paf::View *temp_s1;
 
     if (func_00002B38() == 0) {
         if (D_00011680 == 0) {
@@ -106,8 +106,8 @@ void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         } else {
             w->KillTimerCB(2);
             temp_s1 = D_00011580;
-            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
-            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
+            temp_s1->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+            temp_s1->paf::View::PageActivate((char const*) ((s32) &D_00011980));
         }
     }
 }

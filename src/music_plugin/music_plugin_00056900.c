@@ -7,9 +7,10 @@
 struct UMDFileParser_56900 {
     u8 pad0[0x8018];
     volatile s32 fd;
+    s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
 };
 
-extern "C" s32 func_00056900(UMDFileParser_56900 *self, u32 off, s32 size, s32 whence, void *buf, s32 *status) {
+s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
     s32 w;
     if (whence == 0) {
         w = 0;
@@ -19,11 +20,11 @@ extern "C" s32 func_00056900(UMDFileParser_56900 *self, u32 off, s32 size, s32 w
         *status = 0x10FF;
         return -1;
     }
-    if (sceIoLseek(self->fd, off, w) < 0) {
+    if (sceIoLseek(this->fd, off, w) < 0) {
         *status = 0x1004;
         return -1;
     }
-    s32 r = sceIoRead(self->fd, buf, size);
+    s32 r = sceIoRead(this->fd, buf, size);
     if (r < 0) {
         *status = 0x1003;
         return -1;
@@ -111,13 +112,14 @@ struct Obj56BEC {
     void *unk0;
     void *unk4;
     void *unk8;
+    s32 Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr);
 };
-extern "C" s32 func_00056BEC(Obj56BEC *self, s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr) {
-    if (self->unk0 == 0 || self->unk4 == 0 || self->unk8 == 0) {
+s32 Obj56BEC::Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr) {
+    if (this->unk0 == 0 || this->unk4 == 0 || this->unk8 == 0) {
         *outErr = -1;
         return 0;
     }
-    if (func_0005757C(self->unk4, a1, a2, a3, a4, outErr) != 0) {
+    if (func_0005757C(this->unk4, a1, a2, a3, a4, outErr) != 0) {
         if (*a3 + func_00041800(*a4) >= a2) {
             *outFlag = 1;
         } else {
@@ -129,7 +131,7 @@ extern "C" s32 func_00056BEC(Obj56BEC *self, s32 a1, s32 a2, s32 *a3, s32 *a4, u
     if (*outErr == 0x1007) {
         return 0;
     }
-    if (func_0005710C(self->unk8, a1, a2, a3, a4, outErr) != 0) {
+    if (func_0005710C(this->unk8, a1, a2, a3, a4, outErr) != 0) {
         if (*a3 + func_00041800(*a4) >= a2) {
             *outFlag = 1;
         } else {
@@ -141,7 +143,7 @@ extern "C" s32 func_00056BEC(Obj56BEC *self, s32 a1, s32 a2, s32 *a3, s32 *a4, u
     if (*outErr == 0x1007) {
         return 0;
     }
-    if (func_00056E08((Obj56E08 *)self->unk0, a1, a2, a3, a4, outErr) == 0) {
+    if (func_00056E08((Obj56E08 *)this->unk0, a1, a2, a3, a4, outErr) == 0) {
         return 0;
     }
     if (*a3 + func_00041800(*a4) >= a2) {

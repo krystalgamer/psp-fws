@@ -85,23 +85,24 @@ struct Thread30818 {
     u8 pad04[0x10];
     u8 queue14[0x24];
     s32 f38;
+    void Method_30818();
 };
-extern "C" void func_00030818(Thread30818 *self) {
+void Thread30818::Method_30818() {
     Msg30818 msg;
     s32 ev;
     while (1) {
-        if (func_00023FAC(self->queue14, &msg) == 0) {
-            func_00026950((VideoStateObj *)(self->f38), &ev);
+        if (func_00023FAC(this->queue14, &msg) == 0) {
+            func_00026950((VideoStateObj *)(this->f38), &ev);
             if (ev == 2) {
                 msg.cmd = 3;
-                ((void (*)(Thread30818 *, s32, s32, s32, s32)) self->vtable[4])(self, msg.cmd, msg.a1, msg.a2, msg.a3);
+                ((void (*)(Thread30818 *, s32, s32, s32, s32)) this->vtable[4])(this, msg.cmd, msg.a1, msg.a2, msg.a3);
             }
-            func_000242B0(self->queue14, &msg);
+            func_000242B0(this->queue14, &msg);
         }
         if (msg.cmd == 0) {
             break;
         }
-        ((void (*)(Thread30818 *, s32, s32, s32, s32)) self->vtable[4])(self, msg.cmd, msg.a1, msg.a2, msg.a3);
+        ((void (*)(Thread30818 *, s32, s32, s32, s32)) this->vtable[4])(this, msg.cmd, msg.a1, msg.a2, msg.a3);
     }
     func_0001D0D4("CMsgThread : Termination\n");
 }

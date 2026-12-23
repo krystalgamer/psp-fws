@@ -96,9 +96,10 @@ struct MixObj {
     virtual s32 v7(s32, s32, s32, s32, const MixParam *);
     u8 p4[0x960];
     s32 w964;
+    void Method_12794(s32 mode);
 };
 extern "C" s32 func_00020064(void *, s32 *);
-extern "C" void func_00012794(MixObj *self, s32 mode) {
+void MixObj::Method_12794(s32 mode) {
     MixParam k = D_00047514;
     s32 a, b;
     u8 *sub;
@@ -106,14 +107,14 @@ extern "C" void func_00012794(MixObj *self, s32 mode) {
     case 1:
         break;
     case 2:
-        sub = (u8 *)self + 0x40;
+        sub = (u8 *)this + 0x40;
         if (*(s32 *)(sub + 0xE8) == mode) {
             if (func_00020064(sub, &a) != 0) return;
             if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
-            self->v7(a, b, 0, 0, &k);
+            this->v7(a, b, 0, 0, &k);
         } else if (*(s32 *)(sub + 0xE8) == 3) {
             if (func_00020064(sub, &a) != 0) return;
-            self->v6(a, self->w964, 0, 0, &k);
+            this->v6(a, this->w964, 0, 0, &k);
         }
         break;
     }
@@ -145,22 +146,23 @@ struct Obj15EF0 {
     volatile s32 f7B8;
     u8 pad7BC[0x1BC];
     Listener15EF0 *f978;
+    void Method_15EF0(s32 a1, s32 a2, s32 a3);
 };
 
 extern "C" void func_00023ED0(void *, void *);
 
-extern "C" void func_00015EF0(Obj15EF0 *self, s32 a1, s32 a2, s32 a3) {
+void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
     switch (a2) {
     case 0:
         switch (a3) {
         case 0:
-            self->f7B8 = 2;
+            this->f7B8 = 2;
             break;
         case 1:
             break;
         case 2:
         case 3:
-            self->f7B8 = 0;
+            this->f7B8 = 0;
             break;
         }
         break;
@@ -174,15 +176,15 @@ extern "C" void func_00015EF0(Obj15EF0 *self, s32 a1, s32 a2, s32 a3) {
         msg[1] = 0;
         msg[2] = 0;
         msg[3] = 0;
-        func_00023ED0(self->f14, msg);
+        func_00023ED0(this->f14, msg);
         break;
     }
     case 2:
         if (*(s32 *)a3 == 6) {
             u32 ev[8];
             ev[5] = 5;
-            if (self->f978 != 0) {
-                self->f978->vC(&ev);
+            if (this->f978 != 0) {
+                this->f978->vC(&ev);
             }
         }
         break;
@@ -212,13 +214,14 @@ struct MvPlayer12994 {
     volatile s32 m7B8;
     u8 pad7BC[0x28];
     S12994_Out m7E4;
+    s32 Method_12994();
 };
 
-extern "C" s32 func_00012994(MvPlayer12994 *self) {
+s32 MvPlayer12994::Method_12994() {
     S12994_Out out;
     S12994_In in;
-    if (func_0001FFF4((struct O1FFF4 *)self->m40, (s32 *)&out.f2C) == 0) {
-        s32 r = self->m76C->v9(&in);
+    if (func_0001FFF4((struct O1FFF4 *)this->m40, (s32 *)&out.f2C) == 0) {
+        s32 r = this->m76C->v9(&in);
         if (r == 0) {
             out.f8 = in.f0;
             out.fC = in.f4;
@@ -231,13 +234,13 @@ extern "C" s32 func_00012994(MvPlayer12994 *self) {
             out.f28 = (in.f10 != 0);
         }
         if (r == 0) {
-            r = func_00020064(self->m40, &out.f0);
+            r = func_00020064(this->m40, &out.f0);
             if (r == 0) {
-                out.f4 = (self->m7B8 != 0) ? 2 : self->m7B8;
+                out.f4 = (this->m7B8 != 0) ? 2 : this->m7B8;
             }
             if (r == 0) {
-                self->m7E4 = out;
-                self->m7E4.valid = 1;
+                this->m7E4 = out;
+                this->m7E4.valid = 1;
             }
         }
     }

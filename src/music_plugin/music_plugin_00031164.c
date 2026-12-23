@@ -10,7 +10,12 @@ extern "C" s32 func_000363AC(void *arg0);
 extern "C" void func_000322B4(void *, s32);
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031164);
 
-struct Obj31D20;
+struct Obj31D20 {
+    u8 pad[0x64];
+    s32 f64;
+    void *Method_3169C(s32 a1, s32 cmd);
+    void *Method_31D20(s32 a1);
+};
 extern "C" void *func_00031768(u8 *, s32);
 extern "C" void *func_000317CC(u8 *, s32);
 extern "C" void *func_00031830(u8 *, s32);
@@ -21,26 +26,26 @@ extern "C" void *func_00031C28(char *, s32);
 extern "C" void *func_00031C94(s32 *, s32);
 extern "C" void *func_00031D20(Obj31D20 *, s32);
 
-extern "C" void *func_0003169C(u8 *self, s32 a1, s32 cmd) {
+void *Obj31D20::Method_3169C(s32 a1, s32 cmd) {
     switch (cmd) {
         case 1:
-            return func_00031768(self, a1);
+            return func_00031768((u8 *) this, a1);
         case 3:
-            return func_000317CC(self, a1);
+            return func_000317CC((u8 *) this, a1);
         case 4:
-            return func_00031830(self, a1);
+            return func_00031830((u8 *) this, a1);
         case 5:
-            return func_00031894(self, a1);
+            return func_00031894((u8 *) this, a1);
         case 8:
-            return func_00031C94((s32 *) self, a1);
+            return func_00031C94((s32 *) this, a1);
         case 9:
-            return func_00031C28((char *) self, a1);
+            return func_00031C28((char *) this, a1);
         case 10:
-            return func_00031ABC(self, a1);
+            return func_00031ABC((u8 *) this, a1);
         case 13:
-            return func_000319AC(self, a1);
+            return func_000319AC((u8 *) this, a1);
         case 14:
-            return func_00031D20((Obj31D20 *) self, a1);
+            return Method_31D20(a1);
         default:
             return 0;
     }
@@ -230,14 +235,10 @@ extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct Obj31D20 {
-    u8 pad[0x64];
-    s32 f64;
-};
 extern "C" void func_00031E7C(s32 *, s32, s32, s32);
 
-extern "C" void *func_00031D20(Obj31D20 *self, s32 a1) {
-    s32 t = self->f64;
+void *Obj31D20::Method_31D20(s32 a1) {
+    s32 t = this->f64;
     if (t == 0) return 0;
     switch (t) {
     case 0x0:

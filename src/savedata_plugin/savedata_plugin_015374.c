@@ -11,6 +11,7 @@ struct SfoCtx15374 {
     SfFile *sf;
     u8 pad0C[0xF4];
     s32 m100[1];
+    s32 Method_16428(const char *entry);
 };
 
 extern "C" s32 func_00013118(SfFile *f, const char *key, void **out, u32 *size);
@@ -584,14 +585,14 @@ err_2003:
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016250);
 #endif
 
-extern "C" s32 func_00016428(SfoCtx15374 *self, const char *entry) {
+s32 SfoCtx15374::Method_16428(const char *entry) {
     char table[99][0x20];
     u32 outSz;
     void *id;
     s32 r;
     s32 ret;
     sce_paf_private_memset(table, 0, sizeof(table));
-    r = func_00013118(self->sf, D_00021C24[5], (void **)table, &outSz);
+    r = func_00013118(this->sf, D_00021C24[5], (void **)table, &outSz);
     if (r != 0) {
         ret = 0x80083006;
         goto out;
@@ -602,12 +603,12 @@ extern "C" s32 func_00016428(SfoCtx15374 *self, const char *entry) {
         if (table[i][0] == entry[0] && sce_paf_private_strcmp(table[i], entry) == 0) break;
     }
     sce_paf_private_memcpy(table[i], entry, 0x20);
-    r = func_0001E0CC(self->sf, D_00021C24[5], &id);
+    r = func_0001E0CC(this->sf, D_00021C24[5], &id);
     if (__builtin_expect(r != 0, 0)) {
         ret = 0x80083006;
         goto out;
     }
-    r = func_0001BF30(self->sf, (SfEntryRef *)id, table, sizeof(table));
+    r = func_0001BF30(this->sf, (SfEntryRef *)id, table, sizeof(table));
     ret = (r == 0) ? 0 : 0x80083006;
 out:
     return ret;

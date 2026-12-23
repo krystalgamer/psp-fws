@@ -242,28 +242,29 @@ struct S_2797C {
     u8 *p38C;
     s32 pad390;
     s32 lock394;
+    s32 Method_2797C();
 };
 extern "C" s32 func_000381E8(s32, s32, s32);
 extern "C" s32 func_00038274(void *, void *, s32, s32, s32, s32, s32);
 
-extern "C" s32 func_0002797C(S_2797C *self) {
-    func_000250D4((VideoStateObj *) &self->lock394);
-    if (self->p38C != 0) {
-        func_000250F0((VideoStateObj *)((s32) &self->lock394));
+s32 S_2797C::Method_2797C() {
+    func_000250D4((VideoStateObj *) &this->lock394);
+    if (this->p38C != 0) {
+        func_000250F0((VideoStateObj *)((s32) &this->lock394));
         return -1;
     }
     s32 sz = func_000381E8(0x140, 0xF0, 0x14000);
     u8 *buf = new u8[sz];
-    self->p38C = buf;
+    this->p38C = buf;
     if (buf == 0) {
-        func_000250F0((VideoStateObj *)((s32) &self->lock394));
+        func_000250F0((VideoStateObj *)((s32) &this->lock394));
         return -1;
     }
-    if (__builtin_expect(func_00038274(self->sub370, buf, sz, 0x140, 0xF0, 0x14000, 0x200) != 0, 0)) {
-        func_000250F0((VideoStateObj *)((s32) &self->lock394));
+    if (__builtin_expect(func_00038274(this->sub370, buf, sz, 0x140, 0xF0, 0x14000, 0x200) != 0, 0)) {
+        func_000250F0((VideoStateObj *)((s32) &this->lock394));
         return -1;
     }
-    func_000250F0((VideoStateObj *)((s32) &self->lock394));
+    func_000250F0((VideoStateObj *)((s32) &this->lock394));
     return 0;
 }
 
@@ -286,33 +287,34 @@ struct Obj283D8 {
     s32 f36C;
     u8 pad370[0x24];
     u8 mtx394[0x20];
+    s32 Method_283D8(const char *str);
 };
 
 extern "C" s32 func_00034A3C(s32, const char *);
 extern "C" void func_00033944(Obj283D8 *);
 
-extern "C" s32 func_000283D8(Obj283D8 *self, const char *str) {
-    func_000250D4((VideoStateObj *)&self->mtx394);
+s32 Obj283D8::Method_283D8(const char *str) {
+    func_000250D4((VideoStateObj *)&this->mtx394);
     if (sce_paf_private_strlen((s32)str) == 0) {
-        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
+        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
         return -1;
     }
-    if (self->f90 == 0) {
-        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
+    if (this->f90 == 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
         return -1;
     }
-    if (func_000294D8((s32 **)&self->f94) != 0) {
-        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
+    if (func_000294D8((s32 **)&this->f94) != 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
         return -1;
     }
-    if (func_00034A3C(self->f94, str) != 0) {
-        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
+    if (func_00034A3C(this->f94, str) != 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
         return -1;
     }
-    func_000287A4((VideoStateObj *)((void *)self), 0, 1);
-    self->f36C = 1;
-    func_00033944(self);
-    func_000250F0((VideoStateObj *)((s32)&self->mtx394));
+    func_000287A4((VideoStateObj *)((void *)this), 0, 1);
+    this->f36C = 1;
+    func_00033944(this);
+    func_000250F0((VideoStateObj *)((s32)&this->mtx394));
     return 0;
 }
 #else

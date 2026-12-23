@@ -160,7 +160,7 @@ extern "C" s32 func_000030FC(Su30FC *o, s32 job) {
                 func_0000E818((SuStateObj *)(ctx), 1);
                 func_00008F58((SuEntryTable *)o->unk28, item->unk10);
                 func_0000C7B0((SuC7B0Self *)o, (SuC7B0Item *)item);
-                func_0000BCA8((SdPreviewLoader *) w50, (s32) o, cur->unk1C->unk4, cur->unk10);
+                ((SdPreviewLoader *) w50)->CalcDirSize((s32) o, cur->unk1C->unk4, cur->unk10);
             }
             return sret;
         }
@@ -275,7 +275,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
                 if (it == 0) return;
                 func_0000E818((SuStateObj *)(it->unk1C), 2);
                 if (root != 0) {
-                    func_00004318((SuPageCtx *)obj, (SdPreviewLoader *)it);
+                    ((SuPageCtx *)obj)->QueuePreview((SdPreviewLoader *)it);
                     paf::PhText *t = (paf::PhText *) obj->list38;
                     {
                         WStr3498 empty(0);
@@ -316,7 +316,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
         if (p != 0) {
             void *it = func_00016CE0((Class_00024FA8 *) obj->unk20);
             if (it != 0) {
-                func_00004318((SuPageCtx *)obj, (SdPreviewLoader *)it);
+                ((SuPageCtx *)obj)->QueuePreview((SdPreviewLoader *)it);
             }
             func_00004E20(p, (Obj4E20 *)obj);
         }

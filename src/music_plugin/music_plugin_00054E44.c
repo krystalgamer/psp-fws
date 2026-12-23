@@ -35,20 +35,21 @@ struct AudioBuf_54E84 {
 struct Decoder_54E84 {
     u8 pad[0x44];
     u32 codec; /* 64-byte aligned sceAudiocodec context */
+    s32 Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf);
 };
 
-extern "C" s32 func_00054E84(Decoder_54E84 *self, AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
+s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
     u16 n;
     u32 *ctx;
 
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
-    ((u32 *) self->codec)[10] = inBuf->size;
-    ctx = (u32 *) self->codec;
+    ((u32 *) this->codec)[10] = inBuf->size;
+    ctx = (u32 *) this->codec;
     ctx[6] = inBuf->data;
     ctx[8] = outBuf->data;
     if (sceAudiocodecDecode(ctx, 0x1002) < 0) {
-        if (((u32 *) self->codec)[2] != -8) {
+        if (((u32 *) this->codec)[2] != -8) {
             outBuf->f10 = inBuf->f10;
             outBuf->f14 = inBuf->f14;
             outBuf->f1C = 3;
@@ -77,7 +78,7 @@ extern "C" s32 func_00054E84(Decoder_54E84 *self, AudioBuf_54E84 *inBuf, AudioBu
         return 0;
     }
     if (inBuf->f20 == 0) {
-        outBuf->size = ((u32 *) self->codec)[9];
+        outBuf->size = ((u32 *) this->codec)[9];
     } else {
         outBuf->size = 0;
     }

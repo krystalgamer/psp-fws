@@ -124,6 +124,7 @@ struct Obj39DD0 {
     const char *getPath() const {
         return f10 != 0 ? f10 : f14;
     }
+    s32 Method_39DD0();
 };
 
 
@@ -138,29 +139,29 @@ static inline Root39DD0 *CastRoot39DD0(Obj39DD0 *self) {
     return 0;
 }
 
-extern "C" s32 func_00039DD0(Obj39DD0 *self) {
-    Root39DD0 *root = CastRoot39DD0(self);
+s32 Obj39DD0::Method_39DD0() {
+    Root39DD0 *root = CastRoot39DD0(this);
     if (root == 0) {
         return 0x8000FFFF;
     }
     SemaLock39DD0 lock(root->sema);
 
-    if (self->f60 != 0) { self->f60->v4(); self->f60 = 0; }
-    if (self->f64 != 0) { self->f64->v4(); self->f64 = 0; }
-    if (self->f68 != 0) { self->f68->v4(); self->f68 = 0; }
-    if (self->f6C != 0) { self->f6C->v4(); self->f6C = 0; }
-    if (self->f70 != 0) { self->f70->v4(); self->f70 = 0; }
-    if (self->f74 != 0) { self->f74->v4(); self->f74 = 0; }
-    if (self->f78 != 0) { self->f78->v4(); self->f78 = 0; }
+    if (this->f60 != 0) { this->f60->v4(); this->f60 = 0; }
+    if (this->f64 != 0) { this->f64->v4(); this->f64 = 0; }
+    if (this->f68 != 0) { this->f68->v4(); this->f68 = 0; }
+    if (this->f6C != 0) { this->f6C->v4(); this->f6C = 0; }
+    if (this->f70 != 0) { this->f70->v4(); this->f70 = 0; }
+    if (this->f74 != 0) { this->f74->v4(); this->f74 = 0; }
+    if (this->f78 != 0) { this->f78->v4(); this->f78 = 0; }
 
-    self->f5C = -1;
-    self->f84 = -1;
-    self->f80 = -1;
-    self->f7C = -1;
-    self->f8C = 0;
+    this->f5C = -1;
+    this->f84 = -1;
+    this->f80 = -1;
+    this->f7C = -1;
+    this->f8C = 0;
 
     Parser39DD0 parser;
-    s32 ret = parser.Open(self->getPath());
+    s32 ret = parser.Open(this->getPath());
     if (ret >= 0) {
         ret = parser.Load();
         if (ret >= 0) {
@@ -200,7 +201,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
             if (titleLen > 0) {
                 void *obj = operator new(0x1C);
                 new (obj) Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
-                self->f60 = (DelObj39DD0 *)obj;
+                this->f60 = (DelObj39DD0 *)obj;
             }
 
             {
@@ -214,7 +215,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                self->f64 = (DelObj39DD0 *)obj;
+                                this->f64 = (DelObj39DD0 *)obj;
                             }
                         }
                     }
@@ -233,7 +234,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             if (str != 0) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                self->f68 = (DelObj39DD0 *)obj;
+                                this->f68 = (DelObj39DD0 *)obj;
                             }
                         }
                     }
@@ -252,7 +253,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                self->f6C = (DelObj39DD0 *)obj;
+                                this->f6C = (DelObj39DD0 *)obj;
                             }
                         }
                     }
@@ -292,7 +293,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(full);
                                 new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
-                                self->f78 = (DelObj39DD0 *)obj;
+                                this->f78 = (DelObj39DD0 *)obj;
                             }
                         }
                     }
@@ -333,7 +334,7 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(full);
                                 new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
-                                self->f70 = (DelObj39DD0 *)obj;
+                                this->f70 = (DelObj39DD0 *)obj;
                             }
                         }
                     }
@@ -344,12 +345,12 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                     if (t71 != 0) {
                         s32 size = t71->size;
                         if (size >= 0x10 && t71->data[0xA] == 0) {
-                            const char *p = self->getPath();
+                            const char *p = this->getPath();
                             if (p != 0) {
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(p);
                                 new (obj) Class_0005E538_b2((s32)p, len, 0x90, off + 0xC, size - 0xC);
-                                self->f70 = (DelObj39DD0 *)obj;
+                                this->f70 = (DelObj39DD0 *)obj;
                             }
                         }
                         if (t71 != 0) t71->Destroy();
@@ -358,12 +359,12 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
             }
 
             s32 codec = parser.codec;
-            self->f8C = parser.f30;
+            this->f8C = parser.f30;
             s32 mode = (codec >> 1) & 7;
             switch (mode) {
             case 0:
-                self->f80 = D_0005F4FC[(codec >> 4) & 7];
-                self->f5C = 0;
+                this->f80 = D_0005F4FC[(codec >> 4) & 7];
+                this->f5C = 0;
                 break;
             case 1: {
                 Tag39DD0 *t52 = parser.Start(0x52);
@@ -373,23 +374,23 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                         u8 fmt = t52->data[0xC];
                         switch (fmt) {
                         case 0: {
-                            self->f5C = 0;
+                            this->f5C = 0;
                             s32 v = ((t52->data[0xE] << 8) | t52->data[0xF]) & 0x3FF;
                             switch (v) {
-                            case 0xC0:  self->f80 = 0x101D0; break;
-                            case 0x130: self->f80 = 0x19A28; break;
-                            case 0x180: self->f80 = 0x203A0; break;
-                            default:    self->f80 = -1; break;
+                            case 0xC0:  this->f80 = 0x101D0; break;
+                            case 0x130: this->f80 = 0x19A28; break;
+                            case 0x180: this->f80 = 0x203A0; break;
+                            default:    this->f80 = -1; break;
                             }
                             break;
                         }
                         case 1: {
-                            self->f5C = 1;
+                            this->f5C = 1;
                             s32 bytes = ((((t52->data[0xE] << 8) | t52->data[0xF]) & 0x3FF) + 1) * 8;
                             if (bytes == 0xC0) {
-                                self->f80 = 0x7D00;
+                                this->f80 = 0x7D00;
                             } else {
-                                self->f80 = ((bytes * 352800) / 2048000) * 1000;
+                                this->f80 = ((bytes * 352800) / 2048000) * 1000;
                             }
                             break;
                         }
@@ -413,26 +414,26 @@ extern "C" s32 func_00039DD0(Obj39DD0 *self) {
                 return 0x8000FFFF;
             }
         }
-        switch (self->f5C) {
+        switch (this->f5C) {
         case 0:
-            self->f84 = (parser.frames * 1024) / 44100;
+            this->f84 = (parser.frames * 1024) / 44100;
             break;
         case 1:
-            self->f84 = (parser.frames * 2048) / 44100;
+            this->f84 = (parser.frames * 2048) / 44100;
             break;
         default:
-            self->f84 = -1;
+            this->f84 = -1;
             break;
         }
         parser.Close();
     }
 
     IoStat39DD0 st;
-    if (sceIoGetstat(self->getPath(), &st) >= 0) {
-        self->f7C = st.st_size_lo;
+    if (sceIoGetstat(this->getPath(), &st) >= 0) {
+        this->f7C = st.st_size_lo;
         void *obj = operator new(0x24);
         new (obj) Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
-        self->f74 = (DelObj39DD0 *)obj;
+        this->f74 = (DelObj39DD0 *)obj;
     }
     return ret;
 }

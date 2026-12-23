@@ -230,18 +230,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001209C);
 
 #if FW_VERSION == 100
 extern "C" void func_0000FCFC(s32, SdPreviewLoader *, s32, s32);
-extern "C" s32 func_00012170(SdPreviewLoader *self, SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0001186C((SdSaveEntry *) self->item);
-    name = (VStr *) ((u8 *) self->item + 4);
-    name->Assign((const char *) func_0000A958(t, self->curIndex));
-    func_0000C9A4((SuStateObj *)(self), 2);
-    w = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, self, -1, -1, (M2C_UNK *) func_0000FCFC);
-    func_0000E500(w, self->jobId);
-    func_0000E554((struct SdMgrE554 *)self->owner->jobMgr, self->jobId, 2);
+    func_0001186C((SdSaveEntry *) this->item);
+    name = (VStr *) ((u8 *) this->item + 4);
+    name->Assign((const char *) func_0000A958(t, this->curIndex));
+    func_0000C9A4((SuStateObj *)(this), 2);
+    w = this->owner->jobMgr;
+    this->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, this, -1, -1, (M2C_UNK *) func_0000FCFC);
+    func_0000E500(w, this->jobId);
+    func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, this->jobId, 2);
     return 1;
 }
 #else
@@ -415,17 +415,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN19Class_000226B8_v271D0Ev)
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D0Ev);
 
-void func_000102C4(SuJobCtx *self, s32 arg1, s32 arg2) {
-    s32 arg0 = (s32) self;
-
-    ((SuJobCtx *)arg0)->unk38 = arg1;
-    ((SuJobCtx *)arg0)->unk3C = arg2;
-    ((SuJobCtx *)arg0)->unk08 = 0;
-    func_00010C38(arg0 + 0xC);
-    ((SuJobCtx *)arg0)->unk54 = -1;
-    ((SuJobCtx *)arg0)->unk44 = 0;
-    ((SuJobCtx *)arg0)->unk4C = 0;
-    ((SuJobCtx *)arg0)->unk40 = 0;
+void SuJobCtx::Reset(s32 arg1, s32 arg2) {
+    unk38 = arg1;
+    unk3C = arg2;
+    unk08 = 0;
+    func_00010C38((s32) this + 0xC);
+    unk54 = -1;
+    unk44 = 0;
+    unk4C = 0;
+    unk40 = 0;
 }
 #endif
 

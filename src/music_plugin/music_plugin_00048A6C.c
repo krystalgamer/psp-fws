@@ -93,24 +93,27 @@ s32 func_00048D58(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct Obj48D60 { s32 f0; void *f4; s32 f8; };
+struct Obj48D60 { s32 f0; void *f4; s32 f8; 
+    s32 Method_48D60(s32 *err);
+    s32 Method_48E5C(s32 *err);
+};
 extern "C" void *func_0004D020(void *, s32, s32, s32, s32 *);
 extern "C" char D_0005FDE0[];
 
-extern "C" s32 func_00048D60(Obj48D60 *self, s32 *err) {
-    if (self->f8 != 0xFF) {
+s32 Obj48D60::Method_48D60(s32 *err) {
+    if (this->f8 != 0xFF) {
         *err = 0x1008;
         return 0;
     }
-    if (self->f4 == 0) {
+    if (this->f4 == 0) {
         *err = -1;
         return 0;
     }
-    if (func_0004D008((MusicIoBuf4000 *)self->f4) - 0x80 < 0) {
+    if (func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80 < 0) {
         *err = 0x1006;
         return 0;
     }
-    void *p = func_0004D020(self->f4, func_0004D008((MusicIoBuf4000 *)self->f4) - 0x80, 3, 0, err);
+    void *p = func_0004D020(this->f4, func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80, 3, 0, err);
     if (p == 0) {
         if (*err == 0x1007) {
             *err = 0x1006;
@@ -119,40 +122,40 @@ extern "C" s32 func_00048D60(Obj48D60 *self, s32 *err) {
     }
     if (sce_paf_private_memcmp(p, D_0005FDE0, 3) != 0) {
         *err = 0x1008;
-        self->f8 = 0;
+        this->f8 = 0;
         return 0;
     }
-    self->f8 = 1;
+    this->f8 = 1;
     *err = 0x1000;
     return 1;
 }
 
-extern "C" s32 func_00048E5C(Obj48D60 *self, s32 *err) {
-    if (self->f4 == 0) {
+s32 Obj48D60::Method_48E5C(s32 *err) {
+    if (this->f4 == 0) {
         *err = -1;
         return 0;
     }
-    if (self->f8 != 0xFF) {
+    if (this->f8 != 0xFF) {
         *err = 0x1000;
         return 0;
     }
-    if (func_0004D008((MusicIoBuf4000 *)self->f4) - 0x80 < 0) {
+    if (func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80 < 0) {
         *err = 0x1006;
         return 0;
     }
-    void *p = func_0004D020(self->f4, func_0004D008((MusicIoBuf4000 *)self->f4) - 0x80, 3, 0, err);
+    void *p = func_0004D020(this->f4, func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80, 3, 0, err);
     if (p == 0) {
         if (*err == 0x1007) {
             *err = 0x1000;
-            self->f8 = 0;
+            this->f8 = 0;
             return 1;
         }
         return 0;
     }
     if (sce_paf_private_memcmp(p, D_0005FDE0, 3) != 0) {
-        self->f8 = 0;
+        this->f8 = 0;
     } else {
-        self->f8 = 1;
+        this->f8 = 1;
     }
     *err = 0x1000;
     return 1;

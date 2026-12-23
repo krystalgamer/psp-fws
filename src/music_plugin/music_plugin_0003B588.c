@@ -98,6 +98,7 @@ struct Node3B588 {
     DateTime3B588 mtime; /* +0xA8 */
     s32 track;        /* +0xB8 */
     s32 totalTracks;  /* +0xBC */
+    s32 Method_3B588();
 };
 
 static inline char *getPath3B588(Node3B588 *n) {
@@ -116,16 +117,16 @@ static inline Node3B588 *getDev3B588(Node3B588 *self) {
     return NULL;
 }
 
-extern "C" s32 func_0003B588(Node3B588 *self) {
-    Node3B588 *dev = getDev3B588(self);
+s32 Node3B588::Method_3B588() {
+    Node3B588 *dev = getDev3B588(this);
     if (dev == NULL) {
         return 0x8000FFFF;
     }
 
     SemaLock3B588 lock((s32 *)dev->genreLen);
-    func_0003B498(self);
+    func_0003B498(this);
 
-    Class_0005F860 reader((s32)&PathStr3B588(getPath3B588(self)));
+    Class_0005F860 reader((s32)&PathStr3B588(getPath3B588(this)));
     if (func_0003F6A0((MusicMainObj *) &reader) < 0) {
         return 0x80041001;
     }
@@ -143,49 +144,49 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
     r = func_0003F77C(&reader, 1, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
-        self->title = p;
+        this->title = p;
         if (p == NULL) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
-        self->titleLen = tag.size;
+        this->titleLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: self->titleEnc = 3; break;
-        case 1: self->titleEnc = 0x2084; break;
-        case 2: self->titleEnc = 0x84; break;
-        case 3: self->titleEnc = 0x3084; break;
-        default: self->titleEnc = 0; break;
+        case 0: this->titleEnc = 3; break;
+        case 1: this->titleEnc = 0x2084; break;
+        case 2: this->titleEnc = 0x84; break;
+        case 3: this->titleEnc = 0x3084; break;
+        default: this->titleEnc = 0; break;
         }
     } else {
-        char *fname = getPath3B588(self);
+        char *fname = getPath3B588(this);
         char *colon = sce_paf_private_strrchr(fname, ':');
         if (colon != NULL) {
             fname = colon;
             fname++;
             if (colon[1] == '\0') {
-                self->title = NULL;
+                this->title = NULL;
             }
         }
         char *slash = sce_paf_private_strrchr(fname, '/');
         if (slash != NULL) {
             fname = slash + 1;
             if (*fname == '\0') {
-                self->title = NULL;
+                this->title = NULL;
             }
         }
         s32 flen = sce_paf_private_strlen((s32)fname);
         s32 nlen = flen - 2;
         u8 *p = new u8[nlen];
-        self->title = p;
+        this->title = p;
         if (p == NULL) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, fname, flen - 4);
-        sce_paf_private_memset(self->title + flen - 4, 0, 2);
-        self->titleLen = nlen;
-        self->titleEnc = 3;
+        sce_paf_private_memset(this->title + flen - 4, 0, 2);
+        this->titleLen = nlen;
+        this->titleEnc = 3;
     }
 
     tag.size = 0x400;
@@ -193,19 +194,19 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
     r = func_0003F77C(&reader, 3, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
-        self->artist = p;
+        this->artist = p;
         if (p == NULL) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
-        self->artistLen = tag.size;
+        this->artistLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: self->artistEnc = 3; break;
-        case 1: self->artistEnc = 0x2084; break;
-        case 2: self->artistEnc = 0x84; break;
-        case 3: self->artistEnc = 0x3084; break;
-        default: self->artistEnc = 0; break;
+        case 0: this->artistEnc = 3; break;
+        case 1: this->artistEnc = 0x2084; break;
+        case 2: this->artistEnc = 0x84; break;
+        case 3: this->artistEnc = 0x3084; break;
+        default: this->artistEnc = 0; break;
         }
     }
 
@@ -214,19 +215,19 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
     r = func_0003F77C(&reader, 0x20, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
-        self->album = p;
+        this->album = p;
         if (p == NULL) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
-        self->albumLen = tag.size;
+        this->albumLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: self->albumEnc = 3; break;
-        case 1: self->albumEnc = 0x2084; break;
-        case 2: self->albumEnc = 0x84; break;
-        case 3: self->albumEnc = 0x3084; break;
-        default: self->albumEnc = 0; break;
+        case 0: this->albumEnc = 3; break;
+        case 1: this->albumEnc = 0x2084; break;
+        case 2: this->albumEnc = 0x84; break;
+        case 3: this->albumEnc = 0x3084; break;
+        default: this->albumEnc = 0; break;
         }
     }
 
@@ -235,19 +236,19 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
     r = func_0003F77C(&reader, 0x30, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
-        self->genre = p;
+        this->genre = p;
         if (p == NULL) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
-        self->genreLen = tag.size;
+        this->genreLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: self->genreEnc = 3; break;
-        case 1: self->genreEnc = 0x2084; break;
-        case 2: self->genreEnc = 0x84; break;
-        case 3: self->genreEnc = 0x3084; break;
-        default: self->genreEnc = 0; break;
+        case 0: this->genreEnc = 3; break;
+        case 1: this->genreEnc = 0x2084; break;
+        case 2: this->genreEnc = 0x84; break;
+        case 3: this->genreEnc = 0x3084; break;
+        default: this->genreEnc = 0; break;
         }
     }
 
@@ -255,21 +256,21 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
     total = -1;
     r = func_0003F804(&reader, 0, &track, &total);
     if (r == 0x1000) {
-        self->track = track;
-        self->totalTracks = total;
+        this->track = track;
+        this->totalTracks = total;
     }
 
     {
         char *codec;
         codec = new char[4];
-        self->codec = codec;
+        this->codec = codec;
         if (__builtin_expect(codec == NULL, 1)) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
         sce_paf_private_strcpy(codec, "MP3");
-        self->codecLen = sce_paf_private_strlen((s32)"MP3");
-        self->codecEnc = 3;
+        this->codecLen = sce_paf_private_strlen((s32)"MP3");
+        this->codecEnc = 3;
     }
 
     dur = 0;
@@ -278,20 +279,20 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
         func_0003F6D4(&reader);
         return ret | 0x80040000;
     }
-    self->duration = dur;
+    this->duration = dur;
 
-    ret = sceIoGetstat(getPath3B588(self), &st);
+    ret = sceIoGetstat(getPath3B588(this), &st);
     if (ret < 0) {
         func_0003F6D4(&reader);
         return ret;
     }
-    self->mtime.year = st.mtime.year;
-    self->mtime.month = st.mtime.month;
-    self->mtime.day = st.mtime.day;
-    self->mtime.hour = st.mtime.hour;
-    self->mtime.minute = st.mtime.minute;
-    self->mtime.second = st.mtime.second;
-    self->mtime.microsecond = st.mtime.microsecond;
+    this->mtime.year = st.mtime.year;
+    this->mtime.month = st.mtime.month;
+    this->mtime.day = st.mtime.day;
+    this->mtime.hour = st.mtime.hour;
+    this->mtime.minute = st.mtime.minute;
+    this->mtime.second = st.mtime.second;
+    this->mtime.microsecond = st.mtime.microsecond;
 
     bitrate = 0;
     ret = func_0003F90C(&reader, &bitrate);
@@ -299,7 +300,7 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
         func_0003F6D4(&reader);
         return ret | 0x80040000;
     }
-    self->bitrate = bitrate;
+    this->bitrate = bitrate;
 
     samplerate = 0;
     ret = func_0003F884(&reader, &samplerate);
@@ -307,7 +308,7 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
         func_0003F6D4(&reader);
         return ret | 0x80040000;
     }
-    self->samplerate = samplerate;
+    this->samplerate = samplerate;
 
     ch = 0;
     ret = func_0003F8C8(&reader, &ch);
@@ -315,7 +316,7 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
         func_0003F6D4(&reader);
         return ret | 0x80040000;
     }
-    self->channels = ch;
+    this->channels = ch;
 
     if (func_0003F6D4(&reader) < 0) {
         return 0x80041002;

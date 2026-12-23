@@ -52,31 +52,23 @@ struct MpObjECAC {
     }
 };
 
-struct LoaderECAC {
-    u8 pad0[0x10];
-    bool flags[0x10];
-    u8 pad20[0x4];
-    paf::MiconRCPtr<Mp_000094E4> ptr4;
-    paf::MiconRCPtr<Mp_00009514> ptr5;
-};
-
-extern "C" s32 func_0000ECAC(LoaderECAC *self, s32 kind, const char **pathPtr, s32 maxSize) {
+s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
     SceIoStat st;
     switch (kind) {
     case 4: {
         const char *p = *pathPtr;
-        self->flags[4] = 1;
+        flags[4] = 1;
         if (sceIoGetstat(p, &st) != 0) {
             return -0x3F4;
         }
         if ((s64)maxSize < st.st_size) {
             return -0x3F5;
         }
-        paf::MiconRCPtr<Mp_000094E4> *slot = &self->ptr4;
+        paf::MiconRCPtr<Mp_000094E4> *slot = &unk24;
         MpObjECAC *obj = new MpObjECAC(&D_0002ABE0, *pathPtr);
         *slot = (Mp_000094E4 *)obj;
         if (slot->ptr == 0) {
-            self->flags[kind] = 0;
+            flags[kind] = 0;
             return -0x3F6;
         }
         if (((MpObjECAC *)slot->ptr)->size > (u32)maxSize) {
@@ -87,18 +79,18 @@ extern "C" s32 func_0000ECAC(LoaderECAC *self, s32 kind, const char **pathPtr, s
     }
     case 5: {
         const char *p = *pathPtr;
-        self->flags[5] = 1;
+        flags[5] = 1;
         if (sceIoGetstat(p, &st) != 0) {
             return -0x3F4;
         }
         if ((s64)maxSize < st.st_size) {
             return -0x3F5;
         }
-        paf::MiconRCPtr<Mp_00009514> *slot = &self->ptr5;
+        paf::MiconRCPtr<Mp_00009514> *slot = &unk28;
         MpObjECAC *obj = new MpObjECAC(&D_0002ABD0, *pathPtr);
         *slot = (Mp_00009514 *)obj;
         if (slot->ptr == 0) {
-            self->flags[kind] = 0;
+            flags[kind] = 0;
             return -0x3F6;
         }
         if (((MpObjECAC *)slot->ptr)->size > 0x7D000U) {

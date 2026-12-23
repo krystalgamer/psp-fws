@@ -21,48 +21,49 @@ struct Obj4C38C {
     u8 pad28[8];
     void *f30;
     void *f34;
+    s32 Method_4C38C(s32 arg1, s32 *outErr);
 };
 extern "C" s32 func_0004BD18(s32);
 extern "C" void *func_0004D020(void *, s32, s32, s32, s32 *);
 extern "C" s32 func_00041CE8(void *, void *);
-extern "C" s32 func_0004C38C(Obj4C38C *self, s32 arg1, s32 *outErr) {
-    if (self->f30 == 0 || self->f34 == 0) {
+s32 Obj4C38C::Method_4C38C(s32 arg1, s32 *outErr) {
+    if (this->f30 == 0 || this->f34 == 0) {
         *outErr = -1;
         return 0;
     }
-    if (self->state == 1) {
+    if (this->state == 1) {
         *outErr = 0x1000;
         return 1;
     }
-    if (self->state == 0) {
+    if (this->state == 0) {
         *outErr = 0x1008;
         return 0;
     }
-    if (func_0004BD18((s32) self->f34) == 0) {
+    if (func_0004BD18((s32) this->f34) == 0) {
         return 0;
     }
-    s32 pos = *(s32 *) func_0004BD08((s32) self->f34) + 4;
+    s32 pos = *(s32 *) func_0004BD08((s32) this->f34) + 4;
     u8 cnt = 0;
     do {
         if (pos < 0) {
             *outErr = 0x1006;
             return 0;
         }
-        void *p = func_0004D020(self->f30, pos, 0x1A, 0, outErr);
+        void *p = func_0004D020(this->f30, pos, 0x1A, 0, outErr);
         if (p == 0) {
             break;
         }
-        if (func_00041CE8(self->f08, p) != 0) {
-            self->state = 1;
+        if (func_00041CE8(this->f08, p) != 0) {
+            this->state = 1;
             *outErr = 0x1000;
-            self->pos24 = pos;
+            this->pos24 = pos;
             return 1;
         }
         cnt++;
         pos++;
     } while (cnt <= 0xA0);
     s32 err = *outErr;
-    self->state = 0;
+    this->state = 0;
     if (err == 0x1007) {
         *outErr = 0x1008;
     }
@@ -77,6 +78,7 @@ struct Self4C4C8 {
     s32 *table;
     void *reader;
     void *unk34;
+    s32 Method_4C4C8(s32 arg1, s32 *outErr);
 };
 
 static inline s32 vbriNumEntries(void *hdr) {
@@ -91,77 +93,77 @@ static inline s32 vbriEntryBytes(void *hdr) {
     return ((s32 (*)(void *)) func_00041E18)(hdr);
 }
 
-extern "C" s32 func_0004C4C8(Self4C4C8 *self, s32 arg1, s32 *outErr) {
-    if (self->reader == 0 || self->unk34 == 0) {
+s32 Self4C4C8::Method_4C4C8(s32 arg1, s32 *outErr) {
+    if (this->reader == 0 || this->unk34 == 0) {
         *outErr = -1;
         return 0;
     }
-    if (self->state == 1) {
+    if (this->state == 1) {
         *outErr = 0x1000;
         return 1;
     }
-    if (self->state == 0) {
+    if (this->state == 0) {
         *outErr = 0x1008;
         return 0;
     }
-    if (!func_0004C38C((Obj4C38C *) self, arg1, outErr)) {
+    if (!((Obj4C38C *) this)->Method_4C38C(arg1, outErr)) {
         return 0;
     }
-    if ((u32) vbriEntryBytes(self->hdr) >= 5) {
+    if ((u32) vbriEntryBytes(this->hdr) >= 5) {
         *outErr = 0x1006;
         return 0;
     }
-    self->table = new s32[vbriNumEntries(self->hdr) + 1];
-    if (self->table == 0) {
+    this->table = new s32[vbriNumEntries(this->hdr) + 1];
+    if (this->table == 0) {
         *outErr = 0x100A;
         return 0;
     }
-    s32 pos = self->offset + 0x1A;
-    for (s32 i = 0; i <= vbriNumEntries(self->hdr); i++) {
+    s32 pos = this->offset + 0x1A;
+    for (s32 i = 0; i <= vbriNumEntries(this->hdr); i++) {
         if (pos < 0) {
             *outErr = 0x1006;
             return 0;
         }
-        u8 *p = (u8 *) func_0004D020(self->reader, pos, vbriEntryBytes(self->hdr), 0, outErr);
+        u8 *p = (u8 *) func_0004D020(this->reader, pos, vbriEntryBytes(this->hdr), 0, outErr);
         if (p == 0) {
-            if (self->table != 0) {
-                delete[] self->table;
+            if (this->table != 0) {
+                delete[] this->table;
             }
-            self->table = 0;
+            this->table = 0;
             return 0;
         }
-        switch (vbriEntryBytes(self->hdr)) {
+        switch (vbriEntryBytes(this->hdr)) {
         case 1:
-            self->table[i] = (*p) * vbriScaleFactor(self->hdr);
+            this->table[i] = (*p) * vbriScaleFactor(this->hdr);
             break;
         case 2:
-            self->table[i] = func_0001E0C8((u8 *) p) * vbriScaleFactor(self->hdr);
+            this->table[i] = func_0001E0C8((u8 *) p) * vbriScaleFactor(this->hdr);
             break;
         case 3:
-            self->table[i] = func_0001E064((u8 *) p) * vbriScaleFactor(self->hdr);
+            this->table[i] = func_0001E064((u8 *) p) * vbriScaleFactor(this->hdr);
             break;
         case 4:
-            self->table[i] = func_0001E000((u8 *) p) * vbriScaleFactor(self->hdr);
+            this->table[i] = func_0001E000((u8 *) p) * vbriScaleFactor(this->hdr);
             break;
         default:
-            if (self->table != 0) {
-                delete[] self->table;
+            if (this->table != 0) {
+                delete[] this->table;
             }
-            self->table = 0;
+            this->table = 0;
             *outErr = -1;
             return 0;
         }
-        if (self->table[i] < 0) {
-            if (self->table != 0) {
-                delete[] self->table;
+        if (this->table[i] < 0) {
+            if (this->table != 0) {
+                delete[] this->table;
             }
-            self->table = 0;
+            this->table = 0;
             *outErr = 0x1006;
             return 0;
         }
-        pos += vbriEntryBytes(self->hdr);
+        pos += vbriEntryBytes(this->hdr);
     }
-    self->state = 1;
+    this->state = 1;
     *outErr = 0x1000;
     return 1;
 }

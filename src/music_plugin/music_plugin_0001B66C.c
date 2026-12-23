@@ -13,38 +13,39 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 struct Path1B66C {
     u32 vptr;
     char buf[0x401];
+    char *Method_1B66C(const char *sub);
 };
 
-extern "C" char *func_0001B66C(Path1B66C *self, const char *sub) {
+char *Path1B66C::Method_1B66C(const char *sub) {
     if (sub == 0) {
         return 0;
     }
     if (sce_paf_private_strrchr((s32)sub, ':') == 0) {
         goto rel_path;
     }
-    func_0001BAB8((s32)self, (s32)self->buf, 0x401, (s32)sub);
-    return self->buf;
+    func_0001BAB8((s32)this, (s32)this->buf, 0x401, (s32)sub);
+    return this->buf;
 
 rel_path:
     const char *p = sub;
     if (*sub == '/') {
         p = sub + 1;
     }
-    u32 curLen = sce_paf_private_strlen((s32)self->buf);
+    u32 curLen = sce_paf_private_strlen((s32)this->buf);
     u32 subLen = sce_paf_private_strlen((s32)p);
-    s8 *slash = sce_paf_private_strrchr((s32)self->buf, '/');
+    s8 *slash = sce_paf_private_strrchr((s32)this->buf, '/');
     if (slash == 0 || slash[1] != '\0') {
         if (curLen + subLen + 1 >= 0x401) {
             return 0;
         }
-        self->buf[curLen] = '/';
-        self->buf[curLen + 1] = '\0';
+        this->buf[curLen] = '/';
+        this->buf[curLen + 1] = '\0';
     } else {
         if (curLen + subLen >= 0x401) {
             return 0;
         }
     }
-    sce_paf_private_strcat(self->buf, p);
-    return self->buf;
+    sce_paf_private_strcat(this->buf, p);
+    return this->buf;
 }
 #endif

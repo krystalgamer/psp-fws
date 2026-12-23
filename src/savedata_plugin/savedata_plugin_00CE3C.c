@@ -912,29 +912,29 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-s32 func_0000A324(SuEntryTable *self, s32 a, s32 b) {
+s32 SuEntryTable::LoadEntry(s32 a, s32 b) {
     u8 buf[0x30];
     s32 r;
     r = func_00014D5C(a, b, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
-    if (self->entries != 0) {
-        delete[] self->entries;
+    if (this->entries != 0) {
+        delete[] this->entries;
     }
-    self->entries = new u8[0x34];
-    if (self->entries == 0) {
+    this->entries = new u8[0x34];
+    if (this->entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(self->entries, buf, 0x20);
-    sce_paf_private_memset(self->entries + 0x20, 0, 0x10);
-    self->count = 1;
-    self->curEntry = self->entries;
+    sce_paf_private_memcpy(this->entries, buf, 0x20);
+    sce_paf_private_memset(this->entries + 0x20, 0, 0x10);
+    this->count = 1;
+    this->curEntry = this->entries;
     if (func_0000AA28((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00014358((const char *) buf, self->entries + 0x20);
-    self->ready = 1;
+    func_00014358((const char *) buf, this->entries + 0x20);
+    this->ready = 1;
     return 0;
 }
 #else
@@ -1220,13 +1220,13 @@ s32 func_0000AAA4(s32 a, s32 b) {
     return func_00014C34((s32) path) != 0;
 }
 
-s32 func_0000AAE0(void *self, s32 x, VStr *out)
+s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 {
     char buf[0x20];
     s32 r;
 
     out->Assign((const char *) &D_00020FF4);
-    r = func_00014D5C((s32) self, x, (s32) buf, 0x20);
+    r = func_00014D5C((s32) this, x, (s32) buf, 0x20);
     if (r < 0) {
         return r;
     }
@@ -1396,15 +1396,15 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022518);
 
 
 #if FW_VERSION == 100
-void func_0000DA2C(void *self, paf::PhWidget *w, s32 a3) {
+void SuListPage::AddTimerWidget(paf::PhWidget *w, s32 a3) {
     SuElem20 e;
     void *arr;
     func_0000D9B0((SuStateObj *)(&e), (s32) w);
-    arr = (u8 *) self + 0x24;
+    arr = (u8 *) this + 0x24;
     e.unk4 = ((SuVec *)arr)->count + 0x12C;
     e.unk10 = a3;
     func_0000DE50(arr, &e);
-    w->SetInterval(e.unk4, 16.0f, func_0000DB00, ((SuListPage *)(self))->ctx);
+    w->SetInterval(e.unk4, 16.0f, func_0000DB00, ctx);
 }
 extern const u32 D_0002102C[3] = {0, 0, 0};
 #else

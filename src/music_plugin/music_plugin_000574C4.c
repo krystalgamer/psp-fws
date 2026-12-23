@@ -97,12 +97,15 @@ Class_00061158::~Class_00061158() {
 }
 
 #if FW_VERSION == 100
-struct Obj57A14 { s32 f0; s32 f4; };
+struct Out57A14;
+struct Obj57A14 { s32 f0; s32 f4; 
+    s32 Method_57A14(s32 a1, s32 a2, u16 a3, u16 a4, u8 a5, Out57A14 *out, s32 *err);
+};
 struct Out57A14 { void *buf; s32 cap; u32 f8; u32 fC; u8 f10; };
 extern "C" void *func_0004D020(s32, s32, s32, s32, s32 *);
 
-extern "C" s32 func_00057A14(Obj57A14 *self, s32 a1, s32 a2, u16 a3, u16 a4, u8 a5, Out57A14 *out, s32 *err) {
-    if (self->f4 == 0) {
+s32 Obj57A14::Method_57A14(s32 a1, s32 a2, u16 a3, u16 a4, u8 a5, Out57A14 *out, s32 *err) {
+    if (this->f4 == 0) {
         *err = -1;
         return 0;
     }
@@ -118,7 +121,7 @@ extern "C" s32 func_00057A14(Obj57A14 *self, s32 a1, s32 a2, u16 a3, u16 a4, u8 
         *err = 0x1006;
         return 0;
     }
-    void *src = func_0004D020(self->f4, a1, a2, 0, err);
+    void *src = func_0004D020(this->f4, a1, a2, 0, err);
     if (src == 0) return 0;
     sce_paf_private_memcpy(out->buf, src, a2);
     out->f10 = a5;
@@ -150,9 +153,11 @@ Class_00061188::~Class_00061188() {
 }
 
 #if FW_VERSION == 100
+struct Cur57C04;
 struct Obj57C04 {
     void *vptr;
     void *f4;
+    s32 Method_57C04(Cur57C04 *cur, s32 fileSize, s32 *outPos, void *outHdr, s32 *outMode, long *outErr);
 };
 struct Cur57C04 {
     void *vptr;
@@ -160,8 +165,8 @@ struct Cur57C04 {
     u32 hdr;
 };
 
-extern "C" s32 func_00057C04(Obj57C04 *self, Cur57C04 *cur, s32 fileSize, s32 *outPos, void *outHdr, s32 *outMode, long *outErr) {
-    if (self->f4 == 0) {
+s32 Obj57C04::Method_57C04(Cur57C04 *cur, s32 fileSize, s32 *outPos, void *outHdr, s32 *outMode, long *outErr) {
+    if (this->f4 == 0) {
         *outErr = -1;
         return 0;
     }
@@ -172,7 +177,7 @@ extern "C" s32 func_00057C04(Obj57C04 *self, Cur57C04 *cur, s32 fileSize, s32 *o
     u32 *pHdr = &cur->hdr;
     s32 start = cur->pos + func_00041800(*pHdr);
     s32 pos = -1;
-    if (!func_0004BF64((s32) self->f4, start, start + 0xB41, (s32) pHdr, 2, fileSize, (s32) &pos, (s32) outHdr, (s32) outMode, (s32) outErr)) {
+    if (!func_0004BF64((s32) this->f4, start, start + 0xB41, (s32) pHdr, 2, fileSize, (s32) &pos, (s32) outHdr, (s32) outMode, (s32) outErr)) {
         return 0;
     }
     *outErr = 0x1000;

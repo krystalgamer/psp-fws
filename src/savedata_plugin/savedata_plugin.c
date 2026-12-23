@@ -453,6 +453,7 @@ struct Sd064C {
     void *f2C;
     u8 pad30[0x28];
     void *f58;
+    s32 Method_64C();
 };
 
 extern "C" {
@@ -460,28 +461,28 @@ s32 func_00011840(void *);
 void func_0001130C(void *, const char *);
 }
 
-extern "C" s32 func_0000064C(Sd064C *self) {
-    if (func_00011840(self) == 0) {
+s32 Sd064C::Method_64C() {
+    if (func_00011840(this) == 0) {
         return 0;
     }
-    self->f58 = vsh::FixedAlloc::Instance()->Lock(&D_00020748);
-    func_0001130C(self->f04, "plugin\0\0\0\0\0\0\0");
+    this->f58 = vsh::FixedAlloc::Instance()->Lock(&D_00020748);
+    func_0001130C(this->f04, "plugin\0\0\0\0\0\0\0");
     void *p = ::operator new(0x2C);
-    new (p) Class_00022508((s32)self, true, false);
-    self->f24 = p;
+    new (p) Class_00022508((s32)this, true, false);
+    this->f24 = p;
     if (p == 0) return 0;
     p = ::operator new(0x5C);
-    new (p) Class_00020CB8((s32)self, 0);
-    self->f20 = p;
+    new (p) Class_00020CB8((s32)this, 0);
+    this->f20 = p;
     if (p == 0) return 0;
     p = ::operator new(0x10);
-    new (p) Class_00021E38((s32)self);
-    self->f2C = p;
+    new (p) Class_00021E38((s32)this);
+    this->f2C = p;
     if (p == 0) return 0;
     ((void (*)(s32))func_0000D6C8)(0);
     p = ::operator new(0x3C);
-    ((void (*)(void *, s32, void *))_ZN14Class_00022070C1Ev)(p, (s32)self, self->f18);
-    self->f14 = p;
+    ((void (*)(void *, s32, void *))_ZN14Class_00022070C1Ev)(p, (s32)this, this->f18);
+    this->f14 = p;
     return p != 0;
 }
 #else
@@ -1102,7 +1103,7 @@ s32 func_00001124(SuStateObj *arg0, s32 job) {
         sce_paf_private_printf(D_000207D4, D_000207C4, 0x167);
         return -1;
     }
-    return func_0000A0AC((SuTable10 *)arg0->unk28, 0, 0x800);
+    return ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
 }
 #endif
 
@@ -1220,6 +1221,7 @@ struct Obj1258 {
     void *f2C;
     u8 pad30[8];
     paf::PhXmList *list38;
+    void Method_1258(s32 err);
 };
 
 extern char D_00021A2C[];
@@ -1227,54 +1229,54 @@ extern char D_00021A30[];
 extern char D_00020800[];
 extern const float kFade_1258;
 
-extern "C" void func_00001258(Obj1258 *self, s32 err) {
-    self->list38->SetItemType(7, 0xFFFF);
-    paf::PhXmList *l = self->list38;
+void Obj1258::Method_1258(s32 err) {
+    this->list38->SetItemType(7, 0xFFFF);
+    paf::PhXmList *l = this->list38;
     l->vfunc54(1, 0.0f);
     l->KillTimerCB(0x1000003);
-    self->list38->SetItemNum(1);
-    ((XmListVt1258 *)self->list38)->SetStyleV(0x30, 4);
-    l = self->list38;
+    this->list38->SetItemNum(1);
+    ((XmListVt1258 *)this->list38)->SetStyleV(0x30, 4);
+    l = this->list38;
     vec4 pos(-58.0f, 0.0f, 0.0f, 1.0f);
     l->SetPos_ontimer(pos, 0);
     l->KillTimerCB(0x1000001);
-    ((paf::PhXmList *)(self->list38))->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
-    for (s32 i = self->list38->curIndex - self->list38->unk338; i < self->list38->itemCount; i++) {
+    ((paf::PhXmList *)(this->list38))->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
+    for (s32 i = this->list38->curIndex - this->list38->unk338; i < this->list38->itemCount; i++) {
         sce_paf_private_printf(D_00021A2C, i);
         s32 hi = i << 16;
         XmListVt1258 *w;
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTexV(SurfRC1258(0), hi);
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTexV(SurfRC1258(0), hi | 1);
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTexV(SurfRC1258(0), hi | 7);
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTexV(SurfRC1258(0), hi | 0xE);
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTexV(SurfRC1258(0), hi | 0xA);
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTextV(VWStr1258(0), hi | 4);
-        w = (XmListVt1258 *)self->list38;
+        w = (XmListVt1258 *)this->list38;
         w->SetTextV(VWStr1258(0), hi | 5);
     }
-    func_000040D0((SuStateObj *)self->f20->f58);
-    paf::PhWidget *page = (paf::PhWidget *)self->host1C->GetView()->PageRoot((const char *)&D_0002197C);
+    func_000040D0((SuStateObj *)this->f20->f58);
+    paf::PhWidget *page = (paf::PhWidget *)this->host1C->GetView()->PageRoot((const char *)&D_0002197C);
     if (__builtin_expect(page != 0, 0)) {
-        func_0000FE74(self->f2C, page);
-        func_0000FC10(self->f2C, page);
+        func_0000FE74(this->f2C, page);
+        func_0000FC10(this->f2C, page);
     }
     func_000022C8(1);
     VWStr1258 str;
     if (err == (s32)0x80101001) {
-        str.Assign((const u16 *)scePaf_BB3CBD19((s32)self->host1C->GetView(), (M2C_UNK *)D_00021A30, -1));
+        str.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00021A30, -1));
     } else if (err == (s32)0x80102101) {
-        str.Assign((const u16 *)scePaf_BB3CBD19((s32)self->host1C->GetView(), (M2C_UNK *)D_00020800, -1));
+        str.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00020800, -1));
     }
     if (str.len != 0) {
-        ((XmListVt1258 *)self->list38)->SetTextV(str, 4);
+        ((XmListVt1258 *)this->list38)->SetTextV(str, 4);
     }
-    self->list38->ShowFade(kFade_1258, true, 0);
+    this->list38->ShowFade(kFade_1258, true, 0);
 }
 const float kFade_1258 = 200.0f;
 #endif
@@ -1293,7 +1295,7 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = ((SuPageCtx *)(o))->pageMgr;
     ((SuPageCtx *)o)->list = l;
-    func_000102C4((SuJobCtx *)t, (s32) D_00022EE0, l->unk334);
+    ((SuJobCtx *)t)->Reset((s32) D_00022EE0, l->unk334);
     ((SuPageCtx *)o)->list->SetItemType(7, 0xFFFF);
     ((SuPageCtx *)o)->list->SetItemNum(0);
     paf::PhXmList *y = ((SuPageCtx *)o)->list;

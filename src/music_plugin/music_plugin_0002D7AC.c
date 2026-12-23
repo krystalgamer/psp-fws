@@ -11,23 +11,24 @@ struct Reader2D7AC {
     u8 *buf;
     s32 unk10;
     s32 size;
+    Class_0005E078 *Method_2D7AC(s32 off);
 };
 
-extern "C" Class_0005E078 *func_0002D7AC(Reader2D7AC *self, s32 off) {
-    if (self->buf == 0) {
+Class_0005E078 *Reader2D7AC::Method_2D7AC(s32 off) {
+    if (this->buf == 0) {
         return 0;
     }
     if (off < 0) {
         return 0;
     }
-    if (self->size < off + 0x80) {
+    if (this->size < off + 0x80) {
         return 0;
     }
     Class_0005E078 *p = new Class_0005E078();
     if (p == 0) {
         return 0;
     }
-    sce_paf_private_memcpy(p->pad4, self->buf + off, 0x80);
+    sce_paf_private_memcpy(p->pad4, this->buf + off, 0x80);
     return p;
 }
 
@@ -55,14 +56,16 @@ s32 func_0002D9C4(void *arg0) {
 }
 
 #if FW_VERSION == 100
-struct Obj2D9D0 { s32 w0; s32 evf; };
-extern "C" s32 func_0002D9D0(Obj2D9D0 *self, void *mtx, u32 bits, u32 *timeout) {
-    if (self->evf <= 0) return -1;
+struct Obj2D9D0 { s32 w0; s32 evf; 
+    s32 Method_2D9D0(void *mtx, u32 bits, u32 *timeout);
+};
+s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
+    if (this->evf <= 0) return -1;
     u32 outBits = 0;
-    s32 ret = sceKernelClearEventFlag(self->evf, 0);
+    s32 ret = sceKernelClearEventFlag(this->evf, 0);
     if (ret != 0) return ret;
     func_0002DC98(mtx);
-    ret = sceKernelWaitEventFlag(self->evf, bits, 0x11, &outBits, timeout);
+    ret = sceKernelWaitEventFlag(this->evf, bits, 0x11, &outBits, timeout);
     func_0002DC5C(mtx);
     return ret;
 }

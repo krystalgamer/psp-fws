@@ -133,31 +133,33 @@ struct Vec_1B074 {
     s32 size;
     s32 cap;
     VecIter_1B074 begin() { return VecIter_1B074(data); }
+    VecIter_1B074 Method_1B074(VecIter_1B074 pos, void *const &val);
+    VecIter_1B074 Method_1B214(VecIter_1B074 pos, void *const &val);
 };
 
-extern "C" VecIter_1B074 func_0001B074(Vec_1B074 *self, VecIter_1B074 pos, void *const &val) {
+VecIter_1B074 Vec_1B074::Method_1B074(VecIter_1B074 pos, void *const &val) {
     s32 idx;
-    if (self->size == 0) {
+    if (this->size == 0) {
         idx = 0;
     } else {
-        VecIter_1B074 b = self->begin();
+        VecIter_1B074 b = this->begin();
         VecIter_1B074 tmp;
         idx = pos - b;
     }
-    if (self->cap < self->size + 1) {
-        func_0001B324((PushArr *)self, self->cap + 10);
+    if (this->cap < this->size + 1) {
+        func_0001B324((PushArr *)this, this->cap + 10);
     }
-    if (self->size > 0) {
-        void **p = self->data + self->size;
-        if (p != 0) *p = self->data[self->size - 1];
-        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
-        self->data[idx] = val;
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
     } else {
-        void **p = self->data;
+        void **p = this->data;
         if (p != 0) *p = val;
     }
-    self->size++;
-    return VecIter_1B074(self->data + idx);
+    this->size++;
+    return VecIter_1B074(this->data + idx);
 }
 
 extern "C" void func_0001B184(PushArr *d, const PushArr *o) {
@@ -174,29 +176,29 @@ extern "C" void func_0001B184(PushArr *d, const PushArr *o) {
     }
 }
 
-extern "C" VecIter_1B074 func_0001B214(Vec_1B074 *self, VecIter_1B074 pos, void *const &val) {
+VecIter_1B074 Vec_1B074::Method_1B214(VecIter_1B074 pos, void *const &val) {
     s32 idx;
-    if (self->size == 0) {
+    if (this->size == 0) {
         idx = 0;
     } else {
-        VecIter_1B074 b = self->begin();
+        VecIter_1B074 b = this->begin();
         VecIter_1B074 tmp;
         idx = pos - b;
     }
-    if (self->cap < self->size + 1) {
-        func_0001B3E4((PushArr *)self, self->cap + 10);
+    if (this->cap < this->size + 1) {
+        func_0001B3E4((PushArr *)this, this->cap + 10);
     }
-    if (self->size > 0) {
-        void **p = self->data + self->size;
-        if (p != 0) *p = self->data[self->size - 1];
-        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
-        self->data[idx] = val;
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
     } else {
-        void **p = self->data;
+        void **p = this->data;
         if (p != 0) *p = val;
     }
-    self->size++;
-    return VecIter_1B074(self->data + idx);
+    this->size++;
+    return VecIter_1B074(this->data + idx);
 }
 
 extern "C" void func_0001B324(PushArr *a, s32 n) {

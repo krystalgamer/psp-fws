@@ -928,42 +928,25 @@ void func_000089A4(OskSub *s)
 }
 
 #if FW_VERSION == 100
-struct CandSlot8AE0 {
-    u16 pos;
-    u16 len;
-};
-
-struct Obj8AE0 {
-    u8 b0;
-    u8 pad1[3];
-    s32 cur4;
-    s32 count8;
-    CandSlot8AE0 slotsC[0x400];
-    char sjis100C[0x400];
-    struct { u8 pad0[0x68]; s32 (*fn68)(void *, s32, char *, s32 *); } *ime140C;
-    paf::PhText *text1410;
-};
-
-extern "C" void func_00008AE0(OskSub *self_v) {
-    Obj8AE0 *self = (Obj8AE0 *)self_v;
-    if (self->count8 >= 0) {
+void OskSub::UpdateCandidates() {
+    if (mode >= 0) {
         return;
     }
-    if (self->ime140C == 0) {
+    if (ime == 0) {
         return;
     }
-    self->ime140C->fn68(self->ime140C, 0x400, self->sjis100C, &self->count8);
-    if (self->count8 == 0) {
-        self->b0 = 0;
+    ime->GetCandidates(ime, 0x400, cands, &mode);
+    if (mode == 0) {
+        enabled = 0;
         return;
     }
-    const char *p = self->sjis100C;
+    const char *p = cands;
     u32 lineLen = 0;
-    s32 len = self->text1410->GetTextLength();
-    self->text1410->EraseText(0, len);
+    s32 len = text->GetTextLength();
+    text->EraseText(0, len);
     s32 i = 0;
     s32 pos = 0;
-    for (; i < self->count8; i++) {
+    for (; i < mode; i++) {
         u16 utf16[0x400];
         sceCccSJIStoUTF16(utf16, 0x800, (const u8 *)p);
         p += sce_paf_private_strlen(p) + 1;
@@ -974,30 +957,30 @@ extern "C" void func_00008AE0(OskSub *self_v) {
         if (lineLen + s.len + 1 >= 0x10) {
             lineLen = 0;
             VWStr nl((const u16 *)D_0001223C);
-            scePaf_1232B7A3(self->text1410, pos, &nl);
+            scePaf_1232B7A3(text, pos, &nl);
             pos += nl.len;
         }
         s32 slen = s.len;
-        self->slotsC[i].pos = pos;
-        self->slotsC[i].len = slen + 2;
+        seg[i].start = pos;
+        seg[i].len = slen + 2;
         VWStr sp((const u16 *)D_00012238);
-        scePaf_1232B7A3(self->text1410, pos, &sp);
-        scePaf_1232B7A3(self->text1410, pos, &s);
+        scePaf_1232B7A3(text, pos, &sp);
+        scePaf_1232B7A3(text, pos, &s);
         lineLen += s.len;
-        scePaf_1232B7A3(self->text1410, pos, &sp);
+        scePaf_1232B7A3(text, pos, &sp);
         lineLen += 1;
         pos += s.len + 2;
     }
-    self->b0 = 1;
-    if (self->count8 >= 2) {
-        self->cur4 = 1;
-    } else if (self->count8 > 0) {
-        self->cur4 = 0;
+    enabled = 1;
+    if (mode >= 2) {
+        unk004 = 1;
+    } else if (mode > 0) {
+        unk004 = 0;
     } else {
-        self->cur4 = -1;
-        self->b0 = 0;
+        unk004 = -1;
+        enabled = 0;
     }
-    func_000089A4(self_v);
+    func_000089A4(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008AE0);

@@ -1212,18 +1212,18 @@ void func_0000EF10(SuStateObj *arg0, s32 arg1) {
 }
 
 
-extern "C" s32 func_0000EF18(SdPreviewLoader *self, SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0000E7E0((SdSaveEntry *) self->item);
-    name = (VStr *) ((u8 *) self->item + 4);
-    name->Assign((const char *) func_00009C9C(t, self->curIndex));
-    func_0000BD58((SuStateObj *)(self), 2);
-    w = self->owner->jobMgr;
-    self->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) self, -1, -1, (s32 (*)(s32)) func_0000F0B0);
-    func_0000AFC4(w, self->jobId);
-    func_0000B084((struct SdMgrB084 *)self->owner->jobMgr, self->jobId, 2);
+    func_0000E7E0((SdSaveEntry *) this->item);
+    name = (VStr *) ((u8 *) this->item + 4);
+    name->Assign((const char *) func_00009C9C(t, this->curIndex));
+    func_0000BD58((SuStateObj *)(this), 2);
+    w = this->owner->jobMgr;
+    this->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) this, -1, -1, (s32 (*)(s32)) func_0000F0B0);
+    func_0000AFC4(w, this->jobId);
+    func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, this->jobId, 2);
     return 1;
 }
 
@@ -1369,8 +1369,8 @@ void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
-extern "C" void func_0000F6C0(void *self, s32 arg1) {
-    char *o = (char *)self;
+void SuJobCtx::ClearItems(s32 arg1) {
+    char *o = (char *)this;
     M133It t[3];
     M133N *n;
     M133N *end = *(M133N **)(o + 0xC);
@@ -1655,7 +1655,7 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
     s32 first = ((SdJobView *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000BFB4((s32) o->unk50, o->owner, (s32)((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
     }
 }
 

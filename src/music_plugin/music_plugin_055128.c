@@ -27,14 +27,15 @@ void func_00055148(s32 arg0) {
 #if FW_VERSION == 100
 extern char D_00060F65[];
 extern char D_00060F72[];
-extern "C" s32 func_0005526C(void *, u8 *, s32);
 struct Obj55150 {
     u8 *buf;
     s32 len;
+    s32 Method_55150();
+    s32 Method_5526C(u8 *buf, s32 count);
 };
-extern "C" s32 func_00055150(Obj55150 *self) {
-    u8 *p = self->buf;
-    s32 rem = self->len;
+s32 Obj55150::Method_55150() {
+    u8 *p = this->buf;
+    s32 rem = this->len;
     while (rem > 0) {
         s32 cnt = (p[0xE] << 8) + p[0xF];
         s32 step = (cnt << 4) + 0x10;
@@ -53,7 +54,7 @@ extern "C" s32 func_00055150(Obj55150 *self) {
             }
         }
         if (sce_paf_private_memcmp(p, D_00060F72, 0xC) == 0) {
-            return func_0005526C(self, p, cnt);
+            return Method_5526C(p, cnt);
         }
         p += step;
     }
@@ -65,7 +66,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055150);
 
 #if FW_VERSION == 100
 extern "C" s32 func_000553B4(s32, s32);
-extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
+s32 Obj55150::Method_5526C(u8 *buf, s32 count) {
     u8 *p = buf;
     for (s32 i = 0; i < count; i++) {
         p += 0x10;
@@ -76,22 +77,22 @@ extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
             case 1:
                 return 1;
             case 0x80:
-                if (func_000553B4((s32) self, (s32) p) != 0) {
+                if (func_000553B4((s32) this, (s32) p) != 0) {
                     return 1;
                 }
                 break;
             case 0x81:
-                if (func_000553B4((s32) self, (s32) p) != 0) {
+                if (func_000553B4((s32) this, (s32) p) != 0) {
                     return 0;
                 }
                 break;
             case 0x82:
-                if (func_000553B4((s32) self, (s32) p) == 0) {
+                if (func_000553B4((s32) this, (s32) p) == 0) {
                     return 1;
                 }
                 break;
             case 0x83:
-                if (func_000553B4((s32) self, (s32) p) == 0) {
+                if (func_000553B4((s32) this, (s32) p) == 0) {
                     return 0;
                 }
                 break;
@@ -99,7 +100,7 @@ extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
                 if ((s8) tag < 0) {
                     return 1;
                 }
-                if (__builtin_expect(func_000553B4((s32) self, (s32) p) == 0, 1)) {
+                if (__builtin_expect(func_000553B4((s32) this, (s32) p) == 0, 1)) {
                     p += tag << 4;
                 }
                 break;
@@ -202,6 +203,7 @@ struct Self5563C {
     u8 pad48[0xEA];
     u8 buf[0x4000];
     u8 f4132;
+    s32 Method_5563C();
 };
 
 extern "C" {
@@ -210,8 +212,8 @@ s32 sceAudiocodecGetEDRAM(void *, s32);
 s32 sceAudiocodecInit(void *, s32);
 }
 
-extern "C" s32 func_0005563C(Self5563C *self) {
-    Cb5563C *cb = self->cb44;
+s32 Self5563C::Method_5563C() {
+    Cb5563C *cb = this->cb44;
     if (cb == 0) {
         return 4;
     }
@@ -219,20 +221,20 @@ extern "C" s32 func_0005563C(Self5563C *self) {
     if (sceAudiocodecCheckNeedMem(cb, 0x1001) < 0) {
         return 0x61;
     }
-    if (self->cb44->f10 >= 0x4040) {
+    if (this->cb44->f10 >= 0x4040) {
         return 4;
     }
-    s32 err = sceAudiocodecGetEDRAM(self->cb44, 0x1001);
+    s32 err = sceAudiocodecGetEDRAM(this->cb44, 0x1001);
     if (__builtin_expect(err != 0, 0)) {
         if (err != (s32) 0x807F0003) {
             return -1;
         }
-        self->f4132 = 0;
-        self->cb44->fC = ((u32) self->buf) & ~0x3F;
+        this->f4132 = 0;
+        this->cb44->fC = ((u32) this->buf) & ~0x3F;
     } else {
-        self->f4132 = 1;
+        this->f4132 = 1;
     }
-    if (sceAudiocodecInit(self->cb44, 0x1001) < 0) {
+    if (sceAudiocodecInit(this->cb44, 0x1001) < 0) {
         return -1;
     }
     return 0;
@@ -278,14 +280,16 @@ struct AudioBuf_55708 {
 struct Decoder_55708 {
     u8 pad[0x44];
     s32 *codecBuf;
+    s32 Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf);
+    s32 Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf);
 };
 
-extern "C" s32 func_00055708(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
+s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
-    self->codecBuf[6] = inBuf->data;
-    self->codecBuf[8] = outBuf->data;
-    if (sceAudiocodecDecode(self->codecBuf, 0x1001) < 0) {
+    this->codecBuf[6] = inBuf->data;
+    this->codecBuf[8] = outBuf->data;
+    if (sceAudiocodecDecode(this->codecBuf, 0x1001) < 0) {
         outBuf->f08 = 0;
         outBuf->f0C = inBuf->f0C;
         outBuf->f10 = inBuf->f10;
@@ -294,7 +298,7 @@ extern "C" s32 func_00055708(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBu
         outBuf->f18 = 0xFF;
         return 0x61;
     }
-    outBuf->f08 = self->codecBuf[9];
+    outBuf->f08 = this->codecBuf[9];
     outBuf->f0C = inBuf->f0C;
     outBuf->f10 = inBuf->f10;
     outBuf->f14 = inBuf->f14;
@@ -380,10 +384,11 @@ struct Mu55A44 {
     u8 pad48[0xEA];
     u8 buf[0x8000];
     u8 has_edram;
+    s32 Method_55A44();
 };
 
-extern "C" s32 func_00055A44(Mu55A44 *self) {
-    u32 *codec = self->codec;
+s32 Mu55A44::Method_55A44() {
+    u32 *codec = this->codec;
     if (codec == 0) {
         return 4;
     }
@@ -391,19 +396,19 @@ extern "C" s32 func_00055A44(Mu55A44 *self) {
     if (sceAudiocodecCheckNeedMem(codec, 0x1000) < 0) {
         return 0x61;
     }
-    if (self->codec[4] > 0x803F) {
+    if (this->codec[4] > 0x803F) {
         return 4;
     }
-    s32 r = sceAudiocodecGetEDRAM(self->codec, 0x1001);
+    s32 r = sceAudiocodecGetEDRAM(this->codec, 0x1001);
     if (__builtin_expect(r == 0, 1)) {
-        self->has_edram = 1;
+        this->has_edram = 1;
     } else if (r == (s32) 0x807F0003) {
-        self->has_edram = 0;
-        self->codec[3] = ((u32) self->buf) & ~0x3F;
+        this->has_edram = 0;
+        this->codec[3] = ((u32) this->buf) & ~0x3F;
     } else {
         return -1;
     }
-    if (sceAudiocodecInit(self->codec, 0x1000) < 0) {
+    if (sceAudiocodecInit(this->codec, 0x1000) < 0) {
         return -1;
     }
     return 0;
@@ -433,12 +438,12 @@ s32 func_00055B1C(void) {
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_00055B24(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
+s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
-    self->codecBuf[6] = inBuf->data;
-    self->codecBuf[8] = outBuf->data;
-    if (sceAudiocodecDecode(self->codecBuf, 0x1000) < 0) {
+    this->codecBuf[6] = inBuf->data;
+    this->codecBuf[8] = outBuf->data;
+    if (sceAudiocodecDecode(this->codecBuf, 0x1000) < 0) {
         outBuf->f08 = 0;
         outBuf->f0C = inBuf->f0C;
         outBuf->f10 = inBuf->f10;
@@ -447,7 +452,7 @@ extern "C" s32 func_00055B24(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBu
         outBuf->f18 = 0xFF;
         return 0x61;
     }
-    outBuf->f08 = self->codecBuf[9];
+    outBuf->f08 = this->codecBuf[9];
     outBuf->f0C = inBuf->f0C;
     outBuf->f10 = inBuf->f10;
     outBuf->f14 = inBuf->f14;

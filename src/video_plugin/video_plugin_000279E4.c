@@ -129,111 +129,114 @@ public:
     MsvItem **tail;
     u8 pad108[0x38];
     MsvQueue q;
+    void Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item);
+    s32 Method_27EE4();
+    s32 Method_28594(MsvItem *item);
 };
 
 extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
 
-extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem *item) {
+void MsvPlayer::Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
     switch (cmd) {
     case 4: {
-        self->m44.Lock();
+        this->m44.Lock();
         if ((a2 | a3) != 0) {
             if (a2 != 0) {
-                self->mF0 = a2 * 2;
+                this->mF0 = a2 * 2;
             } else {
-                self->mF0 = 0;
+                this->mF0 = 0;
             }
             if (a3 != 0) {
-                self->mF4 = a3 * 2;
+                this->mF4 = a3 * 2;
             } else {
-                self->mF4 = 0;
+                this->mF4 = 0;
             }
-            self->mF8 = item;
-            self->mFC = item->m10;
+            this->mF8 = item;
+            this->mFC = item->m10;
         }
-        if (self->b7D != 0 && !item->b1) {
-            self->m44.Unlock();
+        if (this->b7D != 0 && !item->b1) {
+            this->m44.Unlock();
             return;
         }
         if (item->b1) {
-            if (self->m50 == 0) {
-                self->m50 = 1;
-                MsvQueue *q0 = &self->q;
+            if (this->m50 == 0) {
+                this->m50 = 1;
+                MsvQueue *q0 = &this->q;
                 q0->count = 0;
             }
-        } else if (self->m50 == 0) {
-            self->m44.Unlock();
+        } else if (this->m50 == 0) {
+            this->m44.Unlock();
             return;
         }
-        MsvQueue *q = &self->q;
-        if (!q->Full() && self->head == 0 && item->b1 && self->m70 == 0) {
-            self->mE0 = item->m28;
-            self->Start(&self->m6C);
+        MsvQueue *q = &this->q;
+        if (!q->Full() && this->head == 0 && item->b1 && this->m70 == 0) {
+            this->mE0 = item->m28;
+            this->Start(&this->m6C);
             u32 f = item->flags;
-            self->m70 = self->m6C;
+            this->m70 = this->m6C;
             item->flags = f | 1;
         } else {
             item->flags &= ~1;
         }
         if (q->Full()) {
-            *self->tail = item;
-            self->tail = &item->next;
+            *this->tail = item;
+            this->tail = &item->next;
             item->next = 0;
-        } else if (self->m70 > 0) {
-            *self->tail = item;
-            self->tail = &item->next;
+        } else if (this->m70 > 0) {
+            *this->tail = item;
+            this->tail = &item->next;
             item->next = 0;
             do {
                 if (q->Full()) {
                     break;
                 }
-                s32 n = self->Next();
+                s32 n = this->Next();
                 if (n == 0) {
                     break;
                 }
-                func_00028594(self, (MsvItem *)n);
-                if (self->m50 == 0) {
-                    self->Start(0);
+                func_00028594(this, (MsvItem *)n);
+                if (this->m50 == 0) {
+                    this->Start(0);
                 }
-            } while (self->m70 > 0);
+            } while (this->m70 > 0);
         } else {
-            if (self->mF8 == item && self->mFC == item->m10) {
-                self->m60 = self->mF0;
-                self->m68 = self->mF4;
-                self->mF8 = 0;
+            if (this->mF8 == item && this->mFC == item->m10) {
+                this->m60 = this->mF0;
+                this->m68 = this->mF4;
+                this->mF8 = 0;
             }
-            if (!self->Accept(item)) {
-                self->sink->Put(item);
+            if (!this->Accept(item)) {
+                this->sink->Put(item);
             }
         }
-        self->m44.Unlock();
+        this->m44.Unlock();
         break;
     }
     case 5: {
-        self->m44.Lock();
-        MsvQueue *q = &self->q;
-        self->q.mtx.Lock();
+        this->m44.Lock();
+        MsvQueue *q = &this->q;
+        this->q.mtx.Lock();
         q->Remove(a2);
         q->mtx.Unlock();
         while (1) {
-            MsvItem *it = self->head;
+            MsvItem *it = this->head;
             if (it != 0 && it->NotDone() && it->b1) {
-                self->Start(&self->m6C);
-                it = self->head;
-                s32 v = self->m6C;
+                this->Start(&this->m6C);
+                it = this->head;
+                s32 v = this->m6C;
                 u32 f = it->flags;
-                self->m70 = v;
+                this->m70 = v;
                 it->flags = f | 1;
             }
             if (q->Full()) {
                 break;
             }
-            if (self->m70 > 0) {
-                s32 n = self->Next();
+            if (this->m70 > 0) {
+                s32 n = this->Next();
                 if (n != 0) {
-                    func_00028594(self, (MsvItem *)n);
-                    if (self->m50 == 0) {
-                        self->Start(0);
+                    func_00028594(this, (MsvItem *)n);
+                    if (this->m50 == 0) {
+                        this->Start(0);
                     }
                 }
                 break;
@@ -241,24 +244,24 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
             if (it == 0) {
                 break;
             }
-            self->head = it->next;
-            if (self->head == 0) {
-                self->tail = &self->head;
+            this->head = it->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
             }
-            if (self->b7D != 0 && !it->b1) {
-                self->sink->Put(it);
+            if (this->b7D != 0 && !it->b1) {
+                this->sink->Put(it);
             } else {
-                if (self->mF8 == it && self->mFC == it->m10) {
-                    self->m60 = self->mF0;
-                    self->m68 = self->mF4;
-                    self->mF8 = 0;
+                if (this->mF8 == it && this->mFC == it->m10) {
+                    this->m60 = this->mF0;
+                    this->m68 = this->mF4;
+                    this->mF8 = 0;
                 }
-                if (!self->Accept(it)) {
-                    self->sink->Put(it);
+                if (!this->Accept(it)) {
+                    this->sink->Put(it);
                 }
             }
         }
-        self->m44.Unlock();
+        this->m44.Unlock();
         break;
     }
     case 0:
@@ -285,24 +288,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00027E9C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00027EE4(MsvPlayer *self) {
-    self->m44.Lock();
-    self->b7D = true;
-    self->m78 = 0xBBB;
-    self->m74 = 4;
-    self->tail = &self->head;
-    MsvQueue *q = &self->q;
+s32 MsvPlayer::Method_27EE4() {
+    this->m44.Lock();
+    this->b7D = true;
+    this->m78 = 0xBBB;
+    this->m74 = 4;
+    this->tail = &this->head;
+    MsvQueue *q = &this->q;
     q->count = 0;
-    self->m50 = 0;
-    self->b7C = false;
-    self->m60 = 0;
-    self->m68 = 0;
-    self->m54 = 0;
-    self->m58 = 0;
-    self->m70 = 0;
-    self->head = 0;
-    self->Start(0);
-    self->m44.Unlock();
+    this->m50 = 0;
+    this->b7C = false;
+    this->m60 = 0;
+    this->m68 = 0;
+    this->m54 = 0;
+    this->m58 = 0;
+    this->m70 = 0;
+    this->head = 0;
+    this->Start(0);
+    this->m44.Unlock();
     return 0;
 }
 #else
@@ -385,42 +388,43 @@ public:
     u8 pad7E[2];
     VidInfo_28068 cur;
     VidInfo_28068 info;
+    s32 Method_28068(VidInfo_28068 *info);
 };
 struct MsvPlayer;
 extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
 extern "C" s32 sceMpegAvcDecodeDetail2(s32, s32 *);
 extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
 
-extern "C" s32 func_00028068(VidPlayer_28068 *self, VidInfo_28068 *info) {
+s32 VidPlayer_28068::Method_28068(VidInfo_28068 *info) {
     s32 detail;
     s32 mpeg = info->m28;
     s32 a = info->m24;
     if (!info->b3) {
-        self->info = *info;
+        this->info = *info;
         if (info->b1) {
-            self->b7C = 1;
-            self->b7D = 0;
-            self->cur = *info;
+            this->b7C = 1;
+            this->b7D = 0;
+            this->cur = *info;
         }
     }
     s32 ret;
     if (info->b3) {
-        ret = self->Start(&self->m6C);
-        self->m68 = self->m6C * 0xBBB;
+        ret = this->Start(&this->m6C);
+        this->m68 = this->m6C * 0xBBB;
     } else {
-        ret = sceMpegAvcDecode(mpeg, a, 0x300, 0, &self->m6C);
+        ret = sceMpegAvcDecode(mpeg, a, 0x300, 0, &this->m6C);
     }
-    self->m70 = self->m6C;
+    this->m70 = this->m6C;
     if (ret != 0) {
         ret = sceMpegAvcDecodeDetail2(mpeg, &detail);
-    } else if (self->m6C > 0) {
-        s32 next = self->Next();
+    } else if (this->m6C > 0) {
+        s32 next = this->Next();
         if (next == 0) {
             return -1;
         }
-        func_00028594((MsvPlayer *)self, (MsvItem *)next);
-        if (self->m50 == 0) {
-            self->Start(0);
+        func_00028594((MsvPlayer *)this, (MsvItem *)next);
+        if (this->m50 == 0) {
+            this->Start(0);
         }
     }
     return ret;
@@ -452,37 +456,37 @@ INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028528);
 
 extern "C" void func_0002BF9C(u8 *a0, s32);
 
-extern "C" s32 func_00028594(MsvPlayer *self, MsvItem *item) {
+s32 MsvPlayer::Method_28594(MsvItem *item) {
     s32 ret = 1;
-    if (self->b64) {
-        if (self->m60 < self->m78) {
-            item->mC = self->m8C;
+    if (this->b64) {
+        if (this->m60 < this->m78) {
+            item->mC = this->m8C;
             item->p0 = 1;
-            self->m60 = 0;
-            self->b64 = 0;
+            this->m60 = 0;
+            this->b64 = 0;
         } else {
-            MsvQueue *q = &self->q;
+            MsvQueue *q = &this->q;
             q->mtx.Lock();
             q->Remove((s32)item);
             q->mtx.Unlock();
-            self->m60 -= self->m78;
+            this->m60 -= this->m78;
             ret = 0;
         }
     }
-    if (self->b64) return ret;
-    if (self->m68 != 0) {
-        if (self->m68 <= self->m78) {
-            self->m50 = 0;
-            self->m68 = 0;
-            self->sink->v20();
-            self->head = 0;
+    if (this->b64) return ret;
+    if (this->m68 != 0) {
+        if (this->m68 <= this->m78) {
+            this->m50 = 0;
+            this->m68 = 0;
+            this->sink->v20();
+            this->head = 0;
             item->b1 = 1;
-            self->tail = &self->head;
+            this->tail = &this->head;
         } else {
-            self->m68 -= self->m78;
+            this->m68 -= this->m78;
         }
     }
-    func_0002BF9C((u8 *)self + 0x160, (s32)item);
+    func_0002BF9C((u8 *)this + 0x160, (s32)item);
     return ret;
 }
 #endif

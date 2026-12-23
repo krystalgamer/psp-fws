@@ -23,9 +23,10 @@ struct Evt1D1F4 {
 struct Self1D1F4 {
     u32 f00;
     s32 f04;
+    s32 Method_1D1F4(Evt1D1F4 *evt);
 };
 
-extern "C" s32 func_0001D1F4(Self1D1F4 *self, Evt1D1F4 *evt) {
+s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
     s32 ret = -1;
     switch (evt->type) {
         case 1:
@@ -35,7 +36,7 @@ extern "C" s32 func_0001D1F4(Self1D1F4 *self, Evt1D1F4 *evt) {
             ret = 0;
             break;
         case 4: {
-            Obj1D1F4 *o = (Obj1D1F4 *)func_00015A00(self->f04, (s32)evt, 1, 5, 0);
+            Obj1D1F4 *o = (Obj1D1F4 *)func_00015A00(this->f04, (s32)evt, 1, 5, 0);
             if (o == 0) {
                 ret = -1;
                 break;

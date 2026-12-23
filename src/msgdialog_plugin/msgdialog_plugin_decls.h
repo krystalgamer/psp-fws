@@ -44,6 +44,9 @@ typedef struct MsgDialogParam {
 typedef struct MsgDialogPlugin {
     u8 unk0[0x1D0];
     s32 unk1D0;
+#ifdef __cplusplus
+    void Show();
+#endif
 } MsgDialogPlugin;
 
 /* error code -> message tables (copied to the stack by func_000009E0) */
@@ -176,7 +179,6 @@ s32 func_00000B98(s32 w);
 void func_00000BC8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000BE4(void);
 void func_00000C0C(void);
-void func_00000C58(MsgDialogPlugin *self);
 M2C_UNK func_00000CC4(...);
 s32 func_00000E88(s32);
 void func_00000EB8(s32 arg0, s32 arg1);

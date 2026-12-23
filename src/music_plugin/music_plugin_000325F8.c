@@ -159,6 +159,7 @@ struct Self32CF8 {
     u8 pad68[4];
     Arr6C arr6C;
     const char *path() const { return p10 != NULL ? p10 : buf14; }
+    s32 Method_32CF8(Item32CF8 *child, u8 force);
 };
 
 struct V_33734;
@@ -192,13 +193,13 @@ struct Mgr32CF8 {
     ~Mgr32CF8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
 };
 
-extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
+s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
     if (child == NULL) {
         return 0x80070057;
     }
 
-    Iter32CF8 it = self->arr5C.begin();
-    for (; it != self->arr5C.end(); it++) {
+    Iter32CF8 it = this->arr5C.begin();
+    for (; it != this->arr5C.end(); it++) {
         if (*it.p == child) {
             s32 n;
             switch (child->f58) {
@@ -219,7 +220,7 @@ extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
                     }
                 }
                 paths[cnt] = NULL;
-                const char *p1 = self->path();
+                const char *p1 = this->path();
                 Mgr32CF8 mgr(p1);
                 const char *f = func_0001B66C(&mgr, D_0005E5FC);
                 if (f == NULL) {
@@ -228,11 +229,11 @@ extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
                 s32 id = func_0003DE7C(child);
                 s32 r = func_00033DB0((s32)f, (s32)&id, 1);
                 if (r >= 0) {
-                    erase5C(&self->arr5C, it);
+                    erase5C(&this->arr5C, it);
                     r = child->v10();
                     if (r >= 0) {
                         if (cnt > 0) {
-                            const char *p2 = self->path();
+                            const char *p2 = this->path();
                             Mgr32CF8 mgr2(p2);
                             const char *f2 = func_0001B66C(&mgr2, D_0005E5E4);
                             if (f2 != NULL) {
@@ -259,14 +260,14 @@ extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
                     }
                     child->v04();
                     if (r >= 0) {
-                        func_00034608(self->path());
+                        func_00034608(this->path());
                     }
                 }
                 return r;
             }
             case 3: {
                 if (force == 0) {
-                    s32 r = func_000347F0((void *)self->path());
+                    s32 r = func_000347F0((void *)this->path());
                     if (r < 0) return r;
                     if (r != 0) return 0x80040002;
                 }
@@ -304,9 +305,9 @@ extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
                         }
                     }
                     if (r >= 0) {
-                        func_00034608(self->path());
+                        func_00034608(this->path());
                         if (force != 0) {
-                            r = func_000348C8(self->path());
+                            r = func_000348C8(this->path());
                         }
                     }
                 }
@@ -333,7 +334,7 @@ extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
                 }
                 s32 r = child->v10();
                 if (r < 0) return r;
-                erase5C(&self->arr5C, it);
+                erase5C(&this->arr5C, it);
                 child->v04();
                 return r;
             }
@@ -343,12 +344,12 @@ extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
         }
     }
 
-    Iter6C it2 = self->arr6C.begin();
-    for (; it2 != self->arr6C.end(); it2++) {
+    Iter6C it2 = this->arr6C.begin();
+    for (; it2 != this->arr6C.end(); it2++) {
         if (*it2.p == child) {
             s32 r = child->v10();
             if (r >= 0) {
-                erase6C(&self->arr6C, it2);
+                erase6C(&this->arr6C, it2);
                 child->v04();
             }
             return r;
@@ -395,16 +396,17 @@ struct Arr33488 : public Arr_0001AEA8 {
 struct Self33488 {
     u8 pad0[0x5C];
     Arr33488 arr5C;
+    s32 Method_33488();
 };
 
-extern "C" s32 func_00033488(Self33488 *self) {
+s32 Self33488::Method_33488() {
     Arr33488 tmp;
-    func_0001AFE4(&tmp, &self->arr5C);
-    self->arr5C.Clear();
+    func_0001AFE4(&tmp, &this->arr5C);
+    this->arr5C.Clear();
     for (Iter33488 it = tmp.begin(); it != tmp.end(); it++) {
         s32 inserted = 0;
         if ((*it.p)->f58 == 4) {
-            for (Iter33488 it2 = self->arr5C.begin(); it2 != self->arr5C.end(); it2++) {
+            for (Iter33488 it2 = this->arr5C.begin(); it2 != this->arr5C.end(); it2++) {
                 if ((*it2.p)->f58 == 4) {
                     Item33488 *item = *it.p;
                     Item33488 *cur = *it2.p;
@@ -417,7 +419,7 @@ extern "C" s32 func_00033488(Self33488 *self) {
                     if (cmp < 0) {
                         Iter33488 ret;
                         Iter33488 pos = it2;
-                        func_0001B074(&ret, &self->arr5C, &pos, it.p);
+                        func_0001B074(&ret, &this->arr5C, &pos, it.p);
                         inserted = 1;
                         break;
                     }
@@ -425,10 +427,10 @@ extern "C" s32 func_00033488(Self33488 *self) {
             }
         }
         if (!inserted) {
-            func_0001AEFC(&self->arr5C, it.p);
+            func_0001AEFC(&this->arr5C, it.p);
         }
     }
-    func_0001AC18((struct Self1AA9C *)self);
+    func_0001AC18((struct Self1AA9C *)this);
     func_0001ADC4((s32)&tmp);
     return 0;
 }
@@ -1501,13 +1503,13 @@ s32 Class_0005E768::Load() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000361BC(Class_0005E718 *self, Arr_00035FC8 *arr) {
+s32 Class_0005E718::Method_361BC(Arr_00035FC8 *arr) {
     arr->Clear();
     s32 off = 0x350;
-    s32 cnt = *(s32 *)((u8 *)self + 0x2C);
+    s32 cnt = *(s32 *)((u8 *)this + 0x2C);
     for (; cnt > 0; cnt--) {
-        s32 v = self->GetU16(off);
-        if (v > 0 && v <= *(s32 *)((u8 *)self + 0x2C)) {
+        s32 v = this->GetU16(off);
+        if (v > 0 && v <= *(s32 *)((u8 *)this + 0x2C)) {
             u32 n = arr->count;
             bool found = false;
             for (u32 i = 0; i < n; i++) {

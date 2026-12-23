@@ -23,3 +23,6 @@ _ZN14Class_0001FDF84InitEv = func_00009204;
 _ZN14Class_0001FDF85ClearEv = func_00009220;
 _ZN9VStrArray7ReserveEi = func_00011308;
 _ZTV14Class_0001FE30 = D_0001FE30 - 8;
+func_000068B4 = _ZN9SuPageCtx14DispatchActionEii;
+func_00009E24 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
+_ZN9SuPageCtx9SetupListEv = func_00006E94;

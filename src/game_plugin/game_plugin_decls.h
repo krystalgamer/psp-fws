@@ -971,7 +971,7 @@ extern func_ptr D_00011564[];
 #ifdef __cplusplus
 extern Class_00012158 D_0001157C;
 #endif
-extern s32 D_00011580;
+extern paf::View *D_00011580;
 #ifdef __cplusplus
 extern paf::View *D_00011584;
 #endif

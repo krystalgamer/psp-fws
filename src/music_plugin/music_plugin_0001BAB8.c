@@ -71,8 +71,27 @@ extern "C" {
     extern s32 D_00061FE0, D_00061FE4, D_00061FE8, D_00061FEC, D_00061FF0, D_00061FF4, D_0006201C, D_0006204C;
 }
 
-extern "C" s32 func_0001BD04(u8 *self) {
-    *(u8 *) (self + 0x14) = 1;
+struct Entry1BE08 {
+    void *f00;
+    s32 f04;
+    s32 f08;
+};
+struct Obj1BE08 {
+    void *vt;
+    s32 f04;
+    s32 f08;
+    Entry1BE08 *f0C;
+    s32 f10;
+    u8 f14;
+    u8 f15[0x401];
+    u8 pad416[2];
+    s32 f418;
+    s32 Method_1BD04();
+    s32 Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5);
+};
+
+s32 Obj1BE08::Method_1BD04() {
+    f14 = 1;
     s32 r = func_0001E840();
     func_0001E978((s32) func_0001DF68);
     func_0001E8C0((s32) func_0001DBF0);
@@ -106,22 +125,6 @@ struct Item1BE08 {
     void *f10;
     u8 f14;
 };
-struct Entry1BE08 {
-    void *f00;
-    s32 f04;
-    s32 f08;
-};
-struct Obj1BE08 {
-    void *vt;
-    s32 f04;
-    s32 f08;
-    Entry1BE08 *f0C;
-    s32 f10;
-    u8 f14;
-    u8 f15[0x401];
-    u8 pad416[2];
-    s32 f418;
-};
 extern "C" {
 s32 func_0001D144(void *);
 s32 func_00016418(s32, struct Node35 *x);
@@ -132,26 +135,26 @@ s32 func_0001C1A0(s32, s32, s32, s32, s32);
 void func_0001D0D4(void *, s32, s32);
 extern u8 D_00061FDA;
 }
-extern "C" s32 func_0001BE08(Obj1BE08 *self, s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
-    if (__builtin_expect(self->f14 == 0, 0)) {
+s32 Obj1BE08::Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
+    if (__builtin_expect(this->f14 == 0, 0)) {
         return 0x80040A00;
     }
     if (arg3 == 0) {
-        arg1 = func_0001D144(self);
+        arg1 = func_0001D144(this);
     }
-    arg1 = func_00016418(self->f04, arg1);
+    arg1 = func_00016418(this->f04, arg1);
     s32 idx = 0;
-    func_00017CF0(self->f04, arg1);
+    func_00017CF0(this->f04, arg1);
     Entry1BE08 *arr = 0;
-    s32 r = func_0001C1A0((s32) self, (s32) &idx, arg1, arg4, (s32) &arr);
+    s32 r = func_0001C1A0((s32) this, (s32) &idx, arg1, arg4, (s32) &arr);
     if (r != 0) {
-        func_00017D0C(self->f04, arg1);
+        func_00017D0C(this->f04, arg1);
         return r;
     }
     s32 extra = 0;
-    func_00017D0C(self->f04, self->f08);
-    self->f08 = arg1;
-    s32 count = func_000165FC(self->f04, arg1);
+    func_00017D0C(this->f04, this->f08);
+    this->f08 = arg1;
+    s32 count = func_000165FC(this->f04, arg1);
     if (arg5 != 0) {
         D_00061FDA = 1;
         func_0001EBC8();
@@ -160,20 +163,20 @@ extern "C" s32 func_0001BE08(Obj1BE08 *self, s32 arg1, s32 *arg2, u8 arg3, s32 a
     }
     s32 sel = arr[idx].f08;
     func_0001EA14((s32) arr, count, 0);
-    func_0001C66C((s32) self);
-    func_0001D1B0((MusicMainObj *)((s32) self));
-    self->f0C = arr;
-    Item1BE08 *it = (Item1BE08 *) func_00016774(self->f04, self->f08, sel);
+    func_0001C66C((s32) this);
+    func_0001D1B0((MusicMainObj *)((s32) this));
+    this->f0C = arr;
+    Item1BE08 *it = (Item1BE08 *) func_00016774(this->f04, this->f08, sel);
     if (it != 0) {
         void *nm = it->f10 ? it->f10 : &it->f14;
-        if (sce_paf_private_memcmp((s32) self->f15, (s32) nm, 0x401) == 0) {
-            extra = self->f418;
+        if (sce_paf_private_memcmp((s32) this->f15, (s32) nm, 0x401) == 0) {
+            extra = this->f418;
         } else {
             extra = 0;
         }
-        func_0001D6A8((char *) self, 0);
+        func_0001D6A8((char *) this, 0);
         if (__builtin_expect(arg4 != 0, 1)) {
-            func_0001D0D4(self, idx, extra);
+            func_0001D0D4(this, idx, extra);
         }
     }
     if (arg2 != 0) {

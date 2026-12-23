@@ -143,40 +143,6 @@ void func_000173B0(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
 }
 
 #if FW_VERSION == 100
-struct C10654_1C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual u8 *v9();
-};
-struct C10654 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual s32 v3();
-    VStr f04;
-    s32 f10;
-    s32 f14;
-    Class_00025138 *f18;
-    Class_0001FC98 *f1C;
-    s32 f20;
-    s32 f24;
-    Class_000250E0 *f28;
-    s32 f2C;
-    Class_000252A0 *f30;
-    s32 f34;
-    s32 f38;
-    void *cb[4];
-    void *f4C;
-    u8 f50;
-    s32 Init(s32 arg1, s32 arg2);
-};
 extern const char D_0001FCF0[];
 extern "C" s32 func_000108E8(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);

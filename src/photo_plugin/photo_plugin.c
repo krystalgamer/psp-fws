@@ -336,7 +336,7 @@ void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B38 == NULL) {
 
     } else {
-        func_0000CF88(D_00031B38, arg0, arg1, arg2);
+        ((PhListView *)D_00031B38)->OnItemEvent(arg0, arg1, arg2);
     }
 }
 
@@ -676,7 +676,7 @@ void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B3C == NULL) {
 
     } else {
-        func_0000CF88(D_00031B3C, arg0, arg1, arg2);
+        ((PhListView *)D_00031B3C)->OnItemEvent(arg0, arg1, arg2);
     }
 }
 

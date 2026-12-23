@@ -116,18 +116,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_00020308", func_00020774);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002087C(Class_00043250 *self, s32 a1, s32 a2, s32 a3) {
+void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
     switch (a2) {
     case 0:
         switch (a3) {
         case 0:
-            self->m774 = 2;
+            this->m774 = 2;
             break;
         case 1:
             break;
         case 2:
         case 3:
-            self->m774 = 0;
+            this->m774 = 0;
             break;
         }
         break;
@@ -141,7 +141,7 @@ extern "C" void func_0002087C(Class_00043250 *self, s32 a1, s32 a2, s32 a3) {
         msg.arg0 = 0;
         msg.arg1 = 0;
         msg.arg2 = 0;
-        ((CMsgQue *)((u8 *)self + 0x14))->Push(&msg);
+        ((CMsgQue *)((u8 *)this + 0x14))->Push(&msg);
         break;
     }
     }
@@ -163,11 +163,11 @@ struct S2091C_In {
     s32 f0, f4, f8, fC, f10, f14;
 };
 
-extern "C" s32 func_0002091C(Class_00043250 *self) {
+s32 Class_00043250::Method_2091C() {
     S2091C_Out out;
     S2091C_In in;
-    if (func_0003790C(&self->m40, &out.f2C) == 0) {
-        V2091C_Obj *o = *(V2091C_Obj **)((u8 *)self + 0x764);
+    if (func_0003790C(&this->m40, &out.f2C) == 0) {
+        V2091C_Obj *o = *(V2091C_Obj **)((u8 *)this + 0x764);
         s32 r = o->v9(&in);
         if (r == 0) {
             out.f8 = in.f0;
@@ -180,20 +180,20 @@ extern "C" s32 func_0002091C(Class_00043250 *self) {
             out.f20 = in.f10;
             s32 b;
             if (in.f10 != 0) {
-                b = (*((u8 *)self + 0x1D0) != 0);
+                b = (*((u8 *)this + 0x1D0) != 0);
             } else {
                 b = 0;
             }
             out.f28 = b;
         }
         if (r == 0) {
-            r = func_0003797C(&self->m40, &out.f0);
+            r = func_0003797C(&this->m40, &out.f0);
             if (r == 0) {
-                out.f4 = (self->m774 != 0) ? 2 : self->m774;
+                out.f4 = (this->m774 != 0) ? 2 : this->m774;
             }
             if (r == 0) {
-                *(S2091C_Out *)((u8 *)self + 0x7A0) = out;
-                *((u8 *)self + 0x7D0) = 1;
+                *(S2091C_Out *)((u8 *)this + 0x7A0) = out;
+                *((u8 *)this + 0x7D0) = 1;
             }
         }
     }

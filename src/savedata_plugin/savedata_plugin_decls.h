@@ -95,6 +95,7 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+struct VListSpliceIter;
 class VList {
 public:
     class iterator;
@@ -105,6 +106,7 @@ public:
     void Clear();
     iterator erase(iterator pos) __asm__("func_00010E54");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_000131FC");
+    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -2791,7 +2793,6 @@ s32 func_00009FAC(SuStateObj *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
 void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
-s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0);
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n);
 #if FW_VERSION == 100
 s32 func_0000A408(SuStateObj *arg0, s32 arg1);
@@ -2807,7 +2808,6 @@ void func_0000AA2C(M2C_UNK **arg0);
 s32 func_0000AA48(s32 a, s32 b);
 s32 func_0000AA84(s32 arg0);
 s32 func_0000AAA4(s32 a, s32 b);
-s32 func_0000AAE0(void *self, s32 x, VStr *out);
 void func_0000AB0C(M2C_UNK **arg0);
 void func_0000AB44(M2C_UNK **arg0);
 void func_0000AB78(M2C_UNK **arg0);
@@ -2893,7 +2893,6 @@ s32 func_0000CB48(s32);
 s32 func_0000CB80(void);
 s32 func_0000CB90_v150(void);
 s32 func_0000CBB8(void);
-void func_0000CC00(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx);
 void func_0000CCA4(void *arg0, s32 arg1);
 s32 func_0000CD7C(SdPreviewLoader *o, s32 job);
 s32 func_0000CD88(struct Unk_func_0000CD88_0 *arg0, u32 arg1);
@@ -2938,11 +2937,7 @@ void func_0000D9C8(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
 #else
 s32 func_0000D9C8(SuStateObj *s32,  s32,  s32,  s32);
 #endif
-#if FW_VERSION == 100
-void func_0000DA2C(void *self, paf::PhWidget *w, s32 a3);
-#else
 M2C_UNK func_0000DA2C(s32);
-#endif
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000DD2C(s32 arg0, void *arg1);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
@@ -3464,7 +3459,6 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
-extern "C" s32 func_0000CCD4(SdPreviewLoader *self, s32 b, s32 x, s32 c);
 
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {
@@ -3495,19 +3489,16 @@ extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
 extern "C" s32 func_00009B3C(SuStateObj *o);
 
-extern "C" s32 func_0000A324(SuEntryTable *self, s32 a, s32 b);
 
 extern "C" s32 func_0000FDE4(SdPreviewLoader *o);
 
 extern "C" s32 func_0000FC20(Class_000212C0 *obj, s32 job);
 
-extern "C" s32 func_00012E90(SuSfoWrap *self, u8 * buf);
-
-extern "C" s32 func_00007CB4(SuPageCtx *self, s32 job);
+extern "C" s32 func_00007CB4(SuPageCtx *, s32);
 
 extern "C" s32 func_00001C2C(s32 a, s32 b, s32 c);
 
-extern "C" s32 func_00006614(SuPageCtx *self, s32 job);
+extern "C" s32 func_00006614(SuPageCtx *, s32);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);

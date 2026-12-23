@@ -29,6 +29,9 @@ struct Oma47C28 {
     volatile f32 unk8060;
     volatile s32 unk8064;
     volatile s32 unk8068;
+    s32 Method_4839C(const u8 *buf, s32 maxLen, const char *str, s32 enc);
+    s32 Method_48568(const u8 *buf, s32 maxLen, s32 enc);
+    s32 Method_4870C(s32 *out);
 };
 
 struct FrameOut47A00 {
@@ -270,7 +273,7 @@ extern "C" s32 func_00048124(Oma47C28 *obj) {
     return 0;
 }
 
-extern "C" s32 func_0004839C(void *self, const u8 *buf, s32 maxLen, const char *str, s32 enc) {
+s32 Oma47C28::Method_4839C(const u8 *buf, s32 maxLen, const char *str, s32 enc) {
     s32 matched = 1;
     s32 pos = 0;
     switch (enc) {
@@ -327,7 +330,7 @@ extern "C" s32 func_0004839C(void *self, const u8 *buf, s32 maxLen, const char *
     return matched ? pos : -1;
 }
 
-extern "C" s32 func_00048568(void *self, const u8 *buf, s32 maxLen, s32 enc) {
+s32 Oma47C28::Method_48568(const u8 *buf, s32 maxLen, s32 enc) {
     s32 matched = 1;
     s32 pos = 0;
     s32 val = 0;
@@ -391,17 +394,17 @@ extern "C" s32 func_00048568(void *self, const u8 *buf, s32 maxLen, s32 enc) {
     return matched ? val : -1;
 }
 
-extern "C" s32 func_0004870C(s32 self, s32 *out) {
+s32 Oma47C28::Method_4870C(s32 *out) {
     *out = 0;
-    if (M2C_VFIELD(self, s32, 0x8040) == (s32)0xF0000000) {
-        if (func_000562D0((MusicIoBuf8000 *)(self + 4)) == 0) {
-            func_000475A0(self);
-            *out = func_00047C28((struct Oma47C28 *)self);
-            func_000475BC(self);
+    if (unk8040 == 0xF0000000U) {
+        if (func_000562D0((MusicIoBuf8000 *)base4) == 0) {
+            func_000475A0((s32) this);
+            *out = func_00047C28(this);
+            func_000475BC((s32) this);
         } else {
-            *out = func_00047C28((struct Oma47C28 *)self);
+            *out = func_00047C28(this);
         }
     }
-    return M2C_VFIELD(self, s32, 0x8058);
+    return (s32) unk8058;
 }
 #endif

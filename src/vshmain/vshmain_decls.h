@@ -1503,8 +1503,10 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk20;
     paf::MiconRCPtr<Mp_000094E4> unk24;
     paf::MiconRCPtr<Mp_00009514> unk28;
+    ~VmMainC0();
     void Reset();
     s32 GetFlag(s32 i);
+    s32 LoadMicon(s32 kind, const char **pathPtr, s32 maxSize);
 };
 typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 #endif

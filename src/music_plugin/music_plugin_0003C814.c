@@ -21,10 +21,47 @@ struct Mu3D094Str {
     }
 };
 
-extern "C" void *func_0003D094(u8 *self, s32 mode) {
+extern "C" void func_00033734();
+struct Item3D2C8 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+struct Iter3D2C8 {
+    Item3D2C8 **p;
+    Iter3D2C8(Item3D2C8 **q) : p(q) {}
+    ~Iter3D2C8() {}
+    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
+    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
+    Item3D2C8 *&operator*() const { return *p; }
+};
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+struct Vec3D2C8 {
+    Item3D2C8 **data;
+    s32 count;
+    Iter3D2C8 begin() { return Iter3D2C8(data); }
+    Iter3D2C8 end() { return Iter3D2C8(data + count); }
+    Iter3D2C8 erase(Iter3D2C8 pos) {
+        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
+    }
+};
+struct Obj3D2C8 {
+    u8 pad[0x6C];
+    Vec3D2C8 vec;
+    u8 pad74[0x10];
+    const char *path84;
+    void *Method_3D094(s32 mode);
+    s32 Method_3D2C8(Item3D2C8 *target);
+};
+
+void *Obj3D2C8::Method_3D094(s32 mode) {
     void *ret = 0;
     if (mode == 2) {
-        const char *p = *(const char **) (self + 0x84);
+        const char *p = path84;
         if (p != 0 && *p != 0) {
             Mu3D094Str s(p);
             const char *str = (const char *) func_0001B920((s32) &s);
@@ -40,7 +77,7 @@ extern "C" void *func_0003D094(u8 *self, s32 mode) {
                 ret = obj;
             }
         } else {
-            ret = func_00048A6C(self, mode);
+            ret = func_00048A6C(this, mode);
         }
     }
     return ret;
@@ -101,47 +138,14 @@ extern "C" s32 func_0003D234(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00033734();
-struct Item3D2C8 {
-    virtual void v0();
-    virtual void release();
-    virtual void v2();
-    virtual void v3();
-    virtual s32 close();
-};
-struct Iter3D2C8 {
-    Item3D2C8 **p;
-    Iter3D2C8(Item3D2C8 **q) : p(q) {}
-    ~Iter3D2C8() {}
-    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
-    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
-    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
-    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
-    Item3D2C8 *&operator*() const { return *p; }
-};
-typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
-struct Vec3D2C8 {
-    Item3D2C8 **data;
-    s32 count;
-    Iter3D2C8 begin() { return Iter3D2C8(data); }
-    Iter3D2C8 end() { return Iter3D2C8(data + count); }
-    Iter3D2C8 erase(Iter3D2C8 pos) {
-        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
-    }
-};
-struct Obj3D2C8 {
-    u8 pad[0x6C];
-    Vec3D2C8 vec;
-};
-
-extern "C" s32 func_0003D2C8(Obj3D2C8 *self, Item3D2C8 *target) {
+s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
     if (target == 0) return (s32)0x80070057;
-    for (Iter3D2C8 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (Iter3D2C8 it = this->vec.begin(); it != this->vec.end(); it++) {
         Item3D2C8 *cur = *it;
         if (cur == target) {
             s32 r = cur->close();
             if (r >= 0) {
-                self->vec.erase(it);
+                this->vec.erase(it);
                 cur->release();
             }
             return r;

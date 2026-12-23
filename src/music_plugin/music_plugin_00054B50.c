@@ -71,24 +71,25 @@ struct Obj_54D8C {
     u32 *buf;
     u8 pad1[0x4132 - 0x48];
     u8 used_edram;
+    s32 Method_54D8C();
 };
 
-extern "C" s32 func_00054D8C(Obj_54D8C *self) {
+s32 Obj_54D8C::Method_54D8C() {
     s32 r;
-    if (self->buf == 0) return 4;
-    r = sceAudiocodecCheckNeedMem(self->buf, 0x1002);
+    if (this->buf == 0) return 4;
+    r = sceAudiocodecCheckNeedMem(this->buf, 0x1002);
     if (r < 0) return 0x61;
-    if (self->buf[4] >= 0x4040) return 4;
-    r = sceAudiocodecGetEDRAM(self->buf, 0x1002);
+    if (this->buf[4] >= 0x4040) return 4;
+    r = sceAudiocodecGetEDRAM(this->buf, 0x1002);
     if (r == 0) {
-        self->used_edram = 1;
+        this->used_edram = 1;
     } else if (r == (s32)0x807F0003) {
-        self->used_edram = 0;
-        self->buf[3] = ((u32)self + 0x132) & ~0x3F;
+        this->used_edram = 0;
+        this->buf[3] = ((u32)this + 0x132) & ~0x3F;
     } else {
         return -1;
     }
-    r = sceAudiocodecInit(self->buf, 0x1002);
+    r = sceAudiocodecInit(this->buf, 0x1002);
     if (r < 0) return -1;
     return 0;
 }

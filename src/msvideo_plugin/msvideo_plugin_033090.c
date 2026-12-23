@@ -124,18 +124,19 @@ struct Self_28C5C {
     u8 m18[0x84];
     u8 m9C[0x2F5];
     bool flag;
+    s32 Method_28C5C(s32 a1, s32 a2, s32 a3);
 };
 
-extern "C" s32 func_00028C5C(Self_28C5C *self, s32 a1, s32 a2, s32 a3) {
+s32 Self_28C5C::Method_28C5C(s32 a1, s32 a2, s32 a3) {
     Msg_28C5C msg;
     msg.a = a2;
     msg.b = a3;
     msg.c = a1;
-    u8 *m18 = self->m18;
-    if (self->flag) {
+    u8 *m18 = this->m18;
+    if (this->flag) {
         func_000247F4((s32)m18, (s32)&msg);
     } else {
-        func_0003470C(self->m9C, a1);
+        func_0003470C(this->m9C, a1);
     }
     return 0;
 }

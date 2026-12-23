@@ -32,15 +32,16 @@ struct Mv259DC {
     CMutex mtx;
     u8 pad4C[0x78 - 0x4C];
     MvSlot slots[4];
+    s32 Method_259DC();
 };
 
-extern "C" s32 func_000259DC(Mv259DC *self) {
+s32 Mv259DC::Method_259DC() {
     s32 ret = 0;
     u8 *codec;
     s32 i;
-    self->mtx.Lock();
-    if (*((u8 *) self + 0x4C) == 0) {
-        *((u8 *) self + 0x4C) = 1;
+    this->mtx.Lock();
+    if (*((u8 *) this + 0x4C) == 0) {
+        *((u8 *) this + 0x4C) = 1;
         codec = D_0004ECC0;
         sceAudiocodecCheckNeedMem(codec, 0x1003);
         if (sceAudiocodecGetEDRAM(codec, 0x1003) < 0) {
@@ -52,13 +53,13 @@ extern "C" s32 func_000259DC(Mv259DC *self) {
             ret = sceAudiocodecReleaseEDRAM(codec);
         }
         for (i = 0; i < 4; i++) {
-            self->slots[i].buf = sce_paf_private_memalign(0x40, 0x4000);
-            self->slots[i].size = 0x4000;
-            self->slots[i].cap = 0x4000;
-            self->slots[i].used = 0;
+            this->slots[i].buf = sce_paf_private_memalign(0x40, 0x4000);
+            this->slots[i].size = 0x4000;
+            this->slots[i].cap = 0x4000;
+            this->slots[i].used = 0;
         }
     }
-    self->mtx.Unlock();
+    this->mtx.Unlock();
     return ret;
 }
 
@@ -153,20 +154,21 @@ struct Mv25AE4Obj {
     u8 pad68[0xA0];
     Mv25AE4Pool pool108;
     u8 q128[0x10];
+    s32 Method_25AE4(Mv25AE4In *in);
 };
 
-extern "C" s32 func_00025AE4(Mv25AE4Obj *self, Mv25AE4In *in) {
+s32 Mv25AE4Obj::Method_25AE4(Mv25AE4In *in) {
     Mv25AE4Src *src = in->p10;
-    Mv25AE4Out *out = self->pool108.Alloc();
+    Mv25AE4Out *out = this->pool108.Alloc();
     if (in->b0) {
-        self->f5C = false;
+        this->f5C = false;
         out->f4 = in->f4;
-        self->f58 = in->f4;
-        if (self->f50 < 0xF00) {
-            self->f50 = 0xF00;
+        this->f58 = in->f4;
+        if (this->f50 < 0xF00) {
+            this->f50 = 0xF00;
         }
     } else {
-        self->f58 += 0xF00;
+        this->f58 += 0xF00;
         out->f4 = in->f4;
     }
     out->b1 = false;
@@ -185,34 +187,34 @@ extern "C" s32 func_00025AE4(Mv25AE4Obj *self, Mv25AE4In *in) {
         return 0;
     }
     func_000257D8(*(void **)(codec + 0x20), out->f10);
-    if (self->f50 < 0xBBB) {
-        if (self->f5D) {
-            self->f5D = false;
+    if (this->f50 < 0xBBB) {
+        if (this->f5D) {
+            this->f5D = false;
             out->b0 = true;
         }
-        if (self->f54 == 0) {
+        if (this->f54 == 0) {
             return 0;
         }
-        if (self->f54 <= 0xF00) {
+        if (this->f54 <= 0xF00) {
             out->b1 = true;
-            self->p40->v54();
-            while (self->head60 != 0) {
-                self->p40->v5C(self->head60);
-                self->head60 = self->head60->next;
+            this->p40->v54();
+            while (this->head60 != 0) {
+                this->p40->v5C(this->head60);
+                this->head60 = this->head60->next;
             }
-            self->tail64 = &self->head60;
-            self->f54 = 0;
+            this->tail64 = &this->head60;
+            this->f54 = 0;
         } else {
-            self->f54 -= 0xF00;
+            this->f54 -= 0xF00;
         }
-        func_000247F4(self->q128, out);
+        func_000247F4(this->q128, out);
     } else {
-        self->f5D = true;
-        self->pool108.Free(out);
-        if (self->f50 < 0xF00) {
-            self->f50 = 0;
+        this->f5D = true;
+        this->pool108.Free(out);
+        if (this->f50 < 0xF00) {
+            this->f50 = 0;
         } else {
-            self->f50 -= 0xF00;
+            this->f50 -= 0xF00;
         }
     }
     return 0;
