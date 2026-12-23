@@ -72,11 +72,12 @@ void func_00042A98(void *t) {
 }
 
 struct TNode_5A694 { TNode_5A694 *parent; TNode_5A694 *left; TNode_5A694 *right; };
-struct TTree_5A694 { TNode_5A694 *first; TNode_5A694 *last; };
+struct TTree_5A694 { TNode_5A694 *first; TNode_5A694 *last; 
+    void Fn_0005A694();
+};
 
-extern "C" void func_0005A694(void *tree) {
-    TTree_5A694 *t = (TTree_5A694 *) tree;
-    TNode_5A694 *n = (TNode_5A694 *) func_0005A71C((PafRbNode **) t);
+void TTree_5A694::Fn_0005A694() {
+    TNode_5A694 *n = (TNode_5A694 *) func_0005A71C((PafRbNode **) this);
     while (n) {
         if (n->left) n = n->left;
         else if (n->right) n = n->right;
@@ -90,8 +91,8 @@ extern "C" void func_0005A694(void *tree) {
             n = p;
         }
     }
-    t->first = 0;
-    t->last = 0;
+    this->first = 0;
+    this->last = 0;
 }
 
 PafRbNode *func_0005A71C(PafRbNode **root) {

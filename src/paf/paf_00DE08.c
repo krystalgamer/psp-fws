@@ -9,18 +9,19 @@ struct RbNode_DE08 {
     RbNode_DE08 *parent;
     RbNode_DE08 *left;
     RbNode_DE08 *right;
+
+    void * Fn_0000DE08();
 };
 
-extern "C" void *func_0000DE08(void *x_) {
-    RbNode_DE08 *x = (RbNode_DE08 *) x_;
-    if (x->right != 0) {
-        RbNode_DE08 *r = x->right;
+void * RbNode_DE08::Fn_0000DE08() {
+    if (this->right != 0) {
+        RbNode_DE08 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_DE08 *y = x;
+    RbNode_DE08 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

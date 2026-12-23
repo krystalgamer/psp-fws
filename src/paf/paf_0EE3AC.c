@@ -337,9 +337,11 @@ struct Vec_EEE10 {
 struct Obj_EEE10 {
     u8 pad[0x550];
     Vec_EEE10 list;
+
+    void Update();
 };
 
-extern "C" void func_000EEE10(Obj_EEE10 *self) {
+void Obj_EEE10::Update() {
     sceGuDisable(10);
     func_0011C128(0xFF404040);
     Vec3_EEE10 pos;
@@ -357,7 +359,7 @@ extern "C" void func_000EEE10(Obj_EEE10 *self) {
     sceGuMaterial(4, 0xFFFFFF);
     func_0011C18C(7);
     ((void (*)(s32))func_0011C16C)(-1);
-    for (VecIter_EEE10 it = self->list.begin(); it != self->list.end(); it++) {
+    for (VecIter_EEE10 it = this->list.begin(); it != this->list.end(); it++) {
         if (func_000DB478(*it)) {
             func_000DB708(*it);
         }
@@ -470,10 +472,11 @@ struct ObjEF13C {
     s32 f554;
     IterEF13C begin() { return IterEF13C(f550); }
     IterEF13C end() { return IterEF13C(f550 + f554); }
+
+    void Fn_000EF13C();
 };
-extern "C" void func_000EF13C(s32 a0_) {
-    ObjEF13C *a0 = (ObjEF13C *)a0_;
-    for (IterEF13C it = a0->begin(); it != a0->end(); it++) {
+void ObjEF13C::Fn_000EF13C() {
+    for (IterEF13C it = this->begin(); it != this->end(); it++) {
         (*it)->f480 = true;
     }
 }

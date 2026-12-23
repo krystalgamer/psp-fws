@@ -222,18 +222,20 @@ struct Obj_4A5A4 {
     u32 flags;
     u8 pad188[0x4];
     s32 sema;
+
+    s32 SetText(WStr_4A5A4 *str);
 };
 
-extern "C" s32 func_0004A5A4(Obj_4A5A4 *self, WStr_4A5A4 *str) {
-    sceKernelWaitSema(self->sema, 1, 0);
-    if (self->str != *str) {
-        ((void (*)(WStr_4A5A4 *, WStr_4A5A4 *))func_000481B0)(&self->str, str);
-        self->f158 = 0;
-        self->flags &= ~0x20;
-        func_000494B8((PhText100_494B8 *)self, 0);
+s32 Obj_4A5A4::SetText(WStr_4A5A4 *str) {
+    sceKernelWaitSema(this->sema, 1, 0);
+    if (this->str != *str) {
+        ((void (*)(WStr_4A5A4 *, WStr_4A5A4 *))func_000481B0)(&this->str, str);
+        this->f158 = 0;
+        this->flags &= ~0x20;
+        func_000494B8((PhText100_494B8 *)this, 0);
     }
-    sceKernelSignalSema(self->sema, 1);
-    ((void (*)(Obj_4A5A4 *))func_0004C4D8)(self);
+    sceKernelSignalSema(this->sema, 1);
+    ((void (*)(Obj_4A5A4 *))func_0004C4D8)(this);
     return 0;
 }
 #endif

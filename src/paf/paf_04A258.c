@@ -873,6 +873,8 @@ struct Dec_3A690 {
     virtual void v0C();
     virtual void v10();
     virtual s32 v14(Pt_3A690 *, void *, s32, s32, s32, s32, s32);
+
+    s32 Fn_0003A690(void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s32 a6);
 };
 
 extern "C" {
@@ -883,8 +885,7 @@ s32 func_0004990C(void *, Pt_3A690 *);
 void func_0004953C(s32, void *);
 }
 
-extern "C" s32 func_0003A690(ImageDecoder_443C4 *a0, void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s32 a6) {
-    Dec_3A690 *self = (Dec_3A690 *)a0;
+s32 Dec_3A690::Fn_0003A690(void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s32 a6) {
     Grid_3A690 *g3 = (Grid_3A690 *)a3;
     Grid_3A690 *g6 = (Grid_3A690 *)a6;
     func_000388C4(a5, a4);
@@ -916,7 +917,7 @@ extern "C" s32 func_0003A690(ImageDecoder_443C4 *a0, void *a1, Grid_3A690 *g2, v
             s32 p0 = func_0004990C(g2, &pt);
             s32 p1 = func_0004990C(g3, pPt);
             s32 p2 = func_0004990C((void *)a5, &pt);
-            if (self->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
+            if (this->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
                 ok = 0;
                 break;
             }

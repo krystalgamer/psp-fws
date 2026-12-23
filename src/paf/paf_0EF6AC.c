@@ -61,27 +61,29 @@ struct PhScrollEF900 {
     float unk340;
     float unk344;
     float unk348;
+
+    s32 SetValue(s32 a1, float val, float duration);
 };
-extern "C" s32 func_000EF900(PhScrollEF900 *self, s32 a1, float val, float duration) {
+s32 PhScrollEF900::SetValue(s32 a1, float val, float duration) {
     if (duration < 0.0f) {
         return -1;
     }
     if (val < 0.0f) {
         val = 0.0f;
     } else {
-        float maxVal = self->unk334 - self->unk338;
+        float maxVal = this->unk334 - this->unk338;
         if (maxVal < val) {
             val = maxVal;
         }
     }
     if (duration == 0.0f) {
-        duration = self->unk348;
+        duration = this->unk348;
     }
-    self->unk340 = val;
-    self->unk344 = val;
-    self->unk33C = self->unk330;
-    scePaf_DDA68BE8(self, 0x1000009, duration, 0.0f, a1, (void *) func_000EFB48, 0);
-    func_000EFA00((PhScrollObj *)self);
+    this->unk340 = val;
+    this->unk344 = val;
+    this->unk33C = this->unk330;
+    scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, a1, (void *) func_000EFB48, 0);
+    func_000EFA00((PhScrollObj *)this);
     return 0;
 }
 #else

@@ -551,17 +551,17 @@ struct __attribute__((packed)) NodeFF30 {
 struct ObjFF30 {
     u8 pad[0xC];
     u8 *base;
+
+    s32 Fn_0000FF30(const char *name, s32 tableId, s32 out_node_, s32 out_data_);
 };
 
-extern "C" s32 func_0000FF30(s32 a0_, s32 name_, s32 tableId, s32 out_node_, s32 out_data_) {
-    ObjFF30 *a0 = (ObjFF30 *)a0_;
-    const char *name = (const char *)name_;
+s32 ObjFF30::Fn_0000FF30(const char *name, s32 tableId, s32 out_node_, s32 out_data_) {
     void **out_node = (void **)out_node_;
     void **out_data = (void **)out_data_;
     u8 *tbl;
     NodeFF30 *cur = 0;
     s32 err;
-    s32 r = PAF_Resource_DOMGetNodeTable((s32)a0, (s32)tableId, (s32)&tbl);
+    s32 r = PAF_Resource_DOMGetNodeTable((s32)this, (s32)tableId, (s32)&tbl);
     u8 *t = tbl;
     if (r != 0) {
         err = -0x66;
@@ -575,11 +575,11 @@ extern "C" s32 func_0000FF30(s32 a0_, s32 name_, s32 tableId, s32 out_node_, s32
         return err;
     }
     if (PAF_Resource_DOMGetNodeFirstChild((s32)t, (s32)&tbl) == 0) {
-        u8 *base = a0->base;
+        u8 *base = this->base;
         HdrFF30 *hdr = (HdrFF30 *)(base + 0x10);
         u8 *strtbl = base + hdr->str_off;
         cur = (NodeFF30 *)tbl;
-        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_00035268)(a0, name, strtbl, &cur, tableId) != 0) {
+        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_00035268)(this, name, strtbl, &cur, tableId) != 0) {
             for (;;) {
                 if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *)(strtbl + cur->name_off), name) == 0) {
                     break;
@@ -1610,23 +1610,24 @@ struct Vec_1285C {
 struct Obj_1285C {
     u8 pad00[0x90];
     Vec_1285C vec;
+
+    s32 Fn_0001285C(void *target);
 };
 
-extern "C" s32 func_0001285C(void *a0, void *target) {
-    Obj_1285C *self = (Obj_1285C *)a0;
-    if (self->vec.size() == 0) {
+s32 Obj_1285C::Fn_0001285C(void *target) {
+    if (this->vec.size() == 0) {
         return 1;
     }
     u32 i;
-    for (i = 0; i < self->vec.size(); i++) {
-        if (self->vec.data[i] == target) {
+    for (i = 0; i < this->vec.size(); i++) {
+        if (this->vec.data[i] == target) {
             break;
         }
     }
-    if (i == self->vec.size()) {
+    if (i == this->vec.size()) {
         return 0;
     }
-    self->vec.erase(self->vec.begin() + i);
+    this->vec.erase(this->vec.begin() + i);
     return 1;
 }
 #else

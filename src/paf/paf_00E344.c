@@ -221,6 +221,7 @@ struct Action_ED28 {
     bool running;
     u8 pad12[2];
     s32 lockCount;
+    void Run();
 };
 
 static inline paf::PhWidget *find_w_ED28(Action_ED28 *self, void *d) {
@@ -229,21 +230,20 @@ static inline paf::PhWidget *find_w_ED28(Action_ED28 *self, void *d) {
 
 extern const float kOne_ED28;
 
-extern "C" void func_0000ED28(void *self_v) {
-    Action_ED28 *self = (Action_ED28 *)self_v;
-    self->running = true;
-    while (self->node != 0) {
-        switch (PAF_Resource_DOMGetNodeType(self->node)) {
+void Action_ED28::Run() {
+    this->running = true;
+    while (this->node != 0) {
+        switch (PAF_Resource_DOMGetNodeType(this->node)) {
         case 0x907: {
-            DelayData_ED28 *d = (DelayData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            self->root->SetTimeout(0x3039, d->delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000F23C, self);
-            PAF_Resource_DOMGetNodeNext(self->node, &self->node);
-            self->running = false;
+            DelayData_ED28 *d = (DelayData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            this->root->SetTimeout(0x3039, d->delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000F23C, this);
+            PAF_Resource_DOMGetNodeNext(this->node, &this->node);
+            this->running = false;
             return;
         }
         case 0x902: {
-            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_ED28(self, d);
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_ED28(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000EC48(d->mode);
@@ -253,8 +253,8 @@ extern "C" void func_0000ED28(void *self_v) {
             break;
         }
         case 0x903: {
-            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_ED28(self, d);
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_ED28(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000EC48(d->mode);
@@ -264,8 +264,8 @@ extern "C" void func_0000ED28(void *self_v) {
             break;
         }
         case 0x904: {
-            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_ED28(self, d);
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_ED28(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000EC48(d->mode);
@@ -275,8 +275,8 @@ extern "C" void func_0000ED28(void *self_v) {
             break;
         }
         case 0x905: {
-            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_ED28(self, d);
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_ED28(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000EC48(d->mode);
@@ -286,8 +286,8 @@ extern "C" void func_0000ED28(void *self_v) {
             break;
         }
         case 0x906: {
-            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_ED28(self, d);
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_ED28(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000EC48(d->mode);
@@ -297,23 +297,23 @@ extern "C" void func_0000ED28(void *self_v) {
             break;
         }
         case 0x908: {
-            void *d = PAF_Resource_DOMGetNodeData(self->node);
-            func_0000AAB8(self->view, self->root, d);
+            void *d = PAF_Resource_DOMGetNodeData(this->node);
+            func_0000AAB8(this->view, this->root, d);
             break;
         }
         case 0x909:
             InputDevice_PspPad_Lock();
-            self->lockCount++;
+            this->lockCount++;
             break;
         case 0x90A:
-            if (self->lockCount > 0) {
+            if (this->lockCount > 0) {
                 InputDevice_PspPad_Unlock();
-                self->lockCount--;
+                this->lockCount--;
             }
             break;
         case 0x90B: {
-            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_ED28(self, d);
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_ED28(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000EC48(d->mode);
@@ -326,22 +326,22 @@ extern "C" void func_0000ED28(void *self_v) {
             sce_paf_private_printf("unknown action type.\n");
             break;
         }
-        if (self->done) {
-            if (self != NULL) {
-                func_0000EAD4(self);
-                operator delete(self);
+        if (this->done) {
+            if (this != NULL) {
+                func_0000EAD4(this);
+                operator delete(this);
             }
             return;
         }
-        PAF_Resource_DOMGetNodeNext(self->node, &self->node);
+        PAF_Resource_DOMGetNodeNext(this->node, &this->node);
     }
-    ((void (*)(void *, paf::PhWidget *))func_0000519C)(self->view, self->root);
-    if (self->done) {
-        func_0000EAD4(self);
-        operator delete(self);
+    ((void (*)(void *, paf::PhWidget *))func_0000519C)(this->view, this->root);
+    if (this->done) {
+        func_0000EAD4(this);
+        operator delete(this);
         return;
     }
-    self->running = false;
+    this->running = false;
 }
 const float kOne_ED28 = 1.0f;
 #else
@@ -424,13 +424,15 @@ struct Mod_F5B0 {
     u8 pad0[0xC];
     s32 modid;
     u8 sub10[0x10];
+    void Stop1();
+    void Stop2();
+    s32 Start(s32 arg, s32 unused, s32 flag);
 };
 
-extern "C" void func_0000F150(void *self_v) {
-    Mod_F5B0 *self = (Mod_F5B0 *)self_v;
-    if (self->modid == 0) {
-        ((void (*)(void *))func_0000C2F0)(&self->sub10);
-        ((void (*)(void *))func_00001DB4)(self);
+void Mod_F5B0::Stop1() {
+    if (this->modid == 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
         return;
     }
     StopOpt_F5B0 opt;
@@ -440,21 +442,20 @@ extern "C" void func_0000F150(void *self_v) {
     opt.attr = ((s32 *(*)(void))func_000103D4)()[3];
     opt.reserved = 0;
     s32 status;
-    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
-        ((void (*)(void *))func_0000C2F0)(&self->sub10);
-        ((void (*)(void *))func_00001DB4)(self);
+    if (sceKernelStopModule(this->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
         return;
     }
-    sceKernelUnloadModule(self->modid);
-    ((void (*)(void *))func_0000C2F0)(&self->sub10);
-    ((void (*)(void *))func_00001DB4)(self);
+    sceKernelUnloadModule(this->modid);
+    ((void (*)(void *))func_0000C2F0)(&this->sub10);
+    ((void (*)(void *))func_00001DB4)(this);
 }
 
-extern "C" void func_0000F5B0(void *self_v) {
-    Mod_F5B0 *self = (Mod_F5B0 *)self_v;
-    if (self->modid == 0) {
-        ((void (*)(void *))func_0000C2F0)(&self->sub10);
-        ((void (*)(void *))func_00001DB4)(self);
+void Mod_F5B0::Stop2() {
+    if (this->modid == 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
         return;
     }
     StopOpt_F5B0 opt;
@@ -464,14 +465,14 @@ extern "C" void func_0000F5B0(void *self_v) {
     opt.attr = ((s32 *(*)(void))func_000103D4)()[3];
     opt.reserved = 0;
     s32 status;
-    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
-        ((void (*)(void *))func_0000C2F0)(&self->sub10);
-        ((void (*)(void *))func_00001DB4)(self);
+    if (sceKernelStopModule(this->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
         return;
     }
-    sceKernelUnloadModule(self->modid);
-    ((void (*)(void *))func_0000C2F0)(&self->sub10);
-    ((void (*)(void *))func_00001DB4)(self);
+    sceKernelUnloadModule(this->modid);
+    ((void (*)(void *))func_0000C2F0)(&this->sub10);
+    ((void (*)(void *))func_00001DB4)(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F150);
@@ -483,7 +484,7 @@ INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F5B0);
 struct SMOption_F670 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };
 extern "C" s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, SMOption_F670 *opt);
 
-extern "C" s32 func_0000F670(char *self, s32 arg, s32 unused, s32 flag) {
+s32 Mod_F5B0::Start(s32 arg, s32 unused, s32 flag) {
     s32 status;
     SMOption_F670 opt;
     opt.size = 0x14;
@@ -492,9 +493,9 @@ extern "C" s32 func_0000F670(char *self, s32 arg, s32 unused, s32 flag) {
     opt.priority = ((s32 *(*)(void))func_000103D4)()[3];
     opt.attribute = 0;
     if (flag & 1) {
-        return sceKernelStartModule(*(s32 *)(self + 0xC), 4, &arg, &status, &opt);
+        return sceKernelStartModule(this->modid, 4, &arg, &status, &opt);
     }
-    return sceKernelStartModule(*(s32 *)(self + 0xC), 0, 0, &status, &opt);
+    return sceKernelStartModule(this->modid, 0, 0, &status, &opt);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F670);
@@ -548,7 +549,7 @@ paf::Module::Module(const char *name, const char *arg2, int arg3) {
         *((void **(*)(void *, void *))func_0000F8E8)(&D_001A4E20, &s) = *(void **)this;
     }
     sceKernelSignalSema(D_001A4E2C, 1);
-    ((void (*)(void *, void *, const char *, s32))func_0000F670)(*(void **)this, this, arg2, arg3);
+    ((Mod_F5B0 *)(*(void **)this))->Start((s32)this, (s32)arg2, arg3);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F310);
@@ -719,12 +720,13 @@ struct RbNode_FDDC {
 struct RbTree_FDDC {
     RbNode_FDDC *root;
     s32 count;
+
+    s32 Fn_0000FDDC(s32 key_);
 };
 
-extern "C" s32 func_0000FDDC(s32 tree_, s32 key_) {
-    RbTree_FDDC *tree = (RbTree_FDDC *) tree_;
+s32 RbTree_FDDC::Fn_0000FDDC(s32 key_) {
     const Str_FDDC &key = *(const Str_FDDC *) key_;
-    RbNode_FDDC *n = tree->root;
+    RbNode_FDDC *n = this->root;
     RbLess_FDDC less;
 
     while (n != 0) {
@@ -757,11 +759,15 @@ struct RbNode_FAD4 {
     u8 kv[0x10];
     s8 color;
     inline bool isRoot() const { return parent == 0; }
+
+    void * Fn_0000FE24();
 };
 
 struct RbTree_FAD4 {
     RbNode_FAD4 *root;
     s32 count;
+
+    void Fn_0000FAD4(RbNode_FAD4 *z);
 };
 
 struct RbNode_FE94;
@@ -770,9 +776,7 @@ extern "C" void *func_0000FE24(void *);
 extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p);
 
 // symbol: func_0000FAD4
-extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
-    RbTree_FAD4 *tree = (RbTree_FAD4 *) tree_;
-    RbNode_FAD4 *z = (RbNode_FAD4 *) z_;
+void RbTree_FAD4::Fn_0000FAD4(RbNode_FAD4 *z) {
     RbNode_FAD4 *y;
     RbNode_FAD4 *p;
     bool needFixup = false;
@@ -810,13 +814,13 @@ extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
             y->parent->right = x;
         }
     } else {
-        tree->root = x;
+        this->root = x;
     }
 
     if (y != z) {
         y->parent = z->parent;
         if (z->parent == 0) {
-            tree->root = y;
+            this->root = y;
         } else if (z->parent->left == z) {
             z->parent->left = y;
         } else {
@@ -834,12 +838,12 @@ extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
     }
 
     if (needFixup) {
-        func_0000FE94((RbTree_FE94 *) tree, (RbNode_FE94 *) x, (RbNode_FE94 *) p);
+        func_0000FE94((RbTree_FE94 *) this, (RbNode_FE94 *) x, (RbNode_FE94 *) p);
     }
 
     ((void (*)(void *)) func_00001DB4)(z->kv);
     sce_paf_private_free2(z);
-    tree->count--;
+    this->count--;
 }
 
 #if FW_VERSION == 100
@@ -885,6 +889,8 @@ struct RbNode_FC2C {
 struct RbTree_FC2C {
     RbNode_FC2C *root;
     s32 count;
+
+    void * Fn_0000FC2C(void *kv_, bool *inserted);
 };
 
 extern "C" void func_00010078(void *, void *);
@@ -893,18 +899,17 @@ static inline bool BothRed_FC2C(const RbNode_FC2C *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-extern "C" void *func_0000FC2C(void *tree_, void *kv_, bool *inserted) {
-    RbTree_FC2C *tree = (RbTree_FC2C *) tree_;
+void * RbTree_FC2C::Fn_0000FC2C(void *kv_, bool *inserted) {
     const RbPair_FC2C &kv = *(const RbPair_FC2C *) kv_;
     RbNode_FC2C *parent = 0;
     s32 dir = 0;
-    RbNode_FC2C *n = tree->root;
+    RbNode_FC2C *n = this->root;
     RbLess_FC2C less;
 
     while (n != 0) {
         parent = n;
         if (BothRed_FC2C(n)) {
-            func_00010078(tree, n);
+            func_00010078(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -925,14 +930,14 @@ extern "C" void *func_0000FC2C(void *tree_, void *kv_, bool *inserted) {
         new (n) RbNode_FC2C(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_00010078(tree, n);
+    this->count++;
+    func_00010078(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -943,16 +948,15 @@ INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FC2C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_0000FE24(void *x_) {
-    RbNode_FAD4 *x = (RbNode_FAD4 *) x_;
-    if (x->right != 0) {
-        RbNode_FAD4 *r = x->right;
+void * RbNode_FAD4::Fn_0000FE24() {
+    if (this->right != 0) {
+        RbNode_FAD4 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_FAD4 *y = x;
+    RbNode_FAD4 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

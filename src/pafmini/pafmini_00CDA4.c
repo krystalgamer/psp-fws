@@ -47,6 +47,8 @@ struct RbNode_CDA4 {
 struct RbTree_CDA4 {
     RbNode_CDA4 *root;
     s32 count;
+
+    void * Fn_0000CDA4(const void *kv_, bool *inserted);
 };
 
 extern "C" void func_0000D978(void *, void *);
@@ -55,18 +57,17 @@ static inline bool BothRed_CDA4(const RbNode_CDA4 *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-extern "C" void *func_0000CDA4(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_CDA4 *tree = (RbTree_CDA4 *) tree_;
+void * RbTree_CDA4::Fn_0000CDA4(const void *kv_, bool *inserted) {
     const RbPair_CDA4 &kv = *(const RbPair_CDA4 *) kv_;
     RbNode_CDA4 *parent = 0;
     s32 dir = 0;
-    RbNode_CDA4 *n = tree->root;
+    RbNode_CDA4 *n = this->root;
     RbLess_CDA4 less;
 
     while (n != 0) {
         parent = n;
         if (BothRed_CDA4(n)) {
-            func_0000D978(tree, n);
+            func_0000D978(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -87,14 +88,14 @@ extern "C" void *func_0000CDA4(void *tree_, const void *kv_, bool *inserted) {
         new (n) RbNode_CDA4(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0000D978(tree, n);
+    this->count++;
+    func_0000D978(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -122,22 +123,23 @@ struct RbNode_CF9C {
 struct RbTree_CF9C {
     RbNode_CF9C *root;
     s32 count;
+
+    void * Fn_0000CF9C(const void *kv_, bool *inserted);
 };
 
 extern "C" void func_0000DAEC(void *, void *);
 
-extern "C" void *func_0000CF9C(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_CF9C *tree = (RbTree_CF9C *) tree_;
+void * RbTree_CF9C::Fn_0000CF9C(const void *kv_, bool *inserted) {
     const RbPair_CF9C &kv = *(const RbPair_CF9C *) kv_;
     RbNode_CF9C *parent = 0;
     s32 dir = 0;
-    RbNode_CF9C *n = tree->root;
+    RbNode_CF9C *n = this->root;
     RbLess_CF9C less;
 
     while (n != 0) {
         parent = n;
         if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
-            func_0000DAEC(tree, n);
+            func_0000DAEC(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -166,14 +168,14 @@ extern "C" void *func_0000CF9C(void *tree_, const void *kv_, bool *inserted) {
         n->right = 0;
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0000DAEC(tree, n);
+    this->count++;
+    func_0000DAEC(this, n);
     if (inserted != 0) {
         *inserted = true;
     }

@@ -1523,11 +1523,12 @@ struct RbNode_13BF8 {
 struct RbTree_13BF8 {
     RbNode_13BF8 *root;
     s32 count;
+
+    M2C_UNK Fn_00013BF8();
 };
 
-extern "C" M2C_UNK func_00013BF8(s32 tree_) {
-    RbTree_13BF8 *tree = (RbTree_13BF8 *) tree_;
-    RbNode_13BF8 *n = (RbNode_13BF8 *) func_00013570((PafRbNode **) tree);
+M2C_UNK RbTree_13BF8::Fn_00013BF8() {
+    RbNode_13BF8 *n = (RbNode_13BF8 *) func_00013570((PafRbNode **) this);
     while (n != 0) {
         if (n->left != 0) {
             n = n->left;
@@ -1547,8 +1548,8 @@ extern "C" M2C_UNK func_00013BF8(s32 tree_) {
             n = p;
         }
     }
-    tree->root = 0;
-    tree->count = 0;
+    this->root = 0;
+    this->count = 0;
 }
 
 PafRbNode *func_00013570(PafRbNode **root) {

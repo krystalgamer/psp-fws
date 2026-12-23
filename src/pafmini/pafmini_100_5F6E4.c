@@ -173,14 +173,14 @@ struct Vec_48B08 {
 struct Obj_48B08 {
     s32 f0;
     Vec_48B08 vec;
+
+    s32 Fn_00048B08(paf::PhEvent *out, s32 idx);
 };
-extern "C" s32 func_00048B08(void *self_, void *out_, s32 idx) {
-    Obj_48B08 *self = (Obj_48B08 *)self_;
-    paf::PhEvent *out = (paf::PhEvent *)out_;
-    if (idx >= self->vec.size() || idx < 0) {
+s32 Obj_48B08::Fn_00048B08(paf::PhEvent *out, s32 idx) {
+    if (idx >= this->vec.size() || idx < 0) {
         return 0;
     }
-    *out = self->vec.d[idx];
+    *out = this->vec.d[idx];
     return 1;
 }
 #else
@@ -210,12 +210,13 @@ struct Vec48 {
         return ((Iter48<Ent48> (*)(Vec48 *, Iter48<Ent48>, Iter48<Ent48>))func_00048E2C)(this, pos, pos + 1);
     }
 };
-struct Obj48 { s32 f0; Vec48 vec; };
+struct Obj48 { s32 f0; Vec48 vec; 
+    s32 Fn_00048B70(void *a1);
+};
 
-extern "C" s32 func_00048B70(void *a0_, void *a1) {
-    Obj48 *a0 = (Obj48 *)a0_;
-    if (!func_00048B08(a0, a1, 0)) return 0;
-    a0->vec.erase(a0->vec.begin());
+s32 Obj48::Fn_00048B70(void *a1) {
+    if (!func_00048B08(this, a1, 0)) return 0;
+    this->vec.erase(this->vec.begin());
     return 1;
 }
 
@@ -236,6 +237,8 @@ struct Vec_48E2C {
     s32 size() const { return n; }
     paf::PhEvent &operator[](int i) { return d[i]; }
     VecIter_48E2C begin() const { return VecIter_48E2C(d); }
+
+    s32 Fn_0004922C(s32 n);
 };
 extern "C" VecIter_48E2C func_00048F80(Vec_48E2C *v, const VecIter_48E2C &pos, const paf::PhEvent &val);
 static inline VecIter_48E2C insert_5FD88(Vec_48E2C *v, VecIter_48E2C pos, const paf::PhEvent &val) {
@@ -244,12 +247,14 @@ static inline VecIter_48E2C insert_5FD88(Vec_48E2C *v, VecIter_48E2C pos, const 
 struct Obj_5FD88 {
     s32 f0;
     Vec_48E2C vec;
+
+    bool Push(const paf::PhEvent *val, s32 idx);
 };
-extern "C" bool func_0005FD88(Obj_5FD88 *self, const paf::PhEvent *val, s32 idx) {
-    if (val == 0 || idx < 0 || idx >= self->vec.size()) {
+bool Obj_5FD88::Push(const paf::PhEvent *val, s32 idx) {
+    if (val == 0 || idx < 0 || idx >= this->vec.size()) {
         return false;
     }
-    insert_5FD88(&self->vec, self->vec.begin().add(idx), *val);
+    insert_5FD88(&this->vec, this->vec.begin().add(idx), *val);
     return true;
 }
 
@@ -353,31 +358,30 @@ extern "C" void func_00049178(s32 v_, s32 x_) {
     v->n++;
 }
 
-extern "C" s32 func_0004922C(s32 a_, s32 n) {
-    Vec_48E2C *a = (Vec_48E2C *) a_;
+s32 Vec_48E2C::Fn_0004922C(s32 n) {
     typedef paf::PhEvent T;
-    if (a->d == 0) {
-        a->d = (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->cap = n;
+    if (this->d == 0) {
+        this->d = (T *) sce_paf_private_malloc2(n * sizeof(T));
+        this->cap = n;
         return;
     }
     T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (int i = 0; i < a->n; i++) {
-        T *src = &(*a)[i];
+    for (int i = 0; i < this->n; i++) {
+        T *src = &(*this)[i];
         T *p = &nd[i];
         if (p != 0) {
             new (p) T(*src);
         }
     }
-    for (int i = 0; i < a->n; i++) {
-        (*a)[i].~T();
+    for (int i = 0; i < this->n; i++) {
+        (*this)[i].~T();
     }
     {
-        T *old = a->d;
+        T *old = this->d;
         sce_paf_private_free2(old);
     }
-    a->d = nd;
-    a->cap = n;
+    this->d = nd;
+    this->cap = n;
 }
 
 extern "C" s32 func_00049358(void *a, void *b);

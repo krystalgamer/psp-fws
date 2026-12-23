@@ -21,29 +21,31 @@ struct Obj_DDC7C {
     u8 pad3CC[0x3DC - 0x3CC];
     TexWidget_DDC7C *spins[6];
     TexWidget_DDC7C *w3F4;
+
+    s32 SetTex(void *tex, u32 idx);
 };
 
-extern "C" s32 func_000DDC7C(Obj_DDC7C *self, void *tex, u32 idx) {
+s32 Obj_DDC7C::SetTex(void *tex, u32 idx) {
     s32 ret;
     s32 mode;
     TexWidget_DDC7C **p;
     s32 i;
     u32 hi;
 
-    if (self->unk330 == 0) {
+    if (this->unk330 == 0) {
         return -1;
     }
     ret = 0;
     hi = idx >> 16;
     switch (idx & 0xFFFF) {
     case 12:
-        if (self->w3C8 != 0) {
-            ret = self->w3C8->SetTexture(tex, 0);
+        if (this->w3C8 != 0) {
+            ret = this->w3C8->SetTexture(tex, 0);
         }
-        for (i = 0, p = self->spins; i < 6; i++, p++) {
+        for (i = 0, p = this->spins; i < 6; i++, p++) {
             ret |= (*p)->SetTexture(tex, 1);
         }
-        return ret | self->w3F4->SetTexture(tex, 1);
+        return ret | this->w3F4->SetTexture(tex, 1);
     case 8:
         mode = 1;
         goto set_one;
@@ -56,28 +58,28 @@ extern "C" s32 func_000DDC7C(Obj_DDC7C *self, void *tex, u32 idx) {
     case 11:
         mode = 8;
     set_one:
-        if (hi == 7 && self->w3C8 != 0) {
-            return self->w3C8->SetTexture(tex, 0);
+        if (hi == 7 && this->w3C8 != 0) {
+            return this->w3C8->SetTexture(tex, 0);
         }
         if (hi == 6) {
-            return self->w3F4->SetTexture(tex, mode);
+            return this->w3F4->SetTexture(tex, mode);
         }
-        return self->spins[hi]->SetTexture(tex, mode);
+        return this->spins[hi]->SetTexture(tex, mode);
     case 13:
-        for (i = 0, p = self->spins; i < 6; i++, p++) {
+        for (i = 0, p = this->spins; i < 6; i++, p++) {
             ret |= (*p)->SetTexture(tex, 2);
         }
-        return ret | self->w3F4->SetTexture(tex, 2);
+        return ret | this->w3F4->SetTexture(tex, 2);
     case 14:
-        for (i = 0, p = self->spins; i < 6; i++, p++) {
+        for (i = 0, p = this->spins; i < 6; i++, p++) {
             ret |= (*p)->SetTexture(tex, 3);
         }
-        return ret | self->w3F4->SetTexture(tex, 3);
+        return ret | this->w3F4->SetTexture(tex, 3);
     case 15:
-        for (i = 0, p = self->spins; i < 6; i++, p++) {
+        for (i = 0, p = this->spins; i < 6; i++, p++) {
             ret |= (*p)->SetTexture(tex, 8);
         }
-        return ret | self->w3F4->SetTexture(tex, 8);
+        return ret | this->w3F4->SetTexture(tex, 8);
     default:
         return -1;
     }

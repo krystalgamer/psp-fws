@@ -333,9 +333,7 @@ static inline s32 ccc_entry_cmp(const CccEntry *a, const CccEntry *b) {
     if (b->start >= a->start && b->start <= a->end) return 0;
     return a->start - b->start;
 }
-extern "C" s32 func_00092C04(const void *p0, const void *p1) {
-    const CccEntry *a = (const CccEntry *)p0;
-    CccEntry *b = (CccEntry *)p1;
+extern "C" s32 func_00092C04(const CccEntry *a, CccEntry *b) {
     b->offset++;
     return ccc_entry_cmp(a, b);
 }
@@ -1855,14 +1853,15 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E6C);
 #endif
 
 #if FW_VERSION == 100
-struct O_95F78 { char pad0[0xD0]; void (*fD0)(O_95F78 *, O_95F78 *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };
+struct O_95F78 { char pad0[0xD0]; void (*fD0)(O_95F78 *, O_95F78 *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); 
+    s32 Fn_00095F78();
+};
 
-extern "C" s32 func_00095F78(void *p) {
-    O_95F78 *t = (O_95F78 *)p;
-    t->fD3C();
-    ((s32(*)(void *))func_000961A4)((char *)t + 0x100);
-    ((s32(*)(void *))func_000961A4)((char *)t + 0x710);
-    t->fD0(t, t);
+s32 O_95F78::Fn_00095F78() {
+    this->fD3C();
+    ((s32(*)(void *))func_000961A4)((char *)this + 0x100);
+    ((s32(*)(void *))func_000961A4)((char *)this + 0x710);
+    this->fD0(this, this);
     return 0;
 }
 #else
@@ -2129,10 +2128,13 @@ void func_0009674C();
 void func_000AE6DC();
 }
 
+struct Ops_AE420;
 struct Ctx_AE420 {
     u8 pad[0xDB4];
     s32 fDB4;
     s32 fDB8;
+
+    s32 Fn_000AE420(struct Ops_AE420 *ops);
 };
 
 struct Ops_AE420 {
@@ -2172,9 +2174,7 @@ struct Ops_AE420 {
     void *f84;
 };
 
-extern "C" s32 func_000AE420(void *ctx_v, void *ops_v) {
-    struct Ctx_AE420 *ctx = (struct Ctx_AE420 *)ctx_v;
-    struct Ops_AE420 *ops = (struct Ops_AE420 *)ops_v;
+s32 Ctx_AE420::Fn_000AE420(struct Ops_AE420 *ops) {
     ops->f0C = (void *)func_000AE58C;
     ops->f10 = (void *)func_000AE670;
     ops->f1C = (void *)func_00096654;
@@ -2209,8 +2209,8 @@ extern "C" s32 func_000AE420(void *ctx_v, void *ops_v) {
     ops->f70 = (void *)func_0009674C;
     ops->f74 = (void *)func_00096834;
     ops->f00 = 1;
-    ctx->fDB4 = 0;
-    ctx->fDB8 = 0;
+    this->fDB4 = 0;
+    this->fDB8 = 0;
     return 0;
 }
 
@@ -2241,23 +2241,24 @@ struct Ctx_AE58C {
     u8 padD0[0xCE4];
     Buf_AE58C *fDB4;
     s32 fDB8;
+
+    s32 Fn_000AE58C();
 };
 extern "C" void func_000AEFEC(void *);
-extern "C" s32 func_000AE58C(void *ctx_v) {
-    Ctx_AE58C *ctx = (Ctx_AE58C *)ctx_v;
+s32 Ctx_AE58C::Fn_000AE58C() {
     Buf_AE58C *p;
     if (D_000E2220 == 0) {
-        D_000E2220 = (struct Unk_D_000E2220 *)ctx;
+        D_000E2220 = (struct Unk_D_000E2220 *)this;
     }
-    p = (Buf_AE58C *)ctx->alloc(ctx, 0x3C8);
-    ctx->fDB4 = p;
+    p = (Buf_AE58C *)this->alloc(this, 0x3C8);
+    this->fDB4 = p;
     if (p != 0) goto ok;
-    ctx->fDB8 = 0;
+    this->fDB8 = 0;
     return 1;
 ok:
     p->f2C = 0;
-    ctx->fDB8 = 0x3C8;
-    s16 *q = (s16 *)ctx->fDB4;
+    this->fDB8 = 0x3C8;
+    s16 *q = (s16 *)this->fDB4;
     p->f1C = (u8 *)p + 0x44;
     p->f0C.p = (u8 *)p + 0x144;
     p->f14.p = (u8 *)p + 0x2C4;
@@ -2282,7 +2283,7 @@ ok:
     q[0x3E / 2] = 0;
     q[0x40 / 2] = 0;
     q[0x30 / 2] = 0;
-    func_000AEFEC(ctx);
+    func_000AEFEC(this);
     return 0;
 }
 #else

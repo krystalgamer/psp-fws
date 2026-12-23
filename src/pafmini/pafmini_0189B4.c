@@ -22,50 +22,52 @@ struct Buf_18 {
     Pt_18 sz;
     bool allocated;
     bool cleared;
+    Buf_18 *Copy(Buf_18 *other);
+    s32 Init(s32 w, s32 h);
+    s32 Alloc();
+    s32 Clear();
 };
 
 extern "C" s32 func_00018D50(Unk_func_00018D50_0 *, s32);
-extern "C" s32 func_00018DF0(Buf_18 *);
-extern "C" s32 func_00018F1C(Buf_18 *);
 
-extern "C" Buf_18 *func_000189B4(Buf_18 *self, Buf_18 *other) {
-    if (self == other) return self;
-    func_00018F1C(self);
-    if (self->slots != 0) {
-        delete[] self->slots;
+Buf_18 *Buf_18::Copy(Buf_18 *other) {
+    if (this == other) return this;
+    this->Clear();
+    if (this->slots != 0) {
+        delete[] this->slots;
     }
-    self->slots = new Slot_18[other->sz.x * other->sz.y];
-    self->sz = other->sz;
-    self->heap = other->heap;
-    self->cleared = true;
+    this->slots = new Slot_18[other->sz.x * other->sz.y];
+    this->sz = other->sz;
+    this->heap = other->heap;
+    this->cleared = true;
     for (s32 i = 0; i < other->sz.x * other->sz.y; i++) {
-        Slot_18 *dst = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+        Slot_18 *dst = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, i);
         Slot_18 *src = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)other, i);
         dst->ptr = 0;
         dst->size = src->size;
     }
     if (!other->cleared) {
-        func_00018DF0(self);
+        this->Alloc();
         for (s32 i = 0; i < other->sz.x * other->sz.y; i++) {
-            Slot_18 *dst = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+            Slot_18 *dst = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, i);
             Slot_18 *src = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)other, i);
             sce_paf_private_memcpy(dst->ptr, src->ptr, src->size);
         }
     }
-    return self;
+    return this;
 }
 
-extern "C" s32 func_00018B5C(Buf_18 *self, s32 w, s32 h) {
-    if (self->slots != 0 || (w == 0 && h != 0) || (w != 0 && h == 0)) return 0;
-    self->sz.x = w;
-    self->sz.y = h;
-    self->cleared = true;
-    self->allocated = false;
+s32 Buf_18::Init(s32 w, s32 h) {
+    if (this->slots != 0 || (w == 0 && h != 0) || (w != 0 && h == 0)) return 0;
+    this->sz.x = w;
+    this->sz.y = h;
+    this->cleared = true;
+    this->allocated = false;
     Pt_18 zero(0, 0);
-    if (self->sz == zero) return 1;
-    self->slots = new Slot_18[self->sz.x * self->sz.y];
-    for (s32 i = 0; i < self->sz.x * self->sz.y; i++) {
-        Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+    if (this->sz == zero) return 1;
+    this->slots = new Slot_18[this->sz.x * this->sz.y];
+    for (s32 i = 0; i < this->sz.x * this->sz.y; i++) {
+        Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, i);
         s->size = 0;
         s->ptr = 0;
     }
@@ -149,50 +151,50 @@ INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018D84);
 
 #endif
 #if FW_VERSION == 100
-extern "C" s32 func_00018DF0(Buf_18 *self) {
-    if (!self->cleared) return 0;
-    if (self->sz.x * self->sz.y == 0) return 1;
+s32 Buf_18::Alloc() {
+    if (!this->cleared) return 0;
+    if (this->sz.x * this->sz.y == 0) return 1;
     s32 i;
-    for (i = 0; i < self->sz.x * self->sz.y; i++) {
-        Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
-        void *p = Heap_Alloc(self->heap, 0, s->size);
+    for (i = 0; i < this->sz.x * this->sz.y; i++) {
+        Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, i);
+        void *p = Heap_Alloc(this->heap, 0, s->size);
         s->ptr = p;
         if (p == 0) break;
     }
-    if (i != self->sz.x * self->sz.y) {
+    if (i != this->sz.x * this->sz.y) {
         for (s32 j = 0; j < i; j++) {
-            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, j);
-            Heap_Free(self->heap, 0, s->ptr);
+            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, j);
+            Heap_Free(this->heap, 0, s->ptr);
             s->ptr = 0;
         }
-        self->cleared = true;
-        self->allocated = false;
+        this->cleared = true;
+        this->allocated = false;
         return 0;
     }
-    self->allocated = true;
-    self->cleared = false;
+    this->allocated = true;
+    this->cleared = false;
     return 1;
 }
 
-extern "C" s32 func_00018F1C(Buf_18 *self) {
-    if (self->cleared) return 1;
+s32 Buf_18::Clear() {
+    if (this->cleared) return 1;
     s32 i;
-    if (self->allocated) {
-        for (i = 0; i < self->sz.x * self->sz.y; i++) {
-            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
-            Heap_Free(self->heap, 0, s->ptr);
+    if (this->allocated) {
+        for (i = 0; i < this->sz.x * this->sz.y; i++) {
+            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, i);
+            Heap_Free(this->heap, 0, s->ptr);
             s->size = 0;
             s->ptr = 0;
         }
     } else {
-        for (i = 0; i < self->sz.x * self->sz.y; i++) {
-            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+        for (i = 0; i < this->sz.x * this->sz.y; i++) {
+            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)this, i);
             s->size = 0;
             s->ptr = 0;
         }
     }
-    self->cleared = true;
-    self->allocated = false;
+    this->cleared = true;
+    this->allocated = false;
     return 1;
 }
 #else

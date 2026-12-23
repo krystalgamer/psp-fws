@@ -261,38 +261,39 @@ struct Obj_777B8 {
     Spr_777B8 sCE0;
     u8 padCE0[0xDA0 - 0xCE0 - sizeof(Spr_777B8)];
     Spr_777B8 sDA0;
+    s32 SetTex(void **tex, s32 idx);
 };
 
-extern "C" s32 func_000777B8(Obj_777B8 *self, void **tex, s32 idx) {
+s32 Obj_777B8::SetTex(void **tex, s32 idx) {
     switch (idx) {
     case 1:
-        self->s20.SetTex(tex);
+        this->s20.SetTex(tex);
         break;
     case 2:
-        self->s3E0.SetTex(tex);
+        this->s3E0.SetTex(tex);
         break;
     case 3:
-        self->s7A0.SetTex(tex);
+        this->s7A0.SetTex(tex);
         break;
     case 4:
-        self->sB60.SetTex(tex);
-        self->sCE0.SetTex(tex);
+        this->sB60.SetTex(tex);
+        this->sCE0.SetTex(tex);
         break;
     case 5:
-        self->sC20.SetTex(tex);
-        self->sDA0.SetTex(tex);
+        this->sC20.SetTex(tex);
+        this->sDA0.SetTex(tex);
         break;
     case 6:
-        self->sB60.SetTex(tex);
+        this->sB60.SetTex(tex);
         break;
     case 7:
-        self->sC20.SetTex(tex);
+        this->sC20.SetTex(tex);
         break;
     case 8:
-        self->sCE0.SetTex(tex);
+        this->sCE0.SetTex(tex);
         break;
     case 9:
-        self->sDA0.SetTex(tex);
+        this->sDA0.SetTex(tex);
         break;
     default:
         return -1;
@@ -331,19 +332,20 @@ struct Obj_77ABC {
     u8 pCE0[0xC0];
     u8 pDA0[0xD0];
     u8 posE70[0x10];
+    void Draw();
 };
-extern "C" void func_00077ABC(Obj_77ABC *self) {
-    if (self->w == 0) return;
-    vec4 c = self->w->color;
-    c.w *= self->w->alpha;
-    ((void (*)(void *))sceGumTranslate)(&self->posE70);
-    func_0003E294(&self->p3E0, self->w, &c);
-    func_0003E294(&self->p20, self->w, &c);
-    func_0003E294(&self->p7A0, self->w, &c);
-    ((paf::PhSPrim *)&self->pC20)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pB60)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pDA0)->Render((const paf::PhWidget *)self->w, c);
-    ((paf::PhSPrim *)&self->pCE0)->Render((const paf::PhWidget *)self->w, c);
+void Obj_77ABC::Draw() {
+    if (this->w == 0) return;
+    vec4 c = this->w->color;
+    c.w *= this->w->alpha;
+    ((void (*)(void *))sceGumTranslate)(&this->posE70);
+    func_0003E294(&this->p3E0, this->w, &c);
+    func_0003E294(&this->p20, this->w, &c);
+    func_0003E294(&this->p7A0, this->w, &c);
+    ((paf::PhSPrim *)&this->pC20)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pB60)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pDA0)->Render((const paf::PhWidget *)this->w, c);
+    ((paf::PhSPrim *)&this->pCE0)->Render((const paf::PhWidget *)this->w, c);
 }
 
 void func_00077B8C(struct PafAppearE60 *arg0, float fparg0) {
@@ -375,19 +377,19 @@ struct Obj_77CFC {
     u8 unk7A0[0x6C0];
     float unkE60;
     float unkE64;
+    s32 UpdateBar();
 };
 static inline void set_v4_77CFC(vec4 &v, float x, float y, float z, float w) {
     v.x = x; v.y = y; v.z = z; v.w = w;
 }
-extern "C" s32 func_00077CFC(s32 self_i) {
-    Obj_77CFC *self = (Obj_77CFC *) self_i;
+s32 Obj_77CFC::UpdateBar() {
     vec4 sz;
-    ((s32 (*)(void *, s32, vec4 *)) func_00055480)(self->unk20, 0x12, &sz);
+    ((s32 (*)(void *, s32, vec4 *)) func_00055480)(this->unk20, 0x12, &sz);
     vec4 v;
-    set_v4_77CFC(v, 0.0f, sz.y * ((0.5f - self->unkE60) - self->unkE64 * 0.5f), 0.0f, 1.0f);
-    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x10, *(const vec4 *)(&v));
-    set_v4_77CFC(v, sz.x, sz.y * self->unkE64, sz.z, 1.0f);
-    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x12, *(const vec4 *)(&v));
+    set_v4_77CFC(v, 0.0f, sz.y * ((0.5f - this->unkE60) - this->unkE64 * 0.5f), 0.0f, 1.0f);
+    ((paf::PhSPrim *)(this->unk7A0))->SetStyle(0x10, *(const vec4 *)(&v));
+    set_v4_77CFC(v, sz.x, sz.y * this->unkE64, sz.z, 1.0f);
+    ((paf::PhSPrim *)(this->unk7A0))->SetStyle(0x12, *(const vec4 *)(&v));
 }
 
 struct Base_77DD0 {
@@ -420,14 +422,17 @@ struct Obj_77DD0 : Base_77DD0 {
         func_0006075C(p, &sub, 0);
         f1C = p;
     }
+    void Attach1(paf::PhWidget *a1);
+    void Attach2(paf::PhWidget *a1);
+    s32 SetStyleBool(s32 a, u8 b);
 };
 
-extern "C" void func_00077DD0(Obj_77DD0 *self, paf::PhWidget *a1) {
-    new (self) Obj_77DD0(a1);
+void Obj_77DD0::Attach1(paf::PhWidget *a1) {
+    new (this) Obj_77DD0(a1);
 }
 
-extern "C" void func_00077E5C(Obj_77DD0 *self, paf::PhWidget *a1) {
-    new (self) Obj_77DD0(a1);
+void Obj_77DD0::Attach2(paf::PhWidget *a1) {
+    new (this) Obj_77DD0(a1);
 }
 
 extern "C" void func_00077EE8(struct PafTextAppear *arg0);
@@ -456,10 +461,10 @@ extern "C" void func_00077F80(void **p) {
     ::operator delete((void *)(p));
 }
 
-extern "C" s32 func_00077FD4(s32 **self, s32 a, u8 b) {
-    s32 p = (s32) self[7];
+s32 Obj_77DD0::SetStyleBool(s32 a, u8 b) {
+    s32 p = (s32) this->f1C;
     if (p == 0 || func_00049FE8(p, a, b) != 0) {
-        return ((s32 (*)(s32 **, s32, s32)) self[0][3])(self, a, b);
+        return ((s32 (*)(Obj_77DD0 *, s32, s32)) ((s32 **)this->vt)[3])(this, a, b);
     }
     return 0;
 }

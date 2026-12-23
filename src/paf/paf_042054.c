@@ -19,24 +19,26 @@ struct Res_36A40 {
     s32 fd;
     s32 f08;
     u8 *hdr;
+
+    s32 GetChunk(s32 kind, void **outBuf, u32 *outSize);
 };
 
 static inline u32 mk4_36A40(u8 b0, u8 b1, u8 b2, u8 b3) {
     return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
 }
 
-extern "C" s32 func_00036A40(Res_36A40 *self, s32 kind, void **outBuf, u32 *outSize) {
+s32 Res_36A40::GetChunk(s32 kind, void **outBuf, u32 *outSize) {
     s32 err;
-    if (self->type != 1) {
+    if (this->type != 1) {
         err = -120;
         goto fail;
     }
-    if (self->fd == -1) {
+    if (this->fd == -1) {
         err = -119;
         goto fail;
     }
     {
-        const u8 *base = self->hdr + 0x10;
+        const u8 *base = this->hdr + 0x10;
         u32 ofs, size;
         switch (kind) {
             case 0x400:
@@ -64,9 +66,9 @@ extern "C" s32 func_00036A40(Res_36A40 *self, s32 kind, void **outBuf, u32 *outS
             err = -3;
             goto fail;
         }
-        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
-        sceIoRead(self->fd, buf, size);
-        sceIoLseek(self->fd, 0, 0);
+        sceIoLseek(this->fd, (s64)(s32)ofs, 0);
+        sceIoRead(this->fd, buf, size);
+        sceIoLseek(this->fd, 0, 0);
         *outBuf = buf;
         *outSize = size;
         return 0;

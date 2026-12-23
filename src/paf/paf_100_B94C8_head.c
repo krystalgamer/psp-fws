@@ -143,26 +143,29 @@ struct Obj_B97C0 {
     void (*cb)(void *, void *);
     char pad2[0x30];
     void *cbdata;
+
+    s32 Fn_000B97C0();
 };
 extern "C" s32 func_000BB308(s32 *);
 
-s32 func_000B97C0(s32 self) {
-    Obj_B97C0 *o = (Obj_B97C0 *) self;
-    if (o == 0) return 0x80460002;
-    func_000BB2A4(o);
-    if (o->cbdata != 0) {
-        o->cb(o->arg, o->cbdata);
+s32 Obj_B97C0::Fn_000B97C0() {
+    if (this == 0) return 0x80460002;
+    func_000BB2A4(this);
+    if (this->cbdata != 0) {
+        this->cb(this->arg, this->cbdata);
     }
-    return func_000BB308((s32 *) o);
+    return func_000BB308((s32 *) this);
 }
 #if FW_VERSION == 100
 struct ObjB981C {
     u8 pad[0x38];
     float f38;
     float f3C;
+
+    s32 SetRes(float f0, float f1);
 };
-extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
-    if (self == 0) {
+s32 ObjB981C::SetRes(float f0, float f1) {
+    if (this == 0) {
         return 0x80460002;
     }
     if ((double) f0 <= 0.0) {
@@ -171,8 +174,8 @@ extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
     if ((double) f1 <= 0.0) {
         return 0x80460003;
     }
-    self->f38 = f0;
-    self->f3C = f1;
+    this->f38 = f0;
+    this->f3C = f1;
     return 0;
 }
 #else
@@ -183,20 +186,21 @@ extern "C" s32 func_000BEB2C(void);
 struct Lib_B98DC {
     u8 pad00[0x40];
     s32 num40;
+
+    s32 Fn_000B98DC(s32 *err);
 };
-extern "C" s32 func_000B98DC(u8 *lib_raw, s32 *err) {
-    Lib_B98DC *lib = (Lib_B98DC *)lib_raw;
+s32 Lib_B98DC::Fn_000B98DC(s32 *err) {
     s32 ret = 0;
     *err = 0;
-    if (lib == 0) {
+    if (this == 0) {
         *err = 0x80460002;
     } else {
-        s32 n = lib->num40;
+        s32 n = this->num40;
         if (n >= 0) {
             ret = n;
         } else {
-            lib->num40 = func_000BEB2C();
-            ret = lib->num40;
+            this->num40 = func_000BEB2C();
+            ret = this->num40;
         }
     }
     return ret;

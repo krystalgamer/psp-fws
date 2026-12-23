@@ -373,12 +373,14 @@ struct Obj_42D64 {
     Rect_42D64 r18;
     u8 pad28[0x64 - 0x28];
     s32 f64;
+
+    s32 GetKind() const;
 };
 
-extern "C" s32 func_00042D64(const Obj_42D64 *self) {
-    if (self->f64 >= 4) {
+s32 Obj_42D64::GetKind() const {
+    if (this->f64 >= 4) {
         s32 one = 1;
-        if (!(self->r18.GetSize() == self->r4.GetSize()) && !(self->r18.GetSize() == Sz_42D64(one, one))) return 0;
+        if (!(this->r18.GetSize() == this->r4.GetSize()) && !(this->r18.GetSize() == Sz_42D64(one, one))) return 0;
     }
     return 1;
 }
@@ -425,23 +427,24 @@ struct Vec_42E48 {
 struct Obj_42E48 {
     u8 pad00[0x90];
     Vec_42E48 vec;
+
+    s32 Fn_00042E48(void *target);
 };
 
-extern "C" s32 func_00042E48(void *a0, void *target) {
-    Obj_42E48 *self = (Obj_42E48 *)a0;
-    if (self->vec.size() == 0) {
+s32 Obj_42E48::Fn_00042E48(void *target) {
+    if (this->vec.size() == 0) {
         return 1;
     }
     u32 i;
-    for (i = 0; i < self->vec.size(); i++) {
-        if (self->vec.data[i] == target) {
+    for (i = 0; i < this->vec.size(); i++) {
+        if (this->vec.data[i] == target) {
             break;
         }
     }
-    if (i == self->vec.size()) {
+    if (i == this->vec.size()) {
         return 0;
     }
-    self->vec.erase(self->vec.begin() + i);
+    this->vec.erase(this->vec.begin() + i);
     return 1;
 }
 #else

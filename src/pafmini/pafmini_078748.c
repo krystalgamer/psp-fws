@@ -15,23 +15,25 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078748);
 #endif
 
 #if FW_VERSION == 100
-struct A_00078760 { char pad[0x1C]; void *q; };
+struct A_00078760 { char pad[0x1C]; void *q; 
+    s32 Fn_00078760();
+};
 
-extern "C" s32 func_00078760(s32 t_) {
-    A_00078760 *t = (A_00078760 *) t_;
-    int r; if (t->q) { r = func_0004C148(t->q); return r; } r = 0; return r;
+s32 A_00078760::Fn_00078760() {
+    int r; if (this->q) { r = func_0004C148(this->q); return r; } r = 0; return r;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078760);
 #endif
 
 #if FW_VERSION == 100
-struct A_00078798 { char pad[0x1C]; void *q; };
+struct A_00078798 { char pad[0x1C]; void *q; 
+    s32 Fn_00078798();
+};
 
-extern "C" s32 func_00078798(s32 t_) {
-    A_00078798 *t = (A_00078798 *) t_;
+s32 A_00078798::Fn_00078798() {
     int r = 0;
-    if (t->q) r = func_0004C310(t->q);
+    if (this->q) r = func_0004C310(this->q);
     return r;
 }
 #else
@@ -5322,6 +5324,8 @@ struct Alloc87FF4 {
     void *(*alloc)(s32);
     void (*free)(void *);
     void *(*realloc)(void *, s32);
+
+    s32 Fn_00087FF4(s32 count);
 };
 struct Obj87FF4 {
     Obj87FF4 *self;
@@ -5358,26 +5362,25 @@ s32 func_00088AF8(S_88A00 *, N_88AF8 *, s32);
 s32 func_00088B74(S_88A00 *, N_88B74 *, s32);
 }
 
-extern "C" s32 func_00087FF4(s32 a_, s32 count) {
-    Alloc87FF4 *a = (Alloc87FF4 *) a_;
-    if (a == 0) {
+s32 Alloc87FF4::Fn_00087FF4(s32 count) {
+    if (this == 0) {
         return 0;
     }
-    if (a->alloc == 0) {
+    if (this->alloc == 0) {
         return 0;
     }
-    if (a->free == 0) {
+    if (this->free == 0) {
         return 0;
     }
-    if (a->realloc == 0) {
+    if (this->realloc == 0) {
         return 0;
     }
-    Obj87FF4 *o = (Obj87FF4 *) a->alloc(0x50);
+    Obj87FF4 *o = (Obj87FF4 *) this->alloc(0x50);
     if (__builtin_expect(o == 0, 0)) {
         return 0;
     }
     o->locked = 1;
-    o->alloc = *a;
+    o->alloc = *this;
     o->count = count;
     o->unk40 = 0;
     o->entries = o->alloc.alloc(count * 0x34);
@@ -6236,20 +6239,21 @@ extern "C" s32 func_000A4078(void);
 struct Lib_9EE28 {
     u8 pad00[0x40];
     s32 num40;
+
+    s32 Fn_0009EE28(s32 *err);
 };
-extern "C" s32 func_0009EE28(u8 *lib_raw, s32 *err) {
-    Lib_9EE28 *lib = (Lib_9EE28 *)lib_raw;
+s32 Lib_9EE28::Fn_0009EE28(s32 *err) {
     s32 ret = 0;
     *err = 0;
-    if (lib == 0) {
+    if (this == 0) {
         *err = 0x80460002;
     } else {
-        s32 n = lib->num40;
+        s32 n = this->num40;
         if (n >= 0) {
             ret = n;
         } else {
-            lib->num40 = func_000A4078();
-            ret = lib->num40;
+            this->num40 = func_000A4078();
+            ret = this->num40;
         }
     }
     return ret;

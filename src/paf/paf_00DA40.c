@@ -9,18 +9,19 @@ struct RbNode_DA40 {
     RbNode_DA40 *parent;
     RbNode_DA40 *left;
     RbNode_DA40 *right;
+
+    void * Fn_0000DA40();
 };
 
-extern "C" void *func_0000DA40(void *x_) {
-    RbNode_DA40 *x = (RbNode_DA40 *) x_;
-    if (x->right != 0) {
-        RbNode_DA40 *r = x->right;
+void * RbNode_DA40::Fn_0000DA40() {
+    if (this->right != 0) {
+        RbNode_DA40 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_DA40 *y = x;
+    RbNode_DA40 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

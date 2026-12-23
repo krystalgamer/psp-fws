@@ -6258,12 +6258,14 @@ struct RbNode_B050 {
 struct RbTree_B050 {
     RbNode_B050 *root;
     s32 count;
+
+    s32 Fn_0000B3D0(s32 key_);
+    s32 Fn_0000B050(s32 key_);
 };
 
-extern "C" s32 func_0000B050(s32 tree_, s32 key_) {
-    RbTree_B050 *tree = (RbTree_B050 *) tree_;
+s32 RbTree_B050::Fn_0000B050(s32 key_) {
     const Str_B050 &key = *(const Str_B050 *) key_;
-    RbNode_B050 *n = tree->root;
+    RbNode_B050 *n = this->root;
     RbLess_B050 less;
 
     while (n != 0) {
@@ -6417,10 +6419,9 @@ extern "C" void func_0000B38C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000B3D0(s32 tree_, s32 key_) {
-    RbTree_B050 *tree = (RbTree_B050 *) tree_;
+s32 RbTree_B050::Fn_0000B3D0(s32 key_) {
     const Str_B050 &key = *(const Str_B050 *) key_;
-    RbNode_B050 *n = tree->root;
+    RbNode_B050 *n = this->root;
     RbLess_B050 less;
 
     while (n != 0) {
@@ -6674,22 +6675,23 @@ struct RbNode_C7F8 {
 struct RbTree_C7F8 {
     RbNode_C7F8 *root;
     s32 count;
+
+    void * Fn_0000C7F8(void *kv_, bool *inserted);
 };
 
 extern "C" void func_0000D1E8(void *, void *);
 
-extern "C" void *func_0000C7F8(void *tree_, void *kv_, bool *inserted) {
-    RbTree_C7F8 *tree = (RbTree_C7F8 *) tree_;
+void * RbTree_C7F8::Fn_0000C7F8(void *kv_, bool *inserted) {
     const RbPair_C7F8 &kv = *(const RbPair_C7F8 *) kv_;
     RbNode_C7F8 *parent = 0;
     s32 dir = 0;
-    RbNode_C7F8 *n = tree->root;
+    RbNode_C7F8 *n = this->root;
     RbLess_C7F8 less;
 
     while (n != 0) {
         parent = n;
         if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
-            func_0000D1E8(tree, n);
+            func_0000D1E8(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -6718,14 +6720,14 @@ extern "C" void *func_0000C7F8(void *tree_, void *kv_, bool *inserted) {
         n->right = 0;
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0000D1E8(tree, n);
+    this->count++;
+    func_0000D1E8(this, n);
     if (inserted != 0) {
         *inserted = true;
     }

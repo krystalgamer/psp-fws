@@ -62,26 +62,27 @@ struct St_9674C {
 struct Obj_9674C {
     u8 pad0[0xDB4];
     St_9674C *st;
+    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
 };
-extern "C" s32 func_0009674C(Obj_9674C *self, char *out, s32 outSize, s32 *outPos, s32 *outLen) {
+s32 Obj_9674C::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen) {
     if (out != 0) {
-        St_9674C *st = self->st;
+        St_9674C *st = this->st;
         s32 n = outSize - 1;
         if (n > st->len18) n = st->len18;
         sce_paf_private_memcpy(out, st->buf1C, n);
         out[n] = 0;
-        if (n < self->st->len18) {
+        if (n < this->st->len18) {
             func_00093A74(out);
         }
     }
-    St_9674C *st = self->st;
+    St_9674C *st = this->st;
     s32 len = st->f32;
     s32 pos = st->f30;
     if (len > 0) {
         len = func_000939B8(st->buf1C + pos, len);
     }
     if (pos > 0) {
-        pos = func_000939B8(self->st->buf1C, pos);
+        pos = func_000939B8(this->st->buf1C, pos);
     }
     if (outPos != 0) *outPos = pos;
     if (outLen != 0) *outLen = len;
@@ -185,10 +186,11 @@ struct Obj_AEBE0 {
     void (*free)(void *, void *);
     u8 padD4[0xCE0];
     s32 st;
+    s32 GetDicList(long *outCount, s32 **outLens, char **outBuf);
 };
 extern "C" s32 func_000DB114(s32, s32, DicEntry_AEBE0 *);
 extern "C" void func_000DB384(DicEntry_AEBE0 *);
-extern "C" s32 func_000AEBE0(Obj_AEBE0 *self, long *outCount, s32 **outLens, char **outBuf) {
+s32 Obj_AEBE0::GetDicList(long *outCount, s32 **outLens, char **outBuf) {
     DicEntry_AEBE0 entries[50];
     s32 st;
     s32 count;
@@ -199,13 +201,13 @@ extern "C" s32 func_000AEBE0(Obj_AEBE0 *self, long *outCount, s32 **outLens, cha
     *outCount = 0;
     *outLens = 0;
     *outBuf = 0;
-    st = self->st;
+    st = this->st;
     count = func_000DB114(0, 50, entries);
     if (count <= 0) {
         return 0;
     }
     *outCount = count;
-    *outLens = (s32 *) self->alloc(self, count * 4);
+    *outLens = (s32 *) this->alloc(this, count * 4);
     if (*outLens == 0) {
         return 1;
     }
@@ -215,9 +217,9 @@ extern "C" s32 func_000AEBE0(Obj_AEBE0 *self, long *outCount, s32 **outLens, cha
         *lp = sce_paf_private_strlen(entries[i].name);
         total += (*outLens)[i] + 1;
     }
-    *outBuf = (char *) self->alloc(self, total);
+    *outBuf = (char *) this->alloc(this, total);
     if (*outBuf == 0) {
-        self->free(self, *outLens);
+        this->free(this, *outLens);
         *outLens = 0;
         return 1;
     }
@@ -227,7 +229,7 @@ extern "C" s32 func_000AEBE0(Obj_AEBE0 *self, long *outCount, s32 **outLens, cha
         dst += (*outLens)[i] + 1;
     }
     func_000DB384(entries);
-    func_000972A8((S972 *)(st), 0x109, 0x107, 0, (u16 *)(self->st + 0x3C4));
+    func_000972A8((S972 *)(st), 0x109, 0x107, 0, (u16 *)(this->st + 0x3C4));
     return 0;
 }
 
@@ -248,9 +250,10 @@ struct St_96C4C {
 struct Obj_96C4C {
     u8 pad0[0xDB4];
     St_96C4C *st;
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
 };
-extern "C" s32 func_00096C4C(Obj_96C4C *self, s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
-    St_96C4C *st = self->st;
+s32 Obj_96C4C::GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
+    St_96C4C *st = this->st;
     if (out36 != 0) {
         if (st->state == 7) {
             *out36 = st->f36;
@@ -371,8 +374,9 @@ struct AtokInitParam {
 struct Obj_AEFEC {
     u8 pad[0xDB4];
     s32 st;
+    s32 InitDic();
 };
-extern "C" s32 func_000AEFEC(Obj_AEFEC *self) {
+s32 Obj_AEFEC::InitDic() {
     AtokInitParam param;
     AtokIoCb io;
     AtokDicEntry aux[4];
@@ -430,14 +434,14 @@ extern "C" s32 func_000AEFEC(Obj_AEFEC *self) {
     param.f54 = 0xB;
 
     if (func_000B0CC4((s32) &param) != -1) {
-        func_000972A8((S972 *)(self->st), 0x108, 0, 0, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x107, 0, 1, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x104, 0, 0, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x113, 0, 1, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x101, 0, 0, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x11, 0, 0x1E, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x17, 0, 1, (u16 *)(0));
-        func_000972A8((S972 *)(self->st), 0x112, 0, 0, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x108, 0, 0, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x107, 0, 1, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x104, 0, 0, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x113, 0, 1, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x101, 0, 0, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x11, 0, 0x1E, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x17, 0, 1, (u16 *)(0));
+        func_000972A8((S972 *)(this->st), 0x112, 0, 0, (u16 *)(0));
     }
     return 0;
 }

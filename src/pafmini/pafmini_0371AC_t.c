@@ -235,34 +235,36 @@ struct Vec_1301C {
     void **data;
     s32 size;
     s32 cap;
+
+    void Resize(s32 new_size);
 };
 
-extern "C" void func_0001301C(Vec_1301C *self, s32 new_size) {
-    if (new_size < self->size) {
-        s32 cap = self->cap;
-        while (new_size < self->size) {
-            self->size--;
-            if (self->size < cap - 20) {
+void Vec_1301C::Resize(s32 new_size) {
+    if (new_size < this->size) {
+        s32 cap = this->cap;
+        while (new_size < this->size) {
+            this->size--;
+            if (this->size < cap - 20) {
                 cap -= 10;
             }
         }
-        if (self->cap != cap) {
-            func_000131F8((V_000131F8 *) self, cap);
+        if (this->cap != cap) {
+            func_000131F8((V_000131F8 *) this, cap);
         }
-    } else if (self->size < new_size) {
-        s32 cap = self->cap;
+    } else if (this->size < new_size) {
+        s32 cap = this->cap;
         while (cap < new_size) {
             cap += 10;
         }
-        if (self->cap != cap) {
-            func_000131F8((V_000131F8 *) self, cap);
+        if (this->cap != cap) {
+            func_000131F8((V_000131F8 *) this, cap);
         }
         void *val;
-        for (s32 i = self->size; i < new_size; i++) {
-            void **p = &self->data[i];
+        for (s32 i = this->size; i < new_size; i++) {
+            void **p = &this->data[i];
             if (p != 0) *p = val;
         }
-        self->size = new_size;
+        this->size = new_size;
     }
 }
 #else
@@ -322,10 +324,11 @@ extern "C" void func_000131F8(V_000131F8 *a, int n) {
     a->cap = n;
 }
 
-struct C0_00037A9C { int a, b, c, d; char e, f; };
+struct C0_00037A9C { int a, b, c, d; char e, f; 
+    void Fn_00037A9C();
+};
 
-extern "C" void func_00037A9C(void *o_) {
-    C0_00037A9C *o = (C0_00037A9C *)o_;
-    o->a = 0; o->b = 0; o->c = 0; o->d = 0; o->e = 0; o->f = 1;
+void C0_00037A9C::Fn_00037A9C() {
+    this->a = 0; this->b = 0; this->c = 0; this->d = 0; this->e = 0; this->f = 1;
 }
 #endif

@@ -1696,13 +1696,14 @@ void func_00047FC0(struct Unk_func_00047FC0_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-struct S_00047FD0 { void *p; s32 n; };
+struct S_00047FD0 { void *p; s32 n; 
+    void Fn_00047FD0();
+};
 
-extern "C" void func_00047FD0(void *t_) {
-    S_00047FD0 *t = (S_00047FD0 *) t_;
-    void *p = t->p;
+void S_00047FD0::Fn_00047FD0() {
+    void *p = this->p;
     if (p) {
-        for (s32 i = t->n - 1; i >= 0; i--) {}
+        for (s32 i = this->n - 1; i >= 0; i--) {}
         sce_paf_private_free2(p);
     }
 }
@@ -1713,13 +1714,14 @@ void func_00048010(struct Unk_func_00048010_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-struct S_00048020 { void *p; s32 n; };
+struct S_00048020 { void *p; s32 n; 
+    void Fn_00048020();
+};
 
-extern "C" void func_00048020(void *t_) {
-    S_00048020 *t = (S_00048020 *) t_;
-    void *p = t->p;
+void S_00048020::Fn_00048020() {
+    void *p = this->p;
     if (p) {
-        for (s32 i = t->n - 1; i >= 0; i--) {}
+        for (s32 i = this->n - 1; i >= 0; i--) {}
         sce_paf_private_free2(p);
     }
 }
@@ -1764,24 +1766,24 @@ extern "C" void func_0004813C(V_813C *v, E_813C *x) {
     v->n = v->n + 1;
 }
 
-struct Ss_81B0 { char *d; int n; };
+struct Ss_81B0 { char *d; int n; 
+    void * Fn_000481B0(Ss_81B0 *o);
+};
 
-extern "C" void *func_000481B0(s32 t_, void *o_) {
-    Ss_81B0 *t = (Ss_81B0 *) t_;
-    Ss_81B0 *o = (Ss_81B0 *) o_;
-    if (t->d != (char*)&D_000E6034) sce_paf_private_free2(t->d);
+void * Ss_81B0::Fn_000481B0(Ss_81B0 *o) {
+    if (this->d != (char*)&D_000E6034) sce_paf_private_free2(this->d);
     int n = o->n;
     if (n == 0) {
-        t->d = (char*)&D_000E6034;
-        t->n = 0;
-        return t;
+        this->d = (char*)&D_000E6034;
+        this->n = 0;
+        return this;
     }
     char *p = (char *)sce_paf_private_malloc2((n + 1) << 1);
-    t->d = p;
+    this->d = p;
     int m = o->n;
-    t->n = m;
+    this->n = m;
     sce_paf_private_memcpy(p, o->d, m * 2 + 2);
-    return t;
+    return this;
 }
 
 struct N_0004824C { N_0004824C *a; N_0004824C *b; s32 v; };

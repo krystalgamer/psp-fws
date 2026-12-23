@@ -2355,14 +2355,15 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00050DE8);
 #endif
 
 struct N_00050EC8 { N_00050EC8 *a; N_00050EC8 *b; };
-struct H_00050EC8 { N_00050EC8 *a; N_00050EC8 *b; };
+struct H_00050EC8 { N_00050EC8 *a; N_00050EC8 *b; 
+    void Fn_00050EC8(void *unused);
+};
 
-extern "C" void func_00050EC8(void *t_, void *unused) {
-    H_00050EC8 *t = (H_00050EC8 *) t_;
-    t->b = 0;
-    t->a = (N_00050EC8 *) sce_paf_private_malloc2(0xC);
-    t->a->a = t->a;
-    t->a->b = t->a;
+void H_00050EC8::Fn_00050EC8(void *unused) {
+    this->b = 0;
+    this->a = (N_00050EC8 *) sce_paf_private_malloc2(0xC);
+    this->a->a = this->a;
+    this->a->b = this->a;
 }
 
 extern "C" void func_00050F04(s32 *t);
@@ -2432,17 +2433,18 @@ Class_000D7E70::~Class_000D7E70() {
 }
 
 struct N_00051184 { N_00051184 *a; N_00051184 *b; };
-struct H_00051184 { N_00051184 *a; N_00051184 *b; };
+struct H_00051184 { N_00051184 *a; N_00051184 *b; 
+    void Fn_00051184();
+};
 
-extern "C" void func_00051184(s32 t_) {
-    H_00051184 *t = (H_00051184 *) t_;
-    N_00051184 *h = t->a;
+void H_00051184::Fn_00051184() {
+    N_00051184 *h = this->a;
     N_00051184 *n = h->b;
     while (n != h) {
         N_00051184 *nx = n->b;
         sce_paf_private_free2(n);
         n = nx;
-        h = t->a;
+        h = this->a;
     }
     sce_paf_private_free2(h);
 }
@@ -2668,28 +2670,29 @@ INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7EF8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7EFC);
 
-struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
+struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; 
+    void Fn_000515D4(int mode, float a, float b);
+};
 extern float D_000E1210, D_000E1214;
-extern "C" void func_000515D4(paf::PhTimer *t_, int mode, float a, float b) {
-    PT *t = (PT *) t_;
+void PT::Fn_000515D4(int mode, float a, float b) {
     float f;
     int n;
     float mn = D_000E1210;
     b *= (*(const float*)D_00104CBC);
     a *= (*(const float*)D_00104CBC);
-    t->fC = 0;
-    t->f4 = a;
-    t->f18 = b;
-    if (b < mn) t->f1C = 1;
-    n = (int) (t->f4 * D_000E1214);
-    t->f20 = mode;
-    t->f10 = 0;
+    this->fC = 0;
+    this->f4 = a;
+    this->f18 = b;
+    if (b < mn) this->f1C = 1;
+    n = (int) (this->f4 * D_000E1214);
+    this->f20 = mode;
+    this->f10 = 0;
     f = (float) n * D_000E1210 * (*(const float*)D_00104CC0);
-    t->f4 = f;
-    if (f < D_000E1210) t->f4 = D_000E1210;
-    float q = t->f4;
-    t->f8 = D_00104CC4.v / q;
-    if (t->f20 != 4) return;
+    this->f4 = f;
+    if (f < D_000E1210) this->f4 = D_000E1210;
+    float q = this->f4;
+    this->f8 = D_00104CC4.v / q;
+    if (this->f20 != 4) return;
     if (n < 15) {
         switch (n) {
     case 1: f = (*(const float*)D_00104CC8); break;
@@ -2709,10 +2712,10 @@ extern "C" void func_000515D4(paf::PhTimer *t_, int mode, float a, float b) {
         default: f = D_00104CC4.v; break;
         }
     } else {
-        t->f14 = D_00104CC4.v / ((float) (n - 15) * (*(const float*)D_00104D04) + D_00104D00.v);
+        this->f14 = D_00104CC4.v / ((float) (n - 15) * (*(const float*)D_00104D04) + D_00104D00.v);
         return;
     }
-    t->f14 = f;
+    this->f14 = f;
 }
 
 #if FW_VERSION == 100

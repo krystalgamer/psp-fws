@@ -306,26 +306,27 @@ struct Obj_DAEA4 {
     s32 x, y, w, h;
     Surf_DAEA4 *surf;
     u32 flags38;
+    s32 BeginRender();
 };
-extern "C" s32 func_000DAEA4(Obj_DAEA4 *self) {
-    if (self->surf == 0) return 0;
-    if (func_000C3338(&self->surf) != 0) {
-        func_0011D3A0(self->surf);
-        ((void (*)(Surf_DAEA4 *))self->surf->vt[2])(self->surf);
-        func_0011C074(self->x + 0x710, self->y + 0x778);
-        func_0011BECC(0x800, 0x800, self->w, self->h);
+s32 Obj_DAEA4::BeginRender() {
+    if (this->surf == 0) return 0;
+    if (func_000C3338(&this->surf) != 0) {
+        func_0011D3A0(this->surf);
+        ((void (*)(Surf_DAEA4 *))this->surf->vt[2])(this->surf);
+        func_0011C074(this->x + 0x710, this->y + 0x778);
+        func_0011BECC(0x800, 0x800, this->w, this->h);
         func_0011BF60(0xC350, 0x2710);
-        func_0011CCB0(self->x, self->y, self->w, self->h);
+        func_0011CCB0(this->x, this->y, this->w, this->h);
         ((void (*)(s32))sceGuEnable)(2);
     }
     sceGuClearDepth(0);
     sceGuClearStencil(0);
-    u32 col = (s32)(self->r * 255.0f);
-    col |= ((s32)(self->g * 255.0f) << 8);
-    col |= ((s32)(self->b * 255.0f) << 16);
-    col |= ((s32)(self->a * 255.0f) << 24);
+    u32 col = (s32)(this->r * 255.0f);
+    col |= ((s32)(this->g * 255.0f) << 8);
+    col |= ((s32)(this->b * 255.0f) << 16);
+    col |= ((s32)(this->a * 255.0f) << 24);
     sceGuClearColor(col);
-    if (self->flags38 & 4) {
+    if (this->flags38 & 4) {
         sceGuClear(7);
     }
     return 1;
@@ -466,24 +467,25 @@ struct Obj_DB478 {
     Obj_DAEA4 render420;
     u8 pad45C[0x24];
     u8 flag480;
+    s32 SetupDraw();
 };
-extern "C" s32 func_000DB478(Obj_DB478 *self) {
-    s32 r = func_000DAEA4(&self->render420);
+s32 Obj_DB478::SetupDraw() {
+    s32 r = this->render420.BeginRender();
     if (r != 1) return 0;
-    if (self->f410 == 0) {
+    if (this->f410 == 0) {
         sceGuDepthFunc(7);
         ((void (*)(s32))sceGuEnable)(1);
-        self->flag480 = r;
+        this->flag480 = r;
     } else {
         sceGuDisable(1);
     }
-    if (self->f414 == 0) return 0;
+    if (this->f414 == 0) return 0;
     func_0011E438(0);
-    sceGumLoadMatrix(&self->proj3D0);
-    self->view350 = Mat4_DB478(neg_vec4_DB478(self->v2A0), self->v2B0, neg_vec4_DB478(self->v2C0), self->v2D0);
-    self->invView390 = func_0011A00C(self->view350);
+    sceGumLoadMatrix(&this->proj3D0);
+    this->view350 = Mat4_DB478(neg_vec4_DB478(this->v2A0), this->v2B0, neg_vec4_DB478(this->v2C0), this->v2D0);
+    this->invView390 = func_0011A00C(this->view350);
     func_0011E438(1);
-    sceGumLoadMatrix(&self->invView390);
+    sceGumLoadMatrix(&this->invView390);
     func_0011E438(2);
     func_0011D80C();
     return 1;
@@ -505,19 +507,19 @@ struct Cam_DB628 {
     s32 i348;
     u8 pad34C[0x84];
     Mat4_DB628 mat3D0;
+    void UpdateProj();
 };
 extern "C" Mat4_DB628 func_0011AF04(float, float, float, float);
 extern "C" float func_0010A5A4(float);
 extern const float D_00199E4C;
-extern "C" void func_000DB628(s32 self_i) {
-    Cam_DB628 *self = (Cam_DB628 *)self_i;
-    float h = self->f334;
-    float f = (h * 0.5f) / self->f338;
-    self->f33C = f;
-    self->mat3D0 = func_0011AF04(f, self->f330 / h, self->f340, self->f344);
-    float a = -func_0010A5A4((self->f330 * 128.0f) / ((self->f33C * 128.0f) + (self->f33C * 128.0f)));
+void Cam_DB628::UpdateProj() {
+    float h = this->f334;
+    float f = (h * 0.5f) / this->f338;
+    this->f33C = f;
+    this->mat3D0 = func_0011AF04(f, this->f330 / h, this->f340, this->f344);
+    float a = -func_0010A5A4((this->f330 * 128.0f) / ((this->f33C * 128.0f) + (this->f33C * 128.0f)));
     float b = func_0010A5A4(2.0f);
-    self->i348 = (s32)((a / b) * D_00199E4C);
+    this->i348 = (s32)((a / b) * D_00199E4C);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
@@ -530,19 +532,31 @@ extern "C" void func_000DBBC4(DL *l, s32 x);
 extern "C" void func_000DB7F0(char *, int, char *);
 extern "C" void func_000DB934(char *);
 
-extern "C" void func_000DB708(char *self) {
-    if (*(u8 *) (self + 0x480) != 0) {
+struct Scene_DB708 {
+    u8 pad0[0x1D0];
+    int root1D0;
+    u8 pad1D4[0x460 - 0x1D4];
+    char *list460;
+    u8 pad464[8];
+    char *cur46C;
+    u8 unk470[0x10];
+    u8 dirty480;
+    void DrawScene();
+};
+
+void Scene_DB708::DrawScene() {
+    if (this->dirty480 != 0) {
         char *head;
         struct { char *p; int pad[3]; } it;
-        func_000DBB58(self + 0x460);
-        func_000DBBC4((DL *) (self + 0x460), (s32) (self + 0x470));
-        head = *(char **) (self + 0x460);
+        func_000DBB58(&this->list460);
+        func_000DBBC4((DL *) &this->list460, (s32) this->unk470);
+        head = this->list460;
         it.p = *(char **) (head + 4);
-        *(char **) (self + 0x46C) = it.p;
-        func_000DB7F0(self, *(int *) (self + 0x1D0), *(char **) (head + 4) + 8);
-        *(u8 *) (self + 0x480) = 0;
+        this->cur46C = it.p;
+        func_000DB7F0((char *) this, this->root1D0, *(char **) (head + 4) + 8);
+        this->dirty480 = 0;
     }
-    func_000DB934(self);
+    func_000DB934((char *) this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
@@ -585,6 +599,7 @@ struct Obj_DB7F0 {
     s32 pad468;
     Node_DB7F0 *unk46C;
     u8 unk470[4];
+    void CollectWidget(paf::PhWidget *w, char *q);
 };
 
 struct DL;
@@ -593,31 +608,29 @@ struct Ls_BD58;
 extern "C" void func_000DBCCC(DL *l, s32 x);
 extern "C" It_BD58 *func_000DBD58(It_BD58 *out, Ls_BD58 *l, It_BD58 *pos, void *x);
 
-extern "C" void func_000DB7F0(char *self_v, s32 w_v, char *q) {
-    Obj_DB7F0 *self = (Obj_DB7F0 *) self_v;
-    paf::PhWidget *w = (paf::PhWidget *) w_v;
+void Obj_DB7F0::CollectWidget(paf::PhWidget *w, char *q) {
     s32 t = *(s32 *) ((u8 *) w + 0x1F0);
     if (t != 0) {
         if (t == 3) {
-            func_000DBCCC((DL *) &self->list_head, (s32) self->unk470);
-            q = (char *) self->list_head->prev->val;
+            func_000DBCCC((DL *) &this->list_head, (s32) this->unk470);
+            q = (char *) this->list_head->prev->val;
         } else if (t == 4) {
-            Iter_DB7F0 it = ((Iter_DB7F0 (*)(void *, Iter_DB7F0 const &, void *)) func_000DBD58)(&self->list_head, Iter_DB7F0(self->unk46C), self->unk470);
+            Iter_DB7F0 it = ((Iter_DB7F0 (*)(void *, Iter_DB7F0 const &, void *)) func_000DBD58)(&this->list_head, Iter_DB7F0(this->unk46C), this->unk470);
             q = (char *) it.node->val;
         }
     }
     if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) != 0) {
-        func_000DB788((char *) self, (char *) w, q);
+        func_000DB788((char *) this, (char *) w, q);
     }
     if (*((u8 *) w + 0x1FF) != 0) {
         s32 n = *(s32 *) ((u8 *) w + 0x1DC);
         if (n == 0) goto out;
         for (s32 i = 0; i < n; i++) {
-            func_000DB7F0((char *) self, (s32) w->GetChild(i), q);
+            this->CollectWidget((paf::PhWidget *) w->GetChild(i), q);
         }
     }
     if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) == 0) {
-        func_000DB788((char *) self, (char *) w, q);
+        func_000DB788((char *) this, (char *) w, q);
     }
 out:;
 }
@@ -698,12 +711,15 @@ struct Widget_DB934 {
     u8 mat[0x40];
 };
 
-extern "C" void func_000DB934(char *self_raw) {
-    PhScene_DB934 *self = (PhScene_DB934 *)self_raw;
+struct PhScene_DB934_Ops : public PhScene_DB934 {
+    void RenderLists();
+};
+
+void PhScene_DB934_Ops::RenderLists() {
     ListIter_DB934 it;
-    for (it = self->list.begin(); it != self->list.end(); it++) {
+    for (it = this->list.begin(); it != this->list.end(); it++) {
         DrawVec_DB934 &vec = *it;
-        if (self->unk410 == 0) {
+        if (this->unk410 == 0) {
             ((void (*)(VecIter_DB934, VecIter_DB934))func_000DBDF4)(vec.begin(), vec.end());
         }
         VecIter_DB934 vit;

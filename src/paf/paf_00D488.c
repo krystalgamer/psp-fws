@@ -47,6 +47,8 @@ struct RbNode_D488 {
 struct RbTree_D488 {
     RbNode_D488 *root;
     s32 count;
+
+    void * Fn_0000D488(const void *kv_, bool *inserted);
 };
 
 extern "C" void func_0000E05C(void *, void *);
@@ -55,18 +57,17 @@ static inline bool BothRed_D488(const RbNode_D488 *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-extern "C" void *func_0000D488(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_D488 *tree = (RbTree_D488 *) tree_;
+void * RbTree_D488::Fn_0000D488(const void *kv_, bool *inserted) {
     const RbPair_D488 &kv = *(const RbPair_D488 *) kv_;
     RbNode_D488 *parent = 0;
     s32 dir = 0;
-    RbNode_D488 *n = tree->root;
+    RbNode_D488 *n = this->root;
     RbLess_D488 less;
 
     while (n != 0) {
         parent = n;
         if (BothRed_D488(n)) {
-            func_0000E05C(tree, n);
+            func_0000E05C(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -87,14 +88,14 @@ extern "C" void *func_0000D488(void *tree_, const void *kv_, bool *inserted) {
         new (n) RbNode_D488(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0000E05C(tree, n);
+    this->count++;
+    func_0000E05C(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -122,22 +123,23 @@ struct RbNode_D680 {
 struct RbTree_D680 {
     RbNode_D680 *root;
     s32 count;
+
+    void * Fn_0000D680(const void *kv_, bool *inserted);
 };
 
 extern "C" void func_0000E1D0(void *, void *);
 
-extern "C" void *func_0000D680(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_D680 *tree = (RbTree_D680 *) tree_;
+void * RbTree_D680::Fn_0000D680(const void *kv_, bool *inserted) {
     const RbPair_D680 &kv = *(const RbPair_D680 *) kv_;
     RbNode_D680 *parent = 0;
     s32 dir = 0;
-    RbNode_D680 *n = tree->root;
+    RbNode_D680 *n = this->root;
     RbLess_D680 less;
 
     while (n != 0) {
         parent = n;
         if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
-            func_0000E1D0(tree, n);
+            func_0000E1D0(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -166,14 +168,14 @@ extern "C" void *func_0000D680(void *tree_, const void *kv_, bool *inserted) {
         n->right = 0;
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0000E1D0(tree, n);
+    this->count++;
+    func_0000E1D0(this, n);
     if (inserted != 0) {
         *inserted = true;
     }

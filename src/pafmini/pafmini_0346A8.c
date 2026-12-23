@@ -2485,6 +2485,8 @@ struct Ev_3ECA4 {
     u32 f08;
     s32 f0C[4];
     s32 target;
+
+    s32 Fn_0003ECA4();
 };
 
 struct It_3ECA4 {
@@ -2512,24 +2514,23 @@ extern SceneVec_3F07C D_000E1774;
 extern s32 D_000E1788;
 }
 
-extern "C" s32 func_0003ECA4(void *ev_v) {
-    Ev_3ECA4 *ev = (Ev_3ECA4 *) ev_v;
-    if (ev == NULL) {
+s32 Ev_3ECA4::Fn_0003ECA4() {
+    if (this == NULL) {
         return -1;
     }
     s32 ret = -1;
-    if (((ev->flags >> 20) & 1) && D_000E1788 != 0) {
-        ret = ((Target_3ECA4 *)D_000E1784)->v10(ev);
-    } else if ((ev->flags >> 21) & 1) {
+    if (((this->flags >> 20) & 1) && D_000E1788 != 0) {
+        ret = ((Target_3ECA4 *)D_000E1784)->v10(this);
+    } else if ((this->flags >> 21) & 1) {
         for (It_3ECA4 it = ((Vec_3ECA4 *)&D_000E1774)->begin(); !(it == ((Vec_3ECA4 *)&D_000E1774)->end()); it++) {
-            Ev_3ECA4 copy(*ev);
+            Ev_3ECA4 copy(*this);
             (*it.p)->v14(&copy);
             ret++;
         }
     } else {
-        Target_3ECA4 *t = (Target_3ECA4 *)ev->target;
+        Target_3ECA4 *t = (Target_3ECA4 *)this->target;
         if (t != NULL) {
-            ret = t->v14(ev);
+            ret = t->v14(this);
         }
     }
     return ret;
@@ -2552,13 +2553,14 @@ struct Ev_3EDF4 : EvBase_3EDF4 {
     u32 unk08;
     s32 params[4];
     s32 unk1C;
+
+    s32 Fn_0003EDF4();
 };
-extern "C" s32 func_0003EDF4(void *ev_v) {
-    Ev_3EDF4 *ev = (Ev_3EDF4 *) ev_v;
-    if (ev == 0) return -1;
-    if (!func_00048C48(D_000E1790, ev)) return -1;
-    if ((ev->unk04 & 0xFFFF) == 0x11) {
-        Ev_3EDF4 tmp(*ev);
+s32 Ev_3EDF4::Fn_0003EDF4() {
+    if (this == 0) return -1;
+    if (!func_00048C48(D_000E1790, this)) return -1;
+    if ((this->unk04 & 0xFFFF) == 0x11) {
+        Ev_3EDF4 tmp(*this);
         if (((tmp.unk08 & 0xFF) - 1) < 4) {
             tmp.unk04 = (tmp.unk04 & 0xFFFF0000) | 0x83;
             if (!func_00048C48(D_000E1790, &tmp)) return -1;
@@ -3166,15 +3168,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FB5C);
 
 #if FW_VERSION == 100
 struct E_FC48 { void *a; };
-struct V_FC48 { E_FC48 *d; int n; int cap; };
+struct V_FC48 { E_FC48 *d; int n; int cap; 
+    void Fn_0003FC48(E_FC48 *x);
+};
 
-extern "C" void func_0003FC48(void *v_, void *x_) {
-    V_FC48 *v = (V_FC48 *) v_;
-    E_FC48 *x = (E_FC48 *) x_;
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0003FDCC((V_0003FDCC *) v, v->cap + 10);
-    E_FC48 *p = v->d + v->n;
+void V_FC48::Fn_0003FC48(E_FC48 *x) {
+    if (__builtin_expect(this->cap < this->n + 1, 1)) func_0003FDCC((V_0003FDCC *) this, this->cap + 10);
+    E_FC48 *p = this->d + this->n;
     if (p) *p = *x;
-    v->n = v->n + 1;
+    this->n = this->n + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FC48);
@@ -3429,17 +3431,18 @@ struct O_4028C {
     u8 pad[0x1C4];
     s32 f1C4;
     Sub_4028C *f1C8;
+
+    s32 Fn_0004028C();
 };
 struct Kf4_4028C { float v[4]; };
 extern "C" const Kf4_4028C D_00104480;
-extern "C" s32 func_0004028C(s32 a0) {
-    O_4028C *self = (O_4028C *) a0;
-    if (self->f1C8 != 0) {
-        ((void (*)(void *, float)) func_00051894)(self->f1C8, D_00104480.v[0]);
-        if (self->f1C8->IsDone()) {
-            self->f1C4 = 0;
-            delete self->f1C8;
-            self->f1C8 = 0;
+s32 O_4028C::Fn_0004028C() {
+    if (this->f1C8 != 0) {
+        ((void (*)(void *, float)) func_00051894)(this->f1C8, D_00104480.v[0]);
+        if (this->f1C8->IsDone()) {
+            this->f1C4 = 0;
+            delete this->f1C8;
+            this->f1C8 = 0;
         }
     }
     return 0;
@@ -3664,13 +3667,14 @@ void func_000408D0(struct Unk_func_000408D0_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-struct S_000408E0 { void *p; s32 n; };
+struct S_000408E0 { void *p; s32 n; 
+    void Fn_000408E0();
+};
 
-extern "C" void func_000408E0(void *t_) {
-    S_000408E0 *t = (S_000408E0 *) t_;
-    void *p = t->p;
+void S_000408E0::Fn_000408E0() {
+    void *p = this->p;
     if (p) {
-        for (s32 i = t->n - 1; i >= 0; i--) {}
+        for (s32 i = this->n - 1; i >= 0; i--) {}
         sce_paf_private_free2(p);
     }
 }
@@ -3709,15 +3713,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040920);
 
 #if FW_VERSION == 100
 struct E_0A0C { void *a; };
-struct V_0A0C { E_0A0C *d; int n; int cap; };
+struct V_0A0C { E_0A0C *d; int n; int cap; 
+    void Fn_00040A0C(E_0A0C *x);
+};
 
-extern "C" void func_00040A0C(void *v_, void *x_) {
-    V_0A0C *v = (V_0A0C *) v_;
-    E_0A0C *x = (E_0A0C *) x_;
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_00040A80(v, v->cap + 10);
-    E_0A0C *p = v->d + v->n;
+void V_0A0C::Fn_00040A0C(E_0A0C *x) {
+    if (__builtin_expect(this->cap < this->n + 1, 1)) func_00040A80(this, this->cap + 10);
+    E_0A0C *p = this->d + this->n;
     if (p) *p = *x;
-    v->n = v->n + 1;
+    this->n = this->n + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040A0C);

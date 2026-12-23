@@ -194,11 +194,15 @@ struct RbNode_2C590 {
     PSJSValueImpl *val;
     s8 color;
     inline bool isRoot() const { return parent == 0; }
+
+    void * Fn_0002C8EC();
 };
 
 struct RbTree_2C590 {
     RbNode_2C590 *root;
     s32 count;
+
+    void Fn_0002C590(RbNode_2C590 *z);
 };
 
 struct RbNode_2C95C;
@@ -207,9 +211,7 @@ extern "C" void *func_0002C8EC(void *);
 extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C *p);
 
 // symbol: func_0002C590
-extern "C" void func_0002C590(void *tree_, void *z_) {
-    RbTree_2C590 *tree = (RbTree_2C590 *) tree_;
-    RbNode_2C590 *z = (RbNode_2C590 *) z_;
+void RbTree_2C590::Fn_0002C590(RbNode_2C590 *z) {
     RbNode_2C590 *y;
     RbNode_2C590 *p;
     bool needFixup = false;
@@ -247,13 +249,13 @@ extern "C" void func_0002C590(void *tree_, void *z_) {
             y->parent->right = x;
         }
     } else {
-        tree->root = x;
+        this->root = x;
     }
 
     if (y != z) {
         y->parent = z->parent;
         if (z->parent == 0) {
-            tree->root = y;
+            this->root = y;
         } else if (z->parent->left == z) {
             z->parent->left = y;
         } else {
@@ -271,7 +273,7 @@ extern "C" void func_0002C590(void *tree_, void *z_) {
     }
 
     if (needFixup) {
-        func_0002C95C((RbTree_2C95C *) tree, (RbNode_2C95C *) x, (RbNode_2C95C *) p);
+        func_0002C95C((RbTree_2C95C *) this, (RbNode_2C95C *) x, (RbNode_2C95C *) p);
     }
 
     if (z->val != 0) {
@@ -281,7 +283,7 @@ extern "C" void func_0002C590(void *tree_, void *z_) {
         z->key->DecRef();
     }
     PSJSHeap::private_free(z);
-    tree->count--;
+    this->count--;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C590);
@@ -339,22 +341,23 @@ struct RbNode_2C718 {
 struct RbTree_2C718 {
     RbNode_2C718 *root;
     s32 count;
+
+    void * Fn_0002C718(void *kv_, bool *inserted);
 };
 
 extern "C" void func_0002CB40(void *, void *);
 
-extern "C" void *func_0002C718(void *tree_, void *kv_, bool *inserted) {
-    RbTree_2C718 *tree = (RbTree_2C718 *) tree_;
+void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
     const RbPair_2C718 &kv = *(const RbPair_2C718 *) kv_;
     RbNode_2C718 *parent = 0;
     s32 dir = 0;
-    RbNode_2C718 *n = tree->root;
+    RbNode_2C718 *n = this->root;
     RbLess_2C718 less;
 
     while (n != 0) {
         parent = n;
         if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
-            func_0002CB40(tree, n);
+            func_0002CB40(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -375,14 +378,14 @@ extern "C" void *func_0002C718(void *tree_, void *kv_, bool *inserted) {
         new (n) RbNode_2C718(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0002CB40(tree, n);
+    this->count++;
+    func_0002CB40(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -395,16 +398,15 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C718);
 
 #if FW_VERSION < 260
 #if FW_VERSION == 100
-extern "C" void *func_0002C8EC(void *x_) {
-    RbNode_2C590 *x = (RbNode_2C590 *) x_;
-    if (x->right != 0) {
-        RbNode_2C590 *r = x->right;
+void * RbNode_2C590::Fn_0002C8EC() {
+    if (this->right != 0) {
+        RbNode_2C590 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_2C590 *y = x;
+    RbNode_2C590 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

@@ -113,6 +113,7 @@ struct Action_CDBC {
     bool running;
     u8 pad12[2];
     s32 lockCount;
+    void Run();
 };
 
 static inline paf::PhWidget *find_w_CDBC(Action_CDBC *self, void *d) {
@@ -121,21 +122,20 @@ static inline paf::PhWidget *find_w_CDBC(Action_CDBC *self, void *d) {
 
 extern const float kOne_CDBC;
 
-extern "C" void func_0000CDBC(void *self_v) {
-    Action_CDBC *self = (Action_CDBC *)self_v;
-    self->running = true;
-    while (self->node != 0) {
-        switch (PAF_Resource_DOMGetNodeType(self->node)) {
+void Action_CDBC::Run() {
+    this->running = true;
+    while (this->node != 0) {
+        switch (PAF_Resource_DOMGetNodeType(this->node)) {
         case 0x907: {
-            DelayData_CDBC *d = (DelayData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            self->root->SetTimeout(0x3039, d->delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D2D0, self);
-            PAF_Resource_DOMGetNodeNext(self->node, &self->node);
-            self->running = false;
+            DelayData_CDBC *d = (DelayData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            this->root->SetTimeout(0x3039, d->delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D2D0, this);
+            PAF_Resource_DOMGetNodeNext(this->node, &this->node);
+            this->running = false;
             return;
         }
         case 0x902: {
-            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_CDBC(self, d);
+            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_CDBC(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000CCDC(d->mode);
@@ -145,8 +145,8 @@ extern "C" void func_0000CDBC(void *self_v) {
             break;
         }
         case 0x903: {
-            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_CDBC(self, d);
+            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_CDBC(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000CCDC(d->mode);
@@ -156,8 +156,8 @@ extern "C" void func_0000CDBC(void *self_v) {
             break;
         }
         case 0x904: {
-            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_CDBC(self, d);
+            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_CDBC(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000CCDC(d->mode);
@@ -167,8 +167,8 @@ extern "C" void func_0000CDBC(void *self_v) {
             break;
         }
         case 0x905: {
-            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_CDBC(self, d);
+            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_CDBC(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000CCDC(d->mode);
@@ -178,8 +178,8 @@ extern "C" void func_0000CDBC(void *self_v) {
             break;
         }
         case 0x906: {
-            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_CDBC(self, d);
+            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_CDBC(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000CCDC(d->mode);
@@ -189,23 +189,23 @@ extern "C" void func_0000CDBC(void *self_v) {
             break;
         }
         case 0x908: {
-            void *d = PAF_Resource_DOMGetNodeData(self->node);
-            func_00009234(self->view, self->root, d);
+            void *d = PAF_Resource_DOMGetNodeData(this->node);
+            func_00009234(this->view, this->root, d);
             break;
         }
         case 0x909:
             InputDevice_PspPad_Lock();
-            self->lockCount++;
+            this->lockCount++;
             break;
         case 0x90A:
-            if (self->lockCount > 0) {
+            if (this->lockCount > 0) {
                 InputDevice_PspPad_Unlock();
-                self->lockCount--;
+                this->lockCount--;
             }
             break;
         case 0x90B: {
-            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(self->node);
-            paf::PhWidget *w = find_w_CDBC(self, d);
+            ActionData_CDBC *d = (ActionData_CDBC *)PAF_Resource_DOMGetNodeData(this->node);
+            paf::PhWidget *w = find_w_CDBC(this, d);
             if (w != NULL) {
                 float dur = d->dur;
                 s32 mode = func_0000CCDC(d->mode);
@@ -218,22 +218,22 @@ extern "C" void func_0000CDBC(void *self_v) {
             sce_paf_private_printf("unknown action type.\n");
             break;
         }
-        if (self->done) {
-            if (self != NULL) {
-                func_0000CB68(self);
-                operator delete(self);
+        if (this->done) {
+            if (this != NULL) {
+                func_0000CB68(this);
+                operator delete(this);
             }
             return;
         }
-        PAF_Resource_DOMGetNodeNext(self->node, &self->node);
+        PAF_Resource_DOMGetNodeNext(this->node, &this->node);
     }
-    ((void (*)(void *, paf::PhWidget *))func_000050EC)(self->view, self->root);
-    if (self->done) {
-        func_0000CB68(self);
-        operator delete(self);
+    ((void (*)(void *, paf::PhWidget *))func_000050EC)(this->view, this->root);
+    if (this->done) {
+        func_0000CB68(this);
+        operator delete(this);
         return;
     }
-    self->running = false;
+    this->running = false;
 }
 const float kOne_CDBC = 1.0f;
 #else
@@ -330,13 +330,15 @@ struct Mod_D644 {
     u8 pad0[0xC];
     s32 modid;
     u8 sub10[0x10];
+    void Stop1();
+    void Stop2();
+    s32 Start(s32 arg, s32 unused, s32 flag);
 };
 
-extern "C" void func_0000EA6C(void *self_v) {
-    Mod_D644 *self = (Mod_D644 *)self_v;
-    if (self->modid == 0) {
-        ((void (*)(void *))func_0000A778)(&self->sub10);
-        ((void (*)(void *))func_000021EC)(self);
+void Mod_D644::Stop1() {
+    if (this->modid == 0) {
+        ((void (*)(void *))func_0000A778)(&this->sub10);
+        ((void (*)(void *))func_000021EC)(this);
         return;
     }
     StopOpt_D644 opt;
@@ -346,21 +348,20 @@ extern "C" void func_0000EA6C(void *self_v) {
     opt.attr = func_0000FCF0()[3];
     opt.reserved = 0;
     s32 status;
-    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
-        ((void (*)(void *))func_0000A778)(&self->sub10);
-        ((void (*)(void *))func_000021EC)(self);
+    if (sceKernelStopModule(this->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000A778)(&this->sub10);
+        ((void (*)(void *))func_000021EC)(this);
         return;
     }
-    sceKernelUnloadModule(self->modid);
-    ((void (*)(void *))func_0000A778)(&self->sub10);
-    ((void (*)(void *))func_000021EC)(self);
+    sceKernelUnloadModule(this->modid);
+    ((void (*)(void *))func_0000A778)(&this->sub10);
+    ((void (*)(void *))func_000021EC)(this);
 }
 
-extern "C" void func_0000D644(void *self_v) {
-    Mod_D644 *self = (Mod_D644 *)self_v;
-    if (self->modid == 0) {
-        ((void (*)(void *))func_0000A778)(&self->sub10);
-        ((void (*)(void *))func_000021EC)(self);
+void Mod_D644::Stop2() {
+    if (this->modid == 0) {
+        ((void (*)(void *))func_0000A778)(&this->sub10);
+        ((void (*)(void *))func_000021EC)(this);
         return;
     }
     StopOpt_D644 opt;
@@ -370,14 +371,14 @@ extern "C" void func_0000D644(void *self_v) {
     opt.attr = func_0000FCF0()[3];
     opt.reserved = 0;
     s32 status;
-    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
-        ((void (*)(void *))func_0000A778)(&self->sub10);
-        ((void (*)(void *))func_000021EC)(self);
+    if (sceKernelStopModule(this->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000A778)(&this->sub10);
+        ((void (*)(void *))func_000021EC)(this);
         return;
     }
-    sceKernelUnloadModule(self->modid);
-    ((void (*)(void *))func_0000A778)(&self->sub10);
-    ((void (*)(void *))func_000021EC)(self);
+    sceKernelUnloadModule(this->modid);
+    ((void (*)(void *))func_0000A778)(&this->sub10);
+    ((void (*)(void *))func_000021EC)(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D644);
@@ -387,7 +388,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D644);
 struct SMOption_D704 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };
 extern "C" s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, SMOption_D704 *opt);
 
-extern "C" s32 func_0000D704(char *self, s32 arg, s32 unused, s32 flag) {
+s32 Mod_D644::Start(s32 arg, s32 unused, s32 flag) {
     s32 status;
     SMOption_D704 opt;
     opt.size = 0x14;
@@ -396,9 +397,9 @@ extern "C" s32 func_0000D704(char *self, s32 arg, s32 unused, s32 flag) {
     opt.priority = func_0000FCF0()[3];
     opt.attribute = 0;
     if (flag & 1) {
-        return sceKernelStartModule(*(s32 *)(self + 0xC), 4, &arg, &status, &opt);
+        return sceKernelStartModule(this->modid, 4, &arg, &status, &opt);
     }
-    return sceKernelStartModule(*(s32 *)(self + 0xC), 0, 0, &status, &opt);
+    return sceKernelStartModule(this->modid, 0, 0, &status, &opt);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D704);
@@ -451,7 +452,7 @@ paf::Module::Module(const char *name, const char *arg2, int arg3) {
         *func_0000F204_v100(&D_000E15AC, &s) = *(void **)this;
     }
     sceKernelSignalSema(D_000E15B8, 1);
-    ((void (*)(void *, void *, const char *, s32))func_0000D704)(*(void **)this, this, arg2, arg3);
+    ((Mod_D644 *)(*(void **)this))->Start((s32)this, (s32)arg2, arg3);
 }
 #else
 #if FW_VERSION < 201

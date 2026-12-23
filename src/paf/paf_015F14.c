@@ -64,6 +64,8 @@ struct Obj_16008 : PSJSObject {
     CtxTbl_16008 *tbl20;
     PSJSValue f24;
     PSJSValue f28;
+
+    s32 GetProp(const psjsname &name, PSJSValue *out);
 };
 struct RcObj_16008 {
     virtual ~RcObj_16008();
@@ -92,37 +94,37 @@ extern "C" void func_0000C344(s32 *, s32);
 extern "C" void func_00034880(s32, s32, s32 *);
 extern "C" PSJSValue func_000097F8(void *, s32);
 extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
-extern "C" s32 func_00016008(Obj_16008 *self, const psjsname &name, PSJSValue *out) {
-    CtxTbl_16008 *t = self->tbl20;
+s32 Obj_16008::GetProp(const psjsname &name, PSJSValue *out) {
+    CtxTbl_16008 *t = this->tbl20;
     if (__builtin_expect(*(const s32 *)&name == t->sym148, 1)) {
         if (out != 0) {
-            if (self->f28.impl != 0 && self->f28.impl->type != 0) {
-                *out = self->f28;
+            if (this->f28.impl != 0 && this->f28.impl->type != 0) {
+                *out = this->f28;
                 return 1;
             }
             Lock_16008 lk;
-            W_16008 *w = *(W_16008 **)func_0003F340(self->f1C);
+            W_16008 *w = *(W_16008 **)func_0003F340(this->f1C);
             if (w != 0) {
                 RcPtr_16008 rc;
                 ((void (*)(W_16008 *, RcPtr_16008 *, s32))w->vtbl[0xAC / 4])(w, &rc, 0);
                 if (rc.IsValid()) {
-                    void *nd = PAF_Resource_DOMGetNodeData(self->f1C);
+                    void *nd = PAF_Resource_DOMGetNodeData(this->f1C);
                     if (nd != 0) {
                         s32 id;
-                        func_00034880(self->tbl20->res50, (s32)((char *)nd + 0x40), &id);
+                        func_00034880(this->tbl20->res50, (s32)((char *)nd + 0x40), &id);
                         if (id != 0) {
-                            *out = func_000097F8(self->tbl20, id);
+                            *out = func_000097F8(this->tbl20, id);
                         }
                     }
                 }
             }
             if (out->impl == 0 || out->impl->type == 0) {
-                *out = self->f28;
+                *out = this->f28;
             }
         }
         return 1;
     }
-    return func_00014F44(self, name, out);
+    return func_00014F44(this, name, out);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016008);
@@ -168,13 +170,15 @@ struct Self_161B0 {
     SymTbl_161B0 *tbl20;
     u8 pad24[4];
     Val_161B0 val28;
+
+    void SetProp(void **name, Val_161B0 *val);
 };
 struct W_161B0 { void **vt; };
 extern "C" void func_000153A8(Self_161B0 *, void **, Val_161B0 *);
-extern "C" void func_000161B0(Self_161B0 *self, void **name, Val_161B0 *val) {
-    if (__builtin_expect(*name == self->tbl20->sym148, 1)) {
+void Self_161B0::SetProp(void **name, Val_161B0 *val) {
+    if (__builtin_expect(*name == this->tbl20->sym148, 1)) {
         Lock_161B0 lk;
-        W_161B0 *w = *(W_161B0 **)func_0003F340(self->f1C);
+        W_161B0 *w = *(W_161B0 **)func_0003F340(this->f1C);
         if (w != 0) {
             TexObj_161B0 *obj = val->ToObj();
             if (obj != 0 && ((s32 (*)(TexObj_161B0 *, const void *))obj->vt[2])(obj, &D_0016F010) != 0) {
@@ -182,18 +186,18 @@ extern "C" void func_000161B0(Self_161B0 *self, void **name, Val_161B0 *val) {
                     RcPtr_161B0 tex(obj->f1C);
                     ((void (*)(W_161B0 *, RcPtr_161B0 &, s32))w->vt[0xA8 / 4])(w, tex, 0);
                 }
-                ((PSJSValue *)(&self->val28))->Assign(*(const PSJSContext *)(self->ctx18), (PSJSValueImpl *)(val->p));
+                ((PSJSValue *)(&this->val28))->Assign(*(const PSJSContext *)(this->ctx18), (PSJSValueImpl *)(val->p));
             } else {
                 {
                     RcPtr_161B0 tex(0);
                     ((void (*)(W_161B0 *, RcPtr_161B0 &, s32))w->vt[0xA8 / 4])(w, tex, 0);
                 }
-                void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx18));
-                *(PSJSValue *)(&self->val28) = (PSJSValueImpl *)(u);
+                void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(this->ctx18));
+                *(PSJSValue *)(&this->val28) = (PSJSValueImpl *)(u);
             }
         }
     } else {
-        func_000153A8(self, name, val);
+        func_000153A8(this, name, val);
     }
 }
 #else
@@ -212,25 +216,27 @@ struct Obj_16360 : PSJSObject {
     char *f20;
     s32 f24;
     PSJSValue f28;
+
+    void DelProp(const psjsname &name);
 };
 
 extern "C" void func_00015538(char *, int *);
 
-extern "C" void func_00016360(Obj_16360 *self, const psjsname &name) {
-    if (__builtin_expect(*(void **) &name == *(void **) (self->f20 + 0x148), 1)) {
+void Obj_16360::DelProp(const psjsname &name) {
+    if (__builtin_expect(*(void **) &name == *(void **) (this->f20 + 0x148), 1)) {
         s32 s = sceKernelSuspendDispatchThread();
         Lk_16360 lk(s);
-        paf::PhWidget *w = *(paf::PhWidget **) func_0003F340(self->key);
+        paf::PhWidget *w = *(paf::PhWidget **) func_0003F340(this->key);
         if (w != NULL) {
             {
                 paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) 0);
                 void (*fn)(void *, paf::SurfaceRCPtr<paf::Surface> *, s32) = *(void (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, s32)) (*(char **) w + 0xA8);
                 fn(w, &tex, 0);
             }
-            self->f28 = PSJSValueImpl::NewFromPool(*self->context);
+            this->f28 = PSJSValueImpl::NewFromPool(*this->context);
         }
     } else {
-        func_00015538((char *) self, (int *) &name);
+        func_00015538((char *) this, (int *) &name);
     }
 }
 #else

@@ -900,13 +900,14 @@ void func_000573C8(struct Unk_func_000573C8_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-struct S_000573D8 { void *p; s32 n; };
+struct S_000573D8 { void *p; s32 n; 
+    void Fn_000573D8();
+};
 
-extern "C" void func_000573D8(void *t_) {
-    S_000573D8 *t = (S_000573D8 *)t_;
-    void *p = t->p;
+void S_000573D8::Fn_000573D8() {
+    void *p = this->p;
     if (p) {
-        for (s32 i = t->n - 1; i >= 0; i--) {}
+        for (s32 i = this->n - 1; i >= 0; i--) {}
         sce_paf_private_free2(p);
     }
 }
@@ -942,16 +943,16 @@ extern "C" void func_00057484(Lsq_00057484 *l, void *x) {
 }
 
 struct E_7510 { float a[2]; };
-struct V_7510 { E_7510 *d; int n; int cap; };
+struct V_7510 { E_7510 *d; int n; int cap; 
+    void Fn_00057510(E_7510 *x);
+};
 extern "C" void func_000578B0(V_7510 *, int);
 
-extern "C" void func_00057510(void *v_, void *x_) {
-    V_7510 *v = (V_7510 *)v_;
-    E_7510 *x = (E_7510 *)x_;
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000578B0(v, v->cap + 10);
-    E_7510 *p = v->d + v->n;
+void V_7510::Fn_00057510(E_7510 *x) {
+    if (__builtin_expect(this->cap < this->n + 1, 1)) func_000578B0(this, this->cap + 10);
+    E_7510 *p = this->d + this->n;
     if (p) *p = *x;
-    v->n = v->n + 1;
+    this->n = this->n + 1;
 }
 
 struct Ndq_0005758C { Ndq_0005758C *prev; Ndq_0005758C *next; };
@@ -1051,19 +1052,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000576B4);
 #endif
 
 #if FW_VERSION == 100
-struct PushArr_57818 { s32 *data; s32 count; s32 capacity; };
+struct PushArr_57818 { s32 *data; s32 count; s32 capacity; 
+    void Fn_00057818(const PushArr_57818 *o);
+};
 struct Elem_57818 { float a[2]; };
 
-extern "C" void func_00057818(void *dst, void *src) {
+void PushArr_57818::Fn_00057818(const PushArr_57818 *o) {
     typedef Elem_57818 T;
-    PushArr_57818 *d = (PushArr_57818 *) dst;
-    const PushArr_57818 *o = (const PushArr_57818 *) src;
 
-    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
-    d->count = o->count;
-    d->capacity = o->capacity;
-    for (s32 i = 0; i < d->count; i++) {
-        T *p = &((T *) d->data)[i];
+    this->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    this->count = o->count;
+    this->capacity = o->capacity;
+    for (s32 i = 0; i < this->count; i++) {
+        T *p = &((T *) this->data)[i];
         if (p != 0) {
             *p = ((T *) o->data)[i];
         }

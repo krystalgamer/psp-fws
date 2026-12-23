@@ -475,9 +475,11 @@ struct Vec_66EB4 {
 struct Obj_66EB4 {
     u8 pad[0x550];
     Vec_66EB4 list;
+
+    void Update();
 };
 
-extern "C" void func_00066EB4(Obj_66EB4 *self) {
+void Obj_66EB4::Update() {
     sceGuDisable(10);
     sceGuAmbient(0xFF404040);
     Vec3_66EB4 pos;
@@ -495,7 +497,7 @@ extern "C" void func_00066EB4(Obj_66EB4 *self) {
     sceGuMaterial(4, 0xFFFFFF);
     sceGuColorMaterial(7);
     ((void (*)(s32))func_000F6390)(-1);
-    for (VecIter_66EB4 it = self->list.begin(); it != self->list.end(); it++) {
+    for (VecIter_66EB4 it = this->list.begin(); it != this->list.end(); it++) {
         if (func_00056D38(*it)) {
             func_00056FC8(*it);
         }
@@ -551,6 +553,8 @@ struct Vec67 {
 struct Obj67 {
     u8 pad[0x550];
     Vec67 vec;
+
+    s32 Fn_00067120(void *a1);
 };
 extern "C" s32 func_000670A8(Obj67 *a0, s32 a1);
 extern "C" s32 func_000670A8(Obj67 *a0, s32 a1) {
@@ -564,11 +568,10 @@ extern "C" s32 func_000670A8(Obj67 *a0, s32 a1) {
     return 0;
 }
 
-extern "C" s32 func_00067120(void *a0_, void *a1) {
-    Obj67 *a0 = (Obj67 *)a0_;
-    for (Iter67<void *> it = a0->vec.begin(); it != a0->vec.end(); it++) {
+s32 Obj67::Fn_00067120(void *a1) {
+    for (Iter67<void *> it = this->vec.begin(); it != this->vec.end(); it++) {
         if (*it == a1) {
-            a0->vec.erase(it);
+            this->vec.erase(it);
             return 1;
         }
     }
@@ -607,10 +610,11 @@ struct Obj671E0 {
     s32 f554;
     Iter671E0 begin() { return Iter671E0(f550); }
     Iter671E0 end() { return Iter671E0(f550 + f554); }
+
+    void Fn_000671E0();
 };
-extern "C" void func_000671E0(s32 a0_) {
-    Obj671E0 *a0 = (Obj671E0 *)a0_;
-    for (Iter671E0 it = a0->begin(); it != a0->end(); it++) {
+void Obj671E0::Fn_000671E0() {
+    for (Iter671E0 it = this->begin(); it != this->end(); it++) {
         (*it)->f480 = true;
     }
 }
@@ -722,14 +726,14 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
 
 #if FW_VERSION == 100
 struct E_7430 { void *a; };
-struct V_7430 { E_7430 *d; int n; int cap; };
-extern "C" void func_00067430(void *v_, void *x_) {
-    V_7430 *v = (V_7430 *)v_;
-    E_7430 *x = (E_7430 *)x_;
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000674A4(v, v->cap + 10);
-    E_7430 *p = v->d + v->n;
+struct V_7430 { E_7430 *d; int n; int cap; 
+    void Fn_00067430(E_7430 *x);
+};
+void V_7430::Fn_00067430(E_7430 *x) {
+    if (__builtin_expect(this->cap < this->n + 1, 1)) func_000674A4(this, this->cap + 10);
+    E_7430 *p = this->d + this->n;
     if (p) *p = *x;
-    v->n = v->n + 1;
+    this->n = this->n + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);
@@ -901,27 +905,29 @@ struct PhScroll679A4 {
     float unk340;
     float unk344;
     float unk348;
+
+    s32 SetValue(s32 a1, float val, float duration);
 };
-extern "C" s32 func_000679A4(PhScroll679A4 *self, s32 a1, float val, float duration) {
+s32 PhScroll679A4::SetValue(s32 a1, float val, float duration) {
     if (duration < 0.0f) {
         return -1;
     }
     if (val < 0.0f) {
         val = 0.0f;
     } else {
-        float maxVal = self->unk334 - self->unk338;
+        float maxVal = this->unk334 - this->unk338;
         if (maxVal < val) {
             val = maxVal;
         }
     }
     if (duration == 0.0f) {
-        duration = self->unk348;
+        duration = this->unk348;
     }
-    self->unk340 = val;
-    self->unk344 = val;
-    self->unk33C = self->unk330;
-    scePaf_DDA68BE8(self, 0x1000009, duration, 0.0f, a1, (void *) func_00067BEC, 0);
-    func_00067AA4((PhScrollObj *)self);
+    this->unk340 = val;
+    this->unk344 = val;
+    this->unk33C = this->unk330;
+    scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, a1, (void *) func_00067BEC, 0);
+    func_00067AA4((PhScrollObj *)this);
     return 0;
 }
 #else

@@ -60,65 +60,66 @@ struct Text_4A7D4 {
     u8 pad178[0xC];
     u32 f184;
     u8 f188;
+    void Layout();
 };
 
-extern "C" void func_0004A7D4(Text_4A7D4 *self) {
-    float scale = self->f54;
+void Text_4A7D4::Layout() {
+    float scale = this->f54;
     if (0.0f < scale) {
-        if (self->f184 & 1) {
-            u32 maxW = (u32)func_000EFB84(self->f120 / scale);
-            s16 attr = self->f142;
+        if (this->f184 & 1) {
+            u32 maxW = (u32)func_000EFB84(this->f120 / scale);
+            s16 attr = this->f142;
             u32 pos = 0;
             u32 maxLineW = 0;
             u32 flags = (u8)attr;
             u32 lineW = (attr & 0x10) ? 0 : maxW;
-            self->f134 = 0.0f;
+            this->f134 = 0.0f;
 
             s32 lineIdx = 0;
             do {
-                if (self->dq.size() < (u32)(lineIdx + 1)) {
-                    func_0004C958((PafDequeRef *)&self->dq, lineIdx + 1, (PafDequeOwner *)self);
+                if (this->dq.size() < (u32)(lineIdx + 1)) {
+                    func_0004C958((PafDequeRef *)&this->dq, lineIdx + 1, (PafDequeOwner *)this);
                 }
                 u32 outW;
-                u32 nextPos = func_00065BF0(self->dq.at(lineIdx), pos, lineW, &outW);
-                if (nextPos == pos && pos != 0 && self->str.at(pos - 1) != 0x0A) {
+                u32 nextPos = func_00065BF0(this->dq.at(lineIdx), pos, lineW, &outW);
+                if (nextPos == pos && pos != 0 && this->str.at(pos - 1) != 0x0A) {
                     break;
                 }
                 lineIdx++;
-                self->f134 += self->f154;
+                this->f134 += this->f154;
                 if (maxLineW < outW) {
                     maxLineW = outW;
                 }
                 if (nextPos == pos) {
                     break;
                 }
-                if (self->f188 != 0) {
+                if (this->f188 != 0) {
                     break;
                 }
                 pos = nextPos;
-            } while (pos <= self->str.size());
+            } while (pos <= this->str.size());
 
-            func_0004C958((PafDequeRef *)&self->dq, lineIdx, (PafDequeOwner *)self);
-            self->f130 = (float)maxLineW * 0.015625f * scale;
-            if (self->dq.size() >= 2) {
-                self->f134 += (float)(self->dq.size() - 1) * self->f78;
+            func_0004C958((PafDequeRef *)&this->dq, lineIdx, (PafDequeOwner *)this);
+            this->f130 = (float)maxLineW * 0.015625f * scale;
+            if (this->dq.size() >= 2) {
+                this->f134 += (float)(this->dq.size() - 1) * this->f78;
             }
             if (flags & 0x10) {
                 maxW = (maxLineW + 0x3F) >> 6;
             }
             if (flags & 0x20) {
-                for (u32 i = 0; self->f188 == 0 && i < self->dq.size(); i++) {
-                    func_00066680(self->dq.at(i), maxW, 1);
+                for (u32 i = 0; this->f188 == 0 && i < this->dq.size(); i++) {
+                    func_00066680(this->dq.at(i), maxW, 1);
                 }
             } else {
-                u32 first = (u32)sce_paf_private_floorf(self->f14C);
-                u32 vis = (u32)func_000EFB84(self->f150);
+                u32 first = (u32)sce_paf_private_floorf(this->f14C);
+                u32 vis = (u32)func_000EFB84(this->f150);
                 u32 endLine = first + vis;
-                if (endLine > self->dq.size()) {
-                    endLine = self->dq.size();
+                if (endLine > this->dq.size()) {
+                    endLine = this->dq.size();
                 }
-                for (u32 i = 0; self->f188 == 0 && i < self->dq.size(); i++) {
-                    func_00066680(self->dq.at(i), maxW, ((float)i >= self->f14C) & (i < endLine));
+                for (u32 i = 0; this->f188 == 0 && i < this->dq.size(); i++) {
+                    func_00066680(this->dq.at(i), maxW, ((float)i >= this->f14C) & (i < endLine));
                 }
             }
         }
@@ -143,8 +144,8 @@ struct Obj_4B354 {
     u8 pad158[0xC];
     s32 f164;
     float f168;
+    void DrawCaret(const vec4 *pos, s32);
 };
-extern "C" void func_0004B354(Obj_4B354 *self, const vec4 *pos, s32);
 
 struct Style_4AC28 {
     u8 pad00[0x14];
@@ -216,75 +217,76 @@ struct Text_4AC28 {
     Extra_4AC28 extra;
     u8 pad180[0x4];
     u32 f184;
+    s32 Render(s32 unused, const vec4 *inCol);
 };
 
-extern "C" s32 func_0004AC28(Text_4AC28 *self, s32 unused, const vec4 *inCol) {
-    if (self->f0C == 0) {
+s32 Text_4AC28::Render(s32 unused, const vec4 *inCol) {
+    if (this->f0C == 0) {
         return -1;
     }
 
     vec4 col;
     col = *inCol;
-    col.w *= self->f10;
+    col.w *= this->f10;
 
-    if (self->f144 != 0 && col.w >= 0.03f && self->f154 > 0.0f) {
-        u16 align = self->f140;
-        u32 startLine = (u32)sce_paf_private_floorf(self->f14C);
-        float frac = self->f14C - (float)startLine;
-        u32 endLine = (u32)func_000EFB84(self->f14C + self->f150);
-        if (endLine > self->f144) {
-            endLine = self->f144;
+    if (this->f144 != 0 && col.w >= 0.03f && this->f154 > 0.0f) {
+        u16 align = this->f140;
+        u32 startLine = (u32)sce_paf_private_floorf(this->f14C);
+        float frac = this->f14C - (float)startLine;
+        u32 endLine = (u32)func_000EFB84(this->f14C + this->f150);
+        if (endLine > this->f144) {
+            endLine = this->f144;
         }
 
-        vec4 pos = self->f20;
+        vec4 pos = this->f20;
         switch (align & 0xF) {
         case 2:
-            pos.x -= self->f120;
+            pos.x -= this->f120;
             break;
         case 3:
-            if (self->f120 > self->f130) {
-                pos.x -= func_000BF80C(self->f130 * 0.5f);
+            if (this->f120 > this->f130) {
+                pos.x -= func_000BF80C(this->f130 * 0.5f);
                 break;
             }
         case 0:
-            pos.x -= func_000BF80C(self->f120 * 0.5f);
+            pos.x -= func_000BF80C(this->f120 * 0.5f);
             break;
         }
 
         switch (align & 0xF0) {
         case 0:
-            pos.y += func_000BF80C(self->f124 * 0.5f);
+            pos.y += func_000BF80C(this->f124 * 0.5f);
             break;
         case 0x20:
-            pos.y += self->f124;
+            pos.y += this->f124;
             break;
         case 0x40:
             if (startLine < endLine) {
-                pos.y += (float)(endLine - startLine - 1) * (self->f154 + self->f40.f38);
+                pos.y += (float)(endLine - startLine - 1) * (this->f154 + this->f40.f38);
             }
         case 0x30:
-            pos.y += func_000BF80C(self->f40.getAscent());
+            pos.y += func_000BF80C(this->f40.getAscent());
             break;
         }
 
         switch (align & 0xF00) {
         case 0x100:
-            pos.z -= self->f128 * 0.5f;
+            pos.z -= this->f128 * 0.5f;
             break;
         case 0x200:
-            pos.z += self->f128 * 0.5f;
+            pos.z += this->f128 * 0.5f;
             break;
         }
 
         float baseY = pos.y;
         s32 hasCaretPos = 0;
-        float bottomY = baseY - self->f124;
+        float bottomY = baseY - this->f124;
         float scrollOff = 0.0f;
-        if (startLine < self->f144) {
-            scrollOff = frac * self->f154;
+        if (startLine < this->f144) {
+            scrollOff = frac * this->f154;
         }
 
-        ((void (*)(s32))func_0005558C)(self->f08);
+        ((void (*)(s32))func_0005558C)(this->f08);
 
         u32 i;
         float yOff = 0.0f;
@@ -292,69 +294,69 @@ extern "C" s32 func_0004AC28(Text_4AC28 *self, s32 unused, const vec4 *inCol) {
             float y = baseY + scrollOff + yOff;
             pos.y = y;
             float alpha;
-            if (y < bottomY + self->f154) {
-                alpha = (y - bottomY) / self->f154;
+            if (y < bottomY + this->f154) {
+                alpha = (y - bottomY) / this->f154;
             } else if (y > baseY) {
-                alpha = 1.0f - (y - baseY) / self->f154;
+                alpha = 1.0f - (y - baseY) / this->f154;
             } else {
                 alpha = 1.0f;
             }
-            Line_4AC28 *ln = self->dq.at(i);
+            Line_4AC28 *ln = this->dq.at(i);
             ln->f60 = alpha;
-            if (self->extra.size() != 0) {
-                func_0004FFCC(ln, &pos, &self->f40, col.w);
+            if (this->extra.size() != 0) {
+                func_0004FFCC(ln, &pos, &this->f40, col.w);
             }
-            yOff -= self->f154 + self->f40.f38;
+            yOff -= this->f154 + this->f40.f38;
         }
 
-        if (self->fE0 != 0) {
-            if (self->f30 != 0) {
-                ((void (*)(s32))func_0005558C)(self->f30);
+        if (this->fE0 != 0) {
+            if (this->f30 != 0) {
+                ((void (*)(s32))func_0005558C)(this->f30);
             }
             float yOff2 = 0.0f;
             for (i = startLine; i < endLine; i++) {
                 pos.y = baseY + scrollOff + yOff2;
-                func_0004FD48(self->dq.at(i), &pos, &self->f40, col.w);
-                yOff2 -= self->f154 + self->f40.f38;
+                func_0004FD48(this->dq.at(i), &pos, &this->f40, col.w);
+                yOff2 -= this->f154 + this->f40.f38;
             }
         }
-        if (self->fE0 != 0 && self->f30 != 0) {
-            ((void (*)(s32))func_0005558C)(self->f08);
+        if (this->fE0 != 0 && this->f30 != 0) {
+            ((void (*)(s32))func_0005558C)(this->f08);
         }
 
         vec4 caretPos;
         float yOff3 = 0.0f;
         for (i = startLine; i < endLine; i++) {
             pos.y = baseY + scrollOff + yOff3;
-            if (func_0004FAC4(self->dq.at(i), &pos, &col, &self->f40) == 0) {
-                if (func_0004BE34((struct Unk_func_0004BE34_0 *)self) != 0) {
-                    self->f184 |= 0x8001;
+            if (func_0004FAC4(this->dq.at(i), &pos, &col, &this->f40) == 0) {
+                if (func_0004BE34((struct Unk_func_0004BE34_0 *)this) != 0) {
+                    this->f184 |= 0x8001;
                 }
             }
-            if (self->extra.size() != 0) {
-                func_00050088(self->dq.at(i), &pos, &self->f40, col.w);
+            if (this->extra.size() != 0) {
+                func_00050088(this->dq.at(i), &pos, &this->f40, col.w);
             }
-            yOff3 -= self->f154 + self->f40.f38;
-            if (i == self->f15C) {
+            yOff3 -= this->f154 + this->f40.f38;
+            if (i == this->f15C) {
                 hasCaretPos = 1;
                 caretPos = pos;
             }
         }
 
-        if (self->f160 != 0) {
-            if (self->fB0 != 0) {
-                if (hasCaretPos != 0 && func_0004BE34((struct Unk_func_0004BE34_0 *)self) != 0) {
-                    func_0004B354((Obj_4B354 *)self, &caretPos, self->f158);
+        if (this->f160 != 0) {
+            if (this->fB0 != 0) {
+                if (hasCaretPos != 0 && func_0004BE34((struct Unk_func_0004BE34_0 *)this) != 0) {
+                    ((Obj_4B354 *)this)->DrawCaret( &caretPos, this->f158);
                 }
             }
         }
     }
 
-    if (self->f184 & 0x8000) {
+    if (this->f184 & 0x8000) {
         if (D_0010FA50 != 0) {
-            func_00050C88(D_0010FA50, self);
+            func_00050C88(D_0010FA50, this);
         }
-        self->f184 &= ~0x8000;
+        this->f184 &= ~0x8000;
     }
 
     return 0;
@@ -366,17 +368,17 @@ extern "C" void sceGumTranslate(const V3_4B354 *);
 extern "C" void sceGumScale(const V3_4B354 *);
 extern "C" void sceGumPopMatrix(void);
 
-extern "C" void func_0004B354(Obj_4B354 *self, const vec4 *pos, s32) {
+void Obj_4B354::DrawCaret(const vec4 *pos, s32) {
     if ((u32)D_0010FA54 < (u32)D_0010EDE8) {
         V3_4B354 t;
         V3_4B354 s;
-        t.x = pos->x + self->f168 - 1.0f;
+        t.x = pos->x + this->f168 - 1.0f;
         t.y = pos->y;
         t.z = pos->z;
         s.x = 2.0f;
-        s.y = self->f154;
+        s.y = this->f154;
         s.z = 1.0f;
-        func_000F6390(self->f164);
+        func_000F6390(this->f164);
         sceGuDisable(9);
         sceGumPushMatrix();
         sceGumTranslate(&t);

@@ -95,18 +95,20 @@ paf::PhEvent::~PhEvent() {
 Class_000D1930::~Class_000D1930() {
 }
 
-struct C0_0000CAD8 { int a, b, c, d; char e, f; int g; };
+struct C0_0000CAD8 { int a, b, c, d; char e, f; int g; 
+    void Fn_0000CAD8(s32 a, s32 b, s32 c);
+};
 
-extern "C" void func_0000CAD8(void *o_, s32 a, s32 b, s32 c) {
-    C0_0000CAD8 *o = (C0_0000CAD8 *)o_;
-    o->a = a; o->b = b; o->c = c; o->d = 0; o->e = 0; o->f = 0; o->g = 0;
+void C0_0000CAD8::Fn_0000CAD8(s32 a, s32 b, s32 c) {
+    this->a = a; this->b = b; this->c = c; this->d = 0; this->e = 0; this->f = 0; this->g = 0;
 }
 
-struct C0_0000CB00 { int a, b, c, d; char e, f; int g; };
+struct C0_0000CB00 { int a, b, c, d; char e, f; int g; 
+    void Fn_0000CB00(s32 a, s32 b, s32 c);
+};
 
-extern "C" void func_0000CB00(void *o_, s32 a, s32 b, s32 c) {
-    C0_0000CB00 *o = (C0_0000CB00 *)o_;
-    o->a = a; o->b = b; o->c = c; o->d = 0; o->e = 0; o->f = 0; o->g = 0;
+void C0_0000CB00::Fn_0000CB00(s32 a, s32 b, s32 c) {
+    this->a = a; this->b = b; this->c = c; this->d = 0; this->e = 0; this->f = 0; this->g = 0;
 }
 
 void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {

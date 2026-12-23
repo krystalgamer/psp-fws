@@ -121,12 +121,21 @@ struct PhTextBase_746CC {
     }
 };
 
-extern "C" void func_000746CC(void *self, s32 a1, void *a2) {
-    new (self) PhTextBase_746CC<&D_0012DCB8, &D_0012DCBC>(a1, a2);
+struct PhTextCtor_746CC {
+    void (**vt)(void *);
+    u8 pad04[0x184];
+    bool dead188;
+    void Init1(s32 a1, void *a2);
+    void Init2(s32 a1, void *a2);
+    void Destroy();
+};
+
+void PhTextCtor_746CC::Init1(s32 a1, void *a2) {
+    new (this) PhTextBase_746CC<&D_0012DCB8, &D_0012DCBC>(a1, a2);
 }
 
-extern "C" void func_00074818(void *self, s32 a1, void *a2) {
-    new (self) PhTextBase_746CC<&D_0012DCC0, &D_0012DCC4>(a1, a2);
+void PhTextCtor_746CC::Init2(s32 a1, void *a2) {
+    new (this) PhTextBase_746CC<&D_0012DCC0, &D_0012DCC4>(a1, a2);
 }
 
 extern "C" void func_00074964(void *p) {
@@ -175,13 +184,12 @@ void func_000CE03C(void *arg0) {
 
 extern "C" s32 func_000D5494(void *, void *);
 
-void func_000CE0A8(void *self) {
-    u8 *o = (u8 *) self;
-    if (o) {
-        *(bool *) (o + 0x188) = true;
+void PhTextCtor_746CC::Destroy() {
+    if (this) {
+        this->dead188 = true;
         void *g = D_001397E4;
-        if (g == 0 || func_000D5494(g, o)) {
-            (*(void (***)(void *)) o)[1](o);
+        if (g == 0 || func_000D5494(g, this)) {
+            this->vt[1](this);
         }
     }
 }
@@ -216,6 +224,7 @@ struct Obj_74AF8 {
     BlkArr_74AF8 arr16C;
     u8 pad178[0xC];
     u32 dirty184;
+    void Update();
 };
 
 extern const float D_0012DCC8;
@@ -237,40 +246,40 @@ static inline u32 f2u_74AF8(float x) {
     return r;
 }
 
-extern "C" void func_00074AF8(Obj_74AF8 *self) {
-    if (self->dirty184 & 0x8000) {
+void Obj_74AF8::Update() {
+    if (this->dirty184 & 0x8000) {
         return;
     }
-    s32 flags = self->flags142;
+    s32 flags = this->flags142;
     if (flags & 0x10) {
-        self->f120 = func_0010A634(self->f130);
+        this->f120 = func_0010A634(this->f130);
     }
     if (flags & 0x20) {
-        self->f124 = func_0010A634(self->f134);
-        func_000D0CD4(self);
+        this->f124 = func_0010A634(this->f134);
+        func_000D0CD4(this);
     }
-    self->f144 = self->arr16C.count;
-    u32 first = f2u_74AF8(sce_paf_private_floorf(self->f14C));
-    u32 vis = f2u_74AF8(func_0010A634(self->f150));
+    this->f144 = this->arr16C.count;
+    u32 first = f2u_74AF8(sce_paf_private_floorf(this->f14C));
+    u32 vis = f2u_74AF8(func_0010A634(this->f150));
     u32 end = first + vis;
-    for (u32 i = 0; i < self->f144; i++) {
-        func_0007AF74(&self->arr16C[i]);
+    for (u32 i = 0; i < this->f144; i++) {
+        func_0007AF74(&this->arr16C[i]);
         if (i < first || i >= end) {
-            func_0007B020((char *)&self->arr16C[i], 0);
+            func_0007B020((char *)&this->arr16C[i], 0);
         }
     }
-    if (self->dirty184 & 0x20) {
-        func_000775A8(self);
+    if (this->dirty184 & 0x20) {
+        func_000775A8(this);
     }
-    ((void (*)(Obj_74AF8 *))func_000D0D3C)(self);
-    if (self->dirty184 & 0x10) {
-        u32 cur = self->f15C;
-        if ((float)cur < self->f14C) {
-            ((void (*)(Obj_74AF8 *, float))func_000CFB7C)(self, (float)cur);
-        } else if (self->f14C + self->f150 <= (float)cur) {
-            ((void (*)(Obj_74AF8 *, float))func_000CFB7C)(self, (float)cur - func_0010A634(self->f150) + D_0012DCCC);
+    ((void (*)(Obj_74AF8 *))func_000D0D3C)(this);
+    if (this->dirty184 & 0x10) {
+        u32 cur = this->f15C;
+        if ((float)cur < this->f14C) {
+            ((void (*)(Obj_74AF8 *, float))func_000CFB7C)(this, (float)cur);
+        } else if (this->f14C + this->f150 <= (float)cur) {
+            ((void (*)(Obj_74AF8 *, float))func_000CFB7C)(this, (float)cur - func_0010A634(this->f150) + D_0012DCCC);
         }
     }
-    self->dirty184 = 0;
+    this->dirty184 = 0;
 }
 #endif

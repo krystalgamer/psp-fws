@@ -563,17 +563,17 @@ void PSJSExecThread::Run() {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010998);
 #endif
 
-struct S10A38 { int a, b, c, d; unsigned char e, f; };
+struct S10A38 { int a, b, c, d; unsigned char e, f; 
+    void Fn_00010A38(const S10A38 *src);
+};
 
-extern "C" void func_00010A38(struct S12 *dst_, struct S12 *src_) {
-    S10A38 *dst = (S10A38 *) dst_;
-    const S10A38 *src = (const S10A38 *) src_;
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
-    dst->e = src->e;
-    dst->f = src->f;
+void S10A38::Fn_00010A38(const S10A38 *src) {
+    this->a = src->a;
+    this->b = src->b;
+    this->c = src->c;
+    this->d = src->d;
+    this->e = src->e;
+    this->f = src->f;
 }
 
 struct S10A6C { int a, b, c, d; unsigned char e, f; };
@@ -1493,11 +1493,12 @@ struct RbNode_12DC4 {
 struct RbTree_12DC4 {
     RbNode_12DC4 *root;
     s32 count;
+
+    void Fn_00012DC4();
 };
 
-extern "C" void func_00012DC4(s32 tree_) {
-    RbTree_12DC4 *tree = (RbTree_12DC4 *) tree_;
-    RbNode_12DC4 *n = (RbNode_12DC4 *) func_00012E8C((PafRbNode **) tree);
+void RbTree_12DC4::Fn_00012DC4() {
+    RbNode_12DC4 *n = (RbNode_12DC4 *) func_00012E8C((PafRbNode **) this);
     while (n != 0) {
         if (n->left != 0) {
             n = n->left;
@@ -1517,8 +1518,8 @@ extern "C" void func_00012DC4(s32 tree_) {
             n = p;
         }
     }
-    tree->root = 0;
-    tree->count = 0;
+    this->root = 0;
+    this->count = 0;
 }
 
 PafRbNode *func_00012E8C(PafRbNode **root) {
@@ -1969,14 +1970,15 @@ extern "C" void func_00013C90(char *o, int, int, bool b) {
 }
 
 struct N_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; };
-struct H_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; };
+struct H_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; 
+    void Fn_00013CF4(void *unused);
+};
 
-extern "C" void func_00013CF4(void *t_, void *unused) {
-    H_00013CF4 *t = (H_00013CF4 *) t_;
-    t->b = 0;
-    t->a = (N_00013CF4 *) ((void *(*)(u32))func_0002767C)(0xC);
-    t->a->a = t->a;
-    t->a->b = t->a;
+void H_00013CF4::Fn_00013CF4(void *unused) {
+    this->b = 0;
+    this->a = (N_00013CF4 *) ((void *(*)(u32))func_0002767C)(0xC);
+    this->a->a = this->a;
+    this->a->b = this->a;
 }
 
 struct N13D30 { N13D30 *next; N13D30 *prev; };

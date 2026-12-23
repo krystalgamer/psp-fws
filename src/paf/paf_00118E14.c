@@ -110,6 +110,9 @@ struct Mat4Ops {
     vec4 r0, r1, r2, r3;
     Mat4Ops(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {}
     Mat4Ops(float x, float y, float z) : r0(1.0f, 0.0f, 0.0f, 0.0f), r1(0.0f, 1.0f, 0.0f, 0.0f), r2(0.0f, 0.0f, 1.0f, 0.0f), r3(x, y, z, 1.0f) {}
+    Mat4Ops *MulAssign(const Mat4Ops *x);
+    Mat4Ops *ScaleAssign(float f);
+    Mat4Ops *DivAssign(float f);
 };
 
 extern "C" vec4 func_00119BD0(const Mat4Ops &m, const float *v, float w);
@@ -172,31 +175,29 @@ void *func_00119A38(char *dst, char *src) {
     return dst;
 }
 
-extern "C" Mat4Ops *func_00119A94(Mat4Ops *self, const Mat4Ops *x);
-
-Mat4Ops *func_00119A94(Mat4Ops *self, const Mat4Ops *x) {
-    *self = func_00119DA4(*self, *x);
-    return self;
+Mat4Ops *Mat4Ops::MulAssign(const Mat4Ops *x) {
+    *this = func_00119DA4(*this, *x);
+    return this;
 }
 
-extern "C" void *func_00119B00(void *self, float f) {
-    float *p = (float *) self;
+Mat4Ops *Mat4Ops::ScaleAssign(float f) {
+    float *p = &this->r0.x;
     func_000BF7E4(p, f);
     func_000BF7E4(p + 4, f);
     func_000BF7E4(p + 8, f);
     func_000BF7E4(p + 12, f);
-    return self;
+    return this;
 }
 
-extern "C" void *func_00119B58(void *self, float f) {
-    float *p = (float *) self;
-    if (f == 0.0f) return self;
+Mat4Ops *Mat4Ops::DivAssign(float f) {
+    float *p = &this->r0.x;
+    if (f == 0.0f) return this;
     f = 1.0f / f;
     func_000BF7E4(p, f);
     func_000BF7E4(p + 4, f);
     func_000BF7E4(p + 8, f);
     func_000BF7E4(p + 12, f);
-    return self;
+    return this;
 }
 
 extern "C" vec4 func_00119BD0(const Mat4Ops &m, const float *v, float w) {
@@ -257,16 +258,17 @@ struct Mat4_11A00C {
     Row4_11A00C r[4];
     inline Row4_11A00C &operator[](s32 i) { return r[i]; }
     inline const Row4_11A00C &operator[](s32 i) const { return r[i]; }
+    Mat4_11A00C Inverse() const;
 };
 
-extern "C" Mat4_11A00C func_0011A00C(const Mat4_11A00C &self) {
+Mat4_11A00C Mat4_11A00C::Inverse() const {
     float a[4][4];
     float inv[4][4];
     float pivot = 0.0f;
     s32 i, j, k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            a[i][j] = self[i][j];
+            a[i][j] = (*this)[i][j];
             inv[i][j] = (i == j) ? 1.0f : 0.0f;
         }
     }
@@ -855,10 +857,18 @@ extern "C" void func_0011BEFC(void *p) {
 extern "C" s32 func_0011D1FC(void *, s32, s32);
 extern "C" s32 func_0011D414(void *, const paf::SurfaceRCPtr<paf::Surface> &);
 
-static inline __attribute__((always_inline)) void init_C2A6C(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+struct ScreenSurf_C2A6C {
+    void *vt;
+    u8 pad04[0x74];
+    s32 unk78;
+    void Init1(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78);
+    void Init2(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78);
+};
+
+static inline __attribute__((always_inline)) void init_C2A6C(ScreenSurf_C2A6C *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
     func_0011C7C0(self, w, h, mode, 1, 1, numBuf, 0, 0);
-    *(void **)self = &D_0019D328;
-    *(s32 *)(self + 0x78) = unk78;
+    self->vt = &D_0019D328;
+    self->unk78 = unk78;
     if (__builtin_expect(numBuf >= 2, 0)) {
         func_0011D1FC(self, 1, 1);
     }
@@ -867,11 +877,11 @@ static inline __attribute__((always_inline)) void init_C2A6C(u8 *self, s32 w, s3
     func_0011D414(self, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)surf));
 }
 
-extern "C" void func_000C2A6C(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
-    init_C2A6C(self, w, h, mode, numBuf, depthMode, unk78);
+void ScreenSurf_C2A6C::Init1(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+    init_C2A6C(this, w, h, mode, numBuf, depthMode, unk78);
 }
 
-extern "C" void func_000C2B98(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
-    init_C2A6C(self, w, h, mode, numBuf, depthMode, unk78);
+void ScreenSurf_C2A6C::Init2(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+    init_C2A6C(this, w, h, mode, numBuf, depthMode, unk78);
 }
 #endif

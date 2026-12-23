@@ -21,21 +21,22 @@ struct Obj4B6BC {
     u8 pad3C[0x108]; u32 f144;
     u8 pad148[0x10]; s32 f158; u32 f15C;
     u8 pad160[0x24]; u32 f184;
+
+    u32 Fn_0004B6BC(u32 a1);
 };
 extern s32 D_0010FA54;
-extern "C" u32 func_0004B6BC(void *a0_, u32 a1) {
-    Obj4B6BC *a0 = (Obj4B6BC *)a0_;
-    u32 cur = a0->f15C;
-    u32 max = a0->f144;
+u32 Obj4B6BC::Fn_0004B6BC(u32 a1) {
+    u32 cur = this->f15C;
+    u32 max = this->f144;
     if (cur + a1 >= max) {
         a1 = max ? (max - cur - 1) : 0;
-        a0->f158 = a0->f38;
-        func_0004C5FC((PhText_4C5FC *)a0);
+        this->f158 = this->f38;
+        func_0004C5FC((PhText_4C5FC *)this);
     }
     if (a1 != 0) {
-        a0->f15C += a1;
+        this->f15C += a1;
         D_0010FA54 = 0;
-        a0->f184 |= 0x8020;
+        this->f184 |= 0x8020;
     }
     return a1;
 }
@@ -757,17 +758,18 @@ extern "C" void func_0004CD70(H_0004CD70 *t) {
 }
 
 struct N_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
-struct H_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
+struct H_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; 
+    void Fn_0004CDAC();
+};
 
-extern "C" void func_0004CDAC(void *t_) {
-    H_0004CDAC *t = (H_0004CDAC *) t_;
-    N_0004CDAC *h = t->a;
+void H_0004CDAC::Fn_0004CDAC() {
+    N_0004CDAC *h = this->a;
     N_0004CDAC *n = h->b;
     while (n != h) {
         N_0004CDAC *nx = n->b;
         sce_paf_private_free2(n);
         n = nx;
-        h = t->a;
+        h = this->a;
     }
     sce_paf_private_free2(h);
 }

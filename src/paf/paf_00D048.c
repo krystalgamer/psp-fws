@@ -41,9 +41,7 @@ extern "C" void func_0000DAB0(void *, void *, void *);
 extern "C" void *func_0000DE08(void *);
 extern "C" void func_0000DE78(void *, void *, void *);
 
-extern "C" void func_0000D048(void *tree_, void *z_) {
-    RbTree_00D048 *tree = (RbTree_00D048 *) tree_;
-    RbNode_00D048 *z = (RbNode_00D048 *) z_;
+extern "C" void func_0000D048(RbTree_00D048 *tree, RbNode_00D048 *z) {
     RbNode_00D048 *y;
     RbNode_00D048 *p;
     bool needFixup = false;
@@ -138,8 +136,7 @@ struct RbTree_D198 {
 
 extern "C" void func_0000DC94(void *, void *);
 
-extern "C" void *func_0000D198(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_D198 *tree = (RbTree_D198 *) tree_;
+extern "C" void *func_0000D198(RbTree_D198 *tree, const void *kv_, bool *inserted) {
     const RbPair_D198 &kv = *(const RbPair_D198 *) kv_;
     RbNode_D198 *parent = 0;
     s32 dir = 0;
@@ -184,9 +181,7 @@ extern "C" void *func_0000D198(void *tree_, const void *kv_, bool *inserted) {
     return n;
 }
 
-extern "C" void func_0000D31C(void *tree_, void *z_) {
-    RbTree_00D31C *tree = (RbTree_00D31C *) tree_;
-    RbNode_00D31C *z = (RbNode_00D31C *) z_;
+extern "C" void func_0000D31C(RbTree_00D31C *tree, RbNode_00D31C *z) {
     RbNode_00D31C *y;
     RbNode_00D31C *p;
     bool needFixup = false;

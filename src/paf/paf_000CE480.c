@@ -220,18 +220,20 @@ struct Obj_CECE4 {
     u32 flags;
     u8 pad188[0x4];
     s32 sema;
+
+    s32 SetText(WStr_CECE4 *str);
 };
 
-extern "C" s32 func_000CECE4(Obj_CECE4 *self, WStr_CECE4 *str) {
-    sceKernelWaitSema(self->sema, 1, 0);
-    if (self->str != *str) {
-        ((void (*)(WStr_CECE4 *, WStr_CECE4 *))func_000CC8B0)(&self->str, str);
-        self->f158 = 0;
-        self->flags &= ~0x20;
-        ((void (*)(Obj_CECE4 *, s32))func_000CDBF8)(self, 0);
+s32 Obj_CECE4::SetText(WStr_CECE4 *str) {
+    sceKernelWaitSema(this->sema, 1, 0);
+    if (this->str != *str) {
+        ((void (*)(WStr_CECE4 *, WStr_CECE4 *))func_000CC8B0)(&this->str, str);
+        this->f158 = 0;
+        this->flags &= ~0x20;
+        ((void (*)(Obj_CECE4 *, s32))func_000CDBF8)(this, 0);
     }
-    sceKernelSignalSema(self->sema, 1);
-    ((void (*)(Obj_CECE4 *))func_000D0C18)(self);
+    sceKernelSignalSema(this->sema, 1);
+    ((void (*)(Obj_CECE4 *))func_000D0C18)(this);
     return 0;
 }
 #endif

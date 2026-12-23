@@ -21,33 +21,33 @@ struct Obj_6F864 {
     u8 hour380;
     u8 min381;
     u8 sec382;
+    s32 ClampDateTime();
 };
-extern "C" s32 func_0006F864(void *self_) {
-    Obj_6F864 *self = (Obj_6F864 *)self_;
+s32 Obj_6F864::ClampDateTime() {
     s32 ret = 1;
-    if (self->year37C < 2000) {
-        self->year37C = 2000;
+    if (this->year37C < 2000) {
+        this->year37C = 2000;
         ret = 2;
-    } else if (self->year37C >= 2100) {
-        self->year37C = 2000;
-        ret = 2;
-    }
-    if (self->month37E >= 13) {
-        self->month37E = 12;
-        ret = 2;
-    } else if (self->month37E == 0) {
-        self->month37E = 1;
+    } else if (this->year37C >= 2100) {
+        this->year37C = 2000;
         ret = 2;
     }
-    s32 max_day = func_0006F998(self, self->year37C, self->month37E);
-    if (self->day37F > max_day) {
-        self->day37F = max_day;
+    if (this->month37E >= 13) {
+        this->month37E = 12;
+        ret = 2;
+    } else if (this->month37E == 0) {
+        this->month37E = 1;
         ret = 2;
     }
-    if (self->hour380 >= 24) { self->hour380 = 23; ret = 2; }
-    if (self->min381 >= 60) { self->min381 = 59; ret = 2; }
-    if (self->sec382 >= 60) { self->sec382 = 59; ret = 2; }
-    self->dirty360 = 1;
+    s32 max_day = func_0006F998(this, this->year37C, this->month37E);
+    if (this->day37F > max_day) {
+        this->day37F = max_day;
+        ret = 2;
+    }
+    if (this->hour380 >= 24) { this->hour380 = 23; ret = 2; }
+    if (this->min381 >= 60) { this->min381 = 59; ret = 2; }
+    if (this->sec382 >= 60) { this->sec382 = 59; ret = 2; }
+    this->dirty360 = 1;
     return ret;
 }
 #else
@@ -298,21 +298,36 @@ struct Obj_700F4 {
     vec4 v210;
     u8 pad220[0x110];
     s32 f330;
-    u8 pad334[0x98];
+    s32 focusIdx334;
+    u8 pad338[0x20];
+    s32 mode358;
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+    u8 pad383[0x49];
     Child_700F4 *a3CC[4];
     Child_700F4 *a3DC[6];
     Child_700F4 *w3F4;
+    void SetColor(const vec4 &v);
+    s32 HandleFocusSwitch(paf::PhEvent *e);
+    s32 SyncSpins();
 };
-extern "C" void func_000700F4(Obj_700F4 *self, const vec4 &v) {
-    self->v210 = clamp4(v, 0.0f, 1.0f);
-    if (self->f330 != 0) {
+void Obj_700F4::SetColor(const vec4 &v) {
+    this->v210 = clamp4(v, 0.0f, 1.0f);
+    if (this->f330 != 0) {
         for (int i = 0; i < 4; i++) {
-            self->a3CC[i]->setColor(v);
+            this->a3CC[i]->setColor(v);
         }
         for (int i = 0; i < 6; i++) {
-            self->a3DC[i]->setColor(v);
+            this->a3DC[i]->setColor(v);
         }
-        self->w3F4->setColor(v);
+        this->w3F4->setColor(v);
     }
 }
 #else
@@ -321,18 +336,18 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_000700F4);
 
 
 #if FW_VERSION == 100
-extern "C" s32 func_000701D8(char *self, paf::PhEvent *e) {
+s32 Obj_700F4::HandleFocusSwitch(paf::PhEvent *e) {
     u8 dir = *((u8 *) e + 8);
     s32 r;
     if (dir == 3) {
-        if (*(s32 *) (self + 0x334) != 0) return 0;
+        if (this->focusIdx334 != 0) return 0;
     } else if (dir != 4) {
         goto call;
     }
-    if (*(s32 *) (self + 0x334) != 5 && *(s32 *) (self + 0x358) == 1) return 0;
-    if (*(s32 *) (self + 0x334) != 6 && *(s32 *) (self + 0x358) == 2) return 0;
+    if (this->focusIdx334 != 5 && this->mode358 == 1) return 0;
+    if (this->focusIdx334 != 6 && this->mode358 == 2) return 0;
 call:
-    r = ((paf::PhWidget *) self)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    r = ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
     return r;
 }
 #else
@@ -345,47 +360,28 @@ void func_00070260(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct Obj_7028C {
-    u8 pad0[0x330];
-    s32 flag330;
-    u8 pad334[0x24];
-    s32 mode358;
-    s32 f35C;
-    s32 dirty360;
-    u8 pad364[0x18];
-    u16 year37C;
-    u8 month37E;
-    u8 day37F;
-    u8 hour380;
-    u8 min381;
-    u8 sec382;
-    u8 pad383[0x59];
-    paf::PhSpin *spins[6];
-    paf::PhSpin *ampm3F4;
-};
-extern "C" s32 func_0007028C(int self_) {
-    Obj_7028C *self = (Obj_7028C *)self_;
-    if (self->dirty360 == 0) return 0;
-    if (self->flag330 == 0) return -1;
-    if (self->f35C != 0) return -1;
-    self->spins[0]->SetSelected(self->year37C);
-    self->spins[1]->SetSelected(self->month37E);
-    self->spins[2]->SetSelected(self->day37F);
-    u8 h0 = self->hour380;
+s32 Obj_700F4::SyncSpins() {
+    if (this->dirty360 == 0) return 0;
+    if (this->f330 == 0) return -1;
+    if (this->f35C != 0) return -1;
+    ((paf::PhSpin *)this->a3DC[0])->SetSelected(this->year37C);
+    ((paf::PhSpin *)this->a3DC[1])->SetSelected(this->month37E);
+    ((paf::PhSpin *)this->a3DC[2])->SetSelected(this->day37F);
+    u8 h0 = this->hour380;
     s32 hour = h0;
-    if (self->mode358 == 2) {
+    if (this->mode358 == 2) {
         hour = hour % 12;
         if (hour == 0) hour = 12;
         if ((u32)h0 / 12 != 0) {
-            self->ampm3F4->SetSelected(0);
+            ((paf::PhSpin *)this->w3F4)->SetSelected(0);
         } else {
-            self->ampm3F4->SetSelected(1);
+            ((paf::PhSpin *)this->w3F4)->SetSelected(1);
         }
     }
-    self->spins[3]->SetSelected(hour);
-    self->spins[4]->SetSelected(self->min381);
-    self->spins[5]->SetSelected(self->sec382);
-    self->dirty360 = 0;
+    ((paf::PhSpin *)this->a3DC[3])->SetSelected(hour);
+    ((paf::PhSpin *)this->a3DC[4])->SetSelected(this->min381);
+    ((paf::PhSpin *)this->a3DC[5])->SetSelected(this->sec382);
+    this->dirty360 = 0;
     return 1;
 }
 #else

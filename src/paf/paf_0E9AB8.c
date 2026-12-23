@@ -738,21 +738,22 @@ struct Obj_EB508 {
     s32 flags;
     u8 pad364[0x6FC - 0x364];
     W_EB508 *w6FC;
+
+    void Fn_000EB508();
 };
 struct V4_EB508 {
     float x, y, z, w;
     V4_EB508(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
 };
-void func_000EB508(s32 p) {
-    Obj_EB508 *self = (Obj_EB508 *)p;
+void Obj_EB508::Fn_000EB508() {
     float z = 0.0f;
     V4_EB508 v(z, 6.0f, z, 1.0f);
-    if (self->flags & 1) {
+    if (this->flags & 1) {
         v.x = z - 20.0f;
-    } else if (self->flags & 2) {
+    } else if (this->flags & 2) {
         v.x = 20.0f;
     }
-    ((void (*)(W_EB508 *, s32, const V4_EB508 &))self->w6FC->vt[0x74 / 4])(self->w6FC, 0x10, v);
+    ((void (*)(W_EB508 *, s32, const V4_EB508 &))this->w6FC->vt[0x74 / 4])(this->w6FC, 0x10, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EB508);
