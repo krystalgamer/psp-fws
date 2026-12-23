@@ -640,13 +640,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7Su
 #endif
 
 #if FW_VERSION < 282
-/* paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *) [C1]: an implicit
-   template instance (.gnu.linkonce.t) emitted at the end of its TU; a plain function
-   with the mangled name until the build places linkonce sections */
-
-extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
-    *(void **)self = p;
-    ((paf::SurfaceRCPtr<paf::Surface> *)self)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
 }
 #endif
 
@@ -675,13 +670,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024EC8);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AAC8);
 
-/* paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *) [C1]: an implicit
-   template instance (.gnu.linkonce.t) emitted at the end of its TU; a plain function
-   with the mangled name until the build places linkonce sections */
-
-extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
-    *(void **)self = p;
-    ((paf::SurfaceRCPtr<paf::Surface> *)self)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AC6C);

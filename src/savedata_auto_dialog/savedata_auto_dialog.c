@@ -3391,9 +3391,8 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000042A8);
 #endif
 
 #if FW_VERSION < 150
-extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    ((paf::SurfaceRCPtr<Rc_00003B4C> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    ((paf::SurfaceRCPtr<Rc_00003B4C> *) this)->AddRef();
 }
 #endif
 
