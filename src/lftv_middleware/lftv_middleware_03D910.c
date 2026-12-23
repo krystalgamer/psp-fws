@@ -671,7 +671,6 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00041FC8);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00042110);
 
-#if FW_VERSION < 352
 Class_00056AF0::~Class_00056AF0() {
     func_00045EA4(this->unk08, this->unk10);
     this->unk08 = 0;
@@ -682,24 +681,6 @@ Class_00056AF0::~Class_00056AF0() {
     this->unk14 = 0;
     this->unk04 = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D2Ev);
-
-INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AF0D1Ev);
-
-void _ZN14Class_00056AF0D0Ev(LftvMwBuf *obj) {
-    obj->unk00.p = &D_00056AF0;
-    func_00045EA4(obj->unk08, obj->unk10);
-    obj->unk08 = 0;
-    func_00045EA4(obj->unk0C, obj->unk10);
-    obj->unk00.p = &D_00056878;
-    obj->unk0C = 0;
-    obj->unk10 = 0;
-    obj->unk14 = 0;
-    obj->unk04 = 0;
-    scePaf_6261C0A5((M2C_UNK **)obj);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000423A4);
 
