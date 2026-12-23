@@ -577,7 +577,7 @@ extern "C" void func_00019134(Self19134 *self) {
         func_00003238(self->f20);
     }
     func_00000AD0();
-    Global663F8 *g = (Global663F8 *) D_000663F8;
+    Unk_D_000663F8 *g = D_000663F8;
     if (g != 0 && g->w24 != 0) {
         g->w24->HideFade(0.0f, true, 0);
     }
@@ -618,7 +618,7 @@ extern "C" s32 func_00019258(void) {
     vsh::ShowButtonNavigation_Back(false);
     vsh::Infobar_Close();
     if (__builtin_expect(D_000663F8 != 0, 1)) {
-        paf::PhWidget *w = *(paf::PhWidget **) ((u8 *) D_000663F8 + 0x24);
+        paf::PhWidget *w = D_000663F8->w24;
         if (__builtin_expect(w != 0, 0)) {
             w->ShowFade(0.0f, true, 0);
         }

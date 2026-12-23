@@ -608,11 +608,63 @@ struct cp {
 #define STATE_ACK_SENT 8
 #define STATE_OPENED 9
 
+/* struct if_data (NetBSD 1.5 if.h, u_quad_t counters, partial) */
+struct if_data {
+    u8 ifi_type;                        /* 0x00 */
+    u8 ifi_addrlen;                     /* 0x01 */
+    u8 ifi_hdrlen;                      /* 0x02 */
+    u64 ifi_mtu;                        /* 0x08 */
+    u64 ifi_metric;                     /* 0x10 */
+    u64 ifi_baudrate;                   /* 0x18 */
+    u64 ifi_ipackets;                   /* 0x20 */
+    u64 ifi_ierrors;                    /* 0x28 */
+    u64 ifi_opackets;                   /* 0x30 */
+    u64 ifi_oerrors;                    /* 0x38 */
+    u64 ifi_collisions;                 /* 0x40 */
+    u64 ifi_ibytes;                     /* 0x48 */
+    u64 ifi_obytes;                     /* 0x50 */
+    u64 ifi_imcasts;                    /* 0x58 */
+    u64 ifi_omcasts;                    /* 0x60 */
+    u64 ifi_iqdrops;                    /* 0x68 */
+    u64 ifi_noproto;                    /* 0x70 */
+};
+typedef char chk_if_data[(sizeof(struct if_data) == 0x78) ? 1 : -1];
+
+/* struct ifnet (NetBSD 1.5 if.h, partial) */
+struct ifnet {
+    void *if_softc;                     /* 0x00 */
+    TAILQ_ENTRY(ifnet) if_list;         /* 0x04 */
+    TAILQ_HEAD(, ifaddr) if_addrlist;   /* 0x0C */
+    char if_xname[16];                  /* 0x14 */
+    s32 if_pcount;                      /* 0x24 */
+    void *if_bpf;                       /* 0x28 */
+    u16 if_index;                       /* 0x2C */
+    s16 if_timer;                       /* 0x2E */
+    s16 if_flags;                       /* 0x30 IFF_* */
+    u8 unk32[0x38 - 0x32];
+    struct if_data if_data;             /* 0x38 */
+    s32 (*if_output)();                 /* 0xB0 */
+    void (*if_input)(struct ifnet *ifp, struct mbuf *m); /* 0xB4 */
+    void (*if_start)(struct ifnet *ifp); /* 0xB8 */
+    s32 (*if_ioctl)(struct ifnet *ifp, u32 cmd, void *data); /* 0xBC */
+    u8 unkC0[0xCC - 0xC0];
+    struct ifqueue if_snd;              /* 0xCC */
+    struct sockaddr_dl *if_sadl;        /* 0xE0 */
+    u8 *if_broadcastaddr;               /* 0xE4 */
+};
+#define if_type if_data.ifi_type
+#define if_addrlen if_data.ifi_addrlen
+#define if_hdrlen if_data.ifi_hdrlen
+#define IFF_MULTICAST 0x8000
+#define IFT_LOOP 0x18
+#define if_mtu if_data.ifi_mtu
+#define IFF_UP 0x1
+#define IFF_LOOPBACK 0x8
+
 /* struct sppp (NetBSD if_spppsubr, partial; callouts are 0x24 bytes) */
 struct sppp {
-    u8 unk0[0xCC];
-    struct ifqueue pp_fastq;        /* 0xCC really pp_if.if_snd (SCE has no fastq) */
-    u8 unkE0[0x128 - 0xE0];
+    struct ifnet pp_if;             /* 0x000 (pp_if.if_snd at 0xCC is pp_fastq) */
+    u8 unkE8[0x128 - 0xE8];
     struct ifqueue pp_cpq;          /* 0x128 */
     s32 pp_flags;                   /* 0x13C PP_* */
     s32 pp_framebytes;              /* 0x140 */
@@ -732,59 +784,6 @@ struct inpcb {
 };
 #define inp_faddr inp_ip.ip_dst
 #define inp_laddr inp_ip.ip_src
-
-/* struct if_data (NetBSD 1.5 if.h, u_quad_t counters, partial) */
-struct if_data {
-    u8 ifi_type;                        /* 0x00 */
-    u8 ifi_addrlen;                     /* 0x01 */
-    u8 ifi_hdrlen;                      /* 0x02 */
-    u64 ifi_mtu;                        /* 0x08 */
-    u64 ifi_metric;                     /* 0x10 */
-    u64 ifi_baudrate;                   /* 0x18 */
-    u64 ifi_ipackets;                   /* 0x20 */
-    u64 ifi_ierrors;                    /* 0x28 */
-    u64 ifi_opackets;                   /* 0x30 */
-    u64 ifi_oerrors;                    /* 0x38 */
-    u64 ifi_collisions;                 /* 0x40 */
-    u64 ifi_ibytes;                     /* 0x48 */
-    u64 ifi_obytes;                     /* 0x50 */
-    u64 ifi_imcasts;                    /* 0x58 */
-    u64 ifi_omcasts;                    /* 0x60 */
-    u64 ifi_iqdrops;                    /* 0x68 */
-    u64 ifi_noproto;                    /* 0x70 */
-};
-typedef char chk_if_data[(sizeof(struct if_data) == 0x78) ? 1 : -1];
-
-/* struct ifnet (NetBSD 1.5 if.h, partial) */
-struct ifnet {
-    void *if_softc;                     /* 0x00 */
-    TAILQ_ENTRY(ifnet) if_list;         /* 0x04 */
-    TAILQ_HEAD(, ifaddr) if_addrlist;   /* 0x0C */
-    char if_xname[16];                  /* 0x14 */
-    s32 if_pcount;                      /* 0x24 */
-    void *if_bpf;                       /* 0x28 */
-    u16 if_index;                       /* 0x2C */
-    s16 if_timer;                       /* 0x2E */
-    s16 if_flags;                       /* 0x30 IFF_* */
-    u8 unk32[0x38 - 0x32];
-    struct if_data if_data;             /* 0x38 */
-    s32 (*if_output)();                 /* 0xB0 */
-    void (*if_input)(struct ifnet *ifp, struct mbuf *m); /* 0xB4 */
-    void (*if_start)(struct ifnet *ifp); /* 0xB8 */
-    s32 (*if_ioctl)(struct ifnet *ifp, u32 cmd, void *data); /* 0xBC */
-    u8 unkC0[0xCC - 0xC0];
-    struct ifqueue if_snd;              /* 0xCC */
-    struct sockaddr_dl *if_sadl;        /* 0xE0 */
-    u8 *if_broadcastaddr;               /* 0xE4 */
-};
-#define if_type if_data.ifi_type
-#define if_addrlen if_data.ifi_addrlen
-#define if_hdrlen if_data.ifi_hdrlen
-#define IFF_MULTICAST 0x8000
-#define IFT_LOOP 0x18
-#define if_mtu if_data.ifi_mtu
-#define IFF_UP 0x1
-#define IFF_LOOPBACK 0x8
 
 /* struct ifaddr (NetBSD 1.5 if.h, partial) */
 struct ifaddr {
@@ -3384,7 +3383,7 @@ void tcp_mtudisc(struct inpcb *inp, s32 errno);
 void tcp_mtudisc_callback(struct in_addr addr);
 u32 tcp_new_iss(void *m, u32 len, u32 addin);
 s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th);
-struct tcpcb *tcp_newtcpcb(s32 family, void *aux);
+struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp);
 void tcp_notify(struct inpcb *inp, s32 error);
 s32 tcp_optlen(struct tcpcb *tp);
 s32 tcp_output(struct tcpcb *tp);

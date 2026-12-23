@@ -142,7 +142,7 @@ extern "C" void func_00002C38(paf::PhWidget *w) {
 
 extern "C" const char D_0002099C[20];
 extern "C" const char D_000209B0[16];
-extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o);
+extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj);
 void func_00002D74(s32 a0) {
     SuPageCtx *o = (SuPageCtx *)((void *) a0);
     void **host;
@@ -791,12 +791,11 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o);
 extern "C" void func_00004158(paf::PhWidget *w, struct Obj4158 *o);
 #endif
 
-extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj) {
     void *p;
     Class_000227B8Ex *l;
     s32 idx;
-    if (o == 0) return;
+    if (obj == 0) return;
     if (obj->unk51 != 0) {
         w->KillTimerCB(0xD3);
         return;
@@ -813,7 +812,7 @@ extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
     }
     if (func_0000CA3C((SuStateObj *)(p)) != 0) {
         w->KillTimerCB(0xD3);
-        func_00004158(w, o);
+        func_00004158(w, (Obj4158 *)obj);
     }
 }
 
@@ -829,7 +828,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 extern "C" s32 func_00010C74(void *, void *, s32);
 extern "C" s32 func_0000EDCC(void *, void *, s32);
 extern "C" void func_000040D0(SuStateObj *);
-extern "C" void func_0000459C(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_0000459C(paf::PhWidget *, paf::PhTimer *, s32, SuPageCtx *);
 
 struct SurfRC4158 {
     paf::Surface *ptr;
@@ -1024,8 +1023,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004158);
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
 
-extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj) {
     void *c;
     void *l;
     s32 idx;
@@ -1050,7 +1048,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
         w->KillTimerCB(0xC8);
         return;
     }
-    func_00004670(w, (Obj4670 *)o, 0);
+    func_00004670(w, (Obj4670 *)obj, 0);
     w->KillTimerCB(0xC8);
 }
 

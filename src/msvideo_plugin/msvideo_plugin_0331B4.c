@@ -74,18 +74,19 @@ struct Self_338E8 {
     u8 m2C[0x210];
     u8 m23C[0x155];
     bool flag;
+    s32 Method_338E8(s32 a1, s32 a2, s32 a3);
 };
 
-extern "C" s32 func_000338E8(Self_338E8 *self, s32 a1, s32 a2, s32 a3) {
+s32 Self_338E8::Method_338E8(s32 a1, s32 a2, s32 a3) {
     Msg_338E8 msg;
     msg.a = a2;
     msg.b = a3;
     msg.c = a1;
-    u8 *m2C = self->m2C;
-    if (self->flag) {
+    u8 *m2C = this->m2C;
+    if (this->flag) {
         func_000247F4((s32) m2C, (s32) &msg);
     } else {
-        func_0003470C((struct Q3470C *)self->m23C, a1);
+        func_0003470C((struct Q3470C *)this->m23C, a1);
     }
     return 0;
 }
@@ -420,23 +421,25 @@ struct Obj_00049100 {
     Cx_00064AD8 m2C;
     u8 p38[0x40 - 0x2C - sizeof(Cx_00064AD8)];
     Cx_00064AD8 m40;
+    void Method_34268();
+    void Method_3432C();
 };
 
-extern "C" void func_00034268(Obj_00049100 *self) {
-    self->vt = &D_00049100;
-    self->m40.Cx_00064AD8::~Cx_00064AD8();
-    self->m2C.Cx_00064AD8::~Cx_00064AD8();
-    self->m18.Cx_00064AD8::~Cx_00064AD8();
-    self->m04.Cx_00064AD8::~Cx_00064AD8();
+void Obj_00049100::Method_34268() {
+    this->vt = &D_00049100;
+    this->m40.Cx_00064AD8::~Cx_00064AD8();
+    this->m2C.Cx_00064AD8::~Cx_00064AD8();
+    this->m18.Cx_00064AD8::~Cx_00064AD8();
+    this->m04.Cx_00064AD8::~Cx_00064AD8();
 }
 
-extern "C" void func_0003432C(Obj_00049100 *self) {
-    self->vt = &D_00049100;
-    self->m40.Cx_00064AD8::~Cx_00064AD8();
-    self->m2C.Cx_00064AD8::~Cx_00064AD8();
-    self->m18.Cx_00064AD8::~Cx_00064AD8();
-    self->m04.Cx_00064AD8::~Cx_00064AD8();
-    ::operator delete(self);
+void Obj_00049100::Method_3432C() {
+    this->vt = &D_00049100;
+    this->m40.Cx_00064AD8::~Cx_00064AD8();
+    this->m2C.Cx_00064AD8::~Cx_00064AD8();
+    this->m18.Cx_00064AD8::~Cx_00064AD8();
+    this->m04.Cx_00064AD8::~Cx_00064AD8();
+    ::operator delete(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034268);
@@ -692,27 +695,28 @@ struct Pool344E8 {
     Lock344E8 lock;
     s32 count;
     u8 *rawBuf;
+    void Method_344E8(s32 count, s32 stride);
 };
 
-extern "C" void func_000344E8(Pool344E8 *self, s32 count, s32 stride) {
-    new (&self->lock) Class_000644E8();
-    self->count = count;
-    self->nodes = new BufNode344E8[count];
-    self->rawBuf = new u8[stride * self->count + 0x40];
-    u8 *p = (u8 *)(((u32)self->rawBuf + 0x3F) & ~0x3FU);
-    for (s32 i = 0; i < self->count; i++) {
-        if (i == self->count - 1) {
-            self->nodes[i].next = 0;
+void Pool344E8::Method_344E8(s32 count, s32 stride) {
+    new (&this->lock) Class_000644E8();
+    this->count = count;
+    this->nodes = new BufNode344E8[count];
+    this->rawBuf = new u8[stride * this->count + 0x40];
+    u8 *p = (u8 *)(((u32)this->rawBuf + 0x3F) & ~0x3FU);
+    for (s32 i = 0; i < this->count; i++) {
+        if (i == this->count - 1) {
+            this->nodes[i].next = 0;
         } else {
-            self->nodes[i].next = &self->nodes[i + 1];
+            this->nodes[i].next = &this->nodes[i + 1];
         }
-        self->nodes[i].w8 = 0;
-        self->nodes[i].buf = p;
+        this->nodes[i].w8 = 0;
+        this->nodes[i].buf = p;
         p += stride;
     }
-    self->freeList = self->nodes;
-    self->used = 0;
-    self->wC = 0;
+    this->freeList = this->nodes;
+    this->used = 0;
+    this->wC = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000344E8);
@@ -736,20 +740,21 @@ struct Q345E4 {
     Node345E4 *free;
     u32 m0C;
     u32 lock;
+    s32 Method_345E4(u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out6, void **out7);
 };
 
-extern "C" s32 func_000345E4(Q345E4 *self, u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out6, void **out7) {
-    func_000250D4((VideoStateObj *) &self->lock);
-    Node345E4 *n = self->free;
+s32 Q345E4::Method_345E4(u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out6, void **out7) {
+    func_000250D4((VideoStateObj *) &this->lock);
+    Node345E4 *n = this->free;
     if (n == NULL) {
-        func_000250F0((VideoStateObj *)((s32) &self->lock));
+        func_000250F0((VideoStateObj *)((s32) &this->lock));
         return 1;
     }
-    self->free = (Node345E4 *) n->next;
-    if (self->used == NULL) {
-        self->used = n;
+    this->free = (Node345E4 *) n->next;
+    if (this->used == NULL) {
+        this->used = n;
     } else {
-        Node345E4 *cur = self->used;
+        Node345E4 *cur = this->used;
         while (cur->next != NULL) {
             cur = (Node345E4 *) cur->next;
         }
@@ -767,7 +772,7 @@ extern "C" s32 func_000345E4(Q345E4 *self, u32 a1, u32 a2, u32 a3, u32 a4, void 
     n->m18 = (void *) a3;
     n->m1C = (void *) a4;
     n->next = NULL;
-    func_000250F0((VideoStateObj *)((s32) &self->lock));
+    func_000250F0((VideoStateObj *)((s32) &this->lock));
     return 0;
 }
 #else
@@ -789,6 +794,7 @@ struct Q3470C {
     Node3470C *free;
     u32 m0C;
     u32 lock;
+    s32 Method_3484C(u32 *out1, u32 *out2, u32 *out3);
 };
 extern "C" s32 func_0003470C(Q3470C *obj, s32 key) {
     func_000250D4((VideoStateObj *)((s32)&obj->lock));
@@ -852,9 +858,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000347C4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003484C(Q3470C *self, u32 *out1, u32 *out2, u32 *out3) {
-    func_000250D4((VideoStateObj *)&self->lock);
-    Node3470C *n = self->used;
+s32 Q3470C::Method_3484C(u32 *out1, u32 *out2, u32 *out3) {
+    func_000250D4((VideoStateObj *)&this->lock);
+    Node3470C *n = this->used;
     while (n != NULL) {
         if (n->m08 == 2) {
             u32 v1 = (u32)n->m04;
@@ -863,7 +869,7 @@ extern "C" s32 func_0003484C(Q3470C *self, u32 *out1, u32 *out2, u32 *out3) {
             *out1 = v1;
             *out2 = v2;
             *out3 = v3;
-            func_000250F0((VideoStateObj *)((s32)&self->lock));
+            func_000250F0((VideoStateObj *)((s32)&this->lock));
             return 1;
         }
         if (n->m08 < 2) {
@@ -871,7 +877,7 @@ extern "C" s32 func_0003484C(Q3470C *self, u32 *out1, u32 *out2, u32 *out3) {
         }
         n = n->next;
     }
-    func_000250F0((VideoStateObj *)((s32)&self->lock));
+    func_000250F0((VideoStateObj *)((s32)&this->lock));
     return 0;
 }
 #else
@@ -956,47 +962,48 @@ struct Ctx34A3C {
     u32 m5C;
     u8 pad60[0x134];
     s32 fd;
+    s32 Method_34A3C(const char *path);
 };
 extern "C" s32 func_00013974(const char *, s32 *);
 extern "C" s32 func_00038890(Ctx34A3C *);
 extern "C" s32 func_0002BAE0(VideoStateObj *, s32);
 
-extern "C" s32 func_00034A3C(Ctx34A3C *self, const char *path) {
-    if (self == NULL || path == NULL) {
+s32 Ctx34A3C::Method_34A3C(const char *path) {
+    if (this == NULL || path == NULL) {
         return 1;
     }
     if (sce_paf_private_strlen((s32)path) == 0) {
         return 1;
     }
-    func_000296D0((s32 *)self);
-    func_0002A8E4((Obj2A8E4 *)self);
+    func_000296D0((s32 *)this);
+    func_0002A8E4((Obj2A8E4 *)this);
     u32 aInfo[8];
     u32 vInfo[12];
     s32 fd;
     u32 v54, v58, v5C;
     if (func_00013974(path, &fd) != 0) {
-        self->fd = -1;
+        this->fd = -1;
         return 1;
     }
-    self->fd = fd;
-    if (func_00038890(self) != 0) goto err1;
-    if (func_0002BAE0((VideoStateObj *) self->mp4, self->fd) != 0) goto err1;
-    if (func_0002C304((VideoStateObj *)(self->mp4), (s32)&v54) != 0) goto err1;
-    if (func_0002C18C((s32 *)self->mp4, 0x4D534E56, (s32 *)&v58) != 0) goto err1;
+    this->fd = fd;
+    if (func_00038890(this) != 0) goto err1;
+    if (func_0002BAE0((VideoStateObj *) this->mp4, this->fd) != 0) goto err1;
+    if (func_0002C304((VideoStateObj *)(this->mp4), (s32)&v54) != 0) goto err1;
+    if (func_0002C18C((s32 *)this->mp4, 0x4D534E56, (s32 *)&v58) != 0) goto err1;
     if (v58 != 1) goto err5;
-    if (((s32 (*)(void *, u32 *))func_0002CACC)(self->mp4, &v5C) != 0) goto err1;
+    if (((s32 (*)(void *, u32 *))func_0002CACC)(this->mp4, &v5C) != 0) goto err1;
     if (v5C != 0) goto err5;
-    if (((s32 (*)(void *, u32, u32 *))func_0002CA94)(self->mp4, 1, vInfo) != 0) goto err1;
+    if (((s32 (*)(void *, u32, u32 *))func_0002CA94)(this->mp4, 1, vInfo) != 0) goto err1;
     if (__builtin_expect(vInfo[1] != 0x6D703476, 0)) goto err5;
-    self->m5C = vInfo[6];
-    if (((s32 (*)(void *, u32, u32 *))func_0002CA5C)(self->mp4, 1, aInfo) != 0) goto err1;
+    this->m5C = vInfo[6];
+    if (((s32 (*)(void *, u32, u32 *))func_0002CA5C)(this->mp4, 1, aInfo) != 0) goto err1;
     if (aInfo[1] != 0x6D703461) goto err5;
     return 0;
 err5:
-    func_000296D0((s32 *)self);
+    func_000296D0((s32 *)this);
     return 5;
 err1:
-    func_000296D0((s32 *)self);
+    func_000296D0((s32 *)this);
     return 1;
 }
 #elif FW_VERSION < 250
@@ -1055,6 +1062,7 @@ struct Obj34D10 {
     u8 vos90[0x100];
     u32 vosLen190;
     s32 state194;
+    s32 Method_34D10();
 };
 
 struct TrackInfo34D10 {
@@ -1092,7 +1100,7 @@ extern "C" s32 func_00039508(void *, u32, void **);
 extern "C" s32 func_000367D8(s32, s32, s32, u32 *, u32 *, u32 *, u32 *);
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 
-extern "C" s32 func_00034D10(Obj34D10 *self) {
+s32 Obj34D10::Method_34D10() {
     u16 numTracks[8];
     TrackInfo34D10 trackInfo;
     VidDesc34D10 vidDesc;
@@ -1110,28 +1118,28 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
     u32 esdsFlag;
     u32 descCount;
 
-    if (self == 0) {
+    if (this == 0) {
         return 1;
     }
-    if (self->state194 < 0) {
+    if (this->state194 < 0) {
         return 1;
     }
-    if (func_0002C2CC((VideoStateObj *)(self->mp4), (s32)&tmp190, 2) != 0) {
+    if (func_0002C2CC((VideoStateObj *)(this->mp4), (s32)&tmp190, 2) != 0) {
         return 1;
     }
-    if (func_0002C154((s32 *)self->mp4) != 0) {
+    if (func_0002C154((s32 *)this->mp4) != 0) {
         return 1;
     }
-    if (func_0002C3E4((s32 *)self->mp4, (s32 *)&self->timescale4) != 0) {
+    if (func_0002C3E4((s32 *)this->mp4, (s32 *)&this->timescale4) != 0) {
         return 1;
     }
-    if (func_0002C41C((s32 *)self->mp4, (s32)&rawDur) != 0) {
+    if (func_0002C41C((s32 *)this->mp4, (s32)&rawDur) != 0) {
         return 1;
     }
-    if (func_00038A08(rawDur, self->timescale4, 90000, (s32)&self->duration8) != 0) {
+    if (func_00038A08(rawDur, this->timescale4, 90000, (s32)&this->duration8) != 0) {
         return 1;
     }
-    if (func_0002C454((void **)self->mp4, numTracks) != 0) {
+    if (func_0002C454((void **)this->mp4, numTracks) != 0) {
         return 1;
     }
 
@@ -1140,7 +1148,7 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
     hasAud = 0;
     hasVid = 0;
     for (u16 idx = 1; idx <= numTracks[0]; idx++) {
-        if (func_00039508(self->mp4, idx, &track) != 0) {
+        if (func_00039508(this->mp4, idx, &track) != 0) {
             return 1;
         }
         if (func_0002C85C((s32)track, (s32)&sampleCount, (s32)&tmp1A0, 5) != 0) {
@@ -1160,7 +1168,7 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
                 return 5;
             }
             hasVid = 1;
-            self->vidTrack1C = track;
+            this->vidTrack1C = track;
             if (((s32 (*)(void *, TrackInfo34D10 *))func_0002C500)(track, &trackInfo) != 0) {
                 return 1;
             }
@@ -1173,26 +1181,26 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
             if (vidDesc.codec0 != 0x6D703476) {
                 return 5;
             }
-            self->width4E = vidDesc.width8;
-            self->vidW54 = vidDesc.wC;
-            self->height50 = vidDesc.heightA;
-            self->vidW58 = vidDesc.w10;
+            this->width4E = vidDesc.width8;
+            this->vidW54 = vidDesc.wC;
+            this->height50 = vidDesc.heightA;
+            this->vidW58 = vidDesc.w10;
             if (func_0002C804((s32)vidDesc.esds4, (s32)&esdsFlag) != 0) {
                 return 1;
             }
             if (esdsFlag != 0) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6FC)(self->vidTrack1C, &descCount) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->vidTrack1C, &descCount) != 0) {
                 return 1;
             }
             if (descCount >= 2) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6A4)(self->vidTrack1C, &self->vidTimescale20) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->vidTrack1C, &this->vidTimescale20) != 0) {
                 return 1;
             }
-            if (func_0002C620((s32)self->vidTrack1C, (s32 *)&self->vidSamples18) != 0) {
+            if (func_0002C620((s32)this->vidTrack1C, (s32 *)&this->vidSamples18) != 0) {
                 return 1;
             }
             if (func_0002CB04((s32)stsd, (s32)&esdsInfo) != 0) {
@@ -1207,8 +1215,8 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
             for (u8 *p = vosBuf; p <= vosBuf + esdsInfo.len10 - 4; p++) {
                 if (sce_paf_private_memcmp(p, pat, 4) == 0) {
                     vosLen = esdsInfo.len10 - (u32)(p - vosBuf);
-                    sce_paf_private_memcpy(self->vos90, p, vosLen);
-                    self->vosLen190 = vosLen;
+                    sce_paf_private_memcpy(this->vos90, p, vosLen);
+                    this->vosLen190 = vosLen;
                     break;
                 }
             }
@@ -1220,7 +1228,7 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
                 return 5;
             }
             hasAud = 1;
-            self->audTrack64 = track;
+            this->audTrack64 = track;
             if (((s32 (*)(void *, TrackInfo34D10 *))func_0002C500)(track, &trackInfo) != 0) {
                 return 1;
             }
@@ -1233,30 +1241,30 @@ extern "C" s32 func_00034D10(Obj34D10 *self) {
             if (audDesc.codec0 != 0x6D703461) {
                 return 5;
             }
-            self->audCh88 = audDesc.ch8;
-            self->audRate8C = audDesc.rateC;
+            this->audCh88 = audDesc.ch8;
+            this->audRate8C = audDesc.rateC;
             if (func_0002C804((s32)audDesc.esds4, (s32)&esdsFlag) != 0) {
                 return 1;
             }
             if (esdsFlag != 0) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6FC)(self->audTrack64, &descCount) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->audTrack64, &descCount) != 0) {
                 return 1;
             }
             if (descCount >= 2) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6A4)(self->audTrack64, &self->audTimescale68) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->audTrack64, &this->audTimescale68) != 0) {
                 return 1;
             }
-            if (func_0002C620((s32)self->audTrack64, (s32 *)&self->audSamples60) != 0) {
+            if (func_0002C620((s32)this->audTrack64, (s32 *)&this->audSamples60) != 0) {
                 return 1;
             }
         }
     }
 
-    return func_000367D8(0, self->timescale4, (s32)self->vidTrack1C, 0, (u32 *)self->pad24, 0, 0) != 0;
+    return func_000367D8(0, this->timescale4, (s32)this->vidTrack1C, 0, (u32 *)this->pad24, 0, 0) != 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034D10);
@@ -1290,25 +1298,26 @@ struct Obj29B9C {
     Blk30_29B9C b30;
     u8 pad90[0x104];
     s32 fd;
+    s32 Method_29B9C(u32 ts);
 };
 extern "C" s32 func_000367D8(s32, s32, s32, u32 *, u32 *, u32 *, u32 *);
 extern "C" s32 func_0002B070(s32, s32, s32, s32, s32, u32 *, u32 *);
 extern "C" void func_0002B158(s32 *, s32 *);
 
-extern "C" s32 func_00029B9C(Obj29B9C *self, u32 ts) {
-    if (self == NULL) {
+s32 Obj29B9C::Method_29B9C(u32 ts) {
+    if (this == NULL) {
         return 1;
     }
-    if (self->fd < 0) {
+    if (this->fd < 0) {
         return 1;
     }
     Blk18_29B9C s18;
     Blk48_29B9C s48;
     Blk30_29B9C s30;
     u32 spA0, spA4, spA8;
-    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
-    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
-    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &this->b30, sizeof(s30));
     if (func_000367D8(ts, s18.w[1], s48.w[1], &spA0, &s48.w[7], &s48.w[9], &spA4) != 0) {
         return 1;
     }
@@ -1336,9 +1345,9 @@ extern "C" s32 func_00029B9C(Obj29B9C *self, u32 ts) {
     func_0002B158((s32 *)&s18, (s32 *)&s48);
     sce_paf_private_memcpy(&s48.w[4], &s48.w[7], 0xC);
     sce_paf_private_memcpy(&s30.w[3], &s30.w[6], 0xC);
-    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
-    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
-    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    sce_paf_private_memcpy(&this->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&this->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&this->b30, &s30, sizeof(s30));
     return 0;
 }
 
@@ -1497,29 +1506,30 @@ struct Obj357D0 {
     Blk30_357D0 b30;
     u8 pad90[0x104];
     s32 fd;
+    s32 Method_357D0(s32 mode, u32 param);
 };
 
-extern "C" s32 func_000357D0(Obj357D0 *self, s32 mode, u32 param) {
-    if (self == NULL) {
+s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
+    if (this == NULL) {
         return 1;
     }
-    if (self->fd < 0) {
+    if (this->fd < 0) {
         return 1;
     }
-    if (self->b18.mode == mode) {
-        if (self->b18.param == param) {
+    if (this->b18.mode == mode) {
+        if (this->b18.param == param) {
             return 0;
         }
-        self->b18.param = param;
+        this->b18.param = param;
         return 0;
     }
     u32 info[12];
     Blk18_357D0 s18;
     Blk48_357D0 s48;
     Blk30_357D0 s30;
-    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
-    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
-    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &this->b30, sizeof(s30));
     if (func_00036EF0(s48.w[1], s48.w[5], 0, (s32)info) != 0) {
         return 0;
     }
@@ -1527,7 +1537,7 @@ extern "C" s32 func_000357D0(Obj357D0 *self, s32 mode, u32 param) {
     s48.h34 = 0;
     s48.w[12] = 0;
     s18.mode = mode;
-    switch (self->b18.mode) {
+    switch (this->b18.mode) {
     case 0:
         switch (mode) {
         case 0:
@@ -1577,9 +1587,9 @@ extern "C" s32 func_000357D0(Obj357D0 *self, s32 mode, u32 param) {
         }
         break;
     }
-    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
-    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
-    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    sce_paf_private_memcpy(&this->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&this->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&this->b30, &s30, sizeof(s30));
     return 0;
 }
 #else
@@ -1811,10 +1821,11 @@ struct Obj35FC0 {
     Blk30_35FC0 b30;
     u8 pad90[0x104];
     s32 fd;
+    s32 Method_35FC0();
 };
 
-extern "C" s32 func_00035FC0(Obj35FC0 *self) {
-    if (self == NULL || self->fd < 0) {
+s32 Obj35FC0::Method_35FC0() {
+    if (this == NULL || this->fd < 0) {
         return 1;
     }
     u32 tmp0[12];
@@ -1822,9 +1833,9 @@ extern "C" s32 func_00035FC0(Obj35FC0 *self) {
     Blk48_35FC0 s48;
     Blk30_35FC0 s30;
     u32 spD0;
-    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
-    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
-    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &this->b30, sizeof(s30));
     s48.w[8] = s48.w[2];
     s48.w[7] = s48.w[2];
     s30.w[7] = s30.w[2];
@@ -1839,9 +1850,9 @@ extern "C" s32 func_00035FC0(Obj35FC0 *self) {
     s18.w[4] = 1;
     s18.w[3] = 0;
     s30.w[8] = spD0 - tmp0[2];
-    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
-    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
-    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    sce_paf_private_memcpy(&this->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&this->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&this->b30, &s30, sizeof(s30));
     return 0;
 }
 #elif FW_VERSION < 250

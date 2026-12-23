@@ -2449,41 +2449,43 @@ struct S22204 {
     s32 f4;
     s32 f8;
     s32 fC;
+    s32 Method_22204(u32 id, void *dst);
+    s32 Method_222C8(void *dst, s32 type);
 };
-extern "C" s32 func_00022204(S22204 *self, u32 id, void *dst) {
+s32 S22204::Method_22204(u32 id, void *dst) {
     u8 b1[0x10];
     u8 b2[0x10];
     u32 type;
     s32 r = func_0002EBD0(&id, &type);
-    self->f4 = r;
+    this->f4 = r;
     if (r != 0) return r;
     if ((type == 0x10) | (type == 0xA0)) {
-        r = func_00022714((Obj22714 *)self, id, b1);
-        self->f4 = r;
+        r = func_00022714((Obj22714 *)this, id, b1);
+        this->f4 = r;
         if (r != 0) return 6;
         sce_paf_private_memcpy(dst, &b1[1], 2);
     } else if (type == 0xB1) {
-        r = func_000228D8((u8 *)self, id, (s32)b2);
-        self->f4 = r;
+        r = func_000228D8((u8 *)this, id, (s32)b2);
+        this->f4 = r;
         if (r != 0) return 6;
         sce_paf_private_memcpy(dst, &b2[1], 2);
     }
     return 0;
 }
 
-extern "C" s32 func_000222C8(S22204 *self, void *dst, s32 type) {
+s32 S22204::Method_222C8(void *dst, s32 type) {
     u8 b1[0x10];
     u8 b2[0x10];
     if ((type == 0x10) | (type == 0xA0)) {
-        s32 r = func_00026960((Mp4PsTag *)((u8 *)self + (self->fC << 6) + 0x38), (u8 *)b1);
-        self->f4 = r;
+        s32 r = func_00026960((Mp4PsTag *)((u8 *)this + (this->fC << 6) + 0x38), (u8 *)b1);
+        this->f4 = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(dst, &b1[1], 2);
         return 0;
     }
     if (type == 0xB1) {
-        s32 r = func_00026A6C((Mp4PsTag *)((u8 *)self + (self->fC << 6) + 0x40), (u8 *)b2);
-        self->f4 = r;
+        s32 r = func_00026A6C((Mp4PsTag *)((u8 *)this + (this->fC << 6) + 0x40), (u8 *)b2);
+        this->f4 = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(dst, &b2[1], 2);
         return 0;
@@ -2495,27 +2497,28 @@ extern "C" s32 func_000222C8(S22204 *self, void *dst, s32 type) {
 struct S_22380 {
     s32 w0;
     s32 w4;
+    s32 Method_22380(s32 a1, s32 a2, void *out);
 };
 extern "C" s32 func_00022978(u8 *, s32, s32, s32);
 
-extern "C" s32 func_00022380(S_22380 *self, s32 a1, s32 a2, void *out) {
+s32 S_22380::Method_22380(s32 a1, s32 a2, void *out) {
     u8 buf0[0x10];
     u8 buf1[0x10];
     s32 v20 = a2;
     s32 v24;
     s32 r = func_0002EBD0(&v20, &v24);
-    self->w4 = r;
+    this->w4 = r;
     if (r != 0) return r;
     if (v24 == 0x10 || v24 == 0xA0) {
-        r = func_000227C4((s32 *) self, a1, v20, buf0);
-        self->w4 = r;
+        r = func_000227C4((s32 *) this, a1, v20, buf0);
+        this->w4 = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(out, buf0 + 1, 2);
         return 0;
     }
     if (v24 == 0xB1) {
-        r = func_00022978((u8 *) self, a1, v20, (s32) buf1);
-        self->w4 = r;
+        r = func_00022978((u8 *) this, a1, v20, (s32) buf1);
+        this->w4 = r;
         if (r != 0) return r;
         sce_paf_private_memcpy(out, buf1 + 1, 2);
         return 0;
@@ -2681,22 +2684,23 @@ struct Obj22714 {
     s32 fC;
     u8 pad10[0x14];
     Slot22714 f24[1];
+    s32 Method_22714(s32 a1, u8 *a2);
 };
 
-extern "C" s32 func_00022714(Obj22714 *self, s32 a1, u8 *a2) {
+s32 Obj22714::Method_22714(s32 a1, u8 *a2) {
     s32 sp0[4];
     s32 a1_copy = a1;
     s32 type;
     func_000268C4((Mp4PsTag *) sp0);
     s32 r = func_0002EBD0(&a1_copy, &type);
-    self->f4 = r;
+    this->f4 = r;
     if (r != 0) {
         return r;
     }
     if (type == 0x10 || type == 0xA0) {
-        func_00025A74(&self->f24[self->fC], (s32) sp0, a1_copy, type);
+        func_00025A74(&this->f24[this->fC], (s32) sp0, a1_copy, type);
         r = func_00026960((Mp4PsTag *) sp0, (u8 *) a2);
-        self->f4 = r;
+        this->f4 = r;
         if (r != 0) {
             return r;
         }
@@ -2803,21 +2807,22 @@ struct S22A7C {
     s32 idx;
     s32 pad10[2];
     u8 items[1][0x40];
+    s32 Method_22A7C(s32 a1, s32 a2);
 };
 
-extern "C" s32 func_00022A7C(S22A7C *self, s32 a1, s32 a2) {
+s32 S22A7C::Method_22A7C(s32 a1, s32 a2) {
     u32 buf[12];
     s32 v34;
     func_00025670((VideoStateObj *)((s32)buf));
-    self->err = func_000261F8((s32 *)&self->items[self->idx], (s32 *)buf, a2);
-    if (self->err != 0) return 0;
-    self->err = func_0002EBD0(&a1, &v34);
-    if (self->err != 0) return 0;
+    this->err = func_000261F8((s32 *)&this->items[this->idx], (s32 *)buf, a2);
+    if (this->err != 0) return 0;
+    this->err = func_0002EBD0(&a1, &v34);
+    if (this->err != 0) return 0;
     func_000257E4((s32)buf, a1);
     if (v34 == 0x1B) {
         return func_000254FC((s32)&buf[9]);
     }
-    self->err = 6;
+    this->err = 6;
     return 0;
 }
 #else
@@ -2923,17 +2928,18 @@ struct S_22C18 {
     s32 idx;
     u8 pad10[0x38];
     Ch_22C18 ch[1];
+    s32 Method_22C18(u32 a1, s32 *out);
 };
-extern "C" s32 func_00022C18(S_22C18 *self, u32 a1, s32 *out) {
+s32 S_22C18::Method_22C18(u32 a1, s32 *out) {
     u32 tmp[4];
-    func_00022B38((s32) self, 0, (s32) tmp);
+    func_00022B38((s32) this, 0, (s32) tmp);
     if (tmp[1] >= a1) {
         *out = 0;
         return 6;
     }
-    *out = func_000254FC((s32) &self->ch[self->idx]) - 1;
-    for (s32 i = 0; i < func_000254FC((s32) &self->ch[self->idx]); i++) {
-        ((s32 (*)(void *, s32, u32 *)) func_00025518)(&self->ch[self->idx], i, tmp);
+    *out = func_000254FC((s32) &this->ch[this->idx]) - 1;
+    for (s32 i = 0; i < func_000254FC((s32) &this->ch[this->idx]); i++) {
+        ((s32 (*)(void *, s32, u32 *)) func_00025518)(&this->ch[this->idx], i, tmp);
         if (a1 < tmp[1]) {
             if (i <= 0) {
                 return 6;
@@ -3142,14 +3148,15 @@ struct Obj230C8 {
     long idx;
     u8 pad10[8];
     Ch230C8 ch[1];
+    s32 Method_230C8(u32 target, Pair230C8 *out);
 };
-extern "C" s32 func_000230C8(Obj230C8 *self, u32 target, Pair230C8 *out) {
-    func_00025518((Obj25518 *)self->ch[self->idx].sub30, 0, (Pair25518 *)out);
+s32 Obj230C8::Method_230C8(u32 target, Pair230C8 *out) {
+    func_00025518((Obj25518 *)this->ch[this->idx].sub30, 0, (Pair25518 *)out);
     if (out->b < target) {
         bool found = false;
-        for (s32 i = 1; i < func_000254FC((s32)self->ch[self->idx].sub30); i++) {
+        for (s32 i = 1; i < func_000254FC((s32)this->ch[this->idx].sub30); i++) {
             Pair230C8 tmp;
-            func_00025518((Obj25518 *)self->ch[self->idx].sub30, i, (Pair25518 *)&tmp);
+            func_00025518((Obj25518 *)this->ch[this->idx].sub30, i, (Pair25518 *)&tmp);
             if (target < tmp.b) {
                 found = true;
                 break;
@@ -3157,8 +3164,8 @@ extern "C" s32 func_000230C8(Obj230C8 *self, u32 target, Pair230C8 *out) {
             *out = tmp;
         }
         if (!found) {
-            out->b = func_00025CD4((Mp4DemuxWrap *)((s32)self->ch[self->idx].subC));
-            out->a = func_00025CB8((Mp4DemuxWrap *)((s32)self->ch[self->idx].subC));
+            out->b = func_00025CD4((Mp4DemuxWrap *)((s32)this->ch[this->idx].subC));
+            out->a = func_00025CB8((Mp4DemuxWrap *)((s32)this->ch[this->idx].subC));
         }
     }
     return 0;
@@ -3174,25 +3181,26 @@ struct Obj231D0 {
     s32 idx;
     u8 pad10[8];
     u8 ch[1][0x40];
+    s32 Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4);
 };
-extern "C" s32 func_000231D0(Obj231D0 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 Obj231D0::Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4) {
     u8 buf[0x30];
     s32 id = a3;
     s32 type;
     func_00025670((VideoStateObj *)(buf));
-    s32 ret = func_000261F8((s32 *)&self->ch[self->idx], (s32 *)buf, a1);
-    self->err = ret;
+    s32 ret = func_000261F8((s32 *)&this->ch[this->idx], (s32 *)buf, a1);
+    this->err = ret;
     if (ret != 0) return ret;
     ret = func_0002EBD0(&id, &type);
-    self->err = ret;
+    this->err = ret;
     if (ret != 0) return ret;
     ret = func_000257E4((s32)buf, id);
-    self->err = ret;
+    this->err = ret;
     if (ret != 0) return ret;
     if (__builtin_expect(type == 0x1B, 0)) {
-        return func_000230C8((Obj230C8 *)self, a2, (Pair230C8 *)a4);
+        return ((Obj230C8 *)this)->Method_230C8(a2, (Pair230C8 *)a4);
     }
-    self->err = 6;
+    this->err = 6;
     return 6;
 }
 #else
@@ -3648,6 +3656,11 @@ struct Obj24738 {
     virtual s32 v5C();
     virtual void v60();
     s32 err;
+    s32 Method_24104();
+    s32 Method_24414();
+    s32 Method_24738();
+    s32 Method_248BC();
+    s32 Method_24B6C();
 };
 
 extern "C" s32 func_00023924(Obj24738 *obj) {
@@ -3740,33 +3753,34 @@ struct V23C74 {
     virtual void v5();
     virtual void v6();
     virtual s32 v7(void *); /* +0x1C */
+    s32 Method_23C74();
 };
 
-extern "C" s32 func_00023C74(V23C74 *self) {
+s32 V23C74::Method_23C74() {
     u8 buf[16];
     for (s32 i = 0; i < 3; i++) {
-        func_00021BC0((s32)self, i);
-        self->v3((i % 2) + 1);
-        if (self->v7(buf) != 0) return 10;
+        func_00021BC0((s32)this, i);
+        this->v3((i % 2) + 1);
+        if (this->v7(buf) != 0) return 10;
     }
     for (s32 i = 0; i < 3; i++) {
-        func_00021BC0((s32)self, i);
-        if (self->v7(buf) != 0) return 10;
+        func_00021BC0((s32)this, i);
+        if (this->v7(buf) != 0) return 10;
     }
     for (s32 i = 2; i >= 0; i--) {
-        func_00021BC0((s32)self, i);
-        if (self->v7(buf) != 0) return 10;
+        func_00021BC0((s32)this, i);
+        if (this->v7(buf) != 0) return 10;
     }
     for (s32 i = 2; i >= 0; i--) {
-        func_00021BC0((s32)self, i);
-        if (self->v3(0) != 0) {
-            self->v3(1);
+        func_00021BC0((s32)this, i);
+        if (this->v3(0) != 0) {
+            this->v3(1);
         }
-        if (self->v7(buf) != 0) return 10;
+        if (this->v7(buf) != 0) return 10;
     }
     for (s32 i = 2; i >= 0; i--) {
-        func_00021BC0((s32)self, i);
-        if (self->v7(buf) != 0) return 10;
+        func_00021BC0((s32)this, i);
+        if (this->v7(buf) != 0) return 10;
     }
     return 0;
 }
@@ -3780,22 +3794,23 @@ struct S_23E24 {
     virtual int vC(s32);
     virtual int v4(); virtual int v5();
     virtual int v18(s32);
+    s32 Method_23E24();
 };
 
-extern "C" s32 func_00023E24(S_23E24 *self) {
+s32 S_23E24::Method_23E24() {
     u8 buf0[0x10];
     u8 buf1[0x10];
-    self->vC(1);
-    self->v18(0);
-    func_000220E8((Mp4StreamCtx *)((s32) self), 0xE000);
-    func_000220E8((Mp4StreamCtx *)((s32) self), 0xBD00);
-    func_000220E8((Mp4StreamCtx *)((s32) self), 0xBD80);
-    func_000228B0((Mp4StreamCtx *)((s32) self), (s32) buf0);
-    func_000228D8((s32) self, 0xBD80, (s32) buf0);
-    func_00022978((u8 *) self, 0, 0xBD80, (s32) buf0);
-    func_00022204((S22204 *) self, 0xBD80, (void *) buf1);
-    func_000222C8((S22204 *) self, (void *) buf1, 0xB1);
-    func_00022380((S_22380 *) self, 0, 0xBD80, buf1);
+    this->vC(1);
+    this->v18(0);
+    func_000220E8((Mp4StreamCtx *)((s32) this), 0xE000);
+    func_000220E8((Mp4StreamCtx *)((s32) this), 0xBD00);
+    func_000220E8((Mp4StreamCtx *)((s32) this), 0xBD80);
+    func_000228B0((Mp4StreamCtx *)((s32) this), (s32) buf0);
+    func_000228D8((s32) this, 0xBD80, (s32) buf0);
+    func_00022978((u8 *) this, 0, 0xBD80, (s32) buf0);
+    ((S22204 *) this)->Method_22204(0xBD80, (void *) buf1);
+    ((S22204 *) this)->Method_222C8((void *) buf1, 0xB1);
+    ((S_22380 *) this)->Method_22380(0, 0xBD80, buf1);
     return 0;
 }
 #else
@@ -3811,30 +3826,31 @@ struct V23F00 {
     virtual void v4();
     virtual void v5();
     virtual void v6(s32); /* +0x18 */
+    s32 Method_23F00();
 };
 struct S10_23F00 { u8 b[16]; };
 
-extern "C" s32 func_00023F00(V23F00 *self) {
+s32 V23F00::Method_23F00() {
     S10_23F00 s0, s10, s20;
     u32 s30;
-    self->v3(1);
-    self->v6(0);
-    func_000220E8((Mp4StreamCtx *)((void *)self), 0xE000);
-    func_000220E8((Mp4StreamCtx *)((void *)self), 0xBD00);
-    func_00022548((Mp4StreamCtx *)((void *)self), (s32)&s10);
-    func_000226EC((Mp4StreamCtx *)((void *)self), (s32)&s20);
-    func_00022570((s32)self, 0xE000, (s32)&s10);
-    func_00022714((Obj22714 *)self, 0xBD00, s20.b);
-    func_00022610((s32)self, 0, 0xE000, (s32)&s10);
-    func_00022610((s32)self, 1, 0xE000, (s32)&s10);
-    func_000227C4((s32 *)self, 0, 0xBD00, s20.b);
-    func_000227C4((s32 *)self, 1, 0xBD00, s20.b);
-    func_00022204((S22204 *)self, 0xBD00, &s0);
-    func_000222C8((S22204 *)self, &s0, 0xA0);
-    func_00022380((S_22380 *)self, 0, 0xBD, &s0);
-    func_000224F8((s32 *)self, 0xBD00, &s30);
-    func_000224A8((s32 *)self, 0, 0xBD00, &s30);
-    func_00022458((s32 *)self, &s30);
+    this->v3(1);
+    this->v6(0);
+    func_000220E8((Mp4StreamCtx *)((void *)this), 0xE000);
+    func_000220E8((Mp4StreamCtx *)((void *)this), 0xBD00);
+    func_00022548((Mp4StreamCtx *)((void *)this), (s32)&s10);
+    func_000226EC((Mp4StreamCtx *)((void *)this), (s32)&s20);
+    func_00022570((s32)this, 0xE000, (s32)&s10);
+    func_00022714((Obj22714 *)this, 0xBD00, s20.b);
+    func_00022610((s32)this, 0, 0xE000, (s32)&s10);
+    func_00022610((s32)this, 1, 0xE000, (s32)&s10);
+    func_000227C4((s32 *)this, 0, 0xBD00, s20.b);
+    func_000227C4((s32 *)this, 1, 0xBD00, s20.b);
+    ((S22204 *)this)->Method_22204(0xBD00, &s0);
+    ((S22204 *)this)->Method_222C8(&s0, 0xA0);
+    ((S_22380 *)this)->Method_22380(0, 0xBD, &s0);
+    func_000224F8((s32 *)this, 0xBD00, &s30);
+    func_000224A8((s32 *)this, 0, 0xBD00, &s30);
+    func_00022458((s32 *)this, &s30);
     return 0;
 }
 #else
@@ -3861,48 +3877,48 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024064);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00024104(Obj24738 *self) {
+s32 Obj24738::Method_24104() {
     u8 buf0[0x10];
     s32 out10;
     s32 out14;
 
-    self->v0C(1);
-    self->v18(0);
-    func_000220E8((Mp4StreamCtx *)(self), 0xE000);
-    func_00022B38(self, 0, (s32) buf0);
-    func_00022B38(self, ((u32 (*)(void *)) func_00022A54)(self) >> 1, (s32) buf0);
-    func_00022B38(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, (s32) buf0);
-    func_00022B38(self, ((s32 (*)(void *)) func_00022A54)(self), (s32) buf0);
-    func_00022BA0((s32) self, 0, 0, (s32) buf0);
-    func_00022BA0((s32) self, 0, 1, (s32) buf0);
-    func_00022BA0((s32) self, 0, 2, (s32) buf0);
-    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 0, buf0);
-    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 1, buf0);
-    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 2, buf0);
-    func_00022BF0((Mp4StreamCtx *)(self), 4, (s32) &out10);
-    func_00022BF0((Mp4StreamCtx *)(self), 5, (s32) &out10);
-    func_00022BF0((Mp4StreamCtx *)(self), 6, (s32) &out10);
-    func_00022C18((S_22C18 *) self, 0x15F90, &out14);
-    func_00022C18((S_22C18 *) self, 0x15F91, &out14);
-    func_00022C18((S_22C18 *) self, 0x14C08, &out14);
-    func_00022C18((S_22C18 *) self, 0x29D591, &out14);
-    func_00022C18((S_22C18 *) self, 0x2DC6C0, &out14);
-    func_00022C18((S_22C18 *) self, 0x15F90, &out14);
-    func_00022D64((s32) self, 0, 0xE000, 0x15F90, (s32) &out14);
-    func_00022D64((s32) self, 0, 0xE000, 0x15F91, (s32) &out14);
-    func_00022D64((s32) self, 0, 0xE000, 0x14C08, (s32) &out14);
-    func_00022D64((s32) self, 0, 0xE000, 0x29D591, (s32) &out14);
-    func_00022D64((s32) self, 0, 0xE000, 0x2DC6C0, (s32) &out14);
-    func_00022D64((s32) self, 0, 0xBD00, 0x15F90, (s32) &out14);
-    func_00022D00((s32 *) self, 0, 0xE000, (s32) &out14);
-    func_00022D00((s32 *) self, 1, 0xE000, (s32) &out14);
-    func_00022D00((s32 *) self, 0x287601, 0xE000, (s32) &out14);
-    func_00022D00((s32 *) self, 0x2932E0, 0xE000, (s32) &out14);
-    func_00022D00((s32 *) self, 0x15F90, 0xBD00, (s32) &out14);
+    this->v0C(1);
+    this->v18(0);
+    func_000220E8((Mp4StreamCtx *)(this), 0xE000);
+    func_00022B38(this, 0, (s32) buf0);
+    func_00022B38(this, ((u32 (*)(void *)) func_00022A54)(this) >> 1, (s32) buf0);
+    func_00022B38(this, ((s32 (*)(void *)) func_00022A54)(this) - 1, (s32) buf0);
+    func_00022B38(this, ((s32 (*)(void *)) func_00022A54)(this), (s32) buf0);
+    func_00022BA0((s32) this, 0, 0, (s32) buf0);
+    func_00022BA0((s32) this, 0, 1, (s32) buf0);
+    func_00022BA0((s32) this, 0, 2, (s32) buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(this, ((s32 (*)(void *)) func_00022A54)(this) - 1, 0, buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(this, ((s32 (*)(void *)) func_00022A54)(this) - 1, 1, buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(this, ((s32 (*)(void *)) func_00022A54)(this) - 1, 2, buf0);
+    func_00022BF0((Mp4StreamCtx *)(this), 4, (s32) &out10);
+    func_00022BF0((Mp4StreamCtx *)(this), 5, (s32) &out10);
+    func_00022BF0((Mp4StreamCtx *)(this), 6, (s32) &out10);
+    ((S_22C18 *) this)->Method_22C18(0x15F90, &out14);
+    ((S_22C18 *) this)->Method_22C18(0x15F91, &out14);
+    ((S_22C18 *) this)->Method_22C18(0x14C08, &out14);
+    ((S_22C18 *) this)->Method_22C18(0x29D591, &out14);
+    ((S_22C18 *) this)->Method_22C18(0x2DC6C0, &out14);
+    ((S_22C18 *) this)->Method_22C18(0x15F90, &out14);
+    func_00022D64((s32) this, 0, 0xE000, 0x15F90, (s32) &out14);
+    func_00022D64((s32) this, 0, 0xE000, 0x15F91, (s32) &out14);
+    func_00022D64((s32) this, 0, 0xE000, 0x14C08, (s32) &out14);
+    func_00022D64((s32) this, 0, 0xE000, 0x29D591, (s32) &out14);
+    func_00022D64((s32) this, 0, 0xE000, 0x2DC6C0, (s32) &out14);
+    func_00022D64((s32) this, 0, 0xBD00, 0x15F90, (s32) &out14);
+    func_00022D00((s32 *) this, 0, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) this, 1, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) this, 0x287601, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) this, 0x2932E0, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) this, 0x15F90, 0xBD00, (s32) &out14);
     return 0;
 }
 
-extern "C" s32 func_00024414(Obj24738 *self) {
+s32 Obj24738::Method_24414() {
     u8 buf0[0x10];
     s32 a10;
     s32 a14;
@@ -3911,85 +3927,85 @@ extern "C" s32 func_00024414(Obj24738 *self) {
     s32 a20;
     s32 a24;
 
-    func_00021BC0(self, 2);
-    for (s32 i = 1; i <= self->v8(); i++) {
-        self->v0C(i);
-        self->v18(0);
-        self->err = self->v1C(&a10);
-        if (self->err != 0) {
+    func_00021BC0(this, 2);
+    for (s32 i = 1; i <= this->v8(); i++) {
+        this->v0C(i);
+        this->v18(0);
+        this->err = this->v1C(&a10);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v20(&a14, i);
-        if (self->err != 0) {
+        this->err = this->v20(&a14, i);
+        if (this->err != 0) {
             return 10;
         }
         if (a10 != a14) {
             return 10;
         }
-        self->err = self->v24(0, &a18, &a1C);
-        if (self->err != 0) {
+        this->err = this->v24(0, &a18, &a1C);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v24(0xBFFEAA, &a18, &a1C);
-        if (self->err != 0) {
+        this->err = this->v24(0xBFFEAA, &a18, &a1C);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v24(a10, &a18, &a1C);
-        if (self->err != 0) {
+        this->err = this->v24(a10, &a18, &a1C);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v24(a10 + 1, &a18, &a1C);
-        if (self->err != 0) {
+        this->err = this->v24(a10 + 1, &a18, &a1C);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v28(0, ((s32 (*)(void *)) func_00021F04)(self), &a20);
-        if (self->err != 0) {
+        this->err = this->v28(0, ((s32 (*)(void *)) func_00021F04)(this), &a20);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v2C(((s32 (*)(void *)) func_00021F04)(self), &a24);
-        if (self->err != 0) {
+        this->err = this->v2C(((s32 (*)(void *)) func_00021F04)(this), &a24);
+        if (this->err != 0) {
             return 10;
         }
         if (a20 != a24) {
             return 10;
         }
-        self->err = self->v28(0, ((s32 (*)(void *)) func_00021F2C)(self), &a20);
-        if (self->err != 0) {
+        this->err = this->v28(0, ((s32 (*)(void *)) func_00021F2C)(this), &a20);
+        if (this->err != 0) {
             return 10;
         }
-        self->err = self->v2C(((s32 (*)(void *)) func_00021F2C)(self), &a24);
-        if (self->err != 0) {
+        this->err = this->v2C(((s32 (*)(void *)) func_00021F2C)(this), &a24);
+        if (this->err != 0) {
             return 10;
         }
-        self->v0C(0);
-        self->v18(0);
-        func_000220E8((Mp4StreamCtx *)(self), 0xE000);
-        func_000230C8((Obj230C8 *) self, ((s32 (*)(void *)) func_00021F04)(self), (Pair230C8 *) buf0);
-        func_000231D0((Obj231D0 *) self, 0x15F90, ((s32 (*)(void *)) func_00021F04)(self), 0xE000, (s32) buf0);
-        func_0002304C((O2304C *) self, 0, 0xE000, (s32) buf0);
-        self->err = self->v30(1, &a20);
-        self->err = self->v34(1, &a18, &a1C);
-        self->v28(a18, a1C, &a20);
+        this->v0C(0);
+        this->v18(0);
+        func_000220E8((Mp4StreamCtx *)(this), 0xE000);
+        ((Obj230C8 *) this)->Method_230C8(((s32 (*)(void *)) func_00021F04)(this), (Pair230C8 *) buf0);
+        func_000231D0((Obj231D0 *) this, 0x15F90, ((s32 (*)(void *)) func_00021F04)(this), 0xE000, (s32) buf0);
+        func_0002304C((O2304C *) this, 0, 0xE000, (s32) buf0);
+        this->err = this->v30(1, &a20);
+        this->err = this->v34(1, &a18, &a1C);
+        this->v28(a18, a1C, &a20);
     }
     return 0;
 }
 
-extern "C" s32 func_00024738(Obj24738 *self) {
+s32 Obj24738::Method_24738() {
     u8 buf0[0x10];
     s32 x;
 
-    func_00021BC0(self, 2);
-    self->v0C(1);
-    self->v18(0);
-    func_000220E8((Mp4StreamCtx *)(self), 0xE000);
-    s32 p = func_000237F4((Mp4StreamCtx *)(self), 0x1B);
-    self->err = func_00023548((O2304C *) self, 1, p, (s32) buf0);
-    if (self->err != 0) {
+    func_00021BC0(this, 2);
+    this->v0C(1);
+    this->v18(0);
+    func_000220E8((Mp4StreamCtx *)(this), 0xE000);
+    s32 p = func_000237F4((Mp4StreamCtx *)(this), 0x1B);
+    this->err = func_00023548((O2304C *) this, 1, p, (s32) buf0);
+    if (this->err != 0) {
         return 10;
     }
-    self->v38();
-    self->v3C(1);
-    self->v40(1, &x);
+    this->v38();
+    this->v3C(1);
+    this->v40(1, &x);
     return 0;
 }
 #else
@@ -4017,44 +4033,44 @@ s32 func_00024808(VideoStreamBase *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000248BC(Obj24738 *self) {
+s32 Obj24738::Method_248BC() {
     s32 off;
     long hi;
     long lo;
     s32 dummy;
 
-    func_00021BC0(self, 0);
-    self->v0C(1);
-    self->v18(0);
-    func_000220E8((Mp4StreamCtx *)(self), 0xE000);
-    s32 a = self->v38();
-    s32 b = self->v3C(1);
+    func_00021BC0(this, 0);
+    this->v0C(1);
+    this->v18(0);
+    func_000220E8((Mp4StreamCtx *)(this), 0xE000);
+    s32 a = this->v38();
+    s32 b = this->v3C(1);
     if ((a != 5) | (b != 5)) {
         return 10;
     }
-    self->v30(1, &off);
-    self->v34(1, &hi, &lo);
+    this->v30(1, &off);
+    this->v34(1, &hi, &lo);
     if (lo != 0x15F90 || hi != 0 || off != 0) {
-        self->v28(hi, lo, &dummy);
+        this->v28(hi, lo, &dummy);
         return 10;
     }
-    self->v30(2, &off);
-    self->v34(2, &hi, &lo);
+    this->v30(2, &off);
+    this->v34(2, &hi, &lo);
     if (lo != 0x12C2DF3 || hi != 0 || off != 0x12ACE63) {
         return 10;
     }
-    self->v30(3, &off);
-    self->v34(3, &hi, &lo);
+    this->v30(3, &off);
+    this->v34(3, &hi, &lo);
     if (lo != 0x26A8D3F || hi != 0 || off != 0x2692DAF) {
         return 10;
     }
-    self->v30(4, &off);
-    self->v34(4, &hi, &lo);
+    this->v30(4, &off);
+    this->v34(4, &hi, &lo);
     if (lo != 0x12C2DF3 || hi != 1 || off != 0x3A3BF5A) {
         return 10;
     }
-    self->v30(5, &off);
-    self->v34(5, &hi, &lo);
+    this->v30(5, &off);
+    this->v34(5, &hi, &lo);
     if (lo != 0x26A8D3F || hi != 1 || off != 0x4E21EA6) {
         return 10;
     }
@@ -4072,48 +4088,48 @@ extern const Arr9_24B6C D_00043668;
 extern const Arr9_24B6C D_0004368C;
 extern const Arr9_24B6C D_000436B0;
 
-extern "C" s32 func_00024B6C(Obj24738 *self) {
+s32 Obj24738::Method_24B6C() {
     Arr9_24B6C a = D_00043668;
     Arr9_24B6C b = D_0004368C;
     Arr9_24B6C c = D_000436B0;
     Ent24B6C *ent;
     long x, y;
 
-    func_00021BC0(self, 2);
-    self->v0C(1);
-    self->v18(0);
-    s32 total = self->v44();
-    s32 n0 = self->v48(0);
-    s32 n1 = self->v48(1);
+    func_00021BC0(this, 2);
+    this->v0C(1);
+    this->v18(0);
+    s32 total = this->v44();
+    s32 n0 = this->v48(0);
+    s32 n1 = this->v48(1);
     if (total != 9 || n0 + n1 != total) {
         return 10;
     }
     for (s32 i = 0; i < total; i++) {
-        self->v50(i, &ent);
+        this->v50(i, &ent);
         if (ent->f8 != a.v[i] || ent->f10 != b.v[i]) {
             return 10;
         }
-        self->v24(c.v[i], &x, &y);
+        this->v24(c.v[i], &x, &y);
         if (a.v[i] != x || b.v[i] != y) {
             return 10;
         }
     }
     for (s32 i = 0; i < n0; i++) {
-        self->v54(0, i, &ent);
+        this->v54(0, i, &ent);
         if (ent->f8 != a.v[i] || ent->f10 != b.v[i]) {
             return 10;
         }
-        self->v24(c.v[i], &x, &y);
+        this->v24(c.v[i], &x, &y);
         if (a.v[i] != x || b.v[i] != y) {
             return 10;
         }
     }
     for (s32 i = 0; i < n1; i++) {
-        self->v54(1, i, &ent);
+        this->v54(1, i, &ent);
         if (ent->f8 != a.v[n0 + i] || ent->f10 != b.v[n0 + i]) {
             return 10;
         }
-        self->v24(c.v[n0 + i], &x, &y);
+        this->v24(c.v[n0 + i], &x, &y);
         if (a.v[n0 + i] != x || b.v[n0 + i] != y) {
             return 10;
         }
@@ -4653,15 +4669,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000254FC);
 #if FW_VERSION == 100
 struct Pair25518 { s32 a; s32 b; };
 struct Inner25518 { void *p0; };
-struct Obj25518 { Inner25518 *p0; };
+struct Obj25518 { Inner25518 *p0; 
+    s32 Method_25518(u32 idx, Pair25518 *out);
+};
 extern "C" Pair25518 func_0002F23C(s32);
 typedef s32 (*Fn2F2AC)(s32);
-extern "C" s32 func_00025518(Obj25518 *self, u32 idx, Pair25518 *out) {
-    if (idx >= (u32)func_000254FC((s32)self)) return 6;
+s32 Obj25518::Method_25518(u32 idx, Pair25518 *out) {
+    if (idx >= (u32)func_000254FC((s32)this)) return 6;
     Pair25518 p;
-    p = func_0002F23C(func_0002F224((VideoStateObj *)(self->p0->p0), idx));
+    p = func_0002F23C(func_0002F224((VideoStateObj *)(this->p0->p0), idx));
     out->b = p.b;
-    out->a = ((Fn2F2AC)func_0002F2AC)(func_0002F224((VideoStateObj *)(self->p0->p0), idx));
+    out->a = ((Fn2F2AC)func_0002F2AC)(func_0002F224((VideoStateObj *)(this->p0->p0), idx));
     return 0;
 }
 #else

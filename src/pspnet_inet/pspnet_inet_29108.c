@@ -310,7 +310,7 @@ void func_000299E4(struct mbuf *m, s32 type, s32 *isr) {
 s32 func_0002B640(const char *ethname) {
     static const char name[] = "pppoe0";
     struct pppoe_softc *sc = &D_0002C628;
-    struct ifnet *ifp = (struct ifnet *)sc;
+    struct ifnet *ifp = &sc->sc_sppp.pp_if;
 
     D_0002C600.ifq_head = NULL;
     D_0002C600.ifq_tail = NULL;

@@ -2833,7 +2833,7 @@ void func_000042B8(M2C_UNK **arg0);
 s32 func_00004318(SuPageCtx *self, SdPreviewLoader *job);
 s32 func_00004418(SuPageCtx *o, u8 flag);
 void func_00004498(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o);
-void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 s32 func_00004528(paf::PhWidget *w, SuPageCtx *o);
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o);
 struct Obj4E20;
@@ -3249,7 +3249,7 @@ void func_00011BDC(void *self, paf::PhWidget *w, s32 a3);
 M2C_UNK func_00011BDC(s32);
 #endif
 void func_00011CB0(u8 *w, paf::PhTimer *t, int id, struct Ctx_11CB0 *ctx);
-void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);

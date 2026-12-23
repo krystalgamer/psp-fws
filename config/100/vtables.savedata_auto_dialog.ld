@@ -51,3 +51,6 @@ func_0000E544 = _ZN5Vec167ReserveEi;
 func_000155C4 = _ZN9SdReadObj8ReadFileEPKcPvjii;
 func_00015A90 = _ZN9SdReadObj9WriteFileEPKcPhjPFiPvfES3_;
 func_00005438 = _ZN10Sd5438Self8LoadIconEP10Sd5438Item;
+func_00002988 = _ZN9SuPageCtx14RefreshPreviewEh;
+func_000056A8 = _ZN9SuPageCtx12InitNewEntryEv;
+func_000085C4 = _ZN9SuPageCtx15UpdateSelectionEv;

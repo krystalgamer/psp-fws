@@ -3481,7 +3481,7 @@ typedef struct SuKeyTable {
 
 #include "savedata_common.h"
 
-extern "C" void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+extern "C" void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 
 extern const char D_000229D0[];
 extern const char D_000229DC[];

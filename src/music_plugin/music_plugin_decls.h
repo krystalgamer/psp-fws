@@ -3353,6 +3353,7 @@ public:
     s32 count;
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     VMapInsertResult Insert(const VMapPair &kv);
+    u8 *FindOrInsert(s32 *key);
 };
 #endif
 

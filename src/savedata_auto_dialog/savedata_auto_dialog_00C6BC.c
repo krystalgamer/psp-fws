@@ -372,7 +372,7 @@ struct PhTextCFE4 {
 extern "C" {
 extern const float D_0001FFB4;
 extern M2C_UNK D_0001AD3C[];
-void func_0000D468(paf::PhWidget *, paf::PhTimer *, int, void *);
+void func_0000D468(paf::PhWidget *, paf::PhTimer *, int, SuPageCtx *);
 }
 
 namespace vsh {
@@ -466,8 +466,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
 #endif
 
-void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     s32 r;
     SuWidget *c;
     SuKeyTable *tb = obj->keyTable;
@@ -485,7 +484,7 @@ void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_0000D534(w, (SuPageCtx *)o, 1);
+    func_0000D534(w, obj, 1);
     w->KillTimerCB(0xC9);
 }
 

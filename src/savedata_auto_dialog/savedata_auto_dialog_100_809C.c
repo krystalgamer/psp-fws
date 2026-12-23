@@ -93,7 +93,7 @@ void func_00008274(SuPageCtx *arg0) {
         temp_a0 = (void **)arg0->host;
         temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001FC30)));
         if (temp_v0 != 0) {
-            func_00003924((paf::PhWidget *) temp_v0, (void *) arg0, 0);
+            func_00003924((paf::PhWidget *) temp_v0, (SuPageCtx *) arg0, 0);
         }
         func_0000817C((s32) arg0);
     }
@@ -136,7 +136,7 @@ extern "C" void func_000085C4(void *);
 void func_000082F8(Obj82F8 *self, s32 mode) {
     paf::PhWidget *root = (paf::PhWidget *) self->unk1C->v24()->PageRoot(D_0001FD5C);
     if (root != NULL) {
-        func_00002EE4(root, self, 0);
+        func_00002EE4(root, (SuPageCtx *) self, 0);
     }
     paf::PhXmList *l = self->unk38;
     float t = 200.0f;
@@ -152,7 +152,7 @@ void func_000082F8(Obj82F8 *self, s32 mode) {
         func_00004D94((s32) self);
         break;
     case 5:
-        func_000085C4(self);
+        ((SuPageCtx *) self)->UpdateSelection();
         break;
     case 6:
         func_00004DD8((s32) self);
@@ -221,32 +221,31 @@ extern const float D_0001FDD0;
 extern "C" void func_00003390(void *pg, void *o);
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
 
-extern "C" void func_000085C4(void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+void SuPageCtx::UpdateSelection() {
     void **v;
     void *r;
     u8 *x;
     s32 idx;
     paf::PhWidget *pg;
-    if (o == 0) return;
-    idx = obj->list->itemCount != 0 ? obj->list->curIndex : -1;
+    if (this == 0) return;
+    idx = this->list->itemCount != 0 ? this->list->curIndex : -1;
     if (idx < 0) return;
-    r = func_0000FC80((Class_00020098Ex *)((SuPageCtx *)o)->pageMgr, idx);
+    r = func_0000FC80((Class_00020098Ex *)this->pageMgr, idx);
     if (r == 0) return;
     x = (u8 *)((SuListItem *)r)->entry;
     if (x == 0) return;
-    func_00002988(o, (((SdSaveEntry *)x)->state ^ 3) != 0);
-        pg = obj->host->GetView24()->PageRoot(D_0001FD5C);
+    this->RefreshPreview((((SdSaveEntry *)x)->state ^ 3) != 0);
+        pg = this->host->GetView24()->PageRoot(D_0001FD5C);
     if (pg != 0) {
         if (((SdSaveEntry *)x)->state == 3) {
-            func_00003390(pg, o);
+            func_00003390(pg, this);
         } else {
             pg->KillTimerCB(0xCA);
             float t = D_0001FDD0;
-            pg->SetInterval(0xCA, t, func_0000372C, o);
+            pg->SetInterval(0xCA, t, func_0000372C, this);
         }
     }
-    func_00008434((s32) o);
+    func_00008434((s32) this);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDD0);

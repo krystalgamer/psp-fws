@@ -289,7 +289,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 #define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
 #endif
 
-s32 func_00001624(s32 sock, void *msg, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq);
+s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq);
 
 s32 sceNetConfigAddArp(s32 arg0, u8 *ip) {
     struct {
@@ -312,7 +312,7 @@ s32 sceNetConfigAddArp(s32 arg0, u8 *ip) {
     sin.sin_family = 2;
     sin.sin_addr.s_addr = (ip[3] << 24) | ((ip[2] << 16) | ((ip[1] << 8) | ip[0]));
 
-    ret = func_00001624(sock, &msg, 4, &sin, NULL, NULL, 0, ++D_0002EB44);
+    ret = func_00001624(sock, &msg.rtm, 4, &sin, NULL, NULL, 0, ++D_0002EB44);
     if (ret < 0) {
         goto end;
     }
@@ -335,7 +335,7 @@ s32 sceNetConfigAddArp(s32 arg0, u8 *ip) {
     sdl_new.sdl_index = sdl->sdl_index;
     memcpy(sdl_new.sdl_data + sdl_new.sdl_nlen, (void *)arg0, 6);
     sdl_new.sdl_alen = 6;
-    ret = func_00001624(sock, &msg, 1, &sin, &sdl_new, NULL, 0x804, ++D_0002EB44);
+    ret = func_00001624(sock, &msg.rtm, 1, &sin, &sdl_new, NULL, 0x804, ++D_0002EB44);
 end:
     sceNetInetClose(sock);
     return ret;
@@ -365,7 +365,7 @@ s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
     sin.sin_family = 2;
     sin.sin_addr.s_addr = (ip[3] << 24) | ((ip[2] << 16) | ((ip[1] << 8) | ip[0]));
 
-    ret = func_00001624(sock, &msg, 4, &sin, NULL, NULL, 0, ++D_0002EB44);
+    ret = func_00001624(sock, &msg.rtm, 4, &sin, NULL, NULL, 0, ++D_0002EB44);
     if (ret < 0) {
         goto end;
     }
@@ -381,7 +381,7 @@ s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
         ret = 0x80410284;
         goto end;
     }
-    ret = func_00001624(sock, &msg, 2, NULL, NULL, NULL, 0, ++D_0002EB44);
+    ret = func_00001624(sock, &msg.rtm, 2, NULL, NULL, NULL, 0, ++D_0002EB44);
 end:
     sceNetInetClose(sock);
     return ret;
@@ -710,9 +710,8 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00001624(s32 sock, void *msg, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq) {
-    struct rt_msghdr *rtm = (struct rt_msghdr *)msg;
-    u8 *cp = (u8 *)msg + sizeof(struct rt_msghdr);
+s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq) {
+    u8 *cp = (u8 *)rtm + sizeof(struct rt_msghdr);
     s32 pid;
     s32 l;
     s32 ret = 0;

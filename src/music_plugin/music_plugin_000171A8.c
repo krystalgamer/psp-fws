@@ -73,6 +73,7 @@ struct List1744C {
     Node1744C *head;
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
+    Iter1744C Find(s32 key);
 };
 struct S_174E0 {
     Node1744C *head;
@@ -82,23 +83,25 @@ struct S_174E0 {
     s32 w838;
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
+    s32 Evict(s32 limit, u8 flag);
+    s32 Erase(Iter1744C *it);
 };
 
-extern "C" s32 func_00017304(S_174E0 *self, s32 limit, u8 flag) {
+s32 S_174E0::Evict(s32 limit, u8 flag) {
     s32 total = 0;
-    Iter1744C it = self->begin();
-    while (it != self->end()) {
+    Iter1744C it = this->begin();
+    while (it != this->end()) {
         if (flag != 0) {
-            if (*(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x20) > 0) {
-                total += *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x20);
-                *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x20) = 0;
-                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->mapC, &(*it)) + 0x28) = (paf::Surface *) 0;
+            if (*(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x20) > 0) {
+                total += *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x20);
+                *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x20) = 0;
+                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->mapC, &(*it)) + 0x28) = (paf::Surface *) 0;
             }
         } else {
-            if (*(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x1C) > 0) {
-                total += *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x1C);
-                *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x1C) = 0;
-                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->mapC, &(*it)) + 0x24) = (paf::Surface *) 0;
+            if (*(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x1C) > 0) {
+                total += *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x1C);
+                *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x1C) = 0;
+                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->mapC, &(*it)) + 0x24) = (paf::Surface *) 0;
             }
         }
         if (total >= limit) {
@@ -109,15 +112,13 @@ extern "C" s32 func_00017304(S_174E0 *self, s32 limit, u8 flag) {
     return total;
 }
 
-extern "C" s32 func_0001744C(s32 ret_raw, struct List1744C *obj, s32 key) {
-    Iter1744C *ret = (Iter1744C *) ret_raw;
-    if (func_000172D0((u8 *) obj, key) == 0) {
-        ret->p = 0;
-        return ret_raw;
+Iter1744C List1744C::Find(s32 key) {
+    if (func_000172D0((u8 *) this, key) == 0) {
+        return Iter1744C(0);
     }
-    Iter1744C it = obj->end();
+    Iter1744C it = this->end();
     for (;;) {
-        if (it-- == obj->begin()) {
+        if (it-- == this->begin()) {
             break;
         }
         if (*it == key) {
@@ -125,25 +126,21 @@ extern "C" s32 func_0001744C(s32 ret_raw, struct List1744C *obj, s32 key) {
         }
     }
     if (*it != key) {
-        ret->p = 0;
-        return ret_raw;
+        return Iter1744C(0);
     }
-    *ret = it;
-    return ret_raw;
+    return it;
 }
 
-extern "C" s32 func_000174E0(s32 self_raw, s32 it_raw) {
-    S_174E0 *self = (S_174E0 *) self_raw;
-    Iter1744C *it = (Iter1744C *) it_raw;
+s32 S_174E0::Erase(Iter1744C *it) {
     if (*it == Iter1744C()) {
         return 0x80070057;
     }
-    u8 *e1 = func_000183F0(self->mapC, &(*(*it)));
-    self->w834 -= *(s32 *) (e1 + 0x1C);
-    u8 *e2 = func_000183F0(self->mapC, &(*(*it)));
-    self->w838 -= *(s32 *) (e2 + 0x20);
-    func_000186D8((s32) self->mapC, (s32) &(*(*it)));
-    func_00018574((MusicList *) self, *(MusicListIter *) it);
+    u8 *e1 = func_000183F0(this->mapC, &(*(*it)));
+    this->w834 -= *(s32 *) (e1 + 0x1C);
+    u8 *e2 = func_000183F0(this->mapC, &(*(*it)));
+    this->w838 -= *(s32 *) (e2 + 0x20);
+    func_000186D8((s32) this->mapC, (s32) &(*(*it)));
+    func_00018574((MusicList *) this, *(MusicListIter *) it);
     return 0;
 }
 #endif

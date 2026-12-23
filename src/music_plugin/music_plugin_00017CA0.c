@@ -123,40 +123,37 @@ struct Alloc17F9C { ~Alloc17F9C() {} };
 struct WStr17F9C {
     char *ptr;
     s32 len;
-    void Init(const u16 *p, const Alloc17F9C &a = Alloc17F9C()) {
+    WStr17F9C(const u16 *p, const Alloc17F9C &a = Alloc17F9C()) {
         ptr = &PRX_ZERO;
         len = 0;
         ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
     }
-};
-struct Obj17F9C {
-    u8 pad0[4];
-    u16 buf4[1];
+    ~WStr17F9C() {}
 };
 struct Del17F9C {
     virtual ~Del17F9C();
 };
-extern "C" s32 func_00017F9C(s32 out_v, s32 a0_v, s32 a1_v, s32 maxLen) {
-    WStr17F9C *out = (WStr17F9C *)out_v;
-    Obj17F9C *a0 = (Obj17F9C *)a0_v;
-    Del17F9C *a1 = (Del17F9C *)a1_v;
-    s32 n = func_00017DF8(a0_v, a1_v, maxLen);
+struct Obj17F9C {
+    u8 pad0[4];
+    u16 buf4[1];
+    WStr17F9C Format(Del17F9C *a1, s32 maxLen);
+};
+WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
+    s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
     if (n == 0) {
-        out->Init(D_0005CE6C);
-        return (s32)out;
+        return WStr17F9C(D_0005CE6C);
     }
     if (n <= maxLen) {
-        a0->buf4[n + 1] = 0;
+        this->buf4[n + 1] = 0;
     } else {
-        a0->buf4[maxLen - 1] = 0x2E;
-        a0->buf4[maxLen] = 0x2E;
-        a0->buf4[maxLen + 1] = 0x2E;
-        a0->buf4[maxLen + 2] = 0;
+        this->buf4[maxLen - 1] = 0x2E;
+        this->buf4[maxLen] = 0x2E;
+        this->buf4[maxLen + 1] = 0x2E;
+        this->buf4[maxLen + 2] = 0;
     }
     if (__builtin_expect(a1 != 0, 1)) {
         delete a1;
     }
-    out->Init(a0->buf4);
-    return (s32)out;
+    return WStr17F9C(this->buf4);
 }
 #endif

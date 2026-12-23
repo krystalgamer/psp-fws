@@ -14,9 +14,11 @@ struct Edts42460 {
     u32 m10;
     u32 count;
     u32 tbl;
+    s32 Method_42460(s32 idx, u32 *vals, u32 mode);
 };
 
-extern "C" s32 func_00042460(Edts42460 *self, s32 idx, u32 *vals, u32 mode) {
+s32 Edts42460::Method_42460(s32 idx, u32 *vals, u32 mode) {
+    Edts42460 *self = this;
     if (self == NULL) {
         return 0x500F;
     }
@@ -43,7 +45,7 @@ extern "C" s32 func_00042460(Edts42460 *self, s32 idx, u32 *vals, u32 mode) {
             func_00042410((struct Unk_func_00042410_0 *)&self->elstSize, j, 0, (s32)&tmp[0]);
             func_00042410((struct Unk_func_00042410_0 *)&self->elstSize, j, 1, (s32)&tmp[1]);
             func_00042410((struct Unk_func_00042410_0 *)&self->elstSize, j, 2, (s32)&tmp[2]);
-            if (func_00042460(self, j + 1, tmp, 1) != 0) {
+            if (self->Method_42460(j + 1, tmp, 1) != 0) {
                 return 1;
             }
             j--;
@@ -159,9 +161,11 @@ struct Dref34C18 {
 struct Obj34C18 {
     u8 pad0[0x160];
     Dref34C18 dref;
+    s32 Method_34C18(const char *url, u32 idx);
 };
 
-extern "C" s32 func_00034C18(Obj34C18 *self, const char *url, u32 idx) {
+s32 Obj34C18::Method_34C18(const char *url, u32 idx) {
+    Obj34C18 *self = this;
     if (self == NULL) {
         return 0x1003;
     }
@@ -623,6 +627,7 @@ struct Moov42FEC {
     u32 m00;
     u32 m04;
     u32 numTracks;
+    s32 Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs);
 };
 struct Trak42FEC {
     u8 pad0[0x28];
@@ -633,7 +638,8 @@ struct Trak42FEC {
     u32 elstCount;
 };
 
-extern "C" s32 func_00042FEC(Moov42FEC *self, s32 a1, s32 a2, u32 startTs, u32 endTs) {
+s32 Moov42FEC::Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs) {
+    Moov42FEC *self = this;
     if (func_0004351C(a1, a2, startTs, 1) != 0) {
         return 0x5001;
     }
@@ -1312,9 +1318,11 @@ struct List44358 {
     u16 padA;
     u32 cap;
     Entry44358 *entries;
+    s32 Method_44358(u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6);
 };
 
-extern "C" s32 func_00044358(List44358 *self, u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
+s32 List44358::Method_44358(u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
+    List44358 *self = this;
     if (self->entries == NULL) {
         self->entries = (Entry44358 *)func_00041908(10 * sizeof(Entry44358));
         if (self->entries == NULL) {
@@ -1367,9 +1375,11 @@ struct List444B4 {
     u16 padA;
     u32 cap;
     Entry444B4 *entries;
+    s32 Method_444B4(u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6);
 };
 
-extern "C" s32 func_000444B4(List444B4 *self, u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
+s32 List444B4::Method_444B4(u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
+    List444B4 *self = this;
     if (self->entries == NULL) {
         self->entries = (Entry444B4 *)func_00041908(10 * sizeof(Entry444B4));
         if (self->entries == NULL) {
@@ -1724,13 +1734,15 @@ struct Moov44CFC {
     Mvex44CFC *mvex;
     u8 pad88[0xC];
     Usmt44CFC *usmt;
+    s32 Method_44CFC(u32 rem, struct Stream44CFC *st);
 };
 struct Stream44CFC {
     s32 fd;
     u32 err;
 };
 
-extern "C" s32 func_00044CFC(Moov44CFC *self, u32 rem, Stream44CFC *st) {
+s32 Moov44CFC::Method_44CFC(u32 rem, Stream44CFC *st) {
+    Moov44CFC *self = this;
     u32 uuid[4];
     u8 ver;
     u32 i;
@@ -1875,13 +1887,15 @@ struct Moov45164 {
     u8 mvhdVer;
     u8 mvhdData[0x7F];
     Usmt45164 *usmt;
+    s32 Method_45164(u32 rem, u32 flags, struct Stream45164 *st);
 };
 struct Stream45164 {
     s32 fd;
     u32 err;
 };
 
-extern "C" s32 func_00045164(Moov45164 *self, u32 rem, u32 flags, Stream45164 *st) {
+s32 Moov45164::Method_45164(u32 rem, u32 flags, Stream45164 *st) {
+    Moov45164 *self = this;
     u32 uuid[4];
     u8 ver;
     u32 i;
@@ -2021,13 +2035,15 @@ struct Trak454B8 {
     u8 padA0[0x1E8];
     Usmt454B8 *usmt;
     Tref454B8 *tref;
+    s32 Method_454B8(u32 rem, struct Stream454B8 *st);
 };
 struct Stream454B8 {
     s32 fd;
     u32 err;
 };
 
-extern "C" s32 func_000454B8(Trak454B8 *self, u32 rem, Stream454B8 *st) {
+s32 Trak454B8::Method_454B8(u32 rem, Stream454B8 *st) {
+    Trak454B8 *self = this;
     u32 uuid[4];
     u8 ver;
     u32 i;
@@ -2162,13 +2178,15 @@ struct Tref458A0 {
     u32 m00;
     u32 m04;
     Sync458A0 *sync;
+    s32 Method_458A0(u32 rem, struct Stream458A0 *st);
 };
 struct Stream458A0 {
     s32 fd;
     u32 err;
 };
 
-extern "C" s32 func_000458A0(Tref458A0 *self, u32 rem, Stream458A0 *st) {
+s32 Tref458A0::Method_458A0(u32 rem, Stream458A0 *st) {
+    Tref458A0 *self = this;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
         if (boxSize < 8) {
@@ -2239,6 +2257,7 @@ struct Edts45AF0 {
     u8 flags[3];
     u32 entryCount;
     u32 tbl;
+    s32 Method_45AF0(u32 rem, struct Stream45AF0 *st);
 };
 struct Stream45AF0 {
     s32 fd;
@@ -2246,7 +2265,8 @@ struct Stream45AF0 {
 };
 extern "C" s32 func_00047A1C(void *, u32, u32, Stream45AF0 *);
 
-extern "C" s32 func_00045AF0(Edts45AF0 *self, u32 rem, Stream45AF0 *st) {
+s32 Edts45AF0::Method_45AF0(u32 rem, Stream45AF0 *st) {
+    Edts45AF0 *self = this;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
         if (boxSize < 8) {
@@ -2334,6 +2354,7 @@ struct Mdia45D44 {
     u8 pad91[3];
     u32 minfSize;
     u32 minfType;
+    s32 Method_45D44(u32 rem, struct Stream45D44 *st);
 };
 struct Stream45D44 {
     s32 fd;
@@ -2344,7 +2365,8 @@ struct Stream46C88;
 extern "C" s32 func_00046C0C(u8 *, u32, s32 *);
 extern "C" s32 func_00046C88(Minf46C88 *, u32, Stream46C88 *, u32);
 
-extern "C" s32 func_00045D44(Mdia45D44 *self, u32 rem, Stream45D44 *st) {
+s32 Mdia45D44::Method_45D44(u32 rem, Stream45D44 *st) {
+    Mdia45D44 *self = this;
     u32 handler = 0;
     u8 ver;
     while (rem >= 8) {
@@ -2462,9 +2484,11 @@ struct Ftyp46510 {
     u16 count;
     u16 cap;
     u32 *brands;
+    s32 Method_46510(u32 *rem, u32 *boxSize, s32 *stream);
 };
 
-extern "C" s32 func_00046510(Ftyp46510 *self, u32 *rem, u32 *boxSize, s32 *stream) {
+s32 Ftyp46510::Method_46510(u32 *rem, u32 *boxSize, s32 *stream) {
+    Ftyp46510 *self = this;
     if ((*boxSize & 3) != 0) {
         func_0004912C(0x66747970, 1, (VideoStateObj *)stream);
         u32 aligned = (((*boxSize - 0x10) >> 2) << 2) + 0x10;
@@ -2791,6 +2815,7 @@ struct Minf46C88 {
     u8 pad34[0x18];
     u32 stblSize;
     u32 stblType;
+    s32 Method_46C88(u32 rem, struct Stream46C88 *st, u32 handler);
 };
 struct Stream46C88 {
     s32 fd;
@@ -2801,7 +2826,8 @@ struct Stream46FB4;
 extern "C" s32 func_00046FB4(Dinf46FB4 *, u32, Stream46FB4 *);
 extern "C" s32 func_000396AC(struct Stbl396AC *, u32, Stream46C88 *, u32);
 
-extern "C" s32 func_00046C88(Minf46C88 *self, u32 rem, Stream46C88 *st, u32 handler) {
+s32 Minf46C88::Method_46C88(u32 rem, Stream46C88 *st, u32 handler) {
+    Minf46C88 *self = this;
     u8 ver;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
@@ -2918,6 +2944,7 @@ struct Dinf46FB4 {
     u8 version;
     u8 flags[3];
     u32 entryCount;
+    s32 Method_46FB4(u32 rem, struct Stream46FB4 *st);
 };
 struct Stream46FB4 {
     s32 fd;
@@ -2925,7 +2952,8 @@ struct Stream46FB4 {
 };
 extern "C" s32 func_000471C4(struct Dref471C4 *, u32, Stream46FB4 *);
 
-extern "C" s32 func_00046FB4(Dinf46FB4 *self, u32 rem, Stream46FB4 *st) {
+s32 Dinf46FB4::Method_46FB4(u32 rem, Stream46FB4 *st) {
+    Dinf46FB4 *self = this;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
         if (boxSize < 8) {
@@ -3500,6 +3528,7 @@ struct Entry3A040 {
     u32 handler;
     u8 pad14[0x10];
     Esds3A040 *esds;
+    s32 Method_3A040(u32 rem, u32 unused, struct Stream3A040 *st);
 };
 struct Stream3A040 {
     s32 fd;
@@ -3508,7 +3537,8 @@ struct Stream3A040 {
 struct Box48394;
 extern "C" s32 func_00048394(Box48394 *, u32, u32, u32, s32 *);
 
-extern "C" s32 func_0003A040(Entry3A040 *self, u32 rem, u32 unused, Stream3A040 *st) {
+s32 Entry3A040::Method_3A040(u32 rem, u32 unused, Stream3A040 *st) {
+    Entry3A040 *self = this;
     (void)unused;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
@@ -3596,10 +3626,12 @@ struct Box48394 {
     u32 w4;
     u8 pad8[0x20];
     Sub48394 *slots[3];
+    s32 Method_48394(u32 type, u32 size, u32 a3, s32 *stream);
 };
 extern "C" s32 func_0003A1CC(s32, s32);
 
-extern "C" s32 func_00048394(Box48394 *self, u32 type, u32 size, u32 a3, s32 *stream) {
+s32 Box48394::Method_48394(u32 type, u32 size, u32 a3, s32 *stream) {
+    Box48394 *self = this;
     func_0004912C(self->w4, 4, (VideoStateObj *)stream);
     u32 idx = 0xFFFF;
     for (u32 i = 0; i < 3; i++) {
@@ -3739,7 +3771,7 @@ s32 Top4878C::ParseTopFlags(s32 flags_in, Stream4878C *st) {
                 self->moovSize = boxSize;
                 self->moovType = boxType;
                 self->moovSelf = self;
-                r = func_00045164((Moov45164 *) self, boxSize - 8, flags & 0xC, (Stream45164 *) st);
+                r = ((Moov45164 *) self)->Method_45164(boxSize - 8, flags & 0xC, (Stream45164 *) st);
                 if (r == 0x5001) {
                     return 0x5001;
                 }
@@ -4234,9 +4266,11 @@ struct Obj3AF68 {
     u32 mF0, mF4, mF8;
     u8 padFC[0xC];
     Sub3AF68 *m108;
+    s32 Method_3AF68();
 };
 
-extern "C" s32 func_0003AF68(Obj3AF68 *self) {
+s32 Obj3AF68::Method_3AF68() {
+    Obj3AF68 *self = this;
     if (self->m108 == NULL) {
         return 7;
     }
@@ -4589,12 +4623,14 @@ struct Obj49F08 {
     u8 mFC;
     u8 padFD[0xB];
     Sub49F08 *m108;
+    s32 Method_49F08(s32 flag);
 };
 struct S_3EF80;
 extern "C" s32 func_0004A75C(struct Track4A75C *, s32);
 extern "C" s32 func_0003EF80(S_3EF80 *, u32);
 
-extern "C" s32 func_00049F08(Obj49F08 *self, s32 flag) {
+s32 Obj49F08::Method_49F08(s32 flag) {
+    Obj49F08 *self = this;
     Sub49F08 *sub = self->m108;
     if (sub == NULL) {
         return 7;
@@ -4843,7 +4879,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
                     return r;
                 }
             }
-            func_00049F08((Obj49F08 *)obj, 0);
+            ((Obj49F08 *)obj)->Method_49F08(0);
         }
         obj->base108->curFrag18 = obj->parent104->sub294->firstFrag88;
     } else {
@@ -4893,7 +4929,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
                     return r;
                 }
             }
-            func_00049F08((Obj49F08 *)obj, 0);
+            ((Obj49F08 *)obj)->Method_49F08(0);
             runIdx++;
         }
         obj->base108->curFrag18 = nextFrag;
@@ -5855,11 +5891,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C3B4);
 
 #if FW_VERSION == 100
 struct P108_3DE90 { u8 pad0[0x38]; u32 w38; };
-struct S_3DE90 { u8 pad0[0x108]; P108_3DE90 *p108; };
+struct S_3DE90 { u8 pad0[0x108]; P108_3DE90 *p108; s32 Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5); };
 extern "C" s32 func_0004BC84(void *, u32, s32);
 extern "C" s32 func_0004C3B4(void *, u32, s32 *, s32);
 
-extern "C" s32 func_0003DE90(S_3DE90 *self, u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
+s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
+    S_3DE90 *self = this;
     if (self->p108 == 0) {
         return 7;
     }
@@ -5903,6 +5940,7 @@ struct Obj3DF58 {
     u32 mD8;
     u8 padDC[0x2C];
     Sub3DF58 *m108;
+    s32 Method_3DF58(u32 sample, s32 mode, struct Out3DF58 *out, s32 advance);
 };
 struct Out3DF58 {
     u32 m00;
@@ -5918,7 +5956,8 @@ struct Out3DF58 {
 extern "C" s32 func_0004BA2C(struct Obj4BA2C *obj, u32, u32 *, u32 *);
 extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32, u32, u32 *);
 
-extern "C" s32 func_0003DF58(Obj3DF58 *self, u32 sample, s32 mode, Out3DF58 *out, s32 advance) {
+s32 Obj3DF58::Method_3DF58(u32 sample, s32 mode, Out3DF58 *out, s32 advance) {
+    Obj3DF58 *self = this;
     if (self->m108 == NULL) {
         return 7;
     }
@@ -6127,9 +6166,11 @@ struct Sub4CD8C {
 struct Obj4CD8C {
     u8 pad0[0x108];
     Sub4CD8C *m108;
+    s32 Method_4CD8C(u32 sample, s32 dir, u32 *outSample, u32 *outDelta, u32 *a5);
 };
 
-extern "C" s32 func_0004CD8C(Obj4CD8C *self, u32 sample, s32 dir, u32 *outSample, u32 *outDelta, u32 *a5) {
+s32 Obj4CD8C::Method_4CD8C(u32 sample, s32 dir, u32 *outSample, u32 *outDelta, u32 *a5) {
+    Obj4CD8C *self = this;
     Sub4CD8C *sub = self->m108;
     if (sub == NULL) {
         return 7;
@@ -6386,9 +6427,11 @@ struct Obj4D44C {
     u32 m6C; u8 pad70[0x20]; u32 m90; u8 pad94[0xC]; u32 mA0; u8 padA4[0x10];
     u32 mB4; u8 padB8[0xC]; u32 mC4; u8 padC8[0x34]; u8 mFC; u8 padFD[0x7];
     SubB4D44C *m104; Sub4D44C *sub;
+    s32 Method_4D44C(struct Strm4D44C *stream);
 };
 
-extern "C" s32 func_0004D44C(Obj4D44C *self, Strm4D44C *stream) {
+s32 Obj4D44C::Method_4D44C(Strm4D44C *stream) {
+    Obj4D44C *self = this;
     if (self == NULL) return 0x500F;
     if (self->m00 == 0) return 0x2003;
     if (self->m6C == 0 || self->m24 == 0 || self->m90 == 0 || self->mB4 == 0) return 0x2003;
@@ -6581,9 +6624,11 @@ struct S_3EF80 {
     u32 wA0;
     u8 padA4[0x108 - 0xA4];
     P108_3EF80 *p108;
+    s32 Method_3EF80(u32 a1);
 };
 
-extern "C" s32 func_0003EF80(S_3EF80 *self, u32 a1) {
+s32 S_3EF80::Method_3EF80(u32 a1) {
+    S_3EF80 *self = this;
     if (self->p108 == 0) {
         return 7;
     }

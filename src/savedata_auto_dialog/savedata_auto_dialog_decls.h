@@ -1578,13 +1578,13 @@ extern s32 D_000209FC;
 extern s8 D_00020A00;
 extern u8 D_00020A01;
 #if FW_VERSION == 100
-extern s32 D_00020A04;
+extern SuDlgParam *D_00020A04;
 #endif
 #if FW_VERSION == 100
 extern SuLog D_00020A08;
 #endif
 extern s32 D_00020A1C;
-extern s32 D_00020A20;
+extern SuPageCtx *D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
 /* one preallocated work buffer of the pool (array at D_00020A2C) */
@@ -1806,7 +1806,7 @@ s32 func_00002FAC(s32 arg0, u32 arg1);
 void func_00003328(paf::PhHandler *arg0);
 void func_0000335C(paf::PhHandler *arg0);
 #if FW_VERSION == 100
-void func_00003924(paf::PhWidget *w, void *o, u8 sel);
+void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel);
 #else
 s32 func_00003924(s32, s32, s32);
 #endif
@@ -2735,7 +2735,7 @@ typedef struct SuKeyTable {
 
 #include "savedata_common.h"
 
-extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 
 extern const char D_0001AF84[];
 extern const char D_0001AF90[];
@@ -2773,7 +2773,7 @@ extern "C" s32 func_00012928(SuSfoWrap *self, u8 * buf);
 #endif
 extern "C" s32 func_000007A0(u8 *o, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
-extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show);
+extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show);
 #if FW_VERSION == 100
 extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3);
 #else
