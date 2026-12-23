@@ -448,7 +448,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00069C78);
 // symbol: func_00052F88
 struct Wdg_52F88 { void Method(); };
 void Wdg_52F88::Method() {
-    paf::PhHandler *self = (paf::PhHandler *) ((void *)this);
+    paf::PhHandler *self = (paf::PhHandler *) this;
     void *sub = *(void **) ((u8 *) self + 0x1E8);
     if (sub == 0) {
         return;

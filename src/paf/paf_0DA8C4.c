@@ -529,8 +529,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
 struct DL;
 extern "C" void func_000DBB58(void *arg0);
 extern "C" void func_000DBBC4(DL *l, s32 x);
-extern "C" void func_000DB7F0(char *, int, char *);
-extern "C" void func_000DB934(char *);
+extern "C" void func_000DB7F0(void *, int, char *);
+extern "C" void func_000DB934(void *);
 
 struct Scene_DB708 {
     u8 pad0[0x1D0];
@@ -553,10 +553,10 @@ void Scene_DB708::DrawScene() {
         head = this->list460;
         it.p = *(char **) (head + 4);
         this->cur46C = it.p;
-        func_000DB7F0((char *) this, this->root1D0, *(char **) (head + 4) + 8);
+        func_000DB7F0(this, this->root1D0, *(char **) (head + 4) + 8);
         this->dirty480 = 0;
     }
-    func_000DB934((char *) this);
+    func_000DB934(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
@@ -564,17 +564,17 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
 
 #if FW_VERSION == 100
 struct y57048T { float a, b, c, d; };
-struct y57048U { char *p; float f; };
-extern "C" void func_001199AC(y57048T *, char *, char *);
+struct y57048U { void *p; float f; };
+extern "C" void func_001199AC(y57048T *, void *, void *);
 extern "C" void func_000DBC50(void *, void *);
-extern "C" void func_000DB788(char *a, char *b, void *c);
-extern "C" void func_000DB788(char *a, char *b, void *c) {
+extern "C" void func_000DB788(void *a, void *b, void *c);
+extern "C" void func_000DB788(void *a, void *b, void *c) {
     y57048T t;
     y57048U u;
-    func_001199AC(&t, a + 0x390, b + 0x2D0);
-    *(float *)(b + 0x1F8) = t.c;
+    func_001199AC(&t, (u8 *)a + 0x390, (u8 *)b + 0x2D0);
+    *(float *)((u8 *)b + 0x1F8) = t.c;
     u.p = b;
-    u.f = t.c + *(float *)(b + 0x1F4);
+    u.f = t.c + *(float *)((u8 *)b + 0x1F4);
     func_000DBC50(c, &u);
 }
 #else
@@ -620,7 +620,7 @@ void Obj_DB7F0::CollectWidget(paf::PhWidget *w, char *q) {
         }
     }
     if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) != 0) {
-        func_000DB788((char *) this, (char *) w, q);
+        func_000DB788(this, w, q);
     }
     if (*((u8 *) w + 0x1FF) != 0) {
         s32 n = *(s32 *) ((u8 *) w + 0x1DC);
@@ -630,7 +630,7 @@ void Obj_DB7F0::CollectWidget(paf::PhWidget *w, char *q) {
         }
     }
     if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) == 0) {
-        func_000DB788((char *) this, (char *) w, q);
+        func_000DB788(this, w, q);
     }
 out:;
 }

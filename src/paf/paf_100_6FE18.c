@@ -412,7 +412,7 @@ struct Obj_C9A34 {
 };
 
 void Dlg_C990C::Method(float *out_w, float *out_h) {
-    Obj_C990C *self = (Obj_C990C *) ((void *)this);
+    Obj_C990C *self = (Obj_C990C *) this;
     Vec_C990C *v = &self->vecB8;
     for (s32 i = 0; i < v->size; i++) {
         vec4 sz;
@@ -505,7 +505,7 @@ static inline void set_v58_C9B0C(void *w, vec4 const &v) {
 }
 struct Dlg_C9B0C { void Method(); };
 void Dlg_C9B0C::Method() {
-    Obj_C9B0C *self = (Obj_C9B0C *) ((void *)this);
+    Obj_C9B0C *self = (Obj_C9B0C *) this;
     if (__builtin_expect(self->unk8C != 0, 0)) {
         set_v58_C9B0C(self->unk8C, vec4(self->unk60, self->unk64, 0.0f, 1.0f));
         ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk8C)[0x68 / 4])(self->unk8C, 0x21, 1);
@@ -1033,7 +1033,7 @@ struct Dlg_CAF88 { s32 Method(void *a1); };
 s32 Dlg_CAF88::Method(void *a1) {
     Entry_CAF88 e;
     if (D_001A4694 != 0 && ((s32 (*)(void *, Entry_CAF88 *)) D_001A4694)(a1, &e) != 0) {
-        return ((s32 (*)(void *, WStr_CAF88 *, RcPtr_CAF88)) func_000CAD94)(((void *)this), &e.s, e.tex);
+        return ((s32 (*)(void *, WStr_CAF88 *, RcPtr_CAF88)) func_000CAD94)(this, &e.s, e.tex);
     }
     return 0;
 }
@@ -1084,7 +1084,7 @@ s32 Dlg_CB1C8::Method(void *a1) {
     RcPtr_CAF88 tex(0);
     if (D_001A5BA0 != 0) {
         if (((s32 (*)(void *, RcPtr_CAF88 *)) D_001A5BA0)(a1, &tex) != 0) {
-            return ((s32 (*)(void *, RcPtr_CAF88)) func_000CB0D4)(((void *)this), tex);
+            return ((s32 (*)(void *, RcPtr_CAF88)) func_000CB0D4)(this, tex);
         }
         return 0;
     }
@@ -1329,7 +1329,7 @@ struct Obj_CB990 {
 };
 struct Dlg_CB990 { s32 Method(); };
 s32 Dlg_CB990::Method() {
-    Obj_CB990 *self = (Obj_CB990 *) ((void *)this);
+    Obj_CB990 *self = (Obj_CB990 *) this;
     s32 ret = 0;
     if (self->unk8C != 0 && self->unk80 != 0) {
         func_000C9B0C(self);
@@ -1386,7 +1386,7 @@ struct Obj_CBAD0 {
 };
 struct Dlg_CBAD0 { void Method(); };
 void Dlg_CBAD0::Method() {
-    Obj_CBAD0 *self = (Obj_CBAD0 *) ((void *)this);
+    Obj_CBAD0 *self = (Obj_CBAD0 *) this;
     if (self->unk80 == 0) return;
     if (self->unk84 != 0) {
         self->unk84->HideFade(self->unkEC->unk64, true, 0);

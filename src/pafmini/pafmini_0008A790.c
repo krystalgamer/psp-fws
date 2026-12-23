@@ -156,24 +156,24 @@ Mat4Ops * Mat4Ops::Mul(const Mat4Ops *x) {
 
 struct Mat_8B47C { void * Method(float f); };
 void * Mat_8B47C::Method(float f) {
-    float *p = (float *) ((void *)this);
+    float *p = (float *) this;
     func_000A4D30(p, f);
     func_000A4D30(p + 4, f);
     func_000A4D30(p + 8, f);
     func_000A4D30(p + 12, f);
-    return ((void *)this);
+    return this;
 }
 
 struct Mat_8B4D4 { void * Method(float f); };
 void * Mat_8B4D4::Method(float f) {
-    float *p = (float *) ((void *)this);
-    if (f == 0.0f) return ((void *)this);
+    float *p = (float *) this;
+    if (f == 0.0f) return this;
     f = 1.0f / f;
     func_000A4D30(p, f);
     func_000A4D30(p + 4, f);
     func_000A4D30(p + 8, f);
     func_000A4D30(p + 12, f);
-    return ((void *)this);
+    return this;
 }
 
 extern "C" vec4 func_0008B54C(const Mat4Ops &m, const float *v, float w) {
@@ -1276,7 +1276,7 @@ extern "C" s32 func_000AA6D0(void *, float, float, float, float);
 extern "C" void func_0008F974(void *);
 struct Surf_8EC24 { s32 Method(float f12, float f13, float f14, float f15); };
 s32 Surf_8EC24::Method(float f12, float f13, float f14, float f15) {
-    u8 *self = (u8 *) ((void *)this);
+    u8 *self = (u8 *) this;
     if (*(void **) (self + 0x58) == 0 && *(void **) (self + 0x60) == 0) {
         return 0x66;
     }
@@ -1713,7 +1713,7 @@ struct SemaLk_A9C14 {
 struct S_A9C14 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
 struct Surf_A9C14 { void Method(); };
 void Surf_A9C14::Method() {
-    S_A9C14 *self = (S_A9C14 *) ((void *)this);
+    S_A9C14 *self = (S_A9C14 *) this;
     if (self->f60 != 0) {
         SemaLk_A9C14 lk((s32 *) func_000AA6B8((u32) self->f60));
         func_000AB580(&D_000E20E8, self->f60, self->f40 * self->f48);
@@ -1759,7 +1759,7 @@ struct Surf8F974 {
 };
 struct Surf_8F974 { void Method(); };
 void Surf_8F974::Method() {
-    Surf8F974 *self = (Surf8F974 *) ((void *)this);
+    Surf8F974 *self = (Surf8F974 *) this;
     PafSemaLock lk(&D_0010FC40);
     LinkNode_FC30 *node = &self->node;
     self->node.a->b = node->b;
@@ -1997,7 +1997,7 @@ extern "C" void sceGuTexScale(float, float);
 extern "C" void sceGuTexImage(s32, s32, s32, s32, const void *);
 
 s32 Surf_AA6D0::Method(float ox, float oy, float sx, float sy) {
-    Surf_AA6D0 *self = (Surf_AA6D0 *) ((void *)this);
+    Surf_AA6D0 *self = (Surf_AA6D0 *) this;
     u8 *buf;
     if (self->buf60 != 0) {
         buf = self->buf60;
@@ -2205,7 +2205,7 @@ void Surf_AB080::Method(void *dst, void *src, int n) {
         sceDmacMemcpy(dst, src, n);
     } else {
         sce_paf_private_memcpy(dst, src, n);
-        sce_paf_private_printf("Surface::Copy: 0x%p alignment mismatch: dst:0x%p src:0x%p n:%d\n", ((void *)this), dst, src, n);
+        sce_paf_private_printf("Surface::Copy: 0x%p alignment mismatch: dst:0x%p src:0x%p n:%d\n", this, dst, src, n);
     }
 }
 #else
@@ -2402,7 +2402,7 @@ struct AllocAB580 {
 };
 struct Surf_AB580 { void Method(void *blk_, s32 sz_); };
 void Surf_AB580::Method(void *blk_, s32 sz_) {
-    AllocAB580 *self = (AllocAB580 *) ((void *)this);
+    AllocAB580 *self = (AllocAB580 *) this;
     FreeNodeAB580 *blk = (FreeNodeAB580 *) blk_;
     u32 sz = (u32) sz_;
     PafSemaLock lk(&self->sema);

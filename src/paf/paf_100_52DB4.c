@@ -274,9 +274,9 @@ s32 BmpDec_41C90::Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) 
         return 0;
     }
 #if FW_VERSION == 100
-    if (func_00041D40(((void *)this), (BmpDec_41D40 *)&obj, (void *)a4, (void *)a5, (ImgAttr_41D40 *)a6) == 0) {
+    if (func_00041D40(this, (BmpDec_41D40 *)&obj, (void *)a4, (void *)a5, (ImgAttr_41D40 *)a6) == 0) {
 #else
-    if (func_00041D40(((void *)this), &obj, a4, a5, a6) == 0) {
+    if (func_00041D40(this, &obj, a4, a5, a6) == 0) {
 #endif
         return 0;
     }
@@ -405,7 +405,7 @@ s32 BmpDec_41ED0::Method(void *surf, void *clut, Info_565E8 *info, void *buf, u3
     if (obj.err != 0) {
         return 0;
     }
-    if (func_000565E8(((void *)this), (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+    if (func_000565E8(this, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
         return 0;
     }
     return 1;
@@ -432,7 +432,7 @@ s32 BmpDec_41FE0::Method(void *surf, void *clut, Info_565E8 *info, Stream_41FE0 
     if (obj.err != 0) {
         return 0;
     }
-    if (func_000565E8(((void *)this), (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+    if (func_000565E8(this, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
         return 0;
     }
     return 1;
@@ -494,12 +494,12 @@ s32 BmpDec_565E8::Method(Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *inf
         if (!pal) {
             return 0;
         }
-        if (!func_00056708(((void *)this), p, pal, info->numColors)) {
+        if (!func_00056708(this, p, pal, info->numColors)) {
             return 0;
         }
     }
     void *dst = *(void **)func_000498D8((Unk_func_000498D8_0 *)surf, 0);
-    return func_000567D4(((void *)this), bmp, dst, info, a5, a6) != 0;
+    return func_000567D4(this, bmp, dst, info, a5, a6) != 0;
 }
 
 extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total);
@@ -531,22 +531,22 @@ s32 BmpDec_567D4::Method(Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s3
     u16 bpp = bmp->bpp;
     u32 comp = bmp->comp;
     if (bpp == 1 && comp == 0) {
-        return func_00056908(((void *)this), (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00056908(this, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 4 && comp == 0) {
-        return func_00056B7C(((void *)this), (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00056B7C(this, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 8 && comp == 0) {
-        return func_00056D04(((void *)this), bmp, dst, info, a4, a5);
+        return func_00056D04(this, bmp, dst, info, a4, a5);
     }
     if (bpp == 24 && comp == 0) {
-        return func_00056E58(((void *)this), (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00056E58(this, (Bmp_56908 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 16 && (comp == 0 || comp == 3)) {
-        return func_00057000(((void *)this), (Bmp_57000 *) bmp, (u8 *) dst, (Info_57000 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00057000(this, (Bmp_57000 *) bmp, (u8 *) dst, (Info_57000 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     if (bpp == 32 && (comp == 0 || comp == 3)) {
-        return func_00057358(((void *)this), (Bmp_57358 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
+        return func_00057358(this, (Bmp_57358 *) bmp, (u8 *) dst, (Size_56908 *) info, (s32 (*)(void *)) a4, (void *) a5);
     }
     return 0;
 }

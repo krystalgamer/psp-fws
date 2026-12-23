@@ -658,7 +658,7 @@ extern "C" s32 func_000C5184(void *, float, float, float, float);
 extern "C" void func_0011DFF8(void *);
 struct Surf_11D2A8 { s32 Method(float f12, float f13, float f14, float f15); };
 s32 Surf_11D2A8::Method(float f12, float f13, float f14, float f15) {
-    u8 *self = (u8 *) ((void *)this);
+    u8 *self = (u8 *) this;
     if (*(void **) (self + 0x58) == 0 && *(void **) (self + 0x60) == 0) {
         return 0x66;
     }
@@ -1104,7 +1104,7 @@ struct SemaLk_C46C8 {
 struct S_C46C8 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
 struct Surf_C46C8 { void Method(); };
 void Surf_C46C8::Method() {
-    S_C46C8 *self = (S_C46C8 *) ((void *)this);
+    S_C46C8 *self = (S_C46C8 *) this;
     if (self->f60 != 0) {
         SemaLk_C46C8 lk((s32 *) func_000C516C((u32) self->f60));
         func_000C6034((s32) &D_001A7DA8, (s32) self->f60, self->f40 * self->f48);
@@ -1176,7 +1176,7 @@ struct Surf11DFF8 {
 };
 struct Surf_11DFF8 { void Method(); };
 void Surf_11DFF8::Method() {
-    Surf11DFF8 *self = (Surf11DFF8 *) ((void *)this);
+    Surf11DFF8 *self = (Surf11DFF8 *) this;
     PafSemaLock lk(&D_0013BA30);
     LinkNode_BA20 *node = &self->node;
     self->node.a->b = node->b;

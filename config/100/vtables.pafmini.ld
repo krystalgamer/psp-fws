@@ -857,7 +857,7 @@ func_00077FD4 = _ZN9Obj_77DD012SetStyleBoolEih;
 /* w-neon320: PhListView / PhListStyle_100 1.00 methods */
 func_0005D2AC = _ZN10PhListView13HandleKeycodeEPh;
 func_00077374 = _ZN10PhListView14HandleFocusOutEPN3paf7PhEventE;
-func_000774F4 = _ZN10PhListView8SetFocusEPN3paf7PhEventEb;
+func_000774F4 = _ZN10PhListView10OnSetFocusEPN3paf7PhEventEb;
 func_000776C8 = _ZN10PhListView13UpdateVisibleEv;
 func_0005D81C = _ZN10PhListView8DrawThisEv;
 func_00077A78 = _ZN15PhListStyle_10012SetStyleBoolEiib;

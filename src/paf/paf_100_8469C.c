@@ -93,7 +93,7 @@ struct Obj_DDFC8 {
 
 struct Info_DDFC8 { s32 Method(s32 mode); };
 s32 Info_DDFC8::Method(s32 mode) {
-    Obj_DDFC8 *self = (Obj_DDFC8 *) ((void *)this);
+    Obj_DDFC8 *self = (Obj_DDFC8 *) this;
     if (self->unk330 == 0) return -1;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     switch (mode) {

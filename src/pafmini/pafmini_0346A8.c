@@ -2001,7 +2001,7 @@ struct Obj_3E294 {
 
 struct W_3E294 { s32 Method(void *arg1, void *arg2); };
 s32 W_3E294::Method(void *arg1, void *arg2) {
-    Obj_3E294 *self = (Obj_3E294 *) ((void *)this);
+    Obj_3E294 *self = (Obj_3E294 *) this;
     if (self->visible == 0) {
         return 1;
     }

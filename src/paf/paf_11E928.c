@@ -414,7 +414,7 @@ void Surf_C5B34::Method(void *dst, void *src, int n) {
         sceDmacMemcpy(dst, src, n);
     } else {
         sce_paf_private_memcpy(dst, src, n);
-        sce_paf_private_printf("Surface::Copy: 0x%p alignment mismatch: dst:0x%p src:0x%p n:%d\n", ((void *)this), dst, src, n);
+        sce_paf_private_printf("Surface::Copy: 0x%p alignment mismatch: dst:0x%p src:0x%p n:%d\n", this, dst, src, n);
     }
 }
 #else

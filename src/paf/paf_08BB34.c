@@ -23,8 +23,8 @@ static inline void setPrimTex_8C600(char *prim, void **tex) {
     ((void (*)(void *, void *)) func_0000C8BC)(prim + 0x64, *tex);
 }
 
-struct PhListStyle_100 {
-    u8 raw[0x33C];
+struct PhListStyle_100 : public paf::PhWidget {
+    u8 pad330[0xC];
     s32 numVis33C;
     u8 pad340[0x70];
     u8 prim0[0xC0];
@@ -84,7 +84,7 @@ s32 PhListStyle_100::SetStyleBool(s32 id, s32 a, bool b) {
     case 7: return func_00069234((s32) this->prim1, a, b);
     case 8: return func_00069234((s32) this->prim2, a, b);
     case 9: return func_00069234((s32) this->prim3, a, b);
-    default: return ((paf::PhWidget *) this)->paf::PhWidget::SetStyle(id, a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
 
@@ -129,7 +129,7 @@ s32 PhListStyle_100::SetStyleInt(s32 id, s32 a, s32 b) {
     case 7: return ((s32 (*)(u8 *, s32, s32)) func_00069170)(this->prim1, a, b);
     case 8: return ((s32 (*)(u8 *, s32, s32)) func_00069170)(this->prim2, a, b);
     case 9: return ((s32 (*)(u8 *, s32, s32)) func_00069170)(this->prim3, a, b);
-    default: return ((paf::PhWidget *) this)->paf::PhWidget::SetStyle(id, a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
 
@@ -174,7 +174,7 @@ s32 PhListStyle_100::SetStyleFloat(s32 id, s32 a, float b) {
     case 7: return ((s32 (*)(u8 *, s32, float)) func_00069280)(this->prim1, a, b);
     case 8: return ((s32 (*)(u8 *, s32, float)) func_00069280)(this->prim2, a, b);
     case 9: return ((s32 (*)(u8 *, s32, float)) func_00069280)(this->prim3, a, b);
-    default: return ((paf::PhWidget *) this)->paf::PhWidget::SetStyle(id, a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
 
@@ -219,7 +219,7 @@ s32 PhListStyle_100::SetStyleVec4(s32 id, s32 a, const vec4 &b) {
     case 7: return ((paf::PhSPrim *) this->prim1)->SetStyle(a, b);
     case 8: return ((paf::PhSPrim *) this->prim2)->SetStyle(a, b);
     case 9: return ((paf::PhSPrim *) this->prim3)->SetStyle(a, b);
-    default: return ((paf::PhWidget *) this)->paf::PhWidget::SetStyle(id, a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
 
@@ -266,7 +266,7 @@ s32 PhListStyle_100::SetTexture(paf::SurfaceRCPtr<paf::Surface> &tex, s32 id) {
     case 7: setPrimTex_8C600((char *) this->prim1, (void **) &tex); return 0;
     case 8: setPrimTex_8C600((char *) this->prim2, (void **) &tex); return 0;
     case 9: setPrimTex_8C600((char *) this->prim3, (void **) &tex); return 0;
-    default: return ((paf::PhWidget *) this)->paf::PhWidget::SetTexture(tex, id);
+    default: return paf::PhWidget::SetTexture(tex, id);
     }
 }
 

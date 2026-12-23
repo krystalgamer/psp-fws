@@ -3167,7 +3167,7 @@ struct Obj_814CC {
 
 struct Appear_814CC { void Method(int which); };
 void Appear_814CC::Method(int which) {
-    Obj_814CC *self = (Obj_814CC *) ((void *)this);
+    Obj_814CC *self = (Obj_814CC *) this;
     switch (which) {
     case 4:
         if (self->unk280 != 0) {

@@ -357,7 +357,7 @@ static inline void SetExt_1A404(void *p, Dim_1A404 d) {
 
 struct Dec_1A404 { int Method(Img_1A404 *a1, Rect_1A404 *a2, Rect_1A404 *a3, Img_1A404 *t0, void *t1, void *t2); };
 int Dec_1A404::Method(Img_1A404 *a1, Rect_1A404 *a2, Rect_1A404 *a3, Img_1A404 *t0, void *t1, void *t2) {
-    if (!func_00013C80(((void *)this), (const Img_13C80 *)a1, (const Rect_13C80 *)a2, (const Rect_13C80 *)a3, (Img_13C80 *)t0)) {
+    if (!func_00013C80(this, (const Img_13C80 *)a1, (const Rect_13C80 *)a2, (const Rect_13C80 *)a3, (Img_13C80 *)t0)) {
         return 0;
     }
     if (a1->f3C != 2 || a1->GetExt() == a1->GetRect().size) {

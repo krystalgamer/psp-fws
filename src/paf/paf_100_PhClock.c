@@ -322,10 +322,7 @@ struct Child_841B0 {
         ((void (*)(void *, const vec4 &))vt[0x50 / 4])(this, v);
     }
 };
-struct Obj_841B0 {
-    u8 pad00[0x210];
-    vec4 v210;
-    u8 pad220[0x110];
+struct Obj_841B0 : public paf::PhWidget {
     s32 f330;
     s32 focusIdx334;
     u8 pad338[0x20];
@@ -348,7 +345,7 @@ struct Obj_841B0 {
     s32 SyncSpins();
 };
 void Obj_841B0::SetColor(const vec4 &v) {
-    this->v210 = clamp4(v, 0.0f, 1.0f);
+    *(vec4 *)&this->unk208[8] = clamp4(v, 0.0f, 1.0f);
     if (this->f330 != 0) {
         for (int i = 0; i < 4; i++) {
             this->a3CC[i]->setColor(v);
@@ -375,7 +372,7 @@ s32 Obj_841B0::HandleFocusSwitch(paf::PhEvent *e) {
     if (this->focusIdx334 != 5 && this->mode358 == 1) return 0;
     if (this->focusIdx334 != 6 && this->mode358 == 2) return 0;
 call:
-    r = ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    r = paf::PhWidget::HandleFocusSwitchEvent(e);
     return r;
 }
 #else

@@ -850,7 +850,7 @@ struct Sub_FDA0C { u8 pad[0x64]; s32 unk64; };
 struct Obj_FDA0C { u8 pad[0x20]; Sub_FDA0C *unk20; Sub_FDA0C *unk24; };
 struct Appear_FDA0C { s32 Method(void *out, s32 idx); };
 s32 Appear_FDA0C::Method(void *out, s32 idx) {
-    Obj_FDA0C *self = (Obj_FDA0C *) ((void *)this);
+    Obj_FDA0C *self = (Obj_FDA0C *) this;
     if (idx == 0) goto def;
     if (idx == 2) {
         Sub_FDA0C *p = self->unk20;
