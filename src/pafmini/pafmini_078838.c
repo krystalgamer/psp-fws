@@ -232,6 +232,9 @@ struct PhList_78D54 {
     Widget_78D54 *scroll;
     RowsVec_78D54 rows;
     s32 SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols);
+    void UpdateScrollPos();
+    void UpdatePrimLayout();
+    void UpdateArrows();
 };
 
 struct Vec_79FE0;
@@ -310,9 +313,9 @@ s32 PhList_78D54::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
             this->rows[r][c]->Hide();
         }
     }
-    func_00060BA0((PhListLayout_60BA0 *)this);
-    func_00060D24((PhList_60D24 *)this);
-    func_00079EC8((PhListLayout_79EC8 *)this);
+    this->UpdateScrollPos();
+    this->UpdatePrimLayout();
+    this->UpdateArrows();
     return 0;
 }
 #else
@@ -483,6 +486,8 @@ struct PhListLayout_794FC : public paf::PhWidget {
     u8 pad358[0x6B4 - 0x358];
     void *scroll;
     s32 GetItem(s32 idx);
+    void UpdateScrollPos();
+    void UpdateArrows();
 };
 
 s32 PhListLayout_794FC::GetItem(s32 idx) {
@@ -495,8 +500,8 @@ s32 PhListLayout_794FC::GetItem(s32 idx) {
     this->topIdx = idx;
     KillTimerCB(0x100000A);
     this->scrollPos = (float)idx;
-    func_00060BA0((PhListLayout_60BA0 *)this);
-    func_00079EC8((PhListLayout_79EC8 *)this);
+    this->UpdateScrollPos();
+    this->UpdateArrows();
     if (this->scroll != 0) {
         func_0007F134((u8 *)this->scroll, this->scrollPos);
     }
@@ -528,6 +533,7 @@ struct PhListLayout_600A4 {
     u8 pad360[0x6B4 - 0x360];
     void *scroll;
     s32 GetItem(s32 idx);
+    void UpdateArrows();
 };
 
 s32 PhListLayout_600A4::GetItem(s32 idx) {
@@ -541,7 +547,7 @@ s32 PhListLayout_600A4::GetItem(s32 idx) {
     this->animStart = this->scrollPos;
     this->animEnd = (float)idx;
     ((void (*)(void *, int, int, void *, int, float, float))scePaf_DDA68BE8)(this, 0x100000A, 0, (void *)func_000610A4, 0, 200.0f, 0.0f);
-    func_00079EC8((PhListLayout_79EC8 *)this);
+    this->UpdateArrows();
     if (this->scroll != 0) {
         func_000679A4(this->scroll, this->animEnd, 200.0f, 0);
     }
@@ -919,6 +925,7 @@ struct Lst_610A4 : public paf::PhWidget {
     float scrollStart;
     float scrollTarget;
     void Method(float *p);
+    void UpdateScrollPos();
 };
 void Lst_610A4::Method(float *p) {
     float t = p[4];
@@ -930,7 +937,7 @@ void Lst_610A4::Method(float *p) {
         v = scrollTarget;
     }
     scrollPos = v;
-    func_00060BA0((PhListLayout_60BA0 *) this);
+    this->UpdateScrollPos();
 }
 
 #if FW_VERSION == 100
