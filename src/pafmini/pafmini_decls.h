@@ -2657,14 +2657,35 @@ struct PafJpegDecObj {
     struct PafJpegState *stateDB4;
 };
 
+struct PafMallocChunk {
+    u32 prev_size;
+    u32 size;
+    struct PafMallocChunk *fd;
+    struct PafMallocChunk *bk;
+};
+
 struct PafMallocState {
-    u8 pad0[0x354];
+    u32 pad00;
+    u32 max_fast;
+    struct PafMallocChunk *fastbins[10];
+    struct PafMallocChunk *top;
+    struct PafMallocChunk *last_remainder;
+    struct PafMallocChunk *bins[192];
+    u32 binmap[3];
+    u32 pad344;
+    u32 trim_threshold;
+    u32 top_pad;
+    u32 mmap_threshold;
     u32 hblks;
-    u8 pad358[0x10];
-    u32 hblkhd;
-    u32 arena;
-    u8 pad370[0x8];
-    u32 usmblks;
+    u32 n_mmaps_max;
+    u32 max_n_mmaps;
+    u32 pagesize;
+    u32 flags;
+    u32 mmapped_mem;
+    u32 sbrked_mem;
+    u32 max_sbrked_mem;
+    u32 pad374;
+    u32 max_total_mem;
 };
 
 struct PafStreamFlags {
@@ -5887,7 +5908,7 @@ extern M2C_UNK D_000E6030;
 extern M2C_UNK D_000E6034;
 extern s32 D_000E6038;
 extern s32 D_000E603C;
-extern s32 D_000E6040;
+extern struct PafMallocState *D_000E6040;
 extern s32 D_000E6044;
 extern s32 D_000E6048;
 extern M2C_UNK D_000E984C;
@@ -9083,7 +9104,7 @@ s32 func_000BD378(s32);
 #endif
 s32 func_000BD488(s32, s32, s32);
 #if FW_VERSION == 100
-s32 func_000BD65C(s32, s32);
+s32 func_000BD65C(s32, void *);
 #endif
 void func_000BD654(s8 *arg0);
 s32 func_000BD7E4(s32 arg0);
@@ -9098,12 +9119,12 @@ void func_000BE084(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE094(void *arg0, s32 arg1);
 s32 func_000BE0C8(s32, s32, s32, s32);
 #if FW_VERSION == 100
-void func_000BE184(s32);
+void func_000BE184(struct PafMallocState *);
 #else
-s32 func_000BE184(s32);
+s32 func_000BE184(struct PafMallocState *);
 #endif
 void func_000BE764(s32 arg0, s32 arg1, s32 arg2);
-s32 func_000BE784(s32, s32 *, s32, s32);
+s32 func_000BE784(s32, u32 *, s32, s32);
 s32 func_000BEA5C(void);
 s32 func_000BF6A0(u8 *arg0, s16 arg1);
 void func_000BF800(s32 arg0);
