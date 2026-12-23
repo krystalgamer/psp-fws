@@ -3,6 +3,21 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "k1.h"
+
+#define HW(addr) (*(volatile s32 *)(addr))
+
+/* 1.00 shifts $k1 in a noreorder block: as never moves it into a delay slot */
+static inline u32 pspShiftK1(void) {
+    u32 oldK1;
+
+    __asm__ __volatile__(".set noreorder\n\tmove %0, $27\n\tsrl $27, $27, 16\n\t.set reorder" : "=r"(oldK1));
+    return oldK1;
+}
+
+static inline void pspSync(void) {
+    __asm__ __volatile__("sync");
+}
 
 typedef struct {
     u32 src;

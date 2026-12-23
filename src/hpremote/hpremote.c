@@ -227,7 +227,251 @@ INCLUDE_ASM("nonmatchings/hpremote", func_0000030C);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/hpremote", func_0000070C);
 #else
+#if FW_VERSION == 100
+s32 func_00000484(SceSize args, void *argp) {
+    u8 pkt[0x40];
+    u8 buf[0x40];
+    u32 bits;
+    s32 timeout;
+    u32 mask;
+    s32 ret;
+    s32 cmd;
+    s32 pktType;
+    s32 count;
+    u32 key;
+    u32 changed;
+    volatile u32 *hw;
+
+    sceSysregUartIoDisable(4);
+    sceSysconCtrlHRPower(0);
+    if (sceSysconGetHPConnect() != 0) {
+        D_00002080.state = 4;
+        D_00002080.retry = 1;
+        mask = 0;
+        timeout = 1000000;
+    } else {
+        D_00002080.state = 2;
+        mask = 1;
+        timeout = -1;
+    }
+    for (;;) {
+        bits = 0;
+        if (timeout == 0) {
+            sceKernelPollEventFlag(D_00002080.evf, 0x80000008, 1, &bits);
+        } else if (timeout < 0) {
+            sceKernelWaitEventFlag(D_00002080.evf, mask | 0x80000008, 1, &bits, NULL);
+        } else {
+            sceKernelWaitEventFlag(D_00002080.evf, mask | 0x80000008, 1, &bits, &timeout);
+        }
+        if (bits & 8) {
+            if (sceSysconGetHPConnect() != 0) {
+                D_00002080.state = 3;
+            } else {
+                D_00002080.state = 2;
+                sceKernelClearEventFlag(D_00002080.evf, ~8);
+            }
+        } else if (D_00002080.state >= 3 && (bits & 2)) {
+            D_00002080.state = 0;
+        } else if (D_00002080.state >= 7 && sceSysconGetHRPowerStatus() == 0) {
+            D_00002080.state = 0;
+        }
+        if ((s32)bits < 0) {
+            break;
+        }
+        timeout = 0;
+        switch (D_00002080.state) {
+        case 0:
+            func_00000AE4();
+            sceSysregUartIoDisable(4);
+            sceSysconCtrlHRPower(0);
+            D_00002080.state = 1;
+            mask = 2;
+            break;
+        case 1:
+            if (bits & 2) {
+                D_00002080.state = 2;
+                mask = 1;
+                timeout = -1;
+            } else {
+                mask = 2;
+                timeout = -1;
+            }
+            break;
+        case 2:
+            if (bits & 1) {
+                D_00002080.state = 4;
+                D_00002080.retry = 1;
+            } else {
+                mask = 1;
+                timeout = -1;
+            }
+            break;
+        case 3:
+            sceKernelClearEventFlag(D_00002080.evf, ~8);
+            func_00000AE4();
+            sceSysregUartIoDisable(4);
+            sceSysconCtrlHRPower(0);
+            D_00002080.state = 4;
+            mask = 0;
+            timeout = 1000000;
+            break;
+        case 4:
+            ret = sceSysconCtrlHRPower(1);
+            if (ret == 0x80250083) {
+                mask = 0;
+                timeout = 1000000;
+            } else {
+                D_00002080.state = 5;
+                mask = 4;
+                timeout = 2000000;
+            }
+            break;
+        case 5:
+            if (bits & 4) {
+                s32 intr;
+
+                D_00002080.state = 6;
+                mask = 0x112;
+                D_00002080.txSeq = 1;
+                D_00002080.unk1A5 = 0;
+                intr = sceKernelCpuSuspendIntr();
+                HP->rxHead = 0;
+                HP->rxTail = 0;
+                HP->rxCount = 0;
+                HP->txHead = 0;
+                HP->txTail = 0;
+                HP->txCount = 0;
+                hw = (volatile u32 *)0xBE500000;
+                while (!(hw[6] & 0x10)) {
+                    hw[0];
+                }
+                hw[1] = 0;
+                sceKernelClearEventFlag(D_00002080.evf, ~0x10);
+                sceKernelCpuResumeIntr(intr);
+                sceSysregUartIoEnable(4);
+            } else {
+                D_00002080.state = 3;
+            }
+            break;
+        case 6:
+            ret = func_00001658(pkt, sizeof(pkt), 1);
+            if (ret < 0) {
+                D_00002080.connectPending = 1;
+                D_00002080.connect[1] = 0;
+                D_00002080.connect[2] = 0;
+                if (D_00002080.retry != 0) {
+                    D_00002080.retry--;
+                    D_00002080.state = 3;
+                } else {
+                    D_00002080.state = 0;
+                }
+                break;
+            }
+            pktType = pkt[1] & 0xFE;
+            if (pktType == 0x80) {
+                D_00002080.model[0] = pkt[2];
+                D_00002080.model[1] = pkt[3];
+                D_00002080.model[2] = pkt[4];
+            } else if (pktType == 0x82) {
+                if (D_00002080.model[1] >= 1 && D_00002080.model[1] <= 3) {
+                    D_00002080.unk1B8[0] = pkt[2];
+                    D_00002080.unk1B8[1] = pkt[3];
+                    D_00002080.unk1B8[2] = pkt[4];
+                }
+                D_00002080.state = 8;
+            } else {
+                Kprintf("Unknown packet: 0x%02X\n", pktType);
+            }
+            break;
+        case 7:
+            break;
+        case 8:
+            ret = func_00001418(D_00001F50, 2);
+            if (ret < 0) {
+                D_00002080.state = 3;
+            } else {
+                D_00002080.state = 9;
+                D_00002080.retry = 1;
+                D_00002080.connect[1] = D_00002080.connectPending = 1;
+            }
+            break;
+        case 9: {
+            s32 intr;
+
+            intr = sceKernelCpuSuspendIntr();
+            func_0000030C();
+            count = HP->rxCount;
+            sceKernelCpuResumeIntr(intr);
+            if (count != 0) {
+                D_00002080.state = 10;
+            } else {
+                ret = func_00001418(D_00001F54, 2);
+                if (ret == -1) {
+                    D_00002080.state = 10;
+                } else if (ret < 0) {
+                    D_00002080.state = 3;
+                } else {
+                    mask = 0x112;
+                    timeout = 1000000;
+                }
+            }
+            break;
+        }
+        case 10:
+            ret = func_00001658(buf, sizeof(buf), 0);
+            if (ret == -1) {
+                D_00002080.state = 9;
+                break;
+            }
+            if (ret == -2) {
+                D_00002080.state = 3;
+                break;
+            }
+            cmd = buf[1] & 0xFE;
+            if (cmd == 0x80 || cmd == 0x82) {
+                D_00002080.state = 6;
+                D_00002080.txSeq = 1;
+                D_00002080.unk1A5 = 0;
+                break;
+            }
+            if (cmd == 0x84) {
+                s32 intr;
+
+                intr = sceKernelCpuSuspendIntr();
+                key = (buf[3] << 8) | buf[2];
+                changed = D_00002080.key ^ key;
+                D_00002080.latch[2] |= key;
+                D_00002080.latch[3] |= ~key;
+                D_00002080.latch[0] |= changed & key;
+                D_00002080.latch[1] |= changed & ~key;
+                D_00002080.key = key;
+                D_00002080.latchCount++;
+                sceKernelCpuResumeIntr(intr);
+                if (changed & 0x300) {
+                    D_00002080.connectPending = 1;
+                    D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
+                    D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+                }
+                if (changed & D_00002080.idleCancelKey) {
+                    if (sceSysconGetHoldSwitch() == 0) {
+                        sceKernelPowerTick(1);
+                    }
+                }
+                func_00000B40();
+            }
+            D_00002080.state = 9;
+            break;
+        }
+    }
+    sceSysregUartIoDisable(4);
+    if (sceSysconGetHRPowerStatus() == 1) {
+        sceSysconCtrlHRPower(0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -837,7 +1081,7 @@ s32 func_00001418(u8 *data, s32 len) {
     s32 retry;
 
     buf[0] = 0xFD;
-    buf[1] = (data[0] & 0xFE) | D_00002080.pad1A4[0];
+    buf[1] = (data[0] & 0xFE) | D_00002080.txSeq;
     sum = buf[1];
     pos = 2;
     for (i = 1; i < len; i++) {
@@ -889,7 +1133,7 @@ s32 func_00001418(u8 *data, s32 len) {
             func_0000030C();
             sceKernelCpuResumeIntr(txIntr);
             c = func_000019D0(40000);
-            if (c >= 0 && ((c ^ (s8)D_00002080.pad1A4[0]) ^ 0xFA) == 0) {
+            if (c >= 0 && ((c ^ (s8)D_00002080.txSeq) ^ 0xFA) == 0) {
                 break;
             }
         }
@@ -898,7 +1142,7 @@ s32 func_00001418(u8 *data, s32 len) {
     if (retry >= 10) {
         return -2;
     }
-    D_00002080.pad1A4[0] ^= 1;
+    D_00002080.txSeq ^= 1;
     return 0;
 }
 #else

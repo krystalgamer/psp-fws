@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/150/.splat_cache.audio
   symbol_addrs_path:
     - config/150/symbol_addrs.audio.txt
+    - config/150/func_starts.audio.txt
     - tmp/build/150/prx_syms.audio.txt
   reloc_addrs_path: [tmp/build/150/reloc_addrs.audio.txt]
   asset_path: tmp/assets/150/audio
@@ -53,6 +54,9 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, audio]
+      - [0x5AC, c, audio_channel]
+      - [0x1B98, c, audio_src]
+      - [0x21F8, c, audio_input]
       - { start: 0x2BF4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2D84, type: prxpad, order: .text }
       - { start: 0x2D90, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -64,7 +68,7 @@ segments:
       - { start: 0x2E84, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x2EB8, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x3158, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x3220, .rodata, audio]
+      - [0x3220, .rodata, audio_channel]
       - { start: 0x3270, type: prxpad, order: .rodata }
   - name: audio_seg1
     type: code
