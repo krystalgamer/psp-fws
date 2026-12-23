@@ -154,7 +154,7 @@ extern M2C_UNK func_00000334;
 
 s32 func_00000294();
 s32 func_000003D4();
-s32 func_00000804(s32, s32, s32);
+s32 func_00000804(s32 buttons, u8 lx, u8 ly);
 s32 func_000011E4(void);
 s32 func_000011F0(void);
 s32 func_000011FC(void);

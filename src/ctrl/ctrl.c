@@ -254,7 +254,109 @@ INCLUDE_ASM("nonmatchings/ctrl", func_000003B0);
 INCLUDE_ASM("nonmatchings/ctrl", func_00000470);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00000804(s32 buttons, u8 lx, u8 ly) {
+    u32 time;
+    SceCtrlData *uData;
+    SceCtrlData *kData;
+    s32 uWrite, kWrite;
+    u32 curButtons;
+    u32 prevButtons;
+    u32 kernelChanged, userChanged;
+    u32 supported;
+    s32 i;
+
+    time = sceKernelGetSystemTimeLow();
+    uWrite = D_00001D70.userBuf.writeIdx;
+    kWrite = D_00001D70.kernelBuf.writeIdx;
+    uData = &D_00001D70.userBuf.samples[uWrite];
+    kData = &D_00001D70.kernelBuf.samples[kWrite];
+    D_00001D70.userBuf.writeIdx = (uWrite + 1) % 64;
+    if (D_00001D70.userBuf.writeIdx == D_00001D70.userBuf.readIdx) {
+        D_00001D70.userBuf.readIdx = (D_00001D70.userBuf.readIdx + 1) % 64;
+    }
+    D_00001D70.kernelBuf.writeIdx = (kWrite + 1) % 64;
+    if (D_00001D70.kernelBuf.writeIdx == D_00001D70.kernelBuf.readIdx) {
+        D_00001D70.kernelBuf.readIdx = (D_00001D70.kernelBuf.readIdx + 1) % 64;
+    }
+
+    D_00001D70.unk14 &= ~1;
+
+    uData->TimeStamp = time;
+    uData->Lx = lx;
+    uData->Ly = ly;
+    kData->TimeStamp = time;
+    kData->Lx = lx;
+    kData->Ly = ly;
+    memset(uData->Rsrv, 0, 6);
+    memset(kData->Rsrv, 0, 6);
+
+    curButtons = buttons;
+    if (curButtons & 0x20000) {
+        curButtons &= 0x30E0000;
+    }
+    kData->Buttons = curButtons;
+    prevButtons = D_00001D70.prevKernelButtons;
+    D_00001D70.prevKernelButtons = curButtons;
+    kernelChanged = prevButtons ^ curButtons;
+    D_00001D70.kernelLatch.press |= curButtons;
+    D_00001D70.kernelLatch.release |= ~curButtons;
+    D_00001D70.kernelLatch.make |= kernelChanged & curButtons;
+    D_00001D70.kernelLatch.brk |= kernelChanged & ~curButtons;
+    D_00001D70.kernelLatch.count++;
+
+    curButtons = buttons & D_00001D70.maskSupportButtons;
+    if (curButtons & 0x20000) {
+        curButtons &= 0x30000;
+    }
+    supported = curButtons;
+    for (i = 15; i >= 0; i--) {
+        SceCtrlRapidFire *rf = &D_00001D70.rapidFire[i];
+        if (rf->uiMask != 0) {
+            if ((supported & rf->uiMask) == rf->uiTrigger) {
+                s32 state = rf->eventData >> 6;
+                s32 count = rf->eventData & 0x3F;
+
+                count = (count - 1) & 0xFF;
+                if (state == 0) {
+                    count = rf->times[2];
+                    state = 2;
+                } else {
+                    if (state == 2) {
+                        curButtons |= rf->uiTarget;
+                    } else {
+                        curButtons &= ~rf->uiTarget;
+                    }
+                    if (count == 0) {
+                        state ^= 1;
+                        count = rf->times[state & 1];
+                    }
+                }
+                rf->eventData = (state << 6) | count;
+            } else {
+                rf->eventData = 0;
+            }
+        }
+    }
+
+    curButtons = (curButtons & D_00001D70.maskSupportButtons) | D_00001D70.maskApplyButtons;
+    if (curButtons & 0x20000) {
+        curButtons &= 0x30000;
+    }
+    uData->Buttons = curButtons;
+    prevButtons = D_00001D70.prevUserButtons;
+    D_00001D70.prevUserButtons = curButtons;
+    userChanged = prevButtons ^ curButtons;
+    D_00001D70.userLatch.press |= curButtons;
+    D_00001D70.userLatch.release |= ~curButtons;
+    D_00001D70.userLatch.make |= userChanged & curButtons;
+    D_00001D70.userLatch.brk |= userChanged & ~curButtons;
+    D_00001D70.userLatch.count++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_00000804);
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSamplingMode);
