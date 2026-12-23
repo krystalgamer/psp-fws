@@ -73,7 +73,7 @@ typedef struct {
     u16 unkA;
     u8 unkC[0x10 - 0xC];
     volatile u16 unk10;     /* 0x10: icon ucode parameter (sector count) */
-    u16 unk12;
+    volatile u16 unk12;     /* 0x12: icon ucode parameter (block count) */
     volatile u16 unk14;     /* 0x14: icon ucode parameter (block) */
     volatile u16 unk16;     /* 0x16: icon ucode parameter (page) */
     volatile u16 unk18;     /* 0x18: icon ucode parameter (extra data) */
@@ -184,8 +184,8 @@ typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;               /* must be 1 */
-    s32 unkC;
-    s32 unk10;
+    u8 *buf;                /* 0x0C */
+    u8 *extra;              /* 0x10: 4 bytes per page */
     s32 unk14;              /* >= 0x200 */
     s32 unk18;
     s32 result;             /* 0x1C: written back */
@@ -363,7 +363,9 @@ extern const u16 D_0000931C[];
 extern const u16 D_00009398[];
 extern const u16 D_00009414[];
 extern const u16 D_00009588[];
+extern const u16 D_0000962C[];
 extern const u16 D_00009758[];
+extern const u16 D_000097E8[];
 extern SceMSstorOps D_00009850;
 extern SceMSstorOps D_0000986C;
 #if FW_VERSION < 201
@@ -464,13 +466,13 @@ void func_00001B88(s32 *arg0, s32 arg1, s32 arg2);
 void func_00001BBC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0000263C(SceMSstorDev *dev, u32 block);
 s32 func_000026A8(SceMSstorDev *dev);
-s32 func_0000299C(SceMSstorDev *dev, s32 block, void *arg2);
+s32 func_0000299C(SceMSstorDev *dev, s32 block);
 u32 func_00003130(SceMSstorDev *dev);
 s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg);
 u32 func_00003298(SceMSstorDev *dev);
 s32 func_000034CC(MsstorDev *arg0, s32 arg1, s32 * arg2);
 s32 func_0000366C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra);
-s32 func_00003BD4(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3);
+s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra);
 s32 func_00003C2C(SceMSstorDev *dev);
 s32 func_00003C4C(SceMSstorDev *dev);
 s32 func_00003E20(SceMSstorDev *dev);
@@ -543,8 +545,8 @@ s32 func_00007B38(SceMSstorDev *dev, s32 lba, s32 count, void *buf);
 s32 func_00007CF0(s32);
 s32 func_00007D38(SceMSstorDev *dev, s32 lba, s32 count, void *buf);
 s32 func_00007D38_v102(s32);
-s32 func_000086F4(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s32 func_00008A54(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 func_000086F4(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, u8 *extra);
+s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, u8 *extra);
 s32 memcmp(const void *a, const void *b, SceSize n);
 void *memcpy(void *dst, const void *src, SceSize n);
 s32 module_reboot_before(void);
@@ -599,8 +601,8 @@ s32 sceMScmSetHCTransferMode(SceMScmHC *hc, s32 a, s32 b, s32 c);
 s32 sceMScmSetPullDownReg(s32 slot, s32 on);
 s32 sceMScmSetPullDownRegByDesc(SceMScmHC *hc, s32 on);
 s32 sceMScmSetSlotPower(SceMScmHC *hc, s32 on);
-s32 sceMScmStartReadDataDMA(SceMScmHC *hc, s32 a1, s32 a2, void *buf, s32 size, s32 a5, s32 a6, u32 timeout);
-s32 sceMScmStartWriteDataDMA(SceMScmHC *hc, s32 a1, s32 a2, void *buf, s32 size, s32 a5, s32 a6, u32 timeout);
+s32 sceMScmStartReadDataDMA(SceMScmHC *hc, void *extra, s32 extraSize, void *buf, s32 size, s32 a5, s32 a6, u32 timeout);
+s32 sceMScmStartWriteDataDMA(SceMScmHC *hc, void *extra, s32 extraSize, void *buf, s32 size, s32 a5, s32 a6, u32 timeout);
 s32 sceMScmTPCExSetCmd(SceMScmHC *hc, u8 cmd, s8 *arg, u8 *intr, s32 timeout);
 s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout);
 s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout);
