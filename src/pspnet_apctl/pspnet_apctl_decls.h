@@ -584,7 +584,7 @@ struct Unk_D_00013F20 {
     s32 sock;                   /* 0x0 */
     SceUID sema;                /* 0x4 */
     SceUID thid;                /* 0x8 */
-    void *cb;                   /* 0xC */
+    void (*cb)(s32 event, s32 error); /* 0xC */
     SceNetApctlIpParam param;   /* 0x10 */
 };
 
@@ -1163,7 +1163,8 @@ s32 sceNetApctl_lib_C519EDCD(s32 arg0);
 M2C_UNK sceNetBpfClose();
 s32 sceNetBpfRead();
 M2C_UNK sceNetConfigAddMRoute(SceNetInAddrPacked *);
-s32 sceNetConfigDelIfaddr(s32);
+s32 sceNetConfigDelIfaddr(const void *ifname);
+s32 sceNetConfigDownInterface();
 s32 sceNetConfigFlushRoute();
 s32 sceNetConfigSetDNS(SceNetInAddrPacked *, SceNetInAddrPacked *);
 M2C_UNK sceNetConfigSetDefaultRoute(SceNetInAddrPacked *);

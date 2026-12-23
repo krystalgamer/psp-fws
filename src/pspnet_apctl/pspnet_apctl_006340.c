@@ -1400,7 +1400,126 @@ err_init:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 #endif
 
+#if FW_VERSION == 100
+/* the PPPoE client thread: brings the link up, polls it and reports events (1 up, 2 down, 3 error) */
+s32 func_00006D34(SceSize args, void *argp) {
+    s32 ret = 0;
+    SceNetInAddrPacked addr;
+    SceNetInAddrPacked broadaddr;
+    SceNetInAddrPacked hisaddr;
+    struct {
+        char ifname[16];
+        s32 phase;
+    } status;
+    struct {
+        char ifname[16];
+        s32 flags;
+        u32 myaddr;
+        u32 hisaddr;
+        u32 dns[2];
+    } ipcp;
+    SceNetInAddrPacked primdns;
+    SceNetInAddrPacked secdns;
+
+    addr.s_addr = __builtin_allegrex_wsbw(0);
+    broadaddr.s_addr = __builtin_allegrex_wsbw(1);
+    ret = sceNetConfigSetIfaddr(D_00010DA4, &addr, &broadaddr, NULL);
+    if (ret < 0)
+        goto error;
+    __builtin_memset(&status, 0, sizeof(status));
+    strncpy(status.ifname, D_00010DA4, 16);
+    __builtin_memset(&ipcp, 0, sizeof(ipcp));
+    strncpy(ipcp.ifname, D_00010DA4, 16);
+    for (;;) {
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC014697B, &status) < 0) {
+            ret = 0x80410380;
+            goto error;
+        }
+        if (status.phase == 0) {
+            ret = func_000070FC();
+            goto error;
+        }
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC0246978, &ipcp) < 0) {
+            ret = 0x80410380;
+            goto error;
+        }
+        ret = sceKernelPollSema(D_00013F20->sema, 1);
+        if (ret == 0)
+            goto down;
+        if (ret != 0x800201AD)
+            goto error;
+        if (ipcp.flags & 0x10)
+            break;
+        sceKernelDelayThread(1000000);
+    }
+up:
+    addr.s_addr = __builtin_allegrex_wsbw(ipcp.myaddr);
+    hisaddr.s_addr = __builtin_allegrex_wsbw(ipcp.hisaddr);
+    ret = sceNetConfigSetIfaddr(D_00010DA4, &addr, &hisaddr, NULL);
+    if (ret < 0)
+        goto error;
+    ret = sceNetConfigSetDefaultRoute(&hisaddr);
+    if (ret < 0)
+        goto error;
+    primdns.s_addr = 0;
+    secdns.s_addr = 0;
+    if (D_00013F20->param.manualDns != 0) {
+        sceNetInetInetAton(D_00013F20->param.primaryDns, &primdns);
+        if (primdns.s_addr != 0) {
+            sceNetInetInetAton(D_00013F20->param.secondaryDns, &secdns);
+            if (secdns.s_addr == 0 && (ipcp.flags & 4))
+                secdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[0]);
+        }
+    } else {
+        if (ipcp.flags & 4)
+            primdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[0]);
+        else
+            primdns.s_addr = 0;
+        if (ipcp.flags & 8) {
+            if (primdns.s_addr == 0)
+                primdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[1]);
+            else
+                secdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[1]);
+        } else {
+            secdns.s_addr = 0;
+        }
+    }
+    ret = sceNetConfigSetDNS(&primdns, &secdns);
+    if (ret < 0)
+        goto error;
+    if (D_00013F20->cb != NULL)
+        D_00013F20->cb(1, 0);
+    for (;;) {
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC014697B, &status) < 0) {
+            ret = 0x80410380;
+            goto error;
+        }
+        if (status.phase == 0) {
+            ret = func_000070FC();
+            goto error;
+        }
+        ret = sceKernelPollSema(D_00013F20->sema, 1);
+        if (ret == 0)
+            goto down;
+        if (ret != 0x800201AD)
+            goto error;
+        sceKernelDelayThread(1000000);
+    }
+error:
+    if (D_00013F20->cb != NULL)
+        D_00013F20->cb(3, ret);
+    sceKernelWaitSema(D_00013F20->sema, 1, NULL);
+down:
+    sceNetConfigDownInterface(D_00010DA4);
+    sceKernelDelayThread(100000);
+    sceNetConfigDelIfaddr(D_00010DA4);
+    if (D_00013F20->cb != NULL)
+        D_00013F20->cb(2, ret);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000070FC(void) {
