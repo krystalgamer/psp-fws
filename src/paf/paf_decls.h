@@ -5377,14 +5377,35 @@ struct PafImeDictObj {
     u16 unk3C60;
 };
 
+struct PafMallocChunk {
+    u32 prev_size;
+    u32 size;
+    struct PafMallocChunk *fd;
+    struct PafMallocChunk *bk;
+};
+
 struct PafMallocState {
-    u8 pad0[0x354];
+    u32 pad00;
+    u32 max_fast;
+    struct PafMallocChunk *fastbins[10];
+    struct PafMallocChunk *top;
+    struct PafMallocChunk *last_remainder;
+    struct PafMallocChunk *bins[192];
+    u32 binmap[3];
+    u32 pad344;
+    u32 trim_threshold;
+    u32 top_pad;
+    u32 mmap_threshold;
     u32 hblks;
-    u8 pad358[0x10];
-    u32 hblkhd;
-    u32 arena;
-    u8 pad370[0x8];
-    u32 usmblks;
+    u32 n_mmaps_max;
+    u32 max_n_mmaps;
+    u32 pagesize;
+    u32 flags;
+    u32 mmapped_mem;
+    u32 sbrked_mem;
+    u32 max_sbrked_mem;
+    u32 pad374;
+    u32 max_total_mem;
 };
 
 struct PafStreamFlags {
@@ -8303,7 +8324,7 @@ extern M2C_UNK D_001ABCF0;
 extern M2C_UNK D_001ABCF4;
 extern s32 D_001ABCF8;
 extern s32 D_001ABCFC;
-extern s32 D_001ABD00;
+extern struct PafMallocState *D_001ABD00;
 extern s32 D_001ABD04;
 extern s32 D_001ABD08;
 extern M2C_UNK D_001AF50C;
@@ -12126,11 +12147,11 @@ s32 func_0014B9FC(s32);
 #endif
 s32 func_0014BB0C(s32, s32, s32);
 #if FW_VERSION == 100
-s32 func_0014BCE0(s32, s32);
+s32 func_0014BCE0(s32, void *);
 #endif
 void func_0014BCD8(s8 *arg0);
 s32 func_0014BE68(s32 arg0);
-void func_0014C808(char *);
+void func_0014C808(struct PafMallocState *);
 s32 func_0014D0E0(s32 arg0);
 void func_0014E290(char **pp, s32 c);
 void func_0014E2FC(struct Unk_func_0014E2FC_0 *arg0, s32 arg1);
@@ -12703,7 +12724,7 @@ void func_000CDFD8(void *p);
 #ifndef PAF_OWN_func_0015A330
 void func_0015A330(void);
 #endif
-s32 func_0014CE08(s32, s32 *, s32, s32);
+s32 func_0014CE08(s32, u32 *, s32, s32);
 s32 func_000C6C48(s32);
 s32 func_000D0888(s32);
 s32 func_000D0A50(s32);
