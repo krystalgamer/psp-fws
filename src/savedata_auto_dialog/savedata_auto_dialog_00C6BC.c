@@ -490,7 +490,7 @@ void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_0000D534((s32) w, o, 1);
+    func_0000D534(w, (SuPageCtx *)o, 1);
     w->KillTimerCB(0xC9);
 }
 
@@ -525,9 +525,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FF94);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFB4);
 
 #if FW_VERSION == 100
-extern "C" void func_0000D534(s32 page, void *o, u8 flag) {
-    SuPageCtx *obj = (SuPageCtx *)o;
-    paf::PhWidget *w = (paf::PhWidget *) page;
+extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     void *c;
@@ -870,13 +868,13 @@ M2C_UNK func_0000E264(SuArrS *arg0) {
 // symbol: func_0000E2CC
 
 void Arr_0000E254::Clear() {
-    SuStrEntry *p = (SuStrEntry *) data;
+    void *p = data;
     if (p != 0) {
         for (s32 i = 0; i < count; i++) {
             ((SuStrEntry *) data)[i].str.~Str_0000053C();
         }
         {
-            SuStrEntry *old = (SuStrEntry *) data;
+            void *old = data;
             sce_paf_private_free2(old);
         }
         data = 0;
@@ -1049,8 +1047,7 @@ void func_0000E834(SdSaveEntry *arg0) {
     }
 }
 
-s32 func_0000E870(void *o) {
-    SdSaveEntry *obj = (SdSaveEntry *) o;
+s32 func_0000E870(SdSaveEntry *obj) {
     const char *name = obj->name;
     s32 ret;
     s32 r;
@@ -1090,8 +1087,7 @@ void func_0000E900(SdSaveEntry *arg0) {
     func_0000EA3C(arg0, buf);
 }
 
-s32 func_0000E95C(void *o) {
-    SdSaveEntry *obj = (SdSaveEntry *) o;
+s32 func_0000E95C(SdSaveEntry *obj) {
     s32 sz;
     if (func_00012000(obj->name, 0, &sz) < 0) {
         goto clr;
@@ -1260,7 +1256,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_0000E95C(obj->unk1C) == 0, 0)) {
+    if (__builtin_expect(func_0000E95C((SdSaveEntry *)obj->unk1C) == 0, 0)) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
@@ -1348,12 +1344,11 @@ Class_00020098::~Class_00020098() {
             delete p;
         }
     }
-    Class_00020098Ex *ex = (Class_00020098Ex *)this;
-    if (ex->unk40 != NULL) {
-        delete[] ex->unk40;
-        ex->unk40 = NULL;
+    if (unk40 != NULL) {
+        delete[] unk40;
+        unk40 = NULL;
     }
-    ex->unk44 = 0;
+    unk44 = 0;
     list.Clear();
 }
 #else
@@ -1716,15 +1711,13 @@ void func_0000FFEC(VList *arg0) {
 
 void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;

@@ -108,15 +108,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000131FC);
 #if FW_VERSION < 282
 void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
@@ -126,15 +124,13 @@ void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
 #if FW_VERSION >= 350
 void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
     return arg0;

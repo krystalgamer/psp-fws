@@ -10,24 +10,22 @@ extern char D_000223C8[];
 extern const float D_00020FC8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
-extern "C" void func_0000932C(void *o) {
-    SuPageCtx *obj_2 = (SuPageCtx *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+extern "C" void func_0000932C(SuPageCtx *obj) {
     void **v;
     void *pg;
-    if (o == 0) return;
-    func_00010260(obj_2->unk2C);
+    if (obj == 0) return;
+    func_00010260(obj->unk2C);
     func_00010104(2, 0);
-    v = (void **)obj_2->host;
+    v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_000111EC(obj->unk1C);
-    v = (void **)obj_2->host;
+    func_000111EC((s32)obj->host);
+    v = (void **)obj->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
-    ((paf::PhWidget *) obj_2->list)->ShowFade(D_00020FC8, 1, 0);
-    v = (void **)obj_2->host;
+    ((paf::PhWidget *) obj->list)->ShowFade(D_00020FC8, 1, 0);
+    v = (void **)obj->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
-        func_00004670(pg, o, 0);
+        func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
 }
@@ -62,7 +60,7 @@ s32 func_0000ABCC(SdSaveEntry *arg0) {
 s32 func_00009574(SdSaveParam *a0) {
     s32 r;
     a0->unk10 = 2;
-    r = func_0000F4BC(a0);
+    r = func_0000F4BC((SdSaveEntry *)a0);
     if (r < 0) {
         s32 t = a0->unkA34;
         if (t != 0) {

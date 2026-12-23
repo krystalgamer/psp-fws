@@ -127,7 +127,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
                     case 0:
                         return (s32) 0x80101081;
                     case 1: {
-                        ret = func_00008E80(o->unk24);
+                        ret = func_00008E80((SuStateObj *)o->unk24);
                         if (ret < 0) {
                             return ret;
                         }
@@ -156,7 +156,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
                     return -1;
                 }
                 func_00007824((SuStateObj *)(ctx), 1);
-                func_00009338(o->unk28, item->unk10);
+                func_00009338((SuEntryTable *)o->unk28, item->unk10);
                 func_00005438(o, item);
                 func_0000C088(w50, (s32) o, cur->unk1C->unk4, cur->unk10);
             }
@@ -172,7 +172,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
                 return ret;
             }
             void *w28 = o->unk28;
-            func_00009CCC(w28, o->unk38->GetFocus());
+            func_00009CCC((SuEntryTable *)w28, o->unk38->GetFocus());
             return 0;
         }
         case 0:
@@ -334,7 +334,7 @@ extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
         ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
         ((u8 *) obj->unk2C)[0x10] = 0;
         if (root == 0) return;
-        func_0000D534((s32) root, obj, 0);
+        func_0000D534(root, (SuPageCtx *)obj, 0);
         break;
     }
     default:

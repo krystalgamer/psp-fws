@@ -271,7 +271,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A190);
 #if FW_VERSION == 100
 void func_0000A1BC(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk18 != 0) {
-        func_0000A46C((u8 *) arg0 + 4, &arg1);
+        func_0000A46C((SuVec *)((u8 *) arg0 + 4), &arg1);
         ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
 }
@@ -361,14 +361,13 @@ void SuMem_00011F6C::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 #endif
 
-void func_00012000(void *arr, const void *e)
+void func_00012000(SuVec *obj, const void *e)
 {
-    SuVec *obj = (SuVec *)arr;
     SuElem20 *slot;
     s32 n = obj->count;
 
     if (obj->capacity < n + 1) {
-        func_000120E8((s32) arr, obj->capacity + 10);
+        func_000120E8((s32) obj, obj->capacity + 10);
         n = obj->count;
     }
     slot = (SuElem20 *)obj->data + n;
@@ -397,10 +396,9 @@ void func_0000A428(SuStateObj *arg0) {
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-void func_0000A46C(void *arr, const s32 *v) {
-    SuVec *obj = (SuVec *)arr;
+void func_0000A46C(SuVec *obj, const s32 *v) {
     if (obj->capacity < obj->count + 1) {
-        func_000121F0((struct VArr121F0 *)arr, obj->capacity + 10);
+        func_000121F0((struct VArr121F0 *)obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
@@ -1022,15 +1020,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012E6C);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
@@ -1040,15 +1036,13 @@ void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2) {
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
@@ -1058,15 +1052,13 @@ void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2) {
 #if FW_VERSION >= 350
 void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
     return arg0;

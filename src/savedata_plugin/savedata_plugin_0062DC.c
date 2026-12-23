@@ -22,34 +22,32 @@ extern "C" {
 extern const float D_00020ECC;
 extern const float D_00020ED0;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
-void func_00006504(void *o) {
-    SuPageCtx *obj_2 = (SuPageCtx *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+void func_00006504(SuPageCtx *obj) {
     void **v;
     void *l;
     s32 idx;
     void *p;
     void *pg;
     func_00010104(3, 0);
-    v = (void **)obj_2->host;
+    v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_00010260(obj_2->unk2C);
-    l = obj_2->pageMgr;
+    func_00010260(obj->unk2C);
+    l = obj->pageMgr;
     idx = -1;
-    if (obj_2->list->itemCount != 0) {
-        idx = obj_2->list->curIndex;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64((SdSaveEntry *)(((SuListItem *)(p))->entry));
-    func_000111EC(obj->unk1C);
-    v = (void **)obj_2->host;
+    func_000111EC((s32)obj->host);
+    v = (void **)obj->host;
     ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
     float t = D_00020ED0;
-    obj_2->list->SetOtherItemAlpha(D_00020ECC, t, t);
-    v = (void **)obj_2->host;
+    obj->list->SetOtherItemAlpha(D_00020ECC, t, t);
+    v = (void **)obj->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
-        func_00004670(pg, o, 0);
+        func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
 }
@@ -393,7 +391,7 @@ extern M2C_UNK D_00022200;
 extern M2C_UNK D_00022254;
 extern "C" void func_000076E0(s32, struct Obj76E0 *a1);
 extern "C" void func_00007798(s32, SuStateObj *);
-extern "C" void func_000080E0(void *);
+extern "C" void func_000080E0(SuPageCtx *);
 extern "C" void func_000081E4(SuPageCtx *, s32);
 extern "C" void func_00008494(void *);
 extern "C" void func_00008AC8(s32, void *);
@@ -674,7 +672,7 @@ struct Obj76E0 {
     Sub38_76E0 *unk38;
 };
 
-extern "C" void func_000080E0(void *);
+extern "C" void func_000080E0(SuPageCtx *);
 
 extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
     if (a1 == 0) {
@@ -905,33 +903,31 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
 
 extern const float D_00020ED4;
 extern const float D_00020ED8;
-extern "C" void func_000080E0(void *o) {
-    SuPageCtx *obj_2 = (SuPageCtx *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+extern "C" void func_000080E0(SuPageCtx *obj) {
     void **v;
     void *l;
     s32 idx;
     void *p;
     void *pg;
     func_00010104(3, 0);
-    if (o == 0) return;
-    l = obj_2->pageMgr;
+    if (obj == 0) return;
+    l = obj->pageMgr;
     idx = -1;
-    if (obj_2->list->itemCount != 0) {
-        idx = obj_2->list->curIndex;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64((SdSaveEntry *)(((SuListItem *)(p))->entry));
-    v = (void **)obj_2->host;
+    v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_000111EC(obj->unk1C);
-    v = (void **)obj_2->host;
+    func_000111EC((s32)obj->host);
+    v = (void **)obj->host;
     ((SuHost *)v)->GetView24()->PageActivate((const char *) &D_00021FAC);
-    obj_2->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
-    v = (void **)obj_2->host;
+    obj->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
+    v = (void **)obj->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot((const char *) &D_00022088);
     if (__builtin_expect(pg != 0, 0)) {
-        func_00004670(pg, o, 0);
+        func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
 }

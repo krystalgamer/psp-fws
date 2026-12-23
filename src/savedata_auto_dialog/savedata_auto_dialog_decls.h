@@ -392,6 +392,9 @@ public:
     Class_0001FE90 unk18;   /* 0x18 */
     u8 pad30[0x8];
     s32 owner;              /* 0x38 */
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 #endif
 
@@ -401,7 +404,7 @@ class Class_0001F9F8 : public Class_00020098 {
 public:
     Class_0001F9F8(s32 owner, s32 arg2);
     virtual ~Class_0001F9F8();
-    u8 pad3C[0x14];
+    u8 pad48[0x8];
     s32 unk50;
     s32 unk54;
     s32 unk58;
@@ -421,12 +424,9 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* the job-list class's tail (the derived classes pad it) */
+/* the job-list class's tail (fields now on Class_00020098) */
 class Class_00020098Ex : public Class_00020098 {
 public:
-    s32 unk3C;
-    u8 *unk40;
-    s32 unk44;
 };
 #endif
 
@@ -1891,11 +1891,11 @@ s32 func_000069B0(SuPageCtx *arg0);
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, SuPageCtx *arg1);
-s32 func_00006C28(void *self);
+s32 func_00006C28(SuPageCtx *self);
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b);
-s32 func_00006E94(void *self);
+s32 func_00006E94(SuPageCtx *self);
 s32 func_00006F0C(struct Sd2738 *o);
-s32 func_00007034(void *self);
+s32 func_00007034(SuPageCtx *self);
 s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b);
 void func_00007224(paf::PhWidget * w, paf::PhTimer * a, int b, SuPageCtx *o);
 void func_000072DC(void);
@@ -1951,10 +1951,10 @@ void func_00008D54(u8 *arg0, paf::PhWidget *arg1, s32 c);
 #if FW_VERSION == 100
 s32 func_00008E48(SuStateObj *arg0, u32 arg1);
 #endif
-s32 func_00008E80(void *x);
+s32 func_00008E80(SuStateObj *x);
 s32 func_00008F64(SuStateObj *arg0);
 void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_00009020(s32 h, void *buf);
+s32 func_00009020(s32 h, u8 *buf);
 void func_00009204(s32);
 void func_00009220(s32 arg0);
 s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
@@ -1964,11 +1964,11 @@ s32 func_0000927C(s32);
 s32 func_000092F0(SuStateObj *arg0);
 s32 func_000092F8(SuStateObj *arg0, s32 arg1);
 s32 func_00009330(const char *path);
-void func_00009338(void *t, s32 idx);
+void func_00009338(SuEntryTable *t, s32 idx);
 s32 func_0000935C(const char *a, const char *b, s32 len);
 void func_000093C0(const char *dir, char *out);
 s32 func_000093CC(s32 a, s32 b);
-s32 func_000093F0(void *self, s32 x, s32 n0);
+s32 func_000093F0(SuTable10 *self, s32 x, s32 n0);
 s32 func_00009448(const char *path);
 s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n);
 s32 func_000094B4(const char *a, const char *b, char *out);
@@ -1996,7 +1996,7 @@ s32 func_00009B78(void);
 s32 func_00009C88(s32);
 SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
 s32 func_00009C9C_h(SuWidget *arg0, u32 arg1);
-s32 func_00009CCC(void *o, s32 i);
+s32 func_00009CCC(SuEntryTable *o, s32 i);
 void func_00009D4C(s32 arg0);
 s32 func_00009D6C(s32 arg0);
 s32 func_00009D8C(s32 a, s32 b);
@@ -2031,11 +2031,11 @@ void func_0000A6C0(SuVec *arg0);
 void func_0000A6D0(SuStateObj *arg0);
 M2C_UNK func_0000A710(s32);
 s32 func_0000A734(void *arg0);
-void func_0000A764(void *arr, const void *e);
+void func_0000A764(SuVec *arr, const void *e);
 s32 func_0000A7D4(u8 *arg0, s32 arg1);
 void func_0000A7FC(s32 *arg0, s32 arg1, s32 arg2);
 void func_0000A808(SuStateObj *arg0);
-void func_0000A84C(void *arr, const s32 *v);
+void func_0000A84C(SuVec *arr, const s32 *v);
 #if FW_VERSION == 100
 void func_0000A8C8(struct Vec20Full *obj, s32);
 #else
@@ -2160,7 +2160,7 @@ void func_0000CC40(SuStateObj *arg0);
 M2C_UNK *func_0000CD0C(s32 arg0);
 M2C_UNK *func_0000CD48(s32 arg0);
 #if FW_VERSION == 100
-void func_0000D534(s32 page, void *arg0, u8 a2);
+void func_0000D534(paf::PhWidget *page, SuPageCtx *arg0, u8 a2);
 #else
 void func_0000D534(s32 page, void *arg0, s32 a2);
 #endif
@@ -2178,9 +2178,9 @@ void func_0000E764(s32 **arg0);
 void func_0000E7A4(SdSaveParam *arg0);
 void func_0000E7E0(SdSaveEntry *arg0);
 void func_0000E834(SdSaveEntry *arg0);
-s32 func_0000E870(void *o);
+s32 func_0000E870(SdSaveEntry *o);
 void func_0000E900(SdSaveEntry *arg0);
-s32 func_0000E95C(void *o);
+s32 func_0000E95C(SdSaveEntry *o);
 void func_0000E9F8(SdSaveEntry *arg0);
 #if FW_VERSION == 100
 void func_0000EA3C(SdSaveEntry *arg0, char *b);

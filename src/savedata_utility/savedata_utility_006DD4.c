@@ -172,10 +172,9 @@ struct ViewHost4974 {
 extern const char D_0001F658[];
 extern const u16 D_00024DB0[];
 /* the page's item list (o->0x38) */
-static inline paf::PhXmList *List4974(void *o) { return ((SuPageCtx *)o)->list; }
+static inline paf::PhXmList *List4974(SuPageCtx *o) { return o->list; }
 
-extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+extern "C" void func_00004974(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     SuListItem *item;
     SdSaveParam *sub;
     char *name;
@@ -184,7 +183,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     Class_00025348 *l;
     s32 idx;
     s32 id;
-    if (o == 0) return;
+    if (obj == 0) return;
     if (((SuDialogFlag *)obj->unk2C)->unk10 == 0) return;
     l = ((Class_00025348 *)obj->pageMgr);
     idx = -1;
@@ -215,7 +214,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     if (((SdSaveEntry *)sub)->state != 1 ||
         (obj->unk50 != 0 && sub->unkA30 != 0 && obj->unk50 < sub->unkA30)) {
         if (show == 1) {
-            List4974(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+            List4974(obj)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::PhXmList *list = obj->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
             return;
@@ -264,7 +263,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
         }
         if (show) {
             obj->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-            paf::SurfaceRCPtr<paf::Surface> tex = ((SuPageCtx *)o)->host->GetView24()->GetTexture((const char *) D_0001F658);
+            paf::SurfaceRCPtr<paf::Surface> tex = obj->host->GetView24()->GetTexture((const char *) D_0001F658);
             bool has = tex.ptr != 0;
             if (has) {
                 obj->list->SetTexture(tex, (item->id << 16) | 0xA);
@@ -591,12 +590,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A82C);
 
 #if FW_VERSION == 100
 /* fade the item's detail texts in (sel == 1: opaque) */
-void func_0000A940(paf::PhWidget *w, void *o, u8 sel) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+void func_0000A940(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     char *name;
     paf::PhWidget *c;
     vec4 col;
-    if (o == 0) {
+    if (obj == 0) {
         return;
     }
     if (((SuDialogFlag *)obj->unk2C)->unk10 == 1) {
@@ -951,7 +949,7 @@ Class_0001F908::~Class_0001F908() {
 s32 func_00005D44(SdSaveParam *arg0) {
     s32 r;
 
-    if ((r = func_0000E490(arg0)) < 0) {
+    if ((r = func_0000E490((SdSaveEntry *)arg0)) < 0) {
         if (arg0->unkA34 != 0) {
             func_00019DE0(arg0->unkA34);
             arg0->unkA34 = 0;
@@ -2219,7 +2217,7 @@ extern "C" void func_0000C7B0(void *self_v, void *item_v) {
     SuC7B0Self *self = (SuC7B0Self *)self_v;
     SuC7B0Item *item = (SuC7B0Item *)item_v;
     SuC7B0Buf *p = item->unk1C;
-    if (func_000159B8(p) != 0) {
+    if (func_000159B8((SdSaveEntry *)p) != 0) {
         SuC7B0Buf *buf = item->unk1C;
         SuC7B0Sub *sub = &buf->sub;
         paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)0);
@@ -2277,8 +2275,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D038);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00007ED4(void *o) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+extern "C" s32 func_00007ED4(SuPageCtx *obj) {
     void *q;
     if (obj->unk58 == 0 || obj->unk5C == 0) {
         return 0;
@@ -2290,9 +2287,9 @@ extern "C" s32 func_00007ED4(void *o) {
         func_0000E818((SuStateObj *)(u), 3);
         func_0000B978((SuStateObj *)(obj->unk58), 4);
         if (info != 0) {
-            func_00007848((Su7848 *) q, (Su7848_5 *)((SuPageCtx *)o)->unk58, info);
+            func_00007848((Su7848 *) q, (Su7848_5 *)obj->unk58, info);
         } else {
-            paf::SurfaceRCPtr<paf::Surface> &tex = ((Su7848_5 *)((SuPageCtx *)o)->unk58)->tex;
+            paf::SurfaceRCPtr<paf::Surface> &tex = ((Su7848_5 *)obj->unk58)->tex;
             tex = ((Su7848 *) q)->unk1C->v24()->GetTexture(D_0001F928).ptr;
         }
         void *data = ((SuPageCtx *)q)->unk54;
@@ -2305,9 +2302,9 @@ extern "C" s32 func_00007ED4(void *o) {
         Su7848_6 *info = (Su7848_6 *) ((u8 *) ((SuPageCtx *)q)->unk54 + 0x584);
         func_0000E818((SuStateObj *)(u), 3);
         func_0000B978((SuStateObj *)(obj->unk5C), 4);
-        func_00007848((Su7848 *) q, (Su7848_5 *)((SuPageCtx *)o)->unk5C, info);
+        func_00007848((Su7848 *) q, (Su7848_5 *)obj->unk5C, info);
         s32 d = (s32)((SuPageCtx *)q)->unk54;
-        func_000086FC((s32)((SuJobCtx *)o)->unk50, d);
+        func_000086FC((s32)((SuJobCtx *)obj)->unk50, d);
         func_00006064(u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
         func_0000B978((SuStateObj *)(obj->unk5C), 8);
     }
@@ -3279,27 +3276,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011AFC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00008F58(void *t, s32 idx)
+void func_00008F58(SuEntryTable *obj, s32 idx)
 {
-    SuEntryTable *obj_2 = (SuEntryTable *)t;
-    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > obj->unk08) {
+    if (idx > obj->count) {
         goto clr;
     }
-    if (obj_2->entries == 0) {
+    if (obj->entries == 0) {
         goto clr;
     }
-    e = obj_2->entries + idx * 0x34;
+    e = obj->entries + idx * 0x34;
     if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 #endif
 

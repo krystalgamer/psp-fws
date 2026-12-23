@@ -502,7 +502,7 @@ void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_0000D154((s32) w, o, 1);
+    func_0000D154(w, (SuPageCtx *)o, 1);
     w->KillTimerCB(0xC9);
 }
 
@@ -540,9 +540,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB7C);
 extern const float D_0001FB80;
 extern const float D_0001FB84;
 
-extern "C" void func_0000D154(s32 page, void *o, u8 flag) {
-    SuPageCtx *obj = (SuPageCtx *)o;
-    paf::PhWidget *w = (paf::PhWidget *) page;
+extern "C" void func_0000D154(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     void *c;
@@ -1007,8 +1005,7 @@ void func_0000E454(SdSaveParam *arg0) {
     }
 }
 
-s32 func_0000E490(void *o) {
-    SdSaveEntry *obj = (SdSaveEntry *) o;
+s32 func_0000E490(SdSaveEntry *obj) {
     const char *name = obj->name;
     s32 ret;
     s32 r;
@@ -1048,19 +1045,18 @@ void func_0000E520(SdSaveEntry *arg0) {
     func_00015AAC(arg0, buf);
 }
 
-s32 func_000159B8(void *o) {
-    SdSaveEntry *obj = (SdSaveEntry *) o;
+s32 func_000159B8(SdSaveEntry *obj) {
     s32 sz;
     if (func_0001137C(obj->name, 0, &sz) < 0) {
         goto clr;
     }
-    func_0000E618((SdSaveParam *)(o));
+    func_0000E618((SdSaveParam *)(obj));
     obj->iconSize = sz;
     obj->iconBuf = new char[sz];
     if (obj->iconBuf != 0) {
         obj->iconBufSize = obj->iconSize;
         if (func_0001B948((s32) obj->name, &obj->iconBuf, 0) <= 0) {
-            func_0000E618((SdSaveParam *)(o));
+            func_0000E618((SdSaveParam *)(obj));
             return 0;
         }
     }

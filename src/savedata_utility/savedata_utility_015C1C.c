@@ -220,7 +220,7 @@ s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_000159B8(obj->unk1C) == 0, 0)) {
+    if (__builtin_expect(func_000159B8((SdSaveEntry *)obj->unk1C) == 0, 0)) {
         obj->tex = 0;
         return 0;
     }

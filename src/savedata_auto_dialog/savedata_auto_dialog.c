@@ -1133,7 +1133,7 @@ Class_0001F5F8_2::~Class_0001F5F8_2() {
 s32 func_00000654(SdSaveParam *arg0) {
     s32 r;
 
-    if ((r = func_0000E870(arg0)) < 0) {
+    if ((r = func_0000E870((SdSaveEntry *)arg0)) < 0) {
         if (arg0->unkA34 != 0) {
             func_0000A734(arg0->unkA34);
             arg0->unkA34 = 0;
@@ -4285,7 +4285,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004CB8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00004D0C(s32 arg0) {
-    func_00006E94(arg0);
+    func_00006E94((SuPageCtx *)arg0);
 }
 #endif
 
@@ -4525,27 +4525,25 @@ s32 func_000092F8(SuStateObj *arg0, s32 arg1) {
     return var_v1;
 }
 
-void func_00009338(void *t, s32 idx)
+void func_00009338(SuEntryTable *obj, s32 idx)
 {
-    SuEntryTable *obj_2 = (SuEntryTable *)t;
-    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > obj->unk08) {
+    if (idx > obj->count) {
         goto clr;
     }
-    if (obj_2->entries == 0) {
+    if (obj->entries == 0) {
         goto clr;
     }
-    e = obj_2->entries + idx * 0x34;
+    e = obj->entries + idx * 0x34;
     if (func_00011E08((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
 s32 func_000093CC(s32 arg0, s32 arg1) {
@@ -4622,21 +4620,19 @@ SuEntry34 *func_00009C9C(SuTable10 *t, s32 i) {
     return &t->items[i];
 }
 
-s32 func_00009CCC(void *o, s32 i) {
-    SdNewData *obj_2 = (SdNewData *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+s32 func_00009CCC(SuEntryTable *obj, s32 i) {
     char buf[0x20];
-    s32 x = obj->unk08;
+    s32 x = obj->count;
     s32 n;
 
-    if (obj_2->title == 0) {
+    if (obj->curEntry == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(obj_2->title + i * 0x34);
-    sce_paf_private_memcpy(buf, obj_2->title + i * 0x34, n);
+    n = sce_paf_private_strlen((const char *)(obj->curEntry + i * 0x34));
+    sce_paf_private_memcpy(buf, obj->curEntry + i * 0x34, n);
     buf[n] = 0;
-    func_00009EF0(obj->unk0C, x, buf);
-    obj->unk08 = obj->unk08 - 1;
+    func_00009EF0((s32)obj->entries, x, buf);
+    obj->count = obj->count - 1;
     return 0;
 }
 
@@ -4780,14 +4776,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A6D0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A710);
 
-void func_0000A764(void *arr, const void *e)
+void func_0000A764(SuVec *obj, const void *e)
 {
-    SuVec *obj = (SuVec *)arr;
     SuElem20 *slot;
     s32 n = obj->count;
 
     if (obj->capacity < n + 1) {
-        func_0000A8C8((s32) arr, obj->capacity + 10);
+        func_0000A8C8((s32) obj, obj->capacity + 10);
         n = obj->count;
     }
     slot = (SuElem20 *)obj->data + n;
@@ -4812,10 +4807,9 @@ void func_0000A808(SuStateObj *arg0) {
     }
 }
 
-void func_0000A84C(void *arr, const s32 *v) {
-    SuVec *obj = (SuVec *)arr;
+void func_0000A84C(SuVec *obj, const s32 *v) {
     if (obj->capacity < obj->count + 1) {
-        func_0000A9C0((struct M67A *)arr, obj->capacity + 10);
+        func_0000A9C0((struct M67A *)obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
@@ -5049,15 +5043,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B7EC);
 
 void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
@@ -5805,15 +5797,13 @@ void func_0000FFEC(VList *arg0) {
 
 void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
 
-    temp_v1 = *arg2;
-    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vn = (VListNode *)*arg2;
     VListNode *vp = vn->next;
     vp->prev = vn->prev;
     vn->prev->next = vp;
     temp_s0 = (void **)vp;
-    sce_paf_private_free2(temp_v1);
+    sce_paf_private_free2(vn);
     *arg0 = temp_s0;
     ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;

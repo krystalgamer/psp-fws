@@ -274,7 +274,7 @@ s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_000119F0(obj->unk1C) == 0, 0)) {
+    if (__builtin_expect(func_000119F0((SdSaveEntry *)obj->unk1C) == 0, 0)) {
         func_00005A64(&obj->tex, 0);
         return 0;
     }
