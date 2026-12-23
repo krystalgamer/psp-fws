@@ -894,10 +894,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026D30);
 #endif
 
 #if FW_VERSION == 260
-s32 func_00026D30(void *arg0) {
-    ((VideoItem190 *)arg0)->unk198 = 0;
-    ((VideoItem190 *)arg0)->unk194 = 0;
-    ((VideoItem190 *)arg0)->unk190 = 0;
+s32 func_00026D30(VideoItem190 *arg0) {
+    arg0->unk198 = 0;
+    arg0->unk194 = 0;
+    arg0->unk190 = 0;
     return 0;
 }
 #endif
@@ -1113,8 +1113,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002ADC8);
 #endif
 
 #if FW_VERSION == 260
-s32 func_0002ADC8(void *arg0, s32 arg1) {
-    ((VideoCoreState *)arg0)->unkD20 = arg1;
+s32 func_0002ADC8(VideoCoreState *arg0, s32 arg1) {
+    arg0->unkD20 = arg1;
     return 0;
 }
 #endif
@@ -5661,9 +5661,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027FF8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-s32 func_00028050(void *arg0, void *arg1) {
-    ((VideoStateObj *)arg0)->unk10 = (s32) arg1;
-    ((VideoStateObj *)arg0)->unk04 = func_0002B548(arg1);
+s32 func_00028050(VideoStateObj *arg0, void *arg1) {
+    arg0->unk10 = (s32) arg1;
+    arg0->unk04 = func_0002B548(arg1);
     func_0002808C((s32) arg0);
     return 0;
 }
@@ -5991,10 +5991,10 @@ void func_00026F7C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00028D48(void *arg0) {
+void func_00028D48(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h5C;
+    var_v0 = (VideoNodeNext *)arg0->h5C;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n14;
@@ -6060,10 +6060,10 @@ void func_00029904(s32 arg0) {
 #endif
 
 #if FW_VERSION == 152
-void func_00029850(void *arg0) {
+void func_00029850(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h10C;
+    var_v0 = (VideoNodeNext *)arg0->h10C;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n3C;
@@ -6073,10 +6073,10 @@ void func_00029850(void *arg0) {
 #endif
 
 #if FW_VERSION == 150
-void func_00029910_v150(void *arg0) {
+void func_00029910_v150(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h10C;
+    var_v0 = (VideoNodeNext *)arg0->h10C;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n3C;
@@ -6140,10 +6140,10 @@ void func_0002AA7C(s32 arg0) {
     D_0004AB74 = arg0;
 }
 
-void func_0002AA88(void *arg0) {
+void func_0002AA88(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h70;
+    var_v0 = (VideoNodeNext *)arg0->h70;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->nC0;
@@ -9429,10 +9429,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00037A10);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00037A30);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00039014(void *arg0) {
+void func_00039014(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h6C;
+    var_v0 = (VideoNodeNext *)arg0->h6C;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n20;
@@ -9577,10 +9577,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00043F10);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00043FF0);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00039CB0(void *arg0) {
+void func_00039CB0(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h84;
+    var_v0 = (VideoNodeNext *)arg0->h84;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n24;
@@ -9963,19 +9963,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003EBEC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003EC68);
 
-s32 func_0003ED94(void *arg0, s32 arg1) {
+s32 func_0003ED94(VideoWorkerCtrl *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
     switch (arg1) {                                 /* irregular */
     case 1:
-        ((VideoWorkerCtrl *)arg0)->unk114 = 0;
+        arg0->unk114 = 0;
         break;
     default:
         var_v1 = 1;
         break;
     case 0:
-        ((VideoWorkerCtrl *)arg0)->unk108 = 0;
+        arg0->unk108 = 0;
         break;
     }
     return var_v1;
@@ -10047,8 +10047,8 @@ s32 func_0003F7D4(VideoStateObj *arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_0003F7E0(void *arg0, s32 arg1) {
-    ((VideoCoreState *)arg0)->unkB88 = arg1;
+s32 func_0003F7E0(VideoCoreState *arg0, s32 arg1) {
+    arg0->unkB88 = arg1;
     return 0;
 }
 
@@ -10309,17 +10309,17 @@ void func_00046B6C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00046B78);
 #endif
 #if FW_VERSION == 260
-void func_00046B78(void *arg0) {
+void func_00046B78(VideoListHead *arg0) {
     VideoNodeNext *var_a0;
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h68;
+    var_v0 = (VideoNodeNext *)arg0->h68;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n38;
         } while (var_v0 != NULL);
     }
-    var_a0 = (VideoNodeNext *)((VideoListHead *)arg0)->h70;
+    var_a0 = (VideoNodeNext *)arg0->h70;
     if (var_a0 != NULL) {
         do {
             var_a0 = var_a0->n24;
@@ -10396,10 +10396,10 @@ void func_000479D8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000479E4);
 #endif
 #if FW_VERSION == 260
-void func_000479E4(void *arg0) {
+void func_000479E4(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->hA0;
+    var_v0 = (VideoNodeNext *)arg0->hA0;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n30;
@@ -10480,10 +10480,10 @@ void func_00048ABC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00048AC8);
 #endif
 #if FW_VERSION == 260
-void func_00048AC8(void *arg0) {
+void func_00048AC8(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h114;
+    var_v0 = (VideoNodeNext *)arg0->h114;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n40;
@@ -10642,10 +10642,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", _ZN16Class_00045158_5D0Ev);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00049AE0);
 #endif
 #if FW_VERSION == 260
-void func_00049AE0(void *arg0) {
+void func_00049AE0(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h6C;
+    var_v0 = (VideoNodeNext *)arg0->h6C;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n20;
@@ -10686,19 +10686,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003A8C4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003A8F8);
 
-s32 func_0003AA24(void *arg0, s32 arg1) {
+s32 func_0003AA24(VideoWorker103 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
     switch (arg1) {                                 /* irregular */
     case 1:
-        ((VideoWorker103 *)arg0)->unk120 = 0;
+        arg0->unk120 = 0;
         break;
     default:
         var_v1 = 1;
         break;
     case 0:
-        ((VideoWorker103 *)arg0)->unk114 = 0;
+        arg0->unk114 = 0;
         break;
     }
     return var_v1;
@@ -10964,10 +10964,10 @@ void func_0004A654(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0004A660);
 #endif
 #if FW_VERSION == 260
-void func_0004A660(void *arg0) {
+void func_0004A660(VideoListHead *arg0) {
     VideoNodeNext *var_v0;
 
-    var_v0 = (VideoNodeNext *)((VideoListHead *)arg0)->h60;
+    var_v0 = (VideoNodeNext *)arg0->h60;
     if (var_v0 != NULL) {
         do {
             var_v0 = var_v0->n18;

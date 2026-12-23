@@ -124,7 +124,7 @@ Class_0005F860::Class_0005F860(s32 arg1) {
 
     temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
     func_000402E0(temp_v0, arg1);
-    ((MusicMainObj *)this)->unk04 = temp_v0;
+    this->unk4 = temp_v0;
 
 }
 
@@ -132,7 +132,7 @@ Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
     s32 t = (s32)operator new(0x4184);
     s32 v = ((s32 (*)(s32))func_000405EC)(((MusicMainObj *)&o)->unk04);
     func_000402E0(t, v);
-    ((MusicMainObj *)this)->unk04 = t;
+    this->unk4 = t;
 }
 
 Class_0005F860::Class_0005F860() : unk4(0) {

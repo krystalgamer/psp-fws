@@ -133,48 +133,48 @@ s32 func_00001E6C(Class_00004490_2 *arg0) {
 /* three unreferenced empty strings follow "topmenu_plugin" in .rodata */
 __asm__(".section .rodata\n.space 12\n.previous");
 
-s32 func_00001A3C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->view;
+s32 func_00001A3C(NsuPageMgr *arg0) {
+    return arg0->view;
 }
 
-s32 func_00001A44(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk8;
+s32 func_00001A44(NsuPageMgr *arg0) {
+    return arg0->unk8;
 }
 
-s32 func_00001A4C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unkC;
+s32 func_00001A4C(NsuPageMgr *arg0) {
+    return arg0->unkC;
 }
 
-s32 func_00001A54(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk10;
+s32 func_00001A54(NsuPageMgr *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_00001A5C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk14;
+s32 func_00001A5C(NsuPageMgr *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_00001A64(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk18;
+s32 func_00001A64(NsuPageMgr *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_00001A6C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk1C;
+s32 func_00001A6C(NsuPageMgr *arg0) {
+    return arg0->unk1C;
 }
 
-void func_00001F00(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_00001F00(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
-void func_00001A98(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
+void func_00001A98(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_00001AB4(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
+void func_00001AB4(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00001AD0(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
+void func_00001AD0(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
 }
 
 Class_00004490::~Class_00004490() {

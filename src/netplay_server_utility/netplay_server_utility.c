@@ -961,32 +961,32 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_00001A3C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->view;
+s32 func_00001A3C(NsuPageMgr *arg0) {
+    return arg0->view;
 }
 
-s32 func_00001A44(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk8;
+s32 func_00001A44(NsuPageMgr *arg0) {
+    return arg0->unk8;
 }
 
-s32 func_00001A4C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unkC;
+s32 func_00001A4C(NsuPageMgr *arg0) {
+    return arg0->unkC;
 }
 
-s32 func_00001A54(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk10;
+s32 func_00001A54(NsuPageMgr *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_00001A5C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk14;
+s32 func_00001A5C(NsuPageMgr *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_00001A64(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk18;
+s32 func_00001A64(NsuPageMgr *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_00001A6C(void *arg0) {
-    return ((NsuPageMgr *)arg0)->unk1C;
+s32 func_00001A6C(NsuPageMgr *arg0) {
+    return arg0->unk1C;
 }
 #endif
 
@@ -1021,22 +1021,22 @@ s32 func_00001EF8(struct Unk_func_00001EF8_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102
-void func_00001F00(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_00001F00(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_00001A98(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
+void func_00001A98(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_00001AB4(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
+void func_00001AB4(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00001AD0(void *arg0, s32 arg1) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
+void func_00001AD0(NsuPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -1325,14 +1325,14 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000035E0);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003674);
 
-void func_000036E8(s32 arg0, s32 arg1) {
+void func_000036E8(VStr *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
+    arg0->Assign((const char *) arg1, var_v0);
 }
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);

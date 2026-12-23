@@ -99,7 +99,7 @@ void PArr_00018B30::Reserve(s32 n) {
     a->capacity = n;
 }
 
-s32 func_00018CFC(void *arg0, void *arg1) {
+s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1) {
     s32 var_v1;
     u16 temp_a2;
     u16 temp_a2_2;
@@ -114,38 +114,38 @@ s32 func_00018CFC(void *arg0, void *arg1) {
     u16 temp_a3_5;
     u16 temp_a3_6;
 
-    temp_a3 = ((PhotoDateTime *)arg0)->h[0];
-    temp_a2 = ((PhotoDateTime *)arg1)->h[0];
+    temp_a3 = arg0->h[0];
+    temp_a2 = arg1->h[0];
     var_v1 = 1;
     if (temp_a3 >= temp_a2) {
         var_v1 = 0;
         if (temp_a2 >= temp_a3) {
-            temp_a3_2 = ((PhotoDateTime *)arg0)->h[1];
-            temp_a2_2 = ((PhotoDateTime *)arg1)->h[1];
+            temp_a3_2 = arg0->h[1];
+            temp_a2_2 = arg1->h[1];
             var_v1 = 1;
             if (temp_a3_2 >= temp_a2_2) {
                 var_v1 = 0;
                 if (temp_a2_2 >= temp_a3_2) {
-                    temp_a3_3 = ((PhotoDateTime *)arg0)->h[2];
-                    temp_a2_3 = ((PhotoDateTime *)arg1)->h[2];
+                    temp_a3_3 = arg0->h[2];
+                    temp_a2_3 = arg1->h[2];
                     var_v1 = 1;
                     if (temp_a3_3 >= temp_a2_3) {
                         var_v1 = 0;
                         if (temp_a2_3 >= temp_a3_3) {
-                            temp_a3_4 = ((PhotoDateTime *)arg0)->h[3];
-                            temp_a2_4 = ((PhotoDateTime *)arg1)->h[3];
+                            temp_a3_4 = arg0->h[3];
+                            temp_a2_4 = arg1->h[3];
                             var_v1 = 1;
                             if (temp_a3_4 >= temp_a2_4) {
                                 var_v1 = 0;
                                 if (temp_a2_4 >= temp_a3_4) {
-                                    temp_a3_5 = ((PhotoDateTime *)arg0)->h[4];
-                                    temp_a2_5 = ((PhotoDateTime *)arg1)->h[4];
+                                    temp_a3_5 = arg0->h[4];
+                                    temp_a2_5 = arg1->h[4];
                                     var_v1 = 1;
                                     if (temp_a3_5 >= temp_a2_5) {
                                         var_v1 = 0;
                                         if (temp_a2_5 >= temp_a3_5) {
-                                            temp_a3_6 = ((PhotoDateTime *)arg0)->h[5];
-                                            temp_a2_6 = ((PhotoDateTime *)arg1)->h[5];
+                                            temp_a3_6 = arg0->h[5];
+                                            temp_a2_6 = arg1->h[5];
                                             var_v1 = 1;
                                             if (temp_a3_6 >= temp_a2_6) {
                                                 var_v1 = 0;

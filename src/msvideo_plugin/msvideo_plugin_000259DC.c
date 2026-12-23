@@ -30,7 +30,7 @@ struct MvSlot {
 struct Mv259DC {
     u8 pad0[0x44];
     CMutex mtx;
-    u8 pad64[0x78 - 0x64];
+    u8 pad4C[0x78 - 0x4C];
     MvSlot slots[4];
 };
 

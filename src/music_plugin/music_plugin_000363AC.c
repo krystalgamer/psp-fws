@@ -1635,8 +1635,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EAF4);
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EB38);
 
 Class_0005F7C8::Class_0005F7C8() {
-    ((MusicMainObj *)this)->unk2C = 0;
-    ((MusicMainObj *)this)->unk30 = 0;
+    this->unk2C = 0;
+    this->unk30 = 0;
 }
 
 Class_0005F7C8::~Class_0005F7C8() {
@@ -1706,7 +1706,7 @@ Class_0005F860::Class_0005F860(s32 arg1) {
 
     temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
     func_000402E0(temp_v0, arg1);
-    ((MusicMainObj *)this)->unk04 = temp_v0;
+    this->unk4 = temp_v0;
 
 }
 

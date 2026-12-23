@@ -131,7 +131,8 @@ struct MsvSync_22930 {
     u8 pad0[0x40];
     s32 unk40;
     s32 unk44;
-    u8 mtx[0x10];
+    CMutex mtx;
+    u8 pad50[8];
     bool unk58;
     u8 pad59[3];
     MsvNode5C_22930 *head5C;
@@ -148,9 +149,9 @@ struct MsvSyncOut_22930 {
 extern "C" s32 func_000242E8(s32, MsvNode5C_22930 *);
 extern "C" s32 func_000251DC(s32, MsvNode64_22930 *);
 extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
-    ((CMutex *)self->mtx)->Lock();
+    self->mtx.Lock();
     if (self->head5C == 0) {
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         return 3;
     }
     if (self->cur6C != 0) {
@@ -196,7 +197,7 @@ extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
     } else {
         out->b = 0;
     }
-    ((CMutex *)self->mtx)->Unlock();
+    self->mtx.Unlock();
     return 0;
 }
 

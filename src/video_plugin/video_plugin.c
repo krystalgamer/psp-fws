@@ -4470,17 +4470,17 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000097E8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00008D34(void *arg0, s32 arg1) {
+s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
     temp_v1 = arg1 & 0xFF;
     var_a2 = 0;
-    if (((VideoPlayerApp *)arg0)->unkA8 != 0) {
+    if (arg0->unkA8 != 0) {
         if (temp_v1 != 0) {
-            ((VideoPlayerApp *)arg0)->unkA8 = 0U;
+            arg0->unkA8 = 0U;
         }
-        var_a2 = func_0001A0B8(((VideoPlayerApp *)arg0)->unk9C, temp_v1);
+        var_a2 = func_0001A0B8(arg0->unk9C, temp_v1);
     }
     return var_a2;
 }
@@ -4652,17 +4652,17 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00008D34);
 #endif
 
 #if FW_VERSION == 260
-s32 func_00008D34(void *arg0, s32 arg1) {
+s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
     temp_v1 = arg1 & 0xFF;
     var_a2 = 0;
-    if (((VideoPlayerApp *)arg0)->unkB0 != 0) {
+    if (arg0->unkB0 != 0) {
         if (temp_v1 != 0) {
-            ((VideoPlayerApp *)arg0)->unkB0 = 0U;
+            arg0->unkB0 = 0U;
         }
-        var_a2 = func_0001A0B8(((VideoPlayerApp *)arg0)->unk9C, temp_v1);
+        var_a2 = func_0001A0B8(arg0->unk9C, temp_v1);
     }
     return var_a2;
 }
@@ -6132,11 +6132,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000102D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-s32 func_0001073C(void *arg0) {
+s32 func_0001073C(VideoStateObj *arg0) {
     s32 var_v0;
     VideoStateObj *temp_v1;
 
-    temp_v1 = (VideoStateObj *)((VideoStateObj *)arg0)->unk0C;
+    temp_v1 = (VideoStateObj *)arg0->unk0C;
     var_v0 = 0;
     if (temp_v1 != NULL) {
         var_v0 = temp_v1->unk08;
@@ -7675,8 +7675,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000187D4);
 #endif
 
 #if FW_VERSION == 260
-void func_000187D4(void *arg0) {
-    ((VideoPlayerApp *)arg0)->unk96 = 1;
+void func_000187D4(VideoPlayerApp *arg0) {
+    arg0->unk96 = 1;
     func_00018D90((s32) arg0);
 }
 #endif
@@ -7686,8 +7686,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000187F8);
 #endif
 
 #if FW_VERSION == 260
-void func_000187F8(void *arg0) {
-    ((VideoPlayerApp *)arg0)->unk96 = 0;
+void func_000187F8(VideoPlayerApp *arg0) {
+    arg0->unk96 = 0;
     func_0001735C((s32) arg0, 0);
 }
 #endif

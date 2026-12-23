@@ -3692,7 +3692,7 @@ s32 func_00014C7C(s32 arg0) {
     return 1;
 }
 
-void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
+void func_00014C9C(NfWwwObj *arg0, s32 *arg1, s32 *arg2) {
     if (arg1 != NULL) {
         *arg1 = arg0->unkB30;
     }

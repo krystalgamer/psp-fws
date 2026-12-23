@@ -42,8 +42,7 @@ Class_00022488::~Class_00022488() {
     func_0000ABCC((SdSaveEntry *) this);
 }
 
-void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
-    SdSaveParam *sp_obj = (SdSaveParam *)arg0;
+void func_0000ABBC(SdSaveParam *sp_obj) {
     sp_obj->unkA38 = 0;
     sp_obj->unkA3C = 0;
     sp_obj->unkA40 = 0;

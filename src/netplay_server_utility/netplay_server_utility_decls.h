@@ -721,17 +721,17 @@ void func_000019A8(Class_00004490_2 *p, paf::View *view);
 #if FW_VERSION != 100
 void func_000019C4(Class_00004490_2 *p);
 #endif
-s32 func_00001A3C(void *arg0);
-s32 func_00001A44(void *arg0);
-s32 func_00001A4C(void *arg0);
-s32 func_00001A54(void *arg0);
-s32 func_00001A5C(void *arg0);
-s32 func_00001A64(void *arg0);
-s32 func_00001A6C(void *arg0);
+s32 func_00001A3C(NsuPageMgr *arg0);
+s32 func_00001A44(NsuPageMgr *arg0);
+s32 func_00001A4C(NsuPageMgr *arg0);
+s32 func_00001A54(NsuPageMgr *arg0);
+s32 func_00001A5C(NsuPageMgr *arg0);
+s32 func_00001A64(NsuPageMgr *arg0);
+s32 func_00001A6C(NsuPageMgr *arg0);
 void func_00001A78(u8 ok);
-void func_00001A98(void *arg0, s32 arg1);
-void func_00001AB4(void *arg0, s32 arg1);
-void func_00001AD0(void *arg0, s32 arg1);
+void func_00001A98(NsuPageMgr *arg0, s32 arg1);
+void func_00001AB4(NsuPageMgr *arg0, s32 arg1);
+void func_00001AD0(NsuPageMgr *arg0, s32 arg1);
 s32 func_00001B50(void);
 s32 func_00001CC4(s32 arg0);
 #if FW_VERSION == 100
@@ -751,7 +751,7 @@ s32 func_00001EE0(struct Unk_func_00001EE0_0 *arg0);
 s32 func_00001EE8(struct Unk_func_00001EE8_0 *arg0);
 s32 func_00001EF0(struct Unk_func_00001EF0_0 *arg0);
 s32 func_00001EF8(struct Unk_func_00001EF8_0 *arg0);
-void func_00001F00(void *arg0, s32 arg1);
+void func_00001F00(NsuPageMgr *arg0, s32 arg1);
 void func_00001F24(struct Unk_func_00001F24_0 *arg0, s32 arg1);
 s32 func_00001F28(void);
 void func_00001F40(struct Unk_func_00001F40_0 *arg0, s32 arg1);
@@ -813,7 +813,7 @@ M2C_UNK func_00003520(...);
 M2C_UNK func_00003558(void *);
 #endif
 #if FW_VERSION != 100
-void func_000036E8(s32 arg0, s32 arg1);
+void func_000036E8(VStr *arg0, s32 arg1);
 #endif
 M2C_UNK func_000038F0(s32, s32, s32);
 void func_0000399C(M2C_UNK **arg0);

@@ -264,7 +264,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
         }
         if (show) {
             obj->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-            paf::SurfaceRCPtr<paf::Surface> tex = ((ViewHost4974 *)((SuPageCtx *)o)->host)->GetView()->GetTexture((const char *) D_0001F658);
+            paf::SurfaceRCPtr<paf::Surface> tex = ((SuPageCtx *)o)->host->GetView24()->GetTexture((const char *) D_0001F658);
             bool has = tex.ptr != 0;
             if (has) {
                 obj->list->SetTexture(tex, (item->id << 16) | 0xA);
@@ -726,10 +726,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005664);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000063C0(void *arg0, s32 arg1) {
+void func_000063C0(SuUtil38_271 *arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = ((SuUtil38_271 *)arg0)->unk38;
+    temp_v0 = arg0->unk38;
     if (temp_v0 != NULL) {
         ((SuUtil64_Ver *)temp_v0)->unk64 = arg1;
     }
@@ -1003,7 +1003,7 @@ s32 func_00005DAC(s32 x, s32 y) {
     if (z | neg) {
         return fd;
     }
-    r = func_000008EC(y, 0);
+    r = func_000008EC((SdSaveParam *) y, 0);
     if (r < 0) {
         func_00019DE0(fd);
         return r;
@@ -1746,7 +1746,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN16Class_00024FA8_2D0Ev);
 #if FW_VERSION == 100
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c)
 {
-    func_0000F298(o, owner, c);
+    func_0000F298((SuJobCtx *)o, owner, c);
     o->unk50 = (UnkPolyObj *) new Class_00024FE8(owner);
     if (func_000008C0(owner) == 5) {
         o->unk58 = (UnkPolyObj *) new Class_0001FC80(owner, 0);
@@ -2094,9 +2094,9 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_000098BC(tb, 0));
     func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00006064(u, (void *) ((s32)((SuPageCtx *)q)->unk54 + 0x80));
+    func_00006064(u, (void *) ((s32)q->unk54 + 0x80));
     func_0000B978((SuStateObj *)(r), 8);
-    func_000086FC((s32)((SuJobCtx *)a0)->unk50, (s32)((SuPageCtx *)q)->unk54);
+    func_000086FC((s32)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
     return 0;
 }
 #endif
@@ -2758,13 +2758,13 @@ s32 func_0000A114(void) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_0000DC4C(void *arg0) {
+s32 func_0000DC4C(SuMemBuf *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        if (((SuMemBuf *)arg0)->unk38 >= 2U) {
+        if (arg0->unk38 >= 2U) {
             func_0000A108(1);
             var_v1 = 0x80103008;
         }
@@ -3130,8 +3130,8 @@ void func_0000A230(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0000A260(void *arg0) {
-    return ((SuUtil1C_271 *)arg0)->unk20;
+s32 func_0000A260(SuUtil1C_271 *arg0) {
+    return arg0->unk20;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A268);

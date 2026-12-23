@@ -403,7 +403,7 @@ s32 func_000008A4(SuStateObj *arg0) {
     if (arg0->unk24 != 0) {
         ((paf::PhXmList *) (arg0->unk24))->paf::PhXmList::SetItemNum(0);
     }
-    return func_000124D0(arg0) != 0;
+    return func_000124D0((SuUtilFlags *)arg0) != 0;
 }
 #endif
 
@@ -533,8 +533,8 @@ s32 func_00000C8C(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000CE4);
 
-s32 func_00000D74(void *arg0) {
-    return ((SuUtil1C_271 *)arg0)->unk1C;
+s32 func_00000D74(SuUtil1C_271 *arg0) {
+    return arg0->unk1C;
 }
 #endif
 
@@ -584,37 +584,36 @@ void func_00000B14(SuPageCtx *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_000008EC(s32 a, void *b) {
-    u8 *o = (u8 *) a;
+s32 func_000008EC(SdSaveParam *o, void *b) {
     u8 *out = (u8 *) b;
     if (o == 0) return -1;
-    if (((SdSaveParam *)o)->mode < 6) {
-        s32 err = func_00013D7C((const char *) (o + 0x64));
+    if (o->mode < 6) {
+        s32 err = func_00013D7C((const char *) ((u8 *)o + 0x64));
         if (err < 0) return err;
     }
-    if (((SdSaveParam *)o)->mode == 2 || ((SdSaveParam *)o)->mode == 0) {
+    if (o->mode == 2 || o->mode == 0) {
         SuMem_00000464 s;
-        s32 r = func_00009A44(o + 0x3C, (s32) (o + 0x4C), (VStr *) &s);
+        s32 r = func_00009A44((u8 *)o + 0x3C, (s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
         if (func_0000998C((s32) s.unk0) == 0) return 0x80102101;
-        r = func_00013970(s.unk0, (const char *) (o + 0x64));
+        r = func_00013970(s.unk0, (const char *) ((u8 *)o + 0x64));
         if (r <= 0) {
             if (r == -1) return 0x80103008;
             return 0x80102005;
         }
         if (func_00013A48((s32) s.unk0) <= 0) return 0x80102006;
     }
-    if ((((SdSaveParam *)o)->mode & 1) && ((SdSaveParam *)o)->mode < 6) goto get_flag;
+    if ((o->mode & 1) && o->mode < 6) goto get_flag;
 check:
-    if ((((SdSaveParam *)o)->mode & 1) && ((SdSaveParam *)o)->mode < 6) {
-        if (((SdSaveParam *)o)->mode == 3) {
-            void *p = ((SdSaveParam *)o)->newData;
+    if ((o->mode & 1) && o->mode < 6) {
+        if (o->mode == 3) {
+            void *p = o->newData;
             if (p != 0 && ((SuStateObj *)p)->unk0C != 0) return 0x80103008;
         }
-        if (((SdSaveParam *)o)->icon0.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->icon1.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->pic1.path != 0) return 0x80103008;
-        if (((SdSaveParam *)o)->snd0.path != 0) return 0x80103008;
+        if (o->icon0.path != 0) return 0x80103008;
+        if (o->icon1.path != 0) return 0x80103008;
+        if (o->pic1.path != 0) return 0x80103008;
+        if (o->snd0.path != 0) return 0x80103008;
     }
     return 0;
 get_flag:
@@ -944,9 +943,8 @@ extern "C" u16 D_0001F304[];
 extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 
 /* info bar: title text for the dialog mode and the info bar icon */
-extern "C" void func_00001040(void *arg0, u32 mode) {
-    Sd1040 *o = (Sd1040 *) arg0;
-    paf::View *v = o->unk1C->GetView();
+extern "C" void func_00001040(SuPageCtx *o, u32 mode) {
+    paf::View *v = o->host->GetView24();
     struct { VWStr s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
@@ -1175,10 +1173,10 @@ s32 func_000015F0(SdPreviewLoader *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000163C);
 
-void func_00001668(void *arg0, s32 arg1) {
+void func_00001668(SuStateObj *arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = ((SuUtil54_271 *)((SuStateObj *)arg0)->unk04)->unk54;
+    temp_v0 = ((SuUtil54_271 *)arg0->unk04)->unk54;
     if (temp_v0 != NULL) {
         ((SdSaveParam *)temp_v0)->result = arg1;
     }
@@ -1368,18 +1366,18 @@ void func_00001DE8(SuPageWrap *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001E30);
 
-void func_00001EA0(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk08 = arg2;
-    ((SuUtilFlags *)arg0)->unk09 = arg3;
-    ((SuUtilFlags *)arg0)->vptr = &D_000272C0;
+void func_00001EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2, s8 arg3) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk08 = arg2;
+    arg0->unk09 = arg3;
+    arg0->vptr = &D_000272C0;
 }
 
-void func_00001EBC(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk08 = arg2;
-    ((SuUtilFlags *)arg0)->unk09 = arg3;
-    ((SuUtilFlags *)arg0)->vptr = &D_000272C0;
+void func_00001EBC(SuUtilFlags *arg0, s32 arg1, s8 arg2, s8 arg3) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk08 = arg2;
+    arg0->unk09 = arg3;
+    arg0->vptr = &D_000272C0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001ED8);
@@ -1392,13 +1390,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002114);
 #endif
 
 #if FW_VERSION == 250
-void func_00002114(void * arg0, VWStr *arg1) {
+void func_00002114(SuUtilFlags *arg0, VWStr *arg1) {
     void **temp_a0;
     void **temp_a0_2;
 
-    temp_a0 = (void **)((SuStateObj *)((SuUtilFlags *)arg0)->unk04)->unk10;
+    temp_a0 = (void **)((SuStateObj *)arg0->unk04)->unk10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026BC4, -1));
-    temp_a0_2 = ((SuUtilFlags *)arg0)->unk04;
+    temp_a0_2 = arg0->unk04;
     func_00003F08(((s32 (*)(void **))((SuVt *)(*temp_a0_2))->fn10)(temp_a0_2));
     func_0001D04C(0x20000);
 }
@@ -1430,12 +1428,12 @@ void func_00002198(SuPageWrap *arg0, VWStr * arg1) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000021EC(M2C_UNK **arg0, s32 arg1) {
-    func_00001EA0(arg0, arg1, 1, 0);
+    func_00001EA0((SuUtilFlags *)arg0, arg1, 1, 0);
     *arg0 = &D_00027258;
 }
 
 void func_00002224(M2C_UNK **arg0, s32 arg1) {
-    func_00001EA0(arg0, arg1, 1, 0);
+    func_00001EA0((SuUtilFlags *)arg0, arg1, 1, 0);
     *arg0 = &D_00027258;
 }
 
@@ -1464,7 +1462,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000276C);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000279C);
 
 void func_00002854(M2C_UNK **arg0, s32 arg1) {
-    func_00001EA0(arg0, arg1, 0, 1);
+    func_00001EA0((SuUtilFlags *)arg0, arg1, 0, 1);
     *arg0 = &D_000271F0;
 }
 
@@ -1498,22 +1496,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002CF4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002D7C);
 
-void func_00002E54(void *arg0, s32 arg1, s8 arg2) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk09 = arg2;
-    ((SuUtilFlags *)arg0)->vptr = &D_00027188;
-    ((SuUtilFlags *)arg0)->unk08 = 0;
-    sce_paf_private_memset((s32) (arg0 + 0xC), 0, 0x10);
-    ((SuUtilFlags *)arg0)->unk1C = 0;
+void func_00002E54(SuUtilFlags *arg0, s32 arg1, s8 arg2) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk09 = arg2;
+    arg0->vptr = &D_00027188;
+    arg0->unk08 = 0;
+    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    arg0->unk1C = 0;
 }
 
-void func_00002EA0(void *arg0, s32 arg1, s8 arg2) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk09 = arg2;
-    ((SuUtilFlags *)arg0)->vptr = &D_00027188;
-    ((SuUtilFlags *)arg0)->unk08 = 0;
-    sce_paf_private_memset((s32) (arg0 + 0xC), 0, 0x10);
-    ((SuUtilFlags *)arg0)->unk1C = 0;
+void func_00002EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk09 = arg2;
+    arg0->vptr = &D_00027188;
+    arg0->unk08 = 0;
+    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    arg0->unk1C = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002EEC);
@@ -1526,13 +1524,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000031E8);
 #endif
 
 #if FW_VERSION == 250
-void func_000031E8(void * arg0, VWStr *arg1) {
+void func_000031E8(SuUtilFlags *arg0, VWStr *arg1) {
     void **temp_a0;
     void **temp_a0_2;
 
-    temp_a0 = (void **)((SuStateObj *)((SuUtilFlags *)arg0)->unk04)->unk10;
+    temp_a0 = (void **)((SuStateObj *)arg0->unk04)->unk10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026D04, -1));
-    temp_a0_2 = ((SuUtilFlags *)arg0)->unk04;
+    temp_a0_2 = arg0->unk04;
     func_00003F08(((s32 (*)(void **))((SuVt *)(*temp_a0_2))->fn10)(temp_a0_2));
     func_0001D04C(0x20000);
 }
@@ -1613,12 +1611,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003770);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000387C);
 
 void func_000038E8(M2C_UNK **arg0, s32 arg1) {
-    func_00002E54(arg0, arg1, 0);
+    func_00002E54((SuUtilFlags *)arg0, arg1, 0);
     *arg0 = &D_00027120;
 }
 
 void func_0000391C(M2C_UNK **arg0, s32 arg1) {
-    func_00002E54(arg0, arg1, 0);
+    func_00002E54((SuUtilFlags *)arg0, arg1, 0);
     *arg0 = &D_00027120;
 }
 
@@ -1647,7 +1645,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003FDC);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000411C);
 
 void func_00004228(M2C_UNK **arg0, s32 arg1) {
-    func_00002E54(arg0, arg1, 1);
+    func_00002E54((SuUtilFlags *)arg0, arg1, 1);
     *arg0 = &D_000270B8;
 }
 
@@ -1973,7 +1971,7 @@ void func_00001518(s32 a)
     void *j;
     Class_00025348 *l;
 
-    if ((s32)((SuPageCtx *)g)->unk58 >= 3) {
+    if ((s32)g->unk58 >= 3) {
         goto go;
     }
     return;
@@ -2087,19 +2085,19 @@ void func_00007138(M2C_UNK **arg0) {
     *arg0 = &D_00027328;
 }
 
-void func_00007148(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk1D = 0;
-    ((SuUtilFlags *)arg0)->unk20 = 0;
-    func_00007A68((s32)((SuUtilFlags *)arg0)->unk04);
+void func_00007148(SuUtilFlags *arg0) {
+    arg0->unk1D = 0;
+    arg0->unk20 = 0;
+    func_00007A68((s32)arg0->unk04);
 }
 
 Class_00027328_6::~Class_00027328_6() {
 }
 
-void func_000071A4(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk1D = 0;
-    ((SuUtilFlags *)arg0)->unk20 = 0;
-    func_00007758((s32)((SuUtilFlags *)arg0)->unk04);
+void func_000071A4(SuUtilFlags *arg0) {
+    arg0->unk1D = 0;
+    arg0->unk20 = 0;
+    func_00007758((s32)arg0->unk04);
 }
 
 Class_00027328_7::~Class_00027328_7() {
@@ -2433,7 +2431,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
 #if FW_VERSION == 100
 s32 func_00001FF4(void *self) {
     u8 b = 0;
-    s32 r = func_000008EC(*(s32 *) ((u8 *) self + 0x54), &b);
+    s32 r = func_000008EC(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
     if (r < 0) {
         return func_00001A98(r);
     }
@@ -2442,7 +2440,7 @@ s32 func_00001FF4(void *self) {
     p[0x29] = c;
     switch (func_000008C0(self)) {
     case 2:
-        return func_000021DC((SuStateObj *)(self));
+        return func_000021DC((SuPageCtx *)(self));
     case 3:
         return func_00002454(self);
     case 4:
@@ -2481,16 +2479,15 @@ s32 func_000020E0(void *self, s32 a, s32 b)
     }
 }
 
-s32 func_000021DC(SuStateObj *arg0) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
+s32 func_000021DC(SuPageCtx *arg0) {
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
 
-    func_0000F38C(obj_2->pageMgr, 1);
-    temp_a1 = arg0->unk54;
-    var_v0 = func_00009288(arg0->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_0000C0F8(obj_2->pageMgr, 0, arg0->unk28), var_v1 = 0, (var_v0 < 0))) {
+    func_0000F38C(arg0->pageMgr, 1);
+    temp_a1 = (s32) arg0->unk54;
+    var_v0 = func_00009288((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((var_v0 < 0) || (var_v0 = func_0000C0F8(arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -3278,7 +3275,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
         break;
     case 6:
     case 7:
-        func_00013DD0((s32)((SuPageCtx *)arg1)->unk2C, page);
+        func_00013DD0((s32)arg1->unk2C, page);
         func_000142C4(3, 1);
         func_000039A8((s32) arg1);
         break;
@@ -3418,7 +3415,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003B24);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3);
+extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001F5EC;
 struct ScopedVWStr {
     VWStr s;
@@ -3453,7 +3450,7 @@ run:
     }
     case 6:
     case 7: {
-        void *root = ((ViewHost *)((SuPageCtx *)((void *)arg0))->host)->GetView()->PageRoot(D_0001F5DC);
+        void *root = ((SuPageCtx *)((void *)arg0))->host->GetView24()->PageRoot(D_0001F5DC);
         if (root != NULL) {
             void **v1c = (void **)((SuPageCtx *)arg0)->host;
             s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001F5EC, -1);
@@ -3654,7 +3651,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000043C4);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F654);
 
 void func_00003F24(s32 a0, SuPageCtx *arg1) {
-    s32 x = (s32)((SuPageCtx *)arg1)->unk2C;
+    s32 x = (s32)arg1->unk2C;
 
     func_0000C860((void *) x);
     if (a0 != 0) {
@@ -3709,12 +3706,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003FF8);
 extern const u16 D_0001F604[];
 extern M2C_UNK D_0001F608;
 extern M2C_UNK D_00024784;
-extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg1;
-    Su0EA4 *o = (Su0EA4 *)arg1;
-    void *j = o->unk18;
+extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
+    void *j = arg1->jobMgr;
     func_00012714(j, arg2, 3);
-    if (o->unk51 != 0) {
+    if (arg1->unk51 != 0) {
         return;
     }
     if (arg0 != 0) {
@@ -3726,7 +3721,7 @@ extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
     sp.s.len = 0;
     sp.s.Assign(D_0001F604);
     if (arg3 == 1) {
-        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
+        paf::View *view = arg1->host->GetView24();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_00024784, -1);
         sp.s.Assign((const u16 *)txt);
     } else if (arg3 == 2) {
@@ -3734,11 +3729,11 @@ extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
             func_00002DA8((s32)arg1);
             goto cleanup;
         }
-        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
+        paf::View *view = arg1->host->GetView24();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001F608, -1);
         sp.s.Assign((const u16 *)txt);
     }
-    root = ((ViewHost *)obj_2->host)->GetView()->PageRoot(D_0001F5DC);
+    root = arg1->host->GetView24()->PageRoot(D_0001F5DC);
     if (root != NULL) {
         goto show_dlg;
     }
@@ -3746,7 +3741,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784(arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784((s32)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else

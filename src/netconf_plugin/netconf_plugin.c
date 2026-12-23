@@ -8621,8 +8621,7 @@ void func_0000CCAC(void) {
 
     temp_s0 = D_0001E278;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         D_0001E278 = 0;
     }
 }
@@ -8801,8 +8800,7 @@ void func_0000D760(void) {
 
     temp_s0 = D_0001E2C4;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         D_0001E2C4 = 0;
     }
 }
@@ -9084,8 +9082,7 @@ void func_0000E6E4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
+            delete (paf::Module *) temp_s0;
         }
         D_000264D8 = 0;
         func_000033B4(0x02000000, 0);
@@ -9105,8 +9102,7 @@ void func_0000E6E4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
+            delete (paf::Module *) temp_s0;
         }
         D_00024F48 = 0;
         func_000033B4(0x02000000, 0);
@@ -9120,8 +9116,7 @@ void func_0000E6E4(void) {
 
     temp_s0 = D_00020708;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         D_00020708 = 0;
     }
 }
@@ -9740,8 +9735,7 @@ void func_0000F190(void) {
         if (temp_s0 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
+            delete (paf::Module *) temp_s0;
         }
         D_00026524 = 0;
         func_000033B4(0x02000000, 0);
@@ -9761,8 +9755,7 @@ void func_0000F190(void) {
         if (temp_s0 == 0) {
 
         } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
+            delete (paf::Module *) temp_s0;
         }
         D_00024F94 = 0;
         func_000033B4(0x02000000, 0);
@@ -9778,8 +9771,7 @@ void func_0000F190(void) {
 
     temp_s0 = D_00020754;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         D_00020754 = 0;
     }
 }
@@ -10263,8 +10255,7 @@ void func_00015BF8(void) {
 
     temp_s0 = D_00026570;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         D_00026570 = 0;
     }
 }
@@ -10276,8 +10267,7 @@ void func_00015BF8(void) {
 
     temp_s0 = D_00024FE0;
     if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
         D_00024FE0 = 0;
     }
 }
@@ -11873,8 +11863,7 @@ void func_0001509C(void) {
     if (temp_s0 == 0) {
 
     } else {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
     }
     D_0001FEE8 = 0;
     func_0000CF24((const char *) &D_0001CECC);
@@ -11890,8 +11879,7 @@ void func_0001509C(void) {
     if (temp_s0 == 0) {
 
     } else {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
     }
     D_0001E3FC = 0;
     func_0000CF24((const char *) &D_0001CECC);
@@ -12011,8 +11999,7 @@ void func_000189F4(void) {
     if (temp_s0 == 0) {
 
     } else {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
     }
     D_000266D4 = 0;
     func_00003E5C((s32) &D_0001F384);
@@ -12029,8 +12016,7 @@ void func_000189F4(void) {
     if (temp_s0 == 0) {
 
     } else {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
     }
     D_00025144 = 0;
     func_00003E5C((s32) &D_0001F384);
@@ -12046,8 +12032,7 @@ void func_000189F4(void) {
     if (temp_s0 == 0) {
 
     } else {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) (temp_s0));
+        delete (paf::Module *) temp_s0;
     }
     D_0002097C = 0;
     func_000100AC((s32) &D_0001F384);

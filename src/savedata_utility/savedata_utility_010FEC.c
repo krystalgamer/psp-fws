@@ -603,7 +603,7 @@ void func_0001244C(void *o, s32 x) {
     SuList l;
     SuList l2;
     ((void (*)(SuList *, SuList *)) func_00012B78)(&l, &l2);
-    func_00012C0C((Unk_func_00012C0C_0 *) &l);
+    func_00012C0C((VList *) &l);
     *(s32 *) ((u8 *) o + 0x38) = 0;
     func_00012C68((Vec12 *)((u8 *) o + 8), &l);
     func_00012BB4((void **) &l);
@@ -611,7 +611,7 @@ void func_0001244C(void *o, s32 x) {
 
 #if FW_VERSION < 282
 void func_0000A990(s32 arg0) {
-    func_00012CF0(arg0 + 8);
+    func_00012CF0((SuStateObj *)(arg0 + 8));
 }
 #endif
 
@@ -675,7 +675,7 @@ s32 func_0000ABD8(SuStateObj *arg0) {
 
 #if FW_VERSION >= 282
 void func_0001249C(s32 arg0) {
-    func_00012CF0(arg0 + 8);
+    func_00012CF0((SuStateObj *)(arg0 + 8));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000124B8);
@@ -959,8 +959,7 @@ void func_00012BB4(void **arg0) {
 #endif
 
 #if FW_VERSION >= 102
-void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
-    VList *list = (VList *)arg0;
+void func_00012C0C(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -984,8 +983,7 @@ void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012C68);
 
-s32 func_00012CF0(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_00012CF0(SuStateObj *obj) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
@@ -998,7 +996,7 @@ s32 func_00012CF0(s32 arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0001300C(arg0, temp_v0 - 0xA);
+        var_v0 = func_0001300C((s32) obj, temp_v0 - 0xA);
     }
     return var_v0;
 }
@@ -1262,8 +1260,8 @@ s32 func_0000BA10(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000BA20(void *arg0, s32 arg1) {
-    if (!(((u8)((SuFlagEntry *)arg0)->flags) & 1) && arg1 == ((SuFlagEntry *)arg0)->unk10) {
+s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
+    if (!(((u8)arg0->flags) & 1) && arg1 == arg0->unk10) {
         return 1;
     }
     return 0;

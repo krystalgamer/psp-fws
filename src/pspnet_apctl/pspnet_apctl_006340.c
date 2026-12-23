@@ -1383,33 +1383,33 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009334);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 *func_0000936C(void *arg0) {
+s32 *func_0000936C(SceNetApctlEapolCtx *arg0) {
     s32 *temp_a1;
 
-    temp_a1 = (s32 *)((SceNetApctlEapolCtx *)arg0)->queueHead;
-    if (((SceNetApctlEapolCtx *)arg0)->queueTail == temp_a1) {
-        ((SceNetApctlEapolCtx *)arg0)->queueTail = 0;
+    temp_a1 = (s32 *)arg0->queueHead;
+    if (arg0->queueTail == temp_a1) {
+        arg0->queueTail = 0;
     }
     if (temp_a1 != NULL) {
-        ((SceNetApctlEapolCtx *)arg0)->queueHead = (s32 *) *temp_a1;
+        arg0->queueHead = (s32 *) *temp_a1;
     }
-    ((SceNetApctlEapolCtx *)arg0)->unk2390 = 0;
+    arg0->unk2390 = 0;
     return temp_a1;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-M2C_UNK *func_0000936C(void *arg0) {
+M2C_UNK *func_0000936C(SceNetApctlEapolCtx *arg0) {
     M2C_UNK *temp_a1;
 
-    temp_a1 = (M2C_UNK *)((SceNetApctlEapolCtx *)arg0)->queueHead;
-    if (((SceNetApctlEapolCtx *)arg0)->queueTail == temp_a1) {
-        ((SceNetApctlEapolCtx *)arg0)->queueTail = 0;
+    temp_a1 = (M2C_UNK *)arg0->queueHead;
+    if (arg0->queueTail == temp_a1) {
+        arg0->queueTail = 0;
     }
     if (temp_a1 != NULL) {
-        ((SceNetApctlEapolCtx *)arg0)->queueHead = (M2C_UNK *) *temp_a1;
+        arg0->queueHead = (M2C_UNK *) *temp_a1;
     }
-    ((SceNetApctlEapolCtx *)arg0)->unk2390 = 0;
+    arg0->unk2390 = 0;
     return temp_a1;
 }
 #endif

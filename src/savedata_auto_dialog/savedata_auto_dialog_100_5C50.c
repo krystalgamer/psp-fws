@@ -226,9 +226,8 @@ extern "C" const char D_0001FAFC[20] = "msgshare_opt_del";
 extern "C" u16 D_0001FAB4[];
 extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 
-extern "C" void func_0000623C(void *arg0, u32 mode) {
-    Sd642C *o = (Sd642C *) arg0;
-    paf::View *v = o->unk1C->GetView();
+extern "C" void func_0000623C(SuPageCtx *o, u32 mode) {
+    paf::View *v = o->host->GetView24();
     struct { VWStr s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
@@ -336,13 +335,13 @@ void func_00006714(s32 a)
     void *j;
     Class_00020098Ex *l;
 
-    if ((s32)((SuPageCtx *)g)->unk58 >= 3) {
+    if ((s32)g->unk58 >= 3) {
         goto go;
     }
     return;
 go:
     if (func_00001870(g) == 4) {
-        l = (Class_00020098Ex *)((SuPageCtx *)g)->pageMgr;
+        l = (Class_00020098Ex *)g->pageMgr;
         idx = -1;
         if (g->list->itemCount != 0) {
             idx = g->list->curIndex;
@@ -358,7 +357,7 @@ go:
 
 s32 func_000067C8(void *self) {
     u8 b = 0;
-    s32 r = func_0000189C(*(s32 *) ((u8 *) self + 0x54), &b);
+    s32 r = func_0000189C(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
     if (r < 0) {
         return (s32) func_00001F34(r);
     }
@@ -367,7 +366,7 @@ s32 func_000067C8(void *self) {
     p[0x29] = c;
     switch (func_00001870(self)) {
     case 2:
-        return func_000069B0((SuStateObj *)(self));
+        return func_000069B0((SuPageCtx *)(self));
     case 3:
         return func_00006C28(self);
     case 4:
@@ -403,16 +402,15 @@ s32 func_000068B4(void *self, s32 a, s32 b)
     }
 }
 
-s32 func_000069B0(SuStateObj *arg0) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
+s32 func_000069B0(SuPageCtx *arg0) {
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
 
-    func_0000F76C((SuStateObj *)(obj_2->pageMgr), 1);
-    temp_a1 = arg0->unk54;
-    var_v0 = func_00009668(arg0->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(obj_2->pageMgr, 0, arg0->unk28), var_v1 = 0, (var_v0 < 0))) {
+    func_0000F76C((SuStateObj *)(arg0->pageMgr), 1);
+    temp_a1 = (s32) arg0->unk54;
+    var_v0 = func_00009668((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0(arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;

@@ -223,8 +223,8 @@ s32 func_00000B78(void);
 s32 func_00000B9C(void);
 s32 func_00000C28(void);
 s32 func_00000C30(void);
-s32 func_00000C38(void *arg0);
-s32 func_00000C50(void *arg0);
+s32 func_00000C38(IoDrvObj *arg0);
+s32 func_00000C50(IoDrvObj *arg0);
 s32 func_00000D04(s32, s32);
 SceIoDeviceList *func_000016D4(const char *drive);
 void func_00001758(SceIoDeviceList *list);
@@ -239,7 +239,7 @@ s32 func_00001B1C(SceIoIob **outIob);
 void func_00001B9C(s32 arg0);
 s32 func_00001BF0(SceIoIob *iob);
 #if FW_VERSION == 270
-s32 func_00001C80(void *arg0);
+s32 func_00001C80(IoDrvObj *arg0);
 #endif
 void func_00001CB8(s32 arg0);
 #if FW_VERSION == 270
@@ -259,7 +259,7 @@ s32 func_00003A6C(SceIoIob *iob);
 void func_00003D68(void);
 s32 func_0000467C(void);
 u32 func_00004690(s32 arg0, void *arg1, u32 arg2);
-s32 func_0000557C(void *arg0);
+s32 func_0000557C(IoDrvObj *arg0);
 s32 func_000055A4(void);
 void gets(s32 arg0);
 s32 init_iob_table(void);

@@ -527,13 +527,13 @@ struct Wgt1B5C8 {
 
 extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
 
-extern "C" void func_0001B5C8(void *arg0) {
-    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)arg0)->unk14;
+extern "C" void func_0001B5C8(VideoStateObj *arg0) {
+    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
     if (__builtin_expect(w != NULL, 0)) {
-        ((VideoStateObj *)arg0)->unk20 = (s32)(
+        arg0->unk20 = (s32)(
             (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
-             ((Wgt1B5C8 *)((paf::PhWidget *)((VideoStateObj *)arg0)->unk14)->FindChild(s_msgbox_text, 0))->IsInherit(paf::PhText::WidgetType()))
-            ? ((paf::PhWidget *)((VideoStateObj *)arg0)->unk14)->FindChild(s_msgbox_text, 0)
+             ((Wgt1B5C8 *)((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0))->IsInherit(paf::PhText::WidgetType()))
+            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
             : NULL);
     }
 }

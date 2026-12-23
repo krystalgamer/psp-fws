@@ -71,9 +71,10 @@ struct Q_24F04 {
     volatile u32 cap;
     s32 m10;
     u8 pad14[4];
-    u8 mtx[0x10];
+    CMutex mtx;
+    u8 pad20[8];
     void Remove(s32 val) {
-        ((CMutex *)mtx)->Lock();
+        mtx.Lock();
         for (u32 i = 0; i < count; i++) {
             if (data[i] == val) {
                 s32 v = data[i];
@@ -85,7 +86,7 @@ struct Q_24F04 {
                 break;
             }
         }
-        ((CMutex *)mtx)->Unlock();
+        mtx.Unlock();
     }
     bool Full() const { return count >= cap; }
     void Clear() { count = 0; }
@@ -93,7 +94,8 @@ struct Q_24F04 {
 struct Obj24F04 {
     u8 pad0[0x40];
     Sink40_24F04 *sink;
-    u8 mtx[0xC];
+    CMutex mtx;
+    u8 pad4C[4];
     Node50_24F04 *head;
     Node50_24F04 **tail;
     u8 pad58[0x188];
@@ -104,12 +106,12 @@ extern "C" s32 func_00025244(Obj24F04 *, Node50_24F04 *);
 extern "C" void func_00024F04(Obj24F04 *self, u32 cmd, Node50_24F04 *item) {
     switch (cmd) {
     case 2:
-        ((CMutex *)self->mtx)->Lock();
+        self->mtx.Lock();
         self->q.Clear();
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         break;
     case 4:
-        ((CMutex *)self->mtx)->Lock();
+        self->mtx.Lock();
         if (self->q.Full()) {
             *self->tail = item;
             self->tail = &item->next;
@@ -118,10 +120,10 @@ extern "C" void func_00024F04(Obj24F04 *self, u32 cmd, Node50_24F04 *item) {
             func_00025244(self, item);
             self->sink->Put(item);
         }
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         break;
     case 5:
-        ((CMutex *)self->mtx)->Lock();
+        self->mtx.Lock();
         self->q.Remove((s32)item);
         if (self->head != 0) {
             Node50_24F04 *n = self->head;
@@ -132,7 +134,7 @@ extern "C" void func_00024F04(Obj24F04 *self, u32 cmd, Node50_24F04 *item) {
             func_00025244(self, n);
             self->sink->Put(n);
         }
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         break;
     case 0:
     case 1:

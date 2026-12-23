@@ -215,12 +215,12 @@ s32 func_00000C30(void) {
     return 0;
 }
 
-s32 func_00000C38(void *arg0) {
-    return (((IoDrvObj *)arg0)->fd < 3) ? 0 : 0x80010006;
+s32 func_00000C38(IoDrvObj *arg0) {
+    return (arg0->fd < 3) ? 0 : 0x80010006;
 }
 
-s32 func_00000C50(void *arg0) {
-    return (((IoDrvObj *)arg0)->fd < 3) ? 0 : 0x80010006;
+s32 func_00000C50(IoDrvObj *arg0) {
+    return (arg0->fd < 3) ? 0 : 0x80010006;
 }
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00000C68);
@@ -748,10 +748,10 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001D08);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_00001C80(void *arg0) {
-    if (((IoDrvObj *)arg0)->unk34 == 0) {
-        ((IoDrvObj *)arg0)->unk34 = 1;
-        if (((IoDrvObj *)arg0)->unk30 != 0) {
+s32 func_00001C80(IoDrvObj *arg0) {
+    if (arg0->unk34 == 0) {
+        arg0->unk34 = 1;
+        if (arg0->unk30 != 0) {
             sceKernelPowerLockForUser(0);
         } else {
             sceKernelPowerLock(0);
@@ -3228,9 +3228,9 @@ u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
 #endif
 
 #if FW_VERSION >= 350
-s32 func_0000557C(void *arg0) {
+s32 func_0000557C(IoDrvObj *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((IoDrvObj *)arg0)->unkC;
+    return arg0->unkC;
 }
 
 s32 func_000055A4(void) {

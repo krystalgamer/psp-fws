@@ -37,9 +37,10 @@ struct Q_230FC {
     volatile u32 cap;
     s32 m10;
     u8 pad14[4];
-    u8 mtx[0x10];
+    CMutex mtx;
+    u8 pad20[8];
     void Remove(s32 val) {
-        ((CMutex *)mtx)->Lock();
+        mtx.Lock();
         for (u32 i = 0; i < count; i++) {
             if (data[i] == val) {
                 s32 v = data[i];
@@ -51,7 +52,7 @@ struct Q_230FC {
                 break;
             }
         }
-        ((CMutex *)mtx)->Unlock();
+        mtx.Unlock();
     }
     bool Full() const { return count >= cap; }
     void Clear() { count = 0; }
@@ -63,7 +64,8 @@ public:
     virtual void vfunc1C(Node60_230FC *);
     u8 pad4[0x3C];
     Sink40_230FC *sink;
-    u8 mtx[0xC];
+    CMutex mtx;
+    u8 pad4C[4];
     s32 unk50;
     s32 unk54;
     u8 pad58[4];
@@ -80,7 +82,7 @@ extern "C" void func_000230FC(Obj230FC *self, u32 cmd, s32 a2, s32 a3, Node60_23
     case 0:
         break;
     case 4:
-        ((CMutex *)self->mtx)->Lock();
+        self->mtx.Lock();
         if (a2 != 0) {
             self->unk50 = a2;
         }
@@ -98,16 +100,16 @@ extern "C" void func_000230FC(Obj230FC *self, u32 cmd, s32 a2, s32 a3, Node60_23
                 self->tail = &item->next;
                 item->next = 0;
             } else {
-                ((CMutex *)self->mtx)->Unlock();
+                self->mtx.Unlock();
                 self->vfunc1C(item);
-                ((CMutex *)self->mtx)->Lock();
+                self->mtx.Lock();
                 self->sink->Put(item);
             }
         }
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         break;
     case 5:
-        ((CMutex *)self->mtx)->Lock();
+        self->mtx.Lock();
         self->q.Remove(a2);
         if (self->head != 0) {
             Node60_230FC *n = self->head;
@@ -115,12 +117,12 @@ extern "C" void func_000230FC(Obj230FC *self, u32 cmd, s32 a2, s32 a3, Node60_23
             if (self->head == 0) {
                 self->tail = &self->head;
             }
-            ((CMutex *)self->mtx)->Unlock();
+            self->mtx.Unlock();
             self->vfunc1C(n);
-            ((CMutex *)self->mtx)->Lock();
+            self->mtx.Lock();
             self->sink->Put(n);
         }
-        ((CMutex *)self->mtx)->Unlock();
+        self->mtx.Unlock();
         break;
     }
 }

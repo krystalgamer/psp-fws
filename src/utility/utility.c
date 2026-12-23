@@ -3135,37 +3135,37 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityUnloadModule);
 
 INCLUDE_ASM("nonmatchings/utility", func_00002DAC);
 
-s32 func_00002E88(void *arg0) {
+s32 func_00002E88(UtilModCtx *arg0) {
     void *sp0;
     s32 temp_v1;
 
-    temp_v1 = ((UtilModCtx *)arg0)->modId;
+    temp_v1 = arg0->modId;
     if (temp_v1 >= 0) {
         sceKernelStopModule(temp_v1, 0U, NULL, &sp0, NULL);
-        sceKernelUnloadModule(((UtilModCtx *)arg0)->modId);
+        sceKernelUnloadModule(arg0->modId);
     }
-    ((UtilModCtx *)arg0)->modId = -1;
+    arg0->modId = -1;
     return 0;
 }
 
 INCLUDE_ASM("nonmatchings/utility", func_00002EE0);
 
-s32 func_00002FA0(void *arg0) {
+s32 func_00002FA0(UtilModCtx *arg0) {
     void *sp0;
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_v1 = ((UtilModCtx *)arg0)->modId;
+    temp_v1 = arg0->modId;
     if (temp_v1 >= 0) {
         sceKernelStopModule(temp_v1, 0U, NULL, &sp0, NULL);
-        sceKernelUnloadModule(((UtilModCtx *)arg0)->modId);
+        sceKernelUnloadModule(arg0->modId);
     }
-    temp_v1_2 = ((UtilModCtx *)arg0)->modId2;
+    temp_v1_2 = arg0->modId2;
     if (temp_v1_2 >= 0) {
         sceKernelFreePartitionMemory(temp_v1_2);
     }
-    ((UtilModCtx *)arg0)->modId = -1;
-    ((UtilModCtx *)arg0)->modId2 = -1;
+    arg0->modId = -1;
+    arg0->modId2 = -1;
     return 0;
 }
 #endif
@@ -5429,18 +5429,18 @@ s32 func_00004174(struct Unk_func_00005054_0 *arg0) {
     return var_s0;
 }
 
-s32 func_000041CC(void *arg0) {
+s32 func_000041CC(UtilModCtx *arg0) {
     s32 temp_v0;
     s32 var_s0;
 
     temp_v0 = func_00005230();
     var_s0 = temp_v0;
     if (temp_v0 >= 0) {
-        var_s0 = func_000046B8(((UtilModCtx *)arg0)->unk0);
+        var_s0 = func_000046B8(arg0->unk0);
     }
     func_0000532C();
     func_000052B0();
-    ((UtilModCtx *)arg0)->unk4 = var_s0;
+    arg0->unk4 = var_s0;
     return var_s0;
 }
 
@@ -5533,7 +5533,7 @@ INCLUDE_ASM("nonmatchings/utility", func_00004F98);
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00004F98(void *arg0) {
+s32 func_00004F98(UtilModCtx *arg0) {
     void *sp0;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -5542,14 +5542,14 @@ s32 func_00004F98(void *arg0) {
     temp_v0 = func_000060B4();
     var_s0 = temp_v0;
     if (temp_v0 >= 0) {
-        temp_v0_2 = func_000048D4(((UtilModCtx *)arg0)->unk0, &sp0, 0);
+        temp_v0_2 = func_000048D4(arg0->unk0, &sp0, 0);
         var_s0 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             func_00004C00(&sp0);
         }
     }
     func_0000613C();
-    ((UtilModCtx *)arg0)->unk4 = var_s0;
+    arg0->unk4 = var_s0;
     return var_s0;
 }
 #endif

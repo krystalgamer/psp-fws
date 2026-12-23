@@ -721,7 +721,7 @@ void func_000002D8(void) {
     if (D_00057208 == 0) {
 
     } else {
-        func_00000C0C((void *) D_00057208);
+        func_00000C0C((VideoMainObj *) D_00057208);
     }
 }
 
@@ -756,8 +756,8 @@ void func_00000BEC(VideoMainObj *arg0) {
     func_000375CC((s32) arg0);
 }
 
-void func_00000C0C(void *arg0) {
-    if (((VideoMainObj *)arg0)->unk24 != 1) {
+void func_00000C0C(VideoMainObj *arg0) {
+    if (arg0->unk24 != 1) {
         func_00037568((s32) arg0);
     }
 }
