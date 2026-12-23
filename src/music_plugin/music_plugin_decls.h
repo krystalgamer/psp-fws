@@ -1067,6 +1067,8 @@ public:
 #if FW_VERSION == 100
 class Class_0005F880 : public Class_0005FDD0, public Class_00060900 {
 public:
+    Class_0005F880();
+    Class_0005F880(const void *arg1);
     virtual ~Class_0005F880();
     virtual void v0();
     virtual void v1();
@@ -1285,6 +1287,12 @@ public:
 /* vtable _ZTV14Class_00060B50 is data (vptr = label - 8 + 8) */
 class Class_00060B50 : public Class_00060D70, public Class_00060D58, public Class_00060B08 {
 public:
+#if FW_VERSION == 100
+    s32 unk3C;
+    s32 unk40;
+    Class_00060B50();
+    Class_00060B50(s32 arg1);
+#endif
     virtual ~Class_00060B50();
     virtual void b08();
     virtual void b0C();
@@ -1659,6 +1667,8 @@ class Class_00060968 : public Class_00061158 {
 public:
     virtual ~Class_00060968();
 #if FW_VERSION == 100
+    Class_00060968();
+    Class_00060968(s32 arg1);
     virtual void v08();
     virtual void v0C();
     virtual void v10();
@@ -1692,9 +1702,7 @@ public:
 class Class_00060EF0 : public Class_00061198 {
 public:
     virtual ~Class_00060EF0();
-#if FW_VERSION == 100
-    u8 pad3C[0x08];
-#else
+#if FW_VERSION != 100
     u8 padC[0x38];
 #endif
     s32 unk44;
@@ -1706,9 +1714,7 @@ public:
 class Class_00060FB8 : public Class_00061198 {
 public:
     virtual ~Class_00060FB8();
-#if FW_VERSION == 100
-    u8 pad3C[0x08];
-#else
+#if FW_VERSION != 100
     u8 padC[0x38];
 #endif
     s32 unk44;
@@ -1720,9 +1726,7 @@ public:
 class Class_00061028 : public Class_00061198 {
 public:
     virtual ~Class_00061028();
-#if FW_VERSION == 100
-    u8 pad3C[0x08];
-#else
+#if FW_VERSION != 100
     u8 padC[0x38];
 #endif
     s32 unk44;
@@ -5115,7 +5119,6 @@ void _ZN14Class_0005E670C2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);
-void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
@@ -5138,22 +5141,17 @@ void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00060900C2Ev(s32 **arg0);
 s32 _ZN14Class_00060968D0Ev(s32);
 s32 _ZN14Class_00060B50D0Ev(s32);
 s32 _ZN14Class_00060BC0D0Ev(s32);
 void _ZN14Class_00060D20C2Ev(s32 **arg0);
-void _ZN14Class_00060D58C2Ev(s32 **arg0);
-void _ZN14Class_00060D70C2Ev(s32 **arg0);
 s32 _ZN14Class_00060EB8D0Ev(s32);
-void _ZN14Class_000610F0C2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00061168C2Ev(s32 **arg0);
 void _ZN14Class_00061208C2Ev(s32 **arg0);
 void _ZN14Class_00061220C2Ev(s32 **arg0);
 #if FW_VERSION == 100

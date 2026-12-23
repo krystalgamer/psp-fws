@@ -25,40 +25,15 @@ static inline void init_3FF60_members(u8 *self) {
     *(s32 *)(self + 0x4180) = -1;
 }
 
-extern "C" void func_0003FF60(u8 *self) {
-    _ZN14Class_0005FDD0C2Ev((s32 **)self);
-    _ZN14Class_00060900C2Ev((s32 **)(self + 4));
-    *(void **)self = (u8 *)&D_0005F880;
-    *(void **)(self + 4) = (u8 *)&D_0005F880 + 0x30;
+Class_0005F880::Class_0005F880() {
+    u8 *self = (u8 *)this;
     func_0004CD9C(self + 8);
     init_3FF60_members(self);
 }
 
-extern "C" void func_00040088(u8 *self) {
-    _ZN14Class_0005FDD0C2Ev((s32 **)self);
-    _ZN14Class_00060900C2Ev((s32 **)(self + 4));
-    *(void **)self = (u8 *)&D_0005F880;
-    *(void **)(self + 4) = (u8 *)&D_0005F880 + 0x30;
-    func_0004CD9C(self + 8);
-    init_3FF60_members(self);
-}
-
-extern "C" void func_000401B0(u8 *self, const void *arg1) {
-    _ZN14Class_0005FDD0C2Ev((s32 **)self);
-    _ZN14Class_00060900C2Ev((s32 **)(self + 4));
-    *(void **)self = (u8 *)&D_0005F880;
-    *(void **)(self + 4) = (u8 *)&D_0005F880 + 0x30;
+Class_0005F880::Class_0005F880(const void *arg1) {
+    u8 *self = (u8 *)this;
     func_0004CE58(self + 8, arg1);
-    init_3FF60_members(self);
-}
-
-extern "C" void func_000402E0(s32 a0, s32 a1) {
-    u8 *self = (u8 *)a0;
-    _ZN14Class_0005FDD0C2Ev((s32 **)self);
-    _ZN14Class_00060900C2Ev((s32 **)(self + 4));
-    *(void **)self = (u8 *)&D_0005F880;
-    *(void **)(self + 4) = (u8 *)&D_0005F880 + 0x30;
-    func_0004CE58(self + 8, (const void *)a1);
     init_3FF60_members(self);
 }
 #endif
