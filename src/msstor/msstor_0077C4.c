@@ -522,7 +522,119 @@ s32 func_000080E4(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
 #endif
 
+#if FW_VERSION < 103
+s32 func_000086F4(SceMSstorDev *dev, s32 block, s32 startPage, s32 endPage, u8 *buf, u8 *extra) {
+    u8 ovr[0x10];
+    s32 state;
+    s32 errPages;
+    s32 total;
+    u8 *bufTop;
+    s32 retry = 2;
+    u8 first;
+    u8 *extraTop;
+    s32 ret;
+    s32 n;
+    s32 done;
+    u8 page;
+    u8 errPage;
+
+    if (startPage < 0) {
+        return -1;
+    }
+    if (endPage < startPage) {
+        return -1;
+    }
+    do {
+        sceMScmClearALEvents(dev->hc);
+        if (dev->parallel == 1) {
+            sceMScmIconLoadUcode(dev->hc, 0, D_00009698, 0x60);
+        } else {
+            sceMScmIconLoadUcode(dev->hc, 0, D_000094BC, 0x66);
+        }
+        page = startPage;
+        n = endPage - startPage + 1;
+        extraTop = extra;
+        bufTop = buf;
+        total = n;
+        dev->hc->reg->unk14 = block;
+        first = page;
+        errPages = 0;
+        dev->hc->reg->unk0 = 0;
+        do {
+            sceMScmClearALEvents(dev->hc);
+            dev->hc->reg->unk10 = n;
+            dev->hc->reg->unk16 = page;
+            asm volatile("sync");
+            ret = sceMScmStartReadDataDMA(dev->hc, extra, n << 2, buf, n << 9, 2, 4, (n << 10) + 0x18A88);
+            if (ret < 0) {
+                goto fail;
+            }
+            ret = sceMScmIconStartUcode(dev->hc, 0, 1000);
+            if (ret < 0) {
+                sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+                goto fail;
+            }
+            ret = func_000019C8(dev, 5000, 4);
+            if (ret == 0 && sceMScmWaitAndEndDMA(dev->hc, 2, 0) == 0) {
+                break;
+            }
+            sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+            if (ret != -7) {
+                return ret;
+            }
+            /* The transfer stopped early: read the failing page directly and go on after it. */
+            n = dev->hc->reg->unk10;
+            done = total - n;
+            page = startPage + done;
+            errPages |= 1 << page;
+            ret = func_0000083C(dev, 0x16, 4, extraTop + (done << 2));
+            if (ret != 0) {
+                return ret;
+            }
+            errPage = page;
+            buf = bufTop + (done << 9);
+            n--;
+            ret = func_000047C8(dev, buf);
+            extra = extraTop + ((total - n) << 2);
+            buf = bufTop + ((total - n) << 9);
+            page = errPage + 1;
+            if (ret != 0) {
+                return ret;
+            }
+        } while (n != 0);
+        if (errPages == 0) {
+            return 0;
+        }
+        break;
+    fail:
+        sceMScmGetSlotState(dev->hc, &state);
+        if (state == 2) {
+            break;
+        }
+        retry--;
+        sceMScmResetHC(dev->hc, 2);
+        sceMScmResetHC(dev->hc, 4);
+        func_00006CD8(dev, 150000, 0);
+    } while (retry != -1);
+    ovr[0] = 0xBF;
+    for (errPage = first; errPage <= (u8)endPage; errPage++, extraTop += 4) {
+        s32 mask = 1 << errPage;
+
+        if (errPages & mask) {
+            extraTop[0] &= 0xBF;
+            ret = func_0000366C(dev, block, errPage, ovr);
+            if (ret != 0) {
+                if (ret != -13 && ret != -12) {
+                    return ret;
+                }
+            }
+        }
+    }
+    return -7;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000086F4);
+#endif
 
 #if FW_VERSION < 103
 s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, u8 *extra)
