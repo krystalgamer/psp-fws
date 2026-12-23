@@ -5,3 +5,8 @@ func_0010740C  # inflate decode core fragment, fixed regs $20/$24/$25
 func_00107498  # inflate decode core fragment, fixed regs $20/$24/$25
 func_00107524  # inflate decode core fragment, fixed regs $20/$24/$25
 func_00107528  # inflate decode core fragment, fixed regs $20/$24/$25
+func_00107640  # inflate decode core fragment, rotrv/rotr/neg/$1, jumps into func_00107120 labels
+sce_paf_private_setjmp  # handwritten setjmp (.S): saves $16-$31, $f0-$f31, cfc1 $9, $31
+func_001506B0  # handwritten setjmp helper (.S): non-ABI reg $24 base, stores $8-$15
+sce_paf_private_longjmp  # handwritten longjmp (.S): restores $16-$31, $f0-$f31, ctc1 $8, $31, uses $1
+func_0015081C  # handwritten longjmp helper (.S): non-ABI reg $24 base, loads $8-$15
