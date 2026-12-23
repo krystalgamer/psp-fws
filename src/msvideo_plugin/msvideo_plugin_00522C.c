@@ -115,9 +115,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000055AC);
 #endif
 
 #if FW_VERSION == 100
-void func_000055AC(void *arg0, u32 arg1, s32 arg2) {
+void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2) {
     if (func_00004380(arg0) == 2) {
-        if ((arg1 < (u32) ((VideoStateObj *)arg0)->unk24) || ((u32) ((VideoStateObj *)arg0)->unk28 < arg1)) {
+        if ((arg1 < (u32) arg0->unk24) || ((u32) arg0->unk28 < arg1)) {
             func_00005420((s32) arg0);
         }
     }
@@ -537,7 +537,7 @@ struct Obj5D00 {
     virtual void v20(); virtual void v24(); virtual void v28();
 };
 extern "C" s32 func_0000EF10(void *);
-extern "C" void func_0000D7B8(void *, float);
+extern "C" void func_0000D7B8(VideoStateObj *, float);
 extern "C" void func_00000C38(s32, s32, void (*)(void));
 extern "C" void func_00005F88(void);
 extern "C" const float D_00061A8C;
@@ -549,7 +549,7 @@ extern "C" void func_00005D00(s32 *self) {
             o->v28();
             o->v18();
         }
-        func_0000D7B8(o, D_00061A8C);
+        func_0000D7B8((VideoStateObj *) o, D_00061A8C);
     }
     func_00000C38(scePaf_BB3CBD19(self[1], (s32) "msgvideoms_del_video_ask", -1), 0x12B, func_00005F88);
 }
@@ -886,12 +886,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006258);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000064E8(s32, s32);
+extern "C" void func_000064E8(u8 *, s32);
 
 extern "C" void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 t = D_00065FB0;
     if (t) {
-        func_000064E8(t, a3);
+        func_000064E8((u8 *) t, a3);
     }
 }
 #endif
@@ -911,8 +911,7 @@ extern "C" void func_00006628(void);
 namespace vsh { void BusyIcon_Dec(); }
 
 /* show the result dialog of the job (mode 0: ok) */
-extern "C" void func_000064E8(s32 arg0, s32 arg1) {
-    u8 *self = (u8 *) arg0;
+extern "C" void func_000064E8(u8 *obj, s32 arg1) {
     u32 mode = arg1;
     vsh::BusyIcon_Dec();
     Msg64E8 t = D_00061A60;
@@ -925,20 +924,20 @@ extern "C" void func_000064E8(s32 arg0, s32 arg1) {
         func_0000D820((O0D820 *) p, mode != 0 ? 1.0f : 0.0f);
     }
     if (mode == 0) {
-        if (__builtin_expect(((VideoStateObj *)self)->unk20 != 0, 0)) {
-            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk20;
+        if (__builtin_expect(((VideoStateObj *)obj)->unk20 != 0, 0)) {
+            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk20;
             ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
         }
-        if (__builtin_expect(((VideoStateObj *)self)->unk24 != 0, 0)) {
-            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk24;
+        if (__builtin_expect(((VideoStateObj *)obj)->unk24 != 0, 0)) {
+            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk24;
             ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
         }
-        if (__builtin_expect(((VideoStateObj *)self)->unk28 != 0, 0)) {
-            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk28;
+        if (__builtin_expect(((VideoStateObj *)obj)->unk28 != 0, 0)) {
+            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk28;
             ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
         }
     }
-    func_00000C38(scePaf_BB3CBD19(((VideoStateObj *)self)->unk04, (M2C_UNK *) msg, -1), 9, mode == 0 ? func_00006628 : func_00006848);
+    func_00000C38(scePaf_BB3CBD19(((VideoStateObj *)obj)->unk04, (M2C_UNK *) msg, -1), 9, mode == 0 ? func_00006628 : func_00006848);
 }
 /* alignment pad + the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061AA8 */
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0004642C);
@@ -5558,10 +5557,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D720);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000D7B8(void *arg0, f32 fparg0);
+extern "C" void func_0000D7B8(VideoStateObj *obj, f32 fparg0);
 
-void func_0000D7B8(void *arg0, f32 fparg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+void func_0000D7B8(VideoStateObj *obj, f32 fparg0) {
     s32 temp_v0;
 
     temp_v0 = obj->unk28;

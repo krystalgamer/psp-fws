@@ -822,10 +822,10 @@ INCLUDE_ASM("nonmatchings/usbcam", func_00008EA8);
 INCLUDE_ASM("nonmatchings/usbcam", func_00009124);
 
 void func_000091A8(s32 arg0, s32 arg1, void **arg2) {
-    void *temp_a2;
+    UsbcamDesc *temp_a2;
 
     temp_a2 = ((UsbcamDev *)(*arg2))->desc;
-    ((UsbcamDesc *)temp_a2)->b8 = (u8) (((UsbcamDesc *)temp_a2)->b8 + D_0000BA78);
+    temp_a2->b8 = (u8) (temp_a2->b8 + D_0000BA78);
 }
 
 INCLUDE_ASM("nonmatchings/usbcam", func_000091C8);

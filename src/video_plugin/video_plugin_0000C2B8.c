@@ -2983,14 +2983,13 @@ struct Obj6AD4 {
 
 extern const char kFailed10608[0x24];
 
-extern "C" s32 func_00010608(s32 arg0) {
-    paf::View *view = (paf::View *)arg0;
+extern "C" s32 func_00010608(paf::View *view) {
     D_00045A7C = view;
     if (view->resource != 0) {
         view->unk1D4 = (void *)func_000103C8;
         view->pageActivated = (void (*)(paf::View *, void *))func_00010550;
         view->pageClosed = (void (*)(paf::View *, void *))func_000105D0;
-        D_00045A80 = (void *)func_0000FE78(arg0);
+        D_00045A80 = (void *)func_0000FE78((s32) view);
         s32 v;
         {
             paf::View::Argument a = view->GetArg("video_player");

@@ -310,11 +310,11 @@ void func_00001208(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001260);
 
 void func_00001298(paf::View *arg0) {
-    void *temp_v0;
+    GpIface *temp_v0;
 
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (GpIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((GpIface *)temp_v0)->op04(&func_00001260, 0);
+        temp_v0->op04(&func_00001260, 0);
     }
 }
 #endif

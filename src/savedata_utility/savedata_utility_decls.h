@@ -2646,8 +2646,7 @@ M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
 void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2);
-void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0);
+/* Class_000250E0::~Class_000250E0() declared in class */
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_00025288C2Ei(s32 arg0, s32 arg1);

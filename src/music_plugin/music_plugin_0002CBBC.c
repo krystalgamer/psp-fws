@@ -54,14 +54,14 @@ s32 func_0002CDB0(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if ((((MusicFlags *)arg0)->unk04 != 0) && ((((MusicMainObj *)arg0)->unk10 >= arg1) || (func_0002CF3C((MusicMainObj *)((s32) arg0)), temp_v0 = func_0002CECC((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
+    if ((((MusicFlags *)arg0)->unk04 != 0) && ((((MusicMainObj *)arg0)->unk10 >= arg1) || (func_0002CF3C((MusicMainObj *)((s32) arg0)), temp_v0 = func_0002CECC((s32 *) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
         ((MusicMainObj *)arg0)->unk14 = sceIoRead(((MusicMainObj *)arg0)->unk08, (void *)((MusicMainObj *)arg0)->unk0C, (u32) arg1);
         var_v1 = 0;
     }
     return var_v1;
 }
 
-s32 func_0002CE34(void *arg0, void *arg1, u32 arg2, s32 *arg3) {
+s32 func_0002CE34(MusicMainObj *arg0, void *arg1, u32 arg2, s32 *arg3) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -69,7 +69,7 @@ s32 func_0002CE34(void *arg0, void *arg1, u32 arg2, s32 *arg3) {
     if (((MusicFlags *)arg0)->unk04 != 0) {
         var_v1 = 0x80070057;
         if (arg1 != NULL) {
-            temp_v0 = sceIoRead(((MusicMainObj *)arg0)->unk08, arg1, arg2);
+            temp_v0 = sceIoRead(arg0->unk08, arg1, arg2);
             if (arg3 != NULL) {
                 *arg3 = temp_v0;
             }
@@ -85,17 +85,16 @@ extern "C" s32 func_0002CE88(s32 arg0, s32 off, s32 whence) {
 }
 
 extern "C" void *sce_paf_private_memalign(s32, s32);
-extern "C" s32 func_0002CECC(s32 arg0, s32 arg1) {
-    s32 *self = (s32 *)arg0;
+extern "C" s32 func_0002CECC(s32 *obj, s32 arg1) {
     void *p;
     s32 r;
-    func_0002CF3C((MusicMainObj *)(arg0));
+    func_0002CF3C((MusicMainObj *)(obj));
     p = sce_paf_private_memalign(0x40, arg1);
-    self[3] = (s32)p;
+    obj[3] = (s32)p;
     r = 0x8007000E;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_memset(p, 0, arg1);
-        self[4] = arg1;
+        obj[4] = arg1;
         r = 0;
     }
     return r;

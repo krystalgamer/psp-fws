@@ -266,11 +266,11 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AA40);
 
 #if FW_VERSION == 280 || (FW_VERSION >= 300 && FW_VERSION < 330)
 void func_000006A8(void) {
-    void *temp_v0;
+    DdObj *temp_v0;
 
-    temp_v0 = ((void *) paf::View::Find((char const*) ((M2C_UNK* ) ("htmlviewer_plugin"))));
+    temp_v0 = (DdObj *)(((void *) paf::View::Find((char const*) ((M2C_UNK* ) ("htmlviewer_plugin")))));
     if (temp_v0 != NULL) {
-        ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((DdObj *)temp_v0)->unk1B8));
+        ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->unk1B8));
     }
     sceHtmlViewerHelper_05E0C3D4(0);
 }
@@ -278,11 +278,11 @@ void func_000006A8(void) {
 
 #if FW_VERSION < 280
 void func_000006A8(void) {
-    void *temp_v0;
+    DdObj *temp_v0;
 
-    temp_v0 = ((void *) paf::View::Find((char const*) ((M2C_UNK* ) ("htmlviewer_plugin"))));
+    temp_v0 = (DdObj *)(((void *) paf::View::Find((char const*) ((M2C_UNK* ) ("htmlviewer_plugin")))));
     if (temp_v0 != NULL) {
-        ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((DdObj *)temp_v0)->unk1B8));
+        ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->unk1B8));
     }
 }
 #endif
@@ -3118,10 +3118,10 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000144DC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_000145BC);
 
 void func_000145F4(void) {
-    void *temp_v0;
+    DdObj *temp_v0;
 
-    temp_v0 = func_00013E5C();
-    if ((((DdObj *)temp_v0)->unk30 | ((DdObj *)temp_v0)->unk34) == 0) {
+    temp_v0 = (DdObj *)(func_00013E5C());
+    if ((temp_v0->unk30 | temp_v0->unk34) == 0) {
 
     } else {
         func_00014634((s32) temp_v0);
@@ -3340,11 +3340,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001630C);
 
 #if FW_VERSION >= 350
 void func_0001630C(paf::PhHandler *arg0) {
-    void *temp_v0;
+    DdState *temp_v0;
 
-    temp_v0 = func_00016610();
+    temp_v0 = (DdState *)(func_00016610());
     func_0001E458(temp_v0, arg0);
-    if (((DdState *)temp_v0)->unk40 != 1) {
+    if (temp_v0->unk40 != 1) {
 
     } else {
         arg0->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000163A8), (void*) (0));
@@ -3617,26 +3617,26 @@ void func_00017D18(void) {
 
 #if FW_VERSION >= 350
 void func_00017D20(void **arg0) {
-    void *temp_v0;
+    DdObj *temp_v0;
 
-    temp_v0 = func_00018094();
-    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_000150E4(((DdObj *)temp_v0)->unk28), 0xC8);
-    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_00015168(((DdObj *)temp_v0)->unk28), 0x100C8);
-    if ((u32) ((DdObj *)temp_v0)->unk30 >= 2U) {
+    temp_v0 = (DdObj *)(func_00018094());
+    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_000150E4(temp_v0->unk28), 0xC8);
+    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_00015168(temp_v0->unk28), 0x100C8);
+    if ((u32) temp_v0->unk30 >= 2U) {
 
     } else {
-        ((paf::PhMenuList *) (((*(DdWidgetVt **)arg0)->isInherit(arg0, ((s32) paf::PhMenuList::WidgetType())) != 0) ? arg0 : NULL))->paf::PhMenuList::SetSelected((int) (((DdObj *)temp_v0)->unk30));
+        ((paf::PhMenuList *) (((*(DdWidgetVt **)arg0)->isInherit(arg0, ((s32) paf::PhMenuList::WidgetType())) != 0) ? arg0 : NULL))->paf::PhMenuList::SetSelected((int) (temp_v0->unk30));
     }
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00017D20(void **arg0) {
-    void *temp_v0;
+    DdObj *temp_v0;
 
-    temp_v0 = func_00018094();
-    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_000150E4(((DdObj *)temp_v0)->unk28), 0xC8);
-    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_00015168(((DdObj *)temp_v0)->unk28), 0x100C8);
+    temp_v0 = (DdObj *)(func_00018094());
+    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_000150E4(temp_v0->unk28), 0xC8);
+    (*(DdWidgetVt **)arg0)->vfuncB4(arg0, func_00015168(temp_v0->unk28), 0x100C8);
 }
 #endif
 
@@ -4244,13 +4244,13 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001AF94);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B02C);
 
 void func_0001B0A8(DdObj *arg0) {
-    void *temp_v0;
+    DdObj *temp_v0;
     void *var_v1;
 
-    temp_v0 = (void *)arg0->unk44;
+    temp_v0 = (DdObj *)(arg0->unk44);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
-        if (((DdObj *)temp_v0)->unk04 != 0) {
+        if (temp_v0->unk04 != 0) {
             do {
                 var_v1 += 8;
             } while (((DdObj *)var_v1)->unk04 != 0);

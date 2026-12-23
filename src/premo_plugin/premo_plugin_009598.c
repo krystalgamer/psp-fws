@@ -1365,10 +1365,10 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010DB8);
 
 #if FW_VERSION < 330
 void func_00010E4C(void) {
-    void *temp_v0;
+    PremoObj *temp_v0;
 
-    temp_v0 = func_00002478();
-    if (((PremoObj *)temp_v0)->unkAC != 0) {
+    temp_v0 = (PremoObj *)(func_00002478());
+    if (temp_v0->unkAC != 0) {
 
     } else if (func_00002044((s32) temp_v0, 4) != 0x800201AF) {
         func_00006E3C((s32) temp_v0, 3);

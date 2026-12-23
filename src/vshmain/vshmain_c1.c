@@ -77,8 +77,8 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 }
 
 void func_00005ED8(paf::PhHandler *arg0) {
-    if (((VshMainObj *)D_0003089C)->unk0C == 0) {
-        if (((VshMainObj *)D_0003089C)->unk14 == 0) {
+    if (D_0003089C->slots[1].unk0 == 0) {
+        if (D_0003089C->slots[2].unk0 == 0) {
             if (D_0003089C->unk55 == 0) {
 
             } else {
@@ -240,7 +240,7 @@ void func_00006300(s32 arg0, VshMainObj *arg1) {
     s32 temp_s0;
 
     if ((D_0003089C->unk56 == 0) && (arg1->unk10 >= 0)) {
-        if (((VshMainObj *)D_0003089C)->unk60 == 0) {
+        if (D_0003089C->xmbar == 0) {
 
         } else {
             temp_s0 = func_000163A0(D_0003089C);
@@ -290,8 +290,8 @@ void func_00006378(s32 kind, s32 arg) {
 }
 
 void func_0000FDFC(void) {
-    ((VshMainObj *)D_0003089C)->unk4C = 1;
-    func_00006654(((VshMainObj *)D_0003089C)->unk120, ((VshMainObj *)D_0003089C)->unk124);
+    D_0003089C->unk4C = 1;
+    func_00006654(D_0003089C->unk120, D_0003089C->unk124);
 }
 
 void func_00006530(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {

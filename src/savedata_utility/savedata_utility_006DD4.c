@@ -727,11 +727,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005664);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000063C0(SuUtil38_271 *arg0, s32 arg1) {
-    void *temp_v0;
+    SuUtil64_Ver *temp_v0;
 
-    temp_v0 = arg0->unk38;
+    temp_v0 = (SuUtil64_Ver *)(arg0->unk38);
     if (temp_v0 != NULL) {
-        ((SuUtil64_Ver *)temp_v0)->unk64 = arg1;
+        temp_v0->unk64 = arg1;
     }
 }
 #endif

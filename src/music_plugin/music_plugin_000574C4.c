@@ -66,10 +66,10 @@ extern "C" s32 func_0005757C(void *self_, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32
     float rem_ms = (float) ms - (total_ms * (float) pct) / 100.0f;
     float interp = 0.0f;
     if (pct < 99) {
-        s32 d = (s32) ((u8 *) func_0004CBAC(self->f08))[pct + 1] - (s32) ((u8 *) func_0004CBAC(self->f08))[pct];
+        s32 d = (s32) ((u8 *) func_0004CBAC((MusicMainObj *) self->f08))[pct + 1] - (s32) ((u8 *) func_0004CBAC((MusicMainObj *) self->f08))[pct];
         interp = rem_ms * ((float) d / (total_ms / 100.0f));
     }
-    float toc_val = (float) ((u8 *) func_0004CBAC(self->f08))[pct] + interp;
+    float toc_val = (float) ((u8 *) func_0004CBAC((MusicMainObj *) self->f08))[pct] + interp;
     u8 *p2 = (u8 *) func_0004C950((s32) self->f08);
     u32 bytes = ((u32) p2[0xC] << 24) | ((u32) p2[0xD] << 16) | ((u32) p2[0xE] << 8) | p2[0xF];
     s32 off = (s32) ((toc_val * (float) bytes) * 0.00390625f);

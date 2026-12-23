@@ -454,14 +454,14 @@ u8 func_0000042C(void) {
 
 #if FW_VERSION < 150
 void func_000003E4(void) {
-    void *temp_v0;
+    OskView *temp_v0;
 
     if (D_0000F164 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -474,14 +474,14 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000003E4);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_000003E4(void) {
-    void *temp_v0;
+    OskView *temp_v0;
 
     if (D_00019840 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -490,14 +490,14 @@ void func_000003E4(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000003E4(void) {
-    void *temp_v0;
+    OskView *temp_v0;
 
     if (D_00015F9C != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -1874,14 +1874,14 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005D54);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005E3C);
 
 void func_00005E8C(void) {
-    void *temp_v0;
+    OskView *temp_v0;
 
     if (D_0001CAB0 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10)));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage1B8));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage1B8));
         }
         paf::View::Unload((paf::View *) D_0000F140, 0);
     }
@@ -2144,14 +2144,14 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000062F4);
 
 #if FW_VERSION >= 350
 void func_00006344(void) {
-    void *temp_v0;
+    OskView *temp_v0;
 
     if (D_0001E390 != 0) {
 
     } else {
-        temp_v0 = ((void *) paf::View::Find((char const*) (D_0001D580->unk10)));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (D_0001D580->unk10))));
         if (temp_v0 != NULL) {
-            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (((OskView *)temp_v0)->curPage1B8));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage1B8));
         }
         paf::View::Unload((paf::View *) D_0001D580, 0);
     }

@@ -1793,20 +1793,20 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000065B8);
 void *func_00006664(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    GpRbNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    GpRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (GpRbNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((GpRbNode *)var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (GpRbNode *)(temp_v0);
             do {
-                temp_v0_2 = ((GpRbNode *)var_v1)->left;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->left;
+                var_a0 = (GpRbNode *)(var_v1);
+                var_v1 = (GpRbNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
@@ -1826,13 +1826,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000670C);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000670C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    GpIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((GpIface *)temp_v0_2)->op0C(0, &func_0000669C, 0, 0);
+            temp_v0_2->op0C(0, &func_0000669C, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1842,13 +1842,13 @@ void func_0000670C(void) {
 #if FW_VERSION == 201
 void func_0000670C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    GpIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((GpIface *)temp_v0_2)->op0C(0, &func_0000669C, 0);
+            temp_v0_2->op0C(0, &func_0000669C, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1922,13 +1922,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006BF4);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00006BF4(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    GpIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00010E80)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((GpIface *)temp_v0_2)->op0C(0, &func_00006B7C, 0, 0);
+            temp_v0_2->op0C(0, &func_00006B7C, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1938,13 +1938,13 @@ void func_00006BF4(void) {
 #if FW_VERSION == 201
 void func_00006BF4(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    GpIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00010E80)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((GpIface *)temp_v0_2)->op0C(0, &func_00006B7C, 0);
+            temp_v0_2->op0C(0, &func_00006B7C, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -2121,20 +2121,20 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DDC);
 void *func_00005E88(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    GpRbNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    GpRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (GpRbNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((GpRbNode *)var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (GpRbNode *)(temp_v0);
             do {
-                temp_v0_2 = ((GpRbNode *)var_v1)->left;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->left;
+                var_a0 = (GpRbNode *)(var_v1);
+                var_v1 = (GpRbNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
@@ -2258,23 +2258,23 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F40);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00006030(paf::View *arg0) {
-    void *temp_v0;
+    GpIface *temp_v0;
 
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (GpIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((GpIface *)temp_v0)->op04(&func_00006F0C);
+        temp_v0->op04(&func_00006F0C);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00006030(paf::View *arg0) {
-    void *temp_v0;
+    GpIface *temp_v0;
 
     D_00012AC8 = arg0;
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (GpIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((GpIface *)temp_v0)->op04((M2C_UNK *)&func_00005F40);
+        temp_v0->op04((M2C_UNK *)&func_00005F40);
     }
 }
 #endif
@@ -2285,12 +2285,12 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F0C);
 
 #if FW_VERSION < 150
 void func_00006030(paf::View *arg0) {
-    void *temp_v0;
+    GpIface *temp_v0;
 
     D_000116AC_v100 = arg0;
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (GpIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        ((GpIface *)temp_v0)->op04((M2C_UNK *)&func_00005F40);
+        temp_v0->op04((M2C_UNK *)&func_00005F40);
     }
 }
 #endif
@@ -2473,17 +2473,17 @@ s32 func_00006768(void) {
 #if FW_VERSION >= 350
 void func_00007584(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    GpRbNode *var_a0;
+    GpRbNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = ((GpRbNode *)var_a0)->left;
+    var_a0 = (GpRbNode *)(*arg0);
+    var_v0 = (GpRbNode *)(var_a0->left);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((GpRbNode *)var_v0)->left;
+            temp_s0 = var_v0->left;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (GpRbNode *)(*arg0);
+            var_v0 = (GpRbNode *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);

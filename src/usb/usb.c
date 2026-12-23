@@ -4354,10 +4354,10 @@ SceUsbdDriver *func_000082A4(SceUsbdDriver *list, SceUsbdDriver **prev, const ch
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void *func_00008334(void *arg0, void *arg1) {
-    void *temp_a0;
+    UsbReqNode *temp_a0;
     void *temp_a2;
     void *var_v0;
-    void *var_v1;
+    UsbReqNode *var_v1;
 
     var_v0 = arg0;
     if (arg0 != NULL) {
@@ -4366,11 +4366,11 @@ void *func_00008334(void *arg0, void *arg1) {
             ((UsbReqNode *)arg0)->next = (UsbReqNode *)arg1;
         } else {
             do {
-                temp_a2 = ((UsbReqNode *)var_v1)->next;
+                temp_a2 = var_v1->next;
                 temp_a0 = var_v1;
                 var_v1 = temp_a2;
             } while (temp_a2 != NULL);
-            ((UsbReqNode *)temp_a0)->next = (UsbReqNode *)arg1;
+            temp_a0->next = (UsbReqNode *)arg1;
             var_v0 = temp_a0;
         }
     }

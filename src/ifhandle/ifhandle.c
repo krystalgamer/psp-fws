@@ -615,12 +615,12 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetDestroyIfhandleEther);
 #endif
 
 void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
-    void *temp_v1;
+    IfhReq *temp_v1;
 
     if (arg0 != NULL) {
         temp_v1 = *arg0;
-        ((IfhReq *)temp_v1)->result = arg2;
-        sceKernelSignalSema(((IfhReq *)temp_v1)->semaId, 1);
+        temp_v1->result = arg2;
+        sceKernelSignalSema(temp_v1->semaId, 1);
     }
 }
 

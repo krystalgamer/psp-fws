@@ -45,17 +45,8 @@ void func_000112FC(M2C_UNK **arg0) {
     func_000113AC((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000250E0D2Ev);
-
-void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000250E0;
-    func_000113C4((s32) arg0);
-}
-
-void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000250E0;
-    func_000113C4((s32) arg0);
-    operator delete((void *) (arg0));
+Class_000250E0::~Class_000250E0() {
+    func_000113C4((s32) this);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000113AC);

@@ -765,12 +765,12 @@ void func_00039E10(MusicMainObj *arg0) {
 }
 
 void func_00039E2C(MusicMainObj *arg0) {
-    void *temp_v0;
+    MusicMainObj *temp_v0;
 
-    temp_v0 = func_0006AFCC(arg0->unk330);
-    ((MusicMainObj *)temp_v0)->unk00 = (s32)&D_000BF4F8;
-    ((MusicMainObj *)temp_v0)->unk04 = 0x1000;
-    ((MusicMainObj *)temp_v0)->unk08 = 0xAC44;
+    temp_v0 = (MusicMainObj *)(func_0006AFCC(arg0->unk330));
+    temp_v0->unk00 = (s32)&D_000BF4F8;
+    temp_v0->unk04 = 0x1000;
+    temp_v0->unk08 = 0xAC44;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039E64);
@@ -4813,16 +4813,16 @@ void func_00038FDC(MusicMainList *arg0) {
     M2C_UNK *temp_v0;
     M2C_UNK *var_v1;
     void *temp_s0;
-    void *var_v0;
+    MusicMainListNode *var_v0;
 
     var_v1 = (M2C_UNK *)arg0->head;
-    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
+    var_v0 = (MusicMainListNode *)((__typeof__(var_v0))((MusicMainListNode *)var_v1)->next);
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
+            temp_s0 = (__typeof__(temp_s0))var_v0->next;
             sce_paf_private_free2(var_v0);
             var_v1 = (M2C_UNK *)arg0->head;
-            var_v0 = temp_s0;
+            var_v0 = (MusicMainListNode *)(temp_s0);
         } while (temp_s0 != var_v1);
     }
     ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
@@ -4845,17 +4845,17 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039040);
 
 void func_0003907C(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    MusicMainListNode *var_a0;
+    MusicMainListNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_a0)->next;
+    var_a0 = (MusicMainListNode *)(*arg0);
+    var_v0 = (MusicMainListNode *)((__typeof__(var_v0))var_a0->next);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
+            temp_s0 = (__typeof__(temp_s0))var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (MusicMainListNode *)(*arg0);
+            var_v0 = (MusicMainListNode *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);
@@ -5138,17 +5138,17 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003CABC);
 
 void func_0003CAF8(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    MusicMainListNode *var_a0;
+    MusicMainListNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_a0)->next;
+    var_a0 = (MusicMainListNode *)(*arg0);
+    var_v0 = (MusicMainListNode *)((__typeof__(var_v0))var_a0->next);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
+            temp_s0 = (__typeof__(temp_s0))var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (MusicMainListNode *)(*arg0);
+            var_v0 = (MusicMainListNode *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);
@@ -10792,17 +10792,7 @@ Class_000A08B8_2::~Class_000A08B8_2() {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_000A08B8D2Ev);
-
-void _ZN14Class_000A08B8D1Ev(s32 **arg0) {
-    *arg0 = &D_000A08B8;
-    func_0004D60C(arg0);
-}
-
-void _ZN14Class_000A08B8D0Ev(s32 **arg0) {
-    *arg0 = &D_000A08B8;
-    func_0004D60C(arg0);
-    operator delete((void *) (arg0));
+Class_000A08B8::~Class_000A08B8() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000514C4);

@@ -1972,20 +1972,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002714);
 void *func_0000294C(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
-    void *var_a0;
+    ScRbNode *var_a0;
     void *var_v0;
-    void *var_v1;
+    ScRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (ScRbNode *)(*arg0);
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((ScRbNode *)var_a0)->left;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
+            var_v1 = (ScRbNode *)(temp_v0);
             do {
-                temp_v0_2 = ((ScRbNode *)var_v1)->left;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
+                temp_v0_2 = var_v1->left;
+                var_a0 = (ScRbNode *)(var_v1);
+                var_v1 = (ScRbNode *)(temp_v0_2);
             } while (temp_v0_2 != NULL);
         }
         var_v0 = var_a0;
@@ -6765,17 +6765,17 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014910);
 
 void func_0001494C(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    ScRbNode *var_a0;
+    ScRbNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = ((ScRbNode *)var_a0)->left;
+    var_a0 = (ScRbNode *)(*arg0);
+    var_v0 = (ScRbNode *)(var_a0->left);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((ScRbNode *)var_v0)->left;
+            temp_s0 = var_v0->left;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (ScRbNode *)(*arg0);
+            var_v0 = (ScRbNode *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);
@@ -6903,17 +6903,17 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015F5C);
 #if FW_VERSION >= 350
 void func_00015F98(void **arg0) {
     void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    ScRbNode *var_a0;
+    ScRbNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = ((ScRbNode *)var_a0)->left;
+    var_a0 = (ScRbNode *)(*arg0);
+    var_v0 = (ScRbNode *)(var_a0->left);
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((ScRbNode *)var_v0)->left;
+            temp_s0 = var_v0->left;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
+            var_a0 = (ScRbNode *)(*arg0);
+            var_v0 = (ScRbNode *)(temp_s0);
         } while (temp_s0 != var_a0);
     }
     sce_paf_private_free2(var_a0);

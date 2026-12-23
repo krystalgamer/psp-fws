@@ -1144,76 +1144,76 @@ void func_00003970(AuthCtx *ctx, Peer *peer, char *pkt)
 
 s32 func_000034C0(void **arg0) {
     s32 temp_a3;
-    void *var_v1;
+    AuthCtx *var_v1;
 
-    var_v1 = *arg0;
-    temp_a3 = ((AuthCtx *)var_v1)->flags;
+    var_v1 = (AuthCtx *) *arg0;
+    temp_a3 = var_v1->flags;
     if (!(temp_a3 & 2)) {
-        ((AuthCtx *)var_v1)->flags = (s32) (temp_a3 | 2);
-        sceKernelSendMbx((u32)((AuthCtx *)var_v1)->mbx, var_v1 + 0xCC);
-        var_v1 = *arg0;
+        var_v1->flags = (s32) (temp_a3 | 2);
+        sceKernelSendMbx((u32)var_v1->mbx, (u8 *)var_v1 + 0xCC);
+        var_v1 = (AuthCtx *) *arg0;
     }
-    ((AuthCtx *)var_v1)->alarm = 0;
+    var_v1->alarm = 0;
     return 0;
 }
 
 s32 func_00003514(AuthAlarmArg *arg0) {
     s32 temp_a3;
-    void *var_v1;
+    Peer *var_v1;
 
-    var_v1 = ((struct alarmarg *)arg0)->peer;
-    temp_a3 = ((Peer *)var_v1)->flags;
+    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x10)) {
-        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x284);
-        var_v1 = ((struct alarmarg *)arg0)->peer;
+        var_v1->flags = (s32) (temp_a3 | 0x10);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x284);
+        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
     }
-    ((Peer *)var_v1)->alarm[0] = 0;
+    var_v1->alarm[0] = 0;
     return 0;
 }
 
 s32 func_0000356C(void *arg0) {
     s32 temp_a3;
-    void *var_v1;
+    Peer *var_v1;
 
-    var_v1 = ((struct alarmarg *)arg0)->peer;
-    temp_a3 = ((Peer *)var_v1)->flags;
+    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x20)) {
-        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x20);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x29C);
-        var_v1 = ((struct alarmarg *)arg0)->peer;
+        var_v1->flags = (s32) (temp_a3 | 0x20);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x29C);
+        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
     }
-    ((Peer *)var_v1)->alarm[1] = 0;
+    var_v1->alarm[1] = 0;
     return 0;
 }
 
 s32 func_000035C4(AuthAlarmArg *arg0) {
     s32 temp_a3;
-    void *var_v1;
+    Peer *var_v1;
 
-    var_v1 = ((struct alarmarg *)arg0)->peer;
-    temp_a3 = ((Peer *)var_v1)->flags;
+    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x40)) {
-        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x2CC);
-        var_v1 = ((struct alarmarg *)arg0)->peer;
+        var_v1->flags = (s32) (temp_a3 | 0x40);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x2CC);
+        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
     }
-    ((Peer *)var_v1)->alarm[3] = 0;
+    var_v1->alarm[3] = 0;
     return 0;
 }
 
 s32 func_0000361C(AuthAlarmArg *arg0) {
     s32 temp_a3;
-    void *var_v1;
+    Peer *var_v1;
 
-    var_v1 = ((struct alarmarg *)arg0)->peer;
-    temp_a3 = ((Peer *)var_v1)->flags;
+    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x80)) {
-        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x2B4);
-        var_v1 = ((struct alarmarg *)arg0)->peer;
+        var_v1->flags = (s32) (temp_a3 | 0x80);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x2B4);
+        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
     }
-    ((Peer *)var_v1)->alarm[2] = 0;
+    var_v1->alarm[2] = 0;
     return 0;
 }
 

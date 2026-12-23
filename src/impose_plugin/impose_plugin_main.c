@@ -237,13 +237,13 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000420);
 #if FW_VERSION == 152
 void func_000003BC_v152(s32 arg0) {
     s32 temp_v0;
-    void *temp_v0_2;
+    ImpSysIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (ImpSysIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((ImpSysIface *)temp_v0_2)->opA4(arg0 != 0);
+            temp_v0_2->opA4(arg0 != 0);
         }
     }
 }
@@ -252,13 +252,13 @@ void func_000003BC_v152(s32 arg0) {
 #if FW_VERSION == 150
 void func_000003BC_v150(s32 arg0) {
     s32 temp_v0;
-    void *temp_v0_2;
+    ImpSysIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (ImpSysIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
         if (temp_v0_2 != NULL) {
-            ((ImpSysIface *)temp_v0_2)->opA4(arg0 != 0);
+            temp_v0_2->opA4(arg0 != 0);
         }
     }
 }
@@ -461,13 +461,13 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000964);
 #if FW_VERSION >= 350
 void func_00000964(void) {
     s32 temp_s1;
-    void *temp_v0;
+    ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_00001734)))))->paf::View::GetInterface(1));
+    temp_v0 = (ImpSysIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_00001734)))))->paf::View::GetInterface(1)));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
-            ((ImpSysIface *)temp_v0)->op10C(0x1F, 1);
+            temp_v0->op10C(0x1F, 1);
         }
         PhiPostSystemEvent(0x40D, 0, 0);
         scePaf_3DEE8DB4();
@@ -475,7 +475,7 @@ void func_00000964(void) {
         scePaf_499FF48D();
         PhiPostSystemEvent(0x40D, temp_s1, temp_s1);
         if (temp_v0 != NULL) {
-            ((ImpSysIface *)temp_v0)->op10C(0x1F, 0);
+            temp_v0->op10C(0x1F, 0);
         }
     }
 }
@@ -484,13 +484,13 @@ void func_00000964(void) {
 #if FW_VERSION >= 310 && FW_VERSION < 350
 void func_00000964(void) {
     s32 temp_s1;
-    void *temp_v0;
+    ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_000013A4)))))->paf::View::GetInterface(1));
+    temp_v0 = (ImpSysIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_000013A4)))))->paf::View::GetInterface(1)));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
-            ((ImpSysIface *)temp_v0)->op10C(0x1F, 1);
+            temp_v0->op10C(0x1F, 1);
         }
         PhiPostSystemEvent(0x40D, 0, 0);
         scePaf_3DEE8DB4();
@@ -498,7 +498,7 @@ void func_00000964(void) {
         scePaf_499FF48D();
         PhiPostSystemEvent(0x40D, temp_s1, temp_s1);
         if (temp_v0 != NULL) {
-            ((ImpSysIface *)temp_v0)->op10C(0x1F, 0);
+            temp_v0->op10C(0x1F, 0);
         }
     }
 }

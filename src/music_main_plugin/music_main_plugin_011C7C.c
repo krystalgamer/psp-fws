@@ -39,14 +39,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00012D40);
 #if FW_VERSION < 330
 s32 func_00012DDC(s32 arg0, void *arg1) {
     s32 temp_v0;
-    void *var_a1;
+    MusicMainObj *var_a1;
 
-    var_a1 = arg1;
-    temp_v0 = ((MusicMainObj *)var_a1)->unk0C;
+    var_a1 = (MusicMainObj *)(arg1);
+    temp_v0 = var_a1->unk0C;
     if (temp_v0 != 0) {
-        var_a1 = func_000092A8(temp_v0);
+        var_a1 = (MusicMainObj *)(func_000092A8(temp_v0));
     }
-    return ((MusicMainObj *)var_a1)->unk54 == 2;
+    return var_a1->unk54 == 2;
 }
 #else
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00012DDC);

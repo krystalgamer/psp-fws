@@ -126,7 +126,7 @@ extern "C" s32 func_0003B588(Node3B588 *self) {
     func_0003B498(self);
 
     Class_0005F860 reader((s32)&PathStr3B588(getPath3B588(self)));
-    if (func_0003F6A0(&reader) < 0) {
+    if (func_0003F6A0((MusicMainObj *) &reader) < 0) {
         return 0x80041001;
     }
 

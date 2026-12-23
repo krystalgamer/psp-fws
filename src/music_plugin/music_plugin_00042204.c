@@ -5,9 +5,9 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00042204(void *arg0) {
+extern "C" s32 func_00042204(MusicMainObj *arg0) {
     s32 r = 0;
-    if (((MusicMainObj *)arg0)->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+    if (arg0->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
         if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
             if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
                 r = 1;
@@ -131,7 +131,7 @@ void func_000426D8(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern Class_0005FA90 *D_000630F8;
 extern "C" s32 func_00043138(s32 *, s32);
-extern "C" s32 func_00042204(void *);
+extern "C" s32 func_00042204(MusicMainObj *);
 extern "C" s32 func_00043470(void *, void **);
 extern "C" s32 func_00042758(s32 a0, s32 a1) {
     if (D_000630D0 != 0) {
@@ -149,7 +149,7 @@ extern "C" s32 func_00042758(s32 a0, s32 a1) {
     if (D_000630F8 == 0) {
         return 0x9624;
     }
-    if (func_00042204(D_000630F8) == 0) {
+    if (func_00042204((MusicMainObj *) D_000630F8) == 0) {
         func_00043470(obj, (void **) D_000630D0);
         if (D_000630F8 != 0) {
             delete D_000630F8;
@@ -157,7 +157,7 @@ extern "C" s32 func_00042758(s32 a0, s32 a1) {
         D_000630F8 = 0;
         return 0x9624;
     }
-    func_00052EF0((void *) D_000630D0, (s32) D_000630F8);
+    func_00052EF0((MusicMainObj *) D_000630D0, (s32) D_000630F8);
     return 0;
 }
 #else
@@ -569,8 +569,8 @@ extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
         func_0005090C(a, (s32)c);
     }
     if (b != NULL) {
-        func_000501CC(b, (s32)c);
-        func_000501D4(b, (s32)(Base4_43138 *)d);
+        func_000501CC((MusicMainObj *) b, (s32)c);
+        func_000501D4((MusicMainObj *) b, (s32)(Base4_43138 *)d);
     }
 
     ObjE43138 *e = new ObjE43138(0x14, a, c, b, d);
@@ -615,19 +615,19 @@ extern "C" s32 func_00043470(void *arg0, void **arg1) {
 
     var_v0 = 0xF1;
     if (arg1 != NULL) {
-        temp_v0 = func_00052F7C(arg1);
+        temp_v0 = func_00052F7C((MusicMainObj *) arg1);
         if (temp_v0 != NULL) {
             ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0))->fn04)(temp_v0);
         }
-        temp_v0_2 = func_00052F84(arg1);
+        temp_v0_2 = func_00052F84((MusicMainObj *) arg1);
         if (temp_v0_2 != NULL) {
             ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_2))->fn04)(temp_v0_2);
         }
-        temp_v0_3 = func_00052F8C(arg1);
+        temp_v0_3 = func_00052F8C((MusicMainObj *) arg1);
         if (temp_v0_3 != NULL) {
             ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_3))->fn04)(temp_v0_3);
         }
-        temp_v0_4 = func_00052F94(arg1);
+        temp_v0_4 = func_00052F94((MusicMainObj *) arg1);
         if (temp_v0_4 != NULL) {
             ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_4))->fn04)(temp_v0_4);
         }

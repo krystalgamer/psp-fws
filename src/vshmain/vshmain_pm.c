@@ -301,20 +301,20 @@ s32 func_00014A6C(VshMainObj *arg0) {
     return arg0->unk1C;
 }
 
-void func_00023E78(VshMainObj *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+void func_00023E78(VshPageMgr *arg0, s32 * arg1) {
+    arg0->view->PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 
-void func_00014A98(VshMainObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageActivate((char const*) (arg1));
+void func_00014A98(VshPageMgr *arg0, s32 arg1) {
+    arg0->view->PageActivate((char const*) (arg1));
 }
 
-void func_00014AB4(VshMainObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageClose((char const*) (arg1));
+void func_00014AB4(VshPageMgr *arg0, s32 arg1) {
+    arg0->view->PageClose((char const*) (arg1));
 }
 
-void func_00014AD0(VshMainObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) (arg1));
+void func_00014AD0(VshPageMgr *arg0, s32 arg1) {
+    arg0->view->PageRoot((char const*) (arg1));
 }
 
 /* a zero word before the vtable (its offset-to-top word follows) */

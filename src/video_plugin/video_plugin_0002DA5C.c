@@ -1057,7 +1057,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
 
 #if FW_VERSION == 100
 extern char D_000446E8[];
-extern "C" s32 func_00030040(void *);
+extern "C" s32 func_00030040(u8 *);
 
 struct Vec4_2F654 {
     f32 x, y, z, w;
@@ -1155,7 +1155,7 @@ static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, voi
     self->unk580 = 0;
     self->unk584 = 0;
     self->unk588 = 0;
-    func_00030040(self);
+    func_00030040((u8 *) self);
 }
 
 extern "C" void func_0002F654(Obj2F654 *self, void *arg1) {
@@ -1231,30 +1231,29 @@ extern "C" {
     s32 sceMpegBaseCscInit(s32);
 }
 
-extern "C" s32 func_00030040(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    void *m420 = self + 0x420;
+extern "C" s32 func_00030040(u8 *obj) {
+    void *m420 = obj + 0x420;
     void *surf = ::operator new(0x78);
     new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
     func_00004FD4((s32)m420, (s32)surf);
-    func_0002FFE0((s32)self);
+    func_0002FFE0((s32)obj);
     sceMpegBaseCscInit(0x100);
-    *(bool *)(self + 0x428) = false;
+    *(bool *)(obj + 0x428) = false;
     vec4 v;
     vec4 *p = &v;
     f32 z = 0.0f;
     f32 h = 135.0f;
     f32 o = 1.0f;
     p->x = z; p->y = h; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(self + 0x280))->SetStyle(0x10, *(const vec4 *)(p));
+    ((paf::PhSPrim *)(obj + 0x280))->SetStyle(0x10, *(const vec4 *)(p));
     f32 w = 480.0f;
     f32 t = 2.0f;
     p->x = w; p->y = t; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(self + 0x280))->SetStyle(0x12, *(const vec4 *)(p));
+    ((paf::PhSPrim *)(obj + 0x280))->SetStyle(0x12, *(const vec4 *)(p));
     p->x = z; p->y = -135.0f; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(self + 0x340))->SetStyle(0x10, *(const vec4 *)(p));
+    ((paf::PhSPrim *)(obj + 0x340))->SetStyle(0x10, *(const vec4 *)(p));
     p->x = w; p->y = t; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(self + 0x340))->SetStyle(0x12, *(const vec4 *)(p));
+    ((paf::PhSPrim *)(obj + 0x340))->SetStyle(0x12, *(const vec4 *)(p));
     return 1;
 }
 #else
@@ -1486,7 +1485,7 @@ extern "C" void func_0003057C(s32 a0, s32 a1) {
         paf::SurfaceRCPtr<paf::Surface> &s424 = o->surf424;
         if (s424.ptr != 0) {
             if (o->unk410) {
-                func_00030B7C(o);
+                func_00030B7C((struct VideoDispState100 *) o);
             } else if (o->unk428) {
                 paf::SurfaceRCPtr<paf::Surface> s = ((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00004B8C)((u8 *)w->scene->GetCamera(0) + 0x454);
                 paf::Surface *surf = s.ptr;
@@ -1658,8 +1657,7 @@ typedef struct VideoDispState100 {
     s32 src[8];
 } VideoDispState100;
 
-void func_00030B7C(void *arg0_) {
-    VideoDispState100 *arg0 = (VideoDispState100 *)arg0_;
+void func_00030B7C(VideoDispState100 *arg0) {
     arg0->dst[0] = arg0->src[0];
     arg0->dst[4] = arg0->src[1];
     arg0->dst[2] = arg0->src[4];

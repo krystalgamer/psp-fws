@@ -1732,12 +1732,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F860D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041CBC);
 
-s32 func_0003F6A0(void *arg0) {
+s32 func_0003F6A0(MusicMainObj *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((MusicMainObj *)arg0)->unk04;
+    temp_v0 = arg0->unk04;
     if (temp_v0 != 0) {
         var_v1 = func_00040608(temp_v0);
     }
@@ -1932,10 +1932,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041948_h);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041A1C);
 
-void func_00041A60(MusicMainObj *arg0) {
+void func_00041A60(MusicFlagObj *arg0) {
     arg0->unk00 = 0;
-    MusicFlags *f = (MusicFlags *)arg0;
-    f->unk04 = 0;
+    arg0->unk04 = 0;
 }
 
 void func_00041A6C(MusicFlags *arg0) {

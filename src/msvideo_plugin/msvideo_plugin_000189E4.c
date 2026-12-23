@@ -561,7 +561,7 @@ extern "C" s32 func_00019744(const char *path) {
     D_0004E4D8 = -1;
     if (func_00013974(path, &fd) == 0) {
         if (func_00038890(&ctx) == 0) {
-            if (func_0002BAE0(ctx, fd) == 0 && func_0002C33C((VideoStateObj *)(ctx), 15, (s32)&tmp) == 0) {
+            if (func_0002BAE0((VideoStateObj *) ctx, fd) == 0 && func_0002C33C((VideoStateObj *)(ctx), 15, (s32)&tmp) == 0) {
                 ret = func_00019934((s32)ctx);
                 if (ret == 0) {
                     ret = func_00019970((s32)ctx);

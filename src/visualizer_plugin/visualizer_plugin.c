@@ -240,12 +240,12 @@ s32 func_00000ACC(s32 arg0) {
 }
 
 s32 func_00000AE8(s32 arg0) {
-    void *temp_v0;
+    VisObj *temp_v0;
 
-    temp_v0 = func_0000183C(((VisObj *)arg0)->unk330);
-    ((VisObj *)temp_v0)->vtable = (VisVtable *)&D_0000E260;
-    ((VisObj *)temp_v0)->unk4 = 0x1000;
-    ((VisObj *)temp_v0)->unk8 = 0xAC44;
+    temp_v0 = (VisObj *)(func_0000183C(((VisObj *)arg0)->unk330));
+    temp_v0->vtable = (VisVtable *)&D_0000E260;
+    temp_v0->unk4 = 0x1000;
+    temp_v0->unk8 = 0xAC44;
     return (s32) temp_v0;
 }
 
