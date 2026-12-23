@@ -671,10 +671,14 @@ extern "C" void func_00002868(s32 *, s32);
 struct SurfPtr_63EB0 {
     s32 v;
     SurfPtr_63EB0() { func_00002868(&v, 0); }
+    ~SurfPtr_63EB0() { ((paf::SurfaceRCPtr<paf::Surface> *)&v)->~SurfaceRCPtr(); }
 };
-#endif
+/* vtable _ZTV14Class_00063EB0 is data (vptr = label - 8 + 8) */
+class Class_00063EB0 : public Class_00062138_B {
+#else
 /* vtable _ZTV14Class_00063EB0 is data (vptr = label - 8 + 8) */
 class Class_00063EB0 : public Class_00062640 {
+#endif
 public:
 #if FW_VERSION == 100
     s32 unk20;

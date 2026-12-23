@@ -6,37 +6,10 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern char D_00063EB0[];
 extern s32 D_0007E598;
-struct Obj63EB0 {
-    void *vt;
-    u8 pad4[0x84];
-    paf::SurfaceRCPtr<paf::Surface> arr1[13];
-    paf::SurfaceRCPtr<paf::Surface> arr2[13];
-    __attribute__((always_inline)) ~Obj63EB0() {
-        vt = D_00063EB0;
-        D_0007E598 = 0;
-    }
-};
 
-extern "C" void _ZN14Class_00063EB0D2Ev(Obj63EB0 *a0) {
-    a0->~Obj63EB0();
-    a0->vt = &D_00062138;
-    _ZN14Class_00062640D2Ev((s32)a0);
-}
-
-extern "C" void _ZN14Class_00063EB0D1Ev(Obj63EB0 *a0) {
-    a0->~Obj63EB0();
-    a0->vt = &D_00062138;
-    _ZN14Class_00062640D2Ev((s32)a0);
-}
-
-extern "C" void _ZN14Class_00063EB0D0Ev(s32 a0_) {
-    Obj63EB0 *a0 = (Obj63EB0 *)a0_;
-    a0->~Obj63EB0();
-    a0->vt = &D_00062138;
-    _ZN14Class_00062640D2Ev((s32)a0);
-    operator delete(a0);
+Class_00063EB0::~Class_00063EB0() {
+    D_0007E598 = 0;
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C38);
