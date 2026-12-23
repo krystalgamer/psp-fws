@@ -1033,7 +1033,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCt
         w->KillTimerCB(0xC8);
         return;
     }
-    l = ((SuPageCtx *)(obj->pageMgr))->unk58;
+    l = obj->pageMgr->unk58;
     idx = -1;
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
@@ -1195,7 +1195,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004670);
 #endif
 
 void func_00004950(void *arg0) {
-    sceVshCommonGui_FA1DE461(((SuStateObj *)(((SuPageCtx *)(((SuPageCtx *)(arg0))->pageMgr))->unk58))->unk1C, (M2C_UNK *) &func_00004980, arg0);
+    sceVshCommonGui_FA1DE461(((SuPageCtx *)(arg0))->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
 }
 
 void func_00004980(SuPageCtx *arg0) {
@@ -1327,8 +1327,8 @@ extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPag
         w->KillTimerCB(0xD4);
         return;
     }
-    if (__builtin_expect(func_0000CA3C((SuStateObj *)(((SuPageCtx *)(o->pageMgr))->unk58)) == 0, 1)) return;
-    if (func_00003214((SuStateObj *)(((SuPageCtx *)(o->pageMgr))->unk58)) == 0) {
+    if (__builtin_expect(func_0000CA3C(o->pageMgr->unk58) == 0, 1)) return;
+    if (func_00003214(o->pageMgr->unk58) == 0) {
         w->KillTimerCB(0xD4);
         return;
     }

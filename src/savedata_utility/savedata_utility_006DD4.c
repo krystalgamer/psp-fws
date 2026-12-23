@@ -184,7 +184,7 @@ extern "C" void func_00004974(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     s32 idx;
     s32 id;
     if (obj == 0) return;
-    if (((SuDialogFlag *)obj->unk2C)->unk10 == 0) return;
+    if (obj->unk2C->unk10 == 0) return;
     l = ((Class_00025348 *)obj->pageMgr);
     idx = -1;
     if (obj->list->itemCount != 0) {
@@ -593,7 +593,7 @@ void func_0000A940(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     if (obj == 0) {
         return;
     }
-    if (((SuDialogFlag *)obj->unk2C)->unk10 == 1) {
+    if (obj->unk2C->unk10 == 1) {
         if (sel == 1) {
             return;
         }
