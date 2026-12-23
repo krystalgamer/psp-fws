@@ -515,11 +515,13 @@ struct Pipe45C40 {
 struct Factory45C40 {
     u32 w0;
     s32 mode;
+    s32 Create(s32 a1, s32 mode);
 };
 
 extern "C" s32 func_00052EF8(void *);
 
-extern "C" s32 func_00045C40(Factory45C40 *self, s32 a1, s32 mode) {
+s32 Factory45C40::Create(s32 a1, s32 mode) {
+    Factory45C40 *self = this;
     self->mode = mode;
     Reader45C40 *reader = new Reader45C40(0x28);
     Ring45C40 *ring = 0;
@@ -596,9 +598,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045C40);
 struct Self460E0 {
     s32 unk0;
     s32 unk4;
+    s32 Destroy(Deletable_45250 *obj);
 };
 
-extern "C" s32 func_000460E0(Self460E0 *self, Deletable_45250 *obj) {
+s32 Self460E0::Destroy(Deletable_45250 *obj) {
+    Self460E0 *self = this;
     if (obj == 0) {
         return 0xF1;
     }

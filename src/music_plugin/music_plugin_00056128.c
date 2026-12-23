@@ -40,6 +40,7 @@ struct Self56128 {
     volatile s32 f8020;
     volatile s32 f8024;
     volatile s32 f8028;
+    s32 Open();
     volatile s32 f802C;
     s32 f8030;
 };
@@ -65,7 +66,8 @@ extern "C" void func_00056198(Self56128 *self) {
     }
 }
 
-extern "C" s32 func_0005620C(Self56128 *self) {
+s32 Self56128::Open() {
+    Self56128 *self = this;
     Stat56128 st;
     s32 ret = sceIoGetstat(self->path.c_str(), &st);
     if (ret < 0) {
