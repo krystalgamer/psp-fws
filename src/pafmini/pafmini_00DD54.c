@@ -1585,27 +1585,18 @@ void PSJSContext::SetHeapIsEmptyCallback(void (*cb)(void *), void *arg) {
 // symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
 
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
-#if FW_VERSION == 100
-    PSJSObject *obj = new PSJSObject(ctx);
-    return PSJSValueImpl::NewFromPool(ctx, obj);
-#else
     void *obj = PSJSObject::operator new(0x1C);
 
     func_0002B024(obj, &ctx);
     return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
-#endif
 }
 
 // symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
 
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
-#if FW_VERSION == 100
-    Class_000FE880 *arr = new Class_000FE880(ctx);
-#else
     void *arr = PSJSObject::operator new(0x2C);
 
     func_00022324(arr, &ctx);
-#endif
     if (arr != 0) {
         if (vals != 0) {
             for (int i = 0; i < n; i++) {
