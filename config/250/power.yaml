@@ -53,6 +53,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, power]
+      - [0x2C2C, c, power_freq]
       - { start: 0x4A30, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x4D70, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x4D74, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +65,7 @@ segments:
       - { start: 0x4F14, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x54BC, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x565C, .rodata, power]
+      - [0x5744, .rodata, power_freq]
       - { start: 0x57B8, type: prxpad, order: .rodata }
   - name: power_seg1
     type: code

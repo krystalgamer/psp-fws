@@ -158,10 +158,30 @@ typedef struct {
     s32 size;
     u32 unk4[4];
     void (*func)(s32);
-    u8 pad18[0x20];
+    u8 pad18[4];
+    u32 suspendClock; /* 0x1C: syscon clock when going to sleep */
+    u8 pad20[0x14];
 } ScePowerResumeInfo;
 
-/* Suspend/resume save area (1.00 layout, 0x5040 bytes). */
+/* sceKernelSysEventDispatch() argument of the suspend events (0x100-0x400F) */
+typedef struct {
+    s32 size;           /* 0x00 (0x40) */
+    s32 mode;           /* 0x04 */
+    u64 suspendTime;    /* 0x08 */
+    u32 *pWakeupCond;   /* 0x10 */
+    u32 pad14[11];      /* 0x14..0x3F */
+} SceSysEventSuspendParam;
+
+/* ... and of the resume events (0x10000-0x400000) */
+typedef struct {
+    s32 size;           /* 0x00 (0x38) */
+    void *pResumeInfo;  /* 0x04 */
+    u64 suspendTime;    /* 0x08 */
+    u64 elapsedTime;    /* 0x10 */
+    u32 pad18[8];       /* 0x18..0x37 */
+} SceSysEventResumeParam;
+
+/* Suspend/resume save area (1.00 layout, 0x503C bytes). */
 typedef struct {
     u8 scratchpad[0x4000]; /* 0x0 */
     u8 hwResetVector[0x1000]; /* 0x4000, copy of 0xBFC00000 */

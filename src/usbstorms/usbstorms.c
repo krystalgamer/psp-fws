@@ -342,9 +342,9 @@ s32 func_00000374(void) {
         sceKernelDeleteFpl(D_00002D20.unk4C);
         return 0x8024310A;
     }
-    D_00002D20.unk50 = (((u32)ptr - 1) | 0x3F) + 1;
-    D_00002D20.unk54 = D_00002D20.unk50 + 0x8000;
-    D_00002D20.unk14 = D_00002D20.unk54 + 0x8000;
+    D_00002D20.buf[0] = (u8 *)((((u32)ptr - 1) | 0x3F) + 1);
+    D_00002D20.buf[1] = D_00002D20.buf[0] + 0x8000;
+    D_00002D20.unk14 = (s32)(D_00002D20.buf[1] + 0x8000);
     ptr = (void *)(D_00002D20.unk14 + 0x60);
 
     ret = sceKernelCreateSema("SceUsbstorMs", 1, 1, 1, NULL);
@@ -763,7 +763,7 @@ s32 module_stop(void) {
 #if FW_VERSION < 201
 /* INQUIRY */
 s32 func_00000924(u8 *cdb) {
-    u8 *buf = (u8 *)D_00002D20.unk50;
+    u8 *buf = D_00002D20.buf[0];
     u8 len = cdb[4];
     u32 size;
 
@@ -796,7 +796,7 @@ s32 func_00000A9C(u8 *cdb) {
     u32 pc = cdb[2] >> 6;
     u32 page = cdb[2] & 0x3F;
     u32 len = (cdb[7] << 8) | cdb[8];
-    u8 *buf = (u8 *)D_00002D20.unk50;
+    u8 *buf = D_00002D20.buf[0];
     u32 size;
 
     if ((pc != 0 && pc != 2) || (page != 0x20 && page != 0x3F)) {
@@ -841,7 +841,7 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00000CA8);
 
 /* READ CAPACITY */
 s32 func_00001058(void) {
-    u32 *buf = (u32 *)D_00002D20.unk50;
+    u32 *buf = (u32 *)D_00002D20.buf[0];
 
     if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
         msSetSense(2, 0x3A, 0);
@@ -859,7 +859,7 @@ s32 func_00001058(void) {
 /* READ FORMAT CAPACITIES */
 s32 func_00001104(u8 *cmd) {
     u32 allocLen = (cmd[7] << 8) | cmd[8];
-    u32 *buf = (u32 *)D_00002D20.unk50;
+    u32 *buf = (u32 *)D_00002D20.buf[0];
     u32 sendLen;
 
     if (D_00002D20.unk10 == 0) {
@@ -952,7 +952,7 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
 
 #if FW_VERSION == 100
 s32 func_00001A84(u8 *cdb) {
-    u8 *buf = (u8 *)D_00002D20.unk50;
+    u8 *buf = D_00002D20.buf[0];
     u8 cmd = cdb[2];
     u32 len = (cdb[7] << 8) | cdb[8];
 
@@ -986,7 +986,7 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001A84);
 /* REQUEST SENSE */
 s32 func_00001B54(u8 *cdb) {
     UsbStorMsState *ms = &D_00002D20;
-    u8 *buf = (u8 *)ms->unk50;
+    u8 *buf = ms->buf[0];
     u8 len = cdb[4];
     u32 size;
 
@@ -1081,20 +1081,19 @@ s32 func_00001E38(void) {
     s32 ret;
     s32 arg;
     u32 bits;
-    u8 *st = (u8 *)&D_00002D00;
     u8 *sense;
 
     for (;;) {
         if (sceKernelWaitEventFlag(D_00002D20.unk44, 7, 0x21, &bits, NULL) < 0)
             break;
         if (bits & 1) {
-            D_00002D20.unk24 = sceUsbstorSendData((void *)D_00002D20.unk1C, D_00002D20.unk20, 1000000);
+            D_00002D20.ioResult = sceUsbstorSendData(D_00002D20.ioBuf, D_00002D20.ioSize, 1000000);
             sceKernelSetEventFlag(D_00002D20.unk44, 0x10);
         } else if (bits & 2) {
-            D_00002D20.unk24 = sceIoWrite(D_00002D20.unkC, (void *)D_00002D20.unk1C, D_00002D20.unk20);
+            D_00002D20.ioResult = sceIoWrite(D_00002D20.unkC, D_00002D20.ioBuf, D_00002D20.ioSize);
             sceKernelSetEventFlag(D_00002D20.unk44, 0x20);
         } else if (bits & 4) {
-            st[2] = 1;
+            D_00002D00.busy = 1;
             if (D_00002D20.flags & 0x10) {
                 arg = 0;
                 ret = sceIoDevctl(D_00003424, 0x0211D814, &arg, 4, NULL, 0);
@@ -1117,7 +1116,7 @@ s32 func_00001E38(void) {
             D_00002D20.unk5C[0] = 0;
             D_00002D20.flags = (D_00002D20.flags & ~0x30) | 2;
             sceKernelSignalSema(D_00002D20.unk48, 1);
-            st[2] = 0;
+            D_00002D00.busy = 0;
         }
     }
     Kprintf("%serror - failed to wait event for command\n", &D_00003460);
