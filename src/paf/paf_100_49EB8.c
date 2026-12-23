@@ -26,8 +26,8 @@ struct Obj_49EB8 {
     s32 mode;
 
     Dim2_4A074 GetDim(s32 level);
-
     Rect_49F68 GetRect(s32 level);
+    s32 GetStride(s32 a1);
 };
 Dim2_4A074 Obj_49EB8::GetDim(s32 level) {
     if (this->mode == 1) {
@@ -61,11 +61,11 @@ Rect_49F68 Obj_49EB8::GetRect(s32 level) {
 
 extern "C" s32 func_00049E60(s32);
 
-extern "C" s32 func_0004A074(u8 *self, s32 a1) {
-    s32 bpp = func_00049E60(*(s32 *)(self + 0x38));
-    Dim2_4A074 d = ((Obj_49EB8 *)self)->GetDim(a1);
+s32 Obj_49EB8::GetStride(s32 a1) {
+    s32 bpp = func_00049E60(*(s32 *)((u8 *)this + 0x38));
+    Dim2_4A074 d = this->GetDim(a1);
     s32 bytes = (bpp * d.w + 7) / 8;
-    s32 align = *(u16 *)(self + 0x48);
+    s32 align = *(u16 *)((u8 *)this + 0x48);
     return ((bytes + align - 1) / align) * align;
 }
 #endif

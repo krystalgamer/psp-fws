@@ -1417,40 +1417,40 @@ Class_000FDDD8::~Class_000FDDD8() {
 
 extern M2C_UNK D_000FDDA0;
 
-extern "C" void func_00012874(void *arg0) {
+extern "C" void func_00012874(struct PSJSDomObj *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = (void *) ((struct PSJSDomObj *) arg0)->ref1C;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FDDA0;
+    temp_v1 = (void *) arg0->ref1C;
+    arg0->vtable = &D_000FDDA0;
     if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_000FEF30;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
 
 extern M2C_UNK D_000FDDA0;
 
-extern "C" void func_00012904(void *arg0) {
+extern "C" void func_00012904(struct PSJSDomObj *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = (void *) ((struct PSJSDomObj *) arg0)->ref1C;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FDDA0;
+    temp_v1 = (void *) arg0->ref1C;
+    arg0->vtable = &D_000FDDA0;
     if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_000FEF30;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -1705,25 +1705,26 @@ struct Mgr_13208 : PSJSObject {
     List_13208 list;
     u8 pad24[8];
     bool active;
+
+    void OnExecTick(float dt);
 };
 
 struct A13C38;
 extern "C" int func_00013C38(A13C38 *, float);
 extern "C" void func_00013C90(char *, int, int, bool);
 
-void PSJSObject::OnExecTick(float dt) {
-    Mgr_13208 *self = (Mgr_13208 *) this;
-    if (!self->active) {
+void Mgr_13208::OnExecTick(float dt) {
+    if (!this->active) {
         return;
     }
-    for (It_13208 it = self->list.begin(); it != self->list.end(); ++it) {
+    for (It_13208 it = this->list.begin(); it != this->list.end(); ++it) {
         PSJSObject *o = it.p->val.GetObject();
         switch (func_00013C38((A13C38 *) o, dt)) {
         case 1:
-            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00013C90, o, 0, 0, false);
+            ((PSJSExec *) (this->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00013C90, o, 0, 0, false);
             break;
         case 2:
-            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec(&PSJSObject::OnExecCallback, o, self->f1C, 0, false);
+            ((PSJSExec *) (this->f1C + 0xF0))->RegistExec(&PSJSObject::OnExecCallback, o, this->f1C, 0, false);
             break;
         }
     }

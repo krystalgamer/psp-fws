@@ -3215,37 +3215,38 @@ struct Obj_10FB50 {
     Sub_10FB50 *unk280;
     Sub_10FB50 *unk284;
     Sub_10FB50 *unk288;
+
+    void Method(int which);
 };
 
 struct Appear_10FB50 { void Method(int which); };
-void Appear_10FB50::Method(int which) {
-    Obj_10FB50 *self = (Obj_10FB50 *) this;
+void Obj_10FB50::Method(int which) {
     switch (which) {
     case 4:
-        if (self->unk280 != 0) {
-            func_000D0648((s32) self->unk280);
-            self->unk280->unk0C = 0;
+        if (this->unk280 != 0) {
+            func_000D0648((s32) this->unk280);
+            this->unk280->unk0C = 0;
         }
         break;
     case 5:
-        if (self->unk284 != 0) {
-            func_000D0648((s32) self->unk284);
-            self->unk284->unk0C = 0;
+        if (this->unk284 != 0) {
+            func_000D0648((s32) this->unk284);
+            this->unk284->unk0C = 0;
         }
         break;
     case 0x18:
-        if (self->unk280 != 0) {
-            func_000D0648((s32) self->unk280);
-            self->unk280->unk0C = 0;
+        if (this->unk280 != 0) {
+            func_000D0648((s32) this->unk280);
+            this->unk280->unk0C = 0;
         }
-        if (self->unk284 != 0) {
-            func_000D0648((s32) self->unk284);
-            self->unk284->unk0C = 0;
+        if (this->unk284 != 0) {
+            func_000D0648((s32) this->unk284);
+            this->unk284->unk0C = 0;
         }
     case 6:
-        if (self->unk288 != 0) {
-            func_000D0648((s32) self->unk288);
-            self->unk288->unk0C = 0;
+        if (this->unk288 != 0) {
+            func_000D0648((s32) this->unk288);
+            this->unk288->unk0C = 0;
         }
         break;
     }
@@ -4043,34 +4044,9 @@ extern "C" vec4 &func_00118C7C(vec4 &, const vec4 &);
 extern "C" void func_000C2990(void *, paf::PhWidget *, const vec4 *);
 extern "C" void func_000BF5DC(vec4 *, const vec4 *, const vec4 *);
 
-struct SubWidget_B4B34 : public paf::PhHandler {
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50_pad();
-    virtual void v50(const vec4 &);
-    virtual void v54(s32, float);
-};
-
 struct Widget_B4B34 : public paf::PhWidget {
     u8 pad330[0xC];
-    SubWidget_B4B34 *f33C;
+    paf::PhWidget *f33C;
 };
 
 struct Drawable_B4B34 {
@@ -4182,13 +4158,13 @@ void Appear_B4B34::Update() {
         if (this->widget->f33C != 0) {
             vec4 v10, v20, v30;
             ((s32 (*)(void *, s32, vec4 *))func_000CE5EC)(this->f288, 0x25, &v10);
-            SubWidget_B4B34 *sub = this->widget->f33C;
+            paf::PhWidget *sub = this->widget->f33C;
             func_000BF5DC(&v30, &v10, &this->f15A0);
             func_000BF5DC(&v20, &v30, this->f1534 == 1 ? &this->f1580 : &this->f1590);
-            sub->v50(v20);
+            sub->vfunc50(v20);
             sub->KillTimerCB(0x1000002);
             sub = this->widget->f33C;
-            sub->v54(1, this->f288->f10);
+            sub->vfunc54(this->f288->f10, true);
             sub->KillTimerCB(0x1000003);
         }
     }

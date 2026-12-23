@@ -62,10 +62,10 @@ void func_0002F3E4(void *arg0) {
 
 extern M2C_UNK D_001704C0;
 
-extern "C" void func_0002F434(void *arg0) {
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+extern "C" void func_0002F434(struct PSJSDomObj *arg0) {
+    arg0->vtable = &D_001704C0;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -739,19 +739,19 @@ INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031600);
 
 extern M2C_UNK D_00170818;
 
-extern "C" void func_0003170C(void *arg0) {
+extern "C" void func_0003170C(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = (s32) ((struct PSJSDomObj *) arg0)->ref1C;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_00170818;
+    temp_v1 = (s32) arg0->ref1C;
+    arg0->vtable = &D_00170818;
     if (temp_v1 == 0) {
 
     } else {
         ((psjsstring_impl *) (temp_v1))->psjsstring_impl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_001704C0;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }

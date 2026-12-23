@@ -63,26 +63,13 @@ struct AppearText_ML : public PhAppear_Base_ML {
     AppearText_ML(void *a1) : PhAppear_Base_ML(a1), t0(&r) {}
 };
 
-struct PhLabelText_ML : public paf::PhHandler {
-    u8 pad[0x330 - sizeof(paf::PhHandler)];
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(const Vec4_ML &);
-    virtual void v21(s32, float);
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual void v26();
-    virtual void v27(s32, s32);
-    virtual void v28();
-    virtual void v29(s32, const Vec4_ML &);
+struct PhLabelText_ML : public paf::PhWidget {
     void SetScale(const Vec4_ML &v) {
-        v20(v);
+        vfunc50(*(const vec4 *)&v);
         KillTimerCB(0x1000002);
     }
     void SetAlpha(float a) {
-        v21(1, a);
+        vfunc54(a, true);
         KillTimerCB(0x1000003);
     }
 };
@@ -122,9 +109,12 @@ PhMenuList_Ctor::PhMenuList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     f6FC = (PhLabelText_ML *)mem;
     f370 = Vec4_ML(0.5f, 0.5f, 0.5f, 1.0f);
     f380 = Vec4_ML(0.9f, 0.9f, 0.9f, 1.0f);
-    f6FC->v27(0xF, 0x20);
-    f6FC->v29(0x10, Vec4_ML(0.0f, 6.0f, 0.0f, 1.0f));
-    f6FC->v27(0x19, 1);
+    f6FC->vfunc6C(0xF, 0x20);
+    {
+        Vec4_ML v(0.0f, 6.0f, 0.0f, 1.0f);
+        f6FC->vfunc74(0x10, *(const vec4 *)&v);
+    }
+    f6FC->vfunc6C(0x19, 1);
     f6FC->SetScale(Vec4_ML(1.0f, 1.0f, 1.0f, 0.0f));
     f6FC->SetAlpha(f208);
 }

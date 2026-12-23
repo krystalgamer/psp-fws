@@ -565,11 +565,11 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8DrawThisEv);
 #if FW_VERSION == 100
 extern "C" s32 func_0006FCA0(paf::PhWidget *);
 
-extern "C" void func_000D78D4(paf::PhWidget *self) {
-    func_0006FCA0(self);
-    PhW_RC *w = (PhW_RC *)self;
-    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
-        func_000D78D4(*it);
+struct PhW_RC_Ops : public PhW_RC { void ResetRecurse(); };
+void PhW_RC_Ops::ResetRecurse() {
+    func_0006FCA0((paf::PhWidget *)this);
+    for (ChildIt_RC it = this->children.begin(); it != this->children.end(); it++) {
+        ((PhW_RC_Ops *)(*it))->ResetRecurse();
     }
 }
 #else
@@ -1033,18 +1033,18 @@ struct Widget_D8A74 {
     Mat4_D8A74 localMat260;
     Mat4_D8A74 worldMat2A0;
     Mat4_D8A74 invWorldMat2E0;
+    s32 UpdateMatrix();
 };
 
-extern "C" s32 func_000D8A74(paf::PhWidget *self_) {
-    Widget_D8A74 *self = (Widget_D8A74 *)self_;
-    if (self->dirty204 & 1) {
+s32 Widget_D8A74::UpdateMatrix() {
+    if (this->dirty204 & 1) {
         D_0013980C++;
-        u32 fl = self->flags200;
-        float x = self->pos220.x;
+        u32 fl = this->flags200;
+        float x = this->pos220.x;
         if (fl & 1) x = -x;
-        float y = self->pos220.y;
+        float y = this->pos220.y;
         if (fl & 2) y = -y;
-        float z = self->pos220.z;
+        float z = this->pos220.z;
         if (fl & 4) z = -z;
         vec4 p;
         p.x = x;
@@ -1052,33 +1052,33 @@ extern "C" s32 func_000D8A74(paf::PhWidget *self_) {
         p.z = z;
         p.w = 1.0f;
 
-        self->localMat260 = func_0011A57C(p);
-        self->quat240 = ((vec4 (*)(const vec4 &))func_0011B410)(self->quat240);
-        func_00119A94(&self->localMat260, ((Mat4_D8A74 (*)(const vec4 &))func_0011B318)(self->quat240));
-        func_00119A94(&self->localMat260, func_0011AD08(self->scale230));
-        self->dirty204 &= ~1;
-        self->dirty204 |= 4;
+        this->localMat260 = func_0011A57C(p);
+        this->quat240 = ((vec4 (*)(const vec4 &))func_0011B410)(this->quat240);
+        func_00119A94(&this->localMat260, ((Mat4_D8A74 (*)(const vec4 &))func_0011B318)(this->quat240));
+        func_00119A94(&this->localMat260, func_0011AD08(this->scale230));
+        this->dirty204 &= ~1;
+        this->dirty204 |= 4;
     }
 
-    if (self->dirty204 & 2) {
+    if (this->dirty204 & 2) {
         D_00139810++;
         Mat4_D8A74 pmat;
         pmat.SetIdentity();
         vec4 pquat;
         pquat.x = 1.0f; pquat.y = 1.0f; pquat.z = 1.0f; pquat.w = 1.0f;
 
-        if (self->root1D0 != 0 && self != self->root1D0) {
-            pmat = *(Mat4_D8A74 *)func_000D8A74((paf::PhWidget *)self->parent1CC);
-            pquat = self->parent1CC->worldQuat250;
+        if (this->root1D0 != 0 && this != this->root1D0) {
+            pmat = *(Mat4_D8A74 *)func_000D8A74((paf::PhWidget *)this->parent1CC);
+            pquat = this->parent1CC->worldQuat250;
         }
-        self->worldMat2A0 = ((Mat4_D8A74 (*)(const Mat4_D8A74 &, const Mat4_D8A74 &))func_00119634)(pmat, self->localMat260);
-        self->invWorldMat2E0 = func_0011A2F0(self->worldMat2A0);
-        self->worldQuat250 = ((vec4 (*)(const vec4 &, const vec4 &))func_0011B438)(pquat, self->quat240);
-        self->dirty204 &= ~2;
-        self->dirty204 |= 4;
+        this->worldMat2A0 = ((Mat4_D8A74 (*)(const Mat4_D8A74 &, const Mat4_D8A74 &))func_00119634)(pmat, this->localMat260);
+        this->invWorldMat2E0 = func_0011A2F0(this->worldMat2A0);
+        this->worldQuat250 = ((vec4 (*)(const vec4 &, const vec4 &))func_0011B438)(pquat, this->quat240);
+        this->dirty204 &= ~2;
+        this->dirty204 |= 4;
     }
 
-    return (s32)&self->worldMat2A0;
+    return (s32)&this->worldMat2A0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8A74);

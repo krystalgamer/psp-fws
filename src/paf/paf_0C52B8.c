@@ -622,13 +622,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11HandlerProcEPNS_7PhEve
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {
     case 0x81:
-        ((struct PafHandlerObj *) this)->vtable->v30(this, e);
+        this->vfunc30(e);
         return 1;
     case 0x82:
-        ((struct PafHandlerObj *) this)->vtable->v2C(this, e);
+        this->vfunc2C(e);
         return 1;
     case 0x83:
-        ((struct PafHandlerObj *) this)->vtable->v28(this, e);
+        this->vfunc28(e);
         return 1;
     }
     return -1;
@@ -733,14 +733,12 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
-    void *self = (void *) this;
-    void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
-    ((paf::PhHandler *)self)->DoCallBack(0x20000, (paf::PhEvent *)arg1);
-    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
+    this->DoCallBack(0x20000, cxxp1);
+    temp_a0 = ((struct PafEventFlags *) cxxp1)->flags4;
     if ((temp_a0 >> 0x10) & 1) {
-        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+        ((struct PafEventFlags *) cxxp1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
     }
     return 1;
 }

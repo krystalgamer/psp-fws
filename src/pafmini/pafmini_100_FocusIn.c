@@ -928,20 +928,21 @@ struct Obj_73930 {
     void *unk1C;
     void *unk20;
     void *unk24;
+
+    int Update1();
 };
-int StyleHost::Update1() {
-    Obj_73930 *self = (Obj_73930 *) this;
-    if (self->unk1C != 0) return 0;
+int Obj_73930::Update1() {
+    if (this->unk1C != 0) return 0;
     void *p = ::operator new(0x190);
-    func_0006075C(p, self->unk08, 0);
-    self->unk1C = p;
+    func_0006075C(p, this->unk08, 0);
+    this->unk1C = p;
     if (p == 0) return -1;
-    ((s32 (*)(void *, s32, void *)) func_0004A290)(p, 0x12, (u8 *) self->unk24 + 0x30);
-    ((s32 (*)(void *, s32, s32)) func_0004A0A4)(self->unk1C, 0xE, *(s32 *) ((u8 *) self->unk24 + 0x60));
+    ((s32 (*)(void *, s32, void *)) func_0004A290)(p, 0x12, (u8 *) this->unk24 + 0x30);
+    ((s32 (*)(void *, s32, s32)) func_0004A0A4)(this->unk1C, 0xE, *(s32 *) ((u8 *) this->unk24 + 0x60));
     vec4 v(0.0f, -1.0f, 0.0f, 1.0f);
-    ((s32 (*)(void *, s32, vec4 *)) func_0004A290)(self->unk1C, 0x10, &v);
-    ((s32 (*)(void *, s32, float)) func_0004A184)(self->unk1C, 0x1B, 7.605f);
-    *(u8 *) ((u8 *) self->unk1C + 0xC) = 1;
+    ((s32 (*)(void *, s32, vec4 *)) func_0004A290)(this->unk1C, 0x10, &v);
+    ((s32 (*)(void *, s32, float)) func_0004A184)(this->unk1C, 0x1B, 7.605f);
+    *(u8 *) ((u8 *) this->unk1C + 0xC) = 1;
     return 1;
 }
 #else

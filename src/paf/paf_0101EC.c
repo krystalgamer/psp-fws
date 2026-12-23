@@ -1731,25 +1731,26 @@ struct Mgr_14048 : PSJSObject {
     List_14048 list;
     u8 pad24[8];
     bool active;
+
+    void OnExecTick(float dt);
 };
 
 struct A13C38;
 extern "C" int func_00014A78(A13C38 *, float);
 extern "C" void func_00014AD0(char *, int, int, bool);
 
-void PSJSObject::OnExecTick(float dt) {
-    Mgr_14048 *self = (Mgr_14048 *) this;
-    if (!self->active) {
+void Mgr_14048::OnExecTick(float dt) {
+    if (!this->active) {
         return;
     }
-    for (It_14048 it = self->list.begin(); it != self->list.end(); ++it) {
+    for (It_14048 it = this->list.begin(); it != this->list.end(); ++it) {
         PSJSObject *o = it.p->val.GetObject();
         switch (func_00014A78((A13C38 *) o, dt)) {
         case 1:
-            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
+            ((PSJSExec *) (this->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
             break;
         case 2:
-            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec(&PSJSObject::OnExecCallback, o, self->f1C, 0, false);
+            ((PSJSExec *) (this->f1C + 0xF0))->RegistExec(&PSJSObject::OnExecCallback, o, this->f1C, 0, false);
             break;
         }
     }

@@ -89,51 +89,52 @@ struct Obj_DDFC8 {
     u8 pad3CC[0x10];
     W_DDFC8 *unk3DC[6];
     W_DDFC8 *unk3F4;
+
+    s32 Method(s32 mode);
 };
 
 struct Info_DDFC8 { s32 Method(s32 mode); };
-s32 Info_DDFC8::Method(s32 mode) {
-    Obj_DDFC8 *self = (Obj_DDFC8 *) this;
-    if (self->unk330 == 0) return -1;
+s32 Obj_DDFC8::Method(s32 mode) {
+    if (this->unk330 == 0) return -1;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     switch (mode) {
     case 1: {
-        if (self->unk35C != 0) return -1;
-        self->unk35C = 1;
-        ((paf::PhHandler *) self)->DoCallBack(0x80000, &ev);
-        self->unk334 = 0;
-        W_DDFC8 *w = self->unk3DC[self->unk338[(s32) self->unk334]];
+        if (this->unk35C != 0) return -1;
+        this->unk35C = 1;
+        ((paf::PhHandler *) this)->DoCallBack(0x80000, &ev);
+        this->unk334 = 0;
+        W_DDFC8 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
         return ((s32 (*)(W_DDFC8 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
     }
     case 0: {
-        if (self->unk35C == 0) return -1;
-        self->unk35C = 0;
-        { s32 t = self->unk3DC[0]->unk344; self->unk37C = t; }
-        { s32 t = self->unk3DC[1]->unk344; self->unk37E = t; }
-        { s32 t = self->unk3DC[2]->unk344; self->unk37F = t; }
-        { s32 t = self->unk3DC[3]->unk344; self->unk380 = t; }
-        { s32 t = self->unk3DC[4]->unk344; self->unk381 = t; }
-        { s32 t = self->unk3DC[5]->unk344; self->unk382 = t; }
-        if (self->unk358 == 2) {
-            if (self->unk380 == 12) self->unk380 = 0;
-            if (self->unk3F4->unk344 == 0) self->unk380 += 12;
+        if (this->unk35C == 0) return -1;
+        this->unk35C = 0;
+        { s32 t = this->unk3DC[0]->unk344; this->unk37C = t; }
+        { s32 t = this->unk3DC[1]->unk344; this->unk37E = t; }
+        { s32 t = this->unk3DC[2]->unk344; this->unk37F = t; }
+        { s32 t = this->unk3DC[3]->unk344; this->unk380 = t; }
+        { s32 t = this->unk3DC[4]->unk344; this->unk381 = t; }
+        { s32 t = this->unk3DC[5]->unk344; this->unk382 = t; }
+        if (this->unk358 == 2) {
+            if (this->unk380 == 12) this->unk380 = 0;
+            if (this->unk3F4->unk344 == 0) this->unk380 += 12;
         }
-        ((paf::PhHandler *) self)->DoCallBack(0x80001, &ev);
+        ((paf::PhHandler *) this)->DoCallBack(0x80001, &ev);
         break;
     }
     case -1: {
-        if (self->unk35C == 0) return -1;
-        self->unk35C = 0;
-        ((paf::PhHandler *) self)->DoCallBack(0x80002, &ev);
+        if (this->unk35C == 0) return -1;
+        this->unk35C = 0;
+        ((paf::PhHandler *) this)->DoCallBack(0x80002, &ev);
         break;
     }
     default:
         return -1;
     }
-    W_DDFC8 *w = self->unk3DC[self->unk338[(s32) self->unk334]];
+    W_DDFC8 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
     ((void (*)(W_DDFC8 *, s32)) w->vt[0xBC / 4])(w, 1);
-    if (self->unk3C8 != 0) {
-        return ((s32 (*)(W_DDFC8 *, s32, s32)) self->unk3C8->vt[0xB8 / 4])(self->unk3C8, 0, 0);
+    if (this->unk3C8 != 0) {
+        return ((s32 (*)(W_DDFC8 *, s32, s32)) this->unk3C8->vt[0xB8 / 4])(this->unk3C8, 0, 0);
     }
     return 0;
 }
@@ -421,19 +422,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE91C);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-struct W_850D8 : public paf::PhHandler {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual void v26(); virtual void v27();
-    virtual void v70(s32, float);
-    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35();
-    virtual s32 v90(s32, float *);
+struct W_850D8 : public paf::PhWidget {
 };
 
 template<typename T>
@@ -495,9 +484,9 @@ void Obj_850D8::Update() {
                 if (max_lines < lines) {
                     max_lines = lines;
                 }
-                this->arr370[i][j]->v70(0x14, 1.0f);
+                this->arr370[i][j]->vfunc70(0x14, 1.0f);
                 float val;
-                this->arr370[i][j]->v90(0x20, &val);
+                this->arr370[i][j]->vfunc90(0x20, val);
                 float h = func_0008A8E8(this->arr370[i][j]) + val * 128.0f / 72.0f;
                 if (max_h < h) {
                     max_h = h;
@@ -1183,22 +1172,9 @@ void func_000E16BC(s32 **, s32, s32 *);
 void func_000E1770(V_1770 *, E_1770 *);
 }
 
-struct PhLabelText_E0308 : public paf::PhHandler {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19();
-    virtual void v50(const vec4 &);
-    virtual void v54(s32, float);
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual void v68(s32, u8);
-    virtual void v6C(s32, s32);
-    virtual void v70(s32, float);
-    virtual void v74(s32, const vec4 &);
-    void SetColor(const vec4 &c) { v50(c); KillTimerCB(0x01000002); }
-    void SetAlpha(s32 a, float f) { v54(a, f); KillTimerCB(0x01000003); }
+struct PhLabelText_E0308 : public paf::PhWidget {
+    void SetColor(const vec4 &c) { vfunc50(c); KillTimerCB(0x01000002); }
+    void SetAlpha(s32 a, float f) { vfunc54(f, (bool)a); KillTimerCB(0x01000003); }
 };
 
 struct RowAlloc_E0308 { ~RowAlloc_E0308() {} };
@@ -1231,7 +1207,7 @@ extern V4_E14 D_00139820[2];
 extern V4_E14 D_00139840[2];
 extern s32 D_0019A0D0[];
 extern s32 D_0019A0D8[];
-extern u8 D_0019A0E0[];
+extern bool D_0019A0E0[];
 extern s32 D_0019A0E4[];
 
 struct Info_E0308 { void Method(s32 count); };
@@ -1242,17 +1218,17 @@ void Info_E0308::Method(s32 count) {
         RowVec_E0308 row(2, zero);
         for (s32 j = 0; j < 2; j++) {
             row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(self->w358, 0);
-            row[j]->v70(0x1B, 7.02f);
-            row[j]->v70(0x20, 1.17f);
-            row[j]->v74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            row[j]->v74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            row[j]->v74(0x10, ((vec4 *)D_00139820)[j]);
-            row[j]->v74(0x12, ((vec4 *)D_00139840)[j]);
-            row[j]->v6C(0xE, D_0019A0D0[j]);
-            row[j]->v6C(0xF, D_0019A0D8[j]);
-            row[j]->v68(0x21, D_0019A0E0[j]);
-            row[j]->v6C(0x24, D_0019A0E4[j]);
-            row[j]->v70(0x14, 0.0f);
+            row[j]->vfunc70(0x1B, 7.02f);
+            row[j]->vfunc70(0x20, 1.17f);
+            row[j]->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x10, ((vec4 *)D_00139820)[j]);
+            row[j]->vfunc74(0x12, ((vec4 *)D_00139840)[j]);
+            row[j]->vfunc6C(0xE, D_0019A0D0[j]);
+            row[j]->vfunc6C(0xF, D_0019A0D8[j]);
+            row[j]->vfunc68(0x21, D_0019A0E0[j]);
+            row[j]->vfunc6C(0x24, D_0019A0E4[j]);
+            row[j]->vfunc70(0x14, 0.0f);
             row[j]->SetColor(self->color210);
             row[j]->SetAlpha(1, self->f208);
         }

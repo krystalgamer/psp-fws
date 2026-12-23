@@ -847,19 +847,20 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD920);
 
 #if FW_VERSION == 100
 struct Sub_FDA0C { u8 pad[0x64]; s32 unk64; };
-struct Obj_FDA0C { u8 pad[0x20]; Sub_FDA0C *unk20; Sub_FDA0C *unk24; };
+struct Obj_FDA0C { u8 pad[0x20]; Sub_FDA0C *unk20; Sub_FDA0C *unk24; 
+    s32 Method(void *out, s32 idx);
+};
 struct Appear_FDA0C { s32 Method(void *out, s32 idx); };
-s32 Appear_FDA0C::Method(void *out, s32 idx) {
-    Obj_FDA0C *self = (Obj_FDA0C *) this;
+s32 Obj_FDA0C::Method(void *out, s32 idx) {
     if (idx == 0) goto def;
     if (idx == 2) {
-        Sub_FDA0C *p = self->unk20;
+        Sub_FDA0C *p = this->unk20;
         if (p != 0) func_0000C8BC((s32) out, p->unk64);
         else func_0000C8BC((s32) out, 0);
         return 1;
     }
 def:
-    func_0000C8BC((s32) out, self->unk24->unk64);
+    func_0000C8BC((s32) out, this->unk24->unk64);
     return 1;
 }
 #else
@@ -941,20 +942,21 @@ struct Obj_FDD50 {
     void *unk1C;
     void *unk20;
     void *unk24;
+
+    int Update1();
 };
-int StyleHost::Update1() {
-    Obj_FDD50 *self = (Obj_FDD50 *) this;
-    if (self->unk1C != 0) return 0;
+int Obj_FDD50::Update1() {
+    if (this->unk1C != 0) return 0;
     void *p = ::operator new(0x190);
-    func_00074818(p, self->unk08, 0);
-    self->unk1C = p;
+    func_00074818(p, this->unk08, 0);
+    this->unk1C = p;
     if (p == 0) return -1;
-    ((s32 (*)(void *, s32, void *)) func_000CE9D0)(p, 0x12, (u8 *) self->unk24 + 0x30);
-    ((s32 (*)(void *, s32, s32)) func_000CE7E4)(self->unk1C, 0xE, *(s32 *) ((u8 *) self->unk24 + 0x60));
+    ((s32 (*)(void *, s32, void *)) func_000CE9D0)(p, 0x12, (u8 *) this->unk24 + 0x30);
+    ((s32 (*)(void *, s32, s32)) func_000CE7E4)(this->unk1C, 0xE, *(s32 *) ((u8 *) this->unk24 + 0x60));
     vec4 v(0.0f, -1.0f, 0.0f, 1.0f);
-    ((s32 (*)(void *, s32, vec4 *)) func_000CE9D0)(self->unk1C, 0x10, &v);
-    ((s32 (*)(void *, s32, float)) func_000CE8C4)(self->unk1C, 0x1B, 7.605f);
-    *(u8 *) ((u8 *) self->unk1C + 0xC) = 1;
+    ((s32 (*)(void *, s32, vec4 *)) func_000CE9D0)(this->unk1C, 0x10, &v);
+    ((s32 (*)(void *, s32, float)) func_000CE8C4)(this->unk1C, 0x1B, 7.605f);
+    *(u8 *) ((u8 *) this->unk1C + 0xC) = 1;
     return 1;
 }
 #else
@@ -1601,13 +1603,13 @@ void func_000FEC50(void **arg0) {
     arg0[2] = &D_0016EE58;
 }
 
-extern "C" void func_000FECAC(void *arg0) {
-    ((struct PafTextAppear *) arg0)->vtable = &D_0019BC18;
-    if (((struct PafTextAppear *) arg0)->owned != 0) {
-        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
+extern "C" void func_000FECAC(struct PafTextAppear *arg0) {
+    arg0->vtable = &D_0019BC18;
+    if (arg0->owned != 0) {
+        func_000CE0A8((s32) arg0->stext);
     }
-    ((struct PafTextAppear *) arg0)->vtable = &D_00199C78;
-    ((struct PafTextAppear *) arg0)->vtable8 = &D_0016EE58;
+    arg0->vtable = &D_00199C78;
+    arg0->vtable8 = &D_0016EE58;
     ::operator delete(arg0);
 }
 

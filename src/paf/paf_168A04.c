@@ -169,13 +169,13 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00167B78);
 #if FW_VERSION == 100
 extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
 
-extern "C" s32 func_001215BC(void *arg0, s32 idx, s32 *out) {
+extern "C" s32 func_001215BC(struct PafCmapObj *arg0, s32 idx, s32 *out) {
     s32 r = 0;
-    if (((u32 (*)(void *)) func_0016B084)((u8 *) ((struct PafCmapObj *) arg0)->ptr20 + 8) != 0) {
-        if (idx >= (s32) ((u32 (*)(void *)) func_0016B084)((u8 *) ((struct PafCmapObj *) arg0)->ptr20 + 8)) {
+    if (((u32 (*)(void *)) func_0016B084)((u8 *) arg0->ptr20 + 8) != 0) {
+        if (idx >= (s32) ((u32 (*)(void *)) func_0016B084)((u8 *) arg0->ptr20 + 8)) {
             r = 0x80615100;
         } else {
-            u8 *e = (u8 *) (void *) ((struct PafCmapObj *) arg0)->ptr24 + idx * 10;
+            u8 *e = (u8 *) (void *) arg0->ptr24 + idx * 10;
             out[1] = ((u32 (*)(void *)) func_0016B084)(e + 6) << 11;
             out[0] = ((u32 (*)(void *)) func_0016B084)(e + 2);
         }
@@ -185,11 +185,11 @@ extern "C" s32 func_001215BC(void *arg0, s32 idx, s32 *out) {
     return r;
 }
 
-extern "C" s32 func_00121674(void *arg0, u32 lim, s32 *out) {
+extern "C" s32 func_00121674(struct PafCmapObj *arg0, u32 lim, s32 *out) {
     s32 r = 0;
-    if (((u32 (*)(void *)) func_0016B084)((u8 *) ((struct PafCmapObj *) arg0)->ptr20 + 8) != 0) {
-        s32 cnt = ((u32 (*)(void *)) func_0016B084)((u8 *) ((struct PafCmapObj *) arg0)->ptr20 + 8);
-        s32 idx = func_0012176C(((struct PafCmapObj *) arg0)->ptr24, cnt, lim);
+    if (((u32 (*)(void *)) func_0016B084)((u8 *) arg0->ptr20 + 8) != 0) {
+        s32 cnt = ((u32 (*)(void *)) func_0016B084)((u8 *) arg0->ptr20 + 8);
+        s32 idx = func_0012176C(arg0->ptr24, cnt, lim);
         if (idx < 0) {
             r = idx;
         } else {

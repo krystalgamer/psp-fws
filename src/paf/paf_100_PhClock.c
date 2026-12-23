@@ -345,7 +345,7 @@ struct Obj_841B0 : public paf::PhWidget {
     s32 SyncSpins();
 };
 void Obj_841B0::SetColor(const vec4 &v) {
-    *(vec4 *)&this->unk208[8] = clamp4(v, 0.0f, 1.0f);
+    this->color = clamp4(v, 0.0f, 1.0f);
     if (this->f330 != 0) {
         for (int i = 0; i < 4; i++) {
             this->a3CC[i]->setColor(v);

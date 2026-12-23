@@ -144,6 +144,23 @@ public:
 
 class PhHandler {
 public:
+    /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
+       paf/pafmini define PhWidget::IsInherit, which would make it the key function there */
+    virtual int vIsInherit(char const*) const;
+    virtual s32 GetWidgetType();                            /* +0x04 */
+    virtual ~PhHandler() {}                                 /* +0x08 D1, +0x0C D0 */
+    virtual int vfunc10(paf::PhEvent *);                    /* +0x10 */
+    virtual int vfunc14(paf::PhEvent *);                    /* +0x14 */
+    virtual int vfunc18(paf::PhEvent *);                    /* +0x18 */
+    virtual int vfunc1C(paf::PhEvent *);                    /* +0x1C */
+    virtual int vfunc20(paf::PhEvent *);                    /* +0x20 */
+    virtual int vfunc24(paf::PhEvent *);                    /* +0x24 */
+    virtual int vfunc28(paf::PhEvent *);                    /* +0x28 */
+    virtual int vfunc2C(paf::PhEvent *);                    /* +0x2C */
+    virtual int vfunc30(paf::PhEvent *);                    /* +0x30 */
+    virtual int vfunc34(paf::PhEvent *);                    /* +0x34 */
+    virtual int vfunc38(paf::PhEvent *);                    /* +0x38 */
+    virtual int vfunc3C(paf::PhEvent *);                    /* +0x3C */
     int HandlerProc(paf::PhEvent*);
     s32 HandlePointEvent(paf::PhEvent*);
     s32 HandleCommandEvent(paf::PhEvent*);
@@ -161,26 +178,21 @@ public:
     int HandleAnalogEvent(paf::PhEvent*);
     int HandleStateEvent(paf::PhEvent*);
     int IsCallBack(int);
+    union {
+        const char *name;       /* 0x04: the widget name (osk key widgets) */
+        s32 pageId;             /* or its resource page id (sysconf lists) */
+    };
+    u8 handlerData[8];
+    u32 unk10;                  /* 0x10 */
+    u32 flags;                  /* 0x14 */
 };
 
 class PhWidget : public PhHandler {
 public:
     PhWidget(PhWidget *parent, PhAppear *appear);
-    /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
-       paf/pafmini define PhWidget::IsInherit, which would make it the key function there */
-    virtual int vIsInherit(char const*) const;
-    PAF_VSLOT(01);
     virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
-    virtual int vfunc10(paf::PhEvent *);                    /* +0x10 */
-    virtual int vfunc14(paf::PhEvent *);                    /* +0x14 */
-    PAF_VSLOT(06); PAF_VSLOT(07);
-    PAF_VSLOT(08); PAF_VSLOT(09);
-    virtual int vfunc28(paf::PhEvent *);                    /* +0x28 */
-    virtual int vfunc2C(paf::PhEvent *);                    /* +0x2C */
-    virtual int vfunc30(paf::PhEvent *);                    /* +0x30 */
-    PAF_VSLOT(0D);
-    PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
-    virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
+    PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
+    virtual void vfunc50(vec4 const &v);                   /* +0x50 (1.00; SetColor_ontimer) */
 #ifdef PAF_INTERNAL
     virtual void vfunc54(float a, bool recurse);           /* +0x54 (1.00; SetMetaAlpha_ontimer) */
 #else
@@ -188,7 +200,8 @@ public:
 #endif
     virtual void vfunc58(vec4 const &v);                   /* +0x58 (1.00; impose: position) */
     virtual void vfunc5C();                                 /* +0x5C (UpdateState) */
-    PAF_VSLOT(18); PAF_VSLOT(19);
+    PAF_VSLOT(18);
+    virtual int vfunc64(int);                               /* +0x64 (1.00; SetState) */
     virtual int vfunc68(int id, bool v);                   /* +0x68 (1.00; SetStyle(int, bool)? osk: text style 0x27) */
     virtual int vfunc6C(int a, int b);                     /* +0x6C (1.00) */
     virtual int vfunc70(int id, float f);                  /* +0x70 (1.00; auth: label style 0x1B) */
@@ -288,13 +301,6 @@ public:
 #endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
-    union {
-        const char *name;       /* 0x04: the widget name (osk key widgets) */
-        s32 pageId;             /* or its resource page id (sysconf lists) */
-    };
-    u8 handlerData[8];
-    u32 unk10;                  /* 0x10 */
-    u32 flags;                  /* 0x14 */
     u8 unk18[0x1D0 - 0x18];
     PhWidget *unk1D0;           /* 0x1D0 */
     s32 unk1D4;
@@ -309,7 +315,10 @@ public:
     u8 unk1FF;
     s32 unk200;
     s32 unk204;
-    u8 unk208[0x320 - 0x208];
+    float metaAlpha;            /* 0x208 */
+    u8 unk20C[4];
+    vec4 color;                 /* 0x210 */
+    u8 unk220[0x320 - 0x220];
     struct { float x, y, z, w; } unk320;
 };
 
@@ -384,6 +393,41 @@ public:
 #endif
 };
 
+class PhSRender {
+public:
+    u8 unk0[0x14];
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, float&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, bool);
+    int SetStyle(int, int);
+    int SetStyle(int, float);
+    int SetStyle(int, vec4 const&);
+};
+
+class PhSPrim {
+public:
+    u32 unk0;
+    unsigned long flags;
+    u8 unk8[0x64 - 0x8];
+    s32 tex;
+    u8 unk68[0xC0 - 0x68];
+    PhSPrim() {}
+    PhSPrim(PhSRender &);
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, float&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, bool);
+    int SetStyle(int, float);
+    int SetStyle(int, vec4 const&);
+    int GetStyle(int, int&) const;
+    int SetStyle(int, int);
+    int Render(PhWidget const*, vec4 const&);
+    int Sprite(PhWidget const*, int, int, vec4 const&);
+    void SetupMatrix(PhWidget const*);
+};
+
 class PhSText;
 
 class PhSpin : public PhWidget {
@@ -406,6 +450,28 @@ public:
     s32 SetSpinItemStyleVec4(s32, s32, void *);
     s32 SetSpinTexture(s32 *, s32);
     void InitSpin();
+    u8 unk330;                  /* 0x330 */
+    u8 unk331;                  /* 0x331 */
+    u8 unk332;                  /* 0x332 */
+    u8 unk333;                  /* 0x333 */
+    u8 unk334;                  /* 0x334 */
+    u8 pad335[3];
+    s32 minVal;                 /* 0x338 */
+    s32 unk33C;                 /* 0x33C */
+    s32 maxVal;                 /* 0x340 */
+    s32 value;                  /* 0x344 */
+    s32 prevVal;                /* 0x348 */
+    u8 unk34C;                  /* 0x34C */
+    u8 pad34D[3];
+    s32 unk350;                 /* 0x350 */
+    float unk354;               /* 0x354 */
+    float unk358;               /* 0x358 */
+    PhSRender sr;               /* 0x35C */
+    PhSPrim prim0;              /* 0x370 */
+    PhSPrim prim1;              /* 0x430 */
+    PhSPrim prim2;              /* 0x4F0 */
+    PhSPrim prim3;              /* 0x5B0 */
+    PhWidget *text;             /* 0x670 */
 };
 
 class PhNumSpin : public PhSpin {
@@ -414,9 +480,7 @@ public:
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
-    u8 unk330[0x344 - sizeof(PhSpin)];
-    s32 value;
-    u8 unk348[0x710 - 0x348];
+    u8 unk674[0x710 - sizeof(PhSpin)];
 };
 
 class PhFontStyle;
@@ -729,18 +793,6 @@ public:
     static void SetQueryProgressBarInfoHandler(void (*)(ProgressBarInfo *));
 };
 
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, float&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, bool);
-    int SetStyle(int, int);
-    int SetStyle(int, float);
-    int SetStyle(int, vec4 const&);
-};
-
 class PhAppear {
 public:
 #ifdef PAF_INTERNAL
@@ -773,23 +825,6 @@ public:
 #endif
     static PhSRender *ShadowRender();
     static s32 SetShadowBlendMode(int);
-};
-
-class PhSPrim {
-public:
-    PhSPrim() {}
-    PhSPrim(PhSRender &);
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, float&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, bool);
-    int SetStyle(int, float);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, int&) const;
-    int SetStyle(int, int);
-    int Render(PhWidget const*, vec4 const&);
-    int Sprite(PhWidget const*, int, int, vec4 const&);
-    void SetupMatrix(PhWidget const*);
 };
 
 class PhSText {

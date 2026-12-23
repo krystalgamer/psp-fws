@@ -91,31 +91,31 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A2E0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0004A588(int, int, int, int, int, int);
+extern "C" void func_0004A588(int, int, int, int, u8 *, int);
 extern "C" void func_0004A700(int, int, int, int, int, int);
-extern "C" void func_0004A88C(int, int, int, int, int, int);
-extern "C" void func_0004AB6C(int, int, int, int, int, int);
-extern "C" void func_0004AD68(int, int, int, int, int, int);
+extern "C" void func_0004A88C(int, int, int, int, u8 *, int);
+extern "C" void func_0004AB6C(int, int, int, int, u32 *, u32 *);
+extern "C" void func_0004AD68(int, int, int, int, u32 *, u32 *);
 extern "C" int func_0004A460(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1, int *t2) {
     int x = t0 ? *t0 : 0;
     switch (*(u32 *) (obj + 0x38)) {
     case 0:
-        func_0004A588((int) obj, t1, *a1, *a3, *t2, 0);
+        func_0004A588((int) obj, t1, *a1, *a3, (u8 *)(*t2), 0);
         return 1;
     case 1:
         func_0004A700((int) obj, t1, *a1, *a3, *t2, 0);
         return 1;
     case 2:
-        func_0004A88C((int) obj, t1, *a1, *a3, *t2, 0);
+        func_0004A88C((int) obj, t1, *a1, *a3, (u8 *)(*t2), 0);
         return 1;
     case 3:
     default:
         return 0;
     case 4:
-        func_0004AB6C((int) obj, t1, *a1, *a3, *t2, x);
+        func_0004AB6C((int) obj, t1, *a1, *a3, (u32 *)(*t2), (u32 *)(x));
         return 1;
     case 5:
-        func_0004AD68((int) obj, t1, *a1, *a3, *t2, x);
+        func_0004AD68((int) obj, t1, *a1, *a3, (u32 *)(*t2), (u32 *)(x));
         return 1;
     }
 }
@@ -130,11 +130,11 @@ extern "C" void func_00049F68(Rect_4A588 *, int);
 extern "C" Size_4A588 func_00049EB8(int, int);
 extern "C" s32 func_0004A074(int, int);
 
-extern "C" void func_0004A588(int a0, int a1, int a2, int a3, int t0, int t1) {
+extern "C" void func_0004A588(int a0, int a1, int a2, int a3, u8 *t0, int t1) {
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u8 *dst = (u8 *)t0;
+    u8 *dst = t0;
     u8 *dstEnd = dst + sz.w * 4;
     u16 *src = (u16 *)a3 + r.y * (func_0004A074(a0, a2) / 2) + r.x;
     s32 dstPitch = func_0004A074(a1, a2);
@@ -188,11 +188,11 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A700);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0004A88C(int a0, int a1, int a2, int a3, int t0, int t1) {
+extern "C" void func_0004A88C(int a0, int a1, int a2, int a3, u8 *t0, int t1) {
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u8 *dst = (u8 *)t0;
+    u8 *dst = t0;
     u8 *dstEnd = dst + sz.w * 4;
     u16 *src = (u16 *)a3 + r.y * (func_0004A074(a0, a2) / 2) + r.x;
     s32 dstPitch = func_0004A074(a1, a2);
@@ -227,13 +227,13 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AA1C);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 #if FW_VERSION == 100
-extern "C" void func_0004AB6C(int a0, int a1, int a2, int a3, int t0, int t1) {
+extern "C" void func_0004AB6C(int a0, int a1, int a2, int a3, u32 *t0, u32 *t1) {
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u32 *dst = (u32 *)t0;
+    u32 *dst = t0;
     u32 *dstEnd = dst + sz.w;
-    u32 *clut = (u32 *)t1;
+    u32 *clut = t1;
     s32 srcStep = sz.w;
     s32 oddEnd = sz.w;
     if (r.x & 1) {
@@ -268,13 +268,13 @@ extern "C" void func_0004AB6C(int a0, int a1, int a2, int a3, int t0, int t1) {
     }
 }
 
-extern "C" void func_0004AD68(int a0, int a1, int a2, int a3, int t0, int t1) {
+extern "C" void func_0004AD68(int a0, int a1, int a2, int a3, u32 *t0, u32 *t1) {
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u32 *dst = (u32 *)t0;
+    u32 *dst = t0;
     u32 *dstEnd = dst + sz.w;
-    u32 *clut = (u32 *)t1;
+    u32 *clut = t1;
     u8 *src = (u8 *)a3 + r.y * func_0004A074(a0, a2) + r.x;
     s32 dstPitch = func_0004A074(a1, a2) / 4;
     s32 dstStep = dstPitch - sz.w;
@@ -392,10 +392,10 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171640);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0004B164(void *, s32, s32, s32, s32, s32);
-extern "C" void func_00039FBC(void *, s32, s32, s32, s32, s32);
-extern "C" void func_0004B440(void *, s32, s32, s32, s32, s32);
-extern "C" void func_00039E6C(void *, s32, s32, s32, s32, s32);
+extern "C" void func_0004B164(void *, s32, s32, s32, u16 *, s32);
+extern "C" void func_00039FBC(void *, s32, s32, s32, u8 *, s32);
+extern "C" void func_0004B440(void *, s32, s32, s32, u8 *, s32);
+extern "C" void func_00039E6C(void *, s32, s32, s32, u32 *, s32);
 
 struct Dec_4B090 { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
 s32 Dec_4B090::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
@@ -405,20 +405,20 @@ s32 Dec_4B090::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     case 1:
     case 2:
     case 6:
-        func_0004B164(obj, x, *a, *b, *c, 0);
+        func_0004B164(obj, x, *a, *b, (u16 *)(*c), 0);
         r = 1;
         break;
     case 3:
     case 7:
-        func_00039E6C(obj, x, *a, *b, *c, 0);
+        func_00039E6C(obj, x, *a, *b, (u32 *)(*c), 0);
         r = 1;
         break;
     case 4:
-        func_00039FBC(obj, x, *a, *b, *c, 0);
+        func_00039FBC(obj, x, *a, *b, (u8 *)(*c), 0);
         r = 1;
         break;
     case 5:
-        func_0004B440(obj, x, *a, *b, *c, 0);
+        func_0004B440(obj, x, *a, *b, (u8 *)(*c), 0);
         r = 1;
         break;
     }
@@ -444,12 +444,12 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EC8);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 #if FW_VERSION == 100
-extern "C" void func_0004B164(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+extern "C" void func_0004B164(void *a0_p, s32 a1, s32 a2, s32 a3, u16 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u16 *dst = (u16 *)t0;
+    u16 *dst = t0;
     u16 *dstEnd = dst + sz.w;
     u16 *src = (u16 *)a3 + r.y * (func_0004A074(a0, a2) / 2) + r.x;
     s32 dstPitch = func_0004A074(a1, a2) / 2;
@@ -475,12 +475,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00042A48);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void func_00039E6C(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+extern "C" void func_00039E6C(void *a0_p, s32 a1, s32 a2, s32 a3, u32 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u32 *dst = (u32 *)t0;
+    u32 *dst = t0;
     u32 *dstEnd = dst + sz.w;
     u32 *src = (u32 *)a3 + (r.y * func_0004A074(a0, a2)) / 4 + r.x;
     s32 dstPitch = func_0004A074(a1, a2) / 4;
@@ -500,11 +500,11 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00039E6C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00039FBC(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+extern "C" void func_00039FBC(void *a0_p, s32 a1, s32 a2, s32 a3, u8 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_4A588 r;
     func_00049F68(&r, a0);
-    u8 *dst = (u8 *)t0;
+    u8 *dst = t0;
     Size_4A588 sz = func_00049EB8(a1, a2);
     s32 copyBytes;
     if (r.x & 1) {
@@ -550,12 +550,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B2A8);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 #if FW_VERSION == 100
-extern "C" void func_0004B440(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+extern "C" void func_0004B440(void *a0_p, s32 a1, s32 a2, s32 a3, u8 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_4A588 r;
     func_00049F68(&r, a0);
     Size_4A588 sz = func_00049EB8(a1, a2);
-    u8 *dst = (u8 *)t0;
+    u8 *dst = t0;
     u8 *dstEnd = dst + sz.w;
     u8 *src = (u8 *)a3 + r.y * func_0004A074(a0, a2) + r.x;
     s32 dstPitch = func_0004A074(a1, a2);
@@ -1913,9 +1913,9 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C58C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0003C814(void *, s32, s32, u16 *, u16 *, s32);
-extern "C" void func_0003CAE4(void *, s32, s32, u32 *, u32 *, s32);
-extern "C" void func_0003CDB4(void *, s32, s32, u8 *, u8 *, s32);
+extern "C" void func_0003C814(u8 *, u8 *, s32, u16 *, u16 *, s32);
+extern "C" void func_0003CAE4(u8 *, u8 *, s32, u32 *, u32 *, s32);
+extern "C" void func_0003CDB4(u8 *, u8 *, s32, u8 *, u8 *, s32);
 
 struct Dec_3C75C { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
 s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
@@ -1924,14 +1924,14 @@ s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     case 1:
     case 2:
     case 6:
-        func_0003C814(obj, x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
+        func_0003C814((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
         return 1;
     case 3:
     case 7:
-        func_0003CAE4(obj, x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
+        func_0003CAE4((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
         return 1;
     case 5:
-        func_0003CDB4(obj, x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
+        func_0003CDB4((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
         return 1;
     default:
         return 0;
@@ -1946,15 +1946,13 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C75C);
 #if FW_VERSION == 100
 extern "C" s32 func_00049E60(s32);
 
-extern "C" void func_0003C814(void *srcImg_, s32 dstImg_, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
-    u8 *srcImg = (u8 *) srcImg_;
-    u8 *dstImg = (u8 *) dstImg_;
-    Size_4A588 sz = func_00049EB8(dstImg_, page);
+extern "C" void func_0003C814(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
+    Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
-    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg_, page);
+    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg, page);
     u16 *dstEnd = dstBuf + sz.w;
-    s32 srcPitch = func_0004A074((s32) srcImg_, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
-    s32 dstPitch = func_0004A074(dstImg_, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 srcPitch = func_0004A074((s32) srcImg, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_0004A074((s32) dstImg, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
     s32 dstStep = dstPitch - sz.w;
     switch (rot) {
     case -3:
@@ -2006,15 +2004,13 @@ extern "C" void func_0003C814(void *srcImg_, s32 dstImg_, s32 page, u16 *srcBuf,
     }
 }
 
-extern "C" void func_0003CAE4(void *srcImg_, s32 dstImg_, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
-    u8 *srcImg = (u8 *) srcImg_;
-    u8 *dstImg = (u8 *) dstImg_;
-    Size_4A588 sz = func_00049EB8(dstImg_, page);
+extern "C" void func_0003CAE4(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
+    Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
-    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg_, page);
+    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg, page);
     u32 *dstEnd = dstBuf + sz.w;
-    s32 srcPitch = func_0004A074((s32) srcImg_, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
-    s32 dstPitch = func_0004A074(dstImg_, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 srcPitch = func_0004A074((s32) srcImg, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_0004A074((s32) dstImg, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
     s32 dstStep = dstPitch - sz.w;
     switch (rot) {
     case -3:
@@ -2066,15 +2062,13 @@ extern "C" void func_0003CAE4(void *srcImg_, s32 dstImg_, s32 page, u32 *srcBuf,
     }
 }
 
-extern "C" void func_0003CDB4(void *srcImg_, s32 dstImg_, s32 page, u8 *srcBuf, u8 *dstBuf, s32 rot) {
-    u8 *srcImg = (u8 *) srcImg_;
-    u8 *dstImg = (u8 *) dstImg_;
-    Size_4A588 sz = func_00049EB8(dstImg_, page);
+extern "C" void func_0003CDB4(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *dstBuf, s32 rot) {
+    Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
-    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg_, page);
+    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg, page);
     u8 *dstEnd = dstBuf + sz.w;
-    s32 srcPitch = func_0004A074((s32) srcImg_, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
-    s32 dstPitch = func_0004A074(dstImg_, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 srcPitch = func_0004A074((s32) srcImg, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_0004A074((s32) dstImg, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
     s32 dstStep = dstPitch - sz.w;
     switch (rot) {
     case -3:
@@ -2343,8 +2337,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D814);
 extern M2C_UNK D_00126EC8;
 extern M2C_UNK D_001270BC;
 
-extern "C" void func_0003D870(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D870(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_001270BC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2434,8 +2428,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DA44);
 extern M2C_UNK D_00126EC8;
 extern M2C_UNK D_001270A0;
 
-extern "C" void func_0003DAA0(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003DAA0(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_001270A0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
