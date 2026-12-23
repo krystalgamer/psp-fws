@@ -2490,10 +2490,15 @@ typedef struct MsvList54 {
 } MsvList54;
 
 typedef struct MsvDispState {
-    u8 pad0[0x24];
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[0xF];
+    s32 unk20;
     void *disp24;
     VideoStateObj *sub28;
-    u8 pad2C[0x50];
+    u8 pad2C[0x8];
+    u32 flags34;
+    u8 pad38[0x44];
     VideoStateObj *sub7C;
 } MsvDispState;
 
@@ -2612,14 +2617,21 @@ struct Unk_D_000663E8 {
 struct Unk_D_000663F8 {
     u8 pad0[0x20];
     s32 unk20;
+    paf::PhWidget *w24;
 #if FW_VERSION >= 103
-    u8 pad24[0xE];
-#else
-    u8 pad24[0x12];
-#endif
+    u8 pad28[0xA];
     s8 flag36;
     s8 flag37;
     s8 flag38;
+#else
+    u8 pad28[0x8];
+    void *unk30;
+    bool flag34;
+    bool flag35;
+    bool flag36;
+    bool flag37;
+    bool flag38;
+#endif
 };
 
 struct Unk_D_0007E590 {
@@ -5822,7 +5834,7 @@ extern s32 D_00065FB0;
 extern s32 D_00065FB4;
 extern s32 D_00065FB8;
 extern s32 D_00065FBC;
-extern s32 D_00065FC0;
+extern MsvDispState *D_00065FC0;
 extern struct Unk_D_000663E8 *D_000663E8;
 extern struct Unk_D_000663F8 *D_000663F8;
 extern s32 D_0006645C;

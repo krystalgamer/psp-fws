@@ -2506,17 +2506,17 @@ void func_0000873C(void) {
 
 #if FW_VERSION < 280
 s32 func_00008744(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v0;
+    MsvDispState *temp_v0;
+    MsvDispState *var_v0;
 
     var_v0 = D_00065FC0;
     if (var_v0 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x38)));
+        temp_v0 = (MsvDispState *) operator new((unsigned int) (0x38));
         func_00008828((s32 *) temp_v0, arg0, arg1);
         D_00065FC0 = temp_v0;
         var_v0 = temp_v0;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 #endif
 
@@ -2843,11 +2843,11 @@ struct Obj8CD8 {
 };
 
 extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
-    Obj8CD8 *g = (Obj8CD8 *) D_00065FC0;
+    MsvDispState *g = D_00065FC0;
     if (g == NULL) {
         return;
     }
-    s32 p = g->f20;
+    s32 p = g->unk20;
     if (p == 0) {
         return;
     }
@@ -2885,12 +2885,12 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     case 5:
         func_00000AD0();
         func_00004208((struct Obj4208 *)p, 0);
-        ((Obj8CD8 *) D_00065FC0)->f34 |= 2;
+        D_00065FC0->flags34 |= 2;
         break;
     case 6:
         func_00000AD0();
         func_00003684(p);
-        ((Obj8CD8 *) D_00065FC0)->f34 |= 1;
+        D_00065FC0->flags34 |= 1;
         break;
     case 7:
         func_00000AD0();
@@ -2958,20 +2958,20 @@ extern "C" void func_0000464C(struct Obj464C *obj);
 extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     u32 v = ev->w8;
     if ((v >> 8) & 0x80) return;
-    G8F8C *g = (G8F8C *)D_00065FC0;
-    if (g == 0 || g->m20 == 0 || g->m34 != 0) return;
-    if (g->m28 != 0 && func_0001F9F8(g->m28, ev) != 0) {
-        G8F8C *g2 = (G8F8C *)D_00065FC0;
-        if ((g2->m28->w4 & 5) != 0 && g2->m24 != 0) {
-            ((paf::PhDispatcher *)g2->m24)->SetEventIgnore(0x90, 0.0f, true);
+    MsvDispState *g = D_00065FC0;
+    if (g == 0 || g->unk20 == 0 || g->flags34 != 0) return;
+    if (g->sub28 != 0 && func_0001F9F8(g->sub28, ev) != 0) {
+        MsvDispState *g2 = D_00065FC0;
+        if ((g2->sub28->unk04 & 5) != 0 && g2->disp24 != 0) {
+            ((paf::PhDispatcher *)g2->disp24)->SetEventIgnore(0x90, 0.0f, true);
         }
         return;
     }
-    s32 m20 = ((G8F8C *)D_00065FC0)->m20;
+    s32 m20 = D_00065FC0->unk20;
     switch (ev->w8 & 0xFF) {
     case 0x1B:
     case 0x1C:
-        if (D_00065FC0 != 0 && ((G8F8C *)D_00065FC0)->m10 != 0) {
+        if (D_00065FC0 != 0 && D_00065FC0->unk10 != 0) {
             func_00000AD0();
             func_000005A4();
         }
@@ -3005,10 +3005,10 @@ extern "C" s32 func_0001FB04(s32 a, s32 b);
 
 extern "C" void func_00009100(s32 x, s32 a1) {
     s32 t;
-    if (D_00065FC0 != 0 && (t = (s32)((MsvDispState *) D_00065FC0)->sub28) != 0) {
+    if (D_00065FC0 != 0 && (t = (s32)D_00065FC0->sub28) != 0) {
         if (func_0001FB04(t, a1) != 0) {
-            if (!(((MsvDispState *) D_00065FC0)->sub28->unk04 & 5)) {
-                s32 e = (s32)((MsvDispState *) D_00065FC0)->disp24;
+            if (!(D_00065FC0->sub28->unk04 & 5)) {
+                s32 e = (s32)D_00065FC0->disp24;
                 if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
             }
         }
@@ -3071,9 +3071,9 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *self) {
         if ((u32)(t - 2) < 2 && self->m31 != 0) {
             func_00004608(self->m20);
         }
-        G65FC0 *g = (G65FC0 *)D_00065FC0;
+        MsvDispState *g = D_00065FC0;
         self->m31 = 0;
-        g->m34 &= ~2;
+        g->flags34 &= ~2;
     } else if (code == 6) {
         s32 t = func_00004B24(self->m20);
         if (t == 4) {
@@ -3087,7 +3087,7 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *self) {
                 func_00003238(self->m20);
             }
         }
-        ((G65FC0 *)D_00065FC0)->m34 &= ~1;
+        D_00065FC0->flags34 &= ~1;
     }
 }
 #else
@@ -6026,19 +6026,19 @@ struct Rc2888_E7B0 {
 };
 struct Ptr2888_E7B0 {
     Rc2888_E7B0 *ptr;
+    Ptr2888_E7B0 *Set(Rc2888_E7B0 *p);
 };
-extern "C" s32 func_0000E7B0(s32 a0, struct Rc2888_E7B0 *p) {
-    Ptr2888_E7B0 *self = (Ptr2888_E7B0 *)a0;
-    if (self->ptr != p) {
-        if (self->ptr != 0) {
-            if (--self->ptr->refCount <= 0) {
-                delete self->ptr;
+Ptr2888_E7B0 *Ptr2888_E7B0::Set(Rc2888_E7B0 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            if (--this->ptr->refCount <= 0) {
+                delete this->ptr;
             }
         }
-        self->ptr = p;
-        ((paf::SurfaceRCPtr<Rc_00002888> *)self)->AddRef();
+        this->ptr = p;
+        ((paf::SurfaceRCPtr<Rc_00002888> *)this)->AddRef();
     }
-    return a0;
+    return this;
 }
 #elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E7B0);
@@ -6713,12 +6713,12 @@ extern "C" void func_000004F8(void);
 extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     u32 w8 = *(u32 *)&ev->b8;
     if ((w8 >> 8) & 0x80) return;
-    GF82C *g = (GF82C *)D_000663F8;
-    if (g == 0 || g->m20 == 0) return;
-    if (g->m34 != 0) return;
-    if (g->m35 != 0) return;
-    if (g->m30 != 0 && func_0001F9F8(g->m30, ev) != 0) return;
-    s32 m20 = ((GF82C *)D_000663F8)->m20;
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g == 0 || g->unk20 == 0) return;
+    if (g->flag34 != 0) return;
+    if (g->flag35 != 0) return;
+    if (g->unk30 != 0 && func_0001F9F8(g->unk30, ev) != 0) return;
+    s32 m20 = D_000663F8->unk20;
     s32 playing = func_00004B24(m20);
     switch (ev->b8) {
     case 7:
@@ -6732,12 +6732,12 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 3:
         func_00000480();
         func_00004208((struct Obj4208 *)m20, 0);
-        ((GF82C *)D_000663F8)->m35 = 1;
+        D_000663F8->flag35 = 1;
         break;
     case 4:
         func_00000480();
         func_00003684(m20);
-        ((GF82C *)D_000663F8)->m34 = 1;
+        D_000663F8->flag34 = 1;
         break;
     case 5:
     case 6:
@@ -6780,32 +6780,32 @@ struct ObjF9D4 {
     bool m38;
 };
 extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
-    ObjF9D4 *g = (ObjF9D4 *)D_000663F8;
-    if (g == 0 || g->m20 == 0) return;
-    if (g->m30 != 0 && func_0001FB04(g->m30, (s32)ev) != 0) return;
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g == 0 || g->unk20 == 0) return;
+    if (g->unk30 != 0 && func_0001FB04(g->unk30, (s32)ev) != 0) return;
     u8 code = ev->b8;
-    s32 m20 = ((ObjF9D4 *)D_000663F8)->m20;
+    s32 m20 = D_000663F8->unk20;
     if (code == 3) {
-        ((ObjF9D4 *)D_000663F8)->m35 = 0;
+        D_000663F8->flag35 = 0;
         s32 t = func_00004B24(m20);
-        if ((u32)(t - 2) < 2 && ((ObjF9D4 *)D_000663F8)->m37 != 0) {
+        if ((u32)(t - 2) < 2 && D_000663F8->flag37 != 0) {
             func_00004608(m20);
         }
-        ((ObjF9D4 *)D_000663F8)->m37 = 0;
+        D_000663F8->flag37 = 0;
     } else if (code == 4) {
-        ((ObjF9D4 *)D_000663F8)->m34 = 0;
+        D_000663F8->flag34 = 0;
         s32 t = func_00004B24(m20);
         if (t == 4) {
-            if (((ObjF9D4 *)D_000663F8)->m36 != 0) {
+            if (D_000663F8->flag36 != 0) {
                 func_00003E9C((VideoStateObj *)(m20));
             }
         } else if (t == 5) {
-            if (((ObjF9D4 *)D_000663F8)->m38 != 0) {
+            if (D_000663F8->flag38 != 0) {
                 func_00003238(m20);
             }
         }
-        ((ObjF9D4 *)D_000663F8)->m36 = 0;
-        ((ObjF9D4 *)D_000663F8)->m38 = 0;
+        D_000663F8->flag36 = 0;
+        D_000663F8->flag38 = 0;
     }
 }
 #else
@@ -6881,17 +6881,17 @@ struct Vec3_D200 { s32 a, b, c; };
 extern "C" const Vec4_D200 D_00046F7C;
 
 extern "C" void func_0000D200(void) {
-    u8 *o = (u8 *)D_000663F8;
+    Unk_D_000663F8 *o = D_000663F8;
     if (o != 0) {
-        s32 *a = *(s32 **)(o + 0x20);
-        if (a != 0 && *(u8 **)(o + 0x24) != 0) {
+        s32 *a = (s32 *)o->unk20;
+        if (a != 0 && o->w24 != 0) {
             Vec4_D200 v = D_00046F7C;
             ((s32 (*)(void *, void *))func_00005648)(a, &v);
             Vec3_D200 v3;
             v3.a = v.a;
             v3.b = v.c;
             v3.c = v.d;
-            *(Vec3_D200 *)(*(u8 **)((u8 *)D_000663F8 + 0x24) + 0x344) = v3;
+            *(Vec3_D200 *)((u8 *)D_000663F8->w24 + 0x344) = v3;
         }
     }
 }
