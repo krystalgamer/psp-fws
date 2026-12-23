@@ -33,11 +33,13 @@ struct Obj493F8 {
     u8 pad00[0x14];
     s32 f14;
     void *f18;
+    s32 ParseHeader(s32 *err);
 };
 extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8, s32 *);
 extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *);
 
-extern "C" s32 func_000493F8(Obj493F8 *self, s32 *err) {
+s32 Obj493F8::ParseHeader(s32 *err) {
+    Obj493F8 *self = this;
     if (self->f14 == 0 || self->f18 == 0) {
         *err = -1;
         return 0;
@@ -102,6 +104,7 @@ struct Self495C4 {
     s32 pos;
     s32 unk14;
     s32 unk18;
+    s32 FindTag(const char *tag, s32 *outErr);
 };
 extern "C" {
 s32 func_000499D4(s32);
@@ -109,7 +112,8 @@ void *func_0004D020(s32, s32, s32, s32, s32 *);
 s32 func_0004B244(void *, s32, s32 *);
 }
 
-extern "C" s32 func_000495C4(Self495C4 *self, const char *tag, s32 *outErr) {
+s32 Self495C4::FindTag(const char *tag, s32 *outErr) {
+    Self495C4 *self = this;
     if (self->unk14 == 0 || self->unk18 == 0) {
         *outErr = -1;
         return 0;

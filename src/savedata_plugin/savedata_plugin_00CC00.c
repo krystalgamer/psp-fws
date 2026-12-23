@@ -11,7 +11,8 @@ template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 
 #if FW_VERSION == 100
-void func_0000CC00(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    SdPreviewLoader *self = this;
     func_0000F298((Class_00022578 *) self, idx, 1);
     if (func_0000CA78((SuStateObj *)(self)) != 0) {
         sce_paf_private_printf("ignore job.\n");
@@ -32,7 +33,8 @@ void func_0000CC00(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
     }
 }
 
-s32 func_0000CCD4(SdPreviewLoader *self, s32 b, s32 x, s32 c) {
+s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
+    SdPreviewLoader *self = this;
     s32 r;
     func_0000C9A4((SuStateObj *)(self), 4);
     s32 *t = (s32 *) self->owner->unk24;
@@ -166,9 +168,11 @@ struct Vec_FA70 {
 struct Sd_FA70 {
     u8 pad0[4];
     Vec_FA70 arr;
+    s32 Add(s32 id, const char *str);
 };
 
-extern "C" s32 func_0000FA70(Sd_FA70 *self, s32 id, const char *str) {
+s32 Sd_FA70::Add(s32 id, const char *str) {
+    Sd_FA70 *self = this;
     if (id >= 9) {
         return 0;
     }

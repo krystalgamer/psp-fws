@@ -624,6 +624,7 @@ struct Page1BF00 {
             }
         }
     }
+    void ClosePage();
 };
 
 struct Ev168B0 {
@@ -807,7 +808,8 @@ void func_00016E14(MsvCtrl10 *arg0) {
     }
 }
 
-extern "C" void func_0001BF00(Page1BF00 *self) {
+void Page1BF00::ClosePage() {
+    Page1BF00 *self = this;
     self->Close();
     if (self->cb20 != 0) {
         self->b30 = false;

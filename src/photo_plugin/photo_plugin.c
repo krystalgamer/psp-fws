@@ -1497,7 +1497,7 @@ extern const char D_0002E604[];
 
 extern "C" void func_000024D4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+    w->KillTimerCB(0x1000002);
 
     paf::PhWidget *fw = D_00031B30->FindWidget(D_0002E604);
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);

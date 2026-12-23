@@ -67,6 +67,7 @@ struct Node1C9EC {
 struct Obj1C9EC {
     u8 pad0[0x14];
     u8 f14;
+    s32 SetMode(s32 mode);
 };
 
 extern s32 D_00061FEC;
@@ -76,7 +77,8 @@ extern "C" s32 func_0001BE08(void *, void *, s32, s32, s32, s32);
 extern "C" s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
 extern "C" s32 func_0001CD80(s32, s32);
 
-extern "C" s32 func_0001C9EC(Obj1C9EC *self, s32 mode) {
+s32 Obj1C9EC::SetMode(s32 mode) {
+    Obj1C9EC *self = this;
     if (self->f14 == 0) {
         return (s32) 0x80040A00;
     }
@@ -181,12 +183,14 @@ struct Node1CCB0 {
 struct Obj1CCB0 {
     s32 f0;
     s32 f4;
+    s32 Step(Node1CCB0 **pnode);
 };
 
 extern "C" Node1CCB0 *func_0001CE3C(void *, void *);
 extern "C" s32 func_0001D5F8(void *, void *);
 
-extern "C" s32 func_0001CCB0(Obj1CCB0 *self, Node1CCB0 **pnode) {
+s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
+    Obj1CCB0 *self = this;
     s32 flag = 0;
     func_00017D88(self->f4, (s32) *pnode);
     Node1CCB0 *cur = *pnode;

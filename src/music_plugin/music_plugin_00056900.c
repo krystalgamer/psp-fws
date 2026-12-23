@@ -176,13 +176,15 @@ struct Obj56E08 {
     void *vt;
     void *f04;
     void *f08;
+    s32 SeekMs(s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err);
 };
 extern "C" {
 s32 func_0004BD18(s32, s32, s32);
 s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 
-extern "C" s32 func_00056E08(Obj56E08 *self, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
+s32 Obj56E08::SeekMs(s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
+    Obj56E08 *self = this;
     u32 ms = (u32) ms_;
     if (self->f04 == 0 || self->f08 == 0) {
         *err = -1;

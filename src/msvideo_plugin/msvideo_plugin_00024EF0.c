@@ -233,6 +233,7 @@ struct Obj25244 {
     Pool25244 pool;
     u8 pad1FC[4];
     s32 q200;
+    s32 DecodeReq(struct Req25244 *req);
 };
 
 struct Sub25244 {
@@ -276,7 +277,8 @@ void sceMpeg_988E9E12(s32, void *, void *);
 void func_000247F4(u8 *a0, s32);
 }
 
-extern "C" s32 func_00025244(Obj25244 *self, Req25244 *req) {
+s32 Obj25244::DecodeReq(Req25244 *req) {
+    Obj25244 *self = this;
     u8 *clut = 0;
     Item25244 *item;
     Pool25244 *pool = &self->pool;

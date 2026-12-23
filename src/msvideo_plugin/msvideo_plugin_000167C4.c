@@ -9,7 +9,8 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_000167C4(Q1FF50 *self, s32 a1, s32 a2) {
+s32 Q1FF50::Method_167C4(s32 a1, s32 a2) {
+    Q1FF50 *self = this;
     s32 r = 0;
     if (a2 && a1) {
         self->obj->v23();

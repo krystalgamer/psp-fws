@@ -16,7 +16,8 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-void func_0000BFB4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    SdPreviewLoader *self = this;
     func_0000BD60((SuStateObj *)(self), idx, 1);
     if (func_0000BE2C((SuStateObj *)(self)) != 0) {
         sce_paf_private_printf("ignore job.\n");
@@ -37,7 +38,8 @@ void func_0000BFB4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
     }
 }
 
-s32 func_0000C088(SdPreviewLoader *self, s32 b, s32 x, s32 c) {
+s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
+    SdPreviewLoader *self = this;
     s32 r;
     func_0000BD58((SuStateObj *)(self), 4);
     s32 *t = (s32 *) self->owner->unk24;

@@ -482,7 +482,8 @@ s32 func_00005050(SceUmdDrive *drive, s32 ret);
 s32 func_0000530C(SceUmdDrive *drive);
 s32 func_00005338(SceUmdDrive *drive, s32 ret);
 s32 func_00005358(s32 cmd, SceUmdDrive *drive);
-s32 func_000054FC(s32 cmd, SceUmdDrive *drive, void *param);
+struct SceUmdRead10Param;
+s32 func_000054FC(s32 cmd, SceUmdDrive *drive, struct SceUmdRead10Param *param);
 s32 func_0000567C(s32 cmd, SceUmdDrive *drive);
 s32 func_000057C0(void);
 s32 func_00005828(u32 size);
@@ -553,7 +554,8 @@ s32 func_000082FC(void);
 s32 func_00008324(void);
 s32 func_0000834C(void);
 s32 func_00008374(void *p, s32 n, s32 a, s32 b);
-s32 func_00008410(s32 n, void *buf);
+struct UmdManBuf8410;
+s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);
 s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000087C4(u32 *out);
 s32 func_0000888C(SceUmdDrive *drive, u8 *param);
@@ -678,7 +680,7 @@ typedef struct {
     u8 pad4[12];
 } SceUmdEventCmd;
 
-typedef struct {
+typedef struct SceUmdRead10Param {
     u64 lba;
     u16 sectors;
     u8 unkA;
@@ -731,7 +733,7 @@ void func_0000C390(void);
 #if FW_VERSION == 150 || FW_VERSION == 151
 void func_0000C3DC(void);
 #endif
-s32 func_0000C424(s32, s32, s32);
+s32 func_0000C424(s32, s32 *, s32);
 s32 func_0000C478(void);
 #if FW_VERSION == 152
 void func_0000CA2C(void);
@@ -982,7 +984,7 @@ typedef struct {
 extern s32 D_0000EB40;
 void func_000053F0(s32 cmd, SceUmdSpkParam *spk, void *a2, s32 a3, void *a4, void *a5, s32 a6);
 s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
-typedef struct {
+typedef struct UmdManBuf8410 {
     void *p0;
     void *p1;
     void *p2;

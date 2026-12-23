@@ -2205,25 +2205,26 @@ struct SuC7B0Item {
 struct SuC7B0Self {
     u8 pad0[0x1C];
     SuC7B0Host *unk1C;
+    void LoadIcon(SuC7B0Item *item);
 };
 
 extern "C" {
 s32 func_0000C868(void *, void *, s32, s32);
 }
 
-extern "C" void func_0000C7B0(SuC7B0Self *self, SuC7B0Item *item) {
+void SuC7B0Self::LoadIcon(SuC7B0Item *item) {
     SuC7B0Buf *p = item->unk1C;
     if (func_000159B8((SdSaveEntry *)p) != 0) {
         SuC7B0Buf *buf = item->unk1C;
         SuC7B0Sub *sub = &buf->sub;
         paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)0);
-        if (func_0000C868(self, &surf, buf->sub.data, sub->size) == 0) {
-            surf = self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
+        if (func_0000C868(this, &surf, buf->sub.data, sub->size) == 0) {
+            surf = this->unk1C->v24()->GetTexture("tex_default_icon").ptr;
         }
         item->tex24 = ((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_0000D1C8)(&surf).ptr;
         func_0000E618((SdSaveParam *)(item->unk1C));
     } else {
-        item->tex24 = self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
+        item->tex24 = this->unk1C->v24()->GetTexture("tex_default_icon").ptr;
     }
 }
 #else

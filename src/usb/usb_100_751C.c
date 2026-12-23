@@ -332,8 +332,7 @@ typedef struct SceUsbDrvList {
 
 extern char D_0000A6B0[];
 
-s32 sceUsbGetDrvList(u32 flag, void *list_void, s32 cnt) {
-    SceUsbDrvList *list = (SceUsbDrvList *)list_void;
+s32 sceUsbGetDrvList(u32 flag, SceUsbDrvList *list, s32 cnt) {
     u32 timeout = 1000000;
     u32 oldK1;
     s32 i;

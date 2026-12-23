@@ -780,9 +780,11 @@ struct Obj3A400 {
     s32 m77C;
     s32 m780;
     volatile u8 m784;
+    void Method_3A400(s32 a1, s32 a2, u32 cmd);
 };
 
-extern "C" void func_0003A400(Obj3A400 *self, s32 a1, s32 a2, u32 cmd) {
+void Obj3A400::Method_3A400(s32 a1, s32 a2, u32 cmd) {
+    Obj3A400 *self = this;
     func_0002C600((VideoStateObj *)((s32)self->lock9C));
     switch (cmd) {
     case 0:
@@ -863,13 +865,15 @@ struct Obj3A518 {
     u8 mC8;
     u8 padC9[3];
     u8 mCC[4];
+    s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 };
 struct Msg3A518 {
     s32 m0, m4, m8, mC;
     Msg3A518(s32 a, s32 b, s32 c, s32 d) : m0(a), m4(b), m8(c), mC(d) {}
 };
 
-extern "C" s32 func_0003A518(Obj3A518 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+s32 Obj3A518::Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    Obj3A518 *self = this;
     self->m94->v23();
     s32 ret = 0;
     if (a1 == 0 || self->m94->v2() < a1) {
@@ -935,9 +939,11 @@ struct Obj3A6B4 {
     s32 m788;
     s32 m78C;
     s32 m790;
+    s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
 };
 
-extern "C" s32 func_0003A6B4(Obj3A6B4 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9) {
+s32 Obj3A6B4::Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9) {
+    Obj3A6B4 *self = this;
     s32 err = 0;
     s32 tmp10;
     self->m94->v5C();
@@ -1004,8 +1010,10 @@ struct Obj3A8F8 {
     s32 w118;
     s32 w11C;
     bool b120;
+    s32 Method_3A8F8(s32 idx, s32 a2);
 };
-extern "C" s32 func_0003A8F8(Obj3A8F8 *self, s32 idx, s32 a2) {
+s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
+    Obj3A8F8 *self = this;
     s32 ret = 0;
     s32 tmp[4];
     func_0002C600((VideoStateObj *)((s32)&self->m9C));
@@ -1171,12 +1179,14 @@ struct Entry3AC80 {
     u8 flag;
     u8 pad[7];
 };
+struct Out3AC80;
 struct Obj3AC80 {
     u8 pad0[0x14C];
     s32 arr14C[41];
     Entry3AC80 entries[22];
     u8 pad3A8[0x24];
     s32 curIdx;
+    s32 Method_3AC80(Out3AC80 *out);
 };
 struct Out3AC80 {
     s32 langHi;
@@ -1187,7 +1197,8 @@ struct Out3AC80 {
     bool isFirst;
 };
 
-extern "C" s32 func_0003AC80(Obj3AC80 *self, Out3AC80 *out) {
+s32 Obj3AC80::Method_3AC80(Out3AC80 *out) {
+    Obj3AC80 *self = this;
     s32 ret = 0;
     if (self->arr14C[0] == 0 || self->arr14C[1] == 0) {
         ret = 0x501;
@@ -1258,11 +1269,13 @@ struct Obj3AE08 {
     Entry28C entries28C[41];
     u8 pad3D4[4];
     s32 curIdx2;
+    s32 Method_3AEB0(Out3AC80 *out);
 };
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AE08);
 
-extern "C" s32 func_0003AEB0(Obj3AE08 *self, Out3AC80 *out) {
+s32 Obj3AE08::Method_3AEB0(Out3AC80 *out) {
+    Obj3AE08 *self = this;
     s32 ret = 0;
     if (self->arr16C[0] == 0 || self->arr16C[1] == 0) {
         ret = 0x501;
@@ -1486,6 +1499,7 @@ struct Obj3B394 {
     s32 m78C;
     u8 pad790[0xA1C - 0x790];
     u8 mA1C[4];
+    s32 Method_3B394(s32 seq);
 };
 struct S3EE18;
 struct Obj3D714;
@@ -1496,7 +1510,8 @@ extern "C" s32 sceIoOpen(const char *, s32, s32);
 extern "C" s32 func_0003ED1C(u8 *, s32, s32, s32);
 extern "C" s32 func_0003EE18(S3EE18 *, u8);
 
-extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
+s32 Obj3B394::Method_3B394(s32 seq) {
+    Obj3B394 *self = this;
     if (self->mC4 != seq) return 0;
     if (self->m774 == 1) {
         self->m94->v5C();
@@ -1666,13 +1681,15 @@ struct Obj3BCA4 {
     void *mpeg940;
     u8 pad944[0x38];
     void *streams97C[8];
+    s32 Method_3BCA4();
 };
 
 extern "C" s32 sceMpegGetAtracAu(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
 extern "C" s32 func_0002BF9C(u8 *a0, s32);
 
-extern "C" s32 func_0003BCA4(Obj3BCA4 *self) {
+s32 Obj3BCA4::Method_3BCA4() {
+    Obj3BCA4 *self = this;
     Au3C270 dummyAu;
     Msg3BCA4 msg;
     s32 ret;
@@ -1837,13 +1854,15 @@ struct Obj3C270 {
     void *mpeg940;
     u8 pad944[0x58];
     void *streams99C[32];
+    s32 Method_3C270();
 };
 
 extern "C" s32 sceMpeg_D4DD6E75(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
 extern "C" s32 func_0002BF9C(u8 *a0, s32);
 
-extern "C" s32 func_0003C270(Obj3C270 *self) {
+s32 Obj3C270::Method_3C270() {
+    Obj3C270 *self = this;
     Au3C270 dummyAu;
     s32 ret;
 
@@ -2286,6 +2305,7 @@ struct Obj3D364 {
     const char *m98;
     u8 pad9C[0x768 - 0x9C];
     u32 m768;
+    s32 Method_3D364(struct Req3D364 *req, struct Out3D364 *out);
 };
 struct Req3D364 {
     union {
@@ -2361,7 +2381,8 @@ void func_000230C8(void *, u32, u32 *);
 
 extern const char kMpsFmt_3D364[0x1C] = "%s/STREAM/%s.MPS";
 
-extern "C" s32 func_0003D364(Obj3D364 *self, Req3D364 *req, Out3D364 *out) {
+s32 Obj3D364::Method_3D364(Req3D364 *req, Out3D364 *out) {
+    Obj3D364 *self = this;
     if (self->m94->v0C(req->b0) != 0) {
         return -1;
     }
@@ -2476,12 +2497,14 @@ struct Obj3D714 {
     void *m958[9];
     void *m97C[8];
     void *m99C[32];
+    s32 Method_3D714(Param3D714 *p);
 };
 
 extern "C" void *sceMpegRegistStream(s32, s32, s32);
 extern "C" s32 sceMpegChangeGetAuMode(s32, void *, s32);
 
-extern "C" s32 func_0003D714(Obj3D714 *self, Param3D714 *p) {
+s32 Obj3D714::Method_3D714(Param3D714 *p) {
+    Obj3D714 *self = this;
     p->m2E0 = -1;
     for (s32 i = 0; i < 9; i++) {
         if (p->m48[i] == 0) {
@@ -2533,8 +2556,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D714);
 #endif
 
 #if FW_VERSION == 100
-struct Mpeg3D8E0 { u8 p[0x940]; void *mpeg; u8 q[0x14]; void *s1[9]; void *s2[8]; void *s3[0x20]; };
-extern "C" s32 func_0003D8E0(Mpeg3D8E0 *self) {
+struct Mpeg3D8E0 { u8 p[0x940]; void *mpeg; u8 q[0x14]; void *s1[9]; void *s2[8]; void *s3[0x20]; s32 Method_3D8E0(); };
+s32 Mpeg3D8E0::Method_3D8E0() {
+    Mpeg3D8E0 *self = this;
     for (s32 i = 0; i < 9; i++) {
         if (self->s1[i] == 0) break;
         sceMpegUnRegistStream(self->mpeg, self->s1[i]);
@@ -2585,9 +2609,11 @@ struct Obj3D9A4 {
     void *m958[9];
     void *m97C[8];
     void *m99C[32];
+    s32 Method_3D9A4(struct Param3D9A4 *p);
 };
 
-extern "C" s32 func_0003D9A4(Obj3D9A4 *self, Param3D9A4 *p) {
+s32 Obj3D9A4::Method_3D9A4(Param3D9A4 *p) {
+    Obj3D9A4 *self = this;
     if (p->m2DC == self->m3BC) {
         p->m2E0 = self->m3C0;
     } else {
@@ -2668,13 +2694,15 @@ struct TitleInfo3DB84 {
 struct Obj3DB84 {
     u8 pad0[0x94];
     void *f94;
+    void Method_3DB84(TitleInfo3DB84 *info);
 };
 
 extern "C" s32 func_00022014(void *, s32, s32);
 extern "C" void func_000224F8(void *, s32, s32 *);
 extern "C" s32 func_00022204(void *, s32, u8 *);
 
-extern "C" void func_0003DB84(Obj3DB84 *self, TitleInfo3DB84 *info) {
+void Obj3DB84::Method_3DB84(TitleInfo3DB84 *info) {
+    Obj3DB84 *self = this;
     u8 langBuf[0x10];
     s32 n;
 
@@ -3041,9 +3069,12 @@ struct Obj_00045158 {
     Cx_00043A98 m2C;
     u8 p38[0x40 - 0x2C - sizeof(Cx_00043A98)];
     Cx_00043A98 m40;
+    void DestroyD1();
+    void DestroyD0();
 };
 
-extern "C" void func_0003E4BC(Obj_00045158 *self) {
+void Obj_00045158::DestroyD1() {
+    Obj_00045158 *self = this;
     self->vt = &D_00045158;
     self->m40.Cx_00043A98::~Cx_00043A98();
     self->m2C.Cx_00043A98::~Cx_00043A98();
@@ -3051,7 +3082,8 @@ extern "C" void func_0003E4BC(Obj_00045158 *self) {
     self->m04.Cx_00043A98::~Cx_00043A98();
 }
 
-extern "C" void func_0003E568(Obj_00045158 *self) {
+void Obj_00045158::DestroyD0() {
+    Obj_00045158 *self = this;
     self->vt = &D_00045158;
     self->m40.Cx_00043A98::~Cx_00043A98();
     self->m2C.Cx_00043A98::~Cx_00043A98();
@@ -3292,13 +3324,15 @@ struct Obj3EA38 {
     u32 m7C;
     u32 m80;
     s32 m84;
+    void Method_3EA38(s32 cmd, u32 a2, u32 a3, s32 a4);
 };
 extern "C" s32 sceMpegRingbufferAvailableSize(s32);
 extern "C" s32 sceMpegRingbufferPut(s32, u32, s32);
 extern "C" s64 sceIoLseek(s32, s64, s32);
 
 
-extern "C" void func_0003EA38(Obj3EA38 *self, s32 cmd, u32 a2, u32 a3, s32 a4) {
+void Obj3EA38::Method_3EA38(s32 cmd, u32 a2, u32 a3, s32 a4) {
+    Obj3EA38 *self = this;
     s32 avail = sceMpegRingbufferAvailableSize(self->m54);
     ((void (*)(void *))func_0002C600)(&self->m3C);
     if (self->m74) {
@@ -3434,8 +3468,10 @@ struct S3EE18 {
     s32 f70;
     u8 f74;
     u8 f75;
+    s32 Method_3EE18(u8 flag);
 };
-extern "C" s32 func_0003EE18(S3EE18 *self, u8 flag) {
+s32 S3EE18::Method_3EE18(u8 flag) {
+    S3EE18 *self = this;
     func_0002C600((s32)self->f44);
     func_0002C600((VideoStateObj *)((s32)self->f3C));
     if (self->f70 != 0) goto active;
@@ -3525,8 +3561,9 @@ struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim pr
         prim.Render(w, v);
     }
  }
+ void DrawSelf();
 };
-extern "C" void func_0003F178(PrimHolder *self) { self->draw(self->w); }
+void PrimHolder::DrawSelf() { draw(w); }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F178);
 #endif

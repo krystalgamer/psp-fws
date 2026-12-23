@@ -77,9 +77,9 @@ VStrC func_0001BA0C(PhStrObj *o) {
 }
 
 // symbol: func_0001BA7C
-extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self);
 /* the image object of a file entry, created on first use by the file's extension */
-extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self) {
+Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
+    Class_00023FE0_v100 *self = this;
     if (self->child == NULL) {
         Str_0000389C *path = &self->name;
         Str_0000389C ext = PhSub(path, path->len - 3, -1);

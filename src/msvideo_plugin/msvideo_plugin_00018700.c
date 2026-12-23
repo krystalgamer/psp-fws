@@ -827,8 +827,8 @@ extern "C" void func_000195FC(Self195FC *self) {
     if (self->f20 == 0) {
         return;
     }
-    ((paf::PhHandler *)self->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)self);
-    ((paf::PhHandler *)self->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)self);
+    self->f14->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)self);
+    self->f14->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)self);
     self->f28 = self->f14->FindChild("msvideo_jump_total_time", 0);
     self->f24 = self->f14->FindChild("msvideo_time_jump", 0);
     self->f2C = self->f14->FindChild("msvideo_time_jump_plane", 0);
@@ -836,15 +836,15 @@ extern "C" void func_000195FC(Self195FC *self) {
 
     self->f34 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639A4, 0));
     if (self->f34 != NULL) {
-        ((paf::PhHandler *)self->f34)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+        self->f34->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
     self->f38 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639B8, 0));
     if (self->f38 != NULL) {
-        ((paf::PhHandler *)self->f38)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+        self->f38->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
     self->f3C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639CC, 0));
     if (self->f3C != NULL) {
-        ((paf::PhHandler *)self->f3C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+        self->f3C->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
 
     self->f40 = self->f14->FindChild(D_000639E0, 0);
@@ -982,11 +982,14 @@ struct Ui19E54 {
     u8 pad54[0x14];
     paf::PhProgress *progress;
     paf::PhWidget *cursor;
+    void UpdateProgress();
+    void UpdateCursor(u32 pos);
 };
 
 extern "C" void func_0001A8D4(s32 *, u32, s32, s32, s32);
 
-extern "C" void func_00019E54(Ui19E54 *self) {
+void Ui19E54::UpdateProgress() {
+    Ui19E54 *self = this;
     if (self->player == 0 || self->unk14 == 0) {
         return;
     }
@@ -1022,6 +1025,7 @@ struct S19FCC {
     paf::PhWidget *f2C;
     u8 p30[0x3C];
     paf::PhWidget *f6C;
+    void ShowControls();
 };
 static inline void show_w19fcc(paf::PhWidget *w) {
     w->unk1FE = 1;
@@ -1033,7 +1037,8 @@ static inline void hide_w19fcc(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
-extern "C" void func_00019FCC(S19FCC *self) {
+void S19FCC::ShowControls() {
+    S19FCC *self = this;
     if (self->f24 != 0) show_w19fcc(self->f24);
     if (self->f28 != 0) show_w19fcc(self->f28);
     if (self->f2C != 0) show_w19fcc(self->f2C);
@@ -1304,7 +1309,8 @@ struct Prog1A72C {
     const vec4 &GetSize() const { return size; }
 };
 
-extern "C" void func_0001A72C(Ui19E54 *self, u32 pos) {
+void Ui19E54::UpdateCursor(u32 pos) {
+    Ui19E54 *self = this;
     if (self->player == 0) {
         return;
     }

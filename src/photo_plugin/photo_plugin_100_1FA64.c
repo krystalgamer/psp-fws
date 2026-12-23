@@ -114,7 +114,8 @@ static inline PhPair2010C MakePair2010C(u32 a, u32 b) {
     return PhPair2010C(a, b);
 }
 
-extern "C" PhPair2010C func_0002010C(Class_000250D0 *self) {
+PhPair2010C Class_000250D0::GetPair() {
+    Class_000250D0 *self = this;
     PhOwnedMap *m1 = self->map1;
     if (m1 == NULL) {
         self->LoadExif();

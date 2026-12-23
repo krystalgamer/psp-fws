@@ -12,9 +12,9 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #include "paf.h"
 
 #if FW_VERSION == 100
-void func_0000BBD4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
-    func_00013458((SuStateObj *)(self), idx, 1);
-    if (func_0000BA4C((SuStateObj *)(self)) != 0) {
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    func_00013458((SuStateObj *)(this), idx, 1);
+    if (func_0000BA4C((SuStateObj *)(this)) != 0) {
         sce_paf_private_printf("ignore job.\n");
         return;
     }
@@ -23,29 +23,29 @@ void func_0000BBD4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx) {
     }
     if (q != 0) {
         void *w;
-        self->owner = p;
-        self->item = q;
-        func_0000B978((SuStateObj *)(self), 2);
+        this->owner = p;
+        this->item = q;
+        func_0000B978((SuStateObj *)(this), 2);
         w = p->jobMgr;
-        self->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
-        func_000126C0(w, self->jobId);
-        func_00012714((struct SdMgr12714 *)self->owner->jobMgr, self->jobId, 2);
+        this->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, this, -1, -1, (M2C_UNK *) func_0000BDD0);
+        func_000126C0(w, this->jobId);
+        func_00012714((struct SdMgr12714 *)this->owner->jobMgr, this->jobId, 2);
     }
 }
 
-s32 func_0000BCA8(SdPreviewLoader *self, s32 b, s32 x, s32 c) {
+s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
     s32 r;
-    func_0000B978((SuStateObj *)(self), 4);
-    s32 *t = (s32 *) self->owner->unk24;
-    self->unk18 = 0;
+    func_0000B978((SuStateObj *)(this), 4);
+    s32 *t = (s32 *) this->owner->unk24;
+    this->unk18 = 0;
     r = func_000114A8((const char *) x, 0, 0, t[6] * t[3], 1);
     if (r < 0) {
-        func_0000B978((SuStateObj *)(self), 0x10);
+        func_0000B978((SuStateObj *)(this), 0x10);
         return -1;
     }
     sce_paf_private_printf("DIRSIZE : %d\n", r);
-    self->unk18 = r;
-    func_0000B978((SuStateObj *)(self), 8);
+    this->unk18 = r;
+    func_0000B978((SuStateObj *)(this), 8);
     return 0;
 }
 

@@ -336,9 +336,11 @@ struct Elem19948 {
 struct Self19948 {
     u8 pad[0x808];
     V_19B2C v;
+    s32 Clear(s32 mask);
 };
 
-extern "C" s32 func_00019948(Self19948 *self, s32 mask) {
+s32 Self19948::Clear(s32 mask) {
+    Self19948 *self = this;
     if (self->v.size() > 0) {
         It_19B2C it = self->v.begin();
         while (it != self->v.end()) {
@@ -487,13 +489,15 @@ struct Obj19E44 {
     s32 w0, w4;
     Sub19E44 *sub;
     s32 mC;
+    s32 Scan();
 };
 struct Obj1A128;
 extern "C" void func_0002A90C(void *);
 extern "C" s32 func_0001A128(Obj1A128 *, const char *);
 extern "C" s32 func_00019F0C(u8 *, s32);
 
-extern "C" s32 func_00019E44(Obj19E44 *self) {
+s32 Obj19E44::Scan() {
+    Obj19E44 *self = this;
     static const char s_umd_audio[] = "/UMD_AUDIO";
     static const char s_10f00[] = "/UMD_AUDIO/10F00";
     static const char s_10f01[] = "/UMD_AUDIO/10F01";
@@ -566,9 +570,11 @@ struct Obj1A128 {
     u8 pad0[0x10];
     char *ptr;
     char buf[0x41];
+    s32 SetPath(const char *s);
 };
 
-extern "C" s32 func_0001A128(Obj1A128 *self, const char *s) {
+s32 Obj1A128::SetPath(const char *s) {
+    Obj1A128 *self = this;
     if (s == 0) return 0x80070057;
     u32 len = sce_paf_private_strlen(s);
     if (len <= 0x40) {
@@ -696,9 +702,12 @@ struct Obj1A51C {
     Arr_0001AE54 arr6C;
     u8 pad78[4];
     u8 *buf7C;
+    s32 ClearTracks();
+    s32 ClearFolders();
 };
 
-extern "C" s32 func_0001A51C(Obj1A51C *self) {
+s32 Obj1A51C::ClearTracks() {
+    Obj1A51C *self = this;
     Arr_0001AE54 *arr = &self->arr6C;
     s32 n = arr->count;
     if (n > 0) {
@@ -719,7 +728,8 @@ extern "C" s32 func_0001A51C(Obj1A51C *self) {
     return 0;
 }
 
-extern "C" s32 func_0001A5C4(Obj1A51C *self) {
+s32 Obj1A51C::ClearFolders() {
+    Obj1A51C *self = this;
     Arr_0001AEA8 *arr = &self->arr5C;
     s32 n = arr->count;
     if (n > 0) {
@@ -774,8 +784,9 @@ u32 func_0001A708(void) {
     return 0x80004001;
 }
 
-struct S1A714 { s32 *vt; u8 pad[0x78]; s32 *tab; };
-extern "C" s32 func_0001A714(S1A714 *self, s32 idx) {
+struct S1A714 { s32 *vt; u8 pad[0x78]; s32 *tab; s32 GetAt(s32 idx); };
+s32 S1A714::GetAt(s32 idx) {
+    S1A714 *self = this;
     s32 n = ((s32 (*)(S1A714 *))self->vt[0x44 / 4])(self);
     if (idx < 0 || idx >= n) return 0;
     s32 a = idx;
@@ -855,8 +866,10 @@ struct Obj1A970 {
     virtual s32 GetCount();
     u8 pad4[0x78];
     s32 *table;
+    s32 GetIndex(s32 idx);
 };
-extern "C" s32 func_0001A970(Obj1A970 *self, s32 idx) {
+s32 Obj1A970::GetIndex(s32 idx) {
+    Obj1A970 *self = this;
     s32 count = self->GetCount();
     if (idx >= count || idx < 0) {
         return 0x80070057;

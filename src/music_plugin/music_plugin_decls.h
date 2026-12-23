@@ -5239,7 +5239,6 @@ void func_00001340(s32 arg0, s32 arg1);
 void func_00001390(void);
 #if FW_VERSION == 100
 struct VWStr178;
-void *func_0000150C(struct VWStr178 *self, const u16 *s, s32 n);
 void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
 #else
 M2C_UNK func_0000150C(s32, s32, s32);
@@ -7039,6 +7038,8 @@ extern "C" s32 sceIoChstat(const char *, SceIoStat *, s32);
 struct VWStr178 {
     u16 *buf;
     s32 len;
+    void *Assign(const u16 *s, s32 n);
+    VWStr178 *CopyFrom(const VWStr178 *o);
 };
 
 struct ListNodeC {
