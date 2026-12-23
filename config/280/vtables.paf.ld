@@ -35,3 +35,6 @@ _ZN10PSJSObjectC1ERK11PSJSContext = _ZN10PSJSObjectC2ERK11PSJSContext;
 _ZTVN3paf8PhButtonE = D_00199D28 - 8;
 func_000DA89C = _ZN3paf8PhButtonD1Ev;
 func_000DA8C4 = _ZN3paf8PhButtonD0Ev;
+
+_ZTVN3paf7PhMiconE = 0x0019A3C0;
+func_000E9100 = _ZN3paf7PhMiconC2EPNS_8PhWidgetEPNS_8PhAppearE;
