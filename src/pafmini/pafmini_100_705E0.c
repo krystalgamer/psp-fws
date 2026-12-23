@@ -97,7 +97,7 @@ struct Obj_706E4 {
 
 struct Info_706E4 { s32 Method(s32 mode); };
 s32 Info_706E4::Method(s32 mode) {
-    Obj_706E4 *self = (Obj_706E4 *) ((void *)this);
+    Obj_706E4 *self = (Obj_706E4 *) this;
     if (self->unk330 == 0) return -1;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     switch (mode) {

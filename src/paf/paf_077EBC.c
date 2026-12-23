@@ -789,7 +789,7 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D2BB0);
 extern "C" s32 func_000789B4(void *, void *, s32, s32, s32, s32, s32, s32);
 struct SurfHost_D2C4C { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4); };
 s32 SurfHost_D2C4C::Method(s32 a1, s32 a2, s32 a3, s32 a4) {
-    void *o = ((struct PafSurfInfo *) ((void *)this))->ptr0;
+    void *o = ((struct PafSurfInfo *) this)->ptr0;
     u8 *info = (u8 *) ((struct PafSurfInfo *) o)->ptr0 + 0x40;
     if (func_000789B4((u8 *)((void *)this) + 4, o, a1, a2, a3, a4, 0, 0) == 0) {
         return 0;
@@ -797,7 +797,7 @@ s32 SurfHost_D2C4C::Method(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (__builtin_expect(info[0xA0] != 0, 1)) {
         s32 x20 = (s32) ((struct PafSurfInfo *) info)->unk20;
         s32 x24 = (s32) ((struct PafSurfInfo *) info)->sema24;
-        return func_000789B4((u8 *)((void *)this) + 0x24, ((struct PafSurfInfo *) ((void *)this))->ptr0, a1, a2, a3, a4, x20, x24);
+        return func_000789B4((u8 *)((void *)this) + 0x24, ((struct PafSurfInfo *) this)->ptr0, a1, a2, a3, a4, x20, x24);
     }
     func_000D1D44((PafVec *)((u8 *)((void *)this) + 0x24));
     return 1;

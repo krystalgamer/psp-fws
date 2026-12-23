@@ -136,26 +136,8 @@ extern "C" void func_000600A4(void *, s32);
 extern "C" void func_000798A0(void *, s32, s32);
 extern "C" void func_000607D4(void *, s32, float);
 
-struct PhListView {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
+struct PhListView : public paf::PhList {
     virtual void vD0(s32, s32);
-    u8 pad4[0x204];
-    float alpha208;
-    u8 pad20C[4];
-    vec4 color210;
-    u8 pad220[0x110];
     u8 unk330;
     u8 unk331;
     u8 pad332[6];
@@ -176,13 +158,13 @@ struct PhListView {
     PafArray<PhListGroup> groups;
     s32 HandleKeycode(u8 *ev);
     void HandleFocusOut(paf::PhEvent *ev);
-    void SetFocus(paf::PhEvent *ev, bool flag);
+    void OnSetFocus(paf::PhEvent *ev, bool flag);
     void UpdateVisible();
     void DrawThis();
 };
 
 s32 PhListView::HandleKeycode(u8 *ev) {
-    ((paf::PhHandler *) this)->HandleKeycodeEvent((paf::PhEvent *) ev);
+    HandleKeycodeEvent((paf::PhEvent *) ev);
     if (*(u16 *) (ev + 4) == 0x11) {
         u32 k = *(u32 *) (ev + 8);
         s32 i;
@@ -205,7 +187,7 @@ s32 PhListView::HandleKeycode(u8 *ev) {
             break;
         case 0x1B:
             if (((k >> 8) & 0x80) == 0) {
-                ((paf::PhHandler *) this)->DoCallBack(0x80003, (paf::PhEvent *) ev);
+                DoCallBack(0x80003, (paf::PhEvent *) ev);
             }
             break;
         }
@@ -234,10 +216,10 @@ void PhListView::HandleFocusOut(paf::PhEvent *ev) {
             }
         }
     }
-    ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(ev);
+    paf::PhHandler::HandleFocusOutEvent(ev);
 }
 
-void PhListView::SetFocus(paf::PhEvent *ev, bool flag) {
+void PhListView::OnSetFocus(paf::PhEvent *ev, bool flag) {
     ((s32 (*)(void *, s32, float)) func_00055204)(this->prim0, 0x14, 1.0f);
     ((s32 (*)(void *, s32, float)) func_00055204)(this->prim1, 0x14, 1.0f);
     ((s32 (*)(void *, s32, float)) func_00055204)(this->prim2, 0x14, 1.0f);
@@ -250,7 +232,7 @@ void PhListView::SetFocus(paf::PhEvent *ev, bool flag) {
             }
         }
     }
-    ((paf::PhWidget *) this)->paf::PhWidget::SetFocus(ev, flag);
+    paf::PhWidget::SetFocus(ev, flag);
 }
 
 extern "C" void func_0005D560(char *t, s32 ***c) {
@@ -297,17 +279,17 @@ void PhListView::UpdateVisible() {
         func_000607D4(this, first, 1.0f - frac);
         func_000607D4(this, last, frac);
     }
-    ((paf::PhWidget *) this)->paf::PhWidget::UpdateState();
+    paf::PhWidget::UpdateState();
 }
 
 void PhListView::DrawThis() {
-    vec4 col = this->color210;
-    col.w *= this->alpha208;
-    ((paf::PhSPrim *) this->prim1)->Render((paf::PhWidget *) this, col);
-    ((paf::PhSPrim *) this->prim0)->Render((paf::PhWidget *) this, col);
-    ((paf::PhSPrim *) this->prim3)->Render((paf::PhWidget *) this, col);
-    ((paf::PhSPrim *) this->prim2)->Render((paf::PhWidget *) this, col);
-    ((paf::PhWidget *) this)->paf::PhWidget::DrawThis();
+    vec4 col = *(vec4 *) &this->unk208[8];
+    col.w *= *(float *) &this->unk208[0];
+    ((paf::PhSPrim *) this->prim1)->Render(this, col);
+    ((paf::PhSPrim *) this->prim0)->Render(this, col);
+    ((paf::PhSPrim *) this->prim3)->Render(this, col);
+    ((paf::PhSPrim *) this->prim2)->Render(this, col);
+    paf::PhWidget::DrawThis();
 }
 
 extern "C" s32 func_00077930(paf::PhWidget *w, s32 id, s32 v);

@@ -368,7 +368,7 @@ static inline void SetExt_4AF8C(void *p, Dim_4AF8C d) {
 
 struct Dec_4AF8C { int Method(Img_4AF8C *a1, Rect_4AF8C *a2, Rect_4AF8C *a3, Img_4AF8C *t0, void *t1, void *t2); };
 int Dec_4AF8C::Method(Img_4AF8C *a1, Rect_4AF8C *a2, Rect_4AF8C *a3, Img_4AF8C *t0, void *t1, void *t2) {
-    if (!func_0004426C(((void *)this), (const Img_4426C *)a1, (const Rect_4426C *)a2, (const Rect_4426C *)a3, (Img_4426C *)t0)) {
+    if (!func_0004426C(this, (const Img_4426C *)a1, (const Rect_4426C *)a2, (const Rect_4426C *)a3, (Img_4426C *)t0)) {
         return 0;
     }
     if (a1->f3C != 2 || a1->GetExt() == a1->GetRect().size) {

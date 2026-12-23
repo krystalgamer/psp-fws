@@ -1508,13 +1508,13 @@ extern "C" void func_00012808(O12808 *o, s32 x);
 struct Res_12684 { int Method(void *decoder); };
 int Res_12684::Method(void *decoder) {
     paf::Image *img = (paf::Image *) operator new(0xA8);
-    func_00011DF0((int *) img, *(int *) ((char *) ((void *)this) + 8));
+    func_00011DF0((int *) img, *(int *) ((char *) this + 8));
     if (img == 0) {
         return 0;
     }
     *(void **) img = decoder;
-    if (func_00013BE4((Unk_func_00013BE4_0 *) decoder, ((void *)this), (s32) img + 4, (s32) img + 0x18, (s32) img + 0x2C) != 0) {
-        func_00012808((O12808 *) ((void *)this), (s32) img);
+    if (func_00013BE4((Unk_func_00013BE4_0 *) decoder, this, (s32) img + 4, (s32) img + 0x18, (s32) img + 0x2C) != 0) {
+        func_00012808((O12808 *) this, (s32) img);
         return (int) img;
     }
     img->~Image();

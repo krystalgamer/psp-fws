@@ -683,7 +683,7 @@ void App_10AC::Method(const Param_10AC *param, void *cb) {
     DispLock_10AC lock;
     InputDevice_PspPad_Lock();
     JobArg_10AC *arg = (JobArg_10AC *)::operator new(0x10);
-    arg->self = ((void *)this);
+    arg->self = this;
     arg->unk4 = 0;
     arg->param = new Param_10AC(*param);
     arg->cb = cb;
@@ -3941,7 +3941,7 @@ int View_A950::Method(void *node, int (*cb)(void *, void *), void *arg) {
     PAF_Resource_DOMGetNodeFirstChild((s32)node, (s32)&c);
     if (!c) return 1;
     do {
-        if (!func_0000A950(((void *)this), (void *)c, cb, arg)) return 0;
+        if (!func_0000A950(this, (void *)c, cb, arg)) return 0;
         PAF_Resource_DOMGetNodeNext(c, &c);
     } while (c);
     return 1;
@@ -4518,7 +4518,7 @@ struct Guard_B5AC {
 
 struct View_B5AC { s32 Method(s32 node); };
 s32 View_B5AC::Method(s32 node) {
-    char *self = (char *) ((void *)this);
+    char *self = (char *) this;
     if (__builtin_expect(PAF_Resource_DOMGetNodeType(node) != 0x501, 0)) {
         return 0;
     }
@@ -4744,7 +4744,7 @@ struct View_BAEC { void Method(const char *name); };
 void View_BAEC::Method(const char *name) {
     void *snd = (void *)((paf::View *)((void *)this))->GetSound(name);
     if (snd) {
-        ((void(*)(void *,void *))func_0000BAC8)(((void *)this), snd);
+        ((void(*)(void *,void *))func_0000BAC8)(this, snd);
     }
 }
 #else

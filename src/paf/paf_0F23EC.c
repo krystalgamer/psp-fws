@@ -87,10 +87,9 @@ s32 scePaf_8D7FC7DB(struct Unk_scePaf_8D7FC7DB_0 *arg0, s32 arg1, s32 arg2, s32 
 }
 
 void paf::PhText::ShowCaret(bool cxxp1) {
-    struct Unk_scePaf_905CF2A7_0 *arg0 = (struct Unk_scePaf_905CF2A7_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 == 0) {
 
     } else {
@@ -99,12 +98,11 @@ void paf::PhText::ShowCaret(bool cxxp1) {
 }
 
 s32 paf::PhText::AddAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsigned int cxxp3) {
-    struct Unk_scePaf_55CC4749_0 *arg0 = (struct Unk_scePaf_55CC4749_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_00106DE4(temp_v0);
     }
@@ -112,12 +110,11 @@ s32 paf::PhText::AddAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsigned
 }
 
 s32 paf::PhText::RemoveAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsigned int cxxp3) {
-    struct Unk_scePaf_AEEF2A7C_0 *arg0 = (struct Unk_scePaf_AEEF2A7C_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
         var_v1 = func_00106E1C(temp_v0);
     }
@@ -150,10 +147,9 @@ float paf::PhText::GetTextWidth() const {
 }
 
 void paf::PhText::ReleaseSurface() {
-    struct Unk_scePaf_A574DB92_0 *arg0 = (struct Unk_scePaf_A574DB92_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 == 0) {
 
     } else {
@@ -163,10 +159,9 @@ void paf::PhText::ReleaseSurface() {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
-    struct Unk_scePaf_F639E5E1_0 *arg0 = (struct Unk_scePaf_F639E5E1_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 == 0) {
 
     } else {
@@ -177,10 +172,9 @@ void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
 
 #if FW_VERSION == 282
 void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
-    struct Unk_scePaf_F639E5E1_0 *arg0 = (struct Unk_scePaf_F639E5E1_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = ((s32) this->appear);
     if (temp_v0 == 0) {
 
     } else {

@@ -1605,7 +1605,7 @@ void App_14E4::Method(const Param_14E4 *param, void *cb) {
     DispLock_14E4 lock;
     InputDevice_PspPad_Lock();
     JobArg_14E4 *arg = (JobArg_14E4 *)::operator new(0x10);
-    arg->self = ((void *)this);
+    arg->self = this;
     arg->unk4 = 0;
     arg->param = new Param_14E4(*param);
     arg->cb = cb;
@@ -4741,7 +4741,7 @@ int View_90CC::Method(void *node, int (*cb)(void *, void *), void *arg) {
     PAF_Resource_DOMGetNodeFirstChild((s32)node, (s32)&c);
     if (!c) return 1;
     do {
-        if (!func_000090CC(((void *)this), (void *)c, cb, arg)) return 0;
+        if (!func_000090CC(this, (void *)c, cb, arg)) return 0;
         PAF_Resource_DOMGetNodeNext(c, &c);
     } while (c);
     return 1;

@@ -507,7 +507,7 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007DD34);
 // symbol: func_000D76C8
 struct Wdg_D76C8 { void Method(); };
 void Wdg_D76C8::Method() {
-    paf::PhHandler *self = (paf::PhHandler *) ((void *)this);
+    paf::PhHandler *self = (paf::PhHandler *) this;
     void *sub = *(void **) ((u8 *) self + 0x1E8);
     if (sub == 0) {
         return;
@@ -1677,10 +1677,9 @@ s32 scePaf_C2E4423A(struct Unk_scePaf_C2E4423A_0 *arg0) {
 }
 
 void paf::PhWidget::UpdateCameras() {
-    struct Unk_scePaf_86B41BA3_0 *arg0 = (struct Unk_scePaf_86B41BA3_0 *) this;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk1D0;
+    temp_v0 = this->unk1D0;
     if (temp_v0 == 0) {
 
     } else {

@@ -768,7 +768,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102B50);
 struct Appear_102CFC { s32 Method(void *a1, u32 idx); };
 s32 Appear_102CFC::Method(void *a1, u32 idx) {
     if (idx < 0x20) {
-        func_0000C8BC((s32) a1, *(s32 *) ((u8 *) ((void *)this) + (idx << 2) + 0x28));
+        func_0000C8BC((s32) a1, *(s32 *) ((u8 *) this + (idx << 2) + 0x28));
     }
     return 0;
 }
@@ -784,7 +784,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102D38);
 struct Appear_102FCC { s32 Method(void *a1, u32 idx); };
 s32 Appear_102FCC::Method(void *a1, u32 idx) {
     if (idx < 0x20) {
-        func_0000C8BC((s32) a1, *(s32 *) ((u8 *) ((void *)this) + (idx << 2) + 0xA8));
+        func_0000C8BC((s32) a1, *(s32 *) ((u8 *) this + (idx << 2) + 0xA8));
     }
     return 0;
 }

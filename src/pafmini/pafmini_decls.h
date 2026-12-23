@@ -4590,13 +4590,10 @@ class MusicResource;
 }
 }
 namespace paf {
-#if FW_VERSION == 100
 class PhMicon : public PhWidget {
 public:
+#if FW_VERSION == 100
     PhMicon(PhWidget *parent, PhAppear *appear);
-#else
-class PhMicon {
-public:
 #endif
     void SetMovie(MiconRCPtr<MovieResource> const&);
     void GetMovie(MiconRCPtr<MovieResource>&) const;

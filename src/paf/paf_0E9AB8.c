@@ -656,7 +656,7 @@ s32 PhMenuList_8F7A4_Ops::SetSelection(s32 idx) {
         }
     }
     ev.unkC = this->sel6D0;
-    ((paf::PhHandler *)this)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    DoCallBack(0x80006, (paf::PhEvent *)&ev);
     return 0;
 }
 #else

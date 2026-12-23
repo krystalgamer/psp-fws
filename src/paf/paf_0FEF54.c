@@ -858,7 +858,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 #if FW_VERSION == 100
 struct Mov_100918 { M2C_UNK Method(); };
 M2C_UNK Mov_100918::Method() {
-    Obj_A3AC8 *self = (Obj_A3AC8 *) ((void *)this);
+    Obj_A3AC8 *self = (Obj_A3AC8 *) this;
     func_0015A5E4((s32) self->unk6C);
     func_00101C14((Unk_func_00101BC4_0 *) self->unk64);
     func_001020E4((Unk_func_00102094_0 *) self->unk68);

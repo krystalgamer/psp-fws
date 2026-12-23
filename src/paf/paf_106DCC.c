@@ -3219,7 +3219,7 @@ struct Obj_10FB50 {
 
 struct Appear_10FB50 { void Method(int which); };
 void Appear_10FB50::Method(int which) {
-    Obj_10FB50 *self = (Obj_10FB50 *) ((void *)this);
+    Obj_10FB50 *self = (Obj_10FB50 *) this;
     switch (which) {
     case 4:
         if (self->unk280 != 0) {

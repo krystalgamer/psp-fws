@@ -905,7 +905,7 @@ func_0006DAD8 = _ZN11FontObj_1006UpdateEv;
 /* w-neon320: PhListView / PhNumSpin100 / PhMenuList100 1.00 methods */
 func_000E4E20 = _ZN10PhListView13HandleKeycodeEPh;
 func_0008B430 = _ZN10PhListView14HandleFocusOutEPN3paf7PhEventE;
-func_0008B5B0 = _ZN10PhListView8SetFocusEPN3paf7PhEventEb;
+func_0008B5B0 = _ZN10PhListView10OnSetFocusEPN3paf7PhEventEb;
 func_0008B784 = _ZN10PhListView13UpdateVisibleEv;
 func_000E5390 = _ZN10PhListView8DrawThisEv;
 func_000E54F4 = _ZN10PhListView13SetStyleFloatEif;
