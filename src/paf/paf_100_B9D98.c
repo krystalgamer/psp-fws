@@ -192,9 +192,10 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BA18C);
 struct Obj_BA260 {
     s32 f0, f4, f8, fC, f10;
     s32 f14, f18, f1C, f20;
+    s32 Open(s32 a1, s32 a2, u32 *err);
 };
 extern "C" s32 func_000BAF70(FontCtxBAF70 *, s32, s32, void *, void *, s32, u32 *);
-extern "C" s32 func_000BA260(Obj_BA260 *self, s32 a1, s32 a2, u32 *err) {
+s32 Obj_BA260::Open(s32 a1, s32 a2, u32 *err) {
     s32 mode;
     switch (a2) {
     case 0:
@@ -206,7 +207,7 @@ extern "C" s32 func_000BA260(Obj_BA260 *self, s32 a1, s32 a2, u32 *err) {
         break;
     }
     if (mode == 2) {
-        if (self->f14 == 0 || self->f18 == 0 || self->f1C == 0 || self->f20 == 0) {
+        if (this->f14 == 0 || this->f18 == 0 || this->f1C == 0 || this->f20 == 0) {
             *err = 0x80460003;
             return 0;
         }
@@ -215,7 +216,7 @@ extern "C" s32 func_000BA260(Obj_BA260 *self, s32 a1, s32 a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000BAF70((FontCtxBAF70 *)self, 0, a1, 0, 0, mode, err);
+    return func_000BAF70((FontCtxBAF70 *)this, 0, a1, 0, 0, mode, err);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BA260);
@@ -695,32 +696,41 @@ INCLUDE_RODATA("nonmatchings/paf_100_B9D98", D_00131668);
 #endif
 #if FW_VERSION == 100
 extern "C" s32 func_000BE488(float, float);
-struct Obj_BBAAC { u8 pad[0x38]; float f38; float f3C; };
+struct Obj_BBAAC {
+    u8 pad[0x38];
+    float f38;
+    float f3C;
+    u32 pad40;
+    u8 *table44;
+    float ScaleH(s32 *err, float val);
+    float ScaleV(s32 *err, float val);
+    u8 *GetEntry(s32 idx, s32 *out);
+};
 
-extern "C" float func_000BBAAC(Obj_BBAAC *self, s32 *err, float val) {
+float Obj_BBAAC::ScaleH(s32 *err, float val) {
     *err = 0;
-    if (self == 0) {
+    if (this == 0) {
         *err = (s32) 0x80460002;
         return 0.0f;
     }
-    if (func_000BE488(self->f38, 0.0f) != 0) {
+    if (func_000BE488(this->f38, 0.0f) != 0) {
         *err = (s32) 0x8046000E;
         return 0.0f;
     }
-    return val * D_001316C4 / self->f38;
+    return val * D_001316C4 / this->f38;
 }
 
-extern "C" float func_000BBB38(Obj_BBAAC *self, s32 *err, float val) {
+float Obj_BBAAC::ScaleV(s32 *err, float val) {
     *err = 0;
-    if (self == 0) {
+    if (this == 0) {
         *err = (s32) 0x80460002;
         return 0.0f;
     }
-    if (func_000BE488(self->f3C, 0.0f) != 0) {
+    if (func_000BE488(this->f3C, 0.0f) != 0) {
         *err = (s32) 0x8046000E;
         return 0.0f;
     }
-    return val * D_001316C8 / self->f3C;
+    return val * D_001316C8 / this->f3C;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BBAAC);
@@ -941,14 +951,13 @@ s32 func_000BB308(s32 *p) {
 }
 extern const char D_001314E8[];
 extern "C" s32 func_000B98DC(u8 *, s32 *);
-extern "C" u8 *func_000BB35C(u8 *self, s32 idx, s32 *out);
-u8 *func_000BB35C(u8 *self, s32 idx, s32 *out) {
+u8 *Obj_BBAAC::GetEntry(s32 idx, s32 *out) {
     *out = 0;
-    if (idx < 0 || idx >= func_000B98DC(self, out)) {
+    if (idx < 0 || idx >= func_000B98DC((u8 *)this, out)) {
         if (*out != 0) return (u8 *)D_001314E8;
         idx = 0;
     }
-    return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
+    return this->table44 + idx * 0xA8 + 0x60;
 }
 #if FW_VERSION == 100
 struct FontHandle_BB3E0 {
@@ -1092,7 +1101,7 @@ extern "C" void *func_000BB3E0(void *lib_, s32 fontIdx, s32 fileName_, void *mem
     case 1:
     default: {
         u32 len1 = (u32)sce_paf_private_strlen((const char *)D_00138BB0);
-        u32 len2 = (u32)sce_paf_private_strlen((const char *)func_000BB35C((u8 *)lib, fontIdx, (s32 *)outErr));
+        u32 len2 = (u32)sce_paf_private_strlen((const char *)((Obj_BBAAC *)lib)->GetEntry(fontIdx, (s32 *)outErr));
         if (len1 + len2 >= 0x40) {
             *outErr = 0x80460004;
             return 0;
@@ -1100,7 +1109,7 @@ extern "C" void *func_000BB3E0(void *lib_, s32 fontIdx, s32 fileName_, void *mem
         if (*outErr != 0) return 0;
         sce_paf_private_strncpy(pathBuf, (const char *)D_00138BB0, 0x3F);
         pathBuf[0x7F] = 0;
-        sce_paf_private_strncat(pathBuf, (const char *)func_000BB35C((u8 *)lib, fontIdx, (s32 *)outErr), 0x3F);
+        sce_paf_private_strncat(pathBuf, (const char *)((Obj_BBAAC *)lib)->GetEntry(fontIdx, (s32 *)outErr), 0x3F);
         if (*outErr != 0) return 0;
         break;
     }
@@ -1198,24 +1207,27 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BB3E0);
 #endif
 #if FW_VERSION == 100
 struct Cb44C8;
-struct S_BB818 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
+struct S_BB818 {
+    u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188];
+    s32 ReadHeader();
+};
 extern "C" s32 func_000BF0B4(Cb44C8 *, u32, s32, s32);
 extern "C" u32 func_000BEF7C(Cb44C8 *, u32, s32, void *, u32, u32, s32 *);
 extern "C" s32 func_000BB8B8(u8 *);
-extern "C" s32 func_000BB818(S_BB818 *self) {
+s32 S_BB818::ReadHeader() {
     u8 buf[0x188];
     s32 err;
-    if (func_000BF0B4(self->f48, self->f40, self->f50, 0) != 0) {
+    if (func_000BF0B4(this->f48, this->f40, this->f50, 0) != 0) {
         return (s32) 0x80460008;
     }
-    if (!func_000BEF7C(self->f48, self->f40, self->f50, buf, 0x188, 1, &err)) {
+    if (!func_000BEF7C(this->f48, this->f40, this->f50, buf, 0x188, 1, &err)) {
         return (s32) 0x80460007;
     }
     if (err != 0) {
         return (s32) 0x80460007;
     }
     func_000BB8B8(buf);
-    sce_paf_private_memcpy(self->f58, buf, 0x188);
+    sce_paf_private_memcpy(this->f58, buf, 0x188);
     return 0;
 }
 #else
@@ -1946,9 +1958,15 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BCE0C);
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BD15C);
 #if FW_VERSION == 100
 extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n);
-extern "C" s32 func_000BD364(u8 *self) {
-    u8 *ctx = *(u8 **) (self + 4);
-    u16 idx = *(u16 *) (self + 2);
+struct GlyphRef_BD364 {
+    u16 pad0;
+    u16 idx;
+    u8 *ctx;
+    s32 GetOffset();
+};
+s32 GlyphRef_BD364::GetOffset() {
+    u8 *ctx = this->ctx;
+    u16 idx = this->idx;
     u16 lo = *(u16 *) (ctx + 0x10E);
     u8 *ctx2;
     u8 *ctx3;
@@ -1957,13 +1975,13 @@ extern "C" s32 func_000BD364(u8 *self) {
     }
     s32 bits = *(s32 *) (ctx + 0x70);
     u32 off = func_000BE248(*(u8 **) (ctx + 0x1F4), (idx - lo) * bits, bits);
-    ctx2 = *(u8 **) (self + 4);
+    ctx2 = this->ctx;
     if (off == (1 << *(s32 *) (ctx2 + 0x70)) - 1) {
         return 0;
     }
     s32 bits2 = *(s32 *) (ctx2 + 0x74);
     u32 v = func_000BE248(*(u8 **) (ctx2 + 0x1F8), off * bits2, bits2);
-    ctx3 = *(u8 **) (self + 4);
+    ctx3 = this->ctx;
     return *(s32 *) (ctx3 + 0x1FC) + v * *(u16 *) (ctx3 + 0x158);
 }
 #else

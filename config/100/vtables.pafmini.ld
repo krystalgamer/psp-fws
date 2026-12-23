@@ -847,3 +847,21 @@ func_00041A98 = _ZN12FontSlot_1007ReleaseEv;
 func_000599A0 = _ZN11FontObj_1006GetKeyEif;
 func_00059A5C = _ZN11FontObj_1006UpdateEv;
 func_00059DF0 = _ZN11FontMap_10012FindOrInsertEPKi;
+/* w-neon320: PhScrollAppear / Obj_77DD0 1.00 methods */
+func_000777B8 = _ZN9Obj_777B86SetTexEPPvi;
+func_00077ABC = _ZN9Obj_77ABC4DrawEv;
+func_00077CFC = _ZN9Obj_77CFC9UpdateBarEv;
+func_00077DD0 = _ZN9Obj_77DD07Attach1EPN3paf8PhWidgetE;
+func_00077E5C = _ZN9Obj_77DD07Attach2EPN3paf8PhWidgetE;
+func_00077FD4 = _ZN9Obj_77DD012SetStyleBoolEih;
+/* w-neon320: PhListView / PhListStyle_100 1.00 methods */
+func_0005D2AC = _ZN10PhListView13HandleKeycodeEPh;
+func_00077374 = _ZN10PhListView14HandleFocusOutEPN3paf7PhEventE;
+func_000774F4 = _ZN10PhListView8SetFocusEPN3paf7PhEventEb;
+func_000776C8 = _ZN10PhListView13UpdateVisibleEv;
+func_0005D81C = _ZN10PhListView8DrawThisEv;
+func_00077A78 = _ZN15PhListStyle_10012SetStyleBoolEiib;
+func_00077D2C = _ZN15PhListStyle_10011SetStyleIntEiii;
+func_00077FE0 = _ZN15PhListStyle_10013SetStyleFloatEiif;
+func_00078290 = _ZN15PhListStyle_10012SetStyleVec4EiiRK4vec4;
+func_00078544 = _ZN15PhListStyle_10010SetTextureERN3paf12SurfaceRCPtrINS0_7SurfaceEEEi;

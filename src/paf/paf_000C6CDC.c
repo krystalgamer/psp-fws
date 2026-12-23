@@ -779,8 +779,14 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121820);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00121858(char *self, char *str);
-s32 func_00121858(char *self, char *str) {
+struct AtokCli_100 {
+    u8 pad0[0x78];
+    void *ctx78;
+    char *(*alloc7C)(s32, s32);
+    s32 SendStr(char *str);
+    s32 Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+};
+s32 AtokCli_100::SendStr(char *str) {
     s32 r = 1;
     if (str) {
         s32 len = sce_paf_private_strlen(str);
@@ -788,12 +794,12 @@ s32 func_00121858(char *self, char *str) {
         m.a = 4;
         m.b = 0;
         m.c = len;
-        m.buf = (*(char *(**)(s32, s32))(self + 0x7C))(0, len + 1);
+        m.buf = this->alloc7C(0, len + 1);
         r = 6;
         if (__builtin_expect(m.buf != 0, 1)) {
             sce_paf_private_strncpy(m.buf, str, len);
             m.buf[len] = 0;
-            ((s32(*)(void *,void *))func_0012448C)(*(void **)(self + 0x78), &m);
+            ((s32(*)(void *,void *))func_0012448C)(this->ctx78, &m);
             r = 0;
         }
     }
@@ -981,9 +987,8 @@ s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00121CEC(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-s32 func_00121CEC(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    char *o = *(char **)(self + 0x78);
+s32 AtokCli_100::Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    char *o = (char *) this->ctx78;
     char *r = *(char **)o;
     (*(void (**)(char *, s32, s32, s32, s32, s32, s32, s32, s32))(r + 0xD8C))(r, a1, a2, a3, a4, a5, a6, a7, a8);
     return 0;
@@ -1928,77 +1933,89 @@ s32 func_00124650(void) {
 
 #if FW_VERSION == 100
 struct X24658Ev { u16 type; u16 s; s32 a; s32 b; };
-extern "C" s32 func_001248A0(s32 *, s32 *);
-extern "C" s32 func_00124658(u8 *self) {
+struct AtokEvQueue_100 {
+    s32 buf[0x181];
+    s32 head;
+    s32 cnt;
+    s32 cap;
+    s32 Pop(s32 *out);
+};
+struct AtokEvPump_100 {
+    u8 raw[0x100];
+    AtokEvQueue_100 queue;
+    s32 Pump();
+};
+s32 AtokEvPump_100::Pump() {
     s32 i, r;
     X24658Ev raw, ev;
+    u8 *p = this->raw;
     for (i = 0; i < 100; i++) {
-        r = func_001248A0((s32 *)(self + 0x100), (s32 *)&raw);
+        r = this->queue.Pop((s32 *)&raw);
         if (r != 0) break;
         ev = raw;
         switch (ev.type) {
         case 0:
             break;
         case 1:
-            (*(void (**)(u8 *))(self + 0xD40))(self);
+            (*(void (**)(u8 *))(p + 0xD40))(p);
             break;
         case 2:
-            (*(void (**)(u8 *))(self + 0xD44))(self);
+            (*(void (**)(u8 *))(p + 0xD44))(p);
             break;
         case 3:
-            (*(void (**)(u8 *, u32))(self + 0xD4C))(self, ev.s);
+            (*(void (**)(u8 *, u32))(p + 0xD4C))(p, ev.s);
             break;
         case 4:
-            (*(void (**)(u8 *, s32))(self + 0xD50))(self, ev.b);
-            (*(void (**)(u8 *, s32))(self + 0xD0))(0, ev.b);
+            (*(void (**)(u8 *, s32))(p + 0xD50))(p, ev.b);
+            (*(void (**)(u8 *, s32))(p + 0xD0))(0, ev.b);
             ev.b = 0;
             break;
         case 5:
-            (*(void (**)(u8 *))(self + 0xD54))(self);
+            (*(void (**)(u8 *))(p + 0xD54))(p);
             break;
         case 6:
-            (*(void (**)(u8 *))(self + 0xD58))(self);
+            (*(void (**)(u8 *))(p + 0xD58))(p);
             break;
         case 7:
             break;
         case 8:
-            (*(void (**)(u8 *))(self + 0xD64))(self);
+            (*(void (**)(u8 *))(p + 0xD64))(p);
             break;
         case 9:
-            (*(void (**)(u8 *))(self + 0xD68))(self);
+            (*(void (**)(u8 *))(p + 0xD68))(p);
             break;
         case 10:
-            (*(void (**)(u8 *))(self + 0xD94))(self);
+            (*(void (**)(u8 *))(p + 0xD94))(p);
             break;
         case 11:
-            (*(void (**)(u8 *))(self + 0xD98))(self);
+            (*(void (**)(u8 *))(p + 0xD98))(p);
             break;
         case 12:
-            (*(void (**)(u8 *))(self + 0xD6C))(self);
+            (*(void (**)(u8 *))(p + 0xD6C))(p);
             break;
         case 13:
-            (*(void (**)(u8 *))(self + 0xD70))(self);
+            (*(void (**)(u8 *))(p + 0xD70))(p);
             break;
         case 14:
-            (*(void (**)(u8 *))(self + 0xD5C))(self);
+            (*(void (**)(u8 *))(p + 0xD5C))(p);
             break;
         case 15:
             break;
         case 16:
-            (*(void (**)(u8 *))(self + 0xD7C))(self);
+            (*(void (**)(u8 *))(p + 0xD7C))(p);
             break;
         case 17:
-            (*(void (**)(u8 *))(self + 0xD80))(self);
+            (*(void (**)(u8 *))(p + 0xD80))(p);
             break;
         case 18:
-            (*(void (**)(u8 *))(self + 0xD74))(self);
+            (*(void (**)(u8 *))(p + 0xD74))(p);
             break;
         case 19:
-            (*(void (**)(u8 *))(self + 0xD78))(self);
+            (*(void (**)(u8 *))(p + 0xD78))(p);
             break;
         }
     }
-    (*(void (**)(u8 *))(self + 0xD48))(self);
+    (*(void (**)(u8 *))(p + 0xD48))(p);
     return r;
 }
 #else
@@ -2050,20 +2067,20 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124830);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_001248A0(s32 *self, s32 *out) {
-    s32 cnt = self[0x182];
+s32 AtokEvQueue_100::Pop(s32 *out) {
+    s32 cnt = this->cnt;
     s32 r = 3;
     if (cnt != 0) {
-        s32 head = self[0x181];
-        s32 cap = self[0x183];
+        s32 head = this->head;
+        s32 cap = this->cap;
         r = 0;
-        s32 *d = (s32 *)(head * 12 + (s32)self);
+        s32 *d = (s32 *)(head * 12 + (s32)this);
         out[0] = d[0];
         out[1] = d[1];
         out[2] = d[2];
         s32 m = (head + 1) % cap;
-        self[0x182] = cnt - 1;
-        self[0x181] = m;
+        this->cnt = cnt - 1;
+        this->head = m;
     }
     return r;
 }

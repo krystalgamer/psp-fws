@@ -7,23 +7,38 @@
 #if FW_VERSION == 100
 struct AtokState_C9190 {
     u16 f0, f2, f4, f6, f8;
-    u16 padA;
+    s16 len1;
     u8 *ptrC;
-    u8 pad10[0xC];
+    u8 pad10[8];
+    s16 len2;
+    u16 pad1A;
     u8 *ptr1C;
     u32 pad20;
     u8 *ptr24;
     u16 f28;
     u16 pad2A;
     u32 f2C;
-    u16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+};
+struct AtokEngine_100 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE0];
+    AtokState_C9190 *st;
+    s32 Reset();
+    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
+    s32 GetDicList(long *outCount, s32 **outLens, char **outBuf);
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
+    s32 GetCursor(s32 *o1, s32 *o2);
+    s32 InitDic();
 };
 extern "C" s32 func_000F5BC8(s32, s32, void *);
 extern "C" void func_000F5E38(void *);
 
-extern "C" s32 func_000C9190(u8 *self) {
+s32 AtokEngine_100::Reset() {
     u8 buf[0x70];
-    AtokState_C9190 *st = *(AtokState_C9190 **)(self + 0xDB4);
+    AtokState_C9190 *st = this->st;
     st->f2C = 0;
     st->f0 = 0;
     st->f2 = 0;
@@ -44,8 +59,8 @@ extern "C" s32 func_000C9190(u8 *self) {
     *st->ptr1C = 0;
     *st->ptrC = 0;
     *st->ptr24 = 0;
-    func_0012592C((S972 *)((s32) st), 0x108, 0, 0, (u16 *)((s32) (*(u8 **)(self + 0xDB4) + 0x3C4)));
-    func_0012592C((S972 *)((s32) st), 0x1A, 0, 0, (u16 *)((s32) (*(u8 **)(self + 0xDB4) + 0x3C4)));
+    func_0012592C((S972 *)((s32) st), 0x108, 0, 0, (u16 *)((s32) ((u8 *)this->st + 0x3C4)));
+    func_0012592C((S972 *)((s32) st), 0x1A, 0, 0, (u16 *)((s32) ((u8 *)this->st + 0x3C4)));
     if (func_000F5BC8(0, 1, buf) > 0) {
         func_000F5E38(buf);
     }
@@ -107,29 +122,25 @@ struct St_124DD0 {
     s16 f30;
     s16 f32;
 };
-struct Obj_124DD0 {
-    u8 pad0[0xDB4];
-    St_124DD0 *st;
-};
-extern "C" s32 func_00124DD0(Obj_124DD0 *self, char *out, s32 outSize, s32 *outPos, s32 *outLen) {
+s32 AtokEngine_100::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen) {
     if (out != 0) {
-        St_124DD0 *st = self->st;
+        AtokState_C9190 *st = this->st;
         s32 n = outSize - 1;
-        if (n > st->len18) n = st->len18;
-        sce_paf_private_memcpy(out, st->buf1C, n);
+        if (n > st->len2) n = st->len2;
+        sce_paf_private_memcpy(out, st->ptr1C, n);
         out[n] = 0;
-        if (n < self->st->len18) {
+        if (n < this->st->len2) {
             func_001220F8(out);
         }
     }
-    St_124DD0 *st = self->st;
+    AtokState_C9190 *st = this->st;
     s32 len = st->f32;
     s32 pos = st->f30;
     if (len > 0) {
-        len = func_0012203C((s32)(st->buf1C + pos), len);
+        len = func_0012203C((s32)(st->ptr1C + pos), len);
     }
     if (pos > 0) {
-        pos = func_0012203C((s32)self->st->buf1C, pos);
+        pos = func_0012203C((s32)this->st->ptr1C, pos);
     }
     if (outPos != 0) *outPos = pos;
     if (outLen != 0) *outLen = len;
@@ -229,14 +240,7 @@ struct DicEntry_C9694 {
     u8 pad[0x1F];
     char name[0x64 - 0x1F];
 };
-struct Obj_C9694 {
-    u8 pad0[0xCC];
-    void *(*alloc)(void *, s32);
-    void (*free)(void *, void *);
-    u8 padD4[0xCE0];
-    s32 st;
-};
-extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, char **outBuf) {
+s32 AtokEngine_100::GetDicList(long *outCount, s32 **outLens, char **outBuf) {
     DicEntry_C9694 entries[50];
     s32 st;
     s32 count;
@@ -247,13 +251,13 @@ extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, cha
     *outCount = 0;
     *outLens = 0;
     *outBuf = 0;
-    st = self->st;
+    st = (s32) this->st;
     count = func_000F5BC8(0, 50, entries);
     if (count <= 0) {
         return 0;
     }
     *outCount = count;
-    *outLens = (s32 *) self->alloc(self, count * 4);
+    *outLens = (s32 *) this->alloc(this, count * 4);
     if (*outLens == 0) {
         return 1;
     }
@@ -263,9 +267,9 @@ extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, cha
         *lp = sce_paf_private_strlen(entries[i].name);
         total += (*outLens)[i] + 1;
     }
-    *outBuf = (char *) self->alloc(self, total);
+    *outBuf = (char *) this->alloc(this, total);
     if (*outBuf == 0) {
-        self->free(self, *outLens);
+        this->free(this, *outLens);
         *outLens = 0;
         return 1;
     }
@@ -275,40 +279,22 @@ extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, cha
         dst += (*outLens)[i] + 1;
     }
     func_000F5E38(entries);
-    func_0012592C((S972 *)(st), 0x109, 0x107, 0, (u16 *)(self->st + 0x3C4));
+    func_0012592C((S972 *)(st), 0x109, 0x107, 0, (u16 *)((s32) this->st + 0x3C4));
     return 0;
 }
 
-struct St_1252D0 {
-    u8 pad0[0xA];
-    s16 len1;
-    char *buf1;
-    u8 pad10[0x8];
-    s16 len2;
-    u16 pad1A;
-    char *buf2;
-    u8 pad20[0x14];
-    s16 f34;
-    s16 f36;
-    u16 pad38;
-    s16 state;
-};
-struct Obj_1252D0 {
-    u8 pad0[0xDB4];
-    St_1252D0 *st;
-};
 extern "C" s32 func_0012203C(s32, s32);
-extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
-    St_1252D0 *st = self->st;
+s32 AtokEngine_100::GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
+    AtokState_C9190 *st = this->st;
     if (out36 != 0) {
-        if (st->state == 7) {
+        if (st->f3A == 7) {
             *out36 = st->f36;
         } else {
             *out36 = 0;
         }
     }
     if (out34 != 0) {
-        if (st->state == 7) {
+        if (st->f3A == 7) {
             *out34 = st->f34;
         } else {
             *out34 = 0;
@@ -317,7 +303,7 @@ extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 
     s32 len1 = st->len1;
     if (outLen1 != 0) {
         if (len1 != 0) {
-            *outLen1 = func_0012203C((s32) st->buf1, len1);
+            *outLen1 = func_0012203C((s32) st->ptrC, len1);
         } else {
             *outLen1 = 0;
         }
@@ -327,19 +313,19 @@ extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 
             len1 = buf1Size - 1;
             if (outLen1 != 0) {
                 if (len1 != 0) {
-                    *outLen1 = func_0012203C((s32) st->buf1, len1);
+                    *outLen1 = func_0012203C((s32) st->ptrC, len1);
                 } else {
                     *outLen1 = 0;
                 }
             }
         }
-        sce_paf_private_strncpy(outBuf1, st->buf1, len1);
+        sce_paf_private_strncpy(outBuf1, (char *) st->ptrC, len1);
         outBuf1[len1] = 0;
     }
     s32 len2 = st->len2;
     if (outLen2 != 0) {
         if (len2 != 0) {
-            *outLen2 = func_0012203C((s32) st->buf2, len2);
+            *outLen2 = func_0012203C((s32) st->ptr1C, len2);
         } else {
             *outLen2 = 0;
         }
@@ -349,13 +335,13 @@ extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 
             len2 = buf2Size - 1;
             if (outLen2 != 0) {
                 if (len2 != 0) {
-                    *outLen2 = func_0012203C((s32) st->buf2, len2);
+                    *outLen2 = func_0012203C((s32) st->ptr1C, len2);
                 } else {
                     *outLen2 = 0;
                 }
             }
         }
-        sce_paf_private_strncpy(outBuf2, st->buf2, len2);
+        sce_paf_private_strncpy(outBuf2, (char *) st->ptr1C, len2);
         outBuf2[len2] = 0;
     }
     if (out34 != 0 && out36 != 0) {
@@ -367,17 +353,16 @@ extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 
 }
 
 extern "C" s32 func_0012203C(s32, s32);
-extern "C" s32 func_0012549C(char *self, s32 *o1, s32 *o2);
 
-s32 func_0012549C(char *self, s32 *o1, s32 *o2) {
-    char *p = *(char **)(self + 0xDB4);
-    s32 x = *(s16 *)(p + 0x32);
-    s32 y = *(s16 *)(p + 0x30);
+s32 AtokEngine_100::GetCursor(s32 *o1, s32 *o2) {
+    AtokState_C9190 *p = this->st;
+    s32 x = p->f32;
+    s32 y = p->f30;
     if (x > 0) {
-        x = func_0012203C(*(s32 *)(p + 0x1C) + y, x);
+        x = func_0012203C((s32) p->ptr1C + y, x);
     }
     if (y > 0) {
-        y = func_0012203C(*(s32 *)(p + 0x1C), y);
+        y = func_0012203C((s32) p->ptr1C, y);
     }
     if (o1) *o1 = y;
     if (o2) *o2 = x;
@@ -420,11 +405,7 @@ struct AtokInitParam {
     s32 f50;
     s32 f54;
 };
-struct Obj_C9AA0 {
-    u8 pad[0xDB4];
-    s32 st;
-};
-extern "C" s32 func_000C9AA0(Obj_C9AA0 *self) {
+s32 AtokEngine_100::InitDic() {
     AtokInitParam param;
     AtokIoCb io;
     AtokDicEntry aux[4];
@@ -482,14 +463,14 @@ extern "C" s32 func_000C9AA0(Obj_C9AA0 *self) {
     param.f54 = 0xB;
 
     if (func_000CB778((s32) &param) != -1) {
-        func_0012592C((S972 *)(self->st), 0x108, 0, 0, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x107, 0, 1, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x104, 0, 0, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x113, 0, 1, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x101, 0, 0, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x11, 0, 0x1E, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x17, 0, 1, (u16 *)(0));
-        func_0012592C((S972 *)(self->st), 0x112, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x108, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x107, 0, 1, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x104, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x113, 0, 1, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x101, 0, 0, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x11, 0, 0x1E, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x17, 0, 1, (u16 *)(0));
+        func_0012592C((S972 *)(this->st), 0x112, 0, 0, (u16 *)(0));
     }
     return 0;
 }
