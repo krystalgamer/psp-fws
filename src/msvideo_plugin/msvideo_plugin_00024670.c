@@ -15,7 +15,7 @@ void func_000246F0(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0002439C(s32, s32);
+extern "C" void func_0002439C(struct Q2B610 *q, struct Item2B610 *in);
 extern "C" void func_00025F58(s32);
 extern "C" s32 func_000246F8(s32 *a0);
 s32 func_000246F8(s32 *a0) {
@@ -55,8 +55,7 @@ Class_00064420::~Class_00064420() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000247F4(void *self, s32 a1) {
-    u8 *a0 = (u8 *)self;
+extern "C" s32 func_000247F4(u8 *a0, s32 a1) {
     void *list = a0 + 8;
     s32 n;
     s32 i;
@@ -111,8 +110,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024940);
 #endif
 
 #if FW_VERSION == 100
-extern "C" M2C_UNK func_0002499C(s32 self, s32 key) {
-    u8 *a0 = (u8 *)self;
+extern "C" M2C_UNK func_0002499C(u8 *a0, s32 key) {
     void *list = a0 + 8;
     s32 r = 0;
     s32 n;

@@ -82,7 +82,7 @@ void func_0003F6B0(VideoStateObj *arg0, s32 arg1) {
     }
 }
 
-extern "C" void func_000503E4(s32, s32, s32, s32);
+extern "C" void func_000503E4(struct Chunk503E4 *chunk, s32, s32, struct Writer503E4 *writer);
 
 void func_0004F6B4(void *a0, s32 arg1) {
     s32 *arg0 = (s32 *) a0;

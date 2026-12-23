@@ -227,7 +227,7 @@ public:
 }
 extern "C" void InputDevice_PspPad_Unlock(void);
 extern "C" void sceVshCommonGui_4016357A(vsh::ContentInfo *info, float time, float delay);
-extern "C" void func_000091A4(s32, void *);
+extern "C" void func_000091A4(s32, struct Sd91A4 *o);
 extern "C" void func_0000932C(void *o);
 extern "C" s32 func_00003F78(void *o, void *item);
 extern "C" void func_00010C74(void *o, void *sub, s32 id);

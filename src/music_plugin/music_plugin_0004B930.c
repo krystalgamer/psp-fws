@@ -104,7 +104,7 @@ enum Mp3SyncState { MP3_SYNC_NONE = 0, MP3_SYNC_OK = 1 };
 
 extern "C" {
 s32 func_000499B4(void *);
-s32 func_000499F4(void *, s32, s32 *);
+s32 func_000499F4(struct Obj499F4 *obj, s32, s32 *);
 void func_0004B918(void *);
 void *func_0004D020(void *, s32, s32, s32, s32 *);
 s32 func_0004BF64(void *, s32, s32, void *, s32, s32, s32 *, void *, s32 *, s32 *);

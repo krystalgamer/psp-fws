@@ -83,8 +83,7 @@ struct VObj1FA94 {
     virtual s32 v18(s32);
 };
 
-extern "C" s32 func_0001FA94(s32 a0, s32 mode) {
-    VideoCoreEngine *arg0 = (VideoCoreEngine *)a0;
+extern "C" s32 func_0001FA94(VideoCoreEngine *arg0, s32 mode) {
     switch (mode) {
     case 0: {
         s32 r = ((VObj1FA94 *)arg0->unk764)->v18(mode);

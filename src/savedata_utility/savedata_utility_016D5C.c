@@ -5,9 +5,8 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg)
+void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, Class_00024FA8 *o)
 {
-    Class_00024FA8 *o = (Class_00024FA8 *) arg;
     if (o == 0) {
         w->KillTimerCB(0x70);
         return;

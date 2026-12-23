@@ -348,9 +348,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
 extern "C" void func_00004670(void *, void *, s32);
 extern const float D_00020C98;
 extern "C" void func_00004670(void *, void *, s32);
-extern "C" void func_00005FCC(s32 a0, s32 a1) {
-    void *arg0 = (void *) a0;
-    paf::PhWidget *w = (paf::PhWidget *) a1;
+extern "C" void func_00005FCC(void *arg0, paf::PhWidget *w) {
     void *t = (void *)((SuWidget *)w)->unk1CC;
     func_00004670(t, ((SuListPage *)(arg0))->ctx, 1);
     w->KillTimerCB(0x64);
@@ -375,10 +373,8 @@ void func_00006048(void *arg0) {
 
 extern "C" const float D_00021F98;
 extern "C" void func_000061EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
-extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
-void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    paf::PhWidget *w = (paf::PhWidget *) a0;
-    void *ctx = (void *) a3;
+extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_E364 *ctx);
+void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, void *ctx) {
     SuPageCtx *o = (SuPageCtx *)(((SuListPage *)(ctx))->ctx);
     s32 idx = o->list->GetFocus();
     if (((SuJobCtx *)ctx)->unk54 == idx) return;

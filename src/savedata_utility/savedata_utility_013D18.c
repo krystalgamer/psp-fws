@@ -61,9 +61,7 @@ struct Obj13F4C {
     s32 unk0;
     Sub13F4C *unk4;
 };
-void func_00013DD0(s32 a0, s32 a1) {
-    Obj13F4C *arg0 = (Obj13F4C *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
     if (__builtin_expect(arg1 == 0, 0)) return;
     const char *n;
     Wgt13F4C *w;
@@ -83,7 +81,7 @@ void func_00013DD0(s32 a0, s32 a1) {
         if (w != 0) w->vB0(WStr15CC(0), 0);
     }
 }
-extern "C" s32 func_00014034(s32, s32);
+extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 s32 func_00013F4C(s32 a0, s32 a1, s32 arg2) {
     Obj13F4C *arg0 = (Obj13F4C *)a0;
     {
@@ -101,9 +99,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013F4C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00014034(s32 a0, s32 a1) {
-    Obj13F4C *arg0 = (Obj13F4C *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
     const char *n;
     Wgt13F4C *w;
     n = (const char *)func_00013CDC(arg0->unk4->unk30, 2);
@@ -630,8 +626,7 @@ struct Ctx_D338 {
 
 struct Ctx_D48C;
 extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
-void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, void *userData) {
-    Ctx_D338 *ctx = (Ctx_D338 *)userData;
+void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) {
     Class_00025348 *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
@@ -1089,8 +1084,7 @@ void func_0000E618(SdSaveParam *arg0) {
     }
 }
 
-void func_00015AAC(SdSaveEntry *arg0, void *buf) {
-    char *b = (char *) buf;
+void func_00015AAC(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000E794(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;
     }

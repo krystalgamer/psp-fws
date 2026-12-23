@@ -29,8 +29,7 @@ s32 func_00044C68(s32 arg0, s32 *arg1) {
 extern void (*D_00063108)(s32, s32);
 extern s32 D_00061C90;
 extern "C" s32 func_0002D9D0(void *, void *, s32, s32);
-extern "C" void func_00044CA8(s32 p) {
-    MusicWorkerLoop *arg0 = (MusicWorkerLoop *)p;
+extern "C" void func_00044CA8(MusicWorkerLoop *arg0) {
     func_0002DC5C(arg0->unkC);
     for (;;) {
         if (arg0->unk18 != 0)
@@ -704,61 +703,60 @@ struct Self44BE4 {
     Class_0005FD60 *unk6C;
 };
 
-extern "C" s32 func_00046618(void *self_, const char *path) {
-    Self44BE4 *self = (Self44BE4 *) self_;
+extern "C" s32 func_00046618(struct Self44BE4 *ctx_obj, const char *path) {
     if (path == 0) {
         return 0xF1;
     }
-    func_0002DC5C((s32) &self->lock);
-    if (self->state != 2) {
-        func_0002DC98((s32) &self->lock);
+    func_0002DC5C((s32) &ctx_obj->lock);
+    if (ctx_obj->state != 2) {
+        func_0002DC98((s32) &ctx_obj->lock);
         return 0x21;
     }
-    if (self->unk68 != 0) {
-        const char **p = ((const char **(*)(s32)) func_000475D8)((s32) self->unk68);
+    if (ctx_obj->unk68 != 0) {
+        const char **p = ((const char **(*)(s32)) func_000475D8)((s32) ctx_obj->unk68);
         s32 cmp;
         {
             MuStr45A2C s(path);
             cmp = sce_paf_private_strcmp(*p, *(const char **) &s);
         }
         if (cmp == 0) {
-            func_0002DC98((s32) &self->lock);
+            func_0002DC98((s32) &ctx_obj->lock);
             return 0;
         }
-        if (self->unk68 != 0) {
-            delete self->unk68;
+        if (ctx_obj->unk68 != 0) {
+            delete ctx_obj->unk68;
         }
-        self->unk68 = 0;
+        ctx_obj->unk68 = 0;
     }
-    self->unk5C = -1.0f;
-    if (self->unk6C != 0) {
-        const char **p = ((const char **(*)(s32)) func_000475D8)((s32) self->unk6C);
+    ctx_obj->unk5C = -1.0f;
+    if (ctx_obj->unk6C != 0) {
+        const char **p = ((const char **(*)(s32)) func_000475D8)((s32) ctx_obj->unk6C);
         s32 cmp;
         {
             MuStr45A2C s(path);
             cmp = sce_paf_private_strcmp(*p, *(const char **) &s);
         }
         if (cmp == 0) {
-            self->unk68 = self->unk6C;
-            self->unk6C = 0;
-            func_0002DC98((s32) &self->lock);
+            ctx_obj->unk68 = ctx_obj->unk6C;
+            ctx_obj->unk6C = 0;
+            func_0002DC98((s32) &ctx_obj->lock);
             return 0;
         }
-        if (self->unk6C != 0) {
-            delete self->unk6C;
+        if (ctx_obj->unk6C != 0) {
+            delete ctx_obj->unk6C;
         }
-        self->unk6C = 0;
+        ctx_obj->unk6C = 0;
     }
     MuStr45A2C s(path);
     Class_0005FD60 *obj = new Class_0005FD60(*(const VStr *) &s);
-    self->unk68 = obj;
+    ctx_obj->unk68 = obj;
     if (obj == 0) {
-        func_0002DC98((s32) &self->lock);
+        func_0002DC98((s32) &ctx_obj->lock);
         return 4;
     }
-    self->unk54 = -1;
-    func_00001340((s32) self->pathStr, (s32) path);
-    func_0002DC98((s32) &self->lock);
+    ctx_obj->unk54 = -1;
+    func_00001340((s32) ctx_obj->pathStr, (s32) path);
+    func_0002DC98((s32) &ctx_obj->lock);
     return 0;
 }
 

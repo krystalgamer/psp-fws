@@ -64,8 +64,7 @@ struct Sd91A4 {
     Sd91A4List *f38;
 };
 
-extern "C" void func_000091A4(s32, void *o_v) {
-    Sd91A4 *o = (Sd91A4 *)o_v;
+extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     if (o == 0) return;
     Sd91A4List *l = o->f38;
     l->DeleteItem(l->unk330 != 0 ? l->unk33C : -1, 0.0f);

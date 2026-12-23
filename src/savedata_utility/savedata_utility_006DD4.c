@@ -509,8 +509,7 @@ struct SuA720 {
     u8 pad3C[0x15];
     u8 unk51;
 };
-void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    SuA720 *o = (SuA720 *) arg;
+void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o) {
     if (o == 0) {
         return;
     }
@@ -784,8 +783,7 @@ namespace paf {
 WStr573C FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
 
-extern "C" void func_0000573C(void *wrap_v, void *view, u32 err, VWStr *out) {
-    Wrap573C *wrap = (Wrap573C *)wrap_v;
+extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr *out) {
     Obj573C *o = wrap->o38;
     if (o == 0) {
         return;
@@ -1024,8 +1022,7 @@ void func_00005E74(SuStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
-extern "C" s32 func_00005E90(s32 a, s32 fd, s32 c, s32 d, s32 e) {
-    u8 *o = (u8 *) a;
+extern "C" s32 func_00005E90(u8 *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
     ret = func_00014940(fd, o + 0x64, ((SuIoJob *)o)->unk74, ((SuIoJob *)o)->unk78, d, e);
@@ -2484,9 +2481,7 @@ s32 func_0000D678(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000819C(s32 a0, s32 a1) {
-    void *arg0 = (void *) a0;
-    void *arg1 = (void *) a1;
+s32 func_0000819C(void *arg0, void *arg1) {
     s32 x = ((SuWidget *)(arg1))->unk1CC;
     func_00004974((paf::PhWidget *) x, ((SuListPage *)(arg0))->ctx, 0);
     ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);

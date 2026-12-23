@@ -25,9 +25,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C20);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00011C68(s32 a0, s32 a1) {
+extern "C" s32 func_00011C68(s32 a0, u32 *arg1) {
     char *arg0 = (char *)a0;
-    u32 *arg1 = (u32 *)a1;
     s32 temp_s0;
     s32 temp_v0;
     u32 temp_v1;
@@ -89,8 +88,7 @@ struct VObj11D88 {
     virtual s32 v18(s32);
 };
 
-extern "C" s32 func_00011D88(s32 a0, s32 mode) {
-    MsvCoreEngine *arg0 = (MsvCoreEngine *)a0;
+extern "C" s32 func_00011D88(MsvCoreEngine *arg0, s32 mode) {
     switch (mode) {
     case 0: {
         s32 r = ((VObj11D88 *)arg0->unk76C)->v18(mode);

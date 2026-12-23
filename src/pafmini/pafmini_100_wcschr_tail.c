@@ -209,7 +209,49 @@ extern "C" u16 *func_000F1F50(const u16 *h, const u16 *n) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000C1C1C);
+extern "C" u16 *func_000C1C1C(u16 *s1, const u16 *s2, u16 **lasts) {
+    u16 *s;
+    const u16 *d;
+    u16 *t;
+    int mark;
+    u16 c;
+
+    s = s1;
+    if (s == 0) {
+        s = *lasts;
+        if (s == 0) {
+            return 0;
+        }
+    }
+    while ((c = *s++) != 0) {
+        mark = 0;
+        for (d = s2; *d != 0; d++) {
+            if (*d == c) {
+                mark = 1;
+                break;
+            }
+        }
+        if (!mark) {
+            break;
+        }
+    }
+    if (c == 0) {
+        *lasts = 0;
+        return 0;
+    }
+    t = s - 1;
+    while ((c = *s++) != 0) {
+        for (d = s2; *d != 0; d++) {
+            if (*d == c) {
+                s[-1] = 0;
+                *lasts = s;
+                return t;
+            }
+        }
+    }
+    *lasts = 0;
+    return t;
+}
 
 struct WBuf { s32 cap; s32 len; u16 *p; };
 

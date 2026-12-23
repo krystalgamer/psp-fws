@@ -24,7 +24,7 @@ struct Atom5024C {
     void *table;
 };
 
-extern "C" void func_000503E4(s32, s32, s32, s32);
+extern "C" void func_000503E4(struct Chunk503E4 *chunk, s32, s32, struct Writer503E4 *writer);
 
 extern "C" void func_0005024C(Atom5024C *atom, s32 writer) {
     func_00059318(atom->size, writer);
@@ -66,11 +66,9 @@ struct Writer503E4 {
     s32 err;
 };
 
-extern "C" void func_000503E4(s32 chunk_, s32 cols_, s32 total_, s32 writer_) {
-    Chunk503E4 *chunk = (Chunk503E4 *)chunk_;
+extern "C" void func_000503E4(struct Chunk503E4 *chunk, s32 cols_, s32 total_, struct Writer503E4 *writer) {
     u32 cols = (u32)cols_;
     u32 total = (u32)total_;
-    Writer503E4 *writer = (Writer503E4 *)writer_;
     u32 done = 0;
     do {
         for (u32 i = 0; i < chunk->count; i++) {

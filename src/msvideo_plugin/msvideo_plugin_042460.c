@@ -236,27 +236,26 @@ struct Obj42AF8 {
 
 extern "C" s32 func_00042C0C(s32, u32, u32 = 0);
 
-extern "C" s32 func_00042AF8(s32 a0, u32 tag, s32 idx) {
-    Obj42AF8 *self = (Obj42AF8 *)a0;
-    if (self == 0) {
+extern "C" s32 func_00042AF8(struct Obj42AF8 *obj, u32 tag, s32 idx) {
+    if (obj == 0) {
         return 0x5001;
     }
     switch (tag) {
     case 0x6D766864:
-        if (self->f0C != 0) return 0;
+        if (obj->f0C != 0) return 0;
         break;
     case 0x6D766578:
-        if (self->f84 != 0) return 0;
+        if (obj->f84 != 0) return 0;
         break;
     case 0x7472616B:
-        if (func_00042278((s32)self, idx) != 0) return 0;
+        if (func_00042278((s32)obj, idx) != 0) return 0;
         break;
     case 0x74726578:
-        if (self->f84 != 0 && self->f84->entries[idx] != 0) return 0;
+        if (obj->f84 != 0 && obj->f84->entries[idx] != 0) return 0;
         break;
     default:
-        if (func_00042278((s32)self, idx) != 0) {
-            if (func_00042C0C(func_00042278((s32)self, idx), tag, idx) == 0) return 0;
+        if (func_00042278((s32)obj, idx) != 0) {
+            if (func_00042C0C(func_00042278((s32)obj, idx), tag, idx) == 0) return 0;
         }
         break;
     }
@@ -320,7 +319,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042C0C);
 #endif
 
 #if FW_VERSION < 280
-extern "C" s32 func_00042D58(s32, s32);
+extern "C" s32 func_00042D58(struct Obj42D58 *a0, s32);
 
 extern "C" s32 func_00042CD8(s32 a0, u32 a1) {
     s32 v;
@@ -349,7 +348,7 @@ extern "C" s32 func_00042CD8(s32 a0, u32 a1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000350F8(s32, u32, u32);
+extern "C" s32 func_000350F8(struct Obj350F8 *obj, u32, u32);
 
 struct Obj42D58 {
     u8 pad0[8];
@@ -364,8 +363,7 @@ struct Obj42D58 {
     s32 stbl;
 };
 
-extern "C" s32 func_00042D58(s32 a0_, s32 a1_) {
-    Obj42D58 *a0 = (Obj42D58 *)a0_;
+extern "C" s32 func_00042D58(struct Obj42D58 *a0, s32 a1_) {
     u32 a1 = (u32)a1_;
     s32 v;
     s32 r;
@@ -430,32 +428,31 @@ struct Obj350F8 {
     s32 fD8;
 };
 
-extern "C" s32 func_000350F8(s32 a0, u32 tag, u32 idx) {
-    Obj350F8 *self = (Obj350F8 *)a0;
+extern "C" s32 func_000350F8(struct Obj350F8 *obj, u32 tag, u32 idx) {
     switch (tag) {
     case 0x63747473:
-        if (self->fD8 != 0) return 0;
+        if (obj->fD8 != 0) return 0;
         break;
     case 0x6D703476:
-        if (idx < self->f14 && self->f1C[idx].f04 == tag) return 0;
+        if (idx < obj->f14 && obj->f1C[idx].f04 == tag) return 0;
         break;
     case 0x7374636F:
-        if (self->fB4 != 0) return 0;
+        if (obj->fB4 != 0) return 0;
         break;
     case 0x73747363:
-        if (self->f6C != 0) return 0;
+        if (obj->f6C != 0) return 0;
         break;
     case 0x73747364:
-        if (self->f08 != 0) return 0;
+        if (obj->f08 != 0) return 0;
         break;
     case 0x73747373:
-        if (self->f48 != 0) return 0;
+        if (obj->f48 != 0) return 0;
         break;
     case 0x7374737A:
-        if (self->f94 == tag) return 0;
+        if (obj->f94 == tag) return 0;
         break;
     case 0x73747473:
-        if (self->f24 != 0) return 0;
+        if (obj->f24 != 0) return 0;
         break;
     }
     return 0x5001;
@@ -546,19 +543,18 @@ struct Tmp3528C {
     s32 pad[3];
 };
 
-extern "C" s32 func_0003528C(void *a0, u32 sample, s32 flag, u32 *out) {
-    Obj3528C *self = (Obj3528C *)a0;
+extern "C" s32 func_0003528C(struct Obj3528C *obj, u32 sample, s32 flag, u32 *out) {
     Tmp3528C tmp;
     u32 sp20, sp24, sp28, sp2C;
-    Sub294_3528C *p294 = self->f294;
+    Sub294_3528C *p294 = obj->f294;
     if (p294 == 0 || p294->f0C == 0) {
         return 0x2003;
     }
-    if (self->fA0 == 0) {
+    if (obj->fA0 == 0) {
         return 0x2003;
     }
     u32 rem;
-    if (self->f84 != 0) {
+    if (obj->f84 != 0) {
         if (p294->f8C->fE8 != 0) {
             return 3;
         }
@@ -567,14 +563,14 @@ extern "C" s32 func_0003528C(void *a0, u32 sample, s32 flag, u32 *out) {
             if (sample == 0) {
                 return 0x2004;
             }
-            r = func_00034AC4((s32)&self->f84, (s32)(sample - 1), (s32)&sp20, (s32)&sp24);
+            r = func_00034AC4((s32)&obj->f84, (s32)(sample - 1), (s32)&sp20, (s32)&sp24);
         } else {
-            r = func_00034AC4((s32)&self->f84, (s32)sample, (s32)&sp20, (s32)&sp24);
+            r = func_00034AC4((s32)&obj->f84, (s32)sample, (s32)&sp20, (s32)&sp24);
         }
         if (r != 0) {
             return 0x2004;
         }
-        if (func_00042410((Unk_func_00042410_0 *)&self->f84, sp20, 1, (s32)&sp28) != 0) {
+        if (func_00042410((Unk_func_00042410_0 *)&obj->f84, sp20, 1, (s32)&sp28) != 0) {
             return 0x2003;
         }
         if (__builtin_expect(sp28 == (u32)-1, 0)) {
@@ -582,7 +578,7 @@ extern "C" s32 func_0003528C(void *a0, u32 sample, s32 flag, u32 *out) {
         }
         u32 sum = 0;
         for (u32 i = 0; i < sp20; i++) {
-            if (func_00042410((Unk_func_00042410_0 *)&self->f84, i, 0, (s32)&sp2C) != 0) {
+            if (func_00042410((Unk_func_00042410_0 *)&obj->f84, i, 0, (s32)&sp2C) != 0) {
                 return 0x2003;
             }
             sum += sp2C;
@@ -593,18 +589,18 @@ extern "C" s32 func_0003528C(void *a0, u32 sample, s32 flag, u32 *out) {
             return 0x2004;
         }
         if (p294->f8C->fE8 == 0) {
-            if (sample > self->f28) {
+            if (sample > obj->f28) {
                 return 0x2004;
             }
-            if ((sample == self->f28) & (flag == 1)) {
+            if ((sample == obj->f28) & (flag == 1)) {
                 return 0x2004;
             }
         }
         sp28 = 0;
         rem = sample;
     }
-    func_00043D74((s32)rem, (s32)self->fB4, &tmp.f00, &tmp.f04);
-    func_00043E10(tmp.f00, tmp.f04, (s32)self->f68, &tmp.f08, (s32)&tmp.f0C, &tmp.f10);
+    func_00043D74((s32)rem, (s32)obj->fB4, &tmp.f00, &tmp.f04);
+    func_00043E10(tmp.f00, tmp.f04, (s32)obj->f68, &tmp.f08, (s32)&tmp.f0C, &tmp.f10);
     *out = sp28 + (u32)tmp.f0C;
     return 0;
 }
@@ -621,8 +617,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042F94);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004351C(s32, s32, u32, s32);
-extern "C" s32 func_00042AF8(s32, u32, s32);
+extern "C" s32 func_0004351C(struct Entry4351C *arr, s32, u32, s32);
+extern "C" s32 func_00042AF8(struct Obj42AF8 *obj, u32, s32);
 struct Moov42FEC {
     u32 m00;
     u32 m04;
@@ -696,8 +692,7 @@ struct Entry4351C {
     s32 val;
 };
 
-extern "C" s32 func_0004351C(s32 arr_, s32 maxLen, u32 key, s32 val) {
-    Entry4351C *arr = (Entry4351C *)arr_;
+extern "C" s32 func_0004351C(struct Entry4351C *arr, s32 maxLen, u32 key, s32 val) {
     s32 pos = 0;
     s32 last = 0;
     s32 j;
@@ -1049,13 +1044,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043D74);
 extern "C" s32 func_000440BC(u32 *, u32 *, u32, u32);
 extern "C" s32 func_000440F8(u32 *, u32 *, u32, u32);
 
-extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, s32 *qHi_, s32 qLo_, s32 *rem_) {
+extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, u32 *qHi, u32 *qLo, u32 *rem) {
     u32 hi = (u32)hi_;
     u32 lo = (u32)lo_;
     u32 div = (u32)div_;
-    u32 *qHi = (u32 *)qHi_;
-    u32 *qLo = (u32 *)qLo_;
-    u32 *rem = (u32 *)rem_;
     u32 divBit = 0;
     u32 sub[2];
     u32 bit[2];
@@ -4328,7 +4320,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00032C10);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000498A4(s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_000498A4(struct Stbl498A4 *obj, s32, s32, s32, s32, s32, s32, s32);
 
 struct Sub49814 {
     u8 pad0[0x24];
@@ -4415,8 +4407,7 @@ s32 func_0004B7F4(O4B7F4 *, u32, u32, s32);
 s32 func_0004B91C(O4B7F4 *, u32, u32, s32);
 }
 
-extern "C" s32 func_000498A4(s32 self_in, s32 count_in, s32 dur_in, s32 off_in, s32 size_in, s32 sync_in, s32 ctts_in, s32 desc_in) {
-    Stbl498A4 *self = (Stbl498A4 *) self_in;
+extern "C" s32 func_000498A4(struct Stbl498A4 *obj, s32 count_in, s32 dur_in, s32 off_in, s32 size_in, s32 sync_in, s32 ctts_in, s32 desc_in) {
     u32 count = (u32) count_in;
     u32 dur = (u32) dur_in;
     u32 off = (u32) off_in;
@@ -4431,7 +4422,7 @@ extern "C" s32 func_000498A4(s32 self_in, s32 count_in, s32 dur_in, s32 off_in, 
     if (count == 0) {
         return 0;
     }
-    if (self->f108 == NULL) {
+    if (obj->f108 == NULL) {
         return 7;
     }
     func_00043D74(count, dur, (s32 *)&tmp[0], (s32 *)&tmp[1]);
@@ -4439,11 +4430,11 @@ extern "C" s32 func_000498A4(s32 self_in, s32 count_in, s32 dur_in, s32 off_in, 
         return 0x1019;
     }
     prod = count * dur;
-    sum = self->f108->fC + self->f108->f8;
+    sum = obj->f108->fC + obj->f108->f8;
     if (func_00036458(&sum, prod) != 0) {
         return 0x1019;
     }
-    sum = self->f108->f0 + self->fA0;
+    sum = obj->f108->f0 + obj->fA0;
     if (func_00036458(&sum, count) != 0) {
         return 0x101B;
     }
@@ -4459,106 +4450,106 @@ extern "C" s32 func_000498A4(s32 self_in, s32 count_in, s32 dur_in, s32 off_in, 
     tmp[0] = 0;
     tmp[1] = 0;
     if (syncFlag == 2 && count != 1) {
-        if (self->stssSize == 0) {
-            self->stssSize = 0x10;
-            self->stssType = 0x73747373;
-            for (sum = self->f108->f0; sum < self->f108->f0 + self->fA0; sum++) {
-                if (func_0003D034(&self->stssSize, self->stssCnt, sum + 1) != 0) {
+        if (obj->stssSize == 0) {
+            obj->stssSize = 0x10;
+            obj->stssType = 0x73747373;
+            for (sum = obj->f108->f0; sum < obj->f108->f0 + obj->fA0; sum++) {
+                if (func_0003D034(&obj->stssSize, obj->stssCnt, sum + 1) != 0) {
                     return 1;
                 }
             }
         }
-        if (func_0003D034(&self->stssSize, self->stssCnt, self->f108->f0 + self->fA0 + 1) != 0) {
+        if (func_0003D034(&obj->stssSize, obj->stssCnt, obj->f108->f0 + obj->fA0 + 1) != 0) {
             return 1;
         }
     } else if ((syncFlag == 2 && count == 1) || syncFlag == 0) {
-        if (self->stssSize != 0) {
+        if (obj->stssSize != 0) {
             for (sum = 0; sum < count; sum++) {
-                if (func_0003D034(&self->stssSize, self->stssCnt, self->fA0 + self->f108->f0 + sum + 1) != 0) {
+                if (func_0003D034(&obj->stssSize, obj->stssCnt, obj->fA0 + obj->f108->f0 + sum + 1) != 0) {
                     return 1;
                 }
             }
         }
     } else if (syncFlag == 1) {
-        if (self->stssSize == 0) {
-            self->stssSize = 0x10;
-            self->stssType = 0x73747373;
-            for (sum = self->f108->f0; sum < self->f108->f0 + self->fA0; sum++) {
-                if (func_0003D034(&self->stssSize, self->stssCnt, sum + 1) != 0) {
+        if (obj->stssSize == 0) {
+            obj->stssSize = 0x10;
+            obj->stssType = 0x73747373;
+            for (sum = obj->f108->f0; sum < obj->f108->f0 + obj->fA0; sum++) {
+                if (func_0003D034(&obj->stssSize, obj->stssCnt, sum + 1) != 0) {
                     return 1;
                 }
             }
         }
     }
 
-    if (self->bFC == 1) {
-        if (func_0003CF0C(self->stco, self->stcoCnt, off) != 0) {
+    if (obj->bFC == 1) {
+        if (func_0003CF0C(obj->stco, obj->stcoCnt, off) != 0) {
             return 1;
         }
     }
-    if (self->stszType == 0x7374737A) {
+    if (obj->stszType == 0x7374737A) {
         for (sum = 0; sum < count; sum++) {
-            if (func_0004B6EC((struct S4B6EC *)&self->stszSize, self->fA0, (s32)size) != 0) {
+            if (func_0004B6EC((struct S4B6EC *)&obj->stszSize, obj->fA0, (s32)size) != 0) {
                 return 1;
             }
         }
     }
-    if (self->sttsCnt == 0 || func_0004B570((s32)self->stts, self->sttsCnt - 1, 1) != dur ||
-        (self->f108->f10 == 1 && self->bFC == 1)) {
-        if (func_0004B860((s32)self->stts, self->sttsCnt, 0, count) != 0) {
+    if (obj->sttsCnt == 0 || func_0004B570((s32)obj->stts, obj->sttsCnt - 1, 1) != dur ||
+        (obj->f108->f10 == 1 && obj->bFC == 1)) {
+        if (func_0004B860((s32)obj->stts, obj->sttsCnt, 0, count) != 0) {
             return 1;
         }
-        if (func_0004B860((s32)self->stts, self->sttsCnt - 1, 1, dur) != 0) {
+        if (func_0004B860((s32)obj->stts, obj->sttsCnt - 1, 1, dur) != 0) {
             return 1;
         }
     } else {
-        u32 prev = func_0004B570((s32)self->stts, self->sttsCnt - 1, 0);
-        if (func_0004B860((s32)self->stts, self->sttsCnt - 1, 0, prev + count) != 0) {
+        u32 prev = func_0004B570((s32)obj->stts, obj->sttsCnt - 1, 0);
+        if (func_0004B860((s32)obj->stts, obj->sttsCnt - 1, 0, prev + count) != 0) {
             return 1;
         }
     }
-    if (self->bFC == 1) {
-        if (func_0004B7F4((O4B7F4 *)self->stsc, self->stscCnt, 0, (s32)(self->stcoCnt + self->f108->f4)) != 0) {
+    if (obj->bFC == 1) {
+        if (func_0004B7F4((O4B7F4 *)obj->stsc, obj->stscCnt, 0, (s32)(obj->stcoCnt + obj->f108->f4)) != 0) {
             return 1;
         }
-        if (func_0004B7F4((O4B7F4 *)self->stsc, self->stscCnt - 1, 1, (s32)count) != 0) {
+        if (func_0004B7F4((O4B7F4 *)obj->stsc, obj->stscCnt - 1, 1, (s32)count) != 0) {
             return 1;
         }
-        if (func_0004B7F4((O4B7F4 *)self->stsc, self->stscCnt - 1, 2, (s32)descIdx) != 0) {
+        if (func_0004B7F4((O4B7F4 *)obj->stsc, obj->stscCnt - 1, 2, (s32)descIdx) != 0) {
             return 1;
         }
     } else {
-        u32 prev = func_0004B538((s32)self->stsc, self->stscCnt - 1, 1);
-        if (func_0004B7F4((O4B7F4 *)self->stsc, self->stscCnt - 1, 1, (s32)(prev + count)) != 0) {
+        u32 prev = func_0004B538((s32)obj->stsc, obj->stscCnt - 1, 1);
+        if (func_0004B7F4((O4B7F4 *)obj->stsc, obj->stscCnt - 1, 1, (s32)(prev + count)) != 0) {
             return 1;
         }
     }
-    if (cttsOff == 0 && self->cttsSize == 0) {
+    if (cttsOff == 0 && obj->cttsSize == 0) {
     } else {
-        if (self->cttsSize == 0) {
-            self->cttsSize = 0x10;
-            self->cttsType = 0x63747473;
-            if (self->fA0 != count) {
-                if (func_0004B91C((O4B7F4 *)&self->cttsSize, 0, 0, (s32)(self->fA0 - count)) != 0) {
+        if (obj->cttsSize == 0) {
+            obj->cttsSize = 0x10;
+            obj->cttsType = 0x63747473;
+            if (obj->fA0 != count) {
+                if (func_0004B91C((O4B7F4 *)&obj->cttsSize, 0, 0, (s32)(obj->fA0 - count)) != 0) {
                     return 1;
                 }
-                func_0004B91C((O4B7F4 *)&self->cttsSize, 0, 1, 0);
+                func_0004B91C((O4B7F4 *)&obj->cttsSize, 0, 1, 0);
             }
         }
-        if (!((self->f108->f10 == 1 && self->bFC == 1) ||
-              self->cttsCnt == 0 ||
-              (tmp[0] = func_0004B670((s32)&self->cttsSize, self->cttsCnt - 1, 1)) != cttsOff)) {
-            tmp[1] = func_0004B670((s32)&self->cttsSize, self->cttsCnt - 1, 0);
-            func_0004B91C((O4B7F4 *)&self->cttsSize, self->cttsCnt - 1, 0, (s32)(tmp[1] + count));
+        if (!((obj->f108->f10 == 1 && obj->bFC == 1) ||
+              obj->cttsCnt == 0 ||
+              (tmp[0] = func_0004B670((s32)&obj->cttsSize, obj->cttsCnt - 1, 1)) != cttsOff)) {
+            tmp[1] = func_0004B670((s32)&obj->cttsSize, obj->cttsCnt - 1, 0);
+            func_0004B91C((O4B7F4 *)&obj->cttsSize, obj->cttsCnt - 1, 0, (s32)(tmp[1] + count));
         } else {
-            if (func_0004B91C((O4B7F4 *)&self->cttsSize, self->cttsCnt, 0, (s32)count) != 0) {
+            if (func_0004B91C((O4B7F4 *)&obj->cttsSize, obj->cttsCnt, 0, (s32)count) != 0) {
                 return 1;
             }
-            func_0004B91C((O4B7F4 *)&self->cttsSize, self->cttsCnt - 1, 1, (s32)cttsOff);
+            func_0004B91C((O4B7F4 *)&obj->cttsSize, obj->cttsCnt - 1, 1, (s32)cttsOff);
         }
     }
-    self->bFC = 0;
-    self->f108->fC += prod;
+    obj->bFC = 0;
+    obj->f108->fC += prod;
     return 0;
 }
 #endif
@@ -4805,8 +4796,7 @@ extern "C" s32 func_000422D4(void *, void **);
 extern "C" s32 func_00040B3C(void *, u32, u32 *);
 extern "C" s32 func_00040898(void *, void *, u32, SampleInfo3BB74 *, u32 *);
 
-extern "C" s32 func_0003BB74(s32 self_raw) {
-    Track3BB74 *self = (Track3BB74 *)self_raw;
+extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
     SampleInfo3BB74 fragSample;
     u32 endChunkVal[4];
     SampleInfo3BB74 moovSample;
@@ -4820,15 +4810,15 @@ extern "C" s32 func_0003BB74(s32 self_raw) {
     u32 sampleOff;
     u32 idx;
 
-    if (self == 0 || self->base108 == 0) {
+    if (obj == 0 || obj->base108 == 0) {
         return 7;
     }
-    Base3BB74 *base = self->base108;
+    Base3BB74 *base = obj->base108;
     if (base->cfg30->enabled10 == 0) {
         return 0x5010;
     }
     if (base->curFrag18 == 0) {
-        func_00035204(self->parent104, (s32 *)&srcTrack);
+        func_00035204(obj->parent104, (s32 *)&srcTrack);
         if (srcTrack == 0 || srcTrack->stts24 == 0 || srcTrack->stsc6C == 0 || srcTrack->stsz90 == 0 || srcTrack->stcoB4 == 0) {
             return 0x2003;
         }
@@ -4849,23 +4839,23 @@ extern "C" s32 func_0003BB74(s32 self_raw) {
                     }
                 }
                 s32 flag; if (moovSample.wC == 1) flag = 0; else flag = 1;
-                s32 r = func_000498A4((s32)self, 1, moovSample.w8, moovSample.w4, moovSample.w0, flag, moovSample.w10, moovSample.w20);
+                s32 r = func_000498A4((s32)obj, 1, moovSample.w8, moovSample.w4, moovSample.w0, flag, moovSample.w10, moovSample.w20);
                 if (r != 0) {
                     return r;
                 }
             }
-            func_00049F08((Obj49F08 *)self, 0);
+            func_00049F08((Obj49F08 *)obj, 0);
         }
-        self->base108->curFrag18 = self->parent104->sub294->firstFrag88;
+        obj->base108->curFrag18 = obj->parent104->sub294->firstFrag88;
     } else {
         s32 r;
-        r = func_00040B88((s32)self->parent104->sub294->fragList8C, (s32)base->curFrag18, (s32 *)&moof, (s32 *)&nextFrag);
+        r = func_00040B88((s32)obj->parent104->sub294->fragList8C, (s32)base->curFrag18, (s32 *)&moof, (s32 *)&nextFrag);
         if (r == 0x2002) {
-            r = func_000311A4(self->parent104->sub294->fragList8C, self->base108->cfg30, self->base108->curFrag18, &moof, &nextFrag);
+            r = func_000311A4(obj->parent104->sub294->fragList8C, obj->base108->cfg30, obj->base108->curFrag18, &moof, &nextFrag);
             if (r != 0) {
                 if (r == 0x5010) {
-                    Base3BB74 *b = self->base108;
-                    b->endSample28 = b->startSample0 + self->totalSamplesA0;
+                    Base3BB74 *b = obj->base108;
+                    b->endSample28 = b->startSample0 + obj->totalSamplesA0;
                     b->endTime2C = b->startTime8 + b->totalTimeC;
                     b->eof24 = 1;
                 }
@@ -4875,16 +4865,16 @@ extern "C" s32 func_0003BB74(s32 self_raw) {
                 return 2;
             }
         }
-        if (self->base108->count20 == self->base108->cfg30->maxChunksC) {
-            func_0004A75C((Obj49F08 *)self, 1);
+        if (obj->base108->count20 == obj->base108->cfg30->maxChunksC) {
+            func_0004A75C((Obj49F08 *)obj, 1);
         }
-        func_00034724((VideoStateObj *)(self->parent104), (s32 *)&trackId);
+        func_00034724((VideoStateObj *)(obj->parent104), (s32 *)&trackId);
         if (func_00030BF0(moof, trackId, &traf) != 0) {
-            self->base108->curFrag18 = nextFrag;
+            obj->base108->curFrag18 = nextFrag;
             return 0;
         }
-        func_000422D4(self->parent104, &stream);
-        func_00033CE8((VideoStateObj *)(traf), (s32)(self->base108->startSample0 + self->totalSamplesA0));
+        func_000422D4(obj->parent104, &stream);
+        func_00033CE8((VideoStateObj *)(traf), (s32)(obj->base108->startSample0 + obj->totalSamplesA0));
         u32 runIdx = 0;
         idx = 0;
         while (func_00040B3C(traf, runIdx, &sampleCount) == 0) {
@@ -4892,29 +4882,29 @@ extern "C" s32 func_0003BB74(s32 self_raw) {
                 r = func_00040898(traf, stream, idx, &fragSample, &sampleOff);
                 idx++;
                 if (r != 0) {
-                    func_0003AF68((Obj3AF68 *)self);
+                    func_0003AF68((Obj3AF68 *)obj);
                     if (r == 8) return 0x1018;
                     else if (r != 0x100D) return 0x2003;
                     return r;
                 }
                 s32 flag; if (fragSample.wC == 1) flag = 0; else flag = 1;
-                r = func_000498A4((s32)self, 1, fragSample.w8, fragSample.w4, fragSample.w0, flag, fragSample.w10, sampleOff);
+                r = func_000498A4((s32)obj, 1, fragSample.w8, fragSample.w4, fragSample.w0, flag, fragSample.w10, sampleOff);
                 if (r != 0) {
-                    func_0003AF68((Obj3AF68 *)self);
+                    func_0003AF68((Obj3AF68 *)obj);
                     return r;
                 }
             }
-            func_00049F08((Obj49F08 *)self, 0);
+            func_00049F08((Obj49F08 *)obj, 0);
             runIdx++;
         }
-        self->base108->curFrag18 = nextFrag;
+        obj->base108->curFrag18 = nextFrag;
     }
 
-    Base3BB74 *b = self->base108;
+    Base3BB74 *b = obj->base108;
     b->ready10 = 1;
-    self->flagFC = 1;
+    obj->flagFC = 1;
     b->count20++;
-    endChunkVal[0] = self->chunkCountC4 + b->startChunk4 - 1;
+    endChunkVal[0] = obj->chunkCountC4 + b->startChunk4 - 1;
     func_0005CD48((s32)&b->tbl1C, 1, (s32)endChunkVal, 2);
     return 0;
 }
@@ -5483,8 +5473,7 @@ struct Obj4B860 {
     s32 unk14;
 };
 
-extern "C" s32 func_0004B860(s32 a0_, s32 a1_, s32 a2, s32 a3) {
-    Obj4B860 *a0 = (Obj4B860 *)a0_;
+extern "C" s32 func_0004B860(struct Obj4B860 *a0, s32 a1_, s32 a2, s32 a3) {
     u32 a1 = (u32)a1_;
     if (a0 == 0) {
         return 0x500F;
@@ -5594,25 +5583,24 @@ struct Obj4BA2C {
     Sub108_4BA2C *f108;
 };
 
-extern "C" s32 func_0004BF54(s32, u32, u32, u32 *);
+extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32, u32, u32 *);
 extern "C" s32 func_0004B4FC(s32, s32);
 
-extern "C" s32 func_0004BA2C(s32 self_in, u32 idx, u32 *out, u32 *p) {
-    Obj4BA2C *self = (Obj4BA2C *)self_in;
-    if (idx >= self->f108->f00 + self->fA0 || idx < self->f108->f00) {
+extern "C" s32 func_0004BA2C(struct Obj4BA2C *obj, u32 idx, u32 *out, u32 *p) {
+    if (idx >= obj->f108->f00 + obj->fA0 || idx < obj->f108->f00) {
         return 0x2009;
     }
     u32 sp0, sp4;
-    if (func_0004B068(self, idx, p, &sp0) != 0) {
+    if (func_0004B068(obj, idx, p, &sp0) != 0) {
         return 0x2003;
     }
     if (sp0 < idx) {
-        if (func_0004BF54((s32)self, sp0, idx - 1, &sp4) != 0) {
+        if (func_0004BF54((s32)obj, sp0, idx - 1, &sp4) != 0) {
             return 0x2003;
         }
-        *out = (u32)func_0004B4FC((s32)&self->fB4, (s32)(*p - self->f108->f04)) + sp4;
+        *out = (u32)func_0004B4FC((s32)&obj->fB4, (s32)(*p - obj->f108->f04)) + sp4;
     } else {
-        *out = (u32)func_0004B4FC((s32)&self->fB4, (s32)(*p - self->f108->f04));
+        *out = (u32)func_0004B4FC((s32)&obj->fB4, (s32)(*p - obj->f108->f04));
     }
     return 0;
 }
@@ -5655,19 +5643,17 @@ struct Obj4BBA8 {
 };
 extern "C" s32 func_0004B4B0(u8 *, s32);
 
-extern "C" s32 func_0004BBA8(s32 self_, s32 idx_, s32 out_) {
-    Obj4BBA8 *self = (Obj4BBA8 *)self_;
+extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32 idx_, u32 *out) {
     u32 idx = (u32)idx_;
-    u32 *out = (u32 *)out_;
-    u32 base = self->p108->w4;
-    if (idx < base || idx > self->wC4 + base) return 0x2009;
+    u32 base = obj->p108->w4;
+    if (idx < base || idx > obj->wC4 + base) return 0x2009;
     *out = 0;
     u32 a, b, c;
-    s32 r = func_0004AC04(self, idx, &a, &b, &c);
+    s32 r = func_0004AC04(obj, idx, &a, &b, &c);
     if (r != 0) return r;
-    a -= self->p108->w0;
+    a -= obj->p108->w0;
     for (u32 i = a; i < a + b; i++) {
-        *out += (u32) func_0004B4B0((u8 *) &self->sub90, (s32) i);
+        *out += (u32) func_0004B4B0((u8 *) &obj->sub90, (s32) i);
     }
     return 0;
 }
@@ -5694,16 +5680,15 @@ struct Obj4BD80 {
     Sub108_4BD80 *f108;
 };
 
-extern "C" s32 func_0004BD80(s32 a0, s32 a1, s32 a2) {
-    Obj4BD80 *self = (Obj4BD80 *)a0;
+extern "C" s32 func_0004BD80(struct Obj4BD80 *obj, s32 a1, s32 a2) {
     u32 pos = (u32)a1;
     s32 allowSeek = a2;
-    Sub108_4BD80 *s = self->f108;
+    Sub108_4BD80 *s = obj->f108;
     if (s == 0) {
         return 7;
     }
     u32 start = s->f04;
-    u32 end = start + self->fC4;
+    u32 end = start + obj->fC4;
     if ((pos >= start) & (pos < end)) {
         return 0;
     }
@@ -5711,16 +5696,16 @@ extern "C" s32 func_0004BD80(s32 a0, s32 a1, s32 a2) {
         return 2;
     }
     if (pos < start) {
-        func_0003AF68((Obj3AF68 *)self);
+        func_0003AF68((Obj3AF68 *)obj);
     }
     while (1) {
-        s = self->f108;
+        s = obj->f108;
         start = s->f04;
-        end = start + self->fC4;
+        end = start + obj->fC4;
         if ((pos >= start) & (pos < end)) {
             return 0;
         }
-        s32 r = func_0003BB74((s32)self);
+        s32 r = func_0003BB74((s32)obj);
         if (r != 0) {
             if (r == 0x5010) {
                 return 0x100E;
@@ -5750,16 +5735,15 @@ struct Obj4BE54 {
     Sub108_4BE54 *f108;
 };
 
-extern "C" s32 func_0004BE54(s32 a0, s32 a1, s32 a2) {
-    Obj4BE54 *self = (Obj4BE54 *)a0;
+extern "C" s32 func_0004BE54(struct Obj4BE54 *obj, s32 a1, s32 a2) {
     u32 pos = (u32)a1;
     s32 allowSeek = a2;
-    if (self == 0 || self->f108 == 0) {
+    if (obj == 0 || obj->f108 == 0) {
         return 7;
     }
-    Sub108_4BE54 *s = self->f108;
+    Sub108_4BE54 *s = obj->f108;
     u32 start = s->f00;
-    u32 end = start + self->fA0;
+    u32 end = start + obj->fA0;
     if (s->f24 == 1 && pos >= s->f28) {
         return 0x2009;
     }
@@ -5770,17 +5754,17 @@ extern "C" s32 func_0004BE54(s32 a0, s32 a1, s32 a2) {
         return 2;
     }
     if (pos < start) {
-        func_0003AF68((Obj3AF68 *)self);
-        func_0003AF68((Obj3AF68 *)self);
+        func_0003AF68((Obj3AF68 *)obj);
+        func_0003AF68((Obj3AF68 *)obj);
     }
     while (1) {
-        s = self->f108;
+        s = obj->f108;
         start = s->f00;
-        end = start + self->fA0;
+        end = start + obj->fA0;
         if ((pos >= start) & (pos < end)) {
             return 0;
         }
-        s32 r = func_0003BB74((s32)self);
+        s32 r = func_0003BB74((s32)obj);
         if (r != 0) {
             if (r == 0x5010) {
                 return 0x2009;
@@ -5806,22 +5790,21 @@ struct Obj4BF54 {
 };
 extern "C" s32 func_0005CB34(void *, u32, u32, u32, u32 *);
 
-extern "C" s32 func_0004BF54(s32 a0, u32 start, u32 end, u32 *out) {
-    Obj4BF54 *self = (Obj4BF54 *)a0;
-    u32 base = *self->sub;
-    u32 last = base + self->mA0 - 1;
+extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32 start, u32 end, u32 *out) {
+    u32 base = *obj->sub;
+    u32 last = base + obj->mA0 - 1;
     if (start < base || start > last) {
         return 0x2009;
     }
     if (end < base || end > last) {
         return 0x2009;
     }
-    if (self->m9C == 0) {
+    if (obj->m9C == 0) {
         start -= base;
         end -= base;
-        return func_0005CB34(self->mA4, start, end, 0, out);
+        return func_0005CB34(obj->mA4, start, end, 0, out);
     }
-    *out = self->m9C * (end - start + 1);
+    *out = obj->m9C * (end - start + 1);
     return 0;
 }
 #endif
@@ -5932,8 +5915,8 @@ struct Out3DF58 {
     u32 m1C;
     u32 m20;
 };
-extern "C" s32 func_0004BA2C(s32, u32, u32 *, u32 *);
-extern "C" s32 func_0004BF54(s32, u32, u32, u32 *);
+extern "C" s32 func_0004BA2C(struct Obj4BA2C *obj, u32, u32 *, u32 *);
+extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32, u32, u32 *);
 
 extern "C" s32 func_0003DF58(Obj3DF58 *self, u32 sample, s32 mode, Out3DF58 *out, s32 advance) {
     if (self->m108 == NULL) {
@@ -6046,14 +6029,12 @@ struct Stbl4CB20 {
     Sub108_498A4 *f108;
 };
 
-extern "C" s32 func_0004CB20(s32 self_in, s32 sample_in, s32 out_in) {
-    Stbl4CB20 *self = (Stbl4CB20 *)self_in;
+extern "C" s32 func_0004CB20(struct Stbl4CB20 *obj, s32 sample_in, u32 *out) {
     u32 sample = (u32)sample_in;
-    u32 *out = (u32 *)out_in;
-    if (sample >= self->f108->f0 + self->fA0 || sample < self->f108->f0) {
+    if (sample >= obj->f108->f0 + obj->fA0 || sample < obj->f108->f0) {
         return 0x2009;
     }
-    Tbl4CB20 *tbl = &self->stss;
+    Tbl4CB20 *tbl = &obj->stss;
     if (tbl->f00 == 0) {
         *out = 1;
         return 0;
@@ -6066,13 +6047,13 @@ extern "C" s32 func_0004CB20(s32 self_in, s32 sample_in, s32 out_in) {
         tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
     }
     if (sample < tbl->curSample && tbl->curIdx != 0) {
-        if (sample - self->f108->f0 < tbl->curSample - sample) {
+        if (sample - obj->f108->f0 < tbl->curSample - sample) {
             tbl->curIdx = 0;
             tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
         }
     } else if (tbl->curSample < sample) {
         if (tbl->curIdx != tbl->count - 1) {
-            if ((self->f108->f0 + self->fA0) - sample < sample - tbl->curSample) {
+            if ((obj->f108->f0 + obj->fA0) - sample < sample - tbl->curSample) {
                 tbl->curIdx = tbl->count - 1;
                 tbl->curSample = func_0004B5EC((s32)tbl, tbl->curIdx) - 1;
             }
@@ -6639,8 +6620,7 @@ s32 func_0003F05C(s32 a0, s32 a1) { if (*(s32*)(a0 + 0x108) == 0) return 7; func
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0003F09C(s32 a0, s32 base, s32 c) {
-    u8 *fmt = (u8 *)a0;
+extern "C" void func_0003F09C(u8 *fmt, s32 base, s32 c) {
     s32 off = 0;
     for (u32 i = 1; i <= fmt[0]; i++) {
         u8 t = fmt[i];
@@ -6717,37 +6697,35 @@ extern "C" void func_0004F16C(s32 *, Ctx4F16C *);
 extern "C" s32 func_0003F238(s32, s32);
 extern "C" s32 func_000505B0(s32 *, void *);
 
-extern "C" s32 func_0004EEB4(s32 a0, s32 a1) {
-    Obj4EEB4 *self = (Obj4EEB4 *)a0;
-    Out4EEB4 *out = (Out4EEB4 *)a1;
+extern "C" s32 func_0004EEB4(struct Obj4EEB4 *obj, struct Out4EEB4 *out) {
     out->err8 = 0;
-    if (self == 0) {
+    if (obj == 0) {
         return 0x5001;
     }
-    func_00059318(self->f00, (VideoStateObj *)((s32)out));
-    func_00059318(self->f04, (VideoStateObj *)((s32)out));
-    if (self->f0C != 0) {
-        func_0004EFEC((s32)&self->f0C, (s32)out);
+    func_00059318(obj->f00, (VideoStateObj *)((s32)out));
+    func_00059318(obj->f04, (VideoStateObj *)((s32)out));
+    if (obj->f0C != 0) {
+        func_0004EFEC((s32)&obj->f0C, (s32)out);
         if (out->err8 != 0) {
             return 0x5001;
         }
     }
-    for (u32 i = 0; i < self->numTracks8; i++) {
-        if (func_00042278((s32)self, i) != 0) {
-            func_0004F16C((s32 *)func_00042278((s32)self, i), (Ctx4F16C *)out);
+    for (u32 i = 0; i < obj->numTracks8; i++) {
+        if (func_00042278((s32)obj, i) != 0) {
+            func_0004F16C((s32 *)func_00042278((s32)obj, i), (Ctx4F16C *)out);
             if (out->err8 != 0) {
                 return 0x5001;
             }
         }
     }
-    if (self->f84 != 0) {
-        func_0003F238(self->f84, (s32)out);
+    if (obj->f84 != 0) {
+        func_0003F238(obj->f84, (s32)out);
         if (out->err8 != 0) {
             return 0x5001;
         }
     }
-    if (self->f94 != 0) {
-        func_000505B0((s32 *)self->f94, (void *)out);
+    if (obj->f94 != 0) {
+        func_000505B0((s32 *)obj->f94, (void *)out);
         if (out->err8 != 0) {
             return 0x5001;
         }

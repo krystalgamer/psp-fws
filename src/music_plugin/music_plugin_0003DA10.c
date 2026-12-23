@@ -124,20 +124,18 @@ struct Pair3DBC0 {
     s32 zero;
 };
 
-extern "C" s32 func_0003DBC0(s32 self_, s32 target_) {
-    Obj3DBC0 *self = (Obj3DBC0 *) self_;
-    Item3DBC0 *target = (Item3DBC0 *) target_;
+extern "C" s32 func_0003DBC0(struct Obj3DBC0 *obj, struct Item3DBC0 *target) {
     s32 ret;
     if (target == 0) {
         ret = (s32) 0x80070057;
     } else {
-        Obj3DBC0 *root = self->fC != 0 ? (Obj3DBC0 *) func_00013858(self->fC) : self;
+        Obj3DBC0 *root = obj->fC != 0 ? (Obj3DBC0 *) func_00013858(obj->fC) : obj;
         if (root == 0) {
             ret = (s32) 0x8000FFFF;
         } else {
             Item3DBC0 *found = 0;
-            Iter3DBC0 it = self->vec.begin();
-            for (; it != self->vec.end(); it++) {
+            Iter3DBC0 it = obj->vec.begin();
+            for (; it != obj->vec.end(); it++) {
                 if (*it == target) {
                     found = *it;
                     break;
@@ -152,12 +150,12 @@ extern "C" s32 func_0003DBC0(s32 self_, s32 target_) {
                 pair.p = found->GetPath();
                 pair.zero = 0;
                 s32 id = func_0003B014(found);
-                s32 err = ((s32 (*)(void *, s32 *, s32)) func_0003DD94)(self, &id, 1);
+                s32 err = ((s32 (*)(void *, s32 *, s32)) func_0003DD94)(obj, &id, 1);
                 if (err < 0) {
                     ret = err;
                 } else {
-                    self->vec.Erase(it);
-                    err = func_0003DDC0((S_3DDC0 *) self, (s32) &id, 1);
+                    obj->vec.Erase(it);
+                    err = func_0003DDC0((S_3DDC0 *) obj, (s32) &id, 1);
                     if (err >= 0) {
                         s32 r = func_0002185C(&pair);
                         if (r == 0) {

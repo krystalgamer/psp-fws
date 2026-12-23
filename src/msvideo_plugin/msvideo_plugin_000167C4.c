@@ -74,14 +74,12 @@ struct VObj200A4 {
 };
 struct Q200A4 { u8 pad0[0x7AC]; VObj200A4 *obj; };
 
-extern "C" s32 func_00016880(s32 a0, s32 a1) {
-    Q200A4 *self = (Q200A4 *)a0;
-    s32 *out = (s32 *)a1;
+extern "C" s32 func_00016880(struct Q200A4 *ctx_obj, s32 *out) {
     if (__builtin_expect(out != 0, 1)) {
-        self->obj->v23();
-        s32 r = self->obj->v14();
+        ctx_obj->obj->v23();
+        s32 r = ctx_obj->obj->v14();
         *out = r;
-        self->obj->v24();
+        ctx_obj->obj->v24();
     }
     return 1;
 }

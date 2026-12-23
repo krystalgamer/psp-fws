@@ -65,7 +65,7 @@ extern "C" void func_0000FC10(ObjFD8C *arg0, paf::PhWidget *arg1) {
         if (w != 0) w->vB0(WStr20C4(0), 0);
     }
 }
-extern "C" s32 func_0000FE74(s32, s32);
+extern "C" s32 func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1);
 s32 func_0000FD8C(s32 a0, s32 a1, s32 arg2) {
     ObjFD8C *arg0 = (ObjFD8C *)a0;
     {
@@ -79,9 +79,7 @@ s32 func_0000FD8C(s32 a0, s32 a1, s32 arg2) {
     return func_0000FE74(a0, a1);
 }
 
-extern "C" s32 func_0000FE74(s32 a0, s32 a1) {
-    ObjFD8C *arg0 = (ObjFD8C *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+extern "C" s32 func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1) {
     const char *n;
     WgtFD8C *w;
     n = (const char *)func_0000FB1C(arg0->unk4->unk30, 2);
@@ -612,8 +610,7 @@ struct Ctx_E364 {
 
 struct Ctx_E4B8;
 extern "C" void func_0000E4B8(s32, Ctx_E4B8 *, s32);
-extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, void *userData) {
-    Ctx_E364 *ctx = (Ctx_E364 *)userData;
+extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_E364 *ctx) {
     Class_000227B8Ex *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
@@ -1117,8 +1114,7 @@ void func_0000F644(SdSaveParam *arg0) {
     }
 }
 
-void func_00011AE4(SdSaveEntry *arg0, void *buf) {
-    char *b = (char *) buf;
+void func_00011AE4(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000F7C0(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;
     }

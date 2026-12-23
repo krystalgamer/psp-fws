@@ -419,8 +419,7 @@ extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
 extern "C" const float D_00048148;
 extern "C" const float D_0004814C;
 
-extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
-    char *self = (char *) b0;
+extern "C" s32 func_0001D1BC(char *obj, s32 k) {
     float f = 0.0f;
     int idx;
     switch (k) {
@@ -439,20 +438,20 @@ extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
     case 12: idx = 0xC; break;
     default: return 0;
     }
-    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
+    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk74;
     if (w != 0) {
         if (idx >= 0) {
-            char *p = self + idx * 4;
+            char *p = obj + idx * 4;
             ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x88, 0);
-            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)self)->unk74))->fnA8)((void *)((VideoStateObj *)self)->unk74, p + 0xBC, 3);
-            ((paf::PhWidget *)((VideoStateObj *)self)->unk74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_0004814C));
-            w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)obj)->unk74))->fnA8)((void *)((VideoStateObj *)obj)->unk74, p + 0xBC, 3);
+            ((paf::PhWidget *)((VideoStateObj *)obj)->unk74)->SetPos(*(vec4 *) (obj + 0x100) + vec4(f, 0.0f, 0.0f, D_0004814C));
+            w = (paf::PhWidget *)((VideoStateObj *)obj)->unk74;
         }
         ((char *) w)[0x1FE] = 1;
         ((char *) w)[0x1FF] = 1;
         w->UpdateCameras();
     }
-    func_00018294(self, k);
+    func_00018294(obj, k);
     return 1;
 }
 
@@ -560,8 +559,7 @@ void func_0001D894(paf::PhWidget * arg0, VideoStateObj *arg1) {
 }
 
 
-extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
-    char *a0 = (char *)a0_;
+extern "C" M2C_UNK func_0001D8E4(char *a0) {
     char *o = *(char **)(a0 + 0x78);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;

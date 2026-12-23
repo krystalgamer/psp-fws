@@ -102,7 +102,7 @@ void func_00056BE4(s32 arg0) {
 
 #if FW_VERSION == 100
 extern "C" {
-s32 func_0005757C(void *, s32, s32, s32 *, s32 *, s32 *);
+s32 func_0005757C(struct Obj5757C *obj, s32, s32, s32 *, s32 *, s32 *);
 s32 func_0005710C(void *, s32, s32, s32 *, s32 *, s32 *);
 s32 func_00056E08(void *, s32, s32, s32 *, s32 *, s32 *);
 s32 func_00041800(s32);

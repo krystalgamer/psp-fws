@@ -43,33 +43,31 @@ struct Obj153F8 {
     u8 pad8D[0x23];
     s32 wB0;
 };
-extern "C" void func_000153F8(void *a0, s32 a1) {
-    Obj153F8 *self = (Obj153F8 *)a0;
-    Info153F8 *info = (Info153F8 *)a1;
-    if (self->b10 == 0 || self->p20 == 0) return;
-    if ((info->flags & 8) && self->wB0 != info->w10) {
-        ((Fn144B8)func_000144B8)(self);
-        if (self->b18 != 0) {
+extern "C" void func_000153F8(struct Obj153F8 *obj, struct Info153F8 *info) {
+    if (obj->b10 == 0 || obj->p20 == 0) return;
+    if ((info->flags & 8) && obj->wB0 != info->w10) {
+        ((Fn144B8)func_000144B8)(obj);
+        if (obj->b18 != 0) {
             func_00011CA8();
-            func_00005884((s32)self);
+            func_00005884((s32)obj);
             return;
         }
     }
-    if (self->b8C == 0) {
-        if (self->p4C != 0) {
-            self->p4C->SetSelected(info->sel);
+    if (obj->b8C == 0) {
+        if (obj->p4C != 0) {
+            obj->p4C->SetSelected(info->sel);
         }
-        if (self->p40 != 0 || self->p44 != 0 || self->p48 != 0) {
-            func_000152E8((VideoStateObj *)(self), info->time);
+        if (obj->p40 != 0 || obj->p44 != 0 || obj->p48 != 0) {
+            func_000152E8((VideoStateObj *)(obj), info->time);
         }
-        if (self->p78 != 0) {
+        if (obj->p78 != 0) {
             U16_8 buf = D_00042A38;
             VWStrLocal_153F8 s(buf.c);
-            ((s32 (*)(void *, VWStr *, s32))(*(void ***)self->p78)[0xB0 / 4])(self->p78, &s.str, 0);
+            ((s32 (*)(void *, VWStr *, s32))(*(void ***)obj->p78)[0xB0 / 4])(obj->p78, &s.str, 0);
         }
     }
-    if (self->p7C != 0) {
-        self->p7C->SetValue((float)info->time);
+    if (obj->p7C != 0) {
+        obj->p7C->SetValue((float)info->time);
     }
 }
 #else
@@ -104,39 +102,37 @@ struct Obj155BC {
     bool b8C;
 };
 extern "C" void func_00014E68(void *, void *, void *);
-extern "C" void func_000155BC(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
-    Obj155BC *self = (Obj155BC *)a0;
-    self->b8C = true;
-    if (self->p30 != 0) self->p30->SetVis(true);
-    if (self->p88 != 0) {
-        self->p88->SetVis(false);
-        self->p88->KillTimerCB(0x1000003);
+extern "C" void func_000155BC(struct Obj155BC *obj, s32 a1, void *a2, M2C_UNK a3) {
+    obj->b8C = true;
+    if (obj->p30 != 0) obj->p30->SetVis(true);
+    if (obj->p88 != 0) {
+        obj->p88->SetVis(false);
+        obj->p88->KillTimerCB(0x1000003);
     }
-    if (self->p28 != 0) self->p28->SetVis(false);
-    if (self->p74 != 0) self->p74->SetVis(false);
-    if (self->p80 != 0) self->p80->SetVis(true);
-    if (self->p40 != 0) {
-        ((void (*)(void *, s32, s32))(*(void ***)self->p40)[0xB8 / 4])(self->p40, 0, 0);
+    if (obj->p28 != 0) obj->p28->SetVis(false);
+    if (obj->p74 != 0) obj->p74->SetVis(false);
+    if (obj->p80 != 0) obj->p80->SetVis(true);
+    if (obj->p40 != 0) {
+        ((void (*)(void *, s32, s32))(*(void ***)obj->p40)[0xB8 / 4])(obj->p40, 0, 0);
         paf::PhEvent ev;
-        func_00014E68(self->p40, &ev, self);
+        func_00014E68(obj->p40, &ev, obj);
     }
 }
-extern "C" void func_000156E0(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
-    Obj155BC *self = (Obj155BC *)a0;
-    self->b8C = true;
-    if (self->p34 != 0) self->p34->SetVis(true);
-    if (self->p84 != 0) {
-        self->p84->SetVis(false);
-        self->p84->KillTimerCB(0x1000003);
+extern "C" void func_000156E0(struct Obj155BC *obj, s32 a1, void *a2, M2C_UNK a3) {
+    obj->b8C = true;
+    if (obj->p34 != 0) obj->p34->SetVis(true);
+    if (obj->p84 != 0) {
+        obj->p84->SetVis(false);
+        obj->p84->KillTimerCB(0x1000003);
     }
-    if (self->p24 != 0) self->p24->SetVis(false);
-    if (self->p2C != 0) self->p2C->SetVis(false);
-    if (self->p74 != 0) self->p74->SetVis(false);
-    if (self->p80 != 0) self->p80->SetVis(true);
-    if (self->p4C != 0) {
-        ((void (*)(void *, s32, s32))(*(void ***)self->p4C)[0xB8 / 4])(self->p4C, 0, 0);
+    if (obj->p24 != 0) obj->p24->SetVis(false);
+    if (obj->p2C != 0) obj->p2C->SetVis(false);
+    if (obj->p74 != 0) obj->p74->SetVis(false);
+    if (obj->p80 != 0) obj->p80->SetVis(true);
+    if (obj->p4C != 0) {
+        ((void (*)(void *, s32, s32))(*(void ***)obj->p4C)[0xB8 / 4])(obj->p4C, 0, 0);
         paf::PhEvent ev;
-        func_00015014((s32)self->p4C, (s32)&ev, (s32)self);
+        func_00015014((s32)obj->p4C, (s32)&ev, (s32)obj);
     }
 }
 #else
@@ -161,27 +157,26 @@ struct Obj15824 {
 extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
 typedef s32 (*Fab0Fn)(s32, s32, s32);
-extern "C" void func_00015824(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
-    Obj15824 *self = (Obj15824 *)a0;
-    if (self->p20 == 0) return;
-    if (self->p40 == 0 || self->p44 == 0 || self->p48 == 0) {
+extern "C" void func_00015824(struct Obj15824 *obj, s32 a1, void *a2, M2C_UNK a3) {
+    if (obj->p20 == 0) return;
+    if (obj->p40 == 0 || obj->p44 == 0 || obj->p48 == 0) {
         func_00016348();
         return;
     }
-    u32 sec = self->p48->val + (self->p44->val + self->p40->val * 60) * 60;
+    u32 sec = obj->p48->val + (obj->p44->val + obj->p40->val * 60) * 60;
     if (sec > 0xBA69) sec = 0xBA69;
     sec *= 90000;
-    if (((Fab0Fn)func_0000FAB0)(self->p20, sec, (s32)func_00016348) == 0) {
+    if (((Fab0Fn)func_0000FAB0)(obj->p20, sec, (s32)func_00016348) == 0) {
         func_00016348();
         return;
     }
-    self->w90 = -1;
-    paf::PhSpin *spin = self->p4C;
+    obj->w90 = -1;
+    paf::PhSpin *spin = obj->p4C;
     if (__builtin_expect(spin != 0, 0)) {
-        spin->SetSelected(func_0000EC94(self->p20, sec));
+        spin->SetSelected(func_0000EC94(obj->p20, sec));
     }
-    func_000159E0((s32)self);
-    func_00014A1C(self);
+    func_000159E0((s32)obj);
+    func_00014A1C(obj);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015824);
@@ -226,24 +221,23 @@ struct Obj159E0 {
     W155BC *p84;
     W155BC *p88;
 };
-extern "C" void func_000159E0(s32 a0) {
-    Obj159E0 *self = (Obj159E0 *)a0;
-    if (self->p28 != 0) self->p28->SetVis(true);
-    if (self->p84 != 0) {
-        self->p84->SetVis(false);
-        self->p84->KillTimerCB(0x1000003);
+extern "C" void func_000159E0(struct Obj159E0 *obj) {
+    if (obj->p28 != 0) obj->p28->SetVis(true);
+    if (obj->p84 != 0) {
+        obj->p84->SetVis(false);
+        obj->p84->KillTimerCB(0x1000003);
     }
-    if (self->p34 != 0) self->p34->SetVis(true);
-    if (self->p24 != 0) self->p24->SetVis(true);
-    if (self->p2C != 0) self->p2C->SetVis(true);
-    if (self->p30 != 0) self->p30->SetVis(true);
-    if (self->p88 != 0) {
-        self->p88->SetVis(false);
-        self->p88->KillTimerCB(0x1000003);
+    if (obj->p34 != 0) obj->p34->SetVis(true);
+    if (obj->p24 != 0) obj->p24->SetVis(true);
+    if (obj->p2C != 0) obj->p2C->SetVis(true);
+    if (obj->p30 != 0) obj->p30->SetVis(true);
+    if (obj->p88 != 0) {
+        obj->p88->SetVis(false);
+        obj->p88->KillTimerCB(0x1000003);
     }
-    if (self->p80 != 0) self->p80->SetVis(false);
-    if (self->p3C != 0) self->p3C->SetVis(false);
-    if (self->p38 != 0) self->p38->SetVis(false);
+    if (obj->p80 != 0) obj->p80->SetVis(false);
+    if (obj->p3C != 0) obj->p3C->SetVis(false);
+    if (obj->p38 != 0) obj->p38->SetVis(false);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000159E0);
@@ -360,24 +354,23 @@ struct Obj15D6C {
     u8 pad54[0x30];
     W15D6C *p84;
 };
-extern "C" void func_00015D6C(s32 a0, s32 a1, M2C_UNK a2, M2C_UNK a3) {
-    Obj15D6C *self = (Obj15D6C *)a0;
-    W15D6C *w = self->p4C;
+extern "C" void func_00015D6C(struct Obj15D6C *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    W15D6C *w = obj->p4C;
     if (__builtin_expect(w != 0, 0)) {
         ((s32 (*)(void *, s32, s32, void *))(*(void ***)w)[0x84 / 4])(w, 10, 0x25, &D_00045B20);
         ((s32 (*)(void *, s32, s32, void *))(*(void ***)w)[0x84 / 4])(w, 10, 0x26, &D_00045B20);
     }
-    w = self->p50;
+    w = obj->p50;
     if (__builtin_expect(w != 0, 0)) {
         ((void (*)(void *, void *))(*(void ***)w)[0x50 / 4])(w, &D_00045B20);
         w->KillTimerCB(0x1000002);
     }
-    if (self->p38 != 0) {
-        ((s32 (*)(void *, s32, s32))(*(void ***)self->p38)[0xB8 / 4])(self->p38, 0, 0);
+    if (obj->p38 != 0) {
+        ((s32 (*)(void *, s32, s32))(*(void ***)obj->p38)[0xB8 / 4])(obj->p38, 0, 0);
     }
-    if (self->p84 != 0) {
-        self->p84->Hide();
-        self->p84->KillTimerCB(0x1000003);
+    if (obj->p84 != 0) {
+        obj->p84->Hide();
+        obj->p84->KillTimerCB(0x1000003);
     }
 }
 #else
@@ -387,8 +380,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015D6C);
 struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88; };
 
 extern "C" void func_00014684(void *, void *, float *);
-extern "C" void func_00015E88(s32 a0, s32 b, M2C_UNK c, M2C_UNK d) {
-    T15 *t = (T15 *)a0;
+extern "C" void func_00015E88(struct T15 *t, s32 b, M2C_UNK c, M2C_UNK d) {
     func_00014684(t, &D_00045B20, (float *)&D_00045B20);
     if (t->m3C != 0) t->m3C->SetFocus(0, 0);
     paf::PhWidget *w = t->m88;
@@ -425,24 +417,23 @@ struct Obj15F14 {
     u8 f8C;
 };
 
-extern "C" s32 func_00015F14(s32 p0) {
-    Obj15F14 *self = (Obj15F14 *) p0;
-    if (self->f30 != 0) {
-        self->f30->SetVis(true);
+extern "C" s32 func_00015F14(struct Obj15F14 *obj) {
+    if (obj->f30 != 0) {
+        obj->f30->SetVis(true);
     }
-    if (self->f28 != 0) {
-        self->f28->SetVis(true);
+    if (obj->f28 != 0) {
+        obj->f28->SetVis(true);
     }
-    if (self->f74 != 0) {
-        self->f74->SetVis(true);
+    if (obj->f74 != 0) {
+        obj->f74->SetVis(true);
     }
-    if (self->f80 != 0) {
-        self->f80->SetVis(false);
+    if (obj->f80 != 0) {
+        obj->f80->SetVis(false);
     }
-    if (self->f38 != 0) {
-        self->f38->SetFocus(0, false);
+    if (obj->f38 != 0) {
+        obj->f38->SetFocus(0, false);
     }
-    self->f8C = 0;
+    obj->f8C = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015F14);
@@ -481,27 +472,26 @@ struct Obj15FE8 {
     u8 f8C;
 };
 
-extern "C" s32 func_00015FE8(s32 self_) {
-    Obj15FE8 *self = (Obj15FE8 *) self_;
-    if (self->f34 != 0) {
-        self->f34->Show1();
+extern "C" s32 func_00015FE8(struct Obj15FE8 *obj) {
+    if (obj->f34 != 0) {
+        obj->f34->Show1();
     }
-    if (self->f24 != 0) {
-        self->f24->Show1();
+    if (obj->f24 != 0) {
+        obj->f24->Show1();
     }
-    if (self->f2C != 0) {
-        self->f2C->Show1();
+    if (obj->f2C != 0) {
+        obj->f2C->Show1();
     }
-    if (self->f74 != 0) {
-        self->f74->Show1();
+    if (obj->f74 != 0) {
+        obj->f74->Show1();
     }
-    if (self->f80 != 0) {
-        self->f80->Hide1();
+    if (obj->f80 != 0) {
+        obj->f80->Hide1();
     }
-    if (self->f3C != 0) {
-        self->f3C->vt[0xB8 / 4](self->f3C, 0, 0);
+    if (obj->f3C != 0) {
+        obj->f3C->vt[0xB8 / 4](obj->f3C, 0, 0);
     }
-    self->f8C = 0;
+    obj->f8C = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015FE8);
@@ -851,7 +841,7 @@ void func_00016924(void) {
     }
 }
 
-extern "C" void func_00014948(s32);
+extern "C" void func_00014948(struct PageCtl94 *o);
 
 extern "C" void func_00016958(void) {
     if (D_00045B40 != 0) func_00014948(D_00045B40);
@@ -1504,25 +1494,24 @@ extern "C" s32 sceIoOpen(const char *, s32, s32);
 extern "C" s32 sceIoClose(s32);
 extern "C" void func_00017F88(s32);
 struct Obj17DEC { void *p0; char path[0x40]; };
-extern "C" u8 func_00017DEC(s32 a0, const char *name) {
-    Obj17DEC *self = (Obj17DEC *)a0;
+extern "C" u8 func_00017DEC(struct Obj17DEC *obj, const char *name) {
     char buf[0x40];
     memset(buf, 0, sizeof(buf));
-    if (self->p0 == 0) return 0;
+    if (obj->p0 == 0) return 0;
     if (sce_paf_private_strlen((s32)name) != 8) return 0;
     sce_paf_private_snprintf(buf, sizeof(buf), "%s/%s%s", "disc0:/UMD_VIDEO/RESOURCE", name, ".RCO");
     buf[0x3F] = 0;
     s32 fd = sceIoOpen(buf, 1, 0);
     if (fd < 0) return 0;
     sceIoClose(fd);
-    sce_paf_private_strncpy((s32)self->path, (s32)buf, 0x40);
-    self->path[0x3F] = 0;
+    sce_paf_private_strncpy((s32)obj->path, (s32)buf, 0x40);
+    obj->path[0x3F] = 0;
     if ((u8)D_00045B80 == 1) return 0;
     func_000176E8(1);
-    s32 r1 = func_0000C7A0((s32)self->p0);
-    s32 r2 = func_0000E84C((s32)self->p0);
+    s32 r1 = func_0000C7A0((s32)obj->p0);
+    s32 r2 = func_0000E84C((s32)obj->p0);
     if (r1 == 1 && (r2 == 1 || r2 == 2)) {
-        func_00018398((VideoCallbackTable *)(self));
+        func_00018398((VideoCallbackTable *)(obj));
         if (Job_Start(0, (M2C_UNK *)func_00017F58, 0, -1, -1, (void (*)(void))func_00017F88) != 0) {
             return 1;
         }
@@ -1671,8 +1660,7 @@ extern "C" void func_000180A8(const char *) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000180A8);
 #endif
 
-extern "C" s32 func_0001830C(void *o, s32 i, s32 a, s32 b) {
-    VideoCallbackTable *cb = (VideoCallbackTable *)o;
+extern "C" s32 func_0001830C(VideoCallbackTable *cb, s32 i, s32 a, s32 b) {
     switch (i) {
     case 0: cb->fn[0] = a; cb->arg[0] = b; break;
     case 1: cb->fn[1] = a; cb->arg[1] = b; break;
@@ -2157,7 +2145,7 @@ struct DevInfoDev;
 extern "C" void func_0001A1F4(Dst_1A100 *, const Src_1A100 *);
 extern "C" void func_0001A690(Dst_1A5B0 *, const Src_1A5B0 *);
 extern "C" void func_00019584(char *, s32, s32, u8);
-extern "C" void func_000196A4(char *, s32, s32, u8);
+extern "C" void func_000196A4(struct Obj196A4 *obj, s32, s32, u8);
 extern "C" void func_000197BC(char *, s32, s32, u8);
 
 extern "C" s32 func_0001939C(s32 a0, void *a1, void *a2) {
@@ -2253,16 +2241,15 @@ struct Obj196A4 {
     u8 pad28[0xC];
     PSJSValue fn;
 };
-extern "C" void func_000196A4(char *a0, s32 arg1, s32 arg2, u8 flag) {
-    Obj196A4 *self = (Obj196A4 *)a0;
+extern "C" void func_000196A4(struct Obj196A4 *obj, s32 arg1, s32 arg2, u8 flag) {
     if (flag != 0) {
-        PSJSValue v0(self->p24->val);
-        PSJSContext *ctx = self->ctx;
+        PSJSValue v0(obj->p24->val);
+        PSJSContext *ctx = obj->ctx;
         PSJSValue tmp = PSJS_BuildValue_TemporaryObject(*ctx);
-        func_0001A52C((s32 *)arg1, *ctx, (N1A52C *)self->p24, &tmp);
+        func_0001A52C((s32 *)arg1, *ctx, (N1A52C *)obj->p24, &tmp);
         PSJSValue res;
         res.impl = 0;
-        PSJS_ExecFunc(*ctx, self->fn, v0, 1, &tmp, &res);
+        PSJS_ExecFunc(*ctx, obj->fn, v0, 1, &tmp, &res);
         PSJS_RecycleValue_TemporaryObject(*ctx, tmp);
     }
     if (__builtin_expect(arg1 != 0, 1)) {
@@ -2713,8 +2700,7 @@ s32 func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1) {
     return func_00017C44(arg1->unk28, arg0->unk0, (s32) arg0->unk4);
 }
 
-extern "C" s32 func_0001AF18(void *a0, void *a1) {
-    VideoStateObj *obj = (VideoStateObj *)a1;
+extern "C" s32 func_0001AF18(void *a0, struct VideoStateObj *obj) {
     return func_00017B94(obj->unk28);
 }
 
@@ -3975,7 +3961,7 @@ struct PlayObj1E9DC {
     u8 pad778[0x58];
     u8 f814;
 };
-extern "C" void func_00028C2C(void *);
+extern "C" void func_00028C2C(char *a0);
 extern "C" void func_00036328(void *);
 extern "C" void func_000372F0(void *, s32);
 extern "C" void func_00037238(void *, s32);

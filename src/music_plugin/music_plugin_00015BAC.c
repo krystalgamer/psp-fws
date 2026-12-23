@@ -124,9 +124,7 @@ static inline void decodeImage15C1C(paf::Image *img, void *job, u8 flag, paf::Im
     }
 }
 
-extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s32 maxDim) {
-    Self15C1C *self = (Self15C1C *)self_;
-    Item15C1C *item = (Item15C1C *)item_;
+extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item, s32 flag_, void *job, s32 maxDim) {
     u8 flag = (u8)flag_;
 
     paf::Image *img = NULL;
@@ -157,14 +155,14 @@ extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s
                 img = NULL;
             }
         } else {
-            if (func_000163DC((s32)self, (s32)item) != 0) {
+            if (func_000163DC((s32)obj, (s32)item) != 0) {
                 func_0001E42C(func_0001E318());
             }
             img = paf::Image::Open(path, NULL, (paf::ImageFormat)0, meta->offset, meta->length);
         }
 
         if (img != NULL) {
-            s32 maxA = self->maxAllowed;
+            s32 maxA = obj->maxAllowed;
             paf::ImageSub2C *sub2c = &img->sub2c;
             paf::ImageExtent ext;
             paf::ImageExtent orig = sub2c->f0;
@@ -174,7 +172,7 @@ extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s
             } else {
                 s32 dim = maxDim;
                 if (dim == 0) {
-                    dim = self->defMax;
+                    dim = obj->defMax;
                 }
                 if (!flag) {
                     if (orig.w > dim || orig.h > dim) {
@@ -192,8 +190,8 @@ extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s
                         img->SetExtent(ext, (paf::OpResizeType)0);
                     }
                 } else {
-                    s32 tw = self->thumbW;
-                    s32 th = self->thumbH;
+                    s32 tw = obj->thumbW;
+                    s32 th = obj->thumbH;
                     ext.h = th;
                     ext.w = tw;
                 }
@@ -367,8 +365,7 @@ struct Node35 {
 };
 extern "C" s32 func_000179E4(s32, s32);
 extern "C" s32 func_00017768(s32, s32, s32);
-extern "C" s32 func_00016418(s32 arg0, s32 arg1x) {
-    Node35 *x = (Node35 *)arg1x;
+extern "C" s32 func_00016418(s32 arg0, struct Node35 *x) {
     if (x != 0) {
         if (func_000163DC(arg0, (s32)x) == 0) {
             return (s32)x;

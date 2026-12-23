@@ -71,50 +71,48 @@ s32 func_0004C38C(void *, s32, s32 *);
 typedef u32 (*fn_u32_s32_4dab0)(s32);
 typedef s32 (*fn_s32_s32_4dab0)(s32);
 
-extern "C" s32 func_0004DAB0(s32 self_, s32 *out_, s32 *err) {
-    Obj4DAB0 *self = (Obj4DAB0 *)self_;
+extern "C" s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *err) {
     float sec;
-    u32 *out = (u32 *)out_;
-    if (!func_0004CFF8((MusicIoBuf4000 *)self->f14)) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
         *err = 0x1005;
         return 0;
     }
-    if (self->f418C < 0) {
-        if (!func_0004E628((s32)self, (s32)err)) {
+    if (obj->f418C < 0) {
+        if (!func_0004E628((s32)obj, (s32)err)) {
             return 0;
         }
     }
-    if (!func_0004BD18((s32)self->f40B4, self->f418C, (s32)err)) {
+    if (!func_0004BD18((s32)obj->f40B4, obj->f418C, (s32)err)) {
         if (*err == 0x1008) {
             *err = 0x1006;
         }
         return 0;
     }
-    if (func_0004C958(self->f40E8, self->f418C, err)) {
-        if (((((u8 *)func_0004C950((s32)self->f40E8))[7] >> 1) & 1) &&
-            (((u8 *)func_0004C950((s32)self->f40E8))[7] & 1)) {
-            u8 *p = (u8 *)func_0004C950((s32)self->f40E8);
+    if (func_0004C958(obj->f40E8, obj->f418C, err)) {
+        if (((((u8 *)func_0004C950((s32)obj->f40E8))[7] >> 1) & 1) &&
+            (((u8 *)func_0004C950((s32)obj->f40E8))[7] & 1)) {
+            u8 *p = (u8 *)func_0004C950((s32)obj->f40E8);
             u32 frames = ((u32)p[8] << 24) | ((u32)p[9] << 16) | ((u32)p[10] << 8) | p[11];
             float f = (float)frames;
-            float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)self->f40B4));
-            sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)self->f40B4));
+            float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)obj->f40B4));
+            sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)obj->f40B4));
             *out = (u32)(sec * 1000.0f);
             *err = 0x1000;
             return 1;
         }
     }
-    if (func_0004C38C(self->f4130, self->f418C, err)) {
-        u32 frames = ((fn_u32_s32_4dab0)func_00041DC4)(func_0004C384((s32)self->f4130));
+    if (func_0004C38C(obj->f4130, obj->f418C, err)) {
+        u32 frames = ((fn_u32_s32_4dab0)func_00041DC4)(func_0004C384((s32)obj->f4130));
         float f = (float)frames;
-        float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)self->f40B4));
-        sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)self->f40B4));
+        float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)obj->f40B4));
+        sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)obj->f40B4));
         *out = (u32)(sec * 1000.0f);
         *err = 0x1000;
         return 1;
     }
-    s32 rem = self->f418C - *(s32 *)func_0004BD08((s32)self->f40B4);
+    s32 rem = obj->f418C - *(s32 *)func_0004BD08((s32)obj->f40B4);
     float bits = (float)rem * 8.0f;
-    sec = bits / (float)((fn_u32_s32_4dab0)func_00041AE4)(func_0004BD10((s32)self->f40B4));
+    sec = bits / (float)((fn_u32_s32_4dab0)func_00041AE4)(func_0004BD10((s32)obj->f40B4));
     *out = (u32)(sec * 1000.0f);
     *err = 0x1000;
     return 1;
@@ -133,22 +131,19 @@ struct Obj_4DD94 {
     u8 f40B4[0xD8];
     s32 f418C;
 };
-extern "C" s32 func_0004DD94(int self_, int out_, int err_) {
-    Obj_4DD94 *self = (Obj_4DD94 *)self_;
-    u16 *out = (u16 *)out_;
-    s32 *err = (s32 *)err_;
-    if (!func_0004CFF8((MusicIoBuf4000 *)self->f14)) {
+extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {
+    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
         *err = 0x1005;
         return 0;
     }
-    if (self->f418C < 0) {
-        if (!func_0004E628((s32)self, (s32)err)) return 0;
+    if (obj->f418C < 0) {
+        if (!func_0004E628((s32)obj, (s32)err)) return 0;
     }
-    if (!func_0004BD18((s32)self->f40B4, self->f418C, (s32)err)) {
+    if (!func_0004BD18((s32)obj->f40B4, obj->f418C, (s32)err)) {
         if (*err == 0x1008) *err = 0x1006;
         return 0;
     }
-    *out = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(self->f40B4));
+    *out = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(obj->f40B4));
     *err = 0x1000;
     return 1;
 }
@@ -419,7 +414,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E470);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00049C90(s32, s32, s32);
+extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
 extern "C" s32 func_00048E5C(s32, s32);
 
 extern "C" s32 func_0004E628(s32 a0, s32 a1) {

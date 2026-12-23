@@ -220,12 +220,11 @@ extern u32 D_00020500[];
 extern u16 D_00020550[];
 }
 
-extern "C" s32 func_000179AC(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 alloc) {
+extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
     void *entry;
     u32 sfoSize = 0;
-    u8 *data = (u8 *)data_v;
     u8 *p;
     s32 i;
     s32 tlen;
@@ -510,8 +509,7 @@ struct SdDSF_18498 {
     SfFile *sf;
 };
 
-extern "C" s32 func_00018498(void *pDSF_raw, const char *pDirPath) {
-    SdDSF_18498 *pDSF = (SdDSF_18498 *) pDSF_raw;
+extern "C" s32 func_00018498(struct SdDSF_18498 *pDSF, const char *pDirPath) {
     char path[0x100];
     SceIoStat st;
     s32 fd = -1;

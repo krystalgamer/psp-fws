@@ -13,7 +13,7 @@ void func_00043680(s32 a0) {
     func_00041C08((void *)a0);
 }
 
-extern "C" void func_0005DE98(void *);
+extern "C" void func_0005DE98(struct S5DE98 *obj);
 extern "C" void func_0005D68C(s32 a0);
 
 void func_0005D68C(s32 a0) {
@@ -101,15 +101,14 @@ struct S438A4 {
     u32 f10;
     Item438A4 *f14;
 };
-extern "C" void func_000438A4(s32 self_i) {
-    S438A4 *self = (S438A4 *)self_i;
-    for (u16 i = 0; i < self->fC; i++) {
-        if (self->f14 != 0 && self->f14[i].f0 != 0) {
-            func_00043948((VideoStateObj *)(&self->f14[i]));
+extern "C" void func_000438A4(struct S438A4 *obj) {
+    for (u16 i = 0; i < obj->fC; i++) {
+        if (obj->f14 != 0 && obj->f14[i].f0 != 0) {
+            func_00043948((VideoStateObj *)(&obj->f14[i]));
         }
     }
-    if (self->f14 != 0) {
-        func_00041C08(self->f14);
+    if (obj->f14 != 0) {
+        func_00041C08(obj->f14);
     }
 }
 #else
@@ -354,22 +353,21 @@ struct S5DE98 {
     u32 f38;
     Item5DE98 *f3C;
 };
-extern "C" void func_0005DE98(void *self_v) {
-    S5DE98 *self = (S5DE98 *)self_v;
-    if (self != 0) {
-        if (self->f28 != 0) {
-            func_00041C08(self->f28);
+extern "C" void func_0005DE98(struct S5DE98 *obj) {
+    if (obj != 0) {
+        if (obj->f28 != 0) {
+            func_00041C08(obj->f28);
         }
-        if (self->f3C != 0) {
-            for (u32 i = 0; i < self->f34; i++) {
-                if (self->f3C[i].fC != 0) {
-                    func_00041C08(self->f3C[i].fC);
+        if (obj->f3C != 0) {
+            for (u32 i = 0; i < obj->f34; i++) {
+                if (obj->f3C[i].fC != 0) {
+                    func_00041C08(obj->f3C[i].fC);
                 }
             }
-            func_00041C08(self->f3C);
+            func_00041C08(obj->f3C);
         }
     }
-    func_00041C08(self);
+    func_00041C08(obj);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DE98);

@@ -414,7 +414,7 @@ extern "C" s32 func_00024810(char *a0, s32 *a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024810);
 #endif
 
-extern "C" void func_000247F4(void *, s32);
+extern "C" void func_000247F4(u8 *a0, s32);
 
 extern "C" s32 func_0002487C(MsvPlayer *self, s32 arg) {
     MsvItem *item = (MsvItem *)arg;

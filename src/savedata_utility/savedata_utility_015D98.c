@@ -5,15 +5,13 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-s32 func_00015D98(s32 a0, s32 a1) {
-    Class_000202C8 *self = (Class_000202C8 *) a0;
-    const char *page = (const char *) a1;
-    VStrArray *a = &self->unk20;
+s32 func_00015D98(Class_000202C8 *obj, const char *page) {
+    VStrArray *a = &obj->unk20;
     s32 root;
 
     if (__builtin_expect(a->count != 0, 0)) {
-        VStr *top = self->unk20.data + a->count;
-        self->unk4->PageClose(top[-1].buf);
+        VStr *top = obj->unk20.data + a->count;
+        obj->unk4->PageClose(top[-1].buf);
         func_00016058((SuStateObj *)(a));
     }
 
@@ -22,20 +20,20 @@ s32 func_00015D98(s32 a0, s32 a1) {
         ((VStr *) &s)->Assign(page);
         a->PushBack(*(VStr *) &s);
     } else {
-        VStr *top = self->unk20.data + a->count;
+        VStr *top = obj->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
             SuMem_00000464 s;
             ((VStr *) &s)->Assign(page);
             a->PushBack(*(VStr *) &s);
         }
     }
-    self->unk4->PageOpen(page, 0, 0);
-    root = self->unk4->PageRoot(page);
+    obj->unk4->PageOpen(page, 0, 0);
+    root = obj->unk4->PageRoot(page);
     if (__builtin_expect(root != 0, 1)) {
-        self->unk1C = root;
-        self->unk4->PageActivate(page);
+        obj->unk1C = root;
+        obj->unk4->PageActivate(page);
     } else {
-        VStr *top = self->unk20.data + a->count;
+        VStr *top = obj->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
             func_00016058((SuStateObj *)(a));
         }

@@ -58,8 +58,7 @@ s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d) { if (c == 1) func_00028F68(a, d);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00027E9C(s32);
-extern "C" s32 func_00028C2C(s32 b0) {
-    char *a0 = (char *)b0;
+extern "C" s32 func_00028C2C(char *a0) {
     s32 r;
     ((CMutex *)(a0 + 0x48))->Lock();
     *(u8 *)(a0 + 0x50) = 1;

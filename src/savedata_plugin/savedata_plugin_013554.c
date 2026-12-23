@@ -37,9 +37,7 @@ struct IoStat13630 {
     u8 pad[0x50];
 };
 
-extern "C" s32 func_00013630(s32 a, s32 b, s32 unused2, s32 unused3) {
-    SuRdr *p = (SuRdr *)a;
-    void *buf = (void *)b;
+extern "C" s32 func_00013630(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
     char dir[0xE0];
     char path[0x100];
     IoStat13630 st;
@@ -349,8 +347,7 @@ s32 func_00013F38(SuRdr *p, const char *dir) {
     return n;
 }
 
-s32 func_00014040(void *self, const char *dir) {
-    SuRdr *p = (SuRdr *) self;
+s32 func_00014040(SuRdr *p, const char *dir) {
     char path[0x100];
     u8 de[0x160];
     s32 fd;
@@ -398,8 +395,7 @@ s32 func_000141A4(s32 a, s32 b) {
     return func_000141D4(D_000228C8, "_OWRITE_", a, b);
 }
 
-s32 func_000141D4(const char *dir, const char *tag, s32 a, s32 b) {
-    char *out = (char *) a;
+s32 func_000141D4(const char *dir, const char *tag, char *out, s32 b) {
     u32 t[2];
     char path[0xE0];
 
@@ -431,8 +427,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014284);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 func_000142E8(s32 arg0) {
-    const char *name = (const char *) arg0;
+s32 func_000142E8(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
@@ -525,8 +520,7 @@ s32 func_00014574(const char *a, const char *b) {
     return 0;
 }
 
-s32 func_000154C8(s32 arg0) {
-    const char *name = (const char *) arg0;
+s32 func_000154C8(const char *name) {
     if (name[0] == '.') {
         return 0;
     }
@@ -692,8 +686,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022908);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022914);
 
-s32 func_00014ABC(s32 arg0) {
-    const char *pDirName = (const char *) arg0;
+s32 func_00014ABC(const char *pDirName) {
     char path[0xE0];
 
     if (pDirName == NULL) {

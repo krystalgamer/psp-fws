@@ -450,7 +450,7 @@ extern "C" s32 func_00028528(char *a0, s32 *a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028528);
 #endif
 
-extern "C" void func_0002BF9C(void *, s32);
+extern "C" void func_0002BF9C(u8 *a0, s32);
 
 extern "C" s32 func_00028594(MsvPlayer *self, s32 arg) {
     MsvItem *item = (MsvItem *)arg;

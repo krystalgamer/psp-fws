@@ -51,10 +51,7 @@ struct DbgVtbl147F4 {
     s32 (*log)(const char *, ...);
 };
 
-extern "C" s32 func_000147F4(s32 a0, s32 a1, s32 a2, s32 outSize) {
-    const u8 *titleId = (const u8 *) a0;
-    const char *saveName = (const char *) a1;
-    char *outBuf = (char *) a2;
+extern "C" s32 func_000147F4(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
         return 0x80084002;
@@ -236,11 +233,10 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
 
 extern "C" {
 extern const char D_00020610[];
-s32 func_000150EC(void *arg0);
+s32 func_000150EC(struct SfoCtx14E0C *obj);
 }
 
-s32 func_0000A734(s32 a0) {
-    void *arg0 = (void *)a0;
+s32 func_0000A734(void *arg0) {
     char path[0x100];
     s32 ret;
     s32 fd;

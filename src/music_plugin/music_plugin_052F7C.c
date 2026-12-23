@@ -599,18 +599,17 @@ struct S_53C04 {
     P1C_53C04 *p1C;
 };
 
-extern "C" s32 func_00053C04(s32 self_raw, s32 arg1) {
-    S_53C04 *self = (S_53C04 *) self_raw;
-    if (self->p1C != 0 && ((s32 (*)(P8_53C04 *)) self->p8->vt[0x40 / 4])(self->p8) != 0) {
+extern "C" s32 func_00053C04(struct S_53C04 *obj, s32 arg1) {
+    if (obj->p1C != 0 && ((s32 (*)(P8_53C04 *)) obj->p8->vt[0x40 / 4])(obj->p8) != 0) {
         s32 mode;
-        if (((s32 (*)(P8_53C04 *)) self->p8->vt[0x40 / 4])(self->p8) == 1) {
+        if (((s32 (*)(P8_53C04 *)) obj->p8->vt[0x40 / 4])(obj->p8) == 1) {
             mode = 2;
-        } else if (((s32 (*)(P8_53C04 *)) self->p8->vt[0x40 / 4])(self->p8) > 0) {
+        } else if (((s32 (*)(P8_53C04 *)) obj->p8->vt[0x40 / 4])(obj->p8) > 0) {
             mode = 3;
         } else {
             mode = 4;
         }
-        ((void (*)(P1C_53C04 *, s32, s32)) self->p1C->vt[0x10 / 4])(self->p1C, arg1, mode);
+        ((void (*)(P1C_53C04 *, s32, s32)) obj->p1C->vt[0x10 / 4])(obj->p1C, arg1, mode);
     }
 }
 

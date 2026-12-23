@@ -17,8 +17,7 @@ struct Obj_171A8 {
 extern "C" s32 func_00017CA0(void);
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2);
 
-extern "C" s32 func_000171A8(s32 arg0, s32 arg1_raw, s32 arg2_raw) {
-    Obj_171A8 *arg1 = (Obj_171A8 *) arg1_raw;
+extern "C" s32 func_000171A8(s32 arg0, struct Obj_171A8 *arg1, s32 arg2_raw) {
     u8 arg2 = (u8) arg2_raw;
     if (arg1 == 0) {
         return 0x80070057;
@@ -110,16 +109,15 @@ extern "C" s32 func_00017304(S_174E0 *self, s32 limit, u8 flag) {
     return total;
 }
 
-extern "C" s32 func_0001744C(s32 ret_raw, s32 self_raw, s32 key) {
+extern "C" s32 func_0001744C(s32 ret_raw, struct List1744C *obj, s32 key) {
     Iter1744C *ret = (Iter1744C *) ret_raw;
-    List1744C *self = (List1744C *) self_raw;
-    if (func_000172D0((u8 *) self, key) == 0) {
+    if (func_000172D0((u8 *) obj, key) == 0) {
         ret->p = 0;
         return ret_raw;
     }
-    Iter1744C it = self->end();
+    Iter1744C it = obj->end();
     for (;;) {
-        if (it-- == self->begin()) {
+        if (it-- == obj->begin()) {
             break;
         }
         if (*it == key) {

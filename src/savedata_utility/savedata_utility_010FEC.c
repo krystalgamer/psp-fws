@@ -209,9 +209,7 @@ struct Ctx_11CB0 {
     void *f2C;
 };
 
-void func_00011CB0(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_) {
-    u8 *w = (u8 *)w_;
-    Ctx_11CB0 *ctx = (Ctx_11CB0 *)ctx_;
+void func_00011CB0(u8 *w, paf::PhTimer *, int, struct Ctx_11CB0 *ctx) {
     St_11CB0 *st = ctx->st;
     Ent_11CB0 &e = st->arr.back();
     if (w != e.widget) return;
@@ -438,18 +436,17 @@ struct Vec20Full {
     s32 cap;
 };
 
-void func_000120E8(s32 a0, s32 n) {
-    Vec20Full *self = (Vec20Full *)a0;
-    if (self->data == NULL) {
-        self->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-        self->cap = n;
+void func_000120E8(struct Vec20Full *obj, s32 n) {
+    if (obj->data == NULL) {
+        obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
+        obj->cap = n;
         return;
     }
     Elem20 *p = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
     Elem20 *old;
     s32 i = 0;
-    if (i < self->count) {
-        old = self->data;
+    if (i < obj->count) {
+        old = obj->data;
         do {
             Elem20 *dst = &p[i];
             const Elem20 &src = old[i];
@@ -457,16 +454,16 @@ void func_000120E8(s32 a0, s32 n) {
                 *dst = src;
             }
             i++;
-        } while (i < self->count);
+        } while (i < obj->count);
     } else {
-        old = self->data;
+        old = obj->data;
     }
-    for (s32 j = 0; j < self->count; j++) {
+    for (s32 j = 0; j < obj->count; j++) {
         old[j].~Elem20();
     }
     sce_paf_private_free2(old);
-    self->data = p;
-    self->cap = n;
+    obj->data = p;
+    obj->cap = n;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000120E8);
@@ -633,8 +630,7 @@ struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
 struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
 struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
-void func_0000AB4C(s32 a, void *pp, s32 b, s32 flag) {
-    SuAB4C *p = (SuAB4C *) pp;
+void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
         SuAB4CVec *v = &p->vec;
         if (flag == 0) {

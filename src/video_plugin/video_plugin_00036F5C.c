@@ -76,21 +76,20 @@ struct Obj36F70 {
     volatile s32 fD8;
 };
 
-extern "C" void func_00036F70(s32 self_) {
-    Obj36F70 *self = (Obj36F70 *) self_;
-    while (self->f60 != 3) {
+extern "C" void func_00036F70(struct Obj36F70 *obj) {
+    while (obj->f60 != 3) {
         sceDisplayWaitVblankStart();
         if ((*(volatile s32 *)&D_0004638C) & 0x80) {
             (*(volatile s32 *)&D_0004638C) &= ~0x80;
         }
-        if (self->f50 != NULL) {
-            if (D_000459F8 >= self->f50->v8()) {
-                if (self->f88 != NULL) {
+        if (obj->f50 != NULL) {
+            if (D_000459F8 >= obj->f50->v8()) {
+                if (obj->f88 != NULL) {
                     s32 val;
-                    self->f4C->v5C();
-                    self->f4C->v28(self->f88->f18, self->f88->f1C, &val);
-                    self->f4C->v60();
-                    self->f50->v18(val);
+                    obj->f4C->v5C();
+                    obj->f4C->v28(obj->f88->f18, obj->f88->f1C, &val);
+                    obj->f4C->v60();
+                    obj->f50->v18(val);
                 }
                 D_00046398 = 0;
                 D_00046390 = 0;
@@ -99,30 +98,30 @@ extern "C" void func_00036F70(s32 self_) {
                 D_000459F8++;
             }
         }
-        if (self->fD0 != 0) {
-            self->fD0--;
+        if (obj->fD0 != 0) {
+            obj->fD0--;
             D_0004639C++;
         } else if (D_0004639C != 0) {
             D_0004639C = 0;
         }
-        if (self->f60 == 1) {
-            self->fD8++;
-            if (self->fD8 >= 9) {
-                self->fD8 = 0;
-                if (self->f80 != 0) {
-                    self->f80 = 0;
+        if (obj->f60 == 1) {
+            obj->fD8++;
+            if (obj->fD8 >= 9) {
+                obj->fD8 = 0;
+                if (obj->f80 != 0) {
+                    obj->f80 = 0;
                 }
             }
         }
-        if (self->f78 == 0 && self->f60 == 0) {
-            if (self->fC8 > 0) {
-                self->fC8--;
-                if (self->fC8 == 0) {
-                    func_000366F0((s32) self->f44);
+        if (obj->f78 == 0 && obj->f60 == 0) {
+            if (obj->fC8 > 0) {
+                obj->fC8--;
+                if (obj->fC8 == 0) {
+                    func_000366F0((s32) obj->f44);
                 }
             } else {
-                self->fD4 += 0xBBB;
-                if (self->fCC < self->fD4) {
+                obj->fD4 += 0xBBB;
+                if (obj->fCC < obj->fD4) {
                     if (D_000459F8 == 1) {
                         D_000463A0++;
                         if ((D_000463A0 & 3) == 0) {
@@ -140,10 +139,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00036F70);
 
 #if FW_VERSION == 100
 struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
-extern "C" s32 func_00037388(s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_00037468(s32, s32, s32, s32, s32);
-extern "C" void func_000371C8(s32 a0, s32 a1, s32 mode, s32 p) {
-    Args371C8 *a = (Args371C8 *)p;
+extern "C" s32 func_00037388(u8 *o, s32, s32, s32, s32, s32);
+extern "C" s32 func_00037468(u8 *o, s32, s32, s32, s32);
+extern "C" void func_000371C8(s32 a0, s32 a1, s32 mode, struct Args371C8 *a) {
     switch (mode) {
     case 0:
         func_00037388(a0, a->f0, a->f4, a->f8, a->fC, a->f10);
@@ -222,8 +220,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000372F0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00037388(s32 self, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) {
-    u8 *o = (u8 *)self;
+extern "C" s32 func_00037388(u8 *o, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) {
     u8 flag = fl;
     ((CMutex *)(o + 0x58))->Lock();
     *(s32 *)(o + 0x68) = a1;
@@ -252,8 +249,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037388);
 
 #if FW_VERSION == 100
 struct Obj37468 { u8 pad0[0x58]; CMutex mtx; };
-extern "C" s32 func_00037468(s32 self, s32 a1, s32 a2, s32 a3, s32 fl) {
-    u8 *o = (u8 *)self;
+extern "C" s32 func_00037468(u8 *o, s32 a1, s32 a2, s32 a3, s32 fl) {
     u8 flag = fl;
     if (flag) ((CMutex *)(o + 0x58))->Lock();
     *(volatile s32 *)(o + 0x70) = a1;

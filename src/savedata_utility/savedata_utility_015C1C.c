@@ -207,28 +207,27 @@ public:
     s32 unkA28;
 };
 extern "C" s32 func_0000C868(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
-s32 func_0000EBF4(void *o, s32 job) {
-    Class_0001FC80 *self = (Class_0001FC80 *) o;
+s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
     s32 r;
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000B978((SuStateObj *)(self), 4);
-    if (self->unk1C == 0) {
+    func_0000B978((SuStateObj *)(obj), 4);
+    if (obj->unk1C == 0) {
         return -1;
     }
-    r = ((SuJobWnd *) self->unk1C)->vC();
+    r = ((SuJobWnd *) obj->unk1C)->vC();
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_000159B8(self->unk1C) == 0, 0)) {
-        self->tex = 0;
+    if (__builtin_expect(func_000159B8(obj->unk1C) == 0, 0)) {
+        obj->tex = 0;
         return 0;
     }
-    if (func_0000C868((void *) self->owner, &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
-        self->tex = 0;
+    if (func_0000C868((void *) obj->owner, &obj->tex, ((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+        obj->tex = 0;
     }
-    func_0000E618((SdSaveParam *)(self->unk1C));
+    func_0000E618((SdSaveParam *)(obj->unk1C));
     return 0;
 }
 #elif FW_VERSION < 250

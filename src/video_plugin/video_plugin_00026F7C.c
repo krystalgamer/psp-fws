@@ -240,7 +240,7 @@ struct Item272D0 {
 extern "C" {
 s32 func_0002F3C8(void *, void *, u32, void *);
 void sceMpeg_988E9E12(s32, void *, void *);
-void func_0002BF9C(s32, s32);
+void func_0002BF9C(u8 *a0, s32);
 }
 
 extern "C" s32 func_000272D0(Obj26F90 *self_v, Node50_26F90 *req_v) {

@@ -475,8 +475,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002CB0);
 #if FW_VERSION == 100
 struct O2D { void **vt; };
 struct C2D { u8 pad0[8]; O2D *m8; u8 pad[0x43]; u8 m4F; u8 pad2[0x400]; s32 m450; };
-extern "C" void func_00002DE0(s32 a) {
-    C2D *t = (C2D *)a;
+extern "C" void func_00002DE0(struct C2D *t) {
     if (t->m8 != 0) {
         ((void (*)(void *))t->m8->vt[1])(t->m8);
         t->m8 = 0;
@@ -890,20 +889,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000038A4);
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_00003948(s32 self_) {
-    Obj464C *self = (Obj464C *)self_;
+extern "C" void func_00003948(struct Obj464C *obj) {
     s32 pos;
-    if (func_000030BC((MsvPlayerCtrl *) self, &pos) == 0) {
-        func_00003798(self);
+    if (func_000030BC((MsvPlayerCtrl *) obj, &pos) == 0) {
+        func_00003798(obj);
         return;
     }
-    if (self->p8 != 0) {
-        if (self->p8->vC(1, pos, 0, 0, self->param454) == 0) {
-            if (self->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0);
+    if (obj->p8 != 0) {
+        if (obj->p8->vC(1, pos, 0, 0, obj->param454) == 0) {
+            if (obj->p14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 0);
             }
-            self->state40 = 0xB;
-            func_00004858((MsvPlayerCtrl *) self);
+            obj->state40 = 0xB;
+            func_00004858((MsvPlayerCtrl *) obj);
         }
     }
 }
@@ -967,12 +965,11 @@ struct S3AB0 {
     B3AB0 f454;
 };
 extern "C" void func_00004858(MsvPlayerCtrl *);
-extern "C" void func_00003AB0(s32 self_i) {
-    S3AB0 *self = (S3AB0 *)self_i;
-    if (self->f8 == 0) return;
-    if (self->f8->vC(1, 0, 0, 0, self->f454) == 0) {
-        func_00004858((MsvPlayerCtrl *) self);
-        self->f40 = 0xA;
+extern "C" void func_00003AB0(struct S3AB0 *obj) {
+    if (obj->f8 == 0) return;
+    if (obj->f8->vC(1, 0, 0, 0, obj->f454) == 0) {
+        func_00004858((MsvPlayerCtrl *) obj);
+        obj->f40 = 0xA;
     }
 }
 #else
@@ -1012,36 +1009,34 @@ struct S3194 {
     u8 p48[5];
     u8 f4D;
 };
-extern "C" void func_00003194(s32 self_i) {
-    S3194 *self = (S3194 *)self_i;
-    if (self->f8 == 0) return;
-    if (self->f38 == 1 && self->f4D != 0) {
-        self->f44 = 1;
-        func_00003AB0((s32)self);
+extern "C" void func_00003194(struct S3194 *obj) {
+    if (obj->f8 == 0) return;
+    if (obj->f38 == 1 && obj->f4D != 0) {
+        obj->f44 = 1;
+        func_00003AB0((s32)obj);
         return;
     }
-    if ((*self->f8)->v2C(self->f8, 2, 1) == 0) {
-        if (self->f20 != 0 && self->f14 != 0) {
-            func_0001CDA0((struct Obj1CDA0 *)((s32)self->f14), 0);
+    if ((*obj->f8)->v2C(obj->f8, 2, 1) == 0) {
+        if (obj->f20 != 0 && obj->f14 != 0) {
+            func_0001CDA0((struct Obj1CDA0 *)((s32)obj->f14), 0);
         }
-        self->f40 = 1;
+        obj->f40 = 1;
     }
 }
 
-extern "C" void func_00003238(s32 self_) {
-    Obj464C *self = (Obj464C *)self_;
-    if (self->p8 == 0) return;
-    self->p8->vAC();
+extern "C" void func_00003238(struct Obj464C *obj) {
+    if (obj->p8 == 0) return;
+    obj->p8->vAC();
     s32 mode, speed;
-    if (self->p8->v80(&mode, &speed) == 0) {
-        self->w2C = (mode == 0) ? 2 : 0;
-        self->w30 = 0;
+    if (obj->p8->v80(&mode, &speed) == 0) {
+        obj->w2C = (mode == 0) ? 2 : 0;
+        obj->w30 = 0;
     }
-    if (self->p8->v74(0) == 0) {
-        if (self->p14 != 0) func_0001CDA0((struct Obj1CDA0 *)(self->p14), 2);
-        self->state40 = 2;
+    if (obj->p8->v74(0) == 0) {
+        if (obj->p14 != 0) func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 2);
+        obj->state40 = 2;
     }
-    self->p8->vB0();
+    obj->p8->vB0();
 }
 #endif
 
@@ -1117,25 +1112,24 @@ struct S_3EFC {
     u8 pad4C[0x450 - 0x4C];
     u32 w450;
 };
-s32 func_00003EFC(s32 self_i) {
-    S_3EFC *self = (S_3EFC *) self_i;
-    if (self->w8 != 0) {
-        self->w8->vAC();
+s32 func_00003EFC(struct S_3EFC *obj) {
+    if (obj->w8 != 0) {
+        obj->w8->vAC();
         u32 buf[4];
-        if (self->w8->vF8(buf) == 0) {
-            if (buf[3] >= self->w48 - 90000) {
-                self->w450 = (u32) -1;
+        if (obj->w8->vF8(buf) == 0) {
+            if (buf[3] >= obj->w48 - 90000) {
+                obj->w450 = (u32) -1;
             } else {
-                self->w450 = buf[3];
+                obj->w450 = buf[3];
             }
         }
-        if (self->w8->v70(0) == 0) {
-            if (self->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)((s32) self->p14), 1);
+        if (obj->w8->v70(0) == 0) {
+            if (obj->p14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)((s32) obj->p14), 1);
             }
-            self->w40 = 3;
+            obj->w40 = 3;
         }
-        self->w8->vB0();
+        obj->w8->vB0();
     }
 }
 #else
@@ -1285,22 +1279,21 @@ struct S_3684 {
     u8 b4D;
 };
 extern "C" void func_000044D4(Obj4208 *, s32);
-s32 func_00003684(s32 self_i) {
-    S_3684 *self = (S_3684 *) self_i;
-    if (self->w38 == 1 && self->b4D != 0) {
-        self->w44 = 7;
-        func_00003AB0((s32) self);
-    } else if (self->w8 != 0) {
-        self->w8->vAC();
+s32 func_00003684(struct S_3684 *obj) {
+    if (obj->w38 == 1 && obj->b4D != 0) {
+        obj->w44 = 7;
+        func_00003AB0((s32) obj);
+    } else if (obj->w8 != 0) {
+        obj->w8->vAC();
         s32 a, b;
-        if (self->w8->v80(&a, &b) == 0) {
+        if (obj->w8->v80(&a, &b) == 0) {
             if (a == 0) {
-                ((void (*)(void *, s32)) func_00003D44)(self, 0);
+                ((void (*)(void *, s32)) func_00003D44)(obj, 0);
             } else {
-                ((void (*)(void *)) func_000044D4)(self);
+                ((void (*)(void *)) func_000044D4)(obj);
             }
         }
-        self->w8->vB0();
+        obj->w8->vB0();
     }
 }
 #else
@@ -1408,15 +1401,14 @@ void func_00003928(void) {
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_0000464C(s32 self_) {
-    Obj464C *self = (Obj464C *)self_;
-    if (self->p8 != 0) {
-        if (self->p8->vC(1, 0, 0, 2, self->param454) == 0) {
-            if (self->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 9);
+extern "C" void func_0000464C(struct Obj464C *obj) {
+    if (obj->p8 != 0) {
+        if (obj->p8->vC(1, 0, 0, 2, obj->param454) == 0) {
+            if (obj->p14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 9);
             }
-            self->state40 = 4;
-            func_00004858((MsvPlayerCtrl *) self);
+            obj->state40 = 4;
+            func_00004858((MsvPlayerCtrl *) obj);
         }
     }
 }
@@ -1438,26 +1430,25 @@ extern "C" s32 func_00004720(s32 self_, s32 a1, s32 a2) {
     return r == 0;
 }
 
-extern "C" s32 func_0000480C(s32 self_, s32 a1_, s32 a2) {
-    Obj464C *self = (Obj464C *)self_;
+extern "C" s32 func_0000480C(struct Obj464C *obj, s32 a1_, s32 a2) {
     u32 a1 = (u32)a1_;
     s32 ret = 0;
-    if (self->p8 != 0) {
-        self->p8->vAC();
-        if (a1 >= self->w48) {
-            a1 = self->w48 - 3003;
+    if (obj->p8 != 0) {
+        obj->p8->vAC();
+        if (a1 >= obj->w48) {
+            a1 = obj->w48 - 3003;
         }
-        s32 r = self->p8->v5C(1, a1, 0, 2, self->param454);
+        s32 r = obj->p8->v5C(1, a1, 0, 2, obj->param454);
         if (r == 0) {
-            if (self->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0xC);
+            if (obj->p14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 0xC);
             }
-            self->w47C = a2;
-            self->state40 = 4;
-            func_00004858((MsvPlayerCtrl *) self);
+            obj->w47C = a2;
+            obj->state40 = 4;
+            func_00004858((MsvPlayerCtrl *) obj);
         }
         ret = (r == 0);
-        self->p8->vB0();
+        obj->p8->vB0();
     }
     return ret;
 }
@@ -1909,43 +1900,42 @@ extern const char D_000461FC[];
 extern const char D_000461E0[];
 extern "C" s32 func_0000D194(s32);
 
-extern "C" void func_000041B4(s32 self_) {
-    Obj464C *self = (Obj464C *)self_;
-    if (self->p10 == 0) return;
-    s32 mode = func_0000D194(self->p10);
+extern "C" void func_000041B4(struct Obj464C *obj) {
+    if (obj->p10 == 0) return;
+    s32 mode = func_0000D194(obj->p10);
     s32 str;
     switch (mode) {
         case 0:
-            str = scePaf_BB3CBD19(self->p4, (s32)D_000617B4, -1);
-            self->w3C = 0;
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000617B4, -1);
+            obj->w3C = 0;
             break;
         case 1:
-            str = scePaf_BB3CBD19(self->p4, (s32)D_000617D0, -1);
-            self->w3C = mode;
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000617D0, -1);
+            obj->w3C = mode;
             break;
         case 2:
-            str = scePaf_BB3CBD19(self->p4, (s32)D_000461FC, -1);
-            self->w3C = mode;
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000461FC, -1);
+            obj->w3C = mode;
             break;
         case 3:
-            str = scePaf_BB3CBD19(self->p4, (s32)D_000461E0, -1);
-            self->w3C = mode;
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000461E0, -1);
+            obj->w3C = mode;
             break;
         default:
-            self->w3C = 0;
+            obj->w3C = 0;
             str = 0;
             break;
     }
-    if ((self->p14 != 0) & (str != 0)) {
-        ((void (*)(s32, s32, s32))func_0001C8A4)(self->p14, 5, str);
+    if ((obj->p14 != 0) & (str != 0)) {
+        ((void (*)(s32, s32, s32))func_0001C8A4)(obj->p14, 5, str);
     }
-    if (self->p8 != 0) {
-        self->p8->vAC();
+    if (obj->p8 != 0) {
+        obj->p8->vAC();
         Status41B4 st;
-        if (self->p8->vF8(&st) == 0 && st.w0 == 1) {
-            self->p8->v5C(1, st.wC, 0, 2, self->param454);
+        if (obj->p8->vF8(&st) == 0 && st.w0 == 1) {
+            obj->p8->v5C(1, st.wC, 0, 2, obj->param454);
         }
-        self->p8->vB0();
+        obj->p8->vB0();
     }
 }
 #endif

@@ -17,11 +17,8 @@ struct Obj3A47C {
     s32 unk180;
 };
 
-extern "C" s32 func_0003A47C(s32 a0_, s32 a1_, s32 a2_, s32 a3, s32 a4, s32 a5_) {
-    Obj3A47C *a0 = (Obj3A47C *)a0_;
+extern "C" s32 func_0003A47C(struct Obj3A47C *a0, s32 a1_, s32 *a2, s32 a3, s32 a4, s32 *a5) {
     u32 a1 = (u32)a1_;
-    s32 *a2 = (s32 *)a2_;
-    s32 *a5 = (s32 *)a5_;
     if (a3 == 0 && a1 == 0) {
         return 0x2005;
     }
@@ -56,10 +53,8 @@ struct Obj3A540 {
     s32 unk178;
 };
 
-extern "C" s32 func_0003A540(s32 a0_, s32 a1_, s32 a2, s32 a3_, s32 a4) {
-    Obj3A540 *a0 = (Obj3A540 *)a0_;
+extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
     u32 a1 = (u32)a1_;
-    s32 *a3 = (s32 *)a3_;
     if (a1 == 0) {
         return 0x2009;
     }
@@ -91,10 +86,8 @@ struct Sub3A5D8 {
     s32 unk20;
 };
 
-extern "C" s32 func_0003A5D8(s32 a0_, s32 a1_, s32 a2, s32 a3_) {
-    Obj3A47C *a0 = (Obj3A47C *)a0_;
+extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5D8 *a3) {
     u32 a1 = (u32)a1_;
-    Sub3A5D8 *a3 = (Sub3A5D8 *)a3_;
     if (a1 == 0) {
         return 0x2009;
     }
@@ -313,9 +306,7 @@ struct S_3AC0C {
 };
 extern "C" void func_0002BB0C(void *);
 
-extern "C" s32 func_0003AC0C(s32 arg0_raw, s32 arg1_raw) {
-    S_3AC0C *arg0 = (S_3AC0C *) arg0_raw;
-    u32 *arg1 = (u32 *) arg1_raw;
+extern "C" s32 func_0003AC0C(struct S_3AC0C *arg0, u32 *arg1) {
     if (arg0->p4->w14 == 0) {
         return 2;
     }
@@ -347,9 +338,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AC0C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003AD1C(s32 arg0_raw, s32 mode, s32 arg2_raw) {
-    S_3AC0C *arg0 = (S_3AC0C *) arg0_raw;
-    u32 *arg2 = (u32 *) arg2_raw;
+extern "C" s32 func_0003AD1C(struct S_3AC0C *arg0, s32 mode, u32 *arg2) {
     if (arg0->p4->w14 == 0) {
         return 2;
     }

@@ -5,8 +5,7 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00018924(void *w, const char *key, void **out, s32 *size) {
-    SuSfoWrap *obj = (SuSfoWrap *)w;
+extern "C" s32 func_00018924(struct SuSfoWrap *obj, const char *key, void **out, s32 *size) {
     void *entry;
     const char *name;
     u32 max;

@@ -913,7 +913,7 @@ namespace vsh {
 void BusyIcon_Inc();
 }
 extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
-extern "C" s32 func_00000ED0(s32 a0_, s32 a1);
+extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1);
 extern "C" void func_00000F54(s32 a, void *self, s32 job, s32 flag);
 void func_00000B18(void *o, s32 err) {
     SuPageCtx *obj = (SuPageCtx *)o;
@@ -1040,8 +1040,7 @@ struct Obj0ED0 {
     s32 unk28;
 };
 
-extern "C" s32 func_00000ED0(s32 a0_, s32 a1) {
-    Obj0ED0 *a0 = (Obj0ED0 *)a0_;
+extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1) {
     if (a0 == 0) {
         return -1;
     }
@@ -1151,7 +1150,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
 
 #if FW_VERSION == 100
 extern "C" void func_000040D0(void *);
-extern "C" void func_0000FE74(void *, paf::PhWidget *);
+extern "C" void func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1);
 extern "C" void func_0000FC10(void *, paf::PhWidget *);
 extern "C" void func_000022C8(s32);
 
@@ -1665,36 +1664,35 @@ s32 func_00003C08(void *, u32);
 void func_00002EB0(void *, u32);
 }
 
-extern "C" void func_00001F34(void *self_v, u32 *errp) {
-    Sd1F34 *self = (Sd1F34 *)self_v;
-    if (self == 0) return;
-    Sd1F34Page *page = self->f1C->GetCurPage();
+extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
+    if (obj == 0) return;
+    Sd1F34Page *page = obj->f1C->GetCurPage();
     if (page == 0) return;
     const char *name = page->name;
     if (name == 0) return;
     u32 err = *errp;
     if (err == 0x80101003) {
-        self->f20->f4 = -1;
+        obj->f20->f4 = -1;
     }
     if (sce_paf_private_strncmp(name, "page_listdata", 0xE) == 0) {
-        if (func_0001125C((SuOptionMenu *)(self->f1C)) == 0) {
+        if (func_0001125C((SuOptionMenu *)(obj->f1C)) == 0) {
             goto L_0b18;
         }
-        func_0000283C(self, err);
+        func_0000283C(obj, err);
     L_0b18:
-        func_00000B18(self, (s32)err);
+        func_00000B18(obj, (s32)err);
     } else if (sce_paf_private_strncmp(name, "page_context_menu", 0x12) == 0) {
-        func_0000283C(self, err);
-        func_00000B18(self, (s32)err);
+        func_0000283C(obj, err);
+        func_00000B18(obj, (s32)err);
     } else if (sce_paf_private_strncmp(name, "page_operate", 0xD) == 0) {
-        if (func_00003C08(self, err) != 0) {
-            func_0000283C(self, err);
-            func_00000B18(self, (s32)err);
+        if (func_00003C08(obj, err) != 0) {
+            func_0000283C(obj, err);
+            func_00000B18(obj, (s32)err);
         }
     } else if (sce_paf_private_strncmp(name, "page_info", 0xA) == 0) {
-        func_00002EB0(self, err);
-        func_0000283C(self, err);
-        func_00000B18(self, (s32)err);
+        func_00002EB0(obj, err);
+        func_0000283C(obj, err);
+        func_00000B18(obj, (s32)err);
     }
 }
 #else
@@ -2388,9 +2386,8 @@ template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005A64);
 
-extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
+extern "C" M2C_UNK func_00005ADC(void *a0, Mp_00005B94 *p) {
     paf::MiconRCPtr<Mp_00005B94> *self = (paf::MiconRCPtr<Mp_00005B94> *)a0;
-    Mp_00005B94 *p = (Mp_00005B94 *)a1;
     if (self->ptr != p) {
         if (self->ptr != 0) {
             self->ptr->Release();
@@ -2401,9 +2398,8 @@ extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
     return self;
 }
 
-extern "C" M2C_UNK func_00005B38(void *a0, M2C_UNK a1) {
+extern "C" M2C_UNK func_00005B38(void *a0, Mp_00005BC4 *p) {
     paf::MiconRCPtr<Mp_00005BC4> *self = (paf::MiconRCPtr<Mp_00005BC4> *)a0;
-    Mp_00005BC4 *p = (Mp_00005BC4 *)a1;
     if (self->ptr != p) {
         if (self->ptr != 0) {
             self->ptr->Release();

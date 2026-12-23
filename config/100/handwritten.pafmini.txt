@@ -10,3 +10,8 @@ sce_paf_private_setjmp  # handwritten setjmp (.S): saves $16-$31, $f0-$f31, cfc1
 func_000C1EE0  # handwritten setjmp helper (.S): non-ABI reg $24 base, stores $8-$15
 sce_paf_private_longjmp  # handwritten longjmp (.S): restores $16-$31, $f0-$f31, ctc1 $8, $31, uses $1
 func_000C204C  # handwritten longjmp helper (.S): non-ABI reg $24 base, loads $8-$15
+func_000C2074  # handwritten memcpy32 (.S) right after longjmp: live $v0 return across loops, unfilled nop delay slots on blez/beqz/bne/beq
+func_000C20F0  # handwritten memset32 (.S) right after longjmp: live $v0 return across loops, unfilled nop delay slots on blez/beqz/bne/beq
+func_000CCB10  # handwritten SHA-1 wrapper (.S): non-GCC prologue ($ra at 0($sp)), passes live-in/live-out state in $16-$20 across jal func_000CCB88
+func_000CCB88  # handwritten SHA-1 block core (.S): non-ABI live-in/live-out state in $16-$20, no prologue, .align 4 nop padding between rounds
+func_000CCCF0  # handwritten SHA-1 hash (.S): passes state in $16-$20 across jal func_000CCB88, wsbw, .align 4 nop padding, unfilled branch delay slots

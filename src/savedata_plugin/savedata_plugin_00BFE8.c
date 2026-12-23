@@ -248,8 +248,7 @@ void func_0000EDB8(Vec12 *arg0, const SuCb12 * e) {
 }
 
 #if FW_VERSION == 100
-s32 func_0000EE4C(s32 a0, s32 n) {
-    Vec12 *a = (Vec12 *) a0;
+s32 func_0000EE4C(Vec12 *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
         ((SuVec *)a)->capacity = n;
@@ -311,8 +310,7 @@ struct Vec12Ptr {
     s32 count;
     s32 capacity;
 };
-void func_0000C760(s32 a0, s32 n) {
-    Vec12Ptr *a = (Vec12Ptr *) a0;
+void func_0000C760(struct Vec12Ptr *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
         a->capacity = n;

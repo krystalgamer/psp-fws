@@ -350,3 +350,4 @@ func_000763DC = _ZN14Class_000D8678C1EPN3paf8PhWidgetEPNS0_8PhAppearE;
 _ZTVN3paf7PhMiconE = 0x00105A90;
 func_0006158C = _ZN3paf7PhMiconC2EPNS_8PhWidgetEPNS_8PhAppearE;
 func_0005558C = _ZN15PhSRender_5558C5SetupEv;
+scePaf_891B7F7F = _ZN3paf5Image14ClearEdgeAlphaEv;
