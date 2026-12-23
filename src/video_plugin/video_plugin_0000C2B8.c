@@ -2632,7 +2632,7 @@ extern "C" s32 func_0000FC58(struct S0FC58 *obj) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000FC58);
 #endif
 
-u8 func_0000FD18(void) { u8 r = 0; if (D_00045A80 != 0) { r = D_00045A80->unk10; } return r; }
+u8 func_0000FD18(void) { u8 r = 0; if (D_00045A80 != 0) { r = D_00045A80->opened; } return r; }
 
 s32 func_0000FD34(void) {
     s32 var_v0;
@@ -2907,7 +2907,7 @@ extern "C" void func_00010160(paf::PhWidget *, paf::PhEvent *, void *);
 
 extern "C" void func_000103C8(paf::View *view, void *name) {
     if (D_00045A94 == 0) {
-        PageCtl *o = (PageCtl *)D_00045A80;
+        PageCtl *o = D_00045A80;
         if (o != 0) {
             if (!o->opened) {
                 if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
@@ -2986,7 +2986,7 @@ extern "C" s32 func_00010608(paf::View *view) {
         view->unk1D4 = (void *)func_000103C8;
         view->pageActivated = (void (*)(paf::View *, void *))func_00010550;
         view->pageClosed = (void (*)(paf::View *, void *))func_000105D0;
-        D_00045A80 = (void *)func_0000FE78((s32) view);
+        D_00045A80 = (PageCtl *)func_0000FE78((s32) view);
         s32 v;
         {
             paf::View::Argument a = view->GetArg("video_player");
@@ -3030,7 +3030,7 @@ extern "C" void func_00010768(void) {
         operator delete((void *)p);
         D_00045A8C = 0;
     }
-    VX107 *v = (VX107 *)D_00045A80;
+    PageCtl *v = D_00045A80;
     if (__builtin_expect(v != 0, 0)) {
         delete v;
         D_00045A80 = 0;
@@ -3361,7 +3361,7 @@ struct MsgBox11AB4;
 extern "C" void func_00011AB4(MsgBox11AB4 *o, const u16 *text, u8 flag, s32 unused);
 
 extern "C" void func_00011350(void) {
-    PageCtl *o = (PageCtl *)D_00045AA8;
+    PageCtl *o = D_00045AA8;
     if (o != 0) {
         if (!o->opened) {
             if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
@@ -3380,7 +3380,7 @@ extern "C" void func_00011350(void) {
 extern "C" void func_000349AC(s32);
 
 extern "C" void func_00011418(void) {
-    PageCtl *o = (PageCtl *)D_00045AB4;
+    PageCtl *o = D_00045AB4;
     if (o != 0) {
         if (!o->opened) {
             if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
@@ -3393,7 +3393,7 @@ extern "C" void func_00011418(void) {
                 if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
             }
         }
-        func_000349AC(D_00045AB4);
+        func_000349AC((s32)D_00045AB4);
     }
 }
 
@@ -3412,11 +3412,10 @@ void func_00011524(void) {
 }
 
 extern "C" void func_00011558(s32 a0) {
-    s32 *o = (s32 *)D_00045AB8;
+    PageCtl *o = D_00045AB8;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = a0;
+        o->v2();
     }
 }
 
@@ -3424,7 +3423,7 @@ void func_0001159C(s32 a0, u8 a1, s32 a2) {
     s32 r = (s32)D_00045AAC;
     if (r != 0) {
         func_00011B78((Q11B78 *)r);
-        PageCtl *o = (PageCtl *)D_00045AAC;
+        PageCtl *o = D_00045AAC;
         if (!o->opened) {
             if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
             o->opened = 1;
@@ -3448,11 +3447,10 @@ void func_000116B4(void) {
 }
 
 extern "C" void func_000116E8(s32 a0) {
-    s32 *o = (s32 *)D_00045AAC;
+    PageCtl *o = D_00045AAC;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = a0;
+        o->v2();
     }
 }
 
@@ -3460,7 +3458,7 @@ void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00045AAC == 0) {
 
     } else {
-        ((void (*)(s32, s32, s32, s32))func_00011BDC)(D_00045AAC, arg0, arg1, arg2);
+        ((void (*)(void *, s32, s32, s32))func_00011BDC)(D_00045AAC, arg0, arg1, arg2);
     }
 }
 
@@ -3470,7 +3468,7 @@ s32 func_00011774(s32 a0, s32 a1, s32 a2) {
     s32 r = (s32)D_00045AB0;
     if (r != 0) {
         func_000350A0((u8 *)r);
-        PageCtl *o = (PageCtl *)D_00045AB0;
+        PageCtl *o = D_00045AB0;
         if (!o->opened) {
             if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
             o->opened = 1;
@@ -3490,11 +3488,10 @@ s32 func_00011774(s32 a0, s32 a1, s32 a2) {
 s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = D_00045AB0->unk28; } return r; }
 
 extern "C" void func_000118A8(s32 a0) {
-    s32 *o = (s32 *)D_00045AB0;
+    PageCtl *o = D_00045AB0;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = a0;
+        o->v2();
     }
 }
 
@@ -3656,7 +3653,7 @@ void func_00011BDC(s32 arg0) {
 
 extern "C" void func_00011C0C(s32 a0, s32 *a1) {
     if (a1[7] == 2) {
-        s32 o = D_00045AAC;
+        s32 o = (s32)D_00045AAC;
         if (o != 0) {
             void (*cb)(void) = *(void (**)(void))(o + 0x2C);
             func_000116B4();
@@ -3678,7 +3675,7 @@ s32 func_00011C64(VideoStateObj *arg0) {
 }
 
 extern "C" void func_00011CA8(void) {
-    PageCtl *o = (PageCtl *)D_00045AA4;
+    PageCtl *o = D_00045AA4;
     if (o != 0) {
         if (!o->opened) {
             if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
@@ -3702,11 +3699,10 @@ void func_00011D70(void) {
 }
 
 extern "C" void func_00011DA4(s32 a0) {
-    s32 *o = (s32 *)D_00045AA4;
+    PageCtl *o = D_00045AA4;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = a0;
+        o->v2();
     }
 }
 
@@ -4036,12 +4032,12 @@ extern "C" void func_00000234(void);
 extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32);
 
 extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
-    G45B04_123E4 *g = (G45B04_123E4 *) D_00045B04;
+    VideoOsdCtrl *g = D_00045B04;
     if (g == 0) {
         return;
     }
-    s32 player = g->f24;
-    if (player == 0 || g->f28 == 0) {
+    s32 player = (s32) g->player;
+    if (player == 0 || g->unk28 == 0) {
         return;
     }
     func_000116B4();
@@ -4059,15 +4055,15 @@ extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
         break;
     case 1:
         func_00011524();
-        func_0001865C(((G45B04_123E4 *) D_00045B04)->f28);
+        func_0001865C(D_00045B04->unk28);
         break;
     case 2:
         func_00011524();
-        func_000185D0(((G45B04_123E4 *) D_00045B04)->f28);
+        func_000185D0(D_00045B04->unk28);
         break;
     case 3:
         func_00011524();
-        func_0001874C(((G45B04_123E4 *) D_00045B04)->f28);
+        func_0001874C(D_00045B04->unk28);
         break;
     case 4:
         func_00011524();
@@ -4176,23 +4172,23 @@ extern "C" void func_000126E4(void *arg0, Evt126E4 *evt) {
     if ((*(u32 *) ((u8 *) evt + 8) >> 8) & 0x80) {
         return;
     }
-    Obj45B04_126E4 *g = (Obj45B04_126E4 *) D_00045B04;
-    if (g == 0 || g->f24 == 0 || g->f38 != 0) {
+    VideoOsdCtrl *g = D_00045B04;
+    if (g == 0 || g->player == 0 || g->unk38 != 0) {
         return;
     }
-    if (g->f2C != 0 && func_00010E4C((KO10E4C *) g->f2C, (paf::PhEvent *) evt) != 0) {
-        Obj45B04_126E4 *g2 = (Obj45B04_126E4 *) D_00045B04;
-        if ((g2->f2C->f4 & 5) != 0 && g2->f20 != 0) {
-            g2->f20->SetEventIgnore(0x90, 0.0f, true);
+    if (g->unk2C != 0 && func_00010E4C((KO10E4C *) g->unk2C, (paf::PhEvent *) evt) != 0) {
+        VideoOsdCtrl *g2 = D_00045B04;
+        if ((((Sub2C_126E4 *) g2->unk2C)->f4 & 5) != 0 && g2->dispRect != 0) {
+            ((paf::PhDispatcher *) g2->dispRect)->SetEventIgnore(0x90, 0.0f, true);
         }
         return;
     }
-    s32 player = ((Obj45B04_126E4 *) D_00045B04)->f24;
+    s32 player = (s32) D_00045B04->player;
     func_000116B4();
     switch (evt->key) {
     case 27:
     case 28:
-        if (((Obj45B04_126E4 *) D_00045B04)->f10 != 0) {
+        if (D_00045B04->unk10 != 0) {
             func_00011D70();
         }
         break;
@@ -4302,9 +4298,9 @@ extern "C" void func_00012A00(void *a0, Ev12A00 *ev, Obj12A00 *self) {
             }
             func_0000D4C8(m24);
         }
-        G45B04 *g = (G45B04 *)D_00045B04;
+        VideoOsdCtrl *g = D_00045B04;
         self->m35 = 0;
-        g->m38 &= ~2;
+        g->unk38 &= ~2;
     } else if (code == 11) {
         if (func_0000D48C(m24) == 0) {
             s32 t = func_0000E84C(m24);
@@ -4403,12 +4399,12 @@ void func_00012D1C(s32 view) {
         }
     }
     ((paf::View *) D_00045AA0)->SetEventHandler(D_00045704);
-    D_00045AA4 = func_00011DE8(D_00045AA0);
-    D_00045AA8 = func_00034170(D_00045AA0);
-    D_00045AAC = func_000118EC(D_00045AA0);
-    D_00045AB0 = (void *) func_00034D98(D_00045AA0);
-    D_00045AB4 = func_00034610(D_00045AA0);
-    D_00045AB8 = func_0000A424(D_00045AA0);
+    D_00045AA4 = (PageCtl *) func_00011DE8(D_00045AA0);
+    D_00045AA8 = (PageCtl *) func_00034170(D_00045AA0);
+    D_00045AAC = (PageCtl *) func_000118EC(D_00045AA0);
+    D_00045AB0 = (PageCtl *) func_00034D98(D_00045AA0);
+    D_00045AB4 = (PageCtl *) func_00034610(D_00045AA0);
+    D_00045AB8 = (PageCtl *) func_0000A424(D_00045AA0);
     D_00045ABC = func_00034BB8(D_00045AA0);
     func_000168BC(D_00045AA0);
 }
@@ -4425,28 +4421,28 @@ extern "C" void func_00012E14(void) {
     if (D_00045AB8 != 0) {
         func_00005884((void *)D_00045AB8);
         if (D_00045AB8 != 0) {
-            delete (DelObj12E14 *)D_00045AB8;
+            delete D_00045AB8;
         }
         D_00045AB8 = 0;
     }
     if (D_00045AB4 != 0) {
-        delete (DelObj12E14 *)D_00045AB4;
+        delete D_00045AB4;
         D_00045AB4 = 0;
     }
     if (D_00045AB0 != 0) {
-        delete (DelObj12E14 *)D_00045AB0;
+        delete D_00045AB0;
         D_00045AB0 = 0;
     }
     if (D_00045AAC != 0) {
-        delete (DelObj12E14 *)D_00045AAC;
+        delete D_00045AAC;
         D_00045AAC = 0;
     }
     if (D_00045AA8 != 0) {
-        delete (DelObj12E14 *)D_00045AA8;
+        delete D_00045AA8;
         D_00045AA8 = 0;
     }
     if (D_00045AA4 != 0) {
-        delete (DelObj12E14 *)D_00045AA4;
+        delete D_00045AA4;
         D_00045AA4 = 0;
     }
     D_00045AA0 = 0;
@@ -4826,7 +4822,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000144B8);
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014684);
 
 struct PageCtl94 : PageCtl {
-    u8 p24[0x94 - 0x24];
+    u8 p2C[0x94 - 0x2C];
     u8 b94;
 };
 extern "C" void func_00014A1C(struct Obj14A1C *);
