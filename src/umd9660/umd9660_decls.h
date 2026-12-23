@@ -376,7 +376,7 @@ s32 func_00002C08();
 s32 func_00002CE4();
 s32 func_00002F24(void *buf, SceUmdLbnParam *param);
 s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode);
-s32 func_00003120(SceUmdLbnParam *param, void *buf, s32 mode);
+s32 func_00003120(SceUmdLbnParam *param, u8 *buf, s32 mode);
 s32 func_00003370(SceUmd9660Drive *drive, SceUmd9660MediaInfo *info, u32 size);
 s32 func_000036C4();
 s32 func_000036D0(s32 arg0);

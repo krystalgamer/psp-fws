@@ -969,7 +969,40 @@ s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003120);
+s32 func_00003120(SceUmdLbnParam *param, u8 *buf, s32 mode) {
+    u32 off;
+
+    if (param == NULL || buf == NULL || mode >= 8) {
+        return 0x80010016;
+    }
+    switch (mode) {
+    case 3:
+        if (param->byteSizeFirst > 4) {
+            off = param->byteSizeFirst & 3;
+            memmove(buf + param->byteSizeFirst, buf + (param->byteSizeFirst - off), param->byteSizeMiddle);
+        } else if (param->byteSizeFirst < 4) {
+            memmove(buf + param->byteSizeFirst, buf, param->byteSizeMiddle);
+        }
+        sceKernelDcacheWritebackRange(buf + param->byteSizeFirst, param->byteSizeMiddle);
+        memcpy(buf, D_00008300 - param->byteSizeFirst, param->byteSizeFirst);
+        sceKernelDcacheWritebackRange(buf, param->byteSizeFirst);
+        break;
+    case 7:
+        off = 0x800 - param->byteSizeFirst;
+        if (param->byteSizeFirst > 4) {
+            memmove(buf + param->byteSizeFirst, buf + (param->byteSizeFirst - (param->byteSizeFirst & 3)), param->byteSizeMiddle);
+        } else if (param->byteSizeFirst < 4) {
+            memmove(buf + param->byteSizeFirst, buf, param->byteSizeMiddle);
+        }
+        sceKernelDcacheWritebackRange(buf + param->byteSizeFirst, param->byteSizeMiddle);
+        memcpy(buf, D_00007B00 + off, param->byteSizeFirst);
+        sceKernelDcacheWritebackRange(buf, param->byteSizeFirst);
+        memcpy(buf + (param->byteSizeFirst + param->byteSizeMiddle), D_00007300, param->byteSizeLast);
+        sceKernelDcacheWritebackRange(buf + (param->byteSizeFirst + param->byteSizeMiddle), param->byteSizeLast);
+        break;
+    }
+    return 0;
+}
 
 s32 sceUmd9660InvalidateDeviceName(const char *name) {
     const char *p = name;
