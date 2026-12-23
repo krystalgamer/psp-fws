@@ -158,9 +158,11 @@ struct Obj_FE58 {
     u8 pad04[0x1C];
     Entry_FE58 *items;
     s32 count;
+    s32 Find(const CStr_FE58 &name);
 };
 
-extern "C" s32 func_0000FE58(Obj_FE58 *self, const CStr_FE58 &name) {
+s32 Obj_FE58::Find(const CStr_FE58 &name) {
+    Obj_FE58 *self = this;
     s32 n = self->count;
     for (s32 i = 0; i < n; i++) {
         if (self->items[i].s.IsEq(name)) {

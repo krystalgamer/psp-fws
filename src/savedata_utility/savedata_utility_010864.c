@@ -613,8 +613,9 @@ s32 func_00011CA4(SuSfoWrap *obj, u8 *buf) {
 }
 
 #if FW_VERSION == 100
-struct Obj11DB0 { u32 m00, m04; s32 m08; };
-extern "C" s32 func_00011DB0(Obj11DB0 *self, u32 idx, void *buf, s32 size) {
+struct Obj11DB0 { u32 m00, m04; s32 m08; s32 Read(u32 idx, void *buf, s32 size); };
+s32 Obj11DB0::Read(u32 idx, void *buf, s32 size) {
+    Obj11DB0 *self = this;
     s32 r;
     s32 key, a, b, len;
     if (__builtin_expect(idx >= 4, 0)) return 0x8008400D;
