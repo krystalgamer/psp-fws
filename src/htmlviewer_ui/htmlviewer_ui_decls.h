@@ -907,7 +907,8 @@ struct Unk_func_0002BAAC_temp_v0 {
 
 struct Unk_func_0002C39C_0 {
     s32 unk0;
-    u8 pad4[0x120];
+    u8 pad4[0x11C];
+    s32 unk120;
     s32 unk124;
     s32 unk128;
     s32 unk12C;
@@ -1050,19 +1051,36 @@ struct Unk_func_000334F0_temp_s1 {
 };
 
 struct Unk_func_00033C54_0 {
-    u8 pad0[0xF0];
+    u8 pad0[0xE0];
+    s32 unkE0;
+    u8 padE4[0xC];
     s32 unkF0;
 };
 
 struct Unk_func_00033C70_0 {
-    u8 pad0[0xF4];
+    u8 pad0[0xE4];
+    s32 unkE4;
+    u8 padE8[0xC];
     s32 unkF4;
 };
 
 struct Unk_func_00033C8C_0 {
-    u8 pad0[0xFC];
+    u8 pad0[0xEC];
+    s32 unkEC;
+    u8 padF0[0xC];
     s32 unkFC;
 };
+
+typedef struct HvUiInit11390 {
+    s16 unk0;
+    s16 unk2;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} HvUiInit11390;
 
 struct Unk_func_00033CA8_temp_v0 {
     s32 unk0;
@@ -1686,6 +1704,13 @@ struct Unk_ret_sceHVSlim_Library_896E55F6 {
     s32 unk284;
 };
 typedef struct Unk_ret_sceHVSlim_Library_896E55F6 HvUiWidget;
+
+typedef struct HvUiCtx302AC {
+    u8 pad0[0x34];
+    HvUiWidget *unk34;
+    u8 pad38[8];
+    s32 unk40;
+} HvUiCtx302AC;
 typedef struct HvUiRect {
     s16 unk0;
     s16 unk2;
@@ -2023,7 +2048,7 @@ void func_000066C0(struct Unk_func_000066C0_0 *arg0);
 void func_00007F3C(s32 arg0, s32 *arg1);
 s32 func_000083D8(s32, s32, s32, s32, s32);
 s32 func_000084BC(s32, s32);
-s32 func_00008528(s32 *arg0);
+s32 func_00008528(HvUiWidget *arg0);
 s32 func_00008560(s32);
 void func_0000873C(void);
 M2C_UNK func_00008794();
@@ -2127,7 +2152,7 @@ s32 func_00011204(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00011278(s32 arg0, s32 arg1);
 s32 func_000112DC(s32 arg0);
 s32 func_00011330(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_00011390(void *arg0, s32 arg1);
+s32 func_00011390(HvUiInit11390 *arg0, s32 arg1);
 s32 func_000113B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00011518(HvUiWidget *arg0);
 M2C_UNK func_0001153C(M2C_UNK, s32);
@@ -2436,7 +2461,7 @@ s32 func_0002FACC(void);
 void func_0002FAF8(void);
 s32 func_0002FC9C(void *);
 s32 func_0003009C(s32 arg0);
-s32 func_000302AC(void *arg0);
+s32 func_000302AC(HvUiCtx302AC *arg0);
 s32 func_00030320(HvUiWidget *arg0);
 void func_00030350(struct Unk_func_00030350_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0003038C(HvUiWidget *arg0);
@@ -2693,7 +2718,7 @@ s32 func_0004C5B8(s32);
 s32 func_0004C664(void);
 void func_0004C71C(void);
 s32 func_0004CA50(void);
-s32 func_0004CB64(void);
+HvUiWidget *func_0004CB64(void);
 s32 func_0004E7D8(s32, s32);
 s32 func_0004ED30(s32, s32);
 s32 func_0004F044(s32 arg0);
@@ -2731,11 +2756,11 @@ s32 func_00053DC4(void);
 s32 func_0005472C(s32, M2C_UNK);
 s32 func_000552C4(void);
 s32 func_00055524(s32, s32);
-s32 func_00055950(void);
+HvUiWidget *func_00055950(void);
 s32 func_00056CE8(void);
 void func_00056F2C(void);
 s32 func_00056F48(s32, s32);
-M2C_UNK func_00057374();
+HvUiWidget *func_00057374();
 void func_00057A60(void);
 s32 func_00057AD8(s32, s32);
 void func_00057F2C(s32 arg0, s32 arg1);
