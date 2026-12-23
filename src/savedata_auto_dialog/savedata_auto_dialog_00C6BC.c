@@ -1316,7 +1316,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4((void *) r, o->jobId);
-    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
 
@@ -1418,8 +1418,8 @@ s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c)
     func_0000BD60((SuStateObj *)(p), pos, 1);
     func_0000EF10((SuStateObj *)(p), b);
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
         func_00005CE8(&o->list, (void *const *) &p);
@@ -1650,8 +1650,8 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 {
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
     s32 first = ((SdJobView *) *it)->unk10;

@@ -228,7 +228,7 @@ extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     if (obj == NULL) {
         return 0;
     }
-    func_00016C28(obj);
+    func_00016C28((SuSfoData *)obj);
     if (func_0001C38C(&sfo) < 0) {
         goto fail;
     }

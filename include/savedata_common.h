@@ -184,13 +184,17 @@ typedef struct SuIoJob {
 } SuIoJob;
 
 typedef struct SuSfoData {
-    u8 pad0[0xC];
+    void *data;
+    s32 count;
+    s32 capacity;
     s8 unk0C;
     u8 pad0D[0xDF];
     s8 unkEC;
     u8 padED[0xD];
     u16 unkFA;
-    u8 padFC[0x404];
+    u8 padFC[4];
+    s32 unk100;
+    u8 pad104[0x3FC];
     u8 unk500;
 } SuSfoData;
 

@@ -558,13 +558,14 @@ public:
 
 #ifdef __cplusplus
 /* job slot: vtable _ZTV14Class_00025160 [D1, D0] (vptr D_00025160) */
+struct SuPageCtx;
 class Class_00025160 {
 public:
     Class_00025160(s32 owner);
     virtual ~Class_00025160();
     void Reset();
 
-    s32 owner;  /* 0x04 */
+    SuPageCtx *owner;  /* 0x04 */
     u32 state;  /* 0x08 (flags: bit 0, bit 4, 0x18, 0x19 tested) */
     s32 jobId;  /* 0x0C (Job_Cancel) */
     s32 unk10;  /* 0x10 */
@@ -723,6 +724,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00025348 is data (vptr = label - 8 + 8) */
+struct SuPageCtx;
 class Class_00025348 {
 public:
     Class_00025348();
@@ -734,7 +736,7 @@ public:
     VList list;             /* 0x0C */
     s32 unk14;
     Class_00025148 unk18;   /* 0x18 */
-    s32 owner;              /* 0x38 */
+    SuPageCtx *owner;       /* 0x38 */
     s32 unk3C;
     u8 *unk40;
     s32 unk44;
@@ -1223,7 +1225,9 @@ typedef struct SuElem20 {
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
-    s32 unk4;
+    u8 loaded;
+    u8 ready;
+    u8 pad06[2];
     s32 count;
     SuEntry34 *buf;
     SuEntry34 *items;
@@ -3513,7 +3517,7 @@ void func_0001A320(u8 *flags, u8 bits);
 s32 func_0001A37C(char *buf, u32 size, s32 a);
 s32 func_0001A3E4(s32 fd, s32 a);
 s32 func_0001A43C(SfFile *f, u32 *out);
-void func_0001A59C(void *arg0);
+void func_0001A59C(SuSfoData *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
 s32 func_0001A618(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 s32 func_0001A6EC(const void *a, const void *b);

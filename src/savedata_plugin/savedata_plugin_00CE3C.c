@@ -778,18 +778,18 @@ s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0)
         delete[] self->buf;
         self->buf = 0;
     }
-    n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
+    n = n0 > self->count ? self->count : n0;
     buf = new SuEntry34[n];
     self->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014900((u8 *) buf, n, x);
         if (ret >= 0) {
-            ((SuEntryTable *)self)->count = n;
+            self->count = n;
             self->items = self->buf;
             func_0000A088((s32) self, n);
-            ((SuEntryTable *)self)->ready = 1;
-            ret = ((SuEntryTable *)self)->count;
+            self->ready = 1;
+            ret = self->count;
         }
     }
     return ret;

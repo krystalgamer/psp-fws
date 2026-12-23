@@ -352,7 +352,7 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500((void *) r, o->jobId);
-    func_0000E554((struct SdMgrE554 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_0000E554((struct SdMgrE554 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
 #else

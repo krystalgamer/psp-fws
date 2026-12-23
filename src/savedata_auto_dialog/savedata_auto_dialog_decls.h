@@ -379,6 +379,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
+struct SuPageCtx;
 class Class_00020098 {
 public:
     Class_00020098();
@@ -391,7 +392,7 @@ public:
     s32 unk14;
     Class_0001FE90 unk18;   /* 0x18 */
     u8 pad30[0x8];
-    s32 owner;              /* 0x38 */
+    SuPageCtx *owner;       /* 0x38 */
     s32 unk3C;
     u8 *unk40;
     s32 unk44;
@@ -1070,7 +1071,9 @@ typedef struct SuElem20 {
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
-    s32 unk4;
+    u8 loaded;
+    u8 ready;
+    u8 pad06[2];
     s32 count;
     SuEntry34 *buf;
     SuEntry34 *items;
@@ -2058,7 +2061,7 @@ void func_0000AD10(void);
 void func_0000AD18(void);
 void func_0000AD20(void *o, s32 x);
 void func_0000AD70(s32 arg0);
-void func_0000AEF0(void *arg0);
+void func_0000AEF0(SuSfoData *arg0);
 void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);
 s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 s32 func_0000AFB8(SuStateObj *arg0);
