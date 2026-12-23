@@ -7211,27 +7211,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D6E0);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-struct ObjD8B0 : paf::PhHandler {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void SetColor(const vec4 &);
-    u8 pad[0x334 - sizeof(paf::PhHandler) - 3];
+struct ObjD8B0 : public paf::PhWidget {
+    u8 pad[0x334 - sizeof(paf::PhWidget)];
     u8 unk334;
     s32 HandleKeyEvent(paf::PhEvent *ev);
 };
 
 s32 ObjD8B0::HandleKeyEvent(paf::PhEvent *ev) {
-    ((paf::PhWidget *) this)->HandleKeycodeEvent(ev);
+    HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
     if (t == 0x11) {
         u32 k = ev->unk8;
         if ((k & 0xFF) == 3) {
-            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
+            if (!((k >> 8) & 0x80)) SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
         } else if ((k & 0xFF) == 4) {
-            if (!((k >> 8) & 0x80)) ((paf::PhWidget *) this)->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
+            if (!((k >> 8) & 0x80)) SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
         }
     } else if (t == 0x12) {
         u32 k = ev->unk8 & 0xFF;
@@ -7252,9 +7246,9 @@ void func_0000D8B0(struct ObjD8B0 *arg0, s32 a1) {
     }
     arg0->unk334 = arg1;
     if (arg1 != 0) {
-        arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        arg0->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     } else {
-        arg0->SetColor(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        arg0->vfunc50(vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
     arg0->KillTimerCB(0x1000002);
 }
@@ -7615,16 +7609,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010814);
 #endif
 
 #if FW_VERSION == 100
-struct Obj108D0 : paf::PhHandler {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void SetColor(const vec4 &);
+struct Obj108D0 : public paf::PhWidget {
 };
 extern "C" void func_000108D0(Obj108D0 *arg0, s32 arg1, paf::PhHandler *arg2) {
-    arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.5f));
+    arg0->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.5f));
     arg0->KillTimerCB(0x1000002);
     if (arg2 != 0) {
         arg2->KillTimerCB(0x1000009);
@@ -7698,9 +7686,9 @@ struct Btn10A30 : public paf::PhWidget {
     virtual void v46(s32, s32); /* +0xB8 */
 };
 struct Panel10A30 : public paf::PhHandler {
-    u8 pad[0x1FE - sizeof(paf::PhHandler) + 1];
+    u8 pad[0x1FE - sizeof(paf::PhHandler)];
     u8 m1FE;
-    u8 pad1FF[0x338 - 0x200];
+    u8 pad1FF[0x338 - 0x1FF];
     Nav10A30 m338[0xD];
     u8 pad408[8];
     Btn10A30 *m410[0xE];

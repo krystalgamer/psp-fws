@@ -2694,9 +2694,9 @@ struct Btn32EAC : public paf::PhWidget {
     virtual void v46(s32, s32); /* +0xB8 */
 };
 struct Panel32EAC : public paf::PhHandler {
-    u8 pad[0x1FE - sizeof(paf::PhHandler) + 1];
+    u8 pad[0x1FE - sizeof(paf::PhHandler)];
     u8 m1FE;
-    u8 pad1FF[0x338 - 0x200];
+    u8 pad1FF[0x338 - 0x1FF];
     Nav32EAC m338[0x12];
     u8 pad458[8];
     Btn32EAC *m460[0x14];

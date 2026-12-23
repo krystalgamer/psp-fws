@@ -1259,15 +1259,15 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069648);
 int paf::PhSpin::SetMaxSelected(int n) {
     int r = -1;
 
-    if (*((u8 *) this + 0x332) != 0) {
-        if (n < *(s32 *) ((u8 *) this + 0x338) || *(s32 *) ((u8 *) this + 0x33C) < n) {
+    if (unk332 != 0) {
+        if (n < minVal || unk33C < n) {
             return r;
         }
-        *(s32 *) ((u8 *) this + 0x340) = n;
-        if (n < *(s32 *) ((u8 *) this + 0x344)) {
+        maxVal = n;
+        if (n < value) {
             r = SetSelected(n);
         } else {
-            func_00069BB8((u8 *)this, n);
+            func_00069BB8(this, n);
             r = 0;
         }
     }

@@ -3993,34 +3993,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00099E84);
 extern "C" vec4 &func_0008A5F8(vec4 &, const vec4 &);
 extern "C" void func_000A4B28(vec4 *, const vec4 *, const vec4 *);
 
-struct SubWidget_9A080 : public paf::PhHandler {
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50_pad();
-    virtual void v50(const vec4 &);
-    virtual void v54(s32, float);
-};
-
 struct Widget_9A080 : public paf::PhWidget {
     u8 pad330[0xC];
-    SubWidget_9A080 *f33C;
+    paf::PhWidget *f33C;
 };
 
 struct Drawable_9A080 {
@@ -4132,13 +4107,13 @@ void Appear_9A080::Update() {
         if (this->widget->f33C != 0) {
             vec4 v10, v20, v30;
             ((s32 (*)(void *, s32, vec4 *))func_00049EAC)(this->f288, 0x25, &v10);
-            SubWidget_9A080 *sub = this->widget->f33C;
+            paf::PhWidget *sub = this->widget->f33C;
             func_000A4B28(&v30, &v10, &this->f15A0);
             func_000A4B28(&v20, &v30, this->f1534 == 1 ? &this->f1580 : &this->f1590);
-            sub->v50(v20);
+            sub->vfunc50(v20);
             sub->KillTimerCB(0x1000002);
             sub = this->widget->f33C;
-            sub->v54(1, this->f288->f10);
+            sub->vfunc54(this->f288->f10, true);
             sub->KillTimerCB(0x1000003);
         }
     }

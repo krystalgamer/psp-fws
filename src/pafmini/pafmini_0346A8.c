@@ -4349,13 +4349,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11HandlerProcEPNS_7P
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {
     case 0x81:
-        ((paf::PhWidget *) this)->vfunc30(e);
+        this->vfunc30(e);
         return 1;
     case 0x82:
-        ((paf::PhWidget *) this)->vfunc2C(e);
+        this->vfunc2C(e);
         return 1;
     case 0x83:
-        ((paf::PhWidget *) this)->vfunc28(e);
+        this->vfunc28(e);
         return 1;
     }
     return -1;

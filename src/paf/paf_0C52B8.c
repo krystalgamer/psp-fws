@@ -622,13 +622,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11HandlerProcEPNS_7PhEve
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {
     case 0x81:
-        ((struct PafHandlerObj *) this)->vtable->v30(this, e);
+        this->vfunc30(e);
         return 1;
     case 0x82:
-        ((struct PafHandlerObj *) this)->vtable->v2C(this, e);
+        this->vfunc2C(e);
         return 1;
     case 0x83:
-        ((struct PafHandlerObj *) this)->vtable->v28(this, e);
+        this->vfunc28(e);
         return 1;
     }
     return -1;

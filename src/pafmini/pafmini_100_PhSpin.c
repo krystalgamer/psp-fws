@@ -118,28 +118,17 @@ struct AppearText_Sp : public PhAppear_Base_Sp {
     AppearText_Sp(void *a1) : PhAppear_Base_Sp(a1), t0(&r) {}
 };
 
-struct PhLabelText_Sp : public paf::PhHandler {
-    u8 pad[0x330 - sizeof(paf::PhHandler)];
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(const Vec4_Sp &);
-    virtual void v21(s32, float);
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual void v26();
-    virtual void v27(s32, s32);
+struct PhLabelText_Sp : public paf::PhWidget {
     void SetPos(const Vec4_Sp &v) {
-        ((paf::PhWidget *)this)->SetPos_ontimer(*(const vec4 *)&v, 0);
+        SetPos_ontimer(*(const vec4 *)&v, 0);
         KillTimerCB(0x1000001);
     }
     void SetScale(const Vec4_Sp &v) {
-        v20(v);
+        vfunc50(*(const vec4 *)&v);
         KillTimerCB(0x1000002);
     }
     void SetAlpha(float a) {
-        v21(1, a);
+        vfunc54(a, true);
         KillTimerCB(0x1000003);
     }
 };
@@ -209,8 +198,8 @@ PhSpin_Ctor::PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     p3.SetStyle(0xD, false);
     p3.SetStyle(0x14, 0.0f);
 
-    text->v27(0xF, 0x20);
-    text->v27(0x19, 1);
+    text->vfunc6C(0xF, 0x20);
+    text->vfunc6C(0x19, 1);
 
     text->SetPos(Vec4_Sp(0.0f, 6.0f, 0.0f, 1.0f));
     text->SetScale(Vec4_Sp(1.0f, 1.0f, 1.0f, 0.0f));
@@ -283,41 +272,41 @@ s32 paf::PhSpin::HandleKeyEvent(paf::PhEvent *ev) {
         u32 k = *(u32 *) ((u8 *) ev + 8);
         switch (k & 0xFF) {
         case 1:
-            if (*(s32 *) (((u8 *)this) + 0x1EC) != 5) {
-                *(u8 *) (((u8 *)this) + 0x334) = 1;
+            if (unk1EC != 5) {
+                unk334 = 1;
                 break;
             }
-            if (*(s32 *) (((u8 *)this) + 0x344) < *(s32 *) (((u8 *)this) + 0x340)) {
+            if (value < maxVal) {
                 DoCallBack(0x80009, ev);
-                ChangeSelected(*(s32 *) (((u8 *)this) + 0x344) + 1, -1);
+                ChangeSelected(value + 1, -1);
                 break;
             }
-            if (*(u8 *) (((u8 *)this) + 0x330) == 0) {
+            if (unk330 == 0) {
                 break;
             }
             DoCallBack(0x80009, ev);
-            ChangeSelected(*(s32 *) (((u8 *)this) + 0x338), -1);
+            ChangeSelected(minVal, -1);
             break;
         case 2:
-            if (*(s32 *) (((u8 *)this) + 0x1EC) != 5) {
-                *(u8 *) (((u8 *)this) + 0x334) = 1;
+            if (unk1EC != 5) {
+                unk334 = 1;
                 break;
             }
-            if (*(s32 *) (((u8 *)this) + 0x344) > *(s32 *) (((u8 *)this) + 0x338)) {
+            if (value > minVal) {
                 DoCallBack(0x80009, ev);
-                ChangeSelected(*(s32 *) (((u8 *)this) + 0x344) - 1, 1);
+                ChangeSelected(value - 1, 1);
                 break;
             }
-            if (*(u8 *) (((u8 *)this) + 0x330) == 0) {
+            if (unk330 == 0) {
                 break;
             }
             DoCallBack(0x80009, ev);
-            ChangeSelected(*(s32 *) (((u8 *)this) + 0x340), 1);
+            ChangeSelected(maxVal, 1);
             break;
         case 3:
         case 4:
-            if (*(s32 *) (((u8 *)this) + 0x1EC) == 5) {
-                *(u8 *) (((u8 *)this) + 0x334) = 1;
+            if (unk1EC == 5) {
+                unk334 = 1;
             }
             break;
         case 26:
@@ -325,17 +314,17 @@ s32 paf::PhSpin::HandleKeyEvent(paf::PhEvent *ev) {
                 break;
             }
             DoCallBack(0x80007, ev);
-            if (*(s32 *) (((u8 *)this) + 0x1EC) == 5) {
-                *(s32 *) ((u8 *) ev + 0xC) = *(s32 *) (((u8 *)this) + 0x344);
+            if (unk1EC == 5) {
+                ev->unkC = value;
                 DoCallBack(0x80002, ev);
-                if (*(u8 *) (((u8 *)this) + 0x331) != 0) {
-                    (*(void (***)(u8 *, s32)) ((u8 *)this))[0x64 / 4](((u8 *)this), 6);
+                if (unk331 != 0) {
+                    vfunc64(6);
                 }
-            } else if (*(s32 *) (((u8 *)this) + 0x1EC) == 6) {
-                *(s32 *) ((u8 *) ev + 0xC) = *(s32 *) (((u8 *)this) + 0x344);
+            } else if (unk1EC == 6) {
+                ev->unkC = value;
                 DoCallBack(0x80001, ev);
-                if (*(u8 *) (((u8 *)this) + 0x331) != 0) {
-                    (*(void (***)(u8 *, s32)) ((u8 *)this))[0x64 / 4](((u8 *)this), 5);
+                if (unk331 != 0) {
+                    vfunc64(5);
                 }
             }
             break;
@@ -344,11 +333,11 @@ s32 paf::PhSpin::HandleKeyEvent(paf::PhEvent *ev) {
                 break;
             }
             DoCallBack(0x80008, ev);
-            if (*(s32 *) (((u8 *)this) + 0x1EC) == 5) {
-                *(s32 *) ((u8 *) ev + 0xC) = *(s32 *) (((u8 *)this) + 0x344);
+            if (unk1EC == 5) {
+                ev->unkC = value;
                 DoCallBack(0x80003, ev);
-                if (*(u8 *) (((u8 *)this) + 0x331) != 0) {
-                    (*(void (***)(u8 *, s32)) ((u8 *)this))[0x64 / 4](((u8 *)this), 6);
+                if (unk331 != 0) {
+                    vfunc64(6);
                 }
             }
             break;
@@ -393,31 +382,24 @@ s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *
 }
 
 #if FW_VERSION == 100
-struct PhSpin_068A1C {
-    void **vt;
-    u8 pad04[0x32D];
-    u8 unk331;
-    u8 pad332[2];
-    u8 unk334;
-    u8 pad335[0x33B];
-    paf::PhWidget *unk670;
+struct PhSpin_068A1C : public paf::PhSpin {
     s32 Method_00068A1C(paf::PhEvent *ev);
 };
 
 s32 PhSpin_068A1C::Method_00068A1C(paf::PhEvent *ev) {
     if (unk334 != 0) {
-        ((paf::PhHandler *) this)->DoCallBack(0x80009, ev);
+        DoCallBack(0x80009, ev);
     }
     if (unk331 == 0) {
-        ((s32 (*)(void *, s32)) vt[0x64 / 4])(this, 6);
+        vfunc64(6);
     }
     vec4 v;
     v.x = 1.0f;
     v.y = 1.0f;
     v.z = 1.0f;
     v.w = 0.0f;
-    unk670->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
-    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(ev);
+    text->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
+    return paf::PhHandler::HandleFocusOutEvent(ev);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068A1C);
@@ -425,17 +407,17 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068A1C);
 
 #if FW_VERSION == 100
 s32 paf::PhSpin::SetSpinFocus(paf::PhEvent *ev, bool flag) {
-    if (((u8 *)this)[0x331] == 0) {
-        ((s32 (*)(void *, s32)) (*(void ***) ((u8 *)this))[0x64 / 4])(((u8 *)this), 5);
+    if (unk331 == 0) {
+        vfunc64(5);
     }
-    paf::PhWidget *w = *(paf::PhWidget **) (((u8 *)this) + 0x670);
+    paf::PhWidget *w = text;
     {
         vec4 v;
         v.x = 1.0f;
         v.y = 1.0f;
         v.z = 1.0f;
         v.w = 0.0f;
-        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, v);
+        w->vfunc50(v);
     }
     w->KillTimerCB(0x1000002);
     {
@@ -444,7 +426,7 @@ s32 paf::PhSpin::SetSpinFocus(paf::PhEvent *ev, bool flag) {
         v.y = 1.0f;
         v.z = 1.0f;
         v.w = 1.0f;
-        (*(paf::PhWidget **) (((u8 *)this) + 0x670))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
+        text->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
     }
     return paf::PhWidget::SetFocus(ev, flag);
 }
@@ -454,17 +436,17 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068B64);
 
 #if FW_VERSION == 100
 void paf::PhSpin::ReleaseSpinFocus() {
-    if (*(s32 *) (((u8 *)this) + 0x348) != *(s32 *) (((u8 *)this) + 0x344)) {
+    if (prevVal != value) {
         {
             paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-            if (*(s32 *) (((u8 *)this) + 0x348) != -1) {
-                ev.unkC = *(s32 *) (((u8 *)this) + 0x348);
+            if (prevVal != -1) {
+                ev.unkC = prevVal;
                 DoCallBack(0x80006, &ev);
             }
-            ev.unkC = *(s32 *) (((u8 *)this) + 0x344);
+            ev.unkC = value;
             DoCallBack(0x80005, &ev);
         }
-        *(s32 *) (((u8 *)this) + 0x348) = *(s32 *) (((u8 *)this) + 0x344);
+        prevVal = value;
     }
     UpdateState();
 }
@@ -474,12 +456,12 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068CE0);
 
 #if FW_VERSION == 100
 void paf::PhSpin::UpdateSpinState() {
-    vec4 col = *(vec4 *)((char *)this + 0x210);
-    col.w *= *(float *)((char *)this + 0x208);
-    ((paf::PhSPrim *)((char *)this + 0x430))->Render(this, col);
-    ((paf::PhSPrim *)((char *)this + 0x370))->Render(this, col);
-    ((paf::PhSPrim *)((char *)this + 0x5B0))->Render(this, col);
-    ((paf::PhSPrim *)((char *)this + 0x4F0))->Render(this, col);
+    vec4 col = this->color;
+    col.w *= this->metaAlpha;
+    prim1.Render(this, col);
+    prim0.Render(this, col);
+    prim3.Render(this, col);
+    prim2.Render(this, col);
     paf::PhWidget::DrawThis();
 }
 #else
@@ -492,11 +474,11 @@ s32 paf::PhSpin::GetSpinStyleInt(s32 id) {
     if (id == 5) {
         f = 1.0f;
     }
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x370, 0x14, f);
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x430, 0x14, f);
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x4f0, 0x14, f);
-    ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x5b0, 0x14, f);
-    *(s32 *) (((u8 *)this) + 0x1ec) = id;
+    ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim0, 0x14, f);
+    ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim1, 0x14, f);
+    ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim2, 0x14, f);
+    ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim3, 0x14, f);
+    unk1EC = id;
     return 0;
 }
 #elif FW_VERSION < 282
@@ -540,9 +522,9 @@ s32 paf::PhSpin::SetSpinStyleInt(s32 id, s32 v) {
     if (id != 0xE) {
         return SetStyle(id, v);
     }
-    *(s32 *)(((u8 *)this) + 0x350) = v;
-    func_0006998C(((u8 *)this));
-    (*(void (***)(void *)) ((u8 *)this))[0xC8 / 4](((u8 *)this));
+    unk350 = v;
+    func_0006998C(this);
+    (*(void (***)(void *)) this)[0xC8 / 4](this);
     return 0;
 }
 #else
@@ -553,10 +535,10 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F38);
 s32 paf::PhSpin::GetSpinStyleBool(s32 id, bool *out) {
     switch (id) {
     case 0x30:
-        *(u8 *) out = ((u8 *)this)[0x330];
+        *(u8 *) out = unk330;
         return 0;
     case 0x31:
-        *(u8 *) out = ((u8 *)this)[0x331];
+        *(u8 *) out = unk331;
         return 0;
     default:
         return (s32) paf::PhWidget::GetStyle(id, *(bool *)(out));
@@ -580,23 +562,21 @@ s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = func_000551B8((s32) (((u8 *)this) + 0x370), v, b);
-        return r | func_000551B8((s32) (((u8 *)this) + 0x4F0), v, b);
+        r = func_000551B8((s32) &prim0, v, b);
+        return r | func_000551B8((s32) &prim2, v, b);
     case 3:
-        r = func_000551B8((s32) (((u8 *)this) + 0x430), v, b);
-        return r | func_000551B8((s32) (((u8 *)this) + 0x5B0), v, b);
+        r = func_000551B8((s32) &prim1, v, b);
+        return r | func_000551B8((s32) &prim3, v, b);
     case 4:
-        return func_000551B8((s32) (((u8 *)this) + 0x370), v, b);
+        return func_000551B8((s32) &prim0, v, b);
     case 5:
-        return func_000551B8((s32) (((u8 *)this) + 0x430), v, b);
+        return func_000551B8((s32) &prim1, v, b);
     case 6:
-        return func_000551B8((s32) (((u8 *)this) + 0x4F0), v, b);
+        return func_000551B8((s32) &prim2, v, b);
     case 7:
-        return func_000551B8((s32) (((u8 *)this) + 0x5B0), v, b);
-    case 8: {
-        void *o = *(void **) (((u8 *)this) + 0x670);
-        return (*(s32 (***)(void *, s32, s32)) o)[0x68 / 4](o, v, b);
-    }
+        return func_000551B8((s32) &prim3, v, b);
+    case 8:
+        return text->vfunc68(v, b);
     default:
         return paf::PhWidget::SetStyle(id, v, (bool)(b));
     }
@@ -624,23 +604,21 @@ s32 paf::PhSpin::SetSpinItemStyleInt(s32 id, s32 v, s32 w) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x370, v, w);
-        return r | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x4f0, v, w);
+        r = ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim0, v, w);
+        return r | ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim2, v, w);
     case 3:
-        r = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x430, v, w);
-        return r | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x5b0, v, w);
+        r = ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim1, v, w);
+        return r | ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim3, v, w);
     case 4:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x370, v, w);
+        return ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim0, v, w);
     case 5:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x430, v, w);
+        return ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim1, v, w);
     case 6:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x4f0, v, w);
+        return ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim2, v, w);
     case 7:
-        return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(((u8 *)this) + 0x5b0, v, w);
-    case 8: {
-        void *o = *(void **) (((u8 *)this) + 0x670);
-        return (*(s32 (***)(void *, s32, s32)) o)[0x6c / 4](o, v, w);
-    }
+        return ((s32 (*)(paf::PhSPrim *, s32, s32)) func_000550F4)(&prim3, v, w);
+    case 8:
+        return text->vfunc6C(v, w);
     default:
         return paf::PhWidget::SetStyle(id, v, (int)(w));
     }
@@ -668,23 +646,21 @@ s32 paf::PhSpin::SetSpinItemStyleFloat(s32 id, s32 v, float f) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x370, v, f);
-        return r | ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x4f0, v, f);
+        r = ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim0, v, f);
+        return r | ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim2, v, f);
     case 3:
-        r = ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x430, v, f);
-        return r | ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x5b0, v, f);
+        r = ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim1, v, f);
+        return r | ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim3, v, f);
     case 4:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x370, v, f);
+        return ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim0, v, f);
     case 5:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x430, v, f);
+        return ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim1, v, f);
     case 6:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x4f0, v, f);
+        return ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim2, v, f);
     case 7:
-        return ((s32 (*)(u8 *, s32, float)) func_00055204)(((u8 *)this) + 0x5b0, v, f);
-    case 8: {
-        void *o = *(void **) (((u8 *)this) + 0x670);
-        return (*(s32 (***)(void *, s32, float)) o)[0x70 / 4](o, v, f);
-    }
+        return ((s32 (*)(paf::PhSPrim *, s32, float)) func_00055204)(&prim3, v, f);
+    case 8:
+        return text->vfunc70(v, f);
     default:
         return paf::PhWidget::SetStyle(id, v, (float)(f));
     }
@@ -712,23 +688,21 @@ s32 paf::PhSpin::SetSpinItemStyleVec4(s32 id, s32 v, void *vec) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = ((paf::PhSPrim *)(((u8 *)this) + 0x370))->SetStyle(v, *(const vec4 *)(vec));
-        return r | ((paf::PhSPrim *)(((u8 *)this) + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
+        r = prim0.SetStyle(v, *(const vec4 *)(vec));
+        return r | prim2.SetStyle(v, *(const vec4 *)(vec));
     case 3:
-        r = ((paf::PhSPrim *)(((u8 *)this) + 0x430))->SetStyle(v, *(const vec4 *)(vec));
-        return r | ((paf::PhSPrim *)(((u8 *)this) + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
+        r = prim1.SetStyle(v, *(const vec4 *)(vec));
+        return r | prim3.SetStyle(v, *(const vec4 *)(vec));
     case 4:
-        return ((paf::PhSPrim *)(((u8 *)this) + 0x370))->SetStyle(v, *(const vec4 *)(vec));
+        return prim0.SetStyle(v, *(const vec4 *)(vec));
     case 5:
-        return ((paf::PhSPrim *)(((u8 *)this) + 0x430))->SetStyle(v, *(const vec4 *)(vec));
+        return prim1.SetStyle(v, *(const vec4 *)(vec));
     case 6:
-        return ((paf::PhSPrim *)(((u8 *)this) + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
+        return prim2.SetStyle(v, *(const vec4 *)(vec));
     case 7:
-        return ((paf::PhSPrim *)(((u8 *)this) + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
-    case 8: {
-        void *o = *(void **) (((u8 *)this) + 0x670);
-        return (*(s32 (***)(void *, s32, void *)) o)[0x74 / 4](o, v, vec);
-    }
+        return prim3.SetStyle(v, *(const vec4 *)(vec));
+    case 8:
+        return text->vfunc74(v, *(const vec4 *)(vec));
     default:
         return paf::PhWidget::SetStyle(id, v, *(const vec4 *)(vec));
     }
@@ -752,45 +726,38 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080BC4);
 #endif
 
 #if FW_VERSION == 100
-struct FlagComp_69454 { s32 f0; unsigned long f4; };
+static inline void setPrimTex(paf::PhSPrim *p, const s32 *v) {
+    p->flags |= 0x8000;
+    func_0000AC60((s32) &p->tex, *v);
+}
 s32 paf::PhSpin::SetSpinTexture(s32 *v, s32 id) {
     switch ((u16) id) {
     case 2:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x370); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x3D4), *v);
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x4F0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x554), *v);
+        setPrimTex(&prim0, v);
+        setPrimTex(&prim2, v);
         return 0;
     case 0:
     case 1:
     default:
         return paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(v), id);
     case 3:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x430); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x494), *v);
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x5B0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x614), *v);
+        setPrimTex(&prim1, v);
+        setPrimTex(&prim3, v);
         return 0;
     case 4:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x370); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x3D4), *v);
+        setPrimTex(&prim0, v);
         return 0;
     case 5:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x430); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x494), *v);
+        setPrimTex(&prim1, v);
         return 0;
     case 6:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x4F0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x554), *v);
+        setPrimTex(&prim2, v);
         return 0;
     case 7:
-        { FlagComp_69454 *c = (FlagComp_69454 *) (((u8 *)this) + 0x5B0); c->f4 |= 0x8000; }
-        func_0000AC60((s32) (((u8 *)this) + 0x614), *v);
+        setPrimTex(&prim3, v);
         return 0;
-    case 8: {
-        void *o = *(void **) (((u8 *)this) + 0x670);
-        return (*(s32 (***)(void *, s32 *, s32)) o)[0xA8 / 4](o, v, 0);
-    }
+    case 8:
+        return text->SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(v), 0);
     }
 }
 #else
@@ -856,15 +823,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00069648);
 int paf::PhSpin::SetMaxSelected(int n) {
     int r = -1;
 
-    if (*((u8 *) this + 0x332) != 0) {
-        if (n < *(s32 *) ((u8 *) this + 0x338) || *(s32 *) ((u8 *) this + 0x33C) < n) {
+    if (unk332 != 0) {
+        if (n < minVal || unk33C < n) {
             return r;
         }
-        *(s32 *) ((u8 *) this + 0x340) = n;
-        if (n < *(s32 *) ((u8 *) this + 0x344)) {
+        maxVal = n;
+        if (n < value) {
             r = SetSelected(n);
         } else {
-            func_00069BB8((u8 *)this, n);
+            func_00069BB8(this, n);
             r = 0;
         }
     }
@@ -874,13 +841,13 @@ int paf::PhSpin::SetMaxSelected(int n) {
 #if FW_VERSION == 100
 int paf::PhSpin::SetSelected(int val) {
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    if (*((u8 *) this + 0x332) == 0 || val < *(s32 *) ((u8 *) this + 0x338) || val > *(s32 *) ((u8 *) this + 0x340)) {
+    if (unk332 == 0 || val < minVal || val > maxVal) {
         return -1;
     }
-    *(s32 *) ((u8 *) this + 0x344) = val;
-    *((u8 *) this + 0x333) = 0;
+    value = val;
+    unk333 = 0;
     ((void (*)(void *)) func_00069BB8)(this);
-    *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
+    ev.unkC = value;
     this->DoCallBack(0x80004, &ev);
     return 0;
 }
@@ -891,14 +858,14 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", _ZN3paf6PhSpin11SetSelectedEi);
 #if FW_VERSION == 100
 int paf::PhSpin::ChangeSelected(int val, int dir) {
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    if (*((u8 *) this + 0x332) == 0 || val < *(s32 *) ((u8 *) this + 0x338) || val > *(s32 *) ((u8 *) this + 0x340) || dir < -1 || dir > 1) {
+    if (unk332 == 0 || val < minVal || val > maxVal || dir < -1 || dir > 1) {
         return -1;
     }
-    *((u8 *) this + 0x333) = 1;
-    *(s32 *) ((u8 *) this + 0x344) = val;
-    *((s8 *) this + 0x34C) = dir;
+    unk333 = 1;
+    value = val;
+    unk34C = dir;
     ((void (*)(void *)) func_00069BB8)(this);
-    *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
+    ev.unkC = value;
     this->DoCallBack(0x80004, &ev);
     return 0;
 }
@@ -909,14 +876,10 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", _ZN3paf6PhSpin14ChangeSelectedEii
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", _ZN3paf6PhSpin11SetAnimTimeEf);
 #else
-s32 paf::PhSpin::SetAnimTime(float cxxp1) {
-    void *arg0 = (void *) this;
-    float fparg0 = (float) cxxp1;
-    s32 var_v0;
-
-    var_v0 = -1;
+s32 paf::PhSpin::SetAnimTime(float fparg0) {
+    s32 var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        ((struct PafScrollLayout *) arg0)->unk358 = fparg0;
+        unk358 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -1028,20 +991,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhSpin", D_000F3D10);
 #endif
 
 #if FW_VERSION == 100
-void func_00069BB8(u8 *spin, int unused) {
-    if (spin[0x330] != 0 || *(s32 *) (spin + 0x344) < *(s32 *) (spin + 0x340)) {
-        func_000551B8((s32) (spin + 0x370), 0xD, 1);
-        func_000551B8((s32) (spin + 0x430), 0xD, 1);
+void func_00069BB8(paf::PhSpin *spin, int unused) {
+    if (spin->unk330 != 0 || spin->value < spin->maxVal) {
+        func_000551B8((s32) &spin->prim0, 0xD, 1);
+        func_000551B8((s32) &spin->prim1, 0xD, 1);
     } else {
-        func_000551B8((s32) (spin + 0x370), 0xD, 0);
-        func_000551B8((s32) (spin + 0x430), 0xD, 0);
+        func_000551B8((s32) &spin->prim0, 0xD, 0);
+        func_000551B8((s32) &spin->prim1, 0xD, 0);
     }
-    if (spin[0x330] != 0 || *(s32 *) (spin + 0x344) > *(s32 *) (spin + 0x338)) {
-        func_000551B8((s32) (spin + 0x4F0), 0xD, 1);
-        func_000551B8((s32) (spin + 0x5B0), 0xD, 1);
+    if (spin->unk330 != 0 || spin->value > spin->minVal) {
+        func_000551B8((s32) &spin->prim2, 0xD, 1);
+        func_000551B8((s32) &spin->prim3, 0xD, 1);
     } else {
-        func_000551B8((s32) (spin + 0x4F0), 0xD, 0);
-        func_000551B8((s32) (spin + 0x5B0), 0xD, 0);
+        func_000551B8((s32) &spin->prim2, 0xD, 0);
+        func_000551B8((s32) &spin->prim3, 0xD, 0);
     }
 }
 #else

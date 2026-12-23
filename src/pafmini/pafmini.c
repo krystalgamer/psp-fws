@@ -4338,11 +4338,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008F64);
 extern "C" s32 func_0000BBF8(s32, s32 *);
 extern "C" void func_0000A164(s32 *, s32, s32);
 
-struct Widget_8E78 : public paf::PhHandler {
-    virtual void v00();
-    virtual s32 GetWidgetType();
-};
-
 struct Self_8E78 {
     u8 pad0[0xE8];
     u8 ctx[0xBC];
@@ -4360,7 +4355,7 @@ PSJSValue View_8E78::Method(void *key) {
         goto ret_undef;
     }
     {
-        Widget_8E78 *w = *(Widget_8E78 **)func_0000ED54(key);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(key);
         if (w == 0) {
             goto ret_undef;
         }

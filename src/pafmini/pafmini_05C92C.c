@@ -283,8 +283,8 @@ void PhListView::UpdateVisible() {
 }
 
 void PhListView::DrawThis() {
-    vec4 col = *(vec4 *) &this->unk208[8];
-    col.w *= *(float *) &this->unk208[0];
+    vec4 col = this->color;
+    col.w *= this->metaAlpha;
     ((paf::PhSPrim *) this->prim1)->Render(this, col);
     ((paf::PhSPrim *) this->prim0)->Render(this, col);
     ((paf::PhSPrim *) this->prim3)->Render(this, col);

@@ -7803,8 +7803,8 @@ M2C_UNK func_00068FD4(...);
 void func_00069474(char *p, s32 v);
 s32 func_00069934(void *arg0, s32 arg1);
 s32 func_0006996C(struct Unk_func_0006996C_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
-void func_00069BB8(u8 *, int);
+#ifdef __cplusplus
+void func_00069BB8(paf::PhSpin *, int);
 #else
 void func_00069BB8(void *, int);
 #endif

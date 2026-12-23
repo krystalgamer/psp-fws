@@ -3532,11 +3532,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00009528);
 extern "C" s32 func_0000C2DC(s32, s32 *);
 extern "C" void func_0000A8E8(s32 *, s32, s32);
 
-struct Widget_95AC : public paf::PhHandler {
-    virtual void v00();
-    virtual s32 GetWidgetType();
-};
-
 struct Self_95AC {
     u8 pad0[0xE8];
     u8 ctx[0xBC];
@@ -3554,7 +3549,7 @@ PSJSValue View_95AC::Method(void *key) {
         goto ret_undef;
     }
     {
-        Widget_95AC *w = *(Widget_95AC **)func_0003F340(key);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(key);
         if (w == 0) {
             goto ret_undef;
         }
