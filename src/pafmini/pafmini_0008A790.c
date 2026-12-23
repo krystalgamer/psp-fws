@@ -880,20 +880,20 @@ void func_000A82B4(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0008DE0C(void *arg0);
+extern "C" void func_0008DE0C(struct PafSurfaceObj *arg0);
 extern "C" void sceGuSwapBuffers(void *);
 extern "C" int sceDmacMemcpy(void *, void *, int);
 
-void func_0008DE0C(void *arg0) {
+void func_0008DE0C(struct PafSurfaceObj *arg0) {
     ((s32(*)(...))func_000A9B48)();
-    if (((struct PafSurfaceObj *) arg0)->unk78 == 0) {
-        if (((struct PafSurfaceObj *) arg0)->buf == 0) {
+    if (arg0->unk78 == 0) {
+        if (arg0->buf == 0) {
 
         } else {
             sceGuSwapBuffers(arg0);
         }
     } else {
-        sceDmacMemcpy(((struct PafSurfaceObj *) arg0)->unk78, func_0008F7F0(arg0, ((struct PafSurfaceObj *) arg0)->unk4C), ((struct PafSurfaceObj *) arg0)->pitch);
+        sceDmacMemcpy(arg0->unk78, func_0008F7F0((Surf8F7F0 *) arg0, arg0->unk4C), arg0->pitch);
     }
 }
 #else
@@ -1651,16 +1651,16 @@ void func_000A9B48(struct PafSurfaceObj *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_a1 = ((struct PafSurfaceObj *) arg0)->height;
-    temp_v0 = ((struct PafSurfaceObj *) arg0)->unk4C + 1;
-    ((struct PafSurfaceObj *) arg0)->unk4C = temp_v0;
+    temp_a1 = arg0->height;
+    temp_v0 = arg0->unk4C + 1;
+    arg0->unk4C = temp_v0;
     if (temp_v0 >= temp_a1) {
-        ((struct PafSurfaceObj *) arg0)->unk4C = 0;
+        arg0->unk4C = 0;
     }
-    temp_v0_2 = ((struct PafSurfaceObj *) arg0)->unk50 + 1;
-    ((struct PafSurfaceObj *) arg0)->unk50 = temp_v0_2;
+    temp_v0_2 = arg0->unk50 + 1;
+    arg0->unk50 = temp_v0_2;
     if (temp_v0_2 >= temp_a1) {
-        ((struct PafSurfaceObj *) arg0)->unk50 = 0;
+        arg0->unk50 = 0;
     }
 }
 
@@ -1691,10 +1691,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F7F0);
 s32 func_0008F824(struct PafSurfaceObj *arg0) {
     s32 var_v0;
 
-    var_v0 = ((struct PafSurfaceObj *) arg0)->buf;
+    var_v0 = arg0->buf;
     if (var_v0 == 0) {
-        var_v0 = func_000AB40C((s32) &D_000E20E8, 1 << ((struct PafSurfaceObj *) arg0)->alignShift, ((struct PafSurfaceObj *) arg0)->pitch * ((struct PafSurfaceObj *) arg0)->height);
-        ((struct PafSurfaceObj *) arg0)->buf = var_v0;
+        var_v0 = func_000AB40C((s32) &D_000E20E8, 1 << arg0->alignShift, arg0->pitch * arg0->height);
+        arg0->buf = var_v0;
     }
     return var_v0 != 0;
 }
@@ -2110,7 +2110,7 @@ void func_000AAA54(void) {
 }
 
 s32 func_000AAA70(struct PafSurfaceObj *arg0) {
-    return (((s32) ((((struct PafSurfaceObj *) arg0)->width << ((struct PafSurfaceObj *) arg0)->bppShift) + 7) >> 3) + 0x1F) & ~0x1F;
+    return (((s32) ((arg0->width << arg0->bppShift) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 
 
@@ -2221,7 +2221,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB080);
 #endif
 
 s32 func_000AB130(struct PafSurfaceObj *arg0) {
-    return ((struct PafSurfaceObj *) arg0)->pitch * (3 - ((struct PafSurfaceObj *) arg0)->unk20);
+    return arg0->pitch * (3 - arg0->unk20);
 }
 
 #if FW_VERSION == 100

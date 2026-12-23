@@ -6806,7 +6806,7 @@ s32 func_000203D4(s32 arg0, struct Unk_func_000203D4_1 *arg1);
 u8 func_0002040C(s32 arg0, struct Unk_func_0002040C_1 *arg1);
 s32 func_0002042C(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_000205F4(s32 arg0, void *arg1, float *arg2);
+s32 func_000205F4(s32 arg0, struct PafPngInfo *arg1, float *arg2);
 #endif
 void func_00020D28(VecHeader *arg0);
 void func_00020DAC(VecHeader *arg0);
@@ -6964,7 +6964,7 @@ void func_0002D0C8(s32 arg0, struct Unk_func_0002D0C8_1 *arg1, M2C_UNK arg2);
 void func_0002DE84(s32 arg0, struct Unk_func_0002DE84_1 *arg1, M2C_UNK arg2);
 s32 func_0002E840(struct Unk_func_0002E840_0 *arg0, s32 arg1);
 void func_0002EABC(void);
-void func_0002EAC4(void *arg0, s8 arg1, s32 arg2);
+void func_0002EAC4(struct PafPngStruct *arg0, s8 arg1, s32 arg2);
 void func_0002EADC(struct Unk_func_0002EADC_0 *arg0, s32 arg1, s32 arg2);
 void func_0002EAE8(struct Unk_func_0002EAE8_0 *arg0);
 void func_0002EAF8(struct Unk_func_0002EAF8_0 *arg0);
@@ -7153,15 +7153,15 @@ void func_00040CD0(s32 arg0, s32 arg1);
 void func_00040D38(s32 arg0);
 void func_00040D60(s32 arg0, void *arg1);
 void func_00040FEC(void);
-u8 func_000411D4(void *arg0);
-s32 func_000411E8(void *arg0);
-s32 func_000411FC_v100(void *arg0);
-s32 func_00041210(void *arg0);
+u8 func_000411D4(struct PafPngStruct *arg0);
+s32 func_000411E8(struct PafPngStruct *arg0);
+s32 func_000411FC_v100(struct PafPngStruct *arg0);
+s32 func_00041210(struct PafPngStruct *arg0);
 s32 func_00041224(s32 arg0);
-u8 func_00041264(void *arg0);
-s32 func_00041278(void *arg0);
-s32 func_0004128C(void *arg0);
-s32 func_000412A0(void *arg0);
+u8 func_00041264(struct PafPngStruct *arg0);
+s32 func_00041278(struct PafPngStruct *arg0);
+s32 func_0004128C(struct PafPngStruct *arg0);
+s32 func_000412A0(struct PafPngStruct *arg0);
 #if FW_VERSION == 100
 void func_0004175C(void *arg0, float fparg0);
 #endif
@@ -7182,7 +7182,7 @@ void func_00041D80(void *arg0);
 float func_00041E00(float arg0);
 s32 func_00041E6C(s32 arg0);
 s32 func_00041E8C(s32);
-s32 func_00042048(void *arg0);
+s32 func_00042048(struct PafPngStruct *arg0);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
 M2C_UNK func_00042054(M2C_UNK, M2C_UNK);
 #endif
@@ -7219,8 +7219,8 @@ int func_00043550(void *, int, void *, void *);
 #ifdef __cplusplus
 int func_00043DB4(paf::PhHandler *, int, paf::PhTimer *, void *, void *);
 #endif
-void func_000442D8(void *arg0);
-void func_000442F8(void *arg0);
+void func_000442D8(struct PafPngStruct *arg0);
+void func_000442F8(struct PafPngStruct *arg0);
 M2C_UNK func_000443B8(M2C_UNK, M2C_UNK);
 void func_00044450(void);
 void func_00044470(void);
@@ -7229,7 +7229,7 @@ void ***func_00044A7C(void ***arg0, struct Unk_func_00044A7C_1 *arg1, void **arg
 int func_000451D8(void *, void *);
 void func_000452E0(struct Unk_func_000452E0_0 *arg0);
 void func_0004540C(void *);
-void func_00045A1C(void *arg0, s32 arg1);
+void func_00045A1C(struct PafPngRowInfo *arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00045E3C(s32 arg0, s32 arg1, void *arg2);
 #endif
@@ -7383,13 +7383,13 @@ void func_0004D604(void *);
 #endif
 s32 func_0004E9AC(s32, s32, s32, s32, s32, s32);
 void func_0004F2C4(void *arg0, s8 *arg1);
-void func_0004F394(void *arg0);
-void func_0004F3A8(void *arg0);
-void func_0004F3BC(void *arg0);
-void func_0004F488(void *arg0, void *arg1);
+void func_0004F394(struct PafPngStruct *arg0);
+void func_0004F3A8(struct PafPngStruct *arg0);
+void func_0004F3BC(struct PafPngStruct *arg0);
+void func_0004F488(struct PafPngRowInfo *arg0, void *arg1);
 s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2);
-void func_0004F9D4(void *arg0, s32 arg1, s8 arg2, s8 arg3);
-s32 func_0004F9E4(void *arg0);
+void func_0004F9D4(struct PafPngStruct *arg0, s32 arg1, s8 arg2, s8 arg3);
+s32 func_0004F9E4(struct PafPngStruct *arg0);
 void func_0004FF24(struct Unk_func_0004FF24_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_00050144(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1);
 s32 func_00050290(struct Unk_func_0004F5D4_0 *arg0, s32 arg1);
@@ -7397,7 +7397,7 @@ void func_000502A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000502B0(s32, s32);
 void func_000503C0(s32 arg0, s32 arg1, s32 arg2);
 void func_000503E0(void);
-void func_000503E4(void *arg0);
+void func_000503E4(struct PafPngStruct *arg0);
 void func_00050400(void);
 void func_0005045C(void **arg0);
 void func_000504B4(struct Unk_func_000504B4_0 *arg0);
