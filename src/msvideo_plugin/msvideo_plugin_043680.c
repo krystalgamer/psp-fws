@@ -508,7 +508,7 @@ struct Moov5E278 {
     u8 pad88[0xC];
     u32 *udta;
 };
-extern "C" void func_0005E398(s32);
+extern "C" void func_0005E398(Mp4TrakBox *);
 
 extern "C" void func_0005E278(Moov5E278 *obj) {
     if (obj == NULL || obj->size == 0) {
@@ -521,7 +521,7 @@ extern "C" void func_0005E278(Moov5E278 *obj) {
     }
     for (u32 i = 0; i < obj->count; i++) {
         if (func_00042278((s32)obj, i) != 0) {
-            func_0005E398(func_00042278((s32)obj, i));
+            func_0005E398((Mp4TrakBox *)func_00042278((s32)obj, i));
             obj->size += *(u32 *)func_00042278((s32)obj, i);
         }
     }
@@ -538,8 +538,7 @@ extern "C" void func_0005E278(Moov5E278 *obj) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E278);
 #endif
 #if FW_VERSION == 100
-extern "C" void func_0005E398(s32 a0) {
-    Mp4TrakBox *arg0 = (Mp4TrakBox *)a0;
+extern "C" void func_0005E398(Mp4TrakBox *arg0) {
     s32 *temp_a0;
     s32 *temp_a0_2;
 
@@ -549,11 +548,11 @@ extern "C" void func_0005E398(s32 a0) {
         arg0->size = 0x64;
     }
     if (arg0->edtsSize != 0) {
-        func_0004447C((Mp4EdtsBox *)(a0 + 0x7C));
+        func_0004447C((Mp4EdtsBox *)((u8 *)arg0 + 0x7C));
         arg0->size = (s32) (arg0->size + arg0->edtsSize);
     }
     if (arg0->mdiaSize != 0) {
-        func_0005E520((Mp4MdiaBox *)(a0 + 0x98));
+        func_0005E520((Mp4MdiaBox *)((u8 *)arg0 + 0x98));
         arg0->size = (s32) (arg0->size + arg0->mdiaSize);
     }
     temp_a0 = arg0->tref;
@@ -601,7 +600,7 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
 
     arg0_->size = 8;
     if (arg0_->minfSize != 0) {
-        func_0005E5BC((u8 *)arg0_ + 0x94);
+        func_0005E5BC((Mp4MinfBox *)((u8 *)arg0_ + 0x94));
         arg0_->size = (s32) (arg0_->size + arg0_->minfSize);
     }
     if (arg0_->mdhdSize != 0) {
@@ -615,8 +614,7 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
     }
 }
 #if FW_VERSION == 100
-void func_0005E5BC(s32 a0) {
-    Mp4MinfBox *arg0 = (Mp4MinfBox *)a0;
+void func_0005E5BC(Mp4MinfBox *arg0) {
     s32 *temp_a0;
 
     arg0->size = 8;
@@ -629,13 +627,13 @@ void func_0005E5BC(s32 a0) {
         arg0->size = (s32) (arg0->size + 0x10);
     }
     if (arg0->dinfSize != 0) {
-        func_0005EA5C((Mp4DinfBox *)(a0 + 0x2C));
+        func_0005EA5C((Mp4DinfBox *)((u8 *)arg0 + 0x2C));
         arg0->size = (s32) (arg0->size + arg0->dinfSize);
     }
     temp_a0 = arg0->extStbl;
     if (__builtin_expect(temp_a0 == NULL, 1)) {
         if (arg0->stblSize != 0) {
-            func_0005E698((Mp4StblBox *)(a0 + 0x4C));
+            func_0005E698((Mp4StblBox *)((u8 *)arg0 + 0x4C));
             arg0->size = (s32) (arg0->size + arg0->stblSize);
         }
     } else {

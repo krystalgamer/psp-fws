@@ -1025,15 +1025,13 @@ struct S19FCC {
     paf::PhWidget *f6C;
 };
 static inline void show_w19fcc(paf::PhWidget *w) {
-    W19FCC *obj = (W19FCC *)w;
-    obj->f1FE = 1;
-    obj->f1FF = 1;
+    w->unk1FE = 1;
+    w->unk1FF = 1;
     w->UpdateCameras();
 }
 static inline void hide_w19fcc(paf::PhWidget *w) {
-    W19FCC *obj = (W19FCC *)w;
-    obj->f1FE = 0;
-    obj->f1FF = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
 }
 extern "C" void func_00019FCC(void *self_v) {

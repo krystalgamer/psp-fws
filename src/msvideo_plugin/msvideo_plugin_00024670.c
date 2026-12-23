@@ -96,13 +96,12 @@ struct Pair8 {
 };
 extern "C" void func_0005BBD8(s32, Pair8 *);
 
-s32 func_00024940(s32 self, s32 a, s32 v) {
-    CMutex *obj = (CMutex *)self;
+s32 func_00024940(CMutex *self, s32 a, s32 v) {
     u16 t = v;
-    obj->Lock();
+    self->Lock();
     Pair8 p = { a, t };
-    func_0005BBD8(self + 8, &p);
-    obj->Unlock();
+    func_0005BBD8((s32)((u8 *)self + 8), &p);
+    self->Unlock();
     return 1;
 }
 #else

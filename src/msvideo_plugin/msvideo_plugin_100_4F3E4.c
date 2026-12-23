@@ -78,14 +78,13 @@ void func_0003F6B0(VideoStateObj *arg0, s32 arg1) {
     if (arg0->unk08 == 0) {
 
     } else {
-        func_0004F6B4(((u8 *)arg0) + 8, arg1);
+        func_0004F6B4((s32 *)(((u8 *)arg0) + 8), arg1);
     }
 }
 
 extern "C" void func_000503E4(struct Chunk503E4 *chunk, s32, s32, struct Writer503E4 *writer);
 
-void func_0004F6B4(void *a0, s32 arg1) {
-    s32 *arg0 = (s32 *) a0;
+void func_0004F6B4(s32 *arg0, s32 arg1) {
     s32 *p;
     func_0003F09C((s32) &D_00049194, (s32) arg0, arg1);
     if (arg0[3] != 0) {

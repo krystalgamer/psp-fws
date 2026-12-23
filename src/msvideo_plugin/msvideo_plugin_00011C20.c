@@ -25,8 +25,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C20);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00011C68(s32 a0, u32 *arg1) {
-    char *arg0 = (char *)a0;
+extern "C" s32 func_00011C68(char *arg0, u32 *arg1) {
     s32 temp_s0;
     s32 temp_v0;
     u32 temp_v1;
@@ -34,8 +33,8 @@ extern "C" s32 func_00011C68(s32 a0, u32 *arg1) {
     void **temp_a0;
     void **temp_v0_2;
 
-    temp_s0 = a0 + 0x40;
-    func_0001FFF4((struct O1FFF4 *)temp_s0, (s32 *)(a0 + 0x9E4));
+    temp_s0 = (s32)(arg0 + 0x40);
+    func_0001FFF4((struct O1FFF4 *)temp_s0, (s32 *)(arg0 + 0x9E4));
     temp_v1 = ((MsvCoreState *)arg0)->unk9E0;
     temp_a2 = ((MsvCoreState *)arg0)->unk9E4;
     if (temp_v1 > temp_a2) {
