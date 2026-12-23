@@ -231,7 +231,7 @@ typedef char chk_SceNetApctlBssDesc[(sizeof(SceNetApctlBssDesc) == 0x50) ? 1 : -
 
 /* sceNetApctlGetBSSDescIDList output entry */
 typedef struct SceNetApctlBssId {
-    struct SceNetApctlBssId *next;
+    void *next;                 /* SceNetApctlBssId * (untyped in 1.00: it aliases the scan list's next) */
     s32 id;
 } SceNetApctlBssId;
 
@@ -362,7 +362,7 @@ typedef union {
 } SceNetApctlNetParam;
 
 typedef struct SceNetApctlScanEntry {
-    struct SceNetApctlScanEntry *next;
+    void *next; /* SceNetApctlScanEntry * */
     SceNetApctlBssDesc desc;
 } SceNetApctlScanEntry;
 
@@ -408,6 +408,13 @@ typedef struct {
     char file[128];             /* 0x6C */
     u8 options[4];              /* 0xEC magic cookie */
 } SceNetBootp;
+
+/* which area of a DHCP message holds the options (devkit 0.6.0 DWARF) */
+enum overload {
+    OVERLOAD_NONE = 0,
+    OVERLOAD_FILE = 1,
+    OVERLOAD_SNAME = 2,
+};
 
 typedef struct {
     u8 hl : 4;
@@ -577,7 +584,7 @@ struct Unk_D_00013F20 {
     s32 sock;                   /* 0x0 */
     SceUID sema;                /* 0x4 */
     SceUID thid;                /* 0x8 */
-    void *cb;                   /* 0xC */
+    void (*cb)(s32 event, s32 error); /* 0xC */
     SceNetApctlIpParam param;   /* 0x10 */
 };
 
@@ -976,10 +983,10 @@ s32 func_00006F34(s8 *opt, SceNetDhcpLease *l);
 s8 *func_00006FC8(void *pkt, s32 len, s8 tag);
 void func_0000708C(const u8 *src, u8 *dst, s32 n);
 void func_000070C0(s32 *arg0);
-s32 func_000070E8(void *pkt, s32 len, s32 area, u32 *overload);
-s32 func_00007244(void *pkt, void *arg, s8 tag, s32 area, u32 *overload);
+s32 func_000070E8(void *pkt, s32 len, enum overload area, u32 *overload);
+s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload);
 s32 func_00007324(void);
-s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, s32 area, u32 *overload);
+s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload area, u32 *overload);
 void *func_000073E4(const void *s, int c, int n);
 void *func_0000741C(void *dst, const void *src, s32 n);
 int func_00007490(const void *s1, const void *s2, int n);
@@ -1156,7 +1163,8 @@ s32 sceNetApctl_lib_C519EDCD(s32 arg0);
 M2C_UNK sceNetBpfClose();
 s32 sceNetBpfRead();
 M2C_UNK sceNetConfigAddMRoute(SceNetInAddrPacked *);
-s32 sceNetConfigDelIfaddr(s32);
+s32 sceNetConfigDelIfaddr(const void *ifname);
+s32 sceNetConfigDownInterface();
 s32 sceNetConfigFlushRoute();
 s32 sceNetConfigSetDNS(SceNetInAddrPacked *, SceNetInAddrPacked *);
 M2C_UNK sceNetConfigSetDefaultRoute(SceNetInAddrPacked *);

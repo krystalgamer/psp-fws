@@ -3586,7 +3586,40 @@ u16 func_00005E90(u16 *p, s32 nwords) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000059B0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 151
+s32 func_0000407C(const char *ifname, SceNetDhcpLease *l) {
+    s32 ret;
+    SceNetInAddrPacked addr;
+    SceNetInAddrPacked mask;
+    SceNetInAddrPacked brdaddr;
+    SceNetInAddrPacked current_addr;
+    SceNetInAddrPacked current_mask;
+    SceNetInAddrPacked current_brdaddr;
+
+    current_addr.s_addr = 0;
+    current_mask.s_addr = 0;
+    current_brdaddr.s_addr = 0;
+    ret = sceNetConfigGetIfaddr(ifname, &current_addr, &current_brdaddr, &current_mask);
+    if (ret < 0)
+        return ret;
+    addr.s_addr = l->yiaddr.s_addr;
+    mask.s_addr = 0;
+    brdaddr.s_addr = 0;
+    if (l->netmask != 0)
+        mask.s_addr = l->netmask;
+    else
+        mask.s_addr = func_00004270(&addr);
+    if (l->broadcast != 0)
+        brdaddr.s_addr = l->broadcast;
+    else
+        brdaddr.s_addr = addr.s_addr | ~mask.s_addr;
+    if (current_addr.s_addr == addr.s_addr && current_mask.s_addr == mask.s_addr
+        && current_brdaddr.s_addr == brdaddr.s_addr)
+        return 0;
+    ret = sceNetConfigSetIfaddr(ifname, &addr, &brdaddr, &mask);
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000407C);
 #endif
 

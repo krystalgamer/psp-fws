@@ -747,16 +747,16 @@ s8 *func_00006FC8(void *pkt, s32 len, s8 tag)
     u32 overload = 0;
     s8 *ret;
 
-    ret = (s8 *)func_00007244(pkt, (void *)len, tag, 0, &overload);
+    ret = func_00007244(pkt, len, tag, OVERLOAD_NONE, &overload);
     if (ret != NULL)
         return ret;
     if (overload & 1) {
-        ret = (s8 *)func_00007244(pkt, (void *)len, tag, 1, NULL);
+        ret = func_00007244(pkt, len, tag, OVERLOAD_FILE, NULL);
         if (ret != NULL)
             return ret;
     }
     if (overload & 2) {
-        ret = (s8 *)func_00007244(pkt, (void *)len, tag, 2, NULL);
+        ret = func_00007244(pkt, len, tag, OVERLOAD_SNAME, NULL);
         if (ret != NULL)
             return ret;
     }
@@ -803,7 +803,64 @@ void func_000070C0(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000070E8);
 
+#if FW_VERSION < 150
+/* the first option of the given kind in one option area, or NULL */
+s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload)
+{
+    SceNetBootp *bp = pkt;
+    s32 optSize;
+    s8 *opt;
+    s32 i;
+
+    switch (area) {
+    case OVERLOAD_NONE:
+        opt = (s8 *)&bp->options[4];
+        optSize = len - 0xF0;
+        break;
+    case OVERLOAD_FILE:
+        opt = (s8 *)bp->file;
+        optSize = sizeof(bp->file);
+        break;
+    case OVERLOAD_SNAME:
+        opt = (s8 *)bp->sname;
+        optSize = sizeof(bp->sname);
+        break;
+    default:
+        return NULL;
+    }
+    for (i = 0; i < optSize; i++) {
+        if (opt[i] == tag)
+            return &opt[i];
+        if (opt[i] == -1)
+            return NULL;
+        if (opt[i] == 0)
+            continue;
+        if (opt[i] == 52 && area == OVERLOAD_NONE) {
+            i += 2;
+            if (i >= optSize)
+                return NULL;
+            switch (opt[i]) {
+            case 1:
+                *overload &= 1;
+                break;
+            case 2:
+                *overload &= 2;
+                break;
+            case 3:
+                *overload = 0;
+                break;
+            }
+        } else {
+            if (i + 1 >= optSize)
+                return NULL;
+            i += (u8)opt[i + 1] + 1;
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007244);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007358);
 
@@ -821,9 +878,198 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000077D8);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
-#if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005678);
+#if FW_VERSION == 100
+/* type: 3 selecting, 5 renewing, 6 rebinding (the client states) */
+s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
+    u16 hw[8];
+    u16 maxsize;
+    s32 now;
+    s32 ret = 0x80410586;
+    s32 off;
+    SceNetDhcpFrame *tx = &dc->tx;
+    SceNetDhcpOptCfg *opt = &dc->opt;
 
+    memset(dc->unkBD8, 0, dc->pktLen + 2);
+    tx->bootp->op = 1;
+    tx->bootp->htype = dc->htype;
+    tx->bootp->hlen = dc->hlen;
+    __builtin_memcpy(hw, dc->hwaddr, 6);
+    {
+        SceNetBootp *bp = tx->bootp;
+        u32 a, b;
+        now = sceNetGetSystemClockSec();
+        a = func_00005E90(hw, 6);
+        b = func_00005E90((u16 *)&now, 2);
+        bp->xid = (a << 16) + b;
+    }
+    if (type == 3)
+        tx->bootp->ciaddr = 0;
+    else
+        tx->bootp->ciaddr = dc->lease->yiaddr.s_addr;
+    memcpy(tx->bootp->chaddr, dc->hwaddr, tx->bootp->hlen);
+    __builtin_memcpy(tx->bootp->options, D_00010ADC, 4);
+    tx->bootp->options[4] = 53;
+    tx->bootp->options[5] = 1;
+    tx->bootp->options[6] = 3;
+    off = 7;
+
+    if (opt->clientId != NULL) {
+        if (off + opt->clientId[1] + 3 < 0x138) {
+            tx->bootp->options[off++] = 61;
+            tx->bootp->options[off++] = opt->clientId[1] + 1;
+            tx->bootp->options[off++] = opt->clientId[0];
+            memcpy(&tx->bootp->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
+            off += opt->clientId[1];
+        }
+    }
+    if (type == 3) {
+        if (dc->lease->yiaddr.s_addr != 0 && off + 6 < 0x138) {
+            tx->bootp->options[off++] = 50;
+            tx->bootp->options[off++] = 4;
+            __builtin_memcpy(&tx->bootp->options[off], &dc->lease->yiaddr, 4);
+            off += 4;
+        } else {
+            return ret;
+        }
+        if (dc->lease->unk3E8 != 0 && off + 6 < 0x138) {
+            tx->bootp->options[off++] = 54;
+            tx->bootp->options[off++] = 4;
+            __builtin_memcpy(&tx->bootp->options[off], &dc->lease->unk3E8, 4);
+            off += 4;
+        } else {
+            return ret;
+        }
+    }
+    if (off + 4 < 0x138) {
+        tx->bootp->options[off++] = 57;
+        tx->bootp->options[off++] = 2;
+        maxsize = __builtin_allegrex_wsbh(0x240);
+        __builtin_memcpy(&tx->bootp->options[off], &maxsize, 2);
+        off += 2;
+    }
+    if (dc->param != NULL) {
+        if (dc->param->user[0] != 0) {
+            s32 len = strlen(dc->param->user) + 1;
+            if (off + len + 2 < 0x138) {
+                tx->bootp->options[off++] = 12;
+                tx->bootp->options[off++] = len;
+                memcpy(&tx->bootp->options[off], dc->param->user, len);
+                off += len;
+            }
+        }
+    }
+    if (opt->paramReq[0] != 0) {
+        if (off + opt->paramReq[0] + 2 < 0x138) {
+            tx->bootp->options[off++] = 55;
+            tx->bootp->options[off++] = opt->paramReq[0];
+            memcpy(&tx->bootp->options[off], &opt->paramReq[1], opt->paramReq[0]);
+            off += opt->paramReq[0];
+        }
+    }
+    tx->bootp->options[off] = 0xFF;
+    if (type == 5)
+        return 0;
+    if (type == 3) {
+        func_00008300(dc, tx, 0, 0xFFFFFFFF);
+        return 0;
+    }
+    if (type == 6) {
+        func_00008300(dc, tx, dc->lease->yiaddr.s_addr, 0xFFFFFFFF);
+        return 0;
+    }
+    return 0x80410586;
+}
+#elif FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005678);
+#endif
+
+#if FW_VERSION == 100
+/* arpans: the offered address answered an ARP probe */
+s32 func_00005B2C(SceNetDhcpCtx *dc, s32 arpans) {
+    char msg[0x100];
+    char ipstr[0x10];
+    u16 hw[8];
+    s32 now;
+    s32 mlen;
+    s32 off;
+    s32 ret = 0x80410586;
+    SceNetDhcpFrame *tx = &dc->tx;
+    SceNetDhcpOptCfg *opt;
+
+    memset(dc->unkBD8, 0, dc->pktLen + 2);
+    if (arpans) {
+        strcpy(msg, "Such IP address (");
+        mlen = 17;
+        if (sceNetInetInetNtop(2, &dc->lease->yiaddr, ipstr, 16) != NULL) {
+            strcpy(&msg[17], ipstr);
+            mlen = strlen(ipstr) + 17;
+        }
+        strcpy(&msg[mlen], ") is already in use");
+    } else {
+        strcpy(msg, "Such IP address (");
+        mlen = 17;
+        if (sceNetInetInetNtop(2, &dc->lease->yiaddr, ipstr, 16) != NULL) {
+            strcpy(&msg[17], ipstr);
+            mlen = strlen(ipstr) + 17;
+        }
+        strcpy(&msg[mlen], ") is't preferable");
+    }
+    tx->bootp->op = 1;
+    tx->bootp->htype = dc->htype;
+    tx->bootp->hlen = dc->hlen;
+    __builtin_memcpy(hw, dc->hwaddr, 6);
+    {
+        SceNetBootp *bp = tx->bootp;
+        u32 a, b;
+        now = sceNetGetSystemClockSec();
+        a = func_00005E90(hw, 6);
+        b = func_00005E90((u16 *)&now, 2);
+        bp->xid = (a << 16) + b;
+    }
+    memcpy(tx->bootp->chaddr, dc->hwaddr, tx->bootp->hlen);
+    __builtin_memcpy(tx->bootp->options, D_00010ADC, 4);
+    tx->bootp->options[4] = 53;
+    tx->bootp->options[5] = 1;
+    tx->bootp->options[6] = 4;
+    off = 7;
+
+    if (dc->lease->yiaddr.s_addr != 0 && off + 6 < 0x138) {
+        tx->bootp->options[off++] = 50;
+        tx->bootp->options[off++] = 4;
+        __builtin_memcpy(&tx->bootp->options[off], &dc->lease->yiaddr, 4);
+        off += 4;
+    } else {
+        return ret;
+    }
+    opt = &dc->opt;
+    if (opt->clientId != NULL) {
+        if (off + opt->clientId[1] + 3 < 0x138) {
+            tx->bootp->options[off++] = 61;
+            tx->bootp->options[off++] = opt->clientId[1] + 1;
+            tx->bootp->options[off++] = opt->clientId[0];
+            memcpy(&tx->bootp->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
+            off += opt->clientId[1];
+        }
+    }
+    if (dc->lease->unk3E8 != 0 && off + 6 < 0x138) {
+        tx->bootp->options[off++] = 54;
+        tx->bootp->options[off++] = 4;
+        __builtin_memcpy(&tx->bootp->options[off], &dc->lease->unk3E8, 4);
+        off += 4;
+    } else {
+        return ret;
+    }
+    if ((u32)(off + strlen(msg) + 2) < 0x138) {
+        tx->bootp->options[off++] = 56;
+        tx->bootp->options[off++] = strlen(msg);
+        memcpy(&tx->bootp->options[off], msg, strlen(msg));
+        off += strlen(msg);
+    }
+    tx->bootp->options[off] = 0xFF;
+    func_00008300(dc, tx, 0, dc->rx.ip->src);
+    return 0;
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
@@ -1154,7 +1400,126 @@ err_init:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 #endif
 
+#if FW_VERSION == 100
+/* the PPPoE client thread: brings the link up, polls it and reports events (1 up, 2 down, 3 error) */
+s32 func_00006D34(SceSize args, void *argp) {
+    s32 ret = 0;
+    SceNetInAddrPacked addr;
+    SceNetInAddrPacked broadaddr;
+    SceNetInAddrPacked hisaddr;
+    struct {
+        char ifname[16];
+        s32 phase;
+    } status;
+    struct {
+        char ifname[16];
+        s32 flags;
+        u32 myaddr;
+        u32 hisaddr;
+        u32 dns[2];
+    } ipcp;
+    SceNetInAddrPacked primdns;
+    SceNetInAddrPacked secdns;
+
+    addr.s_addr = __builtin_allegrex_wsbw(0);
+    broadaddr.s_addr = __builtin_allegrex_wsbw(1);
+    ret = sceNetConfigSetIfaddr(D_00010DA4, &addr, &broadaddr, NULL);
+    if (ret < 0)
+        goto error;
+    __builtin_memset(&status, 0, sizeof(status));
+    strncpy(status.ifname, D_00010DA4, 16);
+    __builtin_memset(&ipcp, 0, sizeof(ipcp));
+    strncpy(ipcp.ifname, D_00010DA4, 16);
+    for (;;) {
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC014697B, &status) < 0) {
+            ret = 0x80410380;
+            goto error;
+        }
+        if (status.phase == 0) {
+            ret = func_000070FC();
+            goto error;
+        }
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC0246978, &ipcp) < 0) {
+            ret = 0x80410380;
+            goto error;
+        }
+        ret = sceKernelPollSema(D_00013F20->sema, 1);
+        if (ret == 0)
+            goto down;
+        if (ret != 0x800201AD)
+            goto error;
+        if (ipcp.flags & 0x10)
+            break;
+        sceKernelDelayThread(1000000);
+    }
+up:
+    addr.s_addr = __builtin_allegrex_wsbw(ipcp.myaddr);
+    hisaddr.s_addr = __builtin_allegrex_wsbw(ipcp.hisaddr);
+    ret = sceNetConfigSetIfaddr(D_00010DA4, &addr, &hisaddr, NULL);
+    if (ret < 0)
+        goto error;
+    ret = sceNetConfigSetDefaultRoute(&hisaddr);
+    if (ret < 0)
+        goto error;
+    primdns.s_addr = 0;
+    secdns.s_addr = 0;
+    if (D_00013F20->param.manualDns != 0) {
+        sceNetInetInetAton(D_00013F20->param.primaryDns, &primdns);
+        if (primdns.s_addr != 0) {
+            sceNetInetInetAton(D_00013F20->param.secondaryDns, &secdns);
+            if (secdns.s_addr == 0 && (ipcp.flags & 4))
+                secdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[0]);
+        }
+    } else {
+        if (ipcp.flags & 4)
+            primdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[0]);
+        else
+            primdns.s_addr = 0;
+        if (ipcp.flags & 8) {
+            if (primdns.s_addr == 0)
+                primdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[1]);
+            else
+                secdns.s_addr = __builtin_allegrex_wsbw(ipcp.dns[1]);
+        } else {
+            secdns.s_addr = 0;
+        }
+    }
+    ret = sceNetConfigSetDNS(&primdns, &secdns);
+    if (ret < 0)
+        goto error;
+    if (D_00013F20->cb != NULL)
+        D_00013F20->cb(1, 0);
+    for (;;) {
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC014697B, &status) < 0) {
+            ret = 0x80410380;
+            goto error;
+        }
+        if (status.phase == 0) {
+            ret = func_000070FC();
+            goto error;
+        }
+        ret = sceKernelPollSema(D_00013F20->sema, 1);
+        if (ret == 0)
+            goto down;
+        if (ret != 0x800201AD)
+            goto error;
+        sceKernelDelayThread(1000000);
+    }
+error:
+    if (D_00013F20->cb != NULL)
+        D_00013F20->cb(3, ret);
+    sceKernelWaitSema(D_00013F20->sema, 1, NULL);
+down:
+    sceNetConfigDownInterface(D_00010DA4);
+    sceKernelDelayThread(100000);
+    sceNetConfigDelIfaddr(D_00010DA4);
+    if (D_00013F20->cb != NULL)
+        D_00013F20->cb(2, ret);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000070FC(void) {
