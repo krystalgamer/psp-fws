@@ -1611,7 +1611,7 @@ extern "C" void func_00005350(s32 status, struct Image67FC *img) {
 
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
             ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+            w->KillTimerCB(0x1000002);
         }
     }
 }
@@ -1690,7 +1690,7 @@ void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC *arg);
 
 static inline void SetRot5534(paf::PhWidget *w, const vec4 &v) {
     w->SetRot_ontimer(v, 0, 0);
-    ((paf::PhHandler *)w)->KillTimerCB(0x1000006);
+    w->KillTimerCB(0x1000006);
 }
 
 static inline void Show5534(paf::PhWidget *w, bool b) {
@@ -2180,17 +2180,17 @@ extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC 
         {
             paf::PhWidget *w = arg->w0;
             w->SetPos_ontimer(vec4(-pos.x, -pos.y, 0.0f, 1.0f), 0);
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
         }
         {
             paf::PhWidget *w = arg->w0;
             w->vfunc58(arg->vec10);
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000004);
+            w->KillTimerCB(0x1000004);
         }
         {
             paf::PhWidget *w = arg->w0;
             w->SetScale_ontimer(vec4(1.0f / scale.x, 1.0f / scale.y, 1.0f, 1.0f));
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000005);
+            w->KillTimerCB(0x1000005);
         }
 
         paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
@@ -2210,7 +2210,7 @@ extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC 
         {
             paf::PhWidget *w = arg->w0;
             w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+            w->KillTimerCB(0x1000002);
         }
 
         delete arg;
@@ -2453,10 +2453,10 @@ struct W1B7B4 {
 
 void Unk_D_00031B40::HideOverlay() {
     Unk_D_00031B40 *self = this;
-    W1B7B4 *w = (W1B7B4 *) D_00031B30->FindWidget((const char *) &D_000301C4);
+    paf::PhWidget *w = D_00031B30->FindWidget((const char *) &D_000301C4);
     if (w != 0) {
-        w->v54(1, 0.3f);
-        ((paf::PhHandler *) w)->KillTimerCB(0x1000003);
+        w->vfunc54(1, 0.3f);
+        w->KillTimerCB(0x1000003);
         float t = 200.0f;
         w->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     }

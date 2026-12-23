@@ -403,14 +403,14 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
     default: {
         paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
             w->SetPos(D_000247A0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247B0);
             w->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000155D8, 0);
         }
         w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CF4);
         if (w != 0) {
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
             w->SetPos(D_000247D0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247E0);
         }
@@ -431,9 +431,9 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
         func_00024298(obj);
         paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
-            if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
-                ((paf::PhHandler *) w)->KillTimerCB(1);
+            w->KillTimerCB(0x1000001);
+            if ((u8) w->IsTimerCB(1)) {
+                w->KillTimerCB(1);
             }
             w->SetPos(D_00024760);
             vec4 v = (D_000256E8 == 1) ? D_00024770 : D_00024780;
@@ -452,18 +452,18 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
         D_00031B30->PageOpen(D_00030CAC, 0, 0);
         paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
         if (w != 0) {
-            if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
-                ((paf::PhHandler *) w)->KillTimerCB(1);
+            if ((u8) w->IsTimerCB(1)) {
+                w->KillTimerCB(1);
             }
             vec4 p0 = (D_000256E8 == 1) ? D_00024770 : D_00024780;
             vec4 p1 = (D_000256E8 == 1) ? D_00024790 : D_000247A0;
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
             w->SetPos(p0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, p1);
         }
         w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CF4);
         if (w != 0) {
-            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
+            w->KillTimerCB(0x1000001);
             w->SetPos(D_000247C0);
             w->SetAnim(0x1000001, 350.0f, 0.0f, 4, D_000247D0);
         }
@@ -952,8 +952,8 @@ void func_00022E30(s32 a) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C74);
 
     if (w != NULL) {
-        if ((u8) ((paf::PhHandler *) w)->IsTimerCB(0) != 0) {
-            ((paf::PhHandler *) w)->KillTimerCB(0);
+        if ((u8) w->IsTimerCB(0) != 0) {
+            w->KillTimerCB(0);
         }
         w->SetTimeout(0, D_00031AE8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024760, NULL);
     }
@@ -1358,8 +1358,8 @@ extern "C" void func_00024298(void *unused_) {
             w3->SetPos(vec4(159.0f, y, 0.0f, 1.0f));
             paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00031064);
             if (w != 0) {
-                ((PhW24298 *) w)->f1FE = 0;
-                ((PhW24298 *) w)->f1FF = 0;
+                w->unk1FE = 0;
+                w->unk1FF = 0;
                 w->UpdateCameras();
             }
             break;
@@ -1370,8 +1370,8 @@ extern "C" void func_00024298(void *unused_) {
             w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
             paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
             if (w != 0) {
-                ((PhW24298 *) w)->f1FE = 0;
-                ((PhW24298 *) w)->f1FF = 0;
+                w->unk1FE = 0;
+                w->unk1FF = 0;
                 w->UpdateCameras();
             }
             break;
@@ -1382,8 +1382,8 @@ extern "C" void func_00024298(void *unused_) {
             w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
             paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
             if (w != 0) {
-                ((PhW24298 *) w)->f1FE = 0;
-                ((PhW24298 *) w)->f1FF = 0;
+                w->unk1FE = 0;
+                w->unk1FF = 0;
                 w->UpdateCameras();
             }
             break;
