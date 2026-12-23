@@ -7371,7 +7371,7 @@ void func_00066DB4(char *self);
 void func_00066E10(char *self);
 void func_0007E574(char *self);
 s32 func_0003F754(s32);
-void func_0003F504(void *);
+s32 func_0003F504(void *);
 void func_00056BD8(char *self);
 void func_00056C30(char *self);
 void func_00057360(void *);

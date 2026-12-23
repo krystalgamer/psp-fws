@@ -2823,8 +2823,11 @@ template<class T> struct Iter3F494 {
     Iter3F494(T *x) : p(x) {}
     Iter3F494(const Iter3F494 &o) : p(o.p) {}
     ~Iter3F494() {}
+    Iter3F494 operator++(int) { Iter3F494 t(*this); p++; return t; }
     Iter3F494 &operator+=(s32 n) { p += n; return *this; }
     Iter3F494 operator+(s32 n) const { Iter3F494 t(*this); return t += n; }
+    bool operator==(const Iter3F494 &o) const { return p == o.p; }
+    T operator*() const { return *p; }
 };
 struct V_FB5C;
 struct It_FB5C;
@@ -2833,6 +2836,7 @@ struct Vec3F494 {
     int *data;
     s32 size;
     Iter3F494<int> begin() { return Iter3F494<int>(data); }
+    Iter3F494<int> end() { return Iter3F494<int>(data + size); }
     Iter3F494<int> erase(Iter3F494<int> pos) {
         return ((Iter3F494<int> (*)(Vec3F494 *, Iter3F494<int>, Iter3F494<int>))func_0003FB5C)(this, pos, pos + 1);
     }
@@ -2845,11 +2849,21 @@ extern "C" s32 func_0003F494(s32 a0) {
     v->erase(it);
     return 1;
 }
+
+extern "C" s32 func_0003F504(void *a0) {
+    for (Iter3F494<int> it = ((Vec3F494 *)&D_000E1764)->begin(); !(it == ((Vec3F494 *)&D_000E1764)->end()); it++) {
+        if (*it == (s32)a0) {
+            ((Vec3F494 *)&D_000E1764)->erase(it);
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F494);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F504);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0003F58C(int a);
