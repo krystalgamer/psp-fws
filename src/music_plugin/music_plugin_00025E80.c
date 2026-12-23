@@ -230,8 +230,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_000263EC);
 extern "C" s32 func_0002A5E4(s32, s32, M2C_UNK *, s32);
 extern "C" const char D_0005D7E0[];
 extern "C" s32 vshMSAudioInitTrack(s32, s32, s32, s32);
-extern "C" s32 func_0002647C(s32 arg0, s32 arg1_) {
-    const u8 *arg1 = (const u8 *) arg1_;
+extern "C" s32 func_0002647C(s32 arg0, const u8 *arg1) {
     struct { u8 *ptr; s32 len; } info;
     u8 *buf;
     s32 size = 0x4000;
@@ -251,7 +250,7 @@ extern "C" s32 func_0002647C(s32 arg0, s32 arg1_) {
         }
         if (ret == 0) {
             func_00024710();
-            ret = vshMSAudioInitTrack(arg0, arg1_, (s32) &info, 0);
+            ret = vshMSAudioInitTrack(arg0, (s32)arg1, (s32) &info, 0);
         }
         func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D7E0, 0x55F);
     }
@@ -262,7 +261,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_0002647C);
 #endif
 
 void func_000265A0(s32 arg0, s32 arg1) {
-    func_0002647C(arg0, arg1);
+    func_0002647C(arg0, (const u8 *)arg1);
 }
 
 extern "C" s32 func_000265BC(void) {

@@ -269,11 +269,11 @@ s32 func_00019800(MusicMainObj *arg0) {
 
 #if FW_VERSION == 100
 extern "C" {
-s32 func_00019948(void *, s32);
+s32 func_00019948(struct Self19948 *, s32);
 s32 func_00019A8C(s32, s32);
 }
 extern "C" s32 func_00019808(u8 *arg0, s32 arg1) {
-    func_00019948(arg0, arg1);
+    func_00019948((Self19948 *)arg0, arg1);
     if ((arg1 & 1) != 0) {
         if ((u8) func_00019A84((s32) arg0, (s32) (arg0 + 0x405)) != 0) {
             Class_0005CF08 *p = new Class_0005CF08();
@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019808);
 #endif
 
 s32 func_0001992C(void *arg0) {
-    return func_00019948(arg0, -1);
+    return func_00019948((Self19948 *)arg0, -1);
 }
 
 struct V_19B2C;
@@ -338,8 +338,7 @@ struct Self19948 {
     V_19B2C v;
 };
 
-extern "C" s32 func_00019948(void *self_, s32 mask) {
-    Self19948 *self = (Self19948 *)self_;
+extern "C" s32 func_00019948(Self19948 *self, s32 mask) {
     if (self->v.size() > 0) {
         It_19B2C it = self->v.begin();
         while (it != self->v.end()) {

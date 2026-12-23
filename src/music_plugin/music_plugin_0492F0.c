@@ -37,8 +37,7 @@ struct Obj493F8 {
 extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8, s32 *);
 extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *);
 
-extern "C" s32 func_000493F8(void *self_v, s32 *err) {
-    Obj493F8 *self = (Obj493F8 *) self_v;
+extern "C" s32 func_000493F8(Obj493F8 *self, s32 *err) {
     if (self->f14 == 0 || self->f18 == 0) {
         *err = -1;
         return 0;
@@ -75,8 +74,8 @@ struct S_49504 {
     s32 w14;
     void *p18;
 };
-extern "C" s32 func_000493F8(void *, s32 *);
-extern "C" s32 func_000495C4(void *, s32, s32 *);
+extern "C" s32 func_000493F8(Obj493F8 *, s32 *);
+extern "C" s32 func_000495C4(struct Self495C4 *, const char *, s32 *);
 
 extern "C" s32 func_00049504(S_49504 *self, s32 a1, s32 *err) {
     if (self->w14 == 0 || self->p18 == 0) {
@@ -84,13 +83,13 @@ extern "C" s32 func_00049504(S_49504 *self, s32 a1, s32 *err) {
         return 0;
     }
     if (func_000499B4(self->p18) == 0) {
-        if (func_000493F8(self, err) == 0) {
+        if (func_000493F8((Obj493F8 *)self, err) == 0) {
             return 0;
         }
     }
     s32 old = self->w10;
     self->w10 = *(s32 *) func_000499DC((s32) self->p18) + 10;
-    if (func_000495C4(self, a1, err) != 0) {
+    if (func_000495C4((Self495C4 *)self, (const char *)a1, err) != 0) {
         return 1;
     }
     self->w10 = old;
@@ -110,15 +109,13 @@ void *func_0004D020(s32, s32, s32, s32, s32 *);
 s32 func_0004B244(void *, s32, s32 *);
 }
 
-extern "C" s32 func_000495C4(void *self_, s32 tag_, s32 *outErr) {
-    Self495C4 *self = (Self495C4 *) self_;
-    const char *tag = (const char *) tag_;
+extern "C" s32 func_000495C4(Self495C4 *self, const char *tag, s32 *outErr) {
     if (self->unk14 == 0 || self->unk18 == 0) {
         *outErr = -1;
         return 0;
     }
     if (func_000499B4((void *) self->unk18) == 0) {
-        if (func_000493F8(self, outErr) == 0) {
+        if (func_000493F8((Obj493F8 *)self, outErr) == 0) {
             return 0;
         }
     }
@@ -368,7 +365,7 @@ extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32 flag_, s32 *out) {
             obj->unk20 = 0;
             return 1;
         }
-        if (func_0004AD0C((s32) p) != 0) {
+        if (func_0004AD0C(p) != 0) {
             obj->unk20 = 1;
             *out = 0x1000;
             return 1;

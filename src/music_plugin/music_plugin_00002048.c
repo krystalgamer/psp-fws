@@ -1213,8 +1213,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
 #if FW_VERSION == 100
 extern "C" {
     extern const char D_0005BE24[];
-    void func_0000BDF4(s32, paf::PhXmList *, s32);
-    void func_0000C63C(s32, paf::PhXmList *, s32);
+    void func_0000BDF4(struct ItemBDF4 *, struct WgtVirtC63C *, s32);
+    void func_0000C63C(s32, struct WgtVirtC63C *, s32);
 }
 
 extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
@@ -1236,10 +1236,10 @@ extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     s32 item = func_00016850(D_00061E34, D_00061E14, idx);
     switch (*(s32 *) (item + 4)) {
     case 1:
-        func_0000BDF4(item, list, idx);
+        func_0000BDF4((ItemBDF4 *)item, (WgtVirtC63C *)list, idx);
         break;
     case 2:
-        func_0000C63C(item, list, idx);
+        func_0000C63C(item, (WgtVirtC63C *)list, idx);
         break;
     }
 }
@@ -1335,7 +1335,7 @@ struct List64B4 {
 extern "C" s32 func_00015BAC(s32, s32, s32);
 extern "C" s32 func_00016088(s32, void *, V16_64B4, u8);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
-extern "C" void func_0000ECC8(void *, s32, s32, paf::SurfaceRCPtr<paf::Surface>);
+extern "C" void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 extern "C" void func_000131D0(void *);
 extern "C" s32 Job_Start(s32, void *, void *, s32, s32, void *);
 
@@ -1346,7 +1346,7 @@ extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
         if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
             { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
             paf::SurfaceRCPtr<paf::Surface> sp = func_00016310(D_00061E34, arg->item, 0, arg->fC);
-            func_0000ECC8(arg->item, arg->f4, arg->f8, sp);
+            func_0000ECC8((ItemECC8 *)arg->item, (paf::PhWidget *)arg->f4, arg->f8, sp);
         } else if (arg->v16.img != NULL) {
             delete arg->v16.img;
         }
@@ -1492,7 +1492,7 @@ s32 func_000179E4(s32, s32);
 void sceVshCommonGui_ADB52779(s32);
 s32 func_00014020(void *);
 paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
-void func_0000ECC8(void *, s32, s32, paf::SurfaceRCPtr<paf::Surface>);
+void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 s32 func_00010C84(void);
 }
 
@@ -1535,7 +1535,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
             list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
             if (func_00013EA0((s32)item) == 0) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
-                func_0000ECC8(item, (s32)list, D_00061E18, surf);
+                func_0000ECC8((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
                 bool hasSurf = (surf.ptr != NULL);
                 if (hasSurf) {
                     Surf68D4 *sp = (Surf68D4 *)surf.ptr;
@@ -1586,7 +1586,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
             bool isDir = (item->type == 1);
             if (isDir && item->f58 == 5) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
-                func_0000ECC8(item, (s32)list, D_00061E18, surf);
+                func_0000ECC8((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
                 if (surf.ptr != NULL) {
                     Surf68D4 *sp = (Surf68D4 *)surf.ptr;
                     list->IconSize(D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
@@ -1596,7 +1596,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 }
             } else if (func_00013EA0((s32)item) == 0) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
-                func_0000ECC8(item, (s32)list, D_00061E18, surf);
+                func_0000ECC8((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
                 bool hasSurf = (surf.ptr != NULL);
                 if (hasSurf) {
                     Surf68D4 *sp = (Surf68D4 *)surf.ptr;
@@ -1858,7 +1858,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
 #if FW_VERSION == 100
 extern "C" {
 s32 func_00016850(s32, s32, s32);
-void func_0000E1A8(void *, s32);
+void func_0000E1A8(void *, struct WgtVirtE1A8 *);
 void func_0000DCFC(void *, paf::PhWidget *w);
 void func_0000DAB4(void *, paf::PhWidget *w);
 }
@@ -1887,7 +1887,7 @@ extern "C" void func_00007B24(s32 arg0) {
             }
             break;
         case 2:
-            func_0000E1A8(item, arg0);
+            func_0000E1A8(item, (WgtVirtE1A8 *)arg0);
             break;
     }
 }
@@ -3745,9 +3745,7 @@ struct ItemBDF4 {
     char *f84;
 };
 
-extern "C" void func_0000BDF4(s32 item_, paf::PhXmList *list_, s32 idx) {
-    ItemBDF4 *item = (ItemBDF4 *)item_;
-    WgtVirtC63C *list = (WgtVirtC63C *)list_;
+extern "C" void func_0000BDF4(ItemBDF4 *item, WgtVirtC63C *list, s32 idx) {
     u16 buf[10];
     WStrC63C str;
     s32 count = func_000165FC(D_00061E34, (s32)item);
@@ -3841,14 +3839,13 @@ extern "C" void func_0000BDF4(s32 item_, paf::PhXmList *list_, s32 idx) {
     list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
     list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
     if (func_0001415C((s32)item) != 0) {
-        list_->AnimIconPlay(idx, 0.5f);
+        ((paf::PhXmList *)list)->AnimIconPlay(idx, 0.5f);
     } else {
-        list_->AnimIconStop(idx);
+        ((paf::PhXmList *)list)->AnimIconStop(idx);
     }
 }
 
-extern "C" void func_0000C63C(s32 item, paf::PhXmList *list_, s32 idx) {
-    WgtVirtC63C *list = (WgtVirtC63C *)list_;
+extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
     WStrC63C str;
     paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)NULL);
     s32 status = 0;
@@ -3960,9 +3957,9 @@ extern "C" void func_0000C63C(s32 item, paf::PhXmList *list_, s32 idx) {
     list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
     list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
     if (func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
-        list_->AnimIconPlay(idx, 0.5f);
+        ((paf::PhXmList *)list)->AnimIconPlay(idx, 0.5f);
     } else {
-        list_->AnimIconStop(idx);
+        ((paf::PhXmList *)list)->AnimIconStop(idx);
     }
 }
 #else
@@ -4284,8 +4281,7 @@ static inline const u16 *call3434(s32 codec) {
     return ((const u16 *(*)(s32))func_00003434)(codec);
 }
 
-extern "C" void func_0000E1A8(void *item, s32 list_) {
-    WgtVirtE1A8 *list = (WgtVirtE1A8 *)list_;
+extern "C" void func_0000E1A8(void *item, WgtVirtE1A8 *list) {
     u16 buf[0x32];
     WStrE1A8 str;
     PropE1A8 *prop = NULL;
@@ -4423,9 +4419,7 @@ extern paf::SurfaceRCPtr<paf::Surface> D_00061F68;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
 
-extern "C" void func_0000ECC8(void *itemArg, s32 widgetArg, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
-    ItemECC8 *item = (ItemECC8 *) itemArg;
-    paf::PhWidget *widget = (paf::PhWidget *) widgetArg;
+extern "C" void func_0000ECC8(ItemECC8 *item, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
     if (surf.ptr != NULL) {
         s32 base = idx << 16;
         widget->SetStyle(base | 7, 0x19, 3);
@@ -4535,7 +4529,7 @@ extern "C" void func_000101A8(void) {
                 list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
                 if (func_00013EA0((s32)item) == 0) {
                     paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
-                    func_0000ECC8(item, (s32)list, focus, surf);
+                    func_0000ECC8((ItemECC8 *)item, (paf::PhWidget *)list, focus, surf);
                     bool hasSurf = (surf.ptr != NULL);
                     if (hasSurf) {
                         Surf101A8 *sp = (Surf101A8 *)surf.ptr;

@@ -55,11 +55,11 @@ Class_0005FD60::~Class_0005FD60() {
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 func_000475A0(s32 arg0) {
-    return func_0005620C(arg0 + 4);
+    return func_0005620C((Self56128 *)(arg0 + 4));
 }
 #else
 void func_000475A0(s32 arg0) {
-    func_0005620C(arg0 + 4);
+    func_0005620C((Self56128 *)(arg0 + 4));
 }
 #endif
 
@@ -687,12 +687,12 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060578);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060588);
 
-s32 func_0004AD0C(s32 arg0) {
+s32 func_0004AD0C(const void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
     if (arg0 != 0) {
-        var_v1 = sce_paf_private_memcmp(arg0, (s32) "ID3", 3) == 0;
+        var_v1 = sce_paf_private_memcmp((s32) arg0, (s32) "ID3", 3) == 0;
     }
     return var_v1;
 }

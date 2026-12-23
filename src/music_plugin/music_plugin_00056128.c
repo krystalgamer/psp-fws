@@ -65,8 +65,7 @@ extern "C" void func_00056198(Self56128 *self) {
     }
 }
 
-extern "C" s32 func_0005620C(s32 self_) {
-    Self56128 *self = (Self56128 *) self_;
+extern "C" s32 func_0005620C(Self56128 *self) {
     Stat56128 st;
     s32 ret = sceIoGetstat(self->path.c_str(), &st);
     if (ret < 0) {

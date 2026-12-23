@@ -118,10 +118,9 @@ Arr_00013558::~Arr_00013558() {
 struct VArr13794;
 extern "C" void func_00013794(struct VArr13794 *, s32);
 
-extern "C" void func_00013598(void *arr, const s32 *v) {
-    MusicMainObj *obj = (MusicMainObj *)arr;
+extern "C" void func_00013598(MusicMainObj *obj, const s32 *v) {
     if (obj->unk08 < obj->unk04 + 1) {
-        func_00013794((struct VArr13794 *)arr, obj->unk08 + 10);
+        func_00013794((struct VArr13794 *)obj, obj->unk08 + 10);
     }
     s32 *slot = &((s32 *)obj->unk00)[obj->unk04];
     if (__builtin_expect(slot != 0, 1)) {
@@ -136,8 +135,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-extern "C" void *func_0000150C(void *self_, const u16 *s, s32 n) {
-    VWStr178 *self = (VWStr178 *)self_;
+extern "C" void *func_0000150C(VWStr178 *self, const u16 *s, s32 n) {
     if (self->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(self->buf);
     }

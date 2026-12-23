@@ -3589,7 +3589,7 @@ s32 func_00019800(MusicMainObj *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019808);
 
 s32 func_0001992C(void *arg0) {
-    return func_00019948(arg0, -1);
+    return func_00019948((Self19948 *)arg0, -1);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019948);

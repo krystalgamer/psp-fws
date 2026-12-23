@@ -9,7 +9,7 @@
 extern "C" {
 extern char D_0005D9C8[];
 s32 sce_paf_private_printf(const char *, ...);
-s32 func_00028654(void *, void *);
+s32 func_00028654(struct State28654 *, void *);
 void func_000290B8(void *, s32, s32, s32);
 }
 struct Cb28484 {
@@ -49,7 +49,7 @@ extern "C" s32 func_00028484(Self28484 *self, void *buf) {
             if (((u32) buf & 7) != 0) {
                 sce_paf_private_printf("NOT aligned 8 bytes bounds!\r\n", D_0005D9C8, 0x3E9);
             }
-            err = func_00028654(self, buf);
+            err = func_00028654((State28654 *)self, buf);
             ret = (err != 0) ? 3 : 0;
         } else {
             func_000290B8(self->unk148, self->unk0, self->unk144, self->unk110);
@@ -111,8 +111,7 @@ s32 func_00022368(void);
 s32 func_000266EC(s32, s32, s32, s32, Msg28654 *);
 }
 
-extern "C" s32 func_00028654(void *a0_, void *a1_) {
-    State28654 *a0 = (State28654 *)a0_;
+extern "C" s32 func_00028654(State28654 *a0, void *a1_) {
     u8 *p10 = (u8 *)a1_ + 0x10;
     a1_ = (u8 *)a1_ + a0->f128;
     s32 sp0;
