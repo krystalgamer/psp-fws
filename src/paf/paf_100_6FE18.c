@@ -301,7 +301,7 @@ static inline __attribute__((always_inline)) void init_MsgDlg_C9540(MsgDlg_C9540
     self->f98 = 0;
     self->fE4 = 0;
     if (parent != 0) {
-        ((paf::PhHandler *)parent)->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000CAC78, self);
+        parent->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000CAC78, self);
         paf::PhPlane *plane = (paf::PhPlane *)::operator new(0x330);
         new (plane) paf::PhPlane(parent, 0);
         self->w88 = plane;
@@ -391,6 +391,8 @@ struct Obj_C990C {
     Vec_C990C vecB8;
     u8 padC0[0x2C];
     Cfg_C990C *unkEC;
+
+    void Method(float *out_w, float *out_h);
 };
 struct Cfg_C9A34;
 struct Dlg_C990C { void Method(float *out_w, float *out_h); };
@@ -411,14 +413,13 @@ struct Obj_C9A34 {
     void SetSize(float bw, float bh);
 };
 
-void Dlg_C990C::Method(float *out_w, float *out_h) {
-    Obj_C990C *self = (Obj_C990C *) this;
-    Vec_C990C *v = &self->vecB8;
+void Obj_C990C::Method(float *out_w, float *out_h) {
+    Vec_C990C *v = &this->vecB8;
     for (s32 i = 0; i < v->size; i++) {
         vec4 sz;
-        void **w = (*(void ***) ((u8 *) self->vecB8.data + (i << 2)));
+        void **w = (*(void ***) ((u8 *) this->vecB8.data + (i << 2)));
         ((s32 (*)(void *, s32, s32, vec4 *)) (*(void ***) w)[0xA4 / 4])(w, 1, 0x12, &sz);
-        if (i > 0) *out_w += self->unkEC->unk44;
+        if (i > 0) *out_w += this->unkEC->unk44;
         *out_w += sz.x;
         if (*out_h < sz.y) *out_h = sz.y;
     }
@@ -498,24 +499,25 @@ struct Obj_C9B0C {
     u8 pad90[0x1C];
     u8 unkAC[0x40];
     Cfg_C9B0C *unkEC;
+
+    void Method();
 };
 static inline void set_v58_C9B0C(void *w, vec4 const &v) {
     ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x58 / 4])(w, v);
     ((paf::PhHandler *) w)->KillTimerCB(0x1000004);
 }
 struct Dlg_C9B0C { void Method(); };
-void Dlg_C9B0C::Method() {
-    Obj_C9B0C *self = (Obj_C9B0C *) this;
-    if (__builtin_expect(self->unk8C != 0, 0)) {
-        set_v58_C9B0C(self->unk8C, vec4(self->unk60, self->unk64, 0.0f, 1.0f));
-        ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk8C)[0x68 / 4])(self->unk8C, 0x21, 1);
-        ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk8C)[0x68 / 4])(self->unk8C, 0x23, 1);
-        ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk8C)[0x6C / 4])(self->unk8C, 0x24, 1);
-        ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk8C)[0x6C / 4])(self->unk8C, 0xE, 3);
-        ((s32 (*)(void *, s32, float)) (*(void ***) self->unk8C)[0x70 / 4])(self->unk8C, 0x20, self->unkEC->unk48 - self->unkEC->unk4C);
-        ((s32 (*)(void *, s32, float)) (*(void ***) self->unk8C)[0x70 / 4])(self->unk8C, 0x1B, self->unkEC->unk4C);
-        ((s32 (*)(void *, void *, s32)) (*(void ***) self->unk8C)[0xB0 / 4])(self->unk8C, self->unkAC, 0);
-        self->unk80->SetInterval(0, 16.0f, func_00071160, self);
+void Obj_C9B0C::Method() {
+    if (__builtin_expect(this->unk8C != 0, 0)) {
+        set_v58_C9B0C(this->unk8C, vec4(this->unk60, this->unk64, 0.0f, 1.0f));
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x68 / 4])(this->unk8C, 0x21, 1);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x68 / 4])(this->unk8C, 0x23, 1);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x6C / 4])(this->unk8C, 0x24, 1);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x6C / 4])(this->unk8C, 0xE, 3);
+        ((s32 (*)(void *, s32, float)) (*(void ***) this->unk8C)[0x70 / 4])(this->unk8C, 0x20, this->unkEC->unk48 - this->unkEC->unk4C);
+        ((s32 (*)(void *, s32, float)) (*(void ***) this->unk8C)[0x70 / 4])(this->unk8C, 0x1B, this->unkEC->unk4C);
+        ((s32 (*)(void *, void *, s32)) (*(void ***) this->unk8C)[0xB0 / 4])(this->unk8C, this->unkAC, 0);
+        this->unk80->SetInterval(0, 16.0f, func_00071160, this);
     }
 }
 #else
@@ -577,7 +579,7 @@ void Dlg_C9C60::Method() {
 
     float w = 0.0f;
     float h = 0.0f;
-    ((Dlg_C990C *)self)->Method(&w, &h);
+    ((Obj_C990C *)self)->Method(&w, &h);
     func_000C99E0((Unk_func_000C99E0_0 *)self);
     paf::PhText *txt = self->unk8C;
     if ((u32)txt->GetLineCount() < 8 && txt->GetLineCount() != 0) {
@@ -1326,35 +1328,36 @@ struct Obj_CB990 {
     s32 vecB8_size;
     u8 padC0[0x18];
     s32 unkD8;
+
+    s32 Method();
 };
 struct Dlg_CB990 { s32 Method(); };
-s32 Dlg_CB990::Method() {
-    Obj_CB990 *self = (Obj_CB990 *) this;
+s32 Obj_CB990::Method() {
     s32 ret = 0;
-    if (self->unk8C != 0 && self->unk80 != 0) {
-        func_000C9B0C(self);
-        set_v54_CB2F0(self->unk80, 1, 0.0f);
-        W80_CB990 *w = self->unk80;
+    if (this->unk8C != 0 && this->unk80 != 0) {
+        func_000C9B0C(this);
+        set_v54_CB2F0(this->unk80, 1, 0.0f);
+        W80_CB990 *w = this->unk80;
         w->unk1FE = 1;
         w->unk1FF = 1;
         ((paf::PhWidget *) w)->UpdateCameras();
-        self->unk90 = (void *) D_001A5400;
-        if (__builtin_expect(self->unk90 != 0, 1)) {
-            ((paf::PhHandler *) self->unk90)->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CA53C, self);
+        this->unk90 = (void *) D_001A5400;
+        if (__builtin_expect(this->unk90 != 0, 1)) {
+            ((paf::PhHandler *) this->unk90)->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000CA53C, this);
         }
-        if (self->vecB8_size != 0) {
-            s32 idx = self->unkD8;
-            if (idx >= 0 && idx < self->vecB8_size) {
-                void *btn = *(void **) ((u8 *) self->vecB8_data + (idx << 2));
+        if (this->vecB8_size != 0) {
+            s32 idx = this->unkD8;
+            if (idx >= 0 && idx < this->vecB8_size) {
+                void *btn = *(void **) ((u8 *) this->vecB8_data + (idx << 2));
                 if (btn != 0) {
                     if (((s32 (*)(void *, s32, s32)) (*(void ***) btn)[0xB8 / 4])(btn, 0, 0) != 0) {
-                        self->unk94 = btn;
+                        this->unk94 = btn;
                     }
                 }
             }
         } else {
-            if (((s32 (*)(void *, s32, s32)) self->unk80->vt[0xB8 / 4])(self->unk80, 0, 0) != 0) {
-                self->unk94 = self->unk80;
+            if (((s32 (*)(void *, s32, s32)) this->unk80->vt[0xB8 / 4])(this->unk80, 0, 0) != 0) {
+                this->unk94 = this->unk80;
             }
         }
         ret = 1;
@@ -1383,20 +1386,21 @@ struct Obj_CBAD0 {
     Vec_CBAD0 vecC8;
     u8 padD0[0x1C];
     Cfg_CBAD0 *unkEC;
+
+    void Method();
 };
 struct Dlg_CBAD0 { void Method(); };
-void Dlg_CBAD0::Method() {
-    Obj_CBAD0 *self = (Obj_CBAD0 *) this;
-    if (self->unk80 == 0) return;
-    if (self->unk84 != 0) {
-        self->unk84->HideFade(self->unkEC->unk64, true, 0);
+void Obj_CBAD0::Method() {
+    if (this->unk80 == 0) return;
+    if (this->unk84 != 0) {
+        this->unk84->HideFade(this->unkEC->unk64, true, 0);
     }
-    if (self->unk88 != 0) {
-        self->unk88->HideFade(self->unkEC->unk64, true, 0);
+    if (this->unk88 != 0) {
+        this->unk88->HideFade(this->unkEC->unk64, true, 0);
     }
-    Vec_CBAD0 *v = &self->vecC8;
+    Vec_CBAD0 *v = &this->vecC8;
     for (s32 i = 0; i < v->size; i++) {
-        (*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)))->HideFade(self->unkEC->unk64, true, 0);
+        (*(paf::PhWidget **) ((u8 *) this->vecC8.data + (i << 2)))->HideFade(this->unkEC->unk64, true, 0);
     }
 }
 #else
@@ -1643,7 +1647,7 @@ struct MsgBoxLayout_72FA8 {
 
 void paf::MessageBox::GetSpaceInfo(paf::MessageBox::SpaceInfo *info) {
     float w, h;
-    ((Dlg_C990C *)this)->Method(&w, &h);
+    ((Obj_C990C *)this)->Method(&w, &h);
     MsgBoxLayout_72FA8 *self = (MsgBoxLayout_72FA8 *)this;
     float *out = (float *)info;
     out[0] = self->unk0;

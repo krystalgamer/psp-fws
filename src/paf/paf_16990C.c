@@ -78,9 +78,9 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00121B48);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00169970(void *arg0) {
+extern "C" s32 func_00169970(struct PafPsmf *arg0) {
     s32 r = 0x80615025;
-    if (func_0016B084(((struct PafPsmf *) arg0)->avc + 8) != 0) {
+    if (func_0016B084(arg0->avc + 8) != 0) {
         r = 0;
     }
     return r;

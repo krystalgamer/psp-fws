@@ -23,7 +23,15 @@ struct PhXmListVtbl978C0 {
     virtual s32 v84(s32, s32, s32);
 };
 
-extern "C" s32 func_000978C0(paf::PhXmBar *self, u32 style, s32 a2, s32 a3) {
+struct PhXmBar_978C0 : public paf::PhWidget {
+    u8 pad330[0x30];
+    PafArray<PhXmListVtbl978C0 *> lists360;
+    s32 GetStyle84(u32 style, s32 a2, s32 a3);
+    s32 GetStyle7C(u32 style, s32 a2, s32 a3);
+    s32 GetStyle80(u32 style, s32 a2);
+};
+
+s32 PhXmBar_978C0::GetStyle84(u32 style, s32 a2, s32 a3) {
     s32 lo = style & 0xFFFF;
     u32 sub = (style >> 16) & 0xFF;
     if (lo < 0x26) {
@@ -31,12 +39,12 @@ extern "C" s32 func_000978C0(paf::PhXmBar *self, u32 style, s32 a2, s32 a3) {
         if (sub == 0xFF) {
             sub = 0xFFFF;
         }
-        return (*(PafArray<PhXmListVtbl978C0 *> *) ((u8 *) self + 0x360))[idx]->v84((sub << 16) | lo, a2, a3);
+        return this->lists360[idx]->v84((sub << 16) | lo, a2, a3);
     }
     return -1;
 }
 
-extern "C" s32 func_00097924(paf::PhXmBar *self, u32 style, s32 a2, s32 a3) {
+s32 PhXmBar_978C0::GetStyle7C(u32 style, s32 a2, s32 a3) {
     s32 lo = style & 0xFFFF;
     u32 sub = (style >> 16) & 0xFF;
     if (lo < 0x26) {
@@ -44,12 +52,12 @@ extern "C" s32 func_00097924(paf::PhXmBar *self, u32 style, s32 a2, s32 a3) {
         if (sub == 0xFF) {
             sub = 0xFFFF;
         }
-        return (*(PafArray<PhXmListVtbl978C0 *> *) ((u8 *) self + 0x360))[idx]->v7C((sub << 16) | lo, a2, a3);
+        return this->lists360[idx]->v7C((sub << 16) | lo, a2, a3);
     }
     return -1;
 }
 
-extern "C" s32 func_00097988(paf::PhXmBar *self, u32 style, s32 a2) {
+s32 PhXmBar_978C0::GetStyle80(u32 style, s32 a2) {
     s32 lo = style & 0xFFFF;
     u32 sub = (style >> 16) & 0xFF;
     if (lo < 0x26) {
@@ -57,7 +65,7 @@ extern "C" s32 func_00097988(paf::PhXmBar *self, u32 style, s32 a2) {
         if (sub == 0xFF) {
             sub = 0xFFFF;
         }
-        return (*(PafArray<PhXmListVtbl978C0 *> *) ((u8 *) self + 0x360))[idx]->v80((sub << 16) | lo, a2);
+        return this->lists360[idx]->v80((sub << 16) | lo, a2);
     }
     return -1;
 }

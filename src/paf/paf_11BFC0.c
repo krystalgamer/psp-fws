@@ -1101,14 +1101,15 @@ struct SemaLk_C46C8 {
     SemaLk_C46C8(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
     ~SemaLk_C46C8() { sceKernelSignalSema(*s, 1); }
 };
-struct S_C46C8 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
+struct S_C46C8 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; 
+    void Method();
+};
 struct Surf_C46C8 { void Method(); };
-void Surf_C46C8::Method() {
-    S_C46C8 *self = (S_C46C8 *) this;
-    if (self->f60 != 0) {
-        SemaLk_C46C8 lk((s32 *) func_000C516C((u32) self->f60));
-        func_000C6034((s32) &D_001A7DA8, (s32) self->f60, self->f40 * self->f48);
-        self->f60 = 0;
+void S_C46C8::Method() {
+    if (this->f60 != 0) {
+        SemaLk_C46C8 lk((s32 *) func_000C516C((u32) this->f60));
+        func_000C6034((s32) &D_001A7DA8, (s32) this->f60, this->f40 * this->f48);
+        this->f60 = 0;
         *(bool *) &D_001A7D88 = true;
     }
 }
@@ -1173,18 +1174,19 @@ struct Surf11DFF8 {
     LinkNode_BA20 node;
     u8 pad18[0x50];
     s32 unk68;
+
+    void Method();
 };
 struct Surf_11DFF8 { void Method(); };
-void Surf_11DFF8::Method() {
-    Surf11DFF8 *self = (Surf11DFF8 *) this;
+void Surf11DFF8::Method() {
     PafSemaLock lk(&D_0013BA30);
-    LinkNode_BA20 *node = &self->node;
-    self->node.a->b = node->b;
-    node->b->a = self->node.a;
+    LinkNode_BA20 *node = &this->node;
+    this->node.a->b = node->b;
+    node->b->a = this->node.a;
     for (LinkNode_BA20 *p = D_0013BA20.b; p != &D_0013BA20; p = p->b) {
-        if (p == &D_0013BA28 || self->unk68 >= (p ? (Surf11DFF8 *) ((u8 *) p - 0x10) : 0)->unk68) {
+        if (p == &D_0013BA28 || this->unk68 >= (p ? (Surf11DFF8 *) ((u8 *) p - 0x10) : 0)->unk68) {
             LinkNode_BA20 *prev = p->a;
-            self->node.a = prev;
+            this->node.a = prev;
             node->b = prev->b;
             LinkNode_BA20 *old = prev->b;
             prev->b = node;

@@ -223,27 +223,27 @@ int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
         return 0;
     }
     u16 ev = ty;
-    switch (ev & ((struct PafHandlerObj *) this)->mask14) {
+    switch (ev & (s32) this->flags) {
     case 0x10:
-        r = ((struct PafHandlerObj *) this)->vtable->v18(this, e);
+        r = this->vfunc18(e);
         break;
     case 0x20:
-        r = ((struct PafHandlerObj *) this)->vtable->v1C(this, e);
+        r = this->vfunc1C(e);
         break;
     case 0x40:
-        r = ((struct PafHandlerObj *) this)->vtable->v20(this, e);
+        r = this->vfunc20(e);
         break;
     case 0x80:
-        r = ((struct PafHandlerObj *) this)->vtable->v24(this, e);
+        r = this->vfunc24(e);
         break;
     case 0x100:
-        r = ((struct PafHandlerObj *) this)->vtable->v34(this, e);
+        r = this->vfunc34(e);
         break;
     case 0x200:
-        r = ((struct PafHandlerObj *) this)->vtable->v38(this, e);
+        r = this->vfunc38(e);
         break;
     case 0x400:
-        r = ((struct PafHandlerObj *) this)->vtable->v3C(this, e);
+        r = this->vfunc3C(e);
         break;
     }
     if ((e->type >> 16) & 1) {
@@ -255,13 +255,13 @@ int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {
     case 0x81:
-        ((struct PafHandlerObj *) this)->vtable->v30(this, e);
+        this->vfunc30(e);
         return 1;
     case 0x82:
-        ((struct PafHandlerObj *) this)->vtable->v2C(this, e);
+        this->vfunc2C(e);
         return 1;
     case 0x83:
-        ((struct PafHandlerObj *) this)->vtable->v28(this, e);
+        this->vfunc28(e);
         return 1;
     }
     return -1;
@@ -273,13 +273,14 @@ struct PhEvent_C7708 {
     u8 type;
 };
 
-extern "C" s32 func_000C7708(paf::PhHandler *self, PhEvent_C7708 *ev) {
+struct PhHandler_C7708 : public paf::PhHandler { s32 HandleEv(PhEvent_C7708 *ev); };
+s32 PhHandler_C7708::HandleEv(PhEvent_C7708 *ev) {
     switch ((u32)ev->type) {
-        case 1: self->DoCallBack(0x20003, (paf::PhEvent *)ev); break;
-        case 2: self->DoCallBack(0x20004, (paf::PhEvent *)ev); break;
-        case 3: self->DoCallBack(0x20005, (paf::PhEvent *)ev); break;
-        case 4: self->DoCallBack(0x20006, (paf::PhEvent *)ev); break;
-        default: self->DoCallBack(0x20007, (paf::PhEvent *)ev); break;
+        case 1: this->DoCallBack(0x20003, (paf::PhEvent *)ev); break;
+        case 2: this->DoCallBack(0x20004, (paf::PhEvent *)ev); break;
+        case 3: this->DoCallBack(0x20005, (paf::PhEvent *)ev); break;
+        case 4: this->DoCallBack(0x20006, (paf::PhEvent *)ev); break;
+        default: this->DoCallBack(0x20007, (paf::PhEvent *)ev); break;
     }
     ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
     return 1;
@@ -290,7 +291,7 @@ extern "C" s32 func_000C3D30(paf::PhWidget *a, u8 f);
 int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
     int r = 0;
     e->type = (e->type & 0xFFF0FFFF) | 0x20000;
-    if (*(u32 *) ((u8 *) this + 0x10) & 0x10) {
+    if (this->unk10 & 0x10) {
         paf::PhWidget *w = (paf::PhWidget *) this;
         paf::PhWidget *p = (w != 0 && w->vIsInherit((const char *) w->WidgetType())) ? w : 0;
         if (p == 0) {
@@ -299,7 +300,7 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
             r = -1;
         } else {
             DoCallBack(0x20002, e);
-            *(u32 *) ((u8 *) this + 0x10) &= ~0x10;
+            this->unk10 &= ~0x10;
             r = 1;
         }
     }
@@ -307,24 +308,18 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
 }
 
 struct PhHandler_C786C : paf::PhHandler {
-    virtual int vIsInherit(const char *) const;
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual int v14(paf::PhEvent *);
     s32 Handle(paf::PhEvent *ev);
 };
 
 s32 PhHandler_C786C::Handle(paf::PhEvent *ev) {
     PhHandler_C786C *cur = (PhHandler_C786C *)D_001A5400;
     ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
-    if (this == cur && (*(u32 *)((char *)this + 0x10) & 0x10)) {
+    if (this == cur && (this->unk10 & 0x10)) {
         return 0;
     }
     if (cur != 0) {
         paf::PhEvent e(0x82, 0x100000, 0, 0, 0, 0, 0);
-        if (cur->v14(&e) < 0) return -1;
+        if (cur->vfunc14(&e) < 0) return -1;
     }
     if (this->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
         func_000C3D20((s32)this);

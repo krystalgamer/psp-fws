@@ -866,21 +866,22 @@ struct Vec_14F8 {
 struct Fw_14F8 {
     u8 pad00[0x10];
     Vec_14F8 vec;
+
+    void AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub);
 };
 
-void Unk_D_001A4E1C::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
-    Fw_14F8 *self = (Fw_14F8 *)this;
+void Fw_14F8::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
     paf::PhWidget *w = (paf::PhWidget *)w_v;
-    for (It_14F8 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (It_14F8 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
             paf::PhWidget *ref = it.p->w;
             paf::PhWidget *parent = *(paf::PhWidget **)((u8 *)w + 0x1CC);
             parent->ReorderChildren(w, ref, 0x10);
-            ((It_14F8 (*)(Vec_14F8 *, It_14F8, const Entry_14F8 &))func_0000207C)(&self->vec, it, Entry_14F8(a1, w, pri, sub));
+            ((It_14F8 (*)(Vec_14F8 *, It_14F8, const Entry_14F8 &))func_0000207C)(&this->vec, it, Entry_14F8(a1, w, pri, sub));
             return;
         }
     }
-    ((void (*)(Vec_14F8 *, const Entry_14F8 &))func_000021F8)(&self->vec, Entry_14F8(a1, w, pri, sub));
+    ((void (*)(Vec_14F8 *, const Entry_14F8 &))func_000021F8)(&this->vec, Entry_14F8(a1, w, pri, sub));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_000014F8);
@@ -940,16 +941,17 @@ struct Vec_1614 {
 struct Fw_1614 {
     u8 pad00[0x10];
     Vec_1614 vec;
+
+    void SetViewPri(void *view, s32 pri);
 };
 
-void Unk_D_001A4E1C::SetViewPri(void *view, s32 pri) {
-    Fw_1614 *self = (Fw_1614 *)this;
+void Fw_1614::SetViewPri(void *view, s32 pri) {
     Vec_1614 tmp;
     It_1614 it;
-    for (it = self->vec.begin(); it != self->vec.end(); ) {
+    for (it = this->vec.begin(); it != this->vec.end(); ) {
         if (it.p->f00 == view) {
             ((void (*)(Vec_1614 *, const Entry_1614 &))func_000021F8)(&tmp, *it.p);
-            it = self->vec.erase(it);
+            it = this->vec.erase(it);
         } else {
             it++;
         }
@@ -958,14 +960,14 @@ void Unk_D_001A4E1C::SetViewPri(void *view, s32 pri) {
         for (it = tmp.begin(); it != tmp.end(); it++) {
             it.p->pri = pri;
         }
-        It_1614 pos = self->vec.begin();
-        for (; pos != self->vec.end(); pos++) {
+        It_1614 pos = this->vec.begin();
+        for (; pos != this->vec.end(); pos++) {
             if (pos.p->pri < pri) {
                 break;
             }
         }
         for (it = tmp.begin(); it != tmp.end(); it++) {
-            if (pos != self->vec.end()) {
+            if (pos != this->vec.end()) {
                 paf::PhWidget *w = it.p->w;
                 (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, pos.p->w, 0x10);
             } else {
@@ -973,7 +975,7 @@ void Unk_D_001A4E1C::SetViewPri(void *view, s32 pri) {
                 (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, 0, 0x10);
             }
         }
-        ((void (*)(Vec_1614 *, It_1614, It_1614, It_1614))func_0000228C)(&self->vec, pos, tmp.begin(), tmp.end());
+        ((void (*)(Vec_1614 *, It_1614, It_1614, It_1614))func_0000228C)(&this->vec, pos, tmp.begin(), tmp.end());
     }
 }
 #else
@@ -1003,13 +1005,14 @@ struct Vec_184C {
     Iter_184C end() { return Iter_184C(data + size); }
     Iter_184C erase(Iter_184C it) { return ((Iter_184C (*)(Vec_184C *, Iter_184C, Iter_184C)) func_000024B8)(this, it, it + 1); }
 };
-struct Obj_184C { u8 pad[0x10]; Vec_184C vec; };
-void Unk_D_001A4E1C::RemoveWidget(paf::PhWidget *key_w) {
-    Obj_184C *self = (Obj_184C *) this;
+struct Obj_184C { u8 pad[0x10]; Vec_184C vec; 
+    void RemoveWidget(paf::PhWidget *key_w);
+};
+void Obj_184C::RemoveWidget(paf::PhWidget *key_w) {
     s32 key = (s32) key_w;
-    for (Iter_184C it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (Iter_184C it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it->f4 == key) {
-            self->vec.erase(it);
+            this->vec.erase(it);
             break;
         }
     }
@@ -3208,11 +3211,16 @@ INCLUDE_ASM("nonmatchings/paf", func_00008A5C);
 extern "C" s32 func_00034880(s32, s32, s32 *);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
 
-extern "C" void func_00008C68(paf::View *self, paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
+struct View100_Ops : public paf::View {
+    void SetWidgetTex(paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt);
+    void SetWidgetStyle(paf::PhWidget *w, s32 a, s32 name);
+    s32 FindSound(const char *name);
+};
+void View100_Ops::SetWidgetTex(paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
     int h;
-    func_00034880(self->resource, name, &h);
+    func_00034880(this->resource, name, &h);
     if (h != 0) {
-        paf::SurfaceRCPtr<paf::Surface> tex = func_0000AA2C(self, h);
+        paf::SurfaceRCPtr<paf::Surface> tex = func_0000AA2C(this, h);
         w->SetTexture(tex, id);
     } else {
         w->SetTexture(*deflt, id);
@@ -3226,14 +3234,14 @@ INCLUDE_ASM("nonmatchings/paf", func_00008C68);
 extern "C" s32 *func_0000C4F0(s32 *, const u16 *, s32);
 extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *, u32 *);
 
-extern "C" void func_00008D44(paf::View *self, paf::PhWidget *w, s32 a, s32 name) {
+void View100_Ops::SetWidgetStyle(paf::PhWidget *w, s32 a, s32 name) {
     u16 type;
     s32 t[2];
     s32 pad[4];
     s32 str;
     u32 len;
     s32 k = ((s32 *) D_001A4E1C)[0x90 / 4];
-    PAF_Resource_ResolveRefString((s32) self->resource, name, k, &type, &str, &len);
+    PAF_Resource_ResolveRefString((s32) this->resource, name, k, &type, &str, &len);
     if (str != 0 && type != 0) {
         if (type == 1)
             len >>= 1;
@@ -3524,11 +3532,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00009528);
 extern "C" s32 func_0000C2DC(s32, s32 *);
 extern "C" void func_0000A8E8(s32 *, s32, s32);
 
-struct Widget_95AC : public paf::PhHandler {
-    virtual void v00();
-    virtual s32 GetWidgetType();
-};
-
 struct Self_95AC {
     u8 pad0[0xE8];
     u8 ctx[0xBC];
@@ -3546,7 +3549,7 @@ PSJSValue View_95AC::Method(void *key) {
         goto ret_undef;
     }
     {
-        Widget_95AC *w = *(Widget_95AC **)func_0003F340(key);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(key);
         if (w == 0) {
             goto ret_undef;
         }
@@ -3953,7 +3956,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000A950);
 #if FW_VERSION == 100
 extern char D_0016EC80[];
 
-extern "C" s32 func_0000A9FC(paf::View *self, const char *name) {
+s32 View100_Ops::FindSound(const char *name) {
     PafMapRef it(0);
     {
     PafMapTmp_9178 tmp;
@@ -3962,7 +3965,7 @@ extern "C" s32 func_0000A9FC(paf::View *self, const char *name) {
     key[0] = (s32) &D_001ABCF0;
     key[1] = 0;
     func_0000202C((s32) key, (s32) name);
-    func_0000C864((s32 *) &tmp, (s32) self + 0x2C, (s32) key);
+    func_0000C864((s32 *) &tmp, (s32) this + 0x2C, (s32) key);
     it.node = tmp.node;
     ((void (*)(s32 *)) func_00001DB4)(key);
     }
@@ -3970,7 +3973,7 @@ extern "C" s32 func_0000A9FC(paf::View *self, const char *name) {
         sce_paf_private_printf(D_0016EC80, name);
         return 0;
     }
-    return *(s32 *) (*(char **) ((char *) self + 0x28) + it.node[6] * 12 + 4);
+    return *(s32 *) (*(char **) ((char *) this + 0x28) + it.node[6] * 12 + 4);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000A9FC);

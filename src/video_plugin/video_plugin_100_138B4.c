@@ -475,13 +475,7 @@ struct V14C78_4C {
     virtual void v32();
     virtual s32 v84(s32, s32, void *);
 };
-struct V14C78_50 : paf::PhHandler {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50a(); virtual void v50b();
-    virtual void v50(void *);
+struct V14C78_50 : public paf::PhWidget {
 };
 struct V14C78_3C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -516,7 +510,7 @@ void Obj14C78::Method_14C78() {
     }
     V14C78_50 *p5 = this->p50;
     if (__builtin_expect(p5 != 0, 0)) {
-        p5->v50(&D_00045B20);
+        p5->vfunc50(*(const vec4 *)&D_00045B20);
         p5->KillTimerCB(0x1000002);
     }
     V14C78_3C *p3 = this->p3C;

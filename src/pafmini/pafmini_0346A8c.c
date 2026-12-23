@@ -241,14 +241,14 @@ void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 
 }
 
 
-extern "C" s32 func_000417AC(void *arg0, s32 arg1) {
+extern "C" s32 func_000417AC(struct PafFontSlot *arg0, s32 arg1) {
     s32 *var_a0;
     s32 var_v0;
 
     if (__builtin_expect((arg1 != 0), 0)) {
-        var_a0 = ((struct PafFontSlot *) arg0)->f4;
+        var_a0 = arg0->f4;
     } else {
-        var_a0 = ((struct PafFontSlot *) arg0)->f0;
+        var_a0 = arg0->f0;
     }
     var_v0 = 0;
     if (var_a0 != NULL) {

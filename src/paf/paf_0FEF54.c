@@ -370,18 +370,18 @@ s32 func_000FF924(struct Unk_func_000FF924_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000FF94C(void *arg0, s32 *arg1) {
+extern "C" s32 func_000FF94C(struct PafMiconPlayer *arg0, s32 *arg1) {
     s32 temp_s1;
     void *temp_v0;
 
-    temp_s1 = arg0 + 0x48;
+    temp_s1 = (s32) &arg0->unk48;
     ((s32 (*)(...))func_001024B4)(temp_s1, *arg1);
-    temp_v0 = (void *) ((struct PafMiconPlayer *) arg0)->unk48;
+    temp_v0 = (void *) arg0->unk48;
     if ((temp_v0 != NULL) && (((struct PafMiconRes *) temp_v0)->unk8 == 0)) {
         ((s32 (*)(...))func_001024B4)(temp_s1, 0);
     }
-    func_00100A88(((struct PafMiconPlayer *) arg0)->unk1C);
-    ((struct PafMiconPlayer *) arg0)->unk1C = 0;
+    func_00100A88(arg0->unk1C);
+    arg0->unk1C = 0;
     return 0;
 }
 #else
@@ -395,18 +395,18 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9BC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000FF9E4(void *arg0, s32 *arg1) {
+extern "C" s32 func_000FF9E4(struct PafMiconPlayer *arg0, s32 *arg1) {
     s32 temp_s1;
     void *temp_v0;
 
-    temp_s1 = arg0 + 0x4C;
+    temp_s1 = (s32) &arg0->unk4C;
     ((s32 (*)(...))func_00102510)(temp_s1, *arg1);
-    temp_v0 = (void *) ((struct PafMiconPlayer *) arg0)->unk4C;
+    temp_v0 = (void *) arg0->unk4C;
     if ((temp_v0 != NULL) && (((struct PafMiconRes *) temp_v0)->unk8 == 0)) {
         ((s32 (*)(...))func_00102510)(temp_s1, 0);
     }
-    func_001017B4(((struct PafMiconPlayer *) arg0)->unk20);
-    ((struct PafMiconPlayer *) arg0)->unk20 = 0;
+    func_001017B4(arg0->unk20);
+    arg0->unk20 = 0;
     return 0;
 }
 #else
@@ -830,6 +830,8 @@ struct Obj_A3AC8 {
     u8 pad70[0x20];
     void *unk90;
     void Update();
+
+    M2C_UNK Method();
 };
 void Obj_A3AC8::Update() {
     func_0015A5E4((s32) this->unk6C);
@@ -857,25 +859,24 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 
 #if FW_VERSION == 100
 struct Mov_100918 { M2C_UNK Method(); };
-M2C_UNK Mov_100918::Method() {
-    Obj_A3AC8 *self = (Obj_A3AC8 *) this;
-    func_0015A5E4((s32) self->unk6C);
-    func_00101C14((Unk_func_00101BC4_0 *) self->unk64);
-    func_001020E4((Unk_func_00102094_0 *) self->unk68);
-    if (self->mpeg != 0) {
-        if (self->esBuf != 0) sceMpegFreeAvcEsBuf(self->mpeg, self->esBuf);
-        if (self->unk54 != 0) sce_paf_private_free(self->unk54);
-        if (self->strm10 != 0) sceMpegUnRegistStream(self->mpeg, self->strm10);
-        if (self->strm14 != 0) sceMpegUnRegistStream(self->mpeg, self->strm14);
-        sceMpegDelete(self->mpeg);
+M2C_UNK Obj_A3AC8::Method() {
+    func_0015A5E4((s32) this->unk6C);
+    func_00101C14((Unk_func_00101BC4_0 *) this->unk64);
+    func_001020E4((Unk_func_00102094_0 *) this->unk68);
+    if (this->mpeg != 0) {
+        if (this->esBuf != 0) sceMpegFreeAvcEsBuf(this->mpeg, this->esBuf);
+        if (this->unk54 != 0) sce_paf_private_free(this->unk54);
+        if (this->strm10 != 0) sceMpegUnRegistStream(this->mpeg, this->strm10);
+        if (this->strm14 != 0) sceMpegUnRegistStream(this->mpeg, this->strm14);
+        sceMpegDelete(this->mpeg);
     }
-    sce_paf_private_free(self->mpeg);
-    sce_paf_private_free(self->unk48);
-    if (self->ring != 0) sceMpegRingbufferDestruct(self->ring);
-    sce_paf_private_free(self->ring);
-    sce_paf_private_free(self->unk4C);
+    sce_paf_private_free(this->mpeg);
+    sce_paf_private_free(this->unk48);
+    if (this->ring != 0) sceMpegRingbufferDestruct(this->ring);
+    sce_paf_private_free(this->ring);
+    sce_paf_private_free(this->unk4C);
     *(bool *) &D_001A5C84 = false;
-    if (self->unk90 != 0) ((paf::MiconPointee *)self->unk90)->Release();
+    if (this->unk90 != 0) ((paf::MiconPointee *)this->unk90)->Release();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);

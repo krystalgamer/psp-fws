@@ -844,12 +844,12 @@ fail:
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035D24);
 #endif
 
-extern "C" s32 func_00035DEC(void *arg0) {
-    void *p = ((struct PafFile *) arg0)->buf;
+extern "C" s32 func_00035DEC(struct PafFile *arg0) {
+    void *p = arg0->buf;
     if (__builtin_expect(p != NULL, 0)) {
         s32 fd;
         sce_paf_private_free(p);
-        fd = ((struct PafFile *) arg0)->fd;
+        fd = arg0->fd;
         if (fd != -1) {
             sceIoClose(fd);
         }

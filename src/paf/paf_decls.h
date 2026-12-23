@@ -10931,8 +10931,8 @@ s16 func_000F1064(s16 arg0);
 void func_000F1120(s16 arg0);
 s32 func_000F12EC(void *arg0);
 s32 func_000F18C8(struct Unk_func_000F18C8_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
-void func_000F1B14(u8 *, int);
+#ifdef __cplusplus
+void func_000F1B14(paf::PhSpin *, int);
 #else
 void func_000F1B14(void *, int);
 #endif

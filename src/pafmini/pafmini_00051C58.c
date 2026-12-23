@@ -407,12 +407,12 @@ extern "C" void func_000566A8(int *r) {
 
 extern M2C_UNK D_000D82C0;
 
-extern "C" void func_0006D418(void *arg0) {
+extern "C" void func_0006D418(struct PafSurfHolder34 *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    temp_v1 = ((struct PafSurfHolder34 *) arg0)->sub34;
-    ((struct PafSurfHolder34 *) arg0)->vtable = &D_000D82C0;
+    temp_v1 = arg0->sub34;
+    arg0->vtable = &D_000D82C0;
     if (temp_v1 != NULL) {
         temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1;
         ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0;
