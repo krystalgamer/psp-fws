@@ -1265,56 +1265,16 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004156C);
 #if FW_VERSION == 100
 struct Appear9AD4 { u8 pad[0x5F0]; };
 extern "C" void func_0002F7A4(Appear9AD4 *, void *);
-extern "C" void _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(void *, paf::PhWidget *, paf::PhAppear *);
-struct Widget9AD4 : public paf::PhWidget {
-    s32 unk330;
-    float unk334;
-    bool unk338;
-    s32 unk33C;
-    bool unk340;
-    s32 unk344;
-    bool unk348;
-    s32 unk34C;
-    s32 unk350;
-    s32 unk354;
-    s32 unk358;
-    void Method_99EC(paf::PhWidget *parent, paf::PhAppear *appear);
-    void Method_9AD4(paf::PhWidget *parent, paf::PhAppear *appear);
-};
-void Widget9AD4::Method_99EC(paf::PhWidget *parent, paf::PhAppear *appear) {
+static inline paf::PhAppear *makeAppear9AD4(void *self, paf::PhAppear *appear) {
     if (appear == 0) {
         Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
-        func_0002F7A4(a, this);
+        func_0002F7A4(a, self);
         appear = (paf::PhAppear *)a;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(this, parent, appear);
-    *(void ***)this = (void **)&D_00041598;
-    this->unk334 = 0.0f;
-    this->unk330 = 0;
-    this->unk338 = 0;
-    this->unk33C = 0;
-    this->unk340 = 1;
-    this->unk344 = 0;
-    this->unk348 = 1;
-    this->flags |= 0x590;
-    vec4 c;
-    c.x = 0.0f;
-    c.y = 0.0f;
-    c.z = 0.0f;
-    c.w = 1.0f;
-    this->SetColor(c);
-    this->unk358 = 2;
-    this->unk354 = 0;
-    this->unk34C = 0;
+    return appear;
 }
-void Widget9AD4::Method_9AD4(paf::PhWidget *parent, paf::PhAppear *appear) {
-    if (appear == 0) {
-        Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
-        func_0002F7A4(a, this);
-        appear = (paf::PhAppear *)a;
-    }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(this, parent, appear);
-    *(void ***)this = (void **)&D_00041598;
+Class_00041598::Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, makeAppear9AD4(this, appear)) {
     this->unk334 = 0.0f;
     this->unk330 = 0;
     this->unk338 = 0;
