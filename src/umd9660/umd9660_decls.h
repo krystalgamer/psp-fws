@@ -300,7 +300,7 @@ extern s32 D_00005D80;
 extern SceUmd9660Mgr D_00005D90;
 extern s32 D_00006318;
 extern s32 D_00006CC0;
-extern SceUmd9660BlkOps D_00006EC0[2];
+extern SceUmd9660BlkOps D_00006EC0[2] __attribute__((aligned(64)));
 extern SceUmd9660File D_00007000[8];
 extern u8 D_000070B0;
 extern u8 D_000070B1;

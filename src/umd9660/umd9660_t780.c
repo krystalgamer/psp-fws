@@ -354,7 +354,88 @@ SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     return pos;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", sceUmd9660Init);
+static inline void *pspGetGp(void) {
+    void *gp;
+    __asm__ volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+
+s32 sceUmd9660Init(void) {
+    s32 i;
+    s32 ret;
+
+    ret = sceKernelCreateHeap(1, 0x1000, 1, "SceUmd9660Heap");
+    if (ret < 0) {
+        return ret;
+    }
+    D_00005D90.heapId = ret;
+    for (i = 0; i < 2; i++) {
+        g_umd9660Drives[i].unk828 = 1;
+        g_umd9660Drives[i].unk824 = -1;
+        g_umd9660Drives[i].openCount = 0;
+        g_umd9660Drives[i].umdDrive = sceUmdManGetUmdDrive(0);
+        g_umd9660Drives[i].unk82C = 0;
+        g_umd9660Drives[i].unk830 = 0;
+        g_umd9660Drives[i].unk834 = 0;
+        memset(g_umd9660Drives[i].name, 0, sizeof(g_umd9660Drives[i].name));
+        sprintf(g_umd9660Drives[i].name, D_00005B34, D_00005B30, i);
+        ret = sceKernelCreateSema(D_00005B4C, 0, 1, 1, NULL);
+        if (ret < 0) {
+            s32 j;
+
+            for (j = 0; j < 2; j++) {
+                if (g_umd9660Drives[j].semaId >= 0) {
+                    sceKernelDeleteSema(g_umd9660Drives[j].semaId);
+                }
+            }
+            sceKernelDeleteHeap(D_00005D90.heapId);
+            return ret;
+        }
+        g_umd9660Drives[i].semaId = ret;
+    }
+    ret = sceKernelCreateSema(D_00005B60, 0, 1, 1, NULL);
+    if (ret < 0) {
+        for (i = 0; i < 2; i++) {
+            if (g_umd9660Drives[i].semaId >= 0) {
+                sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+            }
+        }
+        sceKernelDeleteHeap(D_00005D90.heapId);
+        return ret;
+    }
+    D_00005D90.semaId = ret;
+    for (i = 0; i < 2; i++) {
+        D_00006EC0[i].open = func_000023E4;
+        D_00006EC0[i].sync = func_00002694;
+        D_00006EC0[i].close = func_00003ED0;
+        D_00006EC0[i].gp = pspGetGp();
+        D_00006EC0[i].attr = 0x80000003;
+        ret = sceBLKRegister(g_umd9660Drives[i].name, 1, i, &g_umd9660Drives[i], &D_00006EC0[i]);
+        if (ret != 0) {
+            s32 j;
+
+            for (j = 0; j < 2; j++) {
+                if (g_umd9660Drives[j].semaId >= 0) {
+                    sceKernelDeleteSema(g_umd9660Drives[j].semaId);
+                }
+            }
+            sceKernelDeleteHeap(D_00005D90.heapId);
+            return ret;
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        D_00007000[i].drive = &g_umd9660Drives[0];
+        D_00007000[i].state = 1;
+        D_00007000[i].iob = NULL;
+        D_00007000[i].mode = 0;
+        D_00007000[i].size = 0;
+        D_00007000[i].numSectors = 0;
+        D_00007000[i].pos = 0;
+        memset(D_00007000[i].devName, 0, sizeof(D_00007000[i].devName));
+        memset(D_00007000[i].path, 0, sizeof(D_00007000[i].path));
+    }
+    return 0;
+}
 
 #if FW_VERSION == 100
 void func_000022E8(void) {
