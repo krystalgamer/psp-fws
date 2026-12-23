@@ -1385,7 +1385,7 @@ s32 func_00003674(MvRingBuf *arg0) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v0;
-    void *temp_s2;
+    MvRingBuf *temp_s2;
 
     temp_v1 = arg0->unk28;
     temp_s2 = *temp_v1;
@@ -1393,9 +1393,9 @@ s32 func_00003674(MvRingBuf *arg0) {
     if (temp_v0 != 0) {
         var_v0 = temp_v0;
     } else {
-        func_000079D8(((MvRingBuf *)temp_s2)->semaId);
+        func_000079D8(temp_s2->semaId);
         temp_s0 = arg0->count;
-        func_00007A68(((MvRingBuf *)temp_s2)->semaId);
+        func_00007A68(temp_s2->semaId);
         var_v0 = temp_s0;
     }
     return var_v0;

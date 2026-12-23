@@ -2476,10 +2476,10 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00003D28);
 
 #if FW_VERSION < 150
 void func_00002EC4(s32 arg0, s32 arg1) {
-    void *temp_v0;
+    SceSysmemObj *temp_v0;
 
     temp_v0 = AddrToSeg(arg0, arg1);
-    ((SceSysmemObj *)temp_v0)->unk8 = (s32) (((SceSysmemObj *)temp_v0)->unk8 | 1);
+    temp_v0->unk8 = (s32) (temp_v0->unk8 | 1);
 }
 
 #if FW_VERSION == 100
@@ -2711,10 +2711,10 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00003E04);
 
 #if FW_VERSION >= 270
 void func_00004238(s32 arg0, s32 arg1) {
-    void *temp_v0;
+    SceSysmemObj *temp_v0;
 
     temp_v0 = func_00001B24(arg0, arg1);
-    ((SceSysmemObj *)temp_v0)->unk4 = (s32) (((SceSysmemObj *)temp_v0)->unk4 | 1);
+    temp_v0->unk4 = (s32) (temp_v0->unk4 | 1);
 }
 #endif
 

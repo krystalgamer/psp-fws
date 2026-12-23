@@ -43,23 +43,23 @@ void func_0000016C(void *arg0) {
     s32 temp_v1_2;
     void *temp_a0;
     void *temp_s0;
-    void *var_s1;
+    UpdownNode *var_s1;
 
     var_s1 = arg0;
     if (arg0 != NULL) {
         do {
-            temp_v1 = ((UpdownNode *)var_s1)->unk0;
+            temp_v1 = var_s1->unk0;
             if (temp_v1 != 0) {
                 func_000021D0(temp_v1);
-                ((UpdownNode *)var_s1)->unk0 = 0;
+                var_s1->unk0 = 0;
             }
-            temp_v1_2 = ((UpdownNode *)var_s1)->unk4;
+            temp_v1_2 = var_s1->unk4;
             if (temp_v1_2 != 0) {
                 func_000021D0(temp_v1_2);
-                ((UpdownNode *)var_s1)->unk4 = 0;
+                var_s1->unk4 = 0;
             }
-            temp_s0 = ((UpdownNode *)var_s1)->next;
-            ((UpdownNode *)var_s1)->next = NULL;
+            temp_s0 = var_s1->next;
+            var_s1->next = NULL;
             temp_a0 = var_s1;
             var_s1 = temp_s0;
             func_000021D0((s32) temp_a0);

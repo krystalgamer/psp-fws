@@ -12395,9 +12395,9 @@ s32 func_00035FDC(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
     s32 var_a1;
     struct Unk_vt_func_00016C3C_arg0 **temp_v0;
-    void *temp_a0;
+    HvUiWidget *temp_a0;
 
-    if ((arg0 == 0) || (temp_v0 = ((HvUiSlotTable *)((arg1 * 4) + arg0))->unk180, (temp_v0 == NULL)) || ((temp_v0_2 = func_00016C3C(temp_v0), temp_a0 = (arg1 * 0x10) + arg0, var_a1 = 0, (temp_v0_2 != ((HvUiWidget *)temp_a0)->unk1B4)) && (var_a1 = 1, (temp_v0_2 != ((HvUiWidget *)temp_a0)->unk1B8)) && (var_a1 = 2, (temp_v0_2 != ((HvUiWidget *)temp_a0)->unk1BC)) && (var_a1 = 3, (temp_v0_2 != ((HvUiWidget *)temp_a0)->unk1C0)))) {
+    if ((arg0 == 0) || (temp_v0 = ((HvUiSlotTable *)((arg1 * 4) + arg0))->unk180, (temp_v0 == NULL)) || ((temp_v0_2 = func_00016C3C(temp_v0), temp_a0 = (arg1 * 0x10) + arg0, var_a1 = 0, (temp_v0_2 != temp_a0->unk1B4)) && (var_a1 = 1, (temp_v0_2 != temp_a0->unk1B8)) && (var_a1 = 2, (temp_v0_2 != temp_a0->unk1BC)) && (var_a1 = 3, (temp_v0_2 != temp_a0->unk1C0)))) {
         var_a1 = -1;
     }
     return var_a1;

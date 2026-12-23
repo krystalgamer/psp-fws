@@ -1132,22 +1132,22 @@ INCLUDE_ASM("nonmatchings/libslim", func_00008448);
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 void func_00008490(s32 arg0, s32 arg1) {
-    void *temp_v1;
+    SlimNode *temp_v1;
 
     temp_v1 = D_00016518 + (((s32) (arg0 - D_00016630) >> 0xA) * 0xC);
-    if (((SlimNode *)temp_v1)->s0 == 0) {
-        ((SlimNode *)temp_v1)->unk8 = arg1;
+    if (temp_v1->s0 == 0) {
+        temp_v1->unk8 = arg1;
     }
 }
 #endif
 
 #if FW_VERSION == 201
 void func_00008490(s32 arg0, s32 arg1) {
-    void *temp_v1;
+    SlimNode *temp_v1;
 
     temp_v1 = D_00016518 + (((s32) (arg0 - D_00017EB0) >> 0xC) * 0xC);
-    if (((SlimNode *)temp_v1)->s0 == 0) {
-        ((SlimNode *)temp_v1)->unk8 = arg1;
+    if (temp_v1->s0 == 0) {
+        temp_v1->unk8 = arg1;
     }
 }
 #endif
@@ -1165,7 +1165,7 @@ void func_00008490(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 void *func_000084CC(void) {
-    void *temp_v0;
+    SlimNode *temp_v0;
     void *var_v0;
 
     temp_v0 = func_00007974(0x400, 1);
@@ -1173,7 +1173,7 @@ void *func_000084CC(void) {
     if (temp_v0 != NULL) {
         func_00008448(temp_v0, 1);
         sceHVSlim_Library_D611E938(temp_v0, 0, 0x400);
-        ((SlimNode *)temp_v0)->s2 = 0xFF;
+        temp_v0->s2 = 0xFF;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -1182,7 +1182,7 @@ void *func_000084CC(void) {
 
 #if FW_VERSION == 201
 void *func_000084CC(void) {
-    void *temp_v0;
+    SlimNode *temp_v0;
     void *var_v0;
 
     temp_v0 = func_00007974(0x1000, 1);
@@ -1190,7 +1190,7 @@ void *func_000084CC(void) {
     if (temp_v0 != NULL) {
         func_00008448(temp_v0, 1);
         sceHVSlim_Library_D611E938(temp_v0, 0, 0x1000);
-        ((SlimNode *)temp_v0)->s2 = 0x3FF;
+        temp_v0->s2 = 0x3FF;
         var_v0 = temp_v0;
     }
     return var_v0;
