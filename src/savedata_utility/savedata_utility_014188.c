@@ -13,8 +13,7 @@ struct SfoCtx14188 {
     s32 m100[1];
 };
 
-extern "C" s32 func_00014188(void *arg0) {
-    SfoCtx14188 *sfo = (SfoCtx14188 *)arg0;
+extern "C" s32 func_00014188(SfoCtx14188 *sfo) {
     u8 buf0[0x80];
     u8 buf1[0x80];
     u8 hash1[0x10];

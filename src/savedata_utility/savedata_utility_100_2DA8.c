@@ -260,7 +260,7 @@ extern "C" void func_00003498(s32 a0, void *obj_, s32 job, s32 res) {
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView()->PageRoot((const char *) &D_0002458C);
     if (root == 0) return;
 
-    func_00012714(obj->unk18, job, 3);
+    func_00012714((struct SdMgr12714 *)obj->unk18, job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
 
@@ -344,7 +344,7 @@ extern "C" void func_00003498(s32 a0, void *obj_, s32 job, s32 res) {
         paf::PhWidget *w = root->unk1D0;
         s32 d2c = obj->unk2C;
         obj->state58 = 6;
-        func_0000C784(d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 2, 0, (s32) obj);
+        func_0000C784((SuUtilDlg103 *)d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 2, 0, (s32) obj);
     }
 }
 

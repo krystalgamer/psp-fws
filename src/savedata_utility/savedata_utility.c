@@ -441,7 +441,7 @@ s32 func_00000748(SuPageCtx *self, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 s32 func_00000850(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {
-        func_00007320(arg0->unk20, 0);
+        func_00007320((struct Su7320Obj *)arg0->unk20, 0);
     }
     if (arg0->unk28 != 0) {
         func_00008E40(arg0->unk28);
@@ -806,7 +806,7 @@ s32 func_00000E3C(void *arg0, s32 arg1) {
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        temp_v0 = func_00000F90(arg0, func_000008C0(arg0));
+        temp_v0 = func_00000F90((struct SdObj_0F90 *)arg0, func_000008C0(arg0));
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
             var_v1 = func_00001FF4(arg0);
@@ -838,10 +838,9 @@ struct Su0EA4 {
     u8 pad52[6];
     s32 unk58;
 };
-extern "C" void func_00000EA4(s32 err, void *arg1, s32 job, s32 res) {
-    Su0EA4 *o = (Su0EA4 *) arg1;
+extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
     void *j = o->unk18;
-    func_00012714(j, job, 3);
+    func_00012714((struct SdMgr12714 *)j, job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {
@@ -885,9 +884,8 @@ struct SdObj_0F90 {
     SdInner_0F90 *unk24;
 };
 
-s32 func_00000F90(void *arg0, s32 mode) {
-    SdObj_0F90 *self = (SdObj_0F90 *) arg0;
-    SdInner_0F90 *p = self->unk24;
+s32 func_00000F90(SdObj_0F90 *obj, s32 mode) {
+    SdInner_0F90 *p = obj->unk24;
     s32 r;
 
     if (!p->unk04) {
@@ -915,7 +913,7 @@ s32 func_00000F90(void *arg0, s32 mode) {
             r = 0;
             break;
         default:
-            func_0000A190(self->unk14, 0x80103008, (s32) func_00001438);
+            func_0000A190(obj->unk14, 0x80103008, (s32) func_00001438);
             r = 0;
             break;
         }
@@ -2165,18 +2163,17 @@ struct Obj1700 {
     s32 state58;
 };
 
-extern "C" void func_00001700(void *arg0, s32 *ev) {
+extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
     static const char kPageListData[] = "page_listdata";
-    Obj1700 *self = (Obj1700 *)arg0;
-    if (self == 0) {
+    if (obj == 0) {
         return;
     }
     switch (*ev) {
         case (s32)0x80101001:
         case (s32)0x80101003:
-            switch (self->state58) {
+            switch (obj->state58) {
                 case 0:
-                    func_0000A190(self->m14, 0x80101001, (s32)func_00001438);
+                    func_0000A190(obj->m14, 0x80101001, (s32)func_00001438);
                     break;
                 case 1:
                     break;
@@ -2185,70 +2182,70 @@ extern "C" void func_00001700(void *arg0, s32 *ev) {
                 case 4:
                 case 5: {
                     func_000142C4(3, false);
-                    func_0000C824((SuStateObj *)(self->m2C));
-                    paf::PhXmList *list = self->list38;
+                    func_0000C824((SuStateObj *)(obj->m2C));
+                    paf::PhXmList *list = obj->list38;
                     ((u8 *)list)[0x1FE] = 0;
                     ((u8 *)list)[0x1FF] = 0;
                     ((paf::PhWidget *)list)->UpdateCameras();
-                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
+                    paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
                     if (__builtin_expect(root != 0, 0)) {
-                        func_00004974(root, self, false);
-                        func_0000A940(root, self, (u8)0);
+                        func_00004974(root, obj, false);
+                        func_0000A940(root, obj, (u8)0);
                     }
-                    self->v0C();
-                    func_0000A190(self->m14, 0x80101003, (s32)func_00001438);
-                    if (self->state58 != 5) {
-                        self->state58 = 1;
+                    obj->v0C();
+                    func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
+                    if (obj->state58 != 5) {
+                        obj->state58 = 1;
                     }
                     break;
                 }
                 case 6: {
-                    s32 m = func_000008C0(self);
+                    s32 m = func_000008C0(obj);
                     if (m >= 2) {
                         if (m < 6) {
                             func_000142C4(2, false);
                             vsh::Infobar_Close();
-                            paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
+                            paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
                             if (__builtin_expect(root != 0, 0)) {
-                                func_00004974(root, self, false);
-                                func_0000A940(root, self, (u8)0);
+                                func_00004974(root, obj, false);
+                                func_0000A940(root, obj, (u8)0);
                             }
-                            s32 err = func_00001CA4(0, func_000008C0(self));
-                            self->m54->err1C = err;
-                            ((void (*)(void *, s32))func_000015C0)(self, 0);
+                            s32 err = func_00001CA4(0, func_000008C0(obj));
+                            obj->m54->err1C = err;
+                            ((void (*)(void *, s32))func_000015C0)(obj, 0);
                         } else if (m < 8) {
-                            func_0000C824((SuStateObj *)(self->m2C));
-                            func_0000A190(self->m14, 0x80101003, (s32)func_00001438);
-                            self->state58 = 1;
+                            func_0000C824((SuStateObj *)(obj->m2C));
+                            func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
+                            obj->state58 = 1;
                         }
                     }
                     break;
                 }
                 case 7: {
-                    func_0000C824((SuStateObj *)(self->m2C));
-                    ((paf::PhXmList *)(self->list38))->HideItems(0.0f, 0.0f);
-                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
+                    func_0000C824((SuStateObj *)(obj->m2C));
+                    ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
+                    paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
                     if (root != 0) {
                         func_0000A290((paf::PhHandler *)((s32)root));
-                        func_00004974(root, self, false);
-                        func_0000A940(root, self, (u8)0);
+                        func_00004974(root, obj, false);
+                        func_0000A940(root, obj, (u8)0);
                     }
-                    func_0000A190(self->m14, 0x80101003, (s32)func_00001438);
-                    self->state58 = 1;
+                    func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
+                    obj->state58 = 1;
                     break;
                 }
             }
             break;
         case (s32)0x80101004:
-            if (self->state58 == 0) {
-                func_0000C824((SuStateObj *)(self->m2C));
-                self->state58 = 0;
-                self->v0C();
+            if (obj->state58 == 0) {
+                func_0000C824((SuStateObj *)(obj->m2C));
+                obj->state58 = 0;
+                obj->v0C();
                 func_00000D7C();
-            } else if (self->state58 == 1) {
-                func_0000C824((SuStateObj *)(self->m2C));
-                self->state58 = 0;
-                self->v0C();
+            } else if (obj->state58 == 1) {
+                func_0000C824((SuStateObj *)(obj->m2C));
+                obj->state58 = 0;
+                obj->v0C();
                 func_00000D7C();
             }
             break;
@@ -2487,7 +2484,7 @@ s32 func_000021DC(SuPageCtx *arg0) {
     func_0000F38C(arg0->pageMgr, 1);
     temp_a1 = (s32) arg0->unk54;
     var_v0 = func_00009288((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_0000C0F8(arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
+    if ((var_v0 < 0) || (var_v0 = func_0000C0F8((struct SuC0F8Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -2657,7 +2654,7 @@ s32 func_00002248(void *self, s32 a, s32 b) {
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(msg);
-    func_0000C784(o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
+    func_0000C784((SuUtilDlg103 *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
     func_000142C4(3, 1);
     ((Str_000015CC *) &sp)->~Str_000015CC();
     return 0;
@@ -2754,7 +2751,7 @@ s32 func_000024F0(void *self, s32 a, s32 b) {
     }
     if (page != 0) {
         func_000142C4(3, 1);
-        func_0000C784(o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
+        func_0000C784((SuUtilDlg103 *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
     }
     ((Str_000015CC *) &sp)->~Str_000015CC();
     return 0;
@@ -2773,7 +2770,7 @@ s32 func_000026C0(void *self)
     s32 lim;
     void *p = obj_2->unk54;
 
-    n = func_00009688(obj->unk28, (u8 *) p + 0x3C, ((SdSaveParam *)p)->unk60);
+    n = func_00009688((struct Obj_9688 *)obj->unk28, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -2861,7 +2858,7 @@ s32 func_00002860(void *self)
     void *p = obj_2->unk54;
     void *x;
 
-    n = func_000093A4(obj->unk28, (u8 *) p + 0x3C, ((SdSaveParam *)p)->unk60);
+    n = func_000093A4((struct Obj_93A4 *)obj->unk28, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
     x = obj_2->unk24;
     if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
         n = func_00008AA0(x);
@@ -2985,7 +2982,7 @@ s32 func_00002B34(void *self, s32 a, s32 b) {
     void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = Job_Start(0, (s32 *) func_00002C84, o, -1, -1, (s32 *) func_00002CD0);
     func_000126C0(w, job);
-    func_00012714(((SuPageCtx *)(o))->jobMgr, job, 2);
+    func_00012714((struct SdMgr12714 *)((SuPageCtx *)(o))->jobMgr, job, 2);
     return 0;
 }
 
@@ -3063,11 +3060,10 @@ struct Su2CD0 {
     u8 pad52[6];
     s32 unk58;
 };
-void func_00002CD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    Su2CD0 *o = (Su2CD0 *)arg1;
+void func_00002CD0(s32 arg0, Su2CD0 *o, s32 arg2, s32 arg3) {
     void *root;
     void *j = o->unk18;
-    func_00012714(j, arg2, 3);
+    func_00012714((struct SdMgr12714 *)j, arg2, 3);
     if (o->unk51 != 0) {
         return;
     }
@@ -3445,7 +3441,7 @@ run:
         void *w18 = ((SuPageCtx *)((void *)arg0))->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
         func_000126C0(w18, job);
-        func_00012714(((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
+        func_00012714((struct SdMgr12714 *)((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
         return;
     }
     case 6:
@@ -3458,7 +3454,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000C784((s32)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
+            func_0000C784((SuUtilDlg103 *)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
             ((Str_000015CC *)&sp)->~Str_000015CC();
         }
         return;
@@ -3708,7 +3704,7 @@ extern M2C_UNK D_0001F608;
 extern M2C_UNK D_00024784;
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_00012714(j, arg2, 3);
+    func_00012714((struct SdMgr12714 *)j, arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -3741,7 +3737,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784((s32)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784((SuUtilDlg103 *)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else

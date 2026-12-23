@@ -1252,7 +1252,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000064D0);
 s32 func_000065A0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
     u32 v = 0;
     u32 c = 0;
-    s32 r = func_00017DD0(a0, a1, (s32)&v);
+    s32 r = func_00017DD0((const char *)a0, (const char *)a1, (s32 *)&v);
     if (r < 0) {
         *out = 0;
         if (r != 0x80000202) {
@@ -1658,7 +1658,7 @@ s32 func_00006E18(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
-    func_00012714(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
+    func_00012714((struct SdMgr12714 *)((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
     return 1;
 }
 #endif
@@ -1791,34 +1791,33 @@ struct Su7320Obj {
     u8 *unk60;
     s32 unk64;
 };
-void func_00007320(s32 arg0, s32 arg1) {
-    Su7320Obj *self = (Su7320Obj *)arg0;
-    if (self->unk50 != NULL) {
-        delete self->unk50;
-        self->unk50 = NULL;
+void func_00007320(Su7320Obj *obj, s32 arg1) {
+    if (obj->unk50 != NULL) {
+        delete obj->unk50;
+        obj->unk50 = NULL;
     }
-    if (self->unk58 != NULL) {
-        delete self->unk58;
-        self->unk58 = NULL;
+    if (obj->unk58 != NULL) {
+        delete obj->unk58;
+        obj->unk58 = NULL;
     }
-    if (self->unk5C != NULL) {
-        delete self->unk5C;
-        self->unk5C = NULL;
+    if (obj->unk5C != NULL) {
+        delete obj->unk5C;
+        obj->unk5C = NULL;
     }
-    if (self->unk60 != NULL) {
-        delete[] self->unk60;
-        self->unk60 = NULL;
+    if (obj->unk60 != NULL) {
+        delete[] obj->unk60;
+        obj->unk60 = NULL;
     }
-    self->unk64 = 0;
-    func_000166A4(self, arg1);
-    self->unk50 = (Su7320Del *)new Class_00024FE8((s32)self->unk38);
-    if (func_000008C0(self->unk38) == 5) {
-        self->unk58 = (Su7320Del *)new Class_0001FC80((s32)self->unk38, 0);
-        func_0000EB30((SuStateObj *)(self->unk58), (s32)new Class_0001F908());
-        self->unk5C = (Su7320Del *)new Class_0001FC80((s32)self->unk38, 0);
-        func_0000EB30((SuStateObj *)(self->unk5C), (s32)new Class_0001F908());
+    obj->unk64 = 0;
+    func_000166A4(obj, arg1);
+    obj->unk50 = (Su7320Del *)new Class_00024FE8((s32)obj->unk38);
+    if (func_000008C0(obj->unk38) == 5) {
+        obj->unk58 = (Su7320Del *)new Class_0001FC80((s32)obj->unk38, 0);
+        func_0000EB30((SuStateObj *)(obj->unk58), (s32)new Class_0001F908());
+        obj->unk5C = (Su7320Del *)new Class_0001FC80((s32)obj->unk38, 0);
+        func_0000EB30((SuStateObj *)(obj->unk5C), (s32)new Class_0001F908());
     }
-    self->unk54 = -1;
+    obj->unk54 = -1;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F8FC);
@@ -1975,18 +1974,17 @@ struct SuC0F8Obj {
     u8 pad3C[0x14];
     void *unk50;
 };
-s32 func_0000C0F8(void *arg0, M2C_UNK arg1, s32 arg2) {
-    SuC0F8Obj *self = (SuC0F8Obj *)arg0;
-    self->v8();
-    VList::iterator it = self->list.end();
-    VList::iterator end = self->list.end();
-    VList::iterator beg = self->list.begin();
+s32 func_0000C0F8(SuC0F8Obj *obj, M2C_UNK arg1, s32 arg2) {
+    obj->v8();
+    VList::iterator it = obj->list.end();
+    VList::iterator end = obj->list.end();
+    VList::iterator beg = obj->list.begin();
     if (end != beg) {
         VList::iterator next = beg;
         ++next;
-        self->list.splice(self->list.end(), self->list, beg, next, 1);
+        obj->list.splice(obj->list.end(), obj->list, beg, next, 1);
     }
-    it = self->list.end();
+    it = obj->list.end();
     it.node = it.node->prev;
     func_00013458((SuStateObj *)(it.node->value), (s32)arg1, 1);
     func_00015834((SdSaveEntry *)((SuC0F8Item *)it.node->value)->unk1C);
@@ -1998,12 +1996,12 @@ s32 func_0000C0F8(void *arg0, M2C_UNK arg1, s32 arg2) {
     if (r < 0) {
         func_0000B978((SuStateObj *)(it.node->value), 0x10);
     } else {
-        func_0000C7B0(self->unk38, it.node->value);
+        func_0000C7B0(obj->unk38, it.node->value);
         func_0000B978((SuStateObj *)(it.node->value), 8);
     }
     SuC0F8Item *item = (SuC0F8Item *)it.node->value;
-    void *w50 = self->unk50;
-    func_0000BBD4((SdPreviewLoader *) w50, (SuPageCtx *) self->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
+    void *w50 = obj->unk50;
+    func_0000BBD4((SdPreviewLoader *) w50, (SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
     return r;
 }
 #else
@@ -2124,9 +2122,8 @@ struct Su7B20Obj {
     u8 pad3C[0x14];
     void *unk50;
 };
-s32 func_00007B20(void *arg0, s32 arg1) {
-    Su7B20Obj *self = (Su7B20Obj *)arg0;
-    SuPageCtx *o = (SuPageCtx *)(self->unk38);
+s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
+    SuPageCtx *o = (SuPageCtx *)(obj->unk38);
     void *xm = o->list;
     void *w20 = o->pageMgr;
     s32 idx = -1;
@@ -2152,7 +2149,7 @@ s32 func_00007B20(void *arg0, s32 arg1) {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
-        func_0000C7B0(self->unk38, item);
+        func_0000C7B0(obj->unk38, item);
         func_0000B978((SuStateObj *)(item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
@@ -2160,8 +2157,8 @@ s32 func_00007B20(void *arg0, s32 arg1) {
     }
     void *p1c2 = item->unk1C;
     s32 id = item->unk10;
-    void *w50 = self->unk50;
-    func_0000BCA8((SdPreviewLoader *) w50, (s32)self->unk38, (s32) ((SdSaveEntry *)p1c2)->name, id);
+    void *w50 = obj->unk50;
+    func_0000BCA8((SdPreviewLoader *) w50, (s32)obj->unk38, (s32) ((SdSaveEntry *)p1c2)->name, id);
     return r;
 }
 #elif FW_VERSION < 282
@@ -2249,7 +2246,7 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00025348 *c;
-    func_00012714(((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
+    func_00012714((struct SdMgr12714 *)((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
         return;

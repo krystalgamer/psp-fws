@@ -225,7 +225,7 @@ void func_00011CB0(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_) {
         st->v00(id, e.f08, &str);
         st->v04(e.f08, &val);
         func_000142C4(2, 1);
-        func_0000C784((s32)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
+        func_0000C784((SuUtilDlg103 *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
     }
 }
 #else
@@ -402,7 +402,7 @@ void func_0000A428(SuStateObj *arg0) {
 void func_0000A46C(void *arr, const s32 *v) {
     SuVec *obj = (SuVec *)arr;
     if (obj->capacity < obj->count + 1) {
-        func_000121F0(arr, obj->capacity + 10);
+        func_000121F0((struct VArr121F0 *)arr, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
@@ -489,8 +489,7 @@ void func_000121E8(void) {
 #if FW_VERSION == 100
 struct VArrE121F0 { s32 v; ~VArrE121F0() {} };
 struct VArr121F0 { VArrE121F0 *data; s32 count; s32 capacity; };
-void func_000121F0(void *arg0, s32 n) {
-    VArr121F0 *a = (VArr121F0 *) arg0;
+void func_000121F0(VArr121F0 *a, s32 n) {
     if (a->data == 0) {
         a->data = (VArrE121F0 *) sce_paf_private_malloc2(n * 4);
         a->capacity = n;
@@ -747,8 +746,7 @@ struct SdMgr12714 {
     SdVec12714 vec;
 };
 
-extern "C" void func_00012714(void *arg0, s32 job, s32 state) {
-    SdMgr12714 *mgr = (SdMgr12714 *)arg0;
+extern "C" void func_00012714(SdMgr12714 *mgr, s32 job, s32 state) {
     SdIter12714 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
         it = mgr->vec.lists[i].begin();
@@ -1502,19 +1500,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000142C4);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    func_0000C824((SuStateObj *)(arg0));
-    obj->unk0C = arg3;
-    obj->unk10 = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824((SuStateObj *)obj);
+    obj->unk08 = arg3;
+    obj->unk0C = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000C824(arg0);
-    ((SuUtilDlg103 *)arg0)->unk08 = arg3;
-    ((SuUtilDlg103 *)arg0)->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824((SuStateObj *)obj);
+    obj->unk08 = arg3;
+    obj->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
@@ -1544,7 +1541,7 @@ void func_0000C860(void *arg0) {
 void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     ((SuStateObj *)arg0)->unk18 = arg4;
     ((SuUtilFlags *)arg0)->unk1C = 1;
-    func_0000C784((s32) arg0, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
+    func_0000C784((SuUtilDlg103 *) arg0, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
 }
 #endif
 

@@ -148,10 +148,10 @@ void func_000142C4(u8 mask, bool on) {
     }
 }
 
-void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000C824(arg0);
-    ((SuUtilDlg103 *)arg0)->unk08 = arg3;
-    ((SuUtilDlg103 *)arg0)->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824((SuStateObj *)obj);
+    obj->unk08 = arg3;
+    obj->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 void func_0000C824(SuStateObj *arg0) {
@@ -628,9 +628,10 @@ struct Ctx_D338 {
     u8 b51;
 };
 
-extern "C" void func_0000D48C(s32, s32, s32);
-void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, void *arg3) {
-    Ctx_D338 *ctx = (Ctx_D338 *)arg3;
+struct Ctx_D48C;
+extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
+void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, void *userData) {
+    Ctx_D338 *ctx = (Ctx_D338 *)userData;
     Class_00025348 *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
@@ -650,7 +651,7 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, void *arg3) {
     {
         s32 cur2 = ((Mgr_D338 *)ctx->f20)->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000D48C((s32)w, (s32)ctx, ((Mgr_D338 *)ctx->f20)->f50->f18);
+            func_0000D48C((s32)w, (Ctx_D48C *)ctx, ((Mgr_D338 *)ctx->f20)->f50->f18);
         }
     }
 kill:
@@ -718,8 +719,7 @@ struct Ctx_D48C {
 extern "C" M2C_UNK D_0001FA84[];
 extern "C" u16 D_0001FAA4[];
 
-extern "C" void func_0000D48C(s32, s32 arg1, s32 size) {
-    Ctx_D48C *ctx = (Ctx_D48C *)arg1;
+extern "C" void func_0000D48C(s32, Ctx_D48C *ctx, s32 size) {
     Class_00025348 *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);

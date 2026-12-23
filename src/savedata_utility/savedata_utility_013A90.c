@@ -168,7 +168,6 @@ extern "C" {
 extern const char D_000254E4[];
 extern const char D_000254EC[];
 s32 func_00018498(void *sfo, const char *path);
-s32 func_00014188(void *sfo);
 }
 
 s32 func_00013F5C(const char *name, u16 mode) {
@@ -194,7 +193,7 @@ s32 func_00013F5C(const char *name, u16 mode) {
             return ret;
         }
         sce_paf_private_sprintf((char *)sfo + 0xC, D_000254EC, path);
-        ret = func_00014188(sfo);
+        ret = func_00014188((struct SfoCtx14188 *)sfo);
         if (ret < 0) {
             func_000145FC((SuStateObj *)(sfo));
             return ret;
