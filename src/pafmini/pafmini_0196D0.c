@@ -679,7 +679,7 @@ void func_00039CE4(void *arg0) {
 }
 
 Class_000FF5D8::~Class_000FF5D8() {
-    ((struct PafStreamObj *) this)->unk4 = 0;
+    this->unk4 = 0;
 }
 #endif
 
@@ -1756,21 +1756,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BEA8);
 #endif
 
 #if FW_VERSION == 100
-struct Dec_3C078 { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
+struct Dec_3C078 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c);
+};
 s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     switch (obj[14]) {
     case 0:
     case 1:
     case 2:
     case 6:
-        func_0003C130((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
+        func_0003C130((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, this->unk8);
         return 1;
     case 3:
     case 7:
-        func_0003C400((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
+        func_0003C400((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, this->unk8);
         return 1;
     case 5:
-        func_0003C6D0((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
+        func_0003C6D0((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, this->unk8);
         return 1;
     default:
         return 0;
@@ -2387,12 +2392,18 @@ struct Sink_3D474 {
 };
 extern "C" void func_000381E0(s32, s32);
 extern "C" void func_00019128(s32, s32);
-struct Dec_3D474 { s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e); };
+struct Dec_3D474 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    Sink_3D474 *sink;
+    s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e);
+};
 s32 Dec_3D474::Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
     func_000381E0(a, c);
     func_00019128(b, c);
     if (func_00019014((struct Unk_func_00019014_0 *) a) != 0 && func_00019014((struct Unk_func_00019014_0 *) b) != 0) {
-        return (*(Sink_3D474 **) (((u8 *)this) + 0xC))->Process(a, b, c, *(s32 *) (((u8 *)this) + 4), *(s32 *) (((u8 *)this) + 8), d, e);
+        return this->sink->Process(a, b, c, this->unk4, this->unk8, d, e);
     }
     return 0;
 }

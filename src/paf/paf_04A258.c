@@ -721,7 +721,7 @@ void func_0003A3C8(void *arg0) {
 }
 
 Class_00126EC8::~Class_00126EC8() {
-    ((struct PafStreamObj *) this)->unk4 = 0;
+    this->unk4 = 0;
 }
 #endif
 
@@ -1917,21 +1917,26 @@ extern "C" void func_0003C814(u8 *, u8 *, s32, u16 *, u16 *, s32);
 extern "C" void func_0003CAE4(u8 *, u8 *, s32, u32 *, u32 *, s32);
 extern "C" void func_0003CDB4(u8 *, u8 *, s32, u8 *, u8 *, s32);
 
-struct Dec_3C75C { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
+struct Dec_3C75C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c);
+};
 s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     switch (obj[14]) {
     case 0:
     case 1:
     case 2:
     case 6:
-        func_0003C814((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
+        func_0003C814((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, this->unk8);
         return 1;
     case 3:
     case 7:
-        func_0003CAE4((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
+        func_0003CAE4((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, this->unk8);
         return 1;
     case 5:
-        func_0003CDB4((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
+        func_0003CDB4((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, this->unk8);
         return 1;
     default:
         return 0;
@@ -2467,12 +2472,18 @@ struct Sink_3DB58 {
 };
 extern "C" void func_000388C4(s32, s32);
 extern "C" void func_00049CB0(s32, s32);
-struct Dec_3DB58 { s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e); };
+struct Dec_3DB58 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    Sink_3DB58 *sink;
+    s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e);
+};
 s32 Dec_3DB58::Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
     func_000388C4(a, c);
     func_00049CB0(b, c);
     if (func_00049B9C((struct Unk_func_00049B9C_0 *) a) != 0 && func_00049B9C((struct Unk_func_00049B9C_0 *) b) != 0) {
-        return (*(Sink_3DB58 **) (((u8 *)this) + 0xC))->Process(a, b, c, *(s32 *) (((u8 *)this) + 4), *(s32 *) (((u8 *)this) + 8), d, e);
+        return this->sink->Process(a, b, c, this->unk4, this->unk8, d, e);
     }
     return 0;
 }
