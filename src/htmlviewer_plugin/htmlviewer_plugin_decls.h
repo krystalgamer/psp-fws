@@ -61,9 +61,26 @@ public:
 namespace paf {
 class Thread {
 public:
+    virtual ~Thread();
+    s32 unk4;
+    s32 unk8;
     int Join();
 };
 }
+extern "C" s32 sceKernelDeleteSema(s32);
+class HvSema {
+public:
+    s32 id;
+    ~HvSema() { sceKernelDeleteSema(id); }
+};
+class HvThread : public paf::Thread {
+public:
+    s8 stopping;
+    u8 padD[3];
+    HvSema sema;
+    paf::Cond cond;
+    virtual ~HvThread();
+};
 namespace paf {
 class Framework {
 public:
@@ -257,7 +274,6 @@ M2C_UNK InputDevice_PspPad_EnableAnalogThreshold(M2C_UNK);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf6ThreadD2Ev(void *);
 void func_0000010C(void);
 void func_0000010C_v270(void);
 void func_0000010C_v271(void);
