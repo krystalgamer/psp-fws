@@ -1550,7 +1550,13 @@ s32 func_00004114(char *desc) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003ED0);
+s32 func_00003ED0(void *arg0, void *arg1, s32 *unit) {
+    g_umd9660Drives[*unit].openCount--;
+    if (g_umd9660Drives[*unit].openCount == 0) {
+        sceUmdManStop(*unit);
+    }
+    return 0;
+}
 
 s32 func_00003F3C(SceUmd9660Drive *drive, s32 arg1, void *buf) {
     if (drive == NULL || buf == NULL) {

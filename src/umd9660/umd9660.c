@@ -1948,7 +1948,13 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003E6C);
 #endif
 
 #if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/umd9660", func_00003ED0);
+s32 func_00003ED0(void *arg0, void *arg1, s32 *unit) {
+    g_umd9660Drives[*unit].openCount--;
+    if (g_umd9660Drives[*unit].openCount == 0) {
+        sceUmdManStop(*unit);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350

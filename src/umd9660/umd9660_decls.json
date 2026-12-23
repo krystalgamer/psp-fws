@@ -194,6 +194,7 @@
   "sceUmdManSetCachedRead": "s32 sceUmdManSetCachedRead();",
   "sceUmdManSetDisableReadAhead": "s32 sceUmdManSetDisableReadAhead();",
   "sceUmdManSetEnableReadAhead": "s32 sceUmdManSetEnableReadAhead();",
+  "sceUmdManStop": "void sceUmdManStop(s32 unit);",
   "sceUmdManSetReadAheadSize": "s32 sceUmdManSetReadAheadSize();",
   "sceUmdManSetUnCachedRead": "s32 sceUmdManSetUnCachedRead();",
   "sceUmdManSignalSema": "M2C_UNK sceUmdManSignalSema();",

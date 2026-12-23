@@ -548,6 +548,7 @@ SceUID sceUmdManSetAlarm(u32 usec);
 s32 sceUmdManSetCachedRead();
 s32 sceUmdManSetDisableReadAhead();
 s32 sceUmdManSetEnableReadAhead();
+void sceUmdManStop(s32 unit);
 s32 sceUmdManSetReadAheadSize();
 s32 sceUmdManSetUnCachedRead();
 M2C_UNK sceUmdManSignalSema();
