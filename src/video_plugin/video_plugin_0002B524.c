@@ -296,8 +296,7 @@ extern "C" ObsRec2BF9C func_0002BC78(void *list, s32 i);
 #define RemoveObs(l, i) func_0002BC78(l, i)
 #endif
 
-extern "C" s32 func_0002BF9C(void *self, s32 a1) {
-    u8 *a0 = (u8 *)self;
+extern "C" s32 func_0002BF9C(u8 *a0, s32 a1) {
     void *list = a0 + 8;
     s32 n;
     s32 i;
@@ -340,8 +339,7 @@ s32 func_0002C0E8(s32 self, s32 a, s32 v) {
 }
 
 
-extern "C" s32 func_0002C144(s32 self, s32 key) {
-    u8 *a0 = (u8 *)self;
+extern "C" s32 func_0002C144(u8 *a0, s32 key) {
     void *list = a0 + 8;
     s32 r = 0;
     s32 n;

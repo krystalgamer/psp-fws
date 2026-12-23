@@ -58,8 +58,7 @@ struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; u8 *unk20; u8 pad24[4]; 
 extern const float D_0001FD54;
 extern const float D_0001FD58;
 
-void func_0000817C(s32 a) {
-    Sd817C *o = (Sd817C *) a;
+void func_0000817C(struct Sd817C *o) {
     func_0000CC40((SuStateObj *)(o->unk2C));
     if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
         func_0000CAE4(1, 0);
@@ -132,7 +131,7 @@ struct Obj82F8 {
     paf::PhXmList *unk38;
 };
 
-extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, struct SdAuto372C *o);
 extern "C" void func_000085C4(void *);
 
 void func_000082F8(void *self_, s32 mode) {
@@ -222,7 +221,7 @@ void func_00004D94(s32 arg0) {
 
 extern const float D_0001FDD0;
 extern "C" void func_00003390(void *pg, void *o);
-extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
+extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
 
 extern "C" void func_000085C4(void *o) {
     SuPageCtx *obj = (SuPageCtx *)o;
@@ -459,9 +458,7 @@ Class_0001FE08::Class_0001FE08(s32 arg1, bool arg2, bool arg3) {
 Class_0001FE08::~Class_0001FE08() {
 }
 
-s32 func_00008D54(s32 a0, s32 a1, s32 a2) {
-    u8 *arg0 = (u8 *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+s32 func_00008D54(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
         paf::PhEvent ev;
@@ -1098,8 +1095,7 @@ struct SaveDirEntry {
     char name[0x34];
 };
 
-s32 func_00009EF0(s32 a, s32 b, const char *name) {
-    SaveDirEntry *arr = (SaveDirEntry *)a;
+s32 func_00009EF0(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
         if (sce_paf_private_strcmp(arr[i].name, name) == 0) {
@@ -1186,7 +1182,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE08);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE18);
 
-extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern "C" void func_0000A434(u8 *w, paf::PhTimer *t, int id, struct Ctx_A434 *ctx);
 
 void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
     SuElem20 e;
@@ -1250,9 +1246,7 @@ struct Ctx_A434 {
     void *f2C;
 };
 
-extern "C" void func_0000A434(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_) {
-    u8 *w = (u8 *)w_;
-    Ctx_A434 *ctx = (Ctx_A434 *)ctx_;
+extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) {
     St_A434 *st = ctx->st;
     Ent_A434 &e = st->arr.back();
     if (w != e.widget) return;
@@ -1397,18 +1391,17 @@ struct Vec20Full {
     s32 cap;
 };
 
-void func_0000A8C8(s32 a0, s32 n) {
-    Vec20Full *self = (Vec20Full *)a0;
-    if (self->data == NULL) {
-        self->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-        self->cap = n;
+void func_0000A8C8(struct Vec20Full *obj, s32 n) {
+    if (obj->data == NULL) {
+        obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
+        obj->cap = n;
         return;
     }
     Elem20 *p = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
     Elem20 *old;
     s32 i = 0;
-    if (i < self->count) {
-        old = self->data;
+    if (i < obj->count) {
+        old = obj->data;
         do {
             Elem20 *dst = &p[i];
             const Elem20 &src = old[i];
@@ -1416,16 +1409,16 @@ void func_0000A8C8(s32 a0, s32 n) {
                 *dst = src;
             }
             i++;
-        } while (i < self->count);
+        } while (i < obj->count);
     } else {
-        old = self->data;
+        old = obj->data;
     }
-    for (s32 j = 0; j < self->count; j++) {
+    for (s32 j = 0; j < obj->count; j++) {
         old[j].~Elem20();
     }
     sce_paf_private_free2(old);
-    self->data = p;
-    self->cap = n;
+    obj->data = p;
+    obj->cap = n;
 }
 
 struct M67E { s32 v; ~M67E() {} };
@@ -1522,8 +1515,7 @@ struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
 struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
 
-extern "C" void func_0000AF2C(s32 a, void *pp, s32 b, s32 flag) {
-    SuAB4C *p = (SuAB4C *) pp;
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
         SuAB4CVec *v = &p->vec;
         if (flag == 0) {

@@ -8,8 +8,7 @@
 #include "usbstormgr_hand.h"
 
 #if FW_VERSION == 100
-s32 func_00000000(s32 err, s32 arg) {
-    u8 *sense = (u8 *)arg;
+s32 func_00000000(s32 err, u8 *sense){
 
     switch (err) {
     default:
@@ -333,9 +332,8 @@ typedef struct {
     u32 unk64;
 } UsbStorState;
 
-s32 func_000005A0(s32 arg0, u8 *cmd, s32 senseArg) {
+s32 func_000005A0(s32 arg0, u8 *cmd, u8 *sense){
     UsbStorState *st = (UsbStorState *)&D_00004B00;
-    u8 *sense = (u8 *)senseArg;
     u32 tmp;
     s32 ret;
     u8 stackBuf[0x10];

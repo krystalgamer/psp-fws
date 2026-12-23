@@ -44,7 +44,7 @@ extern "C" {
 u8 *func_000564A0(void *, u32, u32, u32, s32 *);
 s32 func_0004771C(void *, s32);
 s32 func_00047784(void *, s32);
-s32 func_00048124(void *);
+s32 func_00048124(Oma47C28 *obj);
 }
 
 extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
@@ -195,7 +195,7 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
 
 extern "C" {
 s32 func_0004839C(void *, const u8 *, s32, const char *, s32);
-s32 func_00048568(void *, void *, s32, s32);
+s32 func_00048568(void *, const u8 *buf, s32, s32);
 s32 func_00055150(void *);
 }
 
@@ -209,50 +209,49 @@ struct Parser48124 {
     }
 };
 
-extern "C" s32 func_00048124(void *selfp) {
-    Oma47C28 *self = (Oma47C28 *)selfp;
+extern "C" s32 func_00048124(Oma47C28 *obj) {
     s32 status = 0x1000;
-    s32 rem = self->unk8038;
+    s32 rem = obj->unk8038;
     s32 pos = 10;
 
     while (rem > 0) {
-        u8 *buf = func_000564A0(self->base4, pos, 10, 0, &status);
+        u8 *buf = func_000564A0(obj->base4, pos, 10, 0, &status);
         if (status != 0x1000) {
-            self->unk8064 = func_00047784(self, status);
-            return self->unk8064;
+            obj->unk8064 = func_00047784(obj, status);
+            return obj->unk8064;
         }
         u32 tag = func_0001E000((u8 *)buf);
         s32 size = func_0001E000((u8 *)(buf + 4));
         if (tag == 0x54585858) {
             if (size <= 0x7FFF) {
-                buf = func_000564A0(self->base4, pos + 10, size, 0, &status);
+                buf = func_000564A0(obj->base4, pos + 10, size, 0, &status);
                 if (status != 0x1000) {
-                    self->unk8064 = func_00047784(self, status);
-                    return self->unk8064;
+                    obj->unk8064 = func_00047784(obj, status);
+                    return obj->unk8064;
                 }
                 u8 enc = buf[0];
                 buf++;
-                s32 n = func_0004839C(self, buf, size - 1, "OMG_TENTM", enc);
+                s32 n = func_0004839C(obj, buf, size - 1, "OMG_TENTM", enc);
                 if (n >= 0) {
-                    s32 v = func_00048568(self, buf + n, (size - n) - 1, enc);
-                    self->unk8058 = v > 0 ? v : 0;
+                    s32 v = func_00048568(obj, buf + n, (size - n) - 1, enc);
+                    obj->unk8058 = v > 0 ? v : 0;
                 }
             }
         } else if (tag == 0x47454F42) {
             if (size <= 0x7FFF) {
-                buf = func_000564A0(self->base4, pos + 10, size, 0, &status);
+                buf = func_000564A0(obj->base4, pos + 10, size, 0, &status);
                 if (status != 0x1000) {
-                    self->unk8064 = func_00047784(self, status);
-                    return self->unk8064;
+                    obj->unk8064 = func_00047784(obj, status);
+                    return obj->unk8064;
                 }
                 u8 enc = buf[0];
                 buf++;
-                s32 n = func_0004839C(self, buf, size - 1, "binary", 0);
+                s32 n = func_0004839C(obj, buf, size - 1, "binary", 0);
                 if (n >= 0) {
                     s32 skip = (enc == 0) ? (n + 1) : (n + 2);
                     buf += skip;
                     s32 left = (size - skip) - 1;
-                    s32 n2 = func_0004839C(self, buf, left, "OMG_ULINF", enc);
+                    s32 n2 = func_0004839C(obj, buf, left, "OMG_ULINF", enc);
                     if (n2 >= 0) {
                         buf += n2;
                         left -= n2;
@@ -328,8 +327,7 @@ extern "C" s32 func_0004839C(void *self, const u8 *buf, s32 maxLen, const char *
     return matched ? pos : -1;
 }
 
-extern "C" s32 func_00048568(void *self, void *arg1, s32 maxLen, s32 enc) {
-    const u8 *buf = (const u8 *)arg1;
+extern "C" s32 func_00048568(void *self, const u8 *buf, s32 maxLen, s32 enc) {
     s32 matched = 1;
     s32 pos = 0;
     s32 val = 0;

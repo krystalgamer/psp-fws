@@ -1859,8 +1859,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
 extern "C" {
 s32 func_00016850(s32, s32, s32);
 void func_0000E1A8(void *, s32);
-void func_0000DCFC(void *, s32);
-void func_0000DAB4(void *, s32);
+void func_0000DCFC(void *, paf::PhWidget *w);
+void func_0000DAB4(void *, paf::PhWidget *w);
 }
 
 struct Item7B24 {
@@ -2578,7 +2578,7 @@ extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
 s32 func_0001C970(s32);
 s32 func_0001C7B4(s32);
 void func_000097F8(s32, u32 *);
-void func_00009A0C(paf::PhWidget *, paf::PhEvent *, void *);
+void func_00009A0C(paf::PhWidget *, u8 *ev, void *);
 void func_00014994(void *, paf::PhWidget *, s32);
 void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
 }
@@ -2795,8 +2795,7 @@ void func_000099AC(void) {
     D_00061E48 = 0;
 }
 
-extern "C" void func_00009A0C(paf::PhWidget *a0, paf::PhEvent *ev_raw, void *a2) {
-    u8 *ev = (u8 *) ev_raw;
+extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
     if (D_00061E2C != 0) {
         switch ((u32) ev[8]) {
         case 0x52:
@@ -4130,8 +4129,7 @@ struct WStrDAB4 {
     }
 };
 
-extern "C" void func_0000DAB4(void *item, s32 widget_) {
-    paf::PhWidget *w = (paf::PhWidget *) widget_;
+extern "C" void func_0000DAB4(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
     name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
@@ -4173,8 +4171,7 @@ namespace paf {
                           const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
 
-extern "C" void func_0000DCFC(void *item, s32 widget_) {
-    paf::PhWidget *w = (paf::PhWidget *) widget_;
+extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
     s32 info = func_000179E4(D_00061E34, (s32) item);

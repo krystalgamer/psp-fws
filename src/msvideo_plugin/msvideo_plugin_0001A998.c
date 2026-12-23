@@ -53,26 +53,25 @@ extern "C" {
     s32 func_00004B24(s32);
 }
 
-extern "C" void func_0001A998(s32 self_, u32 *arg1) {
-    Ui1A998 *self = (Ui1A998 *) self_;
-    if (!self->unk10 || self->player == 0) {
+extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
+    if (!obj->unk10 || obj->player == 0) {
         return;
     }
-    if (!self->unk70) {
-        if (func_00004B24(self->player) != -1) {
-            if (self->unk34 != 0 || self->unk38 != 0 || self->unk3C != 0) {
-                func_0001A888(self, arg1[1]);
+    if (!obj->unk70) {
+        if (func_00004B24(obj->player) != -1) {
+            if (obj->unk34 != 0 || obj->unk38 != 0 || obj->unk3C != 0) {
+                func_0001A888(obj, arg1[1]);
             }
-            if (self->text != 0) {
+            if (obj->text != 0) {
                 Buf16 buf = D_00047DE0;
                 VWStrLocal_1A998 s;
                 s.str.Assign(buf.a);
-                self->text->SetText(s.str, 0);
+                obj->text->SetText(s.str, 0);
             }
         }
     }
-    if (self->progress != 0) {
-        self->progress->SetValue((float) arg1[1]);
+    if (obj->progress != 0) {
+        obj->progress->SetValue((float) arg1[1]);
     }
 }
 
@@ -108,23 +107,22 @@ struct S_1AB14 {
 extern "C" void func_0001B278(void);
 extern "C" void func_00019FCC(void *);
 extern "C" void func_0001A078(void *);
-void func_0001AB14(s32 self_i, s32 a1, void *a2, M2C_UNK a3) {
-    S_1AB14 *self = (S_1AB14 *) self_i;
-    if (self->w20 == 0) {
+void func_0001AB14(struct S_1AB14 *obj, s32 a1, void *a2, M2C_UNK a3) {
+    if (obj->w20 == 0) {
         return;
     }
-    if (self->w34 != 0 && self->w38 != 0 && self->w3C != 0) {
-        u32 t = self->w3C->w344 + (self->w38->w344 + self->w34->w344 * 60) * 60;
+    if (obj->w34 != 0 && obj->w38 != 0 && obj->w3C != 0) {
+        u32 t = obj->w3C->w344 + (obj->w38->w344 + obj->w34->w344 * 60) * 60;
         if (t > 0xBA69) {
             t = 0xBA69;
         }
-        ((s32 (*)(void *, u32, s32)) func_000055AC)(self->w20, t * 90000, (s32) func_0001B278);
-        self->w74 = -1;
+        ((s32 (*)(void *, u32, s32)) func_000055AC)(obj->w20, t * 90000, (s32) func_0001B278);
+        obj->w74 = -1;
     }
-    func_00019FCC(self);
-    func_0001A078(self);
-    if (self->w14 != 0) {
-        self->w14->vBC(1);
+    func_00019FCC(obj);
+    func_0001A078(obj);
+    if (obj->w14 != 0) {
+        obj->w14->vBC(1);
     }
 }
 #else
@@ -144,19 +142,18 @@ struct W_1AC04 {
 };
 extern "C" s32 func_0000EF10(W_1AC04 *);
 extern "C" W_1AC04 *func_0000EFE4(W_1AC04 *);
-void func_0001AC04(s32 self_i, s32 a1, M2C_UNK a2, M2C_UNK a3) {
-    W_1AC04 *self = (W_1AC04 *) self_i;
-    if (self->b10 != 0) {
-        if (self->v24() != 0) {
+void func_0001AC04(struct W_1AC04 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    if (obj->b10 != 0) {
+        if (obj->v24() != 0) {
             W_1AC04 *other = 0;
-            self->vC();
-            if (self->b18 != 0) {
-                if (func_0000EF10(self) == 0) {
-                    other = func_0000EFE4(self);
+            obj->vC();
+            if (obj->b18 != 0) {
+                if (func_0000EF10(obj) == 0) {
+                    other = func_0000EFE4(obj);
                 }
             }
-            self->b10 = 0;
-            self->w14 = 0;
+            obj->b10 = 0;
+            obj->w14 = 0;
             if (other != 0 && func_0000EF10(other) == 0) {
                 other->v28();
                 other->v18();
@@ -190,56 +187,52 @@ struct Obj1ACD8 {
     W1ACD8 *w44;
 };
 
-M2C_UNK func_0001ACD8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    Obj1ACD8 *self = (Obj1ACD8 *)a0;
-    Arg1ACD8 *arg1 = (Arg1ACD8 *)a1;
+M2C_UNK func_0001ACD8(struct Obj1ACD8 *obj, struct Arg1ACD8 *arg1, s32 a2, s32 a3) {
     if (sce_paf_private_strcmp(arg1->c_str(), (s32)D_00063988) == 0) {
         W1ACD8 *w;
-        if (__builtin_expect((w = self->w34) != 0, 0)) {
+        if (__builtin_expect((w = obj->w34) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w38) != 0, 0)) {
+        if (__builtin_expect((w = obj->w38) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w3C) != 0, 0)) {
+        if (__builtin_expect((w = obj->w3C) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w40) != 0, 0)) {
+        if (__builtin_expect((w = obj->w40) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w44) != 0, 0)) {
+        if (__builtin_expect((w = obj->w44) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
     }
 }
 
-M2C_UNK func_0001AE34(s32 a0, s32 a1, M2C_UNK a2, M2C_UNK a3) {
-    Obj1ACD8 *self = (Obj1ACD8 *)a0;
-    Arg1ACD8 *arg1 = (Arg1ACD8 *)a1;
+M2C_UNK func_0001AE34(struct Obj1ACD8 *obj, struct Arg1ACD8 *arg1, M2C_UNK a2, M2C_UNK a3) {
     if (sce_paf_private_strcmp(arg1->c_str(), (s32)D_00063988) == 0) {
         W1ACD8 *w;
-        if (__builtin_expect((w = self->w34) != 0, 0)) {
+        if (__builtin_expect((w = obj->w34) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w38) != 0, 0)) {
+        if (__builtin_expect((w = obj->w38) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w3C) != 0, 0)) {
+        if (__builtin_expect((w = obj->w3C) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w40) != 0, 0)) {
+        if (__builtin_expect((w = obj->w40) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
-        if (__builtin_expect((w = self->w44) != 0, 0)) {
+        if (__builtin_expect((w = obj->w44) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
@@ -440,7 +433,7 @@ void func_0001B35C(MsvDispState *arg0, s32 arg1, paf::PhEvent *arg2, s32 arg3) {
     }
 }
 
-extern "C" void func_0001A998(s32, u32 *);
+extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *);
 extern "C" void func_0001B3AC(s32 a0, s32 a1);
 
 extern "C" void func_0001B3AC(s32 a0, s32 a1) {
@@ -496,22 +489,11 @@ s32 func_0001B4C4(s32 arg0) {
     return var_v0;
 }
 
-void func_000164D0(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063B98, 0, 0);
-    a[0] = (s32)&D_00063BC8;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(u8 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
-    *(s32 *)((u8 *)a + 0x2c) = 0;
-}
-
-void func_0001B578(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063B98, 0, 0);
-    a[0] = (s32)&D_00063BC8;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(u8 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
-    *(s32 *)((u8 *)a + 0x2c) = 0;
+Class_00063BC8::Class_00063BC8(s32 b) : Class_00062640(b, (s32)&D_00063B98, 0, 0) {
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063B68);
@@ -584,23 +566,22 @@ struct W_1B830 {
     u8 pad25[3];
     s32 w28;
 };
-void func_0001B830(s32 self_i, s32 a1, M2C_UNK a2, M2C_UNK a3) {
-    W_1B830 *self = (W_1B830 *) self_i;
-    if (self->b24 != 0) {
+void func_0001B830(struct W_1B830 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    if (obj->b24 != 0) {
         return;
     }
-    self->w28 = 0;
-    if (self->b10 != 0) {
-        if (self->v24() != 0) {
+    obj->w28 = 0;
+    if (obj->b10 != 0) {
+        if (obj->v24() != 0) {
             W_1B830 *other = 0;
-            self->vC();
-            if (self->b18 != 0) {
-                if (func_0000EF10((W_1AC04 *) self) == 0) {
-                    other = (W_1B830 *) func_0000EFE4((W_1AC04 *) self);
+            obj->vC();
+            if (obj->b18 != 0) {
+                if (func_0000EF10((W_1AC04 *) obj) == 0) {
+                    other = (W_1B830 *) func_0000EFE4((W_1AC04 *) obj);
                 }
             }
-            self->b10 = 0;
-            self->w14 = 0;
+            obj->b10 = 0;
+            obj->w14 = 0;
             if (other != 0 && func_0000EF10((W_1AC04 *) other) == 0) {
                 other->v28();
                 other->v18();
@@ -695,24 +676,12 @@ s32 func_0001BAD4(s32 arg0) {
     return var_v0;
 }
 
-void func_00016AE0(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063BF8, 1, 3);
-    a[0] = (s32)&D_00063C38;
-    *(s32 *)((u8 *)a + 0x2c) = -1;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-}
-
-void func_0001BB90(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063BF8, 1, 3);
-    a[0] = (s32)&D_00063C38;
-    *(s32 *)((u8 *)a + 0x2c) = -1;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
+Class_00063C38::Class_00063C38(s32 b) : Class_00062640(b, (s32)&D_00063BF8, 1, 3) {
+    unk2C = -1;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk30 = 0;
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063BC8);

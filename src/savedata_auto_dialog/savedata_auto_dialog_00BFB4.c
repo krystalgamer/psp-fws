@@ -178,21 +178,19 @@ struct Sd_C524 {
     Vec_C524 arr;
 };
 
-extern "C" s32 func_0000C524(s32 self_, s32 id, s32 str_) {
-    Sd_C524 *self = (Sd_C524 *)self_;
-    const char *str = (const char *)str_;
+extern "C" s32 func_0000C524(struct Sd_C524 *obj, s32 id, const char *str) {
     if (id >= 9) {
         return 0;
     }
-    for (s32 i = 0; i < self->arr.size(); i++) {
-        if (self->arr[i].id == id) {
+    for (s32 i = 0; i < obj->arr.size(); i++) {
+        if (obj->arr[i].id == id) {
             return 0;
         }
     }
     Ent16_C524 e;
     e.id = id;
     ((VStr *)&e.s)->Assign(str);
-    self->arr.push_back(&e);
+    obj->arr.push_back(&e);
     return 1;
 }
 #endif

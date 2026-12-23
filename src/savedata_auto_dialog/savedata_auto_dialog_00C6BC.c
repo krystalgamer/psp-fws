@@ -50,9 +50,7 @@ struct ObjC82C {
     s32 unk0;
     SubC82C *unk4;
 };
-void func_0000C6BC(s32 a0, s32 a1) {
-    ObjC82C *arg0 = (ObjC82C *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1) {
     if (__builtin_expect(arg1 == 0, 0)) return;
     const char *n;
     WgtC82C *w;
@@ -72,7 +70,7 @@ void func_0000C6BC(s32 a0, s32 a1) {
         if (w != 0) w->vB0(WStr3AAC(0), 0);
     }
 }
-extern "C" s32 func_0000C904(s32, s32);
+extern "C" s32 func_0000C904(struct ObjC82C *arg0, paf::PhWidget *arg1);
 s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
     ObjC82C *arg0 = (ObjC82C *)a0;
     {
@@ -87,9 +85,7 @@ s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000C904(s32 a0, s32 a1) {
-    ObjC82C *arg0 = (ObjC82C *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+extern "C" s32 func_0000C904(struct ObjC82C *arg0, paf::PhWidget *arg1) {
     const char *n;
     WgtC82C *w;
     n = (const char *)func_0000C5D0(arg0->unk4->unk30, 2);
@@ -613,8 +609,7 @@ struct Ctx_D718 {
 
 struct Ctx_D86C;
 extern "C" void func_0000D86C(s32, Ctx_D86C *, s32);
-void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, void *userData) {
-    Ctx_D718 *ctx = (Ctx_D718 *)userData;
+void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) {
     Class_00020098Ex *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
@@ -1132,8 +1127,7 @@ void func_0000E9F8(SdSaveEntry *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0000EA3C(SdSaveEntry *arg0, void *buf) {
-    char *b = (char *) buf;
+extern "C" void func_0000EA3C(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000EB74(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;
     }
@@ -1253,28 +1247,27 @@ public:
 };
 extern "C" s32 func_0000CC48(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
 
-s32 func_0000EFD4(void *o, s32 job) {
-    Class_000200B8_2 *self = (Class_000200B8_2 *) o;
+s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     s32 r;
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000BD58((SuStateObj *)(self), 4);
-    if (self->unk1C == 0) {
+    func_0000BD58((SuStateObj *)(obj), 4);
+    if (obj->unk1C == 0) {
         return -1;
     }
-    r = ((SuJobWnd *) self->unk1C)->vC();
+    r = ((SuJobWnd *) obj->unk1C)->vC();
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_0000E95C(self->unk1C) == 0, 0)) {
-        ((paf::SurfaceRCPtr<Rc_00003B4C> *) &self->tex)->operator=(0);
+    if (__builtin_expect(func_0000E95C(obj->unk1C) == 0, 0)) {
+        ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
-    if (func_0000CC48(self->owner, &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
-        ((paf::SurfaceRCPtr<Rc_00003B4C> *) &self->tex)->operator=(0);
+    if (func_0000CC48(obj->owner, &obj->tex, ((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+        ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
     }
-    func_0000E9F8((SdSaveEntry *)(self->unk1C));
+    func_0000E9F8((SdSaveEntry *)(obj->unk1C));
     return 0;
 }
 
@@ -1629,8 +1622,7 @@ struct ObjFDE8 {
     Sub38_FDE8 *unk38;
 };
 
-extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, void *a3_) {
-    ObjFDE8 *a3 = (ObjFDE8 *)a3_;
+extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3) {
     if (a3 == 0) {
         a0->KillTimerCB(0x70);
         return;

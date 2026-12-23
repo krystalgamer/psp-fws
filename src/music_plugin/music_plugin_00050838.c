@@ -69,69 +69,68 @@ extern "C" {
 s32 func_0004FED0(void *);
 s32 func_0002D9D0(void *, void *, s32, s32);
 }
-extern "C" s32 func_000509B4(s32 self_) {
-    Self509B4 *self = (Self509B4 *) self_;
-    if (self->sink == 0) {
+extern "C" s32 func_000509B4(struct Self509B4 *obj) {
+    if (obj->sink == 0) {
         return 0xF1;
     }
-    s32 err = self->v14();
+    s32 err = obj->v14();
     if (err != 0) {
-        func_0002DC5C((volatile s32 *) &self->lock);
-        if (self->cb != 0) {
-            self->cb->v8(-1, self->unk4, err);
+        func_0002DC5C((volatile s32 *) &obj->lock);
+        if (obj->cb != 0) {
+            obj->cb->v8(-1, obj->unk4, err);
         }
-        if (func_0004FED0(self->unk4) != 0) {
-            func_0002D9D0(self->cond, &self->lock, 1, 0);
+        if (func_0004FED0(obj->unk4) != 0) {
+            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
         }
-        func_0002DC98((s32) &self->lock);
+        func_0002DC98((s32) &obj->lock);
         return err;
     }
     void *buf = 0;
     s32 paused = 0;
     for (;;) {
-        func_0002DC5C((volatile s32 *) &self->lock);
-        if (func_0004FED0(self->unk4) == 0) {
-            func_0002DC98((s32) &self->lock);
-            err = self->v18();
+        func_0002DC5C((volatile s32 *) &obj->lock);
+        if (func_0004FED0(obj->unk4) == 0) {
+            func_0002DC98((s32) &obj->lock);
+            err = obj->v18();
             if (err != 0) {
-                if (self->cb != 0) {
-                    self->cb->v8(-1, self->unk4, err);
+                if (obj->cb != 0) {
+                    obj->cb->v8(-1, obj->unk4, err);
                 }
                 return err;
             }
             return 0;
         }
-        if (self->sink->v20(&buf) == 0x42) {
-            func_0002D9D0(self->cond, &self->lock, 5, 0);
-            func_0002DC98((s32) &self->lock);
+        if (obj->sink->v20(&buf) == 0x42) {
+            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
+            func_0002DC98((s32) &obj->lock);
             continue;
         }
-        func_0002DC98((s32) &self->lock);
-        err = self->v1C(buf);
+        func_0002DC98((s32) &obj->lock);
+        err = obj->v1C(buf);
         if (err == 0) {
             if (paused != 0) {
-                if (self->cb != 0) {
-                    self->cb->v8(4, self->unk4, 0);
+                if (obj->cb != 0) {
+                    obj->cb->v8(4, obj->unk4, 0);
                 }
                 paused = 0;
             }
-            self->sink->v24(buf);
+            obj->sink->v24(buf);
         } else {
-            func_0002DC5C((volatile s32 *) &self->lock);
+            func_0002DC5C((volatile s32 *) &obj->lock);
             if (err == 5) {
                 if (paused == 0) {
                     paused = 1;
-                    if (self->cb != 0) {
-                        self->cb->v8(3, self->unk4, 0);
+                    if (obj->cb != 0) {
+                        obj->cb->v8(3, obj->unk4, 0);
                     }
                 }
             } else {
-                if (self->cb != 0) {
-                    self->cb->v8(-1, self->unk4, err);
+                if (obj->cb != 0) {
+                    obj->cb->v8(-1, obj->unk4, err);
                 }
             }
-            func_0002D9D0(self->cond, &self->lock, 1, 0);
-            func_0002DC98((s32) &self->lock);
+            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+            func_0002DC98((s32) &obj->lock);
         }
     }
 }

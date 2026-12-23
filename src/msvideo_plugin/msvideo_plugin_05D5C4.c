@@ -7,7 +7,7 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void func_0005DE98(void *);
+extern "C" void func_0005DE98(struct S5DE98 *obj);
 extern "C" void func_0003F8E8(void *);
 extern "C" s32 func_00041F88(void *, u32);
 struct O5D5C4 { u8 pad[8]; s32 f8; u8 pad2[0x78]; s32 f84; u8 pad3[0xC]; s32 f94; };

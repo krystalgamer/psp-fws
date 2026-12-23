@@ -38,13 +38,12 @@ struct Obj_1C7C4 {
     u8 f14;
 };
 
-extern "C" s32 func_0001C7C4(s32 self_i, s32 mode_i) {
-    Obj_1C7C4 *self = (Obj_1C7C4 *)self_i;
+extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
-    func_0001C8B8(self, (mode >> 1) & 1);
-    self->flags = mode | (self->flags & 8);
-    s32 x = func_0001C370((struct Obj1C1A0 *)self);
-    s32 y = func_0001CBE0(self, x);
+    func_0001C8B8(obj, (mode >> 1) & 1);
+    obj->flags = mode | (obj->flags & 8);
+    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
+    s32 y = func_0001CBE0(obj, x);
     s32 v = 1;
     switch (mode) {
         case 0:
@@ -61,7 +60,7 @@ extern "C" s32 func_0001C7C4(s32 self_i, s32 mode_i) {
             v = 4;
             break;
     }
-    if (self->f14) {
+    if (obj->f14) {
         if (y >= 0) {
             func_0001F0E8(y);
         }

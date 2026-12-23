@@ -31,10 +31,7 @@ struct DbgVtbl13B70 {
     s32 (*log)(const char *, ...);
 };
 
-extern "C" s32 func_00013B70(s32 a0, s32 a1, s32 a2, s32 outSize) {
-    const u8 *titleId = (const u8 *) a0;
-    const char *saveName = (const char *) a1;
-    char *outBuf = (char *) a2;
+extern "C" s32 func_00013B70(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
         return 0x80084002;
@@ -167,7 +164,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013D7C);
 extern "C" {
 extern const char D_000254E4[];
 extern const char D_000254EC[];
-s32 func_00018498(void *sfo, const char *path);
+s32 func_00018498(struct SdDSF_18498 *pDSF, const char *path);
 }
 
 s32 func_00013F5C(const char *name, u16 mode) {
@@ -213,8 +210,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
 
-s32 func_00019DE0(s32 a0) {
-    void *arg0 = (void *)a0;
+s32 func_00019DE0(void *arg0) {
     char path[0x100];
     s32 ret;
     s32 fd;

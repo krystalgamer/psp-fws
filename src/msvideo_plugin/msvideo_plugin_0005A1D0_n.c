@@ -147,34 +147,33 @@ struct IoStat4105C {
     u8 pad3A[0x26];
 };
 
-extern "C" void func_0004105C(void *self_v) {
-    Obj4105C *self = (Obj4105C *)self_v;
-    func_00040C6C(self);
-    self->wAC0 = 0;
-    self->countAC4 = 0;
+extern "C" void func_0004105C(struct Obj4105C *obj) {
+    func_00040C6C(obj);
+    obj->wAC0 = 0;
+    obj->countAC4 = 0;
     for (u32 d = 100; d < 1000; d++) {
         u32 bit = d - 100;
         u32 mask = 1u << (bit & 31);
-        if ((self->bitmap10[bit >> 5] & mask) != 0) {
-            self->countAC4 += func_00040F20((DirCtx40F20 *)self, d, 0);
+        if ((obj->bitmap10[bit >> 5] & mask) != 0) {
+            obj->countAC4 += func_00040F20((DirCtx40F20 *)obj, d, 0);
         }
     }
     Str4105C path;
     u32 i = 0;
     s32 fileSize = 0;
-    if (self->countAC4 > 0) {
+    if (obj->countAC4 > 0) {
         do {
-            sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d.MP4", self->entriesAB8[i].dir2, self->entriesAB8[i].ch1, self->entriesAB8[i].file6);
-            path = (Str4105C(self->baseStr4) + "/") + D_0005315C;
+            sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d.MP4", obj->entriesAB8[i].dir2, obj->entriesAB8[i].ch1, obj->entriesAB8[i].file6);
+            path = (Str4105C(obj->baseStr4) + "/") + D_0005315C;
             IoStat4105C st;
             if (sceIoGetstat(path.buf, &st) == 0) {
                 fileSize = st.size_lo;
-                func_000415B4((u8 *)self, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
+                func_000415B4((u8 *)obj, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
             }
-            func_000416AC((MsvChapterList *)(self), i, fileSize);
-        } while (++i < self->countAC4);
+            func_000416AC((MsvChapterList *)(obj), i, fileSize);
+        } while (++i < obj->countAC4);
     }
-    sce_paf_private_qsort(self->entriesAB8, self->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
+    sce_paf_private_qsort(obj->entriesAB8, obj->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
 }
 
 struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };

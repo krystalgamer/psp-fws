@@ -358,8 +358,8 @@ void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     func_0000F298(arg0, arg2, 1);
 }
 
-extern "C" s32 func_00004DE4(void *, s32);
-extern "C" void func_000036F8(s32, void *, s32, s32);
+extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32);
+extern "C" void func_000036F8(s32, struct Obj36F8 *arg1, s32, s32);
 
 extern "C" void func_000032B0(SuJobCtx *obj, SuPageCtx *x, void * y, s32 z) {
     void *p;
@@ -423,72 +423,71 @@ struct Obj4DE4 {
     u32 f30;
 };
 
-extern "C" s32 func_00004DE4(void *self_, s32 job) {
-    Obj4DE4 *self = (Obj4DE4 *)self_;
+extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
     Buf4DE4 tmp;
     u32 iconSize;
-    if (self == 0) {
+    if (obj == 0) {
         return 0;
     }
     iconSize = 0;
-    func_0000C9A4((SuStateObj *)(self), 4);
+    func_0000C9A4((SuStateObj *)(obj), 4);
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    if (self->f18 == 0) {
+    if (obj->f18 == 0) {
         return -1;
     }
     sce_paf_private_memset(&tmp, 0, sizeof(tmp));
-    if (func_00012568(self->f18, 2, (s32 *)&iconSize) >= 0 && iconSize <= 0xF9FFF) {
+    if (func_00012568(obj->f18, 2, (s32 *)&iconSize) >= 0 && iconSize <= 0xF9FFF) {
         tmp.size = iconSize;
         tmp.buf = new u8[iconSize];
         if (tmp.buf == 0) {
             return -1;
         }
-        if (func_00017FD4((s32)self->f18, &tmp, 2) <= 0) {
+        if (func_00017FD4((s32)obj->f18, &tmp, 2) <= 0) {
             delete[] tmp.buf;
             return -1;
         }
-        if (func_0000D894(self->f04, &self->f20, tmp.buf, tmp.size) == 0) {
-            func_00005A64(&self->f20, 0);
+        if (func_0000D894(obj->f04, &obj->f20, tmp.buf, tmp.size) == 0) {
+            func_00005A64(&obj->f20, 0);
         }
         delete[] tmp.buf;
     }
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    func_00005ADC(&self->f24, 0);
-    self->f2C = 0;
+    func_00005ADC(&obj->f24, 0);
+    obj->f2C = 0;
     sce_paf_private_memset(&tmp, 0, sizeof(tmp));
-    if (func_00012568(self->f18, 1, (s32 *)&self->f2C) >= 0 && iconSize <= 0x7CFFF && self->f2C <= 0x7CFFF) {
-        tmp.size = self->f2C;
-        tmp.buf = new u8[self->f2C];
+    if (func_00012568(obj->f18, 1, (s32 *)&obj->f2C) >= 0 && iconSize <= 0x7CFFF && obj->f2C <= 0x7CFFF) {
+        tmp.size = obj->f2C;
+        tmp.buf = new u8[obj->f2C];
         if (tmp.buf == 0) {
             return 0;
         }
-        if (func_00017FD4((s32)self->f18, &tmp, 1) <= 0) {
+        if (func_00017FD4((s32)obj->f18, &tmp, 1) <= 0) {
             delete[] tmp.buf;
             return -1;
         }
         Micon4DE4 *m = new Micon4DE4(&D_00020A08, tmp.buf, tmp.size);
-        func_00005ADC(&self->f24, (s32)m);
+        func_00005ADC(&obj->f24, (s32)m);
         delete[] tmp.buf;
     }
-    func_00005B38(&self->f28, 0);
-    self->f30 = 0;
+    func_00005B38(&obj->f28, 0);
+    obj->f30 = 0;
     sce_paf_private_memset(&tmp, 0, sizeof(tmp));
-    if (func_00012568(self->f18, 3, (s32 *)&self->f30) >= 0 && self->f30 + self->f2C <= 0x7CFFF) {
-        tmp.size = self->f30;
-        tmp.buf = new u8[self->f30];
+    if (func_00012568(obj->f18, 3, (s32 *)&obj->f30) >= 0 && obj->f30 + obj->f2C <= 0x7CFFF) {
+        tmp.size = obj->f30;
+        tmp.buf = new u8[obj->f30];
         if (tmp.buf == 0) {
             return 0;
         }
-        if (func_00017FD4((s32)self->f18, &tmp, 3) <= 0) {
+        if (func_00017FD4((s32)obj->f18, &tmp, 3) <= 0) {
             delete[] tmp.buf;
             return -1;
         }
         Micon4DE4 *m = new Micon4DE4(&D_00021DC0, tmp.buf, tmp.size);
-        func_00005B38(&self->f28, (s32)m);
+        func_00005B38(&obj->f28, (s32)m);
         delete[] tmp.buf;
     }
     return 0;
@@ -556,8 +555,7 @@ static inline void set_icon_b_36F8(s32 gui, const paf::MiconRCPtr<Mp_00005BC4> &
     sceVshCommonGui_72C75A14(gui, (paf::MiconRCPtr<Mp_00005BC4> *)&m);
 }
 
-extern "C" void func_000036F8(s32 arg0, void *arg1_v, s32 arg2, s32 arg3) {
-    Obj36F8 *arg1 = (Obj36F8 *)arg1_v;
+extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3) {
     func_0000E554((struct SdMgrE554 *)arg1->f04->f18, arg2, 3);
     if (arg1->f04->f51 != 0) {
         arg1->f14 = -1;
@@ -639,8 +637,8 @@ extern const u32 D_000209E0[2] = { 0, 0 };
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000036F8);
 #endif
 
-extern "C" s32 func_00004DE4(void *, s32);
-extern "C" void func_000036F8(s32, void *, s32, s32);
+extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32);
+extern "C" void func_000036F8(s32, struct Obj36F8 *arg1, s32, s32);
 
 extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
     void *p;
@@ -669,9 +667,8 @@ template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
     AddRef();
 }
 
-extern "C" M2C_UNK func_00005A64(void *a0, M2C_UNK a1) {
+extern "C" M2C_UNK func_00005A64(void *a0, paf::Surface *p) {
     paf::SurfaceRCPtr<paf::Surface> *self = (paf::SurfaceRCPtr<paf::Surface> *)a0;
-    paf::Surface *p = (paf::Surface *)a1;
     if (self->ptr != p) {
         if (self->ptr != 0 && --self->ptr->refCount <= 0) {
             delete self->ptr;
@@ -682,9 +679,8 @@ extern "C" M2C_UNK func_00005A64(void *a0, M2C_UNK a1) {
     return self;
 }
 
-extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
+extern "C" M2C_UNK func_00005ADC(void *a0, Mp_00005B94 *p) {
     paf::MiconRCPtr<Mp_00005B94> *self = (paf::MiconRCPtr<Mp_00005B94> *)a0;
-    Mp_00005B94 *p = (Mp_00005B94 *)a1;
     if (self->ptr != p) {
         if (self->ptr != 0) {
             self->ptr->Release();
@@ -695,9 +691,8 @@ extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
     return self;
 }
 
-extern "C" M2C_UNK func_00005B38(void *a0, M2C_UNK a1) {
+extern "C" M2C_UNK func_00005B38(void *a0, Mp_00005BC4 *p) {
     paf::MiconRCPtr<Mp_00005BC4> *self = (paf::MiconRCPtr<Mp_00005BC4> *)a0;
-    Mp_00005BC4 *p = (Mp_00005BC4 *)a1;
     if (self->ptr != p) {
         if (self->ptr != 0) {
             self->ptr->Release();
@@ -792,9 +787,9 @@ extern "C" s32 func_00003F78(SuPageCtx *obj, SdItem3F78 *item) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00004158(paf::PhWidget *w, void *o);
+extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o);
 #else
-extern "C" void func_00004158(paf::PhWidget *w, void *o);
+extern "C" void func_00004158(paf::PhWidget *w, struct Obj4158 *o);
 #endif
 
 extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
@@ -946,8 +941,7 @@ extern const float D_00020AC4;
 extern const float D_00020AC8;
 extern const float D_00020ACC;
 
-extern "C" s32 func_00004158(paf::PhWidget *w, void *o_) {
-    Obj4158 *o = (Obj4158 *)o_;
+extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     if (o == 0) {
         return 0;
     }

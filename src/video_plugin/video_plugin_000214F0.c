@@ -2951,7 +2951,7 @@ extern "C" s32 func_00022C18(S_22C18 *self, u32 a1, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022C18);
 #endif
 
-extern "C" s32 func_00022D64(s32, s32, s32, s32, s32);
+extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32, s32, s32, s32 *out);
 extern "C" void func_00022D00(s32 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v0, v4;
     register s32 *vt __asm__("$3") = (s32 *)*a0; /* stand-in */
@@ -2978,26 +2978,24 @@ struct Obj22D64 {
     u8 arr18[8][0x40];
 };
 
-extern "C" s32 func_00022D64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Obj22D64 *self = (Obj22D64 *)a0;
+extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32 a1, s32 a2, s32 a3, s32 *out) {
     u32 target = (u32)a3;
-    s32 *out = (s32 *)a4;
     Sub22D64 sub;
     Out22D64 tmp;
     s32 v40 = a2;
     s32 v44;
     func_00025670((VideoStateObj *)(&sub));
-    s32 r = func_000261F8((s32)self->arr18[self->idx], &sub, a1);
-    self->err = r;
+    s32 r = func_000261F8((s32)obj->arr18[obj->idx], &sub, a1);
+    obj->err = r;
     if (r != 0) return r;
     r = func_0002EBD0(&v40, &v44);
-    self->err = r;
+    obj->err = r;
     if (r != 0) return r;
     r = func_000257E4((s32)&sub, v40);
-    self->err = r;
+    obj->err = r;
     if (r != 0) return r;
     if (v44 != 0x1B) return 6;
-    func_00022B38((s32)self, 0, (s32)&tmp);
+    func_00022B38((s32)obj, 0, (s32)&tmp);
     if (tmp.w4 >= target) {
         *out = 0;
         return 6;
@@ -3232,19 +3230,18 @@ struct Obj232B8 {
 };
 extern "C" s32 func_00026114(s32 *, s32);
 
-extern "C" s32 func_000232B8(void *a0, u32 target, s32 *outIdx, u32 *outTime) {
-    Obj232B8 *self = (Obj232B8 *)a0;
+extern "C" s32 func_000232B8(Obj232B8 *obj, u32 target, s32 *outIdx, u32 *outTime) {
     u32 acc = 0;
     s32 i = 0;
-    self->err = func_00026738((VideoStateObj *) &self->ch[self->idx], target);
-    if (self->err != 0) {
-        s32 last = func_00026194((s32)&self->ch[self->idx]) - 1;
+    obj->err = func_00026738((VideoStateObj *) &obj->ch[obj->idx], target);
+    if (obj->err != 0) {
+        s32 last = func_00026194((s32)&obj->ch[obj->idx]) - 1;
         *outIdx = last;
-        *outTime = ((Ent232B8 *)func_00026114((s32 *)&self->ch[self->idx], last))->w30;
+        *outTime = ((Ent232B8 *)func_00026114((s32 *)&obj->ch[obj->idx], last))->w30;
         return 0;
     }
-    for (; i < func_00026194((s32)&self->ch[self->idx]); i++) {
-        Ent232B8 *e = (Ent232B8 *)func_00026114((s32 *)&self->ch[self->idx], i);
+    for (; i < func_00026194((s32)&obj->ch[obj->idx]); i++) {
+        Ent232B8 *e = (Ent232B8 *)func_00026114((s32 *)&obj->ch[obj->idx], i);
         u32 end = e->w30;
         u32 start = e->w28;
         u32 next = acc + (end - start);
@@ -4570,8 +4567,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000252B0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00025380(void *l_, s32 v) {
-    PsLL *l = (PsLL *) l_;
+extern "C" s32 func_00025380(struct PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -4831,30 +4827,29 @@ struct Obj257E4 {
     s32 sub1C[2];
     s32 sub24[2];
 };
-extern "C" s32 func_000257E4(s32 a0, s32 a1) {
-    Obj257E4 *self = (Obj257E4 *)a0;
+extern "C" s32 func_000257E4(struct Obj257E4 *obj, s32 a1) {
     s32 id = a1;
     s32 type;
     s32 p;
-    if (self->w8 == 0) return 0xB;
+    if (obj->w8 == 0) return 0xB;
     s32 ret = func_0002EBD0(&id, &type);
     if (ret != 0) return ret;
-    ret = func_00025B74((A25B *)self, id, &p);
+    ret = func_00025B74((A25B *)obj, id, &p);
     if (ret != 0) return ret;
     switch (type) {
     case 0x10:
     case 0xA0:
-        func_000268E8((O268E8 *)self->sub14, id, p);
+        func_000268E8((O268E8 *)obj->sub14, id, p);
         return 0;
     case 0x1B: {
-        func_00026810(self->subC, id, p);
-        void **x = func_00025C24((A25 *)self, id);
+        func_00026810(obj->subC, id, p);
+        void **x = func_00025C24((A25 *)obj, id);
         if (x == 0) return 0xA;
-        func_000254C4(self->sub24, (s32)x);
+        func_000254C4(obj->sub24, (s32)x);
         return 0;
     }
     case 0xB1:
-        func_00026A04(self->sub1C, id, p);
+        func_00026A04(obj->sub1C, id, p);
         return 0;
     default:
         return 6;
@@ -5084,8 +5079,7 @@ extern "C" s32 func_00025CF4(s32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025CF4);
 #endif
 #if FW_VERSION == 100
-extern "C" s32 func_00025D94(s32 a0, s32 a1, s32 a2, s32 a3_) {
-    s32 *a3 = (s32 *)a3_;
+extern "C" s32 func_00025D94(s32 a0, s32 a1, s32 a2, s32 *a3) {
     s32 n = 0;
     s32 ok = 0;
     for (s32 idx = 0; idx < func_00025CE4((Mp4DemuxWrap *)(a0)); idx++) {
@@ -5459,16 +5453,15 @@ struct S_264A4 {
     u8 *p0;
 };
 
-extern "C" s32 func_000264A4(s32 self_raw, s32 type, s32 idx, s32 out_raw) {
-    S_264A4 *self = (S_264A4 *) self_raw;
+extern "C" s32 func_000264A4(struct S_264A4 *obj, s32 type, s32 idx, s32 out_raw) {
     void **out = (void **) out_raw;
     s32 found = 0;
-    if (idx < 0 || idx >= func_000262F0((s32) self, type)) {
+    if (idx < 0 || idx >= func_000262F0((s32) obj, type)) {
         return 6;
     }
     s32 ok = 0;
-    for (s32 i = 0; i < func_000262E4((s32) self); i++) {
-        Ent_264A4 *e = (Ent_264A4 *) func_00025404((s32 **) (self->p0 + 0x304), i);
+    for (s32 i = 0; i < func_000262E4((s32) obj); i++) {
+        Ent_264A4 *e = (Ent_264A4 *) func_00025404((s32 **) (obj->p0 + 0x304), i);
         if (e->type == type) {
             if (++found == idx + 1) {
                 *out = e;
@@ -5489,14 +5482,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000264A4);
 #if FW_VERSION == 100
 struct Ent2657C { s32 w0; s32 w4; s32 w8; s32 wC; s32 w10; u32 w14; };
 struct Obj2657C { u8 *p0; };
-extern "C" s32 func_0002657C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Obj2657C *self = (Obj2657C *)a0;
+extern "C" s32 func_0002657C(struct Obj2657C *obj, s32 a1, s32 a2, s32 a3, s32 a4) {
     void **out = (void **)a4;
     s32 cnt = 0;
-    if (a3 < 0 || a3 >= func_00026370((s32)self, a1, a2)) return 6;
+    if (a3 < 0 || a3 >= func_00026370((s32)obj, a1, a2)) return 6;
     bool found = false;
-    for (s32 i = 0; i < func_000262E4((s32)self); i++) {
-        Ent2657C *e = (Ent2657C *)func_00025404((s32 **)(self->p0 + 0x304), i);
+    for (s32 i = 0; i < func_000262E4((s32)obj); i++) {
+        Ent2657C *e = (Ent2657C *)func_00025404((s32 **)(obj->p0 + 0x304), i);
         if (e->w8 == a1) {
             u32 f = e->w14;
             u32 m = f & 0xFF00;
@@ -5544,12 +5536,10 @@ struct Inner266A4 {
 struct Obj266A4 {
     Inner266A4 *inner;
 };
-extern "C" s32 func_000266A4(s32 a0, s32 a1) {
-    Obj266A4 *self = (Obj266A4 *)a0;
-    long *out = (long *)a1;
+extern "C" s32 func_000266A4(struct Obj266A4 *obj, long *out) {
     *out = 0;
-    for (s32 i = 0; i < self->inner->GetVec()->GetCount(); i++) {
-        Entry266A4 *e = (Entry266A4 *)func_00026750((s32)self->inner->GetVec(), i);
+    for (s32 i = 0; i < obj->inner->GetVec()->GetCount(); i++) {
+        Entry266A4 *e = (Entry266A4 *)func_00026750((s32)obj->inner->GetVec(), i);
         *out += e->m30 - e->m28;
     }
     return 0;

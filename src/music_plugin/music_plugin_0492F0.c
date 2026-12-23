@@ -34,8 +34,8 @@ struct Obj493F8 {
     s32 f14;
     void *f18;
 };
-extern "C" s32 func_000499F4(void *, u8, s32 *);
-extern "C" s32 func_00049B30(void *, s32 *);
+extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8, s32 *);
+extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *);
 
 extern "C" s32 func_000493F8(void *self_v, s32 *err) {
     Obj493F8 *self = (Obj493F8 *) self_v;
@@ -222,30 +222,29 @@ struct Obj499F4 {
     s32 unk24;
     s32 unk28;
 };
-extern "C" s32 func_000499F4(void *self_, u8 flag, s32 *out) {
-    Obj499F4 *self = (Obj499F4 *) self_;
-    s32 h = self->unk28;
+extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
+    s32 h = obj->unk28;
     if (h == 0) {
         *out = -1;
         return 0;
     }
     void *p;
     if (flag != 0) {
-        if (self->unk20 == 0) {
+        if (obj->unk20 == 0) {
             *out = 0x1008;
             return 0;
         }
-        if (self->unk20 == 1) {
+        if (obj->unk20 == 1) {
             *out = 0x1000;
             return 1;
         }
         p = func_0004D020(h, 0, 10, 0, out);
     } else {
-        if (self->unk24 == 0) {
+        if (obj->unk24 == 0) {
             *out = 0x1008;
             return 0;
         }
-        if (self->unk24 == 1) {
+        if (obj->unk24 == 1) {
             *out = 0x1000;
             return 1;
         }
@@ -256,30 +255,30 @@ extern "C" s32 func_000499F4(void *self_, u8 flag, s32 *out) {
             return 0;
         }
         if (flag != 0) {
-            self->unk20 = 0;
+            obj->unk20 = 0;
         } else {
-            self->unk24 = 0;
+            obj->unk24 = 0;
         }
         *out = 0x1006;
         return 0;
     }
-    if (func_0004B930(self->unk4, p) == 0) {
+    if (func_0004B930(obj->unk4, p) == 0) {
         if (flag != 0) {
-            self->unk20 = 0;
+            obj->unk20 = 0;
         } else {
-            self->unk24 = 0;
+            obj->unk24 = 0;
         }
         *out = 0x1006;
         return 0;
     }
     if (flag != 0) {
-        self->unk20 = 1;
-        self->unk10 = 1;
-        self->unk1C = 0;
+        obj->unk20 = 1;
+        obj->unk10 = 1;
+        obj->unk1C = 0;
     } else {
-        self->unk24 = 1;
-        self->unk10 = 2;
-        self->unk1C = func_0004D008((MusicIoBuf4000 *)self->unk28) - 0x14;
+        obj->unk24 = 1;
+        obj->unk10 = 2;
+        obj->unk1C = func_0004D008((MusicIoBuf4000 *)obj->unk28) - 0x14;
     }
     *out = 0x1000;
     return 1;
@@ -300,23 +299,22 @@ struct Obj49B30 {
     s32 unk28;
 };
 
-extern "C" s32 func_00049B30(void *self_, s32 *out) {
-    Obj49B30 *self = (Obj49B30 *) self_;
-    s32 h = self->unk28;
+extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *out) {
+    s32 h = obj->unk28;
     if (h == 0) {
         goto err;
     }
-    if (!func_000499B4(self)) {
+    if (!func_000499B4(obj)) {
 err:
         *out = -1;
         return 0;
     }
     u8 *p;
-    if (self->unk10 == 1) {
+    if (obj->unk10 == 1) {
         p = (u8 *) func_0004D020(h, 10, 6, 0, out);
-    } else if (self->unk10 == 2) {
-        func_0004B9F8((s32) self->unk4);
-        p = (u8 *) func_0004D020(self->unk28, func_0004B9F8((s32) self->unk4) + 10, 6, 1, out);
+    } else if (obj->unk10 == 2) {
+        func_0004B9F8((s32) obj->unk4);
+        p = (u8 *) func_0004D020(obj->unk28, func_0004B9F8((s32) obj->unk4) + 10, 6, 1, out);
     } else {
         *out = 0x10FF;
         return 0;
@@ -328,18 +326,18 @@ err:
         *out = 0x1006;
         return 0;
     }
-    switch (func_0004BA80(self->unk4)) {
+    switch (func_0004BA80(obj->unk4)) {
     case 2:
-        self->unk14 = 0;
-        self->unk18 = 0;
+        obj->unk14 = 0;
+        obj->unk18 = 0;
         break;
     case 3:
-        self->unk14 = func_0004B03C((s32) p);
-        self->unk18 = p[4];
+        obj->unk14 = func_0004B03C((s32) p);
+        obj->unk18 = p[4];
         break;
     case 4:
-        self->unk14 = func_0004AFCC((s32) p);
-        self->unk18 = p[5];
+        obj->unk14 = func_0004AFCC((s32) p);
+        obj->unk18 = p[5];
         break;
     default:
         *out = 0x1006;
@@ -349,56 +347,55 @@ err:
     return 1;
 }
 
-extern "C" s32 func_00049C90(void *self_, s32 flag_, s32 *out) {
-    Obj49B30 *self = (Obj49B30 *) self_;
+extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32 flag_, s32 *out) {
     u8 flag = (u8) flag_;
-    if (self->unk28 == 0) {
+    if (obj->unk28 == 0) {
         *out = -1;
         return 0;
     }
-    s32 st = (flag != 0) ? self->unk20 : self->unk24;
+    s32 st = (flag != 0) ? obj->unk20 : obj->unk24;
     if (st != 0xFF) {
         *out = 0x1000;
         return 1;
     }
     if (flag != 0) {
-        void *p = func_0004D020(self->unk28, 0, 10, 0, out);
+        void *p = func_0004D020(obj->unk28, 0, 10, 0, out);
         if (p == 0) {
             if (*out != 0x1007) {
                 return 0;
             }
             *out = 0x1000;
-            self->unk20 = 0;
+            obj->unk20 = 0;
             return 1;
         }
         if (func_0004AD0C((s32) p) != 0) {
-            self->unk20 = 1;
+            obj->unk20 = 1;
             *out = 0x1000;
             return 1;
         }
         *out = 0x1000;
-        self->unk20 = 0;
+        obj->unk20 = 0;
         return 1;
     } else {
-        if (func_0004D008((MusicIoBuf4000 *)self->unk28) - 10 < 0) {
+        if (func_0004D008((MusicIoBuf4000 *)obj->unk28) - 10 < 0) {
             *out = 0x1006;
             return 0;
         }
-        void *p = func_0004D020(self->unk28, func_0004D008((MusicIoBuf4000 *)self->unk28) - 10, 10, 0, out);
+        void *p = func_0004D020(obj->unk28, func_0004D008((MusicIoBuf4000 *)obj->unk28) - 10, 10, 0, out);
         if (p == 0) {
             if (*out != 0x1007) {
                 return 0;
             }
             *out = 0x1000;
-            self->unk20 = 0;
+            obj->unk20 = 0;
             return 1;
         }
         if (func_0004AD44((s32) p) == 0) {
             *out = 0x1000;
-            self->unk24 = 0;
+            obj->unk24 = 0;
             return 1;
         }
-        self->unk24 = 1;
+        obj->unk24 = 1;
         *out = 0x1000;
         return 1;
     }

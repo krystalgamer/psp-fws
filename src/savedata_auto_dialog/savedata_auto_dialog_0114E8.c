@@ -218,12 +218,11 @@ extern u32 D_0002094C[];
 extern u16 D_0002099C[];
 }
 
-extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 alloc) {
+extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
     void *entry;
     u32 sfoSize = 0;
-    u8 *data = (u8 *)data_v;
     u8 *p;
     s32 i;
     s32 tlen;

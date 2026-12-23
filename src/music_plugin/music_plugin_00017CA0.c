@@ -67,9 +67,7 @@ s32 func_0001810C(Self17DF8 *, s32, u8 *);
 s32 func_00018084(Self17DF8 *, s32, u8 *);
 }
 
-extern "C" s32 func_00017DF8(s32 self_i, s32 tag_i, s32 len) {
-    Self17DF8 *self = (Self17DF8 *)self_i;
-    Tag17DF8 *tag = (Tag17DF8 *)tag_i;
+extern "C" s32 func_00017DF8(struct Self17DF8 *obj, struct Tag17DF8 *tag, s32 len) {
     if (len * 2 > 0x400) {
         len = 0x1FE;
     }
@@ -83,34 +81,34 @@ extern "C" s32 func_00017DF8(s32 self_i, s32 tag_i, s32 len) {
         break;
     case 1:
     case 2:
-        ret = func_000181A8((u16 *)self, len, src);
+        ret = func_000181A8((u16 *)obj, len, src);
         break;
     case 3:
-        if (self->m804 == 0x90) {
-            ret = sceCccSJIStoUTF16(self->buf, 0x400, src);
+        if (obj->m804 == 0x90) {
+            ret = sceCccSJIStoUTF16(obj->buf, 0x400, src);
         } else {
-            ret = func_000181A8((u16 *)self, len, src);
+            ret = func_000181A8((u16 *)obj, len, src);
         }
         break;
     case 0x81:
     case 0x90:
-        ret = sceCccSJIStoUTF16(self->buf, 0x400, src);
+        ret = sceCccSJIStoUTF16(obj->buf, 0x400, src);
         break;
     case 0x84:
-        ret = func_0001810C(self, len, src);
+        ret = func_0001810C(obj, len, src);
         break;
     case 0x1084:
-        ret = func_00018084(self, len, src);
+        ret = func_00018084(obj, len, src);
         break;
     case 0x2084:
         if (*(u16 *)src == 0xFEFF) {
-            ret = func_00018084(self, len, src);
+            ret = func_00018084(obj, len, src);
         } else if (*(u16 *)src == 0xFFFE) {
-            ret = func_0001810C(self, len, src);
+            ret = func_0001810C(obj, len, src);
         }
         break;
     case 0x3084:
-        ret = sceCccUTF8toUTF16(self->buf, 0x400, src);
+        ret = sceCccUTF8toUTF16(obj->buf, 0x400, src);
         break;
     }
     return ret;

@@ -14,7 +14,7 @@ s32 sceAudiocodecInit(void *, s32);
 s32 sceAudiocodecReleaseEDRAM(void *);
 s32 sceAudiocodecDecode(void *, s32);
 void func_000257D8(void *, void *);
-void func_000247F4(void *, void *);
+void func_000247F4(u8 *a0, void *);
 }
 extern u8 D_0004ECC0[];
 extern u8 D_0004ED40[];

@@ -561,15 +561,14 @@ struct Obj3A028 {
     u8 pad530[0x234];
     u8 b764;
 };
-extern "C" void func_0003A028(s32 a0) {
-    Obj3A028 *self = (Obj3A028 *)a0;
-    for (u32 i = 0; i < 9; i++) { if (self->a128[i] == 0) break; }
-    for (u32 i = 0; i < 8; i++) { if (self->a14C[i] == 0) break; }
-    for (u32 i = 0; i < 32; i++) { if (self->a16C[i] == 0) break; }
-    if (self->b764 != 0) {
-        for (u32 i = 0; i < 9; i++) { if (self->a46C[i] == 0) break; }
-        for (u32 i = 0; i < 8; i++) { if (self->a490[i] == 0) break; }
-        for (u32 i = 0; i < 32; i++) { if (self->a4B0[i] == 0) break; }
+extern "C" void func_0003A028(struct Obj3A028 *obj) {
+    for (u32 i = 0; i < 9; i++) { if (obj->a128[i] == 0) break; }
+    for (u32 i = 0; i < 8; i++) { if (obj->a14C[i] == 0) break; }
+    for (u32 i = 0; i < 32; i++) { if (obj->a16C[i] == 0) break; }
+    if (obj->b764 != 0) {
+        for (u32 i = 0; i < 9; i++) { if (obj->a46C[i] == 0) break; }
+        for (u32 i = 0; i < 8; i++) { if (obj->a490[i] == 0) break; }
+        for (u32 i = 0; i < 32; i++) { if (obj->a4B0[i] == 0) break; }
     }
 }
 #else
@@ -619,9 +618,9 @@ s32 func_0003B8B0(void *);
 s32 func_0003C270(Obj3C270 *);
 s32 func_0003EDB8(s32, s32);
 void func_0002B164(void *, void *);
-s32 func_0003C674(s32, s32, s32);
-s32 func_0003CB64(s32, s32, s32);
-s32 func_0003C73C(s32, s32, s32);
+s32 func_0003C674(struct S_3C674 *obj, s32, s32);
+s32 func_0003CB64(struct Obj3CB64 *obj, s32, s32);
+s32 func_0003C73C(struct Obj3CB64 *obj, s32, s32);
 s32 func_0003EE18(S3EE18 *, u8);
 void func_0003B878(void *);
 s32 sceMpegFlushAllStream(s32);
@@ -651,88 +650,87 @@ struct Obj3A110 {
     u8 subA1C[4];
 };
 
-extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
-    Obj3A110 *self = (Obj3A110 *)self_i;
+extern "C" s32 func_0003A110(struct Obj3A110 *obj, s32 cmd, s32 arg2, s32 arg3) {
     switch (cmd) {
         case 0:
         case 10:
             break;
         case 1: {
-            u8 *l9C = self->lock9C;
+            u8 *l9C = obj->lock9C;
             ((void (*)(void *))func_0002C600)(l9C);
-            u8 *lCC = self->lockCC;
+            u8 *lCC = obj->lockCC;
             ((void (*)(void *))func_0002C600)(lCC);
-            self->w778 = 0;
-            self->w780 = 0;
-            self->w76C = 0;
-            func_0003B394((Obj3B394 *)self, arg2);
+            obj->w778 = 0;
+            obj->w780 = 0;
+            obj->w76C = 0;
+            func_0003B394((Obj3B394 *)obj, arg2);
             ((void (*)(void *))func_0002C61C)(lCC);
             ((void (*)(void *))func_0002C61C)(l9C);
             break;
         }
         case 2: {
-            u8 *l9C = self->lock9C;
+            u8 *l9C = obj->lock9C;
             ((void (*)(void *))func_0002C600)(l9C);
-            self->w76C = 0;
-            func_0003B624(self);
+            obj->w76C = 0;
+            func_0003B624(obj);
             ((void (*)(void *))func_0002C61C)(l9C);
             break;
         }
         case 3: {
-            if (self->w77C != arg2) {
+            if (obj->w77C != arg2) {
                 break;
             }
-            u8 *l9C = self->lock9C;
+            u8 *l9C = obj->lock9C;
             ((void (*)(void *))func_0002C600)(l9C);
-            if (self->w774 == 2) {
+            if (obj->w774 == 2) {
                 ((void (*)(void *))func_0002C61C)(l9C);
                 break;
             }
-            s32 r = func_0003BCA4(self);
+            s32 r = func_0003BCA4(obj);
             ((void (*)(void *))func_0002C61C)(l9C);
             if (r != 0) {
                 break;
             }
             ((void (*)(void *))func_0002C600)(l9C);
-            r = func_0003B8B0(self);
+            r = func_0003B8B0(obj);
             ((void (*)(void *))func_0002C61C)(l9C);
             if (r != 0) {
                 break;
             }
             ((void (*)(void *))func_0002C600)(l9C);
-            r = func_0003C270((Obj3C270 *)self);
+            r = func_0003C270((Obj3C270 *)obj);
             ((void (*)(void *))func_0002C61C)(l9C);
             if (r != 0) {
                 break;
             }
             ((void (*)(void *))func_0002C600)(l9C);
-            if ((self->w778 & 0x11) == 0 || (self->w778 & 0x22) == 0 || (self->w778 & 0x44) == 0) {
-                func_0003EDB8((s32)self->subA1C, 0);
+            if ((obj->w778 & 0x11) == 0 || (obj->w778 & 0x22) == 0 || (obj->w778 & 0x44) == 0) {
+                func_0003EDB8((s32)obj->subA1C, 0);
                 Msg3A110 msg;
-                s32 id = self->w77C;
+                s32 id = obj->w77C;
                 msg.a = 3;
                 msg.b = id;
                 msg.c = 0;
                 msg.d = 0;
-                func_0002B164(self->q68, &msg);
+                func_0002B164(obj->q68, &msg);
             }
             ((void (*)(void *))func_0002C61C)(l9C);
             break;
         }
         case 4: {
-            u8 *l9C = self->lock9C;
+            u8 *l9C = obj->lock9C;
             ((void (*)(void *))func_0002C600)(l9C);
             switch (arg2) {
                 case 0:
-                    func_0003C674((s32)self, 0, arg3);
+                    func_0003C674((s32)obj, 0, arg3);
                     break;
                 case 1:
                     break;
                 case 2:
-                    func_0003CB64((s32)self, 2, arg3);
+                    func_0003CB64((s32)obj, 2, arg3);
                     break;
                 case 3:
-                    func_0003C73C((s32)self, 3, arg3);
+                    func_0003C73C((s32)obj, 3, arg3);
                     break;
             }
             ((void (*)(void *))func_0002C61C)(l9C);
@@ -741,27 +739,27 @@ extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
         case 5:
         case 6:
         case 7:
-            func_00022110((Mp4StreamCtx *)(self->p94), (u8)arg2, (u8)arg3);
+            func_00022110((Mp4StreamCtx *)(obj->p94), (u8)arg2, (u8)arg3);
             break;
         case 8:
-            self->w780 |= 1;
-            if (self->w780 == 3) {
-                func_0003EE18((S3EE18 *)self->subA1C, 1);
-                if (self->b764 != 0) {
-                    func_0003B878(self);
+            obj->w780 |= 1;
+            if (obj->w780 == 3) {
+                func_0003EE18((S3EE18 *)obj->subA1C, 1);
+                if (obj->b764 != 0) {
+                    func_0003B878(obj);
                 }
             }
             break;
         case 9:
-            self->w780 |= 2;
-            if (self->w780 == 3) {
-                func_0003EE18((S3EE18 *)self->subA1C, 1);
-                if (self->b764 != 0) {
-                    func_0003B878(self);
+            obj->w780 |= 2;
+            if (obj->w780 == 3) {
+                func_0003EE18((S3EE18 *)obj->subA1C, 1);
+                if (obj->b764 != 0) {
+                    func_0003B878(obj);
                 } else {
-                    self->w774 = 0;
-                    sceMpegFlushAllStream((s32)self->mpeg940);
-                    func_0003D8E0((Mpeg3D8E0 *)self);
+                    obj->w774 = 0;
+                    sceMpegFlushAllStream((s32)obj->mpeg940);
+                    func_0003D8E0((Mpeg3D8E0 *)obj);
                 }
             }
             break;
@@ -1673,7 +1671,7 @@ struct Obj3BCA4 {
 
 extern "C" s32 sceMpegGetAtracAu(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
-extern "C" s32 func_0002BF9C(s32, s32);
+extern "C" s32 func_0002BF9C(u8 *a0, s32);
 
 extern "C" s32 func_0003BCA4(void *self_v) {
     Obj3BCA4 *self = (Obj3BCA4 *)self_v;
@@ -1845,7 +1843,7 @@ struct Obj3C270 {
 
 extern "C" s32 sceMpeg_D4DD6E75(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
-extern "C" s32 func_0002BF9C(s32, s32);
+extern "C" s32 func_0002BF9C(u8 *a0, s32);
 
 extern "C" s32 func_0003C270(Obj3C270 *self) {
     Au3C270 dummyAu;
@@ -1946,7 +1944,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C270);
 #if FW_VERSION == 100
 struct S3EE18;
 extern "C" s32 func_0003EE18(S3EE18 *, u8);
-extern "C" s32 func_0003D2A0(s32);
+extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj);
 struct P94_3C674 {
     void **vt;
 };
@@ -1965,30 +1963,29 @@ struct S_3C674 {
     s32 subA1C;
 };
 
-extern "C" s32 func_0003C674(s32 self_raw, s32 a1, s32 a2) {
-    S_3C674 *self = (S_3C674 *) self_raw;
-    switch (self->wE8) {
+extern "C" s32 func_0003C674(struct S_3C674 *obj, s32 a1, s32 a2) {
+    switch (obj->wE8) {
     case 1:
         break;
     case 2:
-        func_0002C61C((VideoStateObj *)((s32) &self->lock9C));
-        func_0003EE18((S3EE18 *) &self->subA1C, 1);
-        func_0002C600((VideoStateObj *)((s32) &self->lock9C));
-        func_0003D2A0((s32) self);
-        ((void (*)(P94_3C674 *)) self->p94->vt[0x5C / 4])(self->p94);
-        self->wE8 = a1;
-        self->wEC = a2;
-        ((void (*)(P94_3C674 *)) self->p94->vt[0x60 / 4])(self->p94);
+        func_0002C61C((VideoStateObj *)((s32) &obj->lock9C));
+        func_0003EE18((S3EE18 *) &obj->subA1C, 1);
+        func_0002C600((VideoStateObj *)((s32) &obj->lock9C));
+        func_0003D2A0((s32) obj);
+        ((void (*)(P94_3C674 *)) obj->p94->vt[0x5C / 4])(obj->p94);
+        obj->wE8 = a1;
+        obj->wEC = a2;
+        ((void (*)(P94_3C674 *)) obj->p94->vt[0x60 / 4])(obj->p94);
         break;
     case 3:
-        func_0002C61C((VideoStateObj *)((s32) &self->lock9C));
-        func_0003EE18((S3EE18 *) &self->subA1C, 1);
-        func_0002C600((VideoStateObj *)((s32) &self->lock9C));
-        func_0003D2A0((s32) self);
-        ((void (*)(P94_3C674 *)) self->p94->vt[0x5C / 4])(self->p94);
-        self->wE8 = a1;
-        self->wEC = a2;
-        ((void (*)(P94_3C674 *)) self->p94->vt[0x60 / 4])(self->p94);
+        func_0002C61C((VideoStateObj *)((s32) &obj->lock9C));
+        func_0003EE18((S3EE18 *) &obj->subA1C, 1);
+        func_0002C600((VideoStateObj *)((s32) &obj->lock9C));
+        func_0003D2A0((s32) obj);
+        ((void (*)(P94_3C674 *)) obj->p94->vt[0x5C / 4])(obj->p94);
+        obj->wE8 = a1;
+        obj->wEC = a2;
+        ((void (*)(P94_3C674 *)) obj->p94->vt[0x60 / 4])(obj->p94);
         break;
     default:
         break;
@@ -2082,80 +2079,79 @@ struct Obj3CB64 {
 
 extern "C" s32 sceMpegFlushAllStream(s32);
 
-extern "C" s32 func_0003C73C(s32 self_raw, s32 a1, s32 a2) {
-    Obj3CB64 *self = (Obj3CB64 *) self_raw;
+extern "C" s32 func_0003C73C(struct Obj3CB64 *obj, s32 a1, s32 a2) {
     s32 ret = 0;
     s32 atStart = 0;
 
-    switch (self->wE8) {
+    switch (obj->wE8) {
     case 1:
         break;
     case 3:
-        if (self->wEC != a2) {
-            self->p94->v5C();
-            self->wEC = a2;
-            self->p94->v60();
+        if (obj->wEC != a2) {
+            obj->p94->v5C();
+            obj->wEC = a2;
+            obj->p94->v60();
         }
         break;
     case 0:
     case 2: {
-        ((void (*)(void *)) func_0002C61C)(&self->lock9C);
-        func_0003EE18((S3EE18 *) &self->subA1C, 1);
-        ((void (*)(void *)) func_0002C600)(&self->lock9C);
-        self->w77C++;
-        ret = sceMpegFlushAllStream((s32) self->mpeg940);
+        ((void (*)(void *)) func_0002C61C)(&obj->lock9C);
+        func_0003EE18((S3EE18 *) &obj->subA1C, 1);
+        ((void (*)(void *)) func_0002C600)(&obj->lock9C);
+        obj->w77C++;
+        ret = sceMpegFlushAllStream((s32) obj->mpeg940);
         if (ret != 0) {
-            ((void (*)(void *)) func_0002C61C)(&self->lock9C);
+            ((void (*)(void *)) func_0002C61C)(&obj->lock9C);
             return ret;
         }
-        self->p94->v5C();
+        obj->p94->v5C();
         u32 idx;
-        func_00022C18((s32) self->p94, self->w124, (s32) &idx);
+        func_00022C18((s32) obj->p94, obj->w124, (s32) &idx);
         u32 idxVal = idx;
-        if (!self->b114 && idxVal <= self->wF0 + 1) {
+        if (!obj->b114 && idxVal <= obj->wF0 + 1) {
             atStart = 1;
-            self->wF8 = self->wF0;
-            self->w76C = 1;
-        } else if (self->b114 && idxVal <= self->w10C + 1) {
+            obj->wF8 = obj->wF0;
+            obj->w76C = 1;
+        } else if (obj->b114 && idxVal <= obj->w10C + 1) {
             atStart = 1;
-            self->wF8 = self->w10C;
-            self->w76C = 3;
+            obj->wF8 = obj->w10C;
+            obj->w76C = 3;
         } else {
-            self->wE8 = a1;
-            self->wEC = a2;
-            self->w108 = 7;
-            self->wF8 = idxVal - 2;
-            self->w76C = 0;
+            obj->wE8 = a1;
+            obj->wEC = a2;
+            obj->w108 = 7;
+            obj->wF8 = idxVal - 2;
+            obj->w76C = 0;
         }
-        func_00022B38((s32) self->p94, self->wF8, (s32) &self->wFC);
-        func_00022BF0((Mp4StreamCtx *)((s32) self->p94), self->wF8, (s32) &self->w104);
-        if (self->w104 != 0x7FF) {
-            self->w780 = 0;
-            if (self->w778 & 0x100) {
-                self->pool848.release(self->p794);
-                self->p794 = 0;
+        func_00022B38((s32) obj->p94, obj->wF8, (s32) &obj->wFC);
+        func_00022BF0((Mp4StreamCtx *)((s32) obj->p94), obj->wF8, (s32) &obj->w104);
+        if (obj->w104 != 0x7FF) {
+            obj->w780 = 0;
+            if (obj->w778 & 0x100) {
+                obj->pool848.release(obj->p794);
+                obj->p794 = 0;
             }
-            if (self->w778 & 0x200) {
-                self->pool8D8.release(self->p798);
-                self->p798 = 0;
+            if (obj->w778 & 0x200) {
+                obj->pool8D8.release(obj->p798);
+                obj->p798 = 0;
             }
-            if (self->w778 & 0x400) {
-                self->pool920.release(self->p79C);
-                self->p79C = 0;
+            if (obj->w778 & 0x400) {
+                obj->pool920.release(obj->p79C);
+                obj->p79C = 0;
             }
-            self->w778 = 0;
-            self->w774 = 2;
-            self->b38C = 1;
-            self->b38D = 1;
-            self->b38E = 1;
-            self->b784 = 0;
+            obj->w778 = 0;
+            obj->w774 = 2;
+            obj->b38C = 1;
+            obj->b38D = 1;
+            obj->b38E = 1;
+            obj->b784 = 0;
             if (atStart != 0) {
-                func_0003ED1C(self->subA1C, self->wFC, self->w3B4 - self->wFC, -1);
+                func_0003ED1C(obj->subA1C, obj->wFC, obj->w3B4 - obj->wFC, -1);
             } else {
-                func_0003ED1C(self->subA1C, self->wFC, self->w104, -1);
+                func_0003ED1C(obj->subA1C, obj->wFC, obj->w104, -1);
             }
         }
-        self->p94->v60();
+        obj->p94->v60();
         break;
     }
     default:
@@ -2164,69 +2160,68 @@ extern "C" s32 func_0003C73C(s32 self_raw, s32 a1, s32 a2) {
     return ret;
 }
 
-extern "C" s32 func_0003CB64(s32 self_raw, s32 a1, s32 a2) {
-    Obj3CB64 *self = (Obj3CB64 *) self_raw;
+extern "C" s32 func_0003CB64(struct Obj3CB64 *obj, s32 a1, s32 a2) {
     s32 ret = 0;
 
-    switch (self->wE8) {
+    switch (obj->wE8) {
     case 1:
         break;
     case 2:
-        if (self->wEC != a2) {
-            self->p94->v5C();
-            self->wEC = a2;
-            self->p94->v60();
+        if (obj->wEC != a2) {
+            obj->p94->v5C();
+            obj->wEC = a2;
+            obj->p94->v60();
         }
         break;
     case 0:
     case 3: {
-        ((void (*)(void *)) func_0002C61C)(&self->lock9C);
-        func_0003EE18((S3EE18 *) &self->subA1C, 1);
-        ((void (*)(void *)) func_0002C600)(&self->lock9C);
-        self->w77C++;
-        ret = sceMpegFlushAllStream((s32) self->mpeg940);
+        ((void (*)(void *)) func_0002C61C)(&obj->lock9C);
+        func_0003EE18((S3EE18 *) &obj->subA1C, 1);
+        ((void (*)(void *)) func_0002C600)(&obj->lock9C);
+        obj->w77C++;
+        ret = sceMpegFlushAllStream((s32) obj->mpeg940);
         if (ret != 0) {
-            ((void (*)(void *)) func_0002C61C)(&self->lock9C);
+            ((void (*)(void *)) func_0002C61C)(&obj->lock9C);
             return ret;
         }
-        self->w76C = 0;
-        self->p94->v5C();
-        self->wE8 = a1;
-        self->wEC = a2;
-        self->w108 = 7;
+        obj->w76C = 0;
+        obj->p94->v5C();
+        obj->wE8 = a1;
+        obj->wEC = a2;
+        obj->w108 = 7;
         u32 idx;
-        func_00022C18((s32) self->p94, self->w124, (s32) &idx);
-        if (idx >= self->wF4) {
-            self->p94->v60();
+        func_00022C18((s32) obj->p94, obj->w124, (s32) &idx);
+        if (idx >= obj->wF4) {
+            obj->p94->v60();
             ret = 2;
             break;
         }
-        self->wF8 = idx + 1;
-        func_00022B38((s32) self->p94, self->wF8, (s32) &self->wFC);
-        func_00022BF0((Mp4StreamCtx *)((s32) self->p94), self->wF8, (s32) &self->w104);
-        if (self->w104 != 0x7FF) {
-            if (self->w778 & 0x100) {
-                self->pool848.release(self->p794);
-                self->p794 = 0;
+        obj->wF8 = idx + 1;
+        func_00022B38((s32) obj->p94, obj->wF8, (s32) &obj->wFC);
+        func_00022BF0((Mp4StreamCtx *)((s32) obj->p94), obj->wF8, (s32) &obj->w104);
+        if (obj->w104 != 0x7FF) {
+            if (obj->w778 & 0x100) {
+                obj->pool848.release(obj->p794);
+                obj->p794 = 0;
             }
-            if (self->w778 & 0x200) {
-                self->pool8D8.release(self->p798);
-                self->p798 = 0;
+            if (obj->w778 & 0x200) {
+                obj->pool8D8.release(obj->p798);
+                obj->p798 = 0;
             }
-            if (self->w778 & 0x400) {
-                self->pool920.release(self->p79C);
-                self->p79C = 0;
+            if (obj->w778 & 0x400) {
+                obj->pool920.release(obj->p79C);
+                obj->p79C = 0;
             }
-            self->w780 = 0;
-            self->w778 = 0;
-            self->w774 = 2;
-            self->b38C = 1;
-            self->b38D = 1;
-            self->b38E = 1;
-            self->b784 = 0;
-            func_0003ED1C(self->subA1C, self->wFC, self->w104, -1);
+            obj->w780 = 0;
+            obj->w778 = 0;
+            obj->w774 = 2;
+            obj->b38C = 1;
+            obj->b38D = 1;
+            obj->b38E = 1;
+            obj->b784 = 0;
+            func_0003ED1C(obj->subA1C, obj->wFC, obj->w104, -1);
         }
-        self->p94->v60();
+        obj->p94->v60();
         break;
     }
     default:
@@ -2244,26 +2239,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CF20);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D0D8);
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003D2A0(s32 self_raw) {
-    Obj3CB64 *self = (Obj3CB64 *) self_raw;
-    s32 ret = sceMpegFlushAllStream((s32) self->mpeg940);
+extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj) {
+    s32 ret = sceMpegFlushAllStream((s32) obj->mpeg940);
     if (ret != 0) {
         return ret;
     }
-    self->w77C++;
-    self->p94->v5C();
-    func_00022B38((s32) self->p94, self->wF8, (s32) &self->wFC);
-    self->p94->v60();
-    self->w780 = 0;
-    self->w778 = 0;
-    self->w774 = 2;
-    self->wEC = 1;
-    self->b38C = 1;
-    self->b38D = 1;
-    self->b38E = 1;
-    self->wE8 = 0;
-    self->b784 = 0;
-    func_0003ED1C(self->subA1C, self->wFC, self->w3B4 - self->wFC, -1);
+    obj->w77C++;
+    obj->p94->v5C();
+    func_00022B38((s32) obj->p94, obj->wF8, (s32) &obj->wFC);
+    obj->p94->v60();
+    obj->w780 = 0;
+    obj->w778 = 0;
+    obj->w774 = 2;
+    obj->wEC = 1;
+    obj->b38C = 1;
+    obj->b38D = 1;
+    obj->b38E = 1;
+    obj->wE8 = 0;
+    obj->b784 = 0;
+    func_0003ED1C(obj->subA1C, obj->wFC, obj->w3B4 - obj->wFC, -1);
     return 0;
 }
 #else

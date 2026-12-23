@@ -154,8 +154,7 @@ struct Obj1D94C {
     s32 unk41C;
 };
 
-extern "C" s32 func_0001D94C(s32 a0) {
-    Obj1D94C *arg0 = (Obj1D94C *) a0;
+extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
     s32 sp[4];
     s32 msg[4];
     s32 err = 0;

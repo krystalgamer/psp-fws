@@ -182,20 +182,19 @@ struct Sd_13C30 {
     Vec_13C30 arr;
 };
 
-extern "C" s32 func_00013C30(void *self_, s32 id, const char *str) {
-    Sd_13C30 *self = (Sd_13C30 *)self_;
+extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
     if (id >= 9) {
         return 0;
     }
-    for (s32 i = 0; i < self->arr.size(); i++) {
-        if (self->arr[i].id == id) {
+    for (s32 i = 0; i < obj->arr.size(); i++) {
+        if (obj->arr[i].id == id) {
             return 0;
         }
     }
     Ent16_13C30 e;
     e.id = id;
     ((VStr *)&e.s)->Assign(str);
-    self->arr.push_back(&e);
+    obj->arr.push_back(&e);
     return 1;
 }
 #endif

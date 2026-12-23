@@ -107,8 +107,7 @@ static inline bool BothRed_18810(const Node_18810 *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-extern "C" void *func_00018810(void *tree_, const void *kv_, bool *inserted) {
-    Tree_18810 *tree = (Tree_18810 *) tree_;
+extern "C" void *func_00018810(Tree_18810 *tree, const void *kv_, bool *inserted) {
     const Pair_18810 &kv = *(const Pair_18810 *) kv_;
     Node_18810 *parent = 0;
     s32 dir = 0;

@@ -2443,11 +2443,8 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003978);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00002A24(s32 a0, s32 a1, s32 a2)
-{
+s32 func_00002A24(s32 a0, int *event, int *data){
 	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
-	int *event = (int *)a1;
-	int *data = (int *)a2;
 	int ret = 0;
 	int r;
 
@@ -2485,11 +2482,8 @@ end:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00002A24(s32 a0, s32 a1, s32 a2)
-{
+s32 func_00002A24(s32 a0, int *event, int *data){
 	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
-	int *event = (int *)a1;
-	int *data = (int *)a2;
 	int ret = 0;
 	int r;
 
@@ -2530,11 +2524,8 @@ s32 func_00002A24(s32 a0, s32 a1, s32 a2)
 #endif
 
 #if FW_VERSION == 102
-s32 func_00002A24(s32 a0, s32 a1, s32 a2)
-{
+s32 func_00002A24(s32 a0, int *event, int *data){
 	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
-	int *event = (int *)a1;
-	int *data = (int *)a2;
 	int ret = 0;
 	int r;
 
@@ -2577,11 +2568,8 @@ end:
 #endif
 
 #if FW_VERSION == 103
-s32 func_00002A24(s32 a0, s32 a1, s32 a2)
-{
+s32 func_00002A24(s32 a0, int *event, int *data){
 	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
-	int *event = (int *)a1;
-	int *data = (int *)a2;
 	int ret = 0;
 	int r;
 

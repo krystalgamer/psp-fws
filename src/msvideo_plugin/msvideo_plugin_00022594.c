@@ -49,8 +49,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022760);
 #if FW_VERSION == 100
 extern "C" s32 func_00024184(s32);
 extern "C" s32 func_000250DC(s32);
-extern "C" s32 func_000227AC(s32 b0) {
-    char *a0 = (char *)b0;
+extern "C" s32 func_000227AC(char *a0) {
     s32 r;
     ((CMutex *)(a0 + 0x48))->Lock();
     *(u8 *)(a0 + 0x50) = 1;

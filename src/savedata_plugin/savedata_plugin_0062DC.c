@@ -391,7 +391,7 @@ extern M2C_UNK D_0002221C;
 extern M2C_UNK D_0002223C;
 extern M2C_UNK D_00022200;
 extern M2C_UNK D_00022254;
-extern "C" void func_000076E0(s32, s32);
+extern "C" void func_000076E0(s32, struct Obj76E0 *a1);
 extern "C" void func_00007798(s32, SuStateObj *);
 extern "C" void func_000080E0(void *);
 extern "C" void func_000081E4(SuPageCtx *, s32);
@@ -676,8 +676,7 @@ struct Obj76E0 {
 
 extern "C" void func_000080E0(void *);
 
-extern "C" void func_000076E0(s32, s32 a1_) {
-    Obj76E0 *a1 = (Obj76E0 *)a1_;
+extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
     if (a1 == 0) {
         return;
     }

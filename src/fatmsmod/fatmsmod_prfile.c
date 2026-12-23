@@ -2955,9 +2955,7 @@ s32 func_0000B818(char *path) {
 #endif
 
 #if FW_VERSION < 271
-s32 func_0000B978(s32 arg0, s32 arg1) {
-    const u8 *start = (const u8 *)arg0;
-    const u8 *p = (const u8 *)arg1;
+s32 func_0000B978(const u8 *start, const u8 *p){
 
     for (;;) {
         p--;

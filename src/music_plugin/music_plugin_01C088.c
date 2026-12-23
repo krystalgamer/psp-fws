@@ -9,7 +9,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001A80C(s32, s32);
+extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32);
 extern "C" s32 func_000166C4(s32);
 extern "C" s32 func_0001C3A4(void *, s32, s32);
 extern "C" void func_0001A970(s32, s32);

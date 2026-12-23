@@ -208,8 +208,7 @@ void func_00022174(s32 arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 vshVaudioChReserve(s32, s32, s32);
-extern "C" s32 func_00022190(s32 b0, s32 b1) {
-    char *a0 = (char *)b0;
+extern "C" s32 func_00022190(char *a0, s32 b1) {
     s32 r = 0;
     ((CMutex *)(a0 + 0x44))->Lock();
     if (*(u8 *)(a0 + 0x5C) == 0) {

@@ -273,7 +273,7 @@ struct Item25244 {
 extern "C" {
 s32 func_0002554C(void *, void *, u32, void *);
 void sceMpeg_988E9E12(s32, void *, void *);
-void func_000247F4(s32, s32);
+void func_000247F4(u8 *a0, s32);
 }
 
 extern "C" s32 func_00025244(Obj24F04 *self_v, Node50_24F04 *req_v) {

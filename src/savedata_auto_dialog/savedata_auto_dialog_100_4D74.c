@@ -403,9 +403,7 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
 extern const float D_0001F9A8;
 
-s32 func_00005970(s32 a0, s32 a1) {
-    void *arg0 = (void *) a0;
-    void *arg1 = (void *) a1;
+s32 func_00005970(void *arg0, void *arg1) {
     s32 x = ((SuWidget *)(arg1))->unk1CC;
     func_00002EE4((paf::PhWidget *) x, ((SuListPage *)(arg0))->ctx, 0);
     ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);

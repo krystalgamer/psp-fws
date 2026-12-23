@@ -60,14 +60,13 @@ s32 func_0004EF08(void *arg0) {
 
 extern "C" void func_00030618(s32);
 
-s32 func_0004EF10(s32 self_) {
-    Class_000609C0_2 *self = (Class_000609C0_2 *)self_;
-    func_0002DC5C((volatile s32 *)&self->unk34);
-    self->f30 = -1;
-    self->f20 = 0;
-    self->f1C = -1;
-    func_00030618(self->f28);
-    func_0002DC98((s32)&self->unk34);
+s32 func_0004EF10(Class_000609C0_2 *obj) {
+    func_0002DC5C((volatile s32 *)&obj->unk34);
+    obj->f30 = -1;
+    obj->f20 = 0;
+    obj->f1C = -1;
+    func_00030618(obj->f28);
+    func_0002DC98((s32)&obj->unk34);
 }
 
 s32 func_0004EF64(s32 arg0) {
@@ -91,29 +90,28 @@ struct S_4EF84 {
     u8 pad28[0xC];
     volatile s32 lock34;
 };
-s32 func_0004EF84(s32 self_i, s32 out_i) {
-    S_4EF84 *self = (S_4EF84 *) self_i;
+s32 func_0004EF84(struct S_4EF84 *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
-    if (self->w14 == 0 || self->w18 == 0) {
+    if (obj->w14 == 0 || obj->w18 == 0) {
         return 4;
     }
-    if (self->w24 == 0) {
+    if (obj->w24 == 0) {
         *out = 0;
         return -1;
     }
-    func_0002DC5C(&self->lock34);
-    if (self->w20 < 0) {
-        func_0002DC98((s32) &self->lock34);
+    func_0002DC5C(&obj->lock34);
+    if (obj->w20 < 0) {
+        func_0002DC98((s32) &obj->lock34);
         *out = 0;
         return 0x42;
     }
-    if (self->w20 >= self->w10) {
-        func_0002DC98((s32) &self->lock34);
+    if (obj->w20 >= obj->w10) {
+        func_0002DC98((s32) &obj->lock34);
         *out = 0;
         return -1;
     }
-    *out = &self->w18[self->w20];
-    func_0002DC98((s32) &self->lock34);
+    *out = &obj->w18[obj->w20];
+    func_0002DC98((s32) &obj->lock34);
     return 0;
 }
 #else
@@ -152,69 +150,67 @@ extern "C" {
 s32 func_000304BC(s32, s32, s32, s32, s32);
 void func_0004E784(void);
 }
-extern "C" s32 func_0004F050(s32 self_, s32 buf_) {
-    Self4F050 *self = (Self4F050 *) self_;
-    Buf4F050 *buf = (Buf4F050 *) buf_;
+extern "C" s32 func_0004F050(struct Self4F050 *obj, struct Buf4F050 *buf) {
     if (buf == 0) {
         return 0xF1;
     }
-    if (self->unk14 == 0 || self->bufs == 0) {
+    if (obj->unk14 == 0 || obj->bufs == 0) {
         return 4;
     }
-    if (self->active == 0) {
+    if (obj->active == 0) {
         return -1;
     }
-    if (self->tail >= self->count) {
+    if (obj->tail >= obj->count) {
         return -1;
     }
-    u32 diff = (u8 *) buf - (u8 *) self->bufs;
+    u32 diff = (u8 *) buf - (u8 *) obj->bufs;
     if (diff % sizeof(Buf4F050) != 0) {
         return 0xF1;
     }
-    s32 idx = (s32) (buf - self->bufs);
-    if (idx >= self->count) {
+    s32 idx = (s32) (buf - obj->bufs);
+    if (idx >= obj->count) {
         return 0xF1;
     }
-    func_0002DC5C((volatile s32 *) &self->lock);
-    if (idx != self->tail) {
-        func_0002DC98((s32) &self->lock);
+    func_0002DC5C((volatile s32 *) &obj->lock);
+    if (idx != obj->tail) {
+        func_0002DC98((s32) &obj->lock);
         return 0x44;
     }
-    if (self->count == idx + 1) {
-        if (self->head == 0) {
-            self->tail = -1;
+    if (obj->count == idx + 1) {
+        if (obj->head == 0) {
+            obj->tail = -1;
         } else {
-            self->tail = 0;
-            if (self->head < 0) {
-                self->head = idx;
+            obj->tail = 0;
+            if (obj->head < 0) {
+                obj->head = idx;
             }
         }
-    } else if (self->head == idx + 1) {
-        self->tail = -1;
+    } else if (obj->head == idx + 1) {
+        obj->tail = -1;
     } else {
-        self->tail++;
-        if (self->head < 0) {
-            self->head = idx;
+        obj->tail++;
+        if (obj->head < 0) {
+            obj->head = idx;
         }
     }
-    func_0002DC98((s32) &self->lock);
+    func_0002DC98((s32) &obj->lock);
     s32 rate = buf->rate;
     s32 samples = buf->samples;
     s32 data = buf->data;
-    s32 r = func_000304BC(self->ch, rate, samples, data, (s32) func_0004E784);
+    s32 r = func_000304BC(obj->ch, rate, samples, data, (s32) func_0004E784);
     if (r != 0) {
         if (r != 0x0A1FAFFA) {
             return -1;
         }
     }
-    if (self->listener != 0) {
-        if (self->lastTime < 0) {
-            self->listener->v8((s32) buf->time);
-        } else if (self->lastTime / 1000 != (s32) buf->time / 1000) {
-            self->listener->v8((s32) buf->time);
+    if (obj->listener != 0) {
+        if (obj->lastTime < 0) {
+            obj->listener->v8((s32) buf->time);
+        } else if (obj->lastTime / 1000 != (s32) buf->time / 1000) {
+            obj->listener->v8((s32) buf->time);
         }
     }
-    self->lastTime = (s32) buf->time;
+    obj->lastTime = (s32) buf->time;
     return 0;
 }
 #else
@@ -237,29 +233,28 @@ struct S_4F27C {
     u8 pad28[0xC];
     volatile s32 lock34;
 };
-s32 func_0004F27C(s32 self_i, s32 out_i) {
-    S_4F27C *self = (S_4F27C *) self_i;
+s32 func_0004F27C(struct S_4F27C *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
-    if (self->w14 == 0 || self->w18 == 0) {
+    if (obj->w14 == 0 || obj->w18 == 0) {
         return 4;
     }
-    if (self->w24 == 0) {
+    if (obj->w24 == 0) {
         return -1;
     }
-    func_0002DC5C(&self->lock34);
-    if (self->w1C < 0) {
-        func_0002DC98((s32) &self->lock34);
+    func_0002DC5C(&obj->lock34);
+    if (obj->w1C < 0) {
+        func_0002DC98((s32) &obj->lock34);
         *out = 0;
         return 0x43;
     }
-    if (self->w1C >= self->w10) {
-        func_0002DC98((s32) &self->lock34);
+    if (obj->w1C >= obj->w10) {
+        func_0002DC98((s32) &obj->lock34);
         *out = 0;
-        self->w24->vC();
+        obj->w24->vC();
         return -1;
     }
-    *out = &self->w18[self->w1C];
-    func_0002DC98((s32) &self->lock34);
+    *out = &obj->w18[obj->w1C];
+    func_0002DC98((s32) &obj->lock34);
     return 0;
 }
 #else
@@ -320,53 +315,51 @@ struct Self4F410 {
     u8 pad28[0x34 - 0x28];
     volatile s32 lock;
 };
-extern "C" s32 func_0004F410(s32 self_, s32 elem_) {
-    Self4F410 *self = (Self4F410 *) self_;
-    Elem4F410 *elem = (Elem4F410 *) elem_;
-    if (self->unk14 == 0 || self->elems == 0) {
+extern "C" s32 func_0004F410(struct Self4F410 *obj, struct Elem4F410 *elem) {
+    if (obj->unk14 == 0 || obj->elems == 0) {
         return 4;
     }
-    if (self->sem == 0) {
+    if (obj->sem == 0) {
         return -1;
     }
-    if (self->head >= self->count) {
+    if (obj->head >= obj->count) {
         return -1;
     }
-    u32 diff = (u32) elem - (u32) self->elems;
+    u32 diff = (u32) elem - (u32) obj->elems;
     if (diff % 40 != 0) {
         return 0xF1;
     }
-    s32 idx = elem - self->elems;
-    if (idx >= self->count) {
+    s32 idx = elem - obj->elems;
+    if (idx >= obj->count) {
         return 0xF1;
     }
-    func_0002DC5C(&self->lock);
-    if (idx != self->head) {
-        func_0002DC98((s32) &self->lock);
+    func_0002DC5C(&obj->lock);
+    if (idx != obj->head) {
+        func_0002DC98((s32) &obj->lock);
         return 0x44;
     }
-    if (self->count == idx + 1) {
-        if (self->tail == 0) {
-            self->head = -1;
+    if (obj->count == idx + 1) {
+        if (obj->tail == 0) {
+            obj->head = -1;
         } else {
-            self->head = 0;
-            if (self->tail < 0) {
-                self->tail = idx;
+            obj->head = 0;
+            if (obj->tail < 0) {
+                obj->tail = idx;
             }
         }
-    } else if (self->tail == idx + 1) {
-        self->head = -1;
+    } else if (obj->tail == idx + 1) {
+        obj->head = -1;
     } else {
-        self->head++;
-        if (self->tail < 0) {
-            self->tail = idx;
+        obj->head++;
+        if (obj->tail < 0) {
+            obj->tail = idx;
         }
     }
-    if (self->head < 0 && self->cb != 0) {
-        self->cb->v8(3, self, 0);
+    if (obj->head < 0 && obj->cb != 0) {
+        obj->cb->v8(3, obj, 0);
     }
-    func_0002DC98((s32) &self->lock);
-    self->sem->Signal();
+    func_0002DC98((s32) &obj->lock);
+    obj->sem->Signal();
     return 0;
 }
 #else

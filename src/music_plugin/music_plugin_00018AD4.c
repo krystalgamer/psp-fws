@@ -42,9 +42,7 @@ struct RbTree_18AD4 {
 extern "C" RbNode_18AD4 *func_00018768(RbNode_18AD4 *);
 extern "C" void func_00018F50(RbTree_18AD4 *tree, RbNode_18AD4 *x, RbNode_18AD4 *p);
 
-extern "C" void func_00018AD4(s32 tree_, s32 z_) {
-    RbTree_18AD4 *tree = (RbTree_18AD4 *) tree_;
-    RbNode_18AD4 *z = (RbNode_18AD4 *) z_;
+extern "C" void func_00018AD4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z) {
     RbNode_18AD4 *y;
     RbNode_18AD4 *p;
     bool needFixup = false;
@@ -114,8 +112,7 @@ extern "C" void func_00018AD4(s32 tree_, s32 z_) {
     tree->count--;
 }
 
-extern "C" void func_00018CB4(void *tree_) {
-    RbTree_18AD4 *tree = (RbTree_18AD4 *) tree_;
+extern "C" void func_00018CB4(struct RbTree_18AD4 *tree) {
     RbNode_18AD4 *n = (RbNode_18AD4 *) func_000183B8((void **) tree);
     while (n != 0) {
         if (n->left != 0) {

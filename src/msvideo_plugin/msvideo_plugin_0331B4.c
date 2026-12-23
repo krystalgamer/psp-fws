@@ -59,7 +59,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033840);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000247F4(s32, s32);
+extern "C" void func_000247F4(u8 *a0, s32);
 struct Q3470C;
 extern "C" s32 func_0003470C(struct Q3470C *, s32);
 
@@ -105,7 +105,7 @@ s32 func_00028D04(void) {
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-extern "C" void func_000247F4(s32, s32);
+extern "C" void func_000247F4(u8 *a0, s32);
 extern "C" s32 func_00033944(s32 arg0) {
     s32 x = *(s32 *) (arg0 + 0x36C);
     func_000247F4(arg0 + 0x3A8, (s32) &x);
@@ -1351,34 +1351,33 @@ s32 func_00036294(s32, s32, s32);
 s32 func_000368D4(s32, s32, s32, s32, s32 *, s32 *);
 }
 
-extern "C" s32 func_00029D80(s32 self_, s32 mode, s32 arg2_) {
-    Obj29B9C *self = (Obj29B9C *)self_;
+extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
     u32 arg2 = (u32)arg2_;
-    if (self == NULL) {
+    if (obj == NULL) {
         return 1;
     }
-    if (self->fd < 0) {
+    if (obj->fd < 0) {
         return 1;
     }
-    if (__builtin_expect((s32)self->b18.w[3] == mode, 0)) {
-        if (self->b18.w[4] == arg2) {
+    if (__builtin_expect((s32)obj->b18.w[3] == mode, 0)) {
+        if (obj->b18.w[4] == arg2) {
             return 0;
         }
-        self->b18.w[4] = arg2;
+        obj->b18.w[4] = arg2;
         return 0;
     }
     u32 info[12];
     Blk18_29B9C s18;
     Blk48_29B9C s48;
     Blk30_29B9C s30;
-    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
-    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
-    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    sce_paf_private_memcpy(&s18, &obj->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &obj->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &obj->b30, sizeof(s30));
     s32 r = func_00036EF0(s48.w[1], s48.w[5], 0, (s32)info);
     if (r != 0) {
         return 1;
     }
-    s32 oldMode = (s32)self->b18.w[3];
+    s32 oldMode = (s32)obj->b18.w[3];
     s18.w[4] = arg2;
     s48.h34 = 0;
     s48.w[12] = 0;
@@ -1458,9 +1457,9 @@ extern "C" s32 func_00029D80(s32 self_, s32 mode, s32 arg2_) {
         break;
     }
     func_0002B158((s32 *)&s18, (s32 *)&s48);
-    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
-    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
-    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    sce_paf_private_memcpy(&obj->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&obj->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&obj->b30, &s30, sizeof(s30));
     return 0;
 }
 #endif

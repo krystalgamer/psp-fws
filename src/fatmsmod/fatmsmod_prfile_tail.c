@@ -549,8 +549,7 @@ extern u8 D_00027CC0;
 extern s8 D_00027FE0;
 extern char D_00027EE0[0x100];
 
-s32 func_00010238(s32 path_i, s32 attr_i, s32 rec_i) {
-    char *path = (char *)path_i;
+s32 func_00010238(char *path, s32 attr_i, s32 rec_i){
     s32 attr = attr_i;
     PfFindRec10238 *rec = (PfFindRec10238 *)rec_i;
     char shortBuf[12];
@@ -777,9 +776,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010238);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010A64);
 
 #if FW_VERSION == 100
-s32 func_00011430(s32 arg0, s32 arg1, s32 arg2) {
-    const char *pat = (const char *)arg0;
-    const char *str = (const char *)arg1;
+s32 func_00011430(const char *pat, const char *str, s32 arg2){
     s8 mode = (s8)arg2;
     s32 matched = 0;
     s32 starPatIdx = -1;

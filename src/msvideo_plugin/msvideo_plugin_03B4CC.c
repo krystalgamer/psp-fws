@@ -9,9 +9,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B4CC);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" s32 func_0003B51C(void *self, void *out) {
-    u8 *a = (u8 *) self;
-    u8 *o = (u8 *) out;
+extern "C" s32 func_0003B51C(u8 *a, u8 *o) {
     u8 *p;
     if (*(s32 *) (a + 0x10) != 0x76696465) return 4;
     *(s32 *) o = *(s32 *) (a + 4);
@@ -32,7 +30,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B51C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003B51C(void *, void *);
+extern "C" s32 func_0003B51C(u8 *a, u8 *o);
 
 extern "C" s32 func_0003B5BC(void *a0, u8 *a1) {
     u8 buf[0x48];
@@ -2592,7 +2590,7 @@ struct List3FF80 {
     Node3FF80 *head;
 };
 
-extern "C" s32 func_000400FC(s32, u32);
+extern "C" s32 func_000400FC(struct LList_400FC *l, u32);
 
 extern "C" s32 func_0003FF80(List3FF80 *list, Node3FF80 *node) {
     if (list == 0 || node == 0) {
@@ -2674,9 +2672,8 @@ struct LList_400FC {
     u32 count;
     LNode_400FC *head;
 };
-extern "C" s32 func_000400FC(s32 a, u32 n) {
+extern "C" s32 func_000400FC(struct LList_400FC *l, u32 n) {
     LNode_400FC *r = 0;
-    LList_400FC *l = (LList_400FC *)a;
     if (n >= l->count) return 0;
     LNode_400FC *p = l->head;
     u32 i = 0;

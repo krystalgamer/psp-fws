@@ -150,8 +150,7 @@ struct SdUmdInfo {
 };
 
 /* job: check the target media and run the auto load (mode 0) or save (mode 1) */
-s32 func_0000015C(void *arg) {
-    u8 *p = (u8 *) arg;
+s32 func_0000015C(u8 *p) {
     char key[0x20];
     if (p == 0) {
         return 0x80103002;
@@ -1185,8 +1184,7 @@ void func_00000784(SuStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000155C4(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
-extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e) {
-    u8 *o = (u8 *) a;
+extern "C" s32 func_000007A0(u8 *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
     ret = func_000155C4(fd, o + 0x64, ((SuIoJob *)o)->unk74, ((SuIoJob *)o)->unk78, d, e);
@@ -1846,8 +1844,7 @@ void func_0000187C(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-s32 func_0000189C(SdSaveParam *o, void *b) {
-    u8 *out = (u8 *) b;
+s32 func_0000189C(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
         s32 err = func_00014A00((const char *) ((u8 *)o + 0x64));
@@ -3243,8 +3240,7 @@ struct SdAuto372C {
 };
 extern "C" void func_00003390(void *, void *);
 
-extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    SdAuto372C *o = (SdAuto372C *) arg;
+extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o) {
     if (o == 0) {
         return;
     }
@@ -3532,8 +3528,7 @@ namespace paf {
 WStr3DE0 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
 
-extern "C" void func_00003DE0(void *wrap_v, void *view, u32 err, VWStr *out) {
-    Wrap3DE0 *wrap = (Wrap3DE0 *)wrap_v;
+extern "C" void func_00003DE0(struct Wrap3DE0 *wrap, void *view, u32 err, VWStr *out) {
     Obj3DE0 *o = wrap->o38;
     if (o == 0) {
         return;

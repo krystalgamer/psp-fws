@@ -154,7 +154,7 @@ void func_0001629C(paf::PhWidget *, paf::PhEvent *, void *);
 void func_00014E68(void *, void *, Obj14E68 *);
 void func_00015078(Wid15078 *);
 void func_0000015C(s32, s32);
-void func_000144B8(s32);
+void func_000144B8(struct Ui144B8 *obj);
 }
 
 #define CAST_TYPE_13BA8(fn, expr) \
@@ -283,31 +283,30 @@ struct Ui144B8 {
     s32 unkB0;
 };
 
-extern "C" void func_000144B8(s32 self_) {
-    Ui144B8 *self = (Ui144B8 *) self_;
-    if (self->player == 0 || self->unk14 == 0) {
+extern "C" void func_000144B8(struct Ui144B8 *obj) {
+    if (obj->player == 0 || obj->unk14 == 0) {
         return;
     }
-    self->unkB0 = func_0000ED38((s32) self->player);
-    float total = (float) (u32) func_0000EB70((Obj0E84C *) self->player);
-    if (self->unk40 != 0 || self->unk44 != 0 || self->unk48 != 0) {
-        func_000152E8((VideoStateObj *)(self), func_0000EC0C((s32) self->player));
-        func_00015334((s32) self, (u32) (total / 90000.0f), self->unk5C, self->unk60, self->unk64);
+    obj->unkB0 = func_0000ED38((s32) obj->player);
+    float total = (float) (u32) func_0000EB70((Obj0E84C *) obj->player);
+    if (obj->unk40 != 0 || obj->unk44 != 0 || obj->unk48 != 0) {
+        func_000152E8((VideoStateObj *)(obj), func_0000EC0C((s32) obj->player));
+        func_00015334((s32) obj, (u32) (total / 90000.0f), obj->unk5C, obj->unk60, obj->unk64);
     }
-    if (self->spin != 0) {
-        paf::PhSpin *spin = self->spin;
-        spin->SetMaxSelected(func_0000ED7C((s32) self->player));
-        spin = self->spin;
-        spin->SetSelected(func_0000E8E8((s32) self->player));
+    if (obj->spin != 0) {
+        paf::PhSpin *spin = obj->spin;
+        spin->SetMaxSelected(func_0000ED7C((s32) obj->player));
+        spin = obj->spin;
+        spin->SetSelected(func_0000E8E8((s32) obj->player));
     }
-    if (self->progress != 0) {
-        float cur = (float) (u32) func_0000EC0C((s32) self->player);
-        self->progress->SetValue(0.0f);
-        self->progress->SetMaxValue(total);
+    if (obj->progress != 0) {
+        float cur = (float) (u32) func_0000EC0C((s32) obj->player);
+        obj->progress->SetValue(0.0f);
+        obj->progress->SetMaxValue(total);
         if (cur > total) {
             cur = total;
         }
-        self->progress->SetValue(cur);
+        obj->progress->SetValue(cur);
     }
 }
 
@@ -359,8 +358,7 @@ struct PageCtl94 : PageCtl {
 };
 extern "C" void func_00014A1C(PageCtl *);
 
-extern "C" void func_00014948(s32 a0) {
-    PageCtl94 *o = (PageCtl94 *)a0;
+extern "C" void func_00014948(struct PageCtl94 *o) {
     o->b94 = 0;
     func_0001735C((struct PageItem1735C *)o, 0);
     if (!o->opened) {
@@ -440,8 +438,7 @@ extern "C" void func_00014A1C(PageCtl *a0) {
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014A1C);
 #endif
 
-extern "C" void func_00014BA4(s32 a0) {
-    PageCtl94 *o = (PageCtl94 *)a0;
+extern "C" void func_00014BA4(struct PageCtl94 *o) {
     o->b94 = o->opened;
     func_0001735C((struct PageItem1735C *)o, 1);
     if (!o->opened) {
@@ -700,21 +697,20 @@ static inline vec4 mkvec4_1518C(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-extern "C" void func_0001518C(s32 a0, s32 a1) {
-    Obj1518C *self = (Obj1518C *)a0;
+extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
     u32 cur = (u32)a1;
-    if (self->m20 == 0) return;
-    float fTotal = (float)(u32)func_0000EB70(self->m20);
+    if (obj->m20 == 0) return;
+    float fTotal = (float)(u32)func_0000EB70(obj->m20);
     float fCur = (float)cur;
     if (fTotal > 0.0f) {
         float one = 1.0f;
         float ratio = fCur / fTotal;
         if (ratio > one) ratio = one;
-        if (self->m7C != 0 && self->m80 != 0) {
-            vec4 pos = self->m80->GetPos(0, mkvec4_1518C(0.0f, 0.0f, 0.0f, one));
-            vec4 sz = self->m7C->GetSize();
+        if (obj->m7C != 0 && obj->m80 != 0) {
+            vec4 pos = obj->m80->GetPos(0, mkvec4_1518C(0.0f, 0.0f, 0.0f, one));
+            vec4 sz = obj->m7C->GetSize();
             pos.x = sz.x * ratio;
-            self->m80->SetPos(pos);
+            obj->m80->SetPos(pos);
         }
     }
 }

@@ -789,10 +789,8 @@ struct mbuf *func_0000E5A4(s32 type, struct rt_addrinfo *rtinfo, char *data, s32
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000E704);
 
 #if FW_VERSION < 201
-s32 func_0000E928(struct radix_node *rn, void *v)
-{
+s32 func_0000E928(struct rtentry *rt, void *v){
 	struct walkarg *w = v;
-	struct rtentry *rt = (struct rtentry *)rn;
 	int error = 0, size;
 	struct rt_addrinfo info;
 
@@ -826,10 +824,8 @@ s32 func_0000E928(struct radix_node *rn, void *v)
 	return (error);
 }
 #else
-s32 func_0000E928(struct radix_node *rn, void *v)
-{
+s32 func_0000E928(struct rtentry *rt, void *v){
 	struct walkarg *w = v;
-	struct rtentry *rt = (struct rtentry *)rn;
 	int error = 0, size;
 	struct rt_addrinfo info;
 

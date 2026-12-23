@@ -43,8 +43,7 @@ struct S1_3B180 {
 
 extern "C" s32 func_00042330(void *, void *, void *);
 
-extern "C" s32 func_0003B180(s32 a0_, u32 tag, u32 idx, void *a3) {
-    S1_3B180 *a0 = (S1_3B180 *)a0_;
+extern "C" s32 func_0003B180(struct S1_3B180 *a0, u32 tag, u32 idx, void *a3) {
     void *p = a0->m294;
     if (p == NULL) {
         return 4;

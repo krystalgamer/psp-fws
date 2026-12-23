@@ -45,22 +45,20 @@ struct Obj169B8 {
     VObj169B8 *obj7AC;
 };
 
-extern "C" s32 func_000169B8(s32 self_i, s32 a1, s32 out_i) {
-    Obj169B8 *self = (Obj169B8 *)self_i;
-    s32 *out = (s32 *)out_i;
+extern "C" s32 func_000169B8(struct Obj169B8 *obj, s32 a1, s32 *out) {
     s32 ret = 1;
     if (__builtin_expect(out != 0, 1)) {
-        self->obj7AC->v5C();
+        obj->obj7AC->v5C();
         u32 sp0, sp4;
-        ret = self->obj7AC->v24(a1, &sp0, &sp4);
+        ret = obj->obj7AC->v24(a1, &sp0, &sp4);
         if (ret != 0) {
             ret = 1;
         } else {
-            s32 n = self->obj7AC->v38();
+            s32 n = obj->obj7AC->v38();
             ret = 0x302;
             for (s32 i = n; i > 0; i--) {
                 u32 sp8, spC;
-                ret = self->obj7AC->v34(i, &sp8, &spC);
+                ret = obj->obj7AC->v34(i, &sp8, &spC);
                 if (ret != 0) {
                     continue;
                 }
@@ -70,7 +68,7 @@ extern "C" s32 func_000169B8(s32 self_i, s32 a1, s32 out_i) {
                 }
             }
         }
-        self->obj7AC->v60();
+        obj->obj7AC->v60();
     }
     return ret;
 }

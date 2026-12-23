@@ -1374,7 +1374,7 @@ extern char D_00030374[];
 extern char D_0003038C[];
 extern s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
-extern void func_00005350(s32, void *);
+extern void func_00005350(s32 status, struct Image67FC *img);
 }
 
 struct Item4B2C {
@@ -1601,8 +1601,7 @@ struct Image67FC {
 
 extern char D_0003033C[];
 
-extern "C" void func_00005350(s32 status, void *img_) {
-    Image67FC *img = (Image67FC *) img_;
+extern "C" void func_00005350(s32 status, struct Image67FC *img) {
     if (status == 0 && img != 0) {
         paf::PhWidget *w = D_00031B30->FindWidget(D_0003033C);
         if (w != 0) {
@@ -1694,8 +1693,8 @@ extern "C" {
 PhSizeC func_0001B2F8(void *);
 paf::ImageExtent func_000104AC(s32, s32, s32, s32, bool);
 s32 func_00011C94(void *, void *, void *, bool);
-void func_000065C4(s32, void *, void *);
-void func_000067FC(s32, void *, void *);
+void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *parent);
+void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC *arg);
 }
 
 static inline void SetRot5534(paf::PhWidget *w, const vec4 &v) {
@@ -2023,7 +2022,7 @@ extern const char D_0003048C[];
 extern const char D_000304A4[];
 extern s32 D_000246F0;
 Str_000038CC func_0000F110(PhNamedFile *f);
-void func_000061FC(s32, void *);
+void func_000061FC(s32 status, struct Image67FC *img);
 }
 extern "C" void func_0001A988(Arg1A988 *arg0) {
     if (arg0->item->v10() != 1) {
@@ -2056,8 +2055,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000069D8);
 #if FW_VERSION == 100
 extern const char D_000304B4[];
 
-extern "C" void func_000061FC(s32 status, void *img_) {
-    Image67FC *img = (Image67FC *) img_;
+extern "C" void func_000061FC(s32 status, struct Image67FC *img) {
     if (status == 0 && img != 0) {
         paf::PhXmItem *xm = PHOTO_WIDGET_CAST(paf::PhXmItem, D_00031B30->FindWidget(D_0003048C));
         if (xm != 0) {
@@ -2130,9 +2128,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B2F8);
 #if FW_VERSION == 100
 extern "C" s32 D_000246F4;
 
-extern "C" void func_000065C4(s32 status, void *img_, void *w_) {
-    Image67FC *img = (Image67FC *) img_;
-    paf::PhWidget *parent = (paf::PhWidget *) w_;
+extern "C" void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *parent) {
     if (status == 0 && img != 0) {
         D_000246F4 = 0;
         paf::PhWidget *c3 = parent->GetChild(3);
@@ -2173,9 +2169,7 @@ struct Arg67FC {
     vec4 vec10;
 };
 
-extern "C" void func_000067FC(s32 status, void *img_, void *arg_) {
-    Image67FC *img = (Image67FC *) img_;
-    Arg67FC *arg = (Arg67FC *) arg_;
+extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC *arg) {
     if (status == 0 && img != 0) {
         D_000246F0 = 0;
         vec4 pos = arg->w4->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -2244,18 +2238,17 @@ void func_0001B350(void) {
 // symbol: func_0001B35C
 extern const char D_00030504[];
 extern const char D_00030520[];
-extern "C" void func_0001B35C(void *v);
-void func_0001B35C(void *v) {
-    PhotoObj *obj = (PhotoObj *)v;
-    PhItem *cur = (PhItem *)(void *)obj->unk04;
+extern "C" void func_0001B35C(struct Unk_D_00031B40 *obj);
+void func_0001B35C(struct Unk_D_00031B40 *obj) {
+    PhItem *cur = (PhItem *)(void *)obj->unk4;
 
     if (cur->IsBusy() != 0) {
         return;
     }
-    PhItem *it = func_000107EC((PhItem *)(void *)obj->unk04);
+    PhItem *it = func_000107EC((PhItem *)(void *)obj->unk4);
     if (it != NULL) {
-        func_00003F04(v, it, 0);
-        func_000183B8((struct Unk_D_00031B40 *) v, D_00030504, 0, 1, 0);
+        func_00003F04(obj, it, 0);
+        func_000183B8(obj, D_00030504, 0, 1, 0);
         D_00031B30->PlaySound(D_00022654);
         return;
     }
@@ -2276,18 +2269,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
 // symbol: func_0001B4E8
 extern const char D_00030538[];
 extern const char D_00030544[];
-extern "C" void func_0001B4E8(void *v);
-void func_0001B4E8(void *v) {
-    PhotoObj *obj = (PhotoObj *)v;
-    PhItem *cur = (PhItem *)(void *)obj->unk04;
+extern "C" void func_0001B4E8(struct Unk_D_00031B40 *obj);
+void func_0001B4E8(struct Unk_D_00031B40 *obj) {
+    PhItem *cur = (PhItem *)(void *)obj->unk4;
 
     if (cur->IsBusy() != 0) {
         return;
     }
-    PhItem *it = func_000108FC((PhItem *)(void *)obj->unk04);
+    PhItem *it = func_000108FC((PhItem *)(void *)obj->unk4);
     if (it != NULL) {
-        func_00003F04(v, it, 1);
-        func_000183B8((struct Unk_D_00031B40 *) v, D_00030538, 0, 1, 0);
+        func_00003F04(obj, it, 1);
+        func_000183B8(obj, D_00030538, 0, 1, 0);
         D_00031B30->PlaySound(D_00022654);
         return;
     }
@@ -3079,8 +3071,7 @@ void func_0001D0D8(s32 arg0) {
 extern "C" void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 extern "C" void func_0001D564(void *v);
-void func_0001D144(s32 v_) {
-    void *v = (void *) v_;
+void func_0001D144(void *v) {
     const char *page = D_00030568;
 
     if (__builtin_expect(D_00031DE0 == 0, 0)) {
@@ -3762,12 +3753,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FF2C);
 #endif
 
 #if FW_VERSION == 100
-void func_00009B50(s32 arg0, s32 arg1) {
-    const char *page = (const char *) arg1;
+void func_00009B50(s32 arg0, const char *page) {
     s32 p;
     paf::PhWidget *w;
 
-    ((PhotoObj *)arg0)->unk04 = arg1;
+    ((PhotoObj *)arg0)->unk04 = (s32)page;
     p = func_00012D5C();
     if (__builtin_expect(p != 0, 1)) {
         func_0000CC30(p, 1, vec4(-80.0f, 85.0f, 0.0f, 1.0f));
@@ -3912,8 +3902,7 @@ extern const char D_00023A44[];
 extern const char D_00023A54[];
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
 Str_000038CC PhSizeString(u32 bytes) __asm__("func_00010AAC");
-void func_0000A584(void *o) {
-    PhotoObj *obj = (PhotoObj *)o;
+void func_0000A584(PhotoObj *obj) {
     void *w = D_00031B30->FindWidget(D_00023A44);
     paf::PhInfoList *info = PHOTO_WIDGET_CAST(paf::PhInfoList, w);
 
@@ -4012,9 +4001,8 @@ s32 func_0000A960(void *arg0) {
 // symbol: func_0000A810
 extern const char D_00023A58[];
 extern const char D_00023A6C[];
-void func_0000A810(void *o) {
-    PhotoObj *obj = (PhotoObj *)o;
-    s32 idx = func_0000A960(o);
+void func_0000A810(PhotoObj *obj) {
+    s32 idx = func_0000A960(obj);
     s32 base = idx << 16;
 
     ((paf::PhWidget *)(void *)obj->unk08)->SetTexture(D_00031B30->GetTexture(D_00023A58), base);
@@ -4025,7 +4013,7 @@ void func_0000A810(void *o) {
         if (D_00031B40 != NULL && D_00031B40->unk1C == 0 && (PhItem *)(void *)((PhotoObj *)D_00031B40)->unk04 == (PhItem *)(void *)obj->unk04) {
             ((paf::PhXmList *)(void *)obj->unk08)->AnimIconPlay(idx, 0.5f);
         }
-        func_0001A8A8((PhLoadable *) (PhItem *)(void *)obj->unk04, (void (*)(s32, s32)) func_0000AB90, (s32) o);
+        func_0001A8A8((PhLoadable *) (PhItem *)(void *)obj->unk04, (void (*)(s32, s32)) func_0000AB90, (s32) obj);
     }
 }
 #else
@@ -4069,7 +4057,7 @@ extern const char D_00023B78[];
 extern const char D_00023B98[];
 extern const char D_00023BB4[];
 
-extern "C" void func_0000B154(s32, void *, void *);
+extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154 *obj);
 
 extern "C" s32 func_0000ABB4(SelfABB4 *obj, s32 arg1) {
     s32 idx = func_0000A960(obj);
@@ -4127,11 +4115,9 @@ struct SelfB154 {
 extern const char D_00023BCC[];
 extern const char D_00023BDC[];
 
-extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
-    Image67FC *img = (Image67FC *) img_;
-    SelfB154 *self = (SelfB154 *) self_;
+extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154 *obj) {
     if (status == 0 && img != 0) {
-        self->unkC = 0;
+        obj->unkC = 0;
         paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo67FC *info = &img->info2C;
@@ -4145,26 +4131,26 @@ extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
         surf->Copy(0, ibuf.ptr, order, pitch);
 
-        s32 idx = func_0000A960(self);
+        s32 idx = func_0000A960(obj);
         {
-            paf::PhWidget *w = self->w;
+            paf::PhWidget *w = obj->w;
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), idx << 16);
         }
 
         typedef int (*VFunc7C)(paf::PhWidget *, int, int, int);
-        ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, (idx << 16) | 7, 0x19, 3);
-        ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, (idx << 16) | 0xE, 0x19, 3);
+        ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, (idx << 16) | 7, 0x19, 3);
+        ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, (idx << 16) | 0xE, 0x19, 3);
 
         {
-            paf::PhWidget *w = self->w;
+            paf::PhWidget *w = obj->w;
             w->SetTexture(D_00031B30->GetTexture(D_00023BCC), (idx << 16) | 7);
         }
         {
-            paf::PhWidget *w = self->w;
+            paf::PhWidget *w = obj->w;
             w->SetTexture(D_00031B30->GetTexture(D_00023BDC), (idx << 16) | 0xE);
         }
 
-        s32 orient = self->item->v20();
+        s32 orient = obj->item->v20();
         switch (orient) {
         case 0:
         case 1:
@@ -4172,13 +4158,13 @@ extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
         case 6:
         case 8:
         default:
-            self->w->vfunc84(idx << 16, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+            obj->w->vfunc84(idx << 16, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
             break;
         case 2:
         case 4:
         case 5:
         case 7:
-            self->w->vfunc84(idx << 16, 0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
+            obj->w->vfunc84(idx << 16, 0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
             break;
         }
 
@@ -4187,19 +4173,19 @@ extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
         case 1:
         case 2:
         default:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 0);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 0);
             break;
         case 3:
         case 4:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 2);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 2);
             break;
         case 5:
         case 6:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 1);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 1);
             break;
         case 7:
         case 8:
-            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 3);
+            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 3);
             break;
         }
     }
@@ -4364,11 +4350,9 @@ struct SelfBAA4 {
     s32 unk10;
 };
 
-extern "C" void func_0000BAA4(s32 status, void *img_, void *self_) {
-    Image67FC *img = (Image67FC *) img_;
-    SelfBAA4 *self = (SelfBAA4 *) self_;
+extern "C" void func_0000BAA4(s32 status, struct Image67FC *img, struct SelfBAA4 *obj) {
     if (status == 0 && img != 0) {
-        self->unk10 = 0;
+        obj->unk10 = 0;
         paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo67FC *info = &img->info2C;
@@ -4382,20 +4366,20 @@ extern "C" void func_0000BAA4(s32 status, void *img_, void *self_) {
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
         surf->Copy(0, ibuf.ptr, order, pitch);
 
-        s32 idx = func_0000B720(self);
+        s32 idx = func_0000B720(obj);
         {
-            paf::PhWidget *w = self->w;
+            paf::PhWidget *w = obj->w;
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (idx << 16) | 1);
         }
         {
-            paf::PhWidget *w = self->w;
+            paf::PhWidget *w = obj->w;
             w->SetTexture(D_00031B30->GetTexture(D_000304B4), idx << 16);
         }
 
-        if (self->item != 0) {
+        if (obj->item != 0) {
             vec4 v1;
             vec4 v2;
-            switch (self->item->v20()) {
+            switch (obj->item->v20()) {
             case 0:
             case 1:
             default:
@@ -4431,8 +4415,8 @@ extern "C" void func_0000BAA4(s32 status, void *img_, void *self_) {
                 v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
                 break;
             }
-            self->w->vfunc84(idx << 16, 0x17, v1);
-            self->w->vfunc84(idx << 16, 0x18, v2);
+            obj->w->vfunc84(idx << 16, 0x17, v1);
+            obj->w->vfunc84(idx << 16, 0x18, v2);
         }
     }
 }
@@ -4538,8 +4522,7 @@ public:
     virtual void v0();
 };
 
-extern "C" s32 func_0000C2A8(void *item_, bool a1, bool a2, s32 a3) {
-    ItemC2A8 *item = (ItemC2A8 *) item_;
+extern "C" s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3) {
     func_00010BC8(0xA);
     if (D_00031B38 == 0) {
         PhMainList *p = new PhMainList(0);
@@ -4948,8 +4931,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C734);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000D1D4(s32 p) {
-    PhListPage *pg = (PhListPage *)p;
+extern "C" void func_0000D1D4(struct PhListPage *pg) {
     if (pg->menu == 0) {
         return;
     }
@@ -5071,8 +5053,7 @@ void func_0000D990(PhotoFlags *arg0) {
 #if FW_VERSION == 100
 // symbol: func_0000D9C8
 extern const char D_00023E28[];
-void func_0000D9C8(s32 o_) {
-    PhListOwner2 *o = (PhListOwner2 *) o_;
+void func_0000D9C8(struct PhListOwner2 *o) {
     PhItem *it = func_0000EE48(o);
 
     if (it == NULL) {
@@ -5239,8 +5220,7 @@ extern const char D_00023E88[];
 extern const char D_00023EA4[];
 extern const char D_00023EBC[];
 
-extern "C" M2C_UNK func_0000DF58(s32 arg_) {
-    PhListOwner2 *arg = (PhListOwner2 *) arg_;
+extern "C" M2C_UNK func_0000DF58(struct PhListOwner2 *arg) {
     PhListPage *p = (PhListPage *) func_00012D5C();
     if (p != 0) {
         func_0000CC30(p, false, vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -5308,7 +5288,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DF58);
 extern "C" {
 extern char D_00022E94[];
 extern char D_00022EA0[];
-void func_0000E974(s32, void *);
+void func_0000E974(s32 status, struct NodeDA8C *node);
 }
 struct ObjDA8C {
     virtual void v0(); virtual void v1(); virtual void v2();
@@ -5330,8 +5310,7 @@ struct ArgDA8C {
     XmListDA8C *list;
 };
 
-extern "C" void func_0000DA8C(s32 arg_) {
-    ArgDA8C *arg = (ArgDA8C *)arg_;
+extern "C" void func_0000DA8C(struct ArgDA8C *arg) {
     ObjDA8C *o = (ObjDA8C *)func_0000EE48((PhListOwner2 *)arg);
     if (o == 0) {
         return;
@@ -5388,8 +5367,7 @@ extern const char D_00023F74[];
 extern const char D_00023F90[];
 extern const char D_000304A4[];
 
-extern "C" void func_0000E974(s32 status, void *node_) {
-    NodeDA8C *node = (NodeDA8C *) node_;
+extern "C" void func_0000E974(s32 status, struct NodeDA8C *node) {
     vsh::BusyIcon_Dec();
     if (node->dlg != 0) {
         ((vsh::MessageDialog *) node->dlg)->HideDelete();
@@ -7606,8 +7584,7 @@ void func_0000E2CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
 // symbol: func_0000E904
 extern char D_00023FA4[];
 extern char D_00023FD4[];
-void func_0000E904(void *o_, bool anim) {
-    PhListOwner2 *o = (PhListOwner2 *) o_;
+void func_0000E904(struct PhListOwner2 *o, bool anim) {
     func_0000C974(o);
     for (u32 i = 0; i < o->items->Count(); i++) {
         PhItem *it = o->items->GetItem(i);

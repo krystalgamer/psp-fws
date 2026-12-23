@@ -110,7 +110,7 @@ s32 func_00028C3C(VideoStateObj *arg0) {
     return 0;
 }
 
-extern "C" void func_000247F4(s32, s32);
+extern "C" void func_000247F4(u8 *a0, s32);
 extern "C" s32 func_0003470C(void *, s32);
 
 struct Msg_28C5C {

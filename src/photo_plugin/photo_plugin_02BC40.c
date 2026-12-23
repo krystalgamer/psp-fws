@@ -363,8 +363,7 @@ void func_0001A2C0(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-void func_00017DC4(s32 node) {
-    PhNotifyNode *n = (PhNotifyNode *) node;
+void func_00017DC4(struct PhNotifyNode *n) {
     PhNotifyNode *next;
 
     for (;;) {
@@ -867,8 +866,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
 #endif
 
 #if FW_VERSION == 103
-void func_0001B4C4(s32 obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
+void func_0001B4C4(PhotoObj *obj_2) {
     s32 n = obj_2->unk30;
 
     if (n != 0) {
@@ -905,8 +903,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B678);
 #endif
 
 #if FW_VERSION == 103
-void func_0001B718(s32 obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
+void func_0001B718(PhotoObj *obj_2) {
     s32 n = obj_2->unk34;
 
     if (n != 0) {
@@ -2280,8 +2277,7 @@ s32 func_0001A984(PhFmtItem *item) {
     return res;
 }
 
-void func_00018B64(s32 obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
+void func_00018B64(PhotoObj *obj_2) {
     PhCbNode *n;
 
     for (n = (PhCbNode *)(void *)obj_2->unk3C; n != NULL; n = n->next) {
@@ -2289,7 +2285,7 @@ void func_00018B64(s32 obj) {
             n->cb(obj_2->unk24, n->arg);
         }
     }
-    func_0001ACB0((void *) obj);
+    func_0001ACB0((void *) obj_2);
 }
 
 void func_0001ACB0(void *obj) {
@@ -2464,8 +2460,7 @@ void func_000191E0(s32 obj) {
     ((PhotoObj *)obj)->unk38 = 0;
 }
 
-void func_0001B4C4(s32 obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
+void func_0001B4C4(PhotoObj *obj_2) {
     s32 n = obj_2->unk30;
 
     if (n != 0) {
@@ -2518,8 +2513,7 @@ void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
     }
 }
 
-void func_000193F8(s32 obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
+void func_000193F8(PhotoObj *obj_2) {
     PhCb1Node *n;
 
     for (n = (PhCb1Node *)(void *)obj_2->unk34; n != NULL; n = n->next) {
@@ -2527,12 +2521,11 @@ void func_000193F8(s32 obj) {
             n->cb(n->arg);
         }
     }
-    func_0001B718(obj);
+    func_0001B718(obj_2);
     obj_2->unk38 = 0;
 }
 
-void func_0001B718(s32 obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
+void func_0001B718(PhotoObj *obj_2) {
     s32 n = obj_2->unk34;
 
     if (n != 0) {

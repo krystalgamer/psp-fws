@@ -29,8 +29,7 @@ s32 func_00042288(s32 arg0, s32 *arg1) {
 extern void (*D_000630D8)(s32, s32);
 extern s32 D_00061C68;
 extern "C" s32 func_0002D9D0(void *, void *, s32, s32);
-extern "C" void func_000422C8(s32 p) {
-    MusicWorkerLoop *arg0 = (MusicWorkerLoop *)p;
+extern "C" void func_000422C8(MusicWorkerLoop *arg0) {
     func_0002DC5C(arg0->unkC);
     for (;;) {
         if (arg0->unk18 != 0)

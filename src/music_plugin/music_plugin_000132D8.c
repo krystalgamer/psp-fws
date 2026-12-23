@@ -155,21 +155,20 @@ extern "C" void *func_0000150C(void *self_, const u16 *s, s32 n) {
 
 struct VStr178 { char *buf; s32 len; };
 
-extern "C" void *func_000015C0(void *self_, const char *s, s32 n) {
-    VStr178 *self = (VStr178 *)self_;
-    if (self->buf != &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+extern "C" void *func_000015C0(struct VStr178 *obj, const char *s, s32 n) {
+    if (obj->buf != &PRX_ZERO) {
+        sce_paf_private_free2(obj->buf);
     }
     if (s != NULL && *s != 0) {
-        self->buf = (char *) sce_paf_private_malloc2(n + 1);
-        self->len = n;
-        sce_paf_private_memcpy(self->buf, (void *) s, n);
-        self->buf[n] = 0;
-        return self;
+        obj->buf = (char *) sce_paf_private_malloc2(n + 1);
+        obj->len = n;
+        sce_paf_private_memcpy(obj->buf, (void *) s, n);
+        obj->buf[n] = 0;
+        return obj;
     }
-    self->buf = &PRX_ZERO;
-    self->len = 0;
-    return self;
+    obj->buf = &PRX_ZERO;
+    obj->len = 0;
+    return obj;
 }
 
 struct VArrE13794 { s32 v; ~VArrE13794() {} };
@@ -961,50 +960,48 @@ struct Label1519C {
     virtual void GetLabel(Str1519C &, s32);
 };
 
-extern "C" s32 func_0001519C(s32 a0, s32 a1, s32 a2) {
-    Class_0005CDA0 *self = (Class_0005CDA0 *) a0;
-    const Str1519C *str = (const Str1519C *) a1;
+extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s32 a2) {
     Str1519C cur;
     if (a2 == 1) {
-        ((Label1519C *) self->unk338)->GetLabel(cur, 0);
+        ((Label1519C *) obj->unk338)->GetLabel(cur, 0);
         if (*str != cur) {
-            self->KillTimerCB(0x100000A);
-            self->KillTimerCB(0x100000B);
-            ((paf::PhLabelText *) self->unk338)->SetColumnOffset(0.0f);
-            ((paf::PhLabelText *) self->unk33C)->SetColumnOffset(0.0f);
+            obj->KillTimerCB(0x100000A);
+            obj->KillTimerCB(0x100000B);
+            ((paf::PhLabelText *) obj->unk338)->SetColumnOffset(0.0f);
+            ((paf::PhLabelText *) obj->unk33C)->SetColumnOffset(0.0f);
             if (*str != D_0005CD2C) {
-                self->unk330 = true;
+                obj->unk330 = true;
             } else {
-                paf::PhLabelText *lbl = (paf::PhLabelText *) self->unk338;
-                self->unk330 = false;
+                paf::PhLabelText *lbl = (paf::PhLabelText *) obj->unk338;
+                obj->unk330 = false;
                 ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 lbl->KillTimerCB(0x1000002);
-                ((paf::PhLabelText *) self->unk338)->ReleaseSurface();
+                ((paf::PhLabelText *) obj->unk338)->ReleaseSurface();
             }
-            ((Label1519C *) self->unk338)->SetLabel(*str, 0);
+            ((Label1519C *) obj->unk338)->SetLabel(*str, 0);
         }
         return 0;
     } else if (a2 == 2) {
-        ((Label1519C *) self->unk33C)->GetLabel(cur, 0);
+        ((Label1519C *) obj->unk33C)->GetLabel(cur, 0);
         if (*str != cur) {
-            self->KillTimerCB(0x100000A);
-            self->KillTimerCB(0x100000B);
-            ((paf::PhLabelText *) self->unk338)->SetColumnOffset(0.0f);
-            ((paf::PhLabelText *) self->unk33C)->SetColumnOffset(0.0f);
+            obj->KillTimerCB(0x100000A);
+            obj->KillTimerCB(0x100000B);
+            ((paf::PhLabelText *) obj->unk338)->SetColumnOffset(0.0f);
+            ((paf::PhLabelText *) obj->unk33C)->SetColumnOffset(0.0f);
             if (*str != D_0005CD2C) {
-                self->unk330 = true;
+                obj->unk330 = true;
             } else {
-                paf::PhLabelText *lbl = (paf::PhLabelText *) self->unk33C;
-                self->unk330 = false;
+                paf::PhLabelText *lbl = (paf::PhLabelText *) obj->unk33C;
+                obj->unk330 = false;
                 ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 lbl->KillTimerCB(0x1000002);
-                ((paf::PhLabelText *) self->unk33C)->ReleaseSurface();
+                ((paf::PhLabelText *) obj->unk33C)->ReleaseSurface();
             }
-            ((Label1519C *) self->unk33C)->SetLabel(*str, 0);
+            ((Label1519C *) obj->unk33C)->SetLabel(*str, 0);
         }
         return 0;
     }
-    return scePaf_DB230BE1(self, str, a2);
+    return scePaf_DB230BE1(obj, str, a2);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);

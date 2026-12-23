@@ -584,8 +584,7 @@ void func_00000B14(SuPageCtx *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_000008EC(SdSaveParam *o, void *b) {
-    u8 *out = (u8 *) b;
+s32 func_000008EC(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
         s32 err = func_00013D7C((const char *) ((u8 *)o + 0x64));
@@ -2629,8 +2628,7 @@ extern const float D_00024508;
 extern const float D_00024524;
 
 /* load mode: fill the list, focus the stored item and ask before loading */
-s32 func_00002248(void *self, s32 a, s32 b) {
-    Sd2248 *o = (Sd2248 *) self;
+s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     {
@@ -2725,8 +2723,7 @@ extern const float D_00024548;
 extern const float D_0002456C;
 
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
-s32 func_000024F0(void *self, s32 a, s32 b) {
-    Sd2248 *o = (Sd2248 *) self;
+s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     o->unk38->SetItemNum(1);
@@ -2813,8 +2810,7 @@ extern M2C_UNK D_0001F4A0;
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F4A0);
 typedef paf::PhXmList XmL2738;
 struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
-s32 func_00002738(s32 a) {
-    Sd2738 *o = (Sd2738 *) a;
+s32 func_00002738(struct Sd2738 *o) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
@@ -2884,8 +2880,7 @@ s32 func_00002860(void *self)
 #if FW_VERSION == 100
 extern const float D_0001F4A4;
 extern const float D_0001F4A8;
-s32 func_00002910(void *self, s32 a, s32 b) {
-    Sd2738 *o = (Sd2738 *) self;
+s32 func_00002910(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
@@ -2959,8 +2954,7 @@ s32 func_00002B10(SuStateObj *arg0, s32 arg1) {
 #if FW_VERSION < 250
 #if FW_VERSION == 100
 extern const float D_0001F4AC;
-s32 func_00002B34(void *self, s32 a, s32 b) {
-    Sd2738 *o = (Sd2738 *) self;
+s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b) {
     s32 n = func_00008F10((SuStateObj *)(o->unk28));
     s32 m = ((paf::PhXmList *)o->unk38)->unk334;
     if (n < m) {
@@ -3306,8 +3300,7 @@ struct Sd39A8 {
     s32 unk58;
 };
 
-void func_000039A8(s32 a) {
-    Sd39A8 *o = (Sd39A8 *) a;
+void func_000039A8(struct Sd39A8 *o) {
     func_0000C860(o->unk2C);
     if (func_00008F10((SuStateObj *)(o->unk28)) == 0) {
         func_000142C4(1, 0);

@@ -34,30 +34,29 @@ s32 func_0004CA9C(void *, s32, s32 *);
 s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 
-extern "C" s32 func_0005757C(void *self_, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
-    Obj5757C *self = (Obj5757C *) self_;
+extern "C" s32 func_0005757C(struct Obj5757C *obj, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
     u32 ms = (u32) ms_;
-    if (self->f04 == 0 || self->f08 == 0 || self->f0C == 0) {
+    if (obj->f04 == 0 || obj->f08 == 0 || obj->f0C == 0) {
         *err = -1;
         return 0;
     }
-    if (!func_0004CA9C(self->f08, a2, err)) {
+    if (!func_0004CA9C(obj->f08, a2, err)) {
         if (*err == 0x1007) {
             *err = 0x1008;
         }
         return 0;
     }
-    if (((((u8 *) func_0004C950((s32) self->f08))[7] >> 1) & 1) == 0 ||
-        (((u8 *) func_0004C950((s32) self->f08))[7] & 1) == 0 ||
-        ((((u8 *) func_0004C950((s32) self->f08))[7] >> 2) & 1) == 0) {
+    if (((((u8 *) func_0004C950((s32) obj->f08))[7] >> 1) & 1) == 0 ||
+        (((u8 *) func_0004C950((s32) obj->f08))[7] & 1) == 0 ||
+        ((((u8 *) func_0004C950((s32) obj->f08))[7] >> 2) & 1) == 0) {
         *err = 0x1008;
         return 0;
     }
-    u8 *p = (u8 *) func_0004C950((s32) self->f08);
+    u8 *p = (u8 *) func_0004C950((s32) obj->f08);
     u32 frames = ((u32) p[8] << 24) | ((u32) p[9] << 16) | ((u32) p[10] << 8) | p[11];
     float f = (float) frames;
-    float spf = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) self->f04));
-    float total_ms = ((f * spf) / (float) ((s32 (*)(s32)) func_00041B00)(func_0004BD10((s32) self->f04))) * 1000.0f;
+    float spf = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) obj->f04));
+    float total_ms = ((f * spf) / (float) ((s32 (*)(s32)) func_00041B00)(func_0004BD10((s32) obj->f04))) * 1000.0f;
     if ((u32) total_ms < ms) {
         *err = 0x1007;
         return 0;
@@ -66,16 +65,16 @@ extern "C" s32 func_0005757C(void *self_, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32
     float rem_ms = (float) ms - (total_ms * (float) pct) / 100.0f;
     float interp = 0.0f;
     if (pct < 99) {
-        s32 d = (s32) ((u8 *) func_0004CBAC((MusicMainObj *) self->f08))[pct + 1] - (s32) ((u8 *) func_0004CBAC((MusicMainObj *) self->f08))[pct];
+        s32 d = (s32) ((u8 *) func_0004CBAC((MusicMainObj *) obj->f08))[pct + 1] - (s32) ((u8 *) func_0004CBAC((MusicMainObj *) obj->f08))[pct];
         interp = rem_ms * ((float) d / (total_ms / 100.0f));
     }
-    float toc_val = (float) ((u8 *) func_0004CBAC((MusicMainObj *) self->f08))[pct] + interp;
-    u8 *p2 = (u8 *) func_0004C950((s32) self->f08);
+    float toc_val = (float) ((u8 *) func_0004CBAC((MusicMainObj *) obj->f08))[pct] + interp;
+    u8 *p2 = (u8 *) func_0004C950((s32) obj->f08);
     u32 bytes = ((u32) p2[0xC] << 24) | ((u32) p2[0xD] << 16) | ((u32) p2[0xE] << 8) | p2[0xF];
     s32 off = (s32) ((toc_val * (float) bytes) * 0.00390625f);
     s32 dummy = 0;
-    void *hdr = (void *) func_0004BD10((s32) self->f04);
-    if (!func_0004BF64((s32) self->f0C, off, off + 0x5A1, (s32) hdr, 3, a2, (s32) a3, (s32) a4, (s32) &dummy, (s32) err)) {
+    void *hdr = (void *) func_0004BD10((s32) obj->f04);
+    if (!func_0004BF64((s32) obj->f0C, off, off + 0x5A1, (s32) hdr, 3, a2, (s32) a3, (s32) a4, (s32) &dummy, (s32) err)) {
         *a3 = -1;
         return 0;
     }

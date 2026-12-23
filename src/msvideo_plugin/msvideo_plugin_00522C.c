@@ -47,8 +47,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000538C);
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_00005420(s32 a0) {
-    MsvPlayerCtrl *arg0 = (MsvPlayerCtrl *)a0;
+extern "C" void func_00005420(MsvPlayerCtrl *arg0) {
     if (arg0->unk38 == 0) {
         if (__builtin_expect(func_00003E90(arg0) == 0, 0)) return;
         if (func_00003E90(arg0) != 0) {
@@ -341,27 +340,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005974);
 #endif
 
 #if FW_VERSION == 100
-void func_0000497C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061918, 0, 3);
-    a[0] = (s32)&D_00061AA8;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
+Class_00061AA8::Class_00061AA8(s32 b) : Class_00062640(b, (s32)&D_00061918, 0, 3) {
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000497C);
-#endif
-
-#if FW_VERSION == 100
-void func_00005A24(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061918, 0, 3);
-    a[0] = (s32)&D_00061AA8;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -652,8 +639,7 @@ struct PageItemEFE4;
 extern "C" void func_0000D888(Unk_D_000663E8 *o, bool a, float t);
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
-extern "C" void func_00005E30(s32 a0) {
-    Page5E30 *self = (Page5E30 *)a0;
+extern "C" void func_00005E30(struct Page5E30 *obj) {
     Unk_D_000663E8 *d = D_000663E8;
     if (d != 0) {
         func_0000D888(d, 0, 200.0f);
@@ -666,14 +652,14 @@ extern "C" void func_00005E30(s32 a0) {
             g->v6();
         }
     }
-    if (self->m10 && self->v9() != 0) {
-        self->v3();
+    if (obj->m10 && obj->v9() != 0) {
+        obj->v3();
         Page5E30 *next = 0;
-        if (self->m18 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
-            next = (Page5E30 *)func_0000EFE4((PageItemEFE4 *)self);
+        if (obj->m18 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
+            next = (Page5E30 *)func_0000EFE4((PageItemEFE4 *)obj);
         }
-        self->m10 = 0;
-        self->m14 = 0;
+        obj->m10 = 0;
+        obj->m14 = 0;
         if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
             next->v10();
             next->v6();
@@ -691,7 +677,7 @@ extern char D_000619CC[];
 extern "C" s32 func_00005800(s32);
 extern "C" s32 func_0000687C(void);
 extern "C" s32 func_00006904(void);
-extern "C" void func_00006080(s32);
+extern "C" void func_00006080(struct Obj6080 *obj);
 extern "C" void func_0000604C(void);
 extern "C" void func_00005F88(void) {
     if (D_00065FB0 == 0) {
@@ -769,10 +755,9 @@ struct Glob6080 {
     s32 m2C;
 };
 
-extern "C" void func_00006080(s32 a0) {
-    Obj6080 *self = (Obj6080 *)a0;
+extern "C" void func_00006080(struct Obj6080 *obj) {
     vsh::BusyIcon_Inc();
-    s32 w = scePaf_BB3CBD19(self->m4, (s32)D_000619EC, -1);
+    s32 w = scePaf_BB3CBD19(obj->m4, (s32)D_000619EC, -1);
     func_00000C38(w, 8, 0);
     Glob6080 *g = (Glob6080 *)D_000663E8;
     if (g == 0) return;
@@ -1327,9 +1312,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006F40);
 #endif
 
 #if FW_VERSION == 100
-void func_00005E1C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061AD8, 1, 3);
-    a[0] = (s32)&D_00061BA0;
+Class_00061BA0::Class_00061BA0(s32 b) : Class_00062640(b, (s32)&D_00061AD8, 1, 3) {
 }
 #endif
 
@@ -1421,13 +1404,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000898C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000089D4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008A74);
-#endif
-
-#if FW_VERSION == 100
-void func_00006FE4(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061AD8, 1, 3);
-    a[0] = (s32)&D_00061BA0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -1724,10 +1700,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007798);
 #endif
 
 #if FW_VERSION == 100
-void func_000063B0(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061BD0, 1, 3);
-    a[0] = (s32)&D_00061C48;
-    *(s32 *)((u8 *)a + 0x20) = 0;
+Class_00061C48::Class_00061C48(s32 b) : Class_00062640(b, (s32)&D_00061BD0, 1, 3) {
+    unk20 = 0;
 }
 #endif
 
@@ -1757,14 +1731,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3C8);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00099B80);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B4A0);
-#endif
-
-#if FW_VERSION == 100
-void func_00007840(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061BD0, 1, 3);
-    a[0] = (s32)&D_00061C48;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -2029,7 +1995,7 @@ struct S_B3E0;
 extern "C" {
 void func_00007B40(void);
 void func_0000B3E0(S_B3E0 *, float);
-s32 func_0000C83C(void *);
+s32 func_0000C83C(struct ObjC83C *obj);
 }
 
 #define VCALL_7B78(obj, off) (((void (*)(void *))(obj)->vt[(off) / 4])(obj))
@@ -2231,25 +2197,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000080A4);
 #endif
 
 #if FW_VERSION == 100
-void func_00006CB8(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061C78, 0, 0);
-    a[0] = (s32)&D_00061CC8;
-    *(s32 *)((u8 *)a + 0x20) = 1;
-    *(s32 *)((u8 *)a + 0x24) = 0;
+Class_00061CC8::Class_00061CC8(s32 b) : Class_00062640(b, (s32)&D_00061C78, 0, 0) {
+    unk20 = 1;
+    unk24 = 0;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006CB8);
-#endif
-
-#if FW_VERSION == 100
-void func_00008154(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061C78, 0, 0);
-    a[0] = (s32)&D_00061CC8;
-    *(s32 *)((u8 *)a + 0x20) = 1;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -2423,39 +2378,38 @@ struct Obj84A0 {
 struct PageItemEFE4;
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
-extern "C" void func_000084A0(s32 a0) {
-    Obj84A0 *self = (Obj84A0 *)a0;
-    if (self->m20 == 0) {
-        self->m20 = 2;
-        if (self->m14 != 0) {
-            self->m14->KillTimerCB(0x3000007);
+extern "C" void func_000084A0(struct Obj84A0 *obj) {
+    if (obj->m20 == 0) {
+        obj->m20 = 2;
+        if (obj->m14 != 0) {
+            obj->m14->KillTimerCB(0x3000007);
         }
     }
-    s32 st = ++self->m20;
+    s32 st = ++obj->m20;
     if (st >= 3) {
-        if (self->m10 != 0 && self->v9() != 0) {
-            self->v3();
+        if (obj->m10 != 0 && obj->v9() != 0) {
+            obj->v3();
             Obj84A0 *next = 0;
-            if (self->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
-                next = (Obj84A0 *)func_0000EFE4((PageItemEFE4 *)self);
+            if (obj->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
+                next = (Obj84A0 *)func_0000EFE4((PageItemEFE4 *)obj);
             }
-            self->m10 = 0;
-            self->m14 = 0;
+            obj->m10 = 0;
+            obj->m14 = 0;
             if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                 next->v10();
                 next->v6();
             }
         }
-        self->m20 = 1;
+        obj->m20 = 1;
     } else if (st == 2) {
-        if (self->m10 == 0) {
-            self->v2();
-            self->m10 = 1;
-            self->v8();
+        if (obj->m10 == 0) {
+            obj->v2();
+            obj->m10 = 1;
+            obj->v8();
         }
-        if (self->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
-            self->v10();
-            self->v6();
+        if (obj->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
+            obj->v10();
+            obj->v6();
         }
     }
 }
@@ -2568,32 +2522,16 @@ s32 func_00008744(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-extern s32 D_00061CF8, D_00062100;
+extern s32 D_00061CF8;
 
-void func_0000736C(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061CF8, 1, 1);
-    a[8] = c;
-    a[0] = (s32)&D_00062100;
-    a[0x2c / 4] = -1;
-    a[0x24 / 4] = 0;
-    a[0x28 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-    *(u8 *)((u8 *)a + 0x31) = 0;
-    *(u8 *)((u8 *)a + 0x32) = 0;
-    a[0x34 / 4] = 0;
-}
-
-void func_00008828(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061CF8, 1, 1);
-    a[8] = c;
-    a[0] = (s32)&D_00062100;
-    a[0x2c / 4] = -1;
-    a[0x24 / 4] = 0;
-    a[0x28 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-    *(u8 *)((u8 *)a + 0x31) = 0;
-    *(u8 *)((u8 *)a + 0x32) = 0;
-    a[0x34 / 4] = 0;
+Class_00062100::Class_00062100(s32 b, s32 c) : Class_00062640(b, (s32)&D_00061CF8, 1, 1), Mixin_00062100(c) {
+    unk2C = -1;
+    unk24 = 0;
+    unk28 = 0;
+    unk30 = 0;
+    unk31 = 0;
+    unk32 = 0;
+    unk34 = 0;
 }
 #endif
 
@@ -3016,7 +2954,7 @@ struct G8F8C {
 extern "C" s32 func_0001F9F8(void *, void *);
 extern "C" void func_000005A4(void);
 extern "C" void func_00000480(void);
-extern "C" void func_0000464C(s32);
+extern "C" void func_0000464C(struct Obj464C *obj);
 
 extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     u32 v = ev->w8;
@@ -4289,23 +4227,22 @@ struct Obj9C08 {
     u8 b34;
 };
 
-extern "C" void func_00009C08(s32 self_) {
-    Obj9C08 *self = (Obj9C08 *)self_;
-    if (!self->b10) {
-        self->v8();
-        self->b10 = true;
-        self->v20();
+extern "C" void func_00009C08(struct Obj9C08 *obj) {
+    if (!obj->b10) {
+        obj->v8();
+        obj->b10 = true;
+        obj->v20();
     }
-    if (self->b18) {
-        if (func_0000EF10((struct PageItemEFE4 *)self) == 0) {
-            self->v28();
-            self->v18();
+    if (obj->b18) {
+        if (func_0000EF10((struct PageItemEFE4 *)obj) == 0) {
+            obj->v28();
+            obj->v18();
         }
     }
-    if (self->list28 != 0 && self->b34) {
-        ((paf::PhXmList *)(self->list28))->Redraw(self->w30);
+    if (obj->list28 != 0 && obj->b34) {
+        ((paf::PhXmList *)(obj->list28))->Redraw(obj->w30);
     }
-    func_0000BD10(self, k_9c08_200f);
+    func_0000BD10(obj, k_9c08_200f);
 }
 #endif
 
@@ -4367,24 +4304,23 @@ struct PageBC20 {
 struct PageItemEFE4;
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
-extern "C" M2C_UNK func_0000BC20(float f, s32 a0) {
-    PageBC20 *self = (PageBC20 *)a0;
-    if (self->f10 != 0) {
-        if (self->list != 0) {
-            ((paf::PhXmList *)(self->list))->FocusOut(0.0f);
-            self->list->HideFade(f, true, 0);
+extern "C" M2C_UNK func_0000BC20(float f, struct PageBC20 *obj) {
+    if (obj->f10 != 0) {
+        if (obj->list != 0) {
+            ((paf::PhXmList *)(obj->list))->FocusOut(0.0f);
+            obj->list->HideFade(f, true, 0);
         }
-        if (self->f10 != 0) {
-            self->v14();
-            if (self->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
-                PageBC20 *next = (PageBC20 *)func_0000EFE4((PageItemEFE4 *)self);
+        if (obj->f10 != 0) {
+            obj->v14();
+            if (obj->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
+                PageBC20 *next = (PageBC20 *)func_0000EFE4((PageItemEFE4 *)obj);
                 if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                     next->v28();
                     next->v18();
                 }
             }
         }
-        self->f35 = 0;
+        obj->f35 = 0;
     }
 }
 #else
@@ -4581,14 +4517,12 @@ struct S_C06C {
     u8 b58;
 };
 
-extern "C" void func_0000C06C(s32 self_, s32 a1, void *ev_, M2C_UNK a3) {
-    S_C06C *self = (S_C06C *)self_;
-    Ev_C06C *ev = (Ev_C06C *)ev_;
+extern "C" void func_0000C06C(struct S_C06C *obj, s32 a1, struct Ev_C06C *ev, M2C_UNK a3) {
     if ((ev->w8 >> 8) & 0x80) return;
     s32 idx = ev->wC;
-    self->w2C = idx;
+    obj->w2C = idx;
     if (idx < 0) return;
-    if (self->b58) return;
+    if (obj->b58) return;
     Obj9C08 *p = (Obj9C08 *)D_00065FB8;
     if (p != 0) {
         if (!p->b10) {
@@ -4603,7 +4537,7 @@ extern "C" void func_0000C06C(s32 self_, s32 a1, void *ev_, M2C_UNK a3) {
             }
         }
     }
-    self->b35 = 1;
+    obj->b35 = 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C06C);
@@ -4709,69 +4643,67 @@ static inline void vcall6C_a2e4(void *o, s32 a1, s32 a2) {
     ((void (*)(void *, s32, s32))(*(void ***)o)[0x6C / 4])(o, a1, a2);
 }
 
-extern "C" M2C_UNK func_0000A2E4(s32 self_, s32 a1, s32 ev_, s32 a3) {
-    ObjA2E4 *self = (ObjA2E4 *) self_;
-    EvA2E4 *ev = (EvA2E4 *) ev_;
+extern "C" M2C_UNK func_0000A2E4(struct ObjA2E4 *obj, s32 a1, struct EvA2E4 *ev, s32 a3) {
     s32 idx = ev->idx;
-    ListA2E4 *list = self->list;
+    ListA2E4 *list = obj->list;
     if (list != 0 && idx >= 0 && idx < list->count) {
         switch (func_000192F4(list, idx)) {
             case 0: {
                 s32 key = idx << 16;
-                vcallA8_a2e4(self->xmlist, &self->s184, key);
-                vcallA8_a2e4(self->xmlist, &self->s188, key | 0xE);
+                vcallA8_a2e4(obj->xmlist, &obj->s184, key);
+                vcallA8_a2e4(obj->xmlist, &obj->s188, key | 0xE);
                 JobA2E4 *job = (JobA2E4 *) func_00008668();
                 if (job != 0) {
                     job->idx = idx;
                     {
-                        VStr6080 path = func_00019250(self->list, idx);
+                        VStr6080 path = func_00019250(obj->list, idx);
                         sce_paf_private_strcpy(job->path, path.buf);
                     }
                     Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
                 }
-                ListA2E4 *l = self->list;
+                ListA2E4 *l = obj->list;
                 const u16 *title = (idx < 0 || idx >= l->count) ? (const u16 *) 0 : l->GetAt(idx);
                 {
-                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19(self->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
-                    vcallB0_a2e4(self->xmlist, &s, key | 4);
+                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19(obj->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
+                    vcallB0_a2e4(obj->xmlist, &s, key | 4);
                 }
                 s32 info[8];
-                func_00018EF0(self->list, idx, info);
-                func_0000C6E4(self, self->buf5C, 0x100, info);
+                func_00018EF0(obj->list, idx, info);
+                func_0000C6E4(obj, obj->buf5C, 0x100, info);
                 {
-                    WStr6A14 s(self->buf5C, VAlloc7988());
-                    vcallB0_a2e4(self->xmlist, &s, key | 5);
+                    WStr6A14 s(obj->buf5C, VAlloc7988());
+                    vcallB0_a2e4(obj->xmlist, &s, key | 5);
                 }
-                vcallA8_a2e4(self->xmlist, &self->s18C, key | 0xA);
-                vcallA8_a2e4(self->xmlist, &self->s190, key | 0xB);
+                vcallA8_a2e4(obj->xmlist, &obj->s18C, key | 0xA);
+                vcallA8_a2e4(obj->xmlist, &obj->s190, key | 0xB);
                 break;
             }
             case 1: {
                 s32 key = idx << 16;
-                vcallA8_a2e4(self->xmlist, &self->s15C, key);
-                vcallA8_a2e4(self->xmlist, &self->s160, key | 0xE);
-                vcallA8_a2e4(self->xmlist, &self->s164, key | 7);
-                vcall6C_a2e4(self->xmlist, key | 0x30, 1);
-                const u16 *msg = (const u16 *) scePaf_BB3CBD19(self->view, (M2C_UNK *) D_000624CC, -1);
+                vcallA8_a2e4(obj->xmlist, &obj->s15C, key);
+                vcallA8_a2e4(obj->xmlist, &obj->s160, key | 0xE);
+                vcallA8_a2e4(obj->xmlist, &obj->s164, key | 7);
+                vcall6C_a2e4(obj->xmlist, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19(obj->view, (M2C_UNK *) D_000624CC, -1);
                 WStr6A14 s(msg, VAlloc7988());
-                vcallB0_a2e4(self->xmlist, &s, key | 4);
+                vcallB0_a2e4(obj->xmlist, &s, key | 4);
                 break;
             }
             case 2:
             default: {
                 s32 key = idx << 16;
-                vcallA8_a2e4(self->xmlist, &self->s168, key);
-                vcallA8_a2e4(self->xmlist, &self->s16C, key | 0xE);
-                vcallA8_a2e4(self->xmlist, &self->s170, key | 7);
-                vcall6C_a2e4(self->xmlist, key | 0x30, 1);
-                const u16 *msg = (const u16 *) scePaf_BB3CBD19(self->view, (M2C_UNK *) D_000624A0, -1);
+                vcallA8_a2e4(obj->xmlist, &obj->s168, key);
+                vcallA8_a2e4(obj->xmlist, &obj->s16C, key | 0xE);
+                vcallA8_a2e4(obj->xmlist, &obj->s170, key | 7);
+                vcall6C_a2e4(obj->xmlist, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19(obj->view, (M2C_UNK *) D_000624A0, -1);
                 WStr6A14 s(msg, VAlloc7988());
-                vcallB0_a2e4(self->xmlist, &s, key | 4);
+                vcallB0_a2e4(obj->xmlist, &s, key | 4);
                 break;
             }
         }
-        if (self->focus == idx) {
-            self->xmlist->AnimIconPlay(self->focus, 0.5f);
+        if (obj->focus == idx) {
+            obj->xmlist->AnimIconPlay(obj->focus, 0.5f);
         }
     }
 }
@@ -4820,18 +4752,17 @@ struct ObjC83C {
     u8 f58;
 };
 
-extern "C" s32 func_0000C83C(void *self_) {
-    ObjC83C *self = (ObjC83C *) self_;
-    if (self->f58 != 0) {
+extern "C" s32 func_0000C83C(struct ObjC83C *obj) {
+    if (obj->f58 != 0) {
         return 0;
     }
-    if (self->f24 == NULL) {
+    if (obj->f24 == NULL) {
         return 0;
     }
-    if (self->f28 != NULL) {
-        s32 idx = self->f28->GetFocus();
+    if (obj->f28 != NULL) {
+        s32 idx = obj->f28->GetFocus();
         if (idx >= 0) {
-            if (func_000192F4(self->f24, idx) == 0) {
+            if (func_000192F4(obj->f24, idx) == 0) {
                 return 1;
             }
         }
@@ -4939,7 +4870,7 @@ extern "C" void func_00002CB0(void *, char *, s32);
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
 extern "C" void func_00002908(void *);
-extern "C" void func_00003948(void *);
+extern "C" void func_00003948(struct Obj464C *obj);
 
 struct SubObjC9E8 {
     virtual void v00();
@@ -4995,57 +4926,56 @@ static inline void stopSubC9E8(SubObjC9E8 *sub) {
     }
 }
 
-extern "C" s32 func_0000C9E8(s32 self_, s32 mode) {
-    ObjC9E8 *self = (ObjC9E8 *) self_;
-    if (self->f58) {
+extern "C" s32 func_0000C9E8(struct ObjC9E8 *obj, s32 mode) {
+    if (obj->f58) {
         return 0;
     }
 
-    if (mode != 2 && self->f28 != 0) {
-        s32 sel = (*(s32 *) ((u8 *) self->f28 + 0x330) != 0) ? *(s32 *) ((u8 *) self->f28 + 0x33C) : -1;
-        self->f2C = sel;
-        if (sel != self->f30) {
-            if (self->f30 >= 0) {
-                self->f28->AnimIconStop(self->f30);
+    if (mode != 2 && obj->f28 != 0) {
+        s32 sel = (*(s32 *) ((u8 *) obj->f28 + 0x330) != 0) ? *(s32 *) ((u8 *) obj->f28 + 0x33C) : -1;
+        obj->f2C = sel;
+        if (sel != obj->f30) {
+            if (obj->f30 >= 0) {
+                obj->f28->AnimIconStop(obj->f30);
             }
-            s32 st = ((s32 (*)(void *, s32)) func_000192F4)(self->f24, sel);
+            s32 st = ((s32 (*)(void *, s32)) func_000192F4)(obj->f24, sel);
             if (st == 0) {
                 mode = 1;
                 s32 loaded = -1;
-                if (self->f20 != 0) {
-                    if (self->f30 >= 0) {
-                        ((void (*)(void *)) func_00003EFC)(self->f20);
+                if (obj->f20 != 0) {
+                    if (obj->f30 >= 0) {
+                        ((void (*)(void *)) func_00003EFC)(obj->f20);
                     }
-                    if (self->f24 == 0 || self->f28 == 0) {
-                        ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 2);
+                    if (obj->f24 == 0 || obj->f28 == 0) {
+                        ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 2);
                         return 0;
                     }
                     if (sel >= 0) {
                         u8 info[0x20];
-                        ((void (*)(void *, s32, void *)) func_00018EF0)(self->f24, sel, info);
+                        ((void (*)(void *, s32, void *)) func_00018EF0)(obj->f24, sel, info);
                         s32 flag = *(s32 *) (info + 0x1C);
                         StrC9E8 path;
-                        ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, self->f24, sel);
+                        ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, obj->f24, sel);
                         if (path.len != 0) {
-                            if (!((s32 (*)(void *, char *)) func_00005730)(self->f20, path.s.buf)) {
-                                ((void (*)(void *, char *, s32)) func_00002CB0)(self->f20, path.s.buf, flag);
+                            if (!((s32 (*)(void *, char *)) func_00005730)(obj->f20, path.s.buf)) {
+                                ((void (*)(void *, char *, s32)) func_00002CB0)(obj->f20, path.s.buf, flag);
                             }
                             loaded = sel;
                         }
                     }
                 }
                 if (loaded < 0) {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 2);
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 2);
                     return 0;
                 }
-                self->f30 = loaded;
+                obj->f30 = loaded;
             } else {
                 if (st == 1) {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 0);
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 0);
                 } else if (st == 2) {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 1);
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 1);
                 } else {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 2);
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 2);
                 }
                 return 0;
             }
@@ -5055,48 +4985,48 @@ extern "C" s32 func_0000C9E8(s32 self_, s32 mode) {
     }
 
     ((void (*)(s32)) func_00001ED0)(1);
-    ((void (*)(ObjC9E8 *, f32)) func_0000BC20)(self, 0.0f);
-    if (self->f34) {
-        self->f34 = 0;
+    ((void (*)(ObjC9E8 *, f32)) func_0000BC20)(obj, 0.0f);
+    if (obj->f34) {
+        obj->f34 = 0;
     }
 
-    if (self->f50 != 0) {
-        stopSubC9E8(self->f50);
-        ((void (*)(SubObjC9E8 *, s32)) func_0000D3AC)(self->f50, 0);
+    if (obj->f50 != 0) {
+        stopSubC9E8(obj->f50);
+        ((void (*)(SubObjC9E8 *, s32)) func_0000D3AC)(obj->f50, 0);
     }
-    if (self->f54 != 0) {
-        stopSubC9E8(self->f54);
+    if (obj->f54 != 0) {
+        stopSubC9E8(obj->f54);
     }
 
-    if (self->f20 != 0) {
-        ((void (*)(void *)) func_00003310)(self->f20);
-        ((void (*)(void *)) func_000056C0)(self->f20);
+    if (obj->f20 != 0) {
+        ((void (*)(void *)) func_00003310)(obj->f20);
+        ((void (*)(void *)) func_000056C0)(obj->f20);
         switch (mode) {
         case 2:
-            ((void (*)(void *)) func_00003E9C)(self->f20);
+            ((void (*)(void *)) func_00003E9C)(obj->f20);
             break;
         case 1:
         default:
-            if (self->f34) {
-                ((void (*)(void *)) func_00003194)(self->f20);
+            if (obj->f34) {
+                ((void (*)(void *)) func_00003194)(obj->f20);
             } else {
-                ((void (*)(void *)) func_00002908)(self->f20);
-                ((void (*)(void *)) func_00003948)(self->f20);
+                ((void (*)(void *)) func_00002908)(obj->f20);
+                ((void (*)(void *)) func_00003948)(obj->f20);
             }
             break;
         }
     }
 
-    self->f59 = 1;
+    obj->f59 = 1;
     paf::Framework *fw = paf::Framework::Instance();
     bool old8C = fw->f8C;
     fw->f8C = false;
-    self->f5A = old8C;
-    if (self->f50 != 0) {
-        ((void (*)(SubObjC9E8 *, void *)) func_0000D344)(self->f50, (void *) func_0000A820);
+    obj->f5A = old8C;
+    if (obj->f50 != 0) {
+        ((void (*)(SubObjC9E8 *, void *)) func_0000D344)(obj->f50, (void *) func_0000A820);
     }
-    if (self->f198 < 0) {
-        paf::PhAppear::ShadowRender()->GetStyle(6, self->f198);
+    if (obj->f198 < 0) {
+        paf::PhAppear::ShadowRender()->GetStyle(6, obj->f198);
     }
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     return 1;
@@ -5148,7 +5078,7 @@ struct ObjAC7C {
     u8 m58;
     u8 m59;
 };
-extern "C" void func_00002DE0(s32);
+extern "C" void func_00002DE0(struct C2D *t);
 
 extern "C" void func_0000AC7C(void *a0) {
     ObjAC7C *self = (ObjAC7C *)a0;
@@ -5468,14 +5398,13 @@ static inline vec4 mkvec4_D59C(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-extern "C" M2C_UNK func_0000D59C(s32 a0) {
-    ObjD59C *self = (ObjD59C *)a0;
-    if (__builtin_expect(self->m28 != 0, 0)) {
-        ((paf::PhXmList *)(self->m28))->FocusOut(0.0f);
-        self->m28->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-        vec4 pos = ((paf::PhWidget *)self->m28)->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
+extern "C" M2C_UNK func_0000D59C(struct ObjD59C *obj) {
+    if (__builtin_expect(obj->m28 != 0, 0)) {
+        ((paf::PhXmList *)(obj->m28))->FocusOut(0.0f);
+        obj->m28->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        vec4 pos = ((paf::PhWidget *)obj->m28)->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
         pos.x = -144.0f;
-        ((paf::PhWidget *)self->m28)->SetAnim(0x1000001, 200.0f, 0.0f, 4, pos);
+        ((paf::PhWidget *)obj->m28)->SetAnim(0x1000001, 200.0f, 0.0f, 4, pos);
     }
     paf::View *v = (paf::View *)paf::View::Find(D_00062330);
     if (v != 0) {
@@ -5497,8 +5426,7 @@ struct ObjD698 {
     u8 pad2C[9];
     u8 unk35;
 };
-M2C_UNK func_0000D698(s32 a0) {
-    ObjD698 *arg0 = (ObjD698 *)a0;
+M2C_UNK func_0000D698(struct ObjD698 *arg0) {
     arg0->unk35 = 0;
     func_0000BE28(arg0, 200.0f);
     if (arg0->unk28 != 0) {
@@ -5823,7 +5751,7 @@ void func_0000D72C(void) {
 #if FW_VERSION == 100
 extern "C" void func_0000AC7C(void *a);
 extern "C" s32 func_00005730(s32 a, s32 b);
-extern "C" void func_00002DE0(s32 a);
+extern "C" void func_00002DE0(struct C2D *t);
 
 extern "C" void func_0000B950(struct Unk_D_000663E8 *arg0, s32 x) {
     s32 a2 = arg0->unk30;
@@ -5911,7 +5839,7 @@ struct PageB9D4 {
 };
 extern "C" void func_0000E98C(void);
 extern "C" void func_00002188(s32);
-extern "C" void func_00002DE0(s32);
+extern "C" void func_00002DE0(struct C2D *t);
 
 extern "C" void func_0000B9D4(void *a0, EvB9D4 *ev) {
     if (D_000663E8 == 0) return;
@@ -6096,9 +6024,8 @@ struct Rc2888_E7B0 {
 struct Ptr2888_E7B0 {
     Rc2888_E7B0 *ptr;
 };
-extern "C" s32 func_0000E7B0(s32 a0, s32 a1) {
+extern "C" s32 func_0000E7B0(s32 a0, struct Rc2888_E7B0 *p) {
     Ptr2888_E7B0 *self = (Ptr2888_E7B0 *)a0;
-    Rc2888_E7B0 *p = (Rc2888_E7B0 *)a1;
     if (self->ptr != p) {
         if (self->ptr != 0) {
             if (--self->ptr->refCount <= 0) {
@@ -6576,38 +6503,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DBE8);
 #if FW_VERSION == 100
 extern "C" s32 func_0000C8C4(void *arg0) { void *p = *(void **)((s32)arg0+0x24); void *r; if (p) { r = p; } else { r = 0; } return (s32)r; }
 
-extern s32 D_00062670, D_00062748;
+extern s32 D_00062670;
 
-void func_0000C8E0(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00062670, 1, 0);
-    a[0x3c / 4] = 0x32;
-    a[8] = c;
-    a[0] = (s32)&D_00062748;
-    a[0x28 / 4] = 0;
-    a[0x2c / 4] = 0;
-    a[0x30 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x34) = 0;
-    *(u8 *)((u8 *)a + 0x35) = 0;
-    *(u8 *)((u8 *)a + 0x36) = 0;
-    *(u8 *)((u8 *)a + 0x37) = 0;
-    *(u8 *)((u8 *)a + 0x38) = 0;
-    a[0x24 / 4] = 0;
-}
-
-void func_0000F51C(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00062670, 1, 0);
-    a[0x3c / 4] = 0x32;
-    a[8] = c;
-    a[0] = (s32)&D_00062748;
-    a[0x28 / 4] = 0;
-    a[0x2c / 4] = 0;
-    a[0x30 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x34) = 0;
-    *(u8 *)((u8 *)a + 0x35) = 0;
-    *(u8 *)((u8 *)a + 0x36) = 0;
-    *(u8 *)((u8 *)a + 0x37) = 0;
-    *(u8 *)((u8 *)a + 0x38) = 0;
-    a[0x24 / 4] = 0;
+Class_00062748::Class_00062748(s32 b, s32 c) : Class_00062640(b, (s32)&D_00062670, 1, 0), Mixin_00062748(c) {
+    unk28 = 0;
+    unk2C = 0;
+    unk30 = 0;
+    unk34 = 0;
+    unk35 = 0;
+    unk36 = 0;
+    unk37 = 0;
+    unk38 = 0;
+    unk24 = 0;
 }
 #endif
 
@@ -7319,8 +7226,7 @@ struct ObjD8B0 : paf::PhHandler {
     u8 pad[0x334 - sizeof(paf::PhHandler) - 3];
     u8 unk334;
 };
-void func_0000D8B0(s32 a0, s32 a1) {
-    ObjD8B0 *arg0 = (ObjD8B0 *)a0;
+void func_0000D8B0(struct ObjD8B0 *arg0, s32 a1) {
     u8 arg1 = (u8)a1;
     if (arg0->unk334 == arg1) {
         return;
@@ -8112,22 +8018,21 @@ struct Obj_114B8 {
     float f458;
     s32 f45C;
 };
-extern "C" void func_000114B8(s32 self_, s32 idx_) {
-    Obj_114B8 *self = (Obj_114B8 *)self_;
+extern "C" void func_000114B8(struct Obj_114B8 *obj, s32 idx_) {
     u32 idx = (u32)idx_;
     if (idx >= 14) return;
-    self->f44C = idx;
-    paf::PhWidget *w = self->items[idx];
+    obj->f44C = idx;
+    paf::PhWidget *w = obj->items[idx];
     if (__builtin_expect(w != 0, 0)) {
         ((Widget_114B8 *)w)->vB8(0, 0);
         for (u32 i = 0; i < 3; i++) {
             if ((s32)idx >= D_00062788[i].lo && (s32)idx <= D_00062788[i].hi) {
-                self->f45C = i;
+                obj->f45C = i;
                 break;
             }
         }
-        vec4 pos = self->items[idx]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        self->f458 = pos.x;
+        vec4 pos = obj->items[idx]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        obj->f458 = pos.x;
     }
 }
 #else
@@ -9984,7 +9889,7 @@ struct PlayObj10E3C {
 };
 extern "C" s32 func_00012994(s32);
 extern "C" s32 func_00020064(s32, s32);
-extern "C" void func_000227AC(void *);
+extern "C" void func_000227AC(char *a0);
 extern "C" void func_00021B08(void *);
 extern "C" s32 func_0002715C(s32, s32);
 extern "C" void func_00027090(void *, s32);
@@ -10173,10 +10078,9 @@ struct ChapterSelf1121C {
 
 extern "C" s32 func_00020064(s32, s32);
 
-extern "C" s32 func_0001121C(s32 self_) {
-    ChapterSelf1121C *self = (ChapterSelf1121C *) self_;
+extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-    ChapterSub1121C *sub = &self->f40;
+    ChapterSub1121C *sub = &obj->f40;
     if (sub->f60 != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -10185,7 +10089,7 @@ extern "C" s32 func_0001121C(s32 self_) {
             if (ret == 0) {
                 ret = func_0001FFF4((struct O1FFF4 *) sub, (s32 *) &curTime);
                 if (ret == 0) {
-                    ret = self->f7AC->v30(chap, &chapTime);
+                    ret = obj->f7AC->v30(chap, &chapTime);
                     if (ret == 0) {
                         if (curTime - chapTime <= 0x15F8F) {
                             if (chap == 1) {
@@ -10197,7 +10101,7 @@ extern "C" s32 func_0001121C(s32 self_) {
                         if (ret == 0) {
                             ChapterDst1121C dst;
                             ChapterInfo1121C src;
-                            ret = self->f76C->v24(&src);
+                            ret = obj->f76C->v24(&src);
                             if (ret == 0) {
                                 dst.f0 = src.f0;
                                 dst.f4 = src.f4;
@@ -10207,10 +10111,10 @@ extern "C" s32 func_0001121C(s32 self_) {
                                 dst.f10 = (src.f8 != 0);
                                 dst.f14 = 2;
                                 dst.f18 = src.f10;
-                                dst.f20 = (src.f10 != 0) ? (s32) self->Get1D0() : 0;
+                                dst.f20 = (src.f10 != 0) ? (s32) obj->Get1D0() : 0;
                             }
                             if (ret == 0) {
-                                ret = self->v6C(title, chap, 0, self->f7B8 == 0, &dst);
+                                ret = obj->v6C(title, chap, 0, obj->f7B8 == 0, &dst);
                             }
                         }
                     }
@@ -10221,24 +10125,23 @@ extern "C" s32 func_0001121C(s32 self_) {
     return ret;
 }
 
-extern "C" s32 func_0001139C(s32 self_) {
-    ChapterSelf1121C *self = (ChapterSelf1121C *) self_;
+extern "C" s32 func_0001139C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x102;
-    ChapterSub1121C *sub = &self->f40;
+    ChapterSub1121C *sub = &obj->f40;
     if (sub->f60 != 3) {
         u32 title, chap;
         ret = func_00020064((s32) sub, (s32) &title);
         if (ret == 0) {
             ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
             if (ret == 0) {
-                if (chap >= self->f7AC->v38()) {
+                if (chap >= obj->f7AC->v38()) {
                     ret = 0x102;
                 }
                 if (ret == 0) {
                     chap++;
                     ChapterDst1121C dst;
                     ChapterInfo1121C src;
-                    ret = self->f76C->v24(&src);
+                    ret = obj->f76C->v24(&src);
                     if (ret == 0) {
                         dst.f0 = src.f0;
                         dst.f4 = src.f4;
@@ -10248,10 +10151,10 @@ extern "C" s32 func_0001139C(s32 self_) {
                         dst.f10 = (src.f8 != 0);
                         dst.f14 = 2;
                         dst.f18 = src.f10;
-                        dst.f20 = (src.f10 != 0) ? (s32) self->Get1D0() : 0;
+                        dst.f20 = (src.f10 != 0) ? (s32) obj->Get1D0() : 0;
                     }
                     if (ret == 0) {
-                        ret = self->v6C(title, chap, 0, self->f7B8 == 0, &dst);
+                        ret = obj->v6C(title, chap, 0, obj->f7B8 == 0, &dst);
                     }
                 }
             }
@@ -10290,8 +10193,7 @@ struct Obj114E8 {
     s32 m7B8;
 };
 extern "C" s32 func_0001FD6C(void *);
-extern "C" void func_000114E8(s32 t_raw, u8 a1) {
-    Obj114E8 *t = (Obj114E8 *)t_raw;
+extern "C" void func_000114E8(struct Obj114E8 *t, u8 a1) {
     volatile s32 *ps = &t->m7B8;
     s32 s = *ps;
     if (s < -3) goto skip;
@@ -10329,32 +10231,31 @@ struct Obj1155C {
     V1155C_978 *p978;
 };
 
-extern "C" s32 func_0001155C(s32 a0, s32 a1) {
-    Obj1155C *self = (Obj1155C *)a0;
+extern "C" s32 func_0001155C(struct Obj1155C *obj, s32 a1) {
     s32 msg[6];
     switch (a1) {
     case 0: break;
     case 1:
-        func_00012994((s32)self);
+        func_00012994((s32)obj);
         break;
     case 2:
-        self->f814 = 0;
+        obj->f814 = 0;
         break;
     }
     msg[0] = 3;
     msg[5] = 0;
-    s32 r = func_0001FFF4((struct O1FFF4 *)&self->m40, (s32 *)&msg[3]);
-    self->p76C->v10();
+    s32 r = func_0001FFF4((struct O1FFF4 *)&obj->m40, (s32 *)&msg[3]);
+    obj->p76C->v10();
     if (r == 0) {
-        if (func_00020064((s32)&self->m40, (s32)&msg[1]) == 0) {
-            func_0002011C((MsvAvFilter *) &self->m40, &msg[2]);
+        if (func_00020064((s32)&obj->m40, (s32)&msg[1]) == 0) {
+            func_0002011C((MsvAvFilter *) &obj->m40, &msg[2]);
         }
     }
     msg[4] = 6;
-    func_0002715C((s32)&self->m40, 1);
-    self->state = 0;
-    if (self->p978 != 0) {
-        self->p978->vC(msg);
+    func_0002715C((s32)&obj->m40, 1);
+    obj->state = 0;
+    if (obj->p978 != 0) {
+        obj->p978->vC(msg);
     }
     return 0;
 }
@@ -10380,36 +10281,35 @@ struct Obj11658 {
     volatile u8 f814;
 };
 
-extern "C" s32 func_00011658(s32 a0, s32 a1) {
-    Obj11658 *self = (Obj11658 *)a0;
+extern "C" s32 func_00011658(struct Obj11658 *obj, s32 a1) {
     s32 r;
-    switch (self->state) {
+    switch (obj->state) {
     case -3:
     case -2:
     case -1:
     case 3:
-        self->p76C->v1C(0, 1);
+        obj->p76C->v1C(0, 1);
         break;
     }
     switch (a1) {
     case 0:
-        r = func_0001FCD4((s32)&self->m40);
+        r = func_0001FCD4((s32)&obj->m40);
         if (r == 0) {
-            self->state = 0;
+            obj->state = 0;
         }
         break;
     case 1:
-        r = func_0001FCD4((s32)&self->m40);
+        r = func_0001FCD4((s32)&obj->m40);
         if (r == 0) {
-            self->state = 0;
-            func_00012994((s32)self);
+            obj->state = 0;
+            func_00012994((s32)obj);
         }
         break;
     case 2:
-        r = func_0001FCD4((s32)&self->m40);
+        r = func_0001FCD4((s32)&obj->m40);
         if (r == 0) {
-            self->f814 = 0;
-            self->state = 0;
+            obj->f814 = 0;
+            obj->state = 0;
         }
         break;
     default:
@@ -10675,32 +10575,31 @@ struct Obj117C4 {
     volatile s32 f7B8;
 };
 
-extern "C" s32 func_000117C4(s32 self_, s32 mode, s32 speed) {
-    Obj117C4 *self = (Obj117C4 *) self_;
+extern "C" s32 func_000117C4(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;
-    self->f76C->v20(&curMode, &curSpeed);
+    obj->f76C->v20(&curMode, &curSpeed);
     s32 ret = 0;
     switch (mode) {
     case 2: {
-        Sub117C4 *sub = &self->f40;
+        Sub117C4 *sub = &obj->f40;
         if (sub->f60 == 1 || sub->f60 == 2) {
             ret = func_0001FEC4(sub, 0);
         }
         if (ret == 0 && curMode != 0) {
-            self->f76C->v1C(0, 1);
+            obj->f76C->v1C(0, 1);
         }
         break;
     }
     case -3: {
-        Sub117C4 *sub = &self->f40;
+        Sub117C4 *sub = &obj->f40;
         if (sub->f60 == 1 || sub->f60 == 2) {
             ret = func_0001FEC4(sub, 1);
-            self->f7B8 = 2;
+            obj->f7B8 = 2;
         }
         if (ret == 0) {
             if ((u32)(speed - 1) < 3) {
-                self->f76C->v1C(3, tbl.w[speed]);
+                obj->f76C->v1C(3, tbl.w[speed]);
             } else {
                 ret = 1;
             }
@@ -10708,38 +10607,38 @@ extern "C" s32 func_000117C4(s32 self_, s32 mode, s32 speed) {
         break;
     }
     case 0: {
-        Sub117C4 *sub = &self->f40;
+        Sub117C4 *sub = &obj->f40;
         if (sub->f60 < 3) {
             ret = func_0001FCD4((s32) sub);
         }
         if (ret == 0 && curMode != 0) {
-            self->f76C->v1C(0, 1);
+            obj->f76C->v1C(0, 1);
         }
         break;
     }
     case 1: {
-        Sub117C4 *sub = &self->f40;
+        Sub117C4 *sub = &obj->f40;
         if (sub->f60 < 3) {
             ret = func_0001FE14((s32) sub);
         }
         if (ret == 0 && curMode != 0) {
-            self->f76C->v1C(0, 1);
+            obj->f76C->v1C(0, 1);
         }
         break;
     }
     case 3: {
-        Sub117C4 *sub = &self->f40;
+        Sub117C4 *sub = &obj->f40;
         if (sub->f60 == 1 || sub->f60 == 2) {
             ret = func_0001FEC4(sub, 0);
             if (ret == 0) {
-                self->f7B8 = 2;
+                obj->f7B8 = 2;
             }
         }
         if (ret == 0) {
             if ((u32)(speed - 1) >= 3) {
                 ret = 1;
             } else {
-                self->f76C->v1C(2, tbl.w[speed]);
+                obj->f76C->v1C(2, tbl.w[speed]);
             }
         }
         break;
@@ -10749,7 +10648,7 @@ extern "C" s32 func_000117C4(s32 self_, s32 mode, s32 speed) {
         break;
     }
     if (ret == 0) {
-        self->f7B8 = mode;
+        obj->f7B8 = mode;
     }
     return ret;
 }

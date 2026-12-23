@@ -156,9 +156,7 @@ Class_000250F0::Class_000250F0(s32 arg1, bool arg2, bool arg3) {
 Class_000250F0::~Class_000250F0() {
 }
 
-s32 func_00008974(s32 a0, s32 a1, s32 a2) {
-    u8 *arg0 = (u8 *)a0;
-    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
         paf::PhEvent ev;
@@ -788,8 +786,7 @@ struct SaveDirEntry {
     char name[0x34];
 };
 
-s32 func_00009B10(s32 a, s32 b, const char *name) {
-    SaveDirEntry *arr = (SaveDirEntry *)a;
+s32 func_00009B10(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
         if (sce_paf_private_strcmp(arr[i].name, name) == 0) {
