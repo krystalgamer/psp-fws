@@ -573,9 +573,160 @@ s32 func_00000A5C(SceKernelBootParam *info) {
 INCLUDE_ASM("nonmatchings/init", func_00000A5C);
 #endif
 
+#if FW_VERSION == 100
+extern char D_0000264C[];
+extern char D_000024F8[0x100];
+extern u32 D_000024B4;
+extern u32 D_000025F8;
+SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
+void *sceKernelGetBlockHeadAddr(SceUID id);
+s32 sceKernelCheckPspConfig(void *buf, s32 size);
+
+s32 func_00000C18(SceKernelBootParam *bootInfo) {
+    u32 argVal;
+    s32 blockId;
+    char *buf;
+    char *p;
+    char *end;
+    s32 len;
+    s32 skip = 0;
+
+    blockId = sceKernelAllocPartitionMemory(1, "SceInitUserConfigArea", 1, 0x2000, NULL);
+    if (blockId < 0) {
+        goto alloc_failed;
+    }
+    buf = (char *)sceKernelGetBlockHeadAddr(blockId);
+    len = func_00000488(D_0000264C, (u8 *)buf, 0x1F00);
+    len = sceKernelCheckPspConfig(buf, len);
+    end = buf + len;
+    p = buf;
+    while (p < end) {
+        while (p < end && *p >= 0x20) {
+            p++;
+        }
+        while (p < end && *p < 0x20) {
+            p++;
+        }
+    }
+    p = buf;
+    while (p < end) {
+        if (*p == '@') {
+            p++;
+            goto next_line;
+        }
+        if (*p == '!') {
+            p++;
+            goto next_line;
+        }
+        if (*p == '#') {
+            goto next_line;
+        }
+        {
+            s32 type = 0;
+            s32 flag = 0;
+            s32 unload = 0;
+            s32 dollar = 0;
+
+            dollar = 0;
+            while (1) {
+                switch (*p) {
+                case '%':
+                    type++;
+                    p++;
+                    continue;
+                case '$':
+                    dollar++;
+                    p++;
+                    continue;
+                case '+':
+                    flag++;
+                    p++;
+                    continue;
+                case '-':
+                    unload = 1;
+                    p++;
+                    continue;
+                default:
+                    goto end_prefix;
+                }
+            }
+        end_prefix:
+            switch (flag) {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            case 3:
+                skip = 1;
+                break;
+            case 4:
+                skip = 0;
+                break;
+            case 5:
+            default:
+                goto done;
+            }
+            if (skip == 0 && flag < 3) {
+                s32 doLoad = 0;
+                switch (bootInfo->bootMode) {
+                case 0:
+                    if (dollar != 2)
+                        doLoad = 1;
+                    break;
+                case 1:
+                    if (dollar != 2)
+                        doLoad = 1;
+                    break;
+                case 2:
+                    if (dollar != 1)
+                        doLoad = 1;
+                    break;
+                default:
+                    doLoad = 1;
+                    break;
+                }
+                if (doLoad == 1) {
+                    p += func_00000358(D_000024F8, p, 0x100);
+                    D_000024B4 = 0;
+                    if (func_00000260(p, &argVal) > 0) {
+                        D_000024B4 = 4;
+                        D_000025F8 = argVal;
+                    }
+                    if (D_000024F8[0] != 0) {
+                        s32 res = func_00000720((s32 *)bootInfo, D_000024F8, type, flag, unload, D_000024B4, &D_000025F8);
+                        if (res < 0) {
+                            Kprintf("init.c:%s:load_start failed, [%s] res=0x%x, continue\n", "InitConfig", D_000024F8, res);
+                        }
+                    }
+                    if (type == 2) {
+                        goto done;
+                    }
+                }
+            }
+        }
+    next_line:
+        while (p < end && *p >= 0x20) {
+            p++;
+        }
+        while (p < end && *p < 0x20) {
+            p++;
+        }
+    }
+done:
+    if (blockId > 0) {
+        sceKernelFreePartitionMemory(blockId);
+    }
+    return 0;
+
+alloc_failed:
+    Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "InitConfig", blockId);
+    return blockId;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_00000C18);
 
 INCLUDE_RODATA("nonmatchings/init", D_00002248_v100);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -586,13 +737,8 @@ INCLUDE_RODATA("nonmatchings/init", D_0000226C);
 INCLUDE_RODATA("nonmatchings/init", D_00002260);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/init", D_00002280);
-#endif
-
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-extern char D_00002248_v100[];
 SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelQueryBlockSize(void *addr);
@@ -618,7 +764,7 @@ void func_00001008(SceKernelBootParam *info) {
                     prot->partId = id;
                     prot->attr |= 0x10000;
                 } else {
-                    Kprintf(D_00002248_v100, "ProtectHandling", id);
+                    Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
                 }
             }
             if (i == (u32)info->modProtId) {
@@ -640,7 +786,7 @@ void func_00001008(SceKernelBootParam *info) {
                     addr->unk14 = 0;
                     sceKernelRegisterChunk(0, id);
                 } else {
-                    Kprintf(D_00002248_v100, "ProtectHandling", id);
+                    Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
                 }
             }
             break;
@@ -654,7 +800,7 @@ void func_00001008(SceKernelBootParam *info) {
                     prot->partId = id;
                     prot->attr |= 0x10000;
                 } else {
-                    Kprintf(D_00002248_v100, "ProtectHandling", id);
+                    Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
                 }
             }
             break;
