@@ -640,7 +640,7 @@ void func_00000C0C(void) {
 #if FW_VERSION == 100
 // symbol: func_00000C58
 
-void func_00000C58(MsgDialogPlugin *self) {
+void MsgDialogPlugin::Show() {
     char buf[0x100];
     Str_00000E88 str;
     u8 unk110[0x10]; /* an unidentified 16-byte local */
@@ -656,7 +656,7 @@ void func_00000C58(MsgDialogPlugin *self) {
         }
         func_00000B68((s32) &str, scePaf_BB3CBD19(D_00001A5C, buf, -1));
         sceVshCommonUtil_7EEFA381(&str, D_00001310->errorValue);
-        sceVshCommonGui_1A6F3382(self->unk1D0, &str, 2, func_00000ADC, 1, 0, self);
+        sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 1, 0, this);
         vsh::ShowButtonNavigation_Back(1);
         break;
     case 1:
@@ -666,7 +666,7 @@ void func_00000C58(MsgDialogPlugin *self) {
             break;
         }
         func_00000B68((s32) &str, (s32) wbuf);
-        sceVshCommonGui_1A6F3382(self->unk1D0, &str, 2, func_00000ADC, 1, 0, self);
+        sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 1, 0, this);
         vsh::ShowButtonNavigation_Back(1);
         break;
     default:
