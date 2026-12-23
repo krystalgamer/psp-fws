@@ -105,7 +105,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011848);
 // symbol: func_000118C0
 
 s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
-    return func_00011910(a, b, c, q, 0, cb, x, f);
+    return func_00011910((const char *)a, b, c, q, 0, cb, (void *)x, f);
 }
 
 struct Rect11910 {
@@ -144,10 +144,8 @@ extern s32 D_0002554C;
 extern s32 D_00025558;
 }
 
-extern "C" s32 func_00011910(s32 path_, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, s32 cbArg_, bool a7) {
-    const char *path = (const char *) path_;
+extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, void *cbArg, bool a7) {
     void (*cb)(s32, paf::Image *, void *) = (void (*)(s32, paf::Image *, void *)) cb_;
-    void *cbArg = (void *) cbArg_;
 
     Key11910 *key = new Key11910();
     key->path = new char[sce_paf_private_strlen((s32) path) + 1];
@@ -233,7 +231,7 @@ extern "C" s32 func_00027600(s32 o_, s32 w, s32 h, bool a3, void *cb, void *x_, 
     }
     }
     paf::ImageExtent res = func_00012168(sz, dst, false);
-    return func_00011910((s32)o->Entry()->GetName().buf, res.w, res.h, ZeroQuad2(), a3, cb, (s32)x_, f);
+    return func_00011910(o->Entry()->GetName().buf, res.w, res.h, ZeroQuad2(), a3, cb, x_, f);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00027600);

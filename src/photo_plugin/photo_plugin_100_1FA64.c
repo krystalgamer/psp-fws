@@ -32,8 +32,7 @@ Class_000250D0::~Class_000250D0() {
     }
 }
 
-extern "C" void func_0001FD28(PhLoadState *self_) {
-    Class_000250D0 *self = (Class_000250D0 *) self_;
+extern "C" void func_0001FD28(Class_000250D0 *self) {
     void *fp = sce_paf_private_fopen(self->GetName().buf, "rb");
     if (fp != NULL) {
         u8 hdr[2];

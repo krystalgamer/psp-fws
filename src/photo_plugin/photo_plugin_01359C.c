@@ -663,10 +663,9 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
     this->unk19 = 0;
     this->unk1C = 0;
     this->unk20 = 0;
-    PhEntryNode *g = (PhEntryNode *)D_000248E8;
-    if (g->state != 4) {
-        if (g->state != 2) {
-            g->v24();
+    if (((PhEntryNode *)D_000248E8)->state != 4) {
+        if (((PhEntryNode *)D_000248E8)->state != 2) {
+            ((PhEntryNode *)D_000248E8)->v24();
         }
         ((PhEntryNode *)D_000248E8)->v28();
     }
@@ -772,7 +771,6 @@ s32 func_00022604(s32 s_, void *item_) {
 // symbol: func_00022734
 extern const char D_00030DE8[];
 void func_00022734(PhListModel *s, s32 item) {
-    PhotoObj *obj = (PhotoObj *)s;
     paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget(D_00030C74);
 
     if (w != NULL) {
@@ -785,7 +783,7 @@ void func_00022734(PhListModel *s, s32 item) {
         func_00027044(D_000248C0);
         D_000248C0 = 0;
     }
-    if (obj->unk1C > 0) {
+    if (s->unk1C > 0) {
         D_00031B30->PageClose(D_00030C94);
         D_00031B30->PageClose(D_00030CAC);
         for (u32 i = 0; i < s->items.Size(); i++) {
@@ -798,11 +796,11 @@ void func_00022734(PhListModel *s, s32 item) {
             }
         }
         func_00022EB8(s, 0);
-        obj->unk1C = 0;
+        s->unk1C = 0;
     }
     if (D_00031B40 != NULL) {
         func_000183B8(D_00031B40, D_00030DE8, 0, 1, 0);
-        PhItem *cur = (PhItem *)(void *)((PhotoObj *)D_00031B40)->unk04;
+        PhItem *cur = (PhItem *)(void *)D_00031B40->unk4;
         if (cur->IsBusy() == 2) {
             item = (s32) s->items.At(func_00022F88((PhListModel *) s, (s32) cur) + 1);
         }
@@ -1427,10 +1425,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024298);
 #endif
 
 void func_00024760(void) {
-    void *p = (void *)D_00031DE0;
+    s32 p = D_00031DE0;
 
-    if (p != NULL) {
-        func_00013BA8((s32)p);
+    if (__builtin_expect(p != 0, 1)) {
+        func_00013BA8(p);
     }
 }
 
@@ -1442,10 +1440,10 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     if ((code >> 8) & 0x80) return;
     switch (code & 0xFF) {
     case 0x1A: {
-        void *p = (void *)D_00031DE0;
-        if (p != 0) {
-            if (func_000120D0((s32)p) == 0) {
-                func_00021004((s32)p);
+        s32 p = D_00031DE0;
+        if (__builtin_expect(p != 0, 1)) {
+            if (func_000120D0(p) == 0) {
+                func_00021004(p);
             }
         }
         break;
@@ -1458,38 +1456,38 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
         break;
     case 0x1D:
         if (D_00031DE0 != 0) {
-            func_000214B8((s32)D_00031DE0);
+            func_000214B8(D_00031DE0);
         }
         break;
     case 7:
     case 0x50: {
-        void *p = (void *)D_00031DE0;
-        if (p != 0) {
+        s32 p = D_00031DE0;
+        if (__builtin_expect(p != 0, 1)) {
             paf::View *v = paf::View::Find(D_00023A38);
             if (v != 0) {
                 v->PlaySound(D_00023A48);
             }
-            if (func_000120D0((s32)p) == 0) {
-                func_00021004((s32)p);
+            if (func_000120D0(p) == 0) {
+                func_00021004(p);
             } else {
-                func_0001202C((s32)p, 1);
+                func_0001202C(p, 1);
             }
         }
         break;
     }
     case 0x1E:
     case 0x53: {
-        void *p = (void *)D_00031DE0;
-        if (p != 0) {
-            func_00021390((s32)p, -1);
+        s32 p = D_00031DE0;
+        if (__builtin_expect(p != 0, 1)) {
+            func_00021390(p, -1);
         }
         break;
     }
     case 0x1F:
     case 0x52: {
-        void *p = (void *)D_00031DE0;
-        if (p != 0) {
-            func_00021390((s32)p, 1);
+        s32 p = D_00031DE0;
+        if (__builtin_expect(p != 0, 1)) {
+            func_00021390(p, 1);
         }
         break;
     }

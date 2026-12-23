@@ -26,7 +26,7 @@ void func_00015390(void) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_0001B7B4((s32) D_00031B40);
+            func_0001B7B4(D_00031B40);
         }
     } else {
         func_0000B8A4();
@@ -41,7 +41,7 @@ void func_00015390(void) {
         if (D_00031B40 == NULL) {
 
         } else {
-            func_0001B7B4((s32) D_00031B40);
+            func_0001B7B4(D_00031B40);
         }
     } else {
         func_0000B8A4();

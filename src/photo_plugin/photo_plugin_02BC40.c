@@ -616,7 +616,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738);
 void func_00004460(PhJobOwner *o) {
     u32 i;
 
-    func_0001ACB0(o);
+    func_0001ACB0((PhotoObj *)o);
     for (i = 0; i < o->jobs.Size(); i++) {
         Job_Cancel2(0, o->jobs.Word(i));
     }
@@ -702,9 +702,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AC08);
 #endif
 
 #if FW_VERSION == 103
-void func_0001ACB0(void *obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
-    s32 n = obj_2->unk3C;
+void func_0001ACB0(PhotoObj *obj) {
+    s32 n = obj->unk3C;
 
     if (n != 0) {
         s32 c = ((PhotoObj *)n)->unk08;
@@ -714,7 +713,7 @@ void func_0001ACB0(void *obj) {
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        obj_2->unk3C = 0;
+        obj->unk3C = 0;
     }
 }
 #endif
@@ -2285,12 +2284,11 @@ void func_00018B64(PhotoObj *obj_2) {
             n->cb(obj_2->unk24, n->arg);
         }
     }
-    func_0001ACB0((void *) obj_2);
+    func_0001ACB0(obj_2);
 }
 
-void func_0001ACB0(void *obj) {
-    PhotoObj *obj_2 = (PhotoObj *)obj;
-    s32 n = obj_2->unk3C;
+void func_0001ACB0(PhotoObj *obj) {
+    s32 n = obj->unk3C;
 
     if (n != 0) {
         s32 c = ((PhotoObj *)n)->unk08;
@@ -2300,7 +2298,7 @@ void func_0001ACB0(void *obj) {
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        obj_2->unk3C = 0;
+        obj->unk3C = 0;
     }
 }
 

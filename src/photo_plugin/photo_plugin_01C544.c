@@ -457,14 +457,14 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 
 // symbol: func_0001D924
 u16 PhOrientItem2::GetOrient2() {
-    PhLoadState *s = info->state;
+    Class_000250D0 *s = info->state;
 
     if (s != 0) {
-        if (__builtin_expect(s->map == 0, 0)) {
+        if (__builtin_expect(s->map0 == 0, 0)) {
             func_0001FD28(s);
         }
-        if (__builtin_expect(s->map != 0, 1)) {
-            PhMapVal *v = PhMapGetI(s->map, 0x112);
+        if (__builtin_expect(s->map0 != 0, 1)) {
+            PhMapVal *v = PhMapGetI(s->map0, 0x112);
             if (v != 0) {
                 return func_0002CA9C((Unk_func_0002CA9C_0 *) v);
             }
@@ -569,14 +569,14 @@ VStrN func_0001F6A8(PhNamed *o) {
 /* -1: no loader, already loaded or failed; 1: the load ran now */
 extern "C" s32 func_0001DDE8(PhOrientItem2 *o);
 s32 func_0001DDE8(PhOrientItem2 *o) {
-    PhLoadState *l = o->info->state;
+    Class_000250D0 *l = o->info->state;
 
     if (l == NULL) {
         return -1;
     }
-    if (__builtin_expect(l->map == NULL && l->unk18 == 0, 0)) {
+    if (__builtin_expect(l->map0 == NULL && l->map1 == 0, 0)) {
         func_0001FD28(l);
-        if (l->map != NULL || l->unk18 != 0) {
+        if (l->map0 != NULL || l->map1 != 0) {
             return 1;
         }
     }
