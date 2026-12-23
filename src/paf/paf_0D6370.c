@@ -762,16 +762,21 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4P
 #if FW_VERSION == 100
 struct ObjD82A0;
 extern "C" vec4 *func_000D82A0(vec4 *, ObjD82A0 *, ObjD82A0 *);
-struct Wdg_D8138 { void Method(s32 *v_, s32 ref_); };
-void Wdg_D8138::Method(s32 *v_, s32 ref_) {
+struct Wdg_D8138 {
+    u8 pad0[0x1CC];
+    void *f1CC;
+    u8 pad1D0[0x70];
+    vec4 f240;
+    void Method(s32 *v_, void *ref);
+};
+void Wdg_D8138::Method(s32 *v_, void *ref) {
     const vec4 &v = *(const vec4 *)v_;
-    void *ref = (void *)ref_;
     if (ref != 0) {
-        *(vec4 *)((u8 *)((s32 *)this) + 0x240) = ((vec4 (*)(void *, void *, const vec4 &))func_000D82A0)(ref, *(void **)((u8 *)((s32 *)this) + 0x1CC), v);
+        this->f240 = ((vec4 (*)(void *, void *, const vec4 &))func_000D82A0)(ref, this->f1CC, v);
     } else {
-        *(vec4 *)((u8 *)((s32 *)this) + 0x240) = ((vec4 (*)(const vec4 &))func_0011B410)(v);
+        this->f240 = ((vec4 (*)(const vec4 &))func_0011B410)(v);
     }
-    func_000D89B0((s32)((s32 *)this), 1);
+    func_000D89B0((s32)this, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8138);

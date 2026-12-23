@@ -18,14 +18,15 @@ INCLUDE_RODATA("nonmatchings/paf_02D288", D_001702B8);
 struct PSJSNativeObj {
     u8 pad0[0x1C];
     s32 (*fn)(const PSJSContext &, s32, s32, s32, s32, PSJSValue &);
+    s32 Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret);
 };
-extern "C" s32 func_0002D478(PSJSNativeObj *self, const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret) {
-    if (self->fn != NULL) {
+s32 PSJSNativeObj::Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret) {
+    if (this->fn != NULL) {
         u8 *impl = *(u8 *const *)&ctx;
         s32 depth = *(s32 *)(impl + 0xA4) + 1;
         *(s32 *)(impl + 0xA4) = depth;
         if (depth <= 0x80) {
-            s32 r = self->fn(ctx, a2, a3, a4, a5, ret);
+            s32 r = this->fn(ctx, a2, a3, a4, a5, ret);
             --(*(s32 *)(*(u8 *const *)&ctx + 0xA4));
             return r;
         }

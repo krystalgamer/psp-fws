@@ -188,9 +188,8 @@ static inline Iter6C erase6C(Arr6C *a, Iter6C it) {
 }
 
 struct Mgr32CF8 {
-    u8 buf[0x410];
-    Mgr32CF8(const char *p) { func_0001B518((MusicMainObj *)(this), (s32)p); }
-    ~Mgr32CF8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
+    Class_0005CFA0 path;
+    Mgr32CF8(const char *p) : path((s32)p) {}
 };
 
 s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
@@ -824,9 +823,9 @@ extern "C" s32 func_00033988(void *, void *);
 extern "C" s32 func_00033AA8(void *, Arr33AA8 *, s32 *);
 struct Alloc_347F0 { ~Alloc_347F0() {} };
 struct Arr_347F0 {
-    s32 w0, w4, w8, wC;
+    Arr_00013558 arr;
+    s32 wC;
     Arr_347F0(const Alloc_347F0 &a = Alloc_347F0()) { ((void (*)(void *, const void *)) func_00013548)(this, &a); }
-    ~Arr_347F0() { ((Arr_00013558 *)this)->~Arr_00013558(); }
 };
 extern "C" s32 func_000347F0(void *a0) {
     Arr_347F0 arr0;
@@ -836,7 +835,7 @@ extern "C" s32 func_000347F0(void *a0) {
     }
     Arr_347F0 arr1;
     s32 cnt = 0;
-    if (func_00033AA8(a0, (Arr33AA8 *)&arr1, &cnt) == 0 && cnt == arr0.w4) {
+    if (func_00033AA8(a0, (Arr33AA8 *)&arr1, &cnt) == 0 && cnt == arr0.arr.count) {
         return 0;
     }
     return 1;
@@ -868,25 +867,19 @@ struct Alloc348C8 {
 };
 
 struct Arr348C8 {
-    s32 *data;
-    u32 count;
-    u32 cap;
+    Arr_00013558 arr;
     u32 pad;
     Arr348C8(const Alloc348C8 &a = Alloc348C8()) {
         ((void (*)(void *, const Alloc348C8 *))func_00013548)(this, &a);
     }
-    ~Arr348C8() {
-        ((Arr_00013558 *)this)->~Arr_00013558();
-    }
-    u32 size() const { return count; }
-    s32 operator[](u32 i) const { return *(const s32 *)((const u8 *)data + (i << 2)); }
+    u32 size() const { return arr.count; }
+    s32 operator[](u32 i) const { return *(const s32 *)((const u8 *)arr.data + (i << 2)); }
     void push_back(const s32 &v) { ((void (*)(void *, const s32 *))func_00013598)(this, &v); }
 };
 
 struct PathObj348C8 {
-    u8 buf[0x410];
-    PathObj348C8(const char *a0) { func_0001B518((MusicMainObj *)(this), (s32)a0); }
-    ~PathObj348C8() { ((Class_0005CFA0 *)this)->Class_0005CFA0::~Class_0005CFA0(); }
+    Class_0005CFA0 path;
+    PathObj348C8(const char *a0) : path((s32)a0) {}
     const char *get(const char *s) { return func_0001B66C(this, s); }
 };
 

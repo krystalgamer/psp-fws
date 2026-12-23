@@ -2245,15 +2245,15 @@ void func_0000241C(void) {
 }
 
 #if FW_VERSION == 100
-void func_00001CE0(void *arg0, void *arg1) {
+void func_00001CE0(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     s32 temp_v0;
 
-    ((struct PafRbTree *) arg0)->root = 0;
-    temp_v0 = ((struct PafRbTree *) arg1)->root;
-    ((struct PafRbTree *) arg0)->count = 0;
+    arg0->root = 0;
+    temp_v0 = arg1->root;
+    arg0->count = 0;
     if (temp_v0 != 0) {
-        ((struct PafRbTree *) arg0)->root = func_000023F0((s32) arg0, 0, temp_v0);
-        ((struct PafRbTree *) arg0)->count = ((struct PafRbTree *) arg1)->count;
+        arg0->root = func_000023F0((s32) arg0, 0, temp_v0);
+        arg0->count = arg1->count;
     }
 }
 
@@ -2630,15 +2630,15 @@ PafRbNode *func_00002678(PafRbNode **root) {
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00002500);
 
-void func_000025CC(void *arg0, void *arg1) {
+void func_000025CC(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     s32 temp_v0;
 
-    ((struct PafRbTree *) arg0)->root = 0;
-    temp_v0 = ((struct PafRbTree *) arg1)->root;
-    ((struct PafRbTree *) arg0)->count = 0;
+    arg0->root = 0;
+    temp_v0 = arg1->root;
+    arg0->count = 0;
     if (temp_v0 != 0) {
-        ((struct PafRbTree *) arg0)->root = func_000026BC((s32) arg0, 0, temp_v0);
-        ((struct PafRbTree *) arg0)->count = ((struct PafRbTree *) arg1)->count;
+        arg0->root = func_000026BC((s32) arg0, 0, temp_v0);
+        arg0->count = arg1->count;
     }
 }
 
@@ -2939,7 +2939,7 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
     ((void (*)(void *, const Alloc2990<long> &))func_0000A7EC)(&f1A4, Alloc2990<long>());
     poolMem = NULL;
     pool = NULL;
-    func_00001CE0(&f1B8, (void *)&arg->f40);
+    func_00001CE0((struct PafRbTree *)&f1B8, (struct PafRbTree *)&arg->f40);
     f1C4 = arg->f4C;
     f1E0 = arg->f30;
     f1C8 = NULL;
@@ -5732,11 +5732,11 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002464);
 #endif
 
 void func_0000A708(void *arg0, PafLess arg1) {
-    func_0000AE20(arg0);
+    func_0000AE20((struct PafRbTree *)arg0);
 }
 
 void func_0000A724(void *arg0) {
-    func_0000AE78(arg0);
+    func_0000AE78((struct PafRbTree *)arg0);
 }
 
 void func_0000A740(void) {
@@ -5744,7 +5744,7 @@ void func_0000A740(void) {
 }
 
 void func_0000A75C(void *arg0) {
-    func_0000AEFC(arg0);
+    func_0000AEFC((struct PafRbTree *)arg0);
 }
 
 void func_0000A778(void) {
@@ -5752,7 +5752,7 @@ void func_0000A778(void) {
 }
 
 void func_0000A794(void *arg0) {
-    func_0000AF80(arg0);
+    func_0000AF80((struct PafRbTree *)arg0);
 }
 
 void func_0000A7B0(void) {
@@ -5765,7 +5765,7 @@ void func_0000A7CC(s32 *arg0, s32 arg1) {
 }
 
 void func_0000A7EC(void *arg0) {
-    func_0000B024(arg0);
+    func_0000B024((struct PafRbTree *)arg0);
 }
 
 #if FW_VERSION < 282
@@ -6142,18 +6142,18 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 #endif
 
 #if FW_VERSION == 100
-void func_0000AE20(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0000AE20(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AE20);
 #endif
 
 #if FW_VERSION == 100
-void func_0000AE78(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0000AE78(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AE78);
@@ -6168,9 +6168,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AED0);
 #endif
 
 #if FW_VERSION == 100
-void func_0000AEFC(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0000AEFC(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AEFC);
@@ -6185,9 +6185,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AF54);
 #endif
 
 #if FW_VERSION == 100
-void func_0000AF80(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0000AF80(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AF80);
@@ -6213,9 +6213,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B004);
 #endif
 
 #if FW_VERSION == 100
-void func_0000B024(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0000B024(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B024);
@@ -7043,37 +7043,37 @@ void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0000E2E8(void *arg0) {
+void func_0000E2E8(struct PafAnimTimer *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    if (((struct PafAnimTimer *) arg0)->paused == 0) {
-        temp_v1 = ((struct PafAnimTimer *) arg0)->count;
-        ((struct PafAnimTimer *) arg0)->paused = 1U;
-        ((struct PafAnimTimer *) arg0)->saved = temp_v1;
+    if (arg0->paused == 0) {
+        temp_v1 = arg0->count;
+        arg0->paused = 1U;
+        arg0->saved = temp_v1;
         if (temp_v1 > 0) {
             do {
                 InputDevice_PspPad_Unlock();
-                temp_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
-                ((struct PafAnimTimer *) arg0)->count = temp_v0;
+                temp_v0 = arg0->count - 1;
+                arg0->count = temp_v0;
             } while (temp_v0 > 0);
         }
     }
 }
 
-void func_0000E33C(void *arg0) {
+void func_0000E33C(struct PafAnimTimer *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if (((struct PafAnimTimer *) arg0)->paused != 0) {
-        temp_v0 = ((struct PafAnimTimer *) arg0)->saved;
-        ((struct PafAnimTimer *) arg0)->paused = 0U;
-        ((struct PafAnimTimer *) arg0)->count = temp_v0;
+    if (arg0->paused != 0) {
+        temp_v0 = arg0->saved;
+        arg0->paused = 0U;
+        arg0->count = temp_v0;
         if (temp_v0 > 0) {
             do {
                 InputDevice_PspPad_Lock();
-                temp_v0_2 = ((struct PafAnimTimer *) arg0)->saved - 1;
-                ((struct PafAnimTimer *) arg0)->saved = temp_v0_2;
+                temp_v0_2 = arg0->saved - 1;
+                arg0->saved = temp_v0_2;
             } while (temp_v0_2 > 0);
         }
     }

@@ -1880,76 +1880,105 @@ s32 func_00095FCC(void) {
 struct X95FD4Ev { u16 type; u16 s; s32 a; s32 b; };
 extern "C" s32 func_0009621C(s32 *, s32 *);
 
-extern "C" s32 func_00095FD4(u8 *self) {
+struct EvQueue_95FD4 {
+    u8 pad0[0xD0];
+    void (*cbD0)(s32, s32);
+    u8 padD4[0x2C];
+    s32 queue100;
+    u8 pad104[0xC3C];
+    void (*cbD40)(EvQueue_95FD4 *);
+    void (*cbD44)(EvQueue_95FD4 *);
+    void (*cbD48)(EvQueue_95FD4 *);
+    void (*cbD4C)(EvQueue_95FD4 *, u32);
+    void (*cbD50)(EvQueue_95FD4 *, s32);
+    void (*cbD54)(EvQueue_95FD4 *);
+    void (*cbD58)(EvQueue_95FD4 *);
+    void (*cbD5C)(EvQueue_95FD4 *);
+    u8 padD60[4];
+    void (*cbD64)(EvQueue_95FD4 *);
+    void (*cbD68)(EvQueue_95FD4 *);
+    void (*cbD6C)(EvQueue_95FD4 *);
+    void (*cbD70)(EvQueue_95FD4 *);
+    void (*cbD74)(EvQueue_95FD4 *);
+    void (*cbD78)(EvQueue_95FD4 *);
+    void (*cbD7C)(EvQueue_95FD4 *);
+    void (*cbD80)(EvQueue_95FD4 *);
+    u8 padD84[0x10];
+    void (*cbD94)(EvQueue_95FD4 *);
+    void (*cbD98)(EvQueue_95FD4 *);
+    s32 Process();
+};
+
+s32 EvQueue_95FD4::Process() {
     s32 i, r;
     X95FD4Ev raw, ev;
     for (i = 0; i < 100; i++) {
-        r = func_0009621C((s32 *)(self + 0x100), (s32 *)&raw);
+        r = func_0009621C(&this->queue100, (s32 *)&raw);
         if (r != 0) break;
         ev = raw;
         switch (ev.type) {
         case 0:
             break;
         case 1:
-            (*(void (**)(u8 *))(self + 0xD40))(self);
+            this->cbD40(this);
             break;
         case 2:
-            (*(void (**)(u8 *))(self + 0xD44))(self);
+            this->cbD44(this);
             break;
         case 3:
-            (*(void (**)(u8 *, u32))(self + 0xD4C))(self, ev.s);
+            this->cbD4C(this, ev.s);
             break;
         case 4:
-            (*(void (**)(u8 *, s32))(self + 0xD50))(self, ev.b);
-            (*(void (**)(u8 *, s32))(self + 0xD0))(0, ev.b);
+            this->cbD50(this, ev.b);
+            this->cbD0(0, ev.b);
             ev.b = 0;
             break;
         case 5:
-            (*(void (**)(u8 *))(self + 0xD54))(self);
+            this->cbD54(this);
             break;
         case 6:
-            (*(void (**)(u8 *))(self + 0xD58))(self);
+            this->cbD58(this);
             break;
         case 7:
             break;
         case 8:
-            (*(void (**)(u8 *))(self + 0xD64))(self);
+            this->cbD64(this);
             break;
         case 9:
-            (*(void (**)(u8 *))(self + 0xD68))(self);
+            this->cbD68(this);
             break;
         case 10:
-            (*(void (**)(u8 *))(self + 0xD94))(self);
+            this->cbD94(this);
             break;
         case 11:
-            (*(void (**)(u8 *))(self + 0xD98))(self);
+            this->cbD98(this);
             break;
         case 12:
-            (*(void (**)(u8 *))(self + 0xD6C))(self);
+            this->cbD6C(this);
             break;
         case 13:
-            (*(void (**)(u8 *))(self + 0xD70))(self);
+            this->cbD70(this);
             break;
         case 14:
-            (*(void (**)(u8 *))(self + 0xD5C))(self);
+            this->cbD5C(this);
             break;
         case 15:
             break;
         case 16:
-            (*(void (**)(u8 *))(self + 0xD7C))(self);
+            this->cbD7C(this);
             break;
         case 17:
-            (*(void (**)(u8 *))(self + 0xD80))(self);
+            this->cbD80(this);
             break;
         case 18:
-            (*(void (**)(u8 *))(self + 0xD74))(self);
+            this->cbD74(this);
             break;
         case 19:
-            (*(void (**)(u8 *))(self + 0xD78))(self);
+            this->cbD78(this);
             break;
         }
     }
-    (*(void (**)(u8 *))(self + 0xD48))(self);
+    this->cbD48(this);
     return r;
 }
 #else

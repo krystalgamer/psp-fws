@@ -95,24 +95,22 @@ struct VAlloc4105C {
 };
 
 struct Str4105C {
-    char *buf;
-    s32 len;
-    Str4105C(const VAlloc4105C & = VAlloc4105C()) : buf(&PRX_ZERO), len(0) {}
-    Str4105C(const Str4105C &o) : buf(&PRX_ZERO), len(0) {
-        *(VStr *)this = *(const VStr *)&o;
-    }
-    ~Str4105C() {
-        ((Str_000069E4 *)this)->~Str_000069E4();
+    Str_000069E4 s;
+    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
+    Str4105C(const Str4105C &o) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
     }
     Str4105C &operator=(const Str4105C &o) {
-        *(VStr *)this = *(const VStr *)&o;
+        (VStr &)s = (const VStr &)o.s;
         return *this;
     }
-    Str4105C &Append(const char *s) {
-        return *(Str4105C *)&((VStr *)this)->Append(s, sce_paf_private_strlen(s));
+    Str4105C &Append(const char *src) {
+        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
     }
-    Str4105C operator+(const char *s) const {
-        return Str4105C(*this).Append(s);
+    Str4105C operator+(const char *src) const {
+        return Str4105C(*this).Append(src);
     }
 };
 
@@ -169,7 +167,7 @@ extern "C" void func_0004105C(struct Obj4105C *obj) {
             sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d.MP4", obj->entriesAB8[i].dir2, obj->entriesAB8[i].ch1, obj->entriesAB8[i].file6);
             path = (Str4105C(obj->baseStr4) + "/") + D_0005315C;
             IoStat4105C st;
-            if (sceIoGetstat(path.buf, &st) == 0) {
+            if (sceIoGetstat(path.s.buf, &st) == 0) {
                 fileSize = st.size_lo;
                 func_000415B4((u8 *)obj, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
             }

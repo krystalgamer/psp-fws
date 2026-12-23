@@ -2550,10 +2550,18 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000069E4 {
+class VStr {
 public:
     char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+    VStr &Append(const char *s, s32 n);
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000069E4 : public VStr {
+public:
     ~Str_000069E4();
 };
 #endif
@@ -4676,19 +4684,6 @@ public:
     virtual ~Class_00063FA0();
     void Method_202D8(s32 a1, s32 a2);
     void Method_2031C(s32 a1, s32 a2);
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &Append(const char *s, s32 n);
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
 };
 #endif
 

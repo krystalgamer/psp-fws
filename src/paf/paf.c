@@ -12,10 +12,10 @@
 #include "paf_decls.h"
 #if FW_VERSION < 260
 extern "C" {
-void func_0000CA7C(void *);
-void func_0000CAD4(void *);
-void func_0000CB58(void *);
-void func_0000CBDC(void *);
+void func_0000CA7C(struct PafRbTree *);
+void func_0000CAD4(struct PafRbTree *);
+void func_0000CB58(struct PafRbTree *);
+void func_0000CBDC(struct PafRbTree *);
 void func_0000CC80(void *);
 void func_0001071C(void *);
 }
@@ -38,10 +38,10 @@ Pr_0000C8B8 func_0000C8B8(void *, void *);
 Pr_0000C9D4 func_0000C9D4(void *, void *);
 Pr_0000CB78 func_0000CB78(void *, void *);
 Pr_0000CC44 func_0000CC44(void *, void *);
-void func_0000CA7C(void *);
-void func_0000CAD4(void *);
-void func_0000CB58(void *);
-void func_0000CBDC(void *);
+void func_0000CA7C(struct PafRbTree *);
+void func_0000CAD4(struct PafRbTree *);
+void func_0000CB58(struct PafRbTree *);
+void func_0000CBDC(struct PafRbTree *);
 void func_0000CC60(s32 **);
 void func_0000CC80(void *);
 void func_0000CC88(s32 *);
@@ -325,7 +325,7 @@ inline Framework::Vec28::Vec28() {
 Framework::Framework(const InitParam &param)
     : surfBuf(0), surfPool(0), unk88(0), b8C(1), unk90(0) {
     *(void **)&D_001A4E1C = this;
-    func_0001039C((void *)&param.unk34);
+    func_0001039C((struct PafMemHooks *)&param.unk34);
     func_000B7A2C(param.unk0);
     func_0011C6C4(param.unk18, param.unk1C);
     s32 sz = param.unk8;
@@ -1351,15 +1351,15 @@ void func_00001FE4(void *arg0) {
 }
 
 #if FW_VERSION == 100
-void func_00001BE0(void *arg0, void *arg1) {
+void func_00001BE0(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     s32 temp_v0;
 
-    ((struct PafRbTree *) arg0)->root = 0;
-    temp_v0 = ((struct PafRbTree *) arg1)->root;
-    ((struct PafRbTree *) arg0)->count = 0;
+    arg0->root = 0;
+    temp_v0 = arg1->root;
+    arg0->count = 0;
     if (temp_v0 != 0) {
-        ((struct PafRbTree *) arg0)->root = func_000022F0((s32) arg0, 0, temp_v0);
-        ((struct PafRbTree *) arg0)->count = ((struct PafRbTree *) arg1)->count;
+        arg0->root = func_000022F0((s32) arg0, 0, temp_v0);
+        arg0->count = arg1->count;
     }
 }
 
@@ -1747,15 +1747,15 @@ INCLUDE_ASM("nonmatchings/paf", func_00002964);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-void func_000024CC(void *arg0, void *arg1) {
+void func_000024CC(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     s32 temp_v0;
 
-    ((struct PafRbTree *) arg0)->root = 0;
-    temp_v0 = ((struct PafRbTree *) arg1)->root;
-    ((struct PafRbTree *) arg0)->count = 0;
+    arg0->root = 0;
+    temp_v0 = arg1->root;
+    arg0->count = 0;
     if (temp_v0 != 0) {
-        ((struct PafRbTree *) arg0)->root = func_000025BC((s32) arg0, 0, temp_v0);
-        ((struct PafRbTree *) arg0)->count = ((struct PafRbTree *) arg1)->count;
+        arg0->root = func_000025BC((s32) arg0, 0, temp_v0);
+        arg0->count = arg1->count;
     }
 }
 #endif
@@ -5492,22 +5492,22 @@ INCLUDE_ASM("nonmatchings/paf", func_0000275C);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_0000CA7C(void *arg0);
+extern "C" void func_0000CA7C(struct PafRbTree *arg0);
 
-extern "C" void func_0000CA7C(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+extern "C" void func_0000CA7C(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CA7C);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_0000CAD4(void *arg0);
+extern "C" void func_0000CAD4(struct PafRbTree *arg0);
 
-extern "C" void func_0000CAD4(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+extern "C" void func_0000CAD4(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CAD4);
@@ -5521,11 +5521,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CB2C);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_0000CB58(void *arg0);
+extern "C" void func_0000CB58(struct PafRbTree *arg0);
 
-extern "C" void func_0000CB58(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+extern "C" void func_0000CB58(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CB58);
@@ -5539,11 +5539,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CBB0);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_0000CBDC(void *arg0);
+extern "C" void func_0000CBDC(struct PafRbTree *arg0);
 
-extern "C" void func_0000CBDC(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+extern "C" void func_0000CBDC(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CBDC);
@@ -6484,37 +6484,37 @@ void func_0000EB48(struct Unk_func_0000EB48_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0000E9CC(void *arg0) {
+void func_0000E9CC(struct PafAnimTimer *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    if (((struct PafAnimTimer *) arg0)->paused == 0) {
-        temp_v1 = ((struct PafAnimTimer *) arg0)->count;
-        ((struct PafAnimTimer *) arg0)->paused = 1U;
-        ((struct PafAnimTimer *) arg0)->saved = temp_v1;
+    if (arg0->paused == 0) {
+        temp_v1 = arg0->count;
+        arg0->paused = 1U;
+        arg0->saved = temp_v1;
         if (temp_v1 > 0) {
             do {
                 InputDevice_PspPad_Unlock();
-                temp_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
-                ((struct PafAnimTimer *) arg0)->count = temp_v0;
+                temp_v0 = arg0->count - 1;
+                arg0->count = temp_v0;
             } while (temp_v0 > 0);
         }
     }
 }
 
-void func_0000EA20(void *arg0) {
+void func_0000EA20(struct PafAnimTimer *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if (((struct PafAnimTimer *) arg0)->paused != 0) {
-        temp_v0 = ((struct PafAnimTimer *) arg0)->saved;
-        ((struct PafAnimTimer *) arg0)->paused = 0U;
-        ((struct PafAnimTimer *) arg0)->count = temp_v0;
+    if (arg0->paused != 0) {
+        temp_v0 = arg0->saved;
+        arg0->paused = 0U;
+        arg0->count = temp_v0;
         if (temp_v0 > 0) {
             do {
                 InputDevice_PspPad_Lock();
-                temp_v0_2 = ((struct PafAnimTimer *) arg0)->saved - 1;
-                ((struct PafAnimTimer *) arg0)->saved = temp_v0_2;
+                temp_v0_2 = arg0->saved - 1;
+                arg0->saved = temp_v0_2;
             } while (temp_v0_2 > 0);
         }
     }
@@ -6903,27 +6903,27 @@ s32 func_00010364(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0001039C(void *arg0) {
-    ((struct PafMemHooks *) &D_00138F34)->f[0] = ((struct PafMemHooks *) arg0)->f[0];
-    ((struct PafMemHooks *) &D_00138F34)->f[1] = ((struct PafMemHooks *) arg0)->f[1];
-    ((struct PafMemHooks *) &D_00138F34)->f[2] = ((struct PafMemHooks *) arg0)->f[2];
-    ((struct PafMemHooks *) &D_00138F34)->f[3] = ((struct PafMemHooks *) arg0)->f[3];
-    ((struct PafMemHooks *) &D_00138F34)->f[4] = ((struct PafMemHooks *) arg0)->f[4];
-    ((struct PafMemHooks *) &D_00138F34)->f[5] = ((struct PafMemHooks *) arg0)->f[5];
-    ((struct PafMemHooks *) &D_00138F34)->f[6] = ((struct PafMemHooks *) arg0)->f[6];
+s32 func_0001039C(struct PafMemHooks *arg0) {
+    ((struct PafMemHooks *) &D_00138F34)->f[0] = arg0->f[0];
+    ((struct PafMemHooks *) &D_00138F34)->f[1] = arg0->f[1];
+    ((struct PafMemHooks *) &D_00138F34)->f[2] = arg0->f[2];
+    ((struct PafMemHooks *) &D_00138F34)->f[3] = arg0->f[3];
+    ((struct PafMemHooks *) &D_00138F34)->f[4] = arg0->f[4];
+    ((struct PafMemHooks *) &D_00138F34)->f[5] = arg0->f[5];
+    ((struct PafMemHooks *) &D_00138F34)->f[6] = arg0->f[6];
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-s32 func_0001039C(void *arg0) {
-    ((struct PafMemHooks *) &D_00138F34)->f[0] = ((struct PafMemHooks *) arg0)->f[0];
-    ((struct PafMemHooks *) &D_00138F34)->f[1] = ((struct PafMemHooks *) arg0)->f[1];
-    ((struct PafMemHooks *) &D_00138F34)->f[2] = ((struct PafMemHooks *) arg0)->f[2];
-    ((struct PafMemHooks *) &D_00138F34)->f[3] = ((struct PafMemHooks *) arg0)->f[3];
-    ((struct PafMemHooks *) &D_00138F34)->f[4] = ((struct PafMemHooks *) arg0)->f[4];
-    ((struct PafMemHooks *) &D_00138F34)->f[5] = ((struct PafMemHooks *) arg0)->f[5];
-    ((struct PafMemHooks *) &D_00138F34)->f[6] = ((struct PafMemHooks *) arg0)->f[6];
+s32 func_0001039C(struct PafMemHooks *arg0) {
+    ((struct PafMemHooks *) &D_00138F34)->f[0] = arg0->f[0];
+    ((struct PafMemHooks *) &D_00138F34)->f[1] = arg0->f[1];
+    ((struct PafMemHooks *) &D_00138F34)->f[2] = arg0->f[2];
+    ((struct PafMemHooks *) &D_00138F34)->f[3] = arg0->f[3];
+    ((struct PafMemHooks *) &D_00138F34)->f[4] = arg0->f[4];
+    ((struct PafMemHooks *) &D_00138F34)->f[5] = arg0->f[5];
+    ((struct PafMemHooks *) &D_00138F34)->f[6] = arg0->f[6];
     return 0;
 }
 #endif

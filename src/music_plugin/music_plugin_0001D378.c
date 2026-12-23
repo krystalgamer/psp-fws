@@ -16,7 +16,8 @@ struct Ent1D378 {
     s32 f08;
 };
 
-struct Obj1D378 {
+struct Obj1C1A0 {};
+struct Obj1D378 : Obj1C1A0 {
     s32 f00;
     s32 db;
     s32 dir;
@@ -51,7 +52,7 @@ do_body:
         switch (mode) {
         case 0:
         case 2: {
-            s32 cur = func_0001C370((struct Obj1C1A0 *)this);
+            s32 cur = func_0001C370(this);
             s32 r = func_0001CBE0(this, cur);
             if (r == 2) {
                 func_0001CCB0(this, &cur);
@@ -63,21 +64,21 @@ do_body:
                 if (__builtin_expect(cur != 0, 0) && func_0001BE08(this, cur, 0, 1, 0, 0) == 0) {
                     func_0001C410(this);
                 } else {
-                    func_0001D56C(this, func_0001C370((struct Obj1C1A0 *)this), 1);
+                    func_0001D56C(this, func_0001C370(this), 1);
                 }
             }
             break;
         }
         case 1:
         case 3: {
-            s32 cur = func_0001C370((struct Obj1C1A0 *)this);
+            s32 cur = func_0001C370(this);
             if (func_0001CBE0(this, cur) != -1) {
                 func_0001CCB0(this, &cur);
             }
             if (__builtin_expect(cur != 0, 0) && func_0001BE08(this, cur, 0, 1, 0, 0) == 0) {
                 func_0001C410(this);
             } else {
-                func_0001D56C(this, func_0001C370((struct Obj1C1A0 *)this), 1);
+                func_0001D56C(this, func_0001C370(this), 1);
             }
             break;
         }
@@ -87,12 +88,12 @@ do_body:
         }
     } else {
         if ((func_0001C7B4((s32)this) & 1) == 0) {
-            func_0001D56C(this, func_0001C370((struct Obj1C1A0 *)this), 1);
+            func_0001D56C(this, func_0001C370(this), 1);
         } else {
-            if (func_0001BE08(this, func_0001C370((struct Obj1C1A0 *)this), 0, 1, 0, 0) == 0) {
+            if (func_0001BE08(this, func_0001C370(this), 0, 1, 0, 0) == 0) {
                 func_0001C410(this);
             } else {
-                func_0001D56C(this, func_0001C370((struct Obj1C1A0 *)this), 1);
+                func_0001D56C(this, func_0001C370(this), 1);
             }
         }
     }

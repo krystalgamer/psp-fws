@@ -199,9 +199,8 @@ struct S_3DDC0 {
     s32 Method_3DDC0(s32 a1, s32 a2);
 };
 struct Path_3DDC0 {
-    u8 data[0x410];
-    Path_3DDC0(const char *s) { func_0001B518((MusicMainObj *)((void *) this), (s32) s); }
-    ~Path_3DDC0() { ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0(); }
+    Class_0005CFA0 path;
+    Path_3DDC0(const char *s) : path((s32) s) {}
 };
 extern "C" S_3DDC0 *func_00013858(void *);
 extern "C" void *func_0001B66C(void *, const char *);
