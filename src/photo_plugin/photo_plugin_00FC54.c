@@ -310,8 +310,7 @@ struct PhEntry11E20 {
     u8 pad[3];
 };
 
-extern "C" s32 func_00011E20(s32 arg0, s32 arg1, void *job) {
-    const PhEntry11E20 *entry = (const PhEntry11E20 *)arg0;
+extern "C" s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job) {
     u8 cache = (u8)arg1;
 
     PhMapIter11E20 it;
@@ -507,9 +506,7 @@ struct Image124CC {
     }
 };
 
-extern "C" void func_000124CC(s32 status, void *img_, void *w_) {
-    Image124CC *img = (Image124CC *) img_;
-    paf::PhWidget *w = (paf::PhWidget *) w_;
+extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget *w) {
     if (status != 0) {
         return;
     }

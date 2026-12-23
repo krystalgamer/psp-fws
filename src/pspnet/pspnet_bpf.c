@@ -460,10 +460,9 @@ void _sce_pspnet_microtime(struct timeval *tv) {
     tv->tv_usec = t % 1000000;
 }
 
-s32 _sce_pspnet_uiomove(void *buf, s32 n, struct uio *uio) {
+s32 _sce_pspnet_uiomove(u8 *cp, s32 n, struct uio *uio){
     struct iovec *iov;
     u32 cnt;
-    u8 *cp = (u8 *)buf;
 
     while (n > 0 && uio->uio_resid != 0) {
         iov = uio->uio_iov;
@@ -1494,8 +1493,7 @@ after_err:
     return ret;
 }
 
-s32 ifconf(u32 cmd, void *data) {
-    struct ifconf *ifc = (struct ifconf *)data;
+s32 ifconf(u32 cmd, struct ifconf *ifc){
     struct ifnet *ifp;
     struct ifaddr *ifa;
     struct ifreq ifr, *ifrp;

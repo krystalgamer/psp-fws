@@ -341,27 +341,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005974);
 #endif
 
 #if FW_VERSION == 100
-void func_0000497C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061918, 0, 3);
-    a[0] = (s32)&D_00061AA8;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
+Class_00061AA8::Class_00061AA8(s32 b) : Class_00062640(b, (s32)&D_00061918, 0, 3) {
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000497C);
-#endif
-
-#if FW_VERSION == 100
-void func_00005A24(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061918, 0, 3);
-    a[0] = (s32)&D_00061AA8;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-    *(s32 *)((u8 *)a + 0x28) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -1327,9 +1315,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006F40);
 #endif
 
 #if FW_VERSION == 100
-void func_00005E1C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061AD8, 1, 3);
-    a[0] = (s32)&D_00061BA0;
+Class_00061BA0::Class_00061BA0(s32 b) : Class_00062640(b, (s32)&D_00061AD8, 1, 3) {
 }
 #endif
 
@@ -1421,13 +1407,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000898C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000089D4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008A74);
-#endif
-
-#if FW_VERSION == 100
-void func_00006FE4(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061AD8, 1, 3);
-    a[0] = (s32)&D_00061BA0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -1724,10 +1703,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007798);
 #endif
 
 #if FW_VERSION == 100
-void func_000063B0(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061BD0, 1, 3);
-    a[0] = (s32)&D_00061C48;
-    *(s32 *)((u8 *)a + 0x20) = 0;
+Class_00061C48::Class_00061C48(s32 b) : Class_00062640(b, (s32)&D_00061BD0, 1, 3) {
+    unk20 = 0;
 }
 #endif
 
@@ -1757,14 +1734,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3C8);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00099B80);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B4A0);
-#endif
-
-#if FW_VERSION == 100
-void func_00007840(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061BD0, 1, 3);
-    a[0] = (s32)&D_00061C48;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -2231,25 +2200,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000080A4);
 #endif
 
 #if FW_VERSION == 100
-void func_00006CB8(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061C78, 0, 0);
-    a[0] = (s32)&D_00061CC8;
-    *(s32 *)((u8 *)a + 0x20) = 1;
-    *(s32 *)((u8 *)a + 0x24) = 0;
+Class_00061CC8::Class_00061CC8(s32 b) : Class_00062640(b, (s32)&D_00061C78, 0, 0) {
+    unk20 = 1;
+    unk24 = 0;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006CB8);
-#endif
-
-#if FW_VERSION == 100
-void func_00008154(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061C78, 0, 0);
-    a[0] = (s32)&D_00061CC8;
-    *(s32 *)((u8 *)a + 0x20) = 1;
-    *(s32 *)((u8 *)a + 0x24) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
@@ -2568,32 +2526,16 @@ s32 func_00008744(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-extern s32 D_00061CF8, D_00062100;
+extern s32 D_00061CF8;
 
-void func_0000736C(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061CF8, 1, 1);
-    a[8] = c;
-    a[0] = (s32)&D_00062100;
-    a[0x2c / 4] = -1;
-    a[0x24 / 4] = 0;
-    a[0x28 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-    *(u8 *)((u8 *)a + 0x31) = 0;
-    *(u8 *)((u8 *)a + 0x32) = 0;
-    a[0x34 / 4] = 0;
-}
-
-void func_00008828(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061CF8, 1, 1);
-    a[8] = c;
-    a[0] = (s32)&D_00062100;
-    a[0x2c / 4] = -1;
-    a[0x24 / 4] = 0;
-    a[0x28 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-    *(u8 *)((u8 *)a + 0x31) = 0;
-    *(u8 *)((u8 *)a + 0x32) = 0;
-    a[0x34 / 4] = 0;
+Class_00062100::Class_00062100(s32 b, s32 c) : Class_00062640(b, (s32)&D_00061CF8, 1, 1), Mixin_00062100(c) {
+    unk2C = -1;
+    unk24 = 0;
+    unk28 = 0;
+    unk30 = 0;
+    unk31 = 0;
+    unk32 = 0;
+    unk34 = 0;
 }
 #endif
 
@@ -6576,38 +6518,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DBE8);
 #if FW_VERSION == 100
 extern "C" s32 func_0000C8C4(void *arg0) { void *p = *(void **)((s32)arg0+0x24); void *r; if (p) { r = p; } else { r = 0; } return (s32)r; }
 
-extern s32 D_00062670, D_00062748;
+extern s32 D_00062670;
 
-void func_0000C8E0(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00062670, 1, 0);
-    a[0x3c / 4] = 0x32;
-    a[8] = c;
-    a[0] = (s32)&D_00062748;
-    a[0x28 / 4] = 0;
-    a[0x2c / 4] = 0;
-    a[0x30 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x34) = 0;
-    *(u8 *)((u8 *)a + 0x35) = 0;
-    *(u8 *)((u8 *)a + 0x36) = 0;
-    *(u8 *)((u8 *)a + 0x37) = 0;
-    *(u8 *)((u8 *)a + 0x38) = 0;
-    a[0x24 / 4] = 0;
-}
-
-void func_0000F51C(s32 *a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00062670, 1, 0);
-    a[0x3c / 4] = 0x32;
-    a[8] = c;
-    a[0] = (s32)&D_00062748;
-    a[0x28 / 4] = 0;
-    a[0x2c / 4] = 0;
-    a[0x30 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x34) = 0;
-    *(u8 *)((u8 *)a + 0x35) = 0;
-    *(u8 *)((u8 *)a + 0x36) = 0;
-    *(u8 *)((u8 *)a + 0x37) = 0;
-    *(u8 *)((u8 *)a + 0x38) = 0;
-    a[0x24 / 4] = 0;
+Class_00062748::Class_00062748(s32 b, s32 c) : Class_00062640(b, (s32)&D_00062670, 1, 0), Mixin_00062748(c) {
+    unk28 = 0;
+    unk2C = 0;
+    unk30 = 0;
+    unk34 = 0;
+    unk35 = 0;
+    unk36 = 0;
+    unk37 = 0;
+    unk38 = 0;
+    unk24 = 0;
 }
 #endif
 

@@ -3232,19 +3232,18 @@ struct Obj232B8 {
 };
 extern "C" s32 func_00026114(s32 *, s32);
 
-extern "C" s32 func_000232B8(void *a0, u32 target, s32 *outIdx, u32 *outTime) {
-    Obj232B8 *self = (Obj232B8 *)a0;
+extern "C" s32 func_000232B8(Obj232B8 *obj, u32 target, s32 *outIdx, u32 *outTime) {
     u32 acc = 0;
     s32 i = 0;
-    self->err = func_00026738((VideoStateObj *) &self->ch[self->idx], target);
-    if (self->err != 0) {
-        s32 last = func_00026194((s32)&self->ch[self->idx]) - 1;
+    obj->err = func_00026738((VideoStateObj *) &obj->ch[obj->idx], target);
+    if (obj->err != 0) {
+        s32 last = func_00026194((s32)&obj->ch[obj->idx]) - 1;
         *outIdx = last;
-        *outTime = ((Ent232B8 *)func_00026114((s32 *)&self->ch[self->idx], last))->w30;
+        *outTime = ((Ent232B8 *)func_00026114((s32 *)&obj->ch[obj->idx], last))->w30;
         return 0;
     }
-    for (; i < func_00026194((s32)&self->ch[self->idx]); i++) {
-        Ent232B8 *e = (Ent232B8 *)func_00026114((s32 *)&self->ch[self->idx], i);
+    for (; i < func_00026194((s32)&obj->ch[obj->idx]); i++) {
+        Ent232B8 *e = (Ent232B8 *)func_00026114((s32 *)&obj->ch[obj->idx], i);
         u32 end = e->w30;
         u32 start = e->w28;
         u32 next = acc + (end - start);

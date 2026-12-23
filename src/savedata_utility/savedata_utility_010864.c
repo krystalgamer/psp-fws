@@ -589,8 +589,7 @@ s32 func_000186CC(s32 h, void *buf) {
     return 0;
 }
 
-s32 func_00011CA4(void *self, u8 *buf) {
-    SuSfoWrap *obj = (SuSfoWrap *)self;
+s32 func_00011CA4(SuSfoWrap *obj, u8 *buf) {
     u8 *p = buf;
     SfEntryRef *ref;
     s32 i;

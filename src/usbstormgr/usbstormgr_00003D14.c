@@ -33,9 +33,7 @@ out:
 	return ret;
 }
 
-s32 func_00003D88(s32 a0, s32 a1, s32 a2, void *a3) {
-    u8 *seq = (u8 *)a1;
-    u8 *pool = (u8 *)a2;
+s32 func_00003D88(s32 a0, u8 *seq, u8 *pool, void *a3){
     u32 mac[2];
     u32 flags = 0;
     s32 ret;

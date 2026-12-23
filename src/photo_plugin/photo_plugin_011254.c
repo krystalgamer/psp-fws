@@ -197,9 +197,7 @@ struct RbTree_12F24 {
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
 
 // symbol: func_00012F24
-extern "C" void func_00012F24(s32 tree_, s32 z_) {
-    RbTree_12F24 *tree = (RbTree_12F24 *) tree_;
-    RbNode_12F24 *z = (RbNode_12F24 *) z_;
+extern "C" void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z) {
     RbNode_12F24 *y;
     RbNode_12F24 *p;
     bool needFixup = false;

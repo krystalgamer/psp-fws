@@ -365,10 +365,7 @@ s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate)
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_setgate);
 #endif
 
-void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *netmask) {
-    u8 *cp1 = (u8 *)src;
-    u8 *cp2 = (u8 *)dst;
-    u8 *cp3 = (u8 *)netmask;
+void rt_maskedcopy(u8 *cp1, u8 *cp2, u8 *cp3){
     u8 *cplim = cp2 + *cp3;
     u8 *cplim2 = cp2 + *cp1;
 

@@ -1298,8 +1298,7 @@ static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
     Str_0000389C r(a);
     return *(Str_0000389C *)&r.Append(b, sce_paf_private_strlen((s32) b));
 }
-void func_00001BB0(s32 name_, float alpha) {
-    const char *name = (const char *) name_;
+void func_00001BB0(const char *name, float alpha) {
     Str_0000389C s(name);
     Str_0000389C n = s + D_00021D40;
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(n.buf);
@@ -1336,8 +1335,7 @@ static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b)
     return *(Str_0000389C *)&Str_0000389C(a).Append(b.buf, b.len);
 }
 
-extern "C" void func_00001CC4(void *w_) {
-    paf::PhWidget *w = (paf::PhWidget *) w_;
+extern "C" void func_00001CC4(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     func_00001BB0(*(s32 *) ((u8 *) w + 4), 1.0f);
 
@@ -1497,8 +1495,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
 #if FW_VERSION == 100
 extern const char D_0002E604[];
 
-extern "C" void func_000024D4(void *w_) {
-    paf::PhWidget *w = (paf::PhWidget *) w_;
+extern "C" void func_000024D4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
 

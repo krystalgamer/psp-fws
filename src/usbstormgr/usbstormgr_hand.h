@@ -13,7 +13,7 @@ s32 sceMgrEnd(void);
 s32 sceKernelDeleteFpl(s32 fpl);
 s32 sceMgrGenerateICV(s32 a, s32 b, s32 c, s32 d, s32 e);
 s32 func_000002F8(void *buf, s32 n);
-s32 func_00000000(s32 err, s32 arg);
+s32 func_00000000(s32 err, u8 *sense);
 typedef struct {
     u8 unk0[0x34];
     s32 ms;     /* 0x34 */
@@ -27,7 +27,7 @@ typedef struct {
     s32 unk5C;  /* 0x5C */
 } UsbstormgrState;
 s32 sceMgrMSReadSeqPage(s32 ms, s32 page, s32 n);
-s32 func_000005A0(s32 a, u8 *p, s32 c);
+s32 func_000005A0(s32 a, u8 *p, u8 *sense);
 s32 sceMgrFreeKeyReg(s32 reg);
 s32 sceMgrMSDeauth(s32 ms);
 void func_00003610(void);
@@ -37,7 +37,7 @@ s32 sceMgrGetLeafID(void *leaf);
 s32 sceMgrMSGetMediaID(s32 ms, void *id);
 s32 sceMgrMSAuth(void *s);
 s32 sceMgrMSGetMediaType(s32 ms);
-s32 func_00003D88(s32 ms, s32 page, s32 pool, void *s);
+s32 func_00003D88(s32 ms, u8 *seq, u8 *pool, void *s);
 s32 sceMgrAllocKeyReg(s32 a);
 s32 sceMgrRandom(void *buf, s32 len);
 s32 sceMgrDecryptKicv(s32 kr, void *buf, s32 a);

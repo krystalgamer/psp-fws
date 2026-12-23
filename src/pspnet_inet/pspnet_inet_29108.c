@@ -348,9 +348,7 @@ s32 func_0002B640(const char *ethname) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_29108", func_00029C28);
 
-void func_0002BD24(struct sppp *sp)
-{
-    struct pppoe_softc *sc = (struct pppoe_softc *)sp;
+void func_0002BD24(struct pppoe_softc *sc){
 
     if (sc->sc_state != 0)
         return;
@@ -546,9 +544,7 @@ void sceNetInetInetAton(s32 arg0, s32 arg1) {
 #define INET_ISDIGIT(c)  (((const u8 *)&D_0002EAB1)[c] & 0x04)
 #define INET_ISSPACE(c)  (((const u8 *)&D_0002EAB1)[c] & 0x08)
 
-s32 func_0002C4CC(s32 cp_arg, s32 addr_arg, s32 strict) {
-    const u8 *cp = (const u8 *)cp_arg;
-    u8 *addr = (u8 *)addr_arg;
+s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict){
     u32 parts[4];
     u32 val;
     u32 *pp = parts;
