@@ -65,7 +65,7 @@ kill:
     w->KillTimerCB(0x70);
 }
 
-extern "C" void func_00005438(void *, void *);
+extern "C" void func_00005438(struct Sd5438Self *, struct Sd5438Item *);
 struct Sd4EB0Vtable {
     virtual void v0();
     virtual void v4();
@@ -112,7 +112,7 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     if (r < 0) {
         func_0000BD58((SuStateObj *)(it.node->value), 0x10);
     } else {
-        func_00005438(obj->unk38, it.node->value);
+        func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)it.node->value);
         func_0000BD58((SuStateObj *)(it.node->value), 8);
     }
     Sd4EB0Item *item = (Sd4EB0Item *)it.node->value;
@@ -192,7 +192,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     return 0;
 }
 
-extern "C" void func_00005438(void *, void *);
+extern "C" void func_00005438(struct Sd5438Self *, struct Sd5438Item *);
 struct Sd52F4Vtable {
     virtual void v0();
     virtual void v4();
@@ -239,7 +239,7 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
-        func_00005438(obj->unk38, item);
+        func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)item);
         func_0000BD58((SuStateObj *)(item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
@@ -281,9 +281,7 @@ struct Sd5438Self {
     SdAuto501C_1C *unk1C;
 };
 
-extern "C" void func_00005438(void *self_v, void *item_v) {
-    Sd5438Self *self = (Sd5438Self *)self_v;
-    Sd5438Item *item = (Sd5438Item *)item_v;
+extern "C" void func_00005438(Sd5438Self *self, Sd5438Item *item) {
     Sd5438Buf *p = item->unk1C;
     if (func_0000E95C((SdSaveEntry *)p) != 0) {
         Sd5438Buf *buf = item->unk1C;
@@ -326,7 +324,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     } else {
         func_0000BD58((SuStateObj *)(obj), 0x10);
     }
-    func_00002888(self->ctx, (s32) obj);
+    func_00002888((SuPageCtx *)self->ctx, (SdPreviewLoader *) obj);
 }
 
 extern "C" s32 func_000056A8(void *o) {

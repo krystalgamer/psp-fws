@@ -71,8 +71,7 @@ void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1) {
     }
 }
 extern "C" s32 func_0000C904(struct ObjC82C *arg0, paf::PhWidget *arg1);
-s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
-    ObjC82C *arg0 = (ObjC82C *)a0;
+s32 func_0000C82C(ObjC82C *arg0, s32 a1, s32 arg2) {
     {
         WgtC82C *w = arg0->unk4->unk38;
         w->vB0(WStr3AAC(0), (arg2 << 16) | 4);
@@ -81,7 +80,7 @@ s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
         WgtC82C *w = arg0->unk4->unk38;
         w->vB0(WStr3AAC(0), (arg2 << 16) | 5);
     }
-    return func_0000C904(a0, a1);
+    return func_0000C904(arg0, (paf::PhWidget *)a1);
 }
 
 #if FW_VERSION == 100
@@ -208,10 +207,8 @@ public:
 };
 }
 
-extern "C" s32 func_0000CC48(void *o_v, paf::SurfaceRCPtr<paf::Surface> *out_v, s32 buf_v, s32 size_v) {
-    CC48Obj *o = (CC48Obj *)o_v;
+extern "C" s32 func_0000CC48(CC48Obj *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *buf, s32 size_v) {
     paf::SurfaceRCPtr<Rc_00003B4C> *out = (paf::SurfaceRCPtr<Rc_00003B4C> *)out_v;
-    void *buf = (void *)buf_v;
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (Rc_00003B4C *)0;
@@ -280,7 +277,7 @@ extern "C" s32 func_0000CC48(void *o_v, paf::SurfaceRCPtr<paf::Surface> *out_v, 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC48);
 #endif
 
-extern "C" void func_0000CFE4(void *, void *);
+extern "C" void func_0000CFE4(paf::PhWidget *, struct SdCFE4Obj *);
 
 extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     s32 idx;
@@ -295,7 +292,7 @@ extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPage
     r = func_0000FC80(l, idx);
     if (r != 0 && func_0000BDF0((SuStateObj *)(r)) != 0
         && func_0000BDF0((SuStateObj *)(((SuJobCtx *)o->pageMgr)->unk50)) != 0) {
-        func_0000CFE4(w, o);
+        func_0000CFE4(w, (SdCFE4Obj *)o);
         w->KillTimerCB(0xCA);
     }
 }
@@ -382,9 +379,7 @@ namespace vsh {
 void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 
-extern "C" void func_0000CFE4(void *w_v, void *o_v) {
-    paf::PhWidget *w = (paf::PhWidget *)w_v;
-    SdCFE4Obj *o = (SdCFE4Obj *)o_v;
+extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
     Class_00020098Ex *l = (Class_00020098Ex *)o->unk20;
     s32 idx = -1;
     if (o->unk38->unk330 != 0) {
@@ -1097,7 +1092,7 @@ s32 func_0000E95C(SdSaveEntry *obj) {
     obj->iconBuf = new char[sz];
     if (obj->iconBuf != 0) {
         obj->iconBufSize = obj->iconSize;
-        if (func_00016060((s32) obj->name, &obj->iconBuf, 0) <= 0) {
+        if (func_00016060((s32) obj->name, (SuStateObj *)&obj->iconBuf, 0) <= 0) {
             func_0000E9F8(obj);
             return 0;
         }
@@ -1241,7 +1236,7 @@ public:
     s32 unkA24;
     s32 unkA28;
 };
-extern "C" s32 func_0000CC48(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
+extern "C" s32 func_0000CC48(CC48Obj *a, paf::SurfaceRCPtr<paf::Surface> *tex, void *b, s32 c);
 
 s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     s32 r;
@@ -1260,7 +1255,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
-    if (func_0000CC48(obj->owner, &obj->tex, ((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+    if (func_0000CC48((CC48Obj *)obj->owner, &obj->tex, (void *)((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
     }
     func_0000E9F8((SdSaveEntry *)(obj->unk1C));

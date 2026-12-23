@@ -985,7 +985,7 @@ public:
 
 typedef float f32;
 
-extern "C" s32 func_00016060(s32, void *, s32);
+extern "C" s32 func_00016060(s32, SuStateObj *, s32);
 
 typedef void (*func_ptr)(void);
 
@@ -1800,7 +1800,8 @@ void func_00002800(M2C_UNK **arg0);
 void func_00002828(M2C_UNK **arg0);
 void func_00002850(s32 **arg0);
 void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o);
-s32 func_00002A98(void *w, void *o);
+struct SdCtx2A98;
+s32 func_00002A98(paf::PhWidget *w, struct SdCtx2A98 *o);
 s32 func_00002FAC(s32 arg0, u32 arg1);
 void func_00003328(paf::PhHandler *arg0);
 void func_0000335C(paf::PhHandler *arg0);
@@ -1925,7 +1926,8 @@ void func_0000809C(s32 a0, SuPageCtx *arg1);
 M2C_UNK func_000080B4(...);
 void func_0000817C(struct Sd817C *o);
 void func_00008274(SuPageCtx *arg0);
-void func_000082F8(void *g, s32 a);
+struct Obj82F8;
+void func_000082F8(struct Obj82F8 *g, s32 a);
 #if FW_VERSION == 100
 void func_00008434(s32);
 #else
@@ -1983,7 +1985,7 @@ s32 func_00009548(const char *s, s32 n);
 s32 func_00009568(const char *a, const char *b);
 s32 func_0000957C(void);
 void func_00009584(s32 arg0, s32 arg1);
-s32 func_000095B4(const char *a0, const char *b0);
+s32 func_000095B4(const u16 *p, const u16 *q);
 s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
 s32 func_0000974C(SuStateObj *arg0, s32 arg1);
@@ -2092,12 +2094,14 @@ void func_0000B644(Vec12 *arg0, const void * e);
 s32 func_0000B6CC(SuStateObj *obj);
 void ***func_0000B740(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000B7A8(SuStateObj *arg0);
-void func_0000B7EC(void *dst, void *src);
+struct List20;
+struct Val20;
+void func_0000B7EC(struct List20 *dst, const struct Val20 *src);
 void func_0000B888(Vec12 *arg0, const SuCb12 * e);
 void func_0000B910(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000B914(Vec12 *a, s32);
 s32 func_0000B944(s32, s32, s32, s32);
-void func_0000BA24(void *dst, const void *src);
+void func_0000BA24(struct List20 *dst, const struct List20 *src);
 s32 func_0000BA7C(s32, s32, s32);
 #if FW_VERSION == 100
 void func_0000BB14(struct Vec12Ptr *a, s32);
@@ -2157,7 +2161,8 @@ void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1);
 #else
 s32 func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1);
 #endif
-s32 func_0000C82C(s32, s32, s32);
+struct ObjC82C;
+s32 func_0000C82C(struct ObjC82C *, s32, s32);
 void func_0000CA7C(s32);
 void func_0000CAE4(u8 mask, bool on);
 void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
@@ -2709,7 +2714,7 @@ extern "C" s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out);
 
 extern "C" s32 func_0000C088(SdPreviewLoader *self, s32 b, s32 x, s32 c);
 
-extern "C" s32 func_00000DE0(s32 a, void *b, s32 type, u32 d, s32 *out);
+extern "C" s32 func_00000DE0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out);
 
 extern "C" s32 func_00000A9C(s32 a, u8 *obj, u32 d, u32 *mask);
 
@@ -2759,7 +2764,7 @@ extern "C" void func_000052F4(void);
 #endif
 extern "C" s32 func_00005148(void *o, u8 flag);
 
-extern "C" s32 func_00002888(void *self, void *job);
+extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 
 extern "C" s32 func_000016F8(SuPageCtx *self, s32 arg1, s32 arg2);
 

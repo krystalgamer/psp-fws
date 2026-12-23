@@ -278,7 +278,7 @@ extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
                 if (it == 0) return;
                 func_00007824((SuStateObj *)(it->unk1C), 2);
                 if (root != 0) {
-                    func_00002888(obj, it);
+                    func_00002888((SuPageCtx *)obj, (SdPreviewLoader *)it);
                     paf::PhText *t = (paf::PhText *) obj->list38;
                     {
                         WStr7C6C empty(0);
@@ -319,7 +319,7 @@ extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
         if (p != 0) {
             void *it = func_0000FCE4(obj->unk20);
             if (it != 0) {
-                func_00002888(obj, it);
+                func_00002888((SuPageCtx *)obj, (SdPreviewLoader *)it);
             }
             func_00003390(p, obj);
         }

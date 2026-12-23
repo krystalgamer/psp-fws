@@ -133,8 +133,7 @@ struct Obj82F8 {
 extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, struct SdAuto372C *o);
 extern "C" void func_000085C4(void *);
 
-void func_000082F8(void *self_, s32 mode) {
-    Obj82F8 *self = (Obj82F8 *) self_;
+void func_000082F8(Obj82F8 *self, s32 mode) {
     paf::PhWidget *root = (paf::PhWidget *) self->unk1C->v24()->PageRoot(D_0001FD5C);
     if (root != NULL) {
         func_00002EE4(root, self, 0);
@@ -759,7 +758,7 @@ s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n) {
 s32 func_0000950C(const char *a, const char *b) {
     s32 r;
 
-    if ((r = func_000095B4(a + 0x20, b + 0x20)) != 0) {
+    if ((r = func_000095B4((const u16 *)(a + 0x20), (const u16 *)(b + 0x20))) != 0) {
         return r;
     }
     return func_00009568(a, b);
@@ -785,10 +784,8 @@ s32 func_00009568(const char *a, const char *b) {
     return 0;
 }
 
-s32 func_000095B4(const char *a0, const char *b0)
+s32 func_000095B4(const u16 *p, const u16 *q)
 {
-    const u16 *p = (const u16 *) a0;
-    const u16 *q = (const u16 *) b0;
     u32 a;
     u32 b;
 
@@ -1531,7 +1528,7 @@ s32 func_0000AFB8(SuStateObj *arg0) {
 void func_0000AFC4(void *arg0, s32 arg1) {
     Elem20 t;
     func_0000ACE0((SuStateObj *)(&t), arg1, 1);
-    func_0000B7EC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+    func_0000B7EC((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 
 void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1539,7 +1536,7 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000ACE0((SuStateObj *)(&t), arg1, 1);
     t.unk8 = arg2;
     ((SuJobCtx *)&t)->unk0C = arg3;
-    func_0000B7EC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+    func_0000B7EC((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 
 struct SdEntryB084 {
