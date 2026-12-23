@@ -367,7 +367,7 @@ s32 func_000067C8(void *self) {
     p[0x29] = c;
     switch (func_00001870(self)) {
     case 2:
-        return func_000069B0((SuStateObj *)(self));
+        return func_000069B0((SuPageCtx *)(self));
     case 3:
         return func_00006C28(self);
     case 4:
@@ -403,16 +403,15 @@ s32 func_000068B4(void *self, s32 a, s32 b)
     }
 }
 
-s32 func_000069B0(SuStateObj *arg0) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
+s32 func_000069B0(SuPageCtx *arg0) {
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
 
-    func_0000F76C((SuStateObj *)(obj_2->pageMgr), 1);
-    temp_a1 = arg0->unk54;
-    var_v0 = func_00009668(arg0->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(obj_2->pageMgr, 0, arg0->unk28), var_v1 = 0, (var_v0 < 0))) {
+    func_0000F76C((SuStateObj *)(arg0->pageMgr), 1);
+    temp_a1 = (s32) arg0->unk54;
+    var_v0 = func_00009668((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0(arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;

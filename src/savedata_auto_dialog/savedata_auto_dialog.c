@@ -340,8 +340,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000680);
 #endif
 
 #if FW_VERSION == 100
-void func_000002B4(s32 arg0, void *arg1, s32 arg2, s32 err) {
-    SuStateObj *obj = (SuStateObj *)arg1;
+void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
     if (err < 0) {
         obj->unk1C = func_00002140(func_00001F34(err), obj->unk30);
     } else {
@@ -4902,7 +4901,7 @@ void func_0000AD20(void *o, s32 x) {
 }
 
 void func_0000AD70(s32 arg0) {
-    func_0000B6CC(arg0 + 8);
+    func_0000B6CC((SuStateObj *)(arg0 + 8));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AD8C);
@@ -5038,8 +5037,7 @@ void func_0000B5E8(VList *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B644);
 
-s32 func_0000B6CC(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000B6CC(SuStateObj *obj) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
@@ -5052,7 +5050,7 @@ s32 func_0000B6CC(s32 arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0000B914(arg0, temp_v0 - 0xA);
+        var_v0 = func_0000B914((s32) obj, temp_v0 - 0xA);
     }
     return var_v0;
 }

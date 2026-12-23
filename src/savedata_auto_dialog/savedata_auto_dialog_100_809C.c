@@ -1522,7 +1522,7 @@ void func_0000AD20(void *o, s32 x) {
 }
 
 void func_0000AD70(s32 arg0) {
-    func_0000B6CC(arg0 + 8);
+    func_0000B6CC((SuStateObj *)(arg0 + 8));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AD8C);

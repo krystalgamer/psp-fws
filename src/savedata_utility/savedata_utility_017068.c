@@ -4,9 +4,7 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-void func_00017068(void *self) {
-    struct Unk_func_00012C0C_0 *arg0 = (struct Unk_func_00012C0C_0 *) self;
-    VList *list = (VList *)arg0;
+void func_00017068(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -110,7 +108,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 
 #if FW_VERSION == 100
 void func_0000FDD4(s32 a, s32 b, const char *page) {
-    func_00015A90((void *) a, b);
+    func_00015A90((s32 *) a, b);
     if (page != NULL) {
         func_00015BC8(a, (s32) page);
     }

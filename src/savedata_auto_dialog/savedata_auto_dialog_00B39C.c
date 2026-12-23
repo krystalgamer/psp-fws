@@ -142,8 +142,7 @@ void func_0000B644(Vec12 *arg0, const void * e) {
     arg0->count++;
 }
 
-s32 func_0000B6CC(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000B6CC(SuStateObj *obj) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
@@ -156,7 +155,7 @@ s32 func_0000B6CC(s32 arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0000B914(arg0, temp_v0 - 0xA);
+        var_v0 = func_0000B914((s32) obj, temp_v0 - 0xA);
     }
     return var_v0;
 }

@@ -867,8 +867,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025690);
 INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_0002569C);
 
 #if FW_VERSION == 100
-void func_00015A90(void *arg0, s32 arg1) {
-    s32 *o = (s32 *) arg0;
+void func_00015A90(s32 *o, s32 arg1) {
 
     o[1] = arg1;
     o[2] = paf::View::Find("system_plugin");

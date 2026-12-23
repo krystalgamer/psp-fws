@@ -237,8 +237,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020128);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
 
 
-void func_00010CCC(void *arg0, s32 arg1) {
-    s32 *o = (s32 *) arg0;
+void func_00010CCC(s32 *o, s32 arg1) {
 
     o[1] = arg1;
     o[2] = paf::View::Find("system_plugin");

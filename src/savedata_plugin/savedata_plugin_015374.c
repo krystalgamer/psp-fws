@@ -866,8 +866,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B0C);
 
-void func_00018C8C(void *arg0, s32 arg1) {
-    s32 *o = (s32 *) arg0;
+void func_00018C8C(s32 *o, s32 arg1) {
 
     o[1] = arg1;
     o[2] = paf::View::Find("system_plugin");

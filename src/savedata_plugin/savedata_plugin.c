@@ -3670,26 +3670,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009D5C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_000081E4(SuStateObj *arg0, s32 arg1) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg0;
+void func_000081E4(SuPageCtx *arg0, s32 arg1) {
     s32 temp_v0;
-    void **temp_a0;
     void **temp_a0_2;
-    void **temp_s0;
+    SuHost *temp_s0;
 
     func_00010104(3, 0);
     if (arg0 != NULL) {
-        func_00010260(arg0->unk2C);
-        temp_a0 = (void **)obj_2->host;
-        temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC)));
+        func_00010260((s32) arg0->unk2C);
+        temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) (&D_000221AC)));
         if (temp_v0 == 0) {
 
         } else {
             func_0000E180(temp_v0, (s32) arg0, 0);
-            temp_a0_2 = (void **)obj_2->host;
+            temp_a0_2 = (void **)arg0->host;
             ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
-            temp_s0 = (void **)obj_2->host;
-            func_00011224((SuOptionMenu *)(temp_s0), (s32)((SuHost *)temp_s0)->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
+            temp_s0 = arg0->host;
+            func_00011224((SuOptionMenu *)(temp_s0), (s32)temp_s0->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
             func_00000F20((s32) arg0);
             func_00001E10(1);
         }
@@ -4123,7 +4120,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000CE64);
 #endif
 
 #if FW_VERSION >= 282
-void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
+void func_0000ABBC(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     arg0->unkA38 = 0;
     arg0->unkA3C = 0;

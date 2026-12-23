@@ -1037,21 +1037,20 @@ s32 func_0000E490(void *o) {
             return ret;
         }
     }
-    func_0000E520((SuStateObj *)(o));
+    func_0000E520(obj);
     obj->state = 1;
     return 0;
 }
 
-void func_0000E520(SuStateObj *arg0) {
-    SdSaveParam *obj_2 = (SdSaveParam *)arg0;
+void func_0000E520(SdSaveEntry *arg0) {
     u8 buf[0x504];
 
     sce_paf_private_memset((s32) buf, 0, 0x504);
-    if (func_000186CC(obj_2->unkA34, buf) != 0) {
-        arg0->unk10 = 2;
+    if (func_000186CC(arg0->sfoHandle, buf) != 0) {
+        arg0->state = 2;
     }
-    obj_2->unkA30 = buf[0x500];
-    func_00015AAC((SdSaveEntry *) arg0, buf);
+    arg0->unkA30 = buf[0x500];
+    func_00015AAC(arg0, buf);
 }
 
 s32 func_000159B8(void *o) {

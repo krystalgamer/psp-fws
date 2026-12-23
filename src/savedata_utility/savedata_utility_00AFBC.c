@@ -115,8 +115,7 @@ void func_00012BB4(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
-void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
-    VList *list = (VList *)arg0;
+void func_00012C0C(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -153,8 +152,7 @@ void func_00012C68(Vec12 *arg0, const void * e) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012C68);
 #endif
 
-s32 func_00012CF0(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_00012CF0(SuStateObj *obj) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;
@@ -167,7 +165,7 @@ s32 func_00012CF0(s32 arg0) {
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = func_0001300C(arg0, temp_v0 - 0xA);
+        var_v0 = func_0001300C((s32) obj, temp_v0 - 0xA);
     }
     return var_v0;
 }

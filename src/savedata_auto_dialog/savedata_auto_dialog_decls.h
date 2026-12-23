@@ -1689,7 +1689,7 @@ s32 func_00000228(void);
 M2C_UNK func_00000238(...);
 s32 func_000002A4(s32 arg0);
 #if FW_VERSION == 100
-void func_000002B4(s32 arg0, void *arg1, s32 arg2, s32 err);
+void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err);
 #else
 s32 func_000002B4(s32 arg0);
 #endif
@@ -1866,7 +1866,7 @@ M2C_UNK *func_000066AC(void);
 void func_00006714(s32 a);
 s32 func_000067C8(void *);
 s32 func_000068B4(void *self, s32 a, s32 b);
-s32 func_000069B0(SuStateObj *arg0);
+s32 func_000069B0(SuPageCtx *arg0);
 s32 func_00006A1C(void *self, s32 a, s32 b);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, SuPageCtx *arg1);
@@ -2059,7 +2059,7 @@ void func_0000B554(SuList *l);
 void func_0000B590(void **arg0);
 void func_0000B5E8(VList *arg0);
 void func_0000B644(Vec12 *arg0, const void * e);
-s32 func_0000B6CC(s32 arg0);
+s32 func_0000B6CC(SuStateObj *obj);
 void ***func_0000B740(void ***arg0, void *arg1, void **arg2);
 void func_0000B7A8(SuStateObj *arg0);
 void func_0000B7EC(void *dst, void *src);
@@ -2155,7 +2155,7 @@ void func_0000E7A4(SdSaveParam *arg0);
 void func_0000E7E0(SdSaveEntry *arg0);
 void func_0000E834(SdSaveEntry *arg0);
 s32 func_0000E870(void *o);
-void func_0000E900(SuStateObj *arg0);
+void func_0000E900(SdSaveEntry *arg0);
 s32 func_0000E95C(void *o);
 void func_0000E9F8(SdSaveEntry *arg0);
 #if FW_VERSION == 100
@@ -2223,7 +2223,7 @@ void func_00010930(SuStateObj *arg0, paf::PhHandler * arg1, s32 arg2);
 void func_000109B4(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
 s32 func_00010BE4(s32 arg0);
 void func_00010BEC(...);
-void func_00010CCC(void *arg0, s32 arg1);
+void func_00010CCC(s32 *o, s32 arg1);
 void func_00010D60(SuStateObj *arg0);
 void func_00010D80(Class_000201C8 *arg0);
 s32 func_00010DB8(s32 arg0, s32 arg1);

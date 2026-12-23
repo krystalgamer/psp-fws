@@ -395,7 +395,7 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     ((SuUtil38_M32 *)arg0)->unk38 = arg1;
     ((SuUtil38_M32 *)arg0)->unk3C = arg2;
     arg0->unk08 = 0;
-    func_00017068((u8 *)arg0 + 0xC);
+    func_00017068((VList *)((u8 *)arg0 + 0xC));
 }
 #endif
 
@@ -404,7 +404,7 @@ void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk18 = arg1;
     arg0->unk1C = arg2;
     arg0->unk8 = 0;
-    func_00017068((u8 *)arg0 + 0xC);
+    func_00017068((VList *)((u8 *)arg0 + 0xC));
 }
 #endif
 

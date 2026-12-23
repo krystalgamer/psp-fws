@@ -11,7 +11,7 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk38 = arg1;
     arg0->unk3C = arg2;
     arg0->unk08 = 0;
-    func_00017068((u8 *)arg0 + 0xC);
+    func_00017068((VList *)((u8 *)arg0 + 0xC));
     arg0->unk54 = -1;
     arg0->unk44 = 0;
     arg0->unk4C = 0;
@@ -47,7 +47,7 @@ extern "C" void func_000166A4(void *self, s32 arg1) {
         *(char **)(o + 0x40) = 0;
     }
     *(s32 *)(o + 0x44) = 0;
-    func_00017068((void *)(o + 0xC));
+    func_00017068((VList *)(o + 0xC));
     *(s32 *)(o + 0x3C) = arg1;
     *(u8 *)(o + 0x4C) = 0;
 }
