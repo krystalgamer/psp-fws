@@ -4267,6 +4267,11 @@ public:
     void DelAttrProp2(psjsname const *);
     static void OnExecCallback(void *, void *, void *, bool);
     void OnExecTick(float);
+    s32 GetAttrProp3(psjsname const *, PSJSValue *);
+    void SetAttrProp3(psjsname const *, PSJSValue const *);
+    void DelAttrProp3(psjsname const *);
+    void SetAttrProp4(psjsname const *, PSJSValue const *);
+    void DelAttrProp4(psjsname const *);
 };
 struct PSJSBuiltins {
     static int Array_ToString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
@@ -4307,6 +4312,22 @@ struct PSJSBuiltins {
     static s32 Widget_Fn8(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
     static s32 Widget_Fn9(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
     static int Widget_Fn10(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn1(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn2(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn3(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn4(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Str_Fn5(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
+    static int Str_Fn6(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn7(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn8(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn9(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn10(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn11(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn12(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Str_Fn13(PSJSContext *, PSJSValue *, int, int, int, PSJSValue *);
+    static int Str_Fn14(PSJSContext *, PSJSValue *, int, int, int, PSJSValue *);
+    static int Str_Fn15(PSJSContext *, PSJSValue *, int, int, int, PSJSValue *);
+    static int Str_Fn16(PSJSContext *, PSJSValue *, int, int, int, PSJSValue *);
 };
 class PSJSPage {
 public:
