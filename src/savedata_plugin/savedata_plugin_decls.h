@@ -2836,7 +2836,11 @@ void func_0000B95C(void);
 void func_0000B964(void);
 void func_0000B9AC(M2C_UNK **arg0);
 void func_0000B9BC(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0000B9D8(struct SdMgrE554 *mgr, s32 job);
+#else
 s32 func_0000B9D8(void);
+#endif
 s32 func_0000BB94(s32);
 s32 func_0000BC04(SuStateObj *arg0);
 void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3);

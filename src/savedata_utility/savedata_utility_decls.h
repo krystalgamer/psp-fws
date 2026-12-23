@@ -3024,7 +3024,11 @@ void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
 void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
 s32 func_0000ABD8(SuStateObj *arg0);
+#if FW_VERSION == 100
+s32 func_0000A9AC(struct SdMgr12714 *mgr, s32 job);
+#else
 s32 func_0000A9AC(void);
+#endif
 void InputDevice_PspPad_Lock(void);
 void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b);

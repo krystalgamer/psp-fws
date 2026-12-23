@@ -1491,7 +1491,95 @@ void func_0000AD70(s32 arg0) {
     func_0000B6CC((SuStateObj *)(arg0 + 8));
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AD8C);
+struct SdEntryB084 {
+    s32 job;
+    s32 state;
+    void (*cb)(s32, s32);
+    s32 cbArg0;
+    s32 cbArg1;
+};
+
+struct SdNodeB084 {
+    SdNodeB084 *prev;
+    SdNodeB084 *next;
+    SdEntryB084 val;
+};
+
+struct SdIterB084 {
+    SdNodeB084 *p;
+    SdIterB084() : p(0) {}
+    SdIterB084(SdNodeB084 *x) : p(x) {}
+    ~SdIterB084() {}
+    bool operator==(const SdIterB084 &o) const { return p == o.p; }
+    bool operator!=(const SdIterB084 &o) const { return p != o.p; }
+    SdIterB084 operator++(int) {
+        SdIterB084 t = *this;
+        p = p->next;
+        return t;
+    }
+    SdEntryB084 *operator->() const { return &p->val; }
+};
+
+struct SdListB084 {
+    SdNodeB084 *head;
+    s32 count;
+    s32 unk8;
+    SdIterB084 begin() { return SdIterB084(head->next); }
+    SdIterB084 end() { return SdIterB084(head); }
+    SdIterB084 erase(SdIterB084 pos);
+};
+
+struct SdVecB084 {
+    SdListB084 *lists;
+    s32 count;
+    inline s32 size() const { return count; }
+    SdListB084 &operator[](s32 i) { return lists[i]; }
+};
+
+struct SdMgrB084 {
+    u8 pad0[8];
+    SdVecB084 vec;
+};
+
+extern PafMutex D_00020A28;
+namespace paf { void Sleep(int ms); }
+
+/* holds the job mutex for the current scope */
+class PafMutexLock {
+public:
+    PafMutex *mutex;
+    PafMutexLock(PafMutex *m) : mutex(m) { sceKernelWaitSema(mutex->id, 1, 0); }
+    ~PafMutexLock() { sceKernelSignalSema(mutex->id, 1); }
+};
+
+/* wait until every job of the last list is finished (state 0, 3 or 4), dropping the finished ones */
+s32 func_0000AD8C(SdMgrB084 *mgr, s32 job) {
+    s32 last = mgr->vec.count - 1;
+    if (last < 0) {
+        return 0;
+    }
+    SdIterB084 it;
+    PafMutexLock lock(&D_00020A28);
+    it = mgr->vec[last].begin();
+    while (mgr->vec[last].count != 0) {
+        if (Job_isCanceled(job)) {
+            return -1;
+        }
+        it = mgr->vec[last].begin();
+        while (it != mgr->vec[last].end()) {
+            if (it == mgr->vec[last].end()) {
+                break;
+            }
+            if (it->state == 3 || it->state == 0 || it->state == 4) {
+                it = mgr->vec[last].erase(it);
+            } else {
+                it++;
+            }
+        }
+        paf::Sleep(500);
+    }
+    return 0;
+}
 
 extern "C" s32 InputDevice_PspPad_Unlock(void);
 struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
@@ -1536,54 +1624,6 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000B7EC((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 
-struct SdEntryB084 {
-    s32 job;
-    s32 state;
-    void (*cb)(s32, s32);
-    s32 cbArg0;
-    s32 cbArg1;
-};
-
-struct SdNodeB084 {
-    SdNodeB084 *prev;
-    SdNodeB084 *next;
-    SdEntryB084 val;
-};
-
-struct SdIterB084 {
-    SdNodeB084 *p;
-    SdIterB084() : p(0) {}
-    SdIterB084(SdNodeB084 *x) : p(x) {}
-    ~SdIterB084() {}
-    bool operator==(const SdIterB084 &o) const { return p == o.p; }
-    bool operator!=(const SdIterB084 &o) const { return p != o.p; }
-    SdIterB084 operator++(int) {
-        SdIterB084 t = *this;
-        p = p->next;
-        return t;
-    }
-    SdEntryB084 *operator->() const { return &p->val; }
-};
-
-struct SdListB084 {
-    SdNodeB084 *head;
-    s32 count;
-    s32 unk8;
-    SdIterB084 begin() { return SdIterB084(head->next); }
-    SdIterB084 end() { return SdIterB084(head); }
-};
-
-struct SdVecB084 {
-    SdListB084 *lists;
-    s32 count;
-    inline s32 size() const { return count; }
-};
-
-struct SdMgrB084 {
-    u8 pad0[8];
-    SdVecB084 vec;
-};
-
 extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
     SdIterB084 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
@@ -1598,7 +1638,7 @@ extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
             it->state = state;
             if (it->state == 3 || it->state == 0) {
                 if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
-                it = ((SdIterB084 (*)(SdListB084 *, SdIterB084))func_0000B740)(&mgr->vec.lists[i], it);
+                it = mgr->vec.lists[i].erase(it);
             } else {
                 it++;
             }

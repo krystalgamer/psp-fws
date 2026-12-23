@@ -2771,4 +2771,8 @@ extern "C" void func_0000C1B0();
 struct SdMgrB084;
 extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
-extern "C" s32 func_0000AD8C(void);
+#if FW_VERSION == 100
+extern "C" s32 func_0000AD8C(struct SdMgrB084 *mgr, s32 job);
+#else
+s32 func_0000AD8C(void);
+#endif
