@@ -628,13 +628,13 @@ INCLUDE_ASM("nonmatchings/music_common_005E68", func_0000894C);
 void ***func_000079E4(void ***arg0, struct Unk_func_000079E4_1 *arg1, void **arg2) {
     void **temp_s0;
     void *temp_a1;
-    void *temp_v1;
+    MusicListLink *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    temp_a1 = ((MusicListLink *)temp_v1)->next;
+    temp_v1 = (MusicListLink *)(*arg2);
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
     *temp_s0 = temp_a1;
-    ((MusicListLink *)((MusicListLink *)temp_v1)->next)->prev = temp_s0;
+    ((MusicListLink *)temp_v1->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
@@ -1290,11 +1290,11 @@ INCLUDE_ASM("nonmatchings/music_common_005E68", func_0000CEFC);
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_0000CF70);
 
 s32 func_0000CFBC(MusicCommonObj *arg0, s32 arg1, s8 arg2) {
-    void *temp_v0;
+    MusicCommonObj *temp_v0;
 
-    temp_v0 = arg0->unk58;
-    ((MusicCommonObj *)(void *)((MusicCommonObj *)temp_v0)->unk08)->unk10 = arg1;
-    ((MusicFlags *)(void *)((MusicCommonObj *)temp_v0)->unk0C)->unk04 = arg2;
+    temp_v0 = (MusicCommonObj *)(arg0->unk58);
+    ((MusicCommonObj *)(void *)temp_v0->unk08)->unk10 = arg1;
+    ((MusicFlags *)(void *)temp_v0->unk0C)->unk04 = arg2;
     return 0;
 }
 
@@ -2510,10 +2510,10 @@ INCLUDE_ASM("nonmatchings/music_common_005E68", func_00015B20);
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00015BA0);
 
 void func_00015BE4(s32 arg0) {
-    void *temp_v0;
+    MusicFlags *temp_v0;
 
-    temp_v0 = func_00015E38(arg0);
-    if (((MusicFlags *)temp_v0)->unk15 != 0) {
+    temp_v0 = (MusicFlags *)(func_00015E38(arg0));
+    if (temp_v0->unk15 != 0) {
 
     } else {
         func_00016054(arg0, (s32) temp_v0);
@@ -2798,13 +2798,13 @@ void func_00017140(s32 arg0, s32 arg1) {
 void ***func_00017184(void ***arg0, struct Unk_func_00017184_1 *arg1, void **arg2) {
     void **temp_s0;
     void *temp_a1;
-    void *temp_v1;
+    MusicListLink *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = ((MusicListLink *)temp_v1)->prev;
-    temp_a1 = ((MusicListLink *)temp_v1)->next;
+    temp_v1 = (MusicListLink *)(*arg2);
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
     *temp_s0 = temp_a1;
-    ((MusicListLink *)((MusicListLink *)temp_v1)->next)->prev = temp_s0;
+    ((MusicListLink *)temp_v1->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
