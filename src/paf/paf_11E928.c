@@ -560,10 +560,7 @@ struct SemaLock_11FECC {
     ~SemaLock_11FECC() { sceKernelSignalSema(*s, 1); }
 };
 
-extern "C" s32 func_0011FECC(s32 arg0, s32 arg1, s32 arg2) {
-    Pool_11FECC *p = (Pool_11FECC *) arg0;
-    Node_11FECC *a = (Node_11FECC *) arg1;
-    void *b = (void *) arg2;
+extern "C" s32 func_0011FECC(Pool_11FECC *p, Node_11FECC *a, void *b) {
     SemaLock_11FECC lock(&p->sema);
     if (a != 0 && b != 0) {
         p->sent.prev = a;

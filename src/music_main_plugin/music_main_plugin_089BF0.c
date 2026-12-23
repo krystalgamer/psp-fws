@@ -255,11 +255,11 @@ Class_000A24C0::~Class_000A24C0() {
 
 #if FW_VERSION == 260
 void func_0008B6F0(void *arg0) {
-    func_000783EC(arg0);
+    func_000783EC((MusicFlags *)arg0);
 }
 
 void func_0008B718(void *arg0) {
-    func_00078400(arg0);
+    func_00078400((MusicFlags *)arg0);
 }
 #endif
 

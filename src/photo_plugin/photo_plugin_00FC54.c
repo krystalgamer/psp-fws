@@ -310,10 +310,9 @@ struct PhEntry11E20 {
     u8 pad[3];
 };
 
-extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 func_00011E20(s32 arg0, s32 arg1, void *job) {
     const PhEntry11E20 *entry = (const PhEntry11E20 *)arg0;
     u8 cache = (u8)arg1;
-    void *job = (void *)arg2;
 
     PhMapIter11E20 it;
     ((void (*)(PhMapIter11E20 *, VMap *, const PhEntry11E20 *))func_00012CB4)(&it, (VMap *)&D_0002554C, entry);
@@ -434,7 +433,7 @@ paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool 
 s32 func_00012230(void *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_00011E20(((PhotoObj *)arg0)->unk00, (s32) ((PhotoFlags *)arg0)->unk10, arg1);
+    temp_v0 = func_00011E20(((PhotoObj *)arg0)->unk00, (s32) ((PhotoFlags *)arg0)->unk10, (void *)arg1);
     ((PhotoObj *)arg0)->unk08 = temp_v0;
     return temp_v0 == 0;
 }

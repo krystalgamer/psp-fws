@@ -864,7 +864,7 @@ int paf::PhSpin::SetMaxSelected(int n) {
         if (n < *(s32 *) ((u8 *) this + 0x344)) {
             r = SetSelected(n);
         } else {
-            func_00069BB8(this, n);
+            func_00069BB8((u8 *)this, n);
             r = 0;
         }
     }
@@ -1028,21 +1028,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhSpin", D_000F3D10);
 #endif
 
 #if FW_VERSION == 100
-void func_00069BB8(void *arg0, int unused) {
-    u8 *self = (u8 *) arg0;
-    if (self[0x330] != 0 || *(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
-        func_000551B8((s32) (self + 0x370), 0xD, 1);
-        func_000551B8((s32) (self + 0x430), 0xD, 1);
+void func_00069BB8(u8 *spin, int unused) {
+    if (spin[0x330] != 0 || *(s32 *) (spin + 0x344) < *(s32 *) (spin + 0x340)) {
+        func_000551B8((s32) (spin + 0x370), 0xD, 1);
+        func_000551B8((s32) (spin + 0x430), 0xD, 1);
     } else {
-        func_000551B8((s32) (self + 0x370), 0xD, 0);
-        func_000551B8((s32) (self + 0x430), 0xD, 0);
+        func_000551B8((s32) (spin + 0x370), 0xD, 0);
+        func_000551B8((s32) (spin + 0x430), 0xD, 0);
     }
-    if (self[0x330] != 0 || *(s32 *) (self + 0x344) > *(s32 *) (self + 0x338)) {
-        func_000551B8((s32) (self + 0x4F0), 0xD, 1);
-        func_000551B8((s32) (self + 0x5B0), 0xD, 1);
+    if (spin[0x330] != 0 || *(s32 *) (spin + 0x344) > *(s32 *) (spin + 0x338)) {
+        func_000551B8((s32) (spin + 0x4F0), 0xD, 1);
+        func_000551B8((s32) (spin + 0x5B0), 0xD, 1);
     } else {
-        func_000551B8((s32) (self + 0x4F0), 0xD, 0);
-        func_000551B8((s32) (self + 0x5B0), 0xD, 0);
+        func_000551B8((s32) (spin + 0x4F0), 0xD, 0);
+        func_000551B8((s32) (spin + 0x5B0), 0xD, 0);
     }
 }
 #else

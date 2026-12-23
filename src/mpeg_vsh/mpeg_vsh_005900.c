@@ -18,11 +18,8 @@ typedef struct {
     u8 b[0x800];
 } SceMpegEsBuf2048;
 
-s32 sceMpeg_B27711A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
 {
-    SceMpeg *mp = (SceMpeg *)arg0;
-    MpegStream *stream = (MpegStream *)arg1;
-    s32 *out = (s32 *)arg3;
     MpegSys *sys = mp->sys;
     s32 ret;
     SceMpegAuInfo info;

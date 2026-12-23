@@ -769,11 +769,10 @@ struct TimerEntry_43DB4 {
 };
 extern "C" void func_000447A0(void *, TimerEntry_43DB4 *);
 
-extern "C" int func_00043DB4(void *arg0, int id, paf::PhTimer *v, void *cb, void *arg) {
-    paf::PhHandler *self = (paf::PhHandler *)arg0;
-    if (*(u16 *)((char *)self + 0x12) & 1) return -1;
+extern "C" int func_00043DB4(paf::PhHandler *h, int id, paf::PhTimer *v, void *cb, void *arg) {
+    if (*(u16 *)((char *)h + 0x12) & 1) return -1;
     if (id == 0x1000007) id = 0x1000006;
-    self->KillTimerCB(id);
+    h->KillTimerCB(id);
     TimerEntry_43DB4 entry;
     entry.id = id;
     entry.cb = cb;
@@ -788,7 +787,7 @@ extern "C" int func_00043DB4(void *arg0, int id, paf::PhTimer *v, void *cb, void
     entry.val.i0 = src.i0;
     entry.val.i1 = src.i1;
     entry.val.vtbl = &D_000D7F58;
-    func_000447A0((char *)self + 0x1A0, &entry);
+    func_000447A0((char *)h + 0x1A0, &entry);
     return 0;
 }
 

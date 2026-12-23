@@ -77,7 +77,6 @@ VStrC func_0001BA0C(PhStrObj *o) {
 }
 
 // symbol: func_0001BA7C
-Str_0000389C PhBaseName(Class_00024FE0 *o) __asm__("func_0001C328");
 extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self);
 /* the image object of a file entry, created on first use by the file's extension */
 extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self) {

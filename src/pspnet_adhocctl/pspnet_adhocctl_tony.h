@@ -11,20 +11,36 @@ typedef unsigned long long SceUInt64;
 #define tolower func_000048F8
 #define __ctype_flags func_00004924
 #define __ctype_ptr func_00004938
+#ifndef func_00004944
 #define memchr func_00004944
+#endif
+#ifndef func_0000497C
 #define memmove func_0000497C
+#endif
 #define memcmp func_000049F0
 #define bcmp func_00004A90
 #define bcopy func_00004AD0
 #define bzero func_00004AF4
 #define strcmp func_00004FB4
 #define index func_00004D28
+#ifndef func_00004BCC
 #define strrchr func_00004BCC
+#endif
+#ifndef func_00004C14
 #define strncmp func_00004C14
+#endif
+#ifndef func_00004CAC
 #define strncpy func_00004CAC
+#endif
+#ifndef func_00004D28
 #define strchr func_00004D28
+#endif
+#ifndef func_00004D58
 #define strcpy func_00004D58
+#endif
+#ifndef func_00004D90
 #define strlen func_00004D90
+#endif
 
 
 

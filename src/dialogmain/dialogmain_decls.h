@@ -348,7 +348,7 @@ public:
     VMapNode *First();
     void Clear();
     VMapNode *FindNode(const Str_000010D4 &key);
-    VMapIter Find(const Str_000010D4 &key) __asm__("func_000012D0");
+    VMapIter Find(const Str_000010D4 &key);
     VMapIter End() {
         return VMapIter(0);
     }

@@ -250,9 +250,8 @@ void func_0007611C(void *, s32);
 void func_00079FE0(Vec_79FE0 *, s32);
 void func_0007EFAC(void *, float);
 void func_0007F070(void *, float);
-void func_00060BA0(void *);
-void func_00060D24(void *);
-void func_00079EC8(void *);
+struct PhListLayout_79EC8;
+void func_00079EC8(PhListLayout_79EC8 *);
 }
 
 extern "C" s32 func_00078D54(PhList_78D54 *self, s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
@@ -321,9 +320,9 @@ extern "C" s32 func_00078D54(PhList_78D54 *self, s32 totalRows, s32 visRows, s32
             self->rows[r][c]->Hide();
         }
     }
-    func_00060BA0((paf::PhWidget *)self);
-    func_00060D24(self);
-    func_00079EC8(self);
+    func_00060BA0((PhListLayout_60BA0 *)self);
+    func_00060D24((PhList_60D24 *)self);
+    func_00079EC8((PhListLayout_79EC8 *)self);
     return 0;
 }
 #else
@@ -345,8 +344,7 @@ extern "C" s32 func_0005F498(char *self, s32 idx) {
 #if FW_VERSION == 100
 extern "C" void func_0007EFAC(void *, float);
 extern "C" void func_0007F070(void *, float);
-extern "C" void func_00060BA0(void *);
-extern "C" void func_00079EC8(void *);
+
 
 struct PhListVtbl_792BC {
     void *pad[0xD0 / 4];
@@ -397,9 +395,9 @@ int paf::PhList::PushBackItem(int count) {
         if (self->scroll != 0) {
             func_0007F070(self->scroll, (float)(self->showNum - 1));
         }
-        func_00060BA0(this);
+        func_00060BA0((PhListLayout_60BA0 *)this);
     }
-    func_00079EC8(this);
+    func_00079EC8((PhListLayout_79EC8 *)this);
     self->vptr->vD0(this, oldNum, idx);
     return 0;
 }
@@ -499,10 +497,10 @@ extern "C" s32 func_000794FC(PhListLayout_794FC *self, s32 idx) {
     self->topIdx = idx;
     ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
     self->scrollPos = (float)idx;
-    func_00060BA0(self);
-    func_00079EC8(self);
+    func_00060BA0((PhListLayout_60BA0 *)self);
+    func_00079EC8((PhListLayout_79EC8 *)self);
     if (self->scroll != 0) {
-        func_0007F134((int)self->scroll, self->scrollPos);
+        func_0007F134((u8 *)self->scroll, self->scrollPos);
     }
     return 0;
 }
@@ -544,7 +542,7 @@ extern "C" s32 func_000600A4(PhListLayout_600A4 *self, s32 idx) {
     self->animStart = self->scrollPos;
     self->animEnd = (float)idx;
     ((void (*)(void *, int, int, void *, int, float, float))scePaf_DDA68BE8)(self, 0x100000A, 0, (void *)func_000610A4, 0, 200.0f, 0.0f);
-    func_00079EC8(self);
+    func_00079EC8((PhListLayout_79EC8 *)self);
     if (self->scroll != 0) {
         func_000679A4(self->scroll, self->animEnd, 200.0f, 0);
     }
@@ -781,18 +779,17 @@ struct PhListLayout_60BA0 {
     paf::PhWidget *unk6B0;
 };
 
-extern "C" void func_00060BA0(void *arg0) {
-    PhListLayout_60BA0 *self = (PhListLayout_60BA0 *)arg0;
-    u32 flags = self->flags;
+extern "C" void func_00060BA0(PhListLayout_60BA0 *list) {
+    u32 flags = list->flags;
     float y;
     if (flags & 0x20) {
-        y = self->rowH * (self->scrollPos + (float)self->maxShow - 1.0f);
+        y = list->rowH * (list->scrollPos + (float)list->maxShow - 1.0f);
     } else if (flags & 0x10) {
-        y = self->rowH * self->scrollPos;
+        y = list->rowH * list->scrollPos;
     } else {
-        y = self->rowH * (self->scrollPos + (float)(self->maxShow - 1) * 0.5f);
+        y = list->rowH * (list->scrollPos + (float)(list->maxShow - 1) * 0.5f);
     }
-    paf::PhWidget *w = self->unk6B0;
+    paf::PhWidget *w = list->unk6B0;
     vec4 pos;
     pos.x = 0.0f;
     pos.y = y;
@@ -826,12 +823,11 @@ struct PhList_60D24 {
     s32 f6B4;
 };
 
-extern "C" void func_00060D24(void *arg0) {
-    PhList_60D24 *self = (PhList_60D24 *)arg0;
-    if (self->f6B4 != 0) {
+extern "C" void func_00060D24(PhList_60D24 *list) {
+    if (list->f6B4 != 0) {
         return;
     }
-    u32 flags = self->f360;
+    u32 flags = list->f360;
     float x;
     if (flags & 1) {
         x = 6.0f;
@@ -840,7 +836,7 @@ extern "C" void func_00060D24(void *arg0) {
     } else {
         x = 0.0f;
     }
-    float h = self->f334 * (float)(self->f33C - 1);
+    float h = list->f334 * (float)(list->f33C - 1);
     float top, bot;
     if (flags & 0x20) {
         top = h + 12.0f;
@@ -854,19 +850,19 @@ extern "C" void func_00060D24(void *arg0) {
     }
     {
         vec4 v0 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
-        self->prim[0].SetStyle(0x10, v0);
+        list->prim[0].SetStyle(0x10, v0);
     }
     {
         vec4 v1 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
-        self->prim[1].SetStyle(0x10, v1);
+        list->prim[1].SetStyle(0x10, v1);
     }
     {
         vec4 v2 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
-        self->prim[2].SetStyle(0x10, v2);
+        list->prim[2].SetStyle(0x10, v2);
     }
     {
         vec4 v3 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
-        self->prim[3].SetStyle(0x10, v3);
+        list->prim[3].SetStyle(0x10, v3);
     }
 }
 #else
@@ -892,24 +888,23 @@ struct PhListLayout_79EC8 {
     void *scroll;
 };
 
-extern "C" void func_00079EC8(void *arg0) {
-    PhListLayout_79EC8 *self = (PhListLayout_79EC8 *)arg0;
-    if (self->scroll != 0) {
+extern "C" void func_00079EC8(PhListLayout_79EC8 *list) {
+    if (list->scroll != 0) {
         return;
     }
-    if (self->topIdx > 0) {
-        func_000551B8((int)self->arrow0, 0xD, 1);
-        func_000551B8((int)self->arrow1, 0xD, 1);
+    if (list->topIdx > 0) {
+        func_000551B8((int)list->arrow0, 0xD, 1);
+        func_000551B8((int)list->arrow1, 0xD, 1);
     } else {
-        func_000551B8((int)self->arrow0, 0xD, 0);
-        func_000551B8((int)self->arrow1, 0xD, 0);
+        func_000551B8((int)list->arrow0, 0xD, 0);
+        func_000551B8((int)list->arrow1, 0xD, 0);
     }
-    if (self->topIdx < self->itemNum - self->maxShow) {
-        func_000551B8((int)self->arrow2, 0xD, 1);
-        func_000551B8((int)self->arrow3, 0xD, 1);
+    if (list->topIdx < list->itemNum - list->maxShow) {
+        func_000551B8((int)list->arrow2, 0xD, 1);
+        func_000551B8((int)list->arrow3, 0xD, 1);
     } else {
-        func_000551B8((int)self->arrow2, 0xD, 0);
-        func_000551B8((int)self->arrow3, 0xD, 0);
+        func_000551B8((int)list->arrow2, 0xD, 0);
+        func_000551B8((int)list->arrow3, 0xD, 0);
     }
 }
 #else
@@ -928,7 +923,7 @@ extern "C" void func_000610A4(char *self, float *p) {
         v = *(float *)(self + 0x35C);
     }
     *(float *)(self + 0x354) = v;
-    func_00060BA0(self);
+    func_00060BA0((PhListLayout_60BA0 *)self);
 }
 
 #if FW_VERSION == 100

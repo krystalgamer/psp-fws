@@ -338,7 +338,7 @@ public:
     Str_00000B48(const Str_00000B48 &o) : buf((char *) &PRX_ZERO), len(0) { *this = o; }
     explicit Str_00000B48(const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) {}
     Str_00000B48(const u16 *s, s32 n, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s, n); }
-    Str_00000B48 Mid(s32 start, s32 n) const __asm__("func_00004B44");
+    Str_00000B48 Mid(s32 start, s32 n) const;
     Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
     /* the allocator form (its VAlloc temporary takes a 16-byte slot: sysconf 8FCC, 14368) */
     Str_00000B48(const u16 *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
@@ -346,7 +346,7 @@ public:
     Str_00000B48 &Assign(const u16 *s, s32 n);
     Str_00000B48 &operator=(const u16 *s);
     Str_00000B48 &operator=(const Str_00000B48 &o);
-    Str_00000B48 &Append(const u16 *s, s32 n) __asm__("func_00004C3C");
+    Str_00000B48 &Append(const u16 *s, s32 n);
     char *buf;              /* u16 characters */
     s32 len;
 };
@@ -616,7 +616,7 @@ public:
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     VMapInsertResult Insert(const VMapPair &kv);
     VMapNode *FindNode(const Str_0000077C &key);
-    VMapIter Find(const Str_0000077C &key) __asm__("func_00003990");
+    VMapIter Find(const Str_0000077C &key);
     VMapNode *First();  /* defined as C: func_0000294C */
     void Rebalance(VMapNode *n);
     void Clear();
@@ -1872,7 +1872,7 @@ M2C_UNK func_00017560(...);
 void func_00017644(SysconfPageMgr *mgr);
 #endif
 void func_00017668(struct Unk_func_00017668_0 *arg0);
-void func_00017694(s32 arg0, s32 arg1);
+void func_00017694(ScPageMgr *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000176C4(SysconfPageMgr *mgr);
 #endif

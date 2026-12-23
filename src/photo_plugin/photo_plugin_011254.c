@@ -298,7 +298,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
                 if (wr == 0 || wr->color == 0) {
                     if (wl != 0) wl->color = 0;
                     w->color = 1;
-                    func_000135DC((M2C_UNK **) tree, (M2C_UNK *) w);
+                    func_000135DC((M2C_UNK **) tree, (PhotoObj *) w);
                     w = wl;
                     wr = w->right;
                 }
@@ -314,7 +314,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_000135DC((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_000135DC((M2C_UNK **) tree, (PhotoObj *) p);
                 continue;
             }
             RbNode_12F24 *wr2;
@@ -334,7 +334,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
                 w->color = p->color;
                 p->color = 0;
                 if (w->left != 0) w->left->color = 0;
-                func_000135DC((M2C_UNK **) tree, (M2C_UNK *) p);
+                func_000135DC((M2C_UNK **) tree, (PhotoObj *) p);
                 x = tree->root;
                 p = 0;
             }

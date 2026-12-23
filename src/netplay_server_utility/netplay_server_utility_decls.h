@@ -369,13 +369,13 @@ public:
     virtual ~Class_00004490_2() {}
 #endif
 #if FW_VERSION == 100
-    virtual void Init(paf::View *view) __asm__("func_0000320C");
-    virtual void Term() __asm__("func_000032A0");
-    virtual void CloseAll() __asm__("func_000025E4");
-    virtual int ReturnTopmenu(int arg) __asm__("func_000032F8");
-    virtual s32 PushPage(const char *page) __asm__("func_00003344");
-    virtual s32 PopPage() __asm__("func_00003450");
-    virtual s32 ReplacePage(const char *page) __asm__("func_00002838");
+    virtual void Init(paf::View *view);
+    virtual void Term();
+    virtual void CloseAll();
+    virtual int ReturnTopmenu(int arg);
+    virtual s32 PushPage(const char *page);
+    virtual s32 PopPage();
+    virtual s32 ReplacePage(const char *page);
     void Dump();
 #else
     virtual void vfunc08();                 /* func_0000320C */
@@ -400,8 +400,8 @@ public:
     Class_00004490(int n);
     virtual ~Class_00004490();
 #if FW_VERSION == 100
-    virtual void Init(paf::View *view) __asm__("func_000019A8");
-    virtual void Term() __asm__("func_000019C4");
+    virtual void Init(paf::View *view);
+    virtual void Term();
 #endif
 };
 #endif

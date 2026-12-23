@@ -162,7 +162,7 @@ Class_000245B8::Class_000245B8() {
 
 Class_000245B8::~Class_000245B8() {
     if (this->obj != NULL && this->obj->IsBusy() == 0) {
-        func_000182F8_v100(this->obj);
+        func_000182F8_v100((PhotoObj *)this->obj);
         this->obj = NULL;
     }
 }
@@ -211,11 +211,10 @@ static inline void ClosePageWithTimer(const char *name) {
     }
 }
 
-void func_00003C40(void *arg0) {
-    PhViewer3C40 *self = (PhViewer3C40 *) arg0;
+void func_00003C40(PhViewer3C40 *viewer) {
     char buf[0x20];
 
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, viewer->unk20);
     sce_paf_private_strcat(buf, D_00022614);
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (w != NULL) {
@@ -227,8 +226,8 @@ void func_00003C40(void *arg0) {
         D_000246F0 = 0;
     }
     D_00031C48 = 0;
-    ((void (*)(void *))func_0001B74C)(self);
-    func_0001D298(self);
+    ((void (*)(void *))func_0001B74C)(viewer);
+    func_0001D298(viewer);
     ClosePageWithTimer(D_00022620);
     ClosePageWithTimer(D_000301D4);
     {
@@ -238,7 +237,7 @@ void func_00003C40(void *arg0) {
             pw->SetCallBack(0x10002, 0, 0);
         }
     }
-    func_0001DABC((s32) self, 0);
+    func_0001DABC((s32) viewer, 0);
     D_00031B30->PageClose((const char *) &D_000301C4);
     paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
     if (v != NULL) {
@@ -251,10 +250,10 @@ void func_00003C40(void *arg0) {
             }
         }
     }
-    func_0001C81C((struct Unk_func_0001BDB4_0 *) self);
-    if (self->unk4 != NULL && self->unk4->v10() == 0) {
-        func_000182F8_v100(self->unk4);
-        func_00004460((struct Unk_func_00004460_0 *) self->unk4);
+    func_0001C81C((struct Unk_func_0001BDB4_0 *) viewer);
+    if (viewer->unk4 != NULL && viewer->unk4->v10() == 0) {
+        func_000182F8_v100((PhotoObj *)viewer->unk4);
+        func_00004460((struct Unk_func_00004460_0 *) viewer->unk4);
     }
     func_00011714();
 }
@@ -283,7 +282,7 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
     if (__builtin_expect(cur != NULL, 0)) {
         if (cur->IsBusy() == 0) {
             old = (PhItem *)(void *)((PhotoObj *)v)->unk04;
-            func_000182F8_v100(old);
+            func_000182F8_v100((PhotoObj *)old);
             func_00004460((struct Unk_func_00004460_0 *) old);
         }
     }
@@ -306,7 +305,7 @@ void func_00004028(M2C_UNK **v_) {
     void **v = (void **) v_;
     void *l = v[1];
 
-    func_00003C40(v);
+    func_00003C40((PhViewer3C40 *)v);
     ((s32 (*)(s32, s32, s32))func_0000C2A8)((s32) l, 0, 1);
 }
 

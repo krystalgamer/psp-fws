@@ -1145,8 +1145,7 @@ void func_00000920(void) {
 #endif
 
 #if FW_VERSION >= 350
-void func_00000940(struct Unk_func_00000940_0 *arg0) {
-    paf::PhHandler *obj = (paf::PhHandler *)arg0;
+void func_00000940(paf::PhHandler *obj) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
     obj->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000011A4), (void*) (&D_0000CC24));
     obj->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) (&D_0000CC24));
@@ -1154,15 +1153,14 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (NULL));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (NULL));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (NULL));
-    arg0->unk14 |= 0x20;
+    ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
     ((HvPair *)&D_0000CC24)->first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
     ((HvPair *)&D_0000CC24)->second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
-void func_00000940(struct Unk_func_00000940_0 *arg0) {
-    paf::PhHandler *obj = (paf::PhHandler *)arg0;
+void func_00000940(paf::PhHandler *obj) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
     obj->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000011A4), (void*) ((s32) &D_0000ABD0));
     obj->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) ((s32) &D_0000ABD0));
@@ -1170,15 +1168,14 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
-    arg0->unk14 |= 0x20;
+    ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
     ((HvPair *)&D_0000ABD0)->first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
     ((HvPair *)&D_0000ABD0)->second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
-void func_00000940(struct Unk_func_00000940_0 *arg0) {
-    paf::PhHandler *obj = (paf::PhHandler *)arg0;
+void func_00000940(paf::PhHandler *obj) {
     void *sp0;
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
     obj->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) (0));
@@ -1186,7 +1183,7 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
-    arg0->unk14 |= 0x20;
+    ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00003FAC((s32) &D_0000A570, &sp0);
     func_00003F7C(&sp0);
@@ -1225,15 +1222,14 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000940);
 #endif
 
 #if FW_VERSION == 250 || FW_VERSION == 282
-void func_00000940(struct Unk_func_00000940_0 *arg0) {
-    paf::PhHandler *obj = (paf::PhHandler *)arg0;
+void func_00000940(paf::PhHandler *obj) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
     obj->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000888), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
-    arg0->unk14 = (s32) (arg0->unk14 | 0x20);
+    ((struct Unk_func_00000940_0 *)obj)->unk14 = (s32) (((struct Unk_func_00000940_0 *)obj)->unk14 | 0x20);
 }
 #endif
 

@@ -248,7 +248,7 @@ public:
     VMapInsertResult Insert(const VMapPair &kv);
     void Rebalance(VMapNode *n);
     VMapNode *FindNode(const VStr &key);
-    VMapIter Find(const VStr &key) __asm__("func_000038C8");
+    VMapIter Find(const VStr &key);
     VMapIter End() {
         return VMapIter(0);
     }
@@ -921,7 +921,7 @@ void func_00003C04(UpdApp *app);
 #if FW_VERSION == 100
 s32 func_00003C64(void);
 #endif
-void func_00003F14(void *arg0);
+void func_00003F14(UpdState *arg0);
 s32 func_00003F30(UpdState *arg0);
 s32 func_00004010(void);
 void func_00004184(void);

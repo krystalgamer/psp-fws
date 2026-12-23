@@ -2328,8 +2328,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B674);
 #endif
 
 #if FW_VERSION == 100
-void func_00006EA8(void *arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_00006EA8(PhotoObj *obj) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
@@ -2343,18 +2342,17 @@ void func_00006EA8(void *arg0) {
 }
 
 #if FW_VERSION == 100
-s32 func_00006F04(void *arg0, f32 time) {
-    u8 *self = (u8 *) arg0;
+s32 func_00006F04(u8 *obj, f32 time) {
     u8 *p;
-    self[0x1D] = 1;
-    func_00007BF0(self);
+    obj[0x1D] = 1;
+    func_00007BF0(obj);
     p = (u8 *) D_00031DE0;
     if (p == 0) {
-        func_00004B2C(self, D_00030200);
+        func_00004B2C(obj, D_00030200);
         return;
     }
     if (func_000120D0((s32) p) != 0) {
-        func_000183B8((struct Unk_D_00031B40 *) self, D_0003055C, p[0x18], 1, 0);
+        func_000183B8((struct Unk_D_00031B40 *) obj, D_0003055C, p[0x18], 1, 0);
     }
 }
 #else
@@ -2438,7 +2436,7 @@ s32 func_0001B778(s32 arg0) {
         func_0001B74C((struct Unk_func_0001B74C_0 *) arg0, 0.0f);
         return;
     }
-    return func_00006F04((void *) arg0, 0.0f);
+    return func_00006F04((u8 *) arg0, 0.0f);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B778);
@@ -2615,8 +2613,7 @@ static inline void set_show_1BE10(paf::PhWidget *w, bool show) {
     w->UpdateCameras();
 }
 
-extern "C" s32 func_0001BE10(s32 arg0_) {
-    Obj1BE10 *arg0 = (Obj1BE10 *) arg0_;
+extern "C" s32 func_0001BE10(Obj1BE10 *arg0) {
     func_000072C0(arg0, 0.3f);
     D_00031B30->PageOpen((const char *) &D_000305F4, 0, 0);
     paf::PhWidget *w1 = D_00031B30->FindWidget(D_0002298C);
@@ -3436,9 +3433,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F424);
 #endif
 
 #if FW_VERSION == 100
-float func_0001F424(void *arg0, void *arg1) {
-    PhotoVec2 *obj = (PhotoVec2 *)arg0;
-    PhotoVec2 *obj2 = (PhotoVec2 *)arg1;
+float func_0001F424(PhotoVec2 *obj, PhotoVec2 *obj2) {
     return (obj->x * obj2->x) + (obj->y * obj2->y);
 }
 #endif
@@ -3510,7 +3505,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev_, void *arg2) {
     float prevLen = func_0001F3EC((const f32 *)&D_00024700, 128.0f);
     float cosVal = 0.0f;
     if (len > 0.0f && prevLen > 0.0f) {
-        cosVal = func_0001F424(&v, &D_00024700) / (func_0001F3A8((const f32 *)&v) * func_0001F3A8((const f32 *)&D_00024700));
+        cosVal = func_0001F424((PhotoVec2 *)&v, (PhotoVec2 *)&D_00024700) / (func_0001F3A8((const f32 *)&v) * func_0001F3A8((const f32 *)&D_00024700));
     }
 
     float diff = (len > prevLen) ? (len - prevLen) : (prevLen - len);
@@ -4043,7 +4038,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A97C);
 
 #if FW_VERSION < 201
 void func_0000AB90(s32 arg0, s32 arg1) {
-    func_0000ABB4(arg1, arg0);
+    func_0000ABB4((SelfABB4 *)arg1, arg0);
 }
 
 #if FW_VERSION == 100
@@ -4075,40 +4070,39 @@ extern const char D_00023BB4[];
 
 extern "C" void func_0000B154(s32, void *, void *);
 
-extern "C" s32 func_0000ABB4(s32 arg0_, s32 arg1) {
-    SelfABB4 *self = (SelfABB4 *) arg0_;
-    s32 idx = func_0000A960(self);
+extern "C" s32 func_0000ABB4(SelfABB4 *obj, s32 arg1) {
+    s32 idx = func_0000A960(obj);
 
     if (arg1 == -1) {
-        self->w->vfunc6C((idx << 16) | 0x30, 1);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B60), idx << 16);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B78), (idx << 16) | 0xE);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B98), (idx << 16) | 0x7);
+        obj->w->vfunc6C((idx << 16) | 0x30, 1);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B60), idx << 16);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B78), (idx << 16) | 0xE);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B98), (idx << 16) | 0x7);
         Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00023BB4, -1));
-        self->w->vfuncB0(&s, (idx << 16) | 4);
+        obj->w->vfuncB0(&s, (idx << 16) | 4);
     } else if (arg1 < 0) {
         goto err;
     } else if (arg1 != 2 && arg1 != 3) {
     err:
-        self->w->vfunc6C((idx << 16) | 0x30, 1);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023A9C), idx << 16);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023AB8), (idx << 16) | 0xE);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023ADC), (idx << 16) | 0x7);
+        obj->w->vfunc6C((idx << 16) | 0x30, 1);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023A9C), idx << 16);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023AB8), (idx << 16) | 0xE);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023ADC), (idx << 16) | 0x7);
         Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00023B00, -1));
-        self->w->vfuncB0(&s, (idx << 16) | 4);
+        obj->w->vfuncB0(&s, (idx << 16) | 4);
     } else {
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B1C), (idx << 16) | 2);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B2C), (idx << 16) | 0xF);
-        Str_000038CC name = func_000101C4((const char *const *) &self->item->GetName().buf);
-        self->w->vfuncB0(&name, (idx << 16) | 4);
-        PhDateTime dt = ((PhDateTime (*)(void *)) func_0001A6C8)(self->item);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B1C), (idx << 16) | 2);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B2C), (idx << 16) | 0xF);
+        Str_000038CC name = func_000101C4((const char *const *) &obj->item->GetName().buf);
+        obj->w->vfuncB0(&name, (idx << 16) | 4);
+        PhDateTime dt = ((PhDateTime (*)(void *)) func_0001A6C8)(obj->item);
         if (dt.year != 0) {
             Str_000038CC ds = func_000205C0(&dt);
-            self->w->vfuncB0(&ds, (idx << 16) | 5);
+            obj->w->vfuncB0(&ds, (idx << 16) | 5);
         }
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B44), (idx << 16) | 0xA);
-        self->w->SetTexture(D_00031B30->GetTexture(D_00023B50), (idx << 16) | 0xB);
-        self->unkC = (s32) func_00027600(self->item, 0x48, 0x36, 1, (void *) func_0000B154, self, 1);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B44), (idx << 16) | 0xA);
+        obj->w->SetTexture(D_00031B30->GetTexture(D_00023B50), (idx << 16) | 0xB);
+        obj->unkC = (s32) func_00027600(obj->item, 0x48, 0x36, 1, (void *) func_0000B154, obj, 1);
     }
 }
 #else
@@ -4231,7 +4225,7 @@ void func_0000B664(PhotoObj *arg0, void ** arg1) {
             func_00027044(temp_v0);
             arg0->unk10 = 0;
         }
-        func_0000B73C((s32) arg0, (s32) arg1);
+        func_0000B73C((ObjB73C *) arg0, (ItemB73C *) arg1);
     }
 }
 
@@ -4288,32 +4282,30 @@ extern const char D_00023B44[];
 extern const char D_00023B50[];
 extern "C" void func_0001B280(void *, void (*)(s32, s32, s32), void *);
 
-extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
-    ObjB73C *self = (ObjB73C *) arg0;
-    ItemB73C *item = (ItemB73C *) arg1;
-    s32 idx = func_0000B720(self);
-    self->w->SetTexture(D_00031B30->GetTexture(D_000304A4), idx << 16);
-    self->w->SetTexture(D_00031B30->GetTexture(D_00023C10), (idx << 16) | 0xE);
-    self->w->SetTexture(D_00031B30->GetTexture(D_00023C28), (idx << 16) | 7);
+extern "C" s32 func_0000B73C(ObjB73C *obj, ItemB73C *item) {
+    s32 idx = func_0000B720(obj);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_000304A4), idx << 16);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00023C10), (idx << 16) | 0xE);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00023C28), (idx << 16) | 7);
     paf::View *v2 = paf::View::Find((const char *) &D_000301E8);
     if (v2 != NULL) {
-        self->w->SetTexture(v2->GetTexture(D_00023C40), (idx << 16) | 0x1C);
-        self->w->SetTexture(v2->GetTexture(D_00023C50), (idx << 16) | 0x1D);
+        obj->w->SetTexture(v2->GetTexture(D_00023C40), (idx << 16) | 0x1C);
+        obj->w->SetTexture(v2->GetTexture(D_00023C50), (idx << 16) | 0x1D);
     }
-    self->w->SetTexture(D_00031B30->GetTexture(D_00023B44), (idx << 16) | 0xA);
-    self->w->SetTexture(D_00031B30->GetTexture(D_00023B50), (idx << 16) | 0xB);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00023B44), (idx << 16) | 0xA);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00023B50), (idx << 16) | 0xB);
     if (item->f10->f28 >= 4) {
         Glob31B40_B73C *g = (Glob31B40_B73C *) D_00031B40;
         if (g != NULL && g->f1C == 0 && g->f4->f10 == item) {
-            if (((u32)((PhotoObj *)self->w)->unk10 >> 4) & 1) {
-                ((paf::PhXmList *)(self->w))->AnimIconPlay(idx, 0.5f);
+            if (((u32)((PhotoObj *)obj->w)->unk10 >> 4) & 1) {
+                ((paf::PhXmList *)(obj->w))->AnimIconPlay(idx, 0.5f);
             }
         }
-        self->w->vfuncB0(&func_0000F110((PhNamedFile *) item), (idx << 16) | 4);
+        obj->w->vfuncB0(&func_0000F110((PhNamedFile *) item), (idx << 16) | 4);
         if (item->f28 < 2) {
-            func_0001B280(item, func_0000BCCC, self);
+            func_0001B280(item, func_0000BCCC, obj);
         } else {
-            func_0000BB6C((s32) self, item->v14());
+            func_0000BB6C((s32) obj, item->v14());
         }
     }
 }
@@ -4339,7 +4331,7 @@ void func_0000BD04(PhBrowse *b) {
     u32 i;
 
     for (i = 0; i < b->list->Count(); i++) {
-        if (func_0001A984((s32) b->list->At(i)) >= 0) {
+        if (func_0001A984((PhFmtItem *) b->list->At(i)) >= 0) {
             break;
         }
     }
@@ -4741,7 +4733,7 @@ void func_0000C974(PhListOwner2 *o) {
         }
         if (it->IsBusy() == 0) {
             func_00004460((struct Unk_func_00004460_0 *) it);
-            func_000182F8_v100(it);
+            func_000182F8_v100((PhotoObj *)it);
         }
     }
     paf::PhXmList *l = o->list;
@@ -4884,7 +4876,7 @@ void func_0000CEB8(PhotoFlags *arg0) {
     vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     arg0->unk14 = 0;
-    func_0000C488(arg0);
+    func_0000C488((PhC488Ctx *)arg0);
 }
 #endif
 
@@ -4913,29 +4905,28 @@ struct PhC488Ctx {
     u8 unkC;
 };
 
-void func_0000C488(void *arg0) {
-    PhC488Ctx *self = (PhC488Ctx *) arg0;
-    if (self->unk8->v14() == 0) {
+void func_0000C488(PhC488Ctx *ctx) {
+    if (ctx->unk8->v14() == 0) {
         return;
     }
-    vec4 pos = self->list->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    self->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-144.0f, pos.y, pos.z, 1.0f));
+    vec4 pos = ctx->list->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    ctx->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-144.0f, pos.y, pos.z, 1.0f));
     if (D_00031B3C != 0) {
         func_0000F7C0((PhWidgetHolder *) D_00031B38, -240.0f);
         func_00010BC8(9);
     } else {
         func_00010BC8(6);
     }
-    self->list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
-    self->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    self->list->FocusOut(100.0f);
-    PhC488V14 *cur = (PhC488V14 *) func_0000EE48((PhListOwner2 *) self);
+    ctx->list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
+    ctx->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    ctx->list->FocusOut(100.0f);
+    PhC488V14 *cur = (PhC488V14 *) func_0000EE48((PhListOwner2 *) ctx);
     if (cur->v10() == 1) {
         sceVshCommonGui_7B52F0E6(D_00031B30, (const char *) &D_00023A2C, D_00023D1C, 0, D_00023D38, 0);
     } else {
         sceVshCommonGui_7B52F0E6(D_00031B30, (const char *) &D_0003075C, D_00023CC4, 0, D_00023CE0, D_00023CF8);
     }
-    self->unkC = 1;
+    ctx->unkC = 1;
 }
 #elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C488);
@@ -6251,8 +6242,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000134F4);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001359C);
 
-void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
-    PhotoObj *obj = (PhotoObj *)arg1;
+void func_000135DC(M2C_UNK **arg0, PhotoObj *obj) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
     M2C_UNK *temp_v1;
@@ -6262,13 +6252,13 @@ void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
     temp_v0 = (M2C_UNK *)((PhotoObj *)temp_v1)->unk08;
     obj->unk00 = (s32)(temp_v1);
     obj->unk04 = (s32)(temp_v0);
-    ((PhotoObj *)temp_v1)->unk08 = (s32)(arg1);
+    ((PhotoObj *)temp_v1)->unk08 = (s32)(obj);
     if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+        *temp_v0 = obj;
     }
     if (temp_a2 == NULL) {
         *arg0 = temp_v1;
-    } else if ((M2C_UNK *)((PhotoObj *)temp_a2)->unk04 == arg1) {
+    } else if ((M2C_UNK *)((PhotoObj *)temp_a2)->unk04 == obj) {
         ((PhotoObj *)temp_a2)->unk04 = (s32)(temp_v1);
     } else {
         ((PhotoObj *)temp_a2)->unk08 = (s32)(temp_v1);
@@ -6294,11 +6284,10 @@ Arr_0001362C::~Arr_0001362C() {
 }
 
 void func_0001366C(s32 arg0) {
-    func_00013688(arg0);
+    func_00013688((PhotoObj *)arg0);
 }
 
-void func_00013688(s32 arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_00013688(PhotoObj *obj) {
     obj->unk00 = 0;
     obj->unk04 = 0;
 }
@@ -7098,7 +7087,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00024FA0);
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 void func_00024FA0(s32 arg0, M2C_UNK arg1) {
-    func_00024FC4(arg1, arg0);
+    func_00024FC4((PhotoObj *)arg1, arg0);
 }
 #endif
 
@@ -7800,7 +7789,7 @@ void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     case 7:
     case 80:
         if (D_00031B40 != NULL) {
-            func_00006EA8(D_00031B40);
+            func_00006EA8((PhotoObj *)D_00031B40);
         }
         break;
     case 82:
@@ -8014,8 +8003,8 @@ PhItem *func_000107EC(PhItem *self) {
         do {
             j--;
             c = l->GetItem(j);
-        } while (j > 0 && c->IsBusy() == 0 && func_0001A984((s32) c) < 0);
-        if (c->IsBusy() == 0 && func_0001A984((s32) c) >= 2) {
+        } while (j > 0 && c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) < 0);
+        if (c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) >= 2) {
             return c;
         }
     }
@@ -8046,8 +8035,8 @@ PhItem *func_000108FC(PhItem *self) {
         do {
             j++;
             c = l->GetItem(j);
-        } while (j < l->Count() - 1 && c->IsBusy() == 0 && func_0001A984((s32) c) < 0);
-        if (c->IsBusy() == 0 && func_0001A984((s32) c) >= 2) {
+        } while (j < l->Count() - 1 && c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) < 0);
+        if (c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) >= 2) {
             return c;
         }
     }

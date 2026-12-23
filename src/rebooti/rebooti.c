@@ -107,7 +107,7 @@ extern RebootState D_00016D04;
 void func_000034F8(void);
 s32 func_00000D40(u32 *, char *, char *, char *);
 void func_000010E4(RebootParam *);
-char *strncpy(char *, const char *, u32);
+char *strncpy(char *, const char *, s32);
 
 #define REBOOT_DEBUG_LED(code) do { \
     u32 _cpuid; \

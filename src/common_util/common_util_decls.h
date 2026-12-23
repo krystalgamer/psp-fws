@@ -30,6 +30,8 @@ extern "C" {
 namespace vsh {
 class RebootLock {
 public:
+    RebootLock();
+    ~RebootLock();
     void Init();
     void Exit();
     void Reboot();
@@ -205,10 +207,6 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
-void _ZN3vsh10RebootLockC1Ev(void);
-void _ZN3vsh10RebootLockD1Ev(void);
-void _ZN3vsh9PowerLockC1Ev(void);
-void _ZN3vsh9PowerLockD1Ev(s32 *arg0);
 M2C_UNK func_00000000(...);
 s32 func_00000168(const char *path, char *dir, char *name);
 int func_00000920(void *value);
@@ -225,7 +223,11 @@ void func_000012C0(void);
 void func_000012F8(void);
 void func_000013B0(RegCat100 *arg0, const char *path);
 void func_0000148C(s32 arg0, s32 arg1);
+#if FW_VERSION < 150
+void func_00001550(CuRegHandle *arg0);
+#else
 void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
+#endif
 s32 func_000016F4(RegCat100 *arg0, const char *name, char *buf, s32 size);
 s32 func_00001830(RegCat100 *arg0, const char *name, const char *str);
 void func_00001974(SysFile100 *arg0, const char *path);
@@ -349,7 +351,11 @@ void sceVshCommonUtil_8BC15F89(void);
 void sceVshCommonUtil_92DFBA5B(void);
 void sceVshCommonUtil_9480072F(void);
 void sceVshCommonUtil_951BC384(void);
+#if FW_VERSION < 150
+void sceVshCommonUtil_98E57F6D(CuRegHandle *arg0);
+#else
 void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
+#endif
 void sceVshCommonUtil_9E42444E(s32 arg0, s32 arg1, s32 arg2);
 void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path);
 void sceVshCommonUtil_A2A69900(void);

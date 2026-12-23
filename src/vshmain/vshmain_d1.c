@@ -21,7 +21,7 @@ void func_0001E734(paf::PhHandler *arg0) {
     } else {
         temp_v0 = ((void **) D_0001A9C0->FindWidget((char const*) ("mlist_optionmenu")));
         if (temp_v0 != NULL) {
-            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8((s32) D_0003089C)));
+            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }
@@ -36,7 +36,7 @@ void func_00010174(void) {
     if (D_0001A708 != col || D_0001A70C != item) {
         D_0001A708 = col;
         D_0001A70C = item;
-        vsh::OptionMenu::SetItemNum(func_000165C8((s32) D_0003089C));
+        vsh::OptionMenu::SetItemNum(func_000165C8(D_0003089C));
     }
 }
 

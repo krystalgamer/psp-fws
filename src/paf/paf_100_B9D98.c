@@ -157,7 +157,8 @@ extern "C" s32 func_000BA09C(FontLib_BA09C *lib, FontInfo_BA09C *out, s32 idx) {
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BA09C);
 #endif
 #if FW_VERSION == 100
-extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
+struct FontCtxBAF70;
+extern "C" s32 func_000BAF70(FontCtxBAF70 *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_000BA18C(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
     *err = 0;
@@ -177,7 +178,7 @@ extern "C" s32 func_000BA18C(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
         if (__builtin_expect(*err != 0, 0)) {
             return 0;
         }
-        return func_000BAF70(arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
+        return func_000BAF70((FontCtxBAF70 *)arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
     }
     if (*err == 0) {
         *err = 0x80460003;
@@ -192,7 +193,7 @@ struct Obj_BA260 {
     s32 f0, f4, f8, fC, f10;
     s32 f14, f18, f1C, f20;
 };
-extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000BAF70(FontCtxBAF70 *, s32, s32, void *, void *, s32, u32 *);
 extern "C" s32 func_000BA260(Obj_BA260 *self, s32 a1, s32 a2, u32 *err) {
     s32 mode;
     switch (a2) {
@@ -214,13 +215,13 @@ extern "C" s32 func_000BA260(Obj_BA260 *self, s32 a1, s32 a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000BAF70(self, 0, a1, 0, 0, mode, err);
+    return func_000BAF70((FontCtxBAF70 *)self, 0, a1, 0, 0, mode, err);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BA260);
 #endif
 #if FW_VERSION == 100
-extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000BAF70(FontCtxBAF70 *, s32, s32, void *, void *, s32, u32 *);
 extern "C" s32 func_000BA300(void *a0, void *a1, void *a2, u32 *err) {
     if (a1 == 0) {
         *err = 0x80460003;
@@ -230,12 +231,13 @@ extern "C" s32 func_000BA300(void *a0, void *a1, void *a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000BAF70(a0, 0, 0, a1, a2, 4, err);
+    return func_000BAF70((FontCtxBAF70 *)a0, 0, 0, a1, a2, 4, err);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BA300);
 #endif
-extern "C" s32 func_000BB0D0(struct Own_BA36C *);
+struct FontSlot_BB0D0;
+extern "C" s32 func_000BB0D0(FontSlot_BB0D0 *);
 
 extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
     s32 r = 0x80460003;
@@ -243,7 +245,7 @@ extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
         if (o->flag != 0) {
             o->flag = 0;
             o->owner->cnt->n--;
-            func_000BB0D0(o->owner);
+            func_000BB0D0((FontSlot_BB0D0 *)o->owner);
             func_000BB228(o);
         }
         r = 0;
@@ -765,8 +767,7 @@ struct FontSlotBAF70 {
 extern "C" u8 *func_000BB08C(void *);
 extern "C" void *func_000BB3E0(void *, s32, s32, void *, void *, s32, u32 *);
 
-extern "C" s32 func_000BAF70(void *arg0, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
-    FontCtxBAF70 *ctx = (FontCtxBAF70 *)arg0;
+extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
     *outErr = 0;
     if (ctx == 0) {
         *outErr = 0x80460002;
@@ -849,8 +850,7 @@ struct FontSlot_BB0D0 {
 struct Cb4430;
 extern "C" s32 func_000BEEE4(Cb4430 *, u32, s32);
 
-extern "C" s32 func_000BB0D0(struct Own_BA36C *arg0) {
-    FontSlot_BB0D0 *slot = (FontSlot_BB0D0 *) arg0;
+extern "C" s32 func_000BB0D0(FontSlot_BB0D0 *slot) {
     if (slot->opened == 0) {
         return 0;
     }

@@ -298,7 +298,11 @@ void func_000008E0(...);
 void func_000008F8(...);
 void func_00000920(void);
 void func_00000924(...);
+#ifdef __cplusplus
+void func_00000940(paf::PhHandler *obj);
+#else
 void func_00000940(struct Unk_func_00000940_0 *arg0);
+#endif
 void func_00000948(void);
 void func_00000968(void *arg0);
 void func_00000AD0(void);
@@ -429,7 +433,7 @@ s32 func_00005FCC(s32, s32);
 void func_00006068(void);
 M2C_UNK func_000061BC(...);
 s32 func_00006394(void);
-s32 func_00007A9C(void *arg0);
+s32 func_00007A9C(s32 *src);
 void func_000081F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00008684(s32 arg0, s32 arg1);
 void func_000086D4(void);

@@ -1524,7 +1524,7 @@ s32 func_00001210(void *arg) {
             app->unk5C = type;
             app->unk64 = 0;
             app->unk60 = 0;
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             return type;
         }
         n = sceUpdateDownloadReadData(buf, sizeof(buf), &info);
@@ -1563,7 +1563,7 @@ s32 func_00001210(void *arg) {
             app->unk64 = err;
             app->unk5C = type;
             app->unk60 = 0;
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             return type;
         }
         if (((s32 (*)(UpdApp *, void *, s32))func_00003F30)(app, buf, n) != n) {
@@ -1571,13 +1571,13 @@ s32 func_00001210(void *arg) {
             app->unk5C = type;
             app->unk64 = 0;
             app->unk60 = 0;
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             return type;
         }
         remain -= n;
         app->unk48 = total - remain;
     }
-    func_00003F14(app);
+    func_00003F14((UpdState *)app);
     app->unk64 = 0;
     app->unk5C = 0;
     app->unk60 = 0;
@@ -2378,7 +2378,7 @@ void func_00002D84(void) {
         case 2:
         case 9:
         case 10:
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             func_000019CC((M2C_UNK *) D_00007A0C, 0, 0);
             break;
         case 4:
@@ -2388,21 +2388,21 @@ void func_00002D84(void) {
             func_000019CC((M2C_UNK *) D_000079E4, err, 0);
             break;
         case 6:
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             func_000019CC((M2C_UNK *) D_00007A0C, err, 0);
             break;
         case 7:
             func_000019CC((M2C_UNK *) D_00007930, err, 0);
             break;
         case 8:
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             break;
         case 12:
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             func_000019CC((M2C_UNK *) D_00007968, 0, 0);
             break;
         case 13:
-            func_00003F14(app);
+            func_00003F14((UpdState *)app);
             func_000019CC((M2C_UNK *) D_00007980, 0, 0);
             break;
         case 14:
@@ -3497,8 +3497,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000058D8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_00003F14(void *arg0) {
-    UpdState *obj = (UpdState *)arg0;
+void func_00003F14(UpdState *obj) {
     if (obj->flag60 != 0) {
         obj->flag60 = 0U;
         sceIoClose(obj->fd5C);
@@ -3507,20 +3506,20 @@ void func_00003F14(void *arg0) {
 #endif
 
 #if FW_VERSION == 201
-void func_00003F14(void *arg0) {
-    sceIoClose(((UpdState *)arg0)->fd60);
+void func_00003F14(UpdState *arg0) {
+    sceIoClose(arg0->fd60);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00003F14(void *arg0) {
-    sceIoClose(((UpdState *)arg0)->fd50);
+void func_00003F14(UpdState *arg0) {
+    sceIoClose(arg0->fd50);
 }
 #endif
 
 #if FW_VERSION == 102
-void func_00003F14(void *arg0) {
-    sceIoClose(((UpdState *)arg0)->fd4C);
+void func_00003F14(UpdState *arg0) {
+    sceIoClose(arg0->fd4C);
 }
 #endif
 

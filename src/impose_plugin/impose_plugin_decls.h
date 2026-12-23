@@ -94,8 +94,13 @@ M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);
+#if FW_VERSION < 201
+void func_0000015C(ImposeWidget *arg0);
+void func_00000180(ImposeWidget *arg0);
+#else
 void func_0000015C(struct Unk_func_0000015C_0 *arg0);
 void func_00000180(struct Unk_func_00000180_0 *arg0);
+#endif
 void func_000001A4(void);
 void func_000003BC(void);
 void func_000003BC_v150(s32 arg0);

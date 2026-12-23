@@ -90,7 +90,7 @@ void func_000767EC(void *arg0, s32 idx, s32 a) {
 
 void paf::PhLabelText::ReleaseSurface() {
     struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
-    func_0004BF08((s32) arg0->appear->stext);
+    func_0004BF08((u8 *) arg0->appear->stext);
 }
 
 float func_0007682C(void *arg0) {

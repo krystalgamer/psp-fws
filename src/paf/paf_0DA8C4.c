@@ -5,15 +5,8 @@
 #define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
 paf::PhButton::~PhButton() {
 }
-#else
-void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0) {
-    *arg0 = &D_00199D28;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-#endif
 
 #if FW_VERSION == 100
 /* lang: c++ */
@@ -87,18 +80,7 @@ void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0) {
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION != 100
-void func_000DA89C(M2C_UNK **arg0) {
-    *arg0 = &D_00199D28;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
 
-void func_000DA8C4(M2C_UNK **arg0) {
-    *arg0 = &D_00199D28;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
 
 #if FW_VERSION == 100
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
@@ -3274,18 +3256,17 @@ struct Layout_86FB8 {
     paf::PhWidget *w358;
 };
 
-extern "C" void func_00086FB8(char *arg0) {
-    Layout_86FB8 *self = (Layout_86FB8 *)arg0;
-    u32 flags = self->flags;
+extern "C" void func_00086FB8(Layout_86FB8 *layout) {
+    u32 flags = layout->flags;
     float y;
     if (flags & 0x20) {
-        y = self->f33C + self->f324;
+        y = layout->f33C + layout->f324;
     } else if (flags & 0x10) {
-        y = self->f33C;
+        y = layout->f33C;
     } else {
-        y = self->f33C + self->f324 * 0.5f;
+        y = layout->f33C + layout->f324 * 0.5f;
     }
-    paf::PhWidget *w = self->w358;
+    paf::PhWidget *w = layout->w358;
     vec4 pos;
     pos.x = 0.0f;
     pos.y = y;
@@ -3550,8 +3531,7 @@ struct PafVec {
     s32 cnt;
 };
 
-s32 func_000E1520(s32 arg0) {
-    PafVec *v = (PafVec *)arg0;
+s32 func_000E1520(PafVec *v) {
     char *d = v->data;
     if (d) {
         s32 i = v->cnt - 1;

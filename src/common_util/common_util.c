@@ -1174,10 +1174,8 @@ INCLUDE_ASM("nonmatchings/common_util", func_00000724);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
 
-INCLUDE_ASM("nonmatchings/common_util", func_000007AC);
-
-void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
-    if ((*arg0 & 1) == 0) {
+vsh::PowerLock::~PowerLock() {
+    if ((*(s32 *)this & 1) == 0) {
 
     } else {
         scePowerCancelRequest();
@@ -1219,10 +1217,8 @@ void sceVshCommonUtil_50B05438(s32 arg0, s32 arg1) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
 
-INCLUDE_ASM("nonmatchings/common_util", func_0000073C);
-
-void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
-    if ((*arg0 & 1) == 0) {
+vsh::PowerLock::~PowerLock() {
+    if ((*(s32 *)this & 1) == 0) {
 
     } else {
         scePowerCancelRequest();
@@ -1349,19 +1345,6 @@ INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9GetMsInfoEPjS0_S0_S0_);
 INCLUDE_ASM("nonmatchings/common_util", func_00001A44);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
-
-void func_00001ACC(s32 *arg0) {
-    if ((*arg0 & 1) == 0) {
-
-    } else {
-        scePowerCancelRequest();
-    }
-    if (D_0000E7A0 != 0) {
-        ((M2C_UNK (*)(M2C_UNK)) D_0000E7A0)(0);
-    } else {
-        sceKernelPowerUnlock(0);
-    }
-}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1369,23 +1352,13 @@ INCLUDE_ASM("nonmatchings/common_util", func_000012C0);
 #endif
 
 #if FW_VERSION == 100
-void func_000012C0(void) {
-    sceKernelPowerLock(0);
-}
-
-void _ZN3vsh9PowerLockC1Ev(void) {
+vsh::PowerLock::PowerLock() {
     sceKernelPowerLock(0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_000012F8);
-#endif
-
-#if FW_VERSION == 100
-void func_000012F8(void) {
-    sceKernelPowerUnlock(0);
-}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1395,8 +1368,8 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001648);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
-    if ((*arg0 & 1) == 0) {
+vsh::PowerLock::~PowerLock() {
+    if ((*(s32 *)this & 1) == 0) {
 
     } else {
         scePowerCancelRequest();
@@ -1410,7 +1383,7 @@ void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
+vsh::PowerLock::~PowerLock() {
     sceKernelPowerUnlock(0);
 }
 #endif
@@ -1436,19 +1409,11 @@ INCLUDE_ASM("nonmatchings/common_util", RebootLock_Lock);
 
 INCLUDE_ASM("nonmatchings/common_util", RebootLock_Unlock);
 
-void func_00001CD0(void) {
+vsh::RebootLock::RebootLock() {
     RebootLock_Lock();
 }
 
-void _ZN3vsh10RebootLockC1Ev(void) {
-    RebootLock_Lock();
-}
-
-void func_00001D08(void) {
-    RebootLock_Unlock();
-}
-
-void _ZN3vsh10RebootLockD1Ev(void) {
+vsh::RebootLock::~RebootLock() {
     RebootLock_Unlock();
 }
 
@@ -1558,9 +1523,7 @@ INCLUDE_ASM("nonmatchings/common_util", RebootLock_Lock);
 
 INCLUDE_ASM("nonmatchings/common_util", RebootLock_Unlock);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00000940);
-
-void _ZN3vsh10RebootLockC1Ev(void) {
+vsh::RebootLock::RebootLock() {
     RebootLock_Lock();
 }
 #endif
@@ -1568,12 +1531,6 @@ void _ZN3vsh10RebootLockC1Ev(void) {
 #if FW_VERSION >= 350
 void func_00000978(void) {
     sceVshCommonUtil_EA163CDB();
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00000978(void) {
-    RebootLock_Unlock();
 }
 #endif
 
@@ -1589,7 +1546,7 @@ void sceVshCommonUtil_A2A69900(void) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void _ZN3vsh10RebootLockD1Ev(void) {
+vsh::RebootLock::~RebootLock() {
     RebootLock_Unlock();
 }
 
@@ -1681,21 +1638,20 @@ void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
 #endif
 
 #if FW_VERSION < 150
-void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
-    CuRegHandle *obj = (CuRegHandle *)arg0;
+void func_00001550(CuRegHandle *obj) {
     s32 temp_a0;
     s32 temp_a0_2;
 
-    temp_a0 = arg0->unk4;
+    temp_a0 = obj->regOrFd;
     if (temp_a0 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushCategory(temp_a0);
         }
-        sceRegCloseCategory(arg0->unk4);
+        sceRegCloseCategory(obj->regOrFd);
     }
     temp_a0_2 = obj->regHandle;
     if (temp_a0_2 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
         sceRegCloseRegistry(obj->regHandle);
@@ -1728,21 +1684,20 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_63FFE887);
 #endif
 
 #if FW_VERSION < 150
-void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
-    CuRegHandle *obj = (CuRegHandle *)arg0;
+void sceVshCommonUtil_98E57F6D(CuRegHandle *obj) {
     s32 temp_a0;
     s32 temp_a0_2;
 
-    temp_a0 = arg0->unk4;
+    temp_a0 = obj->regOrFd;
     if (temp_a0 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushCategory(temp_a0);
         }
-        sceRegCloseCategory(arg0->unk4);
+        sceRegCloseCategory(obj->regOrFd);
     }
     temp_a0_2 = obj->regHandle;
     if (temp_a0_2 != 0) {
-        if (arg0->padC[0] != 0) {
+        if (*((u8 *)&obj->unkC) != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
         sceRegCloseRegistry(obj->regHandle);

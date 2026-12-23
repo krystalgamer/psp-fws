@@ -1446,7 +1446,7 @@ int paf::Surface::Lock() {
 
     if (*((u8 *) this + 0x54) == 0) {
         *((u8 *) this + 0x54) = 1;
-        return func_0008F7F0(this, 0);
+        return func_0008F7F0((Surf8F7F0 *)this, 0);
     }
     return 0;
 }
@@ -1519,7 +1519,7 @@ int paf::Surface::Copy(int page, const void *src, ImageOrder order, int stride) 
         return 0x66;
     }
     PafSemaLock lock((s32 *) func_000AA6B8((u32) s->f60));
-    u8 *dst = (u8 *) func_0008F7F0(this, page);
+    u8 *dst = (u8 *) func_0008F7F0((Surf8F7F0 *)this, page);
     if (dst == 0) {
         return 0x64;
     }
@@ -1628,7 +1628,7 @@ int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int
         ((SurfCopy *) src.ptr)->unk1C != self->unk1C) {
         return 0x67;
     }
-    void *row = (void *) func_0008F7F0(src.ptr, srcPage);
+    void *row = (void *) func_0008F7F0((Surf8F7F0 *)src.ptr, srcPage);
     if (row == 0) {
         return 0x64;
     }
@@ -1665,17 +1665,16 @@ struct Surf8F7F0 {
     u32 pad5C;
     u8 *buf60;
 };
-extern "C" int func_0008F7F0(void *arg0, int y) {
-    Surf8F7F0 *self = (Surf8F7F0 *) arg0;
+extern "C" int func_0008F7F0(Surf8F7F0 *surf, int y) {
     u8 *buf;
-    if (self->buf58 != 0) {
-        buf = self->buf58;
-    } else if (self->buf60 != 0) {
-        buf = self->buf60;
+    if (surf->buf58 != 0) {
+        buf = surf->buf58;
+    } else if (surf->buf60 != 0) {
+        buf = surf->buf60;
     } else {
         return 0;
     }
-    return (int) (buf + self->stride * y);
+    return (int) (buf + surf->stride * y);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F7F0);
@@ -2305,10 +2304,7 @@ struct SemaLock_91848 {
     ~SemaLock_91848() { sceKernelSignalSema(*s, 1); }
 };
 
-extern "C" s32 func_00091848(s32 arg0, s32 arg1, s32 arg2) {
-    Pool_91848 *p = (Pool_91848 *) arg0;
-    Node_91848 *a = (Node_91848 *) arg1;
-    void *b = (void *) arg2;
+extern "C" s32 func_00091848(Pool_91848 *p, Node_91848 *a, void *b) {
     SemaLock_91848 lock(&p->sema);
     if (a != 0 && b != 0) {
         p->sent.prev = a;

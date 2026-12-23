@@ -2282,7 +2282,11 @@ s32 func_0000A008(s32, s32, s32);
 s32 func_0000A1B4(s32, s32, s32);
 void func_0000A3E8(void);
 M2C_UNK func_0000A41C(s32, M2C_UNK);
+#if FW_VERSION < 350
+void func_0000A91C(PremoObj *obj);
+#else
 void func_0000A91C(struct Unk_func_0000A91C_0 *arg0);
+#endif
 s32 func_0000A958(struct Unk_func_0000A958_0 *arg0);
 void func_0000A9F8(struct Unk_func_0000A9F8_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 M2C_UNK func_0000AA44(...);
@@ -2437,9 +2441,17 @@ s32 func_0001729C(s32);
 s32 func_000176F4(struct Unk_func_000176F4_0 *arg0);
 s32 func_0001771C(PremoObj *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000178C8(s32);
+#if FW_VERSION < 350
+s32 func_00017F2C(PremoObj *obj);
+#else
 s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0);
+#endif
 M2C_UNK func_00017F88(s32);
+#if FW_VERSION < 350
+s32 func_00018058(PremoObj *obj);
+#else
 s32 func_00018058(struct Unk_func_00018058_0 *arg0);
+#endif
 void func_00018074(struct Unk_func_00018074_0 *arg0);
 void func_00018090(struct Unk_func_00018090_0 *arg0);
 void func_000180AC(s32 arg0);
@@ -2531,7 +2543,11 @@ s32 func_00019ED4(struct Unk_func_00019ED4_0 *arg0);
 M2C_UNK func_0001A0CC(s32);
 s32 func_0001A23C(struct Unk_func_0001A23C_0 *arg0, s32 arg1);
 M2C_UNK func_0001A298(s32);
+#if FW_VERSION < 350
+s32 func_0001AA34(PremoObj *obj);
+#else
 s32 func_0001AA34(struct Unk_func_0001AA34_0 *arg0);
+#endif
 void func_0001AAF0(struct Unk_func_0001AAF0_0 *arg0);
 void func_0001AB0C(struct Unk_func_0001AB0C_0 *arg0, s32 arg1);
 void func_0001AB28(s32 arg0);
@@ -2640,7 +2656,11 @@ M2C_UNK func_0001E47C(s32);
 s32 func_0001E59C(struct Unk_func_0001AD50_0 *arg0);
 s32 func_0001E5BC(struct Unk_func_0001E5BC_0 *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_0001E5CC(s32);
+#if FW_VERSION < 330
+s32 func_0001E81C(PremoObj *obj);
+#else
 s32 func_0001E81C(struct Unk_func_0001E81C_0 *arg0);
+#endif
 s32 func_0001E918(struct Unk_func_0001E918_0 *arg0);
 s32 func_0001E96C(struct Unk_func_0001E96C_0 *arg0);
 M2C_UNK func_0001E994(s32);
@@ -2670,7 +2690,11 @@ M2C_UNK func_0001F908(s32);
 s32 func_0001FA70(struct Unk_func_0001AD50_0 *arg0);
 s32 func_0001FA90(struct Unk_func_0001FA90_0 *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_0001FAA0(s32);
+#if FW_VERSION < 330
+s32 func_0001FCA4(PremoObj *obj);
+#else
 s32 func_0001FCA4(struct Unk_func_0001FCA4_0 *arg0);
+#endif
 s32 func_0001FDA0(struct Unk_func_0001FDA0_0 *arg0);
 s32 func_0001FDF8(struct Unk_func_0001FDF8_0 *arg0);
 M2C_UNK func_0001FE20(s32);
@@ -2707,7 +2731,11 @@ M2C_UNK func_00021EB8(s32);
 s32 func_00022244(void);
 M2C_UNK func_0002259C(s32);
 M2C_UNK func_0002263C(s32);
+#if FW_VERSION < 330
+s32 func_000226E4(PremoObj *obj, s32 arg1, s32 arg2, s8 arg3);
+#else
 s32 func_000226E4(struct Unk_func_000226E4_0 *arg0, s32 arg1, s32 arg2, s8 arg3);
+#endif
 M2C_UNK func_000226F8(s32);
 s32 func_00022E5C(struct Unk_func_00022E5C_0 *arg0, s32 arg1);
 s32 func_00022EA8(s32 arg0);
@@ -2769,7 +2797,11 @@ void func_000258DC(s32 arg0);
 void func_000258F8(struct Unk_func_00024508_0 *arg0);
 void func_00025994(void);
 void func_0002599C(void);
+#if FW_VERSION < 350
+s32 func_00025A70(PremoObj *obj);
+#else
 s32 func_00025A70(struct Unk_func_00025A70_0 *arg0);
+#endif
 s32 func_00025AC4(s32);
 s32 func_00025E4C(void);
 M2C_UNK func_000261CC(void *);

@@ -28,8 +28,7 @@ extern "C" void func_0001359C(PhRbNode **root, PhRbNode *n) {
     c->parent = p;
 }
 
-void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
-    PhotoObj *obj = (PhotoObj *)arg1;
+void func_000135DC(M2C_UNK **arg0, PhotoObj *obj) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
     M2C_UNK *temp_v1;
@@ -39,13 +38,13 @@ void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
     temp_v0 = (M2C_UNK *)((PhotoObj *)temp_v1)->unk08;
     obj->unk00 = (s32)(temp_v1);
     obj->unk04 = (s32)(temp_v0);
-    ((PhotoObj *)temp_v1)->unk08 = (s32)(arg1);
+    ((PhotoObj *)temp_v1)->unk08 = (s32)(obj);
     if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+        *temp_v0 = obj;
     }
     if (temp_a2 == NULL) {
         *arg0 = temp_v1;
-    } else if ((M2C_UNK *)((PhotoObj *)temp_a2)->unk04 == arg1) {
+    } else if ((M2C_UNK *)((PhotoObj *)temp_a2)->unk04 == obj) {
         ((PhotoObj *)temp_a2)->unk04 = (s32)(temp_v1);
     } else {
         ((PhotoObj *)temp_a2)->unk08 = (s32)(temp_v1);
@@ -71,11 +70,10 @@ Arr_0001362C::~Arr_0001362C() {
 }
 
 void func_0001366C(s32 arg0) {
-    func_00013688(arg0);
+    func_00013688((PhotoObj *)arg0);
 }
 
-void func_00013688(s32 arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_00013688(PhotoObj *obj) {
     obj->unk00 = 0;
     obj->unk04 = 0;
 }
@@ -598,8 +596,7 @@ extern "C" void func_00021B78(s32 self_, s32 idx) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021B78);
 #endif
 
-void func_00021E58(s32 arg0, s32 arg1) {
-    PhListModel *m = (PhListModel *) arg0;
+void func_00021E58(PhListModel *m, s32 arg1) {
     s32 e;
     PhotoTask *t;
 
@@ -687,7 +684,7 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
                 ((PArr_00018B30 *)&this->arr)->PushBack(v);
                 s32 added = 0;
                 for (u32 j = 0; j < child->GetSubCount(); j++) {
-                    if (func_0001A984((s32)func_00007000(child, j)) > 0) {
+                    if (func_0001A984((PhFmtItem *)func_00007000(child, j)) > 0) {
                         s32 sub = func_00007000(child, j);
                         ((PArr_00018B30 *)&this->arr)->PushBack(sub);
                         added++;
@@ -706,7 +703,7 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
                     rootAdded = 0;
                 }
             }
-            if (func_0001A984((s32)child) > 0) {
+            if (func_0001A984((PhFmtItem *)child) > 0) {
                 s32 cv = (s32)child;
                 ((PArr_00018B30 *)&this->arr)->PushBack(cv);
                 if (rootAdded >= 0) {
@@ -811,10 +808,10 @@ void func_00022734(PhListModel *s, s32 item) {
         func_000183B8(D_00031B40, D_00030DE8, 0, 1, 0);
         PhItem *cur = (PhItem *)(void *)((PhotoObj *)D_00031B40)->unk04;
         if (cur->IsBusy() == 2) {
-            item = (s32) s->items.At(func_00022F88((s32) s, (s32) cur) + 1);
+            item = (s32) s->items.At(func_00022F88((PhListModel *) s, (s32) cur) + 1);
         }
         if (item != 0) {
-            func_00003C40(D_00031B40);
+            func_00003C40((PhViewer3C40 *)D_00031B40);
             ((s32 (*)(s32, s32, s32))func_0000C2A8)(item, 0, 1);
         } else {
             func_00004028((M2C_UNK **) D_00031B40);
@@ -863,7 +860,7 @@ extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
         return false;
     }
 
-    s32 curIdx = func_00022F88((s32) self, (s32) cur);
+    s32 curIdx = func_00022F88((PhListModel *) self, (s32) cur);
     s32 nextIdx = curIdx + dir;
     s32 lastIdx = self->arr.Size() - 1;
     Item214B8 *next = 0;
@@ -984,11 +981,10 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
 }
 
 void func_00022F64(s32 arg0) {
-    func_00022F88(arg0, D_00031B40->unk4);
+    func_00022F88((PhListModel *)arg0, D_00031B40->unk4);
 }
 
-s32 func_00022F88(s32 arg0, s32 arg1) {
-    PhListModel *m = (PhListModel *) arg0;
+s32 func_00022F88(PhListModel *m, s32 arg1) {
     u32 i;
 
     if (arg1 != 0) {
@@ -1152,7 +1148,7 @@ extern "C" void func_00015E08(void *self_, void *item_) {
         if (item->v10() == 1) {
             n = item->v18();
         } else {
-            n = self->unkC - func_00022F88((s32) self, (s32) item) - 1;
+            n = self->unkC - func_00022F88((PhListModel *) self, (s32) item) - 1;
         }
         if (n > 0) {
             char buf[16];
@@ -1567,7 +1563,7 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
             func_00027044(temp_v0);
             arg0->unk10 = 0;
         }
-        func_00024CFC(arg0);
+        func_00024CFC((Obj24CFC *)arg0);
     }
 }
 
@@ -1601,19 +1597,18 @@ struct Obj24CFC {
     s32 idx;
 };
 
-extern "C" void func_00024CFC(void *arg0) {
-    Obj24CFC *self = (Obj24CFC *) arg0;
-    self->w->SetStyle((self->idx << 16) | 3, 0x19, 3);
-    self->w->SetStyle((self->idx << 16) | 0x10, 0x19, 3);
-    self->w->SetTexture(D_00031B30->GetTexture(D_000311B8), (self->idx << 16) | 3);
-    self->w->SetTexture(D_00031B30->GetTexture(D_000311C4), (self->idx << 16) | 0x10);
-    Quad dt = func_0001A6C8(self->item);
-    self->w->vfunc84((self->idx << 16) | 0xC, 0x13, D_00025620[((PhDateTime *) &dt)->month - 1]);
-    self->w->SetTexture(D_00031B30->GetTexture(D_000311EC), self->idx << 16);
-    self->w->SetStyle((self->idx << 16) | 0xE, 0x19, 0);
-    self->w->SetTexture(D_00031B30->GetTexture(D_00031200), (self->idx << 16) | 0xE);
-    if (self->item->p10->f28 >= 4) {
-        func_0001A8A8((s32) self->item, (s32) func_00024FA0, (s32) self);
+extern "C" void func_00024CFC(Obj24CFC *obj) {
+    obj->w->SetStyle((obj->idx << 16) | 3, 0x19, 3);
+    obj->w->SetStyle((obj->idx << 16) | 0x10, 0x19, 3);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_000311B8), (obj->idx << 16) | 3);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_000311C4), (obj->idx << 16) | 0x10);
+    Quad dt = func_0001A6C8(obj->item);
+    obj->w->vfunc84((obj->idx << 16) | 0xC, 0x13, D_00025620[((PhDateTime *) &dt)->month - 1]);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_000311EC), obj->idx << 16);
+    obj->w->SetStyle((obj->idx << 16) | 0xE, 0x19, 0);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00031200), (obj->idx << 16) | 0xE);
+    if (obj->item->p10->f28 >= 4) {
+        func_0001A8A8((s32) obj->item, (s32) func_00024FA0, (s32) obj);
     }
 }
 #else
@@ -1621,14 +1616,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024CFC);
 #endif
 
 void func_00024FA0(s32 arg0, M2C_UNK arg1) {
-    func_00024FC4(arg1, arg0);
+    func_00024FC4((PhotoObj *)arg1, arg0);
 }
 
-s32 func_00024FC4(s32 arg0, s32 arg1) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+s32 func_00024FC4(PhotoObj *obj, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_00027600(obj->unk04, 0x34, 0x34, 1, (s32) &func_00025028, arg0, 1);
+    temp_v0 = func_00027600(obj->unk04, 0x34, 0x34, 1, (s32) &func_00025028, obj, 1);
     obj->unk10 = temp_v0;
     return temp_v0;
 }
@@ -1781,7 +1775,7 @@ void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C
             func_00027044(temp_v0);
             arg0->unk14 = 0;
         }
-        func_000255C8(arg0, (void **) arg1);
+        func_000255C8((Obj255C8 *)arg0, (Item255C8 *) arg1);
     }
 }
 
@@ -1821,22 +1815,20 @@ extern const char D_0003128C[];
 extern const char D_000312B0[];
 extern "C" void func_0001B280(void *, void (*)(s32, s32, Unk_func_0002591C_0 *), void *);
 
-extern "C" M2C_UNK func_000255C8(void *arg0, void **arg1) {
-    Obj255C8 *self = (Obj255C8 *) arg0;
-    Item255C8 *item = (Item255C8 *) arg1;
-    self->w->SetTexture(D_00031B30->GetTexture(D_00031254), self->idx << 16);
-    self->w->SetTexture(D_00031B30->GetTexture(D_00031264), (self->idx << 16) | 0xE);
-    self->w->IconMove(self->idx, vec4(-5.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f, false);
-    self->w->ItemScale(self->idx, vec4(0.8f, 0.8f, 0.0f, 1.0f), 0.0f, 0.0f);
-    self->w->SetTexture(D_00031B30->GetTexture(D_0003128C), (self->idx << 16) | 3);
-    self->w->SetTexture(D_00031B30->GetTexture(D_000312B0), (self->idx << 16) | 0x10);
-    self->w->vfunc84((self->idx << 16) | 3, 0x10, vec4(28.0f, 0.0f, 0.0f, 1.0f));
-    self->w->vfunc84((self->idx << 16) | 0x10, 0x10, vec4(31.0f, -1.0f, 0.0f, 1.0f));
+extern "C" M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00031254), obj->idx << 16);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_00031264), (obj->idx << 16) | 0xE);
+    obj->w->IconMove(obj->idx, vec4(-5.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f, false);
+    obj->w->ItemScale(obj->idx, vec4(0.8f, 0.8f, 0.0f, 1.0f), 0.0f, 0.0f);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_0003128C), (obj->idx << 16) | 3);
+    obj->w->SetTexture(D_00031B30->GetTexture(D_000312B0), (obj->idx << 16) | 0x10);
+    obj->w->vfunc84((obj->idx << 16) | 3, 0x10, vec4(28.0f, 0.0f, 0.0f, 1.0f));
+    obj->w->vfunc84((obj->idx << 16) | 0x10, 0x10, vec4(31.0f, -1.0f, 0.0f, 1.0f));
     if (item->f10->f28 >= 4) {
         if (item->f28 < 2) {
-            func_0001B280(item, func_00025900, self);
+            func_0001B280(item, func_00025900, obj);
         } else {
-            func_0002591C((Unk_func_0002591C_0 *) self, item->v14());
+            func_0002591C((Unk_func_0002591C_0 *) obj, item->v14());
         }
     }
 }

@@ -295,7 +295,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000274);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 s32 func_00000340(s32 arg0) {
-    func_00017694((s32) &D_0001F31C, arg0);
+    func_00017694((ScPageMgr *)&D_0001F31C, arg0);
     return 0;
 }
 
@@ -347,7 +347,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000075C);
 
 #if FW_VERSION >= 282
 s32 func_0000030C(s32 arg0) {
-    func_00017694((s32) &D_0001F31C, arg0);
+    func_00017694((ScPageMgr *)&D_0001F31C, arg0);
     return 0;
 }
 
@@ -1052,7 +1052,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000374);
 
 #if FW_VERSION < 250
 s32 func_000003CC(s32 arg0) {
-    func_00017694((s32) &D_0001F31C, arg0);
+    func_00017694((ScPageMgr *)&D_0001F31C, arg0);
     return 0;
 }
 
@@ -7266,8 +7266,7 @@ void func_00017668(struct Unk_func_00017668_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102
-void func_00017694(s32 arg0, s32 arg1) {
-    ScPageMgr *obj = (ScPageMgr *)arg0;
+void func_00017694(ScPageMgr *obj, s32 arg1) {
     obj->unk30 = arg1;
     ((paf::View *)obj->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
 }

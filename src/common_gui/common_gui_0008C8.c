@@ -253,7 +253,7 @@ s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, 
     CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
     void *space;
 
-    func_00003894(c, cb, a1, a2, a9, a10);
+    func_00003894((CgObj *)c, cb, a1, a2, a9, a10);
     D_00006300 = a6;
     paf::MessageBox::SetQueryButtonInfoHandler((bool (*)(paf::MessageBox::ButtonType, paf::MessageBox::ButtonInfo *)) func_00000AC8);
     paf::MessageBox::SetQueryProgressBarInfoHandler((void (*)(paf::MessageBox::ProgressBarInfo *)) func_00000BE4);
@@ -298,7 +298,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00001100);
 #if FW_VERSION == 100
 CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg) {
     CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
-    func_00003894(c, done, 0, 0, 0, arg);
+    func_00003894((CgObj *)c, done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
     D_00006300 = -1;
     c->box = scePaf_6840D208(plane, msg, 2, 0, (void *) func_00000E24, D_00006294, (void *) func_00000E54, 0, c, 0.0f);
@@ -354,8 +354,7 @@ s32 sceVshCommonGui_37296C55(void **arg0) {
     return var_v0;
 }
 
-void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2) {
-    CgObj *obj = (CgObj *)arg0;
+void sceVshCommonGui_9F41313E(CgObj *obj, s32 arg1, s32 arg2) {
     obj->unk14 = arg2;
     obj->unkC = arg1;
 }
@@ -366,7 +365,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_2025D016);
 #if FW_VERSION == 100
 CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
     CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
-    func_00003894(c, done, 0, 0, 0, arg);
+    func_00003894((CgObj *)c, done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
     D_00006300 = -1;
     c->box = scePaf_6840D208(plane, msg, 3, 0, 0, D_00006294, (void *) func_00000E54, 0, c, 0.0f);

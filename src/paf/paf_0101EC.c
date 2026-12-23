@@ -529,7 +529,7 @@ extern "C" void func_000114CC(Obj_114CC *self, void (*cb)(s32, s32, s32, bool)) 
         cb(a, c, d, !b);
     }
     sceKernelWaitSema(self->sema, 1, 0);
-    func_000BF220(&self->f38);
+    func_000BF220((paf::Cond *)&self->f38);
     sceKernelSignalSema(self->sema, 1);
 }
 #else
@@ -559,14 +559,13 @@ struct SP00011708;
 extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
 extern "C" void func_000119CC(s32 *t);
 extern "C" s32 func_00011744(void *);
-extern "C" s32 func_000BF220(void *);
 
 extern "C" void func_0001162C(PSJSExecThread *self) {
     u8 item[0x20];
     do {
         self->mtx.Lock();
         while (self->q.Size() == 0) {
-            func_000BF220(&self->cond1);
+            func_000BF220((paf::Cond *)&self->cond1);
         }
         func_00011708((SP00011708 *) item, (const SP00011708 *) (*(char **) self->q.f0 + 8));
         func_000119CC((s32 *) &self->q);
@@ -1964,12 +1963,11 @@ extern "C" void func_00014AD0(char *o, int, int, bool b) {
     }
 }
 
-extern "C" void func_00014B34(void *arg0_, void *) {
-    LH11784 *arg0 = (LH11784 *)arg0_;
-    arg0->count = 0;
-    arg0->head = (LN11784 *) func_00027D60(0xC);
-    arg0->head->next = arg0->head;
-    arg0->head->prev = arg0->head;
+extern "C" void func_00014B34(LH11784 *list, void *) {
+    list->count = 0;
+    list->head = (LN11784 *) func_00027D60(0xC);
+    list->head->next = list->head;
+    list->head->prev = list->head;
 }
 
 struct N13D30 { N13D30 *next; N13D30 *prev; };

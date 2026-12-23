@@ -4298,8 +4298,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000308AC);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00030A30);
 
-s32 func_00030AD0(s32 arg0, s32 arg1) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+s32 func_00030AD0(MusicMainObj *obj, s32 arg1) {
     void **temp_v0;
     void **temp_v0_2;
 
@@ -5045,10 +5044,9 @@ Class_0009E098_b2::~Class_0009E098_b2() {
 #endif
 
 #if FW_VERSION == 260
-void func_0003B770(Unk_vt_func_0001B924_arg0 **arg0) {
-    MusicMainObj *obj = (MusicMainObj *)arg0;
+void func_0003B770(MusicMainObj *obj) {
     obj->unk54 = (s32) (obj->unk54 & ~2);
-    func_0001B924(arg0);
+    func_0001B924((Unk_vt_func_0001B924_arg0 **)obj);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003B798);

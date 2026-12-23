@@ -23,13 +23,12 @@ struct PhText100_CDBF8 {
     u32 flags184;
 };
 
-extern "C" void func_000CDBF8(void *arg0, s32 a1) {
-    PhText100_CDBF8 *self = (PhText100_CDBF8 *) arg0;
-    for (u32 i = 0; i < self->count; i++) {
-        Deque16C_CDBF8 *deq = &self->deq;
+extern "C" void func_000CDBF8(PhText100_CDBF8 *text, s32 a1) {
+    for (u32 i = 0; i < text->count; i++) {
+        Deque16C_CDBF8 *deq = &text->deq;
         func_000D49D0((Unk_func_000D3D14_0 *)&deq->chunks[(s32) i >> 3][i & 7], a1);
     }
-    self->flags184 |= 0x8001;
+    text->flags184 |= 0x8001;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_100_CDBF8", D_00199370);
@@ -163,7 +162,7 @@ void func_000CE03C(void *arg0) {
     extern M2C_UNK D_00199128;
     extern M2C_UNK D_001997D8;
     ((struct PafSTextObj *) arg0)->vptr = &D_001997D8;
-    func_000D0C18((s32)arg0);
+    func_000D0C18((PhText_D0C18 *)arg0);
     sceKernelDeleteSema(((struct PafSTextObj *) arg0)->unk18C);
     func_000D14EC(arg0 + 0x178);
     func_000D0FC4(arg0 + 0x16C);
