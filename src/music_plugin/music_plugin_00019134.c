@@ -789,7 +789,7 @@ void func_0001A798(void **arg0) {
     ((M2C_UNK (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn28)();
 }
 
-extern "C" s32 func_0001A80C(s32 a, s32 b);
+extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32 b);
 
 extern "C" s32 func_0001A7BC(s32 arg0, u8 arg1, u32 arg2) {
     if (arg1 != 0) {
@@ -813,33 +813,32 @@ struct Self1A80C {
     u8 pad4[0x78];
     s32 *order;
 };
-extern "C" s32 func_0001A80C(s32 self_, s32 enable_) {
-    Self1A80C *self = (Self1A80C *) self_;
+extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32 enable_) {
     u8 enable = (u8) enable_;
-    if (self->order != 0) {
-        delete[] self->order;
-        self->order = 0;
+    if (obj->order != 0) {
+        delete[] obj->order;
+        obj->order = 0;
     }
     if (!enable) {
         return 0;
     }
-    s32 n = self->GetCount();
+    s32 n = obj->GetCount();
     if (n <= 0) {
         return 0;
     }
-    self->order = new s32[n];
-    if (self->order == 0) {
+    obj->order = new s32[n];
+    if (obj->order == 0) {
         return 0x8007000E;
     }
     for (s32 i = 0; i < n; i++) {
-        self->order[i] = i;
+        obj->order[i] = i;
     }
     for (s32 i = n - 1; i > 0; i--) {
         s32 j = (s32) ((double) (i + 1) * (double) sce_paf_private_rand() * D_0005CF38);
         if (j >= 0 && j <= i) {
-            s32 tmp = self->order[i];
-            self->order[i] = self->order[j];
-            self->order[j] = tmp;
+            s32 tmp = obj->order[i];
+            obj->order[i] = obj->order[j];
+            obj->order[j] = tmp;
         }
     }
     return 0;

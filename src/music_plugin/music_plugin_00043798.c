@@ -133,35 +133,33 @@ struct Self43B24 {
     MuFile43B24 *file;
 };
 
-extern "C" s32 func_00043B24(s32 self_, s32 path_) {
-    Self43B24 *self = (Self43B24 *) self_;
-    const char *path = (const char *) path_;
+extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     if (path == 0) {
         return 0xF1;
     }
-    func_0002DC5C(&self->lock);
-    if (self->file != 0) {
-        func_0004DA78((s32) self->file);
-        if (self->file != 0) {
-            delete self->file;
+    func_0002DC5C(&obj->lock);
+    if (obj->file != 0) {
+        func_0004DA78((s32) obj->file);
+        if (obj->file != 0) {
+            delete obj->file;
         }
-        self->file = 0;
+        obj->file = 0;
     }
     VStr43B24 s(path);
-    self->file = new MuFile43B24(s);
-    if (self->file == 0) {
-        func_0002DC98((s32) &self->lock);
+    obj->file = new MuFile43B24(s);
+    if (obj->file == 0) {
+        func_0002DC98((s32) &obj->lock);
         return 4;
     }
     s32 tmp20 = 0;
     u32 tmp24 = (u32) -1;
-    if (func_0004DA5C((s32) self->file) < 0) {
-        func_0002DC98((s32) &self->lock);
+    if (func_0004DA5C((s32) obj->file) < 0) {
+        func_0002DC98((s32) &obj->lock);
         return 0x11;
     }
-    if (func_0004DAB0((s32) self->file, &tmp20, (s32 *) &tmp24) != 0) {
-        func_0004DA78((s32) self->file);
-        func_0002DC98((s32) &self->lock);
+    if (func_0004DAB0((s32) obj->file, &tmp20, (s32 *) &tmp24) != 0) {
+        func_0004DA78((s32) obj->file);
+        func_0002DC98((s32) &obj->lock);
         return 0;
     }
     s32 err;
@@ -171,8 +169,8 @@ extern "C" s32 func_00043B24(s32 self_, s32 path_) {
     case 0x1006: err = 0x51; break;
     default: err = -1; break;
     }
-    func_0004DA78((s32) self->file);
-    func_0002DC98((s32) &self->lock);
+    func_0004DA78((s32) obj->file);
+    func_0002DC98((s32) &obj->lock);
     return err;
 }
 #else

@@ -89,10 +89,7 @@ struct MsIdEntry {
 };
 extern "C" MsIdEntry D_00061680[3];
 extern "C" s32 sceIoDevctl(const char *, u32, void *, s32, void *, s32);
-extern "C" s32 func_000240CC(s32 path_, s32 outType_, s32 outFlags_) {
-    const char *path = (const char *) path_;
-    u32 *outType = (u32 *) outType_;
-    u32 *outFlags = (u32 *) outFlags_;
+extern "C" s32 func_000240CC(const char *path, u32 *outType, u32 *outFlags) {
     u8 buf[0x10];
     u32 ioctlOut;
     s32 ret = 0;

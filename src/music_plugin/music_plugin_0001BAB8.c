@@ -124,7 +124,7 @@ struct Obj1BE08 {
 };
 extern "C" {
 s32 func_0001D144(void *);
-s32 func_00016418(s32, s32);
+s32 func_00016418(s32, struct Node35 *x);
 void func_00017CF0(s32, s32);
 void func_00017D0C(s32, s32);
 s32 func_000165FC(s32, s32);
