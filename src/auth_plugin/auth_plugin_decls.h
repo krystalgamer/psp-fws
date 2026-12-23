@@ -88,13 +88,14 @@ extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
-    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
-    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+    VWStr(const AuthAlloc &a = AuthAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const u16 *s, const AuthAlloc &a = AuthAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {
         *this = s;
     }
     ~VWStr();
     u16 *buf;
     s32 len;
+    AuthAlloc alloc;
     VWStr &operator=(const u16 *s);
     VWStr &Assign(const u16 *s, s32 n);
 };

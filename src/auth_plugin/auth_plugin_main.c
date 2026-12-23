@@ -530,7 +530,6 @@ void func_00000924(paf::PhScene *scene) {
     D_00001E98 = pw;
     D_00001EA4.Erase(0, -1);
     VWStr title;
-    vec4 unused;
     D_00001E90->PlaySound("snd_system_ok");
     scene->SetFocus(0, false);
     switch (D_00001E18) {
