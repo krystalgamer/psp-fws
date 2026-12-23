@@ -367,11 +367,11 @@ s32 func_000067C8(void *self) {
     case 2:
         return func_000069B0((SuPageCtx *)(self));
     case 3:
-        return func_00006C28(self);
+        return func_00006C28((SuPageCtx *)self);
     case 4:
-        return func_00006E94(self);
+        return func_00006E94((SuPageCtx *)self);
     case 5:
-        return func_00007034(self);
+        return func_00007034((SuPageCtx *)self);
     case 6:
         return ((s32 (*)(void *)) func_00004D0C)(self);
     case 7:
@@ -467,21 +467,20 @@ void func_00006BB8(s32 arg0, SuPageCtx *arg1) {
     }
 }
 
-s32 func_00006C28(void *self)
+s32 func_00006C28(SuPageCtx *self)
 {
-    SuStateObj *obj = (SuStateObj *)self;
     s32 r;
     s32 p;
 
-    func_0000F76C((SuStateObj *)(((SuPageCtx *)(self))->pageMgr), 1);
-    p = obj->unk54;
-    r = (s32) func_00001F34(func_00009668(obj->unk28, p + 0x3C, p + 0x4C, 1));
+    func_0000F76C((SuStateObj *)(self->pageMgr), 1);
+    p = (s32)self->unk54;
+    r = (s32) func_00001F34(func_00009668((s32)self->table, p + 0x3C, p + 0x4C, 1));
     if (r < 0 && r != 0x80102101) {
         return r;
     }
     if (r == 0x80102101) {
-        p = obj->unk54;
-        func_00009668(obj->unk28, p + 0x3C, p + 0x4C, 0);
+        p = (s32)self->unk54;
+        func_00009668((s32)self->table, p + 0x3C, p + 0x4C, 0);
         return 2;
     }
     return 1;
@@ -527,26 +526,24 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     return 0;
 }
 
-s32 func_00006E94(void *self)
+s32 func_00006E94(SuPageCtx *self)
 {
-    SuPageCtx *obj_2 = (SuPageCtx *)self;
-    SuStateObj *obj = (SuStateObj *)self;
     s32 n;
     s32 lim;
-    void *p = obj_2->unk54;
+    void *p = self->unk54;
 
-    n = func_00009A68((struct Obj_9A68 *)obj->unk28, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    n = func_00009A68((struct Obj_9A68 *)self->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
     if (n == 0) {
         return 0x80102101;
     }
     if (n < 0) {
         return n;
     }
-    lim = obj_2->list->unk334;
+    lim = self->list->unk334;
     if (n < lim) {
-        func_0000F76C((SuStateObj *)(obj_2->pageMgr), n);
+        func_0000F76C((SuStateObj *)(self->pageMgr), n);
     } else {
-        func_0000F76C((SuStateObj *)(obj_2->pageMgr), lim);
+        func_0000F76C((SuStateObj *)(self->pageMgr), lim);
     }
     return 0;
 }
@@ -585,27 +582,25 @@ s32 func_00006F0C(struct Sd2738 *o) {
     return 0;
 }
 
-s32 func_00007034(void *self)
+s32 func_00007034(SuPageCtx *self)
 {
-    SuPageCtx *obj_2 = (SuPageCtx *)self;
-    SuStateObj *obj = (SuStateObj *)self;
     s32 n;
     s32 idx;
-    void *p = obj_2->unk54;
+    void *p = self->unk54;
     void *x;
 
-    n = func_00009784((struct Obj_9784 *)obj->unk28, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
-    x = obj_2->unk24;
+    n = func_00009784((struct Obj_9784 *)self->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    x = self->unk24;
     if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
-        n = func_00008E80(x);
+        n = func_00008E80((SuStateObj *)x);
     }
-    func_000056A8(obj_2->pageMgr);
+    func_000056A8(self->pageMgr);
     if (n > 0) {
-        idx = obj_2->list->unk334;
+        idx = self->list->unk334;
         if (n < idx) {
-            func_0000F76C((SuStateObj *)(obj_2->pageMgr), n);
+            func_0000F76C((SuStateObj *)(self->pageMgr), n);
         } else {
-            func_0000F76C((SuStateObj *)(obj_2->pageMgr), idx);
+            func_0000F76C((SuStateObj *)(self->pageMgr), idx);
         }
         return 0;
     }
@@ -656,7 +651,7 @@ void func_00007224(paf::PhWidget * h, paf::PhTimer * a, int b, SuPageCtx *o) {
 }
 
 void func_00004D0C(s32 arg0) {
-    func_00006E94(arg0);
+    func_00006E94((SuPageCtx *)arg0);
 }
 
 void func_00004D50(s32 arg0) {

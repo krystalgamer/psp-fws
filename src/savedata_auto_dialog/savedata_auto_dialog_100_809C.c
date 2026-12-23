@@ -273,7 +273,7 @@ void func_000086F8(s32 a0, SuPageCtx *arg1) {
         s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot(D_0001FD5C);
 
         if (page != 0) {
-            func_0000D534(page, arg1, 0);
+            func_0000D534((paf::PhWidget *)page, (SuPageCtx *)arg1, 0);
             ((paf::PhWidget *) page)->SetTimeout(0x1F6, D_0001FDD4, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000087B0, arg1);
         }
     } else if (arg1 != NULL) {
@@ -405,7 +405,7 @@ extern "C" s32 func_00008ADC(Sd8ADC *obj, s32 arg1) {
             err = 0x80101081;
             goto fail_calc;
         case 1:
-            err = func_00008E80(info);
+            err = func_00008E80((SuStateObj *)info);
             if (err < 0) {
                 info = sub->unk24;
                 goto fail_calc;
@@ -495,8 +495,7 @@ s32 func_00008E48(SuStateObj *arg0, u32 arg1) {
 namespace paf { void Sleep(int); }
 extern "C" s32 sceKernelSysClock2USec(void *clock, u32 *sec, u32 *usec);
 
-s32 func_00008E80(void *o) {
-    SuStateObj *obj = (SuStateObj *)o;
+s32 func_00008E80(SuStateObj *obj) {
     u32 t0[2];
     u32 t1[2];
     u32 s0, u0, s1, u1;
@@ -662,9 +661,8 @@ void func_00009220(s32 arg0) {
     ((SuEntryTable *)arg0)->loaded = 0;
 }
 
-extern "C" s32 func_0000927C(s32 a0, s32 arg1) {
-    SuEntryTable *arg0 = (SuEntryTable *) a0;
-    s32 r = func_000142A8(a0, arg1);
+extern "C" s32 func_0000927C(SuEntryTable *arg0, s32 arg1) {
+    s32 r = func_000142A8((s32)arg0, arg1);
     arg0->loaded = 1;
     arg0->count = r;
     if (r > 0) {
@@ -698,27 +696,25 @@ s32 func_000092F8(SuStateObj *arg0, s32 arg1) {
     return var_v1;
 }
 
-void func_00009338(void *t, s32 idx)
+void func_00009338(SuEntryTable *obj, s32 idx)
 {
-    SuEntryTable *obj_2 = (SuEntryTable *)t;
-    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > obj->unk08) {
+    if (idx > obj->count) {
         goto clr;
     }
-    if (obj_2->entries == 0) {
+    if (obj->entries == 0) {
         goto clr;
     }
-    e = obj_2->entries + idx * 0x34;
+    e = obj->entries + idx * 0x34;
     if (func_00011E08((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
 s32 func_000093CC(s32 arg0, s32 arg1) {
@@ -726,26 +722,25 @@ s32 func_000093CC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_000093F0(void *self, s32 x, s32 n0)
+s32 func_000093F0(SuTable10 *self, s32 x, s32 n0)
 {
-    SuTable10 *obj = (SuTable10 *)self;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (obj->buf != 0) {
-        delete[] obj->buf;
-        obj->buf = 0;
+    if (self->buf != 0) {
+        delete[] self->buf;
+        self->buf = 0;
     }
     n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
     buf = new SuEntry34[n];
-    obj->buf = buf;
+    self->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014398((u8 *) buf, n, x);
         if (ret >= 0) {
             ((SuEntryTable *)self)->count = n;
-            obj->items = obj->buf;
+            self->items = self->buf;
             func_000093CC((s32) self, n);
             ((SuEntryTable *)self)->ready = 1;
             ret = ((SuEntryTable *)self)->count;
@@ -1027,21 +1022,19 @@ SuEntry34 *func_00009C9C(SuTable10 *t, s32 i) {
     return &t->items[i];
 }
 
-s32 func_00009CCC(void *o, s32 i) {
-    SdNewData *obj_2 = (SdNewData *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+s32 func_00009CCC(SuEntryTable *obj, s32 i) {
     char buf[0x20];
-    s32 x = obj->unk08;
+    s32 x = obj->count;
     s32 n;
 
-    if (obj_2->title == 0) {
+    if (obj->curEntry == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(obj_2->title + i * 0x34);
-    sce_paf_private_memcpy(buf, obj_2->title + i * 0x34, n);
+    n = sce_paf_private_strlen((const char *)(obj->curEntry + i * 0x34));
+    sce_paf_private_memcpy(buf, obj->curEntry + i * 0x34, n);
     buf[n] = 0;
-    func_00009EF0(obj->unk0C, x, buf);
-    obj->unk08 = obj->unk08 - 1;
+    func_00009EF0((s32)obj->entries, x, buf);
+    obj->count = obj->count - 1;
     return 0;
 }
 
@@ -1279,7 +1272,7 @@ void func_0000A570(void *arg0, s32 arg1, s32 arg2) {
 
 void func_0000A59C(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk18 != 0) {
-        func_0000A84C((u8 *) arg0 + 4, &arg1);
+        func_0000A84C((SuVec *)((u8 *) arg0 + 4), &arg1);
         ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
 }
@@ -1341,14 +1334,13 @@ void Arr_0000A670::Clear() {
     }
 }
 
-void func_0000A764(void *arr, const void *e)
+void func_0000A764(SuVec *obj, const void *e)
 {
-    SuVec *obj = (SuVec *)arr;
     SuElem20 *slot;
     s32 n = obj->count;
 
     if (obj->capacity < n + 1) {
-        func_0000A8C8((s32) arr, obj->capacity + 10);
+        func_0000A8C8((s32) obj, obj->capacity + 10);
         n = obj->count;
     }
     slot = (SuElem20 *)obj->data + n;
@@ -1373,10 +1365,9 @@ void func_0000A808(SuStateObj *arg0) {
     }
 }
 
-void func_0000A84C(void *arr, const s32 *v) {
-    SuVec *obj = (SuVec *)arr;
+void func_0000A84C(SuVec *obj, const s32 *v) {
     if (obj->capacity < obj->count + 1) {
-        func_0000A9C0((struct M67A *)arr, obj->capacity + 10);
+        func_0000A9C0((struct M67A *)obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {

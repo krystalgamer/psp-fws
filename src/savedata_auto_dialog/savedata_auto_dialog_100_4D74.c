@@ -285,7 +285,7 @@ extern "C" void func_00005438(void *self_v, void *item_v) {
     Sd5438Self *self = (Sd5438Self *)self_v;
     Sd5438Item *item = (Sd5438Item *)item_v;
     Sd5438Buf *p = item->unk1C;
-    if (func_0000E95C(p) != 0) {
+    if (func_0000E95C((SdSaveEntry *)p) != 0) {
         Sd5438Buf *buf = item->unk1C;
         Sd5438Sub *sub = &buf->sub;
         paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)0);
