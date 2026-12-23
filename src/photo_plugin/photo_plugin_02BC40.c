@@ -1980,10 +1980,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021B60);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021C20);
 
-void func_00021CE0(M2C_UNK **arg0) {
-    *arg0 = &D_00025020;
-    _ZN14Class_000250D0D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+Class_00025020_4::~Class_00025020_4() {
 }
 
 Class_00025020::~Class_00025020() {
@@ -2006,6 +2003,11 @@ void func_00021E00(s32 **arg0) {
     ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
     operator delete((void *) ((s32) arg0));
 }
+
+void func_00021E38(s32 **arg0) {
+    *arg0 = &D_00024EC8;
+    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2014,16 +2016,7 @@ void func_00021E00(s32 **arg0) {
     _ZN14Class_000250D0D2Ev((s32) arg0);
     operator delete((void *) ((s32) arg0));
 }
-#endif
 
-#if FW_VERSION == 103
-void func_00021E38(s32 **arg0) {
-    *arg0 = &D_00024EC8;
-    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00021E38(s32 **arg0) {
     *arg0 = &D_00025100;
     _ZN14Class_000250D0D2Ev((s32) arg0);

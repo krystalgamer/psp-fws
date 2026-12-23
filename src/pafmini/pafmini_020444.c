@@ -10,9 +10,9 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004099C);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002053C);
 
-s32 func_000205F4(s32 arg0, void *arg1, float *arg2) {
-    if (((arg0 != 0) & (arg1 != NULL)) && (((struct PafPngInfo *) arg1)->valid & 1) && (arg2 != NULL)) {
-        *arg2 = ((struct PafPngInfo *) arg1)->gamma;
+s32 func_000205F4(s32 arg0, struct PafPngInfo *arg1, float *arg2) {
+    if (((arg0 != 0) & (arg1 != NULL)) && (arg1->valid & 1) && (arg2 != NULL)) {
+        *arg2 = arg1->gamma;
         return 1;
     }
     return 0;
@@ -57,58 +57,58 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", png_get_tRNS);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000411A8);
 
 #if FW_VERSION < 282
-u8 func_000411D4(void *arg0) {
+u8 func_000411D4(struct PafPngStruct *arg0) {
     u8 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk5E4;
+        var_v0 = arg0->unk5E4;
     }
     return var_v0;
 }
 
-s32 func_000411E8(void *arg0) {
+s32 func_000411E8(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk5D4;
+        var_v0 = arg0->unk5D4;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_00042048(void *arg0) {
+s32 func_00042048(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk470;
+        var_v0 = arg0->unk470;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION == 100
-s32 func_000411FC_v100(void *arg0) {
+s32 func_000411FC_v100(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk470;
+        var_v0 = arg0->unk470;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION < 282
-s32 func_00041210(void *arg0) {
+s32 func_00041210(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk5FC;
+        var_v0 = arg0->unk5FC;
     }
     return var_v0;
 }
@@ -127,42 +127,42 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00041224);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004123C);
 
-u8 func_00041264(void *arg0) {
+u8 func_00041264(struct PafPngStruct *arg0) {
     u8 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = (u8) ((struct PafPngStruct *) arg0)->unk5F5;
+        var_v0 = (u8) arg0->unk5F5;
     }
     return var_v0;
 }
 
-s32 func_00041278(void *arg0) {
+s32 func_00041278(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk5F8;
+        var_v0 = arg0->unk5F8;
     }
     return var_v0;
 }
 
-s32 func_0004128C(void *arg0) {
+s32 func_0004128C(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk620;
+        var_v0 = arg0->unk620;
     }
     return var_v0;
 }
 
-s32 func_000412A0(void *arg0) {
+s32 func_000412A0(struct PafPngStruct *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafPngStruct *) arg0)->unk624;
+        var_v0 = arg0->unk624;
     }
     return var_v0;
 }
@@ -484,8 +484,8 @@ void func_00023AAC(struct Unk_func_00023AAC_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000442D8(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x1000);
+void func_000442D8(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x1000);
 }
 
 s32 func_00023AC0(s32 arg0) {
@@ -502,8 +502,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00023AC0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000442F8(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x1000);
+void func_000442F8(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x1000);
 }
 #endif
 
@@ -544,7 +544,7 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00045258);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00045568);
 
-void func_00045A1C(void *arg0, s32 arg1) {
+void func_00045A1C(struct PafPngRowInfo *arg0, s32 arg1) {
     s32 var_v1;
     s32 var_v1_2;
     s32 var_v1_3;
@@ -560,9 +560,9 @@ void func_00045A1C(void *arg0, s32 arg1) {
     u8 *var_a1_3;
     u8 temp_v1;
 
-    temp_v1 = ((struct PafPngRowInfo *) arg0)->bit_depth;
+    temp_v1 = arg0->bit_depth;
     if (temp_v1 < 8U) {
-        temp_a2 = ((struct PafPngRowInfo *) arg0)->width;
+        temp_a2 = arg0->width;
         switch (temp_v1) {                          /* irregular */
         case 1:
             var_a1 = arg1 + ((u32) (temp_a2 - 1) >> 3);
@@ -622,9 +622,9 @@ void func_00045A1C(void *arg0, s32 arg1) {
             }
             break;
         }
-        ((struct PafPngRowInfo *) arg0)->bit_depth = 8U;
-        ((struct PafPngRowInfo *) arg0)->pixel_depth = (s8) (((struct PafPngRowInfo *) arg0)->channels * 8);
-        ((struct PafPngRowInfo *) arg0)->rowbytes = (s32) (temp_a2 * ((struct PafPngRowInfo *) arg0)->channels);
+        arg0->bit_depth = 8U;
+        arg0->pixel_depth = (s8) (arg0->channels * 8);
+        arg0->rowbytes = (s32) (temp_a2 * arg0->channels);
     }
 }
 
@@ -1105,9 +1105,9 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002EAC4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0002EAC4(void *arg0, s8 arg1, s32 arg2) {
-    ((struct PafPngStruct *) arg0)->unk5F5 = arg1;
-    ((struct PafPngStruct *) arg0)->unk5F8 = arg2;
+void func_0002EAC4(struct PafPngStruct *arg0, s8 arg1, s32 arg2) {
+    arg0->unk5F5 = arg1;
+    arg0->unk5F8 = arg2;
 }
 #endif
 
@@ -1155,29 +1155,29 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002EBB8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0004F394(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20000);
+void func_0004F394(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x20000);
 }
 
-void func_0004F3A8(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x80000);
+void func_0004F3A8(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x80000);
 }
 
-void func_0004F3BC(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20);
+void func_0004F3BC(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x20);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F3CC);
 
-void func_0004F488(void *arg0, void *arg1) {
+void func_0004F488(struct PafPngRowInfo *arg0, void *arg1) {
     u32 temp_lo;
     u32 var_a2;
     u8 temp_v0;
     void *var_a1;
 
     var_a1 = arg1;
-    if (((struct PafPngRowInfo *) arg0)->bit_depth == 0x10) {
-        temp_lo = (s32) ((struct PafPngRowInfo *) arg0)->width * ((struct PafPngRowInfo *) arg0)->channels;
+    if (arg0->bit_depth == 0x10) {
+        temp_lo = (s32) arg0->width * arg0->channels;
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
@@ -1205,14 +1205,14 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F560);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F8A8);
 
-void func_0004F9D4(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    ((struct PafPngStruct *) arg0)->unk420 = arg1;
-    ((struct PafPngStruct *) arg0)->unk424 = arg2;
-    ((struct PafPngStruct *) arg0)->unk425 = arg3;
+void func_0004F9D4(struct PafPngStruct *arg0, s32 arg1, s8 arg2, s8 arg3) {
+    arg0->unk420 = arg1;
+    arg0->unk424 = arg2;
+    arg0->unk425 = arg3;
 }
 
-s32 func_0004F9E4(void *arg0) {
-    return ((struct PafPngStruct *) arg0)->unk420;
+s32 func_0004F9E4(struct PafPngStruct *arg0) {
+    return arg0->unk420;
 }
 
 M2C_UNK *get_crc_table(void) {
@@ -1253,11 +1253,11 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_000503E4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_000503E4(void *arg0) {
-    ((struct PafPngStruct *) arg0)->lencode = &D_000D5E64;
-    ((struct PafPngStruct *) arg0)->lenbits = 9;
-    ((struct PafPngStruct *) arg0)->distcode = &D_000D6664;
-    ((struct PafPngStruct *) arg0)->distbits = 5;
+void func_000503E4(struct PafPngStruct *arg0) {
+    arg0->lencode = &D_000D5E64;
+    arg0->lenbits = 9;
+    arg0->distcode = &D_000D6664;
+    arg0->distbits = 5;
 }
 #endif
 

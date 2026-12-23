@@ -235,9 +235,9 @@ void func_000AC5C4(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
-void func_000AC5CC(void *arg0, s8 arg1, s32 arg2) {
-    ((struct PafPngStruct *) arg0)->unk5F5 = arg1;
-    ((struct PafPngStruct *) arg0)->unk5F8 = arg2;
+void func_000AC5CC(struct PafPngStruct *arg0, s8 arg1, s32 arg2) {
+    arg0->unk5F5 = arg1;
+    arg0->unk5F8 = arg2;
 }
 #endif
 
@@ -289,29 +289,29 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AC6C0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000633D0(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20000);
+void func_000633D0(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x20000);
 }
 
-void func_000633E4(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x80000);
+void func_000633E4(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x80000);
 }
 
-void func_000633F8(void *arg0) {
-    ((struct PafPngStruct *) arg0)->transformations = (s32) (((struct PafPngStruct *) arg0)->transformations | 0x20);
+void func_000633F8(struct PafPngStruct *arg0) {
+    arg0->transformations = (s32) (arg0->transformations | 0x20);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00063408);
 
-void func_000634C4(void *arg0, void *arg1) {
+void func_000634C4(struct PafPngRowInfo *arg0, void *arg1) {
     u32 temp_lo;
     u32 var_a2;
     u8 temp_v0;
     void *var_a1;
 
     var_a1 = arg1;
-    if (((struct PafPngRowInfo *) arg0)->bit_depth == 0x10) {
-        temp_lo = (s32) ((struct PafPngRowInfo *) arg0)->width * ((struct PafPngRowInfo *) arg0)->channels;
+    if (arg0->bit_depth == 0x10) {
+        temp_lo = (s32) arg0->width * arg0->channels;
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
@@ -339,14 +339,14 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_0006359C);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000638E4);
 
-void func_00063A10(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    ((struct PafPngStruct *) arg0)->unk420 = arg1;
-    ((struct PafPngStruct *) arg0)->unk424 = arg2;
-    ((struct PafPngStruct *) arg0)->unk425 = arg3;
+void func_00063A10(struct PafPngStruct *arg0, s32 arg1, s8 arg2, s8 arg3) {
+    arg0->unk420 = arg1;
+    arg0->unk424 = arg2;
+    arg0->unk425 = arg3;
 }
 
-s32 func_00063A20(void *arg0) {
-    return ((struct PafPngStruct *) arg0)->unk420;
+s32 func_00063A20(struct PafPngStruct *arg0) {
+    return arg0->unk420;
 }
 #endif
 

@@ -108,17 +108,17 @@ void func_0011C40C(struct Unk_func_0011C40C_0 *arg0) {
 #if FW_VERSION == 100
 extern "C" s32 sceGuSwapBuffers(...);
 extern "C" s32 sceDmacMemcpy(...);
-extern "C" void func_0011C490(void *arg0);
-void func_0011C490(void *arg0) {
+extern "C" void func_0011C490(struct PafSurfaceObj *arg0);
+void func_0011C490(struct PafSurfaceObj *arg0) {
     ((s32(*)(...))func_000C45FC)();
-    if (((struct PafSurfaceObj *) arg0)->unk78 == 0) {
-        if (((struct PafSurfaceObj *) arg0)->unk60 == 0) {
+    if (arg0->unk78 == 0) {
+        if (arg0->unk60 == 0) {
 
         } else {
             sceGuSwapBuffers(arg0);
         }
     } else {
-        sceDmacMemcpy(((struct PafSurfaceObj *) arg0)->unk78, func_0011DE74(arg0, ((struct PafSurfaceObj *) arg0)->unk4C), ((struct PafSurfaceObj *) arg0)->unk40);
+        sceDmacMemcpy(arg0->unk78, func_0011DE74((Surf11DE74 *) arg0, arg0->unk4C), arg0->unk40);
     }
 }
 #else
@@ -1035,21 +1035,21 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtr
 #endif
 
 #if FW_VERSION < 270
-void func_000C45FC(void *arg0) {
+void func_000C45FC(struct PafSurfaceObj *arg0) {
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_a1 = ((struct PafSurfaceObj *) arg0)->unk48;
-    temp_v0 = ((struct PafSurfaceObj *) arg0)->unk4C + 1;
-    ((struct PafSurfaceObj *) arg0)->unk4C = temp_v0;
+    temp_a1 = arg0->unk48;
+    temp_v0 = arg0->unk4C + 1;
+    arg0->unk4C = temp_v0;
     if (temp_v0 >= temp_a1) {
-        ((struct PafSurfaceObj *) arg0)->unk4C = 0;
+        arg0->unk4C = 0;
     }
-    temp_v0_2 = ((struct PafSurfaceObj *) arg0)->unk50 + 1;
-    ((struct PafSurfaceObj *) arg0)->unk50 = temp_v0_2;
+    temp_v0_2 = arg0->unk50 + 1;
+    arg0->unk50 = temp_v0_2;
     if (temp_v0_2 >= temp_a1) {
-        ((struct PafSurfaceObj *) arg0)->unk50 = 0;
+        arg0->unk50 = 0;
     }
 }
 #endif
