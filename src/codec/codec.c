@@ -570,7 +570,111 @@ INCLUDE_ASM("nonmatchings/codec", func_00000B70);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+/* same register write; the header byte goes through ret here */
+static inline s32 codecWritePwrReg(u8 *buf, s32 reg, s32 val) {
+    s32 ret;
+
+    if ((u32)reg >= 43) {
+        ret = 0x80000102;
+    } else if (D_00001280.regs[reg] != val) {
+        D_00001280.regs[reg] = val;
+        ret = (reg << 1) | (val >> 8);
+        buf[0] = ret;
+        buf[1] = val;
+        ret = sceI2cMasterTransmit(0x34, buf, 2);
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_00000924(s32 hp, s32 sp, s32 in, s32 init) {
+    u8 buf[2];
+    s32 ret;
+    s32 pwr1 = 0;
+    s32 pwr2 = 0;
+    s32 state = D_00001280.unk5A;
+
+    if (init < 0) {
+        state = 0;
+        sp = -1;
+        hp = -1;
+        in = -1;
+        pwr1 = 1;
+    }
+    if (init > 0 && !(state & 1)) {
+        sceKernelWaitSema(D_00001280.sema, 1, NULL);
+        func_00000D5C();
+        sceKernelSignalSema(D_00001280.sema, 1);
+    }
+    if (in > 0 || (in == 0 && (state & 8))) {
+        state |= 8;
+        pwr1 |= 0xD6;
+    } else {
+        state &= ~8;
+    }
+    if (hp > 0 || (hp == 0 && (state & 4))) {
+        if (!(state & 4)) {
+            sceGpioPortSet(0x20);
+        }
+        state |= 4;
+        pwr2 = 0x62;
+    } else {
+        state &= ~4;
+    }
+    if (sp > 0 || (sp == 0 && (state & 2))) {
+        state |= 2;
+        pwr2 |= 0x1A;
+    } else {
+        state &= ~2;
+    }
+    if (state & 6) {
+        pwr1 |= 0xC0;
+        pwr2 |= 0x180;
+    }
+    pwr2 &= (s16)D_00001280.flags5E;
+    ret = codecWritePwrReg(buf, 0x1A, pwr2);
+    if (ret < 0) {
+        goto out;
+    }
+    if (init > 0 && !(state & 1)) {
+        pwr1 |= 0x180;
+        state |= 1;
+        ret = codecWritePwrReg(buf, 0x19, pwr1);
+        if (ret < 0) {
+            goto out;
+        }
+        sceKernelDelayThread(100000);
+        pwr1 &= 0xFF;
+    } else if (pwr1 == 1) {
+        ret = codecWritePwrReg(buf, 0x19, 0);
+        if (ret < 0) {
+            goto out;
+        }
+        sceKernelDelayThread(500000);
+    }
+    ret = codecWritePwrReg(buf, 0x19, pwr1);
+    if (ret < 0) {
+        goto out;
+    }
+    if (state & 4) {
+        sceGpioPortClear(0x20);
+    } else {
+        sceGpioPortSet(0x20);
+    }
+    if (state & 2) {
+        sceGpioPortSet(2);
+    } else {
+        sceGpioPortClear(2);
+    }
+out:
+    D_00001280.unk5A = state;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/codec", func_00000924);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
