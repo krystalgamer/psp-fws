@@ -293,7 +293,25 @@ void vsh::OptionMenu::Hide() {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4HideEv);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION == 100
+extern "C" void sceVshCommonGui_ADB52779(s32 mode) {
+    if (mode != D_00006538 && D_000064F4 != 0) {
+        bool hd = paf::Framework::Instance()->unk90 != 0;
+        D_00006538 = mode;
+        D_000064F4->SetAnim(0x1000001, 100.0f, 0.0f, 4, D_00006330[hd][mode]);
+        if (D_0000653C != 0) {
+            D_0000653C->SetAnim(0x1000004, 100.0f, 0.0f, 4, D_00006390[hd][D_00006538]);
+        }
+        if (D_00006540 != 0) {
+            D_00006540->SetAnim(0x1000004, 100.0f, 0.0f, 4, D_00006390[hd][D_00006538]);
+        }
+    } else {
+        sce_paf_private_printf(D_0000614C);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
 #endif
 
