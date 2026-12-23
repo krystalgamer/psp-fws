@@ -543,44 +543,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056A48);
 #endif
 
 #if FW_VERSION == 100
-void func_00056BD8(char *self) {
-    void *a = *(void **)(self + 0x1D0);
-    *(void **)self = &D_000D82D0;
-    func_00067120(a, self);
-    func_000573D8(self + 0x470);
-    func_00057360(self + 0x460);
-    ((void(*)(void *))func_000566A8)(self + 0x420);
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-void func_00056C30(char *self) {
-    void *a = *(void **)(self + 0x1D0);
-    *(void **)self = &D_000D82D0;
-    func_00067120(a, self);
-    func_000573D8(self + 0x470);
-    func_00057360(self + 0x460);
-    ((void(*)(void *))func_000566A8)(self + 0x420);
-    _ZN3paf8PhWidgetD2Ev((s32)self);
+class Class_000D82D0 : public paf::PhWidget {
+public:
+    virtual ~Class_000D82D0();
+};
+Class_000D82D0::~Class_000D82D0() {
+    void *a = *(void **)((char *)this + 0x1D0);
+    func_00067120(a, this);
+    func_000573D8((char *)this + 0x470);
+    func_00057360((char *)this + 0x460);
+    ((void(*)(void *))func_000566A8)((char *)this + 0x420);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056BD8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C30);
+
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C88);
 #endif
-
-extern "C" void m5_56C88(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_00056C88(char *t);
-
-extern "C" void func_00056C88(char *t) {
-    void *o = *(void **)(t + 0x1D0);
-    *(void **)t = &D_000D82D0;
-    func_00067120(o, t);
-    func_000573D8(t + 0x470);
-    func_00057360(t + 0x460);
-    ((void(*)(void *))func_000566A8)(t + 0x420);
-    m5_56C88(t);
-    ::operator delete((void *)(t));
-}
 
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     void *arg0 = (void *) this;

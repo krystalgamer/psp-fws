@@ -394,57 +394,25 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000EF07C(void *, void *);
+extern "C" s32 func_000EF07C(void *, void *);
 extern "C" void func_000DBAA0(char *);
 extern "C" void func_000DADE8(char *);
-extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_000DB318(char *p);
-void func_000DB318(char *p) {
-    void *a = *(void **)(p + 0x1D0);
-    *(void **)p = D_00199E70;
-    func_000EF07C(a, p);
-    ((void(*)(char *))func_000DBB18)(p + 0x470);
-    func_000DBAA0(p + 0x460);
-    func_000DADE8(p + 0x420);
-    hWD2(p);
+class Class_00199E70 : public paf::PhWidget {
+public:
+    virtual ~Class_00199E70();
+};
+Class_00199E70::~Class_00199E70() {
+    void *a = *(void **)((char *)this + 0x1D0);
+    func_000EF07C(a, this);
+    ((void(*)(void *))func_000DBB18)((char *)this + 0x470);
+    func_000DBAA0((char *)this + 0x460);
+    func_000DADE8((char *)this + 0x420);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB318);
-#endif
 
-#if FW_VERSION == 100
-extern "C" void func_000EF07C(void *, void *);
-extern "C" void func_000DADE8(char *);
-extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_000DB370(char *p);
-void func_000DB370(char *p) {
-    void *a = *(void **)(p + 0x1D0);
-    *(void **)p = D_00199E70;
-    func_000EF07C(a, p);
-    ((void(*)(char *))func_000DBB18)(p + 0x470);
-    func_000DBAA0(p + 0x460);
-    func_000DADE8(p + 0x420);
-    hWD2(p);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
-#endif
 
-#if FW_VERSION == 100
-extern "C" void func_000EF07C(void *, void *);
-extern "C" void m5_DB3C8(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_000DB3C8(char *t);
-extern "C" void func_000DB3C8(char *t) {
-    void *o = *(void **)(t + 0x1D0);
-    *(void **)t = &D_00199E70;
-    func_000EF07C(o, t);
-    ((void(*)(void *))func_000DBB18)(t + 0x470);
-    func_000DBAA0(t + 0x460);
-    func_000DADE8(t + 0x420);
-    m5_DB3C8(t);
-    ::operator delete((void *)(t));
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
 #endif
 
