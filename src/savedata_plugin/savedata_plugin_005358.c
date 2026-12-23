@@ -382,7 +382,7 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, void *ctx) {
     if (o->unk51 != 0) return;
     if (func_0000BC04((SuStateObj *)(o->jobMgr)) != 0) return;
     ((SuJobCtx *)ctx)->unk54 = idx;
-    func_000040D0(((SuPageCtx *)(ctx))->unk58);
+    func_000040D0((SuStateObj *)((SuPageCtx *)(ctx))->unk58);
     func_0000328C((Class_00022578 *)((SuJobCtx *)ctx)->unk58, (s32) func_0000A958(o->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);

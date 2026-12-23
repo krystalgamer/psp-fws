@@ -11,8 +11,7 @@ extern "C" {
     void func_00006504(SuPageCtx *);
 }
 
-extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
-    SuStateObj *obj = (SuStateObj *)ctx;
+extern "C" s32 func_000063BC(void *a0, SuStateObj *obj, s32 code) {
     if (code == (s32) 0x80101003) {
         switch (((u32 (*)(void)) func_00006608)()) {
         case 3:
@@ -27,7 +26,7 @@ extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
             break;
         case 0:
         case 9:
-            func_00006504((SuPageCtx *)ctx);
+            func_00006504((SuPageCtx *)obj);
             return 1;
         case 1:
         case 6:
@@ -37,7 +36,7 @@ extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
         case 17:
         case 19:
             func_0000D850(obj->unk2C);
-            func_00006504((SuPageCtx *)ctx);
+            func_00006504((SuPageCtx *)obj);
             return 1;
         default:
             break;
@@ -48,9 +47,9 @@ extern "C" s32 func_000063BC(void *a0, void *ctx, s32 code) {
         } else if (st < 6) {
         } else if (st == 8) {
             func_0000D850(obj->unk2C);
-            func_00006504((SuPageCtx *)ctx);
-            func_0000283C(ctx, 0x80101003);
-            func_00000B18(ctx, 0x80101003);
+            func_00006504((SuPageCtx *)obj);
+            func_0000283C(obj, 0x80101003);
+            func_00000B18(obj, 0x80101003);
         }
     }
     return 0;

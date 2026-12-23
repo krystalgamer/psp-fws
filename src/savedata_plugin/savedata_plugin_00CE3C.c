@@ -679,18 +679,17 @@ void func_0000D214(s32 arg0) {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-s32 func_00009F38(s32 a0) {
-    void *arg0 = (void *) a0;
-    s32 r = func_000156D4(a0);
-    ((SuEntryTable *)arg0)->loaded = 1;
-    ((SuEntryTable *)arg0)->count = r;
+s32 func_00009F38(SuEntryTable *arg0) {
+    s32 r = func_000156D4((s32)arg0);
+    arg0->loaded = 1;
+    arg0->count = r;
     if (r > 0) {
         return 0;
     }
     if (r == 0) {
         return 0x80102101;
     }
-    ((SuEntryTable *)arg0)->count = 0;
+    arg0->count = 0;
     if (r == 0x80081001) {
         return 0x80101001;
     }
@@ -830,7 +829,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D530);
 s32 func_0000D588(const char *a, const char *b) {
     s32 r;
 
-    if ((r = func_0000D630(a + 0x20, b + 0x20)) != 0) {
+    if ((r = func_0000D630((const u16 *)(a + 0x20), (const u16 *)(b + 0x20))) != 0) {
         return r;
     }
     return func_0000D5E4(a, b);
@@ -863,10 +862,8 @@ s32 func_0000D5E4(const char *a, const char *b) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D5E4);
 #endif
 
-s32 func_0000D630(const char *a0, const char *b0)
+s32 func_0000D630(const u16 *p, const u16 *q)
 {
-    const u16 *p = (const u16 *) a0;
-    const u16 *q = (const u16 *) b0;
     u32 a;
     u32 b;
 
@@ -1960,7 +1957,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E34C);
 void func_0000E500(void *arg0, s32 arg1) {
     Elem20 t;
     func_0000E274((SuStateObj *)(&t), arg1, 1);
-    func_0000ECAC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+    func_0000ECAC((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E500);
@@ -1973,7 +1970,7 @@ void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000E274((SuStateObj *)(&t), arg1, 1);
     t.unk8 = arg2;
     ((SuJobCtx *)&t)->unk0C = arg3;
-    func_0000ECAC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+    func_0000ECAC((List20 *)&((Vec12 *) ((u8 *) arg0 + 8))->back(), (const Val20 *)&t);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BC60);

@@ -265,7 +265,7 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
         sceVshCommonGui_4016357A((vsh::ContentInfo *) *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C), t, 0.0f);
         void *info = *(void **) (*(u8 **) (ctx + 0x20) + 0x58);
         if (info != 0) {
-            func_000040D0(info);
+            func_000040D0((SuStateObj *)info);
         }
         func_00010104(2, 1);
         void *obj = *(void **) (ctx + 0x1C);

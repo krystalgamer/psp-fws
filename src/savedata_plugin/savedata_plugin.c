@@ -780,20 +780,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B00);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002197C);
 
 #if FW_VERSION == 100
-extern "C" void func_00001258(void *a, s32 b);
+extern "C" void func_00001258(struct Obj1258 *a, s32 b);
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 
 extern "C" void func_00000BE4(paf::PhWidget *w) {
     SuPageCtx *d = (SuPageCtx *)(D_00022EE0);
     void *t = d->keyTable;
-    func_0000FA70(t, 0, (const char *) &D_0002197C);
-    func_0000FA70(d->keyTable, 2, "savedata_title_text");
-    func_0000FA70(d->keyTable, 3, "detail_text");
-    func_0000FA70(d->keyTable, 4, "detail_sub_text");
+    func_0000FA70((Sd_FA70 *)t, 0, (const char *) &D_0002197C);
+    func_0000FA70((Sd_FA70 *)d->keyTable, 2, "savedata_title_text");
+    func_0000FA70((Sd_FA70 *)d->keyTable, 3, "detail_text");
+    func_0000FA70((Sd_FA70 *)d->keyTable, 4, "detail_sub_text");
     if (((SuEntryTable *)d->table)->loaded != 0) {
         if (func_00009FAC((SuStateObj *)(d->table)) == 0) {
             func_00004670(w, d, 1);
-            func_00001258(d, 0x80102101);
+            func_00001258((Obj1258 *)d, 0x80102101);
         }
     }
 }
@@ -931,7 +931,7 @@ void func_00000B18(void *o, s32 err) {
             func_00004670(page, o, 1);
             func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
         }
-        func_00001258(o, 0x80101001);
+        func_00001258((Obj1258 *)o, 0x80101001);
         break;
     case 0x80101004:
         obj->unk52 = 0;
@@ -975,7 +975,7 @@ void func_00000F20(s32 a0) {
     func_0000D214((s32)o->table);
     func_00009EC0((s32)o->table);
     if (__builtin_expect(((SuPageCtx *)(o->pageMgr))->unk58 != 0, 1)) {
-        func_000040D0(((SuPageCtx *)(o->pageMgr))->unk58);
+        func_000040D0((SuStateObj *)((SuPageCtx *)(o->pageMgr))->unk58);
     }
     func_00003234((SuStateObj *)(((SuPageCtx *)(o->pageMgr))->unk58), (s32) w);
     func_00004950(o);
@@ -1053,7 +1053,7 @@ extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1) {
     if (Job_isCanceled(a1) != 0) {
         return -1;
     }
-    return func_00009F38(a0->unk28);
+    return func_00009F38((SuEntryTable *)a0->unk28);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
@@ -1149,7 +1149,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000040D0(void *);
+extern "C" void func_000040D0(SuStateObj *);
 extern "C" void func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1);
 extern "C" void func_0000FC10(void *, paf::PhWidget *);
 extern "C" void func_000022C8(s32);
@@ -1227,8 +1227,7 @@ extern char D_00021A30[];
 extern char D_00020800[];
 extern const float kFade_1258;
 
-extern "C" void func_00001258(void *self_, s32 err) {
-    Obj1258 *self = (Obj1258 *)self_;
+extern "C" void func_00001258(Obj1258 *self, s32 err) {
     self->list38->SetItemType(7, 0xFFFF);
     paf::PhXmList *l = self->list38;
     l->vfunc54(1, 0.0f);
@@ -1259,7 +1258,7 @@ extern "C" void func_00001258(void *self_, s32 err) {
         w = (XmListVt1258 *)self->list38;
         w->SetTextV(VWStr1258(0), hi | 5);
     }
-    func_000040D0(self->f20->f58);
+    func_000040D0((SuStateObj *)self->f20->f58);
     paf::PhWidget *page = (paf::PhWidget *)self->host1C->GetView()->PageRoot((const char *)&D_0002197C);
     if (__builtin_expect(page != 0, 0)) {
         func_0000FE74(self->f2C, page);
@@ -1374,8 +1373,8 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
         temp_s0 = D_00022EE0;
         if (sce_paf_private_strcmp((const char *) func_0001351C((s32)((SuPageCtx *)temp_s0)->host), (const char *) &D_0002197C) == 0) {
             if (((SuEntryTable *)((SuPageCtx *)(temp_s0))->table)->ready == 1) {
-                func_000040D0(((SuPageCtx *)(((SuPageCtx *)(temp_s0))->pageMgr))->unk58);
-                func_0000FD8C((s32)((SuPageCtx *)temp_s0)->unk2C, arg0, arg1->unk0C);
+                func_000040D0((SuStateObj *)((SuPageCtx *)(((SuPageCtx *)(temp_s0))->pageMgr))->unk58);
+                func_0000FD8C((ObjFD8C *)((SuPageCtx *)temp_s0)->unk2C, arg0, arg1->unk0C);
                 temp_a0 = ((SuPageCtx *)(temp_s0))->pageMgr;
                 ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(temp_a0))->vptr))->fn0C)(temp_a0, arg0);
                 func_00005FCC((s32) ((SuPageCtx *)(temp_s0))->pageMgr, arg0);
@@ -2086,7 +2085,7 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     arg0->unk30 = 0;
     arg0->unk34 = 0;
     arg0->unk38 = 0;
-    func_000040D0(arg0);
+    func_000040D0((SuStateObj *)arg0);
 }
 #endif
 
@@ -2103,7 +2102,7 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     func_00005B38(&arg0->pad20[8], 0);
     arg0->unk2C = 0;
     arg0->unk30 = 0;
-    func_000040D0(arg0);
+    func_000040D0((SuStateObj *)arg0);
 }
 #endif
 
@@ -2128,7 +2127,7 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     arg0->unk30 = 0;
     arg0->unk34 = 0;
     arg0->unk38 = 0;
-    func_000040D0(arg0);
+    func_000040D0((SuStateObj *)arg0);
 }
 
 void func_000040AC(struct Unk_func_000040AC_0 *arg0) {
@@ -4154,7 +4153,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000095E4);
 
 #if FW_VERSION >= 282
 s32 func_0000AC3C(struct Unk_func_0000AC3C_0 *arg0, s32 arg1) {
-    return (func_00017FD4(arg0->unk4, arg1, 2) > 0) ? 0 : -1;
+    return (func_00017FD4(arg0->unk4, (SuStateObj *)arg1, 2) > 0) ? 0 : -1;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AC68);
@@ -4214,13 +4213,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000B0FC);
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
-    return (func_00017FD4(arg0->unk04, arg1, 2) > 0) - 1;
+    return (func_00017FD4(arg0->unk04, (SuStateObj *)arg1, 2) > 0) - 1;
 }
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
-    return (func_00017FD4(arg0->unk04, arg1, 2) > 0) ? 0 : -1;
+    return (func_00017FD4(arg0->unk04, (SuStateObj *)arg1, 2) > 0) ? 0 : -1;
 }
 #endif
 
