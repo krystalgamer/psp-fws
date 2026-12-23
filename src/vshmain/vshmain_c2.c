@@ -1180,8 +1180,8 @@ extern const char D_00018430[];
 extern const char D_00018444[];
 extern const char D_00018458[];
 
-void sceVshCommonGui_C4D809CB(void *, const MiconACAFC &, s32);
-void sceVshCommonGui_72C75A14(void *, const MiconBCAFC &);
+void sceVshCommonGui_C4D809CB(void *, const paf::MiconRCPtr<Mp_000094E4> &, s32);
+void sceVshCommonGui_72C75A14(void *, const paf::MiconRCPtr<Mp_00009514> &);
 void sceVshCommonGui_566AA22F(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
 void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
 void scePaf_78192717(void *, s32, s32, s32, float, float);
@@ -1199,8 +1199,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
     s32 ver;
     sceVshCommonUtil_5A3449D5(&ver);
     if (ver < lim && ver != 0) {
-        sceVshCommonGui_C4D809CB(m->unk70, MiconACAFC(0), 0);
-        sceVshCommonGui_72C75A14(m->unk70, MiconBCAFC(0));
+        sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<Mp_000094E4>(0), 0);
+        sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<Mp_00009514>(0));
         sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0);
         sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 1);
         sceVshCommonGui_566AA22F(m->unk70, m->view->GetTexture(D_0002A990), 2);
@@ -1213,25 +1213,25 @@ void func_0000CAFC(Unk_D_0003089C *m) {
     } else {
         switch (m->unk34) {
         case 0:
-            sceVshCommonGui_C4D809CB(m->unk70, ((C0CAFC *)m->unkC0)->f24, 1);
-            sceVshCommonGui_72C75A14(m->unk70, ((C0CAFC *)m->unkC0)->f28);
+            sceVshCommonGui_C4D809CB(m->unk70, m->unkC0->unk24, 1);
+            sceVshCommonGui_72C75A14(m->unk70, m->unkC0->unk28);
             break;
         case 2:
-            sceVshCommonGui_C4D809CB(m->unk70, ((C0CAFC *)m->unkC0)->f24, 0);
-            sceVshCommonGui_72C75A14(m->unk70, ((C0CAFC *)m->unkC0)->f28);
+            sceVshCommonGui_C4D809CB(m->unk70, m->unkC0->unk24, 0);
+            sceVshCommonGui_72C75A14(m->unk70, m->unkC0->unk28);
             break;
         case 1:
         default:
-            sceVshCommonGui_C4D809CB(m->unk70, MiconACAFC(0), 0);
-            sceVshCommonGui_72C75A14(m->unk70, MiconBCAFC(0));
+            sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<Mp_000094E4>(0), 0);
+            sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<Mp_00009514>(0));
             break;
         }
-        sceVshCommonGui_566AA22F(m->unk70, ((C0CAFC *)m->unkC0)->f18, 0);
-        sceVshCommonGui_566AA22F(m->unk70, ((C0CAFC *)m->unkC0)->f1C, 1);
-        sceVshCommonGui_566AA22F(m->unk70, ((C0CAFC *)m->unkC0)->f20, 2);
+        sceVshCommonGui_566AA22F(m->unk70, m->unkC0->unk18, 0);
+        sceVshCommonGui_566AA22F(m->unk70, m->unkC0->unk1C, 1);
+        sceVshCommonGui_566AA22F(m->unk70, m->unkC0->unk20, 2);
         sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A960), 3);
         sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A970), 5);
-        if (((C0CAFC *)m->unkC0)->f1C.ptr == NULL && ((C0CAFC *)m->unkC0)->f18.ptr == NULL) {
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
             sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A688), 6);
             sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A694), 7);
             sceVshCommonGui_B97EAE7A(m->unk70, ((BCCAFC *)m->unkBC)->f28(), 8);

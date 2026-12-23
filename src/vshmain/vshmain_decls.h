@@ -1580,25 +1580,72 @@ struct Unk_D_0003089C {
 #endif
 #else
 struct Unk_D_0003089C {
-    u8 pad0[0x84];
+    u8 pad0[0xC];
+    s32 unk0C;
+    u8 pad10[0x4];
+    s32 unk14;
+    u8 pad18[0xC];
+    s32 unk24;
+    u8 pad28[0x4];
+    s32 unk2C;
+    u8 pad30[0x1C];
+    s32 unk4C;
+    u8 pad50[0x8];
+    s32 unk58;
+    u8 pad5C[0x4];
+    s32 unk60;
+    s32 unk64;
+    u8 pad68[0x1C];
     s32 unk84;
     u8 pad88[0x18];
     s32 unkA0;
     s32 unkA4;
-    u8 padA8[0x8];
+    s32 unkA8;
+    u8 padAC[0x4];
     s32 unkB0;
-    u8 padB4[0x18];
+    u8 padB4[0x10];
+    s32 unkC4;
+    s32 unkC8;
     u8 unkCC;
-    u8 padCD[0x4B];
+    u8 padCD[0x7];
+    s32 unkD4;
+    s32 unkD8;
+    u8 padDC[0x4];
+    s32 unkE0;
+    s32 unkE4;
+    s32 unkE8;
+    u8 padEC[0x2C];
     struct Unk_func_0001AE48_temp_v1 *unk118;
     u8 pad11C[0x4];
     s32 unk120;
     s32 unk124;
     u8 pad128[0x384];
     void *unk4AC;
-    u8 pad4B0[0x70];
+    u8 pad4B0[0x4];
+    s32 unk4B4;
+    s32 unk4B8;
+    s32 unk4BC;
+    u8 pad4C0[0x60];
     s32 unk520;
+    u8 pad524[0x18];
+    s32 unk53C;
+    u8 pad540[0xC];
+    s32 unk54C;
+    s32 unk550;
+    u8 pad554[0x38C];
+    s32 unk8E0;
+    u8 pad8E4[0x10];
+    s32 unk8F4;
+    u8 pad8F8[0x80];
+    s32 unk978;
 };
+#endif
+
+#ifdef __cplusplus
+typedef struct VshPageMgr {
+    void *vptr;
+    paf::View *view;
+} VshPageMgr;
 #endif
 
 #ifdef __cplusplus
@@ -2890,9 +2937,9 @@ s32 func_00014A54(VshMainObj *arg0);
 s32 func_00014A5C(VshMainObj *arg0);
 s32 func_00014A64(VshMainObj *arg0);
 s32 func_00014A6C(VshMainObj *arg0);
-void func_00014A98(VshMainObj *arg0, s32 arg1);
-void func_00014AB4(VshMainObj *arg0, s32 arg1);
-void func_00014AD0(VshMainObj *arg0, s32 arg1);
+void func_00014A98(VshPageMgr *arg0, s32 arg1);
+void func_00014AB4(VshPageMgr *arg0, s32 arg1);
+void func_00014AD0(VshPageMgr *arg0, s32 arg1);
 void func_00014B1C(void);
 s32 func_00014B90(void);
 s32 func_00014D54(void);
@@ -3098,10 +3145,10 @@ s32 func_00023E58(struct Unk_func_00023E58_0 *arg0);
 s32 func_00023E60(struct Unk_func_00023E60_0 *arg0);
 s32 func_00023E68(struct Unk_func_00023E68_0 *arg0);
 s32 func_00023E70(struct Unk_func_00023E70_0 *arg0);
-void func_00023E78(VshMainObj *arg0, s32 * arg1);
-void func_00023E9C(struct Unk_func_00023E9C_0 *arg0, s32 arg1);
-void func_00023EB8(struct Unk_func_00023EB8_0 *arg0, s32 arg1);
-void func_00023ED4(struct Unk_func_00023ED4_0 *arg0, s32 arg1);
+void func_00023E78(VshPageMgr *arg0, s32 * arg1);
+void func_00023E9C(VshPageMgr *arg0, s32 arg1);
+void func_00023EB8(VshPageMgr *arg0, s32 arg1);
+void func_00023ED4(VshPageMgr *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00023EF0(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void));
 #else
