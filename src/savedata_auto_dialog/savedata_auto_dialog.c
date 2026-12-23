@@ -3460,7 +3460,33 @@ Class_0001F988_2::~Class_0001F988_2() {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+/* keep the most important result code (0x80101004/0x80101003 win over the last one) and report it */
+void Class_0001F988_2::vfunc_last() {
+    if (func_0000AFB8((SuStateObj *) unk34) != 0) {
+        return;
+    }
+    s32 found = 0;
+    for (s32 n = unk4.size(); n > 0; n--) {
+        s32 i = n - 1;
+        if (unk4[i].v == (s32) 0x80101004 || unk4[i].v == (s32) 0x80101003) {
+            found = unk4[i].v;
+        }
+    }
+    if (found != 0) {
+        unk14 = found;
+        unk4.Clear();
+    } else {
+        unk14 = unk4[unk4.size() - 1].v;
+        unk4.Clear();
+    }
+    if (unk14 != (s32) 0x80101084) {
+        func_0000B1A4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003D08);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F788);

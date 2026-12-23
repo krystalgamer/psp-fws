@@ -201,6 +201,7 @@ public:
     void FocusIn(float time);
     void InfoExit(float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void Redraw(int);
     void ItemScale(int item, const vec4 &scale, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return itemCount != 0 ? curIndex : -1; }
@@ -1089,11 +1090,6 @@ typedef struct SuViewHooks {
     void (*unk1C)(paf::View *view);
     void (*unk20)(paf::View *view);
 } SuViewHooks;
-
-struct Unk_D_00022EE0 {
-    u8 pad0[0x58];
-    void *unk58;
-};
 
 struct Unk_Unk_Unk_func_00004A94_0_10_24 {
     u8 pad0[0x1C];
@@ -2428,7 +2424,7 @@ extern const char D_00022BA8[]; /* "\0PSF" */
 extern const char D_00022BB0[]; /* default SFO magic */
 extern const char D_00022BD8[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00022E0C;
-extern struct Unk_D_00022EE0 *D_00022EE0;
+extern SuPageCtx *D_00022EE0;
 extern s32 D_00022EF0;
 extern void *(*D_00022F0C)(u32 size);
 extern void *(*D_00022F10)(u32 align, u32 size);
@@ -2455,7 +2451,7 @@ void func_000077F8(SuPageCtx *arg0);
 #else
 extern M2C_UNK func_000077F8;
 #endif
-extern M2C_UNK func_00007C24;
+void func_00007C24(s32 cancel, SuPageCtx *ctx);
 extern M2C_UNK func_00008F6C;
 extern s32 func_0000C728;
 extern M2C_UNK func_0000E2F8;
@@ -2680,7 +2676,7 @@ void func_000062B8(void);
 #endif
 void func_00006504(SuPageCtx *arg0);
 void func_000065FC(s32 arg0);
-s32 func_00006608(s32 arg0);
+s32 func_00006608(void);
 void func_000068E0(paf::PhHandler *arg0);
 void func_00006920(M2C_UNK **arg0);
 void func_00006950(M2C_UNK **arg0);
@@ -2836,7 +2832,11 @@ void func_0000B95C(void);
 void func_0000B964(void);
 void func_0000B9AC(M2C_UNK **arg0);
 void func_0000B9BC(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0000B9D8(struct SdMgrE554 *mgr, s32 job);
+#else
 s32 func_0000B9D8(void);
+#endif
 s32 func_0000BB94(s32);
 s32 func_0000BC04(SuStateObj *arg0);
 void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3);

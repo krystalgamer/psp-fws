@@ -705,7 +705,33 @@ Class_00024F10::~Class_00024F10() {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+/* keep the most important result code (0x80101004/0x80101003 win over the last one) and report it */
+void Class_00024F10::vfunc_last() {
+    if (func_0000ABD8((SuStateObj *) unk34) != 0) {
+        return;
+    }
+    s32 found = 0;
+    for (s32 n = unk4.size(); n > 0; n--) {
+        s32 i = n - 1;
+        if (unk4[i].v == (s32) 0x80101004 || unk4[i].v == (s32) 0x80101003) {
+            found = unk4[i].v;
+        }
+    }
+    if (found != 0) {
+        unk14 = found;
+        unk4.Clear();
+    } else {
+        unk14 = unk4[unk4.size() - 1].v;
+        unk4.Clear();
+    }
+    if (unk14 != (s32) 0x80101084) {
+        func_0000ADC4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005664);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

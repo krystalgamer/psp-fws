@@ -77,6 +77,22 @@ class VAlloc_00011F6C {
 public:
     ~VAlloc_00011F6C() {}
 };
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00005B6C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+    s32 size() const { return count; }
+    VArrElem &operator[](s32 i) { return data[i]; }
+};
 /* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
 class SuMem_00012980 {
 public:
@@ -88,13 +104,10 @@ public:
     s32 capacity;
     VAlloc_00012980 alloc;    /* empty allocator: 4 bytes */
 };
-class SuMem_00012A0C {
+class SuMem_00012A0C : public Arr_00005B6C {
 public:
     SuMem_00012A0C(const VAlloc_00012A0C &a = VAlloc_00012A0C());
     ~SuMem_00012A0C();
-    void *unk0;
-    s32 unk4;
-    s32 unk8;
     VAlloc_00012A0C alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A5C {
@@ -1914,25 +1927,6 @@ struct Unk_vt_func_0000671C_arg0 {
 };
 
 #ifdef __cplusplus
-/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
-struct VArrElem {
-    s32 v;
-    ~VArrElem() {}
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00005B6C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -2547,7 +2541,7 @@ extern s32 D_00020510[];
 extern const char *D_00020530[];  /* SFO key names */
 extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
-extern s32 D_000205B0;
+extern SuPageCtx *D_000205B0;
 extern s8 D_000205B4;
 extern u8 D_000205B5;
 extern s32 D_000205BC;
@@ -3030,7 +3024,11 @@ void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
 void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
 s32 func_0000ABD8(SuStateObj *arg0);
+#if FW_VERSION == 100
+s32 func_0000A9AC(struct SdMgr12714 *mgr, s32 job);
+#else
 s32 func_0000A9AC(void);
+#endif
 void InputDevice_PspPad_Lock(void);
 void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b);
