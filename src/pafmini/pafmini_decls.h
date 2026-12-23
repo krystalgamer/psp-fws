@@ -4261,6 +4261,12 @@ public:
     PSJSValue DefaultValueBool(int);
     PSJSValue DefaultValueNumber(int);
     PSJSValue DefaultValueString(int);
+    void SetAttrProp1(psjsname const *, PSJSValue const *);
+    void DelAttrProp1(psjsname const *);
+    void SetAttrProp2(psjsname const *, PSJSValue const *);
+    void DelAttrProp2(psjsname const *);
+    static void OnExecCallback(void *, void *, void *, bool);
+    void OnExecTick(float);
 };
 struct PSJSBuiltins {
     static int Array_ToString(const PSJSContext &, const PSJSValue &, int, int, int, PSJSValue &);
@@ -4286,6 +4292,21 @@ struct PSJSBuiltins {
     static int Func_Call(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
     static int Obj_ToString(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
     static s32 Obj_ValueOf(const PSJSContext &, const PSJSValue &, s32, s32, PSJSValue *, PSJSValue *);
+    static s32 Dom_Fn1(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static s32 Dom_Fn2(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static int Dom_Fn3(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static s32 Dom_Fn4(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static int Dom_Fn5(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static int Widget_Fn1(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+    static s32 Widget_Fn2(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn3(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn4(const PSJSContext &, const PSJSValue &, s32, s32, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn5(const PSJSContext &, const PSJSValue &, s32, s32, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn6(const PSJSContext &, const PSJSValue &, s32, s32, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn7(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn8(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static s32 Widget_Fn9(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+    static int Widget_Fn10(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
 };
 class PSJSPage {
 public:
