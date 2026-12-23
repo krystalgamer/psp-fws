@@ -1,0 +1,10 @@
+// function starts pinned by tools/split_tu.py
+func_000018F0 = 0x000018F0; // type:func
+func_00001CFC = 0x00001CFC; // type:func
+func_000020A4 = 0x000020A4; // type:func
+func_000022E8 = 0x000022E8; // type:func
+func_000023C8 = 0x000023C8; // type:func
+func_00002450 = 0x00002450; // type:func
+func_00002548 = 0x00002548; // type:func
+func_000025C8 = 0x000025C8; // type:func
+func_00002704 = 0x00002704; // type:func
