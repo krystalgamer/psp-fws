@@ -571,10 +571,10 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018498);
 #endif
 
-s32 func_000186CC(s32 h, void *buf) {
+s32 func_000186CC(s32 h, u8 *buf) {
     void *data = NULL;
     s32 size;
-    u8 *p = (u8 *)buf;
+    u8 *p = buf;
     sce_paf_private_memset((s32)buf, 0, 0x500);
     for (s32 i = 0; i < 3; i++) {
         func_00018924((void *)h, D_00020530[i], &data, &size);
@@ -583,7 +583,7 @@ s32 func_000186CC(s32 h, void *buf) {
         p += D_00020510[i];
     }
     func_00018924((void *)h, D_00020530[3], &data, &size);
-    ((u8 *)buf)[0x500] = ((u8 *)data)[0];
+    buf[0x500] = ((u8 *)data)[0];
     return 0;
 }
 

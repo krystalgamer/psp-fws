@@ -100,7 +100,7 @@ extern "C" s32 func_000086FC(Su86FC *self) {
             err = 0x80101081;
             goto fail_calc;
         case 1:
-            err = func_00008AA0(info);
+            err = func_00008AA0((SuStateObj *)info);
             if (err < 0) {
                 info = sub->unk24;
                 goto fail_calc;
@@ -190,8 +190,7 @@ s32 func_00008A68(SuStateObj *arg0, u32 arg1) {
     return var_v1;
 }
 
-s32 func_00008AA0(void *o) {
-    SuStateObj *obj = (SuStateObj *)o;
+s32 func_00008AA0(SuStateObj *obj) {
     SceKernelSysClock t0;
     SceKernelSysClock t1;
     u32 s0, u0, s1, u1;
@@ -354,18 +353,17 @@ void func_00008E40(s32 arg0) {
     ((SuEntryTable *)arg0)->loaded = 0;
 }
 
-s32 func_00008E9C(s32 a0, s32 arg1) {
-    void *arg0 = (void *) a0;
-    s32 r = func_00019048(a0, arg1);
-    ((SuEntryTable *)arg0)->loaded = 1;
-    ((SuEntryTable *)arg0)->count = r;
+s32 func_00008E9C(SuEntryTable *arg0, s32 arg1) {
+    s32 r = func_00019048((s32)arg0, arg1);
+    arg0->loaded = 1;
+    arg0->count = r;
     if (r > 0) {
         return 0;
     }
     if (r == 0) {
         return 0x80102101;
     }
-    ((SuEntryTable *)arg0)->count = 0;
+    arg0->count = 0;
     if (r == 0x80081001) {
         return 0x80101001;
     }
@@ -390,27 +388,25 @@ s32 func_00008F18(void *arg0, s32 arg1) {
     return var_v1;
 }
 
-void func_00008F58(void *t, s32 idx)
+void func_00008F58(SuEntryTable *obj, s32 idx)
 {
-    SuEntryTable *obj_2 = (SuEntryTable *)t;
-    SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
     if (idx < 0) {
         goto clr;
     }
-    if (idx > obj->unk08) {
+    if (idx > obj->count) {
         goto clr;
     }
-    if (obj_2->entries == 0) {
+    if (obj->entries == 0) {
         goto clr;
     }
-    e = obj_2->entries + idx * 0x34;
+    e = obj->entries + idx * 0x34;
     if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
 s32 func_00008FEC(s32 arg0, s32 arg1) {
@@ -418,26 +414,25 @@ s32 func_00008FEC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_00009010(void *self, s32 x, s32 n0)
+s32 func_00009010(SuTable10 *self, s32 x, s32 n0)
 {
-    SuTable10 *obj = (SuTable10 *)self;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (obj->buf != 0) {
-        delete[] obj->buf;
-        obj->buf = 0;
+    if (self->buf != 0) {
+        delete[] self->buf;
+        self->buf = 0;
     }
     n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
     buf = new SuEntry34[n];
-    obj->buf = buf;
+    self->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00013714((u8 *) buf, n, x);
         if (ret >= 0) {
             ((SuEntryTable *)self)->count = n;
-            obj->items = obj->buf;
+            self->items = self->buf;
             func_00008FEC((s32) self, n);
             ((SuEntryTable *)self)->ready = 1;
             ret = ((SuEntryTable *)self)->count;
@@ -718,21 +713,19 @@ SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
     return &t->items[i];
 }
 
-s32 func_000098EC(void *o, s32 i) {
-    SdNewData *obj_2 = (SdNewData *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+s32 func_000098EC(SuEntryTable *obj, s32 i) {
     char buf[0x20];
-    s32 x = obj->unk08;
+    s32 x = obj->count;
     s32 n;
 
-    if (obj_2->title == 0) {
+    if (obj->curEntry == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(obj_2->title + i * 0x34);
-    sce_paf_private_memcpy(buf, obj_2->title + i * 0x34, n);
+    n = sce_paf_private_strlen((const char *)(obj->curEntry + i * 0x34));
+    sce_paf_private_memcpy(buf, obj->curEntry + i * 0x34, n);
     buf[n] = 0;
-    func_00009B10(obj->unk0C, x, buf);
-    obj->unk08 = obj->unk08 - 1;
+    func_00009B10((s32)obj->entries, x, buf);
+    obj->count = obj->count - 1;
     return 0;
 }
 

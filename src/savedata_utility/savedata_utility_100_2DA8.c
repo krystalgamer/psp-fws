@@ -83,7 +83,7 @@ extern "C" {
 s32 su_5e74(void *ctx, void *p54);
 s32 su_611c(void *ctx, void *p54, s32 *out, s32 a3, s32 a4);
 void func_0000E818(SuStateObj *ctx, s32 flag);
-void func_00008F58(void *w28, s32 idx);
+void func_00008F58(SuEntryTable *w28, s32 idx);
 void func_0000C7B0(void *o, void *item);
 }
 
@@ -129,7 +129,7 @@ extern "C" s32 func_000030FC(Su30FC *o, s32 job) {
                     case 0:
                         return (s32) 0x80101081;
                     case 1: {
-                        ret = func_00008AA0(o->unk24);
+                        ret = func_00008AA0((SuStateObj *)o->unk24);
                         if (ret < 0) {
                             return ret;
                         }
@@ -158,7 +158,7 @@ extern "C" s32 func_000030FC(Su30FC *o, s32 job) {
                     return -1;
                 }
                 func_0000E818((SuStateObj *)(ctx), 1);
-                func_00008F58(o->unk28, item->unk10);
+                func_00008F58((SuEntryTable *)o->unk28, item->unk10);
                 func_0000C7B0(o, item);
                 func_0000BCA8((SdPreviewLoader *) w50, (s32) o, cur->unk1C->unk4, cur->unk10);
             }
@@ -174,7 +174,7 @@ extern "C" s32 func_000030FC(Su30FC *o, s32 job) {
                 return ret;
             }
             void *w28 = o->unk28;
-            func_000098EC(w28, o->unk38->GetFocus());
+            func_000098EC((SuEntryTable *)w28, o->unk38->GetFocus());
             return 0;
         }
         case 0:
@@ -275,7 +275,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
                 if (it == 0) return;
                 func_0000E818((SuStateObj *)(it->unk1C), 2);
                 if (root != 0) {
-                    func_00004318(obj, it);
+                    func_00004318((SuPageCtx *)obj, (SdPreviewLoader *)it);
                     paf::PhText *t = (paf::PhText *) obj->list38;
                     {
                         WStr3498 empty(0);
@@ -316,7 +316,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
         if (p != 0) {
             void *it = func_00016CE0((Class_00024FA8 *) obj->unk20);
             if (it != 0) {
-                func_00004318(obj, it);
+                func_00004318((SuPageCtx *)obj, (SdPreviewLoader *)it);
             }
             func_00004E20(p, obj);
         }
@@ -331,7 +331,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
         ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
         ((u8 *) obj->unk2C)[0x10] = 0;
         if (root == 0) return;
-        func_0000D154((s32) root, obj, 0);
+        func_0000D154(root, (SuPageCtx *)obj, 0);
         break;
     }
     default:
