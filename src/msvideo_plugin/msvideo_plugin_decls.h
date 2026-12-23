@@ -349,6 +349,10 @@ public:
 /* vtable _ZTV14Class_00061AA8 is data (vptr = label - 8 + 8) */
 class Class_00061AA8 : public Class_00062640 {
 public:
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    Class_00061AA8(s32 b);
     virtual ~Class_00061AA8();
 };
 #endif
@@ -357,6 +361,7 @@ public:
 /* vtable _ZTV14Class_00061BA0 is data (vptr = label - 8 + 8) */
 class Class_00061BA0 : public Class_00062640 {
 public:
+    Class_00061BA0(s32 b);
     virtual ~Class_00061BA0();
 };
 #endif
@@ -373,6 +378,8 @@ public:
 /* vtable _ZTV14Class_00061C48 is data (vptr = label - 8 + 8) */
 class Class_00061C48 : public Class_00062640 {
 public:
+    s32 unk20;
+    Class_00061C48(s32 b);
     virtual ~Class_00061C48();
 };
 #endif
@@ -389,7 +396,112 @@ public:
 /* vtable _ZTV14Class_00061CC8 is data (vptr = label - 8 + 8) */
 class Class_00061CC8 : public Class_00062640 {
 public:
+    s32 unk20;
+    s32 unk24;
+    Class_00061CC8(s32 b);
     virtual ~Class_00061CC8();
+};
+
+struct Mixin_00062100 {
+    s32 unk20;
+    Mixin_00062100(s32 c) : unk20(c) {}
+};
+
+class Class_00062100 : public Class_00062640, public Mixin_00062100 {
+public:
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 unk30;
+    u8 unk31;
+    u8 unk32;
+    u8 pad33;
+    s32 unk34;
+    Class_00062100(s32 b, s32 c);
+    virtual ~Class_00062100();
+};
+
+struct Mixin_00062748 {
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 unk37;
+    u8 unk38;
+    u8 pad39[3];
+    s32 unk3C;
+    Mixin_00062748(s32 c) { unk3C = 0x32; unk20 = c; }
+};
+
+class Class_00062748 : public Class_00062640, public Mixin_00062748 {
+public:
+    Class_00062748(s32 b, s32 c);
+    virtual ~Class_00062748();
+};
+
+class Class_00063900 : public Class_00062640 {
+public:
+    s32 unk20;
+    Class_00063900(s32 b);
+    virtual ~Class_00063900();
+};
+
+class Class_00063B68 : public Class_00062640 {
+public:
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    u8 unk70;
+    u8 pad71[7];
+    u8 unk78;
+    u8 pad79[3];
+    s32 unk7C;
+    Class_00063B68(s32 a1, s32 a2);
+    virtual ~Class_00063B68();
+};
+
+class Class_00063BC8 : public Class_00062640 {
+public:
+    s32 unk20;
+    u8 unk24;
+    u8 pad25[3];
+    s32 unk28;
+    s32 unk2C;
+    Class_00063BC8(s32 b);
+    virtual ~Class_00063BC8();
+};
+
+class Class_00063C38 : public Class_00062640 {
+public:
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    u8 unk30;
+    u8 pad31[3];
+    Class_00063C38(s32 b);
+    virtual ~Class_00063C38();
 };
 #endif
 
@@ -638,30 +750,6 @@ public:
 class Class_000636E0_2 {
 public:
     virtual ~Class_000636E0_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00063900 is data (vptr = label - 8 + 8) */
-class Class_00063900 : public Class_00062640 {
-public:
-    virtual ~Class_00063900();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00063BC8 is data (vptr = label - 8 + 8) */
-class Class_00063BC8 : public Class_00062640 {
-public:
-    virtual ~Class_00063BC8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00063C38 is data (vptr = label - 8 + 8) */
-class Class_00063C38 : public Class_00062640 {
-public:
-    virtual ~Class_00063C38();
 };
 #endif
 
@@ -5858,9 +5946,8 @@ M2C_UNK _ZN14Class_00049058D0Ev(s32);
 #endif
 s32 _ZN14Class_0004B7F8D0Ev(s32);
 #if FW_VERSION == 100
-void _ZN14Class_00062640C2Eiiii(s32, s32, s32, s32, s32);
+/* Class_00062640(s32, s32, s32, s32) declared on class */
 #else
-s32 _ZN14Class_00062640C2Eiiii(s32, s32, s32, s32, s32);
 #endif
 s32 _ZN14Class_00062640D2Ev(s32);
 #if FW_VERSION == 100

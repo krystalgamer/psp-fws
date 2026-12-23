@@ -477,23 +477,13 @@ s32 func_00019014(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_000140E8_h(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_000638C0, 0x1, 0x3);
-    a[0] = (s32)&D_00063900;
-    *(s32 *)((u8 *)a + 0x20) = 0;
+Class_00063900::Class_00063900(s32 b) : Class_00062640(b, (s32)&D_000638C0, 1, 3) {
+    unk20 = 0;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000140E8_h);
-#endif
-
-#if FW_VERSION == 100
-void func_000190BC(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_000638C0, 1, 3);
-    a[0] = (s32)&D_00063900;
-    *(s32 *)((u8 *)a + 0x20) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
@@ -689,62 +679,30 @@ struct Obj19444 {
     s32 unk7C;
 };
 
-extern "C" void func_00019398(s32 a0_, s32 a1, s32 a2) {
-    Obj19444 *a0 = (Obj19444 *)a0_;
-    _ZN14Class_00062640C2Eiiii(a0_, a1, (s32)D_00063930, 1, 3);
-    a0->vt0 = D_00063B68;
-    a0->unk20 = a2;
-    a0->unk24 = 0;
-    a0->unk28 = 0;
-    a0->unk2C = 0;
-    a0->unk30 = 0;
-    a0->unk34 = 0;
-    a0->unk38 = 0;
-    a0->unk3C = 0;
-    a0->unk40 = 0;
-    a0->unk44 = 0;
-    a0->unk48 = 0;
-    a0->unk4C = 0;
-    a0->unk50 = 0;
-    a0->unk54 = 0;
-    a0->unk58 = 0;
-    a0->unk5C = 0;
-    a0->unk60 = 0;
-    a0->unk64 = 0;
-    a0->unk68 = 0;
-    a0->unk6C = 0;
-    a0->unk70 = 0;
-    a0->unk78 = 0;
-    a0->unk7C = 0;
-}
-
-void func_00019444(s32 a0_, s32 a1, s32 a2) {
-    Obj19444 *a0 = (Obj19444 *)a0_;
-    _ZN14Class_00062640C2Eiiii(a0_, a1, (s32)D_00063930, 1, 3);
-    a0->vt0 = D_00063B68;
-    a0->unk20 = a2;
-    a0->unk24 = 0;
-    a0->unk28 = 0;
-    a0->unk2C = 0;
-    a0->unk30 = 0;
-    a0->unk34 = 0;
-    a0->unk38 = 0;
-    a0->unk3C = 0;
-    a0->unk40 = 0;
-    a0->unk44 = 0;
-    a0->unk48 = 0;
-    a0->unk4C = 0;
-    a0->unk50 = 0;
-    a0->unk54 = 0;
-    a0->unk58 = 0;
-    a0->unk5C = 0;
-    a0->unk60 = 0;
-    a0->unk64 = 0;
-    a0->unk68 = 0;
-    a0->unk6C = 0;
-    a0->unk70 = 0;
-    a0->unk78 = 0;
-    a0->unk7C = 0;
+Class_00063B68::Class_00063B68(s32 a1, s32 a2) : Class_00062640(a1, (s32)D_00063930, 1, 3) {
+    unk20 = a2;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
+    unk30 = 0;
+    unk34 = 0;
+    unk38 = 0;
+    unk3C = 0;
+    unk40 = 0;
+    unk44 = 0;
+    unk48 = 0;
+    unk4C = 0;
+    unk50 = 0;
+    unk54 = 0;
+    unk58 = 0;
+    unk5C = 0;
+    unk60 = 0;
+    unk64 = 0;
+    unk68 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk78 = 0;
+    unk7C = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019398);
