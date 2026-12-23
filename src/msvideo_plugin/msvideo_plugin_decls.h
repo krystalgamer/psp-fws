@@ -237,8 +237,13 @@ public:
 /* vtable _ZTV14Class_00047050 is data (vptr = label - 8 + 8) */
 class Class_00047050 : public paf::PhWidget {
 public:
+    float unk330;
+    bool unk334;
+    s32 unk338;
+    bool unk33C;
+    s32 unk340;
+    Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_00047050();
-    void Method_D5E8();
 };
 #endif
 
