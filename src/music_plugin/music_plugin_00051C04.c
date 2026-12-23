@@ -381,7 +381,7 @@ struct VObj52868 {
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void v6(void *);
+    virtual void v6(Class_00061220 *);
 };
 
 Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
@@ -408,7 +408,7 @@ Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) 
     this->unk150 = 0;
     this->unk154 = -1;
     if (this->unk14 != 0) {
-        ((VObj52868 *) this->unk14)->v6((Class_00061220 *)this);
+        ((VObj52868 *) this->unk14)->v6(this);
     }
     if (this->unk10 == 0) {
         D_00061CC8 &= ~D_00061CBE;
