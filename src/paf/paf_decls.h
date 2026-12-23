@@ -1614,6 +1614,7 @@ public:
 };
 class PSJSExec {
 public:
+    PSJSExecImpl *impl;
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int Resume(void (*)(void*, void*, void*, bool), void*, void*, void*);
@@ -8540,7 +8541,11 @@ void func_0000184C(struct Unk_D_001A4E1C *, paf::PhWidget *);
 s32 func_00002EBC(s32, s32);
 s32 func_000031F4(s32, s32);
 M2C_UNK func_00003724(s32, s32);
-void func_00004F70(s32, s32);
+#ifdef __cplusplus
+void func_00004F70(paf::View *, s32);
+#else
+void func_00004F70(void *, s32);
+#endif
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_0000515C(s32);
 #endif

@@ -867,11 +867,10 @@ struct Fw_14F8 {
     u8 pad00[0x10];
     Vec_14F8 vec;
 
-    void AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub);
+    void AddWidget(paf::View *a1, paf::PhWidget *w, s32 pri, s32 sub);
 };
 
-void Fw_14F8::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
-    paf::PhWidget *w = (paf::PhWidget *)w_v;
+void Fw_14F8::AddWidget(paf::View *a1, paf::PhWidget *w, s32 pri, s32 sub) {
     for (It_14F8 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
             paf::PhWidget *ref = it.p->w;
@@ -2637,18 +2636,14 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View8PageOpenEPvii);
 
 #if FW_VERSION < 200
 void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
-    Unk_scePaf_F609FA81_0 *arg0 = (Unk_scePaf_F609FA81_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    s32 arg3 = (s32) cxxp3;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        PageOpen(sp0, cxxp2, cxxp3);
     }
 }
 #endif
@@ -2706,16 +2701,14 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PageCloseEPv);
 
 #if FW_VERSION < 200
 void paf::View::PageClose(char const* cxxp1) {
-    Unk_scePaf_3481F595_0 *arg0 = (Unk_scePaf_3481F595_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        PageClose(sp0);
     }
 }
 #endif
@@ -2783,16 +2776,14 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageActivateEPv);
 
 #if FW_VERSION < 200
 void paf::View::PageActivate(char const* cxxp1) {
-    Unk_scePaf_CAF05F1D_0 *arg0 = (Unk_scePaf_CAF05F1D_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        PageActivate(sp0);
     }
 }
 #endif
@@ -2818,8 +2809,7 @@ void paf::View::PageActivate(char const* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004F70(s32 a, s32 arg) {
-    paf::View *v = (paf::View *) a;
+extern "C" void func_00004F70(paf::View *v, s32 arg) {
     if (*(u8 *) v == 0) {
         sce_paf_private_printf("Error: Can't PageInactivate while initializing.\n");
         return;
@@ -2846,16 +2836,14 @@ INCLUDE_ASM("nonmatchings/paf", func_00004F70);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPv);
 #else
 void paf::View::PageInactivate(char const* cxxp1) {
-    Unk_scePaf_5470B915_0 *arg0 = (Unk_scePaf_5470B915_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        func_00004F70((s32) arg0, sp0);
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        func_00004F70(this, (s32) sp0);
     }
 }
 #endif
@@ -4520,9 +4508,16 @@ struct Guard_B5AC {
     }
 };
 
-struct View_B5AC { s32 Method(s32 node); };
+struct View_B5AC {
+    u8 pad0[0x50];
+    s32 f50;
+    s32 pad54;
+    void *f58;
+    u8 pad5C[0x184];
+    void *f1E0;
+    s32 Method(s32 node);
+};
 s32 View_B5AC::Method(s32 node) {
-    char *self = (char *) this;
     if (__builtin_expect(PAF_Resource_DOMGetNodeType(node) != 0x501, 0)) {
         return 0;
     }
@@ -4539,12 +4534,12 @@ s32 View_B5AC::Method(s32 node) {
     void *data;
     s32 size;
     void *handle;
-    if (*(void **) (self + 0x1E0) != 0) {
-        func_0003FC88(*(s32 *) (self + 0x50), node, &data, &size);
-    } else if (*(void **) (self + 0x58) != 0) {
-        func_00035188(*(s32 *) (self + 0x50), *(s32 *) (self + 0x58), node, &t10, &data, &size);
+    if (this->f1E0 != 0) {
+        func_0003FC88(this->f50, node, &data, &size);
+    } else if (this->f58 != 0) {
+        func_00035188(this->f50, (s32) this->f58, node, &t10, &data, &size);
     } else {
-        func_00036828(*(s32 *) (self + 0x50), node, &handle, &t12, &data, &size);
+        func_00036828(this->f50, node, &handle, &t12, &data, &size);
         g1.fn = (void (*)(void *)) func_0000ADB8;
         g1.arg = handle;
     }
@@ -4651,9 +4646,8 @@ extern "C" void func_00035040(void *, void *, void *, s32 *, u8 **, s32 *, u8 **
 extern "C" void func_000018E4(void *, void *, u8 *, s32);
 extern "C" void func_00001A88(void *, void *, u8 *, s32, u8 *, s32);
 
-struct View_B914 : Obj_B914 { void Method(s32 node_); };
-void View_B914::Method(s32 node_) {
-    void *node = (void *)node_;
+struct View_B914 : Obj_B914 { void Method(void *node); };
+void View_B914::Method(void *node) {
     if (this->b1D0 == 0) {
         return;
     }
@@ -4701,16 +4695,14 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PlaySoundEPKc);
 
 #if FW_VERSION < 200
 void paf::View::PlaySound(char const* cxxp1) {
-    struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
-    char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
-    if (((struct PafViewObj *) arg0)->unk1D0 == 0) {
+    if (unk1D0 == 0) {
 
     } else {
-        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
+        temp_v0 = GetSound(cxxp1);
         if (temp_v0 != 0) {
-            func_0000B914(arg0, temp_v0);
+            func_0000B914(this, temp_v0);
         }
     }
 }
@@ -4719,13 +4711,12 @@ void paf::View::PlaySound(char const* cxxp1) {
 #if FW_VERSION == 282
 void paf::View::PlaySound(char const* cxxp1) {
     struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
-    char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
     if (arg0->unk1C0 == 0) {
 
     } else {
-        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
+        temp_v0 = GetSound(cxxp1);
         if (temp_v0 != 0) {
             func_0000B914(arg0, temp_v0);
         }
@@ -4902,22 +4893,11 @@ struct Str_SetEv {
     Str_SetEv(const char *s) : vt(&D_001ABCF0), unk04(0) { func_0000202C((s32) this, (s32) s); }
     ~Str_SetEv() { ((void (*)(void *)) func_00001DB4)(this); }
 };
-struct Entry_SetEv {
-    const char *name;
-    void *fn;
-    s32 unk08;
-};
-struct View_SetEv {
-    u8 pad[0x28];
-    const Entry_SetEv *entries;
-    u8 map2C[4];
-};
 void paf::View::SetEventHandler(paf::EventFunctionEntry const *entries) {
-    View_SetEv *self = (View_SetEv *) this;
-    self->entries = (const Entry_SetEv *) entries;
-    for (s32 i = 0; self->entries[i].name != 0; i++) {
-        Str_SetEv s(self->entries[i].name);
-        *(s32 *) func_0000C524((s32) self->map2C, (s32) &s) = i;
+    eventEntries = entries;
+    for (s32 i = 0; eventEntries[i].name != 0; i++) {
+        Str_SetEv s(eventEntries[i].name);
+        *(s32 *) func_0000C524((s32) eventMap, (s32) &s) = i;
     }
 }
 #else
@@ -6990,12 +6970,11 @@ int PSJSExec::FinalizeExecSync() {
 }
 
 s32 PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
-    s32 *arg0 = (s32 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = *arg0;
+    temp_v0 = (s32) impl;
     if (temp_v0 != 0) {
         var_v1 = func_000112F0(temp_v0);
     }

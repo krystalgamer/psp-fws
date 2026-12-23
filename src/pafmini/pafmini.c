@@ -1771,11 +1771,10 @@ struct Fw_1930 {
     u8 pad00[0x10];
     Vec_1930 vec;
 
-    void AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub);
+    void AddWidget(paf::View *a1, paf::PhWidget *w, s32 pri, s32 sub);
 };
 
-void Fw_1930::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
-    paf::PhWidget *w = (paf::PhWidget *)w_v;
+void Fw_1930::AddWidget(paf::View *a1, paf::PhWidget *w, s32 pri, s32 sub) {
     for (It_1930 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
             paf::PhWidget *ref = it.p->w;
@@ -3482,18 +3481,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8PageOpenEPKcii);
 
 #if FW_VERSION < 201
 void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
-    struct Unk_scePaf_F609FA81_0 *arg0 = (struct Unk_scePaf_F609FA81_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    s32 arg3 = (s32) cxxp3;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        PageOpen(sp0, cxxp2, cxxp3);
     }
 }
 #endif
@@ -3551,16 +3546,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9PageCloseEPKc);
 
 #if FW_VERSION < 201
 void paf::View::PageClose(char const* cxxp1) {
-    struct Unk_scePaf_3481F595_0 *arg0 = (struct Unk_scePaf_3481F595_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        PageClose(sp0);
     }
 }
 #endif
@@ -3628,16 +3621,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageActivateEPKc);
 
 #if FW_VERSION < 201
 void paf::View::PageActivate(char const* cxxp1) {
-    struct Unk_scePaf_CAF05F1D_0 *arg0 = (struct Unk_scePaf_CAF05F1D_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        PageActivate(sp0);
     }
 }
 #endif
@@ -3659,8 +3650,7 @@ void paf::View::PageActivate(char const* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004EC0(s32 a, s32 arg) {
-    paf::View *v = (paf::View *) a;
+extern "C" void func_00004EC0(paf::View *v, s32 arg) {
     if (*(u8 *) v == 0) {
         sce_paf_private_printf("Error: Can't PageInactivate while initializing.\n");
         return;
@@ -3693,16 +3683,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View14PageInactivateEPKc);
 
 #if FW_VERSION < 201
 void paf::View::PageInactivate(char const* cxxp1) {
-    struct Unk_scePaf_5470B915_0 *arg0 = (struct Unk_scePaf_5470B915_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = ((struct PafViewObj *) arg0)->unk50;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        func_00004EC0((s32) arg0, sp0);
+    } else if (PAF_Resource_GetPageNodeByID(temp_v0, (s32) cxxp1, &sp0) == 0) {
+        func_00004EC0(this, (s32) sp0);
     }
 }
 #endif
@@ -5348,9 +5336,8 @@ extern "C" void func_0003495C(void *, void *, void *, s32 *, u8 **, s32 *, u8 **
 extern "C" void func_00001D1C(void *, void *, u8 *, s32);
 extern "C" void func_00001EC0(void *, void *, u8 *, s32, u8 *, s32);
 
-struct View_9D9C : Obj_9D9C { void Method(s32 node_); };
-void View_9D9C::Method(s32 node_) {
-    void *node = (void *)node_;
+struct View_9D9C : Obj_9D9C { void Method(void *node); };
+void View_9D9C::Method(void *node) {
     if (this->b1D0 == 0) {
         return;
     }
@@ -5398,16 +5385,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9PlaySoundEPKc);
 
 #if FW_VERSION < 201
 void paf::View::PlaySound(char const* cxxp1) {
-    struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
-    char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
-    if (((struct PafViewObj *) arg0)->unk1D0 == 0) {
+    if (unk1D0 == 0) {
 
     } else {
-        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
+        temp_v0 = GetSound(cxxp1);
         if (temp_v0 != 0) {
-            func_00009D9C(arg0, temp_v0);
+            func_00009D9C(this, temp_v0);
         }
     }
 }
@@ -5416,13 +5401,12 @@ void paf::View::PlaySound(char const* cxxp1) {
 #if FW_VERSION == 282
 void paf::View::PlaySound(char const* cxxp1) {
     struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
-    char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
     if (arg0->unk1C0 == 0) {
 
     } else {
-        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
+        temp_v0 = GetSound(cxxp1);
         if (temp_v0 != 0) {
             func_00009D9C(arg0, temp_v0);
         }
@@ -5588,22 +5572,11 @@ struct Str_SetEv {
     Str_SetEv(const char *s) : vt(&D_000E6030), unk04(0) { func_00002464((s32) this, (s32) s); }
     ~Str_SetEv() { ((void (*)(void *)) func_000021EC)(this); }
 };
-struct Entry_SetEv {
-    const char *name;
-    void *fn;
-    s32 unk08;
-};
-struct View_SetEv {
-    u8 pad[0x28];
-    const Entry_SetEv *entries;
-    u8 map2C[4];
-};
 void paf::View::SetEventHandler(paf::EventFunctionEntry const *entries) {
-    View_SetEv *self = (View_SetEv *) this;
-    self->entries = (const Entry_SetEv *) entries;
-    for (s32 i = 0; self->entries[i].name != 0; i++) {
-        Str_SetEv s(self->entries[i].name);
-        *(s32 *) func_0000BE40((s32) self->map2C, (s32) &s) = i;
+    eventEntries = entries;
+    for (s32 i = 0; eventEntries[i].name != 0; i++) {
+        Str_SetEv s(eventEntries[i].name);
+        *(s32 *) func_0000BE40((s32) eventMap, (s32) &s) = i;
     }
 }
 #else

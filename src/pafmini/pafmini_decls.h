@@ -6275,7 +6275,11 @@ void func_00001C84(struct Unk_D_000E15A8 *, paf::PhWidget *);
 #endif
 s32 func_0000355C(s32, s32);
 M2C_UNK func_00003AEC(s32, s32);
-void func_00004EC0(s32, s32);
+#ifdef __cplusplus
+void func_00004EC0(paf::View *, s32);
+#else
+void func_00004EC0(void *, s32);
+#endif
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000050EC(s32, s32);
 #endif
