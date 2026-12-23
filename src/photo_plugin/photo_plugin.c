@@ -2741,49 +2741,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000738C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000075E0);
 
-void func_00007820(struct Unk_func_00007820_0 *arg0) {
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    var_v1 = arg0->unk38;
-    arg0->unk0 = &D_0002F000;
+Class_0002F000::~Class_0002F000() {
+    s32 *var_v1 = this->unk38;
     if (var_v1 != NULL) {
-        temp_v0 = *var_v1;
+        s32 temp_v0 = *var_v1;
         if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-            var_v1 = arg0->unk38;
+            operator delete[]((void *) temp_v0);
+            var_v1 = this->unk38;
         }
-        temp_v0_2 = ((PhotoObj *)var_v1)->unk04;
+        s32 temp_v0_2 = ((PhotoObj *)var_v1)->unk04;
         if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
+            operator delete[]((void *) temp_v0_2);
         }
-        operator delete((void *) ((s32) arg0->unk38));
+        operator delete((void *) this->unk38);
     }
-    _ZN14Class_0002F050D2Ev((s32) arg0);
-}
-
-void func_0000789C(struct Unk_func_0000789C_0 *arg0) {
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    var_v1 = arg0->unk38;
-    arg0->unk0 = &D_0002F000;
-    if (var_v1 != NULL) {
-        temp_v0 = *var_v1;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-            var_v1 = arg0->unk38;
-        }
-        temp_v0_2 = ((PhotoObj *)var_v1)->unk04;
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) arg0->unk38));
-    }
-    _ZN14Class_0002F050D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -2818,59 +2789,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00008EF8);
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00008A5C);
 
-void func_00008CD0(s32 **arg0) {
-    s32 *temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-
-    temp_v1 = ((PhotoVer250M8 *)arg0)->unk38;
-    ((PhotoObj *)arg0)->unk00 = (s32)(&D_0002EFC8);
+Class_0002EFC8::~Class_0002EFC8() {
+    s32 temp_v1 = this->unk38;
     if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        ((PhotoVer250M8 *)arg0)->unk38 = 0;
+        operator delete[]((void *) temp_v1);
+        this->unk38 = 0;
     }
-    temp_v1_2 = ((PhotoVer250M8 *)arg0)->unk3C;
+    s32 *temp_v1_2 = this->unk3C;
     if (temp_v1_2 != NULL) {
-        temp_v0 = *temp_v1_2;
+        s32 temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
+            operator delete[]((void *) temp_v0);
         }
-        temp_v0_2 = ((PhotoObj *)((PhotoVer250M8 *)arg0)->unk3C)->unk04;
+        s32 temp_v0_2 = ((PhotoObj *)this->unk3C)->unk04;
         if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
+            operator delete[]((void *) temp_v0_2);
         }
-        operator delete((void *) ((s32) ((PhotoVer250M8 *)arg0)->unk3C));
+        operator delete((void *) this->unk3C);
     }
-    _ZN14Class_0002F120D2Ev(arg0);
-}
-
-void func_00008D6C(s32 **arg0) {
-    s32 *temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-
-    temp_v1 = ((PhotoVer250M8 *)arg0)->unk38;
-    ((PhotoObj *)arg0)->unk00 = (s32)(&D_0002EFC8);
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        ((PhotoVer250M8 *)arg0)->unk38 = 0;
-    }
-    temp_v1_2 = ((PhotoVer250M8 *)arg0)->unk3C;
-    if (temp_v1_2 != NULL) {
-        temp_v0 = *temp_v1_2;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-        }
-        temp_v0_2 = ((PhotoObj *)((PhotoVer250M8 *)arg0)->unk3C)->unk04;
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) ((PhotoVer250M8 *)arg0)->unk3C));
-    }
-    _ZN14Class_0002F120D2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
 }
 #endif
 

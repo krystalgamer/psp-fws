@@ -203,10 +203,7 @@ void func_00021C20(PArr_00018B30 *a, s32 n) {
     a->capacity = n;
 }
 
-void func_00021CE0(M2C_UNK **arg0) {
-    *arg0 = &D_00025020;
-    _ZN14Class_000250D0D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+Class_00025020_4::~Class_00025020_4() {
 }
 
 Class_00025020::~Class_00025020() {

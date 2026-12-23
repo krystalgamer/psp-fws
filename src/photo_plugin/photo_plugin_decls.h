@@ -264,6 +264,13 @@ class Class_0002F050 {
 public:
     virtual ~Class_0002F050();
 };
+
+class Class_0002F000 : public Class_0002F050 {
+public:
+    u8 pad04[0x34];
+    s32 *unk38;
+    virtual ~Class_0002F000();
+};
 #endif
 
 #ifdef __cplusplus
@@ -300,6 +307,18 @@ public:
 class Class_0002F120 : public Class_0002F158 {
 public:
     virtual ~Class_0002F120();
+};
+
+class Class_0002EFC8 : public Class_0002F120 {
+public:
+#if FW_VERSION >= 250
+    u8 pad10[0x30 - sizeof(Class_0002F120)];
+#else
+    u8 pad10[0x38 - sizeof(Class_0002F120)];
+#endif
+    s32 unk38;
+    s32 *unk3C;
+    virtual ~Class_0002EFC8();
 };
 #endif
 
@@ -1087,10 +1106,23 @@ public:
     virtual ~Class_00025118();
 };
 /* any other file of a DCF folder */
+#if FW_VERSION < 150
 class Class_00025100 : public Class_00024EC8 {
 public:
     Class_00025100(Str_0000389C n) : Class_00024EC8(n) {}
     virtual ~Class_00025100();
+};
+#else
+class Class_00025100 : public Class_000250D0 {
+public:
+    Class_00025100(Str_0000389C n) : Class_000250D0(n) {}
+    virtual ~Class_00025100();
+};
+#endif
+
+class Class_00025020_4 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_4();
 };
 #endif
 
@@ -3943,8 +3975,6 @@ M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void ***), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(...);
 s32 _ZN14Class_000250D0D2Ev(s32);
-s32 _ZN14Class_0002F050D2Ev(s32);
-void _ZN14Class_0002F120D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
