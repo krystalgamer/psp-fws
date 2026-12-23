@@ -48,13 +48,18 @@ struct AudioBufQueue {
     AudioBufCb *f24;
     s32 f28;
     volatile s32 lock2C;
+    void Method_51C58();
+    s32 Method_51CCC(void **out);
+    s32 Method_51DC4(AudioBufElem *ptr);
+    s32 Method_51FE4(void **out);
+    s32 Method_520D8(AudioBufElem *ptr);
 };
-extern "C" void func_00051C58(AudioBufQueue *self) {
-    func_0002DC5C(&self->lock2C);
-    *(volatile s32 *) &self->f28 = -1;
-    self->f18 = 0;
-    self->f14 = -1;
-    func_0002DC98((s32) &self->lock2C);
+void AudioBufQueue::Method_51C58() {
+    func_0002DC5C(&this->lock2C);
+    *(volatile s32 *) &this->f28 = -1;
+    this->f18 = 0;
+    this->f14 = -1;
+    func_0002DC98((s32) &this->lock2C);
 }
 
 u32 func_00051CA4(MusicMainObj *arg0) {
@@ -69,155 +74,155 @@ s32 func_00051CC4(MusicMainObj *arg0) {
     return arg0->unk28;
 }
 
-extern "C" s32 func_00051CCC(AudioBufQueue *self, void **out) {
-    if (self->f0C == 0 || self->f10 == 0) {
+s32 AudioBufQueue::Method_51CCC(void **out) {
+    if (this->f0C == 0 || this->f10 == 0) {
         return 4;
     }
-    if (self->f1C == 0 || self->f20 == 0) {
+    if (this->f1C == 0 || this->f20 == 0) {
     fail:
         *out = 0;
         return -1;
     }
-    func_0002DC5C(&self->lock2C);
-    if (self->f18 < 0) {
-        func_0002DC98((s32) &self->lock2C);
+    func_0002DC5C(&this->lock2C);
+    if (this->f18 < 0) {
+        func_0002DC98((s32) &this->lock2C);
         *out = 0;
-        self->f20->v3();
+        this->f20->v3();
         return 0x42;
     }
-    if (self->f18 < self->f08) {
-        *out = self->f10 + self->f18 * 0x28;
-        func_0002DC98((s32) &self->lock2C);
+    if (this->f18 < this->f08) {
+        *out = this->f10 + this->f18 * 0x28;
+        func_0002DC98((s32) &this->lock2C);
         return 0;
     }
-    func_0002DC98((s32) &self->lock2C);
+    func_0002DC98((s32) &this->lock2C);
     goto fail;
 }
 
-extern "C" s32 func_00051DC4(AudioBufQueue *self, AudioBufElem *ptr) {
+s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     if (ptr == 0) {
         return 0xF1;
     }
-    if (self->f0C == 0 || self->f10 == 0) {
+    if (this->f0C == 0 || this->f10 == 0) {
         return 4;
     }
-    if (self->f1C == 0 || self->f20 == 0) {
+    if (this->f1C == 0 || this->f20 == 0) {
         return -1;
     }
-    if (self->f18 >= self->f08) {
+    if (this->f18 >= this->f08) {
         return -1;
     }
-    u32 diff = (u32) ((u8 *) ptr - self->f10);
+    u32 diff = (u32) ((u8 *) ptr - this->f10);
     if (diff % 0x28 != 0) {
         return 0xF1;
     }
-    s32 idx = ptr - (AudioBufElem *) self->f10;
-    if (idx >= self->f08) {
+    s32 idx = ptr - (AudioBufElem *) this->f10;
+    if (idx >= this->f08) {
         return 0xF1;
     }
-    func_0002DC5C(&self->lock2C);
-    if (idx != self->f18) {
-        func_0002DC98((s32) &self->lock2C);
+    func_0002DC5C(&this->lock2C);
+    if (idx != this->f18) {
+        func_0002DC98((s32) &this->lock2C);
         return 0x44;
     }
-    if (self->f08 == idx + 1) {
-        if (self->f14 == 0) {
-            self->f18 = -1;
+    if (this->f08 == idx + 1) {
+        if (this->f14 == 0) {
+            this->f18 = -1;
         } else {
-            self->f18 = 0;
-            if (self->f14 < 0) {
-                self->f14 = idx;
+            this->f18 = 0;
+            if (this->f14 < 0) {
+                this->f14 = idx;
             }
         }
-    } else if (self->f14 == idx + 1) {
-        self->f18 = -1;
+    } else if (this->f14 == idx + 1) {
+        this->f18 = -1;
     } else {
-        self->f18 = self->f18 + 1;
-        if (self->f14 < 0) {
-            self->f14 = idx;
+        this->f18 = this->f18 + 1;
+        if (this->f14 < 0) {
+            this->f14 = idx;
         }
     }
-    func_0002DC98((s32) &self->lock2C);
-    self->f20->v2();
-    if (self->f24 != 0) {
-        if (self->f28 < 0) {
-            self->f24->v2((s32) ptr->ts);
-        } else if ((float) (self->f28 / 1000) != ptr->ts / 1000.0f) {
-            self->f24->v2((s32) ptr->ts);
+    func_0002DC98((s32) &this->lock2C);
+    this->f20->v2();
+    if (this->f24 != 0) {
+        if (this->f28 < 0) {
+            this->f24->v2((s32) ptr->ts);
+        } else if ((float) (this->f28 / 1000) != ptr->ts / 1000.0f) {
+            this->f24->v2((s32) ptr->ts);
         }
     }
-    self->f28 = (s32) ptr->ts;
+    this->f28 = (s32) ptr->ts;
     return 0;
 }
 
 extern const u32 D_00060CE0[2] = { 0, 0 };
 
-extern "C" s32 func_00051FE4(AudioBufQueue *self, void **out) {
-    if (self->f0C == 0 || self->f10 == 0) {
+s32 AudioBufQueue::Method_51FE4(void **out) {
+    if (this->f0C == 0 || this->f10 == 0) {
         return 4;
     }
-    if (self->f1C == 0 || self->f20 == 0) {
+    if (this->f1C == 0 || this->f20 == 0) {
         return -1;
     }
-    func_0002DC5C(&self->lock2C);
-    if (self->f14 < 0) {
-        func_0002DC98((s32) &self->lock2C);
+    func_0002DC5C(&this->lock2C);
+    if (this->f14 < 0) {
+        func_0002DC98((s32) &this->lock2C);
         *out = 0;
         return 0x43;
     }
-    if (self->f14 < self->f08) {
-        *out = self->f10 + self->f14 * 0x28;
-        func_0002DC98((s32) &self->lock2C);
+    if (this->f14 < this->f08) {
+        *out = this->f10 + this->f14 * 0x28;
+        func_0002DC98((s32) &this->lock2C);
         return 0;
     }
-    func_0002DC98((s32) &self->lock2C);
+    func_0002DC98((s32) &this->lock2C);
     *out = 0;
-    self->f1C->v3();
+    this->f1C->v3();
     return -1;
 }
 
-extern "C" s32 func_000520D8(AudioBufQueue *self, AudioBufElem *ptr) {
-    if (self->f0C == 0 || self->f10 == 0) {
+s32 AudioBufQueue::Method_520D8(AudioBufElem *ptr) {
+    if (this->f0C == 0 || this->f10 == 0) {
         return 4;
     }
-    if (self->f1C == 0 || self->f20 == 0) {
+    if (this->f1C == 0 || this->f20 == 0) {
         return -1;
     }
-    if (self->f14 >= self->f08) {
+    if (this->f14 >= this->f08) {
         return -1;
     }
-    u32 diff = (u32) ((u8 *) ptr - self->f10);
+    u32 diff = (u32) ((u8 *) ptr - this->f10);
     if (diff % 0x28 != 0) {
         return 0xF1;
     }
-    s32 idx = ptr - (AudioBufElem *) self->f10;
-    if (idx >= self->f08) {
+    s32 idx = ptr - (AudioBufElem *) this->f10;
+    if (idx >= this->f08) {
         return 0xF1;
     }
-    func_0002DC5C(&self->lock2C);
-    if (idx != self->f14) {
-        func_0002DC98((s32) &self->lock2C);
+    func_0002DC5C(&this->lock2C);
+    if (idx != this->f14) {
+        func_0002DC98((s32) &this->lock2C);
         return 0x44;
     }
-    if (self->f08 == idx + 1) {
-        if (self->f18 == 0) {
-            self->f14 = -1;
+    if (this->f08 == idx + 1) {
+        if (this->f18 == 0) {
+            this->f14 = -1;
         } else {
-            self->f14 = 0;
-            if (self->f18 < 0) {
-                self->f18 = idx;
+            this->f14 = 0;
+            if (this->f18 < 0) {
+                this->f18 = idx;
             }
         }
-    } else if (self->f18 == idx + 1) {
-        self->f14 = -1;
+    } else if (this->f18 == idx + 1) {
+        this->f14 = -1;
     } else {
-        self->f14 = self->f14 + 1;
-        if (self->f18 < 0) {
-            self->f18 = idx;
+        this->f14 = this->f14 + 1;
+        if (this->f18 < 0) {
+            this->f18 = idx;
         }
     }
-    func_0002DC98((s32) &self->lock2C);
-    self->f1C->v2();
+    func_0002DC98((s32) &this->lock2C);
+    this->f1C->v2();
     return 0;
 }
 
@@ -278,57 +283,59 @@ struct Ring52430 {
     s32 cap;
     volatile s32 head;
     volatile s32 tail;
+    s32 Method_52430(Msg52430 msg);
+    s32 Method_52538(Msg52430 *out);
 };
-extern "C" s32 func_00052430(Ring52430 *self, Msg52430 msg) {
-    if (self->tail < 0) {
+s32 Ring52430::Method_52430(Msg52430 msg) {
+    if (this->tail < 0) {
         return 0x42;
     }
-    self->buf[self->tail].a = msg.a;
-    self->buf[self->tail].b = msg.b;
-    self->buf[self->tail].c = msg.c;
-    self->buf[self->tail].d = msg.d;
-    if (self->head < 0) {
-        self->head = self->tail;
+    this->buf[this->tail].a = msg.a;
+    this->buf[this->tail].b = msg.b;
+    this->buf[this->tail].c = msg.c;
+    this->buf[this->tail].d = msg.d;
+    if (this->head < 0) {
+        this->head = this->tail;
     }
-    if (self->cap == self->tail + 1) {
-        if (self->head == 0) {
-            self->tail = -1;
+    if (this->cap == this->tail + 1) {
+        if (this->head == 0) {
+            this->tail = -1;
         } else {
-            self->tail = 0;
+            this->tail = 0;
         }
-    } else if (self->head == self->tail + 1) {
-        self->tail = -1;
+    } else if (this->head == this->tail + 1) {
+        this->tail = -1;
     } else {
-        self->tail = self->tail + 1;
+        this->tail = this->tail + 1;
     }
     return 0;
 }
 
-extern "C" s32 func_00052538(Ring52430 *self, Msg52430 *out) {
-    if (self->head < 0) {
+s32 Ring52430::Method_52538(Msg52430 *out) {
+    if (this->head < 0) {
         return 0x43;
     }
-    out->a = self->buf[self->head].a;
-    out->b = self->buf[self->head].b;
-    out->c = self->buf[self->head].c;
-    out->d = self->buf[self->head].d;
-    self->buf[self->head].a = (void *) 0x20000;
-    self->buf[self->head].b = (void *) -1;
-    self->buf[self->head].c = 0;
-    self->buf[self->head].d = 0xFFFF;
-    if (self->tail < 0) {
-        self->tail = self->head;
+    out->a = this->buf[this->head].a;
+    out->b = this->buf[this->head].b;
+    out->c = this->buf[this->head].c;
+    out->d = this->buf[this->head].d;
+    this->buf[this->head].a = (void *) 0x20000;
+    this->buf[this->head].b = (void *) -1;
+    this->buf[this->head].c = 0;
+    this->buf[this->head].d = 0xFFFF;
+    if (this->tail < 0) {
+        this->tail = this->head;
     }
-    if (self->cap == self->head + 1) {
-        if (self->tail == 0) {
-            self->head = -1;
+    if (this->cap == this->head + 1) {
+        if (this->tail == 0) {
+            this->head = -1;
         } else {
-            self->head = 0;
+            this->head = 0;
         }
-    } else if (self->tail == self->head + 1) {
-        self->head = -1;
+    } else if (this->tail == this->head + 1) {
+        this->head = -1;
     } else {
-        self->head = self->head + 1;
+        this->head = this->head + 1;
     }
     return 0;
 }
@@ -338,6 +345,7 @@ extern char D_00060DD4[];
 extern char D_00060DF8[];
 extern char D_00060E20[];
 
+struct VObj52868;
 struct Obj526A0 {
     void *vt0;
     void *vt4;
@@ -369,6 +377,10 @@ struct Obj526A0 {
     volatile u8 unk150;
     u8 pad151[3];
     s32 unk154;
+    void Method_526A0();
+    void Method_52784();
+    void Method_52868(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5);
+    void Method_52A40(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5);
 };
 
 static inline void init_526A0(Obj526A0 *self) {
@@ -400,12 +412,12 @@ static inline void init_526A0(Obj526A0 *self) {
     self->unk154 = -1;
 }
 
-extern "C" void func_000526A0(Obj526A0 *self) {
-    init_526A0(self);
+void Obj526A0::Method_526A0() {
+    init_526A0(this);
 }
 
-extern "C" void func_00052784(Obj526A0 *self) {
-    init_526A0(self);
+void Obj526A0::Method_52784() {
+    init_526A0(this);
 }
 
 extern char D_00060E48[];
@@ -462,11 +474,11 @@ static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, 
     func_0002DCD4(D_00060E48, &self->unk24, (void *) func_00052FAC, 4, &arg, prio, 0x8000);
 }
 
-extern "C" void func_00052868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
-    init_52868(self, prio, a2, a3, a4, a5);
+void Obj526A0::Method_52868(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    init_52868(this, prio, a2, a3, a4, a5);
 }
 
-extern "C" void func_00052A40(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
-    init_52868(self, prio, a2, a3, a4, a5);
+void Obj526A0::Method_52A40(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    init_52868(this, prio, a2, a3, a4, a5);
 }
 #endif

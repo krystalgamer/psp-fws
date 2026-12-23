@@ -4,7 +4,10 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004771C(void *self, u32 code) {
+struct Oma47C28 {
+    s32 Method_4771C(u32 code);
+};
+s32 Oma47C28::Method_4771C(u32 code) {
     s32 r = -1;
     if (code == 0x1005) {
         return r;

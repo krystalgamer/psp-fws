@@ -182,14 +182,15 @@ struct Obj2D8C0Inner {
 
 struct Obj2D8C0 {
     Obj2D8C0Inner *p0;
+    void Method_2D8C0();
 };
 
-extern "C" void func_0002D8C0(Obj2D8C0 *self) {
-    if (self != 0 && self->p0 != 0 && self->p0->pFC != 0) {
-        func_00041C08(self->p0->pFC);
-        u32 n = self->p0->w8;
+void Obj2D8C0::Method_2D8C0() {
+    if (this != 0 && this->p0 != 0 && this->p0->pFC != 0) {
+        func_00041C08(this->p0->pFC);
+        u32 n = this->p0->w8;
         for (u32 i = 0; i < n; i++) {
-            Obj2D8C0Item *it = (Obj2D8C0Item *)func_00042278((s32)self->p0, i);
+            Obj2D8C0Item *it = (Obj2D8C0Item *)func_00042278((s32)this->p0, i);
             if (it->p2A4 != 0) {
                 func_00041C08(it->p2A4);
             }

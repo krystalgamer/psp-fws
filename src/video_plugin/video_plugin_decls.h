@@ -356,6 +356,8 @@ public:
 class Class_00041598 : public paf::PhWidget {
 public:
     virtual ~Class_00041598();
+    void Method_9BBC();
+    void Method_A254(float x, float y, float z);
 };
 #endif
 
@@ -1234,6 +1236,8 @@ public:
     s32 Method_1F1F8(s32 mode);
     s32 Method_1F2E8(u8 arg1);
     s32 GetPos(s32 *outA, s32 *outB);
+    void Method_2087C(s32 a1, s32 a2, s32 a3);
+    s32 Method_2091C();
 };
 extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
 extern "C" void func_0001DB58(Class_00043250 *, u32);
@@ -1395,6 +1399,7 @@ public:
     Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear);
 #endif
     virtual ~Class_000449D8();
+    void Method_32A90();
 };
 #endif
 
@@ -5288,7 +5293,11 @@ struct VObj1FF50 {
     virtual s32 v23();
     virtual s32 v24();
 };
-struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; };
+struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; 
+    s32 Method_1FF50(s32 a1, s32 a2);
+    s32 Method_20004(s32 a1, s32 a2);
+    s32 Method_20120(s32 a1, s32 a2);
+};
 #endif
 
 /* a view-page controller: lazily opens its page (view/page) and activates it */

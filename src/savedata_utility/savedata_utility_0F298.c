@@ -22,8 +22,8 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
-extern "C" void func_000166A4(void *self, s32 arg1) {
-    char *o = (char *)self;
+void SuJobCtx::ClearItems(s32 arg1) {
+    char *o = (char *)this;
     M133It t[3];
     M133N *n;
     M133N *end = *(M133N **)(o + 0xC);

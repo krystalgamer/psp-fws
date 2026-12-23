@@ -58,6 +58,7 @@ struct Msv30A3C {
     s32 *f0;
     s32 *f4;
     s32 f8;
+    s32 Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4);
 };
 
 s32 func_00030A3C(s32 arg0) {
@@ -115,25 +116,25 @@ extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
     return r;
 }
 
-extern "C" s32 func_00030BAC(Msv30A3C *self, s32 a1, s32 a2, s32 a3, s32 a4) {
-    if (func_00030DC4((Unk_func_00030E24_0 *) self->f0, a1, a2, a3, a4) != 0) {
+s32 Msv30A3C::Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (func_00030DC4((Unk_func_00030E24_0 *) this->f0, a1, a2, a3, a4) != 0) {
         s32 state;
-        func_00030E24((Unk_func_00030E24_0 *) self->f0, &state);
+        func_00030E24((Unk_func_00030E24_0 *) this->f0, &state);
         s32 saved = state;
         if (saved != 1) {
             return 1;
         }
-        self->f8 = 3;
-        s32 r = func_00030E34((s32) self->f0);
-        self->f8 = saved;
+        this->f8 = 3;
+        s32 r = func_00030E34((s32) this->f0);
+        this->f8 = saved;
         if (r != 0) {
             return 1;
         }
-        if (func_00030DC4((Unk_func_00030E24_0 *) self->f0, a1, a2, a3, a4) != 0) {
+        if (func_00030DC4((Unk_func_00030E24_0 *) this->f0, a1, a2, a3, a4) != 0) {
             return 1;
         }
     }
-    self->f8 = 2;
+    this->f8 = 2;
     return 0;
 }
 

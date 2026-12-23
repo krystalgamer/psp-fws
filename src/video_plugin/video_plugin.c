@@ -736,19 +736,20 @@ struct Obj_A38 {
     Vec12_A38 v1;
     Vec12_A38 v2;
     bool flag350;
+    void Method_A38(s32 cb, s32 arg);
 };
 
-extern "C" void func_00000A38(Obj_A38 *self, s32 cb, s32 arg) {
+void Obj_A38::Method_A38(s32 cb, s32 arg) {
     bool found = false;
     It_A38 it;
-    for (it = self->v1.begin(); it != self->v1.end(); it++) {
+    for (it = this->v1.begin(); it != this->v1.end(); it++) {
         if (it->cb == cb && it->arg == arg) {
             found = true;
             break;
         }
     }
     if (found) return;
-    for (it = self->v2.begin(); it != self->v2.end(); it++) {
+    for (it = this->v2.begin(); it != this->v2.end(); it++) {
         if (it->cb == cb && it->arg == arg) {
             found = true;
             break;
@@ -759,10 +760,10 @@ extern "C" void func_00000A38(Obj_A38 *self, s32 cb, s32 arg) {
     e.cb = cb;
     e.arg = arg;
     e.flag = 0;
-    if (self->flag350 != 0) {
-        func_00004BBC((Vec12 *)&self->v2, (E12 *)&e);
+    if (this->flag350 != 0) {
+        func_00004BBC((Vec12 *)&this->v2, (E12 *)&e);
     } else {
-        func_00004BBC((Vec12 *)&self->v1, (E12 *)&e);
+        func_00004BBC((Vec12 *)&this->v1, (E12 *)&e);
     }
 }
 #else
@@ -813,34 +814,35 @@ struct Obj_CEC {
     Vec12_CEC v1;
     Vec12_CEC v2;
     bool flag350;
+    void Method_CEC();
 };
 
-extern "C" void func_00000CEC(Obj_CEC *self) {
+void Obj_CEC::Method_CEC() {
     if (D_00045A38 == 0) {
         return;
     }
     s32 st = func_0000C40C(D_00045A38);
-    if (!self->v1.empty()) {
+    if (!this->v1.empty()) {
         s32 ev[8];
         if (func_0000C6DC((VideoStateObj *)(D_00045A38), ev) != 0) {
-            self->flag350 = true;
+            this->flag350 = true;
             It_CEC it;
-            for (it = self->v1.begin(); it != self->v1.end(); ) {
+            for (it = this->v1.begin(); it != this->v1.end(); ) {
                 if (it->flag == 0 && it->cb != 0) {
                     ((void (*)(void *, s32))it->cb)(ev, it->arg);
                     if (it->flag != 0) {
-                        it = self->v1.erase(it);
+                        it = this->v1.erase(it);
                         continue;
                     }
                 }
                 it++;
             }
-            while (!self->v2.empty()) {
-                it = self->v2.begin();
-                func_00004BBC((Vec12 *)&self->v1, (E12 *)&(*it));
-                self->v2.erase(it);
+            while (!this->v2.empty()) {
+                it = this->v2.begin();
+                func_00004BBC((Vec12 *)&this->v1, (E12 *)&(*it));
+                this->v2.erase(it);
             }
-            self->flag350 = false;
+            this->flag350 = false;
         }
     }
     if (st == 0 && D_00045A28 != 0) {
@@ -1028,6 +1030,7 @@ struct Self119C {
     bool b36;
     bool b37;
     bool b38;
+    void Method_119C();
 };
 struct Evt156C;
 extern "C" {
@@ -1044,16 +1047,16 @@ void func_00001D88(struct Obj1D88 *, s32);
 extern const char kVideoPlaneDegrade_119C[] = "video_plane_degrade";
 extern const char kVideoPlane_119C[] = "videoPlane";
 
-extern "C" void func_0000119C(Self119C *self) {
-    self->b34 = false;
-    self->f20 = D_00045A78;
-    self->b35 = false;
-    self->b36 = false;
-    self->b37 = false;
-    self->b38 = false;
+void Self119C::Method_119C() {
+    this->b34 = false;
+    this->f20 = D_00045A78;
+    this->b35 = false;
+    this->b36 = false;
+    this->b37 = false;
+    this->b38 = false;
     Widget119C *plane = (Widget119C *)operator new(0x360);
-    func_00009AD4((s32)plane, (s32)self->root14, 0);
-    self->plane24 = plane;
+    func_00009AD4((s32)plane, (s32)this->root14, 0);
+    this->plane24 = plane;
     if (__builtin_expect(plane != 0, 0)) {
         func_00004D84((s32)((u8 *)plane + 4), (s32)kVideoPlane_119C);
         vec4 sz;
@@ -1061,45 +1064,45 @@ extern "C" void func_0000119C(Self119C *self) {
         sz.y = D_00040E6C;
         sz.z = 0.0f;
         sz.w = D_00040E70;
-        Widget119C *p = self->plane24;
+        Widget119C *p = this->plane24;
         p->SetSize(sz);
         p->KillTimerCB(0x1000004);
-        self->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000156C, self);
-        self->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001814, self);
-        self->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001984, self);
-        self->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001B98, self);
-        self->plane24->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C30, self);
-        self->plane24->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C70, self);
-        self->plane24->SetCallBack(0x80005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C94, self);
-        self->plane24->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001A60_v100, self);
-        paf::PhScene *scene = (self->root14 != 0 && self->root14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *)self->root14 : 0;
+        this->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000156C, this);
+        this->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001814, this);
+        this->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001984, this);
+        this->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001B98, this);
+        this->plane24->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C30, this);
+        this->plane24->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C70, this);
+        this->plane24->SetCallBack(0x80005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C94, this);
+        this->plane24->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001A60_v100, this);
+        paf::PhScene *scene = (this->root14 != 0 && this->root14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *)this->root14 : 0;
         if (scene != 0) {
             void *cam = scene->GetCamera(0);
             RCPtr119C camSurf((s32 *)((u8 *)cam + 0x454));
             if (camSurf.p != 0) {
                 paf::Surface *s = (paf::Surface *)operator new(0x78);
-                ::new (s) paf::Surface(self->view04->pool1B4, camSurf.p->w18, camSurf.p->h1C, (ImageMode)camSurf.p->mode08, (ImageOrder)camSurf.p->order20, true, 1);
+                ::new (s) paf::Surface(this->view04->pool1B4, camSurf.p->w18, camSurf.p->h1C, (ImageMode)camSurf.p->mode08, (ImageOrder)camSurf.p->order20, true, 1);
                 RCPtr119C rc((SurfObj119C *)s);
-                self->plane24->SetTex(rc, 2);
+                this->plane24->SetTex(rc, 2);
             }
         }
         RCPtr119C nullRc((SurfObj119C *)0);
-        self->plane24->SetTex(nullRc, 1);
+        this->plane24->SetTex(nullRc, 1);
     }
     void *obj2C = operator new(0x360);
-    func_000009EC((s32)obj2C, (s32)self->root14, 0);
-    self->obj2C = obj2C;
-    paf::PhWidget *deg = self->root14->FindChild(kVideoPlaneDegrade_119C, 0);
-    self->degrade28 = deg;
+    func_000009EC((s32)obj2C, (s32)this->root14, 0);
+    this->obj2C = obj2C;
+    paf::PhWidget *deg = this->root14->FindChild(kVideoPlaneDegrade_119C, 0);
+    this->degrade28 = deg;
     if (__builtin_expect(deg != 0, 0)) {
         (*(paf::PhWidget **)((u8 *)deg + 0x1CC))->ReorderChildren(deg, 0, 0x20);
     }
-    func_00001D88((struct Obj1D88 *)self, 0);
-    if (self->obj30 == 0) {
-        if (self->f20 != 0) {
-            self->obj30 = (void *)func_00010D44((s32)self->root14, self->f20);
+    func_00001D88((struct Obj1D88 *)this, 0);
+    if (this->obj30 == 0) {
+        if (this->f20 != 0) {
+            this->obj30 = (void *)func_00010D44((s32)this->root14, this->f20);
         } else {
-            self->obj30 = 0;
+            this->obj30 = 0;
         }
     }
 }
@@ -1483,7 +1486,7 @@ void func_00001CD4(VideoStateObj *arg0, s32 arg1, s32 arg2) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00000A38((Obj_A38 *)temp_v0, arg1, arg2);
+        ((Obj_A38 *)temp_v0)->Method_A38(arg1, arg2);
     }
 }
 #else
@@ -3449,9 +3452,10 @@ struct RCPtr46D0 {
 struct Obj46D0 {
     u8 pad0[0x1B4];
     void *pool;
+    void Method_46D0(void **surfPtr, Img46D0 *img);
 };
 
-extern "C" void func_000046D0(Obj46D0 *self, void **surfPtr, Img46D0 *img) {
+void Obj46D0::Method_46D0(void **surfPtr, Img46D0 *img) {
     paf::Image::ImageBuffer buf = ((paf::Image *)img)->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
     RCPtr46D0 clut(0);
@@ -3460,13 +3464,13 @@ extern "C" void func_000046D0(Obj46D0 *self, void **surfPtr, Img46D0 *img) {
     case 1:
     case 2: {
         Rc46D0 *c = (Rc46D0 *)operator new(0x28);
-        new (c) paf::SurfaceCLUT((paf::SurfacePool *)self->pool, (ImageMode)img->mode, buf.size >> 1);
+        new (c) paf::SurfaceCLUT((paf::SurfacePool *)this->pool, (ImageMode)img->mode, buf.size >> 1);
         clut = c;
         break;
     }
     case 3: {
         Rc46D0 *c = (Rc46D0 *)operator new(0x28);
-        new (c) paf::SurfaceCLUT((paf::SurfacePool *)self->pool, (ImageMode)img->mode, buf.size >> 2);
+        new (c) paf::SurfaceCLUT((paf::SurfacePool *)this->pool, (ImageMode)img->mode, buf.size >> 2);
         clut = c;
         break;
     }

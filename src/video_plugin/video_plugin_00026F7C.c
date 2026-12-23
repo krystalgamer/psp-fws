@@ -77,41 +77,42 @@ struct Obj26F90 {
     Node50_26F90 **tail;
     u8 pad58[0x188];
     Q_26F90 q;
+    void Method_26F90(u32 cmd, Node50_26F90 *item);
 };
 extern "C" s32 func_000272D0(struct Obj272D0 *, struct Req272D0 *);
 
-extern "C" void func_00026F90(Obj26F90 *self, u32 cmd, Node50_26F90 *item) {
+void Obj26F90::Method_26F90(u32 cmd, Node50_26F90 *item) {
     switch (cmd) {
     case 2:
-        self->mtx.Lock();
-        self->q.Clear();
-        self->mtx.Unlock();
+        this->mtx.Lock();
+        this->q.Clear();
+        this->mtx.Unlock();
         break;
     case 4:
-        self->mtx.Lock();
-        if (self->q.Full()) {
-            *self->tail = item;
-            self->tail = &item->next;
+        this->mtx.Lock();
+        if (this->q.Full()) {
+            *this->tail = item;
+            this->tail = &item->next;
             item->next = 0;
         } else {
-            func_000272D0((Obj272D0 *)self, (Req272D0 *)item);
-            self->sink->Put(item);
+            func_000272D0((Obj272D0 *)this, (Req272D0 *)item);
+            this->sink->Put(item);
         }
-        self->mtx.Unlock();
+        this->mtx.Unlock();
         break;
     case 5:
-        self->mtx.Lock();
-        self->q.Remove((s32)item);
-        if (self->head != 0) {
-            Node50_26F90 *n = self->head;
-            self->head = n->next;
-            if (self->head == 0) {
-                self->tail = &self->head;
+        this->mtx.Lock();
+        this->q.Remove((s32)item);
+        if (this->head != 0) {
+            Node50_26F90 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
             }
-            func_000272D0((Obj272D0 *)self, (Req272D0 *)n);
-            self->sink->Put(n);
+            func_000272D0((Obj272D0 *)this, (Req272D0 *)n);
+            this->sink->Put(n);
         }
-        self->mtx.Unlock();
+        this->mtx.Unlock();
         break;
     case 0:
     case 1:
@@ -200,6 +201,7 @@ struct Obj272D0 {
     Pool272D0 pool;
     u8 pad1FC[4];
     s32 q200;
+    s32 Method_272D0(Req272D0 *req);
 };
 
 struct Sub272D0 {
@@ -243,10 +245,10 @@ void sceMpeg_988E9E12(s32, void *, void *);
 void func_0002BF9C(u8 *a0, s32);
 }
 
-extern "C" s32 func_000272D0(Obj272D0 *self, Req272D0 *req) {
+s32 Obj272D0::Method_272D0(Req272D0 *req) {
     u8 *clut = 0;
     Item272D0 *item;
-    Pool272D0 *pool = &self->pool;
+    Pool272D0 *pool = &this->pool;
     Sub272D0 *sub = req->f0C;
     u8 *p = sub->f10;
 
@@ -307,7 +309,7 @@ extern "C" s32 func_000272D0(Obj272D0 *self, Req272D0 *req) {
     }
 
     for (s32 i = 0; i < 16; i++) {}
-    func_0002BF9C((s32)&self->q200, (s32)item);
+    func_0002BF9C((s32)&this->q200, (s32)item);
     return ret;
 }
 #endif

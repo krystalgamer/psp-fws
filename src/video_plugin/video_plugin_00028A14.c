@@ -129,6 +129,7 @@ struct VidNode64_28DB0 {
     u8 pad8[0xB8];
     VidNode64_28DB0 *next;
 };
+struct VidSyncOut_28DB0;
 struct VidSync_28DB0 {
     u8 pad0[0x40];
     s32 unk40;
@@ -143,6 +144,7 @@ struct VidSync_28DB0 {
     VidNode64_28DB0 **tail64;
     VidNode5C_28DB0 *cur6C;
     VidNode64_28DB0 *cur70;
+    s32 Method_28DB0(VidSyncOut_28DB0 *out);
 };
 struct VidSyncOut_28DB0 {
     VidNode5C_28DB0 *a;
@@ -150,56 +152,56 @@ struct VidSyncOut_28DB0 {
 };
 extern "C" s32 func_00028000(s32, VidNode5C_28DB0 *);
 extern "C" s32 func_00027268(s32, VidNode64_28DB0 *);
-extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
-    self->mtx.Lock();
-    if (self->head5C == 0) {
-        self->mtx.Unlock();
+s32 VidSync_28DB0::Method_28DB0(VidSyncOut_28DB0 *out) {
+    this->mtx.Lock();
+    if (this->head5C == 0) {
+        this->mtx.Unlock();
         return 3;
     }
-    if (self->cur6C != 0) {
-        func_00028000(self->unk40, self->cur6C);
-        self->cur6C = 0;
+    if (this->cur6C != 0) {
+        func_00028000(this->unk40, this->cur6C);
+        this->cur6C = 0;
     }
-    VidNode5C_28DB0 *n = self->head5C;
-    self->cur6C = n;
-    self->head5C = n->next;
-    if (self->head5C == 0) {
-        self->tail5C = &self->head5C;
+    VidNode5C_28DB0 *n = this->head5C;
+    this->cur6C = n;
+    this->head5C = n->next;
+    if (this->head5C == 0) {
+        this->tail5C = &this->head5C;
     }
-    if (self->cur6C->unk4 != 0) {
-        while (self->cur70 != 0 && self->head64 != 0) {
-            func_00027268(self->unk44, self->cur70);
-            VidNode64_28DB0 *m = self->head64;
-            self->cur70 = m;
-            self->head64 = m->next;
-            if (self->head64 == 0) {
-                self->tail64 = &self->head64;
+    if (this->cur6C->unk4 != 0) {
+        while (this->cur70 != 0 && this->head64 != 0) {
+            func_00027268(this->unk44, this->cur70);
+            VidNode64_28DB0 *m = this->head64;
+            this->cur70 = m;
+            this->head64 = m->next;
+            if (this->head64 == 0) {
+                this->tail64 = &this->head64;
             }
         }
     } else {
-        if (self->head64 != 0 && self->head64->unk0 <= self->cur6C->unk1C) {
-            if (self->cur70 != 0) {
-                func_00027268(self->unk44, self->cur70);
+        if (this->head64 != 0 && this->head64->unk0 <= this->cur6C->unk1C) {
+            if (this->cur70 != 0) {
+                func_00027268(this->unk44, this->cur70);
             }
-            VidNode64_28DB0 *m = self->head64;
-            self->cur70 = m;
-            self->head64 = m->next;
-            if (self->head64 == 0) {
-                self->tail64 = &self->head64;
+            VidNode64_28DB0 *m = this->head64;
+            this->cur70 = m;
+            this->head64 = m->next;
+            if (this->head64 == 0) {
+                this->tail64 = &this->head64;
             }
         }
     }
-    if (self->cur70 != 0 && self->cur70->unk4 < self->cur6C->unk1C) {
-        func_00027268(self->unk44, self->cur70);
-        self->cur70 = 0;
+    if (this->cur70 != 0 && this->cur70->unk4 < this->cur6C->unk1C) {
+        func_00027268(this->unk44, this->cur70);
+        this->cur70 = 0;
     }
-    out->a = self->cur6C;
-    if (self->unk58) {
-        out->b = self->cur70;
+    out->a = this->cur6C;
+    if (this->unk58) {
+        out->b = this->cur70;
     } else {
         out->b = 0;
     }
-    self->mtx.Unlock();
+    this->mtx.Unlock();
     return 0;
 }
 #else

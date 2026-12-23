@@ -118,23 +118,25 @@ struct Mp3Sync4BD18 {
     void *f14;
     void *f18;
     void *f1C;
+    s32 Method_4BD18(s32 limit, long *outErr);
+    s32 Method_4BF64(s32 start, s32 end, s32 *refHdr, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr);
 };
 
-extern "C" s32 func_0004BD18(Mp3Sync4BD18 *self, s32 limit, long *outErr) {
-    if (self->f14 == 0 || self->f18 == 0 || self->f1C == 0) {
+s32 Mp3Sync4BD18::Method_4BD18(s32 limit, long *outErr) {
+    if (this->f14 == 0 || this->f18 == 0 || this->f1C == 0) {
         *outErr = -1;
         return 0;
     }
-    if (self->f4 == MP3_SYNC_NONE) {
+    if (this->f4 == MP3_SYNC_NONE) {
         *outErr = 0x1008;
         return 0;
     }
-    if (self->f4 == MP3_SYNC_OK) {
+    if (this->f4 == MP3_SYNC_OK) {
         *outErr = 0x1000;
         return 1;
     }
-    if (func_000499B4(self->f18) == 0) {
-        if (func_000499F4(self->f18, 1, (s32 *)outErr) == 0) {
+    if (func_000499B4(this->f18) == 0) {
+        if (func_000499F4(this->f18, 1, (s32 *)outErr) == 0) {
             if (*outErr != 0x1006) {
                 if (*outErr != 0x1008) {
                     return 0;
@@ -144,8 +146,8 @@ extern "C" s32 func_0004BD18(Mp3Sync4BD18 *self, s32 limit, long *outErr) {
     }
     s32 basePos = -1;
     s32 outPos = basePos;
-    if (*(s32 *)func_000499EC((s32)self->f18) == 1) {
-        basePos = func_0004B9F8(func_000499D4((s32)self->f18)) + 10;
+    if (*(s32 *)func_000499EC((s32)this->f18) == 1) {
+        basePos = func_0004B9F8(func_000499D4((s32)this->f18)) + 10;
     } else {
         basePos = 0;
     }
@@ -158,7 +160,7 @@ extern "C" s32 func_0004BD18(Mp3Sync4BD18 *self, s32 limit, long *outErr) {
             func_0004B928((s32)id3);
             return 0;
         }
-        void *buf = func_0004D020(self->f14, p, 10, 0, (s32 *)outErr);
+        void *buf = func_0004D020(this->f14, p, 10, 0, (s32 *)outErr);
         if (buf == 0) {
             *outErr = 0x1008;
             func_0004B928((s32)id3);
@@ -170,14 +172,14 @@ extern "C" s32 func_0004BD18(Mp3Sync4BD18 *self, s32 limit, long *outErr) {
         }
     }
     s32 cnt = 0;
-    if (func_0004BF64((s32 *)self->f1C, basePos, basePos + 0x5A1, 0, 0, limit, &outPos, self->hdrC, &cnt, (s32 *)outErr) == 0) {
+    if (func_0004BF64((s32 *)this->f1C, basePos, basePos + 0x5A1, 0, 0, limit, &outPos, this->hdrC, &cnt, (s32 *)outErr) == 0) {
         *outErr = 0x1008;
-        self->f4 = MP3_SYNC_NONE;
+        this->f4 = MP3_SYNC_NONE;
         func_0004B928((s32)id3);
         return 0;
     }
-    self->f8 = outPos;
-    self->f4 = MP3_SYNC_OK;
+    this->f8 = outPos;
+    this->f4 = MP3_SYNC_OK;
     *outErr = 0x1000;
     func_0004B928((s32)id3);
     return 1;
@@ -218,8 +220,8 @@ s32 func_00041A1C(s32, s32);
 s32 func_00041800(s32);
 }
 
-extern "C" s32 func_0004BF64(s32 *self, s32 start, s32 end, s32 *refHdr, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr) {
-    if (*self == 0) {
+s32 Mp3Sync4BD18::Method_4BF64(s32 start, s32 end, s32 *refHdr, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr) {
+    if (f0 == 0) {
         *outErr = -1;
         return 0;
     }
@@ -237,7 +239,7 @@ extern "C" s32 func_0004BF64(s32 *self, s32 start, s32 end, s32 *refHdr, s32 dep
             *outCount = 0;
             return 0;
         }
-        void *p = func_0004D020((void *)*self, pos, 4, 0, outErr);
+        void *p = func_0004D020((void *)f0, pos, 4, 0, outErr);
         if (p == 0) {
             return 0;
         }
@@ -258,7 +260,7 @@ extern "C" s32 func_0004BF64(s32 *self, s32 start, s32 end, s32 *refHdr, s32 dep
             found = 1;
             break;
         }
-        if (func_0004BF64(self, nextPos, nextPos, refHdr, depth - 1, limit, &dummyPos, 0, outCount, outErr) != 0) {
+        if (Method_4BF64(nextPos, nextPos, refHdr, depth - 1, limit, &dummyPos, 0, outCount, outErr) != 0) {
             (*outCount)++;
             found = 1;
             break;

@@ -8,12 +8,14 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_0002B790", func_0002B790);
 
+struct Info2C124;
 struct Self2C124 {
     u8 pad0[0x10];
     const char *f10;
     char f14[0x74];
     s32 f88;
     s32 f8C;
+    s32 Method_2C124(Info2C124 *info, Class_0005E538_b2 **out);
 };
 
 struct Info2C124 {
@@ -29,8 +31,8 @@ struct Info2C124 {
 extern "C" const char *func_0001B66C(void *, const char *);
 extern "C" s32 func_0002CCF0(void *, const char *);
 
-extern "C" s32 func_0002C124(Self2C124 *self, Info2C124 *info, Class_0005E538_b2 **out) {
-    if (self == NULL) {
+s32 Self2C124::Method_2C124(Info2C124 *info, Class_0005E538_b2 **out) {
+    if (this == NULL) {
         return 0x80070057;
     }
     if (info == NULL) {
@@ -40,7 +42,7 @@ extern "C" s32 func_0002C124(Self2C124 *self, Info2C124 *info, Class_0005E538_b2
         return 0x80070057;
     }
     s32 ret = 0x80004005;
-    if (self->f88 > 0 && info->f9 == 2) {
+    if (this->f88 > 0 && info->f9 == 2) {
         info->f84 = 0;
         info->f85 = 0;
         info->f86 = 0;
@@ -58,9 +60,9 @@ extern "C" s32 func_0002C124(Self2C124 *self, Info2C124 *info, Class_0005E538_b2
             buf[4] = 0;
             s32 idx = sce_paf_private_strtol(buf, NULL, 16);
             if (idx > 0) {
-                s32 off = self->f88 + (idx - 1) * self->f8C;
+                s32 off = this->f88 + (idx - 1) * this->f8C;
                 s32 hdrOff = off + 0x10;
-                const char *root = (self->f10 != NULL) ? self->f10 : self->f14;
+                const char *root = (this->f10 != NULL) ? this->f10 : this->f14;
                 struct PathWrap {
                     u8 data[sizeof(Class_0005CFA0)];
                     PathWrap(const char *r) { func_0001B518((MusicMainObj *)(this), (s32) r); }
@@ -133,18 +135,19 @@ struct Self2C38C {
     VObj2C38C *unk9C;
     VObj2C38C *unkA0;
     VObj2C38C *unkA4;
+    s32 Method_2C38C();
 };
-extern "C" s32 func_0002C38C(Self2C38C *self) {
-    for (VecIter2C38C it = self->vec.begin(); it != self->vec.end(); it++) {
+s32 Self2C38C::Method_2C38C() {
+    for (VecIter2C38C it = this->vec.begin(); it != this->vec.end(); it++) {
         (*it)->v18();
     }
-    self->unk90 = -1;
-    if (self->unk94 != 0) { delete self->unk94; self->unk94 = 0; }
-    if (self->unk98 != 0) { delete self->unk98; self->unk98 = 0; }
-    if (self->unk9C != 0) { delete self->unk9C; self->unk9C = 0; }
-    if (self->unkA0 != 0) { delete self->unkA0; self->unkA0 = 0; }
-    if (self->unkA4 != 0) { delete self->unkA4; self->unkA4 = 0; }
-    self->v4C();
+    this->unk90 = -1;
+    if (this->unk94 != 0) { delete this->unk94; this->unk94 = 0; }
+    if (this->unk98 != 0) { delete this->unk98; this->unk98 = 0; }
+    if (this->unk9C != 0) { delete this->unk9C; this->unk9C = 0; }
+    if (this->unkA0 != 0) { delete this->unkA0; this->unkA0 = 0; }
+    if (this->unkA4 != 0) { delete this->unkA4; this->unkA4 = 0; }
+    this->v4C();
     return 0;
 }
 #endif

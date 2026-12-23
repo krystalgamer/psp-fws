@@ -210,7 +210,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003304);
 void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
-    paf::View *view = (paf::View *) D_00011580;
+    paf::View *view = D_00011580;
     s32 item = e->unkC;
     paf::PhXmList *list = paf::WidgetCast<paf::PhXmList>(w);
 
@@ -388,7 +388,7 @@ void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         case 1: {
             func_00006BE4();
             func_00002D88(200.0f);
-            paf::View *view = (paf::View *) D_00011580;
+            paf::View *view = D_00011580;
             view->PageOpen(D_00011A4C, 0, 0);
             view->PageActivate(D_00011A4C);
             break;
@@ -1509,7 +1509,7 @@ void func_000059D4(s32 mode)
 
     func_00006BA0(true);
     if (mode == 0) {
-        func_0000577C(((paf::View *) D_00011580)->PageRoot(D_00011D08));
+        func_0000577C(D_00011580->PageRoot(D_00011D08));
     } else if (mode == 1) {
         v = (paf::View *) D_00011580;
         v->PageClose(D_00011D08);

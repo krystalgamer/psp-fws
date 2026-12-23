@@ -8,8 +8,8 @@
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
-extern "C" void func_000126DC(void *self, s32 arg1) {
-    char *o = (char *)self;
+void SuJobCtx::ClearItems(s32 arg1) {
+    char *o = (char *)this;
     M133It t[3];
     M133N *n;
     M133N *end = *(M133N **)(o + 0xC);
@@ -292,7 +292,7 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
     s32 first = ((Class_00022578 *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000CC00((SdPreviewLoader *) o->unk50, (SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000212C0 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000212C0 *) *it)->unk1C)->name, first);
     }
 }
 

@@ -95,6 +95,7 @@ struct Self13BA8 {
     Vec4_13BA8 fA0;
     s32 fB0;
     s32 fB4;
+    void Method_13BA8();
 };
 
 extern "C" {
@@ -160,107 +161,107 @@ void func_000144B8(struct Ui144B8 *obj);
 #define CAST_TYPE_13BA8(fn, expr) \
     ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(fn()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
 
-extern "C" void func_00013BA8(Self13BA8 *self) {
-    self->f20 = D_00045A78;
-    if (__builtin_expect(self->f20 == 0, 0)) {
+void Self13BA8::Method_13BA8() {
+    this->f20 = D_00045A78;
+    if (__builtin_expect(this->f20 == 0, 0)) {
         return;
     }
-    ((paf::PhHandler *)self->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000160E0, (void *)self);
-    ((paf::PhHandler *)self->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001629C, (void *)self);
+    ((paf::PhHandler *)this->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000160E0, (void *)this);
+    ((paf::PhHandler *)this->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001629C, (void *)this);
 
-    self->f2C = (paf::PhWidget *)self->f14->FindChild(D_000427D0, 0);
-    self->f24 = (paf::PhWidget *)self->f14->FindChild(D_000427E8, 0);
-    self->f30 = (paf::PhWidget *)self->f14->FindChild(D_000427F8, 0);
-    self->f88 = (paf::PhWidget *)self->f14->FindChild(D_00042810, 0);
-    self->f38 = (paf::PhWidget *)self->f14->FindChild(D_00042828, 0);
+    this->f2C = (paf::PhWidget *)this->f14->FindChild(D_000427D0, 0);
+    this->f24 = (paf::PhWidget *)this->f14->FindChild(D_000427E8, 0);
+    this->f30 = (paf::PhWidget *)this->f14->FindChild(D_000427F8, 0);
+    this->f88 = (paf::PhWidget *)this->f14->FindChild(D_00042810, 0);
+    this->f38 = (paf::PhWidget *)this->f14->FindChild(D_00042828, 0);
 
-    self->f40 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042840, 0));
-    if (self->f40 != 0) {
-        ((paf::PhHandler *)self->f40)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
+    this->f40 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042840, 0));
+    if (this->f40 != 0) {
+        ((paf::PhHandler *)this->f40)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
     }
-    self->f44 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_0004284C, 0));
-    if (self->f44 != 0) {
-        ((paf::PhHandler *)self->f44)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
+    this->f44 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_0004284C, 0));
+    if (this->f44 != 0) {
+        ((paf::PhHandler *)this->f44)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
     }
-    self->f48 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042858, 0));
-    if (self->f48 != 0) {
-        ((paf::PhHandler *)self->f48)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
-    }
-
-    self->f28 = (paf::PhWidget *)self->f14->FindChild(D_00042864, 0);
-    self->f34 = (paf::PhWidget *)self->f14->FindChild(D_00042878, 0);
-    if (self->f34 != 0) {
-        const Vec4_13BA8 &p = ((WgtPos13BA8 *)self->f34)->getPos();
-        self->fA0 = p;
+    this->f48 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042858, 0));
+    if (this->f48 != 0) {
+        ((paf::PhHandler *)this->f48)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
     }
 
-    self->f84 = (paf::PhWidget *)self->f14->FindChild(D_00042894, 0);
-    self->f3C = (paf::PhWidget *)self->f14->FindChild(D_000428B0, 0);
-
-    self->f4C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000428CC, 0));
-    if (self->f4C != 0) {
-        ((paf::PhHandler *)self->f4C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)self);
+    this->f28 = (paf::PhWidget *)this->f14->FindChild(D_00042864, 0);
+    this->f34 = (paf::PhWidget *)this->f14->FindChild(D_00042878, 0);
+    if (this->f34 != 0) {
+        const Vec4_13BA8 &p = ((WgtPos13BA8 *)this->f34)->getPos();
+        this->fA0 = p;
     }
 
-    self->f74 = (paf::PhWidget *)self->f14->FindChild(D_000428DC, 0);
-    self->f78 = CAST_TYPE_13BA8(paf::PhText::WidgetType, self->f14->FindChild(D_000428F0, 0));
-    self->f7C = CAST_TYPE_13BA8(paf::PhProgress::WidgetType, self->f14->FindChild(D_0004290C, 0));
-    self->f80 = (paf::PhWidget *)self->f14->FindChild(D_0004291C, 0);
-    self->f90 = -1;
-    self->f8C = 0;
+    this->f84 = (paf::PhWidget *)this->f14->FindChild(D_00042894, 0);
+    this->f3C = (paf::PhWidget *)this->f14->FindChild(D_000428B0, 0);
 
-    self->f50 = (paf::PhWidget *)self->f14->FindChild(D_00042934, 0);
-    if (self->f50 != 0) {
+    this->f4C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_000428CC, 0));
+    if (this->f4C != 0) {
+        ((paf::PhHandler *)this->f4C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)this);
+    }
+
+    this->f74 = (paf::PhWidget *)this->f14->FindChild(D_000428DC, 0);
+    this->f78 = CAST_TYPE_13BA8(paf::PhText::WidgetType, this->f14->FindChild(D_000428F0, 0));
+    this->f7C = CAST_TYPE_13BA8(paf::PhProgress::WidgetType, this->f14->FindChild(D_0004290C, 0));
+    this->f80 = (paf::PhWidget *)this->f14->FindChild(D_0004291C, 0);
+    this->f90 = -1;
+    this->f8C = 0;
+
+    this->f50 = (paf::PhWidget *)this->f14->FindChild(D_00042934, 0);
+    if (this->f50 != 0) {
         void *v = (void *)paf::View::Find(D_00042A0C);
         if (v != 0) {
             const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)D_00042A1C, -1);
             VWStr13BA8 s;
             s.Assign(txt);
-            self->f50->vfuncB0((VWStr *)&s, 0);
+            this->f50->vfuncB0((VWStr *)&s, 0);
         }
-        ((paf::PhHandler *)self->f50)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015078, (void *)self);
+        ((paf::PhHandler *)this->f50)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015078, (void *)this);
     }
 
-    self->f54 = (paf::PhWidget *)self->f14->FindChild(D_00042944, 0);
-    if (self->f54 != 0) {
+    this->f54 = (paf::PhWidget *)this->f14->FindChild(D_00042944, 0);
+    if (this->f54 != 0) {
         VWStr13BA8 s;
         s.Assign(D_00042A04);
-        self->f54->vfuncB0((VWStr *)&s, 0);
+        this->f54->vfuncB0((VWStr *)&s, 0);
     }
-    self->f58 = (paf::PhWidget *)self->f14->FindChild(D_00042950, 0);
-    if (self->f58 != 0) {
+    this->f58 = (paf::PhWidget *)this->f14->FindChild(D_00042950, 0);
+    if (this->f58 != 0) {
         VWStr13BA8 s;
         s.Assign(D_00042A04);
-        self->f58->vfuncB0((VWStr *)&s, 0);
+        this->f58->vfuncB0((VWStr *)&s, 0);
     }
 
-    self->f5C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_0004295C, 0));
-    self->f60 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042978, 0));
-    self->f64 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042998, 0));
+    this->f5C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_0004295C, 0));
+    this->f60 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042978, 0));
+    this->f64 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042998, 0));
 
-    self->f68 = (paf::PhWidget *)self->f14->FindChild(D_000429B8, 0);
-    self->f6C = (paf::PhWidget *)self->f14->FindChild(D_000429D4, 0);
-    self->f70 = (paf::PhWidget *)self->f14->FindChild(D_000429F0, 0);
-    if (self->f68 != 0) {
+    this->f68 = (paf::PhWidget *)this->f14->FindChild(D_000429B8, 0);
+    this->f6C = (paf::PhWidget *)this->f14->FindChild(D_000429D4, 0);
+    this->f70 = (paf::PhWidget *)this->f14->FindChild(D_000429F0, 0);
+    if (this->f68 != 0) {
         VWStr13BA8 s;
         s.Assign(D_00042A04);
-        self->f68->vfuncB0((VWStr *)&s, 0);
+        this->f68->vfuncB0((VWStr *)&s, 0);
     }
-    if (self->f6C != 0) {
+    if (this->f6C != 0) {
         VWStr13BA8 s;
         s.Assign(D_00042A04);
-        self->f6C->vfuncB0((VWStr *)&s, 0);
+        this->f6C->vfuncB0((VWStr *)&s, 0);
     }
-    if (self->f70 != 0) {
+    if (this->f70 != 0) {
         VWStr13BA8 s;
         s.Assign(D_00042A08);
-        self->f70->vfuncB0((VWStr *)&s, 0);
+        this->f70->vfuncB0((VWStr *)&s, 0);
     }
 
-    func_0000015C((s32)func_00016890, (s32)self);
-    func_000159E0((s32)self);
-    func_000144B8((s32)self);
-    self->fB4 = ((s32 (*)(void))func_00010DB8)();
+    func_0000015C((s32)func_00016890, (s32)this);
+    func_000159E0((s32)this);
+    func_000144B8((s32)this);
+    this->fB4 = ((s32 (*)(void))func_00010DB8)();
 }
 
 struct Ui144B8 {
@@ -397,39 +398,40 @@ struct Obj14A1C {
     paf::PhWidget *m84;
     paf::PhWidget *m88;
     u8 m8C;
+    void Method_14A1C();
 };
 
-extern "C" void func_00014A1C(Obj14A1C *self) {
-    self->m8C = 0;
+void Obj14A1C::Method_14A1C() {
+    this->m8C = 0;
     float f = 1.0f;
     vec4 v;
     v.x = f; v.y = f; v.z = f; v.w = f;
-    func_00014684(self, &D_00045B50, (float *)&v);
-    W14A1C *w4c = self->m4C;
+    func_00014684(this, &D_00045B50, (float *)&v);
+    W14A1C *w4c = this->m4C;
     v.x = f; v.y = f; v.z = f; v.w = f;
     if (w4c != 0) {
         w4c->v33(10, 0x25, v);
         w4c->v33(10, 0x26, v);
     }
-    paf::PhWidget *w50 = self->m50;
+    paf::PhWidget *w50 = this->m50;
     if (__builtin_expect(w50 != 0, 0)) {
         v.x = f; v.y = f; v.z = f; v.w = f;
         w50->SetColor(v);
     }
-    if (self->m88 != 0) {
-        *(bool *)((u8 *)self->m88 + 0x1FE) = false;
-        *(bool *)((u8 *)self->m88 + 0x1FF) = false;
-        self->m88->UpdateCameras();
-        if ((u8)((paf::PhHandler *)self->m88)->IsTimerCB(0x1000003) != 0) {
-            self->m88->KillTimerCB(0x1000003);
+    if (this->m88 != 0) {
+        *(bool *)((u8 *)this->m88 + 0x1FE) = false;
+        *(bool *)((u8 *)this->m88 + 0x1FF) = false;
+        this->m88->UpdateCameras();
+        if ((u8)((paf::PhHandler *)this->m88)->IsTimerCB(0x1000003) != 0) {
+            this->m88->KillTimerCB(0x1000003);
         }
     }
-    if (self->m84 != 0) {
-        *(bool *)((u8 *)self->m84 + 0x1FE) = false;
-        *(bool *)((u8 *)self->m84 + 0x1FF) = false;
-        self->m84->UpdateCameras();
-        if ((u8)((paf::PhHandler *)self->m84)->IsTimerCB(0x1000003) != 0) {
-            self->m84->KillTimerCB(0x1000003);
+    if (this->m84 != 0) {
+        *(bool *)((u8 *)this->m84 + 0x1FE) = false;
+        *(bool *)((u8 *)this->m84 + 0x1FF) = false;
+        this->m84->UpdateCameras();
+        if ((u8)((paf::PhHandler *)this->m84)->IsTimerCB(0x1000003) != 0) {
+            this->m84->KillTimerCB(0x1000003);
         }
     }
 }
@@ -499,21 +501,22 @@ struct Obj14C78 {
     u8 pad40[0xC];
     V14C78_4C *p4C;
     V14C78_50 *p50;
+    void Method_14C78();
 };
 
-extern "C" void func_00014C78(Obj14C78 *self) {
-    func_00014684(self, &D_00045B20, (float *)&D_00045B20);
-    V14C78_4C *p4 = self->p4C;
+void Obj14C78::Method_14C78() {
+    func_00014684(this, &D_00045B20, (float *)&D_00045B20);
+    V14C78_4C *p4 = this->p4C;
     if (p4 != 0) {
         p4->v84(10, 0x25, &D_00045B20);
         p4->v84(10, 0x26, &D_00045B20);
     }
-    V14C78_50 *p5 = self->p50;
+    V14C78_50 *p5 = this->p50;
     if (__builtin_expect(p5 != 0, 0)) {
         p5->v50(&D_00045B20);
         p5->KillTimerCB(0x1000002);
     }
-    V14C78_3C *p3 = self->p3C;
+    V14C78_3C *p3 = this->p3C;
     if (__builtin_expect(p3 != 0, 0)) {
         p3->vB8(0, 0);
     }

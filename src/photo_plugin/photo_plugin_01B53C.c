@@ -215,7 +215,7 @@ s32 func_0001C054(PhotoVer103M4 *arg0) {
 
     temp_a1 = (void **)arg0->unk54;
     ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
+    temp_s0 = ((PhEntryUser *) arg0)->GetFileSize((const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }

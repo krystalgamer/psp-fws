@@ -586,19 +586,19 @@ s32 func_00014D58(s32 h, u8 *buf) {
 }
 extern s32 D_00021C10;
 
-s32 func_00012E90(SuSfoWrap *self, u8 * buf) {
+s32 SuSfoWrap::ReadSfo(u8 * buf) {
     u8 *p = buf;
     SfEntryRef *ref;
     s32 i;
     s32 n;
     for (i = 0; i < 3; i++) {
-        if (func_0001E0CC(self->file, D_00021C24[i], (void **) &ref) != 0) {
+        if (func_0001E0CC(this->file, D_00021C24[i], (void **) &ref) != 0) {
             continue;
         }
         {
             n = func_00015280((const char *) p, D_00021C04[i]);
             if (n > 0 && n < D_00021C04[i]) {
-                if (func_0001BF30(self->file, ref, p, n) != 0) {
+                if (func_0001BF30(this->file, ref, p, n) != 0) {
                     continue;
                 }
             }
@@ -606,7 +606,7 @@ s32 func_00012E90(SuSfoWrap *self, u8 * buf) {
         }
     }
     if (buf[0x500] < 12) {
-        func_0001BF30(self->file, ref, buf + 0x500, D_00021C10);
+        func_0001BF30(this->file, ref, buf + 0x500, D_00021C10);
     }
     return 0;
 }

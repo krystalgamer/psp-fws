@@ -267,23 +267,24 @@ struct ObserverList12 {
     void *vt;
     s32 count;
     ObserverNode12 *head;
+    bool Method_41CF8(s32 idx, _OBSERVERREC val);
 };
 
-extern "C" bool func_00041CF8(ObserverList12 *self, s32 idx, _OBSERVERREC val) {
-    if (idx < 0 || idx > self->count) {
+bool ObserverList12::Method_41CF8(s32 idx, _OBSERVERREC val) {
+    if (idx < 0 || idx > this->count) {
         return false;
     }
     ObserverNode12 *node = new ObserverNode12();
     node->val = val;
     if (idx == 0) {
-        node->next = self->head;
-        self->head = node;
+        node->next = this->head;
+        this->head = node;
     } else {
-        ObserverNode12 *prev = (ObserverNode12 *) func_0005BC68((u8 *) self, idx - 1);
+        ObserverNode12 *prev = (ObserverNode12 *) func_0005BC68((u8 *) this, idx - 1);
         node->next = prev->next;
         prev->next = node;
     }
-    self->count++;
+    this->count++;
     return true;
 }
 #else
@@ -6200,29 +6201,30 @@ struct Dcd5C4FC {
     u32 bufSize;
     u32 maxBitrate;
     u32 avgBitrate;
+    s32 Method_5C4FC(u32 rem, u8 *ptr);
 };
 struct BitReader5CAB0;
 extern "C" u32 func_0005CAB0(BitReader5CAB0 *, u8);
 extern "C" s32 func_0005CA10(u8 *, u32, u8 *, u32 *, u8 *);
 extern "C" s32 func_0005C67C(s32 *, s32, void *);
 
-extern "C" s32 func_0005C4FC(Dcd5C4FC *self, u32 rem, u8 *ptr) {
+s32 Dcd5C4FC::Method_5C4FC(u32 rem, u8 *ptr) {
     u32 bs[4];
     u8 subTag;
     u8 hdrLen;
     u32 subLen;
     func_0005CAA0((struct Unk_func_0005CAA0_0 *)bs, (s32)ptr);
-    self->tag = 4;
+    this->tag = 4;
     if (rem < 13) {
         return 0x2003;
     }
-    self->objType = func_0005CAB0((BitReader5CAB0 *)bs, 8);
-    self->streamType = func_0005CAB0((BitReader5CAB0 *)bs, 6);
-    self->upStream = func_0005CAB0((BitReader5CAB0 *)bs, 1);
+    this->objType = func_0005CAB0((BitReader5CAB0 *)bs, 8);
+    this->streamType = func_0005CAB0((BitReader5CAB0 *)bs, 6);
+    this->upStream = func_0005CAB0((BitReader5CAB0 *)bs, 1);
     func_0005CAB0((BitReader5CAB0 *)bs, 1);
-    self->bufSize = func_0005CAB0((BitReader5CAB0 *)bs, 24);
-    self->maxBitrate = func_0005CAB0((BitReader5CAB0 *)bs, 32);
-    self->avgBitrate = func_0005CAB0((BitReader5CAB0 *)bs, 32);
+    this->bufSize = func_0005CAB0((BitReader5CAB0 *)bs, 24);
+    this->maxBitrate = func_0005CAB0((BitReader5CAB0 *)bs, 32);
+    this->avgBitrate = func_0005CAB0((BitReader5CAB0 *)bs, 32);
     rem -= 13;
     ptr += 13;
     while (rem >= 3) {
@@ -6236,7 +6238,7 @@ extern "C" s32 func_0005C4FC(Dcd5C4FC *self, u32 rem, u8 *ptr) {
             return 0x2003;
         }
         if (subTag == 5) {
-            r = func_0005C67C((s32 *)self, subLen, ptr);
+            r = func_0005C67C((s32 *)this, subLen, ptr);
             if (r != 0) {
                 return r;
             }
@@ -6293,80 +6295,81 @@ struct SlCfg5C6FC {
     u32 startDecodingTimeStampHi;
     u32 startCompositionTimeStampLo;
     u32 startCompositionTimeStampHi;
+    s32 Method_5C6FC(u32 len_in, u8 *buf);
 };
 
-extern "C" s32 func_0005C6FC(SlCfg5C6FC *self, u32 len_in, u8 *buf) {
+s32 SlCfg5C6FC::Method_5C6FC(u32 len_in, u8 *buf) {
     Bs5C6FC bs;
     BitReader5CAB0 *bsp = (BitReader5CAB0 *)&bs;
     u32 len = len_in;
     func_0005CAA0((struct Unk_func_0005CAA0_0 *)&bs, (s32)buf);
-    self->tag = 6;
+    this->tag = 6;
     if (len == 0) {
         return 0x2003;
     }
-    self->predefined = func_0005CAB0(bsp, 8);
+    this->predefined = func_0005CAB0(bsp, 8);
     len--;
-    if (self->predefined == 0) {
+    if (this->predefined == 0) {
         if (len < 15) {
             return 0x2003;
         }
-        self->useAccessUnitStartFlag = func_0005CAB0(bsp, 1);
-        self->useAccessUnitEndFlag = func_0005CAB0(bsp, 1);
-        self->useRandomAccessPointFlag = func_0005CAB0(bsp, 1);
-        self->hasRandomAccessUnitsOnlyFlag = func_0005CAB0(bsp, 1);
-        self->usePaddingFlag = func_0005CAB0(bsp, 1);
-        self->useTimeStampsFlag = func_0005CAB0(bsp, 1);
-        self->useIdleFlag = func_0005CAB0(bsp, 1);
-        self->durationFlag = func_0005CAB0(bsp, 1);
-        self->timeStampResolution = func_0005CAB0(bsp, 32);
-        self->ocrResolution = func_0005CAB0(bsp, 32);
-        self->timeStampLength = func_0005CAB0(bsp, 8);
-        self->ocrLength = func_0005CAB0(bsp, 8);
-        self->auLength = func_0005CAB0(bsp, 8);
-        self->instantBitrateLength = func_0005CAB0(bsp, 8);
-        self->degradationPriorityLength = func_0005CAB0(bsp, 4);
-        self->auSeqNumLength = func_0005CAB0(bsp, 5);
-        self->packetSeqNumLength = func_0005CAB0(bsp, 5);
+        this->useAccessUnitStartFlag = func_0005CAB0(bsp, 1);
+        this->useAccessUnitEndFlag = func_0005CAB0(bsp, 1);
+        this->useRandomAccessPointFlag = func_0005CAB0(bsp, 1);
+        this->hasRandomAccessUnitsOnlyFlag = func_0005CAB0(bsp, 1);
+        this->usePaddingFlag = func_0005CAB0(bsp, 1);
+        this->useTimeStampsFlag = func_0005CAB0(bsp, 1);
+        this->useIdleFlag = func_0005CAB0(bsp, 1);
+        this->durationFlag = func_0005CAB0(bsp, 1);
+        this->timeStampResolution = func_0005CAB0(bsp, 32);
+        this->ocrResolution = func_0005CAB0(bsp, 32);
+        this->timeStampLength = func_0005CAB0(bsp, 8);
+        this->ocrLength = func_0005CAB0(bsp, 8);
+        this->auLength = func_0005CAB0(bsp, 8);
+        this->instantBitrateLength = func_0005CAB0(bsp, 8);
+        this->degradationPriorityLength = func_0005CAB0(bsp, 4);
+        this->auSeqNumLength = func_0005CAB0(bsp, 5);
+        this->packetSeqNumLength = func_0005CAB0(bsp, 5);
         func_0005CAB0(bsp, 2);
         len -= 15;
-    } else if (self->predefined == 1) {
-        self->timeStampResolution = 1000;
-        self->timeStampLength = 32;
-        self->useTimeStampsFlag = 0;
-    } else if (self->predefined == 2) {
-        self->useTimeStampsFlag = 1;
+    } else if (this->predefined == 1) {
+        this->timeStampResolution = 1000;
+        this->timeStampLength = 32;
+        this->useTimeStampsFlag = 0;
+    } else if (this->predefined == 2) {
+        this->useTimeStampsFlag = 1;
     }
-    if (self->durationFlag == 1) {
+    if (this->durationFlag == 1) {
         if (len < 8) {
             return 0x2003;
         }
-        self->timeScale = func_0005CAB0(bsp, 32);
-        self->accessUnitDuration = func_0005CAB0(bsp, 16);
-        self->compositionUnitDuration = func_0005CAB0(bsp, 16);
+        this->timeScale = func_0005CAB0(bsp, 32);
+        this->accessUnitDuration = func_0005CAB0(bsp, 16);
+        this->compositionUnitDuration = func_0005CAB0(bsp, 16);
         len -= 8;
     }
-    if (self->useTimeStampsFlag == 0) {
-        u32 bytes = ((s32)(self->timeStampLength * 2 - 1)) / 8 + 1;
+    if (this->useTimeStampsFlag == 0) {
+        u32 bytes = ((s32)(this->timeStampLength * 2 - 1)) / 8 + 1;
         if (len < bytes) {
             return 0x2003;
         }
-        if (self->timeStampLength <= 32) {
-            self->startDecodingTimeStampLo = func_0005CAB0(bsp, self->timeStampLength);
-        } else if (self->timeStampLength <= 64) {
-            self->startDecodingTimeStampHi = func_0005CAB0(bsp, (u8)(self->timeStampLength - 32));
-            self->startDecodingTimeStampLo = func_0005CAB0(bsp, 32);
+        if (this->timeStampLength <= 32) {
+            this->startDecodingTimeStampLo = func_0005CAB0(bsp, this->timeStampLength);
+        } else if (this->timeStampLength <= 64) {
+            this->startDecodingTimeStampHi = func_0005CAB0(bsp, (u8)(this->timeStampLength - 32));
+            this->startDecodingTimeStampLo = func_0005CAB0(bsp, 32);
         } else {
             return 0x2003;
         }
-        if (self->timeStampLength <= 32) {
-            self->startCompositionTimeStampLo = func_0005CAB0(bsp, self->timeStampLength);
-        } else if (self->timeStampLength <= 64) {
-            self->startCompositionTimeStampHi = func_0005CAB0(bsp, (u8)(self->timeStampLength - 32));
-            self->startCompositionTimeStampLo = func_0005CAB0(bsp, 32);
+        if (this->timeStampLength <= 32) {
+            this->startCompositionTimeStampLo = func_0005CAB0(bsp, this->timeStampLength);
+        } else if (this->timeStampLength <= 64) {
+            this->startCompositionTimeStampHi = func_0005CAB0(bsp, (u8)(this->timeStampLength - 32));
+            this->startCompositionTimeStampLo = func_0005CAB0(bsp, 32);
         } else {
             return 0x2003;
         }
-        len -= ((s32)(self->timeStampLength * 2 - 1)) / 8 + 1;
+        len -= ((s32)(this->timeStampLength * 2 - 1)) / 8 + 1;
     }
     if (len != 0) {
         return 0x2003;
@@ -6844,21 +6847,22 @@ struct S_5D500 {
     void *pE0;
     u8 padE4[8];
     void *pEC;
+    void Method_5D500();
 };
 extern "C" void func_0005D5C4(void *);
 extern "C" void func_0003F960(void *);
 
-extern "C" void func_0005D500(S_5D500 *self) {
-    if (self == 0) return;
-    if (self->wCC != 0 && self->pE0 != 0) func_00041C08(self->pE0);
-    if (self->w98 != 0) {
-        if (self->pC0 != 0) func_00041C08(self->pC0);
-        if (self->pC4 != 0) func_00041C08(self->pC4);
-        if (self->pC8 != 0) func_00041C08(self->pC8);
+void S_5D500::Method_5D500() {
+    if (this == 0) return;
+    if (this->wCC != 0 && this->pE0 != 0) func_00041C08(this->pE0);
+    if (this->w98 != 0) {
+        if (this->pC0 != 0) func_00041C08(this->pC0);
+        if (this->pC4 != 0) func_00041C08(this->pC4);
+        if (this->pC8 != 0) func_00041C08(this->pC8);
     }
-    func_0005D5C4(self);
-    func_0003F960(self->pEC);
-    func_00041C08(self);
+    func_0005D5C4(this);
+    func_0003F960(this->pEC);
+    func_00041C08(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D500);

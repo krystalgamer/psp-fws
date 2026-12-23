@@ -192,55 +192,40 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_0000808C);
 #if FW_VERSION == 100
 extern const char D_0001F5DC[];
 
-struct V1C_3B24 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual paf::View *v24();
-};
 struct Sub2C_3B24 {
     u8 pad[0x10];
     bool unk10;
-};
-struct Obj3B24 {
-    u8 pad0[0x1C];
-    V1C_3B24 *unk1C;
-    u8 pad20[0xC];
-    Sub2C_3B24 *unk2C;
-    u8 pad30[0x8];
-    paf::PhXmList *unk38;
 };
 
 extern "C" void func_0000A720(paf::PhWidget *, paf::PhTimer *, s32, struct SuA720 *o);
 extern "C" void func_00003DF0(SuPageCtx *);
 
-void func_00003B24(void *self_, u32 mode) {
-    Obj3B24 *self = (Obj3B24 *) self_;
-    paf::PhWidget *root = (paf::PhWidget *) self->unk1C->v24()->PageRoot(D_0001F5DC);
+void SuPageCtx::ShowList(u32 mode) {
+    paf::PhWidget *root = (paf::PhWidget *) host->GetView24()->PageRoot(D_0001F5DC);
     if (root != NULL) {
-        func_00004974(root, (SuPageCtx *)self, 0);
+        func_00004974(root, this, 0);
     }
-    paf::PhXmList *l = self->unk38;
+    paf::PhXmList *l = list;
     float t = 200.0f;
-    self->unk2C->unk10 = false;
+    ((Sub2C_3B24 *) unk2C)->unk10 = false;
     l->SetOtherItemAlpha(0.0f, t, 0.0f);
-    ((paf::PhXmList *)(self->unk38))->BlinkEnd(10.0f);
+    list->BlinkEnd(10.0f);
     if (root != NULL) {
         root->KillTimerCB(0xCA);
-        root->SetInterval(0xCA, 16.0f, func_0000A720, self);
+        root->SetInterval(0xCA, 16.0f, func_0000A720, this);
     }
     switch (mode) {
     case 4:
-        func_00001D3C((s32) self);
+        func_00001D3C((s32) this);
         break;
     case 5:
-        func_00003DF0((SuPageCtx *)self);
+        func_00003DF0(this);
         break;
     case 6:
-        func_00003EEC((s32) self);
+        func_00003EEC((s32) this);
         break;
     case 7:
-        func_00003F08((s32) self);
+        func_00003F08((s32) this);
         break;
     }
 }
@@ -960,11 +945,11 @@ Class_0001F6D0::~Class_0001F6D0() {
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
+s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
     s32 ret = 0;
-    if (self != 0 && self->unk51 == 0) {
-        SuHost *o = self->host;
-        paf::PhWidget *w = (paf::PhWidget *)self->list;
+    if (this != 0 && this->unk51 == 0) {
+        SuHost *o = this->host;
+        paf::PhWidget *w = (paf::PhWidget *)this->list;
         paf::View *view = o->GetView24();
         void *item = (void *)obj2->item;
         s32 kind = ((SuListItem *)item)->id;
@@ -973,12 +958,12 @@ s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
             func_0000D674(view, w, obj2->curIndex);
         } else {
             u8 x;
-            u8 lim = self->unk50;
+            u8 lim = this->unk50;
             if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
                 func_0000D88C(view, w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = ((SuPageCtx *)self->pageMgr)->unk58;
+                    void *r = ((SuPageCtx *)this->pageMgr)->unk58;
                     if (r != 0) {
                         p = r;
                     }
@@ -1022,7 +1007,7 @@ s32 func_00004418(SuPageCtx *obj, u8 flag)
                 return 0;
             }
         }
-        func_00004318(obj, (SdPreviewLoader *)r);
+        obj->QueuePreview((SdPreviewLoader *)r);
     }
     return 0;
 }

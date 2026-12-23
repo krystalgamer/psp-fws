@@ -117,7 +117,7 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     }
     Sd4EB0Item *item = (Sd4EB0Item *)it.node->value;
     void *w50 = obj->unk50;
-    func_0000BFB4(w50, obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
+    ((SdPreviewLoader *) w50)->Start((SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
     return r;
 }
 
@@ -248,7 +248,7 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     void *p1c2 = item->unk1C;
     s32 id = item->unk10;
     void *w50 = obj->unk50;
-    func_0000C088((s32)w50, (s32)obj->unk38, ((SdSaveEntry *)p1c2)->name, id);
+    ((SdPreviewLoader *) w50)->CalcDirSize((s32)obj->unk38, (s32)((SdSaveEntry *)p1c2)->name, id);
     return r;
 }
 
@@ -438,7 +438,7 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
         idx = l->curIndex;
     }
     SuEntry34 *e = func_00009C9C(((SuPageCtx *)s)->table, idx);
-    func_0000BFB4(((SuJobCtx *)arg)->unk50, s, e, idx);
+    ((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50)->Start((SuPageCtx *) s, (void *) e, idx);
     float f = D_0001F9AC;
     w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, ((SuJobCtx *)arg)->unk50);
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) ((SuListItem *)(s))->entry)[9])(((SuListItem *)(s))->entry);

@@ -310,6 +310,7 @@ struct Msv43D88 {
     u32 tag2;
     u8 ver[4];
     u32 count;
+    s32 Method_43D88(s32 a1);
 };
 
 struct MsvElstEntry {
@@ -318,23 +319,23 @@ struct MsvElstEntry {
     s32 c;
 };
 
-extern "C" s32 func_00043D88(Msv43D88 *self, s32 a1) {
-    self->size1 = 8;
-    self->tag1 = 0x65647473;
-    self->tag2 = 0x656C7374;
-    self->ver[0] = 0;
-    self->ver[1] = 0;
-    self->ver[2] = 0;
-    self->ver[3] = 0;
-    self->count = 0;
+s32 Msv43D88::Method_43D88(s32 a1) {
+    this->size1 = 8;
+    this->tag1 = 0x65647473;
+    this->tag2 = 0x656C7374;
+    this->ver[0] = 0;
+    this->ver[1] = 0;
+    this->ver[2] = 0;
+    this->ver[3] = 0;
+    this->count = 0;
     MsvElstEntry e;
     e.a = a1;
     e.b = 0;
     e.c = 0x10000;
-    if (func_0005E228((Unk_func_0005E228_0 *) &self->size2, (s32) &e) != 0) {
+    if (func_0005E228((Unk_func_0005E228_0 *) &this->size2, (s32) &e) != 0) {
         return 1;
     }
-    self->size2 = self->count * 12 + 16;
+    this->size2 = this->count * 12 + 16;
     return 0;
 }
 

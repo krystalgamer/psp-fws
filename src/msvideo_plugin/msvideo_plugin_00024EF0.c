@@ -100,41 +100,42 @@ struct Obj24F04 {
     Node50_24F04 **tail;
     u8 pad58[0x188];
     Q_24F04 q;
+    void Method_24F04(u32 cmd, Node50_24F04 *item);
 };
 extern "C" s32 func_00025244(struct Obj25244 *, struct Req25244 *);
 
-extern "C" void func_00024F04(Obj24F04 *self, u32 cmd, Node50_24F04 *item) {
+void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
     switch (cmd) {
     case 2:
-        self->mtx.Lock();
-        self->q.Clear();
-        self->mtx.Unlock();
+        this->mtx.Lock();
+        this->q.Clear();
+        this->mtx.Unlock();
         break;
     case 4:
-        self->mtx.Lock();
-        if (self->q.Full()) {
-            *self->tail = item;
-            self->tail = &item->next;
+        this->mtx.Lock();
+        if (this->q.Full()) {
+            *this->tail = item;
+            this->tail = &item->next;
             item->next = 0;
         } else {
-            func_00025244((Obj25244 *)self, (Req25244 *)item);
-            self->sink->Put(item);
+            func_00025244((Obj25244 *)this, (Req25244 *)item);
+            this->sink->Put(item);
         }
-        self->mtx.Unlock();
+        this->mtx.Unlock();
         break;
     case 5:
-        self->mtx.Lock();
-        self->q.Remove((s32)item);
-        if (self->head != 0) {
-            Node50_24F04 *n = self->head;
-            self->head = n->next;
-            if (self->head == 0) {
-                self->tail = &self->head;
+        this->mtx.Lock();
+        this->q.Remove((s32)item);
+        if (this->head != 0) {
+            Node50_24F04 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
             }
-            func_00025244((Obj25244 *)self, (Req25244 *)n);
-            self->sink->Put(n);
+            func_00025244((Obj25244 *)this, (Req25244 *)n);
+            this->sink->Put(n);
         }
-        self->mtx.Unlock();
+        this->mtx.Unlock();
         break;
     case 0:
     case 1:

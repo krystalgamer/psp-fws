@@ -10,19 +10,21 @@
 extern "C" s32 func_00030BAC(void *, s32, s32, s32, s32);
 extern "C" s32 func_00026960(VideoStateObj *);
 extern "C" s32 func_00030B50(void *, void *, void *);
-struct O308F0 { u8 pad[0x38]; void *f38; };
-extern "C" void func_000308F0(O308F0 *self, u32 op, s32 *p) {
+struct O308F0 { u8 pad[0x38]; void *f38; 
+    void Method_308F0(u32 op, s32 *p);
+};
+void O308F0::Method_308F0(u32 op, s32 *p) {
     switch (op) {
     case 1:
-        func_00030B50(self->f38, p, p);
+        func_00030B50(this->f38, p, p);
         break;
     case 2: {
         s32 a = p[0], b = p[1], c = p[2], d = p[3];
-        func_00030BAC(self->f38, a, b, c, d);
+        func_00030BAC(this->f38, a, b, c, d);
         break;
     }
     case 3:
-        func_00026960((VideoStateObj *)(self->f38));
+        func_00026960((VideoStateObj *)(this->f38));
         break;
     }
 }

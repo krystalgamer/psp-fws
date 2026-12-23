@@ -2236,7 +2236,7 @@ void func_0001B35C(struct Unk_D_00031B40 *obj) {
     if (cur->IsBusy() != 0) {
         return;
     }
-    PhItem *it = func_000107EC((PhItem *)(void *)obj->unk4);
+    PhItem *it = ((PhItem *)(void *)obj->unk4)->GetPrev();
     if (it != NULL) {
         func_00003F04(obj, it, 0);
         func_000183B8(obj, D_00030504, 0, 1, 0);
@@ -2267,7 +2267,7 @@ void func_0001B4E8(struct Unk_D_00031B40 *obj) {
     if (cur->IsBusy() != 0) {
         return;
     }
-    PhItem *it = func_000108FC((PhItem *)(void *)obj->unk4);
+    PhItem *it = ((PhItem *)(void *)obj->unk4)->GetNext();
     if (it != NULL) {
         func_00003F04(obj, it, 1);
         func_000183B8(obj, D_00030538, 0, 1, 0);
@@ -4966,8 +4966,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D2F4);
 #endif
 
 #if FW_VERSION == 100
-void func_0000CF88(void *self, s32 x, void *ev, s32 y) {
-    PhItem *it = ((PhItemList *)(void *)((PhotoObj *)self)->unk08)->GetItem(((PhotoObj *)ev)->unk0C);
+void PhListView::OnItemEvent(s32 x, void *ev, s32 y) {
+    PhItem *it = items->GetItem(((PhotoObj *)ev)->unk0C);
 
     if (__builtin_expect(it->owned != NULL, 1)) {
         delete it->owned;
@@ -5044,7 +5044,7 @@ void func_0000D9C8(struct PhListOwner2 *o) {
     if (it->IsBusy() == 0) {
         sel = it;
         target = it->data;
-        if (func_0000D0F8((s32) o, (s32) it) != 0) {
+        if (o->Method_D0F8((s32) it) != 0) {
             return;
         }
     } else {
@@ -5091,7 +5091,7 @@ void func_0000DBD0(PhListOwner2 *o) {
     if (it == NULL || it->IsBusy() != 0) {
         return;
     }
-    if (func_0000D0F8((s32) o, (s32) it) != 0) {
+    if (o->Method_D0F8((s32) it) != 0) {
         return;
     }
     if (((PhotoFlags *)o)->unk0C != 0) {

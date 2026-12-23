@@ -410,31 +410,31 @@ s32 func_000008A4(SuStateObj *arg0) {
 #if FW_VERSION == 100
 extern const char D_0001F254[0x14] = "dialog";
 
-s32 func_00000748(SuPageCtx *self, s32 arg1, s32 arg2) {
+s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
-    if (func_00010654((C10654 *)self, arg1, arg2) == 0) {
+    if (((C10654 *)this)->Init(arg1, arg2) == 0) {
         return 0;
     }
-    ((VStr *) ((u8 *) self + 4))->Assign(D_0001F254);
-    ((SuJobCtx *)self)->unk54 = arg2;
-    o = new Class_000250F0((s32) self, true, true);
-    self->unk24 = o;
+    ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
+    ((SuJobCtx *)this)->unk54 = arg2;
+    o = new Class_000250F0((s32) this, true, true);
+    this->unk24 = o;
     if (o == 0) {
         return 0;
     }
-    o = new Class_00024FA8((s32) self, 0);
-    self->pageMgr = o;
+    o = new Class_00024FA8((s32) this, 0);
+    this->pageMgr = o;
     if (o == 0) {
         return 0;
     }
-    o = new Class_0001F6D0((s32) self);
-    self->unk2C = o;
+    o = new Class_0001F6D0((s32) this);
+    this->unk2C = o;
     if (o == 0) {
         return 0;
     }
     func_0000C69C(0);
-    o = new Class_00024F10((s32) self, ((SuJobCtx *)self)->unk18);
-    ((SuJobCtx *)self)->unk14 = o;
+    o = new Class_00024F10((s32) this, ((SuJobCtx *)this)->unk18);
+    ((SuJobCtx *)this)->unk14 = o;
     return o != 0;
 }
 
@@ -592,7 +592,7 @@ s32 func_000008EC(SdSaveParam *o, u8 *out) {
     }
     if (o->mode == 2 || o->mode == 0) {
         SuMem_00000464 s;
-        s32 r = func_00009A44((u8 *)o + 0x3C, (s32) ((u8 *)o + 0x4C), (VStr *) &s);
+        s32 r = ((SuEntryTable *)((u8 *)o + 0x3C))->ReadEntryName((s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
         if (func_0000998C((s32) s.unk0) == 0) return 0x80102101;
         r = func_00013970(s.unk0, (const char *) ((u8 *)o + 0x64));
@@ -808,7 +808,7 @@ s32 func_00000E3C(void *arg0, s32 arg1) {
         temp_v0 = func_00000F90((struct SdObj_0F90 *)arg0, func_000008C0(arg0));
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
-            var_v1 = func_00001FF4(arg0);
+            var_v1 = ((SuPageCtx *) arg0)->DispatchMode();
         }
     }
     return var_v1;
@@ -854,7 +854,7 @@ extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
         func_0000A190(m, func_00001A98(res), (void *) func_00001438);
         return;
     }
-    s32 r = func_000020E0(o, 0, res);
+    s32 r = ((SuPageCtx *)o)->DispatchAction(0, res);
     if (r < 0) {
         o->unk58 = 7;
         void *m = o->unk14;
@@ -2425,28 +2425,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00001FF4(void *self) {
+s32 SuPageCtx::DispatchMode() {
     u8 b = 0;
-    s32 r = func_000008EC(*(SdSaveParam **) ((u8 *) self + 0x54), &b);
+    s32 r = func_000008EC((SdSaveParam *) unk54, &b);
     if (r < 0) {
         return func_00001A98(r);
     }
-    u8 *p = *(u8 **) ((u8 *) self + 0x24);
+    u8 *p = (u8 *) unk24;
     u8 c = b;
     p[0x29] = c;
-    switch (func_000008C0(self)) {
+    switch (func_000008C0(this)) {
     case 2:
-        return func_000021DC((SuPageCtx *)(self));
+        return func_000021DC(this);
     case 3:
-        return func_00002454((SuPageCtx *)self);
+        return UpdateList();
     case 4:
-        return func_000026C0((SuPageCtx *)self);
+        return SetupList();
     case 5:
-        return func_00002860((SuPageCtx *)self);
+        return PopulateList();
     case 6:
-        return ((s32 (*)(void *)) func_00002AD8)(self);
+        return ((s32 (*)(void *)) func_00002AD8)(this);
     case 7:
-        return ((s32 (*)(void *)) func_00002B10)(self);
+        return ((s32 (*)(void *)) func_00002B10)(this);
     default:
         return 0x80103008;
     }
@@ -2455,21 +2455,21 @@ s32 func_00001FF4(void *self) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001FF4);
 #endif
 
-s32 func_000020E0(void *self, s32 a, s32 b)
+s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
-    switch (func_000008C0(self)) {
+    switch (func_000008C0(this)) {
     case 2:
-        return func_00002248(self, a, b);
+        return func_00002248((struct Sd2248 *) this, a, b);
     case 3:
-        return func_000024F0(self, a, b);
+        return func_000024F0((struct Sd2248 *) this, a, b);
     case 4:
-        return ((s32 (*)(void *, s32, s32)) func_00002738)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00002738)(this, a, b);
     case 5:
-        return func_00002910(self, a, b);
+        return func_00002910((struct Sd2738 *) this, a, b);
     case 6:
-        return ((s32 (*)(void *, s32, s32)) func_00002AF4)(self, a, b);
+        return ((s32 (*)(void *, s32, s32)) func_00002AF4)(this, a, b);
     case 7:
-        return func_00002B34(self, a, b);
+        return func_00002B34((struct Sd2738 *) this, a, b);
     default:
         return 0x80103008;
     }
@@ -2641,7 +2641,7 @@ s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     }
     paf::PhXmList *l = o->unk38;
     Class_00025348 *t = (Class_00025348 *) o->unk20;
-    func_00004318((SuPageCtx *)o, (SdPreviewLoader *)func_00016C7C(t, l->itemCount != 0 ? l->curIndex : -1));
+    ((SuPageCtx *)o)->QueuePreview((SdPreviewLoader *)func_00016C7C(t, l->itemCount != 0 ? l->curIndex : -1));
     paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_00024494);
     if (page != 0) {
         page->KillTimerCB(0xCA);
@@ -2679,20 +2679,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000023E4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00002454(SuPageCtx *self)
-{
+s32 SuPageCtx::UpdateList() {
     s32 r;
     s32 p;
 
-    func_0000F38C(self->pageMgr, 1);
-    p = (s32)self->unk54;
-    r = func_00001A98(func_00009288((s32)self->table, p + 0x3C, p + 0x4C, 1));
+    func_0000F38C(this->pageMgr, 1);
+    p = (s32)this->unk54;
+    r = func_00001A98(func_00009288((s32)this->table, p + 0x3C, p + 0x4C, 1));
     if (r < 0 && r != 0x80102101) {
         return r;
     }
     if (r == 0x80102101) {
-        p = (s32)self->unk54;
-        func_00009288((s32)self->table, p + 0x3C, p + 0x4C, 0);
+        p = (s32)this->unk54;
+        func_00009288((s32)this->table, p + 0x3C, p + 0x4C, 0);
         return 2;
     }
     return 1;
@@ -2758,24 +2757,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000024F0);
 #if FW_VERSION < 250
 
 #if FW_VERSION == 100
-s32 func_000026C0(SuPageCtx *self)
-{
+s32 SuPageCtx::SetupList() {
     s32 n;
     s32 lim;
-    void *p = self->unk54;
+    void *p = this->unk54;
 
-    n = func_00009688((struct Obj_9688 *)self->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    n = func_00009688((struct Obj_9688 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
     if (n == 0) {
         return 0x80102101;
     }
     if (n < 0) {
         return n;
     }
-    lim = self->list->unk334;
+    lim = this->list->unk334;
     if (n < lim) {
-        func_0000F38C(self->pageMgr, n);
+        func_0000F38C(this->pageMgr, n);
     } else {
-        func_0000F38C(self->pageMgr, lim);
+        func_0000F38C(this->pageMgr, lim);
     }
     return 0;
 }
@@ -2842,25 +2840,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002838);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00002860(SuPageCtx *self)
-{
+s32 SuPageCtx::PopulateList() {
     s32 n;
     s32 idx;
-    void *p = self->unk54;
+    void *p = this->unk54;
     void *x;
 
-    n = func_000093A4((struct Obj_93A4 *)self->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
-    x = self->unk24;
+    n = func_000093A4((struct Obj_93A4 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    x = this->unk24;
     if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
         n = func_00008AA0(x);
     }
-    func_00007ED4((SuPageCtx *)self->pageMgr);
+    func_00007ED4((SuPageCtx *)this->pageMgr);
     if (n > 0) {
-        idx = self->list->unk334;
+        idx = this->list->unk334;
         if (n < idx) {
-            func_0000F38C(self->pageMgr, n);
+            func_0000F38C(this->pageMgr, n);
         } else {
-            func_0000F38C(self->pageMgr, idx);
+            func_0000F38C(this->pageMgr, idx);
         }
         return 0;
     }
@@ -2915,8 +2912,17 @@ void func_00002A50(paf::PhWidget * h, s32 a, s32 b, SuPageCtx *o) {
     }
 }
 
+#if FW_VERSION != 100
+extern "C" s32 func_000026C0(SuPageCtx *);
+extern "C" s32 func_00009010(SuTable10 *, s32, s32);
+#endif
+
 void func_00002AD8(SuPageCtx *arg0) {
+#if FW_VERSION == 100
+    arg0->SetupList();
+#else
     func_000026C0(arg0);
+#endif
 }
 
 void func_00002AF4(s32 arg0) {
@@ -2991,7 +2997,11 @@ s32 func_00002C84(SuStateObj *arg0, s32 arg1) {
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        var_v1 = func_00009010(arg0->unk28, 0, 0x800);
+#if FW_VERSION == 100
+        var_v1 = ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
+#else
+        var_v1 = func_00009010((SuTable10 *)arg0->unk28, 0, 0x800);
+#endif
     }
     return var_v1;
 }
@@ -4111,11 +4121,11 @@ Class_0001F6D0::~Class_0001F6D0() {
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
+s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
     s32 ret = 0;
-    if (self != 0 && self->unk51 == 0) {
-        SuHost *o = self->host;
-        paf::PhWidget *w = (paf::PhWidget *)self->list;
+    if (this != 0 && this->unk51 == 0) {
+        SuHost *o = this->host;
+        paf::PhWidget *w = (paf::PhWidget *)this->list;
         paf::View *view = o->GetView24();
         void *item = (void *)obj2->item;
         s32 kind = ((SuListItem *)item)->id;
@@ -4124,12 +4134,12 @@ s32 func_00004318(SuPageCtx *self, SdPreviewLoader *obj2) {
             func_0000D674(view, w, obj2->curIndex);
         } else {
             u8 x;
-            u8 lim = self->unk50;
+            u8 lim = this->unk50;
             if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
                 func_0000D88C(view, w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = ((SuPageCtx *)self->pageMgr)->unk58;
+                    void *r = ((SuPageCtx *)this->pageMgr)->unk58;
                     if (r != 0) {
                         p = r;
                     }
@@ -4173,7 +4183,7 @@ s32 func_00004418(SuPageCtx *obj, u8 flag)
                 return 0;
             }
         }
-        func_00004318(obj, (SdPreviewLoader *)r);
+        obj->QueuePreview((SdPreviewLoader *)r);
     }
     return 0;
 }

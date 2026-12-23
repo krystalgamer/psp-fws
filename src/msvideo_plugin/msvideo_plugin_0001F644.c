@@ -73,6 +73,7 @@ struct Obj26E08 {
     volatile s32 fD0;
     volatile u32 fD4;
     volatile s32 fD8;
+    s32 Method_20064(s32 *out);
 };
 
 extern "C" void func_00026E08(struct Obj26E08 *obj) {
@@ -477,18 +478,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FFF4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00020064(Obj26E08 *self, s32 *out) {
+s32 Obj26E08::Method_20064(s32 *out) {
     s32 ret = 0;
-    if (self->f60 == 3 || out == NULL) {
+    if (this->f60 == 3 || out == NULL) {
         ret = 1;
-    } else if (self->f88 != NULL) {
-        *out = self->f88->f14;
+    } else if (this->f88 != NULL) {
+        *out = this->f88->f14;
     } else {
-        *out = self->fA4;
+        *out = this->fA4;
         if (*out == 0) {
-            self->f4C->v5C();
+            this->f4C->v5C();
             *out = 1;
-            self->f4C->v60();
+            this->f4C->v60();
         }
     }
     if (*out == 0) {
@@ -726,63 +727,65 @@ struct Obj_21024 {
     u8 padB8[0xDC - 0xB8];
     volatile s32 fDC;
     s32 fE0;
+    void Method_20E74();
+    void Method_21024();
+    void Method_21184();
+    void Method_212D0(Arg_212D0 *arg);
 };
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 extern "C" void func_000213E4(struct Obj_213E4 *, struct Arg_213E4 *);
-extern "C" void func_000212D0(Obj_21024 *self, Arg_212D0 *arg);
-
-extern "C" void func_00020E74(Obj_21024 *self) {
-    State_21024 *st = self->f88;
-    if (st == 0) st = &self->defState;
+void Obj_21024::Method_20E74() {
+    State_21024 *st = this->f88;
+    if (st == 0) st = &this->defState;
     s32 id = st->f18;
-    self->f4C->v5C();
-    s32 n = self->f4C->v48(id);
-    s32 i = self->fE0;
+    this->f4C->v5C();
+    s32 n = this->f4C->v48(id);
+    s32 i = this->fE0;
     if (i < n) do {
         Ent_21024 *ent;
         u32 lim = st->f1C + (st->f24 * 0xBBB) / 2 - 1;
-        if (__builtin_expect(self->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+        if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
             if (__builtin_expect(ent->f10 >= lim, 0)) {
-                self->fE0 = i;
+                this->fE0 = i;
                 break;
             }
             if (ent->f0 == 5) {
-                self->fDC++;
-                if (self->f50 != NULL) {
-                    self->f50->v14(self->fDC);
+                this->fDC++;
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->fDC);
                 }
-                func_000212D0(self, (Arg_212D0 *)ent);
+                this->Method_212D0((Arg_212D0 *)ent);
             } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
-                func_000213E4((Obj_213E4 *)self, (Arg_213E4 *)ent);
+                func_000213E4((Obj_213E4 *)this, (Arg_213E4 *)ent);
             }
         }
         i++;
     } while (i < n);
     if (i == n) {
-        self->fE0 = 0x7FFFFFFF;
+        this->fE0 = 0x7FFFFFFF;
     }
-    self->f4C->v60();
+    this->f4C->v60();
 }
 
-extern "C" void func_00021024(Obj_21024 *self) {
-    State_21024 *st = self->f88;
-    if (st == 0) st = &self->defState;
+void Obj_21024::Method_21024() {
+    State_21024 *st = this->f88;
+    if (st == 0) st = &this->defState;
     s32 id = st->f18;
-    self->f4C->v5C();
+    this->f4C->v5C();
     s32 i = 0;
-    s32 n = self->f4C->v48(id);
+    s32 n = this->f4C->v48(id);
     while (i < n) {
         Ent_21024 *ent;
         u32 lim = st->f1C + (st->f24 * 0xBBB) / 2;
-        if (__builtin_expect(self->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+        if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
             if (ent->f10 >= st->f1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
-                        func_000213E4((Obj_213E4 *)self, (Arg_213E4 *)ent);
+                        func_000213E4((Obj_213E4 *)this, (Arg_213E4 *)ent);
                     }
                 } else {
-                    self->fE0 = i;
+                    this->fE0 = i;
                     break;
                 }
             }
@@ -790,51 +793,51 @@ extern "C" void func_00021024(Obj_21024 *self) {
         i++;
     }
     if (i == n) {
-        self->fE0 = 0x7FFFFFFF;
+        this->fE0 = 0x7FFFFFFF;
     }
-    self->f4C->v60();
+    this->f4C->v60();
 }
 
-extern "C" void func_00021184(Obj_21024 *self) {
-    State_21024 *st = self->f88;
-    if (st == 0) st = &self->defState;
-    self->f4C->v5C();
-    s32 n = self->f4C->v38();
+void Obj_21024::Method_21184() {
+    State_21024 *st = this->f88;
+    if (st == 0) st = &this->defState;
+    this->f4C->v5C();
+    s32 n = this->f4C->v38();
     for (; __builtin_expect(n != 0, 1); n--) {
         s32 a;
         u32 b;
-        if (__builtin_expect(self->f4C->v34(n, &a, &b) == 0, 0)) {
+        if (__builtin_expect(this->f4C->v34(n, &a, &b) == 0, 0)) {
             if (a == st->f18 && st->f1C >= b) {
-                if (self->fDC != n) {
+                if (this->fDC != n) {
                     void *info;
-                    self->fDC = n;
-                    self->f4C->v40(self->fDC, &info);
-                    if (self->f50 != 0) {
-                        self->f50->v14(self->fDC);
+                    this->fDC = n;
+                    this->f4C->v40(this->fDC, &info);
+                    if (this->f50 != 0) {
+                        this->f50->v14(this->fDC);
                     }
-                    func_000212D0(self, (Arg_212D0 *)info);
+                    this->Method_212D0((Arg_212D0 *)info);
                 }
-                self->f4C->v60();
+                this->f4C->v60();
                 return;
             }
         }
     }
-    self->fDC = 1;
-    self->f4C->v60();
+    this->fDC = 1;
+    this->f4C->v60();
 }
 
-extern "C" void func_000212D0(Obj_21024 *self, Arg_212D0 *arg) {
-    Cb_212D0 *cb = &self->f54[0];
+void Obj_21024::Method_212D0(Arg_212D0 *arg) {
+    Cb_212D0 *cb = &this->f54[0];
     if (cb->fn == 0) return;
     Out_212D0 out;
     out.f0 = arg->f18;
-    self->f4C->v28(arg->f8, arg->f10, &out.f4);
+    this->f4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
-    out.f20 = self->fDC;
-    out.f24 = (self->st60 == 2);
-    switch (self->st60) {
-        case 0: out.f28 = D_00049668[func_0001FFBC((MsvAvFilter *) self)]; break;
+    out.f20 = this->fDC;
+    out.f24 = (this->st60 == 2);
+    switch (this->st60) {
+        case 0: out.f28 = D_00049668[func_0001FFBC((MsvAvFilter *) this)]; break;
         case 1: out.f28 = 1; break;
         case 2:
         case 3: out.f28 = 0; break;

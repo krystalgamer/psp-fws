@@ -26,6 +26,8 @@ struct DirCtx40F20 {
     DirEntry40F20 *entries;
     u32 unkABC;
     u32 count;
+    s32 Method_40F20(s32 dir_num, u32 skip);
+    s32 Method_41828(u32 idx, u32 *out);
 };
 
 extern "C" {
@@ -37,7 +39,7 @@ extern "C" {
     s32 func_00040D6C(void *, const char *);
 }
 
-extern "C" s32 func_00040F20(DirCtx40F20 *self, s32 dir_num, u32 skip) {
+s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
     struct {
         u32 mode;
         u8 stat_rest[0x54];
@@ -47,27 +49,27 @@ extern "C" s32 func_00040F20(DirCtx40F20 *self, s32 dir_num, u32 skip) {
     } dir;
     u8 priv[0x110];
 
-    if (self->entries == 0) {
+    if (this->entries == 0) {
         return 0;
     }
-    sce_paf_private_sprintf(D_00052D5C, "%s/%03dMNV01", self->base_path, dir_num);
+    sce_paf_private_sprintf(D_00052D5C, "%s/%03dMNV01", this->base_path, dir_num);
     s32 dfd = sceIoDopen(D_00052D5C);
     s32 count = 0;
     if (dfd >= 0) {
         dir.d_private = priv;
-        while (sceIoDread(dfd, &dir) > 0 && self->count < 0x400) {
+        while (sceIoDread(dfd, &dir) > 0 && this->count < 0x400) {
             if ((dir.mode & 0x2000) != 0) {
-                s32 num = func_00040D6C(self, dir.d_name);
+                s32 num = func_00040D6C(this, dir.d_name);
                 if (num != 0) {
                     if (skip == 0) {
-                        DirEntry40F20 *e = &self->entries[self->count];
+                        DirEntry40F20 *e = &this->entries[this->count];
                         e->type = 1;
                         e->idx = count++;
                         e->num = num;
                         e->dir_num = dir_num;
                         e->ch = dir.d_name[3];
                         e->unk1C = 0;
-                        self->count++;
+                        this->count++;
                     } else {
                         skip--;
                     }
@@ -155,7 +157,7 @@ extern "C" void func_0004105C(struct Obj4105C *obj) {
         u32 bit = d - 100;
         u32 mask = 1u << (bit & 31);
         if ((obj->bitmap10[bit >> 5] & mask) != 0) {
-            obj->countAC4 += func_00040F20((DirCtx40F20 *)obj, d, 0);
+            obj->countAC4 += ((DirCtx40F20 *)obj)->Method_40F20(d, 0);
         }
     }
     Str4105C path;
@@ -370,9 +372,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_0005A878);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00041828(DirCtx40F20 *self, u32 idx, u32 *out) {
-    if (idx < self->count) {
-        DirEntry40F20 *e = (DirEntry40F20 *)((idx << 5) + (u32)self->entries);
+s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
+    if (idx < this->count) {
+        DirEntry40F20 *e = (DirEntry40F20 *)((idx << 5) + (u32)this->entries);
         if ((e->unk1C & 1) != 0) {
             if (out != 0) {
                 *out = e->unk8;

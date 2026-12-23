@@ -928,6 +928,7 @@ public:
     Class_00024EC8(Str_0000389C n, const VAlloc &a = VAlloc()) : name(n) {}
     virtual ~Class_00024EC8();
     virtual Str_0000389C GetName(); /* +0x08: a copy of the name (func_0001E5D8) */
+    u64 Method_1C9E8();
     Str_0000389C name;          /* +0x04 */
 };
 #endif
@@ -946,6 +947,7 @@ public:
 #endif
 
 #ifdef __cplusplus
+class VStrN;
 class Class_00024FA8;
 /* the last path element of a name (func_0001B1E8; a member function taking the path by value) */
 Str_0000389C PhPathTailOf(Class_00024FA8 *self, Str_0000389C path) __asm__("func_0001B1E8");
@@ -955,6 +957,7 @@ public:
     Class_00024FA8(Str_0000389C path, s32 x)
         : Class_00025008(PhPathTailOf(this, path), x), name2(path), unk28(0), unk2C(-1), unk30(0), unk34(0), unk38(0) {}
     virtual ~Class_00024FA8();
+    VStrN PathTailOf(const Str_0000389C *path);
     Str_0000389C name2;         /* +0x1C */
     s32 unk28;
     s32 unk2C;
@@ -2722,12 +2725,11 @@ class Class_00024F70 : public Class_00024FA8 {
 public:
     Class_00024F70(Str_0000389C path);
     virtual ~Class_00024F70();
+    void ScanDir();
+    void SortItems();
     Arr_0000970C items;         /* +0x3C (of PhOwned *) */
     Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
 };
-void func_00019BC0(Class_00024F70 *self);
-struct Obj1A384;
-void func_0001A384(struct Obj1A384 *self);
 #endif
 
 #ifdef __cplusplus
@@ -2882,6 +2884,7 @@ struct PhListOwner2 {
     s32 unk0;
     paf::PhXmList *list;
     PhItemList *items;
+    s32 Method_D0F8(s32 item);
 };
 #endif
 
@@ -2891,6 +2894,7 @@ struct PhListView {
     s32 unk0;
     paf::PhXmList *list;
     PhItemList *items;
+    void OnItemEvent(s32 x, void *ev, s32 y);
 };
 #endif
 
@@ -2933,6 +2937,7 @@ extern "C" void func_0001D1F4(PhSortOwner *o);
 struct PhEntryUser {
     u8 unk0[0x54];
     Class_000250E8 *entry;      /* +0x54 */
+    s32 GetFileSize(const char **path);
 };
 extern "C" s32 func_0001D9C8(PhEntryUser *u);
 extern "C" bool func_0001DC34(PhEntryUser *u);
@@ -3032,8 +3037,6 @@ public:
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
 extern char D_00023FE0[];
-extern "C" PhItem *func_000107EC(PhItem *self);
-extern "C" PhItem *func_000108FC(PhItem *self);
 #endif
 
 #ifdef __cplusplus
@@ -4263,8 +4266,6 @@ void func_0000CD38(s32 p, s32 a);
 #endif
 void func_0000CE48(PhotoObj *arg0);
 void func_0000CEB8(PhotoFlags *arg0);
-void func_0000CF88(void *self, s32 x, void *ev, s32 y);
-s32 func_0000D0F8(s32 self, s32 item);
 void func_0000D128(struct Unk_func_0000D128_0 *arg0);
 M2C_UNK func_0000D160(void *);
 void func_0000D1D4(struct PhListPage *pg);
@@ -4524,7 +4525,6 @@ void func_0001A1D8(void *arg0);
 void func_0001A244(PhNotifyNode *n);
 void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(PhotoVer150M4 *arg0);
-s32 func_0001A5EC(s32 self, const char **path);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
 s32 func_0001A6B8(PhNamed **a, PhNamed **b);
@@ -4600,7 +4600,6 @@ void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0);
 void func_0001C92C(void ***);
 void func_0001C948(M2C_UNK **arg0);
 void func_0001C970(M2C_UNK **arg0);
-u64 func_0001C9E8(void *self);
 #ifdef __cplusplus
 VStrC func_0001CA60(const PhStrHolder *h);
 #endif

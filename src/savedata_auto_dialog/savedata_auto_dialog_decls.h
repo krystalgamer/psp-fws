@@ -85,6 +85,7 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+struct VListSpliceIter;
 class VList {
 public:
     class iterator;
@@ -95,6 +96,7 @@ public:
     void Clear();
     iterator erase(iterator pos) __asm__("func_00010048");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_00005B90");
+    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -1758,7 +1760,6 @@ s32 func_00000944(s32);
 void func_00000974(SdSaveEntry *arg0, void *arg1);
 void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
-s32 func_00000A2C(SuStateObj *self, SuStateObj *p);
 void func_00000A5C(void);
 void func_00000A64(void);
 s32 func_00000AD8(void);
@@ -1831,7 +1832,6 @@ s32 func_0000420C(void);
 s32 func_00004218(SuMemBuf *arg0);
 void func_00004300(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void func_00004330(M2C_UNK **arg0, s32 arg1, s32 arg2);
-s32 func_00004470(SdPreviewLoader *self, SuTable10 * t);
 s32 func_00004504(void);
 s32 func_00004518(Class_000200B8_2 *o, s32 job);
 void func_0000456C(M2C_UNK arg0);
@@ -1893,16 +1893,12 @@ void func_00006674(SuWidget * arg0, SuEventArg *arg1);
 M2C_UNK *func_000066AC(void);
 void func_00006714(s32 a);
 s32 func_000067C8(void *);
-s32 func_000068B4(void *self, s32 a, s32 b);
 s32 func_000069B0(SuPageCtx *arg0);
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, SuPageCtx *arg1);
-s32 func_00006C28(SuPageCtx *self);
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b);
-s32 func_00006E94(SuPageCtx *self);
 s32 func_00006F0C(struct Sd2738 *o);
-s32 func_00007034(SuPageCtx *self);
 s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b);
 void func_00007224(paf::PhWidget * w, paf::PhTimer * a, int b, SuPageCtx *o);
 void func_000072DC(void);
@@ -1976,7 +1972,6 @@ void func_00009338(SuEntryTable *t, s32 idx);
 s32 func_0000935C(const char *a, const char *b, s32 len);
 void func_000093C0(const char *dir, char *out);
 s32 func_000093CC(s32 a, s32 b);
-s32 func_000093F0(SuTable10 *self, s32 x, s32 n0);
 s32 func_00009448(const char *path);
 s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n);
 s32 func_000094B4(const char *a, const char *b, char *out);
@@ -2011,7 +2006,6 @@ s32 func_00009D8C(s32 a, s32 b);
 s32 func_00009DC8(s32 arg0);
 s32 func_00009DE0(s32, s32, s32);
 s32 func_00009DE8(s32 a, s32 b);
-s32 func_00009E24(void *self, s32 x, VStr *out);
 void func_00009E38(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00009EF0(struct SaveDirEntry *arr, s32 b, const char *name);
@@ -2141,7 +2135,6 @@ void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(SuStateObj *arg0);
 s32 func_0000BF88(s32 job);
-void func_0000BFB4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx);
 s32 func_0000C130(SdPreviewLoader *o, s32 job);
 s32 func_0000C2A0(SdPreviewLoader *arg0, s32 arg1);
 void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3);
@@ -2712,8 +2705,6 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 
 extern "C" s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out);
 
-extern "C" s32 func_0000C088(SdPreviewLoader *self, s32 b, s32 x, s32 c);
-
 extern "C" s32 func_00000DE0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out);
 
 extern "C" s32 func_00000A9C(s32 a, u8 *obj, u32 d, u32 *mask);
@@ -2766,9 +2757,7 @@ extern "C" s32 func_00005148(void *o, u8 flag);
 
 extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 
-extern "C" s32 func_000016F8(SuPageCtx *self, s32 arg1, s32 arg2);
 
-extern "C" s32 func_00012928(SuSfoWrap *self, u8 * buf);
 
 #endif
 extern "C" s32 func_000007A0(u8 *o, s32 fd, s32 c, s32 d, s32 e);

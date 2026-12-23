@@ -33,28 +33,29 @@ struct Self28484 {
     s32 unk144;
     u8 unk148[0x16];
     u8 unk15E;
+    s32 Method_28484(void *buf);
 };
-extern "C" s32 func_00028484(Self28484 *self, void *buf) {
+s32 Self28484::Method_28484(void *buf) {
     s32 ret = 2;
     s32 err = 0;
-    if (self->unk118 > 0) {
-        if ((self->unk12E != 0 ? (self->unk118 < 0x2C) : (self->unk118 < 0x16)) && (self->unk15E & 1) == 0) {
+    if (this->unk118 > 0) {
+        if ((this->unk12E != 0 ? (this->unk118 < 0x2C) : (this->unk118 < 0x16)) && (this->unk15E & 1) == 0) {
             Cb28484 *cb = (Cb28484 *) &D_00062D54;
             if (cb->state == 1) {
                 cb->fn18();
             }
-            self->unk15E |= 1;
+            this->unk15E |= 1;
         }
-        if (self->unk124 > 0) {
+        if (this->unk124 > 0) {
             if (((u32) buf & 7) != 0) {
                 sce_paf_private_printf("NOT aligned 8 bytes bounds!\r\n", D_0005D9C8, 0x3E9);
             }
-            err = func_00028654((State28654 *)self, buf);
+            err = func_00028654((State28654 *)this, buf);
             ret = (err != 0) ? 3 : 0;
         } else {
-            func_000290B8(self->unk148, self->unk0, self->unk144, self->unk110);
-            s32 next = self->unk0 == 0 ? self->unk144 + 1 : self->unk144 - 1;
-            if (next <= 0 || next > self->unk13C) {
+            func_000290B8(this->unk148, this->unk0, this->unk144, this->unk110);
+            s32 next = this->unk0 == 0 ? this->unk144 + 1 : this->unk144 - 1;
+            if (next <= 0 || next > this->unk13C) {
                 err = 0x96B2;
                 ret = 3;
             } else {
@@ -64,9 +65,9 @@ extern "C" s32 func_00028484(Self28484 *self, void *buf) {
         }
     }
     if (ret != 0 && ret != 6) {
-        func_000288E4(err, (MusicStreamState *) self);
+        func_000288E4(err, (MusicStreamState *) this);
     }
-    self->unk15E &= ~2;
+    this->unk15E &= ~2;
     return ret;
 }
 #else
@@ -162,31 +163,32 @@ struct S_28814 {
     u16 h124;
     u8 pad126[2];
     s32 w128;
+    void Method_28814();
 };
 extern "C" void func_00028F18(S_28814 *);
-extern "C" void func_00028814(S_28814 *self) {
-    func_00028F18(self);
+void S_28814::Method_28814() {
+    func_00028F18(this);
     u8 step;
-    if (self->b4 == 1) {
+    if (this->b4 == 1) {
         step = 1;
-    } else if (self->b5 == 1) {
-        self->b5 = 0;
-        step = self->b4 * 2 - 2;
+    } else if (this->b5 == 1) {
+        this->b5 = 0;
+        step = this->b4 * 2 - 2;
     } else {
-        self->b5++;
+        this->b5++;
         step = 1;
     }
-    if (self->w118 < step) {
-        step = self->w118;
+    if (this->w118 < step) {
+        step = this->w118;
     }
-    self->h124 -= step;
-    self->w118 -= step;
-    if (self->w0 == 0) {
-        self->w128 += step * self->h122;
-        self->w11C += step;
+    this->h124 -= step;
+    this->w118 -= step;
+    if (this->w0 == 0) {
+        this->w128 += step * this->h122;
+        this->w11C += step;
     } else {
-        self->w128 -= step * self->h122;
-        self->w11C -= step;
+        this->w128 -= step * this->h122;
+        this->w11C -= step;
     }
 }
 

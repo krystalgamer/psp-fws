@@ -558,6 +558,7 @@ struct Self19134 {
     paf::View *view;
     u8 pad08[0x18];
     s32 f20;
+    void Method_19134();
 };
 
 struct Global663F8 {
@@ -571,10 +572,10 @@ extern const char D_000637B8[];
 void sceVshCommonGui_D4353F96(void *, s32, s32);
 }
 
-extern "C" void func_00019134(Self19134 *self) {
+void Self19134::Method_19134() {
     func_000002A4();
-    if (self->f20 != 0) {
-        func_00003238(self->f20);
+    if (this->f20 != 0) {
+        func_00003238(this->f20);
     }
     func_00000AD0();
     Unk_D_000663F8 *g = D_000663F8;
@@ -593,9 +594,9 @@ after_7e598:
             ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
         }
     }
-    if (self->view != 0) {
-        paf::SurfaceRCPtr<paf::Surface> tex = self->view->GetTexture("tex_help_bar_icon");
-        s32 w = scePaf_BB3CBD19((s32) self->view, (s32) D_000637B8, -1);
+    if (this->view != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("tex_help_bar_icon");
+        s32 w = scePaf_BB3CBD19((s32) this->view, (s32) D_000637B8, -1);
         sceVshCommonGui_D4353F96(&tex, w, 0);
     }
     {
@@ -785,6 +786,7 @@ struct Self195FC {
     s32 f74;
     s32 f78;
     s32 f7C;
+    void Method_195FC();
 };
 
 struct WgtCam195FC {
@@ -823,92 +825,92 @@ void func_00019E54(struct Ui19E54 *);
 #define CAST_TYPE_195FC(fn, expr) \
     ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(fn()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
 
-extern "C" void func_000195FC(Self195FC *self) {
-    if (self->f20 == 0) {
+void Self195FC::Method_195FC() {
+    if (this->f20 == 0) {
         return;
     }
-    self->f14->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)self);
-    self->f14->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)self);
-    self->f28 = self->f14->FindChild("msvideo_jump_total_time", 0);
-    self->f24 = self->f14->FindChild("msvideo_time_jump", 0);
-    self->f2C = self->f14->FindChild("msvideo_time_jump_plane", 0);
-    self->f30 = self->f14->FindChild(D_00063988, 0);
+    this->f14->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)this);
+    this->f14->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)this);
+    this->f28 = this->f14->FindChild("msvideo_jump_total_time", 0);
+    this->f24 = this->f14->FindChild("msvideo_time_jump", 0);
+    this->f2C = this->f14->FindChild("msvideo_time_jump_plane", 0);
+    this->f30 = this->f14->FindChild(D_00063988, 0);
 
-    self->f34 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639A4, 0));
-    if (self->f34 != NULL) {
-        self->f34->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+    this->f34 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_000639A4, 0));
+    if (this->f34 != NULL) {
+        this->f34->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)this);
     }
-    self->f38 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639B8, 0));
-    if (self->f38 != NULL) {
-        self->f38->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+    this->f38 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_000639B8, 0));
+    if (this->f38 != NULL) {
+        this->f38->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)this);
     }
-    self->f3C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639CC, 0));
-    if (self->f3C != NULL) {
-        self->f3C->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
-    }
-
-    self->f40 = self->f14->FindChild(D_000639E0, 0);
-    if (self->f40 != NULL) {
-        VWStrLocal_13FB0 s;
-        s.str.Assign(D_00063AE8);
-        self->f40->vfuncB0(&s.str, 0);
-    }
-    self->f44 = self->f14->FindChild(D_000639F4, 0);
-    if (self->f44 != NULL) {
-        VWStrLocal_13FB0 s;
-        s.str.Assign(D_00063AE8);
-        self->f44->vfuncB0(&s.str, 0);
+    this->f3C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_000639CC, 0));
+    if (this->f3C != NULL) {
+        this->f3C->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)this);
     }
 
-    self->f60 = self->f14->FindChild(D_00063A08, 0);
-    self->f64 = CAST_TYPE_195FC(paf::PhText::WidgetType, self->f14->FindChild(D_00063A20, 0));
-    float maxVal = (float)(u32)func_00003F78((VideoStateObj *)((void *)self->f20));
-    self->f48 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00063A3C, 0));
-    self->f4C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00063A5C, 0));
-    self->f50 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00063A7C, 0));
+    this->f40 = this->f14->FindChild(D_000639E0, 0);
+    if (this->f40 != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AE8);
+        this->f40->vfuncB0(&s.str, 0);
+    }
+    this->f44 = this->f14->FindChild(D_000639F4, 0);
+    if (this->f44 != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AE8);
+        this->f44->vfuncB0(&s.str, 0);
+    }
 
-    self->f54 = self->f14->FindChild(D_00063A9C, 0);
-    self->f58 = self->f14->FindChild(D_00063AB8, 0);
-    self->f5C = self->f14->FindChild(D_00063AD4, 0);
-    if (self->f54 != NULL) {
+    this->f60 = this->f14->FindChild(D_00063A08, 0);
+    this->f64 = CAST_TYPE_195FC(paf::PhText::WidgetType, this->f14->FindChild(D_00063A20, 0));
+    float maxVal = (float)(u32)func_00003F78((VideoStateObj *)((void *)this->f20));
+    this->f48 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00063A3C, 0));
+    this->f4C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00063A5C, 0));
+    this->f50 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00063A7C, 0));
+
+    this->f54 = this->f14->FindChild(D_00063A9C, 0);
+    this->f58 = this->f14->FindChild(D_00063AB8, 0);
+    this->f5C = this->f14->FindChild(D_00063AD4, 0);
+    if (this->f54 != NULL) {
         VWStrLocal_13FB0 s;
         s.str.Assign(D_00063AE8);
-        self->f54->vfuncB0(&s.str, 0);
+        this->f54->vfuncB0(&s.str, 0);
     }
-    if (self->f58 != NULL) {
+    if (this->f58 != NULL) {
         VWStrLocal_13FB0 s;
         s.str.Assign(D_00063AE8);
-        self->f58->vfuncB0(&s.str, 0);
+        this->f58->vfuncB0(&s.str, 0);
     }
-    if (self->f5C != NULL) {
+    if (this->f5C != NULL) {
         VWStrLocal_13FB0 s;
         s.str.Assign(D_00063AEC);
-        self->f5C->vfuncB0(&s.str, 0);
+        this->f5C->vfuncB0(&s.str, 0);
     }
 
-    self->f68 = CAST_TYPE_195FC(paf::PhProgress::WidgetType, self->f14->FindChild(D_00063AF0, 0));
-    if (self->f68 != NULL) {
-        float curVal = (float)(u32)func_00004D58(self->f20);
-        ((paf::PhProgress *)self->f68)->SetMaxValue(maxVal);
+    this->f68 = CAST_TYPE_195FC(paf::PhProgress::WidgetType, this->f14->FindChild(D_00063AF0, 0));
+    if (this->f68 != NULL) {
+        float curVal = (float)(u32)func_00004D58(this->f20);
+        ((paf::PhProgress *)this->f68)->SetMaxValue(maxVal);
         if (maxVal < curVal) {
             curVal = maxVal;
         }
-        ((paf::PhProgress *)self->f68)->SetValue(curVal);
+        ((paf::PhProgress *)this->f68)->SetValue(curVal);
     }
 
-    self->f6C = self->f14->FindChild(D_00063B08, 0);
-    if (self->f6C != NULL) {
-        WgtCam195FC *cam = (WgtCam195FC *)self->f6C;
+    this->f6C = this->f14->FindChild(D_00063B08, 0);
+    if (this->f6C != NULL) {
+        WgtCam195FC *cam = (WgtCam195FC *)this->f6C;
         cam->f1FE = 0;
         cam->f1FF = 0;
         ((paf::PhWidget *)(paf::PhWidget *)cam)->UpdateCameras();
     }
 
-    func_0000015C((s32)func_0001B3AC, (s32)self);
-    func_00019E54((Ui19E54 *)self);
-    self->f74 = -1;
-    self->f70 = 0;
-    self->f7C = ((s32 (*)(void))func_00019E2C)();
+    func_0000015C((s32)func_0001B3AC, (s32)this);
+    func_00019E54((Ui19E54 *)this);
+    this->f74 = -1;
+    this->f70 = 0;
+    this->f7C = ((s32 (*)(void))func_00019E2C)();
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000195FC);
@@ -1217,6 +1219,7 @@ struct Obj1A564 {
     u8 pad38[0x34];
     paf::PhWidget *w6C;
     u8 f70;
+    void Method_1A564();
 };
 
 extern "C" void func_0001A698(void *, void *, u8 *);
@@ -1227,16 +1230,16 @@ static inline void SetWidgetFlags_1A564(paf::PhWidget *w, u8 v) {
     w->UpdateCameras();
 }
 
-extern "C" void func_0001A564(Obj1A564 *self) {
-    func_0001A0DC((Obj1A0DC *)self, (f32 *)&D_0004DF90, (f32 *)&D_0004DF90);
-    self->f70 = 1;
-    if (self->w6C != 0) {
-        SetWidgetFlags_1A564(self->w6C, 1);
+void Obj1A564::Method_1A564() {
+    func_0001A0DC((Obj1A0DC *)this, (f32 *)&D_0004DF90, (f32 *)&D_0004DF90);
+    this->f70 = 1;
+    if (this->w6C != 0) {
+        SetWidgetFlags_1A564(this->w6C, 1);
     }
-    if (self->w34 != 0) {
-        self->w34->vB8(0, 0);
+    if (this->w34 != 0) {
+        this->w34->vB8(0, 0);
         paf::PhEvent ev;
-        func_0001A698((void *)self->w34, (void *)&ev, (u8 *)self);
+        func_0001A698((void *)this->w34, (void *)&ev, (u8 *)this);
     }
 }
 #else

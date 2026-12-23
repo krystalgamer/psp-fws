@@ -81,13 +81,14 @@ struct Track3ABD8 {
         }
         return 0;
     }
+    void *Method_3ABD8(s32 type);
 };
 
-extern "C" void *func_0003ABD8(Track3ABD8 *self, s32 type) {
-    if (self->dur84 < 0) {
+void *Track3ABD8::Method_3ABD8(s32 type) {
+    if (this->dur84 < 0) {
         return 0;
     }
-    return self->FormatDuration(type);
+    return this->FormatDuration(type);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003ABD8);
@@ -177,12 +178,13 @@ struct Obj3AF1C {
     const char *path10;
     char pathBuf14[0x64];
     Sub78_3AF1C *sub78;
+    s32 Method_3AF1C();
 };
 
-extern "C" s32 func_0003AF1C(Obj3AF1C *self) {
-    const char *path = self->path10;
+s32 Obj3AF1C::Method_3AF1C() {
+    const char *path = this->path10;
     if (path == 0) {
-        path = self->pathBuf14;
+        path = this->pathBuf14;
         if (path == 0) {
             return (s32)0x8000FFFF;
         }
@@ -190,10 +192,10 @@ extern "C" s32 func_0003AF1C(Obj3AF1C *self) {
     if (func_0003E870(path) == 0) {
         return 0;
     }
-    if (self->sub78 == 0) {
-        self->v14();
+    if (this->sub78 == 0) {
+        this->v14();
     }
-    Sub78_3AF1C *sub = self->sub78;
+    Sub78_3AF1C *sub = this->sub78;
     if (sub != 0 && sub->type14 == 0x90) {
         const char *s = sub->strC;
         if (s != 0 && sce_paf_private_strstr(s, "/CONTROL/PACKAGES") != 0) {
