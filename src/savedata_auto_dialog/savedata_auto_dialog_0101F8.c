@@ -51,9 +51,11 @@ struct Obj_10238 {
     u8 pad04[0x1C];
     Entry_10238 *items;
     s32 count;
+    s32 Find(const CStr_10238 &name);
 };
 
-extern "C" s32 func_00010238(Obj_10238 *self, const CStr_10238 &name) {
+s32 Obj_10238::Find(const CStr_10238 &name) {
+    Obj_10238 *self = this;
     s32 n = self->count;
     for (s32 i = 0; i < n; i++) {
         if (self->items[i].s.IsEq(name)) {

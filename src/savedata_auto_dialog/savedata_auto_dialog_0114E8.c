@@ -616,8 +616,9 @@ s32 func_00012928(SuSfoWrap *self, u8 * buf) {
 }
 
 #if FW_VERSION == 100
-struct Obj12A34 { u32 m00, m04; s32 m08; };
-extern "C" s32 func_00012A34(Obj12A34 *self, u32 idx, void *buf, s32 size) {
+struct Obj12A34 { u32 m00, m04; s32 m08; s32 Read(u32 idx, void *buf, s32 size); };
+s32 Obj12A34::Read(u32 idx, void *buf, s32 size) {
+    Obj12A34 *self = this;
     s32 r;
     s32 key, a, b, len;
     if (__builtin_expect(idx >= 4, 0)) return 0x8008400D;

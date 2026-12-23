@@ -70,6 +70,7 @@ s32 func_000104AC(void) {
 
 #if FW_VERSION == 100
 struct Obj_12868 {
+    s32 Seek(s32 pos);
     virtual void v00();
     virtual void v04();
     virtual s32 v08(s32);
@@ -94,7 +95,8 @@ static inline void list_splice1_12868(VList *l, VList::iterator pos, VList &x, V
     }
 }
 
-extern "C" s32 func_00012868(Obj_12868 *self, s32 pos) {
+s32 Obj_12868::Seek(s32 pos) {
+    Obj_12868 *self = this;
     if (self->f3C == 0) {
         return 0;
     }

@@ -112,11 +112,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009804);
 
 #if FW_VERSION == 100
 struct Obj9838 {
+    s32 Run();
     u8 pad0[0xA38];
     s32 fA38;
 };
 
-extern "C" s32 func_00009838(Obj9838 *self) {
+s32 Obj9838::Run() {
+    Obj9838 *self = this;
     s32 a = 0;
     s32 b = 0;
     s32 r = func_00013E84((SuStateObj *)(self->fA38), &a, &b);
@@ -768,8 +770,9 @@ s32 func_0000A088(s32 arg0, s32 arg1) {
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0)
+s32 SuTable10::Load(s32 x, s32 n0)
 {
+    SuTable10 *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;

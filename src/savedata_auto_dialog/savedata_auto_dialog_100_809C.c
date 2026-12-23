@@ -720,8 +720,9 @@ s32 func_000093CC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_000093F0(SuTable10 *self, s32 x, s32 n0)
+s32 SuTable10::Load(s32 x, s32 n0)
 {
+    SuTable10 *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;

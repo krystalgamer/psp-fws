@@ -1849,6 +1849,9 @@ typedef struct SuTable10 {
     s32 count;
     SuEntry34 *buf;
     SuEntry34 *items;
+#ifdef __cplusplus
+    s32 Load(s32 x, s32 n0);
+#endif
 } SuTable10;
 
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
