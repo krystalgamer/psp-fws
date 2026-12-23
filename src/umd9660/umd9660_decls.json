@@ -251,7 +251,8 @@
   "Unk_func_00003FF0_0": "struct Unk_func_00003FF0_0 {\n    u8 pad0[0x64];\n    struct Unk_Unk_func_00003FF0_0_64 *unk64;\n};",
   "Unk_func_00003FFC_0": "struct Unk_func_00003FFC_0 {\n    u8 pad0[0x64];\n    s32 unk64;\n};",
   "Unk_func_00004164_0": "struct Unk_func_00004164_0 {\n    u8 pad0[0x64];\n    s32 unk64;\n};",
-  "Unk_ret_sceUmdMan_driver_E192C10A": "struct Unk_ret_sceUmdMan_driver_E192C10A {\n    u8 pad0[0x64];\n    u8 unk64; /* 0x64 */\n    u8 unk65; /* 0x65 */\n    u8 unk66; /* 0x66 */\n    u8 unk67; /* 0x67 */\n    u8 unk68; /* 0x68 */\n    u32 unk6C; /* 0x6C */\n    u32 unk70; /* 0x70 */\n    s32 unk74; /* 0x74 */\n};"
+  "Unk_ret_sceUmdMan_driver_E192C10A": "struct Unk_ret_sceUmdMan_driver_E192C10A {\n    u8 pad0[0x64];\n    u8 unk64; /* 0x64 */\n    u8 unk65; /* 0x65 */\n    u8 unk66; /* 0x66 */\n    u8 unk67; /* 0x67 */\n    u8 unk68; /* 0x68 */\n    u32 unk6C; /* 0x6C */\n    u32 unk70; /* 0x70 */\n    s32 unk74; /* 0x74 */\n};",
+  "SceUmd9660DvdInfo": "/* DVD-ROM image layout (1.00; the leading 0x64 bytes are never touched) */\ntypedef struct {\n    u8 pad0[0x64];\n    u8 bookType;        /* 0x64: structure byte 0 & 0xF */\n    u8 partVersion;     /* 0x65 */\n    u8 trackPath;       /* 0x66: 1 = opposite track path */\n    u8 density;         /* 0x67 */\n    u8 regions;         /* 0x68 */\n    u8 numLayers;       /* 0x69: layers - 1 */\n    u8 pad6A[2];\n    u32 layer0End;      /* 0x6C */\n    u32 lastSector;     /* 0x70 */\n} SceUmd9660DvdInfo;"
  },
  "vars": {
   "D_00005A70": "extern char D_00005A70[];",
@@ -289,6 +290,7 @@
   "D_00007690": "extern s32 D_00007690;",
   "D_00007A50": "extern s32 D_00007A50;",
   "D_00008310": "extern SceUID D_00008310;",
+  "D_00008340": "extern SceUmd9660DvdInfo D_00008340;",
   "D_000083A4": "extern u8 D_000083A4;",
   "D_000083A5": "extern u8 D_000083A5;",
   "D_000083A6": "extern u8 D_000083A6;",

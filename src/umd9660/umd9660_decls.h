@@ -281,6 +281,20 @@ struct Unk_ret_sceUmdMan_driver_E192C10A {
     s32 unk74; /* 0x74 */
 };
 
+/* DVD-ROM image layout (1.00; the leading 0x64 bytes are never touched) */
+typedef struct {
+    u8 pad0[0x64];
+    u8 bookType;        /* 0x64: structure byte 0 & 0xF */
+    u8 partVersion;     /* 0x65 */
+    u8 trackPath;       /* 0x66: 1 = opposite track path */
+    u8 density;         /* 0x67 */
+    u8 regions;         /* 0x68 */
+    u8 numLayers;       /* 0x69: layers - 1 */
+    u8 pad6A[2];
+    u32 layer0End;      /* 0x6C */
+    u32 lastSector;     /* 0x70 */
+} SceUmd9660DvdInfo;
+
 extern char D_00005A70[];
 extern char D_00005AD0[];
 extern char D_00005AF0[];
@@ -320,6 +334,7 @@ extern u8 D_000083A4;
 extern u8 D_000083A5;
 extern u8 D_000083A6;
 extern u8 D_000083A7;
+extern SceUmd9660DvdInfo D_00008340;
 extern u8 D_000083A8;
 extern s32 D_000083AC;
 extern s32 D_000083B0;
