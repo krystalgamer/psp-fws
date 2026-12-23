@@ -827,8 +827,8 @@ extern "C" void func_000195FC(Self195FC *self) {
     if (self->f20 == 0) {
         return;
     }
-    ((paf::PhHandler *)self->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)self);
-    ((paf::PhHandler *)self->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)self);
+    self->f14->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)self);
+    self->f14->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)self);
     self->f28 = self->f14->FindChild("msvideo_jump_total_time", 0);
     self->f24 = self->f14->FindChild("msvideo_time_jump", 0);
     self->f2C = self->f14->FindChild("msvideo_time_jump_plane", 0);
@@ -836,15 +836,15 @@ extern "C" void func_000195FC(Self195FC *self) {
 
     self->f34 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639A4, 0));
     if (self->f34 != NULL) {
-        ((paf::PhHandler *)self->f34)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+        self->f34->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
     self->f38 = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639B8, 0));
     if (self->f38 != NULL) {
-        ((paf::PhHandler *)self->f38)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+        self->f38->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
     self->f3C = CAST_TYPE_195FC(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000639CC, 0));
     if (self->f3C != NULL) {
-        ((paf::PhHandler *)self->f3C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
+        self->f3C->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
 
     self->f40 = self->f14->FindChild(D_000639E0, 0);

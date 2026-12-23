@@ -4355,13 +4355,13 @@ extern "C" void func_0000BD10(ObjBD10 *self, float f) {
         }
     }
     if (self->m28 != 0) {
-        ((paf::PhXmList *)(self->m28))->FocusIn(0.0f);
+        self->m28->FocusIn(0.0f);
         if (f != 0.0f) {
             paf::PhWidget *w = (paf::PhWidget *)self->m28;
             w->vfunc54(1, 0.0f);
             w->KillTimerCB(0x1000003);
         }
-        ((paf::PhWidget *)(paf::PhWidget *)self->m28)->ShowFade(f, true, 0);
+        self->m28->ShowFade(f, true, 0);
     }
     func_0000BE28((ObjBE28 *)self, f);
 }

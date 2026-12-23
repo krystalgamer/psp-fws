@@ -4860,7 +4860,7 @@ extern "C" void func_00014A1C(Obj14A1C *self) {
         *(bool *)((u8 *)self->m88 + 0x1FE) = false;
         *(bool *)((u8 *)self->m88 + 0x1FF) = false;
         self->m88->UpdateCameras();
-        if ((u8)((paf::PhHandler *)self->m88)->IsTimerCB(0x1000003) != 0) {
+        if ((u8)self->m88->IsTimerCB(0x1000003) != 0) {
             self->m88->KillTimerCB(0x1000003);
         }
     }
@@ -4868,7 +4868,7 @@ extern "C" void func_00014A1C(Obj14A1C *self) {
         *(bool *)((u8 *)self->m84 + 0x1FE) = false;
         *(bool *)((u8 *)self->m84 + 0x1FF) = false;
         self->m84->UpdateCameras();
-        if ((u8)((paf::PhHandler *)self->m84)->IsTimerCB(0x1000003) != 0) {
+        if ((u8)self->m84->IsTimerCB(0x1000003) != 0) {
             self->m84->KillTimerCB(0x1000003);
         }
     }
@@ -4964,9 +4964,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014C78);
 
 extern "C" s32 func_00014D64(Class_00042AC0 *o) {
     if (o->unk88 != 0)
-        ((paf::PhHandler *)o->unk88)->KillTimerCB(0x01000003);
+        o->unk88->KillTimerCB(0x01000003);
     if (o->unk84 != 0)
-        ((paf::PhHandler *)o->unk84)->KillTimerCB(0x01000003);
+        o->unk84->KillTimerCB(0x01000003);
     if (o->unk94 != 0) {
         func_000159E0((s32)o);
         func_00014948((s32)o);
