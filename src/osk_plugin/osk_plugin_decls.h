@@ -37,6 +37,9 @@ typedef struct OskView {
     void *curPage;
 } OskView;
 
+#ifdef __cplusplus
+namespace paf { class PhText; }
+#endif
 typedef struct OskInputBox {
     s32 unk0;
     s32 unk4;
@@ -51,11 +54,19 @@ typedef struct OskInputBox {
     s32 unk34;
 #if FW_VERSION >= 102
     u8 pad38[0x3E4];
+#ifdef __cplusplus
+    paf::PhText *text;
+#else
     void *text;
+#endif
     s32 unk420;
 #else
     u8 pad38[0x3E0];
+#ifdef __cplusplus
+    paf::PhText *text;
+#else
     void *text;
+#endif
     s32 pad41C;
     s32 unk420;
 #endif
@@ -450,7 +461,7 @@ struct Unk_func_00006344_temp_v0 {
 
 struct Unk_func_0000A164_0 {
     u8 pad0[0x41C];
-    s32 unk41C;
+    paf::PhText *unk41C;
 };
 
 struct Unk_func_0000AAC4_0 {
@@ -460,10 +471,10 @@ struct Unk_func_0000AAC4_0 {
 
 struct Unk_func_0000AAE4_0 {
     u8 pad0[0x410];
-    s32 unk410;
+    paf::PhWidget *unk410;
     u8 pad414[0x4];
-    s32 unk418;
-    s32 unk41C;
+    paf::View *unk418;
+    paf::PhText *unk41C;
     u8 pad420[0x50];
     s32 unk470;
     s32 unk474;
@@ -475,17 +486,17 @@ struct Unk_func_0000AAE4_0 {
 
 struct Unk_func_0000AEF8_0 {
     u8 pad0[0x41C];
-    s32 unk41C;
+    paf::PhText *unk41C;
 };
 
 struct Unk_func_0000AF50_0 {
     u8 pad0[0x41C];
-    s32 unk41C;
+    paf::PhText *unk41C;
 };
 
 struct Unk_func_0000AF88_0 {
     u8 pad0[0x41C];
-    s32 unk41C;
+    paf::PhText *unk41C;
 };
 
 struct Unk_func_0000C710_0 {
