@@ -578,25 +578,25 @@ extern "C" void func_000160E0(void *arg0, Ev160E0 *ev) {
     if ((code >> 8) & 0x80) {
         return;
     }
-    Glob160E0 *g = (Glob160E0 *)D_00045B60;
+    VideoCtrlB60 *g = D_00045B60;
     if (g == 0 || g->f20 == 0) {
         return;
     }
     if (g->fB4 != 0 && func_00010E4C((s32)g->fB4) != 0) {
-        g = (Glob160E0 *)D_00045B60;
+        g = D_00045B60;
         if ((g->fB4->f4 & 5) == 0) {
             return;
         }
         if (g->f28 != 0) {
             g->f28->SetEventIgnore(0x90, 0.0f, true);
-            g = (Glob160E0 *)D_00045B60;
+            g = D_00045B60;
         }
         if (g->f24 != 0) {
             g->f24->SetEventIgnore(0x90, 0.0f, true);
         }
         return;
     }
-    s32 p = ((Glob160E0 *)D_00045B60)->f20;
+    s32 p = D_00045B60->f20;
     switch (ev->f8 & 0xFF) {
     case 5:
     case 6:
@@ -636,28 +636,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000160E0);
 #endif
 
 #if FW_VERSION == 100
-struct Sub1629C {
-    u32 f0;
-    u32 f4;
-};
-struct Obj1629C {
-    u8 pad0[0x24];
-    paf::PhDispatcher *f24;
-    paf::PhDispatcher *f28;
-    u8 pad2C[0x88];
-    Sub1629C *fB4;
-};
-
 extern "C" void func_0001629C(void) {
-    Obj1629C *p = (Obj1629C *) D_00045B60;
+    VideoCtrlB60 *p = D_00045B60;
     if (p != 0 && p->fB4 != 0) {
-        if (((s32 (*)(Sub1629C *)) func_00010F58)(p->fB4) != 0) {
-            Obj1629C *p1 = (Obj1629C *) D_00045B60;
+        if (((s32 (*)(VideoCtrlB60Sub *)) func_00010F58)(p->fB4) != 0) {
+            VideoCtrlB60 *p1 = D_00045B60;
             if ((p1->fB4->f4 & 5) == 0) {
                 if (p1->f28 != 0) {
                     p1->f28->SetEventIgnore(0, 0.0f, true);
                 }
-                Obj1629C *p2 = (Obj1629C *) D_00045B60;
+                VideoCtrlB60 *p2 = D_00045B60;
                 if (p2->f24 != 0) {
                     p2->f24->SetEventIgnore(0, 0.0f, true);
                 }
@@ -671,7 +659,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001629C);
 
 extern "C" void func_00016348(void) {
     func_00011CA8();
-    if (D_00045B60 != 0) func_00005884(D_00045B60);
+    if (D_00045B60 != 0) func_00005884((s32)D_00045B60);
 }
 
 void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2) {

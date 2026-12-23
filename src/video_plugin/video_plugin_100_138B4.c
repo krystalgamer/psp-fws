@@ -357,7 +357,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014684);
 #endif
 
 struct PageCtl94 : PageCtl {
-    u8 p24[0x94 - 0x24];
+    u8 p2C[0x94 - 0x2C];
     u8 b94;
 };
 extern "C" void func_00014A1C(struct Obj14A1C *);

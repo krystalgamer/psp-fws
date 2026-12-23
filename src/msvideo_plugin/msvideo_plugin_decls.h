@@ -2609,7 +2609,13 @@ typedef struct MsvEvt8 {
 } MsvEvt8;
 
 struct Unk_D_000663E8 {
+#ifdef __cplusplus
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual s32 v24(); virtual void v28();
+#else
     u8 pad0[0x4];
+#endif
     s32 unk4;       /* the player view */
     u8 pad8[0x18];
     s32 unk20;
@@ -2620,13 +2626,45 @@ struct Unk_D_000663E8 {
     u8 flag34;
     u8 pad35[0xE];
     u8 unk43;
+#ifdef __cplusplus
+    u8 pad44[0x138];
+    paf::SurfaceRCPtr<paf::Surface> tex17C;
+    paf::SurfaceRCPtr<paf::Surface> tex180;
+    u8 pad184[0x10];
+    paf::SurfaceRCPtr<paf::Surface> tex194;
+    u8 pad198[4];
+#else
     u8 pad44[0x158];
+#endif
     s32 unk19C;
     u8 pad1A0[8];
     s32 unk1A8;
     MsvZoomCtrl *zoom1AC;
     u8 locked1B0;
 };
+
+#ifdef __cplusplus
+struct MsvPageCtl {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual void vC(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual s32 v24(); virtual void v28();
+    paf::View *view;
+    s32 unk08;
+    s32 unk0C;
+    bool f10;
+    u8 pad11[3];
+    s32 f14;
+    bool f18;
+    u8 pad19[7];
+    s32 f20;
+    s32 f24;
+    void *list28;
+    s32 unk2C;
+    s32 w30;
+    u8 b34;
+};
+#endif
 
 struct Unk_D_000663F8 {
     u8 pad0[0x20];
@@ -5835,8 +5873,13 @@ extern struct D_00065E24_s D_00065E24;
 extern M2C_UNK D_00065EB0;
 extern s32 D_00065FB0;
 extern s32 D_00065FB4;
+#ifdef __cplusplus
+extern MsvPageCtl *D_00065FB8;
+extern MsvPageCtl *D_00065FBC;
+#else
 extern s32 D_00065FB8;
 extern s32 D_00065FBC;
+#endif
 extern MsvDispState *D_00065FC0;
 extern struct Unk_D_000663E8 *D_000663E8;
 extern struct Unk_D_000663F8 *D_000663F8;

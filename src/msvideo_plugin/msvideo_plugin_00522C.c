@@ -466,15 +466,15 @@ extern "C" void func_00005A70(Obj5A70 *obj) {
         obj->f24 = (TextWidget5A70 *) obj->f14->FindChild(D_00061960, 0);
         obj->f28 = (TextWidget5A70 *) obj->f14->FindChild(D_0006197C, 0);
     }
-    Global5A70 *g = (Global5A70 *) D_000663E8;
+    Unk_D_000663E8 *g = D_000663E8;
     if (g == NULL) {
         return;
     }
-    List5A70 *list = g->list;
+    List5A70 *list = (List5A70 *) g->unk24;
     if (list == NULL) {
         return;
     }
-    s32 idx = g->idx;
+    s32 idx = (s32) g->zoom2C;
     func_00018EF0(list, idx, &info);
     if (obj->f20 != NULL) {
         const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
@@ -531,7 +531,7 @@ extern "C" void func_00005F88(void);
 extern "C" const float D_00061A8C;
 
 void VideoStateObj::PromptDelete() {
-    Obj5D00 *o = (Obj5D00 *) D_000663E8;
+    Unk_D_000663E8 *o = D_000663E8;
     if (o != 0) {
         if (func_0000EF10((struct PageItemEFE4 *)(o)) == 0) {
             o->v28();
@@ -644,12 +644,12 @@ extern "C" void func_00005E30(struct Page5E30 *obj) {
     if (d != 0) {
         func_0000D888((ObjD888 *)d, 0, 200.0f);
     }
-    Page5E30 *g = (Page5E30 *)D_00065FB8;
-    if (g != 0 && g->m10) {
-        g->v4();
-        if (g->m18 && func_0000EF10((struct PageItemEFE4 *)(g)) == 0) {
-            g->v10();
-            g->v6();
+    MsvPageCtl *g = D_00065FB8;
+    if (g != 0 && g->f10) {
+        g->v10();
+        if (g->f18 && func_0000EF10((struct PageItemEFE4 *)(g)) == 0) {
+            g->v28();
+            g->v18();
         }
     }
     if (obj->m10 && obj->v9() != 0) {
@@ -759,12 +759,12 @@ extern "C" void func_00006080(struct Obj6080 *obj) {
     vsh::BusyIcon_Inc();
     s32 w = scePaf_BB3CBD19(obj->m4, (s32)D_000619EC, -1);
     func_00000C38(w, 8, 0);
-    Glob6080 *g = (Glob6080 *)D_000663E8;
+    Unk_D_000663E8 *g = D_000663E8;
     if (g == 0) return;
     func_0000D820((O0D820 *)g, 0.5f);
-    s32 idx = g->m2C;
+    s32 idx = (s32) g->zoom2C;
     if (idx < 0) return;
-    void *p = g->m24;
+    void *p = (void *) g->unk24;
     if (p == 0) return;
     VStr6080 path(D_00061A0C);
     {
@@ -974,7 +974,7 @@ struct Dlg6628 {
 } while (0)
 
 extern "C" void func_00006628(void) {
-    CLOSE_DLG_6628(D_00065FB8);
+    CLOSE_DLG_6628((s32)D_00065FB8);
     if (__builtin_expect(D_000663E8 != 0, 1)) {
         func_0000B0AC((S_B0AC *)D_000663E8);
     }
@@ -1480,15 +1480,15 @@ extern "C" void func_000070BC(Obj5A70 *obj) {
     if (obj->f20 == NULL) {
         return;
     }
-    Global5A70 *g = (Global5A70 *) D_000663E8;
+    Unk_D_000663E8 *g = D_000663E8;
     if (g == NULL) {
         return;
     }
-    List5A70 *list = g->list;
+    List5A70 *list = (List5A70 *) g->unk24;
     if (list == NULL) {
         return;
     }
-    s32 idx = g->idx;
+    s32 idx = (s32) g->zoom2C;
     func_00018EF0(list, idx, &info);
     {
         const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
@@ -1646,17 +1646,17 @@ extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 /* leave the page: hide the back button, close the panel and resume the page below */
 extern "C" s32 func_0000762C(void) {
     Unk_D_000663E8 *panel = D_000663E8;
-    S762C *page = (S762C *) D_00065FB8;
+    MsvPageCtl *page = D_00065FB8;
     vsh::ShowButtonNavigation_Back(false);
     func_00001B80(0, 0);
     if (panel != 0) {
         func_0000D888((ObjD888 *)panel, 1, 200.0f);
     }
     if (page != 0 && page->f10) {
-        page->vt->v10(page);
+        page->v10();
         if (page->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(page)) == 0) {
-            page->vt->v28(page);
-            page->vt->v18(page);
+            page->v28();
+            page->v18();
         }
     }
     return 1;
@@ -1684,11 +1684,11 @@ s32 func_00007798(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_00065FB8;
+    var_v0 = (s32) D_00065FB8;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x24)));
         func_00007840((s32 *) temp_v0, arg0);
-        D_00065FB8 = temp_v0;
+        D_00065FB8 = (MsvPageCtl *) temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -1881,11 +1881,11 @@ s32 PAF_Resource_ResolveRefWString(s32, void *, s32, void *, const u16 **, s32 *
 }
 
 extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
-    Glb7A00 *g = (Glb7A00 *) D_00065FB8;
-    if (g == 0 || g->f4 == 0) {
+    MsvPageCtl *g = D_00065FB8;
+    if (g == 0 || g->view == 0) {
         return 0;
     }
-    s32 res = g->f4->f50;
+    s32 res = g->view->resource;
     s16 work;
     void *child;
     const u16 *ret = 0;
@@ -2050,30 +2050,30 @@ extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
         return;
     }
     s32 code = ev->unkC;
-    if (D_00065FB8 == 0 || ((Dlg7B78 *)D_00065FB8)->unk4 == 0) {
+    if (D_00065FB8 == 0 || D_00065FB8->view == 0) {
         return;
     }
     switch (code) {
         case 0:
-            if (((Dlg7B78 *)D_00065FB8)->unk20 != 0) {
-                if (func_0000C83C(((Dlg7B78 *)D_00065FB8)->unk20) != 0) {
-                    CLOSE_DLG_7B78(D_00065FB8);
+            if (D_00065FB8->f20 != 0) {
+                if (func_0000C83C((void *)D_00065FB8->f20) != 0) {
+                    CLOSE_DLG_7B78((s32)D_00065FB8);
                 }
-                func_0000C9E8((s32)((Dlg7B78 *)D_00065FB8)->unk20, 1);
+                func_0000C9E8(D_00065FB8->f20, 1);
             }
             break;
         case 1:
-            PAUSE_DLG_7B78(D_00065FB8);
+            PAUSE_DLG_7B78((s32)D_00065FB8);
             func_00001ED0(0);
             OPEN_DLG_7B78(D_00065FB0);
             break;
         case 2:
             func_00007B40();
             OPEN_DLG_7B78(D_00065FB4);
-            PAUSE_DLG_7B78(D_00065FB8);
+            PAUSE_DLG_7B78((s32)D_00065FB8);
             func_00001ED0(0);
-            if (((Dlg7B78 *)D_00065FB8)->unk20 != 0) {
-                func_0000B3E0((S_B3E0 *)((Dlg7B78 *)D_00065FB8)->unk20, 200.0f);
+            if (D_00065FB8->f20 != 0) {
+                func_0000B3E0((S_B3E0 *)D_00065FB8->f20, 200.0f);
             }
             break;
     }
@@ -2114,19 +2114,19 @@ extern "C" void func_00007F20(void *a0, Ev7F20 *ev) {
             vw->PlaySound(D_00061C30);
         }
     }
-    Obj7F20 *o = (Obj7F20 *)D_00065FB8;
-    if (o == 0 || o->m10 == 0) return;
-    if (o->v9() == 0) return;
-    o->v3();
-    Obj7F20 *next = 0;
-    if (o->m18 != 0 && func_0000EF10((struct PageItemEFE4 *)(o)) == 0) {
-        next = (Obj7F20 *)func_0000EFE4((PageItemEFE4 *)o);
+    MsvPageCtl *o = D_00065FB8;
+    if (o == 0 || o->f10 == 0) return;
+    if (o->v24() == 0) return;
+    o->vC();
+    MsvPageCtl *next = 0;
+    if (o->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(o)) == 0) {
+        next = (MsvPageCtl *)func_0000EFE4((PageItemEFE4 *)o);
     }
-    o->m10 = 0;
-    o->m14 = 0;
+    o->f10 = 0;
+    o->f14 = 0;
     if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
-        next->v10();
-        next->v6();
+        next->v28();
+        next->v18();
     }
 }
 #else
@@ -2179,11 +2179,11 @@ s32 func_000080A4(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_00065FBC;
+    var_v0 = (s32) D_00065FBC;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x28)));
         func_00008154((s32 *) temp_v0, arg0);
-        D_00065FBC = temp_v0;
+        D_00065FBC = (MsvPageCtl *) temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -2278,10 +2278,10 @@ extern "C" {
 }
 
 void Obj8238::Method_8238() {
-    Global8238 *g = (Global8238 *)D_000663E8;
+    Unk_D_000663E8 *g = D_000663E8;
     if (g != 0) {
-        List8238 *list = g->list;
-        s32 idx = g->idx;
+        List8238 *list = (List8238 *) g->unk24;
+        s32 idx = (s32) g->zoom2C;
         if (list != 0) {
             u16 wbuf[0x100];
             Info8238 info;
@@ -2329,13 +2329,13 @@ extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
 extern "C" void func_00006F5C(s32 a0, s32 *a1) {
     if (a1[7] == 2) {
-        Page6F5C *p = (Page6F5C *)D_00065FBC;
+        MsvPageCtl *p = D_00065FBC;
         if (p != 0) {
             if (p->f10 && p->v24() != 0) {
-                Page6F5C *next = 0;
+                MsvPageCtl *next = 0;
                 p->vC();
                 if (p->f18 && func_0000EF10((struct PageItemEFE4 *)(p)) == 0) {
-                    next = (Page6F5C *)func_0000EFE4((PageItemEFE4 *)p);
+                    next = (MsvPageCtl *)func_0000EFE4((PageItemEFE4 *)p);
                 }
                 p->f10 = false;
                 p->f14 = 0;
@@ -2344,7 +2344,7 @@ extern "C" void func_00006F5C(s32 a0, s32 *a1) {
                     next->v18();
                 }
             }
-            ((Page6F5C *)D_00065FBC)->f20 = 1;
+            D_00065FBC->f20 = 1;
         }
     }
 }
@@ -4526,14 +4526,14 @@ extern "C" void func_0000C06C(struct S_C06C *obj, s32 a1, struct Ev_C06C *ev, M2
     obj->w2C = idx;
     if (idx < 0) return;
     if (obj->b58) return;
-    Obj9C08 *p = (Obj9C08 *)D_00065FB8;
+    MsvPageCtl *p = D_00065FB8;
     if (p != 0) {
-        if (!p->b10) {
+        if (!p->f10) {
             p->v8();
-            p->b10 = true;
+            p->f10 = true;
             p->v20();
         }
-        if (p->b18) {
+        if (p->f18) {
             if (func_0000EF10((struct PageItemEFE4 *)p) == 0) {
                 p->v28();
                 p->v18();
@@ -5690,21 +5690,21 @@ struct G663E8_B7C4 {
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0001A384(s32, paf::Image *);
 
 extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
-    G663E8_B7C4 *g = (G663E8_B7C4 *)D_000663E8;
+    Unk_D_000663E8 *g = D_000663E8;
     if (g != 0 && arg1 != 0) {
-        paf::PhWidget *w = g->m28;
+        paf::PhWidget *w = (paf::PhWidget *) g->list28;
         if (w == 0) return;
         s32 idx = arg1->idx;
         if (a3 == 0 && arg1->img18 != 0) {
-            paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->m4, arg1->img18);
+            paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->unk4, arg1->img18);
             w->SetTexture(tex, idx << 16);
         } else {
-            w->SetTexture(((G663E8_B7C4 *)D_000663E8)->tex194, idx << 16);
+            w->SetTexture(D_000663E8->tex194, idx << 16);
         }
         ((WidgetB7C4 *)w)->SetStyleInt((idx << 16) | 7, 0x19, 3);
-        w->SetTexture(((G663E8_B7C4 *)D_000663E8)->tex17C, (idx << 16) | 7);
+        w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
         ((WidgetB7C4 *)w)->SetStyleInt((idx << 16) | 0xE, 0x19, 3);
-        w->SetTexture(((G663E8_B7C4 *)D_000663E8)->tex180, (idx << 16) | 0xE);
+        w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
         if (arg1->img18 != 0) {
             delete arg1->img18;
         }

@@ -1698,8 +1698,8 @@ INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContextC1Ev);
 #endif
 
 #if FW_VERSION == 282
-void _ZN11PSJSContextC1Ev(s32 *arg0) {
-    *arg0 = 0;
+PSJSContext::PSJSContext() {
+    impl = 0;
 }
 #endif
 
@@ -1724,11 +1724,11 @@ INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContextC1ERKS_);
 #endif
 
 #if FW_VERSION == 282
-void _ZN11PSJSContextC1ERKS_(s32 **arg0, s32 **arg1) {
+PSJSContext::PSJSContext(PSJSContext const &other) {
     s32 *temp_a1;
 
-    temp_a1 = *arg1;
-    *arg0 = temp_a1;
+    temp_a1 = other.impl;
+    impl = temp_a1;
     if (temp_a1 != NULL) {
         *temp_a1 += 1;
     }
@@ -1746,11 +1746,11 @@ INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContextD1Ev);
 #endif
 
 #if FW_VERSION == 282
-void _ZN11PSJSContextD1Ev(s32 **arg0) {
+PSJSContext::~PSJSContext() {
     s32 *temp_s0;
     s32 temp_v0;
 
-    temp_s0 = *arg0;
+    temp_s0 = impl;
     if (temp_s0 != NULL) {
         temp_v0 = *temp_s0 - 1;
         *temp_s0 = temp_v0;

@@ -1118,7 +1118,7 @@ extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d);
 extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d) {
     s32 t1[4];
     s32 t2[4];
-    func_0008CE5C(t2, d, b[4], d + 4);
+    func_0008CE5C((vec4 *)t2, (const vec4 *)d, b[4], (const vec4 *)(d + 4));
     ((void(*)(s32 *,s32 *))func_0008CD8C)(t1, t2);
     func_000539F8(a, t1, 0);
 }

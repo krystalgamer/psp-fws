@@ -327,16 +327,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A09C);
 Class_00025008_2::~Class_00025008_2() {
     s32 temp_v1;
 
-    temp_v1 = ((PhotoObj *)this)->unk04;
+    temp_v1 = unk04;
     if (temp_v1 == 0) {
 
     } else {
-        operator delete[]((void *) (temp_v1));
+        operator delete[]((void *) temp_v1);
     }
-    if (((PhotoObj *)this)->unk08 == 0) {
+    if (unk08 == 0) {
 
     } else {
-        operator delete[]((void *) (((PhotoObj *)this)->unk08));
+        operator delete[]((void *) unk08);
     }
 }
 #endif

@@ -2253,6 +2253,38 @@ typedef struct VideoPageObj {
     s32 unk24;
     s32 unk28;
 } VideoPageObj;
+
+struct PageCtl {
+    virtual ~PageCtl();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    paf::View *view;
+    s32 w8;
+    void *page;
+    bool opened;
+    u8 p11[3];
+    s32 w14;
+    bool b18;
+    u8 p19[7];
+    s32 w20;
+    s32 unk24;
+    s32 unk28;
+};
+
+struct VideoCtrlB60Sub {
+    u32 f0;
+    u32 f4;
+};
+struct VideoCtrlB60 {
+    u8 pad0[0x20];
+    s32 f20;
+    paf::PhDispatcher *f24;
+    paf::PhDispatcher *f28;
+    u8 pad2C[0x88];
+    VideoCtrlB60Sub *fB4;
+};
 #endif
 
 #ifdef __cplusplus
@@ -3266,7 +3298,7 @@ extern u8 D_00045A70;
 extern s32 D_00045A74;
 extern s32 D_00045A78;
 #ifdef __cplusplus
-extern VideoPageObj *D_00045A80;
+extern PageCtl *D_00045A80;
 #else
 extern void *D_00045A80;
 #endif
@@ -3277,16 +3309,21 @@ extern s32 D_00045A90;
 extern s32 D_00045A94;
 extern s32 D_00045A98;
 extern s32 D_00045AA0;
+#ifdef __cplusplus
+extern PageCtl *D_00045AA4;
+extern PageCtl *D_00045AA8;
+extern PageCtl *D_00045AAC;
+extern PageCtl *D_00045AB0;
+extern PageCtl *D_00045AB4;
+extern PageCtl *D_00045AB8;
+#else
 extern s32 D_00045AA4;
 extern s32 D_00045AA8;
 extern s32 D_00045AAC;
-#ifdef __cplusplus
-extern VideoPageObj *D_00045AB0;
-#else
 extern void *D_00045AB0;
-#endif
 extern s32 D_00045AB4;
 extern s32 D_00045AB8;
+#endif
 extern s32 D_00045ABC;
 #ifdef __cplusplus
 extern VideoPageObj *D_00045B00;
@@ -3296,7 +3333,11 @@ extern void *D_00045B00;
 extern s32 D_00045B04;
 #endif
 extern s32 D_00045B40;
+#ifdef __cplusplus
+extern VideoCtrlB60 *D_00045B60;
+#else
 extern s32 D_00045B60;
+#endif
 extern void *D_00045B78;
 extern s8 D_00045B80;
 extern s32 D_00045B84;
@@ -5320,22 +5361,4 @@ struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj;
 #endif
 
 /* a view-page controller: lazily opens its page (view/page) and activates it */
-struct PageCtl {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    paf::View *view;
-    s32 w8;
-    void *page;
-    bool opened;
-    u8 p11[3];
-    s32 w14;
-    bool b18;
-    u8 p19[7];
-    s32 w20;
-};
-
 #endif

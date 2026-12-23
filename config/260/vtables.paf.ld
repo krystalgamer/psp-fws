@@ -40,3 +40,8 @@ func_0004AED4 = _ZN14Class_00171684C1Ev;
 _ZTVN3paf8PhButtonE = D_00199D28 - 8;
 func_000DA89C = _ZN3paf8PhButtonD1Ev;
 func_000DA8C4 = _ZN3paf8PhButtonD0Ev;
+
+_ZTVN3paf7PhMiconE = 0x001946C8;
+func_000E9100 = _ZN3paf7PhMiconC2EPNS_8PhWidgetEPNS_8PhAppearE;
+_ZTVN3paf7PhModelE = 0x00194A18;
+func_000EBBB8 = _ZN3paf7PhModelC2EPNS_8PhWidgetEPNS_8PhAppearE;

@@ -2803,7 +2803,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeapC1EPvj);
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002862C);
 
-void _ZN8PSJSHeapD1Ev(void) {
+PSJSHeap::~PSJSHeap() {
     s32 temp_v0;
 
     temp_v0 = D_001268D4 - 1;
@@ -2845,7 +2845,7 @@ void func_00027CB8(s32 arg0) {
 #endif
 
 #if FW_VERSION == 282
-void _ZN8PSJSHeapD1Ev(void) {
+PSJSHeap::~PSJSHeap() {
     s32 temp_v0;
 
     temp_v0 = D_001A4E34 - 1;
@@ -3934,8 +3934,8 @@ void func_0002CC34(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8psjsnameC1ERK11PSJSContextPKti);
 #else
-void _ZN8psjsnameC1ERK11PSJSContextPKti(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    func_0002CD9C(arg0, *arg1 + (0x64 + LAYOUT_282_P8), arg2, arg3);
+psjsname::psjsname(PSJSContext const &ctx, unsigned short const *s, int len) {
+    func_0002CD9C((s32) this, (s32) ctx.impl + (0x64 + LAYOUT_282_P8), (s32) s, len);
 }
 #endif
 

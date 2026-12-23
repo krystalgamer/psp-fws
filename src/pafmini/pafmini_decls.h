@@ -4146,7 +4146,12 @@ struct PafDequeOwner {
     PafDequeRef dq;
 };
 class vec4;
-class psjsvector;
+class psjsvector {
+public:
+    enum ELEMENT_TYPE {};
+    psjsvector(unsigned int, float *);
+    psjsvector(unsigned int, float *, ELEMENT_TYPE *);
+};
 class psjsstring_impl;
 class psjsstring;
 class psjsname;
@@ -4162,6 +4167,9 @@ class PSJSContext;
 class PSJSAPIEntry;
 class PSJSContext {
 public:
+    PSJSContext();
+    PSJSContext(PSJSContext const &);
+    ~PSJSContext();
     void operator=(PSJSContext const &);
     void *SetUserData(void*);
 #if FW_VERSION == 100
@@ -4197,6 +4205,9 @@ public:
 };
 class PSJSHeap {
 public:
+    PSJSHeap();
+    PSJSHeap(void *, unsigned int);
+    ~PSJSHeap();
     static void *private_malloc(unsigned int);
     static void private_free(void*);
 };
@@ -4591,6 +4602,7 @@ public:
 #else
 class PhClock {
 public:
+    PhClock(PhWidget *);
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
     void GetTime(datetime_t &);
@@ -4613,9 +4625,7 @@ class MusicResource;
 namespace paf {
 class PhMicon : public PhWidget {
 public:
-#if FW_VERSION == 100
     PhMicon(PhWidget *parent, PhAppear *appear);
-#endif
     void SetMovie(MiconRCPtr<MovieResource> const&);
     void GetMovie(MiconRCPtr<MovieResource>&) const;
     void SetMusic(MiconRCPtr<MusicResource> const&);
@@ -4643,6 +4653,7 @@ public:
 namespace paf {
 class PhModel {
 public:
+    PhModel(PhWidget *, PhAppear *);
     void WidgetType();
     void SetPatchDivide(int);
     void SetModel(void*, int);
@@ -6176,13 +6187,7 @@ s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
 s32 PAF_Resource_GetWidgetNodeByID(s32 arg0, s32 arg1, s32 *arg2);
 s32 PAF_Resource_SetLocale(s32, s32);
 void _ZN10PSJSObjectC2ERK11PSJSContext(void);
-void _ZN10psjsstringC1EPKt(void);
 void _ZN10psjsvector13element_shiftE(void);
-void _ZN10psjsvectorC1EjPf(void);
-void _ZN10psjsvectorC1EjPfPNS_12ELEMENT_TYPEE(void);
-void _ZN11PSJSContextC1ERKS_(void);
-void _ZN11PSJSContextC1Ev(void);
-void _ZN11PSJSContextD1Ev(void);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
@@ -6193,28 +6198,17 @@ void _ZN11PSJSContextD1Ev(void);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_000DAFE8D2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
-#if FW_VERSION != 100
-void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
-#endif
-void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
-void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-void _ZN8PSJSHeapC1EPvj(void);
-void _ZN8PSJSHeapC1Ev(void);
-void _ZN8PSJSHeapD1Ev(void);
 void _ZN8psjsname18null_psjs_char_strE(void);
-void _ZN8psjsnameC1ERK11PSJSContextPKti(void);
 void _ZN9PSJSErrorC2ERK11PSJSContext(void);
 #ifdef __cplusplus
 #endif
@@ -6275,7 +6269,11 @@ void func_00001C84(struct Unk_D_000E15A8 *, paf::PhWidget *);
 #endif
 s32 func_0000355C(s32, s32);
 M2C_UNK func_00003AEC(s32, s32);
-void func_00004EC0(s32, s32);
+#ifdef __cplusplus
+void func_00004EC0(paf::View *, s32);
+#else
+void func_00004EC0(void *, s32);
+#endif
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000050EC(s32, s32);
 #endif
@@ -6480,7 +6478,6 @@ s32 func_00010FF4(PSJSObject *arg0, s32 arg1);
 #else
 s32 func_00010FF4(s32 arg0, s32 arg1);
 #endif
-s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 void func_0003E8D0(void **p);
 struct Res_11418;
 #if FW_VERSION == 100
@@ -7522,13 +7519,8 @@ s32 func_000564E8(paf::PhWidget *arg0, s32 arg1);
 s32 func_000564E8(s32 arg0, s32 arg1);
 #endif
 s32 func_00056514(void);
-void func_00066DB4(char *self);
-void func_00066E10(char *self);
-void func_0007E574(char *self);
 s32 func_0003F754(s32);
 s32 func_0003F504(void *);
-void func_00056BD8(char *self);
-void func_00056C30(char *self);
 void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
@@ -9154,7 +9146,8 @@ char *func_000C0C74(const char *s, char c);
 s32 func_000C0C84(s32 arg0);
 s32 func_000C0CCC(u8 *arg0, s32 arg1);
 u32 func_000C0FDC(const char *s, const char *set);
-void func_000C1434(s32 arg0);
+struct S_DBEE8;
+void func_000C1434(struct S_DBEE8 *arg0);
 void func_000C20A4(s32 arg0);
 s16 func_000C20D8(s32 arg0, s16 arg1);
 s32 func_000C2764(void);
@@ -9950,7 +9943,11 @@ extern const float D_000D7EF4;
 float func_00051BF8(void *, float, float);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100 && defined(__cplusplus)
+void *func_0008CE5C(vec4 *, const vec4 *, float, const vec4 *);
+#else
 void *func_0008CE5C(void *, const void *, float, const void *);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000539F8(s32 *, s32 *, s32);
@@ -10528,7 +10525,8 @@ extern u8 D_00137F8A;
 extern s16 D_00137F8C;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-s16 func_000C2C1C(void *);
+struct S_DD6D0;
+s16 func_000C2C1C(struct S_DD6D0 *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_00137E1A;
@@ -10591,13 +10589,15 @@ extern u16 D_00134914;
 extern struct S5DB0 D_00134B04[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C6260(void *);
+struct S_E0D14;
+void func_000C6260(struct S_E0D14 *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00134A98[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-extern u8 *D_00135994;
+struct Buf_CCA28;
+extern struct Buf_CCA28 *D_00135994;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00137D6C;

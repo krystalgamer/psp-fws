@@ -6737,7 +6737,7 @@ void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00045AAC == 0) {
 
     } else {
-        ((void (*)(s32, s32, s32, s32))func_00011BDC)(D_00045AAC, arg0, arg1, arg2);
+        ((void (*)(void *, s32, s32, s32))func_00011BDC)(D_00045AAC, arg0, arg1, arg2);
     }
 }
 #endif

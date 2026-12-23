@@ -287,34 +287,35 @@ struct FmtWAlloc_34EA4 {
 };
 
 struct FmtWStr_34EA4 {
-    u16 *data;
+    wchar_t *data;
     s32 len;
-    FmtWStr_34EA4(const FmtWAlloc_34EA4 & = FmtWAlloc_34EA4()) : data((u16 *) &D_000E6034), len(0) {}
+    FmtWStr_34EA4(const FmtWAlloc_34EA4 & = FmtWAlloc_34EA4()) : data((wchar_t *) &D_000E6034), len(0) {}
     FmtWStr_34EA4(const FmtWStr_34EA4 &o) : data(o.data), len(o.len) {}
     ~FmtWStr_34EA4() {}
 };
 
-extern "C" FmtWStr_34EA4 _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
-    const u16 *fmt,
-    const u16 *a1, const u16 *a2, const u16 *a3,
-    const u16 *a4, const u16 *a5, const u16 *a6,
-    const u16 *a7, const u16 *a8, const u16 *a9)
+namespace paf {
+FmtWStr_34EA4 FormatString(
+    const wchar_t *fmt,
+    const wchar_t *a1, const wchar_t *a2, const wchar_t *a3,
+    const wchar_t *a4, const wchar_t *a5, const wchar_t *a6,
+    const wchar_t *a7, const wchar_t *a8, const wchar_t *a9)
 {
     FmtWStr_34EA4 out;
-    const u16 *args[9] = { a1, a2, a3, a4, a5, a6, a7, a8, a9 };
+    const wchar_t *args[9] = { a1, a2, a3, a4, a5, a6, a7, a8, a9 };
     for (;;) {
-        const u16 *p = sce_paf_private_wcschr(fmt, '%');
+        const u16 *p = sce_paf_private_wcschr((const u16 *)fmt, '%');
         if (p == 0) {
-            func_00034EA4((Ss_34EA4 *) &out, (u16 *) fmt, sce_paf_private_wcslen(fmt));
+            func_00034EA4((Ss_34EA4 *) &out, (u16 *) fmt, sce_paf_private_wcslen((const u16 *)fmt));
             return out;
         }
-        func_00034EA4((Ss_34EA4 *) &out, (u16 *) fmt, p - fmt);
+        func_00034EA4((Ss_34EA4 *) &out, (u16 *) fmt, p - (const u16 *)fmt);
         u16 ch = p[1];
         if (ch == '%') {
             func_00034F70((Ss_34EA4 *) &out, 1, '%');
         } else if (ch >= '1' && ch <= '9') {
-            const u16 *s = args[ch - '1'];
-            func_00034EA4((Ss_34EA4 *) &out, (u16 *) s, sce_paf_private_wcslen(s));
+            const wchar_t *s = args[ch - '1'];
+            func_00034EA4((Ss_34EA4 *) &out, (u16 *) s, sce_paf_private_wcslen((const u16 *)s));
         } else if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
             const u16 *(*cb)(u16) = (const u16 *(*)(u16)) D_000E1688;
             if (__builtin_expect(cb != 0, 0)) {
@@ -326,8 +327,9 @@ extern "C" FmtWStr_34EA4 _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
         } else {
             sce_paf_private_printf("unsupported format character - %c\n", ch);
         }
-        fmt = p + 2;
+        fmt = (const wchar_t *)(p + 2);
     }
+}
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_);
@@ -8685,22 +8687,19 @@ void scePaf_6DD28F44(void) {
     func_00074B60();
 }
 
-void func_0006158C(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_a2;
-
-    var_a2 = arg2;
-    if (var_a2 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x70)));
-        func_00074BEC(temp_v0, arg0);
-        var_a2 = temp_v0;
+static inline paf::PhAppear *mkApp_6158C(paf::PhMicon *m, paf::PhAppear *appear) {
+    if (appear == 0) {
+        s32 temp_v0 = (s32) operator new((unsigned int) 0x70);
+        func_00074BEC(temp_v0, m);
+        appear = (paf::PhAppear *) temp_v0;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(arg0, arg1, var_a2);
-    arg0->unk0 = &D_000D8990;
-    arg0->unk14 = 0x100;
+    return appear;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
+paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, mkApp_6158C(this, appear)) {
+    flags = 0x100;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007A33C);
 

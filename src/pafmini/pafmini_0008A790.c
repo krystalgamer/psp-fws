@@ -612,10 +612,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CDB4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_0008CE5C(void *out_, const void *a_, float t, const void *b_) {
-    vec4 *out = (vec4 *)out_;
-    const vec4 *a = (const vec4 *)a_;
-    const vec4 *b = (const vec4 *)b_;
+extern "C" void *func_0008CE5C(vec4 *out, const vec4 *a, float t, const vec4 *b) {
     bool neg = false;
     float c = a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w;
     if (c < 0.0f) {
