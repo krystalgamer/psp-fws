@@ -95,17 +95,18 @@ struct S460C {
     u8 pC[0x18];
     u32 f24;
     u32 f28;
+    void Method_460C(s32 a1, s32 a2);
 };
-extern "C" void func_0000460C(S460C *self, s32 a1, s32 a2) {
-    if (func_00004380((VideoStateObj *)(self)) == 2 && self->f8 != 0) {
+void S460C::Method_460C(s32 a1, s32 a2) {
+    if (func_00004380((VideoStateObj *)(this)) == 2 && this->f8 != 0) {
         u32 pos;
-        if ((*self->f8)->v124(self->f8, a1, &pos) == 0) {
-            if (pos < self->f24 || pos > self->f28) {
-                func_00005420((s32)self);
+        if ((*this->f8)->v124(this->f8, a1, &pos) == 0) {
+            if (pos < this->f24 || pos > this->f28) {
+                func_00005420((s32)this);
             }
         }
     }
-    func_00004720(self, a1, a2);
+    func_00004720(this, a1, a2);
 }
 #endif
 
@@ -2270,6 +2271,7 @@ struct Obj8238 {
     paf::View *view;
     u8 pad8[0x1C];
     s32 unk24;
+    void Method_8238();
 };
 
 extern "C" {
@@ -2277,7 +2279,7 @@ extern "C" {
     extern const u16 D_00061C94[];
 }
 
-extern "C" void func_00008238(Obj8238 *self) {
+void Obj8238::Method_8238() {
     Global8238 *g = (Global8238 *)D_000663E8;
     if (g != 0) {
         List8238 *list = g->list;
@@ -2289,13 +2291,13 @@ extern "C" void func_00008238(Obj8238 *self) {
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
             ((paf::DateTime *)&dt)->Format((wchar_t *)wbuf, 0x100, (const wchar_t *)D_00061C94);
             const u16 *title = (idx >= 0 && idx < list->count) ? list->GetAt(idx) : 0;
-            paf::SurfaceRCPtr<paf::Surface> tex = self->view->GetTexture("title_icon");
-            const u16 *msg = title ? title : (const u16 *)scePaf_BB3CBD19((s32)self->view, (s32)"msgshare_info_none", -1);
+            paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("title_icon");
+            const u16 *msg = title ? title : (const u16 *)scePaf_BB3CBD19((s32)this->view, (s32)"msgshare_info_none", -1);
             sceVshCommonGui_D4353F96(&tex, msg, wbuf);
         }
     }
-    if (self->unk24 != 0) {
-        func_0001CDA0((struct Obj1CDA0 *)self->unk24, -1);
+    if (this->unk24 != 0) {
+        func_0001CDA0((struct Obj1CDA0 *)this->unk24, -1);
     }
     func_000011CC();
 }
@@ -2453,18 +2455,19 @@ struct S8644 {
     u8 f18;
     u8 p19[7];
     s32 f20;
+    void Method_8644();
 };
-extern "C" void func_00008644(S8644 *self) {
-    self->f20 = 0;
-    if (!self->f10) {
-        self->vt->v8(self);
-        self->f10 = true;
-        self->vt->v20(self);
+void S8644::Method_8644() {
+    this->f20 = 0;
+    if (!this->f10) {
+        this->vt->v8(this);
+        this->f10 = true;
+        this->vt->v20(this);
     }
-    if (self->f18 != 0) {
-        if (func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
-            self->vt->v28(self);
-            self->vt->v18(self);
+    if (this->f18 != 0) {
+        if (func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
+            this->vt->v28(this);
+            this->vt->v18(this);
         }
     }
 }
@@ -2692,61 +2695,62 @@ struct Obj8898 {
     u8 b32;
     u8 pad33;
     s32 m34;
+    void Method_8898();
 };
 
 typedef void (*PhCb8898)(paf::PhWidget *, paf::PhEvent *, void *);
 
-extern "C" void func_00008898(Obj8898 *self) {
+void Obj8898::Method_8898() {
     BtnTbl8898 tbl = D_00061F5C;
-    self->m14->SetCallBack(0x10001, (PhCb8898)func_00008F8C, self);
-    self->m14->SetCallBack(0x10002, (PhCb8898)func_00009100, self);
-    TbWid8898 *tb = (TbWid8898 *)new Toolbar8898(self->m14, 0);
-    self->m24 = tb;
+    this->m14->SetCallBack(0x10001, (PhCb8898)func_00008F8C, this);
+    this->m14->SetCallBack(0x10002, (PhCb8898)func_00009100, this);
+    TbWid8898 *tb = (TbWid8898 *)new Toolbar8898(this->m14, 0);
+    this->m24 = tb;
     if (tb != NULL) {
         func_00010C94(tb);
-        ((VStr *)((u8 *)self->m24 + 4))->Assign("videoToolbar");
-        self->m24->SetCallBack(0x80001, (PhCb8898)func_00008CD8, self);
-        self->m24->SetCallBack(0x80002, (PhCb8898)func_00009184, self);
-        self->m24->SetCallBack(0x80003, (PhCb8898)func_00009228, self);
+        ((VStr *)((u8 *)this->m24 + 4))->Assign("videoToolbar");
+        this->m24->SetCallBack(0x80001, (PhCb8898)func_00008CD8, this);
+        this->m24->SetCallBack(0x80002, (PhCb8898)func_00009184, this);
+        this->m24->SetCallBack(0x80003, (PhCb8898)func_00009228, this);
         for (s32 i = 0; i < 14; i++) {
             const char *texName = tbl.d[i].tex;
-            paf::View *v = self->view4;
+            paf::View *v = this->view4;
             if (v != NULL) {
                 if (texName != NULL) {
                     char buf[0x20];
                     sce_paf_private_sprintf(buf, "%s_shadow", texName);
                     {
                         paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture(buf);
-                        self->m24->SetTex(t, i + 0x1000001);
+                        this->m24->SetTex(t, i + 0x1000001);
                     }
                     sce_paf_private_sprintf(buf, "%s_focus", texName);
                     {
                         paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture(buf);
-                        self->m24->SetTex(t, i + 0x2000001);
+                        this->m24->SetTex(t, i + 0x2000001);
                     }
                 } else {
                     texName = "button";
                 }
                 {
                     paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture(texName);
-                    self->m24->SetTex(t, i + 1);
+                    this->m24->SetTex(t, i + 1);
                 }
             }
-            if (self->view4 != NULL) {
-                WStr8898 ws((const u16 *)scePaf_BB3CBD19((s32)self->view4, (M2C_UNK *)tbl.d[i].label, -1));
-                self->m24->SetText(ws, i + 1);
+            if (this->view4 != NULL) {
+                WStr8898 ws((const u16 *)scePaf_BB3CBD19((s32)this->view4, (M2C_UNK *)tbl.d[i].label, -1));
+                this->m24->SetText(ws, i + 1);
             }
         }
-        func_00010CF8(self->m24);
-        TbWid8898 *w = self->m24;
+        func_00010CF8(this->m24);
+        TbWid8898 *w = this->m24;
         w->SetPos_ontimer(vec4(D_000620EC, D_000620F0, 0.0f, D_000620F4), (paf::PhWidget *)0);
         w->KillTimerCB(0x1000001);
     }
-    self->b30 = 0;
-    self->b31 = 0;
-    self->b32 = 0;
-    self->m34 = 0;
-    self->m28 = ((s32 (*)(void))func_00019E2C)();
+    this->b30 = 0;
+    this->b31 = 0;
+    this->b32 = 0;
+    this->m34 = 0;
+    this->m28 = ((s32 (*)(void))func_00019E2C)();
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008898);
@@ -3218,13 +3222,14 @@ struct Queue95DC {
     bool flag20;
     u8 pad21[0x1B];
     s32 sema3C;
+    s32 Method_95DC(Msg95DC msg);
 };
 
-extern "C" s32 func_000095DC(Queue95DC *self, Msg95DC msg) {
-    SemaLock95DC lock(&self->sema3C);
-    s32 id = self->seq++;
-    self->msg = msg;
-    self->flag20 = true;
+s32 Queue95DC::Method_95DC(Msg95DC msg) {
+    SemaLock95DC lock(&this->sema3C);
+    s32 id = this->seq++;
+    this->msg = msg;
+    this->flag20 = true;
     return id;
 }
 #else
@@ -3588,6 +3593,7 @@ struct SelfAD88 {
     u8 f5B;
     u8 pad5C[0x100];
     SurfPtrAD88 tex[15];
+    void Method_AD88();
 };
 
 struct EvB9D4;
@@ -3608,43 +3614,43 @@ void scePaf_98A6C193(paf::PhWidget *, const SurfPtrAD88 &, const SurfPtrAD88 &, 
 #define WIDGET_CAST_AD88(expr) \
     ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(paf::PhXmList::WidgetType()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
 
-extern "C" void func_0000AD88(SelfAD88 *self) {
-    self->tex[0] = self->view->GetTexture("tex_unknown");
-    self->tex[1] = self->view->GetTexture("tex_unknown_shadow");
-    self->tex[2] = self->view->GetTexture("tex_unknown_focus");
-    self->tex[3] = self->view->GetTexture("tex_broken");
-    self->tex[4] = self->view->GetTexture("tex_broken_shadow");
-    self->tex[5] = self->view->GetTexture("tex_broken_focus");
-    self->tex[6] = self->view->GetTexture("tex_playing");
-    self->tex[7] = self->view->GetTexture("tex_playing_shadow");
-    self->tex[8] = self->view->GetTexture("tex_focus");
-    self->tex[9] = self->view->GetTexture("tex_shadow");
-    self->tex[10] = self->view->GetTexture("tex_loading");
-    self->tex[11] = self->view->GetTexture("tex_loading_shadow");
-    self->tex[12] = self->view->GetTexture("tex_focus_line");
-    self->tex[13] = self->view->GetTexture("tex_focus_line_shadow");
-    self->tex[14] = self->view->GetTexture("tex_default_thumb");
+void SelfAD88::Method_AD88() {
+    this->tex[0] = this->view->GetTexture("tex_unknown");
+    this->tex[1] = this->view->GetTexture("tex_unknown_shadow");
+    this->tex[2] = this->view->GetTexture("tex_unknown_focus");
+    this->tex[3] = this->view->GetTexture("tex_broken");
+    this->tex[4] = this->view->GetTexture("tex_broken_shadow");
+    this->tex[5] = this->view->GetTexture("tex_broken_focus");
+    this->tex[6] = this->view->GetTexture("tex_playing");
+    this->tex[7] = this->view->GetTexture("tex_playing_shadow");
+    this->tex[8] = this->view->GetTexture("tex_focus");
+    this->tex[9] = this->view->GetTexture("tex_shadow");
+    this->tex[10] = this->view->GetTexture("tex_loading");
+    this->tex[11] = this->view->GetTexture("tex_loading_shadow");
+    this->tex[12] = this->view->GetTexture("tex_focus_line");
+    this->tex[13] = this->view->GetTexture("tex_focus_line_shadow");
+    this->tex[14] = this->view->GetTexture("tex_default_thumb");
 
-    if (self->f14 != NULL) {
-        self->f28 = WIDGET_CAST_AD88(self->f14->FindChild("msvideo_list", 0));
-        if (self->f28 != NULL) {
-            ((paf::PhXmList *)(self->f28))->SetItemType(6, 0xFFFF);
-            ((paf::PhHandler *)self->f28)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
+    if (this->f14 != NULL) {
+        this->f28 = WIDGET_CAST_AD88(this->f14->FindChild("msvideo_list", 0));
+        if (this->f28 != NULL) {
+            ((paf::PhXmList *)(this->f28))->SetItemType(6, 0xFFFF);
+            ((paf::PhHandler *)this->f28)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
             vec4 pos(D_0006258C, D_00062590, 0.0f, D_00062594);
             vec4 col(D_00062598, D_00062598, D_00062598, D_00062598);
-            scePaf_98A6C193(self->f28, self->tex[6], self->tex[7], pos, col, 0x3C, 0x1E);
+            scePaf_98A6C193(this->f28, this->tex[6], this->tex[7], pos, col, 0x3C, 0x1E);
         }
-        ((paf::PhHandler *)self->f14)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
+        ((paf::PhHandler *)this->f14)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
     }
 
     s32 p = (s32)::operator new(0x20);
-    func_0001D9C0(p, self->view);
-    self->f24 = p;
+    func_0001D9C0(p, this->view);
+    this->f24 = p;
     if (p != 0) {
-        func_00018A14((VideoStateObj *)((void *)p), (s32)self);
-        func_00018AAC(self->f24);
+        func_00018A14((VideoStateObj *)((void *)p), (s32)this);
+        func_00018AAC(this->f24);
     }
-    self->f5B = 0;
+    this->f5B = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AD88);
@@ -5156,42 +5162,43 @@ struct ObjAE30 {
     u8 m5B;
     u8 pad5C[0x198 - 0x5C];
     s32 m198;
+    void Method_AE30(u8 flag);
 };
 struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
 
-extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
-    if (self->m50 != 0) {
+void ObjAE30::Method_AE30(u8 flag) {
+    if (this->m50 != 0) {
         if (flag) {
-            func_0000D3AC((Obj0D3AC *)self->m50, 1);
+            func_0000D3AC((Obj0D3AC *)this->m50, 1);
         } else {
-            self->m50->Close();
+            this->m50->Close();
         }
-        func_0000D344((struct Unk_D_000663E8 *) self->m50, 0);
+        func_0000D344((struct Unk_D_000663E8 *) this->m50, 0);
     }
-    if (self->m54 != 0) {
-        func_0001CE70((s32)self->m54);
-        self->m54->Close();
+    if (this->m54 != 0) {
+        func_0001CE70((s32)this->m54);
+        this->m54->Close();
     }
-    if (self->m198 >= 0) {
-        paf::PhAppear::ShadowRender()->SetStyle(6, self->m198);
-        self->m198 = -1;
+    if (this->m198 >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, this->m198);
+        this->m198 = -1;
     }
-    func_00001B80(self->m34 ^ 1, flag ? 2 : 1);
-    func_0000BB50((ObjBB50 *)self, flag);
-    if (self->m20 != 0) {
-        func_000056F8(self->m20);
+    func_00001B80(this->m34 ^ 1, flag ? 2 : 1);
+    func_0000BB50((ObjBB50 *)this, flag);
+    if (this->m20 != 0) {
+        func_000056F8(this->m20);
         if (flag) {
-            func_0000331C((MsvPlayerCtrl *)self->m20);
-            func_00003238(self->m20);
+            func_0000331C((MsvPlayerCtrl *)this->m20);
+            func_00003238(this->m20);
         }
     }
-    self->m59 = 0;
-    ((FwAE30 *)paf::Framework::Instance())->m8C = self->m5A;
-    if (self->m5B) {
+    this->m59 = 0;
+    ((FwAE30 *)paf::Framework::Instance())->m8C = this->m5A;
+    if (this->m5B) {
         func_00002188(2);
-        self->m5B = 0;
+        this->m5B = 0;
     }
 }
 #else
@@ -5213,17 +5220,18 @@ struct S_B0AC {
     s32 w2C;
     s32 w30;
     u8 b34;
+    void Method_B0AC();
 };
 extern char D_00062484[];
 extern "C" void func_00018D88(void *, s32);
-extern "C" void func_0000B0AC(S_B0AC *self) {
-    if (self->list28 == 0) {
+void S_B0AC::Method_B0AC() {
+    if (this->list28 == 0) {
         return;
     }
-    s32 idx = self->list28->GetFocus();
-    if (idx == self->w30) {
-        self->list28->AnimIconStop(idx);
-        if (self->b34 != 0) {
+    s32 idx = this->list28->GetFocus();
+    if (idx == this->w30) {
+        this->list28->AnimIconStop(idx);
+        if (this->b34 != 0) {
             paf::View *v = paf::View::Find(D_00062484);
             if (v != 0) {
                 void **iface = (void **) v->GetInterface(1);
@@ -5232,11 +5240,11 @@ extern "C" void func_0000B0AC(S_B0AC *self) {
                 }
             }
         }
-        self->w30 = -1;
+        this->w30 = -1;
     }
-    self->list28->DeleteItem_timer(idx);
-    if (self->p24 != 0) {
-        func_00018D88(self->p24, idx);
+    this->list28->DeleteItem_timer(idx);
+    if (this->p24 != 0) {
+        func_00018D88(this->p24, idx);
     }
 }
 #else
@@ -5466,16 +5474,17 @@ struct PhXmList_B3E0 {
 struct S_B3E0 {
     u8 pad0[0x28];
     paf::PhXmList *list28;
+    void Method_B3E0(float f);
 };
-extern "C" void func_0000B3E0(S_B3E0 *self, float f) {
-    if (self->list28 == 0) {
+void S_B3E0::Method_B3E0(float f) {
+    if (this->list28 == 0) {
         return;
     }
-    self->list28->SetOtherItemAlpha(0.0f, f, 0.0f);
-    self->list28->SetLabelAlpha(0.0f, f, 0.0f);
-    s32 idx = self->list28->GetFocus();
+    this->list28->SetOtherItemAlpha(0.0f, f, 0.0f);
+    this->list28->SetLabelAlpha(0.0f, f, 0.0f);
+    s32 idx = this->list28->GetFocus();
     Vec4_B3E0 v(-97.0f, 83.0f, 0.0f, 1.0f);
-    self->list28->IconMove(idx, *(const vec4 *)&v, f, v.z, true);
+    this->list28->IconMove(idx, *(const vec4 *)&v, f, v.z, true);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3E0);
@@ -6249,6 +6258,7 @@ struct PageItemEFE4 {
         if (!unk10) return 0;
         return unk14 ? unk14[0x1FE] : unk10;
     }
+    PageItemEFE4 * Method_EFE4();
 };
 struct VecIterEFE4 {
     PageItemEFE4 **p;
@@ -6296,13 +6306,13 @@ extern "C" s32 func_0000EF10(PageItemEFE4 *obj) {
     return (s32) found;
 }
 
-extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *self) {
-    s32 layer = self->layer;
+PageItemEFE4 *PageItemEFE4::Method_EFE4() {
+    s32 layer = this->layer;
     VecIterEFE4 it;
     PageItemEFE4 *found = 0;
     while (layer >= 0 && found == 0) {
         for (it = ((MgrEFE4 *) D_000663F0)->layers[layer].begin(); it != ((MgrEFE4 *) D_000663F0)->layers[layer].end(); it++) {
-            if (*it != 0 && *it != self && (*it)->IsVisible()) {
+            if (*it != 0 && *it != this && (*it)->IsVisible()) {
                 found = *it;
                 break;
             }
@@ -6323,6 +6333,7 @@ struct PageItemF0A4 {
     u8 unk18;
     u8 pad19[3];
     s32 layer;
+    void Method_F0A4(u8 flag);
 };
 struct VecIterF0A4 {
     PageItemF0A4 **p;
@@ -6347,24 +6358,24 @@ struct LayerVecF0A4 {
     }
 };
 
-extern "C" void func_0000F0A4(PageItemF0A4 *self, u8 flag) {
-    if (self->unk18 == flag) return;
-    self->unk18 = flag;
-    if (self->unkC == 0) return;
+void PageItemF0A4::Method_F0A4(u8 flag) {
+    if (this->unk18 == flag) return;
+    this->unk18 = flag;
+    if (this->unkC == 0) return;
     if (D_000663F0 == 0) return;
-    s32 layer = self->layer;
+    s32 layer = this->layer;
     if (layer < 0 || layer >= D_000663F4) return;
     VecIterF0A4 it;
     s32 src, dst;
     if (flag) { src = 0; dst = layer + 1; }
     else { src = layer + 1; dst = 0; }
     for (it = ((LayerVecF0A4 *) D_000663F0)[src].begin(); it != ((LayerVecF0A4 *) D_000663F0)[src].end(); it++) {
-        if (*it == self) {
+        if (*it == this) {
             ((LayerVecF0A4 *) D_000663F0)[src].erase(it);
             break;
         }
     }
-    s32 val = (s32) self;
+    s32 val = (s32) this;
     ((PArr_0000F20C *) &((LayerVecF0A4 *) D_000663F0)[dst])->PushBack(val);
 }
 #else
@@ -6612,6 +6623,7 @@ struct SelfF630 {
     bool b36;
     bool b37;
     bool b38;
+    void Method_F630();
 };
 struct EvF82C;
 struct EvF9D4;
@@ -6632,15 +6644,15 @@ void func_0000D2A4(void);
 extern const char kVideoPlaneDegrade_F630[] = "video_plane_degrade";
 extern const char kVideoPlane_F630[] = "videoPlane";
 
-extern "C" void func_0000F630(SelfF630 *self) {
-    self->b34 = false;
-    self->b35 = false;
-    self->b36 = false;
-    self->b37 = false;
-    self->b38 = false;
+void SelfF630::Method_F630() {
+    this->b34 = false;
+    this->b35 = false;
+    this->b36 = false;
+    this->b37 = false;
+    this->b38 = false;
     WidgetF630 *plane = (WidgetF630 *)operator new(0x350);
-    func_0000D518((WidgetD448 *)plane, self->root14, 0);
-    self->plane24 = plane;
+    func_0000D518((WidgetD448 *)plane, this->root14, 0);
+    this->plane24 = plane;
     if (__builtin_expect(plane != 0, 0)) {
         ((VStr *)((u8 *)plane + 4))->Assign(kVideoPlane_F630);
         vec4 sz;
@@ -6648,50 +6660,50 @@ extern "C" void func_0000F630(SelfF630 *self) {
         sz.y = D_0006272C;
         sz.z = 0.0f;
         sz.w = D_00062730;
-        WidgetF630 *p = self->plane24;
+        WidgetF630 *p = this->plane24;
         p->SetSize(sz);
         p->KillTimerCB(0x1000004);
-        self->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F82C, self);
-        self->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F9D4, self);
-        self->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000FB04, self);
-        self->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D200, self);
-        self->plane24->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D2A4, self);
+        this->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F82C, this);
+        this->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F9D4, this);
+        this->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000FB04, this);
+        this->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D200, this);
+        this->plane24->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D2A4, this);
         {
             RCPtrF630 nullRc((SurfObjF630 *)0);
-            self->plane24->SetTex(nullRc, 1);
+            this->plane24->SetTex(nullRc, 1);
         }
-        paf::PhScene *scene = (self->root14 != 0 && self->root14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *)self->root14 : 0;
+        paf::PhScene *scene = (this->root14 != 0 && this->root14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *)this->root14 : 0;
         if (scene != 0) {
             void *cam = scene->GetCamera(0);
             RCPtrF630 camSurf((s32 *)((u8 *)cam + 0x454));
             if (camSurf.ok()) {
                 paf::Surface *s = (paf::Surface *)operator new(0x78);
-                ::new (s) paf::Surface(self->view04->pool1B4, camSurf.p->w18, camSurf.p->h1C, (ImageMode)camSurf.p->mode08, (ImageOrder)camSurf.p->order20, true, 1);
+                ::new (s) paf::Surface(this->view04->pool1B4, camSurf.p->w18, camSurf.p->h1C, (ImageMode)camSurf.p->mode08, (ImageOrder)camSurf.p->order20, true, 1);
                 RCPtrF630 rc((SurfObjF630 *)s);
-                self->plane24->SetTex(rc, 2);
+                this->plane24->SetTex(rc, 2);
             }
         }
     }
     void *obj2C = operator new(0x350);
-    func_0002031C((s32)obj2C, (s32)self->root14, 0);
-    self->obj2C = obj2C;
+    func_0002031C((s32)obj2C, (s32)this->root14, 0);
+    this->obj2C = obj2C;
     if (obj2C != 0) {
-        *(s32 *)((u8 *)obj2C + 0x344) = self->f20;
+        *(s32 *)((u8 *)obj2C + 0x344) = this->f20;
     }
-    paf::PhWidget *deg = self->root14->FindChild(kVideoPlaneDegrade_F630, 0);
-    self->degrade28 = deg;
+    paf::PhWidget *deg = this->root14->FindChild(kVideoPlaneDegrade_F630, 0);
+    this->degrade28 = deg;
     if (__builtin_expect(deg != 0, 0)) {
         (*(paf::PhWidget **)((u8 *)deg + 0x1CC))->ReorderChildren(deg, 0, 0x20);
-        paf::PhWidget *d = self->degrade28;
+        paf::PhWidget *d = this->degrade28;
         *((u8 *)d + 0x1FE) = 0;
         *((u8 *)d + 0x1FF) = 0;
         d->UpdateCameras();
     }
-    func_0000D3AC((Obj0D3AC *)self, 0);
-    if (self->f20 != 0) {
-        self->obj30 = func_00019DB8((s32)self->root14, self->f20);
+    func_0000D3AC((Obj0D3AC *)this, 0);
+    if (this->f20 != 0) {
+        this->obj30 = func_00019DB8((s32)this->root14, this->f20);
     } else {
-        self->obj30 = 0;
+        this->obj30 = 0;
     }
 }
 #else
@@ -7029,10 +7041,11 @@ extern const float D_00046F9C[3];
 struct Obj0D3AC {
     u8 p0[0x24];
     void **h;
+    void Method_D3AC(u8 b);
 };
 
-extern "C" void func_0000D3AC(Obj0D3AC *self, u8 b) {
-    void **h = self->h;
+void Obj0D3AC::Method_D3AC(u8 b) {
+    void **h = this->h;
     if (h != 0) {
         float f;
         if (b) {
@@ -7042,7 +7055,7 @@ extern "C" void func_0000D3AC(Obj0D3AC *self, u8 b) {
         }
         ((void (*)(void **, s32, float))(*(void ***)h)[0x54 / 4])(h, 1, f);
         ((paf::PhHandler *)h)->paf::PhHandler::KillTimerCB(0x01000003);
-        ((u8 *)self->h)[0x33C] = 1;
+        ((u8 *)this->h)[0x33C] = 1;
     }
 }
 
@@ -7097,52 +7110,54 @@ struct WidgetD448 : public paf::PhWidget {
     s32 unk338;
     bool unk33C;
     s32 unk340;
+    void Method_D448(paf::PhWidget *parent, paf::PhAppear *appear);
+    void Method_D518(paf::PhWidget *parent, paf::PhAppear *appear);
 };
-extern "C" void func_0000D448(WidgetD448 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+void WidgetD448::Method_D448(paf::PhWidget *parent, paf::PhAppear *appear) {
     if (appear == 0) {
         AppearD448 *a = (AppearD448 *)::operator new(0x4E0);
-        func_0001AEA4(a, self);
+        func_0001AEA4(a, this);
         appear = (paf::PhAppear *)a;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(self, parent, appear);
-    *(void ***)self = (void **)&D_00047050;
-    self->unk330 = 0.0f;
-    self->unk334 = 0;
-    self->unk338 = 0;
-    self->unk33C = 0;
-    self->unk340 = 1;
-    self->flags |= 0x590;
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(this, parent, appear);
+    *(void ***)this = (void **)&D_00047050;
+    this->unk330 = 0.0f;
+    this->unk334 = 0;
+    this->unk338 = 0;
+    this->unk33C = 0;
+    this->unk340 = 1;
+    this->flags |= 0x590;
     vec4 c;
     c.x = 1.0f;
     c.y = 1.0f;
     c.z = 1.0f;
     c.w = 1.0f;
-    self->SetColor(c);
+    this->SetColor(c);
 }
 #endif
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" void func_0000D518(WidgetD448 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+void WidgetD448::Method_D518(paf::PhWidget *parent, paf::PhAppear *appear) {
     if (appear == 0) {
         AppearD448 *a = (AppearD448 *)::operator new(0x4E0);
-        func_0001AEA4(a, self);
+        func_0001AEA4(a, this);
         appear = (paf::PhAppear *)a;
     }
-    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(self, parent, appear);
-    *(void ***)self = (void **)&D_00047050;
-    self->unk330 = 0.0f;
-    self->unk334 = 0;
-    self->unk338 = 0;
-    self->unk33C = 0;
-    self->unk340 = 1;
-    self->flags |= 0x590;
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(this, parent, appear);
+    *(void ***)this = (void **)&D_00047050;
+    this->unk330 = 0.0f;
+    this->unk334 = 0;
+    this->unk338 = 0;
+    this->unk33C = 0;
+    this->unk340 = 1;
+    this->flags |= 0x590;
     vec4 c;
     c.x = 1.0f;
     c.y = 1.0f;
     c.z = 1.0f;
     c.w = 1.0f;
-    self->SetColor(c);
+    this->SetColor(c);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D518);
@@ -7156,11 +7171,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E6E8);
 #if FW_VERSION == 100
 extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
 
-extern "C" void func_0000D5E8(Class_00047050 *self) {
-    *(s32 *)self = (s32)&D_00047050;
-    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x0100000A);
-    func_phw_d2(self);
+void Class_00047050::Method_D5E8() {
+    *(s32 *)this = (s32)&D_00047050;
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    func_phw_d2(this);
 }
 #endif
 
@@ -7632,11 +7647,12 @@ struct Obj_10964 {
     u8 pad[0x410];
     Item_10964 *items[0x12];
     float f458;
+    s32 Method_10964(u32 idx);
 };
 
 static inline bool le_10964(s32 a, s32 b) { return a <= b; }
 
-extern "C" s32 func_00010964(Obj_10964 *self, u32 idx) {
+s32 Obj_10964::Method_10964(u32 idx) {
     if (idx >= 3) {
         return -1;
     }
@@ -7645,14 +7661,14 @@ extern "C" s32 func_00010964(Obj_10964 *self, u32 idx) {
     s32 res = -1;
     while (le_10964(lo, hi)) {
         s32 mid = lo + ((hi - lo) >> 1);
-        float target = self->f458;
+        float target = this->f458;
         s32 next = mid + 1;
-        if (self->items[mid]->getX() < target) {
+        if (this->items[mid]->getX() < target) {
             if (mid == D_00062788[idx].hi) {
                 res = mid;
                 break;
             }
-            if (target <= self->items[next]->getX()) {
+            if (target <= this->items[next]->getX()) {
                 res = mid;
                 break;
             }
@@ -7692,63 +7708,64 @@ struct Panel10A30 : public paf::PhHandler {
     s32 m454;
     float m458;
     s32 m45C;
+    s32 Method_10A30(Ev10A30 *ev);
 };
 static inline vec4 mkvec4_10A30(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
 
-extern "C" s32 func_00010A30(Panel10A30 *self, Ev10A30 *ev) {
-    self->HandleKeycodeEvent((paf::PhEvent *)ev);
-    if (self->m1FE && ev->m4 == 0x11) {
+s32 Panel10A30::Method_10A30(Ev10A30 *ev) {
+    this->HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (this->m1FE && ev->m4 == 0x11) {
         switch ((u32)ev->b8) {
         case 1: {
-            s32 cur = self->m44C;
-            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
-            s32 row = self->m45C - 1;
+            s32 cur = this->m44C;
+            if ((cur == 5 || cur == 6) && this->m410[cur]->m340 != 0) return 1;
+            s32 row = this->m45C - 1;
             if (row < 0) row = 2;
-            s32 idx = func_00010964((Obj_10964 *)self, row);
+            s32 idx = ((Obj_10964 *)this)->Method_10964(row);
             if (idx >= 0) {
-                self->m44C = idx;
-                self->m45C = row;
+                this->m44C = idx;
+                this->m45C = row;
             }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            ((void (*)(void *, s32, s32))(*(void ***)this->m410[this->m44C])[0xB8 / 4])(this->m410[this->m44C], 0, 0);
             break;
         }
         case 2: {
-            s32 cur = self->m44C;
-            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
-            s32 row = self->m45C + 1;
+            s32 cur = this->m44C;
+            if ((cur == 5 || cur == 6) && this->m410[cur]->m340 != 0) return 1;
+            s32 row = this->m45C + 1;
             if (row >= 3) row = 0;
-            s32 idx = func_00010964((Obj_10964 *)self, row);
+            s32 idx = ((Obj_10964 *)this)->Method_10964(row);
             if (idx >= 0) {
-                self->m44C = idx;
-                self->m45C = row;
+                this->m44C = idx;
+                this->m45C = row;
             }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            ((void (*)(void *, s32, s32))(*(void ***)this->m410[this->m44C])[0xB8 / 4])(this->m410[this->m44C], 0, 0);
             break;
         }
         case 4: {
-            s32 cur = self->m44C;
-            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
-            s32 next = self->m338[cur].right;
+            s32 cur = this->m44C;
+            if ((cur == 5 || cur == 6) && this->m410[cur]->m340 != 0) return 1;
+            s32 next = this->m338[cur].right;
             if (next >= 0) {
-                self->m44C = next;
-                vec4 pos = self->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
-                self->m458 = pos.x;
+                this->m44C = next;
+                vec4 pos = this->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
+                this->m458 = pos.x;
             }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            ((void (*)(void *, s32, s32))(*(void ***)this->m410[this->m44C])[0xB8 / 4])(this->m410[this->m44C], 0, 0);
             break;
         }
         case 3: {
-            s32 cur = self->m44C;
-            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
-            s32 next = self->m338[cur].left;
+            s32 cur = this->m44C;
+            if ((cur == 5 || cur == 6) && this->m410[cur]->m340 != 0) return 1;
+            s32 next = this->m338[cur].left;
             if (next >= 0) {
-                self->m44C = next;
-                vec4 pos = self->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
-                self->m458 = pos.x;
+                this->m44C = next;
+                vec4 pos = this->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
+                this->m458 = pos.x;
             }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            ((void (*)(void *, s32, s32))(*(void ***)this->m410[this->m44C])[0xB8 / 4])(this->m410[this->m44C], 0, 0);
             break;
         }
         }
@@ -7920,11 +7937,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011254);
 struct Obj_11324 : public paf::PhWidget {
     u8 pad[0x410 - sizeof(paf::PhWidget)];
     paf::PhWidget *widgets[14];
+    s32 Method_11324(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx);
 };
 
-extern "C" s32 func_00011324(Obj_11324 *self, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
+s32 Obj_11324::Method_11324(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
     if (idx <= 0) {
-        self->PhWidget::SetTexture(tex, idx);
+        this->PhWidget::SetTexture(tex, idx);
         return 0;
     }
     s32 i = (idx & 0xFFFF) - 1;
@@ -7933,7 +7951,7 @@ extern "C" s32 func_00011324(Obj_11324 *self, const paf::SurfaceRCPtr<paf::Surfa
             return -1;
         }
     }
-    paf::PhWidget *w = self->widgets[i];
+    paf::PhWidget *w = this->widgets[i];
     if (w == 0) {
         return -1;
     }
@@ -7966,19 +7984,20 @@ struct Item_113E0 {
 struct Obj_113E0 {
     u8 pad[0x410];
     Item_113E0 *items[0xE];
+    s32 Method_113E0(const VWStr &str, s32 flags);
 };
 
 static inline Item_113E0 *cast_113E0(Item_113E0 *it, Item_113E0 *&slot) {
     return it->IsType(D_000495D4) ? slot : 0;
 }
 
-extern "C" s32 func_000113E0(Obj_113E0 *self, const VWStr &str, s32 flags) {
+s32 Obj_113E0::Method_113E0(const VWStr &str, s32 flags) {
     u32 idx = (flags & 0xFFFF) - 1;
     if (idx < 0xE) {
-        Item_113E0 *it = self->items[idx];
+        Item_113E0 *it = this->items[idx];
         if (it != 0) {
             if ((flags >> 16) & 1) {
-                Item_113E0 *p = cast_113E0(it, self->items[idx]);
+                Item_113E0 *p = cast_113E0(it, this->items[idx]);
                 if (__builtin_expect(p != 0, 0)) {
                     p->f348 = str;
                     if ((flags >> 20) & 1) {

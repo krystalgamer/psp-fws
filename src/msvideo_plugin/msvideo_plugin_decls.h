@@ -237,6 +237,7 @@ public:
 class Class_00047050 : public paf::PhWidget {
 public:
     virtual ~Class_00047050();
+    void Method_D5E8();
 };
 #endif
 
