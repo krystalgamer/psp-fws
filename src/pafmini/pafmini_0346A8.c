@@ -1997,20 +1997,21 @@ struct Obj_3E294 {
     u8 vtx0[0x100];
     u8 vtx1[0x100];
     u8 vtx2[0x100];
+
+    s32 Method(void *arg1, void *arg2);
 };
 
 struct W_3E294 { s32 Method(void *arg1, void *arg2); };
-s32 W_3E294::Method(void *arg1, void *arg2) {
-    Obj_3E294 *self = (Obj_3E294 *) this;
-    if (self->visible == 0) {
+s32 Obj_3E294::Method(void *arg1, void *arg2) {
+    if (this->visible == 0) {
         return 1;
     }
-    vec4 col = func_000A4B28(arg2, &self->col);
-    col.w = col.w * self->alpha;
+    vec4 col = func_000A4B28(arg2, &this->col);
+    col.w = col.w * this->alpha;
     if (col.w < 0.03f) {
         return 1;
     }
-    u16 mode = self->tex->mode;
+    u16 mode = this->tex->mode;
     if (mode == 3 || mode == 9) {
         func_000A4D30(&col, col.w);
     }
@@ -2019,12 +2020,12 @@ s32 W_3E294::Method(void *arg1, void *arg2) {
     rgba |= (s32) (col.z * 255.0f) << 16;
     rgba |= (s32) (col.w * 255.0f) << 24;
     func_000F6390(rgba);
-    ((W_556C4 *)self->tex)->Method(self->f64, self->f50);
+    ((W_556C4 *)this->tex)->Method(this->f64, this->f50);
     sceGumPushMatrix();
-    self->v2C(arg1);
-    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx0);
-    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx1);
-    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx2);
+    this->v2C(arg1);
+    sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx0);
+    sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx1);
+    sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx2);
     sceGumPopMatrix();
     return 0;
 }

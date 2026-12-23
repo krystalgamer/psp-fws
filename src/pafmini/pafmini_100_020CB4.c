@@ -302,35 +302,36 @@ struct Vec_21358 {
     Val_21358 *data;
     s32 size;
     s32 cap;
+
+    void Resize(s32 new_size);
 };
 
-void PSJSValueArray::Resize(s32 new_size) {
-    Vec_21358 *self = (Vec_21358 *) this;
-    if (new_size < self->size) {
-        s32 cap = self->cap;
-        while (new_size < self->size) {
-            self->data[self->size - 1].~Val_21358();
-            self->size--;
-            if (self->size < cap - 20) {
+void Vec_21358::Resize(s32 new_size) {
+    if (new_size < this->size) {
+        s32 cap = this->cap;
+        while (new_size < this->size) {
+            this->data[this->size - 1].~Val_21358();
+            this->size--;
+            if (this->size < cap - 20) {
                 cap -= 10;
             }
         }
-        if (self->cap != cap) {
-            func_000218DC((s32) self, cap);
+        if (this->cap != cap) {
+            func_000218DC((s32) this, cap);
         }
-    } else if (self->size < new_size) {
-        s32 cap = self->cap;
+    } else if (this->size < new_size) {
+        s32 cap = this->cap;
         while (cap < new_size) {
             cap += 10;
         }
-        if (self->cap != cap) {
-            func_000218DC((s32) self, cap);
+        if (this->cap != cap) {
+            func_000218DC((s32) this, cap);
         }
         Val_21358 val;
-        for (s32 i = self->size; i < new_size; i++) {
-            new (&self->data[i]) Val_21358(val);
+        for (s32 i = this->size; i < new_size; i++) {
+            new (&this->data[i]) Val_21358(val);
         }
-        self->size = new_size;
+        this->size = new_size;
     }
 }
 #else
@@ -728,15 +729,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022110);
 extern M2C_UNK D_000FE738;
 extern M2C_UNK D_000FEF30;
 
-extern "C" void func_000221C0(void *arg0) {
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FE738;
+extern "C" void func_000221C0(struct PSJSDomObj *arg0) {
+    arg0->vtable = &D_000FE738;
     ((PSJSValueArray *) ((u8 *) arg0 + 0x20))->PSJSValueArray::~PSJSValueArray();
-    if ((s32) ((struct PSJSDomObj *) arg0)->ref1C != 0) {
-        ((PSJSValueImpl *) ((s32) ((struct PSJSDomObj *) arg0)->ref1C))->PSJSValueImpl::DecRef();
+    if ((s32) arg0->ref1C != 0) {
+        ((PSJSValueImpl *) ((s32) arg0->ref1C))->PSJSValueImpl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_000FEF30;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
@@ -744,15 +745,15 @@ extern "C" void func_000221C0(void *arg0) {
 extern M2C_UNK D_000FE738;
 extern M2C_UNK D_000FEF30;
 
-extern "C" void func_00022240(void *arg0) {
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FE738;
+extern "C" void func_00022240(struct PSJSDomObj *arg0) {
+    arg0->vtable = &D_000FE738;
     ((PSJSValueArray *) ((u8 *) arg0 + 0x20))->PSJSValueArray::~PSJSValueArray();
-    if ((s32) ((struct PSJSDomObj *) arg0)->ref1C != 0) {
-        ((PSJSValueImpl *) ((s32) ((struct PSJSDomObj *) arg0)->ref1C))->PSJSValueImpl::DecRef();
+    if ((s32) arg0->ref1C != 0) {
+        ((PSJSValueImpl *) ((s32) arg0->ref1C))->PSJSValueImpl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_000FEF30;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -854,6 +855,8 @@ struct ArrObj_22650 {
     u8 pad[0x18];
     const PSJSContext *ctx;
     Vec_22650 vec;
+
+    PSJSValue DefaultValueArray(int);
 };
 
 struct Sep_22650 {
@@ -872,12 +875,11 @@ static inline const u16 *str_cstr_22650(const psjsstring &s) {
     return p;
 }
 
-PSJSValue PSJSObject::DefaultValueArray(int) {
-    ArrObj_22650 *self = (ArrObj_22650 *)this;
+PSJSValue ArrObj_22650::DefaultValueArray(int) {
     PSJSValue ret;
     ret.impl = 0;
-    s32 len = self->vec.size;
-    const PSJSContext *ctx = self->ctx;
+    s32 len = this->vec.size;
+    const PSJSContext *ctx = this->ctx;
     if (len <= 0) {
         ret = PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)0));
         return ret;
@@ -885,7 +887,7 @@ PSJSValue PSJSObject::DefaultValueArray(int) {
     Sep_22650 sep = D_000FE774;
     s32 total = 0;
     for (s32 i = 0; i < len; i++) {
-        total += str_len_22650(self->vec[i].ToString());
+        total += str_len_22650(this->vec[i].ToString());
     }
     total += func_0002F038((u16 *)sep.c) * (len - 1);
     total += 1;
@@ -896,7 +898,7 @@ PSJSValue PSJSObject::DefaultValueArray(int) {
             if (i != 0) {
                 func_0002F084(buf, (u16 *)sep.c);
             }
-            PSJSValue v(self->vec[i]);
+            PSJSValue v(this->vec[i]);
             if (v.impl != 0 && v.impl->type != 0 && v.impl->type != 1) {
                 func_0002F084(buf, (u16 *)str_cstr_22650(v.ToString()));
             }
@@ -1756,18 +1758,19 @@ extern const u16 D_000FE8CC[];
 
 struct PSJSBoolean_255CC : PSJSObject {
     bool val;
+
+    PSJSValue DefaultValueBool(int hint);
 };
 
-PSJSValue PSJSObject::DefaultValueBool(int hint) {
-    const PSJSBoolean_255CC *self = (const PSJSBoolean_255CC *) this;
-    const PSJSContext &ctx = *self->context;
+PSJSValue PSJSBoolean_255CC::DefaultValueBool(int hint) {
+    const PSJSContext &ctx = *this->context;
     if (hint == 1) {
-        if (self->val == 1) {
+        if (this->val == 1) {
             return PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(D_000FE8C0)));
         }
         return PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(D_000FE8CC)));
     }
-    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, this->val));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000255CC);
@@ -1992,37 +1995,38 @@ Class_000FEAC0::Class_000FEAC0(PSJSContext const &c, int a, float f) : PSJSObjec
 struct PSJSFloat_260A0 : PSJSObject {
     s32 kind;
     float val;
+
+    PSJSValue DefaultValueNumber(int hint);
 };
 
 extern "C" psjsstring func_000315A0(float);
 extern "C" psjsstring func_00031610(s32);
 
-PSJSValue PSJSObject::DefaultValueNumber(int hint) {
-    const PSJSFloat_260A0 *self = (const PSJSFloat_260A0 *) this;
-    const PSJSContext &ctx = *self->context;
+PSJSValue PSJSFloat_260A0::DefaultValueNumber(int hint) {
+    const PSJSContext &ctx = *this->context;
     if (hint == 1) {
-        if (self->kind == 0) {
-            psjsstring s = func_000315A0(self->val);
+        if (this->kind == 0) {
+            psjsstring s = func_000315A0(this->val);
             return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
         }
-        if (self->kind == 2) {
+        if (this->kind == 2) {
             psjsstring s = func_00031610(6);
             return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
         }
-        if (self->kind == 3) {
+        if (this->kind == 3) {
             psjsstring s = func_00031610(7);
             return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
         }
         psjsstring s = func_00031610(5);
         return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
     }
-    if (self->kind == 0) {
-        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+    if (this->kind == 0) {
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, this->val));
     }
-    if (self->kind == 2) {
+    if (this->kind == 2) {
         return PSJSValue((PSJSValueImpl *) func_0002FC50((s32 *) &ctx, 6));
     }
-    if (self->kind == 3) {
+    if (this->kind == 3) {
         return PSJSValue((PSJSValueImpl *) func_0002FC50((s32 *) &ctx, 7));
     }
     return PSJSValue((PSJSValueImpl *) func_0002FC50((s32 *) &ctx, 5));
@@ -2174,16 +2178,17 @@ Class_000FEBF0::Class_000FEBF0(PSJSContext const &c, int a) : PSJSObject(c) {
 #if FW_VERSION == 100
 struct PSJSNumber_26AA0 : PSJSObject {
     s32 val;
+
+    PSJSValue DefaultValueString(int hint);
 };
 
-PSJSValue PSJSObject::DefaultValueString(int hint) {
-    const PSJSNumber_26AA0 *self = (const PSJSNumber_26AA0 *) this;
-    const PSJSContext &ctx = *self->context;
+PSJSValue PSJSNumber_26AA0::DefaultValueString(int hint) {
+    const PSJSContext &ctx = *this->context;
     if (hint == 1) {
-        psjsstring s(self->val);
+        psjsstring s(this->val);
         return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
     }
-    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, this->val));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026AA0);

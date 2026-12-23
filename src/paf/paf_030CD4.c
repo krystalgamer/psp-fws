@@ -1109,9 +1109,9 @@ s32 func_000360AC(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-extern "C" s32 func_000334EC(void *arg0, void **arg1) {
+extern "C" s32 func_000334EC(struct PafFile *arg0, void **arg1) {
     s32 r = 0;
-    void *t = ((struct PafFile *) arg0)->buf;
+    void *t = arg0->buf;
     u8 *p = (u8 *) t + 0xA4;
     if (__builtin_expect(((p[1] << 8) | p[0]) == 0x101, 1)) {
         *arg1 = p;

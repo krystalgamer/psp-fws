@@ -2343,8 +2343,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D814);
 extern M2C_UNK D_00126EC8;
 extern M2C_UNK D_001270BC;
 
-extern "C" void func_0003D870(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D870(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_001270BC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2434,8 +2434,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DA44);
 extern M2C_UNK D_00126EC8;
 extern M2C_UNK D_001270A0;
 
-extern "C" void func_0003DAA0(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003DAA0(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_001270A0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;

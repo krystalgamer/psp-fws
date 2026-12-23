@@ -1710,14 +1710,15 @@ struct SemaLk_A9C14 {
     SemaLk_A9C14(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
     ~SemaLk_A9C14() { sceKernelSignalSema(*s, 1); }
 };
-struct S_A9C14 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
+struct S_A9C14 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; 
+    void Method();
+};
 struct Surf_A9C14 { void Method(); };
-void Surf_A9C14::Method() {
-    S_A9C14 *self = (S_A9C14 *) this;
-    if (self->f60 != 0) {
-        SemaLk_A9C14 lk((s32 *) func_000AA6B8((u32) self->f60));
-        func_000AB580(&D_000E20E8, self->f60, self->f40 * self->f48);
-        self->f60 = 0;
+void S_A9C14::Method() {
+    if (this->f60 != 0) {
+        SemaLk_A9C14 lk((s32 *) func_000AA6B8((u32) this->f60));
+        func_000AB580(&D_000E20E8, this->f60, this->f40 * this->f48);
+        this->f60 = 0;
         *(bool *) &D_000E20C8 = true;
     }
 }
@@ -1756,18 +1757,19 @@ struct Surf8F974 {
     LinkNode_FC30 node;
     u8 pad18[0x50];
     s32 unk68;
+
+    void Method();
 };
 struct Surf_8F974 { void Method(); };
-void Surf_8F974::Method() {
-    Surf8F974 *self = (Surf8F974 *) this;
+void Surf8F974::Method() {
     PafSemaLock lk(&D_0010FC40);
-    LinkNode_FC30 *node = &self->node;
-    self->node.a->b = node->b;
-    node->b->a = self->node.a;
+    LinkNode_FC30 *node = &this->node;
+    this->node.a->b = node->b;
+    node->b->a = this->node.a;
     for (LinkNode_FC30 *p = D_0010FC30.b; p != &D_0010FC30; p = p->b) {
-        if (p == &D_0010FC38 || self->unk68 >= (p ? (Surf8F974 *) ((u8 *) p - 0x10) : 0)->unk68) {
+        if (p == &D_0010FC38 || this->unk68 >= (p ? (Surf8F974 *) ((u8 *) p - 0x10) : 0)->unk68) {
             LinkNode_FC30 *prev = p->a;
-            self->node.a = prev;
+            this->node.a = prev;
             node->b = prev->b;
             LinkNode_FC30 *old = prev->b;
             prev->b = node;
@@ -2399,18 +2401,19 @@ struct AllocAB580 {
     u32 pad4;
     FreeNodeAB580 head;
     s32 sema;
+
+    void Method(void *blk_, s32 sz_);
 };
 struct Surf_AB580 { void Method(void *blk_, s32 sz_); };
-void Surf_AB580::Method(void *blk_, s32 sz_) {
-    AllocAB580 *self = (AllocAB580 *) this;
+void AllocAB580::Method(void *blk_, s32 sz_) {
     FreeNodeAB580 *blk = (FreeNodeAB580 *) blk_;
     u32 sz = (u32) sz_;
-    PafSemaLock lk(&self->sema);
+    PafSemaLock lk(&this->sema);
     if (sz != 0) {
-        u32 al = self->align;
+        u32 al = this->align;
         sz = (sz + al - 1) & -al;
-        FreeNodeAB580 *p = self->head.next;
-        while (p != &self->head) {
+        FreeNodeAB580 *p = this->head.next;
+        while (p != &this->head) {
             if (blk < p) break;
             p = p->next;
         }

@@ -89,51 +89,52 @@ struct Obj_DDFC8 {
     u8 pad3CC[0x10];
     W_DDFC8 *unk3DC[6];
     W_DDFC8 *unk3F4;
+
+    s32 Method(s32 mode);
 };
 
 struct Info_DDFC8 { s32 Method(s32 mode); };
-s32 Info_DDFC8::Method(s32 mode) {
-    Obj_DDFC8 *self = (Obj_DDFC8 *) this;
-    if (self->unk330 == 0) return -1;
+s32 Obj_DDFC8::Method(s32 mode) {
+    if (this->unk330 == 0) return -1;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     switch (mode) {
     case 1: {
-        if (self->unk35C != 0) return -1;
-        self->unk35C = 1;
-        ((paf::PhHandler *) self)->DoCallBack(0x80000, &ev);
-        self->unk334 = 0;
-        W_DDFC8 *w = self->unk3DC[self->unk338[(s32) self->unk334]];
+        if (this->unk35C != 0) return -1;
+        this->unk35C = 1;
+        ((paf::PhHandler *) this)->DoCallBack(0x80000, &ev);
+        this->unk334 = 0;
+        W_DDFC8 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
         return ((s32 (*)(W_DDFC8 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
     }
     case 0: {
-        if (self->unk35C == 0) return -1;
-        self->unk35C = 0;
-        { s32 t = self->unk3DC[0]->unk344; self->unk37C = t; }
-        { s32 t = self->unk3DC[1]->unk344; self->unk37E = t; }
-        { s32 t = self->unk3DC[2]->unk344; self->unk37F = t; }
-        { s32 t = self->unk3DC[3]->unk344; self->unk380 = t; }
-        { s32 t = self->unk3DC[4]->unk344; self->unk381 = t; }
-        { s32 t = self->unk3DC[5]->unk344; self->unk382 = t; }
-        if (self->unk358 == 2) {
-            if (self->unk380 == 12) self->unk380 = 0;
-            if (self->unk3F4->unk344 == 0) self->unk380 += 12;
+        if (this->unk35C == 0) return -1;
+        this->unk35C = 0;
+        { s32 t = this->unk3DC[0]->unk344; this->unk37C = t; }
+        { s32 t = this->unk3DC[1]->unk344; this->unk37E = t; }
+        { s32 t = this->unk3DC[2]->unk344; this->unk37F = t; }
+        { s32 t = this->unk3DC[3]->unk344; this->unk380 = t; }
+        { s32 t = this->unk3DC[4]->unk344; this->unk381 = t; }
+        { s32 t = this->unk3DC[5]->unk344; this->unk382 = t; }
+        if (this->unk358 == 2) {
+            if (this->unk380 == 12) this->unk380 = 0;
+            if (this->unk3F4->unk344 == 0) this->unk380 += 12;
         }
-        ((paf::PhHandler *) self)->DoCallBack(0x80001, &ev);
+        ((paf::PhHandler *) this)->DoCallBack(0x80001, &ev);
         break;
     }
     case -1: {
-        if (self->unk35C == 0) return -1;
-        self->unk35C = 0;
-        ((paf::PhHandler *) self)->DoCallBack(0x80002, &ev);
+        if (this->unk35C == 0) return -1;
+        this->unk35C = 0;
+        ((paf::PhHandler *) this)->DoCallBack(0x80002, &ev);
         break;
     }
     default:
         return -1;
     }
-    W_DDFC8 *w = self->unk3DC[self->unk338[(s32) self->unk334]];
+    W_DDFC8 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
     ((void (*)(W_DDFC8 *, s32)) w->vt[0xBC / 4])(w, 1);
-    if (self->unk3C8 != 0) {
-        return ((s32 (*)(W_DDFC8 *, s32, s32)) self->unk3C8->vt[0xB8 / 4])(self->unk3C8, 0, 0);
+    if (this->unk3C8 != 0) {
+        return ((s32 (*)(W_DDFC8 *, s32, s32)) this->unk3C8->vt[0xB8 / 4])(this->unk3C8, 0, 0);
     }
     return 0;
 }

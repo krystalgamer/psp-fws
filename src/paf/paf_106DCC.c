@@ -3215,37 +3215,38 @@ struct Obj_10FB50 {
     Sub_10FB50 *unk280;
     Sub_10FB50 *unk284;
     Sub_10FB50 *unk288;
+
+    void Method(int which);
 };
 
 struct Appear_10FB50 { void Method(int which); };
-void Appear_10FB50::Method(int which) {
-    Obj_10FB50 *self = (Obj_10FB50 *) this;
+void Obj_10FB50::Method(int which) {
     switch (which) {
     case 4:
-        if (self->unk280 != 0) {
-            func_000D0648((s32) self->unk280);
-            self->unk280->unk0C = 0;
+        if (this->unk280 != 0) {
+            func_000D0648((s32) this->unk280);
+            this->unk280->unk0C = 0;
         }
         break;
     case 5:
-        if (self->unk284 != 0) {
-            func_000D0648((s32) self->unk284);
-            self->unk284->unk0C = 0;
+        if (this->unk284 != 0) {
+            func_000D0648((s32) this->unk284);
+            this->unk284->unk0C = 0;
         }
         break;
     case 0x18:
-        if (self->unk280 != 0) {
-            func_000D0648((s32) self->unk280);
-            self->unk280->unk0C = 0;
+        if (this->unk280 != 0) {
+            func_000D0648((s32) this->unk280);
+            this->unk280->unk0C = 0;
         }
-        if (self->unk284 != 0) {
-            func_000D0648((s32) self->unk284);
-            self->unk284->unk0C = 0;
+        if (this->unk284 != 0) {
+            func_000D0648((s32) this->unk284);
+            this->unk284->unk0C = 0;
         }
     case 6:
-        if (self->unk288 != 0) {
-            func_000D0648((s32) self->unk288);
-            self->unk288->unk0C = 0;
+        if (this->unk288 != 0) {
+            func_000D0648((s32) this->unk288);
+            this->unk288->unk0C = 0;
         }
         break;
     }

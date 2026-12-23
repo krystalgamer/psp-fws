@@ -818,7 +818,7 @@ void paf::PhXmList::RecycleTopItem() {
     XmIt_6E650 it((XmNode_6E650 *)items->next);
     paf::PhWidget *item = *it;
     item->SetPos_ontimer(vec4(pos.x, pos.y, pos.z, 1.0f), 0);
-    ((paf::PhHandler *)item)->KillTimerCB(0x1000001);
+    item->KillTimerCB(0x1000001);
     scePaf_F577BC82((s32)*it);
     ((paf::PhXmItem *)*it)->FocusOut(0.0f, 0.0f);
     MoveItemToBack(0);
@@ -844,7 +844,7 @@ void paf::PhXmList::RecycleBottomItem() {
     it--;
     paf::PhXmItem *item = *it;
     item->SetPos_ontimer(vec4(pos.x, pos.y, pos.z, 1.0f), 0);
-    ((paf::PhHandler *)item)->KillTimerCB(0x1000001);
+    item->KillTimerCB(0x1000001);
     scePaf_F577BC82((s32)*it);
     ((paf::PhXmItem *)*it)->FocusOut(0.0f, 0.0f);
     MoveItemToFront(itemCount - 1);

@@ -3163,37 +3163,38 @@ struct Obj_814CC {
     Sub_814CC *unk280;
     Sub_814CC *unk284;
     Sub_814CC *unk288;
+
+    void Method(int which);
 };
 
 struct Appear_814CC { void Method(int which); };
-void Appear_814CC::Method(int which) {
-    Obj_814CC *self = (Obj_814CC *) this;
+void Obj_814CC::Method(int which) {
     switch (which) {
     case 4:
-        if (self->unk280 != 0) {
-            func_0004BF08((s32) self->unk280);
-            self->unk280->unk0C = 0;
+        if (this->unk280 != 0) {
+            func_0004BF08((s32) this->unk280);
+            this->unk280->unk0C = 0;
         }
         break;
     case 5:
-        if (self->unk284 != 0) {
-            func_0004BF08((s32) self->unk284);
-            self->unk284->unk0C = 0;
+        if (this->unk284 != 0) {
+            func_0004BF08((s32) this->unk284);
+            this->unk284->unk0C = 0;
         }
         break;
     case 0x18:
-        if (self->unk280 != 0) {
-            func_0004BF08((s32) self->unk280);
-            self->unk280->unk0C = 0;
+        if (this->unk280 != 0) {
+            func_0004BF08((s32) this->unk280);
+            this->unk280->unk0C = 0;
         }
-        if (self->unk284 != 0) {
-            func_0004BF08((s32) self->unk284);
-            self->unk284->unk0C = 0;
+        if (this->unk284 != 0) {
+            func_0004BF08((s32) this->unk284);
+            this->unk284->unk0C = 0;
         }
     case 6:
-        if (self->unk288 != 0) {
-            func_0004BF08((s32) self->unk288);
-            self->unk288->unk0C = 0;
+        if (this->unk288 != 0) {
+            func_0004BF08((s32) this->unk288);
+            this->unk288->unk0C = 0;
         }
         break;
     }

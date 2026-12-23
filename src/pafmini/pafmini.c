@@ -1770,21 +1770,22 @@ struct Vec_1930 {
 struct Fw_1930 {
     u8 pad00[0x10];
     Vec_1930 vec;
+
+    void AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub);
 };
 
-void Unk_D_000E15A8::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
-    Fw_1930 *self = (Fw_1930 *)this;
+void Fw_1930::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
     paf::PhWidget *w = (paf::PhWidget *)w_v;
-    for (It_1930 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (It_1930 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
             paf::PhWidget *ref = it.p->w;
             paf::PhWidget *parent = *(paf::PhWidget **)((u8 *)w + 0x1CC);
             parent->ReorderChildren(w, ref, 0x10);
-            ((It_1930 (*)(Vec_1930 *, It_1930, const Entry_1930 &))func_000024B4)(&self->vec, it, Entry_1930(a1, w, pri, sub));
+            ((It_1930 (*)(Vec_1930 *, It_1930, const Entry_1930 &))func_000024B4)(&this->vec, it, Entry_1930(a1, w, pri, sub));
             return;
         }
     }
-    ((void (*)(Vec_1930 *, const Entry_1930 &))func_00002630)(&self->vec, Entry_1930(a1, w, pri, sub));
+    ((void (*)(Vec_1930 *, const Entry_1930 &))func_00002630)(&this->vec, Entry_1930(a1, w, pri, sub));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00001930);
@@ -1844,16 +1845,17 @@ struct Vec_1A4C {
 struct Fw_1A4C {
     u8 pad00[0x10];
     Vec_1A4C vec;
+
+    void SetViewPri(void *view, s32 pri);
 };
 
-void Unk_D_000E15A8::SetViewPri(void *view, s32 pri) {
-    Fw_1A4C *self = (Fw_1A4C *)this;
+void Fw_1A4C::SetViewPri(void *view, s32 pri) {
     Vec_1A4C tmp;
     It_1A4C it;
-    for (it = self->vec.begin(); it != self->vec.end(); ) {
+    for (it = this->vec.begin(); it != this->vec.end(); ) {
         if (it.p->f00 == view) {
             ((void (*)(Vec_1A4C *, const Entry_1A4C &))func_00002630)(&tmp, *it.p);
-            it = self->vec.erase(it);
+            it = this->vec.erase(it);
         } else {
             it++;
         }
@@ -1862,14 +1864,14 @@ void Unk_D_000E15A8::SetViewPri(void *view, s32 pri) {
         for (it = tmp.begin(); it != tmp.end(); it++) {
             it.p->pri = pri;
         }
-        It_1A4C pos = self->vec.begin();
-        for (; pos != self->vec.end(); pos++) {
+        It_1A4C pos = this->vec.begin();
+        for (; pos != this->vec.end(); pos++) {
             if (pos.p->pri < pri) {
                 break;
             }
         }
         for (it = tmp.begin(); it != tmp.end(); it++) {
-            if (pos != self->vec.end()) {
+            if (pos != this->vec.end()) {
                 paf::PhWidget *w = it.p->w;
                 (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, pos.p->w, 0x10);
             } else {
@@ -1877,7 +1879,7 @@ void Unk_D_000E15A8::SetViewPri(void *view, s32 pri) {
                 (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, 0, 0x10);
             }
         }
-        ((void (*)(Vec_1A4C *, It_1A4C, It_1A4C, It_1A4C))func_000026C4)(&self->vec, pos, tmp.begin(), tmp.end());
+        ((void (*)(Vec_1A4C *, It_1A4C, It_1A4C, It_1A4C))func_000026C4)(&this->vec, pos, tmp.begin(), tmp.end());
     }
 }
 #else
@@ -1907,13 +1909,14 @@ struct Vec_1C84 {
     Iter_1C84 end() { return Iter_1C84(data + size); }
     Iter_1C84 erase(Iter_1C84 it) { return ((Iter_1C84 (*)(Vec_1C84 *, Iter_1C84, Iter_1C84)) func_000028F0)(this, it, it + 1); }
 };
-struct Obj_1C84 { u8 pad[0x10]; Vec_1C84 vec; };
-void Unk_D_000E15A8::RemoveWidget(paf::PhWidget *key_w) {
-    Obj_1C84 *self = (Obj_1C84 *) this;
+struct Obj_1C84 { u8 pad[0x10]; Vec_1C84 vec; 
+    void RemoveWidget(paf::PhWidget *key_w);
+};
+void Obj_1C84::RemoveWidget(paf::PhWidget *key_w) {
     s32 key = (s32) key_w;
-    for (Iter_1C84 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (Iter_1C84 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it->f4 == key) {
-            self->vec.erase(it);
+            this->vec.erase(it);
             break;
         }
     }

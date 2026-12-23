@@ -866,21 +866,22 @@ struct Vec_14F8 {
 struct Fw_14F8 {
     u8 pad00[0x10];
     Vec_14F8 vec;
+
+    void AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub);
 };
 
-void Unk_D_001A4E1C::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
-    Fw_14F8 *self = (Fw_14F8 *)this;
+void Fw_14F8::AddWidget(paf::View *a1, void *w_v, s32 pri, s32 sub) {
     paf::PhWidget *w = (paf::PhWidget *)w_v;
-    for (It_14F8 it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (It_14F8 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
             paf::PhWidget *ref = it.p->w;
             paf::PhWidget *parent = *(paf::PhWidget **)((u8 *)w + 0x1CC);
             parent->ReorderChildren(w, ref, 0x10);
-            ((It_14F8 (*)(Vec_14F8 *, It_14F8, const Entry_14F8 &))func_0000207C)(&self->vec, it, Entry_14F8(a1, w, pri, sub));
+            ((It_14F8 (*)(Vec_14F8 *, It_14F8, const Entry_14F8 &))func_0000207C)(&this->vec, it, Entry_14F8(a1, w, pri, sub));
             return;
         }
     }
-    ((void (*)(Vec_14F8 *, const Entry_14F8 &))func_000021F8)(&self->vec, Entry_14F8(a1, w, pri, sub));
+    ((void (*)(Vec_14F8 *, const Entry_14F8 &))func_000021F8)(&this->vec, Entry_14F8(a1, w, pri, sub));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_000014F8);
@@ -940,16 +941,17 @@ struct Vec_1614 {
 struct Fw_1614 {
     u8 pad00[0x10];
     Vec_1614 vec;
+
+    void SetViewPri(void *view, s32 pri);
 };
 
-void Unk_D_001A4E1C::SetViewPri(void *view, s32 pri) {
-    Fw_1614 *self = (Fw_1614 *)this;
+void Fw_1614::SetViewPri(void *view, s32 pri) {
     Vec_1614 tmp;
     It_1614 it;
-    for (it = self->vec.begin(); it != self->vec.end(); ) {
+    for (it = this->vec.begin(); it != this->vec.end(); ) {
         if (it.p->f00 == view) {
             ((void (*)(Vec_1614 *, const Entry_1614 &))func_000021F8)(&tmp, *it.p);
-            it = self->vec.erase(it);
+            it = this->vec.erase(it);
         } else {
             it++;
         }
@@ -958,14 +960,14 @@ void Unk_D_001A4E1C::SetViewPri(void *view, s32 pri) {
         for (it = tmp.begin(); it != tmp.end(); it++) {
             it.p->pri = pri;
         }
-        It_1614 pos = self->vec.begin();
-        for (; pos != self->vec.end(); pos++) {
+        It_1614 pos = this->vec.begin();
+        for (; pos != this->vec.end(); pos++) {
             if (pos.p->pri < pri) {
                 break;
             }
         }
         for (it = tmp.begin(); it != tmp.end(); it++) {
-            if (pos != self->vec.end()) {
+            if (pos != this->vec.end()) {
                 paf::PhWidget *w = it.p->w;
                 (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, pos.p->w, 0x10);
             } else {
@@ -973,7 +975,7 @@ void Unk_D_001A4E1C::SetViewPri(void *view, s32 pri) {
                 (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, 0, 0x10);
             }
         }
-        ((void (*)(Vec_1614 *, It_1614, It_1614, It_1614))func_0000228C)(&self->vec, pos, tmp.begin(), tmp.end());
+        ((void (*)(Vec_1614 *, It_1614, It_1614, It_1614))func_0000228C)(&this->vec, pos, tmp.begin(), tmp.end());
     }
 }
 #else
@@ -1003,13 +1005,14 @@ struct Vec_184C {
     Iter_184C end() { return Iter_184C(data + size); }
     Iter_184C erase(Iter_184C it) { return ((Iter_184C (*)(Vec_184C *, Iter_184C, Iter_184C)) func_000024B8)(this, it, it + 1); }
 };
-struct Obj_184C { u8 pad[0x10]; Vec_184C vec; };
-void Unk_D_001A4E1C::RemoveWidget(paf::PhWidget *key_w) {
-    Obj_184C *self = (Obj_184C *) this;
+struct Obj_184C { u8 pad[0x10]; Vec_184C vec; 
+    void RemoveWidget(paf::PhWidget *key_w);
+};
+void Obj_184C::RemoveWidget(paf::PhWidget *key_w) {
     s32 key = (s32) key_w;
-    for (Iter_184C it = self->vec.begin(); it != self->vec.end(); it++) {
+    for (Iter_184C it = this->vec.begin(); it != this->vec.end(); it++) {
         if (it->f4 == key) {
-            self->vec.erase(it);
+            this->vec.erase(it);
             break;
         }
     }

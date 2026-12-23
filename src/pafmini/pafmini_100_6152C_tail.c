@@ -106,13 +106,13 @@ s32 paf::PhMenuList::SetSelected(int idx) {
     }
     ((PhMenuList100 *)self)->SetItemCol(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     self->sel6D0 = idx;
-    ((paf::PhHandler *)self)->KillTimerCB(0x100000C);
+    self->KillTimerCB(0x100000C);
     self->dirty6C8 = 1;
     self->curY6D4 = -self->step334 * (float)idx;
     paf::PhWidget *c = self->cursor6FC;
     c->SetPos_ontimer(vec4(0.0f, self->curY6D4, 0.0f, 1.0f), 0);
-    ((paf::PhHandler *)c)->KillTimerCB(0x1000001);
-    ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
+    c->KillTimerCB(0x1000001);
+    self->KillTimerCB(0x100000A);
     if (self->f6CC != -1) {
         self->top34C = idx - self->f6CC;
     } else {
@@ -132,7 +132,7 @@ s32 paf::PhMenuList::SetSelected(int idx) {
         func_0007F134((u8 *)self->scroll6B4, self->f354);
     }
     ev.unkC = self->sel6D0;
-    ((paf::PhHandler *)self)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    self->DoCallBack(0x80006, (paf::PhEvent *)&ev);
     return 0;
 }
 #else
@@ -232,7 +232,7 @@ s32 Menu_7B6E8::Method(s32 idx) {
         }
     }
     ev.unkC = self->sel6D0;
-    ((paf::PhHandler *)self)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    self->DoCallBack(0x80006, (paf::PhEvent *)&ev);
     return 0;
 }
 #else
@@ -372,13 +372,13 @@ void Menu_7BD40::OnTimer(Timer_7BD40 *timer) {
         this->curY = this->endY;
         this->curW = this->endW;
         this->curH = this->endH;
-        if (!((u8)((paf::PhHandler *)c0)->IsTimerCB(0x1000002))) {
+        if (!((u8)c0->IsTimerCB(0x1000002))) {
             this->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 0.0f));
         }
     }
     paf::PhWidget *c = this->cursor;
     c->SetPos_ontimer(vec4(0.0f, this->curY, 0.0f, 1.0f), 0);
-    ((paf::PhHandler *)c)->KillTimerCB(0x1000001);
+    c->KillTimerCB(0x1000001);
     ((s32 (*)(paf::PhWidget *, s32, const vec4 &))(*(void ***)this->cursor)[0x74 / 4])(this->cursor, 0x12, vec4(this->curW + D_000D8BE8, this->curH, 0.0f, 1.0f));
 }
 #else
