@@ -17,14 +17,9 @@ Class_000227B8::Class_000227B8(s32 owner, s32 arg2) : unk18(0) {
     ((SuJobCtx *)this)->Reset(owner, arg2);
 }
 
-union VListIterU_227B8 {
-    VListNode *p;
-    unsigned char b[4];
-};
-
 Class_000227B8::~Class_000227B8() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
-        UnkPolyObj *p = (UnkPolyObj *)((VListIterU_227B8 *)&it)->p->value;
+        UnkPolyObj *p = (UnkPolyObj *) *it;
         if (p != NULL) {
             delete p;
         }

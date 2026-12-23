@@ -509,6 +509,7 @@
   "func_0000F9C0": "void func_0000F9C0(Class_00020098Ex *o);",
   "func_0000FA24": "void func_0000FA24(s32 arg0, s32 arg1);",
   "func_0000FA7C": "void func_0000FA7C(s32 arg0, s32 arg1);",
+  "func_0000FAB0": "s32 func_0000FAB0(Class_00020098Ex *o, s32 idx);",
   "func_0000FBC8": "s32 func_0000FBC8(Class_00020098Ex *o, s32 idx);",
   "func_0000FC80": "void *func_0000FC80(Class_00020098Ex *o, s32 idx);",
   "func_0000FD48": "s32 func_0000FD48(void *arg0);",

@@ -101,7 +101,7 @@ public:
     class iterator {
     public:
         iterator(VListNode *n) : node(n) {}
-        iterator(const iterator &o) : node(o.node) {}
+        ~iterator() {}
         bool operator!=(const iterator &o) const { return node != o.node; }
         iterator &operator++() {
             node = node->next;
@@ -2202,6 +2202,7 @@ s32 func_0000F860(void);
 void func_0000F9C0(Class_00020098Ex *o);
 void func_0000FA24(s32 arg0, paf::PhWidget *arg1);
 void func_0000FA7C(s32 arg0, s32 arg1);
+s32 func_0000FAB0(Class_00020098Ex *o, s32 idx);
 s32 func_0000FBC8(Class_00020098Ex *o, s32 idx);
 void *func_0000FC80(Class_00020098Ex *o, s32 idx);
 s32 func_0000FD48(SuStateObj *arg0);

@@ -506,6 +506,7 @@
   "func_0001060C": "void func_0001060C(Class_000227B8Ex *o);",
   "func_00010664": "void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2);",
   "func_00010814": "s32 func_00010814(Class_000227B8Ex *o, s32 idx);",
+  "func_00012AB0": "s32 func_00012AB0(Class_000227B8Ex *o, s32 idx);",
   "func_00010994": "s32 func_00010994(void *arg0);",
   "func_0001099C": "void func_0001099C(Class_000227B8Ex *o);",
   "func_00010BE0": "void func_00010BE0(void **arg0);",

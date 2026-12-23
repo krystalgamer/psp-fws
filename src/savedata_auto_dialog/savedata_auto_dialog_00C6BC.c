@@ -1330,14 +1330,9 @@ Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
 }
 
 #if FW_VERSION == 100
-union VListIterU_20098 {
-    VListNode *p;
-    unsigned char b[4];
-};
-
 Class_00020098::~Class_00020098() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
-        UnkPolyObj *p = (UnkPolyObj *)((VListIterU_20098 *)&it)->p->value;
+        UnkPolyObj *p = (UnkPolyObj *) *it;
         if (p != NULL) {
             delete p;
         }
@@ -1508,7 +1503,31 @@ void func_0000FA7C(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FAB0);
+s32 func_0000FAB0(Class_00020098Ex *o, s32 idx) {
+    s32 ret = func_0000FBC8(o, idx);
+    if (ret < 0) {
+        return ret;
+    }
+    VList::iterator it = o->list.begin();
+    for (; it != o->list.end(); it++) {
+        SuStateObj *item = (SuStateObj *) *it;
+        if (item->unk10 == idx) {
+            if (__builtin_expect(item != NULL, 0)) {
+                delete (UnkPolyObj *) item;
+            }
+            it = o->list.erase(it);
+            break;
+        }
+    }
+    for (it = o->list.begin(); it != o->list.end(); it++) {
+        SuStateObj *item = (SuStateObj *) *it;
+        ret = item->unk10;
+        if (ret > idx) {
+            func_0000BD60(item, ret - 1, 0);
+        }
+    }
+    return 0;
+}
 
 s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
 {

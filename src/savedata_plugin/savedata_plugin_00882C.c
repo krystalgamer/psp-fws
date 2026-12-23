@@ -162,7 +162,6 @@ struct SdMediaFlags {
 };
 
 extern "C" void *func_00012D18(void *);
-extern "C" s32 func_00012AB0(void *list, s32 idx);
 namespace paf { void Sleep(int ms); }
 
 /* the delete job: wait until the item and both list icons are loaded, then delete the focused save */
@@ -203,7 +202,7 @@ extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
                 return -1;
             }
             s32 idx = (*(paf::PhXmList **) (ctx + 0x38))->GetFocus();
-            if (func_00012AB0(*(void **) (ctx + 0x20), idx) < 0) {
+            if (func_00012AB0(*(Class_000227B8Ex **) (ctx + 0x20), idx) < 0) {
                 return 0x80102103;
             }
             func_0000A988(*(SuEntryTable **) (ctx + 0x28), idx);

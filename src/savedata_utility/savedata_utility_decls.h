@@ -159,7 +159,7 @@ public:
     class iterator {
     public:
         iterator(VListNode *n) : node(n) {}
-        iterator(const iterator &o) : node(o.node) {}
+        ~iterator() {}
         bool operator!=(const iterator &o) const { return node != o.node; }
         iterator &operator++() {
             node = node->next;

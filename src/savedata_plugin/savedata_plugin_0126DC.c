@@ -145,7 +145,31 @@ void func_00012A7C(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012AB0);
+s32 func_00012AB0(Class_000227B8Ex *o, s32 idx) {
+    s32 ret = func_00010814(o, idx);
+    if (ret < 0) {
+        return ret;
+    }
+    VList::iterator it = o->list.begin();
+    for (; it != o->list.end(); it++) {
+        Class_00022578 *item = (Class_00022578 *) *it;
+        if (item->unk10 == idx) {
+            if (__builtin_expect(item != NULL, 0)) {
+                delete (UnkPolyObj *) item;
+            }
+            it = o->list.erase(it);
+            break;
+        }
+    }
+    for (it = o->list.begin(); it != o->list.end(); it++) {
+        Class_00022578 *item = (Class_00022578 *) *it;
+        ret = item->unk10;
+        if (ret > idx) {
+            func_0000F298(item, ret - 1, 0);
+        }
+    }
+    return 0;
+}
 
 s32 func_00010814(Class_000227B8Ex *o, s32 idx)
 {

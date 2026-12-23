@@ -82,7 +82,6 @@ void *func_0000FCE4(void *w20);
 s32 sd_0784(void *ctx, void *p54);
 s32 sd_0a2c(void *ctx, void *p54, s32 *out, s32 a3, s32 a4);
 void func_00005438(void *o, void *item);
-s32 func_0000FAB0(void *w20, s32 focus);
 }
 
 extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
@@ -167,7 +166,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
             if (Job_isCanceled(job)) {
                 return -1;
             }
-            ret = func_0000FAB0(o->unk20, focus);
+            ret = func_0000FAB0((Class_00020098Ex *) o->unk20, focus);
             if (ret < 0) {
                 return ret;
             }
