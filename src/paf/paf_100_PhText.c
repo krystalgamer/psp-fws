@@ -63,32 +63,34 @@ struct ObjF1DD0 {
     void *vscroll;
     u8 dirtyMax;
     u8 dirtyVis;
+
+    void Update();
 };
 extern "C" float func_00106C98(void *);
 extern "C" void func_00093450(void *, float);
 extern "C" void func_00093514(void *, float);
 
-extern "C" void func_000F1DD0(ObjF1DD0 *self) {
-    ((paf::PhWidget *)self)->UpdateState();
-    if (self->vscroll == 0) {
+void ObjF1DD0::Update() {
+    ((paf::PhWidget *)this)->UpdateState();
+    if (this->vscroll == 0) {
         return;
     }
-    if (((s32 (*)(void *)) self->appear->vt[0x88 / 4])(self->appear) == 0) {
+    if (((s32 (*)(void *)) this->appear->vt[0x88 / 4])(this->appear) == 0) {
         return;
     }
-    if (self->dirtyMax) {
-        u32 n = (u32) func_00106B34((s32) self->appear);
-        func_00093450(self->vscroll, (float) n);
-        self->dirtyMax = 0;
+    if (this->dirtyMax) {
+        u32 n = (u32) func_00106B34((s32) this->appear);
+        func_00093450(this->vscroll, (float) n);
+        this->dirtyMax = 0;
     }
-    if (self->dirtyVis && !self->dirtyMax) {
-        u32 n = (u32) func_00106B34((s32) self->appear);
-        float vis = func_00106C98(self->appear);
+    if (this->dirtyVis && !this->dirtyMax) {
+        u32 n = (u32) func_00106B34((s32) this->appear);
+        float vis = func_00106C98(this->appear);
         if ((float) n < vis) {
             vis = (float) n;
         }
-        func_00093514(self->vscroll, vis);
-        self->dirtyVis = 0;
+        func_00093514(this->vscroll, vis);
+        this->dirtyVis = 0;
     }
 }
 #else

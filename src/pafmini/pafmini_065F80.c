@@ -475,9 +475,11 @@ struct Vec_66EB4 {
 struct Obj_66EB4 {
     u8 pad[0x550];
     Vec_66EB4 list;
+
+    void Update();
 };
 
-extern "C" void func_00066EB4(Obj_66EB4 *self) {
+void Obj_66EB4::Update() {
     sceGuDisable(10);
     sceGuAmbient(0xFF404040);
     Vec3_66EB4 pos;
@@ -495,7 +497,7 @@ extern "C" void func_00066EB4(Obj_66EB4 *self) {
     sceGuMaterial(4, 0xFFFFFF);
     sceGuColorMaterial(7);
     ((void (*)(s32))func_000F6390)(-1);
-    for (VecIter_66EB4 it = self->list.begin(); it != self->list.end(); it++) {
+    for (VecIter_66EB4 it = this->list.begin(); it != this->list.end(); it++) {
         if (func_00056D38(*it)) {
             func_00056FC8(*it);
         }
@@ -901,27 +903,29 @@ struct PhScroll679A4 {
     float unk340;
     float unk344;
     float unk348;
+
+    s32 SetValue(s32 a1, float val, float duration);
 };
-extern "C" s32 func_000679A4(PhScroll679A4 *self, s32 a1, float val, float duration) {
+s32 PhScroll679A4::SetValue(s32 a1, float val, float duration) {
     if (duration < 0.0f) {
         return -1;
     }
     if (val < 0.0f) {
         val = 0.0f;
     } else {
-        float maxVal = self->unk334 - self->unk338;
+        float maxVal = this->unk334 - this->unk338;
         if (maxVal < val) {
             val = maxVal;
         }
     }
     if (duration == 0.0f) {
-        duration = self->unk348;
+        duration = this->unk348;
     }
-    self->unk340 = val;
-    self->unk344 = val;
-    self->unk33C = self->unk330;
-    scePaf_DDA68BE8(self, 0x1000009, duration, 0.0f, a1, (void *) func_00067BEC, 0);
-    func_00067AA4((PhScrollObj *)self);
+    this->unk340 = val;
+    this->unk344 = val;
+    this->unk33C = this->unk330;
+    scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, a1, (void *) func_00067BEC, 0);
+    func_00067AA4((PhScrollObj *)this);
     return 0;
 }
 #else

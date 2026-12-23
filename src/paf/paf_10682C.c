@@ -40,12 +40,14 @@ struct S_106860 {
     W_106860 *w;
     u32 pad8[5];
     Cb_106860 *cb;
+
+    void Update();
 };
-extern "C" void func_00106860(S_106860 *self) {
-    if (self->w != 0 && __builtin_expect(self->cb != 0, 0)) {
-        Vec4_106860 c = self->w->color;
-        c.w *= self->w->alpha;
-        self->cb->v2(self->w, c);
+void S_106860::Update() {
+    if (this->w != 0 && __builtin_expect(this->cb != 0, 0)) {
+        Vec4_106860 c = this->w->color;
+        c.w *= this->w->alpha;
+        this->cb->v2(this->w, c);
     }
 }
 #else

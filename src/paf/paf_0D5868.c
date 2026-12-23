@@ -104,10 +104,12 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000CEFE4);
 struct TextFont100 {
     u8 pad0[0x14];
     float scale;
+
+    s32 GetKern(const float *kern, u16 c1, u16 c2);
 };
 
-extern "C" s32 func_0007C0CC(TextFont100 *self, const float *kern, u16 c1, u16 c2) {
-    float scale = self->scale;
+s32 TextFont100::GetKern(const float *kern, u16 c1, u16 c2) {
+    float scale = this->scale;
     if (kern != NULL && scale > 0.0f) {
         bool b1 = (c1 & 0xFF00) == 0;
         bool b2 = (c2 & 0xFF00) == 0;
@@ -149,7 +151,7 @@ extern "C" s32 func_000D59E8(void *a0, WStr_D59E8 *str, u32 start, u32 end, Text
         if (func_000C5BB0(a4, a0, cur, 0, 0, &w) != 0) {
             total += w;
             if (i < end - 1) {
-                total += func_0007C0CC(a4, a5, cur, next);
+                total += ((TextFont100 *)a4)->GetKern((const float *)a5, cur, next);
             }
         }
         cur = next;
@@ -241,7 +243,7 @@ extern "C" s32 func_0007C264(void *a0, void *surfPtr_, s32 x, s32 y, const void 
                     }
                     x += g.advance;
                     if (n > 1) {
-                        x += ((s32 (*)(Font_7C264 *, void *, u16, u16))func_0007C0CC)(font, kernCtx, str[0], str[1]);
+                        x += ((TextFont100 *)font)->GetKern((const float *)kernCtx, str[0], str[1]);
                     }
                 }
             }
@@ -440,6 +442,8 @@ struct Timer_D5FD4 {
     float delay;
     s32 state;
     u32 flags;
+
+    float Step(float dt);
 };
 extern "C" float func_000D5FD4(Timer_D5FD4 *, float);
 extern "C" void func_000D5F18(void *o, s32 f);
@@ -542,56 +546,56 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F3C);
 
 #if FW_VERSION == 100
 extern const float D_00199A7C;
-extern "C" float func_000D5FD4(Timer_D5FD4 *self, float dt) {
+float Timer_D5FD4::Step(float dt) {
     dt *= D_001A47AC;
-    if (self->state == 2) {
-        s32 mode = self->flags & 0xFF00;
+    if (this->state == 2) {
+        s32 mode = this->flags & 0xFF00;
         if (mode != 0) switch (mode) {
         case 0x100:
         case 0x400:
-            self->state = 1;
-            self->cur = 0.0f;
+            this->state = 1;
+            this->cur = 0.0f;
             break;
         case 0xC00:
-            self->cur = self->duration;
-            self->state = 1;
+            this->cur = this->duration;
+            this->state = 1;
             break;
         }
     }
-    if ((self->flags & 0xFF00) == 0xC00) {
-        self->cur -= D_001A47A8 * dt;
+    if ((this->flags & 0xFF00) == 0xC00) {
+        this->cur -= D_001A47A8 * dt;
     } else {
-        self->cur += D_001A47A8 * dt;
+        this->cur += D_001A47A8 * dt;
     }
-    switch (self->state) {
+    switch (this->state) {
     case 0:
-        if (self->cur >= self->delay) {
-            self->state = 1;
-            self->cur = 0.0f;
+        if (this->cur >= this->delay) {
+            this->state = 1;
+            this->cur = 0.0f;
         }
         break;
     case 1: {
-        float v = func_000D5F3C((char *) self, self->cur * self->invDur, self->flags & 0xFF);
-        self->val = v;
-        u32 mode = self->flags & 0xFF00;
+        float v = func_000D5F3C((char *) this, this->cur * this->invDur, this->flags & 0xFF);
+        this->val = v;
+        u32 mode = this->flags & 0xFF00;
         if (mode != 0xC00 && v >= D_00199A7C) {
-            self->state = 2;
-            self->val = D_00199A7C;
+            this->state = 2;
+            this->val = D_00199A7C;
             if (mode == 0x400) {
-                self->flags = (self->flags & 0xFFFF00FF) | 0xC00;
+                this->flags = (this->flags & 0xFFFF00FF) | 0xC00;
             }
-        } else if (mode == 0xC00 && self->val <= 0.0f) {
-            self->flags = (self->flags & 0xFFFF00FF) | 0x400;
-            self->state = 2;
-            self->val = 0.0f;
+        } else if (mode == 0xC00 && this->val <= 0.0f) {
+            this->flags = (this->flags & 0xFFFF00FF) | 0x400;
+            this->state = 2;
+            this->val = 0.0f;
         }
         break;
     }
     case 2:
-        self->cur = self->duration;
+        this->cur = this->duration;
         break;
     }
-    return self->val;
+    return this->val;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);

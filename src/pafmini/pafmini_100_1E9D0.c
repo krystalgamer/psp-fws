@@ -11,6 +11,8 @@ struct PngDec_1E9D0 {
     u8 pad12[0x1A];
     s32 f2C;
     s32 f30;
+
+    s32 Decode(u8 *a1, s32 a2, s32 (*a3)(void *), void *a4);
 };
 extern "C" {
 s32 func_0001E80C(void *);
@@ -18,26 +20,26 @@ s32 func_0001EAD0(void *, u8 *, s32, s32 (*)(void *), void *);
 s32 func_0001EBF4(void *, u8 *, s32, s32 (*)(void *), void *);
 s32 func_0001EE00(void *, u8 *, s32, s32 (*)(void *), void *);
 }
-extern "C" s32 func_0001E9D0(PngDec_1E9D0 *self, u8 *a1, s32 a2, s32 (*a3)(void *), void *a4) {
+s32 PngDec_1E9D0::Decode(u8 *a1, s32 a2, s32 (*a3)(void *), void *a4) {
     s32 ret;
-    if (self->f11 == 0) {
-        if (__builtin_expect(func_0001E80C(self) == 0, 1)) {
+    if (this->f11 == 0) {
+        if (__builtin_expect(func_0001E80C(this) == 0, 1)) {
             ret = 0;
             goto out;
         }
     }
     s32 r;
-    if (self->f30 == 3) {
-        s32 bpp = self->f2C;
+    if (this->f30 == 3) {
+        s32 bpp = this->f2C;
         if (bpp == 4) {
-            r = func_0001EE00(self, a1, a2, a3, a4);
+            r = func_0001EE00(this, a1, a2, a3, a4);
         } else if (bpp == 2) {
-            r = func_0001EBF4(self, a1, a2, a3, a4);
+            r = func_0001EBF4(this, a1, a2, a3, a4);
         } else {
-            r = func_0001EAD0(self, a1, a2, a3, a4);
+            r = func_0001EAD0(this, a1, a2, a3, a4);
         }
     } else {
-        r = func_0001EAD0(self, a1, a2, a3, a4);
+        r = func_0001EAD0(this, a1, a2, a3, a4);
     }
     ret = 0;
     if (r != 0) {

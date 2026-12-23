@@ -373,12 +373,14 @@ struct Obj_42D64 {
     Rect_42D64 r18;
     u8 pad28[0x64 - 0x28];
     s32 f64;
+
+    s32 GetKind() const;
 };
 
-extern "C" s32 func_00042D64(const Obj_42D64 *self) {
-    if (self->f64 >= 4) {
+s32 Obj_42D64::GetKind() const {
+    if (this->f64 >= 4) {
         s32 one = 1;
-        if (!(self->r18.GetSize() == self->r4.GetSize()) && !(self->r18.GetSize() == Sz_42D64(one, one))) return 0;
+        if (!(this->r18.GetSize() == this->r4.GetSize()) && !(this->r18.GetSize() == Sz_42D64(one, one))) return 0;
     }
     return 1;
 }

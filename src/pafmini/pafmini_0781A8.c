@@ -40,12 +40,14 @@ struct S_781DC {
     W_781DC *w;
     u32 pad8[5];
     Cb_781DC *cb;
+
+    void Update();
 };
-extern "C" void func_000781DC(S_781DC *self) {
-    if (self->w != 0 && __builtin_expect(self->cb != 0, 0)) {
-        Vec4_781DC c = self->w->color;
-        c.w *= self->w->alpha;
-        self->cb->v2(self->w, c);
+void S_781DC::Update() {
+    if (this->w != 0 && __builtin_expect(this->cb != 0, 0)) {
+        Vec4_781DC c = this->w->color;
+        c.w *= this->w->alpha;
+        this->cb->v2(this->w, c);
     }
 }
 #else

@@ -24,10 +24,14 @@ struct Obj_49EB8 {
     Rect_49F68 rect;
     u8 pad20[0x20];
     s32 mode;
+
+    Dim2_4A074 GetDim(s32 level);
+
+    Rect_49F68 GetRect(s32 level);
 };
-extern "C" Dim2_4A074 func_00049EB8(Obj_49EB8 *self, s32 level) {
-    if (self->mode == 1) {
-        Dim2_4A074 sz = self->ext;
+Dim2_4A074 Obj_49EB8::GetDim(s32 level) {
+    if (this->mode == 1) {
+        Dim2_4A074 sz = this->ext;
         for (s32 i = 0; i < level; i++) {
             s32 two = 2;
             sz += Dim2_4A074(1, 1);
@@ -35,12 +39,12 @@ extern "C" Dim2_4A074 func_00049EB8(Obj_49EB8 *self, s32 level) {
         }
         return sz;
     }
-    return self->ext;
+    return this->ext;
 }
 
-extern "C" Rect_49F68 func_00049F68(Obj_49EB8 *self, s32 level) {
-    if (self->mode == 1) {
-        Rect_49F68 r = self->rect;
+Rect_49F68 Obj_49EB8::GetRect(s32 level) {
+    if (this->mode == 1) {
+        Rect_49F68 r = this->rect;
         for (s32 i = 0; i < level; i++) {
             s32 two = 2;
             Dim2_4A074 o1(1, 1);
@@ -52,14 +56,14 @@ extern "C" Rect_49F68 func_00049F68(Obj_49EB8 *self, s32 level) {
         }
         return r;
     }
-    return self->rect;
+    return this->rect;
 }
 
 extern "C" s32 func_00049E60(s32);
 
 extern "C" s32 func_0004A074(u8 *self, s32 a1) {
     s32 bpp = func_00049E60(*(s32 *)(self + 0x38));
-    Dim2_4A074 d = func_00049EB8((Obj_49EB8 *)self, a1);
+    Dim2_4A074 d = ((Obj_49EB8 *)self)->GetDim(a1);
     s32 bytes = (bpp * d.w + 7) / 8;
     s32 align = *(u16 *)(self + 0x48);
     return ((bytes + align - 1) / align) * align;

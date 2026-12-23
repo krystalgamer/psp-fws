@@ -274,12 +274,14 @@ static inline VecIter_CD56C insert_73E44(Vec_CD56C *v, VecIter_CD56C pos, const 
 struct Obj_73E44 {
     s32 f0;
     Vec_CD56C vec;
+
+    bool Push(const paf::PhEvent *val, s32 idx);
 };
-extern "C" bool func_00073E44(Obj_73E44 *self, const paf::PhEvent *val, s32 idx) {
-    if (val == 0 || idx < 0 || idx >= self->vec.size()) {
+bool Obj_73E44::Push(const paf::PhEvent *val, s32 idx) {
+    if (val == 0 || idx < 0 || idx >= this->vec.size()) {
         return false;
     }
-    insert_73E44(&self->vec, self->vec.begin().add(idx), *val);
+    insert_73E44(&this->vec, this->vec.begin().add(idx), *val);
     return true;
 }
 

@@ -337,9 +337,11 @@ struct Vec_EEE10 {
 struct Obj_EEE10 {
     u8 pad[0x550];
     Vec_EEE10 list;
+
+    void Update();
 };
 
-extern "C" void func_000EEE10(Obj_EEE10 *self) {
+void Obj_EEE10::Update() {
     sceGuDisable(10);
     func_0011C128(0xFF404040);
     Vec3_EEE10 pos;
@@ -357,7 +359,7 @@ extern "C" void func_000EEE10(Obj_EEE10 *self) {
     sceGuMaterial(4, 0xFFFFFF);
     func_0011C18C(7);
     ((void (*)(s32))func_0011C16C)(-1);
-    for (VecIter_EEE10 it = self->list.begin(); it != self->list.end(); it++) {
+    for (VecIter_EEE10 it = this->list.begin(); it != this->list.end(); it++) {
         if (func_000DB478(*it)) {
             func_000DB708(*it);
         }

@@ -31,31 +31,35 @@ struct MpegPsmf {
     u8 *epMap;
     u8 *curEntry;
     u8 *curData;
+
+    s32 GetStream(s32 a1, s32 a2);
+
+    s32 SelectStream(s32 idx);
 };
 
 extern "C" s32 func_00168B34(void *, s32);
 
-extern "C" s32 func_00168A88(MpegPsmf *self, s32 a1, s32 a2) {
+s32 MpegPsmf::GetStream(s32 a1, s32 a2) {
     s32 ret = 0;
     s32 idx;
 
-    if ((self->status & 0xE) != 0xE) {
+    if ((this->status & 0xE) != 0xE) {
         ret = 0x80615001;
         goto end;
     }
-    if ((u32)(self->status >> 4) >= 3U) {
+    if ((u32)(this->status >> 4) >= 3U) {
         ret = 0x80615004;
     } else {
-        idx = func_00168BAC(self, a1, a2);
+        idx = func_00168BAC(this, a1, a2);
         if (idx >= 0) {
-            ret = func_00168B34(self, idx);
+            ret = func_00168B34(this, idx);
         }
     }
     if (ret == 0) {
-        self->status |= 1;
-        self->curStream = idx;
+        this->status |= 1;
+        this->curStream = idx;
     } else {
-        self->status = (self->status >> 1) << 1;
+        this->status = (this->status >> 1) << 1;
     }
 end:
     return ret;
@@ -65,22 +69,21 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A88);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00168B34(void *self_v, s32 idx) {
-    MpegPsmf *self = (MpegPsmf *)self_v;
-    u8 *ep = self->epMap;
+s32 MpegPsmf::SelectStream(s32 idx) {
+    u8 *ep = this->epMap;
     if (idx >= ep[5]) {
-        self->curEntry = 0;
-        self->curData = 0;
+        this->curEntry = 0;
+        this->curData = 0;
         return 0x80615100;
     }
     u8 *p = &ep[6];
     p = &p[idx << 4];
-    self->curEntry = p;
+    this->curEntry = p;
     u32 off = func_0016B084((s32)(p + 4));
     if (off == 0) {
-        self->curData = 0;
+        this->curData = 0;
     } else {
-        self->curData = self->base + off;
+        this->curData = this->base + off;
     }
     return 0;
 }

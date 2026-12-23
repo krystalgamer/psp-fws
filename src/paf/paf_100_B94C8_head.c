@@ -160,9 +160,11 @@ struct ObjB981C {
     u8 pad[0x38];
     float f38;
     float f3C;
+
+    s32 SetRes(float f0, float f1);
 };
-extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
-    if (self == 0) {
+s32 ObjB981C::SetRes(float f0, float f1) {
+    if (this == 0) {
         return 0x80460002;
     }
     if ((double) f0 <= 0.0) {
@@ -171,8 +173,8 @@ extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
     if ((double) f1 <= 0.0) {
         return 0x80460003;
     }
-    self->f38 = f0;
-    self->f3C = f1;
+    this->f38 = f0;
+    this->f3C = f1;
     return 0;
 }
 #else

@@ -34,13 +34,15 @@ struct Obj_388C4 {
     s32 f0, f4;
     Extent_388C4 extent;
     Extent_388C4 GetExtent() const { return extent; }
+
+    s32 SetSrc(s32 src);
 };
-extern "C" s32 func_000388C4(Obj_388C4 *self, s32 src) {
-    for (s32 y = 0; y < self->GetExtent().w; y++) {
+s32 Obj_388C4::SetSrc(s32 src) {
+    for (s32 y = 0; y < this->GetExtent().w; y++) {
         s32 row = func_0004A158(src, y);
-        for (s32 x = 0; x < self->GetExtent().h; x++) {
+        for (s32 x = 0; x < this->GetExtent().h; x++) {
             Point_388C4 pt(y, x);
-            func_00049800((s32)self, (s32)&pt, row);
+            func_00049800((s32)this, (s32)&pt, row);
         }
     }
     return 1;
@@ -54,10 +56,13 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049BD0);
 #endif
 
 #if FW_VERSION == 100
+struct Img_49CB0;
 struct Obj_49CB0 {
     u8 pad[8];
     s32 f08;
     s32 f0C;
+
+    s32 Attach(Img_49CB0 *img);
 };
 struct Img_49CB0 {
     u8 pad[0x4C];
@@ -66,10 +71,10 @@ struct Img_49CB0 {
 };
 extern "C" s32 func_00049E60(s32);
 extern "C" s32 func_0004987C(Obj_49CB0 *, s32, s32);
-extern "C" s32 func_00049CB0(Obj_49CB0 *self, Img_49CB0 *img) {
+s32 Obj_49CB0::Attach(Img_49CB0 *img) {
     s32 stride = (func_00049E60(img->f50) / 8) * img->f4C;
-    for (s32 i = 0; i < self->f08 * self->f0C; i++) {
-        func_0004987C(self, i, stride);
+    for (s32 i = 0; i < this->f08 * this->f0C; i++) {
+        func_0004987C(this, i, stride);
     }
     return 1;
 }

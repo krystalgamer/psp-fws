@@ -244,12 +244,14 @@ static inline VecIter_48E2C insert_5FD88(Vec_48E2C *v, VecIter_48E2C pos, const 
 struct Obj_5FD88 {
     s32 f0;
     Vec_48E2C vec;
+
+    bool Push(const paf::PhEvent *val, s32 idx);
 };
-extern "C" bool func_0005FD88(Obj_5FD88 *self, const paf::PhEvent *val, s32 idx) {
-    if (val == 0 || idx < 0 || idx >= self->vec.size()) {
+bool Obj_5FD88::Push(const paf::PhEvent *val, s32 idx) {
+    if (val == 0 || idx < 0 || idx >= this->vec.size()) {
         return false;
     }
-    insert_5FD88(&self->vec, self->vec.begin().add(idx), *val);
+    insert_5FD88(&this->vec, this->vec.begin().add(idx), *val);
     return true;
 }
 
