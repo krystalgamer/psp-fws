@@ -351,11 +351,10 @@ struct Obj_45198 {
     u8 pad[0xB8];
     Vec_45198 vec;
 };
-struct Dlg_45198 { s32 Method(s32 target); };
+struct Dlg_45198 : Obj_45198 { s32 Method(s32 target); };
 s32 Dlg_45198::Method(s32 target) {
-    Obj_45198 *self = (Obj_45198 *)((char *)this);
-    for (s32 i = 0; i < self->vec.size(); i++) {
-        if (self->vec[i] == target) {
+    for (s32 i = 0; i < this->vec.size(); i++) {
+        if (this->vec[i] == target) {
             return i;
         }
     }
@@ -1058,7 +1057,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_5BD9C", func_000469D4);
 
 #if FW_VERSION == 100
 
-struct Dlg_46AC8 { s32 Method(void *a1); };
+struct Dlg_46AC8 : Obj_469D4 { s32 Method(void *a1); };
 s32 Dlg_46AC8::Method(void *a1) {
     RcPtr_46888 tex(0);
     if (D_000E1F28 != 0) {
@@ -1067,7 +1066,7 @@ s32 Dlg_46AC8::Method(void *a1) {
         }
         return 0;
     }
-    return ((Obj_469D4 *)this)->Update();
+    return this->Update();
 }
 
 static inline void set_v50_46BF0(void *w, vec4 const &v) {
@@ -1253,15 +1252,20 @@ void paf::MessageBox::SetColor(float r, float g, float b, float a) {
 
 struct Vec4_5E584 { float x, y; s32 z; float w; };
 
-struct Dlg_5E584 { void Method(float x, float y); };
+struct Dlg_5E584 {
+    u8 pad0[0x40];
+    float v40[4];
+    u8 f50;
+    void Method(float x, float y);
+};
 void Dlg_5E584::Method(float x, float y) {
-    Vec4_5E584 *v = (Vec4_5E584 *) (((char *)this) + 0x40);
-    *(float *) (((char *)this) + 0x40) = x;
-    v->w = 1.0f;
-    v->y = y;
-    *(u8 *) (((char *)this) + 0x50) = 0;
-    v->z = 0;
-    func_0004540C(((char *)this));
+    float *v = this->v40;
+    *v = x;
+    v[3] = 1.0f;
+    v[1] = y;
+    this->f50 = 0;
+    *(s32 *)(v + 2) = 0;
+    func_0004540C(this);
 }
 
 extern "C" void func_0004722C(char *p, float a, float b) {

@@ -363,11 +363,10 @@ struct Obj_C9898 {
     u8 pad[0xB8];
     Vec_C9898 vec;
 };
-struct Dlg_C9898 { s32 Method(s32 target); };
+struct Dlg_C9898 : Obj_C9898 { s32 Method(s32 target); };
 s32 Dlg_C9898::Method(s32 target) {
-    Obj_C9898 *self = (Obj_C9898 *)((char *)this);
-    for (s32 i = 0; i < self->vec.size(); i++) {
-        if (self->vec[i] == target) {
+    for (s32 i = 0; i < this->vec.size(); i++) {
+        if (this->vec[i] == target) {
             return i;
         }
     }
@@ -726,10 +725,10 @@ extern "C" void func_000CA494(void *w, int, int, char *o) {
 }
 
 
-struct Dlg_CA50C { s32 Method(s32 a1, s32 a2, char *obj); };
+struct Dlg_CA50C : paf::PhWidget { s32 Method(s32 a1, s32 a2, char *obj); };
 s32 Dlg_CA50C::Method(s32 a1, s32 a2, char *obj) {
     obj[0xF0] = 1;
-    return ((paf::PhWidget *)(((char *)this)))->SetTimeout(2, 0.0f, 0, 0);
+    return this->SetTimeout(2, 0.0f, 0, 0);
 }
 
 void func_000CA53C(s32 arg0, s32 arg1, void *arg2) {
@@ -1081,7 +1080,7 @@ INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_000CB0D4);
 
 #if FW_VERSION == 100
 
-struct Dlg_CB1C8 { s32 Method(void *a1); };
+struct Dlg_CB1C8 : Obj_CB0D4 { s32 Method(void *a1); };
 s32 Dlg_CB1C8::Method(void *a1) {
     RcPtr_CAF88 tex(0);
     if (D_001A5BA0 != 0) {
@@ -1090,7 +1089,7 @@ s32 Dlg_CB1C8::Method(void *a1) {
         }
         return 0;
     }
-    return ((Obj_CB0D4 *)this)->Update();
+    return this->Update();
 }
 
 static inline void set_v50_CB2F0(void *w, vec4 const &v) {
@@ -1276,15 +1275,20 @@ void paf::MessageBox::SetColor(float r, float g, float b, float a) {
 
 struct Vec4_72600 { float x, y; s32 z; float w; };
 
-struct Dlg_72600 { void Method(float x, float y); };
+struct Dlg_72600 {
+    u8 pad0[0x40];
+    float v40[4];
+    u8 f50;
+    void Method(float x, float y);
+};
 void Dlg_72600::Method(float x, float y) {
-    Vec4_72600 *v = (Vec4_72600 *) (((char *)this) + 0x40);
-    *(float *) (((char *)this) + 0x40) = x;
-    v->w = 1.0f;
-    v->y = y;
-    *(u8 *) (((char *)this) + 0x50) = 0;
-    v->z = 0;
-    func_000C9B0C(((char *)this));
+    float *v = this->v40;
+    *v = x;
+    v[3] = 1.0f;
+    v[1] = y;
+    this->f50 = 0;
+    *(s32 *)(v + 2) = 0;
+    func_000C9B0C(this);
 }
 
 extern "C" void func_000CB92C(char *p, float a, float b);

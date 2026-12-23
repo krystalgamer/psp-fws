@@ -1013,14 +1013,18 @@ s32 func_000A0854(s32 *p) {
 #if FW_VERSION == 100
 extern const char D_00107E10[];
 
-struct Dat_A08A8 { u8 * Method(s32 idx, s32 *out); };
+struct Dat_A08A8 {
+    u8 pad0[0x44];
+    u8 *f44;
+    u8 * Method(s32 idx, s32 *out);
+};
 u8 * Dat_A08A8::Method(s32 idx, s32 *out) {
     *out = 0;
-    if (idx < 0 || idx >= func_0009EE28(((u8 *)this), out)) {
+    if (idx < 0 || idx >= func_0009EE28((u8 *)this, out)) {
         if (*out != 0) return (u8 *)D_00107E10;
         idx = 0;
     }
-    return *(u8 **)(((u8 *)this) + 0x44) + idx * 0xA8 + 0x60;
+    return this->f44 + idx * 0xA8 + 0x60;
 }
 #endif
 
@@ -2048,10 +2052,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A26A8);
 #if FW_VERSION == 100
 extern "C" u32 func_000A3794(u8 *buf, s32 pos, u32 n);
 
-struct Dat_A28B0 { s32 Method(); };
+struct Dat_A28B0 {
+    u16 pad0;
+    u16 idx;
+    u8 *ctx;
+    s32 Method();
+};
 s32 Dat_A28B0::Method() {
-    u8 *ctx = *(u8 **) (((u8 *)this) + 4);
-    u16 idx = *(u16 *) (((u8 *)this) + 2);
+    u8 *ctx = this->ctx;
+    u16 idx = this->idx;
     u16 lo = *(u16 *) (ctx + 0x10E);
     u8 *ctx2;
     u8 *ctx3;
@@ -2060,13 +2069,13 @@ s32 Dat_A28B0::Method() {
     }
     s32 bits = *(s32 *) (ctx + 0x70);
     u32 off = func_000A3794(*(u8 **) (ctx + 0x1F4), (idx - lo) * bits, bits);
-    ctx2 = *(u8 **) (((u8 *)this) + 4);
+    ctx2 = this->ctx;
     if (off == (1 << *(s32 *) (ctx2 + 0x70)) - 1) {
         return 0;
     }
     s32 bits2 = *(s32 *) (ctx2 + 0x74);
     u32 v = func_000A3794(*(u8 **) (ctx2 + 0x1F8), off * bits2, bits2);
-    ctx3 = *(u8 **) (((u8 *)this) + 4);
+    ctx3 = this->ctx;
     return *(s32 *) (ctx3 + 0x1FC) + v * *(u16 *) (ctx3 + 0x158);
 }
 #endif

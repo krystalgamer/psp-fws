@@ -1076,22 +1076,21 @@ struct Obj_DFEEC {
     void *bar35C;
 };
 struct Info_E1188 { static void Method(char *self, char *p); };
-struct Info_DFEEC { s32 Method(float y); };
+struct Info_DFEEC : Obj_DFEEC { s32 Method(float y); };
 s32 Info_DFEEC::Method(float y) {
-    Obj_DFEEC *self = (Obj_DFEEC *)((void *)this);
-    if (self->flag330 == 0) return -1;
+    if (this->flag330 == 0) return -1;
     if (y < 6.0f) {
         y = 0.0f;
-    } else if (self->f338 - self->f324 - 6.0f < y) {
-        y = self->f338 - self->f324;
+    } else if (this->f338 - this->f324 - 6.0f < y) {
+        y = this->f338 - this->f324;
     }
-    self->f348 = y;
-    self->f340 = y;
-    self->flag332 = 1;
-    self->f344 = self->f33C;
-    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)Info_E1188::Method, 0);
-    if (self->bar35C != 0) {
-        func_000EF900(self->bar35C, y, 200.0f, 0);
+    this->f348 = y;
+    this->f340 = y;
+    this->flag332 = 1;
+    this->f344 = this->f33C;
+    scePaf_DDA68BE8(this, 0x1000009, 200.0f, 0.0f, 0, (void *)Info_E1188::Method, 0);
+    if (this->bar35C != 0) {
+        func_000EF900(this->bar35C, y, 200.0f, 0);
     }
     return 0;
 }
@@ -1213,14 +1212,13 @@ extern s32 D_0019A0D8[];
 extern bool D_0019A0E0[];
 extern s32 D_0019A0E4[];
 
-struct Info_E0308 { void Method(s32 count); };
+struct Info_E0308 : Obj_E0308 { void Method(s32 count); };
 void Info_E0308::Method(s32 count) {
-    Obj_E0308 *self = (Obj_E0308 *)((void *)this);
     for (s32 i = 0; i < count; i++) {
         PhLabelText_E0308 *zero = 0;
         RowVec_E0308 row(2, zero);
         for (s32 j = 0; j < 2; j++) {
-            row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(self->w358, 0);
+            row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(this->w358, 0);
             row[j]->vfunc70(0x1B, 7.02f);
             row[j]->vfunc70(0x20, 1.17f);
             row[j]->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1232,10 +1230,10 @@ void Info_E0308::Method(s32 count) {
             row[j]->vfunc68(0x21, D_0019A0E0[j]);
             row[j]->vfunc6C(0x24, D_0019A0E4[j]);
             row[j]->vfunc70(0x14, 0.0f);
-            row[j]->SetColor(self->color210);
-            row[j]->SetAlpha(1, self->f208);
+            row[j]->SetColor(this->color210);
+            row[j]->SetAlpha(1, this->f208);
         }
-        func_000E1770((V_1770 *)self->arr370, (E_1770 *)&row);
+        func_000E1770((V_1770 *)this->arr370, (E_1770 *)&row);
     }
 }
 #else
@@ -1275,21 +1273,20 @@ struct Obj_E0650 {
     Items_E0650 items;
     Rows_E0650 rows;
 };
-struct Info_E0650 { void Method(int count); };
+struct Info_E0650 : Obj_E0650 { void Method(int count); };
 void Info_E0650::Method(int count) {
-    Obj_E0650 *self = (Obj_E0650 *)((void *)this);
     for (s32 i = 0; i < count; i++) {
-        Row_E0650 row = self->rows.back();
+        Row_E0650 row = this->rows.back();
         for (s32 j = 0; j < 2; j++) {
             row[j]->DestroyWidget();
         }
-        self->rows.pop_back();
+        this->rows.pop_back();
     }
-    func_0007DD34((s32)self);
-    while (self->items.size() != 0) {
-        Item_E0650 item = self->items.back();
-        if (item.idx < self->rows.size()) break;
-        self->items.pop_back();
+    func_0007DD34((s32)this);
+    while (this->items.size() != 0) {
+        Item_E0650 item = this->items.back();
+        if (item.idx < this->rows.size()) break;
+        this->items.pop_back();
     }
 }
 #else
