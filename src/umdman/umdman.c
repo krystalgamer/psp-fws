@@ -751,7 +751,49 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManSetDisableReadAhead);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceUmdManGetDiscInfo(s32 *info) {
+    u32 v;
+
+    if (info == NULL) {
+        return 0x80010016;
+    }
+    if (sceKernelDipswAll() & 0x10000) {
+        if (func_00001E70(0) == 0) {
+            info[1] = 0;
+        } else {
+            info[1] = 0;
+            v = sceUmdManGetUmdDiscInfo()->unk68;
+            if (v == 0) {
+                info[1] = 0;
+            } else {
+                if (v & 1) {
+                    info[1] |= 0x10;
+                }
+                if (v & 2) {
+                    info[1] |= 0x20;
+                }
+                if (v & 4) {
+                    info[1] |= 0x40;
+                }
+                if (v & 8) {
+                    info[1] |= 0x80;
+                }
+            }
+        }
+    } else {
+        if (func_0000222C() == 0) {
+            info[1] = 0;
+        } else {
+            v = func_0000A30C();
+            info[1] = v & 0xFFFF0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -870,7 +912,47 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010860);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo4VSH);
+s32 sceUmdManGetDiscInfo4VSH(s32 *info) {
+    u32 v;
+
+    if (info == NULL) {
+        return 0x80010016;
+    }
+    if (sceKernelDipswAll() & 0x10000) {
+        info[1] = 0;
+        if (func_00001E70(0) == 0) {
+            info[1] = 0;
+        } else {
+            v = sceUmdManGetUmdDiscInfo()->unk68;
+            if (v == 0) {
+                info[1] = 0;
+            } else {
+                if (v & 1) {
+                    info[1] |= 0x10;
+                }
+                if (v & 2) {
+                    info[1] |= 0x20;
+                }
+                if (v & 4) {
+                    info[1] |= 0x40;
+                }
+                if (v & 8) {
+                    info[1] |= 0x80;
+                }
+            }
+        }
+    } else {
+        if (func_0000222C() != 0) {
+            v = func_0000A30C();
+            info[1] = v & 0xFFFF0;
+            info[2] = v & 0xF;
+        } else {
+            info[2] = -1;
+            info[1] = 0;
+        }
+    }
+    return 0;
+}
 
 s32 module_start(SceSize args, void *argp)
 {
@@ -1773,7 +1855,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002B40);
 #endif
 
 #if FW_VERSION < 150
-s32 *sceUmdManGetUmdDiscInfo(void) {
+UmdManDiscInfo *sceUmdManGetUmdDiscInfo(void) {
     return &D_0000EA80;
 }
 
@@ -10536,7 +10618,7 @@ s32 func_0000B620(void) {
     return func_0000D2E8();
 }
 
-s32 sceUmdManGetDiscInfo(void *info) {
+s32 sceUmdManGetDiscInfo(s32 *info) {
     s32 ret = 0;
 
     if (info == NULL)
@@ -10616,7 +10698,7 @@ s32 sceUmdManGetReadyFlag(void) {
     return D_00019B3C;
 }
 
-s32 *sceUmdManGetUmdDiscInfo(void) {
+UmdManDiscInfo *sceUmdManGetUmdDiscInfo(void) {
     return &D_00019AC0;
 }
 
@@ -10664,7 +10746,7 @@ s32 func_0000BDB8(s32 *info) {
     if (sceUmdManMediaPresent(0) == 0)
         info[1] = 0;
     else
-        info[1] = sceUmdManGetUmdDiscInfo()[0x6C / 4];
+        info[1] = sceUmdManGetUmdDiscInfo()->unk6C;
     return 0;
 }
 
@@ -10675,7 +10757,7 @@ s32 func_0000BE14(s32 *info) {
         info[2] = -1;
         info[1] = 0;
     } else {
-        info[1] = sceUmdManGetUmdDiscInfo()[0x6C / 4];
+        info[1] = sceUmdManGetUmdDiscInfo()->unk6C;
         info[2] = 0xF;
     }
     return 0;
@@ -11081,7 +11163,7 @@ s32 sceUmdManGetReadyFlag(void) {
     return D_0001BF18;
 }
 
-M2C_UNK *sceUmdManGetUmdDiscInfo(void) {
+UmdManDiscInfo *sceUmdManGetUmdDiscInfo(void) {
     return &D_0001BE94;
 }
 #endif
