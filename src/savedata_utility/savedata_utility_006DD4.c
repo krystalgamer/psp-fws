@@ -2150,7 +2150,7 @@ s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
     void *p1c2 = item->unk1C;
     s32 id = item->unk10;
     void *w50 = obj->unk50;
-    func_0000BCA8((SdPreviewLoader *) w50, (s32)obj->unk38, (s32) ((SdSaveEntry *)p1c2)->name, id);
+    ((SdPreviewLoader *) w50)->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)p1c2)->name, id);
     return r;
 }
 #elif FW_VERSION < 282

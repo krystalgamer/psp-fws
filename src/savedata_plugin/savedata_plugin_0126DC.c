@@ -292,7 +292,7 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
     s32 first = ((Class_00022578 *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000CC00((SdPreviewLoader *) o->unk50, (SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000212C0 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000212C0 *) *it)->unk1C)->name, first);
     }
 }
 

@@ -2438,11 +2438,11 @@ s32 func_00001FF4(void *self) {
     case 2:
         return func_000021DC((SuPageCtx *)(self));
     case 3:
-        return func_00002454((SuPageCtx *)self);
+        return ((SuPageCtx *)self)->UpdateList();
     case 4:
-        return func_000026C0((SuPageCtx *)self);
+        return ((SuPageCtx *)self)->SetupList();
     case 5:
-        return func_00002860((SuPageCtx *)self);
+        return ((SuPageCtx *)self)->PopulateList();
     case 6:
         return ((s32 (*)(void *)) func_00002AD8)(self);
     case 7:
@@ -2912,8 +2912,17 @@ void func_00002A50(paf::PhWidget * h, s32 a, s32 b, SuPageCtx *o) {
     }
 }
 
+#if FW_VERSION != 100
+extern "C" s32 func_000026C0(SuPageCtx *);
+extern "C" s32 func_00009010(SuTable10 *, s32, s32);
+#endif
+
 void func_00002AD8(SuPageCtx *arg0) {
+#if FW_VERSION == 100
+    arg0->SetupList();
+#else
     func_000026C0(arg0);
+#endif
 }
 
 void func_00002AF4(s32 arg0) {
@@ -2988,7 +2997,11 @@ s32 func_00002C84(SuStateObj *arg0, s32 arg1) {
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        var_v1 = func_00009010(arg0->unk28, 0, 0x800);
+#if FW_VERSION == 100
+        var_v1 = ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
+#else
+        var_v1 = func_00009010((SuTable10 *)arg0->unk28, 0, 0x800);
+#endif
     }
     return var_v1;
 }

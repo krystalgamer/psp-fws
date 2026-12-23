@@ -386,7 +386,7 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, void *ctx) {
     func_0000328C((Class_00022578 *)((SuJobCtx *)ctx)->unk58, (s32) func_0000A958(o->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);
-    func_0000CC00((SdPreviewLoader *) ((SuJobCtx *)ctx)->unk50, o, func_0000A958(o->table, idx), idx);
+    ((SdPreviewLoader *) ((SuJobCtx *)ctx)->unk50)->Start(o, func_0000A958(o->table, idx), idx);
     w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, ((SuJobCtx *)ctx)->unk50);
     w->SetInterval(0xCC, t, func_0000E364, o);
 }

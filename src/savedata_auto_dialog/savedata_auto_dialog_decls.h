@@ -1758,7 +1758,6 @@ s32 func_00000944(s32);
 void func_00000974(SdSaveEntry *arg0, void *arg1);
 void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
-s32 func_00000A2C(SuStateObj *self, SuStateObj *p);
 void func_00000A5C(void);
 void func_00000A64(void);
 s32 func_00000AD8(void);
@@ -1831,7 +1830,6 @@ s32 func_0000420C(void);
 s32 func_00004218(SuMemBuf *arg0);
 void func_00004300(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void func_00004330(M2C_UNK **arg0, s32 arg1, s32 arg2);
-s32 func_00004470(SdPreviewLoader *self, SuTable10 * t);
 s32 func_00004504(void);
 s32 func_00004518(Class_000200B8_2 *o, s32 job);
 void func_0000456C(M2C_UNK arg0);
@@ -1898,11 +1896,9 @@ s32 func_000069B0(SuPageCtx *arg0);
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, SuPageCtx *arg1);
-s32 func_00006C28(SuPageCtx *self);
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b);
 s32 func_00006E94(SuPageCtx *self);
 s32 func_00006F0C(struct Sd2738 *o);
-s32 func_00007034(SuPageCtx *self);
 s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b);
 void func_00007224(paf::PhWidget * w, paf::PhTimer * a, int b, SuPageCtx *o);
 void func_000072DC(void);
@@ -1976,7 +1972,6 @@ void func_00009338(SuEntryTable *t, s32 idx);
 s32 func_0000935C(const char *a, const char *b, s32 len);
 void func_000093C0(const char *dir, char *out);
 s32 func_000093CC(s32 a, s32 b);
-s32 func_000093F0(SuTable10 *self, s32 x, s32 n0);
 s32 func_00009448(const char *path);
 s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n);
 s32 func_000094B4(const char *a, const char *b, char *out);
@@ -2766,9 +2761,7 @@ extern "C" s32 func_00005148(void *o, u8 flag);
 
 extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 
-extern "C" s32 func_000016F8(SuPageCtx *self, s32 arg1, s32 arg2);
 
-extern "C" s32 func_00012928(SuSfoWrap *self, u8 * buf);
 
 #endif
 extern "C" s32 func_000007A0(u8 *o, s32 fd, s32 c, s32 d, s32 e);

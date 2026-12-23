@@ -2791,7 +2791,6 @@ s32 func_00009FAC(SuStateObj *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
 void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
-s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0);
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n);
 #if FW_VERSION == 100
 s32 func_0000A408(SuStateObj *arg0, s32 arg1);
@@ -2893,7 +2892,6 @@ s32 func_0000CB48(s32);
 s32 func_0000CB80(void);
 s32 func_0000CB90_v150(void);
 s32 func_0000CBB8(void);
-void func_0000CC00(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx);
 void func_0000CCA4(void *arg0, s32 arg1);
 s32 func_0000CD7C(SdPreviewLoader *o, s32 job);
 s32 func_0000CD88(struct Unk_func_0000CD88_0 *arg0, u32 arg1);
@@ -3464,7 +3462,6 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
-extern "C" s32 func_0000CCD4(SdPreviewLoader *self, s32 b, s32 x, s32 c);
 
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {
@@ -3495,13 +3492,11 @@ extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
 extern "C" s32 func_00009B3C(SuStateObj *o);
 
-extern "C" s32 func_0000A324(SuEntryTable *self, s32 a, s32 b);
 
 extern "C" s32 func_0000FDE4(SdPreviewLoader *o);
 
 extern "C" s32 func_0000FC20(Class_000212C0 *obj, s32 job);
 
-extern "C" s32 func_00012E90(SuSfoWrap *self, u8 * buf);
 
 extern "C" s32 func_00007CB4(SuPageCtx *self, s32 job);
 
