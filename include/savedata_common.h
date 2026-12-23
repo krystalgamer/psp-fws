@@ -422,7 +422,7 @@ struct SuPageCtx {
     void *jobMgr;
     SuHost *host;
     void *pageMgr;
-    void *unk24;
+    SuDialogFlag *unk24;
     SuTable10 *table;
     void *unk2C;
     SuKeyTable *keyTable;

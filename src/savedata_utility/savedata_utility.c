@@ -2431,9 +2431,9 @@ s32 SuPageCtx::DispatchMode() {
     if (r < 0) {
         return func_00001A98(r);
     }
-    u8 *p = (u8 *) unk24;
+    SuDialogFlag *p = unk24;
     u8 c = b;
-    p[0x29] = c;
+    p->unk29 = c;
     switch (func_000008C0(this)) {
     case 2:
         return func_000021DC(this);
