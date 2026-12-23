@@ -1157,7 +1157,28 @@ s32 func_00002CE4(SceUmd9660Drive *drive, u32 *arg, SceSize size) {
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION < 201
+s32 sceUmd9660Term(void) {
+    s32 ret = func_00002778();
+    s32 i;
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < 2; i++) {
+        sceBLKUnRegister(g_umd9660Drives[i].name, i);
+        sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+        g_umd9660Drives[i].unk82C = 0;
+        g_umd9660Drives[i].unk830 = 0;
+        g_umd9660Drives[i].unk834 = 0;
+    }
+    D_00005D90.maxFiles = 0;
+    sceKernelDeleteSema(D_00005D90.semaId);
+    sceKernelDeleteHeap(D_00005D90.heapId);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660Term);
+#endif
 #endif
 
 #if FW_VERSION == 103

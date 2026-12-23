@@ -77,11 +77,13 @@ typedef struct {
     u8 sectorBuf[0x800]; /* 0x000 */
 #endif
     char name[0x20]; /* 0x800: "umd%01x:" (sceBLKRegister name) */
-    union {
-        SceUID semaId; /* 0x820 */
-        s32 unk820[4]; /* 0x820: [1] = -1, [2] = 1 at init (an array: Init/BLK close index it) */
-    };
-    s32 unk830[3]; /* 0x830: [2] = BLK open count */
+    SceUID semaId; /* 0x820 */
+    s32 unk824; /* 0x824: -1 at init */
+    s32 unk828; /* 0x828: 1 at init */
+    s32 unk82C; /* 0x82C */
+    s32 unk830; /* 0x830 */
+    s32 unk834; /* 0x834 */
+    s32 openCount; /* 0x838: BLK open count */
     SceUmd9660DiscInfo disc; /* 0x83C */
     struct SceUmdDrive *umdDrive; /* 0x860 (1.02+: 0x864) */
 } SceUmd9660Drive;
@@ -329,7 +331,11 @@ extern s32 D_0000896C;
 extern s32 D_00008CA0;
 extern s32 D_00008CB0;
 extern M2C_UNK func_000036D8;
+#if FW_VERSION < 201
+extern SceUmd9660Drive g_umd9660Drives[2] __attribute__((aligned(64))); /* cache-line aligned sector buffers */
+#else
 extern SceUmd9660Drive g_umd9660Drives[2];
+#endif
 extern u8 *g_umd9660DvdDirBuf;
 extern u8 *g_umd9660DvdSectorBuf;
 

@@ -510,7 +510,7 @@ s32 func_000023E4(s32 *arg0, void *arg1, s32 *unit, s32 arg3) {
     if (ret != 0) {
         return ret;
     }
-    drive->unk830[2]++;
+    drive->openCount++;
     drive->umdDrive = umd;
     return 0;
 }
@@ -957,7 +957,24 @@ s32 func_00002CE4(SceUmd9660Drive *drive, u32 *arg, SceSize size) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", sceUmd9660Term);
+s32 sceUmd9660Term(void) {
+    s32 ret = func_00002778();
+    s32 i;
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < 2; i++) {
+        sceBLKUnRegister(g_umd9660Drives[i].name, i);
+        sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+        g_umd9660Drives[i].unk82C = 0;
+        g_umd9660Drives[i].unk830 = 0;
+        g_umd9660Drives[i].unk834 = 0;
+    }
+    D_00005D90.maxFiles = 0;
+    sceKernelDeleteSema(D_00005D90.semaId);
+    sceKernelDeleteHeap(D_00005D90.heapId);
+    return 0;
+}
 
 s32 func_00003690(void *drive, u8 *buf, void *cmdArg) {
     struct {
