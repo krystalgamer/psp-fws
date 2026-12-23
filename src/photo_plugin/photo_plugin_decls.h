@@ -1044,6 +1044,7 @@ public:
     s32 unk8;
 };
 extern "C" u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big);
+#if FW_VERSION < 150
 class Class_000250D0 : public Class_00024EC8 {
 public:
     Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
@@ -1055,6 +1056,15 @@ public:
     PhOwnedMap *map1;           /* +0x18 */
     PhOwnedMap *map2;           /* +0x1C */
 };
+#else
+class Class_000250D0 {
+public:
+    void *unk04;
+    Class_000250D0() {}
+    Class_000250D0(Str_0000389C) {}
+    virtual ~Class_000250D0();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -3932,8 +3942,6 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void ***), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(...);
-void _ZN14Class_000250D0D0Ev(PhotoObj *arg0);
-void _ZN14Class_000250D0D1Ev(PhotoObj *arg0);
 s32 _ZN14Class_000250D0D2Ev(s32);
 s32 _ZN14Class_0002F050D2Ev(s32);
 void _ZN14Class_0002F120D2Ev(M2C_UNK **arg0);

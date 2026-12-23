@@ -1920,29 +1920,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002153C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021564);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_000250D0D2Ev);
-
-void _ZN14Class_000250D0D1Ev(PhotoObj *arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0->unk04;
-    arg0->unk00 = (s32)(&D_000250D0);
-    if (temp_a1 == 0) {
-
-    } else {
-        operator delete[]((void *) (temp_a1));
+Class_000250D0::~Class_000250D0() {
+    if (this->unk04 != 0) {
+        operator delete[](this->unk04);
     }
-}
-
-void _ZN14Class_000250D0D0Ev(PhotoObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk04;
-    arg0->unk00 = (s32)(&D_000250D0);
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002165C);
