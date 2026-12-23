@@ -301,7 +301,7 @@ extern "C" void func_0000314C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = w->unk1DC - 1;
+        s32 n = w->children.count - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -316,7 +316,7 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = w->unk1DC - 1;
+        s32 n = w->children.count - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -331,7 +331,7 @@ extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = w->unk1DC - 1;
+        s32 n = w->children.count - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;

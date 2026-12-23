@@ -427,19 +427,18 @@ struct Obj_7101C : public paf::PhWidget {
 };
 
 struct ScrollHost_5A55C;
-struct Obj_59600;
 struct S_0005AA38;
 struct V_AA8C;
 struct E_AA8C;
-extern "C" s32 func_00059600(Obj_59600 *);
+extern "C" s32 func_00059600(Obj_7101C *);
 extern "C" void func_0005AA38(S_0005AA38 *);
 extern "C" float func_0007682C(void *);
 extern "C" void func_0005AA8C(V_AA8C *, E_AA8C *);
-extern "C" void func_0005A2DC(char *);
-extern "C" void func_0005A55C(ScrollHost_5A55C *);
+extern "C" void func_0005A2DC(void *);
+extern "C" void func_0005A55C(void *);
 
 void Obj_7101C::Update() {
-    if (this->b331 != 0 && func_00059600((Obj_59600 *)this) != 0) {
+    if (this->b331 != 0 && func_00059600(this) != 0) {
         func_0005AA38((S_0005AA38 *)&this->items);
         for (u32 i = 0; i < this->arr370.size(); i++) {
             float y = (this->items.size() != 0) ? (this->items.back().y + this->f334) : 0.0f;
@@ -474,8 +473,8 @@ void Obj_7101C::Update() {
         this->last = this->items.size() - 1;
         this->b332 = 0;
         this->first = 0;
-        func_0005A2DC((char *)this);
-        func_0005A55C((ScrollHost_5A55C *)this);
+        func_0005A2DC(this);
+        func_0005A55C(this);
         paf::PhEvent ev(0x105, 0x100000, 0, 0, 0, 0, 0);
         this->DoCallBack(0x2000C, &ev);
     }
@@ -880,7 +879,7 @@ struct ChildVec_721B4 {
     ChildIt_721B4 end() { return ChildIt_721B4(data + count); }
 };
 
-struct Obj_721B4 {
+struct Layout_72EFC {
     u8 pad0[0x1D8];
     ChildVec_721B4 children;
     u8 pad1E0[0x324 - 0x1E0];
@@ -890,15 +889,16 @@ struct Obj_721B4 {
     u8 pad331[0x33C - 0x331];
     float f33C;
     float f340;
-    u8 pad344[0x35C - 0x344];
+    u8 pad344[0x354 - 0x344];
+    u32 flags;
+    paf::PhWidget *w358;
     Child_721B4 *scroll;
     s32 SetRows(s32 count, float h);
 };
 
-struct ScrollHost_5A55C;
-extern "C" void func_0005A55C(ScrollHost_5A55C *);
+extern "C" void func_0005A55C(void *);
 
-s32 Obj_721B4::SetRows(s32 count, float h) {
+s32 Layout_72EFC::SetRows(s32 count, float h) {
     if (this->b330 != 0) {
         return -1;
     }
@@ -918,8 +918,8 @@ s32 Obj_721B4::SetRows(s32 count, float h) {
         }
     }
     func_0005976C(this, count);
-    func_00072EFC((Layout_72EFC *)this);
-    func_0005A55C((ScrollHost_5A55C *)this);
+    func_00072EFC(this);
+    func_0005A55C(this);
     return 0;
 }
 #else
@@ -976,7 +976,7 @@ s32 Obj_7236C::SetVal(float val) {
     this->cur = val;
     this->target = val;
     ((void (*)(void *))func_00072EFC)(this);
-    ((void (*)(void *))func_0005A2DC)(this);
+    func_0005A2DC(this);
     if (this->unk35C != 0) {
         ((void (*)(void *, float))func_0007F134)(this->unk35C, val);
     }
@@ -1174,22 +1174,18 @@ struct Row_59AB4 {
     paf::PhWidget **begin() { return data; }
     paf::PhWidget *&operator[](u32 j) { return *(begin() + j); }
 };
-struct Rows_59AB4 {
-    Row_59AB4 *data;
-    u32 count;
-    s32 pad8, padC;
-    u32 size() const { return count; }
-    Row_59AB4 &back() { return data[size() - 1]; }
-    void pop_back() { func_0005ACE4((Unk_func_0005ACE4_0 *)this); }
+struct Rows_59AB4 : Unk_func_0005ACE4_0 {
+    s32 padC;
+    u32 size() const { return unk4; }
+    Row_59AB4 &back() { return ((Row_59AB4 *)unk0)[size() - 1]; }
+    void pop_back() { func_0005ACE4(this); }
 };
 struct Item_59AB4 { u32 idx; s32 b, c; };
-struct Items_59AB4 {
-    Item_59AB4 *data;
-    u32 count;
-    s32 pad8, padC;
-    u32 size() const { return count; }
-    Item_59AB4 &back() { return data[size() - 1]; }
-    void pop_back() { func_0005AD50((Unk_func_0005AD50_0 *)this); }
+struct Items_59AB4 : Unk_func_0005AD50_0 {
+    s32 padC;
+    u32 size() const { return unk4; }
+    Item_59AB4 &back() { return ((Item_59AB4 *)unk0)[size() - 1]; }
+    void pop_back() { func_0005AD50(this); }
 };
 struct Obj_59AB4 {
     u8 pad0[0x360];
@@ -1220,7 +1216,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00059AB4);
 struct Item_72B0C {
     s32 row;
     u32 id;
-    s32 unk8;
+    float y;
 };
 
 template<typename T>
@@ -1234,13 +1230,21 @@ struct Vec_72B0C {
 };
 
 struct Obj_72B0C {
-    u8 pad0[0x332];
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x332 - 0x328];
     u8 b332;
-    u8 pad333[0x360 - 0x333];
+    u8 pad333[0x33C - 0x333];
+    float f33C;
+    u8 pad340[0x34C - 0x340];
+    s32 first;
+    s32 last;
+    u8 pad354[0x360 - 0x354];
     Vec_72B0C<Item_72B0C> items;
     Vec_72B0C<Vec_72B0C<paf::PhHandler *> > vecs;
     void ShowItem(s32 idx);
     void HideItem(s32 idx);
+    void UpdateVisible();
 };
 
 extern "C" void func_00073310(void *, float *, void *, s32 *);
@@ -1292,16 +1296,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00072D04);
 #endif
 
 #if FW_VERSION == 100
-struct Layout_72EFC {
-    u8 pad0[0x324];
-    float f324;
-    u8 pad328[0x33C - 0x328];
-    float f33C;
-    u8 pad340[0x354 - 0x340];
-    u32 flags;
-    paf::PhWidget *w358;
-};
-
 extern "C" void func_00072EFC(Layout_72EFC *layout) {
     u32 flags = layout->flags;
     float y;
@@ -1342,66 +1336,52 @@ struct Item_5A2DC {
     float y;
 };
 
-struct List_5A2DC {
-    u8 pad[0x324];
-    float f324;
-    u8 pad2[0x33C - 0x328];
-    float f33C;
-    u8 pad3[0x34C - 0x340];
-    s32 first;
-    s32 last;
-    u8 pad4[0x360 - 0x354];
-    Vec_5A2DC<Item_5A2DC> items;
-};
-
-struct Info_5A2DC { void Method(); };
-void Info_5A2DC::Method() {
-    List_5A2DC *self = (List_5A2DC *)((char *)this);
-    float lo = self->f33C - 0.1f;
-    float hi = self->f33C + self->f324 + 0.1f;
-    if (lo < self->items[self->first].y) {
-        for (s32 i = self->first - 1; i >= 0; i--) {
-            if (!(lo < self->items[i].y)) {
-                self->first = i + 1;
+void Obj_72B0C::UpdateVisible() {
+    float lo = this->f33C - 0.1f;
+    float hi = this->f33C + this->f324 + 0.1f;
+    if (lo < this->items[this->first].y) {
+        for (s32 i = this->first - 1; i >= 0; i--) {
+            if (!(lo < this->items[i].y)) {
+                this->first = i + 1;
                 break;
             }
-            ((Obj_72B0C *)self)->ShowItem(i);
+            this->ShowItem(i);
             if (i == 0) {
-                self->first = 0;
+                this->first = 0;
             }
         }
-    } else if (self->items[self->first].y <= lo) {
-        for (s32 i = self->first; i < self->items.size(); i++) {
-            if (!(self->items[i].y <= lo)) {
-                self->first = i;
+    } else if (this->items[this->first].y <= lo) {
+        for (s32 i = this->first; i < (s32)this->items.size(); i++) {
+            if (!(this->items[i].y <= lo)) {
+                this->first = i;
                 break;
             }
-            ((Obj_72B0C *)self)->HideItem(i);
-            if (i == self->items.size() - 1) {
-                self->first = i;
+            this->HideItem(i);
+            if (i == (s32)this->items.size() - 1) {
+                this->first = i;
             }
         }
     }
-    if (hi <= self->items[self->last].y) {
-        for (s32 i = self->last; i >= 0; i--) {
-            if (!(hi <= self->items[i].y)) {
-                self->last = i;
+    if (hi <= this->items[this->last].y) {
+        for (s32 i = this->last; i >= 0; i--) {
+            if (!(hi <= this->items[i].y)) {
+                this->last = i;
                 break;
             }
-            ((Obj_72B0C *)self)->HideItem(i);
+            this->HideItem(i);
             if (i == 0) {
-                self->last = 0;
+                this->last = 0;
             }
         }
-    } else if (self->items[self->last].y < hi) {
-        for (s32 i = self->last + 1; i < self->items.size(); i++) {
-            if (!(self->items[i].y < hi)) {
-                self->last = i - 1;
+    } else if (this->items[this->last].y < hi) {
+        for (s32 i = this->last + 1; i < (s32)this->items.size(); i++) {
+            if (!(this->items[i].y < hi)) {
+                this->last = i - 1;
                 break;
             }
-            ((Obj_72B0C *)self)->ShowItem(i);
-            if (i == self->items.size() - 1) {
-                self->last = i;
+            this->ShowItem(i);
+            if (i == (s32)this->items.size() - 1) {
+                this->last = i;
             }
         }
     }
@@ -1937,66 +1917,65 @@ struct PhIPAddr_73CE8 {
     WidgetV_73CE8 *focus;
     paf::PhNumSpin *spins[4];
     WidgetV_73CE8 *dots[3];
+    s32 Method();
 };
 
-struct Info_73CE8 { s32 Method(); };
-s32 Info_73CE8::Method() {
-    PhIPAddr_73CE8 *self = (PhIPAddr_73CE8 *)((void *)this);
+s32 PhIPAddr_73CE8::Method() {
     WidgetV_73CE8 *bg = (WidgetV_73CE8 *)::operator new(0x330);
     AppearBg_87DA4 *app = new AppearBg_87DA4();
-    func_000763DC((W_5C638 *)bg, (paf::PhWidget *)self, (paf::PhAppear *)app);
-    self->bg = bg;
+    func_000763DC((W_5C638 *)bg, (paf::PhWidget *)this, (paf::PhAppear *)app);
+    this->bg = bg;
     bg->call6C(0xF, 0x20);
-    self->bg->call6C(0x19, 1);
-    self->bg->SetColor(self->color210);
-    self->bg->SetVisible(1, self->unk208);
-    self->bg->SetDisp(0, 0);
+    this->bg->call6C(0x19, 1);
+    this->bg->SetColor(this->color210);
+    this->bg->SetVisible(1, this->unk208);
+    this->bg->SetDisp(0, 0);
 
     WidgetV_73CE8 *focus = (WidgetV_73CE8 *)::operator new(0x340);
-    func_0006CDC0(focus, self, 0);
-    self->focus = focus;
-    focus->SetCallBack(0x80001, (CbFn_73CE8)func_0005C1A8, self);
-    self->focus->SetCallBack(0x180004, (CbFn_73CE8)func_0005C234, self);
-    self->focus->SetCallBack(0x180005, (CbFn_73CE8)func_0005C260, self);
-    self->focus->SetCallBack(0x20001, (CbFn_73CE8)func_00074BF8, self);
-    self->focus->SetCallBack(0x20002, (CbFn_73CE8)func_00074CF0, self);
-    self->focus->SetCallBack(0x20003, (CbFn_73CE8)func_0005C33C, self);
-    self->focus->SetCallBack(0x20004, (CbFn_73CE8)func_0005C368, self);
-    self->focus->SetCallBack(0x20005, (CbFn_73CE8)func_0005C394, self);
-    self->focus->SetCallBack(0x20006, (CbFn_73CE8)func_0005C3C0, self);
+    func_0006CDC0(focus, this, 0);
+    this->focus = focus;
+    focus->SetCallBack(0x80001, (CbFn_73CE8)func_0005C1A8, this);
+    this->focus->SetCallBack(0x180004, (CbFn_73CE8)func_0005C234, this);
+    this->focus->SetCallBack(0x180005, (CbFn_73CE8)func_0005C260, this);
+    this->focus->SetCallBack(0x20001, (CbFn_73CE8)func_00074BF8, this);
+    this->focus->SetCallBack(0x20002, (CbFn_73CE8)func_00074CF0, this);
+    this->focus->SetCallBack(0x20003, (CbFn_73CE8)func_0005C33C, this);
+    this->focus->SetCallBack(0x20004, (CbFn_73CE8)func_0005C368, this);
+    this->focus->SetCallBack(0x20005, (CbFn_73CE8)func_0005C394, this);
+    this->focus->SetCallBack(0x20006, (CbFn_73CE8)func_0005C3C0, this);
 
     paf::PhSText *dotTex = (paf::PhSText *)::operator new(0x190);
-    func_0006075C(dotTex, &self->sr, 0);
-    self->dotTex = dotTex;
+    func_0006075C(dotTex, &this->sr, 0);
+    this->dotTex = dotTex;
     ((void (*)(void *, s32, float))func_0004A184)(dotTex, 0x1B, D_000D854C);
-    ((void (*)(void *, s32, s32))func_0004A0A4)(self->dotTex, 0xF, 0x70);
-    ((void (*)(void *, s32, s32))func_0004A0A4)(self->dotTex, 0xE, 0x30);
+    ((void (*)(void *, s32, s32))func_0004A0A4)(this->dotTex, 0xF, 0x70);
+    ((void (*)(void *, s32, s32))func_0004A0A4)(this->dotTex, 0xE, 0x30);
     {
         Str_73CE8 s(".");
-        ((s32 (*)(void *, void *))func_0004A5A4)(self->dotTex, &s);
+        ((s32 (*)(void *, void *))func_0004A5A4)(this->dotTex, &s);
     }
 
     for (s32 i = 0; i < 3; i++) {
         WidgetV_73CE8 *dot = (WidgetV_73CE8 *)::operator new(0x330);
-        AppearDot_73CE8 *da = new AppearDot_73CE8(self->dotTex);
-        new (dot) paf::PhLabelText((paf::PhWidget *)self, (paf::PhAppear *)da);
-        self->dots[i] = dot;
-        dot->SetColor(self->color210);
-        self->dots[i]->SetVisible(1, self->unk208);
+        AppearDot_73CE8 *da = new AppearDot_73CE8(this->dotTex);
+        new (dot) paf::PhLabelText((paf::PhWidget *)this, (paf::PhAppear *)da);
+        this->dots[i] = dot;
+        dot->SetColor(this->color210);
+        this->dots[i]->SetVisible(1, this->unk208);
     }
 
     for (s32 i = 0; i < 10; i++) {
         paf::PhSText *t = (paf::PhSText *)::operator new(0x190);
-        func_0006075C(t, &self->sr, 0);
-        self->digits[i] = t;
+        func_0006075C(t, &this->sr, 0);
+        this->digits[i] = t;
     }
 
     for (s32 i = 0; i < 4; i++) {
-        paf::PhNumSpin *sp = new paf::PhNumSpin((paf::PhWidget *)self, 0);
-        self->spins[i] = sp;
-        sp->Create(0, 255, true, 3, self->digits, 0);
-        ((WidgetV_73CE8 *)self->spins[i])->call80(10, 0x1B, D_000D854C);
-        ((WidgetV_73CE8 *)self->spins[i])->call68(0x32, 1);
+        paf::PhNumSpin *sp = new paf::PhNumSpin((paf::PhWidget *)this, 0);
+        this->spins[i] = sp;
+        sp->Create(0, 255, true, 3, this->digits, 0);
+        ((WidgetV_73CE8 *)this->spins[i])->call80(10, 0x1B, D_000D854C);
+        ((WidgetV_73CE8 *)this->spins[i])->call68(0x32, 1);
     }
 
     vec4 pos;
@@ -2004,40 +1983,40 @@ s32 Info_73CE8::Method() {
     pos.y = 0.0f;
     pos.z = 0.0f;
     pos.x = D_000D8568;
-    self->spins[0]->SetPos(pos);
+    this->spins[0]->SetPos(pos);
     pos.x += D_000D8568;
     pos.x += D_000D856C;
-    self->dots[0]->SetPos(pos);
+    this->dots[0]->SetPos(pos);
     pos.x += D_000D856C;
     pos.x += D_000D8568;
-    self->spins[1]->SetPos(pos);
+    this->spins[1]->SetPos(pos);
     pos.x += D_000D8568;
     pos.x += D_000D856C;
-    self->dots[1]->SetPos(pos);
+    this->dots[1]->SetPos(pos);
     pos.x += D_000D856C;
     pos.x += D_000D8568;
-    self->spins[2]->SetPos(pos);
+    this->spins[2]->SetPos(pos);
     pos.x += D_000D8568;
     pos.x += D_000D856C;
-    self->dots[2]->SetPos(pos);
+    this->dots[2]->SetPos(pos);
     pos.x += D_000D856C;
     pos.x += D_000D8568;
-    self->spins[3]->SetPos(pos);
+    this->spins[3]->SetPos(pos);
 
-    self->focus->SetPos(*(const vec4 *)&D_0010FAE0);
-    self->focus->SetSize(*(const vec4 *)&D_0010FAD0);
-    self->bg->SetPos(*(const vec4 *)&D_0010FAE0);
-    self->bg->call74(0x12, *(const vec4 *)&D_0010FAD0);
+    this->focus->SetPos(*(const vec4 *)&D_0010FAE0);
+    this->focus->SetSize(*(const vec4 *)&D_0010FAD0);
+    this->bg->SetPos(*(const vec4 *)&D_0010FAE0);
+    this->bg->call74(0x12, *(const vec4 *)&D_0010FAD0);
 
     for (s32 i = 0; i < 4; i++) {
-        self->spins[i]->SetCallBack(0x20005, (CbFn_73CE8)on_spin_up, self);
-        self->spins[i]->SetCallBack(0x20006, (CbFn_73CE8)on_spin_down, self);
-        self->spins[i]->SetCallBack(0x80002, (CbFn_73CE8)on_spin_focus_in, self);
-        self->spins[i]->SetCallBack(0x80003, (CbFn_73CE8)on_spin_focus_out, self);
-        self->spins[i]->SetCallBack(0x180009, (CbFn_73CE8)on_spin_change, self);
+        this->spins[i]->SetCallBack(0x20005, (CbFn_73CE8)on_spin_up, this);
+        this->spins[i]->SetCallBack(0x20006, (CbFn_73CE8)on_spin_down, this);
+        this->spins[i]->SetCallBack(0x80002, (CbFn_73CE8)on_spin_focus_in, this);
+        this->spins[i]->SetCallBack(0x80003, (CbFn_73CE8)on_spin_focus_out, this);
+        this->spins[i]->SetCallBack(0x180009, (CbFn_73CE8)on_spin_change, this);
     }
 
-    func_00074754(self);
+    func_00074754(this);
     return 0;
 }
 #else
@@ -2969,15 +2948,9 @@ struct App_5C638 {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
-struct W_5C638 {
-    void *vt;
-    u8 pad[0x10];
-    u32 f14;
-};
 Class_000D8678::Class_000D8678(paf::PhWidget *parent, paf::PhAppear *appear)
-    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_5C638((W_5C638 *) this)) {
-    W_5C638 *self = (W_5C638 *) this;
-    self->f14 |= 0x100;
+    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_5C638(this)) {
+    this->flags |= 0x100;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005C638);

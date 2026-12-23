@@ -194,6 +194,25 @@ public:
     u32 flags;                  /* 0x14 */
 };
 
+class PhWidget;
+struct PhWidgetChildIt {
+    PhWidget **p;
+    PhWidgetChildIt() {}
+    PhWidgetChildIt(PhWidget **x) : p(x) {}
+    PhWidgetChildIt(const PhWidgetChildIt &o) : p(o.p) {}
+    PhWidgetChildIt operator+(int n) const { PhWidgetChildIt t(*this); t.p += n; return PhWidgetChildIt(t); }
+    PhWidgetChildIt operator++(int) { PhWidgetChildIt t(*this); p++; return t; }
+    bool operator!=(const PhWidgetChildIt &o) const { return p != o.p; }
+    PhWidget *operator*() const { return *p; }
+};
+struct PhWidgetChildren {
+    PhWidget **data;
+    s32 count;
+    s32 size() const { return count; }
+    PhWidgetChildIt begin() const { return PhWidgetChildIt(data); }
+    PhWidgetChildIt end() const { return PhWidgetChildIt(data + count); }
+};
+
 class PhWidget : public PhHandler {
 public:
     PhWidget(PhWidget *parent, PhAppear *appear);
@@ -308,15 +327,16 @@ public:
 #endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
-    u8 unk18[0x1D0 - 0x18];
+    u8 unk18[0x1CC - 0x18];
+    PhWidget *parent;           /* 0x1CC */
     PhWidget *unk1D0;           /* 0x1D0 */
     s32 unk1D4;
-    s32 unk1D8;
-    s32 unk1DC;                 /* 0x1DC */
+    PhWidgetChildren children;  /* 0x1D8 */
     u8 unk1E0[0x1E8 - 0x1E0];
     PhAppear *appear;           /* 0x1E8 */
     s32 unk1EC;
-    u8 unk1F0[0x1FD - 0x1F0];
+    u8 unk1F0[0x1FC - 0x1F0];
+    u8 destroyed;               /* 0x1FC */
     u8 unk1FD;                  /* camera update flags (2.xx) */
     u8 unk1FE;                  /* camera update flags */
     u8 unk1FF;
@@ -325,7 +345,11 @@ public:
     float metaAlpha;            /* 0x208 */
     u8 unk20C[4];
     vec4 color;                 /* 0x210 */
-    u8 unk220[0x320 - 0x220];
+    u8 unk220[0x230 - 0x220];
+    vec4 scale;                 /* 0x230 */
+    vec4 rot;                   /* 0x240 */
+    vec4 rot250;                /* 0x250 */
+    u8 unk260[0x320 - 0x260];
     struct { float x, y, z, w; } unk320;
 };
 
