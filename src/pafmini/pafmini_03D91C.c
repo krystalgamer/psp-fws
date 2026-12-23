@@ -343,10 +343,10 @@ struct ImgAttr_3E114 {
 };
 
 struct PngReader_1E80C;
-extern "C" s32 func_0001E80C(PngReader_1E80C *);
+extern "C" s32 func_0001E80C(void *);
 
 extern "C" s32 func_0003E114(PngReader_3E114 *png, s32 *outPitch, u32 *outFlags, void *a3, void *a4, ImgAttr_3E114 *attr) {
-    if (func_0001E80C((PngReader_1E80C *)png) == 0) {
+    if (func_0001E80C(png) == 0) {
         return 0;
     }
     s32 w = png->w;
@@ -466,7 +466,12 @@ extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
 extern "C" s32 func_0003E114(void *, void *, void *, s32, s32, s32);
 #endif
 
-struct Img_3E3BC { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5); };
+struct Img_3E3BC {
+    u32 f00;
+    u32 f04;
+    s32 f08;
+    s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+};
 s32 Img_3E3BC::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     S08_0001E264 g;
     func_0001E264(&g, a1, a2);
@@ -475,9 +480,9 @@ s32 Img_3E3BC::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         return 0;
     }
 #if FW_VERSION == 100
-    if (func_0003E114((PngReader_3E114 *)&g, (s32 *)(((char *)this) + 8), (u32 *)(((char *)this) + 4), (void *)a3, (void *)a4, (ImgAttr_3E114 *)a5) == 0) {
+    if (func_0003E114((PngReader_3E114 *)&g, &this->f08, &this->f04, (void *)a3, (void *)a4, (ImgAttr_3E114 *)a5) == 0) {
 #else
-    if (func_0003E114(&g, ((char *)this) + 8, ((char *)this) + 4, a3, a4, a5) == 0) {
+    if (func_0003E114(&g, &this->f08, &this->f04, a3, a4, a5) == 0) {
 #endif
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
@@ -486,7 +491,12 @@ s32 Img_3E3BC::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     return 1;
 }
 
-struct Img_3E458 { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6); };
+struct Img_3E458 {
+    u32 f00;
+    u32 f04;
+    s32 f08;
+    s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+};
 s32 Img_3E458::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     S08_0001E344 g;
     func_0001E344(&g, a1, a2);
@@ -495,9 +505,9 @@ s32 Img_3E458::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         return 0;
     }
 #if FW_VERSION == 100
-    if (func_0003E114((PngReader_3E114 *)&g, (s32 *)(((char *)this) + 8), (u32 *)(((char *)this) + 4), (void *)a4, (void *)a5, (ImgAttr_3E114 *)a6) == 0) {
+    if (func_0003E114((PngReader_3E114 *)&g, &this->f08, &this->f04, (void *)a4, (void *)a5, (ImgAttr_3E114 *)a6) == 0) {
 #else
-    if (func_0003E114(&g, ((char *)this) + 8, ((char *)this) + 4, a4, a5, a6) == 0) {
+    if (func_0003E114(&g, &this->f08, &this->f04, a4, a5, a6) == 0) {
 #endif
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
@@ -507,11 +517,17 @@ s32 Img_3E458::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
 }
 
 struct PngCtx1D5BC {
-    u8 pad[0x3C];
+    u8 pad0[4];
+    s32 png;
+    s32 info;
+    u8 padC[0x30 - 0xC];
+    s32 f30;
+    u32 f34;
+    u8 *f38;
     s32 numEntries;
     s32 ReadPal(u8 *dst, u8 *src, s32 maxEntries);
 };
-extern "C" s32 func_0001E95C(s32 *, int, int);
+extern "C" s32 func_0001E95C(PngCtx1D5BC *, int, int);
 
 s32 PngCtx1D5BC::ReadPal(u8 *dst, u8 *src, s32 maxEntries) {
     if (dst == 0 || src == 0) return 0;
@@ -533,7 +549,7 @@ s32 PngCtx1D5BC::ReadPal(u8 *dst, u8 *src, s32 maxEntries) {
     }
     u8 *alpha;
     s32 numAlpha;
-    if (func_0001E95C((s32 *)this, (int)&alpha, (int)&numAlpha) != 0) {
+    if (func_0001E95C(this, (int)&alpha, (int)&numAlpha) != 0) {
         for (s32 j = 0; j < numAlpha; j++) {
             dst[j * 4 + 3] = alpha[j];
         }
@@ -542,32 +558,26 @@ s32 PngCtx1D5BC::ReadPal(u8 *dst, u8 *src, s32 maxEntries) {
 }
 
 #if FW_VERSION == 100
-struct PngDec_1DAA0 {
-    u8 pad0[0x30];
-    s32 f30;
-    u32 f34;
-    u8 *f38;
-    s32 f3C;
+struct PngDec_1DAA0 : PngCtx1D5BC {
     s32 Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7);
 };
 struct Img_1DAA0 {
     u8 pad0[0x4C];
     s32 f4C;
 };
-struct PngReader_1E80C;
 extern "C" {
-s32 func_0001E80C(PngReader_1E80C *);
+s32 func_0001E80C(void *);
 s32 func_000194EC(void *, s32);
 s32 func_0001E9D0(void *, void *, s32, void *, void *);
 }
 s32 PngDec_1DAA0::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7) {
     u32 flags = (u32)flags_s;
     Img_1DAA0 *a5 = (Img_1DAA0 *)a5_s;
-    if (func_0001E80C((PngReader_1E80C *)this) == 0) {
+    if (func_0001E80C(this) == 0) {
         return 0;
     }
     if (this->f30 == 3) {
-        if (this->f3C <= 0) {
+        if (this->numEntries <= 0) {
             return 0;
         }
         u8 *pal = *(u8 **)func_00018D50((Unk_func_00018D50_0 *)a4, 0);
@@ -577,7 +587,7 @@ s32 PngDec_1DAA0::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, 
         if (this->f38 == 0) {
             return 0;
         }
-        if (((PngCtx1D5BC *)this)->ReadPal(pal, this->f38, a5->f4C) == 0) {
+        if (this->ReadPal(pal, this->f38, a5->f4C) == 0) {
             return 0;
         }
     }
@@ -608,7 +618,12 @@ INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001DAA0);
 
 extern "C" s32 func_0001DAA0(void *, s32, s32, s32, s32, s32, s32, s32);
 
-struct Img_3E7B4 { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7); };
+struct Img_3E7B4 {
+    u32 f00;
+    u32 f04;
+    s32 f08;
+    s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+};
 s32 Img_3E7B4::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     S08_0001E264 g;
     func_0001E264(&g, a4, a5);
@@ -616,7 +631,7 @@ s32 Img_3E7B4::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
-    if (func_0001DAA0(&g, *(s32 *) (((char *)this) + 8), *(s32 *) (((char *)this) + 4), a1, a2, a3, a6, a7) == 0) {
+    if (func_0001DAA0(&g, this->f08, this->f04, a1, a2, a3, a6, a7) == 0) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
@@ -624,7 +639,12 @@ s32 Img_3E7B4::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     return 1;
 }
 
-struct Img_3E870 { s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8); };
+struct Img_3E870 {
+    u32 f00;
+    u32 f04;
+    s32 f08;
+    s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+};
 s32 Img_3E870::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     S08_0001E344 g;
     func_0001E344(&g, a4, a5);
@@ -632,7 +652,7 @@ s32 Img_3E870::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s3
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
-    if (func_0001DAA0(&g, *(s32 *) (((char *)this) + 8), *(s32 *) (((char *)this) + 4), a1, a2, a3, a7, a8) == 0) {
+    if (func_0001DAA0(&g, this->f08, this->f04, a1, a2, a3, a7, a8) == 0) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
@@ -930,11 +950,11 @@ void func_0001E940(struct Unk_func_0001E940_0 *arg0) {
 
 extern "C" s32 png_get_tRNS(s32, s32, s32, s32, s32 *);
 
-extern "C" s32 func_0001E95C(s32 *o, s32 p, s32 q) {
+extern "C" s32 func_0001E95C(PngCtx1D5BC *o, s32 p, s32 q) {
     s32 sp0;
     s32 r = 0;
-    if (func_00020070(o[1], (Unk_func_00020070_1 *) o[2], 0x10) != 0) {
-        r = png_get_tRNS(o[1], o[2], p, q, &sp0);
+    if (func_00020070(o->png, (Unk_func_00020070_1 *) o->info, 0x10) != 0) {
+        r = png_get_tRNS(o->png, o->info, p, q, &sp0);
     }
     return r;
 }

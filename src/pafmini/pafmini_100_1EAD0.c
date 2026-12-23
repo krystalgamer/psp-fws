@@ -5,8 +5,7 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-struct PngReader_1E80C;
-extern "C" s32 func_0001E80C(PngReader_1E80C *);
+extern "C" s32 func_0001E80C(void *);
 extern "C" void func_000376A4(s32);
 struct PngCtx_1EAD0 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
 extern "C" s32 func_0001EAD0(PngCtx_1EAD0 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
@@ -134,7 +133,7 @@ struct PngReader_3F764 {
     s32 Read(void *dst, s32 stride);
 };
 s32 PngReader_3F764::Read(void *dst, s32 stride) {
-    if (ready == 0 && func_0001E80C((PngReader_1E80C *) this) == 0) {
+    if (ready == 0 && func_0001E80C(this) == 0) {
         return 0;
     }
     if (sce_paf_private_setjmp((void *)png) != 0) {

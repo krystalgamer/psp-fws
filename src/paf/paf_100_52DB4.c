@@ -5,8 +5,7 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-struct PngReader_52AF0;
-extern "C" s32 func_00052AF0(PngReader_52AF0 *);
+extern "C" s32 func_00052AF0(void *);
 extern "C" s32 func_000AC698(void *);
 extern "C" void func_0009F6F0(void *, void *, s32);
 extern "C" void png_read_end(void *, void *);
@@ -124,22 +123,33 @@ extern "C" s32 func_000530E4(PngCtx_52ED8 *ctx, u8 *buf, s32 stride, s32 (*cb)(v
 
 extern "C" s32 func_00056170(void *png, void *dst, s32 w, s32 h, s32 stride);
 
-struct BmpDec_41A5C { s32 Method(void *dst, s32 stride); };
+struct BmpDec_41A5C {
+    u8 pad0[4];
+    struct Unk_scePaf_DB1549DF_0 *png;
+    u8 pad8[4];
+    void *info;
+    u8 pad10;
+    u8 ready;
+    u8 pad12[0x24 - 0x12];
+    s32 w;
+    s32 h;
+    s32 Method(void *dst, s32 stride);
+};
 s32 BmpDec_41A5C::Method(void *dst, s32 stride) {
-    if (*(u8 *)(((char *)this) + 0x11) == 0 && func_00052AF0((PngReader_52AF0 *) ((char *)this)) == 0) {
+    if (this->ready == 0 && func_00052AF0(this) == 0) {
         return 0;
     }
-    if (sce_paf_private_setjmp(*(s32 *)(((char *)this) + 4)) != 0) {
+    if (sce_paf_private_setjmp((s32)this->png) != 0) {
         return 0;
     }
     if (dst == 0) {
         return 0;
     }
-    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(((char *)this) + 4));
-    if (func_00056170(*(void **)(((char *)this) + 4), dst, *(s32 *)(((char *)this) + 0x24), *(s32 *)(((char *)this) + 0x28), stride) != 0) {
+    png_start_read_image(this->png);
+    if (func_00056170(this->png, dst, this->w, this->h, stride) != 0) {
         return 0;
     }
-    png_read_end(*(void **)(((char *)this) + 4), *(void **)(((char *)this) + 0xC));
+    png_read_end(this->png, this->info);
     return 1;
 }
 
@@ -851,9 +861,9 @@ s32 BmpDec_57000::Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(vo
             p = buf;
             for (x = 0; x < w; x++) {
                 px = mk16_57000(p);
-                *out++ = func_00043228((s32)((void *)this), (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
-                *out++ = func_00043228((s32)((void *)this), (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[0].fC, 8);
-                *out++ = func_00043228((s32)((void *)this), (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)this, (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)this, (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)this, (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[0].fC, 8);
                 *out++ = 0xFF;
                 p += 2;
             }
@@ -915,9 +925,9 @@ s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
         if (w == 0) continue;
         do {
             u32 px = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
-            *out++ = func_00043228((s32)((void *)this), (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
-            *out++ = func_00043228((s32)((void *)this), (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[1].fC, 8);
-            *out++ = func_00043228((s32)((void *)this), (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[2].fC, 8);
+            *out++ = func_00043228((s32)this, (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
+            *out++ = func_00043228((s32)this, (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[1].fC, 8);
+            *out++ = func_00043228((s32)this, (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[2].fC, 8);
             *out++ = 0xFF;
             p += 4;
             x++;
