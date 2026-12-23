@@ -15,15 +15,23 @@ struct Hd { Nd *h; s32 c; };
 #if FW_VERSION == 100
 extern s32 D_001397E8;
 
-struct Txt_CFD10 { s32 Method(u32 n); };
+struct Txt_CFD10 {
+    u8 pad0[0x38];
+    u32 lim38;
+    u8 pad3C[0x158 - 0x3C];
+    u32 cur158;
+    u8 pad15C[0x184 - 0x15C];
+    u32 flags184;
+    s32 Method(u32 n);
+};
 s32 Txt_CFD10::Method(u32 n) {
-    if (*(u32 *)(((char *)this) + 0x184) & 0x20) return -2;
+    if (this->flags184 & 0x20) return -2;
     if (n == 0) return 0;
-    u32 cur = *(u32 *)(((char *)this) + 0x158);
-    u32 lim = *(u32 *)(((char *)this) + 0x38);
+    u32 cur = this->cur158;
+    u32 lim = this->lim38;
     if (lim < cur + n) n = lim - cur;
-    *(u32 *)(((char *)this) + 0x158) = cur + n;
-    ((void (*)(char *))func_000D0D3C)(((char *)this));
+    this->cur158 = cur + n;
+    ((void (*)(void *))func_000D0D3C)(this);
     D_001397E8 = 0;
     return n;
 }
@@ -289,23 +297,22 @@ struct Obj_76C80 {
 extern s32 D_001397E8;
 extern "C" s32 func_000D3CB4(DeqElem_76C80 *, u32, u32, s32);
 
-struct Txt_76C80 { void Method(u32 arg1, u32 arg2, s32 arg3); };
+struct Txt_76C80 : Obj_76C80 { void Method(u32 arg1, u32 arg2, s32 arg3); };
 void Txt_76C80::Method(u32 arg1, u32 arg2, s32 arg3) {
-    Obj_76C80 *self = (Obj_76C80 *)((void *)this);
     D_001397E8 = 0;
-    if (self->b142 != 0) {
-        func_000CDBF8((PhText100_CDBF8 *)self, 0);
+    if (this->b142 != 0) {
+        func_000CDBF8((PhText100_CDBF8 *)this, 0);
     } else {
-        s32 i = self->f144;
+        s32 i = this->f144;
         while (i-- > 0) {
-            if (func_000D3CB4(&self->deq16C[i], arg1, arg2, arg3) != 0) {
+            if (func_000D3CB4(&this->deq16C[i], arg1, arg2, arg3) != 0) {
                 break;
             }
         }
-        self->flags184 |= 0x8001;
+        this->flags184 |= 0x8001;
     }
-    SpanIt_76C80 it = self->list178.begin();
-    while (it != self->list178.end()) {
+    SpanIt_76C80 it = this->list178.begin();
+    while (it != this->list178.end()) {
         if ((*it)->start > arg1) {
             s32 v = (s32)(*it)->start + arg3;
             (*it)->start = (v > (s32)arg1) ? v : (s32)arg1;
@@ -316,7 +323,7 @@ void Txt_76C80::Method(u32 arg1, u32 arg2, s32 arg3) {
         }
         if ((*it)->start == (*it)->end) {
             sce_paf_private_free(*it);
-            it = ((SpanIt_76C80 (*)(SpanList_76C80 *, SpanIt_76C80))func_000D1798)(&self->list178, it);
+            it = ((SpanIt_76C80 (*)(SpanList_76C80 *, SpanIt_76C80))func_000D1798)(&this->list178, it);
         } else {
             it++;
         }
@@ -363,13 +370,35 @@ struct Deque16C_D07D8 {
     u32 unk4;
     Chunk70_D07D8 **chunks;
 };
+struct SpanIt_D0888 {
+    SpanNode_76C80 *node;
+    SpanIt_D0888() {}
+    SpanIt_D0888(SpanNode_76C80 *n) : node(n) {}
+    ~SpanIt_D0888() {}
+    SpanIt_D0888 operator++(int) { SpanIt_D0888 tmp = *this; node = node->next; return tmp; }
+    bool operator!=(const SpanIt_D0888 &o) const { return node != o.node; }
+    bool operator==(const SpanIt_D0888 &o) const { return node == o.node; }
+    Span_76C80 *operator*() const { return node->val; }
+};
+
+struct SpanList_D0888 {
+    SpanNode_76C80 *head;
+    SpanIt_D0888 begin() { return SpanIt_D0888(head->next); }
+    SpanIt_D0888 end() { return SpanIt_D0888(head); }
+};
+
 struct PhText100_D07D8 {
-    u8 pad0[0x144];
+    u8 pad0[0x38];
+    u32 strLen;
+    u8 pad3C[0x144 - 0x3C];
     s32 count;
     u8 pad148[0x24];
     Deque16C_D07D8 deq;
-    u8 pad178[0xC];
+    SpanList_D0888 list178;
+    u8 pad17C[0x8];
     u32 flags184;
+    u8 pad188[0x4];
+    SceUID sema18C;
     void SetRange(u32 a1, u32 a2);
 };
 
@@ -388,32 +417,6 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D07D8);
 #endif
 
 #if FW_VERSION == 100
-struct SpanIt_D0888 {
-    SpanNode_76C80 *node;
-    SpanIt_D0888() {}
-    SpanIt_D0888(SpanNode_76C80 *n) : node(n) {}
-    ~SpanIt_D0888() {}
-    SpanIt_D0888 operator++(int) { SpanIt_D0888 tmp = *this; node = node->next; return tmp; }
-    bool operator!=(const SpanIt_D0888 &o) const { return node != o.node; }
-    bool operator==(const SpanIt_D0888 &o) const { return node == o.node; }
-    Span_76C80 *operator*() const { return node->val; }
-};
-
-struct SpanList_D0888 {
-    SpanNode_76C80 *head;
-    SpanIt_D0888 begin() { return SpanIt_D0888(head->next); }
-    SpanIt_D0888 end() { return SpanIt_D0888(head); }
-};
-
-struct Obj_D0888 {
-    u8 pad0[0x38];
-    u32 strLen;
-    u8 pad3C[0x178 - 0x3C];
-    SpanList_D0888 list178;
-    u8 pad17C[0x18C - 0x17C];
-    SceUID sema18C;
-};
-
 extern "C" void func_000D1800(SpanList_D0888 *, Span_76C80 **);
 extern "C" void func_000D1880(SpanIt_D0888 *, SpanList_D0888 *, SpanIt_D0888 *, Span_76C80 **);
 
@@ -429,19 +432,18 @@ static inline SpanIt_D0888 insert_D0888(SpanList_D0888 *lst, SpanIt_D0888 it, Sp
     return ret;
 }
 
-struct Txt_D0888 { s32 Method(u32 id, u32 start, u32 len); };
+struct Txt_D0888 : PhText100_D07D8 { s32 Method(u32 id, u32 start, u32 len); };
 s32 Txt_D0888::Method(u32 id, u32 start, u32 len) {
-    Obj_D0888 *self = (Obj_D0888 *)((void *)this);
-    SemaLock_D0130 lock(&self->sema18C);
+    SemaLock_D0130 lock(&this->sema18C);
     u32 end = start + len;
-    if (start >= self->strLen) {
+    if (start >= this->strLen) {
         return 0;
     }
-    if (end > self->strLen) {
-        end = self->strLen;
+    if (end > this->strLen) {
+        end = this->strLen;
     }
-    SpanIt_D0888 it = self->list178.begin();
-    while (it != self->list178.end()) {
+    SpanIt_D0888 it = this->list178.begin();
+    while (it != this->list178.end()) {
         Span_76C80 *sp = *it;
         if (sp->id == id) {
             if (end >= sp->start && start <= sp->end) {
@@ -452,7 +454,7 @@ s32 Txt_D0888::Method(u32 id, u32 start, u32 len) {
                     end = sp->end;
                 }
                 sce_paf_private_free(sp);
-                it = erase_D0888(&self->list178, it);
+                it = erase_D0888(&this->list178, it);
                 continue;
             }
             if ((*it)->start < end) {
@@ -468,28 +470,27 @@ s32 Txt_D0888::Method(u32 id, u32 start, u32 len) {
     ns->id = id;
     ns->start = start;
     ns->end = end;
-    if (it == self->list178.end()) {
-        func_000D1800(&self->list178, &ns);
+    if (it == this->list178.end()) {
+        func_000D1800(&this->list178, &ns);
     } else {
-        insert_D0888(&self->list178, it, ns);
+        insert_D0888(&this->list178, it, ns);
     }
-    ((PhText100_D07D8 *)self)->SetRange(start, end);
+    this->SetRange(start, end);
     return 1;
 }
 
-struct Txt_D0A50 { s32 Method(u32 id, u32 start, u32 len); };
+struct Txt_D0A50 : PhText100_D07D8 { s32 Method(u32 id, u32 start, u32 len); };
 s32 Txt_D0A50::Method(u32 id, u32 start, u32 len) {
-    Obj_D0888 *self = (Obj_D0888 *)((void *)this);
-    SemaLock_D0130 lock(&self->sema18C);
+    SemaLock_D0130 lock(&this->sema18C);
     u32 end = start + len;
-    if (start >= self->strLen) {
+    if (start >= this->strLen) {
         return 0;
     }
-    if (end > self->strLen) {
-        end = self->strLen;
+    if (end > this->strLen) {
+        end = this->strLen;
     }
-    SpanIt_D0888 it = self->list178.begin();
-    while (it != self->list178.end()) {
+    SpanIt_D0888 it = this->list178.begin();
+    while (it != this->list178.end()) {
         Span_76C80 *sp = *it;
         if (sp->id == id) {
             if (sp->start < end && start < sp->end) {
@@ -498,7 +499,7 @@ s32 Txt_D0A50::Method(u32 id, u32 start, u32 len) {
                         sp->start = end;
                     } else {
                         sce_paf_private_free(sp);
-                        it = erase_D0888(&self->list178, it);
+                        it = erase_D0888(&this->list178, it);
                         continue;
                     }
                 } else {
@@ -511,7 +512,7 @@ s32 Txt_D0A50::Method(u32 id, u32 start, u32 len) {
                         ns->id = id;
                         ns->start = (*it)->start;
                         (*it)->start = end;
-                        it = insert_D0888(&self->list178, it, ns);
+                        it = insert_D0888(&this->list178, it, ns);
                     } else {
                         sp->end = start;
                     }
@@ -520,7 +521,7 @@ s32 Txt_D0A50::Method(u32 id, u32 start, u32 len) {
         }
         it++;
     }
-    ((PhText100_D07D8 *)self)->SetRange(start, end);
+    this->SetRange(start, end);
     return 1;
 }
 #else
@@ -579,17 +580,27 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0C18);
 #endif
 
 
-struct Txt_D0CD4 { void Method(); };
+struct Txt_D0CD4 {
+    u8 pad0[0x78];
+    float f78;
+    u8 pad7C[0x124 - 0x7C];
+    float f124;
+    u8 pad128[0x14C - 0x128];
+    float f14C;
+    float f150;
+    float f154;
+    void Method();
+};
 void Txt_D0CD4::Method() {
-    float fl = sce_paf_private_floorf(*(float *)(((char *)this) + 0x14C));
-    float fr = *(float *)(((char *)this) + 0x14C) - fl;
-    float w = *(float *)(((char *)this) + 0x154);
+    float fl = sce_paf_private_floorf(this->f14C);
+    float fr = this->f14C - fl;
+    float w = this->f154;
     float t = w * fr;
     if (0.0f < w) {
-        float k = *(float *)(((char *)this) + 0x78);
-        *(float *)(((char *)this) + 0x150) = (*(float *)(((char *)this) + 0x124) + k + t) / (w + k);
+        float k = this->f78;
+        this->f150 = (this->f124 + k + t) / (w + k);
     } else {
-        *(float *)(((char *)this) + 0x150) = 0.0f;
+        this->f150 = 0.0f;
     }
 }
 
@@ -638,14 +649,27 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0D3C);
 
 extern "C" s32 func_0007A654(void *entry, void *p, float f);
 
-struct Txt_775A8 { s32 Method(); };
+struct Txt_775A8 {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    s32 curLine;
+    u8 pad160[8];
+    float f168;
+    u8 pad16C[8];
+    u8 **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+    s32 Method();
+};
 s32 Txt_775A8::Method() {
-    s32 idx = *(s32 *)(((u8 *)this) + 0x15C);
-    if ((u32)idx >= *(u32 *)(((u8 *)this) + 0x144)) {
+    s32 idx = this->curLine;
+    if ((u32)idx >= this->count) {
         return 0;
     }
-    *(u32 *)(((u8 *)this) + 0x184) &= ~0x20;
-    return func_0007A654(*(u8 **)(*(u8 **)(((u8 *)this) + 0x174) + (idx >> 3) * 4) + (idx & 7) * 0x70, ((u8 *)this) + 0x158, *(float *)(((u8 *)this) + 0x168));
+    this->flags184 &= ~0x20;
+    return func_0007A654(this->chunks[idx >> 3] + (idx & 7) * 0x70, &this->curPos, this->f168);
 }
 
 void func_00077620(s32 *arg0) {

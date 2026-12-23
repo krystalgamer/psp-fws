@@ -257,23 +257,22 @@ struct Obj_62BC4 {
 extern s32 D_0010FA54;
 extern "C" s32 func_0004F574(DeqElem_62BC4 *, u32, u32, s32);
 
-struct Txt_62BC4 { void Method(u32 arg1, u32 arg2, s32 arg3); };
+struct Txt_62BC4 : Obj_62BC4 { void Method(u32 arg1, u32 arg2, s32 arg3); };
 void Txt_62BC4::Method(u32 arg1, u32 arg2, s32 arg3) {
-    Obj_62BC4 *self = (Obj_62BC4 *)((void *)this);
     D_0010FA54 = 0;
-    if (self->b142 != 0) {
-        func_000494B8((PhText100_494B8 *)self, 0);
+    if (this->b142 != 0) {
+        func_000494B8((PhText100_494B8 *)this, 0);
     } else {
-        s32 i = self->f144;
+        s32 i = this->f144;
         while (i-- > 0) {
-            if (func_0004F574(&self->deq16C[i], arg1, arg2, arg3) != 0) {
+            if (func_0004F574(&this->deq16C[i], arg1, arg2, arg3) != 0) {
                 break;
             }
         }
-        self->flags184 |= 0x8001;
+        this->flags184 |= 0x8001;
     }
-    SpanIt_62BC4 it = self->list178.begin();
-    while (it != self->list178.end()) {
+    SpanIt_62BC4 it = this->list178.begin();
+    while (it != this->list178.end()) {
         if ((*it)->start > arg1) {
             s32 v = (s32)(*it)->start + arg3;
             (*it)->start = (v > (s32)arg1) ? v : (s32)arg1;
@@ -284,7 +283,7 @@ void Txt_62BC4::Method(u32 arg1, u32 arg2, s32 arg3) {
         }
         if ((*it)->start == (*it)->end) {
             sce_paf_private_free(*it);
-            it = ((SpanIt_62BC4 (*)(SpanList_62BC4 *, SpanIt_62BC4))func_0004D058)(&self->list178, it);
+            it = ((SpanIt_62BC4 (*)(SpanList_62BC4 *, SpanIt_62BC4))func_0004D058)(&this->list178, it);
         } else {
             it++;
         }
@@ -331,13 +330,35 @@ struct Deque16C_4C098 {
     u32 unk4;
     Chunk70_4C098 **chunks;
 };
+struct SpanIt_4C148 {
+    SpanNode_62BC4 *node;
+    SpanIt_4C148() {}
+    SpanIt_4C148(SpanNode_62BC4 *n) : node(n) {}
+    ~SpanIt_4C148() {}
+    SpanIt_4C148 operator++(int) { SpanIt_4C148 tmp = *this; node = node->next; return tmp; }
+    bool operator!=(const SpanIt_4C148 &o) const { return node != o.node; }
+    bool operator==(const SpanIt_4C148 &o) const { return node == o.node; }
+    Span_62BC4 *operator*() const { return node->val; }
+};
+
+struct SpanList_4C148 {
+    SpanNode_62BC4 *head;
+    SpanIt_4C148 begin() { return SpanIt_4C148(head->next); }
+    SpanIt_4C148 end() { return SpanIt_4C148(head); }
+};
+
 struct PhText100_4C098 {
-    u8 pad0[0x144];
+    u8 pad0[0x38];
+    u32 strLen;
+    u8 pad3C[0x144 - 0x3C];
     s32 count;
     u8 pad148[0x24];
     Deque16C_4C098 deq;
-    u8 pad178[0xC];
+    SpanList_4C148 list178;
+    u8 pad17C[0x8];
     u32 flags184;
+    u8 pad188[0x4];
+    SceUID sema18C;
     void SetRange(u32 a1, u32 a2);
 };
 
@@ -356,32 +377,6 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C098);
 #endif
 
 #if FW_VERSION == 100
-struct SpanIt_4C148 {
-    SpanNode_62BC4 *node;
-    SpanIt_4C148() {}
-    SpanIt_4C148(SpanNode_62BC4 *n) : node(n) {}
-    ~SpanIt_4C148() {}
-    SpanIt_4C148 operator++(int) { SpanIt_4C148 tmp = *this; node = node->next; return tmp; }
-    bool operator!=(const SpanIt_4C148 &o) const { return node != o.node; }
-    bool operator==(const SpanIt_4C148 &o) const { return node == o.node; }
-    Span_62BC4 *operator*() const { return node->val; }
-};
-
-struct SpanList_4C148 {
-    SpanNode_62BC4 *head;
-    SpanIt_4C148 begin() { return SpanIt_4C148(head->next); }
-    SpanIt_4C148 end() { return SpanIt_4C148(head); }
-};
-
-struct Obj_4C148 {
-    u8 pad0[0x38];
-    u32 strLen;
-    u8 pad3C[0x178 - 0x3C];
-    SpanList_4C148 list178;
-    u8 pad17C[0x18C - 0x17C];
-    SceUID sema18C;
-};
-
 extern "C" void func_0004D0C0(SpanList_4C148 *, Span_62BC4 **);
 extern "C" void func_0004D140(SpanIt_4C148 *, SpanList_4C148 *, SpanIt_4C148 *, Span_62BC4 **);
 
@@ -397,19 +392,18 @@ static inline SpanIt_4C148 insert_4C148(SpanList_4C148 *lst, SpanIt_4C148 it, Sp
     return ret;
 }
 
-struct Txt_4C148 { s32 Method(u32 id, u32 start, u32 len); };
+struct Txt_4C148 : PhText100_4C098 { s32 Method(u32 id, u32 start, u32 len); };
 s32 Txt_4C148::Method(u32 id, u32 start, u32 len) {
-    Obj_4C148 *self = (Obj_4C148 *)((void *)this);
-    SemaLock_4B9F0 lock(&self->sema18C);
+    SemaLock_4B9F0 lock(&this->sema18C);
     u32 end = start + len;
-    if (start >= self->strLen) {
+    if (start >= this->strLen) {
         return 0;
     }
-    if (end > self->strLen) {
-        end = self->strLen;
+    if (end > this->strLen) {
+        end = this->strLen;
     }
-    SpanIt_4C148 it = self->list178.begin();
-    while (it != self->list178.end()) {
+    SpanIt_4C148 it = this->list178.begin();
+    while (it != this->list178.end()) {
         Span_62BC4 *sp = *it;
         if (sp->id == id) {
             if (end >= sp->start && start <= sp->end) {
@@ -420,7 +414,7 @@ s32 Txt_4C148::Method(u32 id, u32 start, u32 len) {
                     end = sp->end;
                 }
                 sce_paf_private_free(sp);
-                it = erase_4C148(&self->list178, it);
+                it = erase_4C148(&this->list178, it);
                 continue;
             }
             if ((*it)->start < end) {
@@ -436,28 +430,27 @@ s32 Txt_4C148::Method(u32 id, u32 start, u32 len) {
     ns->id = id;
     ns->start = start;
     ns->end = end;
-    if (it == self->list178.end()) {
-        func_0004D0C0(&self->list178, &ns);
+    if (it == this->list178.end()) {
+        func_0004D0C0(&this->list178, &ns);
     } else {
-        insert_4C148(&self->list178, it, ns);
+        insert_4C148(&this->list178, it, ns);
     }
-    ((PhText100_4C098 *)self)->SetRange(start, end);
+    this->SetRange(start, end);
     return 1;
 }
 
-struct Txt_4C310 { s32 Method(u32 id, u32 start, u32 len); };
+struct Txt_4C310 : PhText100_4C098 { s32 Method(u32 id, u32 start, u32 len); };
 s32 Txt_4C310::Method(u32 id, u32 start, u32 len) {
-    Obj_4C148 *self = (Obj_4C148 *)((void *)this);
-    SemaLock_4B9F0 lock(&self->sema18C);
+    SemaLock_4B9F0 lock(&this->sema18C);
     u32 end = start + len;
-    if (start >= self->strLen) {
+    if (start >= this->strLen) {
         return 0;
     }
-    if (end > self->strLen) {
-        end = self->strLen;
+    if (end > this->strLen) {
+        end = this->strLen;
     }
-    SpanIt_4C148 it = self->list178.begin();
-    while (it != self->list178.end()) {
+    SpanIt_4C148 it = this->list178.begin();
+    while (it != this->list178.end()) {
         Span_62BC4 *sp = *it;
         if (sp->id == id) {
             if (sp->start < end && start < sp->end) {
@@ -466,7 +459,7 @@ s32 Txt_4C310::Method(u32 id, u32 start, u32 len) {
                         sp->start = end;
                     } else {
                         sce_paf_private_free(sp);
-                        it = erase_4C148(&self->list178, it);
+                        it = erase_4C148(&this->list178, it);
                         continue;
                     }
                 } else {
@@ -479,7 +472,7 @@ s32 Txt_4C310::Method(u32 id, u32 start, u32 len) {
                         ns->id = id;
                         ns->start = (*it)->start;
                         (*it)->start = end;
-                        it = insert_4C148(&self->list178, it, ns);
+                        it = insert_4C148(&this->list178, it, ns);
                     } else {
                         sp->end = start;
                     }
@@ -488,7 +481,7 @@ s32 Txt_4C310::Method(u32 id, u32 start, u32 len) {
         }
         it++;
     }
-    ((PhText100_4C098 *)self)->SetRange(start, end);
+    this->SetRange(start, end);
     return 1;
 }
 #else
@@ -547,17 +540,27 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C4D8);
 #endif
 
 
-struct Txt_4C594 { void Method(); };
+struct Txt_4C594 {
+    u8 pad0[0x78];
+    float f78;
+    u8 pad7C[0x124 - 0x7C];
+    float f124;
+    u8 pad128[0x14C - 0x128];
+    float f14C;
+    float f150;
+    float f154;
+    void Method();
+};
 void Txt_4C594::Method() {
-    float fl = sce_paf_private_floorf(*(float *)(((char *)this) + 0x14C));
-    float fr = *(float *)(((char *)this) + 0x14C) - fl;
-    float w = *(float *)(((char *)this) + 0x154);
+    float fl = sce_paf_private_floorf(this->f14C);
+    float fr = this->f14C - fl;
+    float w = this->f154;
     float t = w * fr;
     if (0.0f < w) {
-        float k = *(float *)(((char *)this) + 0x78);
-        *(float *)(((char *)this) + 0x150) = (*(float *)(((char *)this) + 0x124) + k + t) / (w + k);
+        float k = this->f78;
+        this->f150 = (this->f124 + k + t) / (w + k);
     } else {
-        *(float *)(((char *)this) + 0x150) = 0.0f;
+        this->f150 = 0.0f;
     }
 }
 
@@ -604,14 +607,27 @@ extern "C" s32 func_0004C5FC(PhText_4C5FC *text) {
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C5FC);
 #endif
 
-struct Txt_634EC { s32 Method(); };
+struct Txt_634EC {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    s32 curLine;
+    u8 pad160[8];
+    float f168;
+    u8 pad16C[8];
+    u8 **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+    s32 Method();
+};
 s32 Txt_634EC::Method() {
-    s32 idx = *(s32 *)(((u8 *)this) + 0x15C);
-    if ((u32)idx >= *(u32 *)(((u8 *)this) + 0x144)) {
+    s32 idx = this->curLine;
+    if ((u32)idx >= this->count) {
         return 0;
     }
-    *(u32 *)(((u8 *)this) + 0x184) &= ~0x20;
-    return func_00066598(*(u8 **)(*(u8 **)(((u8 *)this) + 0x174) + (idx >> 3) * 4) + (idx & 7) * 0x70, ((u8 *)this) + 0x158, *(float *)(((u8 *)this) + 0x168));
+    this->flags184 &= ~0x20;
+    return func_00066598(this->chunks[idx >> 3] + (idx & 7) * 0x70, &this->curPos, this->f168);
 }
 
 void func_00063564(s32 *arg0) {
