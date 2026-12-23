@@ -671,23 +671,18 @@ void func_00024D0C(struct Unk_func_00024D0C_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-void _ZN14Class_000536F0D2Ev(struct Unk_func_00024D44_0 *arg0) {
-    arg0->unk0 = &D_000536F0;
-    if (arg0->unk8 != 0) {
-        func_00024B64((s32) arg0);
+Class_000536F0::~Class_000536F0() {
+    if (this->unk8 != 0) {
+        func_00024B64((s32) this);
     }
-    ((Class_00053718 *) ((s32) ((u8 *)arg0 + 0xC)))->Class_00053718::~Class_00053718();
 }
 
-void _ZN14Class_000536F0D1Ev(struct Unk_func_00024D90_0 *arg0) {
-    arg0->unk0 = &D_000536F0;
-    if (arg0->unk8 != 0) {
-        func_00024B64((s32) arg0);
-    }
-    ((Class_00053718 *) ((s32) ((u8 *)arg0 + 0xC)))->Class_00053718::~Class_00053718();
+void Class_000536F0::Print() {
+#if FW_VERSION < 350
+    static const char kThreadIdFmt[0x1C] = "Thread ID = %x : \n";
+    ((void (*)(const char *, s32)) func_00023F6C)(kThreadIdFmt, this->unk8);
+#endif
 }
-
-INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", _ZN14Class_000536F0D0Ev);
 
 Class_00053708::Class_00053708() {
     func_00025418((s32) (&this->unk4));
