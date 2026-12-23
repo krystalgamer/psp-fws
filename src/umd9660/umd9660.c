@@ -965,8 +965,38 @@ SceUmd9660File *func_00002910(SceIoIob *iob) {
 INCLUDE_ASM("nonmatchings/umd9660", func_00002974);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_000029FC);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_000029FC(SceUmd9660Drive *drive, void *buf, SceSize size, s32 mode, SceUmdLbnParam *param) {
+    s32 ret;
+
+    if (drive == NULL || drive->umdDrive == NULL || buf == NULL || size == 0) {
+        return 0x80010016;
+    }
+    if (mode == 1) {
+#if FW_VERSION >= 151
+        ret = func_00002994(drive, buf, size, param);
+#else
+        ret = func_00002AB0(drive, buf, size, param);
+#endif
+        if (ret != 0) {
+            return ret;
+        }
+#if FW_VERSION >= 151
+        ret = func_00002E88(buf, param);
+#else
+        ret = func_00002F24(buf, param);
+#endif
+    } else if (mode == 2) {
+        return 0x8001B000;
+    } else {
+        return 0x80010016;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -1948,7 +1978,13 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003E6C);
 #endif
 
 #if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/umd9660", func_00003ED0);
+s32 func_00003ED0(void *arg0, void *arg1, s32 *unit) {
+    g_umd9660Drives[*unit].openCount--;
+    if (g_umd9660Drives[*unit].openCount == 0) {
+        sceUmdManStop(*unit);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350

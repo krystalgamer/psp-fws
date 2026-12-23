@@ -4,7 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceNetResolverCtx { u8 pad0[0x10]; s32 sock; s32 state; } SceNetResolverCtx;
 
 
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
@@ -126,16 +125,22 @@ int func_00000DE8(void);
 s32 func_00000E2C(void);
 s32 func_00000F64(void);
 s32 func_00000FA8(void);
+int func_000011E8(struct _sce_pspnet_resolver_ctx_list *entry, char *buf, size_t *buflen);
+int func_00001470(struct _sce_pspnet_resolver_ctx_list *entry, const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, void *out_addr, char *out_name, size_t out_len, u_int16_t ancount);
 M2C_UNK *func_00001BC0(void);
 void *func_00001C04(void *dst, const void *src, s32 n);
 u8 *func_00001CB8(u8 *arg0, u8 *arg1, s32 arg2);
 void func_00001D58(const void *src, void *dst, s32 n);
+char *func_00001F34(char *dst, const char *src, s32 n);
+int func_00002018(const char *s);
 u8 *func_00001FE0(u8 *arg0, u8 *arg1);
 int get_domain_name(const char *src, const char *src_border, char *dst, char **dst_border, const char *buf_top, const char *buf_border);
 s32 module_start(void);
 s32 module_stop(void);
 int parse_dns_header(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);
 s32 sceKernelCheckThreadStack(void);
+int sceNetConfigGetDNS(struct SceNetInetInAddr *primary, struct SceNetInetInAddr *secondary);
+int sceNetInetClose(int s);
 int sceNetInetGetErrno(void);
 int sceNetInetRecvfrom(int s, void *buf, int len, int flags, void *from, int *fromlen);
 int sceNetResolverCreate(int *rid, void *buf, size_t buflen);

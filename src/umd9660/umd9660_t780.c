@@ -736,7 +736,25 @@ s32 func_00002974(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnPara
     return func_000029FC(drive, buf, size, 1, param);
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_000029FC);
+s32 func_000029FC(SceUmd9660Drive *drive, void *buf, SceSize size, s32 mode, SceUmdLbnParam *param) {
+    s32 ret;
+
+    if (drive == NULL || drive->umdDrive == NULL || buf == NULL || size == 0) {
+        return 0x80010016;
+    }
+    if (mode == 1) {
+        ret = func_00002AB0(drive, buf, size, param);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_00002F24(buf, param);
+    } else if (mode == 2) {
+        return 0x8001B000;
+    } else {
+        return 0x80010016;
+    }
+    return ret;
+}
 
 s32 func_00002AB0(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param)
 {
@@ -1550,7 +1568,13 @@ s32 func_00004114(char *desc) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003ED0);
+s32 func_00003ED0(void *arg0, void *arg1, s32 *unit) {
+    g_umd9660Drives[*unit].openCount--;
+    if (g_umd9660Drives[*unit].openCount == 0) {
+        sceUmdManStop(*unit);
+    }
+    return 0;
+}
 
 s32 func_00003F3C(SceUmd9660Drive *drive, s32 arg1, void *buf) {
     if (drive == NULL || buf == NULL) {

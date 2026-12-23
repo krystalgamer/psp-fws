@@ -4,6 +4,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* sceUmdManGetUmdDiscInfo result */
+typedef struct {
+    u8 unk0[0x68];
+    u8 unk68; /* disc type bits, valid with dipsw 16 */
+    u8 unk69[3];
+    s32 unk6C;
+} UmdManDiscInfo;
+
 /* ata.prx command block (caller's stack), drive->cmd */
 typedef struct {
     u8 tf[8];           /* 0x00: SceAtaTaskFile */
@@ -220,7 +228,7 @@ extern SceUID D_0000E960;
 extern SceUID D_0000E970;
 extern SceUID D_0000E980;
 extern SceUmdDrive D_0000E9C0[2];
-extern s32 D_0000EA80;
+extern UmdManDiscInfo D_0000EA80;
 extern s32 D_0000EB00;
 extern s32 D_0000EB10;
 extern s32 D_0000EB20;
@@ -325,7 +333,7 @@ extern M2C_UNK D_00019940;
 extern s32 D_00019A78;
 extern M2C_UNK D_00019AB0;
 extern s32 D_00019ABC;
-extern s32 D_00019AC0;
+extern UmdManDiscInfo D_00019AC0;
 extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
@@ -381,7 +389,7 @@ extern s32 D_0001BE38;
 extern s32 D_0001BE68;
 extern s32 D_0001BE6C;
 extern s32 D_0001BE90;
-extern M2C_UNK D_0001BE94;
+extern UmdManDiscInfo D_0001BE94;
 extern s32 D_0001BF14;
 extern s32 D_0001BF18;
 extern s32 D_0001BF1C;
@@ -699,7 +707,7 @@ typedef struct {
     u8 pad7[9];
 } SceUmdMkiParam;
 s32 func_00001E70(s32);
-s32 sceUmdManGetDiscInfo(void *);
+s32 sceUmdManGetDiscInfo(s32 *);
 s32 sceUmdManInsertEjectMedia(s32);
 s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2);
 #endif
@@ -896,7 +904,7 @@ s32 sceUmdManGetPowerOnOffStat(void);
 s32 sceUmdManGetProcessingTaskId(void);
 s32 sceUmdManGetQueueingTask(void);
 s32 sceUmdManGetReadyFlag(void);
-s32 *sceUmdManGetUmdDiscInfo(void);
+UmdManDiscInfo *sceUmdManGetUmdDiscInfo(void);
 SceUmdDrive *sceUmdManGetUmdDrive(s32 id);
 s32 sceUmdManGetXferStat(void);
 s32 sceUmdManGpioIntrStart(void);

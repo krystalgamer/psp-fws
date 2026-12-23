@@ -553,7 +553,7 @@ s32 func_0000B620(void) {
     return func_0000D2E8();
 }
 
-s32 sceUmdManGetDiscInfo(void *info) {
+s32 sceUmdManGetDiscInfo(s32 *info) {
     s32 ret = 0;
 
     if (info == NULL)
@@ -633,7 +633,7 @@ s32 sceUmdManGetReadyFlag(void) {
     return D_00019B3C;
 }
 
-s32 *sceUmdManGetUmdDiscInfo(void) {
+UmdManDiscInfo *sceUmdManGetUmdDiscInfo(void) {
     return &D_00019AC0;
 }
 
@@ -673,7 +673,7 @@ s32 func_0000BDB8(s32 *info) {
     if (sceUmdManMediaPresent(0) == 0)
         info[1] = 0;
     else
-        info[1] = sceUmdManGetUmdDiscInfo()[0x6C / 4];
+        info[1] = sceUmdManGetUmdDiscInfo()->unk6C;
     return 0;
 }
 
@@ -684,7 +684,7 @@ s32 func_0000BE14(s32 *info) {
         info[2] = -1;
         info[1] = 0;
     } else {
-        info[1] = sceUmdManGetUmdDiscInfo()[0x6C / 4];
+        info[1] = sceUmdManGetUmdDiscInfo()->unk6C;
         info[2] = 0xF;
     }
     return 0;
