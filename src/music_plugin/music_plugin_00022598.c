@@ -86,8 +86,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00022598", D_0005D558);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00022598", D_0005D564);
 
-extern "C" s32 func_00022598(s32 path_, s32 out_buf_) {
-    const char *path = (const char *) path_;
+extern "C" s32 func_00022598(const char *path, s32 out_buf_) {
     void **out_buf = (void **) out_buf_;
     s8 idx;
     void *buf;

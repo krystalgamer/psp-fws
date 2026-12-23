@@ -157,14 +157,14 @@ out:
     return ret;
 }
 
-void func_0001A59C(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
-    ((SuSfoData *)arg0)->unk0C = 0;
-    ((SuSfoData *)arg0)->unkEC = 0;
-    ((SuSfoData *)arg0)->unkFA = 0;
-    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
+void func_0001A59C(SuSfoData *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+    arg0->unk0C = 0;
+    arg0->unkEC = 0;
+    arg0->unkFA = 0;
+    arg0->unk100 = 0xFFF;
 }
 
 void func_000145FC(SuStateObj *arg0) {

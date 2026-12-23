@@ -2467,7 +2467,7 @@ struct Q32;
 struct Obj32D44;
 extern "C" {
 extern s32 D_00045248;
-void func_00032B88(s32, void *, Q32B88 *);
+void func_00032B88(s32, paf::PhEvent *, Q32B88 *);
 void func_00032C24(s32, P32 *, Q32 *);
 void func_00032CB0(void *, s32, VideoDispRect *);
 void func_00032D44(Obj32D44 *, s32, paf::PhHandler *);
@@ -2548,15 +2548,14 @@ Class_000449D8::~Class_000449D8() {
 struct Q32B88 { u8 pad0[0x460]; s32 tab[0x13]; };
 extern "C" void func_00033558(void *, s32, void *);
 
-extern "C" void func_00032B88(s32 key, void *obj, Q32B88 *t) {
-    paf::PhEvent *ev = (paf::PhEvent *)obj;
+extern "C" void func_00032B88(s32 key, paf::PhEvent *ev, Q32B88 *t) {
     if (((ev->unk8 >> 8) & 0x80) == 0) {
         if (t != 0) {
             s32 idx = -1;
             for (s32 i = 0; i < 0x13; i++) {
                 if (key == t->tab[i]) { idx = i; break; }
             }
-            if (idx >= 0) func_00033558(t, idx, obj);
+            if (idx >= 0) func_00033558(t, idx, ev);
         }
     }
 }

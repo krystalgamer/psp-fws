@@ -112,11 +112,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009804);
 
 #if FW_VERSION == 100
 struct Obj9838 {
+    s32 Run();
     u8 pad0[0xA38];
     s32 fA38;
 };
 
-extern "C" s32 func_00009838(Obj9838 *self) {
+s32 Obj9838::Run() {
+    Obj9838 *self = this;
     s32 a = 0;
     s32 b = 0;
     s32 r = func_00013E84((SuStateObj *)(self->fA38), &a, &b);
@@ -768,8 +770,9 @@ s32 func_0000A088(s32 arg0, s32 arg1) {
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0)
+s32 SuTable10::Load(s32 x, s32 n0)
 {
+    SuTable10 *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
@@ -778,18 +781,18 @@ s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0)
         delete[] self->buf;
         self->buf = 0;
     }
-    n = n0 > ((SuEntryTable *)self)->count ? ((SuEntryTable *)self)->count : n0;
+    n = n0 > self->count ? self->count : n0;
     buf = new SuEntry34[n];
     self->buf = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014900((u8 *) buf, n, x);
         if (ret >= 0) {
-            ((SuEntryTable *)self)->count = n;
+            self->count = n;
             self->items = self->buf;
             func_0000A088((s32) self, n);
-            ((SuEntryTable *)self)->ready = 1;
-            ret = ((SuEntryTable *)self)->count;
+            self->ready = 1;
+            ret = self->count;
         }
     }
     return ret;
@@ -2318,7 +2321,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000ECAC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void ***func_0000CB0C(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000CB0C(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -2328,13 +2331,13 @@ void ***func_0000CB0C(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void ***func_0000D4E8(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000D4E8(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -2344,7 +2347,7 @@ void ***func_0000D4E8(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif

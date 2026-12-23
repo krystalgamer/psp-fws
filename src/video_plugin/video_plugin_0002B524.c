@@ -84,7 +84,7 @@ void func_0002B754(s32 arg0, s32 arg1) {
 }
 
 Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) {
-    func_0002B36C(((char *)this + 0x14), 0x10, arg1, arg2);
+    func_0002B36C((s32 *)((char *)this + 0x14), 0x10, arg1, arg2);
 
 }
 
@@ -328,12 +328,12 @@ struct Pair8 {
     u16 b;
 };
 
-s32 func_0002C0E8(s32 self, s32 a, s32 v) {
-    CMutex *obj = (CMutex *)self;
+s32 func_0002C0E8(CMutex *self, s32 a, s32 v) {
+    CMutex *obj = self;
     u16 t = v;
     obj->Lock();
     Pair8 p = { a, t };
-    func_0002BBA0((L202 *)(self + 8), (R202 *)&p);
+    func_0002BBA0((L202 *)((u8 *)self + 8), (R202 *)&p);
     obj->Unlock();
     return 1;
 }

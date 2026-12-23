@@ -5747,7 +5747,7 @@ void func_00027134(s32 arg0);
 s32 func_00027140(void);
 void func_0002714C(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_0002716C(s32, s32, s32);
+s32 func_0002716C(const u8 *, s32 *, u8 *);
 #endif
 #if FW_VERSION == 100
 void func_000277EC(s32, s32, s32);
@@ -5975,7 +5975,7 @@ void func_0003245C(MusicMainObj *arg0);
 void func_0003249C(MusicMainObj *arg0);
 #endif
 s32 func_000324DC(s32);
-void func_0003266C(void *arg0);
+void func_0003266C(char *arg0);
 void func_000326E0(s32 **arg0);
 void func_00032708(s32 **arg0);
 void func_00032730(s32 **arg0);

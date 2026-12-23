@@ -2627,9 +2627,11 @@ struct Obj1C594 {
     u8 pad0[0x3C];
     Vec1C594 vec3C;
     Vec1C594 vec4C;
+    void EraseItem(V1C594 *item);
 };
 
-extern "C" void func_0001C594(Obj1C594 *self, V1C594 *item) {
+void Obj1C594::EraseItem(V1C594 *item) {
+    Obj1C594 *self = this;
     if (item->v10() == 1) {
         for (Iter1C594 it = self->vec3C.begin(); it != self->vec3C.end(); ++it) {
             if (*it == item) {

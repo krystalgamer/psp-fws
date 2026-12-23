@@ -72,8 +72,8 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
     func_00013458((SuStateObj *)(p), pos, 1);
     func_0000EB30((SuStateObj *)(p), b);
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
         func_0000D1E8(&o->list, (void *const *) &p);
@@ -100,6 +100,7 @@ struct Obj_16830 {
     virtual s32 v08(s32);
     s32 f04;
     s32 f08;
+    s32 Seek(s32 pos);
     VList list;
     u8 pad14[0x28];
     s32 f3C;
@@ -119,7 +120,8 @@ static inline void list_splice1_16830(VList *l, VList::iterator pos, VList &x, V
     }
 }
 
-extern "C" s32 func_00016830(Obj_16830 *self, s32 pos) {
+s32 Obj_16830::Seek(s32 pos) {
+    Obj_16830 *self = this;
     if (self->f3C == 0) {
         return 0;
     }

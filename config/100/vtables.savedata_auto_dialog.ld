@@ -40,3 +40,8 @@ _ZN14Class_000201387ReleaseEv = func_00011710;
 func_0000E2CC = _ZN12Arr_0000E2545ClearEv;
 func_00011308 = _ZN9VStrArray7ReserveEi;
 _ZN9VStrArray14ReserveAtLeastEi = func_000111CC;
+
+func_000093F0 = _ZN9SuTable104LoadEii;
+func_0000F868 = _ZN8Obj_F8684SeekEi;
+func_00010238 = _ZN9Obj_102384FindERK10CStr_10238;
+func_00012A34 = _ZN8Obj12A344ReadEjPvi;

@@ -563,6 +563,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000227B8 is data (vptr = label - 8 + 8) */
+struct SuPageCtx;
 class Class_000227B8 {
 public:
     Class_000227B8();
@@ -574,7 +575,7 @@ public:
     VList list;             /* 0x0C */
     s32 unk14;
     Class_00022560 unk18;   /* 0x18 */
-    s32 owner;              /* 0x38 */
+    SuPageCtx *owner;       /* 0x38 */
     s32 unk3C;
     u8 *unk40;
     s32 unk44;
@@ -1842,10 +1843,15 @@ typedef struct SuElem20 {
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
-    s32 unk4;
+    u8 loaded;
+    u8 ready;
+    u8 pad06[2];
     s32 count;
     SuEntry34 *buf;
     SuEntry34 *items;
+#ifdef __cplusplus
+    s32 Load(s32 x, s32 n0);
+#endif
 } SuTable10;
 
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
@@ -2847,7 +2853,7 @@ s32 func_0000C164(SuStateObj *arg0);
 s32 func_0000C26C(s32);
 M2C_UNK func_0000C2E4(s32);
 s32 func_0000C304(struct Unk_func_0000C304_0 *arg0, s32 *arg1, s32 *arg2);
-void ***func_0000C38C(void ***arg0, void *arg1, void **arg2);
+void ***func_0000C38C(void ***arg0, SuVec *arg1, void **arg2);
 s32 func_0000C3A8(s32);
 void func_0000C3F0(void);
 void func_0000C3F4(SuStateObj *arg0);
@@ -2879,7 +2885,7 @@ s32 func_0000CA3C(SuStateObj *arg0);
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1);
 s32 func_0000CA78(SuStateObj *arg0);
 s32 func_0000CAA4(SuStateObj *arg0, s32 * arg1, s32 * arg2);
-void ***func_0000CB0C(void ***arg0, void *arg1, void **arg2);
+void ***func_0000CB0C(void ***arg0, SuVec *arg1, void **arg2);
 s32 func_0000CB18(SuStateObj *arg0);
 void func_0000CB34(SuStateObj *arg0);
 s32 func_0000CB48(s32);
@@ -2911,7 +2917,7 @@ void func_0000D2C0(M2C_UNK **arg0);
 void func_0000D2D0(M2C_UNK **arg0);
 s32 func_0000D3D4(s32, s32, s32, s32, s32);
 s32 func_0000D47C(SuStateObj *arg0, u32 arg1);
-void ***func_0000D4E8(void ***arg0, void *arg1, void **arg2);
+void ***func_0000D4E8(void ***arg0, SuVec *arg1, void **arg2);
 s32 func_0000D588(const char *a, const char *b);
 s32 func_0000D5E4(const char *a, const char *b);
 s32 func_0000D630(const char *a0, const char *b0);
@@ -3035,7 +3041,7 @@ s32 func_00010994(SuStateObj *arg0);
 void func_0001099C(Class_000227B8Ex *o);
 void func_00010BE0(void **arg0);
 s32 func_00010C38(s32);
-void ***func_00010E54(void ***arg0, void *arg1, void **arg2);
+void ***func_00010E54(void ***arg0, SuVec *arg1, void **arg2);
 s32 func_00011004(Class_00022B58 *arg0);
 #if FW_VERSION == 100
 s32 func_00011024(s32 arg0, s32 arg1);
@@ -3255,7 +3261,7 @@ void func_0001696C(s32 *arg0, s32 arg1);
 void func_00016988(u8 *flags, u8 bits);
 s32 func_00016998(s8 *flags, u8 bits);
 void func_000169AC(u8 *flags, u8 bits);
-void func_00016C28(void *arg0);
+void func_00016C28(SuSfoData *arg0);
 void func_00016C4C(struct Unk_func_00016C4C_0 *arg0);
 s32 func_00016CA4(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 void func_00016D30(Class_00022B58 *arg0);

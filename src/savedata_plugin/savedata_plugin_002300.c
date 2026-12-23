@@ -1202,8 +1202,8 @@ void func_00004950(void *arg0) {
 }
 
 void func_00004980(SuPageCtx *arg0) {
-    void **o = (void **)arg0->host;
-    s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot(D_00020A4C);
+    SuHost *o = arg0->host;
+    s32 page = (s32) o->GetView24()->PageRoot(D_00020A4C);
 
     if (page != 0) {
         func_000049E4((void *) page, arg0, 1);

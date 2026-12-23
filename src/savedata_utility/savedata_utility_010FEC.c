@@ -1018,7 +1018,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012E6C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -1028,13 +1028,13 @@ void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -1044,7 +1044,7 @@ void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif

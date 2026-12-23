@@ -106,7 +106,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000131FC);
 #endif
 
 #if FW_VERSION < 282
-void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
+void ***func_00010E54(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -116,7 +116,7 @@ void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif
@@ -1654,14 +1654,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000169C4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00016C28(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
-    ((SuSfoData *)arg0)->unk0C = 0;
-    ((SuSfoData *)arg0)->unkEC = 0;
-    ((SuSfoData *)arg0)->unkFA = 0;
-    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
+void func_00016C28(SuSfoData *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+    arg0->unk0C = 0;
+    arg0->unkEC = 0;
+    arg0->unkFA = 0;
+    arg0->unk100 = 0xFFF;
 }
 #endif
 

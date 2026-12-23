@@ -395,7 +395,7 @@ Arr_00019AEC::~Arr_00019AEC() {
     }
 }
 
-extern "C" void func_00019C8C(void *, s32);
+extern "C" void func_00019C8C(PushArr *, s32);
 extern "C" It_19B2C func_00019B2C(V_19B2C *a, It_19B2C first, It_19B2C last) {
     typedef void *T;
     It_19B2C b(a->d);
@@ -410,13 +410,13 @@ extern "C" It_19B2C func_00019B2C(V_19B2C *a, It_19B2C first, It_19B2C last) {
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        func_00019C8C(a, a->cap - 10);
+        func_00019C8C((PushArr *)a, a->cap - 10);
     }
     It_19B2C r(a->d);
     return It_19B2C(r.p + f);
 }
 
-extern "C" void func_00019C8C(void *, s32);
+extern "C" void func_00019C8C(PushArr *, s32);
 
 extern "C" void func_00019C18(PushArr *arr, const s32 *v) {
     s32 *p;
@@ -433,8 +433,7 @@ extern "C" void func_00019C18(PushArr *arr, const s32 *v) {
     arr->count = n + 1;
 }
 
-extern "C" void func_00019C8C(void *arg, s32 n) {
-    PushArr *a = (PushArr *) arg;
+extern "C" void func_00019C8C(PushArr *a, s32 n) {
     typedef void *T;
 
     if (a->data == 0) {

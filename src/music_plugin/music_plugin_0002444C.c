@@ -40,7 +40,7 @@ extern "C" s32 func_0002444C(const char *path, s32 *outStart, s32 *outLen) {
             if (readSize < 0x4000) {
                 ret = 0x9651;
             } else {
-                ret = func_0002716C((s32)buf, (s32)&codec, (s32)hdr);
+                ret = func_0002716C(buf, (s32 *)&codec, hdr);
                 if (ret == 0) {
                     u8 *p = buf;
                     u32 start = ((u32)p[0x1C] << 8) | p[0x1D];

@@ -379,6 +379,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
+struct SuPageCtx;
 class Class_00020098 {
 public:
     Class_00020098();
@@ -391,7 +392,7 @@ public:
     s32 unk14;
     Class_0001FE90 unk18;   /* 0x18 */
     u8 pad30[0x8];
-    s32 owner;              /* 0x38 */
+    SuPageCtx *owner;       /* 0x38 */
     s32 unk3C;
     u8 *unk40;
     s32 unk44;
@@ -1070,10 +1071,15 @@ typedef struct SuElem20 {
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
-    s32 unk4;
+    u8 loaded;
+    u8 ready;
+    u8 pad06[2];
     s32 count;
     SuEntry34 *buf;
     SuEntry34 *items;
+#ifdef __cplusplus
+    s32 Load(s32 x, s32 n0);
+#endif
 } SuTable10;
 
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
@@ -2058,7 +2064,7 @@ void func_0000AD10(void);
 void func_0000AD18(void);
 void func_0000AD20(void *o, s32 x);
 void func_0000AD70(s32 arg0);
-void func_0000AEF0(void *arg0);
+void func_0000AEF0(SuSfoData *arg0);
 void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);
 s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 s32 func_0000AFB8(SuStateObj *arg0);
@@ -2084,7 +2090,7 @@ void func_0000B590(void **arg0);
 void func_0000B5E8(VList *arg0);
 void func_0000B644(Vec12 *arg0, const void * e);
 s32 func_0000B6CC(SuStateObj *obj);
-void ***func_0000B740(void ***arg0, void *arg1, void **arg2);
+void ***func_0000B740(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000B7A8(SuStateObj *arg0);
 void func_0000B7EC(void *dst, void *src);
 void func_0000B888(Vec12 *arg0, const SuCb12 * e);
@@ -2135,7 +2141,7 @@ void func_0000BFB4(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx);
 s32 func_0000C130(SdPreviewLoader *o, s32 job);
 s32 func_0000C2A0(SdPreviewLoader *arg0, s32 arg1);
 void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3);
-void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2);
+void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000C45C(M2C_UNK **arg0);
 void func_0000C498(M2C_UNK **arg0);
 void func_0000C4D4(M2C_UNK **arg0);
@@ -2212,7 +2218,7 @@ M2C_UNK func_0000FEAC(s32);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o);
 void func_0000FF94(void **arg0);
 void func_0000FFEC(VList *arg0);
-void ***func_00010048(void ***arg0, void *arg1, void **arg2);
+void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2);
 void func_000100B0(SuOptionMenu *arg0);
 void func_000100EC(SuOptionMenu *arg0);
 void func_00010128(M2C_UNK **arg0);

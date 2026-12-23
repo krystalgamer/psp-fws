@@ -23,8 +23,7 @@ void func_000325F8(char *arg0) {
 }
 
 
-void func_0003266C(void *a0) {
-    char *arg0 = (char *)a0;
+void func_0003266C(char *arg0) {
     s32 *p;
     s32 v;
     func_0003245C((MusicMainObj *)(arg0));

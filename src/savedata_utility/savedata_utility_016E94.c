@@ -14,8 +14,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_016E94", D_0001FC58);
 void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o)
 {
     s32 idx = -1;
-    if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o->owner)->list->curIndex;
+    if (o->owner->list->itemCount != 0) {
+        idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
     s32 first = ((Class_00025160 *) *it)->unk10;

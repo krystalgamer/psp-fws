@@ -12,7 +12,7 @@ extern "C" s32 func_0002CA1C(s32 *arg0) {
     if (r < 0) return r;
     func_0002CA9C((s32)arg0);
     obj = (s32 *)operator new(0x88);
-    func_0003266C(obj);
+    func_0003266C((char *)obj);
     r = 0x8007000E;
     if (obj != 0) goto ok;
     return r;

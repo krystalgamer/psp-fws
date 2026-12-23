@@ -7354,7 +7354,7 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
 
     arg0_->size = 8;
     if (arg0_->minfSize != 0) {
-        func_0005E5BC((u8 *)arg0_ + 0x94);
+        func_0005E5BC((Mp4MinfBox *)((u8 *)arg0_ + 0x94));
         arg0_->size = (s32) (arg0_->size + arg0_->minfSize);
     }
     if (arg0_->mdhdSize != 0) {

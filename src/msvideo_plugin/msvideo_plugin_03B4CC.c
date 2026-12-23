@@ -564,7 +564,7 @@ s32 func_0002F36C(Obj2F36C *);
 s32 func_00033DBC(void *, u32);
 void func_0003E654(void *, u32 *, s32);
 s32 func_000491EC(void *, void *);
-s32 func_0003C704(void *, void *, u32);
+s32 func_0003C704(u32 *, u32 *, u32);
 void func_0003EF80(void *, u32);
 }
 
@@ -621,7 +621,7 @@ extern "C" s32 func_0002F0D4(Obj2F36C *arg0, u32 *arg1, void *arg2) {
         }
         func_000491EC(stbl, arg2);
         stbl->flagFC = 1;
-        ret = func_0003C704(trak + 0x178, stbl, arg1[i]);
+        ret = func_0003C704((u32 *)(trak + 0x178), (u32 *)stbl, arg1[i]);
         if (ret != 0) {
             for (j = 0; j < i; j++) {
                 func_00033DBC(&arr[j], 0x7374626C);
@@ -762,9 +762,7 @@ s32 func_00049814(void *, u32, u32, u32, u32, s32, u32, u32);
 s32 func_00049F08(void *, u32);
 }
 
-extern "C" s32 func_0003C704(void *src_v, void *dst_v, u32 count) {
-    u32 *src = (u32 *)src_v;
-    u32 *dst = (u32 *)dst_v;
+extern "C" s32 func_0003C704(u32 *src, u32 *dst, u32 count) {
     dst[2] = src[2];
     dst[3] = src[3];
     dst[4] = src[4];
