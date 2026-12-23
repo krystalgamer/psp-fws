@@ -2639,9 +2639,9 @@ s32 func_00002888(void *self, void *job) {
     SdPreviewLoader *obj2 = (SdPreviewLoader *)job;
     s32 ret = 0;
     if (self != 0 && obj->unk51 == 0) {
-        void **o = (void **)obj->host;
+        SuHost *o = obj->host;
         paf::PhWidget *w = (paf::PhWidget *)obj->list;
-        paf::View *view = (paf::View *) (void *)((SuHost *)o)->GetView24();
+        paf::View *view = o->GetView24();
         void *item = (void *)obj2->item;
         s32 kind = ((SuListItem *)item)->id;
         void *p = job;
@@ -5041,7 +5041,7 @@ void func_0000B7A8(SuStateObj *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B7EC);
 
-void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -5051,7 +5051,7 @@ void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 
@@ -5795,7 +5795,7 @@ void func_0000FFEC(VList *arg0) {
     temp_v0->prev = temp_v0;
 }
 
-void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
+void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -5805,7 +5805,7 @@ void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 

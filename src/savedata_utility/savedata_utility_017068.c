@@ -27,7 +27,7 @@ void func_00017068(VList *list) {
 }
 
 #if FW_VERSION < 282
-void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
+void ***func_0000FC68(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -37,7 +37,7 @@ void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 #endif

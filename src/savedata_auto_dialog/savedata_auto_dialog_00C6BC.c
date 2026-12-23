@@ -1709,7 +1709,7 @@ void func_0000FFEC(VList *arg0) {
     temp_v0->prev = temp_v0;
 }
 
-void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
+void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
     VListNode *vn = (VListNode *)*arg2;
@@ -1719,7 +1719,7 @@ void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(vn);
     *arg0 = temp_s0;
-    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
+    arg1->count = arg1->count - 1;
     return arg0;
 }
 
