@@ -1636,7 +1636,7 @@ struct Unk_func_0005ACE4_0 {
 };
 
 struct Unk_func_0005AD50_0 {
-    u8 pad0[0x4];
+    void *unk0;
     s32 unk4;
     s32 unk8;
 };
@@ -9958,7 +9958,7 @@ s32 func_00067120(void *, void *);
 void func_00057818(void *, void *);
 #endif
 #if (FW_VERSION == 100)
-void func_0005A2DC(char *);
+void func_0005A2DC(void *);
 #endif
 #if (FW_VERSION == 100)
 void func_0005AC54(void *, void *);

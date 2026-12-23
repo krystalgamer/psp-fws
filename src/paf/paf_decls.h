@@ -3945,7 +3945,7 @@ struct Unk_func_000E1880_0 {
 };
 
 struct Unk_func_000E18EC_0 {
-    u8 pad0[0x4];
+    void *unk0;
     s32 unk4;
     s32 unk8;
 };
