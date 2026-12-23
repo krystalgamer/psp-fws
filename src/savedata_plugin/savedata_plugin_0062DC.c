@@ -401,8 +401,8 @@ extern "C" void func_00008AC8(s32, void *);
 extern "C" void func_00008C2C(void *, void *);
 extern "C" s32 func_00008DC4(s32, s32);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
-extern "C" void func_00009A08(SuStateObj *);
-extern "C" void func_00009AB8(SuStateObj *);
+extern "C" void func_00009A08(SuPageCtx *);
+extern "C" void func_00009AB8(SuPageCtx *);
 extern "C" s32 func_0000CE64(SdSaveEntry *);
 extern "C" s32 func_0000CE9C(SdSaveParam *);
 extern "C" void func_0000E500(void *, s32);
@@ -1016,11 +1016,10 @@ void func_000099B0(SuPageCtx *arg0) {
     }
 }
 
-void func_00009A08(SuStateObj *arg0) {
+void func_00009A08(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk2C), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -1029,20 +1028,18 @@ void func_00009A08(SuStateObj *arg0) {
 
 void func_00009A60(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
     }
 }
 
-void func_00009AB8(SuStateObj *arg0) {
+void func_00009AB8(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk2C), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);

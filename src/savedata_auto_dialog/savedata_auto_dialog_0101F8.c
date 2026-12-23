@@ -15,8 +15,8 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-s32 func_000101F8(SuStateObj *arg0) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+s32 func_000101F8(Class_000201C8 *arg0) {
+    arg0->unk4->PageCloseAll();
     return 0;
 }
 
@@ -67,14 +67,14 @@ extern "C" s32 func_00010238(Obj_10238 *self, const CStr_10238 &name) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0101F8", func_00010238);
 #endif
 
-void func_00010304(SuStateObj *arg0) {
-    void *temp_s1;
+void func_00010304(Class_000201C8 *arg0) {
+    VStrArray *temp_s1;
 
-    temp_s1 = ((u8 *)arg0) + 0x20;
-    if (((SuStateObj *)temp_s1)->unk04 == 0) {
+    temp_s1 = &arg0->unk20;
+    if (temp_s1->count == 0) {
         arg0->unk1C = 0;
     } else {
-        ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+        arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
     func_000104D4((SuArrM *)((s32) temp_s1));

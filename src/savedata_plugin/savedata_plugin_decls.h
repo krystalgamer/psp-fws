@@ -1767,7 +1767,7 @@ class Class_00022B58 {
 public:
     Class_00022B58(s32 n);
     virtual ~Class_00022B58();
-    s32 unk4;
+    paf::View *unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
@@ -2716,12 +2716,12 @@ void func_0000992C(struct Unk_func_0000763C_0 *arg0);
 void func_00009978(struct Unk_func_00009978_0 *arg0);
 void func_000099B0(SuPageCtx *arg0);
 void func_000099C8(M2C_UNK **arg0);
-void func_00009A08(SuStateObj *arg0);
+void func_00009A08(SuPageCtx *arg0);
 #if FW_VERSION == 100
 s32 func_00009A10(s32, s32, s32);
 #endif
 void func_00009A60(SuPageCtx *arg0);
-void func_00009AB8(SuStateObj *arg0);
+void func_00009AB8(SuPageCtx *arg0);
 s32 func_00009B04(SuStateObj *arg0, u32 arg1);
 #if FW_VERSION == 100
 void func_00009B10(SuPageCtx *arg0);
@@ -3015,13 +3015,13 @@ void func_0001099C(Class_000227B8Ex *o);
 void func_00010BE0(void **arg0);
 s32 func_00010C38(s32);
 void ***func_00010E54(void ***arg0, void *arg1, void **arg2);
-s32 func_00011004(SuStateObj *arg0);
+s32 func_00011004(Class_00022B58 *arg0);
 #if FW_VERSION == 100
 s32 func_00011024(s32 arg0, s32 arg1);
 #else
 s32 func_00011024(void);
 #endif
-void func_00011110(SuStateObj *arg0);
+void func_00011110(Class_00022B58 *arg0);
 s32 func_00011150(s32);
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_00011190(SuArrS *arg0);
@@ -3038,9 +3038,9 @@ s32 func_00011380(SuStateObj *arg0);
 s32 func_00011388(SuStateObj *arg0);
 s32 func_00011390(SuStateObj *arg0);
 s32 func_00011398(SuStateObj *arg0);
-void func_000113C4(SuStateObj *arg0, s32 arg1);
-void func_000113E0(SuStateObj *arg0, s32 arg1);
-void func_000113FC(SuStateObj *arg0, s32 arg1);
+void func_000113C4(Class_00022B58 *arg0, s32 arg1);
+void func_000113E0(Class_00022B58 *arg0, s32 arg1);
+void func_000113FC(Class_00022B58 *arg0, s32 arg1);
 void func_00011418(...);
 void func_00011428(s32 *arg0, s32 arg1);
 M2C_UNK func_00011718(...);
@@ -3123,7 +3123,7 @@ s32 func_00013720(struct Unk_func_00013720_0 *arg0);
 s32 func_00013728(struct Unk_func_00013728_0 *arg0);
 s32 func_00013730(struct Unk_func_00013730_0 *arg0);
 s32 func_00013738(struct Unk_func_00013738_0 *arg0);
-void func_00013740(SuStateObj *arg0, s32 arg1);
+void func_00013740(Class_00022B58 *arg0, s32 arg1);
 void func_00013764(struct Unk_func_00013764_0 *arg0, s32 arg1);
 void func_00013780(struct Unk_func_00013780_0 *arg0, s32 arg1);
 s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3);
@@ -3237,7 +3237,7 @@ void func_000169AC(u8 *flags, u8 bits);
 void func_00016C28(void *arg0);
 void func_00016C4C(struct Unk_func_00016C4C_0 *arg0);
 s32 func_00016CA4(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
-void func_00016D30(SuStateObj *arg0);
+void func_00016D30(Class_00022B58 *arg0);
 s32 func_00016D90(SdSaveParam *arg0);
 s32 func_00016E64(void);
 s32 func_00016ED4(struct Unk_func_00016ED4_0 *arg0);

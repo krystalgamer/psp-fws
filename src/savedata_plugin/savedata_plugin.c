@@ -3781,7 +3781,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000099B0);
 void func_000099B0(SuPageCtx *arg0) {
     s32 temp_v0;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -3790,11 +3790,10 @@ void func_000099B0(SuPageCtx *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00009A08(SuStateObj *arg0) {
+void func_00009A08(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk2C), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -3807,10 +3806,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009A08);
 #endif
 
 #if FW_VERSION >= 350
-void func_00009A08(SuStateObj *arg0) {
+void func_00009A08(SuPageCtx *arg0) {
     s32 temp_v0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk1C), temp_v0 = ((M2C_UNK) ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -3821,9 +3820,8 @@ void func_00009A08(SuStateObj *arg0) {
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00009A60(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_a0 = (void **)arg0->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -3839,7 +3837,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009A60);
 void func_00009A60(SuPageCtx *arg0) {
     s32 temp_v0;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008DC4(temp_v0, (s32) arg0);
@@ -3848,11 +3846,10 @@ void func_00009A60(SuPageCtx *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00009AB8(SuStateObj *arg0) {
+void func_00009AB8(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk2C), temp_a0 = (void **)((SuPageCtx *)arg0)->host, temp_v0 = ((M2C_UNK) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);
@@ -3865,10 +3862,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009AB8);
 #endif
 
 #if FW_VERSION >= 350
-void func_00009AB8(SuStateObj *arg0) {
+void func_00009AB8(SuPageCtx *arg0) {
     s32 temp_v0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk1C), temp_v0 = ((M2C_UNK) ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
         func_00008E98(temp_v0, (s32) arg0);

@@ -5,8 +5,8 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_00011004(SuStateObj *arg0) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+s32 func_00011004(Class_00022B58 *arg0) {
+    arg0->unk4->PageCloseAll();
     return 0;
 }
 
@@ -53,14 +53,14 @@ extern "C" s32 func_00011044(Obj_11044 *self, const CStr_11044 &name) {
     return 0;
 }
 
-void func_00011110(SuStateObj *arg0) {
-    void *temp_s1;
+void func_00011110(Class_00022B58 *arg0) {
+    VStrArray *temp_s1;
 
-    temp_s1 = ((u8 *)arg0) + 0x20;
-    if (((SuStateObj *)temp_s1)->unk04 == 0) {
+    temp_s1 = &arg0->unk20;
+    if (temp_s1->count == 0) {
         arg0->unk1C = 0;
     } else {
-        ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+        arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
     func_00013680((SuArrM *)(temp_s1));

@@ -90,20 +90,20 @@ s32 func_0001058C(SuStateObj *arg0) {
     return arg0->unk1C;
 }
 
-void func_00010594(SuStateObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_00010594(Class_000201C8 *arg0, s32 arg1) {
+    arg0->unk4->PageOpen((char const*) (arg1), 0, 0);
 }
 
-void func_000105B8(SuStateObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageActivate((char const*) (arg1));
+void func_000105B8(Class_000201C8 *arg0, s32 arg1) {
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
-void func_000105D4(SuStateObj *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageClose((char const*) (arg1));
+void func_000105D4(Class_000201C8 *arg0, s32 arg1) {
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
-void func_000105F0(SuStateObj *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) (arg1));
+void func_000105F0(Class_000201C8 *arg0, s32 * arg1) {
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 
 Class_00020138::Class_00020138() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
@@ -264,10 +264,10 @@ void func_00010D60(SuStateObj *arg0) {
     arg0->unk1C = 0;
 }
 
-void func_00010D80(SuStateObj *arg0) {
-    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+void func_00010D80(Class_000201C8 *arg0) {
+    arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_000104D4((SuArrM *)((s32) (((u8 *)arg0) + 0x20)));
+    func_000104D4((SuArrM *)((s32) (&arg0->unk20)));
 }
 
 s32 func_00010DB8(s32 arg0, s32 arg1) {
@@ -295,11 +295,11 @@ s32 func_00010E04(s32 a0, s32 a1) {
             a->PushBack(*(VStr *) &s);
         }
     }
-    ((paf::View *) self->unk4)->PageOpen(page, 0, 0);
-    root = ((paf::View *) self->unk4)->PageRoot(page);
+    self->unk4->PageOpen(page, 0, 0);
+    root = self->unk4->PageRoot(page);
     if (root != 0) {
         self->unk1C = root;
-        ((paf::View *) self->unk4)->PageActivate(page);
+        self->unk4->PageActivate(page);
     } else {
         VStr *top = self->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
@@ -324,14 +324,14 @@ s32 func_00010F10(s32 a0) {
         const char *name;
         s32 page;
 
-        ((paf::View *) self->unk4)->PageClose(top[-1].buf);
+        self->unk4->PageClose(top[-1].buf);
         func_00011294((SuStateObj *)(a));
         VStr *top2 = self->unk20.data + a->count;
         name = top2[-1].buf;
-        page = ((paf::View *) self->unk4)->PageRoot(name);
+        page = self->unk4->PageRoot(name);
         if (__builtin_expect(page != 0, 1)) {
             self->unk1C = page;
-            ((paf::View *) self->unk4)->PageActivate(name);
+            self->unk4->PageActivate(name);
         } else {
             self->unk1C = 0;
         }

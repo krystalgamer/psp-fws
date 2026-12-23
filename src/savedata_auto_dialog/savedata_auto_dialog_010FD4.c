@@ -23,7 +23,7 @@ s32 func_00010FD4(s32 a0, s32 a1) {
 
     if (__builtin_expect(a->count != 0, 0)) {
         VStr *top = self->unk20.data + a->count;
-        ((paf::View *) self->unk4)->PageClose(top[-1].buf);
+        self->unk4->PageClose(top[-1].buf);
         func_00011294((SuStateObj *)(a));
     }
 
@@ -39,11 +39,11 @@ s32 func_00010FD4(s32 a0, s32 a1) {
             a->PushBack(*(VStr *) &s);
         }
     }
-    ((paf::View *) self->unk4)->PageOpen(page, 0, 0);
-    root = ((paf::View *) self->unk4)->PageRoot(page);
+    self->unk4->PageOpen(page, 0, 0);
+    root = self->unk4->PageRoot(page);
     if (__builtin_expect(root != 0, 1)) {
         self->unk1C = root;
-        ((paf::View *) self->unk4)->PageActivate(page);
+        self->unk4->PageActivate(page);
     } else {
         VStr *top = self->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
