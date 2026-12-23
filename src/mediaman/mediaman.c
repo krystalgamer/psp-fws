@@ -241,14 +241,14 @@ void sceUmdCallBackInit(void) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        D_00002980.slot[2][i] = 0;
+        D_00002980.slotGp[0][i] = 0;
         D_00002980.slotArg[0][i] = 0;
         D_00002980.slotFunc[0][i] = 0;
-        D_00002980.slot[0][i] = 0x80;
-        D_00002980.slot[3][i] = 0;
+        D_00002980.slotState[0][i] = 0x80;
+        D_00002980.slotGp[1][i] = 0;
         D_00002980.slotFunc[1][i] = 0;
         D_00002980.slotArg[1][i] = 0;
-        D_00002980.slot[1][i] = 0x80;
+        D_00002980.slotState[1][i] = 0x80;
     }
     D_00002980.insertCount = 0;
     D_00002980.infoGp = 0;
@@ -355,8 +355,8 @@ s32 func_000007C4(void) {
         sceKernelNotifyCallback(cbid, 1);
     }
     for (i = 0; i < D_00002980.insertCount; i++) {
-        if (D_00002980.slot[0][i] == 0x10) {
-            oldGp = pspSetGp(D_00002980.slot[2][i]);
+        if (D_00002980.slotState[0][i] == 0x10) {
+            oldGp = pspSetGp(D_00002980.slotGp[0][i]);
             ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(1, D_00002980.slotArg[0][i]);
             pspSetGp(oldGp);
             if (ret < 0)
@@ -493,7 +493,29 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdIsUMD);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterSuspendResumeUMDCallBack);
+s32 sceUmdRegisterSuspendResumeUMDCallBack(void *func, void *arg, s32 flags) {
+    s32 intr;
+    s32 i;
+    s32 id;
+
+    if ((u32)D_00002980.suspendCount >= 8)
+        return 0x80010001;
+    intr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 8; i++) {
+        if (D_00002980.slotState[1][i] == 0x80) {
+            id = D_00002980.suspendCount;
+            D_00002980.slotGp[1][id] = pspGetGpMem();
+            D_00002980.slotArg[1][id] = (s32)arg;
+            D_00002980.slotFunc[1][id] = (s32)func;
+            D_00002980.slotState[1][id] = flags | 0x10;
+            D_00002980.suspendCount++;
+            sceKernelCpuResumeIntr(intr);
+            return id;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0x80010001;
+}
 
 s32 sceUmdUnRegisterSuspendResumeUMDCallBack(s32 id) {
     s32 intr;
@@ -501,11 +523,11 @@ s32 sceUmdUnRegisterSuspendResumeUMDCallBack(s32 id) {
     if (D_00002980.suspendCount == 0 || id < 0 || id >= 9)
         return 0x80010001;
     intr = sceKernelCpuSuspendIntr();
-    if (D_00002980.slot[1][id] != 0x10) {
+    if (D_00002980.slotState[1][id] != 0x10) {
         sceKernelCpuResumeIntr(intr);
         return 0x80010016;
     }
-    D_00002980.slot[1][id] = 0x80;
+    D_00002980.slotState[1][id] = 0x80;
     D_00002980.slotFunc[1][id] = 0;
     D_00002980.slotArg[1][id] = 0;
     D_00002980.suspendCount--;
@@ -522,13 +544,13 @@ s32 sceUmdRegisterInsertEjectUMDCallBack(void *func, void *arg) {
         return 0x80010001;
     intr = sceKernelCpuSuspendIntr();
     for (i = 0; i < 8; i++) {
-        if (D_00002980.slot[0][i] == 0x80) {
+        if (D_00002980.slotState[0][i] == 0x80) {
             id = D_00002980.insertCount;
-            D_00002980.slot[2][id] = pspGetGpMem();
+            D_00002980.slotGp[0][id] = pspGetGpMem();
+            D_00002980.insertCount++;
             D_00002980.slotArg[0][id] = (s32)arg;
             D_00002980.slotFunc[0][id] = (s32)func;
-            D_00002980.slot[0][id] = 0x10;
-            D_00002980.insertCount++;
+            D_00002980.slotState[0][id] = 0x10;
             sceKernelCpuResumeIntr(intr);
             return id;
         }
@@ -543,11 +565,11 @@ s32 sceUmdUnRegisterInsertEjectUMDCallBack(s32 id) {
     if (D_00002980.insertCount == 0 || id < 0 || id >= 9)
         return 0x80010001;
     intr = sceKernelCpuSuspendIntr();
-    if (D_00002980.slot[0][id] != 0x10) {
+    if (D_00002980.slotState[0][id] != 0x10) {
         sceKernelCpuResumeIntr(intr);
         return 0x80010016;
     }
-    D_00002980.slot[0][id] = 0x80;
+    D_00002980.slotState[0][id] = 0x80;
     D_00002980.slotArg[0][id] = 0;
     D_00002980.slotFunc[0][id] = 0;
     D_00002980.insertCount--;
@@ -692,8 +714,8 @@ s32 func_00001378(void) {
     s32 ret = 0;
 
     for (i = 0; i < D_00002980.suspendCount; i++) {
-        if ((D_00002980.slot[1][i] & 0x10) && (D_00002980.slot[1][i] & 0x10000)) {
-            u32 oldGp = pspSetGpMem(D_00002980.slot[3][i]);
+        if ((D_00002980.slotState[1][i] & 0x10) && (D_00002980.slotState[1][i] & 0x10000)) {
+            u32 oldGp = pspSetGpMem(D_00002980.slotGp[1][i]);
             ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x10000, &D_00002980.slotArg[1][i]);
             pspSetGp(oldGp);
             if (ret > 0)
@@ -720,8 +742,8 @@ s32 func_00001454(void) {
     s32 ret = 0;
 
     for (i = 0; i < D_00002980.suspendCount; i++) {
-        if ((D_00002980.slot[1][i] & 0x10) && (D_00002980.slot[1][i] & 0x20000)) {
-            u32 oldGp = pspSetGpMem(D_00002980.slot[3][i]);
+        if ((D_00002980.slotState[1][i] & 0x10) && (D_00002980.slotState[1][i] & 0x20000)) {
+            u32 oldGp = pspSetGpMem(D_00002980.slotGp[1][i]);
             ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x20000, &D_00002980.slotArg[1][i]);
             pspSetGp(oldGp);
             if (ret < 0)
@@ -829,8 +851,8 @@ s32 func_000015A0(s32 mode) {
         return ret;
     }
     for (i = 0; i < D_00002980.insertCount; i++) {
-        if (D_00002980.slot[0][i] == 0x10) {
-            oldGp = pspSetGp(D_00002980.slot[2][i]);
+        if (D_00002980.slotState[0][i] == 0x10) {
+            oldGp = pspSetGp(D_00002980.slotGp[0][i]);
             ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(mode, D_00002980.slotArg[0][i]);
             pspSetGp(oldGp);
             if (ret == 0 && i == 0) {
