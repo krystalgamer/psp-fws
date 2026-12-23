@@ -551,17 +551,17 @@ struct __attribute__((packed)) Node4051C {
 struct Obj4051C {
     u8 pad[0xC];
     u8 *base;
+
+    s32 Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_);
 };
 
-extern "C" s32 func_0004051C(s32 a0_, s32 name_, s32 tableId, s32 out_node_, s32 out_data_) {
-    Obj4051C *a0 = (Obj4051C *)a0_;
-    const char *name = (const char *)name_;
+s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_) {
     void **out_node = (void **)out_node_;
     void **out_data = (void **)out_data_;
     u8 *tbl;
     Node4051C *cur = 0;
     s32 err;
-    s32 r = PAF_Resource_DOMGetNodeTable((s32)a0, (s32)tableId, (s32)&tbl);
+    s32 r = PAF_Resource_DOMGetNodeTable((s32)this, (s32)tableId, (s32)&tbl);
     u8 *t = tbl;
     if (r != 0) {
         err = -0x66;
@@ -575,11 +575,11 @@ extern "C" s32 func_0004051C(s32 a0_, s32 name_, s32 tableId, s32 out_node_, s32
         return err;
     }
     if (PAF_Resource_DOMGetNodeFirstChild((s32)t, (s32)&tbl) == 0) {
-        u8 *base = a0->base;
+        u8 *base = this->base;
         Hdr4051C *hdr = (Hdr4051C *)(base + 0x10);
         u8 *strtbl = base + hdr->str_off;
         cur = (Node4051C *)tbl;
-        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(a0, name, strtbl, &cur, tableId) != 0) {
+        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(this, name, strtbl, &cur, tableId) != 0) {
             for (;;) {
                 if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *)(strtbl + cur->name_off), name) == 0) {
                     break;

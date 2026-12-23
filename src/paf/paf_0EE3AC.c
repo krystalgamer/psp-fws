@@ -472,10 +472,11 @@ struct ObjEF13C {
     s32 f554;
     IterEF13C begin() { return IterEF13C(f550); }
     IterEF13C end() { return IterEF13C(f550 + f554); }
+
+    void Fn_000EF13C();
 };
-extern "C" void func_000EF13C(s32 a0_) {
-    ObjEF13C *a0 = (ObjEF13C *)a0_;
-    for (IterEF13C it = a0->begin(); it != a0->end(); it++) {
+void ObjEF13C::Fn_000EF13C() {
+    for (IterEF13C it = this->begin(); it != this->end(); it++) {
         (*it)->f480 = true;
     }
 }

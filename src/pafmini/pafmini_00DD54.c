@@ -104,12 +104,13 @@ struct RbNode_DE70 {
 struct RbTree_DE70 {
     RbNode_DE70 *root;
     s32 count;
+
+    s32 Fn_0000DE70(s32 key_);
 };
 
-extern "C" s32 func_0000DE70(s32 tree_, s32 key_) {
-    RbTree_DE70 *tree = (RbTree_DE70 *) tree_;
+s32 RbTree_DE70::Fn_0000DE70(s32 key_) {
     const Str_DE70 &key = *(const Str_DE70 *) key_;
-    RbNode_DE70 *n = tree->root;
+    RbNode_DE70 *n = this->root;
     RbLess_DE70 less;
 
     while (n != 0) {
@@ -155,11 +156,15 @@ struct RbNode_F3F0 {
     u8 kv[0x10];
     s8 color;
     inline bool isRoot() const { return parent == 0; }
+
+    void * Fn_0000F740();
 };
 
 struct RbTree_F3F0 {
     RbNode_F3F0 *root;
     s32 count;
+
+    void Fn_0000F3F0(RbNode_F3F0 *z);
 };
 
 struct RbNode_F7B0;
@@ -168,9 +173,7 @@ extern "C" void *func_0000F740(void *);
 extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p);
 
 // symbol: func_0000F3F0
-extern "C" void func_0000F3F0(s32 tree_, s32 z_) {
-    RbTree_F3F0 *tree = (RbTree_F3F0 *) tree_;
-    RbNode_F3F0 *z = (RbNode_F3F0 *) z_;
+void RbTree_F3F0::Fn_0000F3F0(RbNode_F3F0 *z) {
     RbNode_F3F0 *y;
     RbNode_F3F0 *p;
     bool needFixup = false;
@@ -208,13 +211,13 @@ extern "C" void func_0000F3F0(s32 tree_, s32 z_) {
             y->parent->right = x;
         }
     } else {
-        tree->root = x;
+        this->root = x;
     }
 
     if (y != z) {
         y->parent = z->parent;
         if (z->parent == 0) {
-            tree->root = y;
+            this->root = y;
         } else if (z->parent->left == z) {
             z->parent->left = y;
         } else {
@@ -232,12 +235,12 @@ extern "C" void func_0000F3F0(s32 tree_, s32 z_) {
     }
 
     if (needFixup) {
-        func_0000F7B0((RbTree_F7B0 *) tree, (RbNode_F7B0 *) x, (RbNode_F7B0 *) p);
+        func_0000F7B0((RbTree_F7B0 *) this, (RbNode_F7B0 *) x, (RbNode_F7B0 *) p);
     }
 
     ((void (*)(void *)) func_000021EC)(z->kv);
     sce_paf_private_free2(z);
-    tree->count--;
+    this->count--;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3F0);
@@ -292,6 +295,8 @@ struct RbNode_F548 {
 struct RbTree_F548 {
     RbNode_F548 *root;
     s32 count;
+
+    void * Fn_0000F548(const void *kv_, bool *inserted);
 };
 
 extern "C" void func_0000F994(void *, void *);
@@ -300,18 +305,17 @@ static inline bool BothRed_F548(const RbNode_F548 *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-extern "C" void *func_0000F548(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_F548 *tree = (RbTree_F548 *) tree_;
+void * RbTree_F548::Fn_0000F548(const void *kv_, bool *inserted) {
     const RbPair_F548 &kv = *(const RbPair_F548 *) kv_;
     RbNode_F548 *parent = 0;
     s32 dir = 0;
-    RbNode_F548 *n = tree->root;
+    RbNode_F548 *n = this->root;
     RbLess_F548 less;
 
     while (n != 0) {
         parent = n;
         if (BothRed_F548(n)) {
-            func_0000F994(tree, n);
+            func_0000F994(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -332,14 +336,14 @@ extern "C" void *func_0000F548(void *tree_, const void *kv_, bool *inserted) {
         new (n) RbNode_F548(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0000F994(tree, n);
+    this->count++;
+    func_0000F994(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -352,16 +356,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F548);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void *func_0000F740(void *x_) {
-    RbNode_F3F0 *x = (RbNode_F3F0 *) x_;
-    if (x->right != 0) {
-        RbNode_F3F0 *r = x->right;
+void * RbNode_F3F0::Fn_0000F740() {
+    if (this->right != 0) {
+        RbNode_F3F0 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_F3F0 *y = x;
+    RbNode_F3F0 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

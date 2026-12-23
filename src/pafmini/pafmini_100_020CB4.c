@@ -376,58 +376,60 @@ void func_00021580(void) {
 #endif
 }
 
-struct V_0002159C { psjsstring_impl **d; int n; int cap; };
+struct V_0002159C { psjsstring_impl **d; int n; int cap; 
+    void Fn_0002159C(s32 cap);
+};
 
-extern "C" void func_0002159C(s32 vv, s32 cap) {
-    V_0002159C *v = (V_0002159C *)vv;
-    if (!v->d) {
-        v->d = (psjsstring_impl **)func_0002767C(cap << 2);
-        v->cap = cap;
+void V_0002159C::Fn_0002159C(s32 cap) {
+    if (!this->d) {
+        this->d = (psjsstring_impl **)func_0002767C(cap << 2);
+        this->cap = cap;
         return;
     }
     psjsstring_impl **nd = (psjsstring_impl **)func_0002767C(cap << 2);
-    for (int i = 0; i < v->n; i++) {
-        psjsstring_impl **s = v->d + i;
+    for (int i = 0; i < this->n; i++) {
+        psjsstring_impl **s = this->d + i;
         psjsstring_impl **p = ((psjsstring_impl **(*)(int, void *))func_0002F028)(4, nd + i);
         psjsstring_impl *x = *s;
         *p = x;
         if (x) x->refCount = x->refCount + 1;
     }
-    for (int j = 0; j < v->n; j++) {
-        psjsstring_impl **q = v->d + j;
+    for (int j = 0; j < this->n; j++) {
+        psjsstring_impl **q = this->d + j;
         if (*q) (*q)->DecRef();
     }
-    psjsstring_impl **o = v->d;
+    psjsstring_impl **o = this->d;
     PSJSHeap::private_free(o);
-    v->d = nd;
-    v->cap = cap;
+    this->d = nd;
+    this->cap = cap;
 }
 
-struct V_000216B4 { psjsname_impl **d; int n; int cap; };
+struct V_000216B4 { psjsname_impl **d; int n; int cap; 
+    void Fn_000216B4(s32 cap);
+};
 
-extern "C" void func_000216B4(s32 vv, s32 cap) {
-    V_000216B4 *v = (V_000216B4 *)vv;
-    if (!v->d) {
-        v->d = (psjsname_impl **)func_0002767C(cap << 2);
-        v->cap = cap;
+void V_000216B4::Fn_000216B4(s32 cap) {
+    if (!this->d) {
+        this->d = (psjsname_impl **)func_0002767C(cap << 2);
+        this->cap = cap;
         return;
     }
     psjsname_impl **nd = (psjsname_impl **)func_0002767C(cap << 2);
-    for (int i = 0; i < v->n; i++) {
-        psjsname_impl **s = v->d + i;
+    for (int i = 0; i < this->n; i++) {
+        psjsname_impl **s = this->d + i;
         psjsname_impl **p = ((psjsname_impl **(*)(int, void *))func_0002A0B0)(4, nd + i);
         psjsname_impl *x = *s;
         *p = x;
         if (x) x->refCount = x->refCount + 1;
     }
-    for (int j = 0; j < v->n; j++) {
-        psjsname_impl **q = v->d + j;
+    for (int j = 0; j < this->n; j++) {
+        psjsname_impl **q = this->d + j;
         if (*q) (*q)->DecRef();
     }
-    psjsname_impl **o = v->d;
+    psjsname_impl **o = this->d;
     PSJSHeap::private_free(o);
-    v->d = nd;
-    v->cap = cap;
+    this->d = nd;
+    this->cap = cap;
 }
 
 struct E_217CC { void *k; PSJSValueImpl *v; };
@@ -461,31 +463,32 @@ extern "C" void func_000217CC(s32 vv, s32 cap) {
     v->cap = cap;
 }
 
-struct V_000218DC { PSJSValueImpl **d; int n; int cap; };
+struct V_000218DC { PSJSValueImpl **d; int n; int cap; 
+    void Fn_000218DC(s32 cap);
+};
 
-extern "C" void func_000218DC(s32 vv, s32 cap) {
-    V_000218DC *v = (V_000218DC *)vv;
-    if (!v->d) {
-        v->d = (PSJSValueImpl **)func_0002767C(cap << 2);
-        v->cap = cap;
+void V_000218DC::Fn_000218DC(s32 cap) {
+    if (!this->d) {
+        this->d = (PSJSValueImpl **)func_0002767C(cap << 2);
+        this->cap = cap;
         return;
     }
     PSJSValueImpl **nd = (PSJSValueImpl **)func_0002767C(cap << 2);
-    for (int i = 0; i < v->n; i++) {
-        PSJSValueImpl **s = v->d + i;
+    for (int i = 0; i < this->n; i++) {
+        PSJSValueImpl **s = this->d + i;
         PSJSValueImpl **p = ((PSJSValueImpl **(*)(int, void *))func_00032DF8)(4, nd + i);
         PSJSValueImpl *x = *s;
         *p = x;
         if (x) x->refCount = x->refCount + 1;
     }
-    for (int j = 0; j < v->n; j++) {
-        PSJSValueImpl **q = v->d + j;
+    for (int j = 0; j < this->n; j++) {
+        PSJSValueImpl **q = this->d + j;
         if (*q) (*q)->DecRef();
     }
-    PSJSValueImpl **o = v->d;
+    PSJSValueImpl **o = this->d;
     PSJSHeap::private_free(o);
-    v->d = nd;
-    v->cap = cap;
+    this->d = nd;
+    this->cap = cap;
 }
 
 struct VArrE219F4 { s32 v; ~VArrE219F4() {} };
@@ -526,11 +529,12 @@ struct HashTable_21AB8 {
     HashNode_21AB8 **buckets;
     s32 bucket_count;
     s32 count;
+
+    void Fn_00021AB8();
 };
-extern "C" void func_00021AB8(void *t_) {
-    HashTable_21AB8 *t = (HashTable_21AB8 *) t_;
-    for (s32 i = 0; i < t->bucket_count; i++) {
-        HashNode_21AB8 *n = t->buckets[i];
+void HashTable_21AB8::Fn_00021AB8() {
+    for (s32 i = 0; i < this->bucket_count; i++) {
+        HashNode_21AB8 *n = this->buckets[i];
         while (n != 0) {
             HashNode_21AB8 *next = n->next;
             PSJSHeap::private_free(n);
@@ -538,12 +542,12 @@ extern "C" void func_00021AB8(void *t_) {
         }
     }
     {
-        HashNode_21AB8 **b = t->buckets;
+        HashNode_21AB8 **b = this->buckets;
         PSJSHeap::private_free(b);
     }
-    t->buckets = 0;
-    t->bucket_count = 0;
-    t->count = 0;
+    this->buckets = 0;
+    this->bucket_count = 0;
+    this->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021AB8);
@@ -3290,8 +3294,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029C60);
 #endif
 
 
-extern "C" void func_00029CD8(void *o0) {
-    char *o = (char *)o0;
+extern "C" void func_00029CD8(char *o) {
     int out[4];
     int tmp[4];
     int s[4];
@@ -3512,6 +3515,11 @@ struct HashTable_2A298 {
     HashNode_2A298 **buckets;
     u32 bucket_count;
     s32 count;
+
+    void Fn_0002A644(s32 new_count);
+    void * Fn_0002A488(const void *kv_, bool *inserted);
+    void Fn_0002A3D8(HashNode_2A298 *node);
+    void * Fn_0002A298(const char *key_);
 };
 
 struct HashFn_2A298 {
@@ -3539,15 +3547,14 @@ struct HashKey_2A298 {
     const u16 *s;
 };
 
-extern "C" void *func_0002A298(void *table_, const char *key_) {
-    HashTable_2A298 *table = (HashTable_2A298 *) table_;
+void * HashTable_2A298::Fn_0002A298(const char *key_) {
     const HashKey_2A298 &key = *(const HashKey_2A298 *) key_;
     HashFn_2A298 hashFn;
     HashEq_2A298 eq;
     u32 h = hashFn(key.s);
     HashNode_2A298 *n = 0;
-    if (table->buckets != 0) {
-        n = table->buckets[h % table->bucket_count];
+    if (this->buckets != 0) {
+        n = this->buckets[h % this->bucket_count];
         while (n != 0 && !eq(n->kv.key, key.s)) {
             n = n->next;
         }
@@ -3567,34 +3574,31 @@ extern "C" Pr_0002A394 func_0002A394(void *t, void *k) {
     return Pr_0002A394(it, b);
 }
 
-extern "C" void func_0002A3D8(void *table_, void *node_) {
-    HashTable_2A298 *table = (HashTable_2A298 *) table_;
-    HashNode_2A298 *node = (HashNode_2A298 *) node_;
+void HashTable_2A298::Fn_0002A3D8(HashNode_2A298 *node) {
     if (node->prev != 0) {
         node->prev->next = node->next;
     } else {
-        table->buckets[node->hash % table->bucket_count] = node->next;
+        this->buckets[node->hash % this->bucket_count] = node->next;
     }
     if (node->next != 0) {
         node->next->prev = node->prev;
     }
     PSJSHeap::private_free(node);
-    table->count--;
-    if (table->count < (s32)table->bucket_count - 20) {
-        func_0002A644(table, (s32)table->bucket_count - 10);
+    this->count--;
+    if (this->count < (s32)this->bucket_count - 20) {
+        func_0002A644(this, (s32)this->bucket_count - 10);
     }
 }
 
-extern "C" void *func_0002A488(void *table_, const void *kv_, bool *inserted) {
-    HashTable_2A298 *table = (HashTable_2A298 *) table_;
+void * HashTable_2A298::Fn_0002A488(const void *kv_, bool *inserted) {
     const HashPair_2A298 &kv = *(const HashPair_2A298 *) kv_;
     HashFn_2A298 hashFn;
     HashEq_2A298 eq;
     u32 h = hashFn(kv.key);
 
     HashNode_2A298 *n;
-    if (table->buckets != 0) {
-        n = table->buckets[h % table->bucket_count];
+    if (this->buckets != 0) {
+        n = this->buckets[h % this->bucket_count];
         while (n != 0 && !eq(n->kv.key, kv.key)) {
             n = n->next;
         }
@@ -3606,41 +3610,40 @@ extern "C" void *func_0002A488(void *table_, const void *kv_, bool *inserted) {
             return n;
         }
     }
-    if ((s32)table->bucket_count < table->count + 1) {
-        func_0002A644(table, (s32)table->bucket_count + 10);
+    if ((s32)this->bucket_count < this->count + 1) {
+        func_0002A644(this, (s32)this->bucket_count + 10);
     }
-    u32 idx = h % table->bucket_count;
+    u32 idx = h % this->bucket_count;
     n = (HashNode_2A298 *) func_0002767C(sizeof(HashNode_2A298));
     if (n != 0) {
-        n->next = table->buckets[idx];
+        n->next = this->buckets[idx];
         n->kv.key = kv.key;
         n->kv.val = kv.val;
         n->hash = h;
         n->prev = 0;
     }
-    if (table->buckets[idx] != 0) {
-        table->buckets[idx]->prev = n;
+    if (this->buckets[idx] != 0) {
+        this->buckets[idx]->prev = n;
     }
-    table->buckets[idx] = n;
-    table->count++;
+    this->buckets[idx] = n;
+    this->count++;
     if (inserted != 0) {
         *inserted = true;
     }
     return n;
 }
 
-extern "C" void func_0002A644(void *table_, s32 new_count) {
-    HashTable_2A298 *table = (HashTable_2A298 *) table_;
-    if (table->buckets == 0) {
-        table->bucket_count = new_count;
-        table->buckets = (HashNode_2A298 **) func_0002767C(new_count * sizeof(HashNode_2A298 *));
-        sce_paf_private_memset(table->buckets, 0, table->bucket_count * sizeof(HashNode_2A298 *));
+void HashTable_2A298::Fn_0002A644(s32 new_count) {
+    if (this->buckets == 0) {
+        this->bucket_count = new_count;
+        this->buckets = (HashNode_2A298 **) func_0002767C(new_count * sizeof(HashNode_2A298 *));
+        sce_paf_private_memset(this->buckets, 0, this->bucket_count * sizeof(HashNode_2A298 *));
         return;
     }
     HashNode_2A298 **nb = (HashNode_2A298 **) func_0002767C(new_count * sizeof(HashNode_2A298 *));
     sce_paf_private_memset(nb, 0, new_count * sizeof(HashNode_2A298 *));
-    for (s32 i = 0; i < (s32) table->bucket_count; i++) {
-        HashNode_2A298 *n = table->buckets[i];
+    for (s32 i = 0; i < (s32) this->bucket_count; i++) {
+        HashNode_2A298 *n = this->buckets[i];
         while (n != 0) {
             HashNode_2A298 *next = n->next;
             u32 idx = n->hash % (u32) new_count;
@@ -3654,11 +3657,11 @@ extern "C" void func_0002A644(void *table_, s32 new_count) {
         }
     }
     {
-        HashNode_2A298 **old = table->buckets;
+        HashNode_2A298 **old = this->buckets;
         PSJSHeap::private_free(old);
     }
-    table->buckets = nb;
-    table->bucket_count = new_count;
+    this->buckets = nb;
+    this->bucket_count = new_count;
 }
 
 Class_000FEE50::Class_000FEE50(PSJSContext const &c, int x, u8 b) : PSJSObject(c) {
@@ -4251,6 +4254,8 @@ struct RbNode_2BEAC {
     PSJSValueImpl *val;
     s8 color;
     inline bool isRoot() const { return parent == 0; }
+
+    void * Fn_0002C208();
 };
 
 struct RbTree_2BEAC {
@@ -4387,23 +4392,24 @@ struct RbNode_2C034 {
 struct RbTree_2C034 {
     RbNode_2C034 *root;
     s32 count;
+
+    void * Fn_0002C034(const void *kv_, bool *inserted);
 };
 
 extern "C" void *func_0002767C(u32);
 extern "C" void func_0002C45C(void *, void *);
 
-extern "C" void *func_0002C034(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_2C034 *tree = (RbTree_2C034 *) tree_;
+void * RbTree_2C034::Fn_0002C034(const void *kv_, bool *inserted) {
     const RbPair_2C034 &kv = *(const RbPair_2C034 *) kv_;
     RbNode_2C034 *parent = 0;
     s32 dir = 0;
-    RbNode_2C034 *n = tree->root;
+    RbNode_2C034 *n = this->root;
     RbLess_2C034 less;
 
     while (n != 0) {
         parent = n;
         if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
-            func_0002C45C(tree, n);
+            func_0002C45C(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -4424,14 +4430,14 @@ extern "C" void *func_0002C034(void *tree_, const void *kv_, bool *inserted) {
         new (n) RbNode_2C034(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_0002C45C(tree, n);
+    this->count++;
+    func_0002C45C(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -4442,16 +4448,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002C034);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_0002C208(void *x_) {
-    RbNode_2BEAC *x = (RbNode_2BEAC *) x_;
-    if (x->right != 0) {
-        RbNode_2BEAC *r = x->right;
+void * RbNode_2BEAC::Fn_0002C208() {
+    if (this->right != 0) {
+        RbNode_2BEAC *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_2BEAC *y = x;
+    RbNode_2BEAC *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

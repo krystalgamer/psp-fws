@@ -831,6 +831,8 @@ struct Dec_39FAC {
     virtual void v0C();
     virtual void v10();
     virtual s32 v14(Pt_39FAC *, void *, s32, s32, s32, s32, s32);
+
+    s32 Fn_00039FAC(void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s32 a6);
 };
 
 extern "C" {
@@ -841,8 +843,7 @@ s32 func_00018D84(void *, Pt_39FAC *);
 void func_000189B4(s32, void *);
 }
 
-extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *a0, void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s32 a6) {
-    Dec_39FAC *self = (Dec_39FAC *)a0;
+s32 Dec_39FAC::Fn_00039FAC(void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s32 a6) {
     Grid_39FAC *g3 = (Grid_39FAC *)a3;
     Grid_39FAC *g6 = (Grid_39FAC *)a6;
     func_000381E0(a5, a4);
@@ -874,7 +875,7 @@ extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *a0, void *a1, Grid_39FAC *g2, v
             s32 p0 = func_00018D84(g2, &pt);
             s32 p1 = func_00018D84(g3, pPt);
             s32 p2 = func_00018D84((void *)a5, &pt);
-            if (self->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
+            if (this->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
                 ok = 0;
                 break;
             }

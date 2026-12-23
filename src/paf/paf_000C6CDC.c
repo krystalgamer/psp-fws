@@ -327,9 +327,7 @@ static inline s32 ccc_entry_cmp(const CccEntry *a, const CccEntry *b) {
     if (b->start >= a->start && b->start <= a->end) return 0;
     return a->start - b->start;
 }
-extern "C" s32 func_00121288(const void *p0, const void *p1) {
-    const CccEntry *a = (const CccEntry *)p0;
-    CccEntry *b = (CccEntry *)p1;
+extern "C" s32 func_00121288(const CccEntry *a, CccEntry *b) {
     b->offset++;
     return ccc_entry_cmp(a, b);
 }
@@ -1209,8 +1207,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C86BC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int func_0012203C(char *s, int maxBytes) {
-    u8 *str = (u8 *)s;
+extern "C" int func_0012203C(u8 *str, int maxBytes) {
     s32 len = 0;
     s32 rem = maxBytes;
     if (str == 0) {
@@ -1910,13 +1907,14 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001244F0);
 #endif
 
 #if FW_VERSION == 100
-struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };
-extern "C" s32 func_001245FC(void *p) {
-    O_1245FC *t = (O_1245FC *)p;
-    t->fD3C();
-    func_00124828((s32) t + 0x100);
-    func_00124828((s32) t + 0x710);
-    t->fD0(t, t);
+struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); 
+    s32 Fn_001245FC();
+};
+s32 O_1245FC::Fn_001245FC() {
+    this->fD3C();
+    func_00124828((s32) this + 0x100);
+    func_00124828((s32) this + 0x710);
+    this->fD0(this, this);
     return 0;
 }
 #else

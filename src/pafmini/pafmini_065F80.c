@@ -553,6 +553,8 @@ struct Vec67 {
 struct Obj67 {
     u8 pad[0x550];
     Vec67 vec;
+
+    s32 Fn_00067120(void *a1);
 };
 extern "C" s32 func_000670A8(Obj67 *a0, s32 a1);
 extern "C" s32 func_000670A8(Obj67 *a0, s32 a1) {
@@ -566,11 +568,10 @@ extern "C" s32 func_000670A8(Obj67 *a0, s32 a1) {
     return 0;
 }
 
-extern "C" s32 func_00067120(void *a0_, void *a1) {
-    Obj67 *a0 = (Obj67 *)a0_;
-    for (Iter67<void *> it = a0->vec.begin(); it != a0->vec.end(); it++) {
+s32 Obj67::Fn_00067120(void *a1) {
+    for (Iter67<void *> it = this->vec.begin(); it != this->vec.end(); it++) {
         if (*it == a1) {
-            a0->vec.erase(it);
+            this->vec.erase(it);
             return 1;
         }
     }
@@ -609,10 +610,11 @@ struct Obj671E0 {
     s32 f554;
     Iter671E0 begin() { return Iter671E0(f550); }
     Iter671E0 end() { return Iter671E0(f550 + f554); }
+
+    void Fn_000671E0();
 };
-extern "C" void func_000671E0(s32 a0_) {
-    Obj671E0 *a0 = (Obj671E0 *)a0_;
-    for (Iter671E0 it = a0->begin(); it != a0->end(); it++) {
+void Obj671E0::Fn_000671E0() {
+    for (Iter671E0 it = this->begin(); it != this->end(); it++) {
         (*it)->f480 = true;
     }
 }
@@ -724,14 +726,14 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
 
 #if FW_VERSION == 100
 struct E_7430 { void *a; };
-struct V_7430 { E_7430 *d; int n; int cap; };
-extern "C" void func_00067430(void *v_, void *x_) {
-    V_7430 *v = (V_7430 *)v_;
-    E_7430 *x = (E_7430 *)x_;
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000674A4(v, v->cap + 10);
-    E_7430 *p = v->d + v->n;
+struct V_7430 { E_7430 *d; int n; int cap; 
+    void Fn_00067430(E_7430 *x);
+};
+void V_7430::Fn_00067430(E_7430 *x) {
+    if (__builtin_expect(this->cap < this->n + 1, 1)) func_000674A4(this, this->cap + 10);
+    E_7430 *p = this->d + this->n;
     if (p) *p = *x;
-    v->n = v->n + 1;
+    this->n = this->n + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);

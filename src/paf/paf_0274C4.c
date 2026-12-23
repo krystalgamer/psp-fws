@@ -125,32 +125,34 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027740);
 
 #if FW_VERSION == 100
 struct R_77C8 { int rc; };
-struct V_77C8 { R_77C8 **d; int n; int cap; };
-extern "C" void func_000277C8(void *v_, void *xp_) {
-    V_77C8 *v = (V_77C8 *)v_;
+struct V_77C8 { R_77C8 **d; int n; int cap; 
+    void Fn_000277C8(void *xp_);
+};
+void V_77C8::Fn_000277C8(void *xp_) {
     R_77C8 **xp = (R_77C8 **)xp_;
-    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_77C8 *,int))func_00027E50)(v, v->cap + 10);
-    R_77C8 **p = ((R_77C8 **(*)(int,void *))func_000334DC)(4, v->d + v->n);
+    if (__builtin_expect(this->cap < this->n + 1, 1)) ((void(*)(V_77C8 *,int))func_00027E50)(this, this->cap + 10);
+    R_77C8 **p = ((R_77C8 **(*)(int,void *))func_000334DC)(4, this->d + this->n);
     R_77C8 *x = *xp;
     *p = x;
     if (x) x->rc = x->rc + 1;
-    v->n = v->n + 1;
+    this->n = this->n + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000277C8);
 #endif
 
 #if FW_VERSION == 100
-struct V212 { PSJSValueImpl **d; int n; int cap; };
-extern "C" void func_00027854(void *vv) {
-    V212 *v = (V212 *) vv;
-    PSJSValueImpl **d = v->d; int n = v->n; PSJSValueImpl **e = d + n; PSJSValueImpl *r = e[-1];
+struct V212 { PSJSValueImpl **d; int n; int cap; 
+    void Fn_00027854();
+};
+void V212::Fn_00027854() {
+    PSJSValueImpl **d = this->d; int n = this->n; PSJSValueImpl **e = d + n; PSJSValueImpl *r = e[-1];
     if (__builtin_expect(r != 0, 0)) {
         r->DecRef();
     }
-    int m = v->n - 1;
-    v->n = m;
-    if (m < v->cap - 0x14) ((void(*)(void *,int))func_00027E50)(v, v->cap - 0xA);
+    int m = this->n - 1;
+    this->n = m;
+    if (m < this->cap - 0x14) ((void(*)(void *,int))func_00027E50)(this, this->cap - 0xA);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027854);
@@ -255,60 +257,62 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AF4);
 #endif
 
 #if FW_VERSION == 100
-struct V_00027B10 { psjsstring_impl **d; int n; int cap; };
-extern "C" void func_00027B10(s32 vv, s32 cap) {
-    V_00027B10 *v = (V_00027B10 *)vv;
-    if (!v->d) {
-        v->d = (psjsstring_impl **)func_00027D60(cap << 2);
-        v->cap = cap;
+struct V_00027B10 { psjsstring_impl **d; int n; int cap; 
+    void Fn_00027B10(s32 cap);
+};
+void V_00027B10::Fn_00027B10(s32 cap) {
+    if (!this->d) {
+        this->d = (psjsstring_impl **)func_00027D60(cap << 2);
+        this->cap = cap;
         return;
     }
     psjsstring_impl **nd = (psjsstring_impl **)func_00027D60(cap << 2);
-    for (int i = 0; i < v->n; i++) {
-        psjsstring_impl **s = v->d + i;
+    for (int i = 0; i < this->n; i++) {
+        psjsstring_impl **s = this->d + i;
         psjsstring_impl **p = ((psjsstring_impl **(*)(int, void *))func_00031DA0)(4, nd + i);
         psjsstring_impl *x = *s;
         *p = x;
         if (x) x->refCount = x->refCount + 1;
     }
-    for (int j = 0; j < v->n; j++) {
-        psjsstring_impl **q = v->d + j;
+    for (int j = 0; j < this->n; j++) {
+        psjsstring_impl **q = this->d + j;
         if (*q) (*q)->DecRef();
     }
-    psjsstring_impl **o = v->d;
+    psjsstring_impl **o = this->d;
     PSJSHeap::private_free(o);
-    v->d = nd;
-    v->cap = cap;
+    this->d = nd;
+    this->cap = cap;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027B10);
 #endif
 
 #if FW_VERSION == 100
-struct V_00027C28 { psjsname_impl **d; int n; int cap; };
-extern "C" void func_00027C28(s32 vv, s32 cap) {
-    V_00027C28 *v = (V_00027C28 *)vv;
-    if (!v->d) {
-        v->d = (psjsname_impl **)func_00027D60(cap << 2);
-        v->cap = cap;
+struct V_00027C28 { psjsname_impl **d; int n; int cap; 
+    void Fn_00027C28(s32 cap);
+};
+void V_00027C28::Fn_00027C28(s32 cap) {
+    if (!this->d) {
+        this->d = (psjsname_impl **)func_00027D60(cap << 2);
+        this->cap = cap;
         return;
     }
     psjsname_impl **nd = (psjsname_impl **)func_00027D60(cap << 2);
-    for (int i = 0; i < v->n; i++) {
-        psjsname_impl **s = v->d + i;
+    for (int i = 0; i < this->n; i++) {
+        psjsname_impl **s = this->d + i;
         psjsname_impl **p = ((psjsname_impl **(*)(int, void *))func_0002CD8C)(4, nd + i);
         psjsname_impl *x = *s;
         *p = x;
         if (x) x->refCount = x->refCount + 1;
     }
-    for (int j = 0; j < v->n; j++) {
-        psjsname_impl **q = v->d + j;
+    for (int j = 0; j < this->n; j++) {
+        psjsname_impl **q = this->d + j;
         if (*q) (*q)->DecRef();
     }
-    psjsname_impl **o = v->d;
+    psjsname_impl **o = this->d;
     PSJSHeap::private_free(o);
-    v->d = nd;
-    v->cap = cap;
+    this->d = nd;
+    this->cap = cap;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027C28);
@@ -349,30 +353,31 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027D40);
 #endif
 
 #if FW_VERSION == 100
-struct V_00027E50 { PSJSValueImpl **d; int n; int cap; };
-extern "C" void func_00027E50(s32 vv, s32 cap) {
-    V_00027E50 *v = (V_00027E50 *)vv;
-    if (!v->d) {
-        v->d = (PSJSValueImpl **)func_00027D60(cap << 2);
-        v->cap = cap;
+struct V_00027E50 { PSJSValueImpl **d; int n; int cap; 
+    void Fn_00027E50(s32 cap);
+};
+void V_00027E50::Fn_00027E50(s32 cap) {
+    if (!this->d) {
+        this->d = (PSJSValueImpl **)func_00027D60(cap << 2);
+        this->cap = cap;
         return;
     }
     PSJSValueImpl **nd = (PSJSValueImpl **)func_00027D60(cap << 2);
-    for (int i = 0; i < v->n; i++) {
-        PSJSValueImpl **s = v->d + i;
+    for (int i = 0; i < this->n; i++) {
+        PSJSValueImpl **s = this->d + i;
         PSJSValueImpl **p = ((PSJSValueImpl **(*)(int, void *))func_000334DC)(4, nd + i);
         PSJSValueImpl *x = *s;
         *p = x;
         if (x) x->refCount = x->refCount + 1;
     }
-    for (int j = 0; j < v->n; j++) {
-        PSJSValueImpl **q = v->d + j;
+    for (int j = 0; j < this->n; j++) {
+        PSJSValueImpl **q = this->d + j;
         if (*q) (*q)->DecRef();
     }
-    PSJSValueImpl **o = v->d;
+    PSJSValueImpl **o = this->d;
     PSJSHeap::private_free(o);
-    v->d = nd;
-    v->cap = cap;
+    this->d = nd;
+    this->cap = cap;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027E50);
@@ -420,11 +425,12 @@ struct HashTable_2802C {
     HashNode_2802C **buckets;
     s32 bucket_count;
     s32 count;
+
+    void Fn_0002802C();
 };
-extern "C" void func_0002802C(void *t_) {
-    HashTable_2802C *t = (HashTable_2802C *) t_;
-    for (s32 i = 0; i < t->bucket_count; i++) {
-        HashNode_2802C *n = t->buckets[i];
+void HashTable_2802C::Fn_0002802C() {
+    for (s32 i = 0; i < this->bucket_count; i++) {
+        HashNode_2802C *n = this->buckets[i];
         while (n != 0) {
             HashNode_2802C *next = n->next;
             PSJSHeap::private_free(n);
@@ -432,12 +438,12 @@ extern "C" void func_0002802C(void *t_) {
         }
     }
     {
-        HashNode_2802C **b = t->buckets;
+        HashNode_2802C **b = this->buckets;
         PSJSHeap::private_free(b);
     }
-    t->buckets = 0;
-    t->bucket_count = 0;
-    t->count = 0;
+    this->buckets = 0;
+    this->bucket_count = 0;
+    this->count = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002802C);
@@ -3826,8 +3832,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C93C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002A3BC(void *o0) {
-    char *o = (char *)o0;
+extern "C" void func_0002A3BC(char *o) {
     int out[4];
     int tmp[4];
     int s[4];
@@ -4085,6 +4090,8 @@ struct HashTable_2CF30 {
     HashNode_2CF30 **buckets;
     u32 bucket_count;
     s32 count;
+
+    s32 Fn_0002CF30(M2C_UNK key_);
 };
 
 struct HashFn_2CF30 {
@@ -4112,15 +4119,14 @@ struct HashKey_2CF30 {
     const u16 *s;
 };
 
-extern "C" s32 func_0002CF30(M2C_UNK table_, M2C_UNK key_) {
-    HashTable_2CF30 *table = (HashTable_2CF30 *) table_;
+s32 HashTable_2CF30::Fn_0002CF30(M2C_UNK key_) {
     const HashKey_2CF30 &key = *(const HashKey_2CF30 *) key_;
     HashFn_2CF30 hashFn;
     HashEq_2CF30 eq;
     u32 h = hashFn(key.s);
     HashNode_2CF30 *n = 0;
-    if (table->buckets != 0) {
-        n = table->buckets[h % table->bucket_count];
+    if (this->buckets != 0) {
+        n = this->buckets[h % this->bucket_count];
         while (n != 0 && !eq(n->key, key.s)) {
             n = n->next;
         }

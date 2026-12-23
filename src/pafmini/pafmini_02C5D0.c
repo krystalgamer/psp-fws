@@ -1556,10 +1556,10 @@ struct PSJSVal303B0 {
 struct PSJSPool303B0 {
     s32 unk00;
     PSJSVal303B0 *freeList;
+
+    void Fn_000303B0(PSJSVal303B0 *val);
 };
-void func_000303B0(s32 poolArg, PSJSValueImpl *valArg) {
-    PSJSPool303B0 *pool = (PSJSPool303B0 *) poolArg;
-    PSJSVal303B0 *val = (PSJSVal303B0 *) valArg;
+void PSJSPool303B0::Fn_000303B0(PSJSVal303B0 *val) {
     switch (val->type) {
     case 8: {
         psjsstring *s = (psjsstring *) val->ptr;
@@ -1578,8 +1578,8 @@ void func_000303B0(s32 poolArg, PSJSValueImpl *valArg) {
     }
     }
     val->type = 0;
-    val->next = pool->freeList;
-    pool->freeList = val;
+    val->next = this->freeList;
+    this->freeList = val;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_000303B0);

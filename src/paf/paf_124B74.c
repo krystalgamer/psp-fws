@@ -84,10 +84,13 @@ void func_00124DD0();
 void func_000C9190();
 }
 
+struct Ops_C8ED4;
 struct Ctx_C8ED4 {
     u8 pad[0xDB4];
     s32 fDB4;
     s32 fDB8;
+
+    s32 Fn_000C8ED4(struct Ops_C8ED4 *ops);
 };
 
 struct Ops_C8ED4 {
@@ -127,9 +130,7 @@ struct Ops_C8ED4 {
     void *f84;
 };
 
-extern "C" s32 func_000C8ED4(void *ctx_v, void *ops_v) {
-    struct Ctx_C8ED4 *ctx = (struct Ctx_C8ED4 *)ctx_v;
-    struct Ops_C8ED4 *ops = (struct Ops_C8ED4 *)ops_v;
+s32 Ctx_C8ED4::Fn_000C8ED4(struct Ops_C8ED4 *ops) {
     ops->f0C = (void *)func_000C9040;
     ops->f10 = (void *)func_000C9124;
     ops->f1C = (void *)func_00124CD8;
@@ -164,8 +165,8 @@ extern "C" s32 func_000C8ED4(void *ctx_v, void *ops_v) {
     ops->f70 = (void *)func_00124DD0;
     ops->f74 = (void *)func_00124EB8;
     ops->f00 = 1;
-    ctx->fDB4 = 0;
-    ctx->fDB8 = 0;
+    this->fDB4 = 0;
+    this->fDB8 = 0;
     return 0;
 }
 
@@ -196,23 +197,24 @@ struct Ctx_C9040 {
     u8 padD0[0xCE4];
     Buf_C9040 *fDB4;
     s32 fDB8;
+
+    s32 Fn_000C9040();
 };
 extern "C" void func_000C9AA0(void *);
-extern "C" s32 func_000C9040(void *ctx_v) {
-    Ctx_C9040 *ctx = (Ctx_C9040 *)ctx_v;
+s32 Ctx_C9040::Fn_000C9040() {
     Buf_C9040 *p;
     if (D_001A7EE0 == 0) {
-        D_001A7EE0 = (struct Unk_D_001A7EE0 *)ctx;
+        D_001A7EE0 = (struct Unk_D_001A7EE0 *)this;
     }
-    p = (Buf_C9040 *)ctx->alloc(ctx, 0x3C8);
-    ctx->fDB4 = p;
+    p = (Buf_C9040 *)this->alloc(this, 0x3C8);
+    this->fDB4 = p;
     if (p != 0) goto ok;
-    ctx->fDB8 = 0;
+    this->fDB8 = 0;
     return 1;
 ok:
     p->f2C = 0;
-    ctx->fDB8 = 0x3C8;
-    s16 *q = (s16 *)ctx->fDB4;
+    this->fDB8 = 0x3C8;
+    s16 *q = (s16 *)this->fDB4;
     p->f1C = (u8 *)p + 0x44;
     p->f0C.p = (u8 *)p + 0x144;
     p->f14.p = (u8 *)p + 0x2C4;
@@ -237,7 +239,7 @@ ok:
     q[0x3E / 2] = 0;
     q[0x40 / 2] = 0;
     q[0x30 / 2] = 0;
-    func_000C9AA0(ctx);
+    func_000C9AA0(this);
     return 0;
 }
 #else

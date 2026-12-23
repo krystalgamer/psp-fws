@@ -561,14 +561,15 @@ struct FontStreamCtxA4600 {
     void *userArg;
     u8 pad04[0x1C];
     s32 (*seekCb)(void *, s32, u32);
+
+    s32 Fn_000A4600(u32 mode, s32 handle, s32 offset_);
 };
 struct MemStreamA4600 {
     u32 size;
     u32 pos;
 };
 extern "C" s64 sceIoLseek(s32, s64, s32);
-extern "C" s32 func_000A4600(void *ctx_, u32 mode, s32 handle, s32 offset_) {
-    FontStreamCtxA4600 *ctx = (FontStreamCtxA4600 *)ctx_;
+s32 FontStreamCtxA4600::Fn_000A4600(u32 mode, s32 handle, s32 offset_) {
     u32 offset = (u32)offset_;
     s32 ret;
     switch (mode) {
@@ -589,10 +590,10 @@ extern "C" s32 func_000A4600(void *ctx_, u32 mode, s32 handle, s32 offset_) {
         ret = (sceIoLseek(handle, (s64)offset, 0) < 0) ? 0x80460008 : 0;
         break;
     case 2:
-        if (ctx->seekCb == 0) {
+        if (this->seekCb == 0) {
             return 0x80460008;
         }
-        ret = ctx->seekCb(ctx->userArg, handle, offset);
+        ret = this->seekCb(this->userArg, handle, offset);
         break;
     }
     return ret;

@@ -356,28 +356,29 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A98);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
 
 extern float D_001A47A0, D_001A47A4;
-struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
+struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; 
+    void Fn_000D5D14(int mode, float a, float b);
+};
 
-extern "C" void func_000D5D14(paf::PhTimer *t_, int mode, float a, float b) {
-    PT *t = (PT *)t_;
+void PT::Fn_000D5D14(int mode, float a, float b) {
     float f;
     int n;
     float mn = D_001A47A0;
     b *= (*(const float*)D_0012DF7C);
     a *= (*(const float*)D_0012DF7C);
-    t->fC = 0;
-    t->f4 = a;
-    t->f18 = b;
-    if (b < mn) t->f1C = 1;
-    n = (int) (t->f4 * D_001A47A4);
-    t->f20 = mode;
-    t->f10 = 0;
+    this->fC = 0;
+    this->f4 = a;
+    this->f18 = b;
+    if (b < mn) this->f1C = 1;
+    n = (int) (this->f4 * D_001A47A4);
+    this->f20 = mode;
+    this->f10 = 0;
     f = (float) n * D_001A47A0 * (*(const float*)D_0012DF80);
-    t->f4 = f;
-    if (f < D_001A47A0) t->f4 = D_001A47A0;
-    float q = t->f4;
-    t->f8 = D_0012DF84.v / q;
-    if (t->f20 != 4) return;
+    this->f4 = f;
+    if (f < D_001A47A0) this->f4 = D_001A47A0;
+    float q = this->f4;
+    this->f8 = D_0012DF84.v / q;
+    if (this->f20 != 4) return;
     if (n < 15) {
         switch (n) {
     case 1: f = (*(const float*)D_0012DF88); break;
@@ -397,10 +398,10 @@ extern "C" void func_000D5D14(paf::PhTimer *t_, int mode, float a, float b) {
         default: f = D_0012DF84.v; break;
         }
     } else {
-        t->f14 = D_0012DF84.v / ((float) (n - 15) * (*(const float*)D_0012DFC4) + D_0012DFC0.v);
+        this->f14 = D_0012DF84.v / ((float) (n - 15) * (*(const float*)D_0012DFC4) + D_0012DFC0.v);
         return;
     }
-    t->f14 = f;
+    this->f14 = f;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);

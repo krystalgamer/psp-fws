@@ -427,23 +427,24 @@ struct Vec_42E48 {
 struct Obj_42E48 {
     u8 pad00[0x90];
     Vec_42E48 vec;
+
+    s32 Fn_00042E48(void *target);
 };
 
-extern "C" s32 func_00042E48(void *a0, void *target) {
-    Obj_42E48 *self = (Obj_42E48 *)a0;
-    if (self->vec.size() == 0) {
+s32 Obj_42E48::Fn_00042E48(void *target) {
+    if (this->vec.size() == 0) {
         return 1;
     }
     u32 i;
-    for (i = 0; i < self->vec.size(); i++) {
-        if (self->vec.data[i] == target) {
+    for (i = 0; i < this->vec.size(); i++) {
+        if (this->vec.data[i] == target) {
             break;
         }
     }
-    if (i == self->vec.size()) {
+    if (i == this->vec.size()) {
         return 0;
     }
-    self->vec.erase(self->vec.begin() + i);
+    this->vec.erase(this->vec.begin() + i);
     return 1;
 }
 #else

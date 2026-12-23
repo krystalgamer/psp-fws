@@ -19,6 +19,8 @@ struct RbNode_00C964 {
 struct RbTree_00C964 {
     RbNode_00C964 *root;
     s32 count;
+
+    void Fn_0000C964(RbNode_00C964 *z);
 };
 
 struct RbNode_00CC38 {
@@ -34,6 +36,8 @@ struct RbNode_00CC38 {
 struct RbTree_00CC38 {
     RbNode_00CC38 *root;
     s32 count;
+
+    void Fn_0000CC38(RbNode_00CC38 *z);
 };
 
 extern "C" void *func_0000D35C(void *);
@@ -41,9 +45,7 @@ extern "C" void func_0000D3CC(void *, void *, void *);
 extern "C" void *func_0000D724(void *);
 extern "C" void func_0000D794(void *, void *, void *);
 
-extern "C" void func_0000C964(void *tree_, void *z_) {
-    RbTree_00C964 *tree = (RbTree_00C964 *) tree_;
-    RbNode_00C964 *z = (RbNode_00C964 *) z_;
+void RbTree_00C964::Fn_0000C964(RbNode_00C964 *z) {
     RbNode_00C964 *y;
     RbNode_00C964 *p;
     bool needFixup = false;
@@ -81,13 +83,13 @@ extern "C" void func_0000C964(void *tree_, void *z_) {
             y->parent->right = x;
         }
     } else {
-        tree->root = x;
+        this->root = x;
     }
 
     if (y != z) {
         y->parent = z->parent;
         if (z->parent == 0) {
-            tree->root = y;
+            this->root = y;
         } else if (z->parent->left == z) {
             z->parent->left = y;
         } else {
@@ -105,11 +107,11 @@ extern "C" void func_0000C964(void *tree_, void *z_) {
     }
 
     if (needFixup) {
-        func_0000D3CC(tree, x, p);
+        func_0000D3CC(this, x, p);
     }
 
     sce_paf_private_free2(z);
-    tree->count--;
+    this->count--;
 }
 
 struct RbPair_CAB4 {
@@ -139,8 +141,7 @@ struct RbTree_CAB4 {
 extern "C" void *func_0002767C(u32);
 extern "C" void func_0000D5B0(void *, void *);
 
-extern "C" void *func_0000CAB4(void *tree_, const void *kv_, bool *inserted) {
-    RbTree_CAB4 *tree = (RbTree_CAB4 *) tree_;
+extern "C" void *func_0000CAB4(RbTree_CAB4 *tree, const void *kv_, bool *inserted) {
     const RbPair_CAB4 &kv = *(const RbPair_CAB4 *) kv_;
     RbNode_CAB4 *parent = 0;
     s32 dir = 0;
@@ -185,9 +186,7 @@ extern "C" void *func_0000CAB4(void *tree_, const void *kv_, bool *inserted) {
     return n;
 }
 
-extern "C" void func_0000CC38(void *tree_, void *z_) {
-    RbTree_00CC38 *tree = (RbTree_00CC38 *) tree_;
-    RbNode_00CC38 *z = (RbNode_00CC38 *) z_;
+void RbTree_00CC38::Fn_0000CC38(RbNode_00CC38 *z) {
     RbNode_00CC38 *y;
     RbNode_00CC38 *p;
     bool needFixup = false;
@@ -225,13 +224,13 @@ extern "C" void func_0000CC38(void *tree_, void *z_) {
             y->parent->right = x;
         }
     } else {
-        tree->root = x;
+        this->root = x;
     }
 
     if (y != z) {
         y->parent = z->parent;
         if (z->parent == 0) {
-            tree->root = y;
+            this->root = y;
         } else if (z->parent->left == z) {
             z->parent->left = y;
         } else {
@@ -249,13 +248,13 @@ extern "C" void func_0000CC38(void *tree_, void *z_) {
     }
 
     if (needFixup) {
-        func_0000D794(tree, x, p);
+        func_0000D794(this, x, p);
     }
 
     if (z->val != 0) {
         z->val->DecRef();
     }
     PSJSHeap::private_free(z);
-    tree->count--;
+    this->count--;
 }
 #endif

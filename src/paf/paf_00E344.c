@@ -720,12 +720,13 @@ struct RbNode_FDDC {
 struct RbTree_FDDC {
     RbNode_FDDC *root;
     s32 count;
+
+    s32 Fn_0000FDDC(s32 key_);
 };
 
-extern "C" s32 func_0000FDDC(s32 tree_, s32 key_) {
-    RbTree_FDDC *tree = (RbTree_FDDC *) tree_;
+s32 RbTree_FDDC::Fn_0000FDDC(s32 key_) {
     const Str_FDDC &key = *(const Str_FDDC *) key_;
-    RbNode_FDDC *n = tree->root;
+    RbNode_FDDC *n = this->root;
     RbLess_FDDC less;
 
     while (n != 0) {
@@ -758,11 +759,15 @@ struct RbNode_FAD4 {
     u8 kv[0x10];
     s8 color;
     inline bool isRoot() const { return parent == 0; }
+
+    void * Fn_0000FE24();
 };
 
 struct RbTree_FAD4 {
     RbNode_FAD4 *root;
     s32 count;
+
+    void Fn_0000FAD4(RbNode_FAD4 *z);
 };
 
 struct RbNode_FE94;
@@ -771,9 +776,7 @@ extern "C" void *func_0000FE24(void *);
 extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p);
 
 // symbol: func_0000FAD4
-extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
-    RbTree_FAD4 *tree = (RbTree_FAD4 *) tree_;
-    RbNode_FAD4 *z = (RbNode_FAD4 *) z_;
+void RbTree_FAD4::Fn_0000FAD4(RbNode_FAD4 *z) {
     RbNode_FAD4 *y;
     RbNode_FAD4 *p;
     bool needFixup = false;
@@ -811,13 +814,13 @@ extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
             y->parent->right = x;
         }
     } else {
-        tree->root = x;
+        this->root = x;
     }
 
     if (y != z) {
         y->parent = z->parent;
         if (z->parent == 0) {
-            tree->root = y;
+            this->root = y;
         } else if (z->parent->left == z) {
             z->parent->left = y;
         } else {
@@ -835,12 +838,12 @@ extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
     }
 
     if (needFixup) {
-        func_0000FE94((RbTree_FE94 *) tree, (RbNode_FE94 *) x, (RbNode_FE94 *) p);
+        func_0000FE94((RbTree_FE94 *) this, (RbNode_FE94 *) x, (RbNode_FE94 *) p);
     }
 
     ((void (*)(void *)) func_00001DB4)(z->kv);
     sce_paf_private_free2(z);
-    tree->count--;
+    this->count--;
 }
 
 #if FW_VERSION == 100
@@ -886,6 +889,8 @@ struct RbNode_FC2C {
 struct RbTree_FC2C {
     RbNode_FC2C *root;
     s32 count;
+
+    void * Fn_0000FC2C(void *kv_, bool *inserted);
 };
 
 extern "C" void func_00010078(void *, void *);
@@ -894,18 +899,17 @@ static inline bool BothRed_FC2C(const RbNode_FC2C *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-extern "C" void *func_0000FC2C(void *tree_, void *kv_, bool *inserted) {
-    RbTree_FC2C *tree = (RbTree_FC2C *) tree_;
+void * RbTree_FC2C::Fn_0000FC2C(void *kv_, bool *inserted) {
     const RbPair_FC2C &kv = *(const RbPair_FC2C *) kv_;
     RbNode_FC2C *parent = 0;
     s32 dir = 0;
-    RbNode_FC2C *n = tree->root;
+    RbNode_FC2C *n = this->root;
     RbLess_FC2C less;
 
     while (n != 0) {
         parent = n;
         if (BothRed_FC2C(n)) {
-            func_00010078(tree, n);
+            func_00010078(this, n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -926,14 +930,14 @@ extern "C" void *func_0000FC2C(void *tree_, void *kv_, bool *inserted) {
         new (n) RbNode_FC2C(parent, kv);
     }
     if (dir == 0) {
-        tree->root = n;
+        this->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    tree->count++;
-    func_00010078(tree, n);
+    this->count++;
+    func_00010078(this, n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -944,16 +948,15 @@ INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FC2C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_0000FE24(void *x_) {
-    RbNode_FAD4 *x = (RbNode_FAD4 *) x_;
-    if (x->right != 0) {
-        RbNode_FAD4 *r = x->right;
+void * RbNode_FAD4::Fn_0000FE24() {
+    if (this->right != 0) {
+        RbNode_FAD4 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_FAD4 *y = x;
+    RbNode_FAD4 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

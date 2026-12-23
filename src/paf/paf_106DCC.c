@@ -5398,6 +5398,8 @@ struct Alloc116678 {
     void *(*alloc)(s32);
     void (*free)(void *);
     void *(*realloc)(void *, s32);
+
+    s32 Fn_00116678(s32 count);
 };
 struct Obj116678 {
     Obj116678 *self;
@@ -5435,26 +5437,25 @@ s32 func_00117100(S_117084 *, N_117100 *, s32);
 s32 func_0011717C(S_117084 *, N_11717C *, s32);
 s32 func_001171F8(S_117084 *, N_1171F8 *, s32);
 }
-extern "C" s32 func_00116678(s32 a_, s32 count) {
-    Alloc116678 *a = (Alloc116678 *) a_;
-    if (a == 0) {
+s32 Alloc116678::Fn_00116678(s32 count) {
+    if (this == 0) {
         return 0;
     }
-    if (a->alloc == 0) {
+    if (this->alloc == 0) {
         return 0;
     }
-    if (a->free == 0) {
+    if (this->free == 0) {
         return 0;
     }
-    if (a->realloc == 0) {
+    if (this->realloc == 0) {
         return 0;
     }
-    Obj116678 *o = (Obj116678 *) a->alloc(0x50);
+    Obj116678 *o = (Obj116678 *) this->alloc(0x50);
     if (__builtin_expect(o == 0, 0)) {
         return 0;
     }
     o->locked = 1;
-    o->alloc = *a;
+    o->alloc = *this;
     o->count = count;
     o->unk40 = 0;
     o->entries = o->alloc.alloc(count * 0x34);

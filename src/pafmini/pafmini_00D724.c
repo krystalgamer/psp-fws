@@ -9,18 +9,19 @@ struct RbNode_D724 {
     RbNode_D724 *parent;
     RbNode_D724 *left;
     RbNode_D724 *right;
+
+    void * Fn_0000D724();
 };
 
-extern "C" void *func_0000D724(void *x_) {
-    RbNode_D724 *x = (RbNode_D724 *) x_;
-    if (x->right != 0) {
-        RbNode_D724 *r = x->right;
+void * RbNode_D724::Fn_0000D724() {
+    if (this->right != 0) {
+        RbNode_D724 *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_D724 *y = x;
+    RbNode_D724 *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

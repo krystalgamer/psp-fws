@@ -1812,18 +1812,18 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E1770);
 #endif
 
 #if FW_VERSION == 100
-struct PushArr { s32 *data; s32 count; s32 capacity; };
+struct PushArr { s32 *data; s32 count; s32 capacity; 
+    void Fn_000E17F0(const PushArr *o);
+};
 
-extern "C" void func_000E17F0(void *dst, void *src) {
+void PushArr::Fn_000E17F0(const PushArr *o) {
     typedef void *T;
-    PushArr *d = (PushArr *) dst;
-    const PushArr *o = (const PushArr *) src;
 
-    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
-    d->count = o->count;
-    d->capacity = o->capacity;
-    for (s32 i = 0; i < d->count; i++) {
-        T *p = &((T *) d->data)[i];
+    this->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    this->count = o->count;
+    this->capacity = o->capacity;
+    for (s32 i = 0; i < this->count; i++) {
+        T *p = &((T *) this->data)[i];
         if (p != 0) {
             *p = ((T *) o->data)[i];
         }

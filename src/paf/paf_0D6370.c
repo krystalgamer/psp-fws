@@ -1176,12 +1176,13 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget12ReleaseFocusEb);
 #endif
 
 #if FW_VERSION == 100
-struct WD90A4 { void **vt; };
-extern "C" void *func_000D90A4(void *a0_, s32 a1, s32 a2) {
-    WD90A4 *a0 = (WD90A4 *)a0_;
-    void *p = ((void *(*)(WD90A4 *))a0->vt[0x40 / 4])(a0);
+struct WD90A4 { void **vt; 
+    void * Fn_000D90A4(s32 a1, s32 a2);
+};
+void * WD90A4::Fn_000D90A4(s32 a1, s32 a2) {
+    void *p = ((void *(*)(WD90A4 *))this->vt[0x40 / 4])(this);
     if (p == 0) return 0;
-    WD90A4 *w = ((WD90A4 *(*)(void *, WD90A4 *, s32, s32))func_000C4C10)(p, a0, a1, a2);
+    WD90A4 *w = ((WD90A4 *(*)(void *, WD90A4 *, s32, s32))func_000C4C10)(p, this, a1, a2);
     if (w != 0 && ((s32 (*)(WD90A4 *, s32, s32))w->vt[0xB8 / 4])(w, 0, 0)) {
         return w;
     }

@@ -1634,6 +1634,8 @@ struct GlyphObj_BC530 {
     void *buf0C;
     s32 w10;
     s32 h14;
+
+    s32 Fn_000BC530(u32 code_arg, s32 mode);
 };
 
 struct Key_BC530 {
@@ -1643,117 +1645,116 @@ struct Key_BC530 {
     s32 f0C;
 };
 
-extern "C" s32 func_000BC530(ObjBA8C0 *o_raw, u32 code_arg, s32 mode) {
-    GlyphObj_BC530 *o = (GlyphObj_BC530 *)o_raw;
+s32 GlyphObj_BC530::Fn_000BC530(u32 code_arg, s32 mode) {
     u16 code = (u16)code_arg;
     void *cache = 0;
     s32 hit = 0;
     s32 glyphPtr, hdrSize, err, v24, v28, v2C, v30, v34, v38, v3C;
     Key_BC530 key;
 
-    o->code02 = code;
-    if (o->font->ver54 < 2) hdrSize = 6; else hdrSize = 8;
-    glyphPtr = func_000BD364((u8 *)o);
+    this->code02 = code;
+    if (this->font->ver54 < 2) hdrSize = 6; else hdrSize = 8;
+    glyphPtr = func_000BD364((u8 *)this);
     if (glyphPtr == 0) {
         if (code >= 0x20) {
-            o->code02 = o->font->lib48->altChar48;
-            glyphPtr = func_000BD364((u8 *)o);
+            this->code02 = this->font->lib48->altChar48;
+            glyphPtr = func_000BD364((u8 *)this);
         }
         if (glyphPtr == 0) {
-            func_000BD418(o);
+            func_000BD418(this);
             return 0;
         }
     }
-    if (o->font->lib48->cache08 != 0) {
-        Cache_BC530 *c0 = o->font->lib48->cache08;
+    if (this->font->lib48->cache08 != 0) {
+        Cache_BC530 *c0 = this->font->lib48->cache08;
         c0->lock04(c0->ctx00);
-        Font_BC530 *ff = o->font;
+        Font_BC530 *ff = this->font;
         key.f00 = ff->f44;
         key.f04 = ff->f7C;
-        key.f08 = o->code02;
+        key.f08 = this->code02;
         key.f0C = mode;
         s32 hash = func_000BEC68(&key);
-        Cache_BC530 *c = o->font->lib48->cache08;
+        Cache_BC530 *c = this->font->lib48->cache08;
         cache = c->find0C(c->ctx00, hash, &key, &hit);
         if (hit == 0) {
-            Cache_BC530 *c2 = o->font->lib48->cache08;
+            Cache_BC530 *c2 = this->font->lib48->cache08;
             if (c2->add10(c2->ctx00, cache, &key) < 0) {
                 cache = 0;
             }
         }
     }
     if (cache == 0 || hit == 0) {
-        if (func_000BF0B4((Cb44C8 *)o->font->lib48, o->font->f40, o->font->f50, glyphPtr) != 0) {
+        if (func_000BF0B4((Cb44C8 *)this->font->lib48, this->font->f40, this->font->f50, glyphPtr) != 0) {
             goto fail_8;
         }
     }
-    err = func_000BD4D4(o, &v24, &v28, &v2C, &v30, &v34, &v38, cache, hit);
+    err = func_000BD4D4(this, &v24, &v28, &v2C, &v30, &v34, &v38, cache, hit);
     if (err != 0) {
         goto fail_err;
     }
-    if (o->buf08 != 0) {
-        o->font->lib48->free10(o->font->lib48->ctx00, o->buf08);
-        o->buf08 = 0;
+    if (this->buf08 != 0) {
+        this->font->lib48->free10(this->font->lib48->ctx00, this->buf08);
+        this->buf08 = 0;
     }
-    if (o->buf0C != 0) {
-        o->font->lib48->free10(o->font->lib48->ctx00, o->buf0C);
-        o->buf0C = 0;
+    if (this->buf0C != 0) {
+        this->font->lib48->free10(this->font->lib48->ctx00, this->buf0C);
+        this->buf0C = 0;
     }
     if (mode == 0) goto do_mode0;
     if (cache == 0 || hit == 0) {
-        if (func_000BF0B4((Cb44C8 *)o->font->lib48, o->font->f40, o->font->f50, glyphPtr + v38) != 0) {
+        if (func_000BF0B4((Cb44C8 *)this->font->lib48, this->font->f40, this->font->f50, glyphPtr + v38) != 0) {
             goto fail_8;
         }
     }
-    err = func_000BC3B8((GlyphCtx_BC3B8 *)o, (s32)cache, hit);
+    err = func_000BC3B8((GlyphCtx_BC3B8 *)this, (s32)cache, hit);
     if (err == 0) {
         goto done_ok;
     }
 fail_err:
-    if (o->font->lib48->cache08 != 0) {
-        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    if (this->font->lib48->cache08 != 0) {
+        this->font->lib48->cache08->unlock08(this->font->lib48->cache08->ctx00);
     }
     return err;
 done_ok:
-    if (o->font->lib48->cache08 != 0) {
-        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    if (this->font->lib48->cache08 != 0) {
+        this->font->lib48->cache08->unlock08(this->font->lib48->cache08->ctx00);
     }
     return 0;
 fail_8:
-    if (o->font->lib48->cache08 != 0) {
-        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    if (this->font->lib48->cache08 != 0) {
+        this->font->lib48->cache08->unlock08(this->font->lib48->cache08->ctx00);
     }
     return 0x80460008;
 do_mode0:
     {
-        o->buf08 = o->font->lib48->alloc0C(o->font->lib48->ctx00, v38 - hdrSize);
-        if (o->buf08 == 0) {
+        this->buf08 = this->font->lib48->alloc0C(this->font->lib48->ctx00, v38 - hdrSize);
+        if (this->buf08 == 0) {
             goto fail_1;
         }
-        o->buf0C = o->font->lib48->alloc0C(o->font->lib48->ctx00, o->w10 * o->h14);
-        if (o->buf0C == 0) {
+        this->buf0C = this->font->lib48->alloc0C(this->font->lib48->ctx00, this->w10 * this->h14);
+        if (this->buf0C == 0) {
             goto fail_1;
         }
         v3C = 0;
-        err = func_000BDB34((Glyph_BDB34 *)o, v38 - hdrSize, (u8)v24, (u8)v28, (u8)v2C, (u8)v30, &v3C, (u32)cache, hit);
+        err = func_000BDB34((Glyph_BDB34 *)this, v38 - hdrSize, (u8)v24, (u8)v28, (u8)v2C, (u8)v30, &v3C, (u32)cache, hit);
         if (err != 0) {
             goto fail_err;
         }
-        err = func_000BDE34(o->buf08, o->buf0C, o->w10, o->h14, v34, v3C);
+        err = func_000BDE34(this->buf08, this->buf0C, this->w10, this->h14, v34, v3C);
         if (err != 0) {
             goto fail_err;
         }
         if (cache != 0 && hit == 0) {
-            Cache_BC530 *c = o->font->lib48->cache08;
+            Cache_BC530 *c = this->font->lib48->cache08;
             c->cb1C(c->ctx00, cache, D_0013B910, 0);
-            Cache_BC530 *c2 = o->font->lib48->cache08;
+            Cache_BC530 *c2 = this->font->lib48->cache08;
             c2->cb20(c2->ctx00, cache, D_0013B910, 0);
         }
     }
     goto done_ok;
 fail_1:
-    if (o->font->lib48->cache08 != 0) {
-        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    if (this->font->lib48->cache08 != 0) {
+        this->font->lib48->cache08->unlock08(this->font->lib48->cache08->ctx00);
     }
     return 0x80460001;
 }
@@ -2311,13 +2312,14 @@ struct Font_BDA14 {
 struct Glyph_BDA14 {
     u32 f00;
     Font_BDA14 *font;
+
+    s32 Fn_000BDA14(void *buf, s32 size, s32 key_s, s32 useCache);
 };
 
-extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *a0, void *buf, s32 size, s32 key_s, s32 useCache) {
-    Glyph_BDA14 *g = (Glyph_BDA14 *)a0;
+s32 Glyph_BDA14::Fn_000BDA14(void *buf, s32 size, s32 key_s, s32 useCache) {
     u32 key = (u32)key_s;
     s32 err;
-    Font_BDA14 *f = g->font;
+    Font_BDA14 *f = this->font;
     if (f->version < 2) {
         return 0;
     }
@@ -2329,7 +2331,7 @@ extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *a0, void *buf, s32 size, s32 key_s,
         }
     }
     if (hit == 0) {
-        Font_BDA14 *f2 = g->font;
+        Font_BDA14 *f2 = this->font;
         if (func_000BEF7C((Cb44C8 *)f2->stream, f2->f40, f2->f50, buf, size, 1, &err) == 0) {
             return 0x80460007;
         }
@@ -2337,7 +2339,7 @@ extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *a0, void *buf, s32 size, s32 key_s,
             return 0x80460007;
         }
         if (key != 0 && useCache == 0) {
-            CacheVt_BDA14 *c = g->font->stream->cache;
+            CacheVt_BDA14 *c = this->font->stream->cache;
             c->set(c->ctx, key, buf, size);
         }
     }

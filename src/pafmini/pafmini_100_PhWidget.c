@@ -1081,12 +1081,13 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget12ReleaseFocusE
 #endif
 
 #if FW_VERSION == 100
-struct W54964 { void **vt; };
-extern "C" void *func_00054964(void *a0_, s32 a1, s32 a2) {
-    W54964 *a0 = (W54964 *)a0_;
-    void *p = ((void *(*)(W54964 *))a0->vt[0x40 / 4])(a0);
+struct W54964 { void **vt; 
+    void * Fn_00054964(s32 a1, s32 a2);
+};
+void * W54964::Fn_00054964(s32 a1, s32 a2) {
+    void *p = ((void *(*)(W54964 *))this->vt[0x40 / 4])(this);
     if (p == 0) return 0;
-    W54964 *w = ((W54964 *(*)(void *, W54964 *, s32, s32))func_00040514)(p, a0, a1, a2);
+    W54964 *w = ((W54964 *(*)(void *, W54964 *, s32, s32))func_00040514)(p, this, a1, a2);
     if (w != 0 && ((s32 (*)(W54964 *, s32, s32))w->vt[0xB8 / 4])(w, 0, 0)) {
         return w;
     }

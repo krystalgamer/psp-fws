@@ -1547,12 +1547,13 @@ void func_0005A974(struct Unk_func_0005A974_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-struct S_00073454 { void *p; s32 n; };
-extern "C" void func_00073454(int t_) {
-    S_00073454 *t = (S_00073454 *)t_;
-    void *p = t->p;
+struct S_00073454 { void *p; s32 n; 
+    void Fn_00073454();
+};
+void S_00073454::Fn_00073454() {
+    void *p = this->p;
     if (p) {
-        for (s32 i = t->n - 1; i >= 0; i--) {}
+        for (s32 i = this->n - 1; i >= 0; i--) {}
         sce_paf_private_free2(p);
     }
 }
@@ -1637,12 +1638,13 @@ extern "C" void func_0005AB20(s32 **arg0, s32 arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005AB20);
 #endif
 
-struct S_0005AB94 { void *p; s32 n; };
-extern "C" void func_0005AB94(void *t_) {
-    S_0005AB94 *t = (S_0005AB94 *)t_;
-    void *p = t->p;
+struct S_0005AB94 { void *p; s32 n; 
+    void Fn_0005AB94();
+};
+void S_0005AB94::Fn_0005AB94() {
+    void *p = this->p;
     if (p) {
-        for (s32 i = t->n - 1; i >= 0; i--) {}
+        for (s32 i = this->n - 1; i >= 0; i--) {}
         sce_paf_private_free2(p);
     }
 }
@@ -1659,17 +1661,17 @@ extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x) {
 }
 
 #if FW_VERSION == 100
-struct PushArrAC54 { s32 *data; s32 count; s32 capacity; };
-extern "C" void func_0005AC54(void *dst, void *src) {
+struct PushArrAC54 { s32 *data; s32 count; s32 capacity; 
+    void Fn_0005AC54(const PushArrAC54 *o);
+};
+void PushArrAC54::Fn_0005AC54(const PushArrAC54 *o) {
     typedef void *T;
-    PushArrAC54 *d = (PushArrAC54 *) dst;
-    const PushArrAC54 *o = (const PushArrAC54 *) src;
 
-    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
-    d->count = o->count;
-    d->capacity = o->capacity;
-    for (s32 i = 0; i < d->count; i++) {
-        T *p = &((T *) d->data)[i];
+    this->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    this->count = o->count;
+    this->capacity = o->capacity;
+    for (s32 i = 0; i < this->count; i++) {
+        T *p = &((T *) this->data)[i];
         if (p != 0) {
             *p = ((T *) o->data)[i];
         }

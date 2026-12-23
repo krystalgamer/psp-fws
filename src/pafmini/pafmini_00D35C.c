@@ -9,18 +9,19 @@ struct RbNode_D35C {
     RbNode_D35C *parent;
     RbNode_D35C *left;
     RbNode_D35C *right;
+
+    void * Fn_0000D35C();
 };
 
-extern "C" void *func_0000D35C(void *x_) {
-    RbNode_D35C *x = (RbNode_D35C *) x_;
-    if (x->right != 0) {
-        RbNode_D35C *r = x->right;
+void * RbNode_D35C::Fn_0000D35C() {
+    if (this->right != 0) {
+        RbNode_D35C *r = this->right;
         while (r->left != 0) {
             r = r->left;
         }
         return r;
     }
-    RbNode_D35C *y = x;
+    RbNode_D35C *y = this;
     while (y->parent != 0 && y->parent->left != y) {
         y = y->parent;
     }

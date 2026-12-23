@@ -324,10 +324,11 @@ extern "C" void func_000131F8(V_000131F8 *a, int n) {
     a->cap = n;
 }
 
-struct C0_00037A9C { int a, b, c, d; char e, f; };
+struct C0_00037A9C { int a, b, c, d; char e, f; 
+    void Fn_00037A9C();
+};
 
-extern "C" void func_00037A9C(void *o_) {
-    C0_00037A9C *o = (C0_00037A9C *)o_;
-    o->a = 0; o->b = 0; o->c = 0; o->d = 0; o->e = 0; o->f = 1;
+void C0_00037A9C::Fn_00037A9C() {
+    this->a = 0; this->b = 0; this->c = 0; this->d = 0; this->e = 0; this->f = 1;
 }
 #endif

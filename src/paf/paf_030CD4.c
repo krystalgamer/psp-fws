@@ -1173,8 +1173,7 @@ struct __attribute__((packed)) DomNode_336BC {
     u32 next;
 };
 
-extern "C" s32 func_000336BC(s32 p_i, s32 *out) {
-    u8 *p = (u8 *)p_i;
+extern "C" s32 func_000336BC(u8 *p, s32 *out) {
     DomNode_336BC *n = (DomNode_336BC *)p;
     if (n->firstChild != 0) {
         u8 *cur = p + n->firstChild;
