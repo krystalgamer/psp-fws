@@ -201,7 +201,7 @@ extern "C" s32 func_00010A34(void *self_p, s32 arg1) {
     self->cb[1] = (void *)func_0000BC14;
     self->cb[2] = (void *)func_0000BC30;
     self->cb[3] = (void *)sce_paf_private_printf;
-    func_0001151C((s32)self->cb);
+    func_0001151C((SuStateObj *)self->cb);
     if (func_0001156C(5, 0x800) < 0) return 0;
     if (self->v3() == 0) return 0;
     u8 *p = ((C10A34_1C *)self->f1C)->v9();

@@ -1754,7 +1754,8 @@ s32 func_00001870(void *arg0);
 s32 func_0000189C(SdSaveParam *o, void *b);
 void func_0000187C(s32 arg0);
 s32 func_00001888(void);
-void func_00001B9C(void *arg0, s32 *arg1);
+struct Obj1B9C;
+void func_00001B9C(struct Obj1B9C *obj, s32 *arg1);
 void func_00001EA4(SuListItem *arg0);
 void func_00001EC8(void *arg0, u32 err);
 s32 func_00001F34(s32 err);
@@ -1817,7 +1818,8 @@ s32 func_00004824(void *);
 s32 func_00004900(SdSaveParam *arg0);
 s32 func_0000494C(s32, s32, s32);
 void func_00004A04(Class_0001F9F8 *o, s32 owner, s32 c);
-void func_00004AF4(s32 arg0, s32 arg1);
+struct Sd4AF4Obj;
+void func_00004AF4(struct Sd4AF4Obj *obj, s32 arg1);
 s32 func_00004BDC(struct Unk_func_00004BDC_0 *arg0);
 u32 func_00004C34(SuStateObj *arg0, u32 arg1);
 void func_00004C6C(s32 arg0, paf::PhWidget *arg1);
@@ -1828,7 +1830,8 @@ void func_00004D50(s32 arg0);
 void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg);
 void func_00004D94(s32 arg0);
 void func_00004DD8(s32 arg0);
-s32 func_00004EB0(void *, M2C_UNK, s32);
+struct Sd4EB0Obj;
+s32 func_00004EB0(struct Sd4EB0Obj *, M2C_UNK, s32);
 s32 func_000050D4(void);
 s32 func_000051B8(s32, s32);
 s32 func_00005218(s32);
@@ -1857,7 +1860,8 @@ void func_00005DE8(s32 arg0);
 void func_00005E74(s32 arg0, SuEventArg *arg1);
 void func_00005EB4(void);
 s32 func_00006038(void *arg0, s32 arg1);
-s32 func_0000618C(void *, s32);
+struct SdObj_618C;
+s32 func_0000618C(struct SdObj_618C *, s32);
 void func_0000623C(SuPageCtx *o, u32 mode);
 u32 func_0000641C(struct Unk_func_0000641C_0 *arg0, u32 arg1);
 void func_00006674(SuWidget * arg0, SuEventArg *arg1);
@@ -1906,7 +1910,7 @@ s32 func_00008434(s32);
 s32 func_0000869C(const char *pFilePath, s32 *size);
 void func_000086DC(s32 arg0);
 void func_000086F8(s32 a0, SuPageCtx *arg1);
-s32 func_00008724(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size);
 void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000087CC(void *arg0);
 s32 func_000088A8(s32 arg0, u32 arg1);
@@ -1959,7 +1963,8 @@ s32 func_000095B4(const char *a0, const char *b0);
 s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
 s32 func_0000974C(SuStateObj *arg0, s32 arg1);
-s32 func_00009784(s32 a, void *b, s32 c);
+struct Obj_9784;
+s32 func_00009784(struct Obj_9784 *obj, const char *dir, const char (*names)[0x14]);
 s32 func_000097E8(s32, s32, s32);
 s32 func_0000983C(...);
 s32 func_000098BC(...);
@@ -1967,7 +1972,8 @@ s32 func_00009918(...);
 void func_0000996C(s32 arg0, s32 arg1);
 void func_00009988(s32 arg0, s32 arg1);
 s32 func_00009A4C(void *arg0, s32 arg1);
-s32 func_00009A68(s32 a, void *b, s32 c);
+struct Obj_9A68;
+s32 func_00009A68(struct Obj_9A68 *obj, const char *dir, const char (*names)[0x14]);
 s32 func_00009B78(void);
 s32 func_00009C88(s32);
 SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
@@ -2017,7 +2023,8 @@ void func_0000A8C8(s32, s32);
 #else
 s32 func_0000A8C8(s32, s32);
 #endif
-void func_0000A9C0(void *arr, s32 n);
+struct M67A;
+void func_0000A9C0(struct M67A *a, s32 n);
 void func_0000AA68(void);
 s32 func_0000AAA4(void);
 s32 func_0000AAB0(void);
@@ -2129,7 +2136,7 @@ s32 func_0000C6BC(s32, s32);
 s32 func_0000C82C(s32, s32, s32);
 void func_0000CA7C(s32);
 void func_0000CAE4(u8 mask, bool on);
-void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000CC04(SuStateObj *arg0);
 void func_0000CC40(SuStateObj *arg0);
 M2C_UNK *func_0000CD0C(s32 arg0);
@@ -2236,9 +2243,9 @@ s32 func_00011308(s32, s32);
 void func_0001142C(s32 **arg0);
 void func_00011454(s32 **arg0);
 #if FW_VERSION == 100
-int func_0001151C(s32 arg0);
+int func_0001151C(SuStateObj *obj);
 #else
-void func_0001151C(s32 arg0);
+void func_0001151C(SuStateObj *obj);
 #endif
 #if FW_VERSION == 100
 #if FW_VERSION == 100
@@ -2721,7 +2728,8 @@ extern "C" s32 func_0000F198(SdPreviewLoader *o);
 extern "C" void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag);
 extern "C" s32 func_00005208(SuListPage *a0);
 #if FW_VERSION == 100
-extern "C" s32 func_000052F4(void *arg0, s32 arg1);
+struct Sd52F4Obj;
+extern "C" s32 func_000052F4(struct Sd52F4Obj *obj, s32 arg1);
 #else
 extern "C" void func_000052F4(void);
 #endif
@@ -2742,6 +2750,7 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
 #else
 extern "C" void func_0000C1B0();
 #endif
-extern "C" void func_0000B084(void *w, s32 job, s32 n);
+struct SdMgrB084;
+extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" s32 func_0000AD8C(void);

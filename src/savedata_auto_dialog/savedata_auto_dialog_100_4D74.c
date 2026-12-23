@@ -90,18 +90,17 @@ struct Sd4EB0Obj {
     void *unk50;
 };
 
-s32 func_00004EB0(void *arg0, M2C_UNK arg1, s32 arg2) {
-    Sd4EB0Obj *self = (Sd4EB0Obj *)arg0;
-    self->v8();
-    VList::iterator it = self->list.end();
-    VList::iterator end = self->list.end();
-    VList::iterator beg = self->list.begin();
+s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
+    obj->v8();
+    VList::iterator it = obj->list.end();
+    VList::iterator end = obj->list.end();
+    VList::iterator beg = obj->list.begin();
     if (end != beg) {
         VList::iterator next = beg;
         ++next;
-        self->list.splice(self->list.end(), self->list, beg, next, 1);
+        obj->list.splice(obj->list.end(), obj->list, beg, next, 1);
     }
-    it = self->list.end();
+    it = obj->list.end();
     it.node = it.node->prev;
     func_0000BD60((SuStateObj *)(it.node->value), (s32)arg1, 1);
     func_0000E7E0((SdSaveEntry *)((Sd4EB0Item *)it.node->value)->unk1C);
@@ -113,12 +112,12 @@ s32 func_00004EB0(void *arg0, M2C_UNK arg1, s32 arg2) {
     if (r < 0) {
         func_0000BD58((SuStateObj *)(it.node->value), 0x10);
     } else {
-        func_00005438(self->unk38, it.node->value);
+        func_00005438(obj->unk38, it.node->value);
         func_0000BD58((SuStateObj *)(it.node->value), 8);
     }
     Sd4EB0Item *item = (Sd4EB0Item *)it.node->value;
-    void *w50 = self->unk50;
-    func_0000BFB4(w50, self->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
+    void *w50 = obj->unk50;
+    func_0000BFB4(w50, obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
     return r;
 }
 
@@ -166,7 +165,8 @@ s32 func_00005148(void *o, u8 flag) {
     return 1;
 }
 
-extern "C" s32 func_00008ADC(s32, s32);
+struct Sd8ADC;
+extern "C" s32 func_00008ADC(struct Sd8ADC *, s32);
 
 extern "C" s32 func_00005208(SuListPage *a0) {
     SuPageCtx *q = (SuPageCtx *)(a0->ctx);
@@ -188,7 +188,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
     func_00000974((SdSaveEntry *) u, (void *) ((s32)q->unk54 + 0x80));
     func_0000BD58((SuStateObj *)(r), 8);
-    func_00008ADC((s32)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
+    func_00008ADC((struct Sd8ADC *)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
     return 0;
 }
 
@@ -212,9 +212,8 @@ struct Sd52F4Obj {
     void *unk50;
 };
 
-extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
-    Sd52F4Obj *self = (Sd52F4Obj *)arg0;
-    SuPageCtx *o = (SuPageCtx *)(self->unk38);
+extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
+    SuPageCtx *o = (SuPageCtx *)(obj->unk38);
     void *xm = o->list;
     void *w20 = o->pageMgr;
     s32 idx = -1;
@@ -240,7 +239,7 @@ extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
-        func_00005438(self->unk38, item);
+        func_00005438(obj->unk38, item);
         func_0000BD58((SuStateObj *)(item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
@@ -248,8 +247,8 @@ extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     }
     void *p1c2 = item->unk1C;
     s32 id = item->unk10;
-    void *w50 = self->unk50;
-    func_0000C088((s32)w50, (s32)self->unk38, ((SdSaveEntry *)p1c2)->name, id);
+    void *w50 = obj->unk50;
+    func_0000C088((s32)w50, (s32)obj->unk38, ((SdSaveEntry *)p1c2)->name, id);
     return r;
 }
 
@@ -306,7 +305,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00020098Ex *c;
-    func_0000B084(((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
+    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
         return;
@@ -360,7 +359,7 @@ extern "C" s32 func_000056A8(void *o) {
         func_0000BD58((SuStateObj *)(obj->unk5C), 4);
         func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)((SuPageCtx *)o)->unk5C, info);
         s32 d = (s32)((SuPageCtx *)q)->unk54;
-        func_00008ADC((s32)((SuJobCtx *)o)->unk50, d);
+        func_00008ADC((struct Sd8ADC *)((SuJobCtx *)o)->unk50, d);
         func_00000974((SdSaveEntry *) u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
         func_0000BD58((SuStateObj *)(obj->unk5C), 8);
     }

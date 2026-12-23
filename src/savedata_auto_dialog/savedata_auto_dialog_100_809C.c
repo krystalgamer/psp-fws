@@ -192,7 +192,7 @@ run:
         void *w18 = ((SuPageCtx *)((void *)arg0))->jobMgr;
         s32 job = Job_Start(0, (void (*)())&func_000087CC, (void *)arg0, -1, -1, (void (*)())&func_00008814);
         func_0000AFC4(w18, job);
-        func_0000B084(((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
+        func_0000B084((struct SdMgrB084 *)((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
         return;
     }
     case 6:
@@ -205,7 +205,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((s32)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, arg0);
+            func_0000CB64((SuStateObj *)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, arg0);
             ((Str_00003AAC *)&sp)->~Str_00003AAC();
         }
         return;
@@ -311,7 +311,7 @@ struct Sd8814 {
 
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_0000B084(j, arg2, 3);
+    func_0000B084((struct SdMgrB084 *)j, arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -344,7 +344,7 @@ cleanup:
     ((Str_00003AAC *)&sp)->~Str_00003AAC();
     return;
 show_dlg:
-    func_0000CB64((s32)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64((SuStateObj *)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 
@@ -391,14 +391,13 @@ struct Sd8ADC {
     u32 unk18;
 };
 
-extern "C" s32 func_00008ADC(s32 arg0, s32 arg1) {
-    Sd8ADC *self = (Sd8ADC *)arg0;
-    Sd8ADCSub *sub = self->unk4;
+extern "C" s32 func_00008ADC(Sd8ADC *obj, s32 arg1) {
+    Sd8ADCSub *sub = obj->unk4;
     if (sub == NULL) {
-        func_0000BD58((SuStateObj *)(self), 0x10);
+        func_0000BD58((SuStateObj *)(obj), 0x10);
         return -1;
     }
-    func_0000BD58((SuStateObj *)(self), 4);
+    func_0000BD58((SuStateObj *)(obj), 4);
     Sd8ADCInfo *info = sub->unk24;
     s32 err;
     if (info->unk29 != 0) {
@@ -420,15 +419,15 @@ extern "C" s32 func_00008ADC(s32 arg0, s32 arg1) {
     }
     {
         void *p54 = sub->unk54;
-        Sd8ADCInfo *i2 = self->unk4->unk24;
+        Sd8ADCInfo *i2 = obj->unk4->unk24;
         err = func_0001232C((SdSaveParam *) p54, i2->unk18 * i2->unkC, 1);
         if (err < 0) {
-            self->unk18 = 0;
-            func_0000BD58((SuStateObj *)(self), 0x10);
+            obj->unk18 = 0;
+            func_0000BD58((SuStateObj *)(obj), 0x10);
             return err;
         }
-        self->unk18 = err;
-        func_0000BD58((SuStateObj *)(self), 8);
+        obj->unk18 = err;
+        func_0000BD58((SuStateObj *)(obj), 8);
         return 0;
     }
 fail_calc:
@@ -436,8 +435,8 @@ fail_calc:
         u32 blk = info->unk18 * info->unkC;
         u32 a = (func_00012FC0() + blk - 1) / blk;
         u32 b = (sub->unk54->unk7C + blk - 1) / blk;
-        self->unk18 = (a + b) * blk;
-        func_0000BD58((SuStateObj *)(self), 0x10);
+        obj->unk18 = (a + b) * blk;
+        func_0000BD58((SuStateObj *)(obj), 0x10);
         return err;
     }
 }
@@ -583,17 +582,16 @@ extern "C" s32 func_00014148(void);
 extern "C" s32 func_00014224(void);
 extern "C" s32 func_000141C8(void);
 
-void func_00008FC8(paf::PhWidget *, paf::PhEvent *arg1, void *arg2) {
-    Evt_8FC8 *evt = (Evt_8FC8 *)arg1;
-    Ctx_8FC8 *ctx = (Ctx_8FC8 *)arg2;
-    u16 type = evt->f4;
+void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
+    Ctx_8FC8 *ctx = (Ctx_8FC8 *)userData;
+    u16 type = evt->type;
     if (ctx == 0) return;
     if (type != 0x401) return;
     if ((ctx->b1D & 1) == 0) return;
-    switch (evt->fC) {
+    switch (evt->unkC) {
         case 0:
             ctx->f8->b51 = true;
-            if (evt->f10 == 2) {
+            if (evt->unk10 == 2) {
                 ctx->b4 = false;
                 func_0000A59C((SuStateObj *)(ctx->f8->f14), 0x80101003);
             } else {
@@ -886,10 +884,7 @@ struct Obj_9784 {
 };
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 
-s32 func_00009784(s32 arg0, void *arg1, s32 arg2) {
-    Obj_9784 *self = (Obj_9784 *)arg0;
-    const char *dir = (const char *)arg1;
-    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
@@ -904,16 +899,16 @@ s32 func_00009784(s32 arg0, void *arg1, s32 arg2) {
         return -1;
     }
     s32 nDir = r;
-    self->fC = new DirEnt_9784[count];
-    if (self->fC == 0) {
+    obj->fC = new DirEnt_9784[count];
+    if (obj->fC == 0) {
         delete[] dirBuf;
         return -0x64;
     }
-    self->f14 = new bool[count];
-    if (self->f14 == 0) {
+    obj->f14 = new bool[count];
+    if (obj->f14 == 0) {
         delete[] dirBuf;
-        if (self->fC != 0) delete[] self->fC;
-        self->fC = 0;
+        if (obj->fC != 0) delete[] obj->fC;
+        obj->fC = 0;
         return -0x64;
     }
     for (i = 0; i < count; i++) {
@@ -932,20 +927,20 @@ s32 func_00009784(s32 arg0, void *arg1, s32 arg2) {
             }
         }
         if (j == nDir) {
-            self->f14[i] = false;
-            sce_paf_private_memset(self->fC[i].info, 0, 0x10);
-            self->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&self->fC[i], full, 0x20);
+            obj->f14[i] = false;
+            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
+            obj->fC[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
         } else {
-            self->f14[i] = true;
-            sce_paf_private_memcpy(&self->fC[i], &dirBuf[j], sizeof(DirEnt_9784));
-            self->fC[i].origName = names[i];
+            obj->f14[i] = true;
+            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_9784));
+            obj->fC[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    self->f8 = count;
-    self->f10 = self->fC;
-    self->b5 = true;
+    obj->f8 = count;
+    obj->f10 = obj->fC;
+    obj->b5 = true;
     return count;
 }
 #else
@@ -977,10 +972,7 @@ struct Obj_9A68 {
 };
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 
-s32 func_00009A68(s32 arg0, void *arg1, s32 arg2) {
-    Obj_9A68 *self = (Obj_9A68 *)arg0;
-    const char *dir = (const char *)arg1;
-    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -996,8 +988,8 @@ s32 func_00009A68(s32 arg0, void *arg1, s32 arg2) {
         return r;
     }
     s32 nDir = r;
-    self->fC = new DirEnt_9A68[count];
-    if (self->fC == 0) {
+    obj->fC = new DirEnt_9A68[count];
+    if (obj->fC == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -1014,17 +1006,17 @@ s32 func_00009A68(s32 arg0, void *arg1, s32 arg2) {
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&self->fC[matched], &dirBuf[j], sizeof(DirEnt_9A68));
-                    self->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9A68));
+                    obj->fC[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    self->b5 = true;
-    self->f10 = self->fC;
-    self->f8 = matched;
+    obj->b5 = true;
+    obj->f10 = obj->fC;
+    obj->f8 = matched;
     return matched;
 }
 #else
@@ -1274,7 +1266,7 @@ extern "C" void func_0000A434(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_
         st->v00(id, e.f08, &str);
         st->v04(e.f08, &val);
         func_0000CAE4(2, 1);
-        func_0000CB64((s32)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
+        func_0000CB64((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
 
@@ -1390,7 +1382,7 @@ void func_0000A808(SuStateObj *arg0) {
 void func_0000A84C(void *arr, const s32 *v) {
     SuVec *obj = (SuVec *)arr;
     if (obj->capacity < obj->count + 1) {
-        func_0000A9C0(arr, obj->capacity + 10);
+        func_0000A9C0((struct M67A *)arr, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
     if (__builtin_expect(slot != 0, 1)) {
@@ -1439,8 +1431,7 @@ void func_0000A8C8(s32 a0, s32 n) {
 struct M67E { s32 v; ~M67E() {} };
 struct M67A { M67E *data; s32 count; s32 capacity; };
 
-extern "C" void func_0000A9C0(void *arg0, s32 n) {
-    M67A *a = (M67A *) arg0;
+extern "C" void func_0000A9C0(M67A *a, s32 n) {
     if (a->data == 0) {
         a->data = (M67E *) sce_paf_private_malloc2(n * 4);
         a->capacity = n;
@@ -1617,8 +1608,7 @@ struct SdMgrB084 {
     SdVecB084 vec;
 };
 
-extern "C" void func_0000B084(void *arg0, s32 job, s32 state) {
-    SdMgrB084 *mgr = (SdMgrB084 *)arg0;
+extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
     SdIterB084 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
         it = mgr->vec.lists[i].begin();

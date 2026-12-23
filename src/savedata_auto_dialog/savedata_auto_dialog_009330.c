@@ -126,6 +126,6 @@ s32 func_00012FC0(void) {
 }
 
 void func_00012FC8(s32 arg0, s32 arg1) {
-    func_00008724(arg0, (s32) &D_000202BC, arg1);
+    func_00008724((const char *)arg0, (const char *) &D_000202BC, (s32 *)arg1);
 }
 #endif
