@@ -488,66 +488,69 @@ struct Obj_7A5D0 {
     float f1558;
     u8 pad155C[0x15B0 - 0x155C];
     vec4 v15B0;
+    void Draw1(s32);
+    void Draw2(s32);
+    void Draw3(s32);
 };
 
 extern "C" void func_0007BE90(void *, s32);
 
-extern "C" void func_0007A5D0(Obj_7A5D0 *self) {
+void Obj_7A5D0::Draw1(s32) {
     float one = 1.0f;
-    self->f1548 = 2;
-    self->f154C = 0x10000;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f1538 = 0;
-    self->f1554 = one;
-    self->f1558 = one;
-    if (self->p280 != 0) {
+    this->f1548 = 2;
+    this->f154C = 0x10000;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f1538 = 0;
+    this->f1554 = one;
+    this->f1558 = one;
+    if (this->p280 != 0) {
         vec4 v(336.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(331.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->bFC = 0;
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    func_0007BE90(this, this->f1548 | this->f154C);
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->bFC = 0;
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 
-extern "C" void func_0007A714(Obj_7A5D0 *self) {
+void Obj_7A5D0::Draw2(s32) {
     float one = 1.0f;
-    self->f1538 = 1;
-    self->f1548 = 1;
-    self->f154C = 0x30000;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f1554 = one;
-    self->f1558 = one;
-    if (self->p280 != 0) {
+    this->f1538 = 1;
+    this->f1548 = 1;
+    this->f154C = 0x30000;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f1554 = one;
+    this->f1558 = one;
+    if (this->p280 != 0) {
         vec4 v(327.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(322.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->bFC = 0;
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p284 != 0) {
-        self->p284->bC = 0;
+    func_0007BE90(this, this->f1548 | this->f154C);
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->bFC = 0;
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p284 != 0) {
+        this->p284->bC = 0;
     }
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 #else
@@ -613,153 +616,156 @@ struct Obj_7A86C {
     vec4 v15B0;
     u8 pad15C0[0x15F0 - 0x15C0];
     vec4 v15F0;
+    void Draw1(s32);
+    void Draw2(s32);
+    void Draw3(s32);
 };
 
 extern vec4 operator-(const vec4 &, const vec4 &);
 extern "C" void func_0006075C(void *, void *, s32);
 extern "C" void func_0003DDCC(void *, void *);
 
-extern "C" void func_0007A86C(Obj_7A86C *self) {
+void Obj_7A86C::Draw1(s32) {
     float one = 1.0f;
-    self->f1538 = 2;
-    self->f1548 = 3;
-    self->f154C = 0x30000;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f1554 = one;
-    self->f1558 = one;
-    if (self->p280 != 0) {
+    this->f1538 = 2;
+    this->f1548 = 3;
+    this->f154C = 0x30000;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f1554 = one;
+    this->f1558 = one;
+    if (this->p280 != 0) {
         vec4 v(214.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(319.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    if (self->p288 == 0) {
+    func_0007BE90(this, this->f1548 | this->f154C);
+    if (this->p288 == 0) {
         Sub_7A5D0 *m = (Sub_7A5D0 *)::operator new(0x190);
-        func_0006075C(m, &self->render8, 0);
-        self->p288 = m;
+        func_0006075C(m, &this->render8, 0);
+        this->p288 = m;
     }
-    if (self->p288 != 0) {
-        ((void (*)(void *, s32, float))func_0004A184)(self->p288, 0x1B, 6.43f);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p288, 0x25, self->v15F0);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p288, 0x26, self->v15F0);
-        ((void (*)(void *, s32, s32))func_0004A0A4)(self->p288, 0x24, 1);
-        ((void (*)(void *, s32, s32))func_0004A0A4)(self->p288, 0xF, 0x20);
-        ((void (*)(void *, s32, s32))func_0004A0A4)(self->p288, 0x22, 1);
-        ((void (*)(void *, s32, s32))func_0004A0A4)(self->p288, 0xE, 0x41);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p288, 0x10, vec4(250.0f, self->vCB0.y + 4.0f, 0.0f, one));
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p288, 0x12, vec4(90.0f, 0.0f, 0.0f, one));
+    if (this->p288 != 0) {
+        ((void (*)(void *, s32, float))func_0004A184)(this->p288, 0x1B, 6.43f);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p288, 0x25, this->v15F0);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p288, 0x26, this->v15F0);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(this->p288, 0x24, 1);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(this->p288, 0xF, 0x20);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(this->p288, 0x22, 1);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(this->p288, 0xE, 0x41);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p288, 0x10, vec4(250.0f, this->vCB0.y + 4.0f, 0.0f, one));
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p288, 0x12, vec4(90.0f, 0.0f, 0.0f, one));
     }
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->sF0.bC = 0;
-    self->s680.bC = 0;
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p284 != 0) {
-        self->p284->bC = 0;
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->sF0.bC = 0;
+    this->s680.bC = 0;
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p284 != 0) {
+        this->p284->bC = 0;
     }
 }
 
-extern "C" void func_0007AACC(Obj_7A86C *self) {
+void Obj_7A86C::Draw2(s32) {
     float one = 1.0f;
     float five = 5.0f;
-    self->f1538 = 3;
-    self->f1554 = one;
-    self->f1558 = one;
-    self->f1548 = 2;
-    self->f154C = 0x10000;
-    vec4 *vp = &self->v15B0;
+    this->f1538 = 3;
+    this->f1554 = one;
+    this->f1558 = one;
+    this->f1548 = 2;
+    this->f154C = 0x10000;
+    vec4 *vp = &this->v15B0;
     vp->x = five;
     vp->y = -5.0f;
     vp->z = 0.0f;
     vp->w = one;
-    if (self->p280 != 0) {
+    if (this->p280 != 0) {
         vec4 v(287.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(242.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    Prim_7A86C *p0 = &self->sF0;
+    func_0007BE90(this, this->f1548 | this->f154C);
+    Prim_7A86C *p0 = &this->sF0;
     func_000550F4((s32)p0, 0xE, 2);
-    Prim_7A86C *p1 = &self->s680;
+    Prim_7A86C *p1 = &this->s680;
     func_000550F4((s32)p1, 0xE, 2);
     {
-        self->sF0.v20 = vec4(338.0f, (self->vCB0.y - five) - 3.215f, 0.0f, one);
-        vec4 v = self->sF0.v20 + *vp;
+        this->sF0.v20 = vec4(338.0f, (this->vCB0.y - five) - 3.215f, 0.0f, one);
+        vec4 v = this->sF0.v20 + *vp;
         p0->flags4 |= 0x10000;
         p1->flags4 |= 0x10000;
-        self->s680.v20 = v;
+        this->s680.v20 = v;
     }
-    if (self->pE0 == 0) {
+    if (this->pE0 == 0) {
         Prim_7A86C *m = (Prim_7A86C *)::operator new(0xC0);
-        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
-        self->pE0 = m;
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&this->render8));
+        this->pE0 = m;
     }
-    if (self->pE0 != 0) {
-        Prim_7A86C *p = self->pE0;
+    if (this->pE0 != 0) {
+        Prim_7A86C *p = this->pE0;
         p->bC = 0;
         p->flags4 |= 0x10000;
         p->v20 = vec4(-3.0f, -3.0f, 0.0f, one);
         p->v40 = vec4(one, one, one, one);
     }
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 
-extern "C" void func_0007AD9C(Obj_7A86C *self) {
-    ((void (*)(void *, s32))func_0007AACC)(self, 0x10002);
-    self->f1538 = 8;
-    vec4 *vp = &self->v15B0;
+void Obj_7A86C::Draw3(s32) {
+    this->Draw2(0x10002);
+    this->f1538 = 8;
+    vec4 *vp = &this->v15B0;
     vp->x = 2.0f;
     vp->y = -2.0f;
     vp->z = 0.0f;
     vp->w = 1.0f;
-    self->f153C = 0;
-    if (self->p1B0 == 0) {
+    this->f153C = 0;
+    if (this->p1B0 == 0) {
         Prim_7A86C *m = (Prim_7A86C *)::operator new(0x3C0);
-        func_0003DDCC(m, &self->render8);
-        self->p1B0 = m;
+        func_0003DDCC(m, &this->render8);
+        this->p1B0 = m;
     }
-    if (self->p1B0 != 0) {
-        self->p1B0->v18(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        self->p1B0->v18(0x13, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-        self->p1B0->bC = 0;
-        self->p1B0->v10(0x19, self->f153C);
-        if (self->p740 == 0) {
+    if (this->p1B0 != 0) {
+        this->p1B0->v18(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        this->p1B0->v18(0x13, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        this->p1B0->bC = 0;
+        this->p1B0->v10(0x19, this->f153C);
+        if (this->p740 == 0) {
             Prim_7A86C *m = (Prim_7A86C *)::operator new(0x3C0);
-            func_0003DDCC(m, &self->render2A0);
-            self->p740 = m;
+            func_0003DDCC(m, &this->render2A0);
+            this->p740 = m;
         }
-        if (self->p740 != 0) {
-            self->p740->v18(0x10, self->p1B0->v20);
-            self->p740->v18(0x13, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            self->p740->bC = self->p1B0->bC;
-            self->p740->v10(0x19, self->f153C);
+        if (this->p740 != 0) {
+            this->p740->v18(0x10, this->p1B0->v20);
+            this->p740->v18(0x13, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            this->p740->bC = this->p1B0->bC;
+            this->p740->v10(0x19, this->f153C);
         }
     }
-    if (self->pD50 == 0) {
+    if (this->pD50 == 0) {
         Prim_7A86C *m = (Prim_7A86C *)::operator new(0xC0);
-        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
-        self->pD50 = m;
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&this->render8));
+        this->pD50 = m;
     }
-    if (self->pD50 != 0) {
-        self->pD50->v18(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        self->pD50->v18(0x12, vec4(56.0f, 56.0f, 0.0f, 1.0f) - vec4(2.0f, 2.0f, 0.0f, 0.0f));
-        self->pD50->v18(0x13, vec4(1.0f, 1.0f, 1.0f, 0.8f));
-        self->pD50->bC = 1;
+    if (this->pD50 != 0) {
+        this->pD50->v18(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        this->pD50->v18(0x12, vec4(56.0f, 56.0f, 0.0f, 1.0f) - vec4(2.0f, 2.0f, 0.0f, 0.0f));
+        this->pD50->v18(0x13, vec4(1.0f, 1.0f, 1.0f, 0.8f));
+        this->pD50->bC = 1;
     }
 }
 #else
@@ -837,8 +843,9 @@ struct Obj_7B040 {
     vec4 v15B0;
 };
 
-extern "C" void func_0007B040(void *self_p, s32 unused) {
-    Obj_7B040 *self = (Obj_7B040 *)self_p;
+struct Appear_7B040 { void Method(s32 unused); };
+void Appear_7B040::Method(s32 unused) {
+    Obj_7B040 *self = (Obj_7B040 *)((void *)this);
     float one = 1.0f;
     self->f1538 = 4;
     self->f1548 = 2;
@@ -1011,43 +1018,46 @@ struct Obj_7B4FC {
     float f1558;
     u8 pad155C[0x15B0 - 0x155C];
     vec4 v15B0;
+    void Draw1(s32);
+    void Draw2(s32);
+    void Draw3(s32);
 };
 
 
-extern "C" void func_0007B4FC(Obj_7B4FC *self) {
+void Obj_7B4FC::Draw1(s32) {
     float one = 1.0f;
     float half = 0.5f;
-    self->f1538 = 5;
-    self->f1548 = 2;
-    self->f154C = 0x30000;
-    self->f1558 = half;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f1554 = one;
-    if (self->p280 != 0) {
+    this->f1538 = 5;
+    this->f1548 = 2;
+    this->f154C = 0x30000;
+    this->f1558 = half;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f1554 = one;
+    if (this->p280 != 0) {
         vec4 v(335.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(263.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    Prim_7B4FC *p0 = &self->sF0;
+    func_0007BE90(this, this->f1548 | this->f154C);
+    Prim_7B4FC *p0 = &this->sF0;
     func_000550F4((s32)p0, 0xE, 2);
-    Prim_7B4FC *p1 = &self->s680;
+    Prim_7B4FC *p1 = &this->s680;
     func_000550F4((s32)p1, 0xE, 2);
-    self->sF0.v20 = vec4(395.0f, (self->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
-    vec4 v = self->sF0.v20 + self->v15B0;
+    this->sF0.v20 = vec4(395.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
+    vec4 v = this->sF0.v20 + this->v15B0;
     p0->flags4 |= 0x10000;
     p1->flags4 |= 0x10000;
-    self->s680.v20 = v;
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    this->s680.v20 = v;
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 #else
@@ -1089,81 +1099,81 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B728);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0007B818(Obj_7B4FC *self) {
+void Obj_7B4FC::Draw2(s32) {
     float one = 1.0f;
-    self->f1538 = 6;
-    self->f1548 = 2;
-    self->f154C = 0x10000;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f1554 = one;
-    self->f1558 = one;
-    if (self->p280 != 0) {
+    this->f1538 = 6;
+    this->f1548 = 2;
+    this->f154C = 0x10000;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f1554 = one;
+    this->f1558 = one;
+    if (this->p280 != 0) {
         vec4 v(287.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(277.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    Prim_7B4FC *p0 = &self->sF0;
+    func_0007BE90(this, this->f1548 | this->f154C);
+    Prim_7B4FC *p0 = &this->sF0;
     func_000550F4((s32)p0, 0xE, 2);
-    Prim_7B4FC *p1 = &self->s680;
+    Prim_7B4FC *p1 = &this->s680;
     func_000550F4((s32)p1, 0xE, 2);
-    self->sF0.v20 = vec4(338.0f, (self->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
-    vec4 v = self->sF0.v20 + self->v15B0;
+    this->sF0.v20 = vec4(338.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
+    vec4 v = this->sF0.v20 + this->v15B0;
     p0->flags4 |= 0x10000;
     p1->flags4 |= 0x10000;
-    self->s680.v20 = v;
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    this->s680.v20 = v;
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 
-extern "C" void func_0007BB34(Obj_7B4FC *self) {
+void Obj_7B4FC::Draw3(s32) {
     float one = 1.0f;
     float h = 0.5625f;
-    self->f1538 = 7;
-    self->f1548 = 2;
-    self->f1558 = h;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f154C = 0x10000;
-    self->f1554 = one;
-    if (self->p280 != 0) {
+    this->f1538 = 7;
+    this->f1548 = 2;
+    this->f1558 = h;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f154C = 0x10000;
+    this->f1554 = one;
+    if (this->p280 != 0) {
         vec4 v(302.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(297.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    if (self->pE0 == 0) {
+    func_0007BE90(this, this->f1548 | this->f154C);
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    if (this->pE0 == 0) {
         Prim_7B4FC *m = (Prim_7B4FC *)::operator new(0xC0);
-        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
-        self->pE0 = m;
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&this->render8));
+        this->pE0 = m;
     }
-    if (self->pE0 != 0) {
-        Prim_7B4FC *p = self->pE0;
+    if (this->pE0 != 0) {
+        Prim_7B4FC *p = this->pE0;
         p->bC = 0;
         p->flags4 |= 0x10000;
         p->v20 = vec4(one, one, one, one);
         p->v40 = vec4(one, one, one, one);
     }
-    self->sF0.bC = 0;
-    self->s680.bC = 0;
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    this->sF0.bC = 0;
+    this->s680.bC = 0;
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 #else
@@ -1173,32 +1183,32 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BB34);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0007BD44(Obj_7A5D0 *self) {
+void Obj_7A5D0::Draw3(s32) {
     float one = 1.0f;
-    self->f1548 = 2;
-    self->f154C = 0x20000;
-    self->f1538 = 9;
-    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
-    self->f1554 = one;
-    self->f1558 = one;
-    if (self->p280 != 0) {
+    this->f1548 = 2;
+    this->f154C = 0x20000;
+    this->f1538 = 9;
+    this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    this->f1554 = one;
+    this->f1558 = one;
+    if (this->p280 != 0) {
         vec4 v(322.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
-    if (self->p284 != 0) {
+    if (this->p284 != 0) {
         vec4 v(317.0f, 0.0f, 0.0f, one);
-        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    self->f153C = 0;
-    func_0003DE84((s32)self->s2C0, 0x19, 0);
-    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
-    self->bFC = 0;
-    self->b68C = 0;
-    self->b1CC = 0;
-    self->b75C = 0;
-    if (self->p288 != 0) {
-        self->p288->bC = 0;
+    func_0007BE90(this, this->f1548 | this->f154C);
+    this->f153C = 0;
+    func_0003DE84((s32)this->s2C0, 0x19, 0);
+    func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
+    this->bFC = 0;
+    this->b68C = 0;
+    this->b1CC = 0;
+    this->b75C = 0;
+    if (this->p288 != 0) {
+        this->p288->bC = 0;
     }
 }
 #else
@@ -1561,8 +1571,9 @@ struct XmItem_7BE90 {
     s32 f1544;
 };
 
-extern "C" void func_0007BE90(void *self_p, s32 mode) {
-    XmItem_7BE90 *self = (XmItem_7BE90 *)self_p;
+struct Appear_7BE90 { void Method(s32 mode); };
+void Appear_7BE90::Method(s32 mode) {
+    XmItem_7BE90 *self = (XmItem_7BE90 *)((void *)this);
     s32 hi = mode & 0xFFFF0000;
     s32 lo = mode & 0xFFFF;
     float x = self->pC90.f20.x;
@@ -1716,85 +1727,86 @@ struct XmItem_7C2D8 {
     u8 pad15C0[0x10];
     vec4 f15D0;             // +0x15D0
     vec4 f15E0;             // +0x15E0
+    s32 SetTex(const TexPtr_7C2D8 &tex, s32 idx);
 };
 
 #define SET_M_7C2D8(obj) do { (obj).SetTex(tex.get()); (obj).hasTex = (tex.get() != 0); } while (0)
 #define SET_P_7C2D8(ptr) do { if (ptr) { (ptr)->SetTex(tex.get()); (ptr)->hasTex = (tex.get() != 0); } } while (0)
 
-extern "C" s32 func_0007C2D8(XmItem_7C2D8 *self, const TexPtr_7C2D8 &tex, s32 idx) {
+s32 XmItem_7C2D8::SetTex(const TexPtr_7C2D8 &tex, s32 idx) {
     switch (idx) {
-        case 0:  SET_M_7C2D8(self->p020); break;
-        case 1:  SET_P_7C2D8(self->p0E0); break;
-        case 2:  SET_M_7C2D8(self->p0F0); break;
-        case 3:  SET_P_7C2D8(self->p1B0); break;
-        case 7:  SET_M_7C2D8(self->p8D0); break;
-        case 8:  SET_M_7C2D8(self->p1C0); break;
-        case 9:  SET_M_7C2D8(self->p750); break;
-        case 10: SET_M_7C2D8(self->pC90); break;
-        case 11: SET_M_7C2D8(self->p810); break;
-        case 12: SET_P_7C2D8(self->pD50); break;
-        case 13: SET_P_7C2D8(self->pD54); break;
-        case 14: SET_M_7C2D8(self->p2C0); break;
-        case 15: SET_M_7C2D8(self->p680); break;
-        case 16: SET_P_7C2D8(self->p740); break;
-        case 17: SET_P_7C2D8(self->pD58); break;
-        case 18: SET_P_7C2D8(self->pD5C); break;
-        case 19: SET_P_7C2D8(self->pD60); break;
-        case 20: SET_P_7C2D8(self->pD64); break;
-        case 21: SET_P_7C2D8(self->pD68); break;
-        case 22: SET_P_7C2D8(self->pD6C); break;
+        case 0:  SET_M_7C2D8(this->p020); break;
+        case 1:  SET_P_7C2D8(this->p0E0); break;
+        case 2:  SET_M_7C2D8(this->p0F0); break;
+        case 3:  SET_P_7C2D8(this->p1B0); break;
+        case 7:  SET_M_7C2D8(this->p8D0); break;
+        case 8:  SET_M_7C2D8(this->p1C0); break;
+        case 9:  SET_M_7C2D8(this->p750); break;
+        case 10: SET_M_7C2D8(this->pC90); break;
+        case 11: SET_M_7C2D8(this->p810); break;
+        case 12: SET_P_7C2D8(this->pD50); break;
+        case 13: SET_P_7C2D8(this->pD54); break;
+        case 14: SET_M_7C2D8(this->p2C0); break;
+        case 15: SET_M_7C2D8(this->p680); break;
+        case 16: SET_P_7C2D8(this->p740); break;
+        case 17: SET_P_7C2D8(this->pD58); break;
+        case 18: SET_P_7C2D8(this->pD5C); break;
+        case 19: SET_P_7C2D8(this->pD60); break;
+        case 20: SET_P_7C2D8(this->pD64); break;
+        case 21: SET_P_7C2D8(this->pD68); break;
+        case 22: SET_P_7C2D8(this->pD6C); break;
         default: return -1;
     }
 
     if ((bool)tex && idx != 8 && idx != 9 && idx != 10 && idx != 11 && idx != 13) {
-            self->v18_SetStyleVec(idx, 0x12, mkv_7C2D8((float)tex->w, (float)tex->h, 0.0f, k_7C2D8_1_0.v));
+            this->v18_SetStyleVec(idx, 0x12, mkv_7C2D8((float)tex->w, (float)tex->h, 0.0f, k_7C2D8_1_0.v));
     }
 
     s32 stE, st7, st3, st10;
     if ((bool)tex && idx == 0x0E) {
-            if (self->p020.tex != 0) {
-                ((void (*)(void *, s32, s32 *))func_0003DEDC)(&self->p2C0, 0x19, &stE);
+            if (this->p020.tex != 0) {
+                ((void (*)(void *, s32, s32 *))func_0003DEDC)(&this->p2C0, 0x19, &stE);
                 if (stE == 3) {
                     vec4 v;
-                    v = mkv_7C2D8((float)self->p020.tex->w, (float)self->p020.tex->h, 0.0f, k_7C2D8_1_0.v) + self->f15D0;
-                    self->v18_SetStyleVec(0x0E, 0x12, v);
+                    v = mkv_7C2D8((float)this->p020.tex->w, (float)this->p020.tex->h, 0.0f, k_7C2D8_1_0.v) + this->f15D0;
+                    this->v18_SetStyleVec(0x0E, 0x12, v);
                 }
                 return 0;
             }
     }
 
     if ((bool)tex && idx == 7) {
-            if (self->p020.tex != 0) {
-                ((void (*)(void *, s32, s32 *))func_0003DEDC)(&self->p8D0, 0x19, &st7);
+            if (this->p020.tex != 0) {
+                ((void (*)(void *, s32, s32 *))func_0003DEDC)(&this->p8D0, 0x19, &st7);
                 if (st7 == 3) {
                     vec4 v;
-                    v = mkv_7C2D8((float)self->p020.tex->w, (float)self->p020.tex->h, 0.0f, k_7C2D8_1_0.v) + self->f15E0;
-                    self->v18_SetStyleVec(7, 0x12, v);
+                    v = mkv_7C2D8((float)this->p020.tex->w, (float)this->p020.tex->h, 0.0f, k_7C2D8_1_0.v) + this->f15E0;
+                    this->v18_SetStyleVec(7, 0x12, v);
                 }
                 return 0;
             }
     }
 
     if ((bool)tex && idx == 1) {
-            if (self->f1538 != 4) {
-                if (self->f1538 != 7) {
-                self->v18_SetStyleVec(1, 0x12, mkv_7C2D8(k_7C2D8_30_0.v, k_7C2D8_24_0.v, 0.0f, k_7C2D8_1_0.v));
+            if (this->f1538 != 4) {
+                if (this->f1538 != 7) {
+                this->v18_SetStyleVec(1, 0x12, mkv_7C2D8(k_7C2D8_30_0.v, k_7C2D8_24_0.v, 0.0f, k_7C2D8_1_0.v));
                 return 0;
                 }
             }
     }
 
     if ((bool)tex && idx == 3) {
-            if (self->f1538 == 8) {
-                if (self->p1B0 != 0) {
-                    self->p1B0->v8_GetStyle(0x19, st3);
+            if (this->f1538 == 8) {
+                if (this->p1B0 != 0) {
+                    this->p1B0->v8_GetStyle(0x19, st3);
                     if (st3 == 3) {
-                        self->v18_SetStyleVec(3, 0x10, mkv_7C2D8(0.0f, 0.0f, 0.0f, k_7C2D8_1_0.v));
-                        self->v18_SetStyleVec(3, 0x12, mkv_7C2D8(k_7C2D8_56_0.v, k_7C2D8_56_0.v, 0.0f, k_7C2D8_1_0.v));
+                        this->v18_SetStyleVec(3, 0x10, mkv_7C2D8(0.0f, 0.0f, 0.0f, k_7C2D8_1_0.v));
+                        this->v18_SetStyleVec(3, 0x12, mkv_7C2D8(k_7C2D8_56_0.v, k_7C2D8_56_0.v, 0.0f, k_7C2D8_1_0.v));
                     } else {
-                        self->v18_SetStyleVec(3, 0x10, mkv_7C2D8(k_7C2D8_m20_0.v, 0.0f, 0.0f, k_7C2D8_1_0.v));
-                        if (self->pD50 != 0) {
-                            self->pD50->hasTex = false;
+                        this->v18_SetStyleVec(3, 0x10, mkv_7C2D8(k_7C2D8_m20_0.v, 0.0f, 0.0f, k_7C2D8_1_0.v));
+                        if (this->pD50 != 0) {
+                            this->pD50->hasTex = false;
                         }
                     }
                 }
@@ -1803,17 +1815,17 @@ extern "C" s32 func_0007C2D8(XmItem_7C2D8 *self, const TexPtr_7C2D8 &tex, s32 id
     }
 
     if ((bool)tex && idx == 0x10) {
-            if (self->f1538 == 8) {
-                if (self->p740 != 0) {
+            if (this->f1538 == 8) {
+                if (this->p740 != 0) {
                     st10 = 0;
-                    self->p740->v8_GetStyle(0x19, st10);
+                    this->p740->v8_GetStyle(0x19, st10);
                     if (st10 == 3) {
-                        self->v18_SetStyleVec(0x10, 0x10, mkv_7C2D8(0.0f, 0.0f, 0.0f, k_7C2D8_1_0.v) + self->f15B0);
-                        self->v18_SetStyleVec(0x10, 0x12, mkv_7C2D8(k_7C2D8_66_0.v, k_7C2D8_66_0.v, 0.0f, k_7C2D8_1_0.v));
+                        this->v18_SetStyleVec(0x10, 0x10, mkv_7C2D8(0.0f, 0.0f, 0.0f, k_7C2D8_1_0.v) + this->f15B0);
+                        this->v18_SetStyleVec(0x10, 0x12, mkv_7C2D8(k_7C2D8_66_0.v, k_7C2D8_66_0.v, 0.0f, k_7C2D8_1_0.v));
                     } else {
-                        self->v18_SetStyleVec(0x10, 0x10, mkv_7C2D8(k_7C2D8_m20_0.v, 0.0f, 0.0f, k_7C2D8_1_0.v) + self->f15B0);
-                        if (self->pD50 != 0) {
-                            self->pD50->hasTex = false;
+                        this->v18_SetStyleVec(0x10, 0x10, mkv_7C2D8(k_7C2D8_m20_0.v, 0.0f, 0.0f, k_7C2D8_1_0.v) + this->f15B0);
+                        if (this->pD50 != 0) {
+                            this->pD50->hasTex = false;
                         }
                     }
                 }
@@ -1912,6 +1924,7 @@ struct Prim_93498 {
 };
 
 struct Appear_93498 {
+    s32 Method();
     void **vtbl;
     paf::PhHandler *owner;
     u8 pad08[0x18];
@@ -1953,8 +1966,8 @@ struct Appear_93498 {
     s32 f154C;
 };
 
-extern "C" s32 func_00093498(s32 self_) {
-    Appear_93498 *self = (Appear_93498 *)self_;
+s32 Appear_93498::Method() {
+    Appear_93498 *self = (Appear_93498 *)((s32)this);
     ((s32 (*)(void *, s32))func_0000AC60)(&self->prim20.tex64, 0);
     self->prim20.f0C = 0;
     if (self->fE0 != 0) {
@@ -2058,24 +2071,25 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007CDB4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0007D294(u8 *self, s32 unused, s32 id) {
+struct Appear_7D294 { s32 Method(s32 unused, s32 id); };
+s32 Appear_7D294::Method(s32 unused, s32 id) {
     switch (id) {
     case 4:
-        if (*(s32 *) (self + 0x280) != 0) {
-            func_0004A5A4(*(s32 *) (self + 0x280));
-            *(u8 *) (*(s32 *) (self + 0x280) + 0xC) = 1;
+        if (*(s32 *) (((u8 *)this) + 0x280) != 0) {
+            func_0004A5A4(*(s32 *) (((u8 *)this) + 0x280));
+            *(u8 *) (*(s32 *) (((u8 *)this) + 0x280) + 0xC) = 1;
         }
         return 0;
     case 5:
-        if (*(s32 *) (self + 0x284) != 0) {
-            func_0004A5A4(*(s32 *) (self + 0x284));
-            *(u8 *) (*(s32 *) (self + 0x284) + 0xC) = 1;
+        if (*(s32 *) (((u8 *)this) + 0x284) != 0) {
+            func_0004A5A4(*(s32 *) (((u8 *)this) + 0x284));
+            *(u8 *) (*(s32 *) (((u8 *)this) + 0x284) + 0xC) = 1;
         }
         return 0;
     case 6:
-        if (*(s32 *) (self + 0x288) != 0) {
-            func_0004A5A4(*(s32 *) (self + 0x288));
-            *(u8 *) (*(s32 *) (self + 0x288) + 0xC) = 1;
+        if (*(s32 *) (((u8 *)this) + 0x288) != 0) {
+            func_0004A5A4(*(s32 *) (((u8 *)this) + 0x288));
+            *(u8 *) (*(s32 *) (((u8 *)this) + 0x288) + 0xC) = 1;
         }
         return 0;
     default:
@@ -2766,6 +2780,7 @@ struct XmItemV_7E638 {
     PrimV_7E638 *pD6C;
     u8 pD70[0x7E0];
     s32 f1550;
+    s32 SetStyle(s32 style, s32 val);
 };
 
 static inline vec4 mkv_7E638(float a, float b, float c, float d) {
@@ -2777,140 +2792,140 @@ static inline vec4 mkv_7E638(float a, float b, float c, float d) {
     return v;
 }
 
-extern "C" s32 func_0007E638(XmItemV_7E638 *self, s32 style, s32 val) {
+s32 XmItemV_7E638::SetStyle(s32 style, s32 val) {
     switch (style) {
     case 0x2F:
         switch (val) {
         case 0:
-            ((void (*)(void *, s32))func_0007A5D0)(self, val);
+            ((Obj_7A5D0 *)this)->Draw1(val);
             return 0;
         case 1:
-            ((void (*)(void *, s32))func_0007A714)(self, val);
+            ((Obj_7A5D0 *)this)->Draw2(val);
             return 0;
         case 2:
-            ((void (*)(void *, s32))func_0007A86C)(self, val);
+            ((Obj_7A86C *)this)->Draw1(val);
             return 0;
         case 3:
-            ((void (*)(void *, s32))func_0007AACC)(self, val);
+            ((Obj_7A86C *)this)->Draw2(val);
             return 0;
         case 4:
-            ((void (*)(void *, s32))func_0007B040)(self, val);
+            ((Appear_7B040 *)this)->Method(val);
             return 0;
         case 5:
-            ((void (*)(void *, s32))func_0007B4FC)(self, val);
+            ((Obj_7B4FC *)this)->Draw1(val);
             return 0;
         case 6:
-            ((void (*)(void *, s32))func_0007B818)(self, val);
+            ((Obj_7B4FC *)this)->Draw2(val);
             return 0;
         case 7:
-            ((void (*)(void *, s32))func_0007BB34)(self, val);
+            ((Obj_7B4FC *)this)->Draw3(val);
             return 0;
         case 8:
-            ((void (*)(void *, s32))func_0007AD9C)(self, val);
+            ((Obj_7A86C *)this)->Draw3(val);
             return 0;
         case 9:
-            ((void (*)(void *, s32))func_0007BD44)(self, val);
+            ((Obj_7A5D0 *)this)->Draw3(val);
             return 0;
         case 10:
-            ((void (*)(void *, s32))func_0007B728)(self, val);
+            ((void (*)(void *, s32))func_0007B728)(this, val);
             return 0;
         default:
             return -1;
         }
     case 0x30:
-        func_0007BE90(self, val);
+        func_0007BE90(this, val);
         return 0;
     case 0x31:
-        self->f1550 = val;
+        this->f1550 = val;
         switch (val) {
         case 1:
-            if (self->pD58) {
-                self->pD58->SetStyleI(0xE, 0);
-                self->pD58->SetStyleV(0x10, mkv_7E638(0.0f, 0.0f, 0.0f, D_000DA2F4));
+            if (this->pD58) {
+                this->pD58->SetStyleI(0xE, 0);
+                this->pD58->SetStyleV(0x10, mkv_7E638(0.0f, 0.0f, 0.0f, D_000DA2F4));
             }
-            if (self->pD64) {
-                self->pD64->SetStyleI(0xE, 0);
-                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
+            if (this->pD64) {
+                this->pD64->SetStyleI(0xE, 0);
+                this->pD64->SetStyleV(0x10, this->pD58->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
             }
-            if (self->pD5C) {
-                func_0000AC60((s32)&self->pD5C->f64, 0);
-                self->pD5C->f0C = 0;
+            if (this->pD5C) {
+                func_0000AC60((s32)&this->pD5C->f64, 0);
+                this->pD5C->f0C = 0;
             }
-            if (self->pD60) {
-                func_0000AC60((s32)&self->pD60->f64, 0);
-                self->pD60->f0C = 0;
+            if (this->pD60) {
+                func_0000AC60((s32)&this->pD60->f64, 0);
+                this->pD60->f0C = 0;
             }
-            if (self->pD68) {
-                func_0000AC60((s32)&self->pD68->f64, 0);
-                self->pD68->f0C = 0;
+            if (this->pD68) {
+                func_0000AC60((s32)&this->pD68->f64, 0);
+                this->pD68->f0C = 0;
             }
-            if (self->pD6C) {
-                func_0000AC60((s32)&self->pD6C->f64, 0);
-                self->pD6C->f0C = 0;
+            if (this->pD6C) {
+                func_0000AC60((s32)&this->pD6C->f64, 0);
+                this->pD6C->f0C = 0;
             }
             break;
         case 2:
-            if (self->pD58) {
-                self->pD58->SetStyleI(0xE, 0);
-                self->pD58->SetStyleV(0x10, self->f40 + mkv_7E638(D_000DA300, 0.0f, 0.0f, D_000DA2F4));
+            if (this->pD58) {
+                this->pD58->SetStyleI(0xE, 0);
+                this->pD58->SetStyleV(0x10, this->f40 + mkv_7E638(D_000DA300, 0.0f, 0.0f, D_000DA2F4));
             }
-            if (self->pD64) {
-                self->pD64->SetStyleI(0xE, 0);
-                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
+            if (this->pD64) {
+                this->pD64->SetStyleI(0xE, 0);
+                this->pD64->SetStyleV(0x10, this->pD58->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
             }
-            if (self->pD5C) {
-                self->pD5C->SetStyleI(0xE, 0);
-                self->pD5C->SetStyleV(0x10, self->f40 + mkv_7E638(D_000DA304, 0.0f, 0.0f, D_000DA2F4));
+            if (this->pD5C) {
+                this->pD5C->SetStyleI(0xE, 0);
+                this->pD5C->SetStyleV(0x10, this->f40 + mkv_7E638(D_000DA304, 0.0f, 0.0f, D_000DA2F4));
             }
-            if (self->pD68) {
-                self->pD68->SetStyleI(0xE, 0);
-                self->pD68->SetStyleV(0x10, self->pD5C->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
+            if (this->pD68) {
+                this->pD68->SetStyleI(0xE, 0);
+                this->pD68->SetStyleV(0x10, this->pD5C->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
             }
-            if (self->pD60) {
-                func_0000AC60((s32)&self->pD60->f64, 0);
-                self->pD60->f0C = 0;
+            if (this->pD60) {
+                func_0000AC60((s32)&this->pD60->f64, 0);
+                this->pD60->f0C = 0;
             }
-            if (self->pD6C) {
-                func_0000AC60((s32)&self->pD6C->f64, 0);
-                self->pD6C->f0C = 0;
+            if (this->pD6C) {
+                func_0000AC60((s32)&this->pD6C->f64, 0);
+                this->pD6C->f0C = 0;
             }
             break;
         case 3:
-            if (self->pD58) {
-                self->pD58->SetStyleI(0xE, 0);
-                self->pD58->SetStyleV(0x10, self->f40 + mkv_7E638(D_000DA308, 0.0f, 0.0f, D_000DA2F4));
+            if (this->pD58) {
+                this->pD58->SetStyleI(0xE, 0);
+                this->pD58->SetStyleV(0x10, this->f40 + mkv_7E638(D_000DA308, 0.0f, 0.0f, D_000DA2F4));
             }
-            if (self->pD64) {
-                self->pD64->SetStyleI(0xE, 0);
-                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
+            if (this->pD64) {
+                this->pD64->SetStyleI(0xE, 0);
+                this->pD64->SetStyleV(0x10, this->pD58->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
             }
-            if (self->pD5C) {
-                self->pD5C->SetStyleI(0xE, 0);
-                self->pD5C->SetStyleV(0x10, self->f40 + mkv_7E638(0.0f, 0.0f, 0.0f, D_000DA2F4));
+            if (this->pD5C) {
+                this->pD5C->SetStyleI(0xE, 0);
+                this->pD5C->SetStyleV(0x10, this->f40 + mkv_7E638(0.0f, 0.0f, 0.0f, D_000DA2F4));
             }
-            if (self->pD68) {
-                self->pD68->SetStyleI(0xE, 0);
-                self->pD68->SetStyleV(0x10, self->pD5C->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
+            if (this->pD68) {
+                this->pD68->SetStyleI(0xE, 0);
+                this->pD68->SetStyleV(0x10, this->pD5C->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
             }
-            if (self->pD60) {
-                self->pD60->SetStyleI(0xE, 0);
-                self->pD60->SetStyleV(0x10, self->f40 + mkv_7E638(D_000DA30C, 0.0f, 0.0f, D_000DA2F4));
+            if (this->pD60) {
+                this->pD60->SetStyleI(0xE, 0);
+                this->pD60->SetStyleV(0x10, this->f40 + mkv_7E638(D_000DA30C, 0.0f, 0.0f, D_000DA2F4));
             }
-            if (self->pD6C) {
-                self->pD6C->SetStyleI(0xE, 0);
-                self->pD6C->SetStyleV(0x10, self->pD60->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
+            if (this->pD6C) {
+                this->pD6C->SetStyleI(0xE, 0);
+                this->pD6C->SetStyleV(0x10, this->pD60->f20 + mkv_7E638(D_000DA2F8, D_000DA2FC, 0.0f, D_000DA2F4));
             }
             break;
         default:
-            self->f1550 = 0;
+            this->f1550 = 0;
             break;
         }
         break;
     case 0x39:
-        ((paf::PhSRender *)self->sr28C)->SetStyle(6, val);
+        ((paf::PhSRender *)this->sr28C)->SetStyle(6, val);
         return 0;
     }
-    return self->SetStyleI(style, val);
+    return this->SetStyleI(style, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007E638);
@@ -2933,6 +2948,7 @@ struct Obj_7EEE4 {
     u8 flag1530;
     u8 pad1531[3];
     s32 flag1534;
+    s32 SetAnim(s32 id, float delay, float duration, s32 curve, const vec4 &val);
 };
 
 extern "C" const float D_00107444;
@@ -2975,42 +2991,42 @@ void func_00099E84(Obj_99C88 *, Ev_99C88 *);
 #define DO_ANIM_7EEE4(CASE_ID, TID, KTID, CB) \
     case CASE_ID: \
         if (delay == 0.0f && duration == 0.0f) { \
-            self->widget->KillTimerCB(KTID); \
+            this->widget->KillTimerCB(KTID); \
             paf::PhTimer t; \
             func_000515D4(&t, 0, 0.0f, 0.0f); \
             func_00051894((Timer_51894 *)&t, D_000DA310); \
-            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unkD70); \
+            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(this->widget, &t, 0, this->unkD70); \
         } else { \
-            scePaf_DDA68BE8(self->widget, TID, delay, duration, curve, (void *)CB, self->unkD70); \
+            scePaf_DDA68BE8(this->widget, TID, delay, duration, curve, (void *)CB, this->unkD70); \
         } \
         return 0;
 
-extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duration, s32 curve, const vec4 &val) {
-    if (((s32 (*)(Obj_7EEE4 *, s32, void *))self->vt[0x90 / 4])(self, id, self->unkD70) == -1) {
+s32 Obj_7EEE4::SetAnim(s32 id, float delay, float duration, s32 curve, const vec4 &val) {
+    if (((s32 (*)(Obj_7EEE4 *, s32, void *))this->vt[0x90 / 4])(this, id, this->unkD70) == -1) {
         return -1;
     }
     switch (id) {
     case 0x100000A:
-        self->flag1534 = 1;
-        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00081944, self->unkD70);
+        this->flag1534 = 1;
+        scePaf_DDA68BE8(this->widget, 0x1000009, delay, duration, curve, (void *)func_00081944, this->unkD70);
         return 0;
     case 0x100000B:
-        self->flag1534 = 0;
-        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00081FCC, self->unkD70);
+        this->flag1534 = 0;
+        scePaf_DDA68BE8(this->widget, 0x1000009, delay, duration, curve, (void *)func_00081FCC, this->unkD70);
         return 0;
     DO_ANIM_7EEE4(0x100000C, 0x100000C, 0x100000C, func_00083510)
     case 0x100000E:
-        scePaf_DDA68BE8(self->widget, 0x100000D, D_00107444, duration, 0x400, (void *)func_00082654, self->unkD70);
+        scePaf_DDA68BE8(this->widget, 0x100000D, D_00107444, duration, 0x400, (void *)func_00082654, this->unkD70);
         return 0;
     case 0x100000F:
         if (delay == 0.0f && duration == 0.0f) {
-            self->widget->KillTimerCB(0x100000D);
+            this->widget->KillTimerCB(0x100000D);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
             func_00051894((Timer_51894 *)&t, D_000DA310);
-            ((void (*)(void *, paf::PhTimer *, s32, void *))func_000826B8)(self->widget, &t, 0, self->unkD70);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_000826B8)(this->widget, &t, 0, this->unkD70);
         } else {
-            scePaf_DDA68BE8(self->widget, 0x100000D, delay, duration, 0, (void *)func_000826B8, self->unkD70);
+            scePaf_DDA68BE8(this->widget, 0x100000D, delay, duration, 0, (void *)func_000826B8, this->unkD70);
         }
         return 0;
     DO_ANIM_7EEE4(0x1000010, 0x1000010, 0x1000010, func_00082DD8)
@@ -3019,49 +3035,49 @@ extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duratio
     DO_ANIM_7EEE4(0x1000014, 0x1000013, 0x1000013, func_00083560)
     DO_ANIM_7EEE4(0x1000015, 0x1000013, 0x1000013, func_00083754)
     case 0x1000016:
-        self->flag1530 = 1;
+        this->flag1530 = 1;
         if (delay == 0.0f && duration == 0.0f) {
-            self->widget->KillTimerCB(0x1000016);
+            this->widget->KillTimerCB(0x1000016);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
             func_00051894((Timer_51894 *)&t, D_000DA310);
-            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082E78)(self->widget, &t, 0, self->unkD70);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082E78)(this->widget, &t, 0, this->unkD70);
         } else {
-            scePaf_DDA68BE8(self->widget, 0x1000016, delay, duration, curve, (void *)func_00082E78, self->unkD70);
+            scePaf_DDA68BE8(this->widget, 0x1000016, delay, duration, curve, (void *)func_00082E78, this->unkD70);
         }
         return 0;
     DO_ANIM_7EEE4(0x1000017, 0x1000017, 0x1000017, func_0008304C)
     DO_ANIM_7EEE4(0x1000018, 0x1000018, 0x1000018, func_0008275C)
     case 0x100001A:
         if (delay == 0.0f && duration == 0.0f) {
-            self->widget->KillTimerCB(0x1000019);
+            this->widget->KillTimerCB(0x1000019);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
             func_00051894((Timer_51894 *)&t, D_000DA310);
-            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082A28)(self->widget, &t, 0, self->unkD70);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082A28)(this->widget, &t, 0, this->unkD70);
         } else {
-            scePaf_DDA68BE8(self->widget, 0x1000019, delay, duration, curve | 0x100, (void *)func_00082A28, self->unkD70);
+            scePaf_DDA68BE8(this->widget, 0x1000019, delay, duration, curve | 0x100, (void *)func_00082A28, this->unkD70);
         }
         return 0;
     case 0x100001B:
         if (delay == 0.0f && duration == 0.0f) {
-            self->widget->KillTimerCB(0x1000019);
+            this->widget->KillTimerCB(0x1000019);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
             func_00051894((Timer_51894 *)&t, D_000DA310);
-            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082BE8)(self->widget, &t, 0, self->unkD70);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082BE8)(this->widget, &t, 0, this->unkD70);
         } else {
-            self->widget->SetTimeout(0x1000019, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00082BE8, self->unkD70);
+            this->widget->SetTimeout(0x1000019, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00082BE8, this->unkD70);
         }
         return 0;
     DO_ANIM_7EEE4(0x100001D, 0x100001C, 0x100001C, func_00081810)
     case 0x100001E:
         if (delay == 0.0f) {
-            self->widget->KillTimerCB(0x100001C);
-            ((void (*)(void *, s32, float))func_00081414)(self, 4, val.x);
-            ((void (*)(void *, s32, float))func_00081414)(self, 5, val.y);
+            this->widget->KillTimerCB(0x100001C);
+            ((void (*)(void *, s32, float))func_00081414)(this, 4, val.x);
+            ((void (*)(void *, s32, float))func_00081414)(this, 5, val.y);
         } else {
-            self->widget->SetInterval(0x100001C, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000815B0, self->unkD70);
+            this->widget->SetInterval(0x100001C, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000815B0, this->unkD70);
         }
         return 0;
     DO_ANIM_7EEE4(0x100001F, 0x100001F, 0x100001F, func_00083948)
@@ -3147,8 +3163,9 @@ struct Obj_814CC {
     Sub_814CC *unk288;
 };
 
-extern "C" void func_000814CC(void *self_v, int which) {
-    Obj_814CC *self = (Obj_814CC *) self_v;
+struct Appear_814CC { void Method(int which); };
+void Appear_814CC::Method(int which) {
+    Obj_814CC *self = (Obj_814CC *) ((void *)this);
     switch (which) {
     case 4:
         if (self->unk280 != 0) {
@@ -3193,6 +3210,7 @@ struct W_815B0 {
 struct Self_815B0 : public paf::PhHandler {
     u8 pad[0x1E8 - sizeof(paf::PhHandler)];
     W_815B0 *w1E8;
+    void OnTimer(s32, s32, State_815B0 *st);
 };
 
 struct State_815B0 {
@@ -3209,8 +3227,8 @@ struct State_815B0 {
 
 extern const float D_000DA344;
 
-extern "C" void func_000815B0(Self_815B0 *self, s32, s32, State_815B0 *st) {
-    W_815B0 *w = self->w1E8;
+void Self_815B0::OnTimer(s32, s32, State_815B0 *st) {
+    W_815B0 *w = this->w1E8;
     s32 n1 = w->f280;
     s32 n2 = w->f284;
     if (st->f7B8 != 0.0f) {
@@ -3218,7 +3236,7 @@ extern "C" void func_000815B0(Self_815B0 *self, s32, s32, State_815B0 *st) {
         st->f7B0 += D_000DA344;
     }
     if (st->f7BC != 0.0f) {
-        ((void (*)(W_815B0 *, s32, float))func_00081414)(self->w1E8, 5, st->f7B4);
+        ((void (*)(W_815B0 *, s32, float))func_00081414)(this->w1E8, 5, st->f7B4);
         st->f7B4 += D_000DA344;
     }
     if (n1 != 0 && n2 != 0) {
@@ -3239,7 +3257,7 @@ extern "C" void func_000815B0(Self_815B0 *self, s32, s32, State_815B0 *st) {
         }
     }
     if (st->f7A8 == 0.0f && st->f7AC == 0.0f) {
-        self->KillTimerCB(0x0100001C);
+        this->KillTimerCB(0x0100001C);
     }
 }
 #else
@@ -4049,80 +4067,81 @@ struct Appear_9A080 {
     vec4 f1580;
     vec4 f1590;
     vec4 f15A0;
+    void Update();
 };
 
-extern "C" void func_0009A080(Appear_9A080 *self) {
-    Widget_9A080 *w = self->widget;
+void Appear_9A080::Update() {
+    Widget_9A080 *w = this->widget;
     if (w == 0) {
         return;
     }
     vec4 col = *(vec4 *)((char *)w + 0x210);
     col.w *= *(float *)((char *)w + 0x208);
-    func_0008A5F8(col, self->f1534 == 1 ? self->f1560 : self->f1570);
-    ((void (*)(void *, paf::PhWidget *, const vec4 *))func_0003E294)(self->f2C0, self->widget, &col);
-    if (__builtin_expect(self->f740 != 0, 0)) {
-        self->f740->v08(self->widget, col);
+    func_0008A5F8(col, this->f1534 == 1 ? this->f1560 : this->f1570);
+    ((void (*)(void *, paf::PhWidget *, const vec4 *))func_0003E294)(this->f2C0, this->widget, &col);
+    if (__builtin_expect(this->f740 != 0, 0)) {
+        this->f740->v08(this->widget, col);
     }
-    ((void (*)(void *, paf::PhWidget *, const vec4 *))func_0003E294)(self->f8D0, self->widget, &col);
-    if (__builtin_expect(self->fD50 != 0, 0)) {
-        self->fD50->v08(self->widget, col);
+    ((void (*)(void *, paf::PhWidget *, const vec4 *))func_0003E294)(this->f8D0, this->widget, &col);
+    if (__builtin_expect(this->fD50 != 0, 0)) {
+        this->fD50->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fE0 != 0, 0)) {
-        self->fE0->v08(self->widget, col);
+    if (__builtin_expect(this->fE0 != 0, 0)) {
+        this->fE0->v08(this->widget, col);
     }
-    ((paf::PhSPrim *)self->f20)->Render(self->widget, col);
-    if (__builtin_expect(self->f1B0 != 0, 0)) {
-        self->f1B0->v08(self->widget, col);
+    ((paf::PhSPrim *)this->f20)->Render(this->widget, col);
+    if (__builtin_expect(this->f1B0 != 0, 0)) {
+        this->f1B0->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fD64 != 0, 0)) {
-        self->fD64->v08(self->widget, col);
+    if (__builtin_expect(this->fD64 != 0, 0)) {
+        this->fD64->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fD68 != 0, 0)) {
-        self->fD68->v08(self->widget, col);
+    if (__builtin_expect(this->fD68 != 0, 0)) {
+        this->fD68->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fD6C != 0, 0)) {
-        self->fD6C->v08(self->widget, col);
+    if (__builtin_expect(this->fD6C != 0, 0)) {
+        this->fD6C->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fD58 != 0, 0)) {
-        self->fD58->v08(self->widget, col);
+    if (__builtin_expect(this->fD58 != 0, 0)) {
+        this->fD58->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fD5C != 0, 0)) {
-        self->fD5C->v08(self->widget, col);
+    if (__builtin_expect(this->fD5C != 0, 0)) {
+        this->fD5C->v08(this->widget, col);
     }
-    if (__builtin_expect(self->fD60 != 0, 0)) {
-        self->fD60->v08(self->widget, col);
+    if (__builtin_expect(this->fD60 != 0, 0)) {
+        this->fD60->v08(this->widget, col);
     }
-    ((paf::PhSPrim *)self->f750)->Render(self->widget, col);
-    ((paf::PhSPrim *)self->f1C0)->Render(self->widget, col);
-    func_0008A5F8(col, self->f15A0);
-    func_0008A5F8(col, self->f1534 == 1 ? self->f1580 : self->f1590);
-    ((paf::PhSPrim *)self->f680)->Render(self->widget, col);
-    ((paf::PhSPrim *)self->f810)->Render(self->widget, col);
-    ((paf::PhSPrim *)self->fF0)->Render(self->widget, col);
-    if (__builtin_expect(self->f280 != 0, 0)) {
-        self->f280->v08(self->widget, col);
+    ((paf::PhSPrim *)this->f750)->Render(this->widget, col);
+    ((paf::PhSPrim *)this->f1C0)->Render(this->widget, col);
+    func_0008A5F8(col, this->f15A0);
+    func_0008A5F8(col, this->f1534 == 1 ? this->f1580 : this->f1590);
+    ((paf::PhSPrim *)this->f680)->Render(this->widget, col);
+    ((paf::PhSPrim *)this->f810)->Render(this->widget, col);
+    ((paf::PhSPrim *)this->fF0)->Render(this->widget, col);
+    if (__builtin_expect(this->f280 != 0, 0)) {
+        this->f280->v08(this->widget, col);
     }
-    if (__builtin_expect(self->f284 != 0, 0)) {
-        self->f284->v08(self->widget, col);
+    if (__builtin_expect(this->f284 != 0, 0)) {
+        this->f284->v08(this->widget, col);
     }
-    if (__builtin_expect(self->f288 != 0, 0)) {
-        self->f288->v08(self->widget, col);
-        if (self->widget->f33C != 0) {
+    if (__builtin_expect(this->f288 != 0, 0)) {
+        this->f288->v08(this->widget, col);
+        if (this->widget->f33C != 0) {
             vec4 v10, v20, v30;
-            ((s32 (*)(void *, s32, vec4 *))func_00049EAC)(self->f288, 0x25, &v10);
-            SubWidget_9A080 *sub = self->widget->f33C;
-            func_000A4B28(&v30, &v10, &self->f15A0);
-            func_000A4B28(&v20, &v30, self->f1534 == 1 ? &self->f1580 : &self->f1590);
+            ((s32 (*)(void *, s32, vec4 *))func_00049EAC)(this->f288, 0x25, &v10);
+            SubWidget_9A080 *sub = this->widget->f33C;
+            func_000A4B28(&v30, &v10, &this->f15A0);
+            func_000A4B28(&v20, &v30, this->f1534 == 1 ? &this->f1580 : &this->f1590);
             sub->v50(v20);
             sub->KillTimerCB(0x1000002);
-            sub = self->widget->f33C;
-            sub->v54(1, self->f288->f10);
+            sub = this->widget->f33C;
+            sub->v54(1, this->f288->f10);
             sub->KillTimerCB(0x1000003);
         }
     }
-    ((paf::PhSPrim *)self->fC90)->Render(self->widget, col);
-    if (__builtin_expect(self->fD54 != 0, 0)) {
-        self->fD54->v08(self->widget, col);
+    ((paf::PhSPrim *)this->fC90)->Render(this->widget, col);
+    if (__builtin_expect(this->fD54 != 0, 0)) {
+        this->fD54->v08(this->widget, col);
     }
 }
 #else
@@ -4667,48 +4686,49 @@ struct Appear_85AD4 {
     vec4 v620;
     u8 pad630[0x30];
     vec4 v660;
+    s32 SetPartStyle(s32 part, s32 prop, const vec4 &val);
 };
 
-extern "C" s32 func_00085AD4(Appear_85AD4 *self, s32 part, s32 prop, const vec4 &val) {
+s32 Appear_85AD4::SetPartStyle(s32 part, s32 prop, const vec4 &val) {
     switch (part) {
     case 0x19:
         if (prop == 0x12) {
             float f = D_000DAA38;
-            self->v420 = val * f;
-            self->v560 = (val * D_000DAA3C) * f;
+            this->v420 = val * f;
+            this->v560 = (val * D_000DAA3C) * f;
         }
-        ((paf::PhSPrim *)self->prim20)->SetStyle(prop, val);
+        ((paf::PhSPrim *)this->prim20)->SetStyle(prop, val);
         return 0;
     case 0x1A:
         if (prop == 0x12) {
-            self->v520 = val;
+            this->v520 = val;
             float f = D_000DAA3C;
-            self->v660 = val * f;
+            this->v660 = val * f;
         }
-        if (self->fE0 != 0) {
-            ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->fE0, prop, &val);
+        if (this->fE0 != 0) {
+            ((void (*)(void *, s32, const vec4 *))func_0004A290)(this->fE0, prop, &val);
         }
         return 0;
     case 0x1E:
         if (prop == 0x12) {
             float f = D_000DAA38;
-            self->v4A0 = val * f;
-            self->v5E0 = (val * D_000DAA3C) * f;
-            self->v4E0 = val * f;
+            this->v4A0 = val * f;
+            this->v5E0 = (val * D_000DAA3C) * f;
+            this->v4E0 = val * f;
         }
-        ((paf::PhSPrim *)self->prim1D0)->SetStyle(prop, val);
+        ((paf::PhSPrim *)this->prim1D0)->SetStyle(prop, val);
         return 0;
     case 0x1F:
         if (prop == 0x12) {
             float f = D_000DAA38;
-            self->v4E0 = (val * f) * f;
-            self->v620 = val * f;
-            self->v5E0 = val * f;
+            this->v4E0 = (val * f) * f;
+            this->v620 = val * f;
+            this->v5E0 = val * f;
         }
-        ((paf::PhSPrim *)self->prim290)->SetStyle(prop, val);
+        ((paf::PhSPrim *)this->prim290)->SetStyle(prop, val);
         return 0;
     default:
-        return ((s32 (*)(Appear_85AD4 *, s32, s32, const vec4 &))self->vtbl[0x28 / 4])(self, part, prop, val);
+        return ((s32 (*)(Appear_85AD4 *, s32, s32, const vec4 &))this->vtbl[0x28 / 4])(this, part, prop, val);
     }
 }
 #else
@@ -4822,6 +4842,7 @@ struct Text_860B4 {
     float f10;
 };
 
+struct Out_860B4;
 struct Obj_860B4 {
     u8 p0[0x30];
     float f030;
@@ -4854,6 +4875,7 @@ struct Obj_860B4 {
     vec4 vB80;
     u8 pB90[0x10];
     vec4 vBA0;
+    s32 Query(s32 cmd, Out_860B4 *out, const vec4 &arg);
 };
 
 struct Out_860B4 {
@@ -4876,92 +4898,92 @@ static inline void set4_860B4(vec4 &v, float a) {
     v.w = a;
 }
 
-extern "C" s32 func_000860B4(Obj_860B4 *self, s32 cmd, Out_860B4 *out, const vec4 &arg) {
+s32 Obj_860B4::Query(s32 cmd, Out_860B4 *out, const vec4 &arg) {
     switch (cmd) {
     case 0x0100000A:
-        out->v[0x00] = self->v050;
-        if (!self->p084) {
+        out->v[0x00] = this->v050;
+        if (!this->p084) {
             out->v[0x01] = mkv_860B4(D_000DAA40, D_000DAA40, 0.0f, D_000DAA44) * D_000DAA44;
         } else {
-            out->v[0x01] = mkv_860B4((float)self->p084->w, (float)self->p084->h, 0.0f, D_000DAA44) * D_000DAA44;
+            out->v[0x01] = mkv_860B4((float)this->p084->w, (float)this->p084->h, 0.0f, D_000DAA44) * D_000DAA44;
         }
-        out->v[0x02] = self->v040;
+        out->v[0x02] = this->v040;
         out->v[0x03] = mkv_860B4(0.0f, D_00107B48, D_000DAA44, D_000DAA44);
-        out->v[0x04] = self->v060;
+        out->v[0x04] = this->v060;
         out->v[0x05] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44);
-        out->v[0x08] = self->v200;
+        out->v[0x08] = this->v200;
         out->v[0x09] = mkv_860B4(D_000DAA48, D_000DAA48, 0.0f, D_000DAA44) * D_000DAA44;
-        out->v[0x06] = self->v1F0;
+        out->v[0x06] = this->v1F0;
         out->v[0x07] = mkv_860B4(0.0f, D_00107B48, D_000DAA44, D_000DAA44) + mkv_860B4(D_000DAA4C, D_000DAA50, 0.0f, D_000DAA44);
-        out->v[0x0C] = self->v2C0;
+        out->v[0x0C] = this->v2C0;
         out->v[0x0D] = mkv_860B4(D_000DAA48, D_000DAA48, 0.0f, D_000DAA44) * D_000DAA44;
-        out->v[0x0A] = self->v210;
+        out->v[0x0A] = this->v210;
         out->v[0x0B] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44) * mkv_860B4(D_000DAA54, D_000DAA54, D_000DAA54, D_000DAA44);
-        out->v[0x0E] = self->v2D0;
+        out->v[0x0E] = this->v2D0;
         out->v[0x0F] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, 0.0f) * mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44);
-        if (self->p0E0) {
-            ((s32 (*)(void *, s32, void *))func_00049EAC)(self->p0E0, 0x25, &out->v[0x12]);
-            out->v[0x13] = self->vBA0;
+        if (this->p0E0) {
+            ((s32 (*)(void *, s32, void *))func_00049EAC)(this->p0E0, 0x25, &out->v[0x12]);
+            out->v[0x13] = this->vBA0;
             out->v[0x13].w = D_000DAA44;
         }
         break;
     case 0x0100000B:
-        out->v[0x14] = self->v050;
-        if (!self->p084) {
+        out->v[0x14] = this->v050;
+        if (!this->p084) {
             out->v[0x15] = mkv_860B4(D_000DAA5C, D_000DAA5C, 0.0f, D_000DAA44) * D_000DAA44;
         } else {
-            out->v[0x15] = mkv_860B4((float)self->p084->w * D_000DAA60, (float)self->p084->h * D_000DAA60, 0.0f, D_000DAA44) * D_000DAA44;
+            out->v[0x15] = mkv_860B4((float)this->p084->w * D_000DAA60, (float)this->p084->h * D_000DAA60, 0.0f, D_000DAA44) * D_000DAA44;
         }
-        out->v[0x16] = self->v040;
+        out->v[0x16] = this->v040;
         out->v[0x17] = mkv_860B4(0.0f, D_00107B64, D_000DAA44, D_000DAA44);
-        out->v[0x18] = self->v060;
+        out->v[0x18] = this->v060;
         out->v[0x19] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_00107B68);
-        out->v[0x1C] = self->v200;
+        out->v[0x1C] = this->v200;
         out->v[0x1D] = mkv_860B4(D_000DAA64, D_000DAA64, 0.0f, D_000DAA44);
-        out->v[0x1A] = self->v1F0;
+        out->v[0x1A] = this->v1F0;
         out->v[0x1B] = mkv_860B4(0.0f, D_00107B64, D_000DAA44, D_000DAA44) + mkv_860B4(D_000DAA68, D_000DAA6C, 0.0f, D_000DAA44);
-        out->v[0x20] = self->v2C0;
+        out->v[0x20] = this->v2C0;
         out->v[0x21] = mkv_860B4(D_000DAA64, D_000DAA64, 0.0f, D_000DAA44) * D_000DAA60;
-        out->v[0x1E] = self->v210;
+        out->v[0x1E] = this->v210;
         out->v[0x1F] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, 0.0f) * mkv_860B4(D_000DAA54, D_000DAA54, D_000DAA54, D_000DAA44);
-        out->v[0x22] = self->v2D0;
+        out->v[0x22] = this->v2D0;
         out->v[0x23] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44) * mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44);
-        if (self->p0E0) {
-            ((s32 (*)(void *, s32, void *))func_00049EAC)(self->p0E0, 0x25, &out->v[0x26]);
-            out->v[0x27] = self->vBA0;
+        if (this->p0E0) {
+            ((s32 (*)(void *, s32, void *))func_00049EAC)(this->p0E0, 0x25, &out->v[0x26]);
+            out->v[0x27] = this->vBA0;
             out->v[0x27].w = 0.0f;
         }
         break;
     case 0x0100000C:
-        set4_860B4(out->v[0x28], self->f100);
+        set4_860B4(out->v[0x28], this->f100);
         out->v[0x29] = arg;
         break;
     case 0x0100000D:
-        out->v[0x2A] = self->v110;
+        out->v[0x2A] = this->v110;
         out->v[0x2B] = arg;
         break;
     case 0x0100000E:
-        out->v[0x34] = self->vB80;
+        out->v[0x34] = this->vB80;
         out->v[0x35] = arg;
         break;
     case 0x0100000F:
-        set4_860B4(out->v[0x2C], self->f030);
+        set4_860B4(out->v[0x2C], this->f030);
         out->v[0x2D] = arg;
-        if (self->p0E0) {
-            set4_860B4(out->v[0x32], self->p0E0->f10);
+        if (this->p0E0) {
+            set4_860B4(out->v[0x32], this->p0E0->f10);
             out->v[0x33] = arg;
         }
-        set4_860B4(out->v[0x2E], self->f1E0);
+        set4_860B4(out->v[0x2E], this->f1E0);
         out->v[0x2F] = arg;
-        set4_860B4(out->v[0x30], self->f2A0);
+        set4_860B4(out->v[0x30], this->f2A0);
         out->v[0x31] = arg;
         break;
     case 0x01000010:
-        out->v[0x36] = self->vB60;
+        out->v[0x36] = this->vB60;
         out->v[0x37] = arg;
         break;
     case 0x01000011:
-        out->v[0x38] = self->vB70;
+        out->v[0x38] = this->vB70;
         out->v[0x39] = arg;
         break;
     default:
@@ -5162,6 +5184,7 @@ struct Obj_87920 {
     u8 pad8[0x408];
     u8 unk410[0x740];
     u8 flagB50;
+    s32 SetAnim(s32 id, float delay, float duration, s32 curve);
 };
 
 extern "C" const float D_000DAA94;
@@ -5169,28 +5192,28 @@ extern "C" const float D_000DAA94;
 #define DO_ANIM_87920(ID, CB) \
     case ID: \
         if (delay == 0.0f && duration == 0.0f) { \
-            self->widget->KillTimerCB(ID); \
+            this->widget->KillTimerCB(ID); \
             paf::PhTimer t; \
             func_000515D4(&t, 0, 0.0f, 0.0f); \
             func_00051894((Timer_51894 *)&t, D_000DAA94); \
-            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unk410); \
+            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(this->widget, &t, 0, this->unk410); \
         } else { \
-            scePaf_DDA68BE8(self->widget, ID, delay, duration, curve, (void *)CB, self->unk410); \
+            scePaf_DDA68BE8(this->widget, ID, delay, duration, curve, (void *)CB, this->unk410); \
         } \
         return 0;
 
-extern "C" s32 func_00087920(Obj_87920 *self, s32 id, float delay, float duration, s32 curve) {
-    if (((s32 (*)(Obj_87920 *, s32, void *))self->vt[0x90 / 4])(self, id, self->unk410) == -1) {
+s32 Obj_87920::SetAnim(s32 id, float delay, float duration, s32 curve) {
+    if (((s32 (*)(Obj_87920 *, s32, void *))this->vt[0x90 / 4])(this, id, this->unk410) == -1) {
         return -1;
     }
     switch (id) {
     case 0x100000A:
-        self->flagB50 = 1;
-        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00086B18, self->unk410);
+        this->flagB50 = 1;
+        scePaf_DDA68BE8(this->widget, 0x1000009, delay, duration, curve, (void *)func_00086B18, this->unk410);
         return 0;
     case 0x100000B:
-        self->flagB50 = 0;
-        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00086F48, self->unk410);
+        this->flagB50 = 0;
+        scePaf_DDA68BE8(this->widget, 0x1000009, delay, duration, curve, (void *)func_00086F48, this->unk410);
         return 0;
     DO_ANIM_87920(0x100000C, func_0008737C)
     DO_ANIM_87920(0x100000D, func_00087494)
@@ -5268,25 +5291,26 @@ struct PhApp87F00 {
     vec4 colB60;               /* 0xB60 */
     vec4 colB70;               /* 0xB70 */
     vec4 colB80;               /* 0xB80 */
+    void Draw();
 };
 extern "C" vec4 &func_0008A5F8(vec4 &, const vec4 &);
 
-extern "C" void func_00087F00(PhApp87F00 *self) {
-    paf::PhWidget *w = self->widget;
+void PhApp87F00::Draw() {
+    paf::PhWidget *w = this->widget;
     if (w == 0) {
         return;
     }
     vec4 col = *(vec4 *) ((u8 *) w + 0x210);
     col.w *= *(float *) ((u8 *) w + 0x208);
-    func_0008A5F8(col, self->flagB50 ? self->colB60 : self->colB70);
-    self->prim290.Render(self->widget, col);
-    self->prim1D0.Render(self->widget, col);
-    self->prim350.Render(self->widget, col);
-    self->prim020.Render(self->widget, col);
-    self->prim0F0.Render(self->widget, col);
-    func_0008A5F8(col, self->colB80);
-    if (self->primE0 != 0) {
-        self->primE0->Render(self->widget, col);
+    func_0008A5F8(col, this->flagB50 ? this->colB60 : this->colB70);
+    this->prim290.Render(this->widget, col);
+    this->prim1D0.Render(this->widget, col);
+    this->prim350.Render(this->widget, col);
+    this->prim020.Render(this->widget, col);
+    this->prim0F0.Render(this->widget, col);
+    func_0008A5F8(col, this->colB80);
+    if (this->primE0 != 0) {
+        this->primE0->Render(this->widget, col);
     }
 }
 #else
@@ -5402,8 +5426,9 @@ s32 func_00088170(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00088178(s32 self_, s32 flag) {
-    s32 *self = (s32 *) self_;
+struct Appear_88178 { s32 Method(s32 flag); };
+s32 Appear_88178::Method(s32 flag) {
+    s32 *self = (s32 *) ((s32)this);
     if (flag == 0) {
         if (self[0x12] != 0) return -1;
         self[0x12] = 1;
@@ -5427,12 +5452,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000881D4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00088218(s32 *self);
 
-void func_00088218(s32 *self) {
-    if (self != 0) {
-        if (self[0x13] != 0) {
-            for (s32 i = 0; i < self[0x11]; i++) func_00088280(self, i);
+struct Appear_88218 { void Method(); };
+void Appear_88218::Method() {
+    if (((s32 *)this) != 0) {
+        if (((s32 *)this)[0x13] != 0) {
+            for (s32 i = 0; i < ((s32 *)this)[0x11]; i++) func_00088280(((s32 *)this), i);
         }
     }
 }
@@ -6174,8 +6199,9 @@ struct Obj_9ED0C {
     void *cbdata;
 };
 
-s32 func_0009ED0C(s32 self) {
-    Obj_9ED0C *o = (Obj_9ED0C *) self;
+struct Appear_9ED0C { s32 Method(); };
+s32 Appear_9ED0C::Method() {
+    Obj_9ED0C *o = (Obj_9ED0C *) ((s32)this);
     if (o == 0) return 0x80460002;
     func_000A07F0((struct PafFontMgr *) o);
     if (o->cbdata != 0) {
@@ -6188,10 +6214,11 @@ struct Obj9ED68 {
     u8 pad[0x38];
     float f38;
     float f3C;
+    s32 Setup(float f0, float f1);
 };
 
-extern "C" s32 func_0009ED68(Obj9ED68 *self, float f0, float f1) {
-    if (self == 0) {
+s32 Obj9ED68::Setup(float f0, float f1) {
+    if (this == 0) {
         return 0x80460002;
     }
     if ((double) f0 <= 0.0) {
@@ -6200,8 +6227,8 @@ extern "C" s32 func_0009ED68(Obj9ED68 *self, float f0, float f1) {
     if ((double) f1 <= 0.0) {
         return 0x80460003;
     }
-    self->f38 = f0;
-    self->f3C = f1;
+    this->f38 = f0;
+    this->f3C = f1;
     return 0;
 }
 
@@ -6236,15 +6263,16 @@ s32 func_000A3D74(void *);
 s32 func_000A3DF0(void *, s32, ItemA8_DF0 *);
 }
 
-extern "C" s32 func_0009EE88(u8 *self, u8 *out, s32 maxCount) {
-    if (__builtin_expect(self == 0, 0)) {
+struct Appear_9EE88 { s32 Method(u8 *out, s32 maxCount); };
+s32 Appear_9EE88::Method(u8 *out, s32 maxCount) {
+    if (__builtin_expect(((u8 *)this) == 0, 0)) {
         return 0x80460002;
     }
     if (__builtin_expect(out == 0, 0)) {
         return 0x80460003;
     }
     s32 err;
-    s32 cnt = func_0009EE28(self, &err);
+    s32 cnt = func_0009EE28(((u8 *)this), &err);
     if (__builtin_expect(err != 0, 0)) {
         return err;
     }
