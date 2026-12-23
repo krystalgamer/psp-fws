@@ -533,7 +533,64 @@ s32 check_reload_status(s32 checkMedia, FatmsPrivate *priv) {
 }
 #endif
 
+#if FW_VERSION < 201
+s32 func_00000134(void) {
+    s32 intr;
+    s32 oldState;
+    SceUID thid;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    oldState = D_000193E0;
+    if (oldState != 0x1000) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80020001;
+    }
+    D_000193E0 = 0x1001;
+    D_00019500 = 0;
+    memset(&g_mountInfo, 0, sizeof(g_mountInfo));
+    g_mountInfo.unit = -1;
+    func_000039E8();
+    sceKernelCpuResumeIntr(intr);
+
+    do {
+        thid = sceKernelCreateThread("SceFatmsDriver", func_00006A54, 0x10, 0x2000, 0, NULL);
+        D_00019958 = thid;
+        if (thid <= 0) {
+            D_000193E0 = oldState;
+            return thid;
+        }
+        ret = sceKernelStartThread(thid, 0, NULL);
+        if (ret < 0) {
+            sceKernelDeleteThread(D_00019958);
+            D_000193E0 = oldState;
+            return ret;
+        }
+        ret = func_00006240();
+        if (ret < 0) {
+            Kprintf("prfile_mod.c:%s:MS Driver init fail:%d(0x%x)\n", "df_init", ret, ret);
+            return -1;
+        }
+        thid = sceKernelCreateThread("SceFatmsMedia", func_00005444, 0x10, 0x800, 0, NULL);
+        D_00019960 = thid;
+        if (thid <= 0) {
+            D_000193E0 = oldState;
+            break;
+        }
+        ret = sceKernelStartThread(thid, 0, NULL);
+        if (ret < 0) {
+            sceKernelDeleteThread(D_00019960);
+            D_000193E0 = oldState;
+            return ret;
+        }
+        return 0;
+    } while (0);
+    /* sic: returns the driver thread id, not the failed media thread id */
+    return D_00019958;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000134);
+#endif
 
 #if FW_VERSION < 201
 s32 func_00000264(void) {
