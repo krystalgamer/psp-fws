@@ -538,7 +538,70 @@ s32 func_00000BF8(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/mgr", func_00000C00);
+s32 func_00000C00(s32 *args) {
+    s32 offset = args[0];
+    u8 *buf = (u8 *)args[1];
+    s32 len = args[2];
+    s32 off = offset * 2;
+    u8 *cur = buf;
+    s32 rem = len;
+    s32 key;
+    s32 ret;
+
+    if (g_mgrLeafSize <= 0) {
+        return 0x80501001;
+    }
+    if ((off & 7) != 0) {
+        return 0x80501001;
+    }
+    if (offset < 0x190 && ((u32)len > 0x10 || (len & 7) != 0)) {
+        return 0x80501001;
+    }
+    if (offset == 0x44) {
+        if (sceIdStorageLookup(0x40, 0, buf, 8) < 0) {
+            return 0x80502000;
+        }
+        off += 8;
+        rem = len - 8;
+        cur = buf + 8;
+    } else if (offset == 0x40) {
+        if (len == 0x10) {
+            s32 sub[3];
+            sub[0] = 0x44;
+            sub[1] = (s32)(buf + 8);
+            sub[2] = 8;
+            ret = func_00000C00(sub);
+            if (ret < 0) {
+                return ret;
+            }
+            rem = 8;
+        }
+    }
+    key = off / g_mgrLeafSize + 0x10;
+    off = off % g_mgrLeafSize;
+    while (rem > 0) {
+        s32 chunk;
+        if (rem >= g_mgrLeafSize) {
+            chunk = g_mgrLeafSize;
+        } else {
+            chunk = rem;
+        }
+        if (off + chunk > g_mgrLeafSize) {
+            chunk = g_mgrLeafSize - off;
+        }
+        if (sceIdStorageLookup((u16)key, off, cur, chunk) < 0) {
+            return 0x80502000;
+        }
+        rem -= chunk;
+        off += chunk;
+        cur += chunk;
+        if (off >= g_mgrLeafSize) {
+            key++;
+            off %= g_mgrLeafSize;
+        }
+    }
+    return 0;
+}
 
 s32 func_00000DBC(s32 id, void *buf, s32 size) {
     s32 args[3];
