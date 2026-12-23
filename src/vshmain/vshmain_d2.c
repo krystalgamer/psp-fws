@@ -565,8 +565,7 @@ struct VmTexSet {
 extern "C" char D_0002B0AC[], D_0002B0C4[], D_0002B0E0[], D_0002B104[], D_0002B120[];
 extern "C" char D_0002B138[], D_0002B158[], D_0002B174[], D_0002B190[], D_0002B1B4[], D_0002B1D0[];
 
-extern "C" void func_00020578(void *raw) {
-    VmTexSet *arg0 = (VmTexSet *) raw;
+extern "C" void func_00020578(struct VmTexSet *arg0) {
     if (arg0 != 0) {
         arg0->tex[0] = D_000308B4->GetTexture(D_0002B0AC).ptr;
         arg0->tex[1] = D_000308B4->GetTexture(D_0002B0C4).ptr;

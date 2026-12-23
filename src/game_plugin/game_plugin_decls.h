@@ -1169,7 +1169,7 @@ void _ZN14Class_00011AE8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00011AE8D1Ev(M2C_UNK **arg0);
 #endif
 M2C_UNK func_00000000(...);
-s32 func_0000015C(void *arg);
+s32 func_0000015C(s32 *out);
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00000458(void);
 void func_0000045C(void);
@@ -1340,7 +1340,7 @@ void func_000043D4(void);
 void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err);
 #endif
 void func_00004638(void);
-s32 func_0000465C(void *arg);
+s32 func_0000465C(GameDelReq *req);
 #ifdef __cplusplus
 void func_00004970(paf::PhWidget *w);
 #endif
@@ -1525,7 +1525,7 @@ void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
 s32 func_000090C0(s32 idx, s32 kind, u32 *size);
 s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
-s32 func_00009318(void *a, void *b);
+s32 func_00009318(GameItem *x, GameItem *y);
 s32 func_000093B4(s32 idx, void **out);
 s32 func_00009418(s32 idx, GameItemDetail *out);
 s32 func_000094D4(s32 idx);

@@ -141,15 +141,13 @@ void func_000057A8(OskRepeat *r)
     r->repeating = 0;
 }
 
-void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    OskRepeat *r = (OskRepeat *) arg;
+void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, OskRepeat *r) {
 
     r->repeating = 1;
     r->active0 = 0;
 }
 
-void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    OskRepeat *r = (OskRepeat *) arg;
+void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, OskRepeat *r) {
 
     r->active1 = 0;
     r->repeating = 0;
@@ -341,9 +339,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditC2EPN3paf4ViewEPviPFvS3
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditC1EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_);
 #endif
 
-void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+void func_00006318(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o)
 {
-    OskEdit *o = (OskEdit *) arg;
     s32 visible = (s32) (o->text418->GetVisibleLines() + 1.0f);
     s32 more = visible < o->text418->GetLineCount();
 
@@ -352,9 +349,8 @@ void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+void func_00006384(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o)
 {
-    OskEdit *o = (OskEdit *) arg;
     s32 visible = (s32) (o->text410->GetVisibleLines() + 1.0f);
     s32 more = visible < o->text410->GetLineCount();
 

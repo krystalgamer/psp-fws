@@ -243,7 +243,7 @@ struct BmpHeader {
 extern "C" void *sce_paf_private_fopen(const char *, const char *);
 extern "C" u32 sce_paf_private_fwrite(const void *, u32, u32, void *);
 extern "C" s32 sce_paf_private_fclose(void *);
-s32 func_000233F4(s32 path, s32 width, s32 height, s32 pixels) {
+s32 func_000233F4(s32 path, s32 width, s32 height, const u8 *src) {
     void *fp = sce_paf_private_fopen((const char *) path, "wb");
     if (fp == 0) {
         return -1;
@@ -272,7 +272,6 @@ s32 func_000233F4(s32 path, s32 width, s32 height, s32 pixels) {
     sce_paf_private_fwrite(&hdr, 0x36, 1, fp);
 
     u8 *buf = new u8[img_size];
-    const u8 *src = (const u8 *) pixels;
     u8 *dst = buf;
     for (s32 y = height - 1; y >= 0; y--) {
         for (s32 x = 0; x < width; x++) {

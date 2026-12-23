@@ -268,10 +268,8 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_00011378);
             r = -1; \
         } \
     }
-s32 func_00009318(void *a, void *b)
+s32 func_00009318(GameItem *x, GameItem *y)
 {
-    GameItem *x = (GameItem *) a;
-    GameItem *y = (GameItem *) b;
     GameItemInfo *p;
     GameItemInfo *q;
     s32 r;

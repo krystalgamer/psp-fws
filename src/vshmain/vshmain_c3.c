@@ -374,7 +374,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
 
 struct VInfoFA40;
 extern "C" void func_0000FA40(VInfoFA40 *);
-extern "C" void func_0000FB94(void *);
+extern "C" void func_0000FB94(paf::PhWidget *list);
 extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
 
 extern const float D_0002AC64;
@@ -495,8 +495,7 @@ struct VObjBC {
 static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
 static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
 
-extern "C" void func_0000FB94(void *list_) {
-    paf::PhWidget *list = (paf::PhWidget *)list_;
+extern "C" void func_0000FB94(paf::PhWidget *list) {
     {
         Str_0000F020 s(((VObjBC *)D_0003089C->unkBC)->unk28());
         list->vfuncB0(&s, 0xC9);
