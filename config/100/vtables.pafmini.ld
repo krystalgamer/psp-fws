@@ -1004,3 +1004,4 @@ func_000961AC = _ZN13EvQueue_961AC4PushEPi;
 func_0009621C = _ZN13EvQueue_961AC3PopEPi;
 func_0003F764 = _ZN15PngReader_3F7644ReadEPvi;
 func_0004B5D0 = _ZN14TextEdit_4B5D09MoveRightEj;
+func_00095FD4 = _ZN13EvQueue_95FD47ProcessEv;

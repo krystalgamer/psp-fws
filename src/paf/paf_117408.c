@@ -227,15 +227,19 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BB308);
 
 #if FW_VERSION == 100
 extern const char D_001314E8[];
-extern "C" s32 func_000B98DC(u8 *, s32 *);
-extern "C" u8 *func_000BB35C(u8 *self, s32 idx, s32 *out);
-u8 *func_000BB35C(u8 *self, s32 idx, s32 *out) {
+extern "C" s32 func_000B98DC(void *, s32 *);
+struct Dat_BB35C {
+    u8 pad0[0x44];
+    u8 *f44;
+    u8 *Method(s32 idx, s32 *out);
+};
+u8 *Dat_BB35C::Method(s32 idx, s32 *out) {
     *out = 0;
-    if (idx < 0 || idx >= func_000B98DC(self, out)) {
+    if (idx < 0 || idx >= func_000B98DC(this, out)) {
         if (*out != 0) return (u8 *)D_001314E8;
         idx = 0;
     }
-    return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
+    return this->f44 + idx * 0xA8 + 0x60;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BB35C);
