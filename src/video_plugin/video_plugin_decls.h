@@ -1977,10 +1977,21 @@ typedef struct VideoCtrlHost {
     u8 pad0[0x20];
     s32 unk20;
     VideoCtrlSub *unk24;
-    u8 pad28[0xE];
-    s8 unk36;
-    s8 unk37;
-    s8 unk38;
+    u8 pad28[0x8];
+    s32 unk30;
+#ifdef __cplusplus
+    bool unk34;
+    bool unk35;
+    bool unk36;
+    bool unk37;
+    bool unk38;
+#else
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 unk37;
+    u8 unk38;
+#endif
 } VideoCtrlHost;
 
 typedef struct VideoSlotC {
@@ -3297,7 +3308,7 @@ extern void **D_00045A38;
 extern void *D_00045A3C;
 extern void *D_00045A40;
 extern s32 D_00045A44;
-extern s32 D_00045A48;
+extern VideoCtrlHost *D_00045A48;
 struct Vec4i { s32 a, b, c, d; };
 extern const Vec4i D_00040A2C;
 extern u8 D_00045A4C;
