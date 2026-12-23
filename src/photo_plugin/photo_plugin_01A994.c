@@ -52,9 +52,11 @@ struct Vec1CE30 {
 struct Obj1CE30 {
     u8 pad0[0x3C];
     Vec1CE30 vec;
+    void EraseItem(V1CE30 *item);
 };
 
-extern "C" void func_0001CE30(Obj1CE30 *self, V1CE30 *item) {
+void Obj1CE30::EraseItem(V1CE30 *item) {
+    Obj1CE30 *self = this;
     for (Iter1CE30 it = self->vec.begin(); it != self->vec.end(); ++it) {
         if (*it == item) {
             self->vec.erase(it);

@@ -247,9 +247,11 @@ struct PhScanCtx {
     u8 unk2C[0xC];
     void *job;
     PArr_00018B30 items;
+    void Scan();
 };
 
-extern "C" void func_0001CF2C(PhScanCtx *self) {
+void PhScanCtx::Scan() {
+    PhScanCtx *self = this;
     PhRootDir *root = new PhRootDir(self->path);
     PhDcimDir *dcim = root->dcim;
 
@@ -370,6 +372,7 @@ s32 func_0001DDE8(PhOrientItem2 *);
 struct Item1D690 {
     u8 pad0[0x54];
     Class_000250D0 **ptr;
+    Str_0000389C GetTag(u32 tag);
 };
 static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
     if (m == 0) {
@@ -379,7 +382,8 @@ static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
     PhMapIt it = PhMapFind((PhIntMap *)m, k);
     return (it != PhMapIt(0)) ? it.Value() : 0;
 }
-extern "C" Str_0000389C func_0001D690(Item1D690 *self, u32 tag) {
+Str_0000389C Item1D690::GetTag(u32 tag) {
+    Item1D690 *self = this;
     Class_000250D0 *exif = *(Class_000250D0 **)((char *)self->ptr + 0x14);
     if (exif != 0) {
         switch (tag) {
@@ -485,7 +489,8 @@ s32 func_0001D9C8(PhEntryUser *u) {
     return total;
 }
 
-extern "C" s32 func_0001DAB0(Class_00025040 *self) {
+s32 Class_00025040::GetCount() {
+    Class_00025040 *self = this;
     s32 r;
 
     if (self->child != NULL) {

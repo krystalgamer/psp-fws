@@ -1207,6 +1207,7 @@ struct Unk_D_00031B40 {
     void UpdateView();
     void HideOverlay();
     void UpdateInfoBar();
+    void ShowOverlay(float alpha);
 #endif
 };
 
@@ -1920,6 +1921,7 @@ class Class_00025040 : public Class_00024FE0 {
 public:
     Class_00025040(Class_00024FE0 *c, s32 x);
     virtual ~Class_00025040();
+    s32 GetCount();
     Class_00024FE0 *child;      /* +0x54 */
 };
 #endif
