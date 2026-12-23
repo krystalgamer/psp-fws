@@ -3031,7 +3031,7 @@ extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show) {
         }
         if (show) {
             obj->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-            paf::SurfaceRCPtr<paf::Surface> tex = ((ViewHost2EE4 *)((SuPageCtx *)o)->host)->GetView()->GetTexture((const char *) D_0001F71C);
+            paf::SurfaceRCPtr<paf::Surface> tex = ((SuPageCtx *)o)->host->GetView24()->GetTexture((const char *) D_0001F71C);
             bool has = tex.ptr != 0;
             if (has) {
                 obj->list->SetTexture(tex, (item->id << 16) | 0xA);

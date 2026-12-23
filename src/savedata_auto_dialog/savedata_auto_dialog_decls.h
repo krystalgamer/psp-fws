@@ -1859,7 +1859,7 @@ void func_00005E74(s32 arg0, SuEventArg *arg1);
 void func_00005EB4(void);
 s32 func_00006038(void *arg0, s32 arg1);
 s32 func_0000618C(void *, s32);
-void func_0000623C(void *arg0, u32 mode);
+void func_0000623C(SuPageCtx *o, u32 mode);
 u32 func_0000641C(struct Unk_func_0000641C_0 *arg0, u32 arg1);
 void func_00006674(SuWidget * arg0, SuEventArg *arg1);
 M2C_UNK *func_000066AC(void);

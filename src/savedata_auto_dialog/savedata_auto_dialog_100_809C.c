@@ -166,7 +166,7 @@ void func_000082F8(void *self_, s32 mode) {
     }
 }
 
-extern "C" void func_00008814(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3);
+extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001FD6C;
 struct ViewHost {
     virtual void v0();
@@ -197,7 +197,7 @@ run:
     }
     case 6:
     case 7: {
-        void *root = ((ViewHost *)((SuPageCtx *)((void *)arg0))->host)->GetView()->PageRoot(D_0001FD5C);
+        void *root = ((SuPageCtx *)((void *)arg0))->host->GetView24()->PageRoot(D_0001FD5C);
         if (root != NULL) {
             void **v1c = (void **)((SuPageCtx *)arg0)->host;
             s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001FD6C, -1);
@@ -309,12 +309,10 @@ struct Sd8814 {
     u8 unk51;
 };
 
-extern "C" void func_00008814(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
-    SuPageCtx *obj_2 = (SuPageCtx *)arg1;
-    Sd8814 *o = (Sd8814 *)arg1;
-    void *j = o->unk18;
+extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
+    void *j = arg1->jobMgr;
     func_0000B084(j, arg2, 3);
-    if (o->unk51 != 0) {
+    if (arg1->unk51 != 0) {
         return;
     }
     if (arg0 != 0) {
@@ -326,7 +324,7 @@ extern "C" void func_00008814(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
     sp.s.len = 0;
     sp.s.Assign(D_0001FD84);
     if (arg3 == 1) {
-        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
+        paf::View *view = arg1->host->GetView24();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001FDA4, -1);
         sp.s.Assign((const u16 *)txt);
     } else if (arg3 == 2) {
@@ -334,11 +332,11 @@ extern "C" void func_00008814(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
             func_0000757C((s32)arg1);
             goto cleanup;
         }
-        paf::View *view = ((ViewHost *)obj_2->host)->GetView();
+        paf::View *view = arg1->host->GetView24();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001FD88, -1);
         sp.s.Assign((const u16 *)txt);
     }
-    root = ((ViewHost *)obj_2->host)->GetView()->PageRoot(D_0001FD5C);
+    root = arg1->host->GetView24()->PageRoot(D_0001FD5C);
     if (root != NULL) {
         goto show_dlg;
     }
@@ -346,7 +344,7 @@ cleanup:
     ((Str_00003AAC *)&sp)->~Str_00003AAC();
     return;
 show_dlg:
-    func_0000CB64(arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64((s32)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 

@@ -226,9 +226,8 @@ extern "C" const char D_0001FAFC[20] = "msgshare_opt_del";
 extern "C" u16 D_0001FAB4[];
 extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 
-extern "C" void func_0000623C(void *arg0, u32 mode) {
-    Sd642C *o = (Sd642C *) arg0;
-    paf::View *v = o->unk1C->GetView();
+extern "C" void func_0000623C(SuPageCtx *o, u32 mode) {
+    paf::View *v = o->host->GetView24();
     struct { VWStr s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
