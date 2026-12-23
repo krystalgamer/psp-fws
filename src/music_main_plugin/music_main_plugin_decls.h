@@ -7673,7 +7673,6 @@ extern M2C_UNK func_00072530;
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 s32 Job_isCanceled(...);
-void _ZN14Class_00097CF0C2Eii(void *arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_0009BCC8C2Ev(void);
 M2C_UNK _ZN14Class_0009C318D0Ev(s32);
 M2C_UNK _ZN14Class_0009EAF0D0Ev(s32);
