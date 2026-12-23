@@ -1219,175 +1219,17 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051B8);
 #if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", scePaf_16033F84);
 
-#if FW_VERSION == 100
-struct W6F4B8 { void **vt; };
-struct Obj6F4B8 {
-    u8 pad0[0x330]; s32 f330;
-    u8 pad1[0x2C]; s32 f360;
-    u8 f364[0xC];
-    u8 f370[0x84];
-    W6F4B8 *f3F4;
-};
-extern "C" s32 func_0006F4B8(Obj6F4B8 *a0, void *a1, s32 a2);
-extern "C" s32 func_0006F4B8(Obj6F4B8 *a0, void *a1, s32 a2) {
-    if (a0->f330 == 0) return -1;
-    switch (a2) {
-    case 0x10:
-        ((void (*)(void *, void *))func_000481B0)(a0->f370, a1);
-        ((void (*)(W6F4B8 *, void *, s32))a0->f3F4->vt[0xB0 / 4])(a0->f3F4, a0->f370, 0x10009);
-        break;
-    case 0x11:
-        ((void (*)(void *, void *))func_000481B0)(a0->f364, a1);
-        ((void (*)(W6F4B8 *, void *, s32))a0->f3F4->vt[0xB0 / 4])(a0->f3F4, a0->f364, 0x9);
-        break;
-    default:
-        return 0;
-    }
-    a0->f360 = 1;
-    return 1;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F4B8);
-#endif
 
-#if FW_VERSION == 100
-typedef s32 (*PhXmVf)(void *, s32, s32);
-
-extern "C" s32 func_0006F568(u8 *self, s32 a, s32 b) {
-    s32 r = -1;
-    void *o;
-
-    if (__builtin_expect(*(s32 *) (self + 0x330) != 0, 1)) {
-        ((void (*)(u8 *, s32)) func_000481B0)(self + 0x364, b);
-        ((void (*)(u8 *, s32)) func_000481B0)(self + 0x370, a);
-        o = *(void **) (self + 0x3F4);
-        (*(PhXmVf **) o)[0xB0 / 4](o, (s32) (self + 0x364), 9);
-        o = *(void **) (self + 0x3F4);
-        (*(PhXmVf **) o)[0xB0 / 4](o, (s32) (self + 0x370), 0x10009);
-        r = 1;
-        *(s32 *) (self + 0x360) = 1;
-    }
-    return r;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F568);
-#endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_0006F864(void *);
-
-struct PhClockLayout_6F614 {
-    u8 pad0[0x330];
-    s32 unk330;
-    u8 pad334[0x35C - 0x334];
-    s32 unk35C;
-    u8 pad360[0x37C - 0x360];
-    paf::PhClock::datetime_t dt;
-};
-
-s32 paf::PhClock::SetTime(const paf::PhClock::datetime_t &dt) {
-    PhClockLayout_6F614 *self = (PhClockLayout_6F614 *)this;
-    s32 ret = -1;
-    if (self->unk330 != 0 && self->unk35C == 0) {
-        if (self->dt.year == dt.year && self->dt.month == dt.month && self->dt.day == dt.day &&
-            self->dt.hour == dt.hour && self->dt.min == dt.min && self->dt.sec == dt.sec) {
-            ret = 0;
-        } else {
-            self->dt = dt;
-            ret = func_0006F864(this);
-        }
-    }
-    return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
-#endif
 
-#if FW_VERSION == 100
-s32 paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
-    if (*(s32 *) ((u8 *) this + 0x330) == 0) {
-        return -1;
-    }
-    out = *(paf::PhClock::datetime_t *) ((u8 *) this + 0x37C);
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE);
-#endif
 
-#if FW_VERSION == 100
-struct Obj_6F70C {
-    u8 pad0[0x330];
-    s32 unk330;
-    u8 pad334[0x28];
-    s32 unk35C;
-    u8 pad360[0x1C];
-    u16 unk37C;
-    u8 unk37E;
-    u8 unk37F;
-    u8 unk380;
-    u8 unk381;
-    u8 unk382;
-};
-extern "C" s32 func_0006F70C(Obj_6F70C *self, u32 field, s32 val) {
-    if (self->unk330 == 0) return -1;
-    if (self->unk35C != 0) return -1;
-    switch (field) {
-    case 0:
-        if (self->unk37C == val) return 0;
-        self->unk37C = val;
-        break;
-    case 1:
-        if (self->unk37E == val) return 0;
-        self->unk37E = val;
-        break;
-    case 2:
-        if (self->unk37F == val) return 0;
-        self->unk37F = val;
-        break;
-    case 3:
-        if (self->unk380 == val) return 0;
-        self->unk380 = val;
-        break;
-    case 4:
-        if (self->unk381 == val) return 0;
-        self->unk381 = val;
-        break;
-    case 5:
-        if (self->unk382 == val) return 0;
-        self->unk382 = val;
-        break;
-    default:
-        return -1;
-    }
-    return func_0006F864(self);
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F70C);
-#endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_0006F7E0(u8 *arg0, s32 arg1, s32 *arg2) {
-    if (*(s32 *) (arg0 + 0x330) == 0) {
-        return -1;
-    }
-    if ((u32) arg1 >= 7) {
-        return -1;
-    }
-    switch (arg1) {
-    case 0: *arg2 = *(u16 *) (arg0 + 0x37C); break;
-    case 1: *arg2 = *(u8 *) (arg0 + 0x37E); break;
-    case 2: *arg2 = *(u8 *) (arg0 + 0x37F); break;
-    case 3: *arg2 = *(u8 *) (arg0 + 0x380); break;
-    case 4: *arg2 = *(u8 *) (arg0 + 0x381); break;
-    case 5: *arg2 = *(u8 *) (arg0 + 0x382); break;
-    case 6: *arg2 = *(s32 *) (*(s32 *) (arg0 + 0x3F4) + 0x344); break;
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F7E0);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051FC);
 #endif

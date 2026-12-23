@@ -6333,11 +6333,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053224);
 
 #if FW_VERSION >= 150
 void paf::PhWidget::PauseAnim(bool recurse) {
-#if FW_VERSION == 100
-    func_0005BD9C(this);
-#else
     this->PauseTimerAll();
-#endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
         for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
@@ -6347,11 +6343,7 @@ void paf::PhWidget::PauseAnim(bool recurse) {
 }
 
 void paf::PhWidget::StartAnim(bool recurse) {
-#if FW_VERSION == 100
-    func_0005BDC8(this);
-#else
     this->StartTimerAll();
-#endif
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
         for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {

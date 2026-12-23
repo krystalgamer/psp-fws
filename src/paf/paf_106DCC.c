@@ -6101,9 +6101,6 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0011EEE0);
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_001314E8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_106DCC", D_001314EC);
-#endif
 
 #if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_00131500);
@@ -6113,9 +6110,6 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_00131500);
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0011EF0C);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_106DCC", D_00131514);
-#endif
 
 #if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_00131528);
@@ -6187,23 +6181,11 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0011F0D8);
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0011F0EC);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_106DCC", D_001316A4);
-#endif
 
 #if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_001316B8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B97C0);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B981C);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B98DC);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B993C);
-#endif
 
 #if FW_VERSION == 282
 s32 func_00117274(paf::PhWidget *arg0, s32 arg1) {

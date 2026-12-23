@@ -328,13 +328,12 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem7FocusInEff);
 #if FW_VERSION == 100
 extern const u32 D_001065B8[1] = {0x3F800000};
 struct V6AF3C { float x, y, z, w; };
-extern "C" void func_0006AF3C(void ***self, float a, float b);
 
-extern "C" void func_0006AF3C(void ***self, float a, float b) {
-    void **vt = *self;
+void paf::PhXmItem::FocusOut(float a, float b) {
+    void **vt = *(void ***)this;
     float one = (*(const float*)D_001065B8);
     V6AF3C v = {one, one, one, one};
-    ((void (*)(void ***, s32, float, float, s32, V6AF3C *)) vt[0xC4 / 4])(self, 0x100000B, a, b, 4, &v);
+    ((void (*)(paf::PhXmItem *, s32, float, float, s32, V6AF3C *)) vt[0xC4 / 4])(this, 0x100000B, a, b, 4, &v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AF3C);
@@ -379,19 +378,18 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem14LabelScrollSetERK4v
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0006B090(paf::PhXmItem *self, bool flag, float a, float b) {
-    self->SetAnim(0x100001F, a + a / 3.0f, b + a / 6.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
-    self->SetAnim(0x1000021, a, b, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+void paf::PhXmItem::SetSubLabel(bool flag, float a, float b) {
+    SetAnim(0x100001F, a + a / 3.0f, b + a / 6.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    SetAnim(0x1000021, a, b, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
     if (flag) {
-        self->SetAnim(0x1000017, a + a / 6.0f, b, 0, vec4(-137.0f, 0.0f, 0.0f, 1.0f));
+        SetAnim(0x1000017, a + a / 6.0f, b, 0, vec4(-137.0f, 0.0f, 0.0f, 1.0f));
     }
 }
 
-extern "C" void func_0006B1C0(void *self_, float a, float b) {
-    paf::PhXmItem *self = (paf::PhXmItem *)self_;
-    self->SetAnim(0x100001F, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    self->SetAnim(0x1000021, a, b + a / 6.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    self->SetAnim(0x1000017, a * 0.5f, b, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+void paf::PhXmItem::CloseOff(float a, float b) {
+    SetAnim(0x100001F, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000021, a, b + a / 6.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000017, a * 0.5f, b, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B090);
@@ -501,18 +499,17 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B5C4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0006B610(void *self_, vec4 const &v, float a, float b, int flag) {
-    paf::PhXmItem *self = (paf::PhXmItem *)self_;
+void paf::PhXmItem::IconMove(vec4 const &v, float a, float b, int flag) {
     vec4 base;
     if ((u8)flag) {
-        base = self->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        base = GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     } else {
         base.x = 0.0f;
         base.y = 0.0f;
         base.z = 0.0f;
         base.w = 0.0f;
     }
-    self->SetAnim(0x1000017, a, b, 4, v - base);
+    SetAnim(0x1000017, a, b, 4, v - base);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B610);
@@ -614,12 +611,11 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BA5C);
 extern const u32 D_00106610[1] = {0x3F800000};
 struct V6BBD4 { float x, y, z, w; };
 
-extern "C" void func_0006BBD4(void *self_, float a, float b) {
-    void ***self = (void ***)self_;
-    void **vt = *self;
+void paf::PhXmItem::InfoEnter(float a, float b) {
+    void **vt = *(void ***)this;
     float one = (*(const float*)D_00106610);
     V6BBD4 v = {one, one, one, one};
-    ((void (*)(void ***, s32, float, float, s32, V6BBD4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
+    ((void (*)(paf::PhXmItem *, s32, float, float, s32, V6BBD4 *)) vt[0xC4 / 4])(this, 0x1000024, a, b, 4, &v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
@@ -628,12 +624,11 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
 #if FW_VERSION == 100
 struct V6BC30 { float x, y, z, w; };
 
-extern "C" void func_0006BC30(void *self_, float a, float b) {
-    void ***self = (void ***)self_;
-    void **vt = *self;
+void paf::PhXmItem::InfoExit(float a, float b) {
+    void **vt = *(void ***)this;
     float one = D_000D95D4;
     V6BC30 v = {one, one, one, one};
-    ((void (*)(void ***, s32, float, float, s32, V6BC30 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);
+    ((void (*)(paf::PhXmItem *, s32, float, float, s32, V6BC30 *)) vt[0xC4 / 4])(this, 0x1000025, a, b, 4, &v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BC30);
@@ -789,11 +784,11 @@ void func_0006BE14(struct Unk_func_0006BE14_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" int func_0006BE44(void *self) {
+int paf::PhXmItem::CreateExtendedItemPtr() {
     paf::PhWidget *w = 0;
-    if (__builtin_expect(*(paf::PhWidget **) ((u8 *) self + 0x33C) == 0, 1)) {
-        w = new (operator new(0x330)) paf::PhWidget((paf::PhWidget *) self, 0);
-        *(paf::PhWidget **) ((u8 *) self + 0x33C) = w;
+    if (__builtin_expect(*(paf::PhWidget **) &unk33C == 0, 1)) {
+        w = new (operator new(0x330)) paf::PhWidget(this, 0);
+        *(paf::PhWidget **) &unk33C = w;
     }
     return (int) w;
 }

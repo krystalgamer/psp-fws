@@ -222,17 +222,7 @@ s32 func_000BB308(s32 *p) {
     return 0;
 }
 #else
-#if FW_VERSION == 100
-extern "C" s32 func_000BB308(s32 *p);
-s32 func_000BB308(s32 *p) {
-    ((void (*)(s32, s32))p[4])(p[0], p[11]);
-    ((void (*)(s32, s32))p[4])(p[0], p[12]);
-    ((void (*)(s32, s32 *))p[4])(p[0], p);
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BB308);
-#endif
 #endif
 
 #if FW_VERSION == 100
