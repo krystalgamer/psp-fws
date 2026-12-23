@@ -4,8 +4,8 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_00052EF0(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk1C = arg1;
+void func_00052EF0(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk1C = arg1;
 }
 
 #endif

@@ -1039,7 +1039,7 @@ extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         break;
     case 0x400:
         if (arg1->unkC == 0 && D_000613D5 == 0) {
-            func_0001E368(func_0001E318());
+            func_0001E368((MusicMainObj *) func_0001E318());
             a = 1;
             D_000613D5 = a;
 call:

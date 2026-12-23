@@ -57,17 +57,15 @@ extern "C" void func_00019174(RbNode27 **root, RbNode27 *x) {
 Class_0005CE78::~Class_0005CE78() {
 }
 
-void func_000191EC(MusicMainObj *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    f->unk04 = 0;
+void func_000191EC(MusicFlagObj *arg0) {
+    arg0->unk04 = 0;
     arg0->unk08 = 0;
     arg0->unk0C = 0;
     arg0->unk10 = 0;
 }
 
-void func_00019200(MusicMainObj *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    f->unk04 = 0;
+void func_00019200(MusicFlagObj *arg0) {
+    arg0->unk04 = 0;
     arg0->unk08 = 0;
     arg0->unk0C = 0;
     arg0->unk10 = 0;

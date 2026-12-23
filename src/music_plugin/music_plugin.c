@@ -3463,9 +3463,8 @@ Class_0005CE78::~Class_0005CE78() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_000191EC(MusicMainObj *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    f->unk04 = 0;
+void func_000191EC(MusicFlagObj *arg0) {
+    arg0->unk04 = 0;
     arg0->unk08 = 0;
     arg0->unk0C = 0;
     arg0->unk10 = 0;
@@ -3477,9 +3476,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000191EC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00019200(MusicMainObj *arg0) {
-    MusicFlags *f = (MusicFlags *)arg0;
-    f->unk04 = 0;
+void func_00019200(MusicFlagObj *arg0) {
+    arg0->unk04 = 0;
     arg0->unk08 = 0;
     arg0->unk0C = 0;
     arg0->unk10 = 0;

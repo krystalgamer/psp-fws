@@ -1144,46 +1144,44 @@ static inline MusicListIter lend(MusicList *l) {
     return r;
 }
 extern "C" void func_00018340(void *, RbIt34 *, RbIt34 *);
-extern "C" void func_00015858(u8 *arg0) {
-    MusicList *l = (MusicList *)arg0;
+extern "C" void func_00015858(MusicList *l) {
     func_000182AC(l, lbegin(l), lend(l));
     RbIt34 a;
     RbIt34 b;
-    a.n = (s32)func_000183B8((void **)(arg0 + 0xC));
+    a.n = (s32)func_000183B8((void **)((u8 *)l + 0xC));
     b.n = 0;
-    func_00018340(arg0 + 0xC, &a, &b);
-    VObj36 *p = *(VObj36 **)(arg0 + 0x82C);
+    func_00018340((u8 *)l + 0xC, &a, &b);
+    VObj36 *p = *(VObj36 **)((u8 *)l + 0x82C);
     if (__builtin_expect(p != 0, 0)) {
         delete p;
     }
-    p = *(VObj36 **)(arg0 + 0x830);
+    p = *(VObj36 **)((u8 *)l + 0x830);
     if (__builtin_expect(p != 0, 0)) {
         delete p;
     }
-    *(s32 *)(arg0 + 0x24) = (s32)&D_0005CE78;
-    func_00018290((s32)(arg0 + 0xC));
-    func_0001821C((MusicMainListNode **)arg0);
+    *(s32 *)((u8 *)l + 0x24) = (s32)&D_0005CE78;
+    func_00018290((s32)((u8 *)l + 0xC));
+    func_0001821C((MusicMainListNode **)l);
 }
 
-extern "C" void func_0001592C(u8 *arg0) {
-    MusicList *l = (MusicList *)arg0;
+extern "C" void func_0001592C(MusicList *l) {
     func_000182AC(l, lbegin(l), lend(l));
     RbIt34 a;
     RbIt34 b;
-    a.n = (s32)func_000183B8((void **)(arg0 + 0xC));
+    a.n = (s32)func_000183B8((void **)((u8 *)l + 0xC));
     b.n = 0;
-    func_00018340(arg0 + 0xC, &a, &b);
-    VObj36 *p = *(VObj36 **)(arg0 + 0x82C);
+    func_00018340((u8 *)l + 0xC, &a, &b);
+    VObj36 *p = *(VObj36 **)((u8 *)l + 0x82C);
     if (__builtin_expect(p != 0, 0)) {
         delete p;
     }
-    p = *(VObj36 **)(arg0 + 0x830);
+    p = *(VObj36 **)((u8 *)l + 0x830);
     if (__builtin_expect(p != 0, 0)) {
         delete p;
     }
-    *(s32 *)(arg0 + 0x24) = (s32)&D_0005CE78;
-    func_00018290((s32)(arg0 + 0xC));
-    func_0001821C((MusicMainListNode **)arg0);
+    *(s32 *)((u8 *)l + 0x24) = (s32)&D_0005CE78;
+    func_00018290((s32)((u8 *)l + 0xC));
+    func_0001821C((MusicMainListNode **)l);
 }
 
 s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
