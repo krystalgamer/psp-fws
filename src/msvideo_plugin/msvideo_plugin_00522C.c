@@ -870,12 +870,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006258);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000064E8(u8 *, s32);
+extern "C" void func_000064E8(VideoStateObj *, s32);
 
 extern "C" void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 t = D_00065FB0;
     if (t) {
-        func_000064E8((u8 *) t, a3);
+        func_000064E8((VideoStateObj *) t, a3);
     }
 }
 #endif
@@ -895,7 +895,7 @@ extern "C" void func_00006628(void);
 namespace vsh { void BusyIcon_Dec(); }
 
 /* show the result dialog of the job (mode 0: ok) */
-extern "C" void func_000064E8(u8 *obj, s32 arg1) {
+extern "C" void func_000064E8(VideoStateObj *obj, s32 arg1) {
     u32 mode = arg1;
     vsh::BusyIcon_Dec();
     Msg64E8 t = D_00061A60;
@@ -908,20 +908,20 @@ extern "C" void func_000064E8(u8 *obj, s32 arg1) {
         func_0000D820((O0D820 *) p, mode != 0 ? 1.0f : 0.0f);
     }
     if (mode == 0) {
-        if (__builtin_expect(((VideoStateObj *)obj)->unk20 != 0, 0)) {
-            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk20;
-            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        if (__builtin_expect(obj->unk20 != 0, 0)) {
+            paf::PhWidget *w = (paf::PhWidget *)obj->unk20;
+            w->unk1FE = 0; w->unk1FF = 0; w->UpdateCameras();
         }
-        if (__builtin_expect(((VideoStateObj *)obj)->unk24 != 0, 0)) {
-            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk24;
-            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        if (__builtin_expect(obj->unk24 != 0, 0)) {
+            paf::PhWidget *w = (paf::PhWidget *)obj->unk24;
+            w->unk1FE = 0; w->unk1FF = 0; w->UpdateCameras();
         }
-        if (__builtin_expect(((VideoStateObj *)obj)->unk28 != 0, 0)) {
-            paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk28;
-            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        if (__builtin_expect(obj->unk28 != 0, 0)) {
+            paf::PhWidget *w = (paf::PhWidget *)obj->unk28;
+            w->unk1FE = 0; w->unk1FF = 0; w->UpdateCameras();
         }
     }
-    func_00000C38(scePaf_BB3CBD19(((VideoStateObj *)obj)->unk04, (M2C_UNK *) msg, -1), 9, mode == 0 ? func_00006628 : func_00006848);
+    func_00000C38(scePaf_BB3CBD19(obj->unk04, (M2C_UNK *) msg, -1), 9, mode == 0 ? func_00006628 : func_00006848);
 }
 /* alignment pad + the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061AA8 */
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0004642C);
@@ -4306,7 +4306,7 @@ extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 extern "C" M2C_UNK func_0000BC20(float f, struct PageBC20 *obj) {
     if (obj->f10 != 0) {
         if (obj->list != 0) {
-            ((paf::PhXmList *)(obj->list))->FocusOut(0.0f);
+            obj->list->FocusOut(0.0f);
             obj->list->HideFade(f, true, 0);
         }
         if (obj->f10 != 0) {
@@ -5209,7 +5209,7 @@ struct PhXmList_B0AC {
 struct S_B0AC {
     u8 pad0[0x24];
     void *p24;
-    PhXmList_B0AC *list28;
+    paf::PhXmList *list28;
     s32 w2C;
     s32 w30;
     u8 b34;
@@ -5220,9 +5220,9 @@ extern "C" void func_0000B0AC(S_B0AC *self) {
     if (self->list28 == 0) {
         return;
     }
-    s32 idx = self->list28->GetCurIdx();
+    s32 idx = self->list28->GetFocus();
     if (idx == self->w30) {
-        ((paf::PhXmList *)(self->list28))->AnimIconStop(idx);
+        self->list28->AnimIconStop(idx);
         if (self->b34 != 0) {
             paf::View *v = paf::View::Find(D_00062484);
             if (v != 0) {
@@ -5234,7 +5234,7 @@ extern "C" void func_0000B0AC(S_B0AC *self) {
         }
         self->w30 = -1;
     }
-    ((paf::PhXmList *)(self->list28))->DeleteItem_timer(idx);
+    self->list28->DeleteItem_timer(idx);
     if (self->p24 != 0) {
         func_00018D88(self->p24, idx);
     }
@@ -5402,11 +5402,11 @@ static inline vec4 mkvec4_D59C(float x, float y, float z, float w) {
 
 extern "C" M2C_UNK func_0000D59C(struct ObjD59C *obj) {
     if (__builtin_expect(obj->m28 != 0, 0)) {
-        ((paf::PhXmList *)(obj->m28))->FocusOut(0.0f);
+        obj->m28->FocusOut(0.0f);
         obj->m28->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-        vec4 pos = ((paf::PhWidget *)obj->m28)->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 pos = obj->m28->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
         pos.x = -144.0f;
-        ((paf::PhWidget *)obj->m28)->SetAnim(0x1000001, 200.0f, 0.0f, 4, pos);
+        obj->m28->SetAnim(0x1000001, 200.0f, 0.0f, 4, pos);
     }
     paf::View *v = (paf::View *)paf::View::Find(D_00062330);
     if (v != 0) {
@@ -5465,17 +5465,17 @@ struct PhXmList_B3E0 {
 };
 struct S_B3E0 {
     u8 pad0[0x28];
-    PhXmList_B3E0 *list28;
+    paf::PhXmList *list28;
 };
 extern "C" void func_0000B3E0(S_B3E0 *self, float f) {
     if (self->list28 == 0) {
         return;
     }
-    ((paf::PhXmList *)(self->list28))->SetOtherItemAlpha(0.0f, f, 0.0f);
-    ((paf::PhXmList *)(self->list28))->SetLabelAlpha(0.0f, f, 0.0f);
-    s32 idx = self->list28->GetCurIdx();
+    self->list28->SetOtherItemAlpha(0.0f, f, 0.0f);
+    self->list28->SetLabelAlpha(0.0f, f, 0.0f);
+    s32 idx = self->list28->GetFocus();
     Vec4_B3E0 v(-97.0f, 83.0f, 0.0f, 1.0f);
-    ((paf::PhXmList *)self->list28)->IconMove(idx, *(const vec4 *)&v, f, v.z, true);
+    self->list28->IconMove(idx, *(const vec4 *)&v, f, v.z, true);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3E0);
@@ -5533,19 +5533,18 @@ struct ListD888 {
 };
 struct ObjD888 {
     u8 pad0[0x28];
-    ListD888 *m28;
+    paf::PhXmList *m28;
     void SetFocusAlpha(bool arg1, float t);
 };
 void ObjD888::SetFocusAlpha(bool arg1, float t) {
-    ObjD888 *self = this;
-    ListD888 *m28 = self->m28;
+    paf::PhXmList *m28 = this->m28;
     if (m28 != 0) {
         if (arg1) {
-            ((paf::PhXmList *)self->m28)->IconMove(m28->GetIdx(), vec4(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f, false);
-            m28 = self->m28;
+            this->m28->IconMove(m28->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f, false);
+            m28 = this->m28;
         }
-        ((paf::PhXmList *)(m28))->SetLabelAlpha(1.0f, t, t);
-        ((paf::PhXmList *)(self->m28))->SetOtherItemAlpha(0.5f, t, t);
+        m28->SetLabelAlpha(1.0f, t, t);
+        this->m28->SetOtherItemAlpha(0.5f, t, t);
     }
 }
 extern const s32 kVtblHdr_46E5C[3] = { 0, 0, 0 };
