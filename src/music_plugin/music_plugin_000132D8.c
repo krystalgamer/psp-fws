@@ -135,20 +135,20 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-extern "C" void *func_0000150C(VWStr178 *self, const u16 *s, s32 n) {
-    if (self->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(self->buf);
+void *VWStr178::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
     }
     if (s != NULL && *s != 0) {
-        self->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        self->len = n;
-        sce_paf_private_memcpy(self->buf, (void *) s, n << 1);
-        self->buf[n] = 0;
-        return self;
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, (void *) s, n << 1);
+        buf[n] = 0;
+        return this;
     }
-    self->buf = (u16 *) &PRX_ZERO;
-    self->len = 0;
-    return self;
+    buf = (u16 *) &PRX_ZERO;
+    len = 0;
+    return this;
 }
 
 struct VStr178 { char *buf; s32 len; };
