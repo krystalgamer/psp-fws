@@ -1960,7 +1960,47 @@ M2C_UNK *func_000EF43C(void) {
 }
 #endif
 
+#if FW_VERSION < 270
+union PafFloatBits {
+    float f;
+    u32 u;
+    struct {
+        u32 mant : 23;
+        u32 exp : 8;
+        u32 sign : 1;
+    } b;
+};
+
+union PafDoubleBits {
+    double d;
+    struct {
+        u32 lo;
+        u32 hi;
+    } p;
+};
+
+extern "C" double func_000BEE80(float x) {
+    PafDoubleBits out;
+    if (x != x) {
+        out.p.lo = 0;
+        out.p.hi = 0x7FF80000;
+        return out.d;
+    }
+    PafFloatBits in;
+    in.f = x;
+    if ((in.u & 0x7FFFFFFF) == 0) {
+        return 0.0;
+    }
+    u32 exp = (in.b.exp + 0x380) << 20;
+    u32 sign = (u32)in.b.sign << 31;
+    s32 mant = in.b.mant;
+    out.p.hi = sign | exp | (u32)(mant >> 3);
+    out.p.lo = (u32)mant << 29;
+    return out.d;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEE80);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEEE0);
 
