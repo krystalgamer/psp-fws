@@ -32,7 +32,8 @@ Class_000250D0::~Class_000250D0() {
     }
 }
 
-extern "C" void func_0001FD28(Class_000250D0 *self) {
+void Class_000250D0::LoadExif() {
+    Class_000250D0 *self = this;
     void *fp = sce_paf_private_fopen(self->GetName().buf, "rb");
     if (fp != NULL) {
         u8 hdr[2];

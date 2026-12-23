@@ -871,7 +871,8 @@ struct Obj17B5C {
     const char *unk20;
 };
 
-extern "C" void func_00017B5C(Unk_D_00031B40 *self, s32 dir) {
+void Unk_D_00031B40::Zoom(s32 dir) {
+    Unk_D_00031B40 *self = this;
     if (((Sub4_17B5C *)self->unk4)->vfunc10() != 0) {
         return;
     }
@@ -947,7 +948,8 @@ struct Widget17ECC {
     const vec4 &GetScale() const { return scale230; }
 };
 
-extern "C" void func_00017ECC(Unk_D_00031B40 *self, s32 dir) {
+void Unk_D_00031B40::Pan(s32 dir) {
+    Unk_D_00031B40 *self = this;
     if (dir != 4) {
         char buf[0x20];
         ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
@@ -1436,7 +1438,8 @@ static inline paf::PhWidget *FindText4B2C(const char *name) {
     return 0;
 }
 
-extern "C" void func_00004B2C(Unk_D_00031B40 *self, const char *texName) {
+void Unk_D_00031B40::UpdateGuide(const char *texName) {
+    Unk_D_00031B40 *self = this;
     if (((Item4B2C *)self->unk4)->v10() != 0) {
         return;
     }
@@ -1705,7 +1708,8 @@ static inline const vec4 &GetScale5534(paf::PhWidget *w) {
     return *(const vec4 *)((u8 *)w + 0x230);
 }
 
-extern "C" void func_00005534(Unk_D_00031B40 *self) {
+void Unk_D_00031B40::UpdateView() {
+    Unk_D_00031B40 *self = this;
     if (((Sub4_5534 *)self->unk4)->v10() != 0) {
         return;
     }
@@ -2447,7 +2451,8 @@ struct W1B7B4 {
     virtual void SetAnim(s32, float, float, s32, const vec4 &);
 };
 
-extern "C" void func_0001B7B4(Unk_D_00031B40 *self) {
+void Unk_D_00031B40::HideOverlay() {
+    Unk_D_00031B40 *self = this;
     W1B7B4 *w = (W1B7B4 *) D_00031B30->FindWidget((const char *) &D_000301C4);
     if (w != 0) {
         w->v54(1, 0.3f);
@@ -2762,7 +2767,8 @@ static inline WStr7BF0 DateStr7BF0(Item7BF0 *it) {
     return ((WStr7BF0 (*)(Quad)) func_000205C0)(func_0001A6C8(it));
 }
 
-extern "C" void func_00007BF0(Unk_D_00031B40 *self) {
+void Unk_D_00031B40::UpdateInfoBar() {
+    Unk_D_00031B40 *self = this;
     if (self->unk1D == 0 || self->unk4 == 0) return;
 
     WStr7BF0 s1;

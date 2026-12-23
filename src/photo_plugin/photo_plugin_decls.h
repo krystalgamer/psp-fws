@@ -1200,6 +1200,14 @@ struct Unk_D_00031B40 {
     s32 unk28;
     u8 pad2C[0x10];
     u8 unk3C;
+#ifdef __cplusplus
+    void Zoom(s32 dir);
+    void Pan(s32 dir);
+    void UpdateGuide(const char *texName);
+    void UpdateView();
+    void HideOverlay();
+    void UpdateInfoBar();
+#endif
 };
 
 struct Unk_D_00031B84 {
