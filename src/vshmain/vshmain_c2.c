@@ -1529,7 +1529,17 @@ void func_0000DC08(VshMainObj *obj) {
     obj->unk88 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DC28);
+void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d) {
+    m->unk11D = false;
+    d->unk0 = false;
+    d->unk1 = false;
+    d->unk4 = 0;
+    d->title = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+    d->unk18 = 0xB;
+    d->unk14 = 0;
+    d->unk28 = false;
+    d->unk1C = d->title;
+}
 
 s32 func_0001BF38(Unk_D_0003089C *arg0) {
     func_0001E5E4(&arg0->dims);
