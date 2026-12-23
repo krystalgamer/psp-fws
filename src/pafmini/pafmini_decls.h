@@ -4223,6 +4223,16 @@ public:
     inline PSJSValue(PSJSValueImpl *p);
     inline PSJSValue(PSJSValue const &o);
     inline PSJSObject *GetObject() const;
+    #ifdef __cplusplus
+    int ToNumber(int *outInt, float *outFloat) const;
+    PSJSValue ToPrimitive() const;
+    PSJSValue ToStringVal() const;
+    unsigned short ToUint16() const;
+    PSJSValue Eval1(const struct PSJSContext &ctx) const;
+    PSJSValue Eval2(const struct PSJSContext &ctx) const;
+    PSJSValue Eval3(const struct PSJSContext &ctx) const;
+    void SetProto(const PSJSValue &proto);
+#endif
 };
 class PSJSObject {
 public:
@@ -10056,13 +10066,13 @@ extern const float D_000FF660;
 extern const float D_000FF664;
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
-void func_0003C130(void *, s32, s32, s32, s32, s32);
+void func_0003C130(void *, s32, s32, u16 *, u16 *, s32);
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
-void func_0003C400(void *, s32, s32, s32, s32, s32);
+void func_0003C400(void *, s32, s32, u32 *, u32 *, s32);
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
-void func_0003C6D0(void *, s32, s32, s32, s32, s32);
+void func_0003C6D0(void *, s32, s32, u8 *, u8 *, s32);
 #endif
 #if (FW_VERSION == 100)
 extern s32 D_000E160C;

@@ -242,6 +242,7 @@ struct PhList_78D54 {
     paf::PhWidget *parent6B0;
     Widget_78D54 *scroll;
     RowsVec_78D54 rows;
+    s32 SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols);
 };
 
 struct Vec_79FE0;
@@ -254,8 +255,8 @@ struct PhListLayout_79EC8;
 void func_00079EC8(PhListLayout_79EC8 *);
 }
 
-extern "C" s32 func_00078D54(PhList_78D54 *self, s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
-    if (self->inited != 0) {
+s32 PhList_78D54::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
+    if (this->inited != 0) {
         return -1;
     }
     if (visRows == 0) {
@@ -268,75 +269,76 @@ extern "C" s32 func_00078D54(PhList_78D54 *self, s32 totalRows, s32 visRows, s32
     if (totalRows < 0 || visRows < 0 || firstRow < 0 || (totalRows - maxVis) < firstRow || cols < 1) {
         return -1;
     }
-    self->f344 = 0x7FFFFFFF;
-    self->totalRows = totalRows;
-    self->visRows = visRows;
-    self->maxVis = maxVis;
-    self->f348 = 0;
-    self->firstRow = firstRow;
-    self->cols = cols;
-    self->inited = true;
-    self->scrollPos = (float)firstRow;
+    this->f344 = 0x7FFFFFFF;
+    this->totalRows = totalRows;
+    this->visRows = visRows;
+    this->maxVis = maxVis;
+    this->f348 = 0;
+    this->firstRow = firstRow;
+    this->cols = cols;
+    this->inited = true;
+    this->scrollPos = (float)firstRow;
 
-    for (ChildIt_78D54 it = self->children.begin(); it != self->children.end(); it++) {
+    for (ChildIt_78D54 it = this->children.begin(); it != this->children.end(); it++) {
         Widget_78D54 *w = (Widget_78D54 *)(*it);
         if (w->IsInherit((const char *)paf::PhScroll::WidgetType())) {
-            self->scroll = (Widget_78D54 *)(*it);
-            func_0007EFAC(self->scroll, (float)(totalRows - 1));
-            func_0007F070(self->scroll, (float)(maxVis - 1));
-            ((void (*)(void *, float))func_0007F134)(self->scroll, (float)firstRow);
+            this->scroll = (Widget_78D54 *)(*it);
+            func_0007EFAC(this->scroll, (float)(totalRows - 1));
+            func_0007F070(this->scroll, (float)(maxVis - 1));
+            ((void (*)(void *, float))func_0007F134)(this->scroll, (float)firstRow);
             if (visRows < totalRows) {
-                self->scroll->Show();
+                this->scroll->Show();
             } else {
-                self->scroll->Hide();
+                this->scroll->Hide();
             }
             break;
         }
     }
 
     s32 nRows = visRows + 1;
-    func_00079FE0((Vec_79FE0 *)&self->rows, nRows);
+    func_00079FE0((Vec_79FE0 *)&this->rows, nRows);
     for (s32 r = 0; r < nRows; r++) {
-        func_0007611C(&self->rows[r], cols);
+        func_0007611C(&this->rows[r], cols);
         for (s32 c = 0; c < cols; c++) {
-            self->rows[r][c] = new PhLabelText_78D54(self->parent6B0, 0);
-            self->rows[r][c]->SetStyleI(0xE, (self->f360 & ~0xF0) | 0x30);
-            self->rows[r][c]->SetStyleI(0xF, 0x70);
-            self->rows[r][c]->SetStyleF(0x1B, 7.605f);
-            self->rows[r][c]->SetStyleV(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            self->rows[r][c]->SetStyleV(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            func_000767EC(self->rows[r][c], 0, (s32)&self->color380);
+            this->rows[r][c] = new PhLabelText_78D54(this->parent6B0, 0);
+            this->rows[r][c]->SetStyleI(0xE, (this->f360 & ~0xF0) | 0x30);
+            this->rows[r][c]->SetStyleI(0xF, 0x70);
+            this->rows[r][c]->SetStyleF(0x1B, 7.605f);
+            this->rows[r][c]->SetStyleV(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            this->rows[r][c]->SetStyleV(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            func_000767EC(this->rows[r][c], 0, (s32)&this->color380);
             {
-                Widget_78D54 *w = self->rows[r][c];
+                Widget_78D54 *w = this->rows[r][c];
                 w->SetScale(vec4(1.0f, 1.0f, 1.0f, 1.0f));
                 ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
             }
             {
-                Widget_78D54 *w = self->rows[r][c];
-                w->SetAlpha(1, self->f208);
+                Widget_78D54 *w = this->rows[r][c];
+                w->SetAlpha(1, this->f208);
                 ((paf::PhHandler *)w)->KillTimerCB(0x1000003);
             }
-            self->rows[r][c]->SetShowState(2);
-            self->rows[r][c]->Hide();
+            this->rows[r][c]->SetShowState(2);
+            this->rows[r][c]->Hide();
         }
     }
-    func_00060BA0((PhListLayout_60BA0 *)self);
-    func_00060D24((PhList_60D24 *)self);
-    func_00079EC8((PhListLayout_79EC8 *)self);
+    func_00060BA0((PhListLayout_60BA0 *)this);
+    func_00060D24((PhList_60D24 *)this);
+    func_00079EC8((PhListLayout_79EC8 *)this);
     return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00078D54);
 #endif
 
-extern "C" s32 func_0005F498(char *self, s32 idx) {
-    if (*(u8 *) (self + 0x330) == 0) return -1;
+struct Lst_5F498 { s32 Method(s32 idx); };
+s32 Lst_5F498::Method(s32 idx) {
+    if (*(u8 *) (((char *)this) + 0x330) == 0) return -1;
     if (idx < 0) return -1;
-    if (idx >= *(s32 *) (self + 0x338)) return -1;
-    if (idx >= *(s32 *) (self + 0x344) && *(s32 *) (self + 0x348) >= idx) {
+    if (idx >= *(s32 *) (((char *)this) + 0x338)) return -1;
+    if (idx >= *(s32 *) (((char *)this) + 0x344) && *(s32 *) (((char *)this) + 0x348) >= idx) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         ev.unkC = idx;
-        ((paf::PhHandler *) self)->DoCallBack(0x80001, &ev);
+        ((paf::PhHandler *) ((char *)this))->DoCallBack(0x80001, &ev);
     }
     return 0;
 }
@@ -485,22 +487,23 @@ struct PhListLayout_794FC {
     float scrollPos;
     u8 pad358[0x6B4 - 0x358];
     void *scroll;
+    s32 GetItem(s32 idx);
 };
 
-extern "C" s32 func_000794FC(PhListLayout_794FC *self, s32 idx) {
-    if (self->unk330 == 0) {
+s32 PhListLayout_794FC::GetItem(s32 idx) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    if (idx < 0 || self->itemNum - self->showNum < idx) {
+    if (idx < 0 || this->itemNum - this->showNum < idx) {
         return -1;
     }
-    self->topIdx = idx;
-    ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
-    self->scrollPos = (float)idx;
-    func_00060BA0((PhListLayout_60BA0 *)self);
-    func_00079EC8((PhListLayout_79EC8 *)self);
-    if (self->scroll != 0) {
-        func_0007F134((u8 *)self->scroll, self->scrollPos);
+    this->topIdx = idx;
+    ((paf::PhHandler *)this)->KillTimerCB(0x100000A);
+    this->scrollPos = (float)idx;
+    func_00060BA0((PhListLayout_60BA0 *)this);
+    func_00079EC8((PhListLayout_79EC8 *)this);
+    if (this->scroll != 0) {
+        func_0007F134((u8 *)this->scroll, this->scrollPos);
     }
     return 0;
 }
@@ -529,22 +532,23 @@ struct PhListLayout_600A4 {
     float animEnd;
     u8 pad360[0x6B4 - 0x360];
     void *scroll;
+    s32 GetItem(s32 idx);
 };
 
-extern "C" s32 func_000600A4(PhListLayout_600A4 *self, s32 idx) {
-    if (self->unk330 == 0) {
+s32 PhListLayout_600A4::GetItem(s32 idx) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    if (idx < 0 || self->itemNum - self->showNum < idx) {
+    if (idx < 0 || this->itemNum - this->showNum < idx) {
         return -1;
     }
-    self->topIdx = idx;
-    self->animStart = self->scrollPos;
-    self->animEnd = (float)idx;
-    ((void (*)(void *, int, int, void *, int, float, float))scePaf_DDA68BE8)(self, 0x100000A, 0, (void *)func_000610A4, 0, 200.0f, 0.0f);
-    func_00079EC8((PhListLayout_79EC8 *)self);
-    if (self->scroll != 0) {
-        func_000679A4(self->scroll, self->animEnd, 200.0f, 0);
+    this->topIdx = idx;
+    this->animStart = this->scrollPos;
+    this->animEnd = (float)idx;
+    ((void (*)(void *, int, int, void *, int, float, float))scePaf_DDA68BE8)(this, 0x100000A, 0, (void *)func_000610A4, 0, 200.0f, 0.0f);
+    func_00079EC8((PhListLayout_79EC8 *)this);
+    if (this->scroll != 0) {
+        func_000679A4(this->scroll, this->animEnd, 200.0f, 0);
     }
     return 0;
 }
@@ -594,18 +598,19 @@ struct PhListLayout_796DC {
     s32 maxShow;
     u8 pad340[0x6B8 - 0x340];
     PhListVec_796DC rows;
+    void Swap1(s32 from, s32 to);
 };
 
-extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
+void PhListLayout_796DC::Swap1(s32 from, s32 to) {
     for (s32 i = from; i <= to; i++) {
-        if (i < 0 || i >= self->itemNum) {
+        if (i < 0 || i >= this->itemNum) {
             continue;
         }
-        s32 row = i % (self->maxShow + 1);
-        float y = -self->rowH * (float)i;
+        s32 row = i % (this->maxShow + 1);
+        float y = -this->rowH * (float)i;
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        for (u32 j = 0; j < self->rows[row].count; j++) {
-            paf::PhWidget *w = self->rows[row][j];
+        for (u32 j = 0; j < this->rows[row].count; j++) {
+            paf::PhWidget *w = this->rows[row][j];
             vec4 pos;
             pos.x = 0.0f;
             pos.y = y;
@@ -613,13 +618,13 @@ extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
             pos.w = 1.0f;
             w->SetPos_ontimer(pos, 0);
             w->KillTimerCB(0x1000001);
-            paf::PhWidget *w2 = self->rows[row][j];
+            paf::PhWidget *w2 = this->rows[row][j];
             *(u8 *)((char *)w2 + 0x1FE) = 1;
             *(u8 *)((char *)w2 + 0x1FF) = 1;
             w2->UpdateCameras();
         }
         ev.unkC = i;
-        ((paf::PhHandler *)self)->DoCallBack(0x80001, &ev);
+        ((paf::PhHandler *)this)->DoCallBack(0x80001, &ev);
     }
 }
 #else
@@ -664,6 +669,7 @@ struct PhListLayout_798A0 {
     s32 maxShow;
     u8 pad340[0x6B8 - 0x340];
     PhListVec_798A0 rows;
+    void Swap2(s32 from, s32 to);
 };
 
 struct WStr_798A0 {
@@ -680,15 +686,15 @@ struct WStr_798A0 {
     }
 };
 
-extern "C" void func_000798A0(PhListLayout_798A0 *self, s32 from, s32 to) {
+void PhListLayout_798A0::Swap2(s32 from, s32 to) {
     for (s32 i = from; i <= to; i++) {
-        if (i < 0 || i >= self->itemNum) {
+        if (i < 0 || i >= this->itemNum) {
             continue;
         }
-        s32 row = i % (self->maxShow + 1);
+        s32 row = i % (this->maxShow + 1);
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        for (u32 j = 0; j < self->rows[row].count; j++) {
-            PhLabel_798A0 *w = self->rows[row][j];
+        for (u32 j = 0; j < this->rows[row].count; j++) {
+            PhLabel_798A0 *w = this->rows[row][j];
             *(u8 *)((char *)w + 0x1FE) = 0;
             *(u8 *)((char *)w + 0x1FF) = 0;
             ((paf::PhWidget *)w)->UpdateCameras();
@@ -697,17 +703,17 @@ extern "C" void func_000798A0(PhListLayout_798A0 *self, s32 from, s32 to) {
             col.y = 0.0f;
             col.z = 0.0f;
             col.w = 1.0f;
-            PhLabel_798A0 *w2 = self->rows[row][j];
+            PhLabel_798A0 *w2 = this->rows[row][j];
             w2->vptr->v74(w2, 0x12, col);
-            PhLabel_798A0 *w3 = self->rows[row][j];
+            PhLabel_798A0 *w3 = this->rows[row][j];
             {
                 WStr_798A0 empty(&D_000D87F4);
                 w3->vptr->vB0(w3, &empty, 0);
             }
-            ((paf::PhLabelText *)self->rows[row][j])->ReleaseSurface();
+            ((paf::PhLabelText *)this->rows[row][j])->ReleaseSurface();
         }
         ev.unkC = i;
-        ((paf::PhHandler *)self)->DoCallBack(0x80002, &ev);
+        ((paf::PhHandler *)this)->DoCallBack(0x80002, &ev);
     }
 }
 #else
@@ -747,15 +753,16 @@ struct PhListLayout_607D4 {
     s32 maxShow;
     u8 pad340[0x6B8 - 0x340];
     PhListVec_607D4 rows;
+    void SetPos(s32 idx, float f);
 };
 
-extern "C" void func_000607D4(PhListLayout_607D4 *self, s32 idx, float f) {
-    if (idx < 0 || idx >= self->itemNum) {
+void PhListLayout_607D4::SetPos(s32 idx, float f) {
+    if (idx < 0 || idx >= this->itemNum) {
         return;
     }
-    s32 row = idx % (self->maxShow + 1);
-    for (u32 j = 0; j < self->rows[row].count; j++) {
-        PhItem_607D4 *it = self->rows[row][j];
+    s32 row = idx % (this->maxShow + 1);
+    for (u32 j = 0; j < this->rows[row].count; j++) {
+        PhItem_607D4 *it = this->rows[row][j];
         it->vptr->v70(it, 0x14, f);
     }
 }
@@ -913,17 +920,18 @@ INCLUDE_ASM("nonmatchings/pafmini_078838", func_00079EC8);
 
 extern const float D_000D8884;
 
-extern "C" void func_000610A4(char *self, float *p) {
+struct Lst_610A4 { void Method(float *p); };
+void Lst_610A4::Method(float *p) {
     float t = p[4];
     float v;
     if (t < D_000D8884) {
-        float a = *(float *)(self + 0x358);
-        v = (*(float *)(self + 0x35C) - a) * t + a;
+        float a = *(float *)(((char *)this) + 0x358);
+        v = (*(float *)(((char *)this) + 0x35C) - a) * t + a;
     } else {
-        v = *(float *)(self + 0x35C);
+        v = *(float *)(((char *)this) + 0x35C);
     }
-    *(float *)(self + 0x354) = v;
-    func_00060BA0((PhListLayout_60BA0 *)self);
+    *(float *)(((char *)this) + 0x354) = v;
+    func_00060BA0((PhListLayout_60BA0 *)((char *)this));
 }
 
 #if FW_VERSION == 100
@@ -945,35 +953,36 @@ struct Vec_79FE0 {
     Elem_79FE0 *data;
     s32 size;
     s32 cap;
+    void Resize(s32 new_size);
 };
 
-extern "C" void func_00079FE0(Vec_79FE0 *self, s32 new_size) {
-    if (new_size < self->size) {
-        s32 cap = self->cap;
-        while (new_size < self->size) {
-            self->data[self->size - 1].~Elem_79FE0();
-            self->size--;
-            if (self->size < cap - 20) {
+void Vec_79FE0::Resize(s32 new_size) {
+    if (new_size < this->size) {
+        s32 cap = this->cap;
+        while (new_size < this->size) {
+            this->data[this->size - 1].~Elem_79FE0();
+            this->size--;
+            if (this->size < cap - 20) {
                 cap -= 10;
             }
         }
-        if (self->cap != cap) {
-            func_0005AE7C((s32) self, cap);
+        if (this->cap != cap) {
+            func_0005AE7C((s32) this, cap);
         }
-    } else if (self->size < new_size) {
-        s32 cap = self->cap;
+    } else if (this->size < new_size) {
+        s32 cap = this->cap;
         while (cap < new_size) {
             cap += 10;
         }
-        if (self->cap != cap) {
-            func_0005AE7C((s32) self, cap);
+        if (this->cap != cap) {
+            func_0005AE7C((s32) this, cap);
         }
         Elem_79FE0 val;
-        for (s32 i = self->size; i < new_size; i++) {
-            Elem_79FE0 *p = &self->data[i];
+        for (s32 i = this->size; i < new_size; i++) {
+            Elem_79FE0 *p = &this->data[i];
             if (p != 0) new (p) Elem_79FE0(val);
         }
-        self->size = new_size;
+        this->size = new_size;
     }
 }
 #else

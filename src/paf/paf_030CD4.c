@@ -16,8 +16,8 @@ static inline const u16 *str_c_str_33468(const PSJSValueImpl *impl) {
     return *(const u16 **)((const u8 *)s + 8);
 }
 
-extern "C" int func_00033468(const PSJSValue *self, int *outInt, float *outFloat) {
-    const PSJSValueImpl *impl = self->impl;
+int PSJSValue::ToNumber(int *outInt, float *outFloat) const {
+    const PSJSValueImpl *impl = this->impl;
     if (impl == NULL) {
         return 0;
     }
@@ -177,57 +177,57 @@ struct PSJSObjV_33A88 {
 };
 
 
-extern "C" PSJSValue func_00033A88(const PSJSValue *self) {
-    const PSJSContext *ctx = ((PSJSObjV_33A88 *)self->impl->obj)->ctx;
+PSJSValue PSJSValue::ToPrimitive() const {
+    const PSJSContext *ctx = ((PSJSObjV_33A88 *)this->impl->obj)->ctx;
     PSJSValue fn;
     fn.impl = 0;
-    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
+    if (this->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
         PSJSValue res;
         res.impl = 0;
-        PSJSValue thisVal(*self);
+        PSJSValue thisVal(*this);
         if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &res) == 0) {
-            if (res.impl->type != 9 || res.impl->obj != self->impl->obj) {
+            if (res.impl->type != 9 || res.impl->obj != this->impl->obj) {
                 return res;
             }
         }
     }
-    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
+    if (this->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
         PSJSValue res;
         res.impl = 0;
-        PSJSValue thisVal(*self);
+        PSJSValue thisVal(*this);
         if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &res) == 0) {
-            if (res.impl->type != 9 || res.impl->obj != self->impl->obj) {
+            if (res.impl->type != 9 || res.impl->obj != this->impl->obj) {
                 return res;
             }
         }
     }
-    return ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)self->impl->obj)->vtable[5])(self->impl->obj, 1);
+    return ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)this->impl->obj)->vtable[5])(this->impl->obj, 1);
 }
 
-extern "C" PSJSValue func_00033CF8(const PSJSValue *self) {
-    const PSJSContext *ctx = ((PSJSObjV_33A88 *)self->impl->obj)->ctx;
+PSJSValue PSJSValue::ToStringVal() const {
+    const PSJSContext *ctx = ((PSJSObjV_33A88 *)this->impl->obj)->ctx;
     PSJSValue ret;
     ret.impl = 0;
     PSJSValue fn;
     fn.impl = 0;
-    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
-        PSJSValue thisVal(*self);
+    if (this->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
+        PSJSValue thisVal(*this);
         if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
-            if (ret.impl->type != 9 || ret.impl->obj != self->impl->obj) {
+            if (ret.impl->type != 9 || ret.impl->obj != this->impl->obj) {
                 return ret;
             }
         }
     }
-    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
-        PSJSValue thisVal(*self);
+    if (this->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
+        PSJSValue thisVal(*this);
         if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
-            if (ret.impl->type != 9 || ret.impl->obj != self->impl->obj) {
+            if (ret.impl->type != 9 || ret.impl->obj != this->impl->obj) {
                 return ret;
             }
         }
     }
-    ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)self->impl->obj)->vtable[5])(self->impl->obj, 0);
-    if (ret.impl->type == 9 && ret.impl->obj == self->impl->obj) {
+    ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)this->impl->obj)->vtable[5])(this->impl->obj, 0);
+    if (ret.impl->type == 9 && ret.impl->obj == this->impl->obj) {
         ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)ret.impl->obj)->vtable[5])(ret.impl->obj, 1);
     }
     return ret;
@@ -256,7 +256,7 @@ int PSJSValue::ToInt32() const {
         return 0;
     }
     case 9: {
-        PSJSValue t = func_00033CF8(this);
+        PSJSValue t = this->ToStringVal();
         int r = t.ToInt32();
         return r;
     }
@@ -280,7 +280,7 @@ unsigned int PSJSValue::ToUint32() const {
         return 0;
     }
     case 9: {
-        PSJSValue t = func_00033CF8(this);
+        PSJSValue t = this->ToStringVal();
         unsigned r = t.ToUint32();
         return r;
     }
@@ -288,8 +288,8 @@ unsigned int PSJSValue::ToUint32() const {
     }
 }
 
-extern "C" unsigned short func_00034170(const PSJSValue *self) {
-    PSJSValueImpl *v = self->impl;
+unsigned short PSJSValue::ToUint16() const {
+    PSJSValueImpl *v = this->impl;
     if (v == 0) return 0;
     switch (v->type) {
     case 2: return v->b != 0;
@@ -298,14 +298,14 @@ extern "C" unsigned short func_00034170(const PSJSValue *self) {
     case 8: {
         int i;
         float f;
-        int k = func_00033468(self, &i, &f);
+        int k = func_00033468(this, &i, &f);
         if (k == 3) return (unsigned short)i;
         if (k == 4) return (unsigned short)(unsigned)f;
         return 0;
     }
     case 9: {
-        PSJSValue t = func_00033CF8(self);
-        unsigned short r = func_00034170(&t);
+        PSJSValue t = this->ToStringVal();
+        unsigned short r = t.ToUint16();
         return r;
     }
     default: return 0;
@@ -328,7 +328,7 @@ float PSJSValue::ToFloat() const {
         return 0.0f;
     }
     case 9: {
-        PSJSValue t = func_00033CF8(this);
+        PSJSValue t = this->ToStringVal();
         float r = t.ToFloat();
         return r;
     }
@@ -419,7 +419,7 @@ psjsstring PSJSValue::ToString() const {
         case 4: return func_00031C84(v->f);
         case 8: return psjsstring(*v->str);
         case 9: {
-            PSJSValue p = func_00033A88(this);
+            PSJSValue p = this->ToPrimitive();
             return p.ToString();
         }
         default: t = *(PSJSValueType *)&v->type; break;
@@ -448,11 +448,9 @@ bool PSJSValue::ToBool() const {
     }
 }
 
-extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx);
-extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx);
 
-extern "C" PSJSValue func_00031F70(const PSJSValue *self, const PSJSContext &ctx) {
-    PSJSValueImpl *v = self->impl;
+PSJSValue PSJSValue::Eval1(const PSJSContext &ctx) const {
+    PSJSValueImpl *v = this->impl;
     PSJSObject *o;
     PSJSValueImpl *r;
 
@@ -461,15 +459,15 @@ extern "C" PSJSValue func_00031F70(const PSJSValue *self, const PSJSContext &ctx
     } else {
         switch (v->type) {
         case 2:
-            o = new Class_00126230(ctx, self->impl->b);
+            o = new Class_00126230(ctx, this->impl->b);
             r = PSJSValueImpl::NewFromPool(ctx, o);
             break;
         case 3:
-            o = new Class_0016FFC0(ctx, self->impl->i);
+            o = new Class_0016FFC0(ctx, this->impl->i);
             r = PSJSValueImpl::NewFromPool(ctx, o);
             break;
         case 4:
-            o = new Class_0016FE50(ctx, 0, self->impl->f);
+            o = new Class_0016FE50(ctx, 0, this->impl->f);
             r = PSJSValueImpl::NewFromPool(ctx, o);
             break;
         case 5:
@@ -485,7 +483,7 @@ extern "C" PSJSValue func_00031F70(const PSJSValue *self, const PSJSContext &ctx
             r = PSJSValueImpl::NewFromPool(ctx, o);
             break;
         case 8:
-            o = new Class_00170818(ctx, (s32 **) self->impl->i);
+            o = new Class_00170818(ctx, (s32 **) this->impl->i);
             r = PSJSValueImpl::NewFromPool(ctx, o);
             break;
         case 9:
@@ -498,8 +496,8 @@ extern "C" PSJSValue func_00031F70(const PSJSValue *self, const PSJSContext &ctx
     return PSJSValue(r);
 }
 
-extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx) {
-    PSJSValueImpl *v = self->impl;
+PSJSValue PSJSValue::Eval2(const PSJSContext &ctx) const {
+    PSJSValueImpl *v = this->impl;
     PSJSValueImpl *r;
 
     if (v == 0) {
@@ -517,7 +515,7 @@ extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx
         case 8: {
             int iv;
             float fv;
-            int t = func_00033468(self, &iv, &fv);
+            int t = func_00033468(this, &iv, &fv);
             switch (t) {
             case 4:
                 r = PSJSValueImpl::NewFromPool(ctx, fv);
@@ -538,8 +536,8 @@ extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx
             break;
         }
         case 9: {
-            PSJSValue tmp = func_00033CF8(self);
-            return func_00032134(&tmp, ctx);
+            PSJSValue tmp = this->ToStringVal();
+            return tmp.Eval2(ctx);
         }
         default:
             r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 5);
@@ -550,8 +548,8 @@ extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx
 }
 
 
-extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx) {
-    PSJSValueImpl *v = self->impl;
+PSJSValue PSJSValue::Eval3(const PSJSContext &ctx) const {
+    PSJSValueImpl *v = this->impl;
     PSJSValueImpl *r;
 
     if (v == 0 || (unsigned) v->type > 9) {
@@ -569,7 +567,7 @@ extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx
         case 8: {
             int iv;
             float fv;
-            int t = func_00033468(self, &iv, &fv);
+            int t = func_00033468(this, &iv, &fv);
             switch (t) {
             case 4:
                 r = PSJSValueImpl::NewFromPool(ctx, (int) fv);
@@ -590,8 +588,8 @@ extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx
             break;
         }
         case 9: {
-            PSJSValue tmp = func_00033CF8(self);
-            return func_00034D44(&tmp, ctx);
+            PSJSValue tmp = this->ToStringVal();
+            return tmp.Eval3(ctx);
         }
         default:
             r = PSJSValueImpl::NewFromPool(ctx, 0);
@@ -605,9 +603,9 @@ extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx
 
 
 #if FW_VERSION == 100
-extern "C" void func_00032428(PSJSValue *self, const PSJSValue &proto) {
-    if (self->impl != 0 && self->impl->type == 9) {
-        self->impl->obj->proto = proto;
+void PSJSValue::SetProto(const PSJSValue &proto) {
+    if (this->impl != 0 && this->impl->type == 9) {
+        this->impl->obj->proto = proto;
     }
 }
 #else
@@ -842,20 +840,20 @@ extern "C" bool func_000352C0(const PSJSContext &ctx, const PSJSValue &a, const 
     }
 
     if (a.impl != 0 && a.impl->type == 2) {
-        PSJSValue t = func_00032134(&a, ctx);
+        PSJSValue t = a.Eval2(ctx);
         return func_000352C0(ctx, t, b);
     }
     if (b.impl != 0 && b.impl->type == 2) {
-        PSJSValue t = func_00032134(&b, ctx);
+        PSJSValue t = b.Eval2(ctx);
         return func_000352C0(ctx, a, t);
     }
 
     if (IsNumOrStr_32030(a) && b.impl != 0 && b.impl->type == 9) {
-        PSJSValue t = func_00033CF8(&b);
+        PSJSValue t = b.ToStringVal();
         return func_000352C0(ctx, a, t);
     }
     if (a.impl != 0 && a.impl->type == 9 && IsNumOrStr_32030(b)) {
-        PSJSValue t = func_00033CF8(&a);
+        PSJSValue t = a.ToStringVal();
         return func_000352C0(ctx, t, b);
     }
 
@@ -939,18 +937,18 @@ static inline bool isInt_35AB8(const PSJSValue &v) { return v.impl != 0 && v.imp
 
 extern "C" s32 func_00035AB8(const PSJSContext &ctx, const PSJSValue &a, const PSJSValue &b) {
     if (isObj_35AB8(a)) {
-        PSJSValue pa = func_00033CF8(&a);
+        PSJSValue pa = a.ToStringVal();
         return func_00035AB8(ctx, pa, b);
     }
     if (isObj_35AB8(b)) {
-        PSJSValue pb = func_00033CF8(&b);
+        PSJSValue pb = b.ToStringVal();
         return func_00035AB8(ctx, a, pb);
     }
     if (isStr_35AB8(a) && isStr_35AB8(b)) {
         return func_0002F5B8(a.impl->str, b.impl->str) < 0 ? 1 : 2;
     }
-    PSJSValue na = func_00032134(&a, ctx);
-    PSJSValue nb = func_00032134(&b, ctx);
+    PSJSValue na = a.Eval2(ctx);
+    PSJSValue nb = b.Eval2(ctx);
     if (isNaN_35AB8(na)) {
         return 0;
     }

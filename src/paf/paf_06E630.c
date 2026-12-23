@@ -123,46 +123,46 @@ s32 func_000C72A0(void) {
 }
 
 extern "C" void func_000C8C60(void *, void *);
-extern "C" void func_000C72AC(char *self, s32 a1);
 
-extern "C" void func_000C72AC(char *self, s32 a1) {
+struct H_C72AC { void Method(s32 a1); };
+void H_C72AC::Method(s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
-    *(const void **)self = D_00199230;
-    *(const void **)(self + 4) = ((char*)&D_001ABCF0);
-    *(s32 *)(self + 0x14) = a1;
-    *(s32 *)(self + 8) = 0;
-    *(s32 *)(self + 0x10) = 0;
-    *(char *)(self + 0x18) = 0;
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x150, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x160, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x170, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
-    func_000C8C60(self + 0x1A0, t2);
-    *(s32 *)(self + 0x1AC) = 0;
+    *(const void **)((char *)this) = D_00199230;
+    *(const void **)(((char *)this) + 4) = ((char*)&D_001ABCF0);
+    *(s32 *)(((char *)this) + 0x14) = a1;
+    *(s32 *)(((char *)this) + 8) = 0;
+    *(s32 *)(((char *)this) + 0x10) = 0;
+    *(char *)(((char *)this) + 0x18) = 0;
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x150, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x160, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x170, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x180, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x190, t1);
+    func_000C8C60(((char *)this) + 0x1A0, t2);
+    *(s32 *)(((char *)this) + 0x1AC) = 0;
 }
 
-extern "C" void func_000C7358(char *self, s32 a1);
 
-extern "C" void func_000C7358(char *self, s32 a1) {
+struct H_C7358 { void Method(s32 a1); };
+void H_C7358::Method(s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
-    *(const void **)self = D_00199230;
-    *(const void **)(self + 4) = ((char*)&D_001ABCF0);
-    *(s32 *)(self + 0x14) = a1;
-    *(s32 *)(self + 8) = 0;
-    *(s32 *)(self + 0x10) = 0;
-    *(char *)(self + 0x18) = 0;
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x150, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x160, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x170, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
-    ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
-    func_000C8C60(self + 0x1A0, t2);
-    *(s32 *)(self + 0x1AC) = 0;
+    *(const void **)((char *)this) = D_00199230;
+    *(const void **)(((char *)this) + 4) = ((char*)&D_001ABCF0);
+    *(s32 *)(((char *)this) + 0x14) = a1;
+    *(s32 *)(((char *)this) + 8) = 0;
+    *(s32 *)(((char *)this) + 0x10) = 0;
+    *(char *)(((char *)this) + 0x18) = 0;
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x150, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x160, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x170, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x180, t1);
+    ((void(*)(void *,void *))func_000C8C10)(((char *)this) + 0x190, t1);
+    func_000C8C60(((char *)this) + 0x1A0, t2);
+    *(s32 *)(((char *)this) + 0x1AC) = 0;
 }
 
 extern "C" void func_000C8C9C(void *);
@@ -313,23 +313,24 @@ struct PhHandler_C786C : paf::PhHandler {
     virtual void v0C();
     virtual void v10();
     virtual int v14(paf::PhEvent *);
+    s32 Handle(paf::PhEvent *ev);
 };
 
-extern "C" s32 func_000C786C(PhHandler_C786C *self, paf::PhEvent *ev) {
+s32 PhHandler_C786C::Handle(paf::PhEvent *ev) {
     PhHandler_C786C *cur = (PhHandler_C786C *)D_001A5400;
     ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
-    if (self == cur && (*(u32 *)((char *)self + 0x10) & 0x10)) {
+    if (this == cur && (*(u32 *)((char *)this + 0x10) & 0x10)) {
         return 0;
     }
     if (cur != 0) {
         paf::PhEvent e(0x82, 0x100000, 0, 0, 0, 0, 0);
         if (cur->v14(&e) < 0) return -1;
     }
-    if (self->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
-        func_000C3D20((s32)self);
+    if (this->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
+        func_000C3D20((s32)this);
     }
-    *(u32 *)((char *)self + 0x10) |= 0x10;
-    self->DoCallBack(0x20001, ev);
+    *(u32 *)((char *)this + 0x10) |= 0x10;
+    this->DoCallBack(0x20001, ev);
     return 1;
 }
 
@@ -456,8 +457,9 @@ struct Obj_C7C50 {
     Vec_C7C50 v170;
     Vec_C7C50 v180;
 };
-extern "C" int func_000C7C50(void *self_, int flag_, void *outBegin_, void *outEnd_) {
-    Obj_C7C50 *self = (Obj_C7C50 *)self_;
+struct H_C7C50 { int Method(int flag_, void *outBegin_, void *outEnd_); };
+int H_C7C50::Method(int flag_, void *outBegin_, void *outEnd_) {
+    Obj_C7C50 *self = (Obj_C7C50 *)((void *)this);
     u32 flag = (u32)flag_;
     Iter_C7C50 *outBegin = (Iter_C7C50 *)outBegin_;
     Iter_C7C50 *outEnd = (Iter_C7C50 *)outEnd_;
@@ -680,8 +682,9 @@ struct Obj_C8140 {
     CbVec_C8140 v170;
     CbVec_C8140 v180;
 };
-extern "C" void func_000C8140(void *self_p) {
-    Obj_C8140 *self = (Obj_C8140 *)self_p;
+struct H_C8140 { void Method(); };
+void H_C8140::Method() {
+    Obj_C8140 *self = (Obj_C8140 *)((void *)this);
     PafCallBackIter it = self->v150.begin();
     while (it != self->v150.end()) {
         if (*(u8 *)&it.p->unkC != 0) {

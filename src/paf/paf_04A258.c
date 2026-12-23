@@ -366,8 +366,9 @@ static inline void SetExt_4AF8C(void *p, Dim_4AF8C d) {
     func_000496E4(p, d.w, d.h);
 }
 
-extern "C" int func_0004AF8C(void *self, Img_4AF8C *a1, Rect_4AF8C *a2, Rect_4AF8C *a3, Img_4AF8C *t0, void *t1, void *t2) {
-    if (!func_0004426C(self, (const Img_4426C *)a1, (const Rect_4426C *)a2, (const Rect_4426C *)a3, (Img_4426C *)t0)) {
+struct Dec_4AF8C { int Method(Img_4AF8C *a1, Rect_4AF8C *a2, Rect_4AF8C *a3, Img_4AF8C *t0, void *t1, void *t2); };
+int Dec_4AF8C::Method(Img_4AF8C *a1, Rect_4AF8C *a2, Rect_4AF8C *a3, Img_4AF8C *t0, void *t1, void *t2) {
+    if (!func_0004426C(((void *)this), (const Img_4426C *)a1, (const Rect_4426C *)a2, (const Rect_4426C *)a3, (Img_4426C *)t0)) {
         return 0;
     }
     if (a1->f3C != 2 || a1->GetExt() == a1->GetRect().size) {
@@ -396,7 +397,8 @@ extern "C" void func_00039FBC(void *, s32, s32, s32, s32, s32);
 extern "C" void func_0004B440(void *, s32, s32, s32, s32, s32);
 extern "C" void func_00039E6C(void *, s32, s32, s32, s32, s32);
 
-extern "C" s32 func_0004B090(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+struct Dec_4B090 { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
+s32 Dec_4B090::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     s32 r = 0;
     switch (obj[14]) {
     case 0:
@@ -826,15 +828,17 @@ void func_00044394(Class_0016AAE0 *arg0) {
 struct ImageDecoder_443C4 {
     s32 unk0;
     paf::Image *img;
+    s32 Decode(s32 a, s32 b, s32 c, bool unload);
 };
-extern "C" s32 func_0003A690(ImageDecoder_443C4 *, void *, void *, void *, s32, s32, s32);
-extern "C" s32 func_000443C4(ImageDecoder_443C4 *self, s32 a, s32 b, s32 c, bool unload) {
+struct Grid_3A690;
+extern "C" s32 func_0003A690(ImageDecoder_443C4 *, void *, Grid_3A690 *, void *, s32, s32, s32);
+s32 ImageDecoder_443C4::Decode(s32 a, s32 b, s32 c, bool unload) {
     s32 r = 0;
-    if (self->img->Load(unload) != 0) {
-        u8 *img = (u8 *) self->img;
-        s32 ret = func_0003A690(self, img + 0x2C, img + 4, img + 0x18, c, a, b);
+    if (this->img->Load(unload) != 0) {
+        u8 *img = (u8 *) this->img;
+        s32 ret = func_0003A690(this, img + 0x2C, (Grid_3A690 *)(img + 4), img + 0x18, c, a, b);
         if (unload) {
-            self->img->UnLoad();
+            this->img->UnLoad();
         }
         r = ret;
     }
@@ -879,9 +883,8 @@ s32 func_0004990C(void *, Pt_3A690 *);
 void func_0004953C(s32, void *);
 }
 
-extern "C" s32 func_0003A690(ImageDecoder_443C4 *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
+extern "C" s32 func_0003A690(ImageDecoder_443C4 *a0, void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s32 a6) {
     Dec_3A690 *self = (Dec_3A690 *)a0;
-    Grid_3A690 *g2 = (Grid_3A690 *)a2;
     Grid_3A690 *g3 = (Grid_3A690 *)a3;
     Grid_3A690 *g6 = (Grid_3A690 *)a6;
     func_000388C4(a5, a4);
@@ -1237,7 +1240,8 @@ float func_0010A634(float);
 float sce_paf_private_floorf(float);
 }
 
-extern "C" s32 func_0003AEC4(void *self, s32 srcSurf, s32 dstSurf, s32 mipLevel, u8 *srcBuf, u8 *dstBuf, float (*filter)(float), float fwidth) {
+struct Dec_3AEC4 { s32 Method(s32 srcSurf, s32 dstSurf, s32 mipLevel, u8 *srcBuf, u8 *dstBuf, float (*filter)(float), float fwidth); };
+s32 Dec_3AEC4::Method(s32 srcSurf, s32 dstSurf, s32 mipLevel, u8 *srcBuf, u8 *dstBuf, float (*filter)(float), float fwidth) {
     s32 i, j, k;
     Rect_4A588 srcRect;
     ((void(*)(Rect_4A588 *, s32, s32))func_00049F68)(&srcRect, srcSurf, mipLevel);
@@ -1451,7 +1455,8 @@ extern const float D_00126F48;
 extern const float D_00126F4C;
 extern const float D_00126F50;
 extern const float D_00126F54;
-extern "C" int func_0003BA5C(char *self);
+extern "C" int func_0003AEC4(void *, float);
+extern "C" int func_0003BA5C(char *);
 
 int func_0003BA5C(char *a0) {
     register char *self __asm__("$11") = a0; /* stand-in */
@@ -1468,7 +1473,7 @@ int func_0003BA5C(char *a0) {
     }
     register void (*fn)(void) __asm__("$10") = p; /* stand-in */
     __asm__ volatile("" :: "r"(fn)); /* stand-in */
-    return ((int (*)(void *, float))func_0003AEC4)(self, f);
+    return func_0003AEC4(self, f);
 }
 #endif
 
@@ -1518,33 +1523,36 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001148B0);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
+struct Img_3BB20;
 struct Obj_3BB20 {
     u8 pad[0x10];
     s32 f10;
+    s32 Scale(s32 *p1, Img_3BB20 *img, s32 *p3, s32 unused, s32 a4, s32 *p5);
 };
 struct Img_3BB20 {
     u8 pad[0x38];
     u32 fmt;
 };
-extern "C" void func_0003BC2C(Img_3BB20 *, s32, s32, s32, s32);
-extern "C" void func_0003BEEC(Img_3BB20 *, s32, s32, s32, s32);
-extern "C" void func_0003C1AC(Img_3BB20 *, s32, s32, s32, s32);
+struct Info_3BC2C;
+extern "C" void func_0003BC2C(Info_3BC2C *, Info_3BC2C *, s32, u16 *, u16 *);
+extern "C" void func_0003BEEC(Info_3BC2C *, Info_3BC2C *, s32, u32 *, u32 *);
+extern "C" void func_0003C1AC(Info_3BC2C *, Info_3BC2C *, s32, u8 *, u8 *);
 
-extern "C" s32 func_0003BB20(Obj_3BB20 *self, s32 *p1, Img_3BB20 *img, s32 *p3, s32 unused, s32 a4, s32 *p5) {
-    if (self->f10 == 0) {
+s32 Obj_3BB20::Scale(s32 *p1, Img_3BB20 *img, s32 *p3, s32 unused, s32 a4, s32 *p5) {
+    if (this->f10 == 0) {
         switch (img->fmt) {
         case 0:
         case 1:
         case 2:
         case 6:
-            func_0003BC2C(img, a4, *p1, *p3, *p5);
+            func_0003BC2C((Info_3BC2C *)img, (Info_3BC2C *)a4, *p1, (u16 *)*p3, (u16 *)*p5);
             return 1;
         case 3:
         case 7:
-            func_0003BEEC(img, a4, *p1, *p3, *p5);
+            func_0003BEEC((Info_3BC2C *)img, (Info_3BC2C *)a4, *p1, (u32 *)*p3, (u32 *)*p5);
             return 1;
         case 5:
-            func_0003C1AC(img, a4, *p1, *p3, *p5);
+            func_0003C1AC((Info_3BC2C *)img, (Info_3BC2C *)a4, *p1, (u8 *)*p3, (u8 *)*p5);
             return 1;
         case 4:
         default:
@@ -1561,7 +1569,7 @@ extern "C" s32 func_0003BB20(Obj_3BB20 *self, s32 *p1, Img_3BB20 *img, s32 *p3, 
         case 7:
             break;
         case 3:
-            return ((s32 (*)(Obj_3BB20 *, Img_3BB20 *, s32, s32, s32, s32))func_0003BA5C)(self, img, a4, *p1, *p3, *p5);
+            return ((s32 (*)(Obj_3BB20 *, Img_3BB20 *, s32, s32, s32, s32))func_0003BA5C)(this, img, a4, *p1, *p3, *p5);
         default:
             break;
         }
@@ -1592,12 +1600,8 @@ struct Info_3BC2C {
     s32 mode;
 };
 
-extern "C" void func_0003BC2C(Img_3BB20 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Info_3BC2C *srcInfo = (Info_3BC2C *)a0;
-    Info_3BC2C *dstInfo = (Info_3BC2C *)a1;
+extern "C" void func_0003BC2C(Info_3BC2C *srcInfo, Info_3BC2C *dstInfo, s32 a2, u16 *srcBuf, u16 *dstBuf) {
     s32 arg2 = a2;
-    u16 *srcBuf = (u16 *)a3;
-    u16 *dstBuf = (u16 *)a4;
     s32 *xMap = new s32[dstInfo->w];
     Rect_4A588 srcRect;
     ((void (*)(Rect_4A588 *, Info_3BC2C *, s32))func_00049F68)(&srcRect, srcInfo, arg2);
@@ -1633,12 +1637,8 @@ extern "C" void func_0003BC2C(Img_3BB20 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     delete[] xMap;
 }
 
-extern "C" void func_0003BEEC(Img_3BB20 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Info_3BC2C *srcInfo = (Info_3BC2C *)a0;
-    Info_3BC2C *dstInfo = (Info_3BC2C *)a1;
+extern "C" void func_0003BEEC(Info_3BC2C *srcInfo, Info_3BC2C *dstInfo, s32 a2, u32 *srcBuf, u32 *dstBuf) {
     s32 arg2 = a2;
-    u32 *srcBuf = (u32 *)a3;
-    u32 *dstBuf = (u32 *)a4;
     s32 *xMap = new s32[dstInfo->w];
     Rect_4A588 srcRect;
     ((void (*)(Rect_4A588 *, Info_3BC2C *, s32))func_00049F68)(&srcRect, srcInfo, arg2);
@@ -1674,12 +1674,8 @@ extern "C" void func_0003BEEC(Img_3BB20 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     delete[] xMap;
 }
 
-extern "C" void func_0003C1AC(Img_3BB20 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Info_3BC2C *srcInfo = (Info_3BC2C *)a0;
-    Info_3BC2C *dstInfo = (Info_3BC2C *)a1;
+extern "C" void func_0003C1AC(Info_3BC2C *srcInfo, Info_3BC2C *dstInfo, s32 a2, u8 *srcBuf, u8 *dstBuf) {
     s32 arg2 = a2;
-    u8 *srcBuf = (u8 *)a3;
-    u8 *dstBuf = (u8 *)a4;
     s32 *xMap = new s32[dstInfo->w];
     Rect_4A588 srcRect;
     ((void (*)(Rect_4A588 *, Info_3BC2C *, s32))func_00049F68)(&srcRect, srcInfo, arg2);
@@ -1855,10 +1851,11 @@ struct DimL_3C58C {
 struct Self_3C58C {
     u32 pad0[2];
     s32 rot;
+    s32 Blit(const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst, void *t1, void *t2);
 };
 
-extern "C" s32 func_0003C58C(Self_3C58C *self, const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst, void *t1, void *t2) {
-    if (!func_0004426C(self, src, r1, r2, dst)) {
+s32 Self_3C58C::Blit(const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst, void *t1, void *t2) {
+    if (!func_0004426C(this, src, r1, r2, dst)) {
         return 0;
     }
     Dim_4426C s0;
@@ -1878,7 +1875,7 @@ extern "C" s32 func_0003C58C(Self_3C58C *self, const Img_4426C *src, const Rect_
             return 0;
         }
     }
-    switch (self->rot) {
+    switch (this->rot) {
     case -3:
     case -1:
     case 1:
@@ -1915,24 +1912,25 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C58C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0003C814(void *, s32, s32, s32, s32, s32);
-extern "C" void func_0003CAE4(void *, s32, s32, s32, s32, s32);
-extern "C" void func_0003CDB4(void *, s32, s32, s32, s32, s32);
+extern "C" void func_0003C814(void *, s32, s32, u16 *, u16 *, s32);
+extern "C" void func_0003CAE4(void *, s32, s32, u32 *, u32 *, s32);
+extern "C" void func_0003CDB4(void *, s32, s32, u8 *, u8 *, s32);
 
-extern "C" s32 func_0003C75C(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+struct Dec_3C75C { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
+s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     switch (obj[14]) {
     case 0:
     case 1:
     case 2:
     case 6:
-        func_0003C814(obj, x, *a, *b, *c, self[2]);
+        func_0003C814(obj, x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
         return 1;
     case 3:
     case 7:
-        func_0003CAE4(obj, x, *a, *b, *c, self[2]);
+        func_0003CAE4(obj, x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
         return 1;
     case 5:
-        func_0003CDB4(obj, x, *a, *b, *c, self[2]);
+        func_0003CDB4(obj, x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
         return 1;
     default:
         return 0;
@@ -1947,11 +1945,9 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C75C);
 #if FW_VERSION == 100
 extern "C" s32 func_00049E60(s32);
 
-extern "C" void func_0003C814(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+extern "C" void func_0003C814(void *srcImg_, s32 dstImg_, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
     u8 *srcImg = (u8 *) srcImg_;
     u8 *dstImg = (u8 *) dstImg_;
-    u16 *srcBuf = (u16 *) srcBuf_;
-    u16 *dstBuf = (u16 *) dstBuf_;
     Size_4A588 sz = func_00049EB8(dstImg_, page);
     Rect_4A588 r;
     ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg_, page);
@@ -2009,11 +2005,9 @@ extern "C" void func_0003C814(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_,
     }
 }
 
-extern "C" void func_0003CAE4(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+extern "C" void func_0003CAE4(void *srcImg_, s32 dstImg_, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
     u8 *srcImg = (u8 *) srcImg_;
     u8 *dstImg = (u8 *) dstImg_;
-    u32 *srcBuf = (u32 *) srcBuf_;
-    u32 *dstBuf = (u32 *) dstBuf_;
     Size_4A588 sz = func_00049EB8(dstImg_, page);
     Rect_4A588 r;
     ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg_, page);
@@ -2071,11 +2065,9 @@ extern "C" void func_0003CAE4(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_,
     }
 }
 
-extern "C" void func_0003CDB4(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+extern "C" void func_0003CDB4(void *srcImg_, s32 dstImg_, s32 page, u8 *srcBuf, u8 *dstBuf, s32 rot) {
     u8 *srcImg = (u8 *) srcImg_;
     u8 *dstImg = (u8 *) dstImg_;
-    u8 *srcBuf = (u8 *) srcBuf_;
-    u8 *dstBuf = (u8 *) dstBuf_;
     Size_4A588 sz = func_00049EB8(dstImg_, page);
     Rect_4A588 r;
     ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg_, page);
@@ -2299,10 +2291,11 @@ struct Obj_3D6B8 {
     s32 unk10;
     s32 unk14;
     s32 unk18;
+    s32 Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
-extern "C" s32 func_0003D6B8(Obj_3D6B8 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    Str_3D6B8 s(self->str4);
-    return func_0003D2A0(a1, a2, a3, self->unk18, &s, self->unk10, self->unk14, 0, 0, a5, a6);
+s32 Obj_3D6B8::Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    Str_3D6B8 s(this->str4);
+    return func_0003D2A0(a1, a2, a3, this->unk18, &s, this->unk10, this->unk14, 0, 0, a5, a6);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D6B8);
@@ -2389,10 +2382,11 @@ struct Obj_3D928 {
     char *unk4;
     s32 unk8;
     char *unkC;
+    s32 Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
-extern "C" s32 func_0003D928(Obj_3D928 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 Obj_3D928::Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     Str_3D928 tmp;
-    return func_0003D2A0(a1, a2, a3, (s32)self->unkC, &tmp, 0, 0, (s32)self->unk4, self->unk8, a5, a6);
+    return func_0003D2A0(a1, a2, a3, (s32)this->unkC, &tmp, 0, 0, (s32)this->unk4, this->unk8, a5, a6);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D928);
@@ -2478,11 +2472,12 @@ struct Sink_3DB58 {
 };
 extern "C" void func_000388C4(s32, s32);
 extern "C" void func_00049CB0(s32, s32);
-extern "C" s32 func_0003DB58(u8 *self, s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
+struct Dec_3DB58 { s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e); };
+s32 Dec_3DB58::Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
     func_000388C4(a, c);
     func_00049CB0(b, c);
     if (func_00049B9C((struct Unk_func_00049B9C_0 *) a) != 0 && func_00049B9C((struct Unk_func_00049B9C_0 *) b) != 0) {
-        return (*(Sink_3DB58 **) (self + 0xC))->Process(a, b, c, *(s32 *) (self + 4), *(s32 *) (self + 8), d, e);
+        return (*(Sink_3DB58 **) (((u8 *)this) + 0xC))->Process(a, b, c, *(s32 *) (((u8 *)this) + 4), *(s32 *) (((u8 *)this) + 8), d, e);
     }
     return 0;
 }

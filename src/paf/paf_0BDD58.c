@@ -234,8 +234,9 @@ struct PhSPrimStyleFields {
     u32 fB0;
 };
 
-s32 func_00069170(s32 self, s32 style, s32 v) {
-    PhSPrimStyleFields *s = (PhSPrimStyleFields *)self;
+struct W_69170 { s32 Method(s32 style, s32 v); };
+s32 W_69170::Method(s32 style, s32 v) {
+    PhSPrimStyleFields *s = (PhSPrimStyleFields *)((s32)this);
     if (style < 13) {
         return s->render->SetStyle(style, v);
     }
@@ -389,8 +390,9 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000694B4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000694FC(s32 self, s32 style, s32 out) {
-    const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)self;
+struct W_694FC { s32 Method(s32 style, s32 out); };
+s32 W_694FC::Method(s32 style, s32 out) {
+    const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)((s32)this);
     vec4 &v = *(vec4 *)out;
     if (__builtin_expect(style < 13, 0)) {
         return s->render->GetStyle(style, v);
@@ -501,8 +503,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" s32 func_00069740(char *self, void **o, float *v);
-extern "C" s32 func_00069740(char *self, void **o, float *v) {
+struct W_69740 { s32 Method(void **o, float *v); };
+s32 W_69740::Method(void **o, float *v) {
     func_00069608();
     if (*o) {
         if (((s32(*)(void *,float,float,float,float))func_0011D2A8)(*o, v[0], v[1], v[2], v[3]) == 0) {
@@ -625,25 +627,26 @@ extern "C" void sceGumLoadMatrix(void *);
 extern "C" void sceGumTranslate(void *);
 extern "C" void sceGumScale(void *);
 extern "C" void sceGumStoreMatrix(void *);
-extern "C" s32 func_00069A64(char *self, char *parent) {
-    if ((*(u32 *) (self + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
-        sceGumLoadMatrix(self + 0x70);
+struct W_69A64 { s32 Method(char *parent); };
+s32 W_69A64::Method(char *parent) {
+    if ((*(u32 *) (((char *)this) + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
+        sceGumLoadMatrix(((char *)this) + 0x70);
         return 0;
     }
-    vec4 t = *(vec4 *) (self + 0x20);
+    vec4 t = *(vec4 *) (((char *)this) + 0x20);
     vec4 s;
-    s = *(vec4 *) (self + 0x30);
-    s32 *res = *(s32 **) (self + 0x64);
+    s = *(vec4 *) (((char *)this) + 0x30);
+    s32 *res = *(s32 **) (((char *)this) + 0x64);
     s32 fl;
     if (res != 0) {
-        fl = *(s32 *) (self + 0x60);
+        fl = *(s32 *) (((char *)this) + 0x60);
         s32 hi = fl >> 16;
         if (hi & 0x10) s.x = (float) res[6];
         if (hi & 0x20) s.y = (float) res[7];
     } else {
-        fl = *(s32 *) (self + 0x60);
+        fl = *(s32 *) (((char *)this) + 0x60);
     }
-    s32 m = *(s32 *) (self + 0xB0);
+    s32 m = *(s32 *) (((char *)this) + 0xB0);
     if (m != 0 && m != 2) {
         float tmp = s.x;
         s.x = s.y;
@@ -658,8 +661,8 @@ extern "C" s32 func_00069A64(char *self, char *parent) {
     else if (lo & 0x100) t.z -= s.z * 0.5f;
     sceGumTranslate(&t);
     sceGumScale(&s);
-    sceGumStoreMatrix(self + 0x70);
-    *(u32 *) (self + 4) &= 0xFDFA3FFF;
+    sceGumStoreMatrix(((char *)this) + 0x70);
+    *(u32 *) (((char *)this) + 4) &= 0xFDFA3FFF;
     return 0;
 }
 #else
@@ -825,8 +828,9 @@ struct ObjC2580 {
 
 extern "C" void func_000C2B64(ObjC2B64 *);
 
-extern "C" s32 func_000C2580(s32 self_, s32 id, s32 val) {
-    ObjC2580 *self = (ObjC2580 *) self_;
+struct W_C2580 { s32 Method(s32 id, s32 val); };
+s32 W_C2580::Method(s32 id, s32 val) {
+    ObjC2580 *self = (ObjC2580 *) ((s32)this);
     s32 r;
     if (id == 0x19) {
         self->unk68 = val;
@@ -876,6 +880,7 @@ struct Vert_C2614 {
     u32 f1C;
 };
 
+struct Ctx_C2614;
 struct Prim_C2614 {
     u32 f00;
     u32 flags04;
@@ -891,6 +896,7 @@ struct Prim_C2614 {
     s32 rotB0;
     u8 padB4[0x0C];
     Vert_C2614 v[24];
+    s32 Draw(Ctx_C2614 *ctx);
 };
 
 struct Ctx_C2614 {
@@ -898,22 +904,22 @@ struct Ctx_C2614 {
     u32 flags204;
 };
 
-extern "C" s32 func_000C2614(Prim_C2614 *self, Ctx_C2614 *ctx) {
-    if ((self->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
-        sceGumLoadMatrix(&self->mat70);
+s32 Prim_C2614::Draw(Ctx_C2614 *ctx) {
+    if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
+        sceGumLoadMatrix(&this->mat70);
         return 0;
     }
-    vec4 sz = self->size30;
-    if (self->tex64 != 0) {
-        s32 f = self->h62;
+    vec4 sz = this->size30;
+    if (this->tex64 != 0) {
+        s32 f = this->h62;
         if (f & 0x10) {
-            sz.x = (float)self->tex64->w18;
+            sz.x = (float)this->tex64->w18;
         }
         if (f & 0x20) {
-            sz.y = (float)self->tex64->h1C;
+            sz.y = (float)this->tex64->h1C;
         }
     }
-    if (self->rotB0 != 0 && self->rotB0 != 2) {
+    if (this->rotB0 != 0 && this->rotB0 != 2) {
         float t = sz.x;
         sz.x = sz.y;
         sz.y = t;
@@ -924,36 +930,36 @@ extern "C" s32 func_000C2614(Prim_C2614 *self, Ctx_C2614 *ctx) {
     border.y = 0.0f;
     border.z = 0.0f;
     border.w = 1.0f;
-    if (self->tex64 != 0) {
-        if (self->flags68 & 1) {
-            border.x = (float)(self->tex64->w18 / 3);
+    if (this->tex64 != 0) {
+        if (this->flags68 & 1) {
+            border.x = (float)(this->tex64->w18 / 3);
             if (half.x < border.x) {
                 border.x = half.x;
             }
         }
-        if (self->flags68 & 2) {
-            border.y = (float)(self->tex64->h1C / 3);
+        if (this->flags68 & 2) {
+            border.y = (float)(this->tex64->h1C / 3);
             if (half.y < border.y) {
                 border.y = half.y;
             }
         }
     }
-    self->v[0].x = self->v[1].x = self->v[8].x = self->v[9].x = self->v[16].x = self->v[17].x = -half.x;
-    self->v[2].x = self->v[3].x = self->v[10].x = self->v[11].x = self->v[18].x = self->v[19].x = border.x - half.x;
-    self->v[4].x = self->v[5].x = self->v[12].x = self->v[13].x = self->v[20].x = self->v[21].x = half.x - border.x;
-    self->v[6].x = self->v[7].x = self->v[14].x = self->v[15].x = self->v[22].x = self->v[23].x = half.x;
+    this->v[0].x = this->v[1].x = this->v[8].x = this->v[9].x = this->v[16].x = this->v[17].x = -half.x;
+    this->v[2].x = this->v[3].x = this->v[10].x = this->v[11].x = this->v[18].x = this->v[19].x = border.x - half.x;
+    this->v[4].x = this->v[5].x = this->v[12].x = this->v[13].x = this->v[20].x = this->v[21].x = half.x - border.x;
+    this->v[6].x = this->v[7].x = this->v[14].x = this->v[15].x = this->v[22].x = this->v[23].x = half.x;
 
-    self->v[0].y = self->v[2].y = self->v[4].y = self->v[6].y = half.y;
-    self->v[1].y = self->v[3].y = self->v[5].y = self->v[7].y =
-    self->v[8].y = self->v[10].y = self->v[12].y = self->v[14].y = half.y - border.y;
-    self->v[9].y = self->v[11].y = self->v[13].y = self->v[15].y =
-    self->v[16].y = self->v[18].y = self->v[20].y = self->v[22].y = border.y - half.y;
-    self->v[17].y = self->v[19].y = self->v[21].y = self->v[23].y = -half.y;
+    this->v[0].y = this->v[2].y = this->v[4].y = this->v[6].y = half.y;
+    this->v[1].y = this->v[3].y = this->v[5].y = this->v[7].y =
+    this->v[8].y = this->v[10].y = this->v[12].y = this->v[14].y = half.y - border.y;
+    this->v[9].y = this->v[11].y = this->v[13].y = this->v[15].y =
+    this->v[16].y = this->v[18].y = this->v[20].y = this->v[22].y = border.y - half.y;
+    this->v[17].y = this->v[19].y = this->v[21].y = this->v[23].y = -half.y;
 
     sceKernelDcacheWritebackAll();
 
-    vec4 pos = self->pos20;
-    u32 w60 = self->w60;
+    vec4 pos = this->pos20;
+    u32 w60 = this->w60;
     u16 align = (u16)w60;
     if (w60 & 1) {
         pos.x += half.x;
@@ -971,8 +977,8 @@ extern "C" s32 func_000C2614(Prim_C2614 *self, Ctx_C2614 *ctx) {
         pos.z -= half.z;
     }
     sceGumTranslate(&pos);
-    sceGumStoreMatrix(&self->mat70);
-    self->flags04 &= ~0x0205C000;
+    sceGumStoreMatrix(&this->mat70);
+    this->flags04 &= ~0x0205C000;
     return 0;
 }
 #else
@@ -1016,18 +1022,19 @@ struct Obj_C2990 {
     u8 vtx0[0x100];
     u8 vtx1[0x100];
     u8 vtx2[0x100];
+    s32 Proc(void *arg1, void *arg2);
 };
 
-extern "C" s32 func_000C2990(Obj_C2990 *self, void *arg1, void *arg2) {
-    if (self->visible == 0) {
+s32 Obj_C2990::Proc(void *arg1, void *arg2) {
+    if (this->visible == 0) {
         return 1;
     }
-    vec4 col = func_000BF5DC(arg2, &self->col);
-    col.w = col.w * self->alpha;
+    vec4 col = func_000BF5DC(arg2, &this->col);
+    col.w = col.w * this->alpha;
     if (col.w < 0.03f) {
         return 1;
     }
-    u16 mode = self->tex->mode;
+    u16 mode = this->tex->mode;
     if (mode == 3 || mode == 9) {
         func_000BF7E4(&col, col.w);
     }
@@ -1036,12 +1043,12 @@ extern "C" s32 func_000C2990(Obj_C2990 *self, void *arg1, void *arg2) {
     rgba |= (s32) (col.z * 255.0f) << 16;
     rgba |= (s32) (col.w * 255.0f) << 24;
     func_0011C16C(rgba);
-    func_00069740((char *) self->tex, self->f64, self->f50);
+    ((W_69740 *)this->tex)->Method(this->f64, this->f50);
     sceGumPushMatrix();
-    self->v2C(arg1);
-    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx0);
-    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx1);
-    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx2);
+    this->v2C(arg1);
+    sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx0);
+    sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx1);
+    sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx2);
     sceGumPopMatrix();
     return 0;
 }

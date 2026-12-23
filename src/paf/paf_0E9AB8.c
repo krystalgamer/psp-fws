@@ -449,9 +449,11 @@ struct PhMenuList100 {
     float unk6F4;
     u8 pad6F8[4];
     paf::PhWidget *unk6FC;
+    void UpdateRange(s32 from, s32 to);
+    void SetItemColor(s32 idx, vec4 col);
+    vec4 GetCurSize();
 };
-extern "C" void func_0008D798(PhMenuList100 *self, s32 a1, s32 a2);
-extern "C" void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col);
+extern "C" void func_0008D798(PhMenuList100 *, s32, s32);
 #endif
 
 #if FW_VERSION == 100
@@ -492,9 +494,9 @@ s32 paf::PhMenuList::SetSelected(int idx) {
         return -1;
     }
     if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        func_0008FB88((PhMenuList100 *)self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        ((PhMenuList100 *)self)->SetItemColor(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    func_0008FB88((PhMenuList100 *)self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    ((PhMenuList100 *)self)->SetItemColor(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     self->sel6D0 = idx;
     ((paf::PhHandler *)self)->KillTimerCB(0x100000C);
     self->dirty6C8 = 1;
@@ -593,85 +595,87 @@ struct PhMenuList_8F7A4 : public paf::PhWidget {
     paf::PhWidget *cursor6FC;
 };
 
-struct Menu_8FDFC;
 struct Timer_8FDFC;
-extern "C" vec4 func_0008FC90(PhMenuList100 *);
-extern "C" void func_0008FDFC(Menu_8FDFC *, Timer_8FDFC *);
+struct PhMenuList_8F7A4;
+extern "C" void func_0008FDFC(void *, Timer_8FDFC *);
 extern "C" void func_000E8C18(void *, void *);
 extern "C" void func_000EF900(void *, float, float, s32);
 
-extern "C" s32 func_0008F7A4(void *self_, s32 idx) {
-    PhMenuList_8F7A4 *self = (PhMenuList_8F7A4 *)self_;
-    float bottom = self->f354 + (float)(self->f33C - 1);
+struct PhMenuList_8F7A4_Ops : public PhMenuList_8F7A4 {
+    s32 SetSelection(s32 idx);
+};
+
+s32 PhMenuList_8F7A4_Ops::SetSelection(s32 idx) {
+    float bottom = this->f354 + (float)(this->f33C - 1);
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;
-    if (self->f330 == 0) {
+    if (this->f330 == 0) {
         return -1;
     }
-    if (idx < 0 || idx >= self->count338) {
+    if (idx < 0 || idx >= this->count338) {
         return -1;
     }
-    if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        func_0008FB88((PhMenuList100 *)self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if ((*(u32 *)((u8 *)this + 0x10) >> 4) & 1) {
+        ((PhMenuList100 *)this)->SetItemColor(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    func_0008FB88((PhMenuList100 *)self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
-    self->startY = self->curY;
-    self->endY = -self->step334 * fidx;
-    self->startW = self->curW;
-    self->startH = self->curH;
-    self->sel6D0 = idx;
-    vec4 sz = func_0008FC90((PhMenuList100 *)self);
+    ((PhMenuList100 *)this)->SetItemColor(this->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    this->startY = this->curY;
+    this->endY = -this->step334 * fidx;
+    this->startW = this->curW;
+    this->startH = this->curH;
+    this->sel6D0 = idx;
+    vec4 sz = ((PhMenuList100 *)this)->GetCurSize();
     if (sz.x != 0.0f) {
-        self->dirty6C8 = false;
-        self->endW = sz.x;
-        self->endH = sz.y;
+        this->dirty6C8 = false;
+        this->endW = sz.x;
+        this->endH = sz.y;
     } else {
-        self->endW = self->curW;
-        self->endH = self->curH;
-        self->dirty6C8 = true;
+        this->endW = this->curW;
+        this->endH = this->curH;
+        this->dirty6C8 = true;
     }
-    self->t0 = 0.0f;
+    this->t0 = 0.0f;
     float t100 = 100.0f;
-    ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(self, 0x100000C, t100, self->t0, 4, (void *)func_0008FDFC, 0);
-    if ((u8)((paf::PhHandler *)self->cursor6FC)->IsTimerCB(0x1000002)) {
-        self->cursor6FC->SetAnim(0x1000002, t100, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(this, 0x100000C, t100, this->t0, 4, (void *)func_0008FDFC, 0);
+    if ((u8)((paf::PhHandler *)this->cursor6FC)->IsTimerCB(0x1000002)) {
+        this->cursor6FC->SetAnim(0x1000002, t100, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    if (fidx < self->f354 || bottom < fidx) {
-        self->f358 = self->f354;
-        self->top34C = idx;
-        self->f35C = fidx;
+    if (fidx < this->f354 || bottom < fidx) {
+        this->f358 = this->f354;
+        this->top34C = idx;
+        this->f35C = fidx;
         if (bottom < fidx) {
-            self->top34C = idx - self->f33C + 1;
-            self->f35C = fidx - (float)(self->f33C - 1);
+            this->top34C = idx - this->f33C + 1;
+            this->f35C = fidx - (float)(this->f33C - 1);
         }
         float t200 = 200.0f;
-        ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(self, 0x100000A, t200, 0.0f, 4, (void *)func_000E8C18, 0);
-        func_0008DF84(self);
-        if (self->scroll6B4 != 0) {
-            func_000EF900(self->scroll6B4, self->f35C, t200, 4);
+        ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(this, 0x100000A, t200, 0.0f, 4, (void *)func_000E8C18, 0);
+        func_0008DF84(this);
+        if (this->scroll6B4 != 0) {
+            func_000EF900(this->scroll6B4, this->f35C, t200, 4);
         }
     }
-    ev.unkC = self->sel6D0;
-    ((paf::PhHandler *)self)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    ev.unkC = this->sel6D0;
+    ((paf::PhHandler *)this)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
     return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008F7A4);
 #endif
 
-extern "C" void func_0008FAC8(PhMenuList100 *self, s32 from, s32 to) {
-    func_0008D798(self, from, to);
-    if (((self->flags >> 4) & 1) == 0) {
+void PhMenuList100::UpdateRange(s32 from, s32 to) {
+    func_0008D798(this, from, to);
+    if (((this->flags >> 4) & 1) == 0) {
         return;
     }
     for (s32 i = from; i <= to; i++) {
-        if (i >= 0 && i < self->unk338 && i == self->unk6D0) {
+        if (i >= 0 && i < this->unk338 && i == this->unk6D0) {
             vec4 col;
             col.x = 1.0f;
             col.y = 1.0f;
             col.z = 1.0f;
             col.w = 1.0f;
-            func_0008FB88(self, i, col);
+            this->SetItemColor(i, col);
         }
     }
 }
@@ -685,31 +689,31 @@ static inline vec4 mk_vec4(float x, float y, float z, float w) {
     return v;
 }
 
-extern "C" void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col) {
-    if (idx < self->unk344 || idx > self->unk348) {
+void PhMenuList100::SetItemColor(s32 idx, vec4 col) {
+    if (idx < this->unk344 || idx > this->unk348) {
         return;
     }
-    s32 slot = idx % (self->unk33C + 1);
-    for (u32 i = 0; i < self->unk6B8[slot].count; i++) {
-        PhMenuItemWidget *w = self->unk6B8[slot][i];
+    s32 slot = idx % (this->unk33C + 1);
+    for (u32 i = 0; i < this->unk6B8[slot].count; i++) {
+        PhMenuItemWidget *w = this->unk6B8[slot][i];
         if (w->unk1EC == 2) {
             func_0008A8A8(w, 0, (s32)&col);
         }
     }
 }
 
-extern "C" vec4 func_0008FC90(PhMenuList100 *self) {
+vec4 PhMenuList100::GetCurSize() {
     vec4 res = mk_vec4(0.0f, 0.0f, 0.0f, 1.0f);
-    s32 sel = self->unk6D0;
-    if (sel < self->unk344 || sel > self->unk348) {
+    s32 sel = this->unk6D0;
+    if (sel < this->unk344 || sel > this->unk348) {
         return res;
     }
-    s32 slot = sel % (self->unk33C + 1);
-    PhMenuItemWidget *w = self->unk6B8[slot][0];
+    s32 slot = sel % (this->unk33C + 1);
+    PhMenuItemWidget *w = this->unk6B8[slot][0];
     if (((w->flags >> 12) & 1) == 0) {
         ((paf::PhWidget *)w)->vfunc94(0x12, res.x);
     }
-    float f = self->unk320;
+    float f = this->unk320;
     if (f != 0.0f) {
         res.x = f;
     }
@@ -794,39 +798,40 @@ struct Menu_8FDFC {
     float endH;
     float t0;
     paf::PhWidget *cursor;
+    void OnCursorTimer(Timer_8FDFC *timer);
 };
 
-extern "C" void func_0008FDFC(Menu_8FDFC *self, Timer_8FDFC *timer) {
+void Menu_8FDFC::OnCursorTimer(Timer_8FDFC *timer) {
     float t = timer->t;
-    if (self->dirty != 0) {
-        vec4 sz = func_0008FC90((PhMenuList100 *)self);
+    if (this->dirty != 0) {
+        vec4 sz = ((PhMenuList100 *)this)->GetCurSize();
         if (sz.x != 0.0f) {
-            self->startW = self->curW;
-            self->endW = sz.x;
-            self->startH = self->curH;
-            self->endH = sz.y;
-            self->t0 = t;
-            self->dirty = 0;
+            this->startW = this->curW;
+            this->endW = sz.x;
+            this->startH = this->curH;
+            this->endH = sz.y;
+            this->t0 = t;
+            this->dirty = 0;
         }
     }
     if (t < 1.0f) {
-        self->curY = (self->endY - self->startY) * t + self->startY;
-        t = (t - self->t0) / (1.0f - self->t0);
-        self->curW = (self->endW - self->startW) * t + self->startW;
-        self->curH = (self->endH - self->startH) * t + self->startH;
+        this->curY = (this->endY - this->startY) * t + this->startY;
+        t = (t - this->t0) / (1.0f - this->t0);
+        this->curW = (this->endW - this->startW) * t + this->startW;
+        this->curH = (this->endH - this->startH) * t + this->startH;
     } else {
-        paf::PhWidget *c0 = self->cursor;
-        self->curY = self->endY;
-        self->curW = self->endW;
-        self->curH = self->endH;
+        paf::PhWidget *c0 = this->cursor;
+        this->curY = this->endY;
+        this->curW = this->endW;
+        this->curH = this->endH;
         if (!((u8)((paf::PhHandler *)c0)->IsTimerCB(0x1000002))) {
-            self->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+            this->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 0.0f));
         }
     }
-    paf::PhWidget *c = self->cursor;
-    c->SetPos_ontimer(vec4(0.0f, self->curY, 0.0f, 1.0f), 0);
+    paf::PhWidget *c = this->cursor;
+    c->SetPos_ontimer(vec4(0.0f, this->curY, 0.0f, 1.0f), 0);
     ((paf::PhHandler *)c)->KillTimerCB(0x1000001);
-    ((s32 (*)(paf::PhWidget *, s32, const vec4 &))(*(void ***)self->cursor)[0x74 / 4])(self->cursor, 0x12, vec4(self->curW + D_0019AA10, self->curH, 0.0f, 1.0f));
+    ((s32 (*)(paf::PhWidget *, s32, const vec4 &))(*(void ***)this->cursor)[0x74 / 4])(this->cursor, 0x12, vec4(this->curW + D_0019AA10, this->curH, 0.0f, 1.0f));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008FDFC);

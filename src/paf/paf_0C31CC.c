@@ -639,10 +639,11 @@ struct Vec_C43B8 {
     s32 size;
     s32 cap;
     VecIter_C43B8 begin() { return VecIter_C43B8(data); }
+    VecIter_C43B8 Insert(VecIter_C43B8 pos, void *const &val);
 };
 
-extern "C" VecIter_C43B8 func_000C43B8(Vec_C43B8 *self, VecIter_C43B8 pos, void *const &val);
 
+extern "C" void func_000C43B8(void *, V4344 *, void *, s32 *);
 extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
     void *ret[4];
     void *pos[4];
@@ -654,7 +655,7 @@ extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
     cpy[0] = p;
     pos[0] = p;
     beg[0] = D_001A53DC[0];
-    ((void (*)(void *, V4344 *, void *, s32 *)) func_000C43B8)(ret, (V4344 *) D_001A53DC, pos, &v);
+    func_000C43B8(ret, (V4344 *) D_001A53DC, pos, &v);
     return 1;
 }
 #else
@@ -926,29 +927,29 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
 struct V_000C44C8;
 extern "C" void func_000C44C8(V_000C44C8 *a, int n);
 
-extern "C" VecIter_C43B8 func_000C43B8(Vec_C43B8 *self, VecIter_C43B8 pos, void *const &val) {
+VecIter_C43B8 Vec_C43B8::Insert(VecIter_C43B8 pos, void *const &val) {
     s32 idx;
-    if (self->size == 0) {
+    if (this->size == 0) {
         idx = 0;
     } else {
-        VecIter_C43B8 b = self->begin();
+        VecIter_C43B8 b = this->begin();
         VecIter_C43B8 tmp;
         idx = pos - b;
     }
-    if (self->cap < self->size + 1) {
-        func_000C44C8((V_000C44C8 *) self, self->cap + 10);
+    if (this->cap < this->size + 1) {
+        func_000C44C8((V_000C44C8 *) this, this->cap + 10);
     }
-    if (self->size > 0) {
-        void **p = self->data + self->size;
-        if (p != 0) *p = self->data[self->size - 1];
-        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
-        self->data[idx] = val;
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
     } else {
-        void **p = self->data;
+        void **p = this->data;
         if (p != 0) *p = val;
     }
-    self->size++;
-    return VecIter_C43B8(self->data + idx);
+    this->size++;
+    return VecIter_C43B8(this->data + idx);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C43B8);
@@ -1061,15 +1062,15 @@ s32 func_000C46E0(void) {
 #if FW_VERSION == 100
 extern M2C_UNK D_00199188;
 extern "C" void func_000C72AC(void *, s32);
-extern "C" void func_000C46EC(char *self);
-void func_000C46EC(char *self) {
+struct W_C46EC { void Method(); };
+void W_C46EC::Method() {
     s32 loc[4];
-    func_000C72AC(self, 0);
-    *(void **)self = &D_00199188;
-    *(s32 *)(self + 0x1B0) = 0;
-    ((void(*)(void *,void *))func_000C4FCC)(self + 0x1B4, loc);
-    *(s32 *)(self + 0x1C4) = 0;
-    *(s32 *)(self + 0x1C8) = 0;
+    func_000C72AC(((char *)this), 0);
+    *(void **)((char *)this) = &D_00199188;
+    *(s32 *)(((char *)this) + 0x1B0) = 0;
+    ((void(*)(void *,void *))func_000C4FCC)(((char *)this) + 0x1B4, loc);
+    *(s32 *)(((char *)this) + 0x1C4) = 0;
+    *(s32 *)(((char *)this) + 0x1C8) = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C46EC);
@@ -1077,15 +1078,15 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C46EC);
 
 #if FW_VERSION == 100
 extern "C" void func_000C72AC(void *, s32);
-extern "C" void func_000C4738(char *self);
-void func_000C4738(char *self) {
+struct W_C4738 { void Method(); };
+void W_C4738::Method() {
     s32 loc[4];
-    func_000C72AC(self, 0);
-    *(void **)self = &D_00199188;
-    *(s32 *)(self + 0x1B0) = 0;
-    ((void(*)(void *,void *))func_000C4FCC)(self + 0x1B4, loc);
-    *(s32 *)(self + 0x1C4) = 0;
-    *(s32 *)(self + 0x1C8) = 0;
+    func_000C72AC(((char *)this), 0);
+    *(void **)((char *)this) = &D_00199188;
+    *(s32 *)(((char *)this) + 0x1B0) = 0;
+    ((void(*)(void *,void *))func_000C4FCC)(((char *)this) + 0x1B4, loc);
+    *(s32 *)(((char *)this) + 0x1C4) = 0;
+    *(s32 *)(((char *)this) + 0x1C8) = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4738);
@@ -1274,8 +1275,9 @@ struct Disp_C4AD8 {
     FocusObj_C4AD8 *focus;
     Vec_C4AD8 list;
 };
-extern "C" s32 func_000C4AD8(void *self_, void *w_) {
-    Disp_C4AD8 *self = (Disp_C4AD8 *)self_;
+struct W_C4AD8 { s32 Method(void *w_); };
+s32 W_C4AD8::Method(void *w_) {
+    Disp_C4AD8 *self = (Disp_C4AD8 *)((void *)this);
     FocusObj_C4AD8 *w = (FocusObj_C4AD8 *)w_;
     if (w == 0) {
         return 0;
@@ -1380,14 +1382,15 @@ struct Obj_C4F04 {
     u8 pad0[0x1B0];
     void *cur;
     Vec_C4F04 vec;
+    s32 Update(void *arg1);
 };
-extern "C" s32 func_000C4F04(Obj_C4F04 *self, void *arg1) {
-    for (VecIter_C4F04 it = self->vec.begin(); it != self->vec.end(); it++) {
+s32 Obj_C4F04::Update(void *arg1) {
+    for (VecIter_C4F04 it = this->vec.begin(); it != this->vec.end(); it++) {
         if (*it == arg1) {
-            if (*it == self->cur) {
-                self->cur = 0;
+            if (*it == this->cur) {
+                this->cur = 0;
             }
-            self->vec.erase(it);
+            this->vec.erase(it);
             return 1;
         }
     }

@@ -17,15 +17,16 @@ s32 func_0003F7CC(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern "C" s32 func_000354FC(s32 res, u16 id);
 
-extern "C" s32 func_0003F7F0(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+struct Res_3F7F0 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+s32 Res_3F7F0::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*self != 0) goto fail;
+    if (*((s32 *)this) != 0) goto fail;
     ptr = 0;
-    err = func_0004051C((s32)self, a1, 0x400, 0, (s32)&ptr);
+    err = func_0004051C((s32)((s32 *)this), a1, 0x400, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_000354FC((s32)self, 0xF004);
+        u32 base = func_000354FC((s32)((s32 *)this), 0xF004);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -54,15 +55,16 @@ s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003F8E0(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+struct Res_3F8E0 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+s32 Res_3F8E0::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*self != 0) goto fail;
+    if (*((s32 *)this) != 0) goto fail;
     ptr = 0;
-    err = func_0004051C((s32)self, a1, 0x500, 0, (s32)&ptr);
+    err = func_0004051C((s32)((s32 *)this), a1, 0x500, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_000354FC((s32)self, 0xF006);
+        u32 base = func_000354FC((s32)((s32 *)this), 0xF006);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -111,15 +113,16 @@ s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003FA68(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+struct Res_3FA68 { s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+s32 Res_3FA68::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
-    if (*self != 0) goto fail;
+    if (*((s32 *)this) != 0) goto fail;
     ptr = 0;
-    err = func_0004051C((s32)self, a1, 0x600, 0, (s32)&ptr);
+    err = func_0004051C((s32)((s32 *)this), a1, 0x600, 0, (s32)&ptr);
     if (err != 0) goto fail;
     {
-        u32 base = func_000354FC((s32)self, 0xF005);
+        u32 base = func_000354FC((s32)((s32 *)this), 0xF005);
         u16 tag = ptr[1] << 8;
         tag |= ptr[0];
         *outTag = tag;
@@ -144,10 +147,11 @@ INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003FA68);
 #if FW_VERSION == 100
 extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
 
-extern "C" s32 func_00034438(s32 self, const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2) {
+struct Res_34438 { s32 Method(const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2); };
+s32 Res_34438::Method(const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2) {
     *outOff1 = 0;
     *outOff2 = 0;
-    u32 base = func_000354FC(self, 0xF005);
+    u32 base = func_000354FC(((s32)this), 0xF005);
     u8 *ptr = (u8 *)PAF_Resource_DOMGetNodeData(node);
     if (ptr == 0) return -0x66;
     {
@@ -912,16 +916,19 @@ struct Res_41A04 {
     s32 fd;
     s32 f08;
     u8 *hdr;
+    s32 Read1(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
+    s32 Read2(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
+    s32 Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 };
 extern "C" s32 func_00041A04(Res_41A04 *, s32, s32, s32, s32, s32);
 
-extern "C" s32 func_00041968(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+s32 Res_41A04::Read1(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
-    if (self->type == 1) {
-        r = func_0003F7CC((s32) self, p1, (s32) &loc);
+    if (this->type == 1) {
+        r = func_0003F7CC((s32) this, p1, (s32) &loc);
         if (r == 0) {
-            r = func_00041A04(self, loc, p2, p3, p4, p5);
+            r = func_00041A04(this, loc, p2, p3, p4, p5);
         }
     }
     return r;
@@ -977,15 +984,14 @@ fail:
 }
 
 extern "C" s32 func_0003651C(Res_41A04 *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_00036460(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
 
-extern "C" s32 func_00036460(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
+s32 Res_41A04::Read2(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
-    if (self->type == 1) {
-        r = func_0003FA44((s32 *)self, p1, &loc);
+    if (this->type == 1) {
+        r = func_0003FA44((s32 *)this, p1, &loc);
         if (r == 0) {
-            r = func_0003651C(self, loc, p2, p3, p4, p5, p6, p7);
+            r = func_0003651C(this, loc, p2, p3, p4, p5, p6, p7);
         }
     }
     return r;
@@ -1043,15 +1049,14 @@ fail:
 }
 
 extern "C" s32 func_00036828(Res_41A04 *, s32, s32, s32, s32, s32);
-extern "C" s32 func_0003678C(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 
-extern "C" s32 func_0003678C(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+s32 Res_41A04::Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
-    if (self->type == 1) {
-        r = func_0003F8BC((s32) self, p1, (s32) &loc);
+    if (this->type == 1) {
+        r = func_0003F8BC((s32) this, p1, (s32) &loc);
         if (r == 0) {
-            r = func_00036828(self, loc, p2, p3, p4, p5);
+            r = func_00036828(this, loc, p2, p3, p4, p5);
         }
     }
     return r;

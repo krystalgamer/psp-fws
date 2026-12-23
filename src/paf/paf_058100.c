@@ -17,42 +17,44 @@ struct Obj_58100 {
     s32 unk18;
     u8 pad1C[0x3C];
     s32 unk58;
+    void Open1(const char *path, s32 offset, s32 size);
+    void Open2(const char *path, s32 offset, s32 size);
 };
-extern "C" void func_00058100(Obj_58100 *self, const char *path, s32 offset, s32 size) {
-    self->fn04 = func_00058478;
-    self->fn08 = func_0005849C;
-    self->unk58 = 0;
-    self->unk00 = 0;
-    self->unk01 = 0;
-    self->fp = (void *) sce_paf_private_fopen(path, D_00171A9C);
-    if (self->fp == 0) {
+void Obj_58100::Open1(const char *path, s32 offset, s32 size) {
+    this->fn04 = func_00058478;
+    this->fn08 = func_0005849C;
+    this->unk58 = 0;
+    this->unk00 = 0;
+    this->unk01 = 0;
+    this->fp = (void *) sce_paf_private_fopen(path, D_00171A9C);
+    if (this->fp == 0) {
         func_00037D88(5);
-        self->unk00 = 1;
+        this->unk00 = 1;
     }
-    if (offset != 0 && self->unk00 == 0) {
-        sce_paf_private_fseek((s32) self->fp, offset, 0);
+    if (offset != 0 && this->unk00 == 0) {
+        sce_paf_private_fseek((s32) this->fp, offset, 0);
     }
-    self->unk18 = size;
-    self->unk14 = offset;
-    self->unk0C = self->fp;
+    this->unk18 = size;
+    this->unk14 = offset;
+    this->unk0C = this->fp;
 }
-extern "C" void func_000581E0(Obj_58100 *self, const char *path, s32 offset, s32 size) {
-    self->fn04 = func_00058478;
-    self->fn08 = func_0005849C;
-    self->unk58 = 0;
-    self->unk00 = 0;
-    self->unk01 = 0;
-    self->fp = (void *) sce_paf_private_fopen(path, D_00171A9C);
-    if (self->fp == 0) {
+void Obj_58100::Open2(const char *path, s32 offset, s32 size) {
+    this->fn04 = func_00058478;
+    this->fn08 = func_0005849C;
+    this->unk58 = 0;
+    this->unk00 = 0;
+    this->unk01 = 0;
+    this->fp = (void *) sce_paf_private_fopen(path, D_00171A9C);
+    if (this->fp == 0) {
         func_00037D88(5);
-        self->unk00 = 1;
+        this->unk00 = 1;
     }
-    if (offset != 0 && self->unk00 == 0) {
-        sce_paf_private_fseek((s32) self->fp, offset, 0);
+    if (offset != 0 && this->unk00 == 0) {
+        sce_paf_private_fseek((s32) this->fp, offset, 0);
     }
-    self->unk18 = size;
-    self->unk14 = offset;
-    self->unk0C = self->fp;
+    this->unk18 = size;
+    this->unk14 = offset;
+    this->unk0C = this->fp;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058100);
@@ -70,40 +72,42 @@ struct St {
     s32 f14, f18;
     u8 pad[0x3C];
     s32 f58;
+    void Open1(const char *path);
+    void Open2(const char *path);
 };
-extern "C" void func_00043480(St *self, const char *path) {
-    self->f4 = (void *) func_00058478;
-    self->f8 = (void *) func_0005849C;
-    self->f58 = 0;
-    self->a = 0;
-    self->b = 0;
+void St::Open1(const char *path) {
+    this->f4 = (void *) func_00058478;
+    this->f8 = (void *) func_0005849C;
+    this->f58 = 0;
+    this->a = 0;
+    this->b = 0;
     void *fp = sce_paf_private_fopen(path, D_00171A9C);
-    self->f10 = fp;
+    this->f10 = fp;
     if (fp == 0) {
         func_00037D88(5);
         s32 one = 1;
-        self->a = one;
+        this->a = one;
     }
-    self->f18 = 0;
-    self->f14 = 0;
-    self->fC = *(void *volatile *) &self->f10;
+    this->f18 = 0;
+    this->f14 = 0;
+    this->fC = *(void *volatile *) &this->f10;
 }
-extern "C" void func_00043504(St *self, const char *path) {
-    self->f4 = (void *) func_00058478;
-    self->f8 = (void *) func_0005849C;
-    self->f58 = 0;
-    self->a = 0;
-    self->b = 0;
+void St::Open2(const char *path) {
+    this->f4 = (void *) func_00058478;
+    this->f8 = (void *) func_0005849C;
+    this->f58 = 0;
+    this->a = 0;
+    this->b = 0;
     void *fp = sce_paf_private_fopen(path, D_00171A9C);
-    self->f10 = fp;
+    this->f10 = fp;
     if (fp == 0) {
         func_00037D88(5);
         s32 one = 1;
-        self->a = one;
+        this->a = one;
     }
-    self->f18 = 0;
-    self->f14 = 0;
-    self->fC = *(void *volatile *) &self->f10;
+    this->f18 = 0;
+    this->f14 = 0;
+    this->fC = *(void *volatile *) &this->f10;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_058100", func_00043480);
@@ -188,29 +192,31 @@ struct Bmp_585F0 {
     u16 palCount;
     u16 pad56;
     void *palData;
+    s32 Parse();
+    void * GetBuf();
 };
 
-extern "C" s32 func_000584E4(Bmp_585F0 *self) {
-    if (func_00058B68(self, self, &self->biSize, 0x28) != 0x28) {
+s32 Bmp_585F0::Parse() {
+    if (func_00058B68(this, this, &this->biSize, 0x28) != 0x28) {
         return 0;
     }
-    if (self->biPlanes != 1) {
+    if (this->biPlanes != 1) {
         return 0;
     }
-    if (self->biHeight < 0) {
-        self->biHeight = -self->biHeight;
-        self->topDown = 1;
+    if (this->biHeight < 0) {
+        this->biHeight = -this->biHeight;
+        this->topDown = 1;
     }
-    if (self->biCompression == 0 || self->biCompression == 3) {
-        u32 stride = (self->biWidth * self->biBitCount + 7) / 8;
+    if (this->biCompression == 0 || this->biCompression == 3) {
+        u32 stride = (this->biWidth * this->biBitCount + 7) / 8;
         stride = (stride + 3) & ~3;
-        self->biSizeImage = stride * self->biHeight;
+        this->biSizeImage = stride * this->biHeight;
     }
-    if (self->biBitCount == 16 || self->biBitCount == 32) {
-        if (self->biCompression == 3) {
-            func_00058760((BmpInfo_58760 *)self);
+    if (this->biBitCount == 16 || this->biBitCount == 32) {
+        if (this->biCompression == 3) {
+            func_00058760((BmpInfo_58760 *)this);
         } else {
-            func_000588B4((BmpInfo_58760 *)self);
+            func_000588B4((BmpInfo_58760 *)this);
         }
     }
     return 1;
@@ -221,19 +227,19 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
 
 #if FW_VERSION == 100
 
-extern "C" void *func_000585F0(Bmp_585F0 *self) {
-    if (self->biCompression == 0 && self->biBitCount <= 8) {
-        u16 bytes = (self->palCount = self->biClrUsed ? self->biClrUsed : (1 << self->biBitCount)) * 4;
+void * Bmp_585F0::GetBuf() {
+    if (this->biCompression == 0 && this->biBitCount <= 8) {
+        u16 bytes = (this->palCount = this->biClrUsed ? this->biClrUsed : (1 << this->biBitCount)) * 4;
         void *p = sce_paf_private_malloc(bytes);
-        self->palData = p;
-        if (func_00058B68(self, self, p, bytes) != bytes) {
+        this->palData = p;
+        if (func_00058B68(this, this, p, bytes) != bytes) {
             return 0;
         }
-        u32 off = (self->offHi << 16) | self->offLo;
+        u32 off = (this->offHi << 16) | this->offLo;
         if (off != 0) {
-            func_00058B90((s32)self, self, off + self->dataOffs, 0);
+            func_00058B90((s32)this, this, off + this->dataOffs, 0);
         }
-        return &self->palCount;
+        return &this->palCount;
     }
     return 0;
 }
@@ -278,34 +284,36 @@ struct BmpInfo_58760 {
     u32 biCompression;
     u8 pad40[0x1C];
     Ch_58760 r, g, b;
+    s32 Read1();
+    s32 Read2();
 };
 extern "C" u32 func_00058B08(void *);
 extern "C" s32 func_000589D4(s32, u32);
 
-extern "C" s32 func_00058760(BmpInfo_58760 *self) {
-    if (self->biCompression != 3) {
+s32 BmpInfo_58760::Read1() {
+    if (this->biCompression != 3) {
         return 0;
     }
-    if (self->biBitCount != 16 && self->biBitCount != 32) {
+    if (this->biBitCount != 16 && this->biBitCount != 32) {
         return 0;
     }
-    self->r.mask = func_00058B08(self);
-    self->g.mask = func_00058B08(self);
-    self->b.mask = func_00058B08(self);
-    self->r.shift = func_00058998((s32)self, self->r.mask);
-    self->g.shift = func_00058998((s32)self, self->g.mask);
-    self->b.shift = func_00058998((s32)self, self->b.mask);
-    self->r.bits = func_000589D4((s32)self, self->r.mask);
-    self->g.bits = func_000589D4((s32)self, self->g.mask);
-    self->b.bits = func_000589D4((s32)self, self->b.mask);
-    self->r.scale = func_00058A38((s32)self, self->r.bits);
-    self->g.scale = func_00058A38((s32)self, self->g.bits);
-    self->b.scale = func_00058A38((s32)self, self->b.bits);
-    u32 off = (self->offHi << 16) | self->offLo;
+    this->r.mask = func_00058B08(this);
+    this->g.mask = func_00058B08(this);
+    this->b.mask = func_00058B08(this);
+    this->r.shift = func_00058998((s32)this, this->r.mask);
+    this->g.shift = func_00058998((s32)this, this->g.mask);
+    this->b.shift = func_00058998((s32)this, this->b.mask);
+    this->r.bits = func_000589D4((s32)this, this->r.mask);
+    this->g.bits = func_000589D4((s32)this, this->g.mask);
+    this->b.bits = func_000589D4((s32)this, this->b.mask);
+    this->r.scale = func_00058A38((s32)this, this->r.bits);
+    this->g.scale = func_00058A38((s32)this, this->g.bits);
+    this->b.scale = func_00058A38((s32)this, this->b.bits);
+    u32 off = (this->offHi << 16) | this->offLo;
     if (off != 0) {
-        func_00058B90((s32)self, self, off + self->dataOffs, 0);
+        func_00058B90((s32)this, this, off + this->dataOffs, 0);
     } else {
-        func_00058B90((s32)self, self, self->biSize + self->dataOffs + 0xE, 0);
+        func_00058B90((s32)this, this, this->biSize + this->dataOffs + 0xE, 0);
     }
     return 1;
 }
@@ -314,41 +322,41 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058760);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000588B4(BmpInfo_58760 *self) {
-    if (self->biCompression != 0) {
+s32 BmpInfo_58760::Read2() {
+    if (this->biCompression != 0) {
         return 0;
     }
-    if (self->biBitCount != 16 && self->biBitCount != 32) {
+    if (this->biBitCount != 16 && this->biBitCount != 32) {
         return 0;
     }
-    if (self->biBitCount == 16) {
-        self->r.mask = 0x7C00;
-        self->g.mask = 0x03E0;
-        self->b.mask = 0x001F;
-        self->r.shift = 10;
-        self->g.shift = 5;
-        self->b.shift = 0;
-        self->r.bits = 5;
-        self->g.bits = 5;
-        self->b.bits = 5;
-        u32 s = func_00058A38((s32)self, 5);
-        self->r.scale = s;
-        self->g.scale = s;
-        self->b.scale = s;
+    if (this->biBitCount == 16) {
+        this->r.mask = 0x7C00;
+        this->g.mask = 0x03E0;
+        this->b.mask = 0x001F;
+        this->r.shift = 10;
+        this->g.shift = 5;
+        this->b.shift = 0;
+        this->r.bits = 5;
+        this->g.bits = 5;
+        this->b.bits = 5;
+        u32 s = func_00058A38((s32)this, 5);
+        this->r.scale = s;
+        this->g.scale = s;
+        this->b.scale = s;
     } else {
-        self->r.mask = 0xFF0000;
-        self->g.mask = 0xFF00;
-        self->b.mask = 0xFF;
-        self->r.shift = 16;
-        self->g.shift = 8;
-        self->b.shift = 0;
-        self->r.bits = 8;
-        self->g.bits = 8;
-        self->b.bits = 8;
-        u32 s = func_00058A38((s32)self, 8);
-        self->r.scale = s;
-        self->g.scale = s;
-        self->b.scale = s;
+        this->r.mask = 0xFF0000;
+        this->g.mask = 0xFF00;
+        this->b.mask = 0xFF;
+        this->r.shift = 16;
+        this->g.shift = 8;
+        this->b.shift = 0;
+        this->r.bits = 8;
+        this->g.bits = 8;
+        this->b.bits = 8;
+        u32 s = func_00058A38((s32)this, 8);
+        this->r.scale = s;
+        this->g.scale = s;
+        this->b.scale = s;
     }
     return 1;
 }
