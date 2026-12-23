@@ -1456,7 +1456,19 @@ s32 func_00004004(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnPara
     return func_00002974(drive, buf, size, param);
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003DEC);
+s32 func_00003DEC(SceUmd9660Drive *drive, s32 *out, u32 size) {
+    SceUmdDrive *umd;
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || out == NULL || size < 4) {
+        return ret;
+    }
+    umd = drive->umdDrive;
+    ret = sceUmdManGetPowerStat(umd->ataDrive->driveId);
+    umd = sceUmdManGetUmdDrive(umd->ataDrive->driveId);
+    *out = umd->unk4;
+    return ret;
+}
 
 s32 func_000040C8(SceUmd9660Drive *drive, s32 *mode, SceSize size) {
     if (drive == NULL || mode == NULL || size < 4) {
