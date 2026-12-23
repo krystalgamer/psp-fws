@@ -1012,6 +1012,7 @@ public:
 /* vtable _ZTV14Class_0005D7B0 is data (vptr = label - 8 + 8) */
 class Class_0005D7B0 : public Class_0005D7C8 {
 public:
+    Class_0005D7B0(s32 arg1, s32 arg2);
     virtual ~Class_0005D7B0();
 };
 #endif
@@ -1135,8 +1136,19 @@ class Class_0005DAC0 {
 public:
     s32 unk4;
     s32 unk8;
+    s32 unkC;
     Class_0005DAC0(s32 arg1);
     virtual ~Class_0005DAC0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005DAD0 is data (vptr = label - 8 + 8) */
+class Class_0005DAD0 : public Class_0005D9E8 {
+public:
+    Class_0005DAD0(s32 a1, s32 a2, s32 a3, s32 a4) : Class_0005D9E8(a1, a2, a3, a4) {}
+    Class_0005DAD0(s32 a1, s32 a2, s32 a3) : Class_0005D9E8(a1, a2, a3) {}
+    virtual ~Class_0005DAD0() {}
 };
 #endif
 
@@ -1152,10 +1164,10 @@ public:
 /* vtable _ZTV14Class_0005DAA0 is data (vptr = label - 8 + 8) */
 class Class_0005DAA0 : public Class_0005DB00 {
 public:
-    u8 pad4[0x10];
-    M2C_UNK *unk14;
-    u8 pad18[0x14];
-    M2C_UNK *unk2C;
+    Class_0005DAC0 m04;
+    Class_0005DAD0 m14;
+    Class_0005DAD0 m2C;
+    Class_0005DAA0(s32 arg1, s32 arg2);
     virtual ~Class_0005DAA0();
 };
 #endif
@@ -3542,11 +3554,8 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 _ZN14Class_0005D5C8D2Ev(s32);
 void _ZN14Class_0005D7C8C2Ev(struct Unk_func_0004E4E8_0 *arg0);
 s32 _ZN14Class_0005D9C0D2Ev(s32);
-void _ZN14Class_0005D9E8C2Eiii(struct Unk_func_00050BD4_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN14Class_0005D9E8C2Eiiii(struct Unk_func_00050CDC_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void _ZN14Class_0005D9E8D2Ev(struct Unk_func_00050DFC_0 *arg0);
 s32 _ZN14Class_0005DAA0D2Ev(s32 arg0);
-void _ZN14Class_0005DAC0C1Ei(struct Unk_func_00051824_0 *arg0, s32 arg1);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000035C(void);
