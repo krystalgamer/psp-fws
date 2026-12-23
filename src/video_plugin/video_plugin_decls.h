@@ -919,21 +919,11 @@ public:
     volatile s32 e8, eC, e10, e14;
     Class_00044158 m18;
     Cp_paf() {}
-    Cp_paf(void *b, u32 n, s32 sz) {
-        char *c = (char *)b;
-        base = c;
-        char **arr = (char **) sce_paf_private_malloc(n * 4);
-        p = arr;
-        for (u32 i = 0; i < n; i++) { arr[i] = c; c += sz; }
-        e8 = 0;
-        eC = n;
-        e14 = sz;
-    }
     Cp_paf(char *b, u32 n, s32 sz) {
-        base = b;
+        char *cur = b;
+        base = cur;
         char **arr = (char **) sce_paf_private_malloc(n * 4);
         p = arr;
-        char *cur = b;
         for (u32 i = 0; i < n; i++) { arr[i] = cur; cur += sz; }
         e8 = 0;
         eC = n;
@@ -4071,11 +4061,11 @@ s32 func_0001FEF8(s32 arg0);
 s32 func_0001FF00(VideoCoreEngine *, s32 *);
 s32 func_0001FF40(s32 arg0);
 s32 func_0001FF48(s32 arg0);
-s32 func_0001FF50(s32, s32, s32);
-s32 func_00020004(s32, s32, s32);
+s32 func_0001FF50(struct Q1FF50 *self, s32, s32);
+s32 func_00020004(struct Q1FF50 *self, s32, s32);
 s32 func_000200A4(struct Q200A4 *ctx_obj, s32 *out);
 s32 func_00020118(s32 arg0);
-s32 func_00020120(s32, s32, s32);
+s32 func_00020120(struct Q1FF50 *self, s32, s32);
 s32 func_000201DC(struct Obj201DC *obj, s32, s32 *out);
 s32 func_000202F0(s32 arg0);
 s32 func_000202F8(s32 arg0, s32 arg1, s8 arg2);
@@ -4087,7 +4077,8 @@ s32 func_00020534(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00020578(s32 a0, void *a1, s32 *a2);
 u8 func_000205CC(void *arg0);
 #if FW_VERSION == 100
-s32 func_000205D4(s32 a0, void *a1);
+struct S34;
+s32 func_000205D4(s32 a0, struct S34 *a1);
 s32 func_00020634(u8 *a, struct Blk34 *b);
 #else
 s32 func_000205D4(s32, s32);
@@ -5055,7 +5046,8 @@ s32 func_00038418(s32 arg0, s32 arg1);
 s32 func_00038444(s32 arg0, s32 arg1);
 s32 func_00038470(VideoStateObj *arg0, s32 arg1);
 s32 func_0003847C(VideoStateObj *arg0, s32 arg1);
-s32 func_00038488(void *, s32, M2C_UNK, M2C_UNK);
+struct Obj38488;
+s32 func_00038488(struct Obj38488 *, s32, M2C_UNK, M2C_UNK);
 void func_00038E2C(s32 arg0);
 void func_00038E48(s32 arg0);
 #if FW_VERSION == 100
@@ -5074,7 +5066,8 @@ void func_0003A01C(s32 arg0);
 void func_0003A028(struct Obj3A028 *obj);
 s32 func_0003A110(struct Obj3A110 *obj, s32, s32, s32);
 #if FW_VERSION == 100
-void func_0003A400(void *, s32, s32, u32);
+struct Obj3A400;
+void func_0003A400(struct Obj3A400 *, s32, s32, u32);
 #else
 s32 func_0003A400(s32);
 #endif

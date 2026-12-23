@@ -3858,7 +3858,7 @@ extern const char D_00044EA0[];
 
 Class_00044EB8::Class_00044EB8()
     : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
-      m44(D_00044E90), m108((void *)m68, 4, 0x28), m128(D_00044EA0) {
+      m44(D_00044E90), m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
     f5C = 1;
     f64 = &f60;
     f4C = 0;

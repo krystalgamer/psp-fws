@@ -613,7 +613,7 @@ struct Mpeg3D8E0;
 extern "C" {
 s32 func_0003B394(Obj3B394 *, s32);
 void func_0003B624(void *);
-s32 func_0003BCA4(void *);
+s32 func_0003BCA4(struct Obj3BCA4 *);
 s32 func_0003B8B0(void *);
 s32 func_0003C270(Obj3C270 *);
 s32 func_0003EDB8(s32, s32);
@@ -686,7 +686,7 @@ extern "C" s32 func_0003A110(struct Obj3A110 *obj, s32 cmd, s32 arg2, s32 arg3) 
                 ((void (*)(void *))func_0002C61C)(l9C);
                 break;
             }
-            s32 r = func_0003BCA4(obj);
+            s32 r = func_0003BCA4((Obj3BCA4 *)obj);
             ((void (*)(void *))func_0002C61C)(l9C);
             if (r != 0) {
                 break;
@@ -782,8 +782,7 @@ struct Obj3A400 {
     volatile u8 m784;
 };
 
-extern "C" void func_0003A400(void *a0, s32 a1, s32 a2, u32 cmd) {
-    Obj3A400 *self = (Obj3A400 *)a0;
+extern "C" void func_0003A400(Obj3A400 *self, s32 a1, s32 a2, u32 cmd) {
     func_0002C600((VideoStateObj *)((s32)self->lock9C));
     switch (cmd) {
     case 0:
@@ -1491,7 +1490,7 @@ struct Obj3B394 {
 struct S3EE18;
 struct Obj3D714;
 struct Param3D714;
-extern "C" s32 func_0003D364(void *, void *, void *);
+extern "C" s32 func_0003D364(struct Obj3D364 *, struct Req3D364 *, struct Out3D364 *);
 extern "C" s32 func_0003D714(Obj3D714 *, Param3D714 *);
 extern "C" s32 sceIoOpen(const char *, s32, s32);
 extern "C" s32 func_0003ED1C(u8 *, s32, s32, s32);
@@ -1503,7 +1502,7 @@ extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
         self->m94->v5C();
         func_00021BC0((s32)self->m94, self->m78C);
         self->m424 = self->mE0;
-        s32 r = func_0003D364(self, &self->mA4, &self->m424);
+        s32 r = func_0003D364((Obj3D364 *)self, (Req3D364 *)&self->mA4, (Out3D364 *)&self->m424);
         if (r != 0) {
             func_00021BC0((s32)self->m94, self->m788);
             self->m94->v60();
@@ -1520,7 +1519,7 @@ extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
     if (self->m774 != 0) return 0;
     self->m94->v5C();
     func_00021BC0((s32)self->m94, self->m788);
-    s32 r = func_0003D364(self, &self->mA4, &self->mE0);
+    s32 r = func_0003D364((Obj3D364 *)self, (Req3D364 *)&self->mA4, (Out3D364 *)&self->mE0);
     if (r != 0) {
         self->m94->v60();
         return r;
@@ -1535,7 +1534,7 @@ extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
         req.w18 = 0xFFFF;
         req.w20 = 0;
         func_00021BC0((s32)self->m94, self->m78C);
-        r = func_0003D364(self, &req, &self->m424);
+        r = func_0003D364((Obj3D364 *)self, (Req3D364 *)&req, (Out3D364 *)&self->m424);
         if (r != 0) {
             self->m94->v60();
             return r;
@@ -1673,8 +1672,7 @@ extern "C" s32 sceMpegGetAtracAu(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
 extern "C" s32 func_0002BF9C(u8 *a0, s32);
 
-extern "C" s32 func_0003BCA4(void *self_v) {
-    Obj3BCA4 *self = (Obj3BCA4 *)self_v;
+extern "C" s32 func_0003BCA4(Obj3BCA4 *self) {
     Au3C270 dummyAu;
     Msg3BCA4 msg;
     s32 ret;
@@ -2363,10 +2361,7 @@ void func_000230C8(void *, u32, u32 *);
 
 extern const char kMpsFmt_3D364[0x1C] = "%s/STREAM/%s.MPS";
 
-extern "C" s32 func_0003D364(void *self_, void *req_, void *out_) {
-    Obj3D364 *self = (Obj3D364 *)self_;
-    Req3D364 *req = (Req3D364 *)req_;
-    Out3D364 *out = (Out3D364 *)out_;
+extern "C" s32 func_0003D364(Obj3D364 *self, Req3D364 *req, Out3D364 *out) {
     if (self->m94->v0C(req->b0) != 0) {
         return -1;
     }
@@ -3029,7 +3024,7 @@ void func_0003E484(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION == 100
 void func_0003E4A0(VideoStateObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0003A400((u8 *)arg0 - 0x8C, arg1, arg2, arg3);
+    func_0003A400((Obj3A400 *)((u8 *)arg0 - 0x8C), arg1, arg2, arg3);
 }
 #else
 s32 func_0003E4A0(VideoStateObj *arg0, s32 arg1) {

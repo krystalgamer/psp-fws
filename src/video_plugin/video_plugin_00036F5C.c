@@ -274,7 +274,7 @@ s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3
 
     temp_s4 = (VideoStateObj *) &arg0->mtx58;
     func_0002C600(temp_s4);
-    temp_s0 = func_00038488(arg0, arg1, arg2, arg3);
+    temp_s0 = func_00038488((Obj38488 *)arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = arg0->m48;
@@ -574,8 +574,7 @@ struct Obj38488 {
     volatile s32 f10C;
 };
 
-extern "C" s32 func_00038488(void *self_, s32 mode, s32 a2, s32 a3) {
-    Obj38488 *self = (Obj38488 *) self_;
+extern "C" s32 func_00038488(Obj38488 *self, s32 mode, s32 a2, s32 a3) {
     self->fE8 = mode;
     if (mode == 3) {
         self->f4C->v5C();
@@ -689,7 +688,7 @@ struct Obj_3893C {
     s32 fE0;
 };
 extern "C" s32 D_000459E8[];
-extern "C" void func_00038CFC(void *, void *);
+extern "C" void func_00038CFC(struct Obj_38CFC *, struct Arg_38CFC *);
 extern "C" void func_00038BE8(Obj_3893C *self, Arg_38BE8 *arg);
 
 extern "C" void func_0003878C(Obj_3893C *self) {
@@ -714,7 +713,7 @@ extern "C" void func_0003878C(Obj_3893C *self) {
                 }
                 func_00038BE8(self, (Arg_38BE8 *)ent);
             } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
-                func_00038CFC(self, ent);
+                func_00038CFC((Obj_38CFC *)self, (Arg_38CFC *)ent);
             }
         }
         i++;
@@ -739,7 +738,7 @@ extern "C" void func_0003893C(Obj_3893C *self) {
             if (ent->f10 >= st->f1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
-                        func_00038CFC(self, ent);
+                        func_00038CFC((Obj_38CFC *)self, (Arg_38CFC *)ent);
                     }
                 } else {
                     self->fE0 = i;
@@ -858,9 +857,7 @@ struct Out_38CFC {
 extern "C" s32 func_000378D4(Class_00043250_Sub *);
 extern "C" s32 D_000459E8[];
 
-extern "C" void func_00038CFC(void *self_, void *arg_) {
-    Obj_38CFC *self = (Obj_38CFC *)self_;
-    Arg_38CFC *arg = (Arg_38CFC *)arg_;
+extern "C" void func_00038CFC(Obj_38CFC *self, Arg_38CFC *arg) {
     Cb_38CFC *cb = &self->f54[2];
     if (cb->fn == 0) {
         return;

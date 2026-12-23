@@ -372,7 +372,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440B8);
 
 #if FW_VERSION == 100
 struct TaskParam2C234 { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
-extern "C" s32 func_0002D5D0(TaskParam2C234 *);
+extern "C" s32 func_0002D5D0(struct OswTaskParam *);
 
 bool CThread::Start(const char *name, int stack) {
     mutex.Lock();
@@ -384,7 +384,7 @@ bool CThread::Start(const char *name, int stack) {
         p.prio = 0x10;
         p.stack = stack;
         p.out = &task;
-        if (func_0002D5D0(&p) != 0) {
+        if (func_0002D5D0((OswTaskParam *)&p) != 0) {
             func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) "VideoCore/Shell/System/CThread.cpp", 0x32, (M2C_UNK *) "task start error!\n");
         }
         func_0002D914(task);
@@ -1033,8 +1033,7 @@ extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, s32 **), s32, s3
 extern "C" char *sce_paf_private_strcpy(char *, const char *);
 extern "C" s32 func_0002DD68(void *, void *);
 
-extern "C" s32 func_0002D5D0(TaskParam2C234 *p_) {
-    OswTaskParam *p = (OswTaskParam *) p_;
+extern "C" s32 func_0002D5D0(OswTaskParam *p) {
     OswTaskObj *obj = new OswTaskObj;
     obj->running = 0;
     obj->f0 = p->arg;

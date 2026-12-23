@@ -44,10 +44,9 @@ u8 func_000205CC(void *arg0) {
     return ((VideoCoreEngine *)arg0)->unk7D0;
 }
 
-typedef struct { s32 w[13]; } S34;
+struct S34 { s32 w[13]; };
 
-s32 func_000205D4(s32 a0, void *a1_) {
-    S34 *a1 = (S34 *)a1_;
+s32 func_000205D4(s32 a0, S34 *a1) {
     if (a1 == 0) {
         return 1;
     }
@@ -465,11 +464,11 @@ void func_0002132C(s32 a) { func_0001FF40(a - 0x38); }
 void func_00021348(s32 a) { func_0001FF48(a - 0x38); }
 
 void func_00021364(s32 arg0, s32 arg1, s32 arg2) {
-    func_0001FF50(arg0 - 0x38, arg1, arg2);
+    func_0001FF50((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_00021380(s32 arg0, s32 arg1, s32 arg2) {
-    func_00020004(arg0 - 0x38, arg1, arg2);
+    func_00020004((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_0002139C(s32 arg0, s32 arg1) {
@@ -479,7 +478,7 @@ void func_0002139C(s32 arg0, s32 arg1) {
 void func_000213B8(s32 a) { func_00020118(a - 0x38); }
 
 void func_000213D4(s32 arg0, s32 arg1, s32 arg2) {
-    func_00020120(arg0 - 0x38, arg1, arg2);
+    func_00020120((Q1FF50 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_000213F0(s32 arg0, s32 arg1, s32 arg2) {
