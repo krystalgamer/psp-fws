@@ -1991,7 +1991,7 @@ go:
 
 #if FW_VERSION < 282
 Str_000015CC::~Str_000015CC() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *)&PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
@@ -3410,9 +3410,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003B24);
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001F5EC;
 struct ScopedVWStr {
-    VWStr s;
+    Str_000015CC s;
     s32 pad[6];
-    ~ScopedVWStr() { ((Str_000015CC *)this)->~Str_000015CC(); }
 };
 struct ViewHost {
     virtual void v0();
@@ -4329,16 +4328,12 @@ struct VAlloc4528 {
 };
 
 struct WStr4528 {
-    u16 *buf;
-    s32 len;
+    Str_000015CC s;
     s32 unk8;
     inline WStr4528(const u16 *src, const VAlloc4528 &a = VAlloc4528()) {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
-        ((VWStr *)this)->Assign(src);
-    }
-    inline ~WStr4528() {
-        ((Str_000015CC *)this)->~Str_000015CC();
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
 };
 

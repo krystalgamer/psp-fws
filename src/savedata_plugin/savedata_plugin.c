@@ -1169,18 +1169,20 @@ struct SurfRC1258 {
     }
 };
 
-struct VWStr1258 : public VWStr {
+struct VWStr1258 {
+    Str_000020C4 s;
     u8 pad[0x18];
     VWStr1258() {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
     }
-    VWStr1258(const u16 *s) {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
-        Assign(s);
+    VWStr1258(const u16 *src) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    ~VWStr1258() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+    operator const VWStr &() const { return s; }
+    operator VWStr &() { return s; }
 };
 
 struct Host1258 {
@@ -1269,11 +1271,11 @@ void Obj1258::Method_1258(s32 err) {
     func_000022C8(1);
     VWStr1258 str;
     if (err == (s32)0x80101001) {
-        str.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00021A30, -1));
+        str.s.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00021A30, -1));
     } else if (err == (s32)0x80102101) {
-        str.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00020800, -1));
+        str.s.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00020800, -1));
     }
-    if (str.len != 0) {
+    if (str.s.len != 0) {
         ((XmListVt1258 *)this->list38)->SetTextV(str, 4);
     }
     this->list38->ShowFade(kFade_1258, true, 0);
@@ -1486,7 +1488,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr
 #endif
 
 Str_000020C4::~Str_000020C4() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *)&PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

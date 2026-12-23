@@ -2783,16 +2783,12 @@ struct VAlloc2A98 {
 };
 
 struct WStr2A98 {
-    u16 *buf;
-    s32 len;
+    Str_00003AAC s;
     s32 unk8;
     inline WStr2A98(const u16 *src, const VAlloc2A98 &a = VAlloc2A98()) {
-        buf = (u16 *)&PRX_ZERO;
-        len = 0;
-        ((VWStr *)this)->Assign(src);
-    }
-    inline ~WStr2A98() {
-        ((Str_00003AAC *)this)->~Str_00003AAC();
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
 };
 
@@ -3122,15 +3118,13 @@ struct Obj3390 {
 };
 
 struct WStr3390 {
-    u16 *ptr;
-    s32 len;
+    Str_00003AAC s;
     s32 pad[4];
-    WStr3390() : ptr((u16 *)&PRX_ZERO), len(0) {}
-    WStr3390(const u16 *s) : ptr((u16 *)&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(s);
-    }
-    ~WStr3390() {
-        ((Str_00003AAC *)this)->~Str_00003AAC();
+    WStr3390() { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
+    WStr3390(const u16 *src) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
 };
 
@@ -3167,7 +3161,7 @@ extern "C" void func_00003390(paf::PhWidget *w, Obj3390 *o) {
         const char *n7 = (const char *)func_0000C5D0(o->m30, 7);
         if (n7 != 0) {
             c = (List38_3390 *)w->FindChild(n7, 0);
-            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+            if (c != 0 && __builtin_expect(s.s.len != 0, 0)) {
                 c->vB0(&s, 0);
             }
         }
@@ -3179,17 +3173,17 @@ extern "C" void func_00003390(paf::PhWidget *w, Obj3390 *o) {
         }
         WStr3390 s;
         if ((sd_get_mode_3390(o) == 3 && sd_get_mode_3390(o) == 5) || info->type10 == 3) {
-            ((VWStr *)&s)->Assign((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F744, -1));
+            s.s.Assign((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F744, -1));
         } else {
             const paf::DateTime *dt = (const paf::DateTime *)func_000092F8((SuStateObj *)(o->m28), ent->idx10);
             if (dt != 0) {
-                func_0000D694(dt, scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F758, -1), (VWStr *)&s);
+                func_0000D694(dt, scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F758, -1), &s.s);
             }
         }
         const char *n7 = (const char *)func_0000C5D0(o->m30, 7);
         if (n7 != 0) {
             c = (List38_3390 *)w->FindChild(n7, 0);
-            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+            if (c != 0 && __builtin_expect(s.s.len != 0, 0)) {
                 c->vB0(&s, 0);
             }
         }
@@ -3370,7 +3364,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003924);
 #if FW_VERSION < 150
 
 Str_00003AAC::~Str_00003AAC() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *)&PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
@@ -3478,9 +3472,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F790);
 extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
 
 struct WStr3DE0 {
-    u16 *ptr;
-    s32 len;
-    ~WStr3DE0() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
+    Str_00003AAC s;
 };
 
 struct Sub24_3DE0 {

@@ -17,13 +17,13 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
 struct WStr3AAC {
-    char *buf;
-    s32 len;
+    Str_00003AAC s;
     s32 unk8;
-    WStr3AAC(const u16 *t, const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(t);
+    WStr3AAC(const u16 *t, const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(t);
     }
-    ~WStr3AAC() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
 };
 struct WgtC82C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -352,14 +352,14 @@ struct SdCFE4Obj {
 };
 
 struct WStrCFE4 {
-    char *buf;
-    s32 len;
+    Str_00003AAC s;
     s32 unk8;
-    WStrCFE4() : buf(&PRX_ZERO), len(0) {}
-    WStrCFE4(const u16 *t, const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(t);
+    WStrCFE4() { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
+    WStrCFE4(const u16 *t, const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(t);
     }
-    ~WStrCFE4() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
 };
 
 struct PhTextCFE4 {
@@ -406,8 +406,8 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
         if (info->unk10 != 2) {
             const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)(o->unk28), item->id);
             if (entry != NULL) {
-                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), (VWStr *)&dateStr);
-                dateTxt = (const u16 *)dateStr.buf;
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                dateTxt = dateStr.s.buf;
             }
         }
         name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
@@ -435,8 +435,8 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
         if (info->unk10 != 2) {
             const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)(o->unk28), item->id);
             if (entry != NULL) {
-                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), (VWStr *)&dateStr);
-                dateTxt = (const u16 *)dateStr.buf;
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                dateTxt = dateStr.s.buf;
             }
         }
         name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
@@ -633,19 +633,21 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D718);
 
 #if FW_VERSION == 100
 struct WStr_D86C {
-    u16 *buf;
-    s32 len;
+    Str_00003AAC s;
     s32 unk8;
-    WStr_D86C(const VAlloc &a = VAlloc()) : buf((u16 *)&PRX_ZERO), len(0) {}
-    WStr_D86C(const u16 *t, const VAlloc &a = VAlloc()) : buf((u16 *)&PRX_ZERO), len(0) {
-        ((VWStr *)this)->Assign(t);
+    WStr_D86C(const VAlloc &a = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
+    WStr_D86C(const u16 *t, const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(t);
     }
-    WStr_D86C(const WStr_D86C &o) : buf((u16 *)&PRX_ZERO), len(0) {
-        *(VWStr *)this = *(const VWStr *)&o;
+    WStr_D86C(const WStr_D86C &o) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        (VWStr &)s = (const VWStr &)o.s;
     }
-    ~WStr_D86C() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
     WStr_D86C &operator+=(const WStr_D86C &o) {
-        return *(WStr_D86C *)&((VWStr *)this)->Append(o.buf, o.len);
+        return *(WStr_D86C *)&s.Append(o.s.buf, o.s.len);
     }
 };
 static inline WStr_D86C operator+(const u16 *lhs, const WStr_D86C &rhs) {

@@ -1443,11 +1443,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DAA8);
 
 #if FW_VERSION == 100
 struct StrTmp_DB00 {
-    const char *buf;
-    s32 len;
+    Str_000020C4 s;
     u8 pad8[8];
-    StrTmp_DB00(const VAlloc & = VAlloc()) : buf(&PRX_ZERO), len(0) {}
-    ~StrTmp_DB00() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+    StrTmp_DB00(const VAlloc & = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
 };
 struct Ent_DB00 {
     void *widget;

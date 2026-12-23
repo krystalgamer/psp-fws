@@ -240,16 +240,14 @@ struct Obj7C6C {
 
 struct VWAlloc7C6C { ~VWAlloc7C6C() {} };
 struct WStr7C6C {
-    u16 *buf;
-    s32 len;
+    Str_00003AAC s;
     VWAlloc7C6C alloc;
-    WStr7C6C(const u16 *s, const VWAlloc7C6C &a = VWAlloc7C6C()) : alloc(a) {
-        buf = (u16 *) &PRX_ZERO;
-        len = 0;
-        ((VWStr *) this)->Assign(s);
+    WStr7C6C(const u16 *src, const VWAlloc7C6C &a = VWAlloc7C6C()) : alloc(a) {
+        s.buf = (u16 *) &PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
     }
-    ~WStr7C6C() { ((Str_00003AAC *) this)->~Str_00003AAC(); }
-    void Assign(const u16 *s) { ((VWStr *) this)->Assign(s); }
+    void Assign(const u16 *src) { s.Assign(src); }
 };
 
 extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {

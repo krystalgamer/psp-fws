@@ -168,11 +168,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011C58);
 
 #if FW_VERSION == 100
 struct StrTmp_11CB0 {
-    const char *buf;
-    s32 len;
+    Str_000015CC s;
     u8 pad8[8];
-    StrTmp_11CB0(const VAlloc & = VAlloc()) : buf(&PRX_ZERO), len(0) {}
-    ~StrTmp_11CB0() { ((Str_000015CC *)this)->~Str_000015CC(); }
+    StrTmp_11CB0(const VAlloc & = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
 };
 struct Ent_11CB0 {
     void *widget;

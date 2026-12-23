@@ -1193,11 +1193,9 @@ void func_0000A3D4(void * arg0, paf::PhWidget *arg1) {
 }
 
 struct StrTmp_A434 {
-    const char *buf;
-    s32 len;
+    Str_00003AAC s;
     u8 pad8[8];
-    StrTmp_A434(const VAlloc & = VAlloc()) : buf(&PRX_ZERO), len(0) {}
-    ~StrTmp_A434() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
+    StrTmp_A434(const VAlloc & = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
 };
 struct Ent_A434 {
     void *widget;
