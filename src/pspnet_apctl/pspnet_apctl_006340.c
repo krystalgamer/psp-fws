@@ -4,8 +4,9 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -frename-registers -msoft-float */
-/* 1.00-1.03 DHCP/PPPoE clients: loops with a call keep their constants inside, which needs fewer allocatable registers
-   than hard float leaves (func_000070E8, func_00007358); every other function here matches with either setting */
+/* -msoft-float is inferred, not proven: with it loop.c leaves the constants inside the loops of func_000070E8 and
+   func_00007358, as the target does; no hard-float form found does. The rest of this file matches either way, but
+   func_00001250 in pspnet_apctl_0016E0.c only matches with hard float. */
 /* cflags[150,151,152]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
 #include "common.h"
@@ -838,13 +839,11 @@ s32 func_000070E8(void *pkt, s32 len, enum overload area, u32 *overload)
     default:
         return -1;
     }
-    while (optRemains(optp, endofopt)) {
+    for (; optRemains(optp, endofopt); optp++) {
         left = endofopt - optp;
         tag = *optp;
-        if (tag == 0) {
-            optp++;
+        if (tag == 0)
             continue;
-        }
         if (tag == -1)
             break;
         if (left < 2)
@@ -869,7 +868,6 @@ s32 func_000070E8(void *pkt, s32 len, enum overload area, u32 *overload)
             }
         }
         optp += optlen;
-        optp++;
     }
     return 0;
 }
@@ -963,13 +961,11 @@ s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload ar
     default:
         return 0;
     }
-    while (optRemains(optp, endofopt)) {
+    for (; optRemains(optp, endofopt); optp++) {
         left = endofopt - optp;
         tag = *optp;
-        if (tag == 0) {
-            optp++;
+        if (tag == 0)
             continue;
-        }
         if (tag == -1)
             break;
         if (left < 2)
@@ -997,7 +993,6 @@ s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload ar
         optp++;
         optlen = *optp;
         optp += optlen;
-        optp++;
     }
     return 0;
 }
