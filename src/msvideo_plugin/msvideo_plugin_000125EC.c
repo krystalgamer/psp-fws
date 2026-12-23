@@ -38,8 +38,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_000125F4);
 
 #if FW_VERSION == 100
 struct Blk34 { s32 w[13]; };
-extern "C" s32 func_00016E78(u8 *a, void *b_) {
-    Blk34 *b = (Blk34 *)b_;
+extern "C" s32 func_00016E78(u8 *a, struct Blk34 *b) {
     s32 r = 1;
     if (b != 0) {
         *(Blk34 *)(a + 0x7E4) = *b;

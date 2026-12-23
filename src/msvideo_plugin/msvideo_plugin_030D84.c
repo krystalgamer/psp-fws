@@ -62,16 +62,15 @@ extern "C" void func_00030FE8(Ent30E34 *);
 extern "C" s32 func_00013AF0(s32, s32, s32);
 extern "C" s32 func_00018BB0(s32, s32, s32);
 
-extern "C" s32 func_00030E34(s32 a0) {
-    Self30E34 *self = (Self30E34 *)a0;
-    Ent30E34 *p = self->f04;
+extern "C" s32 func_00030E34(struct Self30E34 *obj) {
+    Ent30E34 *p = obj->f04;
     Ent30E34 *end = p + 8;
-    if (!self->f0C) {
+    if (!obj->f0C) {
         func_00030FE8(p);
     }
     while ((p->f0C != 0) & (p < end)) {
         s32 st = 1;
-        if (!self->f0C) {
+        if (!obj->f0C) {
             st = 3;
             if (func_00013AF0(p->f00, p->f04, 0) == 0) {
                 st = 0;
@@ -82,10 +81,10 @@ extern "C" s32 func_00030E34(s32 a0) {
         }
         s32 id = p->f0C;
         p->f0C = 0;
-        ((s32 (*)(s32, s32, s32))func_00026E18)(self->f00, id, st);
+        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
         p++;
     }
-    self->f08 = 0;
+    obj->f08 = 0;
     return 0;
 }
 

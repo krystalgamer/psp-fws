@@ -410,8 +410,7 @@ struct VWStrLocal_13FB0 {
 
 extern "C" Pair_13FB0 D_00049620[7];
 
-extern "C" void func_00013FB0(s32 a0) {
-    u8 *o = (u8 *) a0;
+extern "C" void func_00013FB0(u8 *o) {
     if (*(paf::PhWidget **) (o + 0x14) == 0 || *(s32 *) (o + 4) == 0) {
         return;
     }
@@ -1126,22 +1125,21 @@ struct S1A3A0 {
 };
 extern "C" s32 func_0000EF10(void *);
 extern "C" void func_0000F0A4(void *, s32);
-extern "C" void func_0001A3A0(s32 self_i) {
-    S1A3A0 *self = (S1A3A0 *)self_i;
-    self->f78 = false;
-    func_0000F0A4(self, 0);
-    if (!self->f10) {
-        self->vt->v8(self);
-        self->f10 = true;
-        self->vt->v20(self);
+extern "C" void func_0001A3A0(struct S1A3A0 *obj) {
+    obj->f78 = false;
+    func_0000F0A4(obj, 0);
+    if (!obj->f10) {
+        obj->vt->v8(obj);
+        obj->f10 = true;
+        obj->vt->v20(obj);
     }
-    if (self->f18 != 0) {
-        if (func_0000EF10(self) == 0) {
-            self->vt->v28(self);
-            self->vt->v18(self);
+    if (obj->f18 != 0) {
+        if (func_0000EF10(obj) == 0) {
+            obj->vt->v28(obj);
+            obj->vt->v18(obj);
         }
     }
-    func_0001A078((char *)self);
+    func_0001A078((char *)obj);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A3A0);
@@ -1169,19 +1167,18 @@ struct S1A454 {
     u8 p19[0x5F];
     bool f78;
 };
-extern "C" void func_0001A454(s32 self_i) {
-    S1A454 *self = (S1A454 *)self_i;
-    self->f78 = self->f10;
-    func_0000F0A4(self, 1);
-    if (!self->f10) {
-        self->vt->v8(self);
-        self->f10 = true;
-        self->vt->v20(self);
+extern "C" void func_0001A454(struct S1A454 *obj) {
+    obj->f78 = obj->f10;
+    func_0000F0A4(obj, 1);
+    if (!obj->f10) {
+        obj->vt->v8(obj);
+        obj->f10 = true;
+        obj->vt->v20(obj);
     }
-    if (self->f18 != 0) {
-        if (func_0000EF10(self) == 0) {
-            self->vt->v28(self);
-            self->vt->v18(self);
+    if (obj->f18 != 0) {
+        if (func_0000EF10(obj) == 0) {
+            obj->vt->v28(obj);
+            obj->vt->v18(obj);
         }
     }
 }

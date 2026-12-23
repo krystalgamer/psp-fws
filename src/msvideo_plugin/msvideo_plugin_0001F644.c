@@ -75,21 +75,20 @@ struct Obj26E08 {
     volatile s32 fD8;
 };
 
-extern "C" void func_00026E08(s32 self_) {
-    Obj26E08 *self = (Obj26E08 *) self_;
-    while (self->f60 != 3) {
+extern "C" void func_00026E08(struct Obj26E08 *obj) {
+    while (obj->f60 != 3) {
         sceDisplayWaitVblankStart();
         if ((*(volatile s32 *)&D_0004E4F8) & 0x80) {
             (*(volatile s32 *)&D_0004E4F8) &= ~0x80;
         }
-        if (self->f50 != NULL) {
-            if (D_00049678 >= self->f50->v8()) {
-                if (self->f88 != NULL) {
+        if (obj->f50 != NULL) {
+            if (D_00049678 >= obj->f50->v8()) {
+                if (obj->f88 != NULL) {
                     s32 val;
-                    self->f4C->v5C();
-                    self->f4C->v28(self->f88->f18, self->f88->f1C, &val);
-                    self->f4C->v60();
-                    self->f50->v18(val);
+                    obj->f4C->v5C();
+                    obj->f4C->v28(obj->f88->f18, obj->f88->f1C, &val);
+                    obj->f4C->v60();
+                    obj->f50->v18(val);
                 }
                 D_0004E504 = 0;
                 D_0004E4FC = 0;
@@ -98,30 +97,30 @@ extern "C" void func_00026E08(s32 self_) {
                 D_00049678++;
             }
         }
-        if (self->fD0 != 0) {
-            self->fD0--;
+        if (obj->fD0 != 0) {
+            obj->fD0--;
             D_0004E508++;
         } else if (D_0004E508 != 0) {
             D_0004E508 = 0;
         }
-        if (self->f60 == 1) {
-            self->fD8++;
-            if (self->fD8 >= 9) {
-                self->fD8 = 0;
-                if (self->f80 != 0) {
-                    self->f80 = 0;
+        if (obj->f60 == 1) {
+            obj->fD8++;
+            if (obj->fD8 >= 9) {
+                obj->fD8 = 0;
+                if (obj->f80 != 0) {
+                    obj->f80 = 0;
                 }
             }
         }
-        if (self->f78 == 0 && self->f60 == 0) {
-            if (self->fC8 > 0) {
-                self->fC8--;
-                if (self->fC8 == 0) {
-                    func_00021ED0((s32) self->f44);
+        if (obj->f78 == 0 && obj->f60 == 0) {
+            if (obj->fC8 > 0) {
+                obj->fC8--;
+                if (obj->fC8 == 0) {
+                    func_00021ED0((s32) obj->f44);
                 }
             } else {
-                self->fD4 += 0xBBB;
-                if (self->fCC < self->fD4) {
+                obj->fD4 += 0xBBB;
+                if (obj->fCC < obj->fD4) {
                     if (D_00049678 == 1) {
                         D_0004E50C++;
                         if ((D_0004E50C & 3) == 0) {
@@ -139,10 +138,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00026E08);
 
 #if FW_VERSION == 100
 struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
-extern "C" s32 func_0001FA70(s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_0001FB50(s32, s32, s32, s32, s32);
-void func_0002701C(s32 a, s32 b, s32 mode, void *arg) {
-    P2701C *p = (P2701C *)arg;
+extern "C" s32 func_0001FA70(u8 *o, s32, s32, s32, s32, s32);
+extern "C" s32 func_0001FB50(u8 *o, s32, s32, s32, s32);
+void func_0002701C(s32 a, s32 b, s32 mode, struct P2701C *p) {
     if (mode == 1) {
         func_0001FB50(a, p->w0, p->w8, p->wC, p->b11 ^ 1);
     } else if (mode < 2) {
@@ -216,8 +214,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0002715C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001FA70(s32 self, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) {
-    u8 *o = (u8 *)self;
+extern "C" s32 func_0001FA70(u8 *o, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) {
     u8 flag = fl;
     ((CMutex *)(o + 0x58))->Lock();
     *(s32 *)(o + 0x68) = a1;
@@ -245,8 +242,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FA70);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001FB50(s32 self, s32 a1, s32 a2, s32 a3, s32 fl) {
-    u8 *o = (u8 *)self;
+extern "C" s32 func_0001FB50(u8 *o, s32 a1, s32 a2, s32 a3, s32 fl) {
     u8 flag = fl;
     if (flag) ((CMutex *)(o + 0x58))->Lock();
     *(volatile s32 *)(o + 0x70) = a1;
@@ -618,37 +614,36 @@ struct Obj20B70 {
     volatile s32 f10C;
 };
 
-s32 func_00020B70(s32 self_, s32 mode, s32 a2, s32 a3) {
-    Obj20B70 *self = (Obj20B70 *) self_;
-    self->fE8 = mode;
+s32 func_00020B70(struct Obj20B70 *obj, s32 mode, s32 a2, s32 a3) {
+    obj->fE8 = mode;
     if (mode == 3) {
-        self->f4C->v5C();
-        self->fEC = a2;
-        self->f4C->v24(a2, &self->fF4, &self->fF0);
-        self->fF8 = true;
-        self->fFC = a3;
-        self->f4C->v24(a3, &self->f104, &self->f100);
-        self->f108 = true;
-        self->f4C->v60();
-        self->f10C = 0;
+        obj->f4C->v5C();
+        obj->fEC = a2;
+        obj->f4C->v24(a2, &obj->fF4, &obj->fF0);
+        obj->fF8 = true;
+        obj->fFC = a3;
+        obj->f4C->v24(a3, &obj->f104, &obj->f100);
+        obj->f108 = true;
+        obj->f4C->v60();
+        obj->f10C = 0;
     } else if (mode == 2) {
-        self->f4C->v5C();
-        self->f10C = self->fDC;
-        self->f4C->v30(self->fDC, &self->fEC);
-        self->f4C->v34(self->fDC, &self->fF4, &self->fF0);
-        self->fF8 = true;
-        if (self->f4C->v38() == self->fDC) {
-            self->f4C->v1C(&self->fFC);
+        obj->f4C->v5C();
+        obj->f10C = obj->fDC;
+        obj->f4C->v30(obj->fDC, &obj->fEC);
+        obj->f4C->v34(obj->fDC, &obj->fF4, &obj->fF0);
+        obj->fF8 = true;
+        if (obj->f4C->v38() == obj->fDC) {
+            obj->f4C->v1C(&obj->fFC);
         } else {
-            self->f4C->v30(self->fDC + 1, &self->fFC);
+            obj->f4C->v30(obj->fDC + 1, &obj->fFC);
         }
-        self->fFC -= 0xBBB;
-        self->f4C->v24(self->fFC, &self->f104, &self->f100);
-        self->f108 = true;
-        self->f4C->v60();
+        obj->fFC -= 0xBBB;
+        obj->f4C->v24(obj->fFC, &obj->f104, &obj->f100);
+        obj->f108 = true;
+        obj->f4C->v60();
     } else {
-        self->fF8 = false;
-        self->f108 = false;
+        obj->fF8 = false;
+        obj->f108 = false;
     }
     return 0;
 }

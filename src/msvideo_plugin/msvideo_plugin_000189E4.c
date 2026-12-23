@@ -395,8 +395,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000192F4);
 
 #if FW_VERSION == 100
 struct O19370 { u8 pad0[0xC]; u8 *w0C; s32 n10; u8 pad14[8]; u8 *w1C; };
-extern "C" M2C_UNK func_00019370(s32 self, s32 idx, s32 mode) {
-    O19370 *o = (O19370 *) self;
+extern "C" M2C_UNK func_00019370(struct O19370 *o, s32 idx, s32 mode) {
     u8 *t = o->w1C;
     if (t != 0 && idx >= 0 && idx < o->n10) {
         s32 off = idx * 12;
@@ -1951,8 +1950,7 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
 
 extern s32 D_000643C8;
 extern s32 D_000643D8;
-extern "C" s32 func_000240E8(s32 b0, s32 a1, s32 a2, s32 a3) {
-    s32 *a0 = (s32 *)b0;
+extern "C" s32 func_000240E8(s32 *a0, s32 a1, s32 a2, s32 a3) {
     a0[0] = (s32)&D_000643C8;
     a0[2] = (s32)&D_000643D8;
     func_0001DBF4(a0 + 3, a3);
