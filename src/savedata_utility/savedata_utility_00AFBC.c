@@ -434,8 +434,8 @@ s32 func_0000BA10(SuStateObj *arg0) {
     return (arg0->unk08 & 0x18) != 0;
 }
 
-s32 func_0000BA20(void *arg0, s32 arg1) {
-    if (!(((u8)((SuFlagEntry *)arg0)->flags) & 1) && arg1 == ((SuFlagEntry *)arg0)->unk10) {
+s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
+    if (!(((u8)arg0->flags) & 1) && arg1 == arg0->unk10) {
         return 1;
     }
     return 0;

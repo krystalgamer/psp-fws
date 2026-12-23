@@ -448,8 +448,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000175D0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00012504(void *arg0, s8 arg1) {
-    ((SuUtilFlag51_250 *)arg0)->unk51 = arg1;
+void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
+    arg0->unk51 = arg1;
 }
 #endif
 
@@ -461,8 +461,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000279C8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00018BC0(void *arg0) {
-    return ((SuUtil1C_271 *)arg0)->unk1C;
+s32 func_00018BC0(SuUtil1C_271 *arg0) {
+    return arg0->unk1C;
 }
 
 M2C_UNK *func_00018BC8(void) {

@@ -416,11 +416,11 @@ s32 func_0000CA3C(SuStateObj *arg0) {
     return (arg0->unk08 & 0x18) != 0;
 }
 
-s32 func_0000CA4C(void *arg0, s32 arg1) {
+s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
+    if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;

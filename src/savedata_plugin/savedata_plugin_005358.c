@@ -131,8 +131,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021E38);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021E48);
 
-extern "C" void func_000057D4(void *arg0) {
-    s32 *p = (s32 *)arg0;
+extern "C" void func_000057D4(s32 *p) {
     s32 *q = p + 1;
     if (q[1] != 0 && func_0000BC04((SuStateObj *)((void *)p[0xD])) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));

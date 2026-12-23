@@ -533,8 +533,8 @@ s32 func_00000C8C(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000CE4);
 
-s32 func_00000D74(void *arg0) {
-    return ((SuUtil1C_271 *)arg0)->unk1C;
+s32 func_00000D74(SuUtil1C_271 *arg0) {
+    return arg0->unk1C;
 }
 #endif
 
@@ -1174,10 +1174,10 @@ s32 func_000015F0(SdPreviewLoader *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000163C);
 
-void func_00001668(void *arg0, s32 arg1) {
+void func_00001668(SuStateObj *arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = ((SuUtil54_271 *)((SuStateObj *)arg0)->unk04)->unk54;
+    temp_v0 = ((SuUtil54_271 *)arg0->unk04)->unk54;
     if (temp_v0 != NULL) {
         ((SdSaveParam *)temp_v0)->result = arg1;
     }
@@ -1391,13 +1391,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002114);
 #endif
 
 #if FW_VERSION == 250
-void func_00002114(void * arg0, VWStr *arg1) {
+void func_00002114(SuUtilFlags *arg0, VWStr *arg1) {
     void **temp_a0;
     void **temp_a0_2;
 
-    temp_a0 = (void **)((SuStateObj *)((SuUtilFlags *)arg0)->unk04)->unk10;
+    temp_a0 = (void **)((SuStateObj *)arg0->unk04)->unk10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026BC4, -1));
-    temp_a0_2 = ((SuUtilFlags *)arg0)->unk04;
+    temp_a0_2 = arg0->unk04;
     func_00003F08(((s32 (*)(void **))((SuVt *)(*temp_a0_2))->fn10)(temp_a0_2));
     func_0001D04C(0x20000);
 }
@@ -1525,13 +1525,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000031E8);
 #endif
 
 #if FW_VERSION == 250
-void func_000031E8(void * arg0, VWStr *arg1) {
+void func_000031E8(SuUtilFlags *arg0, VWStr *arg1) {
     void **temp_a0;
     void **temp_a0_2;
 
-    temp_a0 = (void **)((SuStateObj *)((SuUtilFlags *)arg0)->unk04)->unk10;
+    temp_a0 = (void **)((SuStateObj *)arg0->unk04)->unk10;
     arg1->Assign((const u16 *) scePaf_BB3CBD19((s32)((SuHost *)temp_a0)->GetView20(), &D_00026D04, -1));
-    temp_a0_2 = ((SuUtilFlags *)arg0)->unk04;
+    temp_a0_2 = arg0->unk04;
     func_00003F08(((s32 (*)(void **))((SuVt *)(*temp_a0_2))->fn10)(temp_a0_2));
     func_0001D04C(0x20000);
 }

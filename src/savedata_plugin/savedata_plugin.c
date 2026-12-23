@@ -684,8 +684,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000008D0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_0000094C(void *arg0) {
-    return ((SpPage1C_271 *)arg0)->unk1C;
+s32 func_0000094C(SpPage1C_271 *arg0) {
+    return arg0->unk1C;
 }
 #endif
 
@@ -2921,8 +2921,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E48);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_000057D4(void *arg0) {
-    s32 *p = (s32 *)arg0;
+extern "C" void func_000057D4(s32 *p) {
     s32 *q = p + 1;
     if (q[1] != 0 && func_0000BC04((SuStateObj *)((void *)p[0xD])) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
@@ -4256,12 +4255,12 @@ s32 func_00009680(SdSaveParam *arg0) {
     return var_v1;
 }
 
-s32 func_0000B58C(void *arg0, s32 arg1) {
+s32 func_0000B58C(SpSaveA40 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x80103002;
-    temp_v0 = ((SpSaveA40 *)arg0)->unkA40;
+    temp_v0 = arg0->unkA40;
     if (temp_v0 != 0) {
         var_v1 = __builtin_allegrex_min(func_0000BF70(temp_v0, arg1), 0);
     }

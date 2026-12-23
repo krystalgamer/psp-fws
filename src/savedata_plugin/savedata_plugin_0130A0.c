@@ -6,8 +6,7 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION >= 282
-void func_000130A0(struct Unk_func_000130A0_0 *arg0) {
-    VList *list = (VList *)arg0;
+void func_000130A0(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
     VListNode *temp_s0;
@@ -540,14 +539,14 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022778);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_000128E4(void * arg0, SdSaveParam *arg1) {
+s32 func_000128E4(SpPageFlags *arg0, SdSaveParam *arg1) {
     s32 var_v1;
     u8 temp_a0;
     u8 temp_v0;
 
     var_v1 = 0;
     if (arg1 != NULL) {
-        temp_a0 = ((SpPageFlags *)arg0)->unk4C;
+        temp_a0 = arg0->unk4C;
         if ((temp_a0 != 0) && ((temp_v0 = arg1->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
             var_v1 = 0;
         }
@@ -639,8 +638,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021340);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00012A58(void *arg0) {
-    return ((SpPage1C_271 *)arg0)->unk1C;
+s32 func_00012A58(SpPage1C_271 *arg0) {
+    return arg0->unk1C;
 }
 
 M2C_UNK *func_00012A60(void) {

@@ -848,13 +848,13 @@ s32 func_0000420C(void) {
     return D_0001C6A4;
 }
 
-s32 func_00004218(void *arg0) {
+s32 func_00004218(SuMemBuf *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        if (((SuMemBuf *)arg0)->unk38 >= 2U) {
+        if (arg0->unk38 >= 2U) {
             func_00004200(1);
             var_v1 = 0x80103008;
         }
@@ -5144,19 +5144,19 @@ s32 func_0000BDB8(SuStateObj *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0000BDE0(void *arg0) {
-    return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
+s32 func_0000BDE0(SuFlagEntry *arg0) {
+    return (arg0->flags >> 4) & 1;
 }
 
 s32 func_0000BDF0(SuStateObj *arg0) {
     return (arg0->unk08 & 0x18) != 0;
 }
 
-s32 func_0000BE00(void *arg0, s32 arg1) {
+s32 func_0000BE00(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
+    if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -8229,9 +8229,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013EEC);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_00013EEC(void *arg0) {
-    ((SuStateObj *)arg0)->unk00 = 0;
-    ((SuStateObj *)arg0)->unk04 = (s32) arg0;
+void func_00013EEC(SuStateObj *arg0) {
+    arg0->unk00 = 0;
+    arg0->unk04 = (s32) arg0;
 }
 #endif
 
@@ -8240,11 +8240,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013EF8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_00013EF8(void *arg0, M2C_UNK *arg1) {
+void func_00013EF8(SuStateObj *arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_v1;
 
-    temp_v1 = (M2C_UNK *)((SuStateObj *)arg0)->unk04;
-    ((SuStateObj *)arg0)->unk04 = (s32) arg1;
+    temp_v1 = (M2C_UNK *)arg0->unk04;
+    arg0->unk04 = (s32) arg1;
     *arg1 = *temp_v1;
     *temp_v1 = arg1;
 }

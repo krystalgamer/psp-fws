@@ -411,19 +411,19 @@ s32 func_0000BDB8(SuStateObj *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0000BDE0(void *arg0) {
-    return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
+s32 func_0000BDE0(SuFlagEntry *arg0) {
+    return (arg0->flags >> 4) & 1;
 }
 
 s32 func_0000BDF0(SuStateObj *arg0) {
     return (arg0->unk08 & 0x18) != 0;
 }
 
-s32 func_0000BE00(void *arg0, s32 arg1) {
+s32 func_0000BE00(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
+    if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;

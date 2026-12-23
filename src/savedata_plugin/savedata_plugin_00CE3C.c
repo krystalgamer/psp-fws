@@ -97,11 +97,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000978C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00009804(void *arg0) {
+s32 func_00009804(SdSaveEntry *arg0) {
     s32 a = 0;
     s32 b = 0;
 
-    func_00013E84((SuStateObj *)(((SdSaveEntry *) arg0)->unkA38), &a, &b);
+    func_00013E84((SuStateObj *)(arg0->unkA38), &a, &b);
     return b & 1;
 }
 #endif
@@ -134,12 +134,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009838);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_0000B74C(void *arg0) {
+s32 func_0000B74C(SpSaveA40 *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x80103002;
-    temp_v0 = ((SpSaveA40 *)arg0)->unkA40;
+    temp_v0 = arg0->unkA40;
     if (temp_v0 != 0) {
         var_v1 = __builtin_allegrex_min(func_0000CB48(temp_v0), 0);
     }
@@ -281,13 +281,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D18C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D304);
 
-s32 func_0000D47C(void *arg0, u32 arg1) {
+s32 func_0000D47C(SuStateObj *arg0, u32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
-    temp_v1 = ((SuStateObj *)arg0)->unk0C;
+    temp_v1 = arg0->unk0C;
     var_a2 = 0;
-    if ((temp_v1 != 0) && ((u32) ((SuStateObj *)arg0)->unk04 >= arg1)) {
+    if ((temp_v1 != 0) && ((u32) arg0->unk04 >= arg1)) {
         var_a2 = temp_v1 + (arg1 * 0x68);
     }
     return var_a2;
@@ -366,8 +366,8 @@ void func_0000A798(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0000A7C8(void *arg0) {
-    return ((SpPage1C_271 *)arg0)->unk20;
+s32 func_0000A7C8(SpPage1C_271 *arg0) {
+    return arg0->unk20;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
@@ -1074,10 +1074,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AEF0);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000A708(void *arg0, s32 arg1) {
+s32 func_0000A708(SuEntryTable *arg0, s32 arg1) {
     u8 *p;
 
-    p = (u8 *)((SuEntryTable *)arg0)->unk14;
+    p = (u8 *)arg0->unk14;
     if (p == NULL) {
         return 0;
     }
@@ -2588,11 +2588,11 @@ s32 func_0000CA3C(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000CA4C(void *arg0, s32 arg1) {
+s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((((u8)((SuFlagEntry *)arg0)->flags ^ 1) & 1) == 0) || (arg1 != ((SuFlagEntry *)arg0)->unk10)) {
+    if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;

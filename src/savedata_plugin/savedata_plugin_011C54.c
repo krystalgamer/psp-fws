@@ -445,8 +445,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126DC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_000103B8(void *arg0, s32 arg1) {
-    ((SpJob3C_271 *)arg0)->unk3C = arg1;
+void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {
+    arg0->unk3C = arg1;
 }
 #endif
 

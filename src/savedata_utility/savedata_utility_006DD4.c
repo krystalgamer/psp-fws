@@ -726,10 +726,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005664);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000063C0(void *arg0, s32 arg1) {
+void func_000063C0(SuUtil38_271 *arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = ((SuUtil38_271 *)arg0)->unk38;
+    temp_v0 = arg0->unk38;
     if (temp_v0 != NULL) {
         ((SuUtil64_Ver *)temp_v0)->unk64 = arg1;
     }
@@ -2758,13 +2758,13 @@ s32 func_0000A114(void) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_0000DC4C(void *arg0) {
+s32 func_0000DC4C(SuMemBuf *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80103002;
     if (arg0 != NULL) {
         var_v1 = 0;
-        if (((SuMemBuf *)arg0)->unk38 >= 2U) {
+        if (arg0->unk38 >= 2U) {
             func_0000A108(1);
             var_v1 = 0x80103008;
         }
@@ -3130,8 +3130,8 @@ void func_0000A230(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0000A260(void *arg0) {
-    return ((SuUtil1C_271 *)arg0)->unk20;
+s32 func_0000A260(SuUtil1C_271 *arg0) {
+    return arg0->unk20;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A268);
