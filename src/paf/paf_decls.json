@@ -3387,7 +3387,7 @@
   "func_0011D2A8": "extern void func_0011D2A8(void);",
   "func_000DBB18": "extern void func_000DBB18(struct PafPtrArray *);",
   "func_000DBF58": "extern void func_000DBF58(void);",
-  "func_000C3C00": "extern void func_000C3C00(void);",
+  "func_000C3C00": "extern s32 func_000C3C00(void *arg0);",
   "func_000EF260": "extern void func_000EF260(struct PafPtrArray *);",
   "sceAtracReleaseAtracID": "extern void sceAtracReleaseAtracID(void);",
   "func_00153164": "extern void func_00153164(void);",

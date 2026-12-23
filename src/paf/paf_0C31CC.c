@@ -573,8 +573,11 @@ template<class T> struct IterC3B90 {
     IterC3B90(T *x) : p(x) {}
     IterC3B90(const IterC3B90 &o) : p(o.p) {}
     ~IterC3B90() {}
+    IterC3B90 operator++(int) { IterC3B90 t(*this); p++; return t; }
     IterC3B90 &operator+=(s32 n) { p += n; return *this; }
     IterC3B90 operator+(s32 n) const { IterC3B90 t(*this); return t += n; }
+    bool operator==(const IterC3B90 &o) const { return p == o.p; }
+    T operator*() const { return *p; }
 };
 struct V_4258;
 struct It_4258;
@@ -583,6 +586,7 @@ struct VecC3B90 {
     int *data;
     s32 size;
     IterC3B90<int> begin() { return IterC3B90<int>(data); }
+    IterC3B90<int> end() { return IterC3B90<int>(data + size); }
     IterC3B90<int> erase(IterC3B90<int> pos) {
         return ((IterC3B90<int> (*)(VecC3B90 *, IterC3B90<int>, IterC3B90<int>))func_000C4258)(this, pos, pos + 1);
     }
@@ -595,11 +599,21 @@ extern "C" s32 func_000C3B90(s32 a0) {
     v->erase(it);
     return 1;
 }
+
+extern "C" s32 func_000C3C00(void *a0) {
+    for (IterC3B90<int> it = ((VecC3B90 *)D_001A53DC)->begin(); !(it == ((VecC3B90 *)D_001A53DC)->end()); it++) {
+        if (*it == (s32)a0) {
+            ((VecC3B90 *)D_001A53DC)->erase(it);
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B90);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
+#endif
 
 #if FW_VERSION == 100
 struct V4344 { s32 *data; s32 n; s32 cap; };

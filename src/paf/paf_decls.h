@@ -12635,7 +12635,7 @@ extern u8 D_001781CC[];
 extern u8 D_00174BE0[];
 extern void func_000DBB18(struct PafPtrArray *);
 extern void func_000DBF58(void *, void *);
-extern void func_000C3C00(void);
+extern s32 func_000C3C00(void *arg0);
 extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);
 extern void func_00153164(void);

@@ -414,7 +414,91 @@ extern "C" s32 func_0004EFA0(char *self, Path_4EFA0 *p, s32 off, s32 a3, void *a
     return 1;
 }
 
+#if FW_VERSION == 100
+enum ImgFmt_3EB5C { ImgFmt_3EB5C_Jpeg = 2 };
+enum ImgMode_3EB5C { ImgMode_3EB5C_8888 = 3 };
+enum ImgOrder_3EB5C { ImgOrder_3EB5C_Normal = 1 };
+enum ImgAttr40_3EB5C { ImgAttr40_3EB5C_2 = 2 };
+enum ImgAttr44_3EB5C { ImgAttr44_3EB5C_1 = 1 };
+
+struct ImgAttr_3EB5C {
+    paf::ImageExtent ext;
+    paf::ImageExtent orig;
+    paf::ImageRect clip;
+    paf::ImageRect sub;
+    s32 f30;
+    ImgFmt_3EB5C fmt;
+    ImgMode_3EB5C mode;
+    ImgOrder_3EB5C order;
+    ImgAttr40_3EB5C f40;
+    ImgAttr44_3EB5C f44;
+    u16 f48;
+    u16 f4A;
+};
+
+struct JpegInfo_50924;
+extern "C" {
+void *func_0004AC94(void *);
+void func_00043D70(void *, s32, s32);
+s32 func_00050924(void *, JpegInfo_50924 *, void *);
+void func_0008AE44(void *, void *);
+s32 func_000440E0(void *, s32);
+}
+
+struct JpegDec_3EB5C {
+    u8 pad0[4];
+    void *err;
+    u8 pad8[0x18];
+    s32 imgW;
+    s32 imgH;
+    u8 pad28[0x1A8];
+    void *errExit;
+    u8 pad1D4[0x80];
+    u8 jmpBuf[0x100];
+    s32 ReadHeader(void *stream, s32, s32, ImgAttr_3EB5C *attr, void *mem);
+};
+
+s32 JpegDec_3EB5C::ReadHeader(void *stream, s32, s32, ImgAttr_3EB5C *attr, void *mem) {
+    err = func_0004AC94(&errExit);
+    errExit = (void *)func_0004EE0C;
+    func_00037D88(1);
+    s32 j = sce_paf_private_setjmp(jmpBuf);
+    if (j != 0) {
+        if (j == 0x3C || j == 0x20 || j == 0x44) {
+            func_00037D88(2);
+        } else {
+            func_00037D88(3);
+        }
+        return 0;
+    }
+    func_00043D70(&err, 0x3E, 0x1CC);
+    if (stream != 0) {
+        if (func_00050924(this, (JpegInfo_50924 *)&err, stream) == 0) {
+            return 0;
+        }
+    } else {
+        func_0008AE44(&err, mem);
+    }
+    if (func_000440E0(&err, 1) != 1) {
+        return 0;
+    }
+    if (attr != 0) {
+        attr->ext.w = imgW;
+        attr->ext.h = imgH;
+        attr->clip = paf::ImageRect(0, 0, attr->ext.w, attr->ext.h);
+        attr->fmt = ImgFmt_3EB5C_Jpeg;
+        attr->mode = ImgMode_3EB5C_8888;
+        attr->order = ImgOrder_3EB5C_Normal;
+        attr->f40 = ImgAttr40_3EB5C_2;
+        attr->f44 = ImgAttr44_3EB5C_1;
+        attr->f48 = 1;
+        attr->f4A = 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003EB5C);
+#endif
 
 extern "C" s32 func_0004F234(char *p, void *f);
 
