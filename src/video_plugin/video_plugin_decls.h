@@ -1246,10 +1246,12 @@ extern "C" void func_00016890(s32, void *);
 struct Tbl4 { s32 w[4]; };
 extern "C" const Tbl4 D_000431E0;
 extern "C" s32 func_0001F590(Class_00043250 *, s32 *, s32 *);
-extern "C" s32 func_0001EF3C(Class_00043250 *);
-extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
+struct ChapterSelf1EDBC;
+struct Obj1F364;
+extern "C" s32 func_0001EF3C(struct ChapterSelf1EDBC *);
+extern "C" s32 func_0001F364(struct Obj1F364 *, s32, s32);
 extern "C" s32 func_000377DC(Class_00043250_Sub *, u8);
-extern "C" s32 func_0001EDBC(Class_00043250 *);
+extern "C" s32 func_0001EDBC(struct ChapterSelf1EDBC *);
 extern "C" s32 func_0003790C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_0003797C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
@@ -2526,36 +2528,16 @@ extern "C" void func_00016924(void);
 extern "C" s32 func_0002D8B0(s32);
 extern "C" s32 func_0002D914(s32);
 
-extern "C" s32 func_0000CB8C(s32, s32, s32);
+struct ObjCB8C;
+struct PlayObj1E9DC;
+extern "C" s32 func_0000CB8C(struct ObjCB8C *, s32, s32);
 
 extern "C" void func_000350D0(s32);
 
 extern "C" s32 func_0001CF80(void);
 
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
-extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
-extern "C" s32 func_0001DEBC(s32, u8);
-extern "C" s32 func_0001DFE0(s32, u8);
-
+extern "C" s32 func_0001E9DC(struct PlayObj1E9DC *, s32, s32, s32, s32, S40);
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
 
@@ -2596,41 +2578,25 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" s32 func_0002D828(s32);
 
-extern "C" s32 func_0002B610(s32, s32 *);
+struct Q2B610;
+struct Item2B610;
+extern "C" s32 func_0002B610(struct Q2B610 *, struct Item2B610 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" s32 func_0002D828(s32);
 
 extern "C" int sce_paf_private_atoi(const char *);
-
-extern "C" int sce_paf_private_atoi(const char *);
-
-extern "C" s32 func_0002B610(s32, s32 *);
-extern "C" s32 func_0002D6D8(s32);
-extern "C" s32 func_00021C6C(s32, s32, u8 *);
-
-extern "C" s32 func_0002D828(s32);
-
-extern "C" s32 func_0002D8B0(s32);
-extern "C" s32 func_0002D914(s32);
 
 extern "C" s32 func_0002D8B0(s32);
 extern "C" s32 func_0002D914(s32);
 
 extern "C" s32 func_0001CF80(void);
-
-extern "C" s32 func_0000CB8C(s32, s32, s32);
-
-extern "C" s32 func_0000CB8C(s32, s32, s32);
-
-extern "C" s32 func_0000CB8C(s32, s32, s32);
 
 extern "C" void func_0000A584(s32, s32);
 extern "C" void func_0000C050(s32, s32);
@@ -3931,7 +3897,8 @@ void func_00018038(VideoStateObj *arg0);
 void func_000180A0(void);
 s32 func_00018398(VideoCallbackTable *arg0);
 s32 func_000183E0(VideoCallbackTable *, M2C_UNK);
-M2C_UNK func_00018454(void *, M2C_UNK, M2C_UNK);
+struct Obj18454;
+M2C_UNK func_00018454(struct Obj18454 *, M2C_UNK, M2C_UNK);
 void func_000187D4(VideoPlayerApp *arg0);
 void func_000187F8(VideoPlayerApp *arg0);
 s32 func_0001883C(s32, s32);
@@ -4957,7 +4924,8 @@ void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2);
 #endif
 void func_00033BCC(VideoDispRect *arg0, s8 arg1);
 void func_00033BF4(VideoDispRect *arg0, s8 arg1);
-void func_00033C20(void *, s32, s32);
+struct Obj_33C20;
+void func_00033C20(struct Obj_33C20 *, s32, s32);
 s32 func_00033DA4(VideoDispRect *arg0);
 s32 func_00033EE0(s32, s32);
 void func_00033F68(void);

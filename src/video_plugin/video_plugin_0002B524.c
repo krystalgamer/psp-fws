@@ -55,9 +55,7 @@ extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
 struct Item2B610 { s32 a, b, c, d; };
 struct Q2B610 { u8 p0[4]; s32 head; u8 p8[4]; s32 w0C; Item2B610 *buf; s32 tail; s32 cap; CMutex mtx; };
 
-extern "C" s32 func_0002B610(s32 a0, s32 *a1) {
-    Q2B610 *q = (Q2B610 *)a0;
-    Item2B610 *in = (Item2B610 *)a1;
+extern "C" s32 func_0002B610(Q2B610 *q, Item2B610 *in) {
     q->mtx.Lock();
     s32 r = 0;
     s32 h = q->head;
@@ -99,7 +97,7 @@ void func_0002B964(void) {
 
 }
 
-s32 func_0002B96C(s32 arg0) { s32 v[4]; v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; func_0002B610(arg0 + 0x14, v); func_0002D6D8(*(s32 *)(arg0 + 4)); *(s32 *)(arg0 + 4) = 0; return 1; }
+s32 func_0002B96C(s32 arg0) { s32 v[4]; v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; func_0002B610((Q2B610 *)(arg0 + 0x14), (Item2B610 *)v); func_0002D6D8(*(s32 *)(arg0 + 4)); *(s32 *)(arg0 + 4) = 0; return 1; }
 
 void func_0002B9B8(void) {
 

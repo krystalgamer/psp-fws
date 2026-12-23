@@ -98,7 +98,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023368);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000233DC_v103);
 
 void func_000233F8(s32 arg0) {
-    func_0001EF3C((Class_00043250 *)(arg0 - PAF_BASE_SIZE));
+    func_0001EF3C((ChapterSelf1EDBC *)(arg0 - PAF_BASE_SIZE));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023414);
@@ -352,7 +352,7 @@ void func_00023BEC(s32 arg0) {
 }
 
 void func_00023C08(s32 arg0) {
-    func_0001EF3C((Class_00043250 *)(arg0 - 0x3C));
+    func_0001EF3C((ChapterSelf1EDBC *)(arg0 - 0x3C));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023C24);
@@ -8831,7 +8831,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033BCC);
 #if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION == 260
 void func_00033BCC(VideoDispRect *arg0, s8 arg1) {
     arg0->flag0 = arg1;
-    func_00033C20(arg0, 0, arg0->mode == 0);
+    func_00033C20((Obj_33C20 *)arg0, 0, arg0->mode == 0);
 }
 #endif
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -8840,19 +8840,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033BF4);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00033BF4(VideoDispRect *arg0, s8 arg1) {
     arg0->flag1 = arg1;
-    func_00033C20(arg0, 2, arg0->mode == 2);
+    func_00033C20((Obj_33C20 *)arg0, 2, arg0->mode == 2);
 }
 #endif
 #if FW_VERSION == 103
 void func_00033BF4(VideoDispRect *arg0, s8 arg1) {
     arg0->flag1 = arg1;
-    func_00033C20(arg0, 2, arg0->mode == 2);
+    func_00033C20((Obj_33C20 *)arg0, 2, arg0->mode == 2);
 }
 #endif
 #if FW_VERSION == 260
 void func_00033BF4(VideoDispRect *arg0, s8 arg1) {
     arg0->flag1 = arg1;
-    func_00033C20(arg0, 3, arg0->mode == 3);
+    func_00033C20((Obj_33C20 *)arg0, 3, arg0->mode == 3);
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -8870,7 +8870,7 @@ s32 func_00033DA4(VideoDispRect *arg0) {
         temp_a1 = var_s0;
         temp_a2 = var_s0 == arg0->mode;
         var_s0 += 1;
-        func_00033C20(arg0, temp_a1, temp_a2);
+        func_00033C20((Obj_33C20 *)arg0, temp_a1, temp_a2);
         temp_v0 = var_s0 < 0x13;
     } while (temp_v0 != 0);
     return temp_v0;

@@ -1436,7 +1436,7 @@ s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2) {
     s32 r = 0;
     s32 p = *arg0;
     if (p != 0) {
-        r = func_0000CB8C(p, arg1, arg2);
+        r = func_0000CB8C((ObjCB8C *)p, arg1, arg2);
     }
     return r;
 }
@@ -1463,12 +1463,12 @@ s32 func_00017CFC(s32 *arg0, s32 arg1) {
 extern "C" s32 func_00017D34(s32 *self) {
     if (*self != 0 && func_0000F5B8(*self) == 1) {
         if (func_000183E0((VideoCallbackTable *) self, 1) != 0) {
-            func_00018454((s32) self, 1, 0);
+            func_00018454((Obj18454 *) self, 1, 0);
         }
         return 0;
     }
     if (func_000183E0((VideoCallbackTable *) self, 0) != 0) {
-        func_00018454((s32) self, 0, 0);
+        func_00018454((Obj18454 *) self, 0, 0);
         return 0;
     }
     if (*self != 0) {
@@ -1554,7 +1554,7 @@ void func_00018038(VideoStateObj *arg0) {
     if ((arg0 == NULL) || (arg0->unkE8 == 0)) {
 
     } else if (func_000183E0((VideoCallbackTable *)D_00045B84, 7) != 0) {
-        func_00018454(D_00045B84, 7, 0);
+        func_00018454((Obj18454 *)D_00045B84, 7, 0);
     } else {
         func_000176E8(0);
     }
@@ -1716,8 +1716,7 @@ struct Obj18454 {
     Cb18454 cb[8];
     void *ud[8];
 };
-extern "C" s32 func_00018454(void *a0, s32 idx, s32 arg2) {
-    Obj18454 *self = (Obj18454 *)a0;
+extern "C" s32 func_00018454(Obj18454 *self, s32 idx, s32 arg2) {
     switch (idx) {
     case 0: if (self->cb[0] != 0) return self->cb[0](idx, self->ud[0], 0); return -1;
     case 1: if (self->cb[1] != 0) return self->cb[1](idx, self->ud[1], 0); return -1;
@@ -1756,7 +1755,7 @@ extern "C" s32 func_000185D0(s32 *t) {
     if (func_000183E0((VideoCallbackTable *)t, 4) == 0) { func_0000F420(m); return 2; }
     s32 r = func_00018550(t, &buf);
     if (r != 0) return r;
-    return func_00018454(t, 4, &buf);
+    return func_00018454((Obj18454 *)t, 4, (M2C_UNK)&buf);
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042BDC);
@@ -1784,7 +1783,7 @@ extern "C" s32 func_0001865C(s32 *t) {
             sce_paf_private_printf(D_00042C10, r);
             return r;
         }
-        r = func_00018454(t, 5, &buf);
+        r = func_00018454((Obj18454 *)t, 5, (M2C_UNK)&buf);
         if (r != 0) {
             sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x38F);
             sce_paf_private_printf("Script::onAudioChange() returns error(%08x)\n", r);
@@ -1812,7 +1811,7 @@ extern "C" s32 func_0001874C(s32 *t) {
             sce_paf_private_printf(D_00042C10, r);
             return r;
         }
-        r = func_00018454(t, 6, &buf);
+        r = func_00018454((Obj18454 *)t, 6, (M2C_UNK)&buf);
         if (r != 0) {
             sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x3C4);
             sce_paf_private_printf("Script::onSubtitleChange() returns error(%08x)\n", r);
@@ -3966,8 +3965,7 @@ extern "C" void func_000372F0(void *, s32);
 extern "C" void func_00037238(void *, s32);
 extern "C" void func_00028D60(void *, s32);
 
-extern "C" s32 func_0001E9DC(void *selfArg, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
-    PlayObj1E9DC *self = (PlayObj1E9DC *) selfArg;
+extern "C" s32 func_0001E9DC(PlayObj1E9DC *self, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
     if (title == 0) {
         return 1;
     }
@@ -4147,8 +4145,7 @@ struct ChapterSelf1EDBC {
     inline bool Get1D0() const { return f1D0 != 0; }
 };
 
-extern "C" s32 func_0001EDBC(Class_00043250 *self_) {
-    ChapterSelf1EDBC *self = (ChapterSelf1EDBC *) self_;
+extern "C" s32 func_0001EDBC(ChapterSelf1EDBC *self) {
     s32 ret = 0x101;
     ChapterSub1EDBC *sub = &self->f40;
     if (sub->f60 != 3) {
@@ -4195,8 +4192,7 @@ extern "C" s32 func_0001EDBC(Class_00043250 *self_) {
     return ret;
 }
 
-extern "C" s32 func_0001EF3C(Class_00043250 *self_) {
-    ChapterSelf1EDBC *self = (ChapterSelf1EDBC *) self_;
+extern "C" s32 func_0001EF3C(ChapterSelf1EDBC *self) {
     s32 ret = 0x102;
     ChapterSub1EDBC *sub = &self->f40;
     if (sub->f60 != 3) {
@@ -4403,8 +4399,7 @@ struct Obj1F364 {
     volatile s32 f774;
 };
 
-extern "C" s32 func_0001F364(Class_00043250 *self_, s32 mode, s32 speed) {
-    Obj1F364 *self = (Obj1F364 *) self_;
+extern "C" s32 func_0001F364(Obj1F364 *self, s32 mode, s32 speed) {
     Tbl4 tbl = D_000431E0;
     s32 curMode, curSpeed;
     self->f764->v20(&curMode, &curSpeed);
