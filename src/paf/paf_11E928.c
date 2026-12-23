@@ -202,15 +202,18 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
 extern "C" s32 func_000C61B4(s32 *);
-struct Surf_C52C8 { s32 Method(); };
+struct Surf_C52C8 {
+    s32 w[0x19];
+    s32 Method();
+};
 s32 Surf_C52C8::Method() {
-    s32 p = ((s32 *)this)[0x18];
+    s32 p = w[0x18];
     if (p == 0) return 0x64;
     s32 pitch = 0;
-    if (((s32 *)this)[0x16] == 0) pitch = ((s32 *)this)[0x14];
-    if (((s32 *)this)[2] >= 4U) return 0x65;
-    s32 addr = p + ((s32 *)this)[0x10] * pitch - 0x4000000;
-    sceGuDrawBuffer(func_000C61B4(((s32 *)this)), addr, (((s32 *)this)[0x11] << 3) >> ((s32 *)this)[3]);
+    if (w[0x16] == 0) pitch = w[0x14];
+    if (w[2] >= 4U) return 0x65;
+    s32 addr = p + w[0x10] * pitch - 0x4000000;
+    sceGuDrawBuffer(func_000C61B4(w), addr, (w[0x11] << 3) >> w[3]);
     return 0;
 }
 #else
@@ -219,14 +222,17 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C52C8);
 
 #if FW_VERSION == 100
 extern "C" void sceGuDepthBuffer(s32, s32);
-struct Surf_C535C { s32 Method(); };
+struct Surf_C535C {
+    s32 w[0x19];
+    s32 Method();
+};
 s32 Surf_C535C::Method() {
-    s32 p = ((s32 *)this)[0x18];
+    s32 p = w[0x18];
     if (p == 0) return 0x64;
     s32 pitch = 0;
-    if (((s32 *)this)[0x16] == 0) pitch = ((s32 *)this)[0x14];
-    if (((s32 *)this)[2] != 0x64) return 0x65;
-    sceGuDepthBuffer(p + ((s32 *)this)[0x10] * pitch - 0x4000000, (((s32 *)this)[0x11] << 3) >> ((s32 *)this)[3]);
+    if (w[0x16] == 0) pitch = w[0x14];
+    if (w[2] != 0x64) return 0x65;
+    sceGuDepthBuffer(p + w[0x10] * pitch - 0x4000000, (w[0x11] << 3) >> w[3]);
     return 0;
 }
 #else
@@ -306,12 +312,15 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5524);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-struct Surf_C5548 { s32 Method(); };
+struct Surf_C5548 {
+    s32 w[0xA];
+    s32 Method();
+};
 s32 Surf_C5548::Method() {
-    if (((s32 *)this)[8] == 0) return 0x64;
-    if (((s32 *)this)[2] >= 4U) return 0x65;
-    sceGuClutMode(func_000C61B4(((s32 *)this)), 0, 0xFF, 0);
-    sceGuClutLoad(((((s32 *)this)[9] << 3) >> ((s32 *)this)[3]) >> (8 - ((s32 *)this)[3]), (void *)((s32 *)this)[8]);
+    if (w[8] == 0) return 0x64;
+    if (w[2] >= 4U) return 0x65;
+    sceGuClutMode(func_000C61B4(w), 0, 0xFF, 0);
+    sceGuClutLoad(((w[9] << 3) >> w[3]) >> (8 - w[3]), (void *)w[8]);
     return 0;
 }
 #else
@@ -840,12 +849,19 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6578);
 #if FW_VERSION < 270 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void *func_0010825C(s32, s32, s32, s32);
-struct Surf_11ED98 { void * Method(s32 align, s32 size); };
+struct Surf_11ED98 {
+    s32 pad0;
+    s32 heap;
+    u8 pad8[0xC];
+    s32 count;
+    s32 sema;
+    void * Method(s32 align, s32 size);
+};
 void * Surf_11ED98::Method(s32 align, s32 size) {
-    PafSemaLock lock((s32 *) (((u8 *)this) + 0x18));
-    if (*(s32 *) (((u8 *)this) + 4) != 0) {
-        void *p = func_0010825C(*(s32 *) (((u8 *)this) + 4), 0, align, size);
-        *(s32 *) (((u8 *)this) + 0x14) += 1;
+    PafSemaLock lock(&sema);
+    if (heap != 0) {
+        void *p = func_0010825C(heap, 0, align, size);
+        count += 1;
         return p;
     }
     return 0;
@@ -855,13 +871,20 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011ED98);
 #endif
 
 #if FW_VERSION == 100
-struct Surf_11EE50 { void Method(s32 arg); };
+struct Surf_11EE50 {
+    s32 pad0;
+    s32 heap;
+    u8 pad8[0xC];
+    s32 count;
+    s32 sema;
+    void Method(s32 arg);
+};
 void Surf_11EE50::Method(s32 arg) {
-    PafSemaLock lock((s32 *) (((char *)this) + 0x18));
-    s32 p = *(s32 *) (((char *)this) + 4);
+    PafSemaLock lock(&sema);
+    s32 p = heap;
     if (p != 0) {
         Heap_Free(p, 0, arg);
-        *(s32 *) (((char *)this) + 0x14) = *(s32 *) (((char *)this) + 0x14) - 1;
+        count = count - 1;
     }
 }
 #else
