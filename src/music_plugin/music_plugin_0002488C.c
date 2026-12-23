@@ -18,7 +18,7 @@ extern "C" s32 func_0002488C(u8 *arg0, E2488C *arg1) {
     }
     r = 0;
     if (arg0[0x18] == 1) {
-        func_00026A6C((s32)arg0, 0x960E);
+        func_00026A6C((struct Obj26A6C *)((s32)arg0), 0x960E);
     }
     func_00020400(sp);
 done:

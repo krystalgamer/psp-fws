@@ -85,7 +85,7 @@ do_read:
                 }
             }
 free_buf:
-            func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x434);
+            func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D7E0, 0x434);
         }
     }
     if (err != 0) {
@@ -206,12 +206,12 @@ do_read:
                             }
                         }
 free_tbl:
-                        func_0002A6A8((s32) tbl, (M2C_UNK *) D_0005D7E0, 0x4E0);
+                        func_0002A6A8((void *)((s32) tbl), (M2C_UNK *) D_0005D7E0, 0x4E0);
                     }
                 }
             }
 free_buf:
-            func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x4E5);
+            func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D7E0, 0x4E5);
         }
         if (err != 0) {
             sce_paf_private_printf(D_0005D7F4, err);
@@ -253,7 +253,7 @@ extern "C" s32 func_0002647C(s32 arg0, s32 arg1_) {
             func_00024710();
             ret = vshMSAudioInitTrack(arg0, arg1_, (s32) &info, 0);
         }
-        func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x55F);
+        func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D7E0, 0x55F);
     }
     return ret;
 }

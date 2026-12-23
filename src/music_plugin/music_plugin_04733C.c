@@ -80,7 +80,7 @@ struct S_475F4 {
 };
 extern "C" void func_00056314(void *, s32, s32, s32);
 extern "C" s32 func_000475F4(S_475F4 *self, s32 mode, s32 a2, s32 a3) {
-    if (func_00047C28((s32) self) < 0) {
+    if (func_00047C28((struct Oma47C28 *) self) < 0) {
         return 0;
     }
     switch (mode) {
@@ -126,7 +126,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000477E0);
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047858);
 
 void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
-    func_00047A00(arg0, 0, arg1, arg2);
+    func_00047A00((struct Oma47C28 *)arg0, 0, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000478F0);
@@ -720,11 +720,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004AF78);
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004AFCC);
 
 s32 func_0004B03C(s32 arg0) {
-    return func_0001E000(arg0);
+    return func_0001E000((u8 *)arg0);
 }
 
 void func_0004B058(s32 arg0) {
-    func_0001E064(arg0);
+    func_0001E064((u8 *)arg0);
 }
 
 s32 func_0004B074(u32 arg0) {

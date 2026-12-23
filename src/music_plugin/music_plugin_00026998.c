@@ -33,7 +33,7 @@ extern "C" s32 func_00026998(u16 arg0, s32 arg1) {
             ret = func_000204EC(D_000617F0, h);
         }
         if (ret != 0) {
-            func_0002A6A8((s32)p, (M2C_UNK *)D_0005D81C, 0xCA);
+            func_0002A6A8((void *)((s32)p), (M2C_UNK *)D_0005D81C, 0xCA);
         }
     }
     return ret;
@@ -49,8 +49,7 @@ struct Obj26A6C {
 };
 extern "C" s32 func_000202AC(s32);
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
-extern "C" s32 func_00026A6C(s32 arg0, s32 val) {
-    Obj26A6C *a = (Obj26A6C *)arg0;
+extern "C" s32 func_00026A6C(Obj26A6C *a, s32 val) {
     if (a->b18 == 1 && a->p20 != 0) {
         *a->p20 = val;
         if (func_000202AC(a->w10) != 0) {
@@ -166,7 +165,7 @@ extern "C" s32 func_00026E68(void) {
             func_00024D58(D_0005D81C, 0x1C8, "ms_au_msg_init", "A_MSG19");
             break;
         }
-        if (func_0002A6A8((s32)msg, (M2C_UNK *)D_0005D81C, 0x1CC) != 0) {
+        if (func_0002A6A8((void *)((s32)msg), (M2C_UNK *)D_0005D81C, 0x1CC) != 0) {
             func_00024D58(D_0005D81C, 0x1CD, "ms_au_msg_init", "A_MSG20");
         }
         r = func_00020CF8(&msg, (s32)mbx);

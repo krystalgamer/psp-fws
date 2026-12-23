@@ -396,8 +396,7 @@ struct Node34 {
     s32 pad4[2];
     Node34 *parent;
 };
-extern "C" s32 func_000164F0(s32 arg0, s32 arg1) {
-    Node34 *x = (Node34 *)arg1;
+extern "C" s32 func_000164F0(s32 arg0, Node34 *x) {
     if (x != 0) {
         if (func_000163DC(arg0, (s32)x) == 0) {
             return (s32)x;

@@ -243,7 +243,7 @@ extern "C" s32 func_0004BF64(void *self_, s32 start, s32 end, void *refHdr_, s32
         if (p == 0) {
             return 0;
         }
-        hdr = func_0001E000((s32) p);
+        hdr = func_0001E000((u8 *) p);
         if (func_000414F0(hdr, &mask) == 0) {
             pos++;
             continue;

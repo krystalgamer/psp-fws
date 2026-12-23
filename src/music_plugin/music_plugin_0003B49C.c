@@ -24,8 +24,7 @@ typedef struct MusicDecoderCtx {
     s32 unkBC;
 } MusicDecoderCtx;
 
-extern "C" void func_0003B498(void *arg0_) {
-    MusicDecoderCtx *arg0 = (MusicDecoderCtx *)arg0_;
+extern "C" void func_0003B498(MusicDecoderCtx *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;

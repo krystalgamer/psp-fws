@@ -15,7 +15,7 @@ s32 func_00038744(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3) {
         ((MusicCommonObj *)&D_00063070)->unk04 = (s32) arg0->unk08;
         ((MusicCommonObj *)&D_00063070)->unk08 = (s32) arg0->unk10;
     }
-    func_00038F5C(arg3, temp_v0);
+    func_00038F5C((s32 *)(arg3), temp_v0);
     return temp_v0;
 }
 
@@ -29,7 +29,7 @@ s32 func_000387C4(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3) {
         D_00063070.unk48 = (s32) arg0->unk08;
         D_00063070.unk4C = (s32) arg0->unk10;
     }
-    func_00038F5C(arg3, temp_v0);
+    func_00038F5C((s32 *)(arg3), temp_v0);
     return temp_v0;
 }
 
@@ -82,7 +82,7 @@ extern "C" s32 func_0003884C(Arg0_3884C *a0, s32 a1, s32 *a2, Out_3884C *a3) {
             }
         }
     }
-    func_00038F5C((s32)a3, ret);
+    func_00038F5C((s32 *)((s32)a3), ret);
     return ret;
 }
 
@@ -93,7 +93,7 @@ extern "C" s32 func_00038924(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMain
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x8) = t;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     arg3->unk2C = 0;
     return 0;
 }
@@ -105,7 +105,7 @@ extern "C" s32 func_00038978(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     D_00063070.unkC = -1;
     D_00063070.unk10 = -1;
     D_00063070.unk18 = 1;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
@@ -114,20 +114,20 @@ extern "C" s32 func_000389C4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     D_00063070.unk24 = -1;
     D_00063070.unk28 = -1;
     D_00063070.unk18 = 1;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
 extern "C" s32 func_00038A08(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
     D_00063070.unk3C = 1;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 
 s32 func_00038A3C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, 0);
+    func_00038F5C((s32 *)(arg3), 0);
     return 0;
 }
 #endif

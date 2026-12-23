@@ -50,7 +50,7 @@ do_body:
         switch (mode) {
         case 0:
         case 2: {
-            s32 cur = func_0001C370(self);
+            s32 cur = func_0001C370((struct Obj1C1A0 *)self);
             s32 r = func_0001CBE0(self, cur);
             if (r == 2) {
                 func_0001CCB0(self, &cur);
@@ -62,21 +62,21 @@ do_body:
                 if (__builtin_expect(cur != 0, 0) && func_0001BE08(self, cur, 0, 1, 0, 0) == 0) {
                     func_0001C410(self);
                 } else {
-                    func_0001D56C(self, func_0001C370(self), 1);
+                    func_0001D56C(self, func_0001C370((struct Obj1C1A0 *)self), 1);
                 }
             }
             break;
         }
         case 1:
         case 3: {
-            s32 cur = func_0001C370(self);
+            s32 cur = func_0001C370((struct Obj1C1A0 *)self);
             if (func_0001CBE0(self, cur) != -1) {
                 func_0001CCB0(self, &cur);
             }
             if (__builtin_expect(cur != 0, 0) && func_0001BE08(self, cur, 0, 1, 0, 0) == 0) {
                 func_0001C410(self);
             } else {
-                func_0001D56C(self, func_0001C370(self), 1);
+                func_0001D56C(self, func_0001C370((struct Obj1C1A0 *)self), 1);
             }
             break;
         }
@@ -86,12 +86,12 @@ do_body:
         }
     } else {
         if ((func_0001C7B4((s32)self) & 1) == 0) {
-            func_0001D56C(self, func_0001C370(self), 1);
+            func_0001D56C(self, func_0001C370((struct Obj1C1A0 *)self), 1);
         } else {
-            if (func_0001BE08(self, func_0001C370(self), 0, 1, 0, 0) == 0) {
+            if (func_0001BE08(self, func_0001C370((struct Obj1C1A0 *)self), 0, 1, 0, 0) == 0) {
                 func_0001C410(self);
             } else {
-                func_0001D56C(self, func_0001C370(self), 1);
+                func_0001D56C(self, func_0001C370((struct Obj1C1A0 *)self), 1);
             }
         }
     }

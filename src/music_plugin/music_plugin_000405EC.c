@@ -10,7 +10,7 @@ void func_000405EC(s32 arg0) {
 }
 
 s32 func_00040608(s32 arg0) {
-    return func_0004CF60(arg0 + 8);
+    return func_0004CF60((struct IoFile4CF60 *)(arg0 + 8));
 }
 
 void func_00040624(s32 arg0) {

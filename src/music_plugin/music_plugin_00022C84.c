@@ -18,7 +18,7 @@ extern "C" s32 func_00022C84(s32 arg0) {
             func_00024D58(D_0005D458, 0x1FB, fn, "A_FILE17");
         }
         if (--e->pad0[0x100] == 0) {
-            if (func_0002A6A8((s32)e->page, (M2C_UNK *)D_0005D458, 0x204) != 0) {
+            if (func_0002A6A8((void *)((s32)e->page), (M2C_UNK *)D_0005D458, 0x204) != 0) {
                 func_00024D58(D_0005D458, 0x205, fn, "A_FILE18");
             }
             r = ((s32 (*)(s32))func_00023BFC)(e->fd);

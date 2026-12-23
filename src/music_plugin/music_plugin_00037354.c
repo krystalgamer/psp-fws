@@ -57,7 +57,7 @@ extern "C" s32 func_00037354(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
             *arg2 = one;
         }
     }
-    func_00038F5C((s32) arg3, r);
+    func_00038F5C((s32 *)((s32) arg3), r);
     arg3[0x2C / 4] = 0;
     return 0;
 }

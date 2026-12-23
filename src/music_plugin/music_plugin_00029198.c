@@ -20,9 +20,7 @@ typedef struct MusicOmaParser {
 } MusicOmaParser;
 
 #if FW_VERSION == 100
-void func_00029198(void *arg0_, void *arg1_) {
-    MusicOmaParser *arg0 = (MusicOmaParser *)arg0_;
-    u8 *arg1 = (u8 *)arg1_;
+void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
     void *sp0;
     u8 temp_s0;
     u8 temp_v0;
@@ -51,8 +49,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002924C);
 #endif
 
 #if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 260)
-s32 func_0002944C(void *arg0_) {
-    MusicOmaParser *arg0 = (MusicOmaParser *)arg0_;
+s32 func_0002944C(MusicOmaParser *arg0) {
     func_0002F3B4((s32) arg0->codec, (s32) arg0->sub, (s32) ((u8 *)arg0 + 0x134));
     arg0->unk15C = (u16) (arg0->unk15C | 8);
     return 0;
@@ -60,8 +57,7 @@ s32 func_0002944C(void *arg0_) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0002944C(void *arg0_) {
-    MusicOmaParser *arg0 = (MusicOmaParser *)arg0_;
+s32 func_0002944C(MusicOmaParser *arg0) {
     func_0002F3B4((s32) arg0->codec, (s32) arg0->sub, (u8 *)arg0 + 0x134);
     arg0->unk15C = (u16) (arg0->unk15C | 8);
     return 0;
@@ -3548,7 +3544,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002E8D4);
 
 s32 func_0002E934(s32 arg0) {
     func_0002E968();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -3562,8 +3558,8 @@ s32 func_0002E970(MusicMainObj *arg0) {
     s32 temp_s1;
 
     temp_s1 = func_0002F3D4(arg0->unk24, arg0->unk2C, arg0->unk30);
-    func_0002A6A8(arg0->unk28, &D_0005E0B8, 0xD4);
-    func_00026A6C((s32) arg0, (-(temp_s1 == 0) & 0xFFFF69F7) + 0x9609);
+    func_0002A6A8((void *)(arg0->unk28), &D_0005E0B8, 0xD4);
+    func_00026A6C((struct Obj26A6C *)((s32) arg0), (-(temp_s1 == 0) & 0xFFFF69F7) + 0x9609);
     func_00022308(temp_s1);
     return 0;
 }
@@ -3575,7 +3571,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002E970);
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_0002E9F0(s32 arg0) {
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 4;
 }
 
@@ -3678,7 +3674,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002F680);
 
 s32 func_0002F8D0(s32 arg0) {
     func_0002F904();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -3706,7 +3702,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002FB30);
 
 s32 func_0002FB90(s32 arg0) {
     func_0002FBC4();
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 1;
 }
 
@@ -3732,7 +3728,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002FF3C);
 
 s32 func_0002FFB4(s32 arg0) {
     func_00021E34(1);
-    func_00026A6C(arg0, 0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 2;
 }
 

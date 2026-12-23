@@ -296,7 +296,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060968D1Ev);
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060968D0Ev);
 
 void func_0004DA5C(s32 arg0) {
-    func_0004CF60(arg0 + 0x14);
+    func_0004CF60((struct IoFile4CF60 *)(arg0 + 0x14));
 }
 
 void func_0004DA78(s32 arg0) {

@@ -125,7 +125,7 @@ extern "C" s32 func_00022598(s32 path_, s32 out_buf_) {
                     slot->buf = buf;
                 } else {
                     sce_paf_private_printf(D_0005D4A0, err);
-                    if (func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D458, 0xDE) != 0) {
+                    if (func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D458, 0xDE) != 0) {
                         func_00024D58(D_0005D458, 0xDF, D_0005D470, D_0005D4C4);
                     }
                     if (((s32 (*)(s32)) func_00023BFC)(slot->fd) != 0) {

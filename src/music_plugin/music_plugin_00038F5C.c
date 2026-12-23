@@ -5,8 +5,7 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void func_00038F5C(s32 arg0, s32 arg1) {
-    s32 *o = (s32 *)arg0;
+extern "C" void func_00038F5C(s32 *o, s32 arg1) {
     if (D_00063070.unk1C != 0) {
         o[1] = D_00063070.unk4 - 1;
         o[9] = D_00063070.unk1C[D_00063070.unk4 * 3 - 1];

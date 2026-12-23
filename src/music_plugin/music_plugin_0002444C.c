@@ -68,7 +68,7 @@ extern "C" s32 func_0002444C(const char *path, s32 *outStart, s32 *outLen) {
     } else {
         ret = func_000248FC(r);
     }
-    func_0002A6A8((s32)buf, (M2C_UNK *)"msau/msau_infio.cpp", 0xC2);
+    func_0002A6A8((void *)((s32)buf), (M2C_UNK *)"msau/msau_infio.cpp", 0xC2);
     return ret;
 }
 
