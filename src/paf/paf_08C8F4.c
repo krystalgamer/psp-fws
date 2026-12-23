@@ -18,46 +18,46 @@ struct PhListGrpWrap_8C8F4 {
     inline u32 size() const { return (u32) count; }
 };
 
-#define PHL_GR (*(PafArray<PhListGroup> *) (((char *)this) + 0x6B8))
-#define PHL_GW (*(PhListGrpWrap_8C8F4 *) (((char *)this) + 0x6B8))
-
-struct Lst_8C8F4 { s32 Method(s32 arg1, s32 id); };
+struct Lst_8C8F4 : public paf::PhWidget {
+    u8 pad330[0xC];
+    s32 maxShow;
+    u8 pad340[0x6B8 - 0x340];
+    PafArray<PhListGroup> groups;
+    s32 Method(s32 arg1, s32 id);
+};
 s32 Lst_8C8F4::Method(s32 arg1, s32 id) {
     int ret = 0;
     int idx = id & 0xFFFF;
-    u32 grp = ((u32) id >> 16) % (u32) (*(s32 *) (((char *)this) + 0x33C) + 1);
+    u32 grp = ((u32) id >> 16) % (u32) (maxShow + 1);
 
     if (idx >= 200) {
         int k = idx - 200;
-        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
-            u8 *w = PHL_GR[grp].items[k];
+        if ((s32) grp < groups.count && k < groups[grp].items.count) {
+            u8 *w = groups[grp].items[k];
             return (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
         }
     } else if (idx >= 100) {
-        PafArray<PhListGroup> *gp = &PHL_GR;
+        PafArray<PhListGroup> *gp = &groups;
         int k = idx - 100;
-        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+        if ((s32) grp < gp->count && k < groups[grp].items.count) {
             for (u32 i = 0; i < (u32) gp->count; i++) {
-                u8 *w = PHL_GR[i].items[k];
+                u8 *w = groups[i].items[k];
                 ret |= (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
             }
             return ret;
         }
     }
     if (idx == 3) {
-        for (u32 i = 0; i < PHL_GW.size(); i++) {
-            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
-                u8 *w = PHL_GR[i].items[j];
+        for (u32 i = 0; i < ((PhListGrpWrap_8C8F4 *)&groups)->size(); i++) {
+            for (u32 j = 0; j < (u32) groups[i].items.count; j++) {
+                u8 *w = groups[i].items[j];
                 ret |= (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
             }
         }
         return ret;
     }
-    return ((s32 (*)(void *, s32, s32)) scePaf_DB230BE1)(((char *)this), arg1, id);
+    return ((s32 (*)(void *, s32, s32)) scePaf_DB230BE1)(this, arg1, id);
 }
-
-#undef PHL_GR
-#undef PHL_GW
 
 #if FW_VERSION == 100
 struct Vec4_SS {
@@ -323,15 +323,23 @@ s32 PhList_8CE10::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
 INCLUDE_ASM("nonmatchings/paf_08C8F4", func_0008CE10);
 #endif
 
-struct Lst_E700C { s32 Method(s32 idx); };
+struct Lst_E700C : public paf::PhWidget {
+    u8 enabled;
+    u8 pad331[7];
+    s32 itemNum;
+    u8 pad33C[8];
+    s32 firstVis;
+    s32 lastVis;
+    s32 Method(s32 idx);
+};
 s32 Lst_E700C::Method(s32 idx) {
-    if (*(u8 *) (((char *)this) + 0x330) == 0) return -1;
+    if (enabled == 0) return -1;
     if (idx < 0) return -1;
-    if (idx >= *(s32 *) (((char *)this) + 0x338)) return -1;
-    if (idx >= *(s32 *) (((char *)this) + 0x344) && *(s32 *) (((char *)this) + 0x348) >= idx) {
+    if (idx >= itemNum) return -1;
+    if (idx >= firstVis && lastVis >= idx) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         ev.unkC = idx;
-        ((paf::PhHandler *) ((char *)this))->DoCallBack(0x80001, &ev);
+        DoCallBack(0x80001, &ev);
     }
     return 0;
 }
@@ -913,18 +921,24 @@ INCLUDE_ASM("nonmatchings/paf_08C8F4", func_0008DF84);
 
 extern "C" const float D_0019A6AC;
 
-struct Lst_E8C18 { void Method(float *p); };
+struct Lst_E8C18 : public paf::PhWidget {
+    u8 pad330[0x24];
+    float scrollPos;
+    float scrollStart;
+    float scrollTarget;
+    void Method(float *p);
+};
 void Lst_E8C18::Method(float *p) {
     float t = p[4];
     float v;
     if (t < D_0019A6AC) {
-        float a = *(float *)(((char *)this) + 0x358);
-        v = (*(float *)(((char *)this) + 0x35C) - a) * t + a;
+        float a = scrollStart;
+        v = (scrollTarget - a) * t + a;
     } else {
-        v = *(float *)(((char *)this) + 0x35C);
+        v = scrollTarget;
     }
-    *(float *)(((char *)this) + 0x354) = v;
-    func_000E8714((PhListLayout_E8714 *) ((char *)this));
+    scrollPos = v;
+    func_000E8714((PhListLayout_E8714 *) this);
 }
 
 #if FW_VERSION == 100

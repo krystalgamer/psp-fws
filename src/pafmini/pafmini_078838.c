@@ -319,15 +319,23 @@ s32 PhList_78D54::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00078D54);
 #endif
 
-struct Lst_5F498 { s32 Method(s32 idx); };
+struct Lst_5F498 : public paf::PhWidget {
+    u8 enabled;
+    u8 pad331[7];
+    s32 itemNum;
+    u8 pad33C[8];
+    s32 firstVis;
+    s32 lastVis;
+    s32 Method(s32 idx);
+};
 s32 Lst_5F498::Method(s32 idx) {
-    if (*(u8 *) (((char *)this) + 0x330) == 0) return -1;
+    if (enabled == 0) return -1;
     if (idx < 0) return -1;
-    if (idx >= *(s32 *) (((char *)this) + 0x338)) return -1;
-    if (idx >= *(s32 *) (((char *)this) + 0x344) && *(s32 *) (((char *)this) + 0x348) >= idx) {
+    if (idx >= itemNum) return -1;
+    if (idx >= firstVis && lastVis >= idx) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         ev.unkC = idx;
-        ((paf::PhHandler *) ((char *)this))->DoCallBack(0x80001, &ev);
+        DoCallBack(0x80001, &ev);
     }
     return 0;
 }
@@ -905,18 +913,24 @@ INCLUDE_ASM("nonmatchings/pafmini_078838", func_00079EC8);
 
 extern const float D_000D8884;
 
-struct Lst_610A4 { void Method(float *p); };
+struct Lst_610A4 : public paf::PhWidget {
+    u8 pad330[0x24];
+    float scrollPos;
+    float scrollStart;
+    float scrollTarget;
+    void Method(float *p);
+};
 void Lst_610A4::Method(float *p) {
     float t = p[4];
     float v;
     if (t < D_000D8884) {
-        float a = *(float *)(((char *)this) + 0x358);
-        v = (*(float *)(((char *)this) + 0x35C) - a) * t + a;
+        float a = scrollStart;
+        v = (scrollTarget - a) * t + a;
     } else {
-        v = *(float *)(((char *)this) + 0x35C);
+        v = scrollTarget;
     }
-    *(float *)(((char *)this) + 0x354) = v;
-    func_00060BA0((PhListLayout_60BA0 *)((char *)this));
+    scrollPos = v;
+    func_00060BA0((PhListLayout_60BA0 *) this);
 }
 
 #if FW_VERSION == 100

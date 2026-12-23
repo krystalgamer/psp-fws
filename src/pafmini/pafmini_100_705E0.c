@@ -532,10 +532,14 @@ struct PhListGrpWrap_58354 {
     inline u32 size() const { return (u32) count; }
 };
 
-#define PHL_GR (*(PafArray<PhListGroup> *) (((char *)this) + 0x370))
-#define PHL_GW (*(PhListGrpWrap_58354 *) (((char *)this) + 0x370))
+struct InfoList_370 : public paf::PhWidget {
+    u8 pad330[0x40];
+    PafArray<PhListGroup> groups;
+};
+#define PHL_GR (this->groups)
+#define PHL_GW (*(PhListGrpWrap_58354 *) &this->groups)
 
-struct Info_58354 { s32 Method(s32 id, s32 val, bool b); };
+struct Info_58354 : public InfoList_370 { s32 Method(s32 id, s32 val, bool b); };
 s32 Info_58354::Method(s32 id, s32 val, bool b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -567,10 +571,10 @@ s32 Info_58354::Method(s32 id, s32 val, bool b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, b);
+    return paf::PhWidget::SetStyle(id, val, b);
 }
 
-struct Info_5854C { s32 Method(s32 id, s32 val, s32 b); };
+struct Info_5854C : public InfoList_370 { s32 Method(s32 id, s32 val, s32 b); };
 s32 Info_5854C::Method(s32 id, s32 val, s32 b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -602,7 +606,7 @@ s32 Info_5854C::Method(s32 id, s32 val, s32 b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (int)(b));
+    return paf::PhWidget::SetStyle(id, val, (int)(b));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00058354);
@@ -611,7 +615,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005854C);
 #endif
 
 #if FW_VERSION == 100
-struct Info_58744 { s32 Method(s32 id, s32 val, float b); };
+struct Info_58744 : public InfoList_370 { s32 Method(s32 id, s32 val, float b); };
 s32 Info_58744::Method(s32 id, s32 val, float b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -643,10 +647,10 @@ s32 Info_58744::Method(s32 id, s32 val, float b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, (float)(b));
+    return paf::PhWidget::SetStyle(id, val, (float)(b));
 }
 
-struct Info_58938 { s32 Method(s32 id, s32 val, void *b); };
+struct Info_58938 : public InfoList_370 { s32 Method(s32 id, s32 val, void *b); };
 s32 Info_58938::Method(s32 id, s32 val, void *b) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -678,10 +682,10 @@ s32 Info_58938::Method(s32 id, s32 val, void *b) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
+    return paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
 }
 
-struct Info_58B30 { s32 Method(s32 *val, s32 id); };
+struct Info_58B30 : public InfoList_370 { s32 Method(s32 *val, s32 id); };
 s32 Info_58B30::Method(s32 *val, s32 id) {
     int ret = 0;
     int idx = id & 0xFFFF;
@@ -713,7 +717,7 @@ s32 Info_58B30::Method(s32 *val, s32 id) {
         }
         return ret;
     }
-    return ((paf::PhWidget *)((char *)this))->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
+    return paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
 }
 
 #undef PHL_GR
@@ -1912,25 +1916,13 @@ struct AppearDot_73CE8 : AppearBase_NV {
 };
 
 struct WidgetV_73CE8 : public paf::PhWidget {
-    void call68(s32 a, s32 b) {
-        typedef void (*Fn)(void *, s32, s32);
-        (*(Fn **)((u8 *)this))[0x68 / 4](this, a, b);
-    }
-    void call6C(s32 a, s32 b) {
-        typedef void (*Fn)(void *, s32, s32);
-        (*(Fn **)((u8 *)this))[0x6C / 4](this, a, b);
-    }
-    void call74(s32 a, const vec4 &v) {
-        typedef void (*Fn)(void *, s32, const vec4 &);
-        (*(Fn **)((u8 *)this))[0x74 / 4](this, a, v);
-    }
-    void call80(s32 a, s32 b, float c) {
-        typedef void (*Fn)(void *, s32, s32, float);
-        (*(Fn **)((u8 *)this))[0x80 / 4](this, a, b, c);
-    }
+    void call68(s32 a, s32 b) { vfunc68(a, (bool)b); }
+    void call6C(s32 a, s32 b) { vfunc6C(a, b); }
+    void call74(s32 a, const vec4 &v) { vfunc74(a, v); }
+    void call80(s32 a, s32 b, float c) { vfunc80(a, b, c); }
     inline void SetDisp(u8 a, u8 b) {
-        ((u8 *)this)[0x1FE] = a;
-        ((u8 *)this)[0x1FF] = b;
+        unk1FE = a;
+        unk1FF = b;
         UpdateCameras();
     }
 };

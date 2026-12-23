@@ -2073,25 +2073,31 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007CDB4);
 #endif
 
 #if FW_VERSION == 100
-struct Appear_7D294 { s32 Method(s32 unused, s32 id); };
+struct Appear_7D294 {
+    u8 pad0[0x280];
+    s32 f280;
+    s32 f284;
+    s32 f288;
+    s32 Method(s32 unused, s32 id);
+};
 s32 Appear_7D294::Method(s32 unused, s32 id) {
     switch (id) {
     case 4:
-        if (*(s32 *) (((u8 *)this) + 0x280) != 0) {
-            func_0004A5A4(*(s32 *) (((u8 *)this) + 0x280));
-            *(u8 *) (*(s32 *) (((u8 *)this) + 0x280) + 0xC) = 1;
+        if (f280 != 0) {
+            func_0004A5A4(f280);
+            *(u8 *) (f280 + 0xC) = 1;
         }
         return 0;
     case 5:
-        if (*(s32 *) (((u8 *)this) + 0x284) != 0) {
-            func_0004A5A4(*(s32 *) (((u8 *)this) + 0x284));
-            *(u8 *) (*(s32 *) (((u8 *)this) + 0x284) + 0xC) = 1;
+        if (f284 != 0) {
+            func_0004A5A4(f284);
+            *(u8 *) (f284 + 0xC) = 1;
         }
         return 0;
     case 6:
-        if (*(s32 *) (((u8 *)this) + 0x288) != 0) {
-            func_0004A5A4(*(s32 *) (((u8 *)this) + 0x288));
-            *(u8 *) (*(s32 *) (((u8 *)this) + 0x288) + 0xC) = 1;
+        if (f288 != 0) {
+            func_0004A5A4(f288);
+            *(u8 *) (f288 + 0xC) = 1;
         }
         return 0;
     default:
@@ -4168,7 +4174,7 @@ struct PhSRender_844DC {
 
 struct PhSPrim_844DC {
     u32 f00;
-    u32 flags04;
+    unsigned long flags04;
     u32 f08;
     u8 b0C;
     u8 pad0D[3];
@@ -5432,11 +5438,14 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000881D4);
 
 #if FW_VERSION == 100
 
-struct Appear_88218 { void Method(); };
+struct Appear_88218 {
+    s32 w[0x14];
+    void Method();
+};
 void Appear_88218::Method() {
-    if (((s32 *)this) != 0) {
-        if (((s32 *)this)[0x13] != 0) {
-            for (s32 i = 0; i < ((s32 *)this)[0x11]; i++) func_00088280(((s32 *)this), i);
+    if (this != 0) {
+        if (w[0x13] != 0) {
+            for (s32 i = 0; i < w[0x11]; i++) func_00088280(this, i);
         }
     }
 }
