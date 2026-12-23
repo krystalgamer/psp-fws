@@ -2532,8 +2532,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00004270);
 #endif
 
 #if FW_VERSION < 150
-s32 sceRegCreateKey(s32 hd, const char *name, s32 type, s32 size) {
-    SceRegIndexEntry *cat = (SceRegIndexEntry *)hd;
+s32 sceRegCreateKey(SceRegIndexEntry *cat, const char *name, s32 type, s32 size) {
     SceRegCatData *d;
     s32 ret;
     u32 oldK1;
@@ -2595,8 +2594,7 @@ end:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceRegCreateKey(s32 hd, const char *name, s32 type, s32 size) {
-    SceRegIndexEntry *cat = (SceRegIndexEntry *)hd;
+s32 sceRegCreateKey(SceRegIndexEntry *cat, const char *name, s32 type, s32 size) {
     SceRegCatData *d;
     s32 res;
     s32 ret;
@@ -2672,8 +2670,7 @@ INCLUDE_ASM("nonmatchings/registry", sceRegCreateKey);
 #endif
 
 #if FW_VERSION < 150
-s32 sceRegSetKeyValue(s32 hd, const char *name, const void *buf, s32 size) {
-    SceRegIndexEntry *cat = (SceRegIndexEntry *)hd;
+s32 sceRegSetKeyValue(SceRegIndexEntry *cat, const char *name, const void *buf, s32 size) {
     SceRegKeyEntry *k;
     void *data;
     s32 ret;
@@ -2718,8 +2715,7 @@ end:
 #endif
 
 #if FW_VERSION == 150
-s32 sceRegSetKeyValue(s32 hd, const char *name, const void *buf, s32 size) {
-    SceRegIndexEntry *cat = (SceRegIndexEntry *)hd;
+s32 sceRegSetKeyValue(SceRegIndexEntry *cat, const char *name, const void *buf, s32 size) {
     SceRegKeyEntry *k;
     void *data;
     s32 res;
