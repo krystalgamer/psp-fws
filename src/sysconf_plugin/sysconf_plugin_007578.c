@@ -516,7 +516,8 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C048);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C090);
 
-#if FW_VERSION != 100 /* the jump table of func_00009A94 */
+/* the jump table of func_00009A94 */
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011ACC);
 #endif
 
