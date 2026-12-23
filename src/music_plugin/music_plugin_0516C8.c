@@ -7,53 +7,11 @@
 
 #if FW_VERSION == 100
 extern "C" {
-extern u8 D_00060CE8[];
 extern char D_00060CB8[];
 }
 
-struct M516C8 {
-    void *vt;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    u8 f2C[4];
-    void Method_516C8();
-    void Method_5172C();
-};
-
-void M516C8::Method_516C8() {
-    _ZN14Class_00060D20C2Ev((s32 **) this);
-    this->f28 = -1;
-    this->f18 = -1;
-    this->f14 = -1;
-    this->vt = D_00060CE8;
-    this->f04 = 0;
-    this->f08 = 0;
-    this->f1C = 0;
-    this->f20 = 0;
-    this->f24 = 0;
-    new (this->f2C) Class_0005E098(D_00060CB8);
-}
-
-void M516C8::Method_5172C() {
-    _ZN14Class_00060D20C2Ev((s32 **) this);
-    this->f28 = -1;
-    this->f18 = -1;
-    this->f14 = -1;
-    this->vt = D_00060CE8;
-    this->f04 = 0;
-    this->f08 = 0;
-    this->f1C = 0;
-    this->f20 = 0;
-    this->f24 = 0;
-    new (this->f2C) Class_0005E098(D_00060CB8);
+Class_00060CE8_2::Class_00060CE8_2()
+    : f04(0), f08(0), f14(-1), f18(-1), f1C(0), f20(0), f24(0), f28(-1), unk2C(D_00060CB8) {
 }
 #elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_000516C8);

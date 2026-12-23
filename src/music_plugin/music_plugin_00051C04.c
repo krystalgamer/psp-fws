@@ -345,79 +345,29 @@ extern char D_00060DD4[];
 extern char D_00060DF8[];
 extern char D_00060E20[];
 
-struct VObj52868;
-struct Obj526A0 {
-    void *vt0;
-    void *vt4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 sema28[8];
-    u8 evf30[8];
-    u16 unk38;
-    u16 pad3A;
-    s32 unk3C;
-    char *str40_buf;
-    s32 str40_len;
-    u8 pad48[0x14];
-    char *str5C_buf;
-    s32 str5C_len;
-    s32 unk64;
-    u16 unk68;
-    u16 pad6A;
-    u8 buf6C[0xC0];
-    u8 obj12C[0x14];
-    u8 evf140[8];
-    u8 sema148[8];
-    volatile u8 unk150;
-    u8 pad151[3];
-    s32 unk154;
-    void Method_526A0();
-    void Method_52784();
-    void Method_52868(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5);
-    void Method_52A40(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5);
-};
-
-static inline void init_526A0(Obj526A0 *self) {
+Class_00060EB8::Class_00060EB8() {
     s32 unused[2];
-    _ZN14Class_00061208C2Ev((s32 **)self);
-    _ZN14Class_00061220C2Ev((s32 **)&self->vt4);
-    self->vt0 = (u8 *)&D_00060EB8;
-    self->vt4 = (u8 *)&D_00060EB8 + 0x18;
-    self->unk8 = 0;
-    self->unkC = 0;
-    self->unk10 = 0;
-    self->unk14 = 0;
-    self->unk18 = 0;
-    self->unk1C = 0;
-    self->unk20 = 1;
-    new (self->sema28) Class_0005E098(D_00060DB0);
-    new (self->evf30) Class_0005E088(D_00060DD4);
-    self->unk38 = 0;
-    self->unk3C = 0x10000;
-    self->str40_buf = &PRX_ZERO;
-    self->str40_len = 0;
-    self->str5C_buf = &PRX_ZERO;
-    self->str5C_len = 0;
-    self->unk68 = 0;
-    func_00052408((MusicMainObj *)(self->obj12C), (s32)self->buf6C, 0x10);
-    new (self->evf140) Class_0005E088(D_00060DF8);
-    new (self->sema148) Class_0005E098(D_00060E20);
-    self->unk150 = 0;
-    self->unk154 = -1;
-}
-
-void Obj526A0::Method_526A0() {
-    init_526A0(this);
-}
-
-void Obj526A0::Method_52784() {
-    init_526A0(this);
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    this->unk14 = 0;
+    this->unk18 = 0;
+    this->unk1C = 0;
+    this->unk20 = 1;
+    new (this->sema28) Class_0005E098(D_00060DB0);
+    new (this->evf30) Class_0005E088(D_00060DD4);
+    this->unk38 = 0;
+    this->unk3C = 0x10000;
+    this->str40_buf = &PRX_ZERO;
+    this->str40_len = 0;
+    this->str5C_buf = &PRX_ZERO;
+    this->str5C_len = 0;
+    this->unk68 = 0;
+    func_00052408((MusicMainObj *)(this->obj12C), (s32)this->buf6C, 0x10);
+    new (this->evf140) Class_0005E088(D_00060DF8);
+    new (this->sema148) Class_0005E098(D_00060E20);
+    this->unk150 = 0;
+    this->unk154 = -1;
 }
 
 extern char D_00060E48[];
@@ -434,51 +384,38 @@ struct VObj52868 {
     virtual void v6(void *);
 };
 
-static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) __attribute__((always_inline));
-static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
     s32 unused[2];
-    _ZN14Class_00061208C2Ev((s32 **)self);
-    _ZN14Class_00061220C2Ev((s32 **)&self->vt4);
-    self->vt0 = (u8 *)&D_00060EB8;
-    self->vt4 = (u8 *)&D_00060EB8 + 0x18;
-    self->unk8 = a2;
-    self->unkC = a3;
-    self->unk10 = a4;
-    self->unk14 = (s32) a5;
-    self->unk18 = (s32) a5;
-    self->unk1C = 0;
-    self->unk20 = 1;
-    new (self->sema28) Class_0005E098(D_00060DB0);
-    new (self->evf30) Class_0005E088(D_00060DD4);
-    self->unk38 = 0;
-    self->unk3C = 0x10000;
-    self->str40_buf = &PRX_ZERO;
-    self->str40_len = 0;
-    self->str5C_buf = &PRX_ZERO;
-    self->str5C_len = 0;
-    self->unk68 = 0;
-    func_00052408((MusicMainObj *)(self->obj12C), (s32)self->buf6C, 0x10);
-    new (self->evf140) Class_0005E088(D_00060DF8);
-    new (self->sema148) Class_0005E098(D_00060E20);
-    self->unk150 = 0;
-    self->unk154 = -1;
-    if (self->unk14 != 0) {
-        ((VObj52868 *) self->unk14)->v6(&self->vt4);
+    this->unk8 = a2;
+    this->unkC = a3;
+    this->unk10 = a4;
+    this->unk14 = (s32) a5;
+    this->unk18 = (s32) a5;
+    this->unk1C = 0;
+    this->unk20 = 1;
+    new (this->sema28) Class_0005E098(D_00060DB0);
+    new (this->evf30) Class_0005E088(D_00060DD4);
+    this->unk38 = 0;
+    this->unk3C = 0x10000;
+    this->str40_buf = &PRX_ZERO;
+    this->str40_len = 0;
+    this->str5C_buf = &PRX_ZERO;
+    this->str5C_len = 0;
+    this->unk68 = 0;
+    func_00052408((MusicMainObj *)(this->obj12C), (s32)this->buf6C, 0x10);
+    new (this->evf140) Class_0005E088(D_00060DF8);
+    new (this->sema148) Class_0005E098(D_00060E20);
+    this->unk150 = 0;
+    this->unk154 = -1;
+    if (this->unk14 != 0) {
+        ((VObj52868 *) this->unk14)->v6((Class_00061220 *)this);
     }
-    if (self->unk10 == 0) {
+    if (this->unk10 == 0) {
         D_00061CC8 &= ~D_00061CBE;
         D_00061CCA &= ~D_00061CC4;
         D_00061CCC &= ~D_00061CD0;
     }
-    Obj526A0 *arg = self;
-    func_0002DCD4(D_00060E48, &self->unk24, (void *) func_00052FAC, 4, &arg, prio, 0x8000);
-}
-
-void Obj526A0::Method_52868(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
-    init_52868(this, prio, a2, a3, a4, a5);
-}
-
-void Obj526A0::Method_52A40(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
-    init_52868(this, prio, a2, a3, a4, a5);
+    Class_00060EB8 *arg = this;
+    func_0002DCD4(D_00060E48, &this->unk24, (void *) func_00052FAC, 4, &arg, prio, 0x8000);
 }
 #endif
