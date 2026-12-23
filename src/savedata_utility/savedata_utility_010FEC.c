@@ -299,16 +299,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
 #endif
 
 #if FW_VERSION < 271
-SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) : unk0(NULL), unk4(0), unk8(0) {
+SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
-    void *data = this->unk0;
+    void *data = this->data;
 
     if (data != NULL) {
         s32 i;
 
-        for (i = this->unk4 - 1; i >= 0; i--) {
+        for (i = this->count - 1; i >= 0; i--) {
         }
         sce_paf_private_free2(data);
     }
@@ -846,16 +849,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012980D1Ev);
 #endif
 
 #if FW_VERSION >= 271
-SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) : unk0(NULL), unk4(0), unk8(0) {
+SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
-    void *data = this->unk0;
+    void *data = this->data;
 
     if (data != NULL) {
         s32 i;
 
-        for (i = this->unk4 - 1; i >= 0; i--) {
+        for (i = this->count - 1; i >= 0; i--) {
         }
         sce_paf_private_free2(data);
     }

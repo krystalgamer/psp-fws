@@ -277,12 +277,34 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00004210 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+    s32 size() const { return count; }
+    VArrElem &operator[](s32 i) { return data[i]; }
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FE30 is data (vptr = label - 8 + 8) */
 class Class_0001FE30 {
 public:
     Class_0001FE30(s32 arg1, s32 arg2);
     virtual ~Class_0001FE30();
-    u8 unk4[0x10];
+    Arr_00004210 unk4;
+    u8 pad10[4];
     s32 unk14;
     s32 unk18;
     s32 unk1C;
@@ -310,6 +332,7 @@ class Class_0001F988_2 : public Class_0001FE30 {
 public:
     Class_0001F988_2(s32 arg1, s32 arg2);
     virtual ~Class_0001F988_2();
+    virtual void vfunc_last();
 };
 #endif
 
@@ -817,25 +840,6 @@ struct Unk_func_00018204_0 {
     s32 unk4;
     s32 unk8;
 };
-
-#ifdef __cplusplus
-/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
-struct VArrElem {
-    s32 v;
-    ~VArrElem() {}
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00004210 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
 
 #ifdef __cplusplus
 /* the three array members of Class_0001FE50 (template instances; real classes unknown). Each has its own
