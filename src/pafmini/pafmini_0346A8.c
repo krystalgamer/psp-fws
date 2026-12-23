@@ -3539,9 +3539,8 @@ struct Disp_403DC {
     FocusObj_403DC *focus;
     Vec_403DC list;
 };
-struct W_403DC : Disp_403DC { s32 Method(void *w_); };
-s32 W_403DC::Method(void *w_) {
-    FocusObj_403DC *w = (FocusObj_403DC *)w_;
+struct W_403DC : Disp_403DC { s32 Method(FocusObj_403DC *w); };
+s32 W_403DC::Method(FocusObj_403DC *w) {
     if (w == 0) {
         return 0;
     }
@@ -4546,28 +4545,26 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7678);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D034);
 
 s32 paf::PhHandler::PauseTimerAll() {
-    struct Unk_scePaf_01CF521E_0 *arg0 = (struct Unk_scePaf_01CF521E_0 *) this;
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = arg0->unk10;
+    temp_v0 = this->unk10;
     var_a1 = 1;
     if ((((u32) temp_v0 >> 0x10) & 1) == 0) {
-        arg0->unk10 = temp_v0 | 0x10000;
+        this->unk10 = temp_v0 | 0x10000;
         var_a1 = 0;
     }
     return var_a1;
 }
 
 s32 paf::PhHandler::StartTimerAll() {
-    struct Unk_scePaf_01CF521E_0 *arg0 = (struct Unk_scePaf_01CF521E_0 *) this;
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = (u32) arg0->unk10;
+    temp_v0 = this->unk10;
     var_a1 = 1;
     if ((temp_v0 >> 0x10) & 1) {
-        arg0->unk10 = (s32) (temp_v0 & 0xFFFEFFFF);
+        this->unk10 = temp_v0 & 0xFFFEFFFF;
         var_a1 = 0;
     }
     return var_a1;
@@ -4592,14 +4589,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D32C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044194);
 
 s32 paf::PhHandler::PauseTimerAll() {
-    struct Unk_scePaf_01CF521E_0 *arg0 = (struct Unk_scePaf_01CF521E_0 *) this;
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = arg0->unk10;
+    temp_v0 = this->unk10;
     var_a1 = 1;
     if (__builtin_allegrex_ext(temp_v0, 0x10, 1) == 0) {
-        arg0->unk10 = (s32) (temp_v0 | 0x10000);
+        this->unk10 = temp_v0 | 0x10000;
         var_a1 = 0;
     }
     return var_a1;
@@ -6444,17 +6440,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00054270);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00054334);
 
 s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
-    struct Unk_func_0005D398_0 *arg0 = (struct Unk_func_0005D398_0 *) this;
-    struct Unk_func_0005D398_1 *arg1 = (struct Unk_func_0005D398_1 *) cxxp1;
     u8 temp_a2;
 
     func_00043008();
-    temp_a2 = arg1->unk8;
+    temp_a2 = (u8) cxxp1->unk8;
     if ((u32) (temp_a2 - 1) >= 4U) {
-        if (arg0->unk1D4 == 0) {
+        if (this->unk1D4 == 0) {
 
         } else {
-            func_00054964(arg0, 0, temp_a2);
+            func_00054964((struct Unk_func_0005D398_0 *) this, 0, temp_a2);
         }
     }
     return 1;
