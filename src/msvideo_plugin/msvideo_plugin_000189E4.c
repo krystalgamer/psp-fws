@@ -54,20 +54,21 @@ struct Arr18A1C : public Arr_00019454 {
 struct Obj18A1C {
     u8 pad0[0xC];
     Arr18A1C arr;
+    void Method_18A1C();
 };
 
-extern "C" void func_00018A1C(Obj18A1C *self) {
+void Obj18A1C::Method_18A1C() {
     Iter18A1C it;
-    it = self->arr.begin();
+    it = this->arr.begin();
     for (;;) {
-        Iter18A1C end = self->arr.end();
+        Iter18A1C end = this->arr.end();
         if (it == end) break;
         if (it.p->f4 != 0) {
             delete[] it.p->f4;
         }
         it++;
     }
-    self->arr.Clear();
+    this->arr.Clear();
 }
 
 #if FW_VERSION == 100
@@ -140,24 +141,25 @@ struct Dir18AAC {
 struct Obj18AAC {
     u8 pad0[0x1C];
     Dir18AAC *dir;
+    void Method_18AAC();
 };
 
-extern "C" void func_00018AAC(Obj18AAC *self) {
+void Obj18AAC::Method_18AAC() {
     WStr18AAC wdummy;
     VStr18AAC fullPath;
-    if (self->dir != 0) {
-        func_0004105C(self->dir, 0);
-        u32 n = self->dir->count;
+    if (this->dir != 0) {
+        func_0004105C(this->dir, 0);
+        u32 n = this->dir->count;
         for (u32 i = 0; i < n; i++) {
-            func_000413A8((s32) self->dir, (s32) i, D_0004DFCC, 0x400);
-            fullPath = self->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            func_000413A8((s32) this->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = this->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
             s32 type = func_00019744(fullPath.s.buf);
             if (type == 0) {
-                func_000414F8((u8 *) self->dir, i, 0);
+                func_000414F8((u8 *) this->dir, i, 0);
             } else if (type == 1) {
-                func_000414F8((u8 *) self->dir, i, 1);
+                func_000414F8((u8 *) this->dir, i, 1);
             } else {
-                func_000414F8((u8 *) self->dir, i, 2);
+                func_000414F8((u8 *) this->dir, i, 2);
             }
             u16 titleBuf[0x80];
             u16 *titlePtr = 0;
@@ -166,12 +168,12 @@ extern "C" void func_00018AAC(Obj18AAC *self) {
             }
             s32 extra;
             if (func_00019914(&extra) != 0) {
-                func_00041678((MsvChapterList *)(self->dir), i, extra);
+                func_00041678((MsvChapterList *)(this->dir), i, extra);
             }
-            func_0001E1E4((u8 *) self, titlePtr, (s32) i);
+            func_0001E1E4((u8 *) this, titlePtr, (s32) i);
         }
     }
-    func_000189E4((VideoStateObj *)(self));
+    func_000189E4((VideoStateObj *)(this));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
@@ -208,20 +210,21 @@ struct Obj18D88 {
     s32 f0, f4, f8;
     Vec18D88 vec;
     s32 f1C;
+    void Method_18D88(s32 idx);
 };
 
-extern "C" void func_00018D88(Obj18D88 *self, s32 idx) {
-    if (idx < 0 || idx >= self->vec.size()) return;
-    s32 item = self->vec[idx].c;
-    if (self->f1C != 0) {
-        func_000414B8(self->f1C, item);
+void Obj18D88::Method_18D88(s32 idx) {
+    if (idx < 0 || idx >= this->vec.size()) return;
+    s32 item = this->vec[idx].c;
+    if (this->f1C != 0) {
+        func_000414B8(this->f1C, item);
     }
-    Iter18D88 it = self->vec.begin();
+    Iter18D88 it = this->vec.begin();
     for (s32 i = idx; i > 0; i--) {
         ++it;
     }
-    self->vec.erase(it);
-    func_000189E4((VideoStateObj *)((s32)self));
+    this->vec.erase(it);
+    func_000189E4((VideoStateObj *)((s32)this));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018D88);
@@ -259,11 +262,13 @@ struct Vec18EF0 {
     s32 count;
     Item18EF0 &operator[](s32 i) { return *(begin + i); }
 };
+struct Out18EF0;
 struct Obj18EF0 {
     u8 pad0[0xC];
     Vec18EF0 vec;
     s32 m14, m18;
     void *m1C;
+    bool Method_18EF0(s32 idx, Out18EF0 *out);
 };
 struct Out18EF0 {
     u32 flags;
@@ -275,12 +280,12 @@ struct Out18EF0 {
 extern "C" s32 func_00041828(void *, s32, s32 *);
 extern "C" s32 func_0005A878(void *, s32, s32 *, s32 *, s32 *, s32 *);
 
-extern "C" bool func_00018EF0(Obj18EF0 *self, s32 idx, Out18EF0 *out) {
-    if (out == 0 || idx < 0 || idx >= self->vec.count || self->m1C == 0) return false;
-    s32 id = self->vec[idx].w8;
+bool Obj18EF0::Method_18EF0(s32 idx, Out18EF0 *out) {
+    if (out == 0 || idx < 0 || idx >= this->vec.count || this->m1C == 0) return false;
+    s32 id = this->vec[idx].w8;
     out->flags = 0;
     s32 a0, a4, a8, aC, a10;
-    if (((s32 (*)(void *, s32, s32 *, s32 *, s32 *, s32 *, s32 *))func_000416E0)(self->m1C, id, &a0, &a4, &a8, &aC, &a10) != 0) {
+    if (((s32 (*)(void *, s32, s32 *, s32 *, s32 *, s32 *, s32 *))func_000416E0)(this->m1C, id, &a0, &a4, &a8, &aC, &a10) != 0) {
         out->w4 = a0;
         out->b8 = (u8)a4;
         out->b9 = (u8)a8;
@@ -289,12 +294,12 @@ extern "C" bool func_00018EF0(Obj18EF0 *self, s32 idx, Out18EF0 *out) {
         out->flags |= 2;
     }
     s32 a14;
-    if (func_00041828(self->m1C, id, &a14) != 0) {
+    if (func_00041828(this->m1C, id, &a14) != 0) {
         out->wC = a14;
         out->flags |= 8;
     }
     s32 a18, a1C, a20, a24;
-    if (func_0005A878(self->m1C, id, &a18, &a1C, &a20, &a24) != 0) {
+    if (func_0005A878(this->m1C, id, &a18, &a1C, &a20, &a24) != 0) {
         out->flags |= 4;
         out->w14 = a1C;
         out->w18 = a20;
@@ -324,13 +329,14 @@ struct Obj1E474 {
     Vec1E474 vec;
     s32 m14, m18;
     Sub1E474 *m1C;
+    VStr18AAC Method_1E474(s32 idx);
 };
 extern "C" char D_0004DFCC[];
 
-extern "C" VStr18AAC func_0001E474(Obj1E474 *self, s32 idx) {
-    if (idx >= 0 && idx < self->vec.count) {
-        func_000413A8((s32)self->m1C, self->vec[idx].w8, D_0004DFCC, 0x400);
-        return self->m1C->getDir() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+VStr18AAC Obj1E474::Method_1E474(s32 idx) {
+    if (idx >= 0 && idx < this->vec.count) {
+        func_000413A8((s32)this->m1C, this->vec[idx].w8, D_0004DFCC, 0x400);
+        return this->m1C->getDir() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
     }
     return VStr18AAC((const char *)0);
 }
@@ -340,6 +346,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E474);
 
 #if FW_VERSION == 100
 struct Item_19250 { s32 a, b, f8; };
+struct VStrR_19250;
 struct S_19250 {
     u8 pad0[0xC];
     Item_19250 *arr;
@@ -347,6 +354,7 @@ struct S_19250 {
     u8 pad14[8];
     s32 f1C;
     inline Item_19250 &at(s32 i) { return arr[i]; }
+    VStrR_19250 Method_19250(s32 idx);
 };
 extern char D_0004DFCC[0x400];
 extern "C" s32 func_000413A8(s32, s32, char *, s32);
@@ -359,9 +367,9 @@ struct VStrR_19250 {
     }
     VStrR_19250(const VStrR_19250 &o) : buf(o.buf), len(o.len) {}
 };
-extern "C" VStrR_19250 func_00019250(S_19250 *self, s32 idx) {
-    if (idx >= 0 && idx < self->count) {
-        func_000413A8(self->f1C, self->at(idx).f8, D_0004DFCC, 0x400);
+VStrR_19250 S_19250::Method_19250(s32 idx) {
+    if (idx >= 0 && idx < this->count) {
+        func_000413A8(this->f1C, this->at(idx).f8, D_0004DFCC, 0x400);
         return VStrR_19250(D_0004DFCC);
     }
     return VStrR_19250(0);
@@ -810,6 +818,7 @@ struct KO1F9F8 {
     virtual void v3();
     u32 flags;
     paf::PhWidget *w;
+    s32 Method_1F9F8(paf::PhEvent *ev);
 };
 struct K1F9F8 {
     float v;
@@ -817,28 +826,28 @@ struct K1F9F8 {
 };
 extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
 
-extern "C" s32 func_0001F9F8(KO1F9F8 *self, paf::PhEvent *ev) {
+s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
     s32 r = 1;
     s32 ret = 0;
     u32 k = ev->unk8;
     if (!((k >> 8) & 0x80)) {
-        u32 f = self->flags;
+        u32 f = this->flags;
         ret = 1;
         if (!(f & 0xF)) {
             switch (k & 0xFF) {
             case 0x50:
-                self->v2();
+                this->v2();
                 break;
             case 0x51:
-                self->v3();
+                this->v3();
                 break;
             case 0x52:
-                self->flags = f | 1;
-                if (self->w != 0) self->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, self);
+                this->flags = f | 1;
+                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
                 break;
             case 0x53:
-                self->flags = f | 4;
-                if (self->w != 0) self->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, self);
+                this->flags = f | 4;
+                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
                 break;
             default:
                 r = 0;
@@ -864,35 +873,36 @@ struct Obj_1FB04 {
     virtual void v20(); virtual void v24();
     u32 flags;
     paf::PhHandler *handler;
+    s32 Method_1FB04(Ev_1FB04 *ev);
 };
-extern "C" s32 func_0001FB04(Obj_1FB04 *self, Ev_1FB04 *ev) {
+s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
     s32 ret = 1;
     switch (ev->key) {
         case 0x52:
-            if (self->handler != 0) {
-                self->handler->KillTimerCB(0x300000A);
+            if (this->handler != 0) {
+                this->handler->KillTimerCB(0x300000A);
             }
-            if (self->flags & 1) {
-                if (self->flags & 2) {
-                    self->v20();
+            if (this->flags & 1) {
+                if (this->flags & 2) {
+                    this->v20();
                 } else {
-                    self->v10();
+                    this->v10();
                 }
             }
-            self->flags &= ~3U;
+            this->flags &= ~3U;
             break;
         case 0x53:
-            if (self->handler != 0) {
-                self->handler->KillTimerCB(0x300000B);
+            if (this->handler != 0) {
+                this->handler->KillTimerCB(0x300000B);
             }
-            if (self->flags & 4) {
-                if (self->flags & 8) {
-                    self->v24();
+            if (this->flags & 4) {
+                if (this->flags & 8) {
+                    this->v24();
                 } else {
-                    self->v14();
+                    this->v14();
                 }
             }
-            self->flags &= ~0xCU;
+            this->flags &= ~0xCU;
             break;
         default:
             ret = 0;
@@ -1188,24 +1198,24 @@ template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
 
 #if FW_VERSION == 100
 extern "C" void func_ctor_base(void *a0, s32 a1, s32 a2) __asm__("_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE");
-extern "C" void func_000202D8(Class_00063FA0 *self, s32 a1, s32 a2) {
+void Class_00063FA0::Method_202D8(s32 a1, s32 a2) {
     s32 tmp;
-    func_ctor_base(self, a1, a2);
-    *(s32 **)self = &D_00063FA0;
-    func_0001AA28((VecHeader *)&self->unk330, &tmp);
-    *(s32 *)((char *)self + 0x340) = 0;
+    func_ctor_base(this, a1, a2);
+    *(s32 **)this = &D_00063FA0;
+    func_0001AA28((VecHeader *)&this->unk330, &tmp);
+    *(s32 *)((char *)this + 0x340) = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000202D8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002031C(Class_00063FA0 *self, s32 a1, s32 a2) {
+void Class_00063FA0::Method_2031C(s32 a1, s32 a2) {
     s32 tmp;
-    func_ctor_base(self, a1, a2);
-    *(s32 **)self = &D_00063FA0;
-    func_0001AA28((VecHeader *)&self->unk330, &tmp);
-    *(s32 *)((char *)self + 0x340) = 0;
+    func_ctor_base(this, a1, a2);
+    *(s32 **)this = &D_00063FA0;
+    func_0001AA28((VecHeader *)&this->unk330, &tmp);
+    *(s32 *)((char *)this + 0x340) = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002031C);
@@ -1286,13 +1296,14 @@ struct Arr203F4 {
 struct Obj203F4 {
     u8 pad0[0x330];
     Arr203F4 arr;
+    void Method_203F4(void *a1, void *a2);
 };
-extern "C" void func_000203F4(Obj203F4 *self, void *a1, void *a2) {
+void Obj203F4::Method_203F4(void *a1, void *a2) {
     It_2064C it;
-    it = self->arr.begin();
-    while (it != self->arr.end()) {
+    it = this->arr.begin();
+    while (it != this->arr.end()) {
         if ((*it).a[0] == a1 && (*it).a[1] == a2) {
-            it = self->arr.erase(it);
+            it = this->arr.erase(it);
         } else {
             it++;
         }
@@ -1328,25 +1339,26 @@ struct Obj204D0 {
     Vec204D0 vec;
     void (*cb340)(s32);
     s32 f344;
+    void Method_204D0();
 };
 extern "C" s32 func_0000299C(s32);
 extern "C" s32 func_000036E8(s32, void *);
 
-extern "C" void func_000204D0(Obj204D0 *self) {
-    if (self->f344 != 0) {
-        s32 st = func_0000299C(self->f344);
-        if (self->vec.size() != 0) {
+void Obj204D0::Method_204D0() {
+    if (this->f344 != 0) {
+        s32 st = func_0000299C(this->f344);
+        if (this->vec.size() != 0) {
             s32 buf[4];
-            if (func_000036E8(self->f344, buf) != 0) {
-                for (Iter204D0 it = self->vec.begin(); it != self->vec.end(); it++) {
+            if (func_000036E8(this->f344, buf) != 0) {
+                for (Iter204D0 it = this->vec.begin(); it != this->vec.end(); it++) {
                     if (it->fn != 0) {
                         it->fn(buf, it->user);
                     }
                 }
             }
         }
-        if (st != 0 && self->cb340 != 0) {
-            self->cb340(st == 2);
+        if (st != 0 && this->cb340 != 0) {
+            this->cb340(st == 2);
         }
     }
 }
@@ -1482,6 +1494,8 @@ struct Obj1AD68 {
     u8 unk4D4;
     u8 pad4D5[3];
     s32 rc4D8;
+    void Method_1AD68(s32 arg1);
+    void Method_1AEA4(s32 arg1);
 };
 
 static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32 arg1) {
@@ -1513,12 +1527,12 @@ static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32
     sceMpegBaseCscInit(0x200);
 }
 
-extern "C" void func_0001AD68(Obj1AD68 *self, s32 arg1) {
-    init_1AD68(self, arg1);
+void Obj1AD68::Method_1AD68(s32 arg1) {
+    init_1AD68(this, arg1);
 }
 
-extern "C" void func_0001AEA4(Obj1AD68 *self, s32 arg1) {
-    init_1AD68(self, arg1);
+void Obj1AD68::Method_1AEA4(s32 arg1) {
+    init_1AD68(this, arg1);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
@@ -1613,17 +1627,18 @@ struct Obj1C260 {
     u8 pad8[0x4C8];
     paf::Surface *surf4D0;
     u8 f4D4;
+    void Method_1C260();
 };
 
-extern "C" void func_0001C260(Obj1C260 *self) {
-    Cam1C260 *cam = (Cam1C260 *)self->f4->scene->GetCamera(0);
+void Obj1C260::Method_1C260() {
+    Cam1C260 *cam = (Cam1C260 *)this->f4->scene->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> rc(cam->surf454);
     if (rc.ptr != 0) {
-        paf::Surface *dst = self->surf4D0;
-        if (dst != 0 && self->f4->f208 == 1.0f) {
+        paf::Surface *dst = this->surf4D0;
+        if (dst != 0 && this->f4->f208 == 1.0f) {
             s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, rc, page);
-            self->f4D4 = 1;
+            this->f4D4 = 1;
         }
     }
 }
@@ -1840,8 +1855,9 @@ struct PrimHolder1C8F4 { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPr
         prim.Render(w, v);
     }
  }
+    void Method_1C8F4();
 };
-extern "C" void func_0001C8F4(PrimHolder1C8F4 *self) { self->draw(self->w); }
+void PrimHolder1C8F4::Method_1C8F4() { this->draw(this->w); }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C8F4);
 #endif
