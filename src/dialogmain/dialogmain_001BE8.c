@@ -1011,7 +1011,70 @@ void func_00004658(paf::View *view) {
     view->SetEventHandler(D_00007FA4);
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00004680);
+static inline void setWidgetCameraFlags(paf::PhWidget *w, bool flag1FE, bool flag1FF) {
+    w->unk1FE = flag1FE ? 1 : 0;
+    w->unk1FF = flag1FF ? 1 : 0;
+    w->UpdateCameras();
+}
+
+void func_00004680(paf::View *view) {
+    if (D_0000894C == 0) {
+        D_0000A288->PageOpen(D_00008DAC, 0, 0);
+        D_0000895C = 1;
+        paf::PhWidget *w1 = (paf::PhWidget *) D_0000A288->FindWidget(D_00007288);
+        paf::PhWidget *w2 = (paf::PhWidget *) D_0000A288->FindWidget(D_00007290);
+        if (w1 != 0) {
+            w1->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        }
+        if (w2 != 0) {
+            w2->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+            w2->vfunc6C(6, 9);
+        }
+        paf::PhWidget *w3 = (paf::PhWidget *) D_0000A288->FindWidget(D_000090A8);
+        if (w3 != 0) {
+            w3->SetInterval(100, 1000.0f, func_00001CBC, 0);
+            func_00001CBC(w3, 0, 0, 0);
+        }
+        paf::PhWidget *w4 = (paf::PhWidget *) D_0000A288->FindWidget(D_00007288);
+        if (w4 != 0) {
+            w4->SetInterval(100, 1000.0f, func_00001EDC, 0);
+            func_00001EDC(w4, 0, 0, 0);
+        }
+    } else {
+        D_0000895C = 0;
+    }
+    D_00008960_v100 = 0;
+    D_0000A288->PageOpen(D_00009040, 0, 0);
+    paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E30);
+    if (w != 0) {
+        setWidgetCameraFlags(w, false, false);
+    }
+    w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008960);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+        setWidgetCameraFlags(w, false, false);
+    }
+    const char *s = D_00008ED8;
+    D_0000A288->PageOpen(s, 0, 0);
+    w = (paf::PhWidget *) D_0000A288->FindWidget(s);
+    if (w != 0) {
+        w->vfunc54(1, 0.0f);
+        w->KillTimerCB(0x01000003);
+    }
+    w = (paf::PhWidget *) D_0000A288->FindWidget(D_00009060);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+    }
+    w = (paf::PhWidget *) D_0000A288->FindWidget(D_00009070);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+    }
+    w = (paf::PhWidget *) D_0000A288->FindWidget(D_00009080);
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+    }
+    func_00003B68(0, 0.0f);
+}
 
 void func_000049BC(void) {
 
