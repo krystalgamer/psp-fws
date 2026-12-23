@@ -1102,7 +1102,7 @@ s32 func_00001124(SuStateObj *arg0, s32 job) {
         sce_paf_private_printf(D_000207D4, D_000207C4, 0x167);
         return -1;
     }
-    return func_0000A0AC(arg0->unk28, 0, 0x800);
+    return func_0000A0AC((SuTable10 *)arg0->unk28, 0, 0x800);
 }
 #endif
 

@@ -53,29 +53,27 @@ extern const float D_00020FA4;
 extern const float D_00020FA8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 
-extern "C" void func_00009E30(void *o, u8 flag) {
-    SuPageCtx *obj_2 = (SuPageCtx *)o;
-    SuStateObj *obj = (SuStateObj *)o;
+extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
     void *pg;
     func_00010104(3, 0);
-    func_00010260(obj_2->unk2C);
-    v = (void **)obj_2->host;
+    func_00010260(obj->unk2C);
+    v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
-    func_000111EC(obj->unk1C);
-    v = (void **)obj_2->host;
+    func_000111EC((s32)obj->host);
+    v = (void **)obj->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
-        paf::PhXmList *l = obj_2->list;
+        paf::PhXmList *l = obj->list;
         l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
     } else {
-        paf::PhXmList *l = obj_2->list;
+        paf::PhXmList *l = obj->list;
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
-    v = (void **)obj_2->host;
+    v = (void **)obj->host;
     pg = ((SuHost *)v)->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
-        func_00004670(pg, o, 0);
+        func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
 }
@@ -92,8 +90,8 @@ s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
     var_v1 = 0;
     if (arg2 == 0x80101003) {
         func_0000D850(arg1->unk2C);
-        func_0000E180((paf::PhWidget *) arg0, arg1, 0);
-        func_00009E30(arg1, 1);
+        func_0000E180((paf::PhWidget *) arg0, (SuPageCtx *)arg1, 0);
+        func_00009E30((SuPageCtx *)arg1, 1);
         var_v1 = 1;
     }
     return var_v1;
@@ -149,7 +147,7 @@ extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
         if (gui != 0) {
             sceVshCommonGui_61A1FA3A(gui, D_00020FB4, 0.0f);
         }
-        func_00009E30(ctx, 1);
+        func_00009E30((SuPageCtx *)ctx, 1);
     }
 }
 
@@ -210,7 +208,7 @@ extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
             if (func_00012AB0(*(void **) (ctx + 0x20), idx) < 0) {
                 return 0x80102103;
             }
-            func_0000A988(*(void **) (ctx + 0x28), idx);
+            func_0000A988(*(SuEntryTable **) (ctx + 0x28), idx);
             return 0;
         }
         paf::Sleep(500);
@@ -228,7 +226,7 @@ public:
 extern "C" void InputDevice_PspPad_Unlock(void);
 extern "C" void sceVshCommonGui_4016357A(vsh::ContentInfo *info, float time, float delay);
 extern "C" void func_000091A4(s32, struct Sd91A4 *o);
-extern "C" void func_0000932C(void *o);
+extern "C" void func_0000932C(SuPageCtx *o);
 extern "C" s32 func_00003F78(void *o, void *item);
 extern "C" void func_00010C74(void *o, void *sub, s32 id);
 extern "C" void func_0000DC30(paf::PhWidget *root, void *o);
@@ -278,7 +276,7 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
         if (__builtin_expect(root == 0, 1)) {
             return;
         }
-        func_0000E180(root, ctx, 0);
+        func_0000E180(root, (SuPageCtx *)ctx, 0);
         obj = *(void **) (ctx + 0x1C);
         v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
         const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_00022420, -1);

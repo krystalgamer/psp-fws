@@ -575,16 +575,16 @@ public:
     s32 unk14;
     Class_00022560 unk18;   /* 0x18 */
     s32 owner;              /* 0x38 */
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 #endif
 
 #ifdef __cplusplus
-/* the job-list class's tail (the derived classes pad it) */
+/* the job-list class's tail (fields now on Class_000227B8) */
 class Class_000227B8Ex : public Class_000227B8 {
 public:
-    s32 unk3C;
-    u8 *unk40;
-    s32 unk44;
 };
 #endif
 
@@ -844,7 +844,7 @@ class Class_00020CB8 : public Class_000227B8 {
 public:
     Class_00020CB8(s32 owner, s32 arg2);
     virtual ~Class_00020CB8();
-    u8 pad3C[0x14];
+    u8 pad48[0x8];
     Class_00022560 *unk50;
     u8 pad54[0x4];
     Class_00021DA8 *unk58;
@@ -2674,7 +2674,7 @@ void func_000062B8(void *arg0, void *arg1, s32 arg2);
 #else
 void func_000062B8(void);
 #endif
-void func_00006504(void *arg0);
+void func_00006504(SuPageCtx *arg0);
 void func_000065FC(s32 arg0);
 s32 func_00006608(s32 arg0);
 void func_000068E0(paf::PhHandler *arg0);
@@ -2768,7 +2768,7 @@ void func_00009DE8(s32 **arg0);
 #endif
 void func_00009E10(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void func_00009E30(void *, u8);
+void func_00009E30(SuPageCtx *, u8);
 #else
 s32 func_00009E30(s32, s32);
 #endif
@@ -2784,7 +2784,7 @@ s32 func_00009FAC(SuStateObj *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
 void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
-s32 func_0000A0AC(s32 self, s32 x, s32 n0);
+s32 func_0000A0AC(SuTable10 *self, s32 x, s32 n0);
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n);
 #if FW_VERSION == 100
 s32 func_0000A408(SuStateObj *arg0, s32 arg1);
@@ -2794,7 +2794,7 @@ s32 func_0000A708(SuEntryTable *arg0, s32 arg1);
 void func_0000A798(SuStateObj *arg0);
 s32 func_0000A7C8(SpPage1C_271 *arg0);
 SuEntry34 *func_0000A958(SuTable10 *t, s32 i);
-s32 func_0000A988(void *o, s32 i);
+s32 func_0000A988(SuEntryTable *o, s32 i);
 s32 func_0000AA28(s32 arg0);
 void func_0000AA2C(M2C_UNK **arg0);
 s32 func_0000AA48(s32 a, s32 b);
@@ -2940,7 +2940,7 @@ void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000DD2C(s32 arg0, void *arg1);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(SuStateObj *arg0);
-void func_0000DE50(void *arr, const void *e);
+void func_0000DE50(SuVec *arr, const void *e);
 void func_0000DEF4(struct Unk_func_0000DEF4_0 *arg0);
 #if FW_VERSION == 100
 void func_0000DF38(struct Vec20Full *obj, s32);
@@ -2948,7 +2948,7 @@ void func_0000DF38(struct Vec20Full *obj, s32);
 s32 func_0000DF38(struct Vec20Full *obj, s32);
 #endif
 #if FW_VERSION == 100
-void func_0000E180(paf::PhWidget *, void *, u8);
+void func_0000E180(paf::PhWidget *, SuPageCtx *, u8);
 #else
 s32 func_0000E180(s32, s32, s32);
 #endif
@@ -2995,7 +2995,7 @@ M2C_UNK func_0000F44C(s32, M2C_UNK);
 void func_0000F480(SdSaveParam *arg0);
 void func_0000F484(s32 **arg0);
 void func_0000F4AC(s32 **arg0);
-s32 func_0000F4BC(void *o);
+s32 func_0000F4BC(SdSaveEntry *o);
 void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
 s32 func_0000F518(s32 job);
@@ -3070,7 +3070,7 @@ void func_000117D0(M2C_UNK **arg0);
 void func_000117F8(M2C_UNK **arg0);
 void func_00011834(SdSaveParam *arg0);
 void func_0001186C(SdSaveEntry *);
-s32 func_000119F0(void *o);
+s32 func_000119F0(SdSaveEntry *o);
 void func_00011A84(SuStateObj *arg0);
 void func_00011AA0(struct Unk_func_00011AA0_0 *arg0);
 void func_00011AE4(SdSaveEntry *arg0, char *b);
@@ -3197,7 +3197,7 @@ s32 func_00014ABC(const char *pDirName);
 s32 func_00014B5C(const char *pDirName, const char *pFileName);
 s32 func_00014C34(s32 arg0);
 s32 func_00014D28(s32 arg0);
-s32 func_00014D58(s32 h, void *buf);
+s32 func_00014D58(s32 h, u8 *buf);
 s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outBuf, s32 d);
 s32 func_00014E64(s32);
 s32 func_00014FB0(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);

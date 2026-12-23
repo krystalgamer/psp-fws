@@ -29,12 +29,11 @@ Class_000227B8::~Class_000227B8() {
             delete p;
         }
     }
-    Class_000227B8Ex *ex = (Class_000227B8Ex *)this;
-    if (ex->unk40 != NULL) {
-        delete[] ex->unk40;
-        ex->unk40 = NULL;
+    if (unk40 != NULL) {
+        delete[] unk40;
+        unk40 = NULL;
     }
-    ex->unk44 = 0;
+    unk44 = 0;
     list.Clear();
 }
 

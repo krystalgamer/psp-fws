@@ -483,7 +483,7 @@ void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_0000E180(w, o, 1);
+    func_0000E180(w, (SuPageCtx *)o, 1);
     w->KillTimerCB(0xC9);
 }
 
@@ -522,8 +522,7 @@ extern const float D_000211C4;
 extern const float D_000211C8;
 extern const float D_000211CC;
 
-extern "C" void func_0000E180(paf::PhWidget *w, void *o, u8 flag) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     void *c;
@@ -871,13 +870,13 @@ M2C_UNK func_00011190(SuArrS *arg0) {
 // symbol: func_000111F8
 
 void Arr_00011180::Clear() {
-    SuStrEntry *p = (SuStrEntry *) data;
+    void *p = data;
     if (p != 0) {
         for (s32 i = 0; i < count; i++) {
             ((SuStrEntry *) data)[i].str.~Str_00011150();
         }
         {
-            SuStrEntry *old = (SuStrEntry *) data;
+            void *old = data;
             sce_paf_private_free2(old);
         }
         data = 0;
@@ -1037,8 +1036,7 @@ void func_0000F480(SdSaveParam *arg0) {
     }
 }
 
-s32 func_0000F4BC(void *o) {
-    SdSaveEntry *obj = (SdSaveEntry *) o;
+s32 func_0000F4BC(SdSaveEntry *obj) {
     const char *name = obj->name;
     s32 ret;
     s32 r;
@@ -1078,19 +1076,18 @@ void func_0000F54C(SdSaveEntry *arg0) {
     func_00011AE4(arg0, buf);
 }
 
-s32 func_000119F0(void *o) {
-    SdSaveEntry *obj = (SdSaveEntry *) o;
+s32 func_000119F0(SdSaveEntry *obj) {
     s32 sz;
     if (func_00012568(obj->name, 0, &sz) < 0) {
         goto clr;
     }
-    func_0000F644((SdSaveParam *)(o));
+    func_0000F644((SdSaveParam *)(obj));
     obj->iconSize = sz;
     obj->iconBuf = new char[sz];
     if (obj->iconBuf != 0) {
         obj->iconBufSize = obj->iconSize;
         if (func_00017FD4((s32) obj->name, &obj->iconBuf, 0) <= 0) {
-            func_0000F644((SdSaveParam *)(o));
+            func_0000F644((SdSaveParam *)(obj));
             return 0;
         }
     }
