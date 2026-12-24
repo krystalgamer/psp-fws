@@ -4,7 +4,47 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+#if FW_VERSION == 100
+s32 func_0000968C(SceUID fd, u32 offset, u32 size, s32 *outSize, s32 *outBuf) {
+    s32 ret;
+    void *buf;
+    s32 parsedSize = 0;
+
+    buf = sce_paf_private_malloc(size);
+    if (unlikely(buf == NULL)) {
+        ret = 0x801085FC;
+        goto err;
+    }
+    if ((s32) sceIoLseek(fd, offset, 0) < 0) {
+        ret = 0x801085FB;
+    } else if ((u32) sceIoRead(fd, buf, size) != size) {
+        ret = 0x801085FB;
+    } else {
+        if (unlikely(func_0000C868((u32) buf, &parsedSize) != 0)) {
+            ret = 0x801085FA;
+            goto err;
+        }
+        if (fd >= 0) {
+            sceIoClose(fd);
+        }
+        *outSize = parsedSize;
+        *outBuf = (s32) buf;
+        return 0;
+    }
+err:
+    if (fd >= 0) {
+        sceIoClose(fd);
+    }
+    if (buf != NULL) {
+        sce_paf_private_free(buf);
+    }
+    *outSize = 0;
+    *outBuf = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000968C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000097A4(const char *path, u32 offset, u32 size, void **out)
