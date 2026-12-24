@@ -269,7 +269,7 @@ void func_0002149C(s32 arg0, s32 arg1) {
 }
 
 void func_000214B8(s32 arg0, s32 arg1, s32 arg2) {
-    func_00020534(arg0 - 0x38, arg1, arg2);
+    func_00020534((VideoCoreBuf *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_000214D4(s32 arg0, s32 arg1, s32 arg2) {

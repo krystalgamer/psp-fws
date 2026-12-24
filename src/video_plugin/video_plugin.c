@@ -9577,9 +9577,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00021D90);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 271)
-s32 func_0002258C(s32 arg0) {
-    ((VideoCoreFlag *)arg0)->unk858 = 1;
-    func_0002E758((VideoStateObj *)(arg0 + (0x7BC + LAYOUT_250_P592)), 1U);
+s32 func_0002258C(VideoCoreFlag *arg0) {
+    arg0->unk858 = 1;
+    func_0002E758((VideoStateObj *)((u8 *)arg0 + (0x7BC + LAYOUT_250_P592)), 1U);
     return 0;
 }
 #endif
@@ -9767,13 +9767,13 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00020534);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00020534(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_00020534(VideoCoreBuf *arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 1;
     if ((u32) arg2 < 0x41U) {
-        ((VideoCoreBuf *)arg0)->unk808 = arg2;
-        sce_paf_private_memcpy(arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
+        arg0->unk808 = arg2;
+        sce_paf_private_memcpy((u8 *)arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
         var_a4 = 0;
     }
     return var_a4;
@@ -9789,8 +9789,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000205CC);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 260
-u8 func_000205CC(void *arg0) {
-    return ((VideoCoreEngine *)arg0)->unk7D0;
+u8 func_000205CC(VideoCoreEngine *arg0) {
+    return arg0->unk7D0;
 }
 #endif
 
