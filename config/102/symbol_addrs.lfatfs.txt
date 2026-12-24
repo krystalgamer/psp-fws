@@ -265,3 +265,4 @@ UFatMount = 0x0000286C; // type:func
 UFatUmount = 0x00002998; // type:func
 UFatDclose = 0x000023D4; // type:func
 UFatDevctl = 0x00002A84; // type:func
+WriteLogicalPageWithCache = 0x0000B698; // type:func
