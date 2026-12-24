@@ -693,58 +693,57 @@ struct Obj_3893C {
     void Method_38BE8(Arg_38BE8 *arg);
 };
 extern "C" s32 D_000459E8[];
-extern "C" void func_00038CFC(struct Obj_38CFC *, struct Arg_38CFC *);
-void Obj_3893C::Method_3878C() {
-    State_3893C *st = this->f88;
-    if (st == 0) st = &this->defState;
+void Class_00043250_Sub::Method_3878C() {
+    State_3893C *st = (State_3893C *) this->m88;
+    if (st == 0) st = (State_3893C *) &this->pad8C[4];
     s32 id = st->f18;
-    this->f4C->v5C();
-    s32 n = this->f4C->v48(id);
-    s32 i = this->fE0;
+    ((Dev_3893C *) this->m4C)->v5C();
+    s32 n = ((Dev_3893C *) this->m4C)->v48(id);
+    s32 i = this->mE0;
     if (i < n) do {
         Ent_3893C *ent;
         u32 lim = st->f1C + (st->f24 * 0xBBB) / 2 - 1;
-        if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+        if (__builtin_expect(((Dev_3893C *) this->m4C)->v54(id, i, (void **)&ent) == 0, 0)) {
             if (__builtin_expect(ent->f10 >= lim, 0)) {
-                this->fE0 = i;
+                this->mE0 = i;
                 break;
             }
             if (ent->f0 == 5) {
-                this->fDC++;
+                this->mDC++;
                 if (this->f50 != NULL) {
-                    this->f50->v14(this->fDC);
+                    ((Sink_38A9C *) this->f50)->v14(this->mDC);
                 }
                 this->Method_38BE8((Arg_38BE8 *)ent);
             } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
-                func_00038CFC((Obj_38CFC *)this, (Arg_38CFC *)ent);
+                this->Method_38CFC((Arg_38CFC *)ent);
             }
         }
         i++;
     } while (i < n);
     if (i == n) {
-        this->fE0 = 0x7FFFFFFF;
+        this->mE0 = 0x7FFFFFFF;
     }
-    this->f4C->v60();
+    ((Dev_3893C *) this->m4C)->v60();
 }
 
-void Obj_3893C::Method_3893C() {
-    State_3893C *st = this->f88;
-    if (st == 0) st = &this->defState;
+void Class_00043250_Sub::Method_3893C() {
+    State_3893C *st = (State_3893C *) this->m88;
+    if (st == 0) st = (State_3893C *) &this->pad8C[4];
     s32 id = st->f18;
-    this->f4C->v5C();
+    ((Dev_3893C *) this->m4C)->v5C();
     s32 i = 0;
-    s32 n = this->f4C->v48(id);
+    s32 n = ((Dev_3893C *) this->m4C)->v48(id);
     while (i < n) {
         Ent_3893C *ent;
         u32 lim = st->f1C + (st->f24 * 0xBBB) / 2;
-        if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+        if (__builtin_expect(((Dev_3893C *) this->m4C)->v54(id, i, (void **)&ent) == 0, 0)) {
             if (ent->f10 >= st->f1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
-                        func_00038CFC((Obj_38CFC *)this, (Arg_38CFC *)ent);
+                        this->Method_38CFC((Arg_38CFC *)ent);
                     }
                 } else {
-                    this->fE0 = i;
+                    this->mE0 = i;
                     break;
                 }
             }
@@ -752,51 +751,51 @@ void Obj_3893C::Method_3893C() {
         i++;
     }
     if (i == n) {
-        this->fE0 = 0x7FFFFFFF;
+        this->mE0 = 0x7FFFFFFF;
     }
-    this->f4C->v60();
+    ((Dev_3893C *) this->m4C)->v60();
 }
 
-void Obj_3893C::Method_38A9C() {
-    State_3893C *st = this->f88;
-    if (st == 0) st = &this->defState;
-    this->f4C->v5C();
-    s32 n = this->f4C->v38();
+void Class_00043250_Sub::Method_38A9C() {
+    State_3893C *st = (State_3893C *) this->m88;
+    if (st == 0) st = (State_3893C *) &this->pad8C[4];
+    ((Dev_3893C *) this->m4C)->v5C();
+    s32 n = ((Dev_3893C *) this->m4C)->v38();
     for (; __builtin_expect(n != 0, 1); n--) {
         s32 a;
         u32 b;
-        if (__builtin_expect(this->f4C->v34(n, &a, &b) == 0, 0)) {
+        if (__builtin_expect(((Dev_3893C *) this->m4C)->v34(n, &a, &b) == 0, 0)) {
             if (a == st->f18 && st->f1C >= b) {
-                if (this->fDC != n) {
+                if (this->mDC != n) {
                     void *info;
-                    this->fDC = n;
-                    this->f4C->v40(this->fDC, &info);
+                    this->mDC = n;
+                    ((Dev_3893C *) this->m4C)->v40(this->mDC, &info);
                     if (this->f50 != 0) {
-                        this->f50->v14(this->fDC);
+                        ((Sink_38A9C *) this->f50)->v14(this->mDC);
                     }
                     this->Method_38BE8((Arg_38BE8 *)info);
                 }
-                this->f4C->v60();
+                ((Dev_3893C *) this->m4C)->v60();
                 return;
             }
         }
     }
-    this->fDC = 1;
-    this->f4C->v60();
+    this->mDC = 1;
+    ((Dev_3893C *) this->m4C)->v60();
 }
 
-void Obj_3893C::Method_38BE8(Arg_38BE8 *arg) {
-    Cb_38BE8 *cb = &this->f54[0];
+void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
+    Cb_38BE8 *cb = &((Cb_38BE8 *) this->f54)[0];
     if (cb->fn == 0) return;
     Out_38BE8 out;
     out.f0 = arg->f18;
-    this->f4C->v28(arg->f8, arg->f10, &out.f4);
+    ((Dev_3893C *) this->m4C)->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
-    out.f20 = this->fDC;
-    out.f24 = (this->st60 == 2);
-    switch (this->st60) {
-        case 0: out.f28 = D_000459E8[func_000378D4((Class_00043250_Sub *) this)]; break;
+    out.f20 = this->mDC;
+    out.f24 = (this->m60 == 2);
+    switch (this->m60) {
+        case 0: out.f28 = D_000459E8[func_000378D4(this)]; break;
         case 1: out.f28 = 1; break;
         case 2:
         case 3: out.f28 = 0; break;
@@ -861,14 +860,14 @@ struct Out_38CFC {
 extern "C" s32 func_000378D4(Class_00043250_Sub *);
 extern "C" s32 D_000459E8[];
 
-void Obj_38CFC::Method_38CFC(Arg_38CFC *arg) {
-    Cb_38CFC *cb = &this->f54[2];
+void Class_00043250_Sub::Method_38CFC(Arg_38CFC *arg) {
+    Cb_38CFC *cb = &((Cb_38CFC *) this->f54)[2];
     if (cb->fn == 0) {
         return;
     }
     Out_38CFC out;
     out.f0 = arg->f18;
-    this->f4C->v28(arg->f8, arg->f10, &out.f4);
+    ((Dev_38CFC *) this->m4C)->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
     if (arg->f4 < 0x18) {
         out.name[arg->f4] = 0;
@@ -876,10 +875,10 @@ void Obj_38CFC::Method_38CFC(Arg_38CFC *arg) {
     s32 f14 = arg->f14;
     out.f20 = ((u8 *)&arg->f14)[1];
     out.f24 = f14 & 0xFF;
-    out.f28 = (this->st60 == 2);
-    switch (this->st60) {
+    out.f28 = (this->m60 == 2);
+    switch (this->m60) {
         case 0:
-            out.f2C = D_000459E8[func_000378D4((Class_00043250_Sub *) this)];
+            out.f2C = D_000459E8[func_000378D4(this)];
             break;
         case 1:
             out.f2C = 1;

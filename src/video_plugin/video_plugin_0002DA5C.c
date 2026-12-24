@@ -1167,37 +1167,39 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F7A4);
 #endif
 
 #if FW_VERSION == 100
-struct Rc446E8 {
-    void (**vt)(Rc446E8 *);
-    s32 cnt;
-};
-
 static inline void release_rc446E8(Rc446E8 *r) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
 }
 
-static inline void destroy_prim446E8(u8 *self, s32 off) {
-    void **b = (void **)(self + off);
-    Rc446E8 *r = *(Rc446E8 **)(self + off + 0x64);
+static inline void destroy_prim446E8(Class_000446E8 *o, s32 idx) {
+    void **b = &o->prims[idx].vptr;
+    Rc446E8 *r = o->prims[idx].rc;
+    *b = (char *)&PRX_ZERO + 8;
+    release_rc446E8(r);
+    *b = &D_00044818;
+}
+
+static inline void destroy_prim446E8_30(Class_000446E8 *o) {
+    void **b = &o->prim30.vptr;
+    Rc446E8 *r = o->prim30.rc;
     *b = (char *)&PRX_ZERO + 8;
     release_rc446E8(r);
     *b = &D_00044818;
 }
 
 Class_000446E8::~Class_000446E8() {
-    u8 *self = (u8 *)this;
-    release_rc446E8(*(Rc446E8 **)(self + 0x424));
-    release_rc446E8(*(Rc446E8 **)(self + 0x420));
-    destroy_prim446E8(self, 0x340);
-    destroy_prim446E8(self, 0x280);
-    destroy_prim446E8(self, 0x1C0);
-    destroy_prim446E8(self, 0x100);
-    release_rc446E8(*(Rc446E8 **)(self + 0xF0));
-    destroy_prim446E8(self, 0x30);
-    *(void **)self = &D_00044780;
-    *(void **)(self + 8) = &D_00044830;
+    release_rc446E8(this->rc424);
+    release_rc446E8(this->rc420);
+    destroy_prim446E8(this, 3);
+    destroy_prim446E8(this, 2);
+    destroy_prim446E8(this, 1);
+    destroy_prim446E8(this, 0);
+    release_rc446E8(this->rcF0);
+    destroy_prim446E8_30(this);
+    *(void **)this = &D_00044780;
+    this->vptr08 = &D_00044830;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D2Ev);
