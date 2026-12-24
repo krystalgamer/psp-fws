@@ -70,7 +70,11 @@ u32 func_0000258C(void);
 int func_000025C0(const void *s1, const void *s2, int n);
 u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2);
 void *func_00002634(void *s, int c, int n);
+#if FW_VERSION < 201
+s32 func_00002660(UpdMt *, u32);
+#else
 s32 func_00002660(s32, s32);
+#endif
 s32 func_00002700(const char *s1, const char *s2);
 char *func_00002858(const char *s, int c);
 int func_000028A0(const char *s);

@@ -948,8 +948,7 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
 extern u8 D_00007300[];
 extern u8 D_00007B00[];
 
-s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode) {
-    u8 *dst = (u8 *)buf;
+s32 func_00002FCC(SceUmdLbnParam *param, u8 *dst, s32 mode) {
     if (param == NULL || dst == NULL || mode >= 8) {
         return 0x80010016;
     }
@@ -2002,8 +2001,7 @@ s32 func_00004DDC(void) {
     }
 }
 
-s32 func_00004EE8(SceUmdDrive *umd, void *bufArg, void *buf2) {
-    u8 *buf = (u8 *)bufArg;
+s32 func_00004EE8(SceUmdDrive *umd, u8 *buf, void *buf2) {
     struct {
         u8 unk0;
         u8 unk1;

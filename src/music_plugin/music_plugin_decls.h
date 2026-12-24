@@ -624,7 +624,7 @@ public:
     u8 unk4;
     u8 pad5[0x3];
     s32 unk8;
-    s32 unkC;
+    u8 *unkC;
     s32 unk10;
     s32 unk14;
     Class_0005E718();

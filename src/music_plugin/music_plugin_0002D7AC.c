@@ -3539,7 +3539,7 @@ s32 Class_0005E718::Alloc(s32 size) {
     s32 r;
     Free();
     p = sce_paf_private_memalign(0x40, size);
-    unkC = (s32)p;
+    unkC = (u8 *)p;
     r = 0x8007000E;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_memset(p, 0, size);
@@ -3550,7 +3550,7 @@ s32 Class_0005E718::Alloc(s32 size) {
 }
 
 s32 Class_0005E718::Free() {
-    s32 p = unkC;
+    u8 *p = unkC;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_free((void *)p);
         unkC = 0;

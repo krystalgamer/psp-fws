@@ -319,7 +319,7 @@ s32 func_000076B4(const char *s1, const char *s2, s32 n) {
 
 #if FW_VERSION < 201
 char *func_0000774C(char *dst, const char *src, s32 n) {
-    u8 *d = (u8 *)dst;
+    char *d = dst;
     s32 i;
     u8 c;
 
