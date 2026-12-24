@@ -268,9 +268,28 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct Rc48360 {
+    void (**vt)(Rc48360 *);
+    s32 cnt;
+};
+struct Prim48360 {
+    void *vptr;
+    u8 pad04[0x60];
+    Rc48360 *rc;
+    u8 pad68[0x58];
+};
 /* vtable _ZTV14Class_00048360 is data (vptr = label - 8 + 8) */
 class Class_00048360 {
 public:
+    u32 pad04;
+    void *vptr08;
+    u8 pad0C[0x34];
+    Prim48360 prims[6];
+    u8 pad4C0[0xC];
+    Rc48360 *rc4CC;
+    Rc48360 *rc4D0;
+    u32 pad4D4;
+    Rc48360 *rc4D8;
     virtual ~Class_00048360();
 };
 #endif
@@ -297,7 +316,17 @@ public:
 class Class_00049058 {
 public:
     virtual ~Class_00049058();
+#if FW_VERSION == 100
+    u8 pad04[0x90];
+    s32 unk94;
+    s32 pad98;
+    MsvPoolQueue q0;
+    u8 padC0[0x1A0 - sizeof(MsvPoolQueue)];
+    MsvPoolQueue q1;
+#endif
 };
+#else
+class Class_00049058;
 #endif
 #endif
 
@@ -2551,6 +2580,9 @@ typedef struct MsvPlayerCtrl {
     u8 pad454[0x28 - LAYOUT_103_P8];
     void (*cb47C)(void);
     u8 unk480;
+#if FW_VERSION == 100 && defined(__cplusplus)
+    void Method_3798();
+#endif
 } MsvPlayerCtrl;
 
 typedef struct MsvDimPair {
@@ -2563,17 +2595,29 @@ typedef struct MsvAvFilter {
     u8 base[PAF_BASE_SIZE];
     u8 pad00[0x10];
     void **sink;
-    u8 pad14[0x3C];
+    void *f4C;
+    void *f50;
+    void *f54;
+    u8 pad58[8];
+    volatile s32 st60;
+    u8 pad64[0x24];
     MsvDimPair *dimPtr;
     u8 pad54[8];
     s32 width;
     s32 height;
-    u8 pad64[0x40];
-    s32 unkA4;
-    u8 padA8[0xC];
+    u8 pad64b[0x40];
+    volatile s32 unkA4;
+    s32 fE0;
+    u8 padE4[8];
     s32 unkB4;
     u8 padB8[0xC];
     s32 unkC4;
+#if FW_VERSION == 100 && defined(__cplusplus)
+    void Method_20E74();
+    void Method_21024();
+    void Method_21184();
+    void Method_212D0(struct Arg_212D0 *arg);
+#endif
 } MsvAvFilter;
 
 typedef struct MsvWorkerA {
@@ -2790,7 +2834,8 @@ struct Unk_D_000663E8 {
 
 #ifdef __cplusplus
 struct MsvPageCtl {
-    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual ~MsvPageCtl();
+    virtual void v8();
     virtual void vC(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20();
     virtual s32 v24(); virtual void v28();
@@ -2804,10 +2849,32 @@ struct MsvPageCtl {
     u8 pad19[7];
     s32 f20;
     s32 f24;
-    void *list28;
+    paf::PhXmList *list28;
     s32 unk2C;
     s32 w30;
     u8 b34;
+    u8 b35;
+    u8 pad36[0x1A];
+    MsvPageCtl *f50;
+    void *f54;
+    u8 b58;
+    u8 b59;
+    u8 b5A;
+    u8 pad5B;
+    u16 buf5C[0x80];
+    s32 s15C;
+    s32 s160;
+    s32 s164;
+    s32 s168;
+    s32 s16C;
+    s32 s170;
+    u8 pad174[0x10];
+    s32 s184;
+    s32 s188;
+    s32 s18C;
+    s32 s190;
+    s32 pad194;
+    s32 f198;
 };
 #endif
 
@@ -5905,7 +5972,11 @@ extern u8 D_0004959C[];
 #endif
 extern s32 D_000495C8;
 extern s32 D_0004965C;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern MsvPageCtl *D_000496A4;
+#else
 extern s32 D_000496A4;
+#endif
 extern u8 D_000497EC[];
 extern s32 D_00049EEC;
 extern s32 D_00049F20;
@@ -6006,10 +6077,18 @@ extern s32 D_00065D48;
 extern s32 D_00065D4C;
 extern s32 D_00065DDC;
 extern s32 D_00065DE0;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern MsvPageCtl *D_00065DE4;
+#else
 extern s32 D_00065DE4;
+#endif
 #ifdef __cplusplus
 extern MsvPageCtl *D_00065DEC;
+#if FW_VERSION == 100
+extern MsvPageCtl *D_00065DF0;
+#else
 extern s32 D_00065DF0;
+#endif
 extern MsvPageCtl *D_00065DF4;
 extern MsvPageCtl *D_00065DF8;
 extern MsvPageCtl *D_00065DFC;
@@ -6029,7 +6108,11 @@ extern s32 D_00065E0C;
 extern s32 D_00065E18;
 extern struct D_00065E24_s D_00065E24;
 extern M2C_UNK D_00065EB0;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern MsvPageCtl *D_00065FB0;
+#else
 extern s32 D_00065FB0;
+#endif
 extern s32 D_00065FB4;
 #ifdef __cplusplus
 extern MsvPageCtl *D_00065FB8;
@@ -6062,6 +6145,18 @@ struct MsvTimeJumpPage : public W_1AC04 {
     u8 pad28[0x54];
     VideoStateObj *sub7C;
 };
+
+struct Page1BF00 : public W_1AC04 {
+    u8 pad19[7];
+    void (*cb20)(void);
+    bool b24;
+    u8 pad25[3];
+    void (*cb28)(void);
+    s32 unk2C;
+    bool b30;
+    void Close();
+    void ClosePage();
+};
 #endif
 
 #if FW_VERSION == 100 && defined(__cplusplus)
@@ -6069,7 +6164,11 @@ extern MsvTimeJumpPage *D_0007E584;
 #else
 extern s32 D_0007E584;
 #endif
+#ifdef __cplusplus
+extern Page1BF00 *D_0007E590;
+#else
 extern struct Unk_D_0007E590 *D_0007E590;
+#endif
 extern s32 D_0007E594;
 extern s32 D_0007E598;
 extern s32 D_0007EAA8;
@@ -6322,7 +6421,11 @@ s32 func_00005730(s32 arg0, s32 arg1);
 void func_00005758(struct Unk_func_00005758_0 *arg0);
 void func_00005778(struct Unk_func_00005778_0 *arg0);
 void func_00005794(s32 a);
+#if FW_VERSION == 100
+s32 func_00005800(MsvPageCtl *arg0);
+#else
 s32 func_00005800(s32 arg0);
+#endif
 M2C_UNK func_00005918(M2C_UNK, M2C_UNK);
 void func_00005954(void);
 s32 func_00005974(s32 arg0);
@@ -6330,7 +6433,11 @@ void func_00005A24(s32 *a, s32 b);
 void func_00005C28(void);
 s32 func_00005DA8(struct Unk_func_00005DA8_0 *arg0);
 void func_00005E1C(s32 *a, s32 b);
-void func_00005E30(struct Page5E30 *obj);
+#if FW_VERSION == 100
+void func_00005E30(MsvPageCtl *obj);
+#else
+void func_00005E30(s32);
+#endif
 void func_00005E9C(s32 **arg0);
 void func_0000604C(void);
 void func_000063B0(s32 *a, s32 b);
@@ -6396,9 +6503,17 @@ s32 func_00009AB0(void);
 s32 func_00009AB8(void);
 s32 func_00009AC0(void);
 s32 func_00009AC8(void);
-void func_00009C08(struct Obj9C08 *obj);
+#if FW_VERSION == 100
+void func_00009C08(MsvPageCtl *obj);
+#else
+void func_00009C08(s32);
+#endif
 void func_00009E70(s32 arg0, s32 arg1, s32 arg2);
-M2C_UNK func_0000A2E4(struct ObjA2E4 *obj, s32, struct EvA2E4 *ev, M2C_UNK);
+#if FW_VERSION == 100
+M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32, struct EvA2E4 *ev, M2C_UNK);
+#else
+M2C_UNK func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
+#endif
 void func_0000A7B4(s32, s32, s32, s32);
 void func_0000A820(s32 arg0);
 void func_0000A9AC(struct Unk_D_000663E8 *arg0, s32 arg1, s32 arg2);
@@ -6426,12 +6541,21 @@ s32 func_0000B728(struct Unk_D_000663E8 *arg0);
 void func_0000B890(void);
 void func_0000BB58(void);
 void func_0000BBA0(void);
-M2C_UNK func_0000BC20(f32, struct PageBC20 *obj);
-void func_0000C06C(struct S_C06C *obj, s32, struct Ev_C06C *ev, M2C_UNK);
+#if FW_VERSION == 100
+M2C_UNK func_0000BC20(f32, MsvPageCtl *obj);
+void func_0000C06C(MsvPageCtl *obj, s32, struct Ev_C06C *ev, M2C_UNK);
+#else
+M2C_UNK func_0000BC20(f32, s32);
+void func_0000C06C(s32, s32, M2C_UNK, M2C_UNK);
+#endif
 void func_0000C94C(void);
 void func_0000C994(void);
 void func_0000C9D8(s32 **arg0);
-s32 func_0000C9E8(struct ObjC9E8 *obj, s32);
+#if FW_VERSION == 100
+s32 func_0000C9E8(MsvPageCtl *obj, s32);
+#else
+s32 func_0000C9E8(s32, s32);
+#endif
 s32 func_0000D194(s32 arg0);
 void func_0000D2A4(void);
 void func_0000D344(struct Unk_D_000663E8 *arg0, s32 arg1);
@@ -7682,11 +7806,20 @@ s32 func_00028498(MsvPafWorker *arg0, s32 arg1);
 s32 func_0002852C(MsvWorker36C *arg0);
 void func_00028538(s32 a, s32 b, s32 c);
 void func_00028678(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_00028784(Class_00049058 *arg0);
+s32 func_000287A4(Class_00049058 *arg0, s32 arg1, s32 arg2);
+#else
 s32 func_00028784(VideoStateObj *arg0);
 s32 func_000287A4(VideoStateObj *arg0, s32 arg1, s32 arg2);
+#endif
 void func_000287C4(void *arg0, s32 arg1, s32 arg2);
 s32 func_00028890(s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_00028B6C(Class_00049058 *arg0);
+#else
 s32 func_00028B6C(MsvPoolPair *arg0);
+#endif
 s32 func_00028C18(VideoStateObj *arg0);
 s32 func_00028C3C(VideoStateObj *arg0);
 s32 func_00028D04(void);
