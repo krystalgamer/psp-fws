@@ -349,7 +349,13 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011730);
 #if FW_VERSION == 100
 void func_0000025C(paf::View *view)
 {
-    SceUtilityOskParams *param = (SceUtilityOskParams *) (int) OskViewGetArg(view, "common_dialog_param");
+    SceUtilityOskParams *param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = (SceUtilityOskParams *) (int) arg;
+        Str_000053AC &s = *(Str_000053AC *) arg.str;
+        s.~Str_000053AC();
+    }
 
     D_0000F16C = 0;
     D_0000F0B0 = 0;
@@ -358,7 +364,13 @@ void func_0000025C(paf::View *view)
         D_0000F164 = 1;
         D_0000F168 = param;
     } else {
-        SceUtilityOskParams *osk = (SceUtilityOskParams *) (int) OskViewGetArg(view, "osk_param");
+        SceUtilityOskParams *osk;
+        {
+            paf::View::Argument arg = view->GetArg("osk_param");
+            osk = (SceUtilityOskParams *) (int) arg;
+            Str_000053AC &s = *(Str_000053AC *) arg.str;
+            s.~Str_000053AC();
+        }
         D_0000F168 = osk;
         D_0000F164 = 0;
         func_000048D8();

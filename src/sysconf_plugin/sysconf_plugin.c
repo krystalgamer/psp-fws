@@ -1097,7 +1097,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000400);
 #if FW_VERSION == 100
 void func_000004C0(paf::View *view)
 {
-    int init = SysconfViewGetArg(view, D_000108E4);
+    int init;
+    {
+        paf::View::Argument arg = view->GetArg(D_000108E4);
+        init = arg;
+        Str_0000077C &s = *(Str_0000077C *) arg.str;
+        s.~Str_0000077C();
+    }
 
     switch (init) {
     case 1:

@@ -64,7 +64,6 @@ func_00003FDC = 0x00003FDC; // type:func
 func_00003FF8 = 0x00003FF8; // type:func
 func_00004040 = 0x00004040; // type:func
 func_000041B8 = 0x000041B8; // type:func
-func_00004220 = 0x00004220; // type:func
 func_00004318 = 0x00004318; // type:func
 func_00004418 = 0x00004418; // type:func
 func_00004498 = 0x00004498; // type:func

@@ -453,7 +453,12 @@ void func_0000037C(paf::View *view) {
             hooks->unk20(view);
         }
     }
-    D_00020A04 = (SuDlgParam *) SaViewGetArg((paf::View *) D_000209FC, "common_dialog_param");
+    {
+        paf::View::Argument arg = ((paf::View *) D_000209FC)->GetArg("common_dialog_param");
+        D_00020A04 = (SuDlgParam *) (int) arg;
+        Str_0000053C &s = *(Str_0000053C *) arg.str;
+        s.~Str_0000053C();
+    }
     if (D_00020A04 != 0 && D_00020A04->mode < 0) {
         D_00020A04->result = 0x80110300;
         D_00020A01 = 1;
@@ -2550,7 +2555,13 @@ extern "C" void func_00002540(paf::View *view) {
             hooks->unk20(view);
         }
     }
-    SuDlgParam *param = (SuDlgParam *) (s32) SaViewGetArg((paf::View *) D_00020A1C, D_0001F708);
+    SuDlgParam *param;
+    {
+        paf::View::Argument arg = ((paf::View *) D_00020A1C)->GetArg(D_0001F708);
+        param = (SuDlgParam *) (s32) arg;
+        Str_0000053C &s = *(Str_0000053C *) arg.str;
+        s.~Str_0000053C();
+    }
     if (param != 0 && param->mode >= 8) {
         param->result = 0x80110300;
     } else {

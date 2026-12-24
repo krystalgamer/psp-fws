@@ -5394,7 +5394,7 @@ void func_0000ED4C(s32 r, PhDelReq *q) {
         paf::PhXmList *l = q->list;
         q->list->DeleteItem(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, 0.0f);
     } else {
-        q->list->UpdateItemsOf();
+        q->list->UpdateItems();
     }
     delete q;
     s32 p = func_00012D5C();
@@ -5436,8 +5436,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EED4);
 #endif
 
 #if FW_VERSION == 103
-void func_0000E208(void) {
-    paf::PhXmList::UpdateItems();
+void func_0000E208(paf::PhXmList *list) {
+    list->UpdateItems();
 }
 #endif
 
@@ -7468,8 +7468,8 @@ void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list) {
     }
 }
 
-void func_0000E208(void) {
-    paf::PhXmList::UpdateItems();
+void func_0000E208(paf::PhXmList *list) {
+    list->UpdateItems();
 }
 
 void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items) {
@@ -7548,7 +7548,7 @@ void func_0000E904(struct PhListOwner2 *o, bool anim) {
             }
             list->SelectOut(200.0f);
             if (anim) {
-                list->UpdateItemsOf();
+                list->UpdateItems();
             }
             m->Done(1);
         }

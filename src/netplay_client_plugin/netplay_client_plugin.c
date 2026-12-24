@@ -372,7 +372,13 @@ void func_0000025C(paf::View *view) {
 
 #if FW_VERSION < 260
 void func_000002C0(paf::View *view) {
-    s32 param = NcpViewGetArg(view, "common_dialog_param");
+    s32 param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_00000480 &s = *(Str_00000480 *) arg.str;
+        s.~Str_00000480();
+    }
 
     D_0000E8FC = param;
     if (param == 0) {

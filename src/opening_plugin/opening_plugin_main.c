@@ -664,7 +664,13 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A90);
 #if FW_VERSION == 100
 void func_00000AE0(void) {
     const char *name = D_000017DC->unk10;
-    int type = OpViewGetArg(D_000017DC, "type");
+    int type;
+    {
+        paf::View::Argument arg = D_000017DC->GetArg("type");
+        type = arg;
+        VStr &s = *(VStr *) arg.str;
+        s.~VStr();
+    }
 
     if (name[0] == '_' && sce_paf_private_strcmp(name, "__main__") == 0 && type == 0) {
         paf::PhScene *scene;

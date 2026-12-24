@@ -1197,27 +1197,15 @@ template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_ctor_base(void *a0, s32 a1, s32 a2) __asm__("_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE");
-void Class_00063FA0::Method_202D8(s32 a1, s32 a2) {
+Class_00063FA0::Class_00063FA0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear) {
     s32 tmp;
-    func_ctor_base(this, a1, a2);
-    *(s32 **)this = &D_00063FA0;
     func_0001AA28((VecHeader *)&this->unk330, &tmp);
     *(s32 *)((char *)this + 0x340) = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000202D8);
-#endif
 
-#if FW_VERSION == 100
-void Class_00063FA0::Method_2031C(s32 a1, s32 a2) {
-    s32 tmp;
-    func_ctor_base(this, a1, a2);
-    *(s32 **)this = &D_00063FA0;
-    func_0001AA28((VecHeader *)&this->unk330, &tmp);
-    *(s32 *)((char *)this + 0x340) = 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002031C);
 #endif
 

@@ -3189,113 +3189,34 @@ s32 func_0003E6D4(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void ctor_43FD0_a(...) __asm__("_ZN14Class_00043FD0C2Eii");
-extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[], D_00045218[];
-extern "C" void func_0003E6DC(char *p) {
-    ctor_43FD0_a(p, D_000451CC, D_000451C0);
-    *(char **) p = D_00045218;
-    func_0002C6B0(p + 0x3C, D_000451D8);
-    func_0002C6B0(p + 0x44, D_000451E4);
-    char *q = p + 0x4C;
-    new ((void *)q) Class_00045238(D_000451F4);
-    func_0002C688(p + 0x5C, D_00045204);
-    *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    new ((void *) (p + 0x64)) Class_000440B8();
-    *(u8 *) (p + 0x74) = 0;
-    *(u8 *) (p + 0x75) = 0;
-    *(s32 *) (p + 0x70) = 0;
-    func_0003F130((VideoStateObj *)(q), 1);
-    *(s32 *) (p + 0x54) = 0;
-    *(s32 *) (p + 0x58) = 0;
+extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[];
+extern "C" s32 sceMpegRingbufferDestruct(...);
+
+Class_00045218::Class_00045218()
+    : Class_00043FD0((M2C_UNK) D_000451CC, (M2C_UNK) D_000451C0),
+      m3C(D_000451D8),
+      m44(D_000451E4),
+      m4C(D_000451F4),
+      m5C(D_00045204) {
+    m74 = 0;
+    m75 = 0;
+    m70 = 0;
+    func_0003F130((VideoStateObj *)&m4C, 1);
+    m54 = 0;
+    m58 = 0;
 }
-extern "C" void func_0003E79C(char *p) {
-    ctor_43FD0_a(p, D_000451CC, D_000451C0);
-    *(char **) p = D_00045218;
-    func_0002C6B0(p + 0x3C, D_000451D8);
-    func_0002C6B0(p + 0x44, D_000451E4);
-    char *q = p + 0x4C;
-    new ((void *)q) Class_00045238(D_000451F4);
-    func_0002C688(p + 0x5C, D_00045204);
-    *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    new ((void *) (p + 0x64)) Class_000440B8();
-    *(u8 *) (p + 0x74) = 0;
-    *(u8 *) (p + 0x75) = 0;
-    *(s32 *) (p + 0x70) = 0;
-    func_0003F130((VideoStateObj *)(q), 1);
-    *(s32 *) (p + 0x54) = 0;
-    *(s32 *) (p + 0x58) = 0;
+
+Class_00045218::~Class_00045218() {
+    sceMpegRingbufferDestruct(m54);
+    if (m54 != 0) {
+        operator delete(m54);
+    }
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
-#endif
-#if FW_VERSION == 100
-extern "C" void d_44158_2_a(...) __asm__("_ZN14Class_00044158D2Ev");
-extern "C" void d_43FD0_a(...) __asm__("_ZN14Class_00043FD0D2Ev");
-extern "C" s32 sceMpegRingbufferDestruct(...);
-extern char D_00045218[];
-extern "C" void func_0003E85C(char *p) {
-    char *q = p + 0x5C;
-    *(char **) p = D_00045218;
-    sceMpegRingbufferDestruct(*(void **) (p + 0x54));
-    register void *r __asm__("$3") = *(void **) (p + 0x54); /* stand-in */
-    if (r != 0) operator delete(r);
-    *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x64))->Class_000440B8::~Class_000440B8();
-    d_44158_2_a(q);
-    ((Class_00045238 *)(p + 0x4C))->Class_00045238::~Class_00045238();
-    ((Class_00044158 *)(p + 0x44))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0x3C))->Class_00044158::~Class_00044158();
-    d_43FD0_a(p);
-}
-extern "C" void func_0003E8F4(char *p) {
-    char *q = p + 0x5C;
-    *(char **) p = D_00045218;
-    sceMpegRingbufferDestruct(*(void **) (p + 0x54));
-    register void *r __asm__("$3") = *(void **) (p + 0x54); /* stand-in */
-    if (r != 0) operator delete(r);
-    *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x64))->Class_000440B8::~Class_000440B8();
-    d_44158_2_a(q);
-    ((Class_00045238 *)(p + 0x4C))->Class_00045238::~Class_00045238();
-    ((Class_00044158 *)(p + 0x44))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0x3C))->Class_00044158::~Class_00044158();
-    d_43FD0_a(p);
-}
-#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E85C);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E8F4);
-#endif
-#if FW_VERSION == 100
-struct Obj3E98C {
-    void *vtbl;
-    u8 pad4[0x38];
-    u8 m3C[8];
-    u8 m44[8];
-    u8 m4C[8];
-    void *m54;
-    s32 m58;
-    void *m5C;
-    u8 m60[4];
-    u8 m64[0x10];
-};
-extern "C" void func_0003E98C(Obj3E98C *p) {
-    void *q = &p->m5C;
-    p->vtbl = D_00045218;
-    sceMpegRingbufferDestruct(p->m54);
-    if (p->m54 != 0) {
-        operator delete(p->m54);
-    }
-    p->m5C = &D_00043A98;
-    ((Class_000440B8 *)p->m64)->Class_000440B8::~Class_000440B8();
-    d_44158_2_a(q);
-    ((Class_00045238 *)p->m4C)->Class_00045238::~Class_00045238();
-    ((Class_00044158 *)p->m44)->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)p->m3C)->Class_00044158::~Class_00044158();
-    d_43FD0_a(p);
-    operator delete(p);
-}
-#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
 #endif
 

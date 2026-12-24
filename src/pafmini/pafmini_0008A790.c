@@ -1488,15 +1488,14 @@ struct SurfUnlock {
 extern "C" u8 *func_000AA6B8(u32);
 extern "C" void func_000AB080(void *, void *, void *, s32);
 int paf::Surface::Unlock() {
-    SurfUnlock *s = (SurfUnlock *) this;
     PafSemaLock lock(&D_0010FC44);
 
-    if (s->unk54 != 0) {
-        s->unk2C = 1;
-        s->unk54 = 0;
-        PafSemaLock lock2((s32 *) func_000AA6B8((u32) s->unk60));
-        if (s->unk60 != 0 && s->unk58 != 0) {
-            func_000AB080(s, s->unk60, s->unk58, s->unk40 * s->unk48);
+    if (locked != 0) {
+        dirty = 1;
+        locked = 0;
+        PafSemaLock lock2((s32 *) func_000AA6B8((u32) buf60));
+        if (buf60 != 0 && buf58 != 0) {
+            func_000AB080(this, buf60, buf58, pageSize * pageCount);
         }
     }
 }
@@ -1638,20 +1637,19 @@ struct SurfCopy {
     s32 unk48;
 };
 int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int srcPage) {
-    SurfCopy *self = (SurfCopy *) this;
-    if (srcPage < 0 || src.ptr == 0 || srcPage >= ((SurfCopy *) src.ptr)->unk48) {
+    if (srcPage < 0 || src.ptr == 0 || srcPage >= src.ptr->pageCount) {
         return 0x66;
     }
-    if (((SurfCopy *) src.ptr)->unk8 != self->unk8 ||
-        ((SurfCopy *) src.ptr)->unk18 != self->unk18 ||
-        ((SurfCopy *) src.ptr)->unk1C != self->unk1C) {
+    if (src.ptr->mode != mode ||
+        src.ptr->width != width ||
+        src.ptr->height != height) {
         return 0x67;
     }
     void *row = (void *) func_0008F7F0((Surf8F7F0 *)src.ptr, srcPage);
     if (row == 0) {
         return 0x64;
     }
-    return Copy(page, row, ((SurfCopy *) src.ptr)->unk20, ((SurfCopy *) src.ptr)->unk44);
+    return Copy(page, row, src.ptr->order, src.ptr->stride);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
@@ -2000,24 +1998,23 @@ struct Surf_AA6D0 {
     void *clut70;
 };
 extern "C" s32 func_000AAA94(s32 *);
-extern "C" s32 func_000AB700(s32 *);
+extern "C" s32 func_000AB700(void *);
 extern "C" void sceGuTexMode(s32, s32, s32, s32);
 extern "C" void sceGuTexOffset(float, float);
 extern "C" void sceGuTexScale(float, float);
 extern "C" void sceGuTexImage(s32, s32, s32, s32, const void *);
 
 s32 Surf_AA6D0::Method(float ox, float oy, float sx, float sy) {
-    Surf_AA6D0 *self = (Surf_AA6D0 *) this;
     u8 *buf;
-    if (self->buf60 != 0) {
-        buf = self->buf60;
-    } else if (self->buf58 != 0) {
-        buf = self->buf58;
+    if (this->buf60 != 0) {
+        buf = this->buf60;
+    } else if (this->buf58 != 0) {
+        buf = this->buf58;
     } else {
         return 0x64;
     }
-    buf += self->f40 * self->f4C;
-    switch (self->mode8) {
+    buf += this->f40 * this->f4C;
+    switch (this->mode8) {
     case 0:
     case 1:
     case 2:
@@ -2027,20 +2024,20 @@ s32 Surf_AA6D0::Method(float ox, float oy, float sx, float sy) {
     case 5:
     case 6:
     case 7:
-        if (self->clut70 == 0) {
+        if (this->clut70 == 0) {
             return 0x66;
         }
-        func_000AAA94((s32 *) self->clut70);
+        func_000AAA94((s32 *) this->clut70);
         break;
     default:
         return 0x65;
     }
-    s32 swizzled = (self->order20 == 2);
-    s32 guMode = func_000AB700((s32 *) self);
+    s32 swizzled = (this->order20 == 2);
+    s32 guMode = func_000AB700(this);
     sceGuTexMode(guMode, 0, 0, swizzled);
-    sceGuTexOffset(self->scaleX * ox, self->scaleY * oy);
-    sceGuTexScale(self->scaleX * sx, self->scaleY * sy);
-    sceGuTexImage(0, self->texW, self->texH, (self->f44 << 3) >> self->bppShift, buf);
+    sceGuTexOffset(this->scaleX * ox, this->scaleY * oy);
+    sceGuTexScale(this->scaleX * sx, this->scaleY * sy);
+    sceGuTexImage(0, this->texW, this->texH, (this->f44 << 3) >> this->bppShift, buf);
     return 0;
 }
 #else
@@ -2419,11 +2416,10 @@ struct AllocAB580 {
     FreeNodeAB580 head;
     s32 sema;
 
-    void Method(void *blk_, s32 sz_);
+    void Method(FreeNodeAB580 *blk, s32 sz_);
 };
 struct Surf_AB580 { void Method(void *blk_, s32 sz_); };
-void AllocAB580::Method(void *blk_, s32 sz_) {
-    FreeNodeAB580 *blk = (FreeNodeAB580 *) blk_;
+void AllocAB580::Method(FreeNodeAB580 *blk, s32 sz_) {
     u32 sz = (u32) sz_;
     PafSemaLock lk(&this->sema);
     if (sz != 0) {
@@ -2473,12 +2469,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB680);
 #endif
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
-    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+    return (s32) ((cxxp1 << bitsPerEntry) + 7) >> 3;
 }
 
-extern "C" s32 func_000AB700(s32 *arg0) {
+extern "C" s32 func_000AB700(void *arg0) {
     u32 i = *(u32 *)((u8 *)arg0 + 8);
     s32 r = -1;
     if (i < 8U) {

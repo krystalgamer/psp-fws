@@ -3492,18 +3492,17 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
 
 #if FW_VERSION == 282
 void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
-    struct Unk_scePaf_F609FA81_0 *arg0 = (struct Unk_scePaf_F609FA81_0 *) this;
     s32 arg1 = (s32) cxxp1;
     s32 arg2 = (s32) cxxp2;
     s32 arg3 = (s32) cxxp3;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk58;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
+        PageOpen(sp0, arg2, arg3);
     }
 }
 #endif
@@ -3557,16 +3556,15 @@ void paf::View::PageClose(char const* cxxp1) {
 
 #if FW_VERSION == 282
 void paf::View::PageClose(char const* cxxp1) {
-    struct Unk_scePaf_3481F595_0 *arg0 = (struct Unk_scePaf_3481F595_0 *) this;
     s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk58;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
+        PageClose(sp0);
     }
 }
 #endif
@@ -3632,16 +3630,15 @@ void paf::View::PageActivate(char const* cxxp1) {
 
 #if FW_VERSION == 282
 void paf::View::PageActivate(char const* cxxp1) {
-    struct Unk_scePaf_CAF05F1D_0 *arg0 = (struct Unk_scePaf_CAF05F1D_0 *) this;
     s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk58;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
+        PageActivate(sp0);
     }
 }
 #endif
@@ -3694,16 +3691,15 @@ void paf::View::PageInactivate(char const* cxxp1) {
 
 #if FW_VERSION == 282
 void paf::View::PageInactivate(char const* cxxp1) {
-    struct Unk_scePaf_5470B915_0 *arg0 = (struct Unk_scePaf_5470B915_0 *) this;
     s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk58;
+    temp_v0 = resource;
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageInactivate((void*) (sp0));
+        PageInactivate(sp0);
     }
 }
 #endif
@@ -5396,15 +5392,14 @@ void paf::View::PlaySound(char const* cxxp1) {
 
 #if FW_VERSION == 282
 void paf::View::PlaySound(char const* cxxp1) {
-    struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
     s32 temp_v0;
 
-    if (arg0->unk1C0 == 0) {
+    if (unk1B8 == 0) {
 
     } else {
         temp_v0 = GetSound(cxxp1);
         if (temp_v0 != 0) {
-            func_00009D9C(arg0, temp_v0);
+            func_00009D9C(this, temp_v0);
         }
     }
 }

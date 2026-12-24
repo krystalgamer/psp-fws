@@ -949,7 +949,12 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012030);
 void SysconfPageMgr::Init(paf::View *view)
 {
     PageManager::Init(view);
-    unk30 = SysconfViewGetArg(this->view, "action");
+    {
+        paf::View::Argument arg = this->view->GetArg("action");
+        unk30 = arg;
+        Str_0000077C &s = *(Str_0000077C *) arg.str;
+        s.~Str_0000077C();
+    }
 }
 
 void func_0000E680(SysconfPageMgr *mgr)

@@ -15,46 +15,19 @@ void func_00028744(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00027E74(arg0 - 0x38, arg1, arg2, (s32 *) arg3);
 }
 
-extern "C" void ctor_43FD0_a(...) __asm__("_ZN14Class_00043FD0C2Eii");
-
-extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[], D_00043B98[];
-extern "C" void func_00028760(char *p) {
-    ctor_43FD0_a(p, D_00043B48, D_00043B38);
-    char *vt = D_00043B98;
-    *(char **) (p + 0x38) = vt + 0x20;
-    *(char **) p = vt;
-    func_0002C6B0(p + 0x48, D_00043B58);
-    func_0002C688(p + 0x74, D_00043B68);
-    *(char **) (p + 0x74) = (char *) &D_00043A98;
-    new ((void *) (p + 0x7C)) Class_000440B8();
-    *(char **) (p + 0x60) = p + 0x5C;
-    *(char **) (p + 0x68) = p + 0x64;
-    *(u8 *) (p + 0x50) = 0;
-    *(s32 *) (p + 0x54) = 0;
-    *(s32 *) (p + 0x5C) = 0;
-    *(s32 *) (p + 0x64) = 0;
-    *(s32 *) (p + 0x6C) = 0;
-    *(s32 *) (p + 0x70) = 0;
-    *(s32 *) (p + 0x3C) = 0;
-}
-
-extern "C" void func_00028808(char *p) {
-    ctor_43FD0_a(p, D_00043B48, D_00043B38);
-    char *vt = D_00043B98;
-    *(char **) (p + 0x38) = vt + 0x20;
-    *(char **) p = vt;
-    func_0002C6B0(p + 0x48, D_00043B58);
-    func_0002C688(p + 0x74, D_00043B68);
-    *(char **) (p + 0x74) = (char *) &D_00043A98;
-    new ((void *) (p + 0x7C)) Class_000440B8();
-    *(char **) (p + 0x60) = p + 0x5C;
-    *(char **) (p + 0x68) = p + 0x64;
-    *(u8 *) (p + 0x50) = 0;
-    *(s32 *) (p + 0x54) = 0;
-    *(s32 *) (p + 0x5C) = 0;
-    *(s32 *) (p + 0x64) = 0;
-    *(s32 *) (p + 0x6C) = 0;
-    *(s32 *) (p + 0x70) = 0;
-    *(s32 *) (p + 0x3C) = 0;
+extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[];
+Class_00043B98::Class_00043B98()
+    : Class_00043FD0((M2C_UNK) D_00043B48, (M2C_UNK) D_00043B38),
+      m48(D_00043B58),
+      m74(D_00043B68) {
+    unk60 = &unk5C;
+    unk68 = &unk64;
+    unk50 = 0;
+    unk54 = 0;
+    unk5C = 0;
+    unk64 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk3C = 0;
 }
 #endif

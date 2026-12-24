@@ -939,9 +939,19 @@ public:
 
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
-    u8 pad3C[0xC];
+    s32 unk3C;
+    u8 pad40[8];
     Class_00044158 m48;
-    u8 pad50[0x74 - 0x50];
+    u8 unk50;
+    u8 pad51[3];
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 *unk60;
+    s32 unk64;
+    s32 *unk68;
+    s32 unk6C;
+    s32 unk70;
     Cx_00043A98 m74;
     u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
     Class_00043B98();
@@ -1081,6 +1091,24 @@ public:
     Class_00045238();
     virtual ~Class_00045238();
 };
+#if FW_VERSION == 100
+class Class_00045218 : public Class_00043FD0 {
+public:
+    s32 unk38;
+    Class_00044158 m3C;
+    Class_00044158 m44;
+    Class_00045238 m4C;
+    void *m54;
+    s32 m58;
+    Cx_00043A98 m5C;
+    u8 pad68[0x70 - 0x5C - sizeof(Cx_00043A98)];
+    s32 m70;
+    u8 m74;
+    u8 m75;
+    Class_00045218();
+    virtual ~Class_00045218();
+};
+#endif
 #endif
 
 #if defined(__cplusplus) && FW_VERSION == 100
@@ -1581,7 +1609,6 @@ public:
     Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear);
 #endif
     virtual ~Class_000449D8();
-    void Method_32A90();
 };
 #endif
 
@@ -2487,8 +2514,7 @@ public:
     u8 pad33C[0x4];
     Arr_00005A44 unk340;
     virtual ~Class_00040EB8();
-    void InitC2(s32 a1, s32 a2);
-    void InitC1(s32 a1, s32 a2);
+    Class_00040EB8(paf::PhWidget *parent, paf::PhAppear *appear);
 };
 #endif
 

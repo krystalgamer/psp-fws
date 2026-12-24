@@ -542,7 +542,12 @@ Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
 void Class_00012158::Init(paf::View *view)
 {
     PageManager::Init(view);
-    unk30 = GameViewGetArg(this->view, "action");
+    {
+        paf::View::Argument arg = this->view->GetArg("action");
+        unk30 = arg;
+        Str_00000EA0 &s = *(Str_00000EA0 *) arg.str;
+        s.~Str_00000EA0();
+    }
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", _ZN14Class_000121584InitEPN3paf4ViewE);
