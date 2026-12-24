@@ -78,15 +78,6 @@ INCLUDE_ASM("nonmatchings/paf_0EE100", func_000EE17C);
 INCLUDE_ASM("nonmatchings/paf_0EE100", func_000EE258);
 #endif
 
-#if FW_VERSION < 250
-#if FW_VERSION == 100
-extern "C" void hWD2_00092408(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_00092408(char *p);
-void func_00092408(char *p) {
-    *(void **)p = D_0019AE48;
-    hWD2_00092408(p);
-}
-#else
+#if FW_VERSION > 100 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0EE100", func_00092408);
-#endif
 #endif

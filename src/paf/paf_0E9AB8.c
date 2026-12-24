@@ -883,13 +883,6 @@ paf::PhModel::PhModel(paf::PhWidget *parent, paf::PhAppear *appear)
     flags = 0x100;
 }
 
-#if FW_VERSION == 100
-extern "C" void hWD2_0009013C(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_0009013C(char *p);
-void func_0009013C(char *p) {
-    *(void **)p = ((char*)&D_0019AB08);
-    hWD2_0009013C(p);
-}
-#else
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0009013C);
 #endif

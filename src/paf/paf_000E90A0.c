@@ -40,12 +40,4 @@ paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, mkApp_E9100(this, appear)) {
     flags = 0x100;
 }
-
-extern "C" void hWD2_0008E3F8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_0008E3F8(char *p);
-
-void func_0008E3F8(char *p) {
-    *(void **)p = ((char*)&D_0019A7B8);
-    hWD2_0008E3F8(p);
-}
 #endif
