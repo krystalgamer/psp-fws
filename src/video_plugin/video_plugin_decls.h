@@ -1091,6 +1091,24 @@ public:
     Class_00045238();
     virtual ~Class_00045238();
 };
+#if FW_VERSION == 100
+class Class_00045218 : public Class_00043FD0 {
+public:
+    s32 unk38;
+    Class_00044158 m3C;
+    Class_00044158 m44;
+    Class_00045238 m4C;
+    void *m54;
+    s32 m58;
+    Cx_00043A98 m5C;
+    u8 pad68[0x70 - 0x5C - sizeof(Cx_00043A98)];
+    s32 m70;
+    u8 m74;
+    u8 m75;
+    Class_00045218();
+    virtual ~Class_00045218();
+};
+#endif
 #endif
 
 #if defined(__cplusplus) && FW_VERSION == 100
