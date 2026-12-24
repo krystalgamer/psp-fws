@@ -1109,7 +1109,44 @@ s32 sceIsofsFileTerm(IsofsFile *files) {
     return SysMemForKernel_7B749390(fd->heapId, fd->files);
 }
 
+#if FW_VERSION < 152
+IsofsFile *isofs_alloc_fd(IsofsUnit *unit, IsoDirectory *dir, s32 *outRet) {
+    u32 lbn;
+    IsofsFdw *fdw;
+    IsofsFile *file;
+    s32 i;
+
+    fileAssert(unit != NULL, D_00006070, "isofs_alloc_fd", 0x62);
+    *outRet = 0;
+    if (unit == NULL) {
+        *outRet = 0x80010013;
+        return NULL;
+    }
+    lbn = ((u8 *)dir)[2] | (((u8 *)dir)[3] << 8) | (((u8 *)dir)[4] << 16) | (((u8 *)dir)[5] << 24);
+    if (unit->fdwCount == 1 && unit->totalSectors < lbn) {
+        i = 0;
+        fdw = unit->fdw;
+        if (i < fdw[1].fd.filesCount) {
+            file = fdw[1].fd.files;
+            do {
+                if (file->iob == NULL && file->flags == 0)
+                    return file;
+                i++;
+                file++;
+            } while (i < fdw[1].fd.filesCount);
+        }
+    } else {
+        for (i = 0; i < unit->fdw->fd.filesCount; i++) {
+            if (unit->fdw->fd.files[i].iob == NULL && unit->fdw->fd.files[i].flags == 0)
+                return &unit->fdw->fd.files[i];
+        }
+    }
+    *outRet = 0x80010002;
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofs_alloc_fd);
+#endif
 #endif
 
 #if FW_VERSION == 152
