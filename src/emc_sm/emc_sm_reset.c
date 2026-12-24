@@ -344,7 +344,7 @@ s32 nandWaitReady(void) {
     intr = sceKernelCpuSuspendIntr();
     g_nand.state = 0;
     g_nand.count = 0;
-    if (__builtin_expect(!nandIsReady(), 0)) {
+    if (unlikely(!nandIsReady())) {
         NAND_INTR &= ~0x203;
         if (!nandIsReady()) {
             sceKernelCpuResumeIntrWithSync(intr);
@@ -361,7 +361,34 @@ s32 nandWaitReady(void) {
 INCLUDE_ASM("nonmatchings/emc_sm_reset", nandWaitReady);
 #endif
 
-INCLUDE_ASM("nonmatchings/emc_sm_reset", sceNandDetectChip);
+s32 sceNandDetectChip(void) {
+    u8 id[2];
+    s32 i;
+    s32 ret;
+
+    ret = sceNandReadId(id, sizeof(id));
+    if (ret < 0) {
+        return ret;
+    }
+    g_nandInfo.makerId = id[0];
+    g_nandInfo.deviceId = id[1];
+    g_nandInfo.pageSize = 0;
+    g_nandInfo.pagesPerBlock = 0;
+    g_nandInfo.totalBlocks = 0;
+    ret = 0;
+    for (i = 0; i < 17; i++) {
+        if (D_00002860[i].makerId == id[0] && D_00002860[i].deviceId == id[1]) {
+            ret = 1;
+            break;
+        }
+    }
+    if (ret) {
+        g_nandInfo.pageSize = D_00002860[i].pageSize;
+        g_nandInfo.pagesPerBlock = D_00002860[i].pagesPerBlock;
+        g_nandInfo.totalBlocks = D_00002860[i].totalBlocks;
+    }
+    return 0;
+}
 
 static inline s32 writeBlockInline(u32 ppn, void *user, void *spare) {
     s32 ret = sceNandEraseBlockWithRetry(ppn);

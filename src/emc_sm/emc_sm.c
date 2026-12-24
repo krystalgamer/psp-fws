@@ -87,7 +87,108 @@ s32 nandIsReady(void) {
 INCLUDE_RODATA("nonmatchings/emc_sm", D_00002828);
 #endif
 
+#if FW_VERSION < 271
+/* try to get the NAND ready for the next page; otherwise ask for a "ready" interrupt and wait in the given state */
+static inline s32 nandPrepare(s32 state) {
+    if (unlikely(!nandIsReady())) {
+        NAND_INTR &= ~0x203;
+        if (nandIsReady()) {
+            NAND_INTR = (NAND_INTR & ~1) | 0x202;
+        } else {
+            g_nand.state = state;
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static inline void nandStartRead(s32 mode, u32 ppn) {
+    g_nand.state = 3;
+    if (mode & 0x10) {
+        NAND_CTRL &= ~0x10000;
+    } else {
+        NAND_CTRL |= 0x10000;
+    }
+    NAND_DMA_ADDR = ppn << 10;
+    NAND_INTR &= ~0x103;
+    NAND_DMA_CTRL = 0x301;
+}
+
+static inline void nandStartWrite(void) {
+    g_nand.state = 4;
+    nandDmaWritePage(g_nand.mode, g_nand.ppn, g_nand.user, g_nand.spare);
+}
+
+/* advance to the next page; returns 0 when the transfer is complete */
+static inline s32 nandNextPage(void) {
+    u8 *user;
+
+    g_nand.ppn++;
+    user = g_nand.user;
+    if (user != NULL) {
+        g_nand.user = user + 0x200;
+    }
+    if (g_nand.spare != NULL) {
+        if (g_nand.mode & 1) {
+            g_nand.spare = (u8 *)g_nand.spare + sizeof(SceNandSpare);
+        } else {
+            g_nand.spare = (u8 *)g_nand.spare + sizeof(SceNandSpareExtra);
+        }
+    }
+    if (--g_nand.count <= 0) {
+        return 0;
+    }
+    return 1;
+}
+
+s32 nandIntrHandler(void) {
+    u32 intr;
+    s32 ret;
+
+    intr = NAND_INTR;
+    NAND_INTR = (intr & ~3) | ((intr & (intr >> 8)) & 3) | 0x300;
+    __asm__ volatile("sync");
+    switch (g_nand.state) {
+    case 0:
+    case 1:
+    case 2:
+        if (g_nand.state == 1) {
+            nandStartRead(g_nand.mode, g_nand.ppn);
+        } else if (g_nand.state == 2) {
+            nandStartWrite();
+        }
+        break;
+    case 3:
+        ret = nandDmaReadPage(g_nand.mode, g_nand.user, g_nand.spare);
+        g_nand.error |= ret;
+        if (nandNextPage() && nandPrepare(1)) {
+            nandStartRead(g_nand.mode, g_nand.ppn);
+        }
+        break;
+    case 4:
+        if (NAND_DMA_STAT != 0) {
+            ret = 1;
+        } else {
+            ret = 0;
+        }
+        g_nand.error |= ret;
+        if (nandNextPage() && nandPrepare(2)) {
+            nandStartWrite();
+        }
+        break;
+    default:
+        Kprintf("PANIC: EMC_SM interrupt occured!! (%08X, %08X)\n", g_nand.state, intr);
+        break;
+    }
+    if (g_nand.count == 0) {
+        sceKernelSetEventFlag(g_nand.evFlagId, 1);
+        g_nand.state = -1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_sm", nandIntrHandler);
+#endif
 
 #if FW_VERSION >= 102
 s32 sceNandSetWriteProtect(s32 protect) {
@@ -453,7 +554,38 @@ INCLUDE_ASM("nonmatchings/emc_sm", nandDmaWritePage);
 
 INCLUDE_ASM("nonmatchings/emc_sm", nandWaitReady);
 
+#if FW_VERSION < 201
+s32 sceNandDetectChip(void) {
+    u8 id[2];
+    s32 i;
+    s32 ret;
+
+    ret = sceNandReadId(id, sizeof(id));
+    if (ret < 0) {
+        return ret;
+    }
+    g_nandInfo.makerId = id[0];
+    g_nandInfo.deviceId = id[1];
+    g_nandInfo.pageSize = 0;
+    g_nandInfo.pagesPerBlock = 0;
+    g_nandInfo.totalBlocks = 0;
+    ret = 0;
+    for (i = 0; i < 17; i++) {
+        if (D_00002860[i].makerId == id[0] && D_00002860[i].deviceId == id[1]) {
+            ret = 1;
+            break;
+        }
+    }
+    if (ret) {
+        g_nandInfo.pageSize = D_00002860[i].pageSize;
+        g_nandInfo.pagesPerBlock = D_00002860[i].pagesPerBlock;
+        g_nandInfo.totalBlocks = D_00002860[i].totalBlocks;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandDetectChip);
+#endif
 
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandWriteBlockWithVerify);
 
