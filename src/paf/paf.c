@@ -7271,8 +7271,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK8PSJSPage6IsOpenEv);
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 s32 PSJSPage::IsOpen() const {
-    struct Unk_scePaf_1A468B86_0 *arg0 = (struct Unk_scePaf_1A468B86_0 *) this;
-    return *func_0003F340(arg0->unk24) != 0;
+    return *func_0003F340(unk24) != 0;
 }
 #endif
 

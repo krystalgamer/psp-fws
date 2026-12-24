@@ -656,20 +656,27 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
 extern void *D_0013BA14;
 extern "C" s32 func_000C5184(void *, float, float, float, float);
 extern "C" void func_0011DFF8(void *);
-struct Surf_11D2A8 { s32 Method(float f12, float f13, float f14, float f15); };
+struct Surf_11D2A8 {
+    u8 pad0[0x2C];
+    u8 f2C;
+    u8 pad2D[0x2B];
+    void *f58;
+    s32 pad5C;
+    void *f60;
+    s32 Method(float f12, float f13, float f14, float f15);
+};
 s32 Surf_11D2A8::Method(float f12, float f13, float f14, float f15) {
-    u8 *self = (u8 *) this;
-    if (*(void **) (self + 0x58) == 0 && *(void **) (self + 0x60) == 0) {
+    if (f58 == 0 && f60 == 0) {
         return 0x66;
     }
-    if (self[0x2C] != 0) {
+    if (f2C != 0) {
         func_000C5508();
-        self[0x2C] = 0;
+        f2C = 0;
     }
-    s32 r = func_000C5184(self, f12, f13, f14, f15);
+    s32 r = func_000C5184(this, f12, f13, f14, f15);
     if (r == 0) {
-        D_0013BA14 = self;
-        func_0011DFF8(self);
+        D_0013BA14 = this;
+        func_0011DFF8(this);
     }
     return r;
 }
@@ -686,12 +693,12 @@ s32 func_0011D398(void) {
 struct S_0011D3A0 { u8 pad[0x24]; u8 f24; u8 pad2[0x3B]; void *f60; s32 f64; s32 f68; s32 *f6C;     s32 GetVal();
 };
 extern void *D_0013BA18;
-extern "C" s32 func_000C52C8(s32 *);
+extern "C" s32 func_000C52C8(S_0011D3A0 *);
 extern "C" s32 func_000C535C(s32 *);
 s32 S_0011D3A0::GetVal() {
     if (!this->f24) return 0x67;
     if (!this->f60) return 0x64;
-    s32 r = func_000C52C8((s32 *) this);
+    s32 r = func_000C52C8(this);
     if (r == 0) {
         D_0013BA18 = this;
         if (this->f6C != 0) {

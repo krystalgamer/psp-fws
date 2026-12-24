@@ -2000,24 +2000,23 @@ struct Surf_AA6D0 {
     void *clut70;
 };
 extern "C" s32 func_000AAA94(s32 *);
-extern "C" s32 func_000AB700(s32 *);
+extern "C" s32 func_000AB700(void *);
 extern "C" void sceGuTexMode(s32, s32, s32, s32);
 extern "C" void sceGuTexOffset(float, float);
 extern "C" void sceGuTexScale(float, float);
 extern "C" void sceGuTexImage(s32, s32, s32, s32, const void *);
 
 s32 Surf_AA6D0::Method(float ox, float oy, float sx, float sy) {
-    Surf_AA6D0 *self = (Surf_AA6D0 *) this;
     u8 *buf;
-    if (self->buf60 != 0) {
-        buf = self->buf60;
-    } else if (self->buf58 != 0) {
-        buf = self->buf58;
+    if (this->buf60 != 0) {
+        buf = this->buf60;
+    } else if (this->buf58 != 0) {
+        buf = this->buf58;
     } else {
         return 0x64;
     }
-    buf += self->f40 * self->f4C;
-    switch (self->mode8) {
+    buf += this->f40 * this->f4C;
+    switch (this->mode8) {
     case 0:
     case 1:
     case 2:
@@ -2027,20 +2026,20 @@ s32 Surf_AA6D0::Method(float ox, float oy, float sx, float sy) {
     case 5:
     case 6:
     case 7:
-        if (self->clut70 == 0) {
+        if (this->clut70 == 0) {
             return 0x66;
         }
-        func_000AAA94((s32 *) self->clut70);
+        func_000AAA94((s32 *) this->clut70);
         break;
     default:
         return 0x65;
     }
-    s32 swizzled = (self->order20 == 2);
-    s32 guMode = func_000AB700((s32 *) self);
+    s32 swizzled = (this->order20 == 2);
+    s32 guMode = func_000AB700(this);
     sceGuTexMode(guMode, 0, 0, swizzled);
-    sceGuTexOffset(self->scaleX * ox, self->scaleY * oy);
-    sceGuTexScale(self->scaleX * sx, self->scaleY * sy);
-    sceGuTexImage(0, self->texW, self->texH, (self->f44 << 3) >> self->bppShift, buf);
+    sceGuTexOffset(this->scaleX * ox, this->scaleY * oy);
+    sceGuTexScale(this->scaleX * sx, this->scaleY * sy);
+    sceGuTexImage(0, this->texW, this->texH, (this->f44 << 3) >> this->bppShift, buf);
     return 0;
 }
 #else
@@ -2419,11 +2418,10 @@ struct AllocAB580 {
     FreeNodeAB580 head;
     s32 sema;
 
-    void Method(void *blk_, s32 sz_);
+    void Method(FreeNodeAB580 *blk, s32 sz_);
 };
 struct Surf_AB580 { void Method(void *blk_, s32 sz_); };
-void AllocAB580::Method(void *blk_, s32 sz_) {
-    FreeNodeAB580 *blk = (FreeNodeAB580 *) blk_;
+void AllocAB580::Method(FreeNodeAB580 *blk, s32 sz_) {
     u32 sz = (u32) sz_;
     PafSemaLock lk(&this->sema);
     if (sz != 0) {
@@ -2478,7 +2476,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
     return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
 }
 
-extern "C" s32 func_000AB700(s32 *arg0) {
+extern "C" s32 func_000AB700(void *arg0) {
     u32 i = *(u32 *)((u8 *)arg0 + 8);
     s32 r = -1;
     if (i < 8U) {
