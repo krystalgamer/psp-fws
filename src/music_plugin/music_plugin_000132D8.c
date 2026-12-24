@@ -797,27 +797,27 @@ extern "C" void func_00015488(Obj15488 *, Ev15488 *, s32, paf::PhLabelText *);
 
 void Class_0005CDA0::Method_14D7C() {
     if (this->unk330 != 0) {
-        paf::PhLabelText *l1 = (paf::PhLabelText *) this->unk338;
+        paf::PhLabelText *l1 = this->unk338;
         if (((*(u32 *) ((u8 *) l1 + 0x10) >> 12) & 1) == 0) {
-            paf::PhLabelText *l2 = (paf::PhLabelText *) this->unk33C;
+            paf::PhLabelText *l2 = this->unk33C;
             if (((*(u32 *) ((u8 *) l2 + 0x10) >> 12) & 1) == 0) {
                 l1->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
                 this->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-                if (((paf::PhLabelText *) this->unk338)->GetTextWidth() > 395.0f &&
-                    ((paf::PhLabelText *) this->unk33C)->GetTextWidth() > 325.0f) {
-                    this->unk334 = ((paf::PhLabelText *) this->unk338)->GetTextWidth();
-                    if (this->unk334 < ((paf::PhLabelText *) this->unk33C)->GetTextWidth()) {
-                        this->unk334 = ((paf::PhLabelText *) this->unk33C)->GetTextWidth();
+                if (this->unk338->GetTextWidth() > 395.0f &&
+                    this->unk33C->GetTextWidth() > 325.0f) {
+                    this->unk334 = this->unk338->GetTextWidth();
+                    if (this->unk334 < this->unk33C->GetTextWidth()) {
+                        this->unk334 = this->unk33C->GetTextWidth();
                     }
                     f32 dur = this->unk334 * 20.0f;
                     scePaf_DDA68BE8(this, 0x100000A, dur, 500.0f, 0, (void *) func_00015488, this->unk338);
                     scePaf_DDA68BE8(this, 0x100000B, dur, 500.0f, 0, (void *) func_00015488, this->unk33C);
-                } else if (((paf::PhLabelText *) this->unk338)->GetTextWidth() > 395.0f) {
-                    f32 w = ((paf::PhLabelText *) this->unk338)->GetTextWidth();
+                } else if (this->unk338->GetTextWidth() > 395.0f) {
+                    f32 w = this->unk338->GetTextWidth();
                     this->unk334 = w;
                     scePaf_DDA68BE8(this, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_00015488, this->unk338);
-                } else if (((paf::PhLabelText *) this->unk33C)->GetTextWidth() > 325.0f) {
-                    f32 w = ((paf::PhLabelText *) this->unk33C)->GetTextWidth();
+                } else if (this->unk33C->GetTextWidth() > 325.0f) {
+                    f32 w = this->unk33C->GetTextWidth();
                     this->unk334 = w;
                     scePaf_DDA68BE8(this, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_00015488, this->unk33C);
                 }
@@ -967,16 +967,16 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
         if (*str != cur) {
             obj->KillTimerCB(0x100000A);
             obj->KillTimerCB(0x100000B);
-            ((paf::PhLabelText *) obj->unk338)->SetColumnOffset(0.0f);
-            ((paf::PhLabelText *) obj->unk33C)->SetColumnOffset(0.0f);
+            obj->unk338->SetColumnOffset(0.0f);
+            obj->unk33C->SetColumnOffset(0.0f);
             if (*str != D_0005CD2C) {
                 obj->unk330 = true;
             } else {
-                paf::PhLabelText *lbl = (paf::PhLabelText *) obj->unk338;
+                paf::PhLabelText *lbl = obj->unk338;
                 obj->unk330 = false;
                 ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 lbl->KillTimerCB(0x1000002);
-                ((paf::PhLabelText *) obj->unk338)->ReleaseSurface();
+                obj->unk338->ReleaseSurface();
             }
             ((Label1519C *) obj->unk338)->SetLabel(*str, 0);
         }
@@ -986,16 +986,16 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
         if (*str != cur) {
             obj->KillTimerCB(0x100000A);
             obj->KillTimerCB(0x100000B);
-            ((paf::PhLabelText *) obj->unk338)->SetColumnOffset(0.0f);
-            ((paf::PhLabelText *) obj->unk33C)->SetColumnOffset(0.0f);
+            obj->unk338->SetColumnOffset(0.0f);
+            obj->unk33C->SetColumnOffset(0.0f);
             if (*str != D_0005CD2C) {
                 obj->unk330 = true;
             } else {
-                paf::PhLabelText *lbl = (paf::PhLabelText *) obj->unk33C;
+                paf::PhLabelText *lbl = obj->unk33C;
                 obj->unk330 = false;
                 ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 lbl->KillTimerCB(0x1000002);
-                ((paf::PhLabelText *) obj->unk33C)->ReleaseSurface();
+                obj->unk33C->ReleaseSurface();
             }
             ((Label1519C *) obj->unk33C)->SetLabel(*str, 0);
         }

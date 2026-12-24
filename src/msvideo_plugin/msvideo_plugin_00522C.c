@@ -3657,12 +3657,12 @@ void SelfAD88::Method_AD88() {
         this->f28 = WIDGET_CAST_AD88(this->f14->FindChild("msvideo_list", 0));
         if (this->f28 != NULL) {
             ((paf::PhXmList *)(this->f28))->SetItemType(6, 0xFFFF);
-            ((paf::PhHandler *)this->f28)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
+            this->f28->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
             vec4 pos(D_0006258C, D_00062590, 0.0f, D_00062594);
             vec4 col(D_00062598, D_00062598, D_00062598, D_00062598);
             scePaf_98A6C193(this->f28, this->tex[6], this->tex[7], pos, col, 0x3C, 0x1E);
         }
-        ((paf::PhHandler *)this->f14)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
+        this->f14->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
     }
 
     s32 p = (s32)::operator new(0x20);
