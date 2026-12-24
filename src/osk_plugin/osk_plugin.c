@@ -475,7 +475,7 @@ void func_000003E4(void) {
     if (D_0000F164 != 0) {
 
     } else {
-        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (D_0000F140->unk10))));
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage));
         }
@@ -495,7 +495,7 @@ void func_000003E4(void) {
     if (D_00019840 != 0) {
 
     } else {
-        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (D_0000F140->unk10))));
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage));
         }
@@ -511,7 +511,7 @@ void func_000003E4(void) {
     if (D_00015F9C != 0) {
 
     } else {
-        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (D_0000F140->unk10))));
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage));
         }
@@ -1895,7 +1895,7 @@ void func_00005E8C(void) {
     if (D_0001CAB0 != 0) {
 
     } else {
-        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (((OskInputBox *)D_0000F140)->unk10))));
+        temp_v0 = (OskView *)(((void *) paf::View::Find((char const*) (D_0000F140->unk10))));
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->curPage1B8));
         }
@@ -2319,7 +2319,7 @@ extern "C" void func_00000500(paf::PhWidget *, paf::PhEvent *, void *) {
         s = 1.0f;
         ((Wid0500 *) D_0000F2B0)->v6C(0xE, 2);
     }
-    paf::PhWidget *w = (paf::PhWidget *) D_0000F2B0;
+    paf::PhWidget *w = D_0000F2B0;
     w->SetScale_ontimer(vec4(s, 1.0f, 1.0f, 1.0f));
     w->KillTimerCB(0x1000005);
     ((Wid0500 *) D_0000F2B0)->vC4(0x1000002, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f), 300.0f, 0.0f);
@@ -2577,9 +2577,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003FDC);
 
 void func_00004044(void) {
     if (D_000160F0 == 0) {
-        ((OskInputBox *)D_00015F80)->unk8 = 0;
-        ((OskInputBox *)D_00015F80)->unk4 = 0;
-        ((OskInputBox *)D_00015F80)->unkC = 0;
+        D_00015F80->unk8 = 0;
+        D_00015F80->unk4 = 0;
+        D_00015F80->unkC = 0;
     }
 }
 #endif
@@ -3253,9 +3253,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000037C4);
 
 void func_0000382C(void) {
     if (D_00010450 == 0) {
-        ((OskInputBox *)D_000102E0)->unk8 = 0;
-        ((OskInputBox *)D_000102E0)->unk4 = 0;
-        ((OskInputBox *)D_000102E0)->unkC = 0;
+        D_000102E0->unk8 = 0;
+        D_000102E0->unk4 = 0;
+        D_000102E0->unkC = 0;
     }
 }
 #endif
