@@ -3209,10 +3209,10 @@ SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, 
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
 
-    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+    if (!k1PtrOk(name)) {
         goto err_addr;
     }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    if (!k1StaBufOk(opt, 4)) {
 err_addr:
         setK1(oldK1);
         Kprintf("thsema.c:%s:sceKernelIsCalledByUser == 0x%x\n", __FUNCTION__, k1IsUserMode() != 0);
@@ -3859,10 +3859,10 @@ SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, voi
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
 
-    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+    if (!k1PtrOk(name)) {
         goto err_addr;
     }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    if (!k1StaBufOk(opt, 4)) {
 err_addr:
         setK1(oldK1);
         return 0x800200D3;
@@ -4479,10 +4479,10 @@ SceUID sceKernelCreateMbx(const char *name, u32 attr, void *opt) {
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
 
-    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+    if (!k1PtrOk(name)) {
         goto err_addr;
     }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    if (!k1StaBufOk(opt, 4)) {
 err_addr:
         setK1(oldK1);
         return 0x800200D3;
@@ -4500,7 +4500,7 @@ err_addr:
         uidAttr = attr & 0xFF;
     }
     ret = sceKernelCreateUID(g_threadmanInfo.uidMbxType, name, uidAttr, &uid);
-    if (__builtin_expect(ret == 0, 1)) {
+    if (ret == 0) {
         mbx = UID_CB_TO_DATA(uid, g_threadmanInfo.uidMbxType, SceMbx);
         wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
         ret = uid->uid;

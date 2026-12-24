@@ -2278,7 +2278,7 @@ s32 sceKernelGetThreadKTLS(s32 id, SceUID thid, s32 mode) {
     if (thid == 0) {
         thid = g_threadmanInfo.currentThread->uid;
     }
-    if (__builtin_expect(sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &cb) != 0, 0)) {
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &cb) != 0) {
         goto err;
     }
     slot = &g_threadmanInfo.ktls[id];
@@ -2694,9 +2694,7 @@ SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, u3
     ra = getRa();
     oldK1 = shiftK1Noreorder();
 
-    if ((k1IsUserMode() && IS_USER_ADDR(name) == 0)
-        || (k1IsUserMode() && IS_USER_ADDR(entry) == 0)
-        || (k1IsUserMode() && ((u32)option | ((u32)option + 8)) >> 31)) {
+    if (!k1PtrOk(name) || !k1PtrOk(entry) || !k1StaBufOk(option, 8)) {
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -2724,7 +2722,7 @@ SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, u3
         setK1(oldK1);
         return 0x80020193;
     }
-    if (__builtin_expect((s32)attr < 0, 0)) {
+    if ((s32)attr < 0) {
         if ((u32)(initPriority - 8) >= 0x70) {
             setK1(oldK1);
             return 0x80020193;
@@ -3003,7 +3001,7 @@ s32 sceKernelStartThread(SceUID thid, SceSize arglen, void *argp) {
     u32 *sp;
     SceThreadContext *ctx;
 
-    if (k1IsUserMode() && (s32)((u32)argp | arglen | ((u32)argp + arglen)) < 0) {
+    if (!k1DynBufOk(argp, arglen)) {
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -3011,7 +3009,7 @@ s32 sceKernelStartThread(SceUID thid, SceSize arglen, void *argp) {
         setK1(oldK1);
         return 0x80020064;
     }
-    if (__builtin_expect(thid == 0, 0)) {
+    if (thid == 0) {
         setK1(oldK1);
         return 0x80020197;
     }
@@ -3513,7 +3511,7 @@ s32 sceKernelChangeCurrentThreadAttr(u32 clearAttr, u32 setAttr) {
     s32 intr;
     u32 sr;
 
-    if (__builtin_expect(sceKernelIsIntrContext(), 0)) {
+    if (sceKernelIsIntrContext()) {
         goto err_intr;
     }
     if (__builtin_expect(g_threadmanInfo.currentThread->unk44 != 0, 0)) {
@@ -3530,14 +3528,14 @@ s32 sceKernelChangeCurrentThreadAttr(u32 clearAttr, u32 setAttr) {
     cur->attr = (cur->attr & ~clearAttr) | setAttr;
     __asm__ volatile("mfc0 %0, $12" : "=r"(sr));
     if ((cur->attr & 0x4000) && !(sr & 0x40000000)) {
-        if (__builtin_expect(cur->vfpuContext == NULL, 0)) {
+        if (cur->vfpuContext == NULL) {
             u32 opt[2];
             void *vctx;
             opt[0] = 8;
             opt[1] = 64;
             vctx = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x240, opt);
             cur->vfpuContext = vctx;
-            if (__builtin_expect(vctx == NULL, 0)) {
+            if (vctx == NULL) {
                 cur->attr &= ~0x4000U;
                 sceKernelCpuResumeIntr(intr);
                 setK1(oldK1);
@@ -3546,14 +3544,14 @@ s32 sceKernelChangeCurrentThreadAttr(u32 clearAttr, u32 setAttr) {
             func_000102C8(vctx);
         }
         cur->context->status |= 0x40000000;
-        if (__builtin_expect(cur->unk100 != NULL, 1)) {
+        if (cur->unk100 != NULL) {
             *(u32 *)cur->unk100 |= 0x40000000;
         }
         __asm__ volatile("mfc0 %0, $12\n\tor %0, %0, 0x40000000\n\tmtc0 %0, $12" : "=&r"(sr));
         func_0000F880(cur);
-    } else if (__builtin_expect(!(cur->attr & 0x4000), 1) && __builtin_expect((sr & 0x40000000) != 0, 1)) {
+    } else if (__builtin_expect(!(cur->attr & 0x4000), 1) && (sr & 0x40000000) != 0) {
         cur->context->status &= ~0x40000000;
-        if (__builtin_expect(cur->unk100 != NULL, 1)) {
+        if (cur->unk100 != NULL) {
             *(u32 *)cur->unk100 &= ~0x40000000;
         }
         __asm__ volatile("mfc0 %0, $12\n\tand %0, %0, 0xBFFFFFFF\n\tmtc0 %0, $12" : "=&r"(sr));
