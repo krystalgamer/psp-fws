@@ -169,6 +169,13 @@ typedef struct VideoStateObj {
     s32 unk1D4;
     u8 pad1D8[0x14];
     s32 unk1EC;
+    u8 pad1F0[0x1D0];
+    s32 unk3C0;
+    u8 pad3C4[0x4E];
+    u8 unk412;
+    u8 pad413[0x11];
+    void *unk424;
+    u8 unk428;
 #ifdef __cplusplus
     void SetTimeSpins(u32 secs, s32 hSpin, s32 mSpin, s32 sSpin);
     void ShowTrickSpeed(s32 code);
