@@ -2,7 +2,7 @@
 /* cflags[270,271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103]: -O2 */
+/* cflags[100,102,103]: -O2 -fno-builtin */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "threadman_decls.h"
@@ -1068,7 +1068,84 @@ s32 func_00000B84(void)
     return 0;
 }
 
+#if FW_VERSION == 100
+/* thread state changed while a callback runs; volatile: read again after the context switch back */
+typedef struct SceSavedCallbackState {
+    u32 kStackTop;
+    SceThreadSyscallFrame *frame;
+    SceThreadContext *callbackContext;
+} SceSavedCallbackState;
+
+/* runs a callback on the current thread: saves the thread's context, enters the handler and
+   returns its result once _sceKernelReturnFromCallback resumes the saved context */
+s32 func_00000BD8(s32 isUser, void *entry, s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 gp) {
+    volatile SceSavedCallbackState saved;
+    SceThreadContext buf;
+    SceThread *thread = g_threadmanInfo.currentThread;
+    SceThreadSyscallFrame *frame;
+    u32 kStackTop;
+    SceThreadContext *callbackContext;
+    SceThreadContext *ctx;
+    u32 *sp;
+
+    frame = thread->unk100;
+    kStackTop = thread->kStackTop;
+    callbackContext = thread->callbackContext;
+    saved.kStackTop = kStackTop;
+    saved.frame = frame;
+    saved.callbackContext = callbackContext;
+    func_000124A0();
+    if (SaveThreadContext(&buf) != 0) {
+        thread->kStackTop = saved.kStackTop;
+        thread->unk100 = saved.frame;
+        thread->callbackContext = saved.callbackContext;
+        setKStackTop(thread->kStackTop);
+        return thread->waitRet;
+    }
+    thread->callbackContext = &buf;
+    if (isUser) {
+        sp = thread->unk100 != NULL ? (u32 *)thread->unk100->sp : (u32 *)thread->stackTop;
+        sp -= 0x10;
+        sp[0] = ((g_threadmanInfo.unk65C << 6) & 0x03FFFFC0U) | 0x0CU;
+        sp[1] = 0;
+        sp[2] = 0;
+        sp[3] = 0;
+        __asm__ volatile("cache 0x1B, 0(%0)" :: "r"(sp));
+        __asm__ volatile("cache 0x08, 0(%0)" :: "r"(sp));
+    } else {
+        sp = (u32 *)buf.gpr[29 - 1];
+    }
+    func_00010CFC(thread->context);
+    ctx = thread->context;
+    ctx->type = 4;
+    ctx->gpr[4 - 1] = arg0;
+    ctx->gpr[5 - 1] = arg1;
+    ctx->gpr[6 - 1] = arg2;
+    ctx->gpr[7 - 1] = arg3;
+    ctx->gpr[28 - 1] = gp;
+    ctx->gpr[30 - 1] = ctx->gpr[29 - 1] = (u32)sp;
+    if (isUser) {
+        ctx->gpr[31 - 1] = (u32)sp;
+    } else {
+        ctx->gpr[31 - 1] = (u32)func_00000B84;
+    }
+    ctx->status = 0x20000003;
+    if (isUser) {
+        ctx->status = 0x20000013;
+    }
+    ctx->epc = (u32)entry;
+    if (isUser) {
+        thread->kStackTop = thread->callbackContext->gpr[29 - 1];
+    } else {
+        thread->kStackTop = 0;
+    }
+    setKStackTop(thread->kStackTop);
+    ReturnToThread(thread->context);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_00000BD8);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2933,7 +3010,6 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitThreadEndCB);
 #if FW_VERSION == 100
 /* body shared by sceKernelWaitThreadEnd and sceKernelWaitThreadEndCB (two asm entry stubs) */
 s32 func_00003298(SceUID thid, s32 *timeout) {
-    register s32 cbFlag __asm__("$11"); /* ASM-EXCEPTION: flag passed in $t3 by the 2-insn sceKernelWaitThreadEnd / sceKernelWaitThreadEndCB stubs */
     SceKernelSysClock clock;
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -2942,7 +3018,7 @@ s32 func_00003298(SceUID thid, s32 *timeout) {
     s32 intr;
     s32 ret;
     void *ra = getRa();
-    s32 isCB = cbFlag;
+    s32 isCB = getCbFlag();
     u32 oldK1 = shiftK1Noreorder();
 
     if (!k1StaBufOk(timeout, sizeof(s32))) {
@@ -3029,13 +3105,12 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelDelayThreadCB);
 #if FW_VERSION == 100
 /* body shared by sceKernelDelayThread and sceKernelDelayThreadCB (two asm entry stubs) */
 s32 func_0000357C(u32 usec) {
-    register s32 cbFlag __asm__("$11"); /* ASM-EXCEPTION: flag passed in $t3 by the 2-insn sceKernelDelayThread / sceKernelDelayThreadCB stubs */
     SceKernelSysClock clock;
     SceThread *thread;
     s32 intr;
     s32 ret;
     void *ra = getRa();
-    s32 isCB = cbFlag;
+    s32 isCB = getCbFlag();
     u32 oldK1 = shiftK1Noreorder();
 
     if (sceKernelIsIntrContext()) {
@@ -3089,13 +3164,12 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelDelaySysClockThreadCB);
 #if FW_VERSION == 100
 /* body shared by sceKernelDelaySysClockThread and sceKernelDelaySysClockThreadCB (two asm entry stubs) */
 s32 func_00003784(SceKernelSysClock *delay) {
-    register s32 cbFlag __asm__("$11"); /* ASM-EXCEPTION: flag passed in $t3 by the 2-insn sceKernelDelaySysClockThread / sceKernelDelaySysClockThreadCB stubs */
     SceKernelSysClock clock;
     SceThread *thread;
     s32 intr;
     s32 ret;
     void *ra = getRa();
-    s32 isCB = cbFlag;
+    s32 isCB = getCbFlag();
     u32 oldK1 = shiftK1Noreorder();
 
     if (sceKernelIsIntrContext()) {
@@ -3209,10 +3283,10 @@ SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, 
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
 
-    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+    if (!k1PtrOk(name)) {
         goto err_addr;
     }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    if (!k1StaBufOk(opt, 4)) {
 err_addr:
         setK1(oldK1);
         Kprintf("thsema.c:%s:sceKernelIsCalledByUser == 0x%x\n", __FUNCTION__, k1IsUserMode() != 0);
@@ -3335,7 +3409,7 @@ s32 sceKernelSignalSema(SceUID semaid, s32 signal) {
     }
     count = sema->currentCount + signal;
     for (next = wq->waitQueue.next; next != (SceThread *)&wq->waitQueue; next = next->next) {
-        count -= next->waitArg0;
+        count -= next->wait.sema.signal;
     }
     if (sema->maxCount < count) {
         sceKernelCpuResumeIntr(intr);
@@ -3348,10 +3422,10 @@ s32 sceKernelSignalSema(SceUID semaid, s32 signal) {
     while (next != (SceThread *)&wq->waitQueue) {
         thread = next;
         next = thread->next;
-        if (sema->currentCount < thread->waitArg0) {
+        if (sema->currentCount < thread->wait.sema.signal) {
             break;
         }
-        sema->currentCount -= thread->waitArg0;
+        sema->currentCount -= thread->wait.sema.signal;
         if (func_00000268(thread) > 0) {
             last = thread;
             n++;
@@ -3428,7 +3502,92 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitSema);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitSemaCB);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/threadman", func_00003F3C);
+/* body shared by sceKernelWaitSema and sceKernelWaitSemaCB (two asm entry stubs) */
+s32 func_00003F3C(SceUID semaid, s32 signal, u32 *timeout) {
+    SceKernelSysClock clock;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceSema *sema;
+    SceWaitQ *wq;
+    SceThread *thread;
+    s32 intr;
+    s32 ret;
+    s32 wait = 0;
+    void *ra = getRa();
+    s32 isCB = getCbFlag();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1StaBufOk(timeout, sizeof(u32))) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (signal <= 0) {
+        setK1(oldK1);
+        return 0x800201BD;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    func_000124A0();
+    if (sceKernelGetUIDcontrolBlockWithType(semaid, g_threadmanInfo.uidSemaType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020199;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = g_threadmanInfo.currentThread;
+    sema = UID_CB_TO_DATA(cb, g_threadmanInfo.uidSemaType, SceSema);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (signal > sema->maxCount) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BD;
+    }
+    if (isCB) {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x3A, ra, 2, semaid, signal);
+    } else {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x39, ra, 2, semaid, signal);
+    }
+    if (timeout != NULL)
+        func_0000B7F4(&clock, *timeout);
+    do {
+        if (isCB && thread->unk58 != 0)
+            func_00001FC4(intr);
+        if (wq->numWaitThreads > 0) {
+            if (wq->attr & 0x100) {
+                if (wq->waitQueue.next->currentPriority <= g_threadmanInfo.currentThread->currentPriority)
+                    wait = 1;
+            } else {
+                wait = 1;
+            }
+        }
+        if (!wait && unlikely(sema->currentCount >= signal)) {
+            sema->currentCount -= signal;
+            ret = 0;
+            break;
+        }
+        thread->wait.sema.signal = signal;
+        thread->unk54 = isCB;
+        ret = func_000000B0(uid, 3, wq->attr, &clock, (s32 *)timeout);
+    } while (isCB && ret == 0x800201AB);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 270
@@ -3811,10 +3970,10 @@ s32 func_00004B68(SceSysmemUidCB *cb) {
     while (next != (SceThread *)&wq->waitQueue) {
         thread = next;
         next = thread->next;
-        if (sema->currentCount < thread->waitArg0) {
+        if (sema->currentCount < thread->wait.sema.signal) {
             break;
         }
-        sema->currentCount -= thread->waitArg0;
+        sema->currentCount -= thread->wait.sema.signal;
         n += func_00000268(thread) > 0;
     }
     return n;
@@ -3859,10 +4018,10 @@ SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, voi
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
 
-    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+    if (!k1PtrOk(name)) {
         goto err_addr;
     }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    if (!k1StaBufOk(opt, 4)) {
 err_addr:
         setK1(oldK1);
         return 0x800200D3;
@@ -4039,21 +4198,21 @@ s32 sceKernelSetEventFlag(SceUID evid, u32 bits)
 
         th = next;
         next = next->next;
-        waitMode = th->waitArg1;
-        bits = th->waitArg0;
+        waitMode = th->wait.evf.mode;
+        bits = th->wait.evf.bits;
         if (waitMode & 1) {
             matched = evf->currentPattern & bits;
         } else {
             matched = (evf->currentPattern & bits) == bits;
         }
         if (matched) {
-            if (th->waitArg2 != 0) {
-                *(u32 *)th->waitArg2 = evf->currentPattern;
+            if (th->wait.evf.outBits != NULL) {
+                *th->wait.evf.outBits = evf->currentPattern;
             }
-            if (th->waitArg1 & 0x10) {
+            if (th->wait.evf.mode & 0x10) {
                 evf->currentPattern = 0;
             }
-            if (th->waitArg1 & 0x20) {
+            if (th->wait.evf.mode & 0x20) {
                 evf->currentPattern &= ~bits;
             }
             if (func_00000268(th) > 0) {
@@ -4161,7 +4320,102 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitEventFlag);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitEventFlagCB);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/threadman", func_00004FD4);
+/* body shared by sceKernelWaitEventFlag and sceKernelWaitEventFlagCB (two asm entry stubs) */
+s32 func_00004FD4(SceUID evid, u32 bits, u32 mode, u32 *outBits, s32 *timeout) {
+    SceKernelSysClock clock;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    s32 match;
+    SceWaitQ *wq;
+    SceEventFlag *ef;
+    SceThread *thread;
+    s32 intr;
+    s32 ret;
+    void *ra = getRa();
+    s32 isCB = getCbFlag();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1StaBufOk(outBits, 4) || !k1StaBufOk(timeout, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (unlikely((mode & ~0x31) || (mode & 0x30) == 0x30)) {
+        setK1(oldK1);
+        return 0x80020195;
+    }
+    if (bits == 0) {
+        setK1(oldK1);
+        return 0x800201B1;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    func_000124A0();
+    if (sceKernelGetUIDcontrolBlockWithType(evid, g_threadmanInfo.uidEventFlagType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019A;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = g_threadmanInfo.currentThread;
+    ef = UID_CB_TO_DATA(cb, g_threadmanInfo.uidEventFlagType, SceEventFlag);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (!(wq->attr & 0x200) && wq->numWaitThreads > 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B0;
+    }
+    if (isCB) {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x43, ra, 4, evid, bits, mode, outBits);
+    } else {
+        if (likely(g_threadmanInfo.logHandler != NULL))
+            g_threadmanInfo.logHandler(0x42, ra, 4, evid, bits, mode, outBits);
+    }
+    if (timeout != NULL)
+        func_0000B7F4(&clock, *timeout);
+    do {
+        if (isCB && thread->unk58 != 0)
+            func_00001FC4(intr);
+        if (mode & 1)
+            match = ef->currentPattern & bits;
+        else
+            match = (ef->currentPattern & bits) == bits;
+        if (match) {
+            if (outBits != NULL)
+                *outBits = ef->currentPattern;
+            if (mode & 0x10)
+                ef->currentPattern = 0;
+            if (mode & 0x20)
+                ef->currentPattern &= ~bits;
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0;
+        }
+        thread->wait.evf.bits = bits;
+        thread->wait.evf.mode = mode;
+        thread->wait.evf.outBits = outBits;
+        thread->unk54 = isCB;
+        ret = func_000000B0(uid, 4, 0, &clock, timeout);
+    } while (isCB && ret == 0x800201AB);
+    if (ret != 0 && outBits != NULL)
+        *outBits = ef->currentPattern;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4479,10 +4733,10 @@ SceUID sceKernelCreateMbx(const char *name, u32 attr, void *opt) {
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
 
-    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+    if (!k1PtrOk(name)) {
         goto err_addr;
     }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    if (!k1StaBufOk(opt, 4)) {
 err_addr:
         setK1(oldK1);
         return 0x800200D3;
@@ -4500,7 +4754,7 @@ err_addr:
         uidAttr = attr & 0xFF;
     }
     ret = sceKernelCreateUID(g_threadmanInfo.uidMbxType, name, uidAttr, &uid);
-    if (__builtin_expect(ret == 0, 1)) {
+    if (ret == 0) {
         mbx = UID_CB_TO_DATA(uid, g_threadmanInfo.uidMbxType, SceMbx);
         wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
         ret = uid->uid;
@@ -4688,7 +4942,7 @@ s32 sceKernelSendMbx(SceUID mbxid, void *message) {
         g_threadmanInfo.logHandler(0x49, ra, 2, mbxid, message);
     }
     if (wq->numWaitThreads > 0) {
-        p = (void **)wq->waitQueue.next->waitArg0;
+        p = wq->waitQueue.next->wait.mbx.message;
         if (p != NULL) {
             *p = message;
         }
@@ -4714,7 +4968,90 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMbx);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMbxCB);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/threadman", func_00005FD4);
+/* body shared by sceKernelReceiveMbx and sceKernelReceiveMbxCB (two asm entry stubs) */
+s32 func_00005FD4(SceUID mbxid, void **pmsg, s32 *timeout) {
+    SceKernelSysClock clock;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceMbxMsgPacket *msg;
+    SceWaitQ *wq;
+    SceMbx *mbx;
+    SceThread *thread;
+    s32 intr;
+    s32 ret;
+    void *ra = getRa();
+    s32 isCB = getCbFlag();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1StaBufOk(pmsg, 4) || !k1StaBufOk(timeout, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    func_000124A0();
+    if (unlikely(sceKernelGetUIDcontrolBlockWithType(mbxid, g_threadmanInfo.uidMbxType, &uid) != 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019B;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = g_threadmanInfo.currentThread;
+    mbx = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMbxType, SceMbx);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (isCB) {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x4B, ra, 2, mbxid, pmsg);
+    } else {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x4A, ra, 2, mbxid, pmsg);
+    }
+    if (timeout != NULL)
+        func_0000B7F4(&clock, *timeout);
+    do {
+        msg = NULL;
+        if (isCB && thread->unk58 != 0)
+            func_00001FC4(intr);
+        if (mbx->numMessages > 0) {
+            if (!k1PtrOk(mbx->lastMessage->next) || !k1PtrOk(mbx->lastMessage->next->next)) {
+                ret = 0x800200D3;
+                break;
+            }
+            msg = mbx->lastMessage->next;
+            mbx->numMessages--;
+            if (msg == msg->next) {
+                mbx->lastMessage = NULL;
+            } else {
+                mbx->lastMessage->next = msg->next;
+            }
+            if (g_threadmanInfo.logHandler != NULL) {
+                g_threadmanInfo.logHandler(0, 0, 2, " recvmsg = 0x%x", msg);
+            }
+            *pmsg = msg;
+            ret = 0;
+            break;
+        }
+        thread->wait.mbx.message = pmsg;
+        thread->unk54 = isCB;
+        ret = func_000000B0(uid, 5, wq->attr, &clock, timeout);
+    } while (isCB && ret == 0x800201AB);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 #endif
 
@@ -5162,7 +5499,154 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSendMsgPipe);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSendMsgPipeCB);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/threadman", func_00006D30);
+/* body shared by sceKernelSendMsgPipe and sceKernelSendMsgPipeCB (two asm entry stubs) */
+s32 func_00006D30(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *resultSize, s32 *timeout) {
+    SceKernelSysClock clock;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceMsgPipe *mpp;
+    SceWaitQ *wq;
+    SceThread *thread;
+    SceThread *waiter;
+    SceThread *next;
+    s32 intr;
+    s32 ret;
+    s32 resched;
+    s32 blocked;
+    SceSize total = size;
+    SceSize freeSize;
+    SceSize len;
+    void *ra = getRa();
+    s32 isCB = getCbFlag();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1DynBufOk(message, size) || !k1StaBufOk(resultSize, 4) || !k1StaBufOk(timeout, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (waitMode & ~1) {
+        setK1(oldK1);
+        return 0x80020195;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    func_000124A0();
+    if (sceKernelGetUIDcontrolBlockWithType(mppid, g_threadmanInfo.uidMsgPipeType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019E;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    mpp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    thread = g_threadmanInfo.currentThread;
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (mpp->bufSize != 0 && size > mpp->bufSize) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BC;
+    }
+    if (isCB) {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x52, ra, 4, mppid, message, size, waitMode);
+    } else {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x51, ra, 4, mppid, message, size, waitMode);
+    }
+    if (timeout != NULL)
+        func_0000B7F4(&clock, *timeout);
+    do {
+        if (isCB && thread->unk58 != 0)
+            func_00001FC4(intr);
+        resched = 0;
+        blocked = 0;
+        if (mpp->unk4 == 1) {
+            if (!(wq->attr & 0x100)) {
+                blocked = 1;
+            } else {
+                waiter = wq->waitQueue.next;
+                if (wq->unk4 != 0 || thread->currentPriority >= waiter->currentPriority) {
+                    blocked = 1;
+                }
+            }
+        }
+        if (!blocked) {
+            next = wq->waitQueue.next;
+            if (mpp->unk4 == 2) {
+                while (likely(wq->numWaitThreads > 0)) {
+                    waiter = next;
+                    next = waiter->next;
+                    freeSize = waiter->wait.mpp.size < size ? waiter->wait.mpp.size : size;
+                    memcpy(waiter->wait.mpp.buf, message, freeSize);
+                    message = (u8 *)message + freeSize;
+                    size -= freeSize;
+                    waiter->wait.mpp.buf += freeSize;
+                    waiter->wait.mpp.size -= freeSize;
+                    if (likely(waiter->wait.mpp.resultSize != NULL))
+                        *waiter->wait.mpp.resultSize = waiter->wait.mpp.total - waiter->wait.mpp.size;
+                    if (waiter->wait.mpp.mode == 1 || waiter->wait.mpp.size == 0) {
+                        wq->unk4 = 0;
+                        resched += func_00000268(waiter);
+                    } else {
+                        wq->unk4 = 1;
+                    }
+                    if (size == 0)
+                        break;
+                    if (mpp->unk4 != 2)
+                        break;
+                }
+            }
+            if (size != 0) {
+                freeSize = mpp->bufSize - mpp->usedSize;
+                len = freeSize < size ? freeSize : size;
+                if ((waitMode == 1 && len > 0) || (waitMode == 0 && len == size)) {
+                    func_0000860C(mpp, message, len);
+                    message = (u8 *)message + len;
+                    size -= len;
+                }
+            }
+        }
+        if (resultSize != NULL)
+            *resultSize = total - size;
+        if ((waitMode != 1 || total != size) && (waitMode != 0 || size == 0)) {
+            ret = 0;
+            break;
+        }
+        mpp->unk4 = 1;
+        thread->wait.mpp.buf = message;
+        resched = 0;
+        thread->wait.mpp.size = size;
+        thread->wait.mpp.total = total;
+        thread->wait.mpp.resultSize = resultSize;
+        thread->wait.mpp.mode = waitMode;
+        wq->unk4 = total != size;
+        thread->unk54 = isCB;
+        ret = func_000000B0(uid, 8, wq->attr & 0x100, &clock, timeout);
+        message = thread->wait.mpp.buf;
+        size = thread->wait.mpp.size;
+        if (wq->numWaitThreads == 0)
+            mpp->unk4 = 0;
+    } while (isCB && ret == 0x800201AB);
+    if (resched != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, intr);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelTrySendMsgPipe);
@@ -5621,9 +6105,9 @@ s32 sceKernelFreeVpl(SceUID vplid, void *data) {
     }
     if (wq->numWaitThreads > 0) {
         thread = wq->waitQueue.next;
-        mem = sceKernelAllocHeapMemory(vpl->heapId, thread->waitArg1);
+        mem = sceKernelAllocHeapMemory(vpl->heapId, thread->wait.pool.size);
         if (mem != NULL) {
-            thread->waitArg0 = (s32)mem;
+            thread->wait.pool.block = mem;
             wakeFirstWaitThread(uid, 0, 0, intr);
         }
     }

@@ -509,6 +509,7 @@ typedef struct SceThreadContext {
     u8 unk80[0x10C - 0x80];
     u32 status; /* 0x10C: COP0 Status */
     u32 epc; /* 0x110 */
+    u8 unk114[0x120 - 0x114];
 } SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
@@ -530,6 +531,32 @@ typedef struct SceExtStack {
 #endif
 } SceExtStack;
 
+/* what a waiting thread asked for, per wait type */
+typedef union SceThreadWaitArgs {
+    struct {
+        s32 signal;
+    } sema;
+    struct {
+        u32 bits;
+        u32 mode;
+        u32 *outBits;
+    } evf;
+    struct {
+        void **message;
+    } mbx;
+    struct {
+        void *block; /* set by the thread that frees a block */
+        u32 size; /* Vpl only */
+    } pool;
+    struct {
+        u8 *buf;
+        SceSize size; /* left to transfer */
+        SceSize total;
+        s32 *resultSize;
+        s32 mode; /* 0 = all, 1 = asap */
+    } mpp;
+} SceThreadWaitArgs;
+
 /* "Thread" uid type data, 0x10C bytes (1.00) */
 typedef struct SceThread {
     struct SceThread *next; /* 0x00 */
@@ -543,11 +570,7 @@ typedef struct SceThread {
     s32 exitStatus; /* 0x1C */
     s32 waitType; /* 0x20 */
     SceSysmemUidCB *waitObj; /* 0x24 */
-    s32 waitArg0; /* 0x28 */
-    s32 waitArg1; /* 0x2C */
-    s32 waitArg2; /* 0x30 */
-    s32 *waitResult; /* 0x34 */
-    s32 waitMode; /* 0x38 */
+    SceThreadWaitArgs wait; /* 0x28 */
 #if FW_VERSION >= 330
     s32 unk3C_pad; /* 0x3C */
 #endif
@@ -594,11 +617,7 @@ typedef struct SceThread {
     s32 exitStatus; /* 0x18 */
     s32 waitType; /* 0x1C */
     SceSysmemUidCB *waitObj; /* 0x20 */
-    s32 waitArg0; /* 0x24: e.g. the count a sema waiter needs */
-    s32 waitArg1; /* 0x28: e.g. the size a Vpl waiter needs */
-    s32 waitArg2; /* 0x2C: e.g. the full size a MsgPipe waiter asked for */
-    s32 *waitResult; /* 0x30: where the transferred size is written */
-    s32 waitMode; /* 0x34: e.g. MsgPipe wait mode (0 = all, 1 = asap) */
+    SceThreadWaitArgs wait; /* 0x24 */
     s32 unk38; /* 0x38 */
     s32 *unk3C; /* 0x3C: where the remaining timeout is written back */
     s32 waitRet; /* 0x40 */
@@ -638,10 +657,10 @@ typedef struct SceThread {
     s32 threadPreemptCount;
     s32 releaseCount;
     struct SceThreadContext *context; /* saved register context */
-    void *callbackContext; /* saved context to return to after a callback */
+    struct SceThreadContext *callbackContext; /* saved context to return to after a callback */
     void *vfpuContext;
     SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
-    u8 unk104[0x108 - 0x104];
+    u32 kStackTop; /* 0x104 (<270): kernel $sp for syscalls and interrupts (COP0 control $15), 0 for a kernel thread */
     void *profiler;
 } SceThread;
 

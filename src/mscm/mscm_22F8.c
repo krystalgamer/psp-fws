@@ -2741,7 +2741,7 @@ INCLUDE_ASM("nonmatchings/mscm_22F8", func_000057F8);
 #endif
 
 #if FW_VERSION == 100
-#include "k1.h"
+#include "k1_buf.h"
 
 typedef struct {
     u32 pad0;
@@ -2762,7 +2762,7 @@ static inline void mscmIomanAssert(s32 ok, const char *file, const char *func, s
 
 static inline u8 mscmUidOk(MScmUidCB *cb) {
     s32 ok;
-    if (__builtin_expect(k1IsUserMode(), 0)) {
+    if (k1IsUserMode()) {
         ok = 0;
         if (cb->attr & 2) {
             ok = 1;
@@ -2795,7 +2795,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         if (outlen < 4 || outdata == NULL) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)outdata < 0) {
+        if (!k1PtrOk(outdata)) {
             return 0x80220081;
         }
         return sceMScmQueryMSCMStatus(unit, outdata);
@@ -2803,12 +2803,12 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         if (outlen < 4 || outdata == NULL) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)outdata < 0) {
+        if (!k1PtrOk(outdata)) {
             return 0x80220081;
         }
         return sceMScmGetSlotState(&D_00006F14[unit], outdata);
     case 0x0203D802:
-        if (__builtin_expect(k1IsUserMode(), 0)) {
+        if (k1IsUserMode()) {
             Kprintf("!!\n");
             return 0x80220081;
         }
@@ -2818,10 +2818,10 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         if (outlen < 4 || outdata == NULL) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+        if (!k1PtrOk(indata)) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)outdata < 0) {
+        if (!k1PtrOk(outdata)) {
             return 0x80220081;
         }
         if (!mscmCheckUid(*(SceUID *)indata)) {
@@ -2845,7 +2845,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         *(s32 *)outdata = i;
         return 0;
     case 0x0201D803:
-        if (__builtin_expect(k1IsUserMode(), 0)) {
+        if (k1IsUserMode()) {
             return 0x80220081;
         }
         if (inlen < 4 || indata == NULL) {
@@ -2854,7 +2854,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         if (*(u32 *)indata > 32) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+        if (!k1PtrOk(indata)) {
             return 0x80220081;
         }
         if (!mscmCheckUid(g_notifyEvf[unit][*(u32 *)indata])) {
@@ -2869,7 +2869,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         if (outdata != NULL) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+        if (!k1PtrOk(indata)) {
             return 0x80220081;
         }
         if (!mscmCheckUid(*(SceUID *)indata)) {
@@ -2898,7 +2898,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         if (outdata != NULL) {
             return 0x80220081;
         }
-        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+        if (!k1PtrOk(indata)) {
             return 0x80220081;
         }
         if (!mscmCheckUid(*(SceUID *)indata)) {
