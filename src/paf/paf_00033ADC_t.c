@@ -920,7 +920,7 @@ struct Res_41A04 {
     s32 Read2(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
     s32 Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 };
-extern "C" s32 func_00041A04(Res_41A04 *, s32, s32, s32, s32, s32);
+extern "C" s32 func_00041A04(Res_41A04 *, s32, void **, u16 *, void **, u32 *);
 
 s32 Res_41A04::Read1(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
@@ -928,7 +928,7 @@ s32 Res_41A04::Read1(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     if (this->type == 1) {
         r = func_0003F7CC((s32) this, p1, (s32) &loc);
         if (r == 0) {
-            r = func_00041A04(this, loc, p2, p3, p4, p5);
+            r = func_00041A04(this, loc, (void **)p2, (u16 *)p3, (void **)p4, (u32 *)p5);
         }
     }
     return r;
@@ -938,11 +938,7 @@ extern "C" s64 sceIoLseek(s32, s64, s32);
 static inline u16 mk2_41A04(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
 }
-extern "C" s32 func_00041A04(Res_41A04 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
-    void **outHandle = (void **)a2;
-    u16 *outType = (u16 *)a3;
-    void **outBuf = (void **)a4;
-    u32 *outSize = (u32 *)a5;
+extern "C" s32 func_00041A04(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
         err = -120;
@@ -983,27 +979,21 @@ fail:
     return err;
 }
 
-extern "C" s32 func_0003651C(Res_41A04 *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_0003651C(Res_41A04 *, s32, void **, u16 *, void **, u32 *, void **, u32 *);
 
 s32 Res_41A04::Read2(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
     if (this->type == 1) {
-        r = func_0003FA44((s32 *)this, p1, &loc);
+        r = func_0003FA44(&this->type, p1, &loc);
         if (r == 0) {
-            r = func_0003651C(this, loc, p2, p3, p4, p5, p6, p7);
+            r = func_0003651C(this, loc, (void **)p2, (u16 *)p3, (void **)p4, (u32 *)p5, (void **)p6, (u32 *)p7);
         }
     }
     return r;
 }
 
-extern "C" s32 func_0003651C(Res_41A04 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    void **outHandle = (void **)a2;
-    u16 *outType = (u16 *)a3;
-    void **outBuf = (void **)a4;
-    u32 *outSize = (u32 *)a5;
-    void **outClut = (void **)a6;
-    u32 *outClutSize = (u32 *)a7;
+extern "C" s32 func_0003651C(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize, void **outClut, u32 *outClutSize) {
     s32 err;
     if (res->type != 1) {
         err = -120;
@@ -1048,7 +1038,7 @@ fail:
     return err;
 }
 
-extern "C" s32 func_00036828(Res_41A04 *, s32, s32, s32, s32, s32);
+extern "C" s32 func_00036828(Res_41A04 *, s32, void **, u16 *, void **, u32 *);
 
 s32 Res_41A04::Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
@@ -1056,17 +1046,13 @@ s32 Res_41A04::Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     if (this->type == 1) {
         r = func_0003F8BC((s32) this, p1, (s32) &loc);
         if (r == 0) {
-            r = func_00036828(this, loc, p2, p3, p4, p5);
+            r = func_00036828(this, loc, (void **)p2, (u16 *)p3, (void **)p4, (u32 *)p5);
         }
     }
     return r;
 }
 
-extern "C" s32 func_00036828(Res_41A04 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
-    void **outHandle = (void **)a2;
-    u16 *outType = (u16 *)a3;
-    void **outBuf = (void **)a4;
-    u32 *outSize = (u32 *)a5;
+extern "C" s32 func_00036828(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
         err = -120;

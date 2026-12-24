@@ -39,7 +39,6 @@ struct Dtor_48804;
 extern Dtor_48804 *D_000E1F3C;
 extern void *D_000E1F40;
 extern "C" void sceDisplaySetMode(s32, s32, s32);
-extern "C" void func_0008D878(void *);
 extern "C" void func_000A80E4(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void func_0003EA1C(void *, RcPtr_46888);
 extern "C" void func_0003EB54(void *, s32, s32);
@@ -48,7 +47,7 @@ extern "C" void func_0004851C(s32 a0, s32 a1, s32 a2, void *a3) {
     RcPtr_46888 surf(0);
     if (a0 == 1) {
         void *s = ::operator new(0x7C);
-        func_0008D878(s);
+        func_0008D878((void **)s);
         func_0000AC60((s32) &surf, (s32) s);
     } else {
         void *s = ::operator new(0x7C);

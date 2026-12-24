@@ -6487,7 +6487,7 @@ s32 func_00010FF4(s32 arg0, s32 arg1);
 void func_0003E8D0(void **p);
 struct Res_11418;
 #if FW_VERSION == 100
-s32 func_00011418(struct Res_11418 *, s32, s32, s32, s32, s32);
+s32 func_00011418(struct Res_11418 *, s32, void **, u16 *, void **, u32 *);
 #else
 s32 func_00011418(s32 *, s32, s32, s32, s32, s32);
 #endif
@@ -6542,7 +6542,8 @@ s32 func_000120D4(PSJSObject *arg0, s32 arg1);
 s32 func_000120D4(s32 arg0, s32 arg1);
 #endif
 s32 *func_00012108(void);
-s32 func_00012214(s32, s32, s32);
+struct Loader_12214;
+s32 func_00012214(struct Loader_12214 *, s32, s32);
 s32 func_00012300(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_00012314(PSJSObject *arg0, s32 arg1);
@@ -6776,12 +6777,16 @@ void func_0001E09C(void);
 s32 func_0001E0BC(s32);
 void func_0001E1C8(struct Unk_func_0001E1C8_0 *arg0);
 void func_0001E4F0(struct Unk_func_0001E4F0_0 *arg0);
-void func_0001E8B4(struct Unk_func_0001E8B4_0 *arg0);
-void func_0001E8D0(struct Unk_func_0001E8D0_0 *arg0);
+struct PafPngCtxBase {
+    u8 pad0[4];
+    s32 png;
+};
+void func_0001E8B4(struct PafPngCtxBase *arg0);
+void func_0001E8D0(struct PafPngCtxBase *arg0);
 void func_0001E8EC(struct Unk_func_0001E8EC_0 *arg0);
-void func_0001E908(struct Unk_func_0001E908_0 *arg0);
-void func_0001E924(struct Unk_func_0001E924_0 *arg0);
-void func_0001E940(struct Unk_func_0001E940_0 *arg0);
+void func_0001E908(struct PafPngCtxBase *arg0);
+void func_0001E924(struct PafPngCtxBase *arg0);
+void func_0001E940(struct PafPngCtxBase *arg0);
 M2C_UNK func_0001F0C4(s32);
 M2C_UNK func_0001F1D0(s32);
 void func_0001F20C(void);
@@ -9840,8 +9845,8 @@ void func_0008BF8C(s32, void *);
 s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
 #endif
 s32 func_00096834(void *p, char *dst, s32 max);
-void func_0008D820(void *p);
-void func_0008D878(void *p);
+void func_0008D820(void **t);
+void func_0008D878(void **t);
 void func_0004CDAC(void *);
 void func_0004C884(void *);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
@@ -10036,14 +10041,14 @@ extern const unsigned short D_000FF300[];
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 #if FW_VERSION == 100
-s32 func_00035E38(struct Res_11418 *, s32, s32, s32, s32, s32, s32, s32);
+s32 func_00035E38(struct Res_11418 *, s32, void **, u16 *, void **, u32 *, void **, u32 *);
 #else
 s32 func_00035E38(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 #if FW_VERSION == 100
-s32 func_00036144(struct Res_11418 *, s32, s32, s32, s32, s32);
+s32 func_00036144(struct Res_11418 *, s32, void **, u16 *, void **, u32 *);
 #else
 s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
 #endif

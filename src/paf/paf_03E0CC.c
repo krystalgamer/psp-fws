@@ -1370,9 +1370,7 @@ s32 Img_40750::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     return 1;
 }
 
-struct PngCtx518A0 {
-    u8 pad0[4];
-    s32 png;
+struct PngCtx518A0 : PafPngCtxBase {
     s32 info;
     u8 padC[0x30 - 0xC];
     s32 f30;
@@ -1446,22 +1444,22 @@ s32 PngDec_51D84::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_51D84 *a5, s32
     }
     s32 stride = func_0004A074(a5, 0);
     if (__builtin_expect(flags & 1, 0)) {
-        func_00052B98((Unk_func_00052B98_0 *)this);
+        func_00052B98(this);
     }
     if (__builtin_expect(flags & 2, 0)) {
-        func_00052BB4((Unk_func_00052BB4_0 *)this);
+        func_00052BB4(this);
     }
     if (__builtin_expect(flags & 4, 0)) {
         ((void (*)(void *, s32, s32))func_00052BD0)(this, 0xFF, 1);
     }
     if (__builtin_expect(flags & 8, 0)) {
-        func_00052BEC((Unk_func_00052BEC_0 *)this);
+        func_00052BEC(this);
     }
     if (__builtin_expect(flags & 0x10, 0)) {
-        func_00052C08((Unk_func_00052C08_0 *)this);
+        func_00052C08(this);
     }
     if (__builtin_expect(flags & 0x20, 0)) {
-        func_00052C24((Unk_func_00052C24_0 *)this);
+        func_00052C24(this);
     }
     return func_00052CB4(this, *(void **)func_000498D8((Unk_func_000498D8_0 *)a3, 0), stride, (void *)a6, (void *)a7) != 0;
 }
@@ -1778,28 +1776,28 @@ s32 PngReader_52AF0::Read() {
     return r;
 }
 
-void func_00052B98(struct Unk_func_00052B98_0 *arg0) {
-    func_000A0B78(arg0->unk4);
+void func_00052B98(struct PafPngCtxBase *arg0) {
+    func_000A0B78(arg0->png);
 }
 
-void func_00052BB4(struct Unk_func_00052BB4_0 *arg0) {
-    png_set_packing(arg0->unk4);
+void func_00052BB4(struct PafPngCtxBase *arg0) {
+    png_set_packing(arg0->png);
 }
 
 void func_00052BD0(struct Unk_func_00052BD0_0 *arg0) {
     func_000AC6C0(arg0->unk4);
 }
 
-void func_00052BEC(struct Unk_func_00052BEC_0 *arg0) {
-    func_000A0B68(arg0->unk4);
+void func_00052BEC(struct PafPngCtxBase *arg0) {
+    func_000A0B68(arg0->png);
 }
 
-void func_00052C08(struct Unk_func_00052C08_0 *arg0) {
-    func_000A15F8(arg0->unk4);
+void func_00052C08(struct PafPngCtxBase *arg0) {
+    func_000A15F8(arg0->png);
 }
 
-void func_00052C24(struct Unk_func_00052C24_0 *arg0) {
-    func_000A15C8(arg0->unk4);
+void func_00052C24(struct PafPngCtxBase *arg0) {
+    func_000A15C8(arg0->png);
 }
 
 extern "C" s32 png_get_tRNS(s32, s32, s32, s32, s32 *);
