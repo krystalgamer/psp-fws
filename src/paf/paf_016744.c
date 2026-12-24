@@ -1567,8 +1567,7 @@ void CtxImpl_1A22C::Destroy() {
 }
 
 M2C_UNK CtxImpl_1A22C::PopFrame() {
-    CtxImpl_1A22C *self = (CtxImpl_1A22C *)((s32 *)this);
-    DTOR_BODY_1A22C(self);
+    DTOR_BODY_1A22C(this);
 }
 #undef DTOR_BODY_1A22C
 #else
