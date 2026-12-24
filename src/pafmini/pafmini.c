@@ -5624,9 +5624,9 @@ extern "C" void func_0000B558(int *p) {
 }
 
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
-    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
-        func_00011C1C(((struct PafViewObj *) arg0)->unk54);
-        ((struct PafViewObj *) arg0)->unk54 = 0;
+    if (arg0->unk1E0 == 0) {
+        func_00011C1C(arg0->unk54);
+        arg0->unk54 = 0;
     }
 }
 
@@ -5638,9 +5638,9 @@ extern "C" void func_0000B5C8(int *p) {
 }
 
 void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
-    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
-        func_00011C1C(((struct PafViewObj *) arg0)->unk58);
-        ((struct PafViewObj *) arg0)->unk58 = 0;
+    if (arg0->unk1E0 == 0) {
+        func_00011C1C(arg0->unk58);
+        arg0->unk58 = 0;
     }
 }
 
@@ -5662,9 +5662,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A634);
 
 #if FW_VERSION < 250
 void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
-    if (((struct PafViewObj201 *) arg0)->unk1E0 == 0) {
-        func_00011C1C(((struct PafViewObj201 *) arg0)->unk5C);
-        ((struct PafViewObj201 *) arg0)->unk5C = 0;
+    if (arg0->unk1E0 == 0) {
+        func_00011C1C(arg0->unk5C);
+        arg0->unk5C = 0;
     }
 }
 #endif
@@ -6971,7 +6971,7 @@ s32 func_0000CB68(void *arg0) {
 }
 
 void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0) {
-    PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (u8 *)arg0 + 0xC);
+    PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (s32 *)((u8 *)arg0 + 0xC));
     func_0000CDBC(arg0);
 }
 

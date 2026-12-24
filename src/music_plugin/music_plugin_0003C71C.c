@@ -813,14 +813,14 @@ Class_0005F7C8::~Class_0005F7C8() {
 }
 
 s32 Class_0005F7C8::Load() {
-    register s32 r __asm__("$3") = Class_0005F800::Load(); /* stand-in */
-    if (r >= 0) {
-        unk2C = GetU8(0x34C);
-        unk30 = GetU8(0x34D);
-        unk34 = GetU8(0x36D);
-        r = 0;
+    s32 r = Class_0005F800::Load();
+    if (r < 0) {
+        return r;
     }
-    return r;
+    unk2C = GetU8(0x34C);
+    unk30 = GetU8(0x34D);
+    unk34 = GetU8(0x36D);
+    return 0;
 }
 
 void Class_0005F800::GetTitle(char *buf, s32 len) {

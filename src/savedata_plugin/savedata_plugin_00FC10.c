@@ -120,19 +120,19 @@ void func_00010104(u8 mask, bool on) {
     }
 }
 
-void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000D850(arg0);
-    ((SpDlg103 *)arg0)->unk08 = arg3;
-    ((SpDlg103 *)arg0)->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    arg0->unk08 = arg3;
+    arg0->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-s32 func_0000D850(s32 arg0) {
+s32 func_0000D850(SpDlg103 *arg0) {
     s32 var_v0;
 
-    var_v0 = ((SpDlg103 *)arg0)->unk0C;
+    var_v0 = arg0->unk0C;
     if (var_v0 != 0) {
         var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
-        ((SpDlg103 *)arg0)->unk0C = 0;
+        arg0->unk0C = 0;
     }
     return var_v0;
 }

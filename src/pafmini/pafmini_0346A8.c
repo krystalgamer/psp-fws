@@ -6041,32 +6041,25 @@ void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000510D4);
-#endif
-
-#if FW_VERSION == 282
-void func_000510D4(struct Unk_func_000510D4_0 *arg0) {
-    arg0->unk0 = &D_000D7E70;
-    ((paf::Cond *) ((Unk_scePaf_1B043852_0*) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk24);
-    func_00051184((s32) ((u8 *)arg0 + 0x14));
-    func_00051184((s32) ((u8 *)arg0 + 8));
-    _ZN3paf6ThreadD2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051128);
 #endif
 
 #if FW_VERSION == 282
-void func_00051128(struct Unk_func_00051128_0 *arg0) {
-    arg0->unk0 = &D_000D7E70;
-    ((paf::Cond *) ((Unk_scePaf_1B043852_0*) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk24);
-    func_00051184((s32) ((u8 *)arg0 + 0x14));
-    func_00051184((s32) ((u8 *)arg0 + 8));
-    _ZN3paf6ThreadD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+class Class_000D7E70 : public paf::Thread {
+public:
+    u8 unk8[0xC];
+    u8 unk14[0xC];
+    s32 unk20;
+    s32 unk24;
+    u8 unk28[0x10];
+    virtual ~Class_000D7E70();
+};
+
+Class_000D7E70::~Class_000D7E70() {
+    ((paf::Cond *)this->unk28)->paf::Cond::~Cond();
+    sceKernelDeleteSema(this->unk24);
+    func_00051184((s32)this->unk14);
+    func_00051184((s32)this->unk8);
 }
 #endif
 

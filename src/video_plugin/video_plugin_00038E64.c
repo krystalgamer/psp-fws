@@ -36,13 +36,29 @@ struct Base45158 {
     Cx_00043A98 m2C; u8 pad38[8];
     Cx_00043A98 m40; u8 pad4C[8];
     Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual ~Base45158() {}
+    virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
     virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+};
+
+class Class_00043FD0_NV {
+public:
+    virtual void w0(); virtual void w1(); virtual void w2();
+    virtual void w3(); virtual void w4();
+    Class_00043FD0_NV(M2C_UNK, M2C_UNK);
+    ~Class_00043FD0_NV();
+    u8 pad04[0x34];
+};
+
+class Class_00043FF0_NV {
+public:
+    virtual void z0(); virtual void z1(); virtual void z2();
+    ~Class_00043FF0_NV();
 };
 
 struct AvcBuf38E8C {
@@ -96,7 +112,7 @@ struct FixedPoolPcm {
     FixedPoolPcm() : pool((void *)buf, 2, sizeof(PcmBuf38E8C)) {}
 };
 
-class Class_000450B0 : public Base45158, public Class_00043FD0, public Class_00043FF0 {
+class Class_000450B0 : public Base45158, public Class_00043FD0_NV, public Class_00043FF0_NV {
 public:
     s32 state90;
     s32 pad94;
@@ -131,12 +147,13 @@ public:
     u8 buf99C[0x80];
     Thread38E8C thread;
     Class_000450B0();
+    virtual ~Class_000450B0();
 };
 
 Class_000450B0::Class_000450B0()
     : Base45158(),
-      Class_00043FD0((M2C_UNK)D_00045030, (M2C_UNK)D_00045024),
-      Class_00043FF0(),
+      Class_00043FD0_NV((M2C_UNK)D_00045030, (M2C_UNK)D_00045024),
+      Class_00043FF0_NV(),
       m9C(D_0004503C),
       mCC(D_00045048),
       avcPool(),
@@ -159,7 +176,7 @@ Class_000450B0::Class_000450B0()
     for (s32 i = 0; i < 3; i++) {
         idx788[i] = i;
     }
-    func_0002B9C0((s32)(Class_00043FF0 *)this, (s32)thread.obj5C, (s32)this);
+    func_0002B9C0((s32)(Class_00043FF0_NV *)this, (s32)thread.obj5C, (s32)this);
     func_0003EED8((char *)&thread);
     mpeg940 = new s32;
     ddrTop94C = D_00045A6C;
@@ -243,305 +260,81 @@ Class_000450B0::Class_000450B0()
 extern "C" s32 sceMpegUnRegistStream(...);
 extern "C" void sceMpegAvcDecodeStop(...);
 extern "C" void sceMpegDelete(...);
-extern "C" void func_0003E8F4(char *);
-extern "C" void d44158_d2(...) __asm__("_ZN14Class_00044158D2Ev");
-extern "C" void d43ff0_d2(...) __asm__("_ZN14Class_00043FF0D2Ev");
-extern "C" void d43fd0_d2(...) __asm__("_ZN14Class_00043FD0D2Ev");
-extern char D_000450B0[], D_00045158[];
+extern "C" void func_0003E8F4(void *);
+extern char D_00045158[];
 
-s32 func_0003984C(char *p) {
-    char *vt = D_000450B0;
-    *(char **) (p + 0x54) = vt + 0x78;
-    *(char **) (p + 0x8C) = vt + 0x94;
-    *(char **) p = vt;
+Class_000450B0::~Class_000450B0() {
     {
         s32 i = 0;
-        char **q = (char **) (p + 0x958);
+        void **q = (void **) buf958;
         do {
-            char *v = *q;
+            void *v = *q;
             i++;
             q++;
             if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            sceMpegUnRegistStream(mpeg940, v);
         } while (i < 9);
     }
     {
         s32 i = 0;
-        char **q = (char **) (p + 0x97C);
+        void **q = (void **) buf97C;
         do {
-            char *v = *q;
+            void *v = *q;
             i++;
             q++;
             if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            sceMpegUnRegistStream(mpeg940, v);
         } while (i < 8);
     }
     {
         s32 i = 0;
-        char **q = (char **) (p + 0x99C);
+        void **q = (void **) buf99C;
         do {
-            char *v = *q;
+            void *v = *q;
             i++;
             q++;
             if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            sceMpegUnRegistStream(mpeg940, v);
         } while (i < 32);
     }
     char stk[4];
-    sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
-    sceMpegDelete(*(s32 *) (p + 0x940));
-    if (*(s32 *) (p + 0x944)) ::operator delete[]((void *)(*(s32 *) (p + 0x944)));
-    ::operator delete((void *)(*(void **) (p + 0x940)));
+    sceMpegAvcDecodeStop(mpeg940, 0, 0, stk);
+    sceMpegDelete(mpeg940);
+    if (mpegBuf944) ::operator delete[](mpegBuf944);
+    ::operator delete(mpeg940);
     {
-        char **q = (char **) (p + 0x7C4);
+        void **q = &avcPool.buf[0].au;
         s32 i = 2;
         do {
-            ::operator delete((void *)(*q));
+            ::operator delete(*q);
             i--;
-            q = (char **) ((char *) q + 0x38);
+            q = (void **)((char *) q + sizeof(AvcBuf38E8C));
         } while (i >= 0);
     }
-    char **r = (char **) (p + 0x878);
-    s32 n = 3;
-    do {
-        char *o = *r;
-        n--;
-        r = (char **) ((char *) r + 0x1C);
-        sce_paf_private_free(*(s32 *) (o + 0x10));
-        ::operator delete((void *)(o));
-    } while (n >= 0);
-    r = (char **) (p + 0x904);
-    n = 1;
-    do {
-        char *o = *r;
-        n--;
-        r = (char **) ((char *) r + 0x14);
-        sce_paf_private_free(*(s32 *) (o + 0x10));
-        ::operator delete((void *)(o));
-    } while (n >= 0);
-    if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
-    func_0003E8F4(p + 0xA1C);
-    char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
-    sce_paf_private_free(*(s32 *) (p + 0x920));
-    ((Class_00044158 *)(p + 0x938))->Class_00044158::~Class_00044158();
-    sce_paf_private_free(*(s32 *) (p + 0x8D8));
-    ((Class_00044158 *)(p + 0x8F0))->Class_00044158::~Class_00044158();
-    sce_paf_private_free(*(s32 *) (p + 0x848));
-    ((Class_00044158 *)(p + 0x860))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0xCC))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0x9C))->Class_00044158::~Class_00044158();
-    d43ff0_d2(p + 0x8C);
-    d43fd0_d2(p + 0x54);
-    *(char **) p = D_00045158;
-    *(char **) m40 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x48))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m40);
-    *(char **) m2c = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x34))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m2c);
-    *(char **) m18 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x20))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m18);
-    *(char **) m4 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0xC))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m4);
-}
-
-s32 func_00039AE4(char *p) {
-    char *vt = D_000450B0;
-    *(char **) (p + 0x54) = vt + 0x78;
-    *(char **) (p + 0x8C) = vt + 0x94;
-    *(char **) p = vt;
     {
-        s32 i = 0;
-        char **q = (char **) (p + 0x958);
+        void **r = &atracPool.buf[0].au;
+        s32 n = 3;
         do {
-            char *v = *q;
-            i++;
-            q++;
-            if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-        } while (i < 9);
+            char *o = (char *) *r;
+            n--;
+            r = (void **)((char *) r + sizeof(AtracBuf38E8C));
+            sce_paf_private_free(*(s32 *) (o + 0x10));
+            ::operator delete(o);
+        } while (n >= 0);
     }
     {
-        s32 i = 0;
-        char **q = (char **) (p + 0x97C);
+        void **r = &pcmPool.buf[0].au;
+        s32 n = 1;
         do {
-            char *v = *q;
-            i++;
-            q++;
-            if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-        } while (i < 8);
+            char *o = (char *) *r;
+            n--;
+            r = (void **)((char *) r + sizeof(PcmBuf38E8C));
+            sce_paf_private_free(*(s32 *) (o + 0x10));
+            ::operator delete(o);
+        } while (n >= 0);
     }
-    {
-        s32 i = 0;
-        char **q = (char **) (p + 0x99C);
-        do {
-            char *v = *q;
-            i++;
-            q++;
-            if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-        } while (i < 32);
-    }
-    char stk[4];
-    sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
-    sceMpegDelete(*(s32 *) (p + 0x940));
-    if (*(s32 *) (p + 0x944)) ::operator delete[]((void *)(*(s32 *) (p + 0x944)));
-    ::operator delete((void *)(*(void **) (p + 0x940)));
-    {
-        char **q = (char **) (p + 0x7C4);
-        s32 i = 2;
-        do {
-            ::operator delete((void *)(*q));
-            i--;
-            q = (char **) ((char *) q + 0x38);
-        } while (i >= 0);
-    }
-    char **r = (char **) (p + 0x878);
-    s32 n = 3;
-    do {
-        char *o = *r;
-        n--;
-        r = (char **) ((char *) r + 0x1C);
-        sce_paf_private_free(*(s32 *) (o + 0x10));
-        ::operator delete((void *)(o));
-    } while (n >= 0);
-    r = (char **) (p + 0x904);
-    n = 1;
-    do {
-        char *o = *r;
-        n--;
-        r = (char **) ((char *) r + 0x14);
-        sce_paf_private_free(*(s32 *) (o + 0x10));
-        ::operator delete((void *)(o));
-    } while (n >= 0);
-    if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
-    func_0003E8F4(p + 0xA1C);
-    char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
-    sce_paf_private_free(*(s32 *) (p + 0x920));
-    ((Class_00044158 *)(p + 0x938))->Class_00044158::~Class_00044158();
-    sce_paf_private_free(*(s32 *) (p + 0x8D8));
-    ((Class_00044158 *)(p + 0x8F0))->Class_00044158::~Class_00044158();
-    sce_paf_private_free(*(s32 *) (p + 0x848));
-    ((Class_00044158 *)(p + 0x860))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0xCC))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0x9C))->Class_00044158::~Class_00044158();
-    d43ff0_d2(p + 0x8C);
-    d43fd0_d2(p + 0x54);
-    *(char **) p = D_00045158;
-    *(char **) m40 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x48))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m40);
-    *(char **) m2c = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x34))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m2c);
-    *(char **) m18 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x20))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m18);
-    *(char **) m4 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0xC))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m4);
-}
-
-s32 func_00039D7C(char *p) {
-    char *vt = D_000450B0;
-    *(char **) (p + 0x54) = vt + 0x78;
-    *(char **) (p + 0x8C) = vt + 0x94;
-    *(char **) p = vt;
-    {
-        s32 i = 0;
-        char **q = (char **) (p + 0x958);
-        do {
-            char *v = *q;
-            i++;
-            q++;
-            if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-        } while (i < 9);
-    }
-    {
-        s32 i = 0;
-        char **q = (char **) (p + 0x97C);
-        do {
-            char *v = *q;
-            i++;
-            q++;
-            if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-        } while (i < 8);
-    }
-    {
-        s32 i = 0;
-        char **q = (char **) (p + 0x99C);
-        do {
-            char *v = *q;
-            i++;
-            q++;
-            if (!v) break;
-            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-        } while (i < 32);
-    }
-    char stk[4];
-    sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
-    sceMpegDelete(*(s32 *) (p + 0x940));
-    if (*(s32 *) (p + 0x944)) ::operator delete[]((void *)(*(s32 *) (p + 0x944)));
-    ::operator delete((void *)(*(void **) (p + 0x940)));
-    {
-        char **q = (char **) (p + 0x7C4);
-        s32 i = 2;
-        do {
-            ::operator delete((void *)(*q));
-            i--;
-            q = (char **) ((char *) q + 0x38);
-        } while (i >= 0);
-    }
-    char **r = (char **) (p + 0x878);
-    s32 n = 3;
-    do {
-        char *o = *r;
-        n--;
-        r = (char **) ((char *) r + 0x1C);
-        sce_paf_private_free(*(s32 *) (o + 0x10));
-        ::operator delete((void *)(o));
-    } while (n >= 0);
-    r = (char **) (p + 0x904);
-    n = 1;
-    do {
-        char *o = *r;
-        n--;
-        r = (char **) ((char *) r + 0x14);
-        sce_paf_private_free(*(s32 *) (o + 0x10));
-        ::operator delete((void *)(o));
-    } while (n >= 0);
-    if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
-    func_0003E8F4(p + 0xA1C);
-    char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
-    sce_paf_private_free(*(s32 *) (p + 0x920));
-    ((Class_00044158 *)(p + 0x938))->Class_00044158::~Class_00044158();
-    sce_paf_private_free(*(s32 *) (p + 0x8D8));
-    ((Class_00044158 *)(p + 0x8F0))->Class_00044158::~Class_00044158();
-    sce_paf_private_free(*(s32 *) (p + 0x848));
-    ((Class_00044158 *)(p + 0x860))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0xCC))->Class_00044158::~Class_00044158();
-    ((Class_00044158 *)(p + 0x9C))->Class_00044158::~Class_00044158();
-    d43ff0_d2(p + 0x8C);
-    d43fd0_d2(p + 0x54);
-    *(char **) p = D_00045158;
-    *(char **) m40 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x48))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m40);
-    *(char **) m2c = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x34))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m2c);
-    *(char **) m18 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0x20))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m18);
-    *(char **) m4 = (char *) &D_00043A98;
-    ((Class_000440B8 *)(p + 0xC))->Class_000440B8::~Class_000440B8();
-    d44158_d2(m4);
-    ::operator delete((void *)(p));
+    if (*(volatile s32 *) &m770) sceIoClose(*(volatile s32 *) &m770);
+    func_0003E8F4(&thread);
 }
 
 void func_0003A01C(s32 arg0) {

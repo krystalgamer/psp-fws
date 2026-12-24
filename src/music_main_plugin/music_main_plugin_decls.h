@@ -871,6 +871,13 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_0009BCC8_Typed : public Class_0009BCC8 {
+public:
+    Class_0009BCC8_Typed(s32 type) { this->unk28 = type; }
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00097AA8 is data (vptr = label - 8 + 8) */
 class Class_00097AA8 : public Class_0009BCC8 {
 public:
@@ -7673,7 +7680,6 @@ extern M2C_UNK func_00072530;
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 s32 Job_isCanceled(...);
-s32 _ZN14Class_0009BCC8C2Ev(void);
 M2C_UNK _ZN14Class_0009C318D0Ev(s32);
 M2C_UNK _ZN14Class_0009EAF0D0Ev(s32);
 M2C_UNK _ZN14Class_0009EB60D0Ev(s32);
@@ -7688,7 +7694,6 @@ M2C_UNK _ZN14Class_000A2000D0Ev(s32);
 M2C_UNK _ZN14Class_000A25E8D0Ev(s32);
 M2C_UNK _ZN14Class_000A26A0D0Ev(s32);
 s32 _ZN14Class_000A2720D0Ev(s32, s32, s32);
-s32 _ZN14Class_000A2720D1Ev(s32, s32, s32);
 M2C_UNK _ZN14Class_000A27F0D0Ev(s32);
 M2C_UNK _ZN14Class_000A2868D0Ev(s32);
 s32 _ZN14Class_000B9340D0Ev(s32);

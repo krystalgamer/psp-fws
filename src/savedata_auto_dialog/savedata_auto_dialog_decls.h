@@ -1912,7 +1912,7 @@ void func_00008274(SuPageCtx *arg0);
 struct Obj82F8;
 void func_000082F8(struct Obj82F8 *g, s32 a);
 #if FW_VERSION == 100
-void func_00008434(s32);
+void func_00008434(SuPageCtx *);
 #else
 s32 func_00008434(s32);
 #endif
@@ -1947,7 +1947,7 @@ s32 func_00008F64(SuStateObj *arg0);
 void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00009020(s32 h, u8 *buf);
 void func_00009204(s32);
-void func_00009220(s32 arg0);
+void func_00009220(SuEntryTable *arg0);
 s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
 #if FW_VERSION != 100
 s32 func_0000927C(s32);
@@ -2056,7 +2056,7 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000B134(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000B168(s32, s32, s32, s32);
 s32 func_0000B19C(struct Unk_func_0000B19C_0 *arg0);
-void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b);
+void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
 void func_0000B228(void);
 s32 func_0000B270(void);
 s32 func_0000B288(s32, s32, s32);

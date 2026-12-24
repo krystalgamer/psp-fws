@@ -1129,3 +1129,5 @@ png_destroy_struct = 0x00020E18; // type:func
 png_destroy_struct_2 = 0x00020E38; // type:func
 png_malloc = 0x00020E78; // type:func
 png_free = 0x00020F4C; // type:func
+_ZN14Class_000D7E70D1Ev = 0x000510D4; // type:func
+_ZN14Class_000D7E70D0Ev = 0x00051128; // type:func

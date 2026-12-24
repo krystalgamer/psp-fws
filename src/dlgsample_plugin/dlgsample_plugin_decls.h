@@ -44,7 +44,22 @@ extern char D_00000524[]; /* crtstuff frame_dummy object */
 extern s32 D_0000053C;
 extern u8 D_00000540;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
-extern char _ZNSbIwSt11char_traitsIwESaIwEE4_Rep20_S_empty_rep_storageE[] __attribute__((weak));
+#ifdef __cplusplus
+extern "C++" {
+namespace std {
+template <class C> struct char_traits {};
+template <class T> class allocator {};
+template <class C, class Tr, class Al> class basic_string {
+public:
+    struct _Rep {
+        static char _S_empty_rep_storage[];
+    };
+};
+typedef basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> > wstring;
+template <> char wstring::_Rep::_S_empty_rep_storage[] __attribute__((weak));
+}
+}
+#endif
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 

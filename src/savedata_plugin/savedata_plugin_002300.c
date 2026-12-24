@@ -1001,7 +1001,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     }
     {
         SurfRC4158 tex;
-        _ZNK3paf4View10GetTextureEPKc((s32 *)&tex, (s32)o->host1C->GetView(), D_00020A40);
+        new (&tex) paf::SurfaceRCPtr<paf::Surface>(o->host1C->GetView()->GetTexture(D_00020A40));
         if (tex.ok()) {
             ((XmListVt4158 *)o->list38)->SetTexV(tex, (item->idx10 << 16) | 0xA);
         }

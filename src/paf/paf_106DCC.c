@@ -115,12 +115,12 @@ extern "C" s32 func_00106F18(struct PafTimerOwner *arg0) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F18);
 #endif
 
-void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
-    struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;
-    D_001A7CC0.unk0 = (s32) arg0->unk0;
-    D_001A7CC0.unk4 = (s32) arg0->unk4;
-    D_001A7CC0.unk8 = (s32) arg0->unk8;
-    D_001A7CC0.unkC = (s32) arg0->unkC;
+void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
+    const struct Unk_scePaf_D4C6CC7A_0 *c = (const struct Unk_scePaf_D4C6CC7A_0 *) &v;
+    D_001A7CC0.unk0 = (s32) c->unk0;
+    D_001A7CC0.unk4 = (s32) c->unk4;
+    D_001A7CC0.unk8 = (s32) c->unk8;
+    D_001A7CC0.unkC = (s32) c->unkC;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C1F8);
@@ -5963,7 +5963,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116FB4);
 #if FW_VERSION == 100
 struct S_117084 {
     char pad[0x3C];
-    s32 (*copy)(void *, s32, s32);
+    s32 (*copy)(s32, s32, s32);
     s32 count;
 };
 struct N_117084 {
@@ -5975,7 +5975,7 @@ struct N_117084 {
 extern "C" s32 func_00117084(S_117084 *p, N_117084 *n, s32 r);
 
 extern "C" s32 func_00117084(S_117084 *p, N_117084 *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {
@@ -6004,7 +6004,7 @@ struct N_117100 {
 extern "C" s32 func_00117100(S_117084 *p, N_117100 *n, s32 r);
 
 extern "C" s32 func_00117100(S_117084 *p, N_117100 *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {
@@ -6033,7 +6033,7 @@ struct N_11717C {
 extern "C" s32 func_0011717C(S_117084 *p, N_11717C *n, s32 r);
 
 extern "C" s32 func_0011717C(S_117084 *p, N_11717C *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {
@@ -6062,7 +6062,7 @@ struct N_1171F8 {
 extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, s32 r);
 
 extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {

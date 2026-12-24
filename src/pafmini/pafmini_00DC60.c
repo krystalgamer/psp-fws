@@ -138,7 +138,7 @@ s32 func_0000CB68(void *arg0) {
 }
 
 void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0) {
-    PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (u8 *)arg0 + 0xC);
+    PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (s32 *)((u8 *)arg0 + 0xC));
     func_0000CDBC(arg0);
 }
 

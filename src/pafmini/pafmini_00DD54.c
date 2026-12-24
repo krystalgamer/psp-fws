@@ -2093,11 +2093,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEA18);
 Class_000FE940::~Class_000FE940() {
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00025A28);
-
-void func_00025A58(s32 **arg0) {
-    _ZN10PSJSObjectC2ERK11PSJSContext();
-    *arg0 = &D_000FE988;
+Class_000FE988::Class_000FE988(PSJSContext const &c) : PSJSObject(c) {
 }
 
 s32 func_00025A88(s32 arg0, s32 arg1) {

@@ -1275,7 +1275,7 @@ public:
 namespace paf {
 class Thread {
 public:
-    u8 pad0[4];
+    virtual ~Thread();
     s32 unk4;
     void Join();
 };
@@ -1363,7 +1363,7 @@ public:
 namespace paf {
 class PhAppearXmItem {
 public:
-    void SetDefaultLabelColor(vec4 const&);
+    static void SetDefaultLabelColor(vec4 const&);
 };
 }
 #endif
@@ -1410,11 +1410,7 @@ public:
     static void operator delete[](void *);
     void Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
-#if FW_VERSION == 100
-    int SetAttr(psjsname const&, PSJSValue const&);
-#else
     void SetAttr(psjsname const&, PSJSValue const&);
-#endif
     ~PSJSValue() { if (impl) impl->DecRef(); }
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
@@ -2228,7 +2224,9 @@ struct Unk_func_00001E34_0 {
 };
 
 struct Unk_func_0000A6DC_0 {
-    u8 pad0[0xF8];
+    u8 pad0[0xF0];
+    s32 unkF0;
+    s32 unkF4;
     s32 unkF8;
 };
 
@@ -2238,24 +2236,45 @@ struct Unk_func_0000ACA8_0 {
 };
 
 struct Unk_func_0000C0A0_0 {
+#if FW_VERSION < 200
+    u8 pad0[0x54 + LAYOUT_150_P4];
+    s32 unk54;
+    u8 pad58[0x188];
+    s32 unk1E0;
+#else
     u8 pad0[0x5C];
     s32 unk5C;
     u8 pad60[0x170];
     s32 unk1D0;
+#endif
 };
 
 struct Unk_func_0000C174_0 {
+#if FW_VERSION < 200
+    u8 pad0[0x58 + LAYOUT_150_P4];
+    s32 unk58;
+    u8 pad5C[0x184];
+    s32 unk1E0;
+#else
     u8 pad0[0x60];
     s32 unk60;
     u8 pad64[0x16C];
     s32 unk1D0;
+#endif
 };
 
 struct Unk_func_0000C248_0 {
+#if FW_VERSION < 200
+    u8 pad0[0x5C + LAYOUT_150_P4];
+    s32 unk5C;
+    u8 pad60[0x180];
+    s32 unk1E0;
+#else
     u8 pad0[0x64];
     s32 unk64;
     u8 pad68[0x168];
     s32 unk1D0;
+#endif
 };
 
 struct Unk_func_0000CF4C_temp_v0 {
@@ -3830,6 +3849,9 @@ struct Unk_func_000D3D14_0 {
     u8 pad8[0x8];
     u32 unk10;
     u32 unk14;
+    u8 pad18[4];
+    u32 unk1C;
+    u32 unk20;
 };
 
 struct Unk_func_000D4664_0 {
@@ -3845,6 +3867,11 @@ struct Unk_func_000D4884_0 {
     s32 unk34;
     s32 unk38;
     s32 unk3C;
+    u8 pad40[0x10];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
 };
 
 struct Unk_func_000D4884_1 {
@@ -8443,10 +8470,10 @@ void InputDevice_PspPad_SetAnalogHandler(s32 arg0);
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
-int PAF_Resource_DOMGetNodeChildByID(s32, s32, char const *, s32 *);
-int PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
-M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
-int PAF_Resource_DOMGetNodeNext(s32, s32 *);
+int PAF_Resource_DOMGetNodeChildByID(s32, u8 *, char const *, s32 *);
+int PAF_Resource_DOMGetNodeChildByPos(s32, u8 *, s32, s32 *);
+s32 PAF_Resource_DOMGetNodeFirstChild(u8 *, s32 *);
+int PAF_Resource_DOMGetNodeNext(u8 *, s32 *);
 int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0);
 s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
@@ -8479,17 +8506,14 @@ void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_0019D238D2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
-s32 _ZN3paf6ThreadD2Ev(s32);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetD2Ev(s32);
 #ifdef __cplusplus
 #endif
 void __cxa_pure_virtual(void);
@@ -12784,7 +12808,7 @@ s32 func_000EAAE4(u8 *arg0, s32 arg1);
 void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
-char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 #endif

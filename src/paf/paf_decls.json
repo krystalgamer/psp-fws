@@ -298,7 +298,6 @@
     "_ZN3paf8PhWidget8SetStyleEiii": "M2C_UNK _ZN3paf8PhWidget8SetStyleEiii(void * self, s32 a1, s32 a2, s32 a3);",
     "_ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE": "s32 _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE(s32, s32, s32);",
     "_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE": "s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);",
-    "_ZN3paf8PhWidgetD2Ev": "s32 _ZN3paf8PhWidgetD2Ev(s32);",
     "_ZN3paf8PhXmItem10WidgetTypeEv": "s32 _ZN3paf8PhXmItem10WidgetTypeEv(void);",
     "_ZN3paf8PhXmList10SetItemNumEi": "s32 _ZN3paf8PhXmList10SetItemNumEi(struct Unk_scePaf_4FC2470C_0 *arg0, s32 arg1);",
     "_ZN3paf8PhXmList10SetKeyMaskEi": "s32 _ZN3paf8PhXmList10SetKeyMaskEi(struct Unk_scePaf_C933B3C5_0 *arg0, s32 arg1);",

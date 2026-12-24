@@ -1,57 +1,50 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
-    arg0->unk0 = &D_00199A10;
-    func_000BF204((u8 *)arg0 + 0x28);
-    sceKernelDeleteSema(arg0->unk24);
-    func_000D58C4((u8 *)arg0 + 0x14);
-    func_000D58C4((u8 *)arg0 + 8);
-    _ZN14Class_0019D238D2Ev(arg0);
+class Class_00199A10 : public Class_0019D238 {
+public:
+    u8 unk8[0xC];
+    u8 unk14[0xC];
+    s32 unk20;
+    s32 unk24;
+    u8 unk28[0x10];
+    virtual ~Class_00199A10();
+};
+
+Class_00199A10::~Class_00199A10() {
+    func_000BF204(this->unk28);
+    sceKernelDeleteSema(this->unk24);
+    func_000D58C4(this->unk14);
+    func_000D58C4(this->unk8);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5814);
-#endif
-
-#if FW_VERSION == 100
-void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
-    arg0->unk0 = &D_00199A10;
-    func_000BF204((u8 *)arg0 + 0x28);
-    sceKernelDeleteSema(arg0->unk24);
-    func_000D58C4((u8 *)arg0 + 0x14);
-    func_000D58C4((u8 *)arg0 + 8);
-    _ZN14Class_0019D238D2Ev(arg0);
-    ::operator delete((void *)(arg0));
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5868);
 #endif
 
 #if FW_VERSION == 282
-void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
-    arg0->unk0 = &D_00199A10;
-    ((paf::Cond *) ((Unk_scePaf_1B043852_0* ) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk24);
-    func_000D58C4((s32) ((u8 *)arg0 + 0x14));
-    func_000D58C4((s32) ((u8 *)arg0 + 8));
-    _ZN3paf6ThreadD2Ev((s32) arg0);
-}
+class Class_00199A10 : public paf::Thread {
+public:
+    u8 unk8[0xC];
+    u8 unk14[0xC];
+    s32 unk20;
+    s32 unk24;
+    u8 unk28[0x10];
+    virtual ~Class_00199A10();
+};
 
-void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
-    arg0->unk0 = &D_00199A10;
-    ((paf::Cond *) ((Unk_scePaf_1B043852_0* ) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();
-    sceKernelDeleteSema(arg0->unk24);
-    func_000D58C4((s32) ((u8 *)arg0 + 0x14));
-    func_000D58C4((s32) ((u8 *)arg0 + 8));
-    _ZN3paf6ThreadD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00199A10::~Class_00199A10() {
+    ((paf::Cond *)this->unk28)->paf::Cond::~Cond();
+    sceKernelDeleteSema(this->unk24);
+    func_000D58C4((s32)this->unk14);
+    func_000D58C4((s32)this->unk8);
 }
 #endif
 

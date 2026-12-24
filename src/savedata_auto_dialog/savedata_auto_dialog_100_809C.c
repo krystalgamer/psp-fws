@@ -179,37 +179,37 @@ struct ViewHost {
     virtual paf::View *GetView();
 };
 
-void func_00008434(s32 arg0) {
-    if ((s32)((SuPageCtx *)arg0)->unk58 >= 3) {
+void func_00008434(SuPageCtx *arg0) {
+    if ((s32)arg0->unk58 >= 3) {
         goto run;
     }
     return;
 run:
     switch (func_00001870((void *)arg0)) {
     case 5: {
-        void *w18 = ((SuPageCtx *)((void *)arg0))->jobMgr;
+        void *w18 = arg0->jobMgr;
         s32 job = Job_Start(0, (void (*)())&func_000087CC, (void *)arg0, -1, -1, (void (*)())&func_00008814);
         func_0000AFC4(w18, job);
-        func_0000B084((struct SdMgrB084 *)((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
+        func_0000B084((struct SdMgrB084 *)arg0->jobMgr, job, 2);
         return;
     }
     case 6:
     case 7: {
-        void *root = ((SuPageCtx *)((void *)arg0))->host->GetView24()->PageRoot(D_0001FD5C);
+        void *root = arg0->host->GetView24()->PageRoot(D_0001FD5C);
         if (root != NULL) {
-            void **v1c = (void **)((SuPageCtx *)arg0)->host;
-            s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001FD6C, -1);
+            SuHost *v1c = arg0->host;
+            s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001FD6C, -1);
             struct { VWStr s; s32 pad[6]; } sp;
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((SuStateObj *)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, arg0);
+            func_0000CB64((SuStateObj *)arg0->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
             ((Str_00003AAC *)&sp)->~Str_00003AAC();
         }
         return;
     }
     default:
-        func_0000757C(arg0);
+        func_0000757C((s32)arg0);
         return;
     }
 }
@@ -641,21 +641,21 @@ void Class_0001FDF8::Init() {
     unk14 = 0;
 }
 
-void func_00009220(s32 arg0) {
+void func_00009220(SuEntryTable *arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = (s32)((SuEntryTable *)arg0)->entries;
+    temp_v0 = (s32)arg0->entries;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((SuEntryTable *)arg0)->entries = 0;
+        arg0->entries = 0;
     }
-    var_v0 = (s32)((SuEntryTable *)arg0)->unk14;
+    var_v0 = (s32)arg0->unk14;
     if (var_v0 != 0) {
         ::operator delete[]((void *)var_v0);
-        ((SuEntryTable *)arg0)->unk14 = 0;
+        arg0->unk14 = 0;
     }
-    ((SuEntryTable *)arg0)->loaded = 0;
+    arg0->loaded = 0;
 }
 
 extern "C" s32 func_0000927C(SuEntryTable *arg0, s32 arg1) {
@@ -1646,16 +1646,16 @@ extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
     }
 }
 
-void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b) {
+void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
-    s32 last = ((SuJobCtx *)o)->unk0C - 1;
+    s32 last = o->unk0C - 1;
     s32 n = v->count - 1;
 
     if (func_0000AFB8((SuStateObj *)(o)) != 0) {
         return;
     }
-    if (((SuPageCtx *)(((SuJobCtx *)o)->unk04))->unk51 == 0) {
-        ((SuPageCtx *)(((SuJobCtx *)o)->unk04))->unk51 = 1;
+    if (((SuPageCtx *)(o->unk04))->unk51 == 0) {
+        ((SuPageCtx *)(o->unk04))->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -1676,7 +1676,7 @@ void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b) {
         p->a = a;
         p->b = b;
     }
-    ((SuJobCtx *)o)->unk38 = Job_Start(0, (void (*)()) func_0000AD8C, (s32) o, -1, -1, (s32 (*)(s32)) func_0000AF2C);
+    o->unk38 = Job_Start(0, (void (*)()) func_0000AD8C, (s32) o, -1, -1, (s32 (*)(s32)) func_0000AF2C);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE30);

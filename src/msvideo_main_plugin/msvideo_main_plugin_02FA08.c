@@ -768,14 +768,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000375B4);
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000360B4);
 #else
-void func_000360B4(struct Unk_func_00031804_0 *arg0) {
-    s32 temp_v0;
-
-    _ZN14Class_000B2390C2Ev(arg0);
-    arg0->unk0 = &D_000B25E0;
-    temp_v0 = sce_paf_private_malloc(0x1C8);
-    arg0->unk6DC = temp_v0;
-    arg0->unk6E0 = -1;
+Class_000B25E0::Class_000B25E0() {
+    this->unk6DC = (s32 *)sce_paf_private_malloc(0x1C8);
+    this->unk6E0 = -1;
 }
 #endif
 

@@ -121,12 +121,12 @@ extern "C" int func_00078894(A_00078894 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078894);
 #endif
 
-void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
-    struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;
-    D_000E2000.unk0 = (s32) arg0->unk0;
-    D_000E2000.unk4 = (s32) arg0->unk4;
-    D_000E2000.unk8 = (s32) arg0->unk8;
-    D_000E2000.unkC = (s32) arg0->unkC;
+void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
+    const struct Unk_scePaf_D4C6CC7A_0 *c = (const struct Unk_scePaf_D4C6CC7A_0 *) &v;
+    D_000E2000.unk0 = (s32) c->unk0;
+    D_000E2000.unk4 = (s32) c->unk4;
+    D_000E2000.unk8 = (s32) c->unk8;
+    D_000E2000.unkC = (s32) c->unkC;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9FA8);
@@ -5842,7 +5842,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088930);
 #if FW_VERSION == 100
 struct S_88A00 {
     char pad[0x3C];
-    s32 (*copy)(void *, s32, s32);
+    s32 (*copy)(s32, s32, s32);
     s32 count;
 };
 struct N_88A00 {
@@ -5854,7 +5854,7 @@ struct N_88A00 {
 extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, s32 r);
 
 extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {
@@ -5883,7 +5883,7 @@ struct N_88A7C {
 extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, s32 r);
 
 extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {
@@ -5912,7 +5912,7 @@ struct N_88AF8 {
 extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, s32 r);
 
 extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {
@@ -5941,7 +5941,7 @@ struct N_88B74 {
 extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r);
 
 extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r) {
-    void *dst = (void *)r;
+    s32 dst = r;
     r = -1;
     if (p) {
         if (n) {

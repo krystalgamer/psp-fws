@@ -999,16 +999,16 @@ void func_00002340(void) {
 }
 
 void func_00005B54(void) {
-    s32 temp_s0;
+    NcIface *temp_s0;
 
-    temp_s0 = func_00010424();
+    temp_s0 = (NcIface *)func_00010424();
     func_00001FB0();
-    ((NcIface *)temp_s0)->unk9C = 0;
-    ((NcIface *)temp_s0)->unkA4 = 0;
-    ((NcIface *)temp_s0)->unkC4 = 0;
-    ((NcIface *)temp_s0)->unkC0 = 0;
-    ((NcIface *)temp_s0)->unkBC = 0;
-    ((NcIface *)temp_s0)->unkD0 = 0;
+    temp_s0->unk9C = 0;
+    temp_s0->unkA4 = 0;
+    temp_s0->unkC4 = 0;
+    temp_s0->unkC0 = 0;
+    temp_s0->unkBC = 0;
+    temp_s0->unkD0 = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001EF90), 0, 0);
     func_000056A8(0);
     func_00005C24(0);
@@ -5493,20 +5493,20 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
 
 #if FW_VERSION < 260
 void *func_00002A24(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    NcRbNode *temp_v0;
+    NcRbNode *temp_v0_2;
+    NcRbNode *var_a0;
+    NcRbNode *var_v0;
+    NcRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (NcRbNode *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((NcRbNode *)var_a0)->left;
+        temp_v0 = (NcRbNode *)var_a0->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = ((NcRbNode *)var_v1)->left;
+                temp_v0_2 = (NcRbNode *)var_v1->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -5724,16 +5724,16 @@ void func_00004F54(void) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00003060(void) {
-    s32 temp_s0;
+    NcIface *temp_s0;
 
-    temp_s0 = func_0000D204();
+    temp_s0 = (NcIface *)func_0000D204();
     func_00005798();
-    ((NcIface *)temp_s0)->unk98 = 0;
-    ((NcIface *)temp_s0)->unkA0 = 0;
-    ((NcIface *)temp_s0)->unkC0 = 0;
-    ((NcIface *)temp_s0)->unkBC = 0;
-    ((NcIface *)temp_s0)->unkB8 = 0;
-    ((NcCtx *)(temp_s0))->unkCC = 0;
+    temp_s0->unk98 = 0;
+    temp_s0->unkA0 = 0;
+    temp_s0->unkC0 = 0;
+    temp_s0->unkBC = 0;
+    temp_s0->unkB8 = 0;
+    temp_s0->unkCC = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_00002C90(0);
     func_00005C24(0);
@@ -5754,16 +5754,16 @@ void func_00005B20(void) {
 }
 
 void func_00005B54(void) {
-    s32 temp_s0;
+    NcIface *temp_s0;
 
-    temp_s0 = func_00010424();
+    temp_s0 = (NcIface *)func_00010424();
     func_00005798();
-    ((NcIface *)temp_s0)->unk9C = 0;
-    ((NcIface *)temp_s0)->unkA4 = 0;
-    ((NcIface *)temp_s0)->unkC4 = 0;
-    ((NcIface *)temp_s0)->unkC0 = 0;
-    ((NcIface *)temp_s0)->unkBC = 0;
-    ((NcIface *)temp_s0)->unkD0 = 0;
+    temp_s0->unk9C = 0;
+    temp_s0->unkA4 = 0;
+    temp_s0->unkC4 = 0;
+    temp_s0->unkC0 = 0;
+    temp_s0->unkBC = 0;
+    temp_s0->unkD0 = 0;
     ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_000056A8(0);
     func_00005C24(0);
@@ -12249,8 +12249,8 @@ void func_0000DED8(void) {
     func_0000DE28(0, 0xFFFF);
 }
 
-void func_0000DEF8(void *arg0, s32 arg1) {
-    if (((NcVec *)arg0)->unk8 >= arg1) {
+void func_0000DEF8(NetconfPageStack *arg0, s32 arg1) {
+    if (arg0->capacity >= arg1) {
 
     } else {
         func_0000E0BC((s32) arg0, arg1);

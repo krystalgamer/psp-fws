@@ -1016,6 +1016,7 @@ public:
 /* vtable _ZTV14Class_0005D7B0 is data (vptr = label - 8 + 8) */
 class Class_0005D7B0 : public Class_0005D7C8 {
 public:
+    Class_0005D7B0(void *arg1, s32 arg2);
     Class_0005D7B0(s32 arg1, s32 arg2);
     virtual ~Class_0005D7B0();
 };
@@ -3557,7 +3558,6 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 _ZN14Class_0005D5C8D2Ev(s32);
-void _ZN14Class_0005D7C8C2Ev(struct Unk_func_0004E4E8_0 *arg0);
 s32 _ZN14Class_0005D9C0D2Ev(s32);
 void _ZN14Class_0005D9E8D2Ev(struct Unk_func_00050DFC_0 *arg0);
 s32 _ZN14Class_0005DAA0D2Ev(s32 arg0);

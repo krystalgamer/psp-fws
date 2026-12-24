@@ -62,21 +62,21 @@ extern "C" void func_000D1910(void *arg0);
 
 void func_000D1910(void *arg0) {
     M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
-    void *temp_s0;
-    void *var_v0;
+    struct PafDListNode *var_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *var_v0;
 
-    var_v1 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
-    var_v0 = (void *) ((struct PafDListNode *) var_v1)->prev;
+    var_v1 = ((struct PafDListHead *) arg0)->head;
+    var_v0 = var_v1->prev;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = (void *) ((struct PafDListNode *) var_v0)->prev;
+            temp_s0 = var_v0->prev;
             sce_paf_private_free2(var_v0);
-            var_v1 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
+            var_v1 = ((struct PafDListHead *) arg0)->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    ((struct PafDListNode *) var_v1)->prev = (struct PafDListNode *) var_v1;
+    var_v1->prev = var_v1;
     ((struct PafDListHead *) arg0)->count = 0;
     temp_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
     *temp_v0 = temp_v0;
@@ -1298,10 +1298,10 @@ extern "C" s32 func_000D3CB4(u32 *t, u32 x, s32 unused, u32 y) {
 s32 func_000D3D14(struct Unk_func_000D3D14_0 *arg0, u32 arg1, u32 arg2) {
     u32 var_v1;
 
-    var_v1 = ((struct PafSurfInfo *) arg0)->unk1C;
-    if ((var_v1 < arg2) && (arg1 < (u32) ((struct PafSurfInfo *) arg0)->unk20)) {
+    var_v1 = arg0->unk1C;
+    if ((var_v1 < arg2) && (arg1 < arg0->unk20)) {
         func_000D49D0(arg0, 3);
-        var_v1 = ((struct PafSurfInfo *) arg0)->unk1C;
+        var_v1 = arg0->unk1C;
     }
     return var_v1 < arg1;
 }
@@ -1745,10 +1745,10 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D47C8);
 #endif
 
 void func_000D4884(struct Unk_func_000D4884_0 *arg0, struct Unk_func_000D4884_1 *arg1) {
-    ((struct PafMiconPlayer *) arg0)->unk50 = (s32) arg1->unk0;
-    ((struct PafMiconPlayer *) arg0)->unk54 = (s32) arg1->unk4;
-    ((struct PafMiconPlayer *) arg0)->unk58 = (s32) arg1->unk8;
-    ((struct PafMiconPlayer *) arg0)->unk5C = (s32) arg1->unkC;
+    arg0->unk50 = (s32) arg1->unk0;
+    arg0->unk54 = (s32) arg1->unk4;
+    arg0->unk58 = (s32) arg1->unk8;
+    arg0->unk5C = (s32) arg1->unkC;
 }
 
 #if FW_VERSION == 100

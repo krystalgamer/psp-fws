@@ -472,11 +472,11 @@ void sceWlanDevDetach(void) {
 
     temp_s0 = D_000191B0;
     temp_s2 = shiftK1();
-    temp_s1 = temp_s0->pad188;
+    temp_s1 = (u8 *)&temp_s0->unk188;
     if (temp_s0 != NULL) {
         sceNetDetachIfhandleEther(temp_s1);
         sceNetDestroyIfhandleEther(temp_s1);
-        ((SceWlanSoftc250 *)temp_s0)->unk188 = 0;
+        temp_s0->unk188 = 0;
     }
     setK1(temp_s2);
 }
@@ -1053,7 +1053,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00002E78);
 
 #if FW_VERSION >= 300
 void func_00003114(struct Unk_func_00003114_0 *arg0) {
-    sceKernelWaitSema(((SceWlanSoftc250 *)arg0)->lock170, 1, NULL);
+    sceKernelWaitSema(arg0->lock170, 1, NULL);
 }
 #endif
 
@@ -1065,7 +1065,7 @@ void func_00003114(struct Unk_func_00003114_0 *arg0) {
 
 #if FW_VERSION >= 300
 void func_00003138(struct Unk_func_00003114_0 *arg0) {
-    sceKernelSignalSema(((SceWlanSoftc250 *)arg0)->lock170, 1);
+    sceKernelSignalSema(arg0->lock170, 1);
 }
 #endif
 
@@ -1162,13 +1162,13 @@ INCLUDE_ASM("nonmatchings/wlan", func_00002E2C);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00002350(SceWlanSoftc250 *obj, s32 arg1) {
     s32 temp_a3;
-    SceWlanPkt *temp_a2;
+    SceWlanQEnt *temp_a2;
 
     sceKernelWaitSema(obj->poolSema, 1, NULL);
     temp_a3 = (s32)obj->pool;
-    temp_a2 = (SceWlanPkt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (obj->poolCount * 0x14))) / (s32) obj->poolStride) * 0x14));
-    if (temp_a2->unk10 == arg1) {
-        ((SceWlanQEnt *)temp_a2)->inUse = 0;
+    temp_a2 = (SceWlanQEnt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (obj->poolCount * 0x14))) / (s32) obj->poolStride) * 0x14));
+    if ((s32)temp_a2->buf == arg1) {
+        temp_a2->inUse = 0;
         obj->poolNext = temp_a2;
     }
     sceKernelSignalSema(obj->poolSema, 1);
@@ -1220,13 +1220,13 @@ void func_00003664(SceWlanSoftc250 *arg0) {
 #if FW_VERSION < 201
 void func_00002350(SceWlanSoftc *obj, s32 arg1) {
     s32 temp_a3;
-    SceWlanPkt *temp_a2;
+    SceWlanQEnt *temp_a2;
 
     sceKernelWaitSema(obj->poolSema, 1, NULL);
     temp_a3 = (s32)obj->pool;
-    temp_a2 = (SceWlanPkt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (obj->poolCount * 0x14))) / (s32) obj->poolStride) * 0x14));
-    if (temp_a2->unk10 == arg1) {
-        ((SceWlanQEnt *)temp_a2)->inUse = 0;
+    temp_a2 = (SceWlanQEnt *)(temp_a3 + (((s32) (arg1 - (temp_a3 + (obj->poolCount * 0x14))) / (s32) obj->poolStride) * 0x14));
+    if ((s32)temp_a2->buf == arg1) {
+        temp_a2->inUse = 0;
         obj->poolNext = temp_a2;
     }
     sceKernelSignalSema(obj->poolSema, 1);
@@ -1235,35 +1235,35 @@ void func_00002350(SceWlanSoftc *obj, s32 arg1) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000023EC(void *arg0) {
-    void *temp_v1;
+    SceWlanRingEnt *temp_v1;
     SceWlanRingEnt *var_v0;
-    temp_v1 = ((SceWlanSoftc250 *)arg0)->ringHead201;
-    var_v0 = (SceWlanRingEnt *)(((SceWlanRingEnt *)temp_v1)->next);
+    temp_v1 = (SceWlanRingEnt *)(((SceWlanSoftc250 *)arg0)->ringHead201);
+    var_v0 = temp_v1->next;
     if (var_v0 != temp_v1) {
         do {
             var_v0->flags = 0;
             var_v0->unk2 = 0;
-            var_v0 = (SceWlanRingEnt *)(var_v0->next);
+            var_v0 = var_v0->next;
         } while (var_v0 != temp_v1);
     }
-    ((SceWlanEtherAddr16 *)temp_v1)->h[0] = (u16) (((SceWlanEtherAddr16 *)temp_v1)->h[0] | 2);
+    temp_v1->flags = (u16) (temp_v1->flags | 2);
 }
 #endif
 
 #if FW_VERSION < 201
 void func_000023EC(void *arg0) {
-    void *temp_v1;
+    SceWlanRingEnt *temp_v1;
     SceWlanRingEnt *var_v0;
-    temp_v1 = ((SceWlanSoftc *)arg0)->ringHead;
-    var_v0 = (SceWlanRingEnt *)(((SceWlanRingEnt *)temp_v1)->next);
+    temp_v1 = (SceWlanRingEnt *)(((SceWlanSoftc *)arg0)->ringHead);
+    var_v0 = temp_v1->next;
     if (var_v0 != temp_v1) {
         do {
             var_v0->flags = 0;
             var_v0->unk2 = 0;
-            var_v0 = (SceWlanRingEnt *)(var_v0->next);
+            var_v0 = var_v0->next;
         } while (var_v0 != temp_v1);
     }
-    ((SceWlanEtherAddr16 *)temp_v1)->h[0] = (u16) (((SceWlanEtherAddr16 *)temp_v1)->h[0] | 2);
+    temp_v1->flags = (u16) (temp_v1->flags | 2);
 }
 #endif
 
@@ -1327,18 +1327,18 @@ void func_00003374(struct Unk_func_00003374_0 *arg0) {
 
 #if FW_VERSION >= 300
 void func_000033E4(struct Unk_func_000033E4_0 *arg0) {
-    void *temp_v1;
+    SceWlanRingEnt *temp_v1;
     SceWlanRingEnt *var_v0;
-    temp_v1 = ((SceWlanSoftc250 *)arg0)->ringHead282;
-    var_v0 = (SceWlanRingEnt *)(((SceWlanRingEnt *)temp_v1)->next);
+    temp_v1 = arg0->ringHead282;
+    var_v0 = temp_v1->next;
     if (var_v0 != temp_v1) {
         do {
             var_v0->flags = 0;
             var_v0->unk2 = 0;
-            var_v0 = (SceWlanRingEnt *)(var_v0->next);
+            var_v0 = var_v0->next;
         } while (var_v0 != temp_v1);
     }
-    ((SceWlanEtherAddr16 *)temp_v1)->h[0] = (u16) (((SceWlanEtherAddr16 *)temp_v1)->h[0] | 2);
+    temp_v1->flags = (u16) (temp_v1->flags | 2);
 }
 #endif
 
@@ -1593,10 +1593,10 @@ s32 sceWlanGPUnRegisterCallback(void) {
 
     temp_s1 = D_000191B0;
     temp_s0 = shiftK1();
-    temp_v1 = ((SceWlanSoftc250 *)temp_s1)->gpCallback1CC;
+    temp_v1 = temp_s1->gpCallback1CC;
     if (temp_v1 > 0) {
         sceKernelCancelCallback(temp_v1);
-        ((SceWlanSoftc250 *)temp_s1)->gpCallback1CC = 0;
+        temp_s1->gpCallback1CC = 0;
     }
     setK1(temp_s0);
     return 0;
@@ -1611,10 +1611,10 @@ s32 sceWlanGPUnRegisterCallback(void) {
 
     temp_s1 = D_000191B0;
     temp_s0 = shiftK1();
-    temp_v1 = ((SceWlanSoftc250 *)temp_s1)->gpCallback2C4;
+    temp_v1 = temp_s1->gpCallback2C4;
     if (temp_v1 > 0) {
         sceKernelCancelCallback(temp_v1);
-        ((SceWlanSoftc250 *)temp_s1)->gpCallback2C4 = 0;
+        temp_s1->gpCallback2C4 = 0;
     }
     setK1(temp_s0);
     return 0;
@@ -1629,10 +1629,10 @@ s32 sceWlanGPUnRegisterCallback(void) {
 
     temp_s1 = D_000191B0;
     temp_s0 = shiftK1();
-    temp_v1 = ((SceWlanSoftc250 *)temp_s1)->gpCallback2C0;
+    temp_v1 = temp_s1->gpCallback2C0;
     if (temp_v1 > 0) {
         sceKernelCancelCallback(temp_v1);
-        ((SceWlanSoftc250 *)temp_s1)->gpCallback2C0 = 0;
+        temp_s1->gpCallback2C0 = 0;
     }
     setK1(temp_s0);
     return 0;
@@ -1647,10 +1647,10 @@ s32 sceWlanGPUnRegisterCallback(void) {
 
     temp_s1 = D_000191B0;
     temp_s0 = shiftK1();
-    temp_v1 = ((SceWlanSoftc250 *)temp_s1)->gpCallback1C8;
+    temp_v1 = temp_s1->gpCallback1C8;
     if (temp_v1 > 0) {
         sceKernelCancelCallback(temp_v1);
-        ((SceWlanSoftc250 *)temp_s1)->gpCallback1C8 = 0;
+        temp_s1->gpCallback1C8 = 0;
     }
     setK1(temp_s0);
     return 0;
@@ -1754,7 +1754,7 @@ INCLUDE_ASM("nonmatchings/wlan", sceWlanDrv_driver_56F467CA);
 
 #if FW_VERSION >= 300
 s32 sceWlanGetSwitchState(void) {
-    return ((SceWlanSoftc250 *)D_000191B0)->gpCallback1CC == 1;
+    return D_000191B0->gpCallback1CC == 1;
 }
 #endif
 
@@ -1965,7 +1965,7 @@ void func_00002CD4(void *ifh) {
 
 #if FW_VERSION >= 300
 void sceWlanSetFirm(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000B24C((s32)((SceWlanSoftc250 *)D_000191B0)->mac282, arg0, arg1, arg2, arg3);
+    func_0000B24C((s32)D_000191B0->mac282, arg0, arg1, arg2, arg3);
 }
 #endif
 

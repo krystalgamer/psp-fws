@@ -426,6 +426,8 @@ public:
     u8 pad6D4[8];
 #endif
     s32 * unk6DC;
+    s32 unk6E0;
+    Class_000B25E0();
     virtual ~Class_000B25E0();
 };
 #endif
@@ -1664,31 +1666,43 @@ struct Unk_func_0001EE54_0 {
 struct Unk_func_0001EE5C_0 {
     u8 pad0[0x88];
     s32 unk88;
+    u8 pad8C[4];
+    s32 unk90;
 };
 
 struct Unk_func_0001F03C_0 {
     u8 pad0[0x6E];
     u8 unk6E;
+    u8 pad6F[7];
+    u8 unk76;
 };
 
 struct Unk_func_0001F044_0 {
     u8 pad0[0x6C];
     u8 unk6C;
+    u8 pad6D[7];
+    u8 unk74;
 };
 
 struct Unk_func_0001F04C_0 {
     u8 pad0[0x6D];
     u8 unk6D;
+    u8 pad6E[7];
+    u8 unk75;
 };
 
 struct Unk_func_0001F054_0 {
     u8 pad0[0x6F];
     u8 unk6F;
+    u8 pad70[7];
+    u8 unk77;
 };
 
 struct Unk_func_0001F49C_0 {
     u8 pad0[0x70];
     s32 unk70;
+    u8 pad74[4];
+    s32 unk78;
 };
 
 struct Unk_func_0001F7E0_0 {
@@ -4929,7 +4943,6 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, struct Unk_func_0002B144_0 *, M2C_UNK, M2C_UNK, M2C_UNK *);
-void _ZN14Class_000B2390C2Ev(struct Unk_func_00031804_0 *arg0);
 M2C_UNK _ZN14Class_000B3D28D0Ev(s32);
 M2C_UNK _ZN14Class_000B3ED0D0Ev(s32);
 M2C_UNK _ZN14Class_000B4250D0Ev(s32);

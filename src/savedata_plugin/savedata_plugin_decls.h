@@ -357,6 +357,7 @@ public:
 class Class_00022070 : public Class_00021038 {
 public:
     Class_00022070();
+    Class_00022070(s32, void *);
     virtual ~Class_00022070();
 };
 #endif
@@ -2511,8 +2512,6 @@ s32 Job_isCanceled(s32);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00022070C1Ev(M2C_UNK **arg0);
-M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
 void func_0000015C_v150(void);
@@ -2781,7 +2780,7 @@ s32 func_00009F38(SuEntryTable *arg0);
 s32 func_00009F38(s32 a0, s32 arg1);
 #endif
 s32 func_00009FAC(SuStateObj *arg0);
-s32 func_00009FB4(void *arg0, s32 arg1);
+s32 func_00009FB4(SuEntryTable *arg0, s32 arg1);
 void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n);
@@ -2906,7 +2905,7 @@ void func_0000D174(M2C_UNK **arg0);
 void func_0000D19C(s32 **arg0);
 void func_0000D1C4(s32 **arg0);
 s32 func_0000D1FC(s32);
-void func_0000D214(s32 arg0);
+void func_0000D214(SuEntryTable *arg0);
 void func_0000D284(void *arg0, s32 arg1);
 void func_0000D2C0(M2C_UNK **arg0);
 void func_0000D2D0(M2C_UNK **arg0);
@@ -2918,11 +2917,11 @@ s32 func_0000D5E4(const char *a, const char *b);
 s32 func_0000D630(const u16 *p, const u16 *q);
 void func_0000D6C8(void);
 s32 func_0000D718(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000D7B8(M2C_UNK **arg0);
 void func_0000D7C8(M2C_UNK **arg0);
 void func_0000D7F0(...);
-s32 func_0000D850(s32 arg0);
+s32 func_0000D850(SpDlg103 *arg0);
 s32 func_0000D8E8(s32 arg0);
 void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);

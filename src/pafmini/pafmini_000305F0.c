@@ -639,11 +639,9 @@ int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *
     return 0;
 }
 
-int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
-    PSJSValueImpl *v = impl;
-
-    if (v != 0 && v->type == 9) {
-        v->obj->SetAttr(name, val);
+void PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
+    if (impl != 0 && impl->type == 9) {
+        impl->obj->SetAttr(name, val);
     }
 }
 
@@ -1144,9 +1142,7 @@ fail:
 }
 
 
-extern "C" M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32 p_, s32 out_) {
-    u8 *p = (u8 *)p_;
-    s32 *out = (s32 *)out_;
+extern "C" M2C_UNK PAF_Resource_DOMGetNodeFirstChild(u8 *p, s32 *out) {
     u32 b1 = p[0xD];
     u32 b3 = p[0xF];
     u32 b0 = p[0xC];
@@ -1168,11 +1164,9 @@ struct __attribute__((packed)) DomNode_32FD8 {
     u32 next;
 };
 
-extern "C" s32 func_00032FD8(s32 p_i, s32 *out) {
-    u8 *p = (u8 *)p_i;
-    DomNode_32FD8 *n = (DomNode_32FD8 *)p;
+extern "C" s32 func_00032FD8(DomNode_32FD8 *n, s32 *out) {
     if (n->firstChild != 0) {
-        u8 *cur = p + n->firstChild;
+        u8 *cur = (u8 *)n + n->firstChild;
         n = (DomNode_32FD8 *)cur;
         while (n->next != 0) {
             cur += n->next;
@@ -1189,8 +1183,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00032FD8);
 #endif
 
 
-extern "C" int PAF_Resource_DOMGetNodeNext(s32 p_, s32 *out) {
-    u8 *p = (u8 *)p_;
+extern "C" int PAF_Resource_DOMGetNodeNext(u8 *p, s32 *out) {
     u32 b1 = p[0x15];
     u32 b3 = p[0x17];
     u32 b0 = p[0x14];
@@ -1208,8 +1201,7 @@ extern "C" int PAF_Resource_DOMGetNodeNext(s32 p_, s32 *out) {
 extern "C" s32 func_00033488(struct PafResBytes *arg0);
 extern "C" s32 func_00035268(s32 res, const char *id, u8 *strtab, u8 **out, s32 nodeType);
 
-extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node_i, char const *id, s32 *out) {
-    u8 *node = (u8 *)node_i;
+extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 res, u8 *node, char const *id, s32 *out) {
     u8 *cur;
     s32 ret;
     if (func_00033488((struct PafResBytes *) node) == 0) {
@@ -1255,8 +1247,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByID);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int PAF_Resource_DOMGetNodeChildByPos(int unused, int node_i, int pos_i, s32 *out) {
-    u8 *node = (u8 *)node_i;
+extern "C" int PAF_Resource_DOMGetNodeChildByPos(int unused, u8 *node, int pos_i, s32 *out) {
     u32 pos = (u32)pos_i;
     s32 ret;
     if (func_00033488((struct PafResBytes *) node) == 0) {
@@ -1297,10 +1288,9 @@ s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0) {
     return (arg0->unk1 << 8) | arg0->unk0;
 }
 
-extern "C" char *PAF_Resource_DOMGetNodeID(int res, int n) {
+extern "C" char *PAF_Resource_DOMGetNodeID(int res, const u8 *q) {
     char *base = *(char **) (res + 0xC);
     const u8 *h = (const u8 *) base + 0x10;
-    const u8 *q = (const u8 *) n;
     return base + mk4(h[0x30], h[0x31], h[0x32], h[0x33]) + mk4(q[4], q[5], q[6], q[7]);
 }
 #endif

@@ -91,7 +91,8 @@ typedef struct NcIface {
     s32 unkBC;
     s32 unkC0;
     s32 unkC4;
-    u8 padC8[8];
+    u8 padC8[4];
+    s32 unkCC;
     s32 unkD0;
 } NcIface;
 
@@ -2573,7 +2574,7 @@ void func_0000DDA8(const vec4 &color, float time);
 s32 func_0000DE28(s32, s32);
 void func_0000DEB8(void);
 void func_0000DED8(void);
-void func_0000DEF8(void *arg0, s32 arg1);
+void func_0000DEF8(NetconfPageStack *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_0000DF2C(NetconfStrVec *vec);
 #endif
