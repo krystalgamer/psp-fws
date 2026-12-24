@@ -44,6 +44,26 @@ typedef struct {
 static inline s32 msIsSet(s32 v) {
     return v != 0;
 }
+
+extern char D_000038C4[];
+s64 sceIoLseek(s32 fd, s64 ofs, s32 whence);
+s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout);
+s32 func_00002084(void);
+
+/* waits for the command thread to finish the pending transfer (bits: 0x10 read, 0x20 write) */
+static inline s32 msWaitDone(u32 bits) {
+    s32 ret;
+
+    if (D_00002D20.ioPending != 0) {
+        ret = sceKernelWaitEventFlag(D_00002D20.unk44, bits, 0x21, NULL, NULL);
+        if (ret < 0) {
+            Kprintf(D_000038C4, &D_00003460);
+            return ret;
+        }
+        D_00002D20.ioPending = 0;
+    }
+    return D_00002D20.ioResult;
+}
 #endif
 
 
@@ -837,7 +857,93 @@ s32 func_00000A9C(u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000A9C);
 #endif
 
+#if FW_VERSION == 100
+/* READ (10) */
+s32 func_00000CA8(u8 *cdb) {
+    u32 lba;
+    u32 len;
+    s32 idx = 0;
+    s32 first = 1;
+    void *buf;
+    u32 size;
+    u32 n;
+
+    __builtin_memcpy(&lba, cdb + 2, 4);
+    len = (cdb[7] << 8) | cdb[8];
+    lba = __builtin_allegrex_wsbw(lba);
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (lba + len > D_00002D20.unk10) {
+        msSetSense(5, 0x21, 0);
+        return -1;
+    }
+    if (len == 0) {
+        return 0;
+    }
+    D_00002D00.busy = 1;
+    if (sceIoLseek(D_00002D20.unkC, lba << 9, 0) < 0)
+        goto ioerr;
+    goto test;
+    do {
+        n = ((u32)D_00002D20.unk2C < len) ? D_00002D20.unk2C : len;
+        buf = D_00002D20.buf[idx];
+        size = n << 9;
+        if (sceIoRead(D_00002D20.unkC, buf, size) < 0) {
+            if (D_00002D20.ioPending != 0) {
+                if (sceKernelWaitEventFlag(D_00002D20.unk44, 0x10, 0x21, NULL, NULL) < 0) {
+                    Kprintf(D_000038C4, &D_00003460);
+                    goto ioerr;
+                }
+                D_00002D20.ioPending = 0;
+            }
+            goto ioerr;
+        }
+        if (first) {
+            first = 0;
+        } else {
+            if (D_00002D20.unk34 & 1) {
+                if (msWaitDone(0x10) < 0)
+                    goto fail;
+            }
+        }
+        D_00002D20.ioBuf = buf;
+        D_00002D20.ioSize = size;
+        D_00002D20.ioResult = 0x80243101;
+        D_00002D20.ioPending = 1;
+        sceKernelSetEventFlag(D_00002D20.unk44, 1);
+        if (D_00002D20.unk34 & 1) {
+            idx ^= 1;
+        } else {
+            if (msWaitDone(0x10) < 0) {
+                goto fail;
+            }
+        }
+        lba += n;
+        len -= n;
+test:;
+    } while (len > 0);
+    if (D_00002D20.unk34 & 1) {
+        if (msWaitDone(0x10) < 0) {
+            goto fail;
+        }
+    }
+    D_00002D00.busy = 0;
+    return 0;
+ioerr:
+    if (func_00002084() == 0) {
+        msSetSense(2, 0x3A, 0);
+    } else {
+        msSetSense(3, 0x11, 0);
+    }
+fail:
+    D_00002D00.busy = 0;
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000CA8);
+#endif
 
 /* READ CAPACITY */
 s32 func_00001058(void) {
@@ -914,9 +1020,173 @@ s32 func_000011F0(u8 *cdb) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+/* VERIFY (10) */
+s32 func_00001264(u8 *cdb) {
+    u32 lba;
+    u16 len;
+    s32 bytChk;
+    s32 ret = 0;
+    u32 n;
+    u32 size;
+    u32 i;
+    __builtin_memcpy(&lba, cdb + 2, 4);
+    len = (cdb[7] << 8) | cdb[8];
+    bytChk = cdb[1] & 2;
+    lba = __builtin_allegrex_wsbw(lba);
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (lba + len > D_00002D20.unk10) {
+        msSetSense(5, 0x21, 0);
+        return -1;
+    }
+    if (len == 0) {
+        return 0;
+    }
+    D_00002D00.busy = 1;
+    if (sceIoLseek(D_00002D20.unkC, lba << 9, 0) < 0) {
+        goto ioerr;
+    }
+    goto test;
+    do {
+        n = ((u32)D_00002D20.unk2C < len) ? D_00002D20.unk2C : len;
+        size = n << 9;
+        if (bytChk) {
+            if (sceUsbstorRecvData(D_00002D20.buf[0], size, 1000000) < 0)
+                goto fail;
+        }
+        if (sceIoRead(D_00002D20.unkC, D_00002D20.buf[1], size) < 0)
+            goto ioerr;
+        if (bytChk) {
+            for (i = 0; i < size; i++) {
+                if (D_00002D20.buf[0][i] != D_00002D20.buf[1][i]) {
+                    ret = -1;
+                    break;
+                }
+            }
+        }
+        lba += n;
+        len -= n;
+test:;
+    } while (len > 0 && ret >= 0);
+    if (ret < 0) {
+        msSetSense(0xE, 0, 0);
+        goto fail;
+    }
+    D_00002D00.busy = 0;
+    return 0;
+ioerr:
+    if (func_00002084() == 0) {
+        msSetSense(2, 0x3A, 0);
+    } else {
+        msSetSense(3, 0x11, 0);
+    }
+fail:
+    D_00002D00.busy = 0;
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001264);
+#endif
 
+#if FW_VERSION == 100
+/* WRITE (10) */
+s32 func_000014E0(u8 *cdb) {
+    u32 lba;
+    u32 len;
+    u32 end = 0;
+    s32 first = 1;
+    u32 n = 0;
+    s32 idx = 0;
+    u32 size;
+    void *buf;
+
+    __builtin_memcpy(&lba, cdb + 2, 4);
+    len = (cdb[7] << 8) | cdb[8];
+    lba = __builtin_allegrex_wsbw(lba);
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (D_00002D20.unk19 == 1) {
+        msSetSense(7, 0x27, 0);
+        return -1;
+    }
+    if (lba + len > D_00002D20.unk10) {
+        msSetSense(5, 0x21, 0);
+        return -1;
+    }
+    if (len == 0) {
+        return 0;
+    }
+    D_00002D00.busy = 1;
+    if (sceIoLseek(D_00002D20.unkC, lba << 9, 0) < 0)
+        goto ioerr;
+    if ((u32)D_00002D20.unk30 < len && (lba & (D_00002D20.unk30 - 1)) != 0) {
+        end = (lba & ~(D_00002D20.unk30 - 1)) + D_00002D20.unk30;
+        n = end - lba;
+    } else {
+        goto test;
+    }
+    do {
+        if (first == 0 || end == 0)
+            n = ((u32)D_00002D20.unk30 < len) ? D_00002D20.unk30 : len;
+        buf = D_00002D20.buf[idx];
+        size = n << 9;
+        if (sceUsbstorRecvData(buf, size, 1000000) < 0) {
+            if (D_00002D20.ioPending != 0) {
+                if (sceKernelWaitEventFlag(D_00002D20.unk44, 0x20, 0x21, NULL, NULL) < 0) {
+                    Kprintf(D_000038C4, &D_00003460);
+                    goto fail;
+                }
+                D_00002D20.ioPending = 0;
+            }
+            goto fail;
+        }
+        if (first) {
+            first = 0;
+        } else {
+            if (D_00002D20.unk34 & 2) {
+                if (msWaitDone(0x20) < 0)
+                    goto ioerr;
+            }
+        }
+        D_00002D20.ioBuf = buf;
+        D_00002D20.ioSize = size;
+        D_00002D20.ioResult = 0x80243101;
+        D_00002D20.ioPending = 1;
+        sceKernelSetEventFlag(D_00002D20.unk44, 2);
+        if (D_00002D20.unk34 & 2) {
+            idx ^= 1;
+        } else {
+            if (msWaitDone(0x20) < 0)
+                goto ioerr;
+        }
+        lba += n;
+        len -= n;
+test:;
+    } while (len > 0);
+    if (D_00002D20.unk34 & 2) {
+        if (msWaitDone(0x20) < 0)
+            goto ioerr;
+    }
+    D_00002D00.busy = 0;
+    return 0;
+ioerr:
+    if (func_00002084() == 0) {
+        msSetSense(2, 0x3A, 0);
+    } else {
+        msSetSense(3, 3, 0);
+    }
+fail:
+    D_00002D00.busy = 0;
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_000014E0);
+#endif
 
 #if FW_VERSION == 100
 /* vendor command 'MGfmt': format the medium */

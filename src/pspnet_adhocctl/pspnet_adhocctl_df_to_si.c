@@ -152,7 +152,7 @@ typedef unsigned int UDItype __attribute__ ((mode (DI)));
 #		define _unord_f2	__unorddf2
 #		define usi_to_float 	__floatunsidf
 #		define si_to_float 	__floatsidf
-#		define float_to_si 	func_00005748
+#		define float_to_si 	__fixdfsi
 #		define float_to_usi 	__fixunsdfsi
 #		define negate 		__negdf2
 #		define df_to_sf		__truncdfsf2

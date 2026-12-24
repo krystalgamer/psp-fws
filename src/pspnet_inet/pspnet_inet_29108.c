@@ -540,7 +540,6 @@ void sceNetInetInetAton(s32 arg0, s32 arg1) {
     func_0002C4CC(arg0, arg1, 0);
 }
 
-#if FW_VERSION == 100
 #define INET_ISDIGIT(c)  (((const u8 *)&D_0002EAB1)[c] & 0x04)
 #define INET_ISSPACE(c)  (((const u8 *)&D_0002EAB1)[c] & 0x08)
 
@@ -643,9 +642,6 @@ s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict){
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_29108", func_0002C4CC);
-#endif
 
 s32 module_start(void) {
     return 0;
@@ -906,29 +902,4 @@ s32 func_0002CC78(const char *s) {
     }
     return n;
 }
-
-s32 func_0002CCAC(char *buf, const char *fmt, ...) {
-    __builtin_va_list ap;
-    char *p[4];
-    s32 ret;
-    p[0] = buf;
-    __builtin_va_start(ap, fmt);
-    ret = func_0002CCF8(func_0002D420, p, fmt, ap);
-    __builtin_va_end(ap);
-    return ret;
-}
-
-INCLUDE_ASM("nonmatchings/pspnet_inet_29108", func_0002CCF8);
-
-void func_0002D420(char **pp, s32 c) {
-    if (c < 256) {
-        *(*pp)++ = c;
-    } else {
-        **pp = 0;
-    }
-}
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_29108", D_0002E290);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_29108", D_0002E298);
 #endif

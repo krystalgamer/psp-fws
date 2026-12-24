@@ -272,6 +272,8 @@ struct ifnet {
 #define if_link_state if_data.ifi_link_state
 #define IFF_UP 0x1
 #define IFF_LOOPBACK 0x8
+#define IFF_RUNNING 0x40
+#define IFF_PROMISC 0x100
 #define IFF_MULTICAST 0x8000
 
 /* struct sockaddr_dl (if_dl.h) */
@@ -309,6 +311,8 @@ struct ifaddr {
 typedef char chk_ifaddr[(sizeof(struct ifaddr) == 0x38) ? 1 : -1];
 #define IFAREF(ifa) ((ifa)->ifa_refcnt++)
 #define AF_LINK 18
+#define AF_INET 2
+#define EINVAL 22
 #define IFAFREE(ifa) do { \
     if (--(ifa)->ifa_refcnt == 0) \
         sceNetFreeInternal(ifa); \
@@ -377,8 +381,15 @@ struct ifreq {
 #define ifr_addr ifr_ifru.ifru_addr
 #define ifr_flags ifr_ifru.ifru_flags
 #define ifr_data ifr_ifru.ifru_data
+#define ifr_mtu ifr_ifru.ifru_metric
+#define SIOCSIFADDR 0x8020690C
 #define SIOCSIFFLAGS 0x80206910
 #define SIOCGIFFLAGS 0xC0206911
+#define SIOCGIFADDR 0xC0206921
+#define SIOCADDMULTI 0x80206931
+#define SIOCDELMULTI 0x80206932
+#define SIOCSIFMTU 0x8020697F
+#define ETHERMTU 1500
 
 /* SCE 802.11 ioctl requests: interface name + N argument words (size encoded in the command) */
 struct SceNetIfreq1 { char ifr_name[IFNAMSIZ]; s32 args[1]; };
@@ -415,7 +426,11 @@ struct SceNet80211Auth {
 struct SceNet80211BssDesc {
     u8 bssid[8];            /* 0x00 */
     u8 ssid[32];            /* 0x08 */
-    u8 pad28[0x28];         /* 0x28 */
+    s32 unk28;              /* 0x28 */
+    s32 unk2C;              /* 0x2C */
+    u8 pad30[0xE];          /* 0x30 */
+    u16 unk3E;              /* 0x3E */
+    u8 pad40[0x10];         /* 0x40 */
 };
 
 struct SceNet80211BssNode {
@@ -429,7 +444,11 @@ struct SceNet80211JoinParam {
     u8 pad50[0x14];                  /* 0x50..0x63 */
 };
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern struct SceNet80211BssNode D_0000A190[8];
+#else
 extern struct SceNet80211BssNode D_0000A190[16];
+#endif
 
 /* sceNetConfig{Get,Set}IfEvent* data (ifr_data) */
 struct SceNetIfEvent {
@@ -679,7 +698,7 @@ extern struct ifnet **D_0000B0B8;
 extern s32 D_0000B0CC;
 extern s32 D_0000B0D4;
 extern char D_0000B0D8[]; /* ether_sprintf buffer */
-extern s32 D_0000B0EC;
+extern void (*D_0000B0EC)(struct ifnet *ifp, struct ifaddr *ifa);
 extern s32 D_0000B0F0;
 extern s32 D_0000B370;
 extern void (*D_0000B374)();
@@ -706,7 +725,7 @@ extern s32 (*D_0000B3CC)();
 extern s32 D_0000B3D0;
 extern s32 D_0000B3D4;
 extern s32 D_0000B3D8;
-extern s32 D_0000B3DC;
+extern void (*D_0000B3DC)(struct ifnet *ifp, struct ifaddr *ifa);
 extern s32 D_0000B3E0;
 extern u32 D_0000B3E4[521];
 extern s32 D_0000B91C;
@@ -760,7 +779,7 @@ s32 _sce_pspnet_start_of_adhoc_module_in_netintr(s32 arg0, s32 arg1);
 s32 _sce_pspnet_start_of_adhoc_module_in_sched(void (*sabort)(s32, s32));
 s32 _sce_pspnet_start_of_inet_module_in_if_core(void (*f0)(), void (*f1)(), void (*f2)(), void (*f3)(), void (*f4)(), void (*f5)(), void (*f6)(), void (*f7)(), void (*f8)(), void (*f9)(), void (*f10)(), void (*f11)(), void (*f12)());
 s32 _sce_pspnet_start_of_inet_module_in_if_ethersubr_core(s32 (*f0)(), s32 (*f1)(), s32 (*f2)(), s32 (*f3)());
-s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0);
+s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(void (*arg0)(struct ifnet *ifp, struct ifaddr *ifa));
 s32 _sce_pspnet_start_of_inet_module_in_netintr(s32 arg0, s32 arg1);
 s32 _sce_pspnet_start_of_inet_module_in_sched(void (*sleephook)(struct SceNetThreadInfo *), void (*sabort)(s32));
 s32 _sce_pspnet_start_of_ipv6_module_in_netintr(s32 arg0);
@@ -919,10 +938,10 @@ s64 sceNetGetSystemClockUsec(void);
 s32 sceNetIfhandleGetAttachEther(struct ifnet **ifp, s32 *sema);
 s32 sceNetIfhandleGetDetachEther(struct ifnet **ifp, s32 *sema);
 struct mbuf *sceNetIfhandleIfDequeue(void);
-s32 sceNetIfhandleIfDown(struct ifnet *ifp);
-s32 sceNetIfhandleIfIoctl(struct ifnet *ifp, u32 cmd, void *data);
+void sceNetIfhandleIfDown(struct ifnet *ifp);
+void sceNetIfhandleIfIoctl(struct ifnet *ifp, u32 cmd, void *data);
 s32 sceNetIfhandleIfStart(struct ifnet *ifp, struct mbuf *m);
-s32 sceNetIfhandleIfUp(struct ifnet *ifp);
+void sceNetIfhandleIfUp(struct ifnet *ifp);
 s32 func_000071FC(struct ifnet *ifp, u32 cmd, void *data);
 s32 sceNetIfhandlePollSema(s32 sema, s32 n);
 s32 sceNetIfhandleSignalSema(s32 sema, s32 n);

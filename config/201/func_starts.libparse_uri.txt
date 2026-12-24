@@ -3,3 +3,7 @@ func_00001ADC = 0x00001F60; // type:func
 func_00001C8C = 0x00002110; // type:func
 func_00001D54 = 0x000021D8; // type:func
 func_000025AC = 0x00002A78; // type:func
+func_00000000 = 0x00000000; // type:func
+func_0000170C = 0x0000170C; // type:func
+func_000019F8 = 0x000019F8; // type:func
+func_00001A7C = 0x00001A7C; // type:func

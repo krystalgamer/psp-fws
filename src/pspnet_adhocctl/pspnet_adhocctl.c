@@ -3,6 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
+/* cst[100]: unmerged */
 #include "common.h"
 #include "pspnet_adhocctl_decls.h"
 #include "pspnet_adhocctl_tony.h"
@@ -1743,8 +1744,8 @@ int func_00002D28(const struct SceNetAdhocctlGroupName *group_name, int num, con
 	gm->num = num;
 	func_00004A30(gm->macs, macs, num * sizeof(struct SceNetEtherAddr));
 	gm->param = *param;
-	*(u16 *)&gm->param.data[0x2E] = 0x10;
-	sceNetAdhocAuth_lib_312BD812(&gm->param.data[0x30]);
+	gm->param.keysize = 0x10;
+	sceNetAdhocAuth_lib_312BD812(gm->param.enckey);
 	gm->timeout = timeout;
 	gm->flags = flags;
 	sceKernelSetEventFlag(p->evf, 0x10);
@@ -2757,7 +2758,514 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003A74);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000044B0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
+{
+    if (limit == 0) {
+        *out = 0;
+        return 0;
+    }
+    {
+        u64 now = sceNetGetSystemClockUsec();
+        if (now - start >= (u64)limit)
+            return 0x80410B05;
+        *out = limit - (u32)(now - start);
+        return 0;
+    }
+}
+
+int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *out_slot);
+s32 func_000052A8(struct gm_request *req, u64 start, s32 listenId, void *buf, s32 len);
+s32 func_00005640(struct gm_request *req, u64 start, s32 sock, char *buf, s32 len);
+
+int func_00002B38(struct adhocctl_ctx *p, struct gm_request *req)
+{
+	unsigned char channel;
+	unsigned char slot;
+	u_int16_t shortval;
+	struct adhocctl_ssid ssid;
+	struct bss_req bss;
+	struct auth_param prp_param;
+	struct SceNetAdhocctlNickname username;
+	unsigned short wlan_param[8];
+	u_int32_t intval;
+	int unk;
+	u_int64_t start;
+	char *buf;
+	int msglen;
+	int id;
+	int ret;
+	int result;
+	int i;
+
+	if (p->state != 0) {
+		ret = 0x80410B02;
+		return ret;
+	}
+	start = sceNetGetSystemClockUsec();
+	D_00006BD0 = -1;
+	while (1) {
+		ret = calc_rem_timeout(req->timeout, start, &intval);
+		if (ret < 0)
+			goto err;
+		ret = sceWlanDevAttach();
+		if (ret == 0 || ret == 0x80410D0F)
+			break;
+		if (ret < 0 && ret != 0x80410D0E)
+			return ret;
+		sceKernelDelayThread(1000000);
+	}
+
+	p->unk18 = 0;
+	ret = sceNetConfigUpInterface(D_00006284);
+	if (ret < 0)
+		goto err;
+	ret = sceNetConfigSetIfEventFlag(D_00006284, p->evf, 8);
+	if (ret < 0)
+		goto err;
+	ret = sceWlanGetSwitchState();
+	if (ret == 0) {
+		ret = 0x80410B03;
+		goto err;
+	}
+
+	if (!(req->flags & 1)) {
+		__builtin_memset(&ssid, 0, sizeof(ssid));
+		ret = func_0000155C(p, &ssid);
+		if (ret < 0)
+			goto err;
+		req->param.ssidlen = ret;
+		__builtin_memcpy(req->param.ssid, &ssid, req->param.ssidlen);
+		ret = func_00003ED4(req, &channel, &slot);
+		result = func_00003978(p);
+		if (ERROR_FACILITY(result) == 0x41) {
+			ret = result;
+			goto done;
+		}
+		if (ret < 0)
+			goto err;
+		req->param.channel = channel;
+		req->param.ifs0 = slot;
+	}
+
+	if (req->flags & 2) {
+		ret = func_000042E4(4);
+		if (ret < 0)
+			goto err;
+		D_00006BD0 = ret;
+		ret = sceWlanDrv_lib_5BAA1FE5(1);
+		if (ret < 0)
+			goto err;
+	}
+
+	__builtin_memset(&bss, 0, sizeof(bss));
+	bss.desc.ssid_len = req->param.ssidlen;
+	__builtin_memcpy(bss.desc.u.ssid, req->param.ssid, req->param.ssidlen);
+	bss.desc.unk28 = 2;
+	bss.desc.unk2C = req->param.beacon;
+	bss.desc.channel = req->param.channel;
+	bss.desc.unk3E = 0x22;
+	unk = 0;
+	ret = sceNetConfig80211CreateRequest(D_00006284, &bss, &unk);
+	result = func_00003978(p);
+	if (ERROR_FACILITY(result) == 0x41) {
+		ret = result;
+		goto done;
+	}
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+	ret = sceUtilityGetSystemParamString(1, username.data, sizeof(username));
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+	prp_param.unk0 = 1000000;
+	prp_param.unk4 = 500000;
+	prp_param.unk8 = 10;
+	prp_param.unkC = 30000000;
+	prp_param.unk10 = 300000000;
+	ret = _sce_pspnet_adhoc_prp_start(D_00006284, 0x30, 0x2000, &prp_param, 0x10, username.data);
+	if (ret < 0)
+		goto err;
+
+	msglen = req->param.keysize + req->num * sizeof(struct SceNetEtherAddr) + 25;
+	buf = D_00006BD4;
+	buf[0] = 1;
+	buf[1] = 1;
+	intval = ntohl32(msglen - 6);
+	__builtin_memcpy(buf + 2, &intval, sizeof(intval));
+	buf += 6;
+	buf[0] = 1;
+	shortval = ntohs16(req->param.keysize);
+	__builtin_memcpy(buf + 1, &shortval, sizeof(shortval));
+	if (req->param.keysize != 0)
+		__builtin_memcpy(buf + 3, req->param.enckey, req->param.keysize);
+	buf += req->param.keysize + 3;
+	buf[0] = 2;
+	shortval = ntohs16(req->num * sizeof(struct SceNetEtherAddr));
+	__builtin_memcpy(buf + 1, &shortval, sizeof(shortval));
+	for (i = 0; i < req->num; i++)
+		__builtin_memcpy(buf + 3 + i * sizeof(struct SceNetEtherAddr), &req->macs[i], sizeof(struct SceNetEtherAddr));
+	buf += req->num * sizeof(struct SceNetEtherAddr) + 3;
+	*buf++ = 3;
+	shortval = ntohs16(2);
+	__builtin_memcpy(buf, &shortval, sizeof(shortval));
+	buf += sizeof(shortval);
+	shortval = ntohs16(req->param.maxpdu);
+	__builtin_memcpy(buf, &shortval, sizeof(shortval));
+	buf += sizeof(shortval);
+	*buf++ = 4;
+	shortval = ntohs16(1);
+	__builtin_memcpy(buf, &shortval, sizeof(shortval));
+	buf += sizeof(shortval);
+	*buf++ = req->param.ifs0;
+	*buf++ = 5;
+	shortval = ntohs16(1);
+	__builtin_memcpy(buf, &shortval, sizeof(shortval));
+	buf += sizeof(shortval);
+	*buf++ = req->param.ifsslot;
+
+	ret = sceNetAdhocPtpListen(&req->macs[0], 0x8001, 0x2000, 200000, (u32)req->timeout / 200 * 1000 + 1, req->num - 1, 0);
+	if (ret < 0)
+		goto err;
+	id = ret;
+	ret = func_000052A8(req, start, id, D_00006BD4, msglen);
+	if (ret < 0) {
+		sceNetAdhocPtpClose(id, 0);
+		goto done;
+	}
+	ret = sceNetAdhocPtpClose(id, 0);
+	if (ret < 0)
+		goto err;
+	sceNetAdhocAuth_lib_6CE209A3();
+	ret = sceWlanDrv_lib_56F467CA(wlan_param);
+	if (ret < 0)
+		goto err;
+	wlan_param[0] = (u32)(req->param.beacon * 0.4 + 1.0);
+	wlan_param[1] = 0xFF;
+	ret = sceWlanDrv_lib_2D0FAE4E(wlan_param);
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+
+	__builtin_memcpy(req->param.mcastaddr, &req->macs[0], sizeof(struct SceNetEtherAddr));
+	req->param.mcastaddr[0] |= 3;
+	req->param.mystaid = 0;
+	req->param.max = req->num;
+	req->param.aggregation = 1;
+	unk = 0;
+	ret = sceNetConfig80211EnterGameMode(D_00006284, &req->param, &req->macs[0], &unk);
+	result = func_00003978(p);
+	if (ERROR_FACILITY(result) == 0x41) {
+		ret = result;
+		goto done;
+	}
+	if (ret < 0)
+		goto err;
+	p->channel = req->param.channel;
+	p->state = 3;
+done:
+	if (ret < 0) {
+err:
+		_sce_pspnet_adhoc_prp_stop();
+		sceNetConfigSetIfEventFlag(D_00006284, 0, 0);
+		unk = 0;
+		sceNetConfig80211LeaveRequest(D_00006284, &unk);
+		if (req->flags & 2) {
+			sceWlanDrv_lib_5BAA1FE5(0);
+			if (D_00006BD0 >= 0)
+				func_000042E4(D_00006BD0);
+		}
+		sceNetConfigDownInterface(D_00006284);
+		sceWlanDevDetach();
+	}
+	return ret;
+}
+
+int func_00003304(struct adhocctl_ctx *p, struct gm_request *req)
+{
+	struct SceNetEtherAddr mac;
+	struct adhocctl_ssid ssid;
+	struct scan_req scan;
+	struct bss_req bss;
+	struct auth_param prp_param;
+	struct SceNetAdhocctlNickname username;
+	unsigned short wlan_param[8];
+	u_int32_t lefttime;
+	int size;
+	int unk;
+	int sys_ch;
+	int msglen;
+	int datalen;
+	u_int64_t start;
+	struct scan_entry *entry;
+	char *data;
+	int id = 0;
+	int ret;
+	int result;
+	int i;
+
+	if (p->state != 0) {
+		ret = 0x80410B02;
+		return ret;
+	}
+	start = sceNetGetSystemClockUsec();
+	D_00006BD0 = -1;
+	while (1) {
+		ret = calc_rem_timeout(req->timeout, start, &lefttime);
+		if (ret < 0)
+			goto done;
+		ret = sceWlanDevAttach();
+		if (ret == 0 || ret == 0x80410D0F)
+			break;
+		if (ret < 0 && ret != 0x80410D0E)
+			return ret;
+		sceKernelDelayThread(1000000);
+	}
+
+	p->unk18 = 0;
+	ret = sceNetConfigUpInterface(D_00006284);
+	if (ret < 0)
+		goto err;
+	ret = sceNetConfigSetIfEventFlag(D_00006284, p->evf, 8);
+	if (ret < 0)
+		goto err;
+	ret = sceWlanGetSwitchState();
+	if (ret == 0) {
+		ret = 0x80410B03;
+		goto done;
+	}
+
+	if (!(req->flags & 1)) {
+		__builtin_memset(&ssid, 0, sizeof(ssid));
+		ret = func_0000155C(p, &ssid);
+		if (ret < 0)
+			goto err;
+		req->param.ssidlen = ret;
+		__builtin_memcpy(req->param.ssid, &ssid, req->param.ssidlen);
+	}
+
+	if (req->flags & 2) {
+		ret = func_000042E4(4);
+		if (ret < 0)
+			goto err;
+		D_00006BD0 = ret;
+		ret = sceWlanDrv_lib_5BAA1FE5(1);
+		if (ret < 0)
+			goto err;
+	}
+
+	__builtin_memset(&scan, 0, sizeof(scan));
+	__builtin_memcpy(scan.ssid, req->param.ssid, req->param.ssidlen);
+	scan.ssid_len = req->param.ssidlen;
+	scan.type = 2;
+	__builtin_memcpy(scan.channels, D_00006140, 3);
+	scan.unk3C = 1;
+	scan.unk44 = 6;
+	scan.unk48 = 100;
+	scan.unk40 = 0;
+rescan:
+	entry = (struct scan_entry *)D_00006FD4;
+	__builtin_memset(entry, 0, sizeof(D_00006FD4));
+	size = sizeof(D_00006FD4);
+	unk = 0;
+	ret = sceNetConfig80211ScanRequest(D_00006284, &scan, &size, entry, &unk);
+	result = func_00003978(p);
+	if (ERROR_FACILITY(result) == 0x41) {
+		ret = result;
+		goto done;
+	}
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+	ret = calc_rem_timeout(req->timeout, start, &lefttime);
+	if (ret < 0)
+		goto err;
+	if (size == 0)
+		goto rescan;
+	for (entry = (struct scan_entry *)D_00006FD4; entry != NULL; entry = entry->next) {
+		if (memcmp(entry->desc.u.ssid, req->param.ssid, 32) == 0 && entry->desc.unk28 == 2)
+			goto found;
+	}
+	goto rescan;
+found:
+	ret = sceUtilityGetSystemParamInt(2, &sys_ch);
+	if (ret < 0)
+		goto err;
+	if (sys_ch != 0 && sys_ch != entry->desc.channel) {
+		ret = 0x80410B11;
+		goto done;
+	}
+
+	__builtin_memset(&bss, 0, sizeof(bss));
+	bss.desc = entry->desc;
+	bss.unk60 = 1;
+	unk = 0;
+	ret = sceNetConfig80211JoinRequest(D_00006284, &bss, &unk);
+	result = func_00003978(p);
+	if (ERROR_FACILITY(result) == 0x41) {
+		ret = result;
+		goto done;
+	}
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+	ret = sceUtilityGetSystemParamString(1, username.data, sizeof(username));
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+	prp_param.unk0 = 1000000;
+	prp_param.unk4 = 500000;
+	prp_param.unk8 = 10;
+	prp_param.unkC = 30000000;
+	prp_param.unk10 = 300000000;
+	ret = _sce_pspnet_adhoc_prp_start(D_00006284, 0x30, 0x2000, &prp_param, 0x10, username.data);
+	if (ret < 0)
+		goto err;
+
+	ret = sceNetGetLocalEtherAddr(&mac);
+	if (ret < 0)
+		goto err;
+	ret = sceNetAdhocPtpOpen(&mac, 0x8001, &req->macs[0], 0x8001, 0x2000, 200000, (u32)req->timeout / 200 * 1000 + 1, 0);
+	if (ret < 0)
+		goto err;
+	id = ret;
+reconnect:
+	ret = calc_rem_timeout(req->timeout, start, &lefttime);
+	if (ret < 0)
+		goto done;
+	ret = sceNetAdhocPtpConnect(id, lefttime, 0);
+	if (ret < 0) {
+		if (ret != 0x80410718)
+			goto done;
+		sceKernelDelayThread(1000000);
+		goto reconnect;
+	}
+
+	ret = func_00005640(req, start, id, D_00006BD4, 6);
+	if (ret < 0)
+		goto done;
+	data = D_00006BD4;
+	if (data[0] != 1 || data[1] != 1) {
+		ret = 0x80410B82;
+		goto done;
+	}
+	__builtin_memcpy(&msglen, data + 2, sizeof(msglen));
+	msglen = ntohl32(msglen);
+	if (msglen > (int)sizeof(D_00006BD4) - 6) {
+		ret = 0x80410B83;
+		goto done;
+	}
+	ret = func_00005640(req, start, id, D_00006BD4 + 6, msglen);
+	if (ret < 0)
+		goto done;
+	ret = sceNetAdhocPtpClose(id, 0);
+	id = 0;
+	if (ret < 0)
+		goto err;
+
+	data = get_taginfo(1, D_00006BD4 + 6, msglen, &datalen);
+	if (data == NULL || datalen > 16) {
+		ret = 0x80410B84;
+		goto done;
+	}
+	req->param.keysize = datalen;
+	if (req->param.keysize != 0)
+		__builtin_memcpy(req->param.enckey, data, req->param.keysize);
+	data = get_taginfo(2, D_00006BD4 + 6, msglen, &datalen);
+	if (data == NULL || datalen < 12 || datalen > 96 || datalen % 6 != 0) {
+		ret = 0x80410B85;
+		goto done;
+	}
+	req->num = datalen / 6;
+	for (i = 0; i < req->num; i++)
+		__builtin_memcpy(&req->macs[i], data + i * sizeof(struct SceNetEtherAddr), sizeof(struct SceNetEtherAddr));
+	data = get_taginfo(3, D_00006BD4 + 6, msglen, &datalen);
+	if (data == NULL || datalen != 2) {
+		ret = 0x80410B86;
+		goto done;
+	}
+	__builtin_memcpy(&req->param.maxpdu, data, datalen);
+	req->param.maxpdu = ntohs16(req->param.maxpdu);
+	data = get_taginfo(4, D_00006BD4 + 6, msglen, &datalen);
+	if (data == NULL || datalen != 1) {
+		ret = 0x80410B87;
+		goto done;
+	}
+	req->param.ifs0 = *data;
+	data = get_taginfo(5, D_00006BD4 + 6, msglen, &datalen);
+	if (data == NULL || datalen != 1) {
+		ret = 0x80410B88;
+		goto done;
+	}
+	req->param.ifsslot = *data;
+
+	sceNetAdhocAuth_lib_6CE209A3();
+	ret = sceWlanDrv_lib_56F467CA(wlan_param);
+	if (ret < 0)
+		goto err;
+	wlan_param[0] = (u32)(entry->desc.unk2C * 0.4 + 1.0);
+	wlan_param[1] = 0xFF;
+	ret = sceWlanDrv_lib_2D0FAE4E(wlan_param);
+	if (ret < 0)
+		goto err;
+	ret = func_00003978(p);
+	if (ret < 0)
+		goto err;
+
+	__builtin_memcpy(req->param.mcastaddr, &req->macs[0], sizeof(struct SceNetEtherAddr));
+	req->param.mcastaddr[0] |= 3;
+	req->param.beacon = entry->desc.unk2C;
+	for (i = 1; i < req->num; i++) {
+		if (memcmp(&req->macs[i], &mac, sizeof(mac)) == 0)
+			break;
+	}
+	req->param.mystaid = i;
+	req->param.max = req->num;
+	req->param.aggregation = 1;
+	unk = 0;
+	ret = sceNetConfig80211EnterGameMode(D_00006284, &req->param, &req->macs[0], &unk);
+	result = func_00003978(p);
+	if (ERROR_FACILITY(result) == 0x41) {
+		ret = result;
+		goto done;
+	}
+	if (ret < 0)
+		goto err;
+	p->channel = entry->desc.channel;
+	p->state = 3;
+done:
+	if (ret < 0) {
+		if (id > 0)
+			sceNetAdhocPtpClose(id, 0);
+err:
+		_sce_pspnet_adhoc_prp_stop();
+		sceNetConfigSetIfEventFlag(D_00006284, 0, 0);
+		unk = 0;
+		sceNetConfig80211LeaveRequest(D_00006284, &unk);
+		if (req->flags & 2) {
+			sceWlanDrv_lib_5BAA1FE5(0);
+			if (D_00006BD0 >= 0)
+				func_000042E4(D_00006BD0);
+		}
+		sceNetConfigDownInterface(D_00006284);
+		sceWlanDevDetach();
+	}
+	return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002B38);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003304);
@@ -2810,11 +3318,8 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051D0);
 #endif
 
 #if FW_VERSION == 100
-extern const unsigned char D_00006140[3] __attribute__((aligned(4)));
-extern struct gm_channel D_00006BAC[3];
-extern unsigned char D_00006FD4[0xA80];
 
-int func_00003ED4(const int *num, unsigned char *out_ch, unsigned char *out_slot)
+int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *out_slot)
 {
     struct scan_req req;
     int size;
@@ -2869,7 +3374,7 @@ int func_00003ED4(const int *num, unsigned char *out_ch, unsigned char *out_slot
     if (ch_param != 11 && ch_param != 6 && ch_param != 1)
         ch_param = 0;
 
-    for (i = 0; i < *num; i++) {
+    for (i = 0; i < gm->num; i++) {
         mask |= (1 << i);
     }
 
@@ -2890,16 +3395,16 @@ int func_00003ED4(const int *num, unsigned char *out_ch, unsigned char *out_slot
                 best_cnt = D_00006BAC[i].count;
             }
         }
-        if (best == -1 || D_00006BAC[best].count + *num > 16) {
+        if (best == -1 || D_00006BAC[best].count + gm->num > 16) {
             ret = 0x80410B0D;
             goto end;
         }
 
-        for (i = 0; i < 32 - *num; i++) {
+        for (i = 0; i < 32 - gm->num; i++) {
             if ((D_00006BAC[best].bits & (mask << i)) == 0)
                 break;
         }
-        if (i == 32 - *num) {
+        if (i == 32 - gm->num) {
             D_00006BAC[best].used = 1;
         } else {
             *out_ch = D_00006140[best];
@@ -2968,21 +3473,6 @@ void func_000047F4(struct adhocctl_ctx *p, u8 *info)
 #endif
 
 #if FW_VERSION == 100
-static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
-{
-    if (limit == 0) {
-        *out = 0;
-        return 0;
-    }
-    {
-        u64 now = sceNetGetSystemClockUsec();
-        if (now - start >= (u64)limit)
-            return 0x80410B05;
-        *out = limit - (u32)(now - start);
-        return 0;
-    }
-}
-
 s32 func_000052A8(struct gm_request *req, u64 start, s32 listenId, void *buf, s32 len)
 {
     u16 port;
@@ -3079,14 +3569,14 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
 
 #if FW_VERSION == 100
 
-s32 func_00005640(SceNetAdhocctlCtx *ctx, u64 start, s32 sock, u8 *buf, s32 len)
+s32 func_00005640(struct gm_request *req, u64 start, s32 sock, char *buf, s32 len)
 {
     u32 timeout;
     s32 recvLen;
     s32 ret = 0;
 
     while (len > 0) {
-        ret = calc_rem_timeout(ctx->timeout, start, &timeout);
+        ret = calc_rem_timeout(req->timeout, start, &timeout);
         if (ret < 0)
             break;
         recvLen = len;
@@ -3614,7 +4104,7 @@ void func_00005918(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION > 100 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006310);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006314);

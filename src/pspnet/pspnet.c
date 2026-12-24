@@ -119,7 +119,196 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanJoinRequest);
 #endif
 
+#if FW_VERSION < 201
+/* 1 if BSSID a is numerically lower than b (compared as two 24-bit halves) */
+static inline s32 bssid_less(const u8 *a, const u8 *b) {
+    u32 x, y;
+
+    x = (a[0] << 16) | (a[1] << 8) | a[2];
+    y = (b[0] << 16) | (b[1] << 8) | b[2];
+    if (x < y)
+        return 1;
+    if (x > y)
+        return 0;
+    x = (a[3] << 16) | (a[4] << 8) | a[5];
+    y = (b[3] << 16) | (b[4] << 8) | b[5];
+    if (x < y)
+        return 1;
+    return 0;
+}
+
+
+static inline s32 scan_request(const char *name, void *param, s32 *size, void *buf, s32 *out) {
+    struct SceNetIfreq4 req = {{0}};
+    s32 ret;
+
+    sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+    req.args[0] = (s32)param;
+    req.args[1] = *size;
+    req.args[2] = (s32)buf;
+    ret = _sce_pspnet_ifioctl(NULL, 0xC02069D4, &req, 1);
+    if (ret != 0)
+        goto end;
+    *size = req.args[1];
+    *out = req.args[3];
+end:
+    return ret;
+}
+
+static inline s32 join_request(const char *name, void *param, s32 *out) {
+    struct SceNetIfreq2 req = {{0}};
+    s32 ret;
+
+    sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+    req.args[0] = (s32)param;
+    ret = _sce_pspnet_ifioctl(NULL, 0xC01869D6, &req, 1);
+    if (ret != 0)
+        goto end;
+    *out = req.args[1];
+end:
+    return ret;
+}
+
+static inline s32 create_request(const char *name, void *param, s32 *out) {
+    struct SceNetIfreq2 req = {{0}};
+    s32 ret;
+
+    sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+    req.args[0] = (s32)param;
+    ret = _sce_pspnet_ifioctl(NULL, 0xC01869D5, &req, 1);
+    if (ret != 0)
+        goto end;
+    *out = req.args[1];
+end:
+    return ret;
+}
+
+s32 sceNetConfig80211ScanCreateRequest(const char *name, const void *ssid, s32 ssidLen, s32 channel) {
+    struct SceNet80211ScanParam scanParam;
+    struct SceNet80211JoinParam joinParam;
+    struct SceNet80211BssDesc cur;
+    u8 ssidBuf[32];
+    struct SceNet80211BssNode *bss;
+    struct SceNet80211BssDesc *found = NULL;
+    s32 unk;
+    s32 size;
+    u32 delay = 0;
+    u32 elapsed;
+    s32 ret;
+    s32 i;
+
+    if (channel < 1 || channel > 14 || ssid == NULL || ssidLen == 0) {
+        ret = 0x80410103;
+        goto end;
+    }
+    sceNetMemset(&scanParam, 0, sizeof(scanParam));
+    sceNetMemcpy(scanParam.ssid, ssid, ssidLen);
+    scanParam.bssType = 2;
+    scanParam.ssidLen = ssidLen;
+    scanParam.channels[0] = channel;
+    scanParam.channels[1] = 0;
+    scanParam.unk3C = 1;
+    scanParam.unk40 = 0;
+    scanParam.unk44 = 6;
+    scanParam.unk48 = 100;
+    size = sizeof(D_0000A190);
+    sceNetMemset(D_0000A190, 0, sizeof(D_0000A190));
+    unk = 0;
+    elapsed = sceKernelGetSystemTimeLow();
+    ret = scan_request(name, &scanParam, &size, D_0000A190, &unk);
+    if (ret < 0)
+        goto end;
+    elapsed = sceKernelGetSystemTimeLow() - elapsed;
+    if (size != 0) {
+        __builtin_memset(ssidBuf, 0, sizeof(ssidBuf));
+        sceNetMemcpy(ssidBuf, ssid, ssidLen);
+        for (bss = D_0000A190; bss != NULL; bss = bss->next) {
+            if (sceNetMemcmp(bss->desc.ssid, ssidBuf, 32) != 0 || bss->desc.unk28 != 2)
+                continue;
+            if (found == NULL)
+                found = &bss->desc;
+            else if (bssid_less(bss->desc.bssid, found->bssid))
+                found = &bss->desc;
+        }
+    }
+    if (found != NULL) {
+        sceNetMemset(&joinParam, 0, sizeof(joinParam));
+        joinParam.desc = *found;
+        unk = 0;
+        ret = join_request(name, &joinParam, &unk);
+    } else {
+        sceNetMemset(&joinParam, 0, sizeof(joinParam));
+        joinParam.desc.bssid[7] = ssidLen;
+        sceNetMemcpy(joinParam.desc.ssid, ssid, ssidLen);
+        joinParam.desc.unk28 = 2;
+        joinParam.desc.unk2C = 100;
+        joinParam.desc.bssid[6] = channel;
+        joinParam.desc.unk3E = 0x22;
+        ret = create_request(name, &joinParam, &unk);
+        if (ret == 0)
+            sceKernelDelayThread(500000);
+    }
+    if (ret < 0)
+        goto leave;
+
+    for (i = 0; i < 3; i++) {
+        if (elapsed < 1000000) {
+            delay = sceNetRand() / (0xFFFFFFFF / (1000000 - elapsed) + 1);
+            sceKernelDelayThread(delay);
+        }
+        ret = sceNetConfig80211GetBssDesc(name, (s32)&cur);
+        if (ret < 0)
+            goto leave;
+        sceNetMemset(D_0000A190, 0, sizeof(D_0000A190));
+        size = sizeof(D_0000A190);
+        unk = 0;
+        ret = scan_request(name, &scanParam, &size, D_0000A190, &unk);
+        if (ret == 0x80410D11) {
+            ret = 0;
+            goto end;
+        }
+        if (ret < 0)
+            goto leave;
+        found = NULL;
+        if (size != 0) {
+            for (bss = D_0000A190; bss != NULL; bss = bss->next) {
+                if (sceNetMemcmp(bss->desc.ssid, cur.ssid, 32) != 0 || bss->desc.unk28 != 2)
+                    continue;
+                if (found == NULL) {
+                    if (bssid_less(bss->desc.bssid, cur.bssid))
+                        found = &bss->desc;
+                } else {
+                    if (bssid_less(bss->desc.bssid, found->bssid))
+                        found = &bss->desc;
+                }
+            }
+        }
+        if (found != NULL) {
+            unk = 0;
+            ret = sceNetConfig80211LeaveRequest(name, &unk);
+            if (ret < 0)
+                goto leave;
+            sceKernelDelayThread(3000000);
+            sceNetMemset(&joinParam, 0, sizeof(joinParam));
+            joinParam.desc = *found;
+            unk = 0;
+            ret = join_request(name, &joinParam, &unk);
+            if (ret < 0)
+                goto leave;
+        } else if (i < 2 && elapsed < 1000000) {
+            sceKernelDelayThread(1000000 - elapsed - delay);
+        }
+    }
+end:
+    return ret;
+leave:
+    unk = 0;
+    sceNetConfig80211LeaveRequest(name, &unk);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanCreateRequest);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetConfig80211LeaveRequest(const char *name, s32 *out) {
@@ -4483,7 +4672,147 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000704C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet", func_000071FC);
+s32 func_000071FC(struct ifnet *ifp, u32 cmd, void *data) {
+    struct ifreq *ifr = data;
+    s32 error = 0;
+    s32 s;
+    s32 req;
+
+    if (ifp == NULL)
+        return EINVAL;
+    s = _sce_pspnet_spllock();
+    switch (cmd) {
+    case SIOCSIFADDR: {
+        struct ifaddr *ifa = data;
+
+        switch (ifa->ifa_addr->sa_family) {
+        case AF_LINK: {
+            struct sockaddr_dl *sdl = (struct sockaddr_dl *)ifa->ifa_addr;
+
+            if (sdl->sdl_type == IFT_ETHER && sdl->sdl_alen == ifp->if_addrlen)
+                sceNetMemcpy(LLADDR(ifp->if_sadl), LLADDR(sdl), ifp->if_addrlen);
+            else
+                error = EINVAL;
+            break;
+        }
+        case AF_INET:
+            if (D_0000B0F0 > 0)
+                D_0000B0EC(ifp, ifa);
+            break;
+        }
+        ifp->if_sce_unk108++;
+        sceNetIfhandleIfUp(ifp);
+        ifp->if_flags |= IFF_UP | IFF_RUNNING;
+        break;
+    }
+    case SIOCGIFADDR:
+        *(struct ether_addr *)ifr->ifr_addr.sa_data = *(struct ether_addr *)LLADDR(ifp->if_sadl);
+        break;
+    case SIOCSIFFLAGS:
+        if ((ifp->if_flags & (IFF_UP | IFF_RUNNING)) == IFF_RUNNING) {
+            ifp->if_sce_unk108++;
+            sceNetIfhandleIfDown(ifp);
+            ifp->if_flags &= ~IFF_RUNNING;
+        } else if ((ifp->if_flags & (IFF_UP | IFF_RUNNING)) == IFF_UP) {
+            ifp->if_sce_unk108++;
+            sceNetIfhandleIfUp(ifp);
+            ifp->if_flags |= IFF_RUNNING;
+        } else if (ifp->if_flags & IFF_UP) {
+            if (ifp->if_flags & IFF_PROMISC) {
+                ifp->if_sce_unk108++;
+                sceNetIfhandleIfIoctl(ifp, 5, data);
+            }
+        }
+        break;
+    case SIOCSIFMTU:
+        if (ifr->ifr_mtu > ETHERMTU) {
+            error = EINVAL;
+        } else {
+            ifp->if_sce_unk108++;
+            sceNetIfhandleIfIoctl(ifp, 1, data);
+            ifp->if_mtu = ifr->ifr_mtu;
+        }
+        break;
+    default:
+        switch (cmd) {
+        case SIOCADDMULTI:
+            req = 0x2;
+            break;
+        case SIOCDELMULTI:
+            req = 0x3;
+            break;
+        case 0x8020693C:
+            req = 0x4;
+            break;
+        case 0x801469D2:
+            req = 0x32;
+            break;
+        case 0x401469D3:
+            req = 0x33;
+            break;
+        case 0xC02069D4:
+            req = 0x34;
+            break;
+        case 0xC01869D5:
+            req = 0x35;
+            break;
+        case 0xC01869D6:
+            req = 0x36;
+            break;
+        case 0xC01469D7:
+            req = 0x37;
+            break;
+        case 0xC01469D8:
+            req = 0x38;
+            break;
+        case 0x401869D9:
+            req = 0x39;
+            break;
+        case 0x401469DA:
+            req = 0x3a;
+            break;
+        case 0x800069C8:
+        case 0x400069C9:
+            req = 0x3b;
+            break;
+        case 0x400069CA:
+            req = 0x3d;
+            break;
+        case 0x801C69DB:
+            req = 0x3e;
+            break;
+        case 0xC01C69DC:
+            req = 0x3f;
+            break;
+        case 0x801469DD:
+            req = 0x40;
+            break;
+        case 0x401469DE:
+            req = 0x41;
+            break;
+        case 0x801469DF:
+            req = 0x42;
+            break;
+        case 0x401469E0:
+            req = 0x43;
+            break;
+        case 0xC01C69E1:
+            req = 0x44;
+            break;
+        default:
+            error = EINVAL;
+            break;
+        }
+        if (error == 0) {
+        ifp->if_sce_unk108++;
+        sceNetIfhandleIfIoctl(ifp, req, data);
+        }
+        break;
+    }
+out:
+    _sce_pspnet_splunlock(s);
+    return error;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -4506,7 +4835,7 @@ void func_000075C0(struct ifnet *ifp) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0) {
+s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(void (*arg0)(struct ifnet *ifp, struct ifaddr *ifa)) {
     D_0000B0EC = arg0;
     D_0000B0F0 = 1;
     return 0;
@@ -4514,7 +4843,7 @@ s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0) {
 
 s32 _sce_pspnet_stop_of_inet_module_in_ifhandle_ether(void) {
     D_0000B0F0 = 0;
-    D_0000B0EC = 0;
+    D_0000B0EC = NULL;
     return 0;
 }
 
@@ -4538,7 +4867,7 @@ s32 func_00007778(void) {
 #endif
 
 #if FW_VERSION >= 282
-s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0) {
+s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(void (*arg0)(struct ifnet *ifp, struct ifaddr *ifa)) {
     D_0000B3DC = arg0;
     D_0000B3E0 = 1;
     return 0;
@@ -4546,7 +4875,7 @@ s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0) {
 
 s32 _sce_pspnet_stop_of_inet_module_in_ifhandle_ether(void) {
     D_0000B3E0 = 0;
-    D_0000B3DC = 0;
+    D_0000B3DC = NULL;
     return 0;
 }
 
@@ -5124,7 +5453,273 @@ s32 sceNetSprintf(char *buf, const char *fmt, ...) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet", func_000080A0);
+#define va_arg(v, l) __builtin_va_arg(v, l)
+#define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
+#define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
+
+s32 func_000080A0(void (*putc)(char **pp, s32 c), char **pp, const char *fmt_arg, va_list ap) {
+    char numbuf[21];
+    s32 count;
+    s32 dprec;
+    s32 flags;
+    s32 len;
+    s32 width;
+    s32 sign;
+    const char *digits;
+    s32 prec;
+    char ch;
+    u32 base;
+    char *str;
+    u32 uval;
+    const char *fmt;
+
+    if (fmt_arg == NULL) {
+        return 0;
+    }
+
+    fmt = fmt_arg;
+    putc(pp, 0x200);
+    digits = "0123456789abcdef";
+    count = 0;
+
+    for (;;) {
+        ch = *fmt;
+        if (ch == '\0') {
+            break;
+        }
+        if (ch != '%') {
+            putc(pp, ch);
+            count++;
+            fmt++;
+            continue;
+        }
+
+        flags = 0;
+        prec = -1;
+        dprec = 0;
+        width = 0;
+        sign = 0;
+
+rflag:
+        switch (*++fmt) {
+        case ' ':
+            if (sign == 0) {
+                sign = ' ';
+            }
+            goto rflag;
+        case '#':
+            flags |= 0x08;
+            goto rflag;
+        case '*':
+            width = va_arg(ap, s32);
+            if (width >= 0) {
+                goto rflag;
+            }
+            width = -width;
+            /* fallthrough */
+        case '-':
+            flags |= 0x10;
+            goto rflag;
+        case '+':
+            sign = '+';
+            goto rflag;
+        case '.': {
+            s32 n = 0;
+            if (*++fmt == '*') {
+                n = va_arg(ap, s32);
+            } else {
+                while ((s8)*fmt >= 0 && (sceNetLook_ctype_table((s8)*fmt) & 4) != 0) {
+                    n = n * 10 + (*fmt - '0');
+                    fmt++;
+                }
+                fmt--;
+            }
+            prec = (n < 0) ? -1 : n;
+            goto rflag;
+        }
+        case '0':
+            flags |= 0x20;
+            goto rflag;
+        case '1': case '2': case '3': case '4': case '5':
+        case '6': case '7': case '8': case '9': {
+            s32 n = 0;
+            do {
+                n = n * 10 + (*fmt - '0');
+                fmt++;
+            } while ((s8)*fmt >= 0 && (sceNetLook_ctype_table((s8)*fmt) & 4) != 0);
+            fmt--;
+            width = n;
+            goto rflag;
+        }
+        case 'L':
+            flags |= 0x02;
+            goto rflag;
+        case 'h':
+            flags |= 0x04;
+            goto rflag;
+        case 'l':
+            flags |= 0x01;
+            goto rflag;
+        case 'c':
+            numbuf[0] = (char)va_arg(ap, s32);
+            str = numbuf;
+            len = 1;
+            sign = 0;
+            break;
+        case 'D':
+            flags |= 0x01;
+            /* fallthrough */
+        case 'd':
+        case 'i':
+            uval = (u32)SARG();
+            if ((s32)uval < 0) {
+                uval = -uval;
+                sign = '-';
+            }
+            base = 10;
+            goto number;
+        case 'n':
+            if (flags & 0x01) {
+                *va_arg(ap, s32 *) = count;
+            } else if (flags & 0x04) {
+                *va_arg(ap, s16 *) = (s16)count;
+            } else {
+                *va_arg(ap, s32 *) = count;
+            }
+            fmt++;
+            continue;
+        case 'O':
+            flags |= 0x01;
+            /* fallthrough */
+        case 'o':
+            uval = UARG();
+            base = 8;
+            goto nosign;
+        case 'p':
+            uval = (u32)va_arg(ap, void *);
+            base = 16;
+            goto nosign;
+        case 's':
+            str = va_arg(ap, char *);
+            if (str == NULL) {
+                str = (char *)"(null)";
+            }
+            if (prec >= 0) {
+                const char *nul = (const char *)sceNetMemchr(str, 0, prec);
+                if (nul != NULL) {
+                    len = (s32)(nul - str);
+                    if (len > prec) {
+                        len = prec;
+                    }
+                } else {
+                    len = prec;
+                }
+            } else {
+                len = sceNetStrlen(str);
+            }
+            sign = 0;
+            break;
+        case 'U':
+            flags |= 0x01;
+            /* fallthrough */
+        case 'u':
+            uval = UARG();
+            base = 10;
+            goto nosign;
+        case 'X':
+            digits = "0123456789ABCDEF";
+            /* fallthrough */
+        case 'x':
+            uval = UARG();
+            base = 16;
+            if ((flags & 0x08) && uval != 0) {
+                flags |= 0x40;
+            }
+nosign:
+            sign = 0;
+number:
+            dprec = prec;
+            if (prec >= 0) {
+                flags &= ~0x20;
+            }
+            {
+                str = numbuf + sizeof(numbuf);
+                if (uval != 0 || dprec != 0) {
+                    do {
+                        *--str = digits[uval % base];
+                        uval /= base;
+                    } while (uval != 0);
+                    digits = "0123456789abcdef";
+                    if ((flags & 0x08) && base == 8 && *str != '0') {
+                        *--str = '0';
+                    }
+                }
+                len = (s32)((numbuf + sizeof(numbuf)) - str);
+            }
+            break;
+        case '\0':
+            goto done;
+        default:
+            goto emit_default;
+        }
+
+        {
+            s32 realsz = len;
+            s32 fld;
+            s32 n;
+            if (sign != 0) {
+                realsz++;
+            }
+            if (flags & 0x40) {
+                realsz += 2;
+            }
+            fld = (dprec > realsz) ? dprec : realsz;
+            if ((flags & 0x30) == 0 && width != 0) {
+                for (n = fld; n < width; n++) {
+                    putc(pp, ' ');
+                }
+            }
+            if (sign != 0) {
+                putc(pp, sign);
+            }
+            if (flags & 0x40) {
+                putc(pp, '0');
+                putc(pp, *fmt);
+            }
+            if ((flags & 0x30) == 0x20) {
+                for (n = fld; n < width; n++) {
+                    putc(pp, '0');
+                }
+            }
+            for (n = realsz; n < dprec; n++) {
+                putc(pp, '0');
+            }
+            n = len;
+            while (--n >= 0) {
+                putc(pp, *str++);
+            }
+            if (flags & 0x10) {
+                for (n = fld; n < width; n++) {
+                    putc(pp, ' ');
+                }
+            }
+            count += (width > fld) ? width : fld;
+        }
+        fmt++;
+        continue;
+emit_default:
+        putc(pp, *fmt);
+        count++;
+        fmt++;
+    }
+
+done:
+    putc(pp, 0x201);
+    return count;
+}
+#undef va_arg
+#undef UARG
+#undef SARG
 
 void func_000087C8(char **pp, s32 c) {
     if (c < 256) {
@@ -5567,12 +6162,8 @@ INCLUDE_ASM("nonmatchings/pspnet", __udivdi3);
 INCLUDE_ASM("nonmatchings/pspnet", __umoddi3);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A574);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/pspnet", D_00009DA8);
 #endif
 
 #if FW_VERSION == 260 || FW_VERSION >= 350
@@ -5597,14 +6188,6 @@ INCLUDE_RODATA("nonmatchings/pspnet", D_0000A530);
 
 #if FW_VERSION == 201
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A4D0);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pspnet", D_00009DF4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pspnet", D_00009E34);
 #endif
 
 #if FW_VERSION == 282

@@ -800,7 +800,7 @@ void *memcpy(void *dst, const void *src, s32 n);
 void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *p, s32 c, s32 n);
 s32 module_bootstart(void);
-s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
+s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, __builtin_va_list ap);
 void sceBzero(void *s, u32 n) __asm__("bzero");
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));

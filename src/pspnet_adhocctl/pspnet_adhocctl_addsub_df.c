@@ -138,7 +138,7 @@ typedef unsigned int UDItype __attribute__ ((mode (DI)));
 	typedef DFtype FLO_type;
 	typedef DItype intfrac;
 
-#		define add 		func_00005190
+#		define add 		__adddf3
 #		define sub 		func_000051F8
 #		define multiply 	__muldf3
 #		define divide 		__divdf3
