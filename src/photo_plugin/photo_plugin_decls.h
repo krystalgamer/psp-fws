@@ -1272,6 +1272,7 @@ struct Unk_D_00031B40 {
 struct Unk_D_00031B84 {
     u8 pad0[0x4C];
     s32 unk4C;
+    s32 unk50;
 };
 
 struct Unk_Unk_func_0000EE0C_0_0 {
@@ -1387,6 +1388,7 @@ struct Unk_func_00009DF4_0 {
 struct Unk_func_00009E3C_0 {
     u8 pad0[0x28];
     s32 unk28;
+    s32 unk2C;
 };
 
 struct Unk_func_00009E4C_0 {
@@ -1399,6 +1401,7 @@ struct Unk_func_00009E4C_0 {
 struct Unk_func_00009E5C_0 {
     u8 pad0[0x40];
     s32 unk40;
+    s32 unk44;
 };
 
 struct Unk_func_00009EB4_0 {
@@ -1432,12 +1435,16 @@ struct Unk_func_0000A0A8_0 {
 };
 
 struct Unk_func_0000A0B0_0 {
-    u8 pad0[0x38];
+    u8 pad0[0x30];
+    s32 unk30;
+    u8 pad34[0x4];
     s32 unk38;
 };
 
 struct Unk_func_0000A0B8_0 {
-    u8 pad0[0x3C];
+    u8 pad0[0x34];
+    s32 unk34;
+    u8 pad38[0x4];
     s32 unk3C;
 };
 
@@ -1480,26 +1487,29 @@ struct Unk_func_0000EE0C_0 {
 struct Unk_func_0000EFA0_0 {
     u8 pad0[0x4];
     void ** unk4;
-    u8 pad8[0x4];
+    s32 unk8;
     s32 unkC;
 };
 
 struct Unk_func_0000F00C_0 {
     u8 pad0[0x4];
     void * unk4;
-    u8 pad8[0x4];
+    void * unk8;
     s32 unkC;
 };
 
 struct Unk_func_0000F050_0 {
     u8 pad0[0x4];
     s32 unk4;
+    s32 unk8;
 };
 
 struct Unk_func_000102F4_0 {
     u8 pad0[0x4];
     void ** unk4;
-    u8 pad8[0x10];
+    u8 pad8[0x8];
+    s32 unk10;
+    u8 pad14[0x4];
     s32 unk18;
 };
 
@@ -3972,7 +3982,7 @@ extern u8 D_00032FC5;
 extern s8 D_0003304C;
 extern s8 D_0003318D;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-void func_00000180(s32 widget, void *event);
+void func_00000180(s32 widget, PhotoEvent *event);
 void func_00000B78(paf::PhWidget *w);
 void func_00000D80(paf::PhWidget *w);
 #if FW_VERSION == 100
