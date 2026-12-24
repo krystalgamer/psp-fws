@@ -499,7 +499,7 @@ typedef struct SceSysmemPartitionInfo {
 typedef struct SceMbx {
     u32 unk0;
     s32 numMessages; /* 0x04 */
-    void **lastMessage; /* 0x08: messages form a ring; lastMessage[0] is the first */
+    SceMbxMsgPacket *lastMessage; /* 0x08: messages form a ring; lastMessage->next is the first */
 } SceMbx;
 
 /* saved register context (partial) */
