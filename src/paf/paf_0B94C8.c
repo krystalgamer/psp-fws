@@ -24,11 +24,14 @@ struct Obj_B97C0 {
     void *arg;
     char pad[0xC];
     void (*cb)(void *, void *);
-    char pad2[0x30];
+    char pad2[0x18];
+    void *f2C;
+    void *f30;
+    char pad3[0x10];
     void *cbdata;
     s32 Close();
 };
-extern "C" s32 func_000BB308(s32 *);
+extern "C" s32 func_000BB308(Obj_B97C0 *);
 
 s32 Obj_B97C0::Close() {
     if (this == 0) return 0x80460002;
@@ -36,7 +39,7 @@ s32 Obj_B97C0::Close() {
     if (this->cbdata != 0) {
         this->cb(this->arg, this->cbdata);
     }
-    return func_000BB308((s32 *) this);
+    return func_000BB308(this);
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
@@ -404,11 +407,11 @@ s32 func_000BB2A4(void *arg0) {
     }
     return 0;
 }
-extern "C" s32 func_000BB308(s32 *p);
-s32 func_000BB308(s32 *p) {
-    ((void (*)(s32, s32))p[4])(p[0], p[11]);
-    ((void (*)(s32, s32))p[4])(p[0], p[12]);
-    ((void (*)(s32, s32 *))p[4])(p[0], p);
+extern "C" s32 func_000BB308(Obj_B97C0 *p);
+s32 func_000BB308(Obj_B97C0 *p) {
+    p->cb(p->arg, p->f2C);
+    p->cb(p->arg, p->f30);
+    p->cb(p->arg, p);
     return 0;
 }
 extern const char D_001314E8[];
