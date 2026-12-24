@@ -5,6 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
+#include "k1_buf.h"
 #include "rtc_decls.h"
 
 /* 1 if p is below 0x80000000 (user space); SCE compares the result with 0 */
@@ -423,7 +424,51 @@ s32 sceRtcFormatRFC2822(char *pszDateTime, const u64 *pUtc, s32 iTimeZoneMinutes
 INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcFormatRFC2822);
 #endif
 
-INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcFormatRFC3339);
+s32 sceRtcFormatRFC3339(char *pszDateTime, const u64 *pUtc, s32 iTimeZoneMinutes) {
+    pspTime t;
+    u64 tick;
+    u32 oldK1 = shiftK1();
+    char *p = pszDateTime;
+
+    if (!k1PtrOk(pszDateTime) || !k1PtrOk(pUtc)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+
+    sceRtcTickAddMinutes(&tick, pUtc, iTimeZoneMinutes);
+    sceRtcSetTick(&t, &tick);
+    p = formatDigits4(p, t.year);
+    *p++ = '-';
+    p = formatDigits2(p, t.month);
+    *p++ = '-';
+    p = formatDigits2(p, t.day);
+    *p++ = 'T';
+    p = formatDigits2(p, t.hour);
+    *p++ = ':';
+    p = formatDigits2(p, t.minutes);
+    *p++ = ':';
+    p = formatDigits2(p, t.seconds);
+    *p++ = '.';
+    p = formatDigits2(p, t.microseconds / 10000);
+    if (iTimeZoneMinutes == 0) {
+        *p++ = 'Z';
+    } else {
+        s32 tz;
+        if (iTimeZoneMinutes < 0) {
+            iTimeZoneMinutes = -iTimeZoneMinutes;
+            *p++ = '-';
+        } else {
+            *p++ = '+';
+        }
+        tz = iTimeZoneMinutes / 60;
+        p = formatDigits2(p, tz);
+        *p++ = ':';
+        p = formatDigits2(p, iTimeZoneMinutes - tz * 60);
+    }
+    *p = '\0';
+    setK1(oldK1);
+    return 0;
+}
 
 char *formatDigits2(char *buf, s32 n) {
     buf[0] = (n / 10) % 10 + '0';

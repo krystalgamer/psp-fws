@@ -7,6 +7,7 @@
 #include "common.h"
 #include "threadman_decls.h"
 #include "k1.h"
+#include "k1_buf.h"
 
 #include "likely.h"
 #include "threadman_inline.h"
