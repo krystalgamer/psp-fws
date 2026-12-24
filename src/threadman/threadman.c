@@ -8,6 +8,7 @@
 #include "threadman_decls.h"
 #include "k1.h"
 
+#include "likely.h"
 #include "threadman_inline.h"
 
 #if FW_VERSION < 150
@@ -2786,7 +2787,84 @@ s32 sceKernelSuspendThread(SceUID thid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSuspendThread);
 #endif
 
+#if FW_VERSION < 150
+s32 sceKernelResumeThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 isIntr;
+    s32 intr;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (unlikely(thid == 0)) {
+        setK1(oldK1);
+        return 0x80020197;
+    }
+    isIntr = sceKernelIsIntrContext();
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (!isIntr && thread == g_threadmanInfo.currentThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020197;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x33, ra, 1, thid);
+    }
+    switch (thread->status) {
+    case THREAD_SUSPEND:
+        thread->status = THREAD_READY;
+        thread->next->prev = thread->prev;
+        thread->prev->next = thread->next;
+        if (!isIntr) {
+            func_0000F13C(thread, intr);
+        } else {
+            func_0000F034(thread);
+            g_threadmanInfo.nextThread = NULL;
+        }
+        ret = 0;
+        break;
+    case THREAD_WAITING_SUSPEND:
+        ret = 0;
+        thread->status = THREAD_WAITING;
+        break;
+    case THREAD_RUNNING:
+        if (g_threadmanInfo.dispatchDisabled == 2) {
+            g_threadmanInfo.dispatchDisabled = 1;
+            ret = 0;
+            break;
+        }
+        /* fallthrough */
+    case THREAD_READY:
+    case THREAD_WAITING:
+    case THREAD_STOPPED:
+    case THREAD_KILLED:
+        ret = 0x800201A5;
+        break;
+    default:
+        ret = 0x800201A5;
+        break;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelResumeThread);
+#endif
 
 #if FW_VERSION == 100
 s32 sceKernelSuspendAllUserThreads(void)
