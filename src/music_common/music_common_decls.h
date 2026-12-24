@@ -879,7 +879,6 @@ extern s32 D_00022A00;
 extern s32 D_00025320;
 extern s32 D_00025B94;
 
-void _ZN14Class_0001FA68C2Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 s32 func_00000164(s32 arg0, s32 arg1);
 s32 func_00000324(s32, s32);

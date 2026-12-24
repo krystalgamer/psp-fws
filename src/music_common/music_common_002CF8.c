@@ -1,5 +1,9 @@
 /* lang: c++ */
+/* cflags[260]: -Os -ffunction-sections */
 /* cflags: -Os */
+#if FW_VERSION == 260
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#endif
 #include "common.h"
 #include "music_common_decls.h"
 
@@ -73,40 +77,33 @@ INCLUDE_ASM("nonmatchings/music_common_002CF8", music_common_CC674C55);
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_002CF8", func_00003560);
-#else
-void func_00003560(struct Unk_music_common_55F1B860_0 *arg0) {
-    _ZN14Class_0001FA68C2Ev((s32 **)arg0);
-    arg0->unk0 = (s32)(&D_00016090);
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    func_000106A8((s32) ((u8 *) arg0 + 0xC));
-    arg0->unk20 = -1;
-}
-#endif
-
-#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_002CF8", func_000035A8);
-#else
-void func_000035A8(struct Unk_music_common_55F1B860_0 *arg0) {
-    _ZN14Class_0001FA68C2Ev((s32 **)arg0);
-    arg0->unk0 = (s32)(&D_00016090);
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    func_000106A8((s32) ((u8 *) arg0 + 0xC));
-    arg0->unk20 = -1;
-}
-#endif
-
-#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_002CF8", func_000035F0);
 #else
-void func_000035F0(struct Unk_music_common_55F1B860_0 *arg0) {
-    _ZN14Class_0001FA68C2Ev((s32 **)arg0);
-    arg0->unk0 = (s32)(&D_00016090);
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    func_000106A8((s32) ((u8 *) arg0 + 0xC));
-    arg0->unk20 = -1;
+class Class_00016090 : public Class_0001FA68 {
+public:
+    s32 unk4;
+    u8 unk8;
+    u8 pad9[3];
+    u8 unkC[0x14];
+    s32 unk20;
+    Class_00016090();
+    Class_00016090(s32);
+    virtual ~Class_00016090();
+};
+
+Class_00016090::Class_00016090() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    func_000106A8((s32) this->unkC);
+    this->unk20 = -1;
+}
+
+Class_00016090::Class_00016090(s32) {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    func_000106A8((s32) this->unkC);
+    this->unk20 = -1;
 }
 #endif
 
