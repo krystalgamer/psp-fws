@@ -31,8 +31,8 @@
   "func_00001AE0": "s32 func_00001AE0(void);",
   "func_00001B94": "s32 func_00001B94(u32 bit);",
   "func_00001BCC": "s32 func_00001BCC(u32 bit);",
-  "func_00001C08": "s32 func_00001C08(void);",
-  "func_00001C14": "void func_00001C14(s32 arg0);",
+  "func_00001C08": "SceKernelPutchar func_00001C08(void);",
+  "func_00001C14": "void func_00001C14(SceKernelPutchar arg0);",
   "func_00001C64": "s32 func_00001C64(s32 arg0);",
   "func_00001C74": "#if FW_VERSION >= 150\ns32 func_00001C74(s32 a0, s32 a1, s32 a2);\n#else\ns32 func_00001C74(void);\n#endif",
   "func_00001CA4": "s32 func_00001CA4(s32 (*arg0)(void));",
@@ -249,6 +249,7 @@
   "wmemset": "void *wmemset(void *s, s32 c, s32 n);"
  },
  "types": {
+  "SceKernelPutchar": "typedef void (*SceKernelPutchar)(s16 *work, s32 c);",
   "001_cop0": "/* COP0 $22: non-zero when a hardware debugger (DTL-T) is attached */\nstatic inline u32 getCop0Reg22(void) {\n    u32 v;\n    __asm__ __volatile__(\"mfc0 %0, $22\" : \"=r\"(v));\n    return v;\n}",
   "00_typedefs": "typedef int SceMode;\ntypedef s64 SceOff;\ntypedef s32 SceSSize;\ntypedef struct SceIoStat SceIoStat;\ntypedef struct SceIoDirent SceIoDirent;\ntypedef struct SceIoIob SceIoIob;\ntypedef struct SceIoDeviceEntry SceIoDeviceEntry;\ntypedef struct SceIoDeviceTable SceIoDeviceTable;\ntypedef struct SceIoDeviceFunction SceIoDeviceFunction;",
   "01_SceIoStat": "typedef struct {\n    u16 year; /* 0x0 */\n    u16 month; /* 0x2 */\n    u16 day; /* 0x4 */\n    u16 hour; /* 0x6 */\n    u16 minute; /* 0x8 */\n    u16 second; /* 0xA */\n    u32 microsecond; /* 0xC */\n} ScePspDateTime;\n\n/* 0x58 bytes */\nstruct SceIoStat {\n    SceMode st_mode; /* 0x0 */\n    u32 st_attr; /* 0x4 */\n    SceOff st_size; /* 0x8 */\n    ScePspDateTime st_ctime; /* 0x10 */\n    ScePspDateTime st_atime; /* 0x20 */\n    ScePspDateTime st_mtime; /* 0x30 */\n    u32 st_private[6]; /* 0x40 */\n};",
@@ -303,7 +304,7 @@
   "D_00016DEC": "extern s32 D_00016DEC;",
   "D_00016DF1": "extern s8 D_00016DF1[];",
   "D_00017124": "extern void (*D_00017124)(s32);",
-  "D_00017134": "extern s32 D_00017134;",
+  "D_00017134": "extern SceKernelPutchar D_00017134;",
   "D_00017138": "extern s32 (*D_00017138)(void);",
   "D_0001713C": "extern s32 (*D_0001713C)(void);",
   "D_00017140": "extern u32 D_00017140;",

@@ -25,8 +25,8 @@
   "func_00000554": "s32 func_00000554(char *dst, const char *src, s32 len);",
   "func_00000684": "u32 func_00000684(char **pp);",
   "func_00000768": "void func_00000768(s32 arg0);",
-  "func_00001290": "s32 func_00001290(void);",
-  "func_0000129C": "void func_0000129C(s32 arg0);",
+  "func_00001290": "SceKernelPutchar func_00001290(void);",
+  "func_0000129C": "void func_0000129C(SceKernelPutchar arg0);",
   "func_000012BC": "void *func_000012BC(const void *s, s32 c, s32 n);",
   "func_000012F4": "s32 func_000012F4(const char *s);",
   "func_00001B10": "s32 func_00001B10(s32 arg0);",
@@ -254,6 +254,7 @@
   "vsprintf": "s32 vsprintf(char *buf, const char *fmt, void *ap);"
  },
  "types": {
+  "SceKernelPutchar": "typedef void (*SceKernelPutchar)(s16 *work, s32 c);",
   "0_libsym_strcmp": "#if FW_VERSION == 100\n#define LIBSYM_strcmp __asm__(\"strcmp\")\n#else\n#define LIBSYM_strcmp\n#endif",
   "0_libsym_strncmp": "#if FW_VERSION == 100\n#define LIBSYM_strncmp __asm__(\"strncmp\")\n#else\n#define LIBSYM_strncmp\n#endif",
   "0_libsym_strncpy": "#if FW_VERSION == 100\n#define LIBSYM_strncpy __asm__(\"strncpy\")\n#else\n#define LIBSYM_strncpy\n#endif",
@@ -308,7 +309,7 @@
   "D_00014F1C": "extern s32 D_00014F1C;",
   "D_00014F21": "extern s8 D_00014F21[];",
   "D_00015254": "extern void (*D_00015254)(s32);",
-  "D_00015264": "extern s32 D_00015264;",
+  "D_00015264": "extern SceKernelPutchar D_00015264;",
   "D_00015268": "extern s32 (*D_00015268)(void);",
   "D_0001526C": "extern s32 (*D_0001526C)(void);",
   "D_00015270": "extern u32 D_00015270;",

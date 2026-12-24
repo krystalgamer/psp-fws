@@ -4,6 +4,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef void (*SceKernelPutchar)(s16 *work, s32 c);
+
 typedef struct RebootFatNode {
     void *next;
     void **prev;
@@ -529,7 +531,7 @@ extern void *D_00014F18;
 extern s32 D_00014F1C;
 extern s8 D_00014F21[];
 extern void (*D_00015254)(s32);
-extern s32 D_00015264;
+extern SceKernelPutchar D_00015264;
 extern s32 (*D_00015268)(void);
 extern s32 (*D_0001526C)(void);
 extern u32 D_00015270;
@@ -596,8 +598,8 @@ s32 func_0000004C(struct BootLoadFile *);
 s32 func_00000554(char *dst, const char *src, s32 len);
 u32 func_00000684(char **pp);
 s32 func_00000768(void *arg0);
-s32 func_00001290(void);
-void func_0000129C(s32 arg0);
+SceKernelPutchar func_00001290(void);
+void func_0000129C(SceKernelPutchar arg0);
 void *func_000012BC(const void *s, s32 c, s32 n);
 s32 func_000012F4(const char *s);
 s32 func_00001B10(s32 arg0);
