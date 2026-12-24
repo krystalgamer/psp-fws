@@ -10100,7 +10100,9 @@ s32 func_000B87D0(void);
 s32 func_000B8AE0(s32);
 s32 func_000B8C4C(void);
 s32 func_000B9280(void);
+#if FW_VERSION != 100
 s32 func_000B94C8(s32, s32);
+#endif
 s32 func_000B97C0(s32);
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1);
 s32 func_000B9864(struct Vec_B9864 *, s32);
@@ -12834,7 +12836,11 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
+#if FW_VERSION == 100
+s32 sce_paf_private_strtol(const char *, char **, s32);
+#else
 s32 sce_paf_private_strtol(s32, s32, s32);
+#endif
 s8 sce_paf_private_tolower(s8 arg0);
 s8 sce_paf_private_toupper(s8 arg0);
 M2C_UNK setByteArray(s32, M2C_UNK, s32, M2C_UNK);
@@ -12870,7 +12876,12 @@ void func_0010E3F8(void);
 void func_00001CF0(s32);
 #endif
 void func_0000BAC8(void);
+#if FW_VERSION == 100
+struct O_124EB8;
+s32 func_00124EB8(struct O_124EB8 *t, char *dst, s32 max);
+#else
 s32 func_00124EB8(void *p, char *dst, s32 max);
+#endif
 void func_0011BEA4(void *p);
 void func_0011BEFC(void *p);
 void func_000D14EC(void *);

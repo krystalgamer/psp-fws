@@ -286,9 +286,7 @@ extern "C" char *sce_paf_private_strtok_r(char *s1, const char *s2, char **lasts
 
 extern "C" s32 func_0014F078(char);
 
-extern "C" s32 sce_paf_private_strtol(s32 s_i, s32 endptr_i, s32 base) {
-    const char *s = (const char *)s_i;
-    char **endptr = (char **)endptr_i;
+extern "C" s32 sce_paf_private_strtol(const char *s, char **endptr, s32 base) {
     s32 acc = 0;
     s32 sign = 1;
     if (s == 0) return 0;
@@ -339,7 +337,7 @@ extern "C" s32 sce_paf_private_strtol(s32 s_i, s32 endptr_i, s32 base) {
 
 extern "C" char *func_0010C228(char *s, s32 *out) {
     char *e;
-    *out = sce_paf_private_strtol((s32) s, (s32) &e, 10);
+    *out = sce_paf_private_strtol(s, &e, 10);
     return e;
 }
 

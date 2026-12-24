@@ -9969,7 +9969,11 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
+#if FW_VERSION == 100
+s32 sce_paf_private_strtol(const char *, char **, s32);
+#else
 s32 sce_paf_private_strtol(s32, s32, s32);
+#endif
 s8 sce_paf_private_tolower(s8 arg0);
 s8 sce_paf_private_toupper(s8 arg0);
 s32 send_commandf(void);

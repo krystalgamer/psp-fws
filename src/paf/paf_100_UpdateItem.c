@@ -34,14 +34,14 @@ s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float 
     return var_v0;
 }
 
-extern "C" void func_000FC06C(void *p);
+struct LN_FC06C { LN_FC06C *next; LN_FC06C *prev; };
+struct LH_FC06C { LN_FC06C *node; s32 n; };
 
-void func_000FC06C(void *p) {
-    struct LN { LN *next; LN *prev; };
-    struct LH { LN *node; s32 n; };
-    LH *l = (LH *)p;
+extern "C" void func_000FC06C(LH_FC06C *l);
+
+void func_000FC06C(LH_FC06C *l) {
     l->n = 0;
-    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node = (LN_FC06C *)sce_paf_private_malloc2(0xC);
     l->node->next = l->node;
     l->node->prev = l->node;
 }
@@ -61,14 +61,11 @@ void func_000FC0A8(N88 **p) {
     sce_paf_private_free2(h);
 }
 
-extern "C" void func_000FC100(void *p);
+extern "C" void func_000FC100(LH_FC06C *l);
 
-void func_000FC100(void *p) {
-    struct LN { LN *next; LN *prev; };
-    struct LH { LN *node; s32 n; };
-    LH *l = (LH *)p;
+void func_000FC100(LH_FC06C *l) {
     l->n = 0;
-    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node = (LN_FC06C *)sce_paf_private_malloc2(0xC);
     l->node->next = l->node;
     l->node->prev = l->node;
 }
