@@ -288,6 +288,23 @@ public:
 /* vtable _ZTV14Class_0019A170 is data (vptr = label - 8 + 8) */
 class Class_0019A170 : public paf::PhWidget {
 public:
+    u8 f330;
+    u8 f331;
+    u8 f332;
+    u8 pad333;
+    float f334;
+    s32 f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    s32 f348;
+    s32 f34C;
+    s32 f350;
+    s32 f354;
+    void *f358;
+    s32 f35C;
+    u8 f360[0x10];
+    u8 f370[0x10];
     Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_0019A170();
 };
@@ -371,6 +388,13 @@ public:
 /* vtable _ZTV14Class_0019B058 is data (vptr = label - 8 + 8) */
 class Class_0019B058 : public paf::PhWidget {
 public:
+    s32 f330;
+    float f334;
+    float f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    float f348;
     Class_0019B058(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_0019B058();
 };
@@ -9216,7 +9240,7 @@ s32 func_00030334(s32 *arg0, s32 arg1);
 PSJSValueImpl *func_00030598(PSJSContext const *, PSJSValueImpl *);
 void func_00030728(PSJSValueImpl *);
 void func_00030A94(s32, PSJSValueImpl *);
-void func_00031878(void *, unsigned short const *, s32);
+void func_00031878(psjsstring_impl *, unsigned short const *, s32);
 void func_0003191C(psjsstring_impl *arg0);
 void *func_00031CC0(u32 arg0);
 s32 func_00031CDC(void *arg0);
@@ -12910,7 +12934,7 @@ void func_0011BEA4(void *p);
 void func_0011BEFC(void *p);
 void func_000D14EC(void *);
 void func_000D0FC4(void *);
-void func_000C5A2C(void *);
+void func_000C5A2C(s32 *);
 void func_00074964(char *p);
 void func_000CDFD8(char *p);
 #ifndef PAF_OWN_func_0015A330

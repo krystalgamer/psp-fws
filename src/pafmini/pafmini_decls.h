@@ -129,6 +129,23 @@ public:
 /* vtable _ZTV14Class_000D8450 is data (vptr = label - 8 + 8) */
 class Class_000D8450 : public paf::PhWidget {
 public:
+    u8 f330;
+    u8 f331;
+    u8 f332;
+    u8 pad333;
+    float f334;
+    s32 f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    s32 f348;
+    s32 f34C;
+    s32 f350;
+    s32 f354;
+    void *f358;
+    s32 f35C;
+    u8 f360[0x10];
+    u8 f370[0x10];
     Class_000D8450(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_000D8450();
 };
@@ -215,6 +232,13 @@ public:
 /* vtable _ZTV14Class_000D9150 is data (vptr = label - 8 + 8) */
 class Class_000D9150 : public paf::PhWidget {
 public:
+    s32 f330;
+    float f334;
+    float f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    float f348;
     Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_000D9150();
 };
@@ -7114,10 +7138,10 @@ void func_0002EAC4(struct PafPngStruct *arg0, s8 arg1, s32 arg2);
 void func_0002EADC(struct Unk_func_0002EADC_0 *arg0, s32 arg1, s32 arg2);
 void func_0002EAE8(struct Unk_func_0002EAE8_0 *arg0);
 void func_0002EAF8(struct Unk_func_0002EAF8_0 *arg0);
-void func_0002EB18(void *, unsigned short const *, s32);
+void func_0002EB18(psjsstring_impl *, unsigned short const *, s32);
 void func_0002EB8C(struct Unk_func_0003191C_0 *arg0);
 M2C_UNK func_0002EBB8(s32);
-void func_0002EBBC(void *);
+void func_0002EBBC(psjsstring_impl *);
 void *func_0002EF48(s32 arg0);
 void func_0002EF64(s32 arg0);
 void func_0002EF80(s32 arg0);

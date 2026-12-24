@@ -802,15 +802,14 @@ extern "C" void func_0002EAA4(s32 *t, void *src, s32 n) {
     }
 }
 
-extern "C" void func_0002EB18(void *tt, unsigned short const *src, s32 n) {
-    s32 *t = (s32 *) tt;
-    t[0] = 0;
-    t[1] = n;
-    char *buf = (char *) PSJS_Malloc(n * 2 + 2);
-    t[2] = (s32) buf;
+extern "C" void func_0002EB18(psjsstring_impl *t, unsigned short const *src, s32 n) {
+    t->refCount = 0;
+    t->unk4 = n;
+    u16 *buf = (u16 *) PSJS_Malloc(n * 2 + 2);
+    t->str = buf;
     if (__builtin_expect(buf != 0, 0)) {
-        sce_paf_private_memcpy(buf, src, t[1] * 2);
-        ((u16 *) t[2])[t[1]] = 0;
+        sce_paf_private_memcpy(buf, src, t->unk4 * 2);
+        ((u16 *) t->str)[t->unk4] = 0;
     }
 }
 
@@ -825,9 +824,8 @@ void func_0002EB8C(struct Unk_func_0003191C_0 *arg0) {
     }
 }
 
-extern "C" void func_0002EBBC(void *p_) {
-    int *p = (int *) p_;
-    int x = p[2];
+extern "C" void func_0002EBBC(psjsstring_impl *p) {
+    int x = (int)p->str;
     if (x) PSJS_Free((void *)x);
 }
 

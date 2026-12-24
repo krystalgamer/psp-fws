@@ -2197,7 +2197,7 @@ M2C_UNK *func_00014A4C(void) {
 #if FW_VERSION == 100
 struct Obj_14A58 : PSJSObject {
     s32 f1C;
-    void *ctx;
+    char *ctx;
     s32 f24;
     PSJSValue f28;
     PSJSValue f2C;
@@ -2207,13 +2207,12 @@ struct Obj_14A58 : PSJSObject {
 extern "C" s32 func_00014104(void *, const psjsname &, PSJSValue *);
 
 s32 Obj_14A58::GetAttr1(const psjsname &name, PSJSValue *out) {
-    char *c = (char *) ctx;
     void *nm = *(void **) &name;
-    if (__builtin_expect(nm == *(void **) (c + 0x144), 1)) {
+    if (__builtin_expect(nm == *(void **) (ctx + 0x144), 1)) {
         if (out != NULL) {
             *out = f28;
         }
-    } else if (__builtin_expect(nm == *(void **) (c + 0x168), 1)) {
+    } else if (__builtin_expect(nm == *(void **) (ctx + 0x168), 1)) {
         if (out != NULL) {
             *out = f2C;
         }

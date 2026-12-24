@@ -143,7 +143,7 @@ extern "C" void func_00074964(char *t) {
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_000D14EC(t + 0x178);
     func_000D0FC4(t + 0x16C);
-    func_000C5A2C(t + 0x40);
+    func_000C5A2C((s32 *)(t + 0x40));
     ((void(*)(void *))func_0000C450)(t + 0x34);
     *(void **)t = ((char*)&D_00199128);
 }
@@ -156,7 +156,7 @@ extern "C" void func_000CDFD8(char *t) {
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_000D14EC(t + 0x178);
     func_000D0FC4(t + 0x16C);
-    func_000C5A2C(t + 0x40);
+    func_000C5A2C((s32 *)(t + 0x40));
     ((void(*)(void *))func_0000C450)(t + 0x34);
     *(void **)t = ((char*)&D_00199128);
 }
@@ -172,7 +172,7 @@ void func_000CE03C(void *arg0) {
     sceKernelDeleteSema(((struct PafSTextObj *) arg0)->unk18C);
     func_000D14EC(arg0 + 0x178);
     func_000D0FC4(arg0 + 0x16C);
-    func_000C5A2C(arg0 + 0x40);
+    func_000C5A2C((s32 *)(arg0 + 0x40));
     ((s32(*)(...))func_0000C450)(arg0 + 0x34);
     register void *a __asm__("$2") = &D_00199128; /* stand-in */
     ((struct PafSTextObj *) arg0)->vptr = a;

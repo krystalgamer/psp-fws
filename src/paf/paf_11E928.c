@@ -658,17 +658,15 @@ struct SemaLockC6034 {
     SemaLockC6034(s32 *p) : s(p) { sceKernelWaitSema(*p, 1, 0); }
     ~SemaLockC6034() { sceKernelSignalSema(*s, 1); }
 };
-struct Surf_C6034 { s32 Method(s32 blk_, s32 sz_); };
-s32 Surf_C6034::Method(s32 blk_, s32 sz_) {
-    AllocC6034 *self = (AllocC6034 *) ((s32)this);
-    FreeNodeC6034 *blk = (FreeNodeC6034 *) blk_;
+struct Surf_C6034 : AllocC6034 { s32 Method(FreeNodeC6034 *blk, s32 sz_); };
+s32 Surf_C6034::Method(FreeNodeC6034 *blk, s32 sz_) {
     u32 sz = (u32) sz_;
-    SemaLockC6034 lk(&self->sema);
+    SemaLockC6034 lk(&this->sema);
     if (sz != 0) {
-        u32 al = self->align;
+        u32 al = this->align;
         sz = (sz + al - 1) & -al;
-        FreeNodeC6034 *p = self->head.next;
-        while (p != &self->head) {
+        FreeNodeC6034 *p = this->head.next;
+        while (p != &this->head) {
             if (blk < p) break;
             p = p->next;
         }

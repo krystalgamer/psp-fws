@@ -679,9 +679,8 @@ static inline void anim_rot_71160(paf::PhWidget *p, float x, float t, float d) {
 }
 extern "C" void func_000C9C60(void *);
 extern "C" void func_000CA494(void *, int, int, char *);
-struct Dlg_71160 { static void Method(paf::PhWidget *w, paf::PhTimer *t, int id, void *self_v); };
-void Dlg_71160::Method(paf::PhWidget *w, paf::PhTimer *t, int id, void *self_v) {
-    Obj_71160 *self = (Obj_71160 *) self_v;
+struct Dlg_71160 { static void Method(paf::PhWidget *w, paf::PhTimer *t, int id, Obj_71160 *self); };
+void Dlg_71160::Method(paf::PhWidget *w, paf::PhTimer *t, int id, Obj_71160 *self) {
     if ((*(u32 *) ((u8 *) self->unk8C + 0x10) >> 12) & 1) return;
     s32 i;
     for (i = 0; i < self->vecB8.size; i++) {
