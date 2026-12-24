@@ -104,7 +104,7 @@ s32 paf::PhText::AddAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsigned
     var_v1 = 0;
     temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
-        var_v1 = func_00106DE4(temp_v0);
+        var_v1 = func_00106DE4((char *)temp_v0);
     }
     return var_v1;
 }
@@ -116,7 +116,7 @@ s32 paf::PhText::RemoveAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsig
     var_v1 = 0;
     temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
-        var_v1 = func_00106E1C(temp_v0);
+        var_v1 = func_00106E1C((char *)temp_v0);
     }
     return var_v1;
 }

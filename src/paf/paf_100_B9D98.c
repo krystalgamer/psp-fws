@@ -775,7 +775,8 @@ struct FontSlotBAF70 {
     u32 f0C;
 };
 extern "C" u8 *func_000BB08C(void *);
-extern "C" void *func_000BB3E0(void *, s32, s32, void *, void *, s32, u32 *);
+struct FontLib_BB3E0;
+extern "C" void *func_000BB3E0(FontLib_BB3E0 *, s32, const char *, void *, void *, s32, u32 *);
 
 extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
     *outErr = 0;
@@ -790,7 +791,7 @@ extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *
     FontSlotBAF70 *slot = (FontSlotBAF70 *)func_000BB08C(ctx);
     slot->f08 = 0;
     slot->f0C = 0;
-    void *d = func_000BB3E0(ctx, a1, a2, a3, a4, a5, outErr);
+    void *d = func_000BB3E0((FontLib_BB3E0 *)ctx, a1, (const char *)a2, a3, a4, a5, outErr);
     slot->data = d;
     if (*outErr != 0) {
         func_000BB228(slot);
@@ -1003,9 +1004,7 @@ s32 func_000BC098(Slot_BC098 *);
 void *func_000BECB0(Lib_BECB0 *, u32, const char *, void *, u32, s32 *);
 }
 
-extern "C" void *func_000BB3E0(void *lib_, s32 fontIdx, s32 fileName_, void *memAddr, void *memSize_, s32 mode, u32 *outErr) {
-    FontLib_BB3E0 *lib = (FontLib_BB3E0 *)lib_;
-    const char *fileName = (const char *)fileName_;
+extern "C" void *func_000BB3E0(FontLib_BB3E0 *lib, s32 fontIdx, const char *fileName, void *memAddr, void *memSize_, s32 mode, u32 *outErr) {
     u32 memSize = (u32)memSize_;
     char pathBuf[0x80];
     FontSlot_BB3E0 *slot = 0;
@@ -1539,7 +1538,7 @@ struct GlyphCtx_BC3B8 {
 };
 extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *, void *, s32, s32, s32);
-extern "C" s32 func_000BDE34(void *, void *, s32, s32, s32, s32);
+extern "C" s32 func_000BDE34(u8 *, void *, s32, s32, s32, s32);
 
 extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
     s32 w;
@@ -1574,7 +1573,7 @@ extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
     ctx->f1C = f1C;
     ctx->w = w;
     ctx->h = h;
-    return func_000BDE34(ctx->buf8, ctx->bufC, w, h, f20, 0);
+    return func_000BDE34((u8 *)ctx->buf8, ctx->bufC, w, h, f20, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BC3B8);
@@ -1584,9 +1583,11 @@ struct Glyph_BDB34;
 extern "C" {
 extern u8 D_0013B910[];
 s32 func_000BD364(u8 *);
-s32 func_000BD418(void *);
+struct Obj_BD418;
+s32 func_000BD418(Obj_BD418 *);
 u32 func_000BEC68(void *);
-s32 func_000BD4D4(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+struct Obj_BD4D4;
+s32 func_000BD4D4(Obj_BD4D4 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000BDB34(Glyph_BDB34 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 }
 
@@ -1661,7 +1662,7 @@ s32 GlyphObj_BC530::Fn_000BC530(u32 code_arg, s32 mode) {
             glyphPtr = func_000BD364((u8 *)this);
         }
         if (glyphPtr == 0) {
-            func_000BD418(this);
+            func_000BD418((Obj_BD418 *)this);
             return 0;
         }
     }
@@ -1688,7 +1689,7 @@ s32 GlyphObj_BC530::Fn_000BC530(u32 code_arg, s32 mode) {
             goto fail_8;
         }
     }
-    err = func_000BD4D4(this, &v24, &v28, &v2C, &v30, &v34, &v38, cache, hit);
+    err = func_000BD4D4((Obj_BD4D4 *)this, &v24, &v28, &v2C, &v30, &v34, &v38, cache, hit);
     if (err != 0) {
         goto fail_err;
     }
@@ -1740,7 +1741,7 @@ do_mode0:
         if (err != 0) {
             goto fail_err;
         }
-        err = func_000BDE34(this->buf08, this->buf0C, this->w10, this->h14, v34, v3C);
+        err = func_000BDE34((u8 *)this->buf08, this->buf0C, this->w10, this->h14, v34, v3C);
         if (err != 0) {
             goto fail_err;
         }
@@ -1766,9 +1767,11 @@ struct Glyph_BDB34;
 extern "C" {
 extern u8 D_0013B914[];
 s32 func_000BD364(u8 *);
-s32 func_000BD418(void *);
+struct Obj_BD418;
+s32 func_000BD418(Obj_BD418 *);
 u32 func_000BEC68(void *);
-s32 func_000BD4D4(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+struct Obj_BD4D4;
+s32 func_000BD4D4(Obj_BD4D4 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000BDB34(Glyph_BDB34 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 u32 func_000BE248(u8 *, s32, u32);
 }
@@ -1862,7 +1865,7 @@ extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
             glyphPtr = func_000BD364((u8 *)o);
         }
         if (glyphPtr == 0) {
-            func_000BD418(o);
+            func_000BD418((Obj_BD418 *)o);
             return 0;
         }
     }
@@ -1889,7 +1892,7 @@ extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
             goto fail_8;
         }
     }
-    err = func_000BD4D4(o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
+    err = func_000BD4D4((Obj_BD4D4 *)o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
     if (err != 0) {
         goto fail_err;
     }
@@ -2028,8 +2031,7 @@ struct Obj_BD418 {
     Glyph_BD418 glyph;
 };
 
-extern "C" s32 func_000BD418(void *o_v) {
-    Obj_BD418 *o = (Obj_BD418 *)o_v;
+extern "C" s32 func_000BD418(Obj_BD418 *o) {
     Glyph_BD418 *g = &o->glyph;
     g->w = 0;
     g->h = 0;
@@ -2106,8 +2108,7 @@ struct Obj_BD4D4 {
     Glyph_BD4D4 glyph;
 };
 
-extern "C" s32 func_000BD4D4(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
-    Obj_BD4D4 *o = (Obj_BD4D4 *)o_v;
+extern "C" s32 func_000BD4D4(Obj_BD4D4 *o, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
     u8 buf6[6];
     u8 buf8[8];
     s32 readErr;
@@ -2481,8 +2482,7 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BDB34);
 #if FW_VERSION == 100
 extern "C" u32 func_000BE248(u8 *, s32, u32);
 
-extern "C" s32 func_000BDE34(void *src_p, void *dst_p, s32 w, s32 h, s32 mode, s32 bitpos) {
-    u8 *src = (u8 *) src_p;
+extern "C" s32 func_000BDE34(u8 *src, void *dst_p, s32 w, s32 h, s32 mode, s32 bitpos) {
     u8 *dst;
     if (w == 0 || h == 0) {
         return 0;

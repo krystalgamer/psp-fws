@@ -1673,8 +1673,10 @@ struct Glyph_A3080;
 extern "C" {
 extern u8 D_0010FB20[];
 s32 func_000A28B0(u8 *);
-s32 func_000A2964(void *);
-s32 func_000A2A20(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+struct Obj_A2964;
+s32 func_000A2964(Obj_A2964 *);
+struct Obj_A2A20;
+s32 func_000A2A20(Obj_A2A20 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000A3080(Glyph_A3080 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 }
 
@@ -1749,7 +1751,7 @@ s32 GlyphObj_A1A7C::Fn_000A1A7C(u32 code_arg, s32 mode) {
             glyphPtr = func_000A28B0((u8 *)this);
         }
         if (glyphPtr == 0) {
-            func_000A2964(this);
+            func_000A2964((Obj_A2964 *)this);
             return 0;
         }
     }
@@ -1776,7 +1778,7 @@ s32 GlyphObj_A1A7C::Fn_000A1A7C(u32 code_arg, s32 mode) {
             goto fail_8;
         }
     }
-    err = func_000A2A20(this, &v24, &v28, &v2C, &v30, &v34, &v38, cache, hit);
+    err = func_000A2A20((Obj_A2A20 *)this, &v24, &v28, &v2C, &v30, &v34, &v38, cache, hit);
     if (err != 0) {
         goto fail_err;
     }
@@ -1855,8 +1857,10 @@ struct Glyph_A3080;
 extern "C" {
 extern u8 D_0010FB24[];
 s32 func_000A28B0(u8 *);
-s32 func_000A2964(void *);
-s32 func_000A2A20(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+struct Obj_A2964;
+s32 func_000A2964(Obj_A2964 *);
+struct Obj_A2A20;
+s32 func_000A2A20(Obj_A2A20 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000A3080(Glyph_A3080 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 u32 func_000A3794(u8 *, s32, u32);
 }
@@ -1950,7 +1954,7 @@ extern "C" s32 func_000A1EB8(Obj9FE0C *o_raw, u32 code_arg, Par9FE0C *unused) {
             glyphPtr = func_000A28B0((u8 *)o);
         }
         if (glyphPtr == 0) {
-            func_000A2964(o);
+            func_000A2964((Obj_A2964 *)o);
             return 0;
         }
     }
@@ -1977,7 +1981,7 @@ extern "C" s32 func_000A1EB8(Obj9FE0C *o_raw, u32 code_arg, Par9FE0C *unused) {
             goto fail_8;
         }
     }
-    err = func_000A2A20(o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
+    err = func_000A2A20((Obj_A2A20 *)o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
     if (err != 0) {
         goto fail_err;
     }
@@ -2125,8 +2129,7 @@ struct Obj_A2964 {
     Glyph_A2964 glyph;
 };
 
-extern "C" s32 func_000A2964(void *o_v) {
-    Obj_A2964 *o = (Obj_A2964 *)o_v;
+extern "C" s32 func_000A2964(Obj_A2964 *o) {
     Glyph_A2964 *g = &o->glyph;
     g->w = 0;
     g->h = 0;
@@ -2204,8 +2207,7 @@ struct Obj_A2A20 {
     Glyph_A2A20 glyph;
 };
 
-extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
-    Obj_A2A20 *o = (Obj_A2A20 *)o_v;
+extern "C" s32 func_000A2A20(Obj_A2A20 *o, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
     u8 buf6[6];
     u8 buf8[8];
     s32 readErr;

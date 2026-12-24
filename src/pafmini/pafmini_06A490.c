@@ -464,14 +464,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem13SetLabelAlphaEfff);
 
 #if FW_VERSION == 100
 
-extern "C" void func_0006B578(void *p_, float x, float y, float z) {
-    int *p = (int *)p_;
+extern "C" void func_0006B578(paf::PhXmItem *p, float x, float y, float z) {
     float v[4];
     v[0] = x;
     v[1] = x;
     v[2] = x;
     v[3] = x;
-    ((void (*)(int *, int, int, float *, float, float))((int *)p[0])[0xC4 / 4])(p, 0x1000012, 4, v, y, z);
+    ((void (*)(paf::PhXmItem *, int, int, float *, float, float))(*(int **)p)[0xC4 / 4])(p, 0x1000012, 4, v, y, z);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B578);
@@ -479,14 +478,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B578);
 
 #if FW_VERSION == 100
 
-extern "C" void func_0006B5C4(void *p_, float x, float y, float z) {
-    int *p = (int *)p_;
+extern "C" void func_0006B5C4(paf::PhXmItem *p, float x, float y, float z) {
     float v[4];
     v[0] = x;
     v[1] = x;
     v[2] = x;
     v[3] = x;
-    ((void (*)(int *, int, int, float *, float, float))((int *)p[0])[0xC4 / 4])(p, 0x100000C, 4, v, y, z);
+    ((void (*)(paf::PhXmItem *, int, int, float *, float, float))(*(int **)p)[0xC4 / 4])(p, 0x100000C, 4, v, y, z);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B5C4);
@@ -586,8 +584,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconMoveERK4vec
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00082E04(void *a0) {
-    paf::PhWidget *self = (paf::PhWidget *) a0;
+extern "C" void func_00082E04(paf::PhWidget *self) {
     self->SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
     self->SetAnim(0x100001B, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
 }
