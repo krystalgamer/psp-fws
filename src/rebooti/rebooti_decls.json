@@ -256,6 +256,7 @@
  },
  "types": {
   "00_nand_poll": "#include \"nand_poll.h\"",
+  "00_psprel": "/* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */\ntypedef struct {\n    u32 r_offset;\n    u8 r_type;\n    u8 r_ofsBase; /* segment that holds the relocated word */\n    u16 r_addrBase; /* segment whose address is added */\n} SceElf32PspRel;",
   "0_libsym_strcmp": "#if FW_VERSION == 100\n#define LIBSYM_strcmp __asm__(\"strcmp\")\n#else\n#define LIBSYM_strcmp\n#endif",
   "0_libsym_strncmp": "#if FW_VERSION == 100\n#define LIBSYM_strncmp __asm__(\"strncmp\")\n#else\n#define LIBSYM_strncmp\n#endif",
   "0_libsym_strncpy": "#if FW_VERSION == 100\n#define LIBSYM_strncpy __asm__(\"strncpy\")\n#else\n#define LIBSYM_strncpy\n#endif",
