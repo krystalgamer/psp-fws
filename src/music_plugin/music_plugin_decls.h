@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "likely.h"
 #include "music_common.h"
 
 typedef struct MusicFlagObj {

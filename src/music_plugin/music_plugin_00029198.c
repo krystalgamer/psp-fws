@@ -605,7 +605,34 @@ free_buf:
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026084);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000263EC(s32 arg0) {
+    s32 val;
+    s32 r;
+
+    if (func_0002525C(&val) == 0) {
+        if (val == 0) {
+            if (likely(func_00024710() == 0)) {
+                r = (arg0 != 0) ? func_00026084((void **)arg0) : func_00025EE0();
+            } else {
+                r = 0x96A7;
+            }
+        } else {
+            r = 0x9626;
+        }
+    } else {
+        r = 0x96A7;
+    }
+    if (r != 0) {
+        if (r != 0x9626) {
+            r = 0x96A7;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000263EC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
