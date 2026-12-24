@@ -4725,8 +4725,7 @@ public:
     u8 pad4[0x330 - sizeof(paf::PhWidget)];
     Arr_000208C0 unk330;
     virtual ~Class_00063FA0();
-    void Method_202D8(s32 a1, s32 a2);
-    void Method_2031C(s32 a1, s32 a2);
+    Class_00063FA0(paf::PhWidget *parent, paf::PhAppear *appear);
 };
 #endif
 

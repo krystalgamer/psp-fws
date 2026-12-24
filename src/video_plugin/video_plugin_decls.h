@@ -2487,8 +2487,7 @@ public:
     u8 pad33C[0x4];
     Arr_00005A44 unk340;
     virtual ~Class_00040EB8();
-    void InitC2(s32 a1, s32 a2);
-    void InitC1(s32 a1, s32 a2);
+    Class_00040EB8(paf::PhWidget *parent, paf::PhAppear *appear);
 };
 #endif
 
