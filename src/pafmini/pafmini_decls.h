@@ -6838,13 +6838,15 @@ s32 func_00021064(struct Unk_func_00021064_0 *arg0);
 s32 func_00021090(s32, s32, s32, s32, s32, s32, s32);
 void func_000210CC(void *arg0, s32 arg1);
 void func_00021194(void *arg0, s32 arg1);
-void func_00021250(void *, void *);
+struct V_1250; struct R_1250;
+void func_00021250(struct V_1250 *, struct R_1250 **);
 void func_000214B0(void *arg0);
 void func_00021570(VecHeader *arg0);
 void func_00021580(void);
 void func_0002159C(s32, s32);
 void func_000216B4(s32, s32);
-void func_000217CC(s32, s32);
+struct V_000217CC;
+void func_000217CC(struct V_000217CC *, s32);
 void func_00021804(void *arg0, s32 arg1);
 void func_000218C4(void *arg0, s32 arg1);
 void func_000218DC(s32, s32);
@@ -6912,7 +6914,7 @@ s32 func_00029694(struct Unk_func_00029694_0 *arg0);
 s32 func_000296C0(struct Unk_func_000296C0_0 *arg0);
 s32 func_000296EC(struct Unk_func_000296EC_0 *arg0);
 void func_00029704(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
-void func_00029D48(void *);
+void func_00029D48(psjsname_impl *);
 void func_00029E00(s32 arg0, s32 *arg1, s32 arg2);
 void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
 void func_00029EB0(s32 arg0, s32 arg1, s32 arg2);
@@ -6952,7 +6954,7 @@ void func_0002BC5C(s32 arg0);
 s32 *func_0002BC94(s32 *, s32, s32);
 PSJSValue *func_0002BCCC(void *, psjsname const *);
 #ifdef __cplusplus
-int func_0002BD94(void *, psjsname const &);
+int func_0002BD94(int *, psjsname const &);
 #endif
 void func_0002BEAC(s32 arg0, void *arg1);
 void func_0002C5D0(PafRbNode **root, PafRbNode *node);
@@ -7159,7 +7161,8 @@ void func_000408AC(void *arg0, s32 arg1);
 void func_000408D0(struct Unk_func_000408D0_0 *arg0);
 void func_00040A0C(void *, void *);
 #if FW_VERSION == 100
-void func_00040A80(void *, int);
+struct V_0A0C;
+void func_00040A80(struct V_0A0C *, int);
 #else
 s32 func_00040A80(s32, s32);
 #endif
@@ -7478,19 +7481,19 @@ s32 func_000550F4(s32, s32, s32);
 s32 func_000550F4(s32, s32);
 #endif
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_000551B8(s32, s32, bool);
+s32 func_000551B8(int *, s32, bool);
 #else
 s32 func_000551B8(s32, s32, s32);
 #endif
 #if FW_VERSION == 100
-s32 func_00055204(s32, s32, float);
+s32 func_00055204(int *, s32, float);
 #endif
 #if FW_VERSION == 100
-s32 func_0005537C(s32, s32, s32);
+s32 func_0005537C(char *, s32, s32 *);
 #endif
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_000553F0(s32, s32, bool *);
-s32 func_00055438(s32, s32, float *);
+s32 func_000553F0(int *, s32, bool *);
+s32 func_00055438(int *, s32, float *);
 #else
 s32 func_000553F0(s32, s32);
 s32 func_00055438(s32, s32);
@@ -10010,7 +10013,8 @@ void func_00021358(u8 *, s32);
 void func_0002A3D8(void *, void *);
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
-void func_0002BEAC_v100(int *, int);
+struct RbTree_2BEAC; struct RbNode_2BEAC;
+void func_0002BEAC_v100(struct RbTree_2BEAC *, struct RbNode_2BEAC *);
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
 void func_0002F2D0(u8 *, s32, float);

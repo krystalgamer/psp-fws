@@ -2255,11 +2255,11 @@ extern "C" s32 func_00093B1C(u8 *arg0, s32 sel, s32 v, s32 w) {
 
 extern "C" s32 func_00093D20(u8 *arg0, s32 sel, s32 v, float f) {
     switch (sel) {
-    case 0: func_00055204((s32) (arg0 + 0x20), v, f); break;
+    case 0: func_00055204((int *)((arg0 + 0x20)), v, f); break;
     case 1:
         if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xE0) + 0x14))(*(s32 *) (arg0 + 0xE0), v, f);
         break;
-    case 2: func_00055204((s32) (arg0 + 0xF0), v, f); break;
+    case 2: func_00055204((int *)((arg0 + 0xF0)), v, f); break;
     case 3:
         if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x1B0) + 0x14))(*(s32 *) (arg0 + 0x1B0), v, f);
         break;
@@ -2272,19 +2272,19 @@ extern "C" s32 func_00093D20(u8 *arg0, s32 sel, s32 v, float f) {
     case 6:
         if (*(s32 *) (arg0 + 0x288) != 0) func_0004A184(*(s32 *) (arg0 + 0x288), v, f);
         break;
-    case 7: func_00055204((s32) (arg0 + 0x8D0), v, f); break;
-    case 8: func_00055204((s32) (arg0 + 0x1C0), v, f); break;
-    case 9: func_00055204((s32) (arg0 + 0x750), v, f); break;
-    case 10: func_00055204((s32) (arg0 + 0xC90), v, f); break;
-    case 11: func_00055204((s32) (arg0 + 0x810), v, f); break;
+    case 7: func_00055204((int *)((arg0 + 0x8D0)), v, f); break;
+    case 8: func_00055204((int *)((arg0 + 0x1C0)), v, f); break;
+    case 9: func_00055204((int *)((arg0 + 0x750)), v, f); break;
+    case 10: func_00055204((int *)((arg0 + 0xC90)), v, f); break;
+    case 11: func_00055204((int *)((arg0 + 0x810)), v, f); break;
     case 12:
         if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD50) + 0x14))(*(s32 *) (arg0 + 0xD50), v, f);
         break;
     case 13:
         if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD54) + 0x14))(*(s32 *) (arg0 + 0xD54), v, f);
         break;
-    case 14: func_00055204((s32) (arg0 + 0x2C0), v, f); break;
-    case 15: func_00055204((s32) (arg0 + 0x680), v, f); break;
+    case 14: func_00055204((int *)((arg0 + 0x2C0)), v, f); break;
+    case 15: func_00055204((int *)((arg0 + 0x680)), v, f); break;
     case 16:
         if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x740) + 0x14))(*(s32 *) (arg0 + 0x740), v, f);
         break;
@@ -2556,11 +2556,11 @@ extern "C" s32 func_000944F4(u8 *arg0, s32 sel, s32 v, s32 w) {
 
 extern "C" s32 func_0009465C(u8 *arg0, s32 sel, s32 v, float f) {
     switch (sel) {
-    case 0: func_00055204((s32) (arg0 + 0x20), v, f); break;
+    case 0: func_00055204((int *)((arg0 + 0x20)), v, f); break;
     case 1:
         if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xE0) + 0x14))(*(s32 *) (arg0 + 0xE0), v, f);
         break;
-    case 2: func_00055204((s32) (arg0 + 0xF0), v, f); break;
+    case 2: func_00055204((int *)((arg0 + 0xF0)), v, f); break;
     case 3:
         if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x1B0) + 0x14))(*(s32 *) (arg0 + 0x1B0), v, f);
         break;
@@ -2573,19 +2573,19 @@ extern "C" s32 func_0009465C(u8 *arg0, s32 sel, s32 v, float f) {
     case 6:
         if (*(s32 *) (arg0 + 0x288) != 0) func_0004A184(*(s32 *) (arg0 + 0x288), v, f);
         break;
-    case 7: func_00055204((s32) (arg0 + 0x8D0), v, f); break;
-    case 8: func_00055204((s32) (arg0 + 0x1C0), v, f); break;
-    case 9: func_00055204((s32) (arg0 + 0x750), v, f); break;
-    case 10: func_00055204((s32) (arg0 + 0xC90), v, f); break;
-    case 11: func_00055204((s32) (arg0 + 0x810), v, f); break;
+    case 7: func_00055204((int *)((arg0 + 0x8D0)), v, f); break;
+    case 8: func_00055204((int *)((arg0 + 0x1C0)), v, f); break;
+    case 9: func_00055204((int *)((arg0 + 0x750)), v, f); break;
+    case 10: func_00055204((int *)((arg0 + 0xC90)), v, f); break;
+    case 11: func_00055204((int *)((arg0 + 0x810)), v, f); break;
     case 12:
         if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD50) + 0x14))(*(s32 *) (arg0 + 0xD50), v, f);
         break;
     case 13:
         if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD54) + 0x14))(*(s32 *) (arg0 + 0xD54), v, f);
         break;
-    case 14: func_00055204((s32) (arg0 + 0x2C0), v, f); break;
-    case 15: func_00055204((s32) (arg0 + 0x680), v, f); break;
+    case 14: func_00055204((int *)((arg0 + 0x2C0)), v, f); break;
+    case 15: func_00055204((int *)((arg0 + 0x680)), v, f); break;
     case 16:
         if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x740) + 0x14))(*(s32 *) (arg0 + 0x740), v, f);
         break;
@@ -4633,14 +4633,14 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085984);
 #if FW_VERSION == 100
 extern "C" s32 func_00085A30(u8 *arg0, s32 sel, s32 v, float f) {
     switch (sel) {
-    case 0x19: func_00055204((s32) (arg0 + 0x20), v, f); break;
+    case 0x19: func_00055204((int *)((arg0 + 0x20)), v, f); break;
     case 0x1A:
         if (*(s32 *) (arg0 + 0xE0) != 0) func_0004A184(*(s32 *) (arg0 + 0xE0), v, f);
         break;
-    case 0x1C: func_00055204((s32) (arg0 + 0xF0), v, f); break;
-    case 0x1D: func_00055204((s32) (arg0 + 0x350), v, f); break;
-    case 0x1E: func_00055204((s32) (arg0 + 0x1D0), v, f); break;
-    case 0x1F: func_00055204((s32) (arg0 + 0x290), v, f); break;
+    case 0x1C: func_00055204((int *)((arg0 + 0xF0)), v, f); break;
+    case 0x1D: func_00055204((int *)((arg0 + 0x350)), v, f); break;
+    case 0x1E: func_00055204((int *)((arg0 + 0x1D0)), v, f); break;
+    case 0x1F: func_00055204((int *)((arg0 + 0x290)), v, f); break;
     default: return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
     }
     return 0;
@@ -4768,14 +4768,14 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085EB8);
 #if FW_VERSION == 100
 extern "C" s32 func_00085F64(u8 *arg0, s32 sel, s32 v, float f) {
     switch (sel) {
-    case 0x19: func_00055204((s32) (arg0 + 0x20), v, f); break;
+    case 0x19: func_00055204((int *)((arg0 + 0x20)), v, f); break;
     case 0x1A:
         if (*(s32 *) (arg0 + 0xE0) != 0) func_0004A184(*(s32 *) (arg0 + 0xE0), v, f);
         break;
-    case 0x1C: func_00055204((s32) (arg0 + 0xF0), v, f); break;
-    case 0x1D: func_00055204((s32) (arg0 + 0x350), v, f); break;
-    case 0x1E: func_00055204((s32) (arg0 + 0x1D0), v, f); break;
-    case 0x1F: func_00055204((s32) (arg0 + 0x290), v, f); break;
+    case 0x1C: func_00055204((int *)((arg0 + 0xF0)), v, f); break;
+    case 0x1D: func_00055204((int *)((arg0 + 0x350)), v, f); break;
+    case 0x1E: func_00055204((int *)((arg0 + 0x1D0)), v, f); break;
+    case 0x1F: func_00055204((int *)((arg0 + 0x290)), v, f); break;
     default: return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
     }
     return 0;

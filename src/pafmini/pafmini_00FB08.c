@@ -4064,14 +4064,14 @@ s32 CtxImpl_1A7E4::CallScript(const PSJSContext &ctx, int argc, PSJSValue *argv,
         PSJSValue *top = &pool->data[pool->size - 1];
         argsObj = top->GetObject();
         func_00022110((PSJSArgs *)argsObj, argc, argv, (PSJSValue *)&callee);
-        func_00021250((u8 *)locals, (void *)top);
+        func_00021250((struct V_1250 *)locals, (struct R_1250 **)top);
         func_000212DC((V212 *)pool);
     } else {
         PSJSObject *p = (PSJSObject *)PSJSObject::operator new(0x30);
         func_00021C38(p, ctx, argc, argv, callee);
         argsObj = p;
         PSJSValue v(PSJSValueImpl::NewFromPool(ctx, p));
-        func_00021250((u8 *)locals, (void *)&v);
+        func_00021250((struct V_1250 *)locals, (struct R_1250 **)&v);
     }
     int nArgs = sf->nArgs;
     int nLocals = sf->nLocals;
@@ -4080,15 +4080,15 @@ s32 CtxImpl_1A7E4::CallScript(const PSJSContext &ctx, int argc, PSJSValue *argv,
             PSJSValue v;
             v.impl = 0;
             argsObj->GetAttr(i, &v);
-            func_00021250((u8 *)locals, (void *)&v);
+            func_00021250((struct V_1250 *)locals, (struct R_1250 **)&v);
         } else {
             PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
-            func_00021250((u8 *)locals, (void *)&v);
+            func_00021250((struct V_1250 *)locals, (struct R_1250 **)&v);
         }
     }
     for (int i = nArgs + 1; i < nLocals; i++) {
         PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
-        func_00021250((u8 *)locals, (void *)&v);
+        func_00021250((struct V_1250 *)locals, (struct R_1250 **)&v);
     }
     return base;
 }
@@ -4116,7 +4116,7 @@ extern "C" void func_0001AA40(u8 *arg0, s32 arg1) {
             goto out;
         }
         func_00022064(t);
-        func_00021250(used, slot);
+        func_00021250((struct V_1250 *)used, (struct R_1250 **)slot);
     }
 out:
     func_00021358(arg0 + 0x74, arg1);
@@ -4523,7 +4523,7 @@ void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     } else {
         func_0002B5E0(0);
     }
-    func_00021250(pool, &v);
+    func_00021250((struct V_1250 *)pool, (struct R_1250 **)&v);
 }
 
 M2C_UNK *func_0001B6A8(void) {

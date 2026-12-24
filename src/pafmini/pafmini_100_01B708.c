@@ -21,7 +21,7 @@ struct Vec_1B708 {
     s32 &back() { return *(data + count - 1); }
 };
 
-extern "C" void func_00021250(void *, void *);
+extern "C" void func_00021250(struct V_1250 *, struct R_1250 **);
 extern "C" void func_000214B0(void *);
 
 extern "C" s32 func_0001B708(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *sp_base, s32 catch_pc, void *err) {
@@ -32,7 +32,7 @@ extern "C" s32 func_0001B708(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *s
         func_000212DC((V212 *) stack);
         diff--;
     }
-    func_00021250(stack, err);
+    func_00021250((struct V_1250 *)stack, (struct R_1250 **)err);
     if (catch_pc >= 0 && *pc < catch_pc) {
         *pc = catch_pc;
         return 1;

@@ -198,19 +198,19 @@ extern "C" s32 func_0007748C(u8 *arg0, s32 sel, s32 v, s32 w) {
 extern "C" s32 func_000775A8(u8 *arg0, s32 sel, s32 v, float f) {
     s32 r;
     switch (sel) {
-    case 1: return func_00055204((s32) (arg0 + 0x20), v, f);
-    case 2: return func_00055204((s32) (arg0 + 0x3E0), v, f);
-    case 3: return func_00055204((s32) (arg0 + 0x7A0), v, f);
+    case 1: return func_00055204((int *)((arg0 + 0x20)), v, f);
+    case 2: return func_00055204((int *)((arg0 + 0x3E0)), v, f);
+    case 3: return func_00055204((int *)((arg0 + 0x7A0)), v, f);
     case 4:
-        r = func_00055204((s32) (arg0 + 0xB60), v, f);
-        return r | func_00055204((s32) (arg0 + 0xCE0), v, f);
+        r = func_00055204((int *)((arg0 + 0xB60)), v, f);
+        return r | func_00055204((int *)((arg0 + 0xCE0)), v, f);
     case 5:
-        r = func_00055204((s32) (arg0 + 0xC20), v, f);
-        return r | func_00055204((s32) (arg0 + 0xDA0), v, f);
-    case 6: return func_00055204((s32) (arg0 + 0xB60), v, f);
-    case 7: return func_00055204((s32) (arg0 + 0xC20), v, f);
-    case 8: return func_00055204((s32) (arg0 + 0xCE0), v, f);
-    case 9: return func_00055204((s32) (arg0 + 0xDA0), v, f);
+        r = func_00055204((int *)((arg0 + 0xC20)), v, f);
+        return r | func_00055204((int *)((arg0 + 0xDA0)), v, f);
+    case 6: return func_00055204((int *)((arg0 + 0xB60)), v, f);
+    case 7: return func_00055204((int *)((arg0 + 0xC20)), v, f);
+    case 8: return func_00055204((int *)((arg0 + 0xCE0)), v, f);
+    case 9: return func_00055204((int *)((arg0 + 0xDA0)), v, f);
     }
     return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
 }

@@ -479,8 +479,8 @@ s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk24)[0xC / 4])(this->unk24, style, val);
-        r |= func_000551B8((s32) this->unk30, style, val);
-        r |= func_000551B8((s32) this->unkF0, style, val);
+        r |= func_000551B8((int *)(this->unk30), style, val);
+        r |= func_000551B8((int *)(this->unkF0), style, val);
         if (this->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk20)[0xC / 4])(this->unk20, style, val);
         if (this->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_00049FE8)(this->unk1C, style, val);
         return r;
@@ -650,9 +650,9 @@ extern "C" int func_00072FF4(O_72FF4 *t, unsigned sel, int a, int b) {
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
     case 3:
-        return func_0005537C((s32) ((char *)t + 0x30), a, b);
+        return func_0005537C((char *)t + 0x30, a, (s32 *)b);
     case 4:
-        return func_0005537C((s32) ((char *)t + 0xF0), a, b);
+        return func_0005537C((char *)t + 0xF0, a, (s32 *)b);
     case 0:
     default:
         return t->p24->vt->f(t->p24, a, b);
@@ -1422,7 +1422,7 @@ extern "C" void func_0008B1B8(O_8B1B8 *t) {
 }
 
 void func_0008B25C(void *arg0, s32 arg1, bool arg2) {
-    func_000551B8((char *) arg0 + 0x20, arg1, arg2);
+    func_000551B8((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
@@ -1430,7 +1430,7 @@ void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_0008B298(s32 arg0, s32 arg1, float arg2) {
-    func_00055204(arg0 + 0x20, arg1, arg2);
+    func_00055204((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
@@ -1438,15 +1438,15 @@ void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
 }
 
 void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
-    func_000553F0(arg0 + 0x20, arg1, arg2);
+    func_000553F0((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0005537C(arg0 + 0x20, arg1, arg2);
+    func_0005537C((char *)(arg0 + 0x20), arg1, (s32 *)arg2);
 }
 
 void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
-    func_00055438(arg0 + 0x20, arg1, arg2);
+    func_00055438((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
@@ -1523,7 +1523,7 @@ extern "C" void func_0008B4CC(O_8B4CC *t) {
 }
 
 void func_0008B570(void *arg0, s32 arg1, bool arg2) {
-    func_000551B8((char *) arg0 + 0x20, arg1, arg2);
+    func_000551B8((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 #if FW_VERSION == 100
@@ -1536,14 +1536,14 @@ void func_0008B590(s32 arg0) {
 }
 #endif
 
-extern "C" void func_0008B5AC(s32 p_, s32 a1, float a2) { char *p = (char *) p_; func_00055204((s32) (p + 0x20), a1, a2); }
+extern "C" void func_0008B5AC(s32 p_, s32 a1, float a2) { char *p = (char *) p_; func_00055204((int *)((p + 0x20)), a1, a2); }
 
 void func_0008B5C8(s32 arg0, s32 arg1, void* arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
-    func_000553F0(arg0 + 0x20, arg1, (bool *) arg2);
+    func_000553F0((int *)(arg0 + 0x20), arg1, (bool *) arg2);
 }
 
 void func_0008B600(s32 arg0, int arg1, int *arg2) {
@@ -1551,7 +1551,7 @@ void func_0008B600(s32 arg0, int arg1, int *arg2) {
 }
 
 void func_0008B61C(s32 arg0, s32 arg1, float *arg2) {
-    func_00055438(arg0 + 0x20, arg1, arg2);
+    func_00055438((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 extern "C" void func_0008B638(s32 arg0, s32 arg1, void *arg2) {
@@ -2011,7 +2011,7 @@ void func_00075350(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" void func_00075394(char *o, int s, float v);
 
 extern "C" void func_00075394(char *o, int s, float v) {
-    if ((u32)(s - 0xD) < 0xDU) func_00055204((s32) (o + 0x20), s, v);
+    if ((u32)(s - 0xD) < 0xDU) func_00055204((int *)((o + 0x20)), s, v);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, v);
 }
 
@@ -2114,7 +2114,7 @@ extern "C" void func_000756D8(char *o, int s, int v) {
 extern "C" void func_0007571C(char *o, int s, float v);
 
 extern "C" void func_0007571C(char *o, int s, float v) {
-    if ((u32)(s - 0xD) < 0xDU) func_00055204((s32) (o + 0x20), s, v);
+    if ((u32)(s - 0xD) < 0xDU) func_00055204((int *)((o + 0x20)), s, v);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, v);
 }
 
@@ -2287,7 +2287,7 @@ extern "C" void func_0008CD2C(char *arg0, s32 arg1, s32 arg2, float arg3) {
         (*(void (**)(char *, s32, float))(vt + 0x24))(arg0, arg1, f);
         return;
     }
-    func_00055204((s32) p, arg2, arg3);
+    func_00055204((int *)(p), arg2, arg3);
 }
 
 struct B_0008CD9C { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual int f(int, int, int); };

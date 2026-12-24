@@ -1660,7 +1660,7 @@ void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     } else {
         func_0002B5E0(0);
     }
-    func_00021250(pool, &v);
+    func_00021250((struct V_1250 *)pool, (struct R_1250 **)&v);
 }
 
 M2C_UNK *func_0001B6A8(void) {
@@ -2613,7 +2613,7 @@ void PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
 }
 
 int PSJSObject::DelAttr(psjsname const &name) {
-    return func_0002BD94(&attrs, name);
+    return func_0002BD94((int *)&attrs, name);
 }
 
 int PSJSObject::GetAttr(int i, PSJSValue *out) const {

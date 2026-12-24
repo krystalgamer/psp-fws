@@ -265,8 +265,7 @@ extern "C" void func_000211C8(V211 *v) {
 
 struct R_1250 { int rc; };
 struct V_1250 { R_1250 **d; int n; int cap; };
-extern "C" void func_00021250(void *v_, void *xp_) {
-    V_1250 *v = (V_1250 *)v_; R_1250 **xp = (R_1250 **)xp_;
+extern "C" void func_00021250(V_1250 *v, R_1250 **xp) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_1250 *,int))func_000218DC)(v, v->cap + 10);
     R_1250 **p = ((R_1250 **(*)(int,void *))func_00032DF8)(4, v->d + v->n);
     R_1250 *x = *xp;
@@ -436,8 +435,7 @@ void V_000216B4::Fn_000216B4(s32 cap) {
 struct E_217CC { void *k; PSJSValueImpl *v; };
 struct V_000217CC { E_217CC *d; int n; int cap; };
 
-extern "C" void func_000217CC(s32 vv, s32 cap) {
-    V_000217CC *v = (V_000217CC *)vv;
+extern "C" void func_000217CC(V_000217CC *v, s32 cap) {
     if (!v->d) {
         v->d = (E_217CC *)func_0002767C(cap << 3);
         v->cap = cap;
@@ -917,7 +915,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022650);
 void PSJSObject::PushElem(const PSJSValue *v) {
     char *self = (char *)this;
  PSJSContext const *c = *(PSJSContext const **)(self + 0x18); PSJSValue t(func_0002FEB4(c, v->impl));
- func_00021250(self + 0x1C, &t);
+ func_00021250((V_1250 *)(self + 0x1C), (R_1250 **)&t);
 }
 
 #if FW_VERSION == 100
@@ -1049,11 +1047,11 @@ int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, in
             s32 n = arr->vec.size;
             for (s32 i = 0; i < n; i++) {
                 PSJSValue v(CopyVal_Arr(ctx, arr->vec[i]));
-                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
             }
         } else {
             PSJSValue v(CopyVal_Arr(ctx, self));
-            func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+            func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
         }
         for (int i = 0; i < argc; i++) {
             if (argv[i].IsClass((const unsigned short *)&D_000FE768)) {
@@ -1061,11 +1059,11 @@ int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, in
                 s32 n = arr->vec.size;
                 for (s32 j = 0; j < n; j++) {
                     PSJSValue v(CopyVal_Arr(ctx, arr->vec[j]));
-                    func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+                    func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
                 }
             } else {
                 PSJSValue v(CopyVal_Arr(ctx, argv[i]));
-                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
             }
         }
     }
@@ -1201,7 +1199,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023408);
 
 #if FW_VERSION == 100
 static inline void PushBack_23648(Vec_22C60 *v, const PSJSValue &x) {
-    func_00021250((u8 *)v, (int)&x);
+    func_00021250((V_1250 *)v, (R_1250 **)&x);
 }
 static inline s32 GetSize_23648(Vec_22C60 *v) {
     return v->size;
@@ -1409,7 +1407,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
         if (arr != 0) {
             for (s32 i = 0; i < count; i++, start++) {
                 PSJSValue v(CopyVal_Arr(ctx, arr->vec[start]));
-                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
             }
         } else if (obj != 0) {
             PSJSValue tmp;
@@ -1417,7 +1415,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
             for (s32 i = 0; i < count; i++, start++) {
                 obj->GetAttr(start, &tmp);
                 PSJSValue v(CopyVal_Arr(ctx, tmp));
-                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
             }
         }
     }
@@ -1609,7 +1607,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
 
     if (arr != 0) {
         for (s32 i = 0, idx = start; i < delCount; i++, idx++) {
-            func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, &arr->vec[idx]);
+            func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&arr->vec[idx]);
         }
     } else if (obj != 0) {
         PSJSValue tmp;
@@ -1617,7 +1615,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
         for (s32 i = 0, idx = start; i < delCount; i++, idx++) {
             obj->GetAttr(idx, &tmp);
             PSJSValue v(CopyVal_Arr(ctx, tmp));
-            func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, &v);
+            func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
         }
     }
 
@@ -3317,21 +3315,20 @@ extern "C" void func_00029CD8(char *o) {
 }
 
 
-extern "C" void func_00029D48(void *o0) {
-    char *o = (char *)o0;
+extern "C" void func_00029D48(psjsname_impl *o) {
     int out[4];
     int tmp[4];
     int s[4];
     int k[4];
-    if (*(int *)(o + 8)) {
-        k[0] = *(int *)(o + 8);
-        ((void *(*)(void *,int,void *))func_0000DE38)(out, *(int *)(o + 0xC), k);
+    if (*(int *)((char *)o + 8)) {
+        k[0] = *(int *)((char *)o + 8);
+        ((void *(*)(void *,int,void *))func_0000DE38)(out, *(int *)((char *)o + 0xC), k);
         tmp[0] = 0;
         if (out[0]) {
             s[0] = out[0];
-            ((void(*)(int, void *))func_0002A1F4)(*(int *)(o + 0xC), s);
+            ((void(*)(int, void *))func_0002A1F4)(*(int *)((char *)o + 0xC), s);
         }
-        PSJS_Free(*(void **)(o + 8));
+        PSJS_Free(*(void **)((char *)o + 8));
     }
 }
 
@@ -3922,11 +3919,11 @@ void PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
 
 #if FW_VERSION == 100
 void PSJSObject::DelAttr(psjsname const &name) {
-    func_0002BD94(&attrs, name);
+    func_0002BD94((int *)&attrs, name);
 }
 #else
 int PSJSObject::DelAttr(psjsname const &name) {
-    return func_0002BD94(&attrs, name);
+    return func_0002BD94((int *)&attrs, name);
 }
 #endif
 
@@ -4208,10 +4205,9 @@ extern "C" PSJSValue *func_0002BCCC(void *m, const psjsname *key_) {
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002BCCC);
 #endif
 
-extern "C" int func_0002BD94(void *p_, psjsname const &k) {
-    int *p = (int *)p_;
+extern "C" int func_0002BD94(int *p, psjsname const &k) {
     int x = ((int(*)(int *, psjsname const &))func_0002BDD8)(p, k);
-    if (__builtin_expect(x != 0, 1)) func_0002BEAC_v100(p, x);
+    if (__builtin_expect(x != 0, 1)) func_0002BEAC_v100((RbTree_2BEAC *)p, (RbNode_2BEAC *)x);
 }
 
 void func_0000E7B0(void *arg0) {
@@ -4274,9 +4270,7 @@ extern "C" void *func_0002C208(void *);
 extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 *p);
 
 // symbol: func_0002BEAC_v100
-extern "C" void func_0002BEAC_v100(s32 *tree_, s32 z_) {
-    RbTree_2BEAC *tree = (RbTree_2BEAC *) tree_;
-    RbNode_2BEAC *z = (RbNode_2BEAC *) z_;
+extern "C" void func_0002BEAC_v100(RbTree_2BEAC *tree, RbNode_2BEAC *z) {
     RbNode_2BEAC *y;
     RbNode_2BEAC *p;
     bool needFixup = false;
