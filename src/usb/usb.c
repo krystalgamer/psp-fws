@@ -1014,7 +1014,125 @@ s32 func_00001E20(s32 ifnum, s32 alt, UsbbdConfig *cfg) {
     return -1;
 }
 
+#if FW_VERSION < 152
+/* GET_DESCRIPTOR request on endpoint 0 */
+s32 func_00001FC4(void) {
+    SceUsbdDeviceReq *req = &g_usbbd.ep0Req;
+    s32 ret = -1;
+    u32 wLength = g_usbbd.setup.wLength;
+    s32 idx = g_usbbd.setup.wValue & 0xFF;
+    u8 *buf = NULL;
+
+    switch (g_usbbd.setup.wValue >> 8) {
+    case 1:
+        if (g_usbbd.speed == 2) {
+            req->data = g_usbbd.unkFC;
+        } else {
+            req->data = g_usbbd.unk104;
+        }
+        if (wLength > 0x12) {
+            wLength = 0x12;
+        }
+        break;
+    case 6:
+        if (g_usbbd.unkFC == NULL) {
+            goto done;
+        }
+        if (g_usbbd.speed == 2) {
+            req->data = g_usbbd.unk114;
+        } else {
+            req->data = g_usbbd.unk110;
+        }
+        if (wLength > 0xA) {
+            wLength = 0xA;
+        }
+        break;
+    case 7:
+        if (g_usbbd.unk100 == NULL) {
+            goto done;
+        }
+        if (g_usbbd.speed == 2) {
+            req->data = g_usbbd.unk11C;
+        } else {
+            req->data = g_usbbd.unk118;
+        }
+        buf = req->data;
+        buf[1] = 7;
+        /* fall through */
+    case 2:
+        if (buf == NULL) {
+            if (g_usbbd.speed == 2) {
+                req->data = g_usbbd.unk118;
+            } else {
+                req->data = g_usbbd.unk11C;
+            }
+            buf = req->data;
+            buf[1] = 2;
+        }
+        if (idx >= 2) {
+            goto done;
+        }
+        {
+            u32 total = *(u16 *)(buf + 2);
+            if (total < wLength) {
+                wLength = total;
+            }
+        }
+        sceKernelDcacheWritebackRange(req->data, 0x40);
+        break;
+    case 3:
+        if (g_usbbd.unk120 == NULL) {
+            goto done;
+        }
+        {
+            u8 *p;
+            if (idx == 0) {
+                p = g_usbbd.unk120;
+            } else if (idx <= g_usbbd.unk12C) {
+                u8 *q = g_usbbd.unk124;
+                if (idx == 2 || q == NULL) {
+                    p = g_usbbd.unk128;
+                } else {
+                    p = q;
+                }
+            } else {
+                s32 i;
+                p = g_usbbd.unk10C;
+                if (p == NULL) {
+                    goto done;
+                }
+                idx = idx - g_usbbd.unk12C - 1;
+                for (i = 0; i < idx; i++, p += 0x40) {
+                    if (p[0] == 0) {
+                        goto done;
+                    }
+                }
+                if (p[0] == 0) {
+                    goto done;
+                }
+            }
+            if ((u32)p[0] < wLength) {
+                wLength = p[0];
+            }
+            req->data = p;
+        }
+        break;
+    default:
+        return func_00001B54();
+    }
+
+    req->size = wLength;
+    ret = sceUsbbdReqSend(req);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot issue send request 0x%08x\n", ret);
+    }
+done:
+    func_00001D94();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00001FC4);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usb", func_00002214);

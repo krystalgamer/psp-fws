@@ -7,6 +7,7 @@
 #include "common.h"
 #include "emc_sm_decls.h"
 #include "nand_ecc.h"
+#include "nand_xfer.h"
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandInit);
@@ -101,18 +102,6 @@ static inline s32 nandPrepare(s32 state) {
         }
     }
     return 1;
-}
-
-static inline void nandStartRead(s32 mode, u32 ppn) {
-    g_nand.state = 3;
-    if (mode & 0x10) {
-        NAND_CTRL &= ~0x10000;
-    } else {
-        NAND_CTRL |= 0x10000;
-    }
-    NAND_DMA_ADDR = ppn << 10;
-    NAND_INTR &= ~0x103;
-    NAND_DMA_CTRL = 0x301;
 }
 
 static inline void nandStartWrite(void) {
@@ -305,9 +294,93 @@ s32 sceNandReadId(u8 *buf, s32 len) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/emc_sm", sceNandReadAccess);
+s32 sceNandReadAccess(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
+    s32 ret;
+    s32 intr;
 
-INCLUDE_ASM("nonmatchings/emc_sm", sceNandWriteAccess);
+    if (len > 32) {
+        return 0x80000104;
+    }
+    if ((ppn & 0x1F) + len > 32) {
+        return 0x80230008;
+    }
+    if (((u32)user | (u32)spare) & 3) {
+        return 0x80000103;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_nand.count = len;
+    g_nand.error = 0;
+    g_nand.ppn = ppn;
+    g_nand.user = user;
+    g_nand.spare = spare;
+    g_nand.mode = mode;
+    if (nandWakeup()) {
+        nandStartRead(mode, ppn);
+    } else {
+        g_nand.state = 1;
+    }
+    sceKernelCpuResumeIntrWithSync(intr);
+    ret = sceKernelWaitEventFlag(g_nand.evFlagId, 1, 0x21, NULL, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = g_nand.error;
+    if (ret & 1) {
+        return 0x80230003;
+    }
+    if (ret & 2) {
+        return 0x80230009;
+    }
+    return 0;
+}
+
+s32 sceNandWriteAccess(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
+    s32 ret;
+    s32 intr;
+
+    if (len > 32) {
+        return 0x80000104;
+    }
+    if ((ppn & 0x1F) + len > 32) {
+        return 0x80230008;
+    }
+    if ((u32)spare & 3) {
+        return 0x80000103;
+    }
+    if (user == NULL && !(mode & 0x10)) {
+        return 0x80000107;
+    }
+    if (spare == NULL && !(mode & 0x20)) {
+        return 0x80000107;
+    }
+    ret = nandWaitReady();
+    if (ret < 0) {
+        return ret;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_nand.count = len;
+    g_nand.error = 0;
+    g_nand.ppn = ppn;
+    g_nand.user = user;
+    g_nand.spare = spare;
+    g_nand.mode = mode;
+    if (nandWakeup()) {
+        g_nand.state = 4;
+        nandDmaWritePage(mode, ppn, user, spare);
+    } else {
+        g_nand.state = 2;
+    }
+    sceKernelCpuResumeIntrWithSync(intr);
+    ret = sceKernelWaitEventFlag(g_nand.evFlagId, 1, 0x21, NULL, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = g_nand.error;
+    if (ret) {
+        return 0x80230005;
+    }
+    return 0;
+}
 
 s32 sceNandEraseBlock(u32 ppn) {
     s32 ret;
@@ -671,7 +744,40 @@ s32 sceNandDoMarkAsBadBlock(u32 ppn) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/emc_sm", sceNandDumpWearBBMSize);
+static inline SceNandInfo *nandGetInfo(void) {
+    return &g_nandInfo;
+}
+
+s32 sceNandDumpWearBBMSize(void) {
+    SceNandInfo *info;
+    s32 i;
+    s32 count = 0;
+    s32 ret;
+    s32 bad;
+
+    for (i = 0; i < (info = nandGetInfo())->totalBlocks; i++) {
+        ret = sceNandDetectChipMakersBBM(i * info->pagesPerBlock);
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret == 1) {
+            bad = 1;
+        } else {
+            bad = 0;
+        }
+        if (!bad) {
+            ret = sceNandTestBlock(i * g_nandInfo.pagesPerBlock);
+            if (ret < 0) {
+                sceNandDoMarkAsBadBlock(i * g_nandInfo.pagesPerBlock);
+                bad = 1;
+            }
+        }
+        if (bad) {
+            count++;
+        }
+    }
+    return count;
+}
 
 s32 sceNandCountChipMakersBBM(void) {
     s32 i;

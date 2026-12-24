@@ -83,7 +83,22 @@ s32 _sceGeEdramResume(void)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/ge_E6C", sceGeEdramInit);
+static inline void edramDelay(s32 n) {
+    __asm__ volatile(".set push\n.set noreorder\n1:\tbnez %0, 1b\n\taddiu %0, %0, -1\n.set pop" : "+r"(n)); /* ASM-EXCEPTION: user-approved; no C loop gives this counter: about 370 tried, gcc unrolls it or adds a move, and the register renames fit a loop inside one basic block */
+}
+
+s32 sceGeEdramInit(void) {
+    edramDelay(55);
+    *(volatile u32 *)0xBD500010 = 1;
+    while (*(volatile u32 *)0xBD500010 & 1) {
+    }
+    *(volatile u32 *)0xBD500020 = 0x6C4;
+    *(volatile u32 *)0xBD500040 = 1;
+    *(volatile u32 *)0xBD500090 = 3;
+    *(volatile u32 *)0xBD400400 = 4;
+    __builtin_allegrex_sync();
+    return 0;
+}
 
 u32 sceGeEdramGetSize(void) {
     s32 oldBus = sceSysregAwRegABusClockEnable();
