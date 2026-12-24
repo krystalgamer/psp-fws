@@ -1939,9 +1939,10 @@ extern char D_0016E66C[];
 extern char D_0016E69C[];
 s32 func_00033C8C(void *, const char *, void **, u32 *);
 s32 func_00009768(void *, void *, u32);
-void func_0000BD1C(char *);
-void func_0000BCAC(char *);
-void func_0000BC3C(char *);
+struct View_2890;
+void func_0000BD1C(View_2890 *);
+void func_0000BCAC(View_2890 *);
+void func_0000BC3C(View_2890 *);
 s32 func_0000B5AC(void *, s32);
 s32 func_00035D24(void *, s32, s32, void **, u32 *);
 s32 func_00035E4C(void *, void **);
@@ -2103,9 +2104,9 @@ View_2890::View_2890(const ViewArg_2890 *arg) {
     }
 
     if (res != NULL) {
-        func_0000BD1C((char *)this);
+        func_0000BD1C(this);
         if (res != NULL) {
-            func_0000BCAC((char *)this);
+            func_0000BCAC(this);
             void *tbl;
             if (PAF_Resource_DOMGetNodeTable((s32)res, 0x500, (s32 *)&tbl) == 0) {
                 void *nd;
@@ -2118,7 +2119,7 @@ View_2890::View_2890(const ViewArg_2890 *arg) {
             ((void (*)(void *))func_0000C174)(this);
         }
         if (res != NULL && (f1C4 & 0xC) == 0xC) {
-            func_0000BC3C((char *)this);
+            func_0000BC3C(this);
             void *tbl;
             if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, (s32 *)&tbl) == 0) {
                 void *nd;
@@ -4927,9 +4928,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BEC8);
 #if FW_VERSION == 100
 extern "C" void func_00036A40(s32, s32, void *, void *);
 
-extern "C" void func_0000BC3C(char *p) {
+extern "C" void func_0000BC3C(View_2890 *p) {
     s32 buf[2];
-    if (__builtin_expect(*(s32 *)(p + 0x1E0) == 0, 0)) func_00036A40(*(s32 *)(p + 0x50), 0x400, p + 0x54, buf);
+    if (__builtin_expect(p->f1E0 == 0, 0)) func_00036A40((s32)p->res, 0x400, &p->f54, buf);
 }
 #endif
 
@@ -4964,9 +4965,9 @@ void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000BCAC(char *p) {
+extern "C" void func_0000BCAC(View_2890 *p) {
     s32 buf[2];
-    if (__builtin_expect(*(s32 *)(p + 0x1E0) == 0, 0)) func_00036A40(*(s32 *)(p + 0x50), 0x500, p + 0x58, buf);
+    if (__builtin_expect(p->f1E0 == 0, 0)) func_00036A40((s32)p->res, 0x500, &p->f58, buf);
 }
 #endif
 
@@ -5001,9 +5002,9 @@ void func_0000C174(struct Unk_func_0000C174_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000BD1C(char *p) {
+extern "C" void func_0000BD1C(View_2890 *p) {
     s32 buf[2];
-    if (__builtin_expect(*(s32 *)(p + 0x1E0) == 0, 0)) func_00036A40(*(s32 *)(p + 0x50), 0x600, p + 0x5C, buf);
+    if (__builtin_expect(p->f1E0 == 0, 0)) func_00036A40((s32)p->res, 0x600, &p->f5C, buf);
 }
 #endif
 

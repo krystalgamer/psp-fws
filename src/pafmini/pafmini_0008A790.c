@@ -1228,8 +1228,7 @@ struct Surf8EB78 {
     s32 unk50;
     s32 SetMode(s32 mode, s32 val);
 };
-struct S_0008ED1C;
-extern "C" s32 func_0008ED1C(struct S_0008ED1C *);
+extern "C" s32 func_0008ED1C(Surf8EB78 *);
 s32 Surf8EB78::SetMode(s32 mode, s32 val) {
     if (val >= 0 && val < this->unk48) {
         switch (mode) {
@@ -1242,7 +1241,7 @@ s32 Surf8EB78::SetMode(s32 mode, s32 val) {
         case 1:
             this->unk50 = val;
             if (this == D_0010FC28) {
-                func_0008ED1C((struct S_0008ED1C *) this);
+                func_0008ED1C(this);
             }
             break;
         }

@@ -745,7 +745,19 @@ extern "C" void func_0001E264(S08_0001E264 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) func_0001E64C((S0_1E64C *)o, x, y);
 }
 
-struct S08_0003EB28 { unsigned char b; char p[0x13]; int a; int c; int d;     void SetPath(int pathArg, int offset);
+struct S08_0003EB28 {
+    unsigned char b;
+    u8 pad1[3];
+    void *png;
+    void *info;
+    void *endInfo;
+    u8 ok;
+    u8 pad11[3];
+    int a;
+    int c;
+    int d;
+    void *fp;
+    void SetPath(int pathArg, int offset);
 };
 extern "C" void func_0001E694(S08_0003EB28 *, int, int);
 
@@ -849,23 +861,22 @@ extern const char D_000D2004[];
 extern "C" s32 func_000376A4(s32);
 
 void S08_0003EB28::SetPath(int pathArg, int offset) {
-    char *o = (char *) this;
     const char **path = (const char **) pathArg;
     const char *name = *path;
-    void *fp = sce_paf_private_fopen(name, D_000D2004);
-    *(void **) (o + 0x20) = fp;
-    if (fp == 0) {
+    void *f = sce_paf_private_fopen(name, D_000D2004);
+    fp = f;
+    if (f == 0) {
         func_000376A4(5);
         s32 one = 1;
-        *(u8 *) o = one;
-        png_destroy_read_struct(o + 4, o + 8, o + 0xC);
+        b = one;
+        png_destroy_read_struct(&png, &info, &endInfo);
         return;
     }
     if (offset != 0) {
-        sce_paf_private_fseek((s32) fp, offset, 0);
+        sce_paf_private_fseek((s32) f, offset, 0);
     }
-    png_set_read_fn(*(void **) (o + 4), *(void **) (o + 0x20), (void *) func_0001E5F8);
-    o[0x10] = 1;
+    png_set_read_fn(png, fp, (void *) func_0001E5F8);
+    ok = 1;
 }
 
 extern "C" void func_0001E788(char *o, const char **path) {
