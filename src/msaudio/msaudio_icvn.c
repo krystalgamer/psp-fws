@@ -41,7 +41,7 @@ s32 sceMSAudioGetInitialEKB(void *a, void *b)
 }
 
 extern u8 D_000031B8[];
-s32 func_00005780(s32, void *, void *, void *);
+s32 func_00005780(s32, u8 *, u8 *, void *);
 
 s32 sceMSAudioFormatICV(void)
 {
@@ -118,9 +118,7 @@ end:
     return ret;
 }
 
-s32 func_00005780(s32 a0, void *a1, void *a2, void *a3) {
-    u8 *seq = (u8 *)a1;
-    u8 *pool = (u8 *)a2;
+s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
     u32 mac[2];
     u32 flags = 0;
     s32 ret;

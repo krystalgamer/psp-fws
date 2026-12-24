@@ -557,8 +557,7 @@ struct DmTexSet {
     paf::SurfaceRCPtr<Rc_00005B74> tex[12];
 };
 
-extern "C" void func_00003294(void *raw) {
-    DmTexSet *arg0 = (DmTexSet *) raw;
+extern "C" void func_00003294(DmTexSet *arg0) {
     if (arg0 != 0) {
         arg0->tex[0] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C18).ptr;
         arg0->tex[1] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C30).ptr;
