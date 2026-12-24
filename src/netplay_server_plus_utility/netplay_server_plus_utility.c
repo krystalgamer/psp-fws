@@ -3,7 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
 #if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+void operator delete(void *) throw();
 #endif
 
 #include "common.h"

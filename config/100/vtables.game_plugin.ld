@@ -21,3 +21,4 @@ func_000081FC = _ZNK14Class_0001215811GetPageNameEv;
 func_000081A4 = _ZN14Class_000121588ShutdownEv;
 func_00003F78 = _ZN12Str_00000E886AssignEPKti;
 func_00003B64 = _ZN12Str_00000E88aSEPKt;
+_ZTV11PageManager = 0;

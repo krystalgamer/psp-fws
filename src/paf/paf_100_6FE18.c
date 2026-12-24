@@ -247,6 +247,7 @@ struct Cfg_C9540 {
 struct MsgDlg_C9540 {
     Box_C9540 box[4];
     paf::PhWidget *parent;
+    void Method(void *parent, void *a2, void *a3, s32 a4, void *a5);
     paf::PhWidget *w84;
     paf::PhPlane *w88;
     paf::PhText *w8C;
@@ -321,9 +322,8 @@ extern "C" void func_000C9278_ctorC2(void *self, void *parent, void *a2, void *a
     init_MsgDlg_C9540((MsgDlg_C9540 *)self, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
 }
 
-struct Dlg_C9540 { void Method(void *parent, void *a2, void *a3, s32 a4, void *a5); };
-void Dlg_C9540::Method(void *parent, void *a2, void *a3, s32 a4, void *a5) {
-    init_MsgDlg_C9540((MsgDlg_C9540 *)((void *)this), (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
+void MsgDlg_C9540::Method(void *parent, void *a2, void *a3, s32 a4, void *a5) {
+    init_MsgDlg_C9540(this, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
 }
 
 extern "C" void func_000CC720(PafPtrArray *);
@@ -565,16 +565,15 @@ struct Obj_C9C60 {
     Vec_C9C60 vecC8;
     u8 padD0[0x1C];
     Cfg_C9C60 *unkEC;
+    void Method();
 };
 struct W320_C9C60 {
     u8 pad[0x320];
     vec4 sz;
 };
 
-struct Dlg_C9C60 { void Method(); };
-
-void Dlg_C9C60::Method() {
-    Obj_C9C60 *self = (Obj_C9C60 *)((void *)this);
+void Obj_C9C60::Method() {
+    Obj_C9C60 *self = this;
 
     float w = 0.0f;
     float h = 0.0f;
@@ -1763,14 +1762,15 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
     return arg0;
 }
 
+struct V_000CC9CC { void **d; int n; int cap; };
 struct VP000CC7C8 { s32 *data; s32 n; s32 cap; };
-extern "C" void func_000CC9CC(void *, int);
+extern "C" void func_000CC9CC(V_000CC9CC *, int);
 extern "C" void func_000CC7C8(VP000CC7C8 *, s32 *);
 
 void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        func_000CC9CC(v, v->cap + 10);
+        func_000CC9CC((V_000CC9CC *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1779,14 +1779,15 @@ void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
     v->n = n + 1;
 }
 
+struct V_000CCA8C { void **d; int n; int cap; };
 struct VP000CC83C { s32 *data; s32 n; s32 cap; };
-extern "C" void func_000CCA8C(void *, int);
+extern "C" void func_000CCA8C(V_000CCA8C *, int);
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
 
 void func_000CC83C(VP000CC83C *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        func_000CCA8C(v, v->cap + 10);
+        func_000CCA8C((V_000CCA8C *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1829,10 +1830,7 @@ void func_000CC94C(Hd *p, s32 *q) {
     p->h->a = n;
 }
 
-struct V_000CC9CC { void **d; int n; int cap; };
-
-extern "C" void func_000CC9CC(void *a_, int n) {
-    V_000CC9CC *a = (V_000CC9CC *)a_;
+extern "C" void func_000CC9CC(V_000CC9CC *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1858,10 +1856,7 @@ extern "C" void func_000CC9CC(void *a_, int n) {
     a->cap = n;
 }
 
-struct V_000CCA8C { void **d; int n; int cap; };
-
-extern "C" void func_000CCA8C(void *a_, int n) {
-    V_000CCA8C *a = (V_000CCA8C *)a_;
+extern "C" void func_000CCA8C(V_000CCA8C *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

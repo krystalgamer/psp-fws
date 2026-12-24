@@ -1183,7 +1183,8 @@ struct Obj_65F6C {
 };
 
 extern "C" s32 func_000414B0(Cfg_65F6C *, s32, u32, s32, s32 *, s32 *);
-extern "C" s32 func_000512A8(s32, const void *, s32, s32, Cfg_65F6C *, s32);
+struct WStr_512A8;
+extern "C" s32 func_000512A8(s32, const WStr_512A8 *, s32, s32, Cfg_65F6C *, s32);
 extern s32 D_000E1F58[];
 
 s32 Obj_65F6C::GetRange(s32 arg1, u32 *outStart, u32 *outEnd) {
@@ -1235,7 +1236,7 @@ s32 Obj_65F6C::GetRange(s32 arg1, u32 *outStart, u32 *outEnd) {
     }
 
     if (!cfg->b3C && cfg->b3D && cfg->align == 1 && orig - ofs >= arg1) {
-        s32 ew = func_000512A8(0, D_000E1F58, 0, D_000E1F58[1], cfg, 0);
+        s32 ew = func_000512A8(0, (const WStr_512A8 *)D_000E1F58, 0, D_000E1F58[1], cfg, 0);
         while (i != 0) {
             if (f24 + arr28[i] + ew <= total) {
                 break;
@@ -2515,8 +2516,7 @@ struct WStr_512A8 {
     u8 *ptr;
 };
 
-extern "C" s32 func_000512A8(s32 a0, const void *str_p, s32 start_s, s32 end_s, Cfg_65F6C *a4, s32 a5) {
-    const WStr_512A8 *str = (const WStr_512A8 *)str_p;
+extern "C" s32 func_000512A8(s32 a0, const WStr_512A8 *str, s32 start_s, s32 end_s, Cfg_65F6C *a4, s32 a5) {
     u32 start = (u32)start_s;
     u32 end = (u32)end_s;
     s32 total = 0;

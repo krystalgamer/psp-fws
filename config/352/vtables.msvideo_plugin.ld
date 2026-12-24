@@ -1,1 +1,2 @@
 _ZTV14Class_000A5820 = 0x00003E58;
+_ZdlPv = scePaf_6261C0A5;

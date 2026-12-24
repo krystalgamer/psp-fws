@@ -226,12 +226,14 @@ namespace paf {
     int Sleep(int);
 }
 }
+#if FW_VERSION != 100
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
 }
 }
+#endif
 #endif
 
 typedef struct ScePspDateTime {
@@ -358,11 +360,12 @@ enum Locale {};
 namespace vsh {
     const wchar_t *GetString_Enter(Locale l);
     const wchar_t *GetString_Back(Locale l);
+#if FW_VERSION == 100
+    Str_00000B48 SetButtonNavigationString_Enter(const wchar_t *s);
+    Str_00000B48 SetButtonNavigationString_Back(const wchar_t *s);
+#endif
 }
 }
-/* vsh::SetButtonNavigationString_Enter returns the previous string (a Str_00000B48) */
-Str_00000B48 SysconfSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
-Str_00000B48 SysconfSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 #endif
 #ifdef __cplusplus
 /* paf::FormatString(fmt, a1..a9) returns the formatted string */

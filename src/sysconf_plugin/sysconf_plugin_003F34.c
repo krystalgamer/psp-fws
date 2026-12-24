@@ -553,8 +553,8 @@ void func_00004334(paf::PhWidget *w)
         w->KillTimerCB(0x1000003);
         w->ShowFade(200.0f, true, 0);
         D_0001F3F4->HideFade(200.0f, true, 0);
-        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
-        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
         vsh::ShowButtonNavigation_Enter(true);
         vsh::ShowButtonNavigation_Back(true);
         func_0000E098();
@@ -835,7 +835,7 @@ void func_00006D38(void)
 void func_00005014(void)
 {
     if ((u32) (D_0001309C - 2) < 3) {
-        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
         vsh::ShowButtonNavigation_Enter(true);
     } else {
         vsh::ShowButtonNavigation_Enter(false);
@@ -1368,7 +1368,7 @@ void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 void func_0000AAA0(paf::PhWidget *w)
 {
-    SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
     vsh::ShowButtonNavigation_Enter(true);
     paf::PhWidget *parent = (paf::PhWidget *) w->GetChild(1);
     parent->SetVisible(1, 0.0f);

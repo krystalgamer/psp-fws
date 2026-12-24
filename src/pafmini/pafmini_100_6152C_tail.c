@@ -170,6 +170,7 @@ struct PhMenuList_7B6E8 : public paf::PhWidget {
     float endH;
     float t0;
     paf::PhWidget *cursor6FC;
+    s32 Method(s32 idx);
 };
 
 struct Menu_7BD40;
@@ -179,9 +180,8 @@ extern "C" void func_0007BD40(Menu_7BD40 *, Timer_7BD40 *);
 extern "C" void func_000610A4(void *, void *);
 extern "C" void func_000679A4(void *, float, float, s32);
 
-struct Menu_7B6E8 { s32 Method(s32 idx); };
-s32 Menu_7B6E8::Method(s32 idx) {
-    PhMenuList_7B6E8 *self = (PhMenuList_7B6E8 *)((void *)this);
+s32 PhMenuList_7B6E8::Method(s32 idx) {
+    PhMenuList_7B6E8 *self = this;
     float bottom = self->f354 + (float)(self->f33C - 1);
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;

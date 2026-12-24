@@ -1507,9 +1507,7 @@ void paf::PhXmList::FocusLocal(float t) {
 }
 
 void paf::PhXmList::SelectOut(float cxxp1) {
-    void* arg0 = (void*) this;
-    float arg1 = (float) cxxp1;
-    ((paf::PhXmList *) (arg0))->paf::PhXmList::FocusIn((float) (arg1));
+    this->FocusIn(cxxp1);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FA800);

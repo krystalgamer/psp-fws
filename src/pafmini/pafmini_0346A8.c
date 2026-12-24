@@ -7551,7 +7551,7 @@ void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0) {
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
-        func_0005AE7C((s32) arg0, temp_v0 - 0xA);
+        func_0005AE7C((V_ABD4 *) arg0, temp_v0 - 0xA);
     }
 }
 
@@ -7565,7 +7565,7 @@ void func_0005AD50(struct Unk_func_0005AD50_0 *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_0005AD94((s32) arg0, temp_v1 - 0xA);
+        func_0005AD94((V_AA8C *) arg0, temp_v1 - 0xA);
     }
 }
 

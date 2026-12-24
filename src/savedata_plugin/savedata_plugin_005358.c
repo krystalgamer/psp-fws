@@ -137,7 +137,7 @@ extern "C" void func_000057D4(s32 *p) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
         ((void (*)(void *, s32)) func_00005AA8)(q, t);
-        func_0000BDF0(p[0xD], p[6], p[7], (s32)(p + 5));
+        func_0000BDF0((SuJobCtx *)p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
 

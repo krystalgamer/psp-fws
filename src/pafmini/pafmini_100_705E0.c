@@ -1566,7 +1566,7 @@ struct V_AA8C { E_AA8C *d; int n; int cap; };
 extern "C" void func_0005AA8C(V_AA8C *v, E_AA8C *x);
 
 extern "C" void func_0005AA8C(V_AA8C *v, E_AA8C *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AD94(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AD94((V_AA8C *)v, v->cap + 10);
     E_AA8C *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -1610,7 +1610,7 @@ struct V_ABD4 { E_ABD4 *d; int n; int cap; };
 extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x);
 
 extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AE7C(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AE7C((V_ABD4 *)v, v->cap + 10);
     E_ABD4 *p = v->d + v->n;
     if (p) func_0005AC54(p, x);
     v->n = v->n + 1;
@@ -1648,7 +1648,7 @@ void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0) {
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
-        func_0005AE7C(arg0, temp_v0 - 0xA);
+        func_0005AE7C((V_ABD4 *)arg0, temp_v0 - 0xA);
     }
 }
 
@@ -1662,13 +1662,12 @@ void func_0005AD50(struct Unk_func_0005AD50_0 *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_0005AD94(arg0, temp_v1 - 0xA);
+        func_0005AD94((V_AA8C *)arg0, temp_v1 - 0xA);
     }
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0005AD94(void *av, int n) {
-    V_AA8C *a = (V_AA8C *) av;
+extern "C" void func_0005AD94(V_AA8C *a, int n) {
     typedef E_AA8C T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1698,8 +1697,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005AD94);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0005AE7C(void *av, int n) {
-    V_ABD4 *a = (V_ABD4 *) av;
+extern "C" void func_0005AE7C(V_ABD4 *a, int n) {
     typedef E_ABD4 T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1774,16 +1772,21 @@ struct Obj_5AFB0 {
 };
 class Class_00105508 : public paf::PhWidget {
 public:
+    s32 f330;
+    s32 f334;
+    u8 pad338[0x10];
+    SRender_5AFB0 sr;
+    void *unk35C[10];
+    void *unk384;
     Class_00105508(paf::PhWidget *parent);
     virtual ~Class_00105508();
 };
 Class_00105508::Class_00105508(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
-    Obj_5AFB0 *self = (Obj_5AFB0 *) this;
-    self->f330 = 1;
-    self->f334 = 0;
-    new (&self->sr) SRender_5AFB0();
-    self->f14 |= 0x590;
-    func_00073CE8(self);
+    this->f330 = 1;
+    this->f334 = 0;
+    new (&this->sr) SRender_5AFB0();
+    this->flags |= 0x590;
+    func_00073CE8(this);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005AFB0);
@@ -1792,14 +1795,13 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005B034);
 #endif
 
 Class_00105508::~Class_00105508() {
-    char *self = (char *) this;
-    void **p = (void **)(self + 0x35C);
+    void **p = this->unk35C;
     for (s32 i = 9; i >= 0; i--) {
         func_00049968(*p);
         p++;
     }
-    func_00049968(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = ((char*)&D_000D1930);
+    func_00049968(this->unk384);
+    *(char **)&this->sr = ((char*)&D_000D1930);
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_000D8450);
@@ -2874,8 +2876,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0007611C);
 #endif
 
 struct V_00076214 { void **d; int n; int cap; };
-extern "C" void func_00076214(int a_, int n) {
-    V_00076214 *a = (V_00076214 *)a_;
+extern "C" void func_00076214(V_00076214 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

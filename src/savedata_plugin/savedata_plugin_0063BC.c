@@ -49,7 +49,7 @@ extern "C" s32 func_000063BC(void *a0, SuStateObj *obj, s32 code) {
             func_0000D850(obj->unk2C);
             func_00006504((SuPageCtx *)obj);
             func_0000283C(obj, 0x80101003);
-            func_00000B18(obj, 0x80101003);
+            func_00000B18((SuPageCtx *) obj, 0x80101003);
         }
     }
     return 0;

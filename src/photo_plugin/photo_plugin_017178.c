@@ -3842,7 +3842,7 @@ void func_0000A52C(PhotoObj *arg0, void ** arg1) {
 extern const char D_00023A44[];
 extern const char D_00023A54[];
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
-Str_000038CC PhSizeString(u32 bytes) __asm__("func_00010AAC");
+Str_000038CC PhSizeString(u32 bytes);
 void func_0000A584(PhotoObj *obj) {
     void *w = D_00031B30->FindWidget(D_00023A44);
     paf::PhInfoList *info = PHOTO_WIDGET_CAST(paf::PhInfoList, w);

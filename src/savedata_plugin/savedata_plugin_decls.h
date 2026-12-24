@@ -104,8 +104,8 @@ public:
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear();
-    iterator erase(iterator pos) __asm__("func_00010E54");
-    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_000131FC");
+    iterator erase(iterator pos);
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
     void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
@@ -2550,7 +2550,7 @@ s32 func_00000A58(struct Unk_func_00000A58_0 *arg0);
 void func_00000A60(s32 arg0);
 #endif
 s32 func_00000B00(s32, s32);
-void func_00000B18(void *, s32);
+void func_00000B18(SuPageCtx *, s32);
 M2C_UNK func_00000D10(void *, M2C_UNK);
 void func_00000DBC(SuPageCtx *arg0);
 void func_00000E40(void *arg0);
@@ -2812,7 +2812,7 @@ s32 func_0000AD20(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
 void func_0000AD30(M2C_UNK **arg0);
 void func_0000AE00(struct Unk_func_0000AE00_0 *arg0);
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0);
-void func_0000B090(void * arg0, paf::PhWidget *arg1);
+void func_0000B090(SuJobCtx *arg0, paf::PhWidget *arg1);
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1);
 void func_0000B22C(void *arg0, s32 arg1, s32 arg2);
 void func_0000B258(SuStateObj *arg0, s32 arg1);
@@ -2840,7 +2840,7 @@ s32 func_0000B9D8(void);
 s32 func_0000BB94(s32);
 s32 func_0000BC04(SuStateObj *arg0);
 void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000BDF0(void *o, void (*fn)(void *, void *), void *a, void *b);
+void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
 s32 func_0000BF1C(s32, s32);
 s32 func_0000BF70(s32, s32);
 void func_0000BFA8(void);
@@ -2934,7 +2934,7 @@ s32 func_0000D9C8(SuStateObj *s32,  s32,  s32,  s32);
 #endif
 M2C_UNK func_0000DA2C(s32);
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
-void func_0000DD2C(s32 arg0, void *arg1);
+void func_0000DD2C(s32 arg0, SuJobCtx *arg1);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(SuStateObj *arg0);
 void func_0000DE50(SuVec *arr, const void *e);

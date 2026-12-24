@@ -94,8 +94,8 @@ public:
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear();
-    iterator erase(iterator pos) __asm__("func_00010048");
-    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_00005B90");
+    iterator erase(iterator pos);
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
     void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
@@ -1756,7 +1756,7 @@ s32 func_000008F0(s32);
 void func_00000928(void);
 u8 func_00000938(void);
 s32 func_00000944(s32);
-void func_00000974(SdSaveEntry *arg0, void *arg1);
+void func_00000974(SdSaveEntry *arg0, SuSfoData *arg1);
 void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
 void func_00000A5C(void);
@@ -1813,7 +1813,7 @@ s32 func_00003924(s32, s32, s32);
 void func_00003A5C(SuStateObj *arg0, s32 arg1);
 void func_00003A8C(SuStateObj *arg0, s32 arg1);
 s32 func_00003AAC(s32);
-void func_00003ABC(void *arg0, s32 arg1);
+void func_00003ABC(SuMemBuf *arg0, s32 arg1);
 void func_00003B14(void *arg0, s32 arg1);
 s32 func_00003B4C(s32);
 void func_00003C80(M2C_UNK **arg0);
@@ -2021,11 +2021,11 @@ void func_0000A2DC(SuStateObj *arg0, s32 arg1);
 void func_0000A2F4(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
 void func_0000A358(void *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000A374(s32 arg0);
-void func_0000A3D4(void * arg0, paf::PhWidget *arg1);
+void func_0000A3D4(SuJobCtx *arg0, paf::PhWidget *arg1);
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000A570(void *arg0, s32 arg1, s32 arg2);
 void func_0000A59C(SuStateObj *arg0, s32 arg1);
-void func_0000A5F0(s32 arg0, void *arg1);
+void func_0000A5F0(s32 arg0, SuJobCtx *arg1);
 void func_0000A670(SuVec *arg0);
 s32 func_0000A680(s32);
 void func_0000A6C0(SuVec *arg0);
@@ -2560,7 +2560,7 @@ void func_0003E4D0(s32 arg0, s32 arg1);
 void func_0003E580(SuStateObj *arg0, s32 arg1);
 s32 func_0003EA80(void);
 void func_0003EE98(SuStateObj *arg0);
-s32 func_0003EEC0(SuStateObj *arg0);
+s32 func_0003EEC0(SuFlagEntry *arg0);
 s32 func_0003EEF4(SuStateObj *arg0);
 s32 func_0003F114(s32, s32);
 u8 *func_0003F244(u8 *arg0, u8 *arg1);
@@ -2760,7 +2760,7 @@ extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 
 
 #endif
-extern "C" s32 func_000007A0(u8 *o, s32 fd, s32 c, s32 d, s32 e);
+extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
 extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show);
 #if FW_VERSION == 100

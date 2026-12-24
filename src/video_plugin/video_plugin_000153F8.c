@@ -1850,16 +1850,12 @@ void func_000188E8(void) {
     func_0001883C(0, 0xFFFF);
 }
 
-extern s32 D_000430C8;
-extern "C" void _ZN10PSJSObjectC2ERK11PSJSContext(void *, void *);
-
 struct PSJSVal18908 {
     void *p;
     void assign(void *v) { (*(PSJSValue *)(this) = (PSJSValueImpl *)(v)); }
 };
 
-struct Obj18908 {
-    void *vt0;
+struct Obj18908 : public PSJSObject {
     u8 pad4[0x10];
     s32 val14;
     s32 unk18;
@@ -1875,41 +1871,31 @@ struct Obj18908 {
     PSJSVal18908 v40;
     PSJSVal18908 v44;
     s32 unk48;
-    void InitC2(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5);
-    void InitC1(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5);
+    Obj18908(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5);
+    virtual ~Obj18908();
 };
 
-static inline __attribute__((always_inline)) void init_18908(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
+Obj18908::Obj18908(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) : PSJSObject(*(const PSJSContext *)(a1 + 0xE8)) {
     void *ctx = a1 + 0xE8;
-    _ZN10PSJSObjectC2ERK11PSJSContext(self, ctx);
-    self->vt0 = &D_000430C8;
-    self->unk1C = a1;
-    self->unk20 = a2;
-    self->unk24 = a3;
-    self->unk28 = a4;
-    self->unk2C = a5;
-    self->v30.p = 0;
-    self->v34.p = 0;
-    self->v38.p = 0;
-    self->v3C.p = 0;
-    self->v40.p = 0;
-    self->v44.p = 0;
-    self->unk48 = -1;
-    (*(PSJSValue *)(&self->val14) = *(const PSJSValue *)(a3 + 0xC));
-    self->v30.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
-    self->v34.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
-    self->v38.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
-    self->v3C.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
-    self->v40.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
-    self->v44.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
-}
-
-void Obj18908::InitC2(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
-    init_18908(this, a1, a2, a3, a4, a5);
-}
-
-void Obj18908::InitC1(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
-    init_18908(this, a1, a2, a3, a4, a5);
+    this->unk1C = a1;
+    this->unk20 = a2;
+    this->unk24 = a3;
+    this->unk28 = a4;
+    this->unk2C = a5;
+    this->v30.p = 0;
+    this->v34.p = 0;
+    this->v38.p = 0;
+    this->v3C.p = 0;
+    this->v40.p = 0;
+    this->v44.p = 0;
+    this->unk48 = -1;
+    (*(PSJSValue *)(&this->val14) = *(const PSJSValue *)(a3 + 0xC));
+    this->v30.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
+    this->v34.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
+    this->v38.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
+    this->v3C.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
+    this->v40.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
+    this->v44.assign(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx)));
 }
 
 s32 func_00018BC0(s32 arg0, s32 arg1) {

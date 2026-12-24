@@ -63,11 +63,10 @@ void func_0000FBB0(void *arg0) {
 }
 
 void func_0000FBCC(void *a0) {
-    func_0000FBE8(a0);
+    func_0000FBE8((s32 *)a0);
 }
 
-extern "C" void func_0000FBE8(void *t) {
-    s32 *a0 = (s32 *) t;
+extern "C" void func_0000FBE8(s32 *a0) {
     s32 *n = (s32 *) func_0000FC80((PafRbNode **) a0);
     s32 *p;
     while (n != 0) {

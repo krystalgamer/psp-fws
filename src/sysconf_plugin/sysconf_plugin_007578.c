@@ -666,12 +666,12 @@ void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
             D_0001521C->HideDelete();
         }
         if (err != 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w, err, (void (*)(s32, s32)) func_0000C994, 0);
         } else {
-            SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             D_0001F31C.unk8->PlaySound(D_0001BDF8);
@@ -757,12 +757,12 @@ void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
             D_0001521C->HideDelete();
         }
         if (err != 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w, err, 0, 0);
         } else {
-            SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+            vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
             vsh::ShowButtonNavigation_Enter(true);
             vsh::ShowButtonNavigation_Back(false);
             D_0001F31C.unk8->PlaySound(D_0001BDF8);
@@ -900,8 +900,8 @@ void func_00009A94(paf::PhXmList *w) {
         func_0000EAB4(&D_0001F31C, D_0001F5D4);
         break;
     case 3: {
-        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
-        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
         vsh::ShowButtonNavigation_Enter(true);
         vsh::ShowButtonNavigation_Back(true);
         D_0001F5C0->HideFade(200.0f, true, 0);
@@ -913,8 +913,8 @@ void func_00009A94(paf::PhXmList *w) {
         break;
     }
     case 4: {
-        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
-        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
         vsh::ShowButtonNavigation_Enter(true);
         vsh::ShowButtonNavigation_Back(true);
         D_0001F5C0->HideFade(200.0f, true, 0);
@@ -1207,7 +1207,7 @@ void func_0000ACD8(paf::PhWidget *w) {
     case 3: {
         D_00015344 = 0;
         if (((s32 (**)(void))D_0001F31C.unk10)[0x5C / 4]() == 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, 0x80108324, (void (*)(s32, s32))func_0000C994, 0);
@@ -1216,14 +1216,14 @@ void func_0000ACD8(paf::PhWidget *w) {
         w->SetCallBack(0x80004, func_0000A92C, 0);
         s32 r = func_0000CBBC();
         if (r > 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, 0x80108326, (void (*)(s32, s32))func_0000C994, 0);
             break;
         }
         if (r < 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, r, (void (*)(s32, s32))func_0000C994, 0);
@@ -1231,14 +1231,14 @@ void func_0000ACD8(paf::PhWidget *w) {
         }
         r = func_0000CCB0();
         if (r > 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, 0x80108325, (void (*)(s32, s32))func_0000C994, 0);
             break;
         }
         if (r < 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, r, (void (*)(s32, s32))func_0000C994, 0);
@@ -1246,14 +1246,14 @@ void func_0000ACD8(paf::PhWidget *w) {
         }
         r = func_0000CC1C();
         if (r > 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, 0x80108326, (void (*)(s32, s32))func_0000C994, 0);
             break;
         }
         if (r < 0) {
-            SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
             func_0000D430(w->unk1D0, r, (void (*)(s32, s32))func_0000C994, 0);
@@ -1292,7 +1292,7 @@ void func_0000ACD8(paf::PhWidget *w) {
         w->SetVisible(1, 0.0f);
         w->ShowFade(200.0f, true, 0);
         D_0001F5C0->HideFade(200.0f, true, 0);
-        SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
         vsh::ShowButtonNavigation_Back(true);
         func_0000E098();
         D_00015214 = (__builtin_expect(D_0001F31C.view->FindWidget(D_0001C5BC) != 0, 1) && __builtin_expect(((paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5BC))->vIsInherit(paf::PhInfoList::WidgetType()), 0) ? (paf::PhInfoList *)D_0001F31C.view->FindWidget(D_0001C5BC) : (paf::PhInfoList *)0);
@@ -1303,7 +1303,7 @@ void func_0000ACD8(paf::PhWidget *w) {
         w->SetVisible(1, 0.0f);
         w->ShowFade(200.0f, true, 0);
         D_0001F5C0->HideFade(200.0f, true, 0);
-        SysconfSetBackString(vsh::GetString_Back((Locale)-1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
         vsh::ShowButtonNavigation_Back(true);
         func_0000E098();
         D_0001F5CC = WIDGET_CAST_LIKELY(paf::PhInfoList, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C4FC));

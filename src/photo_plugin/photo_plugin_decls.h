@@ -143,11 +143,13 @@ public:
     int Lock(char const*);
 };
 }
+#if FW_VERSION > 103
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
 }
 }
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -991,7 +993,7 @@ public:
 class VStrN;
 class Class_00024FA8;
 /* the last path element of a name (func_0001B1E8; a member function taking the path by value) */
-Str_0000389C PhPathTailOf(Class_00024FA8 *self, Str_0000389C path) __asm__("func_0001B1E8");
+Str_0000389C PhPathTailOf(Class_00024FA8 *self, Str_0000389C path);
 /* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
 class Class_00024FA8 : public Class_00025008 {
 public:
@@ -2209,7 +2211,7 @@ extern "C" PhPArrIt func_0001E3B8(PArr_00018B30 *a, const PhPArrIt &first, const
 #endif
 
 #ifdef __cplusplus
-PhMapIt PhMapFind(PhIntMap *m, const s32 &key) __asm__("func_0002CE1C");
+PhMapIt PhMapFind(PhIntMap *m, const s32 &key);
 extern "C" PhMapVal *func_0001722C(PhIntMap *m, s32 key);
 #endif
 
@@ -2491,9 +2493,11 @@ namespace vsh {
 extern "C++" {
 namespace vsh {
     Str_000038CC SetButtonNavigationString_Enter(const wchar_t *s);
+#if FW_VERSION <= 103
+    Str_000038CC SetButtonNavigationString_Back(const wchar_t *s);
+#endif
 }
 }
-Str_000038CC PhSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 /* the interface the main view publishes as interface 1 (real type unknown) */
 struct PhHostIface {
     u8 unk0[0x1C];
@@ -2633,7 +2637,7 @@ extern const char D_00023F50[];
 extern const char D_00023F54_v100[];
 extern const char D_00023F58[];
 /* the substring helper with its Str_0000389C result */
-Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
+Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n);
 /* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */
 static inline bool PhStrEq(const char *a, const char *b) {
     s32 r = 0;

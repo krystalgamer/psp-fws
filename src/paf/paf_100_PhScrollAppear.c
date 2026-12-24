@@ -145,14 +145,19 @@ public:
 PhApp_1052FC_D::~PhApp_1052FC_D() {
 }
 
-struct Scr_1059C4 { s32 Method(s32 type, s32 v); };
+struct Scr_1059C4 {
+    void **vt;
+    u8 pad4[0xE64];
+    s32 unkE68;
+    s32 Method(s32 type, s32 v);
+};
 s32 Scr_1059C4::Method(s32 type, s32 v) {
     if (type == 0xE) {
-        *(s32 *)(((char *)this) + 0xE68) = v;
-        func_000A901C(((char *)this));
+        unkE68 = v;
+        func_000A901C(this);
         return 0;
     }
-    return (*(s32 (**)(char *, s32, s32))(*(char **)((char *)this) + 0x10))(((char *)this), type, v);
+    return ((s32 (*)(Scr_1059C4 *, s32, s32))vt[0x10 / 4])(this, type, v);
 }
 
 extern "C" s32 func_00105A04(u8 *arg0, s32 sel, s32 v, bool w) {

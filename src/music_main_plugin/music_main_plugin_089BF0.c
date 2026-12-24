@@ -697,7 +697,6 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B580);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B5D0);
 
-__asm__("_ZN25Ext_music_common_7DBFD08BD2Ev = music_common_7DBFD08B\n");
 
 Class_000975D8::~Class_000975D8() {
 }

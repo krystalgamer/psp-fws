@@ -200,8 +200,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
 #if FW_VERSION == 100
 float paf::PhLabelText::GetTextWidth() const {
-    void *arg0 = (void *) this;
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk130;
+    return ((struct PafTextAppear *) this->appear)->stext->unk130;
 }
 #endif
 

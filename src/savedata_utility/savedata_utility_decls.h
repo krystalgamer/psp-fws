@@ -165,8 +165,8 @@ public:
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear();
-    iterator erase(iterator pos) __asm__("func_0000FC68");
-    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_0000D108");
+    iterator erase(iterator pos);
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
     void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
@@ -2837,7 +2837,7 @@ s32 func_00005D44(SdSaveParam *arg0);
 s32 func_00005DAC(s32, s32);
 void func_00005E30(SuPageWrap *arg0);
 void func_00005E74(SuStateObj *arg0, s32 arg1);
-s32 func_00005E90(u8 *o, s32 fd, s32 c, s32 d, s32 e);
+s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e);
 void func_00005E9C(SuPageWrap *arg0);
 void func_00005F08(SuPageWrap *arg0);
 s32 func_00005F30(s32, s32, s32);

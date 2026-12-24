@@ -47,8 +47,6 @@ PhExif *func_0002BF84(const char *path) {
     return exif;
 }
 
-__asm__("_ZN8PhMapValD1Ev = func_0002CA60\n_ZN8PhIntMapD2Ev = func_0002CC5C\n");
-
 inline PhOwnedMap::~PhOwnedMap() {
     PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
 

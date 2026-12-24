@@ -60,7 +60,7 @@ void func_00014368(s32 result, paf::PhWidget *w)
         if (err != 0) {
             func_0000D430(w, err, func_0000D3C8, 0);
         }
-        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(true);
         D_0001F31C.unk8->PlaySound(D_0001CC74);
@@ -99,8 +99,8 @@ void func_000144FC(paf::PhNumSpin *w)
 
     sce_paf_private_swprintf(num, 0x10, D_0001CC8C, code);
     msg.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_security_pswd_change_ask", -1), num, 0, 0, 0, 0, 0, 0, 0, 0);
-    SysconfSetEnterString(sceVshCommonGui_473110B6((Locale) -1));
-    SysconfSetBackString(sceVshCommonGui_CC7BFDB1((Locale) -1));
+    vsh::SetButtonNavigationString_Enter(sceVshCommonGui_473110B6((Locale) -1));
+    vsh::SetButtonNavigationString_Back(sceVshCommonGui_CC7BFDB1((Locale) -1));
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
     D_0001F31C.unk8->PlaySound(D_0001CC74);
@@ -938,7 +938,6 @@ void func_00016F78(paf::PhClock *clock)
 }
 
 /* the class's vtable is data; the base PageManager's was a discarded COMDAT (its references resolved to 0) */
-__asm__("_ZTV11PageManager = 0\n");
 
 SysconfPageMgr::SysconfPageMgr(int a) : PageManager(a), unk30(-1)
 {

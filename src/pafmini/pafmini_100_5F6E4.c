@@ -257,12 +257,13 @@ bool Obj_5FD88::Push(const paf::PhEvent *val, s32 idx) {
     return true;
 }
 
-extern "C" void func_00049178(s32, s32);
+struct Vec_48E2C;
+extern "C" void func_00049178(Vec_48E2C *, s32);
 
 extern "C" s32 func_00048C48(s32 a, s32 b) {
     s32 r = 0;
     if (__builtin_expect(b != 0, 1)) {
-        func_00049178(a + 4, b);
+        func_00049178((Vec_48E2C *)(a + 4), b);
         r = 1;
     }
     return r;
@@ -344,8 +345,7 @@ extern "C" VecIter_48E2C func_00048F80(Vec_48E2C *v, const VecIter_48E2C &pos, c
     return v->begin() + idx;
 }
 
-extern "C" void func_00049178(s32 v_, s32 x_) {
-    Vec_48E2C *v = (Vec_48E2C *) v_;
+extern "C" void func_00049178(Vec_48E2C *v, s32 x_) {
     const paf::PhEvent &x = *(const paf::PhEvent *) x_;
     if (v->cap < v->n + 1) {
         func_0004922C((s32) v, v->cap + 10);

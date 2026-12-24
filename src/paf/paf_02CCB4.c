@@ -49,11 +49,11 @@ void func_0002CCF4(PafRbNode **root, PafRbNode *node) {
     left->parent = parent;
 }
 
-void func_0002F3E4(void *arg0) {
+void func_0002F3E4(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSDomObj *) arg0)->val14;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
+    temp_v1 = arg0->val14;
+    arg0->vtable = &D_001704C0;
     if (temp_v1 != 0) {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
@@ -1067,8 +1067,7 @@ extern "C" unsigned short *func_00031F3C(const char *s) {
 }
 
 
-extern "C" char *func_00031FA4(s32 s_) {
-    u16 *s = (u16 *)s_;
+extern "C" char *func_00031FA4(u16 *s) {
     s32 n = func_00031DB0(s) + 1;
     u8 *buf = (u8 *) PSJS_Malloc(n);
     for (s32 i = 0; i < n; i++) buf[i] = (u8) s[i];
@@ -1076,11 +1075,11 @@ extern "C" char *func_00031FA4(s32 s_) {
 }
 
 
-extern "C" char *func_00031FA4(s32);
+extern "C" char *func_00031FA4(u16 *);
 
 extern const char s_fmt_3200C[];
 
-extern "C" void func_0003200C(s32 arg0) {
+extern "C" void func_0003200C(u16 *arg0) {
     char *s = func_00031FA4(arg0);
     sce_paf_private_printf(s_fmt_3200C, s);
     ::PSJS_Free(s);

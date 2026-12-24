@@ -6456,7 +6456,7 @@ void func_0000FBA4(void *arg0);
 void func_0000FBB0(void *arg0);
 void func_0000FBCC(void *);
 #if FW_VERSION == 100
-void func_0000FBE8(void *);
+void func_0000FBE8(s32 *);
 #else
 void func_0000FBE8(void);
 #endif
@@ -6959,7 +6959,7 @@ int func_0002BD94(int *, psjsname const &);
 void func_0002BEAC(s32 arg0, void *arg1);
 void func_0002C5D0(PafRbNode **root, PafRbNode *node);
 void func_0002C610(PafRbNode **root, PafRbNode *node);
-void func_0002C650(void *arg0);
+void func_0002C650(struct PSJSDomObj *arg0);
 s32 func_0002C7F0(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_0002C804(PSJSObject *arg0, s32 arg1);
@@ -7603,8 +7603,10 @@ void func_0005A9E8(struct Unk_func_0005A9E8_0 *arg0);
 void func_0005AB94(void *);
 void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0);
 void func_0005AD50(struct Unk_func_0005AD50_0 *arg0);
-void func_0005AD94(void *, s32);
-void func_0005AE7C(void *, s32);
+struct V_AA8C;
+void func_0005AD94(struct V_AA8C *, s32);
+struct V_ABD4;
+void func_0005AE7C(struct V_ABD4 *, s32);
 #ifdef __cplusplus
 s32 func_0005AF6C(paf::PhWidget *arg0, s32 arg1);
 #else
@@ -7893,8 +7895,13 @@ void func_0006B478(void *, vec4 const &, float, float);
 #ifdef __cplusplus
 void func_0006B4A8(void *, vec4 const &, float, float);
 #endif
+#ifdef __cplusplus
+void func_0006B578(paf::PhXmItem *, float, float, float);
+void func_0006B5C4(paf::PhXmItem *, float, float, float);
+#else
 void func_0006B578(void *, float, float, float);
 void func_0006B5C4(void *, float, float, float);
+#endif
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
@@ -8113,7 +8120,8 @@ s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1);
 void func_00075664(s32 arg0, M2C_UNK arg1);
 void func_0007610C(VecHeader *arg0);
 #if FW_VERSION == 100
-void func_00076214(s32, s32);
+struct V_00076214;
+void func_00076214(struct V_00076214 *, s32);
 #else
 s32 func_00076214(s32, s32);
 #endif
@@ -8257,7 +8265,11 @@ void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
 void func_00082D88(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
 #endif
+#ifdef __cplusplus
+void func_00082E04(paf::PhWidget *);
+#else
 void func_00082E04(void *);
+#endif
 void func_00082EBC(s32 arg0, float a, float b, float c);
 #if FW_VERSION == 100
 void func_00083510(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
@@ -9858,7 +9870,7 @@ void func_0004C884(void *);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
 void func_0004132C(void *);
 #endif
-void func_000608A8(void *p);
+void func_000608A8(char *p);
 extern s32 D_0010F070[];
 s32 func_000AB700(s32 *arg0);
 extern void *D_0010FC2C;

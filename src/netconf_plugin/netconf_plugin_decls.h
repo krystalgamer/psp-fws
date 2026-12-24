@@ -534,11 +534,11 @@ public:
     VMapInsertResult Insert(const VMapPair &kv);
 #if FW_VERSION == 100
     VMapNode *FindNode(const Str_000032BC &key);
-    VMapIter Find(const Str_000032BC &key) __asm__("func_00004FA8");
+    VMapIter Find(const Str_000032BC &key);
     /* the destructor of the map (template instance: only this clone is emitted) */
     void Destroy();
     /* operator[]: the value of key, inserted (default) if missing */
-    VMapVal &Get(const Str_000032BC &key) __asm__("func_00002390");
+    VMapVal &Get(const Str_000032BC &key);
 #endif
 };
 #endif

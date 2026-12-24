@@ -477,7 +477,7 @@ s32 AtokEngine_100::InitDic() {
 
 s32 func_000C9CE4(void *) {
     func_001269B8();
-    func_000C9FC0((s32) &D_0019D43C, (s32) &D_0013BAEC, 0x3C00);
+    func_000C9FC0((char *) &D_0019D43C, (char *) &D_0013BAEC, 0x3C00);
     return 0;
 }
 
@@ -563,9 +563,7 @@ s32 func_00125B30(void *arg0, s32 arg1, s32 arg2) {
 extern "C" s32 sceKernelPowerLock(s32);
 extern "C" s32 sceKernelPowerUnlock(s32);
 
-s32 func_000C9FC0(s32 path_, s32 buf_, s32 len) {
-    char *path = (char *)path_;
-    char *buf = (char *)buf_;
+s32 func_000C9FC0(char *path, char *buf, s32 len) {
     s32 w;
     sceKernelPowerLock(0);
     s32 fd = sceIoOpen(path, 0x602, 0x180);

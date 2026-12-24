@@ -7,3 +7,5 @@ _ZN4VMap9RebalanceEP8VMapNode = func_00002A5C;
 func_0000271C = _ZN4VMap8FindNodeERK12Str_000032BC;
 func_0000252C = _ZN4VMap7DestroyEv;
 func_0000E0BC = _ZN9VStrArray7ReserveEi;
+func_00004FA8 = _ZN4VMap4FindERK12Str_000032BC;
+func_00002390 = _ZN4VMap3GetERK12Str_000032BC;

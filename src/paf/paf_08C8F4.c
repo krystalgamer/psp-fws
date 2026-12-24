@@ -983,7 +983,7 @@ void Vec_8E09C::Resize(s32 new_size) {
             }
         }
         if (this->cap != cap) {
-            func_000E1A18(this, cap);
+            func_000E1A18((V_1770 *)this, cap);
         }
     } else if (this->size < new_size) {
         s32 cap = this->cap;
@@ -991,7 +991,7 @@ void Vec_8E09C::Resize(s32 new_size) {
             cap += 10;
         }
         if (this->cap != cap) {
-            func_000E1A18(this, cap);
+            func_000E1A18((V_1770 *)this, cap);
         }
         Elem_8E09C val;
         for (s32 i = this->size; i < new_size; i++) {

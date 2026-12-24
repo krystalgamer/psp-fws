@@ -772,7 +772,7 @@ s32 func_000009C8(s32 a, s32 b, s32 c) {
     s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     void *jobMgr = D_00022EE0->jobMgr;
     page->unk04 = focus;
-    func_0000BDF0(jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
 #elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000009C8);
@@ -930,28 +930,27 @@ void BusyIcon_Inc();
 extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
 extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1);
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
-void func_00000B18(void *o, s32 err) {
-    SuPageCtx *obj = (SuPageCtx *)o;
-    void **host;
+void func_00000B18(SuPageCtx *obj, s32 err) {
+    SuHost *host;
     paf::PhWidget *page;
     s32 job;
-    if (o != 0) {
-    host = (void **)obj->host;
-    page = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot((const char *) &D_0002197C);
+    if (obj != 0) {
+    host = obj->host;
+    page = (paf::PhWidget *) host->GetView24()->PageRoot((const char *) &D_0002197C);
     if (page != 0) {
     switch (err) {
     case 0x80101001:
     case 0x80101003:
         if (obj->unk52 == 0) {
-            func_00004670(page, o, 1);
+            func_00004670(page, obj, 1);
             func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
         }
-        func_00001258((Obj1258 *)o, 0x80101001);
+        func_00001258((Obj1258 *)obj, 0x80101001);
         break;
     case 0x80101004:
         obj->unk52 = 0;
         func_00003234(obj->pageMgr->unk58, (s32) page);
-        func_00004950(o);
+        func_00004950(obj);
         sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->unk1C, 200.0f, 0.0f);
         vsh::BusyIcon_Inc();
         {
@@ -1760,19 +1759,19 @@ extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
         }
         func_0000283C(obj, err);
     L_0b18:
-        func_00000B18(obj, (s32)err);
+        func_00000B18((SuPageCtx *)obj, (s32)err);
     } else if (sce_paf_private_strncmp(name, "page_context_menu", 0x12) == 0) {
         func_0000283C(obj, err);
-        func_00000B18(obj, (s32)err);
+        func_00000B18((SuPageCtx *)obj, (s32)err);
     } else if (sce_paf_private_strncmp(name, "page_operate", 0xD) == 0) {
         if (func_00003C08(obj, err) != 0) {
             func_0000283C(obj, err);
-            func_00000B18(obj, (s32)err);
+            func_00000B18((SuPageCtx *)obj, (s32)err);
         }
     } else if (sce_paf_private_strncmp(name, "page_info", 0xA) == 0) {
         func_00002EB0(obj, err);
         func_0000283C(obj, err);
-        func_00000B18(obj, (s32)err);
+        func_00000B18((SuPageCtx *)obj, (s32)err);
     }
 }
 #else
@@ -3003,7 +3002,7 @@ extern "C" void func_000057D4(s32 *p) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
         ((void (*)(void *, s32)) func_00005AA8)(q, t);
-        func_0000BDF0(p[0xD], p[6], p[7], (s32)(p + 5));
+        func_0000BDF0((SuJobCtx *)p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
 #endif

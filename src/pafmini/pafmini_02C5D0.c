@@ -49,11 +49,11 @@ void func_0002C610(PafRbNode **root, PafRbNode *node) {
     left->parent = parent;
 }
 
-void func_0002C650(void *arg0) {
+void func_0002C650(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSDomObj *) arg0)->val14;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_000FEF30;
+    temp_v1 = arg0->val14;
+    arg0->vtable = &D_000FEF30;
     if (temp_v1 != 0) {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }

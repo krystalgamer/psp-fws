@@ -2,3 +2,4 @@ _ZTV14SysconfPageMgr = 0x00015360;
 _ZN12Str_0000077C6AssignEPKci = func_00003BCC;
 func_000038AC = _ZN12Str_0000077C6AssignEPKc;
 _ZN4VMap10InsertNodeERK8VMapPairPb = func_00002714;
+_ZTV11PageManager = 0;
