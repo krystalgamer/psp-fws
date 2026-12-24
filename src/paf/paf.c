@@ -1355,7 +1355,7 @@ void func_00001BE0(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     temp_v0 = arg1->root;
     arg0->count = 0;
     if (temp_v0 != 0) {
-        arg0->root = func_000022F0((s32) arg0, 0, temp_v0);
+        arg0->root = func_000022F0((s32) arg0, 0, (struct N_23F0 *) temp_v0);
         arg0->count = arg1->count;
     }
 }
@@ -1617,8 +1617,7 @@ struct N_23F0 {
     s8 f2C;
 };
 
-extern "C" s32 func_000022F0(s32 a, s32 color, s32 srcp) {
-    N_23F0 *src = (N_23F0 *) srcp;
+extern "C" s32 func_000022F0(s32 a, s32 color, N_23F0 *src) {
     N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
     if (n != 0) {
         n->f0 = color;
@@ -1638,9 +1637,9 @@ extern "C" s32 func_000022F0(s32 a, s32 color, s32 srcp) {
         n->f2C = c;
     }
     if (src->l != 0)
-        n->l = (N_23F0 *) func_000022F0(a, (s32) n, (s32) src->l);
+        n->l = (N_23F0 *) func_000022F0(a, (s32) n, src->l);
     if (src->r != 0)
-        n->r = (N_23F0 *) func_000022F0(a, (s32) n, (s32) src->r);
+        n->r = (N_23F0 *) func_000022F0(a, (s32) n, src->r);
     return (s32) n;
 }
 
@@ -5165,8 +5164,7 @@ void func_0000C450(void **arg0, void *arg1) {
 extern "C" s32 sce_paf_private_wcslen(const u16 *s);
 extern "C" s32 *func_0000C4F0(s32 *t, const u16 *s, s32 n);
 
-extern "C" s32 func_0000C480(s32 a, s32 str) {
-    const u16 *s = (const u16 *) str;
+extern "C" s32 func_0000C480(s32 a, const u16 *s) {
     s32 n = 0;
     if (s != 0) n = sce_paf_private_wcslen(s);
     func_0000C4F0((s32 *) a, s, n);
