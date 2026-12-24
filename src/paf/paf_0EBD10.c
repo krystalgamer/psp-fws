@@ -197,9 +197,9 @@ struct M_EC168_6C4 {
     u8 pad[0x10];
     ~M_EC168_6C4() { func_000ED948(this); }
 };
-struct M_EC168_6E4 {
-    u8 pad[0x10];
-    ~M_EC168_6E4() { func_000E1730((PafPtrArray *) this); }
+struct M_EC168_6E4 : public PafPtrArray {
+    u8 pad8[8];
+    ~M_EC168_6E4() { func_000E1730(this); }
 };
 class PhNumSpin_Dtor : public Class_0019B2A8 {
 public:

@@ -1761,9 +1761,9 @@ struct SubD1_7AF74 {
     u8 pad[0x20];
     ~SubD1_7AF74() { func_000D1D28((int) this); }
 };
-struct SubD4_7AF74 {
-    u8 pad[0x10];
-    ~SubD4_7AF74() { func_000D4CEC((PafPtrArray *) this); }
+struct SubD4_7AF74 : public PafPtrArray {
+    u8 pad8[8];
+    ~SubD4_7AF74() { func_000D4CEC(this); }
 };
 struct Item_7AF74 {
     s32 f0;

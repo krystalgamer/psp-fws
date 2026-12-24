@@ -8185,7 +8185,7 @@ s32 func_00077A78(s32, s32, s32, bool);
 s32 func_00077A78(s32, s32, s32, s32);
 #endif
 s32 func_00078544(s32, s32, s32);
-s32 func_00078838_v100(s32, s32, s32);
+s32 func_00078838_v100(char *self, s32 arg1, s32 id);
 s32 func_00077D2C(s32, s32, s32, s32);
 #if FW_VERSION == 100
 s32 func_00077FE0(s32, s32, s32, float);

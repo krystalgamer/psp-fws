@@ -259,11 +259,10 @@ extern "C" s32 func_00041BAC(void *a0, void *a1, u32 a2, void *a3, void *a4, voi
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041BAC);
 #endif
 
-struct Obj_41C90 {
-    u8 err;
-    u8 pad[0x8F];
+struct Obj_41C90 : public Unk_func_00058420_0 {
+    u8 pad5C[0x90 - 0x5C];
     Obj_41C90(void *p) { func_000581E0(this, p); }
-    ~Obj_41C90() { func_00058420((Unk_func_00058420_0 *)this); }
+    ~Obj_41C90() { func_00058420(this); }
 };
 
 struct Arg_41C90 {
@@ -395,11 +394,10 @@ struct MemStream_41ED0 {
     u32 pos;
 };
 
-struct BmpReader_41ED0 {
-    u8 err;
-    u8 pad[0x8F];
+struct BmpReader_41ED0 : public Unk_func_00058420_0 {
+    u8 pad5C[0x90 - 0x5C];
     BmpReader_41ED0(void *ms, void *rd, void *sk) { func_000580D8((Unk_func_000580D8_0 *)this, (s32)ms, (s32)rd, (s32)sk); }
-    ~BmpReader_41ED0() { func_00058420((Unk_func_00058420_0 *)this); }
+    ~BmpReader_41ED0() { func_00058420(this); }
 };
 
 struct BmpDec_41ED0 { s32 Method(void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg); };
@@ -426,11 +424,10 @@ struct Stream_41FE0 {
     s32 f4;
 };
 
-struct BmpReader_41FE0 {
-    u8 err;
-    u8 pad[0x8F];
+struct BmpReader_41FE0 : public Unk_func_00058420_0 {
+    u8 pad5C[0x90 - 0x5C];
     BmpReader_41FE0(void *p, s32 a, s32 b) { ((void (*)(void *, void *, s32, s32))func_000581E0)(this, p, a, b); }
-    ~BmpReader_41FE0() { func_00058420((Unk_func_00058420_0 *)this); }
+    ~BmpReader_41FE0() { func_00058420(this); }
 };
 
 struct BmpDec_41FE0 { s32 Method(void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg); };
