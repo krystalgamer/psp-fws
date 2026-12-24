@@ -58,7 +58,7 @@ void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1) {
     if (arg0->unk8 >= arg1) {
 
     } else {
-        func_00027D40((s32) arg0, arg1);
+        func_00027D40((struct V_00027D40 *) arg0, arg1);
     }
 }
 
@@ -74,7 +74,7 @@ struct Vec_27678 {
 };
 extern "C" void func_00027678(Vec_27678 *v, const PSJSVal_27678 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) {
-        func_00027D40((s32) v, v->cap + 10);
+        func_00027D40((struct V_00027D40 *) v, v->cap + 10);
     }
     PSJSVal_27678 *p = &v->d[v->n];
     if (p != 0) {
@@ -322,8 +322,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027C28);
 #if FW_VERSION == 100
 struct E_27D40 { void *k; PSJSValueImpl *v; };
 struct V_00027D40 { E_27D40 *d; int n; int cap; };
-extern "C" void func_00027D40(s32 vv, s32 cap) {
-    V_00027D40 *v = (V_00027D40 *)vv;
+extern "C" void func_00027D40(V_00027D40 *v, s32 cap) {
     if (!v->d) {
         v->d = (E_27D40 *)func_00027D60(cap << 3);
         v->cap = cap;
@@ -3858,21 +3857,20 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A3BC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002CA24(void *o0) {
-    char *o = (char *)o0;
+extern "C" void func_0002CA24(psjsname_impl *o) {
     int out[4];
     int tmp[4];
     int s[4];
     int k[4];
-    if (*(int *)(o + 8)) {
-        k[0] = *(int *)(o + 8);
-        func_0002CE98(out, *(int *)(o + 0xC), k);
+    if (o->str) {
+        k[0] = (int) o->str;
+        func_0002CE98(out, o->table, k);
         tmp[0] = 0;
         if (out[0]) {
             s[0] = out[0];
-            ((void(*)(int,void *))func_0002CED0)(*(int *)(o + 0xC), s);
+            ((void(*)(int,void *))func_0002CED0)(o->table, s);
         }
-        PSJS_Free(*(void **)(o + 8));
+        PSJS_Free(o->str);
     }
 }
 #else

@@ -121,7 +121,7 @@ void paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::ImageFo
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00048064(temp_v0, arg0, arg1);
 #endif
-    func_00042800((s32) temp_v0, arg2, arg3);
+    func_00042800((struct Loader_42800 *) temp_v0, arg2, arg3);
 }
 #endif
 
@@ -135,7 +135,7 @@ void scePaf_1BD0E905(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     temp_v0 = ((s32) operator new((unsigned int) (0x24)));
     func_0004738C(temp_v0, arg0, arg3, arg4);
-    func_00042800((s32) temp_v0, arg1, arg2);
+    func_00042800((struct Loader_42800 *) temp_v0, arg1, arg2);
 }
 #endif
 
@@ -150,7 +150,7 @@ void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     void *temp_v0;
 
     temp_v0 = new Class_001270A0(arg0, arg1);
-    func_00042800((s32) temp_v0, 0, 4);
+    func_00042800((struct Loader_42800 *) temp_v0, 0, 4);
 }
 #endif
 
@@ -162,7 +162,7 @@ void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
 
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00048404(temp_v0, arg0, arg1);
-    func_00042800((s32) temp_v0, 0, 6);
+    func_00042800((struct Loader_42800 *) temp_v0, 0, 6);
 }
 #endif
 
