@@ -6959,7 +6959,7 @@ int func_0002BD94(int *, psjsname const &);
 void func_0002BEAC(s32 arg0, void *arg1);
 void func_0002C5D0(PafRbNode **root, PafRbNode *node);
 void func_0002C610(PafRbNode **root, PafRbNode *node);
-void func_0002C650(void *arg0);
+void func_0002C650(struct PSJSDomObj *arg0);
 s32 func_0002C7F0(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_0002C804(PSJSObject *arg0, s32 arg1);
