@@ -11805,7 +11805,6 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006D014);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0007B5D0);
 
-__asm__("_ZN25Ext_music_common_7DBFD08BD2Ev = music_common_7DBFD08B\n");
 
 Class_000975D8::~Class_000975D8() {
 }
@@ -12310,7 +12309,6 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006E83C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006E8C0);
 
-__asm__("_ZN25Ext_music_common_7DBFD08BD2Ev = music_common_7DBFD08B\n");
 
 Class_000975D8::~Class_000975D8() {
 }
