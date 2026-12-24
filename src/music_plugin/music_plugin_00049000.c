@@ -471,7 +471,7 @@ err:
         obj->unk18 = p[4];
         break;
     case 4:
-        obj->unk14 = func_0004AFCC((s32) p);
+        obj->unk14 = func_0004AFCC(p);
         obj->unk18 = p[5];
         break;
     default:

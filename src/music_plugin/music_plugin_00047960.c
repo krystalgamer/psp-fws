@@ -119,7 +119,7 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
                 return obj->unk8064;
             }
             p = func_000564A0(obj->base4, 6, 4, 0, &status);
-            obj->unk8038 = (u32)func_0004AFCC((s32)p);
+            obj->unk8038 = (u32)func_0004AFCC(p);
             u32 rem = obj->unk8038 & 0xF;
             if (rem != 0) {
                 obj->unk8038 = (obj->unk8038 - rem) + 0x10;

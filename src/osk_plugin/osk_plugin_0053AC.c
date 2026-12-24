@@ -377,7 +377,47 @@ u32 func_00008210(OskEdit *o, s32 cur)
     return cur;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000064E0);
+/* fill unk490[] (which of the six character sets are selectable) from the allowed-input mask; 0 allows all of them */
+void func_000064E0(OskEdit *edit) {
+    for (s32 i = 0; i < 6; i++) {
+        edit->unk490[i] = 0;
+    }
+    u32 type = edit->unk434;
+    if (type == 0) {
+        edit->unk490[0] = 1;
+        edit->unk490[1] = 1;
+        edit->unk490[2] = 1;
+        edit->unk490[3] = 1;
+        edit->unk490[4] = 1;
+        edit->unk490[5] = 1;
+        return;
+    }
+    bool halfDigit = false;
+    bool fullDigit = false;
+    bool katakana = false;
+    bool hiragana = false;
+    hiragana = false;
+    bool fullLatin = false;
+    bool halfLatin = false;
+    if (type & 0x2) halfLatin = true;
+    if (type & 0x200) fullLatin = true;
+    if (type & 0x1) halfDigit = true;
+    if (type & 0x100) fullDigit = true;
+    if (type & 0x1000) hiragana = true;
+    if (type & 0x4000) katakana = true;
+    if (type & 0x8000) hiragana = true;     /* kanji are entered through the hiragana set */
+    halfLatin = (halfLatin | (type & 0xC)) != 0;
+    fullLatin = (fullLatin | (type & 0xC00)) != 0;
+    if (fullLatin) edit->unk490[2] = 1;
+    if (halfLatin) edit->unk490[3] = 1;
+    if (hiragana) edit->unk490[0] = 1;
+    if (katakana) edit->unk490[1] = 1;
+    if (fullDigit) {
+        edit->unk490[4] = 1;
+    } else if (halfDigit) {
+        edit->unk490[5] = 1;
+    }
+}
 
 s32 func_000065EC(OskEdit *o) {
     if (o->unk41C != 0) {
