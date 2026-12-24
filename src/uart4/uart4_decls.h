@@ -33,7 +33,7 @@ s32 sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param);
 s32 sceKernelUart4Init(void);
 s32 sceKernelUart4PostChar(s8 c);
 s32 sceKernelUart4ReceiveBytesFix(s32 port, void *data, s32 len);
-s32 sceKernelUart4SendBytes(const char *buf, s32 len);
+s32 sceKernelUart4SendBytes(const u8 *buf, s32 len);
 s32 sceKernelUart4SendBytesFix(s32 port, const void *data, s32 len);
 s32 sceKernelUart4SendChar(s8 c);
 void sceKernelUart4SendCharFix(s8 arg0);

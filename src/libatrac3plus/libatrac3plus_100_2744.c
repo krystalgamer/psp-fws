@@ -114,18 +114,17 @@ INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000038A4);
 INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000038B4);
 
 int func_00002A78(AtracInfo *info) {
-    u32 *w = (u32 *) info;
     u32 end, a;
 
-    switch (w[0x34 / 4]) {
+    switch (info->state) {
     case 1:
         return -1;
     case 0:
         return 0;
     case 2:
-        end = w[0x2C / 4] + w[0x3C / 4];
-        if (w[0x28 / 4] < end) {
-            return (end - w[0x28 / 4]) / w[8 / 4];
+        end = info->unk2C + info->unk3C;
+        if (info->unk28 < end) {
+            return (end - info->unk28) / info->sampleSize;
         }
         return 0;
     case 3:
@@ -135,8 +134,8 @@ c3:
 c4:
         return func_00002D84((s32) info);
     case 5:
-        a = w[0xC / 4];
-        if (w[0x1C / 4] >= a) {
+        a = info->unkC;
+        if (info->unk1C >= a) {
             goto c4;
         }
         goto c3;

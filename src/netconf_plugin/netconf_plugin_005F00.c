@@ -381,7 +381,7 @@ void func_0000B9C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
 
         sceCccUTF16toUTF8(str, 0x1B, data->outText);
         sce_paf_private_memset(info, 0, 0xD);
-        r = func_000015CC(str, info);
+        r = func_000015CC(str, (u8 *)info);
         if (r == -1) {
             func_00011718(D_0001DC80, 0);
             return;

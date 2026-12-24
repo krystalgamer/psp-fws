@@ -30,8 +30,8 @@ s32 sceKernelUart4SendChar(s8 arg0) {
     return 0;
 }
 
-s32 sceKernelUart4SendBytes(const char *buf, s32 len) {
-    const u8 *p = (const u8 *)buf;
+s32 sceKernelUart4SendBytes(const u8 *buf, s32 len) {
+    const u8 *p = buf;
     s32 i;
 
     for (i = 0; i < len; i++) {

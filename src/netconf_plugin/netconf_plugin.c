@@ -4083,11 +4083,11 @@ u32 func_00001A24(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_000015CC(const char *s, void *info)
+s32 func_000015CC(const char *s, u8 *info)
 {
     s32 len = func_0000E274(s, 0x1A);
     const char *p = s;
-    u8 *q = (u8 *) info;
+    u8 *q = info;
     s32 n;
 
     if (len == 10 || len == 26) {
