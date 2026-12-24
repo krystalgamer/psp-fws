@@ -1293,7 +1293,44 @@ s32 regOpenFileFd(const char *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION <= 151
+s32 regAddHive(SceRegHive *hive) {
+    s32 i;
+    SceRegHive *cur;
+    s32 idx;
+    SceRegHive *next;
+
+    cur = g_hiveHead;
+    idx = -1;
+    for (i = 0; i < g_hiveCount; i++) {
+        if (cur->unk0 != 0)
+            goto found;
+        cur = cur->next;
+        continue;
+found:
+        idx = i;
+        goto done;
+    }
+done:
+    if (idx < 0) {
+        if (g_hiveHead == NULL)
+            g_hiveHead = hive;
+        else
+            g_hiveTail->next = hive;
+        g_hiveTail = hive;
+        idx = g_hiveCount++;
+        goto end;
+    } else {
+        next = cur->next;
+        *cur = *hive;
+        cur->next = next;
+    }
+end:
+    return idx;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", regAddHive);
+#endif
 
 void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
     if (type == 1) {
@@ -1783,7 +1820,46 @@ INCLUDE_ASM("nonmatchings/registry", sceRegGetCategoryListAtRoot);
 INCLUDE_ASM("nonmatchings/registry", func_00002A64);
 #endif
 
-INCLUDE_ASM("nonmatchings/registry", func_00002C3C);
+s32 func_00002C3C(const char *path, char *parent, char *name) {
+    const char *start = path;
+    const char *base = NULL;
+    const char *end;
+    s32 count = 0;
+    s32 len;
+    s32 i;
+    s32 ret;
+
+    if (*path != '/') {
+        ret = 0x80082716;
+        goto end;
+    }
+    len = strlen(path);
+    end = path + len;
+    for (i = 0; i <= len; i++) {
+        const char *p = end - i;
+
+        if (*p == '/') {
+            if (base != NULL)
+                count++;
+            base = p + 1;
+            break;
+        }
+    }
+    if (count >= 2) {
+        if (start != NULL)
+            goto copy;
+    }
+    if (*base != '\0') {
+copy:
+        memcpy(parent, path, base - path - 1);
+        memcpy(name, base, i - 1);
+        return 0;
+    }
+    ret = 0x80082716;
+    goto end;
+end:
+    return ret;
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00002D24);
