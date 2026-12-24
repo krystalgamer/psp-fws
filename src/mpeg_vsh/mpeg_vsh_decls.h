@@ -479,7 +479,11 @@ s32 sceMpegRingbufferConstruct(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 a
 s32 sceMpegRingbufferDestruct(void *arg0);
 s32 sceMpegRingbufferQueryMemSize(s32 arg0);
 s32 sceMpegRingbufferQueryPackNum(s32 arg0);
+#if FW_VERSION < 201
+s32 sceMpegUnRegistStream(struct SceMpeg *mp, struct MpegStream *stream);
+#else
 s32 sceMpegUnRegistStream(void *arg0, void *arg1);
+#endif
 #if FW_VERSION < 201
 s32 sceMpeg_11CAB459(struct SceMpeg *mp, int *a, int *b);
 #else

@@ -262,11 +262,12 @@ typedef struct MpegStream {
 	unsigned char hdr[4];
 } MpegStream;
 
+/* a stream's list of access units; -1 marks an unused pointer */
 typedef struct StreamEntry {
-	int unk0;
-	int unk4;
+	struct AuNode2 *tail;
+	struct AuNode2 *head;
 	MpegStream *stream;
-	int unkC;
+	int num;
 } StreamEntry;
 
 typedef struct StreamEntry64 {
@@ -381,16 +382,9 @@ typedef struct AuNode2 {
 	SceMpegAuInfo info;
 } AuNode2;
 
-typedef struct AuList2 {
-	AuNode2 *tail;
-	AuNode2 *head;
-	int unk8;
-	int num;
-} AuList2;
-
 int func_00002040(void *addr);
-int func_000022B4(AuList2 *l, int start, int count, SceMpegAuInfo *dst, int *out);
-int func_00001474(AuList2 *l, int count, int *out);
+int func_000022B4(StreamEntry *l, int start, int count, SceMpegAuInfo *dst, int *out);
+int func_00001474(StreamEntry *l, int count, int *out);
 
 int func_00005A28(SceMpeg *mp, int h);
 
