@@ -50,7 +50,7 @@ typedef struct SceUriElement SceUriElement;
 #define func_00001BA4 memchr
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
 #define func_000018A0 memcpy
 #endif
 
@@ -93,7 +93,7 @@ int _query_parse(const SceUChar8 *str, SceUChar8 *query, SceSize *require, SceSi
 int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *require, SceSize prepare, SceBool output);
 int _userinfo_parse(const SceUChar *str, SceUChar *pool, SceSize pool_size, SceSize *username_size, SceSize *password_size, SceBool output);
 M2C_UNK *func_0000181C(void);
-u8 *func_000018A0(u8 *arg0, u8 *arg1, s32 arg2);
+void *func_000018A0(void *dst, const void *src, SceSize n);
 M2C_UNK *func_00001B98(void);
 void *func_00001BA4(const void *s, int c, int n);
 u8 *func_00001C24(u8 *arg0, u8 *arg1, s32 arg2);

@@ -544,7 +544,85 @@ int uri_decoded_len(const unsigned char *s)
     return count;
 }
 
-INCLUDE_ASM("nonmatchings/libparse_uri", _userinfo_parse);
+static __inline int is_unreserved(const SceUChar8 c)
+{
+    extern M2C_UNK D_00002A19;
+
+    if (((const u8 *)&D_00002A19)[c] & 7 || c == '-' || c == '_' || c == '.' || c == '!' || c == '~' || c == '*' ||
+        c == '\'' || c == '(' || c == ')')
+        return 1;
+    return 0;
+}
+
+/* RFC 2396: userinfo = *( unreserved | escaped | ";" | ":" | "&" | "=" | "+" | "$" | "," ) */
+static __inline int is_userinfo_char(const SceUChar8 c)
+{
+    if (is_unreserved(c) == 1 || c == '%' || c == ';' || c == ':' || c == '&' || c == '=' || c == '+' || c == '$' ||
+        c == ',')
+        return 1;
+    return 0;
+}
+
+int _userinfo_parse(const SceUChar *str, SceUChar *pool, SceSize pool_size, SceSize *username_size, SceSize *password_size, SceBool output)
+{
+    int i;
+    int colon = 0;
+    int at = 0;
+    int len = 0;
+    int user_len = 0;
+    int pass_len;
+    SceSize n;
+
+    *username_size = 0;
+    *password_size = 0;
+    if (str == NULL)
+        return 0x80433060;
+    for (i = 0; str[i] != '\0'; i++) {
+        if (str[i] == '@') {
+            at = 1;
+            len = i + 1;
+            break;
+        }
+        if (!colon && str[i] == ':') {
+            colon = 1;
+            user_len = i;
+            *username_size = i + 1;
+        } else if (!is_userinfo_char(str[i])) {
+            break;
+        }
+    }
+    if (!at) {
+        *username_size = 1;
+        *password_size = 1;
+        n = *username_size + 1;
+        if (output == 1) {
+            if (pool_size < n)
+                return 0x80433022;
+            pool[0] = '\0';
+            pool[1] = '\0';
+        }
+        return 0;
+    }
+    if (colon) {
+        pass_len = len - user_len - 2;
+        *password_size = len - user_len - 1;
+    } else {
+        *username_size = len;
+        user_len = len - 1;
+        *password_size = 1;
+        pass_len = 0;
+    }
+    n = *username_size + *password_size;
+    if (output == 1) {
+        if (pool_size < n)
+            return 0x80433022;
+        func_000018A0(pool, str, user_len);
+        pool[user_len] = '\0';
+        func_000018A0(pool + *username_size, str + *username_size, pass_len);
+        pool[*username_size + pass_len] = '\0';
+    }
+    return len;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1032,7 +1110,7 @@ int func_00001860(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 282
-u8 *func_000018A0(u8 *arg0, u8 *arg1, s32 arg2) {
+void *func_000018A0(void *arg0, const void *arg1, SceSize arg2) {
     s32 var_a2;
     u8 *var_a1;
     u8 *var_v0;
