@@ -9,7 +9,7 @@
 #include "paf.h"
 #include "vsh.h"
 #if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+void operator delete(void *) throw();
 #endif
 #pragma interface
 struct Arg1ACD8;
