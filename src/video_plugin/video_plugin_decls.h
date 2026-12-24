@@ -1581,7 +1581,6 @@ public:
     Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear);
 #endif
     virtual ~Class_000449D8();
-    void Method_32A90();
 };
 #endif
 
