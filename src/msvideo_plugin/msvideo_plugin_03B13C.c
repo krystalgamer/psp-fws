@@ -122,3 +122,21 @@ s32 func_0002E414(struct Unk_func_0003969C_0 *arg0, s32 *arg1) {
     return var_v1;
 }
 #endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_00035B88(s32, s32, s32);
+extern "C" s32 func_0003E6F4(s32, s32, s32);
+
+extern "C" s32 func_0003B334(s32 a0, s32 a1) {
+    s32 t = func_00035B88(a0, a1, 0);
+    if (t == 2) {
+        func_00043A14((Ctx43A14 *)*(s32 *)(a0 + 0x294), (u32 *)a1, 1);
+        t = func_0003E6F4(a0 + 0x178, a1, 1);
+    }
+    if (t == 7) return 0x2003;
+    if ((u32)(t - 0x1018) < 2 || t == 0x101B) return 8;
+    return t;
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03B13C", func_0003B334);
+#endif
