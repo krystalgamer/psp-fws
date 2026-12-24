@@ -10504,7 +10504,7 @@ s32 sceKernelCheckThreadStack(void)
 }
 
 void func_000126C4(SceThread *thread, SceKernelSysClock *out) {
-    u64 clocks = ((u64)thread->runClocksHi << 32) + thread->runClocksLow;
+    u64 clocks = sysClockToU64(&thread->runClocks);
 
     if (g_threadmanInfo.currentThread == thread) {
         clocks += func_0000B634() - sysClockToU64(&g_threadmanInfo.lastSwitchTime);
@@ -10695,8 +10695,8 @@ void func_000153A8(SceKernelSystemStatus *status, s32 intr) {
     } else {
         status->status = 0;
     }
-    status->idleClocksLow = g_threadmanInfo.idleThread->runClocksLow;
-    status->idleClocksHi = g_threadmanInfo.idleThread->runClocksHi;
+    status->idleClocksLow = g_threadmanInfo.idleThread->runClocks.low;
+    status->idleClocksHi = g_threadmanInfo.idleThread->runClocks.hi;
     status->threadSwitchCount = g_threadmanInfo.threadSwitchCount;
     status->vfpuSwitchCount = g_threadmanInfo.vfpuSwitchCount;
     status->comesOutOfIdleCount = g_threadmanInfo.idleThread->intrPreemptCount;

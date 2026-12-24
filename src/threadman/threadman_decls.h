@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "prof_regs.h"
 
 typedef struct SceSysmemUidLookupFunc {
     s32 id;
@@ -584,8 +585,7 @@ typedef struct SceThread {
     s32 unk58;
     SceSysmemUidCB *unk5C;
     s32 initPriority;
-    u32 runClocksLow;
-    u32 runClocksHi;
+    SceKernelSysClock runClocks;
     void *entry;
 #if FW_VERSION >= 350
     u8 unk_pad_350[0x18];
@@ -628,8 +628,7 @@ typedef struct SceThread {
     s32 unk58; /* 0x58 */
     SceSysmemUidCB *unk5C; /* 0x5C: callback being run */
     s32 initPriority; /* 0x60 */
-    u32 runClocksLow; /* 0x64 */
-    u32 runClocksHi; /* 0x68 */
+    SceKernelSysClock runClocks; /* 0x64 */
     void *entry; /* 0x6C */
 #if FW_VERSION >= 270
     u8 unk_pad_270[8];
@@ -661,7 +660,7 @@ typedef struct SceThread {
     void *vfpuContext;
     SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
     u32 kStackTop; /* 0x104 (<270): kernel $sp for syscalls and interrupts (COP0 control $15), 0 for a kernel thread */
-    void *profiler;
+    SceProfRegs *profiler; /* counters of this thread (profilerMode 1) */
 } SceThread;
 
 typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
@@ -767,7 +766,7 @@ typedef struct SceThreadmanInfo {
     s32 heapId; /* 0x634 */
     s32 systemStatusFlag; /* 0x638 */
     s32 threadSwitchCount; /* 0x63C */
-    u8 unk640[0x644 - 0x640];
+    s32 unk640; /* 0x640: dispatches that kept the current thread */
     s32 vfpuSwitchCount; /* 0x644 */
     u32 unk648; /* 0x648: 100us in sysclock ticks */
     u32 timerMargin; /* 0x64C: minimum timer distance */

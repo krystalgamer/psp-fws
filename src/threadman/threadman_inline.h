@@ -30,6 +30,21 @@ static inline void setKStackTop(u32 sp) {
     __asm__ __volatile__("ctc0 %0, $15" : : "r"(sp));
 }
 
+/* COP0 control register $14: where the exception handlers save the thread's registers */
+static inline void setThreadContextPtr(SceThreadContext *ctx) {
+    __asm__ __volatile__("ctc0 %0, $14" : : "r"(ctx));
+}
+
+/* COP0 control register $16: where the syscall handler keeps the current frame */
+static inline void setSyscallFramePtr(SceThreadSyscallFrame **frame) {
+    __asm__ __volatile__("ctc0 %0, $16" : : "r"(frame));
+}
+
+/* COP0 control register $25: the profiler registers, 0 = not profiling (see tmProfilerCtrl) */
+static inline void setProfilerRegs(SceProfRegs *regs) {
+    __asm__ __volatile__("ctc0 %z0, $25" : : "rJ"(regs));
+}
+
 /* 2.01+ combines the halves with | (1.00-1.52: +) */
 static inline u64 sysClockToU64(SceKernelSysClock *clock) {
     if (FW_VERSION >= 201) {

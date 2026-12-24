@@ -2777,7 +2777,74 @@ void func_0000F50C(SceThread *th, s32 arg1, s32 arg2) {
     func_0000F378((SceSysmemUidCB *)((u8 *)th - (g_threadmanInfo.uidThreadType->size * 4)));
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F570);
+/* thread dispatcher: checks the stacks of the thread being left, picks the next one, charges the
+   run time and returns the register context to load */
+SceThreadContext *func_0000F570(SceThreadContext *ctx) {
+    SceThread *thread;
+    u32 sp;
+
+    if (g_threadmanInfo.dispatchDisabled != 0) {
+        return ctx;
+    }
+    thread = g_threadmanInfo.currentThread;
+    if (thread->profiler != NULL) {
+        *thread->profiler = *(SceProfRegs *)0xBC400000;
+    }
+    if (thread->status != THREAD_KILLED) {
+        sp = thread->context->gpr[29 - 1];
+        if (*(SceUID *)thread->stack != thread->uid) {
+            func_0000F50C(thread, 0, sp);
+        }
+        if ((s32)thread->attr < 0) {
+            if (*(SceUID *)thread->kStack != thread->uid) {
+                func_0000F50C(thread, 1, sp);
+            }
+            if (thread->context->status & 0x18) {
+                if (sp < (u32)thread->stack) {
+                    func_0000F50C(thread, 0, sp);
+                }
+            } else if (sp < (u32)thread->kStack) {
+                func_0000F50C(thread, 1, sp);
+            }
+        } else if (sp < (u32)thread->stack) {
+            func_0000F50C(thread, 0, sp);
+        }
+    }
+    if (g_threadmanInfo.nextThread == NULL) {
+        func_0000F234();
+    }
+    if (thread != g_threadmanInfo.nextThread) {
+        u64 now = func_0000B634();
+        u64 clocks = sysClockToU64(&thread->runClocks);
+
+        clocks += now - sysClockToU64(&g_threadmanInfo.lastSwitchTime);
+        u64ToSysClock(&g_threadmanInfo.lastSwitchTime, now);
+        u64ToSysClock(&thread->runClocks, clocks);
+        g_threadmanInfo.threadSwitchCount++;
+        (*thread->preemptCount)++;
+    } else {
+        g_threadmanInfo.unk640++;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(1, NULL, 4, thread->uid, thread->currentPriority, g_threadmanInfo.nextThread->uid, g_threadmanInfo.nextThread->currentPriority);
+    }
+    thread = g_threadmanInfo.nextThread;
+    g_threadmanInfo.currentThread = thread;
+    if (thread->profiler != NULL) {
+        *(SceProfRegs *)0xBC400000 = *thread->profiler;
+        __asm__ __volatile__("sync");
+        setProfilerRegs((SceProfRegs *)0xBC400000);
+    } else {
+        setProfilerRegs(NULL);
+    }
+    if (thread->context->status & 0x40000000) {
+        func_0000F880(thread);
+    }
+    setThreadContextPtr(thread->context);
+    setKStackTop(thread->kStackTop);
+    setSyscallFramePtr(&thread->unk100);
+    return thread->context;
+}
 
 void func_00000C98(void);
 void func_00000A74(void *ctx);
@@ -4178,7 +4245,7 @@ s32 sceKernelCheckThreadStack(void)
 }
 
 void func_000126C4(SceThread *thread, SceKernelSysClock *out) {
-    u64 clocks = ((u64)thread->runClocksHi << 32) + thread->runClocksLow;
+    u64 clocks = sysClockToU64(&thread->runClocks);
 
     if (g_threadmanInfo.currentThread == thread) {
         clocks += func_0000B634() - sysClockToU64(&g_threadmanInfo.lastSwitchTime);
@@ -4545,8 +4612,8 @@ void func_000153A8(SceKernelSystemStatus *status, s32 intr) {
     } else {
         status->status = 0;
     }
-    status->idleClocksLow = g_threadmanInfo.idleThread->runClocksLow;
-    status->idleClocksHi = g_threadmanInfo.idleThread->runClocksHi;
+    status->idleClocksLow = g_threadmanInfo.idleThread->runClocks.low;
+    status->idleClocksHi = g_threadmanInfo.idleThread->runClocks.hi;
     status->threadSwitchCount = g_threadmanInfo.threadSwitchCount;
     status->vfpuSwitchCount = g_threadmanInfo.vfpuSwitchCount;
     status->comesOutOfIdleCount = g_threadmanInfo.idleThread->intrPreemptCount;
