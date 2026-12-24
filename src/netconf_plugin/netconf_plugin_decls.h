@@ -1229,7 +1229,7 @@ extern paf::PhWidget *D_000130B8;
 extern NetconfJob D_000130BC;
 #endif
 extern M2C_UNK D_000130C8;
-extern s32 D_000130D0;
+extern volatile s32 D_000130D0;
 extern s32 D_000130D4;
 #ifdef __cplusplus
 extern NetconfJob D_000130D8;
@@ -1240,7 +1240,7 @@ extern volatile s32 D_000130E4;
 #else
 extern s32 D_000130E4;
 #endif
-extern s32 D_000130E8;
+extern volatile s32 D_000130E8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
 extern s32 D_00013104;
@@ -1270,7 +1270,7 @@ extern volatile s32 D_000131A4;
 extern s32 D_000131A4;
 #endif
 extern s32 D_000131A8[2];
-extern s32 D_000131B4;
+extern volatile s32 D_000131B4;
 #ifdef __cplusplus
 extern paf::View *D_000131C0;
 #endif

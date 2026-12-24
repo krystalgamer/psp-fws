@@ -1068,7 +1068,6 @@ INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInitFringe);
 #if FW_VERSION == 100
 s32 sceMSAudioDecryptFringe(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5) {
     extern u32 D_00003050[2];
-    extern s32 D_00003090;
     u8 mediaId[16];
     u32 tmp[2];
     s32 ret;
@@ -1115,7 +1114,7 @@ free_key:
         }
     }
 unlock_sema:
-    func_00000424(&D_00003090);
+    func_00000424(&D_00003080.slots[0].unk0);
     if (ret >= 0)
         ret = len;
     return ret;
@@ -1193,7 +1192,7 @@ cleanup:
         }
     }
     if (locked > 0) {
-        func_00000424(&D_00003090);
+        func_00000424(&D_00003080.slots[0].unk0);
     }
     if (ret >= 0) {
         ret = len;
