@@ -639,11 +639,9 @@ int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *
     return 0;
 }
 
-int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
-    PSJSValueImpl *v = impl;
-
-    if (v != 0 && v->type == 9) {
-        v->obj->SetAttr(name, val);
+void PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
+    if (impl != 0 && impl->type == 9) {
+        impl->obj->SetAttr(name, val);
     }
 }
 

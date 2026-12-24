@@ -4247,11 +4247,7 @@ public:
     static void *operator new[](unsigned int);
     static void operator delete[](void *);
     ~PSJSValue();
-#if FW_VERSION == 100
-    int SetAttr(psjsname const&, PSJSValue const&);
-#else
     void SetAttr(psjsname const&, PSJSValue const&);
-#endif
 #if FW_VERSION == 100
     bool ToBool() const;
     int ToInt32() const;
