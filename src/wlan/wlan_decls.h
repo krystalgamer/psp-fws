@@ -646,10 +646,17 @@ typedef char chk_SceWlanMac[((u32)&((SceWlanMac *)0)->unk15C == 0x1A0) ? 1 : -1]
 #endif
 
 struct Unk_D_000191B0 {
-    u8 pad0[0x184];
+    u8 pad0[0x180];
+    SceWlanMac250 *mac282;
     s32 unk184;
-    u8 pad188[0x48];
+    s32 unk188;
+    u8 pad18C[0x3C];
+    s32 gpCallback1C8;
+    s32 gpCallback1CC;
     s32 unk1D0;
+    u8 pad1D4[0xEC];
+    s32 gpCallback2C0;
+    s32 gpCallback2C4;
 };
 
 struct Unk_Unk_func_0000F370_0_B8 {
@@ -659,7 +666,8 @@ struct Unk_Unk_func_0000F370_0_B8 {
 
 struct Unk_func_00003114_0 {
     s32 unk0;
-    u8 pad4[0x170];
+    u8 pad4[0x16C];
+    SceUID lock170;
     u32 unk174;
     u8 pad178[0xC];
     struct Unk_func_00017A3C_temp_s2 *unk184;
@@ -728,7 +736,8 @@ struct Unk_func_00003374_var_v1 {
 };
 
 struct Unk_func_000033E4_0 {
-    u8 pad0[0x15C];
+    u8 pad0[0x158];
+    SceWlanRingEnt *ringHead282;
     struct Unk_func_000033E4_temp_v1 *unk15C;
 };
 
