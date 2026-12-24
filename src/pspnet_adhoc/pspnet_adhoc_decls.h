@@ -157,7 +157,7 @@ typedef struct SceNetAdhocWaiter {
 #endif
     u32 unk54;
 #if FW_VERSION < 260
-    struct SceNetAdhocDesc *descs;      /* 0x58 descriptors this thread waits in (linked by desc->tnext) */
+    void *descs;      /* 0x58 descriptors this thread waits in (linked by desc->tnext) */
     u32 unk5C;
 #else
     u32 unk58;
