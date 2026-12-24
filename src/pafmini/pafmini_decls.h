@@ -4814,7 +4814,7 @@ public:
 namespace paf {
 class Thread {
 public:
-    u8 pad0[4];
+    virtual ~Thread();
     s32 unk4;
     void Join();
 };
@@ -6213,7 +6213,6 @@ void _ZN10psjsvector13element_shiftE(void);
 #endif
 #if FW_VERSION == 100
 #endif
-s32 _ZN3paf6ThreadD2Ev(s32);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
