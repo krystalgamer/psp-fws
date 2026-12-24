@@ -2,58 +2,153 @@
 #include "common.h"
 #include "rebooti_decls.h"
 
+s32 func_0000FFDC(u8 *status) {
+    u32 val;
+    s32 ret;
+
+    NAND_INTR &= ~1;
+    NAND_CMD = 0xFF;
+    nandWait();
+    NAND_CMD = 0x70;
+    ret = 0;
+    val = NAND_DATA;
+    if (status != NULL) {
+        *status = val;
+    }
+    if (val & 1) {
+        ret = 0x80230001;
+    }
+    NAND_RESET = 1;
+    return ret;
+}
+
 s32 sceNandReadId(u8 *buf, s32 len) {
     s32 i;
     u8 v;
 
-    *(volatile u32 *)0xBD101008 = 0x90;
-    *(volatile u32 *)0xBD10100C = 0;
+    NAND_CMD = 0x90;
+    NAND_ADDR = 0;
     for (i = 0; i < len; i++) {
-        v = *(volatile u32 *)0xBD101300;
+        v = NAND_DATA;
         if (buf != NULL) {
             buf[i] = v;
         }
     }
-    *(volatile u32 *)0xBD101014 = 1;
+    NAND_RESET = 1;
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_nandid", func_000100C4);
+static inline void nandStartRead(s32 mode, u32 ppn) {
+    D_000166B0.state = 3;
+    if (mode & 0x10) {
+        NAND_CTRL &= ~0x10000;
+    } else {
+        NAND_CTRL |= 0x10000;
+    }
+    NAND_DMA_ADDR = ppn << 10;
+    NAND_INTR &= ~0x103;
+    NAND_DMA_CTRL = 0x301;
+}
 
-INCLUDE_ASM("nonmatchings/rebooti_nandid", func_000102AC);
+s32 func_000100C4(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
+    s32 ret;
+
+    if (len > 32) {
+        return 0x80000104;
+    }
+    if ((ppn & 0x1F) + len > 32) {
+        return 0x80230008;
+    }
+    if (((u32)user | (u32)spare) & 3) {
+        return 0x80000103;
+    }
+    D_000166B0.count = len;
+    D_000166B0.error = 0;
+    D_000166B0.ppn = ppn;
+    D_000166B0.user = user;
+    D_000166B0.spare = spare;
+    D_000166B0.mode = mode;
+    if (nandWakeup()) {
+        nandStartRead(mode, ppn);
+    } else {
+        D_000166B0.state = 1;
+    }
+    __asm__ volatile("sync");
+    while (D_000166B0.state != -1) {
+        u32 intr = NAND_INTR;
+        if ((intr >> 8) & intr & 3) {
+            func_00010AD4(0, 0, 0);
+        }
+    }
+    ret = D_000166B0.error;
+    if (ret & 1) {
+        return 0x80230003;
+    }
+    if (ret & 2) {
+        return 0x80230009;
+    }
+    return 0;
+}
+
+s32 func_000102AC(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
+    s32 ret;
+
+    if (len > 32) {
+        return 0x80000104;
+    }
+    if ((ppn & 0x1F) + len > 32) {
+        return 0x80230008;
+    }
+    if ((u32)spare & 3) {
+        return 0x80000103;
+    }
+    if (user == NULL && !(mode & 0x10)) {
+        return 0x80000107;
+    }
+    if (spare == NULL && !(mode & 0x20)) {
+        return 0x80000107;
+    }
+    nandWait();
+    D_000166B0.count = len;
+    D_000166B0.error = 0;
+    D_000166B0.ppn = ppn;
+    D_000166B0.user = user;
+    D_000166B0.spare = spare;
+    D_000166B0.mode = mode;
+    if (nandWakeup()) {
+        D_000166B0.state = 4;
+        func_000108E8(mode, ppn, user, spare);
+    } else {
+        D_000166B0.state = 2;
+    }
+    __asm__ volatile("sync");
+    while (D_000166B0.state != -1) {
+        u32 intr = NAND_INTR;
+        if ((intr >> 8) & intr & 3) {
+            func_00010AD4(0, 0, 0);
+        }
+    }
+    ret = D_000166B0.error;
+    if (ret) {
+        return 0x80230005;
+    }
+    return 0;
+}
 
 s32 func_00010488(u32 ppn) {
     u32 status;
     s32 ret;
 
-wait1:
-    {
-        s32 d = 999;
-        if (!(*(volatile u32 *)0xBD101004 & 1)) {
-        d1:
-            if (__builtin_expect(--d >= 0, 1))
-                goto d1;
-            goto wait1;
-        }
-    }
-    *(volatile u32 *)0xBD101008 = 0x60;
-    *(volatile u32 *)0xBD10100C = ppn << 10;
-    *(volatile u32 *)0xBD101038 &= ~1;
-    *(volatile u32 *)0xBD101008 = 0xD0;
-wait2:
-    {
-        s32 d = 999;
-        if (!(*(volatile u32 *)0xBD101004 & 1)) {
-        d2:
-            if (__builtin_expect(--d >= 0, 1))
-                goto d2;
-            goto wait2;
-        }
-    }
-    *(volatile u32 *)0xBD101008 = 0x70;
+    nandWait();
+    NAND_CMD = 0x60;
+    NAND_ADDR = ppn << 10;
+    NAND_INTR &= ~1;
+    NAND_CMD = 0xD0;
+    nandWait();
+    NAND_CMD = 0x70;
     ret = 0;
-    status = *(volatile u32 *)0xBD101300;
-    *(volatile u32 *)0xBD101014 = 1;
+    status = NAND_DATA;
+    NAND_RESET = 1;
     status &= 0xFF;
     if ((s8)status >= 0) {
         ret = 0x80230007;
@@ -80,44 +175,35 @@ s32 func_0001056C(u32 ppn, u8 *p, s32 len){
     cmd = 0x50;
     for (; i < len; i++, ppn++) {
         s32 j;
-    wait_rdy:
-        {
-            s32 d = 999;
-            if (!(*(volatile u32 *)0xBD101004 & 1)) {
-            d1:
-                if (--d >= 0)
-                    goto d1;
-                goto wait_rdy;
-            }
-        }
-        *(volatile u32 *)0xBD101008 = cmd;
-        *(volatile u32 *)0xBD10100C = ppn << 10;
+        nandWait();
+        NAND_CMD = cmd;
+        NAND_ADDR = ppn << 10;
         for (j = 3; j >= 0; j--, p += 4) {
-            u32 w = *(volatile u32 *)0xBD101300;
+            u32 w = NAND_DATA;
             p[0] = w;
             p[1] = w >> 8;
             p[2] = w >> 16;
             p[3] = w >> 24;
         }
     }
-    *(volatile u32 *)0xBD101014 = 1;
+    NAND_RESET = 1;
     return 0;
 }
 
 s32 func_0001064C(void)
 {
-    D_000166B0[1] = 0;
-    D_000166B0[2] = 0;
-    D_000166B0[3] = 0;
-    D_000166B0[4] = 0;
-    D_000166B0[5] = 0;
-    D_000166B0[6] = 0;
-    D_000166B0[0] = 0;
+    D_000166B0.error = 0;
+    D_000166B0.count = 0;
+    D_000166B0.ppn = 0;
+    D_000166B0.user = NULL;
+    D_000166B0.spare = NULL;
+    D_000166B0.mode = 0;
+    D_000166B0.state = 0;
     func_00012208();
     func_0001233C();
-    *(volatile u32 *)0xBD101038 = 0x303;
-    *(volatile u32 *)0xBD101004 &= ~0x80;
-    if (*(volatile u32 *)0xBD101004 & 1) {
+    NAND_INTR = 0x303;
+    NAND_STATUS &= ~0x80;
+    if (NAND_STATUS & 1) {
         func_0000FFDC(0);
         func_00010F6C();
     }
@@ -135,36 +221,36 @@ s32 func_000106F0(void) {
 s32 func_000106F8(void) {
     func_00012208();
     func_0001233C();
-    *(volatile u32 *)0xBD101038 = 0x303;
-    *(volatile u32 *)0xBD101004 |= 0x80;
+    NAND_INTR = 0x303;
+    NAND_STATUS |= 0x80;
     return 0;
 }
 
 s32 sceNandSetWriteProtect(s32 protect) {
-    u32 v = *(volatile u32 *)0xBD101004;
+    u32 v = NAND_STATUS;
     s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
     if (protect) {
         v &= ~0x80;
     } else {
         v |= 0x80;
     }
-    *(volatile u32 *)0xBD101004 = v;
+    NAND_STATUS = v;
     return old;
 }
 
 s32 sceNandReadStatus(void) {
     u32 v;
-    *(volatile u32 *)0xBD101008 = 0x70;
-    v = *(volatile u32 *)0xBD101300;
-    *(volatile u32 *)0xBD101014 = 1;
+    NAND_CMD = 0x70;
+    v = NAND_DATA;
+    NAND_RESET = 1;
     return v & 0xFF;
 }
 
 s32 func_000107AC(s32 a0) {
     if (a0) {
-        *(volatile u32 *)0xBD101004 |= 0x80;
+        NAND_STATUS |= 0x80;
     } else {
-        *(volatile u32 *)0xBD101004 &= ~0x80;
+        NAND_STATUS &= ~0x80;
     }
     return 0;
 }
@@ -207,14 +293,6 @@ s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
     return func_000102AC(ppn, user, spare, len, 0x31);
 }
 
-#define NAND_INTR      (*(volatile u32 *)0xBD101038)
-#define NAND_DMA_STAT  (*(volatile u32 *)0xBD101028)
-#define NAND_DMA_ECC   (*(volatile u32 *)0xBFF00800)
-#define NAND_DMA_SPARE ((volatile u32 *)0xBFF00900) /* 3 words */
-#define NAND_CACHE_PAGE(op, p) __asm__ volatile( \
-    "cache " #op ", 0x0(%0)\n\tcache " #op ", 0x40(%0)\n\tcache " #op ", 0x80(%0)\n\tcache " #op ", 0xC0(%0)\n\t" \
-    "cache " #op ", 0x100(%0)\n\tcache " #op ", 0x140(%0)\n\tcache " #op ", 0x180(%0)\n\tcache " #op ", 0x1C0(%0)" :: "r"(p))
-
 s32 func_000108E8(s32 mode, u32 ppn, void *user, u8 *spare) {
     u32 *dst = (u32 *)0x9FF00000;
     u32 *src = user;
@@ -241,9 +319,9 @@ s32 func_000108E8(s32 mode, u32 ppn, void *user, u8 *spare) {
         } else {
             NAND_DMA_ECC = -1;
         }
-        *(volatile u32 *)0xBD101000 &= ~0x20000;
+        NAND_CTRL &= ~0x20000;
     } else {
-        *(volatile u32 *)0xBD101000 |= 0x20000;
+        NAND_CTRL |= 0x20000;
     }
     if (spare != NULL) {
         if (mode & 1) {
@@ -267,13 +345,91 @@ s32 func_000108E8(s32 mode, u32 ppn, void *user, u8 *spare) {
         NAND_DMA_SPARE[1] = -1;
         NAND_DMA_SPARE[2] = -1;
     }
-    *(volatile u32 *)0xBD101020 = ppn << 10;
+    NAND_DMA_ADDR = ppn << 10;
     NAND_INTR &= ~0x103;
-    *(volatile u32 *)0xBD101024 = 0x303;
+    NAND_DMA_CTRL = 0x303;
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_nandid", func_00010AD4);
+/* try to get the NAND ready for the next page; otherwise wait in the given state */
+static inline s32 nandPrepare(s32 state) {
+    if (nandWakeup()) {
+        return 1;
+    }
+    D_000166B0.state = state;
+    return 0;
+}
+
+static inline void nandStartWrite(void) {
+    D_000166B0.state = 4;
+    func_000108E8(D_000166B0.mode, D_000166B0.ppn, D_000166B0.user, D_000166B0.spare);
+}
+
+/* advance to the next page; returns 0 when the transfer is complete */
+static inline s32 nandNextPage(void) {
+    u8 *user;
+
+    D_000166B0.ppn++;
+    user = D_000166B0.user;
+    if (user != NULL) {
+        D_000166B0.user = user + 0x200;
+    }
+    if (D_000166B0.spare != NULL) {
+        if (D_000166B0.mode & 1) {
+            D_000166B0.spare = (u8 *)D_000166B0.spare + sizeof(SceNandSpare);
+        } else {
+            D_000166B0.spare = (u8 *)D_000166B0.spare + sizeof(SceNandSpareExtra);
+        }
+    }
+    if (--D_000166B0.count <= 0) {
+        return 0;
+    }
+    return 1;
+}
+
+s32 func_00010AD4(s32 a, s32 b, s32 c) {
+    u32 intr;
+    s32 ret;
+
+    intr = NAND_INTR;
+    NAND_INTR = (intr & ~3) | ((intr & (intr >> 8)) & 3) | 0x300;
+    __asm__ volatile("sync");
+    switch (D_000166B0.state) {
+    case 0:
+    case 1:
+    case 2:
+        if (D_000166B0.state == 1) {
+            nandStartRead(D_000166B0.mode, D_000166B0.ppn);
+        } else if (D_000166B0.state == 2) {
+            nandStartWrite();
+        }
+        break;
+    case 3:
+        ret = func_00010E20(D_000166B0.mode, D_000166B0.user, D_000166B0.spare);
+        D_000166B0.error |= ret;
+        if (nandNextPage() && nandPrepare(1)) {
+            nandStartRead(D_000166B0.mode, D_000166B0.ppn);
+        }
+        break;
+    case 4:
+        if (NAND_DMA_STAT != 0) {
+            ret = 1;
+        } else {
+            ret = 0;
+        }
+        D_000166B0.error |= ret;
+        if (nandNextPage() && nandPrepare(2)) {
+            nandStartWrite();
+        }
+        break;
+    default:
+        break;
+    }
+    if (D_000166B0.count == 0) {
+        D_000166B0.state = -1;
+    }
+    return 0;
+}
 
 s32 func_00010E20(s32 mode, void *user, void *spare) {
     s32 ret = 0;

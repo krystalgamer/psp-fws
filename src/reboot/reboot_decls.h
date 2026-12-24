@@ -4,6 +4,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#include "nand_poll.h"
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
 typedef struct RebootFatNode {
@@ -536,7 +537,7 @@ extern LFlashFreeBlock *D_000184B8;
 extern s32 D_000184BC;
 extern u32 D_000184C0;
 extern s32 D_000184C8[10]; /* SceIoIob head: lflash file */
-extern u32 D_00018580[7];
+extern SceNandXfer D_00018580;
 extern u8 D_000185A4[0x200];
 extern SceNandSpareExtra D_000187A4;
 extern u8 D_000187B0[0x200];

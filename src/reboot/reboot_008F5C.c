@@ -3421,15 +3421,15 @@ s32 sceNandReadId(u8 *buf, s32 len) {
     s32 i;
     u8 v;
 
-    *(volatile u32 *)0xBD101008 = 0x90;
-    *(volatile u32 *)0xBD10100C = 0;
+    NAND_CMD = 0x90;
+    NAND_ADDR = 0;
     for (i = 0; i < len; i++) {
-        v = *(volatile u32 *)0xBD101300;
+        v = NAND_DATA;
         if (buf != NULL) {
             buf[i] = v;
         }
     }
-    *(volatile u32 *)0xBD101014 = 1;
+    NAND_RESET = 1;
     return 0;
 }
 
@@ -3455,9 +3455,9 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandResume);
 
 s32 sceNandReadStatus(void) {
     u32 v;
-    *(volatile u32 *)0xBD101008 = 0x70;
-    v = *(volatile u32 *)0xBD101300;
-    *(volatile u32 *)0xBD101014 = 1;
+    NAND_CMD = 0x70;
+    v = NAND_DATA;
+    NAND_RESET = 1;
     return v & 0xFF;
 }
 
@@ -3514,13 +3514,6 @@ s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011B9C);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011D88);
-
-#define NAND_DMA_STAT  (*(volatile u32 *)0xBD101028)
-#define NAND_DMA_ECC   (*(volatile u32 *)0xBFF00800)
-#define NAND_DMA_SPARE ((volatile u32 *)0xBFF00900) /* 3 words */
-#define NAND_CACHE_PAGE(op, p) __asm__ volatile( \
-    "cache " #op ", 0x0(%0)\n\tcache " #op ", 0x40(%0)\n\tcache " #op ", 0x80(%0)\n\tcache " #op ", 0xC0(%0)\n\t" \
-    "cache " #op ", 0x100(%0)\n\tcache " #op ", 0x140(%0)\n\tcache " #op ", 0x180(%0)\n\tcache " #op ", 0x1C0(%0)" :: "r"(p))
 
 s32 func_000120D4(s32 mode, void *user, void *spare) {
     s32 ret = 0;
