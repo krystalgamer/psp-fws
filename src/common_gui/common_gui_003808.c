@@ -37,3 +37,29 @@ void func_00003894(CgObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     obj->unk8 = 0;
 }
 #endif
+
+#if FW_VERSION == 100
+void func_000038B0(CgPageSwitch *p) {
+    if (p->view == 0) {
+        return;
+    }
+    if (p->activate != 0) {
+        p->view->PageActivate(p->activate);
+    }
+    if (p->close != 0) {
+        p->view->PageClose(p->close);
+    }
+}
+
+void func_000009F0(CgPageSwitch *p) {
+    if (p->view == 0) {
+        return;
+    }
+    if (p->activate != 0) {
+        p->view->PageActivate(p->activate);
+    }
+    if (p->close != 0) {
+        p->view->PageClose(p->close);
+    }
+}
+#endif
