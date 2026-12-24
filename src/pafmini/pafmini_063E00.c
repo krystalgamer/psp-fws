@@ -437,7 +437,9 @@ extern RcObj *D_000E1F54;
 extern s32 D_000E1F58[];
 extern u8 D_0010EDF0[];
 extern u8 D_0010EE10[];
-s32 func_000681A8(void *, void *, s32, s32, const void *, u32, void *, void *);
+struct RCPtr_681A8;
+struct Font_681A8;
+s32 func_000681A8(void *, RCPtr_681A8 *, s32, s32, const u16 *, u32, Font_681A8 *, void *);
 }
 
 struct Surf_64A90 {
@@ -551,13 +553,13 @@ extern "C" s32 func_00064A90(void **a0, Line_64A90 *line, Out_64A90 *out, s32 xO
             }
             sceKernelSignalSema(txt->sema18C, 1);
             if (copy != 0) {
-                curX = func_000681A8(*a0, &tmp, curX, curY, copy, len, st, st->f28);
+                curX = func_000681A8(*a0, (RCPtr_681A8 *)&tmp, curX, curY, copy, len, (Font_681A8 *)st, st->f28);
                 if (st->flagsD0 != 0) {
                     Ch2_64A90 ch;
                     ch.v[0] = ((u16 (*)(u16))func_00064054)(copy[len - 1]);
                     if (ch.v[0] != copy[len - 1]) {
                         ch.v[1] = 0;
-                        curX = func_000681A8(*a0, &tmp, curX, curY, ch.v, 2, st, 0);
+                        curX = func_000681A8(*a0, (RCPtr_681A8 *)&tmp, curX, curY, ch.v, 2, (Font_681A8 *)st, 0);
                     }
                 }
                 sce_paf_private_free(copy);
@@ -565,11 +567,11 @@ extern "C" s32 func_00064A90(void **a0, Line_64A90 *line, Out_64A90 *out, s32 xO
         }
         if ((st->flagsD0 & 2) && endIdx == txt->textLen38) {
             Ch2_64A90 ch = D_00104B18;
-            curX = func_000681A8(*a0, &tmp, curX, curY, ch.v, 2, st, 0);
+            curX = func_000681A8(*a0, (RCPtr_681A8 *)&tmp, curX, curY, ch.v, 2, (Font_681A8 *)st, 0);
         }
         if (st->f3C != 0) goto skip_ellip;
         if (st->f3D != 0 && line->f40 != line->f20 && st->f40 == 1) {
-            func_000681A8(*a0, &tmp, curX, curY, (const void *)D_000E1F58[0], (u32)D_000E1F58[1], st, 0);
+            func_000681A8(*a0, (RCPtr_681A8 *)&tmp, curX, curY, (const u16 *)D_000E1F58[0], (u32)D_000E1F58[1], (Font_681A8 *)st, 0);
         }
         skip_ellip:
         ((s32 (*)(void *, void *))func_0000AC60)(out, new Surf_64A90((*(void **)D_0010FA6C), tmp.p->w18, tmp.p->h1C, 4, 2, false, 1));
@@ -2546,18 +2548,9 @@ extern "C" {
 s32 func_000413B4(void *, void *, u16, void *);
 void func_00041604(void *, void *, u16, void *);
 }
-struct Surf_681A8 {
-    u8 pad0[0x18];
-    s32 w;
-    s32 h;
-    u8 pad20[0x24];
-    s32 stride;
-    void *Lock() { return (void *)((paf::Surface *)this)->Lock(); }
-    void Unlock() { ((paf::Surface *)this)->Unlock(); }
-};
 struct RCPtr_681A8 {
-    Surf_681A8 *p;
-    Surf_681A8 *operator->() { return p; }
+    paf::Surface *p;
+    paf::Surface *operator->() { return p; }
 };
 struct Font_681A8 {
     u8 pad0[0x18];
@@ -2582,23 +2575,21 @@ struct DrawCtx_681A8 {
     u16 pad52;
     void *buf;
 };
-extern "C" s32 func_000681A8(void *a0, void *surfPtr_, s32 x, s32 y, const void *str_, u32 len, void *font_, void *kernCtx) {
-    RCPtr_681A8 &surfPtr = *(RCPtr_681A8 *)surfPtr_;
-    const u16 *str = (const u16 *)str_;
+extern "C" s32 func_000681A8(void *a0, RCPtr_681A8 *surfPtr_, s32 x, s32 y, const u16 *str, u32 len, Font_681A8 *font, void *kernCtx) {
+    RCPtr_681A8 &surfPtr = *surfPtr_;
     Glyph_681A8 g;
     DrawCtx_681A8 dc;
-    void *buf = surfPtr->Lock();
+    void *buf = (void *)surfPtr->Lock();
     if (buf != 0) {
         dc.buf = buf;
-        Surf_681A8 *s = surfPtr.p;
-        s32 sw = s->w;
-        s32 sh = s->h;
-        s32 ss = s->stride;
+        paf::Surface *s = surfPtr.p;
+        s32 sw = s->width;
+        s32 sh = s->height;
+        s32 ss = *(s32 *)((u8 *)s + 0x44);
         dc.f00 = 0;
         dc.w = sw;
         dc.h = sh;
         dc.stride = ss;
-        Font_681A8 *font = (Font_681A8 *)font_;
         s32 asc = font->ascender;
         if (len != 0) {
             s32 cy = y + asc;

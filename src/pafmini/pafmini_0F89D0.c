@@ -70,7 +70,7 @@ static void func_000F966C(char *buf);
 static int func_000F9824(short *dst, unsigned char *src, int *h1, int *h2);
 static void func_000F9968(int ch, void *dst);
 static void func_000F9C04(int ch, void *dst);
-static void func_000FA11C(int ch, void *buf, void *src);
+static void func_000FA11C(int ch, short *out, short *src);
 
 static inline int _waveStop(unsigned int ch)
 {
@@ -584,7 +584,7 @@ static void func_000F966C(char *buf)
 				}
 			}
 		}
-		func_000FA11C(ch, buf, D_001347F4);
+		func_000FA11C(ch, (short *)buf, (short *)D_001347F4);
 	}
 }
 
@@ -796,10 +796,8 @@ static void func_000F9C04(int ch, void *dst)
 	}
 }
 
-static void func_000FA11C(int ch, void *out_, void *src_)
+static void func_000FA11C(int ch, short *out, short *src)
 {
-	short *out = (short *)out_;
-	short *src = (short *)src_;
 	int i;
 	int l, r, x;
 

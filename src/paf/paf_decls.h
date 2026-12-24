@@ -10002,7 +10002,7 @@ s32 func_000B9280(void);
 s32 func_000B94C8(s32, s32);
 s32 func_000B97C0(s32);
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1);
-s32 func_000B9864(s32, s32);
+s32 func_000B9864(struct Vec_B9864 *, s32);
 struct Cnt_BA36C {
     u8 pad0[0x34];
     u16 n;
