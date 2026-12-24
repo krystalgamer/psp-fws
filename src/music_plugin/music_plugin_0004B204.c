@@ -19,8 +19,8 @@ s32 func_0004B074(u32 arg0) {
     return (arg0 >> 6) & 1;
 }
 
-u32 func_0004B080(s8 arg0) {
-    return (u32) arg0 >> 0x1F;
+u32 func_0004B080(u32 arg0) {
+    return (u32) (s8) arg0 >> 0x1F;
 }
 
 s32 func_0004B08C(u32 arg0) {
