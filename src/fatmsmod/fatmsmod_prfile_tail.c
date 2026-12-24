@@ -1203,7 +1203,45 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00012788);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00012964);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00013240);
+s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) {
+    char buf[0x100];
+    PfDirCursor *cur;
+    s8 savedIndex;
+    s32 saved38;
+    s32 ret;
+
+    if ((D_00027C98 & 3) == 0) {
+        cur = &D_00027934;
+        func_000072F0(cur);
+        savedIndex = cur->index;
+        saved38 = cur->unk38;
+        for (;;) {
+            buf[0] = 0;
+            if (func_00006414(cur, buf, 3, 0) == -1) {
+                break;
+            }
+            if (func_00007968(cur, name, 11) == 0) {
+                break;
+            }
+            if (func_0000A99C(cur) == -1) {
+                return -1;
+            }
+        }
+        if (D_00019E04 != 0) {
+            return -1;
+        }
+        func_00007718(&cur->de.attr, &src->attr, 0x15);
+        cur->index = savedIndex;
+        cur->unk38 = saved38;
+    }
+    D_00027934.unk34 = a0;
+    ret = func_000078D8(&D_00027934, nEntries);
+    if (ret == -1) {
+        return ret;
+    }
+    ret = 0;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_0001337C);
 
