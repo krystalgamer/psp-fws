@@ -1091,15 +1091,15 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
 
             func_00005E30(&execInfo, 0, 0xC0);
             execInfo.apiType = 0;
-            execInfo.topAddr = NULL;
+            execInfo.topAddr = 0;
             execInfo.modeAttribute = 0;
             sceKernelCheckExecFile(fileBuf, &execInfo);
             if (execInfo.execAttribute & 1) {
                 gzipMemId = sceKernelAllocPartitionMemory(1, "SceLoadcoreGzipBuffer", 1, execInfo.decSize, 0);
-                execInfo.topAddr = sceKernelGetBlockHeadAddr(gzipMemId);
+                execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(gzipMemId);
                 sceKernelCheckExecFile(fileBuf, &execInfo);
                 fileBuf = execInfo.fileBase;
-                execInfo.topAddr = NULL;
+                execInfo.topAddr = 0;
                 status = sceKernelProbeExecutableObject(fileBuf, &execInfo);
             } else {
                 status = sceKernelProbeExecutableObject(fileBuf, &execInfo);
@@ -1110,16 +1110,16 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
                 switch (execInfo.elfType) {
                 case 1:
                 case 2:
-                    if (execInfo.topAddr != NULL) {
+                    if (execInfo.topAddr != 0) {
                         Kprintf("loadcore.c:%s:execFileInfo.topaddr 0x%08x\n", "SysBoot", execInfo.topAddr);
                         Kprintf("loadcore.c:%s:something wrong\n", "SysBoot");
                     }
                     if (execInfo.modInfoAttribute & 0x1000) {
                         modMemId = sceKernelAllocPartitionMemory(1, "SceLoadcorePRXKernel", 0, execInfo.modCodeSize, 0);
-                        execInfo.topAddr = sceKernelGetBlockHeadAddr(modMemId);
+                        execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(modMemId);
                     } else {
                         modMemId = sceKernelAllocPartitionMemory(2, "SceLoadcorePRXUser", 0, execInfo.modCodeSize, 0);
-                        execInfo.topAddr = sceKernelGetBlockHeadAddr(modMemId);
+                        execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(modMemId);
                     }
                     break;
                 case -1:
@@ -1598,9 +1598,9 @@ s32 func_00002B48(u8 *file, SceLoadCoreExecFileInfo *execInfo, u32 *buf) {
 
     if (ret < 0) {
         Kprintf("loadelf.c:%s:failed res=0x%08x\n", "PspUncompress", ret);
-    } else if ((execInfo->execAttribute & 1) && execInfo->topAddr != NULL) {
+    } else if ((execInfo->execAttribute & 1) && execInfo->topAddr != 0) {
         u32 sp0;
-        if (func_00005EA0(execInfo->topAddr, execInfo->decSize, file, &sp0) > 0) {
+        if (func_00005EA0((void *)execInfo->topAddr, execInfo->decSize, file, &sp0) > 0) {
             func_00002B24(execInfo, 0);
         }
     }
@@ -1644,7 +1644,7 @@ s32 func_00003760(u8 *file, SceLoadCoreExecFileInfo *execInfo) {
                 execInfo->modCodeSize = execInfo->modCodeSize + hdr->segSize[i] + hdr->segAlign[i];
             return 0;
         }
-        if ((execInfo->execAttribute & 1) && execInfo->topAddr == NULL) {
+        if ((execInfo->execAttribute & 1) && execInfo->topAddr == 0) {
             execInfo->elfType = 1;
             execInfo->modCodeSize = 0;
             for (i = 0; i < hdr->nSegments; i++)
@@ -1859,7 +1859,7 @@ s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         }
         u32 maxAddr = 0;
 
-        execInfo->topAddr = (void *)-1;
+        execInfo->topAddr = -1;
         execInfo->modCodeSize = 0;
         if ((((union { u16 h; u32 w; } *)&ehdr->e_ident[4])->h) != 0x101 || ehdr->e_machine != 8) {
             Kprintf("loadelf.c:%s:NOT ELF\n", "sceKernelCheckExecFile");
@@ -1888,16 +1888,16 @@ s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
                     execInfo->moduleInfoOffset = phdr->p_paddr & 0x7FFFFFFF;
                 }
             }
-            execInfo->topAddr = (void *)phdr->p_vaddr;
+            execInfo->topAddr = phdr->p_vaddr;
             for (i = 0; i < phnum && phdr->p_type == 1; i++, phdr++) {
-                if (phdr->p_vaddr < (u32)execInfo->topAddr) {
-                    execInfo->topAddr = (void *)phdr->p_vaddr;
+                if (phdr->p_vaddr < execInfo->topAddr) {
+                    execInfo->topAddr = phdr->p_vaddr;
                 }
                 if (maxAddr < phdr->p_vaddr + phdr->p_memsz) {
                     maxAddr = phdr->p_vaddr + phdr->p_memsz;
                 }
             }
-            execInfo->modCodeSize = maxAddr - (u32)execInfo->topAddr;
+            execInfo->modCodeSize = maxAddr - execInfo->topAddr;
         }
     }
 done_elf:
@@ -2018,7 +2018,7 @@ s32 func_00004324(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         nph--;
     }
     {
-        u32 topAddr = (u32)execInfo->topAddr;
+        u32 topAddr = execInfo->topAddr;
         execInfo->segmentAddr[0] = topAddr;
         execInfo->segmentSize[0] = phdr->p_filesz;
         nSeg = 1;
@@ -2109,12 +2109,12 @@ s32 func_00004964(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         phdr++;
         nph--;
     }
-    segVaddr[0] = (u32)execInfo->topAddr;
+    segVaddr[0] = execInfo->topAddr;
     segSrc[0] = (u32)(buf + phdr->p_offset);
     segSize[0] = phdr->p_filesz;
     nSeg = 1;
     while (nSeg < nph && phdr[nSeg].p_type == 1) {
-        segVaddr[nSeg] = phdr[nSeg].p_vaddr + (u32)execInfo->topAddr;
+        segVaddr[nSeg] = phdr[nSeg].p_vaddr + execInfo->topAddr;
         segSrc[nSeg] = (u32)(buf + phdr[nSeg].p_offset);
         segSize[nSeg] = phdr[nSeg].p_filesz;
         nSeg++;
@@ -2134,7 +2134,7 @@ s32 func_00004964(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
             }
         }
     }
-    execInfo->topAddr = (void *)segVaddr[0];
+    execInfo->topAddr = segVaddr[0];
     if (execInfo->entryAddr != 0xFFFFFFFF) {
         execInfo->entryAddr += segVaddr[0];
     }
@@ -2164,9 +2164,9 @@ s32 func_00004964(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     case 2:
         if (phdr[nSeg - 1].p_memsz > phdr[nSeg - 1].p_filesz) {
             bssSize = phdr[nSeg - 1].p_memsz - phdr[nSeg - 1].p_filesz;
-            bssAddr = (void *)((u32)execInfo->topAddr + phdr[nSeg - 1].p_vaddr + phdr[nSeg - 1].p_filesz);
+            bssAddr = (void *)(execInfo->topAddr + phdr[nSeg - 1].p_vaddr + phdr[nSeg - 1].p_filesz);
         }
-        execInfo->moduleInfo = (SceModuleInfo *)((u32)execInfo->topAddr - phdr->p_offset + execInfo->moduleInfoOffset);
+        execInfo->moduleInfo = (SceModuleInfo *)(execInfo->topAddr - phdr->p_offset + execInfo->moduleInfoOffset);
         for (i = 0; i < nSeg; i++) {
             func_000052A4((void *)segSrc[i], (void *)segVaddr[i], segSize[i]);
         }
@@ -2403,7 +2403,61 @@ void func_00005660(SceModule *mod) {
         sceKernelRenameUID(mod->moduleBlockId, name);
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelModuleAssign);
+/* does the module info ask for a kernel module? */
+static inline s32 isKernelModuleInfo(const SceModuleInfo *info) {
+    if (info == NULL) {
+        return 0;
+    }
+    return info->modAttribute & 0x1000;
+}
+
+s32 sceKernelModuleAssign(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    SceModule *dup;
+    s32 i;
+
+    if (mod == NULL) {
+        Kprintf("module.c:%s:invalid arg: 0x%p\n", "sceKernelModuleAssign", mod);
+        return 0x80020001;
+    }
+    mod->next = NULL;
+    modInfo = execInfo->moduleInfo;
+    dup = func_00005478(modInfo->modName);
+    if (dup != NULL) {
+        Kprintf("module.c:%s:Duplicated module [%s]\n", "sceKernelModuleAssign", modInfo->modName);
+        if (dup->attribute & 2) {
+            Kprintf("module.c:%s:Cann't load module [%s]\n", "sceKernelModuleAssign", modInfo->modName);
+            return 0x80020139;
+        }
+    }
+    mod->status = 0;
+    if (!isKernelModuleInfo(modInfo)) {
+        mod->status |= 0x100;
+    }
+    mod->attribute = modInfo->modAttribute | execInfo->modInfoAttribute;
+    mod->version[0] = modInfo->modVersion[0];
+    mod->version[1] = modInfo->modVersion[1];
+    func_00005CB0(mod->modName, modInfo->modName, 27);
+    mod->terminal = '\0';
+    Kprintf("module [%-27s] %d.%d\n", mod->modName, mod->version[1], mod->version[0]);
+    mod->entryAddr = execInfo->entryAddr;
+    mod->textAddr = execInfo->topAddr;
+    mod->entTop = modInfo->entTop;
+    mod->textSize = execInfo->textSize;
+    mod->dataSize = execInfo->dataSize;
+    mod->bssSize = execInfo->bssSize;
+    mod->stubTop = modInfo->stubTop;
+    mod->gpValue = (u32)modInfo->gpValue;
+    mod->entSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    mod->stubSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+    mod->nSegments = execInfo->numSegments;
+    for (i = 0; i < 4; i++) {
+        mod->segmentAddr[i] = execInfo->segmentAddr[i];
+        mod->segmentSize[i] = execInfo->segmentSize[i];
+    }
+    func_00005660(mod);
+    return 0;
+}
 
 SceModule *sceKernelAllocModule(SceLoadCoreExecFileInfo *execInfo) {
     SceModule *mod;
