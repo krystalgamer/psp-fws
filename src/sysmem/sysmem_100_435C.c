@@ -5,6 +5,7 @@
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
+#include "sysmem_link.h"
 #include "sysmem_dbg.h"
 
 /* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
@@ -363,9 +364,67 @@ s32 sceKernelLookupUIDFunction(SceSysmemUidCB *uid, s32 id, SceSysmemUidFunc *fu
     return 0x800200CE;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", InitUidRoot);
+#define MAKE_UID(cb, count) (((u32)(cb) << 5) | (((count) & 0x3F) << 1) | 1)
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", _sceKernelCreateUIDtypeInherit_sub);
+
+void InitUidRoot(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName) {
+    s32 oldIntr = suspendIntr();
+
+    g_uidTypeList.root = root;
+    linkInit(&root->link);
+    linkInit(&metaRoot->link);
+    g_uidTypeList.metaRoot = metaRoot;
+    g_uidTypeList.count = 1;
+
+    g_uidTypeList.root->meta = g_uidTypeList.metaRoot;
+    g_uidTypeList.metaRoot->meta = g_uidTypeList.metaRoot;
+    g_uidTypeList.root->uid = MAKE_UID(g_uidTypeList.root, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    g_uidTypeList.metaRoot->uid = MAKE_UID(g_uidTypeList.metaRoot, g_uidTypeList.count);
+    g_uidTypeList.count++;
+
+    func_00006080((u8 *)rootName, (u8 *)"Root");
+    func_00006080((u8 *)metaRootName, (u8 *)"MetaRoot");
+    g_uidTypeList.root->name = rootName;
+    g_uidTypeList.metaRoot->name = metaRootName;
+    g_uidTypeList.root->childSize = g_uidTypeList.metaRoot->childSize = 6;
+    g_uidTypeList.root->size = g_uidTypeList.metaRoot->size = 0;
+    g_uidTypeList.root->next.next = g_uidTypeList.root;
+    g_uidTypeList.metaRoot->next.numChild = 0;
+    g_uidTypeList.root->PARENT1 = NULL;
+    g_uidTypeList.metaRoot->PARENT1 = g_uidTypeList.root;
+    g_uidTypeList.root->funcTable = D_0000C290;
+    g_uidTypeList.metaRoot->funcTable = D_0000C2E8;
+    resumeIntr(oldIntr);
+}
+
+s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+    parent->meta->next.numChild++;
+    uidType->meta = metaUidType;
+    uidType->uid = MAKE_UID(uidType, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    linkInit(&uidType->link);
+    metaUidType->uid = MAKE_UID(metaUidType, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    linkInit(&metaUidType->link);
+
+    uidType->name = name;
+    metaUidType->meta = g_uidTypeList.metaRoot;
+    uidType->childSize = parent->childSize + ((u32)(size + 3) >> 2);
+    uidType->size = parent->childSize;
+    metaUidType->childSize = 6;
+    metaUidType->size = 0;
+    metaUidType->name = metaName;
+    uidType->next.next = g_uidTypeList.root->next.next;
+    g_uidTypeList.root->next.next = uidType;
+    uidType->PARENT1 = parent;
+    metaUidType->next.numChild = 0;
+    metaUidType->PARENT1 = parent->meta;
+    uidType->funcTable = funcTable;
+    *uidTypeOut = uidType;
+    metaUidType->funcTable = metaFuncTable;
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000EABC);
 
@@ -422,7 +481,7 @@ s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *f
 s32 sceKernelDeleteUIDtype(SceSysmemUidCB *uidType) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    if (uidType->PARENT0 == uidType && uidType->meta->next.numChild == 0) {
+    if (uidType->link.next == &uidType->link && uidType->meta->next.numChild == 0) {
         cur = g_uidTypeList.root;
         while (cur->next.next != uidType) {
             cur = cur->next.next;
@@ -483,7 +542,18 @@ s32 sceKernelGetUIDtype(SceUID id) {
     return uid->meta->uid;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", _sceKernelCreateUID_sub);
+s32 _sceKernelCreateUID_sub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
+    linkAddTail(&type->link, &uid->link);
+    uid->name = name;
+    uid->uid = MAKE_UID(uid, g_uidTypeList.count);
+    uid->attr = attr;
+    g_uidTypeList.count++;
+    uid->childSize = type->childSize;
+    uid->meta = type;
+    uid->size = type->size;
+    sceKernelCallUIDObjFunction(uid, 0xD310D2D9);
+    return 0;
+}
 
 s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, SceSysmemUidCB **outUid) {
     s32 oldIntr = suspendIntr();
@@ -624,13 +694,13 @@ SceSysmemUidCB *search_UidType_By_Name(const char *name) {
 }
 
 SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
-    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *obj = UID_LINK_TO_CB(type->link.next);
     SceSysmemUidCB *cur = type;
     while (obj != cur) {
         if (func_00005DBC(name, obj->name)) {
             return obj;
         }
-        cur = cur->PARENT0;
+        cur = UID_LINK_TO_CB(cur->link.next);
     }
     return NULL;
 }
@@ -640,13 +710,9 @@ s32 obj_no_op(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __bu
 }
 
 s32 obj_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    SceSysmemUidCB *parent = uid->PARENT0;
     uid->meta = NULL;
-    parent->nextChild = uid->nextChild;
     uid->uid = 0;
-    uid->nextChild->PARENT0 = parent;
-    uid->nextChild = uid;
-    uid->PARENT0 = uid;
+    linkRemove(&uid->link);
     FreeSceUIDnamestr(uid->name);
     FreeSceUIDobjectCB(uid);
     return 0;
@@ -732,7 +798,7 @@ s32 sceKernelIsHold(SceSysmemUidCB *uid0, SceSysmemUidCB *uid1) {
     if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) != 0 && sceKernelIsKindOf(uid0, g_uidTypeList.basic) != 0) {
         SceSysmemHoldHead *head0 = *UID_CB_TO_DATA(uid0, g_uidTypeList.basic, SceSysmemHoldHead *);
         SceSysmemHoldHead *head1 = *UID_CB_TO_DATA(uid1, g_uidTypeList.basic, SceSysmemHoldHead *);
-        SceSysmemHoldElem *cur;
+        SceSysmemLink *cur;
         if (head1->count2 < head0->count1) {
             cur = head1->hold1.next;
             while (cur != &head1->hold1) {
@@ -785,35 +851,28 @@ s32 sceKernelReleaseUID(SceUID id0, SceUID id1) {
     return 0x800200CE;
 }
 
-static inline void unlinkHoldElem(SceSysmemHoldElem *e) {
-    e->next->prev = e->prev;
-    e->prev->next = e->next;
-    e->prev = e;
-    e->next = e;
-}
-
 s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHoldHead *head = *(SceSysmemHoldHead **)((u8 *)uid + (g_uidTypeList.basic->size << 2));
 
     if (head != NULL) {
         if (head->count1 > 0) {
-            SceSysmemHoldElem *cur = head->hold0.next;
+            SceSysmemLink *cur = head->hold0.next;
             while (cur != &head->hold0) {
                 SceSysmemHoldElement *elem = (SceSysmemHoldElement *)cur;
-                SceSysmemHoldElem *next = cur->next;
-                unlinkHoldElem(&elem->hold1);
-                unlinkHoldElem(&elem->hold0);
+                SceSysmemLink *next = cur->next;
+                linkRemove(&elem->hold1);
+                linkRemove(&elem->hold0);
                 FreeSceUIDHoldElement(elem);
                 cur = next;
             }
         }
         if (head->count2 > 0) {
-            SceSysmemHoldElem *cur = head->hold1.next;
+            SceSysmemLink *cur = head->hold1.next;
             while (cur != &head->hold1) {
                 SceSysmemHoldElement *elem = (SceSysmemHoldElement *)(cur - 1);
-                SceSysmemHoldElem *next = cur->next;
-                unlinkHoldElem(&elem->hold1);
-                unlinkHoldElem(&elem->hold0);
+                SceSysmemLink *next = cur->next;
+                linkRemove(&elem->hold1);
+                linkRemove(&elem->hold0);
                 FreeSceUIDHoldElement(elem);
                 cur = next;
             }
