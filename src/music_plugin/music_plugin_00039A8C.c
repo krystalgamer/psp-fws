@@ -639,14 +639,12 @@ extern "C" void *func_0003AD54(u8 *arg0, s32 arg1) {
 
 extern "C" void func_0003221C(void *, void *);
 extern "C" void *func_0003ADC0(s32 *arg0, s32 arg1) {
-    register s32 *self __asm__("$16") = arg0;
     s32 *r = 0;
-    if (self[0x1C] != 0) {
+    if (arg0[0x1C] != 0) {
         s32 *t = 0;
         if (arg1 == 6) {
             s32 *n = (s32 *)operator new(0x24);
-            r = n;
-            s32 *src = (s32 *)self[0x1C];
+            s32 *src = (s32 *)arg0[0x1C];
             func_0003221C(n, src);
             s32 d = src[7];
             s32 e = src[8];
