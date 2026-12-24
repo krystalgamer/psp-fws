@@ -657,7 +657,7 @@ s32 paf::PhHandler::DoCallBack(int id, paf::PhEvent *ev_p) {
                 }
             }
             if (it.p->id == (u32)id && ((copy.type >> 18) & 1) == 0) {
-                ((Ev_DC *)ev_p)->type = (((Ev_DC *)ev_p)->type & 0xFFF0FFFF) | 0x20000;
+                ev_p->type = (ev_p->type & 0xFFF0FFFF) | 0x20000;
             }
         }
     }
