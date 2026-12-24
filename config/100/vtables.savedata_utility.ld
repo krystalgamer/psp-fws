@@ -75,3 +75,5 @@ func_00009288 = _ZN12SuEntryTable15LoadSingleEntryEiii;
 func_00005664 = _ZN14Class_00024F1010vfunc_lastEv;
 _ZN11SdList127145eraseE11SdIter12714 = func_0000B360;
 func_00008FEC = _ZN9SuTable1011Method_8FECEi;
+_ZN5VList5eraseENS_8iteratorE = func_0000FC68;
+_ZN5VList6spliceENS_8iteratorERS_S0_S0_i = func_0000D108;

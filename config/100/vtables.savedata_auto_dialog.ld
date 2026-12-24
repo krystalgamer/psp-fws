@@ -73,3 +73,5 @@ func_0000F6C0 = _ZN8SuJobCtx10ClearItemsEi;
 func_00005B90 = _ZN5VList6SpliceE15VListSpliceIterRS_S0_S0_j;
 func_00003D08 = _ZN16Class_0001F988_210vfunc_lastEv;
 _ZN10SdListB0845eraseE10SdIterB084 = func_0000B740;
+_ZN5VList5eraseENS_8iteratorE = func_00010048;
+_ZN5VList6spliceENS_8iteratorERS_S0_S0_i = func_00005B90;

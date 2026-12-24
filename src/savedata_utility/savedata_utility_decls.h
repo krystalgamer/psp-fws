@@ -165,8 +165,8 @@ public:
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear();
-    iterator erase(iterator pos) __asm__("func_0000FC68");
-    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_0000D108");
+    iterator erase(iterator pos);
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
     void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
