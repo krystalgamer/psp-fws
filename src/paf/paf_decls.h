@@ -9806,8 +9806,16 @@ PafRbNode *func_0006E798(PafRbNode **root);
 M2C_UNK func_0006F340(...);
 #endif
 s32 func_0006F9EC(s32 arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0006FE18(paf::PhHandler *arg0);
+#else
 s32 func_0006FE18(void *arg0);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0006FE44(paf::PhHandler *arg0);
+#else
 s32 func_0006FE44(void *arg0);
+#endif
 s32 func_00071078(s32);
 s32 func_0007148C(s32, s32);
 void func_00071510(void);
@@ -10389,14 +10397,22 @@ void func_000CA2D4(s32 arg0, u8 *arg1, u8 *arg2);
 void func_000CA3D0(void *arg0, void *arg1);
 s32 func_000CA40C(u8 *arg0, u8 *arg1);
 s32 func_000CA4D0(u8 *arg0, u8 *arg1, s16 arg2);
+#if FW_VERSION == 100
+void func_000CA53C(s32 arg0, s32 arg1, struct PafWidget80 *arg2);
+#else
 void func_000CA53C(s32 arg0, s32 arg1, void *arg2);
+#endif
 s32 func_000CA64C(u8 *arg0, u8 *arg1, s16 arg2);
 s16 func_000CA734(u8 *arg0, u8 *arg1);
 void func_000CA804(s16, s16, s16, s32, s32);
 void func_000CAAD4(void);
 void func_000CAADC(void);
 void func_000CABF4(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION == 100
+void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, struct PafWidget80 *arg3);
+#else
 void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+#endif
 s16 func_000CAE34(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 u16 func_000CAE90(u16 arg0);
 s32 func_000CAFE4(u8 arg0, u8 arg1);

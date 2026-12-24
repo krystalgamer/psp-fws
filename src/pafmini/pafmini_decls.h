@@ -7437,12 +7437,20 @@ void func_000452E0(struct Unk_func_000452E0_0 *arg0);
 void func_0004540C(void *);
 void func_00045A1C(struct PafPngRowInfo *arg0, s32 arg1);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_00045E3C(s32 arg0, s32 arg1, struct PafWidget80 *arg2);
+#else
 void func_00045E3C(s32 arg0, s32 arg1, void *arg2);
+#endif
 #endif
 void func_000463D4(void);
 void func_000463DC(void);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_00046540(s32 arg0, s32 arg1, s32 arg2, struct PafWidget80 *arg3);
+#else
 void func_00046540(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+#endif
 #endif
 #if FW_VERSION == 100
 void func_00047124(s32 arg0, void *arg1);
@@ -7799,8 +7807,16 @@ s32 func_0005AF6C(s32 arg0, s32 arg1);
 #endif
 s32 func_0005AF98(void);
 void func_0005BCDC(void *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0005BD9C(paf::PhHandler *arg0);
+#else
 s32 func_0005BD9C(void *arg0);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0005BDC8(paf::PhHandler *arg0);
+#else
 s32 func_0005BDC8(void *arg0);
+#endif
 s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0);
 s32 func_0005BF80(s32, s32);
 #if FW_VERSION == 100
@@ -10219,7 +10235,7 @@ extern char D_00105508[];
 void func_00067C90(void *);
 #endif
 #if (FW_VERSION == 100)
-int func_000939B8(char *, int);
+int func_000939B8(u8 *, int);
 #endif
 #if (FW_VERSION == 100)
 #if FW_VERSION == 100
