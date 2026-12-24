@@ -1170,7 +1170,7 @@ struct Core4208 {
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual s32 v4C(s32 *);
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30();
@@ -1312,14 +1312,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004370);
 extern "C" void func_000044D4(Obj4208 *obj, s32 a1);
 extern "C" void func_00004440(s32 *a0, s32 a1);
 void func_00004440(s32 *a0, s32 a1) {
-    void ***o = (void ***)a0[2];
+    Core4208 *o = (Core4208 *) a0[2];
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *o; /* stand-in */
-        ((void (*)(void *))vt[0xAC / 4])(o);
-        func_000044D4((Obj4208 *)a0, a1);
-        void ***o2 = (void ***)a0[2];
-        void **vt2 = *o2;
-        ((void (*)(void *))vt2[0xB0 / 4])(o2);
+        o->vAC();
+        func_000044D4((Obj4208 *) a0, a1);
+        ((Core4208 *) a0[2])->vB0();
     }
 }
 #else
@@ -1654,10 +1651,9 @@ extern "C" void func_00004C64(s32 *a0);
 void func_00004C64(s32 *a0) {
     s32 sp;
     sp = func_00004D58((s32)a0);
-    void ***o = (void ***)a0[2];
+    Core4208 *o = (Core4208 *) a0[2];
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *o; /* stand-in */
-        ((void (*)(void *, s32 *))vt[0x4C / 4])(o, &sp);
+        o->v4C(&sp);
     }
     *(u8 *)((s32)a0 + 0x18) = 1;
     a0[9] = sp;
