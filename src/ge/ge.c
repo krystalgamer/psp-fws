@@ -549,7 +549,36 @@ INCLUDE_ASM("nonmatchings/ge", sceGeEdramInit);
 #endif
 
 #if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/ge", sceGeEdramSetRefreshParam);
+#if FW_VERSION >= 271
+#define GE_REFRESH_MASK23(x) ((x) & 0x7FFFFF)
+#else
+#define GE_REFRESH_MASK23(x) __builtin_allegrex_ext(x, 0, 23)
+#endif
+
+s32 sceGeEdramSetRefreshParam(s32 mode, u32 arg1, u32 arg2, u32 arg3) {
+    u32 val;
+
+    if (mode == 0) {
+        val = HW_GE_EDRAM_REFRESH_UNK1 & 0xFF0FFFFF;
+        HW_GE_EDRAM_REFRESH_UNK1 = ((arg3 & 0xF) << 20) | val;
+        HW_GE_EDRAM_REFRESH_UNK3 = arg2 & 0x3FF;
+        HW_GE_EDRAM_REFRESH_UNK2 = GE_REFRESH_MASK23(arg1);
+        if (HW_GE_EDRAM_UNK40 & 2) {
+            HW_GE_EDRAM_UNK40 = 1;
+        }
+    } else if (mode == 1) {
+        val = HW_GE_EDRAM_REFRESH_UNK1 & 0xFF0FFFFF;
+        HW_GE_EDRAM_REFRESH_UNK1 = ((arg3 & 0xF) << 20) | val;
+        HW_GE_EDRAM_REFRESH_UNK3 = arg2 & 0x3FF;
+        HW_GE_EDRAM_REFRESH_UNK2 = GE_REFRESH_MASK23(arg1);
+        if (!(HW_GE_EDRAM_UNK40 & 2)) {
+            HW_GE_EDRAM_UNK40 = 3;
+        }
+    } else {
+        return -1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282

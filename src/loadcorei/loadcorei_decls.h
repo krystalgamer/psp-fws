@@ -373,7 +373,7 @@ extern char D_00006F10[];
 extern char D_00007AD8[];
 extern u8 D_00007FC4[];
 extern SceSysCallEntryTable *D_00007FE8;
-extern s32 D_00007FF0;
+extern void *D_00007FF0;
 extern s32 D_00009694;
 extern SceResidentLibrary *g_FreeLibEnt; /* g_FreeLibEnt */
 extern SceStubLibrary *g_FreeLibStub; /* g_FreeLibStub */
@@ -412,7 +412,7 @@ s32 func_00001ECC(void);
 s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);
 void func_00002144(void *start, u32 size);
 void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2);
-s32 func_000029D8(s32 arg0);
+s32 func_000029D8(void *func);
 void func_00002B24(struct Unk_func_00002B24_0 *arg0, s32 arg1);
 s32 func_00002B3C(struct Unk_func_00002B3C_0 *arg0);
 s32 func_000039A8(struct Unk_func_000039A8_0 *arg0);
@@ -488,6 +488,14 @@ typedef struct {
     void *Kprintf; /* 0x60 */
     void *unk64; /* 0x64: passed to func_000029D8 */
 } SceSysMemThreadConfig100;
+
+/* argument block of module_bootstart */
+typedef struct {
+    SceLoadCoreBootInfo100 *bootInfo; /* 0x0 */
+    SceSysMemThreadConfig100 *threadConfig; /* 0x4 */
+} SceLoadCoreBootArg;
+extern SceResidentLibraryEntryTable loadCoreKernelLib; /* library entry of LoadCoreForKernel */
+void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *threadConfig);
 
 typedef struct {
     u32 bootCBFunc; /* 0x0 */

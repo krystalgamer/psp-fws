@@ -17,7 +17,30 @@ s32 sceGeSetGeometryClock(s32 arg0) {
     return temp_a3 & 1;
 }
 
-INCLUDE_ASM("nonmatchings/ge_E6C", sceGeEdramSetRefreshParam);
+s32 sceGeEdramSetRefreshParam(s32 mode, u32 arg1, u32 arg2, u32 arg3) {
+    u32 val;
+
+    if (mode == 0) {
+        val = HW_GE_EDRAM_REFRESH_UNK1 & 0xFF0FFFFF;
+        HW_GE_EDRAM_REFRESH_UNK1 = ((arg3 & 0xF) << 20) | val;
+        HW_GE_EDRAM_REFRESH_UNK3 = arg2 & 0x3FF;
+        HW_GE_EDRAM_REFRESH_UNK2 = __builtin_allegrex_ext(arg1, 0, 23);
+        if (HW_GE_EDRAM_UNK40 & 2) {
+            HW_GE_EDRAM_UNK40 = 1;
+        }
+    } else if (mode == 1) {
+        val = HW_GE_EDRAM_REFRESH_UNK1 & 0xFF0FFFFF;
+        HW_GE_EDRAM_REFRESH_UNK1 = ((arg3 & 0xF) << 20) | val;
+        HW_GE_EDRAM_REFRESH_UNK3 = arg2 & 0x3FF;
+        HW_GE_EDRAM_REFRESH_UNK2 = __builtin_allegrex_ext(arg1, 0, 23);
+        if (!(HW_GE_EDRAM_UNK40 & 2)) {
+            HW_GE_EDRAM_UNK40 = 3;
+        }
+    } else {
+        return -1;
+    }
+    return 0;
+}
 
 s32 sceGeEdramSetAddrTranslation(s32 width) {
     s32 ret;
