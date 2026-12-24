@@ -3876,11 +3876,10 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
 
 #if FW_VERSION == 282
 s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
-    struct Unk_scePaf_0598FFD6_0 *arg0 = (struct Unk_scePaf_0598FFD6_0 *) this;
     if (mode != 1) {
-        return arg0->unk42;
+        return activePage0;
     }
-    return arg0->unk44;
+    return activePage1;
 }
 #endif
 

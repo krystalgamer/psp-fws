@@ -89,8 +89,7 @@ void func_000767EC(void *arg0, s32 idx, s32 a) {
 }
 
 void paf::PhLabelText::ReleaseSurface() {
-    struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
-    func_0004BF08((u8 *) arg0->appear->stext);
+    func_0004BF08((u8 *) ((struct PafWidgetAppear *) appear)->stext);
 }
 
 float func_0007682C(void *arg0) {
@@ -98,13 +97,11 @@ float func_0007682C(void *arg0) {
 }
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
-    struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
-    ((paf::PhSText *) arg0->appear->stext)->SetColumnOffset(cxxp1);
+    ((paf::PhSText *) ((struct PafWidgetAppear *) appear)->stext)->SetColumnOffset(cxxp1);
 }
 
 float paf::PhLabelText::GetTextWidth() const {
-    struct PafWidgetLayout *arg0 = (struct PafWidgetLayout *) this;
-    return arg0->appear->stext->unk130;
+    return ((struct PafWidgetAppear *) appear)->stext->unk130;
 }
 
 void func_0007686C(void *arg0, s32 arg1) {
