@@ -13,7 +13,6 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 
 #if FW_VERSION >= 260
 /* this unit's copy of the vtable was a discarded COMDAT: its references resolved to 0 (vptr = 8) */
-__asm__("_ZTV14Class_0001EF18 = 0\n");
 #endif
 
 #if FW_VERSION >= 350
@@ -1151,7 +1150,6 @@ void func_000005EC(s32 arg0) {
 /* the page manager is constructed and destroyed by this TU's static initialization (func_000005D8, called by
    _GLOBAL__I/_D func_00000684/func_000006A4 from .ctors/.dtors); its destructor is inline here */
 inline SysconfPageMgr::~SysconfPageMgr() {}
-__asm__("_ZTV11PageManager = 0\n");
 
 SysconfPageMgr D_0001F31C(8);
 #else
@@ -7205,7 +7203,6 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015F54);
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
 /* the class's vtable is data; the base PageManager's was a discarded COMDAT (its references resolved to 0) */
-__asm__("_ZTV11PageManager = 0\n");
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN14SysconfPageMgrC2Ei);
 

@@ -4,3 +4,4 @@ func_000038AC = _ZN12Str_0000077C6AssignEPKc;
 _ZN12Str_00000B486AssignEPKti = func_00003A5C;
 func_00003A0C = _ZN12Str_00000B48aSEPKt;
 _ZN4VMap10InsertNodeERK8VMapPairPb = func_00002714;
+_ZTV11PageManager = 0;

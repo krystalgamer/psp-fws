@@ -438,7 +438,7 @@ void func_00001C9C(paf::PhWidget *w)
     D_00014F2C[1]->HideFade(0.0f, true, 0);
     D_00014F34[1]->vfunc6C(6, 9);
     D_00014F34[1]->vfunc74(0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
-    SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
     vsh::ShowButtonNavigation_Back(true);
     func_0000E098();
     sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001A804), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001A818, -1), 0);
