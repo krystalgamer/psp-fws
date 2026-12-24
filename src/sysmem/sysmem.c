@@ -10,6 +10,7 @@
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
+#include "sysmem_link.h"
 
 /* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
@@ -177,7 +178,7 @@ INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_HeapType->link.next); cur != g_HeapType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
         SceSysmemHeapBlock *blk = heap->firstBlock;
         SceSysmemHeapBlock *first = blk;
@@ -329,7 +330,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryLowheapInfo);
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_HeapType->link.next); cur != g_HeapType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
         SceSysmemHeapBlock *blk = heap->firstBlock;
         SceSysmemHeapBlock *first = blk;
@@ -599,7 +600,7 @@ s32 sceKernelGetUidManHeapID(void) {
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_HeapType->link.next); cur != g_HeapType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
         SceSysmemHeapBlock *blk = heap->firstBlock;
         SceSysmemHeapBlock *first = blk;
@@ -1676,7 +1677,7 @@ u32 func_00001D10(SceUID id) {
 
 SceUID func_00001D60(u32 addr) {
     SceSysmemUidCB *cur;
-    for (cur = g_MemBlockType->PARENT0; cur != g_MemBlockType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
         if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
             return cur->uid;
@@ -1688,7 +1689,7 @@ SceUID func_00001D60(u32 addr) {
 SceUID func_00001DC8(u32 addr) {
     SceSysmemMemoryPartition *part = AddrToCB(addr);
     SceSysmemUidCB *cur;
-    for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_PartType->link.next); cur != g_PartType; cur = UID_LINK_TO_CB(cur->link.next)) {
         if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
             return cur->uid;
         }
@@ -2849,7 +2850,7 @@ s32 func_00004434(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 /* func_00001D60 / func_00001DC8 (1.00), inlined from 1.50 on */
 static inline SceUID addrToBlockId(u32 addr) {
     SceSysmemUidCB *cur;
-    for (cur = g_MemBlockType->PARENT0; cur != g_MemBlockType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
         if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
             return cur->uid;
@@ -2861,7 +2862,7 @@ static inline SceUID addrToBlockId(u32 addr) {
 static inline SceUID addrToPartId(u32 addr) {
     SceSysmemMemoryPartition *part = AddrToCB(addr);
     SceSysmemUidCB *cur;
-    for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_PartType->link.next); cur != g_PartType; cur = UID_LINK_TO_CB(cur->link.next)) {
         if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
             return cur->uid;
         }
@@ -4194,13 +4195,13 @@ SceSysmemUidCB *search_UidType_By_Name(const char *name) {
 }
 
 SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
-    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *obj = UID_LINK_TO_CB(type->link.next);
     SceSysmemUidCB *cur = type;
     while (obj != cur) {
         if (nameEq(name, obj->name)) {
             return obj;
         }
-        cur = cur->PARENT0;
+        cur = UID_LINK_TO_CB(cur->link.next);
     }
     return NULL;
 }
@@ -4228,7 +4229,7 @@ s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *f
 s32 sceKernelDeleteUIDtype(SceSysmemUidCB *uidType) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    if (uidType->PARENT0 == uidType && uidType->meta->next.numChild == 0) {
+    if (uidType->link.next == &uidType->link && uidType->meta->next.numChild == 0) {
         cur = g_uidTypeList.root;
         while (cur->next.next != uidType) {
             cur = cur->next.next;
@@ -4485,13 +4486,13 @@ SceSysmemUidCB *search_UidType_By_Name(const char *name) {
 }
 
 SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
-    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *obj = UID_LINK_TO_CB(type->link.next);
     SceSysmemUidCB *cur = type;
     while (obj != cur) {
         if (func_00005DBC(name, obj->name)) {
             return obj;
         }
-        cur = cur->PARENT0;
+        cur = UID_LINK_TO_CB(cur->link.next);
     }
     return NULL;
 }
@@ -4503,13 +4504,9 @@ s32 obj_no_op(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __bu
 }
 
 s32 obj_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    SceSysmemUidCB *parent = uid->PARENT0;
     uid->meta = NULL;
-    parent->nextChild = uid->nextChild;
     uid->uid = 0;
-    uid->nextChild->PARENT0 = parent;
-    uid->nextChild = uid;
-    uid->PARENT0 = uid;
+    linkRemove(&uid->link);
     FreeSceUIDnamestr(uid->name);
     FreeSceUIDobjectCB(uid);
     return 0;
@@ -4613,7 +4610,7 @@ s32 sceKernelIsHold(SceSysmemUidCB *uid0, SceSysmemUidCB *uid1) {
     if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) != 0 && sceKernelIsKindOf(uid0, g_uidTypeList.basic) != 0) {
         SceSysmemHoldHead *head0 = *UID_CB_TO_DATA(uid0, g_uidTypeList.basic, SceSysmemHoldHead *);
         SceSysmemHoldHead *head1 = *UID_CB_TO_DATA(uid1, g_uidTypeList.basic, SceSysmemHoldHead *);
-        SceSysmemHoldElem *cur;
+        SceSysmemLink *cur;
         if (head1->count2 < head0->count1) {
             cur = head1->hold1.next;
             while (cur != &head1->hold1) {

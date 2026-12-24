@@ -123,19 +123,19 @@ typedef struct {
     u32 align; /* 0x4 */
 } SceSysmemHeapAllocOption;
 
-typedef struct SceSysmemHoldElem {
-    struct SceSysmemHoldElem *next; /* 0x0 */
-    struct SceSysmemHoldElem *prev; /* 0x4 */
-} SceSysmemHoldElem;
+typedef struct SceSysmemLink {
+    struct SceSysmemLink *next; /* 0x0 */
+    struct SceSysmemLink *prev; /* 0x4 */
+} SceSysmemLink;
 typedef struct {
-    SceSysmemHoldElem hold0; /* 0x00 */
-    SceSysmemHoldElem hold1; /* 0x08 */
+    SceSysmemLink hold0; /* 0x00 */
+    SceSysmemLink hold1; /* 0x08 */
     s32 count1; /* 0x10 */
     s32 count2; /* 0x14 */
 } SceSysmemHoldHead; /* 0x18 */
 typedef struct {
-    SceSysmemHoldElem hold0; /* 0x00 */
-    SceSysmemHoldElem hold1; /* 0x08 */
+    SceSysmemLink hold0; /* 0x00 */
+    SceSysmemLink hold1; /* 0x08 */
     struct SceSysmemUidCB *uid1; /* 0x10 */
     struct SceSysmemUidCB *uid0; /* 0x14 */
 } SceSysmemHoldElement; /* 0x18 */
@@ -248,8 +248,7 @@ struct Unk_func_00004A60_0 {
 
 struct SceSysmemUidLookupFunc;
 typedef struct SceSysmemUidCB {
-    struct SceSysmemUidCB *PARENT0; /* 0x00 */
-    struct SceSysmemUidCB *nextChild; /* 0x04 */
+    SceSysmemLink link; /* 0x00: instances of a type; list head in the type itself */
     struct SceSysmemUidCB *meta; /* 0x08: the type */
     SceUID uid; /* 0x0C */
     char *name; /* 0x10 */
@@ -277,6 +276,7 @@ typedef struct SceSysmemUidLookupFunc {
     SceSysmemUidFunc func;
 } SceSysmemUidLookupFunc;
 
+#define UID_LINK_TO_CB(l) ((SceSysmemUidCB *)(l))
 #define UIDCB(id) ((SceSysmemUidCB *)(0x88000000 | (((u32)(id) >> 7) << 2)))
 #define UID_CB_TO_DATA(uid, typeStruct, type) ((type *)((u8 *)(uid) + (typeStruct)->size * 4))
 
