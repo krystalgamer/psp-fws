@@ -3006,8 +3006,8 @@ extern "C" void func_00009100(s32 x, s32 a1) {
     if (D_00065FC0 != 0 && (t = (s32)D_00065FC0->sub28) != 0) {
         if (func_0001FB04(t, a1) != 0) {
             if (!(D_00065FC0->sub28->unk04 & 5)) {
-                s32 e = (s32)D_00065FC0->disp24;
-                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
+                paf::PhDispatcher *e = D_00065FC0->disp24;
+                if (e != 0) e->SetEventIgnore(0, 0.0f, true);
             }
         }
     }
@@ -7030,12 +7030,12 @@ extern const float D_00046F98;
 extern const float D_00046F9C[3];
 struct Obj0D3AC {
     u8 p0[0x24];
-    void **h;
+    paf::PhWidget *h;
     void Method_D3AC(u8 b);
 };
 
 void Obj0D3AC::Method_D3AC(u8 b) {
-    void **h = this->h;
+    paf::PhWidget *h = this->h;
     if (h != 0) {
         float f;
         if (b) {
@@ -7043,8 +7043,8 @@ void Obj0D3AC::Method_D3AC(u8 b) {
         } else {
             f = D_00046F9C[0];
         }
-        ((void (*)(void **, s32, float))(*(void ***)h)[0x54 / 4])(h, 1, f);
-        ((paf::PhHandler *)h)->paf::PhHandler::KillTimerCB(0x01000003);
+        h->vfunc54(1, f);
+        h->paf::PhHandler::KillTimerCB(0x01000003);
         ((u8 *)this->h)[0x33C] = 1;
     }
 }

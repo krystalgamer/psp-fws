@@ -7840,7 +7840,7 @@ s32 func_0002DF2C(s32);
 s32 func_0002DF4C(struct Unk_func_0002DF4C_0 *arg0);
 s32 func_0002DFB4(void **arg0, s32 *arg1);
 s32 func_0002DFD8(s32 *arg0, s32 arg1);
-s32 func_0002E02C(void **arg0, u16 *arg1);
+s32 func_0002E02C(VideoStateObj **arg0, u16 *arg1);
 s32 func_0002E0E0(struct Unk_func_0002E0E0_0 *arg0, s32 arg1);
 s32 func_0002E13C(void);
 void func_0002E144(s32 arg0);
@@ -8137,7 +8137,7 @@ s32 func_0003AE64(struct O3AE64 *o, s32, s32);
 s32 func_0003AEC0(void **arg0, s32 *arg1);
 s32 func_0003AEE4(s32 *arg0, s32 arg1);
 s32 func_0003AF34(void **arg0, u16 *arg1);
-s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2);
+s32 func_0003AF58(VideoStateObj **arg0, s32 arg1, s32 *arg2);
 #if FW_VERSION == 100
 s32 func_0003AFC4(void **a0, s32 a1, s32 *a2);
 #else

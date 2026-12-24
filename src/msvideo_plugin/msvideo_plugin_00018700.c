@@ -1383,8 +1383,8 @@ extern "C" void func_0001B1F4(s32 x, s32 a1) {
     if (D_0007E584 != 0 && (t = (s32)((MsvDispState *) D_0007E584)->sub7C) != 0) {
         if (func_0001FB04(t, a1) != 0) {
             if (!(((MsvDispState *) D_0007E584)->sub7C->unk04 & 5)) {
-                s32 e = (s32)((MsvDispState *) D_0007E584)->disp24;
-                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
+                paf::PhDispatcher *e = ((MsvDispState *) D_0007E584)->disp24;
+                if (e != 0) e->SetEventIgnore(0, 0.0f, true);
             }
         }
     }
