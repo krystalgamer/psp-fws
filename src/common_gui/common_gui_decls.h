@@ -234,7 +234,9 @@ struct CgProgressTex {
 
 /* interface 1 of the "system_plugin" view (function table) */
 typedef struct CgSysIface {
-    void *unk0[13];
+    void *unk0[4];
+    void (*unk10)(float *r, float *g, float *b, s32 a);  /* theme color */
+    void *unk14[8];
     void (*unk34)(s32 a, float f);  /* option menu shown (0) / hidden (1) */
     void *unk38[2];
     int (*unk40)(void);         /* infobar opened? */

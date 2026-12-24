@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cst[100]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -46,10 +47,107 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_614630E6);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_7B52F0E6);
+/* checked downcast; the widget expression is evaluated three times */
+#define WIDGET_CAST(T, w) ((w) != 0 && ((paf::PhWidget *) (w))->vIsInherit(T::WidgetType()) ? (T *) (w) : 0)
+
+static inline paf::PhMenuList *FindMenuList(const char *name) {
+    return WIDGET_CAST(paf::PhMenuList, D_000064F4->FindChild(name, 2));
+}
+
+/* vsh::OptionMenu::Open (name from its messages; the exported C++ name is not known) */
+extern "C" void sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *base, int type,
+                                         const char *list1, const char *list2) {
+    bool hd = paf::Framework::Instance()->unk90 != 0;
+
+    if (D_00003934 == 0) {
+        view->PageOpen(page, 0, 0);
+        D_00003934 = (paf::PhWidget *) view->FindWidget(page);
+        if (D_00003934 != 0) {
+            D_00003934->SetDeleteCB(func_00002988, 0);
+            sce_paf_private_strcpy(D_0000393C, page);
+            D_000064F4 = (paf::PhWidget *) view->FindWidget(base);
+            D_000064F4->SetPos(vec4(480.0f, 0.0f, 0.0f, 1.0f));
+            vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+            paf::View *sys = paf::View::Find("system_plugin");
+            if (sys != 0) {
+                D_000064F4->SetTexture(sys->GetTexture("tex_optionmenu_base"), 0);
+                CgSysIface *iface = (CgSysIface *) sys->GetInterface(1);
+                if (iface != 0) {
+                    iface->unk10(&color.x, &color.y, &color.z, 0);
+                }
+            }
+            if (D_000064F4->vIsInherit(paf::PhPlane::WidgetType())) {
+                D_000064F4->SetColor(color);
+                D_000064F4->SetSize(vec4(480.0f, 272.0f, 0.0f, 1.0f));
+            } else {
+                int k = 0;
+                for (int i = 0; i < D_000064F4->children.count; i++) {
+                    paf::PhWidget *child = (paf::PhWidget *) D_000064F4->GetChild(i);
+                    if (child->vIsInherit(paf::PhPlane::WidgetType())) {
+                        child->SetColor(color);
+                        child->SetPos(D_000063F0[hd][k]);
+                        child->SetSize(D_00006470[hd][k]);
+                        k++;
+                    }
+                }
+            }
+            D_00003934->SetVisible(1, 0.0f);
+            D_00006538 = type;
+            if (list1 != 0) {
+                D_0000653C = FindMenuList(list1);
+                if (D_0000653C != 0) {
+                    vec4 pos = D_0000653C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                    D_0000653C->SetPos(vec4(-235.0f, pos.y, pos.z, 1.0f));
+                    D_0000653C->SetSize(D_00006390[hd][D_00006538]);
+                    int style;
+                    D_0000653C->vfunc8C(0xE, style);
+                    D_0000653C->vfunc6C(0xE, (style & ~0xF) | 1);
+                    D_0000653C->vfunc70(0x30, 20.0f);
+                    D_0000653C->vfunc80(3, 0x1B, D_00003768[hd]);
+                }
+            }
+            if (list2 != 0) {
+                D_00006540 = FindMenuList(list2);
+                if (D_00006540 != 0) {
+                    vec4 pos = D_00006540->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                    D_00006540->SetPos(vec4(-235.0f, pos.y, pos.z, 1.0f));
+                    D_00006540->SetSize(D_00006390[hd][D_00006538]);
+                    int style;
+                    D_00006540->vfunc8C(0xE, style);
+                    D_00006540->vfunc6C(0xE, (style & ~0xF) | 1);
+                    D_00006540->vfunc70(0x30, 20.0f);
+                    D_00006540->vfunc80(3, 0x1B, D_00003768[hd]);
+                }
+            }
+        } else {
+            sce_paf_private_printf("OptionMenu::Open\tpage '%s' not found\n", page);
+        }
+    }
+    if (D_00003934 == 0 || sce_paf_private_strcmp(D_0000393C, page) != 0) {
+        sce_paf_private_printf("OptionMenu::Open\tinvalid page name '%s'\n", page);
+        return;
+    }
+    view->PageActivate(D_0000393C);
+    if (D_000064F4 != 0) {
+        D_00003934->KillTimerCB(10);
+        vsh::OptionMenu::Show();
+        D_000064F4->SetAnim(0x1000001, 100.0f, 0.0f, 4, D_00006330[hd][D_00006538]);
+        paf::View *sys = paf::View::Find("system_plugin");
+        if (sys != 0) {
+            CgSysIface *iface = (CgSysIface *) sys->GetInterface(1);
+            if (iface != 0) {
+                sys->PlaySound("snd_option");
+            }
+        }
+    } else {
+        sce_paf_private_printf("OptionMenu::Open\tbase '%s' not found\n", base);
+    }
+}
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003438);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_CBD3BD66);
@@ -60,15 +158,23 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_F4D1E387);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00006080);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000608C);
 #endif
 
+#if FW_VERSION != 100
+INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000608C);
+#endif
+#endif
+
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003454);
+#endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000060C8);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -90,9 +196,8 @@ void vsh::OptionMenu::Close(paf::View *view, const char *page, const char *next)
         view->PageActivate(next);
     }
     if (D_000064F4 != 0) {
-        float duration = D_000061A8;
-        D_000064F4->SetAnim(0x1000001, duration, duration, 4, vec4(D_000061A0, 0.0f, 0.0f, D_000061A4));
-        D_00003934->SetTimeout(10, D_000061AC, func_0000295C, view);
+        D_000064F4->SetAnim(0x1000001, 100.0f, 100.0f, 4, vec4(480.0f, 0.0f, 0.0f, 1.0f));
+        D_00003934->SetTimeout(10, 200.0f, func_0000295C, view);
     } else {
         D_00003934->SetTimeout(10, 0.0f, func_0000295C, view);
     }
@@ -105,7 +210,12 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4V
 
 void vsh::OptionMenu::SetAlpha(float alpha) {
     if (D_00003934 != 0) {
+#if FW_VERSION == 100
+        float duration = 200.0f;
+        D_00003934->SetAnim(0x1000003, duration, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, 1.0f));
+#else
         D_00003934->SetAnim(0x1000003, D_000061B0, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, D_000061B4));
+#endif
     } else {
         sce_paf_private_printf("OptionMenu::Show\toptionmenu page not opened\n");
     }
@@ -113,7 +223,9 @@ void vsh::OptionMenu::SetAlpha(float alpha) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000614C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -138,15 +250,21 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000035E8);
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000036A8);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION != 100 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003768);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003798);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000379C);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A0);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003CA4);
@@ -172,15 +290,21 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003900_v301);
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003900_v300);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A8);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000390C);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037AC);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_3BE24617);
@@ -224,17 +348,29 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu8SetAlphaEf);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A8);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061AC);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B4);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -255,7 +391,7 @@ void vsh::OptionMenu::Show() {
     CgSysIface *iface;
 
     SetAlpha(1.0f);
-    sys = (paf::View *) paf::View::Find(D_00003438);
+    sys = paf::View::Find("system_plugin");
     if (sys != 0) {
         iface = (CgSysIface *) sys->GetInterface(1);
         if (iface != 0) {
@@ -278,7 +414,7 @@ void vsh::OptionMenu::Hide() {
     CgSysIface *iface;
 
     SetAlpha(0.0f);
-    sys = (paf::View *) paf::View::Find(D_00003438);
+    sys = paf::View::Find("system_plugin");
     if (sys != 0) {
         iface = (CgSysIface *) sys->GetInterface(1);
         if (iface != 0) {
@@ -306,7 +442,7 @@ extern "C" void sceVshCommonGui_ADB52779(s32 mode) {
             D_00006540->SetAnim(0x1000004, 100.0f, 0.0f, 4, D_00006390[hd][D_00006538]);
         }
     } else {
-        sce_paf_private_printf(D_0000614C);
+        sce_paf_private_printf("OptionMenu::SetSizeType\toptionmenu base not found\n");
     }
 }
 #endif
@@ -403,11 +539,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000295C);
 #endif
 
 #if FW_VERSION == 100
-struct CgSysIface34 {
-    void *unk00[0x34 / 4];
-    void (*unk34)(s32 dir, float time);
-};
-
 void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view) {
 
     if (view != 0) {
@@ -419,11 +550,11 @@ void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view) {
     D_00006538 = 0;
     D_0000653C = 0;
     D_00006540 = 0;
-    paf::View *sys = paf::View::Find(D_00003438);
+    paf::View *sys = paf::View::Find("system_plugin");
     if (sys == 0) {
         return;
     }
-    CgSysIface34 *iface = (CgSysIface34 *) sys->GetInterface(1);
+    CgSysIface *iface = (CgSysIface *) sys->GetInterface(1);
     if (iface == 0) {
         return;
     }
@@ -468,6 +599,9 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 #endif
 
 #if FW_VERSION == 100
+/* list style 0x1B value ([hd]) */
+extern const float D_00003768[2] = {7.0199995f, 7.0199995f};
+
 /* the OptionMenu layout tables ([hd][type]): their constructors are this TU's static initialization
    (func_00002C7C, called by _GLOBAL__I func_00002CE8 from .ctors); the unit owns their .bss and .ctors entry */
 vec4 D_00006330[2][3] = {
