@@ -75,15 +75,15 @@ s32 PhListStyle_100::SetStyleBool(s32 id, s32 a, bool b) {
         }
         return ret;
     case 4:
-        ret = func_000551B8((s32) this->prim0, a, b);
-        return ret | func_000551B8((s32) this->prim2, a, b);
+        ret = func_000551B8((int *)(this->prim0), a, b);
+        return ret | func_000551B8((int *)(this->prim2), a, b);
     case 5:
-        ret = func_000551B8((s32) this->prim1, a, b);
-        return ret | func_000551B8((s32) this->prim3, a, b);
-    case 6: return func_000551B8((s32) this->prim0, a, b);
-    case 7: return func_000551B8((s32) this->prim1, a, b);
-    case 8: return func_000551B8((s32) this->prim2, a, b);
-    case 9: return func_000551B8((s32) this->prim3, a, b);
+        ret = func_000551B8((int *)(this->prim1), a, b);
+        return ret | func_000551B8((int *)(this->prim3), a, b);
+    case 6: return func_000551B8((int *)(this->prim0), a, b);
+    case 7: return func_000551B8((int *)(this->prim1), a, b);
+    case 8: return func_000551B8((int *)(this->prim2), a, b);
+    case 9: return func_000551B8((int *)(this->prim3), a, b);
     default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }

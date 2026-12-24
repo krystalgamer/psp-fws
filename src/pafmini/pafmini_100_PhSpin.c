@@ -562,19 +562,19 @@ s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = func_000551B8((s32) &prim0, v, b);
-        return r | func_000551B8((s32) &prim2, v, b);
+        r = func_000551B8((int *)(&prim0), v, b);
+        return r | func_000551B8((int *)(&prim2), v, b);
     case 3:
-        r = func_000551B8((s32) &prim1, v, b);
-        return r | func_000551B8((s32) &prim3, v, b);
+        r = func_000551B8((int *)(&prim1), v, b);
+        return r | func_000551B8((int *)(&prim3), v, b);
     case 4:
-        return func_000551B8((s32) &prim0, v, b);
+        return func_000551B8((int *)(&prim0), v, b);
     case 5:
-        return func_000551B8((s32) &prim1, v, b);
+        return func_000551B8((int *)(&prim1), v, b);
     case 6:
-        return func_000551B8((s32) &prim2, v, b);
+        return func_000551B8((int *)(&prim2), v, b);
     case 7:
-        return func_000551B8((s32) &prim3, v, b);
+        return func_000551B8((int *)(&prim3), v, b);
     case 8:
         return text->vfunc68(v, b);
     default:
@@ -993,18 +993,18 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhSpin", D_000F3D10);
 #if FW_VERSION == 100
 void func_00069BB8(paf::PhSpin *spin, int unused) {
     if (spin->unk330 != 0 || spin->value < spin->maxVal) {
-        func_000551B8((s32) &spin->prim0, 0xD, 1);
-        func_000551B8((s32) &spin->prim1, 0xD, 1);
+        func_000551B8((int *)(&spin->prim0), 0xD, 1);
+        func_000551B8((int *)(&spin->prim1), 0xD, 1);
     } else {
-        func_000551B8((s32) &spin->prim0, 0xD, 0);
-        func_000551B8((s32) &spin->prim1, 0xD, 0);
+        func_000551B8((int *)(&spin->prim0), 0xD, 0);
+        func_000551B8((int *)(&spin->prim1), 0xD, 0);
     }
     if (spin->unk330 != 0 || spin->value > spin->minVal) {
-        func_000551B8((s32) &spin->prim2, 0xD, 1);
-        func_000551B8((s32) &spin->prim3, 0xD, 1);
+        func_000551B8((int *)(&spin->prim2), 0xD, 1);
+        func_000551B8((int *)(&spin->prim3), 0xD, 1);
     } else {
-        func_000551B8((s32) &spin->prim2, 0xD, 0);
-        func_000551B8((s32) &spin->prim3, 0xD, 0);
+        func_000551B8((int *)(&spin->prim2), 0xD, 0);
+        func_000551B8((int *)(&spin->prim3), 0xD, 0);
     }
 }
 #else

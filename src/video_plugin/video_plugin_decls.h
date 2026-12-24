@@ -3536,8 +3536,6 @@ M2C_UNK InputDevice_PspHprm_Lock(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 s32 _ZN14Class_00042AE0C2Eiiii(s32, s32, s32, s32, s32);
-s32 _ZN14Class_00043250D0Ev(s32);
-s32 _ZN14Class_00043250D1Ev(s32);
 s32 _ZN14Class_00043A60D0Ev(s32);
 void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);

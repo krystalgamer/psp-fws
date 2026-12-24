@@ -486,24 +486,23 @@ struct Obj_C7C50 {
     Vec_C7C50 v170;
     Vec_C7C50 v180;
 };
-struct H_C7C50 { int Method(int flag_, void *outBegin_, void *outEnd_); };
+struct H_C7C50 : public Obj_C7C50 { int Method(int flag_, void *outBegin_, void *outEnd_); };
 int H_C7C50::Method(int flag_, void *outBegin_, void *outEnd_) {
-    Obj_C7C50 *self = (Obj_C7C50 *)((void *)this);
     u32 flag = (u32)flag_;
     Iter_C7C50 *outBegin = (Iter_C7C50 *)outBegin_;
     Iter_C7C50 *outEnd = (Iter_C7C50 *)outEnd_;
     if (flag & 0x10000) {
-        *outBegin = self->v150.begin();
-        *outEnd = self->v150.end();
+        *outBegin = this->v150.begin();
+        *outEnd = this->v150.end();
     } else if (flag & 0x20000) {
-        *outBegin = self->v160.begin();
-        *outEnd = self->v160.end();
+        *outBegin = this->v160.begin();
+        *outEnd = this->v160.end();
     } else if (flag & 0x80000) {
-        *outBegin = self->v170.begin();
-        *outEnd = self->v170.end();
+        *outBegin = this->v170.begin();
+        *outEnd = this->v170.end();
     } else if (flag & 0x100000) {
-        *outBegin = self->v180.begin();
-        *outEnd = self->v180.end();
+        *outBegin = this->v180.begin();
+        *outEnd = this->v180.end();
     } else {
         return -1;
     }
@@ -711,37 +710,36 @@ struct Obj_C8140 {
     CbVec_C8140 v170;
     CbVec_C8140 v180;
 };
-struct H_C8140 { void Method(); };
+struct H_C8140 : public Obj_C8140 { void Method(); };
 void H_C8140::Method() {
-    Obj_C8140 *self = (Obj_C8140 *)((void *)this);
-    PafCallBackIter it = self->v150.begin();
-    while (it != self->v150.end()) {
+    PafCallBackIter it = this->v150.begin();
+    while (it != this->v150.end()) {
         if (*(u8 *)&it.p->unkC != 0) {
-            it = self->v150.erase(it);
+            it = this->v150.erase(it);
         } else {
             it++;
         }
     }
-    it = self->v160.begin();
-    while (it != self->v160.end()) {
+    it = this->v160.begin();
+    while (it != this->v160.end()) {
         if (*(u8 *)&it.p->unkC != 0) {
-            it = self->v160.erase(it);
+            it = this->v160.erase(it);
         } else {
             it++;
         }
     }
-    it = self->v170.begin();
-    while (it != self->v170.end()) {
+    it = this->v170.begin();
+    while (it != this->v170.end()) {
         if (*(u8 *)&it.p->unkC != 0) {
-            it = self->v170.erase(it);
+            it = this->v170.erase(it);
         } else {
             it++;
         }
     }
-    it = self->v180.begin();
-    while (it != self->v180.end()) {
+    it = this->v180.begin();
+    while (it != this->v180.end()) {
         if (*(u8 *)&it.p->unkC != 0) {
-            it = self->v180.erase(it);
+            it = this->v180.erase(it);
         } else {
             it++;
         }
@@ -752,10 +750,7 @@ INCLUDE_ASM("nonmatchings/paf_06E630", func_000C8140);
 #endif
 
 void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
+    this->SetCallBack(0x100000, cxxp1, cxxp2);
 }
 
 #if FW_VERSION == 100
