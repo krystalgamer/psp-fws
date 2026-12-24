@@ -1710,9 +1710,49 @@ INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000053F0);
 
 INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000055F4);
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000057C0);
+/* size of the UMD drive table in idstorage (header 0xC0 + count * 20), rounded up to whole 512-byte leaves */
+s32 func_000057C0(void) {
+    s32 count = 0;
+    s32 ret;
+    u32 size;
+    s32 leaves;
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00005828);
+    ret = sceIdStorageLookup(0x102, 0x8C, &count, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    size = count * 20 + 0xC0;
+    if (size & 0x1FF) {
+        leaves = size >> 9;
+        leaves++;
+        return leaves << 9;
+    }
+    leaves = size >> 9;
+    return leaves << 9;
+}
+
+/* load the UMD drive table (size bytes, idstorage leaves 0x102...) into D_0000EC80 */
+s32 func_00005828(u32 size) {
+    s32 leaves;
+    s32 i;
+    s32 ret;
+
+    if (size & 0x1FF) {
+        leaves = size >> 9;
+        leaves++;
+    } else {
+        leaves = size >> 9;
+    }
+    for (i = 0; i < leaves; i++) {
+        ret = sceIdStorageLookup(i + 0x102, 0, D_0000EC80 + i * 0x200, 0x200);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    sceKernelDcacheWritebackRange(D_0000EC80, leaves << 9);
+    sceKernelDelayThread(5000);
+    return 0;
+}
 
 s32 func_000058D8(void) {
     __asm__ volatile("sync");
