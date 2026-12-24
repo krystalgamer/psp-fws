@@ -482,7 +482,40 @@ s32 sceNandDoMarkAsBadBlock(u32 ppn) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nandid", func_0001277C);
+static inline SceNandInfo *nandGetInfo(void) {
+    return &D_00018BCC;
+}
+
+s32 func_0001277C(void) {
+    SceNandInfo *info;
+    s32 i;
+    s32 count = 0;
+    s32 ret;
+    s32 bad;
+
+    for (i = 0; i < (info = nandGetInfo())->totalBlocks; i++) {
+        ret = func_000128FC(i * info->pagesPerBlock);
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret == 1) {
+            bad = 1;
+        } else {
+            bad = 0;
+        }
+        if (!bad) {
+            ret = sceNandTestBlock(i * D_00018BCC.pagesPerBlock);
+            if (ret < 0) {
+                sceNandDoMarkAsBadBlock(i * D_00018BCC.pagesPerBlock);
+                bad = 1;
+            }
+        }
+        if (bad) {
+            count++;
+        }
+    }
+    return count;
+}
 
 s32 func_00011358(void)
 {
@@ -490,7 +523,7 @@ s32 func_00011358(void)
     s32 i;
     s32 ret;
 
-    for (i = 0; i < (s32)D_00018BCC.totalBlocks; i++) {
+    for (i = 0; i < D_00018BCC.totalBlocks; i++) {
         ret = func_000128FC(i * D_00018BCC.pagesPerBlock);
         if (ret == 1)
             n++;
@@ -523,7 +556,7 @@ s32 func_00011488(void) {
     s32 count = 0;
     s32 ret;
 
-    for (i = 0; i < (s32)D_00018BCC.totalBlocks; i++) {
+    for (i = 0; i < D_00018BCC.totalBlocks; i++) {
         ret = sceNandEraseBlockWithRetry(i * D_00018BCC.pagesPerBlock);
         if (ret < 0) {
             count++;

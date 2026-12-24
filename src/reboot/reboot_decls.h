@@ -234,7 +234,7 @@ struct UFatBuf {
 typedef struct {
     u32 pageSize; /* 0x0 */
     u32 pagesPerBlock; /* 0x4 */
-    u32 totalBlocks; /* 0x8 */
+    s32 totalBlocks; /* 0x8 */
     u8 makerId; /* 0xC */
     u8 deviceId; /* 0xD */
     u8 padE[2];
