@@ -78,9 +78,9 @@ s32 paf::PhMenuList::SetSelected(int idx) {
         return -1;
     }
     if ((this->unk10 >> 4) & 1) {
-        ((PhMenuList100 *)this)->SetItemCol(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        this->SetItemColor(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    ((PhMenuList100 *)this)->SetItemCol(this->unk6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    this->SetItemColor(this->unk6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     this->unk6D0 = idx;
     this->KillTimerCB(0x100000C);
     this->unk6C8 = 1;
@@ -136,7 +136,8 @@ struct PhMenuList_7B6E8 : public paf::PhList {
 
 struct Menu_7BD40;
 struct Timer_7BD40;
-extern "C" vec4 func_0007BBD4(PhMenuList100 *);
+extern "C" void func_0007BACC(void *, s32, vec4);
+extern "C" vec4 func_0007BBD4(void *);
 extern "C" void func_0007BD40(Menu_7BD40 *, Timer_7BD40 *);
 extern "C" void func_000610A4(void *, void *);
 extern "C" void func_000679A4(void *, float, float, s32);
@@ -153,9 +154,9 @@ s32 PhMenuList_7B6E8::Method(s32 idx) {
         return -1;
     }
     if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        ((PhMenuList100 *)self)->SetItemCol(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        func_0007BACC(self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    ((PhMenuList100 *)self)->SetItemCol(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    func_0007BACC(self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     self->startY = self->curY;
     self->endY = -self->unk334 * fidx;
     self->startW = self->curW;
@@ -213,7 +214,7 @@ void PhMenuList100::SwapItems(s32 from, s32 to) {
             col.y = 1.0f;
             col.z = 1.0f;
             col.w = 1.0f;
-            this->SetItemCol(i, col);
+            func_0007BACC(this, i, col);
         }
     }
 }
@@ -227,31 +228,31 @@ static inline vec4 mk_vec4(float x, float y, float z, float w) {
     return v;
 }
 
-void PhMenuList100::SetItemCol(s32 idx, vec4 col) {
+void paf::PhMenuList::SetItemColor(s32 idx, vec4 col) {
     if (idx < this->unk344 || idx > this->unk348) {
         return;
     }
     s32 slot = idx % (this->unk33C + 1);
-    for (u32 i = 0; i < this->unk6B8[slot].count; i++) {
-        PhMenuItemWidget *w = this->unk6B8[slot][i];
+    for (u32 i = 0; i < this->rows[slot].count; i++) {
+        paf::PhWidget *w = this->rows[slot][i];
         if (w->unk1EC == 2) {
-            func_000767EC(w, 0, (s32)&col);
+            func_000767EC((PhMenuItemWidget *)w, 0, (s32)&col);
         }
     }
 }
 
-vec4 PhMenuList100::GetItemSize() {
+vec4 paf::PhMenuList::GetCurSize() {
     vec4 res = mk_vec4(0.0f, 0.0f, 0.0f, 1.0f);
     s32 sel = this->unk6D0;
     if (sel < this->unk344 || sel > this->unk348) {
         return res;
     }
     s32 slot = sel % (this->unk33C + 1);
-    PhMenuItemWidget *w = this->unk6B8[slot][0];
-    if (((w->flags >> 12) & 1) == 0) {
-        ((paf::PhWidget *)w)->vfunc94(0x12, res.x);
+    paf::PhWidget *w = this->rows[slot][0];
+    if (((w->unk10 >> 12) & 1) == 0) {
+        w->vfunc94(0x12, res.x);
     }
-    float f = this->unk320;
+    float f = this->unk320.x;
     if (f != 0.0f) {
         res.x = f;
     }
@@ -313,7 +314,7 @@ struct Menu_7BD40 {
 void Menu_7BD40::OnTimer(Timer_7BD40 *timer) {
     float t = timer->t;
     if (this->dirty != 0) {
-        vec4 sz = func_0007BBD4((PhMenuList100 *)this);
+        vec4 sz = func_0007BBD4(this);
         if (sz.x != 0.0f) {
             this->startW = this->curW;
             this->endW = sz.x;

@@ -271,7 +271,7 @@ public:
     PAF_VSLOT(29b);
 #endif
     virtual int SetTexture(const SurfaceRCPtr<Surface> &tex, int id); /* +0xA8 (1.00), +0xAC (2.50+) */
-    PAF_VSLOT(2B);
+    virtual int vfuncAC(SurfaceRCPtr<Surface> *tex, int id);          /* +0xAC (1.00) */
     virtual int vfuncB0(const void *text, int a);          /* +0xB0 (1.00; auth: label text, a module wide string) */
     virtual int vfuncB4(void *text, int a);                /* +0xB4 (1.00; vshmain: read a label's wide text into a VWStr) */
     virtual int SetFocus(paf::PhEvent *, bool);                          /* +0xB8 (1.00) */
@@ -394,7 +394,15 @@ public:
 
 class PhSRender {
 public:
+#if FW_VERSION == 100
+    void *vt;
+    s32 f4;
+    s32 f8;
+    u32 fC;
+    s32 f10;
+#else
     u8 unk0[0x14];
+#endif
     int GetStyle(int, bool&) const;
     int GetStyle(int, int&) const;
     int GetStyle(int, float&) const;
@@ -512,6 +520,8 @@ public:
     void SetMenuSize(vec4 const &);
     s32 SetMenuItemStyle(s32, s32, s32);
 #if FW_VERSION == 100
+    void SetItemColor(s32 idx, vec4 col);
+    vec4 GetCurSize();
     bool unk6C8;
     u8 pad6C9[3];
     s32 unk6CC;
@@ -746,11 +756,9 @@ class PhText : public PhWidget {
 public:
     PhText(PhWidget *parent, PhAppear *appear);
     virtual ~PhText();
-#if FW_VERSION == 100
     s32 unk330;
     u8 unk334;
     u8 unk335;
-#endif
     static const char *WidgetType();
     void ShowCaret(bool);
     void GetFirstLine() const;
@@ -890,9 +898,32 @@ public:
 class MessageBox {
 public:
     struct SpaceInfo {
-        u8 unk0[0x10];              /* size not verified (<= 0x10: common_gui 1.00) */
+        float unk0;
+        float unk4;
+        float unk8;
+        float unkC;
     };
 #if FW_VERSION == 100
+    struct MsgBoxCfg {
+        u8 pad0[0x1C];
+        float unk1C;
+        u8 pad20[0x24];
+        float unk44;
+    };
+    struct MsgBoxVec {
+        void *data;
+        s32 size;
+    };
+    float unk0;
+    float unk4;
+    u8 pad8[0x1C];
+    float unk24;
+    u8 pad28[0x90];
+    MsgBoxVec vecB8;
+    u8 padC0[0x28];
+    float unkE8;
+    MsgBoxCfg *unkEC;
+    void GetTextSize(float *out_w, float *out_h);
     void GetSpaceInfo(SpaceInfo *info);
 #else
     int GetSpaceInfo(SpaceInfo *info);

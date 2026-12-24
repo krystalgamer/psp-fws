@@ -412,8 +412,8 @@ struct Obj_C9A34 {
     void SetSize(float bw, float bh);
 };
 
-void Obj_C990C::Method(float *out_w, float *out_h) {
-    Vec_C990C *v = &this->vecB8;
+void paf::MessageBox::GetTextSize(float *out_w, float *out_h) {
+    MsgBoxVec *v = &this->vecB8;
     for (s32 i = 0; i < v->size; i++) {
         vec4 sz;
         void **w = (*(void ***) ((u8 *) this->vecB8.data + (i << 2)));
@@ -577,7 +577,7 @@ void Obj_C9C60::Method() {
 
     float w = 0.0f;
     float h = 0.0f;
-    ((Obj_C990C *)self)->Method(&w, &h);
+    ((paf::MessageBox *)self)->GetTextSize(&w, &h);
     func_000C99E0((Unk_func_000C99E0_0 *)self);
     paf::PhText *txt = self->unk8C;
     if ((u32)txt->GetLineCount() < 8 && txt->GetLineCount() != 0) {
@@ -1650,12 +1650,10 @@ struct MsgBoxLayout_72FA8 {
 
 void paf::MessageBox::GetSpaceInfo(paf::MessageBox::SpaceInfo *info) {
     float w, h;
-    ((Obj_C990C *)this)->Method(&w, &h);
-    MsgBoxLayout_72FA8 *self = (MsgBoxLayout_72FA8 *)this;
-    float *out = (float *)info;
-    out[0] = self->unk0;
-    out[1] = (float)((double)(self->unkE8 - self->unk24) * 0.5 - (double)self->unkEC->unk1C - (double)h - (double)self->unk4);
-    out[2] = self->unkE8;
+    this->GetTextSize(&w, &h);
+    info->unk0 = this->unk0;
+    info->unk4 = (float)((double)(this->unkE8 - this->unk24) * 0.5 - (double)this->unkEC->unk1C - (double)h - (double)this->unk4);
+    info->unk8 = this->unkE8;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_6FE18", _ZN3paf10MessageBox12GetSpaceInfoEPNS0_9SpaceInfoE);

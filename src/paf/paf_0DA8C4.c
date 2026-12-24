@@ -153,7 +153,7 @@ extern "C" const float D_00199D14;
 
 int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
-    ((struct PafCameraVtable *) ((struct PafCameraObj *) this)->vtable)->vAC(this, &tex, 2);
+    this->vfuncAC(&tex, 2);
     if (tex.ptr != 0) {
         this->SetStyle(2, 0xD, true);
         float a = D_00199D14;
