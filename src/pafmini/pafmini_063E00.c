@@ -59,22 +59,24 @@ extern "C" Itq_0004D140 *func_0004D140(Itq_0004D140 *r, Lsq_0004D140 *l, Itq_000
 }
 
 
-struct ListHost_4D1D0 { char ** Method(); };
-char ** ListHost_4D1D0::Method() {
-    register char *head __asm__("$3") = ((char **)this)[0]; /* stand-in */
-    char *n = *(char **)(head + 4);
-    while (n != head) {
-        char *next = *(char **)(n + 4);
+struct LNode_4D1D0 { LNode_4D1D0 *prev; LNode_4D1D0 *next; };
+struct ListHost_4D1D0 {
+    LNode_4D1D0 *head;
+    s32 count;
+    LNode_4D1D0 *Method();
+};
+LNode_4D1D0 *ListHost_4D1D0::Method() {
+    LNode_4D1D0 *n = this->head->next;
+    while (n != this->head) {
+        LNode_4D1D0 *next = n->next;
         sce_paf_private_free2(n);
-        head = ((char **)this)[0];
         n = next;
     }
-    __asm__("" : "+r"(head)); /* stand-in */
-    *(char **)(head + 4) = head;
-    ((char **)this)[1] = 0;
+    this->head->next = this->head;
+    this->count = 0;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    register char **r __asm__("$2") = (char **)((char **)this)[0]; /* stand-in */
-    *r = (char *)r;
+    LNode_4D1D0 *r = this->head;
+    r->prev = r;
     return r;
 }
 
