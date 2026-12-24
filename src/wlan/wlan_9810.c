@@ -409,7 +409,55 @@ s32 func_0000A898(u8 *dev, void *src, u32 len)
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000A98C(SceWlanMac *mac, s32 cmd, void *arg) {
+    s32 ret;
+    SceWlanMsg *msg;
+    u32 *mode = arg;
+    u16 *id = arg;
+
+    ret = 0x80410D0C;
+    if ((mac->status & 1) == 0)
+        return ret;
+    switch (cmd) {
+    case 0x202:
+        if (*mode == 1)
+            return func_00006B04(mac);
+    case 0x201:
+        id[0] = mac->chip.id[0];
+        id[1] = mac->chip.id[1];
+        id[2] = mac->chip.id[2];
+        break;
+    }
+    ret = 0x80410D0E;
+    if (mac->regWrite == NULL)
+        return ret;
+    ret = mac->regWrite(mac, cmd, arg);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case -5:
+        msg = func_0000840C(mac->sc, sizeof(SceWlanMsg));
+        msg->cmd = 0xC0000000;
+        sceKernelSendMbx(mac->sc->mbx, msg);
+        ret = 0x80410D0C;
+        break;
+    case -2:
+        ret = 0x80410D04;
+        break;
+    case -3:
+        ret = 0x80410D11;
+        break;
+    default:
+        ret = 0x80410D0D;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A98C);
+#endif
 
 s32 func_0000AAB0(SceWlanMac *mac) {
     SceWlanMlmeBuf *b = mac->sync->buf;
