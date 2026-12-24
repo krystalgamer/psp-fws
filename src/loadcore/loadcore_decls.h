@@ -14,11 +14,11 @@ typedef struct {
     u8 modVersion[2]; /* 0x2 */
     char modName[27]; /* 0x4 */
     char terminal; /* 0x1F */
-    void *gpValue; /* 0x20 */
-    void *entTop; /* 0x24 */
-    void *entEnd; /* 0x28 */
-    void *stubTop; /* 0x2C */
-    void *stubEnd; /* 0x30 */
+    u8 *gpValue; /* 0x20 */
+    struct SceResidentLibraryEntryTable *entTop; /* 0x24 */
+    struct SceResidentLibraryEntryTable *entEnd; /* 0x28 */
+    struct SceStubLibraryEntryTable *stubTop; /* 0x2C */
+    struct SceStubLibraryEntryTable *stubEnd; /* 0x30 */
 } SceModuleInfo;
 
 /* standard ELF32 structures (loadelf.c; .lib.ent/.lib.stub section scan) */
@@ -90,7 +90,7 @@ typedef struct {
     s32 decompressionMemId; /* 0x18 */
     void *fileBase; /* 0x1C */
     s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */
-    void *topAddr; /* 0x24 */
+    u32 topAddr; /* 0x24 */
     u32 entryAddr; /* 0x28 */
     u32 unk2C;
     u32 modCodeSize; /* 0x30 */
@@ -138,7 +138,7 @@ typedef struct SceSysmemUidCB {
 } SceSysmemUidCB;
 
 /* library entry tables as in the module files (.lib.ent / .lib.stub) */
-typedef struct {
+typedef struct SceResidentLibraryEntryTable {
     const char *libName; /* 0x0 */
     u16 version; /* 0x4 */
     u16 attribute; /* 0x6 */
@@ -147,7 +147,7 @@ typedef struct {
     u16 stubCount; /* 0xA */
     u32 *entryTable; /* 0xC */
 } SceResidentLibraryEntryTable;
-typedef struct {
+typedef struct SceStubLibraryEntryTable {
     const char *libName; /* 0x0 */
     u16 version; /* 0x4 */
     u16 attribute; /* 0x6 */
@@ -561,6 +561,15 @@ typedef struct {
     u8 r_type;
     u8 r_sym[3];
 } SceElf32Rel;
+
+/* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */
+typedef struct {
+    u32 r_offset;
+    u8 r_type;
+    u8 r_ofsBase; /* segment that holds the relocated word */
+    u16 r_addrBase; /* segment whose address is added */
+} SceElf32PspRel;
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
 
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);
 

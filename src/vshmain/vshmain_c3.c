@@ -100,26 +100,26 @@ s32 VmMainC0::LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize) {
                 ret = -0x3F6;
                 goto freeImage;
             }
-            paf::SurfaceRCPtr<Rc_0000F510> clut(0);
+            paf::SurfaceRCPtr<paf::SurfaceCLUT> clut(0);
             switch (img->clutMode) {
             case 0:
             case 1:
             case 2: {
                 void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
                 ImageMode mode = img->clutMode;
-                clut = (Rc_0000F510 *) ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 1);
+                clut = ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 1);
                 break;
             }
             case 3: {
                 void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
                 ImageMode mode = img->clutMode;
-                clut = (Rc_0000F510 *) ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 2);
+                clut = ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 2);
                 break;
             }
             }
             if (clut.ptr != 0) {
-                ((paf::SurfaceCLUT *) clut.ptr)->Copy(clutData.pixels);
-                surf.ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *) &clut);
+                clut.ptr->Copy(clutData.pixels);
+                surf.ptr->AttachCLUT(clut);
             } else {
                 surf = 0;
                 flags[kind] = 0;

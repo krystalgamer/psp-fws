@@ -319,7 +319,34 @@ s32 func_00010E20(s32 mode, void *user, void *spare) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_nandid", func_00010F6C);
+s32 func_00010F6C(void) {
+    u8 id[2];
+    s32 i;
+    s32 ret;
+
+    ret = sceNandReadId(id, sizeof(id));
+    if (ret < 0) {
+        return ret;
+    }
+    D_00016CF4.makerId = id[0];
+    D_00016CF4.deviceId = id[1];
+    D_00016CF4.pageSize = 0;
+    D_00016CF4.pagesPerBlock = 0;
+    D_00016CF4.totalBlocks = 0;
+    ret = 0;
+    for (i = 0; i < 17; i++) {
+        if (D_00014E40[i].makerId == id[0] && D_00014E40[i].deviceId == id[1]) {
+            ret = 1;
+            break;
+        }
+    }
+    if (ret) {
+        D_00016CF4.pageSize = D_00014E40[i].pageSize;
+        D_00016CF4.pagesPerBlock = D_00014E40[i].pagesPerBlock;
+        D_00016CF4.totalBlocks = D_00014E40[i].totalBlocks;
+    }
+    return 0;
+}
 
 static inline s32 writeBlockInline(u32 ppn, void *user, void *spare) {
     s32 ret = sceNandEraseBlockWithRetry(ppn);

@@ -277,9 +277,96 @@ void func_00002128(vsh::ContentInfo *info, float t1, float t2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_0005CC", _ZN3vsh11ContentInfo4HomeEff);
+// symbol: _ZN3vsh11ContentInfo4HomeEff
 
-INCLUDE_ASM("nonmatchings/common_gui_0005CC", _ZN3vsh11ContentInfo4MenuEff);
+void vsh::ContentInfo::Home(float t1, float t2) {
+    unk28 = 0;
+    unk40 = vec4(144.0f, 80.0f, 0.0f, 1.0f);
+    if (unk24 == 0x100) {
+        unk30 = vec4(-168.0f, 0.0f, 0.0f, 1.0f);
+    } else if (unk24 == 0x1000) {
+        unk30 = vec4(-130.0f, 0.0f, 0.0f, 1.0f);
+    } else {
+        unk30 = vec4(-148.0f, 0.0f, 0.0f, 1.0f);
+    }
+    if (unk14 != 0) {
+        float frame = 0.0f;
+        if (unk14->GetCurrentMotion() == 0) {
+            frame = unk14->GetFrame();
+            if (frame > 30.0f) {
+                frame = 0.0f;
+            } else {
+                frame = 30.0f - unk14->GetFrame();
+            }
+        }
+        unk14->SetCurrentMotion(0, 0.0f);
+        unk14->SetFrameRepeat(0);
+        unk14->SetFrameRate(240.0f);
+        unk14->SetFrame(frame);
+    }
+    if (unk4 != 0) {
+        unk4->SetAnim(0x1000001, t1, t2, 4, unk30);
+    }
+    if (unk10 != 0) {
+        unk10->BlinkStart(0.0f);
+    }
+}
+
+// symbol: _ZN3vsh11ContentInfo4MenuEff
+
+void vsh::ContentInfo::Menu(float t1, float t2) {
+    unk28 = 1;
+    unk40 = vec4(144.0f, 80.0f, 0.0f, 1.0f);
+    /* both arms are the same; without the test the two copies above and below are scheduled together */
+    if (unk24 == 0x100) {
+        unk30 = vec4(-168.0f, 0.0f, 0.0f, 1.0f);
+    } else {
+        unk30 = vec4(-168.0f, 0.0f, 0.0f, 1.0f);
+    }
+    if (unk14 != 0) {
+        float frame = 0.0f;
+        if (unk14->GetCurrentMotion() == 1) {
+            frame = unk14->GetFrame();
+            if (frame > 30.0f) {
+                frame = 0.0f;
+            } else {
+                frame = 30.0f - unk14->GetFrame();
+            }
+        }
+        unk14->SetCurrentMotion(1, 0.0f);
+        unk14->SetFrameRepeat(0);
+        unk14->SetFrameRate(240.0f);
+        unk14->SetFrame(frame);
+    }
+    if (unk2C == true) {
+        if (unk14 != 0) {
+            unk14->SetAnim(0x1000003, t1, t2, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        } else if (unk8 != 0) {
+            unk8->SetAnim(0x1000003, t1, t2, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        }
+        if (unkC != 0) {
+            unkC->SetAnim(0x1000002, t1 + 0.0f, t2 + 300.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        }
+        if (unk10 != 0) {
+            unk10->SetLabelAlpha(1.0f, t1 + 0.0f, t2 + 300.0f);
+        }
+        if (unk1C != 0) {
+            unk1C(unk20);
+        }
+    }
+    if (unk4 != 0) {
+        unk4->SetAnim(0x1000001, t1, t2, 4, unk30);
+    }
+    if (unk10 != 0) {
+        if (unk24 != 0x1000) {
+            unk10->IconSize(unk40, t1, t2);
+        }
+        unk10->BlinkEnd(10.0f);
+    }
+    if (unk18 != 0) {
+        unk18->SetAnim(0x1000004, t1, t2, 4, unk40);
+    }
+}
 
 // symbol: _ZN3vsh11ContentInfo4InfoEff
 
