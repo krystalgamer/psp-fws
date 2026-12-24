@@ -60,29 +60,9 @@ struct Tag39DD0 {
     }
 };
 
-struct Parser39DD0 {
-    void **vt;
-    u8 pad04[0x14];
-    s32 enc1;   // 0x18 (sp+0x28)
-    s32 enc2;   // 0x1C (sp+0x2C)
-    u8 pad20[0x8];
-    s32 frames; // 0x28 (sp+0x38)
-    s32 codec;  // 0x2C (sp+0x3C)
-    s32 f30;    // 0x30 (sp+0x40)
-    u8 pad34[0xC];
-
-    Parser39DD0() { new (this) Class_0005F7C8(); }
-    ~Parser39DD0() { ((Class_0005F7C8 *)this)->Class_0005F7C8::~Class_0005F7C8(); }
-    s32 Open(const char *p) { return ((Class_0005E718 *)this)->Class_0005E718::Open(p); }
-    s32 Load() { return ((Class_0005F7C8 *)this)->Class_0005F7C8::Load(); }
-    void Close() { ((Class_0005E718 *)this)->Class_0005E718::Close(); }
-    s32 GetU16(s32 off) { return ((Class_0005E718 *)this)->GetU16(off); }
-    s32 Read(s32 off, void *buf, s32 len) {
-        return ((s32 (*)(Parser39DD0 *, s32, void *, s32))vt[0x28 / 4])(this, off, buf, len);
-    }
-    Tag39DD0 *Start(s32 id) { return (Tag39DD0 *)((Class_0005F800 *)this)->Class_0005F800::Start(id); }
-    Tag39DD0 *StartEx(s32 id, s32 *outOff) { return (Tag39DD0 *)((Class_0005F800 *)this)->Class_0005F800::StartEx(id, outOff); }
-};
+static inline s32 parser_read_at(Class_0005F7C8 &p, s32 off, void *buf, s32 len) {
+    return ((s32 (*)(Class_0005F7C8 *, s32, void *, s32))(*(void ***)&p)[0x28 / 4])(&p, off, buf, len);
+}
 
 struct Path39DD0 {
     Class_0005CFA0 path;
@@ -159,7 +139,7 @@ s32 Obj39DD0::Method_39DD0() {
     this->f7C = -1;
     this->f8C = 0;
 
-    Parser39DD0 parser;
+    Class_0005F7C8 parser;
     s32 ret = parser.Open(this->getPath());
     if (ret >= 0) {
         ret = parser.Load();
@@ -169,10 +149,10 @@ s32 Obj39DD0::Method_39DD0() {
             char titleBuf[0x202];
             s32 titleEnc = 0;
             s32 titleLen = -1;
-            s32 e2 = parser.enc2;
+            s32 e2 = parser.unk1C;
             if ((e2 >> 8) != 0) {
                 sce_paf_private_memset(titleBuf, 0, 0x202);
-                ret = parser.Read(0x120, titleBuf, 0x200);
+                ret = parser_read_at(parser, 0x120, titleBuf, 0x200);
                 if (ret >= 0) {
                     titleEnc = e2;
                     for (titleLen = 0; titleLen < 0x200; titleLen += 2) {
@@ -183,10 +163,10 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
             if (titleLen < 0) {
-                s32 e1 = parser.enc1;
+                s32 e1 = parser.unk18;
                 if ((e1 >> 8) != 0) {
                     sce_paf_private_memset(titleBuf, 0, 0x202);
-                    ret = parser.Read(0x20, titleBuf, 0x100);
+                    ret = parser_read_at(parser, 0x20, titleBuf, 0x100);
                     if (ret >= 0) {
                         titleEnc = e1;
                         for (titleLen = 0; titleLen < 0x100; titleLen++) {
@@ -204,7 +184,7 @@ s32 Obj39DD0::Method_39DD0() {
             }
 
             {
-                Tag39DD0 *t1 = parser.Start(1);
+                Tag39DD0 *t1 = (Tag39DD0 *)parser.Start(1);
                 if (t1 != 0) {
                     s32 enc = t1->enc >> 8;
                     if (enc != 0) {
@@ -223,7 +203,7 @@ s32 Obj39DD0::Method_39DD0() {
             }
 
             {
-                Tag39DD0 *t3 = parser.Start(3);
+                Tag39DD0 *t3 = (Tag39DD0 *)parser.Start(3);
                 if (t3 != 0) {
                     s32 enc = t3->enc >> 8;
                     if (enc != 0) {
@@ -242,7 +222,7 @@ s32 Obj39DD0::Method_39DD0() {
             }
 
             {
-                Tag39DD0 *t17 = parser.Start(0x17);
+                Tag39DD0 *t17 = (Tag39DD0 *)parser.Start(0x17);
                 if (t17 != 0) {
                     s32 enc = t17->enc >> 8;
                     if (enc != 0) {
@@ -263,7 +243,7 @@ s32 Obj39DD0::Method_39DD0() {
             char dirBuf[0x402];
             sce_paf_private_memset(dirBuf, 0, 0x402);
             {
-                Tag39DD0 *t4b = parser.Start(0x4B);
+                Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
                 if (t4b != 0) {
                     if (t4b->size >= 0x10) {
                         char *str = (char *)(t4b->data + 0xC);
@@ -303,7 +283,7 @@ s32 Obj39DD0::Method_39DD0() {
             char coverBuf[0x402];
             sce_paf_private_memset(coverBuf, 0, 0x402);
             {
-                Tag39DD0 *t41 = parser.Start(0x41);
+                Tag39DD0 *t41 = (Tag39DD0 *)parser.Start(0x41);
                 if (t41 != 0) {
                     if ((t41->enc >> 8) != 0 && t41->size >= 0x10) {
                         char *str = (char *)(t41->data + 0xC);
@@ -357,8 +337,8 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
 
-            s32 codec = parser.codec;
-            this->f8C = parser.f30;
+            s32 codec = parser.unk2C;
+            this->f8C = parser.unk30;
             s32 mode = (codec >> 1) & 7;
             switch (mode) {
             case 0:
@@ -366,7 +346,7 @@ s32 Obj39DD0::Method_39DD0() {
                 this->f5C = 0;
                 break;
             case 1: {
-                Tag39DD0 *t52 = parser.Start(0x52);
+                Tag39DD0 *t52 = (Tag39DD0 *)parser.Start(0x52);
                 s32 err = 0;
                 if (t52 != 0) {
                     if (t52->size >= 0x10 && t52->data != 0) {
@@ -415,10 +395,10 @@ s32 Obj39DD0::Method_39DD0() {
         }
         switch (this->f5C) {
         case 0:
-            this->f84 = (parser.frames * 1024) / 44100;
+            this->f84 = (parser.unk28 * 1024) / 44100;
             break;
         case 1:
-            this->f84 = (parser.frames * 2048) / 44100;
+            this->f84 = (parser.unk28 * 2048) / 44100;
             break;
         default:
             this->f84 = -1;
