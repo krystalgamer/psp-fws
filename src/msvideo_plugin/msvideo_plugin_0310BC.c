@@ -158,6 +158,7 @@ public:
     s32 f3A0;               /* +0x3A0 */
     u32 pad3A4;
     Cx_00064AD8 cond3A8;    /* +0x3A8..+0x3BC */
+    s32 Method_283D8(const char *str);
 };
 
 Class_00049058::Class_00049058()
@@ -218,9 +219,9 @@ Class_00049058::Class_00049058()
 
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
-    func_00028B6C((MsvPoolPair *)this);
+    func_00028B6C(this);
     if (p94 != 0) {
-        func_00028784((VideoStateObj *)(this));
+        func_00028784(this);
         func_0002952C(p94);
     }
     if (p38C != 0) {
@@ -290,31 +291,31 @@ struct Obj283D8 {
     s32 Method_283D8(const char *str);
 };
 
-extern "C" s32 func_00034A3C(s32, const char *);
-extern "C" void func_00033944(Obj283D8 *);
+extern "C" s32 func_00034A3C(void *, const char *);
+extern "C" void func_00033944(Class_00049058 *);
 
-s32 Obj283D8::Method_283D8(const char *str) {
-    func_000250D4((VideoStateObj *)&this->mtx394);
+s32 Class_00049058::Method_283D8(const char *str) {
+    func_000250D4((VideoStateObj *)&this->lock394);
     if (sce_paf_private_strlen((s32)str) == 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
         return -1;
     }
-    if (this->f90 == 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
+    if (this->p90 == 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
         return -1;
     }
-    if (func_000294D8((s32 **)&this->f94) != 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
+    if (func_000294D8((s32 **)&this->p94) != 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
         return -1;
     }
-    if (func_00034A3C(this->f94, str) != 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->mtx394));
+    if (func_00034A3C(this->p94, str) != 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
         return -1;
     }
-    func_000287A4((VideoStateObj *)((void *)this), 0, 1);
-    this->f36C = 1;
+    func_000287A4(this, 0, 1);
+    this->state36C = 1;
     func_00033944(this);
-    func_000250F0((VideoStateObj *)((s32)&this->mtx394));
+    func_000250F0((VideoStateObj *)((s32)&this->lock394));
     return 0;
 }
 #else

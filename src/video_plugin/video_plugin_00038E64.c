@@ -22,7 +22,7 @@ extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[]
 extern u8 *D_00045A6C;
 extern s32 D_000463A8;
 extern u8 *D_000463AC[3];
-void func_0003E79C(char *);
+void func_0003E79C(CThread *);
 void func_0003EED8(char *);
 s32 sceMpegQueryMemSize(s32);
 s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
@@ -92,7 +92,7 @@ struct Thread38E8C : public CThread {
     void *ringbuf54;
     u8 pad58[4];
     u8 obj5C[0x10];
-    Thread38E8C() { func_0003E79C((char *)this); }
+    Thread38E8C() { func_0003E79C(this); }
     void *GetRingBuf() { return ringbuf54; }
 };
 
@@ -936,7 +936,7 @@ s32 VideoStateObj::Method_3AB08(s32 *out) {
 
 s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
     s32 ret = 0;
-    if (*(s32 *)((u8 *) this + 0x12C) == 0) {
+    if (this->streamLang[1] == 0) {
         ret = 0x501;
         out->cur = 1;
         out->total = 0;
@@ -944,16 +944,16 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
         out->langLo = 0;
         out->isFirst = 0;
     } else {
-        s32 idx = *(s32 *)((u8 *) this + 0x3C0) + 1;
-        if (*(s32 *)((u8 *) this + idx * 4 + 0x128) == 0) {
+        s32 idx = this->unk3C0 + 1;
+        if (this->streamLang[idx] == 0) {
             idx = 0;
         }
         s32 n = idx + 1;
         out->cur = n;
         out->total = n;
-        out->langHi = ((u8 *) this)[idx * 4 + 0x129];
+        out->langHi = ((u8 *)&this->streamLang[idx])[1];
         out->isFirst = (idx == 0);
-        out->langLo = ((u8 *) this)[idx * 4 + 0x128];
+        out->langLo = ((u8 *)&this->streamLang[idx])[0];
     }
     out->extra = 0x3031;
     return ret;

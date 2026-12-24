@@ -645,7 +645,7 @@ void func_000898F0(struct Unk_func_000898F0_0 *arg0) {
     sceKernelDeleteEventFlag(arg0->unk4);
 }
 
-void func_000A4750(char *arg0) {
+void func_000A4750(void *arg0) {
     sceKernelDeleteEventFlag(((struct PafCond *) arg0)->evflag);
 }
 
@@ -765,11 +765,11 @@ extern "C" vec4 &func_0008A5F8(vec4 &a, vec4 const &b) {
     return a;
 }
 
-void *func_000A4D30(void *arg0, float fparg0) {
-    ((struct PafVec4F *) arg0)->x = (float) (((struct PafVec4F *) arg0)->x * fparg0);
-    ((struct PafVec4F *) arg0)->y = (float) (((struct PafVec4F *) arg0)->y * fparg0);
-    ((struct PafVec4F *) arg0)->z = (float) (((struct PafVec4F *) arg0)->z * fparg0);
-    ((struct PafVec4F *) arg0)->w = (float) (((struct PafVec4F *) arg0)->w * fparg0);
+vec4 *func_000A4D30(vec4 *arg0, float fparg0) {
+    arg0->x = (float) (arg0->x * fparg0);
+    arg0->y = (float) (arg0->y * fparg0);
+    arg0->z = (float) (arg0->z * fparg0);
+    arg0->w = (float) (arg0->w * fparg0);
     return arg0;
 }
 
@@ -792,8 +792,8 @@ extern "C" float *func_0008A678(float *v, float s) {
     return v;
 }
 
-float func_0008A6D0(void *arg0, void *arg1) {
-    return (((struct PafVec4F *) arg0)->x * ((struct PafVec4F *) arg1)->x) + (((struct PafVec4F *) arg0)->y * ((struct PafVec4F *) arg1)->y) + (((struct PafVec4F *) arg0)->z * ((struct PafVec4F *) arg1)->z);
+float func_0008A6D0(vec4 *arg0, vec4 *arg1) {
+    return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
 
 extern "C" vec4 func_0008A700(vec4 const &a, vec4 const &b) {

@@ -1233,9 +1233,10 @@ struct Class_00043250_Sub {
     s32 m44;
     void **m48;
     Class_00043250_SubVt *m4C;
-    u8 pad50[8];
+    void *f50;
+    void *f54;
     CMutex mtx58;
-    volatile s32 m60;
+    volatile long m60;
     u8 pad64[0xC];
     volatile s32 m70;
     u8 pad74[4];
@@ -1266,8 +1267,9 @@ struct Class_00043250_Sub {
     u8 padCC[0xD8 - 0xCC];
 #endif
     volatile s32 mD8;
-    s32 mDC;
-    u8 padE0[0xE5 - 0xE0];
+    volatile s32 mDC;
+    s32 mE0;
+    u8 padE4;
     volatile u8 mE5;
     u8 padE6[2];
     s32 mE8;
@@ -1279,6 +1281,13 @@ struct Class_00043250_Sub {
     u8 pad110[0x190 - 0x110];
     u8 m190;
     u8 pad191[0x724 - 0x191];
+#if FW_VERSION == 100 && defined(__cplusplus)
+    void Method_3878C();
+    void Method_3893C();
+    void Method_38A9C();
+    void Method_38BE8(struct Arg_38BE8 *arg);
+    void Method_38CFC(struct Arg_38CFC *arg);
+#endif
 };
 
 /* the object at Class_00043250::m764 */
@@ -1551,9 +1560,29 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct Rc446E8 {
+    void (**vt)(Rc446E8 *);
+    s32 cnt;
+};
+struct Prim446E8 {
+    void *vptr;
+    u8 pad04[0x60];
+    Rc446E8 *rc;
+    u8 pad68[0x58];
+};
 /* vtable _ZTV14Class_000446E8 is data (vptr = label - 8 + 8) */
 class Class_000446E8 {
 public:
+    u32 pad04;
+    void *vptr08;
+    u8 pad0C[0x24];
+    Prim446E8 prim30;
+    Rc446E8 *rcF0;
+    u8 padF4[0xC];
+    Prim446E8 prims[4];
+    u8 pad400[0x20];
+    Rc446E8 *rc420;
+    Rc446E8 *rc424;
     virtual ~Class_000446E8();
 };
 #endif

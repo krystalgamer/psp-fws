@@ -34,6 +34,12 @@ struct PafAnimTimer {
     u8 paused;
 };
 
+struct Unk_func_00000490_0 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };
@@ -945,7 +951,7 @@ public:
     struct Alloc2 { u8 pad[16]; Alloc2() {} };
     struct Map00 { void **data; u32 size; u32 cap; u32 unk; Map00(); };
     struct Map10 { u8 data[0x10]; Map10(); };
-    struct Vec28 { s32 a, b, c; Vec28(); };
+    struct Vec28 : Unk_func_00000490_0 { Vec28(); };
     Map00 m00;
     Map10 m10;
     void *surfBuf;
@@ -1935,7 +1941,8 @@ struct Unk_D_001A4E1C {
 };
 
 struct Unk_D_001A7EE0 {
-    u8 pad0[0xE0];
+    u8 pad0[0xDC];
+    s32 (*unkDC)(void *, const char *, const char *);
     s32 (*unkE0)(void *, s32);
     M2C_UNK (*unkE4)(void *, s32, s32, s32, M2C_UNK);
     u8 padE8[0x4];
@@ -2208,12 +2215,6 @@ struct Unk_fullsize_downsample_1 {
 };
 
 struct Unk_func_00000480_0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-
-struct Unk_func_00000490_0 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -5070,7 +5071,13 @@ struct PafPsmf {
     u8 pad4[0x8 + LAYOUT_200_P8];
     s32 unkC;
     s32 unk10;
+#if FW_VERSION >= 282
+    s32 unk1C_282;
+#endif
     u8 *hdr;
+#if FW_VERSION >= 282
+    s32 unk24_282;
+#endif
     u8 *ep;
     u8 *stream;
     u8 *avc;
@@ -10141,7 +10148,11 @@ void func_000BF280(void *arg0);
 void func_000BF3F4(void *arg0);
 void func_000BF4C8(void *arg0);
 #if FW_VERSION == 100
-void *func_000BF7E4(void *arg0, float fparg0);
+#ifdef __cplusplus
+vec4 *func_000BF7E4(vec4 *arg0, float fparg0);
+#else
+struct PafVec4F *func_000BF7E4(struct PafVec4F *arg0, float fparg0);
+#endif
 #endif
 s32 func_000BF908(s32);
 s32 func_000C07DC(void);
@@ -11019,7 +11030,9 @@ s32 func_000EE510(void);
 #endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
-void func_000EE8DC(void *arg0, void *arg1);
+struct PhBar_EE8DC;
+struct Ev_EE8DC;
+void func_000EE8DC(struct PhBar_EE8DC *arg0, struct Ev_EE8DC *arg1);
 #else
 void func_000EE8DC(...);
 #endif
@@ -11881,10 +11894,13 @@ s32 func_00118998(struct Unk_func_00118998_0 *arg0);
 D_001A7CEC_s *func_001189E8(void);
 #endif
 #if FW_VERSION == 100
-float func_00118D54(void *arg0, void *arg1);
+#ifdef __cplusplus
+float func_00118D54(vec4 *arg0, vec4 *arg1);
+float func_00118FD8(vec4 *arg0, vec4 *arg1);
+#else
+float func_00118D54(struct PafVec4F *arg0, struct PafVec4F *arg1);
+float func_00118FD8(struct PafVec4F *arg0, struct PafVec4F *arg1);
 #endif
-#if FW_VERSION == 100
-float func_00118FD8(struct PafVec4F *arg0, void *arg1);
 #endif
 #if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0011905C(...);
@@ -12495,14 +12511,14 @@ s32 func_00168A04(struct Unk_func_00168A04_0 *arg0);
 s32 func_00168BAC(void *arg0, s32 arg1, s32 arg2);
 #endif
 void func_00169128(void);
-s32 func_0016962C(struct Unk_func_0016962C_0 *arg0, s32 arg1);
-s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1);
-s32 func_00169784(struct Unk_func_00169784_0 *arg0, s32 *arg1);
-s32 func_001697B8(struct Unk_func_001697B8_0 *arg0, s32 *arg1);
-void func_001697EC(struct Unk_func_001697EC_0 *arg0);
-void func_0016980C(struct Unk_func_0016980C_0 *arg0);
-s32 func_0016982C(struct Unk_func_0016982C_0 *arg0, s32 *arg1);
-s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1);
+s32 func_0016962C(struct PafPsmf *arg0, s32 arg1);
+s32 func_001696B0(struct PafPsmf *arg0, s32 arg1);
+s32 func_00169784(struct PafPsmf *arg0, s32 *arg1);
+s32 func_001697B8(struct PafPsmf *arg0, s32 *arg1);
+void func_001697EC(struct PafPsmf *arg0);
+void func_0016980C(struct PafPsmf *arg0);
+s32 func_0016982C(struct PafPsmf *arg0, s32 *arg1);
+s32 func_00169860(struct PafPsmf *arg0, s32 *arg1);
 s32 func_001698E4(struct Unk_func_001698E4_0 *arg0, s32 *arg1);
 s32 func_001698F8(struct Unk_func_001698F8_0 *arg0, s32 *arg1);
 u32 func_0016990C(struct Unk_func_0016990C_0 *arg0);
@@ -12744,7 +12760,9 @@ float sce_paf_private_cosf(float);
 float sce_paf_private_tanf(float);
 #endif
 float sce_paf_private_fabsf(float fparg0);
+#ifndef PAF_STDIO_IMPL
 M2C_UNK sce_paf_private_fclose(s32);
+#endif
 s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0);
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);
 s32 sce_paf_private_fflush(void);
@@ -12756,13 +12774,16 @@ void *sce_paf_private_fopen(const char *, const char *);
 #else
 M2C_UNK sce_paf_private_fopen(s32);
 #endif
+#ifndef PAF_STDIO_IMPL
 #if FW_VERSION == 100
 s32 sce_paf_private_fread(void *, s32, s32, void *);
 #else
 s32 sce_paf_private_fread(s32, s32, s32, s32);
 #endif
+#endif
 void sce_paf_private_free(void *);
 void sce_paf_private_free2(void *);
+#ifndef PAF_STDIO_IMPL
 M2C_UNK sce_paf_private_fseek(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_ftell(s32);
 #ifdef __cplusplus
@@ -12770,6 +12791,7 @@ s32 sce_paf_private_ftell(s32);
 s32 sce_paf_private_fwrite(void *, s32, s32, void *);
 #else
 M2C_UNK sce_paf_private_fwrite(...);
+#endif
 #endif
 #endif
 M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);

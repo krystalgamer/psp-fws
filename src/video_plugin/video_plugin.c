@@ -2590,7 +2590,7 @@ struct InitParam2BAC {
     s32 f38;
     s32 f3C;
     Map2BAC map40;
-    InitParam2BAC() { new ((void *)this) paf::View::InitParam(); }
+    InitParam2BAC() { new (this) paf::View::InitParam(); }
 };
 
 extern "C" void func_00002BAC(s32 arg0) {

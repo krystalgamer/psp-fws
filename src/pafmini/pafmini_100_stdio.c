@@ -1,14 +1,13 @@
 /* cflags[100]: -O2 -fno-if-conversion -fno-if-conversion2 */
 /* compiler[100]: 1.3.1 */
 /* lang: c++ */
+#define PAF_STDIO_IMPL
 #include "common.h"
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
 extern "C" long long sceIoLseek(s32 fd, long long off, s32 whence);
-struct PafFile_read { int flags; int fd; int err; int ungot; int pos; };
-extern "C" int sce_paf_private_fread(void *buf, s32 size, s32 n, void *fh) {
-    PafFile_read *f = (PafFile_read *)fh;
+extern "C" int sce_paf_private_fread(void *buf, s32 size, s32 n, ScePafFile *f) {
     char *p = (char *)buf;
     int ret;
     if ((!f || __builtin_expect(!f->flags, 1))) {

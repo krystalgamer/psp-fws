@@ -1561,7 +1561,8 @@ struct Unk_D_0003089C {
     paf::MiconRCPtr<Mp_000094E4> unk68;
     paf::MiconRCPtr<Mp_00009514> unk6C;
     VmMainContent *unk70;
-    s32 unk74;
+    u8 unk74;
+    u8 pad75[3];
     VshDims dims;           /* 0x78 */
     VmDiscInfo disc;        /* 0x8C */
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
@@ -2764,7 +2765,11 @@ void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 #ifdef __cplusplus
 s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000DC08(Unk_D_0003089C *arg0);
+#else
 void func_0000DC08(VshMainObj *arg0);
+#endif
 #ifdef __cplusplus
 void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
 #endif
@@ -2772,7 +2777,11 @@ void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
 void func_0000DCC0(Unk_D_0003089C *m);
 #endif
 void func_0000DD70(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000DD94(Unk_D_0003089C *arg0);
+#else
 void func_0000DD94(VshMainVer150_C0 *arg0);
+#endif
 #ifdef __cplusplus
 void func_0000E06C(PmPageArray *pages, const VAlloc &a);
 #endif

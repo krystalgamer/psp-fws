@@ -225,7 +225,7 @@ extern "C" void func_000117C0(void **arg0);
 extern "C" void func_00011818(L10B74 *l, void *val);
 extern "C" void func_000BF1AC(void *, void *, void *);
 extern "C" void func_000BF280(void *);
-extern "C" void func_000BF480(char *);
+extern "C" void func_000BF480(Class_0019D238 *);
 extern "C" void func_000BF4C8(void *);
 extern const char D_0016EF98[];
 extern const char D_0016EFA4[];
@@ -285,7 +285,7 @@ public:
 PSJSExecThread::PSJSExecThread(s32 prio, s32 stackSize)
     : Class_0019D238(prio, stackSize, 0), f14(0), stopped(false), f1C(0),
       mtx(D_0016EF98), cond1(&mtx, D_0016EFA4), cond2(&mtx, D_0016EFB4) {
-    func_000BF480((char *) this);
+    func_000BF480(this);
 }
 
 PSJSExecThread::~PSJSExecThread() {

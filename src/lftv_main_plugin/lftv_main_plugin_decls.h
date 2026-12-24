@@ -1090,6 +1090,7 @@ public:
 /* vtable _ZTV14Class_0005D918 is data (vptr = label - 8 + 8) */
 class Class_0005D918 : public Class_0005D948 {
 public:
+    s32 unk8;
     virtual ~Class_0005D918();
 };
 #endif
@@ -1098,7 +1099,7 @@ public:
 /* vtable _ZTV14Class_0005D700 is data (vptr = label - 8 + 8) */
 class Class_0005D700 : public Class_0005D918 {
 public:
-    u8 pad8[0x10];
+    u8 padC[0xC];
     u8 unk18;
     virtual ~Class_0005D700();
 };

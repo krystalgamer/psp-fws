@@ -123,15 +123,15 @@ INCLUDE_ASM("nonmatchings/premo_plugin_02435C", _ZN14Class_0002C1D0D2Ev);
 
 #if FW_VERSION == 352
 Class_0002C1D0::~Class_0002C1D0() {
-    ((PremoObj *)this)->unk4C = &D_0002B7F0;
-    ((PremoObj *)this)->unk30 = &D_0002AE78;
+    this->unk4C = &D_0002B7F0;
+    this->unk30 = &D_0002AE78;
 }
 #endif
 
 #if FW_VERSION < 350
 Class_0002C1D0::~Class_0002C1D0() {
-    ((PremoObj *)this)->unk44 = &D_0002B7F0;
-    ((PremoObj *)this)->unk2C = &D_0002AE78;
+    this->unk44 = &D_0002B7F0;
+    this->unk2C = &D_0002AE78;
 }
 #endif
 

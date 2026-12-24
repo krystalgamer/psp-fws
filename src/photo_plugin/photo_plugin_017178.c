@@ -1270,28 +1270,28 @@ void func_0001D564(Unk_D_00031B40 *);
 }
 
 struct VStrAlloc183B8 { ~VStrAlloc183B8() {} };
-struct VStr183B8 : public VStr {
-    VStr183B8(const char *s, const VStrAlloc183B8 & = VStrAlloc183B8()) {
-        buf = &PRX_ZERO;
-        len = 0;
-        Assign(s);
+struct VStr183B8 {
+    Str_0000389C s;
+    VStr183B8(const char *str, const VStrAlloc183B8 & = VStrAlloc183B8()) : s(Str_0000389C::NoInit()) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        s.Assign(str);
     }
-    VStr183B8(const VStr &o) {
-        buf = &PRX_ZERO;
-        len = 0;
-        VStr::operator=(o);
+    VStr183B8(const VStr &o) : s(Str_0000389C::NoInit()) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        s.VStr::operator=(o);
     }
-    VStr183B8(const VStr183B8 &o) {
-        buf = &PRX_ZERO;
-        len = 0;
-        VStr::operator=(o);
+    VStr183B8(const VStr183B8 &o) : s(Str_0000389C::NoInit()) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        s.VStr::operator=(o.s);
     }
-    ~VStr183B8() { ((Str_0000389C *)this)->~Str_0000389C(); }
 };
 
 static inline VStr183B8 operator+(const VStr183B8 &a, const char *b) {
     VStr183B8 tmp(a);
-    return VStr183B8(tmp.Append(b, sce_paf_private_strlen(b)));
+    return VStr183B8(tmp.s.Append(b, sce_paf_private_strlen(b)));
 }
 
 extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
@@ -1303,8 +1303,8 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
     if (w1 != 0 && w2 != 0 && w3 != 0) {
         w1->SetTexture(D_00031B30->GetTexture(name), 0);
         VStr183B8 s = VStr183B8(name) + D_000302C0;
-        w2->SetTexture(D_00031B30->GetTexture(s.buf), 0);
-        w3->SetTexture(D_00031B30->GetTexture(s.buf), 0);
+        w2->SetTexture(D_00031B30->GetTexture(s.s.buf), 0);
+        w3->SetTexture(D_00031B30->GetTexture(s.s.buf), 0);
     }
     ((paf::PhWidget *(*)(const char *, s32)) func_00010A38)(D_000302A8, on);
     paf::PhWidget *wp = (paf::PhWidget *) D_00031B30->FindWidget(D_000301D4);
@@ -2674,24 +2674,23 @@ struct VWAlloc7BF0 {
     ~VWAlloc7BF0() {}
 };
 
-struct WStr7BF0 : VWStr {
-    VWAlloc7BF0 alloc;
-    WStr7BF0(const VWAlloc7BF0 &a = VWAlloc7BF0()) : alloc(a) {
-        buf = (u16 *) &PRX_ZERO_W;
-        len = 0;
+struct WStr7BF0 {
+    Str_000038CC s;
+    WStr7BF0(const VWAlloc7BF0 &a = VWAlloc7BF0()) : s(Str_000038CC::NoInit()) {
+        s.buf = (u16 *) &PRX_ZERO_W;
+        s.len = 0;
     }
-    WStr7BF0(const WStr7BF0 &o) {
-        buf = (u16 *) &PRX_ZERO_W;
-        len = 0;
-        VWStr::operator=(o);
+    WStr7BF0(const WStr7BF0 &o) : s(Str_000038CC::NoInit()) {
+        s.buf = (u16 *) &PRX_ZERO_W;
+        s.len = 0;
+        s.VWStr::operator=(o.s);
     }
-    ~WStr7BF0() { ((Str_000038CC *) this)->~Str_000038CC(); }
     WStr7BF0 &operator=(const WStr7BF0 &o) {
-        VWStr::operator=(o);
+        s.VWStr::operator=(o.s);
         return *this;
     }
     WStr7BF0 &Append(const WStr7BF0 &b) {
-        return *(WStr7BF0 *) &VWStr::Append(b.buf, b.len);
+        return *(WStr7BF0 *) &s.VWStr::Append(b.s.buf, b.s.len);
     }
 };
 
@@ -2744,7 +2743,7 @@ void Unk_D_00031B40::UpdateInfoBar() {
         s1 = ((WStr7BF0 (*)(PhNamedFile *)) func_0000F110)((PhNamedFile *) self->unk4);
     }
 
-    sceVshCommonGui_D4353F96(D_00031B30->GetTexture(D_00030604), s1.buf, s2.buf);
+    sceVshCommonGui_D4353F96(D_00031B30->GetTexture(D_00030604), s1.s.buf, s2.s.buf);
 }
 #endif
 
@@ -7210,7 +7209,7 @@ s32 func_00025950(PhotoObj *arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void Arr_0000970C::Clear() {
-    VArrElem *p = this->data;
+    VArrElem *p = (VArrElem *) this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {

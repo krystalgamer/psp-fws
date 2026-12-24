@@ -598,7 +598,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005DA8);
 
 #if FW_VERSION == 100
 extern "C" void func_00005DEC(s32 a0) {
-    MsvPageCtl *o = (MsvPageCtl *) D_00065FB0;
+    MsvPageCtl *o = D_00065FB0;
     if (__builtin_expect(o != 0, 0)) {
         o->f14 = a0;
         o->v1C();
@@ -662,7 +662,7 @@ struct PageItemEFE4;
 extern "C" void func_0000D888(struct ObjD888 *o, bool a, float t);
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
-extern "C" void func_00005E30(struct Page5E30 *obj) {
+extern "C" void func_00005E30(MsvPageCtl *obj) {
     Unk_D_000663E8 *d = D_000663E8;
     if (d != 0) {
         func_0000D888((ObjD888 *)d, 0, 200.0f);
@@ -675,17 +675,17 @@ extern "C" void func_00005E30(struct Page5E30 *obj) {
             g->v18();
         }
     }
-    if (obj->m10 && obj->v9() != 0) {
-        obj->v3();
-        Page5E30 *next = 0;
-        if (obj->m18 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
-            next = (Page5E30 *)func_0000EFE4((PageItemEFE4 *)obj);
+    if (obj->f10 && obj->v24() != 0) {
+        obj->vC();
+        MsvPageCtl *next = 0;
+        if (obj->f18 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
+            next = (MsvPageCtl *)func_0000EFE4((PageItemEFE4 *)obj);
         }
-        obj->m10 = 0;
-        obj->m14 = 0;
+        obj->f10 = false;
+        obj->f14 = 0;
         if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
-            next->v10();
-            next->v6();
+            next->v28();
+            next->v18();
         }
     }
 }
@@ -694,13 +694,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005E30);
 #endif
 
 #if FW_VERSION == 100
-struct S_5F88 { s32 w0; s32 w4; };
 extern char D_000619AC[];
 extern char D_000619CC[];
-extern "C" s32 func_00005800(s32);
+extern "C" s32 func_00005800(MsvPageCtl *);
 extern "C" s32 func_0000687C(void);
 extern "C" s32 func_00006904(void);
-extern "C" void func_00006080(struct Obj6080 *obj);
+extern "C" void func_00006080(MsvPageCtl *obj);
 extern "C" void func_0000604C(void);
 extern "C" void func_00005F88(void) {
     if (D_00065FB0 == 0) {
@@ -708,11 +707,11 @@ extern "C" void func_00005F88(void) {
     }
     if (func_00000CF4() == 0) {
         if (func_00005800(D_00065FB0) != 0) {
-            func_00000C38(scePaf_BB3CBD19(((S_5F88 *) D_00065FB0)->w4, (s32) D_000619CC, -1), 9, (void (*)(void)) func_0000604C);
-        } else if (((s32 (*)(s32)) func_0000687C)(D_00065FB0) != 0) {
-            func_00000C38(scePaf_BB3CBD19(((S_5F88 *) D_00065FB0)->w4, (s32) D_000619AC, -1), 9, (void (*)(void)) func_0000604C);
-        } else if (((s32 (*)(s32)) func_00006904)(D_00065FB0) != 0) {
-            func_00000C38(scePaf_BB3CBD19(((S_5F88 *) D_00065FB0)->w4, (s32) D_000619CC, -1), 9, (void (*)(void)) func_0000604C);
+            func_00000C38(scePaf_BB3CBD19((s32) D_00065FB0->view, (s32) D_000619CC, -1), 9, (void (*)(void)) func_0000604C);
+        } else if (((s32 (*)(MsvPageCtl *)) func_0000687C)(D_00065FB0) != 0) {
+            func_00000C38(scePaf_BB3CBD19((s32) D_00065FB0->view, (s32) D_000619AC, -1), 9, (void (*)(void)) func_0000604C);
+        } else if (((s32 (*)(MsvPageCtl *)) func_00006904)(D_00065FB0) != 0) {
+            func_00000C38(scePaf_BB3CBD19((s32) D_00065FB0->view, (s32) D_000619CC, -1), 9, (void (*)(void)) func_0000604C);
         } else {
             func_00006080(D_00065FB0);
         }
@@ -778,9 +777,9 @@ struct Glob6080 {
     s32 m2C;
 };
 
-extern "C" void func_00006080(struct Obj6080 *obj) {
+extern "C" void func_00006080(MsvPageCtl *obj) {
     vsh::BusyIcon_Inc();
-    s32 w = scePaf_BB3CBD19(obj->m4, (s32)D_000619EC, -1);
+    s32 w = scePaf_BB3CBD19((s32)obj->view, (s32)D_000619EC, -1);
     func_00000C38(w, 8, 0);
     Unk_D_000663E8 *g = D_000663E8;
     if (g == 0) return;
@@ -1067,7 +1066,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006904);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00005800(MsvPageCtl *arg0) {
+#else
 s32 func_00005800(s32 arg0) {
+#endif
     s32 sp0;
     s32 var_v1;
 
@@ -4251,20 +4254,20 @@ struct Obj9C08 {
     u8 b34;
 };
 
-extern "C" void func_00009C08(struct Obj9C08 *obj) {
-    if (!obj->b10) {
+extern "C" void func_00009C08(MsvPageCtl *obj) {
+    if (!obj->f10) {
         obj->v8();
-        obj->b10 = true;
+        obj->f10 = true;
         obj->v20();
     }
-    if (obj->b18) {
+    if (obj->f18) {
         if (func_0000EF10((struct PageItemEFE4 *)obj) == 0) {
             obj->v28();
             obj->v18();
         }
     }
     if (obj->list28 != 0 && obj->b34) {
-        ((paf::PhXmList *)(obj->list28))->Redraw(obj->w30);
+        obj->list28->Redraw(obj->w30);
     }
     func_0000BD10((ObjBD10 *)obj, k_9c08_200f);
 }
@@ -4328,23 +4331,23 @@ struct PageBC20 {
 struct PageItemEFE4;
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
-extern "C" M2C_UNK func_0000BC20(float f, struct PageBC20 *obj) {
+extern "C" M2C_UNK func_0000BC20(float f, MsvPageCtl *obj) {
     if (obj->f10 != 0) {
-        if (obj->list != 0) {
-            obj->list->FocusOut(0.0f);
-            obj->list->HideFade(f, true, 0);
+        if (obj->list28 != 0) {
+            obj->list28->FocusOut(0.0f);
+            obj->list28->HideFade(f, true, 0);
         }
         if (obj->f10 != 0) {
             obj->v14();
             if (obj->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
-                PageBC20 *next = (PageBC20 *)func_0000EFE4((PageItemEFE4 *)obj);
+                MsvPageCtl *next = (MsvPageCtl *)func_0000EFE4((PageItemEFE4 *)obj);
                 if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
                     next->v28();
                     next->v18();
                 }
             }
         }
-        obj->f35 = 0;
+        obj->b35 = 0;
     }
 }
 #else
@@ -4543,10 +4546,10 @@ struct S_C06C {
     u8 b58;
 };
 
-extern "C" void func_0000C06C(struct S_C06C *obj, s32 a1, struct Ev_C06C *ev, M2C_UNK a3) {
+extern "C" void func_0000C06C(MsvPageCtl *obj, s32 a1, struct Ev_C06C *ev, M2C_UNK a3) {
     if ((ev->w8 >> 8) & 0x80) return;
     s32 idx = ev->wC;
-    obj->w2C = idx;
+    obj->unk2C = idx;
     if (idx < 0) return;
     if (obj->b58) return;
     MsvPageCtl *p = D_00065FB8;
@@ -4669,67 +4672,67 @@ static inline void vcall6C_a2e4(void *o, s32 a1, s32 a2) {
     ((void (*)(void *, s32, s32))(*(void ***)o)[0x6C / 4])(o, a1, a2);
 }
 
-extern "C" M2C_UNK func_0000A2E4(struct ObjA2E4 *obj, s32 a1, struct EvA2E4 *ev, s32 a3) {
+extern "C" M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32 a3) {
     s32 idx = ev->idx;
-    ListA2E4 *list = obj->list;
+    ListA2E4 *list = (ListA2E4 *) obj->f24;
     if (list != 0 && idx >= 0 && idx < list->count) {
         switch (func_000192F4(list, idx)) {
             case 0: {
                 s32 key = idx << 16;
-                vcallA8_a2e4(obj->xmlist, &obj->s184, key);
-                vcallA8_a2e4(obj->xmlist, &obj->s188, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s184, key);
+                vcallA8_a2e4(obj->list28, &obj->s188, key | 0xE);
                 JobA2E4 *job = (JobA2E4 *) func_00008668();
                 if (job != 0) {
                     job->idx = idx;
                     {
-                        VStr6080 path = func_00019250(obj->list, idx);
+                        VStr6080 path = func_00019250((void *) obj->f24, idx);
                         sce_paf_private_strcpy(job->path, path.s.buf);
                     }
                     Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
                 }
-                ListA2E4 *l = obj->list;
+                ListA2E4 *l = (ListA2E4 *) obj->f24;
                 const u16 *title = (idx < 0 || idx >= l->count) ? (const u16 *) 0 : l->GetAt(idx);
                 {
-                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19(obj->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
-                    vcallB0_a2e4(obj->xmlist, &s, key | 4);
+                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
+                    vcallB0_a2e4(obj->list28, &s, key | 4);
                 }
                 s32 info[8];
-                func_00018EF0(obj->list, idx, info);
+                func_00018EF0((void *) obj->f24, idx, info);
                 func_0000C6E4(obj, obj->buf5C, 0x100, info);
                 {
                     WStr6A14 s(obj->buf5C, VAlloc7988());
-                    vcallB0_a2e4(obj->xmlist, &s, key | 5);
+                    vcallB0_a2e4(obj->list28, &s, key | 5);
                 }
-                vcallA8_a2e4(obj->xmlist, &obj->s18C, key | 0xA);
-                vcallA8_a2e4(obj->xmlist, &obj->s190, key | 0xB);
+                vcallA8_a2e4(obj->list28, &obj->s18C, key | 0xA);
+                vcallA8_a2e4(obj->list28, &obj->s190, key | 0xB);
                 break;
             }
             case 1: {
                 s32 key = idx << 16;
-                vcallA8_a2e4(obj->xmlist, &obj->s15C, key);
-                vcallA8_a2e4(obj->xmlist, &obj->s160, key | 0xE);
-                vcallA8_a2e4(obj->xmlist, &obj->s164, key | 7);
-                vcall6C_a2e4(obj->xmlist, key | 0x30, 1);
-                const u16 *msg = (const u16 *) scePaf_BB3CBD19(obj->view, (M2C_UNK *) D_000624CC, -1);
+                vcallA8_a2e4(obj->list28, &obj->s15C, key);
+                vcallA8_a2e4(obj->list28, &obj->s160, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s164, key | 7);
+                vcall6C_a2e4(obj->list28, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624CC, -1);
                 WStr6A14 s(msg, VAlloc7988());
-                vcallB0_a2e4(obj->xmlist, &s, key | 4);
+                vcallB0_a2e4(obj->list28, &s, key | 4);
                 break;
             }
             case 2:
             default: {
                 s32 key = idx << 16;
-                vcallA8_a2e4(obj->xmlist, &obj->s168, key);
-                vcallA8_a2e4(obj->xmlist, &obj->s16C, key | 0xE);
-                vcallA8_a2e4(obj->xmlist, &obj->s170, key | 7);
-                vcall6C_a2e4(obj->xmlist, key | 0x30, 1);
-                const u16 *msg = (const u16 *) scePaf_BB3CBD19(obj->view, (M2C_UNK *) D_000624A0, -1);
+                vcallA8_a2e4(obj->list28, &obj->s168, key);
+                vcallA8_a2e4(obj->list28, &obj->s16C, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s170, key | 7);
+                vcall6C_a2e4(obj->list28, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624A0, -1);
                 WStr6A14 s(msg, VAlloc7988());
-                vcallB0_a2e4(obj->xmlist, &s, key | 4);
+                vcallB0_a2e4(obj->list28, &s, key | 4);
                 break;
             }
         }
-        if (obj->focus == idx) {
-            obj->xmlist->AnimIconPlay(obj->focus, 0.5f);
+        if (obj->w30 == idx) {
+            obj->list28->AnimIconPlay(obj->w30, 0.5f);
         }
     }
 }
@@ -4896,7 +4899,7 @@ extern "C" void func_00002CB0(void *, char *, s32);
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
 extern "C" void func_00002908(void *);
-extern "C" void func_00003948(struct Obj464C *obj);
+extern "C" void func_00003948(MsvPlayerCtrl *obj);
 
 struct SubObjC9E8 {
     virtual void v00();
@@ -4937,70 +4940,70 @@ struct StrC9E8 {
     s32 cap;
 };
 
-static inline void stopSubC9E8(SubObjC9E8 *sub) {
+static inline void stopSubC9E8(MsvPageCtl *sub) {
     if (!sub->f10) {
-        sub->v08();
-        sub->f10 = 1;
+        sub->v8();
+        sub->f10 = true;
         sub->v20();
     }
     if (sub->f18) {
-        if (!((s32 (*)(SubObjC9E8 *)) func_0000EF10)(sub)) {
+        if (!((s32 (*)(MsvPageCtl *)) func_0000EF10)(sub)) {
             sub->v28();
             sub->v18();
         }
     }
 }
 
-extern "C" s32 func_0000C9E8(struct ObjC9E8 *obj, s32 mode) {
-    if (obj->f58) {
+extern "C" s32 func_0000C9E8(MsvPageCtl *obj, s32 mode) {
+    if (obj->b58) {
         return 0;
     }
 
-    if (mode != 2 && obj->f28 != 0) {
-        s32 sel = (*(s32 *) ((u8 *) obj->f28 + 0x330) != 0) ? *(s32 *) ((u8 *) obj->f28 + 0x33C) : -1;
-        obj->f2C = sel;
-        if (sel != obj->f30) {
-            if (obj->f30 >= 0) {
-                obj->f28->AnimIconStop(obj->f30);
+    if (mode != 2 && obj->list28 != 0) {
+        s32 sel = (*(s32 *) ((u8 *) obj->list28 + 0x330) != 0) ? *(s32 *) ((u8 *) obj->list28 + 0x33C) : -1;
+        obj->unk2C = sel;
+        if (sel != obj->w30) {
+            if (obj->w30 >= 0) {
+                obj->list28->AnimIconStop(obj->w30);
             }
-            s32 st = ((s32 (*)(void *, s32)) func_000192F4)(obj->f24, sel);
+            s32 st = ((s32 (*)(void *, s32)) func_000192F4)((void *) obj->f24, sel);
             if (st == 0) {
                 mode = 1;
                 s32 loaded = -1;
                 if (obj->f20 != 0) {
-                    if (obj->f30 >= 0) {
-                        ((void (*)(void *)) func_00003EFC)(obj->f20);
+                    if (obj->w30 >= 0) {
+                        ((void (*)(void *)) func_00003EFC)((void *) obj->f20);
                     }
-                    if (obj->f24 == 0 || obj->f28 == 0) {
-                        ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 2);
+                    if (obj->f24 == 0 || obj->list28 == 0) {
+                        ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 2);
                         return 0;
                     }
                     if (sel >= 0) {
                         u8 info[0x20];
-                        ((void (*)(void *, s32, void *)) func_00018EF0)(obj->f24, sel, info);
+                        ((void (*)(void *, s32, void *)) func_00018EF0)((void *) obj->f24, sel, info);
                         s32 flag = *(s32 *) (info + 0x1C);
                         StrC9E8 path;
-                        ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, obj->f24, sel);
+                        ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, (void *) obj->f24, sel);
                         if (path.s.len != 0) {
-                            if (!((s32 (*)(void *, char *)) func_00005730)(obj->f20, path.s.buf)) {
-                                ((void (*)(void *, char *, s32)) func_00002CB0)(obj->f20, path.s.buf, flag);
+                            if (!((s32 (*)(void *, char *)) func_00005730)((void *) obj->f20, path.s.buf)) {
+                                ((void (*)(void *, char *, s32)) func_00002CB0)((void *) obj->f20, path.s.buf, flag);
                             }
                             loaded = sel;
                         }
                     }
                 }
                 if (loaded < 0) {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 2);
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 2);
                     return 0;
                 }
-                obj->f30 = loaded;
+                obj->w30 = loaded;
             } else {
                 if (st == 1) {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 0);
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 0);
                 } else if (st == 2) {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 1);
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 1);
                 } else {
-                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(obj, 2);
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 2);
                 }
                 return 0;
             }
@@ -5010,45 +5013,45 @@ extern "C" s32 func_0000C9E8(struct ObjC9E8 *obj, s32 mode) {
     }
 
     ((void (*)(s32)) func_00001ED0)(1);
-    ((void (*)(ObjC9E8 *, f32)) func_0000BC20)(obj, 0.0f);
-    if (obj->f34) {
-        obj->f34 = 0;
+    ((void (*)(MsvPageCtl *, f32)) func_0000BC20)(obj, 0.0f);
+    if (obj->b34) {
+        obj->b34 = 0;
     }
 
     if (obj->f50 != 0) {
         stopSubC9E8(obj->f50);
-        ((void (*)(SubObjC9E8 *, s32)) func_0000D3AC)(obj->f50, 0);
+        ((void (*)(MsvPageCtl *, s32)) func_0000D3AC)(obj->f50, 0);
     }
     if (obj->f54 != 0) {
-        stopSubC9E8(obj->f54);
+        stopSubC9E8((MsvPageCtl *) obj->f54);
     }
 
     if (obj->f20 != 0) {
-        ((void (*)(void *)) func_00003310)(obj->f20);
-        ((void (*)(void *)) func_000056C0)(obj->f20);
+        ((void (*)(void *)) func_00003310)((void *) obj->f20);
+        ((void (*)(void *)) func_000056C0)((void *) obj->f20);
         switch (mode) {
         case 2:
-            ((void (*)(void *)) func_00003E9C)(obj->f20);
+            ((void (*)(void *)) func_00003E9C)((void *) obj->f20);
             break;
         case 1:
         default:
-            if (obj->f34) {
-                ((void (*)(void *)) func_00003194)(obj->f20);
+            if (obj->b34) {
+                ((void (*)(void *)) func_00003194)((void *) obj->f20);
             } else {
-                ((void (*)(void *)) func_00002908)(obj->f20);
-                ((void (*)(void *)) func_00003948)(obj->f20);
+                ((void (*)(void *)) func_00002908)((void *) obj->f20);
+                ((void (*)(void *)) func_00003948)((void *) obj->f20);
             }
             break;
         }
     }
 
-    obj->f59 = 1;
+    obj->b59 = 1;
     paf::Framework *fw = paf::Framework::Instance();
     bool old8C = fw->f8C;
     fw->f8C = false;
-    obj->f5A = old8C;
+    obj->b5A = old8C;
     if (obj->f50 != 0) {
-        ((void (*)(SubObjC9E8 *, void *)) func_0000D344)(obj->f50, (void *) func_0000A820);
+        ((void (*)(MsvPageCtl *, void *)) func_0000D344)(obj->f50, (void *) func_0000A820);
     }
     if (obj->f198 < 0) {
         paf::PhAppear::ShadowRender()->GetStyle(6, obj->f198);

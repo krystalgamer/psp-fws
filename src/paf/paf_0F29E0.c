@@ -140,6 +140,7 @@ public:
 
     PhXmBar_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~PhXmBar_Ctor();
+    void SetListNum(s32);
 };
 
 PhXmBar_Ctor::PhXmBar_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
@@ -152,7 +153,7 @@ PhXmBar_Ctor::PhXmBar_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
       f360() {
     f330 = new paf::PhWidget(this, 0);
     func_0000202C((s32) f330 + 4, (s32) &D_0019B470);
-    ((paf::PhXmBar *)this)->SetListNum(1);
+    SetListNum(1);
     *(u32 *) ((u8 *) this + 0x14) |= 0x590;
 }
 #else

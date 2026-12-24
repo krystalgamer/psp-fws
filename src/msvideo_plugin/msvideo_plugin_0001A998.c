@@ -566,31 +566,21 @@ void func_0001B830(struct W_1B830 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B830);
 #endif
 
-struct Page1BF00 : public W_1AC04 {
-    u8 pad19[7];
-    void (*cb20)(void);
-    bool b24;
-    u8 pad25[3];
-    void (*cb28)(void);
-    u8 pad2C[4];
-    bool b30;
-    void Close() {
-        if (b10 && v24() != 0) {
-            vC();
-            Page1BF00 *prev = 0;
-            if (b18 && func_0000EF10(this) == 0) {
-                prev = (Page1BF00 *)func_0000EFE4(this);
-            }
-            b10 = false;
-            w14 = 0;
-            if (prev != 0 && func_0000EF10(prev) == 0) {
-                prev->v28();
-                prev->v18();
-            }
+inline void Page1BF00::Close() {
+    if (b10 && v24() != 0) {
+        vC();
+        Page1BF00 *prev = 0;
+        if (b18 && func_0000EF10(this) == 0) {
+            prev = (Page1BF00 *)func_0000EFE4(this);
+        }
+        b10 = false;
+        w14 = 0;
+        if (prev != 0 && func_0000EF10(prev) == 0) {
+            prev->v28();
+            prev->v18();
         }
     }
-    void ClosePage();
-};
+}
 
 struct Ev168B0 {
     u8 pad[0x1C];
@@ -599,7 +589,7 @@ struct Ev168B0 {
 
 extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
     if (ev->type != 2) return;
-    Page1BF00 *p = (Page1BF00 *)D_0007E590;
+    Page1BF00 *p = D_0007E590;
     if (p == 0) return;
     void (*cb)(void) = p->cb28;
     p->Close();

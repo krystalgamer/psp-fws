@@ -586,6 +586,9 @@ public:
 /* vtable _ZTV14Class_000B2F30 is data (vptr = label - 8 + 8) */
 class Class_000B2F30 {
 public:
+    u8 pad4[8];
+    s32 unkC;
+    s32 unk10;
     virtual ~Class_000B2F30();
 };
 #endif
@@ -5686,7 +5689,7 @@ void func_00042550(M2C_UNK **arg0);
 void func_00042578(s32 **arg0);
 s32 func_000425B0(s32, s32);
 void func_00042608(struct Unk_func_00042608_0 *arg0, s32 arg1);
-s32 func_0004276C(struct Unk_func_0004276C_0 *arg0);
+s32 func_0004276C(Class_000B2F30 *arg0);
 s32 func_000427C0(struct Unk_func_000427C0_0 *arg0);
 s32 func_000427F4(struct Unk_func_000427F4_0 *arg0);
 s32 func_00042B14(void *);

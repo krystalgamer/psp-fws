@@ -7,14 +7,14 @@
 
 #if FW_VERSION == 100
 Class_000227B8::Class_000227B8() : unk18(0) {
-    ((SuJobCtx *)this)->Reset(0, 0);
+    Reset(0, 0);
     unk4 = -1;
 }
 
 Class_000227B8::Class_000227B8(s32 owner, s32 arg2) : unk18(0) {
     unk4 = -1;
-    this->owner = owner;
-    ((SuJobCtx *)this)->Reset(owner, arg2);
+    this->owner = (SuPageCtx *) owner;
+    Reset(owner, arg2);
 }
 
 Class_000227B8::~Class_000227B8() {
@@ -32,11 +32,11 @@ Class_000227B8::~Class_000227B8() {
     list.Clear();
 }
 
-void SuJobCtx::Reset(s32 arg1, s32 arg2) {
-    unk38 = arg1;
+void Class_000227B8::Reset(s32 arg1, s32 arg2) {
+    owner = (SuPageCtx *) arg1;
     unk3C = arg2;
-    unk08 = 0;
-    ((Class_000227B8 *)this)->list.Clear();
+    unk8 = 0;
+    list.Clear();
     unk54 = -1;
     unk44 = 0;
     unk4C = 0;

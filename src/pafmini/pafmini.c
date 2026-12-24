@@ -1252,7 +1252,7 @@ inline Framework::Map10::Map10() {
     ((void (*)(void *, const void *))func_0000226C)(this, &a);
 }
 inline Framework::Vec28::Vec28() {
-    func_00000960((struct Unk_func_00000960_0 *)this);
+    func_00000960(this);
 }
 
 Framework::Framework(const InitParam &param)
@@ -1534,9 +1534,9 @@ int paf::Framework::Run(int t) {
     func_00034898((float)t, &tmp);
     func_00048754((float)t);
     for (s32 i = 0; i < 8; i++) {
-        if (this->arr28[i].a != 0) {
+        if (this->arr28[i].unk0 != 0) {
             if (func_000F8C84(i) == 0) {
-                this->arr28[i].a = 0;
+                this->arr28[i].unk0 = 0;
             }
         }
     }
@@ -3180,11 +3180,12 @@ struct View_3508 {
     void *f1E0;
 
     ~View_3508();
+    void PageCloseAll();
 };
 
 View_3508::~View_3508() {
     if (res != NULL) {
-        ((paf::View *)this)->PageCloseAll();
+        PageCloseAll();
         s32 tbl;
         if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, &tbl) == 0) {
             s32 node;

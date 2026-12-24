@@ -164,14 +164,8 @@ struct Vec4_788F8 : public vec4 {
     Vec4_788F8(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
 };
 
-struct PhSRender_788F8 {
-    void *vt;
-    s32 f4;
-    s32 f8;
-    u32 fC;
-    s32 f10;
-    PhSRender_788F8() : vt(&D_000D1930), f4(1), f8(1), fC(0x01110140), f10(0) {}
-    void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
+struct PhSRender_788F8 : public paf::PhSRender {
+    PhSRender_788F8() { vt = &D_000D1930; f4 = 1; f8 = 1; fC = 0x01110140; f10 = 0; }
 };
 
 struct PhSText_788F8 {
@@ -4177,7 +4171,7 @@ struct PhSRender_844DC {
     s32 fC;
     s32 f10;
     PhSRender_844DC() : f4(1), f8(1), fC(0x01110140), f10(0) {}
-    inline void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
+    int SetStyle(int, int);
 };
 
 struct PhSPrim_844DC {
@@ -6881,7 +6875,7 @@ void paf::Cond::Notify() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000A4750(char *arg0) {
+void func_000A4750(void *arg0) {
     sceKernelDeleteEventFlag((s32) ((struct PafCond *) arg0)->evflag);
 }
 

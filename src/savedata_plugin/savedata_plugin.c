@@ -1374,7 +1374,11 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = o->pageMgr;
     o->list = l;
+#if FW_VERSION == 100
+    ((Class_000227B8 *)t)->Reset((s32) D_00022EE0, l->unk334);
+#else
     ((SuJobCtx *)t)->Reset((s32) D_00022EE0, l->unk334);
+#endif
     o->list->SetItemType(7, 0xFFFF);
     o->list->SetItemNum(0);
     paf::PhXmList *y = o->list;

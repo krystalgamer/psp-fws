@@ -151,7 +151,7 @@ struct Surf_C5184 {
     s32 Draw(float ox, float oy, float sx, float sy);
 };
 extern "C" s32 func_000C5548(s32 *);
-extern "C" s32 func_000C61B4(s32 *);
+extern "C" s32 func_000C61B4(void *);
 extern "C" void sceGuTexMode(s32, s32, s32, s32);
 extern "C" void sceGuTexOffset(float, float);
 extern "C" void sceGuTexScale(float, float);
@@ -186,7 +186,7 @@ s32 Surf_C5184::Draw(float ox, float oy, float sx, float sy) {
         return 0x65;
     }
     s32 swizzled = (this->order20 == 2);
-    s32 guMode = func_000C61B4((s32 *) this);
+    s32 guMode = func_000C61B4(this);
     sceGuTexMode(guMode, 0, 0, swizzled);
     sceGuTexOffset(this->scaleX * ox, this->scaleY * oy);
     sceGuTexScale(this->scaleX * sx, this->scaleY * sy);
@@ -201,7 +201,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
-extern "C" s32 func_000C61B4(s32 *);
+extern "C" s32 func_000C61B4(void *);
 struct Surf_C52C8 {
     s32 w[0x19];
     s32 Method();
@@ -720,7 +720,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern s32 D_00138CA4[];
-extern "C" s32 func_000C61B4(s32 *p) { u32 i = *(u32 *) ((u8 *) p + 8); if (i < 8) return D_00138CA4[i]; return -1; }
+extern "C" s32 func_000C61B4(void *p) { u32 i = *(u32 *) ((u8 *) p + 8); if (i < 8) return D_00138CA4[i]; return -1; }
 #else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C61B4);
 #endif
@@ -937,7 +937,8 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EEFC);
 extern char D_001A7D98[];
 extern s32 D_001A7DA4;
 extern char D_0019D3A4[];
-extern "C" void func_0011F1F0(void *);
+struct LH_11F1F0;
+extern "C" void func_0011F1F0(LH_11F1F0 *);
 extern "C" void func_0011F22C(void **);
 extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" void func_0011EF90(u32 a, u32 b);
@@ -1029,12 +1030,11 @@ void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0011F1F0(void *p) {
-    struct LN { LN *next; LN *prev; };
-    struct LH { LN *node; s32 n; };
-    LH *l = (LH *)p;
+struct LN_11F1F0 { LN_11F1F0 *next; LN_11F1F0 *prev; };
+struct LH_11F1F0 { LN_11F1F0 *node; s32 n; };
+extern "C" void func_0011F1F0(LH_11F1F0 *l) {
     l->n = 0;
-    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node = (LN_11F1F0 *)sce_paf_private_malloc2(0xC);
     l->node->next = l->node;
     l->node->prev = l->node;
 }

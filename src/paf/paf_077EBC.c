@@ -2160,7 +2160,7 @@ s32 func_0007B9F8(struct PafSurfInfo *arg0) {
 
 #if FW_VERSION == 100
 struct Hd;
-extern "C" void func_000D5644(s32 *);
+extern "C" void func_000D5644(struct JobList_D527C *);
 extern "C" void func_000CEF14(void *);
 extern "C" void func_000D56A0(Hd *, s32 *);
 
@@ -2175,7 +2175,7 @@ struct JobList_D527C {
     s32 count;
     bool empty() const { return count == 0; }
     void *back() { return head->prev->item; }
-    void pop_back() { func_000D5644((s32 *) this); }
+    void pop_back() { func_000D5644(this); }
 };
 
 struct JobQueue_D527C {
@@ -2356,18 +2356,18 @@ extern "C" void func_000D5608(LH_D5608 *l, void *unused) {
     l->node->prev = l->node;
 }
 
-extern "C" void func_000D5644(s32 *p);
+extern "C" void func_000D5644(JobList_D527C *l);
 
-void func_000D5644(s32 *p) {
-    if (__builtin_expect(p[1] != 0, 0)) {
-        s32 *h = (s32 *)p[0];
-        s32 *n = (s32 *)h[1];
-        s32 *nn = (s32 *)n[1];
-        s32 *pp = (s32 *)n[0];
-        nn[0] = (s32)pp;
-        ((s32 *)n[0])[1] = (s32)nn;
+void func_000D5644(JobList_D527C *l) {
+    if (__builtin_expect(l->count != 0, 0)) {
+        JobNode_D527C *h = l->head;
+        JobNode_D527C *n = h->prev;
+        JobNode_D527C *nn = n->prev;
+        JobNode_D527C *pp = n->next;
+        nn->next = pp;
+        n->next->prev = nn;
         sce_paf_private_free2(n);
-        p[1] = p[1] - 1;
+        l->count = l->count - 1;
     }
 }
 

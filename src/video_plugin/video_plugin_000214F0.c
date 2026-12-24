@@ -2083,7 +2083,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021BF4);
 #endif
 
 #if FW_VERSION == 100
-struct Loc21 { u8 b[0x34]; Loc21() { func_00025FC8((VecHeader *)this); } ~Loc21() { func_00024F10((s32)this + 0x34); } };
+struct Loc21 : public VecHeader { u8 b[0x34 - sizeof(VecHeader)]; Loc21() { func_00025FC8(this); } ~Loc21() { func_00024F10((s32)this + 0x34); } };
 extern "C" s32 func_00021C6C(s32 t, s32 n, u8 *x) {
     Loc21 o;
     n--;

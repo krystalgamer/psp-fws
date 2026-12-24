@@ -2785,11 +2785,8 @@ public:
     ~Arr_0000970CAlloc() {}
 };
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000970C {
+class Arr_0000970C : public PArr_00018B30 {
 public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
     Arr_0000970CAlloc alloc;
     Arr_0000970C(const Arr_0000970CAlloc &a = Arr_0000970CAlloc());
     void Clear();
@@ -2831,16 +2828,11 @@ public:
     ~Arr_0001E1E4Alloc() {}
 };
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_0001E1E4 {
+class Arr_0001E1E4 : public Arr_0001E364 {
 public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
     Arr_0001E1E4Alloc alloc;
     Arr_0001E1E4(const Arr_0001E1E4Alloc &a = Arr_0001E1E4Alloc());
     ~Arr_0001E1E4();
-    /* (the same instance as Arr_0001E364) */
-    inline void Clear() { ((Arr_0001E364 *)this)->Clear(); }
     u32 Size() const {
         return count;
     }

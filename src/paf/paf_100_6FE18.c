@@ -412,8 +412,8 @@ struct Obj_C9A34 {
     void SetSize(float bw, float bh);
 };
 
-void Obj_C990C::Method(float *out_w, float *out_h) {
-    Vec_C990C *v = &this->vecB8;
+void paf::MessageBox::GetTextSize(float *out_w, float *out_h) {
+    MsgBoxVec *v = &this->vecB8;
     for (s32 i = 0; i < v->size; i++) {
         vec4 sz;
         void **w = (*(void ***) ((u8 *) this->vecB8.data + (i << 2)));
@@ -434,13 +434,13 @@ void func_000C99E0(struct Unk_func_000C99E0_0 *arg0) {
     ((struct PafWidgetVt94 *) *temp_a0)->v94(temp_a0, 0x12, &arg0->pad0[0x60]);
 }
 
-extern "C" float func_000C9A10(char *p);
+extern "C" float func_000C9A10(void *p);
 
-extern "C" float func_000C9A10(char *p) {
+extern "C" float func_000C9A10(void *p) {
     float v[8];
     float f = 0.0f;
-    if (*(s32 *)(p + 0x98)) {
-        f = *(float *)(*(char **)(p + 0xEC) + 0x54);
+    if (*(s32 *)((char *)p + 0x98)) {
+        f = *(float *)(*(char **)((char *)p + 0xEC) + 0x54);
         v[1] = f;
     }
     return f;
@@ -472,7 +472,7 @@ void Obj_C9A34::SetSize(float bw, float bh) {
     if (bh > 0.0f) this->unk24 += c->unk3C;
     this->unk24 += this->unkE8;
     if (this->unk98 != 0) {
-        this->unk24 += func_000C9A10((char *) this);
+        this->unk24 += func_000C9A10(this);
         this->unk24 += c->unk5C;
     }
 }
@@ -577,7 +577,7 @@ void Obj_C9C60::Method() {
 
     float w = 0.0f;
     float h = 0.0f;
-    ((Obj_C990C *)self)->Method(&w, &h);
+    ((paf::MessageBox *)self)->GetTextSize(&w, &h);
     func_000C99E0((Unk_func_000C99E0_0 *)self);
     paf::PhText *txt = self->unk8C;
     if ((u32)txt->GetLineCount() < 8 && txt->GetLineCount() != 0) {
@@ -1650,12 +1650,10 @@ struct MsgBoxLayout_72FA8 {
 
 void paf::MessageBox::GetSpaceInfo(paf::MessageBox::SpaceInfo *info) {
     float w, h;
-    ((Obj_C990C *)this)->Method(&w, &h);
-    MsgBoxLayout_72FA8 *self = (MsgBoxLayout_72FA8 *)this;
-    float *out = (float *)info;
-    out[0] = self->unk0;
-    out[1] = (float)((double)(self->unkE8 - self->unk24) * 0.5 - (double)self->unkEC->unk1C - (double)h - (double)self->unk4);
-    out[2] = self->unkE8;
+    this->GetTextSize(&w, &h);
+    info->unk0 = this->unk0;
+    info->unk4 = (float)((double)(this->unkE8 - this->unk24) * 0.5 - (double)this->unkEC->unk1C - (double)h - (double)this->unk4);
+    info->unk8 = this->unkE8;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_6FE18", _ZN3paf10MessageBox12GetSpaceInfoEPNS0_9SpaceInfoE);
@@ -1763,37 +1761,31 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
 }
 
 struct V_000CC9CC { void **d; int n; int cap; };
-struct VP000CC7C8 { s32 *data; s32 n; s32 cap; };
+struct VP000CC7C8 { void **data; s32 n; s32 cap; };
 extern "C" void func_000CC9CC(V_000CC9CC *, int);
 extern "C" void func_000CC7C8(VP000CC7C8 *, s32 *);
 
 void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
+    if (v->cap < v->n + 1) {
         func_000CC9CC((V_000CC9CC *)v, v->cap + 10);
-        n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
-    if (d != 0) *d = *x;
-    v->n = n + 1;
+    void **d = v->data + v->n;
+    if (d != 0) *d = *(void **)x;
+    v->n++;
 }
 
 struct V_000CCA8C { void **d; int n; int cap; };
-struct VP000CC83C { s32 *data; s32 n; s32 cap; };
+struct VP000CC83C { void **data; s32 n; s32 cap; };
 extern "C" void func_000CCA8C(V_000CCA8C *, int);
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
 
 void func_000CC83C(VP000CC83C *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
+    if (v->cap < v->n + 1) {
         func_000CCA8C((V_000CCA8C *)v, v->cap + 10);
-        n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
-    if (d != 0) *d = *x;
-    v->n = n + 1;
+    void **d = v->data + v->n;
+    if (d != 0) *d = *(void **)x;
+    v->n++;
 }
 
 struct Ss_C8B0 { char *d; int n; };

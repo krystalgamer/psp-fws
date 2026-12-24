@@ -1529,38 +1529,32 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
 #endif
 
 #if FW_VERSION == 100
-struct Rc48360 {
-    void (**vt)(Rc48360 *);
-    s32 cnt;
-};
-
 static inline void release_rc48360(Rc48360 *r) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
 }
 
-static inline void destroy_prim48360(u8 *self, s32 off) {
-    void **b = (void **)(self + off);
-    Rc48360 *r = *(Rc48360 **)(self + off + 0x64);
+static inline void destroy_prim48360(Class_00048360 *o, s32 idx) {
+    void **b = &o->prims[idx].vptr;
+    Rc48360 *r = o->prims[idx].rc;
     *b = (char *)&PRX_ZERO + 8;
     release_rc48360(r);
     *b = &D_000641B0;
 }
 
 Class_00048360::~Class_00048360() {
-    u8 *self = (u8 *)this;
-    release_rc48360(*(Rc48360 **)(self + 0x4D8));
-    release_rc48360(*(Rc48360 **)(self + 0x4D0));
-    release_rc48360(*(Rc48360 **)(self + 0x4CC));
-    destroy_prim48360(self, 0x400);
-    destroy_prim48360(self, 0x340);
-    destroy_prim48360(self, 0x280);
-    destroy_prim48360(self, 0x1C0);
-    destroy_prim48360(self, 0x100);
-    destroy_prim48360(self, 0x40);
-    *(void **)self = &D_00064118;
-    *(void **)(self + 8) = &D_00062A70;
+    release_rc48360(this->rc4D8);
+    release_rc48360(this->rc4D0);
+    release_rc48360(this->rc4CC);
+    destroy_prim48360(this, 5);
+    destroy_prim48360(this, 4);
+    destroy_prim48360(this, 3);
+    destroy_prim48360(this, 2);
+    destroy_prim48360(this, 1);
+    destroy_prim48360(this, 0);
+    *(void **)this = &D_00064118;
+    this->vptr08 = &D_00062A70;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN14Class_00048360D2Ev);

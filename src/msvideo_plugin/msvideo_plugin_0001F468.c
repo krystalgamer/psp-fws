@@ -751,25 +751,25 @@ struct Obj_21024 {
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 extern "C" void func_000213E4(struct Obj_213E4 *, struct Arg_213E4 *);
-void Obj_21024::Method_20E74() {
-    State_21024 *st = this->f88;
-    if (st == 0) st = &this->defState;
+void MsvAvFilter::Method_20E74() {
+    State_21024 *st = (State_21024 *) this->dimPtr;
+    if (st == 0) st = (State_21024 *) &this->pad54[4];
     s32 id = st->f18;
-    this->f4C->v5C();
-    s32 n = this->f4C->v48(id);
+    ((Dev_21024 *) this->f4C)->v5C();
+    s32 n = ((Dev_21024 *) this->f4C)->v48(id);
     s32 i = this->fE0;
     if (i < n) do {
         Ent_21024 *ent;
         u32 lim = st->f1C + (st->f24 * 0xBBB) / 2 - 1;
-        if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+        if (__builtin_expect(((Dev_21024 *) this->f4C)->v54(id, i, (void **)&ent) == 0, 0)) {
             if (__builtin_expect(ent->f10 >= lim, 0)) {
                 this->fE0 = i;
                 break;
             }
             if (ent->f0 == 5) {
-                this->fDC++;
+                this->unkA4++;
                 if (this->f50 != NULL) {
-                    this->f50->v14(this->fDC);
+                    ((Sink_21184 *) this->f50)->v14(this->unkA4);
                 }
                 this->Method_212D0((Arg_212D0 *)ent);
             } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
@@ -781,20 +781,20 @@ void Obj_21024::Method_20E74() {
     if (i == n) {
         this->fE0 = 0x7FFFFFFF;
     }
-    this->f4C->v60();
+    ((Dev_21024 *) this->f4C)->v60();
 }
 
-void Obj_21024::Method_21024() {
-    State_21024 *st = this->f88;
-    if (st == 0) st = &this->defState;
+void MsvAvFilter::Method_21024() {
+    State_21024 *st = (State_21024 *) this->dimPtr;
+    if (st == 0) st = (State_21024 *) &this->pad54[4];
     s32 id = st->f18;
-    this->f4C->v5C();
+    ((Dev_21024 *) this->f4C)->v5C();
     s32 i = 0;
-    s32 n = this->f4C->v48(id);
+    s32 n = ((Dev_21024 *) this->f4C)->v48(id);
     while (i < n) {
         Ent_21024 *ent;
         u32 lim = st->f1C + (st->f24 * 0xBBB) / 2;
-        if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+        if (__builtin_expect(((Dev_21024 *) this->f4C)->v54(id, i, (void **)&ent) == 0, 0)) {
             if (ent->f10 >= st->f1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
@@ -811,49 +811,49 @@ void Obj_21024::Method_21024() {
     if (i == n) {
         this->fE0 = 0x7FFFFFFF;
     }
-    this->f4C->v60();
+    ((Dev_21024 *) this->f4C)->v60();
 }
 
-void Obj_21024::Method_21184() {
-    State_21024 *st = this->f88;
-    if (st == 0) st = &this->defState;
-    this->f4C->v5C();
-    s32 n = this->f4C->v38();
+void MsvAvFilter::Method_21184() {
+    State_21024 *st = (State_21024 *) this->dimPtr;
+    if (st == 0) st = (State_21024 *) &this->pad54[4];
+    ((Dev_21024 *) this->f4C)->v5C();
+    s32 n = ((Dev_21024 *) this->f4C)->v38();
     for (; __builtin_expect(n != 0, 1); n--) {
         s32 a;
         u32 b;
-        if (__builtin_expect(this->f4C->v34(n, &a, &b) == 0, 0)) {
+        if (__builtin_expect(((Dev_21024 *) this->f4C)->v34(n, &a, &b) == 0, 0)) {
             if (a == st->f18 && st->f1C >= b) {
-                if (this->fDC != n) {
+                if (this->unkA4 != n) {
                     void *info;
-                    this->fDC = n;
-                    this->f4C->v40(this->fDC, &info);
+                    this->unkA4 = n;
+                    ((Dev_21024 *) this->f4C)->v40(this->unkA4, &info);
                     if (this->f50 != 0) {
-                        this->f50->v14(this->fDC);
+                        ((Sink_21184 *) this->f50)->v14(this->unkA4);
                     }
                     this->Method_212D0((Arg_212D0 *)info);
                 }
-                this->f4C->v60();
+                ((Dev_21024 *) this->f4C)->v60();
                 return;
             }
         }
     }
-    this->fDC = 1;
-    this->f4C->v60();
+    this->unkA4 = 1;
+    ((Dev_21024 *) this->f4C)->v60();
 }
 
-void Obj_21024::Method_212D0(Arg_212D0 *arg) {
-    Cb_212D0 *cb = &this->f54[0];
+void MsvAvFilter::Method_212D0(Arg_212D0 *arg) {
+    Cb_212D0 *cb = &((Cb_212D0 *) this->f54)[0];
     if (cb->fn == 0) return;
     Out_212D0 out;
     out.f0 = arg->f18;
-    this->f4C->v28(arg->f8, arg->f10, &out.f4);
+    ((Dev_21024 *) this->f4C)->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
-    out.f20 = this->fDC;
+    out.f20 = this->unkA4;
     out.f24 = (this->st60 == 2);
     switch (this->st60) {
-        case 0: out.f28 = D_00049668[func_0001FFBC((MsvAvFilter *) this)]; break;
+        case 0: out.f28 = D_00049668[func_0001FFBC(this)]; break;
         case 1: out.f28 = 1; break;
         case 2:
         case 3: out.f28 = 0; break;
