@@ -225,11 +225,8 @@ s32 func_00011F58(O11F58 *o, I11F58 *out) {
 }
 
 s32 func_00016574(s32 arg0, s32 arg1) {
-    register s32 r __asm__("$3") = 1; /* stand-in */
-    if (__builtin_expect(arg1 != 0, 1)) {
-        r = func_0001FFF4((struct O1FFF4 *)(arg0 + 0x40), (s32 *)arg1);
-    }
-    return r;
+    if (__builtin_expect(arg1 == 0, 0)) return 1;
+    return func_0001FFF4((struct O1FFF4 *)(arg0 + 0x40), (s32 *)arg1);
 }
 #endif
 

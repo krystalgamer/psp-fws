@@ -1039,11 +1039,20 @@ s32 func_0001F6B8(s32 arg0) {
 
 #if FW_VERSION == 100
 struct Blk28 { s32 w[10]; };
+struct Cls1F6C0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25();
+    virtual s32 v68(s32, s32, s32, s32, Blk28 *);
+};
 extern "C" void func_00028D60(void *, s32);
-extern "C" void func_0001F6C0(void *a0, Blk28 b) {
+extern "C" void func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
     if (b.w[8] != -1) func_00028D60((char *)a0 + 0x178, b.w[8] != 0);
-    register void **vt __asm__("$3") = *(void ***)a0; /* stand-in */
-    ((void (*)(void *, s32, s32, s32, s32, Blk28 *))vt[26])(a0, -1, b.w[9], 0, 2, &b);
+    a0->v68(-1, b.w[9], 0, 2, &b);
 }
 #endif
 

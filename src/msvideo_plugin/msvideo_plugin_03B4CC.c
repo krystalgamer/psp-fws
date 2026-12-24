@@ -536,21 +536,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C1EC);
 extern "C" s32 func_0005C228(s32, s32, s32 **);
 extern "C" s32 func_0003C284(s32 a0, s32 a1) {
     s32 *sp;
-    register s32 r __asm__("$5") = 0x2003; /* stand-in */
     s32 *o = *(s32 **)(a0 + 0x24);
-    if (o == 0) goto out;
-    {
-        s32 t = func_0005C228(o[0] - 0xC, o[3], &sp);
-        r = 0x2003;
-        if (t != 0) goto out;
-        u8 *p = (u8 *)sp[1];
-        if (p[0x20] == 0) goto out;
-        func_0003A288(a1, *(s32 *)(p + 0x34), *(s32 *)(p + 0x38));
-        func_0005C178((struct Unk_func_0005C178_0 *) sp);
-        r = 0;
-    }
-out:
-    return r;
+    if (o == 0) return 0x2003;
+    if (func_0005C228(o[0] - 0xC, o[3], &sp) != 0) return 0x2003;
+    u8 *p = (u8 *)sp[1];
+    if (p[0x20] == 0) return 0x2003;
+    func_0003A288(a1, *(s32 *)(p + 0x34), *(s32 *)(p + 0x38));
+    func_0005C178((struct Unk_func_0005C178_0 *) sp);
+    return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C284);
