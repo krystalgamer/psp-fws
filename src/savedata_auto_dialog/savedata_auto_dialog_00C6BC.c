@@ -1012,7 +1012,7 @@ Class_00020010::Class_00020010() {
 }
 
 Class_00020010::~Class_00020010() {
-    func_0000E834((SdSaveEntry *) this);
+    Close();
 }
 
 void func_0000E7A4(SdSaveParam *arg0) {

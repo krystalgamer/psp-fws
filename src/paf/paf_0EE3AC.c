@@ -671,23 +671,22 @@ struct W_EF504 {
     s32 f344;
     float f348;
 };
-static inline paf::PhAppear *mkApp_EF504(W_EF504 *self, paf::PhAppear *appear) {
+static inline paf::PhAppear *mkApp_EF504(void *self, paf::PhAppear *appear) {
     if (appear == 0) {
         appear = (paf::PhAppear *) new App_EF504(self);
     }
     return appear;
 }
 Class_0019B058::Class_0019B058(paf::PhWidget *parent, paf::PhAppear *appear)
-    : paf::PhWidget(parent, mkApp_EF504((W_EF504 *) this, appear)) {
-    W_EF504 *self = (W_EF504 *) this;
-    self->f14 |= 0x100;
-    self->f334 = 100.0f;
-    self->f338 = 100.0f;
-    self->f348 = 250.0f;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f344 = 0;
-    self->f330 = 0;
+    : paf::PhWidget(parent, mkApp_EF504(this, appear)) {
+    this->flags |= 0x100;
+    this->f334 = 100.0f;
+    this->f338 = 100.0f;
+    this->f348 = 250.0f;
+    this->f33C = 0;
+    this->f340 = 0;
+    this->f344 = 0;
+    this->f330 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF504);

@@ -485,11 +485,9 @@ struct Obj_43550 {
     Vec_43550 v170;
     Vec_43550 v180;
 };
-struct H_43550 : public Obj_43550 { int Method(int flag_, void *outBegin_, void *outEnd_); };
-int H_43550::Method(int flag_, void *outBegin_, void *outEnd_) {
+struct H_43550 : public Obj_43550 { int Method(int flag_, Iter_43550 *outBegin, Iter_43550 *outEnd); };
+int H_43550::Method(int flag_, Iter_43550 *outBegin, Iter_43550 *outEnd) {
     u32 flag = (u32)flag_;
-    Iter_43550 *outBegin = (Iter_43550 *)outBegin_;
-    Iter_43550 *outEnd = (Iter_43550 *)outEnd_;
     if (flag & 0x10000) {
         *outBegin = this->v150.begin();
         *outEnd = this->v150.end();

@@ -25,3 +25,4 @@ _ZTV14Class_0001FE30 = D_0001FE30 - 8;
 func_000068B4 = _ZN9SuPageCtx14DispatchActionEii;
 func_00009E24 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
 _ZN9SuPageCtx9SetupListEv = func_00006E94;
+_ZN14Class_000200105CloseEv = func_0000E834;

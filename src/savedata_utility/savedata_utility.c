@@ -418,7 +418,7 @@ extern const char D_0001F254[0x14] = "dialog";
 
 s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
-    if (((C10654 *)this)->Init(arg1, arg2) == 0) {
+    if (Init(arg1, arg2) == 0) {
         return 0;
     }
     ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);

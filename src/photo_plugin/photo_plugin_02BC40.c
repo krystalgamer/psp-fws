@@ -394,8 +394,8 @@ inline Class_00025008::~Class_00025008() {
 }
 
 Class_00024FE0::~Class_00024FE0() {
-    func_00004460((PhJobOwner *) this);
-    func_000182F8_v100((PhotoObj *)this);
+    Cleanup();
+    Cleanup2();
 }
 #endif
 
@@ -2334,7 +2334,7 @@ void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
 }
 
 Class_00024FA8::~Class_00024FA8() {
-    func_00005100((struct Unk_func_00003DCC_0 *) this);
+    Cleanup();
 }
 
 // symbol: func_0001B1E8

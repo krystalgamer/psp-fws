@@ -651,9 +651,9 @@ void func_000A4750(void *arg0) {
 
 s32 func_000A476C(struct PafCond *arg0) {
     void *sp0;
-    sceKernelSignalSema(*((struct PafCond *) arg0)->sema, 1);
-    sceKernelWaitEventFlag((u32) ((struct PafCond *) arg0)->evflag, 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*((struct PafCond *) arg0)->sema, 1, NULL);
+    sceKernelSignalSema(*arg0->sema, 1);
+    sceKernelWaitEventFlag((u32) arg0->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*arg0->sema, 1, NULL);
     return 0;
 }
 

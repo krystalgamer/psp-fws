@@ -1044,6 +1044,7 @@ public:
     Class_00022488();
     virtual ~Class_00022488();
     void Init();
+    void Close();
 };
 #endif
 

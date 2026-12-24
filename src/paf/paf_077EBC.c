@@ -434,7 +434,8 @@ struct Surf_78B4C {
     inline Surf_78B4C(void *pool, s32 w, s32 h, s32 mode, s32 order, bool b, s32 a) {
         new (this) paf::Surface((paf::SurfacePool *)pool, w, h, (ImageMode)mode, (ImageOrder)order, b, a);
     }
-    inline s32 AttachCLUT(const void *c) { return ((paf::Surface *)this)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)c); }
+    s32 AttachCLUT_(const paf::SurfaceRCPtr<paf::SurfaceCLUT> &c);
+    inline s32 AttachCLUT(const void *c) { return AttachCLUT_(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)c); }
 };
 
 struct Clut_78B4C {

@@ -2873,7 +2873,7 @@ extern "C" void func_00005AF8(s32 a0, paf::PhHandler *a1, s32 a2) {
     sp0 = a1;
     func_0000519C(a0, a1);
     o = (s32 *) operator new(0x18);
-    func_0000EA6C(o, a0, (s32)sp0, a2);
+    func_0000EA6C((struct PafAnimTimer *)o, a0, (s32)sp0, a2);
     r = ((s32 * (*)(s32, paf::PhHandler **))func_0000BF30)(a0 + 0x44, &sp0);
     *r = (s32) o;
     sp0->SetCallBack(0x100004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005B88, (void *)a0);

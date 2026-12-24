@@ -1363,7 +1363,7 @@ typedef struct SuViewHooks {
 
 #ifdef __cplusplus
 /* PhHandler::KillTimerCB seen as void: its unused int result changes the next pseudo's register (819C) */
-struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
+struct SuWidgetV : paf::PhWidget { void KillTimerV(int id); };
 #endif
 
 struct Unk_Unk_func_00000B08_0_50 {

@@ -378,8 +378,7 @@ void *sceBLKGetDeviceData(const char *name, s32 unit, s32 *outRet) {
 }
 #endif
 
-s32 sceBLKUnRegister(s32 *nameptr, s32 unit) {
-    const char *name = (const char *)nameptr;
+s32 sceBLKUnRegister(const char *name, s32 unit) {
     s32 i;
 
     if (name == NULL || unit < 0)

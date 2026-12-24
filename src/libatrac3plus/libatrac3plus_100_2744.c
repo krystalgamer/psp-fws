@@ -237,19 +237,18 @@ s32 func_00002D84(SceAtracCtx *obj) {
     return var_s2;
 }
 
-s32 func_00002E3C(s32 _info)
+s32 func_00002E3C(AtracInfo *info)
 {
-	AtracInfo *info = (AtracInfo *)_info;
 	unsigned int ret = 0;
 
 	if (info->sampleSize != 0) {
-		unsigned int loopEnd = func_000020B4((s32)info, info->unk1C);
+		unsigned int loopEnd = func_000020B4(info, info->unk1C);
 		unsigned int totalEnd = info->unk28 + info->unk3C;
 
 		if (loopEnd + 1 < totalEnd) {
 			unsigned int extra = totalEnd - loopEnd - 1;
 			unsigned int pre = func_000020FC(info, info->unk18);
-			unsigned int loopStart = func_00002044((s32)info, info->unk18);
+			unsigned int loopStart = func_00002044(info, info->unk18);
 			unsigned int loopLen = loopEnd - loopStart + 1;
 			unsigned int q = extra / loopLen;
 			unsigned int r = extra % loopLen;

@@ -5034,7 +5034,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003AAB0);
 void func_0003B740(MusicMainObj *arg0) {
     func_0003BB54(arg0);
     arg0->unk54 = 0;
-    func_0001B810((void *) arg0);
+    func_0001B810((Class_0009BCC8 *) arg0);
 }
 #endif
 

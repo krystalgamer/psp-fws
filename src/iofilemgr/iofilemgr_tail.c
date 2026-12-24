@@ -165,8 +165,7 @@ SceUID sceIoOpenAsync(const char *file, s32 flags, SceMode mode) {
     return do_open(file, flags, mode, 1);
 }
 
-s32 sceIoReopen(s32 file_arg, s32 flags, s32 mode, s32 fd) {
-    const char *file = (const char *)file_arg;
+s32 sceIoReopen(const char *file, s32 flags, s32 mode, s32 fd) {
     SceIoIob *iob;
     s32 ret;
     u32 oldK1 = shiftK1Noreorder();

@@ -832,7 +832,7 @@ struct Dec_39FAC {
     virtual void v10();
     virtual s32 v14(Pt_39FAC *, void *, s32, s32, s32, s32, s32);
 
-    s32 Fn_00039FAC(void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s32 a6);
+    s32 Fn_00039FAC(void *a1, Grid_39FAC *g2, Grid_39FAC *g3, s32 a4, s32 a5, Grid_39FAC *g6);
 };
 
 extern "C" {
@@ -843,15 +843,13 @@ s32 func_00018D84(void *, Pt_39FAC *);
 void func_000189B4(s32, void *);
 }
 
-s32 Dec_39FAC::Fn_00039FAC(void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s32 a6) {
-    Grid_39FAC *g3 = (Grid_39FAC *)a3;
-    Grid_39FAC *g6 = (Grid_39FAC *)a6;
+s32 Dec_39FAC::Fn_00039FAC(void *a1, Grid_39FAC *g2, Grid_39FAC *g3, s32 a4, s32 a5, Grid_39FAC *g6) {
     func_000381E0(a5, a4);
     if (func_00018DF0(a5) == 0) {
         return 0;
     }
     if (g6->ext.w * g6->ext.h != 0) {
-        func_000189B4(a6, a3);
+        func_000189B4((s32)g6, g3);
     }
     s32 ok = 1;
     Pt_39FAC pt;
@@ -875,7 +873,7 @@ s32 Dec_39FAC::Fn_00039FAC(void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s
             s32 p0 = func_00018D84(g2, &pt);
             s32 p1 = func_00018D84(g3, pPt);
             s32 p2 = func_00018D84((void *)a5, &pt);
-            if (this->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
+            if (this->v14(&pt, a1, p0, p1, a4, p2, (s32)g6) == 0) {
                 ok = 0;
                 break;
             }
@@ -883,7 +881,7 @@ s32 Dec_39FAC::Fn_00039FAC(void *a1, Grid_39FAC *g2, void *a3, s32 a4, s32 a5, s
     }
     if (ok == 0) {
         func_00018F1C(a5);
-        func_00018F1C(a6);
+        func_00018F1C((s32)g6);
     }
     return ok;
 }

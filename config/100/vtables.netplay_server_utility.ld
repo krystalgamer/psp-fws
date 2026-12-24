@@ -20,3 +20,5 @@ func_00003450 = _ZN16Class_00004490_27PopPageEv;
 func_00002838 = _ZN16Class_00004490_211ReplacePageEPKc;
 func_000019A8 = _ZN14Class_000044904InitEPN3paf4ViewE;
 func_000019C4 = _ZN14Class_000044904TermEv;
+NsuSetEnterString = _ZN3vsh31SetButtonNavigationString_EnterEPKw;
+NsuSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;

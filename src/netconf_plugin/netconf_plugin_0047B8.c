@@ -91,12 +91,11 @@ void func_0000777C(void) {
 
 void func_00004A44(paf::PhWidget *w)
 {
-    NcWidget *obj = (NcWidget *)w;
     switch (D_000130D0) {
     case (s32) 0x80410B03:
     case (s32) 0x80410D0C:
         {
-            paf::PhWidget *root = ((paf::PhWidget *)obj->sub1D0);
+            paf::PhWidget *root = w->unk1D0;
             const u16 *text = (const u16 *) func_0000D230(D_0001D3A4, -1);
             VWStrLocal msg;
             msg.str.Assign(text);
@@ -106,7 +105,7 @@ void func_00004A44(paf::PhWidget *w)
         break;
     default:
         {
-            paf::PhWidget *root = ((paf::PhWidget *)obj->sub1D0);
+            paf::PhWidget *root = w->unk1D0;
             const u16 *text = (const u16 *) func_0000D230(D_0001D3BC, -1);
             VWStrLocal msg;
             msg.str.Assign(text);

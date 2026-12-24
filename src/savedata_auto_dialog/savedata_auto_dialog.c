@@ -5519,7 +5519,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E67C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E6B4);
 
 Class_00020010::~Class_00020010() {
-    func_0000E834((SdSaveEntry *) this);
+    Close();
 }
 #endif
 

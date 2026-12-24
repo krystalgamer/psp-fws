@@ -822,23 +822,22 @@ struct W_675A8 {
     s32 f344;
     float f348;
 };
-static inline paf::PhAppear *mkApp_675A8(W_675A8 *self, paf::PhAppear *appear) {
+static inline paf::PhAppear *mkApp_675A8(void *self, paf::PhAppear *appear) {
     if (appear == 0) {
         appear = (paf::PhAppear *) new App_675A8(self);
     }
     return appear;
 }
 Class_000D9150::Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear)
-    : paf::PhWidget(parent, mkApp_675A8((W_675A8 *) this, appear)) {
-    W_675A8 *self = (W_675A8 *) this;
-    self->f14 |= 0x100;
-    self->f334 = 100.0f;
-    self->f338 = 100.0f;
-    self->f348 = 250.0f;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f344 = 0;
-    self->f330 = 0;
+    : paf::PhWidget(parent, mkApp_675A8(this, appear)) {
+    this->flags |= 0x100;
+    this->f334 = 100.0f;
+    this->f338 = 100.0f;
+    this->f348 = 250.0f;
+    this->f33C = 0;
+    this->f340 = 0;
+    this->f344 = 0;
+    this->f330 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000675A8);

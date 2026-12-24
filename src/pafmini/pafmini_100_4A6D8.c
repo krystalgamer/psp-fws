@@ -332,18 +332,18 @@ int paf::PhSText::SetColumnOffset(float off) {
     }
 }
 
-s32 func_0004B508(void *arg0, u32 arg1) {
+s32 func_0004B508(struct PafSTextObj *arg0, u32 arg1) {
     s32 var_a2;
 
     var_a2 = -1;
-    if (((struct PafSTextObj *) arg0)->unk38 >= arg1) {
-        if (((struct PafSTextObj *) arg0)->unk158 != arg1) {
+    if (arg0->unk38 >= arg1) {
+        if (arg0->unk158 != arg1) {
             goto block_3;
         }
-        if (((struct PafSTextObj *) arg0)->unk184 & 0x20) {
+        if (arg0->unk184 & 0x20) {
 block_3:
-            ((struct PafSTextObj *) arg0)->unk158 = arg1;
-            ((struct PafSTextObj *) arg0)->unk184 = ((struct PafSTextObj *) arg0)->unk184 & ~0x20;
+            arg0->unk158 = arg1;
+            arg0->unk184 = arg0->unk184 & ~0x20;
             func_0004C5FC((PhText_4C5FC *) arg0);
         }
         D_0010FA54 = 0;

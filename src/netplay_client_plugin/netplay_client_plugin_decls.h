@@ -308,7 +308,7 @@ public:
 #ifdef __cplusplus
 #if FW_VERSION == 100
 /* vsh::SetButtonNavigationString_Back's by-value result shares the 0x20 frame slot of the 0x14 string wrapper */
-NcpWStrLocal NcpSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+extern "C" NcpWStrLocal NcpSetBackString(const wchar_t *s);
 #endif
 #endif
 

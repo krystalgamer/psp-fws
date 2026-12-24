@@ -111,8 +111,7 @@ extern "C" void func_000C59A4(s32 *p) {
     func_000C6198(p[0]);
 }
 
-extern "C" void func_000C5A2C(void *vp) {
-    s32 *p = (s32 *)vp;
+extern "C" void func_000C5A2C(s32 *p) {
     PafSemaLock lock(&D_001A5B48);
     func_000C6198(p[1]);
     func_000C6198(p[0]);

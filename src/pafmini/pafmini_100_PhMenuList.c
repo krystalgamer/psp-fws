@@ -336,67 +336,67 @@ s32 paf::PhMenuList::SetMenuStyleFloat(s32 arg1, float val) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhMenuList", func_00062840);
 #endif
 
-void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3) {
+void func_00062914(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, u8 arg3) {
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         ((s32 (*)(s32, s32, s32, s32)) func_00077A78)((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        temp_v0 = arg0->sub6FC;
         ((struct PafMenuListVt *) *temp_v0)->v68(temp_v0, arg2, arg3);
     }
 }
 
-void func_00062968(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_00062968(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00077D2C((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        temp_v0 = arg0->sub6FC;
         ((struct PafMenuListVt *) *temp_v0)->v6C(temp_v0, arg2, arg3);
     }
 }
 
-void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2) {
+void func_000629B4(struct PafMenuListObj *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         ((s32 (*)(s32, s32, s32)) func_00077FE0)((s32) arg0, arg1, arg2);
     } else {
-        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        temp_v0 = arg0->sub6FC;
         ((struct PafMenuListVt *) *temp_v0)->v70(temp_v0, arg2);
     }
 }
 
-void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_000629FC(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00078290((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+        temp_v0 = arg0->sub6FC;
         ((struct PafMenuListVt *) *temp_v0)->v74(temp_v0, arg2, arg3);
     }
 }
 
-s32 func_00062A48(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
+s32 func_00062A48(struct PafMenuListObj *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     if ((arg2 & 0xFFFF) != 0xA) {
         return func_00078544((s32) arg0, arg1, arg2);
     }
-    temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+    temp_v0 = arg0->sub6FC;
     return ((struct PafMenuListVt *) *temp_v0)->vA8(temp_v0, arg1, 0);
 }
 
-s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
+s32 func_00062A90(struct PafMenuListObj *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     if ((arg2 & 0xFFFF) != 0xA) {
         return func_00078838_v100((char *) arg0, arg1, arg2);
     }
-    temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
+    temp_v0 = arg0->sub6FC;
     return ((struct PafMenuListVt *) *temp_v0)->vB0(temp_v0, arg1, 0);
 }
 

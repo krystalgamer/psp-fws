@@ -79,10 +79,11 @@ struct S_475F4 {
     u8 pad8[0x8040];
     volatile s32 w8048;
     s32 Method_475F4(s32 mode, s32 a2, s32 a3);
+    s32 CheckReady();
 };
 extern "C" void func_00056314(void *, s32, s32, s32);
 s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
-    if (func_00047C28((struct Oma47C28 *) this) < 0) {
+    if (CheckReady() < 0) {
         return 0;
     }
     switch (mode) {

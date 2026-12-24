@@ -2373,7 +2373,7 @@ s32 func_00096654(void) {
     return 0;
 }
 
-s32 func_0009665C(struct Unk_func_0009665C_0 *arg0) {
+s32 func_0009665C(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2381,7 +2381,7 @@ s32 func_0009665C(struct Unk_func_0009665C_0 *arg0) {
     return ((struct PafImeCtx *) arg0->unkDBC)->unk3A != 7;
 }
 
-s32 func_000966A4(struct Unk_func_000966A4_0 *arg0) {
+s32 func_000966A4(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2389,7 +2389,7 @@ s32 func_000966A4(struct Unk_func_000966A4_0 *arg0) {
     return ((struct PafImeCtx *) arg0->unkDBC)->unk3A != 1;
 }
 
-s32 func_000966EC(struct Unk_func_000966EC_0 *arg0) {
+s32 func_000966EC(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2397,7 +2397,7 @@ s32 func_000966EC(struct Unk_func_000966EC_0 *arg0) {
     return 0;
 }
 
-s32 func_0009671C(struct Unk_func_0009671C_0 *arg0) {
+s32 func_0009671C(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2439,7 +2439,7 @@ s32 func_000968A8(void) {
 #endif
 
 #if FW_VERSION >= 150
-s32 func_000968B0(struct Unk_func_000968B0_0 *arg0) {
+s32 func_000968B0(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2447,7 +2447,7 @@ s32 func_000968B0(struct Unk_func_000968B0_0 *arg0) {
     return 0;
 }
 
-s32 func_000968E0(struct Unk_func_000968E0_0 *arg0) {
+s32 func_000968E0(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2455,7 +2455,7 @@ s32 func_000968E0(struct Unk_func_000968E0_0 *arg0) {
     return 0;
 }
 
-s32 func_00096910(struct Unk_func_00096910_0 *arg0) {
+s32 func_00096910(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2463,7 +2463,7 @@ s32 func_00096910(struct Unk_func_00096910_0 *arg0) {
     return 0;
 }
 
-s32 func_00096940(struct Unk_func_00096940_0 *arg0) {
+s32 func_00096940(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2471,7 +2471,7 @@ s32 func_00096940(struct Unk_func_00096940_0 *arg0) {
     return 0;
 }
 
-s32 func_00096970(struct Unk_func_00096970_0 *arg0) {
+s32 func_00096970(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
@@ -2479,7 +2479,7 @@ s32 func_00096970(struct Unk_func_00096970_0 *arg0) {
     return 0;
 }
 
-s32 func_000969A0(struct Unk_func_000969A0_0 *arg0) {
+s32 func_000969A0(struct PafJpegDecObj *arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0->unkDBC;
