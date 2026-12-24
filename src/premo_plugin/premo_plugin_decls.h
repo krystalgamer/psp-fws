@@ -356,6 +356,13 @@ public:
 /* vtable _ZTV14Class_0002C1D0 is data (vptr = label - 8 + 8) */
 class Class_0002C1D0 : public Class_0002C150 {
 public:
+    u8 pad10[0x1C];
+    void *unk2C;
+    void *unk30;
+    u8 pad34[0x10];
+    void *unk44;
+    u8 pad48[4];
+    void *unk4C;
     virtual ~Class_0002C1D0();
 };
 #endif

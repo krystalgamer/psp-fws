@@ -85,6 +85,8 @@ public:
 /* vtable _ZTV14Class_00051998 is data (vptr = label - 8 + 8) */
 class Class_00051998 {
 public:
+    u8 pad04[0x40];
+    s32 unk44;
     virtual ~Class_00051998();
 };
 #endif
@@ -200,6 +202,7 @@ public:
 #ifdef __cplusplus
 class Class_00053718 {
 public:
+    s32 unk04;
     virtual ~Class_00053718();
 };
 

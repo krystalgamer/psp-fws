@@ -60,12 +60,12 @@ extern s32 D_000115D0;
 extern s32 D_000115D4;
 
 struct VAlloc015C { ~VAlloc015C() {} };
-struct VStr015C {
-    char *buf;
-    s32 len;
+struct VStr015C : public VStr {
     VAlloc015C alloc;
-    VStr015C(const char *s, const VAlloc015C &a = VAlloc015C()) : buf(&PRX_ZERO), len(0), alloc(a) {
-        ((VStr *) this)->Assign(s);
+    VStr015C(const char *s, const VAlloc015C &a = VAlloc015C()) : alloc(a) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Assign(s);
     }
 };
 

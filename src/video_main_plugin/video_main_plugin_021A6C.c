@@ -745,7 +745,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025158);
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025180);
 
 Class_00053718::~Class_00053718() {
-    func_00025910(((VideoMainObj *)this)->unk04);
+    func_00025910(this->unk04);
 }
 
 void func_00025234(void) {
