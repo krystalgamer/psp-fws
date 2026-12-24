@@ -1452,13 +1452,9 @@ int PSJSValueImpl::DecRef() {
 
 #if FW_VERSION == 100
 extern "C" void func_0002B598(void *);
-struct PSJSItem30144 {
-    s32 refCount;
-    s32 type;
-    void *obj;
-    s32 unkC;
+struct PSJSItem30144 : PSJSValueImpl {
     s32 unk10;
-    ~PSJSItem30144() { func_00030044((PSJSValueImpl *) this); }
+    ~PSJSItem30144() { func_00030044(this); }
 };
 struct PSJSBlock30144 {
     PSJSBlock30144 *next;
