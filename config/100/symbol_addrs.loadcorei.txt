@@ -63,3 +63,4 @@ g_LoadCoreLibEntries = 0x00007FF8;
 g_LoadCoreLibStubs = 0x00008430;
 initialSysEntTable = 0x000093A8;
 g_loadCore = 0x0000967C; // size:0x30
+loadCoreKernelLib = 0x00006A74;

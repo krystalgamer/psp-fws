@@ -75,3 +75,4 @@ g_LoadCoreLibStubs = 0x000076B0;
 initialSysEntTable = 0x00008628;
 g_loadCore = 0x000088FC; // size:0x30
 g_ModuleType = 0x00007274;
+loadCoreKernelLib = 0x000061A4;

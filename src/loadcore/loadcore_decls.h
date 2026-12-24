@@ -551,6 +551,14 @@ typedef struct {
     void *unk64; /* 0x64: passed to func_000029D8 */
 } SceSysMemThreadConfig100;
 
+/* argument block of module_bootstart */
+typedef struct {
+    SceLoadCoreBootInfo100 *bootInfo; /* 0x0 */
+    SceSysMemThreadConfig100 *threadConfig; /* 0x4 */
+} SceLoadCoreBootArg;
+extern SceResidentLibraryEntryTable loadCoreKernelLib; /* library entry of LoadCoreForKernel */
+void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *threadConfig);
+
 typedef struct {
     u32 bootCBFunc; /* 0x0 */
     s32 gp; /* 0x4 */

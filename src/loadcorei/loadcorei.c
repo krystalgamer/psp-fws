@@ -486,7 +486,75 @@ INCLUDE_RODATA("nonmatchings/loadcorei", D_00006F04);
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_00006F10);
 
-INCLUDE_ASM("nonmatchings/loadcorei", module_bootstart);
+/* boot progress codes on the debug LEDs of the main CPU or the ME */
+#define LOADCORE_DBG_LED(code) do { \
+    u32 _cpuid; \
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuid)); \
+    if (_cpuid == 0) { \
+        *(volatile u32 *)0xB0000000 = (code); \
+    } else { \
+        *(volatile u32 *)0xBFC00400 = (code); \
+    } \
+} while (0)
+
+s32 module_bootstart(SceSize argSize, SceLoadCoreBootArg *arg) {
+    SceLoadCoreBootInfo100 *bootInfo;
+    SceSysMemThreadConfig100 *threadConfig;
+    SceModule *mod;
+    s32 ret;
+    u32 i;
+
+    LOADCORE_DBG_LED(0x01020000);
+    LOADCORE_DBG_LED(0x01020001);
+    bootInfo = arg->bootInfo;
+    threadConfig = arg->threadConfig;
+    LOADCORE_DBG_LED(0x01020002);
+    if ((u32)threadConfig < 0x88000000)
+        LOADCORE_DBG_LED(0x01020003);
+    LOADCORE_DBG_LED(0x01020004);
+    LOADCORE_DBG_LED(0x01020006);
+    if (argSize != sizeof(*arg))
+        Kprintf("illegal argSize %d\n", argSize);
+
+    g_loadCore.registeredLibs = NULL;
+    g_loadCore.unk4 = 0;
+    g_loadCore.unk8 = 0x2000;
+    g_loadCore.unkC = 0;
+    g_loadCore.unLinkedStubLibs = NULL;
+    g_loadCore.registeredMods = NULL;
+    g_loadCore.regModCount = 0;
+    g_loadCore.secModId = 0x10001;
+    g_loadCore.bootCallBacks = NULL;
+    g_loadCore.loadCoreHeapId = -1;
+    g_loadCore.linkedLoadCoreStubs = 0;
+    func_00000000();
+    func_0000010C();
+    LOADCORE_DBG_LED(0x01020008);
+    LOADCORE_DBG_LED(0x01020008);
+    if (threadConfig->unk64 != NULL)
+        func_000029D8(threadConfig->unk64);
+    LOADCORE_DBG_LED(0x01020009);
+    LOADCORE_DBG_LED(0x0102000A);
+    for (i = 0; i < threadConfig->numKernelLibs; i++) {
+        if (sceKernelRegisterLibrary(threadConfig->libs[i]) != 0)
+            loadcoreAssert(0, D_00006F04, "LoadCoreInit", 0x18D);
+    }
+    LOADCORE_DBG_LED(0x0102000B);
+    if (sceKernelRegisterLibrary((s32)&loadCoreKernelLib) != 0)
+        loadcoreAssert(0, D_00006F04, "LoadCoreInit", 0x193);
+    LOADCORE_DBG_LED(0x0102000C);
+    ret = sceKernelLinkLibraryEntries(threadConfig->loadCoreImportsInfo, threadConfig->loadCoreImportsSize);
+    g_loadCore.linkedLoadCoreStubs = 1;
+    func_000053F4();
+    mod = sceKernelAllocModule(threadConfig->sysMemExecInfo);
+    sceKernelRegisterModule(mod);
+    mod = sceKernelAllocModule(threadConfig->loadCoreExecInfo);
+    sceKernelRegisterModule(mod);
+    LOADCORE_DBG_LED(0x0102000D);
+    func_00002284(bootInfo, threadConfig);
+    LOADCORE_DBG_LED(0x0102000E);
+    return ret;
+}
 
 s32 func_00001138(SceStubLibrary *stub, SceResidentLibrary *lib) {
     s32 i;
@@ -1220,8 +1288,8 @@ s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 fl
     return ret;
 }
 
-s32 func_000029D8(s32 arg0) {
-    D_00007FF0 = arg0;
+s32 func_000029D8(void *func) {
+    D_00007FF0 = func;
     return 0;
 }
 
