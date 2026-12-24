@@ -138,7 +138,8 @@ struct callout {
 typedef struct SceNetAdhocPdpQent {
     struct SceNetAdhocPdpQent *next;    /* 0x00 */
     struct SceNetAdhocPdpQent **prev;   /* 0x04 */
-    s32 unk8;
+    u16 len;                            /* 0x08 datagram length so far */
+    u8 unkA[2];
     struct mbuf *m;                     /* 0x0C */
     u8 callout[0x34 - 0x10];            /* 0x10 */
     struct SceNetAdhocPdpPcb *pcb;      /* 0x34 */

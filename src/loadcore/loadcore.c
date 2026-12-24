@@ -1291,14 +1291,14 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00001B6C);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
-    func_00001830(arg0, arg1, 0, 0);
+s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
+    return func_00001830(arg0, arg1, 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
-void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
-    func_00001B6C(arg0, arg1, 0);
+s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
+    return func_00001B6C(arg0, arg1, 0);
 }
 #endif
 
@@ -1680,8 +1680,8 @@ s32 func_00001B6C(SceStubLibraryEntryTable *ent, s32 arg1, s32 arg2)
     return 0;
 }
 
-void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
-    func_00001B6C(arg0, arg1, 0);
+s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
+    return func_00001B6C(arg0, arg1, 0);
 }
 #endif
 
@@ -1748,8 +1748,8 @@ INCLUDE_ASM("nonmatchings/loadcore", func_0000175C);
 #endif
 
 #if FW_VERSION >= 282
-void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
-    func_0000175C(arg0, arg1, 0, 0);
+s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
+    return func_0000175C(arg0, arg1, 0, 0);
 }
 #endif
 

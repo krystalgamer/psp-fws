@@ -864,8 +864,8 @@ s32 func_00001B6C(SceStubLibraryEntryTable *ent, s32 arg1, s32 arg2)
     return 0;
 }
 
-void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
-    func_00001B6C(arg0, arg1, 0);
+s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
+    return func_00001B6C(arg0, arg1, 0);
 }
 
 void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1) {

@@ -48,7 +48,7 @@
   "sceKernelFindModuleByUID": "SceModule *sceKernelFindModuleByUID(SceUID uid);",
   "sceKernelFreeModule": "void sceKernelFreeModule(SceModule *mod);",
   "sceKernelGetUIDcontrolBlockWithType": "s32 sceKernelGetUIDcontrolBlockWithType(SceUID uid, SceSysmemUidCB *type, SceSysmemUidCB **cb);",
-  "sceKernelLinkLibraryEntries": "void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);",
+  "sceKernelLinkLibraryEntries": "s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);",
   "sceKernelLinkLibraryEntriesForUser": "void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1);",
   "sceKernelModuleAssign": "s32 sceKernelModuleAssign(SceModule *mod, SceLoadCoreExecFileInfo *execInfo);",
   "sceKernelModuleCount": "s32 sceKernelModuleCount(void);",

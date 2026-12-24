@@ -497,7 +497,7 @@ s32 sceKernelGetUIDcontrolBlockWithType(SceUID uid, SceSysmemUidCB *type, SceSys
 s32 sceKernelIcacheClearAll(void);
 void sceKernelIcacheInvalidateAll(void);
 s32 sceKernelIcacheInvalidateRange(void *, u32);
-void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);
+s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);
 void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1);
 void sceKernelLinkLibraryEntriesWithModule(struct Unk_LoadCoreForKernel_C0913394_0 *arg0, s32 arg1, s32 arg2);
 s32 sceKernelLoadCoreMode(void);
@@ -540,6 +540,15 @@ typedef struct {
     u32 numTotalLibs; /* 0x4 */
     s32 libs[9]; /* 0x8 */
     u32 numKernelLibs; /* 0x2C */
+    u32 unk30[4];
+    s32 loadCoreImportsInfo; /* 0x40 */
+    s32 loadCoreImportsSize; /* 0x44 */
+    u32 initThreadStack; /* 0x48 */
+    SceLoadCoreExecFileInfo *sysMemExecInfo; /* 0x4C */
+    SceLoadCoreExecFileInfo *loadCoreExecInfo; /* 0x50 */
+    u32 unk54[3];
+    void *Kprintf; /* 0x60 */
+    void *unk64; /* 0x64: passed to func_000029D8 */
 } SceSysMemThreadConfig100;
 
 typedef struct {
