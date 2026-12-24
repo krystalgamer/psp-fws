@@ -801,9 +801,9 @@ void func_00001030(AmCtxEv *ctx, AmPeerEv *peer)
     switch (pktType) {
     case 1:
         if (peer->rxLen - 4 >= 8 && peer->state == 1) {
-            memcpy(&peer->peerHelloDelay, peer->rxBuf + 4, 4);
+            __builtin_memcpy(&peer->peerHelloDelay, peer->rxBuf + 4, 4);
             peer->peerHelloDelay = __builtin_allegrex_wsbw(peer->peerHelloDelay);
-            memcpy(&peer->peerPingDelay, peer->rxBuf + 8, 4);
+            __builtin_memcpy(&peer->peerPingDelay, peer->rxBuf + 8, 4);
             peer->peerPingDelay = __builtin_allegrex_wsbw(peer->peerPingDelay);
             if (active + 1 < ctx->maxPeers) {
                 AM_CALL_CB_OPT(ctx, 1, peer, 12);
@@ -1474,7 +1474,7 @@ s32 func_000027FC(u32 arglen, void *argp)
             if (peer != NULL && (peer->flags & 1) == 0) {
                 void *buf = (void *)func_00003104(wireLen);
                 if (buf != NULL) {
-                    memcpy(buf, ctx->rxBuf, wireLen);
+                    __builtin_memcpy(buf, ctx->rxBuf, wireLen);
                     peer->pktLen = wireLen;
                     peer->flags |= 1;
                     peer->msgType = 1;
