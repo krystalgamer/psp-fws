@@ -2668,12 +2668,12 @@ void func_0000FF84(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00004D84(temp_v0 + 4, (s32) "NavigationMenuPage");
+        func_00004D84((VStr *)(temp_v0 + 4), "NavigationMenuPage");
         ((paf::PhHandler *) (arg0->unk14))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00010074), (void*) ((s32) arg0));
     }
 }
 
-extern "C" void func_00010008(u8 *a) { u8 *v = *(u8 **)(a + 4); void *p = *(void **)(v + 0x1C8); if (p) ((paf::View *)v)->PageActivate(p); }
+extern "C" void func_00010008(u8 *a) { paf::View *v = *(paf::View **)(a + 4); void *p = *(void **)((u8 *)v + 0x1C8); if (p) v->PageActivate(p); }
 
 s32 func_00010034(VideoStateObj *arg0) {
     s32 temp_v0;
@@ -3889,7 +3889,7 @@ void Obj11F1C::Method_11F1C() {
     self->m20 = tb;
     if (tb != NULL) {
         func_00033114(tb);
-        func_00004D84((s32)self->m20 + 4, (s32)"videoToolbar");
+        func_00004D84((VStr *)((u8 *)self->m20 + 4), "videoToolbar");
         self->m20->SetCallBack(0x80001, (PhCb11F1C)func_000123E4, self);
         self->m20->SetCallBack(0x80002, (PhCb11F1C)func_00012934, self);
         self->m20->SetCallBack(0x80003, (PhCb11F1C)func_00012A00, self);

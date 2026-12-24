@@ -3530,7 +3530,7 @@ extern M2C_UNK D_00049618;
 extern s32 D_0004A708;
 extern s8 D_0004A9E2;
 extern u8 D_0004A9FB;
-extern void *D_0004AA04;
+extern VideoPlayerApp *D_0004AA04;
 extern s32 D_0004AA40;
 extern s32 D_0004AA44;
 extern s32 D_0004AA48;
@@ -3729,7 +3729,7 @@ void func_00004BAC(VecHeader *arg0);
 #endif
 void func_00004D64(s32 *arg0, s32 arg1);
 void func_00004D78(void);
-void func_00004D84(s32 arg0, s32 arg1);
+void func_00004D84(VStr *arg0, const char *arg1);
 void func_00004F3C(s32 *arg0, s32 arg1);
 s32 func_00004FD4(s32, Rc_0000504C *p);
 s32 func_0000504C(s32);
@@ -4631,7 +4631,7 @@ s32 func_00025380(struct PsLL *l, s32 v);
 #else
 s32 func_00025380(s32);
 #endif
-s32 func_000253EC(void *arg0);
+s32 func_000253EC(VideoCoreState *arg0);
 void *func_00025404(s32 **arg0, s32 arg1);
 extern "C" void **func_00025454(u8 *l, s32 i);
 s32 func_0002549C(s32 arg0, s32 arg1);
