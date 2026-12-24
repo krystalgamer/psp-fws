@@ -3449,6 +3449,7 @@ s32 func_0001CF80(void) {
     return 0;
 }
 
+#if FW_VERSION != 100
 #if FW_VERSION == 100
 extern "C" {
 extern u8 D_0004312C[];
@@ -3462,34 +3463,7 @@ void func_000352C8(void *);
 void func_00026C1C(void *);
 }
 
-void Class_00043250::InitC2() {
-    _ZN14Class_00043FD0C2Eii((M2C_UNK **) this, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
-    u8 *vt = D_00043250;
-    *(void **) ((u8 *) this + 0x00) = vt;
-    *(void **) ((u8 *) this + 0x38) = vt + 0x15C;
-    *(void **) ((u8 *) this + 0x3C) = vt + 0x2A8;
-    func_00036C40((u8 *) this + 0x40);
-    func_00028808((u8 *) this + 0x178);
-    func_00035EE0((u8 *) this + 0x200);
-    func_00027714((u8 *) this + 0x29C);
-    func_000352C8((u8 *) this + 0x410);
-    func_00026C1C((u8 *) this + 0x550);
-    new ((void *)((u8 *) this + 0x76C)) Class_00044158();
-}
-
-void Class_00043250::InitC1() {
-    _ZN14Class_00043FD0C2Eii((M2C_UNK **) this, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
-    u8 *vt = D_00043250;
-    *(void **) ((u8 *) this + 0x00) = vt;
-    *(void **) ((u8 *) this + 0x38) = vt + 0x15C;
-    *(void **) ((u8 *) this + 0x3C) = vt + 0x2A8;
-    func_00036C40((u8 *) this + 0x40);
-    func_00028808((u8 *) this + 0x178);
-    func_00035EE0((u8 *) this + 0x200);
-    func_00027714((u8 *) this + 0x29C);
-    func_000352C8((u8 *) this + 0x410);
-    func_00026C1C((u8 *) this + 0x550);
-    new ((void *)((u8 *) this + 0x76C)) Class_00044158();
+Class_00043250::Class_00043250() : Class_00043FD0((M2C_UNK) D_0004312C, (M2C_UNK) D_00043138) {
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CF9C);
@@ -3498,54 +3472,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D028);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_00043FF0D2Ev(void *);
-struct VirtDel43250 { virtual ~VirtDel43250(); };
-struct Obj43250 {
-    void *vt0;
-    u8 pad4[0x34];
-    void *vt38;
-    void *vt3C;
-    u8 m40[0x138];
-    u8 m178[0x88];
-    u8 m200[0x9C];
-    u8 m29C[0x174];
-    u8 m410[0x140];
-    u8 m550[0x214];
-    VirtDel43250 *unk764;
-    VirtDel43250 *unk768;
-    u8 m76C[8];
-};
-
-static inline __attribute__((always_inline)) void dtor43250_body(Obj43250 *a0) {
-    char *vt = (char *)&D_00043250;
-    a0->vt0 = vt;
-    a0->vt38 = vt + 0x15C;
-    a0->vt3C = vt + 0x2A8;
-    if (a0->unk764 != 0) delete a0->unk764;
-    if (a0->unk768 != 0) delete a0->unk768;
-    ((Class_00044158 *)a0->m76C)->Class_00044158::~Class_00044158();
-    ((Class_00043A60 *)a0->m550)->Class_00043A60::~Class_00043A60();
-    ((Class_00044EB8 *)a0->m410)->Class_00044EB8::~Class_00044EB8();
-    ((Class_00043B00 *)a0->m29C)->Class_00043B00::~Class_00043B00();
-    ((Class_00044F70 *)a0->m200)->Class_00044F70::~Class_00044F70();
-    ((Class_00043B98 *)a0->m178)->Class_00043B98::~Class_00043B98();
-    ((Class_00044FE8 *)a0->m40)->Class_00044FE8::~Class_00044FE8();
-    _ZN14Class_00043FF0D2Ev(&a0->vt3C);
-    a0->vt38 = &D_00043510;
-    _ZN14Class_00043FD0D2Ev((M2C_UNK **)a0);
-}
-
-extern "C" s32 _ZN14Class_00043250D2Ev(s32 a0_) {
-    dtor43250_body((Obj43250 *)a0_);
-}
-
-extern "C" s32 _ZN14Class_00043250D1Ev(s32 a0_) {
-    dtor43250_body((Obj43250 *)a0_);
-}
-
-extern "C" s32 _ZN14Class_00043250D0Ev(s32 a0_) {
-    dtor43250_body((Obj43250 *)a0_);
-    operator delete((void *)a0_);
+Class_00043250::~Class_00043250() {
+    if (m764 != 0) delete m764;
+    if (m768 != 0) delete m768;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D2Ev);
@@ -4256,7 +4185,7 @@ extern "C" void func_0001F088(Class_00043250 *t, u8 a1) {
 call:
     t->m764->v7(0, 1);
 skip:
-    if (func_00037684(&t->m40) == 0) {
+    if (func_00037684(t->sub40()) == 0) {
         t->m774 = 0;
     }
 }
@@ -4281,11 +4210,11 @@ s32 Class_00043250::Method_1F0FC(s32 mode) {
     }
     ev.kind = 3;
     ev.f = 0;
-    s32 r = func_0003790C(&self->m40, &ev.d);
+    s32 r = func_0003790C(self->sub40(), &ev.d);
     self->m764->v4();
     if (r == 0) {
-        if (func_0003797C(&self->m40, &ev.b) == 0) {
-            func_00037A34(&self->m40, &ev.c);
+        if (func_0003797C(self->sub40(), &ev.b) == 0) {
+            func_00037A34(self->sub40(), &ev.c);
         }
     }
     ev.e = 6;
@@ -4355,7 +4284,7 @@ s32 Class_00043250::Method_1F2E8(u8 arg1) {
         self->m764->v7(0, 1);
         break;
     }
-    s32 ret = func_0003772C(&self->m40);
+    s32 ret = func_0003772C(self->sub40());
     if (ret == 0) {
         self->m774 = 1;
     }
@@ -4503,7 +4432,7 @@ s32 Class_00043250::GetPos(s32 *outA, s32 *outB) {
     Class_00043250 *self = this;
     Tbl4 tbl = D_000431E0;
     if (outA == 0 || outB == 0) return 1;
-    Class_00043250_Sub *sub = &self->m40;
+    Class_00043250_Sub *sub = self->sub40();
     switch (*(s32 *)((u8 *)sub + 0x60)) {
     case 0:
         switch (func_000378D4(sub)) {
@@ -4535,5 +4464,6 @@ s32 Class_00043250::GetPos(s32 *outA, s32 *outB) {
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F590);
+#endif
 #endif
 #endif

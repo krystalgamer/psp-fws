@@ -5,6 +5,7 @@
 /* cflags[201,250]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#define VIDEO_PLUGIN_DEFINE_43510_DTOR 1
 #include "common.h"
 #include "video_plugin_decls.h"
 
