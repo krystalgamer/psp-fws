@@ -713,9 +713,14 @@ struct D_00023028_s {
 #endif
 
 typedef struct SpPageFlags {
-    u8 pad0[0x1C];
+    u8 pad0[0x10];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
     u8 unk1C;
-    u8 pad1D[0xF];
+    u8 pad1D[3];
+    s32 unk20;
+    u8 pad24[8];
     u8 unk2C;
     u8 pad2D[0x1F];
     u8 unk4C;
@@ -2530,7 +2535,7 @@ void func_00000348(s32 arg0);
 void func_0000036C(M2C_UNK **arg0);
 void func_000003A8(M2C_UNK **arg0);
 #if FW_VERSION == 100
-s32 func_00000764(void *arg0);
+s32 func_00000764(SpPageFlags *arg0);
 #endif
 s32 func_00000778(SpPageFlags *arg0);
 void func_000007B4(void *arg0);
@@ -2552,7 +2557,7 @@ s32 func_00000B00(s32, s32);
 void func_00000B18(SuPageCtx *, s32);
 M2C_UNK func_00000D10(void *, M2C_UNK);
 void func_00000DBC(SuPageCtx *arg0);
-void func_00000E40(void *arg0);
+void func_00000E40(SpPageFlags *arg0);
 void func_00000F20(s32);
 s32 func_00001124(SuStateObj *arg0, s32 job);
 s32 func_00001340(SuPageCtx *arg0, s32 arg1);
@@ -2664,7 +2669,7 @@ void func_00005EF8(Class_00020CB8 *arg0);
 void func_00005FCC(void *arg0, paf::PhWidget *w);
 void func_00006048(void *arg0);
 void func_000060B4(paf::PhWidget *w, s32, s32, void *ctx);
-void func_000061E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #if FW_VERSION == 100
 void func_0000625C(s32 arg0, s32 arg1, void *arg2);
 #endif
