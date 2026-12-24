@@ -121,12 +121,12 @@ extern "C" int func_00078894(A_00078894 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078894);
 #endif
 
-void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
-    struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;
-    D_000E2000.unk0 = (s32) arg0->unk0;
-    D_000E2000.unk4 = (s32) arg0->unk4;
-    D_000E2000.unk8 = (s32) arg0->unk8;
-    D_000E2000.unkC = (s32) arg0->unkC;
+void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
+    const struct Unk_scePaf_D4C6CC7A_0 *c = (const struct Unk_scePaf_D4C6CC7A_0 *) &v;
+    D_000E2000.unk0 = (s32) c->unk0;
+    D_000E2000.unk4 = (s32) c->unk4;
+    D_000E2000.unk8 = (s32) c->unk8;
+    D_000E2000.unkC = (s32) c->unkC;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9FA8);
@@ -5347,10 +5347,10 @@ s32 func_000886C0(S_886C0 *, N_886C0 *, s32, s32);
 s32 func_00088790(S_886C0 *, N_88790 *, s32, s32);
 s32 func_00088860(S_886C0 *, N_88860 *, s32, s32);
 s32 func_00088930(S_886C0 *, N_88930 *, s32, s32);
-s32 func_00088A00(S_88A00 *, N_88A00 *, s32);
-s32 func_00088A7C(S_88A00 *, N_88A7C *, s32);
-s32 func_00088AF8(S_88A00 *, N_88AF8 *, s32);
-s32 func_00088B74(S_88A00 *, N_88B74 *, s32);
+s32 func_00088A00(S_88A00 *, N_88A00 *, void *);
+s32 func_00088A7C(S_88A00 *, N_88A7C *, void *);
+s32 func_00088AF8(S_88A00 *, N_88AF8 *, void *);
+s32 func_00088B74(S_88A00 *, N_88B74 *, void *);
 }
 
 s32 Alloc87FF4::Fn_00087FF4(s32 count) {
@@ -5851,11 +5851,10 @@ struct N_88A00 {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, s32 r);
+extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, void *dst);
 
-extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {
@@ -5880,11 +5879,10 @@ struct N_88A7C {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, s32 r);
+extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, void *dst);
 
-extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {
@@ -5909,11 +5907,10 @@ struct N_88AF8 {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, s32 r);
+extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, void *dst);
 
-extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {
@@ -5938,11 +5935,10 @@ struct N_88B74 {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r);
+extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, void *dst);
 
-extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {

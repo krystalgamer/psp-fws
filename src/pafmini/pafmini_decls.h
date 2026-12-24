@@ -4894,7 +4894,7 @@ public:
 namespace paf {
 class PhAppearXmItem {
 public:
-    void SetDefaultLabelColor(vec4 const&);
+    static void SetDefaultLabelColor(vec4 const&);
 };
 }
 #endif
