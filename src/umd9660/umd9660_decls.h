@@ -407,7 +407,14 @@ s32 func_00003AF8();
 s32 func_00003BFC(void);
 M2C_UNK *func_00003C04(void);
 s32 func_00003C80(s32 arg0);
-s32 func_00003C8C(SceUmd9660Drive *drive, void *buf);
+typedef struct {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} SceUmdMechaStat;
+
+s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out);
 s32 func_00003CC8(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param);
 s32 func_00003D24(s32);
 s32 func_00003D28(SceIoIob *iob);
