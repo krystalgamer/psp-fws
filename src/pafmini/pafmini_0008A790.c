@@ -2299,8 +2299,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2A0);
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2F4);
 #endif
 
-void func_000AB348(void *arg0) {
-    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
+void func_000AB348(struct PafSemaPool *arg0) {
+    sceKernelDeleteSema(arg0->sema);
 }
 
 void func_000AB364(void *arg0) {

@@ -4186,8 +4186,8 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB348);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_000AB348(void *arg0) {
-    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
+void func_000AB348(struct PafSemaPool *arg0) {
+    sceKernelDeleteSema(arg0->sema);
 }
 #endif
 

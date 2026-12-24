@@ -7664,7 +7664,7 @@ void ***func_0005D9A4(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg
 M2C_UNK func_0005D9E4(...);
 #endif
 #if FW_VERSION == 100
-s32 func_0005DA30(void *arg0, s32 arg1, float *arg2);
+s32 func_0005DA30(struct PafScrollLayout *arg0, s32 arg1, float *arg2);
 #endif
 s32 func_0005DD40(s32, s32, s32, s32);
 s32 func_0005E014(s32, s32, s32);
@@ -7797,7 +7797,7 @@ void func_00067728(M2C_UNK **arg0);
 void func_00067750(M2C_UNK **arg0);
 s32 func_0006793C(void *arg0);
 #if FW_VERSION == 100
-s32 func_00067A64(void *arg0, float fparg0);
+s32 func_00067A64(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_00067C4C(s32 arg0, s32 arg1);
 s32 func_00067C78(void);
@@ -7906,7 +7906,7 @@ s32 func_0006BED0(s32 arg0, s32 arg1);
 s32 func_0006BEFC(void);
 void func_0006FB54(void *, float);
 void func_0006FFF4(void* arg0);
-s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2);
+s32 func_0007003C(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
 void func_00070054(void *arg0);
 void func_00070260(s32 arg0);
 s32 func_0007028C(s32);
@@ -8123,7 +8123,7 @@ s32 func_00076888(s32 arg0, s32 arg1);
 s32 func_000768B4(void);
 s32 func_000768C0(void);
 void func_000775C0(void *arg0, s32 arg1);
-s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2);
+s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2);
 #if FW_VERSION == 100
 void func_00077B8C(struct PafAppearE60 *arg0, float fparg0);
 #endif
@@ -8213,13 +8213,13 @@ void func_00078850(s32 arg0);
 M2C_UNK func_00078850(s32 arg0);
 #endif
 M2C_UNK func_00078880(s32);
-void func_00078940(void *arg0, s32 arg1);
+void func_00078940(struct PafWidgetLayout *arg0, s32 arg1);
 s32 func_00079AB0(s32, s32, s32);
 void func_0007C7D8(struct PafArrayHeader *arg0);
 M2C_UNK func_0007CDB4(s32, s32);
 s32 func_0007D970(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
-s32 func_0007E18C(void *arg0, float fparg0);
+s32 func_0007E18C(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_0007E9F8(s32);
 s32 func_0007EA14(s32);
@@ -8257,8 +8257,8 @@ void func_000844BC(void);
 #ifdef __cplusplus
 void func_00085AE8(void *, vec4 const &, float, float);
 #endif
-s32 func_000861E4(void *arg0, s32 arg1);
-void func_00086344(void *arg0);
+s32 func_000861E4(struct PafWidgetLayout *arg0, s32 arg1);
+void func_00086344(struct PafWidgetLayout *arg0);
 s32 func_00087FF4(s32, s32);
 s32 func_00088170(s32 arg0);
 #if FW_VERSION == 100
@@ -8786,7 +8786,7 @@ s32 func_000AB130(struct PafSurfaceObj *arg0);
 s32 func_000AB14C(s32, s32);
 void func_000AB260(void);
 void func_000AB280(void);
-void func_000AB348(void *arg0);
+void func_000AB348(struct PafSemaPool *arg0);
 void func_000AB364(void *arg0);
 #ifdef __cplusplus
 M2C_UNK func_000AB3DC(...);
@@ -8823,7 +8823,7 @@ s32 func_000AD42C(void);
 void func_000AD548(void);
 void func_000ADA78(u8 *s, u16 *d);
 s32 func_000AE01C(void);
-s32 func_000AE410(void *arg0);
+s32 func_000AE410(struct PafImeEngine *arg0);
 s32 func_000AE7C0(void *arg0, s16 arg1);
 s32 func_000AE7F4(void);
 void func_000AECC0(struct PafSurfaceObj *arg0, s32 arg1);
@@ -8910,7 +8910,7 @@ void func_000B2BB0(void);
 void func_000B2BEC(u32 arg0, u8 *arg1);
 s32 func_000B2BF4(struct PafImeEngine *arg0);
 s32 func_000B2C58(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_000B2CB8(void *arg0, s16 arg1);
+s32 func_000B2CB8(struct PafImeEngine *arg0, s16 arg1);
 s32 func_000B2DD0(s32, s32, s32);
 void func_000B2F24(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000B2F40(s32 arg0, s16 arg1, s32 arg2);
@@ -9404,7 +9404,7 @@ s32 func_000D6114(void);
 s32 func_000D611C(void);
 s32 func_000D6124(void);
 void func_000D64DC(void);
-s32 func_000D662C(void *arg0);
+s32 func_000D662C(struct PafImeDictEntry *arg0);
 s32 func_000D750C(s32);
 u16 func_000D7564(struct PafImeDictObj *arg0);
 s32 func_000D77EC(s32 arg0, s32 arg1);
@@ -9431,7 +9431,7 @@ void func_000DA228(s32 arg0, s32 arg1);
 s32 func_000DAC14(u8 arg0);
 s32 func_000DB0F0(void);
 s32 func_000DB550(void);
-void func_000DBA10(void *arg0);
+void func_000DBA10(struct PafStreamFlags *arg0);
 s32 func_000DBB04(s32 arg0);
 char *func_000DC194(const char *s, int c);
 s32 func_000DC8D8(void);

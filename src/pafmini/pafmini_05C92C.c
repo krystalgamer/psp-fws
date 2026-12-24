@@ -316,26 +316,26 @@ s32 func_0005D980(paf::PhWidget *w, s32 id, float v) {
     return r;
 }
 
-s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
+s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2) {
     s32 var_a5;
 
     var_a5 = 0;
     if (arg1 != 0xE) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
-        *arg2 = ((struct PafWidget360 *) arg0)->unk360;
+        *arg2 = arg0->unk360;
     }
     return var_a5;
 }
 
-s32 func_0005DA30(void *arg0, s32 arg1, float *arg2) {
+s32 func_0005DA30(struct PafScrollLayout *arg0, s32 arg1, float *arg2) {
     s32 var_a5;
 
     var_a5 = 0;
     if (arg1 != 0x30) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
     } else {
-        *arg2 = ((struct PafScrollLayout *) arg0)->unk334;
+        *arg2 = arg0->unk334;
     }
     return var_a5;
 }

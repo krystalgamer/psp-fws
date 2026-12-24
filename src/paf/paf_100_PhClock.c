@@ -199,9 +199,9 @@ extern "C" s32 func_000840A4(void *c, s32 a, s32 b) {
     return 0;
 }
 
-s32 func_000840F8(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = ((struct PafClockObj *) arg0)->unk354;
-    *arg2 = ((struct PafClockObj *) arg0)->unk358;
+s32 func_000840F8(struct PafClockObj *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = arg0->unk354;
+    *arg2 = arg0->unk358;
     return 0;
 }
 #endif

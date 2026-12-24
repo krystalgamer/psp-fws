@@ -203,13 +203,13 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_000437E4);
 
 #if FW_VERSION < 270
 #if FW_VERSION == 100
-extern "C" void func_00038180(void *arg0) {
-    ((struct PafState12 *) arg0)->unk11 = 1;
-    ((struct PafState12 *) arg0)->unk4 = 0;
-    ((struct PafState12 *) arg0)->unk8 = 0;
-    ((struct PafState12 *) arg0)->unkC = 0;
-    ((struct PafState12 *) arg0)->unk10 = 0;
-    ((struct PafState12 *) arg0)->unk0 = 0;
+extern "C" void func_00038180(struct PafState12 *arg0) {
+    arg0->unk11 = 1;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+    arg0->unkC = 0;
+    arg0->unk10 = 0;
+    arg0->unk0 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_043468", func_00038180);

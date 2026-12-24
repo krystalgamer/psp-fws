@@ -102,12 +102,12 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F04);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00106F18(void *arg0) {
+extern "C" s32 func_00106F18(struct PafTimerOwner *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 1;
-    temp_v0 = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
+    temp_v0 = (s32) arg0->unk1C;
     if (temp_v0 != 0) {
         var_v1 = func_000D0574(temp_v0);
     }

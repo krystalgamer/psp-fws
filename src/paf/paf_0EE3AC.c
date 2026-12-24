@@ -113,12 +113,12 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress18RequestChangeValueEf
 #if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress9StopValueEi);
 #else
-s32 func_00092630(void *arg0, float fparg0) {
+s32 func_00092630(struct PafScrollLayout *arg0, float fparg0) {
     s32 var_v0;
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        ((struct PafScrollLayout *) arg0)->unk344 = fparg0;
+        arg0->unk344 = fparg0;
         var_v0 = 0;
     }
     return var_v0;

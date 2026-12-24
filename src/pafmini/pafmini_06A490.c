@@ -687,12 +687,12 @@ block_8:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_000861E4(void *arg0, s32 arg1) {
+s32 func_000861E4(struct PafWidgetLayout *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
+    temp_v0 = (s32) arg0->appear;
     if (temp_v0 != 0) {
         var_v1 = func_0009B04C(temp_v0, arg1);
     }
@@ -791,10 +791,10 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BE44);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00086344(void *arg0) {
+void func_00086344(struct PafWidgetLayout *arg0) {
     s32 temp_v0;
 
-    temp_v0 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
+    temp_v0 = (s32) arg0->appear;
     if (temp_v0 == 0) {
 
     } else {

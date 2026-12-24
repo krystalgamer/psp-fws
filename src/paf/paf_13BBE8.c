@@ -1049,8 +1049,8 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F11D8);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1234);
 
-s32 func_000F12EC(void *arg0) {
-    return (((struct PafImeDictEntry *) arg0)->unk8 & 0xF) + ((struct PafImeDictEntry *) arg0)->unk6 + 9;
+s32 func_000F12EC(struct PafImeDictEntry *arg0) {
+    return (arg0->unk8 & 0xF) + arg0->unk6 + 9;
 }
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1304);
