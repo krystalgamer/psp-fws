@@ -1002,10 +1002,115 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00047548 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+extern "C" s32 D_00063588;
+struct Base38_47548 {
+    virtual void b38_v00(); virtual void b38_v01(); virtual void b38_v02(); virtual void b38_v03();
+    virtual void b38_v04(); virtual void b38_v05(); virtual void b38_v06(); virtual void b38_v07();
+    virtual void b38_v08(); virtual void b38_v09(); virtual void b38_v10(); virtual void b38_v11();
+    virtual void b38_v12(); virtual void b38_v13(); virtual void b38_v14(); virtual void b38_v15();
+    virtual void b38_v16(); virtual void b38_v17(); virtual void b38_v18(); virtual void b38_v19();
+    virtual void b38_v20(); virtual void b38_v21(); virtual void b38_v22(); virtual void b38_v23();
+    virtual void b38_v24(); virtual void b38_v25(); virtual void b38_v26(); virtual void b38_v27();
+    virtual void b38_v28(); virtual void b38_v29(); virtual void b38_v30(); virtual void b38_v31();
+    virtual void b38_v32(); virtual void b38_v33(); virtual void b38_v34(); virtual void b38_v35();
+    virtual void b38_v36(); virtual void b38_v37(); virtual void b38_v38(); virtual void b38_v39();
+    virtual void b38_v40(); virtual void b38_v41(); virtual void b38_v42(); virtual void b38_v43();
+    virtual void b38_v44(); virtual void b38_v45(); virtual void b38_v46(); virtual void b38_v47();
+    virtual void b38_v48(); virtual void b38_v49(); virtual void b38_v50(); virtual void b38_v51();
+    virtual void b38_v52(); virtual void b38_v53(); virtual void b38_v54(); virtual void b38_v55();
+    virtual void b38_v56(); virtual void b38_v57(); virtual void b38_v58(); virtual void b38_v59();
+    virtual void b38_v60(); virtual void b38_v61(); virtual void b38_v62(); virtual void b38_v63();
+    virtual void b38_v64(); virtual void b38_v65(); virtual void b38_v66(); virtual void b38_v67();
+    virtual void b38_v68(); virtual void b38_v69(); virtual void b38_v70(); virtual void b38_v71();
+    virtual void b38_v72(); virtual void b38_v73(); virtual void b38_v74(); virtual void b38_v75();
+    virtual void b38_v76(); virtual void b38_v77(); virtual void b38_v78(); virtual void b38_v79();
+    virtual void b38_v80();
+    ~Base38_47548() {}
+};
+struct Class_00064420_Base {
+    virtual void b3c_v00();
+    ~Class_00064420_Base();
+    void *GetB3C() { return this; }
+};
+struct VirtDel47548 { virtual ~VirtDel47548(); };
+struct V76C_F7D4 {
+    virtual ~V76C_F7D4();
+    virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60();
+    virtual void v64(char *);
+    virtual void v68();
+    virtual void v6C(void *);
+    u8 pad04[0x50];
+    u8 th54[1];
+    u8 pad55[0x3A8 - 0x55];
+    u8 f3A8[0x14];
+};
+struct SubTh40 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x110 - 0x40]; u8 m150[0x14]; u8 m164[0x14]; };
+struct SubTh178 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x88 - 0x40]; };
+struct SubTh200 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x9C - 0x40]; };
+struct SubTh29C { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x17C - 0x40]; };
+struct SubTh418 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x140 - 0x40]; };
+struct SubTh558 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x214 - 0x40]; };
+class Class_00047548 : public Class_00064400, public Base38_47548, public Class_00064420_Base {
+public:
+    SubTh40 m40;
+    SubTh178 m178;
+    SubTh200 m200;
+    SubTh29C m29C;
+    SubTh418 m418;
+    SubTh558 m558;
+    V76C_F7D4 *f76C;
+    u8 m770[0x3C];
+    VirtDel47548 *f7AC;
+    u8 m7B0[0x8];
+    volatile s32 f7B8;
+    u8 m7BC[0x58];
+    bool f814;
+    u8 pad815[3];
+    bool f818;
+    u8 pad819[3];
+    u8 m81C[0x140];
+    s32 f95C;
+    u8 pad960[0x18];
+    s32 f978;
+    u8 m97C[0x24];
+    char f9A0[0x100];
+    Class_00047548();
+    Class_00047548(const char *path);
+    virtual ~Class_00047548();
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
+    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+};
+#else
 class Class_00047548 : public Class_00064400 {
 public:
     virtual ~Class_00047548();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -5964,7 +6069,6 @@ void InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 _ZN14Class_00047548D0Ev(s32 arg0);
-s32 _ZN14Class_00047548D1Ev(s32 arg0);
 s32 _ZN14Class_00048C70D0Ev(s32);
 M2C_UNK _ZN14Class_00049058D0Ev(s32);
 #if FW_VERSION == 100
@@ -5979,8 +6083,6 @@ s32 _ZN14Class_0004B7F8D0Ev(s32);
 
 #if FW_VERSION == 100
 #endif
-s32 _ZN14Class_00064400C2Eii(s32 arg0, s32 arg1, s32 arg2);
-s32 _ZN14Class_00064400D2Ev(s32);
 s32 _ZN14Class_000644E8D2Ev(s32 arg0);
 s32 _ZN14Class_00064BB8D0Ev(s32);
 M2C_UNK _ZN14Class_00064C40D0Ev(s32);
@@ -5996,7 +6098,6 @@ M2C_UNK _ZN16Class_00064BB8_2D0Ev(s32);
 M2C_UNK _ZN16Class_00064CE0_2D0Ev(s32);
 M2C_UNK _ZN16Class_00064D88_2D0Ev(s32);
 M2C_UNK _ZN17Class_00048EF0_b2D0Ev(s32);
-M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_0000015C(int a, int b);
 void func_0000019C(int a, int b);
