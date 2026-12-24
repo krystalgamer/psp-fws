@@ -9,6 +9,12 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION == 100
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#endif
+#include "common.h"
+#include "music_plugin_decls.h"
+
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 extern "C" s32 func_0004B57C(u8 arg0, u16 arg1, s32 *out) {
@@ -996,5 +1002,18 @@ extern "C" s32 func_0004CD0C(MusicTagHdr30 *arg0, s32 arg1) {
         return 0;
     }
     return (u16) arg0->unk34;
+}
+#endif
+
+#if FW_VERSION == 100
+Class_00060948::Class_00060948()
+    : f4(0), f4048(-1), f404C(0), unk4050(), f405C(-1), f4060(-1) {}
+
+Class_00060948::Class_00060948(const VStr &s)
+    : f4(0), f4048(-1), f404C(-1), unk4050(s), f405C(-1), f4060(-1) {
+    f4 = (void *)(((u32)buf + 0x3F) & ~0x3F);
+}
+
+Class_00060948::~Class_00060948() {
 }
 #endif

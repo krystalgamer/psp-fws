@@ -1,7 +1,17 @@
 /* lang: c++ */
+/* cflags[100,102,103,150,152,201]: -O2 -ffunction-sections */
 /* cflags: -O2 */
+#if FW_VERSION < 250
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#define OPENING_MICONPOINTEE_DTOR 1
+#endif
 #include "common.h"
 #include "opening_plugin_decls.h"
+
+#if FW_VERSION < 250
+paf::MiconPointee::~MiconPointee() {
+}
+#endif
 
 void func_00001024(void) {
     func_ptr *p;

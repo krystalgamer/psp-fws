@@ -54,7 +54,6 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, mgr]
-      - [0x252C, c, mgr_seed]
       - [0x29E4, c, mgr_seed_2964]
       - [0x2ACC, c, mgr_seed_2A4C]
       - [0x35F8, c, mgr_seed_3578]
@@ -62,8 +61,7 @@ segments:
       - [0x4ABC, c, mgr_seed_6288]
       - [0x4B34, c, mgr_seed_6300]
       - [0x6D2C, c, mgr_ms]
-      - [0x6F94, c, mgr_ms_8754]
-      - [0x76F8, c, mgr_seed2]
+      - [0x6F94, c, mgr_seed2]
       - [0x8628, c, mgr_wicv]
       - [0x8708, c, mgr_seed3]
       - { start: 0x8EC8, type: asm, name: sceStub, linker_section: .sceStub.text }

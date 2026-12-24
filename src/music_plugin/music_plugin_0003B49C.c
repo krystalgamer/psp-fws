@@ -95,7 +95,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F588);
 
 #if FW_VERSION == 100
 extern "C" {
-void *func_00013858(s32);
+void *func_00013858(void *);
 s32 func_0003F6D4(void *);
 s32 func_0003F77C(void *, s32, void *);
 s32 func_0003F804(void *, s32, s32 *, s32 *);
@@ -414,7 +414,7 @@ extern "C" s32 func_0003BD78(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00031E7C(void *, s64);
+extern "C" void *func_00031E7C(void *, u64);
 extern "C" void *func_0003BDF4(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (*(s32 *)(arg0 + 0x5C) == 0) return r;
@@ -563,4 +563,42 @@ extern "C" Class_0005F638 *func_0003C314(s32 arg0, s32 arg1) {
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C314);
+#endif
+
+#if FW_VERSION == 100
+Class_0005F628::Class_0005F628() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+}
+
+Class_0005F628::~Class_0005F628() {
+}
+
+Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    unk4 = 4;
+    unkC = a;
+    unk10 = b;
+    unk14 = c;
+    unk18 = d;
+    unk1C = e;
+    unk20 = f;
+}
+
+Class_0005F638::Class_0005F638(Class_0005F638 &o) {
+    unk4 = 4;
+    unkC = o.unkC;
+    unk10 = o.unk10;
+    unk14 = o.unk14;
+    unk18 = o.unk18;
+    unk1C = o.unk1C;
+    unk20 = o.unk20;
+}
+
+Class_0005F638::~Class_0005F638() {
+}
+
+Class_0005F658::Class_0005F658() {
+    this->unk84 = 0;
+    this->unk80 = 1;
+}
 #endif

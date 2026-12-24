@@ -6253,11 +6253,12 @@ void func_00001CE0(struct PafRbTree *arg0, struct PafRbTree *arg1);
 void func_000021EC(void **arg0, void *arg1);
 void func_0000221C(struct Unk_func_0000221C_0 *arg0);
 void func_0000226C(struct Unk_func_0000226C_0 *arg0);
-s32 func_000023F0(s32, s32, s32);
+struct N_23F0;
+s32 func_000023F0(s32, s32, struct N_23F0 *);
 void func_0000241C(void);
 void func_00002438(void);
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
-s32 func_00002464(s32, s32);
+s32 func_00002464(s32, const char *);
 #endif
 #if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_000024F0(void);
@@ -7035,7 +7036,7 @@ s32 func_00033EEC(s32 arg0, s32 arg1, s32 *arg2);
 void func_00033FE0(s32, s32);
 void func_00034084(void);
 void func_000340A4(void);
-s32 func_000340C4(s32, s32);
+s32 func_000340C4(s32, const u16 *);
 s32 func_00034114(void);
 #if FW_VERSION == 100
 s32 func_00034148(s32 *arg0, s32 *arg1);
@@ -8281,7 +8282,7 @@ void func_000883D0(void *arg0, s32 arg1);
 void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_0008841C(struct PafFontCache *arg0, struct PafFontEntry *arg1);
-void func_0008CFE0(char *);
+void func_0008CFE0(void *);
 void func_0008E568(void *);
 #else
 s32 func_0008841C(s32, s32);

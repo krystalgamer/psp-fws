@@ -1507,3 +1507,233 @@ s32 func_000027E0(void) {
 void func_000027EC(void) {
 }
 #endif
+
+#if FW_VERSION == 100
+s32 sceMgrInitSeed(MgrSeed *seed) {
+    u8 *leaf = (u8 *)func_000013C8();
+    u32 *key = (u32 *)func_00001420();
+    u64 tmp[2];
+    s32 ret;
+
+    if (leaf == NULL) {
+        return 0x80501001;
+    }
+    func_00000DFC(seed);
+    ret = sceMgrLock();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000708((u32 *)(leaf + 8), 0x2300);
+    if (ret < 0) {
+        goto end;
+    }
+    ret = func_00000708((u32 *)leaf, 0x2301);
+    if (ret < 0) {
+        goto end;
+    }
+    ret = func_00000708(key, 0x1101);
+    if (ret < 0) {
+        goto end;
+    }
+    ret = func_00002934(tmp, (u64 *)seed);
+    if (ret < 0) {
+        goto end;
+    }
+    func_00000EC0(seed);
+end:
+    sceMgrUnLock();
+    return ret;
+}
+
+#if FW_VERSION < 340
+s32 sceMgrRandom(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_s2;
+
+    temp_v0 = sceMgrLock();
+    var_s2 = temp_v0;
+    if (temp_v0 >= 0) {
+        var_s2 = func_00002934(arg0, arg1);
+        sceMgrUnLock();
+    }
+    return var_s2;
+}
+#else
+s32 sceMgrRandom(s32 arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+    s32 var_s2;
+
+    temp_v0 = sceMgrLock();
+    var_s2 = temp_v0;
+    if (temp_v0 >= 0) {
+        var_s2 = func_00002934(arg0, arg1);
+        sceMgrUnLock();
+    }
+    return var_s2;
+}
+#endif
+
+s32 func_00002934(u64 *out, u64 *seed) {
+    s32 ret;
+
+    func_000002EC((u32 *)seed);
+    ret = func_000006CC(0x1202);
+    if (ret < 0) {
+        return ret;
+    }
+    func_00000310((u32 *)out);
+    if (*out != 0) {
+        *seed ^= *out;
+    } else {
+        ((u32 *)seed)[0] = 0;
+        ((u32 *)seed)[1] = 0;
+        *(u8 *)seed = 0x80;
+    }
+    return ret;
+}
+
+#if FW_VERSION < 340
+s32 sceMgrCreateKc(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 var_s1;
+
+    temp_v0 = sceMgrLock();
+    var_s1 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg0, -1, -1);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            func_000002EC(arg1);
+            temp_v0_3 = func_000006CC(0x1210);
+            var_s1 = temp_v0_3;
+            if (temp_v0_3 >= 0) {
+                temp_v0_4 = func_000006CC(0x1202);
+                var_s1 = temp_v0_4;
+                if (temp_v0_4 >= 0) {
+                    func_00000310(arg1);
+                }
+            }
+        }
+        sceMgrUnLock();
+    }
+    return var_s1;
+}
+#else
+s32 sceMgrCreateKc(s32 arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 var_s1;
+
+    temp_v0 = sceMgrLock();
+    var_s1 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg0, -1, -1);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            func_000002EC(arg1);
+            temp_v0_3 = func_000006CC(0x1210);
+            var_s1 = temp_v0_3;
+            if (temp_v0_3 >= 0) {
+                temp_v0_4 = func_000006CC(0x1202);
+                var_s1 = temp_v0_4;
+                if (temp_v0_4 >= 0) {
+                    func_00000310(arg1);
+                }
+            }
+        }
+        sceMgrUnLock();
+    }
+    return var_s1;
+}
+#endif
+
+s32 sceMgrEncryptKcWithKse(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 var_s1;
+
+    temp_v0 = sceMgrLock();
+    var_s1 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg1, -1, -1);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            temp_v0_3 = func_000006CC(0x2401);
+            var_s1 = temp_v0_3;
+            if (temp_v0_3 >= 0) {
+                func_00000310(arg0);
+            }
+        }
+        sceMgrUnLock();
+    }
+    return var_s1;
+}
+
+s32 sceMgrDecryptKcWithKse(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s1;
+
+    temp_v0 = sceMgrLock();
+    var_s1 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg0, -1, -1);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            func_000002EC(arg1);
+            var_s1 = func_000006CC(0x2400);
+        }
+        sceMgrUnLock();
+    }
+    return var_s1;
+}
+
+s32 sceMgrEncryptKc(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 var_s2;
+
+    temp_v0 = sceMgrLock();
+    var_s2 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg1, arg2, -1);
+        var_s2 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            temp_v0_3 = func_000007DC(0x1460, 3);
+            var_s2 = temp_v0_3;
+            if (temp_v0_3 >= 0) {
+                func_00000310(arg0);
+            }
+        }
+        sceMgrUnLock();
+    }
+    return var_s2;
+}
+
+s32 sceMgrDecryptKc(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s2;
+
+    temp_v0 = sceMgrLock();
+    var_s2 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg0, arg2, -1);
+        var_s2 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            func_000002EC(arg1);
+            var_s2 = func_000007DC(0x1450, 3);
+        }
+        sceMgrUnLock();
+    }
+    return var_s2;
+}
+
+#endif

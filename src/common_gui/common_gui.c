@@ -221,3 +221,33 @@ VWStr vsh::SetButtonNavigationString_Option(const wchar_t *s) {
 #if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh32SetButtonNavigationString_OptionEPKw);
 #endif
+
+#if FW_VERSION == 100
+VWStr &VWStr::operator=(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_wcslen(s);
+    }
+    return Assign(s, n);
+}
+
+#if FW_VERSION == 100
+// symbol: func_00000488
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, s, n << 1);
+        buf[n] = 0;
+    } else {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    }
+    return *this;
+}
+#endif

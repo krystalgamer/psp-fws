@@ -455,7 +455,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000729C4);
 
 #if FW_VERSION == 100
 struct StyleHost;
-extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00073930(void *);
 struct Obj_72AC4 {
     void **vt;
     u8 pad04[4];
@@ -470,7 +470,7 @@ struct Obj_72AC4 {
     s32 SetStyleInt(s32 style, s32 val);
 };
 static inline s32 set_txt_72AC4(Obj_72AC4 *self, s32 style, bool val) {
-    if (func_00073930((StyleHost *) self) < 0) return -1;
+    if (func_00073930(self) < 0) return -1;
     return ((s32 (*)(void *, s32, bool)) func_00049FE8)(self->unk1C, style, val);
 }
 s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
@@ -488,7 +488,7 @@ s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
     return set_txt_72AC4(this, style, val);
 }
 static inline s32 set_txt_72BDC(Obj_72AC4 *self, s32 style, s32 val) {
-    if (func_00073930((StyleHost *) self) < 0) return -1;
+    if (func_00073930(self) < 0) return -1;
     return ((s32 (*)(void *, s32, s32)) func_0004A0A4)(self->unk1C, style, val);
 }
 s32 Obj_72AC4::SetStyleInt(s32 style, s32 val) {
@@ -515,7 +515,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072BDC);
 #endif
 
 struct StyleHost;
-extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00073930(void *);
 
 typedef s32 (*PhSVf0)(void *);
 typedef s32 (*PhSVfF)(void *, s32, float);
@@ -555,7 +555,7 @@ s32 Appear_72D18::Method(s32 id, float v) {
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_00073930((StyleHost *) this) >= 0) {
+            if (func_00073930(this) >= 0) {
                 var_v1 = ((s32 (*)(s32, s32, float)) func_0004A184)(unk1C, id, v);
             }
             var_v0 = var_v1;
@@ -600,7 +600,7 @@ s32 Appear_72E2C::Method(s32 id, vec4 const *v) {
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_00073930((StyleHost *) this) >= 0) {
+            if (func_00073930(this) >= 0) {
                 var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(unk1C, id, v);
             }
             var_v0 = var_v1;
@@ -856,19 +856,22 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073500);
 
 #if FW_VERSION == 100
 struct Sub_735EC { u8 pad[0x64]; s32 unk64; };
-struct Obj_735EC { u8 pad[0x20]; Sub_735EC *unk20; Sub_735EC *unk24; };
-struct Appear_735EC { s32 Method(void *out, s32 idx); };
+struct Appear_735EC {
+    u8 pad[0x20];
+    Sub_735EC *unk20;
+    Sub_735EC *unk24;
+    s32 Method(void *out, s32 idx);
+};
 s32 Appear_735EC::Method(void *out, s32 idx) {
-    Obj_735EC *self = (Obj_735EC *) ((void *)this);
     if (idx == 0) goto def;
     if (idx == 2) {
-        Sub_735EC *p = self->unk20;
+        Sub_735EC *p = this->unk20;
         if (p != 0) func_0000AC60((s32) out, p->unk64);
         else func_0000AC60((s32) out, 0);
         return 1;
     }
 def:
-    func_0000AC60((s32) out, self->unk24->unk64);
+    func_0000AC60((s32) out, this->unk24->unk64);
     return 1;
 }
 #else
@@ -929,7 +932,7 @@ struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; 
     int SetStyleFloat(int id, float v);
     int SetStyleVec4(int id, vec4 const *v);
 };
-extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00073930(void *);
 
 s32 StyleHost::GetStyle1(s32 *p) {
     s32 r = 0;
@@ -1113,7 +1116,7 @@ s32 Appear_73CF4::Method(s32 target, s32 id, bool v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, bool)) func_00049FE8)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1137,7 +1140,7 @@ s32 Appear_73DEC::Method(s32 target, s32 id, s32 v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, s32)) func_0004A0A4)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1158,7 +1161,7 @@ s32 Appear_73F1C::Method(s32 target, s32 id, float v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, float)) func_0004A184)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1179,7 +1182,7 @@ s32 Appear_74018::Method(s32 target, s32 id, vec4 const *v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -2339,7 +2342,7 @@ s32 O_8CE0C::SetTex(void **tex, s32 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008CE0C);
 #endif
 
-extern "C" void func_0008CFE0(char *);
+extern "C" void func_0008CFE0(void *);
 
 struct Appear_8CE94 {
     u8 pad0[0x20];
@@ -2353,7 +2356,7 @@ void Appear_8CE94::Method(vec4 *v) {
     paf::PhSPrim *q = &prim3E0;
     vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
     q->SetStyle(0x12, *(const vec4 *)(&r));
-    func_0008CFE0((char *)this);
+    func_0008CFE0(this);
     func_0008D0B8((s32)this);
 }
 

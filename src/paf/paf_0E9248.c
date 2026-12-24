@@ -8,19 +8,19 @@ Class_0019A7B8::~Class_0019A7B8() {
 }
 
 void paf::PhMicon::SetMovie(paf::MiconRCPtr<paf::MovieResource> const &) {
-    func_000FF94C(((struct Unk_scePaf_95708BC0_0 *) this)->unk1E8);
+    func_000FF94C((s32) this->appear);
 }
 
 void paf::PhMicon::GetMovie(paf::MiconRCPtr<paf::MovieResource> &) const {
-    func_000FF9BC(((struct Unk_scePaf_DEF9EBE7_0 *) this)->unk1E8);
+    func_000FF9BC((s32) this->appear);
 }
 
 void paf::PhMicon::SetMusic(paf::MiconRCPtr<paf::MusicResource> const &) {
-    func_000FF9E4(((struct Unk_scePaf_C85155C9_0 *) this)->unk1E8);
+    func_000FF9E4((s32) this->appear);
 }
 
 void paf::PhMicon::GetMusic(paf::MiconRCPtr<paf::MusicResource> &) const {
-    func_000FFA54(((struct Unk_scePaf_F23F3226_0 *) this)->unk1E8);
+    func_000FFA54((s32) this->appear);
 }
 
 void paf::PhMicon::SetBGColor(vec4 const& cxxp1) {
