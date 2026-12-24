@@ -62,3 +62,94 @@ extern "C" s32 func_000215D0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
     return ret;
 }
 #endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_000268E4(s32 a, s32 b, s32 c, s32 d);
+extern "C" s32 func_00021720(void) {
+    s32 r = func_000219FC();
+    if (r == 0) {
+        r = func_000268E4(0xC02D, D_000617D0, 1, 0);
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D294);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D2A8);
+
+struct Msg21760 {
+    char pad[0x24];
+    s32 a;
+    s32 b;
+};
+extern char D_0005D294[];
+extern s32 D_000617D0;
+extern "C" s32 func_00021760(s32 arg0, s32 arg1) {
+    Msg21760 *m;
+    s32 r = func_000219FC();
+    if (r == 0) {
+        if (func_0002A5E4(&m, 0x44, D_0005D294, 0x312) != 0) {
+            func_00024D58(D_0005D294, 0x314, "sceMSAU_SetPlaySpeed", "A_API04");
+        }
+        m->a = arg0;
+        m->b = arg1;
+        r = func_000266EC(0xC02E, D_000617D0, 1, 0, m);
+    }
+    return r;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00021760);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_000297C0(s32);
+
+extern "C" void func_00021820(s32 arg0) {
+    if (func_000219FC() == 0) {
+        func_000297C0(arg0);
+    }
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0002185C(s32 arg0) {
+    s32 r = func_000219FC();
+    if (r == 0x961D || (r == 0 && func_00027140() != 0x961C)) {
+        if (arg0 == 0) {
+            r = 0x9619;
+        } else {
+            r = func_000263EC(arg0);
+        }
+    } else {
+        r = 0x960E;
+    }
+    return r;
+}
+
+extern "C" s32 func_000218CC(void) {
+    s32 r = func_000219FC();
+    if (r == 0x961D || (r == 0 && func_00027140() != 0x961C)) {
+        r = func_000263EC(0);
+    } else {
+        r = 0x960E;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0002444C(s32, s32, s32);
+
+extern "C" s32 func_00021928(s32 a, s32 b, s32 c) {
+    if (a != 0 && b != 0) {
+        if (c == 0) {
+            goto fail;
+        }
+        return func_0002444C(a, b, c);
+    }
+fail:
+    return 0x9619;
+}
+#endif
