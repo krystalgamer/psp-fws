@@ -598,14 +598,13 @@ void func_00056BE4(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" {
 s32 func_0005757C(struct Obj5757C *obj, s32, s32, s32 *, s32 *, s32 *);
-s32 func_0005710C(void *, s32, s32, s32 *, s32 *, s32 *);
 s32 func_00056E08(struct Obj56E08 *, s32, s32, s32 *, s32 *, s32 *);
 s32 func_00041800(s32);
 }
 struct Obj56BEC {
     void *unk0;
     void *unk4;
-    void *unk8;
+    Class_00061128 *unk8;
     s32 Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr);
 };
 s32 Obj56BEC::Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr) {
@@ -625,7 +624,7 @@ s32 Obj56BEC::Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *o
     if (*outErr == 0x1007) {
         return 0;
     }
-    if (func_0005710C(this->unk8, a1, a2, a3, a4, outErr) != 0) {
+    if (this->unk8->Method_5710C(a1, a2, a3, a4, outErr) != 0) {
         if (*a3 + func_00041800(*a4) >= a2) {
             *outFlag = 1;
         } else {
