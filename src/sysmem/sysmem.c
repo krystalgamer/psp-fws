@@ -3541,12 +3541,12 @@ void func_00005850(void) {
 
 #if FW_VERSION >= 250
 s32 sceKernelSetUmdData(u8 *arg0) {
-    u8 *temp_a0;
+    SceSysmemObj *temp_a0;
 
     strncpy(&D_00010250, arg0, 0xAU);
-    temp_a0 = &D_00010250 - 8;
-    ((SceSysmemObj *)temp_a0)->unk12 = 0;
-    ((SceSysmemObj *)temp_a0)->unk4 = (s32) (((SceSysmemObj *)temp_a0)->unk4 | 1);
+    temp_a0 = (SceSysmemObj *)(&D_00010250 - 8);
+    temp_a0->unk12 = 0;
+    temp_a0->unk4 = (s32) (temp_a0->unk4 | 1);
     return 0;
 }
 #endif
@@ -3557,24 +3557,24 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetUmdData);
 
 #if FW_VERSION >= 250 && FW_VERSION < 300
 s32 func_000058DC(u8 *arg0) {
-    u8 *temp_a0;
+    SceSysmemObj *temp_a0;
 
     strncpy(&D_00010260, arg0, 0xAU);
-    temp_a0 = &D_00010260 - 0x18;
-    ((SceSysmemObj *)temp_a0)->unk22 = 0;
-    ((SceSysmemObj *)temp_a0)->unk4 = (s32) (((SceSysmemObj *)temp_a0)->unk4 | 2);
+    temp_a0 = (SceSysmemObj *)(&D_00010260 - 0x18);
+    temp_a0->unk22 = 0;
+    temp_a0->unk4 = (s32) (temp_a0->unk4 | 2);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 201
 s32 func_000058DC(u8 *arg0) {
-    u8 *temp_a0;
+    SceSysmemObj *temp_a0;
 
     func_0000C88C(&D_0000F8DC, arg0, 0xAU);
-    temp_a0 = &D_0000F8DC - 0x18;
-    ((SceSysmemObj *)temp_a0)->unk22 = 0;
-    ((SceSysmemObj *)temp_a0)->unk4 = (s32) (((SceSysmemObj *)temp_a0)->unk4 | 2);
+    temp_a0 = (SceSysmemObj *)(&D_0000F8DC - 0x18);
+    temp_a0->unk22 = 0;
+    temp_a0->unk4 = (s32) (temp_a0->unk4 | 2);
     return 0;
 }
 #endif
@@ -3608,13 +3608,13 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetParamSfo);
 
 #if FW_VERSION == 260
 s32 sceKernelSetParamSfo(u8 *arg0, s32 arg1) {
-    u8 *temp_a0;
+    SceSysmemObj *temp_a0;
 
     strncpy(&D_0001028C, arg0, 0xDU);
-    temp_a0 = &D_0001028C - 0x44;
-    ((SceSysmemObj *)temp_a0)->unk54 = arg1;
-    ((SceSysmemObj *)temp_a0)->unk4 = (s32) (((SceSysmemObj *)temp_a0)->unk4 | 0x100);
-    ((SceSysmemObj *)temp_a0)->unk51 = 0;
+    temp_a0 = (SceSysmemObj *)(&D_0001028C - 0x44);
+    temp_a0->unk54 = arg1;
+    temp_a0->unk4 = (s32) (temp_a0->unk4 | 0x100);
+    temp_a0->unk51 = 0;
     return 0;
 }
 #endif
@@ -5039,21 +5039,21 @@ s32 func_00008284(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceKernelRegisterPowerHandlers(s32 arg0) {
+s32 sceKernelRegisterPowerHandlers(SceSysmemKdebugOps *arg0) {
     D_0000C528 = arg0;
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceKernelRegisterPowerHandlers(s32 arg0) {
+s32 sceKernelRegisterPowerHandlers(SceSysmemKdebugOps *arg0) {
     D_0000F87C = arg0;
     return D_0000F878;
 }
 #endif
 
 #if FW_VERSION >= 201
-s32 sceKernelRegisterPowerHandlers(s32 arg0) {
+s32 sceKernelRegisterPowerHandlers(SceSysmemKdebugOps *arg0) {
     D_0000F934 = arg0;
     return D_0000F930;
 }
@@ -5063,7 +5063,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     s32 var_v0;
 
     if (D_0000F934 != 0) {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F934)->op08();
+        var_v0 = D_0000F934->op08();
     } else {
         temp_a0 = suspendIntr();
         D_0000F930 += 1;
@@ -5080,7 +5080,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     s32 var_v0;
 
     if (D_0000F87C != 0) {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F87C)->op08();
+        var_v0 = D_0000F87C->op08();
     } else {
         temp_a0 = suspendIntr();
         D_0000F878 += 1;
@@ -5099,7 +5099,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op08();
+        var_v0 = D_0000C528->op08();
     }
     return var_v0;
 }
@@ -5113,7 +5113,7 @@ s32 func_0000832C(s32 type) {
     if (D_0000F87C == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F87C)->op10(type);
+        var_v0 = D_0000F87C->op10(type);
     }
     return var_v0;
 }
@@ -5131,7 +5131,7 @@ s32 func_0000832C(void) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op10();
+        var_v0 = D_0000C528->op10();
     }
     return var_v0;
 }
@@ -5143,7 +5143,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     s32 var_v0;
 
     if (D_0000F934 != 0) {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F934)->op0C();
+        var_v0 = D_0000F934->op0C();
     } else {
         temp_a0 = suspendIntr();
         D_0000F930 -= 1;
@@ -5160,7 +5160,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     s32 var_v0;
 
     if (D_0000F87C != 0) {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F87C)->op0C();
+        var_v0 = D_0000F87C->op0C();
     } else {
         temp_a0 = suspendIntr();
         D_0000F878 -= 1;
@@ -5179,7 +5179,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op0C();
+        var_v0 = D_0000C528->op0C();
     }
     return var_v0;
 }
@@ -5193,7 +5193,7 @@ s32 func_000083B8(s32 type) {
     if (D_0000F87C == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F87C)->op14(type);
+        var_v0 = D_0000F87C->op14(type);
     }
     return var_v0;
 }
@@ -5211,7 +5211,7 @@ s32 func_000083B8(void) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op14();
+        var_v0 = D_0000C528->op14();
     }
     return var_v0;
 }
@@ -5225,7 +5225,7 @@ s32 sceKernelPowerTick(s32 type) {
     if (D_0000F87C == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F87C)->op04(type);
+        var_v0 = D_0000F87C->op04(type);
     }
     return var_v0;
 }
@@ -5243,7 +5243,7 @@ s32 sceKernelPowerTick(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op04();
+        var_v0 = D_0000C528->op04();
     }
     return var_v0;
 }
@@ -5253,7 +5253,7 @@ s32 sceKernelPowerTick(s32 arg0) {
 s32 sceKernelVolatileMemLock(s32 unk, void **ptr, s32 *size) {
     if (D_0000F87C == 0)
         return -1;
-    return ((SceSysmemKdebugOps *)D_0000F87C)->op1C(unk, ptr, size);
+    return D_0000F87C->op1C(unk, ptr, size);
 }
 #endif
 
@@ -5265,7 +5265,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelVolatileMemLock);
 s32 sceKernelVolatileMemTryLock(s32 unk, void **ptr, s32 *size) {
     if (D_0000F87C == 0)
         return -1;
-    return ((SceSysmemKdebugOps *)D_0000F87C)->op20(unk, ptr, size);
+    return D_0000F87C->op20(unk, ptr, size);
 }
 #endif
 
@@ -5277,7 +5277,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelVolatileMemTryLock);
 s32 sceKernelVolatileMemUnlock(s32 unk) {
     if (D_0000F87C == 0)
         return -1;
-    return ((SceSysmemKdebugOps *)D_0000F87C)->op24(unk);
+    return D_0000F87C->op24(unk);
 }
 #endif
 
@@ -5293,7 +5293,7 @@ s32 sceKernelPowerRebootStart(s32 arg0) {
     if (D_0000F87C == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000F87C)->op18(arg0);
+        var_v0 = D_0000F87C->op18(arg0);
     }
     return var_v0;
 }
@@ -5307,7 +5307,7 @@ s32 sceKernelPowerRebootStart(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op18();
+        var_v0 = D_0000C528->op18();
     }
     return var_v0;
 }

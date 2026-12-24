@@ -1028,7 +1028,7 @@ s32 func_00008284(void) {
     return 0;
 }
 
-s32 sceKernelRegisterPowerHandlers(s32 arg0) {
+s32 sceKernelRegisterPowerHandlers(SceSysmemKdebugOps *arg0) {
     D_0000C528 = arg0;
     return 0;
 }
@@ -1040,7 +1040,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op08();
+        var_v0 = D_0000C528->op08();
     }
     return var_v0;
 }
@@ -1052,7 +1052,7 @@ s32 func_0000832C(void) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op10();
+        var_v0 = D_0000C528->op10();
     }
     return var_v0;
 }
@@ -1064,7 +1064,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op0C();
+        var_v0 = D_0000C528->op0C();
     }
     return var_v0;
 }
@@ -1076,7 +1076,7 @@ s32 func_000083B8(void) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op14();
+        var_v0 = D_0000C528->op14();
     }
     return var_v0;
 }
@@ -1088,7 +1088,7 @@ s32 sceKernelPowerTick(s32 arg0) {
     if (D_0000C528 == 0) {
 
     } else {
-        var_v0 = ((SceSysmemKdebugOps *)D_0000C528)->op04();
+        var_v0 = D_0000C528->op04();
     }
     return var_v0;
 }
