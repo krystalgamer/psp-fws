@@ -115,12 +115,12 @@ extern "C" s32 func_00106F18(struct PafTimerOwner *arg0) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F18);
 #endif
 
-void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
-    struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;
-    D_001A7CC0.unk0 = (s32) arg0->unk0;
-    D_001A7CC0.unk4 = (s32) arg0->unk4;
-    D_001A7CC0.unk8 = (s32) arg0->unk8;
-    D_001A7CC0.unkC = (s32) arg0->unkC;
+void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
+    const struct Unk_scePaf_D4C6CC7A_0 *c = (const struct Unk_scePaf_D4C6CC7A_0 *) &v;
+    D_001A7CC0.unk0 = (s32) c->unk0;
+    D_001A7CC0.unk4 = (s32) c->unk4;
+    D_001A7CC0.unk8 = (s32) c->unk8;
+    D_001A7CC0.unkC = (s32) c->unkC;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C1F8);
@@ -5421,10 +5421,10 @@ s32 func_00116D44(S_886C0 *, N_886C0 *, s32, s32);
 s32 func_00116E14(S_886C0 *, N_88790 *, s32, s32);
 s32 func_00116EE4(S_886C0 *, N_88860 *, s32, s32);
 s32 func_00116FB4(S_886C0 *, N_88930 *, s32, s32);
-s32 func_00117084(S_117084 *, N_117084 *, s32);
-s32 func_00117100(S_117084 *, N_117100 *, s32);
-s32 func_0011717C(S_117084 *, N_11717C *, s32);
-s32 func_001171F8(S_117084 *, N_1171F8 *, s32);
+s32 func_00117084(S_117084 *, N_117084 *, void *);
+s32 func_00117100(S_117084 *, N_117100 *, void *);
+s32 func_0011717C(S_117084 *, N_11717C *, void *);
+s32 func_001171F8(S_117084 *, N_1171F8 *, void *);
 }
 s32 Alloc116678::Fn_00116678(s32 count) {
     if (this == 0) {
@@ -5972,11 +5972,10 @@ struct N_117084 {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_00117084(S_117084 *p, N_117084 *n, s32 r);
+extern "C" s32 func_00117084(S_117084 *p, N_117084 *n, void *dst);
 
-extern "C" s32 func_00117084(S_117084 *p, N_117084 *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_00117084(S_117084 *p, N_117084 *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {
@@ -6001,11 +6000,10 @@ struct N_117100 {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_00117100(S_117084 *p, N_117100 *n, s32 r);
+extern "C" s32 func_00117100(S_117084 *p, N_117100 *n, void *dst);
 
-extern "C" s32 func_00117100(S_117084 *p, N_117100 *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_00117100(S_117084 *p, N_117100 *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {
@@ -6030,11 +6028,10 @@ struct N_11717C {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_0011717C(S_117084 *p, N_11717C *n, s32 r);
+extern "C" s32 func_0011717C(S_117084 *p, N_11717C *n, void *dst);
 
-extern "C" s32 func_0011717C(S_117084 *p, N_11717C *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_0011717C(S_117084 *p, N_11717C *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {
@@ -6059,11 +6056,10 @@ struct N_1171F8 {
     s32 b;
     s32 a;
 };
-extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, s32 r);
+extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, void *dst);
 
-extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, s32 r) {
-    void *dst = (void *)r;
-    r = -1;
+extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, void *dst) {
+    s32 r = -1;
     if (p) {
         if (n) {
             if (__builtin_expect(n->a != 0, 1)) {

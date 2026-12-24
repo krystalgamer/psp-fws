@@ -6423,7 +6423,7 @@ s32 func_0000EAD4(void *arg0) {
 }
 
 void func_0000EB14(struct Unk_func_0000EB14_0 *arg0) {
-    PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (u8 *)arg0 + 0xC);
+    PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (s32 *)((u8 *)arg0 + 0xC));
     func_0000ED28(arg0);
 }
 

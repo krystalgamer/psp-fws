@@ -1363,7 +1363,7 @@ public:
 namespace paf {
 class PhAppearXmItem {
 public:
-    void SetDefaultLabelColor(vec4 const&);
+    static void SetDefaultLabelColor(vec4 const&);
 };
 }
 #endif
@@ -8443,10 +8443,10 @@ void InputDevice_PspPad_SetAnalogHandler(s32 arg0);
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
-int PAF_Resource_DOMGetNodeChildByID(s32, s32, char const *, s32 *);
-int PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
-M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
-int PAF_Resource_DOMGetNodeNext(s32, s32 *);
+int PAF_Resource_DOMGetNodeChildByID(s32, u8 *, char const *, s32 *);
+int PAF_Resource_DOMGetNodeChildByPos(s32, u8 *, s32, s32 *);
+s32 PAF_Resource_DOMGetNodeFirstChild(u8 *, s32 *);
+int PAF_Resource_DOMGetNodeNext(u8 *, s32 *);
 int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0);
 s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
@@ -12781,7 +12781,7 @@ s32 func_000EAAE4(u8 *arg0, s32 arg1);
 void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
-char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
