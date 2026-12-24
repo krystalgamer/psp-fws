@@ -470,7 +470,7 @@ typedef struct SceAlarm {
 
 /* "Fpl" uid type data (partial) */
 typedef struct SceFpl {
-    u32 unk0;
+    void *opt; /* 0x00 */
     u8 *pool; /* 0x04 */
     void **freeList; /* 0x08: last free block of a ring */
     u8 *unkC; /* 0x0C */

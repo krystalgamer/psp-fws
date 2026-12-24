@@ -33,11 +33,27 @@ static inline void u64ToSysClock(volatile SceKernelSysClock *clock, u64 value) {
 /* 1 if p is a user-space address (bit 31 clear) */
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
-static inline s32 k1PtrOk(void *p) {
+static inline s32 k1PtrOk(const void *p) {
     if (!k1IsUserMode()) {
         return 1;
     }
     return IS_USER_ADDR(p);
+}
+
+/* structure of a fixed size */
+static inline s32 k1StaBufOk(const void *p, SceSize size) {
+    if (!k1IsUserMode()) {
+        return 1;
+    }
+    return IS_USER_ADDR((u32)p | ((u32)p + size));
+}
+
+/* buffer whose size comes from the caller */
+static inline s32 k1DynBufOk(const void *p, SceSize size) {
+    if (!k1IsUserMode()) {
+        return 1;
+    }
+    return IS_USER_ADDR((u32)p | size | ((u32)p + size));
 }
 
 /* SCE assert: one inline helper per original source file (each object has its own format string);

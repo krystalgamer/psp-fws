@@ -6,7 +6,6 @@
 #include "threadman_decls.h"
 #include "k1.h"
 
-#include "likely.h"
 #include "threadman_inline.h"
 
 #if FW_VERSION == 100
@@ -453,7 +452,101 @@ s32 func_00009918(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateFpl);
+SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s32 blocks, void *opt) {
+    SceSysmemPartitionInfo pinfo;
+    SceSysmemUidCB *uid;
+    SceFpl *fpl;
+    SceWaitQ *wq;
+    s32 ret;
+    s32 intr;
+    s32 uidAttr;
+    s32 i;
+    SceSize stride;
+    u8 *pool;
+    u8 *info;
+    SceUID memId;
+    SceUID fplId;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1PtrOk(name) || !k1StaBufOk(opt, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x41FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    if (size == 0 || blocks == 0) {
+        setK1(oldK1);
+        return 0x800201B7;
+    }
+    stride = (size + 3) & ~3;
+    intr = sceKernelCpuSuspendIntr();
+    pinfo.size = sizeof(pinfo);
+    ret = sceKernelQueryMemoryPartitionInfo(part, &pinfo);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (k1IsUserMode() && (pinfo.attr & 3) != 3) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    info = sceKernelAllocHeapMemory(g_threadmanInfo.heapId, blocks * 4);
+    if (info == NULL) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    memId = sceKernelAllocPartitionMemory(part, name, (attr >> 14) & 1, stride * blocks, NULL);
+    if (memId <= 0) {
+        sceKernelFreeHeapMemory(g_threadmanInfo.heapId, info);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    pool = sceKernelGetBlockHeadAddr(memId);
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidFplType, name, uidAttr, &uid);
+    if (ret != 0) {
+        sceKernelFreeHeapMemory(g_threadmanInfo.heapId, info);
+        sceKernelFreePartitionMemory(memId);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    fpl = UID_CB_TO_DATA(uid, g_threadmanInfo.uidFplType, SceFpl);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    fpl->pool = pool;
+    fpl->unkC = info;
+    fplId = uid->uid;
+    wq->attr = attr;
+    fpl->numBlocks = blocks;
+    fpl->freeList = NULL;
+    fpl->blockSize = size;
+    fpl->blockStride = stride;
+    fpl->opt = opt;
+    for (i = 0; i < blocks; i++) {
+        func_0000A818(fpl, i);
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x61, ra, 1, fplId);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return fplId;
+}
 
 INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00014EDC);
 
@@ -4349,14 +4442,11 @@ s32 sceKernelGetThreadmanIdList(s32 type, SceUID *readbuf, s32 readbufsize, s32 
     SceThread *th;
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
-    u32 sz;
     s32 intr;
     s32 count;
     s32 total;
 
-    sz = (u32)readbufsize * sizeof(SceUID);
-    if ((k1IsUserMode() && unlikely(IS_USER_ADDR((u32)readbuf | sz | ((u32)readbuf + sz)) == 0))
-        || (k1IsUserMode() && IS_USER_ADDR((u32)idcount | ((u32)idcount + sizeof(s32))) == 0)) {
+    if (!k1DynBufOk(readbuf, readbufsize * sizeof(SceUID)) || !k1StaBufOk(idcount, sizeof(s32))) {
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -4366,7 +4456,7 @@ s32 sceKernelGetThreadmanIdList(s32 type, SceUID *readbuf, s32 readbufsize, s32 
     }
 
     intr = sceKernelCpuSuspendIntr();
-    if (unlikely(g_threadmanInfo.logHandler != NULL)) {
+    if (g_threadmanInfo.logHandler != NULL) {
         g_threadmanInfo.logHandler(0x8A, ra, 4, type, readbuf, readbufsize, idcount);
     }
 
@@ -4478,7 +4568,7 @@ s32 sceKernelGetThreadmanIdList(s32 type, SceUID *readbuf, s32 readbufsize, s32 
     }
 
     sceKernelCpuResumeIntr(intr);
-    if (unlikely(idcount != NULL)) {
+    if (idcount != NULL) {
         *idcount = total;
     }
     setK1(oldK1);
