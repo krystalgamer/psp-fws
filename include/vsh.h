@@ -32,6 +32,11 @@ public:
 
 class MessageDialog {
 public:
+    paf::MessageBox *box;
+    u8 pad04[8];
+    void (*deleteHandler)(void *);
+    s32 unk10;
+    void *deleteArg;
     int HideDelete();
     paf::PhWidget *GetBasePlane();
     void SetDeleteHandler(void (*)(void *), void *);

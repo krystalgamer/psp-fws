@@ -567,16 +567,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C88);
 #endif
 
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
-    void *arg0 = (void *) this;
-    float fparg0 = (float) cxxp1;
-    float fparg1 = (float) cxxp2;
-    float fparg2 = (float) cxxp3;
-    ((struct PafSpinObj *) arg0)->f330 = fparg0;
-    ((struct PafSpinObj *) arg0)->f334 = fparg1;
-    if (fparg2 > 0.0f) {
-        ((struct PafSpinObj *) arg0)->f338 = fparg2;
+    f330 = cxxp1;
+    f334 = cxxp2;
+    if (cxxp3 > 0.0f) {
+        f338 = cxxp3;
     }
-    func_00056EE8((s32) arg0);
+    func_00056EE8((s32) this);
 }
 
 void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {

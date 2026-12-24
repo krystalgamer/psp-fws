@@ -1279,13 +1279,11 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14ChangeSelectedEii);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetAnimTimeEf);
 #else
 s32 paf::PhSpin::SetAnimTime(float cxxp1) {
-    void *arg0 = (void *) this;
-    float fparg0 = (float) cxxp1;
     s32 var_v0;
 
     var_v0 = -1;
-    if (!(fparg0 <= 0.0f)) {
-        ((struct PafScrollLayout *) arg0)->unk358 = fparg0;
+    if (!(cxxp1 <= 0.0f)) {
+        unk358 = cxxp1;
         var_v0 = 0;
     }
     return var_v0;
