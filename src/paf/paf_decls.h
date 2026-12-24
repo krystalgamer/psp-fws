@@ -9807,9 +9807,6 @@ M2C_UNK func_000988A4(...);
 #endif
 void func_000988F4(struct Unk_func_000988F4_0 *arg0);
 s32 func_00098C90(void);
-#ifdef __cplusplus
-void func_00099794(paf::PhWidget *);
-#endif
 void func_0009984C(s32 arg0, float a, float b, float c);
 void func_00099F18(struct Unk_func_00099F18_0 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0009A120(void);

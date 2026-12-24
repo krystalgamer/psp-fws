@@ -589,9 +589,9 @@ void paf::PhXmItem::AnimIconPlay(float t) {
     SetAnim(0x100001A, 1000.0f, 0.0f, 0, v);
 }
 
-extern "C" void func_00099794(paf::PhWidget *self) {
-    self->SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
-    self->SetAnim(0x100001B, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+void paf::PhXmItem::Method_99794() {
+    SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    SetAnim(0x100001B, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
 }
 
 void func_0009984C(s32 arg0, float a, float b, float c) {
