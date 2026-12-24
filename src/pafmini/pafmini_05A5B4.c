@@ -328,8 +328,7 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
     int r = 0;
     e->type = (e->type & 0xFFF0FFFF) | 0x20000;
     if (this->unk10 & 0x10) {
-        paf::PhWidget *w = (paf::PhWidget *) this;
-        paf::PhWidget *p = (w != 0 && w->vIsInherit((const char *) w->WidgetType())) ? w : 0;
+        paf::PhWidget *p = (this != 0 && this->vIsInherit((const char *) paf::PhWidget::WidgetType())) ? (paf::PhWidget *) this : 0;
         if (p == 0) {
             r = -1;
         } else if (func_0003F634(p, 0) < 0) {

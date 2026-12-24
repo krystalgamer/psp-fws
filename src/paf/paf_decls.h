@@ -1064,6 +1064,25 @@ public:
     int GetTime(paf::PhClock::datetime_t&);
     s32 SetTime(paf::PhClock::datetime_t const&);
     int SetDateFormat(int);
+    s32 unk330;
+    s32 unk334;
+    s32 order[7];
+    s32 dateFormat;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    u8 f364[0xC];
+    u8 f370[0xC];
+    datetime_t dt;
+    u8 sr[0x14];
+    void *digits[10];
+    void *slashTex;
+    void *colonTex;
+    s32 unk3C8;
+    PhWidget *sep0;
+    PhWidget *sep1;
+    u8 pad3D4[8];
+    PhWidget *widgets[3];
 };
 #else
 class PhClock {
