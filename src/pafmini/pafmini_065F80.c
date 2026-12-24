@@ -409,15 +409,16 @@ struct S_00067304 { void *p; s32 n; };
 extern "C" void func_00067304(S_00067304 *t);
 class Class_000D9050 : public paf::PhWidget {
 public:
+    u8 pad200[0x550 - sizeof(paf::PhWidget)];
+    S_00067304 f550;
     virtual ~Class_000D9050();
 };
 Class_000D9050::~Class_000D9050() {
-    char *self = (char *) this;
-    func_0003F754((s32)self);
-    if (*(s32 *)(self + 0x1CC) != 0) {
-        func_0003F504(self);
+    func_0003F754((s32)this);
+    if (parent != 0) {
+        func_0003F504(this);
     }
-    func_00067304((S_00067304 *)(self + 0x550));
+    func_00067304(&f550);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E574);

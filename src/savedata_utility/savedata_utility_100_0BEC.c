@@ -215,17 +215,17 @@ extern const float D_0001F3B0;
 struct SdXm0F88 { u8 pad0[0x20]; void *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
 
 extern "C" void func_00000F88(paf::PhWidget *w) {
-    SdXm0F88 *o = (SdXm0F88 *) D_000205B0;
+    SuPageCtx *o = D_000205B0;
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
-    void *t = o->unk20;
-    o->unk38 = l;
+    void *t = o->pageMgr;
+    o->list = l;
     func_0000F38C(t, l->unk334);
-    o->unk38->SetItemType(7, 0xFFFF);
-    o->unk38->SetItemNum(0);
-    paf::PhXmList *y = o->unk38;
+    o->list->SetItemType(7, 0xFFFF);
+    o->list->SetItemNum(0);
+    paf::PhXmList *y = o->list;
     y->vfunc54(1, 0.0f);
     y->KillTimerCB(0x1000003);
-    paf::PhXmList *z = o->unk38;
+    paf::PhXmList *z = o->list;
     z->ShowFade(D_0001F3B0, 1, 0);
 }
 
@@ -242,26 +242,26 @@ extern "C" char D_00024438[], D_00024448[], D_00024458[];
 extern "C" s32 func_00016830(void *list, s32 id, void *tbl);
 
 extern "C" void func_00001230(void *arg0, SdItem1230 *item) {
-    Sd1230 *o = (Sd1230 *) D_000205B0;
+    SuPageCtx *o = D_000205B0;
     if (func_000008C0(o) == 2) return;
-    if (func_00008F10((SuStateObj *)(o->unk28)) > 0) {
-        o->unk38->SetStyle(item->id << 16, 0x19, 0);
+    if (func_00008F10((SuStateObj *)(o->table)) > 0) {
+        o->list->SetStyle(item->id << 16, 0x19, 0);
         {
-            paf::PhWidget *l = o->unk38;
-            l->SetTexture(o->unk1C->GetView()->GetTexture(D_00024438), item->id << 16);
+            paf::PhWidget *l = o->list;
+            l->SetTexture(o->host->GetView24()->GetTexture(D_00024438), item->id << 16);
         }
-        o->unk38->SetStyle((item->id << 16) | 7, 0x19, 0);
+        o->list->SetStyle((item->id << 16) | 7, 0x19, 0);
         {
-            paf::PhWidget *l = o->unk38;
-            l->SetTexture(o->unk1C->GetView()->GetTexture(D_00024448), (item->id << 16) | 7);
+            paf::PhWidget *l = o->list;
+            l->SetTexture(o->host->GetView24()->GetTexture(D_00024448), (item->id << 16) | 7);
         }
-        o->unk38->SetStyle((item->id << 16) | 0xE, 0x19, 0);
+        o->list->SetStyle((item->id << 16) | 0xE, 0x19, 0);
         {
-            paf::PhWidget *l = o->unk38;
-            l->SetTexture(o->unk1C->GetView()->GetTexture(D_00024458), (item->id << 16) | 0xE);
+            paf::PhWidget *l = o->list;
+            l->SetTexture(o->host->GetView24()->GetTexture(D_00024458), (item->id << 16) | 0xE);
         }
     }
-    func_00016830(o->unk20, item->id, o->unk28);
+    func_00016830(o->pageMgr, item->id, o->table);
 }
 
 void func_00001470(void) {
@@ -481,9 +481,9 @@ void func_000015C0(SuListItem *arg0) {
 }
 
 void func_00001438(void *arg0, u32 err) {
-    void *g = (void *) D_000205B0;
+    SuPageCtx *g = D_000205B0;
     s32 r = func_00001CA4(err, func_000008C0(arg0));
-    ((SdSaveParam *)((SuPageCtx *)(g))->unk54)->result = r;
+    ((SdSaveParam *)g->unk54)->result = r;
     func_0000ADC4((s32) ((SuPageCtx *)(arg0))->jobMgr, (s32) func_000015C0, (s32) arg0, 0);
 }
 

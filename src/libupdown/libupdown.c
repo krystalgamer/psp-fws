@@ -605,7 +605,7 @@ extern volatile s32 D_000030AC;
 extern volatile s32 D_000030B0;
 extern volatile s32 D_000030B4;
 extern volatile s32 D_000030B8;
-extern void *D_000030C4;
+extern UpdNode *D_000030C4;
 
 void func_00000DF4(void)
 {
@@ -771,7 +771,7 @@ extern s32 sceHttpGetNetworkErrno(s32 reqId, s32 *err);
 s32 func_000011D8(u32 *sizeOut, s32 *errOut) {
     s32 statusCode = 0;
     u64 contentLen;
-    UpdNode *node = (UpdNode *)D_000030C4;
+    UpdNode *node = D_000030C4;
     s32 ret = 0;
 
     *errOut = 0;
@@ -1318,7 +1318,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001F84);
 INCLUDE_ASM("nonmatchings/libupdown", func_000020A0);
 #else
 void func_000020A0(s32 arg0) {
-    func_00002660((s32) &D_000030D4, arg0);
+    func_00002660((UpdMt *) &D_000030D4, (u32) arg0);
     M2C_VFIELD(&D_00003A98, s32, 0) = 0;
     M2C_VFIELD(&D_00003A98, s32, 0x24) = 0;
     M2C_VFIELD(&D_00003A98, s32, 4) = 0;

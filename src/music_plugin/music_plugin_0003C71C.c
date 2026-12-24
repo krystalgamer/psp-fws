@@ -907,7 +907,7 @@ Class_0005F7B8 *Class_0005F800::FindEntry(s32 type, u8 flag, s32 *outOff) {
 }
 
 s32 Class_0005F800::GetString(s32 which, char *buf, s32 len) {
-    char *base = (char *)unkC;
+    u8 *base = unkC;
     if (base == 0) {
         return 0x8000FFFF;
     }

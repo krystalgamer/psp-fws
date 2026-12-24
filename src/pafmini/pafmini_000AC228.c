@@ -1328,8 +1328,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADC08);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int func_000939B8(char *s, int maxBytes) {
-    u8 *str = (u8 *)s;
+extern "C" int func_000939B8(u8 *str, int maxBytes) {
     s32 len = 0;
     s32 rem = maxBytes;
     if (str == 0) {

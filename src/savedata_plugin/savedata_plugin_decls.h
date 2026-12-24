@@ -3249,7 +3249,7 @@ s32 func_00015B9C(s32, s32, s32);
 void func_00015CB8(s32 arg0, s32 arg1);
 void func_00015D3C(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_00015EAC(const char *path);
+s32 func_00015EAC(const u8 *path);
 #else
 s32 func_00015EAC(void);
 #endif

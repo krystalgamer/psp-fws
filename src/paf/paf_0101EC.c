@@ -191,12 +191,11 @@ int PSJSExec::FinalizeExecSync() {
 }
 
 s32 PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
-    s32 *arg0 = (s32 *) this;
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = *arg0;
+    temp_v0 = (s32) this->impl;
     if (temp_v0 != 0) {
 #if FW_VERSION == 100
         var_v1 = func_000112F0(temp_v0, cxxp1, cxxp2, cxxp3, cxxp4);
@@ -2074,7 +2073,10 @@ struct Names_153A8 {
     u32 f138;
     u32 f13C;
     u32 f140;
-    u8 pad144[0x3C];
+    s32 sym144;
+    u8 pad148[0x20];
+    s32 sym168;
+    u8 pad16C[0x14];
     u32 f180;
 };
 
@@ -2242,21 +2244,14 @@ struct Lock_1590C {
     Lock_1590C() { s = sceKernelSuspendDispatchThread(); }
     ~Lock_1590C() { sceKernelResumeDispatchThread(s); }
 };
-struct CtxTbl_1590C {
-    u8 pad00[0x144];
-    s32 sym144;
-    u8 pad148[0x20];
-    s32 sym168;
-};
 struct Obj_1590C : public Obj_153A8 {
     PSJSValue cb28;
     PSJSValue cb2C;
     void SetAttr1(const psjsname &name, const PSJSValue &val);
 };
 void Obj_1590C::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    CtxTbl_1590C *t = (CtxTbl_1590C *)f20;
     s32 k = *(const s32 *)&name;
-    if (k == t->sym144) {
+    if (k == f20->sym144) {
         cb28.Assign(*context, val.impl);
         Lock_1590C lk;
         paf::PhWidget *w = *(paf::PhWidget **)func_0003F340((s32)f1C);
@@ -2267,7 +2262,7 @@ void Obj_1590C::SetAttr1(const psjsname &name, const PSJSValue &val) {
                 w->SetCallBack(0x80001, 0, 0);
             }
         }
-    } else if (__builtin_expect(k == t->sym168, 1)) {
+    } else if (__builtin_expect(k == f20->sym168, 1)) {
         cb2C.Assign(*context, val.impl);
         Lock_1590C lk;
         paf::PhWidget *w = *(paf::PhWidget **)func_0003F340((s32)f1C);

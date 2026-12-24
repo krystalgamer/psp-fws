@@ -1631,29 +1631,23 @@ struct Iter_102C {
     bool operator!=(const Iter_102C &o) const { return p != o.p; }
     void *operator*() const { return *p; }
 };
-struct Vec_102C;
 struct V_22BC;
 struct It_22BC;
 extern "C" It_22BC func_000022BC(V_22BC *, const It_22BC &, const It_22BC &);
-struct Vec_102C {
-    void **data;
-    s32 size;
-    Iter_102C begin() { return Iter_102C(data); }
-    Iter_102C end() { return Iter_102C(data + size); }
-    Iter_102C erase(Iter_102C it) { return ((Iter_102C (*)(Vec_102C *, Iter_102C, Iter_102C)) func_000022BC)(this, it, it + 1); }
-};
+inline PafViewIter PafViewVec::erase(PafViewIter it) {
+    return ((PafViewIter (*)(PafViewVec *, PafViewIter, PafViewIter)) func_000022BC)(this, it, it + 1);
+}
 struct JobArg_102C { void *a; void *b; };
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void func_0000B054(s32 *);
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
 void Unk_D_000E15A8::ExecCb(void *view, void (*cb)(const char *)) {
-    Vec_102C *self = (Vec_102C *) this;
     DispatchLock_102C lock;
     InputDevice_PspPad_Lock();
     func_0000B054((s32 *) view);
-    for (Iter_102C it = self->begin(); it != self->end(); it++) {
+    for (PafViewIter it = vec.begin(); it != vec.end(); it++) {
         if (view == *it) {
-            self->erase(it);
+            vec.erase(it);
             break;
         }
     }

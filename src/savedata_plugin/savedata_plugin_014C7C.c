@@ -103,14 +103,14 @@ struct DbgVtbl15EAC {
     s32 (*log)(const char *, ...);
 };
 
-extern "C" s32 func_00015EAC(const char *fileName) {
+extern "C" s32 func_00015EAC(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
     }
     {
         s32 i = sce_paf_private_strlen((s32)fileName);
         while (i > 0) {
-            if (fileName[i - 1] == '.') {
+            if ((char)fileName[i - 1] == '.') {
                 break;
             }
             i--;
@@ -133,9 +133,8 @@ extern "C" s32 func_00015EAC(const char *fileName) {
     {
         s32 hasDot = 0;
         s32 extLen = 0;
-        const u8 *fn = (const u8 *)fileName;
         for (s32 idx = 0; idx < 13; idx++) {
-            if ((fn[idx] >= 'A' && fn[idx] <= 'Z') || (fn[idx] >= '0' && fn[idx] <= '9')) {
+            if ((fileName[idx] >= 'A' && fileName[idx] <= 'Z') || (fileName[idx] >= '0' && fileName[idx] <= '9')) {
                 if (hasDot == 1) {
                     extLen++;
                 }
@@ -143,7 +142,7 @@ extern "C" s32 func_00015EAC(const char *fileName) {
                     goto err;
                 }
             } else {
-                char c = (char)fn[idx];
+                char c = (char)fileName[idx];
                 if (c == '.') {
                     if (idx >= 9) {
                         goto err;

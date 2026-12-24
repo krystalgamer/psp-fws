@@ -247,10 +247,8 @@ s32 sceNetResolverTerm(void) {
 #endif
 
 #if FW_VERSION < 201
-int sceNetResolverCreate(int * _p0, void *buf, size_t _p2)
+int sceNetResolverCreate(s32 *rid, void *buf, u32 buflen)
 {
-	s32 * rid = (s32 *)_p0;
-	u32 buflen = (u32)_p2;
     if (rid == NULL || buf == NULL) return 0x80410403; if (buflen == 0) return 0x80410404; return func_000003FC(buf, buflen, rid);
 }
 #else

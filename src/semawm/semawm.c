@@ -201,15 +201,15 @@ end:
 }
 
 #if FW_VERSION < 352
-s32 sceSemawm_5B6C204D(u8 *out, u8 *in, u8 *hdr)
+s32 sceSemawm_5B6C204D(s8 *out, u8 *in, u8 *hdr)
 {
     s32 ret;
     s32 cmp;
     u8 *src;
-    u8 *dst;
+    s8 *dst;
     u8 *h;
-    u8 *a;
-    u8 *b;
+    s8 *a;
+    s8 *b;
     u8 iv[16];
     ret = -1;
     cmp = 0;
@@ -232,13 +232,13 @@ s32 sceSemawm_5B6C204D(u8 *out, u8 *in, u8 *hdr)
             p[k] = 0;
     }
     a = dst + 8;
-    func_00004FC0(src, D_00005738, a, 1);
-    func_00004FC0(dst, D_00005748, dst, 1);
+    func_00004FC0(src, D_00005738, (u8 *)a, 1);
+    func_00004FC0((u8 *)dst, D_00005748, (u8 *)dst, 1);
     a = dst + 8;
     b = dst + 4;
     {
-        s8 *p = (s8 *)a;
-        s8 *q = (s8 *)b;
+        s8 *p = a;
+        s8 *q = b;
         s32 k;
         cmp = 0;
         for (k = 0; k < 4; k++, p++, q++) {
@@ -255,8 +255,8 @@ s32 sceSemawm_5B6C204D(u8 *out, u8 *in, u8 *hdr)
     a = dst + 12;
     b = dst;
     {
-        s8 *p = (s8 *)a;
-        s8 *q = (s8 *)b;
+        s8 *p = a;
+        s8 *q = b;
         s32 k;
         cmp = 0;
         for (k = 0; k < 4; k++, p++, q++) {

@@ -589,7 +589,7 @@ void func_00000B14(SuPageCtx *arg0) {
 s32 func_000008EC(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
-        s32 err = func_00013D7C((const char *) ((u8 *)o + 0x64));
+        s32 err = func_00013D7C((const u8 *) ((u8 *)o + 0x64));
         if (err < 0) return err;
     }
     if (o->mode == 2 || o->mode == 0) {

@@ -1904,22 +1904,21 @@ void func_000075A0(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg)
         goto kill;
     }
     {
-        Su75A0Obj *o = (Su75A0Obj *)arg;
-        void *o38 = o->unk38;
-        if (((SuPageCtx *)(o38))->unk51 != 0) {
+        SuPageCtx *o38 = arg->ctx;
+        if (o38->unk51 != 0) {
             return;
         }
         s32 cnt = 0;
-        VList::iterator it = o->list.begin();
+        SuPageList::iterator it = arg->list.begin();
         if (func_000008C0(o38) != 5) {
-            while (it != o->list.end()) {
+            while (it != arg->list.end()) {
                 if (((Su75A0Item *)it.node->value)->vC() != 0) {
                     cnt++;
                 }
                 it++;
             }
         } else {
-            for (it = o->list.begin(); it != o->list.end(); it++) {
+            for (it = arg->list.begin(); it != arg->list.end(); it++) {
                 if (((Su75A0Item *)it.node->value)->vC() != 0) {
                     cnt++;
                 }

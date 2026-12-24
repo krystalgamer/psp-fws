@@ -219,12 +219,11 @@ SceGmoMesh *func_00155B34( SceGmoChunk *chunk )
 void func_00151E1C(void *);
 void func_00155D04(void *arg0);
 void func_00155BC0(SceGmoMesh *mesh) {
-    s32 *p = (s32 *)mesh;
-    if (p != 0) {
-        p[1] = p[1] - 1;
-        if (p[1] == 0) {
+    if (mesh != 0) {
+        mesh->m_reference = mesh->m_reference - 1;
+        if (mesh->m_reference == 0) {
             ((void (*)(void))func_00155D04)();
-            func_00151E1C(p);
+            func_00151E1C(mesh);
         }
     }
 }

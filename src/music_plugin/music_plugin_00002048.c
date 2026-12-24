@@ -1265,6 +1265,7 @@ struct Iter63C4 {
 };
 struct List63C4 {
     Node63C4 *head;
+    u32 size;
     Iter63C4 begin() { return Iter63C4(head->next); }
     Iter63C4 end() { return Iter63C4(head); }
 };
@@ -1288,8 +1289,12 @@ extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
 }
 
 struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
+struct List64B4 {
+    LNode_6764 *head;
+    s32 count;
+};
 extern s32 D_00061DF0;
-extern LNode_6764 *D_00061DCC;
+extern List64B4 D_00061DCC;
 
 #if FW_VERSION == 100
 namespace paf {
@@ -1311,10 +1316,6 @@ struct JobArg64B4 {
     s32 fC;
     V16_64B4 v16;
 };
-struct List64B4 {
-    LNode_6764 *head;
-    s32 count;
-};
 extern "C" s32 func_00015BAC(s32, s32, s32);
 extern "C" s32 func_00016088(s32, void *, V16_64B4, u8);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
@@ -1333,8 +1334,8 @@ extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
         } else if (arg->v16.img != NULL) {
             delete arg->v16.img;
         }
-        while (((List64B4 *) &D_00061DCC)->count != 0) {
-            JobArg64B4 *next = (JobArg64B4 *) D_00061DCC->prev->data;
+        while (D_00061DCC.count != 0) {
+            JobArg64B4 *next = (JobArg64B4 *) D_00061DCC.head->prev->data;
             func_000131D0(&D_00061DCC);
             if (func_00015BAC(D_00061E34, (s32) next->item, 0) == 0) {
                 D_00061DF0 = Job_Start(0, (void *) func_00006450, next, -1, -1, (void *) func_000064B4);
@@ -1376,7 +1377,7 @@ extern "C" void func_00006764(void) {
         Job_Cancel2(0, D_00061DF0);
         D_00061DF0 = 0;
     }
-    for (LIter_6764 it(D_00061DCC->next); it != LIter_6764(D_00061DCC); it++) {
+    for (LIter_6764 it(D_00061DCC.head->next); it != LIter_6764(D_00061DCC.head); it++) {
         func_00017D58(D_00061E34, **it, 0);
         register LNode_6764 *t __asm__("$3") = it.node;
         operator delete(t->data);
@@ -1605,7 +1606,7 @@ extern "C" void func_0000717C(paf::PhWidget *list, s32 *item, s32 node) {
     s32 child;
     s32 str;
     s32 len;
-    s32 res = ((VsRes178 *) D_00061DFC)->resource;
+    s32 res = D_00061DFC->resource;
     s32 pos = item[3];
     PAF_Resource_DOMGetNodeChildByPos(res, node, pos, &child);
     s32 data = PAF_Resource_DOMGetNodeData(child);
@@ -3704,10 +3705,10 @@ extern "C" void func_0000BDF4(ItemBDF4 *item, WgtVirtC63C *list, s32 idx) {
 
     if (func_00015BAC(D_00061E34, (s32)item, 0) == 0) {
         Job32C63C *job;
-        if (((List32C63C *)&D_00061DCC)->size < 10) {
+        if ((u32)D_00061DCC.count < 10) {
             job = new Job32C63C();
         } else {
-            job = ((List32C63C *)&D_00061DCC)->head->prev->val;
+            job = (Job32C63C *)D_00061DCC.head->next->data;
             func_00012FA0((List32C63C *)&D_00061DCC);
             func_00017D58(D_00061E34, (s32)job->item, 0);
         }
@@ -3790,10 +3791,10 @@ extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
 
     if (func_000172D0((u8 *)D_00061E34, item) == 0) {
         Job12C63C *job;
-        if (((List12C63C *)&D_00061DC0)->size < 10) {
+        if ((u32)D_00061DC0.size < 10) {
             job = new Job12C63C;
         } else {
-            job = ((List12C63C *)&D_00061DC0)->head->prev->val;
+            job = (Job12C63C *)D_00061DC0.head->next->val;
             func_00013390((List12C63C *)&D_00061DC0);
         }
         job->item = (void *)item;
@@ -3814,10 +3815,10 @@ extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
             list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 5);
             if (func_00015BAC(D_00061E34, item, 0) == 0) {
                 Job32C63C *job;
-                if (((List32C63C *)&D_00061DCC)->size < 10) {
+                if ((u32)D_00061DCC.count < 10) {
                     job = new Job32C63C();
                 } else {
-                    job = ((List32C63C *)&D_00061DCC)->head->prev->val;
+                    job = (Job32C63C *)D_00061DCC.head->next->data;
                     func_00012FA0((List32C63C *)&D_00061DCC);
                     func_00017D58(D_00061E34, (s32)job->item, 0);
                 }

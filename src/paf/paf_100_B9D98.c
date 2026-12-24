@@ -424,7 +424,8 @@ struct ObjBA8C0 {
 struct ParBA8C0 { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
 struct SizeBA7DC { u16 w; u16 h; };
 extern "C" s32 func_000BC530(ObjBA8C0 *, u32, s32);
-extern "C" s32 func_000BC96C(ObjBA8C0 *, u32, ParBA8C0 *);
+struct GlyphObj_BC96C;
+extern "C" s32 func_000BC96C(GlyphObj_BC96C *, u32, ParBA8C0 *);
 #if FW_VERSION == 100
 struct InfoBA67C { s32 w[15]; };
 
@@ -452,7 +453,7 @@ extern "C" s32 func_000BA72C(ObjBA8C0 *o, u16 id, InfoBA67C *out) {
     if (out == 0) {
         return 0x80460003;
     }
-    ret = func_000BC96C(o, id, (ParBA8C0 *) out);
+    ret = func_000BC96C((GlyphObj_BC96C *)o, id, (ParBA8C0 *) out);
     if (ret != 0) {
         return ret;
     }
@@ -491,7 +492,7 @@ extern "C" s32 func_000BA850(ObjBA8C0 *o, u16 id, SizeBA7DC *out) {
     if (out == 0) {
         return 0x80460003;
     }
-    ret = func_000BC96C(o, id, (ParBA8C0 *) out);
+    ret = func_000BC96C((GlyphObj_BC96C *)o, id, (ParBA8C0 *) out);
     if (ret != 0) {
         return ret;
     }
@@ -543,7 +544,7 @@ extern "C" s32 func_000BA9C4(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
     if (p == 0) {
         return 0x80460003;
     }
-    ret = func_000BC96C(o, id, p);
+    ret = func_000BC96C((GlyphObj_BC96C *)o, id, p);
     if (ret != 0) {
         return ret;
     }
@@ -637,7 +638,7 @@ extern "C" s32 func_000BAC4C(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32
         return ret;
     }
     if (y < p->wE) {
-        ret = func_000BC96C(o, id, p);
+        ret = func_000BC96C((GlyphObj_BC96C *)o, id, p);
         if (ret != 0) {
             return ret;
         }
@@ -1535,7 +1536,8 @@ struct GlyphCtx_BC3B8 {
     s32 f18;
     s32 f1C;
 };
-extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
+struct Obj_BD800;
+extern "C" s32 func_000BD800(Obj_BD800 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *, void *, s32, s32, s32);
 extern "C" s32 func_000BDE34(u8 *, void *, s32, s32, s32, s32);
 
@@ -1546,7 +1548,7 @@ extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
     s32 f1C;
     s32 f20;
     s32 bufSz;
-    s32 err = func_000BD800(ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
+    s32 err = func_000BD800((Obj_BD800 *)ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
     if (err != 0) {
         return err;
     }
@@ -1859,8 +1861,7 @@ struct Key_BC96C {
     s32 f0C;
 };
 
-extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
-    GlyphObj_BC96C *o = (GlyphObj_BC96C *)o_raw;
+extern "C" s32 func_000BC96C(GlyphObj_BC96C *o, u32 code_arg, ParBA8C0 *unused) {
     u16 code = (u16)code_arg;
     void *cache = 0;
     s32 hit = 0;
@@ -1950,7 +1951,7 @@ extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
     if (o->font->lib48->cache08 != 0) {
         o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
     }
-    func_000BC530(o_raw, shadow, 1);
+    func_000BC530((ObjBA8C0 *)o, shadow, 1);
     o->glyph20 = saved;
     o->b48 = sb[0];
     o->b49 = sb[1];
@@ -2249,8 +2250,7 @@ struct Obj_BD800 {
     ShadowGlyph_BD800 glyph;
 };
 
-extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
-    Obj_BD800 *o = (Obj_BD800 *)o_v;
+extern "C" s32 func_000BD800(Obj_BD800 *o, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
     u8 buf[6];
     s32 readErr;
     ShadowGlyph_BD800 *g = &o->glyph;

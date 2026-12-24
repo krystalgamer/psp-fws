@@ -5,10 +5,8 @@
 #include "common_gui_decls.h"
 
 #if FW_VERSION == 100
-/* paf::Surface's pixel buffers (+0x58, +0x60) are not declared in paf.h yet */
 static inline bool HasPixels(const paf::Surface *s) {
-    const s32 *w = (const s32 *)s;
-    return w[0x58 / 4] != 0 || w[0x60 / 4] != 0;
+    return s->buf58 != 0 || s->buf60 != 0;
 }
 
 // symbol: _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi

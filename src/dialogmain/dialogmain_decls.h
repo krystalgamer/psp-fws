@@ -1086,7 +1086,7 @@ void func_000057C8(void);
 s32 func_000057D0(s32, s32);
 s32 func_00005838(s32 n);
 void func_0000585C(s32 *arg0, s32 arg1);
-s32 func_00005874(s32, s32, s32, s32);
+s32 func_00005874(s32, s32, s32, const u8 *);
 void func_00005960(void);
 void func_00005980(void);
 void func_000059A0(s32 *arg0, s32 arg1);

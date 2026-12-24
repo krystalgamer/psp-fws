@@ -1394,37 +1394,35 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
     return r;
 }
 
-extern "C" PSJSValueImpl *func_00030598(PSJSContext const *ctx_, PSJSValueImpl *src_) {
-    s32 **ctx = (s32 **)ctx_;
-    s32 *src = (s32 *)src_;
-    s32 *dst = 0;
-    if (*ctx != 0) {
-        dst = (s32 *)func_000331AC((s32)*ctx + 8);
+extern "C" PSJSValueImpl *func_00030598(PSJSContext const *ctx, PSJSValueImpl *src) {
+    PSJSValueImpl *dst = 0;
+    if (ctx->impl != 0) {
+        dst = (PSJSValueImpl *)func_000331AC((s32)ctx->impl + 8);
         if (dst != 0) {
-        dst[1] = src[1];
-        switch (src[1]) {
+        dst->type = src->type;
+        switch (src->type) {
         case 2:
-            *(u8 *)(dst + 2) = *(u8 *)(src + 2);
+            dst->b = src->b;
             break;
         case 3:
-            dst[2] = src[2];
+            dst->i = src->i;
             break;
         case 4:
-            *(float *)(dst + 2) = *(float *)(src + 2);
+            dst->f = src->f;
             break;
         case 8: {
             s32 *t = func_00031D30(4);
-            s32 *p = **(s32 ***)(src + 2);
+            s32 *p = *(s32 **)src->str;
             *(s32 **)t = p;
             if (p != 0) ++*p;
-            dst[2] = (s32)t;
+            dst->str = (psjsstring *)t;
             break;
         }
         case 9: {
             s32 *p;
-            dst[2] = src[2];
-            p = (s32 *)src[2];
-            if (p == 0) dst[1] = 0;
+            dst->obj = src->obj;
+            p = (s32 *)src->obj;
+            if (p == 0) dst->type = 0;
             else ++p[1];
             break;
         }
@@ -1433,7 +1431,7 @@ extern "C" PSJSValueImpl *func_00030598(PSJSContext const *ctx_, PSJSValueImpl *
         }
         }
     }
-    return (PSJSValueImpl *)dst;
+    return dst;
 }
 
 extern "C" void func_0003068C(int *);
