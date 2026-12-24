@@ -402,10 +402,10 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
     }
 }
 
-void func_00018054(s32 a0, s32 a1) {
-    s32 o = a0;
+void func_00018054(ObjCE9C *a0, s32 a1) {
+    ObjCE9C *o = a0;
     s32 v = a1;
-    if (func_0001D1BC(a0, a1) != 0) *(s32 *)(o + 0xF0) = v;
+    if (func_0001D1BC(a0, a1) != 0) *(s32 *)((char *)o + 0xF0) = v;
 }
 
 void func_0001D17C(s32 arg0, VideoStateObj *arg1) {
@@ -420,7 +420,7 @@ extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
 extern "C" const float D_00048148;
 extern "C" const float D_0004814C;
 
-extern "C" s32 func_0001D1BC(char *obj, s32 k) {
+extern "C" s32 func_0001D1BC(ObjCE9C *obj, s32 k) {
     float f = 0.0f;
     int idx;
     switch (k) {
@@ -439,20 +439,19 @@ extern "C" s32 func_0001D1BC(char *obj, s32 k) {
     case 12: idx = 0xC; break;
     default: return 0;
     }
-    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)obj)->unk74;
+    paf::PhWidget *w = (paf::PhWidget *)obj->m74;
     if (w != 0) {
         if (idx >= 0) {
-            char *p = obj + idx * 4;
-            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x88, 0);
-            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)obj)->unk74))->fnA8)((void *)((VideoStateObj *)obj)->unk74, p + 0xBC, 3);
-            ((paf::PhWidget *)((VideoStateObj *)obj)->unk74)->SetPos(*(vec4 *) (obj + 0x100) + vec4(f, 0.0f, 0.0f, D_0004814C));
-            w = (paf::PhWidget *)((VideoStateObj *)obj)->unk74;
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, &obj->texA[idx], 0);
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)obj->m74))->fnA8)((void *)obj->m74, &obj->texB[idx], 3);
+            ((paf::PhWidget *)obj->m74)->SetPos(obj->pos100 + vec4(f, 0.0f, 0.0f, D_0004814C));
+            w = (paf::PhWidget *)obj->m74;
         }
         ((char *) w)[0x1FE] = 1;
         ((char *) w)[0x1FF] = 1;
         w->UpdateCameras();
     }
-    func_00018294(obj, k);
+    func_00018294((char *)obj, k);
     return 1;
 }
 

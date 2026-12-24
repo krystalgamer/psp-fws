@@ -88,12 +88,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000383A8);
 #if FW_VERSION < 152
 s32 func_0002B638(void **arg0) {
     s32 var_v0;
-    void *temp_v0;
+    VideoStateObj *temp_v0;
 
     var_v0 = 0x80610103;
     if (arg0 != NULL) {
-        temp_v0 = *arg0;
-        var_v0 = (-(func_00038820(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
+        temp_v0 = (VideoStateObj *)*arg0;
+        var_v0 = (-(func_00038820(temp_v0->unk00, (VideoStateObj *)(temp_v0->unk08)) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
     }
     return var_v0;
 }
@@ -102,12 +102,12 @@ s32 func_0002B638(void **arg0) {
 #if FW_VERSION == 152
 s32 func_0002B638(void **arg0) {
     s32 var_v1;
-    void *temp_v0;
+    VideoStateObj *temp_v0;
 
     var_v1 = 0x80610103;
     if (arg0 != NULL) {
-        temp_v0 = *arg0;
-        var_v1 = (func_00038820(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) ? 0 : 0x80618006;
+        temp_v0 = (VideoStateObj *)*arg0;
+        var_v1 = (func_00038820(temp_v0->unk00, (VideoStateObj *)(temp_v0->unk08)) == 0) ? 0 : 0x80618006;
     }
     return var_v1;
 }
@@ -153,12 +153,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000384CC);
 #if FW_VERSION < 152
 s32 func_0002B6C8(void **arg0) {
     s32 var_v0;
-    void *temp_v0;
+    VideoStateObj *temp_v0;
 
     var_v0 = 0x80610103;
     if (arg0 != NULL) {
-        temp_v0 = *arg0;
-        var_v0 = (-(func_0002BA14(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
+        temp_v0 = (VideoStateObj *)*arg0;
+        var_v0 = (-(func_0002BA14(temp_v0->unk00, (VideoStateObj *)(temp_v0->unk08)) == 0) & 0x7F9E7FFA) - 0x7F9E7FFA;
     }
     return var_v0;
 }
@@ -167,12 +167,12 @@ s32 func_0002B6C8(void **arg0) {
 #if FW_VERSION == 152
 s32 func_0002B6C8(void **arg0) {
     s32 var_v1;
-    void *temp_v0;
+    VideoStateObj *temp_v0;
 
     var_v1 = 0x80610103;
     if (arg0 != NULL) {
-        temp_v0 = *arg0;
-        var_v1 = (func_0002BA14(((VideoStateObj *)temp_v0)->unk00, (VideoStateObj *)(((VideoStateObj *)temp_v0)->unk08)) == 0) ? 0 : 0x80618006;
+        temp_v0 = (VideoStateObj *)*arg0;
+        var_v1 = (func_0002BA14(temp_v0->unk00, (VideoStateObj *)(temp_v0->unk08)) == 0) ? 0 : 0x80618006;
     }
     return var_v1;
 }

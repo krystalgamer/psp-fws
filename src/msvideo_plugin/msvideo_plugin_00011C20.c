@@ -25,7 +25,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C20);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00011C68(char *arg0, u32 *arg1) {
+extern "C" s32 func_00011C68(MsvCoreState *arg0, u32 *arg1) {
     s32 temp_s0;
     s32 temp_v0;
     u32 temp_v1;
@@ -33,25 +33,25 @@ extern "C" s32 func_00011C68(char *arg0, u32 *arg1) {
     void **temp_a0;
     void **temp_v0_2;
 
-    temp_s0 = (s32)(arg0 + 0x40);
-    func_0001FFF4((struct O1FFF4 *)temp_s0, (s32 *)(arg0 + 0x9E4));
-    temp_v1 = ((MsvCoreState *)arg0)->unk9E0;
-    temp_a2 = ((MsvCoreState *)arg0)->unk9E4;
+    temp_s0 = (s32)((char *)arg0 + 0x40);
+    func_0001FFF4((struct O1FFF4 *)temp_s0, (s32 *)&arg0->unk9E4);
+    temp_v1 = arg0->unk9E0;
+    temp_a2 = arg0->unk9E4;
     if (temp_v1 > temp_a2) {
-        ((MsvCoreState *)arg0)->unk9E4 = temp_v1;
-        ((MsvCoreState *)arg0)->unk9E0 = temp_a2;
+        arg0->unk9E4 = temp_v1;
+        arg0->unk9E0 = temp_a2;
     }
     if (arg1 != NULL) {
-        *arg1 = ((MsvCoreState *)arg0)->unk9E4;
+        *arg1 = arg0->unk9E4;
     }
-    temp_v0 = func_0001FC0C((MsvAvFilter *) temp_s0, 3, ((MsvCoreState *)arg0)->unk9E0, ((MsvCoreState *)arg0)->unk9E4);
+    temp_v0 = func_0001FC0C((MsvAvFilter *) temp_s0, 3, arg0->unk9E0, arg0->unk9E4);
     if (temp_v0 != 0) {
 
     } else {
-        temp_v0_2 = ((MsvCoreEngine *)arg0)->unk76C;
-        ((M2C_UNK (*)(void **, M2C_UNK, u32))((VideoPluginVt *)(*temp_v0_2))->fn14)(temp_v0_2, 0, ((MsvCoreState *)arg0)->unk9E0);
-        temp_a0 = ((MsvCoreEngine *)arg0)->unk76C;
-        ((M2C_UNK (*)(void **, M2C_UNK, u32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, ((MsvCoreState *)arg0)->unk9E4);
+        temp_v0_2 = arg0->unk76C;
+        ((M2C_UNK (*)(void **, M2C_UNK, u32))((VideoPluginVt *)(*temp_v0_2))->fn14)(temp_v0_2, 0, arg0->unk9E0);
+        temp_a0 = arg0->unk76C;
+        ((M2C_UNK (*)(void **, M2C_UNK, u32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, arg0->unk9E4);
     }
     return temp_v0;
 }

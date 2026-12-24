@@ -462,7 +462,7 @@ void func_00013164(s32 arg0, s32 arg1) {
 }
 
 void func_00013180(s32 arg0, s32 arg1) {
-    func_00011C68(arg0 - 0x38, arg1);
+    func_00011C68((MsvCoreState *)(arg0 - 0x38), (u32 *)arg1);
 }
 
 void func_0001319C(s32 arg0, s32 arg1) {

@@ -1643,19 +1643,19 @@ extern "C" s32 func_00030C38(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg
             if (sz < 0x20) {
                 func_0004912C(0x74726578, 0x20000000, (VideoStateObj *)(arg2));
             } else {
-                void *trex = func_00041908(0x24);
+                Mp4TrexParse *trex = (Mp4TrexParse *)func_00041908(0x24);
                 if (trex == 0) {
                     return 0x5001;
                 }
-                ((Mp4TrexParse *)trex)->size = sz;
-                ((Mp4TrexParse *)trex)->type = tag;
+                trex->size = sz;
+                trex->type = tag;
                 func_0003AB98(D_0004918C, (u8 *)trex + 8, 2, arg2);
-                if (((Mp4TrexParse *)trex)->version == 1 && ((u8 *)trex)[0xB] == 1) {
-                    ((Mp4TrexParse *)trex)->unk1C = (u32)func_000590D0((s32 *)arg2);
+                if (trex->version == 1 && ((u8 *)trex)[0xB] == 1) {
+                    trex->unk1C = (u32)func_000590D0((s32 *)arg2);
                 } else {
-                    ((Mp4TrexParse *)trex)->unk18 = (u32)func_000590D0((s32 *)arg2);
+                    trex->unk18 = (u32)func_000590D0((s32 *)arg2);
                 }
-                ((Mp4TrexParse *)trex)->unk20 = (u32)func_000590D0((s32 *)arg2);
+                trex->unk20 = (u32)func_000590D0((s32 *)arg2);
                 u32 cnt = arg0->childCount;
                 if (cnt < 0x7F) {
                     ((void **)((u8 *)arg0 + 0x1C))[cnt] = trex;

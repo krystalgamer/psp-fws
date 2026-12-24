@@ -180,61 +180,51 @@ struct Arg1ACD8 {
 
 struct Obj1ACD8 {
     u8 pad0[0x34];
-    W1ACD8 *w34;
-    W1ACD8 *w38;
-    W1ACD8 *w3C;
-    W1ACD8 *w40;
-    W1ACD8 *w44;
+    paf::PhWidget *w34;
+    paf::PhWidget *w38;
+    paf::PhWidget *w3C;
+    paf::PhWidget *w40;
+    paf::PhWidget *w44;
 };
 
 M2C_UNK func_0001ACD8(struct Obj1ACD8 *obj, struct Arg1ACD8 *arg1, s32 a2, s32 a3) {
     if (sce_paf_private_strcmp(arg1->c_str(), (s32)D_00063988) == 0) {
-        W1ACD8 *w;
+        paf::PhWidget *w;
         if (__builtin_expect((w = obj->w34) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DF90);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DF90);
         }
         if (__builtin_expect((w = obj->w38) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DF90);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DF90);
         }
         if (__builtin_expect((w = obj->w3C) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DF90);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DF90);
         }
         if (__builtin_expect((w = obj->w40) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DF90);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DF90);
         }
         if (__builtin_expect((w = obj->w44) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DF90);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DF90);
         }
     }
 }
 
 M2C_UNK func_0001AE34(struct Obj1ACD8 *obj, struct Arg1ACD8 *arg1, M2C_UNK a2, M2C_UNK a3) {
     if (sce_paf_private_strcmp(arg1->c_str(), (s32)D_00063988) == 0) {
-        W1ACD8 *w;
+        paf::PhWidget *w;
         if (__builtin_expect((w = obj->w34) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DFA0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DFA0);
         }
         if (__builtin_expect((w = obj->w38) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DFA0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DFA0);
         }
         if (__builtin_expect((w = obj->w3C) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DFA0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DFA0);
         }
         if (__builtin_expect((w = obj->w40) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DFA0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DFA0);
         }
         if (__builtin_expect((w = obj->w44) != 0, 0)) {
-            w->vt[0x14](w, &D_0004DFA0);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(*(const vec4 *)&D_0004DFA0);
         }
     }
 }
