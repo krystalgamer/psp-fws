@@ -813,21 +813,19 @@ void func_0002F270(struct Unk_func_0003191C_0 *arg0) {
     }
 }
 
-void func_0003191C(struct Unk_func_0003191C_0 *arg0) {
-    s32 temp_v0;
+void func_0003191C(psjsstring_impl *arg0) {
+    unsigned short const *temp_v0;
 
-    temp_v0 = arg0->unk8;
-    if (temp_v0 == 0) {
-
-    } else {
+    temp_v0 = arg0->str;
+    if (__builtin_expect(temp_v0 != 0, 0)) {
         ::PSJS_Free((void*) (temp_v0));
     }
 }
 
 void psjsstring_impl::DecRef() {
     if (--refCount <= 0) {
-        func_0003191C((struct Unk_func_0003191C_0 *) this);
-        func_00031CDC((s32 *) this);
+        func_0003191C(this);
+        func_00031CDC(this);
     }
 }
 
@@ -922,7 +920,7 @@ void *func_00031CC0(u32 arg0) {
     return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-s32 func_00031CDC(s32 *arg0) {
+s32 func_00031CDC(void *arg0) {
     return ((M2C_UNK) ::PSJS_Free((void*) (arg0)));
 }
 

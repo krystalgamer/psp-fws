@@ -1582,7 +1582,7 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BC3B8);
 struct Glyph_BDB34;
 extern "C" {
 extern u8 D_0013B910[];
-s32 func_000BD364(u8 *);
+s32 func_000BD364(void *);
 struct GlyphObj_BC530;
 s32 func_000BD418(GlyphObj_BC530 *);
 u32 func_000BEC68(void *);
@@ -1675,11 +1675,11 @@ s32 GlyphObj_BC530::Fn_000BC530(u32 code_arg, s32 mode) {
 
     this->code02 = code;
     if (this->font->ver54 < 2) hdrSize = 6; else hdrSize = 8;
-    glyphPtr = func_000BD364((u8 *)this);
+    glyphPtr = func_000BD364(this);
     if (glyphPtr == 0) {
         if (code >= 0x20) {
             this->code02 = this->font->lib48->altChar48;
-            glyphPtr = func_000BD364((u8 *)this);
+            glyphPtr = func_000BD364(this);
         }
         if (glyphPtr == 0) {
             func_000BD418(this);
@@ -1786,7 +1786,7 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BC530);
 struct Glyph_BDB34;
 extern "C" {
 extern u8 D_0013B914[];
-s32 func_000BD364(u8 *);
+s32 func_000BD364(void *);
 struct GlyphObj_BC530;
 s32 func_000BD418(GlyphObj_BC530 *);
 u32 func_000BEC68(void *);

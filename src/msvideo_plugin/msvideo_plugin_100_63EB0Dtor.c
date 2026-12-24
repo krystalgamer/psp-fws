@@ -48,16 +48,7 @@ struct RCPtrCE9C {
         }
     }
 };
-struct ObjCE9C {
-    s32 w0;
-    void *view;
-    u8 pad8[0x74 - 8];
-    WidC5D0 *m74;
-    u8 pad78[0x88 - 0x78];
-    RcCE9C *texA[13];
-    RcCE9C *texB[13];
-    u8 padF0[0x10];
-    vec4 pos100;
+struct ObjCE9C : public MsvOsdPanel {
     void Method_1CE9C(WidC5D0 *parent);
 };
 struct Wid_1CCA0;
@@ -367,12 +358,12 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
     WidC5D0 *btn = (w->FindChild(D_00063DB4, 0) != 0 &&
                     ((paf::PhWidget *)w->FindChild(D_00063DB4, 0))->vIsInherit(paf::PhButton::WidgetType()) != 0)
                    ? (WidC5D0 *)w->FindChild(D_00063DB4, 0) : 0;
-    this->m74 = btn;
+    this->unk74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
         btn->flags &= 0xFFFF000F;
         this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
     }
-    func_0001D38C((MsvOsdPanel *)this);
+    func_0001D38C(this);
     w->parent->ReorderChildren(w, (const paf::PhWidget *)0, 0x20);
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
     if (this->view == 0) return;
@@ -427,13 +418,13 @@ extern "C" s32 func_0001D1BC(ObjCE9C *obj, s32 k) {
     case 12: idx = 0xC; break;
     default: return 0;
     }
-    paf::PhWidget *w = (paf::PhWidget *)obj->m74;
+    paf::PhWidget *w = (paf::PhWidget *)obj->unk74;
     if (w != 0) {
         if (idx >= 0) {
             ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, &obj->texA[idx], 0);
-            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)obj->m74))->fnA8)((void *)obj->m74, &obj->texB[idx], 3);
-            ((paf::PhWidget *)obj->m74)->SetPos(obj->pos100 + vec4(f, 0.0f, 0.0f, D_0004814C));
-            w = (paf::PhWidget *)obj->m74;
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)obj->unk74))->fnA8)((void *)obj->unk74, &obj->texB[idx], 3);
+            ((paf::PhWidget *)obj->unk74)->SetPos(obj->pos100 + vec4(f, 0.0f, 0.0f, D_0004814C));
+            w = (paf::PhWidget *)obj->unk74;
         }
         ((char *) w)[0x1FE] = 1;
         ((char *) w)[0x1FF] = 1;

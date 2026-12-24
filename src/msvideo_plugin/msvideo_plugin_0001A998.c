@@ -130,16 +130,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AB14);
 #endif
 
 #if FW_VERSION == 100
-struct W_1AC04 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual s32 v18(); virtual void v1C();
-    virtual void v20(); virtual s32 v24(); virtual s32 v28();
-    u8 pad4[0xC];
-    u8 b10;
-    u8 pad11[3];
-    s32 w14;
-    u8 b18;
-};
 extern "C" s32 func_0000EF10(W_1AC04 *);
 extern "C" W_1AC04 *func_0000EFE4(W_1AC04 *);
 void func_0001AC04(struct W_1AC04 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
@@ -325,30 +315,22 @@ struct Sub7C_1B0D4 {
     u32 f04;
 };
 
-struct Obj1B0D4 {
-    u8 pad0[0x20];
-    void *f20;
-    paf::PhDispatcher *f24;
-    u8 pad28[0x54];
-    Sub7C_1B0D4 *f7C;
-};
-
 extern "C" s32 func_0001F9F8(void *, void *);
 extern "C" void func_00000480(void);
 
 extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
     u32 v = ev->unk8;
     if ((v >> 8) & 0x80) return;
-    Obj1B0D4 *g = (Obj1B0D4 *)D_0007E584;
+    MsvTimeJumpPage *g = D_0007E584;
     if (g == 0 || g->f20 == 0) return;
-    if (g->f7C != 0 && func_0001F9F8(g->f7C, ev) != 0) {
-        Obj1B0D4 *g2 = (Obj1B0D4 *)D_0007E584;
-        if ((g2->f7C->f04 & 5) != 0 && g2->f24 != 0) {
-            g2->f24->SetEventIgnore(0x90, 0.0f, true);
+    if (g->sub7C != 0 && func_0001F9F8(g->sub7C, ev) != 0) {
+        MsvTimeJumpPage *g2 = D_0007E584;
+        if ((g2->sub7C->unk04 & 5) != 0 && g2->disp24 != 0) {
+            g2->disp24->SetEventIgnore(0x90, 0.0f, true);
         }
         return;
     }
-    s32 p20 = (s32)((Obj1B0D4 *)D_0007E584)->f20;
+    s32 p20 = (s32)D_0007E584->f20;
     switch (ev->unk8 & 0xFF) {
     case 5:
     case 6:
@@ -375,12 +357,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B0D4);
 extern "C" s32 func_0001FB04(s32 a, s32 b);
 
 extern "C" void func_0001B1F4(s32 x, s32 a1) {
-    s32 t;
-    if (D_0007E584 != 0 && (t = ((VideoStateObj *)D_0007E584)->unk7C) != 0) {
-        if (func_0001FB04(t, a1) != 0) {
-            if (!(((VideoStateObj *)((VideoStateObj *)D_0007E584)->unk7C)->unk04 & 5)) {
-                s32 e = ((VideoStateObj *)D_0007E584)->unk24;
-                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
+    VideoStateObj *t;
+    if (D_0007E584 != 0 && __builtin_expect((t = D_0007E584->sub7C) != 0, 0)) {
+        if (func_0001FB04((s32)t, a1) != 0) {
+            if (!(D_0007E584->sub7C->unk04 & 5)) {
+                paf::PhDispatcher *e = D_0007E584->disp24;
+                if (e != 0) e->SetEventIgnore(0, 0.0f, true);
             }
         }
     }
@@ -388,7 +370,7 @@ extern "C" void func_0001B1F4(s32 x, s32 a1) {
 
 #if FW_VERSION == 100
 void func_0001B278(void) {
-    W_1AC04 *self = (W_1AC04 *) D_0007E584;
+    W_1AC04 *self = D_0007E584;
     if (self != 0 && self->b10 != 0) {
         if (self->v24() != 0) {
             W_1AC04 *other = 0;

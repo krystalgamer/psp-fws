@@ -11,6 +11,7 @@ extern "C" Pr_0006DF68 func_0006DF68(void *t, void *k);
 #endif
 
 #if FW_VERSION == 100
+extern "C" s32 func_000B94C8(s32, void *);
 s32 func_0006D10C(s32 arg0) {
     void *sp0;
     s32 temp_v0;

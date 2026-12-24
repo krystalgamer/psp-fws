@@ -3830,10 +3830,83 @@ struct Unk_func_000CFFC0_0 {
     s32 unk15C;
 };
 
+#ifdef __cplusplus
+struct PhSTextStyle_100 {
+    u8 pad00[0x14];
+    float f14;
+    s32 f18;
+    u8 pad1C[0x1C];
+    float f38;
+    inline float getAscent() const {
+        return (float)f18 * 0.015625f * f14;
+    }
+};
+struct PhSTextLine_100 {
+    u8 pad00[0x60];
+    float f60;
+    u8 pad64[0xC];
+};
+struct PhSTextDeq_100 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline PhSTextLine_100 *at(u32 idx) {
+        return (PhSTextLine_100 *)(blocks[(s32)idx >> 3] + (idx & 7) * 0x70);
+    }
+    inline u32 size() const { return count; }
+};
+struct PhSTextExtra_100 {
+    u32 f00;
+    u32 f04;
+    inline u32 size() const { return f04; }
+};
+struct Unk_func_000D0574_0 {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 f0C;
+    u8 pad0D[0x3];
+    float f10;
+    u8 pad14[0xC];
+    vec4 f20;
+    s32 f30;
+    u8 pad34[0xC];
+    PhSTextStyle_100 f40;
+    u8 pad7C[0x34];
+    u8 fB0;
+    u8 padB1[0x2F];
+    u8 fE0;
+    u8 padE1[0x3F];
+    float f120;
+    float f124;
+    float f128;
+    u8 pad12C[0x4];
+    float f130;
+    u8 pad134[0xC];
+    u16 f140;
+    u8 pad142[0x2];
+    u32 f144;
+    u8 pad148[0x4];
+    float f14C;
+    float f150;
+    float f154;
+    s32 f158;
+    u32 f15C;
+    u8 f160;
+    u8 pad161[0x3];
+    s32 f164;
+    float f168;
+    PhSTextDeq_100 dq;
+    PhSTextExtra_100 extra;
+    u8 pad180[0x4];
+    u32 f184;
+    s32 unk188;
+};
+#else
 struct Unk_func_000D0574_0 {
     u8 pad0[0x188];
     s32 unk188;
 };
+#endif
 
 struct Unk_func_000D0EE0_0 {
     s32 unk0;
@@ -9137,9 +9210,9 @@ PSJSValueImpl *func_00030598(PSJSContext const *, PSJSValueImpl *);
 void func_00030728(PSJSValueImpl *);
 void func_00030A94(s32, PSJSValueImpl *);
 void func_00031878(void *, unsigned short const *, s32);
-void func_0003191C(struct Unk_func_0003191C_0 *arg0);
+void func_0003191C(psjsstring_impl *arg0);
 void *func_00031CC0(u32 arg0);
-s32 func_00031CDC(s32 *arg0);
+s32 func_00031CDC(void *arg0);
 void func_00031CF8(u32 arg0);
 void func_00031D14(void* arg0);
 s32 *func_00031D30(s32 arg0);
@@ -9797,7 +9870,8 @@ s32 func_000890E8(s32, s32);
 void func_00089198(void);
 void func_0008A1C8(VecHeader *arg0);
 #if FW_VERSION == 100
-void func_0008A2D0(void *a, int n);
+struct V_0008A2D0;
+void func_0008A2D0(struct V_0008A2D0 *a, int n);
 #else
 s32 func_0008A2D0(s32, s32);
 #endif
@@ -10027,7 +10101,9 @@ s32 func_000B87D0(void);
 s32 func_000B8AE0(s32);
 s32 func_000B8C4C(void);
 s32 func_000B9280(void);
+#if FW_VERSION != 100
 s32 func_000B94C8(s32, s32);
+#endif
 s32 func_000B97C0(s32);
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1);
 s32 func_000B9864(struct Vec_B9864 *, s32);
@@ -11288,7 +11364,8 @@ typedef struct W86B W86B; struct W86B { W86D ec[2]; u8 pad; u8 n; };
 typedef struct W86C W86C; struct W86C { u8 pad[0x88]; u8 n; };
 s32 func_000FCE90(W86C *, W86B *);
 #if FW_VERSION == 100
-void func_000FDE34(void *, void *);
+struct ADE34;
+void func_000FDE34(struct ADE34 *, void *);
 #else
 M2C_UNK func_000FDE34(s32, M2C_UNK);
 #endif
@@ -12761,7 +12838,11 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
+#if FW_VERSION == 100
+s32 sce_paf_private_strtol(const char *, char **, s32);
+#else
 s32 sce_paf_private_strtol(s32, s32, s32);
+#endif
 s8 sce_paf_private_tolower(s8 arg0);
 s8 sce_paf_private_toupper(s8 arg0);
 M2C_UNK setByteArray(s32, M2C_UNK, s32, M2C_UNK);
@@ -12797,7 +12878,12 @@ void func_0010E3F8(void);
 void func_00001CF0(s32);
 #endif
 void func_0000BAC8(void);
+#if FW_VERSION == 100
+struct O_124EB8;
+s32 func_00124EB8(struct O_124EB8 *t, char *dst, s32 max);
+#else
 s32 func_00124EB8(void *p, char *dst, s32 max);
+#endif
 void func_0011BEA4(void *p);
 void func_0011BEFC(void *p);
 void func_000D14EC(void *);

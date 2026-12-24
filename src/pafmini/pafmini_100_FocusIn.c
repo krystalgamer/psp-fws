@@ -412,6 +412,17 @@ extern "C" int func_00072894(A_00072894 *t) {
 extern u8 D_000D99B0[];
 extern char D_000D7548[];
 struct Obj73300;
+struct VObj73300 { void **vt; };
+struct Sub73300 { void *vt; };
+struct Obj73300 {
+    void *vt;
+    s32 f4;
+    Sub73300 f8;
+    s32 fC, f10, f14, f18;
+    void *f1C;
+    VObj73300 *f20;
+    VObj73300 *f24;
+};
 extern "C" void func_00073300(Obj73300 *);
 struct RcObj_729C4 { virtual ~RcObj_729C4(); s32 ref; };
 struct RcPtr_729C4 {
@@ -428,10 +439,9 @@ struct SubPrim_729C4 : SubBase_729C4 {
     u8 pad68[0x58];
     ~SubPrim_729C4() { vt = D_000D7548; }
 };
-struct Base_729C4 {
-    void *vt;
-    u8 pad04[0x2C];
-    ~Base_729C4() { func_00073300((Obj73300 *) this); }
+struct Base_729C4 : public Obj73300 {
+    u8 pad28[8];
+    ~Base_729C4() { func_00073300(this); }
 };
 struct Obj_729C4 : Base_729C4 {
     SubPrim_729C4 p30;
@@ -740,18 +750,6 @@ void func_00073288(struct PafAppearItem24 *arg0, s32 arg1) {
     func_00073714((s32) arg0, 0);
     arg0->f24->fC = 0;
 }
-
-struct VObj73300 { void **vt; };
-struct Sub73300 { void *vt; };
-struct Obj73300 {
-    void *vt;
-    s32 f4;
-    Sub73300 f8;
-    s32 fC, f10, f14, f18;
-    void *f1C;
-    VObj73300 *f20;
-    VObj73300 *f24;
-};
 
 extern "C" void func_00073300(Obj73300 *a0);
 extern "C" void func_00073300(Obj73300 *a0) {

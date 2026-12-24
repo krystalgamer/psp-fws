@@ -65,9 +65,7 @@ struct FontLib_B94C8 {
     u16 f4A;
 };
 
-extern "C" s32 func_000B94C8(s32 params_, s32 errOut_) {
-    const FontParams_B94C8 *params = (const FontParams_B94C8 *) params_;
-    u32 *errOut = (u32 *) errOut_;
+extern "C" s32 func_000B94C8(const FontParams_B94C8 *params, u32 *errOut) {
     u32 hRes = 0;
     u32 vRes = 0;
     if (D_00138BB0[0] == 0) {
@@ -146,7 +144,7 @@ struct Obj_B97C0 {
 
     s32 Fn_000B97C0();
 };
-extern "C" s32 func_000BB308(s32 *);
+extern "C" s32 func_000BB308(void *);
 
 s32 Obj_B97C0::Fn_000B97C0() {
     if (this == 0) return 0x80460002;
@@ -154,7 +152,7 @@ s32 Obj_B97C0::Fn_000B97C0() {
     if (this->cbdata != 0) {
         this->cb(this->arg, this->cbdata);
     }
-    return func_000BB308((s32 *) this);
+    return func_000BB308(this);
 }
 #if FW_VERSION == 100
 struct ObjB981C {

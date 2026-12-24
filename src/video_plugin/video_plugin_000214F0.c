@@ -1752,7 +1752,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00030C1C);
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-extern "C" s32 func_00021A90(s32 *a0);
+extern "C" s32 func_00021A90(void *a0);
 extern s32 D_00043658;
 extern s32 D_00043748;
 
@@ -1841,7 +1841,7 @@ struct Obj2189C {
             delete unk8;
             unk8 = 0;
         }
-        func_00021A90((s32 *)this);
+        func_00021A90(this);
     }
 };
 extern "C" void func_000217FC(Obj2189C *a0) {
@@ -1907,15 +1907,15 @@ s32 func_00021A54(Mp4StreamCtx *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00021A90(s32 *a0);
-s32 func_00021A90(s32 *a0) {
+extern "C" s32 func_00021A90(void *a0);
+s32 func_00021A90(void *a0) {
     s32 i;
     s32 r;
     for (i = 0; i < 3; i++) {
         r = func_00021B98((s32)a0, i);
-        a0[1] = r;
+        ((s32 *)a0)[1] = r;
         if (r != 0) {
-            return a0[1];
+            return ((s32 *)a0)[1];
         }
     }
     return 0;
