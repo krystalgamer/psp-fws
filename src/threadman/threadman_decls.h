@@ -727,7 +727,7 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue unk5C4; /* 0x5C4: free Delay uids */
     SceThreadQueue unk5CC; /* 0x5CC: thread event handlers */
     SceThreadQueue sleepingThreads; /* 0x5D4 */
-    u8 unk5DC[0x5E4 - 0x5DC];
+    SceThreadQueue delayedThreads; /* 0x5DC */
     SceThreadQueue dormantThreads; /* 0x5E4 */
     SceThreadQueue suspendedThreads; /* 0x5EC */
     u8 unk5F4[0x5FC - 0x5F4];
