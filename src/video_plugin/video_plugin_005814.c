@@ -2223,8 +2223,8 @@ struct PlayerBF64 {
     virtual void vB8(void *);
 };
 struct SubBF64 {
-    u8 d[0x48];
-    SubBF64() { new ((void *)this) Class_00042738(); }
+    Class_00042738 c;
+    u8 d[0x48 - sizeof(Class_00042738)];
 };
 struct ObjBF64 {
     void *vt;

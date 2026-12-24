@@ -107,13 +107,13 @@ struct WAlloc13BA8 {
 };
 
 struct VWStr13BA8 {
-    u16 *buf;
-    s32 len;
-    VWStr13BA8(const WAlloc13BA8 &a = WAlloc13BA8()) : buf((u16 *)&PRX_ZERO), len(0) {
+    VWStr s;
+    VWStr13BA8(const WAlloc13BA8 &a = WAlloc13BA8()) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
         (void)a;
     }
-    ~VWStr13BA8() { ((VWStr *)this)->~VWStr(); }
-    void Assign(const u16 *s) { ((void *(*)(void *, const u16 *))func_0000BDFC)(this, s); }
+    void Assign(const u16 *str) { ((void *(*)(void *, const u16 *))func_0000BDFC)(this, str); }
 };
 
 extern "C" {

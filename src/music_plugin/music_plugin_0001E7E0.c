@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-s32 func_0001C918(MusicMainObj *obj, s32 arg1) {
+s32 func_0001C918(MusicPlayerObj *obj, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -25,12 +25,12 @@ s32 func_0001C918(MusicMainObj *obj, s32 arg1) {
         var_v1 = temp_v0 | 8;
     }
     obj->unk10 = var_v1;
-    func_0001C7C4((s32)obj, func_0001C7B4((s32)obj));
+    func_0001C7C4((struct Obj_1C7C4 *)obj, func_0001C7B4(obj));
     return 0;
 }
 
-s32 func_0001C970(s32 arg0) {
-    return (((MusicPlayerObj *)arg0)->unk10 >> 3) & 1;
+s32 func_0001C970(MusicPlayerObj *arg0) {
+    return (arg0->unk10 >> 3) & 1;
 }
 
 s32 func_0001C980(s32 arg0, s32 arg1) {
@@ -68,9 +68,7 @@ struct Node1C9EC {
     s32 fC;
 };
 
-struct Obj1C9EC {
-    u8 pad0[0x14];
-    u8 f14;
+struct Obj1C9EC : MusicPlayerObj {
     s32 SetMode(s32 mode);
 };
 
@@ -83,7 +81,7 @@ extern "C" s32 func_0001CD80(s32 *, s32 **);
 
 s32 Obj1C9EC::SetMode(s32 mode) {
     Obj1C9EC *self = this;
-    if (self->f14 == 0) {
+    if (self->unk14 == 0) {
         return (s32) 0x80040A00;
     }
     Node1C9EC *node = (Node1C9EC *) func_0001C370((struct Obj1C1A0 *)self);
@@ -97,7 +95,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
         }
         break;
     case 0:
-        if (func_0001C970((s32) self) != 0) {
+        if (func_0001C970(self) != 0) {
             Node1C9EC *n = node;
             if (n->fC != 0) {
                 n = func_00013858(n->fC);
@@ -111,7 +109,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
     case 2:
         do {
             ret = func_0001CCB0((Obj1CCB0 *) self, (Node1CCB0 **) &node);
-            if (((func_0001C7B4((s32) self) ^ 1) & 1) && ret != 0) {
+            if (((func_0001C7B4(self) ^ 1) & 1) && ret != 0) {
                 goto do_stop;
             }
             if (node == NULL) {
@@ -123,7 +121,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
     case 3:
         do {
             ret = func_0001CD80((s32 *) self, (s32 **) &node);
-            if (((func_0001C7B4((s32) self) ^ 1) & 1) && ret != 0) {
+            if (((func_0001C7B4(self) ^ 1) & 1) && ret != 0) {
                 goto do_stop;
             }
             if (node == NULL) {
@@ -148,9 +146,7 @@ struct Node1CCB0 {
     s32 f58;
 };
 
-struct Obj1CCB0 {
-    s32 f0;
-    s32 f4;
+struct Obj1CCB0 : MusicPlayerObj {
     s32 Method_1CBE0(void *node);
     s32 Step(Node1CCB0 **pnode);
 };
@@ -176,11 +172,11 @@ s32 Obj1CCB0::Method_1CBE0(void *node) {
         ret = -1;
         goto done;
     }
-    if (func_0001C970((s32) this) == 0) {
+    if (func_0001C970(this) == 0) {
         ret = -1;
         goto done;
     }
-    if ((func_0001C7B4((s32) this) & 1) != 0) {
+    if ((func_0001C7B4(this) & 1) != 0) {
         ret = 0;
     }
 done:
@@ -197,7 +193,7 @@ extern "C" s32 func_0001D5F8(s32 *, s32 *);
 s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
     Obj1CCB0 *self = this;
     s32 flag = 0;
-    func_00017D88(self->f4, (s32) *pnode);
+    func_00017D88(self->unk04, (s32) *pnode);
     Node1CCB0 *cur = *pnode;
     s32 ret;
     if ((cur->f58 ^ 0x80) == 0) flag = 1;
@@ -209,7 +205,7 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
         if (cur == *pnode) { cur = NULL; break; }
         if (func_0001D5F8((s32 *)self, (s32 *)cur) >= 0) break;
     }
-    func_00017DA4(self->f4, (s32) *pnode);
+    func_00017DA4(self->unk04, (s32) *pnode);
     *pnode = cur;
     return ret;
 }
@@ -477,7 +473,7 @@ s32 func_0001BE08(void *, void *, void *, s32, s32, s32);
 }
 
 s32 Obj1D378::Method_1D378() {
-    s32 mode = func_0001C7B4((s32)this);
+    s32 mode = func_0001C7B4(this);
     if (__builtin_expect(mode == 5, 0)) {
         if (D_00061FC8 != 0) {
             ((void (*)(s32))D_00061FC8)(4);
@@ -488,7 +484,7 @@ s32 Obj1D378::Method_1D378() {
     s32 cnt = func_000165FC(this->unk04, this->unk08);
     if (next < cnt) goto check_next;
 do_body:
-    if (func_0001C970((s32)this) != 0) {
+    if (func_0001C970(this) != 0) {
         switch (mode) {
         case 0:
         case 2: {
@@ -527,7 +523,7 @@ do_body:
             break;
         }
     } else {
-        if ((func_0001C7B4((s32)this) & 1) == 0) {
+        if ((func_0001C7B4(this) & 1) == 0) {
             func_0001D56C(this, (void *)func_0001C370(this), 1);
         } else {
             if (func_0001BE08(this, (void *)func_0001C370(this), 0, 1, 0, 0) == 0) {
@@ -588,11 +584,11 @@ extern "C" s32 func_0001D5F8(s32 *arg0, s32 *arg1) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-s32 func_0001D6A8(void *arg0, s32 arg1) {
-    if (((((MusicPlayerObj *)arg0)->unk41C == arg1) | (arg1 == 0)) != 0) {
-        ((MusicPlayerObj *)arg0)->unk15 = 0;
-        ((MusicPlayerObj *)arg0)->unk418 = 0;
-        ((MusicPlayerObj *)arg0)->unk41C = 0;
+s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
+    if (((arg0->unk41C == arg1) | (arg1 == 0)) != 0) {
+        arg0->unk15 = 0;
+        arg0->unk418 = 0;
+        arg0->unk41C = 0;
     }
     return 0;
 }

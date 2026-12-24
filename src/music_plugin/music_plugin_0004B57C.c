@@ -129,7 +129,7 @@ s32 func_0004BAC8(void *arg0) {
 }
 
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = 0;
     this->unk18 = 0;
     this->unk1C = 0;
@@ -137,7 +137,7 @@ Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
 }
 
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = arg1;
     this->unk18 = arg2;
     this->unk1C = arg3;
@@ -378,7 +378,7 @@ s32 func_0004BAC8(void *arg0) {
 }
 
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = 0;
     this->unk18 = 0;
     this->unk1C = 0;
@@ -386,7 +386,7 @@ Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
 }
 
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = arg1;
     this->unk18 = arg2;
     this->unk1C = arg3;

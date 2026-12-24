@@ -643,7 +643,7 @@ extern "C" s32 func_0002EA88(MusicMainObj *arg0) {
 extern "C" {
 s32 sceAudiocodecCheckNeedMem(void *, s32);
 s32 func_0002F08C(void);
-extern void *D_00061B24;
+extern Codec2EB08 *D_00061B24;
 extern const s8 D_0005E134[4];
 }
 struct Tag4 {
@@ -664,7 +664,7 @@ extern "C" s32 func_0002EB08(void) {
         if (sceAudiocodecCheckNeedMem(c, 0x1001) >= 0 && c->unk10 <= 0x4040U) {
             ret = func_0002EA10((s32 *) c, 0x1001, 0x4040);
             if (ret == 0) {
-                Codec2EB08 *p = (Codec2EB08 *) D_00061B24;
+                Codec2EB08 *p = D_00061B24;
                 Tag4 tag = *(const Tag4 *) D_0005E134;
                 sce_paf_private_memcpy(p->unk28, &tag, 4);
                 sce_paf_private_memset(p->unk2C, 0, 4);
@@ -1483,7 +1483,7 @@ extern "C" s32 vshVaudioChRelease(void);
 extern "C" s32 func_00030DE4(s32);
 
 extern "C" s32 func_000301C4(s32 a0) {
-    if ((((G63044 *)D_00063044)->state != 1) | (a0 != 1)) {
+    if ((D_00063044[0] != 1) | (a0 != 1)) {
         return 0xA1FAFFC;
     }
     sce_paf_private_free(D_00063040);
@@ -1495,10 +1495,10 @@ extern "C" s32 func_000301C4(s32 a0) {
     if (r != 0) return func_00030DE4(r);
     r = sceKernelDeleteEventFlag(D_0006303C);
     if (r != 0) return func_00030DE4(r);
-    if (((G63044 *)D_00063044)->ch != -1) {
+    if (D_00063044[2] != -1) {
         vshVaudioChRelease();
     }
-    ((G63044 *)D_00063044)->state = 0;
+    D_00063044[0] = 0;
     return 0;
 }
 #else

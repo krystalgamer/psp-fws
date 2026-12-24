@@ -73,13 +73,13 @@ extern "C" void func_00044DA8(s32 a0, s32 a1, u32 code) {
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044DA8);
 #endif
 
-extern "C" void func_00044E60(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void func_00044E60(MusicMsgSlot *arg0, s32 arg1, s32 arg2) {
     if (D_00063108 != 0) {
-        func_0002DC5C(arg0 + 0xC);
-        ((MusicMsgSlot *)arg0)->unk1C = (void *)arg2;
-        ((MusicMsgSlot *)arg0)->unk20 = (void *)arg1;
-        func_0002DA7C(arg0 + 4, D_00061C90);
-        func_0002DC98(arg0 + 0xC);
+        func_0002DC5C((volatile s32 *)((u8 *)arg0 + 0xC));
+        arg0->unk1C = (void *)arg2;
+        arg0->unk20 = (void *)arg1;
+        func_0002DA7C((u8 *)arg0 + 4, D_00061C90);
+        func_0002DC98((s32)((u8 *)arg0 + 0xC));
     }
 }
 

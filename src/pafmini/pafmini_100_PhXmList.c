@@ -1242,10 +1242,10 @@ s32 paf::PhXmList::SetXmStyleVec4(u32 arg1, const vec4 &arg2) {
         ret = a->v38(0x49, arg2);
     } else if (lo == 0x4A) {
         unk360 = arg2;
-        ret = ((ItemW_86110 *)this)->v74((s32)0xFFFF0037, arg2);
+        ret = vfunc74((s32)0xFFFF0037, arg2);
     } else if (lo == 0x4B) {
         unk370 = arg2;
-        ret = ((ItemW_86110 *)this)->v74((s32)0xFFFF0038, arg2);
+        ret = vfunc74((s32)0xFFFF0038, arg2);
     } else if (lo < 0x2F) {
         ret = paf::PhWidget::SetStyle(lo, lo);
     } else if (lo < 0x3D) {

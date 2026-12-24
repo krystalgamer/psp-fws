@@ -4208,8 +4208,8 @@ extern "C" void func_000128B0(s32 x, s32 a1) {
     if (D_00045B04 != NULL && (t = (s32) D_00045B04->unk2C) != 0) {
         if (func_00010F58(t, a1) != 0) {
             if (!(D_00045B04->unk2C->unk04 & 5)) {
-                s32 e = (s32) D_00045B04->dispRect;
-                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
+                paf::PhDispatcher *e = (paf::PhDispatcher *)D_00045B04->dispRect;
+                if (e != 0) e->SetEventIgnore(0, 0.0f, true);
             }
         }
     }

@@ -1937,8 +1937,8 @@ void func_00041A60(MusicFlagObj *arg0) {
     arg0->unk04 = 0;
 }
 
-void func_00041A6C(MusicFlags *arg0) {
-    ((MusicMainObj *)arg0)->unk00 = 0;
+void func_00041A6C(MusicFlagObj *arg0) {
+    arg0->unk00 = 0;
     arg0->unk04 = 0;
 }
 

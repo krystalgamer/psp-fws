@@ -53,8 +53,8 @@ extern "C" s32 func_0001C72C(MusicMainObj *arg0) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-s32 func_0001C7B4(s32 arg0) {
-    return ((MusicMainObj *)arg0)->unk10 & ~8;
+s32 func_0001C7B4(MusicPlayerObj *arg0) {
+    return arg0->unk10 & ~8;
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF08);
