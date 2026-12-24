@@ -302,7 +302,17 @@ struct m_ext {
     struct mbuf *ext_prevref;   /* 0x48 */
 };
 
-/* NetBSD 1.5 mbuf as in pspnet (partial) */
+/* NetBSD 1.5 mbuf.h as in pspnet */
+struct pkthdr {
+    struct ifnet *rcvif;        /* 0x14 */
+    s32 len;                    /* 0x18 */
+    u32 csum_flags;             /* 0x1C */
+    s16 unk20;                  /* 0x20 rf info (adhoc) */
+    s16 unk22;
+    u32 unk24;
+    u32 sendtime[2];            /* 0x28 1.50+: u64 first-send time */
+};
+
 struct mbuf {
     struct mbuf *m_next;        /* 0x00 */
     struct mbuf *m_nextpkt;     /* 0x04 */
@@ -310,24 +320,23 @@ struct mbuf {
     s32 m_len;                  /* 0x0C */
     s16 m_type;                 /* 0x10 */
     s16 m_flags;                /* 0x12 */
-    struct {
-        struct ifnet *rcvif;    /* 0x14 */
-        s32 len;                /* 0x18 */
-        u32 csum_flags;         /* 0x1C */
-        s16 unk20;              /* 0x20 rf info (adhoc) */
-        s16 unk22;
-        u32 unk24;
-        u32 sendtime[2];        /* 0x28 1.50+: u64 first-send time */
-    } m_pkthdr;
     union {
-        struct m_ext MH_ext;    /* 0x30 (M_EXT) */
-        u8 MH_databuf[0x100 - 0x30];
+        struct {
+            struct pkthdr MH_pkthdr;
+            union {
+                struct m_ext MH_ext;    /* 0x30 (M_EXT) */
+                u8 MH_databuf[0x100 - 0x30];
+            } MH_dat;
+        } MH;
+        u8 M_databuf[0x100 - 0x14];
     } M_dat;
 };
+#define MHLEN (sizeof(((struct mbuf *)0)->M_dat.MH.MH_dat))
+#define m_pkthdr M_dat.MH.MH_pkthdr
 #define MT_DATA 1
 #define M_PKTHDR 0x0002
-#define m_ext M_dat.MH_ext
-#define m_dat M_dat.MH_databuf
+#define m_ext M_dat.MH.MH_dat.MH_ext
+#define m_dat M_dat.MH.MH_dat.MH_databuf
 #define M_EXT 0x0001
 #define M_CLUSTER 0x0008
 #define MCLBYTES 0x800

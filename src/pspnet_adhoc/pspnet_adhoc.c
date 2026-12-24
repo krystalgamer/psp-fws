@@ -1117,25 +1117,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpOutput);
 #endif
 
 #if FW_VERSION == 100
-struct mbuf_adhoc_u {
-    struct mbuf *m_next;
-    struct mbuf *m_nextpkt;
-    u8 *m_data;
-    s32 m_len;
-    s16 m_type;
-    s16 m_flags;
-    union {
-        struct {
-            struct ifnet *rcvif;
-            s32 len;
-            u32 csum_flags;
-            s16 unk20;
-            s16 unk22;
-        } pkthdr;
-        char databuf[20];
-    } u;
-};
-
 static __inline u16 ntohs_adhoc(u16 x) {
     return (u16)__builtin_allegrex_wsbh(x);
 }
@@ -1144,7 +1125,6 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
     SceNetAdhocPdpPcb *pcb = (SceNetAdhocPdpPcb *)d->pcb;
     u64 start = 0;
     struct mbuf *m = NULL;
-    struct mbuf_adhoc_u *mu;
     u8 *hdr;
     u16 tmp16;
     s32 dlen;
@@ -1205,9 +1185,8 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
     pcb->rcvq_first = m->m_nextpkt;
     if (pcb->rcvq_first == NULL)
         pcb->rcvq_last = NULL;
-    mu = (struct mbuf_adhoc_u *)m;
     {
-        s32 plen = mu->u.pkthdr.len;
+        s32 plen = m->m_pkthdr.len;
         m->m_nextpkt = NULL;
         pcb->rcvcc -= plen - 0x3C;
     }
@@ -1226,7 +1205,7 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
         if (pcb->rcvq_last == NULL)
             pcb->rcvq_last = m;
         pcb->rcvq_first = m;
-        pcb->rcvcc += mu->u.pkthdr.len - 0x3C;
+        pcb->rcvcc += m->m_pkthdr.len - 0x3C;
         *len = dlen;
         return 0x80400706;
     }
@@ -1234,8 +1213,8 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
     if (dlen > 0)
         sceNetMCopydata(m, 0x3C, dlen, buf);
     if (rfinfo != NULL) {
-        rfinfo->unk0 = mu->u.pkthdr.unk20;
-        rfinfo->unk4 = mu->u.pkthdr.unk22;
+        rfinfo->unk0 = m->m_pkthdr.unk20;
+        rfinfo->unk4 = m->m_pkthdr.unk22;
     }
     sceNetMFreem(m);
     return 0;
@@ -3678,7 +3657,6 @@ s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32
         } else {
             s32 chunk;
             struct mbuf *m;
-            struct mbuf_adhoc_u *mu;
 
             if (rem < free_space) {
                 if ((u32)pcb->mss < (u32)rem)
@@ -3697,13 +3675,12 @@ s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32
                 err = 0x80410001;
                 break;
             }
-            mu = (struct mbuf_adhoc_u *)m;
             m->m_type = MT_DATA;
             m->m_data = m->m_dat;
             m->m_flags = M_PKTHDR;
             m->m_next = NULL;
             m->m_nextpkt = NULL;
-            mu->u.pkthdr.csum_flags = 0;
+            m->m_pkthdr.csum_flags = 0;
 
             if ((u32)chunk > sizeof(m->m_dat)) {
                 MCLGET(m);
@@ -3715,8 +3692,8 @@ s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32
             }
 
             adhocMemcpy(m->m_data, (const u8 *)data + (*len - rem), chunk);
-            mu->u.pkthdr.len = chunk;
-            mu->u.pkthdr.rcvif = NULL;
+            m->m_pkthdr.len = chunk;
+            m->m_pkthdr.rcvif = NULL;
             m->m_nextpkt = NULL;
             m->m_len = chunk;
             if (pcb->snd.last == NULL)
@@ -3725,7 +3702,7 @@ s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32
                 pcb->snd.last->m_nextpkt = m;
             pcb->snd.last = m;
             rem -= chunk;
-            pcb->snd.cc += mu->u.pkthdr.len;
+            pcb->snd.cc += m->m_pkthdr.len;
             ptpOutput(pcb, 0);
             pcb->nsent++;
         }
@@ -4717,7 +4694,70 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpInput);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrameL);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void ptpSendFrame(struct ifnet *ifp, const SceNetEtherAddr *laddr, u16 lport, const SceNetEtherAddr *paddr, u16 pport, u8 type, u32 seq, struct mbuf *data) {
+    u16 shortval;
+    u32 intval;
+    struct mbuf *m;
+    u8 *p;
+    s32 datalen;
+    s32 padlen;
+
+    if (!IF_QFULL(&ifp->if_snd)) {
+        datalen = (data != NULL) ? data->m_pkthdr.len : 0;
+        m = sceNetMallocInternal(0x100);
+        if (m == NULL)
+            return;
+        m->m_type = MT_DATA;
+        m->m_data = m->m_dat;
+        m->m_flags = M_PKTHDR;
+        m->m_next = NULL;
+        m->m_nextpkt = NULL;
+        m->m_pkthdr.csum_flags = 0;
+        padlen = (datalen + 12) % 16;
+        if (padlen > 0)
+            padlen = 16 - padlen;
+        if (datalen + padlen + 60 > MHLEN) {
+            MCLGET(m);
+            if (!(m->m_flags & M_EXT)) {
+                sceNetMFree(m);
+                return;
+            }
+        }
+        /* ether header */
+        p = m->m_data;
+        __builtin_memcpy(p, paddr, 6);
+        __builtin_memcpy(p + 6, laddr, 6);
+        __builtin_memcpy(p + 12, D_0000789C, 2);
+        __builtin_memcpy(p + 14, D_000078A0, 2);
+        /* PTP header: kind, type, length, source port, destination port, sequence */
+        p = m->m_data + 0x30;
+        p[0] = 2;
+        p[1] = type;
+        shortval = ntohs_adhoc(datalen + 12);
+        __builtin_memcpy(p + 2, &shortval, 2);
+        shortval = ntohs_adhoc(lport);
+        __builtin_memcpy(p + 4, &shortval, 2);
+        shortval = ntohs_adhoc(pport);
+        __builtin_memcpy(p + 6, &shortval, 2);
+        intval = __builtin_allegrex_wsbw(seq);
+        __builtin_memcpy(p + 8, &intval, 4);
+        if (datalen > 0) {
+            if (data->m_len < datalen)
+                sceNetMCopydata(data, 0, datalen, m->m_data + 60);
+            else
+                adhocMemcpy(m->m_data + 60, data->m_data, datalen);
+        }
+        if (padlen > 0)
+            adhocMemset(m->m_data + datalen + 60, 0, padlen);
+        m->m_pkthdr.rcvif = NULL;
+        m->m_pkthdr.len = datalen + padlen + 60;
+        m->m_len = m->m_pkthdr.len;
+        ifp->if_obytes += m->m_pkthdr.len;
+        adhocEtherInput(ifp, m);
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrame);
 #endif
 
