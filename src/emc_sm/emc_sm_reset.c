@@ -522,7 +522,40 @@ s32 sceNandDoMarkAsBadBlock(u32 ppn) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/emc_sm_reset", sceNandDumpWearBBMSize);
+static inline SceNandInfo *nandGetInfo(void) {
+    return &g_nandInfo;
+}
+
+s32 sceNandDumpWearBBMSize(void) {
+    SceNandInfo *info;
+    s32 i;
+    s32 count = 0;
+    s32 ret;
+    s32 bad;
+
+    for (i = 0; i < (info = nandGetInfo())->totalBlocks; i++) {
+        ret = sceNandDetectChipMakersBBM(i * info->pagesPerBlock);
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret == 1) {
+            bad = 1;
+        } else {
+            bad = 0;
+        }
+        if (!bad) {
+            ret = sceNandTestBlock(i * g_nandInfo.pagesPerBlock);
+            if (ret < 0) {
+                sceNandDoMarkAsBadBlock(i * g_nandInfo.pagesPerBlock);
+                bad = 1;
+            }
+        }
+        if (bad) {
+            count++;
+        }
+    }
+    return count;
+}
 
 s32 sceNandCountChipMakersBBM(void) {
     s32 i;
