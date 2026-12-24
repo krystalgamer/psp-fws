@@ -331,7 +331,7 @@ s32 func_0001D3F8(void **a, void **b) {
     return y.lo < x.lo;
 }
 
-Str_0000389C PhTitleOf(Class_00024FE0 *o) __asm__("func_0001F6A8");
+Str_0000389C PhTitleOf(Class_00024FE0 *o);
 
 Class_00025040::Class_00025040(Class_00024FE0 *c, s32 x)
     : Class_00024FE0(PhTitleOf(c), x), child(c) {
