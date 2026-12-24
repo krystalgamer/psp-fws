@@ -4,8 +4,7 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_000784E0(s32 p_) {
-    char *p = (char *) p_;
+extern "C" s32 func_000784E0(char *p) {
     void *q = *(void **)(p + 0x1C);
     s32 r = -1;
     if (q) r = ((s32 (*)(void *)) func_0004B508)(q);
@@ -16,9 +15,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_000784E0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00078514(s32 p_, u32 n) {
-    char *p = (char *) p_;
-    void *q = *(void **)(p + 0x1C);
+extern "C" s32 func_00078514(char *p, u32 n) {
+    char *q = *(char **)(p + 0x1C);
     s32 r = -1;
     if (q) r = func_0004B570(q, n);
     return r;
@@ -35,9 +33,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078548);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0007857C(s32 p_, u32 n) {
-    char *p = (char *) p_;
-    void *q = *(void **)(p + 0x1C);
+extern "C" s32 func_0007857C(char *p, u32 n) {
+    char *q = *(char **)(p + 0x1C);
     s32 r = -1;
     if (q) r = func_0004B644(q, n);
     return r;

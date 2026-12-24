@@ -395,7 +395,7 @@ extern "C" s32 func_00049358(void *a, void *b) {
         D_0010FA50 = g;
         if (!g) return -1;
     }
-    func_00050A30(g);
+    func_00050A30((char *)g);
     return 0;
 }
 

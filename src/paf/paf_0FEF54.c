@@ -11,7 +11,7 @@
 #if FW_VERSION == 100
 extern "C" void func_001024B4(void *, void *);
 extern "C" s32 func_00102510(void *, void *);
-extern "C" float func_00100D54(s32);
+extern "C" float func_00100D54(char *);
 #endif
 
 #if FW_VERSION < 282
@@ -610,7 +610,7 @@ s32 func_000FFD00(struct PafMiconPlayer *arg0) {
 
 #if FW_VERSION == 100
 extern "C" float func_000FFD1C(struct PafMiconPlayer *arg0) {
-    return func_00100D54(arg0->unk1C);
+    return func_00100D54((char *)arg0->unk1C);
 }
 #else
 s32 func_000FFD1C(struct PafMiconPlayer *arg0) {
@@ -1172,8 +1172,7 @@ s32 func_00100D40(struct Unk_func_00100D40_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" float func_00100D54(s32 p_) {
-    char *p = (char *)p_;
+extern "C" float func_00100D54(char *p) {
     float r = 0.0f;
     if (p != 0) {
         u32 a = *(u32 *)(p + 0x8C);

@@ -92,8 +92,7 @@ s32 Obj_9674C::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen) {
 struct I_96834 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
 struct O_96834 { char pad[0xDB4]; I_96834 *p; };
 
-extern "C" s32 func_00096834(void *p, char *dst, s32 max) {
-    O_96834 *t = (O_96834 *)p;
+extern "C" s32 func_00096834(O_96834 *t, char *dst, s32 max) {
     I_96834 *i = t->p;
     s32 n = __builtin_allegrex_min(max - 1, i->len);
     sce_paf_private_memcpy(dst, i->buf, n);
@@ -481,8 +480,7 @@ extern const u16 D_001083A4[8] = {
 
 extern "C" s32 func_000972F8(const char *path, s32 mode) {
     if (mode != 1) return -1;
-    AtokVtbl_AE7C0 *v = (AtokVtbl_AE7C0 *)D_000E2220;
-    s32 r = v->open(v, path, D_00108370);
+    s32 r = D_000E2220->open(D_000E2220, path, D_00108370);
     if (r == 0) return -1;
     return r;
 }
@@ -500,8 +498,8 @@ extern "C" s32 func_00097380(s32 fd, s32 offset, s32 whence) {
         case 1: w = 1; break;
         case 2: w = 2; break;
     }
-    if (((AtokVtbl_AE7C0 *)D_000E2220)->seek(D_000E2220, fd, offset, w) != 0) return -1;
-    return ((AtokVtbl_AE7C0 *)D_000E2220)->tell(D_000E2220, fd);
+    if (D_000E2220->seek(D_000E2220, fd, offset, w) != 0) return -1;
+    return D_000E2220->unkEC(D_000E2220, fd);
 }
 
 s32 func_00097418(s32 arg0, s32 arg1, s32 arg2) {

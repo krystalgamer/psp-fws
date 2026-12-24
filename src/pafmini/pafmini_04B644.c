@@ -5,19 +5,18 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern "C" u32 func_0004B644(void *p, u32 n) {
-    char *self = (char *) p;
-    if (*(u32 *) (self + 0x15C) < n) {
-        n = *(u32 *) (self + 0x15C);
-        *(u32 *) (self + 0x158) = 0;
-        func_0004C5FC((PhText_4C5FC *) self);
+extern "C" u32 func_0004B644(char *p, u32 n) {
+    if (*(u32 *) (p + 0x15C) < n) {
+        n = *(u32 *) (p + 0x15C);
+        *(u32 *) (p + 0x158) = 0;
+        func_0004C5FC((PhText_4C5FC *) p);
     }
     if (n != 0) {
-        u32 c = *(u32 *) (self + 0x15C);
-        u32 f = *(u32 *) (self + 0x184);
-        *(u32 *) (self + 0x15C) = c - n;
+        u32 c = *(u32 *) (p + 0x15C);
+        u32 f = *(u32 *) (p + 0x184);
+        *(u32 *) (p + 0x15C) = c - n;
         D_0010FA54 = 0;
-        *(u32 *) (self + 0x184) = f | 0x8020;
+        *(u32 *) (p + 0x184) = f | 0x8020;
     }
     return n;
 }

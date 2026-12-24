@@ -910,13 +910,13 @@ void func_00152ED4(void *, void *);
 void func_00152D54(void *);
 void sceGuDisable(s32);
 void sceGuDepthMask(s32);
-extern u8 D_00138B90[];
 }
 
 struct GmoMat_103210 {
     u8 pad[0x10];
     float r, g, b, a;
 };
+extern "C" GmoMat_103210 D_00138B90[];
 
 struct Widget103210 {
     u8 pad[0x208];
@@ -976,12 +976,11 @@ void Model103210::Draw() {
     if (col.w > 0.01f) {
         void *ov = NULL;
         if (col.x < 0.99f || col.y < 0.99f || col.z < 0.99f || col.w < 0.99f) {
-            GmoMat_103210 *m = (GmoMat_103210 *)D_00138B90;
-            m->r = col.x;
-            m->g = col.y;
-            m->b = col.z;
-            m->a = col.w;
-            ov = m;
+            D_00138B90[0].r = col.x;
+            D_00138B90[0].g = col.y;
+            D_00138B90[0].b = col.z;
+            D_00138B90[0].a = col.w;
+            ov = &D_00138B90[0];
         }
         func_00152ED4(gmo, ov);
         func_00152D54(gmo);

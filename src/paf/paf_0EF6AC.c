@@ -706,8 +706,7 @@ s32 func_000F0DB8(struct Unk_func_000F0DB8_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000F0E3C(s32 a0_, s32 a1, bool a2) {
-    char *a0 = (char *)a0_;
+extern "C" s32 func_000F0E3C(char *a0, s32 a1, bool a2) {
     switch (a1) {
     case 0x30:
         a0[0x330] = a2;

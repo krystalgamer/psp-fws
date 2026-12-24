@@ -4,6 +4,7 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAFMINI_0008A790_OWN
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
@@ -1969,7 +1970,16 @@ Class_000DB140::~Class_000DB140() {
 }
 
 extern "C" u8 *func_000AA6B8(u32 a);
-extern "C" u8 *func_000AA6B8(u32 a) { return D_0010FC74 + ((a >> 4) & 0x3C); }
+struct ScePafMutex_AB14C {
+    s32 id;
+    ScePafMutex_AB14C() { id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL); }
+    ~ScePafMutex_AB14C() { sceKernelDeleteSema(id); }
+};
+struct ScePafMutexArr_AB14C {
+    ScePafMutex_AB14C m[16];
+};
+extern "C" ScePafMutexArr_AB14C D_0010FC74;
+extern "C" u8 *func_000AA6B8(u32 a) { return (u8 *)&D_0010FC74 + ((a >> 4) & 0x3C); }
 
 #if FW_VERSION == 100
 struct Surf_AA6D0 {
@@ -2235,27 +2245,18 @@ s32 func_000AB130(struct PafSurfaceObj *arg0) {
 extern "C" void func_000AB2F4(void *, s32);
 extern "C" M2C_UNK D_000E20E8;
 
-struct ScePafMutex_AB14C {
-    s32 id;
-    ScePafMutex_AB14C() { id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL); }
-    ~ScePafMutex_AB14C() { sceKernelDeleteSema(id); }
-};
-struct ScePafMutexArr_AB14C {
-    ScePafMutex_AB14C m[16];
-};
-
 extern "C" s32 func_000AB14C(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         func_000AB2F4(&D_000E20E8, 0x40);
     }
     if (prio == 0xFFFF && init == 1) {
-        ScePafMutex_AB14C *p = (ScePafMutex_AB14C *)D_0010FC74;
+        ScePafMutex_AB14C *p = D_0010FC74.m;
         for (s32 i = 15; i != -1; i--, p++) {
             p->id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
         }
     }
     if (prio == 0xFFFF && init == 0) {
-        ((ScePafMutexArr_AB14C *)D_0010FC74)->~ScePafMutexArr_AB14C();
+        D_0010FC74.~ScePafMutexArr_AB14C();
     }
     if (prio == 0xFFFF && init == 0) {
         func_000AB364(&D_000E20E8);

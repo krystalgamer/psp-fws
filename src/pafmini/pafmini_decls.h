@@ -531,8 +531,34 @@ namespace paf {
 }
 #endif
 
+#ifdef __cplusplus
+struct PafViewIter {
+    void **p;
+    PafViewIter(void **q) : p(q) {}
+    PafViewIter(const PafViewIter &o) : p(o.p) {}
+    PafViewIter operator++(int) { PafViewIter t(*this); p++; return t; }
+    PafViewIter &operator+=(s32 n) { p += n; return *this; }
+    PafViewIter operator+(s32 n) const { PafViewIter t(*this); return t += n; }
+    bool operator!=(const PafViewIter &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct PafViewVec {
+    void **data;
+    s32 size;
+    PafViewIter begin() { return PafViewIter(data); }
+    PafViewIter end() { return PafViewIter(data + size); }
+    PafViewIter erase(PafViewIter it);
+};
+#endif
+
 struct Unk_D_000E15A8 {
-    u8 pad0[0x98];
+#ifdef __cplusplus
+    PafViewVec vec;
+#else
+    void **data;
+    s32 size;
+#endif
+    u8 pad08[0x90];
     s32 unk98;
 #ifdef __cplusplus
     void ExecCb(void *view, void (*cb)(const char *));
@@ -543,10 +569,11 @@ struct Unk_D_000E15A8 {
 };
 
 struct Unk_D_000E2220 {
-    u8 pad0[0xE0];
+    u8 pad0[0xDC];
+    s32 (*open)(void *, const char *, const char *);
     s32 (*unkE0)(void *, s32);
     M2C_UNK (*unkE4)(void *, s32, s32, s32, M2C_UNK);
-    u8 padE8[0x4];
+    s32 (*seek)(void *, s32, s32, s32);
     s32 (*unkEC)(void *, s32);
 };
 
@@ -4304,6 +4331,7 @@ class PSJSContext;
 class PSJSAPIEntry;
 class PSJSContext {
 public:
+    s32 *impl;
     PSJSContext();
     PSJSContext(PSJSContext const &);
     ~PSJSContext();
@@ -7983,7 +8011,7 @@ s32 func_000682D0(s32);
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1);
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_00068EE0(s32, s32, bool);
+s32 func_00068EE0(char *, s32, bool);
 #else
 s32 func_00068EE0(s32, s32, s32);
 #endif
@@ -8357,15 +8385,16 @@ void func_00078450(struct Unk_func_00078450_0 *arg0, float farg0);
 s32 func_00078498(s32 arg0);
 s32 func_000784B0(s32 arg0);
 s32 func_000784C8(s32 arg0);
-s32 func_000784E0(s32);
 #if FW_VERSION == 100
-s32 func_00078514(s32, u32);
+s32 func_000784E0(char *);
+s32 func_00078514(char *, u32);
 #else
+s32 func_000784E0(s32);
 s32 func_00078514(s32);
 #endif
 s32 func_00078548(s32);
 #if FW_VERSION == 100
-s32 func_0007857C(s32, u32);
+s32 func_0007857C(char *, u32);
 #else
 s32 func_0007857C(s32);
 #endif
@@ -10044,7 +10073,8 @@ void func_0008BF8C(s32, void *);
 #if FW_VERSION != 100
 s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
 #endif
-s32 func_00096834(void *p, char *dst, s32 max);
+struct O_96834;
+s32 func_00096834(struct O_96834 *p, char *dst, s32 max);
 void func_0008D820(void **t);
 void func_0008D878(void **t);
 void func_0004CDAC(void *);
@@ -10413,10 +10443,10 @@ extern char D_000D9C98[];
 extern char D_000D9D38[];
 #endif
 #if (FW_VERSION == 100)
-s32 func_0004B570(void *, u32);
+s32 func_0004B570(char *, u32);
 #endif
 #if (FW_VERSION == 100)
-u32 func_0004B644(void *, u32);
+u32 func_0004B644(char *, u32);
 #endif
 #if (FW_VERSION == 100)
 u32 func_0004B6BC(void *, u32);
@@ -10460,7 +10490,7 @@ int sceKernelStartThread(int, int, void *);
 #if (FW_VERSION == 100)
 void func_0008E13C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#if (FW_VERSION < 282) && (FW_VERSION == 100)
+#if (FW_VERSION < 282) && (FW_VERSION == 100) && !defined(PAFMINI_0008A790_OWN)
 extern u8 D_0010FC74[];
 #endif
 extern u8 D_00136BC1;
@@ -11303,7 +11333,7 @@ extern int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);
 extern void sce_paf_private_snprintf(void);
 #endif
 extern void func_000509A0(void *, void *);
-extern s32 func_00050A30(void *);
+extern s32 func_00050A30(char *);
 #if FW_VERSION == 100
 extern s32 func_0004B5D0(char *self, u32 n);
 #else

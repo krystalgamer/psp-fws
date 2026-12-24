@@ -2178,8 +2178,7 @@ void S_677D0::Erase(void *a1_) {
     f30 = 0;
 }
 
-extern "C" s32 func_00050A30(void *p_) {
-    char *p = (char *) p_;
+extern "C" s32 func_00050A30(char *p) {
     s32 *volatile sem = (s32 *)(p + 0x24);
     ((s32(*)(s32,s32,s32))sceKernelWaitSema)(*(s32 *)(p + 0x24), 1, 0);
     func_000A49CC(p);
@@ -2454,15 +2453,18 @@ PafListIter<int> func_0005106C(PafList<int> *self, PafListIter<int> const &it) {
 
 class Class_000D7E70 : public Class_000DAFE8 {
 public:
+    u8 list08[0xC];
+    u8 list14[0x10];
+    s32 sema24;
+    u8 cond28[8];
     virtual ~Class_000D7E70();
 };
 
 Class_000D7E70::~Class_000D7E70() {
-    char *p = (char *) this;
-    func_000A4750(p + 0x28);
-    sceKernelDeleteSema(*(s32 *)(p + 0x24));
-    func_00051184(p + 0x14);
-    func_00051184(p + 8);
+    func_000A4750(cond28);
+    sceKernelDeleteSema(sema24);
+    func_00051184(list14);
+    func_00051184(list08);
 }
 
 struct N_00051184 { N_00051184 *a; N_00051184 *b; };

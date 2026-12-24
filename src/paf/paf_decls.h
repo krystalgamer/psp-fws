@@ -1953,8 +1953,34 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+struct PafViewIter {
+    void **p;
+    PafViewIter(void **q) : p(q) {}
+    PafViewIter(const PafViewIter &o) : p(o.p) {}
+    PafViewIter operator++(int) { PafViewIter t(*this); p++; return t; }
+    PafViewIter &operator+=(s32 n) { p += n; return *this; }
+    PafViewIter operator+(s32 n) const { PafViewIter t(*this); return t += n; }
+    bool operator!=(const PafViewIter &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct PafViewVec {
+    void **data;
+    s32 size;
+    PafViewIter begin() { return PafViewIter(data); }
+    PafViewIter end() { return PafViewIter(data + size); }
+    PafViewIter erase(PafViewIter it);
+};
+#endif
+
 struct Unk_D_001A4E1C {
-    u8 pad0[0x98];
+#ifdef __cplusplus
+    PafViewVec vec;
+#else
+    void **data;
+    s32 size;
+#endif
+    u8 pad08[0x90];
     s32 unk98;
 #ifdef __cplusplus
     void ExecCb(void *view, void (*cb)(const char *));
@@ -11122,7 +11148,7 @@ s32 func_000F0DD4(void);
 s32 func_000F0DDC(void);
 s32 func_000F0DE4(void);
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_000F0E3C(s32, s32, bool);
+s32 func_000F0E3C(char *, s32, bool);
 #else
 s32 func_000F0E3C(s32, s32, s32);
 #endif
@@ -11518,7 +11544,9 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0);
 s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0);
 s32 func_00100D40(struct Unk_func_00100D40_0 *arg0);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
+#if FW_VERSION != 100
 s32 func_00100D54(s32);
+#endif
 #endif
 #if FW_VERSION == 100
 struct Ctx_100D80;
@@ -11658,7 +11686,9 @@ void func_00103208(u8 *p, int v);
 M2C_UNK func_00103208(s32);
 #endif
 void func_00103404(s32 arg0);
+#if FW_VERSION != 100
 s32 func_001036EC(s32, void *);
+#endif
 s32 func_00103820_v152(void);
 void func_00103828(void);
 void func_00103960(s32 arg0, M2C_UNK arg1);
@@ -12915,7 +12945,11 @@ s32 func_001244B4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 extern M2C_UNK D_001A2D00;
 s32 func_00121F5C(s32 arg0);
 void func_0000ADB8(s32 arg0);
+#if FW_VERSION == 100
+void func_000F339C(char *, s32, s32);
+#else
 void func_000F339C(s32, s32, s32);
+#endif
 void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0010E36C(s32 arg0, s32 arg1);
 void func_0010E3D8(void);
