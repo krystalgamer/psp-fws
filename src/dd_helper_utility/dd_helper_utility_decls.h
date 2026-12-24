@@ -68,6 +68,11 @@ public:
 /* vtable _ZTV14Class_00004AC8 is data (vptr = label - 8 + 8) */
 class Class_00004AC8 {
 public:
+    s32 tmplId;
+    s32 connOrHelper;
+    s32 reqId;
+    u8 pad10[8];
+    s32 semaId;
     virtual ~Class_00004AC8();
 };
 #endif

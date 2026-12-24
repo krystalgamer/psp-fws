@@ -139,6 +139,7 @@ segments:
       - { start: 0x45D6C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x45D70, .rodata, msvideo_plugin]
       - [0x46148, .rodata, msvideo_plugin_001F84]
+      - { start: 0x46314, type: prxpad, order: .rodata }
       - [0x46320, .rodata, msvideo_plugin_00522C]
       - [0x47584, .rodata, msvideo_plugin_00018700]
       - [0x47E8C, .rodata, msvideo_plugin_0001A998]

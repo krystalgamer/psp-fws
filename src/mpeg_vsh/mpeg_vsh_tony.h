@@ -23,8 +23,12 @@ extern const char D_00007C60[];
 #ifndef func_00006688
 #define memcmp func_00006688
 #endif
+#ifndef func_000066C8
 #define memcpy func_000066C8
+#endif
+#ifndef func_00009168
 #define memset func_00009168
+#endif
 #define bcmp func_00006728
 #define bcopy func_00006768
 #define bzero func_0000678C
@@ -36,7 +40,9 @@ extern const char D_00007C60[];
 #define strcasecmp func_000067A4
 #define strcspn func_0000684C
 #define index func_00006854
+#ifndef func_00006D5C
 #define strrchr func_00006A48
+#endif
 #ifndef func_00006A90
 #define strlen func_00006A90
 #endif

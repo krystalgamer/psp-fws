@@ -460,7 +460,7 @@
   "D_0000EE64": "extern OskStrList D_0000EE64[0x15];",
   "D_0000F05C": "extern OskKeyChars *D_0000F05C[6];",
   "D_0000F0A0": "extern s32 D_0000F0A0;",
-  "D_0000F0B0": "extern u8 D_0000F0B0;",
+  "D_0000F0B0": "#if defined(__cplusplus) && FW_VERSION == 100\nclass Elem_0000F0B0 {\npublic:\n    Elem_0000F0B0() {}\n    u8 unk0;\n};\n\nclass Class_0000F0B0 {\npublic:\n    Elem_0000F0B0 e;\n    u32 unk4[0xA1];\n};\nextern Class_0000F0B0 D_0000F0B0;\n#else\nextern u8 D_0000F0B0;\n#endif",
   "D_0000F0C0": "extern vec4 D_0000F0C0[8];",
   "D_0000F0D0": "extern vec4 D_0000F0D0;",
   "D_0000F0E0": "extern vec4 D_0000F0E0;",

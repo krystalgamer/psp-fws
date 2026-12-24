@@ -1391,36 +1391,32 @@ struct VWAlloc4B2C {
     ~VWAlloc4B2C() {}
 };
 
-struct VWStr4B2C : VWStr {
-    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) { buf = (u16 *)&PRX_ZERO_W; len = 0; }
-    VWStr4B2C(const u16 *str, const VWAlloc4B2C &a = VWAlloc4B2C()) {
-        buf = (u16 *)&PRX_ZERO_W; len = 0;
-        Assign(str);
-    }
-    ~VWStr4B2C() {
-        ((Str_000038CC *)this)->~Str_000038CC();
+struct VWStr4B2C {
+    Str_000038CC str;
+    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) : str(Str_000038CC::NoInit()) { str.buf = (u16 *)&PRX_ZERO_W; str.len = 0; }
+    VWStr4B2C(const u16 *s, const VWAlloc4B2C &a = VWAlloc4B2C()) : str(Str_000038CC::NoInit()) {
+        str.buf = (u16 *)&PRX_ZERO_W; str.len = 0;
+        str.Assign(s);
     }
     VWStr4B2C &operator=(const VWStr4B2C &o) {
-        VWStr::operator=(o);
+        str.VWStr::operator=(o.str);
         return *this;
     }
 };
 
-struct VStr4B2C : VStr {
-    VStr4B2C() {}
-    VStr4B2C(const char *str, const VStrAlloc183B8 &a = VStrAlloc183B8()) {
-        buf = &PRX_ZERO; len = 0;
-        Assign(str);
-    }
-    ~VStr4B2C() {
-        ((Str_0000389C *)this)->~Str_0000389C();
+struct VStr4B2C {
+    Str_0000389C str;
+    VStr4B2C() : str(Str_0000389C::NoInit()) {}
+    VStr4B2C(const char *s, const VStrAlloc183B8 &a = VStrAlloc183B8()) : str(Str_0000389C::NoInit()) {
+        str.buf = &PRX_ZERO; str.len = 0;
+        str.Assign(s);
     }
 };
 
 static inline Str_000038CC FormatPct4B2C(float scale) {
     char pctBuf[0x10];
     sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
-    return func_000101C4((const char *const *)&VStr4B2C(pctBuf).buf);
+    return func_000101C4((const char *const *)&VStr4B2C(pctBuf).str.buf);
 }
 
 static inline paf::PhWidget *FindText4B2C(const char *name) {
@@ -1457,13 +1453,13 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
                 } else {
                     full = VWStr4B2C((const u16 *)((s32 (*)(paf::View *, const char *, s32))scePaf_BB3CBD19)((paf::View *)D_00031B30, D_000303AC, -1));
                 }
-                full.Append(D_00030318, sce_paf_private_wcslen((s32)D_00030318));
+                full.str.Append(D_00030318, sce_paf_private_wcslen((s32)D_00030318));
             }
             char pctBuf[0x10];
             sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
-            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)((const char *const *)&VStr4B2C(pctBuf).buf);
-            full.Append(pctW.buf, pctW.len);
-            ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.buf), 0);
+            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)((const char *const *)&VStr4B2C(pctBuf).str.buf);
+            full.str.Append(pctW.str.buf, pctW.str.len);
+            ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.str.buf), 0);
             paf::PhWidget *icon = (paf::PhWidget *)D_00031B30->FindWidget(D_00030324);
             if (icon != 0) {
                 icon->SetTexture(D_00031B30->GetTexture(texName), 0);
@@ -1522,7 +1518,7 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
             FileObj4B2C *fo = (FileObj4B2C *)item->v24();
             ((void (*)(VStr4B2C *, FileObj4B2C *))fo->vt[2])(&path, fo);
             Quad rc = { 0, 0, 0, 0 };
-            func_000118C0((s32)path.buf, thumbSz.w, thumbSz.h, rc, (void *)func_00005350, 0, true);
+            func_000118C0((s32)path.str.buf, thumbSz.w, thumbSz.h, rc, (void *)func_00005350, 0, true);
         }
 
         wFrame->SetSize(vec4(thumbVec.x + 20.0f, thumbVec.y + 20.0f, 0.0f, 1.0f));
@@ -2209,7 +2205,7 @@ void func_0001B35C(struct Unk_D_00031B40 *obj) {
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget((const char *) &D_000301C4));
     if (scene != NULL) {
         if (D_00031C48 != 0) {
-            ((vsh::MessageDialog *) D_00031C48)->HideDelete();
+            D_00031C48->HideDelete();
         }
         Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00030520, -1));
         D_00031C48 = sceVshCommonGui_FE305D6D(scene, &msg, 2, func_0001B350, 0);
@@ -2240,7 +2236,7 @@ void func_0001B4E8(struct Unk_D_00031B40 *obj) {
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget((const char *) &D_000301C4));
     if (scene != NULL) {
         if (D_00031C48 != 0) {
-            ((vsh::MessageDialog *) D_00031C48)->HideDelete();
+            D_00031C48->HideDelete();
         }
         Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00030544, -1));
         D_00031C48 = sceVshCommonGui_FE305D6D(scene, &msg, 2, func_0001B350, 0);
@@ -2260,7 +2256,7 @@ void func_000182F8(struct Unk_D_00031B40 *obj) {
     if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn10)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)obj->unk4;
         func_00004460((PhJobOwner *)temp_s0);
-        func_00020EB8(((PhotoObj *)temp_s0)->unk10, temp_s0);
+        func_00020EB8(temp_s0->unk10, temp_s0);
     }
 }
 
@@ -2281,7 +2277,7 @@ void func_00006EA8(PhotoObj *obj) {
     if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn10)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)obj->unk04;
         func_00004460((PhJobOwner *)temp_s0);
-        func_00020EB8(((PhotoObj *)temp_s0)->unk10, temp_s0);
+        func_00020EB8(temp_s0->unk10, temp_s0);
     }
 }
 
@@ -2314,7 +2310,7 @@ void func_000182F8(struct Unk_D_00031B40 *obj) {
     if (((s32 (*)(struct Unk_func_00004460_0 *))((PhotoVt *)((*(void **)(temp_a0))))->fn0C)(temp_a0) == 0) {
         temp_s0 = (struct Unk_func_00004460_0 *)(void *)obj->unk4;
         func_00004460((PhotoObj *)temp_s0);
-        func_00020EB8(((PhotoObj *)temp_s0)->unk0C, temp_s0);
+        func_00020EB8(temp_s0->unkC, temp_s0);
     }
 }
 #endif
@@ -2355,14 +2351,14 @@ void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
 #if FW_VERSION >= 271
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close((bool) 0);
-    ((PhotoFlags *)arg0)->unk52 = 0;
+    arg0->unk52 = 0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close((bool) 0);
-    ((PhotoFlags *)arg0)->unk2F = 0;
+    arg0->unk2F = 0;
 }
 #endif
 
@@ -2775,7 +2771,7 @@ void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0) {
 #if FW_VERSION == 100
 void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0) {
     arg0->unk18 = 2;
-    ((PhotoObj *)arg0)->unk14 = 0;
+    arg0->unk14 = 0;
     func_0001BDB4(arg0, 0);
 }
 #endif
@@ -2787,18 +2783,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007E50);
 #if FW_VERSION == 100
 // symbol: func_00007EA8
 
-void func_00007EA8(void *v) {
+void func_00007EA8(struct Unk_D_00031B40 *v) {
     if (__builtin_expect(D_00031DE0 != 0, 1)) {
         func_00012108(D_00031DE0, 0);
     }
     func_000072C0(v, 0.3f);
-    if (((PhotoFlags *)v)->unk1D != 0) {
+    if (v->unk1D != 0) {
         ((void (*)(void *))func_0001B74C)(v);
     }
-    if (((PhotoFlags *)v)->unk1E != 0) {
+    if (v->unk1E != 0) {
         ((PhViewer *) v)->CloseZoom();
     }
-    ((s32 (*)(s32, s32, s32))func_0000C2A8)(((PhotoObj *)v)->unk04, 0, 1);
+    ((s32 (*)(s32, s32, s32))func_0000C2A8)(v->unk4, 0, 1);
     paf::View *p = (paf::View *) paf::View::Find((const char *) &D_000301E8);
     if (p != NULL) {
         p->PlaySound(D_00022A0C);
@@ -3032,7 +3028,7 @@ void func_0001D144(void *v) {
             w->SetCallBack(0x10001, func_000202C0, 0);
             w->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0002042C, 0);
         }
-        (u32)((PhotoObj *)w)->unk14 |= 0x20;
+        w->flags |= 0x20;
         w->SetCallBack(0x10006, func_0001F444, 0);
         w->SetCallBack(0x10007, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001FBB0, 0);
     }
@@ -3594,7 +3590,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
     if (D_00031B40 != 0) {
         const char *msg = 0;
         if (D_0002470D != 0) {
-            msg = (((Vec2_1F444 *)&D_00024700)->y > 0.0f) ? D_00030214 : D_00030224;
+            msg = (D_00024700.y > 0.0f) ? D_00030214 : D_00030224;
         }
         func_00004B2C(D_00031B40, msg);
     }
@@ -3610,13 +3606,13 @@ extern "C" void func_0001FBB0(paf::PhWidget *w) {
     char buf[0x20];
     paf::PhWidget *c;
 
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, ((const PhNamedGroup *) D_00031B40)->name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, D_00031B40->unk20);
     sce_paf_private_strcat(buf, D_00022664);
     c = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (c != NULL) {
         c->KillTimerCB(0x1000001);
     }
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, ((const PhNamedGroup *) D_00031B40)->name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, D_00031B40->unk20);
     sce_paf_private_strcat(buf, D_000226AC);
     c = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (c != NULL) {
@@ -3951,7 +3947,7 @@ void func_0000A810(PhotoObj *obj) {
     ((paf::PhWidget *)(void *)obj->unk08)->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), base | 7);
     PhItem *it = (PhItem *)(void *)obj->unk04;
     if (((PhotoObj *)it->data)->unk28 >= 4) {
-        if (D_00031B40 != NULL && D_00031B40->unk1C == 0 && (PhItem *)(void *)((PhotoObj *)D_00031B40)->unk04 == (PhItem *)(void *)obj->unk04) {
+        if (D_00031B40 != NULL && D_00031B40->unk1C == 0 && (PhItem *)(void *)D_00031B40->unk4 == (PhItem *)(void *)obj->unk04) {
             ((paf::PhXmList *)(void *)obj->unk08)->AnimIconPlay(idx, 0.5f);
         }
         func_0001A8A8((PhLoadable *) (PhItem *)(void *)obj->unk04, (void (*)(s32, s32)) func_0000AB90, (s32) obj);
@@ -8076,7 +8072,7 @@ vec4 D_00025500 = vec4(1.0f, 1.0f, 1.0f, 1.0f);
 vec4 D_00025510 = vec4(0.5f, 0.5f, 0.5f, 1.0f);
 s32 D_000246F0;
 s32 D_000246F4;
-s32 D_00031C48;
+vsh::MessageDialog *D_00031C48;
 u8 D_000246FC;
 PhVec2f D_00024700;
 float D_00024708 = sce_paf_private_cosf(0.08726646751f);

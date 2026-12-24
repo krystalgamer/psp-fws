@@ -695,16 +695,16 @@ Class_00004AC8::~Class_00004AC8() {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = ((DhuCtx *)this)->reqId;
+    temp_v1 = reqId;
     if (temp_v1 > 0) {
         sceHttpDeleteRequest(temp_v1);
     }
-    temp_v0 = ((DhuCtx *)this)->connOrHelper;
+    temp_v0 = connOrHelper;
     if (temp_v0 > 0) {
         sceHttpDeleteConnection(temp_v0);
     }
-    sceHttpDeleteTemplate(((DhuCtx *)this)->tmplId);
-    sceKernelDeleteSema(((DhuCtx *)this)->semaId);
+    sceHttpDeleteTemplate(tmplId);
+    sceKernelDeleteSema(semaId);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000034A4);

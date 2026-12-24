@@ -975,16 +975,14 @@ s32 PSJSBuiltins::Widget_Fn7(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 k = *(s32 *) (o + 0x1C);
         Lk18E88 lock(t0);
         void **r = (void **) func_0003F340(k);
-        void *p = *r;
+        paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
-            float v[4];
-            v[0] = c;
-            v[1] = a;
-            v[2] = d;
-            v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p; /* stand-in */
-            register void *fp __asm__("$2") = vt[0xC4 / 4]; /* stand-in */
-            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000001, 0, b, 0.0f, v);
+            vec4 v;
+            v.x = c;
+            v.y = a;
+            v.z = d;
+            v.w = 1.0f;
+            p->SetAnim(0x1000001, b, 0.0f, 0, v);
         }
     }
     *ret = *self;
@@ -1020,16 +1018,14 @@ s32 PSJSBuiltins::Widget_Fn8(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 k = *(s32 *) (o + 0x1C);
         Lk18FDC lock(t0);
         void **r = (void **) func_0003F340(k);
-        void *p = *r;
+        paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
-            float v[4];
-            v[0] = c;
-            v[1] = a;
-            v[2] = d;
-            v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p; /* stand-in */
-            register void *fp __asm__("$2") = vt[0xC4 / 4]; /* stand-in */
-            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000005, 0, b, 0.0f, v);
+            vec4 v;
+            v.x = c;
+            v.y = a;
+            v.z = d;
+            v.w = 1.0f;
+            p->SetAnim(0x1000005, b, 0.0f, 0, v);
         }
     }
     *ret = *self;
@@ -1100,16 +1096,14 @@ s32 PSJSBuiltins::Widget_Fn9(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 k = *(s32 *) (o + 0x1C);
         Lk192A0 lock(t0);
         void **r = (void **) func_0003F340(k);
-        void *p = *r;
+        paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
-            float v[4];
-            v[0] = c;
-            v[1] = a;
-            v[2] = d;
-            v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p; /* stand-in */
-            register void *fp __asm__("$2") = vt[0xC4 / 4]; /* stand-in */
-            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000006, 0, b, 0.0f, v);
+            vec4 v;
+            v.x = c;
+            v.y = a;
+            v.z = d;
+            v.w = 1.0f;
+            p->SetAnim(0x1000006, b, 0.0f, 0, v);
         }
     }
     *ret = *self;

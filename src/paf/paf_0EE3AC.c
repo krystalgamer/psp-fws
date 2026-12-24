@@ -8,22 +8,11 @@
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void hWD2_000EE370(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-void func_000EE370(struct Unk_func_000EE370_0 *arg0) {
-    arg0->unk0 = (M2C_UNK *) D_0019AE48;
-    hWD2_000EE370((char *) arg0);
+Class_0019AE48::~Class_0019AE48() {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
-#endif
 
-#if FW_VERSION == 100
-void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0) {
-    arg0->unk0 = (M2C_UNK *) D_0019AE48;
-    hWD2_000EE370((char *) arg0);
-    ::operator delete((void *) arg0);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
 #endif
 #endif
@@ -710,14 +699,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000E88B0);
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_0009331C);
 #endif
 
-#if FW_VERSION == 100
-extern "C" void hWD2_000933C8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_000933C8(char *p);
-void func_000933C8(char *p) {
-    *(void **)p = D_0019B058;
-    hWD2_000933C8(p);
-}
-#else
+#if FW_VERSION > 100 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000933C8);
 #endif
 #endif

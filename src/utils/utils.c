@@ -1,5 +1,6 @@
-/* cflags[152]: -O2 -frename-registers */
-/* cflags[150]: -O2 -frename-registers */
+/* cflags[152]: -O2 -frename-registers -fno-builtin */
+/* cflags[150]: -O2 -frename-registers -fno-builtin */
+/* cflags: -O2 -fno-builtin */
 #include "common.h"
 #include "k1.h"
 #include "utils_decls.h"
@@ -742,18 +743,18 @@ s32 sceKernelUtilsMd5BlockUpdate(SceKernelUtilsMd5Context *ctx, u8 *data, u32 si
         n = ctx->usRemains;
         if (n != 0) {
             len = 64 - n;
-            u_memcpy(ctx->buf + n, data, len);
+            memcpy(ctx->buf + n, data, len);
             data += len;
             ctx->usRemains = 0;
         } else {
-            u_memcpy(ctx->buf, data, 64);
+            memcpy(ctx->buf, data, 64);
             data += 64;
         }
         func_00001830(ctx, ctx->buf);
         total -= 64;
     }
     if (total != 0)
-        u_memcpy(ctx->buf + ctx->usRemains, data, total - ctx->usRemains);
+        memcpy(ctx->buf + ctx->usRemains, data, total - ctx->usRemains);
     ctx->usRemains = total;
     setK1(k1);
     return 0;
@@ -773,21 +774,21 @@ s32 sceKernelUtilsMd5BlockResult(SceKernelUtilsMd5Context *ctx, u8 *digest)
     }
     if (ctx->usComputed == 0) {
         n = ctx->usRemains;
-        u_memset(buf, 0, 64);
-        u_memcpy(buf, ctx->buf, n);
+        memset(buf, 0, 64);
+        memcpy(buf, ctx->buf, n);
         buf[n] = 0x80;
         if (n >= 0x38) {
             func_00001830(ctx, buf);
-            u_memset(buf, 0, 64);
+            memset(buf, 0, 64);
         }
         bits = ctx->ullTotalLen << 3;
         for (i = 0; i < 8; i++)
             buf[0x38 + i] = bits >> (i * 8);
         func_00001830(ctx, buf);
         ctx->usComputed = 1;
-        u_memset(ctx->buf, 0, 64);
+        memset(ctx->buf, 0, 64);
     }
-    u_memcpy(digest, ctx->h, 16);
+    memcpy(digest, ctx->h, 16);
     setK1(k1);
     return 0;
 }
@@ -890,12 +891,12 @@ s32 sceKernelUtilsSha1BlockUpdate(SceKernelUtilsSha1Context *ctx, u8 *data, u32 
         n = ctx->usRemains;
         if (n != 0) {
             len = 64 - n;
-            u_memcpy(w, ctx->buf, n);
-            u_memcpy((u8 *)w + ctx->usRemains, data, len);
+            memcpy(w, ctx->buf, n);
+            memcpy((u8 *)w + ctx->usRemains, data, len);
             data += len;
             ctx->usRemains = 0;
         } else {
-            u_memcpy(w, data, 64);
+            memcpy(w, data, 64);
             data += 64;
         }
         for (i = 0; i < 16; i++) {
@@ -907,7 +908,7 @@ s32 sceKernelUtilsSha1BlockUpdate(SceKernelUtilsSha1Context *ctx, u8 *data, u32 
         total -= 64;
     }
     if (total != 0)
-        u_memcpy(ctx->buf + ctx->usRemains, data, total - ctx->usRemains);
+        memcpy(ctx->buf + ctx->usRemains, data, total - ctx->usRemains);
     ctx->usRemains = total;
     setK1(k1);
     return 0;
@@ -929,8 +930,8 @@ s32 sceKernelUtilsSha1BlockResult(SceKernelUtilsSha1Context *ctx, u8 *digest)
     }
     if (ctx->usComputed == 0) {
         n = ctx->usRemains;
-        u_memset(buf, 0, 64);
-        u_memcpy(buf, ctx->buf, n);
+        memset(buf, 0, 64);
+        memcpy(buf, ctx->buf, n);
         buf[n] = 0x80;
         if (n >= 0x38) {
             for (j = 0; j < 16; j++) {
@@ -939,7 +940,7 @@ s32 sceKernelUtilsSha1BlockResult(SceKernelUtilsSha1Context *ctx, u8 *digest)
                 ((u32 *)buf)[j] = v;
             }
             func_00001990((u32 *)buf, ctx);
-            u_memset(buf, 0, 64);
+            memset(buf, 0, 64);
         }
         bits = ctx->ullTotalLen << 3;
         for (i = 0; i < 8; i++)
@@ -956,9 +957,9 @@ s32 sceKernelUtilsSha1BlockResult(SceKernelUtilsSha1Context *ctx, u8 *digest)
             ctx->h[j] = v;
         }
         ctx->usComputed = 1;
-        u_memset(ctx->buf, 0, 64);
+        memset(ctx->buf, 0, 64);
     }
-    u_memcpy(digest, ctx->h, 20);
+    memcpy(digest, ctx->h, 20);
     setK1(k1);
     return 0;
 }
@@ -1262,7 +1263,7 @@ s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     ret = sceKernelDeflateDecompress(dst, dstSize, data, &next);
     if (ret < 0)
         return ret;
-    u_memcpy(trailer, next, 8);
+    memcpy(trailer, next, 8);
     if (ret != trailer[1])
         return 0x80000108;
     if (outCrc != NULL)
@@ -1317,7 +1318,7 @@ s32 sceKernelGzipGetInfo(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc,
         *data = NULL;
     if (src == NULL)
         return 0x80000103;
-    u_memcpy(&hdr, src, 12);
+    memcpy(&hdr, src, 12);
     if (hdr.magic != 0x8B1F)
         return 0x80000108;
     if (hdr.flags & 4) {

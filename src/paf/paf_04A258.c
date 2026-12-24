@@ -874,7 +874,7 @@ struct Dec_3A690 {
     virtual void v10();
     virtual s32 v14(Pt_3A690 *, void *, s32, s32, s32, s32, s32);
 
-    s32 Fn_0003A690(void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s32 a6);
+    s32 Fn_0003A690(void *a1, Grid_3A690 *g2, Grid_3A690 *g3, s32 a4, s32 a5, Grid_3A690 *g6);
 };
 
 extern "C" {
@@ -885,15 +885,13 @@ s32 func_0004990C(void *, Pt_3A690 *);
 void func_0004953C(s32, void *);
 }
 
-s32 Dec_3A690::Fn_0003A690(void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s32 a6) {
-    Grid_3A690 *g3 = (Grid_3A690 *)a3;
-    Grid_3A690 *g6 = (Grid_3A690 *)a6;
+s32 Dec_3A690::Fn_0003A690(void *a1, Grid_3A690 *g2, Grid_3A690 *g3, s32 a4, s32 a5, Grid_3A690 *g6) {
     func_000388C4(a5, a4);
     if (func_00049978(a5) == 0) {
         return 0;
     }
     if (g6->ext.w * g6->ext.h != 0) {
-        func_0004953C(a6, a3);
+        func_0004953C((s32)g6, g3);
     }
     s32 ok = 1;
     Pt_3A690 pt;
@@ -917,7 +915,7 @@ s32 Dec_3A690::Fn_0003A690(void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s
             s32 p0 = func_0004990C(g2, &pt);
             s32 p1 = func_0004990C(g3, pPt);
             s32 p2 = func_0004990C((void *)a5, &pt);
-            if (this->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
+            if (this->v14(&pt, a1, p0, p1, a4, p2, (s32)g6) == 0) {
                 ok = 0;
                 break;
             }
@@ -925,7 +923,7 @@ s32 Dec_3A690::Fn_0003A690(void *a1, Grid_3A690 *g2, void *a3, s32 a4, s32 a5, s
     }
     if (ok == 0) {
         func_00049AA4(a5);
-        func_00049AA4(a6);
+        func_00049AA4((s32)g6);
     }
     return ok;
 }

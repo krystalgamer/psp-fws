@@ -1293,6 +1293,9 @@ namespace paf {
 class psjsname_impl {
 public:
     s32 refCount;
+    s32 len;
+    void *str;
+    s32 table;
     void DecRef();
 };
 class psjsstring;
@@ -8963,7 +8966,7 @@ void func_00027B10(s32, s32);
 void func_00027C28(s32, s32);
 void func_00027C3C(s32 arg0);
 void func_00027CB8(s32 arg0);
-void func_00027D40(s32, s32);
+void func_00027D40(struct V_00027D40 *, s32);
 #if FW_VERSION == 100
 s32 func_00027D60(s32);
 #endif
@@ -8996,7 +8999,7 @@ void func_0002A318(s32 arg0, s32 arg1);
 void func_0002A4E4(s32 arg0, s32 *arg1, s32 arg2);
 PSJSValue *func_0002C3B0(void *, psjsname const *);
 s32 *func_0002C514(s32 *arg0, s32 arg1, s32 arg2);
-void func_0002CA24(void *);
+void func_0002CA24(psjsname_impl *);
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
 void func_0002CB8C(s32 arg0, s32 arg1, s32 arg2);
 void func_0002CBE0(s32 arg0, s32 arg1, s32 arg2);
@@ -9183,7 +9186,7 @@ s32 func_00041424(struct Unk_func_00041424_0 *arg0);
 s32 func_00041960(s32 arg0);
 s32 func_00042054(s32 arg0);
 s32 func_00042208(s32 arg0);
-s32 func_00042800(s32, s32, s32);
+s32 func_00042800(struct Loader_42800 *, s32, s32);
 int func_00042C70(void *, void *);
 #if FW_VERSION == 100
 s32 func_00042E48(void *, void *);
