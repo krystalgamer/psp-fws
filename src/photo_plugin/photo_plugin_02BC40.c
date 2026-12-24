@@ -2753,3 +2753,63 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E88);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E8C);
 #endif
+
+#if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_0001CDD4(PhotoVer150M12 *arg0) {
+    return arg0->unk40;
+}
+
+// symbol: func_00007000
+
+PhNodeList *PhNodeList::At(u32 i) {
+    if (i < Count()) {
+        return (PhNodeList *) items.At(i);
+    }
+    return 0;
+}
+
+struct V1CE30 {
+    virtual ~V1CE30();
+};
+struct Iter1CE30 {
+    V1CE30 **p;
+    Iter1CE30() : p(0) {}
+    Iter1CE30(V1CE30 **x) : p(x) {}
+    ~Iter1CE30() {}
+    Iter1CE30 &operator++() { p++; return *this; }
+    Iter1CE30 operator+(s32 n) const { Iter1CE30 a(*this); a.p += n; return Iter1CE30(a.p); }
+    bool operator!=(const Iter1CE30 &o) const { return p != o.p; }
+    V1CE30 *operator*() const { return *p; }
+};
+typedef Iter1CE30 (*Erase1CE30Fn)(void *, Iter1CE30, Iter1CE30);
+struct Vec1CE30 {
+    V1CE30 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    Iter1CE30 begin() { return Iter1CE30(data); }
+    Iter1CE30 end() { return Iter1CE30(data + count); }
+    Iter1CE30 erase(Iter1CE30 pos) {
+        return ((Erase1CE30Fn)func_0001E3B8)(this, pos, pos + 1);
+    }
+};
+struct Obj1CE30 {
+    u8 pad0[0x3C];
+    Vec1CE30 vec;
+    void EraseItem(V1CE30 *item);
+};
+
+void Obj1CE30::EraseItem(V1CE30 *item) {
+    Obj1CE30 *self = this;
+    for (Iter1CE30 it = self->vec.begin(); it != self->vec.end(); ++it) {
+        if (*it == item) {
+            self->vec.erase(it);
+            delete item;
+            func_00017DC4((s32)self);
+            break;
+        }
+    }
+}
+#endif
+#endif
