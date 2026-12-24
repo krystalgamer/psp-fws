@@ -5106,19 +5106,14 @@ extern "C" s32 func_0000BF30(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3"); /* stand-in */
-    s32 t;
     func_0000C3E8(sp0, arg0, (s32)key);
     sp10[0] = 0;
-    t = sp0[0];
-    r = t + 0x10;
-    if (t == 0) {
+    if (sp0[0] == 0) {
         sp20[0] = key[0];
         ((void (*)(s32 *, s32, s32 *))func_0000C8B8)(sp30, arg0, sp20);
-        t = sp30[0];
-        r = t + 0x10;
+        return sp30[0] + 0x10;
     }
-    return r;
+    return sp0[0] + 0x10;
 }
 #endif
 
@@ -5282,23 +5277,18 @@ extern "C" s32 func_0000C2DC(s32 a0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3"); /* stand-in */
-    s32 t;
     func_0000C374(sp0, a0, (s32) key);
     sp10[0] = 0;
-    t = sp0[0];
-    r = t + 0x10;
-    if (t == 0) {
+    if (sp0[0] == 0) {
         sp20[0] = key[0];
         sp20[1] = 0;
         ((void (*)(s32 *, s32, s32 *))func_0000C9D4)(sp30, a0, sp20);
-        s32 q;
         s32 u = sp20[1];
-        q = sp30[0] + 0x10;
+        s32 q = sp30[0] + 0x10;
         if (u != 0) ((PSJSValueImpl *)((void *) u))->DecRef();
-        r = q;
+        return q;
     }
-    return r;
+    return sp0[0] + 0x10;
 }
 #endif
 
@@ -5423,19 +5413,14 @@ extern "C" void **func_0000CA4C(void *a0, int *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3"); /* stand-in */
-    s32 t;
     func_0000CC0C(sp0, arg0, (s32)key);
     sp10[0] = 0;
-    t = sp0[0];
-    r = t + 0x10;
-    if (t == 0) {
+    if (sp0[0] == 0) {
         sp20[0] = key[0];
         ((void (*)(s32 *, s32, s32 *))func_0000CC44)(sp30, arg0, sp20);
-        t = sp30[0];
-        r = t + 0x10;
+        return (void **)(sp30[0] + 0x10);
     }
-    return (void **)r;
+    return (void **)(sp0[0] + 0x10);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CA4C);
