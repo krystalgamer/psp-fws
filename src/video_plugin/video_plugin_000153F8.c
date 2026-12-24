@@ -373,9 +373,8 @@ extern "C" void func_00015E88(struct T15 *t, s32 b, M2C_UNK c, M2C_UNK d) {
 #if FW_VERSION == 100
 struct Wgt15F14 : public paf::PhWidget {
     void SetVis(bool v) {
-        u8 *p = (u8 *) this;
-        p[0x1FE] = v;
-        p[0x1FF] = v;
+        unk1FE = v;
+        unk1FF = v;
         UpdateCameras();
     }
 };
@@ -832,12 +831,9 @@ extern s32 D_00045B74;
 #if FW_VERSION == 100
 struct Alloc_16A98 {};
 struct Arr_16A98 {
-    s32 a, b, c, d;
+    Arr_00017468 arr;
     Arr_16A98(const Alloc_16A98 &al = Alloc_16A98()) {
         ((void (*)(void *, const void *))func_000174A8)(this, &al);
-    }
-    ~Arr_16A98() {
-        ((Arr_00017468 *) this)->~Arr_00017468();
     }
 };
 

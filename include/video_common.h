@@ -163,7 +163,9 @@ typedef struct VideoStateObj {
     s32 unkE8;
     u8 padEC[0x10];
     s32 unkFC;
-    u8 pad100[0x78];
+    u8 pad100[0x28];
+    s32 streamLang[16];
+    u8 pad168[0x10];
     s32 unk178;
     u8 pad17C[0x58];
     s32 unk1D4;

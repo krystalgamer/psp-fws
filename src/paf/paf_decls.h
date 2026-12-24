@@ -1935,7 +1935,8 @@ struct Unk_D_001A4E1C {
 };
 
 struct Unk_D_001A7EE0 {
-    u8 pad0[0xE0];
+    u8 pad0[0xDC];
+    s32 (*unkDC)(void *, const char *, const char *);
     s32 (*unkE0)(void *, s32);
     M2C_UNK (*unkE4)(void *, s32, s32, s32, M2C_UNK);
     u8 padE8[0x4];
@@ -12744,7 +12745,9 @@ float sce_paf_private_cosf(float);
 float sce_paf_private_tanf(float);
 #endif
 float sce_paf_private_fabsf(float fparg0);
+#ifndef PAF_STDIO_IMPL
 M2C_UNK sce_paf_private_fclose(s32);
+#endif
 s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0);
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);
 s32 sce_paf_private_fflush(void);
@@ -12756,13 +12759,16 @@ void *sce_paf_private_fopen(const char *, const char *);
 #else
 M2C_UNK sce_paf_private_fopen(s32);
 #endif
+#ifndef PAF_STDIO_IMPL
 #if FW_VERSION == 100
 s32 sce_paf_private_fread(void *, s32, s32, void *);
 #else
 s32 sce_paf_private_fread(s32, s32, s32, s32);
 #endif
+#endif
 void sce_paf_private_free(void *);
 void sce_paf_private_free2(void *);
+#ifndef PAF_STDIO_IMPL
 M2C_UNK sce_paf_private_fseek(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_ftell(s32);
 #ifdef __cplusplus
@@ -12770,6 +12776,7 @@ s32 sce_paf_private_ftell(s32);
 s32 sce_paf_private_fwrite(void *, s32, s32, void *);
 #else
 M2C_UNK sce_paf_private_fwrite(...);
+#endif
 #endif
 #endif
 M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);

@@ -434,13 +434,13 @@ void func_000C99E0(struct Unk_func_000C99E0_0 *arg0) {
     ((struct PafWidgetVt94 *) *temp_a0)->v94(temp_a0, 0x12, &arg0->pad0[0x60]);
 }
 
-extern "C" float func_000C9A10(char *p);
+extern "C" float func_000C9A10(void *p);
 
-extern "C" float func_000C9A10(char *p) {
+extern "C" float func_000C9A10(void *p) {
     float v[8];
     float f = 0.0f;
-    if (*(s32 *)(p + 0x98)) {
-        f = *(float *)(*(char **)(p + 0xEC) + 0x54);
+    if (*(s32 *)((char *)p + 0x98)) {
+        f = *(float *)(*(char **)((char *)p + 0xEC) + 0x54);
         v[1] = f;
     }
     return f;
@@ -472,7 +472,7 @@ void Obj_C9A34::SetSize(float bw, float bh) {
     if (bh > 0.0f) this->unk24 += c->unk3C;
     this->unk24 += this->unkE8;
     if (this->unk98 != 0) {
-        this->unk24 += func_000C9A10((char *) this);
+        this->unk24 += func_000C9A10(this);
         this->unk24 += c->unk5C;
     }
 }

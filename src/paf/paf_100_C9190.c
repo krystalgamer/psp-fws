@@ -509,8 +509,8 @@ extern const u16 D_00131A7C[8] = {
 
 extern "C" s32 func_0012597C(const char *path, s32 mode) {
     if (mode != 1) return -1;
-    AtokVtbl_C9190 *v = (AtokVtbl_C9190 *)D_001A7EE0;
-    s32 r = v->open(v, path, D_00131A48);
+    Unk_D_001A7EE0 *v = D_001A7EE0;
+    s32 r = v->unkDC(v, path, D_00131A48);
     if (r == 0) return -1;
     return r;
 }

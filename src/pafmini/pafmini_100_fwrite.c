@@ -1,18 +1,12 @@
 /* cflags: -O2 -fno-if-conversion */
 /* compiler[100]: 1.3.1 */
 /* lang: c++ */
+#define PAF_STDIO_IMPL
 #include "common.h"
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-struct PafFile_write {
-    s32 flags;
-    s32 fd;
-    s32 err;
-};
-
-extern "C" s32 sce_paf_private_fwrite(void *buf, s32 size, s32 n, void *fh) {
-    PafFile_write *f = (PafFile_write *)fh;
+extern "C" s32 sce_paf_private_fwrite(void *buf, s32 size, s32 n, ScePafFile *f) {
     int ret = 0;
     if (f) {
         int fl = f->flags;

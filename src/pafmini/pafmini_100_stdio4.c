@@ -1,17 +1,12 @@
 /* cflags: -O2 -fno-if-conversion -fno-if-conversion2 -fno-reorder-blocks */
 /* compiler[100]: 1.3.1 */
 /* lang: c++ */
+#define PAF_STDIO_IMPL
 #include "common.h"
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-struct PafFile_close {
-    s32 flags;
-    s32 fd;
-};
-
-extern "C" s32 sce_paf_private_fclose(s32 fh) {
-    PafFile_close *f = (PafFile_close *)fh;
+extern "C" s32 sce_paf_private_fclose(ScePafFile *f) {
     int ret = -1;
     if (f && f->flags) {
         ret = 0;

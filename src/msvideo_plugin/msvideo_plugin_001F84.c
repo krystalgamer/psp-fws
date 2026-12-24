@@ -165,17 +165,16 @@ extern "C" {
     extern s32 D_00065E08;
     extern s32 D_000496D0;
 }
-struct S_E08 { u8 pad[0x20]; s32 f20; };
-struct S_6A4 { u8 pad[0x50]; s32 f50; void *f54; };
-struct S_DE0 { u8 pad[0x10]; s32 f10; s32 f14; };
+struct S_E08 { u8 pad[0x20]; MsvPageCtl *f20; };
+struct S_DE0 { u8 pad[0x10]; MsvPageCtl *f10; MsvPageCtl *f14; };
 
 extern "C" void func_0000230C(s32 arg0) {
     D_00065DE0 = func_000028A8(arg0);
     func_0000E828(4);
-    D_000496A4 = (s32) func_00009C54(arg0, D_00065DE0);
-    D_00065DE4 = func_0000F42C(arg0, D_00065DE0);
+    D_000496A4 = (MsvPageCtl *) func_00009C54(arg0, D_00065DE0);
+    D_00065DE4 = (MsvPageCtl *) func_0000F42C(arg0, D_00065DE0);
     D_00065DEC = (MsvPageCtl *) func_000080A4(arg0);
-    D_00065DF0 = func_0001C08C(arg0, D_00065DE0);
+    D_00065DF0 = (MsvPageCtl *) func_0001C08C(arg0, D_00065DE0);
     D_00065DF4 = (MsvPageCtl *) func_00008744(arg0, D_00065DE0);
     D_00065DFC = (MsvPageCtl *) func_00014608(arg0, D_00065DE0);
     D_00065DF8 = (MsvPageCtl *) func_00019014(arg0);
@@ -188,11 +187,11 @@ extern "C" void func_0000230C(s32 arg0) {
         ((S_E08 *) D_00065E08)->f20 = D_000496A4;
     }
     if (D_000496A4 != 0) {
-        ((S_6A4 *) D_000496A4)->f50 = D_00065DE4;
-        ((S_6A4 *) D_000496A4)->f54 = (void *) D_00065DF0;
+        D_000496A4->f50 = D_00065DE4;
+        D_000496A4->f54 = D_00065DF0;
     }
     if (D_00065DEC != 0) {
-        D_00065DEC->f24 = D_00065DF0;
+        D_00065DEC->f24 = (s32) D_00065DF0;
     }
     if (D_00065DE0 != 0) {
         ((S_DE0 *) D_00065DE0)->f10 = D_00065DE4;
@@ -206,40 +205,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 #endif
 
 #if FW_VERSION == 100
-struct VDel24A8 {
-    virtual ~VDel24A8();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual s32 v24();
-    virtual void v28();
-    u8 pad04[0xC];
-    bool f10;
-    u8 pad11[3];
-    s32 f14;
-    u8 f18;
-};
 extern "C" {
     void func_000021FC(void);
     void func_0000E914(void);
     s32 func_0000EF10(void *);
-    VDel24A8 *func_0000EFE4(void *);
+    MsvPageCtl *func_0000EFE4(void *);
     extern s32 D_00065DDC;
 }
-#define DEL_24A8(g) do { if (__builtin_expect((g) != 0, 0)) { delete (VDel24A8 *)(g); (g) = 0; } } while (0)
+#define DEL_24A8(g) do { if (__builtin_expect((g) != 0, 0)) { delete (MsvPageCtl *)(g); (g) = 0; } } while (0)
 
 extern "C" void func_000024A8(void) {
     func_000021FC();
-    VDel24A8 *p = (VDel24A8 *) D_000496A4;
+    MsvPageCtl *p = D_000496A4;
     if (p != NULL) {
         if (__builtin_expect(p->f10 != false, 0)) {
             if (p->v24() != 0) {
-                p->v0C();
-                VDel24A8 *next = NULL;
+                p->vC();
+                MsvPageCtl *next = NULL;
                 if (p->f18 != 0 && func_0000EF10(p) == 0) {
                     next = func_0000EFE4(p);
                 }
@@ -252,7 +234,7 @@ extern "C" void func_000024A8(void) {
             }
         }
         if (__builtin_expect(D_000496A4 != 0, 0)) {
-            delete (VDel24A8 *) D_000496A4;
+            delete D_000496A4;
         }
         D_000496A4 = 0;
     }
@@ -264,7 +246,7 @@ extern "C" void func_000024A8(void) {
     DEL_24A8(D_00065DF8);
     DEL_24A8(D_00065E00);
     if (__builtin_expect(D_00065E04 != NULL, 0)) {
-        delete (VDel24A8 *) D_00065E04;
+        delete D_00065E04;
         D_00065E04 = NULL;
     }
     DEL_24A8(D_00065E08);
@@ -806,15 +788,15 @@ struct Obj464C {
     void Method_3798();
 };
 
-void Obj464C::Method_3798() {
-    this->w450 = -1;
-    if (this->p8 != 0) {
-        if (this->p8->vC(1, 0, 0, 0, this->param454) == 0) {
-            if (this->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(this->p14), 0);
+void MsvPlayerCtrl::Method_3798() {
+    this->unk450 = -1;
+    if (this->iface08 != 0) {
+        if (((Iface464C *) this->iface08)->vC(1, 0, 0, 0, *(Param464C *) this->pad454) == 0) {
+            if (this->unk14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)(this->unk14), 0);
             }
-            this->state40 = 0xB;
-            func_00004858((MsvPlayerCtrl *) this);
+            this->unk40 = 0xB;
+            func_00004858(this);
         }
     }
 }
@@ -864,19 +846,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000038A4);
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_00003948(struct Obj464C *obj) {
+extern "C" void func_00003948(MsvPlayerCtrl *obj) {
     s32 pos;
-    if (func_000030BC((MsvPlayerCtrl *) obj, &pos) == 0) {
+    if (func_000030BC(obj, &pos) == 0) {
         obj->Method_3798();
         return;
     }
-    if (obj->p8 != 0) {
-        if (obj->p8->vC(1, pos, 0, 0, obj->param454) == 0) {
-            if (obj->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 0);
+    if (obj->iface08 != 0) {
+        if (((Iface464C *) obj->iface08)->vC(1, pos, 0, 0, *(Param464C *) obj->pad454) == 0) {
+            if (obj->unk14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)(obj->unk14), 0);
             }
-            obj->state40 = 0xB;
-            func_00004858((MsvPlayerCtrl *) obj);
+            obj->unk40 = 0xB;
+            func_00004858(obj);
         }
     }
 }

@@ -112,9 +112,9 @@ struct SRender_D8898 {
     u8 pad[0x1C];
     inline ~SRender_D8898() { vt = &D_000D1930; }
 };
-struct M_D8898_6B8 {
-    u8 pad[0x10];
-    inline ~M_D8898_6B8() { func_0005A984((PafVec *) this); }
+struct PafVec { s32 a, b, c, d; };
+struct M_D8898_6B8 : public PafVec {
+    ~M_D8898_6B8() { func_0005A984(this); }
 };
 class Class_000D8898_Dtor : public paf::PhWidget {
 public:
