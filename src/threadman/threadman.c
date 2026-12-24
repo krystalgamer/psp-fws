@@ -4891,7 +4891,90 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMbx);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMbxCB);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/threadman", func_00005FD4);
+/* body shared by sceKernelReceiveMbx and sceKernelReceiveMbxCB (two asm entry stubs) */
+s32 func_00005FD4(SceUID mbxid, void **pmsg, s32 *timeout) {
+    SceKernelSysClock clock;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceMbxMsgPacket *msg;
+    SceWaitQ *wq;
+    SceMbx *mbx;
+    SceThread *thread;
+    s32 intr;
+    s32 ret;
+    void *ra = getRa();
+    s32 isCB = getCbFlag();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1StaBufOk(pmsg, 4) || !k1StaBufOk(timeout, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    func_000124A0();
+    if (unlikely(sceKernelGetUIDcontrolBlockWithType(mbxid, g_threadmanInfo.uidMbxType, &uid) != 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019B;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = g_threadmanInfo.currentThread;
+    mbx = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMbxType, SceMbx);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (isCB) {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x4B, ra, 2, mbxid, pmsg);
+    } else {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x4A, ra, 2, mbxid, pmsg);
+    }
+    if (timeout != NULL)
+        func_0000B7F4(&clock, *timeout);
+    do {
+        msg = NULL;
+        if (isCB && thread->unk58 != 0)
+            func_00001FC4(intr);
+        if (mbx->numMessages > 0) {
+            if (!k1PtrOk(mbx->lastMessage->next) || !k1PtrOk(mbx->lastMessage->next->next)) {
+                ret = 0x800200D3;
+                break;
+            }
+            msg = mbx->lastMessage->next;
+            mbx->numMessages--;
+            if (msg == msg->next) {
+                mbx->lastMessage = NULL;
+            } else {
+                mbx->lastMessage->next = msg->next;
+            }
+            if (g_threadmanInfo.logHandler != NULL) {
+                g_threadmanInfo.logHandler(0, 0, 2, " recvmsg = 0x%x", msg);
+            }
+            *pmsg = msg;
+            ret = 0;
+            break;
+        }
+        thread->wait.mbx.message = pmsg;
+        thread->unk54 = isCB;
+        ret = func_000000B0(uid, 5, wq->attr, &clock, timeout);
+    } while (isCB && ret == 0x800201AB);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 #endif
 
