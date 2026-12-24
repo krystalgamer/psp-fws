@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "likely.h"
 
 #include "nand_poll.h"
 /* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */

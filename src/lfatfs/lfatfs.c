@@ -6155,7 +6155,39 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000808C);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000816C);
 #endif
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008504);
+s32 func_00008504(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 len) {
+    s32 ret;
+    s32 cur;
+    s32 chunk;
+
+    if (unit->bytesPerSector != 0x200) {
+        return func_000031E8(unit, (sector << unit->sectorShift) + offset, buf, len);
+    }
+    sector += offset >> 9;
+    offset &= 0x1FF;
+    if (unlikely(sector >= unit->fatStart + unit->sectorsPerFat)) {
+        return len;
+    }
+    goto check;
+    do {
+        ret = func_00004268(unit, cur);
+        if (ret < 0) {
+            return ret;
+        }
+        chunk = 0x200 - offset;
+        if (chunk > len) {
+            chunk = len;
+        }
+        bcopy(buf, unit->sectorBuf + offset, chunk);
+        unit->flags |= 4;
+        offset = 0;
+        buf += chunk;
+        len -= chunk;
+    check:
+        cur = sector++;
+    } while (len > 0);
+    return len;
+}
 
 void func_0000860C(UFatUnit *unit, u8 *ent, s32 first, s32 last, const u8 *name) {
     const u8 *src = name;
@@ -8879,7 +8911,45 @@ s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
 INCLUDE_ASM("nonmatchings/lfatfs", df_read);
 #endif
 
+#if FW_VERSION < 152
+s32 df_write(SceIoIob *iob, u8 *buf, u32 len) {
+    LFlashDev *dev = &D_0000EED0;
+    u32 page;
+    s32 nPages;
+    s32 written = 0;
+    s32 ret;
+
+    ret = func_0000B720(iob, &page);
+    if (ret < 0) {
+        return ret;
+    }
+    nPages = len / dev->pageSize;
+    ret = sceKernelWaitSema(dev->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    goto check;
+    do {
+        ret = WriteLogicalPageWithCache(dev, page, buf);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:WriteLogicalPage failed 0x%08x\n", "df_write", ret);
+        }
+        page++;
+        buf += dev->pageSize;
+        nPages--;
+        written += dev->pageSize;
+    check:;
+    } while (nPages > 0);
+    ret = sceKernelSignalSema(dev->semaId, 1);
+    if (ret < 0) {
+        return ret;
+    }
+    iob->i_fpos += len;
+    return written;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
+#endif
 
 #if FW_VERSION == 100
 s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
@@ -9237,11 +9307,11 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D27C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000B698);
+INCLUDE_ASM("nonmatchings/lfatfs", WriteLogicalPageWithCache);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000BBC4);
+INCLUDE_ASM("nonmatchings/lfatfs", WriteLogicalPageWithCache);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
