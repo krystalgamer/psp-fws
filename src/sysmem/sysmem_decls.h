@@ -94,6 +94,7 @@ struct D_0000F8C4_s {
 typedef s32 (*SceKernelKprintfHandler)(void *arg, const char *fmt, __builtin_va_list ap);
 typedef s32 (*SceKernelDebugIoHandler)(s32 fd, void *data, s32 len);
 typedef void (*SceKernelAssertHandler)(s32 unk);
+typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
 typedef struct SceSysEventHandler {
     s32 size; /* 0x00 */
@@ -122,19 +123,19 @@ typedef struct {
     u32 align; /* 0x4 */
 } SceSysmemHeapAllocOption;
 
-typedef struct SceSysmemHoldElem {
-    struct SceSysmemHoldElem *next; /* 0x0 */
-    struct SceSysmemHoldElem *prev; /* 0x4 */
-} SceSysmemHoldElem;
+typedef struct SceSysmemLink {
+    struct SceSysmemLink *next; /* 0x0 */
+    struct SceSysmemLink *prev; /* 0x4 */
+} SceSysmemLink;
 typedef struct {
-    SceSysmemHoldElem hold0; /* 0x00 */
-    SceSysmemHoldElem hold1; /* 0x08 */
+    SceSysmemLink hold0; /* 0x00 */
+    SceSysmemLink hold1; /* 0x08 */
     s32 count1; /* 0x10 */
     s32 count2; /* 0x14 */
 } SceSysmemHoldHead; /* 0x18 */
 typedef struct {
-    SceSysmemHoldElem hold0; /* 0x00 */
-    SceSysmemHoldElem hold1; /* 0x08 */
+    SceSysmemLink hold0; /* 0x00 */
+    SceSysmemLink hold1; /* 0x08 */
     struct SceSysmemUidCB *uid1; /* 0x10 */
     struct SceSysmemUidCB *uid0; /* 0x14 */
 } SceSysmemHoldElement; /* 0x18 */
@@ -247,8 +248,7 @@ struct Unk_func_00004A60_0 {
 
 struct SceSysmemUidLookupFunc;
 typedef struct SceSysmemUidCB {
-    struct SceSysmemUidCB *PARENT0; /* 0x00 */
-    struct SceSysmemUidCB *nextChild; /* 0x04 */
+    SceSysmemLink link; /* 0x00: instances of a type; list head in the type itself */
     struct SceSysmemUidCB *meta; /* 0x08: the type */
     SceUID uid; /* 0x0C */
     char *name; /* 0x10 */
@@ -276,6 +276,7 @@ typedef struct SceSysmemUidLookupFunc {
     SceSysmemUidFunc func;
 } SceSysmemUidLookupFunc;
 
+#define UID_LINK_TO_CB(l) ((SceSysmemUidCB *)(l))
 #define UIDCB(id) ((SceSysmemUidCB *)(0x88000000 | (((u32)(id) >> 7) << 2)))
 #define UID_CB_TO_DATA(uid, typeStruct, type) ((type *)((u8 *)(uid) + (typeStruct)->size * 4))
 
@@ -298,7 +299,7 @@ extern SceSysmemUidLookupFunc D_0000C2E8[];
 extern SceSysmemUidLookupFunc D_0000C2F8[];
 extern s32 D_0000C518;
 extern s32 D_0000C528;
-extern s32 D_0000C82C;
+extern SceKernelPutchar D_0000C82C;
 extern s32 D_0000C83C;
 extern s32 D_0000C840;
 extern s32 D_0000C844;
@@ -339,14 +340,14 @@ extern s32 D_0000F934;
 extern s32 D_0000FB84;
 extern s32 D_0000FB88;
 extern s32 D_0000FB8C;
-extern s32 D_0000FB90;
+extern SceKernelPutchar D_0000FB90;
 extern s32 D_0000FB9C;
 extern s32 D_0000FBA0;
 extern s32 D_0000FBE0;
 extern s32 D_0000FC3C;
 extern s32 D_0000FC40;
 extern s32 D_0000FC44;
-extern s32 D_0000FC48;
+extern SceKernelPutchar D_0000FC48;
 extern u32 D_0000FC50[11];
 extern s32 D_0000FC54;
 extern s32 D_0000FC58;
@@ -369,7 +370,7 @@ extern s32 D_00013910;
 extern s32 D_00013948;
 extern s32 D_00013980;
 extern s32 D_00013BAC;
-extern s32 D_00013EB8;
+extern SceKernelPutchar D_00013EB8;
 extern SceSysmemMemoryPartition *D_000140E0;
 extern s32 D_00014134;
 extern s32 D_0001413C;
@@ -649,7 +650,7 @@ u32 sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelGetCompiledSdkVersion(void);
 s32 sceKernelGetCompilerVersion(void);
 s32 sceKernelGetDNAS(void);
-s32 sceKernelGetDebugPutchar(void);
+SceKernelPutchar sceKernelGetDebugPutchar(void);
 s32 sceKernelGetFilenameBlock(void);
 M2C_UNK *sceKernelGetGameInfo(void);
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr);
@@ -693,8 +694,8 @@ s32 sceKernelQueryMemoryPartitionInfo(s32 mpid, SceSysmemPartitionInfo *info);
 SceSysEventHandler *sceKernelReferSysEventHandlers(void);
 s32 sceKernelRegisterApiEvaluation(void);
 void sceKernelRegisterAssertHandler(s32 arg0);
-void sceKernelRegisterDebugPutchar(s32 arg0);
-void sceKernelRegisterDebugPutcharByBootloader(s32 arg0);
+void sceKernelRegisterDebugPutchar(SceKernelPutchar arg0);
+void sceKernelRegisterDebugPutcharByBootloader(SceKernelPutchar arg0);
 s32 sceKernelRegisterDebugRead(s32 arg0);
 s32 sceKernelRegisterDebugWrite(s32 arg0);
 s32 sceKernelRegisterGetIdFunc(void *arg0);

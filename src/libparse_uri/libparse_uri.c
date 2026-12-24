@@ -4,6 +4,16 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100]: -O2 -frename-registers -fno-builtin-strlen */
 /* cflags: -O2 -frename-registers */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* same functions, unnamed in these configs */
+#define _userinfo_parse func_00000DE8
+#define _scheme_parse func_000010AC
+#define _hostname_parse func_000011FC
+#define _path_parse func_00001490
+#define _fragment_parse func_00001554
+#define _portnum_parse func_000015FC
+#define _query_parse func_000016A0
+#endif
 #include "common.h"
 #include "libparse_uri_decls.h"
 #include "libparse_uri_hand.h"
@@ -175,7 +185,150 @@ end:
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriUnescape);
 #endif
 
+#if FW_VERSION < 201
+/* number of leading slashes */
+static __inline int count_slash(const SceUChar8 *str)
+{
+    int n;
+
+    if (str == NULL)
+        return 0x80433060;
+    for (n = 0; str[n] == '/'; n++)
+        ;
+    return n;
+}
+
+int sceUriParse(SceParsedUri100 *element, const SceUChar8 *src_uri, void *pool, SceSize *require, SceSize prepare)
+{
+    SceInt32 ret;
+    SceSize uri_current;
+    SceSize pool_current;
+    SceUShort16 port_num;
+    int no_port;
+    SceSize element_size;
+    SceSize password_size;
+    SceSize username_size;
+    SceBool scheme_flag;
+    SceBool port_flag;
+    SceBool output;
+    unsigned char *buf;
+
+    uri_current = 0;
+    pool_current = 0;
+    element_size = 0;
+    password_size = 0;
+    username_size = 0;
+    port_flag = 0;
+    scheme_flag = 0;
+    output = 1;
+    no_port = 0;
+
+    if (src_uri == NULL) {
+        ret = 0x80433060;
+        goto error;
+    }
+    if (pool == NULL || element == NULL) {
+        if (require != NULL) {
+            output = 0;
+        } else {
+            ret = 0x804331FE;
+            goto error;
+        }
+    }
+    if (output == 1)
+        __builtin_memset(element, 0, sizeof(*element));
+
+    buf = pool;
+    ret = _scheme_parse(buf, src_uri, &element_size, prepare, output);
+    if (ret < 0)
+        goto error;
+    if (ret != 0)
+        scheme_flag = 1;
+    if (output == 1)
+        element->scheme = buf;
+    uri_current += ret;
+    pool_current += element_size;
+
+    ret = count_slash(src_uri + uri_current);
+    if (ret >= 2 && scheme_flag == 1) {
+        uri_current += 2;
+    } else if (output == 1) {
+        element->noSlash = 1;
+    }
+
+    ret = _userinfo_parse(src_uri + uri_current, buf + pool_current, prepare - pool_current, &username_size, &password_size, output);
+    if (ret < 0)
+        goto error;
+    if (output == 1) {
+        element->username = buf + pool_current;
+        element->password = buf + (pool_current + username_size);
+    }
+    uri_current += ret;
+    pool_current += username_size + password_size;
+
+    ret = _hostname_parse(src_uri + uri_current, buf + pool_current, &element_size, prepare - pool_current, output);
+    if (ret < 0)
+        goto error;
+    if (output == 1)
+        element->hostname = buf + pool_current;
+    uri_current += ret;
+    pool_current += element_size;
+
+    if (src_uri[uri_current] == ':') {
+        port_flag = 1;
+        uri_current++;
+    }
+    if (port_flag == 1) {
+        ret = _portnum_parse(src_uri + uri_current, &port_num);
+        if (ret < 0)
+            goto error;
+        if (ret == 0) {
+            no_port = 1;
+        } else {
+            if (output == 1)
+                element->port = port_num;
+            uri_current += ret;
+        }
+    }
+    if (port_flag == 0 || no_port) {
+        if (output == 1) {
+            func_00001310(element->scheme, &port_num);
+            element->port = port_num;
+        }
+    }
+
+    ret = _path_parse(src_uri + uri_current, buf + pool_current, &element_size, prepare - pool_current, output);
+    if (ret < 0)
+        goto error;
+    if (output == 1)
+        element->path = buf + pool_current;
+    uri_current += ret;
+    pool_current += element_size;
+
+    ret = _query_parse(src_uri + uri_current, buf + pool_current, &element_size, prepare - pool_current, output);
+    if (ret < 0)
+        goto error;
+    if (output == 1)
+        element->query = buf + pool_current;
+    uri_current += ret;
+    pool_current += element_size;
+
+    ret = _fragment_parse(src_uri + uri_current, buf + pool_current, &element_size, prepare - pool_current, output);
+    if (ret < 0)
+        goto error;
+    if (output == 1)
+        element->fragment = buf + pool_current;
+    pool_current += element_size;
+
+    if (require != NULL)
+        *require = pool_current;
+    return 0;
+error:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriParse);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002A38);
@@ -449,56 +602,6 @@ int func_00000D1C(const unsigned char *s)
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00000D1C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/libparse_uri", func_00000DE8);
-
-INCLUDE_ASM("nonmatchings/libparse_uri", func_000010AC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-static __inline int is_host_char_inl(const SceUChar8 c)
-{
-    extern M2C_UNK D_00002A19;
-
-    if (((const u8 *)&D_00002A19)[c] & 7 || c == '.' || c == '-')
-        return 1;
-    return 0;
-}
-
-int func_000011FC(const SceUChar8 *str, SceUChar8 *pool, SceSize *require, SceSize pool_size, SceBool output)
-{
-    int i = 0;
-    SceSize n;
-
-    if (str == NULL)
-        return 0x80433060;
-loop1:
-    if (is_host_char_inl(str[i]) == 1) {
-        i++;
-        goto loop1;
-    }
-loop2:
-    if (i > 0 && str[i - 1] == '.') {
-        i--;
-        goto loop2;
-    }
-    n = i + 1;
-    if (output == 1) {
-        if (pool_size < n)
-            return 0x80433022;
-        func_000018A0(pool, (u8 *)str, i);
-        pool[i] = '\0';
-    }
-    if (require != NULL)
-        *require = n;
-    return i;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/libparse_uri", func_000011FC);
-#endif
-
 #if FW_VERSION < 150
 int uri_encoded_lenN(const unsigned char *s, unsigned int n)
 {
@@ -543,7 +646,9 @@ int uri_decoded_len(const unsigned char *s)
     }
     return count;
 }
+#endif
 
+#if FW_VERSION < 201
 static __inline int is_unreserved(const SceUChar8 c)
 {
     extern M2C_UNK D_00002A19;
@@ -623,6 +728,58 @@ int _userinfo_parse(const SceUChar *str, SceUChar *pool, SceSize pool_size, SceS
     }
     return len;
 }
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/libparse_uri", func_00000DE8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/libparse_uri", func_000010AC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+static __inline int is_host_char_inl(const SceUChar8 c)
+{
+    extern M2C_UNK D_00002A19;
+
+    if (((const u8 *)&D_00002A19)[c] & 7 || c == '.' || c == '-')
+        return 1;
+    return 0;
+}
+
+int func_000011FC(const SceUChar8 *str, SceUChar8 *pool, SceSize *require, SceSize pool_size, SceBool output)
+{
+    int i = 0;
+    SceSize n;
+
+    if (str == NULL)
+        return 0x80433060;
+loop1:
+    if (is_host_char_inl(str[i]) == 1) {
+        i++;
+        goto loop1;
+    }
+loop2:
+    if (i > 0 && str[i - 1] == '.') {
+        i--;
+        goto loop2;
+    }
+    n = i + 1;
+    if (output == 1) {
+        if (pool_size < n)
+            return 0x80433022;
+        func_000018A0(pool, (u8 *)str, i);
+        pool[i] = '\0';
+    }
+    if (require != NULL)
+        *require = n;
+    return i;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/libparse_uri", func_000011FC);
 #endif
 
 #if FW_VERSION == 100

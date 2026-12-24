@@ -10,6 +10,7 @@
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
+#include "sysmem_link.h"
 
 /* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
@@ -177,7 +178,7 @@ INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_HeapType->link.next); cur != g_HeapType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
         SceSysmemHeapBlock *blk = heap->firstBlock;
         SceSysmemHeapBlock *first = blk;
@@ -329,7 +330,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryLowheapInfo);
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_HeapType->link.next); cur != g_HeapType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
         SceSysmemHeapBlock *blk = heap->firstBlock;
         SceSysmemHeapBlock *first = blk;
@@ -599,7 +600,7 @@ s32 sceKernelGetUidManHeapID(void) {
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_HeapType->link.next); cur != g_HeapType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
         SceSysmemHeapBlock *blk = heap->firstBlock;
         SceSysmemHeapBlock *first = blk;
@@ -775,7 +776,23 @@ s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 #endif
 
+#if FW_VERSION < 150
+s32 func_00000CC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHeap *heap;
+    u32 size = __builtin_va_arg(ap, u32);
+    SceSysmemHeapAllocOption *opt = __builtin_va_arg(ap, SceSysmemHeapAllocOption *);
+    void **out = __builtin_va_arg(ap, void **);
+
+    heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    if (opt != NULL)
+        *out = _AllocHeapMemory(heap, size, opt->align);
+    else
+        *out = _AllocHeapMemory(heap, size, 0);
+    return uid->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00000CC0);
+#endif
 
 s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     void *addr = __builtin_va_arg(ap, void *);
@@ -1676,7 +1693,7 @@ u32 func_00001D10(SceUID id) {
 
 SceUID func_00001D60(u32 addr) {
     SceSysmemUidCB *cur;
-    for (cur = g_MemBlockType->PARENT0; cur != g_MemBlockType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
         if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
             return cur->uid;
@@ -1688,7 +1705,7 @@ SceUID func_00001D60(u32 addr) {
 SceUID func_00001DC8(u32 addr) {
     SceSysmemMemoryPartition *part = AddrToCB(addr);
     SceSysmemUidCB *cur;
-    for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_PartType->link.next); cur != g_PartType; cur = UID_LINK_TO_CB(cur->link.next)) {
         if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
             return cur->uid;
         }
@@ -2565,7 +2582,164 @@ s32 SysMemForKernel_2F3B7611(SceUID blockId) {
 INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
 #endif
 
+#if FW_VERSION < 150
+void *func_000031E4(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+    SceSysmemSeg seg; /* piece split off; goes in front of cur */
+    SceSysmemSeg tmp;
+    SceSysmemSeg *cur;
+    SceSysmemSeg *fit;
+    u32 nblocks;
+    u32 pos;
+    u32 max;
+    u32 offset;
+
+    memoryAssert(part != NULL, D_0000B194, "_allocSysMemory", 0x33F);
+    nblocks = (size + 0xFF) >> 8;
+    if (nblocks == 0) {
+        Kprintf("block.c:%s:Illegal allocate size (=0)\n", "_allocSysMemory");
+        return NULL;
+    }
+    switch (type) {
+    case 2:
+        offset = (addr & 0x1FFFFFFF) - (part->addr & 0x1FFFFFFF);
+        if ((offset & 0xFF) != 0) {
+            Kprintf("block.c:%s:%s: Illigal alloc address or size, offset=0x%x\n", "_allocSysMemory", "SCE_KERNEL_SMEM_Addr", offset);
+            return NULL;
+        }
+        pos = offset >> 8;
+        for (cur = part->firstCtlBlk->segs;; cur = cur->next) {
+            if (cur == NULL || pos < cur->offset) {
+                Kprintf("block.c:%s:SCE_KERNEL_SMEM_Addr: can not alloc 0x%08x\n", "_allocSysMemory", pos);
+                Kprintf("block.c:%s:offset 0x%08x, size 0x%08x\n", "_allocSysMemory", offset, size);
+                return NULL;
+            }
+            if (!cur->used && cur->offset + cur->size >= pos + nblocks) {
+                break;
+            }
+        }
+        if (cur->offset < pos) {
+            u32 rest = cur->offset + cur->size - pos;
+
+            part->ctlBlkCount++;
+            cur->size -= rest;
+            seg.offset = cur->offset + cur->size;
+            seg.size = rest;
+            seg.used = 0;
+            seg.isProtected = 0;
+            seg.sizeLocked = 0;
+            cur = cur->next;
+            fit = cur;
+            while (seg.size > 0) {
+                tmp = *cur;
+                *cur = seg;
+                cur->next = tmp.next;
+                seg = tmp;
+                cur = cur->next;
+            }
+            cur = fit;
+        }
+        if (cur->size == nblocks) {
+            cur->used = 1;
+            cur->isProtected = 0;
+            cur->sizeLocked = 0;
+            return (void *)(part->addr + (cur->offset << 8));
+        }
+        part->ctlBlkCount++;
+        offset = cur->offset << 8;
+        seg = *cur;
+        cur->isProtected = 0;
+        cur->sizeLocked = 0;
+        cur->size = nblocks;
+        cur->used = 1;
+        seg.offset += nblocks;
+        seg.size -= nblocks;
+        cur = cur->next;
+        goto insert;
+    case 0:
+        for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+            if (!cur->used && cur->size >= nblocks) {
+                break;
+            }
+        }
+        if (cur == NULL) {
+            max = 0;
+            for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+                if (!cur->used && cur->size >= max) {
+                    max = cur->size;
+                }
+            }
+            Kprintf("block.c:%s:Low: no more space, can not alloc \n", "_allocSysMemory");
+            Kprintf("block.c:%s:Low: request nblocks %u (max %u)\n", "_allocSysMemory", nblocks, max);
+            return NULL;
+        }
+        if (cur->size == nblocks) {
+            cur->used = 1;
+            cur->isProtected = 0;
+            cur->sizeLocked = 0;
+            return (void *)(part->addr + (cur->offset << 8));
+        }
+        part->ctlBlkCount++;
+        offset = cur->offset << 8;
+        seg = *cur;
+        cur->isProtected = 0;
+        cur->sizeLocked = 0;
+        cur->size = nblocks;
+        cur->used = 1;
+        seg.offset += nblocks;
+        seg.size -= nblocks;
+        cur = cur->next;
+        goto insert;
+    case 1:
+        fit = NULL;
+        for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+            if (!cur->used && cur->size >= nblocks) {
+                fit = cur;
+            }
+        }
+        cur = fit;
+        if (cur == NULL) {
+            max = 0;
+            for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+                if (!cur->used && cur->size >= max) {
+                    max = cur->size;
+                }
+            }
+            Kprintf("block.c:%s:High: no more space, can not alloc \n", "_allocSysMemory");
+            Kprintf("block.c:%s:High: request nblocks %u (max %u)\n", "_allocSysMemory", nblocks, max);
+            return NULL;
+        }
+        if (cur->size == nblocks) {
+            cur->used = 1;
+            cur->isProtected = 0;
+            cur->sizeLocked = 0;
+            return (void *)(part->addr + (cur->offset << 8));
+        }
+        part->ctlBlkCount++;
+        cur->size -= nblocks;
+        seg.offset = cur->offset + cur->size;
+        seg.size = nblocks;
+        seg.used = 1;
+        seg.isProtected = 0;
+        seg.sizeLocked = 0;
+        offset = seg.offset << 8;
+        cur = cur->next;
+        goto insert;
+    default:
+        return NULL;
+    }
+insert:
+    while (seg.size > 0) {
+        tmp = *cur;
+        *cur = seg;
+        cur->next = tmp.next;
+        seg = tmp;
+        cur = cur->next;
+    }
+    return (void *)(part->addr + offset);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_000031E4);
+#endif
 
 #if FW_VERSION == 100
 s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr) {
@@ -2849,7 +3023,7 @@ s32 func_00004434(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 /* func_00001D60 / func_00001DC8 (1.00), inlined from 1.50 on */
 static inline SceUID addrToBlockId(u32 addr) {
     SceSysmemUidCB *cur;
-    for (cur = g_MemBlockType->PARENT0; cur != g_MemBlockType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
         SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
         if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
             return cur->uid;
@@ -2861,7 +3035,7 @@ static inline SceUID addrToBlockId(u32 addr) {
 static inline SceUID addrToPartId(u32 addr) {
     SceSysmemMemoryPartition *part = AddrToCB(addr);
     SceSysmemUidCB *cur;
-    for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
+    for (cur = UID_LINK_TO_CB(g_PartType->link.next); cur != g_PartType; cur = UID_LINK_TO_CB(cur->link.next)) {
         if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
             return cur->uid;
         }
@@ -4194,13 +4368,13 @@ SceSysmemUidCB *search_UidType_By_Name(const char *name) {
 }
 
 SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
-    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *obj = UID_LINK_TO_CB(type->link.next);
     SceSysmemUidCB *cur = type;
     while (obj != cur) {
         if (nameEq(name, obj->name)) {
             return obj;
         }
-        cur = cur->PARENT0;
+        cur = UID_LINK_TO_CB(cur->link.next);
     }
     return NULL;
 }
@@ -4228,7 +4402,7 @@ s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *f
 s32 sceKernelDeleteUIDtype(SceSysmemUidCB *uidType) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
-    if (uidType->PARENT0 == uidType && uidType->meta->next.numChild == 0) {
+    if (uidType->link.next == &uidType->link && uidType->meta->next.numChild == 0) {
         cur = g_uidTypeList.root;
         while (cur->next.next != uidType) {
             cur = cur->next.next;
@@ -4485,13 +4659,13 @@ SceSysmemUidCB *search_UidType_By_Name(const char *name) {
 }
 
 SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
-    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *obj = UID_LINK_TO_CB(type->link.next);
     SceSysmemUidCB *cur = type;
     while (obj != cur) {
         if (func_00005DBC(name, obj->name)) {
             return obj;
         }
-        cur = cur->PARENT0;
+        cur = UID_LINK_TO_CB(cur->link.next);
     }
     return NULL;
 }
@@ -4503,13 +4677,9 @@ s32 obj_no_op(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __bu
 }
 
 s32 obj_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    SceSysmemUidCB *parent = uid->PARENT0;
     uid->meta = NULL;
-    parent->nextChild = uid->nextChild;
     uid->uid = 0;
-    uid->nextChild->PARENT0 = parent;
-    uid->nextChild = uid;
-    uid->PARENT0 = uid;
+    linkRemove(&uid->link);
     FreeSceUIDnamestr(uid->name);
     FreeSceUIDobjectCB(uid);
     return 0;
@@ -4613,7 +4783,7 @@ s32 sceKernelIsHold(SceSysmemUidCB *uid0, SceSysmemUidCB *uid1) {
     if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) != 0 && sceKernelIsKindOf(uid0, g_uidTypeList.basic) != 0) {
         SceSysmemHoldHead *head0 = *UID_CB_TO_DATA(uid0, g_uidTypeList.basic, SceSysmemHoldHead *);
         SceSysmemHoldHead *head1 = *UID_CB_TO_DATA(uid1, g_uidTypeList.basic, SceSysmemHoldHead *);
-        SceSysmemHoldElem *cur;
+        SceSysmemLink *cur;
         if (head1->count2 < head0->count1) {
             cur = head1->hold1.next;
             while (cur != &head1->hold1) {
@@ -5206,11 +5376,11 @@ INCLUDE_ASM("nonmatchings/sysmem", sceSuspendForKernel_B2C9640B);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceKernelGetDebugPutchar(void) {
+SceKernelPutchar sceKernelGetDebugPutchar(void) {
     return D_0000C82C;
 }
 
-void sceKernelRegisterDebugPutchar(s32 arg0) {
+void sceKernelRegisterDebugPutchar(SceKernelPutchar arg0) {
     D_0000C82C = arg0;
 }
 
@@ -5245,7 +5415,285 @@ s32 func_00007118(const char *s) {
     return len;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000714C);
+#define va_arg(v, l) __builtin_va_arg(v, l)
+#define isdigit(c) ((u8)((c) - '0') < 10)
+#define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
+#define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
+
+s32 func_0000714C(s16 *work, const char *fmt_arg, __builtin_va_list ap) {
+    char numbuf[21];
+    s32 n;
+    s32 count;
+    s32 dprec;
+    s32 flags;
+    s32 len;
+    s32 width;
+    s32 sign;
+    const char *digits;
+    s32 prec;
+    char ch;
+    u32 base;
+    char *str;
+    u32 uval;
+    const char *fmt;
+    SceKernelPutchar putc;
+
+    if (sceKernelDipsw(12) == 0) {
+        return 0;
+    }
+    putc = D_0000C82C;
+    work[0] = 1;
+    work[1] = 0;
+    if (putc == NULL) {
+        return 0;
+    }
+    if (fmt_arg == NULL) {
+        return 0;
+    }
+
+    fmt = fmt_arg;
+    putc(work, 0x200);
+    digits = "0123456789abcdef";
+    count = 0;
+
+    for (;;) {
+        ch = *fmt;
+        if (ch == '\0') {
+            putc(work, 0x201);
+            return count;
+        }
+        if (ch != '%') {
+            putc(work, ch);
+            count++;
+            fmt++;
+            continue;
+        }
+
+        flags = 0;
+        prec = -1;
+        dprec = 0;
+        width = 0;
+        sign = 0;
+
+rflag:
+        switch (*++fmt) {
+        case ' ':
+            if (sign == 0) {
+                sign = ' ';
+            }
+            goto rflag;
+        case '#':
+            flags |= 0x08;
+            goto rflag;
+        case '*':
+            width = va_arg(ap, s32);
+            if (width >= 0) {
+                goto rflag;
+            }
+            width = -width;
+            /* fallthrough */
+        case '-':
+            flags |= 0x10;
+            goto rflag;
+        case '+':
+            sign = '+';
+            goto rflag;
+        case '.':
+            if (*++fmt == '*') {
+                n = va_arg(ap, s32);
+            } else {
+                n = 0;
+                while (isdigit(*fmt)) {
+                    n = n * 10 + (*fmt - '0');
+                    fmt++;
+                }
+                fmt--;
+            }
+            prec = (n < 0) ? -1 : n;
+            goto rflag;
+        case '0':
+            flags |= 0x20;
+            goto rflag;
+        case '1': case '2': case '3': case '4': case '5':
+        case '6': case '7': case '8': case '9':
+            n = 0;
+            do {
+                n = n * 10 + (*fmt - '0');
+                fmt++;
+                if ((s8)*fmt < 0) {
+                    break;
+                }
+            } while (isdigit(*fmt));
+            fmt--;
+            width = n;
+            goto rflag;
+        case 'L':
+            flags |= 0x02;
+            goto rflag;
+        case 'h':
+            flags |= 0x04;
+            goto rflag;
+        case 'l':
+            flags |= 0x01;
+            goto rflag;
+        case 'c':
+            numbuf[0] = (char)va_arg(ap, s32);
+            str = numbuf;
+            len = 1;
+            sign = 0;
+            break;
+        case 'D':
+            flags |= 0x01;
+            /* fallthrough */
+        case 'd':
+        case 'i':
+            uval = (u32)SARG();
+            if ((s32)uval < 0) {
+                uval = -uval;
+                sign = '-';
+            }
+            base = 10;
+            goto number;
+        case 'n':
+            if (flags & 0x01) {
+                *va_arg(ap, s32 *) = count;
+            } else if (flags & 0x04) {
+                *va_arg(ap, s16 *) = (s16)count;
+            } else {
+                *va_arg(ap, s32 *) = count;
+            }
+            fmt++;
+            continue;
+        case 'O':
+            flags |= 0x01;
+            /* fallthrough */
+        case 'o':
+            uval = UARG();
+            base = 8;
+            goto nosign;
+        case 'p':
+            uval = (u32)va_arg(ap, void *);
+            base = 16;
+            goto nosign;
+        case 's':
+            str = va_arg(ap, char *);
+            if (str == NULL) {
+                str = "(null)";
+            }
+            if (prec >= 0) {
+                const char *nul = (const char *)func_000070E0(str, 0, prec);
+                if (nul != NULL) {
+                    len = (s32)(nul - str);
+                    if (len > prec) {
+                        len = prec;
+                    }
+                } else {
+                    len = prec;
+                }
+            } else {
+                len = func_00007118(str);
+            }
+            sign = 0;
+            break;
+        case 'U':
+            flags |= 0x01;
+            /* fallthrough */
+        case 'u':
+            uval = UARG();
+            base = 10;
+            goto nosign;
+        case 'X':
+            digits = "0123456789ABCDEF";
+            /* fallthrough */
+        case 'x':
+            uval = UARG();
+            base = 16;
+            if ((flags & 0x08) && uval != 0) {
+                flags |= 0x40;
+            }
+nosign:
+            sign = 0;
+number:
+            dprec = prec;
+            if (prec >= 0) {
+                flags &= ~0x20;
+            }
+            {
+                str = numbuf + sizeof(numbuf);
+                if (uval != 0 || dprec != 0) {
+                    do {
+                        *--str = digits[uval % base];
+                        uval /= base;
+                    } while (uval != 0);
+                    digits = "0123456789abcdef";
+                    if ((flags & 0x08) && base == 8 && *str != '0') {
+                        *--str = '0';
+                    }
+                }
+                len = (s32)((numbuf + sizeof(numbuf)) - str);
+            }
+            break;
+        case '\0':
+            goto done;
+        default:
+            goto emit_default;
+        }
+
+        {
+            s32 realsz = len;
+            s32 fld;
+            if (sign != 0) {
+                realsz++;
+            }
+            if (flags & 0x40) {
+                realsz += 2;
+            }
+            fld = (dprec > realsz) ? dprec : realsz;
+            if ((flags & 0x30) == 0 && width != 0) {
+                for (n = fld; n < width; n++) {
+                    putc(work, ' ');
+                }
+            }
+            if (sign != 0) {
+                putc(work, sign);
+            }
+            if (flags & 0x40) {
+                putc(work, '0');
+                putc(work, *fmt);
+            }
+            if ((flags & 0x30) == 0x20) {
+                for (n = fld; n < width; n++) {
+                    putc(work, '0');
+                }
+            }
+            for (n = realsz; n < dprec; n++) {
+                putc(work, '0');
+            }
+            n = len;
+            while (--n >= 0) {
+                putc(work, *str++);
+            }
+            if (flags & 0x10) {
+                for (n = fld; n < width; n++) {
+                    putc(work, ' ');
+                }
+            }
+            count += (width > fld) ? width : fld;
+        }
+        fmt++;
+        continue;
+emit_default:
+        putc(work, *fmt);
+        count++;
+        fmt++;
+    }
+
+done:
+    putc(work, 0x201);
+    return count;
+}
+#undef va_arg
+#undef isdigit
 
 s32 Kprintf(const char *fmt, ...) {
     __builtin_va_list ap;
@@ -5301,10 +5749,6 @@ void sceKernelRegisterAssertHandler(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000BAD0);
-
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000BDF8);
-
 void sceKernelAssert(s32 test, s32 lvl) {
     u32 dipLvl = ((u32)sceKernelDipswAll() & 0x300) >> 8;
     if (test != 0) {
@@ -5850,11 +6294,11 @@ s32 Kprintf(const char *fmt, ...) {
     return ret;
 }
 
-s32 sceKernelGetDebugPutchar(void) {
+SceKernelPutchar sceKernelGetDebugPutchar(void) {
     return D_0000FB90;
 }
 
-void sceKernelRegisterDebugPutchar(s32 arg0) {
+void sceKernelRegisterDebugPutchar(SceKernelPutchar arg0) {
     D_0000FB90 = arg0;
 }
 
@@ -6006,10 +6450,10 @@ INCLUDE_ASM("nonmatchings/sysmem", Kprintf);
 #endif
 
 #if FW_VERSION >= 270
-s32 sceKernelGetDebugPutchar(void) {
-    s32 var_v0;
+SceKernelPutchar sceKernelGetDebugPutchar(void) {
+    SceKernelPutchar var_v0;
 
-    var_v0 = 0;
+    var_v0 = NULL;
     if (D_00013688 == 0) {
         var_v0 = D_00013EB8;
     }
@@ -6018,26 +6462,26 @@ s32 sceKernelGetDebugPutchar(void) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
-s32 sceKernelGetDebugPutchar(void) {
+SceKernelPutchar sceKernelGetDebugPutchar(void) {
     return D_0000FC48;
 }
 #endif
 
 #if FW_VERSION >= 270
-void sceKernelRegisterDebugPutchar(s32 arg0) {
+void sceKernelRegisterDebugPutchar(SceKernelPutchar arg0) {
     D_00013EB8 = arg0;
     D_00013688 = 0;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
-void sceKernelRegisterDebugPutchar(s32 arg0) {
+void sceKernelRegisterDebugPutchar(SceKernelPutchar arg0) {
     D_0000FC48 = arg0;
 }
 #endif
 
 #if FW_VERSION >= 270
-void sceKernelRegisterDebugPutcharByBootloader(s32 arg0) {
+void sceKernelRegisterDebugPutcharByBootloader(SceKernelPutchar arg0) {
     if (D_00013688 != 0) {
         D_00013EB8 = arg0;
     }
