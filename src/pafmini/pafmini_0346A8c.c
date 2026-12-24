@@ -26,7 +26,7 @@ s32 func_00059090(s32 arg0) {
     temp_v0_3 = func_00087FF4((s32) &D_0010ED3C, 0x47);
     D_000E1F00 = temp_v0_3;
     M2C_VFIELD(&D_0010ED48, s32, 8) = func_0009E02C(temp_v0_3);
-    temp_v0 = func_0009EA14((s32) &D_0010ED48, &sp0);
+    temp_v0 = func_0009EA14((const struct FontParams_9EA14 *) &D_0010ED48, (u32 *) &sp0);
     D_000E1EBC = temp_v0;
     return temp_v0 != 0;
 }

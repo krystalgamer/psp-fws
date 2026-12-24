@@ -6017,9 +6017,7 @@ struct FontLib_9EA14 {
     u16 f4A;
 };
 
-extern "C" s32 func_0009EA14(s32 params_, s32 errOut_) {
-    const FontParams_9EA14 *params = (const FontParams_9EA14 *) params_;
-    u32 *errOut = (u32 *) errOut_;
+extern "C" s32 func_0009EA14(const FontParams_9EA14 *params, u32 *errOut) {
     u32 hRes = 0;
     u32 vRes = 0;
     if (((u8 *) &D_0010EF7C)[0] == 0) {

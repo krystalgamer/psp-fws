@@ -822,7 +822,8 @@ struct FontSlotA04BC {
     u32 f0C;
 };
 extern "C" u8 *func_000A05D8(struct PafFontMgr *);
-extern "C" void *func_000A092C(void *, s32, s32, void *, void *, s32, u32 *);
+struct FontLib_A092C;
+extern "C" void *func_000A092C(FontLib_A092C *, s32, const char *, void *, void *, s32, u32 *);
 
 extern "C" s32 func_000A04BC(FontCtxA04BC *ctx, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
     *outErr = 0;
@@ -837,7 +838,7 @@ extern "C" s32 func_000A04BC(FontCtxA04BC *ctx, s32 a1, s32 a2, void *a3, void *
     FontSlotA04BC *slot = (FontSlotA04BC *)func_000A05D8((struct PafFontMgr *) ctx);
     slot->f08 = 0;
     slot->f0C = 0;
-    void *d = func_000A092C(ctx, a1, a2, a3, a4, a5, outErr);
+    void *d = func_000A092C((FontLib_A092C *)ctx, a1, (const char *)a2, a3, a4, a5, outErr);
     slot->data = d;
     if (*outErr != 0) {
         func_000A0774((struct PafFontSlotBuf *) slot);
@@ -1077,9 +1078,7 @@ s32 func_000A15E4(Slot_A15E4 *);
 void *func_000A41FC(Lib_A41FC *, u32, const char *, void *, u32, s32 *);
 }
 
-extern "C" void *func_000A092C(void *lib_, s32 fontIdx, s32 fileName_, void *memAddr, void *memSize_, s32 mode, u32 *outErr) {
-    FontLib_A092C *lib = (FontLib_A092C *)lib_;
-    const char *fileName = (const char *)fileName_;
+extern "C" void *func_000A092C(FontLib_A092C *lib, s32 fontIdx, const char *fileName, void *memAddr, void *memSize_, s32 mode, u32 *outErr) {
     u32 memSize = (u32)memSize_;
     char pathBuf[0x80];
     FontSlot_A092C *slot = 0;
@@ -1625,9 +1624,10 @@ struct GlyphCtx_A1904 {
     s32 f18;
     s32 f1C;
 };
-extern "C" s32 func_000A2D4C(GlyphCtx_A1904 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
+struct Obj_A2D4C;
+extern "C" s32 func_000A2D4C(Obj_A2D4C *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern "C" s32 func_000A2F60(GlyphCtx_A1904 *, void *, s32, s32, s32);
-extern "C" s32 func_000A3380(void *, void *, s32, s32, s32, s32);
+extern "C" s32 func_000A3380(u8 *, void *, s32, s32, s32, s32);
 
 extern "C" s32 func_000A1904(GlyphCtx_A1904 *ctx, s32 key, s32 useCache) {
     s32 w;
@@ -1636,7 +1636,7 @@ extern "C" s32 func_000A1904(GlyphCtx_A1904 *ctx, s32 key, s32 useCache) {
     s32 f1C;
     s32 f20;
     s32 bufSz;
-    s32 err = func_000A2D4C(ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
+    s32 err = func_000A2D4C((Obj_A2D4C *)ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
     if (err != 0) {
         return err;
     }
@@ -1662,7 +1662,7 @@ extern "C" s32 func_000A1904(GlyphCtx_A1904 *ctx, s32 key, s32 useCache) {
     ctx->f1C = f1C;
     ctx->w = w;
     ctx->h = h;
-    return func_000A3380(ctx->buf8, ctx->bufC, w, h, f20, 0);
+    return func_000A3380((u8 *)ctx->buf8, ctx->bufC, w, h, f20, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A1904);
@@ -1828,7 +1828,7 @@ do_mode0:
         if (err != 0) {
             goto fail_err;
         }
-        err = func_000A3380(this->buf08, this->buf0C, this->w10, this->h14, v34, v3C);
+        err = func_000A3380((u8 *)this->buf08, this->buf0C, this->w10, this->h14, v34, v3C);
         if (err != 0) {
             goto fail_err;
         }
@@ -2328,8 +2328,7 @@ struct Obj_A2D4C {
     ShadowGlyph_A2D4C glyph;
 };
 
-extern "C" s32 func_000A2D4C(GlyphCtx_A1904 *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
-    Obj_A2D4C *o = (Obj_A2D4C *)o_v;
+extern "C" s32 func_000A2D4C(Obj_A2D4C *o, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
     u8 buf[6];
     s32 readErr;
     ShadowGlyph_A2D4C *g = &o->glyph;
@@ -2583,8 +2582,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A3080);
 #if FW_VERSION == 100
 extern "C" u32 func_000A3794(u8 *, s32, u32);
 
-extern "C" s32 func_000A3380(void *src_p, void *dst_p, s32 w, s32 h, s32 mode, s32 bitpos) {
-    u8 *src = (u8 *) src_p;
+extern "C" s32 func_000A3380(u8 *src, void *dst_p, s32 w, s32 h, s32 mode, s32 bitpos) {
     u8 *dst;
     if (w == 0 || h == 0) {
         return 0;

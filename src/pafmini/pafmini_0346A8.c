@@ -460,7 +460,7 @@ void func_000350D4(struct Unk_func_000350D4_0 *arg0, s32 arg1) {
     var_a2 = arg0->unk4;
     temp_v0 = arg0->unk8;
     if (temp_v0 < (var_a2 + 1)) {
-        func_00035168((s32) arg0, temp_v0 + 0xA);
+        func_00035168((Vec_35168 *) arg0, temp_v0 + 0xA);
         var_a2 = arg0->unk4;
     }
     temp_v1 = arg0->unk0 + (var_a2 * 0xC);
@@ -474,8 +474,7 @@ void func_000350D4(struct Unk_func_000350D4_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00035168(s32 a_, s32 n) {
-    Vec_35168 *a = (Vec_35168 *) a_;
+extern "C" s32 func_00035168(Vec_35168 *a, s32 n) {
     typedef VStr_35168 T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -3913,7 +3912,7 @@ s32 func_00059090(s32 arg0) {
     temp_v0_2 = func_00087FF4((s32) &D_000FC528, 0x47);
     D_000E1F00 = temp_v0_2;
     M2C_VFIELD(&D_000FC534, s32, 8) = func_0009E02C(temp_v0_2);
-    temp_v0_3 = func_0009EA14((s32) &D_000FC534, &sp0);
+    temp_v0_3 = func_0009EA14((const struct FontParams_9EA14 *) &D_000FC534, (u32 *) &sp0);
     D_000E1EBC = temp_v0_3;
     var_v1 = 1;
     if (temp_v0_3 == 0) {
