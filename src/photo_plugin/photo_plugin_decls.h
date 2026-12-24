@@ -1821,6 +1821,20 @@ class Arr_0001362CAlloc {
 public:
     ~Arr_0001362CAlloc() {}
 };
+/* iterator over the array's elements */
+struct PhJobVecIt {
+    s32 *p;
+    PhJobVecIt(s32 *q) : p(q) {}
+    PhJobVecIt(const PhJobVecIt &o) : p(o.p) {}
+    bool operator!=(const PhJobVecIt &o) const { return p != o.p; }
+    PhJobVecIt &operator++() { ++p; return *this; }
+    PhJobVecIt &operator+=(s32 n) { p += n; return *this; }
+    PhJobVecIt operator+(s32 n) const {
+        PhJobVecIt tmp = *this;
+        return tmp += n;
+    }
+    s32 &operator*() const { return *p; }
+};
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001362C {
 public:
@@ -1830,6 +1844,12 @@ public:
     Arr_0001362CAlloc alloc;
     Arr_0001362C(const Arr_0001362CAlloc &a = Arr_0001362CAlloc());
     ~Arr_0001362C();
+    PhJobVecIt begin() { return PhJobVecIt(&data->v); }
+    PhJobVecIt end() { return PhJobVecIt(&data->v + count); }
+    PhJobVecIt erase(PhJobVecIt first, PhJobVecIt last);
+    PhJobVecIt erase(PhJobVecIt pos) {
+        return erase(pos, pos + 1);
+    }
 };
 #endif
 
@@ -4431,7 +4451,7 @@ void func_00011578(M2C_UNK **arg0);
 void func_000115A0(M2C_UNK **arg0);
 void func_000115B0(M2C_UNK **arg0);
 void func_000115D8(M2C_UNK **arg0);
-s32 func_00011848(void);
+void func_00011848(s32 job);
 s32 func_00011B28(void);
 #if FW_VERSION == 100
 s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job);

@@ -5967,7 +5967,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011690);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011714);
 
 s32 func_00027044(s32 arg0) {
-    func_00011848();
+    func_00011848(arg0);
     return Job_Cancel2(0, arg0);
 }
 
