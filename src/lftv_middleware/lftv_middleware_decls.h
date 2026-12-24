@@ -2233,7 +2233,6 @@ extern M2C_UNK func_00038B88;
 
 s32 NetAVMgr_Cleanup(void);
 s32 NetAVMgr_Init(void);
-s32 _ZN14Class_00056AF0D2Ev(s32);
 void _ZN14Class_00056D48D2Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 s32 func_00000EA0(s32);

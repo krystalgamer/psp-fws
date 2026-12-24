@@ -610,10 +610,13 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000418EC);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00041A58);
 
+struct Class_00056AA0_Inline : public Class_00056AF0 {
+    virtual ~Class_00056AA0_Inline() {}
+};
+
 Class_00056AD0::~Class_00056AD0() {
     func_0003DC80((s32) ((u8 *) this + 0x34));
-    this->unk1C = &D_00056AA0;
-    _ZN14Class_00056AF0D2Ev((s32) ((u8 *) this + 0x1C));
+    ((Class_00056AA0_Inline *) ((u8 *) this + 0x1C))->Class_00056AA0_Inline::~Class_00056AA0_Inline();
     ((Class_00056BF0 *) ((s32) ((u8 *) this + 8)))->Class_00056BF0::~Class_00056BF0();
     ((LftvMwBuf *)this)->unk00.p = &D_00056878;
     this->unk4 = 0;
