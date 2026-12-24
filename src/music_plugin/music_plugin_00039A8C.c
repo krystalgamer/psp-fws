@@ -772,73 +772,36 @@ extern "C" s32 func_0003B014(Path3B014 *obj) {
 
 extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 
-extern s32 D_0005F600;
-extern "C" void func_0003B104(char *arg0) {
-    _ZN14Class_0005E670C2Ev(arg0);
-    *(s32 *)(arg0 + 0xB4) = 0;
-    *(s32 *)(arg0 + 0x5C) = 0;
-    *(s32 *)(arg0 + 0x60) = -1;
-    *(s32 *)(arg0 + 0x64) = 0;
-    *(s32 *)(arg0 + 0x68) = 0;
-    *(s32 *)(arg0 + 0x6C) = -1;
-    *(s32 *)(arg0 + 0x70) = 0;
-    *(s32 *)(arg0 + 0x74) = 0;
-    *(s32 *)(arg0 + 0x78) = -1;
-    *(s32 *)(arg0 + 0x7C) = 0;
-    *(s32 *)(arg0 + 0x80) = 0;
-    *(s32 *)(arg0 + 0x84) = -1;
-    *(s32 *)(arg0 + 0x88) = 0;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = -1;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x98) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0xA0) = -1;
-    *(s32 *)(arg0 + 0xA4) = -1;
-    *(s32 *)(arg0 + 0xB8) = -1;
-    *(s32 *)(arg0 + 0xBC) = -1;
-    *(s32 *)(arg0 + 0x58) = 1;
-    *(s16 *)(arg0 + 0xA8) = 0;
-    *(s16 *)(arg0 + 0xAA) = 0;
-    *(s16 *)(arg0 + 0xAC) = 0;
-    *(s16 *)(arg0 + 0xAE) = 0;
-    *(s16 *)(arg0 + 0xB0) = 0;
-    *(s16 *)(arg0 + 0xB2) = 0;
-    *(char **)arg0 = (char *)&D_0005F600;
-}
-
-extern "C" void func_0003B1B0(char *arg0) {
-    _ZN14Class_0005E670C2Ev(arg0);
-    *(s32 *)(arg0 + 0xB4) = 0;
-    *(s32 *)(arg0 + 0x5C) = 0;
-    *(s32 *)(arg0 + 0x60) = -1;
-    *(s32 *)(arg0 + 0x64) = 0;
-    *(s32 *)(arg0 + 0x68) = 0;
-    *(s32 *)(arg0 + 0x6C) = -1;
-    *(s32 *)(arg0 + 0x70) = 0;
-    *(s32 *)(arg0 + 0x74) = 0;
-    *(s32 *)(arg0 + 0x78) = -1;
-    *(s32 *)(arg0 + 0x7C) = 0;
-    *(s32 *)(arg0 + 0x80) = 0;
-    *(s32 *)(arg0 + 0x84) = -1;
-    *(s32 *)(arg0 + 0x88) = 0;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = -1;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x98) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0xA0) = -1;
-    *(s32 *)(arg0 + 0xA4) = -1;
-    *(s32 *)(arg0 + 0xB8) = -1;
-    *(s32 *)(arg0 + 0xBC) = -1;
-    *(s32 *)(arg0 + 0x58) = 1;
-    *(s16 *)(arg0 + 0xA8) = 0;
-    *(s16 *)(arg0 + 0xAA) = 0;
-    *(s16 *)(arg0 + 0xAC) = 0;
-    *(s16 *)(arg0 + 0xAE) = 0;
-    *(s16 *)(arg0 + 0xB0) = 0;
-    *(s16 *)(arg0 + 0xB2) = 0;
-    *(char **)arg0 = (char *)&D_0005F600;
+Class_0005F600::Class_0005F600() {
+    this->buf5C = 0;
+    this->unk60 = -1;
+    this->unk64 = 0;
+    this->buf68 = 0;
+    this->unk6C = -1;
+    this->unk70 = 0;
+    this->buf74 = 0;
+    this->unk78 = -1;
+    this->unk7C = 0;
+    this->buf80 = 0;
+    this->unk84 = -1;
+    this->unk88 = 0;
+    this->buf8C = 0;
+    this->unk90 = -1;
+    this->unk94 = 0;
+    this->unk98 = -1;
+    this->unk9C = -1;
+    this->unkA0 = -1;
+    this->unkA4 = -1;
+    this->unkB8 = -1;
+    this->unkBC = -1;
+    this->unk58 = 1;
+    this->unkA8 = 0;
+    this->unkAA = 0;
+    this->unkAC = 0;
+    this->unkAE = 0;
+    this->unkB0 = 0;
+    this->unkB2 = 0;
+    this->unkB4 = 0;
 }
 #endif
 
