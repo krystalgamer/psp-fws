@@ -53,8 +53,8 @@ extern "C" s32 func_0001C72C(MusicMainObj *arg0) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-s32 func_0001C7B4(s32 arg0) {
-    return ((MusicMainObj *)arg0)->unk10 & ~8;
+s32 func_0001C7B4(MusicPlayerObj *arg0) {
+    return arg0->unk10 & ~8;
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF08);
@@ -72,7 +72,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF48);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CFA0);
 
-extern "C" s32 func_0001C8B8(void *, s32);
+extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001CBE0(void *, s32);
 
 struct Obj_1C7C4 {
@@ -83,7 +83,7 @@ struct Obj_1C7C4 {
 
 extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
-    func_0001C8B8(obj, (mode >> 1) & 1);
+    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
     obj->flags = mode | (obj->flags & 8);
     s32 x = func_0001C370((struct Obj1C1A0 *)obj);
     s32 y = func_0001CBE0(obj, x);
@@ -112,18 +112,18 @@ extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     return 0;
 }
 
-s32 func_0001C8A8(void *arg0) {
-    return (((MusicPlayerObj *)arg0)->unk10 >> 1) & 1;
+s32 func_0001C8A8(MusicPlayerObj *arg0) {
+    return (arg0->unk10 >> 1) & 1;
 }
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001C8B8(void *arg0, s32 arg1) {
+extern "C" s32 func_0001C8B8(MusicPlayerObj *arg0, s32 arg1) {
     s32 c = arg1 & 0xFF;
     if (func_0001C8A8(arg0) != c) {
-        if (((MusicPlayerObj *)arg0)->unk14 != 0) {
+        if (arg0->unk14 != 0) {
             func_0001F0A8();
         }
         return 0;

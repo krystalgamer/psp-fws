@@ -60,12 +60,10 @@ struct WStr_1603 {
 
 struct WidgetV_1603 : public paf::PhWidget {
     void call80(s32 a, s32 b, float c) {
-        typedef void (*Fn)(void *, s32, s32, float);
-        (*(Fn **)((u8 *)this))[0x80 / 4](this, a, b, c);
+        vfunc80(a, b, c);
     }
     void call84(s32 a, s32 b, const vec4 &v) {
-        typedef void (*Fn)(void *, s32, s32, const vec4 &);
-        (*(Fn **)((u8 *)this))[0x84 / 4](this, a, b, v);
+        vfunc84(a, b, v);
     }
 };
 

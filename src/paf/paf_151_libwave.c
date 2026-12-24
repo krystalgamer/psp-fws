@@ -125,7 +125,7 @@ static int func_0010CE7C(char *buf);
 static int func_0011F8F8(short *dst, unsigned char *vag, int *hist1, int *hist2);
 static void func_0011FA3C(int ch, void *buf);
 static void func_0011FCD8(int ch, void *buf);
-static void func_001201F0(int ch, char *dst, void *src);
+static void func_001201F0(int ch, short *out, short *src);
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 
@@ -518,7 +518,7 @@ static int func_0010CE7C(char *buf)
 				}
 			}
 		}
-		func_001201F0(ch, buf, D_0017486C);
+		func_001201F0(ch, (short *)buf, (short *)D_0017486C);
 	}
 	return n;
 }
@@ -731,10 +731,8 @@ static void func_0011FCD8(int ch, void *dst)
 	}
 }
 
-static void func_001201F0(int ch, char *out_, void *src_)
+static void func_001201F0(int ch, short *out, short *src)
 {
-	short *out = (short *)out_;
-	short *src = (short *)src_;
 	int i;
 	int l, r, x;
 

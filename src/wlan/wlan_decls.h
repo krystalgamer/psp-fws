@@ -669,7 +669,8 @@ struct Unk_func_00003114_0 {
     u8 pad4[0x16C];
     SceUID lock170;
     u32 unk174;
-    u8 pad178[0xC];
+    u8 pad178[0x8];
+    SceWlanMac250 *mac282;
     struct Unk_func_00017A3C_temp_s2 *unk184;
 };
 
@@ -1292,7 +1293,11 @@ s32 func_0000BC54(s32, s32, s32);
 s32 func_0000BD90(SceWlanBus *bus, u32 cmd, s32 len, void *out);
 s32 func_0000BE8C(s32, s32, s32, s32);
 s32 func_0000BF70(void);
-s32 func_0000C5E4(void *arg0);
+#if FW_VERSION >= 201
+s32 func_0000C5E4(SceWlanMac250 *arg0);
+#else
+s32 func_0000C5E4(SceWlanMac *arg0);
+#endif
 s32 func_0000D18C(void);
 s32 func_0000E5F0(s32, s32, s32);
 s32 func_0000F370(struct Unk_func_0000F370_0 *arg0);
@@ -1308,7 +1313,11 @@ s32 func_00010AF4(void);
 s32 func_00010AFC(void);
 s32 func_00010B04(void);
 s32 func_00010B0C(void);
+#if FW_VERSION >= 201
 void func_00010F6C(SceWlanMac250 *arg0);
+#else
+void func_00010F6C(SceWlanMac *arg0);
+#endif
 #if FW_VERSION == 352
 s32 func_00011BB0(SceWlanMac *m, u8 *f);
 #endif

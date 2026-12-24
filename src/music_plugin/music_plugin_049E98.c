@@ -786,12 +786,12 @@ s32 func_0004AD44(s32 arg0) {
     return sce_paf_private_memcmp(arg0, (s32) "3DI", 3) == 0;
 }
 
-s32 func_0004AD6C(void *arg0) {
-    return (((MusicFlags *)arg0)->unk04 + (((MusicFlags *)arg0)->unk03 << 8)) & 0xFFFF;
+s32 func_0004AD6C(MusicFlags *arg0) {
+    return (arg0->unk04 + (arg0->unk03 << 8)) & 0xFFFF;
 }
 
-u8 func_0004AD84(void *arg0) {
-    return ((MusicFlags *)arg0)->unk05;
+u8 func_0004AD84(MusicFlags *arg0) {
+    return arg0->unk05;
 }
 
 void func_0004AD8C(s32 arg0) {

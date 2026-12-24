@@ -360,12 +360,13 @@ extern char D_0004DFCC[0x400];
 extern "C" s32 func_000413A8(s32, s32, char *, s32);
 struct Alloc_19250 { ~Alloc_19250() {} };
 struct VStrR_19250 {
-    char *buf;
-    s32 len;
-    VStrR_19250(const char *s, const Alloc_19250 & = Alloc_19250()) : buf(&PRX_ZERO), len(0) {
-        ((VStr *) this)->Assign(s);
+    VStr s;
+    VStrR_19250(const char *str, const Alloc_19250 & = Alloc_19250()) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        s.Assign(str);
     }
-    VStrR_19250(const VStrR_19250 &o) : buf(o.buf), len(o.len) {}
+    VStrR_19250(const VStrR_19250 &o) : s(o.s) {}
 };
 VStrR_19250 S_19250::Method_19250(s32 idx) {
     if (idx >= 0 && idx < this->count) {
@@ -547,7 +548,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001965C);
 #endif
 
 #if FW_VERSION == 100
-extern const u16 D_0004E3CC[];
+extern u16 D_0004E3CC[];
 extern "C" s32 func_00013974(const char *, s32 *);
 extern "C" s32 func_00018954(s32);
 extern "C" s32 func_00038890(void **);
@@ -595,7 +596,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019744);
 #endif
 
 #if FW_VERSION == 100
-extern const u16 D_0004E3CC[];
+extern u16 D_0004E3CC[];
 extern "C" u16 *sce_paf_private_wcsncpy(u16 *, const u16 *, s32);
 extern "C" s32 func_00019844(u16 *dst, s32 n) {
     s32 len = 0;
@@ -689,7 +690,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 
 #if FW_VERSION == 100
 extern "C" s32 func_000399F0(s32, s32, s32, s32, s32, s32 *, u16 *);
-struct Buf4E3CC { u16 data[0x80]; u16 term; };
 
 extern "C" s32 func_00019B70(s32 a0) {
     u16 len;
@@ -697,15 +697,15 @@ extern "C" s32 func_00019B70(s32 a0) {
     if (func_000399F0(a0, 0, 1, 0x2A0E, 1, &id, &len) != 0) {
         return 0;
     }
-    ((Buf4E3CC *)D_0004E3CC)->data[0] = 0;
+    D_0004E3CC[0] = 0;
     if (len != 0) {
         if (len <= 0x100) {
             typedef s32 (*Fn2C8E0)(s32, u16 *);
-            if (((Fn2C8E0)func_0002C8E0)(id, ((Buf4E3CC *)D_0004E3CC)->data) != 0) {
+            if (((Fn2C8E0)func_0002C8E0)(id, D_0004E3CC) != 0) {
                 return 1;
             }
             len >>= 1;
-            u8 *p = (u8 *)((Buf4E3CC *)D_0004E3CC)->data;
+            u8 *p = (u8 *)D_0004E3CC;
             if (len != 0) {
                 for (u32 i = len; i != 0; i--) {
                     u8 b0 = p[0];
@@ -715,7 +715,7 @@ extern "C" s32 func_00019B70(s32 a0) {
                     p += 2;
                 }
             }
-            ((Buf4E3CC *)D_0004E3CC)->term = 0;
+            D_0004E3CC[0x80] = 0;
         }
     }
     return 1;

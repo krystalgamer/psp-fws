@@ -617,34 +617,34 @@ struct Node_10084 {
 } __attribute__((packed));
 
 extern "C" s32 func_00010084(s32 res, u16 id, u8 **out) {
-    s32 node;
-    s32 r = PAF_Resource_DOMGetNodeTable(res, 0x300, &node);
-    s32 n = node;
+    Node_10084 *node;
+    s32 r = PAF_Resource_DOMGetNodeTable(res, 0x300, (s32 *)&node);
+    s32 n = (s32)node;
     if (r != 0) {
         r = -0x66;
     L_err:
         *out = NULL;
         return r;
     }
-    r = PAF_Resource_DOMGetNodeFirstChild(n, &node);
+    r = PAF_Resource_DOMGetNodeFirstChild(n, (s32 *)&node);
     if (r != 0) {
         r = -0x69;
         goto L_err;
     }
     {
-        u8 *p = (u8 *)node;
+        Node_10084 *p = node;
         while (1) {
-            u8 *data = p + ((Node_10084 *)p)->off08;
-            if (((Node_10084 *)data)->id00 == id) {
-                *out = data;
+            Node_10084 *data = (Node_10084 *)((u8 *)p + p->off08);
+            if (data->id00 == id) {
+                *out = (u8 *)data;
                 return 0;
             }
-            u32 next = ((Node_10084 *)p)->next14;
+            u32 next = p->next14;
             if (next == 0) {
                 r = -0x70;
                 goto L_err;
             }
-            p += next;
+            p = (Node_10084 *)((u8 *)p + next);
         }
     }
 }

@@ -1828,16 +1828,12 @@ struct Elem2189C {
     Inner2189C in;
     u8 pad35[0xB];
 };
-struct M10_2189C {
-    u8 d[8];
-    ~M10_2189C() { ((Class_00044158 *)this)->Class_00044158::~Class_00044158(); }
-};
 struct Obj2189C {
     void *vt;
     s32 unk4;
     Sub2189C *unk8;
     s32 unkC;
-    M10_2189C m10;
+    Class_00044158 m10;
     Elem2189C arr[3];
     ~Obj2189C() {
         vt = &D_00043748;

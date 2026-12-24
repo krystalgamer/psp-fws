@@ -1440,7 +1440,11 @@ void func_0000786C(GpPageMgr *arg0, s32 arg1);
 s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
 s32 func_0000799C(s32 sfo, GameSfoInfo *out);
+#ifdef __cplusplus
+s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *icon, void *data, u32 size);
+#else
 s32 func_00007AF4(void *icon, void *data, u32 size);
+#endif
 s32 func_00007D98(void);
 s32 func_00007DA0(void);
 s32 func_00007DF0(s32, s32);

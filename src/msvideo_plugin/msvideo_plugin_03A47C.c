@@ -815,15 +815,15 @@ s32 func_0002DFD8(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002E02C(void **arg0, u16 *arg1) {
+s32 func_0002E02C(VideoStateObj **arg0, u16 *arg1) {
     s32 var_v1;
-    void *temp_a0;
+    VideoStateObj *temp_a0;
 
     temp_a0 = *arg0;
     var_v1 = 0x2003;
-    if (((VideoStateObj *)temp_a0)->unk00 != 0) {
+    if (temp_a0->unk00 != 0) {
         var_v1 = 0;
-        *arg1 = (u16)((VideoStateObj *)temp_a0)->unk08;
+        *arg1 = (u16)temp_a0->unk08;
     }
     return var_v1;
 }
@@ -834,20 +834,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AF58);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
+s32 func_0003AF58(VideoStateObj **arg0, s32 arg1, s32 *arg2) {
     s32 temp_v0;
     s32 var_a2;
     u32 temp_v1;
-    void *temp_a0;
+    VideoStateObj *temp_a0;
 
     temp_v1 = arg1 & 0xFFFF;
     var_a2 = 0x200B;
     if (temp_v1 != 0) {
         temp_a0 = *arg0;
         var_a2 = 0x2003;
-        if (((VideoStateObj *)temp_a0)->unk00 != 0) {
+        if (temp_a0->unk00 != 0) {
             var_a2 = 0x200B;
-            if ((u32) ((VideoStateObj *)temp_a0)->unk08 >= temp_v1) {
+            if ((u32) temp_a0->unk08 >= temp_v1) {
                 temp_v0 = func_00042278((s32) temp_a0, temp_v1 - 1);
                 var_a2 = 0x2003;
                 if (temp_v0 != 0) {

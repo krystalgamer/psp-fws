@@ -12,21 +12,21 @@ template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::oper
 #if FW_VERSION >= 282
 void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
     M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
+    GpListNode *var_v1;
     void *temp_s0;
     struct Unk_func_000075DC_var_v0 *var_v0;
 
-    var_v1 = arg0->unk0;
-    var_v0 = (struct Unk_func_000075DC_var_v0 *)((GpListNode *)var_v1)->prev;
-    if (var_v0 != var_v1) {
+    var_v1 = (GpListNode *)arg0->unk0;
+    var_v0 = (struct Unk_func_000075DC_var_v0 *)var_v1->prev;
+    if ((void *)var_v0 != (void *)var_v1) {
         do {
             temp_s0 = var_v0->unk4;
             sce_paf_private_free2(var_v0);
-            var_v1 = arg0->unk0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
+            var_v1 = (GpListNode *)arg0->unk0;
+            var_v0 = (struct Unk_func_000075DC_var_v0 *)temp_s0;
+        } while (temp_s0 != (void *)var_v1);
     }
-    ((GpListNode *)var_v1)->prev = var_v1;
+    var_v1->prev = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;
@@ -374,7 +374,7 @@ struct ImgAttr7AF4 {
     u8 pad40[8];
     u16 align48;
 };
-struct Img7AF4 {
+struct Img7AF4 : public paf::Image {
     u8 pad0[4];
     ImgRect7AF4 rect4;
     u8 pad14[0x18];
@@ -411,18 +411,17 @@ struct ClutPtr7AF4 {
     }
 };
 
-extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
-    paf::SurfaceRCPtr<paf::Surface> *outSurf = (paf::SurfaceRCPtr<paf::Surface> *)outSurf_v;
+extern "C" s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *outSurf, void *buf, u32 size) {
     Img7AF4 *img = (Img7AF4 *)paf::Image::Open(buf, size, 0, (paf::ImageFormat)1);
     if (img == 0) {
         *outSurf = 0;
         return -1;
     }
-    ((paf::Image *)img)->Load(true);
+    img->Load(true);
     ImgAttr7AF4 *attr = &img->attr2C;
     ImgExt7AF4 ext;
     { ImgExt7AF4 t = attr->ext; ext = t; }
-    paf::Image::ImageBuffer b = ((paf::Image *)img)->ToBuffer(true);
+    paf::Image::ImageBuffer b = img->ToBuffer(true);
     u16 align = attr->align48;
     paf::Surface *surf = (paf::Surface *)operator new(0x78);
     ImgRect7AF4 *sub4 = &img->rect4;
@@ -453,7 +452,7 @@ extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
         s->Copy(0, b.ptr, (ImageOrder)order, pitch);
     }
     if ((u32)(attr->mode38 - 4) < 4) {
-        paf::Image::ImageBuffer cb = ((paf::Image *)img)->ToCLUTBuffer(true);
+        paf::Image::ImageBuffer cb = img->ToCLUTBuffer(true);
         if (cb.ptr != 0) {
             ClutPtr7AF4 clut(0);
             switch (img->clutMode7C) {
@@ -479,8 +478,8 @@ extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
         }
     }
     if (img != 0) {
-        ((paf::Image *)img)->UnLoad();
-        ((paf::Image *)img)->~Image();
+        img->UnLoad();
+        img->paf::Image::~Image();
         operator delete(img);
     }
     return 0;

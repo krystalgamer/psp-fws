@@ -1047,11 +1047,11 @@ int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, in
             s32 n = arr->vec.size;
             for (s32 i = 0; i < n; i++) {
                 PSJSValue v(CopyVal_Arr(ctx, arr->vec[i]));
-                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+                func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
             }
         } else {
             PSJSValue v(CopyVal_Arr(ctx, self));
-            func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+            func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
         }
         for (int i = 0; i < argc; i++) {
             if (argv[i].IsClass((const unsigned short *)&D_000FE768)) {
@@ -1059,11 +1059,11 @@ int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, in
                 s32 n = arr->vec.size;
                 for (s32 j = 0; j < n; j++) {
                     PSJSValue v(CopyVal_Arr(ctx, arr->vec[j]));
-                    func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+                    func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
                 }
             } else {
                 PSJSValue v(CopyVal_Arr(ctx, argv[i]));
-                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+                func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
             }
         }
     }
@@ -1407,7 +1407,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
         if (arr != 0) {
             for (s32 i = 0; i < count; i++, start++) {
                 PSJSValue v(CopyVal_Arr(ctx, arr->vec[start]));
-                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+                func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
             }
         } else if (obj != 0) {
             PSJSValue tmp;
@@ -1415,7 +1415,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
             for (s32 i = 0; i < count; i++, start++) {
                 obj->GetAttr(start, &tmp);
                 PSJSValue v(CopyVal_Arr(ctx, tmp));
-                func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+                func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
             }
         }
     }
@@ -1607,7 +1607,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
 
     if (arr != 0) {
         for (s32 i = 0, idx = start; i < delCount; i++, idx++) {
-            func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&arr->vec[idx]);
+            func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&arr->vec[idx]);
         }
     } else if (obj != 0) {
         PSJSValue tmp;
@@ -1615,7 +1615,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
         for (s32 i = 0, idx = start; i < delCount; i++, idx++) {
             obj->GetAttr(idx, &tmp);
             PSJSValue v(CopyVal_Arr(ctx, tmp));
-            func_00021250((V_1250 *)&((ArrObj_22C60 *)out)->vec, (R_1250 **)&v);
+            func_00021250((V_1250 *)&out->unk1C, (R_1250 **)&v);
         }
     }
 

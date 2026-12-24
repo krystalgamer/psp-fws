@@ -64,8 +64,8 @@ extern "C" void func_0001BB04(char *arg0, s32 arg1) {
     D_00061FCC = 0;
     D_00061FD0 = 0;
     D_00061FD4 = 0;
-    func_0001D6A8(arg0, 0);
-    func_0001C918((MusicMainObj *)arg0, 1);
+    func_0001D6A8((MusicPlayerObj *)arg0, 0);
+    func_0001C918((MusicPlayerObj *)arg0, 1);
 }
 
 extern "C" void func_0001BB90(char *arg0, s32 arg1) {
@@ -82,8 +82,8 @@ extern "C" void func_0001BB90(char *arg0, s32 arg1) {
     D_00061FCC = 0;
     D_00061FD0 = 0;
     D_00061FD4 = 0;
-    func_0001D6A8(arg0, 0);
-    func_0001C918((MusicMainObj *)arg0, 1);
+    func_0001D6A8((MusicPlayerObj *)arg0, 0);
+    func_0001C918((MusicPlayerObj *)arg0, 1);
 }
 
 Class_0005D078::~Class_0005D078() {
@@ -110,22 +110,13 @@ struct Entry1BE08 {
     s32 f04;
     s32 f08;
 };
-struct Obj1BE08 {
-    void *vt;
-    s32 f04;
-    s32 f08;
-    Entry1BE08 *f0C;
-    s32 f10;
-    u8 f14;
-    u8 f15[0x401];
-    u8 pad416[2];
-    s32 f418;
+struct Obj1BE08 : MusicPlayerObj {
     s32 Method_1BD04();
     s32 Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5);
 };
 
 s32 Obj1BE08::Method_1BD04() {
-    f14 = 1;
+    unk14 = 1;
     s32 r = func_0001E840();
     func_0001E978((s32) func_0001DF68);
     func_0001E8C0((s32) func_0001DBF0);
@@ -148,10 +139,10 @@ s32 Obj1BE08::Method_1BD04() {
     return r;
 }
 
-void func_0000166C(void *arg0) {
-    ((MusicPlayerObj *)arg0)->unk14 = 0;
+void func_0000166C(MusicPlayerObj *arg0) {
+    arg0->unk14 = 0;
     ((void (*)(void *)) func_0001E880)(arg0);
-    ((MusicPlayerObj *)arg0)->unk08 = 0;
+    arg0->unk08 = 0;
 }
 
 struct Item1BE08 {
@@ -170,25 +161,25 @@ void func_0001D0D4(void *, s32, s32);
 extern u8 D_00061FDA;
 }
 s32 Obj1BE08::Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
-    if (__builtin_expect(this->f14 == 0, 0)) {
+    if (__builtin_expect(this->unk14 == 0, 0)) {
         return 0x80040A00;
     }
     if (arg3 == 0) {
         arg1 = func_0001D144(this);
     }
-    arg1 = func_00016418(this->f04, arg1);
+    arg1 = func_00016418(this->unk04, (struct Node35 *)arg1);
     s32 idx = 0;
-    func_00017CF0(this->f04, arg1);
+    func_00017CF0(this->unk04, arg1);
     Entry1BE08 *arr = 0;
     s32 r = func_0001C1A0(this, &idx, arg1, arg4, &arr);
     if (r != 0) {
-        func_00017D0C(this->f04, arg1);
+        func_00017D0C(this->unk04, arg1);
         return r;
     }
     s32 extra = 0;
-    func_00017D0C(this->f04, this->f08);
-    this->f08 = arg1;
-    s32 count = func_000165FC(this->f04, arg1);
+    func_00017D0C(this->unk04, this->unk08);
+    this->unk08 = arg1;
+    s32 count = func_000165FC(this->unk04, arg1);
     if (arg5 != 0) {
         D_00061FDA = 1;
         func_0001EBC8();
@@ -197,18 +188,18 @@ s32 Obj1BE08::Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
     }
     s32 sel = arr[idx].f08;
     func_0001EA14((s32) arr, count, 0);
-    func_0001C66C((s32) this);
+    func_0001C66C(this);
     func_0001D1B0((MusicMainObj *)((s32) this));
-    this->f0C = arr;
-    Item1BE08 *it = (Item1BE08 *) func_00016774(this->f04, this->f08, sel);
+    this->unk0C = (s32)arr;
+    Item1BE08 *it = (Item1BE08 *) func_00016774(this->unk04, this->unk08, sel);
     if (it != 0) {
         void *nm = it->f10 ? it->f10 : &it->f14;
-        if (sce_paf_private_memcmp((s32) this->f15, (s32) nm, 0x401) == 0) {
-            extra = this->f418;
+        if (sce_paf_private_memcmp((s32) &this->unk15, (s32) nm, 0x401) == 0) {
+            extra = this->unk418;
         } else {
             extra = 0;
         }
-        func_0001D6A8((char *) this, 0);
+        func_0001D6A8(this, 0);
         if (__builtin_expect(arg4 != 0, 1)) {
             func_0001D0D4(this, idx, extra);
         }
@@ -259,12 +250,12 @@ extern "C" s32 func_0001C088(void *arg0, s32 arg1, s32 arg2) {
     s32 n;
     s32 i;
     if (arg2 == 0) {
-        s32 r = func_0001C8A8(arg0);
+        s32 r = func_0001C8A8((MusicPlayerObj *)arg0);
         func_0001A80C(arg1, r);
         return -1;
     }
     n = func_000166C4(*(s32 *)((char *)arg0 + 4));
-    if (func_0001C8A8(arg0) != 0) {
+    if (func_0001C8A8((MusicPlayerObj *)arg0) != 0) {
         for (i = 0; i < n; i++) {
             if (arg2 == func_0001C3A4((MusicMainObj *)(arg0), i, arg1)) {
                 func_0001A970(arg1, i);

@@ -71,13 +71,13 @@ extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
     }
 }
 
-extern "C" void func_00042470(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void func_00042470(MusicMsgSlot *arg0, s32 arg1, s32 arg2) {
     if (D_000630D8 != 0) {
-        func_0002DC5C(arg0 + 0xC);
-        ((MusicMsgSlot *)arg0)->unk1C = (void *)arg2;
-        ((MusicMsgSlot *)arg0)->unk20 = (void *)arg1;
-        func_0002DA7C(arg0 + 4, D_00061C68);
-        func_0002DC98(arg0 + 0xC);
+        func_0002DC5C((volatile s32 *)((u8 *)arg0 + 0xC));
+        arg0->unk1C = (void *)arg2;
+        arg0->unk20 = (void *)arg1;
+        func_0002DA7C((u8 *)arg0 + 4, D_00061C68);
+        func_0002DC98((s32)((u8 *)arg0 + 0xC));
     }
 }
 

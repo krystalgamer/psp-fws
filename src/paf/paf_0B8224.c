@@ -848,7 +848,7 @@ void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1) {
     var_a2 = arg0->unk4;
     temp_v0 = arg0->unk8;
     if (temp_v0 < (var_a2 + 1)) {
-        func_000B9864((s32) arg0, temp_v0 + 0xA);
+        func_000B9864((struct Vec_B9864 *) arg0, temp_v0 + 0xA);
         var_a2 = arg0->unk4;
     }
     temp_v1 = arg0->unk0 + (var_a2 * 0xC);
@@ -868,8 +868,7 @@ struct Vec_B9864 {
     int cap;
 };
 
-extern "C" s32 func_000B9864(s32 a_, s32 n) {
-    Vec_B9864 *a = (Vec_B9864 *) a_;
+extern "C" s32 func_000B9864(Vec_B9864 *a, s32 n) {
     typedef VStr_B9864 T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

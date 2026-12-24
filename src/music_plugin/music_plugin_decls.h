@@ -407,7 +407,7 @@ public:
 /* vtable _ZTV16Class_0005E038_2 is data (vptr = label - 8 + 8) */
 class Class_0005E038_2 {
 public:
-    s8 unk4;
+    u8 unk4;
     u8 pad5[0x3];
     s32 unk8;
     s32 unkC;
@@ -4960,7 +4960,7 @@ extern u32 D_00061CA4;
 extern paf::View *D_00061DFC;
 extern paf::View *D_00061E00;
 extern s32 D_00061E14;
-extern s32 D_00061E1C;
+extern MusicPlayerObj *D_00061E1C;
 extern s32 D_00061E34;
 extern vsh::MessageDialog *D_00061E3C;
 extern paf::PhWidget *D_00061E44;
@@ -5319,7 +5319,7 @@ void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
 M2C_UNK func_0000150C(s32, s32, s32);
 M2C_UNK func_000015C0(struct VStr178 *obj, s32, s32);
 #endif
-void func_0000166C(void *arg0);
+void func_0000166C(MusicPlayerObj *arg0);
 void func_00001B64(void);
 M2C_UNK func_00001BBC(...);
 s32 func_00002BA8(s32);
@@ -5552,12 +5552,12 @@ s32 func_0001C594(MusicPlayerObj *arg0);
 s32 func_0001C5CC(MusicPlayerObj *arg0);
 s32 func_0001C604(MusicPlayerObj *arg0);
 s32 func_0001C638(MusicPlayerObj *arg0);
-void func_0001C66C(s32 arg0);
-s32 func_0001C7B4(s32 arg0);
+void func_0001C66C(MusicPlayerObj *arg0);
+s32 func_0001C7B4(MusicPlayerObj *arg0);
 s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32);
-s32 func_0001C8A8(void *arg0);
-s32 func_0001C918(MusicMainObj *obj, s32 arg1);
-s32 func_0001C970(s32 arg0);
+s32 func_0001C8A8(MusicPlayerObj *arg0);
+s32 func_0001C918(MusicPlayerObj *obj, s32 arg1);
+s32 func_0001C970(MusicPlayerObj *arg0);
 s32 func_0001C980(s32 arg0, s32 arg1);
 s32 func_0001C990(s32 arg0, s32 arg1);
 s32 func_0001C9A0(s32 arg0, s32 arg1);
@@ -5571,7 +5571,7 @@ s32 func_0001D114(s32, s32);
 s32 func_0001D1B0(MusicMainObj *s32);
 s32 func_0001D230(s32, s32);
 void func_0001D3D0(s32 **arg0);
-s32 func_0001D6A8(void *arg0, s32 arg1);
+s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1);
 s32 func_0001DC88(MusicVer201 *arg0);
 s32 func_0001DF68(s32 arg0);
 s32 func_0001DFA4(s32 arg0);
@@ -5919,10 +5919,10 @@ void func_0002CC1C(void *arg0);
 void func_0002CC40(s32 **arg0);
 void func_0002CC78(s32 **arg0);
 void func_0002CCB0(s32 **arg0);
-s32 func_0002CD64(s32);
-s32 func_0002CDB0(void *arg0, s32 arg1);
+s32 func_0002CD64(Class_0005E038_2 *);
+s32 func_0002CDB0(Class_0005E038_2 *arg0, s32 arg1);
 s32 func_0002CE18(MusicMainObj *arg0);
-s32 func_0002CE34(MusicMainObj *arg0, void *arg1, u32 arg2, s32 *arg3);
+s32 func_0002CE34(Class_0005E038_2 *arg0, void *arg1, u32 arg2, s32 *arg3);
 s32 func_0002CE74(MusicMainObj *arg0, s32 arg1);
 s32 func_0002CE88(s32, s32, s32);
 s32 func_0002CECC(s32 *obj, s32 arg1);
@@ -6303,7 +6303,7 @@ s32 func_00041800(s32 arg0);
 s32 func_00041948(void);
 void func_00041A1C_h(void *arg0, s32 arg1);
 void func_00041A60(MusicFlagObj *arg0);
-void func_00041A6C(MusicFlags *arg0);
+void func_00041A6C(MusicFlagObj *arg0);
 void func_00041A78(void);
 void func_00041A80(s32 arg0);
 void func_00041AE4(s32 *arg0);
@@ -6526,8 +6526,8 @@ void func_0004A9A8(s32 **arg0);
 void func_0004A9B8(s32 **arg0);
 s32 func_0004AD0C(const void *p);
 s32 func_0004AD44(s32 arg0);
-s32 func_0004AD6C(void *arg0);
-u8 func_0004AD84(void *arg0);
+s32 func_0004AD6C(MusicFlags *arg0);
+u8 func_0004AD84(MusicFlags *arg0);
 void func_0004AD8C(s32 arg0);
 s32 func_0004AFCC(s32);
 const char *func_0004AF78(s32 arg0);
@@ -6544,7 +6544,7 @@ void func_0004B910(MusicFlags *arg0);
 void func_0004B918(void *arg0);
 void func_0004B920(void);
 void func_0004B928(s32 arg0);
-s32 func_0004B9C0(void *arg0);
+s32 func_0004B9C0(MusicFlags *arg0);
 s32 func_000257B4(char *arg0);
 s32 func_00025864(s32 arg0);
 s32 func_00017D28(s32 arg0, s32 arg1, u8 arg2);
@@ -6644,8 +6644,8 @@ void func_00054B6C(s32 *arg0);
 void func_00054BB4(s32 *arg0);
 void func_00055424(s32 *arg0);
 void func_0005546C(s32 *arg0);
-u8 func_0004B9DC(void *arg0);
-s32 func_0004BA80(void *arg0);
+u8 func_0004B9DC(MusicFlags *arg0);
+s32 func_0004BA80(MusicFlags *arg0);
 s32 func_0004BAA4(void *arg0);
 s32 func_0004BAC8(void *arg0);
 #if FW_VERSION == 100
@@ -6654,12 +6654,12 @@ s32 func_0004B9F8(s32 arg0);
 void func_0004B9F8(s32 arg0);
 #endif
 #if FW_VERSION == 100
-s32 func_0004BA14(void *arg0);
+s32 func_0004BA14(MusicFlags *arg0);
 #else
-void func_0004BA14(void *arg0);
+void func_0004BA14(MusicFlags *arg0);
 #endif
-void func_0004BA38(void *arg0);
-void func_0004BA5C(void *arg0);
+void func_0004BA38(MusicFlags *arg0);
+void func_0004BA5C(MusicFlags *arg0);
 #if FW_VERSION == 100
 void func_0004BAEC(void *arg0);
 #endif

@@ -4870,8 +4870,8 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000F2A4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_0000C5E4(void *arg0) {
-    sceKernelSignalSema((*(u32 *)((SceWlanMac250 *)arg0)->sync->buf), 1);
+s32 func_0000C5E4(SceWlanMac250 *arg0) {
+    sceKernelSignalSema((*(u32 *)arg0->sync->buf), 1);
     return 0;
 }
 #endif

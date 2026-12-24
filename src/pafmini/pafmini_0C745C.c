@@ -300,7 +300,8 @@ extern u16 D_0013490C, D_0013490E, D_00134910, D_00134912, D_00134914, D_0013491
 extern u8 D_00134B64[], D_00134AF8[], D_00134B5C[];
 extern u8 D_00134B05;
 extern s16 D_00136CD6;
-extern u8 D_00137BEC[], D_00137BF0[];
+extern struct S_E33B8_Out D_00137BEC;
+extern u8 D_00137BF0[];
 
 s32 func_000C8904(s16 arg0) {
     s16 f02;
@@ -439,13 +440,13 @@ s32 func_000C8904(s16 arg0) {
         f02 = 1;
     }
     if (f06 == 0 && f02 > 0 && f18->f02 - f18->f06 >= 2 && (f10[2] & 9) &&
-        ((struct S_E33B8_Out *)D_00137BEC)->in.arr[f0C + f18->f06] == 0xAF &&
-        ((struct S_E33B8_Out *)D_00137BEC)->in.arr[f0C + f18->f06 + 1] == 0xC3) {
+        D_00137BEC.in.arr[f0C + f18->f06] == 0xAF &&
+        D_00137BEC.in.arr[f0C + f18->f06 + 1] == 0xC3) {
         f02 = 1;
     }
     if (f06 == 0 && f02 > 0 && f18->f02 - f18->f06 >= 3 && (f10[3] & 0x60) &&
-        ((struct S_E33B8_Out *)D_00137BEC)->in.arr[f0C + f18->f06 + 1] == 0xAF &&
-        ((struct S_E33B8_Out *)D_00137BEC)->in.arr[f0C + f18->f06 + 2] == 0xB6) {
+        D_00137BEC.in.arr[f0C + f18->f06 + 1] == 0xAF &&
+        D_00137BEC.in.arr[f0C + f18->f06 + 2] == 0xB6) {
         f02 = 1;
     }
     if (f06 != 0) {

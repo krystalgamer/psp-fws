@@ -1544,15 +1544,15 @@ extern "C" void *func_000CBF80(paf::PhWidget *parent, void *a1, s32 a2, void *a3
     if (w == 0) return 0;
     func_0000202C((s32) ((u8 *) w + 4), (s32) D_001992C4);
     set_v50_CBF80(w, vec4(0.1f, 0.1f, 0.1f, 0.7f));
-    void *mb = ::operator new(0x100);
+    Dlg_CB1C8 *mb = (Dlg_CB1C8 *)::operator new(0x100);
     func_000C9540(mb, w, a3, &D_001A4628, 0, a4);
     if (__builtin_expect(mb != 0, 0)) {
         ((void (*)(void *, void *)) func_000CB824)(mb, a1);
         *(u32 *) ((u8 *) w + 0x14) |= 0x90;
         w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_CA670::OnEv1, mb);
         func_000CBC30((Unk_func_000CBC30_0 *) mb, a2);
-        ((Dlg_CB1C8 *)mb)->Method((void *)0);
-        ((Dlg_CB1C8 *)mb)->Method((void *)1);
+        mb->Method((void *)0);
+        mb->Method((void *)1);
     }
     return mb;
 }

@@ -172,13 +172,13 @@ s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
 INCLUDE_ASM("nonmatchings/music_plugin_0003C71C", func_0003D2C8);
 #endif
 
-extern "C" s32 func_0003D3B0(s32 arg0) {
+extern "C" s32 func_0003D3B0(MusicFileObj *arg0) {
     s32 r;
-    char *p = ((MusicFileObj *)arg0)->path;
+    char *p = arg0->path;
     if (p != 0) {
         if (*p != 0) {
             if (func_0003E870(p) != 0) {
-                r = sceIoRemove(((MusicFileObj *)arg0)->path) >= 0 ? 0 : 0x80070005;
+                r = sceIoRemove(arg0->path) >= 0 ? 0 : 0x80070005;
             } else r = 0;
         } else r = 0;
     } else r = 0;

@@ -86,11 +86,11 @@ void func_0004B928(s32 arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B930);
 
-s32 func_0004B9C0(void *arg0) {
+s32 func_0004B9C0(MusicFlags *arg0) {
     return func_0004AD6C(arg0);
 }
 
-u8 func_0004B9DC(void *arg0) {
+u8 func_0004B9DC(MusicFlags *arg0) {
     return func_0004AD84(arg0);
 }
 
@@ -104,19 +104,19 @@ void func_0004B9F8(s32 arg0) {
 }
 #endif
 
-void func_0004BA14(void *arg0) {
+void func_0004BA14(MusicFlags *arg0) {
     func_0004B074(func_0004B9DC(arg0));
 }
 
-void func_0004BA38(void *arg0) {
+void func_0004BA38(MusicFlags *arg0) {
     func_0004B080(func_0004B9DC(arg0));
 }
 
-void func_0004BA5C(void *arg0) {
+void func_0004BA5C(MusicFlags *arg0) {
     func_0004B08C(func_0004B9DC(arg0));
 }
 
-s32 func_0004BA80(void *arg0) {
+s32 func_0004BA80(MusicFlags *arg0) {
     return func_0004B098(func_0004B9C0(arg0));
 }
 
@@ -129,7 +129,7 @@ s32 func_0004BAC8(void *arg0) {
 }
 
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = 0;
     this->unk18 = 0;
     this->unk1C = 0;
@@ -137,7 +137,7 @@ Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
 }
 
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = arg1;
     this->unk18 = arg2;
     this->unk1C = arg3;
@@ -329,11 +329,11 @@ extern "C" s32 func_0004B930(u8 *a, s32 b) {
     return 1;
 }
 
-s32 func_0004B9C0(void *arg0) {
+s32 func_0004B9C0(MusicFlags *arg0) {
     return func_0004AD6C(arg0);
 }
 
-u8 func_0004B9DC(void *arg0) {
+u8 func_0004B9DC(MusicFlags *arg0) {
     return func_0004AD84(arg0);
 }
 
@@ -348,24 +348,24 @@ void func_0004B9F8(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_0004BA14(void *arg0) {
+s32 func_0004BA14(MusicFlags *arg0) {
     return func_0004B074(func_0004B9DC(arg0));
 }
 #else
-void func_0004BA14(void *arg0) {
+void func_0004BA14(MusicFlags *arg0) {
     func_0004B074(func_0004B9DC(arg0));
 }
 #endif
 
-void func_0004BA38(void *arg0) {
+void func_0004BA38(MusicFlags *arg0) {
     func_0004B080(func_0004B9DC(arg0));
 }
 
-void func_0004BA5C(void *arg0) {
+void func_0004BA5C(MusicFlags *arg0) {
     func_0004B08C(func_0004B9DC(arg0));
 }
 
-s32 func_0004BA80(void *arg0) {
+s32 func_0004BA80(MusicFlags *arg0) {
     return func_0004B098(func_0004B9C0(arg0));
 }
 
@@ -378,7 +378,7 @@ s32 func_0004BAC8(void *arg0) {
 }
 
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = 0;
     this->unk18 = 0;
     this->unk1C = 0;
@@ -386,7 +386,7 @@ Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
 }
 
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 0xC));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
     this->unk14 = arg1;
     this->unk18 = arg2;
     this->unk1C = arg3;

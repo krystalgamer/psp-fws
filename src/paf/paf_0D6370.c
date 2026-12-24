@@ -1374,12 +1374,12 @@ int paf::PhWidget::SetAnim(int animId, float duration, float delay, int ease, co
         break;
     case 0x1000008:
         if (immediate) {
-            ((WSetAnim *)this)->v29(0x17, target);
+            vfunc74(0x17, target);
             return 0;
         }
         {
             vec4 v;
-            ((WSetAnim *)this)->v37(0x17, v);
+            vfunc94(0x17, v.x);
             slot[0] = v;
             cb = (void *)func_000D94E0;
         }

@@ -165,18 +165,9 @@ extern "C" {
 s32 func_000C5AB4(void *, void *, u16, void *);
 void func_000C5D04(void *, void *, u16, void *);
 }
-struct Surf_7C264 {
-    u8 pad0[0x18];
-    s32 w;
-    s32 h;
-    u8 pad20[0x24];
-    s32 stride;
-    void *Lock() { return (void *)((paf::Surface *)this)->Lock(); }
-    void Unlock() { ((paf::Surface *)this)->Unlock(); }
-};
 struct RCPtr_7C264 {
-    Surf_7C264 *p;
-    Surf_7C264 *operator->() { return p; }
+    paf::Surface *p;
+    paf::Surface *operator->() { return p; }
 };
 struct Font_7C264 {
     u8 pad0[0x18];
@@ -201,23 +192,21 @@ struct DrawCtx_7C264 {
     u16 pad52;
     void *buf;
 };
-extern "C" s32 func_0007C264(void *a0, void *surfPtr_, s32 x, s32 y, const void *str_, u32 len, void *font_, void *kernCtx) {
-    RCPtr_7C264 &surfPtr = *(RCPtr_7C264 *)surfPtr_;
-    const u16 *str = (const u16 *)str_;
+extern "C" s32 func_0007C264(void *a0, RCPtr_7C264 *surfPtr_, s32 x, s32 y, const u16 *str, u32 len, Font_7C264 *font, void *kernCtx) {
+    RCPtr_7C264 &surfPtr = *surfPtr_;
     Glyph_7C264 g;
     DrawCtx_7C264 dc;
-    void *buf = surfPtr->Lock();
+    void *buf = (void *)surfPtr->Lock();
     if (buf != 0) {
         dc.buf = buf;
-        Surf_7C264 *s = surfPtr.p;
-        s32 sw = s->w;
-        s32 sh = s->h;
-        s32 ss = s->stride;
+        paf::Surface *s = surfPtr.p;
+        s32 sw = s->width;
+        s32 sh = s->height;
+        s32 ss = *(s32 *)((u8 *)s + 0x44);
         dc.f00 = 0;
         dc.w = sw;
         dc.h = sh;
         dc.stride = ss;
-        Font_7C264 *font = (Font_7C264 *)font_;
         s32 asc = font->ascender;
         if (len != 0) {
             s32 cy = y + asc;

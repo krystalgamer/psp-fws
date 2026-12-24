@@ -113,7 +113,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005AA20);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_000610F0::Class_000610F0() : unk4(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 8));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 8));
 
 }
 
@@ -555,7 +555,7 @@ void func_00056A88(void) {
 }
 
 Class_000610F0::Class_000610F0() : unk4(-1) {
-    func_00041A6C((MusicFlags *)((u8 *) this + 8));
+    func_00041A6C((MusicFlagObj *)((u8 *) this + 8));
 
 }
 

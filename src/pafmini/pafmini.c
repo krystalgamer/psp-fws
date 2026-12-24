@@ -21,7 +21,7 @@ void func_000029F8(V_000029F8 *, int);
 struct S2B94; S2B94 *func_00002B94(S2B94 *, const char *, int);
 Ss_2F1C *func_00002F1C(Ss_2F1C *, Ss_2F1C *);
 void func_000050EC(s32, s32);
-void func_00005338(char *);
+void func_00005338(paf::View *);
 void func_000053E4(int *);
 void func_00005D80(s32, s32, s32);
 int func_000090CC(void *, void *, int (*)(void *, void *), void *);
@@ -3228,17 +3228,17 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00004A88);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00005338(char *t) {
+extern "C" void func_00005338(paf::View *t) {
     s32 sp[2];
-    if (*(s32 *)(t + 0x50) != 0 && (*(u32 *)(t + 0x1C4) & 1)) {
-        if (!PAF_Resource_DOMGetNodeTable(*(s32 *)(t + 0x50), 0x800, &sp[0])) {
+    if (*(s32 *)((char *)t + 0x50) != 0 && (*(u32 *)((char *)t + 0x1C4) & 1)) {
+        if (!PAF_Resource_DOMGetNodeTable(*(s32 *)((char *)t + 0x50), 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
-                ((paf::View *)t)->PageOpen((void *)sp[1], 0, 0);
-                if (*(u32 *)(t + 0x1C4) & 2) ((paf::View *)t)->PageActivate((void *)sp[1]);
+                t->PageOpen((void *)sp[1], 0, 0);
+                if (*(u32 *)((char *)t + 0x1C4) & 2) t->PageActivate((void *)sp[1]);
             }
         }
     }
-    void (*cb)(char *) = *(void (**)(char *))(t + 0x20);
+    void (*cb)(paf::View *) = *(void (**)(paf::View *))((char *)t + 0x20);
     if (__builtin_expect(cb != 0, 0)) cb(t);
 }
 #else
@@ -5413,8 +5413,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F50);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00009F74(void *t, const char *s);
-extern "C" void func_00009F74(void *t, const char *s) { void *r = (void *)((paf::View *)t)->GetSound(s); if (r) ((void(*)(void *,void *))func_00009F50)(t, r); }
+extern "C" void func_00009F74(paf::View *t, const char *s);
+extern "C" void func_00009F74(paf::View *t, const char *s) { void *r = (void *)t->GetSound(s); if (r) ((void(*)(void *,void *))func_00009F50)(t, r); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 
