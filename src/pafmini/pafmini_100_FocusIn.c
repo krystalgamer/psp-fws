@@ -2389,13 +2389,19 @@ void func_0008CFC0(struct PafAppearB60 *arg0, float fparg0) {
 struct Appear_8CFE0 {
     void *vt;
     paf::PhWidget *widget;
-    u8 pad8[0xB64 - 8];
+    u8 pad8[0x20 - 8];
+    paf::PhSPrim prim20;
+    u8 padE0[0x7A0 - 0xE0];
+    paf::PhSPrim prim7A0;
+    u8 pad860[0xB60 - 0x860];
+    float fB60;
     u32 flagsB64;
     u8 padB68[8];
     float txB70;
     float tyB74;
     float tzB78;
     void Method();
+    s32 UpdateBar();
 };
 void Appear_8CFE0::Method() {
     paf::PhWidget *p = widget;
@@ -2416,17 +2422,16 @@ struct K8D0B8b { float v, pad[3]; };
 extern "C" const K8D0B8 D_00106F24 = {0.5f};
 extern "C" const K8D0B8b D_00106F28 = {1.0f, {0.0f, 0.0f, 0.0f}};
 
-extern "C" s32 func_0008D0B8(s32 s) {
-    char *self = (char *) s;
+s32 Appear_8CFE0::UpdateBar() {
     vec4 v;
-    ((int (*)(void *, int, void *)) func_00055480)(self + 0x20, 0x12, &v);
-    vec4 a(v.x * (*(float *) (self + 0xB60) * D_00106F24.v - D_00106F24.v), 0.0f, 0.0f, D_00106F28.v);
-    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x10, *(const vec4 *)(&a));
-    a.x = v.x * *(float *) (self + 0xB60);
+    ((int (*)(void *, int, void *)) func_00055480)(&prim20, 0x12, &v);
+    vec4 a(v.x * (fB60 * D_00106F24.v - D_00106F24.v), 0.0f, 0.0f, D_00106F28.v);
+    prim7A0.SetStyle(0x10, *(const vec4 *)(&a));
+    a.x = v.x * fB60;
     a.y = v.y;
     a.z = v.z;
     a.w = D_00106F28.v;
-    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x12, *(const vec4 *)(&a));
+    prim7A0.SetStyle(0x12, *(const vec4 *)(&a));
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_00106F38);

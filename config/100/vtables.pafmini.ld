@@ -586,6 +586,8 @@ func_0008CE0C = _ZN7O_8CE0C6SetTexEPPvi;
 func_0008CE94 = _ZN12Appear_8CE946MethodEP4vec4;
 func_0008CF28 = _ZN12Appear_8CF286MethodEv;
 func_0008CFE0 = _ZN12Appear_8CFE06MethodEv;
+func_0008D0B8 = _ZN12Appear_8CFE09UpdateBarEv;
+func_0008E568 = _ZN10Appear_1049UpdatePosEv;
 /* Batch 8b: Appear/Dlg 1.00 methods */
 func_0007A5D0 = _ZN9Obj_7A5D05Draw1Ei;
 func_0007A714 = _ZN9Obj_7A5D05Draw2Ei;
