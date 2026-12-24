@@ -1825,8 +1825,8 @@ void func_000218C4(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021040);
 
-void func_000210CC(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_000210CC(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_000217CC((s32) arg0, arg1);
@@ -1835,8 +1835,8 @@ void func_000210CC(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021100);
 
-void func_00021194(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_00021194(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_000218DC((s32) arg0, arg1);
@@ -1851,17 +1851,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000212DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021358);
 
-void func_000214B0(void *arg0) {
+void func_000214B0(struct PSJSVec *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSVec *) arg0)->cap;
-    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
-    ((struct PSJSVec *) arg0)->count = temp_v0;
+    temp_v1 = arg0->cap;
+    temp_v0 = arg0->count - 1;
+    arg0->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_000219F4(arg0, temp_v1 - 0xA);
+        func_000219F4((void *)arg0, temp_v1 - 0xA);
     }
 }
 

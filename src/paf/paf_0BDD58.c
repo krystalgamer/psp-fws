@@ -349,9 +349,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRf);
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
 #if FW_VERSION == 100
-extern "C" s32 func_000693F8(s32 o_, s32 k, s32 out_) {
-    char *o = (char *)o_;
-    s32 *out = (s32 *)out_;
+extern "C" s32 func_000693F8(char *o, s32 k, s32 *out) {
     if (k < 13) return ((paf::PhSRender const *)(*(void **)(o + 8)))->GetStyle(k, *(int *)(out));
     register s32 v __asm__("$2"); /* stand-in */
     switch (k) {

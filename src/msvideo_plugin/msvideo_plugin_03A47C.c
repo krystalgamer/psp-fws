@@ -574,7 +574,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D8C0);
 #if FW_VERSION == 100
 s32 func_0002D964(s32 a0, s32 *a1, s32 *a2) {
     s32 r = 0x2003;
-    s32 v = func_0003E62C((void *)(a0 + 0x178), a1, a2);
+    s32 v = func_0003E62C((MsvAtom21C *)(a0 + 0x178), a1, a2);
     if (v == 0) *a1 = *a1 + 1;
     if (v != 7) r = v;
     return r;

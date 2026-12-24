@@ -252,16 +252,16 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DADE8);
 
 #if FW_VERSION == 100
 extern M2C_UNK D_00199E60;
-extern "C" void func_000814D4(void *arg0);
-extern "C" void func_000814D4(void *arg0) {
+extern "C" void func_000814D4(struct PafScreenRef *arg0);
+extern "C" void func_000814D4(struct PafScreenRef *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    struct PSJSRefObj *temp_v1;
 
-    temp_v1 = (void *) ((struct PafScreenRef *) arg0)->ref34;
-    ((struct PafScreenRef *) arg0)->vtable = &D_00199E60;
+    temp_v1 = (struct PSJSRefObj *) arg0->ref34;
+    arg0->vtable = &D_00199E60;
     if (temp_v1 != NULL) {
-        temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1;
-        ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0;
+        temp_v0 = temp_v1->refCount - 1;
+        temp_v1->refCount = temp_v0;
         if (temp_v0 <= 0) {
             void **vt = *(void ***) temp_v1;
             ((void (*)(void *)) vt[1])(temp_v1);
@@ -396,7 +396,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 
 #if FW_VERSION == 100
 extern "C" s32 func_000EF07C(void *, void *);
-extern "C" void func_000DBAA0(char *);
+extern "C" void func_000DBAA0(struct PafDListNode **);
 extern "C" void func_000DADE8(char *);
 class Class_00199E70 : public paf::PhWidget {
 public:
@@ -406,7 +406,7 @@ Class_00199E70::~Class_00199E70() {
     void *a = *(void **)((char *)this + 0x1D0);
     func_000EF07C(a, this);
     ((void(*)(void *))func_000DBB18)((char *)this + 0x470);
-    func_000DBAA0((char *)this + 0x460);
+    func_000DBAA0((struct PafDListNode **)((char *)this + 0x460));
     func_000DADE8((char *)this + 0x420);
 }
 #else
@@ -527,7 +527,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
 
 #if FW_VERSION == 100
 struct DL;
-extern "C" void func_000DBB58(void *arg0);
+extern "C" void func_000DBB58(struct PafDListHead *arg0);
 extern "C" void func_000DBBC4(DL *l, s32 x);
 extern "C" void func_000DB7F0(void *, int, char *);
 extern "C" void func_000DB934(void *);
@@ -548,7 +548,7 @@ void Scene_DB708::DrawScene() {
     if (this->dirty480 != 0) {
         char *head;
         struct { char *p; int pad[3]; } it;
-        func_000DBB58(&this->list460);
+        func_000DBB58((struct PafDListHead *)&this->list460);
         func_000DBBC4((DL *) &this->list460, (s32) this->unk470);
         head = this->list460;
         it.p = *(char **) (head + 4);
@@ -752,18 +752,17 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBA64);
 #endif
 
 #if FW_VERSION == 100
-void func_000DBAA0(char *arg0_) {
-    void **arg0 = (void **)arg0_;
-    void *temp_s0;
-    void *var_a0;
-    void *var_s1;
+void func_000DBAA0(struct PafDListNode **arg0) {
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *var_a0;
+    struct PafDListNode *var_s1;
 
     var_a0 = *arg0;
-    var_s1 = (void *) ((struct PafDListNode *) var_a0)->prev;
+    var_s1 = var_a0->prev;
     if (var_s1 != var_a0) {
         do {
-            temp_s0 = (void *) ((struct PafDListNode *) var_s1)->prev;
-            ((s32(*)(...))func_000DBB18)(var_s1 + 8);
+            temp_s0 = var_s1->prev;
+            ((s32(*)(...))func_000DBB18)((char *)var_s1 + 8);
             sce_paf_private_free2(var_s1);
             var_a0 = *arg0;
             var_s1 = temp_s0;
@@ -794,28 +793,28 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB18);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000DBB58(void *arg0);
-void func_000DBB58(void *arg0) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v0;
-    void *temp_s0;
-    void *var_s1;
+extern "C" void func_000DBB58(struct PafDListHead *arg0);
+void func_000DBB58(struct PafDListHead *arg0) {
+    struct PafDListNode *temp_v0;
+    struct PafDListNode *var_v0;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *var_s1;
 
-    var_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
-    var_s1 = (void *) ((struct PafDListNode *) var_v0)->prev;
+    var_v0 = arg0->head;
+    var_s1 = var_v0->prev;
     if (var_s1 != var_v0) {
         do {
-            temp_s0 = (void *) ((struct PafDListNode *) var_s1)->prev;
-            ((s32(*)(...))func_000DBB18)(var_s1 + 8);
+            temp_s0 = var_s1->prev;
+            ((s32(*)(...))func_000DBB18)((char *)var_s1 + 8);
             sce_paf_private_free2(var_s1);
-            var_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
+            var_v0 = arg0->head;
             var_s1 = temp_s0;
         } while (temp_s0 != var_v0);
     }
-    ((struct PafDListNode *) var_v0)->prev = (struct PafDListNode *) var_v0;
-    ((struct PafDListHead *) arg0)->count = 0;
-    temp_v0 = (M2C_UNK *) ((struct PafDListHead *) arg0)->head;
-    *temp_v0 = temp_v0;
+    var_v0->prev = var_v0;
+    arg0->count = 0;
+    temp_v0 = arg0->head;
+    temp_v0->next = temp_v0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB58);

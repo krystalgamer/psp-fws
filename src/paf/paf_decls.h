@@ -2938,7 +2938,8 @@ struct Unk_func_000580D8_0 {
 };
 
 struct Unk_func_00058420_0 {
-    u8 pad0[0x10];
+    u8 err;
+    u8 pad1[0xF];
     s32 unk10;
     u8 pad14[0x44];
     s32 unk58;
@@ -9580,7 +9581,7 @@ s32 func_000692CC(s32, s32);
 s32 func_00069398(s32, s32);
 u32 func_000693AC(struct Unk_func_000693AC_0 *arg0, s32 arg1, u32 arg2, s32 arg3);
 #if FW_VERSION == 100
-s32 func_000693F8(s32, s32, s32);
+s32 func_000693F8(char *o, s32 k, s32 *out);
 #else
 s32 func_000693F8(s32, s32);
 #endif
@@ -9699,7 +9700,7 @@ void func_0007AB7C(struct Unk_func_0007AB7C_0 *arg0);
 void func_0007B0E4(void);
 void func_0007B184(void);
 void func_0007B43C(VecHeader *arg0);
-s32 func_0007B9F8(void *arg0);
+s32 func_0007B9F8(struct PafSurfInfo *arg0);
 void func_0007BABC(struct Unk_func_0007BABC_0 *arg0);
 s32 func_0007BE50(struct Unk_func_0007BE50_0 *arg0);
 s32 func_0007BF84(s32);

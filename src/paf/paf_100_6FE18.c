@@ -56,17 +56,17 @@ extern "C" void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)sce_paf_
 
 
 
-extern "C" void func_000C8C9C(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v1;
+extern "C" void func_000C8C9C(struct PafDListNodeC **arg0) {
+    struct PafDListNodeC *temp_s0;
+    struct PafDListNodeC *var_a0;
+    struct PafDListNodeC *var_v1;
 
     var_a0 = *arg0;
-    var_v1 = (void *) ((struct PafDListNode *) var_a0)->prev;
+    var_v1 = var_a0->prev;
     if (var_v1 != var_a0) {
         do {
-            ((struct PafDListNodeC *) var_v1)->vtC = &D_00199AF8;
-            temp_s0 = (void *) ((struct PafDListNode *) var_v1)->prev;
+            var_v1->vtC = &D_00199AF8;
+            temp_s0 = var_v1->prev;
             sce_paf_private_free2(var_v1);
             var_a0 = *arg0;
             var_v1 = temp_s0;

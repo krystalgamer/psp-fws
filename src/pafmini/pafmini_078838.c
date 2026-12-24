@@ -21,8 +21,7 @@ struct PhListGrpWrap_78838 {
 #define PHL_GR (*(PafArray<PhListGroup> *) (self + 0x6B8))
 #define PHL_GW (*(PhListGrpWrap_78838 *) (self + 0x6B8))
 
-extern "C" s32 func_00078838_v100(s32 self_, s32 arg1, s32 id) {
-    char *self = (char *) self_;
+extern "C" s32 func_00078838_v100(char *self, s32 arg1, s32 id) {
     int ret = 0;
     int idx = id & 0xFFFF;
     u32 grp = ((u32) id >> 16) % (u32) (*(s32 *) (self + 0x33C) + 1);

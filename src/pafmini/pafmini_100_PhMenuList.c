@@ -394,7 +394,7 @@ s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     if ((arg2 & 0xFFFF) != 0xA) {
-        return func_00078838_v100((s32) arg0, arg1, arg2);
+        return func_00078838_v100((char *) arg0, arg1, arg2);
     }
     temp_v0 = ((struct PafMenuListObj *) arg0)->sub6FC;
     return ((struct PafMenuListVt *) *temp_v0)->vB0(temp_v0, arg1, 0);

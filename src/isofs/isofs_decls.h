@@ -407,7 +407,7 @@ s32 func_00000440(struct Unk_func_00000440_0 *arg0);
 s32 func_00000494(IsofsUnit *unit, s32 count);
 s32 func_000004E4(struct Unk_func_000004E4_0 *arg0, s32 arg1);
 s32 func_00000620(void);
-s32 func_0000065C(s32 arg0);
+s32 func_0000065C(SceIsofsMgr *arg0);
 s32 func_000006EC(void);
 s32 func_00000790(s32);
 void func_000007FC(IsofsFdw *fdw, s32 count);
@@ -431,7 +431,7 @@ void func_00003AE8(void *arg0);
 s32 func_00003BB4(struct Unk_func_00003BB4_0 *arg0);
 s32 func_00004024(IsofsUnit *unit, s32 unitNum);
 s32 func_00004064(s32 arg0);
-s32 func_00004DB0(void);
+SceIsofsMgr *func_00004DB0(void);
 s32 func_00004E30(s32);
 s32 func_00004F08(void);
 s32 func_00004F74(void);
@@ -451,7 +451,7 @@ s32 func_0000506C(u32 arg0);
 void func_000050CC(SceIsofsMgr *arg0);
 s32 func_000054D4(s32 arg0);
 #if FW_VERSION >= 280
-s32 func_00005908(void *arg0);
+s32 func_00005908(SceIsofsMgr *arg0);
 #else
 s32 func_00005908(SceIoIob *iob, const char *path);
 #endif

@@ -5042,7 +5042,18 @@ extern s32 D_00062F1C;
 extern M2C_UNK D_00062F20;
 #endif
 #if FW_VERSION == 100
-extern void *D_0006306C;
+typedef struct MusicCodecOps {
+    s32 (*play)(s32, s32, s32, s32, s32, void *, void *, void *);
+    s32 (*fn04)(s32);
+    s32 (*getErr)(void);
+    s32 (*fn0C)(s32, s32);
+    s32 (*fn10)(s32, void *, void *);
+    s32 (*init)(void *, s32, s32);
+    s32 (*term)(void);
+    s32 (*getCur)(s32 *);
+    s32 (*seek)(s32, s32 *);
+} MusicCodecOps;
+extern MusicCodecOps *D_0006306C;
 #endif
 /* control block of the music worker thread loops (func_000422C8, func_00044CA8) */
 struct MusicWorkerLoop {

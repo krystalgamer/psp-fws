@@ -907,7 +907,8 @@ int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, con
 void func_00008EBC(const u8 *digest, char *out);
 void func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
 int func_00008FB4(void **list, unsigned char *host);
-int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, SceSize capacity);
+struct SceHttpCookieEntry;
+int func_0000907C(char *buf, struct SceHttpCookieEntry *list, unsigned char *path, SceSize *size, SceSize capacity);
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length);
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path);
 s32 func_00009300(s32);

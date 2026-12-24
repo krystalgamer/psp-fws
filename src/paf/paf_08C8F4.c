@@ -951,8 +951,8 @@ void Lst_E8C18::Method(float *p) {
 #if FW_VERSION == 100
 extern "C" void func_000E17F0(void *, const void *);
 
-struct Elem_8E09C {
-    s32 f[4];
+struct Elem_8E09C : public PafPtrArray {
+    s32 f[2];
     Elem_8E09C() {
         s32 tmp[4];
         ((void (*)(void *, void *)) func_0008A1C8)(this, tmp);
@@ -961,7 +961,7 @@ struct Elem_8E09C {
         ((void (*)(void *, const void *)) func_000E17F0)(this, &o);
     }
     ~Elem_8E09C() {
-        func_000E1730((PafPtrArray *) this);
+        func_000E1730(this);
     }
 };
 

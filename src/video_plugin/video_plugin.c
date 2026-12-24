@@ -395,7 +395,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001068);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000F04);
 
 void func_00000F6C(void) {
-    if ((D_0004AA04 == NULL) || (((VideoPlayerApp *)D_0004AA04)->unk94 == 0)) {
+    if ((D_0004AA04 == NULL) || (D_0004AA04->unk94 == 0)) {
         func_00002474();
     }
 }
@@ -868,7 +868,7 @@ void func_00000F04(paf::PhHandler *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00000F6C(void) {
-    if ((D_0004AA04 == NULL) || (((VideoPlayerApp *)D_0004AA04)->unk94 == 0)) {
+    if ((D_0004AA04 == NULL) || (D_0004AA04->unk94 == 0)) {
         func_00002474();
     }
 }
@@ -1046,7 +1046,7 @@ void Self119C::Method_119C() {
     func_00009AD4((s32)plane, (s32)this->root14, 0);
     this->plane24 = plane;
     if (__builtin_expect(plane != 0, 0)) {
-        func_00004D84((s32)((u8 *)plane + 4), (s32)kVideoPlane_119C);
+        func_00004D84((VStr *)((u8 *)plane + 4), kVideoPlane_119C);
         vec4 sz;
         sz.x = D_00040E68;
         sz.y = D_00040E6C;
@@ -3262,7 +3262,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000045E0);
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_000054D4(void) {
     if (D_0004A9FB == 0) {
-        if ((D_0004AA04 == NULL) || (((VideoPlayerApp *)D_0004AA04)->unk94 == 0)) {
+        if ((D_0004AA04 == NULL) || (D_0004AA04->unk94 == 0)) {
             func_0000A3B0();
             D_0004A9E2 = 0;
             func_00002474();
@@ -3869,15 +3869,14 @@ void func_00004D64(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 260
-void func_00004D84(s32 arg0, s32 arg1) {
+void func_00004D84(VStr *arg0, const char *s) {
     s32 var_v0;
-    const char *s = (const char *)arg1;
 
     var_v0 = 0;
     if (s != 0) {
         var_v0 = sce_paf_private_strlen((s32)s);
     }
-    ((VStr *) arg0)->Assign(s, var_v0);
+    arg0->Assign(s, var_v0);
 }
 #endif
 
@@ -3886,14 +3885,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000BDFC);
 #endif
 
 #if FW_VERSION == 260
-void func_00004D84(s32 arg0, s32 arg1) {
+void func_00004D84(VStr *arg0, const char *arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
+        var_v0 = sce_paf_private_strlen((s32)arg1);
     }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
+    arg0->Assign(arg1, var_v0);
 }
 
 void func_0000BDFC(s32 arg0, s32 arg1) {
@@ -9685,9 +9684,9 @@ void func_0001FC48(s32 arg0) {
     func_000484DC(arg0 + 0x244);
 }
 
-s32 func_000253EC(void *arg0) {
-    if (func_0002BE1C(((VideoCoreState *)arg0)->unk9E4, arg0 + 0xC18) != 0) {
-        ((VideoCoreState *)arg0)->unkC18 = -1;
+s32 func_000253EC(VideoCoreState *arg0) {
+    if (func_0002BE1C(arg0->unk9E4, (u8 *)arg0 + 0xC18) != 0) {
+        arg0->unkC18 = -1;
     }
     return 0;
 }

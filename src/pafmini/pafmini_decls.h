@@ -6458,7 +6458,7 @@ void func_0000E2E8(struct PafAnimTimer *arg0);
 void func_0000E33C(struct PafAnimTimer *arg0);
 s32 func_0000E74C(s32, s32);
 void func_0000E794(void *arg0, void *arg1);
-void func_0000E7B0(void *arg0);
+void func_0000E7B0(struct PafRbTree *arg0);
 void func_0000E808(void);
 #ifdef __cplusplus
 #if FW_VERSION == 100
@@ -6858,19 +6858,19 @@ void func_00020EB4(VecHeader *arg0, void *arg1);
 void func_00020EC4(VecHeader *arg0);
 void func_00020F14(void *arg0);
 void func_00020F30(void);
-void func_00020F4C_v100(void *arg0, s32 arg1);
+void func_00020F4C_v100(struct PSJSVec *arg0, s32 arg1);
 void func_00020FCC(struct Unk_func_00020FCC_0 *arg0);
 void func_0002100C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0002100C_v100(void *arg0, s32 arg1);
+void func_0002100C_v100(struct PSJSVec *arg0, s32 arg1);
 void func_00021030(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00021054(struct Unk_func_00021054_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00021064(struct Unk_func_00021064_0 *arg0);
 s32 func_00021090(s32, s32, s32, s32, s32, s32, s32);
-void func_000210CC(void *arg0, s32 arg1);
-void func_00021194(void *arg0, s32 arg1);
+void func_000210CC(struct PSJSVec *arg0, s32 arg1);
+void func_00021194(struct PSJSVec *arg0, s32 arg1);
 struct V_1250; struct R_1250;
 void func_00021250(struct V_1250 *, struct R_1250 **);
-void func_000214B0(void *arg0);
+void func_000214B0(struct PSJSVec *arg0);
 void func_00021570(VecHeader *arg0);
 void func_00021580(void);
 void func_0002159C(s32, s32);
@@ -7837,7 +7837,7 @@ s32 func_00067564(s32 arg0, s32 arg1);
 s32 func_00067590(void);
 void func_00067728(M2C_UNK **arg0);
 void func_00067750(M2C_UNK **arg0);
-s32 func_0006793C(void *arg0);
+s32 func_0006793C(struct PafSurfInfo *arg0);
 #if FW_VERSION == 100
 s32 func_00067A64(struct PafScrollLayout *arg0, float fparg0);
 #endif
@@ -7935,10 +7935,10 @@ void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
-void *func_0006BC8C(struct PafIvec4 *arg0, void *arg1);
+void *func_0006BC8C(struct PafIvec4 *arg0, struct PafWidgetLayout *arg1);
 #endif
 #if FW_VERSION == 100
-void *func_0006BCDC(struct PafIvec4 *arg0, void *arg1);
+void *func_0006BCDC(struct PafIvec4 *arg0, struct PafWidgetLayout *arg1);
 #endif
 s32 func_0006BD2C(struct Unk_func_0006BD2C_0 *arg0);
 s32 func_0006BD64(struct Unk_func_0006BD64_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
@@ -8185,7 +8185,7 @@ s32 func_00077A78(s32, s32, s32, bool);
 s32 func_00077A78(s32, s32, s32, s32);
 #endif
 s32 func_00078544(s32, s32, s32);
-s32 func_00078838_v100(s32, s32, s32);
+s32 func_00078838_v100(char *self, s32 arg1, s32 id);
 s32 func_00077D2C(s32, s32, s32, s32);
 #if FW_VERSION == 100
 s32 func_00077FE0(s32, s32, s32, float);

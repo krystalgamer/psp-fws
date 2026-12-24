@@ -3565,8 +3565,8 @@ s32 func_000010E8(s32 conf, s32 type)
     r = func_00001088(type, buf);
     switch (type) {
     case 2:
-        if (D_00012CAC != 0) {
-            if (D_00012CAC < 3) {
+        if ((u32)D_00012C48.unk64 != 0) {
+            if ((u32)D_00012C48.unk64 < 3) {
                 D_00012EA0 = 1;
             }
         } else {

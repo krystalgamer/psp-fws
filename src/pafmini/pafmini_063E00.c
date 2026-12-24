@@ -813,14 +813,14 @@ struct SurfHost_4E50C {
     s32 Method(s32 a1, s32 a2, s32 a3, s32 a4);
 };
 s32 SurfHost_4E50C::Method(s32 a1, s32 a2, s32 a3, s32 a4) {
-    void *o = this->ptr0;
-    u8 *info = (u8 *) ((struct PafSurfInfo *) o)->ptr0 + 0x40;
+    struct PafSurfInfo *o = (struct PafSurfInfo *) this->ptr0;
+    struct PafSurfInfo *info = (struct PafSurfInfo *) ((u8 *) o->ptr0 + 0x40);
     if (func_000648F8(this->f04, o, a1, a2, a3, a4, 0, 0) == 0) {
         return 0;
     }
-    if (__builtin_expect(info[0xA0] != 0, 1)) {
-        s32 x20 = (s32) ((struct PafSurfInfo *) info)->unk20;
-        s32 x24 = ((struct PafSurfInfo *) info)->sema24;
+    if (__builtin_expect(((u8 *) info)[0xA0] != 0, 1)) {
+        s32 x20 = (s32) info->unk20;
+        s32 x24 = info->sema24;
         return func_000648F8(&this->f24, this->ptr0, a1, a2, a3, a4, x20, x24);
     }
     func_0004D604(&this->f24);
@@ -2182,11 +2182,11 @@ extern "C" s32 func_00050A30(void *p_) {
     return 1;
 }
 
-s32 func_0006793C(void *arg0) {
-    sceKernelWaitSema(((struct PafSurfInfo *) arg0)->sema24, 1, NULL);
-    ((struct PafSurfInfo *) arg0)->unk30 = 1;
-    func_000A47CC(arg0 + 0x28);
-    sceKernelSignalSema(((struct PafSurfInfo *) arg0)->sema24, 1);
+s32 func_0006793C(struct PafSurfInfo *arg0) {
+    sceKernelWaitSema(arg0->sema24, 1, NULL);
+    arg0->unk30 = 1;
+    func_000A47CC((u8 *)arg0 + 0x28);
+    sceKernelSignalSema(arg0->sema24, 1);
     func_000A4A14(arg0);
     return 1;
 }

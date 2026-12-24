@@ -341,7 +341,7 @@ s32 module_reboot_before(void) {
     sceKernelUnregisterSysEventHandler(&D_00001570);
     sceKernelReleaseIntrHandler(0xC);
     sceKernelDeleteSema(M2C_VFIELD(&D_000015B0, s32, 4));
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_000015B0, s32, 0));
+    sceKernelDeleteEventFlag(D_000015B0.eventFlag);
     return 0;
 }
 #endif
@@ -382,7 +382,7 @@ s32 sceI2cEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_00001570);
     sceKernelReleaseIntrHandler(0xC);
     sceKernelDeleteSema(M2C_VFIELD(&D_000015B0, s32, 4));
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_000015B0, s32, 0));
+    sceKernelDeleteEventFlag(D_000015B0.eventFlag);
     return 0;
 }
 #endif
