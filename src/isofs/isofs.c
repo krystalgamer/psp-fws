@@ -192,13 +192,13 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000250);
 
 #if FW_VERSION == 271
 s32 func_00000250(s32 arg0) {
-    s32 temp_v0;
+    SceIsofsMgr *temp_v0;
     s32 var_a0;
 
     temp_v0 = func_00004DB0();
     var_a0 = 0;
     if (arg0 >= 0) {
-        if (arg0 < ((SceIsofsMgr *)temp_v0)->maxHandles) {
+        if (arg0 < temp_v0->maxHandles) {
             var_a0 = D_00005A00 + (arg0 * 0xAC);
         }
     }
@@ -236,13 +236,13 @@ IsofsUnit *sceIsofsGetFileSystem(s32 unitNum) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 IsofsUnit *sceIsofsGetFileSystem(s32 arg0) {
-    s32 temp_v0;
+    SceIsofsMgr *temp_v0;
     s32 var_a0;
 
     temp_v0 = func_00004DB0();
     var_a0 = 0;
     if (arg0 >= 0) {
-        if (arg0 < ((SceIsofsMgr *)temp_v0)->maxHandles) {
+        if (arg0 < temp_v0->maxHandles) {
             var_a0 = D_000065C0 + (arg0 * 0xA8);
         }
     }
@@ -702,44 +702,44 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000620);
 
 #if FW_VERSION >= 271
 s32 func_000006EC(void) {
-    s32 temp_s0;
+    SceIsofsMgr *temp_s0;
 
     temp_s0 = func_00004DB0();
     func_00000620();
-    SysMemForKernel_7B749390(((SceIsofsMgr *)temp_s0)->heapId, D_00005A04);
-    sceKernelDeleteFpl(((SceIsofsMgr *)temp_s0)->fplId);
+    SysMemForKernel_7B749390(temp_s0->heapId, D_00005A04);
+    sceKernelDeleteFpl(temp_s0->fplId);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 s32 func_000006EC(void) {
-    s32 temp_s0;
+    SceIsofsMgr *temp_s0;
     s32 temp_v0;
 
     temp_s0 = func_00004DB0();
     func_00000620();
-    temp_v0 = SysMemForKernel_7B749390(((SceIsofsMgr *)temp_s0)->heapId, D_000067C4);
+    temp_v0 = SysMemForKernel_7B749390(temp_s0->heapId, D_000067C4);
     if (temp_v0 != 0) {
         Kprintf(&D_00005FE0, &D_00005F98, "sceIsofsCacheTerm", temp_v0);
     }
-    sceKernelDeleteFpl(((SceIsofsMgr *)temp_s0)->fplId);
+    sceKernelDeleteFpl(temp_s0->fplId);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 201
 s32 func_000006EC(void) {
-    s32 temp_s0;
+    SceIsofsMgr *temp_s0;
     s32 temp_v0;
 
     temp_s0 = func_00004DB0();
     func_00000620();
-    temp_v0 = SysMemForKernel_7B749390(((SceIsofsMgr *)temp_s0)->heapId, D_000065C4);
+    temp_v0 = SysMemForKernel_7B749390(temp_s0->heapId, D_000065C4);
     if (temp_v0 != 0) {
         Kprintf(&D_00005FE0, &D_00005F98, "sceIsofsCacheTerm", temp_v0);
     }
-    sceKernelDeleteFpl(((SceIsofsMgr *)temp_s0)->fplId);
+    sceKernelDeleteFpl(temp_s0->fplId);
     return 0;
 }
 #endif
@@ -749,11 +749,11 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000760);
 #endif
 
 #if FW_VERSION >= 271
-s32 func_0000065C(s32 arg0) {
+s32 func_0000065C(SceIsofsMgr *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00000CAC(((SceIsofsMgr *)arg0)->unk18);
-    ((SceIsofsMgr *)arg0)->unk18 = 0;
+    temp_v0 = func_00000CAC(arg0->unk18);
+    arg0->unk18 = 0;
     return temp_v0;
 }
 #endif
@@ -5045,8 +5045,8 @@ s32 func_00007FF0(void) {
 #endif
 
 #if FW_VERSION >= 201
-s32 func_00004DB0(void) {
-    return (s32) &D_00007608;
+SceIsofsMgr *func_00004DB0(void) {
+    return (SceIsofsMgr *) &D_00007608;
 }
 #endif
 
@@ -5175,12 +5175,12 @@ INCLUDE_ASM("nonmatchings/isofs", func_00005894);
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00005908(void *arg0) {
+s32 func_00005908(SceIsofsMgr *arg0) {
     s32 var_v0;
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        ((SceIsofsMgr *)arg0)->unkAC = -1;
+        arg0->unkAC = -1;
         var_v0 = 0;
     }
     return var_v0;
@@ -5188,12 +5188,12 @@ s32 func_00005908(void *arg0) {
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
-s32 func_00005908(void *arg0) {
+s32 func_00005908(SceIsofsMgr *arg0) {
     s32 var_v0;
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        ((SceIsofsMgr *)arg0)->unk8AC = -1;
+        arg0->unk8AC = -1;
         var_v0 = 0;
     }
     return var_v0;

@@ -790,7 +790,7 @@ end:
     return ret;
 }
 
-int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, SceSize capacity) {
+int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceSize *size, SceSize capacity) {
     static const char k_eq_quote[] = "=\"";
     static const char k_space[] = " ";
     static const char k_quote[] = "\"";
@@ -815,21 +815,21 @@ int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, Sce
     if (ret < 0)
         goto end;
     while (list != NULL) {
-        if (path_len != 0 && ((SceHttpCookieEntry *)list)->path != NULL) {
-            SceSize lp = func_0000BE38(((SceHttpCookieEntry *)list)->path);
-            if (path_len >= lp && func_0000BED4(((SceHttpCookieEntry *)list)->path, (const char *)path, lp) != 0) {
-                list = ((SceHttpCookieEntry *)list)->next;
+        if (path_len != 0 && list->path != NULL) {
+            SceSize lp = func_0000BE38(list->path);
+            if (path_len >= lp && func_0000BED4(list->path, (const char *)path, lp) != 0) {
+                list = list->next;
                 continue;
             }
         }
-        if (((SceHttpCookieEntry *)list)->expires < tick) {
-            list = ((SceHttpCookieEntry *)list)->next;
+        if (list->expires < tick) {
+            list = list->next;
             continue;
         }
-        len += func_0000BE38(((SceHttpCookieEntry *)list)->name);
-        if (((SceHttpCookieEntry *)list)->value != NULL) {
+        len += func_0000BE38(list->name);
+        if (list->value != NULL) {
             len += 2;
-            len += func_0000BE38(((SceHttpCookieEntry *)list)->value);
+            len += func_0000BE38(list->value);
             len += 1;
         }
         len += 1;
@@ -842,16 +842,16 @@ int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, Sce
                 ret = 0x80431104;
                 goto end;
             }
-            func_0000BBF8(buf, ((SceHttpCookieEntry *)list)->name);
-            if (((SceHttpCookieEntry *)list)->value != NULL) {
+            func_0000BBF8(buf, list->name);
+            if (list->value != NULL) {
                 func_0000BBF8(buf, k_eq_quote);
-                func_0000BBF8(buf, ((SceHttpCookieEntry *)list)->value);
+                func_0000BBF8(buf, list->value);
                 func_0000BBF8(buf, k_quote);
             }
             func_0000BBF8(buf, k_space);
         }
         total += len;
-        list = ((SceHttpCookieEntry *)list)->next;
+        list = list->next;
     }
     if (write_out && total > 1)
         buf[total - 1] = '\0';
