@@ -821,11 +821,10 @@ void func_00022734(PhListModel *s, s32 item) {
 extern u16 PRX_ZERO_W;
 struct VWAlloc136B8 { ~VWAlloc136B8() {} };
 struct WStr136B8 {
-    u16 *buf; s32 len; VWAlloc136B8 alloc;
-    WStr136B8(const u16 *s, const VWAlloc136B8 &a = VWAlloc136B8()) : alloc(a) {
-        buf = &PRX_ZERO_W; len = 0; ((Str_000038CC *) this)->Assign(s);
+    Str_000038CC str;
+    WStr136B8(const u16 *s, const VWAlloc136B8 &a = VWAlloc136B8()) : str(Str_000038CC::NoInit()) {
+        str.buf = &PRX_ZERO_W; str.len = 0; str.Assign(s);
     }
-    ~WStr136B8() { ((Str_000038CC *) this)->~Str_000038CC(); }
 };
 extern char D_00030C74[];
 extern char D_00030DF4[];
@@ -1095,15 +1094,12 @@ struct VAlloc15E {
 };
 
 struct Str15E {
-    char *buf;
-    s32 len;
-    VAlloc15E alloc;
-    Str15E(const char *s, const VAlloc15E &a = VAlloc15E()) : alloc(a) {
-        buf = &PRX_ZERO;
-        len = 0;
-        ((Str_0000389C *) this)->Assign(s);
+    Str_0000389C str;
+    Str15E(const char *s, const VAlloc15E &a = VAlloc15E()) : str(Str_0000389C::NoInit()) {
+        str.buf = &PRX_ZERO;
+        str.len = 0;
+        str.Assign(s);
     }
-    ~Str15E() { ((Str_0000389C *) this)->~Str_0000389C(); }
 };
 
 struct Item15E08 {
@@ -1146,7 +1142,7 @@ void Self15E08::UpdateInfo(Item15E08 *item) {
         if (n > 0) {
             char buf[16];
             sce_paf_private_sprintf(buf, D_00024820, n);
-            Str_000038CC s = func_000101C4((const char *const *) &Str15E(buf).buf);
+            Str_000038CC s = func_000101C4((const char *const *) &Str15E(buf).str.buf);
             const wchar_t *fmt;
             if (n == 1) {
                 fmt = (const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030EF0, -1);

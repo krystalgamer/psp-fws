@@ -6260,11 +6260,17 @@ struct ObjB178;
 s32 func_0000B178(struct ObjB178 *);
 #endif
 #if FW_VERSION == 100
-void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2);
+void func_0000B6AC(MsvHostCtrl *arg0, s32 a1, s32 a2);
+#elif FW_VERSION < 201
+void func_0000B6AC(MsvHostCtrl *arg0);
 #else
 void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0);
 #endif
+#if FW_VERSION < 201
+void func_0000B6DC(MsvHostCtrl *arg0);
+#else
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0);
+#endif
 void func_0000B70C(struct Unk_func_0000B70C_0 *arg0, s32 arg1, s32 arg2);
 s32 func_0000B728(struct Unk_D_000663E8 *arg0);
 void func_0000B890(void);

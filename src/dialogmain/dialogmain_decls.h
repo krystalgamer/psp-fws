@@ -897,7 +897,7 @@ extern s32 D_0000A3D4;
 extern s32 D_0000A3D8;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000292C;
-extern DmDateFmt g_DmDateFmt __asm__("PRX_ZERO");
+extern DmDateFmt g_DmDateFmt;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 InputDevice_PspPad_GetKeyAssign(void);

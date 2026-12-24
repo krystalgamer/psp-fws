@@ -938,7 +938,9 @@ public:
 
 class Str_0000389C : public VStr {
 public:
+    struct NoInit {};
     VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
+    Str_0000389C(NoInit) {}
     Str_0000389C(const char *s, const VAlloc &a = VAlloc()) : alloc(a) {
         buf = &PRX_ZERO;
         len = 0;
@@ -1213,7 +1215,9 @@ public:
 
 class Str_000038CC : public VWStr {
 public:
+    struct NoInit {};
     VAlloc alloc;               /* (12 bytes in all) */
+    Str_000038CC(NoInit) {}
     Str_000038CC(const VAlloc &a = VAlloc()) : alloc(a) {
         buf = (u16 *) &PRX_ZERO;
         len = 0;

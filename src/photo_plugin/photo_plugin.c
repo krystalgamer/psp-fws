@@ -1320,15 +1320,12 @@ struct VWAlloc24D4 {
 };
 
 struct WStr24D4 {
-    u16 *buf;
-    s32 len;
-    VWAlloc24D4 alloc;
-    WStr24D4(const u16 *s, const VWAlloc24D4 &a = VWAlloc24D4()) : alloc(a) {
-        buf = &PRX_ZERO_W;
-        len = 0;
-        ((Str_000038CC *) this)->Assign(s);
+    Str_000038CC str;
+    WStr24D4(const u16 *s, const VWAlloc24D4 &a = VWAlloc24D4()) : str(Str_000038CC::NoInit()) {
+        str.buf = &PRX_ZERO_W;
+        str.len = 0;
+        str.Assign(s);
     }
-    ~WStr24D4() { ((Str_000038CC *) this)->~Str_000038CC(); }
 };
 
 static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b) {

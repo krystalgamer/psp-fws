@@ -1954,17 +1954,14 @@ extern "C" int func_00013C38(A13C38 *o, float dt) {
     return 0;
 }
 
-struct RV13C90 { PSJSValueImpl *impl; };
 extern "C" void func_00013C90(char *o, int, int, bool b);
 
 extern "C" void func_00013C90(char *o, int, int, bool b) {
     if (b && *(int *) (o + 0x34) == 0) {
-        RV13C90 out;
+        PSJSValue out;
         out.impl = 0;
         PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-        PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), *(PSJSValue *) (o + 0x28), *(int *) (o + 0x2C), *(PSJSValue **) (o + 0x30), (PSJSValue *) &out);
-        register PSJSValueImpl *p __asm__("$3") = out.impl;
-        if (p) p->DecRef();
+        PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), *(PSJSValue *) (o + 0x28), *(int *) (o + 0x2C), *(PSJSValue **) (o + 0x30), &out);
     }
 }
 
@@ -3434,16 +3431,14 @@ s32 PSJSBuiltins::Widget_Fn7(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 k = *(s32 *) (o + 0x1C);
         Lk17F50 lock(t0);
         void **r = (void **) func_0000ED54(k);
-        void *p = *r;
+        paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
-            float v[4];
-            v[0] = c;
-            v[1] = a;
-            v[2] = d;
-            v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p;
-            register void *fp __asm__("$2") = vt[0xC4 / 4];
-            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000001, 0, b, 0.0f, v);
+            vec4 v;
+            v.x = c;
+            v.y = a;
+            v.z = d;
+            v.w = 1.0f;
+            p->SetAnim(0x1000001, b, 0.0f, 0, v);
         }
     }
     *ret = *self;
@@ -3476,16 +3471,14 @@ s32 PSJSBuiltins::Widget_Fn8(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 k = *(s32 *) (o + 0x1C);
         Lk180A0 lock(t0);
         void **r = (void **) func_0000ED54(k);
-        void *p = *r;
+        paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
-            float v[4];
-            v[0] = c;
-            v[1] = a;
-            v[2] = d;
-            v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p;
-            register void *fp __asm__("$2") = vt[0xC4 / 4];
-            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000005, 0, b, 0.0f, v);
+            vec4 v;
+            v.x = c;
+            v.y = a;
+            v.z = d;
+            v.w = 1.0f;
+            p->SetAnim(0x1000005, b, 0.0f, 0, v);
         }
     }
     *ret = *self;
@@ -3553,16 +3546,14 @@ s32 PSJSBuiltins::Widget_Fn9(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 k = *(s32 *) (o + 0x1C);
         Lk1835C lock(t0);
         void **r = (void **) func_0000ED54(k);
-        void *p = *r;
+        paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
-            float v[4];
-            v[0] = c;
-            v[1] = a;
-            v[2] = d;
-            v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p;
-            register void *fp __asm__("$2") = vt[0xC4 / 4];
-            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000006, 0, b, 0.0f, v);
+            vec4 v;
+            v.x = c;
+            v.y = a;
+            v.z = d;
+            v.w = 1.0f;
+            p->SetAnim(0x1000006, b, 0.0f, 0, v);
         }
     }
     *ret = *self;

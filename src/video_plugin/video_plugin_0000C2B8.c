@@ -717,18 +717,54 @@ s32 func_0000D4C8(struct VideoStateObj *obj) {
     return r;
 }
 
-typedef s32 (*VFAC_D504)(void *);
-typedef void (*VFB0_D504)(void *);
-extern "C" void func_0000D504(s32 a0);
+class SubD6FC {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28();
+    virtual s32 v74(s32);
+    virtual void v78(); virtual void v7C();
+    virtual s32 v80(long *, long *);
+    virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90();
+    virtual void v94(); virtual void v98(); virtual s32 v9C(s32 *); virtual void vA0();
+    virtual void vA4(); virtual void vA8(); virtual s32 vAC(); virtual s32 vB0();
+    virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
+    virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
+    virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
+    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void vF0();
+    virtual void vF4(); virtual void vF8();
+    virtual s32 vFC(s32 *);
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C();
+    virtual void v110(); virtual void v114();
+    virtual s32 v118(s32, s32 *);
+};
+struct ObjD6FC {
+    u8 pad0[8];
+    SubD6FC *p8;
+    s32 wC;
+    s32 w10;
+    s32 p14;
+    u8 pad18[0x14];
+    s32 w2C;
+    s32 w30;
+    u8 pad34[0xC];
+    s32 w40;
+    u8 pad44[8];
+    s32 w4C;
+};
+extern "C" void func_0000D504(ObjD6FC *a0);
 
-void func_0000D504(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+void func_0000D504(ObjD6FC *a0) {
+    SubD6FC *o = a0->p8;
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_D504)(*(void ***)o)[0xAC / 4])(o) == 0) {
-            func_0000D56C(a0);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_D504)vt[0xB0 / 4])(q);
+        if (o->vAC() == 0) {
+            func_0000D56C((VideoPlayerCtrl *) a0);
+            a0->p8->vB0();
         }
     }
 }
@@ -768,63 +804,19 @@ void func_0000D56C(VideoPlayerCtrl *arg0) {
 
 s32 func_0000D650(s32 arg0) { s32 o = *(s32 *)(arg0 + 8); if (o == 0) return 0; return ((s32 (*)(s32, s32, s32))(*(s32 **)o)[0x2C / 4])(o, 2, 1) == 0; }
 
-typedef s32 (*VFAC_D694)(void *);
-typedef void (*VFB0_D694)(void *);
-extern "C" void func_0000D694(s32 a0);
+extern "C" void func_0000D694(ObjD6FC *a0);
 
-void func_0000D694(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+void func_0000D694(ObjD6FC *a0) {
+    SubD6FC *o = a0->p8;
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_D694)(*(void ***)o)[0xAC / 4])(o) == 0) {
-            func_0000D6FC((struct ObjD6FC *)a0);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_D694)vt[0xB0 / 4])(q);
+        if (o->vAC() == 0) {
+            func_0000D6FC(a0);
+            a0->p8->vB0();
         }
     }
 }
 
 #if FW_VERSION == 100
-class SubD6FC {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28();
-    virtual s32 v74(s32);
-    virtual void v78(); virtual void v7C();
-    virtual s32 v80(long *, long *);
-    virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90();
-    virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0();
-    virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0();
-    virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
-    virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
-    virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
-    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void vF0();
-    virtual void vF4(); virtual void vF8();
-    virtual s32 vFC(s32 *);
-    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C();
-    virtual void v110(); virtual void v114();
-    virtual s32 v118(s32, s32 *);
-};
-struct ObjD6FC {
-    u8 pad0[8];
-    SubD6FC *p8;
-    s32 wC;
-    s32 w10;
-    s32 p14;
-    u8 pad18[0x14];
-    s32 w2C;
-    s32 w30;
-    u8 pad34[0xC];
-    s32 w40;
-    u8 pad44[8];
-    s32 w4C;
-};
 extern "C" void func_0000D6FC(ObjD6FC *a) {
     s32 id;
     s32 st = 0;
@@ -925,15 +917,11 @@ extern "C" void func_0000D9F8(struct S_D9F8 *, s32);
 
 extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
     u8 b = a1;
-    void **o = (void **)a0[2];
+    SubD6FC *o = (SubD6FC *) a0[2];
     if (__builtin_expect(o != 0, 0)) {
-        void **v = o;
-        void **vt = (void **)*v;
-        if (((s32 (*)(void *))vt[0xAC / 4])(v) == 0) {
+        if (o->vAC() == 0) {
             func_0000D9F8((S_D9F8 *)a0, b);
-            void **o2 = (void **)a0[2];
-            register void **vt2 __asm__("$3") = (void **)*o2; /* stand-in */
-            ((void (*)(void *))vt2[0xB0 / 4])(o2);
+            ((SubD6FC *) a0[2])->vB0();
         }
     }
 }
@@ -1104,13 +1092,11 @@ typedef void (*VFB0_DD80)(void *);
 extern "C" void func_0000DD80(s32 a0, s32 a1);
 
 void func_0000DD80(s32 a0, s32 a1) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_DD80)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000DDF8(a0, a1);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_DD80)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1211,13 +1197,11 @@ typedef void (*VFB0_DF88)(void *);
 extern "C" void func_0000DF88(s32 a0);
 
 void func_0000DF88(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_DF88)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000DFF0((VideoStateObj *)(a0));
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_DF88)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1236,13 +1220,11 @@ typedef void (*VFB0_E02C)(void *);
 extern "C" void func_0000E02C(s32 a0);
 
 void func_0000E02C(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_E02C)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000E094(a0);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_E02C)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1310,13 +1292,11 @@ typedef void (*VFB0_E170)(void *);
 extern "C" void func_0000E170(s32 a0);
 
 void func_0000E170(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_E170)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000E1D8(a0);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_E170)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1507,13 +1487,11 @@ typedef void (*VFB0_E5C4)(void *);
 extern "C" void func_0000E5C4(s32 a0);
 
 void func_0000E5C4(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_E5C4)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000E62C(a0);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_E5C4)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1557,13 +1535,11 @@ typedef void (*VFB0_E708)(void *);
 extern "C" void func_0000E708(s32 a0);
 
 void func_0000E708(s32 a0) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_E708)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000E770((VideoPlayerCtrl *) a0);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_E708)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1698,13 +1674,11 @@ typedef s32 (*VFAC_E9D0)(void *);
 typedef void (*VFB0_E9D0)(void *);
 
 void func_0000E9D0(s32 a0, s32 a1) {
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        if (((VFAC_E9D0)(*(void ***)o)[0xAC / 4])(o) == 0) {
+        if (o->vAC() == 0) {
             func_0000EA48(a0, a1);
-            void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
-            ((VFB0_E9D0)vt[0xB0 / 4])(q);
+            (*(SubD6FC **)(a0 + 8))->vB0();
         }
     }
 }
@@ -1734,10 +1708,9 @@ typedef void (*VF9C_EAB4)(void *, s32 *);
 
 extern "C" void func_0000EAB4(s32 a0) {
     s32 v = func_0000EC0C(a0);
-    void **o = *(void ***)(a0 + 8);
+    SubD6FC *o = *(SubD6FC **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o; /* stand-in */
-        ((VF9C_EAB4)vt[0x9C / 4])(o, &v);
+        o->v9C(&v);
     }
     *(u8 *)(a0 + 0x20) = 1;
 }

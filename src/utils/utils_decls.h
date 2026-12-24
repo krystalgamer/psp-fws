@@ -103,7 +103,7 @@ s32 sceKernelUtilsMd5BlockUpdate(SceKernelUtilsMd5Context *ctx, u8 *data, u32 si
 u32 sceKernelUtilsMt19937UInt(void *ctx);
 void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
 char *strncpy(char *dst, const char *src, u32 n);
-void *u_memcpy(void *d, const void *s, u32 n) __asm__("memcpy");
-void *u_memset(void *d, int c, u32 n) __asm__("memset");
+void *memcpy(void *d, const void *s, u32 n);
+void *memset(void *d, int c, u32 n);
 
 #endif

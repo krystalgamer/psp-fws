@@ -10,8 +10,7 @@
 #include "exceptionman_decls.h"
 
 #if FW_VERSION < 150
-/* the vector-code end label: same address as the default handler, a distinct symbol in the original */
-extern char excVecEnd[] __asm__("func_000006F8");
+extern char excVecEnd[];
 
 s32 module_bootstart(void) {
     s32 intr = func_00000A80();
