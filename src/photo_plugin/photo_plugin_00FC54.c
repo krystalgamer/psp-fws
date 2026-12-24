@@ -140,8 +140,8 @@ struct JobArg11910 {
     u8 a7;
 };
 extern "C" {
-extern s32 D_0002554C;
-extern s32 D_00025558;
+extern PhTree D_0002554C;
+extern Arr_0001362C D_00025558;
 }
 
 extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, void *cbArg, bool a7) {
@@ -535,4 +535,39 @@ void func_000127FC(s32 *arg0) {
         operator delete[]((void *) (temp_v0));
     }
 }
+
+s32 func_00012838(const void *a, const void *b) {
+    const s32 *p = (const s32 *) a;
+    const s32 *q = (const s32 *) b;
+    s32 c = ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *) p[0], (const char *) q[0]);
+    if (c < 0) {
+        return 1;
+    }
+    if (c > 0) {
+        return 0;
+    }
+    if (p[5] < q[5]) return 1;
+    if (q[5] < p[5]) return 0;
+    if (p[6] < q[6]) return 1;
+    if (q[6] < p[6]) return 0;
+    if (p[1] < q[1]) return 1;
+    if (q[1] < p[1]) return 0;
+    if (p[2] < q[2]) return 1;
+    if (q[2] < p[2]) return 0;
+    if (p[3] < q[3]) return 1;
+    if (q[3] < p[3]) return 0;
+    if (p[4] < q[4]) return 1;
+    if (q[4] < p[4]) return 0;
+    if (!((const bool *) a)[0x1C] && ((const bool *) b)[0x1C]) return 1;
+    if (((const bool *) a)[0x1C] && !((const bool *) b)[0x1C]) return 0;
+    return 0;
+}
+
+/* this TU's globals; the static initialization (func_00012978, called by _GLOBAL__I/_D
+   func_00012A48/func_00012A68 from .ctors/.dtors) constructs the string and the two containers (the tree's
+   ctor/dtor are C-named functions) */
+Str_0000389C D_00025540(D_000245D0);
+PhTree D_0002554C;
+Arr_0001362C D_00025558;
+void *D_00024738;
 #endif
