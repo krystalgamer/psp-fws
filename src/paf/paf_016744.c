@@ -471,7 +471,7 @@ s32 PSJSWidgetVal::Fn1(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            ((paf::PhWidget *)w)->SetPos_ontimer(v, (paf::PhWidget *)0);
+            w->SetPos_ontimer(v, (paf::PhWidget *)0);
             w->KillTimerCB(0x1000001);
         }
     }
@@ -557,7 +557,7 @@ s32 PSJSWidgetVal::Fn4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            ((paf::PhWidget *)w)->SetScale_ontimer(v);
+            w->SetScale_ontimer(v);
             w->KillTimerCB(0x1000005);
         }
     }
@@ -612,7 +612,7 @@ s32 PSJSWidgetVal::Fn6(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            ((paf::PhWidget *)w)->SetRot_ontimer(v, (paf::PhWidget *)0, 0);
+            w->SetRot_ontimer(v, (paf::PhWidget *)0, 0);
             w->KillTimerCB(0x1000006);
         }
     }

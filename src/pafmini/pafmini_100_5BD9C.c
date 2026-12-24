@@ -1517,15 +1517,15 @@ extern "C" void *func_00047880(paf::PhWidget *parent, void *a1, s32 a2, void *a3
     if (w == 0) return 0;
     func_00002464((s32) ((u8 *) w + 4), (s32) D_000D7724);
     set_v50_47880(w, vec4(0.1f, 0.1f, 0.1f, 0.7f));
-    void *mb = ::operator new(0x100);
+    Dlg_46AC8 *mb = (Dlg_46AC8 *)::operator new(0x100);
     func_00044E40(mb, w, a3, &D_000E1094, 0, a4);
     if (__builtin_expect(mb != 0, 0)) {
         ((void (*)(void *, void *)) func_00047124)(mb, a1);
         *(u32 *) ((u8 *) w + 0x14) |= 0x90;
         w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_45F70::OnEv1, mb);
         func_00047530((Unk_func_00047530_0 *) mb, a2);
-        ((Dlg_46AC8 *)mb)->Method((void *)0);
-        ((Dlg_46AC8 *)mb)->Method((void *)1);
+        mb->Method((void *)0);
+        mb->Method((void *)1);
     }
     return mb;
 }
