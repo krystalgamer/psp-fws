@@ -781,11 +781,10 @@ enum Locale {};
 namespace vsh {
     const wchar_t *GetString_Enter(Locale l);
     const wchar_t *GetString_Back(Locale l);
+    Str_00000E88Local SetButtonNavigationString_Enter(const wchar_t *s);
+    Str_00000E88Local SetButtonNavigationString_Back(const wchar_t *s);
 }
 }
-/* vsh::SetButtonNavigationString_* return the previous string */
-Str_00000E88Local GameSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
-Str_00000E88Local GameSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 /* the same call where the returned temporary takes a plain 8-byte slot (game 1.00 func_000006D8) */
 Str_00000E88 GameSetBackString8(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 /* set a label's text through a string temporary (built after the branches that pick the text) */
