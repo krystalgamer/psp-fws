@@ -139,8 +139,8 @@ void func_00041AE4(s32 *arg0) {
     func_00041634(*arg0);
 }
 
-void func_00041B00(s32 *arg0) {
-    func_000416E0(*arg0);
+s32 func_00041B00(s32 *arg0) {
+    return func_000416E0(*arg0);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0004178C", D_0005F880);
@@ -189,12 +189,12 @@ void func_00041C40(s32 arg0) {
     func_0001E000((u8 *)(arg0 + 0xA));
 }
 
-void func_00041C5C(s32 arg0) {
-    func_0001E000((u8 *)(arg0 + 0xE));
+u32 func_00041C5C(s32 arg0) {
+    return func_0001E000((u8 *)(arg0 + 0xE));
 }
 
-void func_00041C78(s32 arg0) {
-    func_0001E0C8((u8 *)(arg0 + 0x12));
+s32 func_00041C78(s32 arg0) {
+    return func_0001E0C8((u8 *)(arg0 + 0x12));
 }
 
 void func_00041C94(s32 arg0) {
@@ -205,8 +205,8 @@ void func_00041CB0(s32 arg0) {
     func_0001E0C8((u8 *)(arg0 + 0x16));
 }
 
-void func_00041CCC(s32 arg0) {
-    func_0001E0C8((u8 *)(arg0 + 0x18));
+s32 func_00041CCC(s32 arg0) {
+    return func_0001E0C8((u8 *)(arg0 + 0x18));
 }
 
 extern "C" s32 func_00041CE8(char *arg0, char *arg1) {
