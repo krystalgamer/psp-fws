@@ -1008,9 +1008,9 @@ s32 func_0000AA0C(void) {
     s32 diff;
     D_00015510 = *(volatile u32 *)0xBC600000;
     sceKernelDisableIntr(g_threadmanInfo.unk6E8);
-    diff = g_threadmanInfo.unk438 - D_00015510;
+    diff = g_threadmanInfo.nextTimerEvent.low - D_00015510;
     if (diff == 0 || (u32)diff > 0xF0000000) {
-        D_00015510 = g_threadmanInfo.unk438 - 1;
+        D_00015510 = g_threadmanInfo.nextTimerEvent.low - 1;
     }
     return 0;
 }
@@ -1022,7 +1022,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00015510;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);
@@ -1080,16 +1080,15 @@ void func_0000AB04(void) {
         t->hi = 0;
         t->low = 0xF0000000U;
     }
-    u64ToSysClock((SceKernelSysClock *)&g_threadmanInfo.unk430, 0);
+    u64ToSysClock(&g_threadmanInfo.lastTimerEvent, 0);
     tmTimerAddTail((SceTimer *)&g_threadmanInfo.timers, timer);
-    g_threadmanInfo.unk438 = timer->time.low;
-    g_threadmanInfo.unk43C = timer->time.hi;
+    g_threadmanInfo.nextTimerEvent = timer->time;
     for (i = 0; i < 32; i++) {
         thtimerAssert(sceKernelCreateUID(g_threadmanInfo.uidDelayType, D_0001679C, 0, &uid) == 0,
                       D_00014F2C, "InitSystemTimer", 0xD7);
         func_0000C048(uid);
     }
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = 0;
     __asm__ __volatile__("sync");
@@ -1162,7 +1161,81 @@ u32 func_0000AE54(SceSysmemUidCB *cb) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000AF9C);
+typedef struct SceDelayData {
+    void (*handler)(void *);
+    void *arg;
+} SceDelayData;
+
+/* system timer interrupt handler: runs every Delay, Alarm and VTimer that has expired */
+s32 func_0000AF9C(s32 intrNum, SceThreadmanInfo *info) {
+    u64 nextExp;
+    u64 exp;
+    SceTimer *head = (SceTimer *)&info->timers;
+    SceTimer *next;
+    SceTimer *t;
+    u64 now;
+    u32 delta;
+    u32 ret;
+    SceSysmemUidCB *cb;
+
+    info->lastTimerEvent = info->nextTimerEvent;
+    t = head->next;
+    for (;;) {
+        now = func_0000B634();
+        if (t == head) {
+            break;
+        }
+        exp = sysClockToU64(&t->time);
+        nextExp = exp;
+        next = t->next;
+        if ((s64)exp - (s64)now > 0) {
+            break;
+        }
+        next->prev = t->prev;
+        t->prev->next = next;
+        t->prev = t;
+        t->next = t;
+        cb = (SceSysmemUidCB *)((u8 *)t - g_threadmanInfo.uidTimerType->size * 4);
+        if (sceKernelIsKindOf(cb, g_threadmanInfo.uidDelayType)) {
+            SceDelayData *d = UID_CB_TO_DATA(cb, g_threadmanInfo.uidDelayType, SceDelayData);
+            d->handler(d->arg);
+            func_0000C048(cb);
+        } else if (sceKernelIsKindOf(cb, g_threadmanInfo.uidAlarmType)) {
+            if ((ret = func_0000ADAC(cb)) != 0) {
+                delta = ret >= info->unk648 ? ret : info->unk648;
+                nextExp = nextExp + delta;
+                u64ToSysClock(&t->time, nextExp);
+                func_0000B258(t);
+            } else {
+                t->unk10 = 1;
+                deleteUIDDeferred(cb->uid);
+            }
+        } else if (sceKernelIsKindOf(cb, g_threadmanInfo.uidVTimerType)) {
+            SceVTimer *vt = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+            ret = func_0000AE54(cb);
+            if (ret == 0) {
+                vt->handler = NULL;
+            } else {
+                if (ret < info->unk648) {
+                    ret = info->unk648;
+                }
+                nextExp = nextExp + ret;
+                u64ToSysClock(&t->time, nextExp);
+                nextExp = sysClockToU64(&vt->schedule);
+                nextExp += ret;
+                u64ToSysClock(&vt->schedule, nextExp);
+                func_0000B258(t);
+            }
+        } else {
+            nextExp = nextExp + 0xF0000000U;
+            u64ToSysClock(&t->time, nextExp);
+            func_0000B258(t);
+        }
+        t = next;
+    }
+    timerUpdate();
+    return -1;
+}
 
 void func_0000B258(SceTimer *timer) {
     SceTimer *head = (SceTimer *)&g_threadmanInfo.timers;
@@ -1200,7 +1273,7 @@ void timerUpdate(void) {
     if ((s64)(target - now) < (s64)g_threadmanInfo.timerMargin) {
         target = now + g_threadmanInfo.timerMargin;
     }
-    u64ToSysClock((SceKernelSysClock *)&g_threadmanInfo.unk438, target);
+    u64ToSysClock(&g_threadmanInfo.nextTimerEvent, target);
     *(volatile u32 *)0xBC600004 = (u32)target;
     __asm__ volatile("sync");
 }
@@ -1272,9 +1345,9 @@ INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelSysClock2USecWide);
 u64 func_0000B634(void)
 {
     volatile SceThreadmanInfo *info = &g_threadmanInfo;
-    u32 hi = info->unk434;
+    u32 hi = info->lastTimerEvent.hi;
     u32 lo = *(volatile u32 *)0xBC600000;
-    if (lo < info->unk430)
+    if (lo < info->lastTimerEvent.low)
         hi++;
     return ((u64)hi << 32) + lo;
 }

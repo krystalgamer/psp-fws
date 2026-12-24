@@ -6979,7 +6979,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00015510;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);
@@ -7095,9 +7095,9 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSysClock2USecWide);
 u64 func_0000B634(void)
 {
     volatile SceThreadmanInfo *info = &g_threadmanInfo;
-    u32 hi = info->unk434;
+    u32 hi = info->lastTimerEvent.hi;
     u32 lo = *(volatile u32 *)0xBC600000;
-    if (lo < info->unk430)
+    if (lo < info->lastTimerEvent.low)
         hi++;
     return ((u64)hi << 32) + lo;
 }
@@ -8243,7 +8243,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00015E00;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);
@@ -8259,7 +8259,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00016D00;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);

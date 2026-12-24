@@ -735,10 +735,8 @@ typedef struct SceThreadmanInfo {
     s32 vfpuKernelMode; /* 0x420 */
     u32 (*getSystemTimeLow)(void); /* 0x424 */
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
-    u32 unk430; /* 0x430: system time low word at last update */
-    u32 unk434; /* 0x434: system time high word */
-    volatile u32 unk438; /* 0x438: next timer event (low word) */
-    u32 unk43C; /* 0x43C: next timer event (high word) */
+    volatile SceKernelSysClock lastTimerEvent; /* 0x430: last expired timer event; time base for sceKernelGetSystemTime */
+    volatile SceKernelSysClock nextTimerEvent; /* 0x438 */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
     SceThread *idleThread; /* 0x584 */
@@ -802,10 +800,8 @@ typedef struct SceThreadmanInfo {
 #if FW_VERSION < 282
     u8 unk41C[0x428 - 0x41C];
     SceKernelSysClock lastSwitchTime; /* 0x428 */
-    u32 unk430; /* 0x430 */
-    u32 unk434; /* 0x434 */
-    u32 unk438; /* 0x438 */
-    u8 unk43C[0x440 - 0x43C];
+    volatile SceKernelSysClock lastTimerEvent; /* 0x430 */
+    volatile SceKernelSysClock nextTimerEvent; /* 0x438 */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
 #if FW_VERSION < 201
@@ -1098,7 +1094,7 @@ s32 func_0000AA0C(void);
 s32 func_0000AA80(void);
 s32 func_0000AB0C(void);
 s32 func_0000ABD8(struct Unk_func_0000ABD8_0 *arg0);
-void func_0000AF9C(void);
+s32 func_0000AF9C(s32 intno, struct SceThreadmanInfo *info);
 s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, void *arg, void *opt);
 s32 sceKernelSetIntrLevel(s32 intno, s32 level);
 s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);
