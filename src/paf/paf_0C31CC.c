@@ -616,7 +616,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 #endif
 
 #if FW_VERSION == 100
-struct V4344 { s32 *data; s32 n; s32 cap; };
+struct V4344 { void **data; s32 n; s32 cap; };
 extern "C" void func_000C4344(V4344 *, s32 *);
 extern "C" void func_000C3C88(s32 a);
 void func_000C3C88(s32 a) { func_000C4344((V4344 *)D_001A53DC, &a); }
@@ -919,15 +919,12 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4258);
 
 #if FW_VERSION == 100
 void func_000C4344(V4344 *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
+    if (v->cap < v->n + 1) {
         func_000C44C8((V_000C44C8 *)v, v->cap + 10);
-        n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
-    if (d != 0) *d = *x;
-    v->n = n + 1;
+    void **d = v->data + v->n;
+    if (d != 0) *d = *(void **)x;
+    v->n++;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
@@ -1481,15 +1478,12 @@ struct VP000C5108 : public V_000C517C {
     void Fn_000C5108(s32 *x);
 };
 void VP000C5108::Fn_000C5108(s32 *x) {
-    s32 n = this->n;
-    if (this->cap < n + 1) {
+    if (this->cap < this->n + 1) {
         func_000C517C(this, this->cap + 10);
-        n = this->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = (s32 *)this->d + n;
-    if (d != 0) *d = *x;
-    this->n = n + 1;
+    void **d = this->d + this->n;
+    if (d != 0) *d = *(void **)x;
+    this->n++;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);

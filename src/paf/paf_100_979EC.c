@@ -309,19 +309,15 @@ extern "C" void func_000F4D30(PafPtrArray *a) {
 
 struct V_000F4DE4 { void **d; int n; int cap; };
 extern "C" void func_000F4DE4(V_000F4DE4 *, int);
-struct VP000F4D70 { s32 *data; s32 n; s32 cap; };
-extern "C" void func_000F4D70(VP000F4D70 *, s32 *);
+extern "C" void func_000F4D70(V_000F4DE4 *, void **);
 
-void func_000F4D70(VP000F4D70 *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
-        func_000F4DE4((V_000F4DE4 *)v, v->cap + 10);
-        n = v->n;
+void func_000F4D70(V_000F4DE4 *v, void **x) {
+    if (v->cap < v->n + 1) {
+        func_000F4DE4(v, v->cap + 10);
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
+    void **d = v->d + v->n;
     if (d != 0) *d = *x;
-    v->n = n + 1;
+    v->n++;
 }
 
 extern "C" void func_000F4DE4(V_000F4DE4 *a, int n) {

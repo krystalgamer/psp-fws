@@ -1761,37 +1761,31 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
 }
 
 struct V_000CC9CC { void **d; int n; int cap; };
-struct VP000CC7C8 { s32 *data; s32 n; s32 cap; };
+struct VP000CC7C8 { void **data; s32 n; s32 cap; };
 extern "C" void func_000CC9CC(V_000CC9CC *, int);
 extern "C" void func_000CC7C8(VP000CC7C8 *, s32 *);
 
 void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
+    if (v->cap < v->n + 1) {
         func_000CC9CC((V_000CC9CC *)v, v->cap + 10);
-        n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
-    if (d != 0) *d = *x;
-    v->n = n + 1;
+    void **d = v->data + v->n;
+    if (d != 0) *d = *(void **)x;
+    v->n++;
 }
 
 struct V_000CCA8C { void **d; int n; int cap; };
-struct VP000CC83C { s32 *data; s32 n; s32 cap; };
+struct VP000CC83C { void **data; s32 n; s32 cap; };
 extern "C" void func_000CCA8C(V_000CCA8C *, int);
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
 
 void func_000CC83C(VP000CC83C *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
+    if (v->cap < v->n + 1) {
         func_000CCA8C((V_000CCA8C *)v, v->cap + 10);
-        n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
-    if (d != 0) *d = *x;
-    v->n = n + 1;
+    void **d = v->data + v->n;
+    if (d != 0) *d = *(void **)x;
+    v->n++;
 }
 
 struct Ss_C8B0 { char *d; int n; };

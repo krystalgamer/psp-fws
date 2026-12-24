@@ -67,7 +67,9 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000935D8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000EFB48(void *, void *);
+struct PhScroll_EFB48;
+struct Ev_EFB48;
+extern "C" void func_000EFB48(PhScroll_EFB48 *, Ev_EFB48 *);
 struct PhScrollEF900 : PhScrollObj {
     s32 SetValue(s32 a1, float val, float duration);
 };
@@ -145,19 +147,30 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFA00);
 
 #if FW_VERSION == 100
 extern const float D_0019B044;
-extern "C" void func_000EFB48(void *arg0, void *arg1);
-extern "C" void func_000EFB48(void *arg0, void *arg1) {
-    float t = *(float *) ((u8 *) arg1 + 0x10);
-    float v;
+struct PhScroll_EFB48 {
+    u8 pad0[0x1E8];
+    s32 appear;
+    u8 pad1EC[0x144];
+    float f330;
+    float f334;
+    float f338;
+    float f33C;
+    float f340;
+};
+struct Ev_EFB48 {
+    u8 pad0[0x10];
+    float t;
+};
+extern "C" void func_000EFB48(PhScroll_EFB48 *arg0, Ev_EFB48 *arg1);
+extern "C" void func_000EFB48(PhScroll_EFB48 *arg0, Ev_EFB48 *arg1) {
+    float t = arg1->t;
     if (t < D_0019B044) {
-        float a = *(float *) ((u8 *) arg0 + 0x33C);
-        v = (*(float *) ((u8 *) arg0 + 0x340) - a) * t + a;
+        float a = arg0->f33C;
+        arg0->f330 = (arg0->f340 - a) * t + a;
     } else {
-        v = *(float *) ((u8 *) arg0 + 0x340);
+        arg0->f330 = arg0->f340;
     }
-    *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_00106210(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_00106210(arg0->appear, arg0->f330 / arg0->f334);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFB48);

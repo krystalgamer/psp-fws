@@ -11020,7 +11020,9 @@ s32 func_000EE510(void);
 #endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
-void func_000EE8DC(void *arg0, void *arg1);
+struct PhBar_EE8DC;
+struct Ev_EE8DC;
+void func_000EE8DC(struct PhBar_EE8DC *arg0, struct Ev_EE8DC *arg1);
 #else
 void func_000EE8DC(...);
 #endif

@@ -127,18 +127,28 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 
 #if FW_VERSION == 100
 extern const float D_0019AE34;
-extern "C" void func_000EE8DC(void *arg0, void *arg1) {
-    float t = *(float *) ((u8 *) arg1 + 0x10);
-    float v;
+struct PhBar_EE8DC {
+    u8 pad0[0x1E8];
+    s32 appear;
+    u8 pad1EC[0x144];
+    float f330;
+    float f334;
+    float f338;
+    float f33C;
+};
+struct Ev_EE8DC {
+    u8 pad0[0x10];
+    float t;
+};
+extern "C" void func_000EE8DC(PhBar_EE8DC *arg0, Ev_EE8DC *arg1) {
+    float t = arg1->t;
     if (t < D_0019AE34) {
-        float a = *(float *) ((u8 *) arg0 + 0x338);
-        v = (*(float *) ((u8 *) arg0 + 0x33C) - a) * t + a;
+        float a = arg0->f338;
+        arg0->f330 = (arg0->f33C - a) * t + a;
     } else {
-        v = *(float *) ((u8 *) arg0 + 0x33C);
+        arg0->f330 = arg0->f33C;
     }
-    *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_00104C54(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_00104C54(arg0->appear, arg0->f330 / arg0->f334);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE8DC);
@@ -575,17 +585,14 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF2A0);
 #endif
 
 #if FW_VERSION == 100
-struct VP000EF38C { s32 *data; s32 n; s32 cap; };
+struct VP000EF38C { void **data; s32 n; s32 cap; };
 extern "C" void func_000EF38C(VP000EF38C *v, s32 *x) {
-    s32 n = v->n;
-    if (v->cap < n + 1) {
+    if (v->cap < v->n + 1) {
         func_000EF400((V_000EF400 *)v, v->cap + 10);
-        n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = v->data + n;
-    if (d != 0) *d = *x;
-    v->n = n + 1;
+    void **d = v->data + v->n;
+    if (d != 0) *d = *(void **)x;
+    v->n++;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF38C);

@@ -7907,7 +7907,9 @@ void func_00066414(struct Unk_func_00066414_0 *arg0);
 void func_00066450(struct Unk_func_00066450_0 *arg0);
 #ifdef __cplusplus
 #if FW_VERSION == 100
-void func_00066980(void *arg0, void *arg1);
+struct PhBar_66980;
+struct Ev_66980;
+void func_00066980(struct PhBar_66980 *arg0, struct Ev_66980 *arg1);
 #else
 void func_00066980(...);
 #endif
