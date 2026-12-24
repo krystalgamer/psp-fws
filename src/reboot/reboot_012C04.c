@@ -2,6 +2,7 @@
 /* cflags[100,150,151]: -O2 -frename-registers */
 #include "common.h"
 #include "reboot_decls.h"
+#include "nand_ecc.h"
 
 s32 sceNandWriteBlock(u32 ppn, void *user, void *spare) {
     s32 ret = sceNandEraseBlockWithRetry(ppn);
@@ -15,17 +16,50 @@ s32 sceNandWriteBlock(u32 ppn, void *user, void *spare) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_012C04", sceNandCalcEcc);
+s32 sceNandCalcEcc(u8 *buf) {
+    u32 ecc;
 
-s32 sceNandVerifyEcc(s32 a0, s32 a1) {
-    return func_00012EC8(a0, a1, 0);
+    NAND_CALC_ECC(ecc, buf);
+    return ecc;
 }
 
-s32 sceNandCollectEcc(s32 a0, s32 a1) {
-    return func_00012EC8(a0, a1, 1);
+s32 sceNandVerifyEcc(u8 *buf, u32 ecc) {
+    return func_00012EC8(buf, ecc, 0);
 }
 
+s32 sceNandCollectEcc(u8 *buf, u32 ecc) {
+    return func_00012EC8(buf, ecc, 1);
+}
+
+#if FW_VERSION == 100
+s32 func_00012EC8(u8 *buf, u32 ecc, s32 correct) {
+    u32 diff;
+    u32 syndrome;
+    s32 count;
+    s32 i;
+
+    NAND_CALC_ECC(diff, buf);
+    diff ^= ecc;
+    if (diff == 0) {
+        return 0;
+    }
+    syndrome = ((diff >> 6) ^ diff) & 0x3F;
+    if (syndrome == 0x3F) {
+        if (correct) {
+            buf[syndrome >> 3] ^= 1 << (syndrome & 7);
+        }
+        return -1;
+    }
+    count = 0;
+    for (i = 0; i < 6; i++) {
+        count += (syndrome >> i) & 1;
+    }
+    return (count == 1) ? -2 : -3;
+}
+#else
+/* 1.50/1.51: same source, but this part was built with -mext there (movz) */
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_00012EC8);
+#endif
 
 #if FW_VERSION >= 150
 void func_000130A8(void) {

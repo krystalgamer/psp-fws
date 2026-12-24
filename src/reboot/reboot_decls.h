@@ -755,6 +755,7 @@ void func_00011C5C(void);
 s32 func_00012BE0(void);
 s32 func_00012BEC(void);
 s32 func_00012BF8(void);
+s32 func_00012EC8(u8 *buf, u32 ecc, s32 correct);
 #if FW_VERSION == 150 || FW_VERSION == 151
 void func_000130A8(void);
 #endif
@@ -808,7 +809,7 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);
 s32 sceNandCalcEcc(u8 *buf);
-s32 sceNandCollectEcc(s32 a0, s32 a1);
+s32 sceNandCollectEcc(u8 *buf, u32 ecc);
 s32 sceNandEraseBlockWithRetry(u32 ppn);
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare);
 s32 sceNandReadId(u8 *buf, s32 len);
@@ -818,7 +819,7 @@ s32 sceNandReadPagesRawExtra(u32 ppn, void *user, void *spare, u32 len);
 s32 sceNandReadStatus(void);
 s32 sceNandSetWriteProtect(s32 protect);
 s32 sceNandVerifyBlockWithRetry(u32 ppn, void *user, void *spare);
-s32 sceNandVerifyEcc(s32 a0, s32 a1);
+s32 sceNandVerifyEcc(u8 *buf, u32 ecc);
 s32 sceNandWriteBlock(u32 ppn, void *user, void *spare);
 s32 sceNandWriteBlockWithVerify(u32 ppn, void *user, void *spare);
 s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len);
