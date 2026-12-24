@@ -186,7 +186,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00000974((SdSaveEntry *) u, (void *) ((s32)q->unk54 + 0x80));
+    func_00000974((SdSaveEntry *) u, (SuSfoData *) ((u8 *)q->unk54 + 0x80));
     func_0000BD58((SuStateObj *)(r), 8);
     func_00008ADC((struct Sd8ADC *)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
     return 0;
@@ -359,7 +359,7 @@ s32 SuPageCtx::InitNewEntry() {
         func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)this->unk5C, info);
         s32 d = (s32)((SuPageCtx *)q)->unk54;
         func_00008ADC((struct Sd8ADC *)((SuJobCtx *)this)->unk50, d);
-        func_00000974((SdSaveEntry *) u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
+        func_00000974((SdSaveEntry *) u, (SuSfoData *) ((u8 *) ((SuPageCtx *)q)->unk54 + 0x80));
         func_0000BD58((SuStateObj *)(this->unk5C), 8);
     }
     return 1;
