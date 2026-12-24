@@ -5176,7 +5176,285 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc", D_000078A4);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc", D_000078AC);
 
 #if FW_VERSION < 282
+#if FW_VERSION < 150
+void ptpInput(struct mbuf *m) {
+    SceNetAdhocPtpPcb *pcb;
+    SceNetAdhocPtpPcb *p;
+    struct mbuf *n;
+    u8 *eh;
+    u8 *ph;
+    u16 len;
+    u16 sport;
+    u16 dport;
+    u32 seq;
+    u32 win;
+    s32 plen;
+    u32 iss;
+    u32 ack;
+
+    if (m->m_pkthdr.len < 60)
+        goto drop;
+    if (m->m_len < 60) {
+        m = sceNetMPullup(m, 60);
+        if (m == NULL)
+            return;
+    }
+    eh = m->m_data;
+    ph = eh + 0x30;
+    __builtin_memcpy(&len, ph + 2, 2);
+    len = ntohs_adhoc(len);
+    __builtin_memcpy(&sport, ph + 4, 2);
+    sport = ntohs_adhoc(sport);
+    __builtin_memcpy(&dport, ph + 6, 2);
+    dport = ntohs_adhoc(dport);
+    __builtin_memcpy(&seq, ph + 8, 4);
+    seq = __builtin_allegrex_wsbw(seq);
+    if (len < 12)
+        goto drop;
+    plen = len + 0x30;
+    if (m->m_pkthdr.len < plen)
+        goto drop;
+    if (m->m_pkthdr.len > plen) {
+        if (m->m_len == m->m_pkthdr.len) {
+            m->m_len = plen;
+            m->m_pkthdr.len = plen;
+        } else {
+            sceNetMAdj(m, plen - m->m_pkthdr.len);
+        }
+    }
+    if (ph[1] == 0 || ph[1] > 7)
+        goto drop;
+    if (ph[1] == 1 || ph[1] == 2 || ph[1] == 5) {
+        if (len < 16)
+            goto drop;
+        if (m->m_len < 64)
+            sceNetMCopydata(m, 60, 4, &win);
+        else
+            __builtin_memcpy(&win, m->m_data + 60, 4);
+        win = __builtin_allegrex_wsbw(win);
+    }
+
+again:
+    pcb = ptpLookup((SceNetEtherAddr *)eh, dport, (SceNetEtherAddr *)(eh + 6), sport);
+    if (pcb == NULL) {
+        if (ph[1] == 1)
+            pcb = ptpLookup((SceNetEtherAddr *)eh, dport, &D_000078AC, 0);
+        if (pcb == NULL) {
+            if (ph[1] != 7)
+                goto reset;
+            goto drop;
+        }
+    }
+
+    switch (ph[1]) {
+    case 1:
+        switch (pcb->state) {
+        case 0:
+            goto drop;
+        case 1:
+            p = func_00004C0C(pcb, (SceNetEtherAddr *)(eh + 6), sport, seq);
+            if (p == NULL)
+                goto drop;
+            p->snd_wnd = win;
+            if (win < (u32)p->mss)
+                p->mss = win;
+            ptpSendCtl(p, 2);
+            p->rexmt_left = p->rexmt_cnt;
+            _sce_pspnet_callout_reset_usec(&p->callout, p->rexmt_int, ptpTimer, p);
+            goto drop;
+        case 3:
+            iss = pcb->iss;
+            if (iss == seq)
+                goto synack;
+        case 2:
+        case 4:
+            ptpDrop(pcb);
+            goto again;
+        }
+        break;
+    case 2:
+        switch (pcb->state) {
+        case 0:
+            goto drop;
+        case 2:
+            iss = pcb->iss;
+            if (iss == seq) {
+                pcb->snd_wnd = win;
+                if (win < (u32)pcb->mss)
+                    pcb->mss = win;
+                ptpEstablished(pcb);
+                ptpSendCtl(pcb, 3);
+                goto drop;
+            }
+        case 1:
+        case 3:
+reset:
+            ptpSendFrame(m->m_pkthdr.rcvif, (SceNetEtherAddr *)eh, dport, (SceNetEtherAddr *)(eh + 6), sport, 7, 0, NULL);
+            goto drop;
+        case 4:
+            ack = seq;
+            iss = pcb->iss;
+            if (iss != ack)
+                goto reset;
+            ptpSendCtl(pcb, 3);
+            goto drop;
+        }
+        break;
+    case 3:
+        switch (pcb->state) {
+        case 0:
+            goto drop;
+        case 1:
+        case 2:
+            goto reset;
+        case 3:
+            iss = pcb->iss;
+            if (iss != seq)
+                goto reset;
+            ptpEstablished(pcb);
+        case 4:
+            iss = pcb->iss;
+            if (iss != seq)
+                goto reset;
+            goto drop;
+        }
+        break;
+    case 4:
+        switch (pcb->state) {
+        case 0:
+            goto drop;
+        case 1:
+        case 2:
+            goto reset;
+        case 4:
+            if (pcb->rcv_nxt == seq) {
+                sceNetMAdj(m, 60);
+                if (pcb->rcv.hiwat - pcb->rcv.cc < m->m_pkthdr.len) {
+                    g_adhocStat.stat[1]++;
+                    goto drop;
+                } else {
+                    pcb->unk64 &= ~1;
+                    m->m_nextpkt = NULL;
+                    if (pcb->rcv.last == NULL)
+                        pcb->rcv.first = m;
+                    else
+                        pcb->rcv.last->m_nextpkt = m;
+                    pcb->rcv.last = m;
+                    pcb->rcv.cc += m->m_pkthdr.len;
+                    pcb->rcv_nxt++;
+                    ptpSendCtl(pcb, 5);
+                    PTP_SBWAKEUP(&pcb->rcv);
+                    g_adhocStat.stat[0]++;
+                    m = NULL;
+                    goto drop;
+                }
+            } else {
+                if ((s32)(pcb->rcv_nxt - seq) > 0) {
+                    ptpSendCtl(pcb, 5);
+                    g_adhocStat.stat[2]++;
+                } else {
+                    if (!(pcb->unk64 & 1)) {
+                        pcb->unk64 |= 1;
+                        ptpSendCtl(pcb, 6);
+                        g_adhocStat.stat[4]++;
+                    }
+                    g_adhocStat.stat[3]++;
+                }
+                goto drop;
+            }
+        case 3:
+            if (pcb->rcv_nxt != seq)
+                goto drop;
+synack:
+            ptpSendCtl(pcb, 2);
+            pcb->rexmt_left = pcb->rexmt_cnt;
+            _sce_pspnet_callout_reset_usec(&pcb->callout, pcb->rexmt_int, ptpTimer, pcb);
+            goto drop;
+        }
+        break;
+    case 5:
+        switch (pcb->state) {
+        case 0:
+            goto drop;
+        case 1:
+        case 2:
+        case 3:
+            goto reset;
+        case 4:
+            ack = seq;
+            if ((s32)(pcb->snd_una - ack) <= 0) {
+                do {
+                    n = pcb->snd.first;
+                    if (n == NULL) {
+                        ptpDrop(pcb);
+                        goto drop;
+                    }
+                    if ((pcb->snd.first = n->m_nextpkt) == NULL)
+                        pcb->snd.last = NULL;
+                    n->m_nextpkt = NULL;
+                    pcb->snd.cc -= n->m_pkthdr.len;
+                    pcb->snd_una++;
+                    pcb->snd_inflight -= n->m_pkthdr.len;
+                    sceNetMFreem(n);
+                } while ((s32)(pcb->snd_una - seq) <= 0);
+                if (pcb->snd_una == pcb->nsent)
+                    _sce_pspnet_callout_stop(&pcb->callout);
+                pcb->snd_wnd = win;
+                PTP_SBWAKEUP(&pcb->snd);
+                ptpOutput(pcb, 0);
+                g_adhocStat.stat[5]++;
+                goto drop;
+            } else {
+                pcb->snd_wnd = win;
+                PTP_SBWAKEUP(&pcb->snd);
+                ptpOutput(pcb, 0);
+                g_adhocStat.stat[6]++;
+                goto drop;
+            }
+        }
+        break;
+    case 6:
+        switch (pcb->state) {
+        case 0:
+            goto drop;
+        case 1:
+        case 2:
+        case 3:
+            goto reset;
+        case 4:
+            if (pcb->snd_una == seq) {
+                _sce_pspnet_callout_stop(&pcb->callout);
+                pcb->snd_inflight = 0;
+                pcb->snd_nxt = pcb->snd_una;
+                ptpOutput(pcb, 0);
+                g_adhocStat.stat[7]++;
+            } else {
+                g_adhocStat.stat[8]++;
+            }
+            goto drop;
+        }
+        break;
+    case 7:
+        switch (pcb->state) {
+        case 0:
+        case 1:
+            goto drop;
+        case 2:
+        case 3:
+        case 4:
+            ptpDrop(pcb);
+            goto drop;
+        }
+        break;
+    }
+
+drop:
+    if (m != NULL)
+        sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpInput);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

@@ -227,6 +227,10 @@ INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelAllocateVpl);
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelAllocateVplCB);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/threadman_0087C0", func_00008E8C);
+#endif
+
 s32 sceKernelTryAllocateVpl(SceUID vplid, u32 size, void **data) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -590,6 +594,10 @@ s32 sceKernelDeleteFpl(SceUID id) {
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelAllocateFpl);
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelAllocateFplCB);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/threadman_0087C0", func_00009E20);
+#endif
 
 s32 sceKernelTryAllocateFpl(SceUID fplid, void **data) {
     SceSysmemUidCB *cb;
