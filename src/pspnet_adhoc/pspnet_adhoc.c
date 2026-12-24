@@ -264,7 +264,172 @@ void func_00000490(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
+/* helper name is not from the original */
+static inline SceNetAdhocDesc *descLookupId(s32 id) {
+    SceNetAdhocDesc *d;
+
+    for (d = g_adhocDescList.first; d != NULL; d = d->next) {
+        if (d->id == id)
+            break;
+    }
+    return d;
+}
+
+s32 sceNetAdhocPollSocket(SceNetAdhocPollSd *sds, s32 count, u32 timeout, s32 flags) {
+    SceNetAdhocWaiter *ti;
+    SceNetAdhocWaiter *w;
+    SceNetAdhocPollEnt *ents;
+    SceNetAdhocPollEnt *ent;
+    SceNetAdhocPollSd *sd;
+    SceNetAdhocDesc *d;
+    SceNetAdhocDesc *p;
+    u32 wait;
+    s32 ret;
+    s32 s;
+    s32 i;
+    u64 start;
+    u64 now;
+
+    ret = 0;
+    if (sds == NULL || count <= 0)
+        return 0x80410711;
+    ti = _sce_pspnet_thread_enter();
+    if (ti == NULL)
+        return 0x80410002;
+    s = _sce_pspnet_spllock();
+    if (g_adhocInit == 0) {
+        ret = 0x80410712;
+        goto out;
+    }
+    ents = sceNetMallocInternal(count * sizeof(SceNetAdhocPollEnt));
+    start = 0;
+    if (ents == NULL) {
+        ret = 0x80410001;
+        goto done;
+    }
+    for (i = 0, sd = sds, ent = ents; i < count; i++, sd++, ent++) {
+        d = descLookupId(sd->id);
+        if (d == NULL) {
+            ret = 0x80410701;
+            sds->revents = 0x100;
+        } else {
+            ent->d = d;
+            ent->sd = sd;
+        }
+    }
+    if (ret < 0)
+        goto done;
+    for (i = 0, ent = ents; i < count; i++, ent++) {
+        if (ent->d->flags & 0x40) {
+            ret = 0x80410717;
+            ent->sd->revents = 0x400;
+        }
+        if (ent->d->flags & 0x8000) {
+            ret = 0x80410717;
+            ent->sd->revents = 0x800;
+        }
+    }
+    if (ret < 0)
+        goto done;
+    for (;;) {
+        ret = adhocPollScan(ents, count);
+        if (ret != 0 || (flags & 1))
+            goto done;
+        wait = 0;
+        if (timeout != 0) {
+            if (start == 0)
+                start = ADHOC_CLOCK();
+            now = ADHOC_CLOCK();
+            if (now - start >= timeout) {
+                ret = 0x80410715;
+                goto done;
+            }
+            wait = timeout - (u32)(now - start);
+        }
+        for (i = 0, ent = ents; i < count; i++, ent++) {
+            ent->d->tnext = ti->descs;
+            ti->descs = ent->d;
+            ti->next = ent->d->waiters;
+            ent->d->waiters = ti;
+        }
+        ret = _sce_pspnet_tsleep_usec(&g_adhocSelChan, wait);
+        for (i = 0, ent = ents; i < count; i++, ent++) {
+            if (ti->descs == ent->d) {
+                ti->descs = ent->d->tnext;
+            } else {
+                for (p = ti->descs; p->tnext != ent->d; p = p->tnext)
+                    ;
+                p->tnext = p->tnext->tnext;
+            }
+            if (ent->d->waiters == ti) {
+                ent->d->waiters = ent->d->waiters->next;
+            } else {
+                for (w = ent->d->waiters; w->next != ti; w = w->next)
+                    ;
+                w->next = w->next->next;
+            }
+            if (ent->d->flags & 0x40) {
+                ret = 5;
+                ent->sd->revents = 0x400;
+            }
+            if (ent->d->flags & 0x8000) {
+                ret = 5;
+                ent->sd->revents = 0x800;
+            }
+            if (ent->d->flags & 1) {
+                ret = 5;
+                ent->sd->revents = 0x200;
+                if (ent->d->waiters == NULL) {
+                    switch (ent->d->type) {
+                    case 1:
+                        pdpDetach(ent->d);
+                        break;
+                    case 2:
+                        ptpDetach(ent->d);
+                        break;
+                    }
+                    if (ent->d->pcb == NULL) {
+                        d = ent->d;
+                        if (d->next != NULL)
+                            d->next->prev = d->prev;
+                        else
+                            g_adhocDescList.last = d->prev;
+                        *d->prev = d->next;
+                        sceNetFreeInternal(d);
+                    }
+                }
+            }
+        }
+        if (ret != 0) {
+            switch (ret) {
+            case 11:
+                ret = 0x80410715;
+                break;
+            case 4:
+                ret = 0x80410719;
+                break;
+            case 5:
+                ret = 0x80410717;
+                break;
+            default:
+                ret = 0x80410002;
+                break;
+            }
+            break;
+        }
+    }
+done:
+    if (ents != NULL)
+        sceNetFreeInternal(ents);
+out:
+    _sce_pspnet_splunlock(s);
+    _sce_pspnet_thread_leave(ti, 0);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", sceNetAdhocPollSocket);
+#endif
 
 #if FW_VERSION < 282
 s32 adhocPollScan(SceNetAdhocPollEnt *ent, s32 count) {
