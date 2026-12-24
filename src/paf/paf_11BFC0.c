@@ -271,6 +271,7 @@ struct SurfObj_11C7C0 : public SurfBase_11C7C0, public SurfLink_11C7C0 {
     virtual ~SurfObj_11C7C0();
     SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_);
     SurfObj_11C7C0(void *pool_, s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_);
+    s32 AllocVram();
 };
 
 SurfObj_11C7C0::SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
@@ -291,7 +292,7 @@ SurfObj_11C7C0::SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrde
     buf = buf_;
     if (buf_ == 0) {
         func_000C4758(1, 0);
-        func_0011DEA8((Unk_func_0011DEA8_0 *)this);
+        AllocVram();
     }
 }
 

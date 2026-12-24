@@ -647,15 +647,9 @@ struct App_E41AC {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
-struct W_E41AC {
-    void *vt;
-    u8 pad[0x10];
-    u32 f14;
-};
 Class_0019A4A0::Class_0019A4A0(paf::PhWidget *parent, paf::PhAppear *appear)
-    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_E41AC((W_E41AC *) this)) {
-    W_E41AC *self = (W_E41AC *) this;
-    self->f14 |= 0x100;
+    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_E41AC(this)) {
+    this->flags |= 0x100;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E41AC);

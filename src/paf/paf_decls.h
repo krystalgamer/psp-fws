@@ -34,6 +34,12 @@ struct PafAnimTimer {
     u8 paused;
 };
 
+struct Unk_func_00000490_0 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
 struct PafMemHooks {
     s32 f[7];
 };
@@ -945,7 +951,7 @@ public:
     struct Alloc2 { u8 pad[16]; Alloc2() {} };
     struct Map00 { void **data; u32 size; u32 cap; u32 unk; Map00(); };
     struct Map10 { u8 data[0x10]; Map10(); };
-    struct Vec28 { s32 a, b, c; Vec28(); };
+    struct Vec28 : Unk_func_00000490_0 { Vec28(); };
     Map00 m00;
     Map10 m10;
     void *surfBuf;
@@ -2209,12 +2215,6 @@ struct Unk_fullsize_downsample_1 {
 };
 
 struct Unk_func_00000480_0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-
-struct Unk_func_00000490_0 {
     s32 unk0;
     s32 unk4;
     s32 unk8;

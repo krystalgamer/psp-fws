@@ -1006,6 +1006,7 @@ struct SurfObj_8E13C : public SurfBase_8E13C, public SurfLink_8E13C {
     virtual ~SurfObj_8E13C();
     SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_);
     SurfObj_8E13C(void *pool_, s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_);
+    s32 AllocVram();
 };
 
 SurfObj_8E13C::SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
@@ -1026,7 +1027,7 @@ SurfObj_8E13C::SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8
     buf = buf_;
     if (buf_ == 0) {
         func_000A9CA4(1, 0);
-        func_0008F824((struct PafSurfaceObj *)this);
+        AllocVram();
     }
 }
 
@@ -1105,6 +1106,7 @@ struct Surf_A8A98 {
     s32 f70;
     s32 f74;
     void SetStride(s32 stride);
+    s32 CalcPriority();
 };
 
 void Surf_A8A98::SetStride(s32 stride) {
@@ -1128,7 +1130,7 @@ void Surf_A8A98::SetStride(s32 stride) {
     this->f50 = 0;
     func_0000AC60((s32) &this->f6C, 0);
     this->f60 = 0;
-    this->f68 = func_000AB130((struct PafSurfaceObj *)this);
+    this->f68 = CalcPriority();
     Node_A8A98 *head = *(Node_A8A98 **) &D_0010FC30;
     Node_A8A98 *n = &this->node;
     this->node.next = head;
@@ -1808,10 +1810,11 @@ struct ClutObj_A9E24 : public SurfBase_8E13C, public ClutNode_A9E24 {
     virtual ~ClutObj_A9E24();
     ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n);
     ClutObj_A9E24(void *pool_, ImageMode_8E13C m, s32 n);
+    s32 CalcSize();
 };
 ClutObj_A9E24::ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n)
     : SurfBase_8E13C(m), ClutNode_A9E24(), count(n), f1C(0), buf(b) {
-    f24 = func_000AAA70((struct PafSurfaceObj *)this);
+    f24 = CalcSize();
     SemaLk_A8484 lk(&D_0010FC54);
     LinkBefore((ClutNode_A9E24 *)&D_0010FC4C);
 }
@@ -1819,7 +1822,7 @@ extern const char D_0010815C[];
 extern "C" void *func_00090714(u8 *, s32, s32);
 ClutObj_A9E24::ClutObj_A9E24(void *pool_, ImageMode_8E13C m, s32 n)
     : SurfBase_8E13C(m), ClutNode_A9E24(), count(n), f1C(pool_) {
-    f24 = func_000AAA70((struct PafSurfaceObj *)this);
+    f24 = CalcSize();
     SemaLk_A8484 lk(&D_0010FC54);
     if (pool_ != NULL) {
         buf = func_00090714((u8 *)pool_, 0x10, f24);

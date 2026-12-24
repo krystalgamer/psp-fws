@@ -1111,3 +1111,7 @@ func_00099794 = _ZN3paf8PhXmItem12Method_99794Ev;
 _ZTV14Class_00199A10 = D_00199A10 - 8;
 func_000D5814 = _ZN14Class_00199A10D1Ev;
 func_000D5868 = _ZN14Class_00199A10D0Ev;
+_ZN9View_34E812PageCloseAllEv = _ZN3paf4View12PageCloseAllEv;
+_ZN12PhXmBar_Ctor10SetListNumEi = _ZN3paf7PhXmBar10SetListNumEi;
+_ZN16PhSRender_112B608SetStyleEii = _ZN3paf9PhSRender8SetStyleEii;
+_ZN14SurfObj_11C7C09AllocVramEv = func_0011DEA8;

@@ -4584,7 +4584,7 @@ public:
     struct Alloc2 { u8 pad[16]; Alloc2() {} };
     struct Map00 { void **data; u32 size; u32 cap; u32 unk; Map00(); };
     struct Map10 { u8 data[0x10]; Map10(); };
-    struct Vec28 { s32 a, b, c; Vec28(); };
+    struct Vec28 : Unk_func_00000960_0 { Vec28(); };
     Map00 m00;
     Map10 m10;
     void *surfBuf;

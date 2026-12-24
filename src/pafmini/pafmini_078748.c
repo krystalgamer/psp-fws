@@ -4171,7 +4171,7 @@ struct PhSRender_844DC {
     s32 fC;
     s32 f10;
     PhSRender_844DC() : f4(1), f8(1), fC(0x01110140), f10(0) {}
-    inline void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
+    int SetStyle(int, int);
 };
 
 struct PhSPrim_844DC {
