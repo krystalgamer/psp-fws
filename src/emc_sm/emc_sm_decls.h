@@ -5,9 +5,7 @@
 #include "m2c_macros.h"
 
 #include "nand_regs.h"
-
-#define likely(x) __builtin_expect(!!(x), 1)
-#define unlikely(x) __builtin_expect(!!(x), 0)
+#include "likely.h"
 
 /* sceKernelSm1ReferOperations() result; only the 0xC entry is used here */
 typedef struct SceKernelSm1Ops {
