@@ -3658,10 +3658,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B608);
 #endif
 
 #if FW_VERSION == 103
-void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
+void func_0000B6AC(MsvHostCtrl *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
@@ -3675,10 +3675,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6AC);
 #endif
 
 #if FW_VERSION == 103
-void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
+void func_0000B6DC(MsvHostCtrl *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
@@ -3698,10 +3698,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A670);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A8AC);
 
-void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
+void func_0000B6AC(MsvHostCtrl *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
@@ -3709,10 +3709,10 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
     }
 }
 
-void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
+void func_0000B6DC(MsvHostCtrl *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
@@ -6936,10 +6936,10 @@ void func_0000D2A4(void) {
     }
 }
 
-void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2) {
+void func_0000B6AC(MsvHostCtrl *arg0, s32 a1, s32 a2) {
     s32 temp_v0;
 
-    temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 != 0) {
         func_00020360((struct Obj20360 *)temp_v0, a1, a2);
     }
@@ -6948,10 +6948,10 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2) {
 #if FW_VERSION == 100
 extern "C" M2C_UNK func_000203F4(s32);
 #endif
-void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
+void func_0000B6DC(MsvHostCtrl *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsvHostCtrl *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
