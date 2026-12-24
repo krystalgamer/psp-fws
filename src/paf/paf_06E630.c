@@ -484,11 +484,9 @@ struct Obj_C7C50 {
     Vec_C7C50 v170;
     Vec_C7C50 v180;
 };
-struct H_C7C50 : public Obj_C7C50 { int Method(int flag_, void *outBegin_, void *outEnd_); };
-int H_C7C50::Method(int flag_, void *outBegin_, void *outEnd_) {
+struct H_C7C50 : public Obj_C7C50 { int Method(int flag_, Iter_C7C50 *outBegin, Iter_C7C50 *outEnd); };
+int H_C7C50::Method(int flag_, Iter_C7C50 *outBegin, Iter_C7C50 *outEnd) {
     u32 flag = (u32)flag_;
-    Iter_C7C50 *outBegin = (Iter_C7C50 *)outBegin_;
-    Iter_C7C50 *outEnd = (Iter_C7C50 *)outEnd_;
     if (flag & 0x10000) {
         *outBegin = this->v150.begin();
         *outEnd = this->v150.end();

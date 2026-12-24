@@ -1337,7 +1337,9 @@ struct Unk_func_00004460_0 {
     struct Unk_Unk_func_0001B674_temp_a0_0 *unk0;
     u8 pad4[0x4];
     s32 unk8;
-    u8 padC[0x28];
+    s32 unkC;
+    s32 unk10;
+    u8 pad14[0x20];
     s32 unk34;
 };
 
@@ -1565,12 +1567,17 @@ struct Unk_func_0001B674_0 {
 struct Unk_func_0001B74C_0 {
     u8 pad0[0x1F];
     s8 unk1F;
+    u8 pad20[0xF];
+    u8 unk2F;
+    u8 pad30[0x22];
+    u8 unk52;
 };
 
 struct Unk_func_0001BDB4_0 {
     u8 pad0[0x8];
     s32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x8];
+    s32 unk14;
     s32 unk18;
     s8 unk1C;
 };
@@ -2505,7 +2512,7 @@ extern "C" s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n);
 #ifdef __cplusplus
 struct PhViewer3C40;
 extern "C" void func_00003C40(struct PhViewer3C40 *v);
-extern "C" void func_00007EA8(void *v);
+extern "C" void func_00007EA8(struct Unk_D_00031B40 *v);
 #endif
 
 #ifdef __cplusplus
@@ -2673,7 +2680,7 @@ static inline PhMapVal *PhMapGetI(PhIntMap *m, s32 key) {
 #ifdef __cplusplus
 extern "C++" {
 }
-extern "C" s32 sceVshCommonGui_FE305D6D(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(void), s32 arg);
+extern "C" vsh::MessageDialog *sceVshCommonGui_FE305D6D(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(void), s32 arg);
 #endif
 
 
@@ -3938,7 +3945,11 @@ extern s8 D_00031BE4;
 extern s32 D_00031BE8;
 extern s32 D_00031C40;
 extern s32 D_00031C44;
-extern s32 D_00031C48;
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00031C48;
+#else
+extern void *D_00031C48;
+#endif
 extern s8 D_00031C5F;
 extern s32 D_00031DE0;
 extern s32 D_00031DEC;

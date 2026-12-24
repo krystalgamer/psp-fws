@@ -123,22 +123,16 @@ s32 *func_0002DD18(void *arg0, s32 arg1) {
 }
 
 extern "C" s32 func_0002DD68(PsLL *l, s32 v) {
-    PsLN *m = (PsLN *)operator new(8);
-    m->next = 0;
-    PsLN *n = m;
-    __asm__("" : "+r"(n)); /* stand-in */
-    register PsLN *h __asm__("$2") = l->head; /* stand-in */
+    PsLN *n = new PsLN();
     n->v = v;
-    if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h; /* stand-in */
-        PsLN *x = h->next;
-        if (x) {
-            register PsLN *c __asm__("$4") = x; /* stand-in */
-            do { x = c->next; t = c; c = x; } while (x);
+    if (l->head == 0) {
+        l->head = n;
+    } else {
+        PsLN *t = l->head;
+        while (t->next != 0) {
+            t = t->next;
         }
         t->next = n;
-    } else {
-        l->head = n;
     }
     s32 q = l->count;
     l->count = q + 1;

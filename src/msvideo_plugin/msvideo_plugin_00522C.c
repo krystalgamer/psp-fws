@@ -7450,17 +7450,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001028C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FAD8);
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_0000E200(void **);
-
-void func_0000E200(void **arg0) {
-    *arg0 = &D_000628C0;
-    ((paf::PhHandler *)arg0)->KillTimerCB(0x01000009);
-    ((paf::PhHandler *)arg0)->KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E200);
 #endif

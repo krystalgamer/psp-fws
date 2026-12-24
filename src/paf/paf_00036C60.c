@@ -100,7 +100,7 @@ paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, 
     func_0000202C((s32) tmp, (s32) path);
     void *img = ::operator new(0x1C);
     func_0003D0AC(img, (s32) tmp, w, h);
-    paf::Image *r = (paf::Image *) func_00042800((s32) img, (s32) buf, (s32) fmt);
+    paf::Image *r = (paf::Image *) func_00042800((struct Loader_42800 *) img, (s32) buf, (s32) fmt);
     ((void (*)(void *)) func_00001DB4)(tmp);
     return r;
 }
@@ -118,7 +118,7 @@ paf::Image *paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00048064(temp_v0, arg0, arg1);
 #endif
-    return (paf::Image *)func_00042800((s32) temp_v0, arg2, arg3);
+    return (paf::Image *)func_00042800((struct Loader_42800 *) temp_v0, arg2, arg3);
 }
 
 paf::Image *paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
@@ -127,7 +127,7 @@ paf::Image *paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     void *temp_v0;
 
     temp_v0 = new Class_001270A0(arg0, arg1);
-    return (paf::Image *)func_00042800((s32) temp_v0, 0, 4);
+    return (paf::Image *)func_00042800((struct Loader_42800 *) temp_v0, 0, 4);
 }
 
 #if FW_VERSION == 100
@@ -162,8 +162,7 @@ struct Img_42800 {
     static Ext_42800 CopyExt(const Ext_42800 &e) { Ext_42800 r = e; return Ext_42800(r); }
 };
 
-extern "C" s32 func_00042800(s32 loader_, s32 a1, s32 a2) {
-    Loader_42800 *loader = (Loader_42800 *)loader_;
+extern "C" s32 func_00042800(Loader_42800 *loader, s32 a1, s32 a2) {
     Img_42800 *img = new Img_42800(a1);
     img->loader = loader;
     Ext_42800 *ext = &img->extent;

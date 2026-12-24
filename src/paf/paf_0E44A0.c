@@ -65,7 +65,7 @@ PhList_Ctor::PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
       f6B0(new paf::PhWidget(this, 0)),
       f6B4(0)
 {
-    ((u8 *)this)[0x1FD] = 0;
+    this->unk1FD = 0;
     *(u32 *)((char *)this + 0x14) |= 0x590;
     UpdateCameras();
     f3B0.SetStyle(0xF, 0x70);
