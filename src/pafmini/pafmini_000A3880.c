@@ -645,7 +645,7 @@ void func_000898F0(struct Unk_func_000898F0_0 *arg0) {
     sceKernelDeleteEventFlag(arg0->unk4);
 }
 
-void func_000A4750(char *arg0) {
+void func_000A4750(void *arg0) {
     sceKernelDeleteEventFlag(((struct PafCond *) arg0)->evflag);
 }
 

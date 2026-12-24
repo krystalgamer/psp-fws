@@ -244,7 +244,7 @@ struct Mutex_00FF24 {
 struct Cond_00FF24 {
     s32 a, b;
     Cond_00FF24(Mutex_00FF24 *m, const char *name) { func_000A46F8(this, m, (void *) name); }
-    ~Cond_00FF24() { func_000A4750((char *) this); }
+    ~Cond_00FF24() { func_000A4750(this); }
     void Signal() { func_000A47CC(this); }
 };
 

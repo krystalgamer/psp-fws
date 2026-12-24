@@ -8847,7 +8847,7 @@ void func_000A316C(s32 arg0);
 s32 func_000A3188(s32, s32);
 s32 func_000A45F0(s32 arg0);
 s32 func_000A4638(u8 *arg0, s32 arg1);
-void func_000A4750(char *arg0);
+void func_000A4750(void *arg0);
 s32 func_000A476C(struct PafCond *arg0);
 void func_000A47CC(void *arg0);
 void func_000A4940(void *arg0);
@@ -9883,7 +9883,9 @@ float sce_paf_private_tanf(float);
 #if FW_VERSION == 100
 float sce_paf_private_fabsf(float fparg0);
 #endif
+#ifndef PAF_STDIO_IMPL
 M2C_UNK sce_paf_private_fclose(s32);
+#endif
 s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0);
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);
 s32 sce_paf_private_fflush(void);
@@ -9904,11 +9906,13 @@ void sce_paf_private_free(...);
 #endif
 void sce_paf_private_free2(void *, ...);
 #endif
+#ifndef PAF_STDIO_IMPL
 #ifdef __cplusplus
 #if FW_VERSION == 100
 s32 sce_paf_private_fwrite(void *, s32, s32, void *);
 #else
 M2C_UNK sce_paf_private_fwrite(...);
+#endif
 #endif
 #endif
 M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);
@@ -11096,11 +11100,13 @@ s32 func_000C2AFC(void *, void *, const u16 *, __builtin_va_list);
 struct WBuf;
 void func_000C1CF0(struct WBuf *, s32);
 #endif
+#ifndef PAF_STDIO_IMPL
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 s32 sce_paf_private_fseek(s32, s32, s32);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 s32 sce_paf_private_ftell(s32);
+#endif
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s32 D_000E15C0;
@@ -11120,8 +11126,10 @@ void *func_000C2074(void *d, const void *s, int n);
 #if (FW_VERSION == 100)
 void *func_000C20F0(void *d, int c, int n);
 #endif
+#ifndef PAF_STDIO_IMPL
 #if (FW_VERSION == 100)
 int sce_paf_private_fread(void *b, int sz, int n, void *fp);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000F3954(const char *b, int n);
