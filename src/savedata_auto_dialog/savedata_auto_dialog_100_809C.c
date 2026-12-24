@@ -129,6 +129,7 @@ struct Obj82F8 {
     u8 pad30[0x8];
     paf::PhXmList *unk38;
     void Method_82F8(s32 mode);
+    void UpdateSelection();
 };
 
 extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, struct SdAuto372C *o);
@@ -153,7 +154,7 @@ void Obj82F8::Method_82F8(s32 mode) {
         func_00004D94((s32) this);
         break;
     case 5:
-        ((SuPageCtx *) this)->UpdateSelection();
+        UpdateSelection();
         break;
     case 6:
         func_00004DD8((s32) this);

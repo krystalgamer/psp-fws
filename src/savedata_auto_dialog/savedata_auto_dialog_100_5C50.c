@@ -606,7 +606,7 @@ s32 SuPageCtx::PopulateList() {
     if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
         n = func_00008E80((SuStateObj *)x);
     }
-    ((SuPageCtx *)this->pageMgr)->InitNewEntry();
+    this->pageMgr->InitNewEntry();
     if (n > 0) {
         idx = this->list->unk334;
         if (n < idx) {
