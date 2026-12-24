@@ -181,6 +181,12 @@ typedef struct {
     u8 unk20[0x30 - 0x20];
 } SceWlanBus;
 
+/* 8-byte bus command: opcode in b[0], cleared as two words */
+typedef union {
+    u8 b[8];
+    u32 w[2];
+} SceWlanBusCmd;
+
 typedef struct {
     u32 w[10];
 } SceWlanWakeUp;
@@ -1271,7 +1277,7 @@ s32 func_00008A84(SceWlanMac250 *obj, s32 arg1, s32 *arg2);
 s32 func_00008FB4(void);
 s32 func_000090E8(struct Unk_func_000090E8_0 *arg0, s32 arg1, s8 *arg2);
 s32 func_00009160(struct Unk_func_00009160_0 *arg0, s32 arg1, u8 *arg2);
-s32 func_000091D4(s32, s32);
+s32 func_000091D4(SceWlanBus *bus, u8 *st);
 s32 func_00009500(SceWlanBus *bus, s32 ms);
 s32 func_00009810(void);
 s32 func_00009900(SceWlanMac *mac, u32 dst, u32 src, u32 ctrl, u32 attr, s32 len);
