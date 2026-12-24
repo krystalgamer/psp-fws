@@ -68,12 +68,12 @@ s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 200
-u8 func_0012190C(void *arg0) {
-    return ((struct PafPsmf *) arg0)->hdr[0x18];
+u8 func_0012190C(struct PafPsmf *arg0) {
+    return arg0->hdr[0x18];
 }
 
-u8 func_00121918(void *arg0) {
-    return ((struct PafPsmf *) arg0)->hdr[0x19];
+u8 func_00121918(struct PafPsmf *arg0) {
+    return arg0->hdr[0x19];
 }
 #endif
 

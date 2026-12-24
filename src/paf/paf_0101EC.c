@@ -49,15 +49,15 @@ void func_0001022C(PafRbNode **root, PafRbNode *node) {
     left->parent = parent;
 }
 
-extern "C" void func_0001071C(void *arg0);
+extern "C" void func_0001071C(struct PafRbTree *arg0);
 
 void func_00010700(void) {
     ((void (*)(void))func_0001071C)();
 }
 
-void func_0001071C(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0001071C(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 
 void func_00010774(void *arg0) {
@@ -999,8 +999,7 @@ struct Lock126C8 {
     Lock126C8() { id = sceKernelSuspendDispatchThread(); }
     ~Lock126C8() { sceKernelResumeDispatchThread(id); }
 };
-struct Obj126C8 {
-    u8 pad0[0x1C];
+struct Obj126C8 : public PSJSObject {
     void *f1C;
     s32 f20;
     s32 f24;
@@ -1010,7 +1009,7 @@ extern "C" PSJSValue func_000095AC(void *, s32);
 s32 Obj126C8::Method_000126C8(const psjsname &name, PSJSValue *out) {
     void *ctx = f1C;
     if (__builtin_expect(*(const s32 *)&name != ((struct PSJSContextObj *) ctx)->unk184, 0)) {
-        return ((PSJSObject *) this)->PSJSObject::GetAttr(name, out);
+        return PSJSObject::GetAttr(name, out);
     }
     if (out != 0) {
         Lock126C8 lk;
@@ -2083,9 +2082,7 @@ struct Names_153A8 {
     u32 f180;
 };
 
-struct Obj_153A8 {
-    u8 base[0x18];
-    void *f18;
+struct Obj_153A8 : public PSJSObject {
     void *f1C;
     Names_153A8 *f20;
     PSJSValue f24;
@@ -2125,7 +2122,7 @@ void Obj_153A8::SetAttr1(const psjsname &name, const PSJSValue &val) {
         return;
     } else if (k == n->f140) {
         DispatchLock_153A8 lk;
-        f24.Assign(*(const PSJSContext *)f18, *(PSJSValueImpl * const *)&val);
+        f24.Assign(*context, *(PSJSValueImpl * const *)&val);
         Widget_153A8 *w = *(Widget_153A8 **)func_0003F340(f1C);
         if (w != 0) {
             if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
@@ -2136,7 +2133,7 @@ void Obj_153A8::SetAttr1(const psjsname &name, const PSJSValue &val) {
         }
         return;
     }
-    ((PSJSObject *)this)->PSJSObject::SetAttr(name, val);
+    PSJSObject::SetAttr(name, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000153A8);
@@ -2256,43 +2253,38 @@ struct CtxTbl_1590C {
     u8 pad148[0x20];
     s32 sym168;
 };
-struct Obj_1590C {
-    u8 pad00[0x18];
-    const PSJSContext *ctx;
-    s32 f1C;
-    CtxTbl_1590C *tbl20;
-    u8 pad24[4];
+struct Obj_1590C : public Obj_153A8 {
     PSJSValue cb28;
     PSJSValue cb2C;
     void SetAttr1(const psjsname &name, const PSJSValue &val);
 };
 void Obj_1590C::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    CtxTbl_1590C *t = tbl20;
+    CtxTbl_1590C *t = (CtxTbl_1590C *)f20;
     s32 k = *(const s32 *)&name;
     if (k == t->sym144) {
-        cb28.Assign(*ctx, val.impl);
+        cb28.Assign(*context, val.impl);
         Lock_1590C lk;
-        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340((s32)f1C);
         if (w != 0) {
             if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
-                w->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015B98, tbl20);
+                w->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015B98, f20);
             } else {
                 w->SetCallBack(0x80001, 0, 0);
             }
         }
     } else if (__builtin_expect(k == t->sym168, 1)) {
-        cb2C.Assign(*ctx, val.impl);
+        cb2C.Assign(*context, val.impl);
         Lock_1590C lk;
-        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340((s32)f1C);
         if (w != 0) {
             if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
-                w->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015BE4, tbl20);
+                w->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015BE4, f20);
             } else {
                 w->SetCallBack(0x80003, 0, 0);
             }
         }
     } else {
-        ((Obj_153A8 *)this)->SetAttr1( name, val);
+        Obj_153A8::SetAttr1(name, val);
     }
 }
 #else

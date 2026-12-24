@@ -204,32 +204,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000524CC);
 #endif
 
 #if FW_VERSION == 100
-struct ChildIt_RC {
-    paf::PhWidget **p;
-    ChildIt_RC() {}
-    ChildIt_RC(paf::PhWidget **x) : p(x) {}
-    ChildIt_RC(const ChildIt_RC &o) : p(o.p) {}
-    ChildIt_RC operator+(int n) const { ChildIt_RC t(*this); t.p += n; return ChildIt_RC(t); }
-    ChildIt_RC operator++(int) { ChildIt_RC t(*this); p++; return t; }
-    bool operator!=(const ChildIt_RC &o) const { return p != o.p; }
-    paf::PhWidget *operator*() const { return *p; }
-};
-struct ChildVec_RC;
-extern "C" ChildIt_RC func_00040920(ChildVec_RC *, ChildIt_RC, ChildIt_RC);
-struct ChildVec_RC {
-    paf::PhWidget **data;
-    s32 count;
-    void erase(const ChildIt_RC &pos) { func_00040920(this, pos, pos + 1); }
-    s32 size() const { return count; }
-    ChildIt_RC begin() const { return ChildIt_RC(data); }
-    ChildIt_RC end() const { return ChildIt_RC(data + count); }
-};
-struct PhW_RC {
-    u8 pad[0x1D8];
-    ChildVec_RC children;
-    u8 pad1E0[0x1C];
-    u8 destroyed;
-};
+extern "C" paf::PhWidgetChildIt func_00040920(paf::PhWidgetChildren *, paf::PhWidgetChildIt, paf::PhWidgetChildIt);
 
 extern "C" void func_00043CC0(paf::PhWidget *);
 extern "C" void func_0003F634(paf::PhWidget *, s32);
@@ -238,16 +213,15 @@ extern "C" s32 func_00054334(paf::PhWidget *);
 extern "C" void func_0004028C(paf::PhWidget *);
 
 void paf::PhWidget::DestroyWidget() {
-    PhW_RC *w = (PhW_RC *) this;
-    if (w->destroyed == 0) {
-        for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+    if (this->destroyed == 0) {
+        for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
             (*it)->DestroyWidget();
         }
         paf::PhEvent ev(0x104, 0x100000, 0, 0, 0, 0, 0);
         this->DoCallBack(0x2000B, &ev);
         func_00043CC0(this);
         func_0003F634(this, 0);
-        w->destroyed = 1;
+        this->destroyed = 1;
     }
 }
 #else
@@ -269,16 +243,15 @@ int paf::PhWidget::GetChild(int i) const {
 
 #if FW_VERSION == 100
 int paf::PhWidget::RemoveChild(int idx) {
-    PhW_RC *w = (PhW_RC *) this;
-    if (idx < w->children.size()) {
-        ChildIt_RC it;
-        ChildIt_RC pos;
+    if (idx < this->children.size()) {
+        paf::PhWidgetChildIt it;
+        paf::PhWidgetChildIt pos;
         {
-            ChildIt_RC t(w->children.data + idx);
+            paf::PhWidgetChildIt t(this->children.data + idx);
             it = t;
             pos = it;
         }
-        w->children.erase(pos);
+        func_00040920(&this->children, pos, pos + 1);
         UpdateCameras();
         return 1;
     }
@@ -289,15 +262,14 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget11RemoveChildEi
 #endif
 
 #if FW_VERSION == 100
-static inline ChildIt_RC erase_val_RC(ChildVec_RC *v, ChildIt_RC pos) {
+static inline paf::PhWidgetChildIt erase_val_RC(paf::PhWidgetChildren *v, paf::PhWidgetChildIt pos) {
     return func_00040920(v, pos, pos + 1);
 }
 
 int paf::PhWidget::RemoveChild(const paf::PhWidget *child) {
-    PhW_RC *w = (PhW_RC *) this;
-    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+    for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
         if (*it == child) {
-            erase_val_RC(&w->children, it);
+            erase_val_RC(&this->children, it);
             UpdateCameras();
             return 1;
         }
@@ -326,50 +298,33 @@ struct Str_FC {
     }
 };
 
-struct Widget_FC;
-
 struct WIter_FC {
-    Widget_FC **p;
-    inline WIter_FC(Widget_FC **q) : p(q) {}
+    paf::PhWidget **p;
+    inline WIter_FC(paf::PhWidget **q) : p(q) {}
     inline ~WIter_FC() {}
     inline WIter_FC operator++(int) { WIter_FC t = *this; p++; return t; }
     inline bool operator!=(const WIter_FC &o) const { return p != o.p; }
-    inline Widget_FC *operator*() const { return *p; }
+    inline paf::PhWidget *operator*() const { return *p; }
 };
-
-struct WVec_FC {
-    Widget_FC **data;
-    s32 size;
-    inline WIter_FC begin() { return WIter_FC(data); }
-    inline WIter_FC end() { return WIter_FC(data + size); }
-};
-
-struct Widget_FC {
-    void **vtbl;
-    const char *name04;
-    u8 pad08[0x1D0];
-    WVec_FC children1D8;
-    u8 pad1E0[0x1C];
-    u8 f1FC;
-};
+static inline WIter_FC fc_begin(paf::PhWidgetChildren &c) { return WIter_FC(c.data); }
+static inline WIter_FC fc_end(paf::PhWidgetChildren &c) { return WIter_FC(c.data + c.count); }
 
 void *paf::PhWidget::FindChild(char const *name, int mode) {
-    Widget_FC *self = (Widget_FC *)this;
-    WIter_FC it = self->children1D8.begin();
+    WIter_FC it = fc_begin(this->children);
     if (mode == 2) {
-        for (; it != self->children1D8.end(); it++) {
-            if (sce_paf_private_strcmp((*it)->name04, Str_FC(name).p) == 0 && (*it)->f1FC == 0) {
+        for (; it != fc_end(this->children); it++) {
+            if (sce_paf_private_strcmp((*it)->name, Str_FC(name).p) == 0 && (*it)->destroyed == 0) {
                 return *it;
             }
         }
         return 0;
     }
-    for (; it != self->children1D8.end(); it++) {
-        if ((*it)->f1FC == 0) {
-            if (sce_paf_private_strcmp((*it)->name04, Str_FC(name).p) == 0) {
+    for (; it != fc_end(this->children); it++) {
+        if ((*it)->destroyed == 0) {
+            if (sce_paf_private_strcmp((*it)->name, Str_FC(name).p) == 0) {
                 return *it;
             }
-            void *res = ((paf::PhWidget *)(*it))->FindChild(name, mode);
+            void *res = (*it)->FindChild(name, mode);
             if (res != 0) {
                 if (mode == 0) {
                     return res;
@@ -381,30 +336,29 @@ void *paf::PhWidget::FindChild(char const *name, int mode) {
     return 0;
 }
 
-extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *self_raw, paf::PhWidget *target, s32 mode) {
-    Widget_FC *self = (Widget_FC *)self_raw;
-    WIter_FC it = self->children1D8.begin();
+extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, paf::PhWidget *target, s32 mode) {
+    WIter_FC it = fc_begin(w->children);
     if (mode == 2) {
-        for (; it != self->children1D8.end(); it++) {
-            if ((void *)*it == (void *)target && (*it)->f1FC == 0) {
-                return (paf::PhWidget *)*it;
+        for (; it != fc_end(w->children); it++) {
+            if (*it == target && (*it)->destroyed == 0) {
+                return *it;
             }
         }
         return 0;
     }
-    for (; it != self->children1D8.end(); it++) {
-        if ((*it)->f1FC != 0) {
+    for (; it != fc_end(w->children); it++) {
+        if ((*it)->destroyed != 0) {
             continue;
         }
-        if ((void *)*it == (void *)target) {
-            return (paf::PhWidget *)*it;
+        if (*it == target) {
+            return *it;
         }
-        paf::PhWidget *res = func_00052A78((paf::PhWidget *)*it, target, mode);
+        paf::PhWidget *res = func_00052A78(*it, target, mode);
         if (res != 0) {
             if (mode == 0) {
                 return res;
             }
-            return (paf::PhWidget *)*it;
+            return *it;
         }
     }
     return 0;
@@ -423,18 +377,17 @@ struct PhW_Del {
     virtual ~PhW_Del();
 };
 
-struct Wdg_69C78 { s32 Method(); };
+struct Wdg_69C78 : public paf::PhWidget { s32 Method(); };
 s32 Wdg_69C78::Method() {
-    PhW_RC *w = (PhW_RC *) ((s32)this);
-    ChildIt_RC it = w->children.begin();
-    while (it != w->children.end()) {
+    paf::PhWidgetChildIt it = this->children.begin();
+    while (it != this->children.end()) {
         if (func_00069C78((s32) *it) == 0) {
             it++;
             continue;
         }
-        it = w->children.begin();
+        it = this->children.begin();
     }
-    if (w->destroyed != 0) {
+    if (this->destroyed != 0) {
         delete (PhW_Del *) ((s32)this);
         return 1;
     }
@@ -482,8 +435,7 @@ void paf::PhWidget::UpdateState() {
     func_00043A40(this);
     func_00052F88(this);
     func_00054334(this);
-    PhW_RC *w = (PhW_RC *) this;
-    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+    for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
         paf::PhWidget *c = *it;
         c->vfunc5C();
     }
@@ -508,7 +460,7 @@ extern "C" s32 func_0005BC24(paf::PhWidget *);
 struct PhW_RC_Ops : public paf::PhWidget { void ResetRecurse(); };
 void PhW_RC_Ops::ResetRecurse() {
     func_0005BC24(this);
-    for (ChildIt_RC it = ((ChildVec_RC *)&this->unk1D8)->begin(); it != ((ChildVec_RC *)&this->unk1D8)->end(); it++) {
+    for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
         ((PhW_RC_Ops *)(*it))->ResetRecurse();
     }
 }
@@ -633,13 +585,8 @@ vec4 paf::PhWidget::GetPos(paf::PhWidget *rel, vec4 const &pos) {
 }
 
 void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
-    struct Unk_scePaf_58BFC2AC_0 *arg0 = (struct Unk_scePaf_58BFC2AC_0 *) this;
-    struct Unk_scePaf_58BFC2AC_1 *arg1 = (struct Unk_scePaf_58BFC2AC_1 *) &cxxp1;
-    arg0->unk230 = (s32) arg1->unk0;
-    arg0->unk234 = (s32) arg1->unk4;
-    arg0->unk238 = (s32) arg1->unk8;
-    arg0->unk23C = (s32) arg1->unkC;
-    func_00054270((s32) arg0, 1);
+    this->scale = cxxp1;
+    func_00054270(this, 1);
 }
 
 void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
@@ -652,26 +599,19 @@ void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
 #if FW_VERSION == 100
 extern "C" vec4 func_0008D330(const vec4 &);
 extern "C" vec4 func_0008D21C(const vec4 &);
-struct PhW_Rot {
-    u8 pad0[0x1CC];
-    paf::PhWidget *parent;
-    u8 pad1D0[0x240 - 0x1D0];
-    vec4 rot;
-};
-void paf::PhWidget::SetRot_ontimer(const vec4 &rot, paf::PhWidget *base, int mode) {
-    PhW_Rot *w = (PhW_Rot *)this;
+void paf::PhWidget::SetRot_ontimer(const vec4 &r, paf::PhWidget *base, int mode) {
     if (base != NULL) {
         switch (mode) {
-        case 0: w->rot = func_0008D330(base->GetRot(w->parent, rot, 0)); break;
-        case 1: w->rot = func_0008D21C(base->GetRot(w->parent, rot, 1)); break;
+        case 0: this->rot = func_0008D330(base->GetRot(this->parent, r, 0)); break;
+        case 1: this->rot = func_0008D21C(base->GetRot(this->parent, r, 1)); break;
         }
     } else {
         switch (mode) {
-        case 0: w->rot = func_0008D330(rot); break;
-        case 1: w->rot = func_0008D21C(rot); break;
+        case 0: this->rot = func_0008D330(r); break;
+        case 1: this->rot = func_0008D21C(r); break;
         }
     }
-    func_00054270((void *)this, 1);
+    func_00054270(this, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i);
@@ -884,22 +824,15 @@ struct ChVec_54270 {
     ChIt_54270 begin() const { return ChIt_54270(data); }
     ChIt_54270 end() const { return ChIt_54270(data + count); }
 };
-struct W_54270 {
-    u8 pad[0x1D8];
-    ChVec_54270 children;
-    u8 pad1E0[0x204 - 0x1E0];
-    s32 flags;
-};
-void func_00054270(void *p, s32 flag) {
-    W_54270 *self = (W_54270 *)p;
-    if (flag & self->flags) return;
+void func_00054270(paf::PhWidget *w, s32 flag) {
+    if (flag & w->unk204) return;
     if (flag == 1) {
-        self->flags |= 1;
-        func_00054270(self, 2);
+        w->unk204 |= 1;
+        func_00054270(w, 2);
     } else if (flag == 2) {
-        self->flags |= 2;
-        ChIt_54270 it = self->children.begin();
-        while (it != self->children.end()) {
+        w->unk204 |= 2;
+        paf::PhWidgetChildIt it = w->children.begin();
+        while (it != w->children.end()) {
             func_00054270(*it, 2);
             it++;
         }
@@ -1060,7 +993,7 @@ int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
 extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, paf::PhWidget *f, int a);
 
 int paf::PhWidget::ReleaseFocus(bool force) {
-    paf::PhWidget *f = (paf::PhWidget *) D_000E1788;
+    paf::PhWidget *f = D_000E1788;
     int r;
     if (f == 0) {
         r = -1;

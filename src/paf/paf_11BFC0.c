@@ -43,7 +43,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C234);
 extern "C" s32 func_0011C3C8(s32 *arg0) {
     s32 r = 0x64;
     if (__builtin_expect(arg0[0x18] != 0, 1)) {
-        func_000C2D68(arg0);
+        func_000C2D68((struct PafSurfaceObj *)arg0);
         D_0013BA1C = arg0;
         r = 0;
     }
@@ -64,15 +64,15 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2D68);
 #endif
 
 #if FW_VERSION == 100
-void func_000C2D68(void *arg0) {
+void func_000C2D68(struct PafSurfaceObj *arg0) {
     s32 temp_a4;
     s32 temp_v0;
 
-    temp_a4 = ((struct PafSurfaceObj *) arg0)->unk60;
-    if ((temp_a4 != 0) && ((u32) ((struct PafSurfaceObj *) arg0)->unk8 < 4U)) {
+    temp_a4 = arg0->unk60;
+    if ((temp_a4 != 0) && ((u32) arg0->unk8 < 4U)) {
         if (D_0013BA10 == 0) {
-            sceGuDispBuffer(((struct PafSurfaceObj *) arg0)->width, ((struct PafSurfaceObj *) arg0)->height, temp_a4 + (((struct PafSurfaceObj *) arg0)->unk40 * ((struct PafSurfaceObj *) arg0)->unk4C) + 0xFC000000, (s32) (((struct PafSurfaceObj *) arg0)->unk44 * 8) >> ((struct PafSurfaceObj *) arg0)->unkC);
-            temp_v0 = ((struct PafSurfaceObj *) arg0)->unk78;
+            sceGuDispBuffer(arg0->width, arg0->height, temp_a4 + (arg0->unk40 * arg0->unk4C) + 0xFC000000, (s32) (arg0->unk44 * 8) >> arg0->unkC);
+            temp_v0 = arg0->unk78;
             if (temp_v0 == 0) {
 
             } else {

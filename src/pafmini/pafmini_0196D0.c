@@ -673,13 +673,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013B68);
 #endif
 
 #if FW_VERSION < 282
-void func_00039CE4(void *arg0) {
-    ((struct PafStreamObj *) arg0)->vtable = &D_000FF5B4;
-    ((struct PafStreamObj *) arg0)->unk4 = 0;
+void func_00039CE4(struct PafStreamObj *arg0) {
+    arg0->vtable = &D_000FF5B4;
+    arg0->unk4 = 0;
 }
 
 Class_000FF5D8::~Class_000FF5D8() {
-    ((struct PafStreamObj *) this)->unk4 = 0;
+    this->unk4 = 0;
 }
 #endif
 
@@ -1756,21 +1756,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BEA8);
 #endif
 
 #if FW_VERSION == 100
-struct Dec_3C078 { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
+struct Dec_3C078 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c);
+};
 s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     switch (obj[14]) {
     case 0:
     case 1:
     case 2:
     case 6:
-        func_0003C130((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, ((s32 *)this)[2]);
+        func_0003C130((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, this->unk8);
         return 1;
     case 3:
     case 7:
-        func_0003C400((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, ((s32 *)this)[2]);
+        func_0003C400((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, this->unk8);
         return 1;
     case 5:
-        func_0003C6D0((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, ((s32 *)this)[2]);
+        func_0003C6D0((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, this->unk8);
         return 1;
     default:
         return 0;
@@ -2019,11 +2024,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D130);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D18C);
 
-s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_0003D1F0(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
-    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
+    temp_v0 = func_0001C128(arg0->unk4, arg0->unk8, arg1, arg2, arg3, arg4);
+    arg0->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2037,11 +2042,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D360);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D3BC);
 
-s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_0003D420(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
-    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
+    temp_v0 = func_0001C128(arg0->unk4, arg0->unk8, arg1, arg2, arg3, arg4);
+    arg0->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2170,11 +2175,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CAFC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0003CB68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_0003CB68(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C014((s32) (arg0 + 4), ((struct PafStreamObj *) arg0)->unk10, ((struct PafStreamObj *) arg0)->unk14, arg1, arg2, arg3, arg4);
-    ((struct PafStreamObj *) arg0)->unk18 = temp_v0;
+    temp_v0 = func_0001C014((s32) &arg0->unk4, arg0->unk10, arg0->unk14, arg1, arg2, arg3, arg4);
+    arg0->unk18 = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2214,8 +2219,8 @@ Class_000FF7CC::Class_000FF7CC(s32 arg1, s32 arg2) {
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
 
-extern "C" void func_0003D0D4(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D0D4(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2233,8 +2238,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D0D4);
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
 
-extern "C" void func_0003D130(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D130(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2252,8 +2257,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D130);
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
 
-extern "C" void func_0003D18C(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D18C(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2269,11 +2274,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D18C);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_0003D1F0(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
-    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
+    temp_v0 = func_0001C128(arg0->unk4, arg0->unk8, arg1, arg2, arg3, arg4);
+    arg0->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2311,8 +2316,8 @@ Class_000FF7B0::Class_000FF7B0(s32 arg1, s32 arg2) {
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
 
-extern "C" void func_0003D304(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D304(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2330,8 +2335,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D304);
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
 
-extern "C" void func_0003D360(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D360(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2349,8 +2354,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D360);
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
 
-extern "C" void func_0003D3BC(void *arg0) {
-    void **p = (void **) ((struct PafStreamObj *) arg0)->unkC;
+extern "C" void func_0003D3BC(struct PafStreamObj *arg0) {
+    void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
         void **vt = (void **) *p;
@@ -2366,11 +2371,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D3BC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_0003D420(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_0001C128(((struct PafStreamObj *) arg0)->unk4, ((struct PafStreamObj *) arg0)->unk8, arg1, arg2, arg3, arg4);
-    ((struct PafStreamObj *) arg0)->unkC = temp_v0;
+    temp_v0 = func_0001C128(arg0->unk4, arg0->unk8, arg1, arg2, arg3, arg4);
+    arg0->unkC = temp_v0;
     return temp_v0 != 0;
 }
 
@@ -2387,12 +2392,18 @@ struct Sink_3D474 {
 };
 extern "C" void func_000381E0(s32, s32);
 extern "C" void func_00019128(s32, s32);
-struct Dec_3D474 { s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e); };
+struct Dec_3D474 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    Sink_3D474 *sink;
+    s32 Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e);
+};
 s32 Dec_3D474::Method(s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
     func_000381E0(a, c);
     func_00019128(b, c);
     if (func_00019014((struct Unk_func_00019014_0 *) a) != 0 && func_00019014((struct Unk_func_00019014_0 *) b) != 0) {
-        return (*(Sink_3D474 **) (((u8 *)this) + 0xC))->Process(a, b, c, *(s32 *) (((u8 *)this) + 4), *(s32 *) (((u8 *)this) + 8), d, e);
+        return this->sink->Process(a, b, c, this->unk4, this->unk8, d, e);
     }
     return 0;
 }
@@ -2965,28 +2976,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E788);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E80C);
 
-void func_0001E8B4(struct Unk_func_0001E8B4_0 *arg0) {
-    func_00023070(arg0->unk4);
+void func_0001E8B4(struct PafPngCtxBase *arg0) {
+    func_00023070(arg0->png);
 }
 
-void func_0001E8D0(struct Unk_func_0001E8D0_0 *arg0) {
-    png_set_packing(arg0->unk4);
+void func_0001E8D0(struct PafPngCtxBase *arg0) {
+    png_set_packing(arg0->png);
 }
 
 void func_0001E8EC(struct Unk_func_0001E8EC_0 *arg0) {
     func_0002EBB8(arg0->unk4);
 }
 
-void func_0001E908(struct Unk_func_0001E908_0 *arg0) {
-    func_00023060(arg0->unk4);
+void func_0001E908(struct PafPngCtxBase *arg0) {
+    func_00023060(arg0->png);
 }
 
-void func_0001E924(struct Unk_func_0001E924_0 *arg0) {
-    func_00023AF0(arg0->unk4);
+void func_0001E924(struct PafPngCtxBase *arg0) {
+    func_00023AF0(arg0->png);
 }
 
-void func_0001E940(struct Unk_func_0001E940_0 *arg0) {
-    func_00023AC0(arg0->unk4);
+void func_0001E940(struct PafPngCtxBase *arg0) {
+    func_00023AC0(arg0->png);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E95C);
@@ -3265,8 +3276,8 @@ void func_00020020(struct Unk_func_00020020_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0004054C(void *arg0) {
-    return ((struct PafJpegCtx *) arg0)->unk408;
+s32 func_0004054C(struct PafJpegCtx *arg0) {
+    return arg0->unk408;
 }
 #endif
 

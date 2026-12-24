@@ -1621,41 +1621,9 @@ s32 func_00024FC4(PhotoObj *obj, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct ImgAttrVal25028 {
-    s32 a;
-    s32 b;
-};
-
-struct ImgAttr25028 {
-    u8 pad[8];
-    ImgAttrVal25028 val;
-    ImgAttrVal25028 GetC() const { return val; }
-};
-
-struct ImgInfo25028 {
-    paf::ImageExtent ext;
-    u8 pad8[0x30];
-    ImageMode mode;
-    ImageOrder order;
-    paf::ImageExtent GetExt() const { return ext; }
-};
-
-struct ImgBuf25028 {
-    void *ptr;
-    s32 size;
-};
-
-struct Image25028 {
-    u8 pad0[4];
-    ImgAttr25028 attr4;
-    u8 pad14[0x18];
-    ImgInfo25028 info2C;
+struct Image25028 : public paf::Image {
     paf::ImageExtent GetSize() const {
         paf::ImageExtent e = info2C.GetExt();
-        return e;
-    }
-    ImgAttrVal25028 GetAttr() const {
-        ImgAttrVal25028 e = attr4.GetC();
         return e;
     }
 };
@@ -1679,9 +1647,9 @@ extern const char D_00031218[];
 extern "C" void func_00025028(s32 status, struct Image25028 *img, struct Self25028 *obj) {
     if (status == 0 && img != 0) {
         obj->unk10 = 0;
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-        const ImgInfo25028 *info = &img->info2C;
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;
@@ -1866,9 +1834,9 @@ extern const char D_000312DC[];
 extern "C" void func_00016250(s32 status, struct Image25028 *img, struct Self16250 *obj) {
     if (status == 0 && img != 0) {
         obj->unk14 = 0;
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-        const ImgInfo25028 *info = &img->info2C;
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;

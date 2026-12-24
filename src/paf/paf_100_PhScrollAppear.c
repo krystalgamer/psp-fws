@@ -353,8 +353,8 @@ void func_00106210(void *arg0, float fparg0) {
     func_00106380((s32) arg0);
 }
 
-void func_00106230(void *arg0, float fparg0) {
-    ((struct PafGmoAppear *) arg0)->unkE64 = fparg0;
+void func_00106230(struct PafGmoAppear *arg0, float fparg0) {
+    arg0->unkE64 = fparg0;
     func_00106380((s32) arg0);
 }
 
@@ -471,13 +471,13 @@ s32 Scr_106658::Method(s32 a, u8 b) {
     return 0;
 }
 
-s32 func_001066D0(void *arg0, s32 arg1, float fparg0) {
+s32 func_001066D0(struct PafGmoAppear *arg0, s32 arg1, float fparg0) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = ((struct PafGmoAppear *) arg0)->unk1C;
+    temp_v0 = arg0->unk1C;
     if ((temp_v0 == 0) || (var_v1 = 0, (func_000CE8C4(temp_v0, arg1, fparg0) != 0))) {
-        var_v1 = ((struct PafGmoAppear *) arg0)->vtable->v14(arg0, arg1, fparg0);
+        var_v1 = arg0->vtable->v14(arg0, arg1, fparg0);
     }
     return var_v1;
 }

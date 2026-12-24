@@ -803,16 +803,14 @@ void func_0008D800(void) {
 }
 
 
-extern "C" void func_0008D820(void *p) {
-    void **t = (void **)p;
+extern "C" void func_0008D820(void **t) {
     func_0008E13C(t, 0, 0, -1, 1, 1, 1, 0, 0);
     t[0] = ((char*)&D_000DB0D8);
     t[0x78 / 4] = 0;
 }
 
 
-extern "C" void func_0008D878(void *p) {
-    void **t = (void **)p;
+extern "C" void func_0008D878(void **t) {
     func_0008E13C(t, 0, 0, -1, 1, 1, 1, 0, 0);
     t[0] = ((char*)&D_000DB0D8);
     t[0x78 / 4] = 0;
@@ -824,10 +822,16 @@ struct Clut_8ED90;
 extern "C" s32 func_0008EB78(Surf8EB78 *, s32, s32);
 extern "C" s32 func_0008ED90(S_8ED90 *, Clut_8ED90 **);
 
-static inline __attribute__((always_inline)) void init_A7FB8(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+struct SurfInit_A7FB8 {
+    void *vptr;
+    u8 pad4[0x74];
+    s32 unk78;
+};
+
+static inline __attribute__((always_inline)) void init_A7FB8(SurfInit_A7FB8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
     func_0008E13C(self, w, h, mode, 1, 1, numBuf, 0, 0);
-    *(void **)self = &D_000DB0D8;
-    *(s32 *)(self + 0x78) = unk78;
+    self->vptr = &D_000DB0D8;
+    self->unk78 = unk78;
     if (__builtin_expect(numBuf >= 2, 0)) {
         func_0008EB78((Surf8EB78 *)self, 1, 1);
     }
@@ -837,20 +841,20 @@ static inline __attribute__((always_inline)) void init_A7FB8(u8 *self, s32 w, s3
     func_0008ED90((S_8ED90 *)self, (Clut_8ED90 **)&tmp);
 }
 
-struct Surf_A7FB8 { void Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78); };
+struct Surf_A7FB8 : SurfInit_A7FB8 { void Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78); };
 void Surf_A7FB8::Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
-    init_A7FB8(((u8 *)this), w, h, mode, numBuf, depthMode, unk78);
+    init_A7FB8(this, w, h, mode, numBuf, depthMode, unk78);
 }
 
-struct Surf_A80E4 { void Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78); };
+struct Surf_A80E4 : SurfInit_A7FB8 { void Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78); };
 void Surf_A80E4::Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
-    init_A7FB8((u8 *)((void *)this), w, h, mode, numBuf, depthMode, unk78);
+    init_A7FB8(this, w, h, mode, numBuf, depthMode, unk78);
 }
 
 extern "C" s32 func_0008DD44(s32 *arg0) {
     s32 r = 0x64;
     if (__builtin_expect(arg0[0x18] != 0, 1)) {
-        func_000A82B4(arg0);
+        func_000A82B4((struct PafSurfaceObj *)arg0);
         D_0010FC2C = arg0;
         r = 0;
     }
@@ -860,15 +864,15 @@ extern "C" s32 func_0008DD44(s32 *arg0) {
 Class_000DB0D8::~Class_000DB0D8() {
 }
 
-void func_000A82B4(void *arg0) {
+void func_000A82B4(struct PafSurfaceObj *arg0) {
     s32 temp_a4;
     s32 temp_v0;
 
-    temp_a4 = ((struct PafSurfaceObj *) arg0)->buf;
-    if ((temp_a4 != 0) && ((u32) ((struct PafSurfaceObj *) arg0)->mode8 < 4U)) {
+    temp_a4 = arg0->buf;
+    if ((temp_a4 != 0) && ((u32) arg0->mode8 < 4U)) {
         if (D_0010FC20 == 0) {
-            sceGuDispBuffer(((struct PafSurfaceObj *) arg0)->width, ((struct PafSurfaceObj *) arg0)->height1C, temp_a4 + (((struct PafSurfaceObj *) arg0)->pitch * ((struct PafSurfaceObj *) arg0)->unk4C) + 0xFC000000, (s32) (((struct PafSurfaceObj *) arg0)->unk44 * 8) >> ((struct PafSurfaceObj *) arg0)->bppShift);
-            temp_v0 = ((struct PafSurfaceObj *) arg0)->unk78;
+            sceGuDispBuffer(arg0->width, arg0->height1C, temp_a4 + (arg0->pitch * arg0->unk4C) + 0xFC000000, (s32) (arg0->unk44 * 8) >> arg0->bppShift);
+            temp_v0 = arg0->unk78;
             if (temp_v0 == 0) {
 
             } else {
@@ -1271,20 +1275,27 @@ extern void *D_0010FC24;
 extern "C" void func_000AAA54(void);
 extern "C" s32 func_000AA6D0(void *, float, float, float, float);
 extern "C" void func_0008F974(void *);
-struct Surf_8EC24 { s32 Method(float f12, float f13, float f14, float f15); };
+struct Surf_8EC24 {
+    u8 pad0[0x2C];
+    u8 f2C;
+    u8 pad2D[0x2B];
+    void *f58;
+    u32 f5C;
+    void *f60;
+    s32 Method(float f12, float f13, float f14, float f15);
+};
 s32 Surf_8EC24::Method(float f12, float f13, float f14, float f15) {
-    u8 *self = (u8 *) this;
-    if (*(void **) (self + 0x58) == 0 && *(void **) (self + 0x60) == 0) {
+    if (this->f58 == 0 && this->f60 == 0) {
         return 0x66;
     }
-    if (self[0x2C] != 0) {
+    if (this->f2C != 0) {
         func_000AAA54();
-        self[0x2C] = 0;
+        this->f2C = 0;
     }
-    s32 r = func_000AA6D0(self, f12, f13, f14, f15);
+    s32 r = func_000AA6D0(this, f12, f13, f14, f15);
     if (r == 0) {
-        D_0010FC24 = self;
-        func_0008F974(self);
+        D_0010FC24 = this;
+        func_0008F974(this);
     }
     return r;
 }
@@ -1299,12 +1310,12 @@ s32 func_0008ED14(void) {
 #if FW_VERSION == 100
 struct S_0008ED1C { u8 pad[0x24]; u8 f24; u8 pad2[0x3B]; void *f60; s32 f64; s32 f68; s32 *f6C;     s32 GetVal();
 };
-extern "C" s32 func_000AA814(s32 *);
+extern "C" s32 func_000AA814(void *);
 extern "C" s32 func_000AA8A8(s32 *);
 s32 S_0008ED1C::GetVal() {
     if (!this->f24) return 0x67;
     if (!this->f60) return 0x64;
-    s32 r = func_000AA814((s32 *) this);
+    s32 r = func_000AA814(this);
     if (r == 0) {
         D_0010FC28 = this;
         if (this->f6C != 0) {
@@ -2299,8 +2310,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2A0);
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2F4);
 #endif
 
-void func_000AB348(void *arg0) {
-    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
+void func_000AB348(struct PafSemaPool *arg0) {
+    sceKernelDeleteSema(arg0->sema);
 }
 
 void func_000AB364(void *arg0) {

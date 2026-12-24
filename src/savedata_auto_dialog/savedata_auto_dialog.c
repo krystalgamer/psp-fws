@@ -460,7 +460,7 @@ void func_0000037C(paf::View *view) {
     }
     view->SetInterface(1, D_00020898);
     sce_paf_private_memset(&D_00020A08, 0, sizeof(D_00020A08));
-    D_00020A08.unk0 = (void *) func_0000BBF8;
+    D_00020A08.alloc = (void *(*)(u32)) func_0000BBF8;
     D_00020A08.unk4 = (void *) func_0000BC14;
     D_00020A08.unk8 = (void *) func_0000BC30;
     D_00020A08.printf = (s32 (*)(const char *, ...)) sce_paf_private_printf;
@@ -2650,7 +2650,7 @@ s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
                 func_0000DC6C((paf::View *)((s32) view), (void **) w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = ((SuPageCtx *)obj->pageMgr)->unk58;
+                    void *r = obj->pageMgr->unk58;
                     if (r != 0) {
                         p = r;
                     }
@@ -2934,7 +2934,7 @@ extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     s32 idx;
     s32 id;
     if (obj == 0) return;
-    if (((SuDialogFlag *)obj->unk2C)->unk10 == 0) return;
+    if (obj->unk2C->unk10 == 0) return;
     l = (Class_00020098Ex *)obj->pageMgr;
     idx = -1;
     if (obj->list->itemCount != 0) {
@@ -3322,7 +3322,7 @@ void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     if (obj == 0) {
         return;
     }
-    if (((SuDialogFlag *)obj->unk2C)->unk10 == 1) {
+    if (obj->unk2C->unk10 == 1) {
         if (sel == 1) {
             return;
         }

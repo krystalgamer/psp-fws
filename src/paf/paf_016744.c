@@ -155,48 +155,48 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
 #endif
 
 #if FW_VERSION < 200
-void func_000172BC(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000174D4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000172BC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000174D4), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172BC);
 #endif
 
 #if FW_VERSION < 200
-void func_000172EC(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000175CC), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000172EC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000175CC), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172EC);
 #endif
 
 #if FW_VERSION < 200
-void func_0001731C(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000176C4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_0001731C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000176C4), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001731C);
 #endif
 
 #if FW_VERSION < 200
-void func_0001734C(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000177BC), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_0001734C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000177BC), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001734C);
 #endif
 
 #if FW_VERSION < 200
-void func_0001737C(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000178B4), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_0001737C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000178B4), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001737C);
 #endif
 
 #if FW_VERSION < 200
-void func_000173AC(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000179AC), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_000173AC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000179AC), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173AC);

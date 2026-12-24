@@ -460,7 +460,7 @@ void func_000350D4(struct Unk_func_000350D4_0 *arg0, s32 arg1) {
     var_a2 = arg0->unk4;
     temp_v0 = arg0->unk8;
     if (temp_v0 < (var_a2 + 1)) {
-        func_00035168((s32) arg0, temp_v0 + 0xA);
+        func_00035168((Vec_35168 *) arg0, temp_v0 + 0xA);
         var_a2 = arg0->unk4;
     }
     temp_v1 = arg0->unk0 + (var_a2 * 0xC);
@@ -474,8 +474,7 @@ void func_000350D4(struct Unk_func_000350D4_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00035168(s32 a_, s32 n) {
-    Vec_35168 *a = (Vec_35168 *) a_;
+extern "C" s32 func_00035168(Vec_35168 *a, s32 n) {
     typedef VStr_35168 T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -2527,7 +2526,6 @@ struct Vec_3ECA4 {
 struct SceneVec_3F07C;
 extern "C" {
 extern SceneVec_3F07C D_000E1774;
-extern s32 D_000E1788;
 }
 
 s32 Ev_3ECA4::Fn_0003ECA4() {
@@ -2938,8 +2936,8 @@ extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F5B4);
 #endif
 
-s32 func_0003F624(s32 arg0) {
-    s32 temp_v0;
+paf::PhWidget *func_0003F624(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
 
     temp_v0 = D_000E1788;
     D_000E1788 = arg0;
@@ -2947,7 +2945,7 @@ s32 func_0003F624(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003F634(s32 a, u8 f) {
+extern "C" s32 func_0003F634(paf::PhWidget *a, u8 f) {
     if (D_000E1788 == 0) return 0;
     if (a == 0 || a == D_000E1788) {
         D_000E1788 = 0;
@@ -3914,7 +3912,7 @@ s32 func_00059090(s32 arg0) {
     temp_v0_2 = func_00087FF4((s32) &D_000FC528, 0x47);
     D_000E1F00 = temp_v0_2;
     M2C_VFIELD(&D_000FC534, s32, 8) = func_0009E02C(temp_v0_2);
-    temp_v0_3 = func_0009EA14((s32) &D_000FC534, &sp0);
+    temp_v0_3 = func_0009EA14((const struct FontParams_9EA14 *) &D_000FC534, (u32 *) &sp0);
     D_000E1EBC = temp_v0_3;
     var_v1 = 1;
     if (temp_v0_3 == 0) {
@@ -6405,13 +6403,8 @@ void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
 
 void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
-    struct Unk_scePaf_58BFC2AC_0 *arg0 = (struct Unk_scePaf_58BFC2AC_0 *) this;
-    struct Unk_scePaf_58BFC2AC_1 *arg1 = (struct Unk_scePaf_58BFC2AC_1 *) &cxxp1;
-    arg0->unk230 = (s32) arg1->unk0;
-    arg0->unk234 = (s32) arg1->unk4;
-    arg0->unk238 = (s32) arg1->unk8;
-    arg0->unk23C = (s32) arg1->unkC;
-    func_00054270((s32) arg0, 1);
+    this->scale = cxxp1;
+    func_00054270((s32) this, 1);
 }
 
 void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
@@ -8134,8 +8127,8 @@ void paf::PhLabelText::SetColumnOffset(float cxxp1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
-void func_00078940(void *arg0, s32 arg1) {
-    func_00065238((s32) ((struct PafWidgetLayout *) arg0)->appear->stext, arg1);
+void func_00078940(struct PafWidgetLayout *arg0, s32 arg1) {
+    func_00065238((s32) arg0->appear->stext, arg1);
 }
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
@@ -8327,14 +8320,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList8GetStyleEiRf);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
+s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2) {
     s32 var_a5;
 
     var_a5 = 0;
     if (arg1 != 0xE) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
-        *arg2 = ((struct PafWidget360 *) arg0)->unk360;
+        *arg2 = arg0->unk360;
     }
     return var_a5;
 }

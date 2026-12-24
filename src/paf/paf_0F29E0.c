@@ -1008,12 +1008,12 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60FC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0009CD24(void *arg0, s32 arg1) {
+s32 func_0009CD24(struct PafWidgetLayout *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
+    temp_v0 = (s32) arg0->appear;
     if (temp_v0 != 0) {
         var_v1 = func_000B5D0C(temp_v0, arg1);
     }
@@ -1101,10 +1101,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6264);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0009CE84(void *arg0) {
+void func_0009CE84(struct PafWidgetLayout *arg0) {
     s32 temp_v0;
 
-    temp_v0 = (s32) ((struct PafWidgetLayout *) arg0)->appear;
+    temp_v0 = (s32) arg0->appear;
     if (temp_v0 == 0) {
 
     } else {
@@ -2102,8 +2102,8 @@ void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1CD0);
 
-s32 func_000A1D04(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_000A1D04(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000C8BC(arg1, arg0->unk84);
     return 0;
 }
 
@@ -2151,8 +2151,8 @@ void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1FE4);
 
-s32 func_000A2018(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_000A2018(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000C8BC(arg1, arg0->unk84);
     return 0;
 }
 
@@ -2164,12 +2164,12 @@ void func_000A2040(s32 arg0, s32 arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FED10);
 
-void func_000A2128(void *arg0, s32 arg1) {
-    if (((struct PafTextAppear *) arg0)->owned != 0) {
-        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
-        ((struct PafTextAppear *) arg0)->owned = 0U;
+void func_000A2128(struct PafTextAppear *arg0, s32 arg1) {
+    if (arg0->owned != 0) {
+        func_000CE0A8((s32) arg0->stext);
+        arg0->owned = 0U;
     }
-    ((struct PafTextAppear *) arg0)->stext = (struct PafSTextObj *) arg1;
+    arg0->stext = (struct PafSTextObj *) arg1;
 }
 #endif
 

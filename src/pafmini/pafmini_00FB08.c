@@ -963,8 +963,7 @@ struct Lock11968 {
     Lock11968() { id = sceKernelSuspendDispatchThread(); }
     ~Lock11968() { sceKernelResumeDispatchThread(id); }
 };
-struct Obj11968 {
-    u8 pad0[0x1C];
+struct Obj11968 : public PSJSObject {
     void *f1C;
     s32 f20;
     s32 f24;
@@ -974,7 +973,7 @@ extern "C" PSJSValue func_00008E78(void *, s32);
 s32 Obj11968::Method_00011968(const psjsname &name, PSJSValue *out) {
     void *ctx = f1C;
     if (__builtin_expect(*(const s32 *)&name != ((struct PSJSContextObj *) ctx)->unk184, 0)) {
-        return ((PSJSObject *) this)->PSJSObject::GetAttr(name, out);
+        return PSJSObject::GetAttr(name, out);
     }
     if (out != 0) {
         Lock11968 lk;
@@ -2075,9 +2074,7 @@ struct Names_14560 {
     u32 f180;
 };
 
-struct Obj_14560 {
-    u8 base[0x18];
-    void *f18;
+struct Obj_14560 : public PSJSObject {
     void *f1C;
     Names_14560 *f20;
     PSJSValue f24;
@@ -2117,7 +2114,7 @@ void Obj_14560::SetAttr1(const psjsname &name, const PSJSValue &val) {
         return;
     } else if (k == n->f140) {
         DispatchLock_14560 lk;
-        f24.Assign(*(const PSJSContext *)f18, *(PSJSValueImpl * const *)&val);
+        f24.Assign(*context, *(PSJSValueImpl * const *)&val);
         Widget_14560 *w = *(Widget_14560 **)func_0000ED54(f1C);
         if (w != 0) {
             if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
@@ -2128,7 +2125,7 @@ void Obj_14560::SetAttr1(const psjsname &name, const PSJSValue &val) {
         }
         return;
     }
-    ((PSJSObject *)this)->PSJSObject::SetAttr(name, val);
+    PSJSObject::SetAttr(name, val);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014560);
@@ -2248,12 +2245,7 @@ struct CtxTbl_14ABC {
     u8 pad148[0x20];
     s32 sym168;
 };
-struct Obj_14ABC {
-    u8 pad00[0x18];
-    const PSJSContext *ctx;
-    s32 f1C;
-    CtxTbl_14ABC *tbl20;
-    u8 pad24[4];
+struct Obj_14ABC : public Obj_14560 {
     PSJSValue cb28;
     PSJSValue cb2C;
     void SetAttr1(const psjsname &name, const PSJSValue &val);
@@ -2261,32 +2253,32 @@ struct Obj_14ABC {
 extern "C" void func_00014D28(int *, int *, char *);
 extern "C" void func_00014D74(int *, int *, char *);
 void Obj_14ABC::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    CtxTbl_14ABC *t = tbl20;
+    CtxTbl_14ABC *t = (CtxTbl_14ABC *)f20;
     s32 k = *(const s32 *)&name;
     if (k == t->sym144) {
-        cb28.Assign(*ctx, val.impl);
+        cb28.Assign(*context, val.impl);
         Lock_14ABC lk;
-        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54((s32)f1C);
         if (w != 0) {
             if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
-                w->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014D28, tbl20);
+                w->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014D28, f20);
             } else {
                 w->SetCallBack(0x80001, 0, 0);
             }
         }
     } else if (__builtin_expect(k == t->sym168, 1)) {
-        cb2C.Assign(*ctx, val.impl);
+        cb2C.Assign(*context, val.impl);
         Lock_14ABC lk;
-        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54((s32)f1C);
         if (w != 0) {
             if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
-                w->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014D74, tbl20);
+                w->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014D74, f20);
             } else {
                 w->SetCallBack(0x80003, 0, 0);
             }
         }
     } else {
-        ((Obj_14560 *)this)->SetAttr1( name, val);
+        Obj_14560::SetAttr1(name, val);
     }
 }
 #else
@@ -2516,20 +2508,15 @@ struct Val_1533C {
     }
 };
 struct SymTbl_1533C { u8 pad00[0x148]; void *sym148; };
-struct Self_1533C {
-    u8 pad00[0x18];
-    void *ctx18;
-    void *f1C;
-    SymTbl_1533C *tbl20;
-    u8 pad24[4];
+struct Self_1533C : public Obj_14560 {
     Val_1533C val28;
     void SetAttr1(void **name, Val_1533C *val);
 };
 struct W_1533C { void **vt; };
 void Self_1533C::SetAttr1(void **name, Val_1533C *val) {
-    if (__builtin_expect(*name == tbl20->sym148, 1)) {
+    if (__builtin_expect(*name == ((SymTbl_1533C *)f20)->sym148, 1)) {
         Lock_1533C lk;
-        W_1533C *w = *(W_1533C **)func_0000ED54(f1C);
+        W_1533C *w = *(W_1533C **)func_0000ED54((s32)f1C);
         if (w != 0) {
             TexObj_1533C *obj = val->ToObj();
             if (obj != 0 && ((s32 (*)(TexObj_1533C *, const void *))obj->vt[2])(obj, &D_000FDB68) != 0) {
@@ -2537,18 +2524,18 @@ void Self_1533C::SetAttr1(void **name, Val_1533C *val) {
                     RcPtr_1533C tex(obj->f1C);
                     ((void (*)(W_1533C *, RcPtr_1533C &, s32))w->vt[0xA8 / 4])(w, tex, 0);
                 }
-                ((PSJSValue *)(&val28))->Assign(*(const PSJSContext *)(ctx18), (PSJSValueImpl *)(val->p));
+                ((PSJSValue *)(&val28))->Assign(*context, (PSJSValueImpl *)(val->p));
             } else {
                 {
                     RcPtr_1533C tex(0);
                     ((void (*)(W_1533C *, RcPtr_1533C &, s32))w->vt[0xA8 / 4])(w, tex, 0);
                 }
-                void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx18));
+                void *u = PSJSValueImpl::NewFromPool(*context);
                 (*(PSJSValue *)(&val28) = (PSJSValueImpl *)(u));
             }
         }
     } else {
-        ((Obj_14560 *)this)->SetAttr1( *(const psjsname *)name, *(const PSJSValue *)val);
+        Obj_14560::SetAttr1(*(const psjsname *)name, *(const PSJSValue *)val);
     }
 }
 #else

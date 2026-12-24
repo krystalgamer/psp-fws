@@ -102,12 +102,12 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F04);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00106F18(void *arg0) {
+extern "C" s32 func_00106F18(struct PafTimerOwner *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 1;
-    temp_v0 = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
+    temp_v0 = (s32) arg0->unk1C;
     if (temp_v0 != 0) {
         var_v1 = func_000D0574(temp_v0);
     }
@@ -3776,12 +3776,12 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011129C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011140C);
 #else
-void func_0011140C(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
+void func_0011140C(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
     temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
-    temp_a0 = ((struct PafXmAppear *) arg0)->unk1E8;
+    temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 6, 0x14, (st->unk480 * (D_0019C5CC - temp_f2)) + (st->unk490 * temp_f2));
 }
 #endif
@@ -3874,12 +3874,12 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001116D0);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111B94);
 #else
-void func_00111B94(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
+void func_00111B94(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
     temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
-    temp_a0 = ((struct PafXmAppear *) arg0)->unk1E8;
+    temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (D_0019C5E8 - temp_f2)) + (st->unk610 * temp_f2));
 }
 #endif

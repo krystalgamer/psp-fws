@@ -723,7 +723,7 @@ typedef struct SuDlgParam {
 } SuDlgParam;
 
 typedef struct SuLog {
-    void *unk0;
+    void *(*alloc)(u32 size);
     void *unk4;
     void *unk8;
     s32 (*printf)(const char *fmt, ...);
@@ -1597,7 +1597,7 @@ typedef struct SdPoolBuf {
 extern s32 D_00020A2C;
 extern s32 D_00020A30;
 extern s8 D_000214A9;
-extern void *(*D_00047D24)(u32 size);
+extern SuLog D_00047D24;
 extern void *(*D_00047D28)(u32 align, u32 size);
 extern s32 D_00047D2C;
 extern M2C_UNK D_00047D34;

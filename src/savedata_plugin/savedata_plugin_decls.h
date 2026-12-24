@@ -1057,7 +1057,7 @@ struct SuCb12 {
 #endif
 
 typedef struct SuLog {
-    void *unk0;
+    void *(*alloc)(u32 size);
     void *unk4;
     void *unk8;
     s32 (*printf)(const char *fmt, ...);
@@ -2426,7 +2426,7 @@ extern const char D_00022BD8[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00022E0C;
 extern SuPageCtx *D_00022EE0;
 extern s32 D_00022EF0;
-extern void *(*D_00022F0C)(u32 size);
+extern SuLog D_00022F0C;
 extern void *(*D_00022F10)(u32 align, u32 size);
 extern void (*D_00022F14)(s32);
 extern M2C_UNK D_00022F1C;
@@ -3506,3 +3506,14 @@ extern "C" void func_0000CDFC(void);
 struct SdMgrE554;
 extern "C" void func_0000E554(struct SdMgrE554 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
+#ifdef __cplusplus
+struct Sd0B124 {
+    u8 pad[4];
+    const char *unk4;
+    u8 pad8[0xA30];
+    s32 unkA38;
+    s32 unkA3C;
+    s32 unkA40;
+    s32 Method_B124(s32 a, s32 b);
+};
+#endif

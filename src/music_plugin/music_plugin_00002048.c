@@ -301,7 +301,7 @@ extern "C" void func_0000314C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = w->unk1DC - 1;
+        s32 n = w->children.count - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -316,7 +316,7 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = w->unk1DC - 1;
+        s32 n = w->children.count - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -331,7 +331,7 @@ extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
     const float t = 200.0f;
     paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
-        s32 n = w->unk1DC - 1;
+        s32 n = w->children.count - 1;
         s32 i;
         if (n < arg1) {
             arg1 = n;
@@ -952,7 +952,7 @@ struct Ops61E08 {
 
 struct List47AC : paf::PhXmList {
     s32 GetFocus() {
-        return ((MusicMainObj *)this)->unk330 != 0 ? ((MusicMainObj *)this)->unk33C : -1;
+        return this->itemCount != 0 ? this->curIndex : -1;
     }
 };
 
@@ -1073,10 +1073,10 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     case 0x50: {
         paf::PhXmList *list = (GET_CHILD_4C00() != 0 && GET_CHILD_4C00()->vIsInherit(paf::PhXmList::WidgetType()))
             ? (paf::PhXmList *) GET_CHILD_4C00() : 0;
-        if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
             return;
         }
-        D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
+        D_00061E18 = list->itemCount != 0 ? list->curIndex : -1;
         s32 r = func_00010C84();
         if (r == 0) {
             D_00061E00->PlaySound(D_0005BD54);
@@ -1121,10 +1121,10 @@ extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         return;
     }
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
-    if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
         return;
     }
-    D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
+    D_00061E18 = list->itemCount != 0 ? list->curIndex : -1;
     s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     switch (*(s32 *) (item + 4)) {
     case 1:
@@ -1168,10 +1168,10 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         return;
     }
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
-    if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
         return;
     }
-    D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
+    D_00061E18 = list->itemCount != 0 ? list->curIndex : -1;
     list->FocusOut(200.0f);
     list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
     list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
@@ -1224,7 +1224,7 @@ extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
     list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
     list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
-    if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
         list->vfunc6C((idx << 16) | 0x30, 4);
         list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
         return;
@@ -2582,29 +2582,29 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     arg0->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00009A0C, arg2);
 
     paf::PhWidget *w = (paf::PhWidget *)arg0->FindChild(D_0005C0C4, 0);
-    ((WgtVirt91C0 *)w)->v54(1, 0.0f);
+    w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
 
     w = (paf::PhWidget *)arg0->FindChild(D_0005C0DC, 0);
-    ((WgtVirt91C0 *)w)->v54(1, 0.0f);
+    w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
 
     Tbl91C0 tbl = D_0005C0B4;
     paf::PhNumSpin *spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C0F4, 0));
     spin->SetDigitMaxTbl(tbl.w);
-    ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 16.0f);
-    ((WgtVirt91C0 *)spin)->v80(0xA, 0x1B, 8.775f);
-    ((WgtVirt91C0 *)spin)->v84(0xA, 0x25, vec4(0.1f, 0.3f, 0.9f, 1.0f));
-    ((WgtVirt91C0 *)spin)->v84(0xA, 0x26, vec4(0.1f, 0.3f, 0.9f, 1.0f));
+    spin->vfunc80(0x20009, 0x33, 16.0f);
+    spin->vfunc80(0xA, 0x1B, 8.775f);
+    spin->vfunc84(0xA, 0x25, vec4(0.1f, 0.3f, 0.9f, 1.0f));
+    spin->vfunc84(0xA, 0x26, vec4(0.1f, 0.3f, 0.9f, 1.0f));
 
     spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C10C, 0));
     spin->SetDigitMaxTbl(tbl.w);
-    ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 14.0f);
+    spin->vfunc80(0x20009, 0x33, 14.0f);
 
     paf::PhXmItem *xm = WIDGET_CAST_91C0(paf::PhXmItem, arg0->FindChild(D_0005C124, 0));
-    ((WgtVirt91C0 *)xm)->v6C(0x2F, 4);
-    ((WgtVirt91C0 *)xm)->SetTexture(D_00061F8C, 0xA);
-    ((WgtVirt91C0 *)xm)->SetTexture(D_00061F90, 0xB);
+    xm->vfunc6C(0x2F, 4);
+    xm->SetTexture(D_00061F8C, 0xA);
+    xm->SetTexture(D_00061F90, 0xB);
     scePaf_515EE222(
         xm,
         D_00061E00->GetTexture((const char *)&D_0000206C),
@@ -2614,14 +2614,14 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         0x3C, 0x1E
     );
 
-    void *obj = operator new(0x340);
+    paf::PhWidget *obj = (paf::PhWidget *)operator new(0x340);
     func_00014994(obj, arg0, 0);
     func_00001340((s32)((u8 *)obj + 4), (s32)D_0005C140);
 
     vec4 col(1.0f, 1.0f, 1.0f, 1.0f);
     ((Ops91C0 *)D_00061E04)->fn14(&col.x, &col.y, &col.z, 0);
-    ((WgtVirt91C0 *)obj)->v84(1, 0x25, col);
-    ((WgtVirt91C0 *)obj)->v84(1, 0x26, col);
+    obj->vfunc84(1, 0x25, col);
+    obj->vfunc84(1, 0x26, col);
 
     D_00061DFC->PageOpen((const char *)&D_0005C15C, 0, 0);
 }
@@ -4501,8 +4501,8 @@ extern "C" void func_000101A8(void) {
         paf::PhXmList *list = WIDGET_CAST_101A8(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
         func_00003600(list);
         list->FocusOut(200.0f);
-        if (((MusicMainObj *)list)->unk330 >= 2 || func_000166C4(D_00061E34, D_00061E14) > 0) {
-            s32 focus = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
+        if (list->itemCount >= 2 || func_000166C4(D_00061E34, D_00061E14) > 0) {
+            s32 focus = list->itemCount != 0 ? list->curIndex : -1;
             void *item = (void *)func_00016850(D_00061E34, D_00061E14, focus);
             if (*(s32 *)((u8 *)item + 4) == 2 && func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
                 list->PlayerStart(200.0f);

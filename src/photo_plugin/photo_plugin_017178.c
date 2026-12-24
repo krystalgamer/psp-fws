@@ -1546,41 +1546,9 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004B2C);
 #endif
 
-struct ImgAttrVal67FC {
-    s32 a;
-    s32 b;
-};
-
-struct ImgAttr67FC {
-    u8 pad[8];
-    ImgAttrVal67FC val;
-    ImgAttrVal67FC GetC() const { return val; }
-};
-
-struct ImgInfo67FC {
-    paf::ImageExtent ext;
-    u8 pad8[0x30];
-    ImageMode mode;
-    ImageOrder order;
-    paf::ImageExtent GetExt() const { return ext; }
-};
-
-struct ImgBuf67FC {
-    void *ptr;
-    s32 size;
-};
-
-struct Image67FC {
-    u8 pad0[4];
-    ImgAttr67FC attr4;
-    u8 pad14[0x18];
-    ImgInfo67FC info2C;
+struct Image67FC : public paf::Image {
     paf::ImageExtent GetSize() const {
         paf::ImageExtent e = info2C.GetExt();
-        return e;
-    }
-    ImgAttrVal67FC GetAttr() const {
-        ImgAttrVal67FC e = attr4.GetC();
         return e;
     }
 };
@@ -1591,9 +1559,9 @@ extern "C" void func_00005350(s32 status, struct Image67FC *img) {
     if (status == 0 && img != 0) {
         paf::PhWidget *w = D_00031B30->FindWidget(D_0003033C);
         if (w != 0) {
-            paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+            paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-            const ImgInfo67FC *info = &img->info2C;
+            const paf::ImageInfo *info = &img->info2C;
             paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
             void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
             paf::ImageExtent ext = info->ext;
@@ -2045,9 +2013,9 @@ extern "C" void func_000061FC(s32 status, struct Image67FC *img) {
     if (status == 0 && img != 0) {
         paf::PhXmItem *xm = PHOTO_WIDGET_CAST(paf::PhXmItem, D_00031B30->FindWidget(D_0003048C));
         if (xm != 0) {
-            paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+            paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-            const ImgInfo67FC *info = &img->info2C;
+            const paf::ImageInfo *info = &img->info2C;
             paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
             void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
             paf::ImageExtent ext = info->ext;
@@ -2128,9 +2096,9 @@ extern "C" void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *
             c4->UpdateCameras();
         }
         paf::PhWidget *c1 = parent->GetChild(1);
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-        const ImgInfo67FC *info = &img->info2C;
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;
@@ -2188,8 +2156,8 @@ extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC 
             w->KillTimerCB(0x1000005);
         }
 
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
-        const ImgInfo67FC *info = &img->info2C;
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;
@@ -4091,9 +4059,9 @@ extern const char D_00023BDC[];
 extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154 *obj) {
     if (status == 0 && img != 0) {
         obj->unkC = 0;
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-        const ImgInfo67FC *info = &img->info2C;
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;
@@ -4326,9 +4294,9 @@ struct SelfBAA4 {
 extern "C" void func_0000BAA4(s32 status, struct Image67FC *img, struct SelfBAA4 *obj) {
     if (status == 0 && img != 0) {
         obj->unk10 = 0;
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-        const ImgInfo67FC *info = &img->info2C;
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;

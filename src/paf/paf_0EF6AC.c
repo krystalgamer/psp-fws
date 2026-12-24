@@ -91,12 +91,12 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EF900);
 #endif
 
 #if FW_VERSION < 280
-s32 func_000EF9C0(void *arg0, float fparg0) {
+s32 func_000EF9C0(struct PafScrollLayout *arg0, float fparg0) {
     s32 var_v0;
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        ((struct PafScrollLayout *) arg0)->unk348 = fparg0;
+        arg0->unk348 = fparg0;
         var_v0 = 0;
     }
     return var_v0;

@@ -2113,8 +2113,8 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD848);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000C8EC4(void *arg0) {
-    return ((struct PafJpegDecObj *) arg0)->unk608;
+s32 func_000C8EC4(struct PafJpegDecObj *arg0) {
+    return arg0->unk608;
 }
 #endif
 

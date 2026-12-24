@@ -469,36 +469,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245C0);
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245D0);
 
 #if FW_VERSION == 100
-struct ImgAttrVal124CC {
-    s32 a;
-    s32 b;
-};
-
-struct ImgAttr124CC {
-    u8 pad[8];
-    ImgAttrVal124CC val;
-    ImgAttrVal124CC GetC() const { return val; }
-};
-
-struct ImgInfo124CC {
-    paf::ImageExtent ext;
-    u8 pad8[0x30];
-    ImageMode mode;
-    ImageOrder order;
-    paf::ImageExtent GetExt() const { return ext; }
-};
-
-struct Image124CC {
-    u8 pad0[4];
-    ImgAttr124CC attr4;
-    u8 pad14[0x18];
-    ImgInfo124CC info2C;
+struct Image124CC : public paf::Image {
     paf::ImageExtent GetSize() const {
         paf::ImageExtent e = info2C.GetExt();
-        return e;
-    }
-    ImgAttrVal124CC GetAttr() const {
-        ImgAttrVal124CC e = attr4.GetC();
         return e;
     }
 };
@@ -508,9 +481,9 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
         return;
     }
     if (w != 0) {
-        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
-        const ImgInfo124CC *info = &img->info2C;
+        const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;

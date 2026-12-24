@@ -674,7 +674,33 @@ public:
 /* vtable _ZTV14Class_00043510 is data (vptr = label - 8 + 8) */
 class Class_00043510 {
 public:
+#if FW_VERSION == 100 && !defined(VIDEO_PLUGIN_DEFINE_43510_DTOR)
+    virtual ~Class_00043510() {}
+#else
     virtual ~Class_00043510();
+#endif
+#if FW_VERSION == 100
+    virtual void sv2(); virtual void sv3(); virtual void sv4(); virtual void sv5();
+    virtual void sv6(); virtual void sv7(); virtual void sv8(); virtual void sv9();
+    virtual void sv10(); virtual void sv11(); virtual void sv12(); virtual void sv13();
+    virtual void sv14(); virtual void sv15(); virtual void sv16(); virtual void sv17();
+    virtual void sv18(); virtual void sv19(); virtual void sv20(); virtual void sv21();
+    virtual void sv22(); virtual void sv23(); virtual void sv24(); virtual void sv25();
+    virtual void sv26(); virtual void sv27(); virtual void sv28(); virtual void sv29();
+    virtual void sv30(); virtual void sv31(); virtual void sv32(); virtual void sv33();
+    virtual void sv34(); virtual void sv35(); virtual void sv36(); virtual void sv37();
+    virtual void sv38(); virtual void sv39(); virtual void sv40(); virtual void sv41();
+    virtual void sv42(); virtual void sv43(); virtual void sv44(); virtual void sv45();
+    virtual void sv46(); virtual void sv47(); virtual void sv48(); virtual void sv49();
+    virtual void sv50(); virtual void sv51(); virtual void sv52(); virtual void sv53();
+    virtual void sv54(); virtual void sv55(); virtual void sv56(); virtual void sv57();
+    virtual void sv58(); virtual void sv59(); virtual void sv60(); virtual void sv61();
+    virtual void sv62(); virtual void sv63(); virtual void sv64(); virtual void sv65();
+    virtual void sv66(); virtual void sv67(); virtual void sv68(); virtual void sv69();
+    virtual void sv70(); virtual void sv71(); virtual void sv72(); virtual void sv73();
+    virtual void sv74(); virtual void sv75(); virtual void sv76(); virtual void sv77();
+    virtual void sv78(); virtual void sv79(); virtual void sv80();
+#endif
 };
 #endif
 
@@ -917,6 +943,8 @@ public:
     Class_00044158 m48;
     u8 pad50[0x74 - 0x50];
     Cx_00043A98 m74;
+    u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
+    Class_00043B98();
     virtual ~Class_00043B98();
     virtual void v4();
     virtual void v2();
@@ -961,6 +989,7 @@ public:
     u8 m58[0x188];
     Cp_paf m1E0;
     Cx_00043A98 m200;
+    u8 pad20C[0x214 - 0x200 - sizeof(Cx_00043A98)];
     Class_00043A60();
     virtual void v5();
     virtual ~Class_00043A60();
@@ -993,6 +1022,7 @@ public:
     Slot m68[4];
     Cp_paf m108;
     Cx_00043A98 m128;
+    u8 pad134[0x140 - 0x128 - sizeof(Cx_00043A98)];
     Class_00044EB8();
     virtual ~Class_00044EB8();
     virtual void v5();
@@ -1032,12 +1062,92 @@ public:
     u8 m108[0x38];
     Cp_paf m140;
     Cx_00043A98 m160;
+    u8 pad16C[0x174 - 0x160 - sizeof(Cx_00043A98)];
     Class_00043B00();
     virtual ~Class_00043B00();
     virtual void v5();
     virtual void v6();
     virtual void v7();
     virtual void v8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */
+class Class_00045238 {
+public:
+    s32 evfId;
+    Class_00045238(void *arg1);
+    Class_00045238();
+    virtual ~Class_00045238();
+};
+#endif
+
+#if defined(__cplusplus) && FW_VERSION == 100
+class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u32 m3C;
+    u32 m40;
+    Class_00044158 m44;
+    Class_00044158 m4C;
+    Class_00045238 m54;
+    u8 pad58[0x5C - 0x54 - sizeof(Class_00045238)];
+    volatile u8 m5C;
+    u8 m5D;
+    u8 pad5E[2];
+    u32 m60;
+    u32 m64;
+    u32 m68;
+    volatile s32 m6C;
+    volatile u32 m70;
+    volatile u32 m74;
+    volatile u32 m78;
+    u32 m7C;
+    u32 m80;
+    u32 *m84;
+    Cx_00043A98 m88;
+    u8 pad94[0x9C - 0x88 - sizeof(Cx_00043A98)];
+    Class_00044F70();
+    virtual ~Class_00044F70();
+    virtual void v4();
+    virtual void v2();
+};
+class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    volatile s32 f3C;
+    u8 pad40[0x10];
+    volatile s32 f50, f54;
+    Class_00044158 m58;
+    volatile s32 f60, f64, f68, f6C, f70, f74;
+    volatile bool f78;
+    volatile s32 f7C;
+    volatile bool f80, f81, f82;
+    u8 pad83[5];
+    u8 m88[8];
+    u8 m90[0x38];
+    volatile s32 fC8, fCC;
+    u8 padD0[4];
+    volatile s32 fD4;
+    u8 padD8[4];
+    volatile s32 fDC, fE0;
+    u8 padE4;
+    volatile bool fE5;
+    u8 padE6[2];
+    volatile s32 fE8;
+    u8 padEC[0xC];
+    volatile bool fF8;
+    u8 padF9[0xF];
+    volatile bool f108;
+    u8 pad109[3];
+    volatile s32 f10C;
+    Cx_00043A98 m110;
+    u8 pad11C[0x124 - 0x110 - sizeof(Cx_00043A98)];
+    Cx_00043A98 m124;
+    u8 pad130[0x138 - 0x124 - sizeof(Cx_00043A98)];
+    Class_00044FE8();
+    virtual ~Class_00044FE8();
+    virtual void v4();
+    virtual void v2();
 };
 #endif
 
@@ -1138,8 +1248,7 @@ struct Class_00043250_Sub {
 /* the object at Class_00043250::m764 */
 class Class_00043250_Hdl {
 public:
-    virtual void v0();
-    virtual void v1();
+    virtual ~Class_00043250_Hdl();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -1153,8 +1262,7 @@ public:
 /* the object at Class_00043250::m768 */
 class Class_00043250_Hdl2 {
 public:
-    virtual void v0();
-    virtual void v1();
+    virtual ~Class_00043250_Hdl2();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -1182,6 +1290,65 @@ public:
 };
 
 /* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8); a second vtable (this - 0x38) holds the thunks */
+#if FW_VERSION == 100
+class Class_00043250 : public Class_00043FD0, public Class_00043510, public Class_00043FF0 {
+public:
+    Class_00044FE8 m40;
+    Class_00043B98 m178;
+    Class_00044F70 m200;
+    Class_00043B00 m29C;
+    Class_00044EB8 m410;
+    Class_00043A60 m550;
+    Class_00043250_Hdl *m764;
+    Class_00043250_Hdl2 *m768;
+    Class_00044158 m76C;
+    volatile s32 m774;
+    u8 pad778[0x58];
+    u8 m7D0;
+    u8 pad7D1[0x14F];
+    s32 m920;
+    u8 pad924[0x10];
+    Class_00043250_Obs *m934;
+    inline Class_00043250_Sub *sub40() { return (Class_00043250_Sub *)&m40; }
+    Class_00043250();
+    virtual void v0();
+    virtual ~Class_00043250();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 v6(s32, s32, s32, s32, S40);
+    virtual s32 v7(s32, s32, s32, s32, S40);
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25();
+    virtual s32 v26(s32, s32, s32, s32, S40);
+    virtual s32 v27(s32, s32, s32, s32, S40);
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36();
+    virtual s32 v37(S40);
+    virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
+    virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57();
+    virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61();
+    virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
+    virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73();
+    virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77();
+    virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81();
+    virtual void v82(); virtual void v83(); virtual void v84();
+    s32 Method_1F0FC(s32 mode);
+    s32 Method_1F1F8(s32 mode);
+    s32 Method_1F2E8(u8 arg1);
+    s32 GetPos(s32 *outA, s32 *outB);
+    void Method_2087C(s32 a1, s32 a2, s32 a3);
+    s32 Method_2091C();
+};
+#else
 class Class_00043250 {
 public:
     u8 pad04[0x3C];
@@ -1253,6 +1420,7 @@ public:
     void Method_2087C(s32 a1, s32 a2, s32 a3);
     s32 Method_2091C();
 };
+#endif
 extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
 extern "C" void func_0001DB58(Class_00043250 *, u32);
 extern "C" s32 func_0001DC44(Class_00043250 *, s32, s32, s32, s32, S40);
@@ -1600,85 +1768,6 @@ class Class_00045218_4 : public Class_000440B8 {
 public:
     virtual ~Class_00045218_4();
 };
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */
-class Class_00045238 {
-public:
-    s32 evfId;
-    Class_00045238(void *arg1);
-    Class_00045238();
-    virtual ~Class_00045238();
-};
-#endif
-
-#if defined(__cplusplus) && FW_VERSION == 100
-class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
-public:
-    u32 m3C;
-    u32 m40;
-    Class_00044158 m44;
-    Class_00044158 m4C;
-    Class_00045238 m54;
-    u8 pad58[0x5C - 0x54 - sizeof(Class_00045238)];
-    volatile u8 m5C;
-    u8 m5D;
-    u8 pad5E[2];
-    u32 m60;
-    u32 m64;
-    u32 m68;
-    volatile s32 m6C;
-    volatile u32 m70;
-    volatile u32 m74;
-    volatile u32 m78;
-    u32 m7C;
-    u32 m80;
-    u32 *m84;
-    Cx_00043A98 m88;
-    Class_00044F70();
-    virtual ~Class_00044F70();
-    virtual void v4();
-    virtual void v2();
-};
-class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
-public:
-    volatile s32 f3C;
-    u8 pad40[0x10];
-    volatile s32 f50, f54;
-    Class_00044158 m58;
-    volatile s32 f60, f64, f68, f6C, f70, f74;
-    volatile bool f78;
-    volatile s32 f7C;
-    volatile bool f80, f81, f82;
-    u8 pad83[5];
-    u8 m88[8];
-    u8 m90[0x38];
-    volatile s32 fC8, fCC;
-    u8 padD0[4];
-    volatile s32 fD4;
-    u8 padD8[4];
-    volatile s32 fDC, fE0;
-    u8 padE4;
-    volatile bool fE5;
-    u8 padE6[2];
-    volatile s32 fE8;
-    u8 padEC[0xC];
-    volatile bool fF8;
-    u8 padF9[0xF];
-    volatile bool f108;
-    u8 pad109[3];
-    volatile s32 f10C;
-    Cx_00043A98 m110;
-    u8 pad11C[0x124 - 0x110 - sizeof(Cx_00043A98)];
-    Cx_00043A98 m124;
-    Class_00044FE8();
-    virtual ~Class_00044FE8();
-    virtual void v4();
-    virtual void v2();
-};
-
-/* w-s45 real classes end */
 #endif
 
 #ifdef __cplusplus
@@ -4410,12 +4499,7 @@ void func_00023E90(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 void func_00023EAC(s32 arg0, s32 arg1);
 void func_00023EC8(s32 arg0, s32 arg1);
 void func_00023EE4(s32 arg0);
-#if FW_VERSION == 100
-struct V23F00;
-s32 func_00023F00(struct V23F00 *self);
-#else
 void func_00023F00(s32 arg0);
-#endif
 void func_00023F1C(s32 arg0);
 void func_00023F38(s32 arg0);
 void func_00023F54(s32 arg0, s32 arg1);

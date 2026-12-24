@@ -17,10 +17,10 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 void *func_00007F74(u32 size) {
-    if (D_00047D24 == NULL) {
+    if (D_00047D24.alloc == NULL) {
         return 0;
     }
-    return D_00047D24(size);
+    return D_00047D24.alloc(size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011490", func_00007F74);

@@ -184,7 +184,7 @@ extern "C" void func_00004974(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     s32 idx;
     s32 id;
     if (obj == 0) return;
-    if (((SuDialogFlag *)obj->unk2C)->unk10 == 0) return;
+    if (obj->unk2C->unk10 == 0) return;
     l = ((Class_00025348 *)obj->pageMgr);
     idx = -1;
     if (obj->list->itemCount != 0) {
@@ -593,7 +593,7 @@ void func_0000A940(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     if (obj == 0) {
         return;
     }
-    if (((SuDialogFlag *)obj->unk2C)->unk10 == 1) {
+    if (obj->unk2C->unk10 == 1) {
         if (sel == 1) {
             return;
         }
@@ -3297,8 +3297,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008F58);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00008FEC(s32 arg0, s32 arg1) {
-    func_000090CC(arg0, 0, -1);
+s32 SuTable10::Method_8FEC(s32 arg1) {
+    func_000090CC(this, 0, -1);
     return 0;
 }
 #endif

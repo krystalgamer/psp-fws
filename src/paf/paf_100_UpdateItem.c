@@ -393,12 +393,12 @@ void func_000FCC8C(struct Unk_func_000FCC8C_0 *arg0) {
     (*temp_a0)->unk28(temp_a0);
 }
 
-extern "C" s32 func_000FCCB4(void *arg0) {
+extern "C" s32 func_000FCCB4(struct PafTextAppear *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 1;
-    temp_v0 = (s32) ((struct PafTextAppear *) arg0)->stext;
+    temp_v0 = (s32) arg0->stext;
     if (temp_v0 != 0) {
         var_v1 = func_000D0574(temp_v0);
     }
@@ -1456,8 +1456,8 @@ void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
 extern "C" s32 func_000A1CD0(char *p, s32 *q);
 s32 func_000A1CD0(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC((s32) d, v); return 0; }
 
-s32 func_000A1D04(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_000A1D04(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000C8BC(arg1, arg0->unk84);
     return 0;
 }
 
@@ -1560,8 +1560,8 @@ void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
 extern "C" s32 func_000A1FE4(char *p, s32 *q);
 s32 func_000A1FE4(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC((s32) d, v); return 0; }
 
-s32 func_000A2018(void *arg0, s32 arg1) {
-    func_0000C8BC(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_000A2018(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000C8BC(arg1, arg0->unk84);
     return 0;
 }
 
@@ -1613,12 +1613,12 @@ void Obj_FED10::Draw() {
     }
 }
 
-void func_000A2128(void *arg0, s32 arg1) {
-    if (((struct PafTextAppear *) arg0)->owned != 0) {
-        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
-        ((struct PafTextAppear *) arg0)->owned = 0U;
+void func_000A2128(struct PafTextAppear *arg0, s32 arg1) {
+    if (arg0->owned != 0) {
+        func_000CE0A8((s32) arg0->stext);
+        arg0->owned = 0U;
     }
-    ((struct PafTextAppear *) arg0)->stext = (struct PafSTextObj *) arg1;
+    arg0->stext = (struct PafSTextObj *) arg1;
 }
 
 void func_000FEC50(void **arg0) {
