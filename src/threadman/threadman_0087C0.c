@@ -2495,7 +2495,171 @@ s32 func_0000E524(SceThread *thread)
     return pending;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", module_bootstart);
+extern const char D_00016930[]; /* "stack:SceThreadmanIdle" */
+extern const char D_00015064[]; /* "SceThreadmanCleaner" */
+extern const char D_00015078[]; /* "stack:SceThreadmanCleaner" */
+extern const char D_00015094[]; /* "SceThreadmanInit" */
+extern const char D_000150A8[]; /* "SceThreadmanSysStat" */
+extern const char D_000150C8[]; /* "ThreadManInit" */
+extern const char D_000150D8[]; /* "CPU Profiler enabled: " */
+extern const char D_000150F0[]; /* "Thread Mode\n" */
+extern const char D_00015100[]; /* "Global Mode\n" */
+void func_0000EE28(void);
+void func_0000EE3C(void);
+void _sceKernelExitThread(void);
+void threadReturnStub(void);
+
+/* ThreadManInit: creates the uid types, the idle and cleaner threads and turns the boot context into
+   the "SceThreadmanInit" thread */
+s32 module_bootstart(void) {
+    SceHeapAllocOpt opt;
+    SceSysmemUidCB *uid;
+    s32 mpid;
+    SceUID blockId;
+    SceThread *idle;
+    SceThread *cleaner;
+    SceThread *thread;
+    s32 intr;
+    s32 ok;
+    s32 i;
+    u32 sp;
+    u32 gp;
+
+    intr = sceKernelCpuSuspendIntr();
+    gp = (u32)getGp();
+    sp = getSp();
+    memset(&g_threadmanInfo, 0, sizeof(g_threadmanInfo));
+    g_threadmanInfo.unk6E4 = getCpuId();
+    func_000006A8();
+    func_00013C88();
+    func_00002614();
+    func_000048B0();
+    func_000059D4();
+    func_000068C0();
+    func_000089F0();
+    func_00009918();
+    func_0000A968();
+    func_0000DF3C();
+    tmInitQueue(&g_threadmanInfo.sleepingThreads);
+    tmInitQueue(&g_threadmanInfo.delayedThreads);
+    tmInitQueue(&g_threadmanInfo.suspendedThreads);
+    tmInitQueue(&g_threadmanInfo.unk5F4);
+    tmInitQueue(&g_threadmanInfo.dormantThreads);
+    for (i = 0; i < 128; i++) {
+        tmInitQueue(&g_threadmanInfo.readyQueue[i]);
+    }
+    tmInitQueue(&g_threadmanInfo.unk5CC);
+    g_threadmanInfo.deferredDelete.next = NULL;
+    g_threadmanInfo.deferredDelete.count = 0;
+    g_threadmanInfo.vfpuContext = NULL;
+    g_threadmanInfo.vfpuKernelMode = -1;
+    g_threadmanInfo.profilerMode = 0;
+    if (sceKernelDipsw(0x17) != 0) {
+        Kprintf(D_000150D8);
+        if (sceKernelDipsw(0x16) != 0) {
+            *(volatile u32 *)0xBC000030 |= 0x100;
+            g_threadmanInfo.profilerMode = 1;
+            Kprintf(D_000150F0);
+        } else {
+            *(volatile u32 *)0xBC000030 |= 0x300;
+            g_threadmanInfo.profilerMode = 2;
+            Kprintf(D_00015100);
+        }
+    }
+    g_threadmanInfo.heapId = sceKernelCreateHeap(1, 0x800, 1, "SceThreadmanHeap");
+    threadmanAssert(g_threadmanInfo.heapId > 0, D_000150BC, D_000150C8, 0x93);
+    ok = sceKernelCreateUID(g_threadmanInfo.uidThreadType, "SceThreadmanIdle", 0, &uid) == 0;
+    threadmanAssert(ok, D_000150BC, D_000150C8, 0x97);
+    idle = UID_CB_TO_DATA(uid, g_threadmanInfo.uidThreadType, SceThread);
+    idle->uid = uid->uid;
+    idle->stackSize = 0x800;
+    blockId = sceKernelAllocPartitionMemory(1, D_00016930, 1, 0x800, NULL);
+    threadmanAssert(blockId > 0, D_000150BC, D_000150C8, 0x9B);
+    idle->stack = sceKernelGetBlockHeadAddr(blockId);
+    *(SceUID *)idle->stack = idle->uid;
+    idle->initPriority = 0x7F;
+    idle->currentPriority = 0x7F;
+    idle->entry = func_0000EE28;
+    idle->status = THREAD_READY;
+    idle->attr = 0;
+    idle->initAttr = 0;
+    idle->gpReg = gp;
+    opt.size = 8;
+    opt.align = 0x40;
+    idle->context = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x120, &opt);
+    func_00010CFC((u32 *)idle->context);
+    idle->context->type = 4;
+    idle->context->gpr[30 - 1] = idle->context->gpr[29 - 1] = (u32)idle->stack + idle->stackSize;
+    idle->context->gpr[31 - 1] = (u32)threadReturnStub;
+    idle->context->gpr[28 - 1] = idle->gpReg;
+    idle->context->status = 0x20000003;
+    idle->context->epc = (u32)idle->entry;
+    g_threadmanInfo.idleThread = idle;
+    func_0000F034(idle);
+    ok = sceKernelCreateUID(g_threadmanInfo.uidThreadType, D_00015064, 0, &uid) == 0;
+    threadmanAssert(ok, D_000150BC, D_000150C8, 0xB9);
+    cleaner = UID_CB_TO_DATA(uid, g_threadmanInfo.uidThreadType, SceThread);
+    cleaner->uid = uid->uid;
+    cleaner->stackSize = 0x800;
+    blockId = sceKernelAllocPartitionMemory(1, D_00015078, 1, 0x800, NULL);
+    threadmanAssert(blockId > 0, D_000150BC, D_000150C8, 0xBD);
+    cleaner->stack = sceKernelGetBlockHeadAddr(blockId);
+    *(SceUID *)cleaner->stack = cleaner->uid;
+    cleaner->initPriority = 1;
+    cleaner->currentPriority = 1;
+    cleaner->attr = 0;
+    cleaner->initAttr = 0;
+    cleaner->status = THREAD_WAITING;
+    cleaner->gpReg = gp;
+    opt.size = 8;
+    opt.align = 0x40;
+    cleaner->entry = func_0000EE3C;
+    cleaner->context = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x120, &opt);
+    func_00010CFC((u32 *)cleaner->context);
+    cleaner->context->type = 4;
+    cleaner->context->gpr[30 - 1] = cleaner->context->gpr[29 - 1] = (u32)cleaner->stack + cleaner->stackSize;
+    cleaner->context->gpr[31 - 1] = (u32)threadReturnStub;
+    cleaner->context->gpr[28 - 1] = cleaner->gpReg;
+    cleaner->context->status = 0x20000002;
+    cleaner->context->epc = (u32)cleaner->entry;
+    g_threadmanInfo.cleanerThread = cleaner;
+    g_threadmanInfo.unk58C = 0;
+    ok = sceKernelCreateUID(g_threadmanInfo.uidThreadType, D_00015094, 0, &uid) == 0;
+    threadmanAssert(ok, D_000150BC, D_000150C8, 0xDB);
+    thread = UID_CB_TO_DATA(uid, g_threadmanInfo.uidThreadType, SceThread);
+    thread->uid = uid->uid;
+    sceKernelQueryMemoryInfo(sp, &mpid, &blockId);
+    thread->stackSize = sceKernelQueryBlockSize(sp);
+    thread->stack = sceKernelGetBlockHeadAddr(blockId);
+    *(SceUID *)thread->stack = thread->uid;
+    thread->currentPriority = 1;
+    thread->initPriority = 0x20;
+    thread->status = THREAD_RUNNING;
+    thread->attr = 0;
+    thread->initAttr = 0;
+    thread->gpReg = gp;
+    opt.size = 8;
+    opt.align = 0x40;
+    thread->context = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x120, &opt);
+    func_00010CFC((u32 *)thread->context);
+    g_threadmanInfo.nextThread = g_threadmanInfo.currentThread = thread;
+    setThreadContextPtr(thread->context);
+    setKStackTop(0);
+    setSyscallFramePtr(&thread->unk100);
+    clearK1();
+    RegisterContextHooks(func_000008A0, func_0000F570);
+    func_0000AB04();
+    sceKernelRegisterIntrHandler(0x41, 0, func_0000ED50, NULL, NULL);
+    sceKernelEnableIntr(0x41);
+    g_threadmanInfo.unk658 = sceKernelQuerySystemCall(_sceKernelExitThread);
+    g_threadmanInfo.unk65C = sceKernelQuerySystemCall(_sceKernelReturnFromCallback);
+    g_threadmanInfo.systemStatusFlag = sceKernelCreateEventFlag(D_000150A8, 0x200, 0, NULL);
+    threadmanAssert(g_threadmanInfo.systemStatusFlag > 0, D_000150BC, D_000150C8, 0x106);
+    sceKernelSetBootCallbackLevel(func_0000ED30, 3, 0);
+    sceKernelCpuResumeIntr(intr);
+    sceKernelCpuEnableIntr();
+    return 0;
+}
 
 s32 func_0000ED30(void) {
     sceKernelExitDeleteThread(0);
@@ -2738,7 +2902,7 @@ s32 func_0000F378(SceSysmemUidCB *cb) {
     func_0000E524(th);
     func_000022E4(th);
 
-    deadHead = (SceThreadLink *)g_threadmanInfo.unk5F4;
+    deadHead = (SceThreadLink *)&g_threadmanInfo.unk5F4;
     node->prev = deadHead->prev;
     node->next = deadHead;
     deadHead->prev = node;
@@ -2884,10 +3048,6 @@ typedef struct {
     u32 attr;
 } SceMemPartInfo;
 
-typedef struct {
-    u32 size;
-    u32 align;
-} SceHeapAllocOpt;
 
 typedef struct {
     u32 size;
@@ -2982,7 +3142,7 @@ SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, u3
     th->initPriority = initPriority;
     *(SceThreadCreateOpt **)&th->unkE0[0] = option;
     th->attr = attr;
-    *(u32 *)&th->unkD4[0] = attr;
+    th->initAttr = attr;
     th->entry = entry;
     th->gpReg = (u32)getGp();
 
@@ -3284,7 +3444,7 @@ s32 sceKernelStartThread(SceUID thid, SceSize arglen, void *argp) {
         __asm__ volatile("cache 0x1B, 0(%0)" :: "r"(sp));
         __asm__ volatile("cache 0x08, 0(%0)" :: "r"(sp));
     }
-    th->attr = *(u32 *)th->unkD4;
+    th->attr = th->initAttr;
     th->currentPriority = th->initPriority;
     th->waitType = 0;
     th->waitObj = NULL;

@@ -521,6 +521,11 @@ typedef struct SceThreadSyscallFrame {
     s32 unk18; /* 0x18 */
 } SceThreadSyscallFrame;
 
+typedef struct {
+    u32 size;
+    u32 align;
+} SceHeapAllocOpt;
+
 typedef struct SceExtStack {
     struct SceExtStack *next; /* 0x00 */
     void *stack; /* 0x04 */
@@ -643,7 +648,7 @@ typedef struct SceThread {
     u32 unk8C; /* 0x8C / 0x94: initial $k0 */
     void *ktls[16]; /* 0x90 / 0x98: kernel TLS blocks */
     u32 attr; /* 0xD0 / 0xD8 */
-    u8 unkD4[0xD8 - 0xD4];
+    u32 initAttr; /* 0xD4 / 0xDC: attr given at creation, restored at each start */
     s32 argSize; /* 0xD8 / 0xE0 */
     void *argp; /* 0xDC / 0xE4 */
     u8 unkE0[0xE4 - 0xE0];
@@ -748,7 +753,7 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue delayedThreads; /* 0x5DC */
     SceThreadQueue dormantThreads; /* 0x5E4 */
     SceThreadQueue suspendedThreads; /* 0x5EC */
-    u8 unk5F4[0x5FC - 0x5F4];
+    SceThreadQueue unk5F4; /* 0x5F4: threads to delete */
     SceSysmemUidCB *uidWaitQType; /* 0x5FC */
     SceSysmemUidCB *uidThreadType; /* 0x600 */
     SceSysmemUidCB *uidSemaType; /* 0x604 */
@@ -1142,6 +1147,7 @@ s32 func_0000F218(struct Unk_func_0000F218_0 *arg0, struct Unk_func_0000F218_1 *
 s32 func_0000F264(void);
 s32 func_0000F378(SceSysmemUidCB *cb);
 void func_0000F50C(SceThread *th, s32 arg1, s32 arg2);
+SceThreadContext *func_0000F570(SceThreadContext *ctx);
 s32 func_0000FD6C(void);
 void func_000106E4(s32 deleteThread, s32 exitStatus) __attribute__((noreturn));
 void func_00011B68(SceThread *th, s32 arg1);
