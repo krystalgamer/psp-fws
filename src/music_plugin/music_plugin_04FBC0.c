@@ -17,3 +17,24 @@ extern "C" s32 func_0004FBC0(char *arg0) {
 }
 
 #endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0004FC44(s32 *arg0) {
+    s32 *l = arg0 + 4;
+    func_0002DC5C(l);
+    if (arg0[6] < 0) {
+        func_0002DC98((s32)l);
+        return 4;
+    }
+
+    if (arg0[7] == 1) {
+        func_0002DC98((s32)l);
+        return 0;
+    }
+    s32 *e = arg0 + 2;
+    arg0[7] = 1;
+    func_0002DA7C(e, 1);
+    func_0002DC98((s32)l);
+    return 0;
+}
+#endif

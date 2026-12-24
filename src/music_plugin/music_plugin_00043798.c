@@ -5,6 +5,679 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION == 100
+extern "C" s32 func_00042204(MusicMainObj *arg0) {
+    s32 r = 0;
+    if (arg0->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+        if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
+            if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
+                r = 1;
+            }
+        }
+    }
+    return r;
+}
+
+s32 func_00042288(s32 arg0, s32 *arg1) {
+    s32 p;
+
+    p = *arg1;
+    func_000422C8(p);
+    func_0002DD6C(p + 0x24, p + 0x2C, p + 0x34);
+    return 1;
+}
+
+extern void (*D_000630D8)(s32, s32);
+extern s32 D_00061C68;
+extern "C" s32 func_0002D9D0(void *, void *, s32, s32);
+extern "C" void func_000422C8(MusicWorkerLoop *arg0) {
+    func_0002DC5C(arg0->unkC);
+    for (;;) {
+        if (arg0->unk18 != 0)
+            break;
+        if (arg0->unk20 >= 0) {
+            if (D_000630D8 != 0) {
+                s32 code = 0;
+                switch (arg0->unk1C) {
+                case 2: code = 0x961C; break;
+                case 3: code = 0x960D; break;
+                case 4: code = 0x960B; break;
+                }
+                D_000630D8(code, arg0->unk20);
+            }
+            arg0->unk20 = -1;
+        }
+        func_0002D9D0(arg0->unk4, arg0->unkC, D_00061C68, 0);
+    }
+    func_0002DC98((s32)arg0->unkC);
+}
+
+extern void (*D_000630D4)(s32, s32, u32);
+extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
+    s32 r;
+    if (D_000630D4 != 0) {
+        switch (code) {
+        case 0: r = 0; break;
+        case 4: r = 0x9624; break;
+        case 0x11: r = 0x9617; break;
+        case 0x13:
+        case 0x14: r = 0x960A; break;
+        case 0x51:
+        case 0x61: r = 0x9620; break;
+        case 0xF1: r = 0x9619; break;
+        default: r = 0x8300; break;
+        }
+        D_000630D4(r, b, code);
+    }
+}
+
+extern "C" void func_00042470(void *arg0, s32 arg1, s32 arg2) {
+    if (D_000630D8 != 0) {
+        func_0002DC5C(arg0 + 0xC);
+        ((MusicMsgSlot *)arg0)->unk1C = (void *)arg2;
+        ((MusicMsgSlot *)arg0)->unk20 = (void *)arg1;
+        func_0002DA7C(arg0 + 4, D_00061C68);
+        func_0002DC98(arg0 + 0xC);
+    }
+}
+
+void func_000424F4(s32 arg) {
+    if (D_000630DC != NULL) {
+        D_000630DC(arg);
+    }
+}
+
+void func_00042528(s32 arg0, s32 arg1) {
+    func_0002DC5C((s32) &D_000630E4);
+    D_000630F4 = D_00061C58;
+    D_00061C64 = arg1;
+    func_0002DA7C(&D_000630EC, D_00061C6C);
+    func_0002DC98((s32) &D_000630E4);
+}
+
+void func_00042594(s32 arg0, s32 arg1) {
+    func_0002DC5C((s32) &D_000630E4);
+    D_000630F4 = D_00061C59;
+    D_00061C64 = arg1;
+    func_0002DA7C(&D_000630EC, D_00061C70);
+    func_0002DC98((s32) &D_000630E4);
+}
+
+void func_00042600(s32 arg0, s32 arg1) {
+    func_0002DC5C((s32) &D_000630E4);
+    D_000630F4 = D_00061C5A;
+    D_00061C64 = arg1;
+    func_0002DA7C(&D_000630EC, D_00061C74);
+    func_0002DC98((s32) &D_000630E4);
+}
+
+void func_0004266C(s32 arg0, s32 arg1) {
+    func_0002DC5C((s32) &D_000630E4);
+    D_000630F4 = D_00061C5B;
+    D_00061C64 = arg1;
+    func_0002DA7C(&D_000630EC, D_00061C78);
+    func_0002DC98((s32) &D_000630E4);
+}
+
+void func_000426D8(s32 arg0, s32 arg1, s32 arg2) {
+    func_0002DC5C((s32) &D_000630E4);
+    D_000630F4 = D_00061C5C;
+    D_00061C60 = arg1;
+    D_00061C64 = arg2;
+    func_0002DA7C(&D_000630EC, D_00061C7C);
+    func_0002DC98((s32) &D_000630E4);
+}
+
+#if FW_VERSION == 100
+extern Class_0005FA90 *D_000630F8;
+extern "C" s32 func_00043138(s32 *, s32);
+extern "C" s32 func_00042204(MusicMainObj *);
+extern "C" s32 func_00043470(void *, void **);
+extern "C" s32 func_00042758(s32 a0, s32 a1) {
+    if (D_000630D0 != 0) {
+        return 0x961E;
+    }
+    s32 *obj = func_0004312C();
+    if (obj == 0) {
+        return 0x9624;
+    }
+    D_000630D0 = func_00043138(obj, a1);
+    if (D_000630D0 == 0) {
+        return 0x9624;
+    }
+    D_000630F8 = new Class_0005FA90(0x32);
+    if (D_000630F8 == 0) {
+        return 0x9624;
+    }
+    if (func_00042204((MusicMainObj *) D_000630F8) == 0) {
+        func_00043470(obj, (void **) D_000630D0);
+        if (D_000630F8 != 0) {
+            delete D_000630F8;
+        }
+        D_000630F8 = 0;
+        return 0x9624;
+    }
+    func_00052EF0((MusicMainObj *) D_000630D0, (s32) D_000630F8);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042758);
+#endif
+
+#if FW_VERSION == 100
+extern "C" {
+s32 func_00053380(s32);
+}
+
+extern "C" s32 func_00042858(void) {
+    if (D_000630D0 == 0) {
+        return 0x961D;
+    }
+    s32 *obj = func_0004312C();
+    if (obj == 0) {
+        return 0x9624;
+    }
+    func_0002DC5C((volatile s32 *)&D_000630E4);
+    func_00053380((MusicMainObj *)(D_000630D0));
+    func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C70, 0);
+    switch ((u32)D_00061C64) {
+        case 0:
+        case 0x21:
+            break;
+        case 4:
+            return 0x9624;
+        case 0x11:
+            return 0x9617;
+        case 0x51:
+        case 0x61:
+            return 0x9620;
+        case 0xF1:
+        default:
+            return 0x8300;
+    }
+    func_0002DC98((s32)&D_000630E4);
+    if (func_00043470(obj, (void **)D_000630D0) != 0) {
+        return 0x8300;
+    }
+    if (D_000630F8 != 0) {
+        delete D_000630F8;
+        D_000630F8 = 0;
+    }
+    D_000630D0 = 0;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042858);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_000532B4(s32, s32, s32, s32, s32);
+extern "C" s32 func_000429A8(s32 a0, s32 a1, s32 a2, s32 a3, s32 dir, s32 cb1, s32 cb2, s32 cb3) {
+    if (D_000630D0 == 0) {
+        return 0x961D;
+    }
+    if (dir != 0) {
+        a3 = -a3;
+        if (dir != 1) {
+            return 0x9619;
+        }
+    }
+    func_0002DC5C((volatile s32 *) &D_000630E4);
+    s32 r = func_000532B4(D_000630D0, a0, a1, a2, a3);
+    s32 ret;
+    if (r != 0) {
+        func_0002DC98((s32) &D_000630E4);
+        switch (r) {
+            case 4:
+                ret = 0x9624;
+                break;
+            case 0xF1:
+                ret = 0x9619;
+                break;
+            default:
+                ret = 0x8300;
+                break;
+        }
+        return ret;
+    }
+    D_000630D4 = (void (*)(s32, s32, u32)) cb1;
+    D_000630D8 = (void (*)(s32, s32)) cb2;
+    D_000630DC = (void (*)(s32)) cb3;
+    func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C6C, 0);
+    switch ((u32) D_00061C64) {
+        case 0:
+            ret = 0;
+            break;
+        case 4:
+            ret = 0x9624;
+            break;
+        case 0x11:
+            ret = 0x9617;
+            break;
+        case 0x21:
+            ret = 0x960E;
+            break;
+        case 0x51:
+        case 0x61:
+            ret = 0x9620;
+            break;
+        case 0xF1:
+        default:
+            ret = 0x8300;
+            break;
+    }
+    func_0002DC98((s32) &D_000630E4);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_000429A8);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_00042B60(void) {
+    if (D_000630D0 == 0) {
+        return 0x961D;
+    }
+    func_0002DC5C((volatile s32 *) &D_000630E4);
+    s32 ret = 0x8300;
+    s32 r = func_00053380((MusicMainObj *)(D_000630D0));
+    if (r != 0) {
+        func_0002DC98((s32) &D_000630E4);
+        if (r == 4) {
+            ret = 0x9624;
+        }
+        return ret;
+    }
+    func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C70, 0);
+    switch ((u32) D_00061C64) {
+        case 0:
+            ret = 0;
+            break;
+        case 4:
+            ret = 0x9624;
+            break;
+        case 0x11:
+            ret = 0x9617;
+            break;
+        case 0x21:
+            ret = 0x960E;
+            break;
+        case 0x51:
+        case 0x61:
+            ret = 0x9620;
+            break;
+        case 0xF1:
+        default:
+            ret = 0x8300;
+            break;
+    }
+    func_0002DC98((s32) &D_000630E4);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042B60);
+#endif
+
+#if FW_VERSION == 100
+extern "C" u32 func_0005349C(s32, s32);
+extern "C" s32 func_00042C88(s32 arg0) {
+    if (D_000630D0 == 0) return 0x961D;
+    if (arg0 == 0) return 0x9619;
+    u32 r = func_0005349C(D_000630D0, arg0);
+    if (r == 0) return 0;
+    s32 ret;
+    switch (r) {
+    case 4: ret = 0x9624; break;
+    case 0x11: ret = 0x9617; break;
+    case 0x21: ret = 0x960E; break;
+    case 0x12:
+    case 0x62: ret = 0x8300; break;
+    case 0x51:
+    case 0x61: ret = 0x9620; break;
+    default: ret = 0x8300; break;
+    }
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042C88);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0005340C(s32, s32);
+extern "C" s32 func_00042D34(s32 dir, s32 val) {
+    if (D_000630D0 == 0) {
+        return 0x961D;
+    }
+    if (val <= 0) {
+        return 0x9619;
+    }
+    if (dir != 0) {
+        if (dir != 1) {
+            return 0x9619;
+        }
+        val = -val;
+    }
+    func_0002DC5C((volatile s32 *) &D_000630E4);
+    s32 r = func_0005340C((MusicMainObj *)(D_000630D0), val);
+    s32 ret;
+    if (r != 0) {
+        func_0002DC98((s32) &D_000630E4);
+        switch (r) {
+            case 4:
+                ret = 0x9624;
+                break;
+            case 0xF1:
+                ret = 0x9619;
+                break;
+            default:
+                ret = 0x8300;
+                break;
+        }
+        return ret;
+    }
+    func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C78, 0);
+    switch ((u32) D_00061C64) {
+        case 0:
+            ret = 0;
+            break;
+        case 4:
+            ret = 0x9624;
+            break;
+        case 0x11:
+            ret = 0x9617;
+            break;
+        case 0x21:
+            ret = 0x960E;
+            break;
+        case 0x51:
+        case 0x61:
+            ret = 0x9620;
+            break;
+        case 0xF1:
+        default:
+            ret = 0x8300;
+            break;
+    }
+    func_0002DC98((s32) &D_000630E4);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042D34);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_000534E0(s32);
+
+extern "C" s32 func_00042E88(s32 *out) {
+    if (out == NULL) {
+        return 0x9619;
+    }
+    if (D_000630D0 == 0) {
+        return 0x961D;
+    }
+    func_0002DC5C((volatile s32 *) &D_000630E4);
+    if (func_000534E0((s32) D_000630D0) != 0) {
+        func_0002DC98((s32) &D_000630E4);
+        return 0x8300;
+    }
+    func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C7C, 0);
+    s32 v = D_00061C60;
+    u32 st = (u32) D_00061C64;
+    *out = v;
+    s32 ret;
+    switch (st) {
+        case 0:
+            ret = 0;
+            break;
+        case 4:
+            ret = 0x9624;
+            break;
+        case 0x21:
+            ret = 0x9614;
+            break;
+        case 0x11:
+        case 0x51:
+        case 0x61:
+        case 0xF1:
+        default:
+            ret = 0x8300;
+            break;
+    }
+    func_0002DC98((s32) &D_000630E4);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042E88);
+#endif
+
+s32 func_00042F80(void) {
+    return (D_000630D0 == 0) ? 0x961D : 0x961F;
+}
+
+s32 func_00042F9C(void) {
+    return (-(D_000630D0 != 0) & 0xFFFF69E3) + 0x961D;
+}
+
+s32 func_00042FC4(s32 arg0, s32 *arg1) {
+    *arg1 = 0;
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F8E8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F928);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F930);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F970);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F978);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F9B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F9C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F9DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F9F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FA18);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FA38);
+
+void func_00042FD0(s32 init, s32 prio) {
+    static const char kLock[24] = "MP3AudioApiEventLock";
+    static const char kCondVar[32] = "MP3AudioApiEventCondVar";
+    if ((prio == 0xFFFF) & (init == 1)) {
+        new ((void *) &D_000630E4) Class_0005E098(kLock);
+        new ((void *) &D_000630EC) Class_0005E088((void *) kCondVar);
+        D_000630F4 = D_000630E0;
+    }
+    if ((prio == 0xFFFF) & (init == 0)) {
+        ((Class_0005E088 *) &D_000630EC)->Class_0005E088::~Class_0005E088();
+        ((Class_0005E098 *) &D_000630E4)->Class_0005E098::~Class_0005E098();
+    }
+}
+
+void func_00043084(void) {
+    func_00042FD0(1, 0xFFFF);
+}
+
+void func_000430A4(void) {
+    func_00042FD0(0, 0xFFFF);
+}
+
+Class_0005FAC0::Class_0005FAC0() {
+}
+
+Class_0005FAC0::~Class_0005FAC0() {
+}
+
+s32 *func_0004312C(void) {
+    return &D_000630FC;
+}
+
+#if FW_VERSION == 100
+extern "C" s32 func_00052EF8(void *);
+
+struct BaseA43138 {
+    virtual ~BaseA43138();
+};
+
+struct BaseI43138 {
+    virtual ~BaseI43138();
+    virtual void v8(void *);
+    virtual s32 vC();
+};
+
+struct Base4_43138 {
+    virtual ~Base4_43138();
+};
+
+struct ObjA43138 : public BaseA43138, public BaseI43138 {
+    u8 pad8[0x5C];
+    ObjA43138(s32);
+};
+
+struct ObjB43138 : public BaseA43138, public Base4_43138, public BaseI43138 {
+    u8 padC[0x4128];
+    ObjB43138(s32);
+};
+
+struct ObjC43138 : public BaseI43138 {
+    u8 pad4[0x30];
+    ObjC43138(s32, s32, ObjA43138 *, Base4_43138 *);
+};
+
+struct ObjD43138 : public BaseI43138, public Base4_43138 {
+    u8 pad8[0x12A8];
+    ObjD43138(s32, s32, ObjB43138 *, s32);
+};
+
+struct ObjE43138 : public BaseA43138 {
+    u8 pad4[0x154];
+    ObjE43138(s32, ObjA43138 *, ObjC43138 *, ObjB43138 *, ObjD43138 *);
+};
+
+extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
+    ObjA43138 *a = new ObjA43138(0x1E);
+    ObjB43138 *b = new ObjB43138(0x28);
+    ObjC43138 *c = new ObjC43138(0x5A1, 6, a, b);
+    ObjD43138 *d = new ObjD43138(0x1200, 6, b, arg1);
+
+    if (a != NULL) {
+        func_0005090C(a, (s32)c);
+    }
+    if (b != NULL) {
+        func_000501CC((MusicMainObj *) b, (s32)c);
+        func_000501D4((MusicMainObj *) b, (s32)(Base4_43138 *)d);
+    }
+
+    ObjE43138 *e = new ObjE43138(0x14, a, c, b, d);
+
+    if (e == NULL || a == NULL || b == NULL || d == NULL || c == NULL) {
+        delete e;
+        delete a;
+        delete b;
+        delete d;
+        delete e;
+        return 0;
+    }
+
+    if (!func_00052EF8(e)) {
+        goto err;
+    }
+    if (a->vC() && b->vC() && d->vC() && c->vC()) {
+        a->v8(e);
+        b->v8(e);
+        d->v8(e);
+        return (s32)e;
+    }
+
+err:
+    delete e;
+    delete a;
+    delete b;
+    delete d;
+    delete c;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043138);
+#endif
+
+extern "C" s32 func_00043470(void *arg0, void **arg1) {
+    s32 var_v0;
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+    void **temp_v0_4;
+
+    var_v0 = 0xF1;
+    if (arg1 != NULL) {
+        temp_v0 = func_00052F7C((MusicMainObj *) arg1);
+        if (temp_v0 != NULL) {
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0))->fn04)(temp_v0);
+        }
+        temp_v0_2 = func_00052F84((MusicMainObj *) arg1);
+        if (temp_v0_2 != NULL) {
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_2))->fn04)(temp_v0_2);
+        }
+        temp_v0_3 = func_00052F8C((MusicMainObj *) arg1);
+        if (temp_v0_3 != NULL) {
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_3))->fn04)(temp_v0_3);
+        }
+        temp_v0_4 = func_00052F94((MusicMainObj *) arg1);
+        if (temp_v0_4 != NULL) {
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_4))->fn04)(temp_v0_4);
+        }
+        ((M2C_UNK (*)(void **))((MusicPluginVt *)(*arg1))->fn04)(arg1);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+
+extern "C" s32 func_0004352C(s32 arg0, s32 arg1) {
+    if (arg1 == 0xFFFF && arg0 == 1) {
+        new (&D_000630FC) Class_0005FAC0();
+    }
+    if (arg1 == 0xFFFF && arg0 == 0) {
+        ((Class_0005FAC0 *)&D_000630FC)->Class_0005FAC0::~Class_0005FAC0();
+    }
+}
+
+void func_000435A8(void) {
+    func_0004352C(1, 0xFFFF);
+}
+
+void func_000435C8(void) {
+    func_0004352C(0, 0xFFFF);
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FA90);
+
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FAC0);
+
+
+#if FW_VERSION == 100
+Class_0005FB00::Class_0005FB00()
+    : speed(0), startMs(-1), endMs(-1), curSpeed(-1), curTime(-1.0f), unk54(0), unk58(0), unk5C(0), unk60(1) {}
+
+Class_0005FB00::Class_0005FB00(s32 arg)
+    : Class_00060C48(arg), speed(0), startMs(-1), endMs(-1), curSpeed(-1), curTime(-1.0f), unk54(0), unk58(0), unk5C(0), unk60(1) {}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_000435E8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043654);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_000436C0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_0004372C);
+#endif
+#endif
+
 #if FW_VERSION < 150
 Class_0005FB00::~Class_0005FB00() {
     if (unk58 != 0) {

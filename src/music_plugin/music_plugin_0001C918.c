@@ -75,7 +75,7 @@ extern "C" s32 func_0001D56C(void *, void *, s32);
 extern "C" Node1C9EC *func_00013858(s32);
 extern "C" s32 func_0001BE08(void *, void *, s32, s32, s32, s32);
 extern "C" s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
-extern "C" s32 func_0001CD80(s32, s32);
+extern "C" s32 func_0001CD80(s32 *, s32 **);
 
 s32 Obj1C9EC::SetMode(s32 mode) {
     Obj1C9EC *self = this;
@@ -118,7 +118,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
         break;
     case 3:
         do {
-            ret = func_0001CD80((s32) self, (s32) &node);
+            ret = func_0001CD80((s32 *) self, (s32 **) &node);
             if (((func_0001C7B4((s32) self) ^ 1) & 1) && ret != 0) {
                 goto do_stop;
             }
@@ -164,7 +164,7 @@ s32 Obj1CCB0::Method_1CBE0(void *node) {
         ret = 2;
         f1 = false;
     }
-    if (func_0001CD80((s32) this, (s32) &n2) == 1) {
+    if (func_0001CD80((s32 *) this, (s32 **) &n2) == 1) {
         ret = 1;
         f2 = false;
     }
@@ -187,7 +187,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CBE0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" Node1CCB0 *func_0001CE3C(void *, void *);
+extern "C" s32 func_0001CE3C(s32 *, s32 *);
 extern "C" s32 func_0001D5F8(void *, void *);
 
 s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
@@ -201,7 +201,7 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
         if ((cur->f58 ^ 0x80) == 0) ret = 1;
         else ret = flag;
         flag = ret;
-        cur = (Node1CCB0 *) func_0001CE3C(self, cur);
+        cur = (Node1CCB0 *) func_0001CE3C((s32 *)self, (s32 *)cur);
         if (cur == *pnode) { cur = NULL; break; }
         if (func_0001D5F8(self, cur) >= 0) break;
     }
@@ -212,4 +212,75 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CCB0);
 #endif
+#endif
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+#if FW_VERSION == 100
+extern "C" s32 func_0001CEF0(s32 *, s32 *);
+extern "C" s32 func_0001CD80(s32 *arg0, s32 **arg1) {
+    s32 r = 0;
+    s32 b;
+    s32 *p;
+    func_00017D88(arg0[1], (s32)*arg1);
+    p = *arg1;
+    do {
+        p = (s32 *)func_0001CEF0(arg0, p);
+        if ((p[0x58 / 4] ^ 0x80) == 0) b = 1; else b = r;
+        r = b;
+        if (p == *arg1) {
+            p = 0;
+            break;
+        }
+    } while (func_0001D5F8(arg0, p) < 0);
+    func_00017DA4(arg0[1], (s32)*arg1);
+    *arg1 = p;
+    return b;
+}
+#endif
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+#if FW_VERSION == 100
+extern "C" s32 func_0001CFA0(s32 *, s32 *);
+extern "C" s32 func_00016660(s32, s32);
+extern "C" s32 func_0001D07C(s32 *, s32);
+#define F1D038 ((s32 (*)(s32 *, s32 *, s32))func_0001D038)
+extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
+    s32 x;
+    s32 y;
+    s32 z;
+    if ((arg1[0x58 / 4] ^ 0x80) == 0) {
+        arg1 = (s32 *)func_0001D07C(arg0, (s32)arg1);
+    } else {
+        x = ((s32 (*)(s32 *))func_0001CFA0)(arg0);
+        y = func_0001689C(arg0[1], (s32)arg1);
+        z = func_00016660(arg0[1], y);
+        if (x >= 0 && ++x < z) {
+            arg1 = (s32 *)func_0001D07C(arg0, F1D038(arg0, arg1, x));
+        } else {
+            arg1 = (s32 *)y;
+        }
+    }
+    return (s32)arg1;
+}
+
+extern "C" s32 func_0001CEF0(s32 *arg0, s32 *arg1) {
+    s32 n = func_00016660(arg0[1], (s32)arg1);
+    s32 i;
+    if (n > 0) {
+        arg1 = (s32 *)func_00016728(arg0[1], (s32)arg1, n - 1);
+    } else if ((arg1[0x58 / 4] ^ 0x80) != 0) {
+        do {
+            i = func_0001CFA0(arg0, arg1);
+            if (--i >= 0) {
+                arg1 = (s32 *)F1D038(arg0, arg1, i);
+                break;
+            }
+            arg1 = (s32 *)func_0001689C(arg0[1], (s32)arg1);
+        } while ((arg1[0x58 / 4] ^ 0x80) != 0);
+    }
+    return (s32)arg1;
+}
+
 #endif

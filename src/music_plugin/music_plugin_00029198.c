@@ -4,6 +4,12 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029054);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000290B8);
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029198);
 #endif

@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 #if FW_VERSION == 100
 extern "C" {
 void *func_000130D8(void *, const void *);
-void func_00016FB8(s32, s32);
+s32 func_00016FB8(void *, s32);
 void func_00017B44(s32, s32, s32);
 void func_000185DC(s32, s32);
 }
@@ -108,7 +108,7 @@ extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
     }
 
     if (obj->f4 > obj->f18) {
-        func_00016FB8((s32)obj, 0);
+        func_00016FB8(obj, 0);
     }
     if (arg2 == (s32)0x80040A06) {
         arg2 = func_00017104((s32)obj, (struct Obj17104 *)arg1);
@@ -125,5 +125,127 @@ extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
 
 s32 func_00016CEC(s32 arg0, s32 arg1) {
     return func_000168F8((struct Self168F8 *)arg0, (struct Obj168F8 *)arg1, 0x80040A06);
+}
+#endif
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+#if FW_VERSION == 100
+extern "C" s32 func_00016D0C(s32 *arg0) {
+    s32 r = 0;
+    while (arg0[1] != 0) {
+        func_00016FB8(arg0, 0);
+    }
+    return r;
+}
+#endif
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+#if FW_VERSION == 100
+extern "C" s32 func_00016D58(s32 arg0, s32 *arg1) {
+    s32 r = 0;
+    if (arg1 == 0) {
+        return 0x80070057;
+    }
+    s32 t = arg1[1];
+    if (t == 1) {
+        r = func_00016E18(arg0, arg1, 1);
+    } else if (t >= 2) {
+        if (t == 2) {
+            r = func_00016DC8(arg0, arg1);
+        }
+    }
+    return r;
+}
+#endif
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+#if FW_VERSION == 100
+s32 func_00016DC8(s32 arg0, s32 arg1) {
+    void *sp0;
+    func_000171A8(arg0, arg1, 1);
+    func_0001744C(&sp0, arg0, arg1);
+    return func_000174E0(arg0, &sp0);
+}
+
+struct List16FB8;
+extern "C" s32 func_00016E18(s32, s32, s32);
+
+struct Node16FB8 {
+    Node16FB8 *prev;
+    Node16FB8 *next;
+    s32 val;
+};
+struct Iter16FB8 {
+    Node16FB8 *p;
+    Iter16FB8() : p(0) {}
+    Iter16FB8(Node16FB8 *x) : p(x) {}
+    ~Iter16FB8() {}
+    bool operator!=(const Iter16FB8 &o) const { return p != o.p; }
+    s32 &operator*() { return p->val; }
+    Iter16FB8 &operator++() { p = p->next; return *this; }
+};
+struct List16FB8 {
+    Node16FB8 *head;
+    Iter16FB8 begin() { return Iter16FB8(head->next); }
+    Iter16FB8 end() { return Iter16FB8(head); }
+    s32 Method_16E18(s32 obj_raw, s32 depth);
+    s32 Method_16FB8(u8 arg1);
+};
+
+s32 List16FB8::Method_16E18(s32 obj_raw, s32 depth) {
+    void **obj = (void **) obj_raw;
+    void *sp0;
+    s32 ret = 0;
+    s32 n1 = ((s32 (*)(void **))((MusicPluginVt *)(*obj))->fn28)(obj);
+    for (s32 i = 0; i < n1; i++) {
+        s32 child = ((s32 (*)(void **, s32))((MusicPluginVt *)(*obj))->fn24)(obj, i);
+        if (func_000172D0((u8 *) this, child) != 0) {
+            func_000171A8((s32) this, child, 1);
+            func_0001744C((s32) &sp0, (s32) this, child);
+            ret = func_000174E0((s32) this, (s32) &sp0);
+        }
+    }
+    s32 n2 = ((s32 (*)(void **))((MusicPluginVt *)(*obj))->fn20)(obj);
+    for (s32 i = 0; i < n2; i++) {
+        void **child = ((void **(*)(void **, s32))((MusicPluginVt *)(*obj))->fn1C)(obj, i);
+        if (func_000172D0((u8 *) this, (s32) child) != 0) {
+            Method_16E18((s32) child, depth + 1);
+        }
+    }
+    if ((depth > 0) & (obj != 0)) {
+        func_000171A8((s32) this, (s32) obj, 1);
+        func_0001744C((s32) &sp0, (s32) this, (s32) obj);
+        ret = func_000174E0((s32) this, (s32) &sp0);
+    }
+    return ret;
+}
+
+s32 List16FB8::Method_16FB8(u8 arg1) {
+    s32 ret = 0;
+    Iter16FB8 it = this->begin();
+    while (it != this->end()) {
+        ret = func_000171A8((s32) this, *it, arg1);
+        if (ret == 0) {
+            break;
+        }
+        ++it;
+    }
+    Iter16FB8 copy(it);
+    func_000174E0((s32) this, (s32) &copy);
+    return ret;
+}
+
+extern "C" s32 func_00017058(s32 arg0, void **arg1) {
+    s32 r = 0;
+    s32 n = ((s32 (*)(void **))((MusicPluginVt *)(*arg1))->fn34)(arg1);
+    s32 i = 0;
+    for (; i < n; i++) {
+        r = func_000172D0(arg0, ((s32 (*)(void **, s32))((MusicPluginVt *)(*arg1))->fn30)(arg1, i));
+        if (r == 1) break;
+    }
+    return r;
 }
 #endif

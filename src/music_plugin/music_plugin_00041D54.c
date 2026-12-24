@@ -684,3 +684,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_00060588);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00053A38);
 #endif
+
+#if FW_VERSION == 100
+Class_0005FA90::~Class_0005FA90() {
+    func_0002DC5C((volatile s32 *) &sema);
+    m18 = 1;
+    func_0002DA7C(&evf, -1);
+    func_0002DC98((s32) &sema);
+    func_0002DDA8((s32) thid, &evf2, &sema2, &m34);
+}
+#endif
