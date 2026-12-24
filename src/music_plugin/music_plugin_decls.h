@@ -5314,8 +5314,13 @@ void func_000058D8(s32 *arg0);
 s32 func_000061C4(s32, s32, s32);
 s32 func_00007038(s32);
 s32 func_00007080(s32, s32, s32);
+#ifdef __cplusplus
+void func_00007254(paf::PhWidget *arg0);
+void func_000076D0(paf::PhWidget *arg0);
+#else
 void func_00007254(void *arg0);
 void func_000076D0(void *arg0);
+#endif
 #if FW_VERSION == 100
 s32 func_00007BC8(s32 *arg0);
 #endif
@@ -6553,7 +6558,13 @@ extern s32 D_00061E20;
 extern s32 D_00061E24;
 extern M2C_UNK D_000020B8;
 extern M2C_UNK D_000020D0;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00061E40;
+extern vsh::MessageDialog *D_00061E38;
+#else
 extern s32 D_00061E40;
+extern s32 D_00061E38;
+#endif
 extern M2C_UNK D_0005C474;
 extern M2C_UNK D_0005AE24;
 extern s32 D_00061E18;
