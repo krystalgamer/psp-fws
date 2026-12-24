@@ -8529,7 +8529,11 @@ s32 func_0008A314(struct Unk_func_0008A314_0 *arg0);
 D_000E202C_s *func_0008A364(void);
 #endif
 #if FW_VERSION == 100
-float func_0008A6D0(void *arg0, void *arg1);
+#ifdef __cplusplus
+float func_0008A6D0(vec4 *arg0, vec4 *arg1);
+#else
+float func_0008A6D0(struct PafVec4F *arg0, struct PafVec4F *arg1);
+#endif
 #endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -8855,7 +8859,11 @@ void func_000A47CC(void *arg0);
 void func_000A4940(void *arg0);
 void func_000A4A14(void *arg0);
 #if FW_VERSION == 100
-void *func_000A4D30(void *arg0, float fparg0);
+#ifdef __cplusplus
+vec4 *func_000A4D30(vec4 *arg0, float fparg0);
+#else
+struct PafVec4F *func_000A4D30(struct PafVec4F *arg0, float fparg0);
+#endif
 #endif
 void func_000A60AC(void);
 #ifdef __cplusplus

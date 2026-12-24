@@ -4,8 +4,8 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
-s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1) {
-    *arg1 = func_0016B084(((struct PafPsmf *) arg0)->ep + 0xC);
+s32 func_00169860(struct PafPsmf *arg0, s32 *arg1) {
+    *arg1 = func_0016B084(arg0->ep + 0xC);
     return 0;
 }
 #endif
@@ -27,8 +27,8 @@ INCLUDE_ASM("nonmatchings/paf_169860", func_00160450);
 #endif
 
 #if FW_VERSION == 282
-s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1) {
-    *arg1 = func_0016B084(arg0->unk28 + 0xC);
+s32 func_00169860(struct PafPsmf *arg0, s32 *arg1) {
+    *arg1 = func_0016B084(arg0->ep + 0xC);
     return 0;
 }
 #endif

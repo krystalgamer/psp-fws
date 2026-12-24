@@ -35,8 +35,8 @@ extern "C" vec4 func_00118F30(float lo, vec4 const &v, float hi) {
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_00118F30);
 #endif
 
-float func_00118FD8(void *arg0, void *arg1) {
-    return (((vec4 *) arg0)->x * ((vec4 *) arg1)->x) + (((vec4 *) arg0)->y * ((vec4 *) arg1)->y) + (((vec4 *) arg0)->z * ((vec4 *) arg1)->z) + (((vec4 *) arg0)->w * ((vec4 *) arg1)->w);
+float func_00118FD8(vec4 *arg0, vec4 *arg1) {
+    return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z) + (arg0->w * arg1->w);
 }
 
 extern "C" float func_00119018(float *v);
@@ -181,22 +181,20 @@ Mat4Ops *Mat4Ops::MulAssign(const Mat4Ops *x) {
 }
 
 Mat4Ops *Mat4Ops::ScaleAssign(float f) {
-    float *p = &this->r0.x;
-    func_000BF7E4(p, f);
-    func_000BF7E4(p + 4, f);
-    func_000BF7E4(p + 8, f);
-    func_000BF7E4(p + 12, f);
+    func_000BF7E4(&this->r0, f);
+    func_000BF7E4(&this->r1, f);
+    func_000BF7E4(&this->r2, f);
+    func_000BF7E4(&this->r3, f);
     return this;
 }
 
 Mat4Ops *Mat4Ops::DivAssign(float f) {
-    float *p = &this->r0.x;
     if (f == 0.0f) return this;
     f = 1.0f / f;
-    func_000BF7E4(p, f);
-    func_000BF7E4(p + 4, f);
-    func_000BF7E4(p + 8, f);
-    func_000BF7E4(p + 12, f);
+    func_000BF7E4(&this->r0, f);
+    func_000BF7E4(&this->r1, f);
+    func_000BF7E4(&this->r2, f);
+    func_000BF7E4(&this->r3, f);
     return this;
 }
 
@@ -318,7 +316,7 @@ INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A00C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" float __attribute__((pure)) func_00118D54(void *, void *);
+extern "C" float __attribute__((pure)) func_00118D54(vec4 *, vec4 *);
 
 struct Mat4InvA2F0 {
     vec4 r0, r1, r2, r3;

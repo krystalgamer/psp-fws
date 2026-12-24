@@ -154,25 +154,23 @@ Mat4Ops * Mat4Ops::Mul(const Mat4Ops *x) {
     return this;
 }
 
-struct Mat_8B47C { void * Method(float f); };
+struct Mat_8B47C { vec4 r0, r1, r2, r3; void * Method(float f); };
 void * Mat_8B47C::Method(float f) {
-    float *p = (float *) this;
-    func_000A4D30(p, f);
-    func_000A4D30(p + 4, f);
-    func_000A4D30(p + 8, f);
-    func_000A4D30(p + 12, f);
+    func_000A4D30(&this->r0, f);
+    func_000A4D30(&this->r1, f);
+    func_000A4D30(&this->r2, f);
+    func_000A4D30(&this->r3, f);
     return this;
 }
 
-struct Mat_8B4D4 { void * Method(float f); };
+struct Mat_8B4D4 { vec4 r0, r1, r2, r3; void * Method(float f); };
 void * Mat_8B4D4::Method(float f) {
-    float *p = (float *) this;
     if (f == 0.0f) return this;
     f = 1.0f / f;
-    func_000A4D30(p, f);
-    func_000A4D30(p + 4, f);
-    func_000A4D30(p + 8, f);
-    func_000A4D30(p + 12, f);
+    func_000A4D30(&this->r0, f);
+    func_000A4D30(&this->r1, f);
+    func_000A4D30(&this->r2, f);
+    func_000A4D30(&this->r3, f);
     return this;
 }
 
@@ -286,7 +284,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B988);
 #endif
 
 #if FW_VERSION == 100
-extern "C" float __attribute__((pure)) func_0008A6D0(void *, void *);
+extern "C" float __attribute__((pure)) func_0008A6D0(vec4 *, vec4 *);
 
 struct Mat4Inv8BC6C {
     vec4 r0, r1, r2, r3;
