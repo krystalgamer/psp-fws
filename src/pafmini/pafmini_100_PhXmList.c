@@ -1976,7 +1976,7 @@ void paf::PhXmList::AnimIconStop(int i) {
     }
     it = items->next;
     PafListAdvance(it, ItemIndex(i));
-    func_00082E04(it->value);
+    it->value->Method_99794();
 }
 
 #if FW_VERSION == 100
