@@ -1198,41 +1198,55 @@ struct G616C4 {
     u8 f100;
     s8 f101;
 };
-extern "C" s8 D_000616C4[];
+extern "C" G616C4 D_000616C4;
 extern "C" double D_0005D9B0;
 
 extern "C" void func_00027554(u8 a0, const char *a1, s32 a2) {
     if (a0 != 1) {
-        ((G616C4 *)D_000616C4)->f101 = -1;
-        ((G616C4 *)D_000616C4)->buf[0] = 0;
-        ((G616C4 *)D_000616C4)->f100 = 0;
+        D_000616C4.f101 = -1;
+        D_000616C4.buf[0] = 0;
+        D_000616C4.f100 = 0;
         return;
     }
-    if (((G616C4 *)D_000616C4)->f100 == 1 && ((G616C4 *)D_000616C4)->f101 == -1) {
-        if (sce_paf_private_strcmp(((G616C4 *)D_000616C4)->buf, a1) == 0) {
+    if (D_000616C4.f100 == 1 && D_000616C4.f101 == -1) {
+        if (sce_paf_private_strcmp(D_000616C4.buf, a1) == 0) {
             return;
         }
     }
     s32 v = (s32)((double)a2 * D_0005D9B0);
     if (v < 31) {
-        ((G616C4 *)D_000616C4)->f101 = v;
+        D_000616C4.f101 = v;
     } else {
-        ((G616C4 *)D_000616C4)->f101 = 30;
+        D_000616C4.f101 = 30;
     }
-    ((G616C4 *)D_000616C4)->f100 = 1;
-    sce_paf_private_strncpy(((G616C4 *)D_000616C4)->buf, a1, 0x100);
-    ((G616C4 *)D_000616C4)->buf[0xFF] = 0;
+    D_000616C4.f100 = 1;
+    sce_paf_private_strncpy(D_000616C4.buf, a1, 0x100);
+    D_000616C4.buf[0xFF] = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027554);
 #endif
 
+#if FW_VERSION != 100
 extern "C" s8 D_000616C4[];
+#endif
 extern "C" s32 D_000617D4;
 
 extern "C" s32 func_00027650(u8 *arg0, u8 *arg1) {
     s32 ret = 0;
     *arg1 = 1;
+#if FW_VERSION == 100
+    if (D_000616C4.f101 != -1) {
+        D_000616C4.f101--;
+        if (D_000616C4.f101 <= 0) {
+            arg0[0x36D]--;
+            ret = func_000268E4(0xC023, D_000617D4, 1, 0);
+            D_000616C4.f100 = 1;
+            D_000616C4.f101 = -1;
+            *arg1 = 0;
+        }
+    }
+#else
     if (D_000616C4[0x101] != -1) {
         D_000616C4[0x101]--;
         if (D_000616C4[0x101] <= 0) {
@@ -1243,6 +1257,7 @@ extern "C" s32 func_00027650(u8 *arg0, u8 *arg1) {
             *arg1 = 0;
         }
     }
+#endif
     return ret;
 }
 
