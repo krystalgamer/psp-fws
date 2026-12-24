@@ -4,6 +4,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#include "nand_poll.h"
+/* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */
+typedef struct {
+    u32 r_offset;
+    u8 r_type;
+    u8 r_ofsBase; /* segment that holds the relocated word */
+    u16 r_addrBase; /* segment whose address is added */
+} SceElf32PspRel;
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
 typedef struct RebootFatNode {
@@ -273,7 +281,7 @@ struct LFlashDev {
 typedef struct {
     u32 pageSize; /* 0x0 */
     u32 pagesPerBlock; /* 0x4 */
-    u32 totalBlocks; /* 0x8 */
+    s32 totalBlocks; /* 0x8 */
     u8 makerId; /* 0xC */
     u8 deviceId; /* 0xD */
     u8 padE[2];
@@ -552,7 +560,7 @@ extern LFlashFreeBlock *D_000165E8;
 extern s32 D_000165EC;
 extern u32 D_000165F0;
 extern s32 D_000165F8[10]; /* SceIoIob head: lflash file */
-extern u32 D_000166B0[7];
+extern SceNandXfer D_000166B0;
 extern u8 D_000166CC[0x200];
 extern SceNandSpareExtra D_000168CC;
 extern u8 D_000168D8[0x200];
