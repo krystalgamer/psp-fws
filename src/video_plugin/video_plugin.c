@@ -5296,7 +5296,7 @@ void func_0000B240(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B26C);
 
 void func_0000B514(VideoStateObj *obj, s32 arg1) {
-    if (func_0000B58C((s32)obj, arg1) != 0) {
+    if (func_0000B58C(obj, arg1) != 0) {
         obj->unkFC = arg1;
     }
 }
