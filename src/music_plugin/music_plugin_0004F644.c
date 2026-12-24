@@ -11,11 +11,11 @@
 
 #if FW_VERSION < 201
 void func_0004F644(s32 arg0) {
-    func_0004EF64(arg0 - 4);
+    func_0004EF64((MusicRingCtx *)(arg0 - 4));
 }
 
 void func_0004F660(s32 arg0) {
-    func_0004EF74(arg0 - 4);
+    func_0004EF74((MusicRingCtx *)(arg0 - 4));
 }
 
 void func_0004F67C(s32 arg0, s32 arg1) {

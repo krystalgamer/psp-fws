@@ -437,7 +437,7 @@ s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001D31C(void *arg0) {
+extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
     s32 s = D_00061FE8;
     if (s == 3) {
         func_0001C4B4(arg0);
@@ -460,12 +460,8 @@ struct Ent1D378 {
     s32 f08;
 };
 
-struct Obj1C1A0 {};
+struct Obj1C1A0 : MusicPlayerObj {};
 struct Obj1D378 : Obj1C1A0 {
-    s32 f00;
-    s32 db;
-    s32 dir;
-    Ent1D378 *arr;
     s32 Method_1D378();
 };
 
@@ -489,7 +485,7 @@ s32 Obj1D378::Method_1D378() {
         return 0;
     }
     s32 next = D_00062000 + 1;
-    s32 cnt = func_000165FC(this->db, this->dir);
+    s32 cnt = func_000165FC(this->unk04, this->unk08);
     if (next < cnt) goto check_next;
 do_body:
     if (func_0001C970((s32)this) != 0) {
@@ -543,8 +539,8 @@ do_body:
     }
     return 0;
 check_next:
-    s32 id = this->arr[next].f08;
-    if (func_00016774(this->db, this->dir, id) == 0) goto do_body;
+    s32 id = ((Ent1D378 *)this->unk0C)[next].f08;
+    if (func_00016774(this->unk04, this->unk08, id) == 0) goto do_body;
     func_0001D0D4((s32 *)this, next, 0);
     func_0001C410(this);
     return 0;
@@ -714,7 +710,7 @@ extern s32 D_00061FE0, D_00061FEC, D_00061FF0, D_00061FF4, D_00062050;
 extern Global62028 D_00062028;
 void func_0001BFE4(void *, s32);
 s32 func_0001C9EC(void *, s32);
-s32 func_0001D31C(void *);
+s32 func_0001D31C(MusicPlayerObj *);
 s32 func_00014020(void *);
 void func_00017D0C(s32, s32);
 void *sce_paf_private_memcpy(void *, const void *, u32);
@@ -804,7 +800,7 @@ extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
 
     if (D_00061FDB == 1) {
         D_00061FDB = 0;
-        func_0001D31C(arg0);
+        func_0001D31C((MusicPlayerObj *)arg0);
     }
 
     if (D_00061FD9 == 1) {

@@ -68,25 +68,25 @@ VWStr178 *VWStr178::CopyFrom(const VWStr178 *o) {
 }
 
 void func_00013174(MusicMainList *arg0) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
-    void *temp_s0;
-    void *var_v0;
+    MusicMainListNode *temp_v0;
+    MusicMainListNode *var_v1;
+    MusicMainListNode *temp_s0;
+    MusicMainListNode *var_v0;
 
-    var_v1 = (M2C_UNK *)arg0->head;
-    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
+    var_v1 = (MusicMainListNode *)arg0->head;
+    var_v0 = (MusicMainListNode *)var_v1->next;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
+            temp_s0 = (MusicMainListNode *)var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = (M2C_UNK *)arg0->head;
+            var_v1 = (MusicMainListNode *)arg0->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    var_v1->next = (M2C_UNK *)var_v1;
     arg0->count = 0;
-    temp_v0 = (M2C_UNK *)arg0->head;
-    ((MusicMainListNode *)temp_v0)->prev = (M2C_UNK *)temp_v0;
+    temp_v0 = (MusicMainListNode *)arg0->head;
+    temp_v0->prev = (M2C_UNK *)temp_v0;
 }
 
 extern "C" void func_000131D0(LH12FA0 *arg0) {
