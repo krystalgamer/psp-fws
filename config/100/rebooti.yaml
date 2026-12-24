@@ -57,6 +57,7 @@ segments:
       - [0x1BE0, c, rebooti_001B60]
       - [0x1CAC, c, rebooti_001C2C]
       - [0x1D8C, c, rebooti_001D0C]
+      - [0x2320, c, rebooti_prnt]
       - [0x2B60, c, rebooti_002AE0]
       - [0x3600, c, rebooti_003580]
       - [0x3B48, c, rebooti_003AC8]
@@ -75,7 +76,7 @@ segments:
       - { start: 0x128E0, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x12914, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - [0x1293C, .rodata, rebooti]
-      - [0x12D60, .rodata, rebooti_001D0C]
+      - [0x12D60, .rodata, rebooti_prnt]
       - [0x12F74, .rodata, rebooti_002AE0]
       - [0x12FD8, .rodata, rebooti_003AC8]
       - [0x1363C, .rodata, rebooti_00550C]

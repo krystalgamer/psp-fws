@@ -776,7 +776,7 @@ void *memcpy(void *dst, const void *src, s32 n);
 void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *p, s32 c, s32 n);
 s32 module_bootstart(void);
-s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
+s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, __builtin_va_list ap);
 void bzero(void *s, u32 n);
 void sceKernelAssert(s32 test, u32 lvl);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
@@ -823,6 +823,6 @@ s32 sprintf(char *buf, const char *fmt, ...);
 void sprintf_putc(char **pp, s32 c);
 char *strchr(const char *s, s32 c);
 s32 strlen(const char *s);
-s32 vsprintf(char *buf, const char *fmt, void *ap);
+s32 vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
 
 #endif

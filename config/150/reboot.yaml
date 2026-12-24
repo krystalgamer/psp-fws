@@ -58,6 +58,7 @@ segments:
       - [0x2AA8, c, reboot_002A28]
       - [0x2ACC, c, reboot_002A4C]
       - [0x2D8C, c, reboot_002D0C]
+      - [0x32FC, c, reboot_prnt]
       - [0x3B3C, c, reboot_nand]
       - [0x45D8, c, reboot_003580]
       - [0x4BF0, c, reboot_nand_tail]
@@ -76,7 +77,7 @@ segments:
       - { start: 0x1464C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x146AC, .rodata, reboot]
       - [0x14AD0, .rodata, reboot_001CB4]
-      - [0x14B60, .rodata, reboot_002D0C]
+      - [0x14B60, .rodata, reboot_prnt]
       - [0x14DD8, .rodata, reboot_003580]
       - [0x14F9C, .rodata, reboot_nand_tail]
       - [0x15218, .rodata, reboot_008F5C]

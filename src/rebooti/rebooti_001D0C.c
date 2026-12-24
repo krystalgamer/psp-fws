@@ -207,34 +207,3 @@ char *func_00002258(const char *s, char c) {
     } while (s < p--);
     return NULL;
 }
-
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", prnt);
-
-void sprintf_putc(char **pp, s32 c) {
-    if (c < 256) {
-        *(*pp)++ = c;
-    } else {
-        **pp = 0;
-    }
-}
-
-s32 sprintf(char *buf, const char *fmt, ...) {
-    __builtin_va_list ap;
-    char *p = buf;
-
-    __builtin_va_start(ap, fmt);
-    return prnt(sprintf_putc, &p, fmt, ap);
-}
-
-s32 vsprintf(char *buf, const char *fmt, void *ap) {
-    char *p = buf;
-    return prnt(sprintf_putc, &p, fmt, ap);
-}
-
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_00002A58);
-
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_00002A9C);
-
-INCLUDE_RODATA("nonmatchings/rebooti_001D0C", D_00012D08);
-
-INCLUDE_RODATA("nonmatchings/rebooti_001D0C", D_00012D10);
