@@ -9422,8 +9422,8 @@ s32 VidQueOwner_14::Post_00035A34(s32 a1) {
 }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00035A70(void *arg0, s32 arg1) {
-    ((VideoWorker13C *)arg0)->unk13C = arg1;
+s32 func_00035A70(VideoWorker13C *arg0, s32 arg1) {
+    arg0->unk13C = arg1;
     return 0;
 }
 #endif
@@ -9431,9 +9431,9 @@ s32 func_00035A70(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00035A70);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00035A7C(void *arg0, s32 arg1) {
-    ((VideoPafBase *)arg0)->unkBase8 = arg1;
-    func_0002B9C0((s32) (arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
+s32 func_00035A7C(VideoPafBase *arg0, s32 arg1) {
+    arg0->unkBase8 = arg1;
+    func_0002B9C0((s32) ((u8 *)arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
 

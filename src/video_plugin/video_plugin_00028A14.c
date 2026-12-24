@@ -89,12 +89,12 @@ s32 VidQueOwner_14::Post_00028C9C() {
 s32 func_00028CD4(u8 *a) { u8 *p = a + 0x48; ((void (*)(u8 *))func_0002C600)(p); *(s32 *)(a + 0x54) = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
 
-s32 func_00028D1C(void *arg0) {
+s32 func_00028D1C(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
-    temp_s1 = arg0 + 0x48;
+    temp_s1 = (s32)((u8 *)arg0 + 0x48);
     func_0002C600((VideoStateObj *)(temp_s1));
-    ((VideoWorkerCtrl *)arg0)->unk50 = 0;
+    arg0->unk50 = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
