@@ -3476,7 +3476,11 @@ extern void *D_00045A80;
 extern void *D_00045A84;
 extern s32 D_00045A88;
 extern s32 D_00045A8C;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern PageCtl *D_00045A90;
+#else
 extern s32 D_00045A90;
+#endif
 extern s32 D_00045A94;
 extern s32 D_00045A98;
 extern s32 D_00045AA0;
@@ -3518,9 +3522,15 @@ extern s32 D_00045B90;
 extern s32 D_00045B94;
 extern s32 D_00045B98;
 extern s32 D_00046018;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern PageCtl *D_00046370;
+extern PageCtl *D_00046374;
+extern PageCtl *D_00046378;
+#else
 extern s32 D_00046370;
 extern s32 D_00046374;
 extern s32 D_00046378;
+#endif
 extern s32 D_0004637C;
 extern s32 D_00046380;
 extern s32 D_00046384;

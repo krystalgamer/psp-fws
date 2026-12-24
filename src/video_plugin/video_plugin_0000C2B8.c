@@ -2642,11 +2642,15 @@ s32 func_0000FE78(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_00045A90;
+    var_v0 = (s32) D_00045A90;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
         new ((void *) (temp_v0)) Class_00041F08((s32) (arg0));
+#if FW_VERSION == 100
+        D_00045A90 = (PageCtl *) temp_v0;
+#else
         D_00045A90 = temp_v0;
+#endif
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -2703,10 +2707,10 @@ extern "C" void func_00010074(s32 a0, s32 a1) {
     if (obj != 0) {
         if (func_00010F58((s32) obj, a1) != 0) {
             if ((obj[1] & 5) == 0) {
-                Mgr10074 *m = (Mgr10074 *) D_00045A90;
+                PageCtl *m = D_00045A90;
                 if (__builtin_expect(m != 0, 0)) {
                     if (func_000171C8((struct PageItem1729C *) m) == 0) {
-                        m->v14();
+                        m->v5();
                         if (m->view != 0 && m->page != 0) {
                             m->view->PageActivate(m->page);
                         }

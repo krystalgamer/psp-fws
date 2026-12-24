@@ -3320,11 +3320,11 @@ s32 func_00034170(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_00046370;
+    var_v0 = (s32) D_00046370;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x24)));
         func_00034218(temp_v0, arg0);
-        D_00046370 = temp_v0;
+        D_00046370 = (PageCtl *) temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -3417,9 +3417,9 @@ extern "C" void func_00034280(u8 *o) {
             ((paf::PhWidget *)w)->HideFade(0.0f, true, 0);
         }
     }
-    void *p74 = (void *)D_00045A74;
-    if (p74 != 0) {
-        func_0000B240((s32)p74);
+    s32 p74 = D_00045A74;
+    if (__builtin_expect(p74 != 0, 1)) {
+        func_0000B240(p74);
     }
     paf::View *v2 = (paf::View *)paf::View::Find(D_00044D54);
     if (v2 != 0) {
@@ -3473,9 +3473,9 @@ extern "C" s32 func_00034424(void) {
         }
     }
     func_00011CA8();
-    void *p = (void *)D_00045A74;
-    if (p != 0) {
-        func_0000B160((s32)p, -1);
+    s32 p = D_00045A74;
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000B160(p, -1);
     }
     return 1;
 }
@@ -3488,21 +3488,20 @@ extern "C" void func_000344FC(void);
 
 void func_000344FC(void) {
     if (D_00046370 != 0) {
-        func_00005884(D_00046370);
+        func_00005884((s32) D_00046370);
     }
     func_000002D0();
-    s32 q = *(s32 *)(D_00046370 + 0x20);
+    s32 q = D_00046370->w20;
     if (q != 0) {
         func_0000D8D4((VideoStateObj *)((void *)q));
     }
 }
 
 extern "C" void func_00034560(s32 a0) {
-    s32 *o = (s32 *)D_00046370;
+    PageCtl *o = D_00046370;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = (paf::PhWidget *) a0;
+        o->v2();
     }
 }
 
@@ -3514,11 +3513,11 @@ s32 func_00034610(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_00046374;
+    var_v0 = (s32) D_00046374;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x28)));
         func_000346C4(temp_v0, arg0);
-        D_00046374 = temp_v0;
+        D_00046374 = (PageCtl *) temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -3528,8 +3527,6 @@ Class_00044DF0::Class_00044DF0(s32 a1) : Class_00042AE0(a1, (s32)&D_00044D98, 0,
 }
 
 #if FW_VERSION == 100
-extern s32 D_00046374;
-
 static inline bool is_valid_44DF0(paf::Surface *p) {
     return p != NULL;
 }
@@ -3666,11 +3663,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000349AC);
 #endif
 
 extern "C" void func_00034B74(s32 a0) {
-    s32 *o = (s32 *)D_00046374;
+    PageCtl *o = D_00046374;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = (paf::PhWidget *) a0;
+        o->v2();
     }
 }
 
@@ -3678,11 +3674,11 @@ s32 func_00034BB8(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_00046378;
+    var_v0 = (s32) D_00046378;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
         func_00034C5C((s32 *) temp_v0, arg0);
-        D_00046378 = temp_v0;
+        D_00046378 = (PageCtl *) temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -3702,17 +3698,11 @@ void func_00034C9C(VideoStateObj *arg0) {
     }
 }
 
-struct Cls34CE0 {
-    virtual void v0(); virtual void v4(); virtual void v8();
-    u8 pad4[0x10];
-    s32 f14;
-};
-
 extern "C" void func_00034CE0(s32 a0) {
-    Cls34CE0 *o = (Cls34CE0 *) D_00046378;
+    PageCtl *o = D_00046378;
     if (__builtin_expect(o != 0, 0)) {
-        o->f14 = a0;
-        o->v8();
+        o->w14 = (paf::PhWidget *) a0;
+        o->v2();
     }
 }
 
