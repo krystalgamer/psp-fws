@@ -1285,15 +1285,13 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009A354);
 #endif
 
 #if FW_VERSION >= 150
-s32 paf::PhXmList::SetItemNum(int cxxp1) {
-    struct Unk_scePaf_4FC2470C_0 *arg0 = (struct Unk_scePaf_4FC2470C_0 *) this;
-    s32 arg1 = (s32) cxxp1;
+s32 paf::PhXmList::SetItemNum(int arg1) {
     s32 var_v0;
 
     var_v0 = -1;
     if (arg1 >= 0) {
-        arg0->unk330 = arg1;
-        ((paf::PhXmList *) ((s32) arg0))->paf::PhXmList::Redraw(0);
+        unk330 = arg1;
+        paf::PhXmList::Redraw(0);
         var_v0 = 0;
     }
     return var_v0;
