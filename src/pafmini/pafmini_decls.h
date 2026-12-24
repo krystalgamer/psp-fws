@@ -7837,7 +7837,7 @@ s32 func_00067564(s32 arg0, s32 arg1);
 s32 func_00067590(void);
 void func_00067728(M2C_UNK **arg0);
 void func_00067750(M2C_UNK **arg0);
-s32 func_0006793C(void *arg0);
+s32 func_0006793C(struct PafSurfInfo *arg0);
 #if FW_VERSION == 100
 s32 func_00067A64(struct PafScrollLayout *arg0, float fparg0);
 #endif
@@ -7935,10 +7935,10 @@ void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
-void *func_0006BC8C(struct PafIvec4 *arg0, void *arg1);
+void *func_0006BC8C(struct PafIvec4 *arg0, struct PafWidgetLayout *arg1);
 #endif
 #if FW_VERSION == 100
-void *func_0006BCDC(struct PafIvec4 *arg0, void *arg1);
+void *func_0006BCDC(struct PafIvec4 *arg0, struct PafWidgetLayout *arg1);
 #endif
 s32 func_0006BD2C(struct Unk_func_0006BD2C_0 *arg0);
 s32 func_0006BD64(struct Unk_func_0006BD64_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);

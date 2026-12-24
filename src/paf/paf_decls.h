@@ -9700,7 +9700,7 @@ void func_0007AB7C(struct Unk_func_0007AB7C_0 *arg0);
 void func_0007B0E4(void);
 void func_0007B184(void);
 void func_0007B43C(VecHeader *arg0);
-s32 func_0007B9F8(void *arg0);
+s32 func_0007B9F8(struct PafSurfInfo *arg0);
 void func_0007BABC(struct Unk_func_0007BABC_0 *arg0);
 s32 func_0007BE50(struct Unk_func_0007BE50_0 *arg0);
 s32 func_0007BF84(s32);
