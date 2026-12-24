@@ -201,7 +201,7 @@
   "memset": "void *memset(void *p, s32 c, s32 n);",
   "module_bootstart": "s32 module_bootstart(void);",
   "prnt": "s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);",
-  "sceBzero": "void sceBzero(void *s, u32 n) __asm__(\"bzero\");",
+  "bzero": "void bzero(void *s, u32 n);",
   "sceKernelLoadExecutableObject": "s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);",
   "sceKernelRegisterAssertHandler": "void sceKernelRegisterAssertHandler(void (*arg0)(s32));",
   "sceKernelRegisterKprintfHandler": "void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);",
