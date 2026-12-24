@@ -55,7 +55,6 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, common_gui]
-      - [0x4B8, c, common_gui_000438]
       - [0x5BC, c, common_gui_0004C8]
       - [0x64C, c, common_gui_0005CC]
       - [0x3200, c, common_gui_100_SetMusic]

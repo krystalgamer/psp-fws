@@ -54,7 +54,6 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, mgr]
-      - [0x252C, c, mgr_seed]
       - [0x29E4, c, mgr_seed_2964]
       - [0x2ACC, c, mgr_seed_2A4C]
       - [0x35F8, c, mgr_seed_3578]
