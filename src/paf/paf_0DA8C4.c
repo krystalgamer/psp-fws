@@ -566,7 +566,9 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
 struct y57048T { float a, b, c, d; };
 struct y57048U { void *p; float f; };
 extern "C" void func_001199AC(y57048T *, void *, void *);
-extern "C" void func_000DBC50(void *, void *);
+struct V_BC50;
+struct E_BC50;
+extern "C" void func_000DBC50(V_BC50 *, E_BC50 *);
 extern "C" void func_000DB788(void *a, void *b, void *c);
 extern "C" void func_000DB788(void *a, void *b, void *c) {
     y57048T t;
@@ -575,7 +577,7 @@ extern "C" void func_000DB788(void *a, void *b, void *c) {
     *(float *)((u8 *)b + 0x1F8) = t.c;
     u.p = b;
     u.f = t.c + *(float *)((u8 *)b + 0x1F4);
-    func_000DBC50(c, &u);
+    func_000DBC50((V_BC50 *)c, (E_BC50 *)&u);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB788);
@@ -845,9 +847,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBBC4);
 struct E_BC50 { float a[2]; };
 struct V_BC50 { E_BC50 *d; int n; int cap; };
 extern "C" void func_000DBFF0(V_BC50 *, int);
-extern "C" void func_000DBC50(void *v_, void *x_) {
-    V_BC50 *v = (V_BC50 *)v_;
-    E_BC50 *x = (E_BC50 *)x_;
+extern "C" void func_000DBC50(V_BC50 *v, E_BC50 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) func_000DBFF0(v, v->cap + 10);
     E_BC50 *p = v->d + v->n;
     if (p) *p = *x;
