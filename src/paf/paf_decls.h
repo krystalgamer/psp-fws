@@ -10484,7 +10484,7 @@ void func_000CFB7C(void *arg0, float fparg0);
 M2C_UNK func_000CFB7C(s32);
 #endif
 #if FW_VERSION == 100
-s32 func_000CFC48(void *arg0, u32 arg1);
+s32 func_000CFC48(struct PafSTextObj *arg0, u32 arg1);
 #endif
 #if FW_VERSION == 100
 void func_000CFE84(s32);
@@ -12905,7 +12905,7 @@ void write_marker_byte(void);
 s32 zlibCompileFlags(void);
 
 void func_0000EA44(struct PafAnimTimer *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000EA6C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0000EA6C(struct PafAnimTimer *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00038180(struct PafState12 *arg0);
 extern u8 D_001A5C84;
 extern u8 D_001A5C85;

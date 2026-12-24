@@ -37,25 +37,25 @@ s32 Txt_CFD10::Method(u32 n) {
 }
 
 
-extern "C" u32 func_000CFD84(void *arg0, u32 arg1);
+extern "C" u32 func_000CFD84(struct PafSTextObj *arg0, u32 arg1);
 
-u32 func_000CFD84(void *arg0, u32 arg1) {
+u32 func_000CFD84(struct PafSTextObj *arg0, u32 arg1) {
     u32 temp_v1;
     u32 var_s0;
 
-    temp_v1 = ((struct PafSTextObj *) arg0)->unk15C;
+    temp_v1 = arg0->unk15C;
     var_s0 = arg1;
     if (temp_v1 < arg1) {
-        ((struct PafSTextObj *) arg0)->unk158 = 0;
+        arg0->unk158 = 0;
         var_s0 = temp_v1;
         func_000D0D3C((PhText_D0D3C *)arg0);
     }
     if (var_s0 != 0) {
-        u32 c = ((struct PafSTextObj *) arg0)->unk15C;
-        s32 f = ((struct PafSTextObj *) arg0)->unk184;
-        ((struct PafSTextObj *) arg0)->unk15C = c - var_s0;
+        u32 c = arg0->unk15C;
+        s32 f = arg0->unk184;
+        arg0->unk15C = c - var_s0;
         D_001397E8 = 0;
-        ((struct PafSTextObj *) arg0)->unk184 = f | 0x8020;
+        arg0->unk184 = f | 0x8020;
     }
     return var_s0;
 }

@@ -7498,7 +7498,7 @@ void func_0004B43C(char *p, float x);
 M2C_UNK func_0004B43C(s32);
 #endif
 #if FW_VERSION == 100
-s32 func_0004B508(void *arg0, u32 arg1);
+s32 func_0004B508(struct PafSTextObj *arg0, u32 arg1);
 #endif
 #if FW_VERSION == 100
 void func_0004B744(s32);
@@ -7880,12 +7880,21 @@ void func_00061F1C(M2C_UNK **arg0);
 void func_00061F44(M2C_UNK **arg0);
 s32 func_00062764(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
 s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void func_00062914(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, u8 arg3);
+void func_00062968(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00062A48(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+s32 func_00062A90(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+void func_000629B4(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+void func_000629FC(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
 void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3);
 void func_00062968(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00062A48(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2);
 void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2);
 void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 void func_0006393C(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void func_00063994(void *);
