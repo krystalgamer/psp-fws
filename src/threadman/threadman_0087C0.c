@@ -284,7 +284,7 @@ s32 func_00008E8C(SceUID vplid, u32 size, void **data, s32 *timeout) {
         if (block != NULL) {
             *data = block;
             ret = 0;
-            goto end;
+            break;
         }
         thread->wait.pool.size = size;
         thread->unk54 = isCB;
@@ -292,7 +292,6 @@ s32 func_00008E8C(SceUID vplid, u32 size, void **data, s32 *timeout) {
         if (ret == 0)
             *data = thread->wait.pool.block;
     } while (isCB && ret == 0x800201AB);
-end:
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return ret;
@@ -1188,7 +1187,7 @@ s32 func_0000AF9C(s32 intrNum, SceThreadmanInfo *info) {
         exp = sysClockToU64(&t->time);
         nextExp = exp;
         next = t->next;
-        if ((s64)exp - (s64)now > 0) {
+        if ((s64)(exp - now) > 0) {
             break;
         }
         next->prev = t->prev;
@@ -1203,7 +1202,7 @@ s32 func_0000AF9C(s32 intrNum, SceThreadmanInfo *info) {
         } else if (sceKernelIsKindOf(cb, g_threadmanInfo.uidAlarmType)) {
             if ((ret = func_0000ADAC(cb)) != 0) {
                 delta = ret >= info->unk648 ? ret : info->unk648;
-                nextExp = nextExp + delta;
+                nextExp += delta;
                 u64ToSysClock(&t->time, nextExp);
                 func_0000B258(t);
             } else {
@@ -1219,7 +1218,7 @@ s32 func_0000AF9C(s32 intrNum, SceThreadmanInfo *info) {
                 if (ret < info->unk648) {
                     ret = info->unk648;
                 }
-                nextExp = nextExp + ret;
+                nextExp += ret;
                 u64ToSysClock(&t->time, nextExp);
                 nextExp = sysClockToU64(&vt->schedule);
                 nextExp += ret;
@@ -1227,7 +1226,7 @@ s32 func_0000AF9C(s32 intrNum, SceThreadmanInfo *info) {
                 func_0000B258(t);
             }
         } else {
-            nextExp = nextExp + 0xF0000000U;
+            nextExp += 0xF0000000U;
             u64ToSysClock(&t->time, nextExp);
             func_0000B258(t);
         }
