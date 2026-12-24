@@ -3765,12 +3765,12 @@ struct StrAlloc34F20 {
 };
 
 struct VWStr34F20 {
-    void *ptr;
-    s32 len;
-    VWStr34F20(const u16 *p, const StrAlloc34F20 &a = StrAlloc34F20()) : ptr(&PRX_ZERO), len(0) {
+    VWStr str;
+    VWStr34F20(const u16 *p, const StrAlloc34F20 &a = StrAlloc34F20()) {
+        str.buf = (u16 *)&PRX_ZERO;
+        str.len = 0;
         ((void *(*)(void *, const u16 *))func_0000BDFC)(this, p);
     }
-    ~VWStr34F20() { ((VWStr *)this)->~VWStr(); }
 };
 
 struct Dlg34F20 {

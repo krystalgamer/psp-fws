@@ -2389,24 +2389,24 @@ u8 func_0000568C(MvHdr4 *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void *func_00005694(void *arg0, u32 arg1) {
+void *func_00005694(MvHdr4 *arg0, u32 arg1) {
     void *var_v0;
 
     var_v0 = NULL;
-    if ((s32) arg1 < (s32) ((MvHdr4 *)arg0)->b3) {
-        var_v0 = arg0 + (arg1 * 4) + 4;
+    if ((s32) arg1 < (s32) arg0->b3) {
+        var_v0 = (u8 *)arg0 + (arg1 * 4) + 4;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION < 250
-void *func_00005694(void *arg0, u32 arg1) {
+void *func_00005694(MvHdr4 *arg0, u32 arg1) {
     void *var_v0;
 
     var_v0 = NULL;
-    if (arg1 < (u8) ((MvHdr4 *)arg0)->b3) {
-        var_v0 = arg0 + (arg1 * 4) + 4;
+    if (arg1 < (u8) arg0->b3) {
+        var_v0 = (u8 *)arg0 + (arg1 * 4) + 4;
     }
     return var_v0;
 }

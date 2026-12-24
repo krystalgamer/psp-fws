@@ -138,6 +138,7 @@ public:
 };
 class psjsname_impl {
 public:
+    s32 ref;
     void DecRef();
 };
 class psjsname {

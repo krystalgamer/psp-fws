@@ -59,12 +59,12 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
     return 0;
 }
 
-void func_0004EF00(void *arg0, s32 arg1) {
-    ((MusicRingCtx *)arg0)->unk2C = arg1;
+void func_0004EF00(MusicRingCtx *arg0, s32 arg1) {
+    arg0->unk2C = arg1;
 }
 
-s32 func_0004EF08(void *arg0) {
-    return ((MusicRingCtx *)arg0)->unk30;
+s32 func_0004EF08(MusicRingCtx *arg0) {
+    return arg0->unk30;
 }
 
 extern "C" void func_00030618(s32);
@@ -78,12 +78,12 @@ s32 func_0004EF10(Class_000609C0_2 *obj) {
     func_0002DC98((s32)&obj->unk34);
 }
 
-s32 func_0004EF64(s32 arg0) {
-    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
+s32 func_0004EF64(MusicRingCtx *arg0) {
+    return (s32) ((u32) ~arg0->unk1C >> 0x1F);
 }
 
-s32 func_0004EF74(s32 arg0) {
-    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
+s32 func_0004EF74(MusicRingCtx *arg0) {
+    return (s32) ((u32) ~arg0->unk1C >> 0x1F);
 }
 
 #if FW_VERSION == 100

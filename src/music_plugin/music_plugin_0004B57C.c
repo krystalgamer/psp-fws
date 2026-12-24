@@ -90,9 +90,8 @@ s32 func_0004B9C0(void *arg0) {
     return func_0004AD6C(arg0);
 }
 
-s8 func_0004B9DC(void *arg0) {
-    __asm__ volatile("");
-    return ((s8 (*)(void *))func_0004AD84)(arg0);
+u8 func_0004B9DC(void *arg0) {
+    return func_0004AD84(arg0);
 }
 
 #if FW_VERSION == 100
@@ -334,9 +333,8 @@ s32 func_0004B9C0(void *arg0) {
     return func_0004AD6C(arg0);
 }
 
-s8 func_0004B9DC(void *arg0) {
-    __asm__ volatile("");
-    return ((s8 (*)(void *))func_0004AD84)(arg0);
+u8 func_0004B9DC(void *arg0) {
+    return func_0004AD84(arg0);
 }
 
 #if FW_VERSION == 100

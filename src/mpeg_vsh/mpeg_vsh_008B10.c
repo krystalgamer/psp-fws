@@ -1030,11 +1030,8 @@ s32 func_00009530(s32 arg0) {
 }
 
 #if FW_VERSION < 201
-s32 func_00009548(s32 _p0)
+s32 func_00009548(const u8 *c)
 {
-	void * p = (void *)_p0;
-	unsigned char *c = (unsigned char *)p;
-
 	return (c[0] << 16) + (c[1] << 8) + c[2];
 }
 #else
@@ -1042,11 +1039,8 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009548);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00009568(s32 _p0)
+s32 func_00009568(const u8 *c)
 {
-	void * p = (void *)_p0;
-	unsigned char *c = (unsigned char *)p;
-
 	return (c[0] << 24) + (c[1] << 16) + (c[2] << 8) + c[3];
 }
 #else

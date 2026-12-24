@@ -45,11 +45,11 @@ void paf::PhModel::SetModel(void* cxxp1, int cxxp2) {
 }
 
 void func_000EBDD4(struct Unk_func_000EBDD4_0 *arg0) {
-    func_0010308C(arg0->unk1E8);
+    func_0010308C((struct PafGmoAppear *) arg0->unk1E8);
 }
 
 void paf::PhModel::GetMotionCount() const {
-    func_00103094(((s32) this->appear));
+    func_00103094((struct PafGmoAppear *) this->appear);
 }
 
 void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
@@ -61,31 +61,31 @@ void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
 }
 
 void paf::PhModel::GetCurrentMotion() const {
-    func_00103104(((s32) this->appear));
+    func_00103104((struct PafGmoAppear *) this->appear);
 }
 
 void paf::PhModel::SetFrame(float cxxp1) {
-    func_00103120(((s32) this->appear));
+    func_00103120((struct PafGmoAppear *) this->appear);
 }
 
 void paf::PhModel::GetFrame() const {
-    func_0010313C(((s32) this->appear));
+    func_0010313C((struct PafGmoAppear *) this->appear);
 }
 
 void paf::PhModel::SetFrameRate(float cxxp1) {
-    func_00103158(((s32) this->appear));
+    func_00103158((struct PafGmoAppear *) this->appear);
 }
 
 void func_000EBE98(struct Unk_func_000EBE98_0 *arg0) {
-    func_00103174(arg0->unk1E8);
+    func_00103174((struct PafGmoAppear *) arg0->unk1E8);
 }
 
 void paf::PhModel::SetFrameLoop(float cxxp1, float cxxp2) {
-    func_00103190(((s32) this->appear));
+    func_00103190((struct PafGmoAppear *) this->appear);
 }
 
 void func_000EBED0(struct Unk_func_000EBED0_0 *arg0) {
-    func_001031AC(arg0->unk1E8);
+    func_001031AC((struct PafGmoAppear *) arg0->unk1E8);
 }
 
 void paf::PhModel::SetFrameRepeat(int cxxp1) {
@@ -97,11 +97,11 @@ void paf::PhModel::SetFrameRepeat(int cxxp1) {
 }
 
 void func_000EBF08(struct Unk_func_000EBF08_0 *arg0) {
-    func_001031E4(arg0->unk1E8);
+    func_001031E4((struct PafGmoAppear *) arg0->unk1E8);
 }
 
 void func_000EBF24(struct Unk_func_000EBF24_0 *arg0) {
-    func_00103200(arg0->unk1E8);
+    func_00103200((struct PafGmoAppear *) arg0->unk1E8);
 }
 
 void paf::PhModel::SetPatchDivide(int cxxp1) {

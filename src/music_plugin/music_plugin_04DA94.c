@@ -597,14 +597,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF00);
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 152
-void func_0004EF00(void *arg0, s32 arg1) {
-    ((MusicRingCtx *)arg0)->unk2C = arg1;
+void func_0004EF00(MusicRingCtx *arg0, s32 arg1) {
+    arg0->unk2C = arg1;
 }
 #endif
 
 #if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 260)
-s32 func_0004EF08(void *arg0) {
-    return ((MusicRingCtx *)arg0)->unk30;
+s32 func_0004EF08(MusicRingCtx *arg0) {
+    return arg0->unk30;
 }
 #endif
 
@@ -621,8 +621,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_00054A74);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF10);
 
-s32 func_0004EF64(s32 arg0) {
-    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
+s32 func_0004EF64(MusicRingCtx *arg0) {
+    return (s32) ((u32) ~arg0->unk1C >> 0x1F);
 }
 #endif
 
@@ -631,8 +631,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF64);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0004EF74(s32 arg0) {
-    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
+s32 func_0004EF74(MusicRingCtx *arg0) {
+    return (s32) ((u32) ~arg0->unk1C >> 0x1F);
 }
 #endif
 
@@ -730,12 +730,12 @@ void func_0004F5D4(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0004F5F0(s32 arg0, s32 arg1) {
-    func_0004EF00(arg0 - 4, arg1);
+    func_0004EF00((MusicRingCtx *)(arg0 - 4), arg1);
 }
 #endif
 
 #if FW_VERSION == 150
 void func_0004F60C(s32 arg0) {
-    func_0004EF08(arg0 - 4);
+    func_0004EF08((MusicRingCtx *)(arg0 - 4));
 }
 #endif

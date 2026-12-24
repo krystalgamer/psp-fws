@@ -404,7 +404,7 @@ void func_000152B4(s32 arg0, s32 arg1) {
 }
 
 void func_000152D0(s32 arg0, s32 arg1) {
-    func_00011C68(arg0 - 0x3C, arg1);
+    func_00011C68((MsvCoreState *)(arg0 - 0x3C), (u32 *)arg1);
 }
 
 void func_000152EC(s32 arg0, s32 arg1) {

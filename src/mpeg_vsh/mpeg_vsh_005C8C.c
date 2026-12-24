@@ -688,7 +688,7 @@ extern u32 D_00007E00[10];
 
 s32 func_00005FC8(void)
 {
-    D_00007D40 = &D_00007D80;
+    D_00007D40 = (MvRingBuf *)&D_00007D80;
     memset(&D_00007D80, 0, 0x54);
     D_00007E00[0] = 0;
     D_00007D44 = (u32)D_00007E00;
@@ -723,7 +723,7 @@ s32 func_00006050(s32 *arg0) {
 
     func_000079D8(D_00007F04);
     temp_s1 = sceVideocodecOpen(D_00007D40, 0);
-    *arg0 = ((MvRingBuf *)D_00007D40)->unk18;
+    *arg0 = D_00007D40->unk18;
     func_00007A68(D_00007F04);
     return temp_s1;
 }
@@ -735,7 +735,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_000060C0);
 
 #if FW_VERSION < 201
 s32 func_000060C0(void) {
-    return ((MvRingBuf *)D_00007D40)->unk14;
+    return D_00007D40->unk14;
 }
 #endif
 

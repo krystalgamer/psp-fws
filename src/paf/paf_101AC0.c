@@ -815,12 +815,12 @@ s32 Appear_103008::Method(s32 x) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103008);
 #endif
 
-s32 func_0010308C(s32 arg0) {
-    return ((struct PafGmoAppear *) arg0)->unk1C;
+s32 func_0010308C(struct PafGmoAppear *arg0) {
+    return arg0->unk1C;
 }
 
-s32 func_00103094(s32 arg0) {
-    return func_00153090((Unk_func_00153090_0 *) ((struct PafGmoAppear *) arg0)->unk1C);
+s32 func_00103094(struct PafGmoAppear *arg0) {
+    return func_00153090((Unk_func_00153090_0 *) arg0->unk1C);
 }
 
 #if FW_VERSION == 100
@@ -838,32 +838,32 @@ void Appear_1030B0::Method(void *b, float x) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001030B0);
 #endif
 
-s32 func_00103104(s32 arg0) {
-    return func_00152EC0((Unk_func_00152EC0_0 *) ((struct PafGmoAppear *) arg0)->unk1C);
+s32 func_00103104(struct PafGmoAppear *arg0) {
+    return func_00152EC0((Unk_func_00152EC0_0 *) arg0->unk1C);
 }
 
-s32 func_00103120(s32 arg0) {
-    return func_00158B24(((struct PafGmoAppear *) arg0)->unk20);
+s32 func_00103120(struct PafGmoAppear *arg0) {
+    return func_00158B24(arg0->unk20);
 }
 
-s32 func_0010313C(s32 arg0) {
-    return func_00158B34(((struct PafGmoAppear *) arg0)->unk20);
+s32 func_0010313C(struct PafGmoAppear *arg0) {
+    return func_00158B34(arg0->unk20);
 }
 
-s32 func_00103158(s32 arg0) {
-    return func_00158AB8(((struct PafGmoAppear *) arg0)->unk20);
+s32 func_00103158(struct PafGmoAppear *arg0) {
+    return func_00158AB8(arg0->unk20);
 }
 
-s32 func_00103174(s32 arg0) {
-    return func_00158AC8(((struct PafGmoAppear *) arg0)->unk20);
+s32 func_00103174(struct PafGmoAppear *arg0) {
+    return func_00158AC8(arg0->unk20);
 }
 
-s32 func_00103190(s32 arg0) {
-    return func_00158A94(((struct PafGmoAppear *) arg0)->unk20);
+s32 func_00103190(struct PafGmoAppear *arg0) {
+    return func_00158A94(arg0->unk20);
 }
 
-s32 func_001031AC(s32 arg0) {
-    return func_00158AAC(((struct PafGmoAppear *) arg0)->unk20);
+s32 func_001031AC(struct PafGmoAppear *arg0) {
+    return func_00158AAC(arg0->unk20);
 }
 
 #if FW_VERSION == 100
@@ -872,12 +872,12 @@ void func_001031C8(u8 *p, s32 v) { sceGmoMotionSetFrameRepeat(*(struct Unk_func_
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031C8);
 #endif
 
-s32 func_001031E4(s32 arg0) {
-    return func_00158B08((Unk_func_00158B08_0 *) ((struct PafGmoAppear *) arg0)->unk20);
+s32 func_001031E4(struct PafGmoAppear *arg0) {
+    return func_00158B08((Unk_func_00158B08_0 *) arg0->unk20);
 }
 
-s32 func_00103200(s32 arg0) {
-    return ((struct PafGmoAppear *) arg0)->unk24;
+s32 func_00103200(struct PafGmoAppear *arg0) {
+    return arg0->unk24;
 }
 
 #if FW_VERSION == 100

@@ -600,21 +600,21 @@ extern "C" int func_000FFCD8(u8 *p, int v) { return *(int *) (p + 0x3C) & v; }
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFCD8);
 #endif
 
-s32 func_000FFCE4(s32 arg0) {
-    return func_00100D2C((Unk_func_00100D2C_0 *) ((struct PafMiconPlayer *) arg0)->unk1C);
+s32 func_000FFCE4(struct PafMiconPlayer *arg0) {
+    return func_00100D2C((Unk_func_00100D2C_0 *) arg0->unk1C);
 }
 
-s32 func_000FFD00(s32 arg0) {
-    return func_00100D40((Unk_func_00100D40_0 *) ((struct PafMiconPlayer *) arg0)->unk1C);
+s32 func_000FFD00(struct PafMiconPlayer *arg0) {
+    return func_00100D40((Unk_func_00100D40_0 *) arg0->unk1C);
 }
 
 #if FW_VERSION == 100
-extern "C" float func_000FFD1C(s32 arg0) {
-    return func_00100D54(((struct PafMiconPlayer *) arg0)->unk1C);
+extern "C" float func_000FFD1C(struct PafMiconPlayer *arg0) {
+    return func_00100D54(arg0->unk1C);
 }
 #else
-s32 func_000FFD1C(s32 arg0) {
-    return func_00100D54(((struct PafMiconPlayer *) arg0)->unk1C);
+s32 func_000FFD1C(struct PafMiconPlayer *arg0) {
+    return func_00100D54(arg0->unk1C);
 }
 #endif
 

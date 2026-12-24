@@ -284,11 +284,11 @@ s32 func_0001C370(struct Obj1C1A0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C3A4);
 
-s32 func_0001C410(void *arg0) {
+s32 func_0001C410(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EB4C(0, 0);
     }
     return var_v1;
@@ -341,41 +341,41 @@ s32 func_0001CBC0(MusicVer201 *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-s32 func_0001C44C(void *arg0) {
+s32 func_0001C44C(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EBC8();
     }
     return var_v1;
 }
 
-s32 func_0001C480(void *arg0) {
+s32 func_0001C480(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EC08();
     }
     return var_v1;
 }
 
-s32 func_0001C4B4(void *arg0) {
+s32 func_0001C4B4(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EC48();
     }
     return var_v1;
 }
 
-s32 func_0001C4E8(void *arg0) {
+s32 func_0001C4E8(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EC88(0, 0);
     }
     return var_v1;
@@ -383,11 +383,11 @@ s32 func_0001C4E8(void *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C524(void *arg0) {
+s32 func_0001C524(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001ED60(0xA);
     }
     return var_v1;
@@ -399,11 +399,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C524);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C55C(void *arg0) {
+s32 func_0001C55C(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001ED60(-0xA);
     }
     return var_v1;
@@ -415,11 +415,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C55C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C594(void *arg0) {
+s32 func_0001C594(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001ED04(0);
     }
     return var_v1;
@@ -431,11 +431,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C594);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C5CC(void *arg0) {
+s32 func_0001C5CC(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicMainObj *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001ED04(1);
     }
     return var_v1;
@@ -447,21 +447,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C5CC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-s32 func_0001C604(void *arg0) {
+s32 func_0001C604(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EDBC();
     }
     return var_v1;
 }
 
-s32 func_0001C638(void *arg0) {
+s32 func_0001C638(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (((MusicVer201 *)arg0)->unk08 != 0) {
+    if (arg0->unk08 != 0) {
         var_v1 = func_0001EDFC();
     }
     return var_v1;

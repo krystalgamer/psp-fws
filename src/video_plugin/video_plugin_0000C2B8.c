@@ -3808,13 +3808,13 @@ struct VAlloc11F1C {
 };
 
 struct WStr11F1C {
-    char *buf;
-    s32 len;
+    VWStr str;
     s32 cap;
-    WStr11F1C(const u16 *t, const VAlloc11F1C &a = VAlloc11F1C()) : buf(&PRX_ZERO), len(0) {
+    WStr11F1C(const u16 *t, const VAlloc11F1C &a = VAlloc11F1C()) {
+        str.buf = (u16 *)&PRX_ZERO;
+        str.len = 0;
         ((WStr11F1C &(*)(WStr11F1C *, const u16 *))func_0000BDFC)(this, t);
     }
-    ~WStr11F1C() { ((VWStr *)this)->~VWStr(); }
 };
 
 struct TbWid11F1C : public paf::PhWidget {

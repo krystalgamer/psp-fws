@@ -2383,7 +2383,9 @@ typedef struct MsvCoreEngine {
 } MsvCoreEngine;
 
 typedef struct MsvCoreState {
-    u8 pad0[0x978];
+    u8 pad0[0x76C];
+    void **unk76C;
+    u8 pad770[0x978 - 0x770];
     s32 unk978;
     u8 pad97C[0x34];
     s32 unk9B0;
@@ -6489,7 +6491,7 @@ s32 func_00011C08(s32 arg0);
 s32 func_00011C10(s32 arg0);
 s32 func_00011C18(s32 arg0);
 s32 func_00011C20(MsvCoreState *arg0, s32 arg1);
-s32 func_00011C68(char *, u32 *arg1);
+s32 func_00011C68(MsvCoreState *arg0, u32 *arg1);
 s32 func_00011CB8(s32);
 s32 func_00011D88(MsvCoreEngine *arg0, s32);
 s32 func_00011E2C(s32 arg0);
@@ -6993,7 +6995,7 @@ void func_00018000(s32 arg0);
 void func_0001801C(s32 arg0);
 void func_00018038(s32 arg0);
 #if FW_VERSION == 100
-void func_00018054(s32 a0, s32 a1);
+void func_00018054(struct ObjCE9C *a0, s32 a1);
 #else
 void func_00018054(s32 arg0);
 #endif
@@ -7225,7 +7227,7 @@ void func_0001D0D4(s32 arg0);
 void func_0001D144(struct Unk_func_0001D144_0 *arg0, s32 arg1);
 void func_0001D17C(s32 arg0, VideoStateObj *arg1);
 #if FW_VERSION == 100
-s32 func_0001D1BC(char *obj, s32 k);
+s32 func_0001D1BC(struct ObjCE9C *obj, s32 k);
 #else
 s32 func_0001D1BC(...);
 #endif
