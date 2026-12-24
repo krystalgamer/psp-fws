@@ -600,6 +600,7 @@ public:
     virtual ~Class_00020010();
     virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
     void Init();
+    void Close();
 
     Str_0000053C unk4;
 };

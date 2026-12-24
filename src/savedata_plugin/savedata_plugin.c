@@ -4180,13 +4180,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AAD4);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 Class_00022488::~Class_00022488() {
-    func_0000CE64((SdSaveEntry *) this);
+    Close();
 }
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION >= 282
 Class_00022488::~Class_00022488() {
-    func_0000ABCC((SdSaveEntry *) this);
+    Close();
 }
 #endif
 

@@ -2240,7 +2240,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_0002F120D2Ev);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 Class_0002F120::~Class_0002F120() {
-    func_00004460((PhotoObj *) this);
+    Cleanup();
 }
 #endif
 
@@ -2465,7 +2465,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004CF4);
 Class_0002F0E0::~Class_0002F0E0() {
     s32 temp_v0;
 
-    func_00005100((PhotoObj *) this);
+    Cleanup();
     temp_v0 = this->unk10;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));

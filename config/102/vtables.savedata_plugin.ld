@@ -24,3 +24,4 @@ _ZN4VStr6AssignEPKci = func_00000890;
 _ZN9VStrArray7ReserveEi = func_000190E0;
 func_0000AAE0 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
 func_000102C4 = _ZN8SuJobCtx5ResetEii;
+_ZN14Class_000224885CloseEv = func_0000ABCC;

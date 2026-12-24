@@ -35,7 +35,7 @@ Class_00022488::Class_00022488() {
 }
 
 Class_00022488::~Class_00022488() {
-    func_0000ABCC((SdSaveEntry *) this);
+    Close();
 }
 
 void func_0000ABBC(SdSaveParam *sp_obj) {
