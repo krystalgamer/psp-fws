@@ -36,7 +36,7 @@ s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
     }
     if (arg2 == 0) {
         if (stream->unk10 == 0x7FFF) {
-            func_000022B4((AuList2 *)stream->pair, 0, 1, &info, &count);
+            func_000022B4(stream->pair, 0, 1, &info, &count);
             if (count != 1) {
                 func_00007A68(sys->sema);
                 return 0x80618004;
@@ -56,7 +56,7 @@ s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
             *(SceMpegEsBuf2048 *)dst = *(SceMpegEsBuf2048 *)stream->unkC;
         }
     } else {
-        func_000022B4((AuList2 *)stream->pair, arg2, 1, &info, &count);
+        func_000022B4(stream->pair, arg2, 1, &info, &count);
         if (count != 1) {
             func_00007A68(sys->sema);
             return 0x80618004;

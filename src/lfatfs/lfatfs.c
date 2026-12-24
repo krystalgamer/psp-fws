@@ -7496,11 +7496,11 @@ s32 df_close(SceIoIob *iob) {
         Kprintf("lflash.c:%s:part is NULL\n", "df_close");
         return 0x80010013;
     }
-    if (part->unk0 == 0 || !(dev->state & 1)) {
+    if (part->dev == NULL || !(dev->state & 1)) {
         Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_NODEV\n", "df_close");
         return 0x80010013;
     }
-    if (--*(s32 *)((u8 *)dev + 0x188) <= 0) {
+    if (--dev->refCount <= 0) {
         dev->state &= ~0x1B;
         ret = LFlashUmount(dev);
         if (ret < 0) {
@@ -9003,8 +9003,8 @@ s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
             return 0x80010016;
         }
         bzero(info, sizeof(LFlashDevInfo));
-        info->unk10 = part->unk4;
-        info->unk14 = part->unkC;
+        info->unk10 = part->type;
+        info->unk14 = part->size;
         info->unk18 = dev->pageSize;
         info->unk1C = dev->pageShift;
         return 0;
@@ -9032,8 +9032,8 @@ s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
     if (info == NULL)
         return 0x80010016;
     bzero(info, sizeof(LFlashDevInfo));
-    info->unk10 = part->unk4;
-    info->unk14 = part->unkC;
+    info->unk10 = part->type;
+    info->unk14 = part->size;
     info->unk18 = dev->pageSize;
     info->unk1C = dev->pageShift;
     return 0;
@@ -9504,13 +9504,13 @@ s32 func_0000B720(SceIoIob *iob, u32 *page)
 
     if (part == NULL)
         return 0x80010013;
-    if (part->unk0 == 0 || !(dev->state & 1))
+    if (part->dev == NULL || !(dev->state & 1))
         return 0x80010013;
     if (dev->state & 2)
         return 0x80010005;
     if (dev->state & 8)
         return 0x80010016;
-    *page = part->unk8 + (u32)(iob->i_fpos >> dev->pageShift);
+    *page = part->start + (u32)(iob->i_fpos >> dev->pageShift);
     return 0;
 }
 #endif

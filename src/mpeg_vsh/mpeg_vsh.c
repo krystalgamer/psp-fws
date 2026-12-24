@@ -61,7 +61,6 @@ s32 sceMpegFlushStream(SceMpeg *mp, MpegStream *stream){
 	int ret;
 	int type;
 	int ch;
-	AuList2 *l;	/* stream->pair is an AU list: pointer-typed head/tail stores */
 	int a, b;
 
 	ret = func_00001FC8(mp);
@@ -74,15 +73,14 @@ s32 sceMpegFlushStream(SceMpeg *mp, MpegStream *stream){
 		return SCE_MPEG_ERROR_INVALID_VALUE;
 	}
 	if (e->stream != (MpegStream *)-1) {
-		e->unk0 = -1;
-		e->unk4 = -1;
-		e->unkC = 0;
+		e->tail = (AuNode2 *)-1;
+		e->head = (AuNode2 *)-1;
+		e->num = 0;
 		pair = stream->pair;
 		if (pair != (StreamEntry *)-1) {
-			l = (AuList2 *)pair;
-			l->tail = (AuNode2 *)-1;
-			l->head = (AuNode2 *)-1;
-			l->num = 0;
+			pair->tail = (AuNode2 *)-1;
+			pair->head = (AuNode2 *)-1;
+			pair->num = 0;
 		}
 	}
 	stream->unk10 = 0x7FFF;
@@ -130,7 +128,42 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFlushAllStream);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+static inline void streamEntryReset(StreamEntry *e) {
+    e->stream = (MpegStream *)-1;
+    e->tail = (AuNode2 *)-1;
+    e->head = (AuNode2 *)-1;
+    e->num = 0;
+}
+
+s32 sceMpegUnRegistStream(SceMpeg *mp, MpegStream *stream) {
+    MpegSys *sys = mp->sys;
+    StreamEntry *e;
+    s32 ret;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000079D8(sys->sema);
+    e = func_00001310(stream->id, sys, 1);
+    if (e == (StreamEntry *)-1) {
+        func_00007A68(sys->sema);
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    if (e->stream != (MpegStream *)-1) {
+        streamEntryReset(e);
+        e = stream->pair;
+        if (e != (StreamEntry *)-1) {
+            streamEntryReset(e);
+        }
+    }
+    func_00007A68(sys->sema);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegUnRegistStream);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -272,7 +305,33 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFinish);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+s32 sceMpegQueryMemSize(s32 mode) {
+    s32 total = 0xB018;
+    s32 size1;
+    s32 size2;
+    s32 ret;
+
+    ret = func_00006050(&size1);
+    if (ret != 0) {
+        return ret;
+    }
+    size1 = ((size1 + 0x3F) & ~0x3F) + 0x23F;
+    if (mode == 3) {
+        size1 += 0x540;
+    }
+    ret = func_00006428(&size2, mode);
+    if (ret != 0) {
+        return ret;
+    }
+    size2 = ((size2 + 0x3F) & ~0x3F) + 0x80;
+    total += size1 + size2;
+    total += 0x100;
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryMemSize);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -296,10 +355,10 @@ int sceMpegDelete(SceMpeg *mp)
 	func_000061CC(sys->video);
 	func_000079D8(D_00007F0C);
 	for (i = 0; i < 0x70; i++) {
-		sys->streams[i].unk0 = -1;
-		sys->streams[i].unk4 = -1;
+		sys->streams[i].tail = (AuNode2 *)-1;
+		sys->streams[i].head = (AuNode2 *)-1;
 		sys->streams[i].stream = (MpegStream *)-1;
-		sys->streams[i].unkC = 0;
+		sys->streams[i].num = 0;
 	}
 	if (func_00005D1C(sys->sema) != 0) {
 		func_00007A68(D_00007F0C);
@@ -390,9 +449,9 @@ s32 func_00000BD0(SceMpeg *mp, s32 type, s32 ch, s32 esBuf, MpegStream *stream) 
         return 0x80618005;
     }
     e->stream = stream;
-    e->unkC = 0;
-    e->unk0 = -1;
-    e->unk4 = -1;
+    e->num = 0;
+    e->tail = (AuNode2 *)-1;
+    e->head = (AuNode2 *)-1;
     if (type == 0) {
         e = func_00001310(func_00009224(6, ch), sys, 1);
         if (e == (StreamEntry *)-1) {
@@ -403,9 +462,9 @@ s32 func_00000BD0(SceMpeg *mp, s32 type, s32 ch, s32 esBuf, MpegStream *stream) 
         }
         e->stream = stream;
         stream->pair = e;
-        e->unkC = 0;
-        e->unk0 = -1;
-        e->unk4 = -1;
+        e->num = 0;
+        e->tail = (AuNode2 *)-1;
+        e->head = (AuNode2 *)-1;
     } else {
         stream->pair = (StreamEntry *)-1;
     }
@@ -1039,7 +1098,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000020E8);
 #endif
 
 #if FW_VERSION < 201
-int func_000022B4(AuList2 *l, int start, int count, SceMpegAuInfo *dst, int *out)
+int func_000022B4(StreamEntry *l, int start, int count, SceMpegAuInfo *dst, int *out)
 {
 	AuNode2 *node;
 	int i;
@@ -1266,10 +1325,10 @@ s32 sceMpegRingbufferAvailableSize(SceMpegRingbuffer *rb){
         if (e->stream == (MpegStream *)-1) {
             continue;
         }
-        if (e->unk4 == -1) {
+        if (e->head == (AuNode2 *)-1) {
             continue;
         }
-        func_00003794(rb, &pos, *(s32 *)(e->unk4 + 0x24));
+        func_00003794(rb, &pos, e->head->info.unk[7]);
         if (pos == -1) {
             break;
         }
@@ -1313,7 +1372,29 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferQueryPackNum);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+s32 sceMpegRingbufferConstruct(SceMpegRingbuffer *rb, s32 packs, void *buf, s32 size, int (*callback)(void *pBuf, int iPackNum, void *data), void *cbArg) {
+    s32 bytes = packs * 0x800;
+
+    if (size < bytes + packs * 0x68) {
+        return 0x80610022;
+    }
+    func_000079D8(D_00007F0C);
+    rb->pBuf = buf;
+    buf = (u8 *)buf + bytes;
+    rb->pPack = buf;
+    rb->iPackNum = packs;
+    rb->callback = callback;
+    rb->pCallbackData = cbArg;
+    rb->iRead = rb->iWrite = rb->iDataPackNum = 0;
+    rb->iPackSize = 0x800;
+    rb->mp = NULL;
+    func_00007A68(D_00007F0C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferConstruct);
+#endif
 
 s32 sceMpegRingbufferDestruct(void *arg0) {
     return 0;
@@ -1921,7 +2002,7 @@ s32 func_00004D2C(SceMpeg *mp, MpegStream *stream, u32 kind, SceMpegAu *au) {
     s32 ret;
     s32 consumed;
     s32 maxPkts;
-    AuList2 *e;
+    StreamEntry *e;
     PesNode *nodes;
     PesNode *end;
     s32 rem;
@@ -2615,7 +2696,7 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
     MpegStream *stream = arg1;
     MpegSys *sys = mp->sys;
     s32 ret;
-    AuList2 *avc;
+    StreamEntry *avc;
     SceMpegAuInfo info;
     s32 count;
     s32 i;
@@ -2629,11 +2710,11 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
         return 0x806101FE;
     func_000079D8(sys->sema);
     avc = func_00001310(stream->id, mp->sys, 1);
-    if (avc == (AuList2 *)-1) {
+    if (avc == (StreamEntry *)-1) {
         func_00007A68(sys->sema);
         return 0x806101FE;
     }
-    func_000022B4((AuList2 *)stream->pair, 0, 1, &info, &count);
+    func_000022B4(stream->pair, 0, 1, &info, &count);
     if (count != 1) {
         ret = 0x80618004;
         val = 0xFFFF0000;

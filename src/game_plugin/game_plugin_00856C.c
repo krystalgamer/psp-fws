@@ -320,7 +320,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A34);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000968C(s32, u32, u32, s32 *, void **);
+extern "C" s32 func_0000968C(s32, u32, u32, s32 *, s32 *);
 
 extern "C" s32 func_00008284(s32 idx, GameSfoInfo *out) {
     SceIoStat st;
@@ -349,7 +349,7 @@ extern "C" s32 func_00008284(s32 idx, GameSfoInfo *out) {
         }
         {
             GameItem *e = D_000116D8_v100[idx];
-            ret = func_0000968C(fd, e->offsets[0], e->offsets[1] - e->offsets[0], &sfoHandle, (void **)&sfoBuf);
+            ret = func_0000968C(fd, e->offsets[0], e->offsets[1] - e->offsets[0], &sfoHandle, &sfoBuf);
             if (ret != 0) {
                 goto close_err;
             }

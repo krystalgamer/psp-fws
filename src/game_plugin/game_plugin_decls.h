@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "likely.h"
 
 typedef struct GpListNode {
     M2C_UNK *next;
@@ -1519,7 +1520,7 @@ s32 func_000094D4(s32 idx);
 s32 func_00009574(s32 idx, s32 *out);
 s32 func_000095DC(s32 mode);
 s32 func_00009644(s32 arg0);
-s32 func_0000968C(SceUID fd, u32 offset, u32 size, s32 *outSize, void **outBuf);
+s32 func_0000968C(SceUID fd, u32 offset, u32 size, s32 *outSize, s32 *outBuf);
 s32 func_000097A4(const char *path, u32 offset, u32 size, void **out);
 s32 func_0000A14C(s32 arg0);
 s32 func_0000A190(s32 arg0, s32 arg1);

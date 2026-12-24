@@ -90,14 +90,6 @@ typedef struct LFlashFreeBlock {
     u16 pad;
 } LFlashFreeBlock;
 
-typedef struct LFlashPart LFlashPart;
-
-struct LFlashPart {
-    u32 unk0; /* 0x0 */
-    u32 unk4; 
-    u32 unk8; /* 0x8 */
-    u32 unkC; 
-};
 typedef struct LFlashDevInfo LFlashDevInfo;
 
 struct LFlashDevInfo {
@@ -252,10 +244,30 @@ struct LFlashSegment {
 };
 
 typedef struct LFlashDev LFlashDev;
+typedef struct LFlashPart LFlashPart;
+/* lflash partition (iob->i_private of lflash0:), 0x18 bytes */
+struct LFlashPart {
+    LFlashDev *dev; /* 0x0: NULL = unused */
+    u32 type; /* 0x4: partition type, 0 = the whole device */
+    u32 start; /* 0x8: first logical page */
+    u32 size; /* 0xC: number of pages */
+    u32 unk10; /* 0x10 */
+    u32 unk14; /* 0x14 */
+};
+/* MBR partition table entry (little-endian fields, not aligned in the sector) */
+typedef struct MbrPartEntry {
+    u8 bootFlag; /* 0x0 */
+    u8 firstChs[3]; /* 0x1 */
+    u8 type; /* 0x4 */
+    u8 lastChs[3]; /* 0x5 */
+    u8 firstLba[4]; /* 0x8 */
+    u8 nSectors[4]; /* 0xC */
+} MbrPartEntry;
 /* lflash device state (D_0000EED0), reboot 1.00: at least 0x1D4 bytes (lfatfs 1.00: 0x1C8) */
 struct LFlashDev {
     u32 state; /* 0x0: bit 0 = mounted, 1 = busy, 3 = error */
-    u8 pad4[0x184];
+    u8 pad4[0x4];
+    LFlashPart parts[16]; /* 0x8 */
     s32 refCount; /* 0x188 */
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */

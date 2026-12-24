@@ -2849,7 +2849,7 @@ s32 func_0000DC9C(SceIoIob *iob) {
         Kprintf(fmtPart, fn);
         return 0x80010013;
     }
-    if (part->unk0 == 0 || !(dev->state & 1)) {
+    if (part->dev == NULL || !(dev->state & 1)) {
         Kprintf(fmtDev, fn);
         return 0x80010013;
     }
@@ -3208,8 +3208,8 @@ s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata
     if (info == NULL)
         return 0x80010016;
     bzero(info, 0x44);
-    info->unk10 = part->unk4;
-    info->unk14 = part->unkC;
+    info->unk10 = part->type;
+    info->unk14 = part->size;
     info->unk18 = dev->pageSize;
     info->unk1C = dev->pageShift;
     return 0;
@@ -3304,13 +3304,13 @@ s32 func_00010A14(SceIoIob *iob, u32 *page)
 
     if (part == NULL)
         return 0x80010013;
-    if (part->unk0 == 0 || !(dev->state & 1))
+    if (part->dev == NULL || !(dev->state & 1))
         return 0x80010013;
     if (dev->state & 2)
         return 0x80010005;
     if (dev->state & 8)
         return 0x80010016;
-    *page = part->unk8 + (u32)(iob->i_fpos >> dev->pageShift);
+    *page = part->start + (u32)(iob->i_fpos >> dev->pageShift);
     return 0;
 }
 

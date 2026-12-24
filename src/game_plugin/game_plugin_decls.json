@@ -286,7 +286,7 @@
     "func_00009574": "s32 func_00009574(s32 idx, s32 *out);",
     "func_000095DC": "s32 func_000095DC(s32 mode);",
     "func_00009644": "s32 func_00009644(s32 arg0);",
-    "func_0000968C": "s32 func_0000968C(SceUID fd, u32 offset, u32 size, s32 *outSize, void **outBuf);",
+    "func_0000968C": "s32 func_0000968C(SceUID fd, u32 offset, u32 size, s32 *outSize, s32 *outBuf);",
     "func_000097A4": "s32 func_000097A4(const char *path, u32 offset, u32 size, void **out);",
     "func_0000A14C": "s32 func_0000A14C(s32 arg0);",
     "func_0000A190": "s32 func_0000A190(s32 arg0, s32 arg1);",
