@@ -75,8 +75,11 @@ public:
     VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
     VStr &Erase(u32 pos, u32 n);
-    bool operator==(const VStr &o) const {
+    bool IsEqual(const VStr &o) const {
         return buf[0] == o.buf[0] && sce_paf_private_strcmp(buf, o.buf) == 0;
+    }
+    bool operator==(const VStr &o) const {
+        return IsEqual(o);
     }
 };
 #endif

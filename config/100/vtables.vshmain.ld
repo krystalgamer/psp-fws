@@ -33,3 +33,4 @@ func_0000ECAC = _ZN8VmMainC09LoadMiconEiPPKci;
 func_00023C44 = _ZN9VStrArray7PopBackEv;
 func_00023CB8 = _ZN9VStrArray7ReserveEi;
 _ZN4VMap4FindERK12Str_00003E3C = func_000041D0;
+func_0000E85C = _ZN8VmMainC011LoadTextureEi12Str_00003E3Ci;

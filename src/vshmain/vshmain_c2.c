@@ -1617,21 +1617,16 @@ extern const char D_0002AA3C[];
 extern const char D_0002AA48[];
 extern const char D_0002AA4C[];
 extern "C" Str_00003E3C func_0000B058(Unk_D_0003089C *, const char *);
-extern "C" s32 func_0000E85C(void *, s32, Str_00003E3C, s32);
 extern "C" s32 func_0000ECAC(void *, s32, Str_00003E3C, s32);
-struct UnkC0_DDE0 {
-    u8 pad0[0x10];
-    u8 loaded[8];
-};
 struct MgrDDE0 {
     u8 pad0[0x34];
     s32 unk34;
     u8 pad38[0x88];
-    UnkC0_DDE0 *unkC0;
+    VmMainC0 *unkC0;
 };
 extern "C" s32 func_0000DDE0(MgrDDE0 *m, s32 slot, s32 maxSize) {
     if (m->unk34 == 3) {
-        m->unkC0->loaded[slot] = 0;
+        m->unkC0->flags[slot] = 0;
         return -1;
     }
     Str_00003E3C path;
@@ -1647,11 +1642,11 @@ extern "C" s32 func_0000DDE0(MgrDDE0 *m, s32 slot, s32 maxSize) {
     case 0:
     case 1:
     case 2:
-        return func_0000E85C(m->unkC0, slot, path, maxSize);
+        return m->unkC0->LoadTexture(slot, path, maxSize);
     case 4:
     case 5:
         if (m->unk34 == 1) {
-            m->unkC0->loaded[slot] = 0;
+            m->unkC0->flags[slot] = 0;
             return -1;
         } else {
             s32 r = func_0000ECAC(m->unkC0, slot, path, maxSize);
@@ -1678,29 +1673,20 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 extern char D_0002AAD4[];
 extern char D_0002AAEC[];
 extern char D_0002AB04[];
-struct UnkC0_DFEC {
-    u8 pad0[0x10];
-    u8 loaded[8];
-    paf::SurfaceRCPtr<paf::Surface> surf18;
-    paf::SurfaceRCPtr<paf::Surface> surf1C;
-    paf::SurfaceRCPtr<paf::Surface> surf20;
-    paf::MiconRCPtr<Mp_000094E4> mp24;
-    paf::MiconRCPtr<Mp_00009514> mp28;
-};
 struct MgrDFEC {
     u8 pad0[0x5C];
     paf::View *view;
     paf::PhXmBar *xmbar;
     u8 pad64[0x5C];
-    UnkC0_DFEC *unkC0;
+    VmMainC0 *unkC0;
 };
 extern "C" s32 func_0000DFEC(MgrDFEC *m, s32 slot) {
     switch (slot) {
     case 0:
-        m->unkC0->surf18 = 0;
+        m->unkC0->unk18 = 0;
         break;
     case 1:
-        m->unkC0->surf1C = 0;
+        m->unkC0->unk1C = 0;
         break;
     case 2: {
         paf::SurfaceRCPtr<paf::Surface> tex(0);
@@ -1718,19 +1704,19 @@ extern "C" s32 func_0000DFEC(MgrDFEC *m, s32 slot) {
             tex = 0;
             break;
         }
-        m->unkC0->surf20 = tex;
+        m->unkC0->unk20 = tex;
         break;
     }
     case 4:
-        m->unkC0->mp24 = 0;
+        m->unkC0->unk24 = 0;
         break;
     case 5:
-        m->unkC0->mp28 = 0;
+        m->unkC0->unk28 = 0;
         break;
     default:
         return -1;
     }
-    m->unkC0->loaded[slot] = 1;
+    m->unkC0->flags[slot] = 1;
     return 0;
 }
 #else
@@ -1814,9 +1800,9 @@ void func_0001C6D8(VshMainObj *obj, s32 arg1) {
 #if FW_VERSION == 100
 VmMainC0::~VmMainC0() {
     Reset();
-    if (unk4) sce_paf_private_free(unk4);
-    if (unk8) sce_paf_private_free(unk8);
-    if (unkC) sce_paf_private_free(unkC);
+    if (pixels[0]) sce_paf_private_free(pixels[0]);
+    if (pixels[1]) sce_paf_private_free(pixels[1]);
+    if (pixels[2]) sce_paf_private_free(pixels[2]);
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C788);

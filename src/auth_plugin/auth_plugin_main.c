@@ -233,7 +233,36 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00002FE8);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+static inline s32 GetDigit(const paf::PhNumSpin *spin) {
+    return spin->value;
+}
+
+void func_000009BC(s32 cancel, s32 plane) {
+    char buf[0x40];
+
+    if (cancel == 0) {
+        sce_paf_private_snprintf(buf, sizeof(buf), "%1d%1d%1d%1d", GetDigit(D_00001ED0[0]), GetDigit(D_00001ED0[1]),
+                                 GetDigit(D_00001ED0[2]), GetDigit(D_00001ED0[3]));
+        D_00001EA4 = buf;
+        if (D_00001E98 == D_00001EA4) {
+            func_0000015C(0);
+        } else {
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Back(true);
+            vsh::ShowButtonNavigation_Enter(false);
+            D_00001E90->PlaySound("snd_system_ng");
+            VWStr msg(scePaf_BB3CBD19(D_00001E8C, "msgauth_wrong_pswd", -1));
+            sceVshCommonGui_1A6F3382(plane, &msg, 2, func_00000238, 0, 0, plane);
+        }
+    } else {
+        D_00001E90->PlaySound("snd_cancel");
+        func_0000015C(1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000009BC);
+#endif
 #endif
 
 #if FW_VERSION < 260

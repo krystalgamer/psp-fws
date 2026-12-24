@@ -296,11 +296,11 @@ INCLUDE_ASM("nonmatchings/vshmain_e", func_000233F4);
 #endif
 
 void func_00023688(const char *path, paf::Image *img) {
-    paf::ImageSize sz;
+    paf::ImageExtent sz;
     sz = img->GetSize();
     paf::ImageBuffer buf = img->ToBuffer(true);
 
-    func_000233F4((s32) path, sz.width, sz.height, (s32) buf.pixels);
+    func_000233F4((s32) path, sz.w, sz.h, (s32) buf.pixels);
 }
 
 void func_000140FC(s32 arg0) {

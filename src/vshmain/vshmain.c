@@ -12948,11 +12948,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000233F4);
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 void func_00023688(const char *path, paf::Image *img) {
-    paf::ImageSize sz;
+    paf::ImageExtent sz;
     sz = img->GetSize();
     paf::ImageBuffer buf = img->ToBuffer(true);
 
-    func_000233F4((s32) path, sz.width, sz.height, (s32) buf.pixels);
+    func_000233F4((s32) path, sz.w, sz.h, (s32) buf.pixels);
 }
 #endif
 
