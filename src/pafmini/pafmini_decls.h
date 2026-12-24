@@ -7057,7 +7057,7 @@ s32 func_0003889C(struct Unk_func_0003889C_0 *arg0, struct Unk_func_0003889C_1 *
 s32 func_000393CC(void);
 s32 func_0003960C(struct Unk_func_0003960C_0 *arg0, s32 *arg1);
 s32 func_0003965C(struct Unk_func_0003965C_0 *arg0, s32 *arg1);
-void func_00039CE4(void *arg0);
+void func_00039CE4(struct PafStreamObj *arg0);
 void func_00039D0C(void *arg0);
 void func_00039D20(void *arg0);
 void func_0003A1B4(void);
@@ -7071,9 +7071,9 @@ s32 func_0003C8FC(u8 *arg0);
 void func_0003C95C(struct PafFileStream *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0003C994(void);
 void func_0003C9C8(struct PafFileStream *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_0003CB68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_0003CB68(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_0003D1F0(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_0003D420(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0003D5A4(struct Unk_func_0003D5A4_0 *arg0, s32 *arg1, s32 arg2);
 void func_0003DB7C(void *arg0);
 #if FW_VERSION == 100
@@ -7888,10 +7888,10 @@ void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
-void *func_0006BC8C(void *arg0, void *arg1);
+void *func_0006BC8C(struct PafIvec4 *arg0, void *arg1);
 #endif
 #if FW_VERSION == 100
-void *func_0006BCDC(void *arg0, void *arg1);
+void *func_0006BCDC(struct PafIvec4 *arg0, void *arg1);
 #endif
 s32 func_0006BD2C(struct Unk_func_0006BD2C_0 *arg0);
 s32 func_0006BD64(struct Unk_func_0006BD64_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
@@ -9387,7 +9387,7 @@ void func_000D433C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000D435C(s32, s32, s32);
 void func_000D4BD0(void);
 s32 func_000D5558(s32);
-s32 func_000D5660(void *arg0);
+s32 func_000D5660(struct PafImeDictObj *arg0);
 #if FW_VERSION != 100
 s32 func_000D5AD4(s32, s32, s32);
 #endif
@@ -9406,19 +9406,19 @@ s32 func_000D6124(void);
 void func_000D64DC(void);
 s32 func_000D662C(void *arg0);
 s32 func_000D750C(s32);
-u16 func_000D7564(void *arg0);
+u16 func_000D7564(struct PafImeDictObj *arg0);
 s32 func_000D77EC(s32 arg0, s32 arg1);
 s32 func_000D77FC(s32 *arg0, s32 arg1);
-s32 func_000D782C(void *arg0);
+s32 func_000D782C(struct PafImeDictObj *arg0);
 s32 func_000D7890(s32, s32, s32, s32);
 s32 func_000D7A54(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000D7F20(s32, s32, s32);
-void func_000D8010(void *arg0, s32 arg1);
-void func_000D8030(void *arg0, s32 arg1);
+void func_000D8010(struct PafImeDictObj *arg0, s32 arg1);
+void func_000D8030(struct PafImeDictObj *arg0, s32 arg1);
 s32 func_000D839C(s8 *arg0);
 s32 func_000D83F8(s32, s32, s32);
 u8 *func_000D846C(u8 *arg0, u8 *arg1);
-u32 func_000D84F8(void *arg0);
+u32 func_000D84F8(struct PafImeDictObj *arg0);
 s32 func_000D857C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000D8624(s32, s32, s32);
 s32 func_000D86E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

@@ -60,12 +60,12 @@ s32 func_00121374(void) {
 #endif
 
 #if FW_VERSION < 270
-s32 func_0012137C(void *arg0) {
+s32 func_0012137C(struct PafPsmf *arg0) {
     s32 var_a1;
 
     var_a1 = 0x80615001;
-    if ((((struct PafPsmf *) arg0)->flags & 0xF) == 0xF) {
-        var_a1 = ((struct PafPsmf *) arg0)->unkC;
+    if ((arg0->flags & 0xF) == 0xF) {
+        var_a1 = arg0->unkC;
     }
     return var_a1;
 }

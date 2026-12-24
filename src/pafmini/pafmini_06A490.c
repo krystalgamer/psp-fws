@@ -631,27 +631,27 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BC8C);
 #endif
 
 #if FW_VERSION == 100
-void *func_0006BC8C(void *arg0, void *arg1) {
+void *func_0006BC8C(struct PafIvec4 *arg0, void *arg1) {
     void *temp_a1;
     void *temp_v0;
 
     temp_v0 = (void *) ((struct PafWidgetLayout *) arg1)->appear;
     if (temp_v0 == NULL) {
-        ((struct PafIvec4 *) arg0)->x = 0;
+        arg0->x = 0;
         goto block_8;
     }
     temp_a1 = ((struct PafXmAppear *) temp_v0)->unk280;
     if (temp_a1 == NULL) {
-        ((struct PafIvec4 *) arg0)->x = 0;
+        arg0->x = 0;
 block_8:
-        ((struct PafIvec4 *) arg0)->y = 0;
-        ((struct PafIvec4 *) arg0)->z = 0;
-        ((struct PafIvec4 *) arg0)->w = 0;
+        arg0->y = 0;
+        arg0->z = 0;
+        arg0->w = 0;
     } else {
-        ((struct PafIvec4 *) arg0)->x = ((struct PafRectObj *) temp_a1)->x;
-        ((struct PafIvec4 *) arg0)->y = ((struct PafRectObj *) temp_a1)->y;
-        ((struct PafIvec4 *) arg0)->z = ((struct PafRectObj *) temp_a1)->z;
-        ((struct PafIvec4 *) arg0)->w = ((struct PafRectObj *) temp_a1)->w;
+        arg0->x = ((struct PafRectObj *) temp_a1)->x;
+        arg0->y = ((struct PafRectObj *) temp_a1)->y;
+        arg0->z = ((struct PafRectObj *) temp_a1)->z;
+        arg0->w = ((struct PafRectObj *) temp_a1)->w;
     }
     return arg0;
 }
@@ -660,27 +660,27 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BCDC);
 #endif
 
 #if FW_VERSION == 100
-void *func_0006BCDC(void *arg0, void *arg1) {
+void *func_0006BCDC(struct PafIvec4 *arg0, void *arg1) {
     void *temp_a1;
     void *temp_v0;
 
     temp_v0 = (void *) ((struct PafWidgetLayout *) arg1)->appear;
     if (temp_v0 == NULL) {
-        ((struct PafIvec4 *) arg0)->x = 0;
+        arg0->x = 0;
         goto block_8;
     }
     temp_a1 = ((struct PafXmAppear *) temp_v0)->unk284;
     if (temp_a1 == NULL) {
-        ((struct PafIvec4 *) arg0)->x = 0;
+        arg0->x = 0;
 block_8:
-        ((struct PafIvec4 *) arg0)->y = 0;
-        ((struct PafIvec4 *) arg0)->z = 0;
-        ((struct PafIvec4 *) arg0)->w = 0;
+        arg0->y = 0;
+        arg0->z = 0;
+        arg0->w = 0;
     } else {
-        ((struct PafIvec4 *) arg0)->x = ((struct PafRectObj *) temp_a1)->x;
-        ((struct PafIvec4 *) arg0)->y = ((struct PafRectObj *) temp_a1)->y;
-        ((struct PafIvec4 *) arg0)->z = ((struct PafRectObj *) temp_a1)->z;
-        ((struct PafIvec4 *) arg0)->w = ((struct PafRectObj *) temp_a1)->w;
+        arg0->x = ((struct PafRectObj *) temp_a1)->x;
+        arg0->y = ((struct PafRectObj *) temp_a1)->y;
+        arg0->z = ((struct PafRectObj *) temp_a1)->z;
+        arg0->w = ((struct PafRectObj *) temp_a1)->w;
     }
     return arg0;
 }

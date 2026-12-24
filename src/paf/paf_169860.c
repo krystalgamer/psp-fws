@@ -34,14 +34,14 @@ s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION < 200
-u8 func_00121A34(void *arg0) {
-    return ((struct PafPsmf *) arg0)->ep[0x11];
+u8 func_00121A34(struct PafPsmf *arg0) {
+    return arg0->ep[0x11];
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-u8 func_0010F1A0(void *arg0) {
-    return ((struct PafPsmf *) arg0)->stream[5];
+u8 func_0010F1A0(struct PafPsmf *arg0) {
+    return arg0->stream[5];
 }
 #endif
 
