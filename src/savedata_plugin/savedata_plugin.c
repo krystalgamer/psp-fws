@@ -1372,17 +1372,17 @@ extern const float D_000208A4;
 extern "C" void func_00001B90(paf::PhWidget *w) {
     SuPageCtx *o = D_00022EE0;
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
-    void *t = ((SuPageCtx *)(o))->pageMgr;
-    ((SuPageCtx *)o)->list = l;
+    void *t = o->pageMgr;
+    o->list = l;
     ((SuJobCtx *)t)->Reset((s32) D_00022EE0, l->unk334);
-    ((SuPageCtx *)o)->list->SetItemType(7, 0xFFFF);
-    ((SuPageCtx *)o)->list->SetItemNum(0);
-    paf::PhXmList *y = ((SuPageCtx *)o)->list;
+    o->list->SetItemType(7, 0xFFFF);
+    o->list->SetItemNum(0);
+    paf::PhXmList *y = o->list;
     y->vfunc54(1, 0.0f);
     y->KillTimerCB(0x1000003);
-    paf::PhXmList *z = ((SuPageCtx *)o)->list;
+    paf::PhXmList *z = o->list;
     z->ShowFade(D_000208A4, 1, 0);
-    func_00000DC0(((SuPageCtx *)o)->list, 0.0f);
+    func_00000DC0(o->list, 0.0f);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);
@@ -1402,25 +1402,25 @@ extern "C" char D_00021A60[], D_00021A70[], D_00021A80[];
 extern "C" s32 func_00012868(void *list, s32 id, void *tbl);
 
 extern "C" void func_00001C50(void *arg0, SdItem1C50 *item) {
-    Sd1C50 *o = (Sd1C50 *) D_00022EE0;
-    if (func_00009FAC((SuStateObj *)(o->unk28)) <= 0) return;
+    SuPageCtx *o = D_00022EE0;
+    if (func_00009FAC((SuStateObj *)(o->table)) <= 0) return;
     if (item->id == -1) return;
-    o->unk38->SetStyle((item->id << 16) | 1, 0x19, 0);
+    o->list->SetStyle((item->id << 16) | 1, 0x19, 0);
     {
-        paf::PhWidget *l = o->unk38;
-        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A60), (item->id << 16) | 1);
+        paf::PhWidget *l = o->list;
+        l->SetTexture(o->host->GetView24()->GetTexture(D_00021A60), (item->id << 16) | 1);
     }
-    o->unk38->SetStyle((item->id << 16) | 7, 0x19, 0);
+    o->list->SetStyle((item->id << 16) | 7, 0x19, 0);
     {
-        paf::PhWidget *l = o->unk38;
-        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A70), (item->id << 16) | 7);
+        paf::PhWidget *l = o->list;
+        l->SetTexture(o->host->GetView24()->GetTexture(D_00021A70), (item->id << 16) | 7);
     }
-    o->unk38->SetStyle((item->id << 16) | 0xE, 0x19, 0);
+    o->list->SetStyle((item->id << 16) | 0xE, 0x19, 0);
     {
-        paf::PhWidget *l = o->unk38;
-        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A80), (item->id << 16) | 0xE);
+        paf::PhWidget *l = o->list;
+        l->SetTexture(o->host->GetView24()->GetTexture(D_00021A80), (item->id << 16) | 0xE);
     }
-    func_00012868(o->unk20, item->id, ((Sd1C50 *) D_00022EE0)->unk28);
+    func_00012868(o->pageMgr, item->id, D_00022EE0->table);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001C50);
@@ -1452,13 +1452,13 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
 
     if (arg1->unk0C != -1) {
         temp_s0 = D_00022EE0;
-        if (sce_paf_private_strcmp((const char *) func_0001351C((s32)((SuPageCtx *)temp_s0)->host), (const char *) &D_0002197C) == 0) {
-            if (((SuEntryTable *)((SuPageCtx *)(temp_s0))->table)->ready == 1) {
-                func_000040D0((SuStateObj *)((SuPageCtx *)(((SuPageCtx *)(temp_s0))->pageMgr))->unk58);
-                func_0000FD8C((ObjFD8C *)((SuPageCtx *)temp_s0)->unk2C, arg0, arg1->unk0C);
-                temp_a0 = ((SuPageCtx *)(temp_s0))->pageMgr;
+        if (sce_paf_private_strcmp((const char *) func_0001351C((s32)temp_s0->host), (const char *) &D_0002197C) == 0) {
+            if (((SuEntryTable *)temp_s0->table)->ready == 1) {
+                func_000040D0((SuStateObj *)((SuPageCtx *)(temp_s0->pageMgr))->unk58);
+                func_0000FD8C((ObjFD8C *)temp_s0->unk2C, arg0, arg1->unk0C);
+                temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(temp_a0))->vptr))->fn0C)(temp_a0, arg0);
-                func_00005FCC((s32) ((SuPageCtx *)(temp_s0))->pageMgr, arg0);
+                func_00005FCC((s32) temp_s0->pageMgr, arg0);
             }
         }
     }
@@ -1480,11 +1480,11 @@ extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     void **c;
     if ((arg1->flags >> 8) & 0x80) return;
     o = D_00022EE0;
-    if (((SuEntryTable *)((SuPageCtx *)o)->unk24)->loaded == 0) return;
-    if (func_00009FAC((SuStateObj *)(((SuPageCtx *)(o))->table)) == 0) return;
+    if (((SuEntryTable *)o->unk24)->loaded == 0) return;
+    if (func_00009FAC((SuStateObj *)(o->table)) == 0) return;
     func_000022C8(8);
-    (paf::PhWidget *)((SuPageCtx *)o)->list->SetAnim(0x1000001, D_000208B0, 0.0f, 4, vec4(D_000208A8, 0.0f, 0.0f, D_000208AC));
-    SuHost *h = ((SuPageCtx *)o)->host;
+    (paf::PhWidget *)o->list->SetAnim(0x1000001, D_000208B0, 0.0f, 4, vec4(D_000208A8, 0.0f, 0.0f, D_000208AC));
+    SuHost *h = o->host;
     func_000111A4((SuOptionMenu *)(h), (s32) (void *)h->GetView24(), (s32) D_00021A90, (s32) D_00021AA4, 0, (s32) D_00021AB4, 0);
 }
 
