@@ -358,7 +358,11 @@ void func_0000025C(paf::View *view)
     }
 
     D_0000F16C = 0;
+#if FW_VERSION == 100
+    D_0000F0B0.e.unk0 = 0;
+#else
     D_0000F0B0 = 0;
+#endif
     func_00000790();
     if (param != 0) {
         D_0000F164 = 1;
@@ -4226,18 +4230,7 @@ void func_00006B90(s32 arg0) {
 #if FW_VERSION == 100
 /* static-init globals: a 0x288-byte object whose implicit constructor (0x5364) only
    runs its members' empty inline constructors, then a surface pointer and two strings */
-class Elem_0000F0B0 {
-public:
-    Elem_0000F0B0() {}
-};
-
-class Class_0000F0B0 {
-public:
-    Elem_0000F0B0 e;
-    u32 unk4[0xA1];
-};
-
-Class_0000F0B0 g_0000F0B0 __asm__("D_0000F0B0");
+Class_0000F0B0 D_0000F0B0;
 paf::SurfaceRCPtr<paf::Surface> D_0000F338;
 VWStr D_0000F33C(D_00012110);
 VWStr D_0000F348(D_00012110);

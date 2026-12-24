@@ -727,7 +727,22 @@ extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
 extern OskKeyChars *D_0000F05C[6];
 extern s32 D_0000F0A0;
+#if defined(__cplusplus) && FW_VERSION == 100
+class Elem_0000F0B0 {
+public:
+    Elem_0000F0B0() {}
+    u8 unk0;
+};
+
+class Class_0000F0B0 {
+public:
+    Elem_0000F0B0 e;
+    u32 unk4[0xA1];
+};
+extern Class_0000F0B0 D_0000F0B0;
+#else
 extern u8 D_0000F0B0;
+#endif
 extern vec4 D_0000F0C0[8];
 extern vec4 D_0000F0D0;
 extern vec4 D_0000F0E0;
