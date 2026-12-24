@@ -7536,9 +7536,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DEA8);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DF10);
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
-    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+    return (s32) ((cxxp1 << bitsPerEntry) + 7) >> 3;
 }
 #endif
 
@@ -7644,11 +7642,10 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
 
 #if FW_VERSION == 282
 s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
-    struct Unk_scePaf_0598FFD6_0 *arg0 = (struct Unk_scePaf_0598FFD6_0 *) this;
     if (mode != 1) {
-        return arg0->unk42;
+        return activePage0;
     }
-    return arg0->unk44;
+    return activePage1;
 }
 #endif
 
@@ -7995,9 +7992,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB580);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB680);
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
-    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+    return (s32) ((cxxp1 << bitsPerEntry) + 7) >> 3;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB700);

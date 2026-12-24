@@ -132,9 +132,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C52C);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C594);
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
-    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+    return (s32) ((cxxp1 << bitsPerEntry) + 7) >> 3;
 }
 #endif
 
@@ -644,11 +642,10 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
 
 #if FW_VERSION == 282
 s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
-    struct Unk_scePaf_0598FFD6_0 *arg0 = (struct Unk_scePaf_0598FFD6_0 *) this;
     if (mode != 1) {
-        return arg0->unk42;
+        return activePage0;
     }
-    return arg0->unk44;
+    return activePage1;
 }
 #endif
 
@@ -874,32 +871,17 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4LockEi);
 #endif
 
 #if FW_VERSION == 100
-struct SurfUnlock {
-    u8 pad0[0x2C];
-    u8 unk2C;
-    u8 pad2D[0x13];
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    u8 pad4C[8];
-    u8 unk54;
-    u8 pad55[3];
-    void *unk58;
-    s32 pad5C;
-    void *unk60;
-};
 extern "C" u8 *func_000C516C(u32);
 extern "C" void func_000C5B34(void *, void *, void *, s32);
 int paf::Surface::Unlock() {
-    SurfUnlock *s = (SurfUnlock *) this;
     PafSemaLock lock(&D_0013BA34);
 
-    if (s->unk54 != 0) {
-        s->unk2C = 1;
-        s->unk54 = 0;
-        PafSemaLock lock2((s32 *) func_000C516C((u32) s->unk60));
-        if (s->unk60 != 0 && s->unk58 != 0) {
-            func_000C5B34(s, s->unk60, s->unk58, s->unk40 * s->unk48);
+    if (locked != 0) {
+        dirty = 1;
+        locked = 0;
+        PafSemaLock lock2((s32 *) func_000C516C((u32) buf60));
+        if (buf60 != 0 && buf58 != 0) {
+            func_000C5B34(this, buf60, buf58, pageSize * pageCount);
         }
     }
 }
@@ -1009,32 +991,20 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
 #if FW_VERSION < 270 || FW_VERSION == 282
 
 #if FW_VERSION == 100
-struct SurfCopy {
-    u8 pad0[8];
-    s32 unk8;
-    u8 padC[0xC];
-    s32 unk18;
-    s32 unk1C;
-    ImageOrder unk20;
-    u8 pad24[0x20];
-    s32 unk44;
-    s32 unk48;
-};
 int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int srcPage) {
-    SurfCopy *self = (SurfCopy *) this;
-    if (srcPage < 0 || src.ptr == 0 || srcPage >= ((SurfCopy *) src.ptr)->unk48) {
+    if (srcPage < 0 || src.ptr == 0 || srcPage >= src.ptr->pageCount) {
         return 0x66;
     }
-    if (((SurfCopy *) src.ptr)->unk8 != self->unk8 ||
-        ((SurfCopy *) src.ptr)->unk18 != self->unk18 ||
-        ((SurfCopy *) src.ptr)->unk1C != self->unk1C) {
+    if (src.ptr->mode != mode ||
+        src.ptr->width != width ||
+        src.ptr->height != height) {
         return 0x67;
     }
     void *row = (void *) func_0011DE74((Surf11DE74 *)src.ptr, srcPage);
     if (row == 0) {
         return 0x64;
     }
-    return Copy(page, row, ((SurfCopy *) src.ptr)->unk20, ((SurfCopy *) src.ptr)->unk44);
+    return Copy(page, row, src.ptr->order, src.ptr->stride);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
