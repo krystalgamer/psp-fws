@@ -779,9 +779,9 @@ extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
     s32 sp0, sp4;
     func_0000978C(s->unk1C, (s32)&sp0, (s32)&sp4);
     if (sp4 == 1) {
-        func_0000BDF0(a1->unk18, (void (*)(void *, void *))func_000080E0, a1, 0);
+        func_0000BDF0((SuJobCtx *)a1->unk18, (void (*)(void *, void *))func_000080E0, a1, 0);
     } else {
-        func_0000BDF0(a1->unk18, (void (*)(void *, void *))&func_000077F8, a1, 0);
+        func_0000BDF0((SuJobCtx *)a1->unk18, (void (*)(void *, void *))&func_000077F8, a1, 0);
     }
 }
 #else
@@ -795,7 +795,7 @@ void func_00007798(s32 arg0, SuStateObj *arg1) {
         } else {
             Job_Cancel(0, D_00021CB0);
         }
-        func_0000BDF0(arg1->unk18, (s32) &func_000077F8, (s32) arg1, 0);
+        func_0000BDF0((SuJobCtx *)arg1->unk18, (s32) &func_000077F8, (s32) arg1, 0);
     }
 }
 

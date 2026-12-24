@@ -1428,11 +1428,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022550);
 
 #if FW_VERSION < 282
 #if FW_VERSION < 201
-void func_0000B090(void * arg0, paf::PhWidget *arg1) {
+void func_0000B090(SuJobCtx *arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
     arg1->KillTimerCB(v->back().unk4);
     func_0000B518((SuStateObj *)(v));
-    ((SuJobCtx *)arg0)->unk20 = 0;
+    arg0->unk20 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B090);
@@ -1560,14 +1560,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DCAC);
 #endif
 
 #if FW_VERSION < 201
-void func_0000DD2C(s32 arg0, void *arg1) {
-    Elem20 *e = &((Vec20 *) ((u8 *) ((SuJobCtx *)arg1)->unk14 + 0x24))->back();
+void func_0000DD2C(s32 arg0, SuJobCtx *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) arg1->unk14 + 0x24))->back();
     if (e->unkC != 0) {
         func_00010104(2, 0);
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *)((SuJobCtx *)arg1)->unk14)->unk21 = 0;
+    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
@@ -2105,16 +2105,16 @@ void func_0000CB34(SuStateObj *arg0) {
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-void func_0000BDF0(void *o, void (*fn)(void *, void *), void *a, void *b) {
+void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
-    s32 last = ((SuJobCtx *)o)->unk0C - 1;
+    s32 last = o->unk0C - 1;
     s32 n = v->count - 1;
 
     if (func_0000BC04((SuStateObj *)(o)) != 0) {
         return;
     }
-    if (((SuPageCtx *)(((SuJobCtx *)o)->unk04))->unk51 == 0) {
-        ((SuPageCtx *)(((SuJobCtx *)o)->unk04))->unk51 = 1;
+    if (((SuPageCtx *)(o->unk04))->unk51 == 0) {
+        ((SuPageCtx *)(o->unk04))->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -2135,7 +2135,7 @@ void func_0000BDF0(void *o, void (*fn)(void *, void *), void *a, void *b) {
         p->a = a;
         p->b = b;
     }
-    ((SuJobCtx *)o)->unk38 = Job_Start(0, (s32 *) func_0000B9D8, o, -1, -1, (s32 *) &func_0000BB78);
+    o->unk38 = Job_Start(0, (s32 *) func_0000B9D8, o, -1, -1, (s32 *) &func_0000BB78);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BDF0);
