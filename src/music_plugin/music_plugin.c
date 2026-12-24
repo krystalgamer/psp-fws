@@ -1789,7 +1789,7 @@ void func_00011130(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = func_0001C970(D_00061E1C) == 0;
-    func_0001C918((MusicMainObj *)D_00061E1C, temp_s0);
+    func_0001C918(D_00061E1C, temp_s0);
     func_00011228(temp_s0);
 }
 

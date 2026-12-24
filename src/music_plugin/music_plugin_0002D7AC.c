@@ -1483,7 +1483,7 @@ extern "C" s32 vshVaudioChRelease(void);
 extern "C" s32 func_00030DE4(s32);
 
 extern "C" s32 func_000301C4(s32 a0) {
-    if ((((G63044 *)D_00063044)->state != 1) | (a0 != 1)) {
+    if ((D_00063044[0] != 1) | (a0 != 1)) {
         return 0xA1FAFFC;
     }
     sce_paf_private_free(D_00063040);
@@ -1495,10 +1495,10 @@ extern "C" s32 func_000301C4(s32 a0) {
     if (r != 0) return func_00030DE4(r);
     r = sceKernelDeleteEventFlag(D_0006303C);
     if (r != 0) return func_00030DE4(r);
-    if (((G63044 *)D_00063044)->ch != -1) {
+    if (D_00063044[2] != -1) {
         vshVaudioChRelease();
     }
-    ((G63044 *)D_00063044)->state = 0;
+    D_00063044[0] = 0;
     return 0;
 }
 #else

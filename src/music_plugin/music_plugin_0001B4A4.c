@@ -467,8 +467,8 @@ s32 func_0001C638(MusicPlayerObj *arg0) {
     return var_v1;
 }
 
-void func_0001C66C(s32 arg0) {
-    func_0001C7C4(arg0, func_0001C7B4(arg0));
+void func_0001C66C(MusicPlayerObj *arg0) {
+    func_0001C7C4((struct Obj_1C7C4 *)arg0, func_0001C7B4(arg0));
     func_0001EE3C();
 }
 #endif
@@ -492,8 +492,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001CF38);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C7B4(s32 arg0) {
-    return ((MusicMainObj *)arg0)->unk10 & ~8;
+s32 func_0001C7B4(MusicPlayerObj *arg0) {
+    return arg0->unk10 & ~8;
 }
 #endif
 
@@ -555,7 +555,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C8B8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C918(MusicMainObj *obj, s32 arg1) {
+s32 func_0001C918(MusicPlayerObj *obj, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -566,7 +566,7 @@ s32 func_0001C918(MusicMainObj *obj, s32 arg1) {
         var_v1 = temp_v0 | 8;
     }
     obj->unk10 = var_v1;
-    func_0001C7C4((s32)obj, func_0001C7B4((s32)obj));
+    func_0001C7C4((struct Obj_1C7C4 *)obj, func_0001C7B4(obj));
     return 0;
 }
 #endif
@@ -576,8 +576,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C918);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C970(s32 arg0) {
-    return (((MusicPlayerObj *)arg0)->unk10 >> 3) & 1;
+s32 func_0001C970(MusicPlayerObj *arg0) {
+    return (arg0->unk10 >> 3) & 1;
 }
 #endif
 
@@ -745,11 +745,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001E360);
 #endif
 
 #if FW_VERSION == 103
-s32 func_0001D6A8(void *arg0, s32 arg1) {
-    if (((((MusicPlayerObj *)arg0)->unk41C == arg1) | (arg1 == 0)) != 0) {
-        ((MusicPlayerObj *)arg0)->unk15 = 0;
-        ((MusicPlayerObj *)arg0)->unk418 = 0;
-        ((MusicPlayerObj *)arg0)->unk41C = 0;
+s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
+    if (((arg0->unk41C == arg1) | (arg1 == 0)) != 0) {
+        arg0->unk15 = 0;
+        arg0->unk418 = 0;
+        arg0->unk41C = 0;
     }
     return 0;
 }
