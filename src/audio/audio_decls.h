@@ -15,6 +15,8 @@ static inline u32 pspShiftK1(void) {
     return oldK1;
 }
 
+#define unlikely(x) __builtin_expect(!!(x), 0)
+
 static inline void pspSync(void) {
     __asm__ __volatile__("sync");
 }

@@ -75,7 +75,103 @@ g_audio.flags &= ~(1 << arg); HW(0xBE000004) = (s8)g_audio.flags;
 INCLUDE_ASM("nonmatchings/audio", dmaUpdate);
 #endif
 
+#if FW_VERSION < 150
+#define PHYS_ADDR(p) __builtin_allegrex_ext((u32)(p), 0, 29)
+#define KUNCACHED_ADDR(p) __builtin_allegrex_ins(0xA0000000, (u32)(p), 0, 29)
+#define CLIP16(x) __builtin_allegrex_max(__builtin_allegrex_min(x, 0x7FFF), -0x8000)
+
+/* mixes 64 stereo samples of the 8 PCM channels into the half of the output buffer the DMA is not reading */
+s32 audioMixerThread(SceSize args, void *argp) {
+    s32 mixBuf[128];
+    SceAudio *physAudio;
+    SceAudio *uncachedAudio;
+    SceAudio *audio;
+    SceAudioChannel *chanEnd;
+    u32 limit;
+    s32 ret;
+
+    memset(mixBuf, 0, sizeof(mixBuf));
+    physAudio = (SceAudio *)PHYS_ADDR(&g_audio);
+    uncachedAudio = (SceAudio *)KUNCACHED_ADDR(&g_audio);
+    audio = &g_audio;
+    limit = (u32)&physAudio->buf240[16];
+    chanEnd = &audio->chans[8];
+    while (sceKernelWaitEventFlag(audio->evFlagId[0], 1, 0x21, NULL, NULL) >= 0) {
+        s32 bits = 0;
+        s32 *mix = NULL;
+        s32 i = -8;
+
+        do {
+            SceAudioChannel *ch = &chanEnd[i];
+            s16 *buf = ch->buf;
+
+            i++;
+            if (buf != NULL) {
+                s32 count = ch->curSampleCnt;
+                s32 step = ch->bytesPerSample;
+                s32 left = ch->leftVol;
+                s32 right = ch->rightVol;
+                s32 n = __builtin_allegrex_min(count, 64);
+                s32 *end = &mixBuf[n * 2];
+
+                mix = mixBuf;
+                n = count - n;
+                do {
+                    mix[0] += (buf[0] * left) >> 7;
+                    buf = (s16 *)((u8 *)buf + step);
+                    mix += 2;
+                    mix[-1] += (buf[-1] * right) >> 7;
+                } while (mix != end);
+                ch->curSampleCnt = n;
+                if (unlikely(n == 0)) {
+                    bits |= 2 << (i + 7);
+                    buf = NULL;
+                }
+                ch->buf = buf;
+            }
+        } while (i < 0);
+
+        if (mix != NULL) {
+            u32 *dma = audio->dmaPtr[0];
+            s32 shift = audio->volumeOffset;
+            u32 half = dma[8] < limit;
+            u32 *out = (u32 *)&uncachedAudio->buf0[half * 256];
+
+            mix = mixBuf - 128;
+            do {
+                s32 l = mix[128];
+                s32 r = mix[129];
+
+                l >>= shift;
+                r >>= shift;
+                mix[128] = 0;
+                mix += 2;
+                mix[127] = 0;
+                l = CLIP16(l);
+                l = __builtin_allegrex_ins(l, CLIP16(r), 16, 16);
+                out++;
+                out[-1] = l;
+            } while (mix != mixBuf);
+            uncachedAudio->dmaLink[half * 2 + 1].next = 0;
+            ret = sceKernelDmaOpConcatenate(dma, &physAudio->dmaLink[half * 2]);
+            if (ret < 0) {
+                ret = sceKernelCpuSuspendIntr();
+                updateAudioBuf(0);
+                sceKernelCpuResumeIntr(ret);
+            }
+            sceKernelSetEventFlag(audio->evFlagId[0], bits);
+        } else {
+            ret = sceKernelCpuSuspendIntr();
+            audio->flags &= ~1;
+            sceKernelCpuResumeIntr(ret);
+        }
+    }
+    sceKernelExitThread(0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", audioMixerThread);
+#endif
 
 #if FW_VERSION < 201
 s32 audioOutputDmaCb(s32 unused, s32 arg1) {
