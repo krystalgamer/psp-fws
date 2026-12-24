@@ -3726,12 +3726,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082C18);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082D88);
 #else
-void func_00082D88(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
+void func_00082D88(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
     temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
-    temp_a0 = ((struct PafXmAppear *) arg0)->unk1E8;
+    temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 6, 0x14, (st->unk480 * (D_000DA37C - temp_f2)) + (st->unk490 * temp_f2));
 }
 
@@ -3824,12 +3824,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008304C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083510);
 #else
-void func_00083510(void *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
+void func_00083510(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
     temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
-    temp_a0 = ((struct PafXmAppear *) arg0)->unk1E8;
+    temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (D_000DA398 - temp_f2)) + (st->unk610 * temp_f2));
 }
 #endif

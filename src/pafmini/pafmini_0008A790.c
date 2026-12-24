@@ -854,7 +854,7 @@ void Surf_A80E4::Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 u
 extern "C" s32 func_0008DD44(s32 *arg0) {
     s32 r = 0x64;
     if (__builtin_expect(arg0[0x18] != 0, 1)) {
-        func_000A82B4(arg0);
+        func_000A82B4((struct PafSurfaceObj *)arg0);
         D_0010FC2C = arg0;
         r = 0;
     }
@@ -864,15 +864,15 @@ extern "C" s32 func_0008DD44(s32 *arg0) {
 Class_000DB0D8::~Class_000DB0D8() {
 }
 
-void func_000A82B4(void *arg0) {
+void func_000A82B4(struct PafSurfaceObj *arg0) {
     s32 temp_a4;
     s32 temp_v0;
 
-    temp_a4 = ((struct PafSurfaceObj *) arg0)->buf;
-    if ((temp_a4 != 0) && ((u32) ((struct PafSurfaceObj *) arg0)->mode8 < 4U)) {
+    temp_a4 = arg0->buf;
+    if ((temp_a4 != 0) && ((u32) arg0->mode8 < 4U)) {
         if (D_0010FC20 == 0) {
-            sceGuDispBuffer(((struct PafSurfaceObj *) arg0)->width, ((struct PafSurfaceObj *) arg0)->height1C, temp_a4 + (((struct PafSurfaceObj *) arg0)->pitch * ((struct PafSurfaceObj *) arg0)->unk4C) + 0xFC000000, (s32) (((struct PafSurfaceObj *) arg0)->unk44 * 8) >> ((struct PafSurfaceObj *) arg0)->bppShift);
-            temp_v0 = ((struct PafSurfaceObj *) arg0)->unk78;
+            sceGuDispBuffer(arg0->width, arg0->height1C, temp_a4 + (arg0->pitch * arg0->unk4C) + 0xFC000000, (s32) (arg0->unk44 * 8) >> arg0->bppShift);
+            temp_v0 = arg0->unk78;
             if (temp_v0 == 0) {
 
             } else {

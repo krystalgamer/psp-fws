@@ -3276,8 +3276,8 @@ void func_00020020(struct Unk_func_00020020_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0004054C(void *arg0) {
-    return ((struct PafJpegCtx *) arg0)->unk408;
+s32 func_0004054C(struct PafJpegCtx *arg0) {
+    return arg0->unk408;
 }
 #endif
 

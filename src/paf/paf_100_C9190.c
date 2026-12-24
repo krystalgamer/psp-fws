@@ -67,10 +67,10 @@ s32 AtokEngine_100::Reset() {
     return 0;
 }
 
-s32 func_000C9274(void *arg0, s16 arg1) {
+s32 func_000C9274(struct PafJpegDecObj *arg0, s16 arg1) {
     s32 temp_a0;
 
-    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
+    temp_a0 = (s32) arg0->stateDB4;
     func_0012592C((S972 *)(temp_a0), 0x109, 0x111, (s32) arg1, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }

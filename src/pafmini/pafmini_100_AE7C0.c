@@ -5,10 +5,10 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-s32 func_000AE7C0(void *arg0, s16 arg1) {
+s32 func_000AE7C0(struct PafJpegDecObj *arg0, s16 arg1) {
     s32 temp_a0;
 
-    temp_a0 = (s32) ((struct PafJpegDecObj *) arg0)->stateDB4;
+    temp_a0 = (s32) arg0->stateDB4;
     func_000972A8((S972 *)(temp_a0), 0x109, 0x111, (s32) arg1, (u16 *)(temp_a0 + 0x3C4));
     return 0;
 }

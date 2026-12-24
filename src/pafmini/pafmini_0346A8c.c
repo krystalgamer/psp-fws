@@ -406,8 +406,8 @@ s32 FontObj_100::Update() {
     this->scale = (sz != 0.0f) ? (this->size / sz) : 0.0f;
 }
 
-void func_00041D80(void *arg0) {
-    func_00041E00(((struct PafFontSlot *) arg0)->unk10);
+void func_00041D80(struct PafFontSlot *arg0) {
+    func_00041E00(arg0->unk10);
 }
 
 extern "C" float func_000373B0(s32, s32 *);
