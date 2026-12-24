@@ -1391,36 +1391,32 @@ struct VWAlloc4B2C {
     ~VWAlloc4B2C() {}
 };
 
-struct VWStr4B2C : VWStr {
-    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) { buf = (u16 *)&PRX_ZERO_W; len = 0; }
-    VWStr4B2C(const u16 *str, const VWAlloc4B2C &a = VWAlloc4B2C()) {
-        buf = (u16 *)&PRX_ZERO_W; len = 0;
-        Assign(str);
-    }
-    ~VWStr4B2C() {
-        ((Str_000038CC *)this)->~Str_000038CC();
+struct VWStr4B2C {
+    Str_000038CC str;
+    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) : str(Str_000038CC::NoInit()) { str.buf = (u16 *)&PRX_ZERO_W; str.len = 0; }
+    VWStr4B2C(const u16 *s, const VWAlloc4B2C &a = VWAlloc4B2C()) : str(Str_000038CC::NoInit()) {
+        str.buf = (u16 *)&PRX_ZERO_W; str.len = 0;
+        str.Assign(s);
     }
     VWStr4B2C &operator=(const VWStr4B2C &o) {
-        VWStr::operator=(o);
+        str.VWStr::operator=(o.str);
         return *this;
     }
 };
 
-struct VStr4B2C : VStr {
-    VStr4B2C() {}
-    VStr4B2C(const char *str, const VStrAlloc183B8 &a = VStrAlloc183B8()) {
-        buf = &PRX_ZERO; len = 0;
-        Assign(str);
-    }
-    ~VStr4B2C() {
-        ((Str_0000389C *)this)->~Str_0000389C();
+struct VStr4B2C {
+    Str_0000389C str;
+    VStr4B2C() : str(Str_0000389C::NoInit()) {}
+    VStr4B2C(const char *s, const VStrAlloc183B8 &a = VStrAlloc183B8()) : str(Str_0000389C::NoInit()) {
+        str.buf = &PRX_ZERO; str.len = 0;
+        str.Assign(s);
     }
 };
 
 static inline Str_000038CC FormatPct4B2C(float scale) {
     char pctBuf[0x10];
     sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
-    return func_000101C4((const char *const *)&VStr4B2C(pctBuf).buf);
+    return func_000101C4((const char *const *)&VStr4B2C(pctBuf).str.buf);
 }
 
 static inline paf::PhWidget *FindText4B2C(const char *name) {
@@ -1457,13 +1453,13 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
                 } else {
                     full = VWStr4B2C((const u16 *)((s32 (*)(paf::View *, const char *, s32))scePaf_BB3CBD19)((paf::View *)D_00031B30, D_000303AC, -1));
                 }
-                full.Append(D_00030318, sce_paf_private_wcslen((s32)D_00030318));
+                full.str.Append(D_00030318, sce_paf_private_wcslen((s32)D_00030318));
             }
             char pctBuf[0x10];
             sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
-            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)((const char *const *)&VStr4B2C(pctBuf).buf);
-            full.Append(pctW.buf, pctW.len);
-            ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.buf), 0);
+            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)((const char *const *)&VStr4B2C(pctBuf).str.buf);
+            full.str.Append(pctW.str.buf, pctW.str.len);
+            ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.str.buf), 0);
             paf::PhWidget *icon = (paf::PhWidget *)D_00031B30->FindWidget(D_00030324);
             if (icon != 0) {
                 icon->SetTexture(D_00031B30->GetTexture(texName), 0);
@@ -1522,7 +1518,7 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
             FileObj4B2C *fo = (FileObj4B2C *)item->v24();
             ((void (*)(VStr4B2C *, FileObj4B2C *))fo->vt[2])(&path, fo);
             Quad rc = { 0, 0, 0, 0 };
-            func_000118C0((s32)path.buf, thumbSz.w, thumbSz.h, rc, (void *)func_00005350, 0, true);
+            func_000118C0((s32)path.str.buf, thumbSz.w, thumbSz.h, rc, (void *)func_00005350, 0, true);
         }
 
         wFrame->SetSize(vec4(thumbVec.x + 20.0f, thumbVec.y + 20.0f, 0.0f, 1.0f));
