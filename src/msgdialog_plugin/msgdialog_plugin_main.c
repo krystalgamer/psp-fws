@@ -137,7 +137,12 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000244);
 void func_000002E8(paf::View *view) {
     s32 param;
 
-    param = MsgViewGetArg(view, "common_dialog_param");
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_00000414 &s = *(Str_00000414 *) arg.str;
+        s.~Str_00000414();
+    }
     D_00001310 = (MsgDialogParam *) param;
     if (param == 0) {
         D_00001A68 = 0;

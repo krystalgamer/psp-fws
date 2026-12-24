@@ -152,26 +152,12 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
-class OpArg {
-public:
-    s32 type;
-    s32 value;
-    VStr str;
-    u8 unk10[0x10];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-OpArg OpViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
 typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
-typedef struct OpArg OpArg;
 typedef struct PhCamera PhCamera;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;

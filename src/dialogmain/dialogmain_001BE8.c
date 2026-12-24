@@ -1085,7 +1085,12 @@ void func_000049C4(paf::View *view) {
     D_00008940_v100 = view;
     view->SetEventHandler(D_00008998_v100);
     view->SetInterface(1, D_00007FBC);
-    D_0000894C = (int) DmViewGetArg(view, D_000090D8);
+    {
+        paf::View::Argument arg = view->GetArg(D_000090D8);
+        D_0000894C = (int) arg;
+        Str_000010D4 &s = *(Str_000010D4 *) arg.str;
+        s.~Str_000010D4();
+    }
     paf::SetFormatStringCallback((const wchar_t *(*)(wchar_t)) func_00004BFC);
     if (D_0000894C == 0) {
         paf::View::InitParam param;
@@ -1119,7 +1124,12 @@ void func_000049C4(paf::View *view) {
         }
         paf::View::Load(param, 0);
     }
-    D_00008950.mode = (int) DmViewGetArg(view, D_00009134);
+    {
+        paf::View::Argument arg = view->GetArg(D_00009134);
+        D_00008950.mode = (int) arg;
+        Str_000010D4 &s = *(Str_000010D4 *) arg.str;
+        s.~Str_000010D4();
+    }
     func_0000230C();
     D_00008950.sub = 0;
     D_00008964 = 0;

@@ -52,9 +52,7 @@ namespace vsh {
 namespace paf {
 class PhXmList : public PhWidget {
 public:
-    static int UpdateItems();
-    /* (the same, called on a list) */
-    int UpdateItemsOf() __asm__("_ZN3paf8PhXmList11UpdateItemsEv");
+    int UpdateItems();
     void DeleteItem(int item, float time);
     static const char *WidgetType();
     int SetItemType(int, int);
@@ -1197,20 +1195,6 @@ public:
     virtual void v20();
     virtual PhNamed *Entry(); /* +0x24 */
 };
-#endif
-
-#ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
-   string member (same workaround as opening_plugin's OpArg) */
-class PhotoArg {
-public:
-    s32 type;
-    s32 value;
-    Str_0000389C str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-PhotoArg PhotoViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -4357,16 +4341,20 @@ void func_0000DF20(void);
 void func_0000DF48(void);
 M2C_UNK func_0000DF58(struct PhListOwner2 *arg);
 void func_0000E1B8(s32 arg0, s32 arg1);
-void func_0000E208(void);
-void func_0000E8D4(void);
+#ifdef __cplusplus
+void func_0000E208(paf::PhXmList *list);
+void func_0000E8D4(paf::PhXmList *list);
+#endif
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_0000E904(struct PhListOwner2 *o, bool anim);
 #else
 void func_0000E904(struct PhListOwner2 *o, bool anim);
 #endif
 void func_0000EBCC(s32 arg0, s32 arg1, s32 arg2);
-void func_0000EC50_v250(void);
-void func_0000ECD8(void);
+#ifdef __cplusplus
+void func_0000EC50_v250(paf::PhXmList *list);
+void func_0000ECD8(paf::PhXmList *list);
+#endif
 void func_0000EE0C(struct Unk_func_0000EE0C_0 *arg0);
 #ifdef __cplusplus
 PhItem *func_0000EE48(PhListOwner2 *o);

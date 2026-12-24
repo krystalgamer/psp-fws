@@ -1917,7 +1917,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002DF8);
 
 #if FW_VERSION < 150
 void func_00003224(paf::View *view) {
-    func_00002B70(PhotoViewGetArg(view, D_0002EDE4));
+    paf::View::Argument arg = view->GetArg(D_0002EDE4);
+    func_00002B70(arg);
+    Str_0000389C &s = *(Str_0000389C *) arg.str;
+    s.~Str_0000389C();
 }
 #endif
 
@@ -3859,8 +3862,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000E644);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000EC38);
 
-void func_0000ECD8(void) {
-    paf::PhXmList::UpdateItems();
+void func_0000ECD8(paf::PhXmList *list) {
+    list->UpdateItems();
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000ECF4);
@@ -3885,14 +3888,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000E6D0);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 350
-void func_0000E8D4(void) {
-    paf::PhXmList::UpdateItems();
+void func_0000E8D4(paf::PhXmList *list) {
+    list->UpdateItems();
 }
 #endif
 
 #if FW_VERSION == 250
-void func_0000EC50_v250(void) {
-    paf::PhXmList::UpdateItems();
+void func_0000EC50_v250(paf::PhXmList *list) {
+    list->UpdateItems();
 }
 #endif
 

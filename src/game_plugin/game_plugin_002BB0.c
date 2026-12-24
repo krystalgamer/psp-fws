@@ -894,7 +894,7 @@ void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
         ((vsh::MessageDialog *) D_00011684)->HideDelete();
         if (err != 0) {
             D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
-            GameSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Back(true);
             func_00006994(req->scene, err, func_000043D4, 0, 2);
         } else {
@@ -905,7 +905,7 @@ void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
             GameHideLabel(D_00011688_v100);
             GameHideLabel(D_0001168C);
             GameHideLabel(D_00011690);
-            GameSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Back(true);
             D_0001157C.unk8->PlaySound(D_00011B3C);
             sceVshCommonGui_1A6F3382(req->scene, &Str_00000E88Local((const u16 *) scePaf_BB3CBD19(D_0001157C.view, D_00011B50, -1)).str, 2, (void (*)(s32, paf::PhWidget *)) func_000043A4, 2, 0, 0);
@@ -1073,8 +1073,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004DF8);
 void func_00004EB0(paf::PhWidget *plane)
 {
     vsh::OptionMenu::Hide();
-    GameSetEnterString(vsh::GetString_Enter((Locale) -1));
-    GameSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
     D_0001157C.unk8->PlaySound(D_00011B3C);
