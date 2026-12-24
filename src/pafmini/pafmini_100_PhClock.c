@@ -103,54 +103,53 @@ struct W3_SDF {
 extern "C" const W3_SDF D_001051FC;
 
 int paf::PhClock::SetDateFormat(int fmt) {
-    PhClockLayout_SDF *self = (PhClockLayout_SDF *)this;
-    if (self->unk330 == 0) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    if (self->dateFormat == fmt) {
+    if (this->dateFormat == fmt) {
         return -1;
     }
     W3_SDF widths = D_001051FC;
-    self->dateFormat = fmt;
+    this->dateFormat = fmt;
     switch (fmt) {
     case 0x10:
-        self->order0 = 0;
-        self->order1 = 1;
-        self->order2 = 2;
+        this->order[0] = 0;
+        this->order[1] = 1;
+        this->order[2] = 2;
         break;
     case 0x40:
-        self->order0 = 1;
-        self->order1 = 2;
-        self->order2 = 0;
+        this->order[0] = 1;
+        this->order[1] = 2;
+        this->order[2] = 0;
         break;
     case 0x20:
-        self->order0 = 2;
-        self->order1 = 1;
-        self->order2 = 0;
+        this->order[0] = 2;
+        this->order[1] = 1;
+        this->order[2] = 0;
         break;
     default:
         return -1;
     }
     vec4 pos;
-    pos.x = (widths.v[self->order0] * 0.5f + -5.0f) * 11.0f;
+    pos.x = (widths.v[this->order[0]] * 0.5f + -5.0f) * 11.0f;
     pos.y = 11.0f;
     pos.z = 0.0f;
     pos.w = 1.0f;
-    setPosNow_SDF(self->widgets[self->order0], pos);
+    setPosNow_SDF(this->widgets[this->order[0]], pos);
 
-    pos.x += (widths.v[self->order0] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(self->sep0, pos);
+    pos.x += (widths.v[this->order[0]] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(this->sep0, pos);
 
-    pos.x += (widths.v[self->order1] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(self->widgets[self->order1], pos);
+    pos.x += (widths.v[this->order[1]] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(this->widgets[this->order[1]], pos);
 
-    pos.x += (widths.v[self->order1] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(self->sep1, pos);
+    pos.x += (widths.v[this->order[1]] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(this->sep1, pos);
 
-    pos.x += (widths.v[self->order2] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(self->widgets[self->order2], pos);
+    pos.x += (widths.v[this->order[2]] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(this->widgets[this->order[2]], pos);
 
-    self->unk360 = 1;
+    this->unk360 = 1;
     return 0;
 }
 #else
@@ -185,8 +184,7 @@ static inline void setDisp_TF(paf::PhWidget *w, bool on) {
     w->UpdateCameras();
 }
 
-extern "C" s32 scePaf_C6CF9352(void *self_, s32 fmt) {
-    PhClock_TF *self = (PhClock_TF *)self_;
+extern "C" s32 scePaf_C6CF9352(PhClock_TF *self, s32 fmt) {
     if (self->unk330 == 0) return -1;
     if (self->timeFormat == fmt) return -1;
     self->timeFormat = fmt;

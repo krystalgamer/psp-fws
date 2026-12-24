@@ -5,7 +5,7 @@
 
 #if FW_VERSION == 100
 Class_0019D238::~Class_0019D238() {
-    sceKernelDeleteThread((u32) ((struct PafThreadObj *) this)->threadId);
+    sceKernelDeleteThread(unk4);
 }
 
 /* lang: c++ */

@@ -1298,38 +1298,37 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7064);
 
 #if FW_VERSION == 100
 s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
-    PhSPrimStyleFields *s = (PhSPrimStyleFields *)this;
     if (style < 13) {
-        return s->render->SetStyle(style, v);
+        return this->render->SetStyle(style, v);
     }
     switch (style) {
     case 16:
-        s->f20 = v;
-        s->flags |= 0x10000;
+        this->pos = v;
+        this->flags |= 0x10000;
         break;
     case 18:
-        s->f30 = v;
-        s->flags |= 0x40000;
+        this->size = v;
+        this->flags |= 0x40000;
         break;
     case 19:
-        s->f40 = v;
+        this->color = v;
         break;
     case 21: {
         float x = v.x;
         float y = v.y;
-        s->f54 = y;
-        s->f50 = x;
+        this->uv.y = y;
+        this->uv.x = x;
         break;
     }
     case 22: {
         float x = v.x;
         float y = v.y;
-        s->f5C = y;
-        s->f58 = x;
+        this->uv.w = y;
+        this->uv.z = x;
         break;
     }
     case 23:
-        *(vec4 *)&s->f50 = v;
+        this->uv = v;
         break;
     default:
         return -1;
@@ -1572,22 +1571,21 @@ struct PhSPrim_557A4 {
 };
 
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
-    PhSPrim_557A4 *self = (PhSPrim_557A4 *) this;
-    self->f04 = -1;
-    self->render = &r;
-    self->vt = &D_000D7548;
-    self->f0C = true;
-    self->f10 = 1.0f;
-    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
-    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
-    func_0000A7CC((s32 *)&self->f64, 0);
-    self->f68 = 0;
-    self->fB0 = 0;
+    this->flags = -1;
+    this->render = &r;
+    this->unk0 = (u32)&D_000D7548;
+    *(bool *)&this->visible = true;
+    this->alpha = 1.0f;
+    ((Vec4_557A4 *)&this->pos)->set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Vec4_557A4 *)&this->size)->set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Vec4_557A4 *)&this->color)->set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Vec4_557A4 *)&this->uv)->set(0.0f, 0.0f, 1.0f, 1.0f);
+    func_0000A7CC(&this->tex, 0);
+    this->unk68 = 0;
+    this->unkB0 = 0;
     {
         SurfPtr_557A4 tmp(0);
-        func_0003D5A4((struct Unk_func_0003D5A4_0 *)self, (s32 *)&tmp, 0);
+        func_0003D5A4((struct Unk_func_0003D5A4_0 *)this, (s32 *)&tmp, 0);
     }
 }
 #else
@@ -1674,37 +1672,12 @@ void sceGuSpriteMode(s32, s32, s32, s32);
 void sceGuDrawSprite(s32, s32, s32, s32, s32, s32, s32);
 }
 
-struct Tex_SP {
-    u8 pad[0x18];
-    s32 w18;
-    s32 h1C;
-};
-
-struct SPrim_SP {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2C(const paf::PhWidget *);
-    u32 flags04;
-    void *render08;
-    u8 b0C;
-    u8 pad0D[3];
-    float alpha10;
-    u8 pad14[0x1C];
-    vec4 size30;
-    vec4 col40;
-    vec4 uv50;
-    u8 pad60[4];
-    Tex_SP *tex64;
-};
-
 int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 &inCol) {
-    SPrim_SP *self = (SPrim_SP *)this;
-    if (!self->b0C) {
+    if (!this->visible) {
         return 1;
     }
-    vec4 col = func_000A4B28((void *)&inCol, &self->col40);
-    col.w *= self->alpha10;
+    vec4 col = func_000A4B28((void *)&inCol, &this->color);
+    col.w *= this->alpha;
     if (col.w < 0.03f) {
         return 1;
     }
@@ -1713,22 +1686,23 @@ int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 
     abgr |= ((s32)(col.z * 255.0f) << 16);
     abgr |= ((s32)(col.w * 255.0f) << 24);
     func_000F6390(abgr);
-    if (((s32 (*)(void *, void *))func_0003D330)(self->render08, &self->tex64) == 0) {
+    if (((s32 (*)(void *, void *))func_0003D330)(this->render, &this->tex) == 0) {
         return -1;
     }
     sceGumPushMatrix();
-    self->v2C(w);
+    (*(void (**)(paf::PhSPrim *, const paf::PhWidget *))(this->unk0 + 0x2C))(this, w);
     float mat[16];
     sceGumStoreMatrix(mat);
     vec4 pt(-0.5f, 0.5f, 0.0f, 1.0f);
     vec4 out;
     ((void (*)(vec4 *, const void *, const vec4 *))func_0008B328)(&out, mat, &pt);
     pt = out;
-    float tw = (float)self->tex64->w18;
-    float th = (float)self->tex64->h1C;
-    s32 u0 = (s32)(tw * self->uv50.x);
-    s32 v0 = (s32)(th * self->uv50.y);
-    sceGuSpriteMode((s32)(tw * self->uv50.z), (s32)(th * self->uv50.w), (s32)self->size30.x, (s32)self->size30.y);
+    paf::Surface *tex = (paf::Surface *)this->tex;
+    float tw = (float)tex->width;
+    float th = (float)tex->height;
+    s32 u0 = (s32)(tw * this->uv.x);
+    s32 v0 = (s32)(th * this->uv.y);
+    sceGuSpriteMode((s32)(tw * this->uv.z), (s32)(th * this->uv.w), (s32)this->size.x, (s32)this->size.y);
     sceGuDrawSprite((s32)pt.x + scrW / 2, (s32)(-pt.y) + scrH / 2, (s32)pt.z, u0, v0, 0, 0);
     sceGumPopMatrix();
     return 0;
@@ -8439,38 +8413,36 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList6RedrawEv);
 
 #if FW_VERSION == 282
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk348;
-    if (arg0->unk34C < var_s0) {
+    var_s0 = this->unk348;
+    if (this->unk34C < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            arg0->unk0->unkD0(arg0, temp_a1);
-        } while (arg0->unk34C >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk34C >= var_s0);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk348;
-    if (arg0->unk34C < var_s0) {
+    var_s0 = this->unk348;
+    if (this->unk34C < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            arg0->unk0->unkCC(arg0, temp_a1);
-        } while (arg0->unk34C >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk34C >= var_s0);
     }
 }
 

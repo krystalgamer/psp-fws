@@ -1074,20 +1074,19 @@ struct Clock_DC0FC {
     s32 f3C8;
 };
 paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
-    Clock_DC0FC *self = (Clock_DC0FC *) this;
-    self->f330 = 0;
-    self->f334 = 0;
-    self->f354 = -1;
-    self->f358 = -1;
-    self->f35C = 1;
-    self->f360 = 1;
-    new (&self->f364) VStr_DC0FC();
-    new (&self->f370) VStr_DC0FC();
-    new (&self->sr) SRender_DC0FC();
-    self->f14 |= 0x590;
-    self->f3C8 = 0;
+    this->unk330 = 0;
+    this->unk334 = 0;
+    this->dateFormat = -1;
+    this->unk358 = -1;
+    this->unk35C = 1;
+    this->unk360 = 1;
+    new (this->f364) VStr_DC0FC();
+    new (this->f370) VStr_DC0FC();
+    new (this->sr) SRender_DC0FC();
+    this->flags |= 0x590;
+    this->unk3C8 = 0;
     for (s32 i = 0; i < 7; i++) {
-        self->arr[i] = i;
+        this->order[i] = i;
     }
 }
 #else
@@ -1098,18 +1097,17 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 
 #if FW_VERSION == 100
 paf::PhClock::~PhClock() {
-    char *self = (char *) this;
-    void **p = (void **) (self + 0x398);
+    void **p = this->digits;
     for (s32 i = 9; i >= 0; i--) {
         func_000CE0A8(*p);
         p++;
     }
-    func_000CE0A8(*(void **) (self + 0x3C0));
-    func_000CE0A8(*(void **) (self + 0x3C4));
-    *(char **) (self + 0x384) = (char *) &D_0016EE58;
-    if (self != (char *) -0x364) {
-        char *e = self + 0x37C;
-        char *b = self + 0x364;
+    func_000CE0A8(this->slashTex);
+    func_000CE0A8(this->colonTex);
+    *(void **) this->sr = (void *) &D_0016EE58;
+    if ((char *) this != (char *) -0x364) {
+        u8 *e = this->f370 + 0xC;
+        u8 *b = this->f364;
         for (;;) {
             if (b == e)
                 break;

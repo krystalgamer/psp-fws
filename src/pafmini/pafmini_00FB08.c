@@ -200,7 +200,8 @@ int PSJSExec::Resume(void (*cb)(void*, void*, void*, bool), void *a, void *b, vo
 
 #if FW_VERSION == 100
 struct H_00010AE0;
-struct L10B1C;
+struct N10B1C { N10B1C *prev; N10B1C *next; };
+struct L10B1C { N10B1C *head; };
 struct L10B74;
 extern "C" void func_00010AE0(H_00010AE0 *t, void *alloc);
 extern "C" void func_00010B1C(L10B1C *l);
@@ -223,12 +224,11 @@ struct Item_00FF24 {
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_) {}
 };
 
-struct Q_00FF24 {
-    s32 f0;
+struct Q_00FF24 : public L10B1C {
     s32 count;
     s32 f8;
     Q_00FF24(const Alloc_00FF24 &a = Alloc_00FF24()) { func_00010AE0((H_00010AE0 *) this, (void *) &a); }
-    ~Q_00FF24() { func_00010B1C((L10B1C *) this); }
+    ~Q_00FF24() { func_00010B1C(this); }
     void Push(const Item_00FF24 &it) { func_00010B74((L10B74 *) this, (void *) &it); }
     s32 Size() const { return count; }
 };
@@ -266,7 +266,7 @@ public:
 PSJSExecThread::PSJSExecThread(s32 prio, s32 stackSize)
     : Class_000DAFE8(prio, stackSize, 0), f14(0), stopped(false), f1C(0),
       mtx(D_000FDAF0), cond1(&mtx, D_000FDAFC), cond2(&mtx, D_000FDB0C) {
-    func_000A49CC((char *) this);
+    func_000A49CC(this);
 }
 
 PSJSExecThread::~PSJSExecThread() {
@@ -553,7 +553,7 @@ void PSJSExecThread::Run() {
         while (q.Size() == 0) {
             func_000A476C((struct PafCond *)&cond1);
         }
-        func_00010A6C((S10A6C *) item, (const S10A6C *) (*(char **) q.f0 + 8));
+        func_00010A6C((S10A6C *) item, (const S10A6C *) (*(char **) q.head + 8));
         func_00010C8C((L10C8C *) &q);
         mtx.Unlock();
     } while (func_00010AA0((struct PSJSExecTask *)item) == 0);
@@ -614,9 +614,6 @@ extern "C" void func_00010AE0(H_00010AE0 *t) {
     t->a->a = t->a;
     t->a->b = t->a;
 }
-
-struct N10B1C { N10B1C *prev; N10B1C *next; };
-struct L10B1C { N10B1C *head; };
 
 extern "C" void func_00010B1C(L10B1C *l) {
     N10B1C *h = l->head;
@@ -1137,9 +1134,9 @@ s32 PSJSBuiltins::Dom_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, int a
     {
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 b = *(s32 *) (o + 0x24);
-        s32 a = *(s32 *) (o + 0x1C);
+        paf::View *a = *(paf::View **) (o + 0x1C);
         LkPageActivate lock(t0);
-        ((paf::View *)a)->PageActivate((void *)b);
+        a->PageActivate((void *)b);
     }
     *ret = *self;
     return 1;
@@ -2996,12 +2993,11 @@ s32 PSJSWidgetVal::Fn3(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
     PSJSWidgetObj *obj = self_v->ToObj();
     {
         PSJSWidgetLock lock;
-        PSJSWidgetVt *w = *(PSJSWidgetVt **)func_0000ED54(obj->f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(obj->f1C);
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x58 / 4])(w, v);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
+            w->SetSize(v);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
@@ -3051,12 +3047,11 @@ s32 PSJSWidgetVal::Fn5(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
     PSJSWidgetObj *obj = self_v->ToObj();
     {
         PSJSWidgetLock lock;
-        PSJSWidgetVt *w = *(PSJSWidgetVt **)func_0000ED54(obj->f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(obj->f1C);
         if (w != 0) {
             vec4 v;
             v.x = r; v.y = g; v.z = b; v.w = a;
-            ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x50 / 4])(w, v);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(v);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));

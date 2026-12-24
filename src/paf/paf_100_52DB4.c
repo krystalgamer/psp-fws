@@ -688,11 +688,9 @@ s32 BmpDec_56B7C::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
     return 1;
 }
 
-struct BmpDec_56D04 { s32 Method(Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i); };
-s32 BmpDec_56D04::Method(Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
-    u8 *dst = (u8 *)dst_v;
+struct BmpDec_56D04 { s32 Method(Bmp_565E8 *bmp, u8 *dst, Info_565E8 *info, s32 cb_i, void *cbArg); };
+s32 BmpDec_56D04::Method(Bmp_565E8 *bmp, u8 *dst, Info_565E8 *info, s32 cb_i, void *cbArg) {
     s32 (*cb)(void *) = (s32 (*)(void *))cb_i;
-    void *cbArg = (void *)cbArg_i;
     u32 w = ((u32 *)info)[0];
     u32 h = ((u32 *)info)[1];
     s32 pitch = func_0004A074(info, 0);

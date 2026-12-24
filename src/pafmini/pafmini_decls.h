@@ -1466,10 +1466,83 @@ struct Unk_func_0004B880_0 {
     s32 unk15C;
 };
 
+#ifdef __cplusplus
+struct PhSTextStyle_100 {
+    u8 pad00[0x14];
+    float f14;
+    s32 f18;
+    u8 pad1C[0x1C];
+    float f38;
+    inline float getAscent() const {
+        return (float)f18 * 0.015625f * f14;
+    }
+};
+struct PhSTextLine_100 {
+    u8 pad00[0x60];
+    float f60;
+    u8 pad64[0xC];
+};
+struct PhSTextDeq_100 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline PhSTextLine_100 *at(u32 idx) {
+        return (PhSTextLine_100 *)(blocks[(s32)idx >> 3] + (idx & 7) * 0x70);
+    }
+    inline u32 size() const { return count; }
+};
+struct PhSTextExtra_100 {
+    u32 f00;
+    u32 f04;
+    inline u32 size() const { return f04; }
+};
+struct Unk_func_0004BE34_0 {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 f0C;
+    u8 pad0D[0x3];
+    float f10;
+    u8 pad14[0xC];
+    vec4 f20;
+    s32 f30;
+    u8 pad34[0xC];
+    PhSTextStyle_100 f40;
+    u8 pad7C[0x34];
+    u8 fB0;
+    u8 padB1[0x2F];
+    u8 fE0;
+    u8 padE1[0x3F];
+    float f120;
+    float f124;
+    float f128;
+    u8 pad12C[0x4];
+    float f130;
+    u8 pad134[0xC];
+    u16 f140;
+    u8 pad142[0x2];
+    u32 f144;
+    u8 pad148[0x4];
+    float f14C;
+    float f150;
+    float f154;
+    s32 f158;
+    u32 f15C;
+    u8 f160;
+    u8 pad161[0x3];
+    s32 f164;
+    float f168;
+    PhSTextDeq_100 dq;
+    PhSTextExtra_100 extra;
+    u8 pad180[0x4];
+    u32 f184;
+    s32 unk188;
+};
+#else
 struct Unk_func_0004BE34_0 {
     u8 pad0[0x188];
     s32 unk188;
 };
+#endif
 
 struct Unk_func_0004C7A0_0 {
     s32 unk0;
@@ -2451,6 +2524,15 @@ struct PafFile {
     s32 fd;
     u32 flags;
     void *buf;
+};
+
+struct ScePafFile {
+    s32 flags;
+    s32 fd;
+    u32 err;
+    s32 ungot;
+    s32 pos;
+    u8 buf[0x200C];
 };
 struct PafResBytes {
     u8 pad0[0xC];
@@ -4626,6 +4708,25 @@ public:
     int SetDateFormat(int);
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
+    s32 unk330;
+    s32 unk334;
+    s32 order[7];
+    s32 dateFormat;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    u8 f364[0xC];
+    u8 f370[0xC];
+    datetime_t dt;
+    u8 sr[0x14];
+    void *digits[10];
+    void *slashTex;
+    void *colonTex;
+    s32 unk3C8;
+    PhWidget *sep0;
+    PhWidget *sep1;
+    u8 pad3D4[8];
+    PhWidget *widgets[3];
 };
 #else
 class PhClock {
@@ -5960,7 +6061,7 @@ extern s32 D_000E603C;
 extern struct PafMallocState *D_000E6040;
 extern s32 D_000E6044;
 extern s32 D_000E6048;
-extern M2C_UNK D_000E984C;
+extern struct ScePafFile D_000E984C[20];
 extern M2C_UNK D_000F58C0;
 extern s32 D_000FA518;
 extern s32 D_000FC140;
@@ -7715,19 +7816,17 @@ s32 func_0005E7C0(s32, s32, s32, s32);
 s32 func_0005EA94(s32, s32, s32);
 s32 func_0005ED68(s32, s32, s32, s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_0005D980(paf::PhWidget *, s32, float);
+s32 func_0005D980(paf::PhList *, s32, float);
 #else
 s32 func_0005D980(void *, s32, float);
 #endif
-#if FW_VERSION == 100
-struct PhListLayout_60BA0;
-void func_00060BA0(struct PhListLayout_60BA0 *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00060BA0(paf::PhList *);
 #else
 void func_00060BA0(void *);
 #endif
-#if FW_VERSION == 100
-struct PhList_60D24;
-void func_00060D24(struct PhList_60D24 *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00060D24(paf::PhList *);
 #else
 void func_00060D24(void *);
 #endif
@@ -9521,9 +9620,9 @@ void *func_000EFE8C(const void *s, s32 c, s32 n);
 int func_000F0050(const void *a, const void *b, s32 n);
 void func_000F006C(const void *src, void *dst, s32 n);
 s32 func_000F048C(void);
-void func_000F0914(void *arg0);
-s32 func_000F093C(void *arg0);
-s32 func_000F0970(void *arg0);
+void func_000F0914(struct ScePafFile *arg0);
+s32 func_000F093C(struct ScePafFile *arg0);
+s32 func_000F0970(struct ScePafFile *arg0);
 char *func_000F109C(const char *s, int c);
 void func_000F388C(u32 *arg0);
 void func_000F38C4(u32 *arg0);
@@ -9870,7 +9969,11 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
+#if FW_VERSION == 100
+s32 sce_paf_private_strtol(const char *, char **, s32);
+#else
 s32 sce_paf_private_strtol(s32, s32, s32);
+#endif
 s8 sce_paf_private_tolower(s8 arg0);
 s8 sce_paf_private_toupper(s8 arg0);
 s32 send_commandf(void);
@@ -11135,7 +11238,7 @@ void *func_000EA2F4(void *, u32, u32);
 #else
 extern void func_000EA2F4(void);
 #endif
-extern void func_000A49CC(char *);
+extern void func_000A49CC(void *);
 #if FW_VERSION == 100
 extern void *func_0008B328(void *);
 #else

@@ -1443,16 +1443,14 @@ s32 func_0000A21C(VideoThumbWidget *arg0) {
 }
 
 extern const float D_00041584;
-struct W_A254 { u8 pad[0x348]; u8 flag; };
 
 void Class_00041598::Method_A254(float x, float y, float z) {
-    W_A254 *w = (W_A254 *)this;
-    if (x - (float)(s32)x != 0.0f || y - (float)(s32)y != 0.0f) w->flag = 0; else w->flag = 1;
+    if (x - (float)(s32)x != 0.0f || y - (float)(s32)y != 0.0f) this->unk348 = 0; else this->unk348 = 1;
     vec4 v(x, y, z, D_00041584);
     this->SetPos_ontimer(v, 0);
     this->KillTimerCB(0x1000001);
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    ev.unkC = w->flag != 0;
+    ev.unkC = this->unk348 != 0;
     this->DoCallBack(0x80005, &ev);
 }
 
@@ -2163,15 +2161,14 @@ extern "C" s32 func_0000BDA0(char *a0) {
     }
 }
 
-void func_0000BDFC(s32 arg0, s32 arg1) {
+void func_0000BDFC(VWStr *arg0, const u16 *s) {
     s32 var_v0;
-    const u16 *s = (const u16 *)arg1;
 
     var_v0 = 0;
     if (s != 0) {
         var_v0 = sce_paf_private_wcslen((s32)s);
     }
-    ((VWStr *)arg0)->Assign(s, var_v0);
+    arg0->Assign(s, var_v0);
 }
 
 VWStr &VWStr::Assign(const u16 *s, s32 n) {

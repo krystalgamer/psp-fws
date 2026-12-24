@@ -56,7 +56,7 @@ extern "C" s32 func_00052E8C(const char *path, s32 offset, void *buf, s32 size, 
     if (path == 0 || buf == 0 || outRead == 0) {
         return 0;
     }
-    void *fp = ((void *(*)(const char *, const char *))sce_paf_private_fopen)(path, D_000D6B88);
+    struct ScePafFile *fp = ((struct ScePafFile *(*)(const char *, const char *))sce_paf_private_fopen)(path, D_000D6B88);
     if (fp == 0) {
         return 0;
     }

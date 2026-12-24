@@ -90,25 +90,24 @@ struct PhClockLayout_83720 {
 };
 
 s32 paf::PhClock::SetTime(const paf::PhClock::datetime_t &dt) {
-    PhClockLayout_83720 *self = (PhClockLayout_83720 *)this;
     s32 ret = -1;
-    if (self->unk330 != 0 && self->unk35C == 0) {
-        if (self->dt.year == dt.year && self->dt.month == dt.month && self->dt.day == dt.day &&
-            self->dt.hour == dt.hour && self->dt.min == dt.min && self->dt.sec == dt.sec) {
+    if (this->unk330 != 0 && this->unk35C == 0) {
+        if (this->dt.year == dt.year && this->dt.month == dt.month && this->dt.day == dt.day &&
+            this->dt.hour == dt.hour && this->dt.min == dt.min && this->dt.sec == dt.sec) {
             ret = 0;
         } else {
-            self->dt = dt;
-            ret = ((PhClockMid_100 *)this)->ClampDateTime();
+            this->dt = dt;
+            ret = func_00083920(this);
         }
     }
     return ret;
 }
 
 int paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
-    if (*(s32 *) ((u8 *) this + 0x330) == 0) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    out = *(paf::PhClock::datetime_t *) ((u8 *) this + 0x37C);
+    out = this->dt;
     return 0;
 }
 

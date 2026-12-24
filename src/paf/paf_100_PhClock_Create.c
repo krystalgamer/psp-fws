@@ -83,8 +83,7 @@ struct PhClock_1603 : public paf::PhWidget {
     WidgetV_1603 *ampm;
 };
 
-extern "C" s32 scePaf_16033F84(void *self_, const paf::PhClock::datetime_t *dt, u32 flags, s32 a3, s32 a4, s32 dateFmt, s32 timeFmt, float interval) {
-    PhClock_1603 *self = (PhClock_1603 *)self_;
+extern "C" s32 scePaf_16033F84(PhClock_1603 *self, const paf::PhClock::datetime_t *dt, u32 flags, s32 a3, s32 a4, s32 dateFmt, s32 timeFmt, float interval) {
     if (self->created330 != 0) {
         return 0;
     }

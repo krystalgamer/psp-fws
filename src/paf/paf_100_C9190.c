@@ -150,8 +150,7 @@ s32 AtokEngine_100::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen)
 struct I_124EB8 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
 struct O_124EB8 { char pad[0xDB4]; I_124EB8 *p; };
 
-extern "C" s32 func_00124EB8(void *p, char *dst, s32 max) {
-    O_124EB8 *t = (O_124EB8 *)p;
+extern "C" s32 func_00124EB8(O_124EB8 *t, char *dst, s32 max) {
     I_124EB8 *i = t->p;
     s32 n = __builtin_allegrex_min(max - 1, i->len);
     sce_paf_private_memcpy(dst, i->buf, n);

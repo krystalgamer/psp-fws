@@ -69,9 +69,8 @@ struct Font_60610 {
     u8 data[0xE0];
     Font_60610(float sz) { func_0004CC50(this, sz); }
 };
-struct Deq_60610 {
-    u8 data[0xC];
-    Deq_60610() { func_0004C7A0((Unk_func_0004C7A0_0 *)this); }
+struct Deq_60610 : Unk_func_0004C7A0_0 {
+    Deq_60610() { func_0004C7A0(this); }
 };
 struct Vec178_60610 {
     u8 data[0xC];

@@ -102,8 +102,8 @@ Class_00043250::Class_00043250(const char *path)
     m764->v64(f95C);
     func_0002803C((VideoStateObj *)(&m29C), (s32) m764);
     func_000272A4((VideoStateObj *)(&m550), (s32) m764);
-    func_00035A7C(&m410, (s32) m764);
-    func_00035A70(&m410, ((s32 (*)(void)) func_00038E80)());
+    func_00035A7C((VideoPafBase *)&m410, (s32) m764);
+    func_00035A70((VideoWorker13C *)&m410, ((s32 (*)(void)) func_00038E80)());
     func_0002903C((s32) &m178, (s32) &m29C);
     func_00029064((s32) &m178, (s32) &m550);
     func_0003696C((s32) &m200, (s32) &m410);
@@ -1404,13 +1404,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000203A0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020438);
 
-s32 func_00020534(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_00020534(VideoCoreBuf *arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 1;
     if ((u32) arg2 < 0x41U) {
-        ((VideoCoreBuf *)arg0)->unk808 = arg2;
-        sce_paf_private_memcpy(arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
+        arg0->unk808 = arg2;
+        sce_paf_private_memcpy((u8 *)arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
         var_a4 = 0;
     }
     return var_a4;
@@ -1427,8 +1427,8 @@ s32 func_00020578(s32 a0, void *a1, s32 *a2) {
     return 1;
 }
 
-u8 func_000205CC(void *arg0) {
-    return ((VideoCoreEngine *)arg0)->unk7D0;
+u8 func_000205CC(VideoCoreEngine *arg0) {
+    return arg0->unk7D0;
 }
 
 struct S34 { s32 w[13]; };

@@ -1138,7 +1138,7 @@ s32 func_00003304(struct Unk_func_00003304_0 *arg0) {
     SceWlanQEnt *temp_a1;
     SceWlanQEnt *var_v1;
     temp_a0 = sceKernelCpuSuspendIntr();
-    temp_a1 = (SceWlanQEnt *)(((SceWlanSoftc250 *)arg0)->pool);
+    temp_a1 = arg0->unk140;
     var_v1 = (SceWlanQEnt *)(temp_a1->link);
     var_s0 = temp_a1->inUse == 0;
     if (var_v1 != temp_a1) {
@@ -1234,10 +1234,10 @@ void func_00002350(SceWlanSoftc *obj, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_000023EC(void *arg0) {
+void func_000023EC(SceWlanSoftc *arg0) {
     SceWlanRingEnt *temp_v1;
     SceWlanRingEnt *var_v0;
-    temp_v1 = (SceWlanRingEnt *)(((SceWlanSoftc250 *)arg0)->ringHead201);
+    temp_v1 = arg0->ringHead;
     var_v0 = temp_v1->next;
     if (var_v0 != temp_v1) {
         do {
@@ -1251,10 +1251,10 @@ void func_000023EC(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_000023EC(void *arg0) {
+void func_000023EC(SceWlanSoftc *arg0) {
     SceWlanRingEnt *temp_v1;
     SceWlanRingEnt *var_v0;
-    temp_v1 = (SceWlanRingEnt *)(((SceWlanSoftc *)arg0)->ringHead);
+    temp_v1 = arg0->ringHead;
     var_v0 = temp_v1->next;
     if (var_v0 != temp_v1) {
         do {
@@ -1924,7 +1924,7 @@ s32 sceWlanDrv_driver_8D5F551B(u32 val) {
 
     if (val & 0xFF000000)
         return 0x80410D81;
-    ((SceWlanSoftc250 *)sc)->unk2CC = val;
+    sc->unk2CC = val;
     return 0;
 }
 #endif
@@ -2470,7 +2470,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_000037CC);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000509C(void *sc, s32 mode) {
+s32 func_0000509C(SceWlanSoftc *sc, s32 mode) {
     s32 ret = 0;
     SceWlanHalReq *req = (SceWlanHalReq *)func_0000840C(sc, 0xC);
 
@@ -2493,8 +2493,8 @@ s32 func_0000509C(void *sc, s32 mode) {
         *req->data = 2;
         break;
     }
-    if (func_0000A98C(((SceWlanSoftc250 *)sc)->mac100, 0x101, req) == 0) {
-        (s32)((SceWlanSoftc *)sc)->unk17C = mode;
+    if (func_0000A98C(sc->mac, 0x101, req) == 0) {
+        sc->unk17C = mode;
     } else {
         ret = -1;
     }
@@ -3875,7 +3875,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_000088CC);
 
 #if FW_VERSION >= 300
 void func_00008470(struct Unk_func_00008470_0 *arg0, struct Unk_func_00008470_1 *arg1) {
-    sceKernelFreeVpl(((SceWlanSoftc250 *)arg0)->mbx178, arg1);
+    sceKernelFreeVpl(arg0->unk178, arg1);
 }
 #endif
 

@@ -5597,8 +5597,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000584C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-s32 func_00005CAC(SceHttpReq *req) {
-    SceHttpReqObj *obj = (SceHttpReqObj *)req;
+s32 func_00005CAC(SceHttpReqObj *obj) {
     s32 ret;
 
     if (obj->unkDC != 0) {
@@ -5606,7 +5605,7 @@ s32 func_00005CAC(SceHttpReq *req) {
                             obj->sub->unk34, obj->unk78);
         if (ret == 0x80431022)
             func_00009A38();
-        func_0000BF98(req);
+        func_0000BF98((SceHttpReq *)obj);
     }
     return 0;
 }

@@ -2096,14 +2096,16 @@ extern "C" void func_000D4F84(V_000D4F84 *a, int n) {
 }
 
 extern "C" void func_000BF2C4(void *, s32, s32, s32);
-extern "C" void func_000D5608(void *, void *);
+struct LN_D5608 { LN_D5608 *next; LN_D5608 *prev; };
+struct LH_D5608 { LN_D5608 *node; s32 n; s32 unk8; };
+extern "C" void func_000D5608(LH_D5608 *, void *);
 extern "C" void func_000BF1AC(void *, void *, void *);
 extern "C" char D_001999F0[], D_001999FC[];
 struct S_677D0 {
     char *vt;
     s32 p4;
-    char f8[12];
-    char f14[12];
+    LH_D5608 f8;
+    LH_D5608 f14;
     s32 f20, f24;
     char f28[8];
     char f30;
@@ -2115,8 +2117,8 @@ void S_677D0::Push(s32 a1) {
     char t[16];
     func_000BF2C4(this, a1, 0x1000, 0);
     vt = (char *)&D_00199A10;
-    func_000D5608(f8, t);
-    func_000D5608(f14, t);
+    func_000D5608(&f8, t);
+    func_000D5608(&f14, t);
     f20 = 0;
     f24 = ((s32(*)(char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &f24;
@@ -2129,8 +2131,8 @@ void S_677D0::Erase(s32 a1) {
     char t[16];
     func_000BF2C4(this, a1, 0x1000, 0);
     vt = (char *)&D_00199A10;
-    func_000D5608(f8, t);
-    func_000D5608(f14, t);
+    func_000D5608(&f8, t);
+    func_000D5608(&f14, t);
     f20 = 0;
     f24 = ((s32(*)(char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &f24;
@@ -2347,12 +2349,9 @@ void Mgr_D5528::Shutdown() {
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D5528);
 #endif
 
-extern "C" void func_000D5608(void *p, void *unused) {
-    struct LN { LN *next; LN *prev; };
-    struct LH { LN *node; s32 n; };
-    LH *l = (LH *)p;
+extern "C" void func_000D5608(LH_D5608 *l, void *unused) {
     l->n = 0;
-    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node = (LN_D5608 *)sce_paf_private_malloc2(0xC);
     l->node->next = l->node;
     l->node->prev = l->node;
 }

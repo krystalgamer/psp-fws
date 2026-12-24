@@ -328,8 +328,7 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
     int r = 0;
     e->type = (e->type & 0xFFF0FFFF) | 0x20000;
     if (this->unk10 & 0x10) {
-        paf::PhWidget *w = (paf::PhWidget *) this;
-        paf::PhWidget *p = (w != 0 && w->vIsInherit((const char *) w->WidgetType())) ? w : 0;
+        paf::PhWidget *p = (this != 0 && this->vIsInherit((const char *) paf::PhWidget::WidgetType())) ? (paf::PhWidget *) this : 0;
         if (p == 0) {
             r = -1;
         } else if (func_0003F634(p, 0) < 0) {
@@ -348,7 +347,7 @@ struct PhHandler_4316C : paf::PhHandler {
 };
 
 s32 PhHandler_4316C::Handle(paf::PhEvent *ev) {
-    PhHandler_4316C *cur = (PhHandler_4316C *)D_000E1788;
+    paf::PhHandler *cur = D_000E1788;
     ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
     if (this == cur && (this->unk10 & 0x10)) {
         return 0;
@@ -360,7 +359,7 @@ s32 PhHandler_4316C::Handle(paf::PhEvent *ev) {
     if (this->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
         func_0003F624((s32)this);
     }
-    *(u32 *)((char *)this + 0x10) |= 0x10;
+    this->unk10 |= 0x10;
     this->DoCallBack(0x20001, ev);
     return 1;
 }
@@ -661,7 +660,7 @@ s32 paf::PhHandler::DoCallBack(int id, paf::PhEvent *ev_p) {
                 }
             }
             if (it.p->id == (u32)id && ((copy.type >> 18) & 1) == 0) {
-                ((Ev_DC *)ev_p)->type = (((Ev_DC *)ev_p)->type & 0xFFF0FFFF) | 0x20000;
+                ev_p->type = (ev_p->type & 0xFFF0FFFF) | 0x20000;
             }
         }
     }

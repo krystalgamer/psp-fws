@@ -68,9 +68,8 @@ struct Font_746CC {
     u8 data[0xE0];
     Font_746CC(float sz) { func_000D1390(this, sz); }
 };
-struct Deq_746CC {
-    u8 data[0xC];
-    Deq_746CC() { func_000D0EE0((Unk_func_000D0EE0_0 *)this); }
+struct Deq_746CC : Unk_func_000D0EE0_0 {
+    Deq_746CC() { func_000D0EE0(this); }
 };
 struct Vec178_746CC {
     u8 data[0xC];

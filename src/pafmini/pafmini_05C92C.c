@@ -136,7 +136,9 @@ extern "C" void func_000600A4(void *, s32);
 extern "C" void func_000798A0(void *, s32, s32);
 extern "C" void func_000607D4(void *, s32, float);
 
-struct PhListView : public paf::PhList {
+struct PhListView : public paf::PhWidget {
+    virtual void vfuncC8();
+    virtual int vfuncCC(int item);
     virtual void vD0(s32, s32);
     u8 unk330;
     u8 unk331;
@@ -292,26 +294,26 @@ void PhListView::DrawThis() {
     paf::PhWidget::DrawThis();
 }
 
-extern "C" s32 func_00077930(paf::PhWidget *w, s32 id, s32 v);
+extern "C" s32 func_00077930(paf::PhList *w, s32 id, s32 v);
 
-extern "C" s32 func_00077930(paf::PhWidget *w, s32 id, s32 v) {
+extern "C" s32 func_00077930(paf::PhList *w, s32 id, s32 v) {
     if (id != 0xE)
         return w->SetStyle(id, v);
-    *(s32 *)((char *)w + 0x360) = v;
+    w->flags360 = v;
     w->SetStyle(3, 0xE, (v & ~0xF0) | 0x30);
-    func_00060BA0((PhListLayout_60BA0 *)w);
-    func_00060D24((PhList_60D24 *)w);
+    func_00060BA0(w);
+    func_00060D24(w);
     return 0;
 }
 
-s32 func_0005D980(paf::PhWidget *w, s32 id, float v) {
+s32 func_0005D980(paf::PhList *w, s32 id, float v) {
     if (id != 0x30)
         return w->SetStyle(id, v);
     s32 r = 0;
     if (v > 0.0f) {
-        *(float *)((char *)w + 0x334) = v;
-        func_00060BA0((PhListLayout_60BA0 *)w);
-        func_00060D24((PhList_60D24 *)w);
+        w->unk334 = v;
+        func_00060BA0(w);
+        func_00060D24(w);
     }
     return r;
 }

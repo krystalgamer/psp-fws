@@ -3678,7 +3678,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 #if FW_VERSION == 100
 void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
 {
-    u32 key = ((OskEvent *)e)->key;
+    u32 key = (u8)e->unk8;
     s32 r = func_00006EF0(D_0000F144, key);
     paf::View *view = paf::View::Find(D_00011720);
 

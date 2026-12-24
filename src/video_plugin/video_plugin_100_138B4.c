@@ -98,10 +98,6 @@ struct Self13BA8 {
     void Method_13BA8();
 };
 
-extern "C" {
-void func_0000BDFC(s32, s32);
-}
-
 struct WAlloc13BA8 {
     ~WAlloc13BA8() {}
 };

@@ -7,11 +7,11 @@
 
 #if FW_VERSION == 100
 void sce_paf_private_atoi(s32 arg0) {
-    sce_paf_private_strtol(arg0, 0, 0xA);
+    sce_paf_private_strtol((const char *) arg0, 0, 0xA);
 }
 
 void sce_paf_private_atol(s32 arg0) {
-    sce_paf_private_strtol(arg0, 0, 0xA);
+    sce_paf_private_strtol((const char *) arg0, 0, 0xA);
 }
 
 #if FW_VERSION == 100

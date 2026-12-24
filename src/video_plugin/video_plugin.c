@@ -216,22 +216,22 @@ extern "C" void func_000002D0(void) {
     if (D_00045A40 == NULL) {
         return;
     }
-    Obj_02D0 *self = (Obj_02D0 *)D_00045A40;
-    if (self->f20 == 1) {
+    PageCtl *self = D_00045A40;
+    if (self->w20 == 1) {
         return;
     }
-    if (!self->f10) {
+    if (!self->opened) {
         if (self->view != NULL && self->page != NULL) {
             self->view->PageOpen(self->page, 0, 0);
         }
-        self->f10 = true;
-        self->v0C();
+        self->opened = true;
+        self->v3();
     }
-    if (self->f18) {
+    if (self->b18) {
         if (func_000171C8((struct PageItem1729C *)self) != 0) {
             return;
         }
-        self->v14();
+        self->v5();
         if (self->view != NULL && self->page != NULL) {
             self->view->PageActivate(self->page);
         }
@@ -243,11 +243,10 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000002D0);
 
 #if FW_VERSION == 100
 extern "C" void func_000003A8(s32 a0) {
-    s32 *o = (s32 *)D_00045A40;
+    PageCtl *o = D_00045A40;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+        o->w14 = (paf::PhWidget *) a0;
+        o->v2();
     }
 }
 #endif
@@ -582,15 +581,13 @@ extern "C" void func_000006E0(s32 a, s32 *b) { if (b[7] == 2) { s32 o = D_00045A
 #endif
 
 #if FW_VERSION == 100
-struct VO730 { void **vt; paf::View *v4; s32 w8; void *wC; bool b10; u8 p11[7]; u8 b18; u8 p19[7]; s32 w20; };
-
-extern "C" void func_00000730(struct VO730 *o) {
+extern "C" void func_00000730(PageCtl *o) {
     s32 s = o->w20;
     if (s == 0) {
         s = 2;
         o->w20 = 2;
-        if (*(s32 *)((u8 *)o + 0x14) != 0) {
-            ((paf::PhHandler *)(*(s32 *)((u8 *)o + 0x14)))->KillTimerCB(0x03000007);
+        if (o->w14 != 0) {
+            o->w14->KillTimerCB(0x03000007);
             s = o->w20;
         }
     }
@@ -598,16 +595,15 @@ extern "C" void func_00000730(struct VO730 *o) {
     o->w20 = n;
     if (n < 3) {
         if (n != 2) return;
-        if (o->b10 == 0) {
-            if (o->v4 != 0 && o->wC != 0) o->v4->PageOpen(o->wC, 0, 0);
-            void **vt = o->vt;
-            o->b10 = 1;
-            ((void (*)(VO730 *))vt[3])(o);
+        if (!o->opened) {
+            if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+            o->opened = 1;
+            o->v3();
         }
-        if (o->b18 == 0) return;
+        if (!o->b18) return;
         if (func_000171C8((struct PageItem1729C *)o) != 0) return;
-        ((void (*)(VO730 *))o->vt[5])(o);
-        if (o->v4 != 0 && o->wC != 0) o->v4->PageActivate(o->wC);
+        o->v5();
+        if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
     } else {
         func_00005884((s32)o);
         o->w20 = 1;
@@ -666,6 +662,15 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000910);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_0000096C(PageCtl *arg0) {
+    s32 temp_s1;
+
+    temp_s1 = arg0->w20;
+    func_00005884((s32) arg0);
+    arg0->w20 = temp_s1;
+}
+#else
 void func_0000096C(VideoStateObj *arg0) {
     s32 temp_s1;
 
@@ -673,6 +678,7 @@ void func_0000096C(VideoStateObj *arg0) {
     func_00005884((s32) arg0);
     arg0->unk20 = temp_s1;
 }
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1477,7 +1483,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001CD4);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00001D04(VideoMainPage *arg0, s32 arg1, s32 arg2) {
+#else
 void func_00001D04(VideoStateObj *arg0, s32 arg1, s32 arg2) {
+#endif
     s32 temp_v0;
 
     temp_v0 = arg0->unk2C;
@@ -1579,8 +1589,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001D88);
 #if FW_VERSION == 100
 s32 func_00001F04(s32 arg0) {
     func_00016A98(5);
-    D_00045A3C = func_00000FA4(arg0);
-    D_00045A40 = func_000003EC(arg0);
+    D_00045A3C = (VideoMainPage *) func_00000FA4(arg0);
+    D_00045A40 = (PageCtl *) func_000003EC(arg0);
     if (D_00045A3C != NULL) {
         D_00045B78 = D_00045A3C;
     }
@@ -1692,11 +1702,14 @@ extern "C" s32 func_00002188(s32 flag_arg) {
     u8 flag = flag_arg;
     func_000036BC();
     func_00016CD8();
-    Obj2188 *p = (Obj2188 *)D_00045A3C;
-    if (p != 0 && p->b10 && p->w14 != 0) {
-        p->w14->SetVis(false);
+    PageCtl *p = D_00045A3C;
+    if (p != 0 && p->opened && p->w14 != 0) {
+        paf::PhWidget *w = p->w14;
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
         if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
-            Obj2188 *q = (Obj2188 *)func_0001729C(p);
+            PageCtl *q = (PageCtl *)func_0001729C(p);
             if (q != 0 && func_000171C8((struct PageItem1729C *)q) == 0) {
                 q->v5();
                 if (q->view != 0 && q->page != 0) {
@@ -3176,13 +3189,13 @@ extern "C" void func_0000407C(paf::View *view) {
     ((void (*)(void))func_000025A0)();
     func_00001F04((s32)view);
 
-    Obj2188 *p = (Obj2188 *)D_00045A3C;
+    PageCtl *p = D_00045A3C;
     if (p != 0) {
-        if (!p->b10) {
+        if (!p->opened) {
             if (p->view != 0 && p->page != 0) {
                 p->view->PageOpen(p->page, 0, 0);
             }
-            p->b10 = 1;
+            p->opened = 1;
             p->v3();
         }
         if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
@@ -3191,11 +3204,14 @@ extern "C" void func_0000407C(paf::View *view) {
                 p->view->PageActivate(p->page);
             }
         }
-        Obj2188 *p2 = (Obj2188 *)D_00045A3C;
-        if (p2->b10 && p2->w14 != 0) {
-            p2->w14->SetVis(false);
+        PageCtl *p2 = D_00045A3C;
+        if (p2->opened && p2->w14 != 0) {
+            paf::PhWidget *w = p2->w14;
+            w->unk1FE = 0;
+            w->unk1FF = 0;
+            w->UpdateCameras();
             if (p2->b18 && func_000171C8((struct PageItem1729C *)p2) == 0) {
-                Obj2188 *q = (Obj2188 *)func_0001729C(p2);
+                PageCtl *q = (PageCtl *)func_0001729C(p2);
                 if (q != 0 && func_000171C8((struct PageItem1729C *)q) == 0) {
                     q->v5();
                     if (q->view != 0 && q->page != 0) {
@@ -9577,9 +9593,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00021D90);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 271)
-s32 func_0002258C(s32 arg0) {
-    ((VideoCoreFlag *)arg0)->unk858 = 1;
-    func_0002E758((VideoStateObj *)(arg0 + (0x7BC + LAYOUT_250_P592)), 1U);
+s32 func_0002258C(VideoCoreFlag *arg0) {
+    arg0->unk858 = 1;
+    func_0002E758((VideoStateObj *)((u8 *)arg0 + (0x7BC + LAYOUT_250_P592)), 1U);
     return 0;
 }
 #endif
@@ -9767,13 +9783,13 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00020534);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00020534(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_00020534(VideoCoreBuf *arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 1;
     if ((u32) arg2 < 0x41U) {
-        ((VideoCoreBuf *)arg0)->unk808 = arg2;
-        sce_paf_private_memcpy(arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
+        arg0->unk808 = arg2;
+        sce_paf_private_memcpy((u8 *)arg0 + (0x80C + LAYOUT_150_P132), arg1, arg2 * 4);
         var_a4 = 0;
     }
     return var_a4;
@@ -9789,8 +9805,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000205CC);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 260
-u8 func_000205CC(void *arg0) {
-    return ((VideoCoreEngine *)arg0)->unk7D0;
+u8 func_000205CC(VideoCoreEngine *arg0) {
+    return arg0->unk7D0;
 }
 #endif
 

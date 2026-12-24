@@ -141,85 +141,11 @@ void func_000D47C8(void *, const vec4 *, const void *, float);
 struct V3_CFA94 {
     float x, y, z;
 };
-struct Obj_CFA94 {
-    u8 pad00[0x154];
-    float f154;
-    u8 pad158[0xC];
-    s32 f164;
-    float f168;
+struct Obj_CFA94 : public Unk_func_000D0574_0 {
     void DrawCaret(const vec4 *pos, s32);
 };
 
-struct Style_CF368 {
-    u8 pad00[0x14];
-    float f14;
-    s32 f18;
-    u8 pad1C[0x1C];
-    float f38;
-    inline float getAscent() const {
-        return (float)f18 * 0.015625f * f14;
-    }
-};
-
-struct Line_CF368 {
-    u8 pad00[0x60];
-    float f60;
-    u8 pad64[0xC];
-};
-
-struct Deq_CF368 {
-    u32 count;
-    u32 unk4;
-    u8 **blocks;
-    inline Line_CF368 *at(u32 idx) {
-        return (Line_CF368 *)(blocks[(s32)idx >> 3] + (idx & 7) * 0x70);
-    }
-    inline u32 size() const { return count; }
-};
-
-struct Extra_CF368 {
-    u32 f00;
-    u32 f04;
-    inline u32 size() const { return f04; }
-};
-
-struct Text_CF368 {
-    u8 pad00[0x8];
-    s32 f08;
-    u8 f0C;
-    u8 pad0D[0x3];
-    float f10;
-    u8 pad14[0xC];
-    vec4 f20;
-    s32 f30;
-    u8 pad34[0xC];
-    Style_CF368 f40;
-    u8 pad7C[0x34];
-    u8 fB0;
-    u8 padB1[0x2F];
-    u8 fE0;
-    u8 padE1[0x3F];
-    float f120;
-    float f124;
-    float f128;
-    u8 pad12C[0x4];
-    float f130;
-    u8 pad134[0xC];
-    u16 f140;
-    u8 pad142[0x2];
-    u32 f144;
-    u8 pad148[0x4];
-    float f14C;
-    float f150;
-    float f154;
-    s32 f158;
-    u32 f15C;
-    u8 f160;
-    u8 pad161[0xB];
-    Deq_CF368 dq;
-    Extra_CF368 extra;
-    u8 pad180[0x4];
-    u32 f184;
+struct Text_CF368 : public Obj_CFA94 {
     s32 Render(s32 unused, const vec4 *inCol);
 };
 
@@ -304,7 +230,7 @@ s32 Text_CF368::Render(s32 unused, const vec4 *inCol) {
             } else {
                 alpha = 1.0f;
             }
-            Line_CF368 *ln = this->dq.at(i);
+            PhSTextLine_100 *ln = this->dq.at(i);
             ln->f60 = alpha;
             if (this->extra.size() != 0) {
                 func_000D470C(ln, &pos, &this->f40, col.w);
@@ -332,7 +258,7 @@ s32 Text_CF368::Render(s32 unused, const vec4 *inCol) {
         for (i = startLine; i < endLine; i++) {
             pos.y = baseY + scrollOff + yOff3;
             if (func_000D4204(this->dq.at(i), &pos, &col, &this->f40) == 0) {
-                if (func_000D0574((struct Unk_func_000D0574_0 *)this) != 0) {
+                if (func_000D0574(this) != 0) {
                     this->f184 |= 0x8001;
                 }
             }
@@ -348,8 +274,8 @@ s32 Text_CF368::Render(s32 unused, const vec4 *inCol) {
 
         if (this->f160 != 0) {
             if (this->fB0 != 0) {
-                if (hasCaretPos != 0 && func_000D0574((struct Unk_func_000D0574_0 *)this) != 0) {
-                    ((Obj_CFA94 *)this)->DrawCaret( &caretPos, this->f158);
+                if (hasCaretPos != 0 && func_000D0574(this) != 0) {
+                    this->DrawCaret(&caretPos, this->f158);
                 }
             }
         }
