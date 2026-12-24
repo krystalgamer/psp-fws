@@ -575,6 +575,6 @@
   "D_0000A3D8": "extern s32 D_0000A3D8;",
   "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "func_0000292C": "extern M2C_UNK func_0000292C;",
-  "g_DmDateFmt": "extern DmDateFmt g_DmDateFmt __asm__(\"PRX_ZERO\");"
+  "g_DmDateFmt": "extern DmDateFmt g_DmDateFmt;"
  }
 }
