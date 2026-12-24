@@ -36,22 +36,21 @@ extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuLis
         goto kill;
     }
     {
-        Sd4D74Obj *o = (Sd4D74Obj *)arg;
-        void *o38 = o->unk38;
-        if (((SuPageCtx *)(o38))->unk51 != 0) {
+        SuPageCtx *o38 = arg->ctx;
+        if (o38->unk51 != 0) {
             return;
         }
         s32 cnt = 0;
-        VList::iterator it = o->list.begin();
+        SuPageList::iterator it = arg->list.begin();
         if (func_00001870(o38) != 5) {
-            while (it != o->list.end()) {
+            while (it != arg->list.end()) {
                 if (((Sd4D74Item *)it.node->value)->vC() != 0) {
                     cnt++;
                 }
                 it++;
             }
         } else {
-            for (it = o->list.begin(); it != o->list.end(); it++) {
+            for (it = arg->list.begin(); it != arg->list.end(); it++) {
                 if (((Sd4D74Item *)it.node->value)->vC() != 0) {
                     cnt++;
                 }

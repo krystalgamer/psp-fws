@@ -3359,7 +3359,7 @@ s32 func_00013D18(s32 arg0, s32 arg1);
 void func_00013D44(struct Unk_func_00013D44_0 *arg0, s32 arg1);
 s32 func_00013D70(void);
 #if FW_VERSION == 100
-s32 func_00013D7C(const char *path);
+s32 func_00013D7C(const u8 *path);
 #else
 s32 func_00013D7C(void);
 #endif
