@@ -248,35 +248,13 @@ void func_00015B74(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-struct Wgt15B90 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(const vec4 &);
-    virtual s32 v54(s32, float);
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80();
-    virtual s32 v84(s32, s32, const vec4 &);
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0();
-    virtual s32 vC4(s32, float, s32, float, const vec4 &);
-    u8 pad04[0x1FA];
-    u8 f1FE;
-    u8 f1FF;
-};
-
 struct Self15B90 {
     u8 pad0[0x4C];
-    Wgt15B90 *f4C;
-    Wgt15B90 *f50;
+    paf::PhWidget *f4C;
+    paf::PhWidget *f50;
     u8 pad54[0x30];
-    Wgt15B90 *f84;
-    Wgt15B90 *f88;
+    paf::PhWidget *f84;
+    paf::PhWidget *f88;
 };
 
 struct Arg15B90 {
@@ -297,39 +275,39 @@ extern "C" void func_00015B90(Self15B90 *obj, Arg15B90 *arg1, M2C_UNK, M2C_UNK) 
     if (sce_paf_private_strcmp(name, D_00042828) == 0) {
         func_00014684(obj, (void *)&D_00045B10, (float *)&D_00045B10);
         if (obj->f88 != 0) {
-            Wgt15B90 *w88 = obj->f88;
-            w88->f1FE = 1;
-            w88->f1FF = 1;
-            ((paf::PhWidget *)w88)->UpdateCameras();
+            paf::PhWidget *w88 = obj->f88;
+            w88->unk1FE = 1;
+            w88->unk1FF = 1;
+            w88->UpdateCameras();
             w88 = obj->f88;
             float a = D_000427A0;
-            w88->v54(1, a);
-            ((paf::PhHandler *)w88)->KillTimerCB(0x1000003);
+            w88->vfunc54(1, a);
+            w88->KillTimerCB(0x1000003);
             float dur = D_000427A4;
-            obj->f88->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
+            obj->f88->SetAnim(0x1000003, dur, 0.0f, 0x403, vec4(0.0f, 0.0f, 0.0f, a));
         }
     } else {
-        Wgt15B90 *w = obj->f4C;
+        paf::PhWidget *w = obj->f4C;
         if (__builtin_expect(w != 0, 0)) {
-            w->v84(0xA, 0x25, D_00045B10);
-            w->v84(0xA, 0x26, D_00045B10);
+            w->vfunc84(0xA, 0x25, D_00045B10);
+            w->vfunc84(0xA, 0x26, D_00045B10);
         }
         if (__builtin_expect(obj->f50 != 0, 0)) {
-            Wgt15B90 *w50 = obj->f50;
-            w50->v50(D_00045B10);
-            ((paf::PhHandler *)w50)->KillTimerCB(0x1000002);
+            paf::PhWidget *w50 = obj->f50;
+            w50->vfunc50(D_00045B10);
+            w50->KillTimerCB(0x1000002);
         }
         if (__builtin_expect(obj->f84 != 0, 0)) {
-            Wgt15B90 *w84 = obj->f84;
-            w84->f1FE = 1;
-            w84->f1FF = 1;
-            ((paf::PhWidget *)w84)->UpdateCameras();
+            paf::PhWidget *w84 = obj->f84;
+            w84->unk1FE = 1;
+            w84->unk1FF = 1;
+            w84->UpdateCameras();
             w84 = obj->f84;
             float a = D_000427A0;
-            w84->v54(1, a);
-            ((paf::PhHandler *)w84)->KillTimerCB(0x1000003);
+            w84->vfunc54(1, a);
+            w84->KillTimerCB(0x1000003);
             float dur = D_000427A4;
-            obj->f84->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
+            obj->f84->SetAnim(0x1000003, dur, 0.0f, 0x403, vec4(0.0f, 0.0f, 0.0f, a));
         }
     }
 }
