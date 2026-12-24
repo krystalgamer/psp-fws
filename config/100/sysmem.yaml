@@ -58,6 +58,10 @@ segments:
       - [0x40DC, c, sysmem_100_405C]
       - [0x4228, c, sysmem_100_41A8]
       - [0x43DC, c, sysmem_100_435C]
+      - [0x7134, c, sysmem_100_kdebug]
+      - [0x7B64, c, sysmem_100_7AE4]
+      - [0x8CBC, c, sysmem_100_memtest]
+      - [0x916C, c, sysmem_100_main]
       - { start: 0xA748, type: prxpad, order: .text }
       - { start: 0xA750, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xA754, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -68,6 +72,9 @@ segments:
       - { start: 0xA804, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - [0xABB0, .rodata, sysmem]
       - [0xBA78, .rodata, sysmem_100_435C]
+      - [0xBB28, .rodata, sysmem_100_kdebug]
+      - [0xBD84, .rodata, sysmem_100_memtest]
+      - [0xBEC0, .rodata, sysmem_100_main]
   - name: sysmem_seg1
     type: code
     start: 0xC270
