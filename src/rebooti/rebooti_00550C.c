@@ -2714,7 +2714,7 @@ s32 func_0000CADC(SceIoIob *iob) {
         Kprintf(fmtPart, fn);
         return 0x80010013;
     }
-    if (part->unk0 == 0 || !(dev->state & 1)) {
+    if (part->dev == NULL || !(dev->state & 1)) {
         Kprintf(fmtDev, fn);
         return 0x80010013;
     }
