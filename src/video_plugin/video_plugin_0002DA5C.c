@@ -3306,7 +3306,7 @@ extern "C" void func_00034080(u8 *o, s32 a1) {
             if (w != 0) {
                 s32 msg = scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000459A0[i].msg, -1);
                 VWStrLocal_34080 text;
-                func_0000BDFC((s32) &text.str, msg);
+                func_0000BDFC(&text.str, (const u16 *) msg);
                 w->vfuncB0(&text.str, 0);
             }
         }

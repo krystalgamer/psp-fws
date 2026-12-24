@@ -2779,10 +2779,6 @@ struct VObj10160 {
     virtual void vB4();
     virtual void vB8(s32, s32);
 };
-struct G45A80_10160 {
-    u8 pad0[0x14];
-    VObj10160 *f14;
-};
 struct Evt10160 {
     s32 f0;
     u32 f4;
@@ -2808,9 +2804,9 @@ extern "C" void func_00010160(paf::PhWidget *arg0, paf::PhEvent *evtArg, void *u
     Sub10160 *sub = (Sub10160 *) ((s32 (*)(void)) func_00010DB8)();
     if (sub != 0 && func_00010E4C((KO10E4C *) sub, evtArg) != 0) {
         if ((sub->f4 & 5) != 0) {
-            G45A80_10160 *g = (G45A80_10160 *) D_00045A80;
-            if (g != 0 && g->f14 != 0) {
-                g->f14->vB8(0, 0);
+            PageCtl *g = D_00045A80;
+            if (g != 0 && g->w14 != 0) {
+                ((VObj10160 *) g->w14)->vB8(0, 0);
             }
         }
         return;

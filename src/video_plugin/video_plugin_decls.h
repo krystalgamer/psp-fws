@@ -2428,12 +2428,16 @@ struct PageCtl {
     void *page;
     bool opened;
     u8 p11[3];
-    s32 w14;
+    paf::PhWidget *w14;
     bool b18;
     u8 p19[7];
     s32 w20;
     s32 unk24;
     s32 unk28;
+};
+
+struct VideoMainPage : public PageCtl {
+    s32 unk2C;
 };
 
 struct VideoCtrlB60Sub {
@@ -3445,8 +3449,13 @@ extern s32 D_00045A24;
 extern s32 D_00045A30;
 extern s32 D_00045A34;
 extern void **D_00045A38;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern VideoMainPage *D_00045A3C;
+extern PageCtl *D_00045A40;
+#else
 extern void *D_00045A3C;
 extern void *D_00045A40;
+#endif
 extern s32 D_00045A44;
 extern VideoCtrlHost *D_00045A48;
 struct Vec4i { s32 a, b, c, d; };
@@ -3623,11 +3632,19 @@ void func_00000550(void);
 void func_0000057C(void);
 void func_00000588(M2C_UNK **arg0);
 extern "C" void func_000006E0(s32 a, s32 *b);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00000730(PageCtl *o);
+#else
 void func_00000730(struct VO730 *o);
+#endif
 void func_00000848(VideoStateObj *arg0);
 void func_000008FC(VideoStateObj *arg0);
 s32 func_00000910(VideoStateObj *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000096C(PageCtl *arg0);
+#else
 void func_0000096C(VideoStateObj *arg0);
+#endif
 void func_000009B0(void);
 #if FW_VERSION != 100
 s32 func_00000A38(s32);
@@ -3691,7 +3708,11 @@ void func_00001CD4(VideoStateObj *arg0, s32 arg1, s32 arg2);
 #else
 void func_00001CD4(VideoStateObj *arg0);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00001D04(VideoMainPage *arg0, s32 arg1, s32 arg2);
+#else
 void func_00001D04(VideoStateObj *arg0, s32 arg1, s32 arg2);
+#endif
 M2C_UNK func_00001D38(s32, s32, s32);
 s32 func_00001F04(s32 arg0);
 void func_00002084(paf::PhAppear *arg0);
@@ -3798,7 +3819,11 @@ void func_0000B7FC(s32 arg0);
 void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1);
 void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1);
 s32 func_0000BDA0(char *a0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000BDFC(VWStr *arg0, const u16 *arg1);
+#else
 void func_0000BDFC(s32 arg0, s32 arg1);
+#endif
 s32 func_0000BE4C(s32, s32, s32);
 s32 func_0000BF00(s32 arg0);
 #ifdef __cplusplus
