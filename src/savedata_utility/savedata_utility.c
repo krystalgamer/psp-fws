@@ -416,7 +416,7 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
         return 0;
     }
     ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
-    ((SuJobCtx *)this)->unk54 = arg2;
+    this->unk54 = (void *) arg2;
     o = new Class_000250F0((s32) this, true, true);
     this->unk24 = o;
     if (o == 0) {
@@ -433,8 +433,8 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
         return 0;
     }
     func_0000C69C(0);
-    o = new Class_00024F10((s32) this, ((SuJobCtx *)this)->unk18);
-    ((SuJobCtx *)this)->unk14 = o;
+    o = new Class_00024F10((s32) this, (s32) this->jobMgr);
+    this->unk14 = (s32) o;
     return o != 0;
 }
 
