@@ -201,21 +201,6 @@ struct ImeInit_5880 {
     s32 f34;
 };
 
-struct PhText_5880 : paf::PhText {
-    void SetStyleBool(s32 id, bool v) {
-        ((void (*)(paf::PhText *, s32, bool))(*(void ***)this)[0x68 / 4])(this, id, v);
-    }
-    void SetStyleInt(s32 id, s32 v) {
-        ((void (*)(paf::PhText *, s32, s32))(*(void ***)this)[0x6C / 4])(this, id, v);
-    }
-    void SetStyleVec4(s32 id, const vec4 &v) {
-        ((void (*)(paf::PhText *, s32, const vec4 &))(*(void ***)this)[0x74 / 4])(this, id, v);
-    }
-    s32 GetStyleFloat(s32 id, float *out) {
-        return ((s32 (*)(paf::PhText *, s32, float *))(*(void ***)this)[0x90 / 4])(this, id, out);
-    }
-};
-
 OskEdit::OskEdit(paf::View *v, void *arg, s32 type, OskEditCb reset, OskModeCb mode,
                  OskEditCb special, OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410) {
     unk41C = true;
@@ -266,23 +251,23 @@ OskEdit::OskEdit(paf::View *v, void *arg, s32 type, OskEditCb reset, OskModeCb m
     fs.size = 8.2f;
     text418->SetFontStyle(fs);
     text418->ShowCaret(true);
-    ((PhText_5880 *)text418)->SetStyleVec4(0x28, vec4(1.0f, 0.8f, 0.1f, 1.0f));
-    ((PhText_5880 *)text418)->SetStyleVec4(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
-    ((PhText_5880 *)text418)->SetStyleVec4(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
-    ((PhText_5880 *)text418)->SetStyleBool(0x2B, false);
-    ((PhText_5880 *)text418)->SetStyleInt(0x2E, 3);
+    text418->vfunc74(0x28, vec4(1.0f, 0.8f, 0.1f, 1.0f));
+    text418->vfunc74(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    text418->vfunc74(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    text418->vfunc68(0x2B, false);
+    text418->vfunc6C(0x2E, 3);
     text418->SetCallBack(0x2000C, func_00006318, this);
     func_000085E0((OskInputBox *)(this));
     if (text410 != 0) {
-        ((PhText_5880 *)text410)->GetStyleFloat(0x1B, &fs.size);
+        text410->vfunc90(0x1B, fs.size);
         fs.unk0 = 0;
         fs.unk2 = 5;
         fs.unk4 = 0;
         text410->SetFontStyle(fs);
         text410->ShowCaret(false);
-        ((PhText_5880 *)text410)->SetStyleVec4(0x28, vec4(236.0f / 255.0f, 190.0f / 255.0f, 33.0f / 255.0f, 1.0f));
-        ((PhText_5880 *)text410)->SetStyleVec4(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
-        ((PhText_5880 *)text410)->SetStyleVec4(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->vfunc74(0x28, vec4(236.0f / 255.0f, 190.0f / 255.0f, 33.0f / 255.0f, 1.0f));
+        text410->vfunc74(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->vfunc74(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
         text410->SetCallBack(0x2000C, func_00006384, this);
     }
     OskHostFuncs hf;
