@@ -1673,8 +1673,10 @@ struct Glyph_A3080;
 extern "C" {
 extern u8 D_0010FB20[];
 s32 func_000A28B0(u8 *);
-s32 func_000A2964(void *);
-s32 func_000A2A20(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+struct GlyphObj_A1A7C;
+s32 func_000A2964(GlyphObj_A1A7C *);
+struct GlyphObj_A1A7C;
+s32 func_000A2A20(GlyphObj_A1A7C *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000A3080(Glyph_A3080 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 }
 
@@ -1684,10 +1686,11 @@ struct Cache_A1A7C {
     void (*unlock08)(void *);
     void *(*find0C)(void *, s32, void *, s32 *);
     s32 (*add10)(void *, void *, void *);
-    s32 pad14;
+    s32 (*put14)(void *, void *, u8 *, s32);
     s32 pad18;
     void (*cb1C)(void *, void *, void *, s32);
     void (*cb20)(void *, void *, void *, s32);
+    s32 (*get24)(void *, void *, u8 *);
 };
 
 struct Lib_A1A7C {
@@ -1714,14 +1717,33 @@ struct Font_A1A7C {
     s32 f7C;
 };
 
+struct GlyphInfo_A1A7C {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    u8 flags38;
+    u8 f39;
+    u16 f3A;
+};
+
 struct GlyphObj_A1A7C {
     u16 pad00;
     u16 code02;
     Font_A1A7C *font;
     void *buf08;
     void *buf0C;
-    s32 w10;
-    s32 h14;
+    GlyphInfo_A1A7C glyph;
 
     s32 Fn_000A1A7C(u32 code_arg, s32 mode);
 };
@@ -1819,7 +1841,7 @@ do_mode0:
         if (this->buf08 == 0) {
             goto fail_1;
         }
-        this->buf0C = this->font->lib48->alloc0C(this->font->lib48->ctx00, this->w10 * this->h14);
+        this->buf0C = this->font->lib48->alloc0C(this->font->lib48->ctx00, this->glyph.w * this->glyph.h);
         if (this->buf0C == 0) {
             goto fail_1;
         }
@@ -1828,7 +1850,7 @@ do_mode0:
         if (err != 0) {
             goto fail_err;
         }
-        err = func_000A3380((u8 *)this->buf08, this->buf0C, this->w10, this->h14, v34, v3C);
+        err = func_000A3380((u8 *)this->buf08, this->buf0C, this->glyph.w, this->glyph.h, v34, v3C);
         if (err != 0) {
             goto fail_err;
         }
@@ -1855,8 +1877,10 @@ struct Glyph_A3080;
 extern "C" {
 extern u8 D_0010FB24[];
 s32 func_000A28B0(u8 *);
-s32 func_000A2964(void *);
-s32 func_000A2A20(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+struct GlyphObj_A1A7C;
+s32 func_000A2964(GlyphObj_A1A7C *);
+struct GlyphObj_A1A7C;
+s32 func_000A2A20(GlyphObj_A1A7C *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000A3080(Glyph_A3080 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 u32 func_000A3794(u8 *, s32, u32);
 }
@@ -1950,7 +1974,7 @@ extern "C" s32 func_000A1EB8(Obj9FE0C *o_raw, u32 code_arg, Par9FE0C *unused) {
             glyphPtr = func_000A28B0((u8 *)o);
         }
         if (glyphPtr == 0) {
-            func_000A2964(o);
+            func_000A2964((GlyphObj_A1A7C *)o);
             return 0;
         }
     }
@@ -1977,7 +2001,7 @@ extern "C" s32 func_000A1EB8(Obj9FE0C *o_raw, u32 code_arg, Par9FE0C *unused) {
             goto fail_8;
         }
     }
-    err = func_000A2A20(o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
+    err = func_000A2A20((GlyphObj_A1A7C *)o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
     if (err != 0) {
         goto fail_err;
     }
@@ -2125,9 +2149,8 @@ struct Obj_A2964 {
     Glyph_A2964 glyph;
 };
 
-extern "C" s32 func_000A2964(void *o_v) {
-    Obj_A2964 *o = (Obj_A2964 *)o_v;
-    Glyph_A2964 *g = &o->glyph;
+extern "C" s32 func_000A2964(GlyphObj_A1A7C *o) {
+    GlyphInfo_A1A7C *g = &o->glyph;
     g->w = 0;
     g->h = 0;
     g->left = 0;
@@ -2144,7 +2167,7 @@ extern "C" s32 func_000A2964(void *o_v) {
     g->f1C = 0;
     g->f3A = 0;
     g->f39 = 0;
-    g->f38 = 0;
+    g->flags38 = 0;
     if (o->buf08 != NULL) {
         o->font->lib48->free10(o->font->lib48->ctx00, o->buf08);
         o->buf08 = NULL;
@@ -2204,18 +2227,17 @@ struct Obj_A2A20 {
     Glyph_A2A20 glyph;
 };
 
-extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
-    Obj_A2A20 *o = (Obj_A2A20 *)o_v;
+extern "C" s32 func_000A2A20(GlyphObj_A1A7C *o, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
     u8 buf6[6];
     u8 buf8[8];
     s32 readErr;
     u8 *buf;
     s32 len;
-    Glyph_A2A20 *g = &o->glyph;
+    GlyphInfo_A1A7C *g = &o->glyph;
     s32 f0, f1, f2, f3;
     s32 v3C, v40, v44, v48, v4C, v50, v54, b1, b2, b3;
 
-    if (o->font->ver < 2) {
+    if (o->font->ver54 < 2) {
         buf = buf6;
         len = 6;
     } else {
@@ -2225,7 +2247,7 @@ extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 
 
     s32 got = 0;
     if (cache != NULL && hit != 0) {
-        if (o->font->lib48->cache8->get24(o->font->lib48->cache8->ctx00, cache, buf) >= 0) {
+        if (o->font->lib48->cache08->get24(o->font->lib48->cache08->ctx00, cache, buf) >= 0) {
             got = 1;
         }
     }
@@ -2237,7 +2259,7 @@ extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 
             return (s32)0x80460007;
         }
         if (cache != NULL && hit == 0) {
-            o->font->lib48->cache8->put14(o->font->lib48->cache8->ctx00, cache, buf, len);
+            o->font->lib48->cache08->put14(o->font->lib48->cache08->ctx00, cache, buf, len);
         }
     }
 
@@ -2252,7 +2274,7 @@ extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 
     b2 = func_000A3794(buf, 46, 1);
     b3 = func_000A3794(buf, 47, 1);
 
-    if (o->font->ver >= 2) {
+    if (o->font->ver54 >= 2) {
         f0 = func_000A3794(buf, 48, 2);
         f1 = func_000A3794(buf, 50, 2);
         f2 = func_000A3794(buf, 52, 3);
@@ -2275,7 +2297,7 @@ extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 
     *p5 = v50;
     *p6 = v3C;
 
-    if (o->font->ver < 2) {
+    if (o->font->ver54 < 2) {
         g->flags38 = 0;
         g->f3A = 0;
     } else {

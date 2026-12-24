@@ -600,7 +600,6 @@ void func_00000868(s32 arg0) {
    (func_00000C20, called by _GLOBAL__I/_D func_00000CCC/func_00000CEC from .ctors/.dtors); the page
    manager's destructor is inline here */
 inline Class_00012158::~Class_00012158() {}
-__asm__("_ZTV11PageManager = 0\n");
 
 Class_00012158 D_0001157C(8);
 Class_00011F38 D_000115B0;

@@ -7,7 +7,7 @@
 
 #ifdef __cplusplus
 #if FW_VERSION == 352
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+void operator delete(void *) throw();
 #endif
 #include "paf.h"
 #include "vsh.h"

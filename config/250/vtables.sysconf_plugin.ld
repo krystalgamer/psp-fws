@@ -1,3 +1,4 @@
 _ZTV14SysconfPageMgr = 0x00017060;
 _ZN12Str_0000077C6AssignEPKci = func_00003BCC;
 func_000038AC = _ZN12Str_0000077C6AssignEPKc;
+_ZTV11PageManager = 0;

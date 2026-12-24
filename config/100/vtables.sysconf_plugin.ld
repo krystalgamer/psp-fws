@@ -10,3 +10,4 @@ _ZN4VMap5FirstEv = func_0000294C;
 _ZN4VMap9RebalanceEP8VMapNode = func_00002984;
 func_00002598 = _ZN4VMap5ClearEv;
 func_000022B8 = _ZN4VMapixERK12Str_0000077C;
+_ZTV11PageManager = 0;

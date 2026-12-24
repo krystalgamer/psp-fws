@@ -180,7 +180,7 @@ extern "C" void func_0001B53C(Obj1B53C *o) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B53C);
 #endif
 
-Str_0000389C PhBaseName(Class_00024FE0 *o) __asm__("func_0001C328");
+Str_0000389C PhBaseName(Class_00024FE0 *o);
 
 Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
     : Class_00024FE0(PhBaseName(c), x), child(c) {

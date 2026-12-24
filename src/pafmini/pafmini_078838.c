@@ -973,7 +973,7 @@ void Vec_79FE0::Resize(s32 new_size) {
             }
         }
         if (this->cap != cap) {
-            func_0005AE7C((s32) this, cap);
+            func_0005AE7C((V_ABD4 *) this, cap);
         }
     } else if (this->size < new_size) {
         s32 cap = this->cap;
@@ -981,7 +981,7 @@ void Vec_79FE0::Resize(s32 new_size) {
             cap += 10;
         }
         if (this->cap != cap) {
-            func_0005AE7C((s32) this, cap);
+            func_0005AE7C((V_ABD4 *) this, cap);
         }
         Elem_79FE0 val;
         for (s32 i = this->size; i < new_size; i++) {

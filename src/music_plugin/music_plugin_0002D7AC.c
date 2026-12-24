@@ -2170,20 +2170,8 @@ Class_0005E548::~Class_0005E548() {
 extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
-void func_0003245C(MusicMainObj *arg0) {
-    _ZN14Class_0005CF48C2Ev(arg0);
-    arg0->unk58 = 0x80;
-    arg0->unk00 = (s32)&D_0005E558;
-    arg0->unk84 = 0;
-    arg0->unk80 = 0;
-}
-
-void func_0003249C(MusicMainObj *arg0) {
-    _ZN14Class_0005CF48C2Ev(arg0);
-    arg0->unk58 = 0x80;
-    arg0->unk00 = (s32)&D_0005E558;
-    arg0->unk84 = 0;
-    arg0->unk80 = 0;
+Class_00062E20::Class_00062E20() : unk80(0), unk84(0) {
+    this->unk58 = 0x80;
 }
 #endif
 

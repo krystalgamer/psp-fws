@@ -12,8 +12,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DCC);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00106DE4(s32 o_) {
-    char *o = (char *) o_;
+extern "C" s32 func_00106DE4(char *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0x1C) != 0) r = func_000D0888(*(s32 *)(o + 0x1C));
     return r;
@@ -23,8 +22,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DE4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00106E1C(s32 o_) {
-    char *o = (char *) o_;
+extern "C" s32 func_00106E1C(char *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0x1C) != 0) r = func_000D0A50(*(s32 *)(o + 0x1C));
     return r;

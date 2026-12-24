@@ -5210,14 +5210,12 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 s32 Job_isCanceled(...);
 #if FW_VERSION == 100
 #endif
-M2C_UNK _ZN14Class_0005CF48C2Ev(void *self);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_0005E670C2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);

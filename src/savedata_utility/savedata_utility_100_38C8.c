@@ -1132,7 +1132,7 @@ struct SdMgr4528 {
 
 struct SdList4528 : public paf::PhXmList {
     inline s32 GetFocus() const {
-        return ((paf::PhXmList *)this)->itemCount != 0 ? ((paf::PhXmList *)this)->curIndex : -1;
+        return itemCount != 0 ? curIndex : -1;
     }
 };
 

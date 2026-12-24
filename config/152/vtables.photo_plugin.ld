@@ -22,3 +22,4 @@ _ZN11PhEntryUser11GetFileSizeEPPKc = func_0001A5EC;
 _ZN10PhListView11OnItemEventEiPvi = func_0000CF88;
 _ZTV14Class_000250D0 = 0x00025018;
 _ZTV16Class_00025020_4 = 0x00024F68;
+PhSub = func_0000394C;

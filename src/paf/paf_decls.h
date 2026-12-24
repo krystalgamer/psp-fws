@@ -9718,7 +9718,7 @@ void func_00086FB8(struct Layout_86FB8 *);
 void func_00086FB8(char *);
 #endif
 #if FW_VERSION == 100
-void func_00087510(s32);
+void func_00087510(s32 *);
 #else
 s32 func_00087510(s32);
 #endif
@@ -10617,8 +10617,10 @@ struct PafPtrArray { void *data; int count; };
 void func_000E1730(struct PafPtrArray *);
 void func_000E1880(struct Unk_func_000E1880_0 *arg0);
 void func_000E18EC(struct Unk_func_000E18EC_0 *arg0);
-void func_000E1930(void *, s32);
-void func_000E1A18(void *, s32);
+struct V_1628;
+void func_000E1930(struct V_1628 *, s32);
+struct V_1770;
+void func_000E1A18(struct V_1770 *, s32);
 s32 func_000E1A30(void);
 void func_000E1AFC(void);
 #ifdef __cplusplus
@@ -11583,8 +11585,8 @@ s32 func_00106D30(struct Unk_func_00106D30_0 *arg0, s32 arg1);
 s32 func_00106D64(struct Unk_func_00106D64_0 *arg0, s32 arg1);
 s32 func_00106D98(struct Unk_func_00106D98_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00106DCC(char *p, u8 v);
-s32 func_00106DE4(s32);
-s32 func_00106E1C(s32);
+s32 func_00106DE4(char *);
+s32 func_00106E1C(char *);
 void func_00106E54(struct Unk_func_00106E54_0 *arg0);
 s32 func_00106E84(struct Unk_func_00106E84_0 *arg0);
 float func_00106EBC(void *arg0);
@@ -12807,7 +12809,8 @@ extern u8 D_001759D4[];
 extern u8 D_001781CC[];
 extern u8 D_00174BE0[];
 extern void func_000DBB18(struct PafPtrArray *);
-extern void func_000DBF58(void *, void *);
+struct PushArr_DBF58;
+extern void func_000DBF58(struct PushArr_DBF58 *, const struct PushArr_DBF58 *);
 extern s32 func_000C3C00(void *arg0);
 extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);

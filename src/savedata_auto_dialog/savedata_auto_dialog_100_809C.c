@@ -1185,11 +1185,11 @@ void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE24);
 
-void func_0000A3D4(void * arg0, paf::PhWidget *arg1) {
+void func_0000A3D4(SuJobCtx *arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
     arg1->KillTimerCB(v->back().unk4);
     func_0000A808((SuStateObj *)(v));
-    ((SuJobCtx *)arg0)->unk20 = 0;
+    arg0->unk20 = 0;
 }
 
 struct StrTmp_A434 {
@@ -1270,14 +1270,14 @@ void func_0000A59C(SuStateObj *arg0, s32 arg1) {
     }
 }
 
-void func_0000A5F0(s32 arg0, void *arg1) {
-    Elem20 *e = &((Vec20 *) ((u8 *) ((SuJobCtx *)arg1)->unk14 + 0x24))->back();
+void func_0000A5F0(s32 arg0, SuJobCtx *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) arg1->unk14 + 0x24))->back();
     if (e->unkC != 0) {
         func_0000CAE4(2, 0);
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *)((SuJobCtx *)arg1)->unk14)->unk21 = 0;
+    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
 }
 
 Arr_0000A670::Arr_0000A670(const VAlloc_0000A670 &) : data(NULL), count(0), capacity(0) {

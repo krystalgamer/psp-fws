@@ -738,13 +738,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB934);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000DBA64(void *p);
-void func_000DBA64(void *p) {
-    struct LN { LN *next; LN *prev; };
-    struct LH { LN *node; s32 n; };
-    LH *l = (LH *)p;
+struct LN_DBA64 { LN_DBA64 *next; LN_DBA64 *prev; };
+struct LH_DBA64 { LN_DBA64 *node; s32 n; };
+extern "C" void func_000DBA64(LH_DBA64 *l);
+void func_000DBA64(LH_DBA64 *l) {
     l->n = 0;
-    l->node = (LN *)sce_paf_private_malloc2(0x18);
+    l->node = (LN_DBA64 *)sce_paf_private_malloc2(0x18);
     l->node->next = l->node;
     l->node->prev = l->node;
 }
@@ -831,7 +830,7 @@ void func_000DBBC4(DL *l, s32 x) {
     DN *n = (DN *)sce_paf_private_malloc2(0x18);
     s32 q = (s32)n + 8;
     if (__builtin_expect(q != 0, 1)) {
-        func_000DBF58((void *)q, (void *)x);
+        func_000DBF58((PushArr_DBF58 *)q, (const PushArr_DBF58 *)x);
     }
     n->a = l->head;
     l->cnt++;
@@ -864,7 +863,7 @@ void func_000DBCCC(DL *l, s32 x) {
     DN *n = (DN *)sce_paf_private_malloc2(0x18);
     s32 q = (s32)n + 8;
     if (__builtin_expect(q != 0, 1)) {
-        func_000DBF58((void *)q, (void *)x);
+        func_000DBF58((PushArr_DBF58 *)q, (const PushArr_DBF58 *)x);
     }
     n->a = l->head->a;
     l->cnt++;
@@ -885,7 +884,7 @@ extern "C" It_BD58 *func_000DBD58(It_BD58 *out, Ls_BD58 *l, It_BD58 *pos, void *
     Nd_BD58 *at = pos->n;
     Nd_BD58 *n = (Nd_BD58 *)sce_paf_private_malloc2(0x18);
     void *p = n->v;
-    if (p) func_000DBF58(p, (void *)x);
+    if (p) func_000DBF58((PushArr_DBF58 *)p, (const PushArr_DBF58 *)x);
     n->prev = at->prev;
     n->next = at;
     l->cnt = l->cnt + 1;
@@ -964,10 +963,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBDF4);
 struct PushArr_DBF58 { s32 *data; s32 count; s32 capacity; };
 struct Elem_DBF58 { float a[2]; };
 
-extern "C" void func_000DBF58(void *dst, void *src) {
+extern "C" void func_000DBF58(PushArr_DBF58 *d, const PushArr_DBF58 *o) {
     typedef Elem_DBF58 T;
-    PushArr_DBF58 *d = (PushArr_DBF58 *) dst;
-    const PushArr_DBF58 *o = (const PushArr_DBF58 *) src;
 
     d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
     d->count = o->count;
@@ -1698,7 +1695,7 @@ void func_000E1880(struct Unk_func_000E1880_0 *arg0) {
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
-        func_000E1A18(arg0, temp_v0 - 0xA);
+        func_000E1A18((V_1770 *)arg0, temp_v0 - 0xA);
     }
 }
 
@@ -1712,7 +1709,7 @@ void func_000E18EC(struct Unk_func_000E18EC_0 *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_000E1930(arg0, temp_v1 - 0xA);
+        func_000E1930((V_1628 *)arg0, temp_v1 - 0xA);
     }
 }
 

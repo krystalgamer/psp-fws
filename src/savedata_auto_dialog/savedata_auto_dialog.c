@@ -725,7 +725,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003A5C);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00003A5C(SuStateObj *arg0, s32 arg1) {
-    func_00003ABC(arg0, arg1);
+    func_00003ABC((SuMemBuf *) arg0, arg1);
     arg0->unk20 = (s32) (arg0->unk20 + 1);
 }
 
@@ -757,27 +757,27 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003ABC);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00003ABC(void *arg0, s32 arg1) {
+void func_00003ABC(SuMemBuf *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        if (((SuMemBuf *)arg0)->unk24 != 0) {
+        if (arg0->unk24 != 0) {
 
         } else {
             func_00004024((s32) arg0);
         }
-        ((SuMemBuf *)arg0)->unk14 = ((SuMemBuf *)arg0)->unk14 + arg1;
+        arg0->unk14 = arg0->unk14 + arg1;
     }
 }
 #endif
 
 #if FW_VERSION == 250
-void func_00003ABC(void *arg0, s32 arg1) {
+void func_00003ABC(SuMemBuf *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        if (((SuMemBuf *)arg0)->unk20 != 0) {
+        if (arg0->unk20 != 0) {
 
         } else {
-            func_00003A8C(arg0, arg1);
+            func_00003A8C((SuStateObj *) arg0, arg1);
         }
-        ((SuMemBuf *)arg0)->unk10 = ((SuMemBuf *)arg0)->unk10 + arg1;
+        arg0->unk10 = arg0->unk10 + arg1;
     }
 }
 #endif
@@ -788,7 +788,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003B14);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00003B14(void *arg0, s32 arg1) {
-    func_00003ABC(arg0, arg1);
+    func_00003ABC((SuMemBuf *) arg0, arg1);
 }
 #endif
 
@@ -1167,7 +1167,7 @@ s32 func_000006BC(s32 x, s32 y) {
         func_0000A734(fd);
         return r;
     }
-    r = func_000007A0(y, fd, x, 0, 0);
+    r = func_000007A0((SuIoJob *) y, fd, x, 0, 0);
     if (r < 0) {
         func_0000A734(fd);
         return r;
@@ -1183,33 +1183,33 @@ void func_00000784(SuStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000155C4(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
-extern "C" s32 func_000007A0(u8 *o, s32 fd, s32 c, s32 d, s32 e) {
+extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
-    ret = func_000155C4(fd, o + 0x64, ((SuIoJob *)o)->unk74, ((SuIoJob *)o)->unk78, d, e);
+    ret = func_000155C4(fd, (u8 *)o + 0x64, o->unk74, o->unk78, d, e);
     if (ret < 0) return ret;
-    ((SuIoJob *)o)->unk7C = ret;
-    ((SuIoJob *)o)->unk34 = func_000155B0((void *) fd);
-    func_00009020(fd, o + 0x80);
-    r = func_00016060(c, (SuStateObj *)(o + 0x584), 0);
+    o->unk7C = ret;
+    o->unk34 = func_000155B0((void *) fd);
+    func_00009020(fd, (u8 *)o + 0x80);
+    r = func_00016060(c, (SuStateObj *)((u8 *)o + 0x584), 0);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_00016060(c, (SuStateObj *)(o + 0x594), 1);
+    r = func_00016060(c, (SuStateObj *)((u8 *)o + 0x594), 1);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_00016060(c, (SuStateObj *)(o + 0x5A4), 2);
+    r = func_00016060(c, (SuStateObj *)((u8 *)o + 0x5A4), 2);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_00016060(c, (SuStateObj *)(o + 0x5B4), 3);
+    r = func_00016060(c, (SuStateObj *)((u8 *)o + 0x5B4), 3);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
@@ -1222,12 +1222,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000007A0);
 #endif
 
 #if FW_VERSION < 103
-void func_00000974(SdSaveEntry *arg0, void *arg1) {
+void func_00000974(SdSaveEntry *arg0, SuSfoData *arg1) {
     if (arg1 != NULL) {
-        arg0->unkA30 = ((SuSfoData *)arg1)->unk500;
+        arg0->unkA30 = arg1->unk500;
     }
 #if FW_VERSION == 100
-    func_0000EA3C(arg0, arg1);
+    func_0000EA3C(arg0, (char *) arg1);
 #else
     func_0000EA3C((s32) arg0, (s32) arg1);
 #endif
@@ -1269,7 +1269,7 @@ s32 SuStateObj::CompareEntry(SuStateObj *p) {
     if (r != 0) {
         goto err;
     }
-    func_00000974((SdSaveEntry *) this, (u8 *) p + 0x80);
+    func_00000974((SdSaveEntry *) this, (SuSfoData *) ((u8 *) p + 0x80));
     return p->unk78;
 err:
     if (r == 0x80083015) {
@@ -1786,7 +1786,7 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
         return 0;
     }
     ((VStr *) ((u8 *) this + 4))->Assign(D_0001F608);
-    ((SuJobCtx *)this)->unk54 = arg2;
+    this->unk54 = (void *) arg2;
     o = new Class_0001FE08((s32) this, true, true);
     this->unk24 = o;
     if (o == 0) {
@@ -1803,8 +1803,8 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
         return 0;
     }
     func_0000CA7C(0);
-    o = new Class_0001F988_2((s32) this, ((SuJobCtx *)this)->unk18);
-    ((SuJobCtx *)this)->unk14 = o;
+    o = new Class_0001F988_2((s32) this, (s32) this->jobMgr);
+    this->unk14 = (s32) o;
     return o != 0;
 }
 
@@ -2762,7 +2762,7 @@ struct SdMgr2A98 {
 
 struct SdList2A98 : public paf::PhXmList {
     inline s32 GetFocus() const {
-        return ((paf::PhXmList *)this)->itemCount != 0 ? ((paf::PhXmList *)this)->curIndex : -1;
+        return itemCount != 0 ? curIndex : -1;
     }
 };
 
@@ -4734,11 +4734,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FE18);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A358);
 
-void func_0000A3D4(void * arg0, paf::PhWidget *arg1) {
+void func_0000A3D4(SuJobCtx *arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
     arg1->KillTimerCB(v->back().unk4);
     func_0000A808((SuStateObj *)(v));
-    ((SuJobCtx *)arg0)->unk20 = 0;
+    arg0->unk20 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A434);
@@ -4749,14 +4749,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A570);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A59C);
 
-void func_0000A5F0(s32 arg0, void *arg1) {
-    Elem20 *e = &((Vec20 *) ((u8 *) ((SuJobCtx *)arg1)->unk14 + 0x24))->back();
+void func_0000A5F0(s32 arg0, SuJobCtx *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) arg1->unk14 + 0x24))->back();
     if (e->unkC != 0) {
         func_0000CAE4(2, 0);
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *)((SuJobCtx *)arg1)->unk14)->unk21 = 0;
+    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
 }
 
 void func_0000A670(SuVec *arg0) {
@@ -10677,12 +10677,12 @@ s32 func_0003EEC0(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-s32 func_0003EEC0(SuStateObj *arg0) {
+s32 func_0003EEC0(SuFlagEntry *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg0 != NULL) && (((SuFlagEntry *)arg0)->unk00 != 0) && (((SuFlagEntry *)arg0)->unk04 >= 0)) {
-        var_v1 = (((SuFlagEntry *)arg0)->flags >> 1) & 1;
+    if ((arg0 != NULL) && (arg0->unk00 != 0) && (arg0->unk04 >= 0)) {
+        var_v1 = (arg0->flags >> 1) & 1;
     }
     return var_v1;
 }

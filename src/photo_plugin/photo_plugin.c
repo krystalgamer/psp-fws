@@ -1905,7 +1905,7 @@ void func_000033B4(paf::View *v) {
     D_000246FC = b;
     func_0000FF48();
     vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
-    PhSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000033B4);
