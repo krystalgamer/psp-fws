@@ -1256,6 +1256,7 @@ typedef struct SuTable10 {
     SuEntry34 *items;
 #ifdef __cplusplus
     s32 Load(s32 x, s32 n0);
+    s32 Method_8FEC(s32 n);
 #endif
 } SuTable10;
 
@@ -2967,8 +2968,7 @@ s32 func_00008E9C(s32, s32, s32);
 s32 func_00008F10(SuStateObj *arg0);
 s32 func_00008F18(void *arg0, s32 arg1);
 void func_00008F58(SuEntryTable *t, s32 idx);
-s32 func_00008FEC(s32 self, s32 n);
-s32 func_000090CC(SuStateObj *arg0, s32 idx, s32 n);
+s32 func_000090CC(SuTable10 *arg0, s32 idx, s32 n);
 s32 func_0000912C(const char *a, const char *b);
 s32 func_00009188(const char *a, const char *b);
 u32 func_00009198(s32 arg0, SuStateObj *arg1, u32 arg2);

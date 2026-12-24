@@ -411,8 +411,8 @@ clr:
     sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
-s32 func_00008FEC(s32 arg0, s32 arg1) {
-    func_000090CC(arg0, 0, -1);
+s32 SuTable10::Method_8FEC(s32 arg1) {
+    func_000090CC(this, 0, -1);
     return 0;
 }
 
@@ -436,7 +436,7 @@ s32 SuTable10::Load(s32 x, s32 n0)
         if (ret >= 0) {
             self->count = n;
             self->items = self->buf;
-            func_00008FEC((s32) self, n);
+            self->Method_8FEC(n);
             self->ready = 1;
             ret = self->count;
         }
@@ -444,12 +444,12 @@ s32 SuTable10::Load(s32 x, s32 n0)
     return ret;
 }
 
-s32 func_000090CC(SuStateObj *arg0, s32 idx, s32 n) {
+s32 func_000090CC(SuTable10 *arg0, s32 idx, s32 n) {
     if (n == -1) {
-        n = arg0->unk08;
+        n = arg0->count;
     }
-    func_0000B86C(((SdNewData *)(arg0))->title + idx * 0x34, n, 0x34, func_0000912C);
-    return arg0->unk08;
+    func_0000B86C((u8 *)arg0->items + idx * 0x34, n, 0x34, func_0000912C);
+    return arg0->count;
 }
 
 s32 func_0000912C(const char *a, const char *b) {

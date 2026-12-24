@@ -83,22 +83,13 @@ s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
     return (func_00017FD4(arg0->unk04, (SuStateObj *)arg1, 2) > 0) - 1;
 }
 
-struct Sd0B124 {
-    u8 pad[4];
-    const char *unk4;
-    u8 pad8[0xA30];
-    s32 unkA38;
-    s32 unkA3C;
-    s32 unkA40;
-};
-
-extern "C" s32 func_0000B124(Sd0B124 *o, s32 a, s32 b) {
-    o->unkA3C = a;
-    const char *n = o->unk4;
-    o->unkA40 = b;
+s32 Sd0B124::Method_B124(s32 a, s32 b) {
+    this->unkA3C = a;
+    const char *n = this->unk4;
+    this->unkA40 = b;
     s32 r = func_00013554(n, b);
     if (r > 0) {
-        o->unkA38 = r;
+        this->unkA38 = r;
         return 0;
     }
     return r;
