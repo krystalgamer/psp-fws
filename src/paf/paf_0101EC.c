@@ -263,7 +263,7 @@ struct Mutex_010608 {
 struct Cond_010608 {
     s32 a, b;
     Cond_010608(Mutex_010608 *m, const char *name) { func_000BF1AC(this, m, (void *) name); }
-    ~Cond_010608() { func_000BF204((char *) this); }
+    ~Cond_010608() { func_000BF204(this); }
     void Signal() { func_000BF280(this); }
 };
 

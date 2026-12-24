@@ -240,6 +240,7 @@ struct Cfg_44E40 {
 struct MsgDlg_44E40 {
     Box_44E40 box[4];
     paf::PhWidget *parent;
+    void Method(void *parent, void *a2, void *a3, s32 a4, void *a5);
     paf::PhWidget *w84;
     paf::PhPlane *w88;
     paf::PhText *w8C;
@@ -314,9 +315,8 @@ extern "C" void func_00044B78_ctorC2(void *self, void *parent, void *a2, void *a
     init_MsgDlg_44E40((MsgDlg_44E40 *)self, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
 }
 
-struct Dlg_44E40 { void Method(void *parent, void *a2, void *a3, s32 a4, void *a5); };
-void Dlg_44E40::Method(void *parent, void *a2, void *a3, s32 a4, void *a5) {
-    init_MsgDlg_44E40((MsgDlg_44E40 *)((void *)this), (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
+void MsgDlg_44E40::Method(void *parent, void *a2, void *a3, s32 a4, void *a5) {
+    init_MsgDlg_44E40(this, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
 }
 
 extern "C" void func_00048020(void *);
@@ -549,17 +549,15 @@ struct Obj_45560 {
     Vec_45560 vecC8;
     u8 padD0[0x1C];
     Cfg_45560 *unkEC;
+    void Method();
 };
 struct W320_45560 {
     u8 pad[0x320];
     vec4 sz;
 };
 
-struct Dlg_45560 { void Method(); };
-
-
-void Dlg_45560::Method() {
-    Obj_45560 *self = (Obj_45560 *)((void *)this);
+void Obj_45560::Method() {
+    Obj_45560 *self = this;
     float w = 0.0f;
     float h = 0.0f;
     ((Obj_4520C *)self)->Method(&w, &h);

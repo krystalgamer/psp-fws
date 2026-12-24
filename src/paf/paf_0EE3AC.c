@@ -272,7 +272,7 @@ public:
 Class_0019AF58::~Class_0019AF58() {
     func_000C3E50(this);
     if (__builtin_expect(*(s32 *)((char *)this + 0x1CC) != 0, 0)) {
-        ((void(*)(char *))func_000C3C00)((char *)this);
+        func_000C3C00(this);
     }
     ((void(*)(char *))func_000EF260)((char *)this + 0x550);
 }
