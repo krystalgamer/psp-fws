@@ -795,7 +795,7 @@ u8 func_0004AD84(MusicFlags *arg0) {
 }
 
 void func_0004AD8C(s32 arg0) {
-    func_0004AFCC(arg0 + 6);
+    func_0004AFCC((const u8 *)(arg0 + 6));
 }
 
 extern "C" const char *func_0004ADA8(s32 id, u16 ver) {

@@ -5,7 +5,15 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004AFCC);
+/* read an ID3v2 "syncsafe" integer: four bytes of seven bits each */
+s32 func_0004AFCC(const u8 *p) {
+    s32 res = 0;
+    u8 i = 0;
+    for (i = 0; i < 4; i++) {
+        res = (res << 7) | (p[i] & func_0001DFEC(7));
+    }
+    return res;
+}
 
 s32 func_0004B03C(s32 arg0) {
     return func_0001E000((u8 *)arg0);

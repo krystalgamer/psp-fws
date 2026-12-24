@@ -6529,7 +6529,7 @@ s32 func_0004AD44(s32 arg0);
 s32 func_0004AD6C(MusicFlags *arg0);
 u8 func_0004AD84(MusicFlags *arg0);
 void func_0004AD8C(s32 arg0);
-s32 func_0004AFCC(s32);
+s32 func_0004AFCC(const u8 *p);
 const char *func_0004AF78(s32 arg0);
 s32 func_0004B03C(s32 arg0);
 void func_0004B058(s32 arg0);

@@ -712,14 +712,22 @@ u8 func_0004AD84(MusicFlags *arg0) {
 }
 
 void func_0004AD8C(s32 arg0) {
-    func_0004AFCC(arg0 + 6);
+    func_0004AFCC((const u8 *)(arg0 + 6));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004ADA8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004AF78);
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004AFCC);
+/* read an ID3v2 "syncsafe" integer: four bytes of seven bits each */
+s32 func_0004AFCC(const u8 *p) {
+    s32 res = 0;
+    u8 i = 0;
+    for (i = 0; i < 4; i++) {
+        res = (res << 7) | (p[i] & func_0001DFEC(7));
+    }
+    return res;
+}
 
 s32 func_0004B03C(s32 arg0) {
     return func_0001E000((u8 *)arg0);
