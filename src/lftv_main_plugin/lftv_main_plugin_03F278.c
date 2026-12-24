@@ -2722,10 +2722,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004E610);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004E694);
 
-void func_0004E7A4(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_0005D7C8C2Ev((Unk_func_0004E4E8_0*) arg0);
-    *arg0 = &D_0005D7B0;
-    func_0004E9DC((s32) arg0, arg1, arg2);
+Class_0005D7B0::Class_0005D7B0(void *arg1, s32 arg2) {
+    func_0004E9DC((s32) this, (s32) arg1, arg2);
 }
 
 Class_0005D7B0::Class_0005D7B0(s32 arg1, s32 arg2) {
