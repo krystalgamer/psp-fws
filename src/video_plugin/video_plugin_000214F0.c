@@ -8939,24 +8939,13 @@ s32 func_00034170(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034170);
 #endif
 #if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION == 260
-void func_000341D4(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00044D30, 0x1, 0x3);
-    a[0] = (s32)&D_00044D80;
-    *(s32 *)((u8 *)a + 0x20) = 0;
+Class_00044D80::Class_00044D80(s32 b) : Class_00042AE0(b, (s32)&D_00044D30, 1, 3) {
+    unk20 = 0;
 }
 #endif
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000341D4);
-#endif
-#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034218);
-#endif
-#if FW_VERSION == 260
-void func_00034218(s32 arg0, s32 arg1) {
-    _ZN14Class_00042AE0C2Eiiii(arg0, arg1, (s32) &D_00044D30, 1, 3);
-    ((VideoStateObj *)arg0)->unk00 = (s32) &D_00044D80;
-    ((VideoStateObj *)arg0)->unk20 = 0;
-}
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 271
 extern "C" void func_0003425C(u8 *a) { s32 v = D_00045A78; *(s32 *)(a + 0x20) = v; func_00034080((s32)a, v); }

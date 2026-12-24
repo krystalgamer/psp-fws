@@ -1651,10 +1651,8 @@ public:
 /* vtable _ZTV14Class_00044D80 is data (vptr = label - 8 + 8) */
 class Class_00044D80 : public Class_00042AE0 {
 public:
-#if FW_VERSION == 100
     s32 unk20;
     Class_00044D80(s32 b);
-#endif
     virtual ~Class_00044D80();
 };
 #endif
@@ -3561,10 +3559,8 @@ M2C_UNK D_000444E0(...);
 M2C_UNK InputDevice_PspHprm_Lock(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
-s32 _ZN14Class_00042AE0C2Eiiii(s32, s32, s32, s32, s32);
 s32 _ZN14Class_00043A60D0Ev(s32);
 void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
-void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
 void func_0002BA54(IntrusiveListHead *arg0);
 void func_0002BA6C(IntrusiveListHead *arg0);
 void func_0002BA84(IntrusiveListHead *arg0);
@@ -3581,7 +3577,6 @@ s32 _ZN16Class_00044F70_2D0Ev(s32);
 s32 _ZN16Class_00044FE8_2D0Ev(s32);
 s32 _ZN16Class_00044FE8_3D0Ev(s32);
 s32 _ZN16Class_00044FE8_4D0Ev(s32);
-M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_0000019C(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
