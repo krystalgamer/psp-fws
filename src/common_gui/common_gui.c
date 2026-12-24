@@ -233,7 +233,6 @@ VWStr &VWStr::operator=(const u16 *s) {
     return Assign(s, n);
 }
 
-#if FW_VERSION == 100
 // symbol: func_00000488
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (buf != (u16 *) &PRX_ZERO) {
