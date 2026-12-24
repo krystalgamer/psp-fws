@@ -357,6 +357,7 @@ public:
 class Class_00022070 : public Class_00021038 {
 public:
     Class_00022070();
+    Class_00022070(s32, void *);
     virtual ~Class_00022070();
 };
 #endif
@@ -2511,8 +2512,6 @@ s32 Job_isCanceled(s32);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00022070C1Ev(M2C_UNK **arg0);
-M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
 void func_0000015C_v150(void);

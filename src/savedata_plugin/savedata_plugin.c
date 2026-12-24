@@ -481,7 +481,7 @@ s32 Sd064C::Method_64C() {
     if (p == 0) return 0;
     ((void (*)(s32))func_0000D6C8)(0);
     p = ::operator new(0x3C);
-    ((void (*)(void *, s32, void *))_ZN14Class_00022070C1Ev)(p, (s32)this, this->f18);
+    new (p) Class_00022070((s32)this, this->f18);
     this->f14 = p;
     return p != 0;
 }
