@@ -705,7 +705,8 @@ struct Unk_func_00003268_temp_a2 {
 struct Unk_func_00003304_0 {
     u8 pad0[0x134];
     u32 unk134;
-    u8 pad138[0xC];
+    u8 pad138[8];
+    SceWlanQEnt *unk140;
     struct Unk_func_00003304_temp_a0 *unk144;
 };
 
@@ -774,7 +775,8 @@ struct Unk_func_0000829C_0 {
 };
 
 struct Unk_func_00008470_0 {
-    u8 pad0[0x17C];
+    u8 pad0[0x178];
+    SceUID unk178;
     u32 unk17C;
 };
 
@@ -1190,7 +1192,7 @@ void func_00002350(SceWlanSoftc *obj, s32 arg1);
 #else
 void func_00002350(SceWlanSoftc250 *obj, s32 arg1);
 #endif
-void func_000023EC(void *arg0);
+void func_000023EC(SceWlanSoftc *arg0);
 s32 func_00002BC8(SceWlanSoftc250 *arg0, s32 arg1);
 void func_00003114(struct Unk_func_00003114_0 *arg0);
 void func_00003138(struct Unk_func_00003114_0 *arg0);
