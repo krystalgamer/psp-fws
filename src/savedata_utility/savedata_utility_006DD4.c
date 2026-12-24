@@ -3297,8 +3297,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008F58);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00008FEC(s32 arg0, s32 arg1) {
-    func_000090CC(arg0, 0, -1);
+s32 SuTable10::Method_8FEC(s32 arg1) {
+    func_000090CC(this, 0, -1);
     return 0;
 }
 #endif

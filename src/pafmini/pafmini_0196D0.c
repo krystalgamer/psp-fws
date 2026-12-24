@@ -2976,28 +2976,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E788);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E80C);
 
-void func_0001E8B4(struct Unk_func_0001E8B4_0 *arg0) {
-    func_00023070(arg0->unk4);
+void func_0001E8B4(struct PafPngCtxBase *arg0) {
+    func_00023070(arg0->png);
 }
 
-void func_0001E8D0(struct Unk_func_0001E8D0_0 *arg0) {
-    png_set_packing(arg0->unk4);
+void func_0001E8D0(struct PafPngCtxBase *arg0) {
+    png_set_packing(arg0->png);
 }
 
 void func_0001E8EC(struct Unk_func_0001E8EC_0 *arg0) {
     func_0002EBB8(arg0->unk4);
 }
 
-void func_0001E908(struct Unk_func_0001E908_0 *arg0) {
-    func_00023060(arg0->unk4);
+void func_0001E908(struct PafPngCtxBase *arg0) {
+    func_00023060(arg0->png);
 }
 
-void func_0001E924(struct Unk_func_0001E924_0 *arg0) {
-    func_00023AF0(arg0->unk4);
+void func_0001E924(struct PafPngCtxBase *arg0) {
+    func_00023AF0(arg0->png);
 }
 
-void func_0001E940(struct Unk_func_0001E940_0 *arg0) {
-    func_00023AC0(arg0->unk4);
+void func_0001E940(struct PafPngCtxBase *arg0) {
+    func_00023AC0(arg0->png);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E95C);
@@ -3276,8 +3276,8 @@ void func_00020020(struct Unk_func_00020020_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0004054C(void *arg0) {
-    return ((struct PafJpegCtx *) arg0)->unk408;
+s32 func_0004054C(struct PafJpegCtx *arg0) {
+    return arg0->unk408;
 }
 #endif
 

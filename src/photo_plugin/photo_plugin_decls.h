@@ -96,6 +96,22 @@ public:
     ImageRect() {}
     ImageRect(s32 x_, s32 y_, s32 w_, s32 h_) : x(x_), y(y_), w(w_), h(h_) {}
 };
+struct ImageAttrVal {
+    s32 a;
+    s32 b;
+};
+struct ImageAttr {
+    u8 pad[8];
+    ImageAttrVal val;
+    ImageAttrVal GetC() const { return val; }
+};
+struct ImageInfo {
+    ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    ImageExtent GetExt() const { return ext; }
+};
 class Image {
 public:
     struct ImageBuffer { void *ptr; s32 size; };
@@ -110,11 +126,15 @@ public:
     static int GetErrorType();
     int UnLoad();
     ~Image();
-    u8 unk0[0x2C];
-    ImageExtent size;           /* +0x2C */
-    u8 unk34[0x2C];
-    s32 format;                 /* +0x60 */
-    ImageExtent GetSize() const { return size; }
+    u8 unk0[4];
+    ImageAttr attr4;
+    u8 pad14[0x18];
+    ImageInfo info2C;
+    ImageExtent GetSize() const { return info2C.ext; }
+    ImageAttrVal GetAttr() const {
+        ImageAttrVal e = attr4.GetC();
+        return e;
+    }
 };
 }
 namespace vsh {

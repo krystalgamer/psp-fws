@@ -62,11 +62,10 @@ s32 func_00006608(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000B124(void *self, s32 a, s32 b);
 s32 SuPageCtx::HandleJob(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
-    void *r;
+    SuListItem *r;
     if (this == NULL) {
         return -1;
     }
@@ -78,8 +77,8 @@ s32 SuPageCtx::HandleJob(s32 job) {
     if (this->list->itemCount != 0) {
         idx = this->list->curIndex;
     }
-    r = func_00012CB4(l, idx);
-    return func_0000B124(((SuListItem *)(r))->entry, (s32)this->unk58, 0x800000);
+    r = (SuListItem *)func_00012CB4(l, idx);
+    return ((Sd0B124 *)r->entry)->Method_B124((s32)this->unk58, 0x800000);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);

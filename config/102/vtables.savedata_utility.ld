@@ -36,3 +36,4 @@ func_00016138 = _ZN15SdPreviewLoader12LoadEntries2EP9SuTable10;
 _ZN9SuPageCtx12QueuePreviewEP15SdPreviewLoader = func_00004318;
 func_0000AF30 = _ZN14Class_00024FC8C2Eii;
 func_0000AF60 = _ZN14Class_00024FC8C1Eii;
+func_00008FEC = _ZN9SuTable1011Method_8FECEi;

@@ -16,8 +16,8 @@ void func_0000CA7C(struct PafRbTree *);
 void func_0000CAD4(struct PafRbTree *);
 void func_0000CB58(struct PafRbTree *);
 void func_0000CBDC(struct PafRbTree *);
-void func_0000CC80(void *);
-void func_0001071C(void *);
+void func_0000CC80(struct PafRbTree *);
+void func_0001071C(struct PafRbTree *);
 }
 #endif
 #if FW_VERSION == 100
@@ -43,7 +43,7 @@ void func_0000CAD4(struct PafRbTree *);
 void func_0000CB58(struct PafRbTree *);
 void func_0000CBDC(struct PafRbTree *);
 void func_0000CC60(s32 **);
-void func_0000CC80(void *);
+void func_0000CC80(struct PafRbTree *);
 void func_0000CC88(s32 *);
 void func_0000CD20(TTree_CD20 *);
 void func_0000CDA8(TTree_CD20 *);
@@ -5541,11 +5541,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CC60);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_0000CC80(void *arg0);
+extern "C" void func_0000CC80(struct PafRbTree *arg0);
 
-extern "C" void func_0000CC80(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+extern "C" void func_0000CC80(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #endif
 
@@ -6827,11 +6827,11 @@ void func_00010700(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-extern "C" void func_0001071C(void *arg0);
+extern "C" void func_0001071C(struct PafRbTree *arg0);
 
-extern "C" void func_0001071C(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+extern "C" void func_0001071C(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 #endif
 

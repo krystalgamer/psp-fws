@@ -209,10 +209,10 @@ s32 func_000135D4(SuRdr *p) {
         return 0x80084002;
     }
     if (p->count & 1) {
-        ((SuLog *) &D_00047D24)->printf("NOW WRITING.\n");
+        D_00047D24.printf("NOW WRITING.\n");
         name = p->name2;
     } else {
-        ((SuLog *) &D_00047D24)->printf("NOW READING.\n");
+        D_00047D24.printf("NOW READING.\n");
         name = p->dir;
     }
     if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
@@ -221,32 +221,32 @@ s32 func_000135D4(SuRdr *p) {
             sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, p->name2);
             r = func_00009330(dir);
             if (r == 1) {
-                ((SuLog *) &D_00047D24)->printf("exist dest dir(%s, %d)\n", dir, p->count);
+                D_00047D24.printf("exist dest dir(%s, %d)\n", dir, p->count);
                 return -1;
             }
         } else {
             sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, name);
             r = func_00009330(dir);
             if (r == 1) {
-                ((SuLog *) &D_00047D24)->printf("%s, %d\n", dir, p->count);
+                D_00047D24.printf("%s, %d\n", dir, p->count);
                 return 1;
             }
-            ((SuLog *) &D_00047D24)->printf("no exist target dir(%s, %d)\n", dir, p->count);
+            D_00047D24.printf("no exist target dir(%s, %d)\n", dir, p->count);
             return -2;
         }
     }
-    ((SuLog *) &D_00047D24)->printf("in out now : %d\n", p->count);
+    D_00047D24.printf("in out now : %d\n", p->count);
     if (p->count & 1) {
-        ((SuLog *) &D_00047D24)->printf("file no : %d, finished size : %d\n", p->count, p->pos);
+        D_00047D24.printf("file no : %d, finished size : %d\n", p->count, p->pos);
         if (p->unk120 == 1 && p->pos > 0) {
             sce_paf_private_sprintf(dst, "%s/%s/%s", D_0001AE90, p->name2, p->file);
             r = func_00012C78(dst, p->pos);
             if (r != 1) {
-                ((SuLog *) &D_00047D24)->printf("different target dir(%s : %s)\n", dst, r == -1 ? "size different" : "failed to stat");
+                D_00047D24.printf("different target dir(%s : %s)\n", dst, r == -1 ? "size different" : "failed to stat");
                 return 0;
             }
         }
-        ((SuLog *) &D_00047D24)->printf("%s, %d, %d\n", dir, p->count, 0x1E0);
+        D_00047D24.printf("%s, %d, %d\n", dir, p->count, 0x1E0);
     } else {
         if (p->unk120 == 0 || p->pos == 0) {
             return 1;
@@ -254,12 +254,12 @@ s32 func_000135D4(SuRdr *p) {
         sce_paf_private_sprintf(src, "%s/%s/%s", D_0001AE90, p->dir, p->file);
         r = func_00009330(src);
         if (r != 1) {
-            ((SuLog *) &D_00047D24)->printf("no exist target file(%s)\n", src);
+            D_00047D24.printf("no exist target file(%s)\n", src);
             return 0;
         }
-        ((SuLog *) &D_00047D24)->printf("%s, %d, %d\n", dir, p->count, 0x1F1);
+        D_00047D24.printf("%s, %d, %d\n", dir, p->count, 0x1F1);
     }
-    ((SuLog *) &D_00047D24)->printf("%s, %d, %d\n", dir, p->count, 0x1F4);
+    D_00047D24.printf("%s, %d, %d\n", dir, p->count, 0x1F4);
     return 1;
 }
 #else

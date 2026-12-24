@@ -7,10 +7,10 @@
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 void *func_00013CAC(u32 size) {
-    if (D_00022F0C == NULL) {
+    if (D_00022F0C.alloc == NULL) {
         return 0;
     }
-    return D_00022F0C(size);
+    return D_00022F0C.alloc(size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013CAC", func_00013CAC);

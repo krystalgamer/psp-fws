@@ -918,13 +918,14 @@ struct Res_11418 {
     u8 *hdr;
 };
 struct Res_1137C : Res_11418 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5); };
+extern "C" s32 func_00011418(Res_11418 *, s32, void **, u16 *, void **, u32 *);
 s32 Res_1137C::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
     if (this->type == 1) {
         r = func_0000F1E0((s32)this, p1, (s32)&loc);
         if (r == 0) {
-            r = func_00011418(this, loc, p2, p3, p4, p5);
+            r = func_00011418(this, loc, (void **)p2, (u16 *)p3, (void **)p4, (u32 *)p5);
         }
     }
     return r;
@@ -935,11 +936,7 @@ extern "C" s64 sceIoLseek(s32, s64, s32);
 static inline u16 mk2_11418(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
 }
-extern "C" s32 func_00011418(Res_11418 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
-    void **outHandle = (void **)a2;
-    u16 *outType = (u16 *)a3;
-    void **outBuf = (void **)a4;
-    u32 *outSize = (u32 *)a5;
+extern "C" s32 func_00011418(Res_11418 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
         err = -120;
@@ -985,26 +982,21 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00011418);
 
 
 struct Res_35D7C : Res_11418 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7); };
+extern "C" s32 func_00035E38(Res_11418 *, s32, void **, u16 *, void **, u32 *, void **, u32 *);
 s32 Res_35D7C::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
     if (this->type == 1) {
         r = func_0000F458((s32)this, (const char *) p1, &loc);
         if (r == 0) {
-            r = func_00035E38(this, loc, p2, p3, p4, p5, p6, p7);
+            r = func_00035E38(this, loc, (void **)p2, (u16 *)p3, (void **)p4, (u32 *)p5, (void **)p6, (u32 *)p7);
         }
     }
     return r;
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00035E38(Res_11418 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    void **outHandle = (void **)a2;
-    u16 *outType = (u16 *)a3;
-    void **outBuf = (void **)a4;
-    u32 *outSize = (u32 *)a5;
-    void **outClut = (void **)a6;
-    u32 *outClutSize = (u32 *)a7;
+extern "C" s32 func_00035E38(Res_11418 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize, void **outClut, u32 *outClutSize) {
     s32 err;
     if (res->type != 1) {
         err = -120;
@@ -1054,24 +1046,21 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035E38);
 
 
 struct Res_360A8 : Res_11418 { s32 Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5); };
+extern "C" s32 func_00036144(Res_11418 *, s32, void **, u16 *, void **, u32 *);
 s32 Res_360A8::Method(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
     if (this->type == 1) {
         r = func_0000F2D0(&this->type, p1, &loc);
         if (r == 0) {
-            r = func_00036144(this, loc, p2, p3, p4, p5);
+            r = func_00036144(this, loc, (void **)p2, (u16 *)p3, (void **)p4, (u32 *)p5);
         }
     }
     return r;
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00036144(Res_11418 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
-    void **outHandle = (void **)a2;
-    u16 *outType = (u16 *)a3;
-    void **outBuf = (void **)a4;
-    u32 *outSize = (u32 *)a5;
+extern "C" s32 func_00036144(Res_11418 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
         err = -120;
@@ -1285,7 +1274,7 @@ paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, 
     func_00002464((s32) tmp, (s32) path);
     void *img = ::operator new(0x1C);
     func_0003C9C8(img, (s32) tmp, w, h);
-    paf::Image *r = (paf::Image *) func_00012214((s32) img, (s32) buf, (s32) fmt);
+    paf::Image *r = (paf::Image *) func_00012214((Loader_12214 *) img, (s32) buf, (s32) fmt);
     ((void (*)(void *)) func_000021EC)(tmp);
     return r;
 }
@@ -1303,7 +1292,7 @@ paf::Image *paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00017A78(temp_v0, arg0, arg1);
 #endif
-    return (paf::Image *)func_00012214((s32) temp_v0, arg2, arg3);
+    return (paf::Image *)func_00012214((Loader_12214 *) temp_v0, arg2, arg3);
 }
 
 paf::Image *paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
@@ -1312,7 +1301,7 @@ paf::Image *paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     void *temp_v0;
 
     temp_v0 = new Class_000FF7B0(arg0, arg1);
-    return (paf::Image *)func_00012214((s32) temp_v0, 0, 4);
+    return (paf::Image *)func_00012214((Loader_12214 *) temp_v0, 0, 4);
 }
 
 #if FW_VERSION == 100
@@ -1347,8 +1336,7 @@ struct Img_12214 {
     static Ext_12214 CopyExt(const Ext_12214 &e) { Ext_12214 r = e; return Ext_12214(r); }
 };
 
-extern "C" s32 func_00012214(s32 loader_, s32 a1, s32 a2) {
-    Loader_12214 *loader = (Loader_12214 *)loader_;
+extern "C" s32 func_00012214(Loader_12214 *loader, s32 a1, s32 a2) {
     Img_12214 *img = new Img_12214(a1);
     img->loader = loader;
     Ext_12214 *ext = &img->extent;

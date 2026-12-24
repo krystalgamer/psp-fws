@@ -1613,12 +1613,12 @@ void Obj_FED10::Draw() {
     }
 }
 
-void func_000A2128(void *arg0, s32 arg1) {
-    if (((struct PafTextAppear *) arg0)->owned != 0) {
-        func_000CE0A8((s32) ((struct PafTextAppear *) arg0)->stext);
-        ((struct PafTextAppear *) arg0)->owned = 0U;
+void func_000A2128(struct PafTextAppear *arg0, s32 arg1) {
+    if (arg0->owned != 0) {
+        func_000CE0A8((s32) arg0->stext);
+        arg0->owned = 0U;
     }
-    ((struct PafTextAppear *) arg0)->stext = (struct PafSTextObj *) arg1;
+    arg0->stext = (struct PafSTextObj *) arg1;
 }
 
 void func_000FEC50(void **arg0) {

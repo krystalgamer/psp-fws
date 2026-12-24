@@ -62,7 +62,7 @@ extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outB
                 }
             }
             sce_paf_private_memset((s32) outBuf, 0, outSize);
-            ((DbgVtbl14D5C *) &D_00022F0C)->log("error title id\n");
+            D_00022F0C.printf("error title id\n");
             return 0x80083014;
         }
     }
@@ -158,7 +158,7 @@ extern "C" s32 func_00015EAC(const char *fileName) {
                     }
                     return idx;
                 } else {
-                    ((DbgVtbl15EAC *)&D_00022F0C)->log("bad fileName(index=%d, char=%c).\n", idx, c);
+                    D_00022F0C.printf("bad fileName(index=%d, char=%c).\n", idx, c);
                     goto err;
                 }
             }

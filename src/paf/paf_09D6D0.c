@@ -110,8 +110,8 @@ void func_0009DB28(struct Unk_func_0009DB28_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
-s32 func_00054588(void *arg0) {
-    return ((struct PafObj408 *) arg0)->unk408;
+s32 func_00054588(struct PafObj408 *arg0) {
+    return arg0->unk408;
 }
 #endif
 

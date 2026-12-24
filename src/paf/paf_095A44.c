@@ -86,8 +86,8 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0005007C);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_000501BC);
 
-void func_0005023C(void *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_00095A84(*arg1, arg2, arg3, 0, arg4, ((struct PafCtx90 *) arg0)->unk6C);
+void func_0005023C(struct PafCtx90 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    func_00095A84(*arg1, arg2, arg3, 0, arg4, arg0->unk6C);
 }
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0005026C);

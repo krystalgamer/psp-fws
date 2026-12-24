@@ -49,15 +49,15 @@ void func_0001022C(PafRbNode **root, PafRbNode *node) {
     left->parent = parent;
 }
 
-extern "C" void func_0001071C(void *arg0);
+extern "C" void func_0001071C(struct PafRbTree *arg0);
 
 void func_00010700(void) {
     ((void (*)(void))func_0001071C)();
 }
 
-void func_0001071C(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0001071C(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 
 void func_00010774(void *arg0) {
