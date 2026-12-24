@@ -466,7 +466,99 @@ void func_00000F84(void)
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utils", func_00000F98);
+/* hardware profiler registers at 0xBC400000 */
+typedef struct {
+    u32 enable; /* 0x00 */
+    u32 systemck; /* 0x04 */
+    u32 cpuck; /* 0x08 */
+    u32 internal; /* 0x0C */
+    u32 memory; /* 0x10 */
+    u32 copz; /* 0x14 */
+    u32 vfpu; /* 0x18 */
+    u32 sleep; /* 0x1C */
+    u32 bus_access; /* 0x20 */
+    u32 uncached_load; /* 0x24 */
+    u32 uncached_store; /* 0x28 */
+    u32 cached_load; /* 0x2C */
+    u32 cached_store; /* 0x30 */
+    u32 i_miss; /* 0x34 */
+    u32 d_miss; /* 0x38 */
+    u32 d_writeback; /* 0x3C */
+    u32 cop0_inst; /* 0x40 */
+    u32 fpu_inst; /* 0x44 */
+    u32 vfpu_inst; /* 0x48 */
+    u32 unk4C; /* 0x4C */
+    u32 local_bus; /* 0x50 */
+} SceProfRegs;
+
+/* sceUtilsProfilePrint */
+void func_00000F98(void)
+{
+    SceProfRegs regs;
+    u32 stall;
+    u32 exec;
+    u32 cached;
+    u32 hi; /* integer part */
+    u32 lo; /* with fraction digits */
+
+    Kprintf("%s:%s()\n", "profile.c", "sceUtilsProfilePrint");
+    regs = *(SceProfRegs *)0xBC400000;
+    stall = regs.internal + regs.memory + regs.copz + regs.vfpu;
+
+    puts("****< Profile >***********************\n");
+    printf("          enable : %10u\n", regs.enable);
+    printf("1)     system ck : %10u [cycles]\n", regs.systemck);
+    printf("2) cpu ck(geared): %10u [cycles(geared)]\n", regs.cpuck);
+    printf("3) stall         : %10u [cycles(geared)]\n", stall);
+    printf("     +(internal) : (%10u) [cycles(geared)]\n", regs.internal);
+    printf("     +--(memory) : (%10u) [cycles(geared)]\n", regs.memory);
+    printf("     +----(COPz) : (%10u) [cycles(geared)]\n", regs.copz);
+    printf("     +----(VFPU) : (%10u) [cycles(geared)]\n", regs.vfpu);
+    printf("4)         sleep : %10u [cycles(geared)]\n", regs.sleep);
+    printf("5)    bus access : %10u [cycles]\n", regs.bus_access);
+    printf("6) uncached load : %10u [times]\n", regs.uncached_load);
+    printf("7)uncached store : %10u [times]\n", regs.uncached_store);
+    printf("8)   cached load : %10u [times]\n", regs.cached_load);
+    printf("9)  cached store : %10u [times]\n", regs.cached_store);
+    printf("10)      I$ miss : %10u [times]\n", regs.i_miss);
+    printf("11)      D$ miss : %10u [times]\n", regs.d_miss);
+    printf("12) D$ writeback : %10u [times]\n", regs.d_writeback);
+    printf("13)   COP0 inst. : %10u [inst.]\n", regs.cop0_inst);
+    printf("14)    FPU inst. : %10u [inst.]\n", regs.fpu_inst);
+    printf("15)   VFPU inst. : %10u [inst.]\n", regs.vfpu_inst);
+    printf("16)    local bus : %10u [cycle(geared)]\n", regs.local_bus);
+    puts("======================================\n");
+
+    exec = regs.cpuck - stall - regs.sleep;
+    printf("A) exec inst. (=2-3-4) : %u [inst.]\n", exec);
+    cached = regs.cached_load + regs.cached_store;
+    printf("B) cached ld/st (=8+9) : %u [times]\n", cached);
+
+    hi = (u64)regs.i_miss * 100 / exec;
+    lo = (u64)regs.i_miss * 100000 / exec;
+    printf("C) I$ miss rate (=10/A): %u.%03u [%%]\n", hi, lo - hi * 1000);
+    if (cached != 0) {
+        hi = (u64)regs.d_miss * 100 / cached;
+        lo = (u64)regs.d_miss * 100000 / cached;
+        printf("D) D$ miss rate1(=11/B): %u.%03u [%%]\n", hi, lo - hi * 1000);
+        hi = (u64)regs.d_miss * 100 / exec;
+        lo = (u64)regs.d_miss * 100000 / exec;
+        printf("E) D$ miss rate2(=11/A): %u.%03u [%%]\n", hi, lo - hi * 1000);
+    } else {
+        puts("D) D$ miss rate1(=11/B): -- [%%]\n");
+        puts("E) D$ miss rate2(=11/A): -- [%%]\n");
+    }
+    hi = (u64)regs.cpuck * 100 / regs.systemck;
+    lo = (u64)regs.cpuck * 1000 / regs.systemck;
+    printf("F) ave. gear rate (=2/1): %u.%u [%%]\n", hi, lo - hi * 10);
+    hi = (u64)regs.bus_access * 100 / regs.systemck;
+    lo = (u64)regs.bus_access * 1000 / regs.systemck;
+    printf("G) bus utilization (=5/1): %u.%u [%%]\n", hi, lo - hi * 10);
+    hi = (regs.cpuck - regs.sleep) / exec;
+    lo = (u64)(regs.cpuck - regs.sleep) * 1000 / exec;
+    printf("H) CPI (=2/A) : %u.%03u [cycle/inst.]\n", hi, lo - hi * 1000);
+    puts("**************************************\n");
+}
 
 void func_000014EC(SceProfTrace *t, u32 size)
 {

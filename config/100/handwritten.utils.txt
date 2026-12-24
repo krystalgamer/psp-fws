@@ -12,3 +12,45 @@ sceKernelIcacheInvalidateRange  # cache line loop, mfie/mtie
 sceKernelIcacheProbe  # cache hit-probe + mfc0, mfie/mtie
 sceKernelIcacheReadTag  # cache index-load-tag + mfc0, mfie/mtie
 func_00001824  # `move ra,t9; eret` trampoline
+
+# entry stubs in front of the cache leaves: `move $t9,$ra; la $ra,func_00001824` (the eret trampoline) and then a
+# fall-through into the next function; no jr, $ra overwritten by hand
+func_000010D8  # move t9,ra; la ra,func_00001824; falls through into sceKernelDcacheWritebackAll
+func_00001158  # same, falls through into sceKernelDcacheWritebackInvalidateAll
+func_00001194  # same, falls through into sceKernelDcacheInvalidateAll
+func_000011E0  # same, falls through into sceKernelDcacheWritebackRange
+func_000012C4  # same, falls through into sceKernelDcacheWritebackInvalidateRange
+func_000013A8  # same, falls through into func_000013B4
+func_00001498  # same, falls through into sceKernelDcacheProbe
+func_000014F4  # same, falls through into sceKernelDcacheReadTag
+func_00001634  # same, falls through into sceKernelIcacheInvalidateAll
+func_00001680  # same, falls through into sceKernelIcacheInvalidateRange
+func_0000175C  # same, with the return address moved to uncached space (or $ra,0xA0000000), falls through into sceKernelIcacheProbe
+func_000017B8  # same, falls through into sceKernelIcacheReadTag
+
+# MD5 block transform: one loop, the four round functions are called through $t7 and chained by `b` back into the loop
+func_00001830  # saves $ra in $at, jalr $t7 with live t-regs, rotr/rotrv
+func_000018D0  # round function F: reads live $t1-$t3, result in $v0
+func_00002D80  # round 2 setup: b into the middle of func_00001830
+func_00002D98  # round function G
+func_00002DA8  # round 3 setup: b into the middle of func_00001830
+func_00002DC0  # round function H
+func_00002DD0  # round 4 setup: b into the middle of func_00001830
+func_00002DE8  # round function I
+func_00001958  # adds live $t0-$t3 to the context, restores $ra from $at
+
+# SHA-1: the block transform takes and returns its state in $s0-$s4
+func_00001990  # loads $s0-$s4 and calls func_00001A08 with them live
+func_00001A08  # state in $s0-$s4, nop padding of the branch targets
+func_00001B70  # same convention, lbu into $at, wsbw, nop-aligned loops
+
+func_00001E10  # libmt19937 genrand, byte-identical to libupdown func_000026F0 (PC-relative b, hand-coded nor for 0x7FFFFFFF)
+
+# inflate, byte-identical to loadcore func_000059B0..func_00005ED0 (see handwritten.loadcore.txt)
+sceKernelDeflateDecompress  # = loadcore func_000059B0: rotrv/ext/bitrev/min/max, registers shared with the fragments below
+func_00002250  # = loadcore func_00005C80: branches into the middle of sceKernelDeflateDecompress, rotrv
+func_0000226C  # = loadcore func_00005C9C: shares labels and live registers
+func_000022F8  # = loadcore func_00005D28: bitrev, mid-function entry labels
+func_00002384  # = loadcore func_00005DB4: one-instruction fragment (addiu $s5,$s5,1)
+func_00002388  # = loadcore func_00005DB8: min, rotrv, jumps into func_000022F8
+func_000024A0  # = loadcore func_00005ED0: min/max table build
