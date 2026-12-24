@@ -23,6 +23,7 @@ func_00001B2C = 0x000017B0; // type:func rom:0x1830
 func_00001B58 = 0x000017DC; // type:func rom:0x185C
 func_00001B84 = 0x00001808; // type:func rom:0x1888
 memchr = 0x00001828; // type:func rom:0x18A8
+memcpy = 0x000018A0; // type:func
 memset = 0x000018D4; // type:func rom:0x1954
 func_00001C84 = 0x00001900; // type:func rom:0x1980
 strcmp = 0x000019A0; // type:func rom:0x1A20
