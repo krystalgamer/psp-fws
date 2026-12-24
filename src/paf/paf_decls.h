@@ -12740,8 +12740,8 @@ void func_0011BEFC(void *p);
 void func_000D14EC(void *);
 void func_000D0FC4(void *);
 void func_000C5A2C(void *);
-void func_00074964(void *p);
-void func_000CDFD8(void *p);
+void func_00074964(char *p);
+void func_000CDFD8(char *p);
 #ifndef PAF_OWN_func_0015A330
 void func_0015A330(void);
 #endif

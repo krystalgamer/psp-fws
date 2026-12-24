@@ -699,7 +699,7 @@ extern "C" {
 void *func_00153134(void *, u32);
 void *func_0015A4BC(s32);
 void sceGimPictureReallocImage(void *, s32, s32, s32, s32, s32, void *);
-s32 func_000A66F0(void *, s32, s32);
+s32 func_000A66F0(u32 *, s32, s32);
 void sceGimPictureSetImageCrop(void *, void *);
 }
 
@@ -754,7 +754,7 @@ s32 Appear_102B50::Method(void *surfPtr_v, u32 idx) {
     u16 *img = (u16 *)sceGimPictureGetImage((struct Unk_func_0015AC44_0 *)pic);
     img[3] = ((*surfPtr)->order20 == 2);
     float crop[4];
-    if (func_000A66F0(crop, w, h) != 0) {
+    if (func_000A66F0((u32 *)crop, w, h) != 0) {
         sceGimPictureSetImageCrop(pic, crop);
     }
     return 0;
@@ -1003,8 +1003,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001025B8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000A66F0(void *out_, s32 w, s32 h) {
-    u32 *out = (u32 *)out_;
+extern "C" s32 func_000A66F0(u32 *out, s32 w, s32 h) {
     union {
         float f;
         u32 u;

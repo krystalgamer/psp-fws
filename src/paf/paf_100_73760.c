@@ -288,12 +288,13 @@ bool Obj_73E44::Push(const paf::PhEvent *val, s32 idx) {
     return true;
 }
 
-extern "C" void func_000CD8B8(s32, s32);
+struct Vec_CD56C;
+extern "C" void func_000CD8B8(Vec_CD56C *, s32);
 
 extern "C" s32 func_000CD388(s32 a, s32 b) {
     s32 r = 0;
     if (__builtin_expect(b != 0, 1)) {
-        func_000CD8B8(a + 4, b);
+        func_000CD8B8((Vec_CD56C *)(a + 4), b);
         r = 1;
     }
     return r;
@@ -375,8 +376,7 @@ extern "C" VecIter_CD56C func_000CD6C0(Vec_CD56C *v, const VecIter_CD56C &pos, c
     return v->begin() + idx;
 }
 
-extern "C" void func_000CD8B8(s32 v_, s32 x_) {
-    Vec_CD56C *v = (Vec_CD56C *) v_;
+extern "C" void func_000CD8B8(Vec_CD56C *v, s32 x_) {
     const paf::PhEvent &x = *(const paf::PhEvent *) x_;
     if (v->cap < v->n + 1) {
         func_000CD96C((s32) v, v->cap + 10);

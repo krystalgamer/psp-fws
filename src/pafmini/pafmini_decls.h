@@ -9858,7 +9858,7 @@ void func_0004C884(void *);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
 void func_0004132C(void *);
 #endif
-void func_000608A8(void *p);
+void func_000608A8(char *p);
 extern s32 D_0010F070[];
 s32 func_000AB700(s32 *arg0);
 extern void *D_0010FC2C;
