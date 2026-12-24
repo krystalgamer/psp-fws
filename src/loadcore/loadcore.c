@@ -3556,7 +3556,7 @@ s32 func_00004168(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
             continue;
         }
         if (shdr[i].sh_type == 0x700000A0) {
-            sceKernelApplyPspRelSection((u32)segVaddr, (u32)segSrc, (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyPspRelSection(segVaddr, segSrc, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
         if (shdr[i].sh_type == 9) {
             sceKernelApplyElfRelSection(segVaddr[0], (u32)(buf + phdr->p_offset), (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
@@ -3720,7 +3720,74 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_000079C0_v260);
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelApplyElfRelSection);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    s32 j;
+    s32 step;
+    u32 val;
+    u32 insn;
+    u32 *addr;
+    u32 base;
+    u32 ofs;
+    u32 ofsBase;
+    u32 type;
+    u32 hi;
+
+    for (i = 0; i < count; i += step, rel += step) {
+        ofsBase = rel->r_ofsBase;
+        ofs = rel->r_offset;
+        addr = (u32 *)(ofs + segData[ofsBase]);
+        base = segAddr[rel->r_addrBase];
+        type = rel->r_type;
+        step = 1;
+        switch (type) {
+        case 0:
+            break;
+        case 1:
+            insn = read_u32_unaligned(addr);
+            val = insn + base;
+            write_u32_unaligned(addr, (insn & 0xFFFF0000) | (val & 0xFFFF));
+            break;
+        case 2:
+            insn = read_u32_unaligned(addr);
+            write_u32_unaligned(addr, insn + base);
+            break;
+        case 4:
+            insn = read_u32_unaligned(addr);
+            val = (insn & 0x03FFFFFF) << 2;
+            val |= (ofs + segAddr[ofsBase]) & 0xF0000000;
+            val += base;
+            insn &= 0xFC000000;
+            write_u32_unaligned(addr, insn | ((val << 4) >> 6));
+            break;
+        case 5:
+            /* a run of HI16 relocations shares the LO16 that follows it */
+            hi = read_u32_unaligned(addr) << 16;
+            for (j = i + 1; j < count && rel[step].r_type == 5; j++) {
+                addr = (u32 *)(rel[step].r_offset + segData[rel[step].r_ofsBase]);
+                read_u32_unaligned(addr);
+                step++;
+            }
+            hi += (s16)read_u32_unaligned((u32 *)(rel[step].r_offset + segData[rel[step].r_ofsBase]));
+            hi += base;
+            hi = (((hi >> 15) + 1) >> 1) & 0xFFFF;
+            for (j = 0; j < step; j++) {
+                addr = (u32 *)(rel[j].r_offset + segData[rel[j].r_ofsBase]);
+                insn = read_u32_unaligned(addr);
+                write_u32_unaligned(addr, (insn & 0xFFFF0000) | hi);
+            }
+            break;
+        case 6:
+            insn = read_u32_unaligned(addr);
+            val = insn + base;
+            write_u32_unaligned(addr, (insn & 0xFFFF0000) | (val & 0xFFFF));
+            break;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelApplyPspRelSection);
 #endif
 

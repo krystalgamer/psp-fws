@@ -562,6 +562,15 @@ typedef struct {
     u8 r_sym[3];
 } SceElf32Rel;
 
+/* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */
+typedef struct {
+    u32 r_offset;
+    u8 r_type;
+    u8 r_ofsBase; /* segment that holds the relocated word */
+    u16 r_addrBase; /* segment whose address is added */
+} SceElf32PspRel;
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
+
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);
 
 #endif
