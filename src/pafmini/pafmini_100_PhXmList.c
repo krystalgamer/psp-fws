@@ -1708,8 +1708,7 @@ struct VT_707BC { char pad[0xC4]; void (*f)(void *, s32, s32, vec4 *, float, flo
 struct O_707BC { VT_707BC *vt; };
 void paf::PhXmList::SetItemsAlpha(float x, float a, float b) {
     vec4 v(x, 0.0f, 0.0f, 1.0f);
-    O_707BC *o = (O_707BC *)itemContainer;
-    o->vt->f(o, 0x1000003, 4, &v, a, b);
+    ((void (*)(paf::PhWidget *, s32, s32, vec4 *, float, float))(*(void ***)itemContainer)[0xC4 / 4])(itemContainer, 0x1000003, 4, &v, a, b);
 }
 
 #if FW_VERSION == 100

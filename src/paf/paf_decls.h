@@ -1071,7 +1071,12 @@ public:
 #if FW_VERSION == 100
     u8 unk64[0x90 - 0x64];
     ImgOpVector ops;
+    u8 unk9C[4];
+#else
+    u8 unk64[0xA0 - 0x64];
 #endif
+    bool (*cancelFunc)(void *);
+    void *cancelArg;
 };
 }
 namespace paf {
@@ -1251,7 +1256,8 @@ public:
     s32 unk348;
     float unk34C;
 #if FW_VERSION >= 150
-    u8 unk350_150[0x10];
+    u8 unk350_150[0xC];
+    s32 keyMask35C;
 #endif
     float unk350;                               /* 0x350 (1.00) */
     paf::PhWidget *itemContainer;               /* 0x354 (1.00) */

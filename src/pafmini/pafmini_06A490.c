@@ -1437,12 +1437,10 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12AnimIconStopEi);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12AnimIconMoveEiRK4vec4ff);
 
 s32 paf::PhXmList::SetKeyMask(int cxxp1) {
-    struct Unk_scePaf_C933B3C5_0 *arg0 = (struct Unk_scePaf_C933B3C5_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk35C;
-    arg0->unk35C = arg1;
+    temp_v0 = keyMask35C;
+    keyMask35C = cxxp1;
     return temp_v0;
 }
 

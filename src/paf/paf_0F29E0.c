@@ -1806,12 +1806,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10SetKeyMaskEi);
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 s32 paf::PhXmList::SetKeyMask(int cxxp1) {
-    struct Unk_scePaf_C933B3C5_0 *arg0 = (struct Unk_scePaf_C933B3C5_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk35C;
-    arg0->unk35C = arg1;
+    temp_v0 = keyMask35C;
+    keyMask35C = cxxp1;
     return temp_v0;
 }
 #endif
