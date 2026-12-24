@@ -406,7 +406,7 @@ public:
 /* vtable _ZTV16Class_0005E038_2 is data (vptr = label - 8 + 8) */
 class Class_0005E038_2 {
 public:
-    s8 unk4;
+    u8 unk4;
     u8 pad5[0x3];
     s32 unk8;
     s32 unkC;
@@ -5918,10 +5918,10 @@ void func_0002CC1C(void *arg0);
 void func_0002CC40(s32 **arg0);
 void func_0002CC78(s32 **arg0);
 void func_0002CCB0(s32 **arg0);
-s32 func_0002CD64(s32);
-s32 func_0002CDB0(void *arg0, s32 arg1);
+s32 func_0002CD64(Class_0005E038_2 *);
+s32 func_0002CDB0(Class_0005E038_2 *arg0, s32 arg1);
 s32 func_0002CE18(MusicMainObj *arg0);
-s32 func_0002CE34(MusicMainObj *arg0, void *arg1, u32 arg2, s32 *arg3);
+s32 func_0002CE34(Class_0005E038_2 *arg0, void *arg1, u32 arg2, s32 *arg3);
 s32 func_0002CE74(MusicMainObj *arg0, s32 arg1);
 s32 func_0002CE88(s32, s32, s32);
 s32 func_0002CECC(s32 *obj, s32 arg1);

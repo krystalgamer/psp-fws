@@ -756,7 +756,7 @@ s32 Self2C124::Method_2C124(Info2C124 *info, Class_0005E538_b2 **out) {
                     if (ret >= 0) {
                         ret = func_0002CE88((s32) &reader, hdrOff, 0);
                         if (ret >= 0) {
-                            ret = func_0002CDB0(&reader, 4);
+                            ret = func_0002CDB0((Class_0005E038_2 *)&reader, 4);
                             if (ret >= 0) {
                                 s32 sz = func_0002CFF0((MusicMainObj *)(&reader), 0);
                                 Class_0005E538_b2 *obj = new Class_0005E538_b2((s32) full, sce_paf_private_strlen((s32) full), 1, off + 0x20, sz);
@@ -766,7 +766,7 @@ s32 Self2C124::Method_2C124(Info2C124 *info, Class_0005E538_b2 **out) {
                                 }
                             }
                         }
-                        func_0002CD64((s32) &reader);
+                        func_0002CD64((Class_0005E038_2 *) &reader);
                     }
                 }
             }

@@ -4252,7 +4252,7 @@ Class_00088100::~Class_00088100() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_0005E038_2::~Class_0005E038_2() {
-    func_0002CD64((s32) this);
+    func_0002CD64((Class_0005E038_2 *)((s32) this));
     func_0002CF3C((MusicMainObj *)((s32) this));
 }
 #endif

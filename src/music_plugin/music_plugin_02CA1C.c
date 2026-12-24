@@ -106,7 +106,7 @@ Class_0005E038_2::Class_0005E038_2() : unk4(0), unk8(0), unkC(0), unk10(0), unk1
 }
 
 Class_0005E038_2::~Class_0005E038_2() {
-    func_0002CD64((s32) this);
+    func_0002CD64(this);
     func_0002CF3C((MusicMainObj *)((s32) this));
 }
 
@@ -127,38 +127,38 @@ extern "C" s32 func_0002CCF0(u8 *arg0, const char *arg1) {
     return r;
 }
 
-extern "C" s32 func_0002CD64(s32 arg0) {
+extern "C" s32 func_0002CD64(Class_0005E038_2 *arg0) {
     s32 ret = 0x8000FFFF;
-    if (((MusicFlags *)arg0)->unk04 != 0) {
-        sceIoClose(((MusicMainObj *)arg0)->unk08);
-        ((MusicFlags *)arg0)->unk04 = 0;
-        ((MusicMainObj *)arg0)->unk08 = 0;
+    if (arg0->unk4 != 0) {
+        sceIoClose(arg0->unk8);
+        arg0->unk4 = 0;
+        arg0->unk8 = 0;
         ret = 0;
     }
     return ret;
 }
 
-s32 func_0002CDB0(void *arg0, s32 arg1) {
+s32 func_0002CDB0(Class_0005E038_2 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if ((((MusicFlags *)arg0)->unk04 != 0) && ((((MusicMainObj *)arg0)->unk10 >= arg1) || (func_0002CF3C((MusicMainObj *)((s32) arg0)), temp_v0 = func_0002CECC((s32 *) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
-        ((MusicMainObj *)arg0)->unk14 = sceIoRead(((MusicMainObj *)arg0)->unk08, (void *)((MusicMainObj *)arg0)->unk0C, (u32) arg1);
+    if ((arg0->unk4 != 0) && ((arg0->unk10 >= arg1) || (func_0002CF3C((MusicMainObj *)((s32) arg0)), temp_v0 = func_0002CECC((s32 *) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
+        arg0->unk14 = sceIoRead(arg0->unk8, (void *)arg0->unkC, (u32) arg1);
         var_v1 = 0;
     }
     return var_v1;
 }
 
-s32 func_0002CE34(MusicMainObj *arg0, void *arg1, u32 arg2, s32 *arg3) {
+s32 func_0002CE34(Class_0005E038_2 *arg0, void *arg1, u32 arg2, s32 *arg3) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if (((MusicFlags *)arg0)->unk04 != 0) {
+    if (arg0->unk4 != 0) {
         var_v1 = 0x80070057;
         if (arg1 != NULL) {
-            temp_v0 = sceIoRead(arg0->unk08, arg1, arg2);
+            temp_v0 = sceIoRead(arg0->unk8, arg1, arg2);
             if (arg3 != NULL) {
                 *arg3 = temp_v0;
             }
@@ -249,7 +249,7 @@ Class_0005E058::~Class_0005E058() {
 
 #if FW_VERSION == 100
 extern "C" {
-s32 func_0002CDB0(void *, s32);
+s32 func_0002CDB0(Class_0005E038_2 *, s32);
 s32 func_0002CFF0(MusicMainObj *, s32);
 s32 func_0002CFB4(MusicMainObj *, s32);
 }
@@ -274,7 +274,7 @@ s32 Self2D258::Init() {
     Self2D258 *self = this;
     s32 r = func_0002CE88((s32) self, 0, 0);
     if (__builtin_expect(r < 0, 0)) return r;
-    r = func_0002CDB0(self, 0x1010);
+    r = func_0002CDB0((Class_0005E038_2 *)self, 0x1010);
     if (__builtin_expect(r < 0, 0)) return r;
     self->unk18 = func_0002CFF0((MusicMainObj *)(self), 0);
     self->unk1C = func_0002CFB4((MusicMainObj *)(self), 4);
@@ -320,7 +320,7 @@ s32 Self2D258::Find(s32 id, Class_0005E7F8 **out, s32 baseOff) {
     } else {
         s32 r = func_0002CE88((s32) self, found->unk8, 0);
         if (r < 0) return r;
-        r = func_0002CDB0(self, 0x10);
+        r = func_0002CDB0((Class_0005E038_2 *)self, 0x10);
         if (r < 0) return r;
         rel = 0;
     }
@@ -376,7 +376,7 @@ s32 S_2D67C::LoadEntry(s32 id, s32 idx) {
                 if (r < 0) {
                     return r;
                 }
-                r = func_0002CDB0((s32) self, found->w14);
+                r = func_0002CDB0((Class_0005E038_2 *) self, found->w14);
                 return (r < 0) ? r : 0;
             }
         }
