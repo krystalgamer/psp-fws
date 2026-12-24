@@ -1666,31 +1666,43 @@ struct Unk_func_0001EE54_0 {
 struct Unk_func_0001EE5C_0 {
     u8 pad0[0x88];
     s32 unk88;
+    u8 pad8C[4];
+    s32 unk90;
 };
 
 struct Unk_func_0001F03C_0 {
     u8 pad0[0x6E];
     u8 unk6E;
+    u8 pad6F[7];
+    u8 unk76;
 };
 
 struct Unk_func_0001F044_0 {
     u8 pad0[0x6C];
     u8 unk6C;
+    u8 pad6D[7];
+    u8 unk74;
 };
 
 struct Unk_func_0001F04C_0 {
     u8 pad0[0x6D];
     u8 unk6D;
+    u8 pad6E[7];
+    u8 unk75;
 };
 
 struct Unk_func_0001F054_0 {
     u8 pad0[0x6F];
     u8 unk6F;
+    u8 pad70[7];
+    u8 unk77;
 };
 
 struct Unk_func_0001F49C_0 {
     u8 pad0[0x70];
     s32 unk70;
+    u8 pad74[4];
+    s32 unk78;
 };
 
 struct Unk_func_0001F7E0_0 {

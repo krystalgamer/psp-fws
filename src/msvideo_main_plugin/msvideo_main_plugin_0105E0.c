@@ -786,23 +786,23 @@ s32 func_00016A18(void *arg0, s32 arg1) {
     s32 var_s1;
     s32 var_s3;
     struct Unk_func_00016A18_temp_v0 *temp_v0;
-    void *var_s0;
+    MsVideoMainObj *var_s0;
 
     var_s3 = 0;
     var_s1 = 0x1F;
-    var_s0 = arg0;
+    var_s0 = (MsVideoMainObj *)arg0;
     do {
-        temp_a1 = ((MsVideoMainObj *)var_s0)->unk18;
+        temp_a1 = var_s0->unk18;
         var_s1 -= 1;
-        if (((s32) temp_a1 != (s32) 0) && ((s32) ((void *)((MsVideoMainObj *)var_s0)->unk08) == (s32) arg1)) {
+        if (((s32) temp_a1 != (s32) 0) && ((s32) ((void *)var_s0->unk08) == (s32) arg1)) {
             var_s3 += 1;
             Job_Cancel(0, temp_a1);
-            temp_v0 = (void *)((MsVideoMainObj *)var_s0)->unk08;
+            temp_v0 = (struct Unk_func_00016A18_temp_v0 *)var_s0->unk08;
             if (temp_v0 != NULL) {
                 temp_v0->unk65 = 1;
             }
         }
-        var_s0 += 0x14;
+        var_s0 = (MsVideoMainObj *)((u8 *)var_s0 + 0x14);
     } while (var_s1 >= 0);
     return var_s3;
 }
@@ -812,23 +812,23 @@ s32 func_00016A18(void *arg0, s32 arg1) {
     s32 var_s1;
     s32 var_s3;
     MsVideoMainObj *temp_v0;
-    void *var_s0;
+    MsVideoMainObj *var_s0;
 
     var_s3 = 0;
     var_s1 = 0x1F;
-    var_s0 = arg0;
+    var_s0 = (MsVideoMainObj *)arg0;
     do {
-        temp_a1 = ((MsVideoMainObj *)var_s0)->unk18;
+        temp_a1 = var_s0->unk18;
         var_s1 -= 1;
-        if (((s32) temp_a1 != (s32) 0) && ((s32) ((void *)((MsVideoMainObj *)var_s0)->unk08) == (s32) arg1)) {
+        if (((s32) temp_a1 != (s32) 0) && ((s32) ((void *)var_s0->unk08) == (s32) arg1)) {
             var_s3 += 1;
             Job_Cancel(0, temp_a1);
-            temp_v0 = (MsVideoMainObj *)(((MsVideoMainObj *)var_s0)->unk08);
+            temp_v0 = (MsVideoMainObj *)(var_s0->unk08);
             if (temp_v0 != NULL) {
                 temp_v0->unk65 = 1;
             }
         }
-        var_s0 += 0x14;
+        var_s0 = (MsVideoMainObj *)((u8 *)var_s0 + 0x14);
     } while (var_s1 >= 0);
     return var_s3;
 }
@@ -840,23 +840,23 @@ s32 func_00016AA8(void *arg0) {
     s32 var_s1;
     s32 var_s2;
     MsVideoMainObj *temp_v0_2;
-    void *var_s0;
+    MsVideoMainObj *var_s0;
 
     var_s2 = 0;
     var_s1 = 0x1F;
-    var_s0 = arg0;
+    var_s0 = (MsVideoMainObj *)arg0;
     do {
-        temp_v0 = ((MsVideoMainObj *)var_s0)->unk18;
+        temp_v0 = var_s0->unk18;
         var_s1 -= 1;
         if (temp_v0 != 0) {
             var_s2 += 1;
             Job_Cancel(0, temp_v0);
-            temp_v0_2 = (MsVideoMainObj *)(((MsVideoMainObj *)var_s0)->unk08);
+            temp_v0_2 = (MsVideoMainObj *)(var_s0->unk08);
             if (temp_v0_2 != NULL) {
                 temp_v0_2->unk65 = 1;
             }
         }
-        var_s0 += 0x14;
+        var_s0 = (MsVideoMainObj *)((u8 *)var_s0 + 0x14);
     } while (var_s1 >= 0);
     return var_s2;
 }
@@ -866,23 +866,23 @@ s32 func_00016AA8(void *arg0) {
     s32 var_s1;
     s32 var_s2;
     struct Unk_func_00016AA8_temp_v0_2 *temp_v0_2;
-    void *var_s0;
+    MsVideoMainObj *var_s0;
 
     var_s2 = 0;
     var_s1 = 0x1F;
-    var_s0 = arg0;
+    var_s0 = (MsVideoMainObj *)arg0;
     do {
-        temp_v0 = ((MsVideoMainObj *)var_s0)->unk18;
+        temp_v0 = var_s0->unk18;
         var_s1 -= 1;
         if (temp_v0 != 0) {
             var_s2 += 1;
             Job_Cancel(0, temp_v0);
-            temp_v0_2 = (void *)((MsVideoMainObj *)var_s0)->unk08;
+            temp_v0_2 = (struct Unk_func_00016AA8_temp_v0_2 *)var_s0->unk08;
             if (temp_v0_2 != NULL) {
                 temp_v0_2->unk65 = 1;
             }
         }
-        var_s0 += 0x14;
+        var_s0 = (MsVideoMainObj *)((u8 *)var_s0 + 0x14);
     } while (var_s1 >= 0);
     return var_s2;
 }
@@ -912,18 +912,18 @@ void func_00016C58(s32 arg0) {
 s32 func_00016CA8(struct Unk_func_00016CA8_0 *arg0, s32 arg1) {
     s32 var_a2;
     s32 var_a3;
-    void *var_v1;
+    MsVideoMainObj *var_v1;
 
     var_a3 = 0;
-    var_v1 = arg0;
+    var_v1 = (MsVideoMainObj *)arg0;
     var_a2 = 0x1F;
     if (arg1 != 0) {
         do {
             var_a2 -= 1;
-            if (((MsVideoMainObj *)var_v1)->unk08 == arg1) {
-                var_a3 += ((MsVideoMainObj *)var_v1)->unk18 != 0;
+            if (var_v1->unk08 == arg1) {
+                var_a3 += var_v1->unk18 != 0;
             }
-            var_v1 += 0x14;
+            var_v1 = (MsVideoMainObj *)((u8 *)var_v1 + 0x14);
         } while (var_a2 >= 0);
     } else {
         var_a3 = arg0->unk28C;
@@ -1430,7 +1430,7 @@ s32 func_0001EE5C(struct Unk_func_0001EE5C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0001EE5C(struct Unk_func_0001EE5C_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk90;
+    return arg0->unk90;
 }
 #endif
 
@@ -1550,7 +1550,7 @@ u8 func_0001F03C(struct Unk_func_0001F03C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F03C(struct Unk_func_0001F03C_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk76;
+    return arg0->unk76;
 }
 #endif
 
@@ -1566,7 +1566,7 @@ u8 func_0001F044(struct Unk_func_0001F044_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F044(struct Unk_func_0001F044_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk74;
+    return arg0->unk74;
 }
 #endif
 
@@ -1582,7 +1582,7 @@ u8 func_0001F04C(struct Unk_func_0001F04C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F04C(struct Unk_func_0001F04C_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk75;
+    return arg0->unk75;
 }
 #endif
 
@@ -1598,7 +1598,7 @@ u8 func_0001F054(struct Unk_func_0001F054_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F054(struct Unk_func_0001F054_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk77;
+    return arg0->unk77;
 }
 #endif
 
@@ -1622,7 +1622,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F49C);
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0001F49C(struct Unk_func_0001F49C_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk78;
+    return arg0->unk78;
 }
 #endif
 
