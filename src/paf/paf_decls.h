@@ -4927,6 +4927,15 @@ struct PafFile {
     void *buf;
 };
 
+struct ScePafFile {
+    s32 flags;
+    s32 fd;
+    u32 err;
+    s32 ungot;
+    s32 pos;
+    u8 buf[0x200C];
+};
+
 struct PafResBytes {
     u8 pad0[0xC];
     u8 bC, bD, bE, bF;
@@ -8396,7 +8405,7 @@ extern s32 D_001ABCFC;
 extern struct PafMallocState *D_001ABD00;
 extern s32 D_001ABD04;
 extern s32 D_001ABD08;
-extern M2C_UNK D_001AF50C;
+extern struct ScePafFile D_001AF50C[20];
 extern M2C_UNK D_001CB520;
 extern s32 D_001CB54C;
 extern s32 D_001CB550;
@@ -11659,9 +11668,9 @@ void *func_0010A93C(const void *s, s32 c, s32 n);
 void func_0010AB1C(s32 arg0, s32 arg1);
 void func_0010ADE0(void);
 s32 func_0010AF44(void);
-void func_0010B3C4(void *arg0);
-s32 func_0010B3EC(void *arg0);
-s32 func_0010B420(void *arg0);
+void func_0010B3C4(struct ScePafFile *arg0);
+s32 func_0010B3EC(struct ScePafFile *arg0);
+s32 func_0010B420(struct ScePafFile *arg0);
 M2C_UNK func_0010B438(s32, s32);
 char *func_0010BB4C(const char *s, int c);
 s32 func_0010BEEC(s32, s32, s32);

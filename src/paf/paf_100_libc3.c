@@ -5,28 +5,28 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void func_0010B3C4(void *arg0) {
-    if ((arg0 != NULL) && (((struct PafFile *) arg0)->mode != 0) && (((struct PafFile *) arg0)->fd >= 0)) {
-        ((struct PafFile *) arg0)->flags = 0;
+void func_0010B3C4(struct ScePafFile *arg0) {
+    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
+        arg0->err = 0;
     }
 }
 
-s32 func_0010B3EC(void *arg0) {
+s32 func_0010B3EC(struct ScePafFile *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg0 != NULL) && (((struct PafFile *) arg0)->mode != 0) && (((struct PafFile *) arg0)->fd >= 0)) {
-        var_v1 = (((struct PafFile *) arg0)->flags >> 1) & 1;
+    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
+        var_v1 = (arg0->err >> 1) & 1;
     }
     return var_v1;
 }
 
-s32 func_0010B420(void *arg0) {
+s32 func_0010B420(struct ScePafFile *arg0) {
     s32 var_v1;
 
     var_v1 = 1;
-    if ((arg0 != NULL) && (((struct PafFile *) arg0)->mode != 0) && (((struct PafFile *) arg0)->fd >= 0)) {
-        var_v1 = ((struct PafFile *) arg0)->flags & 1;
+    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
+        var_v1 = arg0->err & 1;
     }
     return var_v1;
 }

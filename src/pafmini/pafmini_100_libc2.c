@@ -89,27 +89,20 @@ extern "C" int func_000F01EC(char *buf, int n, const char *fmt, va_list ap);
 extern "C" int func_000F01EC(char *buf, int n, const char *fmt, va_list ap) { SnCtx c; c.lim = n - 1; c.cnt = 0; c.p = buf; return func_000C2150((void (*)())func_000BFC30, &c, fmt, ap); }
 
 void func_000BFDB4(void) {
-    sce_paf_private_memset(&D_000E984C, 0, 0x2020);
+    sce_paf_private_memset(D_000E984C, 0, 0x2020);
 }
 
-struct PafFile_100 {
-    u32 flags;
-    s32 fd;
-    s32 unk8;
-    s32 unkC;
-    u8 buf[0x2010];
-};
 extern "C" s32 D_0012B21C;
 static inline s32 paf_is_empty_mode(const char *mode) {
     return mode == NULL || *mode == '\0';
 }
 extern "C" void *sce_paf_private_fopen(const char *path, const char *mode) {
     s32 i, ioFlags, rw, fflags;
-    struct PafFile_100 *fp;
+    struct ScePafFile *fp;
     if (path == NULL || mode == NULL) return NULL;
     D_0012B21C = sceKernelSuspendDispatchThread();
     for (i = 0; i < 10; i++) {
-        if ((((struct PafFile_100 *)&D_000E984C)[i].flags & 0xFF) == 0) break;
+        if ((D_000E984C[i].flags & 0xFF) == 0) break;
     }
     if (i >= 10) {
         sceKernelResumeDispatchThread(D_0012B21C);
@@ -133,14 +126,14 @@ extern "C" void *sce_paf_private_fopen(const char *path, const char *mode) {
     if (rw == 3) ioFlags |= 3;
     else if (rw == 2) ioFlags |= 2;
     else ioFlags |= 1;
-    ((struct PafFile_100 *)&D_000E984C)[i].flags = fflags | 1;
+    D_000E984C[i].flags = fflags | 1;
     sceKernelResumeDispatchThread(D_0012B21C);
-    ((struct PafFile_100 *)&D_000E984C)[i].unk8 = 0;
-    ((struct PafFile_100 *)&D_000E984C)[i].fd = sceIoOpen((void *)path, ioFlags, 0x180);
-    ((struct PafFile_100 *)&D_000E984C)[i].unkC = -1;
-    if (((struct PafFile_100 *)&D_000E984C)[i].flags & 0x2000) sce_paf_private_fseek((s32)&((struct PafFile_100 *)&D_000E984C)[i], 0, 2);
-    else sce_paf_private_fseek((s32)&((struct PafFile_100 *)&D_000E984C)[i], 0, 0);
-    fp = &((struct PafFile_100 *)&D_000E984C)[i];
+    D_000E984C[i].err = 0;
+    D_000E984C[i].fd = sceIoOpen((void *)path, ioFlags, 0x180);
+    D_000E984C[i].ungot = -1;
+    if (D_000E984C[i].flags & 0x2000) sce_paf_private_fseek((s32)&D_000E984C[i], 0, 2);
+    else sce_paf_private_fseek((s32)&D_000E984C[i], 0, 0);
+    fp = &D_000E984C[i];
     if (fp->fd < 0) {
         sce_paf_private_printf("fopen failed : %s - 0x%x\n", path, fp->fd);
         fp->flags = 0;
