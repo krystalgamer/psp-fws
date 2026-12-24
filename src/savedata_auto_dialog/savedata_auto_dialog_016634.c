@@ -396,7 +396,7 @@ s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
     SfFile *sp10;
     SfFile *sp14;
     SfEntryRef *sp18;
-    void *sp1C;
+    SfEntryRef *sp1C;
     s32 ret;
 
     sp10 = f;
@@ -418,19 +418,19 @@ s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
                 ret |= 3;
                 goto end;
             }
-            sp1C = (void *) (sp14->count + sp18->unkC);
+            sp1C = (SfEntryRef *) (sp14->count + sp18->unkC);
             func_00013898(sp1C, data, size);
             sp18->name = (const char *) size;
         } else {
             sp1C = e;
-            if (((SfEntryRef *) sp1C)->idx->maxSize < size) {
+            if (sp1C->idx->maxSize < size) {
                 ret = 0x80120000;
                 ret |= 3;
                 goto end;
             }
-            func_00013898(((SfEntryRef *) sp1C)->data, data, size);
-            ((SfEntryRef *) sp1C)->idx->size = size;
-            ((SfEntryRef *) sp1C)->unkC |= 1;
+            func_00013898(sp1C->data, data, size);
+            sp1C->idx->size = size;
+            sp1C->unkC |= 1;
         }
         ret = 0;
     }
