@@ -4972,7 +4972,22 @@ void func_0000CFF4(PhListView *v, u32 n, bool focus) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D0F8);
+s32 PhListOwner2::Method_D0F8(PhItem *item) {
+    switch (func_0001A984((PhFmtItem *) item)) {
+    case -1: {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023E04, -1));
+        func_00010424((s32) &msg, 0);
+        return 1;
+    }
+    case -2: {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023DE0, -1));
+        func_00010424((s32) &msg, 0);
+        return 1;
+    }
+    default:
+        return 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5001,7 +5016,7 @@ void func_0000D9C8(struct PhListOwner2 *o) {
     if (it->IsBusy() == 0) {
         sel = it;
         target = it->data;
-        if (o->Method_D0F8((s32) it) != 0) {
+        if (o->Method_D0F8(it) != 0) {
             return;
         }
     } else {
@@ -5048,7 +5063,7 @@ void func_0000DBD0(PhListOwner2 *o) {
     if (it == NULL || it->IsBusy() != 0) {
         return;
     }
-    if (o->Method_D0F8((s32) it) != 0) {
+    if (o->Method_D0F8(it) != 0) {
         return;
     }
     if (((PhotoFlags *)o)->unk0C != 0) {
