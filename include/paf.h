@@ -572,6 +572,7 @@ public:
     void IconMove(vec4 const &, float, float, int);
     void InfoEnter(float, float);
     void InfoExit(float, float);
+    void Method_99794();
     int CreateExtendedItemPtr();
 };
 

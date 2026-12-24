@@ -8876,8 +8876,8 @@ void func_0001731C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 void func_0001734C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 void func_0001737C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 void func_000173AC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
-void func_00019564(void *arg0);
-void func_000195DC(void *arg0);
+void func_00019564(struct PSJSDomObj *arg0);
+void func_000195DC(struct PSJSDomObj *arg0);
 M2C_UNK func_0001B198(s32 *);
 #if FW_VERSION == 100
 void func_0001B1CC(s32 *arg0);
@@ -9049,7 +9049,7 @@ M2C_UNK func_0002EB0C(...);
 s32 func_0002EB64(M2C_UNK, M2C_UNK);
 void func_0002F270(struct Unk_func_0003191C_0 *arg0);
 #if FW_VERSION == 100
-void func_0002F3E4(void *arg0);
+void func_0002F3E4(struct PSJSDomObj *arg0);
 #endif
 s32 func_0002F584(s32 arg0, s32 arg1);
 #ifdef __cplusplus
@@ -9807,7 +9807,6 @@ M2C_UNK func_000988A4(...);
 #endif
 void func_000988F4(struct Unk_func_000988F4_0 *arg0);
 s32 func_00098C90(void);
-void func_00099794(void *);
 void func_0009984C(s32 arg0, float a, float b, float c);
 void func_00099F18(struct Unk_func_00099F18_0 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0009A120(void);
@@ -10128,7 +10127,7 @@ s32 func_000C6C1C(s32 arg0);
 u32 func_000C6C2C(s32 arg0);
 s32 func_000C6C38(u32 arg0);
 void func_000C6CDC(s32 arg0);
-void func_000C6E04(void *arg0);
+void func_000C6E04(struct PafEvFlagObj *arg0);
 s32 func_000C7064(const u8 **str);
 void func_000C7108(void);
 #if defined(__cplusplus) && !defined(PAF_OWN_func_000C7124)
@@ -10172,7 +10171,7 @@ s32 func_000C9954(s32, s32);
 void func_000C99E0(struct Unk_func_000C99E0_0 *arg0);
 void func_000C9B0C(void *);
 s32 func_000C9CE4(void *);
-s32 func_000C9FC0(s32, s32, s32);
+s32 func_000C9FC0(char *, char *, s32);
 s16 func_000CA04C(u8 *arg0);
 s16 func_000CA0A8(u8 *arg0, u8 *arg1);
 s16 func_000CA0E4(s32 arg0, s32 arg1, u8 arg2);
@@ -10244,7 +10243,7 @@ s32 func_000CD20C(s32 arg0, s32 arg1, s32 arg2);
 void func_000CD528(struct Unk_func_000CD528_0 *arg0);
 void func_000CD538(struct Unk_func_000CD538_0 *arg0, s32 arg1);
 void func_000CD6A0(u32 arg0, u8 *arg1);
-s32 func_000CD848(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000CD8B4(struct PafImeEngine *arg0);
 s32 func_000CD96C(s32, s32);
 s32 func_000CD978(struct PafImeEngine *arg0, s16 arg1);
@@ -11081,9 +11080,9 @@ void func_000F5838(void *, vec4 const &, float, float);
 void func_000F5868(void *, vec4 const &, float, float);
 void func_000F5898(void *, vec4 const &, float, float);
 void func_000F58C8(void *, vec4 const &, float, float);
+void func_000F5998(paf::PhXmItem *, float, float, float);
+void func_000F59E4(paf::PhXmItem *, float, float, float);
 #endif
-void func_000F5998(void *, float, float, float);
-void func_000F59E4(void *, float, float, float);
 #if FW_VERSION == 100
 s32 func_000F5BA4(void);
 #endif
@@ -12738,8 +12737,8 @@ void func_0011BEFC(void *p);
 void func_000D14EC(void *);
 void func_000D0FC4(void *);
 void func_000C5A2C(void *);
-void func_00074964(void *p);
-void func_000CDFD8(void *p);
+void func_00074964(char *p);
+void func_000CDFD8(char *p);
 #ifndef PAF_OWN_func_0015A330
 void func_0015A330(void);
 #endif

@@ -1107,3 +1107,4 @@ _ZN18PhListLayout_E7C1812UpdateArrowsEv = func_0008DF84;
 _ZN9Lst_E8C1815UpdateScrollPosEv = func_000E8714;
 _ZN12SubBuf_7A73C5Copy2EPKS_ = _ZN9Obj_D1B145Copy2EPKS_;
 _ZN9Obj_7A73C8GetRangeEiPjS0_ = _ZN9Obj_7A0288GetRangeEiPjS0_;
+func_00099794 = _ZN3paf8PhXmItem12Method_99794Ev;

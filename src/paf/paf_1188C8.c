@@ -506,15 +506,15 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BEFC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
-void func_000C6E04(void *arg0) {
-    ((struct PafEvFlagObj *) arg0)->vtable = &D_0019D328;
-    if (((struct PafEvFlagObj *) arg0)->flag80 == 0) {
+void func_000C6E04(struct PafEvFlagObj *arg0) {
+    arg0->vtable = &D_0019D328;
+    if (arg0->flag80 == 0) {
 
     } else {
         func_0010BEEC(0, 0, 0);
     }
-    if (((struct PafEvFlagObj *) arg0)->evflag > 0) {
-        sceKernelDeleteEventFlag(((struct PafEvFlagObj *) arg0)->evflag);
+    if (arg0->evflag > 0) {
+        sceKernelDeleteEventFlag(arg0->evflag);
     }
     func_000C3694((s32) arg0);
 }

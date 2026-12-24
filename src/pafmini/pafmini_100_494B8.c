@@ -139,8 +139,7 @@ void PhTextCtor_60610::Init2(s32 a1, void *a2) {
     new (this) PhTextBase_60610<&D_00104A00, &D_00104A04>(a1, a2);
 }
 
-extern "C" void func_000608A8(void *p) {
-    char *t = (char *)p;
+extern "C" void func_000608A8(char *t) {
     *(void **)t = D_000D7C38;
     func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));

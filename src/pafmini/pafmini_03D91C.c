@@ -725,14 +725,15 @@ void func_0001E1C8(struct Unk_func_0001E1C8_0 *arg0) {
 }
 
 struct S08_0001E1F4 { unsigned char b; char p[0x13]; int a; int c; int d; };
-extern "C" s32 func_0001E64C(void *, int, int);
+struct S0_1E64C;
+extern "C" s32 func_0001E64C(S0_1E64C *, int, int);
 extern "C" void func_0001E1F4(S08_0001E1F4 *o, int x, int y);
 
 extern "C" void func_0001E1F4(S08_0001E1F4 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0001E1F4 *,int))func_0001E0BC)(o, x);
-    if (__builtin_expect(!o->b, 0)) func_0001E64C(o, x, y);
+    if (__builtin_expect(!o->b, 0)) func_0001E64C((S0_1E64C *)o, x, y);
 }
 
 extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
@@ -741,7 +742,7 @@ extern "C" void func_0001E264(S08_0001E264 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0001E264 *,int))func_0001E0BC)(o, x);
-    if (__builtin_expect(!o->b, 0)) func_0001E64C(o, x, y);
+    if (__builtin_expect(!o->b, 0)) func_0001E64C((S0_1E64C *)o, x, y);
 }
 
 struct S08_0003EB28 { unsigned char b; char p[0x13]; int a; int c; int d;     void SetPath(int pathArg, int offset);
@@ -834,8 +835,7 @@ extern "C" void func_0001E5F8(char *png, void *data, s32 len) {
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
 extern "C" void png_set_read_fn(void *, void *, void *);
 
-extern "C" s32 func_0001E64C(void *o_, int x, int y) {
-    S0_1E64C *o = (S0_1E64C *) o_;
+extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     o->a = x;
     o->c = y;
     o->b = 0;

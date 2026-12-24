@@ -560,7 +560,8 @@ struct V_F2A0 { void **d; int n; int cap; };
 struct It_F2A0 { void **p; It_F2A0(void **q) : p(q) {} It_F2A0(const It_F2A0 &o) : p(o.p) {}
     int operator-(const It_F2A0 &o) const { return p - o.p; }
     It_F2A0 operator+(int n) const { return It_F2A0(p + n); } };
-extern "C" void func_000EF400(void *, int);
+struct V_000EF400 { void **d; int n; int cap; };
+extern "C" void func_000EF400(V_000EF400 *, int);
 extern "C" It_F2A0 func_000EF2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 &last);
 extern "C" It_F2A0 func_000EF2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 &last) {
     typedef void *T;
@@ -576,7 +577,7 @@ extern "C" It_F2A0 func_000EF2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        func_000EF400(a, a->cap - 10);
+        func_000EF400((V_000EF400 *)a, a->cap - 10);
     }
     return It_F2A0(a->d) + f;
 }
@@ -589,7 +590,7 @@ struct VP000EF38C { s32 *data; s32 n; s32 cap; };
 extern "C" void func_000EF38C(VP000EF38C *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        func_000EF400(v, v->cap + 10);
+        func_000EF400((V_000EF400 *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -602,9 +603,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF38C);
 #endif
 
 #if FW_VERSION == 100
-struct V_000EF400 { void **d; int n; int cap; };
-extern "C" void func_000EF400(void *a_, int n) {
-    V_000EF400 *a = (V_000EF400 *)a_;
+extern "C" void func_000EF400(V_000EF400 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

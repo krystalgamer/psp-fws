@@ -2093,17 +2093,17 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD764);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_000CD848(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
-    func_000CE4C4(arg0, arg1, arg2, arg3);
-    temp_v0 = ((struct PafJpegDecObj *) arg0)->unkDBC;
+    func_000CE4C4((s32) arg0, arg1, arg2, arg3);
+    temp_v0 = arg0->unkDBC;
     if (temp_v0 != 0) {
-        ((struct PafJpegDecObj *) arg0)->fnD0(arg0, temp_v0);
-        ((struct PafJpegDecObj *) arg0)->unkDBC = 0;
-        ((struct PafJpegDecObj *) arg0)->unkDC0 = 0;
+        arg0->fnD0((s32) arg0, temp_v0);
+        arg0->unkDBC = 0;
+        arg0->unkDC0 = 0;
     }
-    D_001A7EE0 = (((s32) D_001A7EE0 ^ arg0) == 0) ? NULL : D_001A7EE0;
+    D_001A7EE0 = (((s32) D_001A7EE0 ^ (s32) arg0) == 0) ? NULL : D_001A7EE0;
     return 0;
 }
 #endif

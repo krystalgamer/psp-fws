@@ -138,8 +138,7 @@ void PhTextCtor_746CC::Init2(s32 a1, void *a2) {
     new (this) PhTextBase_746CC<&D_0012DCC0, &D_0012DCC4>(a1, a2);
 }
 
-extern "C" void func_00074964(void *p) {
-    char *t = (char *)p;
+extern "C" void func_00074964(char *t) {
     *(void **)t = D_001997D8;
     func_000D0C18((s32)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
@@ -152,8 +151,7 @@ extern "C" void func_00074964(void *p) {
 
 extern char D_001997D8[];
 
-extern "C" void func_000CDFD8(void *p) {
-    char *t = (char *)p;
+extern "C" void func_000CDFD8(char *t) {
     *(void **)t = D_001997D8;
     func_000D0C18((s32)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));

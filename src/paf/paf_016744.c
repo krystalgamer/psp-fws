@@ -1175,19 +1175,19 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000193F4);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019564);
 #else
-void func_00019564(void *arg0) {
+void func_00019564(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSDomObj *) arg0)->val24;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_0016F6B8;
+    temp_v1 = arg0->val24;
+    arg0->vtable = &D_0016F6B8;
     if (temp_v1 == 0) {
 
     } else {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_001704C0;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
@@ -1196,19 +1196,19 @@ void func_00019564(void *arg0) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000195DC);
 #else
-void func_000195DC(void *arg0) {
+void func_000195DC(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSDomObj *) arg0)->val24;
-    ((struct PSJSDomObj *) arg0)->vtable = &D_0016F6B8;
+    temp_v1 = arg0->val24;
+    arg0->vtable = &D_0016F6B8;
     if (temp_v1 == 0) {
 
     } else {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    ((struct PSJSDomObj *) arg0)->vtable = &D_001704C0;
-    if (((struct PSJSDomObj *) arg0)->val14 != 0) {
-        ((PSJSValueImpl *) (((struct PSJSDomObj *) arg0)->val14))->PSJSValueImpl::DecRef();
+    arg0->vtable = &D_001704C0;
+    if (arg0->val14 != 0) {
+        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
