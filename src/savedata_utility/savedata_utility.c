@@ -2476,14 +2476,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00004918);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000041B8);
 #endif
 
-#if FW_VERSION == 102
-void func_00004A10(s32 arg0, s32 arg1) {
-    _ZN14Class_00025288C2Ei(arg0, arg1);
-    ((SuUtilFlags *)arg0)->vptr = &D_0001F6D0;
-    ((SuUtilFlags *)arg0)->unk10 = 1;
-}
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004B44);
 #endif

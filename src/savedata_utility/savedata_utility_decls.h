@@ -2652,7 +2652,6 @@ s32 Job_isCanceled(s32);
 /* Class_000250E0::~Class_000250E0() declared in class */
 #if FW_VERSION == 100
 #endif
-s32 _ZN14Class_00025288C2Ei(s32 arg0, s32 arg1);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000190(void);
