@@ -4302,7 +4302,85 @@ fail:
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelExtendKernelStack);
+s32 sceKernelExtendKernelStack(SceSize size, s32 (*func)(void *), void *arg) {
+    SceExtStack ext;
+    SceThread *thread = g_threadmanInfo.currentThread;
+        void *stack;
+    SceUID blockId;
+    u32 sp;
+    s32 intr;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode()) {
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (isUserPtr(func)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (size < 0x200) {
+        setK1(oldK1);
+        return 0x80020194;
+    }
+    size = (size + 0xFF) & ~0xFF;
+    blockId = sceKernelAllocPartitionMemory(1, "threadman exstack", 1, size, NULL);
+    if (blockId <= 0) {
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    stack = sceKernelGetBlockHeadAddr(blockId);
+    if (!(thread->attr & 0x100000)) {
+        memset(stack, 0xFF, size);
+    }
+    *(SceUID *)stack = thread->uid;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x28, ra, 2, func, arg);
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ext.next = thread->kStackList;
+    thread->kStackList = &ext;
+    if ((s32)thread->attr < 0) {
+        ext.stack = thread->kStack;
+        ext.stackSize = thread->kStackSize;
+        thread->kStack = stack;
+        thread->kStackSize = size;
+    } else {
+        ext.stack = thread->stack;
+        ext.stackSize = thread->stackSize;
+        thread->stack = stack;
+        thread->stackSize = size;
+    }
+    sp = getSp();
+    /* run func on the new stack; plain asm statements: an inline helper leaves a debug label that keeps
+       the assembler from filling the delay slot of the next call */
+    __asm__ __volatile__("move $29, %0" : : "r"((u32)stack + size));
+    sceKernelCpuResumeIntr(intr);
+    ret = func(arg);
+    intr = sceKernelCpuSuspendIntr();
+    __asm__ __volatile__("move $29, %0" : : "r"(sp));
+    if ((s32)thread->attr < 0) {
+        thread->kStack = thread->kStackList->stack;
+        thread->kStackSize = thread->kStackList->stackSize;
+    } else {
+        thread->stack = thread->kStackList->stack;
+        thread->stackSize = thread->kStackList->stackSize;
+    }
+    thread->kStackList = thread->kStackList->next;
+    sceKernelCpuResumeIntr(intr);
+    if (thread->attr & 0x200000) {
+        memset(stack, 0, size);
+    }
+    sceKernelFreePartitionMemory(blockId);
+    setK1(oldK1);
+    return ret;
+}
 
 #if FW_VERSION == 100
 void func_000123E0(SceThread *thread) {

@@ -82,6 +82,10 @@ static inline void u64ToSysClock(volatile SceKernelSysClock *clock, u64 value) {
 /* 1 if p is a user-space address (bit 31 clear) */
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
+static inline s32 isUserPtr(const void *p) {
+    return ((u32)p >> 31) ^ 1;
+}
+
 /* SCE assert: one inline helper per original source file (each object has its own format string);
    the inlined __FILE__/__FUNCTION__ arguments are loaded before the test. Compiled out in 2.01+. */
 #define THREADMAN_DEFINE_ASSERT(name, fmt) \
