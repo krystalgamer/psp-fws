@@ -4060,7 +4060,7 @@ extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
     case 10:
         func_00011524();
         func_0000DBAC((struct ObjDBAC *)player, 0);
-        ((G45B04_123E4 *) D_00045B04)->f38 |= 2;
+        D_00045B04->unk38 |= 2;
         break;
     case 11:
         func_00011524();
@@ -4072,7 +4072,7 @@ extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
             }
             func_0000D4C8(player);
         }
-        ((G45B04_123E4 *) D_00045B04)->f38 |= 1;
+        D_00045B04->unk38 |= 1;
         break;
     case 12:
         func_00011524();
@@ -4290,7 +4290,7 @@ extern "C" void func_00012A00(void *a0, Ev12A00 *ev, Obj12A00 *self) {
             }
             func_0000D4C8(m24);
         }
-        ((G45B04 *)D_00045B04)->m38 &= ~1;
+        D_00045B04->unk38 &= ~1;
     }
 }
 #else

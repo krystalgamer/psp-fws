@@ -2806,7 +2806,12 @@ struct Unk_D_000663E8 {
     u8 pad0[0x4];
 #endif
     s32 unk4;       /* the player view */
-    u8 pad8[0x18];
+    u8 pad8[8];
+    u8 unk10;
+    u8 pad11[3];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
     s32 unk20;
     s32 unk24;
     MsvXmList *list28;
@@ -2816,7 +2821,11 @@ struct Unk_D_000663E8 {
     u8 pad35[0xE];
     u8 unk43;
 #ifdef __cplusplus
-    u8 pad44[0x138];
+    u8 pad44[0x15];
+    bool m59;
+    u8 pad5A;
+    bool m5B;
+    u8 pad5C[0x120];
     paf::SurfaceRCPtr<paf::Surface> tex17C;
     paf::SurfaceRCPtr<paf::Surface> tex180;
     u8 pad184[0x10];
