@@ -1,14 +1,24 @@
 # 1.00 threadman; C attempts failed (kern2 report)
 sceKernelWaitThreadEnd  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelWaitThreadEndCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00003298 that follows it
 sceKernelDelayThread  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelDelayThreadCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_0000357C that follows it
 sceKernelDelaySysClockThread  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelDelaySysClockThreadCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00003784 that follows it
 sceKernelWaitSema  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelWaitSemaCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00003F3C that follows it
 sceKernelWaitEventFlag  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelWaitEventFlagCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00004FD4 that follows it
 sceKernelReceiveMbx  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelReceiveMbxCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00005FD4 that follows it
 sceKernelSendMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelSendMsgPipeCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00006D30 that follows it
 sceKernelReceiveMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelReceiveMsgPipeCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00007750 that follows it
 sceKernelAllocateVpl  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelAllocateVplCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00008E8C that follows it
 sceKernelAllocateFpl  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelAllocateFplCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00009E20 that follows it
 func_00000A74  # VFPU context save: mtc0 status + raw sv.q .words
 func_00000B88  # VFPU context restore: mtc0 status + vsync/raw lv.q .words
 func_00000C98  # VFPU sync: mtc0 status + vsync/vflush/vnop .words
