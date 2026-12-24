@@ -6,6 +6,7 @@
 /* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
 #include "emc_sm_decls.h"
+#include "nand_ecc.h"
 
 #if FW_VERSION == 100
 s32 sceNandReset(u8 *status) {
@@ -650,7 +651,12 @@ s32 sceNandWriteBlock(u32 ppn, void *user, void *spare) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/emc_sm_reset", sceNandCalcEcc);
+s32 sceNandCalcEcc(u8 *buf) {
+    u32 ecc;
+
+    NAND_CALC_ECC(ecc, buf);
+    return ecc;
+}
 
 s32 sceNandVerifyEcc(u8 *buf, u32 ecc) {
     return nandCorrectEcc(buf, ecc, 0);
@@ -660,7 +666,30 @@ s32 sceNandCollectEcc(u8 *buf, u32 ecc) {
     return nandCorrectEcc(buf, ecc, 1);
 }
 
-INCLUDE_ASM("nonmatchings/emc_sm_reset", nandCorrectEcc);
+s32 nandCorrectEcc(u8 *buf, u32 ecc, s32 correct) {
+    u32 diff;
+    u32 syndrome;
+    s32 count;
+    s32 i;
+
+    NAND_CALC_ECC(diff, buf);
+    diff ^= ecc;
+    if (diff == 0) {
+        return 0;
+    }
+    syndrome = ((diff >> 6) ^ diff) & 0x3F;
+    if (syndrome == 0x3F) {
+        if (correct) {
+            buf[syndrome >> 3] ^= 1 << (syndrome & 7);
+        }
+        return -1;
+    }
+    count = 0;
+    for (i = 0; i < 6; i++) {
+        count += (syndrome >> i) & 1;
+    }
+    return (count == 1) ? -2 : -3;
+}
 
 INCLUDE_RODATA("nonmatchings/emc_sm_reset", D_00002860);
 #endif
