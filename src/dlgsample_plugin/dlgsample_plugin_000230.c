@@ -25,6 +25,6 @@ void func_000002A0(s32 arg0) {
 }
 
 void func_000002C4(void **p) {
-    if (*p != _ZNSbIwSt11char_traitsIwESaIwEE4_Rep20_S_empty_rep_storageE)
+    if (*p != std::wstring::_Rep::_S_empty_rep_storage)
         sce_paf_private_free2(*p);
 }
