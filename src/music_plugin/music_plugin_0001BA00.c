@@ -148,10 +148,10 @@ s32 Obj1BE08::Method_1BD04() {
     return r;
 }
 
-void func_0000166C(void *arg0) {
-    ((MusicPlayerObj *)arg0)->unk14 = 0;
+void func_0000166C(MusicPlayerObj *arg0) {
+    arg0->unk14 = 0;
     ((void (*)(void *)) func_0001E880)(arg0);
-    ((MusicPlayerObj *)arg0)->unk08 = 0;
+    arg0->unk08 = 0;
 }
 
 struct Item1BE08 {
@@ -259,12 +259,12 @@ extern "C" s32 func_0001C088(void *arg0, s32 arg1, s32 arg2) {
     s32 n;
     s32 i;
     if (arg2 == 0) {
-        s32 r = func_0001C8A8(arg0);
+        s32 r = func_0001C8A8((MusicPlayerObj *)arg0);
         func_0001A80C(arg1, r);
         return -1;
     }
     n = func_000166C4(*(s32 *)((char *)arg0 + 4));
-    if (func_0001C8A8(arg0) != 0) {
+    if (func_0001C8A8((MusicPlayerObj *)arg0) != 0) {
         for (i = 0; i < n; i++) {
             if (arg2 == func_0001C3A4((MusicMainObj *)(arg0), i, arg1)) {
                 func_0001A970(arg1, i);

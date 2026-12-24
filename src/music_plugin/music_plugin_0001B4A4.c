@@ -529,8 +529,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C7C4);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001C8A8(void *arg0) {
-    return (((MusicPlayerObj *)arg0)->unk10 >> 1) & 1;
+s32 func_0001C8A8(MusicPlayerObj *arg0) {
+    return (arg0->unk10 >> 1) & 1;
 }
 #endif
 

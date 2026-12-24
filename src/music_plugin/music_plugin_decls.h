@@ -5318,7 +5318,7 @@ void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
 M2C_UNK func_0000150C(s32, s32, s32);
 M2C_UNK func_000015C0(struct VStr178 *obj, s32, s32);
 #endif
-void func_0000166C(void *arg0);
+void func_0000166C(MusicPlayerObj *arg0);
 void func_00001B64(void);
 M2C_UNK func_00001BBC(...);
 s32 func_00002BA8(s32);
@@ -5554,7 +5554,7 @@ s32 func_0001C638(MusicPlayerObj *arg0);
 void func_0001C66C(s32 arg0);
 s32 func_0001C7B4(s32 arg0);
 s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32);
-s32 func_0001C8A8(void *arg0);
+s32 func_0001C8A8(MusicPlayerObj *arg0);
 s32 func_0001C918(MusicMainObj *obj, s32 arg1);
 s32 func_0001C970(s32 arg0);
 s32 func_0001C980(s32 arg0, s32 arg1);
@@ -6525,8 +6525,8 @@ void func_0004A9A8(s32 **arg0);
 void func_0004A9B8(s32 **arg0);
 s32 func_0004AD0C(const void *p);
 s32 func_0004AD44(s32 arg0);
-s32 func_0004AD6C(void *arg0);
-u8 func_0004AD84(void *arg0);
+s32 func_0004AD6C(MusicFlags *arg0);
+u8 func_0004AD84(MusicFlags *arg0);
 void func_0004AD8C(s32 arg0);
 s32 func_0004AFCC(s32);
 const char *func_0004AF78(s32 arg0);
@@ -6543,7 +6543,7 @@ void func_0004B910(MusicFlags *arg0);
 void func_0004B918(void *arg0);
 void func_0004B920(void);
 void func_0004B928(s32 arg0);
-s32 func_0004B9C0(void *arg0);
+s32 func_0004B9C0(MusicFlags *arg0);
 s32 func_000257B4(char *arg0);
 s32 func_00025864(s32 arg0);
 s32 func_00017D28(s32 arg0, s32 arg1, u8 arg2);
@@ -6643,8 +6643,8 @@ void func_00054B6C(s32 *arg0);
 void func_00054BB4(s32 *arg0);
 void func_00055424(s32 *arg0);
 void func_0005546C(s32 *arg0);
-u8 func_0004B9DC(void *arg0);
-s32 func_0004BA80(void *arg0);
+u8 func_0004B9DC(MusicFlags *arg0);
+s32 func_0004BA80(MusicFlags *arg0);
 s32 func_0004BAA4(void *arg0);
 s32 func_0004BAC8(void *arg0);
 #if FW_VERSION == 100
@@ -6653,12 +6653,12 @@ s32 func_0004B9F8(s32 arg0);
 void func_0004B9F8(s32 arg0);
 #endif
 #if FW_VERSION == 100
-s32 func_0004BA14(void *arg0);
+s32 func_0004BA14(MusicFlags *arg0);
 #else
-void func_0004BA14(void *arg0);
+void func_0004BA14(MusicFlags *arg0);
 #endif
-void func_0004BA38(void *arg0);
-void func_0004BA5C(void *arg0);
+void func_0004BA38(MusicFlags *arg0);
+void func_0004BA5C(MusicFlags *arg0);
 #if FW_VERSION == 100
 void func_0004BAEC(void *arg0);
 #endif

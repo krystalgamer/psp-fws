@@ -1717,7 +1717,7 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
     s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     if (func_000179E4(D_00061E34, item) != idx) {
         if (func_0001415C(item) != 0) {
-            func_0000166C((void *) D_00061E1C);
+            func_0000166C((MusicPlayerObj *) D_00061E1C);
         }
         func_00017984(D_00061E34, item, idx);
         paf::PhXmList *xl = (D_00061E44->GetChild(D_000613D0 + 1) != 0 && v_is_inherit_7408(D_00061E44->GetChild(D_000613D0 + 1), paf::PhXmList::WidgetType()))
@@ -2198,7 +2198,7 @@ extern const char D_0005BF18[];
 extern const char D_000021F4[];
 void func_00007D04(void);
 s32 func_00013EA0(s32);
-void func_0000166C(void *);
+void func_0000166C(MusicPlayerObj *);
 void sceKernelPowerLock(s32);
 s32 func_00008B9C(void);
 void func_00008D10(s32, paf::PhWidget *, s32, s32);
@@ -2210,7 +2210,7 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
     case 0: {
         Obj82F8_1C *o = (Obj82F8_1C *)D_00061E1C;
         if (o->f14 != 0) {
-            func_0000166C(o);
+            func_0000166C((MusicPlayerObj *)o);
         }
         D_00061E38 = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382((s32)arg1, (s32)&WStr4200((const char *)scePaf_BB3CBD19(D_00061DFC, (void *)D_000021F4, -1)), 3, 0, 2, 0, (s32)arg1);
         vsh::BusyIcon_Inc();
@@ -3410,7 +3410,7 @@ void func_0000F394(void);
 
 extern "C" void func_0000B608(void) {
     if (((u8 *) D_00061E1C)[0x14] != 0) {
-        func_0000166C((void *) D_00061E1C);
+        func_0000166C((MusicPlayerObj *) D_00061E1C);
     }
     ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
     D_00061E48->KillTimerCB(0x3000000);
@@ -4676,7 +4676,7 @@ extern "C" s32 func_00010C84(void) {
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
-                    func_0000166C((void *) D_00061E1C);
+                    func_0000166C((MusicPlayerObj *) D_00061E1C);
                 }
                 return r;
             }
@@ -4692,7 +4692,7 @@ extern "C" s32 func_00010C84(void) {
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
-                    func_0000166C((void *) D_00061E1C);
+                    func_0000166C((MusicPlayerObj *) D_00061E1C);
                 }
                 return r;
             }

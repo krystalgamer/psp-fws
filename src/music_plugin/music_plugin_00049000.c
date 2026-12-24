@@ -195,7 +195,7 @@ s32 Obj493F8::ParseHeader(s32 *err) {
         }
         return 0;
     }
-    if (func_0004BA14((void *) func_000499D4((s32) self->f18)) != 0) {
+    if (func_0004BA14((MusicFlags *) func_000499D4((s32) self->f18)) != 0) {
         if (func_00049B30(self->f18, err) == 0) {
             return 0;
         }
@@ -461,7 +461,7 @@ err:
         *out = 0x1006;
         return 0;
     }
-    switch (func_0004BA80(obj->unk4)) {
+    switch (func_0004BA80((MusicFlags *)obj->unk4)) {
     case 2:
         obj->unk14 = 0;
         obj->unk18 = 0;
