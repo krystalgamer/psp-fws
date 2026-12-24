@@ -1294,7 +1294,7 @@ typedef struct SuList {
 } SuList;
 
 typedef struct SuLog {
-    void *unk0;
+    void *(*alloc)(u32 size);
     void *unk4;
     void *unk8;
     s32 (*printf)(const char *fmt, ...);
@@ -2617,7 +2617,7 @@ extern s32 D_00025B10;
 extern u8 D_00025B14;
 extern u8 D_00025B15;
 extern s32 D_00025B24;
-extern s32 D_00025B2C;
+extern SuLog D_00025B2C;
 extern s32 D_00025B30;
 extern void (*D_00025B34)(s32 arg);
 extern M2C_UNK D_00025B3C;

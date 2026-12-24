@@ -7,7 +7,7 @@
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 void *func_00017620(s32 size) {
-    void *(*fn)(s32) = (void *(*)(s32)) D_00025B2C;
+    void *(*fn)(u32) = D_00025B2C.alloc;
 
     if (fn == NULL) {
         return 0;

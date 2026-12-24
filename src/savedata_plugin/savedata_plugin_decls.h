@@ -1057,7 +1057,7 @@ struct SuCb12 {
 #endif
 
 typedef struct SuLog {
-    void *unk0;
+    void *(*alloc)(u32 size);
     void *unk4;
     void *unk8;
     s32 (*printf)(const char *fmt, ...);
@@ -2426,7 +2426,7 @@ extern const char D_00022BD8[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00022E0C;
 extern SuPageCtx *D_00022EE0;
 extern s32 D_00022EF0;
-extern void *(*D_00022F0C)(u32 size);
+extern SuLog D_00022F0C;
 extern void *(*D_00022F10)(u32 align, u32 size);
 extern void (*D_00022F14)(s32);
 extern M2C_UNK D_00022F1C;

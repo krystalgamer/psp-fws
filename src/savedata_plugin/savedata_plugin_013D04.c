@@ -187,7 +187,7 @@ extern "C" s32 func_00011F30(const char *arg0) {
         s32 n = func_00015280(p, D_00021C04[i]);
         if (n <= 0 || n > D_00021C04[i]) {
             if ((u32)i < 2) {
-                ((LogTbl11F30 *)&D_00022F0C)->log("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
+                D_00022F0C.printf("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
                 return (s32)0x8008400D;
             }
         }
