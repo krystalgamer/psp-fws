@@ -6190,10 +6190,10 @@ void InputDevice_PspPad_SetAnalogHandler(s32 arg0);
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
-int PAF_Resource_DOMGetNodeChildByID(s32, s32, char const *, s32 *);
-int PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
-M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
-int PAF_Resource_DOMGetNodeNext(s32, s32 *);
+int PAF_Resource_DOMGetNodeChildByID(s32, u8 *, char const *, s32 *);
+int PAF_Resource_DOMGetNodeChildByPos(s32, u8 *, s32, s32 *);
+M2C_UNK PAF_Resource_DOMGetNodeFirstChild(u8 *, s32 *);
+int PAF_Resource_DOMGetNodeNext(u8 *, s32 *);
 int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0);
 s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
@@ -9891,7 +9891,7 @@ extern M2C_UNK D_000D82D0;
 extern char D_000D7C38[];
 #endif
 extern M2C_UNK D_000D7690;
-char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 func_0001ED90(s32 arg0);
 void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
@@ -9902,7 +9902,8 @@ s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
 #if FW_VERSION == 100
-s32 func_00032FD8(s32 arg0, s32 *arg1);
+struct DomNode_32FD8;
+s32 func_00032FD8(struct DomNode_32FD8 *arg0, s32 *arg1);
 #else
 void func_00032FD8(s32 arg0, s32 *arg1);
 #endif
