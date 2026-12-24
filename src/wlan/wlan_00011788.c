@@ -855,7 +855,7 @@ s32 func_00017A3C(struct Unk_func_00003114_0 *arg0, s32 arg1, s32 arg2, u32 arg3
     s32 var_s0;
     SceWlanMac250 *temp_s2;
     var_s0 = 0;
-    temp_s2 = (SceWlanMac250 *)(((SceWlanSoftc250 *)arg0)->mac282);
+    temp_s2 = arg0->mac282;
     func_00003114(arg0);
     if ((arg0->unk0 & 0x3800) != 0x800) {
         var_s0 = 0x80410D14;
@@ -907,7 +907,7 @@ s32 func_00017BCC(struct Unk_func_00003114_0 *arg0, s32 arg1, s32 arg2) {
     s32 var_s0;
     SceWlanMac250 *temp_s2;
 
-    temp_s2 = ((SceWlanSoftc250 *)arg0)->mac282;
+    temp_s2 = arg0->mac282;
     func_00003114(arg0);
     var_s0 = 0x80410D14;
     if ((arg0->unk0 & 0x3800) == 0x800) {
@@ -961,7 +961,7 @@ s32 func_00017EA4(struct Unk_func_00003114_0 *arg0, struct Unk_func_00017EA4_1 *
     u16 temp_a0;
     SceWlanMac250 *temp_s1;
     var_s2 = 0;
-    temp_s1 = (SceWlanMac250 *)(((SceWlanSoftc250 *)arg0)->mac282);
+    temp_s1 = arg0->mac282;
     func_00003114(arg0);
     if ((arg0->unk0 & 0x3800) != 0x800) {
         var_s2 = 0x80410D14;
@@ -1012,7 +1012,7 @@ INCLUDE_ASM("nonmatchings/wlan_00011788", func_00017F40);
 #if FW_VERSION >= 300
 s32 func_00017FC4(struct Unk_func_00003114_0 *arg0, struct Unk_func_00017FC4_1 *arg1) {
     SceWlanMac250 *temp_s0;
-    temp_s0 = (SceWlanMac250 *)(((SceWlanSoftc250 *)arg0)->mac282);
+    temp_s0 = arg0->mac282;
     func_00003114(arg0);
     arg1->unk0 = temp_s0->unkE8[0];
     arg1->unk2 = temp_s0->unkE8[1];
