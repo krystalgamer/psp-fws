@@ -58,7 +58,7 @@ segments:
       - [0x18C, c, opening_plugin_main]
       - [0xF18, c, opening_plugin_0E08]
       - [0xF68, c, opening_plugin_str]
-      - [0x10FC, c, opening_plugin_micon]
+      - [0x10FC, c, opening_plugin_crtend]
       - { start: 0x118C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x11A8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x1320, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -77,7 +77,7 @@ segments:
       - { start: 0x14F8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x14FC, type: prxpad, order: .rodata }
       - [0x1500, .rodata, opening_plugin_main]
-      - [0x17D0, .rodata, opening_plugin_micon]
+      - [0x17D0, .rodata, opening_plugin_crtend]
       - { start: 0x17E8, type: prxpad, order: .rodata }
   - name: opening_plugin_seg1
     type: code
