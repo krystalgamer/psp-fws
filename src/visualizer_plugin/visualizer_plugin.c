@@ -600,7 +600,6 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002C58);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002ED4);
 
 #if FW_VERSION >= 350
-__asm__("_ZN19Ext_scePaf_25DBB2B8D2Ev = scePaf_25DBB2B8\n");
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D4E8_2D2Ev);
 #else
