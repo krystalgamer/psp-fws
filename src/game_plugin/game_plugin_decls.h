@@ -1147,12 +1147,6 @@ s32 PAF_Resource_DOMGetNodeData(s32 node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_00011890D0Ev(s32 **arg0);
-void _ZN14Class_00011890D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00011AE8D0Ev(M2C_UNK **arg0);
-#if FW_VERSION == 100
-void _ZN14Class_00011AE8D1Ev(M2C_UNK **arg0);
-#endif
 M2C_UNK func_00000000(...);
 s32 func_0000015C(s32 *out);
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);
