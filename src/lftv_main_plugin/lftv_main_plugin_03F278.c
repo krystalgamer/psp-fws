@@ -2955,7 +2955,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000503A0);
 Class_0005D918::~Class_0005D918() {
     s32 temp_v1;
 
-    temp_v1 = ((LftvMainObj *)this)->unk08;
+    temp_v1 = this->unk8;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }

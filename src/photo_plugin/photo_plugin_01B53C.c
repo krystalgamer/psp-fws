@@ -137,12 +137,8 @@ inline Class_00025008::~Class_00025008() {
 }
 
 #if FW_VERSION == 100
-struct Arr1B53C {
-    s32 *data;
-    s32 count;
-    s32 capacity;
-    s32 &operator[](u32 idx) { return data[idx]; }
-    void Clear() { ((Arr_0001E364 *)this)->Clear(); }
+struct Arr1B53C : public Arr_0001E364 {
+    s32 &operator[](u32 idx) { return ((s32 *)data)[idx]; }
 };
 struct Obj1B53C {
     u8 pad0[0x28];

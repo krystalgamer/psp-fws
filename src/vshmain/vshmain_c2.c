@@ -88,7 +88,7 @@ Unk_D_0003089C::Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar)
     unkBC = (VmMainIfaceBC *)view->GetInterface(1);
     func_0000CA04(this);
     func_0000DC28(this, &disc);
-    func_0000DC08((VshMainObj *)this);
+    func_0000DC08(this);
     for (s32 i = 0; i < 4; i++) {
         slots[i].unk0 = 0;
         slots[i].state = 0;
@@ -99,7 +99,7 @@ Unk_D_0003089C::~Unk_D_0003089C() {
     this->unk68 = 0;
     this->unk6C = 0;
     delete this->unk70;
-    func_0000DD94((VshMainVer150_C0 *)this);
+    func_0000DD94(this);
     this->resume.valid = 1;
     this->resume.column = this->unk30 >> 16;
     this->resume.item = this->unk30 & 0xFFFF;
@@ -1293,7 +1293,7 @@ void func_0001AC5C(Unk_D_0003089C *m) {
     m->unk11C = 0;
     m->unk68 = 0;
     m->unk6C = 0;
-    func_0000DD94((VshMainVer150_C0 *)m);
+    func_0000DD94(m);
 }
 
 void func_0000D560(Unk_D_0003089C *m) {
@@ -1544,14 +1544,14 @@ s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
 #endif
 
-void func_0000DC08(VshMainObj *obj) {
+void func_0000DC08(Unk_D_0003089C *obj) {
     obj->unk11E = 0;
     obj->unk74 = 0;
-    obj->unk78 = 0;
-    obj->unk7C = 0;
-    obj->unk80 = 0;
-    obj->unk84 = 0;
-    obj->unk88 = 0;
+    obj->dims.unk0 = 0;
+    obj->dims.unk4 = 0;
+    obj->dims.unk8 = 0;
+    obj->dims.unkC = 0;
+    obj->dims.unk10 = 0;
 }
 
 void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d) {
@@ -1599,10 +1599,10 @@ void func_0000DCC0(Unk_D_0003089C *m) {
     }
 }
 
-void func_0000DD94(VshMainVer150_C0 *obj) {
+void func_0000DD94(Unk_D_0003089C *obj) {
     s32 temp_s0;
 
-    temp_s0 = obj->unkC0;
+    temp_s0 = (s32) obj->unkC0;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
         operator delete((void *) (temp_s0));

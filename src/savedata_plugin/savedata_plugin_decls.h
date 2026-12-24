@@ -583,6 +583,14 @@ public:
     s32 unk3C;
     u8 *unk40;
     s32 unk44;
+#if FW_VERSION == 100
+    s32 unk48;
+    u8 unk4C;
+    u8 pad4D[3];
+    Class_00022560 *unk50;
+    s32 unk54;
+    void Reset(s32 arg1, s32 arg2);
+#endif
 };
 #endif
 
@@ -854,9 +862,11 @@ class Class_00020CB8 : public Class_000227B8 {
 public:
     Class_00020CB8(s32 owner, s32 arg2);
     virtual ~Class_00020CB8();
+#if FW_VERSION != 100
     u8 pad48[0x8];
     Class_00022560 *unk50;
     u8 pad54[0x4];
+#endif
     Class_00021DA8 *unk58;
 };
 #endif

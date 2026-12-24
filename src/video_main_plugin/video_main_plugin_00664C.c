@@ -1603,8 +1603,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0001613C);
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000161C0);
 
 Class_00051998::~Class_00051998() {
-    sceKernelDeleteSema(((VideoMainObj *)this)->unk44);
-    ((VideoMainObj *)this)->unk00 = (s32)(&D_000519C8);
+    sceKernelDeleteSema(this->unk44);
+    *(void **)this = &D_000519C8;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0001630C);

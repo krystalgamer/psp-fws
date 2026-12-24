@@ -236,11 +236,11 @@ vec4 &operator*=(vec4 &v, float f) {
     return v;
 }
 #else
-void *func_000BF7E4(void *arg0, float fparg0) {
-    ((struct PafVec4F *) arg0)->x = (float) (((struct PafVec4F *) arg0)->x * fparg0);
-    ((struct PafVec4F *) arg0)->y = (float) (((struct PafVec4F *) arg0)->y * fparg0);
-    ((struct PafVec4F *) arg0)->z = (float) (((struct PafVec4F *) arg0)->z * fparg0);
-    ((struct PafVec4F *) arg0)->w = (float) (((struct PafVec4F *) arg0)->w * fparg0);
+vec4 *func_000BF7E4(vec4 *arg0, float fparg0) {
+    arg0->x = (float) (arg0->x * fparg0);
+    arg0->y = (float) (arg0->y * fparg0);
+    arg0->z = (float) (arg0->z * fparg0);
+    arg0->w = (float) (arg0->w * fparg0);
     return arg0;
 }
 
@@ -269,8 +269,8 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118CFC);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D54);
 #else
-float func_00118D54(void *arg0, void *arg1) {
-    return (((struct PafVec4F *) arg0)->x * ((struct PafVec4F *) arg1)->x) + (((struct PafVec4F *) arg0)->y * ((struct PafVec4F *) arg1)->y) + (((struct PafVec4F *) arg0)->z * ((struct PafVec4F *) arg1)->z);
+float func_00118D54(vec4 *arg0, vec4 *arg1) {
+    return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
 
 extern "C" vec4 func_00118D84(vec4 const &a, vec4 const &b) {
@@ -297,8 +297,8 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
 
-float func_00118FD8(struct PafVec4F *arg0, void *arg1) {
-    return (arg0->x * ((struct PafVec4F *) arg1)->x) + (arg0->y * ((struct PafVec4F *) arg1)->y) + (arg0->z * ((struct PafVec4F *) arg1)->z) + (arg0->w * ((struct PafVec4F *) arg1)->w);
+float func_00118FD8(vec4 *arg0, vec4 *arg1) {
+    return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z) + (arg0->w * arg1->w);
 }
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);

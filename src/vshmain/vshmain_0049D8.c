@@ -770,17 +770,14 @@ struct VAllocEF3D {
 };
 
 struct VerStrEF3D {
-    char *buf;
-    s32 len;
-    s32 unk8;
-    inline VerStrEF3D(const VAllocEF3D &a = VAllocEF3D()) : buf(&PRX_ZERO), len(0) {}
-    inline ~VerStrEF3D() { ((Str_00003E3C *)this)->~Str_00003E3C(); }
+    Str_00003E3C s;
+    inline VerStrEF3D(const VAllocEF3D &a = VAllocEF3D()) : s(Str_00003E3C::kNoAlloc) {}
     inline VerStrEF3D &operator=(const VerStrEF3D &o) {
-        *(VStr *)this = *(const VStr *)&o;
+        *(VStr *)&s = *(const VStr *)&o.s;
         return *this;
     }
-    inline bool Eq(const char *s) const {
-        return buf[0] == s[0] && sce_paf_private_strcmp(buf, s) == 0;
+    inline bool Eq(const char *t) const {
+        return s.buf[0] == t[0] && sce_paf_private_strcmp(s.buf, t) == 0;
     }
 };
 
@@ -839,7 +836,7 @@ extern "C" s32 func_00003E7C(void) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
                 break;
             }
         }
@@ -848,10 +845,10 @@ extern "C" s32 func_00003E7C(void) {
         }
         VerStrEF3D sysVer;
         sysVer = entries[i].b;
-        if ((u32)sysVer.len < 4) {
+        if ((u32)sysVer.s.len < 4) {
             return 1;
         }
-        const char *s = sysVer.buf;
+        const char *s = sysVer.s.buf;
         if (s[0] < '0') goto L_badver;
         if (s[0] > '9') goto L_badver;
         if (s[1] != '.') goto L_badver;
@@ -990,7 +987,7 @@ extern "C" s32 vsh_C0CCA5B1(const char *path) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
                 break;
             }
         }
@@ -999,10 +996,10 @@ extern "C" s32 vsh_C0CCA5B1(const char *path) {
         }
         VerStrEF3D sysVer;
         sysVer = entries[i].b;
-        if ((u32)sysVer.len < 4) {
+        if ((u32)sysVer.s.len < 4) {
             return 1;
         }
-        const char *s = sysVer.buf;
+        const char *s = sysVer.s.buf;
         if (s[0] < '0') goto L_badver;
         if (s[0] > '9') goto L_badver;
         if (s[1] != '.') goto L_badver;
@@ -1086,7 +1083,7 @@ extern "C" s32 vsh_EF3DAF7D(const char *path, const char *expectedCat) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
                 break;
             }
         }
@@ -1095,10 +1092,10 @@ extern "C" s32 vsh_EF3DAF7D(const char *path, const char *expectedCat) {
         }
         VerStrEF3D sysVer;
         sysVer = entries[i].b;
-        if ((u32)sysVer.len < 4) {
+        if ((u32)sysVer.s.len < 4) {
             return 1;
         }
-        const char *s = sysVer.buf;
+        const char *s = sysVer.s.buf;
         if (s[0] < '0') goto L_badver;
         if (s[0] > '9') goto L_badver;
         if (s[1] != '.') goto L_badver;
@@ -1171,11 +1168,10 @@ struct VerLine5094 {
     Str_00003E3C f18;
 };
 struct StrArr5094 {
-    Str_00003E3C *items;
-    u32 count;
-    u32 capacity;
-    StrArr5094() { func_0000E06C((PmPageArray *)this, VAlloc()); }
-    ~StrArr5094() { ((PmPageArray *)this)->~PmPageArray(); }
+    PmPageArray a;
+    StrArr5094() { func_0000E06C(&a, VAlloc()); }
+    inline u32 count() const { return a.count; }
+    inline Str_00003E3C &operator[](u32 i) { return ((Str_00003E3C *) a.items)[i]; }
 };
 
 extern "C" s32 func_00005094(VerLine5094 *out) {
@@ -1208,21 +1204,21 @@ extern "C" s32 func_00005094(VerLine5094 *out) {
         Str_00003E3CLocal nl("\n");
         scePaf_8D3B3587(&lines, &text.str, &nl.str, 4);
     }
-    for (u32 i = 0; i < lines.count; i++) {
+    for (u32 i = 0; i < lines.count(); i++) {
         StrArr5094 fields;
-        const Str_00003E3C *line = &lines.items[i];
+        const Str_00003E3C *line = &lines[i];
         {
             Str_00003E3CLocal colon(":");
             scePaf_8D3B3587(&fields, line, &colon.str, 3);
         }
-        if (fields.count >= 1) {
-            out[i].f0 = fields.items[0];
+        if (fields.count() >= 1) {
+            out[i].f0 = fields[0];
         }
-        if (fields.count >= 2) {
-            out[i].fC = fields.items[1];
+        if (fields.count() >= 2) {
+            out[i].fC = fields[1];
         }
-        if (fields.count >= 3) {
-            out[i].f18 = fields.items[2];
+        if (fields.count() >= 3) {
+            out[i].f18 = fields[2];
         }
     }
     return 0;

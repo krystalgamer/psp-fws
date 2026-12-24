@@ -282,7 +282,11 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
+#if FW_VERSION == 100
+    ((Class_000227B8 *) arg0)->Reset(arg1, arg2);
+#else
     ((SuJobCtx *) arg0)->Reset(arg1, arg2);
+#endif
 #if FW_VERSION == 100
     temp_v0 = (s32) new Class_00021DA8(arg1);
 #else

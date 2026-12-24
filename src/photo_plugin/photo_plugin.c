@@ -2910,7 +2910,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00009B30);
 
 #if FW_VERSION >= 201
 void Arr_0000970C::Clear() {
-    VArrElem *p = this->data;
+    VArrElem *p = (VArrElem *) this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {

@@ -267,18 +267,28 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 
 #if FW_VERSION == 100
 extern const float D_000D8F2C;
-extern "C" void func_00066980(void *arg0, void *arg1) {
-    float t = *(float *) ((u8 *) arg1 + 0x10);
-    float v;
+struct PhBar_66980 {
+    u8 pad0[0x1E8];
+    struct PafAppearB60 *appear;
+    u8 pad1EC[0x144];
+    float f330;
+    float f334;
+    float f338;
+    float f33C;
+};
+struct Ev_66980 {
+    u8 pad0[0x10];
+    float t;
+};
+extern "C" void func_00066980(PhBar_66980 *arg0, Ev_66980 *arg1) {
+    float t = arg1->t;
     if (t < D_000D8F2C) {
-        float a = *(float *) ((u8 *) arg0 + 0x338);
-        v = (*(float *) ((u8 *) arg0 + 0x33C) - a) * t + a;
+        float a = arg0->f338;
+        arg0->f330 = (arg0->f33C - a) * t + a;
     } else {
-        v = *(float *) ((u8 *) arg0 + 0x33C);
+        arg0->f330 = arg0->f33C;
     }
-    *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_0008CFC0(arg0->appear, arg0->f330 / arg0->f334);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066980);
@@ -909,7 +919,9 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00067BEC(void *, void *);
+struct PhScroll_67BEC;
+struct Ev_66980;
+extern "C" void func_00067BEC(PhScroll_67BEC *, Ev_66980 *);
 struct PhScroll679A4 : PhScrollObj {
     s32 SetValue(s32 a1, float val, float duration);
 };
@@ -987,19 +999,26 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
 #if FW_VERSION == 100
 extern const float D_000D913C;
-extern "C" void func_00067BEC(void *arg0, void *arg1);
-extern "C" void func_00067BEC(void *arg0, void *arg1) {
-    float t = *(float *) ((u8 *) arg1 + 0x10);
-    float v;
+struct PhScroll_67BEC {
+    u8 pad0[0x1E8];
+    struct PafAppearE60 *appear;
+    u8 pad1EC[0x144];
+    float f330;
+    float f334;
+    float f338;
+    float f33C;
+    float f340;
+};
+extern "C" void func_00067BEC(PhScroll_67BEC *arg0, Ev_66980 *arg1);
+extern "C" void func_00067BEC(PhScroll_67BEC *arg0, Ev_66980 *arg1) {
+    float t = arg1->t;
     if (t < D_000D913C) {
-        float a = *(float *) ((u8 *) arg0 + 0x33C);
-        v = (*(float *) ((u8 *) arg0 + 0x340) - a) * t + a;
+        float a = arg0->f33C;
+        arg0->f330 = (arg0->f340 - a) * t + a;
     } else {
-        v = *(float *) ((u8 *) arg0 + 0x340);
+        arg0->f330 = arg0->f340;
     }
-    *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_00077B8C(*(struct PafAppearE60 **) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_00077B8C(arg0->appear, arg0->f330 / arg0->f334);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);

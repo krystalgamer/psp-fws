@@ -4584,7 +4584,7 @@ public:
     struct Alloc2 { u8 pad[16]; Alloc2() {} };
     struct Map00 { void **data; u32 size; u32 cap; u32 unk; Map00(); };
     struct Map10 { u8 data[0x10]; Map10(); };
-    struct Vec28 { s32 a, b, c; Vec28(); };
+    struct Vec28 : Unk_func_00000960_0 { Vec28(); };
     Map00 m00;
     Map10 m10;
     void *surfBuf;
@@ -7907,7 +7907,9 @@ void func_00066414(struct Unk_func_00066414_0 *arg0);
 void func_00066450(struct Unk_func_00066450_0 *arg0);
 #ifdef __cplusplus
 #if FW_VERSION == 100
-void func_00066980(void *arg0, void *arg1);
+struct PhBar_66980;
+struct Ev_66980;
+void func_00066980(struct PhBar_66980 *arg0, struct Ev_66980 *arg1);
 #else
 void func_00066980(...);
 #endif
@@ -8527,7 +8529,11 @@ s32 func_0008A314(struct Unk_func_0008A314_0 *arg0);
 D_000E202C_s *func_0008A364(void);
 #endif
 #if FW_VERSION == 100
-float func_0008A6D0(void *arg0, void *arg1);
+#ifdef __cplusplus
+float func_0008A6D0(vec4 *arg0, vec4 *arg1);
+#else
+float func_0008A6D0(struct PafVec4F *arg0, struct PafVec4F *arg1);
+#endif
 #endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -8853,7 +8859,11 @@ void func_000A47CC(void *arg0);
 void func_000A4940(void *arg0);
 void func_000A4A14(void *arg0);
 #if FW_VERSION == 100
-void *func_000A4D30(void *arg0, float fparg0);
+#ifdef __cplusplus
+vec4 *func_000A4D30(vec4 *arg0, float fparg0);
+#else
+struct PafVec4F *func_000A4D30(struct PafVec4F *arg0, float fparg0);
+#endif
 #endif
 void func_000A60AC(void);
 #ifdef __cplusplus

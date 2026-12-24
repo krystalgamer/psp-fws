@@ -2679,7 +2679,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000424C8);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000424F8);
 
 Class_000B2F30::~Class_000B2F30() {
-    func_0004276C((struct Unk_func_0004276C_0 *) this);
+    func_0004276C(this);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000425B0);
@@ -2706,7 +2706,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2F30);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2B98);
 #endif
 
-s32 func_0004276C(struct Unk_func_0004276C_0 *arg0) {
+s32 func_0004276C(Class_000B2F30 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 

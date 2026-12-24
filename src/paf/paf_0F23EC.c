@@ -58,16 +58,14 @@ int paf::PhText::EraseText(unsigned int pos, unsigned int len) {
     return r;
 }
 
-s32 paf::PhText::EraseText(int cxxp1) {
-    struct Unk_scePaf_B9BE69FD_0 *arg0 = (struct Unk_scePaf_B9BE69FD_0 *) this;
-    s32 arg1 = (s32) cxxp1;
+s32 paf::PhText::EraseText(int arg1) {
     s32 var_a2;
     void *temp_v0;
 
     var_a2 = -1;
-    temp_v0 = arg0->unk1E8;
+    temp_v0 = this->appear;
     if (temp_v0 != NULL) {
-        arg0->unk334 = 1;
+        this->unk334 = 1;
         var_a2 = func_00106D64(temp_v0, arg1);
     }
     return var_a2;

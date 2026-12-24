@@ -63,17 +63,7 @@ struct Vec2_Xm {
     inline Vec2_Xm() { Alloc_Xm2 a; func_00071CE0(raw, &a); }
 };
 
-struct PhWidget_Xm {
-    virtual void key_anchor();
-    u8 pad4[0x10];
-    u32 flags14;
-    u8 pad18[0x1FD - 0x18];
-    u8 f1FD;
-    u8 pad1FE[0x330 - 0x1FE];
-    PhWidget_Xm(paf::PhWidget *p, paf::PhAppear *a);
-};
-
-struct PhXmList_Ctor : public PhWidget_Xm {
+struct PhXmList_Ctor : public paf::PhWidget {
     s32 f330;
     s32 f334;
     s32 f338;
@@ -114,7 +104,7 @@ static inline paf::PhAppear *DefaultXmAppear(paf::PhAppear *a, PhXmList_Ctor *ow
 }
 
 PhXmList_Ctor::PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
-    : PhWidget_Xm(parent, DefaultXmAppear(appear, this)) {
+    : paf::PhWidget(parent, DefaultXmAppear(appear, this)) {
     f330 = 0;
     f334 = 0;
     f338 = 0;
@@ -144,13 +134,13 @@ PhXmList_Ctor::PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     f3A9 = 0;
     f3AC = 0;
     f3B0 = 0;
-    paf::PhWidget *w = new paf::PhWidget((paf::PhWidget *)this, NULL);
+    paf::PhWidget *w = new paf::PhWidget(this, NULL);
     f354 = w;
     func_00002464((s32)((char *)w + 4), (s32)D_000D96C4);
-    f1FD = 0;
-    ((paf::PhWidget *)this)->UpdateCameras();
+    unk1FD = 0;
+    UpdateCameras();
     ((paf::PhXmList *)(this))->SetItemType(0, 0xFFFF);
-    flags14 |= 0x590;
+    flags |= 0x590;
 }
 
 

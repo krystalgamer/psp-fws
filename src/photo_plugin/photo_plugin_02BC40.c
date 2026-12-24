@@ -2597,13 +2597,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 #endif
 
 #if FW_VERSION == 100
-struct Arr1A384 {
-    s32 *data;
-    s32 count;
-    s32 capacity;
-    s32 &operator[](u32 idx) { return data[idx]; }
-    void Clear() { ((Arr_0000970C *)this)->Clear(); }
-    void PushBack(const s32 &v) { ((PArr_00018B30 *)this)->PushBack(v); }
+struct Arr1A384 : public Arr_0000970C {
+    s32 &operator[](u32 idx) { return ((s32 *)data)[idx]; }
 };
 void Class_00024F70::SortItems() {
     Arr1A384 *a1 = (Arr1A384 *)&items;

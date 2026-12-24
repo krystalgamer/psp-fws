@@ -57,7 +57,7 @@ void func_00026324(struct Unk_func_00026324_0 *arg0) {
 }
 
 void Arr_0000970C::Clear() {
-    VArrElem *p = this->data;
+    VArrElem *p = (VArrElem *) this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {

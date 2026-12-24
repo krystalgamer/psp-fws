@@ -158,14 +158,8 @@ struct Vec4_106F7C : public vec4 {
     Vec4_106F7C(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
 };
 
-struct PhSRender_106F7C {
-    void *vt;
-    s32 f4;
-    s32 f8;
-    u32 fC;
-    s32 f10;
-    PhSRender_106F7C() : vt(&D_0016EE58), f4(1), f8(1), fC(0x01110140), f10(0) {}
-    void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
+struct PhSRender_106F7C : public paf::PhSRender {
+    PhSRender_106F7C() { vt = &D_0016EE58; f4 = 1; f8 = 1; fC = 0x01110140; f10 = 0; }
 };
 
 struct PhSText_106F7C {
@@ -4225,7 +4219,7 @@ struct PhSRender_112B60 {
     s32 fC;
     s32 f10;
     PhSRender_112B60() : f4(1), f8(1), fC(0x01110140), f10(0) {}
-    inline void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
+    int SetStyle(int, int);
 };
 
 struct PhSPrim_112B60 {

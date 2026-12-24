@@ -681,7 +681,12 @@ extern "C" void func_00057484(Lsq_00057484 *l, void *x);
 extern "C" void func_000570B0(void *, int, char *);
 extern "C" void func_000571F4(void *);
 
-struct W_57418 { char ** Method(); };
+struct LNode_57418 { LNode_57418 *prev; LNode_57418 *next; };
+struct W_57418 {
+    LNode_57418 *head;
+    s32 count;
+    LNode_57418 *Method();
+};
 struct W_56FC8 {
     u8 pad0[0x1D0];
     int f1D0;
@@ -925,22 +930,19 @@ void S_000573D8::Fn_000573D8() {
     }
 }
 
-char ** W_57418::Method() {
-    register char *head __asm__("$2") = ((char **)this)[0]; /* stand-in */
-    char *n = *(char **)(head + 4);
-    while (n != head) {
-        char *next = *(char **)(n + 4);
-        func_000573D8(n + 8);
+LNode_57418 *W_57418::Method() {
+    LNode_57418 *n = this->head->next;
+    while (n != this->head) {
+        LNode_57418 *next = n->next;
+        func_000573D8((char *)n + 8);
         sce_paf_private_free2(n);
-        head = ((char **)this)[0];
         n = next;
     }
-    __asm__("" : "+r"(head)); /* stand-in */
-    *(char **)(head + 4) = head;
-    ((char **)this)[1] = 0;
+    this->head->next = this->head;
+    this->count = 0;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    register char **r __asm__("$2") = (char **)((char **)this)[0]; /* stand-in */
-    *r = (char *)r;
+    LNode_57418 *r = this->head;
+    r->prev = r;
     return r;
 }
 
