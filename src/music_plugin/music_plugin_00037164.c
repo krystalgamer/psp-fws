@@ -34,7 +34,7 @@ extern "C" s32 func_00037164(s32 a0, s32 a1, s32 *a2, s32 a3) {
     s32 x, y, z;
     func_00039074(g.f18 >= 1 ? 1 : 2, g.f04, g.f00, g.f14, g.f18, &x, &y, &z);
     if (z == 4 && func_00038D18(x) == 1) {
-        ret = ((Ops_37164 *)D_0006306C)->fn04(g.f1C[x - 1].f00);
+        ret = D_0006306C->fn04(g.f1C[x - 1].f00);
     }
     func_00038F5C((s32 *)(a3), ret);
     return ret;
@@ -43,7 +43,7 @@ extern "C" s32 func_00037164(s32 a0, s32 a1, s32 *a2, s32 a3) {
 extern "C" s32 func_00037238(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 r;
     *arg2 = 0;
-    r = ((s32 (*)(s32))((MusicPluginVt *)(D_0006306C))->fn04)(D_00063070.unk1C[D_00063070.unk4 * 3 - 3]);
+    r = D_0006306C->fn04(D_00063070.unk1C[D_00063070.unk4 * 3 - 3]);
     func_00038F5C((s32 *)(arg3), r);
     return r;
 }
@@ -151,7 +151,7 @@ s32 func_000374D4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
+    temp_a1 = D_0006306C->getErr();
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0xC) = -1;
@@ -190,7 +190,7 @@ s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
+    temp_a1 = D_0006306C->getErr();
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
@@ -284,7 +284,7 @@ extern "C" s32 func_0003781C(MusicCmd *arg0, s32 arg1, s32 *arg2, MusicCmd *arg3
         }
         D_00063070.unk34 = arg0->unk1C;
         if (tmp8 != 0) {
-            res = ((Cb3781C *) D_0006306C)->getErr();
+            res = D_0006306C->getErr();
             D_00063070.unk18 = tmp4;
             D_00063070.unk24 = -1;
             D_00063070.unk28 = -1;
@@ -311,7 +311,7 @@ s32 func_00037984(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
+    temp_a1 = D_0006306C->getErr();
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
@@ -441,7 +441,7 @@ extern "C" s32 func_00037D0C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     if (((u32)(speed + 15) >= 31) | (speed == 0)) {
         r = 0x5001;
     } else if (func_000398E8(D_00063070.unk18, speed, D_00063070.unk24, D_00063070.unk28) == 1) {
-        r = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
+        r = D_0006306C->getErr();
         D_00063070.unk18 = speed;
         D_00063070.unk24 = -1;
         D_00063070.unk28 = -1;
@@ -464,7 +464,7 @@ extern "C" s32 func_00037DF8(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     if (((u32)(speed + 15) >= 31) | (speed == 0)) {
         r = 0x5001;
     } else if (func_0003993C(D_00063070.unk18, speed, D_00063070.unk24, D_00063070.unk28, D_00063070.unkC, D_00063070.unk10) == 1) {
-        r = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
+        r = D_0006306C->getErr();
         D_00063070.unk18 = speed;
         D_00063070.unk24 = -1;
         D_00063070.unk28 = -1;
@@ -510,14 +510,14 @@ extern "C" s32 func_00037F98(s32 a0, s32 a1, s32 *a2, s32 a3) {
     s32 st = ST38078.f18;
     s32 val;
     if (st == 1) {
-        val = ((Cb38078 *) D_0006306C)->fn8();
+        val = D_0006306C->getErr();
     } else if (st >= 2 || (st <= 0 && ST38078.f28 == -1)) {
         st = 1;
         val = func_00039008(1);
         *a2 = st;
     } else {
         st = 1;
-        val = ((Cb38078 *) D_0006306C)->fn8();
+        val = D_0006306C->getErr();
         ST38078.f18 = st;
         *a2 = 2;
     }
@@ -530,14 +530,14 @@ extern "C" s32 func_00038078(s32 a0, s32 a1, s32 *a2, s32 a3) {
     s32 st = ST38078.f18;
     s32 val;
     if (st == 1) {
-        val = ((Cb38078 *) D_0006306C)->fn8();
+        val = D_0006306C->getErr();
     } else if (st >= 2 || (st <= 0 && ST38078.f28 == ST38078.f10)) {
         st = 1;
         val = func_00039008(1);
         *a2 = st;
     } else {
         st = 1;
-        val = ((Cb38078 *) D_0006306C)->fn8();
+        val = D_0006306C->getErr();
         ST38078.f18 = st;
         *a2 = 2;
     }
@@ -560,7 +560,7 @@ extern "C" s32 func_00038158(s32 a0, s32 a1, s32 *a2, s32 a3) {
     s32 cur;
     *a2 = 0;
     s32 lo = D_00063070.unkC;
-    if (((Dev38158 *) D_0006306C)->v1C(&cur) != 0) {
+    if (D_0006306C->getCur(&cur) != 0) {
         cur = D_00063070.unk8;
     }
     s32 r = 0x5011;
@@ -607,7 +607,7 @@ extern "C" s32 func_00038264(s32 a0, s32 a1, s32 *a2, s32 a3) {
     } else if (st > 0) {
         val = 0x500D;
     } else {
-        val = ((Cb38078 *) D_0006306C)->fn8();
+        val = D_0006306C->getErr();
         D_00063070.unk18 = 1;
         D_00063070.unk24 = -1;
         D_00063070.unk28 = -1;
@@ -624,7 +624,7 @@ extern "C" s32 func_00038318(s32 a0, s32 a1, s32 *a2, s32 a3) {
     if (st >= 2 || (st <= 0 && D_00063070.unk28 == D_00063070.unk10)) {
         val = func_00039008(1);
     } else if (st <= 0 && D_00063070.unk28 != -1) {
-        val = ((Cb38078 *) D_0006306C)->fn8();
+        val = D_0006306C->getErr();
         D_00063070.unk18 = 1;
         D_00063070.unk24 = -1;
         D_00063070.unk28 = -1;
@@ -647,7 +647,7 @@ extern "C" s32 func_000383D8(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 sp;
     s32 r;
     *arg2 = 0;
-    r = ((s32 (*)(s32 *))((MusicPluginVt *)(D_0006306C))->fn1C)(&sp);
+    r = D_0006306C->getCur(&sp);
     if (r == 0) {
         D_00063070.unkC = sp;
     } else {
@@ -677,7 +677,7 @@ extern "C" s32 func_00038448(s32 a0, s32 a1, s32 *out_changed, s32 a3) {
     *out_changed = 0;
     s32 a = g[3];
     s32 b;
-    if (((Mu38448V *) D_0006306C)->v1C(&b) != 0) {
+    if (D_0006306C->getCur(&b) != 0) {
         b = g[2];
     }
     if (b < a) {
@@ -687,7 +687,7 @@ extern "C" s32 func_00038448(s32 a0, s32 a1, s32 *out_changed, s32 a3) {
     }
     s32 res = 0x5011;
     if (a != b) {
-        res = ((Mu38448V *) D_0006306C)->v08();
+        res = D_0006306C->getErr();
         g[3] = a;
         g[4] = b;
         g[6] = 1;
@@ -765,7 +765,7 @@ s32 func_00038688(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
+    temp_a1 = D_0006306C->getErr();
     M2C_VFIELD(&D_00063070, s32, 0x14) = 3;
     M2C_VFIELD(&D_00063070, s32, 0x10) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
@@ -861,7 +861,7 @@ extern "C" s32 func_0003884C(Arg0_3884C *a0, s32 a1, s32 *a2, Out_3884C *a3) {
         ret = func_00038D78(a0->f08);
         if (ret == 0) {
             s32 p0, p1;
-            ret = ((Ops_3884C *)D_0006306C)->fn10(g.f1C[a0->f08 - 1].f00, &p0, &p1);
+            ret = D_0006306C->fn10(g.f1C[a0->f08 - 1].f00, &p0, &p1);
             if (ret == 0) {
                 a3->f2C = a0->f08;
                 a3->f30 = p0;
@@ -1086,9 +1086,9 @@ struct G63070_38D78 {
     s32 codecType;
 };
 
-extern CodecOps38D78 D_00061BC4;
-extern CodecOps38D78 D_00061BE8;
-extern CodecOps38D78 D_00061C0C;
+extern MusicCodecOps D_00061BC4;
+extern MusicCodecOps D_00061BE8;
+extern MusicCodecOps D_00061C0C;
 extern "C" s32 func_00038D18(s32);
 
 extern "C" s32 func_00038D78(s32 idx) {
@@ -1096,7 +1096,7 @@ extern "C" s32 func_00038D78(s32 idx) {
         return 0;
     }
     if ((*(G63070_38D78 *)&D_00063070).codecType != -1) {
-        (*(CodecOps38D78 **)&D_0006306C)->term();
+        D_0006306C->term();
     }
     s32 type = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
     if ((u32)type >= 6) {
@@ -1105,11 +1105,11 @@ extern "C" s32 func_00038D78(s32 idx) {
     s32 mode;
     switch (type) {
         case 0:
-            *(CodecOps38D78 **)&D_0006306C = &D_00061BC4;
+            D_0006306C = &D_00061BC4;
             (*(G63070_38D78 *)&D_00063070).codecType = 0;
             break;
         case 1:
-            *(CodecOps38D78 **)&D_0006306C = &D_00061BE8;
+            D_0006306C = &D_00061BE8;
             (*(G63070_38D78 *)&D_00063070).codecType = 1;
             break;
         case 2:
@@ -1127,14 +1127,14 @@ extern "C" s32 func_00038D78(s32 idx) {
                 mode = 3;
             }
             (*(G63070_38D78 *)&D_00063070).codecType = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
-            *(CodecOps38D78 **)&D_0006306C = &D_00061C0C;
+            D_0006306C = &D_00061C0C;
             break;
         }
     }
-    s32 r = (*(CodecOps38D78 **)&D_0006306C)->init((void *)func_00048918, (*(G63070_38D78 *)&D_00063070).f2C, mode);
+    s32 r = D_0006306C->init((void *)func_00048918, (*(G63070_38D78 *)&D_00063070).f2C, mode);
     if (r != 0) {
         (*(G63070_38D78 *)&D_00063070).codecType = -1;
-        *(CodecOps38D78 **)&D_0006306C = 0;
+        D_0006306C = 0;
     }
     return r;
 }
@@ -1144,7 +1144,7 @@ s32 func_00038EFC(void) {
 
     var_v0 = 0;
     if (M2C_VFIELD(&D_00063070, s32, 0x30) != -1) {
-        var_v0 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn18)();
+        var_v0 = D_0006306C->term();
         M2C_VFIELD(&D_00063070, s32, 0x30) = -1;
         D_0006306C = NULL;
     }
@@ -1181,7 +1181,7 @@ extern "C" s32 func_00039008(s32 arg0) {
     s32 r = 0;
     if (arg0 != D_00063070.unk18) {
         func_00039980(arg0, &x, &y);
-        r = ((s32 (*)(s32, s32))((MusicPluginVt *)(D_0006306C))->fn0C)(y, x);
+        r = D_0006306C->fn0C(y, x);
         if (r == 0) {
             D_00063070.unk18 = arg0;
         }
@@ -1300,12 +1300,12 @@ extern "C" s32 func_00039228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     if (tmp4 != 1) {
         if (D_00062D74 == 5) {
             Track39228 *tracks = (Track39228 *) D_00063070.unk1C;
-            r = ((Ops39228 *) D_0006306C)->seek(tracks[arg1 - 1].unk0, &arg3);
+            r = D_0006306C->seek(tracks[arg1 - 1].unk0, &arg3);
             D_00063070.unk5C = arg3;
         } else if (arg3 == -1 || arg3 == 0) {
             Track39228 *tracks = (Track39228 *) D_00063070.unk1C;
             if (tracks[D_00063070.unk4 - 1].unk8 + 1 != tracks[arg1 - 1].unk8) {
-                r = ((Ops39228 *) D_0006306C)->seek(tracks[arg1 - 1].unk0, &arg3);
+                r = D_0006306C->seek(tracks[arg1 - 1].unk0, &arg3);
                 D_00063070.unk5C = arg3;
             }
         }
@@ -1314,7 +1314,7 @@ extern "C" s32 func_00039228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
         return r;
     }
     Track39228 *tracks = (Track39228 *) D_00063070.unk1C;
-    r = ((Ops39228 *) D_0006306C)->play(tracks[arg1 - 1].unk0, arg3, arg4, tmp0, tmp4,
+    r = D_0006306C->play(tracks[arg1 - 1].unk0, arg3, arg4, tmp0, tmp4,
                                         (void *) func_000487A8, (void *) func_0004882C, (void *) func_00048890);
     if (r == 0 && arg5 == 1) {
         func_000488D4();
