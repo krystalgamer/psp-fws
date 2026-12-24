@@ -1351,10 +1351,10 @@ extern "C" s32 func_0004F574(u32 *t, u32 x, s32 unused, u32 y) {
 s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2) {
     u32 var_v1;
 
-    var_v1 = ((struct PafSurfInfo *) arg0)->unk1C;
-    if ((var_v1 < arg2) && (arg1 < (u32) ((struct PafSurfInfo *) arg0)->unk20)) {
+    var_v1 = arg0->unk1C;
+    if ((var_v1 < arg2) && (arg1 < arg0->unk20)) {
         func_00050290(arg0, 3);
-        var_v1 = ((struct PafSurfInfo *) arg0)->unk1C;
+        var_v1 = arg0->unk1C;
     }
     return var_v1 < arg1;
 }
@@ -1772,10 +1772,10 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00050088);
 #endif
 
 void func_00050144(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) {
-    ((struct PafMiconColor *) arg0)->unk50 = (s32) arg1->unk0;
-    ((struct PafMiconColor *) arg0)->unk54 = (s32) arg1->unk4;
-    ((struct PafMiconColor *) arg0)->unk58 = (s32) arg1->unk8;
-    ((struct PafMiconColor *) arg0)->unk5C = (s32) arg1->unkC;
+    arg0->unk50 = (s32) arg1->unk0;
+    arg0->unk54 = (s32) arg1->unk4;
+    arg0->unk58 = (s32) arg1->unk8;
+    arg0->unk5C = (s32) arg1->unkC;
 }
 
 #if FW_VERSION == 100
