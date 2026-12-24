@@ -2986,12 +2986,18 @@ s32 Obj24738::Method_22C18(u32 a1, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022C18);
 #endif
 
+class Cls22D00 {
+public:
+    virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
+    virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
+    virtual s32 v8();
+    virtual s32 v24(s32, s32 *, s32 *);
+};
 extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32, s32, s32, s32 *out);
 extern "C" void func_00022D00(s32 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v0, v4;
-    register s32 *vt __asm__("$3") = (s32 *)*a0; /* stand-in */
-    ((void (*)(s32 *, s32, s32 *, s32 *))vt[0x24 / 4])(a0, a1, &v0, &v4);
-    func_00022D64((s32)a0, v0, a2, v4, a3);
+    ((Cls22D00 *)a0)->v24(a1, &v0, &v4);
+    func_00022D64((struct Obj22D64 *)a0, v0, a2, v4, (s32 *)a3);
 }
 #endif
 
@@ -4534,22 +4540,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000252B0);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00025380(struct PsLL *l, s32 v) {
-    PsLN *m = (PsLN *)operator new(8);
-    m->next = 0;
-    PsLN *n = m;
-    __asm__("" : "+r"(n)); /* stand-in */
-    register PsLN *h __asm__("$2") = l->head; /* stand-in */
+    PsLN *n = new PsLN();
     n->v = v;
-    if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h; /* stand-in */
-        PsLN *x = h->next;
-        if (x) {
-            register PsLN *c __asm__("$4") = x; /* stand-in */
-            do { x = c->next; t = c; c = x; } while (x);
+    if (l->head == 0) {
+        l->head = n;
+    } else {
+        PsLN *t = l->head;
+        while (t->next != 0) {
+            t = t->next;
         }
         t->next = n;
-    } else {
-        l->head = n;
     }
     s32 q = l->count;
     l->count = q + 1;
