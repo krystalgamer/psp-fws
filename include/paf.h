@@ -59,6 +59,8 @@ class SurfaceBase {
 public:
     virtual ~SurfaceBase();
     s32 refCount;       /* 0x04 */
+    s32 mode;           /* 0x08 */
+    s32 bitsPerEntry;   /* 0x0C: log2 bits per pixel/entry */
     s32 PixelsToBytes(int) const;
 };
 
@@ -73,8 +75,6 @@ public:
     static void *operator new(unsigned int, void *p) { return p; }
 #endif
     int Copy(void *);
-    u8 unk8[4];
-    s32 bitsPerEntry;   /* 0x0C: log2 */
     u8 unk10[0x18 - 0x10];
     s32 count;          /* 0x18 */
     s32 unk1C;
@@ -100,6 +100,32 @@ public:
     static void *operator new(unsigned int, void *p) { return p; }
     int AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const&);
     int Lock();
+
+    u8 unk10[8];
+    s32 width;          /* 0x18 */
+    s32 height;         /* 0x1C */
+    ImageOrder order;   /* 0x20 */
+    u8 unk24[8];
+    u8 dirty;           /* 0x2C */
+    u8 unk2D[0x13];
+#if FW_VERSION == 282
+    u8 unk40[2];
+    s16 activePage0;    /* 0x42 */
+    s16 activePage1;    /* 0x44 */
+#else
+    s32 pageSize;       /* 0x40 */
+    s32 stride;         /* 0x44 */
+    s32 pageCount;      /* 0x48 */
+    s32 activePage;     /* 0x4C */
+    u8 unk50[4];
+    u8 locked;          /* 0x54 */
+    u8 pad55[3];
+    void *buf58;        /* 0x58 */
+    s32 unk5C;
+    void *buf60;        /* 0x60 */
+    u8 unk64[0x10];
+    s32 unk74;          /* 0x74 */
+#endif
 };
 
 /* intrusive smart pointer; the destructor releases inline, the constructor,
@@ -758,7 +784,11 @@ public:
     const char *unk10;              /* 0x10 (1.00): the name of the current page/event? (opening: "__main__") */
     u8 unk14[0x28 - 0x14];
     const EventFunctionEntry *eventEntries; /* 0x28 (1.00) */
+#if FW_VERSION == 282
+    u8 eventMap[0x38 + 8 - 0x2C];
+#else
     u8 eventMap[0x38 + PAF_P4_150 - 0x2C];
+#endif
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     u8 unk54[0x90 - 0x54];
@@ -778,7 +808,8 @@ public:
     void *psjsNode;                 /* 0xEC (1.00) */
     u8 unkF0[0x1B4 - 0xF0];
     s32 unk1B4;                     /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
-    u8 unk1B8[0x1C8 - 0x1B8];
+    u8 unk1B8;                      /* 0x1B8 (1.00), 0x1C0 (2.82) */
+    u8 unk1B9[0x1C8 - 0x1B9];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     u8 unk1D0;

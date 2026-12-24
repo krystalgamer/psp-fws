@@ -4814,6 +4814,8 @@ public:
 namespace paf {
 class Thread {
 public:
+    u8 pad0[4];
+    s32 unk4;
     void Join();
 };
 }
@@ -4862,6 +4864,10 @@ namespace paf { class PhEvent; }
 namespace paf {
 class SyncCall {
 public:
+    u32 unk0;
+    s32 unk4;
+    void *unk8;
+    s32 unkC;
     s32 Call(int (*)(void*), void*);
 };
 }
@@ -9872,7 +9878,7 @@ void func_0004132C(void *);
 #endif
 void func_000608A8(char *p);
 extern s32 D_0010F070[];
-s32 func_000AB700(s32 *arg0);
+s32 func_000AB700(void *arg0);
 extern void *D_0010FC2C;
 s32 func_0008DD44(s32 *arg0);
 s32 func_00088664(s32 *arg0, s32 *arg1, s32 *arg2);

@@ -885,6 +885,8 @@ public:
 };
 class PSJSPage {
 public:
+    u8 pad0[0x24];
+    s32 unk24;
     int IsOpen() const;
 };
 namespace paf {
