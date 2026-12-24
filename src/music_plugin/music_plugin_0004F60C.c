@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 */
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"

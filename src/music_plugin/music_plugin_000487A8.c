@@ -1,5 +1,7 @@
-/* cflags: -O2 */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -52,4 +54,206 @@ extern "C" s32 func_000488D4(void) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION == 100
+s32 func_00048918(void) {
+    return 0;
+}
+
+Class_0005FD70::Class_0005FD70() {
+    this->unk80 = 0;
+    this->unk58 = 4;
+}
+
+Class_0005FD70::~Class_0005FD70() {
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_00048A20(void *arg0, s32 arg1, s32 arg2) {
+    switch (arg2) {
+    case 1:
+        return (*(s32 (***)(void *)) arg0)[20](arg0);
+    case 9:
+        return (*(s32 (***)(void *)) arg0)[21](arg0);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" Class_0005E548 *func_00048A6C(s32 *a0, s32 mode) {
+    Class_0005E548 *ret = 0;
+    if (mode == 2) {
+        Class_0005CFA0 obj(a0[4] ? a0[4] : (s32) &a0[5]);
+        const char *s = ((const char *(*)(void *)) func_0001B850)(&obj);
+        if (s != 0) {
+            s32 i;
+            for (i = 0; i < 0x400; i++) {
+                if (s[0] == 0) break;
+            }
+            ret = new Class_0005E548((s32) s, i, 0x90);
+        }
+    }
+    return ret;
+}
+
+extern "C" void func_0001B184(void *, void *);
+extern "C" void *func_00031E7C(void *, u64);
+struct Item48B1C {
+    u8 pad0[0x10];
+    const char *path10;
+    char path14[1];
+};
+struct Iter48B1C {
+    Item48B1C **p;
+    s32 pad[2];
+    Iter48B1C(Item48B1C **q) : p(q) {}
+    Iter48B1C(const Iter48B1C &o) : p(o.p) {}
+    bool operator!=(const Iter48B1C &o) const { return p != o.p; }
+    Iter48B1C operator++(int) { Iter48B1C t(*this); p++; return t; }
+    Item48B1C *operator*() const { return *p; }
+};
+struct Vec48B1C {
+    Item48B1C **data;
+    s32 count;
+    Iter48B1C begin() { return Iter48B1C(data); }
+    Iter48B1C end() { return Iter48B1C(data + count); }
+};
+struct Guard48B1C {
+    u8 buf[0x10];
+    Guard48B1C(void *p) { func_0001B184(this, p); }
+    ~Guard48B1C() { func_0001AE14((s32)this); }
+};
+struct Obj48B1C {
+    u8 pad0[0x6C];
+    Vec48B1C vec;
+};
+
+extern "C" void *func_00048B1C(Obj48B1C *a0, s32 a1) {
+    void *res = 0;
+    switch (a1) {
+        case 1: {
+            Guard48B1C g(&a0->vec);
+            u64 total = 0;
+            for (Iter48B1C it = a0->vec.begin(); it != a0->vec.end(); it++) {
+                Item48B1C *item = *it;
+                const char *p = item->path10 != 0 ? item->path10 : item->path14;
+                SceIoStat st;
+                if (sceIoGetstat(p, &st) == 0) {
+                    total += st.size;
+                }
+            }
+            res = operator new(0x18);
+            func_00031E7C(res, total);
+        } break;
+    }
+    return res;
+}
+
+Class_0005FDD0::Class_0005FDD0() {
+}
+
+Class_0005FDD0::~Class_0005FDD0() {
+}
+
+Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(0xFF) {
+}
+
+Class_0005FDF0::Class_0005FDF0(s32 arg1) : unk4(arg1), unk8(0xFF) {
+}
+
+Class_0005FDF0::~Class_0005FDF0() {
+}
+
+s32 func_00048D58(s32 arg0) {
+    return arg0 + 8;
+}
+
+#if FW_VERSION == 100
+struct Obj48D60 { s32 f0; void *f4; s32 f8; 
+    s32 Method_48D60(s32 *err);
+    s32 Method_48E5C(s32 *err);
+};
+extern "C" void *func_0004D020(void *, s32, s32, s32, s32 *);
+extern "C" char D_0005FDE0[];
+
+s32 Obj48D60::Method_48D60(s32 *err) {
+    if (this->f8 != 0xFF) {
+        *err = 0x1008;
+        return 0;
+    }
+    if (this->f4 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80 < 0) {
+        *err = 0x1006;
+        return 0;
+    }
+    void *p = func_0004D020(this->f4, func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80, 3, 0, err);
+    if (p == 0) {
+        if (*err == 0x1007) {
+            *err = 0x1006;
+        }
+        return 0;
+    }
+    if (sce_paf_private_memcmp(p, D_0005FDE0, 3) != 0) {
+        *err = 0x1008;
+        this->f8 = 0;
+        return 0;
+    }
+    this->f8 = 1;
+    *err = 0x1000;
+    return 1;
+}
+
+s32 Obj48D60::Method_48E5C(s32 *err) {
+    if (this->f4 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (this->f8 != 0xFF) {
+        *err = 0x1000;
+        return 0;
+    }
+    if (func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80 < 0) {
+        *err = 0x1006;
+        return 0;
+    }
+    void *p = func_0004D020(this->f4, func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80, 3, 0, err);
+    if (p == 0) {
+        if (*err == 0x1007) {
+            *err = 0x1000;
+            this->f8 = 0;
+            return 1;
+        }
+        return 0;
+    }
+    if (sce_paf_private_memcmp(p, D_0005FDE0, 3) != 0) {
+        this->f8 = 0;
+    } else {
+        this->f8 = 1;
+    }
+    *err = 0x1000;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048D60);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048E5C);
+#endif
+
+Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
+}
+
+Class_0005FE00::Class_0005FE00(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+}
+
+Class_0005FE00::~Class_0005FE00() {
+}
+
 #endif

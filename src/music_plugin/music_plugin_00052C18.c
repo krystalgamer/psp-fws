@@ -1,6 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
-/* linkonce: after music_plugin_052EF8 */
+/* linkonce: after music_plugin_00052EF0 */
 #include "common.h"
 #include "music_plugin_decls.h"
 
