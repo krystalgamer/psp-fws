@@ -278,7 +278,7 @@ typedef struct {
     u8 deviceId; /* 0xD */
     u8 padE[2];
 } SceNandInfo;
-/* known chip table entry (D_00016C14, 17 entries) */
+/* known chip table entry (D_00014E40, 17 entries) */
 typedef struct {
     u8 makerId; /* 0x0 */
     u8 deviceId; /* 0x1 */
@@ -558,6 +558,7 @@ extern SceNandSpareExtra D_000168CC;
 extern u8 D_000168D8[0x200];
 extern SceNandSpareExtra D_00016AD8;
 extern u8 D_00016AE4[];
+extern const SceNandChipEntry D_00014E40[17];
 extern u8 D_00016CE4[];
 extern SceNandInfo D_00016CF4;
 extern u32 D_00016CF8;
