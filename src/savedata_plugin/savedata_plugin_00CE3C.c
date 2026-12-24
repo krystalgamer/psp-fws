@@ -659,21 +659,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D1FC);
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D214);
 #else
-void func_0000D214(s32 arg0) {
+void func_0000D214(SuEntryTable *arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = (s32)((SuEntryTable *)arg0)->entries;
+    temp_v0 = (s32)arg0->entries;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        ((SuEntryTable *)arg0)->entries = 0;
+        arg0->entries = 0;
     }
-    var_v0 = (s32)((SuEntryTable *)arg0)->unk14;
+    var_v0 = (s32)arg0->unk14;
     if (var_v0 != 0) {
         ::operator delete[]((void *)var_v0);
-        ((SuEntryTable *)arg0)->unk14 = 0;
+        arg0->unk14 = 0;
     }
-    ((SuEntryTable *)arg0)->loaded = 0;
+    arg0->loaded = 0;
 }
 #endif
 
@@ -711,12 +711,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009FB4);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00009FB4(void *arg0, s32 arg1) {
+s32 func_00009FB4(SuEntryTable *arg0, s32 arg1) {
     s32 temp_a0;
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
+    if ((arg1 >= 0) && (arg0->count >= arg1)) {
         temp_a0 = ((SpEntry0C_150 *)arg0)->unk0C;
         if (temp_a0 != 0) {
             var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
@@ -2533,15 +2533,15 @@ void func_0000F290(struct Unk_func_0000F290_0 *arg0, s32 arg1) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     if (arg0->unk8 & 0x19) {
-        ((SuStateObj *)arg0)->unk10 = arg1;
-        ((SuStateObj *)arg0)->unk14 = -1;
+        arg0->unk10 = arg1;
+        arg0->unk14 = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
             func_0000F280(arg0);
         }
     } else {
-        ((SuStateObj *)arg0)->unk14 = arg1;
+        arg0->unk14 = arg1;
         func_0000F3D4((SuStateObj *)((s32) arg0));
     }
 }
@@ -2681,8 +2681,8 @@ Class_00022560::~Class_00022560() {
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
-    ((SuStateObj *)arg0)->unk18 = 0;
-    ((SuStateObj *)arg0)->unk1C = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
 }
 #endif
 
@@ -2873,21 +2873,21 @@ void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000D850(arg0);
-    ((SpDlg103 *)arg0)->unk08 = arg3;
-    ((SpDlg103 *)arg0)->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    arg0->unk08 = arg3;
+    arg0->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000D850(s32 arg0) {
+s32 func_0000D850(SpDlg103 *arg0) {
     s32 var_v0;
 
-    var_v0 = ((SpDlg103 *)arg0)->unk0C;
+    var_v0 = arg0->unk0C;
     if (var_v0 != 0) {
         var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
-        ((SpDlg103 *)arg0)->unk0C = 0;
+        arg0->unk0C = 0;
     }
     return var_v0;
 }
