@@ -22,7 +22,7 @@ struct Vec_1B708 {
 };
 
 extern "C" void func_00021250(struct V_1250 *, struct R_1250 **);
-extern "C" void func_000214B0(void *);
+extern "C" void func_000214B0(struct PSJSVec *);
 
 extern "C" s32 func_0001B708(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *sp_base, s32 catch_pc, void *err) {
     char *impl = *(char **) &ctx;
@@ -41,7 +41,7 @@ extern "C" s32 func_0001B708(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *s
         Vec_1B708 *cs = (Vec_1B708 *) (*(char **) &ctx + 0x54);
         *pc = cs->back();
         (*depth)--;
-        func_000214B0(cs);
+        func_000214B0((struct PSJSVec *)cs);
         return 1;
     }
     return 0;

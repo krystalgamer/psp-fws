@@ -155,8 +155,8 @@ void func_00020F30(void) {
     func_00021580();
 }
 
-void func_00020F4C_v100(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_00020F4C_v100(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_0002159C((s32) arg0, arg1);
@@ -176,8 +176,8 @@ extern "C" void func_00020F80(V_00020F80 *v, R_00020F80 **xp) {
     v->n = v->n + 1;
 }
 
-void func_0002100C_v100(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_0002100C_v100(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_000216B4((s32) arg0, arg1);
@@ -197,8 +197,8 @@ extern "C" void func_00021040(V_1040 *v, R_1040 **xp) {
     v->n = v->n + 1;
 }
 
-void func_000210CC(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_000210CC(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_000217CC((s32) arg0, arg1);
@@ -233,8 +233,8 @@ extern "C" void func_00021100(Vec_21100 *v, const PSJSVal_21100 *x) {
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021100);
 #endif
 
-void func_00021194(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_00021194(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_000218DC((s32) arg0, arg1);
@@ -337,17 +337,17 @@ void Vec_21358::Resize(s32 new_size) {
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021358);
 #endif
 
-void func_000214B0(void *arg0) {
+void func_000214B0(struct PSJSVec *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSVec *) arg0)->cap;
-    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
-    ((struct PSJSVec *) arg0)->count = temp_v0;
+    temp_v1 = arg0->cap;
+    temp_v0 = arg0->count - 1;
+    arg0->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_000219F4(arg0, temp_v1 - 0xA);
+        func_000219F4((VArr219F4 *)arg0, temp_v1 - 0xA);
     }
 }
 
@@ -598,11 +598,11 @@ s32 func_00021D20(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE71C;
 }
 
-extern "C" s32 func_00021D34(s32 a0, s32 a1);
+extern "C" s32 func_00021D34(PSJSObject *a0, s32 a1);
 
-extern "C" s32 func_00021D34(s32 a0, s32 a1) {
+extern "C" s32 func_00021D34(PSJSObject *a0, s32 a1) {
     s32 r = 1;
-    if (a1 != (s32) &D_000FE71C) r = ((PSJSObject *) a0)->PSJSObject::IsSubClass((unsigned short const *) a1);
+    if (a1 != (s32) &D_000FE71C) r = a0->PSJSObject::IsSubClass((unsigned short const *) a1);
     return r;
 }
 
@@ -767,11 +767,11 @@ s32 func_00022380(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE768;
 }
 
-extern "C" s32 func_00022394(s32 a0, s32 a1);
+extern "C" s32 func_00022394(PSJSObject *a0, s32 a1);
 
-extern "C" s32 func_00022394(s32 a0, s32 a1) {
+extern "C" s32 func_00022394(PSJSObject *a0, s32 a1) {
     s32 r = 1;
-    if (a1 != (s32) &D_000FE768) r = ((PSJSObject *) a0)->PSJSObject::IsSubClass((unsigned short const *) a1);
+    if (a1 != (s32) &D_000FE768) r = a0->PSJSObject::IsSubClass((unsigned short const *) a1);
     return r;
 }
 
@@ -3993,27 +3993,27 @@ extern "C" s32 func_0002B5FC(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B5FC);
 #endif
 
-extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, void *out) {
+extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, PSJSValue *out) {
     int *impl = v[0];
-    void *o = (impl && impl[1] == 9) ? (void *) impl[2] : 0;
+    PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;
     if (!o) {
-        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
+        out->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
         return 1;
     }
-    PSJSValue r = ((PSJSObject *)o)->PSJSObject::ToPrimitive((ToPrimitiveHint)1);
-    ((PSJSValue *)(out))->operator=(*(PSJSValue *)(&r));
+    PSJSValue r = o->PSJSObject::ToPrimitive((ToPrimitiveHint)1);
+    out->operator=(*(PSJSValue *)(&r));
     return 1;
 }
 
-extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, void *out) {
+extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, PSJSValue *out) {
     int *impl = v[0];
-    void *o = (impl && impl[1] == 9) ? (void *) impl[2] : 0;
+    PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;
     if (!o) {
-        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
+        out->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
         return 1;
     }
-    PSJSValue r = ((PSJSObject *)o)->PSJSObject::ToPrimitive((ToPrimitiveHint)0);
-    ((PSJSValue *)(out))->operator=(*(PSJSValue *)(&r));
+    PSJSValue r = o->PSJSObject::ToPrimitive((ToPrimitiveHint)0);
+    out->operator=(*(PSJSValue *)(&r));
     return 1;
 }
 
@@ -4210,9 +4210,9 @@ extern "C" int func_0002BD94(int *p, psjsname const &k) {
     if (__builtin_expect(x != 0, 1)) func_0002BEAC_v100((RbTree_2BEAC *)p, (RbNode_2BEAC *)x);
 }
 
-void func_0000E7B0(void *arg0) {
-    ((struct PafRbTree *) arg0)->root = 0;
-    ((struct PafRbTree *) arg0)->count = 0;
+void func_0000E7B0(struct PafRbTree *arg0) {
+    arg0->root = 0;
+    arg0->count = 0;
 }
 
 static inline bool lt2BDD8(const s32 &a, const s32 &b) {
@@ -4220,15 +4220,15 @@ static inline bool lt2BDD8(const s32 &a, const s32 &b) {
 }
 
 extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
-    void *n = *arg0;
+    PafRbNode *n = (PafRbNode *) *arg0;
     s32 pad[2];
 
     if (n != 0) {
         do {
-            if (lt2BDD8(*arg1, (s32) ((PafRbNode *) n)->key)) {
-                n = (void *) ((PafRbNode *) n)->left;
-            } else if (lt2BDD8((s32) ((PafRbNode *) n)->key, *arg1)) {
-                n = (void *) ((PafRbNode *) n)->right;
+            if (lt2BDD8(*arg1, (s32) n->key)) {
+                n = n->left;
+            } else if (lt2BDD8((s32) n->key, *arg1)) {
+                n = n->right;
             } else {
                 return n;
             }
