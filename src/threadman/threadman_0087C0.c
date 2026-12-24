@@ -113,27 +113,26 @@ SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, vo
     s32 ret;
     s32 uidAttr;
 
-    if (k1IsUserMode() && IS_USER_ADDR(name) == 0) {
-        goto err_addr;
-    }
-    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
-err_addr:
+    if (!k1PtrOk(name) || !k1StaBufOk(opt, 4)) {
         setK1(oldK1);
         return 0x800200D3;
     }
     if (sceKernelIsIntrContext()) {
-        goto err_intr;
+        setK1(oldK1);
+        return 0x80020064;
     }
     if (attr & ~0x41FFU) {
-        goto err_attr;
+        setK1(oldK1);
+        return 0x80020191;
     }
     if (size == 0) {
-        goto err_size;
+        setK1(oldK1);
+        return 0x800201B7;
     }
     intr = sceKernelCpuSuspendIntr();
     pinfo.size = sizeof(pinfo);
     ret = sceKernelQueryMemoryPartitionInfo(part, &pinfo);
-    if (__builtin_expect(ret != 0, 0)) {
+    if (ret != 0) {
         sceKernelCpuResumeIntr(intr);
         setK1(oldK1);
         return ret;
@@ -143,7 +142,7 @@ err_addr:
         setK1(oldK1);
         return 0x800200D1;
     }
-    if (__builtin_expect(k1IsUserMode(), 0)) {
+    if (k1IsUserMode()) {
         uidAttr = 0xFF;
     } else {
         uidAttr = attr & 0xFF;
@@ -175,15 +174,6 @@ err_addr:
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return vplId;
-err_size:
-    setK1(oldK1);
-    return 0x800201B7;
-err_attr:
-    setK1(oldK1);
-    return 0x80020191;
-err_intr:
-    setK1(oldK1);
-    return 0x80020064;
 }
 #else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateVpl);
