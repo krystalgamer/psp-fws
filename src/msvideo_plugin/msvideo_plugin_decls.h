@@ -1113,10 +1113,21 @@ public:
 
 class Class_00048C70 : public Class_00064400, public Class_00064420 {
 public:
-    u8 pad3C[0xC];
+    s32 unk3C;
+    u8 pad40[8];
     Class_000644E8 m48;
-    u8 pad50[0x74 - 0x50];
+    u8 unk50;
+    u8 pad51[3];
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 *unk60;
+    s32 unk64;
+    s32 *unk68;
+    s32 unk6C;
+    s32 unk70;
     Cx_00064AD8 m74;
+    Class_00048C70();
     virtual ~Class_00048C70();
     virtual void vf5();
 };
@@ -4725,8 +4736,7 @@ public:
     u8 pad4[0x330 - sizeof(paf::PhWidget)];
     Arr_000208C0 unk330;
     virtual ~Class_00063FA0();
-    void Method_202D8(s32 a1, s32 a2);
-    void Method_2031C(s32 a1, s32 a2);
+    Class_00063FA0(paf::PhWidget *parent, paf::PhAppear *appear);
 };
 #endif
 

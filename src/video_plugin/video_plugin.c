@@ -676,21 +676,9 @@ void func_0000096C(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION < 150
-extern "C" void func_ctor_base(void *a0, s32 a1, s32 a2) __asm__("_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE");
-
-void Class_00040EB8::InitC2(s32 a1, s32 a2) {
+Class_00040EB8::Class_00040EB8(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear) {
     s32 tmp;
-    func_ctor_base(this, a1, a2);
-    *(s32 **)this = &D_00040EB8;
-    func_00004BAC((VecHeader *)&unk330, &tmp);
-    func_00004BAC((VecHeader *)&unk340, &tmp);
-    *((u8 *)this + 0x350) = 0;
-}
-
-void Class_00040EB8::InitC1(s32 a1, s32 a2) {
-    s32 tmp;
-    func_ctor_base(this, a1, a2);
-    *(s32 **)this = &D_00040EB8;
     func_00004BAC((VecHeader *)&unk330, &tmp);
     func_00004BAC((VecHeader *)&unk340, &tmp);
     *((u8 *)this + 0x350) = 0;
@@ -1090,7 +1078,7 @@ void Self119C::Method_119C() {
         this->plane24->SetTex(nullRc, 1);
     }
     void *obj2C = operator new(0x360);
-    ((Class_00040EB8 *)obj2C)->InitC1((s32)this->root14, 0);
+    new (obj2C) Class_00040EB8(this->root14, 0);
     this->obj2C = obj2C;
     paf::PhWidget *deg = this->root14->FindChild(kVideoPlaneDegrade_119C, 0);
     this->degrade28 = deg;

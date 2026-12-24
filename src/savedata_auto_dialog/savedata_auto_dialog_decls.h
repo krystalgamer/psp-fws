@@ -660,18 +660,6 @@ public:
 };
 #endif
 
-#if defined(__cplusplus) && FW_VERSION == 100
-/* paf::View::Argument as returned by GetArg (type, value, string form) */
-class SaArg {
-public:
-    s32 type;
-    s32 value;
-    Str_0000053C str;
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-SaArg SaViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
 #ifdef __cplusplus
 class VWStr {
 public:

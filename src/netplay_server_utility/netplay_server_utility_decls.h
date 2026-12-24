@@ -285,18 +285,6 @@ public:
 #endif
 #endif
 
-#if defined(__cplusplus) && FW_VERSION == 100
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
-class NsuArg {
-public:
-    s32 type;
-    s32 value;
-    Str_000005CC str;
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-NsuArg NsuViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
 #ifdef __cplusplus
 #if FW_VERSION == 100
 typedef Str_000005CC VArrElem;

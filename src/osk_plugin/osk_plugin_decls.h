@@ -429,21 +429,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
-   string member (same workaround as opening_plugin's OpArg) */
-class OskArg {
-public:
-    s32 type;
-    s32 value;
-    Str_000053AC str;
-    s32 strLen;
-    u8 unk10[0x10];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-OskArg OskViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
 struct Unk_D_0001D580 {
     u8 pad0[0x10];
     s32 unk10;
