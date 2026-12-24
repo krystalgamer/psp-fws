@@ -4326,7 +4326,46 @@ s32 sceKernelDeleteMbx(SceUID id) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", mbxAddMessage);
+s32 mbxAddMessage(SceMbx *mbx, SceWaitQ *wq, void *message) {
+    SceMbxMsgPacket *packet = message;
+    SceMbxMsgPacket *prev;
+    SceMbxMsgPacket *cur;
+
+    mbx->numMessages++;
+    if (mbx->lastMessage == NULL) {
+        mbx->lastMessage = packet;
+        mbx->lastMessage->next = packet;
+    } else if (!(wq->attr & 0x400)) {
+        if (!k1PtrOk(mbx->lastMessage->next)) {
+            return -1;
+        }
+        packet->next = mbx->lastMessage->next;
+        mbx->lastMessage->next = packet;
+        mbx->lastMessage = packet;
+    } else {
+        prev = mbx->lastMessage;
+        for (;;) {
+            cur = prev->next;
+            if (!k1PtrOk(prev->next)) {
+                return -1;
+            }
+            if (cur->msgPriority > packet->msgPriority) {
+                break;
+            }
+            prev = cur;
+            if (cur == mbx->lastMessage) {
+                mbx->lastMessage = packet;
+                break;
+            }
+        }
+        if (!k1PtrOk(prev->next)) {
+            return -1;
+        }
+        packet->next = prev->next;
+        prev->next = packet;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 270
