@@ -995,7 +995,11 @@ extern paf::PhWidget *D_00011690;
 #endif
 extern s32 D_00011694;
 extern s32 D_00011698;
-extern s32 D_0001169C_v100;
+#ifdef __cplusplus
+extern paf::PhXmItem *D_0001169C_v100;
+#else
+extern void *D_0001169C_v100;
+#endif
 extern s32 D_000116A4;
 #ifdef __cplusplus
 extern paf::Module *D_000116A8;
@@ -1097,12 +1101,12 @@ extern s32 D_00012AC8;
 extern s32 D_00012AF4;
 extern M2C_UNK D_00013F64;
 extern s32 D_00014340;
-extern void *D_00015840;
+extern GpIface *D_00015840;
 extern s32 D_00015AEC;
 extern s8 D_00015B0C;
 extern u8 D_00015B0D;
 extern M2C_UNK D_00019308;
-extern void *D_0001A180;
+extern GpIface *D_0001A180;
 extern M2C_UNK D_0001A314;
 extern s32 D_0001A42C;
 extern s32 D_0001A5C4;

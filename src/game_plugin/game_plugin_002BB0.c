@@ -24,9 +24,8 @@ void func_00002BB0(float time, float delay)
     D_00011674_v100->ShowFade(time, true, 0);
     D_00011674_v100->SetOtherItemAlpha(0.5f, time, delay);
     D_00011674_v100->SetLabelAlpha(1.0f, time, 0.0f);
-    VListItem *item = D_000115B0.Find(D_00011674_v100->GetFocus());
-    if (item != 0) {
-        GameListEntry *e = (GameListEntry *) item;
+    GameListEntry *e = (GameListEntry *) D_000115B0.Find(D_00011674_v100->GetFocus());
+    if (e != 0) {
         if (e->jobB.IsDone()) {
             sceVshCommonGui_1BCCB74A(D_00011678, time, 0.0f);
         }
@@ -1194,9 +1193,9 @@ extern "C" void func_00004FE8(paf::PhWidget *w) {
     vsh::OptionMenu::Hide();
     GameSetBackString8(vsh::GetString_Back((Locale)-1));
     vsh::ShowButtonNavigation_Back(true);
-    D_0001169C_v100 = (s32)WCAST_4FE8(paf::PhXmItem, D_0001157C.view->FindWidget(D_00010D60_str));
+    D_0001169C_v100 = WCAST_4FE8(paf::PhXmItem, D_0001157C.view->FindWidget(D_00010D60_str));
     D_000116A0 = WCAST_4FE8(paf::PhInfoList, D_0001157C.view->FindWidget(D_00010D74_str));
-    ((paf::PhWidget *)D_0001169C_v100)->vfunc6C(0x2F, 7);
+    D_0001169C_v100->vfunc6C(0x2F, 7);
     ((paf::PhXmList *)(D_00011674_v100))->BlinkEnd(200.0f);
     D_00011674_v100->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     {

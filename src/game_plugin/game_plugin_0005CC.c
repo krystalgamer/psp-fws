@@ -793,7 +793,7 @@ void func_00001730(s32 arg0) {
         D_00015B0C = 1;
         vsh::ShowButtonNavigation_Enter((bool) arg0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        ((GpIface *)D_0001A180)->op10(0xE, D_0001A180);
+        D_0001A180->op10(0xE, D_0001A180);
         func_000012D0(D_0001A42C);
     } else {
         func_000076A0();
@@ -808,7 +808,7 @@ void func_00001730(s32 arg0) {
         D_00015B0C = 1;
         vsh::ShowButtonNavigation_Enter((bool) arg0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        ((GpIface *)D_00015840)->op10(1, D_00015840);
+        D_00015840->op10(1, D_00015840);
         func_000012D0(D_00015AEC);
     } else {
         func_000076A0();
