@@ -3417,9 +3417,9 @@ extern "C" void func_00034280(u8 *o) {
             ((paf::PhWidget *)w)->HideFade(0.0f, true, 0);
         }
     }
-    s32 p74 = D_00045A74;
+    void *p74 = (void *)D_00045A74;
     if (p74 != 0) {
-        func_0000B240(p74);
+        func_0000B240((s32)p74);
     }
     paf::View *v2 = (paf::View *)paf::View::Find(D_00044D54);
     if (v2 != 0) {
@@ -3473,9 +3473,9 @@ extern "C" s32 func_00034424(void) {
         }
     }
     func_00011CA8();
-    s32 p = D_00045A74;
+    void *p = (void *)D_00045A74;
     if (p != 0) {
-        func_0000B160(p, -1);
+        func_0000B160((s32)p, -1);
     }
     return 1;
 }
