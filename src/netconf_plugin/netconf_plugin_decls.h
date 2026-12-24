@@ -1766,7 +1766,7 @@ M2C_UNK func_000013A8(M2C_UNK, M2C_UNK);
 void func_000014D4(s32 arg0, NcVec *arg1, s32 arg2);
 s32 func_0000151C(NcVec *arg0);
 #if FW_VERSION == 100
-s32 func_000015CC(const char *s, void *info);
+s32 func_000015CC(const char *s, u8 *info);
 #endif
 s32 func_00001768(s32);
 s32 func_00001850(s32 i);

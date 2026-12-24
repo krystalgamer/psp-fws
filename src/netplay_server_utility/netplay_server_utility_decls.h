@@ -579,8 +579,8 @@ s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 #if defined(__cplusplus) && FW_VERSION == 100
 /* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */
-NsuWStrLocal NsuSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
-NsuWStrLocal NsuSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+extern "C" NsuWStrLocal NsuSetEnterString(const wchar_t *s);
+extern "C" NsuWStrLocal NsuSetBackString(const wchar_t *s);
 #endif
 M2C_UNK func_00000000(...);
 void func_0000015C(void);

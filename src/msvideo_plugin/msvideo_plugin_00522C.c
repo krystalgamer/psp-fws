@@ -4459,7 +4459,7 @@ extern "C" void func_0000BFB4(void *arg0, Ev0BFB4 *ev) {
         break;
     case 5:
     case 6:
-        if (D_000663E8 != 0 && ((Mgr0BFB4 *) D_000663E8)->f34 != 0) {
+        if (D_000663E8 != 0 && D_000663E8->flag34 != 0) {
             func_0000C9E8((s32) D_000663E8, 2);
         }
         break;
@@ -4832,7 +4832,7 @@ void func_0000BB58(void) {
 
     if (D_000663E8 != NULL) {
         temp_a0 = D_000663E8->unk20;
-        if ((temp_a0 != 0) && (D_000663E8->pad44[0x17] != 0)) {
+        if ((temp_a0 != 0) && (D_000663E8->m5B != 0)) {
             func_00002DE0(temp_a0);
         }
     }
@@ -5857,19 +5857,19 @@ extern "C" void func_00002DE0(struct C2D *t);
 extern "C" void func_0000B9D4(void *a0, EvB9D4 *ev) {
     if (D_000663E8 == 0) return;
     if (ev->m4 != 0x401 || ev->mC != 0) return;
-    ((PageB9D4 *)D_000663E8)->m5B = true;
-    if (!((PageB9D4 *)D_000663E8)->unk10) return;
+    D_000663E8->m5B = true;
+    if (!D_000663E8->unk10) return;
     if (D_0007E540 != 0) {
         ((PageB9D4 *)D_0007E540)->Close();
     }
-    if (((PageB9D4 *)D_000663E8)->m59) {
+    if (D_000663E8->m59) {
         ((PageB9D4 *)D_000663E8)->Close();
     } else {
         func_0000E98C();
         func_00002188(2);
     }
-    if (((PageB9D4 *)D_000663E8)->m20 != 0) {
-        func_00002DE0(((PageB9D4 *)D_000663E8)->m20);
+    if (D_000663E8->unk20 != 0) {
+        func_00002DE0((struct C2D *)D_000663E8->unk20);
     }
 }
 #else

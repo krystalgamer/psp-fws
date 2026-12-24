@@ -353,7 +353,7 @@ void paf::PhXmBar::DeleteItem(int i, int j, float t) {
 #if FW_VERSION == 100
 extern "C" void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 t = *arg3;
-    func_000F339C(arg0, t >> 0x10, t & 0xFFFF);
+    func_000F339C((char *)arg0, t >> 0x10, t & 0xFFFF);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
@@ -362,8 +362,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 #if FW_VERSION == 100
 extern const u32 D_0019B504[1];
 
-extern "C" void func_000F339C(s32 p_, s32 i, s32 n) {
-    char *p = (char *)p_;
+extern "C" void func_000F339C(char *p, s32 i, s32 n) {
     register void **q __asm__("$2") = *(void ***)(p + 0x360) + i; /* stand-in */
     ((paf::PhXmList *)(*q))->DeleteItem(n, (*(const float*)D_0019B504));
 }
@@ -1807,12 +1806,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10SetKeyMaskEi);
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 s32 paf::PhXmList::SetKeyMask(int cxxp1) {
-    struct Unk_scePaf_C933B3C5_0 *arg0 = (struct Unk_scePaf_C933B3C5_0 *) this;
-    s32 arg1 = (s32) cxxp1;
     s32 temp_v0;
 
-    temp_v0 = arg0->unk35C;
-    arg0->unk35C = arg1;
+    temp_v0 = keyMask35C;
+    keyMask35C = cxxp1;
     return temp_v0;
 }
 #endif

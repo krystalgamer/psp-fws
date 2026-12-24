@@ -206,9 +206,8 @@ void func_00005C24(u32 mode)
 }
 
 static inline void netconf_hide_cam(paf::PhWidget *w) {
-    NetconfRootWidget *obj = (NetconfRootWidget *)w;
-    obj->unk1FE = 0;
-    obj->unk1FF = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
 }
 

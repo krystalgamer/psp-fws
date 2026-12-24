@@ -247,7 +247,7 @@ extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
             o->flag = 0;
             o->owner->cnt->n--;
             func_000BB0D0((FontSlot_BB0D0 *)o->owner);
-            func_000BB228(o);
+            func_000BB228((struct PafFontSlotBuf *)o);
         }
         r = 0;
     }
@@ -424,7 +424,8 @@ struct ObjBA8C0 {
 struct ParBA8C0 { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
 struct SizeBA7DC { u16 w; u16 h; };
 extern "C" s32 func_000BC530(ObjBA8C0 *, u32, s32);
-extern "C" s32 func_000BC96C(ObjBA8C0 *, u32, ParBA8C0 *);
+struct GlyphObj_BC96C;
+extern "C" s32 func_000BC96C(GlyphObj_BC96C *, u32, ParBA8C0 *);
 #if FW_VERSION == 100
 struct InfoBA67C { s32 w[15]; };
 
@@ -452,7 +453,7 @@ extern "C" s32 func_000BA72C(ObjBA8C0 *o, u16 id, InfoBA67C *out) {
     if (out == 0) {
         return 0x80460003;
     }
-    ret = func_000BC96C(o, id, (ParBA8C0 *) out);
+    ret = func_000BC96C((GlyphObj_BC96C *)o, id, (ParBA8C0 *) out);
     if (ret != 0) {
         return ret;
     }
@@ -491,7 +492,7 @@ extern "C" s32 func_000BA850(ObjBA8C0 *o, u16 id, SizeBA7DC *out) {
     if (out == 0) {
         return 0x80460003;
     }
-    ret = func_000BC96C(o, id, (ParBA8C0 *) out);
+    ret = func_000BC96C((GlyphObj_BC96C *)o, id, (ParBA8C0 *) out);
     if (ret != 0) {
         return ret;
     }
@@ -543,7 +544,7 @@ extern "C" s32 func_000BA9C4(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
     if (p == 0) {
         return 0x80460003;
     }
-    ret = func_000BC96C(o, id, p);
+    ret = func_000BC96C((GlyphObj_BC96C *)o, id, p);
     if (ret != 0) {
         return ret;
     }
@@ -637,7 +638,7 @@ extern "C" s32 func_000BAC4C(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32
         return ret;
     }
     if (y < p->wE) {
-        ret = func_000BC96C(o, id, p);
+        ret = func_000BC96C((GlyphObj_BC96C *)o, id, p);
         if (ret != 0) {
             return ret;
         }
@@ -774,7 +775,6 @@ struct FontSlotBAF70 {
     u32 f08;
     u32 f0C;
 };
-extern "C" u8 *func_000BB08C(void *);
 struct FontLib_BB3E0;
 extern "C" void *func_000BB3E0(FontLib_BB3E0 *, s32, const char *, void *, void *, s32, u32 *);
 
@@ -788,17 +788,17 @@ extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *
         *outErr = 0x80460009;
         return 0;
     }
-    FontSlotBAF70 *slot = (FontSlotBAF70 *)func_000BB08C(ctx);
+    FontSlotBAF70 *slot = (FontSlotBAF70 *)func_000BB08C((struct PafFontMgr *)ctx);
     slot->f08 = 0;
     slot->f0C = 0;
     void *d = func_000BB3E0((FontLib_BB3E0 *)ctx, a1, (const char *)a2, a3, a4, a5, outErr);
     slot->data = d;
     if (*outErr != 0) {
-        func_000BB228(slot);
+        func_000BB228((struct PafFontSlotBuf *)slot);
         return 0;
     }
     if (__builtin_expect(d == 0, 1)) {
-        func_000BB228(slot);
+        func_000BB228((struct PafFontSlotBuf *)slot);
         return 0;
     }
     slot->active = 1;
@@ -807,15 +807,15 @@ extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BAF70);
 #endif
-u8 *func_000BB08C(void *arg0) {
+u8 *func_000BB08C(struct PafFontMgr *arg0) {
     s32 temp_a3;
     s32 var_a2;
     u8 *var_v1;
 
-    temp_a3 = ((struct PafFontCacheObj *) arg0)->unk4;
+    temp_a3 = arg0->count;
     var_a2 = 0;
     if (temp_a3 > 0) {
-        var_v1 = ((struct PafFontCacheObj *) arg0)->buf2C;
+        var_v1 = arg0->slots;
 loop_2:
         var_a2 += 1;
         if (*var_v1 != 0) {
@@ -825,7 +825,7 @@ loop_2:
             }
             goto loop_2;
         }
-        ((struct PafFontCacheObj *) arg0)->unk34 = (u16) (((struct PafFontCacheObj *) arg0)->unk34 + 1);
+        arg0->openCount = (u16) (arg0->openCount + 1);
     } else {
 block_4:
         var_v1 = NULL;
@@ -906,40 +906,40 @@ extern "C" s32 func_000BB0D0(FontSlot_BB0D0 *slot) {
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BB0D0);
 #endif
-s32 func_000BB228(void *arg0) {
+s32 func_000BB228(struct PafFontSlotBuf *arg0) {
     s32 temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
+    struct PafFontStreamAlloc *temp_v1;
+    struct PafFontStreamAlloc *temp_v1_2;
 
-    temp_v0 = ((struct PafFontCacheObj *) arg0)->unk8;
+    temp_v0 = arg0->buf8;
     if (temp_v0 == 0) {
 
     } else {
-        temp_v1 = (void *) ((struct PafFontAllocHolder *) ((struct PafFontCacheObj *) arg0)->unk4)->ops;
-        ((struct PafFontAllocOps *) temp_v1)->freeFn(((struct PafFontAllocOps *) temp_v1)->ctx, temp_v0);
+        temp_v1 = arg0->owner->alloc;
+        temp_v1->free_fn(temp_v1->ctx, temp_v0);
     }
-    ((struct PafFontCacheObj *) arg0)->unk8 = 0;
-    if (((struct PafFontCacheObj *) arg0)->unkC == 0) {
-        ((struct PafFontCacheObj *) arg0)->unkC = 0;
+    arg0->buf8 = 0;
+    if (arg0->bufC == 0) {
+        arg0->bufC = 0;
     } else {
-        temp_v1_2 = (void *) ((struct PafFontAllocHolder *) ((struct PafFontCacheObj *) arg0)->unk4)->ops;
-        ((struct PafFontAllocOps *) temp_v1_2)->freeFn(((struct PafFontAllocOps *) temp_v1_2)->ctx, ((struct PafFontCacheObj *) arg0)->unkC);
-        ((struct PafFontCacheObj *) arg0)->unkC = 0;
+        temp_v1_2 = arg0->owner->alloc;
+        temp_v1_2->free_fn(temp_v1_2->ctx, arg0->bufC);
+        arg0->bufC = 0;
     }
     return 0;
 }
-s32 func_000BB2A4(void *arg0) {
+s32 func_000BB2A4(struct PafFontMgr *arg0) {
     s32 var_s1;
     s32 var_s2;
 
     var_s2 = 0;
-    if (((struct PafFontCacheObj *) arg0)->unk4 > 0) {
+    if (arg0->count > 0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C((struct Obj_BA36C *) ((s32) ((struct PafFontCacheObj *) arg0)->buf2C + var_s1));
+            func_000BA36C((struct Obj_BA36C *) ((s32) arg0->slots + var_s1));
             var_s1 += 0x4C;
-        } while (var_s2 < ((struct PafFontCacheObj *) arg0)->unk4);
+        } while (var_s2 < arg0->count);
     }
     return 0;
 }
@@ -1536,7 +1536,8 @@ struct GlyphCtx_BC3B8 {
     s32 f18;
     s32 f1C;
 };
-extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
+struct Obj_BD800;
+extern "C" s32 func_000BD800(Obj_BD800 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *, void *, s32, s32, s32);
 extern "C" s32 func_000BDE34(u8 *, void *, s32, s32, s32, s32);
 
@@ -1547,7 +1548,7 @@ extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
     s32 f1C;
     s32 f20;
     s32 bufSz;
-    s32 err = func_000BD800(ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
+    s32 err = func_000BD800((Obj_BD800 *)ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
     if (err != 0) {
         return err;
     }
@@ -1860,8 +1861,7 @@ struct Key_BC96C {
     s32 f0C;
 };
 
-extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
-    GlyphObj_BC96C *o = (GlyphObj_BC96C *)o_raw;
+extern "C" s32 func_000BC96C(GlyphObj_BC96C *o, u32 code_arg, ParBA8C0 *unused) {
     u16 code = (u16)code_arg;
     void *cache = 0;
     s32 hit = 0;
@@ -1951,7 +1951,7 @@ extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
     if (o->font->lib48->cache08 != 0) {
         o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
     }
-    func_000BC530(o_raw, shadow, 1);
+    func_000BC530((ObjBA8C0 *)o, shadow, 1);
     o->glyph20 = saved;
     o->b48 = sb[0];
     o->b49 = sb[1];
@@ -2250,8 +2250,7 @@ struct Obj_BD800 {
     ShadowGlyph_BD800 glyph;
 };
 
-extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
-    Obj_BD800 *o = (Obj_BD800 *)o_v;
+extern "C" s32 func_000BD800(Obj_BD800 *o, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
     u8 buf[6];
     s32 readErr;
     ShadowGlyph_BD800 *g = &o->glyph;

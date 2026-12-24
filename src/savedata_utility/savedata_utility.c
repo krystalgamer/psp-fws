@@ -418,7 +418,7 @@ extern const char D_0001F254[0x14] = "dialog";
 
 s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
-    if (((C10654 *)this)->Init(arg1, arg2) == 0) {
+    if (Init(arg1, arg2) == 0) {
         return 0;
     }
     ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
@@ -589,7 +589,7 @@ void func_00000B14(SuPageCtx *arg0) {
 s32 func_000008EC(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
-        s32 err = func_00013D7C((const char *) ((u8 *)o + 0x64));
+        s32 err = func_00013D7C((const u8 *) ((u8 *)o + 0x64));
         if (err < 0) return err;
     }
     if (o->mode == 2 || o->mode == 0) {

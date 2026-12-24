@@ -272,7 +272,7 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
 
-            char dirBuf[0x402];
+            u8 dirBuf[0x402];
             sce_paf_private_memset(dirBuf, 0, 0x402);
             {
                 Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
@@ -280,8 +280,8 @@ s32 Obj39DD0::Method_39DD0() {
                     if (t4b->size >= 0x10) {
                         char *str = (char *)(t4b->data + 0xC);
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                            sce_paf_private_strncpy(dirBuf, str, 0x400);
-                            u8 *p = (u8 *)dirBuf;
+                            sce_paf_private_strncpy((char *)dirBuf, str, 0x400);
+                            u8 *p = dirBuf;
                             while (*p != 0) {
                                 u8 c = *p;
                                 if (c == '\\') {
@@ -300,7 +300,7 @@ s32 Obj39DD0::Method_39DD0() {
                             if (root != 0) {
                                 const char *bp = root->getPath();
                                 Path39DD0 path(bp);
-                                const char *full = path.append(dirBuf);
+                                const char *full = path.append((const char *)dirBuf);
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(full);
                                 new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
@@ -312,7 +312,7 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
 
-            char coverBuf[0x402];
+            u8 coverBuf[0x402];
             sce_paf_private_memset(coverBuf, 0, 0x402);
             {
                 Tag39DD0 *t41 = (Tag39DD0 *)parser.Start(0x41);
@@ -320,9 +320,9 @@ s32 Obj39DD0::Method_39DD0() {
                     if ((t41->enc >> 8) != 0 && t41->size >= 0x10) {
                         char *str = (char *)(t41->data + 0xC);
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                            sce_paf_private_strncpy(coverBuf, str, 0x400);
+                            sce_paf_private_strncpy((char *)coverBuf, str, 0x400);
                             s32 hasSlash = 0;
-                            u8 *p = (u8 *)coverBuf;
+                            u8 *p = coverBuf;
                             while (*p != 0) {
                                 u8 c = *p;
                                 if (c == '\\') {
@@ -339,9 +339,9 @@ s32 Obj39DD0::Method_39DD0() {
                                 const char *bp = root->getPath();
                                 Path39DD0 path(bp);
                                 if (hasSlash == 0) {
-                                    path.append(dirBuf);
+                                    path.append((const char *)dirBuf);
                                 }
-                                const char *full = path.append(coverBuf);
+                                const char *full = path.append((const char *)coverBuf);
                                 void *obj = operator new(0x24);
                                 s32 len = sce_paf_private_strlen(full);
                                 new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);

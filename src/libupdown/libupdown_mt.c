@@ -11,10 +11,8 @@ const char D_00003798[24] = "Lib-PSP libmt19937  ....";
 #endif
 
 #if FW_VERSION < 201
-s32 func_00002660(s32 _p0, s32 _p1)
+s32 func_00002660(UpdMt *mt, u32 seed)
 {
-	UpdMt * mt = (UpdMt *)_p0;
-	u32 seed = (u32)_p1;
     s32 i;
     u32 *p;
 

@@ -1850,7 +1850,7 @@ void func_0000187C(s32 arg0) {
 s32 func_0000189C(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
-        s32 err = func_00014A00((const char *) ((u8 *)o + 0x64));
+        s32 err = func_00014A00((const u8 *) ((u8 *)o + 0x64));
         if (err < 0) return err;
     }
     if (o->mode == 2 || o->mode == 0) {
@@ -5519,7 +5519,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E67C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E6B4);
 
 Class_00020010::~Class_00020010() {
-    func_0000E834((SdSaveEntry *) this);
+    Close();
 }
 #endif
 

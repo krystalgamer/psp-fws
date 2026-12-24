@@ -7,3 +7,4 @@ func_00004E40 = _ZN9VStrArray5ClearEv;
 func_00005130 = _ZN9VStrArray7ReserveEi;
 func_00006170 = _ZN9VStrArray7DestroyEv;
 func_000061EC = _ZNK4VStr4FindEPKcjj;
+UpdSetBackStringL = _ZN3vsh30SetButtonNavigationString_BackEPKw;

@@ -417,6 +417,30 @@ public:
     s32 mode30;
 };
 
+struct SuPageListNode {
+    struct SuPageListNode *prev;
+    struct SuPageListNode *next;
+    void *value;
+};
+
+struct SuPageList {
+    struct SuPageListNode *head;
+    s32 count;
+    struct iterator {
+        struct SuPageListNode *node;
+        iterator(struct SuPageListNode *n) : node(n) {}
+        iterator(const iterator &o) : node(o.node) {}
+        bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator operator++(int) {
+            iterator t = *this;
+            node = node->next;
+            return t;
+        }
+    };
+    iterator begin() { return iterator(head->next); }
+    iterator end() { return iterator(head); }
+};
+
 /* the page with the save list and its two icon loaders (real class name unknown) */
 struct SuListPage {
     virtual void v0();
@@ -425,12 +449,17 @@ struct SuListPage {
     virtual void vC();
     virtual void v10(paf::PhWidget *w);
     s32 unk04;
-    u8 pad08[0x30];
+    u8 pad08[4];
+    SuPageList list;
+    u8 pad14[0x24];
     SuPageCtx *ctx;
-    u8 pad3C[0x1C];
+    u8 pad3C[0x14];
+    void *unk50;
+    u8 pad54[4];
     SuStateObj *unk58;
     SuStateObj *unk5C;
     void AddTimerWidget(paf::PhWidget *w, s32 a3);
+    s32 InitNewEntry();
 };
 
 /* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
@@ -465,8 +494,8 @@ struct SuPageCtx {
     void *unk5C;
 
     s32 RefreshPreview(u8 flag);
-    s32 InitNewEntry();
     void UpdateSelection();
+    s32 Init(s32 arg1, s32 arg2);
     s32 StartJob(s32 arg1, s32 arg2);
     s32 UpdateList();
     s32 SetupList();

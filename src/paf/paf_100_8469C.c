@@ -319,28 +319,27 @@ struct W_DE558 {
     u8 f370[0x10];
 };
 Class_0019A170::Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear) : paf::PhWidget(parent, appear) {
-    W_DE558 *self = (W_DE558 *) this;
-    self->f330 = 0;
-    self->f331 = 0;
-    self->f332 = 0;
-    self->f334 = 20.0f;
-    self->f338 = 0;
-    self->f33C = 0;
-    self->f340 = 0;
-    self->f344 = 0;
-    self->f348 = 0;
-    self->f34C = 0;
-    self->f350 = 0;
-    self->f354 = 0;
+    this->f330 = 0;
+    this->f331 = 0;
+    this->f332 = 0;
+    this->f334 = 20.0f;
+    this->f338 = 0;
+    this->f33C = 0;
+    this->f340 = 0;
+    this->f344 = 0;
+    this->f348 = 0;
+    this->f34C = 0;
+    this->f350 = 0;
+    this->f354 = 0;
     void *w = operator new(0x330);
-    new (w) paf::PhWidget((paf::PhWidget *)(paf::PhWidget *) self, (paf::PhAppear *)0);
-    self->f358 = w;
-    self->f35C = 0;
+    new (w) paf::PhWidget(this, (paf::PhAppear *)0);
+    this->f358 = w;
+    this->f35C = 0;
     Alloc_DE558_1 a1;
-    ((void (*)(void *, void *)) func_000E1510)(self->f360, &a1);
+    ((void (*)(void *, void *)) func_000E1510)(this->f360, &a1);
     Alloc_DE558_2 a2;
-    ((void (*)(void *, void *)) func_00087550)(self->f370, &a2);
-    self->f14 |= 0x590;
+    ((void (*)(void *, void *)) func_00087550)(this->f370, &a2);
+    this->flags |= 0x590;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE558);

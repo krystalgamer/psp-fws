@@ -2063,7 +2063,10 @@ struct Names_14560 {
     u32 f138;
     u32 f13C;
     u32 f140;
-    u8 pad144[0x3C];
+    s32 sym144;
+    u8 pad148[0x20];
+    s32 sym168;
+    u8 pad16C[0x14];
     u32 f180;
 };
 
@@ -2197,7 +2200,7 @@ M2C_UNK *func_00014A4C(void) {
 #if FW_VERSION == 100
 struct Obj_14A58 : PSJSObject {
     s32 f1C;
-    void *ctx;
+    char *ctx;
     s32 f24;
     PSJSValue f28;
     PSJSValue f2C;
@@ -2207,13 +2210,12 @@ struct Obj_14A58 : PSJSObject {
 extern "C" s32 func_00014104(void *, const psjsname &, PSJSValue *);
 
 s32 Obj_14A58::GetAttr1(const psjsname &name, PSJSValue *out) {
-    char *c = (char *) ctx;
     void *nm = *(void **) &name;
-    if (__builtin_expect(nm == *(void **) (c + 0x144), 1)) {
+    if (__builtin_expect(nm == *(void **) (ctx + 0x144), 1)) {
         if (out != NULL) {
             *out = f28;
         }
-    } else if (__builtin_expect(nm == *(void **) (c + 0x168), 1)) {
+    } else if (__builtin_expect(nm == *(void **) (ctx + 0x168), 1)) {
         if (out != NULL) {
             *out = f2C;
         }
@@ -2246,9 +2248,8 @@ struct Obj_14ABC : public Obj_14560 {
 extern "C" void func_00014D28(int *, int *, char *);
 extern "C" void func_00014D74(int *, int *, char *);
 void Obj_14ABC::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    CtxTbl_14ABC *t = (CtxTbl_14ABC *)f20;
     s32 k = *(const s32 *)&name;
-    if (k == t->sym144) {
+    if (k == f20->sym144) {
         cb28.Assign(*context, val.impl);
         Lock_14ABC lk;
         paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54((s32)f1C);
@@ -2259,7 +2260,7 @@ void Obj_14ABC::SetAttr1(const psjsname &name, const PSJSValue &val) {
                 w->SetCallBack(0x80001, 0, 0);
             }
         }
-    } else if (__builtin_expect(k == t->sym168, 1)) {
+    } else if (__builtin_expect(k == f20->sym168, 1)) {
         cb2C.Assign(*context, val.impl);
         Lock_14ABC lk;
         paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54((s32)f1C);

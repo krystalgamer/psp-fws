@@ -2579,6 +2579,7 @@ struct Self33488 {
     u8 pad0[0x5C];
     Arr33488 arr5C;
     s32 Method_33488();
+    s32 SortItems();
 };
 
 s32 Self33488::Method_33488() {
@@ -2612,7 +2613,7 @@ s32 Self33488::Method_33488() {
             func_0001AEFC(&this->arr5C, it.p);
         }
     }
-    func_0001AC18((struct Self1AA9C *)this);
+    SortItems();
     func_0001ADC4((s32)&tmp);
     return 0;
 }
@@ -2740,14 +2741,9 @@ struct Arr33AA8 {
 };
 struct Alloc33AA8 { ~Alloc33AA8() {} };
 struct Tracks33AA8 {
-    u32 *data;
-    u32 count;
-    u32 cap;
-    Tracks33AA8(const Alloc33AA8 &a = Alloc33AA8()) {
-        ((void (*)(void *, const Alloc33AA8 &)) func_00013548)(this, a);
-    }
-    ~Tracks33AA8() {
-        ((Arr_00013558 *) this)->~Arr_00013558();
+    Arr_00013558 a;
+    Tracks33AA8(const Alloc33AA8 &al = Alloc33AA8()) {
+        ((void (*)(void *, const Alloc33AA8 &)) func_00013548)(&a, al);
     }
 };
 
@@ -2798,7 +2794,7 @@ extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
                             ret = func_00035EF0(&pl, (Arr_00035FC8 *) &tracks);
                             if (ret >= 0) {
                                 ok++;
-                                total += tracks.count;
+                                total += tracks.a.count;
                             }
                         }
                         pl.Close();
@@ -3543,7 +3539,7 @@ s32 Class_0005E718::Alloc(s32 size) {
     s32 r;
     Free();
     p = sce_paf_private_memalign(0x40, size);
-    unkC = (s32)p;
+    unkC = (u8 *)p;
     r = 0x8007000E;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_memset(p, 0, size);
@@ -3554,7 +3550,7 @@ s32 Class_0005E718::Alloc(s32 size) {
 }
 
 s32 Class_0005E718::Free() {
-    s32 p = unkC;
+    u8 *p = unkC;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_free((void *)p);
         unkC = 0;

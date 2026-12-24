@@ -561,13 +561,11 @@ Class_00010BE8::~Class_00010BE8()
 
 /* Class_00011AE8's destructor is inline (inlined into the two above); its out-of-line copies (the decls'
    #pragma interface suppresses gcc's) */
-void Class_00011AE8_D1(Class_00011AE8 *p) __asm__("_ZN14Class_00011AE8D1Ev");
 void Class_00011AE8_D1(Class_00011AE8 *p)
 {
     p->Class_00011AE8::~Class_00011AE8();
 }
 
-void Class_00011AE8_D0(Class_00011AE8 *p) __asm__("_ZN14Class_00011AE8D0Ev");
 void Class_00011AE8_D0(Class_00011AE8 *p)
 {
     p->Class_00011AE8::~Class_00011AE8();

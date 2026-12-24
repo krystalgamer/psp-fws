@@ -1091,8 +1091,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001F3C);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0000194C(u8 *ctx, s32 len, void *data) {
-    SceNetAdhocMatchingCtx *obj = (SceNetAdhocMatchingCtx *)ctx;
+s32 func_0000194C(SceNetAdhocMatchingCtx *obj, s32 len, void *data) {
     s32 size;
     u8 *buf;
     u16 l;

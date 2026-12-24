@@ -2648,8 +2648,9 @@ struct PageCtl2CFC {
     Wid2CFC *w14;
     bool b18;
 
+    s32 IsOpen();
     void Activate() {
-        if (func_000171C8((struct PageItem1729C *)this) == 0) {
+        if (IsOpen() == 0) {
             ((void (*)(PageCtl2CFC *))vt[5])(this);
             if (view != 0 && page != 0) {
                 view->PageActivate(page);

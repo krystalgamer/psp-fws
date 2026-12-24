@@ -1299,9 +1299,8 @@ struct Disp_C4AD8 {
     FocusObj_C4AD8 *focus;
     Vec_C4AD8 list;
 };
-struct W_C4AD8 : Disp_C4AD8 { s32 Method(void *w_); };
-s32 W_C4AD8::Method(void *w_) {
-    FocusObj_C4AD8 *w = (FocusObj_C4AD8 *)w_;
+struct W_C4AD8 : Disp_C4AD8 { s32 Method(FocusObj_C4AD8 *w); };
+s32 W_C4AD8::Method(FocusObj_C4AD8 *w) {
     if (w == 0) {
         return 0;
     }

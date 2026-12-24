@@ -773,7 +773,7 @@ namespace vsh {
 }
 }
 /* the same call where the returned temporary takes a plain 8-byte slot (game 1.00 func_000006D8) */
-Str_00000E88 GameSetBackString8(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+extern "C" Str_00000E88 GameSetBackString8(const wchar_t *s);
 /* set a label's text through a string temporary (built after the branches that pick the text) */
 static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
 {

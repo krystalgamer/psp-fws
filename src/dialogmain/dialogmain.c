@@ -2589,7 +2589,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00005B4C);
 
 #if FW_VERSION == 201
 void func_00005B4C(s32 arg0) {
-    func_00005874(arg0, 0x200, 0x110, 0x04000000);
+    func_00005874(arg0, 0x200, 0x110, (const u8 *)0x04000000);
 }
 #endif
 

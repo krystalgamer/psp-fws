@@ -492,7 +492,7 @@ struct BmpHeader {
     u32 biClrImportant;
 } __attribute__((packed));
 
-s32 func_00005874(s32 path, s32 width, s32 height, s32 pixels) {
+s32 func_00005874(s32 path, s32 width, s32 height, const u8 *src) {
     void *fp = sce_paf_private_fopen((const char *) path, "wb");
     if (fp == 0) {
         return -1;
@@ -521,7 +521,6 @@ s32 func_00005874(s32 path, s32 width, s32 height, s32 pixels) {
     sce_paf_private_fwrite(&hdr, 0x36, 1, fp);
 
     u8 *buf = new u8[img_size];
-    const u8 *src = (const u8 *) pixels;
     u8 *dst = buf;
     for (s32 y = height - 1; y >= 0; y--) {
         for (s32 x = 0; x < width; x++) {
@@ -549,11 +548,11 @@ void func_000069E0(s32 arg0, paf::Image *img) {
     paf::ImageExtent sz;
     sz = img->GetSize();
     paf::ImageBuffer buf = img->ToBuffer(true);
-    func_00005874(arg0, sz.w, sz.h, (s32)buf.pixels);
+    func_00005874(arg0, sz.w, sz.h, (const u8 *)buf.pixels);
 }
 
 void func_00005B4C(s32 arg0) {
-    func_00005874(arg0, 0x200, 0x110, 0x04000000);
+    func_00005874(arg0, 0x200, 0x110, (const u8 *)0x04000000);
 }
 
 #if FW_VERSION == 100

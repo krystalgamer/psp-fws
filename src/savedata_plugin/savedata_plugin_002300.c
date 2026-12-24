@@ -130,12 +130,12 @@ extern "C" void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
 extern "C" void func_00002C38(paf::PhWidget *w) {
     func_00010104(2, 1);
     func_00001E10(0);
-    Sd2C38 *o = (Sd2C38 *) D_00022EE0;
-    o->unk38->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
-    o->unk38->InfoEnter(200.0f, 0.0f);
-    paf::PhXmList *l = o->unk38;
+    SuPageCtx *o = D_00022EE0;
+    o->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    o->list->InfoEnter(200.0f, 0.0f);
+    paf::PhXmList *l = o->list;
     l->IconMove(l->GetFocus(), vec4(-97.0f, 83.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
-    sceVshCommonGui_5D36BCE6(o->unk20->unk58->gui, 200.0f, 0.0f);
+    sceVshCommonGui_5D36BCE6(((Sd2C38_20 *)o->pageMgr)->unk58->gui, 200.0f, 0.0f);
     func_00004D70(w, o);
     func_00004C98(w, o);
 }

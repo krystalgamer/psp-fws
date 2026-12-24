@@ -757,9 +757,8 @@ struct Ls_7618;
 extern "C" void func_0005758C(Lsq_0005758C *l, void *x);
 extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x);
 
-struct W_570B0 : Obj_570B0 { void Method(s32 w_v, char *q); };
-void W_570B0::Method(s32 w_v, char *q) {
-    paf::PhWidget *w = (paf::PhWidget *) w_v;
+struct W_570B0 : Obj_570B0 { void Method(paf::PhWidget *w, char *q); };
+void W_570B0::Method(paf::PhWidget *w, char *q) {
     s32 t = *(s32 *) ((u8 *) w + 0x1F0);
     if (t != 0) {
         if (t == 3) {

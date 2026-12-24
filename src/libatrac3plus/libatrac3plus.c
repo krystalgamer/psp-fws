@@ -1326,9 +1326,8 @@ s32 func_00002014(SceAtracCtx *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00002044(s32 a0, s32 a1)
+s32 func_00002044(AtracInfo *info, s32 a1)
 {
-    AtracInfo *info = (AtracInfo *)a0;
     unsigned int fs = frameSamples(info);
     unsigned int skip = frameSkip(info);
     unsigned int blk = ((unsigned int)a1 / fs - 1) * info->sampleSize;
@@ -1337,9 +1336,8 @@ s32 func_00002044(s32 a0, s32 a1)
     return blk + info->unk2C;
 }
 
-s32 func_000020B4(s32 a0, s32 a1)
+s32 func_000020B4(AtracInfo *info, s32 a1)
 {
-    AtracInfo *info = (AtracInfo *)a0;
     unsigned int fs = frameSamples(info);
     unsigned int n = ((unsigned int)a1 / fs + 1) * info->sampleSize - 1;
     return n + info->unk2C;

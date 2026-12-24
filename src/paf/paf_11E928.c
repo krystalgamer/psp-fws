@@ -118,9 +118,17 @@ INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf7Surface10SetFeatureENS0_7FeatureE
 #endif
 
 #if FW_VERSION == 100
-extern char D_0013BA64[];
+struct ScePafMutex_C5C00 {
+    s32 id;
+    ScePafMutex_C5C00() { id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL); }
+    ~ScePafMutex_C5C00() { sceKernelDeleteSema(id); }
+};
+struct ScePafMutexArr_C5C00 {
+    ScePafMutex_C5C00 m[16];
+};
+extern "C" ScePafMutexArr_C5C00 D_0013BA64;
 extern "C" char *func_000C516C(u32 x);
-char *func_000C516C(u32 x) { return D_0013BA64 + ((x >> 4) & 0x3C); }
+char *func_000C516C(u32 x) { return (char *)&D_0013BA64 + ((x >> 4) & 0x3C); }
 #elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C516C);
 #endif
@@ -446,27 +454,18 @@ void func_000CA158(void) {
 #if FW_VERSION == 100
 extern "C" void func_000C5DA8(void *, s32);
 
-struct ScePafMutex_C5C00 {
-    s32 id;
-    ScePafMutex_C5C00() { id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL); }
-    ~ScePafMutex_C5C00() { sceKernelDeleteSema(id); }
-};
-struct ScePafMutexArr_C5C00 {
-    ScePafMutex_C5C00 m[16];
-};
-
 extern "C" s32 func_000C5C00(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         func_000C5DA8(&D_001A7DA8, 0x40);
     }
     if (prio == 0xFFFF && init == 1) {
-        ScePafMutex_C5C00 *p = (ScePafMutex_C5C00 *)D_0013BA64;
+        ScePafMutex_C5C00 *p = D_0013BA64.m;
         for (s32 i = 15; i != -1; i--, p++) {
             p->id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
         }
     }
     if (prio == 0xFFFF && init == 0) {
-        ((ScePafMutexArr_C5C00 *)D_0013BA64)->~ScePafMutexArr_C5C00();
+        D_0013BA64.~ScePafMutexArr_C5C00();
     }
     if (prio == 0xFFFF && init == 0) {
         func_000C5E18(&D_001A7DA8);
@@ -658,17 +657,15 @@ struct SemaLockC6034 {
     SemaLockC6034(s32 *p) : s(p) { sceKernelWaitSema(*p, 1, 0); }
     ~SemaLockC6034() { sceKernelSignalSema(*s, 1); }
 };
-struct Surf_C6034 { s32 Method(s32 blk_, s32 sz_); };
-s32 Surf_C6034::Method(s32 blk_, s32 sz_) {
-    AllocC6034 *self = (AllocC6034 *) ((s32)this);
-    FreeNodeC6034 *blk = (FreeNodeC6034 *) blk_;
+struct Surf_C6034 : AllocC6034 { s32 Method(FreeNodeC6034 *blk, s32 sz_); };
+s32 Surf_C6034::Method(FreeNodeC6034 *blk, s32 sz_) {
     u32 sz = (u32) sz_;
-    SemaLockC6034 lk(&self->sema);
+    SemaLockC6034 lk(&this->sema);
     if (sz != 0) {
-        u32 al = self->align;
+        u32 al = this->align;
         sz = (sz + al - 1) & -al;
-        FreeNodeC6034 *p = self->head.next;
-        while (p != &self->head) {
+        FreeNodeC6034 *p = this->head.next;
+        while (p != &this->head) {
             if (blk < p) break;
             p = p->next;
         }

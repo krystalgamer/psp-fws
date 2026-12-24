@@ -96,3 +96,6 @@ _Z9PhTitleOfP14Class_00024FE0 = func_0001F6A8;
 PhPathTailOf = func_0001B1E8;
 PhMapFind = func_0002CE1C;
 PhSub = func_0000394C;
+_ZN14Class_00024FE07CleanupEv = func_00004460;
+_ZN14Class_00024FE08Cleanup2Ev = func_000182F8_v100;
+_ZN14Class_00024FA87CleanupEv = func_00005100;

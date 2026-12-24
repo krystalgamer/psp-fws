@@ -59,7 +59,7 @@ Class_0005F7B8 *Class_0005E798::FindEntry(s32 type) {
 }
 
 s32 Class_0005E798::GetString(s32 which, char *buf, s32 len) {
-    char *base = (char *)unkC;
+    u8 *base = unkC;
     if (base == 0) {
         return 0x8000FFFF;
     }

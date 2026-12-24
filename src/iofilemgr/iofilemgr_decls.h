@@ -305,7 +305,7 @@ SceUID sceIoOpenAsync(const char *file, s32 flags, SceMode mode);
 s32 sceIoPollAsync(SceUID fd, s64 *res);
 s32 sceIoRead(SceUID fd, void *data, SceSize size);
 s32 sceIoReadAsync(SceUID fd, void *data, SceSize size);
-s32 sceIoReopen(s32, s32, s32, s32);
+s32 sceIoReopen(const char *file, s32 flags, s32 mode, s32 fd);
 s32 sceIoRmdir(const char *path);
 s32 sceIoSync(const char *device, u32 unk);
 s32 sceIoWaitAsync(SceUID fd, s64 *res);

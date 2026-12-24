@@ -23,20 +23,16 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE768);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE774);
 
-struct SI_ayD1Ev;
-struct Arr_ayD1Ev { SI_ayD1Ev **p; s32 n; };
-
 PSJSValueArray::~PSJSValueArray() {
-    Arr_ayD1Ev *a = (Arr_ayD1Ev *)this;
-    SI_ayD1Ev **p = a->p;
+    PSJSValueImpl **p = data;
     if (p) {
-        s32 i = a->n - 1;
+        s32 i = count - 1;
         s32 o = i * 4;
         if (i >= 0) {
             do {
-                SI_ayD1Ev *s = *(SI_ayD1Ev **)((u8 *)p + o);
+                PSJSValueImpl *s = *(PSJSValueImpl **)((u8 *)p + o);
                 i--;
-                if (__builtin_expect(s != 0, 0)) { ((PSJSValueImpl *)(s))->DecRef(); p = a->p; }
+                if (__builtin_expect(s != 0, 0)) { s->DecRef(); p = data; }
                 o = i * 4;
             } while (i >= 0);
         }
@@ -913,9 +909,9 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022650);
 #endif
 
 void PSJSObject::PushElem(const PSJSValue *v) {
-    char *self = (char *)this;
- PSJSContext const *c = *(PSJSContext const **)(self + 0x18); PSJSValue t(func_0002FEB4(c, v->impl));
- func_00021250((V_1250 *)(self + 0x1C), (R_1250 **)&t);
+ PSJSContext const *c = context;
+ PSJSValue t(func_0002FEB4(c, v->impl));
+ func_00021250((V_1250 *)(this + 1), (R_1250 **)&t);
 }
 
 #if FW_VERSION == 100

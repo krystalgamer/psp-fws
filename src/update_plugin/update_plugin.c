@@ -1740,8 +1740,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001A40);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 // symbol: func_0000142C
-void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text) {
-    paf::PhProgress *obj = (paf::PhProgress *)bar;
+void func_0000142C(paf::PhProgress *obj, paf::PhWidget *text) {
     u16 buf[4];
     UpdApp *app;
     float total;
@@ -1770,7 +1769,7 @@ void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text) {
         if (app->unk6C != 0) {
             return;
         }
-        bar->KillTimerCB(2);
+        obj->KillTimerCB(2);
         vsh::ShowButtonNavigation_Back(false);
         func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(D_0000760C));
         func_000028A8((s32) func_000017B4);
@@ -1925,7 +1924,7 @@ void func_000016A4(s32 mode) {
     sceHttpInit(0x10000);
     s32 r = sceUpdateDownloadInit();
     if (r == (s32) 0x805F0001) {
-        func_000019CC((M2C_UNK *) D_00007804, 0, 0);
+        func_000019CC((const char *) D_00007804, 0, 0);
         return;
     }
     page = D_0000551C;
@@ -2277,8 +2276,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 // symbol: func_000019CC
-void func_000019CC(const void *msg_v, s32 err, s32 flag) {
-    const char *msg = (const char *)msg_v;
+void func_000019CC(const char *msg, s32 err, s32 flag) {
     UpdApp *app;
     paf::View *view;
     const char *page;
@@ -2339,33 +2337,33 @@ void func_00002D84(void) {
     if (sce_paf_private_strcmp(page, D_0000551C) == 0) {
         switch (type) {
         case 1:
-            func_000019CC((M2C_UNK *) D_00005594, 0, 0);
+            func_000019CC((const char *) D_00005594, 0, 0);
             break;
         case 2:
         case 9:
         case 10:
-            func_000019CC((M2C_UNK *) D_00007824, 0, 0);
+            func_000019CC((const char *) D_00007824, 0, 0);
             break;
         case 4:
-            func_000019CC((M2C_UNK *) D_000055B4, err, 0);
+            func_000019CC((const char *) D_000055B4, err, 0);
             break;
         case 5:
-            func_000019CC((M2C_UNK *) D_000055D0, err, 0);
+            func_000019CC((const char *) D_000055D0, err, 0);
             break;
         case 6:
-            func_000019CC((M2C_UNK *) D_00007824, err, 0);
+            func_000019CC((const char *) D_00007824, err, 0);
             break;
         case 7:
-            func_000019CC((M2C_UNK *) D_00007930, err, 0);
+            func_000019CC((const char *) D_00007930, err, 0);
             break;
         case 11:
-            func_000019CC((M2C_UNK *) D_00007954, 0, 0);
+            func_000019CC((const char *) D_00007954, 0, 0);
             break;
         case 12:
-            func_000019CC((M2C_UNK *) D_00007968, 0, 0);
+            func_000019CC((const char *) D_00007968, 0, 0);
             break;
         case 13:
-            func_000019CC((M2C_UNK *) D_00007980, 0, 0);
+            func_000019CC((const char *) D_00007980, 0, 0);
             break;
         case 16:
             break;
@@ -2373,42 +2371,42 @@ void func_00002D84(void) {
     } else if (sce_paf_private_strcmp(page, D_0000760C) == 0) {
         switch (type) {
         case 1:
-            func_000019CC((M2C_UNK *) D_000079A0, 0, 0);
+            func_000019CC((const char *) D_000079A0, 0, 0);
             break;
         case 2:
         case 9:
         case 10:
             func_00003F14((UpdState *)app);
-            func_000019CC((M2C_UNK *) D_00007A0C, 0, 0);
+            func_000019CC((const char *) D_00007A0C, 0, 0);
             break;
         case 4:
-            func_000019CC((M2C_UNK *) D_000079C4, err, 0);
+            func_000019CC((const char *) D_000079C4, err, 0);
             break;
         case 5:
-            func_000019CC((M2C_UNK *) D_000079E4, err, 0);
+            func_000019CC((const char *) D_000079E4, err, 0);
             break;
         case 6:
             func_00003F14((UpdState *)app);
-            func_000019CC((M2C_UNK *) D_00007A0C, err, 0);
+            func_000019CC((const char *) D_00007A0C, err, 0);
             break;
         case 7:
-            func_000019CC((M2C_UNK *) D_00007930, err, 0);
+            func_000019CC((const char *) D_00007930, err, 0);
             break;
         case 8:
             func_00003F14((UpdState *)app);
             break;
         case 12:
             func_00003F14((UpdState *)app);
-            func_000019CC((M2C_UNK *) D_00007968, 0, 0);
+            func_000019CC((const char *) D_00007968, 0, 0);
             break;
         case 13:
             func_00003F14((UpdState *)app);
-            func_000019CC((M2C_UNK *) D_00007980, 0, 0);
+            func_000019CC((const char *) D_00007980, 0, 0);
             break;
         case 14:
         case 15:
         case 16:
-            func_000019CC((M2C_UNK *) &D_00005294, 0, 0);
+            func_000019CC((const char *) &D_00005294, 0, 0);
             break;
         }
     }
@@ -2457,7 +2455,7 @@ void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if (*(u16 *)&e->type == 0x401) {
         if (e->unkC == 0) {
             sceUpdateDownloadAbort();
-            func_000019CC(&D_00007A34, 0, 0);
+            func_000019CC((const char *) &D_00007A34, 0, 0);
         }
     }
 }
@@ -2468,7 +2466,7 @@ void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if (*(u16 *)&e->type == 0x401) {
         if (e->unkC == 0) {
             sceUpdateDownloadAbort();
-            func_000019CC(&D_00005294, 0, 0);
+            func_000019CC((const char *) &D_00005294, 0, 0);
         }
     }
 }

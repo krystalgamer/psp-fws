@@ -232,13 +232,11 @@ PmPageArray::~PmPageArray()
 
 /* Class_00011890's destructor is inline (inlined into the derived ones above); its out-of-line copies,
    which the original emitted with the vtable, are these (the decls' #pragma interface suppresses gcc's) */
-void Class_00011890_D1(Class_00011890 *p) __asm__("_ZN14Class_00011890D1Ev");
 void Class_00011890_D1(Class_00011890 *p)
 {
     p->Class_00011890::~Class_00011890();
 }
 
-void Class_00011890_D0(Class_00011890 *p) __asm__("_ZN14Class_00011890D0Ev");
 void Class_00011890_D0(Class_00011890 *p)
 {
     p->Class_00011890::~Class_00011890();

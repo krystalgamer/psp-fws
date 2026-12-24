@@ -157,10 +157,10 @@ struct SdObj15C {
 };
 
 extern "C" s32 func_0000015C(void) {
-    SdObj15C *o = (SdObj15C *) D_00022EE0;
+    SuPageCtx *o = D_00022EE0;
     if (__builtin_expect(o != 0, 0)) {
-        o->flag52 = true;
-        o->v3();
+        o->unk52 = true;
+        ((s32 (*)(SuPageCtx *))((void **)o->vptr)[3])(o);
         ((void (*)(void *)) func_000002A0)(D_00021C9C);
     }
     return 0;
@@ -1851,10 +1851,10 @@ void func_00002600(s32 arg0, SuEventArg *arg1) {
 extern "C" void func_00002638(s32 a, SuEventArg *ev) {
     static const char fn[] = "OnContextMenu";
     if ((ev->flags >> 8) & 0x80) return;
-    Unk1C2CO *d = (Unk1C2CO *) D_00022EE0;
+    SuPageCtx *d = D_00022EE0;
     sce_paf_private_printf("%s\n", fn);
-    d->unk1C->v28()->PlaySound("snd_cancel");
-    func_0000273C((SuPageCtx *)((s32) d));
+    d->host->GetView28()->PlaySound("snd_cancel");
+    func_0000273C(d);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002638);
@@ -4180,13 +4180,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AAD4);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 Class_00022488::~Class_00022488() {
-    func_0000CE64((SdSaveEntry *) this);
+    Close();
 }
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION >= 282
 Class_00022488::~Class_00022488() {
-    func_0000ABCC((SdSaveEntry *) this);
+    Close();
 }
 #endif
 

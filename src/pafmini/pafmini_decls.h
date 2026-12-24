@@ -129,6 +129,23 @@ public:
 /* vtable _ZTV14Class_000D8450 is data (vptr = label - 8 + 8) */
 class Class_000D8450 : public paf::PhWidget {
 public:
+    u8 f330;
+    u8 f331;
+    u8 f332;
+    u8 pad333;
+    float f334;
+    s32 f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    s32 f348;
+    s32 f34C;
+    s32 f350;
+    s32 f354;
+    void *f358;
+    s32 f35C;
+    u8 f360[0x10];
+    u8 f370[0x10];
     Class_000D8450(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_000D8450();
 };
@@ -215,6 +232,13 @@ public:
 /* vtable _ZTV14Class_000D9150 is data (vptr = label - 8 + 8) */
 class Class_000D9150 : public paf::PhWidget {
 public:
+    s32 f330;
+    float f334;
+    float f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    float f348;
     Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_000D9150();
 };
@@ -507,8 +531,34 @@ namespace paf {
 }
 #endif
 
+#ifdef __cplusplus
+struct PafViewIter {
+    void **p;
+    PafViewIter(void **q) : p(q) {}
+    PafViewIter(const PafViewIter &o) : p(o.p) {}
+    PafViewIter operator++(int) { PafViewIter t(*this); p++; return t; }
+    PafViewIter &operator+=(s32 n) { p += n; return *this; }
+    PafViewIter operator+(s32 n) const { PafViewIter t(*this); return t += n; }
+    bool operator!=(const PafViewIter &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct PafViewVec {
+    void **data;
+    s32 size;
+    PafViewIter begin() { return PafViewIter(data); }
+    PafViewIter end() { return PafViewIter(data + size); }
+    PafViewIter erase(PafViewIter it);
+};
+#endif
+
 struct Unk_D_000E15A8 {
-    u8 pad0[0x98];
+#ifdef __cplusplus
+    PafViewVec vec;
+#else
+    void **data;
+    s32 size;
+#endif
+    u8 pad08[0x90];
     s32 unk98;
 #ifdef __cplusplus
     void ExecCb(void *view, void (*cb)(const char *));
@@ -519,10 +569,11 @@ struct Unk_D_000E15A8 {
 };
 
 struct Unk_D_000E2220 {
-    u8 pad0[0xE0];
+    u8 pad0[0xDC];
+    s32 (*open)(void *, const char *, const char *);
     s32 (*unkE0)(void *, s32);
     M2C_UNK (*unkE4)(void *, s32, s32, s32, M2C_UNK);
-    u8 padE8[0x4];
+    s32 (*seek)(void *, s32, s32, s32);
     s32 (*unkEC)(void *, s32);
 };
 
@@ -2752,6 +2803,8 @@ struct PafJpegState {
 struct PafJpegDecObj {
     u8 pad0[0xDB4];
     struct PafJpegState *stateDB4;
+    u8 padDB8[4];
+    s32 unkDBC;
 };
 
 struct PafMallocChunk {
@@ -4278,6 +4331,7 @@ class PSJSContext;
 class PSJSAPIEntry;
 class PSJSContext {
 public:
+    s32 *impl;
     PSJSContext();
     PSJSContext(PSJSContext const &);
     ~PSJSContext();
@@ -4683,7 +4737,12 @@ public:
 #if FW_VERSION == 100
     u8 unk64[0x90 - 0x64];
     ImgOpVector ops;
+    u8 unk9C[4];
+#else
+    u8 unk64[0xA0 - 0x64];
 #endif
+    bool (*cancelFunc)(void *);
+    void *cancelArg;
 };
 }
 namespace paf {
@@ -4862,7 +4921,8 @@ public:
     s32 unk348;
     float unk34C;
 #if FW_VERSION >= 150
-    u8 unk350_150[0x10];
+    u8 unk350_150[0xC];
+    s32 keyMask35C;
 #endif
     float unk350;                               /* 0x350 (1.00) */
     paf::PhWidget *itemContainer;               /* 0x354 (1.00) */
@@ -7114,10 +7174,10 @@ void func_0002EAC4(struct PafPngStruct *arg0, s8 arg1, s32 arg2);
 void func_0002EADC(struct Unk_func_0002EADC_0 *arg0, s32 arg1, s32 arg2);
 void func_0002EAE8(struct Unk_func_0002EAE8_0 *arg0);
 void func_0002EAF8(struct Unk_func_0002EAF8_0 *arg0);
-void func_0002EB18(void *, unsigned short const *, s32);
+void func_0002EB18(psjsstring_impl *, unsigned short const *, s32);
 void func_0002EB8C(struct Unk_func_0003191C_0 *arg0);
 M2C_UNK func_0002EBB8(s32);
-void func_0002EBBC(void *);
+void func_0002EBBC(psjsstring_impl *);
 void *func_0002EF48(s32 arg0);
 void func_0002EF64(s32 arg0);
 void func_0002EF80(s32 arg0);
@@ -7383,12 +7443,20 @@ void func_000452E0(struct Unk_func_000452E0_0 *arg0);
 void func_0004540C(void *);
 void func_00045A1C(struct PafPngRowInfo *arg0, s32 arg1);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_00045E3C(s32 arg0, s32 arg1, struct PafWidget80 *arg2);
+#else
 void func_00045E3C(s32 arg0, s32 arg1, void *arg2);
+#endif
 #endif
 void func_000463D4(void);
 void func_000463DC(void);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_00046540(s32 arg0, s32 arg1, s32 arg2, struct PafWidget80 *arg3);
+#else
 void func_00046540(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+#endif
 #endif
 #if FW_VERSION == 100
 void func_00047124(s32 arg0, void *arg1);
@@ -7472,7 +7540,7 @@ void func_0004B43C(char *p, float x);
 M2C_UNK func_0004B43C(s32);
 #endif
 #if FW_VERSION == 100
-s32 func_0004B508(void *arg0, u32 arg1);
+s32 func_0004B508(struct PafSTextObj *arg0, u32 arg1);
 #endif
 #if FW_VERSION == 100
 void func_0004B744(s32);
@@ -7745,8 +7813,16 @@ s32 func_0005AF6C(s32 arg0, s32 arg1);
 #endif
 s32 func_0005AF98(void);
 void func_0005BCDC(void *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0005BD9C(paf::PhHandler *arg0);
+#else
 s32 func_0005BD9C(void *arg0);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_0005BDC8(paf::PhHandler *arg0);
+#else
 s32 func_0005BDC8(void *arg0);
+#endif
 s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0);
 s32 func_0005BF80(s32, s32);
 #if FW_VERSION == 100
@@ -7854,12 +7930,21 @@ void func_00061F1C(M2C_UNK **arg0);
 void func_00061F44(M2C_UNK **arg0);
 s32 func_00062764(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
 s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void func_00062914(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, u8 arg3);
+void func_00062968(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00062A48(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+s32 func_00062A90(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+void func_000629B4(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+void func_000629FC(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
 void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3);
 void func_00062968(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00062A48(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2);
 void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2);
 void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 void func_0006393C(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void func_00063994(void *);
@@ -7948,7 +8033,7 @@ s32 func_000682D0(s32);
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1);
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_00068EE0(s32, s32, bool);
+s32 func_00068EE0(char *, s32, bool);
 #else
 s32 func_00068EE0(s32, s32, s32);
 #endif
@@ -8322,15 +8407,16 @@ void func_00078450(struct Unk_func_00078450_0 *arg0, float farg0);
 s32 func_00078498(s32 arg0);
 s32 func_000784B0(s32 arg0);
 s32 func_000784C8(s32 arg0);
-s32 func_000784E0(s32);
 #if FW_VERSION == 100
-s32 func_00078514(s32, u32);
+s32 func_000784E0(char *);
+s32 func_00078514(char *, u32);
 #else
+s32 func_000784E0(s32);
 s32 func_00078514(s32);
 #endif
 s32 func_00078548(s32);
 #if FW_VERSION == 100
-s32 func_0007857C(s32, u32);
+s32 func_0007857C(char *, u32);
 #else
 s32 func_0007857C(s32);
 #endif
@@ -8772,21 +8858,21 @@ s32 func_00096554(void);
 s32 func_0009655C(struct Unk_func_0009655C_0 *arg0);
 s32 func_00096620(struct Unk_func_00096620_0 *arg0, s16 arg1);
 s32 func_00096654(void);
-s32 func_0009665C(struct Unk_func_0009665C_0 *arg0);
-s32 func_000966A4(struct Unk_func_000966A4_0 *arg0);
-s32 func_000966EC(struct Unk_func_000966EC_0 *arg0);
-s32 func_0009671C(struct Unk_func_0009671C_0 *arg0);
+s32 func_0009665C(struct PafJpegDecObj *arg0);
+s32 func_000966A4(struct PafJpegDecObj *arg0);
+s32 func_000966EC(struct PafJpegDecObj *arg0);
+s32 func_0009671C(struct PafJpegDecObj *arg0);
 s32 func_00096888(void);
 s32 func_00096890(void);
 s32 func_00096898(void);
 s32 func_000968A0(void);
 s32 func_000968A8(void);
-s32 func_000968B0(struct Unk_func_000968B0_0 *arg0);
-s32 func_000968E0(struct Unk_func_000968E0_0 *arg0);
-s32 func_00096910(struct Unk_func_00096910_0 *arg0);
-s32 func_00096940(struct Unk_func_00096940_0 *arg0);
-s32 func_00096970(struct Unk_func_00096970_0 *arg0);
-s32 func_000969A0(struct Unk_func_000969A0_0 *arg0);
+s32 func_000968B0(struct PafJpegDecObj *arg0);
+s32 func_000968E0(struct PafJpegDecObj *arg0);
+s32 func_00096910(struct PafJpegDecObj *arg0);
+s32 func_00096940(struct PafJpegDecObj *arg0);
+s32 func_00096970(struct PafJpegDecObj *arg0);
+s32 func_000969A0(struct PafJpegDecObj *arg0);
 s32 func_0009716C(s32, s32, s32, s32);
 #if FW_VERSION == 100
 struct S972;
@@ -10009,7 +10095,8 @@ void func_0008BF8C(s32, void *);
 #if FW_VERSION != 100
 s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
 #endif
-s32 func_00096834(void *p, char *dst, s32 max);
+struct O_96834;
+s32 func_00096834(struct O_96834 *p, char *dst, s32 max);
 void func_0008D820(void **t);
 void func_0008D878(void **t);
 void func_0004CDAC(void *);
@@ -10154,7 +10241,7 @@ extern char D_00105508[];
 void func_00067C90(void *);
 #endif
 #if (FW_VERSION == 100)
-int func_000939B8(char *, int);
+int func_000939B8(u8 *, int);
 #endif
 #if (FW_VERSION == 100)
 #if FW_VERSION == 100
@@ -10378,10 +10465,10 @@ extern char D_000D9C98[];
 extern char D_000D9D38[];
 #endif
 #if (FW_VERSION == 100)
-s32 func_0004B570(void *, u32);
+s32 func_0004B570(char *, u32);
 #endif
 #if (FW_VERSION == 100)
-u32 func_0004B644(void *, u32);
+u32 func_0004B644(char *, u32);
 #endif
 #if (FW_VERSION == 100)
 u32 func_0004B6BC(void *, u32);
@@ -10425,7 +10512,7 @@ int sceKernelStartThread(int, int, void *);
 #if (FW_VERSION == 100)
 void func_0008E13C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#if (FW_VERSION < 282) && (FW_VERSION == 100)
+#if (FW_VERSION < 282) && (FW_VERSION == 100) && !defined(PAFMINI_0008A790_OWN)
 extern u8 D_0010FC74[];
 #endif
 extern u8 D_00136BC1;
@@ -11268,7 +11355,7 @@ extern int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);
 extern void sce_paf_private_snprintf(void);
 #endif
 extern void func_000509A0(void *, void *);
-extern s32 func_00050A30(void *);
+extern s32 func_00050A30(char *);
 #if FW_VERSION == 100
 extern s32 func_0004B5D0(char *self, u32 n);
 #else

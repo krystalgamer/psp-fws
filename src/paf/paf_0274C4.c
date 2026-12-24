@@ -942,9 +942,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022D34);
 
 #if FW_VERSION == 100
 void PSJSObject::PushElem(PSJSValue const *v) {
-    char *self = (char *)this;
- PSJSContext const *c = *(PSJSContext const **)(self + 0x18); PSJSValue t(func_00030598(c, v->impl));
- func_000277C8(self + 0x1C, &t);
+ PSJSContext const *c = context;
+ PSJSValue t(func_00030598(c, v->impl));
+ func_000277C8(this + 1, &t);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0003BDD8);

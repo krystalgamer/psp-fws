@@ -265,8 +265,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_00065F68);
 #endif
 
 #if FW_VERSION < 330
-M2C_UNK func_0001B810(void *cxxthis) {
-    Class_0009BCC8 *arg0 = (Class_0009BCC8 *) cxxthis;
+M2C_UNK func_0001B810(Class_0009BCC8 *arg0) {
     arg0->unk50 = 0;
     return (*(MusicMainVt **)arg0)->fn2C();
 }

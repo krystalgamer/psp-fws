@@ -319,6 +319,7 @@ class Class_0002F0E0 : public Class_0002F158 {
 public:
     s32 unk10;
     virtual ~Class_0002F0E0();
+    void Cleanup();
 };
 #endif
 
@@ -327,6 +328,7 @@ public:
 class Class_0002F120 : public Class_0002F158 {
 public:
     virtual ~Class_0002F120();
+    void Cleanup();
 };
 
 class Class_0002EFC8 : public Class_0002F120 {
@@ -1000,6 +1002,7 @@ public:
     Class_00024FA8(Str_0000389C path, s32 x)
         : Class_00025008(PhPathTailOf(this, path), x), name2(path), unk28(0), unk2C(-1), unk30(0), unk34(0), unk38(0) {}
     virtual ~Class_00024FA8();
+    void Cleanup();
     VStrN PathTailOf(const Str_0000389C *path);
     Str_0000389C name2;         /* +0x1C */
     s32 unk28;
@@ -1987,6 +1990,8 @@ class Class_00024FE0 : public Class_00025008 {
 public:
     Class_00024FE0(const Str_0000389C &n, s32 x) : Class_00025008(n, x), unk1C(0), unk20(0), unk24(0), unk28(0), unk3C(0), unk50(0) {}
     virtual ~Class_00024FE0();
+    void Cleanup();
+    void Cleanup2();
     s32 unk1C;
     s32 unk20;
     void *unk24;
