@@ -58,7 +58,7 @@ s32 func_000014BC(GameLoadJob *job, s32 jobId)
     }
     if (func_000090C0(job->idx, 1, &size) >= 0 && size != 0 && size <= 0xFA000) {
         if (func_00008578(job->idx, 1, size, &buf) >= 0 && buf != 0) {
-            func_00007AF4(job->icon, buf, size);
+            func_00007AF4((paf::SurfaceRCPtr<paf::Surface> *)job->icon, buf, size);
             func_0000797C(buf);
         }
     }
