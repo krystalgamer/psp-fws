@@ -1889,7 +1889,48 @@ s32 func_00002884(SceRegIregHeader *hdr, s32 *index)
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat) {
+    s32 block = -1;
+    SceRegIndexEntry *entry = NULL;
+    SceRegIndexEntry *parent = NULL;
+    SceRegIndexEntry *entries;
+    s32 ret;
+
+    ret = func_00002B18(hdr, &block);
+    if (ret != 0) {
+        goto err;
+    }
+    ret = func_00002C78(hdr, parentIdx, idx, name, block, &entry);
+    if (ret != 0) {
+        goto err;
+    }
+    entry->hive = regGetHive(index);
+    if (entry->hive == NULL) {
+        ret = 0x80082715;
+        goto err;
+    }
+    entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
+    parent = &entries[entry->unk4];
+    parent->hive = entry->hive;
+    *parentCat = parent;
+    *cat = entry;
+    ret = 0;
+    return ret;
+
+err:
+    if (block >= 0) {
+        func_00003340(hdr, block);
+    }
+    if (entry != NULL) {
+        regInitIndexEntry(entry);
+    }
+    *cat = NULL;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_00002948);
+#endif
 #endif
 
 #if FW_VERSION == 152
