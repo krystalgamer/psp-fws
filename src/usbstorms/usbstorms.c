@@ -335,7 +335,9 @@ extern char D_000035B8[];
 extern char D_00002A48[];
 extern char D_000035E8[];
 extern char D_0000360C[];
-extern void func_000026A8(void);
+s32 func_000026A8(void);
+void func_00002138(void);
+s32 func_00002220(void);
 s32 func_00001E38(void);
 
 s32 func_00000374(void) {
@@ -1343,7 +1345,75 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_000029BC);
 INCLUDE_ASM("nonmatchings/usbstorms", func_000025E4);
 #endif
 
+#if FW_VERSION == 100
+static inline void msMediumClose(void) {
+    D_00002D20.flags &= ~1;
+    if (D_00002D20.unkC > 0) {
+        sceIoClose(D_00002D20.unkC);
+        D_00002D20.unkC = -1;
+    } else {
+        D_00002D20.unkC = -1;
+    }
+}
+
+/* medium thread: open/close the block device on card insertion and removal */
+s32 func_000026A8(void) {
+    u32 outBits;
+    s32 prot;
+
+    while (1) {
+        if (sceKernelWaitEventFlag(D_00002D20.unk40, 3, 0x21, &outBits, NULL) < 0) {
+            Kprintf("%serror - failed to wait event for medium\n", &D_00003460);
+            return 1;
+        }
+        if (outBits & 1) {
+            s32 ret;
+            s32 fd;
+
+            while (1) {
+                D_00002D20.unkC = sceIoOpen(D_00003424, 1, 0);
+                if (D_00002D20.unkC > 0) {
+                    ret = sceIoIoctl(D_00002D20.unkC, 0x02125008, NULL, 0, &prot, 4);
+                    if (ret < 0) {
+                        Kprintf("%serror - cannot get medium protect state\n", &D_00003460);
+                    } else {
+                        if (prot > 0) {
+                            sceIoClose(D_00002D20.unkC);
+                            D_00002D20.unk19 = 0;
+                            fd = sceIoOpen(D_00003424, 3, 0);
+                            D_00002D20.unkC = fd;
+                            if (fd < 0) {
+                                ret = fd;
+                                break;
+                            }
+                        } else {
+                            D_00002D20.unk19 = 1;
+                        }
+                        ret = func_00002220();
+                        if (ret >= 0) {
+                            func_00002138();
+                            D_00002D20.flags |= 3;
+                        }
+                    }
+                    break;
+                }
+                sceKernelDelayThread(200000);
+                if (sceKernelPollEventFlag(D_00002D20.unk40, 2, 1, &outBits) == 0) {
+                    ret = 0x80243101;
+                    break;
+                }
+            }
+            if (ret < 0) {
+                msMediumClose();
+            }
+        } else if (outBits & 2) {
+            msMediumClose();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_000026A8);
+#endif
 
 #if FW_VERSION == 100
 /* command thread: data transfer and format requests */
