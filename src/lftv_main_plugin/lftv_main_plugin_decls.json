@@ -1770,7 +1770,7 @@
   "D_0004814C": "extern s32 D_0004814C;",
   "D_000481D4": "extern M2C_UNK D_000481D4;",
   "D_000482A4": "extern void *D_000482A4;",
-  "D_000482AC": "extern s32 D_000482AC;",
+  "D_000482AC": "extern LftvMainFlags *D_000482AC;",
   "D_000482B3": "extern s8 D_000482B3;",
   "D_000482D0": "extern void *D_000482D0;",
   "D_00048450": "extern s8 D_00048450;",
