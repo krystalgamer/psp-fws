@@ -11348,10 +11348,10 @@ void func_000FFCB0(struct Unk_func_000FFCB0_0 *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFCD8(s32);
 #endif
-s32 func_000FFCE4(s32 arg0);
-s32 func_000FFD00(s32 arg0);
+s32 func_000FFCE4(struct PafMiconPlayer *arg0);
+s32 func_000FFD00(struct PafMiconPlayer *arg0);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
-s32 func_000FFD1C(s32 arg0);
+s32 func_000FFD1C(struct PafMiconPlayer *arg0);
 #endif
 void func_001003B8(void *arg0);
 s32 func_0010042C(void *arg0, s32 arg1, s32 arg2);
@@ -11478,9 +11478,9 @@ s32 func_00103008(char *, s32);
 #else
 M2C_UNK func_00103008(s32);
 #endif
-s32 func_0010308C(s32 arg0);
+s32 func_0010308C(struct PafGmoAppear *arg0);
 void func_0010308C_v152(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_00103094(s32 arg0);
+s32 func_00103094(struct PafGmoAppear *arg0);
 s32 func_001030A8(s32 arg0);
 #if FW_VERSION == 100
 void func_001030B0(char *, void *, float);
@@ -11492,24 +11492,24 @@ s32 func_001030C4(s32 arg0);
 void func_001030D0(void *arg0, s32 arg1, s32 arg2);
 s32 func_001030E8(s32 arg0);
 void func_001030F4(void *arg0, s32 arg1, s32 arg2);
-s32 func_00103104(s32 arg0);
+s32 func_00103104(struct PafGmoAppear *arg0);
 s32 func_0010310C(s32 arg0);
 void func_00103118(void *arg0, s32 arg1, s32 arg2);
-s32 func_00103120(s32 arg0);
+s32 func_00103120(struct PafGmoAppear *arg0);
 s32 func_00103130(s32 arg0);
-s32 func_0010313C(s32 arg0);
-s32 func_00103158(s32 arg0);
+s32 func_0010313C(struct PafGmoAppear *arg0);
+s32 func_00103158(struct PafGmoAppear *arg0);
 s32 func_00103160(s32, u16);
-s32 func_00103174(s32 arg0);
-s32 func_00103190(s32 arg0);
-s32 func_001031AC(s32 arg0);
+s32 func_00103174(struct PafGmoAppear *arg0);
+s32 func_00103190(struct PafGmoAppear *arg0);
+s32 func_001031AC(struct PafGmoAppear *arg0);
 #if FW_VERSION == 100
 void func_001031C8(u8 *p, s32 v);
 #else
 M2C_UNK func_001031C8(s32);
 #endif
-s32 func_001031E4(s32 arg0);
-s32 func_00103200(s32 arg0);
+s32 func_001031E4(struct PafGmoAppear *arg0);
+s32 func_00103200(struct PafGmoAppear *arg0);
 #if FW_VERSION == 100
 void func_00103208(u8 *p, int v);
 #else

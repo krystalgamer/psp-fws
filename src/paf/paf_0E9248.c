@@ -86,15 +86,15 @@ void paf::PhMicon::IsEnabled(int cxxp1) const {
 }
 
 void paf::PhMicon::GetWidth() const {
-    func_000FFCE4(((s32) this->appear));
+    func_000FFCE4((struct PafMiconPlayer *) this->appear);
 }
 
 void paf::PhMicon::GetHeight() const {
-    func_000FFD00(((s32) this->appear));
+    func_000FFD00((struct PafMiconPlayer *) this->appear);
 }
 
 void paf::PhMicon::GetTime() const {
-    func_000FFD1C(((s32) this->appear));
+    func_000FFD1C((struct PafMiconPlayer *) this->appear);
 }
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
