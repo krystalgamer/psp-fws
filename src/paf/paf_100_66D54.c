@@ -60,7 +60,7 @@ extern "C" s32 func_00066EC8(const char *path, s32 offset, void *buf, s32 size, 
     if (path == 0 || buf == 0 || outRead == 0) {
         return 0;
     }
-    void *fp = ((void *(*)(const char *, const char *))sce_paf_private_fopen)(path, D_00198728);
+    struct ScePafFile *fp = ((struct ScePafFile *(*)(const char *, const char *))sce_paf_private_fopen)(path, D_00198728);
     if (fp == 0) {
         return 0;
     }
@@ -71,7 +71,7 @@ extern "C" s32 func_00066EC8(const char *path, s32 offset, void *buf, s32 size, 
         }
     }
     *outRead = sce_paf_private_fread(buf, 1, size, fp);
-    if (__builtin_expect(func_0010B420((s32)fp) == 0, 0)) {
+    if (__builtin_expect(func_0010B420(fp) == 0, 0)) {
         sce_paf_private_fclose((s32)fp);
         return 1;
     }

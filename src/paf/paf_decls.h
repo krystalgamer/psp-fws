@@ -1064,6 +1064,25 @@ public:
     int GetTime(paf::PhClock::datetime_t&);
     s32 SetTime(paf::PhClock::datetime_t const&);
     int SetDateFormat(int);
+    s32 unk330;
+    s32 unk334;
+    s32 order[7];
+    s32 dateFormat;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    u8 f364[0xC];
+    u8 f370[0xC];
+    datetime_t dt;
+    u8 sr[0x14];
+    void *digits[10];
+    void *slashTex;
+    void *colonTex;
+    s32 unk3C8;
+    PhWidget *sep0;
+    PhWidget *sep1;
+    u8 pad3D4[8];
+    PhWidget *widgets[3];
 };
 #else
 class PhClock {
@@ -4908,6 +4927,15 @@ struct PafFile {
     void *buf;
 };
 
+struct ScePafFile {
+    s32 flags;
+    s32 fd;
+    u32 err;
+    s32 ungot;
+    s32 pos;
+    u8 buf[0x200C];
+};
+
 struct PafResBytes {
     u8 pad0[0xC];
     u8 bC, bD, bE, bF;
@@ -8377,7 +8405,7 @@ extern s32 D_001ABCFC;
 extern struct PafMallocState *D_001ABD00;
 extern s32 D_001ABD04;
 extern s32 D_001ABD08;
-extern M2C_UNK D_001AF50C;
+extern struct ScePafFile D_001AF50C[20];
 extern M2C_UNK D_001CB520;
 extern s32 D_001CB54C;
 extern s32 D_001CB550;
@@ -11640,9 +11668,9 @@ void *func_0010A93C(const void *s, s32 c, s32 n);
 void func_0010AB1C(s32 arg0, s32 arg1);
 void func_0010ADE0(void);
 s32 func_0010AF44(void);
-void func_0010B3C4(void *arg0);
-s32 func_0010B3EC(void *arg0);
-s32 func_0010B420(void *arg0);
+void func_0010B3C4(struct ScePafFile *arg0);
+s32 func_0010B3EC(struct ScePafFile *arg0);
+s32 func_0010B420(struct ScePafFile *arg0);
 M2C_UNK func_0010B438(s32, s32);
 char *func_0010BB4C(const char *s, int c);
 s32 func_0010BEEC(s32, s32, s32);

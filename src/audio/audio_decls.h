@@ -4,6 +4,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "k1.h"
+#include "likely.h"
 
 #define HW(addr) (*(volatile s32 *)(addr))
 
@@ -14,8 +15,6 @@ static inline u32 pspShiftK1(void) {
     __asm__ __volatile__(".set noreorder\n\tmove %0, $27\n\tsrl $27, $27, 16\n\t.set reorder" : "=r"(oldK1));
     return oldK1;
 }
-
-#define unlikely(x) __builtin_expect(!!(x), 0)
 
 static inline void pspSync(void) {
     __asm__ __volatile__("sync");

@@ -9,9 +9,7 @@
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-s32 func_0000C114(s32 s_arg, s32 end_arg, s32 base) {
-    const char *s = (const char *)s_arg;
-    char **endptr = (char **)end_arg;
+s32 func_0000C114(const char *s, char **endptr, s32 base) {
     s32 sign = 1;
     s32 val = 0;
 
@@ -88,6 +86,6 @@ int func_0000C2F0(int c) {
 }
 
 s32 func_00015A10(const char *s) {
-    return func_0000C114((s32)s, 0, 0xA);
+    return func_0000C114(s, NULL, 0xA);
 }
 #endif

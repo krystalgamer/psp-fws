@@ -861,7 +861,25 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EFAC);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F070);
 
 #if FW_VERSION == 100
-struct PhScrollObj;
+struct PhScrollAppear {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual s32 SetStyle(s32, s32, bool);
+};
+struct PhScrollObj {
+    u8 pad0[0x1E8];
+    PhScrollAppear *appear;
+    u8 pad1EC[0x144];
+    float unk330;
+    float f334;
+    float f338;
+    float unk33C;
+    float unk340;
+    float f344;
+    float unk348;
+};
 extern "C" void func_00067AA4(PhScrollObj *scroll);
 extern "C" s32 func_0007F134(u8 *scroll, float v) {
     if (v < 0.0f) {
@@ -892,18 +910,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 
 #if FW_VERSION == 100
 extern "C" void func_00067BEC(void *, void *);
-struct PhScroll679A4 {
-    u8 pad0[0x1E8];
-    void *unk1E8;
-    u8 pad1EC[0x144];
-    float unk330;
-    float unk334;
-    float unk338;
-    float unk33C;
-    float unk340;
-    float unk344;
-    float unk348;
-
+struct PhScroll679A4 : PhScrollObj {
     s32 SetValue(s32 a1, float val, float duration);
 };
 s32 PhScroll679A4::SetValue(s32 a1, float val, float duration) {
@@ -913,7 +920,7 @@ s32 PhScroll679A4::SetValue(s32 a1, float val, float duration) {
     if (val < 0.0f) {
         val = 0.0f;
     } else {
-        float maxVal = this->unk334 - this->unk338;
+        float maxVal = this->f334 - this->f338;
         if (maxVal < val) {
             val = maxVal;
         }
@@ -922,10 +929,10 @@ s32 PhScroll679A4::SetValue(s32 a1, float val, float duration) {
         duration = this->unk348;
     }
     this->unk340 = val;
-    this->unk344 = val;
+    this->f344 = val;
     this->unk33C = this->unk330;
     scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, a1, (void *) func_00067BEC, 0);
-    func_00067AA4((PhScrollObj *)this);
+    func_00067AA4(this);
     return 0;
 }
 #else
@@ -958,34 +965,6 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-struct PhScrollAppear {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual s32 SetStyle(s32, s32, bool);
-};
-struct PhScrollObj {
-    u8 pad0[0x1E8];
-    PhScrollAppear *appear;
-    u8 pad1EC[0x334 - 0x1EC];
-    float f334;
-    float f338;
-    u8 pad33C[8];
-    float f344;
-};
-
 extern "C" void func_00067AA4(PhScrollObj *scroll) {
     if (scroll->f344 > 0.0f) {
         scroll->appear->SetStyle(6, 0xD, true);

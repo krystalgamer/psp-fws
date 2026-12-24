@@ -2326,9 +2326,9 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ftell);
 #endif
 
 #if FW_VERSION == 150
-void func_0010B3C4(void *arg0) {
-    if ((arg0 != NULL) && (((struct PafStreamFlags *) arg0)->unk0 != 0) && (((struct PafStreamFlags *) arg0)->unk4 >= 0)) {
-        ((struct PafStreamFlags *) arg0)->unk8 = 0;
+void func_0010B3C4(struct ScePafFile *arg0) {
+    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
+        arg0->err = 0;
     }
 }
 #endif
@@ -2342,12 +2342,12 @@ void func_000F65AC(struct PafStreamFlags *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_0010B3EC(void *arg0) {
+s32 func_0010B3EC(struct ScePafFile *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg0 != NULL) && (((struct PafStreamFlags *) arg0)->unk0 != 0) && (((struct PafStreamFlags *) arg0)->unk4 >= 0)) {
-        var_v1 = ((u32) ((u32) ((struct PafStreamFlags *) arg0)->unk8) >> 1) & 1;
+    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
+        var_v1 = ((u32) arg0->err >> 1) & 1;
     }
     return var_v1;
 }

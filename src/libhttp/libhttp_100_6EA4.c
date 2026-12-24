@@ -346,7 +346,6 @@ extern const char D_000173B0[]; /* "realm" */
 extern const char D_000173B8[]; /* "nonce" */
 extern const char D_000173C0[]; /* "opaque" */
 extern const char D_0000D988[]; /* "qop" */
-int func_000083B0(void *digest, SceHttpAuth100 *auth);
 void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
 void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
 
@@ -361,6 +360,8 @@ typedef struct {
     const char *unk1C;   /* 0x1C */
     void *buf;           /* 0x20 */
 } SceHttpDigest100;
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
 
 int func_00007F54(char *out, SceSize *out_len, SceSize cap,
                   const char *user, const char *pass, const char *uri,
@@ -487,8 +488,7 @@ static const char k_auth[] = "auth";
 static const char k_auth_int[] = "auth-int";
 static const char k_md5_sess[] = "md5-sess";
 
-int func_000083B0(void *digest_p, SceHttpAuth100 *auth) {
-    SceHttpDigest100 *digest = (SceHttpDigest100 *)digest_p;
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth) {
     int ret = 0;
     char *algBuf = NULL;
     char *qopBuf = NULL;
@@ -1052,7 +1052,7 @@ int func_00009EE0(SceHttpsUnkItem *cookie) {
         }
         it = cur->items;
         while (it != NULL) {
-            SceHttpsUnkItem *c = (SceHttpsUnkItem *)cookie;
+            SceHttpsUnkItem *c = cookie;
             while (c != NULL) {
                 if (func_0000BC98((const char *)c->buf[0], (const char *)it->buf[0]) == 0) {
                     SceHttpsUnkItem *del;

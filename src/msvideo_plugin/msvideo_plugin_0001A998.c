@@ -584,15 +584,7 @@ void func_0001B830(struct W_1B830 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B830);
 #endif
 
-struct Page1BF00 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual s32 v24(); virtual void v28();
-    u8 pad4[0xC];
-    bool b10;
-    u8 pad11[3];
-    s32 w14;
-    bool b18;
+struct Page1BF00 : public W_1AC04 {
     u8 pad19[7];
     void (*cb20)(void);
     bool b24;
@@ -604,12 +596,12 @@ struct Page1BF00 {
         if (b10 && v24() != 0) {
             vC();
             Page1BF00 *prev = 0;
-            if (b18 && func_0000EF10((W_1AC04 *)this) == 0) {
-                prev = (Page1BF00 *)func_0000EFE4((W_1AC04 *)this);
+            if (b18 && func_0000EF10(this) == 0) {
+                prev = (Page1BF00 *)func_0000EFE4(this);
             }
             b10 = false;
             w14 = 0;
-            if (prev != 0 && func_0000EF10((W_1AC04 *)prev) == 0) {
+            if (prev != 0 && func_0000EF10(prev) == 0) {
                 prev->v28();
                 prev->v18();
             }

@@ -236,12 +236,12 @@ s32 func_00035950(u8 *a) {
 INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035950);
 #endif
 
-s32 func_000359B4(void *arg0) {
+s32 func_000359B4(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
-    temp_s1 = arg0 + 0x44;
+    temp_s1 = (s32)((u8 *)arg0 + 0x44);
     func_0002C600((VideoStateObj *)(temp_s1));
-    ((VideoWorkerCtrl *)arg0)->unk4C = 0;
+    arg0->unk4C = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
@@ -272,14 +272,14 @@ s32 VidQueOwner_14::Post_00035A34(s32 a1) {
     return 0;
 }
 
-s32 func_00035A70(void *arg0, s32 arg1) {
-    ((VideoWorker13C *)arg0)->unk13C = arg1;
+s32 func_00035A70(VideoWorker13C *arg0, s32 arg1) {
+    arg0->unk13C = arg1;
     return 0;
 }
 
-s32 func_00035A7C(void *arg0, s32 arg1) {
-    ((VideoPafBase *)arg0)->unkBase8 = arg1;
-    func_0002B9C0((s32) (arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
+s32 func_00035A7C(VideoPafBase *arg0, s32 arg1) {
+    arg0->unkBase8 = arg1;
+    func_0002B9C0((s32) ((u8 *)arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
 

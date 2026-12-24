@@ -527,12 +527,11 @@ s32 PSJSWidgetVal::Fn3(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
     PSJSWidgetObj *obj = self_v->ToObj();
     {
         PSJSWidgetLock lock;
-        PSJSWidgetVt *w = *(PSJSWidgetVt **)func_0003F340(obj->f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x58 / 4])(w, v);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
+            w->SetSize(v);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
@@ -582,12 +581,11 @@ s32 PSJSWidgetVal::Fn5(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSW
     PSJSWidgetObj *obj = self_v->ToObj();
     {
         PSJSWidgetLock lock;
-        PSJSWidgetVt *w = *(PSJSWidgetVt **)func_0003F340(obj->f1C);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
         if (w != 0) {
             vec4 v;
             v.x = r; v.y = g; v.z = b; v.w = a;
-            ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x50 / 4])(w, v);
-            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            w->SetColor(v);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));

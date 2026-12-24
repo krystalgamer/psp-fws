@@ -67,72 +67,48 @@ extern "C" {
 }
 
 #if FW_VERSION == 100
-struct PhMenuList_SS : public paf::PhWidget {
-    u8 f330;
-    u8 pad331[3];
-    float step334;
-    s32 count338;
-    s32 f33C;
-    s32 f340;
-    u8 pad344[8];
-    s32 top34C;
-    s32 f350;
-    float f354;
-    u8 pad358[0x6B4 - 0x358];
-    void *scroll6B4;
-    u8 pad6B8[0x6C8 - 0x6B8];
-    u8 dirty6C8;
-    u8 pad6C9[3];
-    s32 f6CC;
-    s32 sel6D0;
-    float curY6D4;
-    u8 pad6D8[0x6FC - 0x6D8];
-    paf::PhWidget *cursor6FC;
-};
-
-extern "C" void func_00079EC8(void *);
+extern "C" void func_00079EC8(paf::PhList *);
 
 s32 paf::PhMenuList::SetSelected(int idx) {
-    PhMenuList_SS *self = (PhMenuList_SS *)this;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    if (self->f330 == 0) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    if (idx < 0 || idx >= self->count338) {
+    if (idx < 0 || idx >= this->unk338) {
         return -1;
     }
-    if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        ((PhMenuList100 *)self)->SetItemCol(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if ((this->unk10 >> 4) & 1) {
+        ((PhMenuList100 *)this)->SetItemCol(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    ((PhMenuList100 *)self)->SetItemCol(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
-    self->sel6D0 = idx;
-    self->KillTimerCB(0x100000C);
-    self->dirty6C8 = 1;
-    self->curY6D4 = -self->step334 * (float)idx;
-    paf::PhWidget *c = self->cursor6FC;
-    c->SetPos_ontimer(vec4(0.0f, self->curY6D4, 0.0f, 1.0f), 0);
+    ((PhMenuList100 *)this)->SetItemCol(this->unk6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    this->unk6D0 = idx;
+    this->KillTimerCB(0x100000C);
+    this->unk6C8 = 1;
+    this->unk6D4 = -this->unk334 * (float)idx;
+    paf::PhWidget *c = this->unk6FC;
+    c->SetPos_ontimer(vec4(0.0f, this->unk6D4, 0.0f, 1.0f), 0);
     c->KillTimerCB(0x1000001);
-    self->KillTimerCB(0x100000A);
-    if (self->f6CC != -1) {
-        self->top34C = idx - self->f6CC;
+    this->KillTimerCB(0x100000A);
+    if (this->unk6CC != -1) {
+        this->unk34C = idx - this->unk6CC;
     } else {
-        s32 t = idx - self->f33C / 2;
-        self->top34C = t;
+        s32 t = idx - this->unk33C / 2;
+        this->unk34C = t;
         if (t < 0) {
-            self->top34C = 0;
-        } else if (t > self->count338 - self->f340) {
-            self->top34C = self->count338 - self->f340;
+            this->unk34C = 0;
+        } else if (t > this->unk338 - this->unk340) {
+            this->unk34C = this->unk338 - this->unk340;
         }
     }
-    self->f354 = (float)self->top34C;
-    func_00060BA0((PhListLayout_60BA0 *)self);
-    func_00060D24((PhList_60D24 *)self);
-    func_00079EC8(self);
-    if (self->scroll6B4 != 0) {
-        func_0007F134((u8 *)self->scroll6B4, self->f354);
+    this->scrollPos = (float)this->unk34C;
+    func_00060BA0(this);
+    func_00060D24(this);
+    func_00079EC8(this);
+    if (this->scroll != 0) {
+        func_0007F134((u8 *)this->scroll, this->scrollPos);
     }
-    ev.unkC = self->sel6D0;
-    self->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    ev.unkC = this->unk6D0;
+    this->DoCallBack(0x80006, (paf::PhEvent *)&ev);
     return 0;
 }
 #else
@@ -140,22 +116,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", _ZN3paf10PhMenuList11SetSelec
 #endif
 
 #if FW_VERSION == 100
-struct PhMenuList_7B6E8 : public paf::PhWidget {
-    u8 f330;
-    u8 pad331[3];
-    float step334;
-    s32 count338;
-    s32 f33C;
-    s32 f340;
-    u8 pad344[8];
-    s32 top34C;
-    s32 f350;
-    float f354;
-    float f358;
-    float f35C;
-    u8 pad360[0x6B4 - 0x360];
-    void *scroll6B4;
-    u8 pad6B8[0x6C8 - 0x6B8];
+struct PhMenuList_7B6E8 : public paf::PhList {
     bool dirty6C8;
     s32 f6CC;
     s32 sel6D0;
@@ -182,13 +143,13 @@ extern "C" void func_000679A4(void *, float, float, s32);
 
 s32 PhMenuList_7B6E8::Method(s32 idx) {
     PhMenuList_7B6E8 *self = this;
-    float bottom = self->f354 + (float)(self->f33C - 1);
+    float bottom = self->scrollPos + (float)(self->unk33C - 1);
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;
-    if (self->f330 == 0) {
+    if (self->unk330 == 0) {
         return -1;
     }
-    if (idx < 0 || idx >= self->count338) {
+    if (idx < 0 || idx >= self->unk338) {
         return -1;
     }
     if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
@@ -196,7 +157,7 @@ s32 PhMenuList_7B6E8::Method(s32 idx) {
     }
     ((PhMenuList100 *)self)->SetItemCol(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
     self->startY = self->curY;
-    self->endY = -self->step334 * fidx;
+    self->endY = -self->unk334 * fidx;
     self->startW = self->curW;
     self->startH = self->curH;
     self->sel6D0 = idx;
@@ -216,19 +177,19 @@ s32 PhMenuList_7B6E8::Method(s32 idx) {
     if ((u8)((paf::PhHandler *)self->cursor6FC)->IsTimerCB(0x1000002)) {
         self->cursor6FC->SetAnim(0x1000002, t100, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    if (fidx < self->f354 || bottom < fidx) {
-        self->f358 = self->f354;
-        self->top34C = idx;
-        self->f35C = fidx;
+    if (fidx < self->scrollPos || bottom < fidx) {
+        self->animStart = self->scrollPos;
+        self->unk34C = idx;
+        self->animEnd = fidx;
         if (bottom < fidx) {
-            self->top34C = idx - self->f33C + 1;
-            self->f35C = fidx - (float)(self->f33C - 1);
+            self->unk34C = idx - self->unk33C + 1;
+            self->animEnd = fidx - (float)(self->unk33C - 1);
         }
         float t200 = 200.0f;
         ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(self, 0x100000A, t200, 0.0f, 4, (void *)func_000610A4, 0);
         func_00079EC8(self);
-        if (self->scroll6B4 != 0) {
-            func_000679A4(self->scroll6B4, self->f35C, t200, 4);
+        if (self->scroll != 0) {
+            func_000679A4(self->scroll, self->animEnd, t200, 4);
         }
     }
     ev.unkC = self->sel6D0;

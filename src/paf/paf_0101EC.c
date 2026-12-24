@@ -1154,9 +1154,9 @@ s32 PSJSBuiltins::Dom_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, int a
     {
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 b = *(s32 *) (o + 0x24);
-        s32 a = *(s32 *) (o + 0x1C);
+        paf::View *a = *(paf::View **) (o + 0x1C);
         LkPageActivate lock(t0);
-        ((paf::View *)a)->PageActivate((void *)b);
+        a->PageActivate((void *)b);
     }
     *ret = *self;
     return 1;

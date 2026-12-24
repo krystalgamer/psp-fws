@@ -2452,6 +2452,15 @@ struct PafFile {
     u32 flags;
     void *buf;
 };
+
+struct ScePafFile {
+    s32 flags;
+    s32 fd;
+    u32 err;
+    s32 ungot;
+    s32 pos;
+    u8 buf[0x200C];
+};
 struct PafResBytes {
     u8 pad0[0xC];
     u8 bC, bD, bE, bF;
@@ -4626,6 +4635,25 @@ public:
     int SetDateFormat(int);
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
+    s32 unk330;
+    s32 unk334;
+    s32 order[7];
+    s32 dateFormat;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    u8 f364[0xC];
+    u8 f370[0xC];
+    datetime_t dt;
+    u8 sr[0x14];
+    void *digits[10];
+    void *slashTex;
+    void *colonTex;
+    s32 unk3C8;
+    PhWidget *sep0;
+    PhWidget *sep1;
+    u8 pad3D4[8];
+    PhWidget *widgets[3];
 };
 #else
 class PhClock {
@@ -5960,7 +5988,7 @@ extern s32 D_000E603C;
 extern struct PafMallocState *D_000E6040;
 extern s32 D_000E6044;
 extern s32 D_000E6048;
-extern M2C_UNK D_000E984C;
+extern struct ScePafFile D_000E984C[20];
 extern M2C_UNK D_000F58C0;
 extern s32 D_000FA518;
 extern s32 D_000FC140;
@@ -7715,19 +7743,17 @@ s32 func_0005E7C0(s32, s32, s32, s32);
 s32 func_0005EA94(s32, s32, s32);
 s32 func_0005ED68(s32, s32, s32, s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_0005D980(paf::PhWidget *, s32, float);
+s32 func_0005D980(paf::PhList *, s32, float);
 #else
 s32 func_0005D980(void *, s32, float);
 #endif
-#if FW_VERSION == 100
-struct PhListLayout_60BA0;
-void func_00060BA0(struct PhListLayout_60BA0 *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00060BA0(paf::PhList *);
 #else
 void func_00060BA0(void *);
 #endif
-#if FW_VERSION == 100
-struct PhList_60D24;
-void func_00060D24(struct PhList_60D24 *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00060D24(paf::PhList *);
 #else
 void func_00060D24(void *);
 #endif
@@ -9521,9 +9547,9 @@ void *func_000EFE8C(const void *s, s32 c, s32 n);
 int func_000F0050(const void *a, const void *b, s32 n);
 void func_000F006C(const void *src, void *dst, s32 n);
 s32 func_000F048C(void);
-void func_000F0914(void *arg0);
-s32 func_000F093C(void *arg0);
-s32 func_000F0970(void *arg0);
+void func_000F0914(struct ScePafFile *arg0);
+s32 func_000F093C(struct ScePafFile *arg0);
+s32 func_000F0970(struct ScePafFile *arg0);
 char *func_000F109C(const char *s, int c);
 void func_000F388C(u32 *arg0);
 void func_000F38C4(u32 *arg0);

@@ -3512,8 +3512,8 @@ Class_00043250::Class_00043250(const char *path)
     m764->v64(f95C);
     func_0002803C((VideoStateObj *)(&m29C), (s32) m764);
     func_000272A4((VideoStateObj *)(&m550), (s32) m764);
-    func_00035A7C(&m410, (s32) m764);
-    func_00035A70(&m410, ((s32 (*)(void)) func_00038E80)());
+    func_00035A7C((VideoPafBase *)&m410, (s32) m764);
+    func_00035A70((VideoWorker13C *)&m410, ((s32 (*)(void)) func_00038E80)());
     func_0002903C((s32) &m178, (s32) &m29C);
     func_00029064((s32) &m178, (s32) &m550);
     func_0003696C((s32) &m200, (s32) &m410);

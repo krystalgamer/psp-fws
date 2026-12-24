@@ -948,19 +948,18 @@ struct PhSpin_6998C {
 extern const float D_001063E8;
 
 void paf::PhSpin::InitSpin() {
-    PhSpin_6998C *self = (PhSpin_6998C *)this;
     float x;
-    if (self->flags350 & 1) {
-        x = self->f354 * 0.5f;
-    } else if (self->flags350 & 2) {
-        x = -self->f354 * 0.5f;
+    if (this->unk350 & 1) {
+        x = this->unk354 * 0.5f;
+    } else if (this->unk350 & 2) {
+        x = -this->unk354 * 0.5f;
     } else {
         x = 0.0f;
     }
-    ((paf::PhSPrim *)(&self->prim370))->SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)(&self->prim430))->SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)(&self->prim4F0))->SetStyle(0x10, vec4(x, D_001063E8, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)(&self->prim5B0))->SetStyle(0x10, vec4(x, D_001063E8, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    this->prim0.SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    this->prim1.SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    this->prim2.SetStyle(0x10, vec4(x, D_001063E8, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    this->prim3.SetStyle(0x10, vec4(x, D_001063E8, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_0006998C);

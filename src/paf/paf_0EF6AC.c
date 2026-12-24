@@ -25,7 +25,25 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093450);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093514);
 
 #if FW_VERSION == 100
-struct PhScrollObj;
+struct PhScrollAppear {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual s32 SetStyle(s32, s32, bool);
+};
+struct PhScrollObj {
+    u8 pad0[0x1E8];
+    PhScrollAppear *appear;
+    u8 pad1EC[0x144];
+    float unk330;
+    float f334;
+    float f338;
+    float unk33C;
+    float unk340;
+    float f344;
+    float unk348;
+};
 extern "C" void func_000EFA00(PhScrollObj *scroll);
 extern "C" s32 func_000935D8(u8 *scroll, float v) {
     if (v < 0.0f) {
@@ -50,18 +68,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000935D8);
 
 #if FW_VERSION == 100
 extern "C" void func_000EFB48(void *, void *);
-struct PhScrollEF900 {
-    u8 pad0[0x1E8];
-    void *unk1E8;
-    u8 pad1EC[0x144];
-    float unk330;
-    float unk334;
-    float unk338;
-    float unk33C;
-    float unk340;
-    float unk344;
-    float unk348;
-
+struct PhScrollEF900 : PhScrollObj {
     s32 SetValue(s32 a1, float val, float duration);
 };
 s32 PhScrollEF900::SetValue(s32 a1, float val, float duration) {
@@ -71,7 +78,7 @@ s32 PhScrollEF900::SetValue(s32 a1, float val, float duration) {
     if (val < 0.0f) {
         val = 0.0f;
     } else {
-        float maxVal = this->unk334 - this->unk338;
+        float maxVal = this->f334 - this->f338;
         if (maxVal < val) {
             val = maxVal;
         }
@@ -80,10 +87,10 @@ s32 PhScrollEF900::SetValue(s32 a1, float val, float duration) {
         duration = this->unk348;
     }
     this->unk340 = val;
-    this->unk344 = val;
+    this->f344 = val;
     this->unk33C = this->unk330;
     scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, a1, (void *) func_000EFB48, 0);
-    func_000EFA00((PhScrollObj *)this);
+    func_000EFA00(this);
     return 0;
 }
 #else
@@ -116,34 +123,6 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-struct PhScrollAppear {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual s32 SetStyle(s32, s32, bool);
-};
-struct PhScrollObj {
-    u8 pad0[0x1E8];
-    PhScrollAppear *appear;
-    u8 pad1EC[0x334 - 0x1EC];
-    float f334;
-    float f338;
-    u8 pad33C[8];
-    float f344;
-};
-
 extern "C" void func_000EFA00(PhScrollObj *scroll) {
     if (scroll->f344 > 0.0f) {
         scroll->appear->SetStyle(6, 0xD, true);
@@ -1164,19 +1143,18 @@ struct PhSpin_F18E8 {
 extern const float D_0012F780;
 
 void paf::PhSpin::InitSpin() {
-    PhSpin_F18E8 *self = (PhSpin_F18E8 *)this;
     float x;
-    if (self->flags350 & 1) {
-        x = self->f354 * 0.5f;
-    } else if (self->flags350 & 2) {
-        x = -self->f354 * 0.5f;
+    if (this->unk350 & 1) {
+        x = this->unk354 * 0.5f;
+    } else if (this->unk350 & 2) {
+        x = -this->unk354 * 0.5f;
     } else {
         x = 0.0f;
     }
-    ((paf::PhSPrim *)(&self->prim370))->SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)(&self->prim430))->SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)(&self->prim4F0))->SetStyle(0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)(&self->prim5B0))->SetStyle(0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    this->prim0.SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    this->prim1.SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    this->prim2.SetStyle(0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    this->prim3.SetStyle(0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F18E8);

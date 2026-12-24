@@ -20,10 +20,10 @@ void func_000024F0(N24F0 **);
 void func_000029F8(V_000029F8 *, int);
 struct S2B94; S2B94 *func_00002B94(S2B94 *, const char *, int);
 Ss_2F1C *func_00002F1C(Ss_2F1C *, Ss_2F1C *);
-void func_000050EC(s32, s32);
+void func_000050EC(s32, paf::PhHandler *);
 void func_00005338(paf::View *);
 void func_000053E4(int *);
-void func_00005D80(s32, s32, s32);
+void func_00005D80(s32, paf::PhHandler *, s32);
 int func_000090CC(void *, void *, int (*)(void *, void *), void *);
 void func_0000AFD8(void);
 void func_0000B004(void *);
@@ -3326,7 +3326,7 @@ void func_00005570(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000055A4(s32 arg0, s32 arg1, s32 arg2) {
-    func_00005D80(*func_0000ED54(arg2), arg0, arg2);
+    func_00005D80(*func_0000ED54(arg2), (paf::PhHandler *)arg0, arg2);
 }
 
 #if FW_VERSION == 100
@@ -3706,19 +3706,19 @@ void paf::View::PageInactivate(char const* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00005D80(s32 a0, s32 a1, s32 a2);
+extern "C" void func_00005D80(s32 a0, paf::PhHandler *a1, s32 a2);
 
-extern "C" void func_00005D80(s32 a0, s32 a1, s32 a2) {
-    s32 sp0;
+extern "C" void func_00005D80(s32 a0, paf::PhHandler *a1, s32 a2) {
+    paf::PhHandler *sp0;
     s32 *o;
     s32 *r;
     sp0 = a1;
     func_000050EC(a0, a1);
     o = (s32 *) operator new(0x18);
-    func_0000CB00(o, a0, sp0, a2);
-    r = ((s32 * (*)(s32, s32 *))func_0000B84C)(a0 + 0x44, &sp0);
+    func_0000CB00(o, a0, (s32)sp0, a2);
+    r = ((s32 * (*)(s32, paf::PhHandler **))func_0000B84C)(a0 + 0x44, &sp0);
     *r = (s32) o;
-    ((paf::PhHandler *)sp0)->SetCallBack(0x100004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005E10, (void *)a0);
+    sp0->SetCallBack(0x100004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005E10, (void *)a0);
     ((void(*)(s32 *))func_0000CBA8)(o);
 }
 #else
@@ -3729,7 +3729,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00005E10);
 
 #if FW_VERSION == 100
 void func_00005E10(s32 arg0, s32 arg1, s32 arg2) {
-    func_000050EC(arg2, arg0);
+    func_000050EC(arg2, (paf::PhHandler *)arg0);
 }
 #endif
 
@@ -3747,7 +3747,7 @@ void paf::View::PlayAnimSequence(paf::PhWidget *widget, char const *name) {
         sce_paf_private_printf("Error: unknown anim element - %s \n", name);
         return;
     }
-    func_00005D80((s32) this, (s32) widget, node);
+    func_00005D80((s32) this, widget, node);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc);
@@ -3756,16 +3756,16 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidget
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);
 #else
-extern "C" void func_000050EC(s32 a0, s32 a1);
+extern "C" void func_000050EC(s32 a0, paf::PhHandler *a1);
 
-extern "C" void func_000050EC(s32 a0, s32 a1) {
+extern "C" void func_000050EC(s32 a0, paf::PhHandler *a1) {
     s32 sp0[4];
     s32 sp10[4];
     s32 sp20[4];
     func_0000A870(sp0, a0 + 0x44, (s32) &a1);
     sp10[0] = 0;
     if (sp0[0] != 0) {
-        ((paf::PhHandler *)a1)->SetCallBack(0x100004, 0, 0);
+        a1->SetCallBack(0x100004, 0, 0);
         func_0000CBDC((struct Unk_func_0000CBDC_0 *) *(s32 *) (sp0[0] + 0x10));
         sp20[0] = sp0[0];
         func_0000A8A8(a0 + 0x44, sp20);
@@ -3796,10 +3796,10 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8PageRootEPKc);
 
 #if FW_VERSION == 100
 void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
-    void *scene = (void *)*func_0000ED54((s32)node);
+    paf::PhScene *scene = (paf::PhScene *)*func_0000ED54((s32)node);
     s32 k = 500;
-    void *cam = ((paf::PhScene *)scene)->GetCamera(0);
-    ((paf::PhCamera *)cam)->SetVirtualScreen((float)w, (float)h, (float)k);
+    paf::PhCamera *cam = (paf::PhCamera *)scene->GetCamera(0);
+    cam->SetVirtualScreen((float)w, (float)h, (float)k);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View20SetVirtualScreenSizeEPvii);
