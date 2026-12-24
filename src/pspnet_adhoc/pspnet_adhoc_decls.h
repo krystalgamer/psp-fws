@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "likely.h"
 
 typedef struct AdhocQueueNode {
     u8 pad0[8];
@@ -340,6 +341,7 @@ struct mbuf {
 #define m_dat M_dat.MH.MH_dat.MH_databuf
 #define M_EXT 0x0001
 #define M_CLUSTER 0x0008
+#define M_BCAST 0x0100
 #define MCLBYTES 0x800
 #define MCLINITREFERENCE(m) do { \
         (m)->m_ext.ext_prevref = (m); \
@@ -625,9 +627,11 @@ void sceNetFreeInternal(void *p);
 s32 sceNetGetLocalEtherAddr(SceNetEtherAddr *addr);
 u64 sceNetGetSystemClockUsec(void);
 void sceNetMAdj(struct mbuf *m, s32 len);
+void sceNetMCat(struct mbuf *m, struct mbuf *n);
 void sceNetMCopydata(struct mbuf *m, s32 off, s32 len, void *cp);
 struct mbuf *sceNetMFree(struct mbuf *m);
 void sceNetMFreem(struct mbuf *m);
+struct mbuf *sceNetMPullup(struct mbuf *m, s32 len);
 void *sceNetMallocInternal(u32 size);
 s32 sceNetMemcmp(const void *a, const void *b, s32 n);
 void *sceNetMemcpy(void *dst, const void *src, s32 n);

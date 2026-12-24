@@ -7,7 +7,9 @@
 #include "common.h"
 #include "threadman_decls.h"
 #include "k1.h"
+#include "k1_buf.h"
 
+#include "likely.h"
 #include "threadman_inline.h"
 
 #if FW_VERSION < 150
@@ -2786,7 +2788,84 @@ s32 sceKernelSuspendThread(SceUID thid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSuspendThread);
 #endif
 
+#if FW_VERSION < 150
+s32 sceKernelResumeThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 isIntr;
+    s32 intr;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (unlikely(thid == 0)) {
+        setK1(oldK1);
+        return 0x80020197;
+    }
+    isIntr = sceKernelIsIntrContext();
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (!isIntr && thread == g_threadmanInfo.currentThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020197;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x33, ra, 1, thid);
+    }
+    switch (thread->status) {
+    case THREAD_SUSPEND:
+        thread->status = THREAD_READY;
+        thread->next->prev = thread->prev;
+        thread->prev->next = thread->next;
+        if (!isIntr) {
+            func_0000F13C(thread, intr);
+        } else {
+            func_0000F034(thread);
+            g_threadmanInfo.nextThread = NULL;
+        }
+        ret = 0;
+        break;
+    case THREAD_WAITING_SUSPEND:
+        ret = 0;
+        thread->status = THREAD_WAITING;
+        break;
+    case THREAD_RUNNING:
+        if (g_threadmanInfo.dispatchDisabled == 2) {
+            g_threadmanInfo.dispatchDisabled = 1;
+            ret = 0;
+            break;
+        }
+        /* fallthrough */
+    case THREAD_READY:
+    case THREAD_WAITING:
+    case THREAD_STOPPED:
+    case THREAD_KILLED:
+        ret = 0x800201A5;
+        break;
+    default:
+        ret = 0x800201A5;
+        break;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelResumeThread);
+#endif
 
 #if FW_VERSION == 100
 s32 sceKernelSuspendAllUserThreads(void)
@@ -4326,7 +4405,46 @@ s32 sceKernelDeleteMbx(SceUID id) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", mbxAddMessage);
+s32 mbxAddMessage(SceMbx *mbx, SceWaitQ *wq, void *message) {
+    SceMbxMsgPacket *packet = message;
+    SceMbxMsgPacket *prev;
+    SceMbxMsgPacket *cur;
+
+    mbx->numMessages++;
+    if (mbx->lastMessage == NULL) {
+        mbx->lastMessage = packet;
+        mbx->lastMessage->next = packet;
+    } else if (!(wq->attr & 0x400)) {
+        if (!k1PtrOk(mbx->lastMessage->next)) {
+            return -1;
+        }
+        packet->next = mbx->lastMessage->next;
+        mbx->lastMessage->next = packet;
+        mbx->lastMessage = packet;
+    } else {
+        prev = mbx->lastMessage;
+        for (;;) {
+            cur = prev->next;
+            if (!k1PtrOk(prev->next)) {
+                return -1;
+            }
+            if (cur->msgPriority > packet->msgPriority) {
+                break;
+            }
+            prev = cur;
+            if (cur == mbx->lastMessage) {
+                mbx->lastMessage = packet;
+                break;
+            }
+        }
+        if (!k1PtrOk(prev->next)) {
+            return -1;
+        }
+        packet->next = prev->next;
+        prev->next = packet;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 270
@@ -4391,7 +4509,72 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSendMbx);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMbx);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMbxCB);
+#endif
 
+#if FW_VERSION < 270
+s32 sceKernelPollMbx(SceUID mbxid, void **pmsg) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceMbx *mbx;
+    SceMbxMsgPacket *msg;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    ret = k1IsUserMode() && (s32)((u32)pmsg | ((u32)pmsg + 4)) < 0;
+    if (ret) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = sceKernelGetUIDcontrolBlockWithType(mbxid, g_threadmanInfo.uidMbxType, &uid);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019B;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    mbx = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMbxType, SceMbx);
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x4C, ra, 2, mbxid, pmsg);
+    }
+    if (mbx->numMessages > 0) {
+        if (!k1PtrOk(mbx->lastMessage->next) || !k1PtrOk(mbx->lastMessage->next->next)) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x800200D3;
+        }
+        msg = mbx->lastMessage->next;
+        mbx->numMessages--;
+        if (msg == msg->next) {
+            mbx->lastMessage = NULL;
+        } else {
+            mbx->lastMessage->next = msg->next;
+        }
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0, ra, 2, " rcvmsg = 0x%x", msg);
+        }
+        *pmsg = msg;
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0, ra, 1, "sceKernelPollMbx nomsg");
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0x800201B2;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelPollMbx);
 #endif
 
@@ -4488,7 +4671,7 @@ s32 sceKernelReferMbxStatus(SceUID mbxid, SceKernelMbxInfo *info) {
     tmp->numWaitThreads = wq->numWaitThreads;
     tmp->numMessages = mbx->numMessages;
     if (mbx->lastMessage != NULL) {
-        tmp->firstMessage = *mbx->lastMessage;
+        tmp->firstMessage = mbx->lastMessage->next;
     }
     size = info->size;
     if (tmp->size < size) {

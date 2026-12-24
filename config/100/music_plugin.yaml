@@ -227,6 +227,7 @@ segments:
       - [0x61038, .rodata, music_plugin_055D64]
       - [0x61180, rodata]
       - [0x61188, .rodata, music_plugin_00057054]
+      - [0x6119C, rodata]
       - [0x611A8, .rodata, music_plugin_000574C4]
       - [0x611C0, rodata]
       - [0x611C8, .rodata, music_plugin___pack_f]

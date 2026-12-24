@@ -470,7 +470,7 @@ typedef struct SceAlarm {
 
 /* "Fpl" uid type data (partial) */
 typedef struct SceFpl {
-    u32 unk0;
+    void *opt; /* 0x00 */
     u8 *pool; /* 0x04 */
     void **freeList; /* 0x08: last free block of a ring */
     u8 *unkC; /* 0x0C */
@@ -499,7 +499,7 @@ typedef struct SceSysmemPartitionInfo {
 typedef struct SceMbx {
     u32 unk0;
     s32 numMessages; /* 0x04 */
-    void **lastMessage; /* 0x08: messages form a ring; lastMessage[0] is the first */
+    SceMbxMsgPacket *lastMessage; /* 0x08: messages form a ring; lastMessage->next is the first */
 } SceMbx;
 
 /* saved register context (partial) */
@@ -727,7 +727,7 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue unk5C4; /* 0x5C4: free Delay uids */
     SceThreadQueue unk5CC; /* 0x5CC: thread event handlers */
     SceThreadQueue sleepingThreads; /* 0x5D4 */
-    u8 unk5DC[0x5E4 - 0x5DC];
+    SceThreadQueue delayedThreads; /* 0x5DC */
     SceThreadQueue dormantThreads; /* 0x5E4 */
     SceThreadQueue suspendedThreads; /* 0x5EC */
     u8 unk5F4[0x5FC - 0x5F4];

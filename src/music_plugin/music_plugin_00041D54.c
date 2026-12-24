@@ -28,12 +28,12 @@ void func_00041DA8(s32 arg0) {
     func_00041C40(arg0);
 }
 
-void func_00041DC4(s32 arg0) {
-    func_00041C5C(arg0);
+u32 func_00041DC4(s32 arg0) {
+    return func_00041C5C(arg0);
 }
 
-void func_00041DE0(s32 arg0) {
-    func_00041C78(arg0);
+s32 func_00041DE0(s32 arg0) {
+    return func_00041C78(arg0);
 }
 
 void func_00041DFC(s32 arg0) {
@@ -44,8 +44,8 @@ void func_00041E18(s32 arg0) {
     func_00041CB0(arg0);
 }
 
-void func_00041E34(s32 arg0) {
-    func_00041CCC(arg0);
+s32 func_00041E34(s32 arg0) {
+    return func_00041CCC(arg0);
 }
 #endif
 
