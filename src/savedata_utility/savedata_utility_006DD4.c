@@ -549,12 +549,12 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
             void *item;
             SuWidget *c;
             s32 r;
-            void *ent;
+            SdSaveEntry *ent;
             if (obj->list->itemCount != 0) {
                 idx = obj->list->curIndex;
             }
             item = func_00016C7C(l, idx);
-            ent = ((SuListItem *)item)->entry;
+            ent = (SdSaveEntry *)((SuListItem *)item)->entry;
             r = func_00013CDC(obj->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
                 c = (SuWidget *)(w->FindChild((const char *) r, 0));
@@ -562,7 +562,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
                     return;
                 }
             }
-            if (((SdSaveEntry *)ent)->state != 3) {
+            if (ent->state != 3) {
                 r = func_00013CDC(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
                     c = (SuWidget *)(w->FindChild((const char *) r, 0));
@@ -2384,10 +2384,10 @@ void func_0000D414(void *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000D414(void *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->unk10;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00027518)));
+    temp_a0 = (SuHost *)((SuListPage *)(arg0))->ctx->unk10;
+    temp_v0 = ((s32) temp_a0->GetView20()->paf::View::PageRoot((char const*) (&D_00027518)));
     if (temp_v0 == 0) {
 
     } else {
@@ -2442,10 +2442,10 @@ void func_0000D5FC(void *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000D5FC(void *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->unk10;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView20()->paf::View::PageRoot((char const*) (&D_00027518)));
+    temp_a0 = (SuHost *)((SuListPage *)(arg0))->ctx->unk10;
+    temp_v0 = ((s32) temp_a0->GetView20()->paf::View::PageRoot((char const*) (&D_00027518)));
     if (temp_v0 == 0) {
 
     } else {
@@ -2488,10 +2488,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000819C);
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00008210(SuListPage *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)arg0->ctx->host;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_00021ABC)));
+    temp_a0 = (SuHost *)arg0->ctx->host;
+    temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_00021ABC)));
     if (temp_v0 == 0) {
 
     } else {
@@ -2504,10 +2504,10 @@ void func_00008210(SuListPage *arg0) {
 #if FW_VERSION < 150
 void func_00008210(SuListPage *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->host;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001F958)));
+    temp_a0 = (SuHost *)arg0->ctx->host;
+    temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F958)));
     if (temp_v0 == 0) {
 
     } else {
@@ -2518,24 +2518,24 @@ void func_00008210(SuListPage *arg0) {
 
 #if FW_VERSION == 100
 void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    void *s = ((SuListPage *)(arg))->ctx;
-    if (((SuPageCtx *)(s))->unk51 != 0) {
+    SuPageCtx *s = (SuPageCtx *)((SuListPage *)(arg))->ctx;
+    if (s->unk51 != 0) {
         return;
     }
     s32 idx;
-    if (func_0000ABD8((SuStateObj *)(((SuPageCtx *)(s))->jobMgr)) != 0) {
+    if (func_0000ABD8((SuStateObj *)(s->jobMgr)) != 0) {
         return;
     }
     idx = -1;
-    paf::PhXmList *l = (paf::PhXmList *)(((SuListPage *)(s))->ctx);
+    paf::PhXmList *l = s->list;
     if (l->itemCount != 0) {
         idx = l->curIndex;
     }
-    SuEntry34 *e = func_000098BC(((SuPageCtx *)s)->table, idx);
-    func_0000BBD4((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50, (SuPageCtx *) s, e, idx);
+    SuEntry34 *e = func_000098BC(s->table, idx);
+    func_0000BBD4((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50, s, e, idx);
     float f = D_0001F924;
     w->SetInterval(0x65, f, func_0000BF98, ((SuJobCtx *)arg)->unk50);
-    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) ((SuListItem *)(s))->entry)[9])(((SuListItem *)(s))->entry);
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) s->host)[9])(s->host);
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F958);
     if (pg != 0) {
         pg->KillTimerCB(0xDC);
