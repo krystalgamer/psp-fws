@@ -1038,8 +1038,7 @@ struct MemStreamBF0B4 {
     u32 pos;
 };
 extern "C" s64 sceIoLseek(s32, s64, s32);
-extern "C" s32 func_000BF0B4(Cb44C8 *ctx_, u32 mode, s32 handle, s32 offset_) {
-    FontStreamCtxBF0B4 *ctx = (FontStreamCtxBF0B4 *)ctx_;
+extern "C" s32 func_000BF0B4(FontStreamCtxBF0B4 *ctx, u32 mode, s32 handle, s32 offset_) {
     u32 offset = (u32)offset_;
     s32 ret;
     switch (mode) {

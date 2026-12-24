@@ -7,7 +7,8 @@
 #define PAF_PHEVENT_INLINE_DTOR 1
 #define PAF_OWN_func_000C517C
 #include "paf_decls.h"
-extern "C" void func_000C517C(void *a, int n);
+struct V_000C517C { void **d; int n; int cap; };
+extern "C" void func_000C517C(V_000C517C *a, int n);
 
 Class_00199150::~Class_00199150() {
 }
@@ -1448,7 +1449,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4FDC);
 #endif
 
 #if FW_VERSION == 100
-struct V_501C { void **d; int n; int cap; };
+struct V_501C : public V_000C517C {};
 struct It_501C { void **p; It_501C(void **q) : p(q) {} It_501C(const It_501C &o) : p(o.p) {}
     int operator-(const It_501C &o) const { return p - o.p; }
     It_501C operator+(int n) const { return It_501C(p + n); } };
@@ -1476,7 +1477,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
 #endif
 
 #if FW_VERSION == 100
-struct VP000C5108 { s32 *data; s32 n; s32 cap; 
+struct VP000C5108 : public V_000C517C {
     void Fn_000C5108(s32 *x);
 };
 void VP000C5108::Fn_000C5108(s32 *x) {
@@ -1486,7 +1487,7 @@ void VP000C5108::Fn_000C5108(s32 *x) {
         n = this->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
-    s32 *d = this->data + n;
+    s32 *d = (s32 *)this->d + n;
     if (d != 0) *d = *x;
     this->n = n + 1;
 }
@@ -1495,9 +1496,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 #endif
 
 #if FW_VERSION == 100
-struct V_000C517C { void **d; int n; int cap; };
-extern "C" void func_000C517C(void *a_, int n) {
-    V_000C517C *a = (V_000C517C *)a_;
+extern "C" void func_000C517C(V_000C517C *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

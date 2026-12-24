@@ -9870,7 +9870,8 @@ s32 func_000890E8(s32, s32);
 void func_00089198(void);
 void func_0008A1C8(VecHeader *arg0);
 #if FW_VERSION == 100
-void func_0008A2D0(void *a, int n);
+struct V_0008A2D0;
+void func_0008A2D0(struct V_0008A2D0 *a, int n);
 #else
 s32 func_0008A2D0(s32, s32);
 #endif
@@ -11363,7 +11364,8 @@ typedef struct W86B W86B; struct W86B { W86D ec[2]; u8 pad; u8 n; };
 typedef struct W86C W86C; struct W86C { u8 pad[0x88]; u8 n; };
 s32 func_000FCE90(W86C *, W86B *);
 #if FW_VERSION == 100
-void func_000FDE34(void *, void *);
+struct ADE34;
+void func_000FDE34(struct ADE34 *, void *);
 #else
 M2C_UNK func_000FDE34(s32, M2C_UNK);
 #endif

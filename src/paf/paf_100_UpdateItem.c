@@ -985,8 +985,7 @@ struct ODE34 { VDE34 *vt; };
 struct PDE34 { WDE34 *vt; };
 struct ADE34 { char p[0x1c]; void *x1c; PDE34 *x20; ODE34 *x24; };
 
-void func_000FDE34(void *a_, void *v) {
-    ADE34 *a = (ADE34 *) a_;
+void func_000FDE34(ADE34 *a, void *v) {
     a->x24->vt->f(a->x24, 0x12, v);
     if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
     if (a->x1c) func_000CE9D0((s32) a->x1c, 0x12, (s32) v);
