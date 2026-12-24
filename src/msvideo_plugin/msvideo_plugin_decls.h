@@ -2508,7 +2508,8 @@ typedef struct MsvTrackList {
 } MsvTrackList;
 
 typedef struct MsvPlayerCtrl {
-    u8 pad0[8];
+    u8 pad0[4];
+    s32 unk4;
     void **iface08;
     u8 padC[8];
     s32 unk14;
