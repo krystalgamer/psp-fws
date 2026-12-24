@@ -720,11 +720,15 @@ s32 func_00014608(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
-    var_v0 = D_0007E584;
+    var_v0 = (s32) D_0007E584;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x80)));
         func_00019444(temp_v0, arg0, arg1);
+#if FW_VERSION == 100
+        D_0007E584 = (MsvTimeJumpPage *) temp_v0;
+#else
         D_0007E584 = temp_v0;
+#endif
         var_v0 = temp_v0;
     }
     return var_v0;

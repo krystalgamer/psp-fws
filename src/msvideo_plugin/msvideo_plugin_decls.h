@@ -2489,10 +2489,23 @@ typedef struct MsvSubEntry34 {
 } MsvSubEntry34;
 
 typedef struct MsvOsdPanel {
-    u8 pad0[0x74];
+    s32 w0;
+    void *view;
+    u8 pad8[8];
+    u8 unk10;
+    u8 pad11[0x70 - 0x11];
+    s32 unk70;
     void *unk74;
-    u8 pad78[0xF0 - 0x78];
+    u8 pad78[0x88 - 0x78];
+    void *texA[13];
+    void *texB[13];
     s32 unkF0;
+    u8 padF4[0xC];
+#ifdef __cplusplus
+    vec4 pos100;
+#else
+    u8 pos100[0x10];
+#endif
 } MsvOsdPanel;
 
 typedef struct MsvNode5B {
@@ -2511,12 +2524,16 @@ typedef struct MsvPlayerCtrl {
     u8 pad0[4];
     s32 unk4;
     void **iface08;
-    u8 padC[8];
-    s32 unk14;
+    void *iface0C;
+    s32 unk10;
+    MsvOsdPanel *unk14;
     u8 unk18;
     u8 pad19[7];
-    s8 unk20;
-    u8 pad21[0x13];
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0xA];
+    s32 unk2C;
+    long unk30;
     u8 unk34;
     u8 unk35;
     u8 unk36;
@@ -2525,12 +2542,14 @@ typedef struct MsvPlayerCtrl {
     s32 unk3C;
     s32 unk40;
     s32 unk44;
-    u8 pad48[5];
+    u32 unk48;
+    u8 unk4C;
     u8 unk4D;
     u8 unk4E;
     u8 pad4F[0x401 + LAYOUT_103_P8];
     s32 unk450;
-    u8 pad454[0x2C - LAYOUT_103_P8];
+    u8 pad454[0x28 - LAYOUT_103_P8];
+    void (*cb47C)(void);
     u8 unk480;
 } MsvPlayerCtrl;
 
@@ -6024,7 +6043,32 @@ extern struct Unk_D_000663E8 *D_000663E8;
 extern struct Unk_D_000663F8 *D_000663F8;
 extern s32 D_0006645C;
 extern s32 D_0007E540;
+#ifdef __cplusplus
+struct W_1AC04 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual s32 v18(); virtual void v1C();
+    virtual void v20(); virtual s32 v24(); virtual s32 v28();
+    u8 pad4[0xC];
+    u8 b10;
+    u8 pad11[3];
+    s32 w14;
+    u8 b18;
+};
+
+struct MsvTimeJumpPage : public W_1AC04 {
+    u8 pad19[7];
+    void *f20;
+    paf::PhDispatcher *disp24;
+    u8 pad28[0x54];
+    VideoStateObj *sub7C;
+};
+#endif
+
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern MsvTimeJumpPage *D_0007E584;
+#else
 extern s32 D_0007E584;
+#endif
 extern struct Unk_D_0007E590 *D_0007E590;
 extern s32 D_0007E594;
 extern s32 D_0007E598;
@@ -7680,7 +7724,12 @@ s32 func_000290A8(void);
 s32 func_000290B0(void);
 s32 func_000294D8(s32 **arg0);
 s32 func_0002952C(void *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+struct Obj2A8E4;
+s32 func_000296D0(Obj2A8E4 *);
+#else
 s32 func_000296D0(s32 *);
+#endif
 void func_00029CE0(s32 arg0);
 void func_00029CFC(s32 arg0);
 void func_00029D18(s32 arg0);
@@ -8694,7 +8743,7 @@ struct E5A { u8 f; u8 pad[0x1F]; };
 struct T5A { u8 pad[0xAB8]; E5A *tab; u8 pad2[4]; u32 cnt; };
 extern "C" s32 func_0005A548(T5A *, u32);
 
-struct Obj2A8E4 { u8 p0[0xC]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x20]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
+struct Obj2A8E4 { void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x10]; u32 m5C; u8 p60[0xC]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
 
 struct B28 { s32 w[10]; };
 struct O11F58 { u8 p0[0x40]; u8 x40[0x77C]; B28 x7BC; };

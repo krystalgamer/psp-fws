@@ -956,12 +956,7 @@ s32 func_000349F4(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-struct Ctx34A3C {
-    void *mp4;
-    u8 pad04[0x58];
-    u32 m5C;
-    u8 pad60[0x134];
-    s32 fd;
+struct Ctx34A3C : public Obj2A8E4 {
     s32 Method_34A3C(const char *path);
 };
 extern "C" s32 func_00013974(const char *, s32 *);
@@ -975,19 +970,19 @@ s32 Ctx34A3C::Method_34A3C(const char *path) {
     if (sce_paf_private_strlen((s32)path) == 0) {
         return 1;
     }
-    func_000296D0((s32 *)this);
-    func_0002A8E4((Obj2A8E4 *)this);
+    func_000296D0(this);
+    func_0002A8E4(this);
     u32 aInfo[8];
     u32 vInfo[12];
     s32 fd;
     u32 v54, v58, v5C;
     if (func_00013974(path, &fd) != 0) {
-        this->fd = -1;
+        this->w194 = -1;
         return 1;
     }
-    this->fd = fd;
+    this->w194 = fd;
     if (func_00038890(this) != 0) goto err1;
-    if (func_0002BAE0((VideoStateObj *) this->mp4, this->fd) != 0) goto err1;
+    if (func_0002BAE0((VideoStateObj *) this->mp4, this->w194) != 0) goto err1;
     if (func_0002C304((VideoStateObj *)(this->mp4), (s32)&v54) != 0) goto err1;
     if (func_0002C18C((s32 *)this->mp4, 0x4D534E56, (s32 *)&v58) != 0) goto err1;
     if (v58 != 1) goto err5;
@@ -1000,10 +995,10 @@ s32 Ctx34A3C::Method_34A3C(const char *path) {
     if (aInfo[1] != 0x6D703461) goto err5;
     return 0;
 err5:
-    func_000296D0((s32 *)this);
+    func_000296D0(this);
     return 5;
 err1:
-    func_000296D0((s32 *)this);
+    func_000296D0(this);
     return 1;
 }
 #elif FW_VERSION < 250
@@ -1014,22 +1009,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034A3C);
 #if FW_VERSION == 100
 extern "C" s32 func_000389A4(s32 a0);
 extern "C" s32 func_00018954(s32 a0);
-s32 func_000296D0(s32 *arg0) {
+s32 func_000296D0(Obj2A8E4 *arg0) {
     s32 t;
     if (arg0 == NULL) {
         return 1;
     }
-    if (*arg0 != 0) {
-        func_000389A4(*arg0);
+    if (arg0->mp4 != 0) {
+        func_000389A4((s32)arg0->mp4);
     }
-    t = arg0[0x65];
-    *arg0 = 0;
+    t = arg0->w194;
+    arg0->mp4 = 0;
     if (t >= 0) {
         if (func_00018954(t) != 0) {
             return 1;
         }
     }
-    arg0[0x65] = -1;
+    arg0->w194 = -1;
     return 0;
 }
 #else
