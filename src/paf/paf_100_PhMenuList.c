@@ -297,7 +297,7 @@ s32 paf::PhMenuList::HandleKeyEvent(paf::PhEvent *ev) {
             {
                 s32 idx = unk6D0;
                 s32 m = idx % (unk33C + 1);
-                u8 *o = **(u8 ***) ((u8 *) unk6B8 + (m << 4));
+                u8 *o = **(u8 ***) ((u8 *) rows.data + (m << 4));
                 if (*(s32 *) (o + 0x1EC) == 2) {
                     DoCallBack(0x80007, ev);
                     idx = unk6D0;

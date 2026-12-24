@@ -93,7 +93,7 @@ struct PhList_SS {
     Vec_SS<Vec_SS<Item_SS *> > rows;
 };
 
-#define ROWS_SS (*(Vec_SS<Vec_SS<Item_SS *> > *)&this->unk6B8)
+#define ROWS_SS (*(Vec_SS<Vec_SS<Item_SS *> > *)&this->rows)
 int paf::PhList::SetShowState(int a1, int a2) {
     s32 ret = 0;
     s32 col = a1 & 0xFFFF;
@@ -245,11 +245,9 @@ void func_0008A1D8(void *, s32);
 void func_0008E09C(Vec_8E09C *, s32);
 void func_00093450(void *, float);
 void func_00093514(void *, float);
-struct PhListLayout_E8714;
-void func_000E8714(PhListLayout_E8714 *);
+void func_000E8714(paf::PhList *);
 void func_000E8898(PhList_E8898 *);
-struct PhListLayout_8DF84;
-void func_0008DF84(PhListLayout_8DF84 *);
+void func_0008DF84(paf::PhList *);
 }
 
 s32 PhList_8CE10::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
@@ -351,27 +349,8 @@ s32 Lst_E700C::Method(s32 idx) {
 #if FW_VERSION == 100
 extern "C" void func_00093450(void *, float);
 extern "C" void func_00093514(void *, float);
-extern "C" void func_000E8714(PhListLayout_E8714 *);
-extern "C" void func_0008DF84(PhListLayout_8DF84 *);
-
-struct PhListVtbl_8D378 {
-    void *pad[0xD0 / 4];
-    void (*vD0)(void *, s32, s32);
-};
-
-struct PhListLayout_8D378 {
-    PhListVtbl_8D378 *vptr;
-    u8 pad4[0x330 - 0x4];
-    u8 unk330;
-    u8 pad331[7];
-    s32 itemNum;
-    s32 maxShow;
-    s32 showNum;
-    s32 unk344;
-    s32 unk348;
-    u8 pad34C[0x6B4 - 0x34C];
-    paf::PhWidget *scroll;
-};
+extern "C" void func_000E8714(paf::PhList *);
+extern "C" void func_0008DF84(paf::PhList *);
 
 int paf::PhList::PushBackItem(int count) {
     s32 oldNum = this->unk338;
@@ -402,9 +381,9 @@ int paf::PhList::PushBackItem(int count) {
         if (this->scroll != 0) {
             func_00093514(this->scroll, (float)(this->unk340 - 1));
         }
-        func_000E8714((PhListLayout_E8714 *)this);
+        func_000E8714(this);
     }
-    func_0008DF84((PhListLayout_8DF84 *)this);
+    func_0008DF84(this);
     this->vfuncD0(oldNum, idx);
     return 0;
 }
@@ -416,61 +395,24 @@ INCLUDE_ASM("nonmatchings/paf_08C8F4", _ZN3paf6PhList12PushBackItemEi);
 extern "C" void func_000E8E10(s32 *);
 extern "C" void func_000E8E64(void *);
 
-struct PhListRow_8D490 {
-    paf::PhWidget **data;
-    u32 count;
-    u32 cap;
-    u32 unkC;
-    paf::PhWidget *&operator[](u32 j) { return data[j]; }
-};
-
-struct PhListVec_8D490 {
-    PhListRow_8D490 *data;
-    u32 count;
-    u32 cap;
-    u32 unkC;
-    PhListRow_8D490 &operator[](u32 i) { return data[i]; }
-};
-
-struct PhListVtbl_8D490 {
-    void *pad[0xC8 / 4];
-    int (*vC8)(void *, int, int, int, int);
-};
-
-struct PhListLayout_8D490 {
-    PhListVtbl_8D490 *vptr;
-    u8 pad4[0x330 - 0x4];
-    u8 unk330;
-    u8 pad331[0x33C - 0x331];
-    s32 unk33C;
-    u8 pad340[0x34C - 0x340];
-    s32 unk34C;
-    s32 unk350;
-    u8 pad354[0x6B0 - 0x354];
-    void *unk6B0;
-    void *unk6B4;
-    PhListVec_8D490 rows;
-};
-
 int paf::PhList::SetItemNum(int num) {
-    PhListLayout_8D490 *self = (PhListLayout_8D490 *)this;
-    if (self->unk330 == 0) {
+    if (this->unk330 == 0) {
         return -1;
     }
     if (num <= 0) {
         return -1;
     }
-    PhListVec_8D490 *rows = &self->rows;
+    paf::PhListVec *rows = &this->rows;
     for (u32 i = 0; i < rows->count; i++) {
-        for (u32 j = 0; j < self->rows[i].count; j++) {
-            self->rows[i][j]->DestroyWidget();
+        for (u32 j = 0; j < this->rows[i].count; j++) {
+            this->rows[i][j]->DestroyWidget();
         }
-        func_000E8E10((s32 *)&self->rows[i]);
+        func_000E8E10((s32 *)&this->rows[i]);
     }
     func_000E8E64(rows);
-    func_0007DD34((int)self->unk6B0);
-    self->unk330 = 0;
-    return self->vptr->vC8(this, num, self->unk33C, self->unk34C, self->unk350);
+    func_0007DD34((int)this->unk6B0);
+    this->unk330 = 0;
+    return this->vfuncC8(num, this->unk33C, this->unk34C, this->unk350);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_08C8F4", _ZN3paf6PhList10SetItemNumEi);
@@ -774,30 +716,15 @@ INCLUDE_ASM("nonmatchings/paf_08C8F4", func_000E8348);
 #endif
 
 #if FW_VERSION == 100
-struct PhListLayout_E8714 {
-    void *vptr;
-    u8 pad4[0x334 - 0x4];
-    float rowH;
-    s32 itemNum;
-    s32 maxShow;
-    s32 showNum;
-    u8 pad344[0x354 - 0x344];
-    float scrollPos;
-    u8 pad358[0x360 - 0x358];
-    u32 flags;
-    u8 pad364[0x6B0 - 0x364];
-    paf::PhWidget *unk6B0;
-};
-
-extern "C" void func_000E8714(PhListLayout_E8714 *list) {
-    u32 flags = list->flags;
+extern "C" void func_000E8714(paf::PhList *list) {
+    u32 flags = list->flags360;
     float y;
     if (flags & 0x20) {
-        y = list->rowH * (list->scrollPos + (float)list->maxShow - 1.0f);
+        y = list->unk334 * (list->scrollPos + (float)list->unk33C - 1.0f);
     } else if (flags & 0x10) {
-        y = list->rowH * list->scrollPos;
+        y = list->unk334 * list->scrollPos;
     } else {
-        y = list->rowH * (list->scrollPos + (float)(list->maxShow - 1) * 0.5f);
+        y = list->unk334 * (list->scrollPos + (float)(list->unk33C - 1) * 0.5f);
     }
     paf::PhWidget *w = list->unk6B0;
     vec4 pos;
@@ -812,35 +739,18 @@ extern "C" void func_000E8714(PhListLayout_E8714 *list) {
 INCLUDE_ASM("nonmatchings/paf_08C8F4", func_000E8714);
 #endif
 
-extern "C" void func_000E8714(PhListLayout_E8714 *);
+extern "C" void func_000E8714(paf::PhList *);
 
 #if FW_VERSION == 100
-struct Prim_E8898 {
-    u8 pad[0xC0];
-    void SetStyle(s32 id, const vec4 &v) {
-        ((paf::PhSPrim *)(this))->SetStyle(id, v);
-    }
-};
-
-struct PhList_E8898 {
-    u8 pad0[0x334];
-    float f334;
-    u8 pad338[4];
-    s32 f33C;
-    u8 pad340[0x20];
-    u32 f360;
-    u8 pad364[0x4C];
-    Prim_E8898 prim[4];
-    u8 pad6B0[4];
-    s32 f6B4;
+struct PhList_E8898 : public paf::PhList {
     void Update();
 };
 
 void PhList_E8898::Update() {
-    if (this->f6B4 != 0) {
+    if (this->scroll != 0) {
         return;
     }
-    u32 flags = this->f360;
+    u32 flags = this->flags360;
     float x;
     if (flags & 1) {
         x = 6.0f;
@@ -849,7 +759,7 @@ void PhList_E8898::Update() {
     } else {
         x = 0.0f;
     }
-    float h = this->f334 * (float)(this->f33C - 1);
+    float h = this->unk334 * (float)(this->unk33C - 1);
     float top, bot;
     if (flags & 0x20) {
         top = h + 12.0f;
@@ -863,19 +773,19 @@ void PhList_E8898::Update() {
     }
     {
         vec4 v0 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
-        this->prim[0].SetStyle(0x10, v0);
+        this->arrows[0].SetStyle(0x10, v0);
     }
     {
         vec4 v1 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
-        this->prim[1].SetStyle(0x10, v1);
+        this->arrows[1].SetStyle(0x10, v1);
     }
     {
         vec4 v2 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
-        this->prim[2].SetStyle(0x10, v2);
+        this->arrows[2].SetStyle(0x10, v2);
     }
     {
         vec4 v3 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
-        this->prim[3].SetStyle(0x10, v3);
+        this->arrows[3].SetStyle(0x10, v3);
     }
 }
 #else
@@ -883,41 +793,23 @@ INCLUDE_ASM("nonmatchings/paf_08C8F4", func_000E8898);
 #endif
 
 #if FW_VERSION == 100
-struct PhListLayout_8DF84 {
-    void *vptr;
-    u8 pad4[0x338 - 0x4];
-    s32 itemNum;
-    s32 maxShow;
-    s32 showNum;
-    s32 unk344;
-    s32 unk348;
-    s32 topIdx;
-    u8 pad350[0x3B0 - 0x350];
-    u8 arrow0[0xC0];
-    u8 arrow1[0xC0];
-    u8 arrow2[0xC0];
-    u8 arrow3[0xC0];
-    u8 pad6B0[4];
-    void *scroll;
-};
-
-extern "C" void func_0008DF84(PhListLayout_8DF84 *list) {
+extern "C" void func_0008DF84(paf::PhList *list) {
     if (list->scroll != 0) {
         return;
     }
-    if (list->topIdx > 0) {
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow0, 0xD, 1);
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow1, 0xD, 1);
+    if (list->unk34C > 0) {
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[0], 0xD, 1);
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[1], 0xD, 1);
     } else {
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow0, 0xD, 0);
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow1, 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[0], 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[1], 0xD, 0);
     }
-    if (list->topIdx < list->itemNum - list->maxShow) {
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow2, 0xD, 1);
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow3, 0xD, 1);
+    if (list->unk34C < list->unk338 - list->unk33C) {
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[2], 0xD, 1);
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[3], 0xD, 1);
     } else {
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow2, 0xD, 0);
-        ((void (*)(int, int, int))func_00069234)((int)list->arrow3, 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[2], 0xD, 0);
+        ((void (*)(int, int, int))func_00069234)((int)&list->arrows[3], 0xD, 0);
     }
 }
 #else

@@ -464,74 +464,50 @@ extern "C" void func_0008D798(PhMenuList100 *, s32, s32);
 #endif
 
 #if FW_VERSION == 100
-struct PhMenuList_SS : public paf::PhWidget {
-    u8 f330;
-    u8 pad331[3];
-    float step334;
-    s32 count338;
-    s32 f33C;
-    s32 f340;
-    u8 pad344[8];
-    s32 top34C;
-    s32 f350;
-    float f354;
-    u8 pad358[0x6B4 - 0x358];
-    void *scroll6B4;
-    u8 pad6B8[0x6C8 - 0x6B8];
-    u8 dirty6C8;
-    u8 pad6C9[3];
-    s32 f6CC;
-    s32 sel6D0;
-    float curY6D4;
-    u8 pad6D8[0x6FC - 0x6D8];
-    paf::PhWidget *cursor6FC;
-};
-
 extern "C" void func_000E8714(void *);
 extern "C" void func_000E8898(void *);
 extern "C" void func_0008DF84(void *);
 
 s32 paf::PhMenuList::SetSelected(int idx) {
-    PhMenuList_SS *self = (PhMenuList_SS *)this;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    if (self->f330 == 0) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    if (idx < 0 || idx >= self->count338) {
+    if (idx < 0 || idx >= this->unk338) {
         return -1;
     }
-    if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
-        ((PhMenuList100 *)self)->SetItemColor(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if ((this->unk10 >> 4) & 1) {
+        ((PhMenuList100 *)this)->SetItemColor(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
-    ((PhMenuList100 *)self)->SetItemColor(self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
-    self->sel6D0 = idx;
-    self->KillTimerCB(0x100000C);
-    self->dirty6C8 = 1;
-    self->curY6D4 = -self->step334 * (float)idx;
-    paf::PhWidget *c = self->cursor6FC;
-    c->SetPos_ontimer(vec4(0.0f, self->curY6D4, 0.0f, 1.0f), 0);
+    ((PhMenuList100 *)this)->SetItemColor(this->unk6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    this->unk6D0 = idx;
+    this->KillTimerCB(0x100000C);
+    this->unk6C8 = 1;
+    this->unk6D4 = -this->unk334 * (float)idx;
+    paf::PhWidget *c = this->unk6FC;
+    c->SetPos_ontimer(vec4(0.0f, this->unk6D4, 0.0f, 1.0f), 0);
     c->KillTimerCB(0x1000001);
-    self->KillTimerCB(0x100000A);
-    if (self->f6CC != -1) {
-        self->top34C = idx - self->f6CC;
+    this->KillTimerCB(0x100000A);
+    if (this->unk6CC != -1) {
+        this->unk34C = idx - this->unk6CC;
     } else {
-        s32 t = idx - self->f33C / 2;
-        self->top34C = t;
+        s32 t = idx - this->unk33C / 2;
+        this->unk34C = t;
         if (t < 0) {
-            self->top34C = 0;
-        } else if (t > self->count338 - self->f340) {
-            self->top34C = self->count338 - self->f340;
+            this->unk34C = 0;
+        } else if (t > this->unk338 - this->unk340) {
+            this->unk34C = this->unk338 - this->unk340;
         }
     }
-    self->f354 = (float)self->top34C;
-    func_000E8714(self);
-    func_000E8898(self);
-    func_0008DF84(self);
-    if (self->scroll6B4 != 0) {
-        func_000935D8((s32)self->scroll6B4, self->f354);
+    this->scrollPos = (float)this->unk34C;
+    func_000E8714(this);
+    func_000E8898(this);
+    func_0008DF84(this);
+    if (this->scroll != 0) {
+        func_000935D8((s32)this->scroll, this->scrollPos);
     }
-    ev.unkC = self->sel6D0;
-    self->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    ev.unkC = this->unk6D0;
+    this->DoCallBack(0x80006, (paf::PhEvent *)&ev);
     return 0;
 }
 #else

@@ -392,82 +392,6 @@ public:
     static const char *WidgetType();
 };
 
-class PhList : public PhWidget {
-public:
-    virtual void vfuncC8();
-    virtual int vfuncCC(int item);
-    virtual void vfuncD0(s32, s32);
-    void Redraw();
-    int SetItemNum(int);
-    int GetShowState(int);
-    int PushBackItem(int);
-    int SetShowState(int, int);
-#if FW_VERSION == 100
-    u8 unk330;
-    u8 unk331;
-    u8 pad332[2];
-    float unk334;
-    s32 unk338;
-    s32 unk33C;
-    s32 unk340;
-    s32 unk344;
-    s32 unk348;
-    s32 unk34C;
-    s32 unk350;
-    float scrollPos;
-    u8 pad358[0x370 - 0x358];
-    vec4 color370;
-    vec4 color380;
-    u8 pad390[0x6B0 - 0x390];
-    void *unk6B0;
-    PhWidget *scroll;
-    void *unk6B8;
-    u32 rowsCount;
-    u32 rowsCap;
-#else
-    u8 unk330[0x348 - sizeof(PhWidget)];
-    s32 unk348;
-    s32 unk34C;
-#endif
-};
-
-class PhMenuList : public PhList {
-public:
-    virtual ~PhMenuList();
-    static const char *WidgetType();
-#if FW_VERSION != 100
-    int SetItemNum(int);
-#endif
-    int SetSelected(int);
-    s32 HandleKeyEvent(paf::PhEvent *);
-    void OnMenuEvent(paf::PhEvent *);
-    void SetMenuState(s32, u8);
-    void UpdateMenuLayout();
-    s32 SetMenuStyleFloat(s32, float);
-    void SetMenuSize(vec4 const &);
-    s32 SetMenuItemStyle(s32, s32, s32);
-#if FW_VERSION == 100
-    u8 pad6C4[4];
-    bool unk6C8;
-    u8 pad6C9[3];
-    s32 unk6CC;
-    s32 unk6D0;
-    float unk6D4;
-    u8 pad6D8[8];
-    float unk6E0;
-    float unk6E4;
-    float unk6E8;
-    float unk6EC;
-    float unk6F0;
-    float unk6F4;
-    u8 pad6F8[4];
-    PhWidget *unk6FC;
-#else
-    u8 unk350[0x6D0 - sizeof(PhList)];
-    s32 unk6D0;
-#endif
-};
-
 class PhSRender {
 public:
     u8 unk0[0x14];
@@ -513,6 +437,99 @@ public:
     int Render(PhWidget const*, vec4 const&);
     int Sprite(PhWidget const*, int, int, vec4 const&);
     void SetupMatrix(PhWidget const*);
+};
+
+struct PhListRow {
+    PhWidget **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhWidget *&operator[](u32 j) { return data[j]; }
+};
+
+struct PhListVec {
+    PhListRow *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow &operator[](u32 i) { return data[i]; }
+};
+
+class PhList : public PhWidget {
+public:
+    virtual int vfuncC8(int, int, int, int);
+    virtual int vfuncCC(int item);
+    virtual void vfuncD0(s32, s32);
+    void Redraw();
+    int SetItemNum(int);
+    int GetShowState(int);
+    int PushBackItem(int);
+    int SetShowState(int, int);
+#if FW_VERSION == 100
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float unk334;
+    s32 unk338;
+    s32 unk33C;
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    s32 unk34C;
+    s32 unk350;
+    float scrollPos;
+    float animStart;
+    float animEnd;
+    u32 flags360;
+    u8 pad364[0x370 - 0x364];
+    vec4 color370;
+    vec4 color380;
+    u8 pad390[0x3B0 - 0x390];
+    PhSPrim arrows[4];
+    PhWidget *unk6B0;
+    PhWidget *scroll;
+    PhListVec rows;
+#else
+    u8 unk330[0x348 - sizeof(PhWidget)];
+    s32 unk348;
+    s32 unk34C;
+#endif
+};
+
+class PhMenuList : public PhList {
+public:
+    virtual ~PhMenuList();
+    static const char *WidgetType();
+#if FW_VERSION != 100
+    int SetItemNum(int);
+#endif
+    int SetSelected(int);
+    s32 HandleKeyEvent(paf::PhEvent *);
+    void OnMenuEvent(paf::PhEvent *);
+    void SetMenuState(s32, u8);
+    void UpdateMenuLayout();
+    s32 SetMenuStyleFloat(s32, float);
+    void SetMenuSize(vec4 const &);
+    s32 SetMenuItemStyle(s32, s32, s32);
+#if FW_VERSION == 100
+    bool unk6C8;
+    u8 pad6C9[3];
+    s32 unk6CC;
+    s32 unk6D0;
+    float unk6D4;
+    u8 pad6D8[8];
+    float unk6E0;
+    float unk6E4;
+    float unk6E8;
+    float unk6EC;
+    float unk6F0;
+    float unk6F4;
+    u8 pad6F8[4];
+    PhWidget *unk6FC;
+#else
+    u8 unk350[0x6D0 - sizeof(PhList)];
+    s32 unk6D0;
+#endif
 };
 
 class PhSText;

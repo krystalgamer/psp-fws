@@ -1672,37 +1672,12 @@ void sceGuSpriteMode(s32, s32, s32, s32);
 void sceGuDrawSprite(s32, s32, s32, s32, s32, s32, s32);
 }
 
-struct Tex_SP {
-    u8 pad[0x18];
-    s32 w18;
-    s32 h1C;
-};
-
-struct SPrim_SP {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2C(const paf::PhWidget *);
-    u32 flags04;
-    void *render08;
-    u8 b0C;
-    u8 pad0D[3];
-    float alpha10;
-    u8 pad14[0x1C];
-    vec4 size30;
-    vec4 col40;
-    vec4 uv50;
-    u8 pad60[4];
-    Tex_SP *tex64;
-};
-
 int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 &inCol) {
-    SPrim_SP *self = (SPrim_SP *)this;
-    if (!self->b0C) {
+    if (!this->visible) {
         return 1;
     }
-    vec4 col = func_000A4B28((void *)&inCol, &self->col40);
-    col.w *= self->alpha10;
+    vec4 col = func_000A4B28((void *)&inCol, &this->color);
+    col.w *= this->alpha;
     if (col.w < 0.03f) {
         return 1;
     }
@@ -1711,22 +1686,23 @@ int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 
     abgr |= ((s32)(col.z * 255.0f) << 16);
     abgr |= ((s32)(col.w * 255.0f) << 24);
     func_000F6390(abgr);
-    if (((s32 (*)(void *, void *))func_0003D330)(self->render08, &self->tex64) == 0) {
+    if (((s32 (*)(void *, void *))func_0003D330)(this->render, &this->tex) == 0) {
         return -1;
     }
     sceGumPushMatrix();
-    self->v2C(w);
+    (*(void (**)(paf::PhSPrim *, const paf::PhWidget *))(this->unk0 + 0x2C))(this, w);
     float mat[16];
     sceGumStoreMatrix(mat);
     vec4 pt(-0.5f, 0.5f, 0.0f, 1.0f);
     vec4 out;
     ((void (*)(vec4 *, const void *, const vec4 *))func_0008B328)(&out, mat, &pt);
     pt = out;
-    float tw = (float)self->tex64->w18;
-    float th = (float)self->tex64->h1C;
-    s32 u0 = (s32)(tw * self->uv50.x);
-    s32 v0 = (s32)(th * self->uv50.y);
-    sceGuSpriteMode((s32)(tw * self->uv50.z), (s32)(th * self->uv50.w), (s32)self->size30.x, (s32)self->size30.y);
+    paf::Surface *tex = (paf::Surface *)this->tex;
+    float tw = (float)tex->width;
+    float th = (float)tex->height;
+    s32 u0 = (s32)(tw * this->uv.x);
+    s32 v0 = (s32)(th * this->uv.y);
+    sceGuSpriteMode((s32)(tw * this->uv.z), (s32)(th * this->uv.w), (s32)this->size.x, (s32)this->size.y);
     sceGuDrawSprite((s32)pt.x + scrW / 2, (s32)(-pt.y) + scrH / 2, (s32)pt.z, u0, v0, 0, 0);
     sceGumPopMatrix();
     return 0;

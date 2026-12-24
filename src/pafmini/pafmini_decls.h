@@ -7734,19 +7734,17 @@ s32 func_0005E7C0(s32, s32, s32, s32);
 s32 func_0005EA94(s32, s32, s32);
 s32 func_0005ED68(s32, s32, s32, s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
-s32 func_0005D980(paf::PhWidget *, s32, float);
+s32 func_0005D980(paf::PhList *, s32, float);
 #else
 s32 func_0005D980(void *, s32, float);
 #endif
-#if FW_VERSION == 100
-struct PhListLayout_60BA0;
-void func_00060BA0(struct PhListLayout_60BA0 *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00060BA0(paf::PhList *);
 #else
 void func_00060BA0(void *);
 #endif
-#if FW_VERSION == 100
-struct PhList_60D24;
-void func_00060D24(struct PhList_60D24 *);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00060D24(paf::PhList *);
 #else
 void func_00060D24(void *);
 #endif
