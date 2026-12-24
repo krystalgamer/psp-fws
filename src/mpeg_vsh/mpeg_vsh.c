@@ -1298,7 +1298,63 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferPut);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+/* sceMpegRingbufferPut: let the callback fill up to min(num, avail) packets; the semaphore is released around it */
+s32 func_00003B90(SceMpegRingbuffer *rb, s32 num, s32 avail) {
+    SceMpeg *mp = rb->mp;
+    MpegSys *sys = mp->sys;
+    int (*cb)(void *, int, void *);
+    s32 total;
+    s32 ret;
+    s32 chunk;
+    s32 n;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    num = (num > avail) ? avail : num;
+    cb = rb->callback;
+    func_000079D8(sys->sema);
+    total = 0;
+    while (num > 0) {
+        chunk = num;
+        if (rb->iWrite + chunk > rb->iPackNum) {
+            chunk = rb->iPackNum - rb->iWrite;
+        }
+        if (cb != NULL) {
+            func_00007A68(sys->sema);
+            n = cb((u8 *)rb->pBuf + rb->iWrite * rb->iPackSize, chunk, rb->pCallbackData);
+            func_000079D8(sys->sema);
+            if (n < 0) {
+                if (total > 0) {
+                    n = 0;
+                } else {
+                    func_00007A68(sys->sema);
+                    return n;
+                }
+            }
+        } else {
+            func_00007A68(sys->sema);
+            return 0x80610103;
+        }
+        total += n;
+        rb->iWrite += n;
+        if (rb->iWrite == rb->iPackNum) {
+            rb->iWrite = 0;
+        }
+        rb->iDataPackNum += n;
+        num -= n;
+        if (n == 0) {
+            break;
+        }
+    }
+    func_00007A68(sys->sema);
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00003B90);
+#endif
 #endif
 
 #if FW_VERSION == 100
