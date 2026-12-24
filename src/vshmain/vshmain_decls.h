@@ -1491,16 +1491,11 @@ typedef struct VmIface2BC4 {
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
 struct VmMainC0 {
     s32 unk0;
-    void *unk4;                 /* 0x7F800-byte buffer */
-    void *unk8;                 /* 0x38400-byte buffer */
-    void *unkC;                 /* 0xB400-byte buffer */
-    union {
-        u8 flags[6];            /* 0x10, cleared by Reset (which also clears the low half of unk14) */
-        struct {
-            u8 pad10[4];
-            s32 unk14;
-        };
-    };
+    void *pixels[3];            /* 0x04: texture buffers of 0x7F800, 0x38400 and 0xB400 bytes */
+    /* "loaded" flag per resource kind; kinds 4 and 5 (the micons) and Reset index past the end,
+       into the low half of clutPool */
+    bool flags[4];              /* 0x10 */
+    paf::SurfacePool *clutPool; /* 0x14 */
     paf::SurfaceRCPtr<paf::Surface> unk18;
     paf::SurfaceRCPtr<paf::Surface> unk1C;
     paf::SurfaceRCPtr<paf::Surface> unk20;
@@ -1509,6 +1504,7 @@ struct VmMainC0 {
     ~VmMainC0();
     void Reset();
     s32 GetFlag(s32 i);
+    s32 LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize);
     s32 LoadMicon(s32 kind, const char **pathPtr, s32 maxSize);
 };
 typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
@@ -1683,10 +1679,6 @@ struct ImageBuffer {
     void *pixels;
     s32 unk4;
 };
-struct ImageSize {
-    s32 width;
-    s32 height;
-};
 struct ImageExtent {
     ImageExtent() {}
     ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}
@@ -1697,21 +1689,41 @@ enum ImageFormat {};
 enum OpResizeType {};
 struct ImageAttr {
     ImageExtent size;  /* +0x00 */
+    ImageExtent GetSize() const { return size; }
     u8 pad[0x30];
     ImageMode mode;    /* +0x38 */
     ImageOrder order;  /* +0x3C */
     u8 pad2[0x8];
     u16 align;         /* +0x48 */
 };
+/* size of the pixel buffer (its height is the surface's buffer height argument) */
+struct ImageBufferSize {
+    s32 w;
+    s32 h;
+};
+struct ImageBufferRect {
+    s32 x;
+    s32 y;
+    ImageBufferSize size;
+    ImageBufferSize GetSize() const { return size; }
+};
 class Image {
 public:
     ~Image();
-    u8 unk0[0x2C];
-    ImageSize size;         /* 0x2C */
+    s32 unk0;
+    ImageBufferRect rect;   /* 0x04 */
+    u8 unk14[0x18];
+    ImageAttr attr;         /* 0x2C */
+    u8 unk78[4];
+    ImageMode clutMode;     /* 0x7C */
+    static Image *Open(void *data, unsigned int size, void *buf, ImageFormat fmt);
     static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
     int SetExtent(const ImageExtent &ext, OpResizeType type);
     ImageBuffer ToBuffer(bool);
-    ImageSize GetSize() const { return size; }
+    ImageBuffer ToCLUTBuffer(bool);
+    ImageExtent GetSize() const { return attr.size; }
+    ImageExtent GetExtent() const { return attr.GetSize(); }
+    ImageBufferSize GetBufferSize() const { return rect.GetSize(); }
 };
 }
 #endif

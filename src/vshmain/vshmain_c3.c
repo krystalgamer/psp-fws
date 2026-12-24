@@ -35,7 +35,121 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000E85C);
+extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize);
+s32 VmMainC0::LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize) {
+    flags[kind] = 1;
+    paf::SurfaceRCPtr<paf::Surface> surf(0);
+    paf::ImageExtent size;
+    paf::ImageBuffer image = { 0, 0 };
+    SceIoStat st;
+    s32 fileSize = 0;
+    s32 ret = 0;
+    void *data = 0;
+    paf::Image *img = 0;
+
+    if (sceIoGetstat(path.buf, &st) != 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F4;
+        goto store;
+    }
+    if (st.st_size > maxSize) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F5;
+        goto store;
+    }
+    data = func_0000EEE0(path, &fileSize, -1);
+    if (data == 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F4;
+        goto freeData;
+    }
+    img = paf::Image::Open(data, fileSize, 0, (paf::ImageFormat) 1);
+    if (img == 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F6;
+        goto freeImage;
+    }
+    {
+        paf::ImageAttr *attr = &img->attr;
+        size = img->GetExtent();
+        image = img->ToBuffer(true);
+        u16 align = attr->align;
+        paf::SurfaceRCPtr<paf::Surface> &tex = surf;
+        void *mem = ::operator new(0x78);
+        ImageMode mode = attr->mode;
+        tex = ::new (mem) paf::Surface(size.w, size.h, mode, (ImageOrder) 2, false, img->GetBufferSize().h, pixels[kind], 0);
+        paf::Surface *sp = surf.ptr;
+        if (sp == 0) {
+            surf = 0;
+            flags[kind] = 0;
+            ret = -0x3F6;
+            goto freeImage;
+        }
+        ImageOrder order = attr->order;
+        s32 pitch = (sp->PixelsToBytes(size.w) + align - 1) / align * align;
+        sp->Copy(0, image.pixels, order, pitch);
+        if ((u32) (attr->mode - 4) < 4) {
+            paf::ImageBuffer clutData = img->ToCLUTBuffer(true);
+            if (clutData.pixels == 0) {
+                surf = 0;
+                flags[kind] = 0;
+                ret = -0x3F6;
+                goto freeImage;
+            }
+            paf::SurfaceRCPtr<Rc_0000F510> clut(0);
+            switch (img->clutMode) {
+            case 0:
+            case 1:
+            case 2: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                ImageMode mode = img->clutMode;
+                clut = (Rc_0000F510 *) ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 1);
+                break;
+            }
+            case 3: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                ImageMode mode = img->clutMode;
+                clut = (Rc_0000F510 *) ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 2);
+                break;
+            }
+            }
+            if (clut.ptr != 0) {
+                ((paf::SurfaceCLUT *) clut.ptr)->Copy(clutData.pixels);
+                surf.ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *) &clut);
+            } else {
+                surf = 0;
+                flags[kind] = 0;
+                ret = -0x3F6;
+                goto freeImage;
+            }
+        }
+    }
+freeImage:
+    if (img != 0) {
+        delete img;
+    }
+freeData:
+    if (data != 0) {
+        sce_paf_private_free(data);
+    }
+store:
+    switch (kind) {
+    case 0:
+        unk18 = surf;
+        break;
+    case 1:
+        unk1C = surf;
+        break;
+    case 2:
+        unk20 = surf;
+        break;
+    }
+    return ret;
+}
 
 struct MpObjECAC {
     void *vtable;
@@ -105,18 +219,18 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
     return 0;
 }
 
-extern "C" void *func_0000EEE0(const char **path, s32 *outSize, s32 maxSize) {
+extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
     SceIoStat st;
     void *buf;
     s32 fd;
     s32 r;
     *outSize = 0;
-    r = sceIoGetstat(*path, &st);
+    r = sceIoGetstat(path.buf, &st);
     if (r != 0) return 0;
     if (maxSize >= 0 && (s64) maxSize < (s64) st.st_size) return 0;
     buf = (void *) sce_paf_private_malloc((s32) st.st_size);
     if (buf == 0) return 0;
-    fd = sceIoOpen(*path, 1, 0x1FF);
+    fd = sceIoOpen(path.buf, 1, 0x1FF);
     if (fd >= 0) {
         r = sceIoRead(fd, buf, (u32) st.st_size);
         if (__builtin_expect(r == (s32) st.st_size, 1)) {

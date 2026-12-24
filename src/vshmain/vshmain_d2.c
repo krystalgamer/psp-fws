@@ -348,7 +348,7 @@ void func_000109A8(s32, s32) {
         return;
     }
     VmSurfPtr surf(0);
-    paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+    paf::ImageAttr *attr = &img->attr;
     paf::ImageExtent sz;
     paf::ImageExtent ext = attr->size;
     sz = ext;
@@ -376,30 +376,30 @@ s32 func_00010CE8(VshJob *job, s32) {
         sce_paf_private_printf(D_0001892C);
         return (s32) 0x80108101;
     }
-    paf::ImageSize sz;
-    paf::ImageSize ext = img->GetSize();
+    paf::ImageExtent sz;
+    paf::ImageExtent ext = img->GetSize();
     sz = ext;
-    if ((float) sz.width / 480.0f > (float) sz.height / 272.0f) {
-        if (sz.width >= 480) {
-            s32 h = sz.height * 480 / sz.width;
-            ext.width = 480;
-            ext.height = h;
-            img->SetExtent(*(const paf::ImageExtent *)&ext, (paf::OpResizeType) 0);
+    if ((float) sz.w / 480.0f > (float) sz.h / 272.0f) {
+        if (sz.w >= 480) {
+            s32 h = sz.h * 480 / sz.w;
+            ext.w = 480;
+            ext.h = h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
         } else {
-            ext.width = sz.width;
-            ext.height = sz.height;
-            img->SetExtent(*(const paf::ImageExtent *)&ext, (paf::OpResizeType) 0);
+            ext.w = sz.w;
+            ext.h = sz.h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
         }
     } else {
-        if (sz.height >= 272) {
-            s32 w = sz.width * 272 / sz.height;
-            ext.height = 272;
-            ext.width = w;
-            img->SetExtent(*(const paf::ImageExtent *)&ext, (paf::OpResizeType) 0);
+        if (sz.h >= 272) {
+            s32 w = sz.w * 272 / sz.h;
+            ext.h = 272;
+            ext.w = w;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
         } else {
-            ext.width = sz.width;
-            ext.height = sz.height;
-            img->SetExtent(*(const paf::ImageExtent *)&ext, (paf::OpResizeType) 0);
+            ext.w = sz.w;
+            ext.h = sz.h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
         }
     }
     paf::ImageBuffer buf = img->ToBuffer(true);
@@ -424,7 +424,7 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     float w, h;
 
     if (err == 0) {
-        paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+        paf::ImageAttr *attr = &img->attr;
         paf::ImageExtent sz;
         paf::ImageExtent ext = attr->size;
         sz = ext;
