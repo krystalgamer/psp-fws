@@ -1763,14 +1763,15 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
     return arg0;
 }
 
+struct V_000CC9CC { void **d; int n; int cap; };
 struct VP000CC7C8 { s32 *data; s32 n; s32 cap; };
-extern "C" void func_000CC9CC(void *, int);
+extern "C" void func_000CC9CC(V_000CC9CC *, int);
 extern "C" void func_000CC7C8(VP000CC7C8 *, s32 *);
 
 void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        func_000CC9CC(v, v->cap + 10);
+        func_000CC9CC((V_000CC9CC *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1779,14 +1780,15 @@ void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
     v->n = n + 1;
 }
 
+struct V_000CCA8C { void **d; int n; int cap; };
 struct VP000CC83C { s32 *data; s32 n; s32 cap; };
-extern "C" void func_000CCA8C(void *, int);
+extern "C" void func_000CCA8C(V_000CCA8C *, int);
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
 
 void func_000CC83C(VP000CC83C *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        func_000CCA8C(v, v->cap + 10);
+        func_000CCA8C((V_000CCA8C *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -1829,10 +1831,7 @@ void func_000CC94C(Hd *p, s32 *q) {
     p->h->a = n;
 }
 
-struct V_000CC9CC { void **d; int n; int cap; };
-
-extern "C" void func_000CC9CC(void *a_, int n) {
-    V_000CC9CC *a = (V_000CC9CC *)a_;
+extern "C" void func_000CC9CC(V_000CC9CC *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1858,10 +1857,7 @@ extern "C" void func_000CC9CC(void *a_, int n) {
     a->cap = n;
 }
 
-struct V_000CCA8C { void **d; int n; int cap; };
-
-extern "C" void func_000CCA8C(void *a_, int n) {
-    V_000CCA8C *a = (V_000CCA8C *)a_;
+extern "C" void func_000CCA8C(V_000CCA8C *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

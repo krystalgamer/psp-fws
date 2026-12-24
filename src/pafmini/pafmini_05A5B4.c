@@ -455,14 +455,12 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 }
 
 int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
-    void *self = (void *) this;
-    void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
-    ((paf::PhHandler *)self)->DoCallBack(0x20000, (paf::PhEvent *)arg1);
-    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
+    this->DoCallBack(0x20000, cxxp1);
+    temp_a0 = ((struct PafEventFlags *) cxxp1)->flags4;
     if ((temp_a0 >> 0x10) & 1) {
-        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+        ((struct PafEventFlags *) cxxp1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
     }
     return 1;
 }

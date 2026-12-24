@@ -307,14 +307,15 @@ extern "C" void func_000F4D30(PafPtrArray *a) {
     }
 }
 
+struct V_000F4DE4 { void **d; int n; int cap; };
+extern "C" void func_000F4DE4(V_000F4DE4 *, int);
 struct VP000F4D70 { s32 *data; s32 n; s32 cap; };
-extern "C" void func_000F4DE4(void *, int);
 extern "C" void func_000F4D70(VP000F4D70 *, s32 *);
 
 void func_000F4D70(VP000F4D70 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        func_000F4DE4(v, v->cap + 10);
+        func_000F4DE4((V_000F4DE4 *)v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -323,10 +324,7 @@ void func_000F4D70(VP000F4D70 *v, s32 *x) {
     v->n = n + 1;
 }
 
-struct V_000F4DE4 { void **d; int n; int cap; };
-
-extern "C" void func_000F4DE4(void *a_, int n) {
-    V_000F4DE4 *a = (V_000F4DE4 *)a_;
+extern "C" void func_000F4DE4(V_000F4DE4 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -506,24 +504,22 @@ void paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
     SetAnim(0x1000010, a, b, 4, vec4(1.0f, 1.0f, 1.0f, alpha));
 }
 
-extern "C" void func_000F5998(void *o_, float x, float y, float z) {
-    char *o = (char *)o_;
+extern "C" void func_000F5998(paf::PhXmItem *o, float x, float y, float z) {
     float v[4];
     v[0] = x;
     v[1] = x;
     v[2] = x;
     v[3] = x;
-    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x1000012, 4, v, y, z);
+    (*(void (**)(paf::PhXmItem *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x1000012, 4, v, y, z);
 }
 
-extern "C" void func_000F59E4(void *o_, float x, float y, float z) {
-    char *o = (char *)o_;
+extern "C" void func_000F59E4(paf::PhXmItem *o, float x, float y, float z) {
     float v[4];
     v[0] = x;
     v[1] = x;
     v[2] = x;
     v[3] = x;
-    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000C, 4, v, y, z);
+    (*(void (**)(paf::PhXmItem *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000C, 4, v, y, z);
 }
 
 void paf::PhXmItem::IconMove(vec4 const &v, float a, float b, int flag) {
@@ -593,8 +589,7 @@ void paf::PhXmItem::AnimIconPlay(float t) {
     SetAnim(0x100001A, 1000.0f, 0.0f, 0, v);
 }
 
-extern "C" void func_00099794(void *a0) {
-    paf::PhWidget *self = (paf::PhWidget *) a0;
+extern "C" void func_00099794(paf::PhWidget *self) {
     self->SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
     self->SetAnim(0x100001B, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
 }

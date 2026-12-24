@@ -9807,7 +9807,9 @@ M2C_UNK func_000988A4(...);
 #endif
 void func_000988F4(struct Unk_func_000988F4_0 *arg0);
 s32 func_00098C90(void);
-void func_00099794(void *);
+#ifdef __cplusplus
+void func_00099794(paf::PhWidget *);
+#endif
 void func_0009984C(s32 arg0, float a, float b, float c);
 void func_00099F18(struct Unk_func_00099F18_0 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0009A120(void);
@@ -10172,7 +10174,7 @@ s32 func_000C9954(s32, s32);
 void func_000C99E0(struct Unk_func_000C99E0_0 *arg0);
 void func_000C9B0C(void *);
 s32 func_000C9CE4(void *);
-s32 func_000C9FC0(s32, s32, s32);
+s32 func_000C9FC0(char *, char *, s32);
 s16 func_000CA04C(u8 *arg0);
 s16 func_000CA0A8(u8 *arg0, u8 *arg1);
 s16 func_000CA0E4(s32 arg0, s32 arg1, u8 arg2);
@@ -11081,9 +11083,9 @@ void func_000F5838(void *, vec4 const &, float, float);
 void func_000F5868(void *, vec4 const &, float, float);
 void func_000F5898(void *, vec4 const &, float, float);
 void func_000F58C8(void *, vec4 const &, float, float);
+void func_000F5998(paf::PhXmItem *, float, float, float);
+void func_000F59E4(paf::PhXmItem *, float, float, float);
 #endif
-void func_000F5998(void *, float, float, float);
-void func_000F59E4(void *, float, float, float);
 #if FW_VERSION == 100
 s32 func_000F5BA4(void);
 #endif

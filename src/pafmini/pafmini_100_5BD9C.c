@@ -1750,25 +1750,27 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
     return arg0;
 }
 
+struct V_000482CC { void **d; int n; int cap; };
 struct E_80C8 { void *a; };
 struct V_80C8 { E_80C8 *d; int n; int cap; };
-extern "C" void func_000482CC(void *, int);
+extern "C" void func_000482CC(V_000482CC *, int);
 extern "C" void func_000480C8(V_80C8 *v, E_80C8 *x);
 
 extern "C" void func_000480C8(V_80C8 *v, E_80C8 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000482CC(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000482CC((V_000482CC *)v, v->cap + 10);
     E_80C8 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
 }
 
+struct V_0004838C { void **d; int n; int cap; };
 struct E_813C { void *a; };
 struct V_813C { E_813C *d; int n; int cap; };
-extern "C" void func_0004838C(void *, int);
+extern "C" void func_0004838C(V_0004838C *, int);
 extern "C" void func_0004813C(V_813C *v, E_813C *x);
 
 extern "C" void func_0004813C(V_813C *v, E_813C *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0004838C(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0004838C((V_0004838C *)v, v->cap + 10);
     E_813C *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -1809,10 +1811,7 @@ extern "C" void func_0004824C(H_0004824C *t, s32 *s) {
     t->h->a = n;
 }
 
-struct V_000482CC { void **d; int n; int cap; };
-
-extern "C" void func_000482CC(void *a_, int n) {
-    V_000482CC *a = (V_000482CC *) a_;
+extern "C" void func_000482CC(V_000482CC *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
@@ -1838,10 +1837,7 @@ extern "C" void func_000482CC(void *a_, int n) {
     a->cap = n;
 }
 
-struct V_0004838C { void **d; int n; int cap; };
-
-extern "C" void func_0004838C(void *a_, int n) {
-    V_0004838C *a = (V_0004838C *) a_;
+extern "C" void func_0004838C(V_0004838C *a, int n) {
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
