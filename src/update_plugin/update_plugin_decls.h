@@ -827,7 +827,7 @@ void func_00001210(paf::PhWidget *w);
 #endif
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #if FW_VERSION == 100
-void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text);
+void func_0000142C(paf::PhProgress *bar, paf::PhWidget *text);
 #else
 s32 func_0000142C(s32, s32);
 #endif
@@ -837,11 +837,7 @@ void func_000015D8(paf::PhWidget *w);
 void func_00001714(void);
 void func_000017B4(s32 arg0);
 void func_000018C0(paf::View *arg0);
-#if FW_VERSION == 100
-void func_000019CC(const void *msg, s32 err, s32 flag);
-#else
-M2C_UNK func_000019CC(M2C_UNK *, M2C_UNK, M2C_UNK);
-#endif
+void func_000019CC(const char *msg, s32 err, s32 flag);
 s32 func_00001A40(s32, s32);
 s32 func_00001B1C(void);
 void func_00001C20(void);

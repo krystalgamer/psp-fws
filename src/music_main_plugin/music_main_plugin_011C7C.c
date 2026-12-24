@@ -738,7 +738,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00017348);
 void func_00017E70(struct Unk_func_00017E70_0 *arg0) {
     func_00018594();
     arg0->unk54 = 0;
-    func_0001B810(arg0);
+    func_0001B810((Class_0009BCC8 *) arg0);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00017EA0);

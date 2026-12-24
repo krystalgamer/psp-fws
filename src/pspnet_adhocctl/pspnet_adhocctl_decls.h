@@ -253,7 +253,7 @@ s32 func_00002984(s32 arg0);
 #else
 void func_00002984(s32 arg0);
 #endif
-s32 func_00002A24(s32 a0, int *event, int *data);
+s32 func_00002A24(struct adhocctl_ctx *p, int *event, int *data);
 s32 func_00002AE0(void *arg0);
 s32 func_000030BC(s32 *arg0);
 s32 func_00003190(void *arg0);

@@ -2541,7 +2541,7 @@ int func_00003978(struct adhocctl_ctx *p)
 	if (ret < 0)
 		return ret;
 	if (bits & 8)
-		ret = func_00002A24((s32)p, (s32)&event, (s32)&data);
+		ret = func_00002A24(p, (s32)&event, (s32)&data);
 	return ret;
 }
 #endif
@@ -2561,7 +2561,7 @@ int func_00003978(struct adhocctl_ctx *p)
 		return ret;
 	if (bits & 8) {
 		sceKernelClearEventFlag(p->evf, ~8);
-		ret = func_00002A24((s32)p, (s32)&event, (s32)&data);
+		ret = func_00002A24(p, (s32)&event, (s32)&data);
 	}
 	return ret;
 }
@@ -2572,8 +2572,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003978);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00002A24(s32 a0, int *event, int *data){
-	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
+s32 func_00002A24(struct adhocctl_ctx *p, int *event, int *data){
 	int ret = 0;
 	int r;
 
@@ -2611,8 +2610,7 @@ end:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00002A24(s32 a0, int *event, int *data){
-	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
+s32 func_00002A24(struct adhocctl_ctx *p, int *event, int *data){
 	int ret = 0;
 	int r;
 
@@ -2653,8 +2651,7 @@ s32 func_00002A24(s32 a0, int *event, int *data){
 #endif
 
 #if FW_VERSION == 102
-s32 func_00002A24(s32 a0, int *event, int *data){
-	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
+s32 func_00002A24(struct adhocctl_ctx *p, int *event, int *data){
 	int ret = 0;
 	int r;
 
@@ -2697,8 +2694,7 @@ end:
 #endif
 
 #if FW_VERSION == 103
-s32 func_00002A24(s32 a0, int *event, int *data){
-	struct adhocctl_ctx *p = (struct adhocctl_ctx *)a0;
+s32 func_00002A24(struct adhocctl_ctx *p, int *event, int *data){
 	int ret = 0;
 	int r;
 

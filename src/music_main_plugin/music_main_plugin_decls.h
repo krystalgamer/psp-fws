@@ -7942,7 +7942,7 @@ void func_0001B3FC(struct Unk_func_0001B3FC_0 *arg0);
 s32 func_0001B56C(struct Unk_func_0001B56C_0 *arg0, struct Unk_func_0001B56C_1 *arg1);
 s32 func_0001B678(void);
 s32 func_0001B730(s32);
-M2C_UNK func_0001B810(void *cxxthis);
+M2C_UNK func_0001B810(Class_0009BCC8 *arg0);
 s32 func_0001B870(Class_0009BCC8 *arg0);
 s32 func_0001B8B0(Class_0009BCC8 *arg0);
 s32 func_0001B914(Class_0009BCC8 *arg0);
