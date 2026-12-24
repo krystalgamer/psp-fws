@@ -297,38 +297,37 @@ INCLUDE_RODATA("nonmatchings/paf_0BDD58", D_00198C04);
 
 #if FW_VERSION == 100
 s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
-    PhSPrimStyleFields *s = (PhSPrimStyleFields *)this;
     if (style < 13) {
-        return s->render->SetStyle(style, v);
+        return this->render->SetStyle(style, v);
     }
     switch (style) {
     case 16:
-        s->f20 = v;
-        s->flags |= 0x10000;
+        this->pos = v;
+        this->flags |= 0x10000;
         break;
     case 18:
-        s->f30 = v;
-        s->flags |= 0x40000;
+        this->size = v;
+        this->flags |= 0x40000;
         break;
     case 19:
-        s->f40 = v;
+        this->color = v;
         break;
     case 21: {
         float x = v.x;
         float y = v.y;
-        s->f54 = y;
-        s->f50 = x;
+        this->uv.y = y;
+        this->uv.x = x;
         break;
     }
     case 22: {
         float x = v.x;
         float y = v.y;
-        s->f5C = y;
-        s->f58 = x;
+        this->uv.w = y;
+        this->uv.z = x;
         break;
     }
     case 23:
-        *(vec4 *)&s->f50 = v;
+        this->uv = v;
         break;
     default:
         return -1;
@@ -590,22 +589,21 @@ struct PhSPrim_69924 {
 };
 
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
-    PhSPrim_69924 *self = (PhSPrim_69924 *) this;
-    self->f04 = -1;
-    self->render = &r;
-    self->vt = &D_001990E8;
-    self->f0C = true;
-    self->f10 = 1.0f;
-    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
-    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
-    func_0000C344((s32 *)&self->f64, 0);
-    self->f68 = 0;
-    self->fB0 = 0;
+    this->flags = -1;
+    this->render = &r;
+    this->unk0 = (u32)&D_001990E8;
+    *(bool *)&this->visible = true;
+    this->alpha = 1.0f;
+    ((Vec4_69924 *)&this->pos)->set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Vec4_69924 *)&this->size)->set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Vec4_69924 *)&this->color)->set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Vec4_69924 *)&this->uv)->set(0.0f, 0.0f, 1.0f, 1.0f);
+    func_0000C344(&this->tex, 0);
+    this->unk68 = 0;
+    this->unkB0 = 0;
     {
         SurfPtr_69924 tmp(0);
-        func_000C1CA0((struct Unk_func_000C1CA0_0 *)self, (s32 *)&tmp, 0);
+        func_000C1CA0((struct Unk_func_000C1CA0_0 *)this, (s32 *)&tmp, 0);
     }
 }
 #else

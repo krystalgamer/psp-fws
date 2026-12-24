@@ -396,11 +396,39 @@ class PhList : public PhWidget {
 public:
     virtual void vfuncC8();
     virtual int vfuncCC(int item);
+    virtual void vfuncD0(s32, s32);
     void Redraw();
     int SetItemNum(int);
     int GetShowState(int);
     int PushBackItem(int);
     int SetShowState(int, int);
+#if FW_VERSION == 100
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float unk334;
+    s32 unk338;
+    s32 unk33C;
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    s32 unk34C;
+    s32 unk350;
+    float scrollPos;
+    u8 pad358[0x370 - 0x358];
+    vec4 color370;
+    vec4 color380;
+    u8 pad390[0x6B0 - 0x390];
+    void *unk6B0;
+    PhWidget *scroll;
+    void *unk6B8;
+    u32 rowsCount;
+    u32 rowsCap;
+#else
+    u8 unk330[0x348 - sizeof(PhWidget)];
+    s32 unk348;
+    s32 unk34C;
+#endif
 };
 
 class PhMenuList : public PhList {
@@ -419,20 +447,10 @@ public:
     void SetMenuSize(vec4 const &);
     s32 SetMenuItemStyle(s32, s32, s32);
 #if FW_VERSION == 100
-    u8 unk330;
-    u8 unk331;
-    u8 pad332[2];
-    float unk334;
-    s32 unk338;
-    s32 unk33C;
-    s32 unk340;
-    s32 unk344;
-    s32 unk348;
-    u8 pad34C[0x6B8 - 0x34C];
-    void *unk6B8;
-    u8 pad6BC[0x6C8 - 0x6BC];
+    u8 pad6C4[4];
     bool unk6C8;
-    u8 pad6C9[7];
+    u8 pad6C9[3];
+    s32 unk6CC;
     s32 unk6D0;
     float unk6D4;
     u8 pad6D8[8];
@@ -445,7 +463,7 @@ public:
     u8 pad6F8[4];
     PhWidget *unk6FC;
 #else
-    u8 unk330[0x6D0 - sizeof(PhList)];
+    u8 unk350[0x6D0 - sizeof(PhList)];
     s32 unk6D0;
 #endif
 };
@@ -467,9 +485,21 @@ class PhSPrim {
 public:
     u32 unk0;
     unsigned long flags;
-    u8 unk8[0x64 - 0x8];
+    PhSRender *render;
+    u8 visible;
+    u8 pad0D[3];
+    float alpha;
+    u8 pad14[0x20 - 0x14];
+    vec4 pos;
+    vec4 size;
+    vec4 color;
+    vec4 uv;
+    s32 unk60;
     s32 tex;
-    u8 unk68[0xC0 - 0x68];
+    s32 unk68;
+    u8 pad6C[0xB0 - 0x6C];
+    s32 unkB0;
+    u8 padB4[0xC0 - 0xB4];
     PhSPrim() {}
     PhSPrim(PhSRender &);
     int GetStyle(int, bool&) const;

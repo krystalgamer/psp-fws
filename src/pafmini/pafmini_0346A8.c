@@ -1298,38 +1298,37 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7064);
 
 #if FW_VERSION == 100
 s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
-    PhSPrimStyleFields *s = (PhSPrimStyleFields *)this;
     if (style < 13) {
-        return s->render->SetStyle(style, v);
+        return this->render->SetStyle(style, v);
     }
     switch (style) {
     case 16:
-        s->f20 = v;
-        s->flags |= 0x10000;
+        this->pos = v;
+        this->flags |= 0x10000;
         break;
     case 18:
-        s->f30 = v;
-        s->flags |= 0x40000;
+        this->size = v;
+        this->flags |= 0x40000;
         break;
     case 19:
-        s->f40 = v;
+        this->color = v;
         break;
     case 21: {
         float x = v.x;
         float y = v.y;
-        s->f54 = y;
-        s->f50 = x;
+        this->uv.y = y;
+        this->uv.x = x;
         break;
     }
     case 22: {
         float x = v.x;
         float y = v.y;
-        s->f5C = y;
-        s->f58 = x;
+        this->uv.w = y;
+        this->uv.z = x;
         break;
     }
     case 23:
-        *(vec4 *)&s->f50 = v;
+        this->uv = v;
         break;
     default:
         return -1;
@@ -1572,22 +1571,21 @@ struct PhSPrim_557A4 {
 };
 
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
-    PhSPrim_557A4 *self = (PhSPrim_557A4 *) this;
-    self->f04 = -1;
-    self->render = &r;
-    self->vt = &D_000D7548;
-    self->f0C = true;
-    self->f10 = 1.0f;
-    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
-    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
-    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
-    func_0000A7CC((s32 *)&self->f64, 0);
-    self->f68 = 0;
-    self->fB0 = 0;
+    this->flags = -1;
+    this->render = &r;
+    this->unk0 = (u32)&D_000D7548;
+    *(bool *)&this->visible = true;
+    this->alpha = 1.0f;
+    ((Vec4_557A4 *)&this->pos)->set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Vec4_557A4 *)&this->size)->set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Vec4_557A4 *)&this->color)->set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Vec4_557A4 *)&this->uv)->set(0.0f, 0.0f, 1.0f, 1.0f);
+    func_0000A7CC(&this->tex, 0);
+    this->unk68 = 0;
+    this->unkB0 = 0;
     {
         SurfPtr_557A4 tmp(0);
-        func_0003D5A4((struct Unk_func_0003D5A4_0 *)self, (s32 *)&tmp, 0);
+        func_0003D5A4((struct Unk_func_0003D5A4_0 *)this, (s32 *)&tmp, 0);
     }
 }
 #else
@@ -8439,38 +8437,36 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList6RedrawEv);
 
 #if FW_VERSION == 282
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk348;
-    if (arg0->unk34C < var_s0) {
+    var_s0 = this->unk348;
+    if (this->unk34C < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            arg0->unk0->unkD0(arg0, temp_a1);
-        } while (arg0->unk34C >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk34C >= var_s0);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk348;
-    if (arg0->unk34C < var_s0) {
+    var_s0 = this->unk348;
+    if (this->unk34C < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            arg0->unk0->unkCC(arg0, temp_a1);
-        } while (arg0->unk34C >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk34C >= var_s0);
     }
 }
 

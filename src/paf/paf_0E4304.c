@@ -653,19 +653,18 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList6RedrawEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk348;
-    if (arg0->unk34C < var_s0) {
+    var_s0 = this->unk348;
+    if (this->unk34C < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            ((struct PafWidgetVtCC *) arg0->unk0)->vCC(arg0, temp_a1);
-        } while (arg0->unk34C >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk34C >= var_s0);
     }
 }
 #endif
@@ -676,19 +675,18 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E7C00);
 
 #if FW_VERSION == 282
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk348;
-    if (arg0->unk34C < var_s0) {
+    var_s0 = this->unk348;
+    if (this->unk34C < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            arg0->unk0->unkD0(arg0, temp_a1);
-        } while (arg0->unk34C >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk34C >= var_s0);
     }
 }
 #endif

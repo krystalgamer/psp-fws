@@ -93,45 +93,46 @@ struct PhList_SS {
     Vec_SS<Vec_SS<Item_SS *> > rows;
 };
 
+#define ROWS_SS (*(Vec_SS<Vec_SS<Item_SS *> > *)&this->unk6B8)
 int paf::PhList::SetShowState(int a1, int a2) {
-    PhList_SS *self = (PhList_SS *)this;
     s32 ret = 0;
     s32 col = a1 & 0xFFFF;
-    u32 row = ((u32)a1 >> 16) % (u32)(self->f33C + 1);
+    u32 row = ((u32)a1 >> 16) % (u32)(this->unk33C + 1);
     Vec4_SS color;
     if (a2 == 1) {
-        color = self->color370;
+        color = *(Vec4_SS *)&this->color370;
     } else if (a2 == 2) {
-        color = self->color380;
+        color = *(Vec4_SS *)&this->color380;
     }
     if (col >= 200) {
         s32 idx = col - 200;
-        if ((s32)row < (s32)self->rows.size() && idx < (s32)self->rows[row].size()) {
-            func_0008A8A8(self->rows[row][idx], 0, (s32)&color);
-            return self->rows[row][idx]->v64(a2);
+        if ((s32)row < (s32)ROWS_SS.size() && idx < (s32)ROWS_SS[row].size()) {
+            func_0008A8A8(ROWS_SS[row][idx], 0, (s32)&color);
+            return ROWS_SS[row][idx]->v64(a2);
         }
     } else if (col >= 100) {
         s32 idx = col - 100;
-        if ((s32)row < (s32)self->rows.size() && idx < (s32)self->rows[row].size()) {
-            for (u32 i = 0; i < self->rows.size(); i++) {
-                func_0008A8A8(self->rows[i][idx], 0, (s32)&color);
-                ret |= self->rows[i][idx]->v64(a2);
+        if ((s32)row < (s32)ROWS_SS.size() && idx < (s32)ROWS_SS[row].size()) {
+            for (u32 i = 0; i < ROWS_SS.size(); i++) {
+                func_0008A8A8(ROWS_SS[i][idx], 0, (s32)&color);
+                ret |= ROWS_SS[i][idx]->v64(a2);
             }
             return ret;
         }
     }
     if (col == 3) {
-        for (u32 i = 0; i < self->rows.size(); i++) {
-            for (u32 j = 0; j < self->rows[i].size(); j++) {
-                func_0008A8A8(self->rows[i][j], 0, (s32)&color);
-                ret |= self->rows[i][j]->v64(a2);
+        for (u32 i = 0; i < ROWS_SS.size(); i++) {
+            for (u32 j = 0; j < ROWS_SS[i].size(); j++) {
+                func_0008A8A8(ROWS_SS[i][j], 0, (s32)&color);
+                ret |= ROWS_SS[i][j]->v64(a2);
             }
         }
         return ret;
     }
-    self->f1EC = a2;
+    this->unk1EC = a2;
     return 0;
 }
+#undef ROWS_SS
 #else
 INCLUDE_ASM("nonmatchings/paf_08C8F4", _ZN3paf6PhList12SetShowStateEii);
 #endif
@@ -373,39 +374,38 @@ struct PhListLayout_8D378 {
 };
 
 int paf::PhList::PushBackItem(int count) {
-    PhListLayout_8D378 *self = (PhListLayout_8D378 *)this;
-    s32 oldNum = self->itemNum;
-    s32 idx = self->unk348;
-    if (self->unk330 == 0) {
+    s32 oldNum = this->unk338;
+    s32 idx = this->unk348;
+    if (this->unk330 == 0) {
         return -1;
     }
     if (count <= 0) {
         return -1;
     }
-    self->itemNum = oldNum + count;
-    if (self->scroll != 0) {
-        func_00093450(self->scroll, (float)(self->itemNum - 1));
-        if (self->maxShow < self->itemNum) {
-            paf::PhWidget *sc = self->scroll;
-            *(u8 *)((char *)sc + 0x1FE) = 1;
-            *(u8 *)((char *)sc + 0x1FF) = 1;
+    this->unk338 = oldNum + count;
+    if (this->scroll != 0) {
+        func_00093450(this->scroll, (float)(this->unk338 - 1));
+        if (this->unk33C < this->unk338) {
+            paf::PhWidget *sc = this->scroll;
+            sc->unk1FE = 1;
+            sc->unk1FF = 1;
             sc->UpdateCameras();
         }
     }
-    if (self->maxShow != self->showNum) {
-        if (self->itemNum < self->maxShow) {
-            self->showNum = self->itemNum;
-            idx = self->itemNum - 1;
+    if (this->unk33C != this->unk340) {
+        if (this->unk338 < this->unk33C) {
+            this->unk340 = this->unk338;
+            idx = this->unk338 - 1;
         } else {
-            self->showNum = self->maxShow;
+            this->unk340 = this->unk33C;
         }
-        if (self->scroll != 0) {
-            func_00093514(self->scroll, (float)(self->showNum - 1));
+        if (this->scroll != 0) {
+            func_00093514(this->scroll, (float)(this->unk340 - 1));
         }
         func_000E8714((PhListLayout_E8714 *)this);
     }
     func_0008DF84((PhListLayout_8DF84 *)this);
-    self->vptr->vD0(this, oldNum, idx);
+    this->vfuncD0(oldNum, idx);
     return 0;
 }
 #else
@@ -563,19 +563,18 @@ INCLUDE_ASM("nonmatchings/paf_08C8F4", func_000E7C18);
 #endif
 
 void paf::PhList::Redraw() {
-    struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = arg0->unk344;
-    if (arg0->unk348 < var_s0) {
+    var_s0 = this->unk344;
+    if (this->unk348 < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            arg0->unk0->unkCC(arg0, temp_a1);
-        } while (arg0->unk348 >= var_s0);
+            this->vfuncCC(temp_a1);
+        } while (this->unk348 >= var_s0);
     }
 }
 

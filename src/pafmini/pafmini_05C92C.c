@@ -136,7 +136,9 @@ extern "C" void func_000600A4(void *, s32);
 extern "C" void func_000798A0(void *, s32, s32);
 extern "C" void func_000607D4(void *, s32, float);
 
-struct PhListView : public paf::PhList {
+struct PhListView : public paf::PhWidget {
+    virtual void vfuncC8();
+    virtual int vfuncCC(int item);
     virtual void vD0(s32, s32);
     u8 unk330;
     u8 unk331;
