@@ -939,9 +939,19 @@ public:
 
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
-    u8 pad3C[0xC];
+    s32 unk3C;
+    u8 pad40[8];
     Class_00044158 m48;
-    u8 pad50[0x74 - 0x50];
+    u8 unk50;
+    u8 pad51[3];
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 *unk60;
+    s32 unk64;
+    s32 *unk68;
+    s32 unk6C;
+    s32 unk70;
     Cx_00043A98 m74;
     u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
     Class_00043B98();
