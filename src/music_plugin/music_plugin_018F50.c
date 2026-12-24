@@ -1021,33 +1021,25 @@ struct Item1AA9C {
     char alt[1];
 };
 struct VecIter1AA9C {
-    Item1AA9C **p;
-    VecIter1AA9C(Item1AA9C **q) : p(q) {}
+    VArrElem *p;
+    VecIter1AA9C(VArrElem *q) : p(q) {}
     VecIter1AA9C(const VecIter1AA9C &o) : p(o.p) {}
     VecIter1AA9C operator++(int) { VecIter1AA9C t(*this); p++; return t; }
     bool operator!=(const VecIter1AA9C &o) const { return p != o.p; }
-    Item1AA9C *&operator*() { return *p; }
+    Item1AA9C *&operator*() { return *(Item1AA9C **)p; }
 };
-struct Vec1AA9C {
-    Item1AA9C **data;
-    s32 count;
-    s32 cap;
+struct Vec1AA9C : public Arr_0001AEA8 {
     Vec1AA9C(const Vec1AA9C &o) { func_0001AFE4((PushArr *)this, (const PushArr *) &o); }
     ~Vec1AA9C() { func_0001ADC4((s32) this); }
     VecIter1AA9C begin() { return VecIter1AA9C(data); }
     VecIter1AA9C end() { return VecIter1AA9C(data + count); }
-    void Clear() { ((Arr_0001AEA8 *) this)->Clear(); }
     void PushBack(Item1AA9C *&x) { func_0001AEFC((PushArr *)this, (const s32 *) &x); }
 };
-struct Vec1AC18 {
-    Item1AA9C **data;
-    s32 count;
-    s32 cap;
+struct Vec1AC18 : public Arr_0001AE54 {
     Vec1AC18(const Vec1AC18 &o) { func_0001B184((PushArr *)this, (const PushArr *) &o); }
     ~Vec1AC18() { func_0001AE14((s32) this); }
     VecIter1AA9C begin() { return VecIter1AA9C(data); }
     VecIter1AA9C end() { return VecIter1AA9C(data + count); }
-    void Clear() { ((Arr_0001AE54 *) this)->Clear(); }
     void PushBack(Item1AA9C *&x) { func_0001AF70((PushArr *)this, (const s32 *) &x); }
 };
 struct Self1AA9C {

@@ -643,7 +643,7 @@ extern "C" s32 func_0002EA88(MusicMainObj *arg0) {
 extern "C" {
 s32 sceAudiocodecCheckNeedMem(void *, s32);
 s32 func_0002F08C(void);
-extern void *D_00061B24;
+extern Codec2EB08 *D_00061B24;
 extern const s8 D_0005E134[4];
 }
 struct Tag4 {
@@ -664,7 +664,7 @@ extern "C" s32 func_0002EB08(void) {
         if (sceAudiocodecCheckNeedMem(c, 0x1001) >= 0 && c->unk10 <= 0x4040U) {
             ret = func_0002EA10((s32 *) c, 0x1001, 0x4040);
             if (ret == 0) {
-                Codec2EB08 *p = (Codec2EB08 *) D_00061B24;
+                Codec2EB08 *p = D_00061B24;
                 Tag4 tag = *(const Tag4 *) D_0005E134;
                 sce_paf_private_memcpy(p->unk28, &tag, 4);
                 sce_paf_private_memset(p->unk2C, 0, 4);

@@ -6302,7 +6302,7 @@ s32 func_00041800(s32 arg0);
 s32 func_00041948(void);
 void func_00041A1C_h(void *arg0, s32 arg1);
 void func_00041A60(MusicFlagObj *arg0);
-void func_00041A6C(MusicFlags *arg0);
+void func_00041A6C(MusicFlagObj *arg0);
 void func_00041A78(void);
 void func_00041A80(s32 arg0);
 void func_00041AE4(s32 *arg0);

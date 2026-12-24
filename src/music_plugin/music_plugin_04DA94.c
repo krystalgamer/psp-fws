@@ -291,7 +291,7 @@ struct Tmp4E470 {
     s32 unk0;
     u8 unk4;
     u8 pad5[0xB];
-    Tmp4E470() { func_00041A6C((MusicFlags *)(this)); }
+    Tmp4E470() { func_00041A6C((MusicFlagObj *)(this)); }
     ~Tmp4E470() { func_00041A80((s32) this); }
 };
 struct Out4E470 {
