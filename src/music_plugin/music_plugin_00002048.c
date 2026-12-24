@@ -1361,31 +1361,25 @@ extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
 #endif
 
+struct LIter_6764 {
+    LNode_6764 *node;
+    LIter_6764(LNode_6764 *n) : node(n) {}
+    LIter_6764(const LIter_6764 &o) : node(o.node) {}
+    ~LIter_6764() {}
+    LIter_6764 operator++(int) { LIter_6764 t(*this); node = node->next; return t; }
+    bool operator!=(const LIter_6764 &o) const { return node != o.node; }
+    s32 *&operator*() const { return node->data; }
+};
+
 extern "C" void func_00006764(void) {
     if (D_00061DF0 != 0) {
         Job_Cancel2(0, D_00061DF0);
         D_00061DF0 = 0;
     }
-    LNode_6764 *loc[9];
-    __asm__ volatile("" :: "r"(loc));
-    LNode_6764 *h = D_00061DCC;
-    LNode_6764 *n = h->next;
-    loc[4] = h;
-    loc[0] = n;
-    if (n != h) {
-        do {
-            func_00017D58(D_00061E34, *loc[0]->data, 0);
-            register LNode_6764 *t __asm__("$3") = loc[0];
-            operator delete(t->data);
-            LNode_6764 *c = loc[0];
-            LNode_6764 *e = D_00061DCC;
-            loc[8] = c;
-            LNode_6764 *nx = c->next;
-            loc[4] = e;
-            loc[0] = nx;
-            h = e;
-            n = nx;
-        } while (n != h);
+    for (LIter_6764 it(D_00061DCC->next); it != LIter_6764(D_00061DCC); it++) {
+        func_00017D58(D_00061E34, **it, 0);
+        register LNode_6764 *t __asm__("$3") = it.node;
+        operator delete(t->data);
     }
     func_0001322C((MusicMainList *)(&D_00061DCC));
 }
@@ -2834,31 +2828,25 @@ struct LNode_A24C { LNode_A24C *prev; LNode_A24C *next; s32 *data; };
 extern s32 D_00061DF4;
 extern LNode_A24C *D_00061DD8;
 
+struct LIter_A24C {
+    LNode_A24C *node;
+    LIter_A24C(LNode_A24C *n) : node(n) {}
+    LIter_A24C(const LIter_A24C &o) : node(o.node) {}
+    ~LIter_A24C() {}
+    LIter_A24C operator++(int) { LIter_A24C t(*this); node = node->next; return t; }
+    bool operator!=(const LIter_A24C &o) const { return node != o.node; }
+    s32 *&operator*() const { return node->data; }
+};
+
 extern "C" void func_0000A24C(void) {
     if (D_00061DF4 != 0) {
         Job_Cancel2(0, D_00061DF4);
         D_00061DF4 = 0;
     }
-    LNode_A24C *loc[9];
-    __asm__ volatile("" :: "r"(loc));
-    LNode_A24C *h = D_00061DD8;
-    LNode_A24C *n = h->next;
-    loc[4] = h;
-    loc[0] = n;
-    if (n != h) {
-        do {
-            func_00017D58(D_00061E34, *loc[0]->data, 0);
-            register LNode_A24C *t __asm__("$3") = loc[0];
-            operator delete(t->data);
-            LNode_A24C *c = loc[0];
-            LNode_A24C *e = D_00061DD8;
-            loc[8] = c;
-            LNode_A24C *nx = c->next;
-            loc[4] = e;
-            loc[0] = nx;
-            h = e;
-            n = nx;
-        } while (n != h);
+    for (LIter_A24C it(D_00061DD8->next); it != LIter_A24C(D_00061DD8); it++) {
+        func_00017D58(D_00061E34, **it, 0);
+        register LNode_A24C *t __asm__("$3") = it.node;
+        operator delete(t->data);
     }
     func_00013334((MusicMainList *)(&D_00061DD8));
 }
