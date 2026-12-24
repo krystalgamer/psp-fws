@@ -314,17 +314,6 @@ public:
     Str_0000077C str;
     s32 unk0C[2];
 };
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
-class SysconfArg {
-public:
-    SysconfArg() : type(0), value(0) {}
-    s32 type;
-    s32 value;
-    Str_0000077C str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus

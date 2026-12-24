@@ -241,7 +241,13 @@ void func_000001E4(paf::View *view) {
             hooks->unk20(view);
         }
     }
-    SuDlgParam *param = (SuDlgParam *) (s32) SuViewGetArg((paf::View *) D_000205AC, D_0001F240);
+    SuDlgParam *param;
+    {
+        paf::View::Argument arg = ((paf::View *) D_000205AC)->GetArg(D_0001F240);
+        param = (SuDlgParam *) (s32) arg;
+        SuMem_00000464 &s = *(SuMem_00000464 *) arg.str;
+        s.~SuMem_00000464();
+    }
     if (param != 0 && param->mode >= 8) {
         param->result = 0x80110300;
     } else {

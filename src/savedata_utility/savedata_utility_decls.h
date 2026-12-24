@@ -1196,18 +1196,6 @@ public:
 };
 #endif
 
-#if defined(__cplusplus) && FW_VERSION == 100
-/* paf::View::Argument as returned by GetArg (type, value, string form) */
-class SuArg {
-public:
-    s32 type;
-    s32 value;
-    SuMem_00000464 str;
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-SuArg SuViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
 #ifdef __cplusplus
 /* an array of 12-byte strings {data, count, capacity} (real class unknown) */
 struct SuArrM {
