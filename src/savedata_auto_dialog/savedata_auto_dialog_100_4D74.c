@@ -305,7 +305,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00020098Ex *c;
-    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
+    func_0000B084((struct SdMgrB084 *)self->ctx->jobMgr, job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
         return;

@@ -2086,8 +2086,8 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2B88);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000AE410(void *arg0) {
-    return ((struct PafImeEngine *) arg0)->unk608;
+s32 func_000AE410(struct PafImeEngine *arg0) {
+    return arg0->unk608;
 }
 #endif
 
@@ -2145,10 +2145,10 @@ s32 func_000B2BF4(struct PafImeEngine *eng) {
     return 0;
 }
 
-s32 func_000B2CB8(void *arg0, s16 arg1) {
+s32 func_000B2CB8(struct PafImeEngine *arg0, s16 arg1) {
     s32 temp_a0;
 
-    temp_a0 = (s32) ((struct PafImeEngine *) arg0)->ime;
+    temp_a0 = (s32) arg0->ime;
     func_000972A8(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
     return 0;
 }

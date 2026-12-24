@@ -11,16 +11,6 @@ extern "C" {
     void *func_00048A6C(void *, s32);
 }
 
-struct Mu3D094Str {
-    u8 data[0x408];
-    Mu3D094Str(const char *s) {
-        func_0001B518((MusicMainObj *)((s32) this), (s32) s);
-    }
-    ~Mu3D094Str() {
-        ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0();
-    }
-};
-
 extern "C" void func_00033734();
 struct Item3D2C8 {
     virtual void v0();
@@ -63,7 +53,7 @@ void *Obj3D2C8::Method_3D094(s32 mode) {
     if (mode == 2) {
         const char *p = path84;
         if (p != 0 && *p != 0) {
-            Mu3D094Str s(p);
+            Class_0005CFA0 s((s32) p);
             const char *str = (const char *) func_0001B920((s32) &s);
             if (str != 0) {
                 s32 n = 0;

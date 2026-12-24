@@ -63,11 +63,7 @@ s32 Self2C124::Method_2C124(Info2C124 *info, Class_0005E538_b2 **out) {
                 s32 off = this->f88 + (idx - 1) * this->f8C;
                 s32 hdrOff = off + 0x10;
                 const char *root = (this->f10 != NULL) ? this->f10 : this->f14;
-                struct PathWrap {
-                    u8 data[sizeof(Class_0005CFA0)];
-                    PathWrap(const char *r) { func_0001B518((MusicMainObj *)(this), (s32) r); }
-                    ~PathWrap() { ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0(); }
-                } path(root);
+                Class_0005CFA0 path((s32) root);
                 const char *full = func_0001B66C(&path, "/UMD_AUDIO/06DTCH01.DAT");
                 if (full != NULL) {
                     Class_0005E058 reader;

@@ -240,12 +240,12 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress18RequestChangeVal
 #endif
 
 #if FW_VERSION < 282
-s32 func_0007E18C(void *arg0, float fparg0) {
+s32 func_0007E18C(struct PafScrollLayout *arg0, float fparg0) {
     s32 var_v0;
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        ((struct PafScrollLayout *) arg0)->unk344 = fparg0;
+        arg0->unk344 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -934,12 +934,12 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000679A4);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00067A64(void *arg0, float fparg0) {
+s32 func_00067A64(struct PafScrollLayout *arg0, float fparg0) {
     s32 var_v0;
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        ((struct PafScrollLayout *) arg0)->unk348 = fparg0;
+        arg0->unk348 = fparg0;
         var_v0 = 0;
     }
     return var_v0;

@@ -736,11 +736,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D559C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D55EC);
 
-s32 func_000D5660(void *arg0) {
+s32 func_000D5660(struct PafImeDictObj *arg0) {
     s32 var_v0;
     void *temp_v1;
 
-    temp_v1 = (void *) ((struct PafImeDictObj *) arg0)->sub14;
+    temp_v1 = (void *) arg0->sub14;
     var_v0 = 0;
     if (temp_v1 != NULL) {
         var_v0 = ((struct PafImeDictEntry *) temp_v1)->unk88 != 0;
@@ -940,8 +940,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6518);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6574);
 
-s32 func_000D662C(void *arg0) {
-    return (((struct PafImeDictEntry *) arg0)->unk8 & 0xF) + ((struct PafImeDictEntry *) arg0)->unk6 + 9;
+s32 func_000D662C(struct PafImeDictEntry *arg0) {
+    return (arg0->unk8 & 0xF) + arg0->unk6 + 9;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6644);
@@ -964,15 +964,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7360);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D750C);
 
-u16 func_000D7564(void *arg0) {
+u16 func_000D7564(struct PafImeDictObj *arg0) {
     u16 var_a1;
     void *temp_a0;
 
     var_a1 = 0;
-    if (((struct PafImeDictObj *) arg0)->unk4 != -1) {
-        var_a1 = ((struct PafImeDictObj *) arg0)->unk1CB8;
+    if (arg0->unk4 != -1) {
+        var_a1 = arg0->unk1CB8;
     } else {
-        temp_a0 = (void *) ((struct PafImeDictObj *) arg0)->ptr0;
+        temp_a0 = (void *) arg0->ptr0;
         if (temp_a0 != NULL) {
             var_a1 = ((struct PafImeDictEntry *) temp_a0)->unkE;
         }
@@ -1003,12 +1003,12 @@ s32 func_000D77FC(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D780C);
 
-s32 func_000D782C(void *arg0) {
+s32 func_000D782C(struct PafImeDictObj *arg0) {
     s32 var_v0;
 
     var_v0 = -1;
     if (arg0 != NULL) {
-        var_v0 = ((struct PafImeDictObj *) arg0)->fnC((s32) ((struct PafImeDictObj *) arg0)->ptr0, 1);
+        var_v0 = arg0->fnC((s32) arg0->ptr0, 1);
     }
     return var_v0;
 }
@@ -1043,16 +1043,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7E48);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7F20);
 
-void func_000D8010(void *arg0, s32 arg1) {
-    ((struct PafImeDictObj *) arg0)->unk1F80 = 0;
+void func_000D8010(struct PafImeDictObj *arg0, s32 arg1) {
+    arg0->unk1F80 = 0;
     func_000D7F20((s32) arg0, arg1, 0);
 }
 
-void func_000D8030(void *arg0, s32 arg1) {
+void func_000D8030(struct PafImeDictObj *arg0, s32 arg1) {
     s32 temp_a2;
 
-    temp_a2 = ((struct PafImeDictObj *) arg0)->unk1F80 + 1;
-    ((struct PafImeDictObj *) arg0)->unk1F80 = temp_a2;
+    temp_a2 = arg0->unk1F80 + 1;
+    arg0->unk1F80 = temp_a2;
     func_000D7F20((s32) arg0, arg1, temp_a2);
 }
 
@@ -1096,7 +1096,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D848C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D84B4);
 
-u32 func_000D84F8(void *arg0) {
+u32 func_000D84F8(struct PafImeDictObj *arg0) {
     u16 temp_a3;
     u16 temp_v1;
     u16 var_a4;
@@ -1104,9 +1104,9 @@ u32 func_000D84F8(void *arg0) {
     u32 var_a5;
     void *var_a0;
 
-    temp_a3 = ((struct PafImeDictObj *) arg0)->unk3C60;
+    temp_a3 = arg0->unk3C60;
     var_a4 = 0;
-    var_a0 = arg0 + 0x3C64;
+    var_a0 = (u8 *) arg0 + 0x3C64;
     var_a5 = 0;
     var_a1 = 0;
     if (temp_a3 != 0) {

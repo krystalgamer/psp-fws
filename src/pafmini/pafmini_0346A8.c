@@ -8128,8 +8128,8 @@ void paf::PhLabelText::SetColumnOffset(float cxxp1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
-void func_00078940(void *arg0, s32 arg1) {
-    func_00065238((s32) ((struct PafWidgetLayout *) arg0)->appear->stext, arg1);
+void func_00078940(struct PafWidgetLayout *arg0, s32 arg1) {
+    func_00065238((s32) arg0->appear->stext, arg1);
 }
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
@@ -8321,14 +8321,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList8GetStyleEiRf);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
+s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2) {
     s32 var_a5;
 
     var_a5 = 0;
     if (arg1 != 0xE) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
-        *arg2 = ((struct PafWidget360 *) arg0)->unk360;
+        *arg2 = arg0->unk360;
     }
     return var_a5;
 }

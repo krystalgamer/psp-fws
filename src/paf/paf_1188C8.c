@@ -298,8 +298,8 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
 
-float func_00118FD8(void *arg0, void *arg1) {
-    return (((struct PafVec4F *) arg0)->x * ((struct PafVec4F *) arg1)->x) + (((struct PafVec4F *) arg0)->y * ((struct PafVec4F *) arg1)->y) + (((struct PafVec4F *) arg0)->z * ((struct PafVec4F *) arg1)->z) + (((struct PafVec4F *) arg0)->w * ((struct PafVec4F *) arg1)->w);
+float func_00118FD8(struct PafVec4F *arg0, void *arg1) {
+    return (arg0->x * ((struct PafVec4F *) arg1)->x) + (arg0->y * ((struct PafVec4F *) arg1)->y) + (arg0->z * ((struct PafVec4F *) arg1)->z) + (arg0->w * ((struct PafVec4F *) arg1)->w);
 }
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);

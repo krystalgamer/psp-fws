@@ -2313,9 +2313,9 @@ void func_000F0914(void *arg0) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-void func_000DBA10(void *arg0) {
-    if ((arg0 != NULL) && (((struct PafStreamFlags *) arg0)->unk0 != 0) && (((struct PafStreamFlags *) arg0)->unk4 >= 0)) {
-        ((struct PafStreamFlags *) arg0)->unk8 = 0;
+void func_000DBA10(struct PafStreamFlags *arg0) {
+    if ((arg0 != NULL) && (arg0->unk0 != 0) && (arg0->unk4 >= 0)) {
+        arg0->unk8 = 0;
     }
 }
 #endif

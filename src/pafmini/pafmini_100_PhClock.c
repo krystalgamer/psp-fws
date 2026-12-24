@@ -257,9 +257,9 @@ extern "C" s32 func_0006FFE8(void *c, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0006FFE8);
 #endif
 
-s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = ((struct PafClockLayout *) arg0)->unk354;
-    *arg2 = ((struct PafClockLayout *) arg0)->unk358;
+s32 func_0007003C(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = arg0->unk354;
+    *arg2 = arg0->unk358;
     return 0;
 }
 

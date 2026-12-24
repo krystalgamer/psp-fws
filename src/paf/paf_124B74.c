@@ -63,10 +63,10 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CD978);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_000CD978(void *arg0, s16 arg1) {
+s32 func_000CD978(struct PafImeEngine *arg0, s16 arg1) {
     s32 temp_a0;
 
-    temp_a0 = (s32) ((struct PafImeEngine *) arg0)->ime;
+    temp_a0 = (s32) arg0->ime;
     func_0012592C(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
     return 0;
 }

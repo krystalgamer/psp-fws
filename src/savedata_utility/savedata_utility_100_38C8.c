@@ -962,7 +962,7 @@ s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
                 func_0000D88C(view, w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = ((SuPageCtx *)this->pageMgr)->unk58;
+                    void *r = this->pageMgr->unk58;
                     if (r != 0) {
                         p = r;
                     }
