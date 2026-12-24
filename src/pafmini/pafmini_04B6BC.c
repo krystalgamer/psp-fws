@@ -16,27 +16,43 @@
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-struct Obj4B6BC {
-    u8 pad0[0x38]; s32 f38;
-    u8 pad3C[0x108]; u32 f144;
-    u8 pad148[0x10]; s32 f158; u32 f15C;
-    u8 pad160[0x24]; u32 f184;
-
+struct Line70_4C5FC {
+    u8 pad0[0x1C];
+    u32 start;
+    u32 end;
+    u8 pad24[0x70 - 0x24];
+};
+struct PhText_4C5FC {
+    u8 pad0[0x38];
+    s32 f38;
+    u8 pad3C[0x108];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    u32 curLine;
+    u8 pad160[8];
+    u32 unk168;
+    u8 pad16C[8];
+    Line70_4C5FC **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+struct Obj4B6BC : public PhText_4C5FC {
     u32 Fn_0004B6BC(u32 a1);
 };
 extern s32 D_0010FA54;
 u32 Obj4B6BC::Fn_0004B6BC(u32 a1) {
-    u32 cur = this->f15C;
-    u32 max = this->f144;
+    u32 cur = this->curLine;
+    u32 max = this->count;
     if (cur + a1 >= max) {
         a1 = max ? (max - cur - 1) : 0;
-        this->f158 = this->f38;
-        func_0004C5FC((PhText_4C5FC *)this);
+        this->curPos = this->f38;
+        func_0004C5FC(this);
     }
     if (a1 != 0) {
-        this->f15C += a1;
+        this->curLine += a1;
         D_0010FA54 = 0;
-        this->f184 |= 0x8020;
+        this->flags184 |= 0x8020;
     }
     return a1;
 }
@@ -565,25 +581,6 @@ void Txt_4C594::Method() {
 }
 
 #if FW_VERSION == 100
-struct Line70_4C5FC {
-    u8 pad0[0x1C];
-    u32 start;
-    u32 end;
-    u8 pad24[0x70 - 0x24];
-};
-struct PhText_4C5FC {
-    u8 pad0[0x144];
-    u32 count;
-    u8 pad148[0x10];
-    u32 curPos;
-    u32 curLine;
-    u8 pad160[8];
-    u32 unk168;
-    u8 pad16C[8];
-    Line70_4C5FC **chunks;
-    u8 pad178[0xC];
-    u32 flags184;
-};
 extern "C" void func_0004F6EC(void *, u32, void *);
 
 extern "C" s32 func_0004C5FC(PhText_4C5FC *text) {

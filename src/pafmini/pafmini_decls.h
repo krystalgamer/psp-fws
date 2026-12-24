@@ -11234,7 +11234,7 @@ void *func_000EA2F4(void *, u32, u32);
 #else
 extern void func_000EA2F4(void);
 #endif
-extern void func_000A49CC(char *);
+extern void func_000A49CC(void *);
 #if FW_VERSION == 100
 extern void *func_0008B328(void *);
 #else

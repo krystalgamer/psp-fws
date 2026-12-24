@@ -686,7 +686,7 @@ Class_000DAFE8::~Class_000DAFE8() {
     sceKernelDeleteThread(this->unk4);
 }
 
-extern "C" void func_000A49CC(char *o_) { int *o = (int *) o_; int *l = o; sceKernelStartThread(o[1], 4, &l); }
+extern "C" void func_000A49CC(void *o) { void *l = o; sceKernelStartThread(((int *) o)[1], 4, &l); }
 
 void func_0008A2AC(void) {
     sceKernelExitThread(0);
