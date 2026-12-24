@@ -491,11 +491,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000064C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00000764(void *arg0) {
+s32 func_00000764(SpPageFlags *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((SuStateObj *)arg0)->unk20;
-    ((SpPageFlags *)arg0)->unk51 = 0;
+    temp_v0 = arg0->unk20;
+    arg0->unk51 = 0;
     if (temp_v0 != 0) {
         func_00005E68((SuJobCtx *)temp_v0, 0);
     }
@@ -554,7 +554,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     s32 temp_v0;
 
     func_00012C88(arg0, 0);
-    temp_v0 = ((SuStateObj *)arg0)->unk20;
+    temp_v0 = arg0->unk20;
     arg0->unk53 = 0;
     arg0->unk60 = 0;
     if (temp_v0 != 0) {
@@ -569,7 +569,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     s32 temp_v0;
 
     func_00012C88(arg0, 0);
-    temp_v0 = ((SuStateObj *)arg0)->unk10;
+    temp_v0 = arg0->unk10;
     arg0->unk4E = 0;
     arg0->unk60 = 0;
     if (temp_v0 != 0) {
@@ -584,7 +584,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     s32 temp_v0;
 
     func_00012C88(arg0, 0);
-    temp_v0 = ((SuStateObj *)arg0)->unk14;
+    temp_v0 = arg0->unk14;
     arg0->unk4E = 0;
     arg0->unk5C = 0;
     if (temp_v0 != 0) {
@@ -599,7 +599,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     s32 temp_v0;
 
     func_00012C88(arg0, 0);
-    temp_v0 = ((SuStateObj *)arg0)->unk14;
+    temp_v0 = arg0->unk14;
     arg0->unk4F = 0;
     arg0->unk5C = 0;
     if (temp_v0 != 0) {
@@ -846,9 +846,9 @@ void func_00000DBC(SuPageCtx *arg0) {
     }
 }
 
-void func_00000E40(void *arg0) {
+void func_00000E40(SpPageFlags *arg0) {
     if (arg0 != NULL) {
-        ((SpPageFlags *)arg0)->unk60 = 1;
+        arg0->unk60 = 1;
         func_0000231C(arg0, 0);
         func_000022C8(0);
     }
@@ -2735,9 +2735,9 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 #endif
 
 #if FW_VERSION == 260
-void func_000061E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SpPageFlags *)arg0)->unk1C = 1;
+void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    arg0->unk18 = arg4;
+    arg0->unk1C = 1;
     func_0000E840((SuStateObj *) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
 }
 #endif

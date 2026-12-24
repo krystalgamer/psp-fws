@@ -4272,7 +4272,7 @@ M2C_UNK func_0000A810(PhotoObj *obj);
 #endif
 void func_0000A8B0(PhotoObj *arg0, void ** arg1);
 void func_0000A91C(PhotoObj *arg0);
-s32 func_0000A960(void *arg0);
+s32 func_0000A960(PhotoObj *arg0);
 s32 func_0000A97C(s32);
 void func_0000AB90(s32 arg0, s32 arg1);
 struct SelfABB4;
@@ -4295,7 +4295,7 @@ s32 func_0000B540(void);
 M2C_UNK func_0000B548(s32, M2C_UNK, M2C_UNK);
 void func_0000B664(PhotoObj *arg0, void ** arg1);
 void func_0000B6DC(PhotoObj *arg0);
-s32 func_0000B720(void *arg0);
+s32 func_0000B720(PhotoObj *arg0);
 struct ObjB73C;
 struct ItemB73C;
 #if FW_VERSION == 100
@@ -4490,7 +4490,7 @@ s32 func_000120D0(s32 arg0);
 void func_00012108(PhotoObj *obj, u8 notify);
 s32 func_00012174(s32);
 void func_000121D8(PhotoObj *obj);
-s32 func_00012230(void *arg0, s32 arg1);
+s32 func_00012230(PhotoObj *arg0, s32 arg1);
 void func_0001262C(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_00012674(M2C_UNK);
 s32 func_00012680(void);

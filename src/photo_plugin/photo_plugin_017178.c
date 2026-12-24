@@ -3928,8 +3928,8 @@ void func_0000A91C(PhotoObj *arg0) {
 }
 
 /* the item index */
-s32 func_0000A960(void *arg0) {
-    return func_00010C00(((PhotoObj *)arg0)->unk04);
+s32 func_0000A960(PhotoObj *arg0) {
+    return func_00010C00(arg0->unk04);
 }
 #endif
 
@@ -3997,7 +3997,7 @@ extern const char D_00023BB4[];
 extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154 *obj);
 
 extern "C" s32 func_0000ABB4(SelfABB4 *obj, s32 arg1) {
-    s32 idx = func_0000A960(obj);
+    s32 idx = func_0000A960((PhotoObj *)obj);
 
     if (arg1 == -1) {
         obj->w->vfunc6C((idx << 16) | 0x30, 1);
@@ -4068,7 +4068,7 @@ extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
         surf->Copy(0, ibuf.ptr, order, pitch);
 
-        s32 idx = func_0000A960(obj);
+        s32 idx = func_0000A960((PhotoObj *)obj);
         {
             paf::PhWidget *w = obj->w;
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), idx << 16);
@@ -4169,8 +4169,8 @@ void func_0000B6DC(PhotoObj *arg0) {
 }
 
 /* the item index */
-s32 func_0000B720(void *arg0) {
-    return func_00010C00(((PhotoObj *)arg0)->unk04);
+s32 func_0000B720(PhotoObj *arg0) {
+    return func_00010C00(arg0->unk04);
 }
 
 #if FW_VERSION == 100
@@ -4211,7 +4211,7 @@ extern const char D_00023B50[];
 extern "C" void func_0001B280(void *, void (*)(s32, s32, s32), void *);
 
 extern "C" s32 func_0000B73C(ObjB73C *obj, ItemB73C *item) {
-    s32 idx = func_0000B720(obj);
+    s32 idx = func_0000B720((PhotoObj *)obj);
     obj->w->SetTexture(D_00031B30->GetTexture(D_000304A4), idx << 16);
     obj->w->SetTexture(D_00031B30->GetTexture(D_00023C10), (idx << 16) | 0xE);
     obj->w->SetTexture(D_00031B30->GetTexture(D_00023C28), (idx << 16) | 7);
@@ -4303,7 +4303,7 @@ extern "C" void func_0000BAA4(s32 status, struct Image67FC *img, struct SelfBAA4
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
         surf->Copy(0, ibuf.ptr, order, pitch);
 
-        s32 idx = func_0000B720(obj);
+        s32 idx = func_0000B720((PhotoObj *)obj);
         {
             paf::PhWidget *w = obj->w;
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (idx << 16) | 1);
@@ -5987,11 +5987,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011E20);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012168);
 
-s32 func_00012230(void *arg0, s32 arg1) {
+s32 func_00012230(PhotoObj *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_00011E20(((PhotoObj *)arg0)->unk00, (s32) ((PhotoFlags *)arg0)->unk10, arg1);
-    ((PhotoObj *)arg0)->unk08 = temp_v0;
+    temp_v0 = func_00011E20(arg0->unk00, (s32) ((PhotoFlags *)arg0)->unk10, arg1);
+    arg0->unk08 = temp_v0;
     return temp_v0 == 0;
 }
 #endif
@@ -6089,20 +6089,20 @@ void func_00012A68(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012A88);
 
 void *func_00012B74(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    PhotoObj *temp_v0;
+    PhotoObj *temp_v0_2;
+    PhotoObj *var_a0;
+    PhotoObj *var_v0;
+    PhotoObj *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (PhotoObj *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *)((PhotoObj *)var_a0)->unk04;
+        temp_v0 = (PhotoObj *)var_a0->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *)((PhotoObj *)var_v1)->unk04;
+                temp_v0_2 = (PhotoObj *)var_v1->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);

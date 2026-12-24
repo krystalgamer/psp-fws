@@ -2789,7 +2789,7 @@ s32 func_0005FFC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 func_0006003C(NfBrowserCtx *arg0, s32 arg1, s32 arg2, NfWwwObj *arg3) {
     s32 temp_s0;
 
-    temp_s0 = ((NfDomNode *)(sceHVNetfront_Module_234F9191(arg0, (func_0004DE30(*(s32 *)((NfWwwObj *)arg0)->unk18 + 0xBB80, arg2) & 0x3FFFFF) * 4) + arg0->nodeOffset))->unk18;
+    temp_s0 = ((NfDomNode *)(sceHVNetfront_Module_234F9191(arg0, (func_0004DE30(*arg0->unk18 + 0xBB80, arg2) & 0x3FFFFF) * 4) + arg0->nodeOffset))->unk18;
     if (arg3 != NULL) {
         arg3->unk00 = 9;
         arg3->unk04 = temp_s0;
@@ -11225,21 +11225,21 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C38D0);
 #if FW_VERSION < 282
 void func_000C5F20(NfBrowserCtx *arg0, s32 arg1, NfWwwObj *arg2) {
     s32 temp_s3;
-    void *temp_s2;
+    NfBrowserCtx *temp_s2;
     void *temp_v0;
     NfDomNode *temp_v0_2;
     NfWwwObj *temp_v0_3;
     temp_v0 = sceHVNetfront_Module_234F9191(arg0, (arg1 & 0x3FFFFF) * 4) + arg0->nodeOffset;
     temp_s3 = ((NfWwwObj *)temp_v0)->unk48;
-    temp_s2 = ((NfDomNode *)temp_v0)->unk14 + 0x948;
-    temp_v0_2 = (NfDomNode *)(sceHVNetfront_Module_234F9191(temp_s2, (temp_s3 & 0x3FFFFF) * 4) + ((NfBrowserCtx *)temp_s2)->nodeOffset);
+    temp_s2 = (NfBrowserCtx *)(((NfDomNode *)temp_v0)->unk14 + 0x948);
+    temp_v0_2 = (NfDomNode *)(sceHVNetfront_Module_234F9191(temp_s2, (temp_s3 & 0x3FFFFF) * 4) + temp_s2->nodeOffset);
     arg2->unk00 = (s32) temp_v0_2->unk18;
     arg2->unk04 = (s32) temp_v0_2->unk1C;
     arg2->unk08 = (s32) temp_v0_2->unk20;
     arg2->unk0C = (s32) temp_v0_2->unk24;
     sceHVNetfront_Module_B0FF9AC6((s32) arg2, temp_v0_2->unk08, temp_v0_2->unk0C);
     sceHVWWW_Library_5C7AD1E0((s32) temp_s2, temp_s3, (s32) arg2, (s32) (((u8 *)arg2) + 4));
-    temp_v0_3 = (NfWwwObj *)(((NfWwwObj *)temp_s2)->unk3C);
+    temp_v0_3 = (NfWwwObj *)(temp_s2->unk3C);
     sceHVNetfront_Module_B0FF9AC6((s32) arg2, -temp_v0_3->unk1E8, -temp_v0_3->unk1EC);
 }
 #endif
@@ -11527,14 +11527,14 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C7670);
 
 #if FW_VERSION != 282
 void func_000C7704(s32 arg0, s32 arg1) {
-    void *sp0;
+    NfBrowserCtx *sp0;
     s32 sp4;
     NfDomNode *temp_v0;
     NfDomNode *temp_v0_2;
     if (func_000C7780(arg0, arg1, &sp0, (s32) &sp4) != 0) {
-        temp_v0 = (NfDomNode *)(sceHVNetfront_Module_234F9191(sp0, (sp4 & 0x3FFFFF) * 4) + ((NfBrowserCtx *)sp0)->nodeOffset);
+        temp_v0 = (NfDomNode *)(sceHVNetfront_Module_234F9191(sp0, (sp4 & 0x3FFFFF) * 4) + sp0->nodeOffset);
         temp_v0->unk00 = (s32) (temp_v0->unk00 | 1);
-        temp_v0_2 = (NfDomNode *)(sceHVNetfront_Module_234F9191(sp0, (temp_v0->unk08 & 0x3FFFFF) * 4) + ((NfBrowserCtx *)sp0)->nodeOffset);
+        temp_v0_2 = (NfDomNode *)(sceHVNetfront_Module_234F9191(sp0, (temp_v0->unk08 & 0x3FFFFF) * 4) + sp0->nodeOffset);
         temp_v0_2->unk04 = (s32) (temp_v0_2->unk04 | 8);
     }
 }

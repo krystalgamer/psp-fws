@@ -795,8 +795,7 @@ void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
 }
 
 extern "C" void func_00054154(void) {
-    s32 x;
-    __asm__ volatile("" : "=m"(x));
+    s32 unused[2];
 }
 
 #if FW_VERSION == 100

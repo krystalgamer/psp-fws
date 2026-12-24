@@ -427,15 +427,11 @@ typedef struct {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memcpy __asm__("memcpy")
-#else
-#define LIBSYM_memcpy
+#define func_0000BB98 memcpy
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memset __asm__("memset")
-#else
-#define LIBSYM_memset
+#define func_0000BBCC memset
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -960,8 +956,8 @@ void func_0000BAF8(SceHttpConnObj *arg0);
 int func_0000BB00(int c);
 s32 *func_0000BB14(void);
 int func_0000BB58(const void *s1, const void *s2, int n);
-u8 *func_0000BB98(u8 *dst, u8 *src, s32 n) LIBSYM_memcpy;
-void *func_0000BBCC(void *s, int c, int n) LIBSYM_memset;
+void *func_0000BB98(void *dst, const void *src, u32 n);
+void *func_0000BBCC(void *s, int c, u32 n);
 char *func_0000BBF8(char *dst, const char *src);
 s32 func_0000BC98(const char *s1, const char *s2);
 #if FW_VERSION >= 150 && FW_VERSION < 201

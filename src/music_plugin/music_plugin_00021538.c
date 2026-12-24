@@ -1126,11 +1126,7 @@ extern "C" s32 func_00023804(s8 *arg0) {
 }
 
 extern "C" s32 func_0002384C(void) {
-    s32 i = 8;
-    do {
-        i--;
-        __asm__ volatile("");
-    } while (i >= 0);
+    for (s32 i = 0; i < 9; i++) {}
     return 0;
 }
 

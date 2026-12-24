@@ -2806,11 +2806,12 @@ extern "C" {
 extern char D_000D1380[];
 extern char D_000D1388[];
 extern char D_000D13B8[];
-s32 func_00009F68(s32 *);
+struct View_2990;
+s32 func_00009F68(View_2990 *);
 s32 func_000335A8(void *, const char *, void **, u32 *);
 s32 func_00009350(void *, void *, u32);
-void func_0000B638(int *);
-void func_0000B558(int *);
+void func_0000B638(View_2990 *);
+void func_0000B558(View_2990 *);
 s32 func_00035640(void *, s32, s32, void **, u32 *);
 s32 func_00035768(void *, void **);
 paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *, s32);
@@ -2971,9 +2972,9 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
     }
 
     if (res != NULL) {
-        func_0000B638((int *)this);
+        func_0000B638(this);
         if (res != NULL && (f1C4 & 0xC) == 0xC) {
-            func_0000B558((int *)this);
+            func_0000B558(this);
             void *tbl;
             if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, (s32 *)&tbl) == 0) {
                 void *nd;
@@ -3025,7 +3026,7 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
         ((void (*)(void *))cb1C)(this);
     }
     if (hasJs) {
-        func_00009F68((s32 *)this);
+        func_00009F68(this);
     }
     f00 = 1;
 }
@@ -4627,12 +4628,12 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009350);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00009F68(s32 *a) {
-    s32 r = func_0001ED90((s32)a + 0xE8);
-    if (a[0xF0 / 4] == 0) {
+extern "C" s32 func_00009F68(View_2990 *a) {
+    s32 r = func_0001ED90((s32)&a->fE8);
+    if (a->fF0 == 0) {
         void *p = (void *)(s32)::operator new(0x40);
         func_0000FFCC(p, 0x44, 0xA000);
-        a[0xF0 / 4] = (s32)p;
+        a->fF0 = (u32)p;
     }
     return r;
 }
@@ -5616,11 +5617,11 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B98C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000B558(int *p);
+extern "C" void func_0000B558(View_2990 *p);
 
-extern "C" void func_0000B558(int *p) {
+extern "C" void func_0000B558(View_2990 *p) {
     int t;
-    if (!p[0x1E0 / 4]) func_0003635C((Res_11418 *)p[0x50 / 4], 0x400, (void **)(p + 0x54 / 4), (u32 *)&t);
+    if (!p->f1E0) func_0003635C((Res_11418 *)p->res, 0x400, (void **)&p->f54, (u32 *)&t);
 }
 
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
@@ -5644,11 +5645,11 @@ void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
     }
 }
 
-extern "C" void func_0000B638(int *p);
+extern "C" void func_0000B638(View_2990 *p);
 
-extern "C" void func_0000B638(int *p) {
+extern "C" void func_0000B638(View_2990 *p) {
     int t;
-    if (!p[0x1E0 / 4]) func_0003635C((Res_11418 *)p[0x50 / 4], 0x600, (void **)(p + 0x5C / 4), (u32 *)&t);
+    if (!p->f1E0) func_0003635C((Res_11418 *)p->res, 0x600, (void **)&p->f5C, (u32 *)&t);
 }
 #endif
 

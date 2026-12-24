@@ -443,11 +443,11 @@ paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool 
     return paf::ImageExtent(dst.w, dst.h);
 }
 
-s32 func_00012230(void *arg0, s32 arg1) {
+s32 func_00012230(PhotoObj *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_00011E20(((PhotoObj *)arg0)->unk00, (s32) ((PhotoFlags *)arg0)->unk10, (void *)arg1);
-    ((PhotoObj *)arg0)->unk08 = temp_v0;
+    temp_v0 = func_00011E20(arg0->unk00, (s32) ((PhotoFlags *)arg0)->unk10, (void *)arg1);
+    arg0->unk08 = temp_v0;
     return temp_v0 == 0;
 }
 
