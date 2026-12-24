@@ -199,26 +199,26 @@ void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
 
 
 extern "C" void func_0001CBB4(char *a) {
-    char *o = *(char **)(a + 0x24);
+    paf::PhWidget *o = *(paf::PhWidget **)(a + 0x24);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
+        o->unk1FE = 0;
+        o->unk1FF = 0;
+        o->UpdateCameras();
     }
-    o = *(char **)(a + 0x28);
+    o = *(paf::PhWidget **)(a + 0x28);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
+        o->unk1FE = 0;
+        o->unk1FF = 0;
+        o->UpdateCameras();
     }
-    o = *(char **)(a + 0x50);
+    o = *(paf::PhWidget **)(a + 0x50);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
+        o->unk1FE = 0;
+        o->unk1FF = 0;
+        o->UpdateCameras();
     }
-    o = *(char **)(a + 0x14);
-    if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
+    paf::PhHandler *h = *(paf::PhHandler **)(a + 0x14);
+    if (__builtin_expect(h != 0, 0)) h->KillTimerCB(0x3000002);
 }
 
 void func_0001CC60(s32 arg0, VideoStateObj *arg1) {
@@ -360,7 +360,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CDA0);
 #endif
 
 void func_0001CE70(s32 arg0) {
-    func_0001D38C((void *)arg0);
+    func_0001D38C((MsvOsdPanel *)arg0);
     func_0001D8E4(arg0);
 }
 
@@ -384,7 +384,7 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
         btn->flags &= 0xFFFF000F;
         this->pos100 = ((paf::PhWidget *)btn)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
     }
-    func_0001D38C((void *)this);
+    func_0001D38C((MsvOsdPanel *)this);
     ((paf::PhWidget *)w->parent)->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
     if (this->view == 0) return;
@@ -491,14 +491,14 @@ void func_00018294(char *arg0, int arg1) {
 
 }
 
-void func_0001D38C(void *arg0) {
-    paf::PhWidget *temp_v0 = (paf::PhWidget *)((VideoStateObj *)arg0)->unk74;
+void func_0001D38C(MsvOsdPanel *arg0) {
+    paf::PhWidget *temp_v0 = (paf::PhWidget *)arg0->unk74;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         temp_v0->unk1FE = 0;
         temp_v0->unk1FF = 0;
         temp_v0->UpdateCameras();
     }
-    ((MsvOsdPanel *)arg0)->unkF0 = -1;
+    arg0->unkF0 = -1;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_000182E4);
@@ -561,13 +561,13 @@ void func_0001D894(paf::PhWidget * arg0, VideoStateObj *arg1) {
 
 
 extern "C" M2C_UNK func_0001D8E4(char *a0) {
-    char *o = *(char **)(a0 + 0x78);
+    paf::PhWidget *o = *(paf::PhWidget **)(a0 + 0x78);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
-        char *t = *(char **)(a0 + 0x84);
-        if (t) ((paf::PhHandler *)t)->KillTimerCB(0x3000005);
+        o->unk1FE = 0;
+        o->unk1FF = 0;
+        o->UpdateCameras();
+        paf::PhHandler *t = *(paf::PhHandler **)(a0 + 0x84);
+        if (t) t->KillTimerCB(0x3000005);
     }
 }
 

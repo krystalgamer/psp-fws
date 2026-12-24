@@ -1354,7 +1354,7 @@ extern "C" s32 func_0003078C(void *arg0, u32 *outMin, u32 *outMax, u32 start, u3
             } else {
                 stbl = tr + 0x178;
             }
-            func_0003E788(stbl, &count);
+            func_0003E788((MsvAtom21C *)stbl, &count);
             for (u32 i = 0; i < (u32) count; i++) {
                 func_0004D318(stbl, i, &val);
                 if (val >= start && val < start + len) {

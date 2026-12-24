@@ -2487,7 +2487,9 @@ typedef struct MsvSubEntry34 {
 } MsvSubEntry34;
 
 typedef struct MsvOsdPanel {
-    u8 pad0[0xF0];
+    u8 pad0[0x74];
+    void *unk74;
+    u8 pad78[0xF0 - 0x78];
     s32 unkF0;
 } MsvOsdPanel;
 
@@ -7235,7 +7237,7 @@ void func_0001D340(s32 arg0, s32 arg1, s32 arg2);
 void func_0001D368(s32 arg0, s32 arg1);
 void func_0001D384(void);
 #if FW_VERSION == 100
-void func_0001D38C(void *arg0);
+void func_0001D38C(MsvOsdPanel *arg0);
 #else
 M2C_UNK func_0001D38C(...);
 #endif
@@ -8005,7 +8007,7 @@ s32 func_00034724(VideoStateObj *arg0, s32 * arg1);
 s32 func_000349A0(s32 **arg0);
 s32 func_000349F4(void *arg0);
 M2C_UNK func_00034C48(s32);
-s32 func_00035204(void *arg0, s32 *arg1);
+s32 func_00035204(MsvAtom21C *arg0, s32 *arg1);
 M2C_UNK func_000354AC(s32);
 #if FW_VERSION == 100
 s32 func_00035A24(u8 *a0, s32 *a1, s32 *a2);
@@ -8193,8 +8195,8 @@ s32 func_0003C1EC(struct O3C1EC *, struct R3C1EC *);
 s32 func_0003C284(s32, s32);
 s32 func_0003CF0C(void *arg0, u32 arg1, s32 arg2);
 s32 func_0003D034(void *arg0, u32 arg1, s32 arg2);
-s32 func_0003E62C(void *arg0, s32 *arg1, s32 *arg2);
-s32 func_0003E788(void *arg0, s32 *arg1);
+s32 func_0003E62C(MsvAtom21C *arg0, s32 *arg1, s32 *arg2);
+s32 func_0003E788(MsvAtom21C *arg0, s32 *arg1);
 s32 func_0003EB78(s32 arg0);
 struct Ob3EB88;
 s32 func_0003EB88(struct Ob3EB88 *);
