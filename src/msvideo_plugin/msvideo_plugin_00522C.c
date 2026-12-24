@@ -573,12 +573,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005DA8);
 
 #if FW_VERSION == 100
 extern "C" void func_00005DEC(s32 a0) {
-    void **o = (void **) D_00065FB0;
+    MsvPageCtl *o = (MsvPageCtl *) D_00065FB0;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = (void **)*o;
-        register s32 b __asm__("$5") = a0; /* stand-in */
-        ((s32 *)o)[5] = b;
-        ((void (*)(void *, s32))vt[7])(o, b);
+        o->f14 = a0;
+        o->v1C();
     }
 }
 #endif
