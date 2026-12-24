@@ -509,6 +509,7 @@ typedef struct SceThreadContext {
     u8 unk80[0x10C - 0x80];
     u32 status; /* 0x10C: COP0 Status */
     u32 epc; /* 0x110 */
+    u8 unk114[0x120 - 0x114];
 } SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
@@ -656,10 +657,10 @@ typedef struct SceThread {
     s32 threadPreemptCount;
     s32 releaseCount;
     struct SceThreadContext *context; /* saved register context */
-    void *callbackContext; /* saved context to return to after a callback */
+    struct SceThreadContext *callbackContext; /* saved context to return to after a callback */
     void *vfpuContext;
     SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
-    u8 unk104[0x108 - 0x104];
+    u32 kStackTop; /* 0x104 (<270): kernel $sp for syscalls and interrupts (COP0 control $15), 0 for a kernel thread */
     void *profiler;
 } SceThread;
 

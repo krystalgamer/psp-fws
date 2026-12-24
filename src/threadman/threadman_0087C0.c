@@ -3228,10 +3228,10 @@ s32 sceKernelStartThread(SceUID thid, SceSize arglen, void *argp) {
     ctx->type = 4;
     if ((s32)th->attr < 0) {
         u32 ktop = (u32)th->kStack + th->kStackSize;
-        *(u32 *)th->unk104 = ktop;
+        th->kStackTop = ktop;
         ctx->gpr[28] = ktop;
     } else {
-        *(u32 *)th->unk104 = 0;
+        th->kStackTop = 0;
         ctx->gpr[28] = (u32)sp;
     }
     ctx->gpr[29] = ctx->gpr[28];
@@ -3403,7 +3403,7 @@ s32 func_000109C4(SceSysmemUidCB *cb, s32 deleteAfter, s32 intr) {
         ctx->gpr[4 - 1] = 0;
         ctx->gpr[5 - 1] = 0x800201AC;
         if ((s32)th->attr < 0) {
-            ctx->gpr[29 - 1] = *(u32 *)th->unk104;
+            ctx->gpr[29 - 1] = th->kStackTop;
         } else {
             ctx->gpr[29 - 1] = th->stackTop;
         }

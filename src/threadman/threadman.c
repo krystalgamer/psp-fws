@@ -1068,7 +1068,84 @@ s32 func_00000B84(void)
     return 0;
 }
 
+#if FW_VERSION == 100
+/* thread state changed while a callback runs; volatile: read again after the context switch back */
+typedef struct SceSavedCallbackState {
+    u32 kStackTop;
+    SceThreadSyscallFrame *frame;
+    SceThreadContext *callbackContext;
+} SceSavedCallbackState;
+
+/* runs a callback on the current thread: saves the thread's context, enters the handler and
+   returns its result once _sceKernelReturnFromCallback resumes the saved context */
+s32 func_00000BD8(s32 isUser, void *entry, s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 gp) {
+    volatile SceSavedCallbackState saved;
+    SceThreadContext buf;
+    SceThread *thread = g_threadmanInfo.currentThread;
+    SceThreadSyscallFrame *frame;
+    u32 kStackTop;
+    SceThreadContext *callbackContext;
+    SceThreadContext *ctx;
+    u32 *sp;
+
+    frame = thread->unk100;
+    kStackTop = thread->kStackTop;
+    callbackContext = thread->callbackContext;
+    saved.kStackTop = kStackTop;
+    saved.frame = frame;
+    saved.callbackContext = callbackContext;
+    func_000124A0();
+    if (SaveThreadContext(&buf) != 0) {
+        thread->kStackTop = saved.kStackTop;
+        thread->unk100 = saved.frame;
+        thread->callbackContext = saved.callbackContext;
+        setKStackTop(thread->kStackTop);
+        return thread->waitRet;
+    }
+    thread->callbackContext = &buf;
+    if (isUser) {
+        sp = thread->unk100 != NULL ? (u32 *)thread->unk100->sp : (u32 *)thread->stackTop;
+        sp -= 0x10;
+        sp[0] = ((g_threadmanInfo.unk65C << 6) & 0x03FFFFC0U) | 0x0CU;
+        sp[1] = 0;
+        sp[2] = 0;
+        sp[3] = 0;
+        __asm__ volatile("cache 0x1B, 0(%0)" :: "r"(sp));
+        __asm__ volatile("cache 0x08, 0(%0)" :: "r"(sp));
+    } else {
+        sp = (u32 *)buf.gpr[29 - 1];
+    }
+    func_00010CFC(thread->context);
+    ctx = thread->context;
+    ctx->type = 4;
+    ctx->gpr[4 - 1] = arg0;
+    ctx->gpr[5 - 1] = arg1;
+    ctx->gpr[6 - 1] = arg2;
+    ctx->gpr[7 - 1] = arg3;
+    ctx->gpr[28 - 1] = gp;
+    ctx->gpr[30 - 1] = ctx->gpr[29 - 1] = (u32)sp;
+    if (isUser) {
+        ctx->gpr[31 - 1] = (u32)sp;
+    } else {
+        ctx->gpr[31 - 1] = (u32)func_00000B84;
+    }
+    ctx->status = 0x20000003;
+    if (isUser) {
+        ctx->status = 0x20000013;
+    }
+    ctx->epc = (u32)entry;
+    if (isUser) {
+        thread->kStackTop = thread->callbackContext->gpr[29 - 1];
+    } else {
+        thread->kStackTop = 0;
+    }
+    setKStackTop(thread->kStackTop);
+    ReturnToThread(thread->context);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_00000BD8);
+#endif
 #endif
 
 #if FW_VERSION == 100

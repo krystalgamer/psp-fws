@@ -25,6 +25,11 @@ static inline s32 getCbFlag(void) {
     return isCB;
 }
 
+/* COP0 control register $15: the kernel $sp the exception handlers switch to */
+static inline void setKStackTop(u32 sp) {
+    __asm__ __volatile__("ctc0 %0, $15" : : "r"(sp));
+}
+
 /* 2.01+ combines the halves with | (1.00-1.52: +) */
 static inline u64 sysClockToU64(SceKernelSysClock *clock) {
     if (FW_VERSION >= 201) {
