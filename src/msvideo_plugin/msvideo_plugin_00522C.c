@@ -5060,7 +5060,7 @@ extern "C" s32 func_0000C9E8(struct ObjC9E8 *obj, s32 mode) {
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-struct PageAC7C {
+struct PageItemEFE4 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -5073,19 +5073,30 @@ struct PageAC7C {
     virtual s32 v9(); /* +0x24 */
     virtual void v10(); /* +0x28 */
     u8 pad4[0xC];
-    u8 m10;
-    s32 m14;
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
     u8 m18;
+    u8 pad19[3];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+    PageItemEFE4 *Method_EFE4();
+};
+
+struct PageAC7C : public PageItemEFE4 {
     void Close() {
-        if (this->m10 && this->v9() != 0) {
+        if (this->unk10 && this->v9() != 0) {
             this->v3();
             PageAC7C *next = 0;
-            if (this->m18 && func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
-                next = (PageAC7C *)func_0000EFE4((PageItemEFE4 *)this);
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAC7C *)func_0000EFE4(this);
             }
-            this->m10 = 0;
-            this->m14 = 0;
-            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -5134,32 +5145,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE98);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-struct PageAE30 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(); /* +0x0C */
-    virtual void v4(); /* +0x10 */
-    virtual void v5();
-    virtual void v6(); /* +0x18 */
-    virtual void v7();
-    virtual void v8();
-    virtual s32 v9(); /* +0x24 */
-    virtual void v10(); /* +0x28 */
-    u8 pad4[0xC];
-    u8 m10;
-    s32 m14;
-    u8 m18;
+struct PageAE30 : public PageItemEFE4 {
     void Close() {
-        if (this->m10 && this->v9() != 0) {
+        if (this->unk10 && this->v9() != 0) {
             this->v3();
             PageAE30 *next = 0;
-            if (this->m18 && func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
-                next = (PageAE30 *)func_0000EFE4((PageItemEFE4 *)this);
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAE30 *)func_0000EFE4(this);
             }
-            this->m10 = 0;
-            this->m14 = 0;
-            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -5829,38 +5825,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000CED8);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 struct EvB9D4 { u32 w0; u16 m4; u16 m6; s32 m8; s32 mC; };
-struct PageB9D4 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(); /* +0x0C */
-    virtual void v4(); /* +0x10 */
-    virtual void v5();
-    virtual void v6(); /* +0x18 */
-    virtual void v7();
-    virtual void v8();
-    virtual s32 v9(); /* +0x24 */
-    virtual void v10(); /* +0x28 */
-    u8 pad4[0xC];
-    u8 m10;
-    s32 m14;
-    u8 m18;
-    u8 pad19[7];
+struct PageB9D4 : public PageItemEFE4 {
     s32 m20;
     u8 pad24[0x35];
     u8 m59;
     u8 m5A;
     bool m5B;
     void Close() {
-        if (this->m10 && this->v9() != 0) {
+        if (this->unk10 && this->v9() != 0) {
             this->v3();
             PageB9D4 *next = 0;
-            if (this->m18 && func_0000EF10((struct PageItemEFE4 *)(this)) == 0) {
-                next = (PageB9D4 *)func_0000EFE4((PageItemEFE4 *)this);
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageB9D4 *)func_0000EFE4(this);
             }
-            this->m10 = 0;
-            this->m14 = 0;
-            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
                 next->v10();
                 next->v6();
             }
@@ -5875,7 +5855,7 @@ extern "C" void func_0000B9D4(void *a0, EvB9D4 *ev) {
     if (D_000663E8 == 0) return;
     if (ev->m4 != 0x401 || ev->mC != 0) return;
     ((PageB9D4 *)D_000663E8)->m5B = true;
-    if (!((PageB9D4 *)D_000663E8)->m10) return;
+    if (!((PageB9D4 *)D_000663E8)->unk10) return;
     if (D_0007E540 != 0) {
         ((PageB9D4 *)D_0007E540)->Close();
     }
@@ -6262,19 +6242,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D0Ev);
 #if FW_VERSION < 280
 
 #if FW_VERSION == 100
-struct PageItemEFE4 {
-    u8 pad0[0x10];
-    u8 unk10;
-    u8 pad11[3];
-    u8 *unk14;
-    u8 pad18[4];
-    s32 layer;
-    u8 IsVisible() {
-        if (!unk10) return 0;
-        return unk14 ? unk14[0x1FE] : unk10;
-    }
-    PageItemEFE4 * Method_EFE4();
-};
 struct VecIterEFE4 {
     PageItemEFE4 **p;
     VecIterEFE4() : p(0) {}

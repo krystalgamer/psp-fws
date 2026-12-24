@@ -761,7 +761,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063900);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063930);
 
 #if FW_VERSION == 100
-struct Self195FC {
+struct Ui19E54 {
     u8 pad0[0x14];
     paf::PhWidget *f14;
     u8 pad18[0x8];
@@ -790,13 +790,12 @@ struct Self195FC {
     s32 f74;
     s32 f78;
     s32 f7C;
-    void Method_195FC();
+    void UpdateProgress();
+    void UpdateCursor(u32 pos);
 };
 
-struct WgtCam195FC {
-    u8 pad0[0x1FE];
-    u8 f1FE;
-    u8 f1FF;
+struct Self195FC : public Ui19E54 {
+    void Method_195FC();
 };
 
 extern "C" {
@@ -904,14 +903,14 @@ void Self195FC::Method_195FC() {
 
     this->f6C = this->f14->FindChild(D_00063B08, 0);
     if (this->f6C != NULL) {
-        WgtCam195FC *cam = (WgtCam195FC *)this->f6C;
-        cam->f1FE = 0;
-        cam->f1FF = 0;
-        ((paf::PhWidget *)(paf::PhWidget *)cam)->UpdateCameras();
+        paf::PhWidget *cam = this->f6C;
+        cam->unk1FE = 0;
+        cam->unk1FF = 0;
+        cam->UpdateCameras();
     }
 
     func_0000015C((s32)func_0001B3AC, (s32)this);
-    func_00019E54((Ui19E54 *)this);
+    func_00019E54(this);
     this->f74 = -1;
     this->f70 = 0;
     this->f7C = ((s32 (*)(void))func_00019E2C)();
@@ -971,47 +970,26 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063B28);
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-struct Ui19E54 {
-    u8 pad0[0x14];
-    s32 unk14;
-    u8 pad18[0x8];
-    void *player;
-    u8 pad24[0x10];
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
-    u8 pad54[0x14];
-    paf::PhProgress *progress;
-    paf::PhWidget *cursor;
-    void UpdateProgress();
-    void UpdateCursor(u32 pos);
-};
-
 extern "C" void func_0001A8D4(s32 *, u32, s32, s32, s32);
 
 void Ui19E54::UpdateProgress() {
     Ui19E54 *self = this;
-    if (self->player == 0 || self->unk14 == 0) {
+    if (self->f20 == 0 || self->f14 == 0) {
         return;
     }
-    float total = (float) (u32) func_00003F78((VideoStateObj *)(self->player));
-    if (self->unk34 != 0 || self->unk38 != 0 || self->unk3C != 0) {
-        func_0001A888((s32 *)self, func_00004D58((s32) self->player));
-        func_0001A8D4((s32 *) self, (u32) (total / 90000.0f), self->unk48, self->unk4C, self->unk50);
+    float total = (float) (u32) func_00003F78((VideoStateObj *)(self->f20));
+    if (self->f34 != 0 || self->f38 != 0 || self->f3C != 0) {
+        func_0001A888((s32 *)self, func_00004D58((s32) self->f20));
+        func_0001A8D4((s32 *) self, (u32) (total / 90000.0f), (s32) self->f48, (s32) self->f4C, (s32) self->f50);
     }
-    if (self->progress != 0) {
-        float cur = (float) (u32) func_00004D58((s32) self->player);
-        self->progress->SetValue(0.0f);
-        self->progress->SetMaxValue(total);
+    if (self->f68 != 0) {
+        float cur = (float) (u32) func_00004D58((s32) self->f20);
+        ((paf::PhProgress *)self->f68)->SetValue(0.0f);
+        ((paf::PhProgress *)self->f68)->SetMaxValue(total);
         if (cur > total) {
             cur = total;
         }
-        self->progress->SetValue(cur);
+        ((paf::PhProgress *)self->f68)->SetValue(cur);
     }
 }
 #else
@@ -1318,21 +1296,21 @@ struct Prog1A72C {
 
 void Ui19E54::UpdateCursor(u32 pos) {
     Ui19E54 *self = this;
-    if (self->player == 0) {
+    if (self->f20 == 0) {
         return;
     }
-    float total = (float) (u32) func_00003F78((VideoStateObj *)(self->player));
+    float total = (float) (u32) func_00003F78((VideoStateObj *)(self->f20));
     float cur = (float) pos;
     if (total > 0.0f) {
         float ratio = cur / total;
         if (ratio > 1.0f) {
             ratio = 1.0f;
         }
-        if (self->progress != 0 && self->cursor != 0) {
-            vec4 p = self->cursor->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-            vec4 sz = ((Prog1A72C *) self->progress)->GetSize();
+        if (self->f68 != 0 && self->f6C != 0) {
+            vec4 p = self->f6C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            vec4 sz = ((Prog1A72C *) self->f68)->GetSize();
             p.x = sz.x * ratio;
-            paf::PhWidget *c = self->cursor;
+            paf::PhWidget *c = self->f6C;
             c->SetPos_ontimer(p, 0);
             c->KillTimerCB(0x1000001);
         }
