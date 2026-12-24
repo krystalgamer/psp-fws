@@ -35,8 +35,8 @@
   "sceKernelUtilsMt19937UInt": "u32 sceKernelUtilsMt19937UInt(void *ctx);",
   "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);",
   "strncpy": "char *strncpy(char *dst, const char *src, u32 n);",
-  "u_memcpy": "void *u_memcpy(void *d, const void *s, u32 n) __asm__(\"memcpy\");",
-  "u_memset": "void *u_memset(void *d, int c, u32 n) __asm__(\"memset\");"
+  "memcpy": "void *memcpy(void *d, const void *s, u32 n);",
+  "memset": "void *memset(void *d, int c, u32 n);"
  },
  "types": {
   "SceKernelUtilsMd5Context": "typedef struct {\n    u32 h[4];\n    u32 pad;\n    u16 usRemains;\n    u16 usComputed;\n    u64 ullTotalLen;\n    u8 buf[64];\n} SceKernelUtilsMd5Context;",
