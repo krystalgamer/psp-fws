@@ -234,7 +234,13 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00003770);
 #if FW_VERSION < 150
 #if FW_VERSION == 100
 void func_000002F8(paf::View *view) {
-    s32 param = NsuViewGetArg(view, "common_dialog_param");
+    s32 param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_000005CC &s = *(Str_000005CC *) arg.str;
+        s.~Str_000005CC();
+    }
 
     D_00003D0C = (struct Unk_D_00003D0C *) param;
     if (param == 0) {

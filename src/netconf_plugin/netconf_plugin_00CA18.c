@@ -22,7 +22,12 @@ s32 func_0000CA18(s32 a, s32 b, void *c) {
         D_000131DC = 0;
         D_000131D8 = 0;
     } else {
-        D_000131D4 = NetconfViewGetArg((paf::View *) a, "action");
+        {
+            paf::View::Argument arg = ((paf::View *) a)->GetArg("action");
+            D_000131D4 = arg;
+            Str_000032BC &s = *(Str_000032BC *) arg.str;
+            s.~Str_000032BC();
+        }
         D_000131DC = b;
         D_000131D8 = (const char **) c;
     }

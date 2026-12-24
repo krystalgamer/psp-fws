@@ -589,19 +589,6 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #endif
 
 #ifdef __cplusplus
-/* a paf::View::Argument as returned by value (with its string member) */
-class NetconfArg {
-public:
-    s32 type;
-    s32 value;
-    Str_000032BC str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-NetconfArg NetconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
-#ifdef __cplusplus
 /* a job started by func_000193A8 (the caller fills root) */
 typedef struct NetconfJob {
     paf::PhWidget *root;    /* +0x00 */

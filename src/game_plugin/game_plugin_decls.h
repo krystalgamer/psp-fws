@@ -728,20 +728,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
-   string member (same workaround as opening_plugin's OpArg) */
-class GameArg {
-public:
-    s32 type;
-    s32 value;
-    Str_00000EA0 str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-GameArg GameViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
-#ifdef __cplusplus
 /* the job argument of the delete job (func_0000465C / func_000044E4) */
 struct GameDelReq {
     paf::PhScene *scene;

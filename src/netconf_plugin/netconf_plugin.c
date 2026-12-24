@@ -2908,9 +2908,20 @@ void func_0000090C(paf::View *view)
     view->SetEventHandler(&D_00012408);
     view->SetInterface(1, D_00012B14);
     D_000203E4 = (s32) view;
-    s32 param = NetconfViewGetArg(view, "common_dialog_param");
+    s32 param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_000032BC &s = *(Str_000032BC *) arg.str;
+        s.~Str_000032BC();
+    }
     D_00012C18 = (SceUtilityNetconfParams *) param;
-    D_00020404 = (NetconfCallback) (int) NetconfViewGetArg(view, "result");
+    {
+        paf::View::Argument arg = view->GetArg("result");
+        D_00020404 = (NetconfCallback) (int) arg;
+        Str_000032BC &s = *(Str_000032BC *) arg.str;
+        s.~Str_000032BC();
+    }
     D_00012C14 = 1;
     func_00001C4C(0);
 }
