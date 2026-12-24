@@ -143,11 +143,13 @@ public:
     int Lock(char const*);
 };
 }
+#if FW_VERSION > 103
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
 }
 }
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2491,9 +2493,11 @@ namespace vsh {
 extern "C++" {
 namespace vsh {
     Str_000038CC SetButtonNavigationString_Enter(const wchar_t *s);
+#if FW_VERSION <= 103
+    Str_000038CC SetButtonNavigationString_Back(const wchar_t *s);
+#endif
 }
 }
-Str_000038CC PhSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 /* the interface the main view publishes as interface 1 (real type unknown) */
 struct PhHostIface {
     u8 unk0[0x1C];
