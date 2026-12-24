@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks -fno-schedule-insns */
+/* cflags: -O2 -fno-schedule-insns */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"

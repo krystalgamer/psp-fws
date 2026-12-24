@@ -1,5 +1,11 @@
+/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks */
+
+#if FW_VERSION == 100
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#endif
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -3624,4 +3630,77 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00001984);
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00001ABC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00001B10);
+#endif
+
+#if FW_VERSION == 100
+Class_00060B08::~Class_00060B08() {
+    func_0002DC5C((volatile s32 *) &this->m10);
+    this->unk1C = 3;
+    func_0002DA7C(&this->m08, -1);
+    func_0002DC98((s32) &this->m10);
+    func_0002DDA8(this->unk18, &this->m20, &this->m28, &this->unk30);
+}
+#endif
+
+#if FW_VERSION == 100
+void func_0004FBB8(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk04 = arg1;
+}
+
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0004FBC0(char *arg0) {
+    s32 r = 0;
+    if (*(s32 *)(arg0 + 0x18) >= 0 && func_0002DC50(arg0 + 0x10) != 0) {
+        if (func_0002D9C4(arg0 + 8) != 0 && func_0002DC50(arg0 + 0x28) != 0) {
+            if (func_0002D9C4(arg0 + 0x20) != 0) {
+                r = 1;
+            }
+        }
+    }
+    return r;
+}
+
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0004FC44(s32 *arg0) {
+    s32 *l = arg0 + 4;
+    func_0002DC5C(l);
+    if (arg0[6] < 0) {
+        func_0002DC98((s32)l);
+        return 4;
+    }
+
+    if (arg0[7] == 1) {
+        func_0002DC98((s32)l);
+        return 0;
+    }
+    s32 *e = arg0 + 2;
+    arg0[7] = 1;
+    func_0002DA7C(e, 1);
+    func_0002DC98((s32)l);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0004FCC8(s32 *arg0) {
+    s32 *l = arg0 + 4;
+    func_0002DC5C(l);
+    if (arg0[6] < 0) {
+        func_0002DC98((s32)l);
+        return 0;
+    }
+    if (arg0[7] == 2) {
+        func_0002DC98((s32)l);
+        return 0;
+    }
+    s32 *e = arg0 + 2;
+    arg0[7] = 2;
+    func_0002DA7C(e, 1);
+    func_0002DC98((s32)l);
+    return 0;
+}
 #endif

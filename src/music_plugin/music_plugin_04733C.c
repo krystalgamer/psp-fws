@@ -755,3 +755,88 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004B128);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004B18C);
 #endif
+
+#if FW_VERSION == 100
+struct Oma47C28 {
+    s32 Method_4771C(u32 code);
+};
+s32 Oma47C28::Method_4771C(u32 code) {
+    s32 r = -1;
+    if (code == 0x1005) {
+        return r;
+    }
+    if (code < 0x1006) {
+        if (code == 0x1003) {
+            return 0x14;
+        }
+        if (code >= 0x1004) {
+            return 0x13;
+        }
+        r = 0;
+        if (code != 0x1000) {
+            r = -1;
+        }
+    } else {
+        if (code == 0x10FF) {
+            return 0xF1;
+        }
+        if (code >= 0x1100) {
+            goto fail;
+        }
+        r = 5;
+        if (code != 0x1007) {
+            goto fail;
+        }
+    }
+    return r;
+fail:
+    return -1;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047784);
+#endif
+
+#if FW_VERSION == 100
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_0005FCC0 */
+extern const u32 D_0005FCB8[2] = { 0, 0 };
+
+s32 func_000477E0(MusicDec477E0 *arg0, s32 *arg1, s32 *arg2) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = func_00047C28((struct Oma47C28 *) arg0);
+    *arg2 = func_000476D8((s32) arg0, temp_v0);
+    var_v1 = 0;
+    if (temp_v0 >= 0) {
+        var_v1 = 1;
+        *arg1 = arg0->unk804C;
+    }
+    return var_v1;
+}
+
+s32 func_00047858(MusicDec477E0 *arg0, f32 *arg1, s32 *arg2) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_00047C28((struct Oma47C28 *) arg0);
+    *arg2 = func_000476D8((s32) arg0, temp_v0);
+    var_v0 = 0;
+    if (temp_v0 >= 0) {
+        var_v0 = 1;
+        *arg1 = arg0->unk8060;
+    }
+    return var_v0;
+}
+
+void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
+    func_00047A00((struct Oma47C28 *)arg0, 0, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
+}
+
+void func_000478F0(MusicDec477E0 *arg0, s32 arg1, s32 arg2) {
+    func_00047A00((struct Oma47C28 *) arg0, arg0->unk8068 + 1, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
+}
+
+void func_00047928(MusicDec477E0 *arg0, s32 arg1, s32 arg2) {
+    func_00047A00((struct Oma47C28 *) arg0, arg0->unk8068 - 1, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
+}
+#endif

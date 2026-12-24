@@ -899,18 +899,18 @@ extern "C" void func_00079EC8(PhListLayout_79EC8 *list) {
         return;
     }
     if (list->topIdx > 0) {
-        func_000551B8((int)list->arrow0, 0xD, 1);
-        func_000551B8((int)list->arrow1, 0xD, 1);
+        func_000551B8((int *)(list->arrow0), 0xD, 1);
+        func_000551B8((int *)(list->arrow1), 0xD, 1);
     } else {
-        func_000551B8((int)list->arrow0, 0xD, 0);
-        func_000551B8((int)list->arrow1, 0xD, 0);
+        func_000551B8((int *)(list->arrow0), 0xD, 0);
+        func_000551B8((int *)(list->arrow1), 0xD, 0);
     }
     if (list->topIdx < list->itemNum - list->maxShow) {
-        func_000551B8((int)list->arrow2, 0xD, 1);
-        func_000551B8((int)list->arrow3, 0xD, 1);
+        func_000551B8((int *)(list->arrow2), 0xD, 1);
+        func_000551B8((int *)(list->arrow3), 0xD, 1);
     } else {
-        func_000551B8((int)list->arrow2, 0xD, 0);
-        func_000551B8((int)list->arrow3, 0xD, 0);
+        func_000551B8((int *)(list->arrow2), 0xD, 0);
+        func_000551B8((int *)(list->arrow3), 0xD, 0);
     }
 }
 #else

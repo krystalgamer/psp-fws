@@ -1544,9 +1544,13 @@ s32 func_00055A8C(Class_000D8898 *arg0) {
 extern const u32 pafmini_phwidget_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 vec4 clamp4(const vec4 &, float, float);
 
-struct Wdg_55A94 { void Method(const vec4 *v); };
+struct Wdg_55A94 {
+    u8 pad[0x210];
+    vec4 unk210;
+    void Method(const vec4 *v);
+};
 void Wdg_55A94::Method(const vec4 *v) {
-    *(vec4 *)(((char *)this) + 0x210) = clamp4(*v, 0.0f, 1.0f);
+    this->unk210 = clamp4(*v, 0.0f, 1.0f);
 }
 
 #endif

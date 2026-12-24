@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks -fno-merge-constants */
+/* cflags: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"

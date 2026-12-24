@@ -455,7 +455,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000729C4);
 
 #if FW_VERSION == 100
 struct StyleHost;
-extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00073930(void *);
 struct Obj_72AC4 {
     void **vt;
     u8 pad04[4];
@@ -470,7 +470,7 @@ struct Obj_72AC4 {
     s32 SetStyleInt(s32 style, s32 val);
 };
 static inline s32 set_txt_72AC4(Obj_72AC4 *self, s32 style, bool val) {
-    if (func_00073930((StyleHost *) self) < 0) return -1;
+    if (func_00073930(self) < 0) return -1;
     return ((s32 (*)(void *, s32, bool)) func_00049FE8)(self->unk1C, style, val);
 }
 s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
@@ -479,8 +479,8 @@ s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk24)[0xC / 4])(this->unk24, style, val);
-        r |= func_000551B8((s32) this->unk30, style, val);
-        r |= func_000551B8((s32) this->unkF0, style, val);
+        r |= func_000551B8((int *)(this->unk30), style, val);
+        r |= func_000551B8((int *)(this->unkF0), style, val);
         if (this->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk20)[0xC / 4])(this->unk20, style, val);
         if (this->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_00049FE8)(this->unk1C, style, val);
         return r;
@@ -488,7 +488,7 @@ s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
     return set_txt_72AC4(this, style, val);
 }
 static inline s32 set_txt_72BDC(Obj_72AC4 *self, s32 style, s32 val) {
-    if (func_00073930((StyleHost *) self) < 0) return -1;
+    if (func_00073930(self) < 0) return -1;
     return ((s32 (*)(void *, s32, s32)) func_0004A0A4)(self->unk1C, style, val);
 }
 s32 Obj_72AC4::SetStyleInt(s32 style, s32 val) {
@@ -515,7 +515,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072BDC);
 #endif
 
 struct StyleHost;
-extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00073930(void *);
 
 typedef s32 (*PhSVf0)(void *);
 typedef s32 (*PhSVfF)(void *, s32, float);
@@ -555,7 +555,7 @@ s32 Appear_72D18::Method(s32 id, float v) {
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_00073930((StyleHost *) this) >= 0) {
+            if (func_00073930(this) >= 0) {
                 var_v1 = ((s32 (*)(s32, s32, float)) func_0004A184)(unk1C, id, v);
             }
             var_v0 = var_v1;
@@ -600,7 +600,7 @@ s32 Appear_72E2C::Method(s32 id, vec4 const *v) {
             var_v0 = var_s2;
         } else {
             var_v1 = -1;
-            if (func_00073930((StyleHost *) this) >= 0) {
+            if (func_00073930(this) >= 0) {
                 var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(unk1C, id, v);
             }
             var_v0 = var_v1;
@@ -650,9 +650,9 @@ extern "C" int func_00072FF4(O_72FF4 *t, unsigned sel, int a, int b) {
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
     case 3:
-        return func_0005537C((s32) ((char *)t + 0x30), a, b);
+        return func_0005537C((char *)t + 0x30, a, (s32 *)b);
     case 4:
-        return func_0005537C((s32) ((char *)t + 0xF0), a, b);
+        return func_0005537C((char *)t + 0xF0, a, (s32 *)b);
     case 0:
     default:
         return t->p24->vt->f(t->p24, a, b);
@@ -856,19 +856,22 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073500);
 
 #if FW_VERSION == 100
 struct Sub_735EC { u8 pad[0x64]; s32 unk64; };
-struct Obj_735EC { u8 pad[0x20]; Sub_735EC *unk20; Sub_735EC *unk24; };
-struct Appear_735EC { s32 Method(void *out, s32 idx); };
+struct Appear_735EC {
+    u8 pad[0x20];
+    Sub_735EC *unk20;
+    Sub_735EC *unk24;
+    s32 Method(void *out, s32 idx);
+};
 s32 Appear_735EC::Method(void *out, s32 idx) {
-    Obj_735EC *self = (Obj_735EC *) ((void *)this);
     if (idx == 0) goto def;
     if (idx == 2) {
-        Sub_735EC *p = self->unk20;
+        Sub_735EC *p = this->unk20;
         if (p != 0) func_0000AC60((s32) out, p->unk64);
         else func_0000AC60((s32) out, 0);
         return 1;
     }
 def:
-    func_0000AC60((s32) out, self->unk24->unk64);
+    func_0000AC60((s32) out, this->unk24->unk64);
     return 1;
 }
 #else
@@ -929,7 +932,7 @@ struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; 
     int SetStyleFloat(int id, float v);
     int SetStyleVec4(int id, vec4 const *v);
 };
-extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00073930(void *);
 
 s32 StyleHost::GetStyle1(s32 *p) {
     s32 r = 0;
@@ -1113,7 +1116,7 @@ s32 Appear_73CF4::Method(s32 target, s32 id, bool v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, bool)) func_00049FE8)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1137,7 +1140,7 @@ s32 Appear_73DEC::Method(s32 target, s32 id, s32 v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, s32)) func_0004A0A4)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1158,7 +1161,7 @@ s32 Appear_73F1C::Method(s32 target, s32 id, float v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, float)) func_0004A184)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1179,7 +1182,7 @@ s32 Appear_74018::Method(s32 target, s32 id, vec4 const *v) {
         }
         break;
     case 1:
-        if (func_00073930((StyleHost *) self) < 0) return -1;
+        if (func_00073930(self) < 0) return -1;
         return ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(self->w, id, v);
     case 2:
         if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
@@ -1419,7 +1422,7 @@ extern "C" void func_0008B1B8(O_8B1B8 *t) {
 }
 
 void func_0008B25C(void *arg0, s32 arg1, bool arg2) {
-    func_000551B8((char *) arg0 + 0x20, arg1, arg2);
+    func_000551B8((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
@@ -1427,7 +1430,7 @@ void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_0008B298(s32 arg0, s32 arg1, float arg2) {
-    func_00055204(arg0 + 0x20, arg1, arg2);
+    func_00055204((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
@@ -1435,15 +1438,15 @@ void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
 }
 
 void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
-    func_000553F0(arg0 + 0x20, arg1, arg2);
+    func_000553F0((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0005537C(arg0 + 0x20, arg1, arg2);
+    func_0005537C((char *)(arg0 + 0x20), arg1, (s32 *)arg2);
 }
 
 void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
-    func_00055438(arg0 + 0x20, arg1, arg2);
+    func_00055438((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
@@ -1520,7 +1523,7 @@ extern "C" void func_0008B4CC(O_8B4CC *t) {
 }
 
 void func_0008B570(void *arg0, s32 arg1, bool arg2) {
-    func_000551B8((char *) arg0 + 0x20, arg1, arg2);
+    func_000551B8((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 #if FW_VERSION == 100
@@ -1533,14 +1536,14 @@ void func_0008B590(s32 arg0) {
 }
 #endif
 
-extern "C" void func_0008B5AC(s32 p_, s32 a1, float a2) { char *p = (char *) p_; func_00055204((s32) (p + 0x20), a1, a2); }
+extern "C" void func_0008B5AC(s32 p_, s32 a1, float a2) { char *p = (char *) p_; func_00055204((int *)((p + 0x20)), a1, a2); }
 
 void func_0008B5C8(s32 arg0, s32 arg1, void* arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
-    func_000553F0(arg0 + 0x20, arg1, (bool *) arg2);
+    func_000553F0((int *)(arg0 + 0x20), arg1, (bool *) arg2);
 }
 
 void func_0008B600(s32 arg0, int arg1, int *arg2) {
@@ -1548,7 +1551,7 @@ void func_0008B600(s32 arg0, int arg1, int *arg2) {
 }
 
 void func_0008B61C(s32 arg0, s32 arg1, float *arg2) {
-    func_00055438(arg0 + 0x20, arg1, arg2);
+    func_00055438((int *)(arg0 + 0x20), arg1, arg2);
 }
 
 extern "C" void func_0008B638(s32 arg0, s32 arg1, void *arg2) {
@@ -2008,7 +2011,7 @@ void func_00075350(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" void func_00075394(char *o, int s, float v);
 
 extern "C" void func_00075394(char *o, int s, float v) {
-    if ((u32)(s - 0xD) < 0xDU) func_00055204((s32) (o + 0x20), s, v);
+    if ((u32)(s - 0xD) < 0xDU) func_00055204((int *)((o + 0x20)), s, v);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, v);
 }
 
@@ -2111,7 +2114,7 @@ extern "C" void func_000756D8(char *o, int s, int v) {
 extern "C" void func_0007571C(char *o, int s, float v);
 
 extern "C" void func_0007571C(char *o, int s, float v) {
-    if ((u32)(s - 0xD) < 0xDU) func_00055204((s32) (o + 0x20), s, v);
+    if ((u32)(s - 0xD) < 0xDU) func_00055204((int *)((o + 0x20)), s, v);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, v);
 }
 
@@ -2284,7 +2287,7 @@ extern "C" void func_0008CD2C(char *arg0, s32 arg1, s32 arg2, float arg3) {
         (*(void (**)(char *, s32, float))(vt + 0x24))(arg0, arg1, f);
         return;
     }
-    func_00055204((s32) p, arg2, arg3);
+    func_00055204((int *)(p), arg2, arg3);
 }
 
 struct B_0008CD9C { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual int f(int, int, int); };
@@ -2339,7 +2342,7 @@ s32 O_8CE0C::SetTex(void **tex, s32 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008CE0C);
 #endif
 
-extern "C" void func_0008CFE0(char *);
+extern "C" void func_0008CFE0(void *);
 
 struct Appear_8CE94 {
     u8 pad0[0x20];
@@ -2353,7 +2356,7 @@ void Appear_8CE94::Method(vec4 *v) {
     paf::PhSPrim *q = &prim3E0;
     vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
     q->SetStyle(0x12, *(const vec4 *)(&r));
-    func_0008CFE0((char *)this);
+    func_0008CFE0(this);
     func_0008D0B8((s32)this);
 }
 

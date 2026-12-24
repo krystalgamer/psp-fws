@@ -1662,9 +1662,13 @@ s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
 #if FW_VERSION == 100
 extern const u32 paf_0d6370_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 vec4 clamp4(const vec4 &, float, float);
-struct Wdg_DA1D4 { void Method(const vec4 *v); };
+struct Wdg_DA1D4 {
+    u8 pad[0x210];
+    vec4 unk210;
+    void Method(const vec4 *v);
+};
 void Wdg_DA1D4::Method(const vec4 *v) {
-    *(vec4 *)(((char *)this) + 0x210) = clamp4(*v, 0.0f, 1.0f);
+    this->unk210 = clamp4(*v, 0.0f, 1.0f);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA1D4);

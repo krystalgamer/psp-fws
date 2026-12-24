@@ -8530,7 +8530,8 @@ void func_00001FE4(void *arg0);
 void func_00002000(void);
 #endif
 s32 func_0000202C(s32, s32);
-s32 func_000022F0(s32, s32, s32);
+struct N_23F0;
+s32 func_000022F0(s32, s32, struct N_23F0 *);
 void func_000024CC(struct PafRbTree *arg0, struct PafRbTree *arg1);
 PafRbNode *func_00002578(PafRbNode **root);
 s32 func_000025BC(s32, s32, s32);
@@ -8596,7 +8597,7 @@ s32 *func_0000C380(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 *func_0000C3E8(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0000C420(s32 arg0, s32 *arg1);
 void func_0000C450(void **arg0, void *arg1);
-s32 func_0000C480(s32, s32);
+s32 func_0000C480(s32, const u16 *);
 s32 *func_0000C768(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0000C7CC(void);
 void func_0000C818(void);

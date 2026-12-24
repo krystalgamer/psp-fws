@@ -817,3 +817,19 @@ void func_000012EC(void **arg0) {
     }
 }
 #endif
+
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
+
+#if FW_VERSION < 282
+VStr &VStr::operator=(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
+    }
+    return Assign(s, n);
+}
+#endif

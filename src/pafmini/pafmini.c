@@ -15,7 +15,7 @@ struct V_23A8; struct E_23A8; struct Ss_2F1C; struct V_000029F8; struct N24F0; s
 struct Pr_0000C1D4; struct Pr_0000C560;
 extern "C" {
 void func_000023A8(V_23A8 *, E_23A8 *);
-s32 func_00002464(s32, s32);
+s32 func_00002464(s32, const char *);
 void func_000024F0(N24F0 **);
 void func_000029F8(V_000029F8 *, int);
 struct S2B94; S2B94 *func_00002B94(S2B94 *, const char *, int);
@@ -2249,7 +2249,7 @@ void func_00001CE0(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     temp_v0 = arg1->root;
     arg0->count = 0;
     if (temp_v0 != 0) {
-        arg0->root = func_000023F0((s32) arg0, 0, temp_v0);
+        arg0->root = func_000023F0((s32) arg0, 0, (struct N_23F0 *) temp_v0);
         arg0->count = arg1->count;
     }
 }
@@ -2507,8 +2507,7 @@ struct N_23F0 {
     s8 f2C;
 };
 
-extern "C" s32 func_000023F0(s32 a, s32 color, s32 srcp) {
-    N_23F0 *src = (N_23F0 *) srcp;
+extern "C" s32 func_000023F0(s32 a, s32 color, N_23F0 *src) {
     N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
     if (n != 0) {
         n->f0 = color;
@@ -2528,9 +2527,9 @@ extern "C" s32 func_000023F0(s32 a, s32 color, s32 srcp) {
         n->f2C = c;
     }
     if (src->l != 0)
-        n->l = (N_23F0 *) func_000023F0(a, (s32) n, (s32) src->l);
+        n->l = (N_23F0 *) func_000023F0(a, (s32) n, src->l);
     if (src->r != 0)
-        n->r = (N_23F0 *) func_000023F0(a, (s32) n, (s32) src->r);
+        n->r = (N_23F0 *) func_000023F0(a, (s32) n, src->r);
     return (s32) n;
 }
 
@@ -2692,12 +2691,12 @@ extern "C" s32 *scePaf_8860B0FD(s32 *ret, paf::View::Argument *a) {
     case 0:
         ret[0] = (s32) &D_000E6030;
         ret[1] = 0;
-        func_00002464((s32) ret, (s32) D_000D137C);
+        func_00002464((s32) ret, (const char *)D_000D137C);
         break;
     case 1:
         ret[0] = (s32) &D_000E6030;
         ret[1] = 0;
-        func_00002464((s32) ret, (s32) D_000D137C);
+        func_00002464((s32) ret, (const char *)D_000D137C);
         break;
     case 2:
         ret[0] = (s32) &D_000E6030;
@@ -2707,7 +2706,7 @@ extern "C" s32 *scePaf_8860B0FD(s32 *ret, paf::View::Argument *a) {
     default:
         ret[0] = (s32) &D_000E6030;
         ret[1] = 0;
-        func_00002464((s32) ret, (s32) D_000D137C);
+        func_00002464((s32) ret, (const char *)D_000D137C);
         break;
     }
     return ret;
@@ -3280,7 +3279,7 @@ paf::View::Argument paf::View::GetArg(const char *name) const {
 
     key[0] = (s32) &D_000E6030;
     key[1] = 0;
-    func_00002464((s32) key, (s32) name);
+    func_00002464((s32) key, (const char *)name);
     func_0000A808((s32 *) &tmp, (s32) this + 0x1B8, (s32) key);
     it.node = tmp.node;
     ((void (*)(s32 *)) func_000021EC)(key);
@@ -3441,7 +3440,7 @@ void paf::View::PageOpen(void *node, int a1, int a2) {
     func_000086DC((View_86DC *)this, node, scene, (s32)D_000D1498, (u8 *)this + 0x188, 0x80002, (Node_86DC *)(data + 0x14));
     func_000086DC((View_86DC *)this, node, scene, (s32)D_000D14A8, (u8 *)this + 0x168, 0x80003, (Node_86DC *)(data + 0x1C));
     if (id != 0) {
-        func_00002464((s32)((u8 *)scene + 4), (s32)id);
+        func_00002464((s32)((u8 *)scene + 4), (const char *)id);
     }
     PhCamera_PO *cam = new PhCamera_PO(scene, 0);
     s32 w = 480;
@@ -3976,7 +3975,7 @@ struct __attribute__((packed)) Packed82A4 {
 
 extern "C" void func_000082A4(void *a0, void *a1, paf::PhWidget *w, const Packed82A4 *d, void *a4) {
     if (a4 != NULL) {
-        func_00002464((s32)((u8 *)w + 4), (s32)a4);
+        func_00002464((s32)((u8 *)w + 4), (const char *)a4);
     }
 
     w->SetPos_ontimer(vec4(d->pos[0], d->pos[1], d->pos[2], 1.0f), (paf::PhWidget *)NULL);
@@ -4159,7 +4158,7 @@ struct Str_8918 {
     u32 n;
     u32 pad[2];
     Str_8918(const char *s, const Alloc_8918 & = Alloc_8918()) : p((char *)&D_000E6030), n(0) {
-        func_00002464((s32)this, (s32)s);
+        func_00002464((s32)this, (const char *)s);
     }
     ~Str_8918() {
         ((void (*)(void *))func_000021EC)(this);
@@ -4750,7 +4749,7 @@ s32 View100_Ops::FindSound(const char *name) {
 
     key[0] = (s32) &D_000E6030;
     key[1] = 0;
-    func_00002464((s32) key, (s32) name);
+    func_00002464((s32) key, (const char *)name);
     func_0000AC08((s32 *) &tmp, (s32) this + 0x2C, (s32) key);
     it.node = tmp.node;
     ((void (*)(s32 *)) func_000021EC)(key);
@@ -5566,7 +5565,7 @@ struct Str_SetEv {
     void *vt;
     s32 unk04;
     u8 pad[0x18];
-    Str_SetEv(const char *s) : vt(&D_000E6030), unk04(0) { func_00002464((s32) this, (s32) s); }
+    Str_SetEv(const char *s) : vt(&D_000E6030), unk04(0) { func_00002464((s32) this, (const char *)s); }
     ~Str_SetEv() { ((void (*)(void *)) func_000021EC)(this); }
 };
 void paf::View::SetEventHandler(paf::EventFunctionEntry const *entries) {
@@ -5689,8 +5688,7 @@ void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00002464(s32 t, s32 s_) {
-    const char *s = (const char *)s_;
+extern "C" s32 func_00002464(s32 t, const char *s) {
     int n = 0;
     if (s) n = sce_paf_private_strlen(s);
     return ((s32 (*)(s32, const char *, int))func_00002B94)(t, s, n);
@@ -5810,8 +5808,7 @@ void func_0000A8F8(void **arg0, void *arg1) {
 extern "C" s32 sce_paf_private_wcslen(const u16 *s);
 extern "C" s32 *func_0000A928(s32 *t, const u16 *s, s32 n);
 
-extern "C" s32 func_000340C4(s32 a, s32 str) {
-    const u16 *s = (const u16 *) str;
+extern "C" s32 func_000340C4(s32 a, const u16 *s) {
     s32 n = 0;
     if (s != 0) n = sce_paf_private_wcslen(s);
     func_0000A928((s32 *) a, s, n);

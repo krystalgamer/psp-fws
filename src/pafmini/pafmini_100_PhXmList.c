@@ -45,7 +45,7 @@ struct Appear_Xm {
 
 struct W_Xm {
     u8 raw[0x330];
-    inline W_Xm(void *p, void *a) { new ((void *)this) paf::PhWidget((paf::PhWidget *)p, (paf::PhAppear *)a); }
+    inline W_Xm(void *p, void *a) { new (raw) paf::PhWidget((paf::PhWidget *)p, (paf::PhAppear *)a); }
 };
 
 struct RC_Xm {

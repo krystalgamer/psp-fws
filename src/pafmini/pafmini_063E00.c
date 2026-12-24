@@ -1792,9 +1792,9 @@ struct Sub4D_66EB8 {
     u8 pad[0x20];
     ~Sub4D_66EB8() { func_0004D5E8(this); }
 };
-struct Sub50_66EB8 {
-    u8 pad[0x10];
-    ~Sub50_66EB8() { func_000505AC((S_000505AC *) this); }
+struct Sub50_66EB8 : S_000505AC {
+    u8 padC[4];
+    ~Sub50_66EB8() { func_000505AC(this); }
 };
 struct Item_66EB8 {
     s32 f0;
@@ -2192,7 +2192,8 @@ s32 func_0006793C(void *arg0) {
 
 #if FW_VERSION == 100
 struct H_00050F60;
-extern "C" void func_00050F04(s32 *);
+struct JobList_50B3C;
+extern "C" void func_00050F04(JobList_50B3C *);
 extern "C" void func_0004A7D4(void *);
 extern "C" void func_00050F60(H_00050F60 *, s32 *);
 
@@ -2207,7 +2208,7 @@ struct JobList_50B3C {
     s32 count;
     bool empty() const { return count == 0; }
     void *back() { return head->prev->item; }
-    void pop_back() { func_00050F04((s32 *) this); }
+    void pop_back() { func_00050F04(this); }
 };
 
 struct JobQueue_50B3C {
@@ -2393,17 +2394,16 @@ void H_00050EC8::Fn_00050EC8(void *unused) {
     this->a->b = this->a;
 }
 
-extern "C" void func_00050F04(s32 *t);
+extern "C" void func_00050F04(JobList_50B3C *t);
 
-extern "C" void func_00050F04(s32 *t) {
-    if (t[1] != 0) {
-        s32 **n = *(s32 ***)t;
-        s32 **node = (s32 **)n[1];
-        s32 **prev = (s32 **)node[1];
-        prev[0] = node[0];
-        ((s32 **)node[0])[1] = (s32 *)prev;
+extern "C" void func_00050F04(JobList_50B3C *t) {
+    if (t->count != 0) {
+        JobNode_50B3C *node = t->head->prev;
+        JobNode_50B3C *prev = node->prev;
+        prev->next = node->next;
+        node->next->prev = prev;
         sce_paf_private_free2(node);
-        t[1]--;
+        t->count--;
     }
 }
 

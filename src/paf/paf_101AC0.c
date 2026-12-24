@@ -722,15 +722,14 @@ struct Model102B50 {
     void *tex28[32];
 };
 
-struct Appear_102B50 { s32 Method(void *surfPtr_v, u32 idx); };
+struct Appear_102B50 : public Model102B50 { s32 Method(void *surfPtr_v, u32 idx); };
 s32 Appear_102B50::Method(void *surfPtr_v, u32 idx) {
-    Model102B50 *self = (Model102B50 *)((void *)this);
     Surf102B50 **surfPtr = (Surf102B50 **)surfPtr_v;
     if (idx >= 32) {
         return 0;
     }
-    func_0000C8BC((s32)&self->tex28[idx], (s32)*surfPtr);
-    void *tex = func_00153134(self->gmo1C, idx);
+    func_0000C8BC((s32)&this->tex28[idx], (s32)*surfPtr);
+    void *tex = func_00153134(this->gmo1C, idx);
     if (*surfPtr == NULL) {
         func_0015836C((struct Unk_func_0015836C_0 *)tex, 0, 0);
         return 0;
@@ -1262,14 +1261,20 @@ s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1) {
 extern "C" void func_000C2990(void *, void *, void *);
 struct V4 { float x, y, z, w; };
 
-struct Appear_103B0C { void Method(); };
+struct Appear_103B0C {
+    u8 pad0[4];
+    char *owner;
+    u8 pad8[0x18];
+    u8 sub20[4];
+    void Method();
+};
 void Appear_103B0C::Method() {
-    char *o = *(char **)(((char *)this) + 4);
+    char *o = this->owner;
     V4 v;
     if (__builtin_expect(o != 0, 0)) {
         v = *(V4 *)(o + 0x210);
         v.w = v.w * *(float *)(o + 0x208);
-        func_000C2990(((char *)this) + 0x20, o, &v);
+        func_000C2990(this->sub20, o, &v);
     }
 }
 #else

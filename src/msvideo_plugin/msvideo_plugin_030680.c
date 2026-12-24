@@ -1,4 +1,5 @@
 /* lang: c++ */
+
 /* compiler[280-352]: 1.9.2 */
 /* cflags[100]: -O2 */
 /* cflags[103]: -Os */
@@ -478,4 +479,406 @@ void func_00032DEC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00032E08);
+#endif
+
+#if FW_VERSION == 100
+/* compiler[280-352]: 1.9.2 */
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+extern "C" s32 func_00030BAC(void *, s32, s32, s32, s32);
+extern "C" s32 func_00026960(VideoStateObj *);
+struct O30B50;
+extern "C" s32 func_00030B50(O30B50 *, s32);
+struct O308F0 { u8 pad[0x38]; void *f38; 
+    void Method_308F0(u32 op, s32 *p);
+};
+void O308F0::Method_308F0(u32 op, s32 *p) {
+    switch (op) {
+    case 1:
+        func_00030B50((O30B50 *)this->f38, (s32)p);
+        break;
+    case 2: {
+        s32 a = p[0], b = p[1], c = p[2], d = p[3];
+        func_00030BAC(this->f38, a, b, c, d);
+        break;
+    }
+    case 3:
+        func_00026960((VideoStateObj *)(this->f38));
+        break;
+    }
+}
+#endif
+#endif
+
+#if FW_VERSION == 100
+/* compiler[280-352]: 1.9.2 */
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+// symbol: func_00030974
+
+s32 MsvQueOwner_30680::Post_00030974(s32 a1) {
+    CMsg msg;
+
+    msg.type = 1;
+    msg.arg0 = a1;
+    que.Push(&msg);
+    return 0;
+}
+
+// symbol: func_000309A8
+
+s32 MsvQueOwner_30680::Post_000309A8(s32 a1) {
+    CMsg msg;
+
+    msg.type = 2;
+    msg.arg0 = a1;
+    que.Push(&msg);
+    return 0;
+}
+
+s32 func_000266AC(MsvPafWorker *arg0) {
+    func_00030CCC(arg0->unkBase0);
+    return 0;
+}
+
+s32 func_000266CC(MsvPafWorker *arg0) {
+    func_00030CE8(arg0->unkBase0);
+    return 0;
+}
+
+#if FW_VERSION == 100
+s32 func_000266EC(void *arg0, void *arg1) {
+    (void) arg1;
+#else
+s32 func_000266EC(void *arg0) {
+#endif
+    func_00030B34(((MsvPafWorker *)arg0)->unkBase0);
+    return 0;
+}
+
+extern "C" {
+    s32 func_00030D04(s32 **);
+    struct O30DC4;
+s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
+}
+
+struct Msv30A3C {
+    s32 *f0;
+    s32 *f4;
+    s32 f8;
+    s32 Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4);
+};
+
+s32 func_00030A3C(s32 arg0) {
+    Msv30A3C **out = (Msv30A3C **) arg0;
+    Msv30A3C *p = (Msv30A3C *) sce_paf_private_malloc(sizeof(Msv30A3C));
+
+    if (p == NULL) {
+        return 2;
+    }
+    p->f8 = 0;
+    s32 r = func_000310BC(&p->f4);
+    if (r != 0) {
+        sce_paf_private_free(p);
+        return r;
+    }
+    r = func_00030D04((s32 **)p);
+    if (r != 0) {
+        func_000310FC((s32) p->f4);
+        sce_paf_private_free(p);
+        return r;
+    }
+    r = func_00030DB8(p->f0, (s32) p->f4);
+    if (r != 0) {
+        func_000310FC((s32) p->f4);
+        func_00030D84((s32) p->f0);
+        sce_paf_private_free(p);
+        return r;
+    }
+    *out = p;
+    return 0;
+}
+
+s32 func_000267C8(VideoStateObj *arg0) {
+    func_00030D84(arg0->unk00);
+    func_000310FC(arg0->unk04);
+    sce_paf_private_free((void *) arg0);
+    return 0;
+}
+
+void func_00030B34(s32 arg0) {
+    ((void (*)(s32)) func_0003111C)(*(s32 *) (arg0 + 4));
+}
+
+extern "C" s32 func_00034D10(s32);
+struct O30B50 { u8 pad[4]; s32 f4; s32 f8; };
+
+extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
+    s32 a = func_00034D10(x);
+    s32 b = ((s32 (*)(s32, s32))func_00031128)(o->f4, a);
+    s32 r = 4;
+    if (b == 0) {
+        r = 0;
+        if (a == 0) o->f8 = 1;
+    }
+    return r;
+}
+
+s32 Msv30A3C::Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (func_00030DC4((O30DC4 *) this->f0, a1, a2, a3, a4) != 0) {
+        s32 state;
+        func_00030E24((Unk_func_00030E24_0 *) this->f0, &state);
+        s32 saved = state;
+        if (saved != 1) {
+            return 1;
+        }
+        this->f8 = 3;
+        s32 r = func_00030E34((s32) this->f0);
+        this->f8 = saved;
+        if (r != 0) {
+            return 1;
+        }
+        if (func_00030DC4((O30DC4 *) this->f0, a1, a2, a3, a4) != 0) {
+            return 1;
+        }
+    }
+    this->f8 = 2;
+    return 0;
+}
+
+s32 func_00026950(VideoStateObj *arg0, s32 * arg1) {
+    *arg1 = arg0->unk08;
+    return 0;
+}
+
+s32 func_00026960(VideoStateObj *arg0) {
+    s32 temp_v0;
+
+    arg0->unk08 = 3;
+    temp_v0 = func_00030E34(arg0->unk00);
+    arg0->unk08 = 1;
+    return temp_v0 != 0;
+}
+
+s32 func_00030CCC(s32 arg0) {
+    return func_00030F2C((*(void **)(arg0)));
+}
+
+s32 func_00030CE8(s32 arg0) {
+    return func_00030F3C((*(void **)(arg0)));
+}
+#endif
+#endif
+
+#if FW_VERSION == 100
+/* compiler[280-352]: 1.9.2 */
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+extern "C" s32 func_00030D04(s32 **arg0) {
+    s32 *p = sce_paf_private_malloc(0x10);
+    if (p == NULL) {
+        return 2;
+    }
+    s32 *q = sce_paf_private_malloc(0x80);
+    p[1] = (s32)q;
+    if (q == NULL) {
+        sce_paf_private_free(p);
+        return 2;
+    }
+    func_00026C18((u32)q);
+    p[0] = 0;
+    p[2] = 0;
+    *(u8 *)(p + 3) = 0;
+    *arg0 = p;
+    return 0;
+}
+#endif
+#endif
+
+#if FW_VERSION == 100
+/* compiler[280-352]: 1.9.2 */
+/* cflags[103]: -Os */
+/* cflags[100]: -O2 */
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+s32 func_00030D84(s32 arg0) {
+    sce_paf_private_free((void *)((VideoStateObj *)arg0)->unk04);
+    sce_paf_private_free((void *) arg0);
+    return 0;
+}
+
+s32 func_00030DB8(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    return 0;
+}
+
+struct S30DC4 { s32 a, b, c, d; };
+struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
+
+extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
+    S30DC4 *p = o->slots;
+    S30DC4 *end = p + 8;
+    for (; p < end; p++) {
+        if (p->d == 0) {
+            p->b = b;
+            p->c = c;
+            p->d = d;
+            p->a = a;
+            o->st = 2;
+            return 0;
+        }
+    }
+    o->st = 1;
+    return 1;
+}
+
+s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
+    *arg1 = arg0->unk8;
+    return 0;
+}
+
+struct Ent30E34 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+struct Self30E34 {
+    s32 f00;
+    Ent30E34 *f04;
+    s32 f08;
+    u8 f0C;
+};
+
+struct Item30FE8;
+extern "C" void func_00030FE8(Item30FE8 *);
+extern "C" s32 func_00013AF0(s32, s32, s32);
+extern "C" s32 func_00018BB0(s32, s32, s32);
+
+extern "C" s32 func_00030E34(struct Self30E34 *obj) {
+    Ent30E34 *p = obj->f04;
+    Ent30E34 *end = p + 8;
+    if (!obj->f0C) {
+        func_00030FE8((Item30FE8 *)p);
+    }
+    while ((p->f0C != 0) & (p < end)) {
+        s32 st = 1;
+        if (!obj->f0C) {
+            st = 3;
+            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
+                st = 0;
+                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
+                    st = 3;
+                }
+            }
+        }
+        s32 id = p->f0C;
+        p->f0C = 0;
+        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
+        p++;
+    }
+    obj->f08 = 0;
+    return 0;
+}
+
+s32 func_00030F2C(struct Unk_func_00030F2C_0 *arg0) {
+    arg0->unkC = 1;
+    return 0;
+}
+
+s32 func_00030F3C(struct Unk_func_00030F3C_0 *arg0) {
+    arg0->unkC = 0;
+    return 0;
+}
+
+void func_00026C18(u32 arg0) {
+    u32 temp_v1;
+    u32 var_a0;
+
+    var_a0 = arg0;
+    temp_v1 = var_a0 + (0x80 + LAYOUT_103_M48);
+    if (var_a0 < temp_v1) {
+        do {
+            ((VideoStateObj *)var_a0)->unk0C = 0;
+            var_a0 += 0x10;
+        } while (var_a0 < temp_v1);
+    }
+}
+
+s32 func_00030F74(s32 *arg0, s32 *arg1) {
+    s32 d = arg0[0] - arg1[0];
+    if (d != 0) {
+        return d;
+    }
+    return arg0[1] - arg1[1];
+}
+#endif
+#endif
+
+#if FW_VERSION == 100
+/* compiler[280-352]: 1.9.2 */
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+struct Quad_00030F9C {
+    s32 a, b, c, d;
+};
+
+extern "C" void func_00030F9C(Quad_00030F9C *x, Quad_00030F9C *y) {
+    Quad_00030F9C t = *x;
+    *x = *y;
+    *y = t;
+}
+#endif
+#endif
+
+#if FW_VERSION == 100
+/* compiler[280-352]: 1.9.2 */
+/* cflags[103]: -Os */
+/* cflags[100]: -O2 */
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+struct Item30FE8 {
+    s32 f0, f4, f8, fC;
+};
+
+extern "C" void func_00030FE8(Item30FE8 *arr) {
+    s32 n;
+    for (n = 7; n >= 0; n--) {
+        if (arr[n].fC != 0) {
+            break;
+        }
+    }
+    for (s32 i = 0; i < n; i++) {
+        for (s32 j = n; j > i; j--) {
+            if (func_00030F74((s32 *)&arr[j - 1], (s32 *)&arr[j]) > 0) {
+                func_00030F9C((Quad_00030F9C *)&arr[j - 1], (Quad_00030F9C *)&arr[j]);
+            }
+        }
+    }
+}
+#endif
+
 #endif
