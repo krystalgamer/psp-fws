@@ -3547,7 +3547,7 @@ s32 func_000120D4(s32 mode, void *user, void *spare) {
     sp[2] = NAND_DMA_SPARE[1];
     sp[3] = NAND_DMA_SPARE[2];
     if (!(mode & 0x20)) {
-        if (sceNandCollectEcc((s32)&sp[1], (((u8 *)sp)[0xD] << 8 | ((u8 *)sp)[0xC]) & 0xFFF) == -3) {
+        if (sceNandCollectEcc((u8 *)&sp[1], (((u8 *)sp)[0xD] << 8 | ((u8 *)sp)[0xC]) & 0xFFF) == -3) {
             ret |= 2;
         }
     }
