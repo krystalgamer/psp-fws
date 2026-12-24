@@ -2977,7 +2977,7 @@ struct PhListOwner2 {
     s32 unk0;
     paf::PhXmList *list;
     PhItemList *items;
-    s32 Method_D0F8(s32 item);
+    s32 Method_D0F8(PhItem *item);
 };
 #endif
 

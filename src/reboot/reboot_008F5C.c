@@ -2476,7 +2476,39 @@ s32 func_0000D3DC(UFatUnit *unit) {
     return n;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000D480);
+s32 func_0000D480(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 len) {
+    s32 ret;
+    s32 cur;
+    s32 chunk;
+
+    if (unit->bytesPerSector != 0x200) {
+        return func_00009638(unit, (sector << unit->sectorShift) + offset, buf, len);
+    }
+    sector += offset >> 9;
+    offset &= 0x1FF;
+    if (unlikely(sector >= unit->fatStart + unit->sectorsPerFat)) {
+        return len;
+    }
+    goto check;
+    do {
+        ret = func_0000BF8C(unit, cur);
+        if (ret < 0) {
+            return ret;
+        }
+        chunk = 0x200 - offset;
+        if (chunk > len) {
+            chunk = len;
+        }
+        bcopy(buf, unit->sectorBuf + offset, chunk);
+        unit->flags |= 4;
+        offset = 0;
+        buf += chunk;
+        len -= chunk;
+    check:
+        cur = sector++;
+    } while (len > 0);
+    return len;
+}
 
 #if FW_VERSION == 100
 void func_0000D588(UFatUnit *unit, u8 *ent, s32 first, s32 last, const u8 *name) {

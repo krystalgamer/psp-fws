@@ -19,7 +19,7 @@ void func_0000522C(s32 a) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00005304(void *);
+extern "C" void func_00005304(MsvPlayerCtrl *arg0);
 extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
     s32 st = arg0->unk38;
     if (st == 2) {
@@ -38,7 +38,32 @@ extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005264);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_000618C4[];
+extern const char D_000618E0[];
+extern "C" void func_0001C8A4(s32 obj, s32 kind, s32 text);
+
+extern "C" void func_00005304(MsvPlayerCtrl *arg0) {
+    s32 text;
+
+    switch (arg0->unk38) {
+    case 1:
+        text = scePaf_BB3CBD19(arg0->unk4, (s32) D_000618E0, -1);
+        break;
+    case 0:
+        text = scePaf_BB3CBD19(arg0->unk4, (s32) D_000618C4, -1);
+        break;
+    default:
+        text = 0;
+        break;
+    }
+    if (arg0->unk14 != 0 && text != 0) {
+        func_0001C8A4(arg0->unk14, 4, text);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005304);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
