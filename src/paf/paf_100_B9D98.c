@@ -247,7 +247,7 @@ extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
             o->flag = 0;
             o->owner->cnt->n--;
             func_000BB0D0((FontSlot_BB0D0 *)o->owner);
-            func_000BB228(o);
+            func_000BB228((struct PafFontSlotBuf *)o);
         }
         r = 0;
     }
@@ -774,7 +774,6 @@ struct FontSlotBAF70 {
     u32 f08;
     u32 f0C;
 };
-extern "C" u8 *func_000BB08C(void *);
 struct FontLib_BB3E0;
 extern "C" void *func_000BB3E0(FontLib_BB3E0 *, s32, const char *, void *, void *, s32, u32 *);
 
@@ -788,17 +787,17 @@ extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *
         *outErr = 0x80460009;
         return 0;
     }
-    FontSlotBAF70 *slot = (FontSlotBAF70 *)func_000BB08C(ctx);
+    FontSlotBAF70 *slot = (FontSlotBAF70 *)func_000BB08C((struct PafFontMgr *)ctx);
     slot->f08 = 0;
     slot->f0C = 0;
     void *d = func_000BB3E0((FontLib_BB3E0 *)ctx, a1, (const char *)a2, a3, a4, a5, outErr);
     slot->data = d;
     if (*outErr != 0) {
-        func_000BB228(slot);
+        func_000BB228((struct PafFontSlotBuf *)slot);
         return 0;
     }
     if (__builtin_expect(d == 0, 1)) {
-        func_000BB228(slot);
+        func_000BB228((struct PafFontSlotBuf *)slot);
         return 0;
     }
     slot->active = 1;
@@ -807,15 +806,15 @@ extern "C" s32 func_000BAF70(FontCtxBAF70 *ctx, s32 a1, s32 a2, void *a3, void *
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BAF70);
 #endif
-u8 *func_000BB08C(void *arg0) {
+u8 *func_000BB08C(struct PafFontMgr *arg0) {
     s32 temp_a3;
     s32 var_a2;
     u8 *var_v1;
 
-    temp_a3 = ((struct PafFontCacheObj *) arg0)->unk4;
+    temp_a3 = arg0->count;
     var_a2 = 0;
     if (temp_a3 > 0) {
-        var_v1 = ((struct PafFontCacheObj *) arg0)->buf2C;
+        var_v1 = arg0->slots;
 loop_2:
         var_a2 += 1;
         if (*var_v1 != 0) {
@@ -825,7 +824,7 @@ loop_2:
             }
             goto loop_2;
         }
-        ((struct PafFontCacheObj *) arg0)->unk34 = (u16) (((struct PafFontCacheObj *) arg0)->unk34 + 1);
+        arg0->openCount = (u16) (arg0->openCount + 1);
     } else {
 block_4:
         var_v1 = NULL;
@@ -906,40 +905,40 @@ extern "C" s32 func_000BB0D0(FontSlot_BB0D0 *slot) {
 #else
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BB0D0);
 #endif
-s32 func_000BB228(void *arg0) {
+s32 func_000BB228(struct PafFontSlotBuf *arg0) {
     s32 temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
+    struct PafFontStreamAlloc *temp_v1;
+    struct PafFontStreamAlloc *temp_v1_2;
 
-    temp_v0 = ((struct PafFontCacheObj *) arg0)->unk8;
+    temp_v0 = arg0->buf8;
     if (temp_v0 == 0) {
 
     } else {
-        temp_v1 = (void *) ((struct PafFontAllocHolder *) ((struct PafFontCacheObj *) arg0)->unk4)->ops;
-        ((struct PafFontAllocOps *) temp_v1)->freeFn(((struct PafFontAllocOps *) temp_v1)->ctx, temp_v0);
+        temp_v1 = arg0->owner->alloc;
+        temp_v1->free_fn(temp_v1->ctx, temp_v0);
     }
-    ((struct PafFontCacheObj *) arg0)->unk8 = 0;
-    if (((struct PafFontCacheObj *) arg0)->unkC == 0) {
-        ((struct PafFontCacheObj *) arg0)->unkC = 0;
+    arg0->buf8 = 0;
+    if (arg0->bufC == 0) {
+        arg0->bufC = 0;
     } else {
-        temp_v1_2 = (void *) ((struct PafFontAllocHolder *) ((struct PafFontCacheObj *) arg0)->unk4)->ops;
-        ((struct PafFontAllocOps *) temp_v1_2)->freeFn(((struct PafFontAllocOps *) temp_v1_2)->ctx, ((struct PafFontCacheObj *) arg0)->unkC);
-        ((struct PafFontCacheObj *) arg0)->unkC = 0;
+        temp_v1_2 = arg0->owner->alloc;
+        temp_v1_2->free_fn(temp_v1_2->ctx, arg0->bufC);
+        arg0->bufC = 0;
     }
     return 0;
 }
-s32 func_000BB2A4(void *arg0) {
+s32 func_000BB2A4(struct PafFontMgr *arg0) {
     s32 var_s1;
     s32 var_s2;
 
     var_s2 = 0;
-    if (((struct PafFontCacheObj *) arg0)->unk4 > 0) {
+    if (arg0->count > 0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C((struct Obj_BA36C *) ((s32) ((struct PafFontCacheObj *) arg0)->buf2C + var_s1));
+            func_000BA36C((struct Obj_BA36C *) ((s32) arg0->slots + var_s1));
             var_s1 += 0x4C;
-        } while (var_s2 < ((struct PafFontCacheObj *) arg0)->unk4);
+        } while (var_s2 < arg0->count);
     }
     return 0;
 }

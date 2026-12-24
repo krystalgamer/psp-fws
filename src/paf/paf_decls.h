@@ -10153,10 +10153,10 @@ struct Obj_BA36C {
 };
 s32 func_000BA36C(struct Obj_BA36C *arg0);
 #if FW_VERSION == 100
-u8 *func_000BB08C(void *arg0);
+u8 *func_000BB08C(struct PafFontMgr *arg0);
 #endif
-s32 func_000BB228(void *arg0);
-s32 func_000BB2A4(void *arg0);
+s32 func_000BB228(struct PafFontSlotBuf *arg0);
+s32 func_000BB2A4(struct PafFontMgr *arg0);
 s32 func_000BC724(struct Unk_func_000BC724_0 *arg0);
 s32 func_000BC7A0(struct Unk_func_000BC7A0_0 *arg0);
 s32 func_000BCF98(struct Unk_func_000BCF98_0 *arg0, struct Unk_func_000BCF98_1 *arg1);
@@ -12102,21 +12102,21 @@ s32 func_00124BD8(void);
 s32 func_00124BE0(struct Unk_func_00124BE0_0 *arg0);
 s32 func_00124CA4(struct Unk_func_00124CA4_0 *arg0, s16 arg1);
 s32 func_00124CD8(void);
-s32 func_00124CE0(struct Unk_func_00124CE0_0 *arg0);
-s32 func_00124D28(struct Unk_func_00124D28_0 *arg0);
-s32 func_00124D70(struct Unk_func_00124D70_0 *arg0);
-s32 func_00124DA0(struct Unk_func_00124DA0_0 *arg0);
+s32 func_00124CE0(struct PafJpegDecObj *arg0);
+s32 func_00124D28(struct PafJpegDecObj *arg0);
+s32 func_00124D70(struct PafJpegDecObj *arg0);
+s32 func_00124DA0(struct PafJpegDecObj *arg0);
 s32 func_00124F0C(void);
 s32 func_00124F14(void);
 s32 func_00124F1C(void);
 s32 func_00124F24(void);
 s32 func_00124F2C(void);
-s32 func_00124F34(struct Unk_func_00124F34_0 *arg0);
-s32 func_00124F64(struct Unk_func_00124F64_0 *arg0);
-s32 func_00124F94(struct Unk_func_00124F94_0 *arg0);
-s32 func_00124FC4(struct Unk_func_00124FC4_0 *arg0);
-s32 func_00124FF4(struct Unk_func_00124FF4_0 *arg0);
-s32 func_00125024(struct Unk_func_00125024_0 *arg0);
+s32 func_00124F34(struct PafJpegDecObj *arg0);
+s32 func_00124F64(struct PafJpegDecObj *arg0);
+s32 func_00124F94(struct PafJpegDecObj *arg0);
+s32 func_00124FC4(struct PafJpegDecObj *arg0);
+s32 func_00124FF4(struct PafJpegDecObj *arg0);
+s32 func_00125024(struct PafJpegDecObj *arg0);
 s32 func_001257F0(s32, s32, s32, s32);
 #if FW_VERSION == 100
 struct S972;

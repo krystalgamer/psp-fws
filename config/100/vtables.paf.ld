@@ -1116,3 +1116,4 @@ _ZN12PhXmBar_Ctor10SetListNumEi = _ZN3paf7PhXmBar10SetListNumEi;
 _ZN16PhSRender_112B608SetStyleEii = _ZN3paf9PhSRender8SetStyleEii;
 _ZN14SurfObj_11C7C09AllocVramEv = func_0011DEA8;
 _ZN10Surf_78B4C11AttachCLUT_ERKN3paf12SurfaceRCPtrINS0_11SurfaceCLUTEEE = _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE;
+_ZN9Obj_B97C010ClearSlotsEv = func_000BB2A4;

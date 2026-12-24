@@ -2776,6 +2776,8 @@ struct PafJpegState {
 struct PafJpegDecObj {
     u8 pad0[0xDB4];
     struct PafJpegState *stateDB4;
+    u8 padDB8[4];
+    s32 unkDBC;
 };
 
 struct PafMallocChunk {
@@ -8796,21 +8798,21 @@ s32 func_00096554(void);
 s32 func_0009655C(struct Unk_func_0009655C_0 *arg0);
 s32 func_00096620(struct Unk_func_00096620_0 *arg0, s16 arg1);
 s32 func_00096654(void);
-s32 func_0009665C(struct Unk_func_0009665C_0 *arg0);
-s32 func_000966A4(struct Unk_func_000966A4_0 *arg0);
-s32 func_000966EC(struct Unk_func_000966EC_0 *arg0);
-s32 func_0009671C(struct Unk_func_0009671C_0 *arg0);
+s32 func_0009665C(struct PafJpegDecObj *arg0);
+s32 func_000966A4(struct PafJpegDecObj *arg0);
+s32 func_000966EC(struct PafJpegDecObj *arg0);
+s32 func_0009671C(struct PafJpegDecObj *arg0);
 s32 func_00096888(void);
 s32 func_00096890(void);
 s32 func_00096898(void);
 s32 func_000968A0(void);
 s32 func_000968A8(void);
-s32 func_000968B0(struct Unk_func_000968B0_0 *arg0);
-s32 func_000968E0(struct Unk_func_000968E0_0 *arg0);
-s32 func_00096910(struct Unk_func_00096910_0 *arg0);
-s32 func_00096940(struct Unk_func_00096940_0 *arg0);
-s32 func_00096970(struct Unk_func_00096970_0 *arg0);
-s32 func_000969A0(struct Unk_func_000969A0_0 *arg0);
+s32 func_000968B0(struct PafJpegDecObj *arg0);
+s32 func_000968E0(struct PafJpegDecObj *arg0);
+s32 func_00096910(struct PafJpegDecObj *arg0);
+s32 func_00096940(struct PafJpegDecObj *arg0);
+s32 func_00096970(struct PafJpegDecObj *arg0);
+s32 func_000969A0(struct PafJpegDecObj *arg0);
 s32 func_0009716C(s32, s32, s32, s32);
 #if FW_VERSION == 100
 struct S972;

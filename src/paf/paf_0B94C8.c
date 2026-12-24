@@ -30,12 +30,13 @@ struct Obj_B97C0 {
     char pad3[0x10];
     void *cbdata;
     s32 Close();
+    s32 ClearSlots();
 };
 extern "C" s32 func_000BB308(Obj_B97C0 *);
 
 s32 Obj_B97C0::Close() {
     if (this == 0) return 0x80460002;
-    func_000BB2A4(this);
+    ClearSlots();
     if (this->cbdata != 0) {
         this->cb(this->arg, this->cbdata);
     }
@@ -67,7 +68,7 @@ extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
             o->flag = 0;
             o->owner->cnt->n--;
             func_000BB0D0((FontSlot_BB0D0 *)o->owner);
-            func_000BB228(o);
+            func_000BB228((struct PafFontSlotBuf *)o);
         }
         r = 0;
     }
@@ -344,15 +345,15 @@ s32 func_000BAF50(u8 *p, u16 v) {
     return 0;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BAF70);
-u8 *func_000BB08C(void *arg0) {
+u8 *func_000BB08C(struct PafFontMgr *arg0) {
     s32 temp_a3;
     s32 var_a2;
     u8 *var_v1;
 
-    temp_a3 = ((struct PafFontMgr *) arg0)->count;
+    temp_a3 = arg0->count;
     var_a2 = 0;
     if (temp_a3 > 0) {
-        var_v1 = ((struct PafFontMgr *) arg0)->slots;
+        var_v1 = arg0->slots;
 loop_2:
         var_a2 += 1;
         if (*var_v1 != 0) {
@@ -362,7 +363,7 @@ loop_2:
             }
             goto loop_2;
         }
-        ((struct PafFontMgr *) arg0)->openCount = (u16) (((struct PafFontMgr *) arg0)->openCount + 1);
+        arg0->openCount = (u16) (arg0->openCount + 1);
     } else {
 block_4:
         var_v1 = NULL;
@@ -370,40 +371,40 @@ block_4:
     return var_v1;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB0D0);
-s32 func_000BB228(void *arg0) {
+s32 func_000BB228(struct PafFontSlotBuf *arg0) {
     s32 temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
+    struct PafFontStreamAlloc *temp_v1;
+    struct PafFontStreamAlloc *temp_v1_2;
 
-    temp_v0 = ((struct PafFontSlotBuf *) arg0)->buf8;
+    temp_v0 = arg0->buf8;
     if (temp_v0 == 0) {
 
     } else {
-        temp_v1 = (void *) ((struct PafFontSlotBuf *) arg0)->owner->alloc;
-        ((struct PafFontStreamAlloc *) temp_v1)->free_fn(((struct PafFontStreamAlloc *) temp_v1)->ctx, temp_v0);
+        temp_v1 = arg0->owner->alloc;
+        temp_v1->free_fn(temp_v1->ctx, temp_v0);
     }
-    ((struct PafFontSlotBuf *) arg0)->buf8 = 0;
-    if (((struct PafFontSlotBuf *) arg0)->bufC == 0) {
-        ((struct PafFontSlotBuf *) arg0)->bufC = 0;
+    arg0->buf8 = 0;
+    if (arg0->bufC == 0) {
+        arg0->bufC = 0;
     } else {
-        temp_v1_2 = (void *) ((struct PafFontSlotBuf *) arg0)->owner->alloc;
-        ((struct PafFontStreamAlloc *) temp_v1_2)->free_fn(((struct PafFontStreamAlloc *) temp_v1_2)->ctx, ((struct PafFontSlotBuf *) arg0)->bufC);
-        ((struct PafFontSlotBuf *) arg0)->bufC = 0;
+        temp_v1_2 = arg0->owner->alloc;
+        temp_v1_2->free_fn(temp_v1_2->ctx, arg0->bufC);
+        arg0->bufC = 0;
     }
     return 0;
 }
-s32 func_000BB2A4(void *arg0) {
+s32 func_000BB2A4(struct PafFontMgr *arg0) {
     s32 var_s1;
     s32 var_s2;
 
     var_s2 = 0;
-    if (((struct PafFontMgr *) arg0)->count > 0) {
+    if (arg0->count > 0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C((struct Obj_BA36C *) ((s32) ((struct PafFontMgr *) arg0)->slots + var_s1));
+            func_000BA36C((struct Obj_BA36C *) ((s32) arg0->slots + var_s1));
             var_s1 += 0x4C;
-        } while (var_s2 < ((struct PafFontMgr *) arg0)->count);
+        } while (var_s2 < arg0->count);
     }
     return 0;
 }
