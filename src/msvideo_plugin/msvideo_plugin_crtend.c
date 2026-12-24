@@ -817,14 +817,13 @@ extern "C" void func_0005EBB0(S5EBB0 *s) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005EBB0);
 #endif
 
-extern "C" char *strcpy_3(s32, s32, u32) __asm__("sce_paf_private_strcpy");
 extern "C" char *sce_paf_private_strncpy(s32, s32, u32);
 extern "C" s32 func_0005EC60(void *arg0, s32 arg1);
 
 s32 func_0005EC60(void *arg0, s32 arg1) {
    
     if (sce_paf_private_strlen(arg1) < 0x40U) {
-        strcpy_3((s32)arg0 + 0x20, arg1, 0x3F);
+        sce_paf_private_strcpy((char *)arg0 + 0x20, (const char *)arg1);
     } else {
         sce_paf_private_strncpy((s32)arg0 + 0x20, arg1, 0x3F);
         ((MsvFlag34 *)arg0)->unk5F = 0;
