@@ -426,7 +426,11 @@ struct SceNet80211Auth {
 struct SceNet80211BssDesc {
     u8 bssid[8];            /* 0x00 */
     u8 ssid[32];            /* 0x08 */
-    u8 pad28[0x28];         /* 0x28 */
+    s32 unk28;              /* 0x28 */
+    s32 unk2C;              /* 0x2C */
+    u8 pad30[0xE];          /* 0x30 */
+    u16 unk3E;              /* 0x3E */
+    u8 pad40[0x10];         /* 0x40 */
 };
 
 struct SceNet80211BssNode {
@@ -440,7 +444,11 @@ struct SceNet80211JoinParam {
     u8 pad50[0x14];                  /* 0x50..0x63 */
 };
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern struct SceNet80211BssNode D_0000A190[8];
+#else
 extern struct SceNet80211BssNode D_0000A190[16];
+#endif
 
 /* sceNetConfig{Get,Set}IfEvent* data (ifr_data) */
 struct SceNetIfEvent {

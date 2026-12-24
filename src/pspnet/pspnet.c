@@ -119,7 +119,196 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanJoinRequest);
 #endif
 
+#if FW_VERSION < 201
+/* 1 if BSSID a is numerically lower than b (compared as two 24-bit halves) */
+static inline s32 bssid_less(const u8 *a, const u8 *b) {
+    u32 x, y;
+
+    x = (a[0] << 16) | (a[1] << 8) | a[2];
+    y = (b[0] << 16) | (b[1] << 8) | b[2];
+    if (x < y)
+        return 1;
+    if (x > y)
+        return 0;
+    x = (a[3] << 16) | (a[4] << 8) | a[5];
+    y = (b[3] << 16) | (b[4] << 8) | b[5];
+    if (x < y)
+        return 1;
+    return 0;
+}
+
+
+static inline s32 scan_request(const char *name, void *param, s32 *size, void *buf, s32 *out) {
+    struct SceNetIfreq4 req = {{0}};
+    s32 ret;
+
+    sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+    req.args[0] = (s32)param;
+    req.args[1] = *size;
+    req.args[2] = (s32)buf;
+    ret = _sce_pspnet_ifioctl(NULL, 0xC02069D4, &req, 1);
+    if (ret != 0)
+        goto end;
+    *size = req.args[1];
+    *out = req.args[3];
+end:
+    return ret;
+}
+
+static inline s32 join_request(const char *name, void *param, s32 *out) {
+    struct SceNetIfreq2 req = {{0}};
+    s32 ret;
+
+    sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+    req.args[0] = (s32)param;
+    ret = _sce_pspnet_ifioctl(NULL, 0xC01869D6, &req, 1);
+    if (ret != 0)
+        goto end;
+    *out = req.args[1];
+end:
+    return ret;
+}
+
+static inline s32 create_request(const char *name, void *param, s32 *out) {
+    struct SceNetIfreq2 req = {{0}};
+    s32 ret;
+
+    sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+    req.args[0] = (s32)param;
+    ret = _sce_pspnet_ifioctl(NULL, 0xC01869D5, &req, 1);
+    if (ret != 0)
+        goto end;
+    *out = req.args[1];
+end:
+    return ret;
+}
+
+s32 sceNetConfig80211ScanCreateRequest(const char *name, const void *ssid, s32 ssidLen, s32 channel) {
+    struct SceNet80211ScanParam scanParam;
+    struct SceNet80211JoinParam joinParam;
+    struct SceNet80211BssDesc cur;
+    u8 ssidBuf[32];
+    struct SceNet80211BssNode *bss;
+    struct SceNet80211BssDesc *found = NULL;
+    s32 unk;
+    s32 size;
+    u32 delay = 0;
+    u32 elapsed;
+    s32 ret;
+    s32 i;
+
+    if (channel < 1 || channel > 14 || ssid == NULL || ssidLen == 0) {
+        ret = 0x80410103;
+        goto end;
+    }
+    sceNetMemset(&scanParam, 0, sizeof(scanParam));
+    sceNetMemcpy(scanParam.ssid, ssid, ssidLen);
+    scanParam.bssType = 2;
+    scanParam.ssidLen = ssidLen;
+    scanParam.channels[0] = channel;
+    scanParam.channels[1] = 0;
+    scanParam.unk3C = 1;
+    scanParam.unk40 = 0;
+    scanParam.unk44 = 6;
+    scanParam.unk48 = 100;
+    size = sizeof(D_0000A190);
+    sceNetMemset(D_0000A190, 0, sizeof(D_0000A190));
+    unk = 0;
+    elapsed = sceKernelGetSystemTimeLow();
+    ret = scan_request(name, &scanParam, &size, D_0000A190, &unk);
+    if (ret < 0)
+        goto end;
+    elapsed = sceKernelGetSystemTimeLow() - elapsed;
+    if (size != 0) {
+        __builtin_memset(ssidBuf, 0, sizeof(ssidBuf));
+        sceNetMemcpy(ssidBuf, ssid, ssidLen);
+        for (bss = D_0000A190; bss != NULL; bss = bss->next) {
+            if (sceNetMemcmp(bss->desc.ssid, ssidBuf, 32) != 0 || bss->desc.unk28 != 2)
+                continue;
+            if (found == NULL)
+                found = &bss->desc;
+            else if (bssid_less(bss->desc.bssid, found->bssid))
+                found = &bss->desc;
+        }
+    }
+    if (found != NULL) {
+        sceNetMemset(&joinParam, 0, sizeof(joinParam));
+        joinParam.desc = *found;
+        unk = 0;
+        ret = join_request(name, &joinParam, &unk);
+    } else {
+        sceNetMemset(&joinParam, 0, sizeof(joinParam));
+        joinParam.desc.bssid[7] = ssidLen;
+        sceNetMemcpy(joinParam.desc.ssid, ssid, ssidLen);
+        joinParam.desc.unk28 = 2;
+        joinParam.desc.unk2C = 100;
+        joinParam.desc.bssid[6] = channel;
+        joinParam.desc.unk3E = 0x22;
+        ret = create_request(name, &joinParam, &unk);
+        if (ret == 0)
+            sceKernelDelayThread(500000);
+    }
+    if (ret < 0)
+        goto leave;
+
+    for (i = 0; i < 3; i++) {
+        if (elapsed < 1000000) {
+            delay = sceNetRand() / (0xFFFFFFFF / (1000000 - elapsed) + 1);
+            sceKernelDelayThread(delay);
+        }
+        ret = sceNetConfig80211GetBssDesc(name, (s32)&cur);
+        if (ret < 0)
+            goto leave;
+        sceNetMemset(D_0000A190, 0, sizeof(D_0000A190));
+        size = sizeof(D_0000A190);
+        unk = 0;
+        ret = scan_request(name, &scanParam, &size, D_0000A190, &unk);
+        if (ret == 0x80410D11) {
+            ret = 0;
+            goto end;
+        }
+        if (ret < 0)
+            goto leave;
+        found = NULL;
+        if (size != 0) {
+            for (bss = D_0000A190; bss != NULL; bss = bss->next) {
+                if (sceNetMemcmp(bss->desc.ssid, cur.ssid, 32) != 0 || bss->desc.unk28 != 2)
+                    continue;
+                if (found == NULL) {
+                    if (bssid_less(bss->desc.bssid, cur.bssid))
+                        found = &bss->desc;
+                } else {
+                    if (bssid_less(bss->desc.bssid, found->bssid))
+                        found = &bss->desc;
+                }
+            }
+        }
+        if (found != NULL) {
+            unk = 0;
+            ret = sceNetConfig80211LeaveRequest(name, &unk);
+            if (ret < 0)
+                goto leave;
+            sceKernelDelayThread(3000000);
+            sceNetMemset(&joinParam, 0, sizeof(joinParam));
+            joinParam.desc = *found;
+            unk = 0;
+            ret = join_request(name, &joinParam, &unk);
+            if (ret < 0)
+                goto leave;
+        } else if (i < 2 && elapsed < 1000000) {
+            sceKernelDelayThread(1000000 - elapsed - delay);
+        }
+    }
+end:
+    return ret;
+leave:
+    unk = 0;
+    sceNetConfig80211LeaveRequest(name, &unk);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanCreateRequest);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetConfig80211LeaveRequest(const char *name, s32 *out) {
