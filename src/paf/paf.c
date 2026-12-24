@@ -3826,10 +3826,10 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
     s32 temp_v0;
 
     temp_s2 = func_0001F474((s32) &arg0->pad0[0xEC]);
-    if (((struct PafViewObj *) arg0)->unkF4 == 0) {
+    if (arg0->unkF4 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x40)));
         func_00010B58(temp_v0, 0x44, 0xA000);
-        ((struct PafViewObj *) arg0)->unkF4 = temp_v0;
+        arg0->unkF4 = temp_v0;
     }
     return temp_s2;
 }
@@ -3841,10 +3841,10 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
     s32 temp_v0;
 
     temp_s2 = func_0001F474((s32) &arg0->pad0[0xE8]);
-    if (((struct PafViewObj *) arg0)->unkF0 == 0) {
+    if (arg0->unkF0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x40)));
         func_00010B58(temp_v0, 0x44, 0xA000);
-        ((struct PafViewObj *) arg0)->unkF0 = temp_v0;
+        arg0->unkF0 = temp_v0;
     }
     return temp_s2;
 }
@@ -4943,9 +4943,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C0A0);
 
 #if FW_VERSION < 200
 void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0) {
-    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
-        func_00042208(((struct PafViewObj *) arg0)->unk54);
-        ((struct PafViewObj *) arg0)->unk54 = 0;
+    if (arg0->unk1E0 == 0) {
+        func_00042208(arg0->unk54);
+        arg0->unk54 = 0;
     }
 }
 #endif
@@ -4980,9 +4980,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C174);
 
 #if FW_VERSION < 200
 void func_0000C174(struct Unk_func_0000C174_0 *arg0) {
-    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
-        func_00042208(((struct PafViewObj *) arg0)->unk58);
-        ((struct PafViewObj *) arg0)->unk58 = 0;
+    if (arg0->unk1E0 == 0) {
+        func_00042208(arg0->unk58);
+        arg0->unk58 = 0;
     }
 }
 #endif
@@ -5017,9 +5017,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C248);
 
 #if FW_VERSION < 200
 void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
-    if (((struct PafViewObj *) arg0)->unk1E0 == 0) {
-        func_00042208(((struct PafViewObj *) arg0)->unk5C);
-        ((struct PafViewObj *) arg0)->unk5C = 0;
+    if (arg0->unk1E0 == 0) {
+        func_00042208(arg0->unk5C);
+        arg0->unk5C = 0;
     }
 }
 #endif
