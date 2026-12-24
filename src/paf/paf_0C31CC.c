@@ -353,6 +353,8 @@ struct Iter_6B2E4 {
     Iter_6B2E4(const Iter_6B2E4 &o) : p(o.p) {}
     ~Iter_6B2E4() {}
     Iter_6B2E4 operator++(int) { Iter_6B2E4 t(*this); p++; return t; }
+    Iter_6B2E4 &operator+=(s32 n) { p += n; return *this; }
+    Iter_6B2E4 operator+(s32 n) const { Iter_6B2E4 t(*this); return t += n; }
     bool operator==(const Iter_6B2E4 &o) const { return p == o.p; }
     void *operator*() const { return *p; }
 };
@@ -361,12 +363,13 @@ struct Vec_6B2E4 {
     s32 size;
     Iter_6B2E4 begin() { return Iter_6B2E4(data); }
     Iter_6B2E4 end() { return Iter_6B2E4(data + size); }
+    Iter_6B2E4 erase(Iter_6B2E4 pos);
 };
 
 struct SceneVec_C3778;
 struct RInsVec_C4094;
 struct RInsIt_C4094;
-extern s32 *D_001A53DC[2];
+extern Vec_6B2E4 D_001A53DC;
 extern "C" {
 extern SceneVec_C3778 D_001A53EC;
 void func_000C4040(s32 *);
@@ -379,8 +382,8 @@ extern "C" void func_0006B2E4(void) {
     ((void (*)(Vec_6B2E4 *, Iter_6B2E4, Iter_6B2E4, Iter_6B2E4))func_000C4094)(
         (Vec_6B2E4 *)&D_001A53EC,
         ((Vec_6B2E4 *)&D_001A53EC)->begin(),
-        ((Vec_6B2E4 *)D_001A53DC)->begin(),
-        ((Vec_6B2E4 *)D_001A53DC)->end());
+        D_001A53DC.begin(),
+        D_001A53DC.end());
     for (Iter_6B2E4 it = ((Vec_6B2E4 *)&D_001A53EC)->begin(); !(it == ((Vec_6B2E4 *)&D_001A53EC)->end()); it++) {
         func_000D78D4(*it);
     }
@@ -549,12 +552,11 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B04);
 #endif
 
 #if FW_VERSION == 100
- extern s32 *D_001A53DC[2];
 extern "C" s32 func_000C3B54(s32 i);
 s32 func_000C3B54(s32 i) {
-    if (i < (s32)D_001A53DC[1]) {
+    if (i < D_001A53DC.size) {
         s32 off = i << 2;
-        return *(s32 *)((s32)D_001A53DC[0] + off);
+        return *(s32 *)((s32)D_001A53DC.data + off);
     }
     return 0;
 }
@@ -591,19 +593,21 @@ struct VecC3B90 {
         return ((IterC3B90<int> (*)(VecC3B90 *, IterC3B90<int>, IterC3B90<int>))func_000C4258)(this, pos, pos + 1);
     }
 };
+inline Iter_6B2E4 Vec_6B2E4::erase(Iter_6B2E4 pos) {
+    return ((Iter_6B2E4 (*)(Vec_6B2E4 *, Iter_6B2E4, Iter_6B2E4))func_000C4258)(this, pos, pos + 1);
+}
 extern "C" s32 func_000C3B90(s32 a0);
 extern "C" s32 func_000C3B90(s32 a0) {
-    VecC3B90 *v = (VecC3B90 *)D_001A53DC;
-    if (a0 >= v->size) return 0;
-    IterC3B90<int> it = v->begin() + a0;
-    v->erase(it);
+    if (a0 >= D_001A53DC.size) return 0;
+    Iter_6B2E4 it = D_001A53DC.begin() + a0;
+    D_001A53DC.erase(it);
     return 1;
 }
 
 extern "C" s32 func_000C3C00(void *a0) {
-    for (IterC3B90<int> it = ((VecC3B90 *)D_001A53DC)->begin(); !(it == ((VecC3B90 *)D_001A53DC)->end()); it++) {
-        if (*it == (s32)a0) {
-            ((VecC3B90 *)D_001A53DC)->erase(it);
+    for (Iter_6B2E4 it = D_001A53DC.begin(); !(it == D_001A53DC.end()); it++) {
+        if (*it == a0) {
+            D_001A53DC.erase(it);
             return 1;
         }
     }
@@ -619,7 +623,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 struct V4344 { void **data; s32 n; s32 cap; };
 extern "C" void func_000C4344(V4344 *, s32 *);
 extern "C" void func_000C3C88(s32 a);
-void func_000C3C88(s32 a) { func_000C4344((V4344 *)D_001A53DC, &a); }
+void func_000C3C88(s32 a) { func_000C4344((V4344 *)&D_001A53DC, &a); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
 #endif
@@ -650,12 +654,12 @@ extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
     void *beg[4];
     void *cpy[4];
     s32 v = val;
-    if (idx < 0 || idx > (s32) D_001A53DC[1] + 1) return 0;
-    s32 *p = D_001A53DC[0] + idx;
+    if (idx < 0 || idx > D_001A53DC.size + 1) return 0;
+    s32 *p = (s32 *)D_001A53DC.data + idx;
     cpy[0] = p;
     pos[0] = p;
-    beg[0] = D_001A53DC[0];
-    func_000C43B8(ret, (V4344 *) D_001A53DC, pos, &v);
+    beg[0] = (s32 *)D_001A53DC.data;
+    func_000C43B8(ret, (V4344 *) &D_001A53DC, pos, &v);
     return 1;
 }
 #else
