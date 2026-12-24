@@ -305,7 +305,33 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFinish);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+s32 sceMpegQueryMemSize(s32 mode) {
+    s32 total = 0xB018;
+    s32 size1;
+    s32 size2;
+    s32 ret;
+
+    ret = func_00006050(&size1);
+    if (ret != 0) {
+        return ret;
+    }
+    size1 = ((size1 + 0x3F) & ~0x3F) + 0x23F;
+    if (mode == 3) {
+        size1 += 0x540;
+    }
+    ret = func_00006428(&size2, mode);
+    if (ret != 0) {
+        return ret;
+    }
+    size2 = ((size2 + 0x3F) & ~0x3F) + 0x80;
+    total += size1 + size2;
+    total += 0x100;
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryMemSize);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1346,7 +1372,29 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferQueryPackNum);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+s32 sceMpegRingbufferConstruct(SceMpegRingbuffer *rb, s32 packs, void *buf, s32 size, int (*callback)(void *pBuf, int iPackNum, void *data), void *cbArg) {
+    s32 bytes = packs * 0x800;
+
+    if (size < bytes + packs * 0x68) {
+        return 0x80610022;
+    }
+    func_000079D8(D_00007F0C);
+    rb->pBuf = buf;
+    buf = (u8 *)buf + bytes;
+    rb->pPack = buf;
+    rb->iPackNum = packs;
+    rb->callback = callback;
+    rb->pCallbackData = cbArg;
+    rb->iRead = rb->iWrite = rb->iDataPackNum = 0;
+    rb->iPackSize = 0x800;
+    rb->mp = NULL;
+    func_00007A68(D_00007F0C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferConstruct);
+#endif
 
 s32 sceMpegRingbufferDestruct(void *arg0) {
     return 0;
