@@ -184,8 +184,7 @@ static inline void setDisp_TF(paf::PhWidget *w, bool on) {
     w->UpdateCameras();
 }
 
-extern "C" s32 scePaf_C6CF9352(void *self_, s32 fmt) {
-    PhClock_TF *self = (PhClock_TF *)self_;
+extern "C" s32 scePaf_C6CF9352(PhClock_TF *self, s32 fmt) {
     if (self->unk330 == 0) return -1;
     if (self->timeFormat == fmt) return -1;
     self->timeFormat = fmt;

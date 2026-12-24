@@ -164,13 +164,13 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
 #endif
 
 #if FW_VERSION == 100
-struct BmpInfo_58760;
-extern "C" {
-s32 func_00058760(BmpInfo_58760 *);
-s32 func_000588B4(BmpInfo_58760 *);
-}
-
-struct Bmp_585F0 {
+struct Ch_58760 {
+    u32 mask;
+    u32 shift;
+    u32 bits;
+    u32 scale;
+};
+struct BmpInfo_58760 {
     u8 err;
     u8 topDown;
     u8 pad02[0x12];
@@ -192,6 +192,17 @@ struct Bmp_585F0 {
     u16 palCount;
     u16 pad56;
     void *palData;
+    Ch_58760 r, g, b;
+    s32 Read1();
+    s32 Read2();
+};
+
+extern "C" {
+s32 func_00058760(BmpInfo_58760 *);
+s32 func_000588B4(BmpInfo_58760 *);
+}
+
+struct Bmp_585F0 : public BmpInfo_58760 {
     s32 Parse();
     void * GetBuf();
 };
@@ -214,9 +225,9 @@ s32 Bmp_585F0::Parse() {
     }
     if (this->biBitCount == 16 || this->biBitCount == 32) {
         if (this->biCompression == 3) {
-            func_00058760((BmpInfo_58760 *)this);
+            func_00058760(this);
         } else {
-            func_000588B4((BmpInfo_58760 *)this);
+            func_000588B4(this);
         }
     }
     return 1;
@@ -263,30 +274,6 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000586C0);
 
 #endif
 #if FW_VERSION == 100
-struct Ch_58760 {
-    u32 mask;
-    u32 shift;
-    u32 bits;
-    u32 scale;
-};
-struct BmpInfo_58760 {
-    u8 pad00[0x14];
-    s32 dataOffs;
-    u8 pad18[0x0E];
-    u16 offLo;
-    u16 offHi;
-    u16 pad2A;
-    u32 biSize;
-    s32 biWidth;
-    s32 biHeight;
-    u16 biPlanes;
-    u16 biBitCount;
-    u32 biCompression;
-    u8 pad40[0x1C];
-    Ch_58760 r, g, b;
-    s32 Read1();
-    s32 Read2();
-};
 extern "C" u32 func_00058B08(void *);
 extern "C" s32 func_000589D4(s32, u32);
 

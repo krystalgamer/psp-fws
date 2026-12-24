@@ -97,7 +97,7 @@ s32 paf::PhClock::SetTime(const paf::PhClock::datetime_t &dt) {
             ret = 0;
         } else {
             this->dt = dt;
-            ret = ((PhClockMid_100 *)this)->ClampDateTime();
+            ret = func_00083920(this);
         }
     }
     return ret;

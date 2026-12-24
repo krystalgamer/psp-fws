@@ -1466,10 +1466,83 @@ struct Unk_func_0004B880_0 {
     s32 unk15C;
 };
 
+#ifdef __cplusplus
+struct PhSTextStyle_100 {
+    u8 pad00[0x14];
+    float f14;
+    s32 f18;
+    u8 pad1C[0x1C];
+    float f38;
+    inline float getAscent() const {
+        return (float)f18 * 0.015625f * f14;
+    }
+};
+struct PhSTextLine_100 {
+    u8 pad00[0x60];
+    float f60;
+    u8 pad64[0xC];
+};
+struct PhSTextDeq_100 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline PhSTextLine_100 *at(u32 idx) {
+        return (PhSTextLine_100 *)(blocks[(s32)idx >> 3] + (idx & 7) * 0x70);
+    }
+    inline u32 size() const { return count; }
+};
+struct PhSTextExtra_100 {
+    u32 f00;
+    u32 f04;
+    inline u32 size() const { return f04; }
+};
+struct Unk_func_0004BE34_0 {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 f0C;
+    u8 pad0D[0x3];
+    float f10;
+    u8 pad14[0xC];
+    vec4 f20;
+    s32 f30;
+    u8 pad34[0xC];
+    PhSTextStyle_100 f40;
+    u8 pad7C[0x34];
+    u8 fB0;
+    u8 padB1[0x2F];
+    u8 fE0;
+    u8 padE1[0x3F];
+    float f120;
+    float f124;
+    float f128;
+    u8 pad12C[0x4];
+    float f130;
+    u8 pad134[0xC];
+    u16 f140;
+    u8 pad142[0x2];
+    u32 f144;
+    u8 pad148[0x4];
+    float f14C;
+    float f150;
+    float f154;
+    s32 f158;
+    u32 f15C;
+    u8 f160;
+    u8 pad161[0x3];
+    s32 f164;
+    float f168;
+    PhSTextDeq_100 dq;
+    PhSTextExtra_100 extra;
+    u8 pad180[0x4];
+    u32 f184;
+    s32 unk188;
+};
+#else
 struct Unk_func_0004BE34_0 {
     u8 pad0[0x188];
     s32 unk188;
 };
+#endif
 
 struct Unk_func_0004C7A0_0 {
     s32 unk0;
