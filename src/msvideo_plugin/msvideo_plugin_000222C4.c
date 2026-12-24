@@ -17,62 +17,25 @@ void func_000222C4(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern char D_00064B60[]; /* TODO type */
 extern char D_00064B70[]; /* TODO type */
-extern "C" void x__ZN14Class_00064400C2Eii(...) __asm__("_ZN14Class_00064400C2Eii");
-extern char D_00048C70[]; /* TODO type */
 extern char D_00064B80[]; /* TODO type */
 extern char D_00064B90[]; /* TODO type */
 
-extern "C" void func_000222E0(char *p) {
-    x__ZN14Class_00064400C2Eii(p, D_00064B70, D_00064B60);
-    char *vt = D_00048C70;
-    *(char **) (p + 0x38) = vt + 0x20;
-    *(char **) p = vt;
-    func_00025184(p + 0x48, D_00064B80);
-    func_0002515C(p + 0x74, D_00064B90);
-    *(char **) (p + 0x74) = (char *) &D_00064AD8;
-    func_0004188C((IntrusiveListHead *)(p + 0x7C));
-    *(char **) (p + 0x60) = p + 0x5C;
-    *(char **) (p + 0x68) = p + 0x64;
-    *(u8 *) (p + 0x50) = 0;
-    *(s32 *) (p + 0x54) = 0;
-    *(s32 *) (p + 0x5C) = 0;
-    *(s32 *) (p + 0x64) = 0;
-    *(s32 *) (p + 0x6C) = 0;
-    *(s32 *) (p + 0x70) = 0;
-    *(s32 *) (p + 0x3C) = 0;
+Class_00048C70::Class_00048C70()
+    : Class_00064400((s32) D_00064B70, (s32) D_00064B60),
+      m48(D_00064B80),
+      m74(D_00064B90) {
+    unk60 = &unk5C;
+    unk68 = &unk64;
+    unk50 = 0;
+    unk54 = 0;
+    unk5C = 0;
+    unk64 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk3C = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_000222E0);
-#endif
-
-#if FW_VERSION == 100
-extern char D_00064B60[]; /* TODO type */
-extern char D_00064B70[]; /* TODO type */
-extern "C" void x__ZN14Class_00064400C2Eii(...) __asm__("_ZN14Class_00064400C2Eii");
-extern char D_00048C70[]; /* TODO type */
-extern char D_00064B80[]; /* TODO type */
-extern char D_00064B90[]; /* TODO type */
-
-extern "C" void func_00022388(char *p) {
-    x__ZN14Class_00064400C2Eii(p, D_00064B70, D_00064B60);
-    char *vt = D_00048C70;
-    *(char **) (p + 0x38) = vt + 0x20;
-    *(char **) p = vt;
-    func_00025184(p + 0x48, D_00064B80);
-    func_0002515C(p + 0x74, D_00064B90);
-    *(char **) (p + 0x74) = (char *) &D_00064AD8;
-    func_0004188C((IntrusiveListHead *)(p + 0x7C));
-    *(char **) (p + 0x60) = p + 0x5C;
-    *(char **) (p + 0x68) = p + 0x64;
-    *(u8 *) (p + 0x50) = 0;
-    *(s32 *) (p + 0x54) = 0;
-    *(s32 *) (p + 0x5C) = 0;
-    *(s32 *) (p + 0x64) = 0;
-    *(s32 *) (p + 0x6C) = 0;
-    *(s32 *) (p + 0x70) = 0;
-    *(s32 *) (p + 0x3C) = 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022388);
 #endif
 #endif
