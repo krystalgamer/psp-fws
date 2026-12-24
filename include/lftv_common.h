@@ -171,6 +171,8 @@ typedef struct LftvMainVt {
 typedef struct LftvEvent {
     u8 pad0[4];
     u16 type;
+    u8 pad6[6];
+    s32 unk0C;
 } LftvEvent;
 
 typedef struct LftvMainFlags {

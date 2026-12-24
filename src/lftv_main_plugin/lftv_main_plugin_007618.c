@@ -543,7 +543,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00006A94);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00006AF8);
 
 Class_00057B10::~Class_00057B10() {
-    ((LftvMainObj *)this)->unk1C = (s32)&D_00057B50;
+    this->unk1C = (s32)&D_00057B50;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00006C08);
@@ -783,7 +783,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00007D88);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00007DEC);
 
 Class_00057FF0::~Class_00057FF0() {
-    ((LftvMainObj *)this)->unk1C = (s32)&D_00057B50;
+    this->unk1C = (s32)&D_00057B50;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00007EFC);
@@ -3877,11 +3877,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00011E30);
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000187F4);
 #else
-void func_000187F4(s32 arg0, void *arg1) {
-    if (((LftvEvent *)arg1)->type == 0x401) {
-        if (((LftvMainObj *)arg1)->unk0C == 0) {
-            if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                func_0002CFF8(D_000482AC);
+void func_000187F4(s32 arg0, LftvEvent *arg1) {
+    if (arg1->type == 0x401) {
+        if (arg1->unk0C == 0) {
+            if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                func_0002CFF8((s32) D_000482AC);
             }
             Job_Start(0, (s32 *) func_00018794, 0, -1, -1, (s32 *) func_0001879C);
         }
@@ -4193,12 +4193,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001A250);
 #endif
 
 #if FW_VERSION == 250
-void func_0001A250(s32 arg0, void *arg1) {
+void func_0001A250(s32 arg0, LftvEvent *arg1) {
     if (D_00049024 != NULL) {
-        if (((LftvEvent *)arg1)->type == 0x401) {
-            if (((LftvMainObj *)arg1)->unk0C == 0) {
-                if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                    func_0002CFF8(D_000482AC);
+        if (arg1->type == 0x401) {
+            if (arg1->unk0C == 0) {
+                if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                    func_0002CFF8((s32) D_000482AC);
                 }
                 Job_Start(0, (s32 *) func_0001A1D0, 0, -1, -1, &func_0001366C);
             }
@@ -4382,11 +4382,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00013E98);
 #endif
 
 #if FW_VERSION == 250
-void func_00013E98(s32 arg0, void *arg1) {
-    if (((LftvEvent *)arg1)->type == 0x401) {
-        if (((LftvMainObj *)arg1)->unk0C == 0) {
-            if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                func_0002CFF8(D_000482AC);
+void func_00013E98(s32 arg0, LftvEvent *arg1) {
+    if (arg1->type == 0x401) {
+        if (arg1->unk0C == 0) {
+            if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                func_0002CFF8((s32) D_000482AC);
             }
             Job_Start(0, (s32 *) func_00013E34, 0, -1, -1, &func_00013E3C);
         }
@@ -4932,7 +4932,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001D518);
 #if FW_VERSION < 282
 void func_0001D7B0(void) {
     if (D_0005F82C != NULL) {
-        ((LftvMainObj *)D_0005F82C)->unk1C = 0;
+        D_0005F82C->unk1C = 0;
     }
 }
 #endif
@@ -4952,7 +4952,7 @@ void func_0001D7B0(void) {
 #if FW_VERSION < 282
 void func_0001D7C8(void) {
     if (D_0005F82C != NULL) {
-        ((LftvMainObj *)D_0005F82C)->unk1C = 1;
+        D_0005F82C->unk1C = 1;
     }
 }
 #endif
@@ -5435,11 +5435,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00019D34);
 #endif
 
 #if FW_VERSION == 250
-void func_00019D34(s32 arg0, void *arg1) {
-    if (((LftvEvent *)arg1)->type == 0x401) {
-        if (((LftvMainObj *)arg1)->unk0C == 0) {
-            if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                func_0002CFF8(D_000482AC);
+void func_00019D34(s32 arg0, LftvEvent *arg1) {
+    if (arg1->type == 0x401) {
+        if (arg1->unk0C == 0) {
+            if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                func_0002CFF8((s32) D_000482AC);
             }
             Job_Start(0, (s32 *) func_0001FD90, 0, -1, -1, &func_0001FD98);
         }
@@ -5587,11 +5587,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00020C1C);
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00020C9C);
 #else
-void func_00020C9C(s32 arg0, void *arg1) {
-    if (((LftvEvent *)arg1)->type == 0x401) {
-        if (((LftvMainObj *)arg1)->unk0C == 0) {
-            if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                func_0002CFF8(D_000482AC);
+void func_00020C9C(s32 arg0, LftvEvent *arg1) {
+    if (arg1->type == 0x401) {
+        if (arg1->unk0C == 0) {
+            if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                func_0002CFF8((s32) D_000482AC);
             }
             Job_Start(0, (s32 *) func_00020C14, 0, -1, -1, &func_00020C1C);
         }
@@ -5848,12 +5848,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000224EC);
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00022528);
 #else
-void func_00022528(s32 arg0, void *arg1) {
+void func_00022528(s32 arg0, LftvEvent *arg1) {
     if (D_00049090 != NULL) {
-        if (((LftvEvent *)arg1)->type == 0x401) {
-            if (((LftvMainObj *)arg1)->unk0C == 0) {
-                if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                    func_0002CFF8(D_000482AC);
+        if (arg1->type == 0x401) {
+            if (arg1->unk0C == 0) {
+                if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                    func_0002CFF8((s32) D_000482AC);
                 }
                 Job_Start(0, (s32 *) func_000224E4, 0, -1, -1, &func_000224EC);
             }
@@ -5985,11 +5985,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00022E64);
 #endif
 
 #if FW_VERSION == 250
-void func_00022E64(s32 arg0, void *arg1) {
-    if (((LftvEvent *)arg1)->type == 0x401) {
-        if (((LftvMainObj *)arg1)->unk0C == 0) {
-            if ((D_000482AC != 0) && (((LftvMainFlags *)D_000482AC)->unk0C != 0)) {
-                func_0002CFF8(D_000482AC);
+void func_00022E64(s32 arg0, LftvEvent *arg1) {
+    if (arg1->type == 0x401) {
+        if (arg1->unk0C == 0) {
+            if ((D_000482AC != NULL) && (D_000482AC->unk0C != 0)) {
+                func_0002CFF8((s32) D_000482AC);
             }
             Job_Start(0, (s32 *) func_00022E30, 0, -1, -1, &func_00022E38);
         }

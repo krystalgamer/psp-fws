@@ -1518,14 +1518,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001D34);
 extern "C" void func_00011418(void);
 extern "C" void func_000114F0(void);
 extern "C" s32 func_0001729C(void *);
-struct PhW1D88 {
-    u8 pad0[0x1FE];
-    bool vis;
-    bool dirty;
+struct PhW1D88 : public paf::PhWidget {
     void SetVis(bool v) {
-        vis = v;
-        dirty = v;
-        ((paf::PhWidget *)this)->UpdateCameras();
+        unk1FE = v;
+        unk1FF = v;
+        UpdateCameras();
     }
 };
 class Obj1D88 {
@@ -1671,14 +1668,11 @@ extern "C" void func_000036BC(void);
 extern "C" void func_00016CD8(void);
 extern "C" s32 func_0001729C(void *);
 extern "C" void func_000023F0(s32, s32);
-struct PhW2188 {
-    u8 pad0[0x1FE];
-    bool vis;
-    bool dirty;
+struct PhW2188 : public paf::PhWidget {
     void SetVis(bool v) {
-        vis = v;
-        dirty = v;
-        ((paf::PhWidget *)this)->UpdateCameras();
+        unk1FE = v;
+        unk1FF = v;
+        UpdateCameras();
     }
 };
 class Obj2188 {
@@ -2496,19 +2490,17 @@ extern "C" void func_000043BC();
 
 struct Alloc2BAC { Alloc2BAC() {} ~Alloc2BAC() {} };
 struct StrRaw {
-    char *buf;
+    Str_00001834 s;
     s32 len;
     s32 unk8;
-    void Assign(const void *s) { ((void *(*)(void *, const void *))func_00004D84)(this, s); }
-    ~StrRaw() { ((Str_00001834 *)this)->~Str_00001834(); }
+    void Assign(const void *p) { ((void *(*)(void *, const void *))func_00004D84)(this, p); }
 };
 struct Str2BAC {
-    char *buf;
+    Str_00001834 s;
     s32 len;
     s32 unk8;
-    Str2BAC(const Alloc2BAC &a = Alloc2BAC()) : buf(&PRX_ZERO), len(0) {}
-    Str2BAC(const char *s, const Alloc2BAC &a = Alloc2BAC()) : buf(&PRX_ZERO), len(0) { ((void *(*)(void *, const void *))func_00004D84)(this, s); }
-    ~Str2BAC() { ((Str_00001834 *)this)->~Str_00001834(); }
+    Str2BAC(const Alloc2BAC &a = Alloc2BAC()) : len(0) { s.buf = (char *)&PRX_ZERO; }
+    Str2BAC(const char *p, const Alloc2BAC &a = Alloc2BAC()) : len(0) { s.buf = (char *)&PRX_ZERO; ((void *(*)(void *, const void *))func_00004D84)(this, p); }
     Str2BAC &operator=(const Str2BAC &o) { *(VStr *)this = *(const VStr *)&o; return *this; }
 };
 struct Val2BAC {

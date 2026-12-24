@@ -1275,6 +1275,8 @@ public:
 namespace paf {
 class Thread {
 public:
+    u8 pad0[4];
+    s32 unk4;
     void Join();
 };
 }
@@ -1331,6 +1333,10 @@ public:
 namespace paf {
 class SyncCall {
 public:
+    u32 unk0;
+    s32 unk4;
+    void *unk8;
+    s32 unkC;
     s32 Call(int (*)(void*), void*);
 };
 }

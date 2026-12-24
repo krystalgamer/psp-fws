@@ -1553,7 +1553,15 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104520);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
+struct Cls104560 {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual void vC(); virtual void v10(); virtual void v14();
+    virtual void v18();
+    virtual s32 v1C(s32, s32, bool);
+    virtual s32 v20(s32, s32, s32);
+};
+
+extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, bool arg3) {
     char *p;
     switch (arg1) {
     case 1:
@@ -1566,8 +1574,7 @@ extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
         p = arg0 + 0x7A0;
         break;
     default:
-        register char *vt __asm__("$3") = *(char **)arg0; /* stand-in */
-        (*(void (**)(char *, s32, s32, s32))(vt + 0x1C))(arg0, arg1, arg2, arg3);
+        ((Cls104560 *)arg0)->v1C(arg1, arg2, arg3);
         return;
     }
     func_00069234((s32) p, arg2, arg3);
@@ -1590,8 +1597,7 @@ extern "C" void func_00104680(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p = arg0 + 0x7A0;
         break;
     default:
-        register char *vt __asm__("$3") = *(char **)arg0; /* stand-in */
-        (*(void (**)(char *, s32, s32, s32))(vt + 0x20))(arg0, arg1, arg2, arg3);
+        ((Cls104560 *)arg0)->v20(arg1, arg2, arg3);
         return;
     }
     func_000C2580((s32) p, arg2, arg3);

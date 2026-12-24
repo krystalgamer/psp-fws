@@ -77,9 +77,7 @@ typedef struct SceNetAdhocMatchingPeer {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memcpy __asm__("memcpy")
-#else
-#define LIBSYM_memcpy
+#define func_00002ED8 memcpy
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -87,9 +85,7 @@ typedef struct SceNetAdhocMatchingPeer {
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memset __asm__("memset")
-#else
-#define LIBSYM_memset
+#define func_00002F0C memset
 #endif
 
 struct Unk_func_0000113C_0 {
@@ -275,9 +271,9 @@ s32 func_00002CC0(struct Unk_func_00002CC0_0 *arg0);
 void *func_00002DEC(const void *s, int c, int n);
 void *func_00002E24(void *dst, const void *src, s32 n);
 int func_00002E98(const void *s1, const void *s2, int n);
-u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
+u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2);
 void func_00002EE8(void);
-void *func_00002F0C(void *s, int c, int n) LIBSYM_memset;
+void *func_00002F0C(void *s, int c, int n);
 void func_00002F78(const void *src, void *dst, s32 n);
 s32 func_00002FC4(void);
 s32 func_00002FD4(void);

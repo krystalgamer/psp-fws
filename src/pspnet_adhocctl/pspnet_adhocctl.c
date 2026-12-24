@@ -3092,7 +3092,7 @@ rescan:
 	if (size == 0)
 		goto rescan;
 	for (entry = (struct scan_entry *)D_00006FD4; entry != NULL; entry = entry->next) {
-		if (memcmp(entry->desc.u.ssid, req->param.ssid, 32) == 0 && entry->desc.unk28 == 2)
+		if (func_000049F0(entry->desc.u.ssid, req->param.ssid, 32) == 0 && entry->desc.unk28 == 2)
 			goto found;
 	}
 	goto rescan;
@@ -3229,7 +3229,7 @@ reconnect:
 	req->param.mcastaddr[0] |= 3;
 	req->param.beacon = entry->desc.unk2C;
 	for (i = 1; i < req->num; i++) {
-		if (memcmp(&req->macs[i], &mac, sizeof(mac)) == 0)
+		if (func_000049F0(&req->macs[i], &mac, sizeof(mac)) == 0)
 			break;
 	}
 	req->param.mystaid = i;

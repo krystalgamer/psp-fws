@@ -3343,19 +3343,18 @@ void func_00089EFC(struct Unk_func_00089EFC_0 *arg0) {
 }
 
 s32 paf::SyncCall::Call(int (*cxxp1)(void*), void* cxxp2) {
-    struct Unk_scePaf_EB346F51_0 *arg0 = (struct Unk_scePaf_EB346F51_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
+    void *arg2 = cxxp2;
     s32 temp_s1;
 
-    sceKernelWaitEventFlag(arg0->unk0, 4U, 0x20, NULL, NULL);
-    arg0->unk4 = arg1;
-    arg0->unk8 = arg2;
-    arg0->unkC = 0;
-    sceKernelSetEventFlag((s32) arg0->unk0, 1);
-    sceKernelWaitEventFlag(arg0->unk0, 2U, 0x20, NULL, NULL);
-    temp_s1 = arg0->unkC;
-    sceKernelSetEventFlag((s32) arg0->unk0, 4);
+    sceKernelWaitEventFlag(unk0, 4U, 0x20, NULL, NULL);
+    unk4 = arg1;
+    unk8 = arg2;
+    unkC = 0;
+    sceKernelSetEventFlag((s32) unk0, 1);
+    sceKernelWaitEventFlag(unk0, 2U, 0x20, NULL, NULL);
+    temp_s1 = unkC;
+    sceKernelSetEventFlag((s32) unk0, 4);
     return temp_s1;
 }
 
@@ -3421,8 +3420,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", _ZN3paf6Thread4JoinEv);
 
 #if FW_VERSION == 282
 void paf::Thread::Join() {
-    struct Unk_scePaf_5775283A_0 *arg0 = (struct Unk_scePaf_5775283A_0 *) this;
-    sceKernelWaitThreadEnd(arg0->unk4, 0);
+    sceKernelWaitThreadEnd(unk4, 0);
 }
 #endif
 
@@ -3772,9 +3770,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008DEA8);
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008DF10);
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
-    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+    return (s32) ((cxxp1 << bitsPerEntry) + 7) >> 3;
 }
 #endif
 
@@ -4231,9 +4227,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB580);
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB680);
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
-    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+    return (s32) ((cxxp1 << bitsPerEntry) + 7) >> 3;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB700);

@@ -1,5 +1,4 @@
-/* cflags[100]: -O2 -frename-registers -fno-builtin */
-/* cflags: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers -fno-builtin */
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 #include "common.h"
@@ -367,7 +366,7 @@ s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata
         return 0x80010016;
     if (info == NULL)
         return 0x80010016;
-    sceBzero(info, 0x44);
+    bzero(info, 0x44);
     info->unk10 = part->unk4;
     info->unk14 = part->unkC;
     info->unk18 = dev->pageSize;

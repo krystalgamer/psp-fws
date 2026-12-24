@@ -71,14 +71,13 @@ extern "C" s32 func_00029EE4(s32 arg0_) {
 
 extern "C" s32 func_00029F74(s32 arg0_) {
     u32 arg0 = arg0_;
-    register s32 r __asm__("$5") = 0x9619;
+    s32 r = 0x9619;
     s32 **p = (s32 **)((void **)&D_00061840 + arg0 * 7);
     if (arg0 < 4U) {
         r = 0;
         if (*p[6] >= 0) {
             func_0002A740(*p[6]);
-            register s32 *t __asm__("$2") = p[6];
-            r = sceKernelTerminateDeleteThread(*t);
+            r = sceKernelTerminateDeleteThread(*p[6]);
             if (r == 0) {
                 *p[6] = -1;
             }
@@ -889,14 +888,12 @@ extern "C" void *func_0002C62C(u8 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 extern "C" void func_0003221C(void *, void *);
 extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
-    register s32 *self __asm__("$16") = arg0;
     s32 *r = 0;
-    if (self[0x28] != 0) {
+    if (arg0[0x28] != 0) {
         s32 *t = 0;
         if (arg1 == 6) {
             s32 *n = (s32 *)operator new(0x24);
-            r = n;
-            s32 *src = (s32 *)self[0x28];
+            s32 *src = (s32 *)arg0[0x28];
             func_0003221C(n, src);
             s32 d = src[7];
             s32 e = src[8];
@@ -911,14 +908,12 @@ extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
 }
 
 extern "C" void *func_0002C71C(s32 *arg0, s32 arg1) {
-    register s32 *self __asm__("$16") = arg0;
     s32 *r = 0;
-    if (self[0x29] != 0) {
+    if (arg0[0x29] != 0) {
         s32 *t = 0;
         if (arg1 == 6) {
             s32 *n = (s32 *)operator new(0x24);
-            r = n;
-            s32 *src = (s32 *)self[0x29];
+            s32 *src = (s32 *)arg0[0x29];
             func_0003221C(n, src);
             s32 d = src[7];
             s32 e = src[8];

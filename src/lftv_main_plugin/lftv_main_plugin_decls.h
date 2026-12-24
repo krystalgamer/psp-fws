@@ -300,6 +300,8 @@ public:
 /* vtable _ZTV14Class_00057B10 is data (vptr = label - 8 + 8) */
 class Class_00057B10 : public Class_0005B860 {
 public:
+    u8 padC[0x10];
+    s32 unk1C;
     virtual ~Class_00057B10();
 };
 #endif
@@ -318,6 +320,8 @@ public:
 /* vtable _ZTV14Class_00057FF0 is data (vptr = label - 8 + 8) */
 class Class_00057FF0 : public Class_0005B860 {
 public:
+    u8 padC[0x10];
+    s32 unk1C;
     virtual ~Class_00057FF0();
 };
 #endif
@@ -1216,7 +1220,8 @@ struct Unk_D_0005F7C8 {
 };
 
 struct Unk_D_0005F82C {
-    u8 pad0[0x20];
+    u8 pad0[0x1C];
+    s32 unk1C;
     s32 unk20;
 };
 
@@ -3328,7 +3333,7 @@ extern s32 D_00047CCC;
 extern s32 D_0004814C;
 extern M2C_UNK D_000481D4;
 extern void *D_000482A4;
-extern s32 D_000482AC;
+extern LftvMainFlags *D_000482AC;
 extern s8 D_000482B3;
 extern void *D_000482D0;
 extern s8 D_00048450;
@@ -3813,7 +3818,7 @@ s32 func_00013898(void);
 void func_00013928(M2C_UNK **arg0);
 void func_00013950(M2C_UNK **arg0);
 s32 func_00013E34(void);
-void func_00013E98(s32 arg0, void *arg1);
+void func_00013E98(s32 arg0, LftvEvent *arg1);
 void func_0001418C(M2C_UNK **arg0);
 void func_000141B4(M2C_UNK **arg0);
 void func_000143C8(paf::PhHandler *arg0, s32 arg1, s32 arg2);
@@ -3861,7 +3866,7 @@ void func_000185AC(s32 **arg0);
 void func_000185E8(s32 **arg0);
 s32 func_00018794(void);
 void func_0001879C(void);
-void func_000187F4(s32 arg0, void *arg1);
+void func_000187F4(s32 arg0, LftvEvent *arg1);
 s32 func_00018DA8(void);
 s32 func_00018EC4(s32);
 void func_00018F5C(void);
@@ -3871,9 +3876,9 @@ s32 func_0001972C(void);
 void func_00019734(M2C_UNK **arg0);
 void func_0001978C(M2C_UNK **arg0);
 void func_00019A6C(M2C_UNK **arg0);
-void func_00019D34(s32 arg0, void *arg1);
+void func_00019D34(s32 arg0, LftvEvent *arg1);
 s32 func_0001A1D0(void);
-void func_0001A250(s32 arg0, void *arg1);
+void func_0001A250(s32 arg0, LftvEvent *arg1);
 s32 func_0001A6F4(void);
 void func_0001A91C(M2C_UNK **arg0);
 void func_0001A97C(M2C_UNK **arg0);
@@ -3949,7 +3954,7 @@ void func_00020AC4(M2C_UNK **arg0);
 void func_00020B24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00020B60(M2C_UNK **arg0);
 s32 func_00020C14(void);
-void func_00020C9C(s32 arg0, void *arg1);
+void func_00020C9C(s32 arg0, LftvEvent *arg1);
 void func_00020D64(paf::PhHandler *arg0, s32 arg1, s32 arg2);
 void func_00020F40(void);
 s32 func_000212D4(s32);
@@ -3963,14 +3968,14 @@ void func_00022078(void);
 void func_00022080(s32 arg0, LftvMainObj *arg1);
 s32 func_00022254(s32, s32);
 s32 func_000224E4(void);
-void func_00022528(s32 arg0, void *arg1);
+void func_00022528(s32 arg0, LftvEvent *arg1);
 void func_0002293C(VecHeader *arg0);
 s32 func_0002294C(s32);
 void func_00022C48(M2C_UNK **arg0);
 void func_00022C70(M2C_UNK **arg0);
 void func_00022CA0(M2C_UNK **arg0);
 s32 func_00022E30(void);
-void func_00022E64(s32 arg0, void *arg1);
+void func_00022E64(s32 arg0, LftvEvent *arg1);
 void func_00022F48(void);
 void func_00023318(void);
 s32 func_00023614(void);

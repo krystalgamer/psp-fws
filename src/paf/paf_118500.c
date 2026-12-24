@@ -35,19 +35,18 @@ void func_00118580(struct Unk_func_00118580_0 *arg0) {
 }
 
 s32 paf::SyncCall::Call(int (*cxxp1)(void*), void* cxxp2) {
-    struct Unk_scePaf_EB346F51_0 *arg0 = (struct Unk_scePaf_EB346F51_0 *) this;
     s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
+    void *arg2 = cxxp2;
     s32 temp_s1;
 
-    sceKernelWaitEventFlag(arg0->unk0, 4U, 0x20, NULL, NULL);
-    arg0->unk4 = arg1;
-    arg0->unk8 = arg2;
-    arg0->unkC = 0;
-    sceKernelSetEventFlag((s32) arg0->unk0, 1);
-    sceKernelWaitEventFlag(arg0->unk0, 2U, 0x20, NULL, NULL);
-    temp_s1 = arg0->unkC;
-    sceKernelSetEventFlag((s32) arg0->unk0, 4);
+    sceKernelWaitEventFlag(unk0, 4U, 0x20, NULL, NULL);
+    unk4 = arg1;
+    unk8 = arg2;
+    unkC = 0;
+    sceKernelSetEventFlag((s32) unk0, 1);
+    sceKernelWaitEventFlag(unk0, 2U, 0x20, NULL, NULL);
+    temp_s1 = unkC;
+    sceKernelSetEventFlag((s32) unk0, 4);
     return temp_s1;
 }
 

@@ -3702,13 +3702,17 @@ void func_00034C9C(VideoStateObj *arg0) {
     }
 }
 
+struct Cls34CE0 {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    u8 pad4[0x10];
+    s32 f14;
+};
+
 extern "C" void func_00034CE0(s32 a0) {
-    void **o = (void **) D_00046378;
+    Cls34CE0 *o = (Cls34CE0 *) D_00046378;
     if (__builtin_expect(o != 0, 0)) {
-        void **vt = (void **)*o;
-        register s32 b __asm__("$5") = a0; /* stand-in */
-        ((s32 *)o)[5] = b;
-        ((void (*)(void *, s32))vt[2])(o, b);
+        o->f14 = a0;
+        o->v8();
     }
 }
 
