@@ -64,13 +64,6 @@ struct uio {
 };
 
 
-struct Unk_func_00004974_var_s2 {
-    struct Unk_func_00004974_var_s2 *unk0;
-    u8 pad4[0x4];
-    u8 *unk8;
-    u32 unkC;
-};
-
 struct Unk_func_00005744_0 {
     struct Unk_func_00005744_var_s0 *unk0;
     s32 unk4;

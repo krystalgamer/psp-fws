@@ -3160,61 +3160,25 @@ void bpfattach(struct bpf_if **driverp, struct ifnet *ifp, u32 dlt, u32 hdrlen) 
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
-u8 *bpf_mcpy(u8 *arg0, void *arg1, u32 arg2) {
-    u32 temp_a2;
-    u32 temp_s0;
-    u32 temp_s0_2;
-    u32 var_s1;
-    u8 *var_s3;
-    SceNetMbuf *var_s2;
-
-    var_s3 = arg0;
-    var_s2 = arg1;
-    var_s1 = arg2;
-    if (arg2 != 0) {
-        do {
-            temp_s0 = var_s2->m_len;
-            temp_s0_2 = (temp_s0 >= var_s1) ? var_s1 : temp_s0;
-            temp_a2 = temp_s0_2;
-            var_s1 -= temp_s0_2;
-            sceNetMemcpy(var_s3, var_s2->m_data, (s32) temp_a2);
-            var_s3 = &var_s3[temp_s0_2];
-            var_s2 = var_s2->m_next;
-        } while (var_s1 != 0);
-    }
-    return arg0;
+#if FW_VERSION >= 102
+/* the inlined body keeps the scheduler from moving code across the call (bpf_mcpy, all versions) */
+static __inline void *net_memcpy(void *dst, const void *src, u32 len) {
+    return sceNetMemcpy(dst, (u8 *)src, len);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet", bpf_mcpy);
-#endif
+u8 *bpf_mcpy(u8 *dst_arg, void *src_arg, u32 len) {
+    SceNetMbuf *m = src_arg;
+    u8 *dst = dst_arg;
+    u32 count;
 
-#if FW_VERSION >= 282
-u8 *bpf_mcpy(u8 *arg0, void *arg1, u32 arg2) {
-    u32 temp_a2;
-    u32 temp_s0;
-    u32 temp_s0_2;
-    u32 var_s1;
-    u8 *var_s3;
-    struct Unk_func_00004974_var_s2 *var_s2;
-
-    var_s3 = arg0;
-    var_s2 = arg1;
-    var_s1 = arg2;
-    if (arg2 != 0) {
-        do {
-            temp_s0 = var_s2->unkC;
-            temp_s0_2 = (temp_s0 >= var_s1) ? var_s1 : temp_s0;
-            temp_a2 = temp_s0_2;
-            var_s1 -= temp_s0_2;
-            sceNetMemcpy(var_s3, var_s2->unk8, (s32) temp_a2);
-            var_s3 = &var_s3[temp_s0_2];
-            var_s2 = var_s2->unk0;
-        } while (var_s1 != 0);
+    while (len > 0) {
+        count = min(m->m_len, len);
+        net_memcpy(dst, m->m_data, count);
+        m = m->m_next;
+        dst += count;
+        len -= count;
     }
-    return arg0;
+    return dst_arg;
 }
 #endif
 
@@ -4735,7 +4699,35 @@ void sceNetEtherNtostr(const u8 *mac, char *buf) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
+static __inline s32 xdigit_value(char c) {
+    if (c >= '0' && c <= '9')
+        return c - '0';
+    else if (c >= 'A' && c <= 'Z')
+        return c - 'A' + 10;
+    else if (c >= 'a' && c <= 'z')
+        return c - 'a' + 10;
+    else
+        return 9999999;
+}
+
+void sceNetEtherStrton(const char *str, u8 *mac) {
+    char buf[3];
+    s32 val;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        __builtin_memcpy(buf, str, 2);
+        buf[2] = '\0';
+        val = xdigit_value(str[0]) << 4;
+        val += xdigit_value(str[1]);
+        mac[i] = val;
+        str += 3;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet", sceNetEtherStrton);
 #endif
 

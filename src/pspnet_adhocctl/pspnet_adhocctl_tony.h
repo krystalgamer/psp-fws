@@ -244,8 +244,8 @@ struct adhocctl_ctx {
 	int unk18;			
 	int busy;			
 	int unk20;			
-#if FW_VERSION != 100
-	int unk24;			/* 1.02+ */
+#if FW_VERSION > 100 && FW_VERSION < 201
+	int unk24;			/* 1.02-1.52 */
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
 	int unk28_150;

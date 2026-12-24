@@ -1021,7 +1021,40 @@ s32 func_000002BC(SceNetApctlCtx *ctx) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000002BC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 151
+/* lists the ids (1-based scan order) of the infrastructure BSS found by the last scan; *buflen gets the size needed */
+s32 func_0000038C(SceNetApctlCtx *ctx, u32 *buflen, SceNetApctlBssId *buf) {
+    SceNetApctlBssId *cur;
+    SceNetApctlScanEntry *desc;
+    s32 n = 0;
+    SceNetApctlBssId *prev = NULL;
+    s32 id;
+
+    if (ctx->scanBufLen == 0)
+        goto out;
+    desc = (SceNetApctlScanEntry *)ctx->scanBuf;
+    for (id = 1; desc != NULL; id++, desc = desc->next) {
+        if (desc->desc.bssType != 1)
+            continue;
+        if (buf == NULL) {
+            n++;
+            continue;
+        }
+        cur = &buf[n];
+        if (*buflen < (n + 1) * sizeof(SceNetApctlBssId))
+            break;
+        n++;
+        if (prev != NULL)
+            prev->next = cur;
+        cur->next = NULL;
+        cur->id = id;
+        prev = cur;
+    }
+out:
+    *buflen = n * sizeof(SceNetApctlBssId);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000038C);
 #endif
 

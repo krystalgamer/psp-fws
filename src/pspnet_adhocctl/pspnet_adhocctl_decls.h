@@ -239,8 +239,10 @@ extern s32 D_00006400;
 extern int D_00006BD0; /* saved 80211 conf byte (func_000042E4) */
 
 s32 _sce_pspnet_adhocctl_get_state(s32 *arg0);
-s32 func_0000155C(s32 arg0, s32 arg1);
-s32 func_000015AC(s32, s32, s32, s32);
+struct adhocctl_ctx;
+struct SceNetAdhocctlGroupName;
+s32 func_0000155C(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid);
+s32 func_000015AC(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, const char lobby_type, const struct SceNetAdhocctlGroupName *group_name);
 struct SceNetAdhocctlAdhocId;
 int func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id);
 #if FW_VERSION >= 150 && FW_VERSION < 201

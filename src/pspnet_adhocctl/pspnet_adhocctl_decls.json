@@ -4,8 +4,8 @@
  ],
  "funcs": {
   "_sce_pspnet_adhocctl_get_state": "s32 _sce_pspnet_adhocctl_get_state(s32 *arg0);",
-  "func_0000155C": "void func_0000155C(s32 arg0, s32 arg1);",
-  "func_000015AC": "s32 func_000015AC(s32, s32, s32, s32);",
+  "func_0000155C": "struct adhocctl_ctx;\ns32 func_0000155C(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid);",
+  "func_000015AC": "struct SceNetAdhocctlGroupName;\ns32 func_000015AC(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, const char lobby_type, const struct SceNetAdhocctlGroupName *group_name);",
   "func_00001720": "struct SceNetAdhocctlAdhocId;\nint func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id);",
   "func_0000184C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nstruct SceNetAdhocctlAdhocId;\nint func_0000184C(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id);\n#endif",
   "func_000018F8": "s32 func_000018F8(void);",
