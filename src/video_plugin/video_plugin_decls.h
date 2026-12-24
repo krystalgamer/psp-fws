@@ -803,6 +803,7 @@ public:
 #if FW_VERSION == 100
     virtual ~Class_00043FF0();
     virtual void v2() {}
+    void *GetB3C() { return this; }
 #else
     virtual ~Class_00043FF0();
 #endif
@@ -940,6 +941,7 @@ public:
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
+    s32 GetErr() const { return unk3C; }
     u8 pad40[8];
     Class_00044158 m48;
     u8 unk50;
@@ -987,6 +989,7 @@ public:
 class Class_00043A60 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u8 pad3C[8];
+    s32 GetErr() const { return *(const s32 *)pad3C; }
     struct W8 {
         Class_00044158 b;
         W8() {}
@@ -1014,6 +1017,7 @@ public:
     };
     s32 f3C;
     s32 pad40;
+    s32 GetErr() const { return f3C; }
     struct W8 {
         Class_00044158 b;
         W8() {}
@@ -1043,6 +1047,7 @@ public:
 class Class_00043B00 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u8 pad3C[8];
+    s32 GetErr() const { return *(const s32 *)pad3C; }
     struct W8 {
         Class_00044158 b;
         W8() {}
@@ -1115,6 +1120,7 @@ public:
 class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
+    s32 GetErr() const { return (s32)m3C; }
     u32 m40;
     Class_00044158 m44;
     Class_00044158 m4C;
@@ -1143,6 +1149,7 @@ public:
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
 public:
     volatile s32 f3C;
+    s32 GetErr() const { return f3C; }
     u8 pad40[0x10];
     volatile s32 f50, f54;
     Class_00044158 m58;
@@ -1285,6 +1292,15 @@ public:
     virtual s32 v7(s32, s32);
     virtual void v8(s32 *, s32 *);
     virtual s32 v9(s32 *);
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v64(char *);
+    u8 pad04[0x50];
+    u8 th54[0x3C];
+    s32 err90;
+    s32 GetErr() const { return err90; }
 };
 
 /* the object at Class_00043250::m768 */
@@ -1331,14 +1347,24 @@ public:
     Class_00043250_Hdl2 *m768;
     Class_00044158 m76C;
     volatile s32 m774;
-    u8 pad778[0x58];
+    u8 m778[0x28];
+    u8 m7A0[0x30];
     u8 m7D0;
-    u8 pad7D1[0x14F];
+    u8 pad7D1[3];
+    bool f7D4;
+    u8 pad7D5[3];
+    u8 m7D8[0x140];
+    s32 f918;
+    s32 m91C;
     s32 m920;
-    u8 pad924[0x10];
+    s32 m924;
+    u8 m928[0xC];
     Class_00043250_Obs *m934;
+    u8 m938[0x24];
+    char f95C[0x40];
     inline Class_00043250_Sub *sub40() { return (Class_00043250_Sub *)&m40; }
     Class_00043250();
+    Class_00043250(const char *path);
     virtual void v0();
     virtual ~Class_00043250();
     virtual void v3();
@@ -3560,7 +3586,6 @@ M2C_UNK InputDevice_PspHprm_Lock(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 s32 _ZN14Class_00043A60D0Ev(s32);
-void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002BA54(IntrusiveListHead *arg0);
 void func_0002BA6C(IntrusiveListHead *arg0);
 void func_0002BA84(IntrusiveListHead *arg0);
