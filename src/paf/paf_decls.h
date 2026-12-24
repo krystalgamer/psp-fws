@@ -1275,7 +1275,7 @@ public:
 namespace paf {
 class Thread {
 public:
-    u8 pad0[4];
+    virtual ~Thread();
     s32 unk4;
     void Join();
 };
@@ -8479,17 +8479,14 @@ void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_0019D238D2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
-s32 _ZN3paf6ThreadD2Ev(s32);
 #if FW_VERSION == 100
 #endif
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
-s32 _ZN3paf8PhWidgetD2Ev(s32);
 #ifdef __cplusplus
 #endif
 void __cxa_pure_virtual(void);
