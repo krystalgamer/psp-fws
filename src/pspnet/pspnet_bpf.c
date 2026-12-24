@@ -2362,7 +2362,147 @@ s32 func_00007020(void *a0, void *a1, void *a2, void *a3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_bpf", func_000071FC);
+s32 func_000071FC(struct ifnet *ifp, u32 cmd, void *data) {
+    struct ifreq *ifr = data;
+    s32 error = 0;
+    s32 s;
+    s32 req;
+
+    if (ifp == NULL)
+        return EINVAL;
+    s = _sce_pspnet_spllock();
+    switch (cmd) {
+    case SIOCSIFADDR: {
+        struct ifaddr *ifa = data;
+
+        switch (ifa->ifa_addr->sa_family) {
+        case AF_LINK: {
+            struct sockaddr_dl *sdl = (struct sockaddr_dl *)ifa->ifa_addr;
+
+            if (sdl->sdl_type == IFT_ETHER && sdl->sdl_alen == ifp->if_addrlen)
+                sceNetMemcpy(LLADDR(ifp->if_sadl), LLADDR(sdl), ifp->if_addrlen);
+            else
+                error = EINVAL;
+            break;
+        }
+        case AF_INET:
+            if (D_0000B0F0 > 0)
+                D_0000B0EC(ifp, ifa);
+            break;
+        }
+        ifp->if_sce_unk108++;
+        sceNetIfhandleIfUp(ifp);
+        ifp->if_flags |= IFF_UP | IFF_RUNNING;
+        break;
+    }
+    case SIOCGIFADDR:
+        *(struct ether_addr *)ifr->ifr_addr.sa_data = *(struct ether_addr *)LLADDR(ifp->if_sadl);
+        break;
+    case SIOCSIFFLAGS:
+        if ((ifp->if_flags & (IFF_UP | IFF_RUNNING)) == IFF_RUNNING) {
+            ifp->if_sce_unk108++;
+            sceNetIfhandleIfDown(ifp);
+            ifp->if_flags &= ~IFF_RUNNING;
+        } else if ((ifp->if_flags & (IFF_UP | IFF_RUNNING)) == IFF_UP) {
+            ifp->if_sce_unk108++;
+            sceNetIfhandleIfUp(ifp);
+            ifp->if_flags |= IFF_RUNNING;
+        } else if (ifp->if_flags & IFF_UP) {
+            if (ifp->if_flags & IFF_PROMISC) {
+                ifp->if_sce_unk108++;
+                sceNetIfhandleIfIoctl(ifp, 5, data);
+            }
+        }
+        break;
+    case SIOCSIFMTU:
+        if (ifr->ifr_mtu > ETHERMTU) {
+            error = EINVAL;
+        } else {
+            ifp->if_sce_unk108++;
+            sceNetIfhandleIfIoctl(ifp, 1, data);
+            ifp->if_mtu = ifr->ifr_mtu;
+        }
+        break;
+    default:
+        switch (cmd) {
+        case SIOCADDMULTI:
+            req = 0x2;
+            break;
+        case SIOCDELMULTI:
+            req = 0x3;
+            break;
+        case 0x8020693C:
+            req = 0x4;
+            break;
+        case 0x801469D2:
+            req = 0x32;
+            break;
+        case 0x401469D3:
+            req = 0x33;
+            break;
+        case 0xC02069D4:
+            req = 0x34;
+            break;
+        case 0xC01869D5:
+            req = 0x35;
+            break;
+        case 0xC01869D6:
+            req = 0x36;
+            break;
+        case 0xC01469D7:
+            req = 0x37;
+            break;
+        case 0xC01469D8:
+            req = 0x38;
+            break;
+        case 0x401869D9:
+            req = 0x39;
+            break;
+        case 0x401469DA:
+            req = 0x3a;
+            break;
+        case 0x800069C8:
+        case 0x400069C9:
+            req = 0x3b;
+            break;
+        case 0x400069CA:
+            req = 0x3d;
+            break;
+        case 0x801C69DB:
+            req = 0x3e;
+            break;
+        case 0xC01C69DC:
+            req = 0x3f;
+            break;
+        case 0x801469DD:
+            req = 0x40;
+            break;
+        case 0x401469DE:
+            req = 0x41;
+            break;
+        case 0x801469DF:
+            req = 0x42;
+            break;
+        case 0x401469E0:
+            req = 0x43;
+            break;
+        case 0xC01C69E1:
+            req = 0x44;
+            break;
+        default:
+            error = EINVAL;
+            break;
+        }
+        if (error == 0) {
+        ifp->if_sce_unk108++;
+        sceNetIfhandleIfIoctl(ifp, req, data);
+        }
+        break;
+    }
+out:
+    _sce_pspnet_splunlock(s);
+    return error;
+}
 
 void func_000075C0(struct ifnet *ifp) {
     struct mbuf *m;
@@ -2377,7 +2517,7 @@ void func_000075C0(struct ifnet *ifp) {
     }
 }
 
-s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0) {
+s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(void (*arg0)(struct ifnet *ifp, struct ifaddr *ifa)) {
     D_0000B0EC = arg0;
     D_0000B0F0 = 1;
     return 0;
@@ -2385,7 +2525,7 @@ s32 _sce_pspnet_start_of_inet_module_in_ifhandle_ether(s32 arg0) {
 
 s32 _sce_pspnet_stop_of_inet_module_in_ifhandle_ether(void) {
     D_0000B0F0 = 0;
-    D_0000B0EC = 0;
+    D_0000B0EC = NULL;
     return 0;
 }
 
