@@ -156,13 +156,8 @@ struct NameEntry5A84 {
 };
 extern "C" NameEntry5A84 D_00045318[];
 
-struct PsjsNameImpl5A84 {
-    s32 ref;
-    void DecRef() { ((psjsname_impl *)this)->DecRef(); }
-};
-
 struct PsjsName5A84 {
-    PsjsNameImpl5A84 *p;
+    psjsname_impl *p;
     PsjsName5A84() : p(0) {}
     PsjsName5A84(const void *ctx, const u16 *s, s32 len) {
         new ((void *)(this)) psjsname(*(const PSJSContext *)(ctx), (const unsigned short *)(s), len);
@@ -1619,13 +1614,13 @@ struct VAllocAC14 {
 };
 
 struct WStrAC14 {
-    char *buf;
-    s32 len;
+    VWStr str;
     s32 cap;
-    WStrAC14(const u16 *t, const VAllocAC14 &a = VAllocAC14()) : buf(&PRX_ZERO), len(0) {
+    WStrAC14(const u16 *t, const VAllocAC14 &a = VAllocAC14()) {
+        str.buf = (u16 *)&PRX_ZERO;
+        str.len = 0;
         ((void (*)(WStrAC14 *, const u16 *))func_0000BDFC)(this, t);
     }
-    ~WStrAC14() { ((VWStr *)this)->~VWStr(); }
 };
 
 struct RcObjAC14 {
@@ -1766,26 +1761,26 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
 
 
 extern "C" void func_0000AF6C(char *a) {
-    char *o = *(char **)(a + 0x24);
+    paf::PhWidget *o = *(paf::PhWidget **)(a + 0x24);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
+        ((char *)o)[0x1FE] = 0;
+        ((char *)o)[0x1FF] = 0;
+        o->UpdateCameras();
     }
-    o = *(char **)(a + 0x28);
+    o = *(paf::PhWidget **)(a + 0x28);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
+        ((char *)o)[0x1FE] = 0;
+        ((char *)o)[0x1FF] = 0;
+        o->UpdateCameras();
     }
-    o = *(char **)(a + 0x50);
+    o = *(paf::PhWidget **)(a + 0x50);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
+        ((char *)o)[0x1FE] = 0;
+        ((char *)o)[0x1FF] = 0;
+        o->UpdateCameras();
     }
-    o = *(char **)(a + 0x14);
-    if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
+    o = *(paf::PhWidget **)(a + 0x14);
+    if (__builtin_expect(o != 0, 0)) o->KillTimerCB(0x3000002);
 }
 
 void func_0000B010(s32 arg0, VideoStateObj *arg1) {
@@ -2158,13 +2153,13 @@ void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1) {
 
 
 extern "C" s32 func_0000BDA0(char *a0) {
-    char *o = *(char **)(a0 + 0x78);
+    paf::PhWidget *o = *(paf::PhWidget **)(a0 + 0x78);
     if (__builtin_expect(o != 0, 0)) {
-        o[0x1FE] = 0;
-        o[0x1FF] = 0;
-        ((paf::PhWidget *)o)->UpdateCameras();
-        char *t = *(char **)(a0 + 0x88);
-        if (t) ((paf::PhHandler *)t)->KillTimerCB(0x3000005);
+        ((char *)o)[0x1FE] = 0;
+        ((char *)o)[0x1FF] = 0;
+        o->UpdateCameras();
+        paf::PhWidget *t = *(paf::PhWidget **)(a0 + 0x88);
+        if (t) t->KillTimerCB(0x3000005);
     }
 }
 
