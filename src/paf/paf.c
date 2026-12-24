@@ -27,7 +27,7 @@ void func_00001F70(V1F70 *, void **);
 void func_000023F0(N24F0 **);
 void func_000025C0(V_000025C0 *, int);
 Ss_2AE4 *func_00002AE4(Ss_2AE4 *, Ss_2AE4 *);
-void func_000050B0(char *);
+void func_000050B0(paf::View *);
 void func_0000515C(char *);
 void func_0000519C(s32, s32);
 void func_00005AF8(s32, s32, s32);
@@ -2385,17 +2385,17 @@ INCLUDE_ASM("nonmatchings/paf", func_00004798);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000050B0(char *t) {
+extern "C" void func_000050B0(paf::View *t) {
     s32 sp[2];
-    if (*(s32 *)(t + 0x50) != 0 && (*(u32 *)(t + 0x1C4) & 1)) {
-        if (!PAF_Resource_DOMGetNodeTable(*(s32 *)(t + 0x50), 0x800, &sp[0])) {
+    if (*(s32 *)((char *)t + 0x50) != 0 && (*(u32 *)((char *)t + 0x1C4) & 1)) {
+        if (!PAF_Resource_DOMGetNodeTable(*(s32 *)((char *)t + 0x50), 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
-                ((paf::View *)t)->PageOpen((void *)sp[1], 0, 0);
-                if (*(u32 *)(t + 0x1C4) & 2) ((paf::View *)t)->PageActivate((void *)sp[1]);
+                t->PageOpen((void *)sp[1], 0, 0);
+                if (*(u32 *)((char *)t + 0x1C4) & 2) t->PageActivate((void *)sp[1]);
             }
         }
     }
-    void (*cb)(char *) = *(void (**)(char *))(t + 0x20);
+    void (*cb)(paf::View *) = *(void (**)(paf::View *))((char *)t + 0x20);
     if (__builtin_expect(cb != 0, 0)) cb(t);
 }
 #else
