@@ -418,12 +418,89 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004680);
-
 void func_00005210(u32 *src, u32 *dst, u32 size);
 void func_00005290(u32 *p, s32 n);
 s32 func_00004DA0(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize);
 s32 func_00004FDC(u32 segVaddr, u32 segSrc, u8 *rel, u32 count, u32 secAddr, u32 secSize);
+
+s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+extern s32 D_00014A24;
+
+s32 func_00004680(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr hdrCopy;
+    u32 topAddr;
+    Elf32_Phdr *phdr;
+    Elf32_Ehdr *ehdr;
+    Elf32_Shdr *shdr;
+    s32 i;
+    s32 bssSize = 0;
+    void *bssAddr = NULL;
+
+    if (D_00014A24 != 0) {
+        return func_00004984(buf, execInfo);
+    }
+    ehdr = (Elf32_Ehdr *)buf;
+    shdr = NULL;
+    phdr = NULL;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    topAddr = (u32)*(void **)&execInfo->topAddr; /* PUN-EXCEPTION: user-approved; the original loads topAddr again below, and gcse keeps both loads only if this read has another type */
+    if (execInfo->entryAddr != 0xFFFFFFFF) {
+        execInfo->entryAddr += topAddr;
+    }
+    execInfo->unk2C += topAddr;
+    if ((u32)execInfo->exportsInfo != 0xFFFFFFFF) {
+        execInfo->exportsInfo = (void *)((u32)execInfo->exportsInfo + topAddr);
+    }
+    if ((u32)execInfo->importsInfo != 0xFFFFFFFF) {
+        execInfo->importsInfo = (void *)((u32)execInfo->importsInfo + topAddr);
+    }
+    switch (execInfo->elfType) {
+    case 1:
+    case 2:
+        if (phdr[1].p_memsz > phdr[1].p_filesz) {
+            bssSize = phdr[1].p_memsz - phdr[1].p_filesz;
+            bssAddr = (void *)(execInfo->topAddr + phdr[1].p_filesz);
+        }
+        if ((u32)buf >= execInfo->topAddr && (u32)buf < execInfo->topAddr + phdr[1].p_filesz) {
+            func_00005210((u32 *)ehdr, (u32 *)&hdrCopy, sizeof(Elf32_Ehdr));
+            ehdr = &hdrCopy;
+        }
+        execInfo->moduleInfo = (SceModuleInfo *)(execInfo->topAddr - phdr[1].p_offset + execInfo->moduleInfoOffset);
+        func_00005210((u32 *)(buf + phdr[1].p_offset), (u32 *)execInfo->topAddr, phdr[1].p_filesz);
+        break;
+    case -1:
+    case 0:
+    case 3:
+    default:
+        Kprintf(D_00015164, "loadrelelf");
+        Kprintf(D_000150A4, D_000150C4, "loadrelelf", 0x7FC);
+        sceKernelAssert(0, 0);
+        break;
+    }
+    for (i = 1; i < ehdr->e_shnum; i++) {
+        if (shdr[i].sh_type != 9 && shdr[i].sh_type != 0x700000A0) {
+            continue;
+        }
+        if (!(shdr[i - 1].sh_flags & 2)) {
+            continue;
+        }
+        if (shdr[i].sh_type == 0x700000A0) {
+            func_00004FDC(topAddr, topAddr, (u8 *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+        if (shdr[i].sh_type == 9) {
+            func_00004DA0(topAddr, topAddr, (SceElf32Rel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+    }
+    if (bssSize != 0) {
+        func_00005290(bssAddr, bssSize >> 2);
+    }
+    return 0;
+}
 
 s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     u32 segVaddr[4];
