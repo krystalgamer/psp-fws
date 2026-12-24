@@ -17,7 +17,9 @@ typedef unsigned long long SceUInt64;
 #ifndef func_0000497C
 #define memmove func_0000497C
 #endif
+#ifndef func_00004A90
 #define memcmp func_000049F0
+#endif
 #define bcmp func_00004A90
 #define bcopy func_00004AD0
 #define bzero func_00004AF4
@@ -82,8 +84,10 @@ extern const char D_00006360[];
 void *memchr(const void *s, int c, int n);
 void *memmove(void *dst, const void *src, int n);
 int memcmp(const void *a, const void *b, int n);
-void *memcpy(void *dst, const void *src, unsigned int n) __asm__("func_00004A30");
-void *memset(void *dst, int c, unsigned int n) __asm__("func_00004A64");
+#if FW_VERSION > 152
+#define memcpy func_00004A30
+#define memset func_00004A64
+#endif
 int bcmp(const void *a, const void *b, int n);
 void bcopy(const void *src, void *dst, int n);
 void bzero(void *p, int n);

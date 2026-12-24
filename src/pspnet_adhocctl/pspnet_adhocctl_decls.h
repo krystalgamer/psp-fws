@@ -163,15 +163,11 @@ struct SceNetConfig80211BssDescList {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
-#define LIBSYM_memcmp __asm__("memcmp")
-#else
-#define LIBSYM_memcmp
+#define func_00004A90 memcmp
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memcpy __asm__("memcpy")
-#else
-#define LIBSYM_memcpy
+#define func_00004A30 memcpy
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -179,9 +175,7 @@ struct SceNetConfig80211BssDescList {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memset __asm__("memset")
-#else
-#define LIBSYM_memset
+#define func_00004A64 memset
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -271,9 +265,9 @@ s32 func_00003A00(s32, s32, s32);
 M2C_UNK *func_00004938(void);
 void *func_00004944(const void *s, int c, int n);
 void *func_0000497C(void *dst, const void *src, s32 n);
-u8 *func_00004A30(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
-void *func_00004A64(void *s, int c, int n) LIBSYM_memset;
-int func_00004A90(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+u8 *func_00004A30(u8 *arg0, u8 *arg1, s32 arg2);
+void *func_00004A64(void *s, int c, int n);
+int func_00004A90(const void *s1, const void *s2, int n);
 void func_00004AD0(const void *src, void *dst, s32 n);
 char *func_00004BCC(const char *s, int c);
 s32 func_00004C14(const char *s1, const char *s2, s32 n);
