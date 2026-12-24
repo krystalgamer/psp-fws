@@ -1192,7 +1192,7 @@ void func_0008FC8C(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 260
 void func_0008FC8C(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2720D1Ev(arg0 - 8, arg1, arg2);
+    ((Class_000A2720 *) (arg0 - 8))->Class_000A2720::~Class_000A2720();
 }
 #endif
 
@@ -1204,7 +1204,7 @@ void func_0008FCA8(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 260
 void func_0008FCA8(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2720D1Ev(arg0 - 4, arg1, arg2);
+    ((Class_000A2720 *) (arg0 - 4))->Class_000A2720::~Class_000A2720();
 }
 #endif
 
@@ -1417,11 +1417,15 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_000910AC);
 #endif
 
 #if FW_VERSION == 260
-void func_00080A1C_v260(MusicMainObj *arg0) {
-    _ZN14Class_0009BCC8C2Ev();
-    arg0->unk28 = 4;
-    arg0->unk00 = (s32)&D_00097AA8;
-    arg0->unk54 = 0;
+class Class_00097AA8_Ctor : public Class_0009BCC8_Typed {
+public:
+    s32 unk58;
+    Class_00097AA8_Ctor();
+    virtual ~Class_00097AA8_Ctor();
+};
+
+Class_00097AA8_Ctor::Class_00097AA8_Ctor() : Class_0009BCC8_Typed(4) {
+    this->unk54 = 0;
 }
 #endif
 
@@ -1429,15 +1433,6 @@ void func_00080A1C_v260(MusicMainObj *arg0) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_000801FC);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_00080A58);
-#endif
-
-#if FW_VERSION == 260
-void func_00080A58(MusicMainObj *arg0) {
-    _ZN14Class_0009BCC8C2Ev();
-    arg0->unk28 = 4;
-    arg0->unk00 = (s32)&D_00097AA8;
-    arg0->unk54 = 0;
-}
 #endif
 
 #if FW_VERSION >= 282

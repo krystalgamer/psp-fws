@@ -10616,11 +10616,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00069A90);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_00069A90(struct Unk_func_00069A90_0 *arg0) {
-    _ZN14Class_0009BCC8C2Ev();
-    arg0->unk28 = 3;
-    arg0->unk0 = &D_000A0810;
-    arg0->unk54 = 0;
+class Class_000A0810 : public Class_0009BCC8_Typed {
+public:
+    Class_000A0810();
+    virtual ~Class_000A0810();
+};
+
+Class_000A0810::Class_000A0810() : Class_0009BCC8_Typed(3) {
+    this->unk54 = 0;
 }
 #endif
 
@@ -10805,20 +10808,16 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00046160);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004D60C);
 
-void func_0005188C(MusicMainObj *arg0) {
-    _ZN14Class_0009BCC8C2Ev();
-    arg0->unk28 = 0x80;
-    arg0->unk00 = (s32)&D_00094B68;
-    arg0->unk58 = 0;
-    arg0->unk54 = 0;
-}
+class Class_00094B68 : public Class_0009BCC8_Typed {
+public:
+    s32 unk58;
+    Class_00094B68();
+    virtual ~Class_00094B68();
+};
 
-void func_000518CC(MusicMainObj *arg0) {
-    _ZN14Class_0009BCC8C2Ev();
-    arg0->unk28 = 0x80;
-    arg0->unk00 = (s32)&D_00094B68;
-    arg0->unk58 = 0;
-    arg0->unk54 = 0;
+Class_00094B68::Class_00094B68() : Class_0009BCC8_Typed(0x80) {
+    this->unk58 = 0;
+    this->unk54 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00099190D2Ev);
