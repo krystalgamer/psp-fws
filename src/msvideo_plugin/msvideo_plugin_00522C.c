@@ -6050,12 +6050,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E7B0);
 #if FW_VERSION == 100
 struct Alloc_E828 {};
 struct Arr_E828 {
-    s32 a, b, c, d;
+    Arr_0000F1BC arr;
     Arr_E828(const Alloc_E828 &al = Alloc_E828()) {
         ((void (*)(void *, const void *))func_0000F1FC)(this, &al);
-    }
-    ~Arr_E828() {
-        ((Arr_0000F1BC *) this)->~Arr_0000F1BC();
     }
 };
 
@@ -7568,22 +7565,36 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000108D0);
 struct Range_114B8 { s32 lo; s32 hi; };
 extern Range_114B8 D_00062788[3];
 
-struct Item_10964 {
-    u8 pad[0x344];
+struct Ev10A30 { u32 w0; u16 m4; u16 m6; u8 b8; };
+struct Nav10A30 { s32 left, right, pad8, padC; };
+struct Btn10A30 : public paf::PhWidget {
+    u8 pad[0x340 - sizeof(paf::PhWidget)];
+    u8 m340;
+    u8 pad341[3];
     float f344;
     inline float getX() const { return f344; }
+    virtual void v46(s32, s32); /* +0xB8 */
 };
-
-struct Obj_10964 {
-    u8 pad[0x410];
-    Item_10964 *items[0x12];
-    float f458;
+struct Panel10A30 : public paf::PhHandler {
+    u8 pad[0x1FE - sizeof(paf::PhHandler)];
+    u8 m1FE;
+    u8 pad1FF[0x338 - 0x1FF];
+    Nav10A30 m338[0xD];
+    u8 pad408[8];
+    Btn10A30 *m410[0xE];
+    s32 m448;
+    s32 m44C;
+    s32 m450;
+    s32 m454;
+    float m458;
+    s32 m45C;
     s32 Method_10964(u32 idx);
+    s32 Method_10A30(Ev10A30 *ev);
 };
 
 static inline bool le_10964(s32 a, s32 b) { return a <= b; }
 
-s32 Obj_10964::Method_10964(u32 idx) {
+s32 Panel10A30::Method_10964(u32 idx) {
     if (idx >= 3) {
         return -1;
     }
@@ -7592,14 +7603,14 @@ s32 Obj_10964::Method_10964(u32 idx) {
     s32 res = -1;
     while (le_10964(lo, hi)) {
         s32 mid = lo + ((hi - lo) >> 1);
-        float target = this->f458;
+        float target = this->m458;
         s32 next = mid + 1;
-        if (this->items[mid]->getX() < target) {
+        if (this->m410[mid]->getX() < target) {
             if (mid == D_00062788[idx].hi) {
                 res = mid;
                 break;
             }
-            if (target <= this->items[next]->getX()) {
+            if (target <= this->m410[next]->getX()) {
                 res = mid;
                 break;
             }
@@ -7619,28 +7630,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
 #endif
 
 #if FW_VERSION == 100
-struct Ev10A30 { u32 w0; u16 m4; u16 m6; u8 b8; };
-struct Nav10A30 { s32 left, right, pad8, padC; };
-struct Btn10A30 : public paf::PhWidget {
-    u8 pad[0x340 - sizeof(paf::PhWidget)];
-    u8 m340;
-    virtual void v46(s32, s32); /* +0xB8 */
-};
-struct Panel10A30 : public paf::PhHandler {
-    u8 pad[0x1FE - sizeof(paf::PhHandler)];
-    u8 m1FE;
-    u8 pad1FF[0x338 - 0x1FF];
-    Nav10A30 m338[0xD];
-    u8 pad408[8];
-    Btn10A30 *m410[0xE];
-    s32 m448;
-    s32 m44C;
-    s32 m450;
-    s32 m454;
-    float m458;
-    s32 m45C;
-    s32 Method_10A30(Ev10A30 *ev);
-};
 static inline vec4 mkvec4_10A30(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
@@ -7654,7 +7643,7 @@ s32 Panel10A30::Method_10A30(Ev10A30 *ev) {
             if ((cur == 5 || cur == 6) && this->m410[cur]->m340 != 0) return 1;
             s32 row = this->m45C - 1;
             if (row < 0) row = 2;
-            s32 idx = ((Obj_10964 *)this)->Method_10964(row);
+            s32 idx = this->Method_10964(row);
             if (idx >= 0) {
                 this->m44C = idx;
                 this->m45C = row;
@@ -7667,7 +7656,7 @@ s32 Panel10A30::Method_10A30(Ev10A30 *ev) {
             if ((cur == 5 || cur == 6) && this->m410[cur]->m340 != 0) return 1;
             s32 row = this->m45C + 1;
             if (row >= 3) row = 0;
-            s32 idx = ((Obj_10964 *)this)->Method_10964(row);
+            s32 idx = this->Method_10964(row);
             if (idx >= 0) {
                 this->m44C = idx;
                 this->m45C = row;
