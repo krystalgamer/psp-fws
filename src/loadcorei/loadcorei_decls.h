@@ -389,9 +389,9 @@ s32 func_00000340(void);
 void func_00000674(s32 arg0, s32 arg1);
 void func_00000690(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_000006AC(u32 addr, u32 value, s32 arg2);
+void func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #else
-s32 func_000006AC(u32 addr, u32 value, s32 arg2);
+s32 func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #endif
 s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2);
 s32 func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);
