@@ -1198,20 +1198,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
-   string member (same workaround as opening_plugin's OpArg) */
-class PhotoArg {
-public:
-    s32 type;
-    s32 value;
-    Str_0000389C str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-PhotoArg PhotoViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); 16-bit chars, the VWStr layout; its D1 is out of line */
 extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */

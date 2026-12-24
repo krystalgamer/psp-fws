@@ -1917,7 +1917,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002DF8);
 
 #if FW_VERSION < 150
 void func_00003224(paf::View *view) {
-    func_00002B70(PhotoViewGetArg(view, D_0002EDE4));
+    paf::View::Argument arg = view->GetArg(D_0002EDE4);
+    func_00002B70(arg);
+    Str_0000389C &s = *(Str_0000389C *) arg.str;
+    s.~Str_0000389C();
 }
 #endif
 

@@ -528,18 +528,6 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #endif
 
 #ifdef __cplusplus
-/* paf::View::GetArg's by-value result (1.00 frame: 0x20 bytes, the string at +8) */
-class DmArg {
-public:
-    s32 type;
-    s32 value;
-    Str_000010D4 str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-DmArg DmViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-#ifdef __cplusplus
 extern "C++" {
 namespace paf {
 void SetFormatStringCallback(const wchar_t *(*cb)(wchar_t));
@@ -549,7 +537,6 @@ void SetFormatStringCallback(const wchar_t *(*cb)(wchar_t));
 
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
-typedef struct DmArg DmArg;
 typedef struct DmGuard DmGuard;
 typedef struct Framework Framework;
 typedef struct Image Image;

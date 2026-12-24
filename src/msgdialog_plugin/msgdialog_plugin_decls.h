@@ -69,19 +69,6 @@ public:
 };
 #endif
 #ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
-class MsgArg {
-public:
-    s32 type;
-    s32 value;
-    Str_00000414 str;
-    u8 unkC[0x14];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-MsgArg MsgViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 extern char PRX_ZERO;
 class Str_00000E88 {
