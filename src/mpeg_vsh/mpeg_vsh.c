@@ -7,6 +7,7 @@
 /* cflags[100,102,103]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
 #include "common.h"
+#include "likely.h"
 #include "mpeg_vsh_decls.h"
 
 #if FW_VERSION < 201
@@ -1950,7 +1951,107 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004FD8);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3) {
+    SceMpeg *mp = arg0;
+    MpegStream *stream = arg1;
+    SceMpegAu *au = arg2;
+    u32 *attrOut = arg3;
+    MpegSys *sys = mp->sys;
+    SceMpegAuInfo info;
+    SceMpegAuInfo pairInfo;
+    s32 count;
+    StreamEntry *e;
+    StreamEntry *pair;
+    void *hdr;
+    u8 *nal;
+    s32 ret;
+
+    ret = func_00001FC8(mp);
+    if (unlikely(ret != 0))
+        return ret;
+    if (stream->pair == (StreamEntry *)-1)
+        return 0x806101FE;
+    func_000079D8(sys->sema);
+    e = func_00001310(stream->id, mp->sys, 1);
+    if (e == (StreamEntry *)-1) {
+        func_00007A68(sys->sema);
+        return 0x80618001;
+    }
+    for (;;) {
+        func_000022B4(e, 0, 1, &info, &count);
+        if (count != 1)
+            goto no_au;
+        if (stream->unk2C == 0) {
+            au->iEsSize = 0;
+            if (stream->unk10 == 0x7FFF) {
+                pair = stream->pair;
+                au->ptsMSB = info.unk[3];
+                au->pts = info.unk[4];
+                au->dtsMSB = info.unk[5];
+                au->dts = info.unk[6];
+                func_000022B4(pair, 0, 1, &pairInfo, &count);
+                if (count != 1) {
+                no_au:
+                    func_00007A68(sys->sema);
+                    return 0x80618001;
+                }
+                if (func_000050D8(sys->rb, info.unk[7], pairInfo.unk[7]) == 1) {
+                    func_00007A68(sys->sema);
+                    ret = sceMpegNextAvcRpAu(mp, stream);
+                    if (unlikely(ret != 0)) {
+                        if (ret != 0x80618004)
+                            return ret;
+                        return 0x80618001;
+                    }
+                    func_000079D8(sys->sema);
+                    continue;
+                }
+                func_0000237C(pair, 1, &count);
+                if ((u32)pairInfo.unk[8] <= 0x800) {
+                    memcpy(stream->unkC, (void *)pairInfo.unk[7], pairInfo.unk[8]);
+                    stream->unk10 = 0;
+                    stream->unk1C = 0;
+                } else {
+                    func_00007A68(sys->sema);
+                    return 0x80618007;
+                }
+            } else {
+                au->dtsMSB = -1;
+                au->ptsMSB = -1;
+                au->dts = -1;
+                au->pts = -1;
+            }
+            nal = func_00005694(func_000056FC((s32)stream->unkC), stream->unk10);
+            stream->unk24 = func_00005664((s32)nal);
+            hdr = stream->unkC;
+        } else {
+            hdr = stream->unkC;
+        }
+        break;
+    }
+    nal = func_00005694(func_000056FC((s32)hdr), stream->unk10);
+    if (func_00005B88(nal) == 0 || (sys->unkC == 0 && stream->unk10 == func_0000568C(func_000056FC((s32)hdr)) - 1))
+        stream->unk30 &= 0x7FFFFFFF;
+    else
+        stream->unk30 |= 0x80000000;
+    if (attrOut != NULL) {
+        *attrOut = (u32)stream->unk30 >> 31;
+        *attrOut |= func_00005614(nal) << 1;
+    }
+    ret = func_00004D2C(mp, stream, 0, au);
+    if (ret == 0) {
+        if ((u32)stream->unk10 < (u32)(func_0000568C(func_000056FC((s32)hdr)) - 1))
+            stream->unk10++;
+        else
+            stream->unk10 = 0x7FFF;
+    }
+    func_00007A68(sys->sema);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetAvcAu);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
