@@ -2028,34 +2028,9 @@ void func_0001A7F0(u8 *obj, s32 v) {
     func_00012CEC((PArr_00018B30 *) (obj + 0x40), &v);
 }
 
-struct PhJobVecIt {
-    s32 *p;
-    PhJobVecIt(s32 *q) : p(q) {}
-    PhJobVecIt(const PhJobVecIt &o) : p(o.p) {}
-    bool operator!=(const PhJobVecIt &o) const { return p != o.p; }
-    PhJobVecIt &operator++() { ++p; return *this; }
-    PhJobVecIt &operator+=(s32 n) { p += n; return *this; }
-    PhJobVecIt operator+(s32 n) const {
-        PhJobVecIt tmp = *this;
-        return tmp += n;
-    }
-    s32 &operator*() const { return *p; }
-};
-
-struct PhJobVec {
-    void *data;
-    s32 count;
-    PhJobVecIt begin() { return PhJobVecIt((s32 *) data); }
-    PhJobVecIt end() { return PhJobVecIt((s32 *) data + count); }
-    PhJobVecIt erase(PhJobVecIt first, PhJobVecIt last);
-    PhJobVecIt erase(PhJobVecIt pos) {
-        return erase(pos, pos + 1);
-    }
-};
-
 struct PhJobVecOwner {
     u8 pad[0x40];
-    PhJobVec vec;
+    Arr_0001362C vec;
 };
 
 void func_0001A814(PhJobVecOwner *obj, s32 val) {

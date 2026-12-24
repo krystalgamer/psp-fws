@@ -96,11 +96,29 @@ void func_0000FF48(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011714);
 
 s32 func_00027044(s32 arg0) {
-    func_00011848();
+    func_00011848(arg0);
     return Job_Cancel2(0, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011848);
+extern Arr_0001362C D_00025558; /* ids of the running jobs */
+
+/* forget a finished job */
+void func_00011848(s32 job) {
+    PhJobVecIt it = D_00025558.begin();
+
+    for (;;) {
+        PhJobVecIt end = D_00025558.end();
+        if (!(it != end)) {
+            break;
+        }
+        if (*it != job) {
+            ++it;
+            continue;
+        }
+        D_00025558.erase(it);
+        break;
+    }
+}
 
 // symbol: func_000118C0
 
@@ -141,7 +159,6 @@ struct JobArg11910 {
 };
 extern "C" {
 extern PhTree D_0002554C;
-extern Arr_0001362C D_00025558;
 }
 
 extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, void *cbArg, bool a7) {
@@ -438,7 +455,7 @@ s32 func_00012230(void *arg0, s32 arg1) {
 // symbol: func_00010C18
 
 void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg) {
-    ((void (*)(s32))func_00011848)(job);
+    func_00011848(job);
     if (r == 0 && q->cb != 0) {
         q->cb(arg, q->unk8, q->unkC);
     }

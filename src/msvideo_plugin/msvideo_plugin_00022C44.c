@@ -76,10 +76,28 @@ void func_000230F4(s32 arg0) {
 }
 
 #if FW_VERSION == 100
+/* a decoded audio frame (names from use only) */
 struct Node60_230FC {
-    u8 b0;
-    u8 pad1[0x17];
-    Node60_230FC *next;
+    bool b0;
+    bool b1;
+    u8 pad2[2];
+    u32 time;               /* 0x4, 90 kHz units */
+    long unk8;
+    u32 rate;               /* 0xC, 48000 */
+    void *buf;              /* 0x10 */
+    u8 pad14[4];
+    Node60_230FC *next;     /* 0x18 */
+    u8 pad1C[4];
+    long unk20;
+};
+/* an ATRAC access unit queued for decoding */
+struct AtracAu_23560 {
+    bool hasTime;
+    u8 pad1[3];
+    u32 time;               /* 0x4 */
+    long unk8;
+    u8 padC[4];
+    void *au;               /* 0x10 */
 };
 struct Sink40_230FC {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -87,28 +105,37 @@ struct Sink40_230FC {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void v20(); virtual s32 v21(); virtual void v22();
     virtual void Put(Node60_230FC *);
 };
 struct Q_230FC {
-    s32 *data;
+    Node60_230FC **data;
     u8 pad4[4];
     volatile u32 count;
     volatile u32 cap;
     s32 m10;
     u8 pad14[4];
     CMutex mtx;
-    u8 pad20[8];
-    void Remove(s32 val) {
+    Node60_230FC *Alloc() {
+        Node60_230FC *f;
+
+        mtx.Lock();
+        if (count < cap) {
+            f = data[count++];
+        } else {
+            f = NULL;
+        }
+        mtx.Unlock();
+        return f;
+    }
+    void Remove(Node60_230FC *val) {
         mtx.Lock();
         for (u32 i = 0; i < count; i++) {
             if (data[i] == val) {
-                s32 v = data[i];
-                u32 n = count;
+                Node60_230FC *last = data[count - 1];
                 count--;
-                u32 c = count;
-                data[i] = data[n - 1];
-                data[c] = v;
+                data[i] = last;
+                data[count] = val;
                 break;
             }
         }
@@ -126,16 +153,20 @@ public:
     Sink40_230FC *sink;
     CMutex mtx;
     u8 pad4C[4];
-    s32 unk50;
-    s32 unk54;
-    u8 pad58[4];
-    u8 unk5C;
-    u8 pad5D[3];
+    u32 unk50;
+    u32 unk54;
+    u32 unk58;              /* time of the next frame */
+    bool unk5C;
+    bool unk5D;
+    u8 pad5E[2];
     Node60_230FC *head;
     Node60_230FC **tail;
     u8 pad68[0xA0];
     Q_230FC q;
+    u8 queue[0x14];         /* 0x128, output queue */
+    void *mpeg;             /* 0x13C */
     void Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item);
+    s32 Method_23560(AtracAu_23560 *pkt);
 };
 
 void Obj230FC::Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item) {
@@ -171,7 +202,7 @@ void Obj230FC::Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item) {
         break;
     case 5:
         this->mtx.Lock();
-        this->q.Remove(a2);
+        this->q.Remove((Node60_230FC *)a2);
         if (this->head != 0) {
             Node60_230FC *n = this->head;
             this->head = n->next;
@@ -311,5 +342,75 @@ s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000247F4(u8 *queue, s32 item);
+extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
+
+/* decode one access unit into a frame and queue it */
+s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
+    void *au = pkt->au;
+
+    if (pkt == NULL) {
+        *(s32 *)pkt = 0;
+    } else if (au == NULL) {
+        *(s32 *)au = 0;
+    }
+    Node60_230FC *f = this->q.Alloc();
+    s32 init;
+    if (pkt->hasTime) {
+        this->unk5C = false;
+        init = 1;
+        f->time = pkt->time;
+        this->unk58 = pkt->time;
+        if (this->unk50 < 0xF00) {
+            this->unk50 = 0xF00;
+        }
+    } else {
+        this->unk58 += 0xF00;
+        f->time = this->unk58;
+        init = 0;
+    }
+    f->b1 = false;
+    f->rate = 48000;
+    f->b0 = pkt->hasTime;
+    f->unk8 = pkt->unk8;
+    f->unk20 = 0xF00;
+    if (sceMpegAtracDecode(this->mpeg, au, f->buf, init) != 0) {
+        this->q.Remove(f);
+        return 0;
+    }
+    if (this->unk50 < 0xBBB) {
+        if (this->unk5D) {
+            this->unk5D = false;
+            f->b0 = true;
+        }
+        if (this->unk54 != 0) {
+            if (this->unk54 <= 0xF00) {
+                f->b1 = true;
+                this->sink->v21();
+                while (this->head != NULL) {
+                    this->sink->Put(this->head);
+                    this->head = this->head->next;
+                }
+                this->tail = &this->head;
+                this->unk54 = 0;
+            } else {
+                this->unk54 -= 0xF00;
+            }
+            func_000247F4(this->queue, (s32)f);
+        }
+    } else {
+        this->unk5D = true;
+        this->q.Remove(f);
+        if (this->unk50 < 0xF00) {
+            this->unk50 = 0;
+        } else {
+            this->unk50 -= 0xF00;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00023560);
+#endif
 #endif
