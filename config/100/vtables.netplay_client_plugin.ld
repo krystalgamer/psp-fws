@@ -15,3 +15,4 @@ func_00006B24 = _ZN16Class_0000E6C0_28PushPageEPKc;
 func_00006C30 = _ZN16Class_0000E6C0_27PopPageEv;
 func_00004FCC = _ZN16Class_0000E6C0_211ReplacePageEPKc;
 func_00005110 = _ZN16Class_0000E6C0_24DumpEv;
+NcpSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;

@@ -399,7 +399,7 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
     return 0;
 }
 
-struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
+struct SuWidgetV : paf::PhWidget { void KillTimerV(int id); };
 extern const float D_0001F9A8;
 
 s32 func_00005970(void *arg0, void *arg1) {

@@ -789,7 +789,7 @@ extern "C" void func_000003D4(s32 arg);
 #endif
 #if defined(__cplusplus) && FW_VERSION == 100
 /* SetButtonNavigationString_Back seen as returning the 0x14-byte string local (frame layout) */
-UpdWStrLocal UpdSetBackStringL(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+extern "C" UpdWStrLocal UpdSetBackStringL(const wchar_t *s);
 #endif
 extern "C" void func_00000A78(paf::PhWidget *w);
 M2C_UNK func_00000000(...);

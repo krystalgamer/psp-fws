@@ -33,3 +33,4 @@ func_00006C9C = _ZN15SdPreviewLoader11LoadEntriesEP9SuTable10;
 func_00009A44 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
 func_00016138 = _ZN15SdPreviewLoader12LoadEntries2EP9SuTable10;
 _ZN9SuPageCtx12QueuePreviewEP15SdPreviewLoader = func_00004318;
+_ZN9SuWidgetV10KillTimerVEi = _ZN3paf9PhHandler11KillTimerCBEi;
