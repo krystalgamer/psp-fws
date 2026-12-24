@@ -896,7 +896,8 @@ struct Unk_func_0000661C_1 {
 };
 
 struct Unk_func_0000760C_0 {
-    u8 pad0[0x88];
+    u8 pad0[0x84];
+    s32 unk84;
     s32 unk88;
 };
 
@@ -1178,7 +1179,9 @@ struct Unk_func_00012478_0 {
 };
 
 struct Unk_func_00012894_0 {
-    u8 pad0[0xBA8];
+    u8 pad0[0xBA0];
+    s32 unkBA0;
+    u8 padBA4[4];
     s32 unkBA8;
 };
 
@@ -1209,12 +1212,16 @@ struct Unk_func_00015414_0 {
     s32 unk4;
     u8 pad8[0x4];
     void ****unkC;
-    u8 pad10[0xB44];
+    u8 pad10[0xB3C];
+    NfPeerHost *peerHost;
+    u8 padB50[4];
     s32 unkB54;
 };
 
 struct Unk_func_00015888_0 {
-    u8 pad0[0x278];
+    u8 pad0[0x270];
+    s32 unk270;
+    u8 pad274[4];
     s32 unk278;
 };
 
@@ -2852,7 +2859,9 @@ struct Unk_sceHVWWW_Library_6E00402C_0 {
 };
 
 struct Unk_sceHVWWW_Library_72DFD4F6_0 {
-    u8 pad0[0xF77C];
+    u8 pad0[0xF74C];
+    void *unkF74C;
+    u8 padF750[0x2C];
     void * unkF77C;
 };
 
@@ -3674,14 +3683,14 @@ s32 func_0001C27C(struct Unk_func_0001C27C_0 *arg0, s32 arg1, s32 arg2, s32 arg3
 void func_0001C318(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5);
 void func_0001CC4C(struct Unk_func_0001CC4C_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0001D074(void);
-void func_0001D410(void *arg0, s32 arg1, s32 arg2);
+void func_0001D410(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
 s32 func_0001FCC4(NfBrowserCtx *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_00020B48(s32, void *);
 void func_00020E80(NfWwwObj *arg0);
 M2C_UNK func_00020EFC(s32, s32, s32, M2C_UNK);
 void func_00021054(s32 arg0, s32 *arg1, M2C_UNK arg2);
-s32 func_00021740(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_00021818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 func_00021740(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_00021818(NfBrowserCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_00022120(s32, s32);
 s32 func_000227DC(s32, s32, s32);
 s32 func_0002291C(s32, s32);
