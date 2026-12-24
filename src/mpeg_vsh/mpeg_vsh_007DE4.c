@@ -144,7 +144,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00008958);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00007FC0(void) {
-    if (((MvRingBuf *)D_00009B80)->count == 0) {
+    if (D_00009B80->count == 0) {
 
     } else {
         sceAudiocodecReleaseEDRAM(D_00009B80);
@@ -164,7 +164,7 @@ s32 func_00008058(s32 *arg0) {
     if (arg0 != NULL) {
         *arg0 = D_00009C2C;
     }
-    return ((MvRingBuf *)D_00009B80)->count;
+    return D_00009B80->count;
 }
 #endif
 
@@ -213,7 +213,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00007924);
 #if FW_VERSION < 250
 s32 func_000063E8(void)
 {
-    D_00007E40 = D_00007E80;
+    D_00007E40 = (MvRingBuf *)D_00007E80;
     memset(D_00007E80, 0, 0x6C);
     return 0;
 }
@@ -246,7 +246,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006428);
 #endif
 
 s32 func_00006508(void) {
-    return ((MvRingBuf *)D_00007E40)->count;
+    return D_00007E40->count;
 }
 #endif
 
