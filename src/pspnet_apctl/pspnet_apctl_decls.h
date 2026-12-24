@@ -171,9 +171,7 @@ union SceNetApctlInfo {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memcpy __asm__("memcpy")
-#else
-#define LIBSYM_memcpy
+#define func_000074D0 memcpy
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -181,9 +179,7 @@ union SceNetApctlInfo {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memset __asm__("memset")
-#else
-#define LIBSYM_memset
+#define func_00007504 memset
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -990,8 +986,8 @@ s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload ar
 void *func_000073E4(const void *s, int c, int n);
 void *func_0000741C(void *dst, const void *src, s32 n);
 int func_00007490(const void *s1, const void *s2, int n);
-u8 *func_000074D0(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
-void *func_00007504(void *dst, s32 c, s32 n) LIBSYM_memset;
+void *func_000074D0(void *arg0, const void *arg1, u32 arg2);
+void *func_00007504(void *dst, s32 c, u32 n);
 void func_00007594(void *dst, s32 n);
 s32 func_000075BC(const char *a, const char *b);
 char *func_0000763C(const char *s, s32 c);
