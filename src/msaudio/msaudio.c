@@ -324,11 +324,11 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00001820);
 #endif
 
 #if FW_VERSION < 340
-s32 func_000002D8(void *arg0) {
+s32 func_000002D8(MsaudioCtx *arg0) {
     void *temp_v0;
 
-    temp_v0 = arg0 + 0xFFC;
-    return ((u8 *)temp_v0)[3] + (((u8 *)temp_v0)[2] << 8) + (((u8 *)temp_v0)[1] << 0x10) + (((MsaudioCtx *)arg0)->bFFC << 0x18);
+    temp_v0 = (u8 *)arg0 + 0xFFC;
+    return ((u8 *)temp_v0)[3] + (((u8 *)temp_v0)[2] << 8) + (((u8 *)temp_v0)[1] << 0x10) + (arg0->bFFC << 0x18);
 }
 #else
 s32 func_00001908(struct Unk_func_00001908_0 *arg0) {
@@ -834,11 +834,11 @@ INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDeauth);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
-s32 func_00002700(void *arg0) {
+s32 func_00002700(MsaudioCtx *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80508016;
-    if (!(((MsaudioCtx *)arg0)->flags2D & 0x40) && ((var_v1 = 0, (((MsaudioCtx *)arg0)->unk44 != 0)) || (((MsaudioCtx *)arg0)->unk48 != 0))) {
+    if (!(arg0->flags2D & 0x40) && ((var_v1 = 0, (arg0->unk44 != 0)) || (arg0->unk48 != 0))) {
         var_v1 = 0x80508016;
     }
     return var_v1;

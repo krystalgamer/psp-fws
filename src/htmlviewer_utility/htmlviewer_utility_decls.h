@@ -35,7 +35,7 @@ struct Unk_func_00003FC0_0 {
 extern M2C_UNK D_000031F8;
 extern s32 D_000031FC;
 extern s32 D_00003238;
-extern s32 D_000033AC;
+extern HvuState D_000033AC;
 extern s32 D_00003484;
 extern s32 D_00003488;
 extern s32 D_000034C0;
@@ -46,7 +46,7 @@ extern u8 D_00003E14;
 extern s32 D_0000420C;
 extern s8 D_00004BEC;
 extern s32 D_00004BF0;
-extern s32 D_00004D70;
+extern HvuState D_00004D70;
 extern M2C_UNK D_00005028;
 extern s8 D_00005118;
 extern s32 D_0000511C;
@@ -59,7 +59,7 @@ extern s32 D_00006304;
 extern s32 D_00006C50;
 extern s8 D_00006C54;
 extern s32 D_00006C78;
-extern void *D_00006CC0;
+extern HvuState *D_00006CC0;
 extern s32 D_00006F24;
 extern struct D_00006F28_s D_00006F28;
 #if FW_VERSION == 352

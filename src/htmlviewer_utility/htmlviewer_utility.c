@@ -92,7 +92,7 @@ s32 func_000002F0(void) {
 
     func_00004520((s32) &D_000033AC, 0, 0x34);
     func_00000180((s32) &D_000033AC, (s32) D_000060E4, 0x34);
-    ((HvuState *)&D_000033AC)->unk30 = 0;
+    D_000033AC.unk30 = 0;
     temp_v0 = sceUtilityAuthDialogInitStart(&D_000033AC);
     if (temp_v0 != 0) {
         func_00001538(2);
@@ -112,7 +112,7 @@ s32 func_000002F0(void) {
 
     func_00004520((s32) &D_00004D70, 0, 0x34);
     func_00000180((s32) &D_00004D70, (s32) D_000060E4, 0x34);
-    ((HvuState *)&D_00004D70)->unk30 = 0;
+    D_00004D70.unk30 = 0;
     temp_v0 = sceUtilityAuthDialogInitStart(&D_00004D70);
     if (temp_v0 != 0) {
         D_000060E4->unk1C = temp_v0;
@@ -2024,7 +2024,7 @@ s32 sceHtmlViewerHelper_787D9486(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 == 0) {
-        var_v0 = ((HvuState *)D_00006CC0)->unk4;
+        var_v0 = D_00006CC0->unk4;
     }
     return var_v0;
 }
@@ -2110,7 +2110,7 @@ s32 sceHtmlViewerHelper_55732F91(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 == 0) {
-        var_v0 = ((HvuState *)D_00006CC0)->unk4;
+        var_v0 = D_00006CC0->unk4;
     }
     return var_v0;
 }
