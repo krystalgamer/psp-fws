@@ -4323,8 +4323,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_00091F8C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00031578);
 
 void func_00032360(void) {
-    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_content_select"), 0, 0);
-    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_background"), 0, 0);
+    D_000A422C->PageOpen((char const*) ("music_page_content_select"), 0, 0);
+    D_000A422C->PageOpen((char const*) ("music_page_background"), 0, 0);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000323B0);
@@ -4347,7 +4347,7 @@ void func_0003309C_v260(void) {
     if (D_0009A114 != 0) {
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        ((vsh::MessageDialog *) (D_0009A114))->vsh::MessageDialog::HideDelete();
+        D_0009A114->HideDelete();
         D_0009A114 = 0;
     }
 }
@@ -4376,7 +4376,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033454);
 s32 func_0003349C(s32 arg0) {
     s32 temp_v0;
 
-    ((paf::View *) (D_000A422C))->paf::View::PageActivate((void*) (((MusicMainObj *)arg0)->unk04));
+    D_000A422C->PageActivate((void*) (((MusicMainObj *)arg0)->unk04));
     temp_v0 = ((s32 (*)(s32))(*(MusicMainVt **)arg0)->fn08)(arg0);
     D_00098B90 = temp_v0;
     return temp_v0;
@@ -8645,16 +8645,16 @@ void func_0006B3C0(MusicMainObj *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B3C8);
 
-void func_0006B3E8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
+void func_0006B3E8(struct MusicSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_0006B404(s32 arg0, s32 arg1, float farg0) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
+void func_0006B404(struct MusicSrHost *arg0, s32 arg1, float farg0) {
+    arg0->render.SetStyle((int) (arg1), (float) (farg0));
 }
 
-void func_0006B420(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+void func_0006B420(struct MusicSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B43C);
@@ -8693,20 +8693,20 @@ void func_0006B638(void **arg0) {
     (*(MusicMainVt **)arg0)->fn28();
 }
 
-void func_0006B65C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
+void func_0006B65C(struct MusicSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_0006B678(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
+void func_0006B678(struct MusicSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_0006B694(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
+void func_0006B694(struct MusicSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_0006B6B0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
+void func_0006B6B0(struct MusicSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B6CC);
