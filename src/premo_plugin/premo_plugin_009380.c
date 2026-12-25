@@ -27,13 +27,13 @@ s32 func_000093F8(void) {
 }
 
 u8 func_00009434(void) {
-    s32 temp_v0;
+    PremoObj *temp_v0;
     u8 var_v1;
 
-    temp_v0 = func_00009688();
+    temp_v0 = (PremoObj *)func_00009688();
     var_v1 = 0;
-    if (temp_v0 != 0) {
-        var_v1 = ((PremoObj *)temp_v0)->unk0C;
+    if (temp_v0 != NULL) {
+        var_v1 = temp_v0->unk0C;
     }
     return var_v1;
 }

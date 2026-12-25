@@ -851,7 +851,7 @@ void func_00001A24(struct Unk_func_00001A24_0 *arg0) {
     arg0->unk8 = sceKernelCreateSema(&D_0002970C, 0x100U, 1, 1, NULL);
     arg0->unkC = 0;
     arg0->unk10 = 0;
-    ((PremoObj *)arg0)->unk14 = 0;
+    arg0->unk14 = 0;
     arg0->unk0 = vsh_8A06C72F(0, &func_00001DC4, &func_00001E50, 0);
     func_00001CA8(arg0);
 }
@@ -1738,14 +1738,14 @@ void func_00006604(void) {
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000660C);
 
 void func_000067E0(s32 arg0) {
-    s32 temp_v0;
+    PremoObj *temp_v0;
 
     if (D_0002CAE6 != 0) {
         scePaf_6A82A8C6(arg0, 7);
     } else {
-        temp_v0 = func_00004A4C();
-        if (temp_v0 != 0) {
-            if (((PremoObj *)temp_v0)->unkF8 & 0x8000) {
+        temp_v0 = (PremoObj *)func_00004A4C();
+        if (temp_v0 != NULL) {
+            if (temp_v0->unkF8 & 0x8000) {
                 if (D_0002CAE5 != 0) {
 
                 } else {
@@ -2791,14 +2791,14 @@ void func_00006604(void) {
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000660C);
 
 void func_000067E0(s32 arg0) {
-    s32 temp_v0;
+    PremoObj *temp_v0;
 
     if (D_0002CAE6 != 0) {
         scePaf_6A82A8C6(arg0, 7);
     } else {
-        temp_v0 = func_00004A4C();
-        if (temp_v0 != 0) {
-            if (((PremoObj *)temp_v0)->unkF8 & 0x8000) {
+        temp_v0 = (PremoObj *)func_00004A4C();
+        if (temp_v0 != NULL) {
+            if (temp_v0->unkF8 & 0x8000) {
                 if (D_0002CAE5 != 0) {
 
                 } else {
