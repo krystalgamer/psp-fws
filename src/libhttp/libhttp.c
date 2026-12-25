@@ -1363,7 +1363,111 @@ int sceHttpDisableCache(int id) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int sceHttpSendRequest(int request_id, void *data, SceSize datasize) {
+    SceHttpReq *req = NULL;
+    SceUriElement100 elem = {0};
+    SceSize size;
+    void *buf = NULL;
+    s32 locked = 0;
+    s32 ret;
+
+    if (D_0000DCCC.inited != 1) {
+        ret = 0x80431001;
+        goto err;
+    }
+    ret = GetHttpReq(request_id, &req);
+    if (ret < 0) {
+        goto err;
+    }
+    if (req->unk14 == 1) {
+        req->send_data = data;
+        req->send_size = datasize;
+    }
+    func_00003FB0(req);
+    if (req->cache_md5 != NULL && req->cache_md5->value != NULL) {
+        ret = func_00003C90(req->cache_md5);
+        if (ret >= 0) {
+            s32 r;
+            locked = 1;
+            ret = sceUriParse(NULL, (const unsigned char *)req->cache_md5->value, NULL, &size, 0);
+            if (ret < 0) {
+                goto err;
+            }
+            buf = _sceHttpMallocInternal(size);
+            if (buf == NULL) {
+                ret = 0x80431022;
+                goto err;
+            }
+            sceUriParse(&elem, (const unsigned char *)req->cache_md5->value, buf, NULL, size);
+            if (elem.path != NULL) {
+                if (req->path != NULL) {
+                    _sceHttpFreeInternal(req->path);
+                }
+                req->path = _sceHttpMallocInternal(strlen(elem.path) + 1);
+                if (req->path == NULL) {
+                    ret = 0x80431022;
+                    goto err;
+                }
+                strcpy(req->path, elem.path);
+            }
+            if (elem.query != NULL) {
+                if (req->query != NULL) {
+                    _sceHttpFreeInternal(req->query);
+                    req->query = NULL;
+                }
+                req->query = _sceHttpMallocInternal(strlen(elem.query) + 1);
+                if (req->query == NULL) {
+                    ret = 0x80431022;
+                    goto err;
+                }
+                strcpy(req->query, elem.query);
+            }
+            if (elem.fragment != NULL) {
+                if (req->fragment != NULL) {
+                    _sceHttpFreeInternal(req->fragment);
+                }
+                req->fragment = _sceHttpMallocInternal(strlen(elem.fragment) + 1);
+                if (req->fragment == NULL) {
+                    ret = 0x80431022;
+                    goto err;
+                }
+                strcpy(req->fragment, elem.fragment);
+            }
+            _sceHttpFreeInternal(buf);
+            buf = NULL;
+            r = CreateConnectionWithUrl(0, (const unsigned char *)req->cache_md5->value, req->tmpl.keep_alive, 100, req);
+            func_00003CEC(req->cache_md5);
+            if (r < 0) {
+                func_00003C04(req->cache_md5);
+            }
+        }
+    }
+    ret = func_00006F94(req);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = func_000031DC(req);
+    if (ret < 0) {
+        goto err;
+    }
+    if (req != NULL) {
+        req->reference_counter--;
+    }
+    return 0;
+err:
+    if (locked == 1) {
+        func_00003CEC(req->cache_md5);
+    }
+    if (buf != NULL) {
+        _sceHttpFreeInternal(buf);
+    }
+    if (req != NULL) {
+        req->reference_counter--;
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSendRequest);
 #endif
 
@@ -2397,46 +2501,46 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00003AA8);
 #endif
 
 #if FW_VERSION < 150
-void func_00003C04(SceHttpConnObj *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+void func_00003C04(SceHttpMd5Entry *entry) {
+    s32 intr;
+    s32 ret;
 
-    var_s1 = 0;
-    if (arg0 != NULL) {
-        temp_a0 = sceKernelSuspendDispatchThread();
-        if ((arg0->state == 0) && (arg0->sockOrFlag != 1)) {
-            arg0->sockOrFlag = 1;
-            var_s1 = 1;
+    ret = 0;
+    if (entry != NULL) {
+        intr = sceKernelSuspendDispatchThread();
+        if ((entry->unk04 == 0) && (entry->status != 1)) {
+            entry->status = 1;
+            ret = 1;
         }
-        sceKernelResumeDispatchThread(temp_a0);
-        if (var_s1 == 1) {
-            _sceHttpFreeInternal(arg0->data);
-            arg0->data = NULL;
-            if (arg0->sockOrFlag == var_s1) {
-                arg0->sockOrFlag = 0;
+        sceKernelResumeDispatchThread(intr);
+        if (ret == 1) {
+            _sceHttpFreeInternal(entry->value);
+            entry->value = NULL;
+            if (entry->status == ret) {
+                entry->status = 0;
             }
         }
     }
 }
 
-s32 func_00003C90(SceHttpConnObj *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+s32 func_00003C90(SceHttpMd5Entry *entry) {
+    s32 intr;
+    s32 ret;
 
-    var_s1 = 0;
-    temp_a0 = sceKernelSuspendDispatchThread();
-    if (arg0->sockOrFlag == 1) {
-        var_s1 = -1;
+    ret = 0;
+    intr = sceKernelSuspendDispatchThread();
+    if (entry->status == 1) {
+        ret = -1;
     } else {
-        arg0->state = (s32) (arg0->state + 1);
+        entry->unk04++;
     }
-    sceKernelResumeDispatchThread(temp_a0);
-    return var_s1;
+    sceKernelResumeDispatchThread(intr);
+    return ret;
 }
 
-void func_00003CEC(SceHttpConnObj *arg0) {
-    if (arg0 != NULL) {
-        arg0->state = (s32) (arg0->state - 1);
+void func_00003CEC(SceHttpMd5Entry *entry) {
+    if (entry != NULL) {
+        entry->unk04--;
     }
 }
 

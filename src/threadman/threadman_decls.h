@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "prof_regs.h"
 
 typedef struct SceSysmemUidLookupFunc {
     s32 id;
@@ -520,6 +521,11 @@ typedef struct SceThreadSyscallFrame {
     s32 unk18; /* 0x18 */
 } SceThreadSyscallFrame;
 
+typedef struct {
+    u32 size;
+    u32 align;
+} SceHeapAllocOpt;
+
 typedef struct SceExtStack {
     struct SceExtStack *next; /* 0x00 */
     void *stack; /* 0x04 */
@@ -584,8 +590,7 @@ typedef struct SceThread {
     s32 unk58;
     SceSysmemUidCB *unk5C;
     s32 initPriority;
-    u32 runClocksLow;
-    u32 runClocksHi;
+    SceKernelSysClock runClocks;
     void *entry;
 #if FW_VERSION >= 350
     u8 unk_pad_350[0x18];
@@ -628,8 +633,7 @@ typedef struct SceThread {
     s32 unk58; /* 0x58 */
     SceSysmemUidCB *unk5C; /* 0x5C: callback being run */
     s32 initPriority; /* 0x60 */
-    u32 runClocksLow; /* 0x64 */
-    u32 runClocksHi; /* 0x68 */
+    SceKernelSysClock runClocks; /* 0x64 */
     void *entry; /* 0x6C */
 #if FW_VERSION >= 270
     u8 unk_pad_270[8];
@@ -644,7 +648,7 @@ typedef struct SceThread {
     u32 unk8C; /* 0x8C / 0x94: initial $k0 */
     void *ktls[16]; /* 0x90 / 0x98: kernel TLS blocks */
     u32 attr; /* 0xD0 / 0xD8 */
-    u8 unkD4[0xD8 - 0xD4];
+    u32 initAttr; /* 0xD4 / 0xDC: attr given at creation, restored at each start */
     s32 argSize; /* 0xD8 / 0xE0 */
     void *argp; /* 0xDC / 0xE4 */
     u8 unkE0[0xE4 - 0xE0];
@@ -661,7 +665,7 @@ typedef struct SceThread {
     void *vfpuContext;
     SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
     u32 kStackTop; /* 0x104 (<270): kernel $sp for syscalls and interrupts (COP0 control $15), 0 for a kernel thread */
-    void *profiler;
+    SceProfRegs *profiler; /* counters of this thread (profilerMode 1) */
 } SceThread;
 
 typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
@@ -731,10 +735,8 @@ typedef struct SceThreadmanInfo {
     s32 vfpuKernelMode; /* 0x420 */
     u32 (*getSystemTimeLow)(void); /* 0x424 */
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
-    u32 unk430; /* 0x430: system time low word at last update */
-    u32 unk434; /* 0x434: system time high word */
-    volatile u32 unk438; /* 0x438: next timer event (low word) */
-    u32 unk43C; /* 0x43C: next timer event (high word) */
+    volatile SceKernelSysClock lastTimerEvent; /* 0x430: last expired timer event; time base for sceKernelGetSystemTime */
+    volatile SceKernelSysClock nextTimerEvent; /* 0x438 */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
     SceThread *idleThread; /* 0x584 */
@@ -749,7 +751,7 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue delayedThreads; /* 0x5DC */
     SceThreadQueue dormantThreads; /* 0x5E4 */
     SceThreadQueue suspendedThreads; /* 0x5EC */
-    u8 unk5F4[0x5FC - 0x5F4];
+    SceThreadQueue unk5F4; /* 0x5F4: threads to delete */
     SceSysmemUidCB *uidWaitQType; /* 0x5FC */
     SceSysmemUidCB *uidThreadType; /* 0x600 */
     SceSysmemUidCB *uidSemaType; /* 0x604 */
@@ -767,7 +769,7 @@ typedef struct SceThreadmanInfo {
     s32 heapId; /* 0x634 */
     s32 systemStatusFlag; /* 0x638 */
     s32 threadSwitchCount; /* 0x63C */
-    u8 unk640[0x644 - 0x640];
+    s32 unk640; /* 0x640: dispatches that kept the current thread */
     s32 vfpuSwitchCount; /* 0x644 */
     u32 unk648; /* 0x648: 100us in sysclock ticks */
     u32 timerMargin; /* 0x64C: minimum timer distance */
@@ -798,10 +800,8 @@ typedef struct SceThreadmanInfo {
 #if FW_VERSION < 282
     u8 unk41C[0x428 - 0x41C];
     SceKernelSysClock lastSwitchTime; /* 0x428 */
-    u32 unk430; /* 0x430 */
-    u32 unk434; /* 0x434 */
-    u32 unk438; /* 0x438 */
-    u8 unk43C[0x440 - 0x43C];
+    volatile SceKernelSysClock lastTimerEvent; /* 0x430 */
+    volatile SceKernelSysClock nextTimerEvent; /* 0x438 */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
 #if FW_VERSION < 201
@@ -1094,7 +1094,7 @@ s32 func_0000AA0C(void);
 s32 func_0000AA80(void);
 s32 func_0000AB0C(void);
 s32 func_0000ABD8(struct Unk_func_0000ABD8_0 *arg0);
-void func_0000AF9C(void);
+s32 func_0000AF9C(s32 intno, struct SceThreadmanInfo *info);
 s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, void *arg, void *opt);
 s32 sceKernelSetIntrLevel(s32 intno, s32 level);
 s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);
@@ -1143,6 +1143,7 @@ s32 func_0000F218(struct Unk_func_0000F218_0 *arg0, struct Unk_func_0000F218_1 *
 s32 func_0000F264(void);
 s32 func_0000F378(SceSysmemUidCB *cb);
 void func_0000F50C(SceThread *th, s32 arg1, s32 arg2);
+SceThreadContext *func_0000F570(SceThreadContext *ctx);
 s32 func_0000FD6C(void);
 void func_000106E4(s32 deleteThread, s32 exitStatus) __attribute__((noreturn));
 void func_00011B68(SceThread *th, s32 arg1);

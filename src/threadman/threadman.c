@@ -6979,7 +6979,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00015510;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);
@@ -7095,9 +7095,9 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSysClock2USecWide);
 u64 func_0000B634(void)
 {
     volatile SceThreadmanInfo *info = &g_threadmanInfo;
-    u32 hi = info->unk434;
+    u32 hi = info->lastTimerEvent.hi;
     u32 lo = *(volatile u32 *)0xBC600000;
-    if (lo < info->unk430)
+    if (lo < info->lastTimerEvent.low)
         hi++;
     return ((u64)hi << 32) + lo;
 }
@@ -8243,7 +8243,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00015E00;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);
@@ -8259,7 +8259,7 @@ s32 func_0000AA80(void) {
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600000 = D_00016D00;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
     __asm__ __volatile__("sync");
     sceKernelEnableIntr(g_threadmanInfo.unk6E8);
@@ -10504,7 +10504,7 @@ s32 sceKernelCheckThreadStack(void)
 }
 
 void func_000126C4(SceThread *thread, SceKernelSysClock *out) {
-    u64 clocks = ((u64)thread->runClocksHi << 32) + thread->runClocksLow;
+    u64 clocks = sysClockToU64(&thread->runClocks);
 
     if (g_threadmanInfo.currentThread == thread) {
         clocks += func_0000B634() - sysClockToU64(&g_threadmanInfo.lastSwitchTime);
@@ -10695,8 +10695,8 @@ void func_000153A8(SceKernelSystemStatus *status, s32 intr) {
     } else {
         status->status = 0;
     }
-    status->idleClocksLow = g_threadmanInfo.idleThread->runClocksLow;
-    status->idleClocksHi = g_threadmanInfo.idleThread->runClocksHi;
+    status->idleClocksLow = g_threadmanInfo.idleThread->runClocks.low;
+    status->idleClocksHi = g_threadmanInfo.idleThread->runClocks.hi;
     status->threadSwitchCount = g_threadmanInfo.threadSwitchCount;
     status->vfpuSwitchCount = g_threadmanInfo.vfpuSwitchCount;
     status->comesOutOfIdleCount = g_threadmanInfo.idleThread->intrPreemptCount;

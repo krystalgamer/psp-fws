@@ -16,6 +16,26 @@ static inline void *getGp(void) {
     return gp;
 }
 
+static inline u32 getSp(void) {
+    u32 sp;
+
+    __asm__ __volatile__("move %0, $29" : "=r"(sp));
+    return sp;
+}
+
+/* COP0 register $22: the CPU number */
+static inline u32 getCpuId(void) {
+    u32 id;
+
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(id));
+    return id;
+}
+
+/* leaves "called from user mode" state */
+static inline void clearK1(void) {
+    __asm__ __volatile__("move $27, $0");
+}
+
 /* $t3 on entry: set to 0/1 by the 2-insn stubs (sceKernelWaitSema: 0, sceKernelWaitSemaCB: 1, ...)
    that jump into the shared wait body */
 static inline s32 getCbFlag(void) {
@@ -27,7 +47,22 @@ static inline s32 getCbFlag(void) {
 
 /* COP0 control register $15: the kernel $sp the exception handlers switch to */
 static inline void setKStackTop(u32 sp) {
-    __asm__ __volatile__("ctc0 %0, $15" : : "r"(sp));
+    __asm__ __volatile__("ctc0 %z0, $15" : : "rJ"(sp));
+}
+
+/* COP0 control register $14: where the exception handlers save the thread's registers */
+static inline void setThreadContextPtr(SceThreadContext *ctx) {
+    __asm__ __volatile__("ctc0 %0, $14" : : "r"(ctx));
+}
+
+/* COP0 control register $16: where the syscall handler keeps the current frame */
+static inline void setSyscallFramePtr(SceThreadSyscallFrame **frame) {
+    __asm__ __volatile__("ctc0 %0, $16" : : "r"(frame));
+}
+
+/* COP0 control register $25: the profiler registers, 0 = not profiling (see tmProfilerCtrl) */
+static inline void setProfilerRegs(SceProfRegs *regs) {
+    __asm__ __volatile__("ctc0 %z0, $25" : : "rJ"(regs));
 }
 
 /* 2.01+ combines the halves with | (1.00-1.52: +) */
@@ -46,6 +81,10 @@ static inline void u64ToSysClock(volatile SceKernelSysClock *clock, u64 value) {
 
 /* 1 if p is a user-space address (bit 31 clear) */
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
+
+static inline s32 isUserPtr(const void *p) {
+    return ((u32)p >> 31) ^ 1;
+}
 
 /* SCE assert: one inline helper per original source file (each object has its own format string);
    the inlined __FILE__/__FUNCTION__ arguments are loaded before the test. Compiled out in 2.01+. */
