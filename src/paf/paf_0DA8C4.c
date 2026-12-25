@@ -1330,11 +1330,11 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000D76EC);
 #endif
 
 #if FW_VERSION < 200
-s32 func_0008469C(struct PafCameraObj *arg0) {
+s32 func_0008469C(struct PafMenuListObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((struct PafCameraInt *) arg0)->unk330 != 0) {
+    if (arg0->unk330 != 0) {
         var_v1 = arg0->unk35C;
     }
     return var_v1;
@@ -1361,7 +1361,7 @@ void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION < 200
 void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2) {
-    if (func_0008469C((struct PafCameraObj *) arg2) != 0) {
+    if (func_0008469C((struct PafMenuListObj *) arg2) != 0) {
 
     } else {
         (*arg0)->vBC(arg0, 1);
@@ -1934,12 +1934,12 @@ void func_000E2D44(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
     }
 }
 
-void func_000E2DD0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
+void func_000E2DD0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x80005, arg1);
 }
 
-void func_000E2DFC(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
+void func_000E2DFC(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x80007, arg1);
 }
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -1960,20 +1960,20 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2E28);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2E80);
 #endif
 
-void func_000E2ED8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20003, (paf::PhEvent*) (arg1));
+void func_000E2ED8(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20003, arg1);
 }
 
-void func_000E2F04(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20004, (paf::PhEvent*) (arg1));
+void func_000E2F04(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20004, arg1);
 }
 
-void func_000E2F30(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20005, (paf::PhEvent*) (arg1));
+void func_000E2F30(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20005, arg1);
 }
 
-void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20006, (paf::PhEvent*) (arg1));
+void func_000E2F5C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20006, arg1);
 }
 
 #if FW_VERSION < 270
