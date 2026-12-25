@@ -1119,7 +1119,11 @@ void func_00006880(void);
 void func_00006900(s32 *arg0, s32 arg1);
 void func_00006920(s32 *arg0, s32 *arg1);
 s32 func_00006AA4(s32);
+#ifdef __cplusplus
+void func_00006B90(paf::Module *arg0);
+#else
 void func_00006B90(s32 arg0);
+#endif
 M2C_UNK func_00006BB4(M2C_UNK, M2C_UNK);
 void func_00006D10(M2C_UNK **arg0);
 void func_00006D18(void);
