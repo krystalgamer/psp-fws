@@ -6347,7 +6347,143 @@ s32 func_000077A4(UFatNode *node, s32 grow) {
     return 0;
 }
 
+#if FW_VERSION == 100
+/* Writes the directory entry `ent`, preceded by its long name entries, into the first run of free slots. */
+s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name) {
+    UFatUnit *unit = node->unit;
+    u8 buf[0x20];
+    u8 *lfn = buf;
+    s32 ret;
+    s32 n;
+    s32 i;
+    s32 num;
+    s32 need;
+
+    ret = func_00000F4C(name, ent, 0, 0);
+    if (ret == 0) {
+        return 0x80010016;
+    }
+    if (ret == 1) {
+        /* the short name says it all: a single slot is enough */
+        for (;;) {
+            ret = func_0000168C(node, buf, 0x20, 1);
+            if (ret < 0) {
+                return ret;
+            }
+            if ((u32)ret >= 0x20) {
+                if (buf[0] != 0 && buf[0] != 0xE5) {
+                    continue;
+                }
+                node->pos -= 0x20;
+                if (dirCluster != 0) {
+                    node->clusterOff -= 0x20;
+                }
+                i = func_00003674(node, 1);
+                if (i < 0) {
+                    return i;
+                }
+                ret = func_00006718(node, ent, 0x20, 1);
+                if (ret < 0) {
+                    goto end;
+                }
+                return 0;
+            }
+            if (dirCluster == 0) {
+                return 0x8001001C;
+            }
+            i = func_000077A4(node, 1);
+            if (i < 0) {
+                return i;
+            }
+        }
+    }
+    if (ret == 3) {
+        /* the short name was shortened: number it until no entry has the same one */
+        for (num = 1;; num++) {
+            ret = func_00000F4C(name, ent, num, 0);
+            if (ret == 0) {
+                return 0x80010016;
+            }
+        again:
+            ret = func_0000168C(node, buf, 0x20, 1);
+            if (ret < 0) {
+                return ret;
+            }
+            if ((u32)ret < 0x20 || buf[0] == 0) {
+                break;
+            }
+            if (buf[0] == 0xE5 || (buf[0xB] & 8) || !func_00001620(buf, ent)) {
+                goto again;
+            }
+        }
+    }
+    node->clusterOff = 0;
+    node->curCluster = node->startCluster;
+    node->pos = 0;
+    n = (u32)(strlen(name) + 12) / 13;
+    i = 0;
+    for (;;) {
+        ret = func_0000168C(node, buf, 0x20, 1);
+        if (ret < 0) {
+            return ret;
+        }
+        if ((u32)ret >= 0x20) {
+            i++;
+            need = n + 1;
+            if (buf[0] != 0 && buf[0] != 0xE5) {
+                i = 0;
+                continue;
+            }
+            if (i < need) {
+                continue;
+            }
+            break;
+        }
+        if (dirCluster == 0) {
+            return 0x8001001C;
+        }
+        ret = func_000077A4(node, 1);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    node->pos -= (n << 5) + 0x20;
+    if (dirCluster != 0) {
+        node->clusterOff -= (n << 5) + 0x20;
+        if (node->clusterOff < 0) {
+            node->clusterOff += unit->clusterSize;
+            node->curCluster = node->prevCluster;
+        }
+    }
+    bzero(lfn, 0x20);
+    lfn[0xB] = 0xF;
+    lfn[0xD] = ufat_lfn_checksum(ent);
+    for (i = 0; i < n; i++) {
+        lfn[0] = (n - i) & 0x3F;
+        if (i == 0) {
+            lfn[0] |= 0x40;
+        }
+        func_0000860C(unit, lfn, i, n, name);
+        ret = func_00006718(node, lfn, 0x20, 1);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    ret = func_00003674(node, 1);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00006718(node, ent, 0x20, 1);
+    if (ret < 0) {
+        goto end;
+    }
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007884);
+#endif
 #endif
 
 #if FW_VERSION >= 282
