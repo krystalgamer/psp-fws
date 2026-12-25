@@ -179,15 +179,6 @@ typedef struct GameSfoKey {
 
 typedef s32 (*GameSortCmp)(void *a, void *b);
 
-#ifdef __cplusplus
-/* a reference-counted object held by paf::SurfaceRCPtr in game_plugin_0075DC (real class unknown; AddRef func_00008020) */
-class Rc_00008020 {
-public:
-    virtual ~Rc_00008020();
-    s32 refCount;
-};
-#endif
-
 typedef struct SceIoStatTime {
     u16 year;
     u16 month;
@@ -724,6 +715,30 @@ public:
     s32 unk33C;             /* +0x33C focused item */
 };
 enum ImageFormat {};
+struct ImageExtent {
+    s32 w;
+    s32 h;
+};
+/* size of the pixel buffer (its height is the surface's buffer height argument) */
+struct ImageBufferSize {
+    long w;
+    long h;
+};
+struct ImageBufferRect {
+    s32 x;
+    s32 y;
+    ImageBufferSize size;
+    ImageBufferSize GetSize() const { return size; }
+};
+struct ImageAttr {
+    ImageExtent size;       /* +0x00 */
+    u8 unk08[0x30];
+    ImageMode mode;         /* +0x38 */
+    ImageOrder order;       /* +0x3C */
+    u8 unk40[8];
+    u16 align;              /* +0x48 */
+    ImageExtent GetSize() const { return size; }
+};
 class Image {
 public:
     struct ImageBuffer { void *ptr; u32 size; };
@@ -733,6 +748,15 @@ public:
     ~Image();
     ImageBuffer ToBuffer(bool);
     ImageBuffer ToCLUTBuffer(bool);
+    ImageExtent GetExtent() const { return attr.GetSize(); }
+    ImageBufferSize GetBufferSize() const { return rect.GetSize(); }
+
+    s32 unk00;
+    ImageBufferRect rect;   /* +0x04 */
+    u8 unk14[0x18];
+    ImageAttr attr;         /* +0x2C */
+    u8 unk78[4];
+    ImageMode clutMode;     /* +0x7C */
 };
 }
 }
@@ -842,7 +866,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
-typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000E88Local Str_00000E88Local;
 typedef struct Str_00000EA0 Str_00000EA0;
@@ -925,9 +948,6 @@ struct PhXmList {
     s32 unk334;
     s32 unk338;
     s32 unk33C;
-};
-struct Rc_00008020 {
-    void *vptr;
 };
 struct Str_00000E88 {
     void *vptr;
@@ -1470,6 +1490,9 @@ void func_0000786C(GpPageMgr *arg0, s32 arg1);
 s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
 s32 func_0000799C(void *sfo, GameSfoInfo *out);
+#ifdef __cplusplus
+s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path);
+#endif
 #ifdef __cplusplus
 s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *icon, void *data, u32 size);
 #else
