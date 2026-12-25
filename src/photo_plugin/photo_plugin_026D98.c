@@ -9,7 +9,7 @@ void func_00026D98(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = ((s32) ((vsh::FixedAlloc *) (vsh_34DA1B67()))->vsh::FixedAlloc::Lock((char const*) (&D_000315F4)));
+    temp_v0 = vsh_34DA1B67()->Lock((const char *) &D_000315F4);
     if (temp_v0 != 0) {
         temp_s0 = vsh_34DA1B67()->unk4;
         temp_v0_2 = ((void *) operator new((unsigned int) (0x1C)));

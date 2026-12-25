@@ -86,7 +86,7 @@ void func_000115D8(M2C_UNK **arg0) {
 }
 
 void func_0000FF48(void) {
-    s32 mem = ((vsh::FixedAlloc *) vsh_34DA1B67())->Lock(D_000245C0);
+    s32 mem = vsh_34DA1B67()->Lock(D_000245C0);
 
     if (__builtin_expect(mem != 0, 1)) {
         D_00024738 = (void *) Heap_Create(0, vsh_34DA1B67()->unk4, mem);

@@ -3520,9 +3520,9 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
 
     temp_a0 = arg0->unk8;
     if (((s32 (*)(void **))((PhotoVt *)(*temp_a0))->fn18)(temp_a0) != 0) {
-        temp_v0 = ((s32) paf::View::Find((char const*) (&D_0002F364)));
-        if (temp_v0 != 0) {
-            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_0002F374));
+        paf::View *v = paf::View::Find((const char *) &D_0002F364);
+        if (v != 0) {
+            v->PlaySound((const char *) &D_0002F374);
         }
     }
     func_0000D3F4(arg0);
@@ -3531,14 +3531,14 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     struct Unk_vt_func_0000C3E0_temp_a0 **temp_a0;
 
     temp_a0 = arg0->unk8;
     if ((*temp_a0)->unk14(temp_a0) != 0) {
-        temp_v0 = ((s32) paf::View::Find((char const*) (&D_0002F364)));
+        temp_v0 = paf::View::Find((const char *) &D_0002F364);
         if (temp_v0 != 0) {
-            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_0002F374));
+            temp_v0->PlaySound((const char *) &D_0002F374);
         }
     }
     func_0000D3F4(arg0);
