@@ -500,7 +500,7 @@ typedef struct SceHttpConn {
     s32 pipeline_counter;   /* 0x0C */
     s32 pipeline_current_id; /* 0x10 */
     s32 unk14;              /* 0x14 */
-    u8 unk18[0x1C - 0x18];
+    s32 sending_id;         /* 0x18 request whose body is being sent */
     s32 resolver_id;        /* 0x1C */
     s32 network_errno;      /* 0x20 */
 #if FW_VERSION >= 150
@@ -554,7 +554,7 @@ typedef char chk_SceHttpMd5Entry[(sizeof(SceHttpMd5Entry) == 0x40) ? 1 : -1];
 #define HTTP_REQ_V(a, b, c) (c)
 #endif
 typedef struct SceHttpReq {
-    u8 unk00[0x08];
+    SceUInt64 body_remaining; /* 0x00 request body bytes not sent yet */
     SceUInt64 total_body_recv; /* 0x08 */
     s32 id;                 /* 0x10 */
     s32 unk14;              /* 0x14 (2: skip body drain) */
@@ -892,9 +892,9 @@ int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);
 void *func_00006320(SceSize size);
 void func_00006380(SceHttpConn *con);
 void func_00006388(void *ptr);
-void func_0000646C(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
+s32 func_0000646C(SceHttpConn *con, const void *buf, u32 len, s32 flags);
 s32 func_0000649C(SceSize pool_size);
-s32 func_000064A8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
+s32 func_000064A8(SceHttpConn *con, void *buf, u32 len, s32 flags);
 void func_00006558(void);
 int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);
