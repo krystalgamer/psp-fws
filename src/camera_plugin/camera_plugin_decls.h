@@ -1011,7 +1011,11 @@ extern s32 D_0016F880;
 extern s32 D_00170DC0;
 extern s32 D_00170F9C;
 extern u8 D_00173134;
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00173140;
+#else
 extern s32 D_00173140;
+#endif
 extern s32 D_00173ABC;
 extern s32 D_00173B00;
 extern u8 D_00173B04;
@@ -1420,19 +1424,36 @@ M2C_UNK func_0001A600(s32);
 s32 func_0001A948(s32 arg0);
 void func_0001AA08(s32 **arg0);
 void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1);
+#ifdef __cplusplus
+struct CamSrHost {
+    u8 pad0[8];
+    paf::PhSRender sr;
+};
+void func_0001AA64(CamSrHost *arg0, s32 arg1, s32 arg2);
+void func_0001AA80(CamSrHost *arg0, s32 arg1, float farg0);
+void func_0001AA9C(CamSrHost *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001AA64(s32 arg0, s32 arg1, s32 arg2);
 void func_0001AA80(s32 arg0, s32 arg1, float farg0);
 void func_0001AA9C(s32 arg0, s32 arg1, s32 arg2);
+#endif
 void func_0001ABDC(struct Unk_vt_func_0001ABDC_arg0 **arg0);
 void func_0001AC00(struct Unk_vt_func_0001AC00_arg0 **arg0);
 void func_0001AC24(struct Unk_vt_func_0001AC24_arg0 **arg0);
 void func_0001AC6C(struct Unk_vt_func_0001AC6C_arg0 **arg0);
 void func_0001AC90(struct Unk_vt_func_0001AC90_arg0 **arg0);
 void func_0001ACB4(struct Unk_vt_func_0001ACB4_arg0 **arg0);
+#ifdef __cplusplus
+void func_0001ACD8(CamSrHost *arg0, s32 arg1, s32 arg2);
+void func_0001ACF4(CamSrHost *arg0, s32 arg1, s32 arg2);
+void func_0001AD10(CamSrHost *arg0, s32 arg1, s32 arg2);
+void func_0001AD2C(CamSrHost *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001ACD8(s32 arg0, s32 arg1, s32 arg2);
 void func_0001ACF4(s32 arg0, s32 arg1, s32 arg2);
 void func_0001AD10(s32 arg0, s32 arg1, s32 arg2);
 void func_0001AD2C(s32 arg0, s32 arg1, s32 arg2);
+#endif
 void func_0001AE48(void);
 s32 func_0001AE50(void);
 s32 func_0001AE58(void);

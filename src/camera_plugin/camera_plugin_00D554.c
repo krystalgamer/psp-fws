@@ -451,7 +451,7 @@ void func_00012EC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceAudioRoutingSetMode(0);
     sceAudioRoutingSetVolumeMode(0);
     if (D_00173140 != 0) {
-        ((vsh::MessageDialog *) (D_00173140))->vsh::MessageDialog::HideDelete();
+        D_00173140->HideDelete();
         vsh::BusyIcon_Dec();
     }
     if (arg3 >= 0) {
@@ -1316,16 +1316,16 @@ void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001AA44);
 
-void func_0001AA64(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
+void func_0001AA64(CamSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->sr.SetStyle((int) arg1, (int) arg2);
 }
 
-void func_0001AA80(s32 arg0, s32 arg1, float farg0) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
+void func_0001AA80(CamSrHost *arg0, s32 arg1, float farg0) {
+    arg0->sr.SetStyle((int) arg1, (float) farg0);
 }
 
-void func_0001AA9C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+void func_0001AA9C(CamSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->sr.SetStyle((int) arg1, *(vec4 const *) arg2);
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001AAB8);
@@ -1364,20 +1364,20 @@ void func_0001ACB4(struct Unk_vt_func_0001ACB4_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-void func_0001ACD8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
+void func_0001ACD8(CamSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->sr.GetStyle((int) arg1, *(bool *) arg2);
 }
 
-void func_0001ACF4(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
+void func_0001ACF4(CamSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->sr.GetStyle((int) arg1, *(int *) arg2);
 }
 
-void func_0001AD10(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
+void func_0001AD10(CamSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->sr.GetStyle((int) arg1, *(float *) arg2);
 }
 
-void func_0001AD2C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
+void func_0001AD2C(CamSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->sr.GetStyle((int) arg1, *(vec4 *) arg2);
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001AD48);
