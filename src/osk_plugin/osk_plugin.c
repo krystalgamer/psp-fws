@@ -1929,8 +1929,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000064F0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006614);
 
-void func_00006B90(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000163E0));
+void func_00006B90(paf::Module *arg0) {
+    arg0->SetInterface(1, (void *) &D_000163E0);
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000066FC);
@@ -2409,19 +2409,19 @@ void func_00000A98(s32 n)
         n = 6;
     }
     if (n == 0) {
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001176C))->SetAnim(0x1000002, 150.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+        D_0000F140->FindWidget(D_0001176C)->SetAnim(0x1000002, 150.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
         const float t = 300.0f;
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011778))->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011788))->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0000C008))->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_0000F140->FindWidget(D_00011778)->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_0000F140->FindWidget(D_00011788)->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_0000F140->FindWidget(D_0000C008)->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
     } else {
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001176C))->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_0000F140->FindWidget(D_0001176C)->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
         {
             paf::PhWidget *w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011778);
             w->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(D_0000F110));
         }
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011788))->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(0.47f, 0.47f, 0.47f, 1.0f));
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0000C008))->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_0000F140->FindWidget(D_00011788)->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(0.47f, 0.47f, 0.47f, 1.0f));
+        D_0000F140->FindWidget(D_0000C008)->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
     D_0000F2A1 = n;
     if (n > 0) {
@@ -3152,9 +3152,9 @@ void func_00002830(OskWidget *w, s32 idx)
     D_0000F200 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw);
     D_0000F204 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].base);
     D_0000F208 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs);
-    D_0000F190 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    D_0000F1A0 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].base))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    D_0000F1B0 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F190 = D_0000F140->FindWidget(D_0000D528[idx].sw)->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1A0 = D_0000F140->FindWidget(D_0000D528[idx].base)->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1B0 = D_0000F140->FindWidget(D_0000D528[idx].fcs)->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     D_0000F1C0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw))->GetUnk320();
     D_0000F1D0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].base))->GetUnk320();
     D_0000F1F0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs))->GetUnk320();
@@ -4114,15 +4114,15 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005E70);
 void func_00004C70(s32 arg0, s32 show)
 {
     if (show != 0) {
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011854))->ShowFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001185C))->ShowFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011868))->ShowFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011870))->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011854)->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_0001185C)->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011868)->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011870)->ShowFade(300.0f, 1, 0);
     } else {
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011854))->HideFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001185C))->HideFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011868))->HideFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011870))->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011854)->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_0001185C)->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011868)->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011870)->HideFade(300.0f, 1, 0);
     }
 }
 #endif
@@ -4132,15 +4132,15 @@ void func_00004C70(s32 arg0, s32 show)
 void func_00004DE0(s32 arg0, s32 show)
 {
     if (show != 0) {
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001187C))->ShowFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011888))->ShowFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011894))->ShowFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_000118A0))->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_0001187C)->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011888)->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011894)->ShowFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_000118A0)->ShowFade(300.0f, 1, 0);
     } else {
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001187C))->HideFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011888))->HideFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011894))->HideFade(300.0f, 1, 0);
-        ((paf::PhWidget *) D_0000F140->FindWidget(D_000118A0))->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_0001187C)->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011888)->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_00011894)->HideFade(300.0f, 1, 0);
+        D_0000F140->FindWidget(D_000118A0)->HideFade(300.0f, 1, 0);
     }
 }
 #else
@@ -4223,8 +4223,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000515C);
 #endif
 
 #if FW_VERSION < 260
-void func_00006B90(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000E3FC));
+void func_00006B90(paf::Module *arg0) {
+    arg0->SetInterface(1, (void *) &D_0000E3FC);
 }
 
 #if FW_VERSION == 100
@@ -5021,7 +5021,7 @@ s32 func_0000AAC4(struct Unk_func_0000AAC4_0 *arg0) {
 
 #if FW_VERSION >= 350
 void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
-    s32 temp_a0;
+    paf::View *temp_a0;
     s32 temp_v1;
 
     temp_a0 = arg0->unk418;
@@ -5029,7 +5029,7 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
     } else {
         if (arg0->unk41C == 0) {
-            arg0->unk41C = (paf::PhText *)(((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
+            arg0->unk41C = (paf::PhText *) temp_a0->FindWidget((const char *) &D_00012230);
         }
         if (arg0->unk410 == 0) {
             arg0->unk410 = (paf::PhWidget *)(arg0->unk418->FindWidget((char const*) (&D_00012228)));
@@ -5051,7 +5051,7 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
-    s32 temp_a0;
+    paf::View *temp_a0;
     s32 temp_v1;
 
     temp_a0 = arg0->unk418;
@@ -5059,7 +5059,7 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
     } else {
         if (arg0->unk41C == 0) {
-            arg0->unk41C = (paf::PhText *)(((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
+            arg0->unk41C = (paf::PhText *) temp_a0->FindWidget((const char *) &D_00012230);
         }
         if (arg0->unk410 == 0) {
             arg0->unk410 = (paf::PhWidget *)(arg0->unk418->FindWidget((char const*) (&D_00012228)));

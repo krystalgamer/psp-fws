@@ -320,7 +320,11 @@ void func_00000940(paf::PhHandler *obj);
 void func_00000940(struct Unk_func_00000940_0 *arg0);
 #endif
 void func_00000948(void);
+#ifdef __cplusplus
+void func_00000968(paf::PhHandler *arg0);
+#else
 void func_00000968(void *arg0);
+#endif
 void func_00000AD0(void);
 void func_00000AF8(void);
 void func_00000C10(s32 arg0);

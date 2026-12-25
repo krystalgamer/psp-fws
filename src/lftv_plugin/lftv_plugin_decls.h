@@ -53,10 +53,18 @@ extern M2C_UNK D_000032AC;
 extern M2C_UNK D_000033B8;
 extern s8 D_000033F9;
 extern s32 D_000033FC;
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00003410;
+#else
 extern s32 D_00003410;
+#endif
 extern M2C_UNK D_0000343C;
 extern M2C_UNK D_00003C78;
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00003CD0;
+#else
 extern s32 D_00003CD0;
+#endif
 extern M2C_UNK D_00003D1C;
 extern M2C_UNK func_00000D34;
 extern M2C_UNK func_00001640;
@@ -66,7 +74,11 @@ extern s32 func_00001F04;
 extern M2C_UNK func_00003164;
 
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
+#ifdef __cplusplus
+void func_0000015C(paf::Module *arg0);
+#else
 void func_0000015C(s32 arg0);
+#endif
 s32 func_00000AB0(s32 arg0);
 s32 func_00000AC0(s32 arg0);
 M2C_UNK *func_00000B3C(void);
@@ -85,7 +97,11 @@ s32 func_00000D28(void);
 void func_00000DB4(void);
 s32 func_00000F1C(void);
 s32 func_000012C0(void);
+#ifdef __cplusplus
+void func_000016F4(paf::View *arg0);
+#else
 void func_000016F4(s32 arg0);
+#endif
 void func_0000186C(void);
 void func_00001AE0(void);
 void func_00001C54(void);

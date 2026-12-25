@@ -37,7 +37,7 @@ s32 func_0000CA18(paf::View *a, s32 b, void *c) {
 }
 
 s32 func_0000CAFC(void) {
-    ((paf::View *) (D_000131C0))->paf::View::PageCloseAll();
+    D_000131C0->PageCloseAll();
     D_000131C0 = 0;
     return 0;
 }

@@ -369,13 +369,13 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
     if (this->view == 0) return;
     for (int i = 0; i < 13; i++) {
         {
-            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)this->view)->GetTexture(names.n[i]);
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
             func_0000E7B0((s32)&this->texA[i], (s32)t.ptr);
         }
         char buf[32];
         sce_paf_private_sprintf(buf, D_00063DC8, names.n[i]);
         {
-            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)this->view)->GetTexture(buf);
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
             func_0000E7B0((s32)&this->texB[i], (s32)t.ptr);
         }
     }
@@ -418,13 +418,13 @@ extern "C" s32 func_0001D1BC(ObjCE9C *obj, s32 k) {
     case 12: idx = 0xC; break;
     default: return 0;
     }
-    paf::PhWidget *w = (paf::PhWidget *)obj->unk74;
+    paf::PhWidget *w = obj->unk74;
     if (w != 0) {
         if (idx >= 0) {
             ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, &obj->texA[idx], 0);
             ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)obj->unk74))->fnA8)((void *)obj->unk74, &obj->texB[idx], 3);
-            ((paf::PhWidget *)obj->unk74)->SetPos(obj->pos100 + vec4(f, 0.0f, 0.0f, D_0004814C));
-            w = (paf::PhWidget *)obj->unk74;
+            obj->unk74->SetPos(obj->pos100 + vec4(f, 0.0f, 0.0f, D_0004814C));
+            w = obj->unk74;
         }
         ((char *) w)[0x1FE] = 1;
         ((char *) w)[0x1FF] = 1;

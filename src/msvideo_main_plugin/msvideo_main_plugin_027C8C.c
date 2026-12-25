@@ -288,11 +288,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_00029414);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_00029514);
 
 s32 func_000296F0(struct Unk_func_000296F0_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk2C;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->HideDelete();
         arg0->unk2C = 0;
     }
     arg0->unk20 = 0;

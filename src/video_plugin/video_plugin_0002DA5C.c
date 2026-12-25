@@ -1050,7 +1050,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
 
 #if FW_VERSION == 100
 extern char D_000446E8[];
-extern "C" s32 func_00030040(u8 *);
+struct VidPrimObj;
+extern "C" s32 func_00030040(VidPrimObj *);
 
 struct Vec4_2F654 {
     f32 x, y, z, w;
@@ -1150,7 +1151,7 @@ static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, voi
     self->unk580 = 0;
     self->unk584 = 0;
     self->unk588 = 0;
-    func_00030040((u8 *) self);
+    func_00030040((VidPrimObj *) self);
 }
 
 void Obj2F654::InitC2(void *arg1) {
@@ -1209,8 +1210,26 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D1Ev);
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D0Ev);
 #endif
 
-extern "C" void func_0002FFE0(s32 a0) {
-    s32 *p = (s32 *)((paf::Surface *)*(s32 *)(a0 + 0x420))->Lock();
+struct VidPrimObj {
+    u8 pad0[4];
+    paf::PhWidget *widget4;
+    u8 pad8[0x278];
+    paf::PhSPrim prim280;
+    paf::PhSPrim prim340;
+    u8 pad400[0x10];
+    u8 flag410;
+    u8 pad411[3];
+    u8 flag414;
+    u8 pad415[0xB];
+    paf::Surface *surf420;
+    u8 pad424[4];
+    bool flag428;
+    u8 pad429[0x107];
+    s32 count530;
+};
+
+extern "C" void func_0002FFE0(VidPrimObj *a0) {
+    s32 *p = (s32 *)a0->surf420->Lock();
     if (p != 0) {
         s32 i = 0xBF;
         p += 0xF000;
@@ -1219,8 +1238,8 @@ extern "C" void func_0002FFE0(s32 a0) {
             *p++ = 0;
         } while (i != -1);
     }
-    ((paf::Surface *)*(s32 *)(a0 + 0x420))->Unlock();
-    *(u8 *)(a0 + 0x414) = 0;
+    a0->surf420->Unlock();
+    a0->flag414 = 0;
 }
 
 #if FW_VERSION == 100
@@ -1228,29 +1247,29 @@ extern "C" {
     s32 sceMpegBaseCscInit(s32);
 }
 
-extern "C" s32 func_00030040(u8 *obj) {
-    void *m420 = obj + 0x420;
+extern "C" s32 func_00030040(VidPrimObj *obj) {
+    void *m420 = &obj->surf420;
     void *surf = ::operator new(0x78);
     new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
     func_00004FD4((s32)m420, (s32)surf);
-    func_0002FFE0((s32)obj);
+    func_0002FFE0(obj);
     sceMpegBaseCscInit(0x100);
-    *(bool *)(obj + 0x428) = false;
+    obj->flag428 = false;
     vec4 v;
     vec4 *p = &v;
     f32 z = 0.0f;
     f32 h = 135.0f;
     f32 o = 1.0f;
     p->x = z; p->y = h; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(obj + 0x280))->SetStyle(0x10, *(const vec4 *)(p));
+    obj->prim280.SetStyle(0x10, *(const vec4 *)(p));
     f32 w = 480.0f;
     f32 t = 2.0f;
     p->x = w; p->y = t; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(obj + 0x280))->SetStyle(0x12, *(const vec4 *)(p));
+    obj->prim280.SetStyle(0x12, *(const vec4 *)(p));
     p->x = z; p->y = -135.0f; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(obj + 0x340))->SetStyle(0x10, *(const vec4 *)(p));
+    obj->prim340.SetStyle(0x10, *(const vec4 *)(p));
     p->x = w; p->y = t; p->z = z; p->w = o;
-    ((paf::PhSPrim *)(obj + 0x340))->SetStyle(0x12, *(const vec4 *)(p));
+    obj->prim340.SetStyle(0x12, *(const vec4 *)(p));
     return 1;
 }
 #else
@@ -1669,33 +1688,33 @@ extern "C" {
     void func_000312EC(struct Obj312EC *, s32, s32, s32);
 }
 
-void func_00030BD8(u8 *obj, s32 a1_in) {
+void func_00030BD8(VidPrimObj *obj, s32 a1_in) {
     u8 a1 = (u8)a1_in;
-    if (obj[0x410] != 0) {
-        if (obj[0x414] != 0) {
-            func_0002FFE0((s32)obj);
+    if (obj->flag410 != 0) {
+        if (obj->flag414 != 0) {
+            func_0002FFE0(obj);
         }
         bool odd = false;
-        for (s32 i = 0; i < *(s32 *)(obj + 0x530); i++) {
+        for (s32 i = 0; i < obj->count530; i++) {
             func_00031094((Obj31094 *)obj, i, odd);
-            if (i == *(s32 *)(obj + 0x530) - 1) {
+            if (i == obj->count530 - 1) {
                 func_0003050C((s32 *)obj);
             }
             func_000312EC((Obj312EC *)obj, i, a1, odd);
             odd = !odd;
-            if (i == *(s32 *)(obj + 0x530) - 1) {
+            if (i == obj->count530 - 1) {
                 vec4 v;
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-                ((paf::PhSPrim *)(obj + 0x280))->Render((const paf::PhWidget *)(*(void **)(obj + 4)), *(const vec4 *)(&v));
+                obj->prim280.Render(obj->widget4, *(const vec4 *)(&v));
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-                ((paf::PhSPrim *)(obj + 0x340))->Render((const paf::PhWidget *)(*(void **)(obj + 4)), *(const vec4 *)(&v));
+                obj->prim340.Render(obj->widget4, *(const vec4 *)(&v));
             }
-            if (i == *(s32 *)(obj + 0x530) - 1 || (i & 1) != 0) {
+            if (i == obj->count530 - 1 || (i & 1) != 0) {
                 func_00031804((s32)obj);
             }
         }
     } else {
-        for (s32 i = 0; i < *(s32 *)(obj + 0x530); i++) {
+        for (s32 i = 0; i < obj->count530; i++) {
             func_00031094((Obj31094 *)obj, i, 0);
             if (i == 3) {
                 func_0003050C((s32 *)obj);
@@ -1703,7 +1722,7 @@ void func_00030BD8(u8 *obj, s32 a1_in) {
             func_000312EC((Obj312EC *)obj, i, 0, 0);
             func_00031804((s32)obj);
         }
-        obj[0x414] = 1;
+        obj->flag414 = 1;
     }
 }
 #else

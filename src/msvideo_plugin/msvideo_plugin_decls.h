@@ -2542,12 +2542,20 @@ typedef struct MsvSubEntry34 {
 
 typedef struct MsvOsdPanel {
     s32 w0;
+#ifdef __cplusplus
+    paf::View *view;
+#else
     void *view;
+#endif
     u8 pad8[8];
     u8 unk10;
     u8 pad11[0x70 - 0x11];
     s32 unk70;
+#ifdef __cplusplus
+    paf::PhWidget *unk74;
+#else
     void *unk74;
+#endif
     u8 pad78[0x88 - 0x78];
     void *texA[13];
     void *texB[13];
@@ -2717,7 +2725,11 @@ typedef struct MsvDispState {
     u8 unk10;
     u8 pad11[0xF];
     s32 unk20;
+#ifdef __cplusplus
+    paf::PhDispatcher *disp24;
+#else
     void *disp24;
+#endif
     VideoStateObj *sub28;
     u8 pad2C[0x8];
     u32 flags34;
@@ -3055,14 +3067,22 @@ struct Unk_func_00006D98_0 {
 
 struct Unk_func_00006DE0_0 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::View *unk4;
+#else
     s32 unk4;
+#endif
     u8 pad8[0x4];
     s32 unkC;
 };
 
 struct Unk_func_00006E28_0 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::View *unk4;
+#else
     s32 unk4;
+#endif
     u8 pad8[0x4];
     s32 unkC;
 };

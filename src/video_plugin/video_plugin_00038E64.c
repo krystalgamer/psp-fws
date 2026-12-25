@@ -409,7 +409,8 @@ void func_0003B624(void *);
 s32 func_0003BCA4(struct Obj3BCA4 *);
 s32 func_0003B8B0(void *);
 s32 func_0003C270(Obj3C270 *);
-s32 func_0003EDB8(s32, s32);
+struct VidIoWorker;
+s32 func_0003EDB8(VidIoWorker *, s32);
 void func_0002B164(void *, void *);
 s32 func_0003C674(struct S_3C674 *obj, s32, s32);
 s32 func_0003CB64(struct Obj3CB64 *obj, s32, s32);
@@ -3115,8 +3116,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
 
 #if FW_VERSION == 100
 struct VidIoWorker {
-    u8 pad0[0x3C];
+    u8 pad0[0x14];
+    CMsgQue que;
     CMutex mutex;
+    u8 pad44[0x2C];
+    s32 state70;
 };
 
 extern "C" s32 sceIoRead(s32, void *, s32);
@@ -3152,12 +3156,12 @@ extern "C" s32 func_0003ED1C(VidIoWorker *th, s32 a1, s32 a2, s32 a3) {
     CMsg m;
     s32 r = 0;
     th->mutex.Lock();
-    if (*(s32 *)((u8 *)th + 0x70) == 0) {
+    if (th->state70 == 0) {
         m.type = 1;
         m.arg0 = a1;
         m.arg1 = a2;
         m.arg2 = a3;
-        ((CMsgQue *)((u8 *)th + 0x14))->Push(&m);
+        th->que.Push(&m);
     } else {
         r = -1;
     }
@@ -3168,17 +3172,17 @@ extern "C" s32 func_0003ED1C(VidIoWorker *th, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ED1C);
 #endif
 
-extern "C" s32 func_0003EDB8(s32 a0, s32 a1) {
+extern "C" s32 func_0003EDB8(VidIoWorker *a0, s32 a1) {
     CMsg msg;
     s32 r = 0;
-    if (*(s32 *)(a0 + 0x70) != 1) {
+    if (a0->state70 != 1) {
         r = -1;
     } else {
         msg.type = 2;
         msg.arg0 = a1;
         msg.arg1 = 0;
         msg.arg2 = 0;
-        ((CMsgQue *)(a0 + 0x14))->Push(&msg);
+        a0->que.Push(&msg);
     }
     return r;
 }

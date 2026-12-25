@@ -1205,7 +1205,7 @@ void func_00006D98(struct Unk_func_00006D98_0 *arg0) {
 
 void func_00006DE0(struct Unk_func_00006DE0_0 *arg0) {
     s32 temp_v0;
-    s32 temp_v1;
+    paf::View *temp_v1;
 
     temp_v1 = arg0->unk4;
     if (temp_v1 != 0) {
@@ -1213,7 +1213,7 @@ void func_00006DE0(struct Unk_func_00006DE0_0 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            ((paf::View *) (temp_v1))->paf::View::PageClose((void*) (temp_v0));
+            temp_v1->PageClose((void*) (temp_v0));
         }
     }
 }
@@ -1233,7 +1233,7 @@ void func_00006E20(void) {
 #if FW_VERSION < 280
 void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
     s32 temp_v0;
-    s32 temp_v1;
+    paf::View *temp_v1;
 
     temp_v1 = arg0->unk4;
     if (temp_v1 != 0) {
@@ -1241,7 +1241,7 @@ void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            ((paf::View *) (temp_v1))->paf::View::PageActivate((void*) (temp_v0));
+            temp_v1->PageActivate((void*) (temp_v0));
         }
     }
 }
@@ -2983,7 +2983,7 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     if (g->sub28 != 0 && func_0001F9F8(g->sub28, ev) != 0) {
         MsvDispState *g2 = D_00065FC0;
         if ((g2->sub28->unk04 & 5) != 0 && g2->disp24 != 0) {
-            ((paf::PhDispatcher *)g2->disp24)->SetEventIgnore(0x90, 0.0f, true);
+            g2->disp24->SetEventIgnore(0x90, 0.0f, true);
         }
         return;
     }
@@ -7444,8 +7444,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_000628C0D0Ev);
 
 #if FW_VERSION < 250
 Class_000628C0::~Class_000628C0() {
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    this->KillTimerCB(0x01000009);
+    this->KillTimerCB(0x0100000A);
 }
 #endif
 
@@ -9088,13 +9088,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012674);
 
 #if FW_VERSION == 100
 s32 func_00012674(s32 arg0) {
-    s32 temp_v0;
+    CThread *temp_v0;
     s32 var_v0;
 
-    temp_v0 = ((M2C_UNK) operator new((unsigned int) (0x9E8)));
-    func_0000FBDC(temp_v0, arg0);
-    D_00049F24 = temp_v0;
-    ((CThread *) temp_v0)->Start("ModeControl", 0x8000);
+    temp_v0 = (CThread *) operator new((unsigned int) (0x9E8));
+    func_0000FBDC((s32) temp_v0, arg0);
+    D_00049F24 = (s32) temp_v0;
+    temp_v0->Start("ModeControl", 0x8000);
     var_v0 = D_00049F24 + 0x38;
     if (D_00049F24 == 0) {
         var_v0 = 0;

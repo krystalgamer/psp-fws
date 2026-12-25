@@ -9,13 +9,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001670);
 
 #if FW_VERSION == 282
 void func_00001670(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     s32 temp_v0_3;
     struct Unk_func_00001670_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00006FA0)));
+    temp_v0 = paf::View::Find((const char *) &D_00006FA0);
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (struct Unk_func_00001670_temp_v0_2 *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->unkA4(1);
             temp_v0_2->unkBC(1);
@@ -112,12 +112,12 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00002614);
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_000026F8(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     HvIface *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00008DB0)));
+    temp_v0 = paf::View::Find((const char *) &D_00008DB0);
     if (temp_v0 != 0) {
-        temp_v0_2 = (HvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (HvIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->op0C(0, &func_00002764, 0, &func_00002614);
         }
@@ -130,12 +130,12 @@ void func_000026F8(void) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 300
 void func_000026F8(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_000026F8_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00007110)));
+    temp_v0 = paf::View::Find((const char *) &D_00007110);
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (struct Unk_func_000026F8_temp_v0_2 *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->unkC(0, &func_00002764, 0, &func_00002614);
         }
@@ -155,13 +155,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_0000278C);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000278C(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     HvIface *temp_v0_2;
 
     D_000066F4 = 0;
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00004FF0)));
+    temp_v0 = paf::View::Find((const char *) &D_00004FF0);
     if (temp_v0 != 0) {
-        temp_v0_2 = (HvIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (HvIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             D_000066F4 = temp_v0_2->op2C();
         }
@@ -176,13 +176,13 @@ void func_000021A0(s32 arg0) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000278C(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_0000278C_temp_v0_2 *temp_v0_2;
 
     D_000081C8 = 0;
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00006E34)));
+    temp_v0 = paf::View::Find((const char *) &D_00006E34);
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (struct Unk_func_0000278C_temp_v0_2 *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             D_000081C8 = temp_v0_2->unk2C();
         }

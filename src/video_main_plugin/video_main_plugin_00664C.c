@@ -514,8 +514,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000C0E8_v271);
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000C1EC);
 
 Class_000507D8::~Class_000507D8() {
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    this->KillTimerCB(0x01000009);
+    this->KillTimerCB(0x0100000A);
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000C3E8);
