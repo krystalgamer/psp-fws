@@ -2025,7 +2025,7 @@ M2C_UNK *func_0001F6B0(struct Unk_func_0001F6B0_0 *arg0) {
     temp_s3 = func_000B20DC(arg0);
     temp_s4 = func_000B2114(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C10, temp_s2, (s32) &func_0001F5F0);
-    ((NfNetObj *)&D_00133C10)->unk08 = func_0001C934(6, 0xA0, temp_s3);
+    D_00133C10.unk8 = func_0001C934(6, 0xA0, temp_s3);
     D_00133C10.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinChoice");
     return &D_00133C10;
@@ -2058,7 +2058,7 @@ M2C_UNK *func_000202C8(struct Unk_func_000202C8_0 *arg0) {
     temp_s3 = func_000D1070(arg0);
     temp_s4 = func_000D10A8(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C28, temp_s2, (s32) &func_00020208);
-    ((NfNetObj *)&D_00133C28)->unk08 = func_0001C934(5, 0x60, temp_s3);
+    D_00133C28.unk8 = func_0001C934(5, 0x60, temp_s3);
     D_00133C28.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinList");
     return &D_00133C28;
@@ -2111,7 +2111,7 @@ M2C_UNK *func_000227B0(struct Unk_func_000227B0_0 *arg0) {
     temp_s3 = func_000B79F4(arg0);
     temp_s4 = func_000B7A28(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C58, temp_s2, (s32) &func_000226F0);
-    ((NfNetObj *)&D_00133C58)->unk08 = func_0001C934(0xD, 0x58, temp_s3);
+    D_00133C58.unk8 = func_0001C934(0xD, 0x58, temp_s3);
     D_00133C58.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinTable");
     return &D_00133C58;
@@ -2142,7 +2142,7 @@ M2C_UNK *func_00022BE8(struct Unk_func_00022BE8_0 *arg0) {
     temp_s3 = func_000BB80C(arg0);
     temp_s4 = func_000BB844(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C70, temp_s2, (s32) &func_00022B20);
-    ((NfNetObj *)&D_00133C70)->unk08 = func_0001C934(7, 0x54, temp_s3);
+    D_00133C70.unk8 = func_0001C934(7, 0x54, temp_s3);
     D_00133C70.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinTextBox");
     return &D_00133C70;
