@@ -2724,7 +2724,11 @@ void func_00007798(s32 arg0, SuStateObj *arg1);
 #if FW_VERSION == 100
 void func_00007900(s32 arg0, SuPageCtx *arg1);
 #endif
-void func_00007984(void * arg0, SuPageCtx *arg1);
+#ifdef __cplusplus
+void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1);
+#else
+void func_00007984(void *arg0, SuPageCtx *arg1);
+#endif
 void func_000081E4(SuPageCtx *arg0, s32 arg1);
 void func_00008448(void *arg0);
 void func_00008494(void *arg0);

@@ -30,16 +30,6 @@ struct Sd91A4Host {
     }
 };
 
-struct Sd91A4List {
-    u8 pad0[0x330];
-    s32 unk330;
-    u8 pad334[8];
-    s32 unk33C;
-    inline void DeleteItem(s32 idx, float t) { ((paf::PhXmList *)(this))->DeleteItem(idx, t); }
-    inline void ShowItems(float t, float d) { ((paf::PhXmList *)(this))->ShowItems(t, d); }
-    inline void SetOtherItemAlpha(float a, float t, float d) { ((paf::PhXmList *)(this))->SetOtherItemAlpha(a, t, d); }
-};
-
 struct Sd91A4Sub58 {
     u8 pad0[0x1C];
     void *f1C;
@@ -61,13 +51,13 @@ struct Sd91A4 {
     void *f28;
     void *f2C;
     u8 pad30[8];
-    Sd91A4List *f38;
+    paf::PhXmList *f38;
 };
 
 extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     if (o == 0) return;
-    Sd91A4List *l = o->f38;
-    l->DeleteItem(l->unk330 != 0 ? l->unk33C : -1, 0.0f);
+    paf::PhXmList *l = o->f38;
+    l->DeleteItem(l->itemCount != 0 ? l->curIndex : -1, 0.0f);
     o->f38->ShowItems(200.0f, 0.0f);
     func_00010260(o->f2C);
     func_00010104(2, false);
@@ -80,7 +70,8 @@ extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     sceVshCommonGui_4016357A((vsh::ContentInfo *)o->f20->f58->f1C, 0.0f, 0.0f);
 L_no_ci:
     if (func_00009FAC((SuStateObj *)(o->f28)) == 0) goto L_done;
-    o->f38->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+    l = o->f38;
+    l->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
     {
         void *root = o->f1C->GetView()->PageRoot((const char *)&D_000223C8);
         if (__builtin_expect(root != 0, 0)) {

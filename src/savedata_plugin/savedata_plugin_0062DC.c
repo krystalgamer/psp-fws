@@ -807,17 +807,16 @@ void func_000077F8(SuPageCtx *arg0) {
         func_000065FC(0xF);
         SuHost *v1c = arg0->host;
         paf::View *view = (paf::View *)(void *)v1c->GetView24();
-        void *root = view->PageRoot((const char *)&D_000221AC);
-        s32 w = ((SuWidget *)(root))->unk1D0;
+        paf::PhScene *root = view->PageRoot((const char *)&D_000221AC);
+        s32 w = root->unk1D0;
         s32 d2c = (s32)arg0->unk2C;
         v1c = arg0->host;
         s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_00022254, -1);
-        struct { VWStr s; s32 pad[6]; } sp;
+        struct { Str_000020C4 s; s32 pad[6]; } sp;
         sp.s.buf = (u16 *)&PRX_ZERO;
         sp.s.len = 0;
         sp.s.Assign((const u16 *)txt);
         func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 2, 1, (s32)arg0);
-        ((Str_000020C4 *)&sp)->~Str_000020C4();
     }
 }
 #else
@@ -830,9 +829,9 @@ void func_00008C2C(void *arg0, void *arg1) {
 
 void func_00007900(s32 arg0, SuPageCtx *arg1) {
     SuHost *temp_a0;
-    void *temp_v0;
+    paf::PhScene *temp_v0;
 
-    if ((arg1 != NULL) && (func_00010260((s32)arg1->unk2C), temp_a0 = arg1->host, temp_v0 = ((M2C_UNK) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
+    if ((arg1 != NULL) && (func_00010260((s32)arg1->unk2C), temp_a0 = arg1->host, temp_v0 = temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_000221AC)), (temp_v0 != NULL))) {
         if (arg0 == 0) {
             func_00007984(temp_v0, arg1);
         } else {
@@ -841,14 +840,14 @@ void func_00007900(s32 arg0, SuPageCtx *arg1) {
     }
 }
 
-void func_00007984(void * arg0, SuPageCtx *arg1) {
+void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1) {
     SuHost *temp_a0;
 
     func_00010104(3, 1);
     func_000065FC(3);
     temp_a0 = arg1->host;
     Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0((s32)arg1->unk2C, ((SuWidget *)(arg0))->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 
 #if FW_VERSION == 100
@@ -1030,7 +1029,7 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
         s32 unused[4];
         *(u16 **) &s = (u16 *) &PRX_ZERO;
         *((s32 *) &s + 1) = 0;
-        ((VWStr *) &s)->Assign(msg);
+        s.Assign(msg);
         func_0000D7B0(dlg, parent, (s32) &s, 2, (s32) func_00009438, 2, 0, (s32) self);
     } else {
         func_00010104(1, 0);
@@ -1209,7 +1208,7 @@ void func_00009BA0(SuPageCtx *arg0) {
     if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_a0 = arg0->host, temp_v0 = ((M2C_UNK) temp_a0->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
-        func_00007984((void *)temp_v0, arg0);
+        func_00007984((paf::PhScene *) temp_v0, arg0);
     }
 }
 

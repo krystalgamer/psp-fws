@@ -184,8 +184,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
 void Class_000212C0::LoadTexture() {
     paf::SurfaceRCPtr<paf::Surface> *d = &tex;
     *(s32 *)((char *)this + 0x18) = 0;
-    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
-    paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)v)->GetTexture("icon_loading");
+    paf::View *v = ((paf::View *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
+    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
     func_00005A64(d, *(void **)&t);
 }
 #else

@@ -226,7 +226,7 @@
     "func_00007688": "s32 func_00007688(void);",
     "func_00007798": "void func_00007798(s32 arg0, void *arg1);",
     "func_00007900": "#if FW_VERSION == 100\nvoid func_00007900(s32 arg0, void *arg1);\n#endif",
-    "func_00007984": "void func_00007984(void *arg0, void *arg1);",
+    "func_00007984": "#ifdef __cplusplus\nvoid func_00007984(paf::PhScene *arg0, SuPageCtx *arg1);\n#else\nvoid func_00007984(void *arg0, SuPageCtx *arg1);\n#endif",
     "func_000081E4": "void func_000081E4(void *arg0, s32 arg1);",
     "func_00008448": "void func_00008448(void *arg0);",
     "func_00008494": "void func_00008494(void *arg0);",
