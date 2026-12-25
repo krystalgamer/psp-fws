@@ -6,9 +6,20 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#if FW_VERSION == 100
+#define PAFMINI_OWN_func_00049EAC
+#define PAFMINI_OWN_func_0003DEDC
+#endif
 #include "pafmini_decls.h"
 #if FW_VERSION == 100
 #include "pafmini_appear_anim.h"
+
+struct PhSText_788F8;
+struct PhSPrimExt_788F8;
+extern "C" {
+s32 func_00049EAC(PhSText_788F8 *, s32, vec4 *);
+s32 func_0003DEDC(PhSPrimExt_788F8 *, s32, s32 *);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -127,11 +138,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078894);
 #endif
 
 void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
-    const struct Unk_scePaf_D4C6CC7A_0 *c = (const struct Unk_scePaf_D4C6CC7A_0 *) &v;
-    D_000E2000.unk0 = (s32) c->unk0;
-    D_000E2000.unk4 = (s32) c->unk4;
-    D_000E2000.unk8 = (s32) c->unk8;
-    D_000E2000.unkC = (s32) c->unkC;
+    D_000E2000 = v;
 }
 
 #if FW_VERSION >= 150
@@ -176,7 +183,13 @@ struct PhSRender_788F8 : public paf::PhSRender {
 struct PhSText_788F8 {
     u8 p0[0xC];
     bool f0C;
-    u8 pD[0x190 - 0xD];
+    u8 pD[3];
+    float f10;
+    u8 p14[0x130 - 0x14];
+    float f130;
+    u8 p134[0x148 - 0x134];
+    float f148;
+    u8 p14C[0x190 - 0x14C];
     static void *operator new(u32 sz) { return (void *)(s32)::operator new(sz); }
     PhSText_788F8(void *sr, s32 a) { func_0006075C(this, sr, a); }
 };
@@ -184,7 +197,9 @@ struct PhSText_788F8 {
 struct PhSPrim_788F8 {
     u8 p0[0xC];
     bool f0C;
-    u8 pD[0x13];
+    u8 pD[3];
+    float f10;
+    u8 p14[0xC];
     vec4 f20;
     vec4 f30;
     vec4 f40;
@@ -198,8 +213,10 @@ struct PhSPrimExt_788F8 {
     u8 p0[0xC];
     bool f0C;
     u8 pD[3];
-    s32 f10;
-    u8 p14[0x2C];
+    float f10;
+    u8 p14[0xC];
+    vec4 f20;
+    vec4 f30;
     vec4 f40;
     u8 p50[0x3C0 - 0x50];
     PhSPrimExt_788F8(void *sr) { func_0003DDCC(this, sr); }
@@ -214,9 +231,15 @@ struct PhAppear_788F8 {
     virtual void key_anchor();
 };
 
+/* start and end value of one animated property */
+struct AnimRange {
+    vec4 from;
+    vec4 to;
+};
+
 struct PhAppearXmItem_Ctor : public PhAppear_788F8 {
     PhSPrim_788F8 p20;
-    void *pE0;
+    PhSPrim_788F8 *pE0;
     u8 padE4[0xC];
     PhSPrim_788F8 pF0;
     void *p1B0;
@@ -236,7 +259,10 @@ struct PhAppearXmItem_Ctor : public PhAppear_788F8 {
     PhSPrim_788F8 p810;
     PhSPrimExt_788F8 p8D0;
     PhSPrim_788F8 pC90;
-    void *pD50_0, *pD50_1, *pD50_2, *pD50_3, *pD50_4, *pD50_5, *pD50_6, *pD50_7;
+    PhSPrim_788F8 *pD50_0;
+    void *pD50_1;
+    PhSPrim_788F8 *pD50_2, *pD50_3, *pD50_4;
+    void *pD50_5, *pD50_6, *pD50_7;
     u8 pD70[0x7C0];
     bool f1530;
     u8 pad1531[3];
@@ -263,6 +289,7 @@ struct PhAppearXmItem_Ctor : public PhAppear_788F8 {
     Vec4_788F8 f15F0;
 
     PhAppearXmItem_Ctor(void *own);
+    s32 InitAnim(s32 id, AnimRange *anim, const vec4 &to);
     virtual void key_anchor();
 };
 
@@ -3100,7 +3127,397 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000999B8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009600C);
+extern "C" vec4 &func_0008A568(vec4 &, const vec4 &);         /* operator+= */
+
+static inline void set4_9600C(vec4 &v, float a) {
+    v.x = a;
+    v.y = a;
+    v.z = a;
+    v.w = a;
+}
+
+static inline bool exists(const PhSText_788F8 *p) { return p != 0; }
+
+static inline float text_f148(PhSText_788F8 *p) {
+    float r = 0.0f;
+    if (p) {
+        r = p->f148;
+    }
+    return r;
+}
+
+static inline float text_f130(PhSText_788F8 *p) {
+    float r = 0.0f;
+    if (p) {
+        r = p->f130;
+    }
+    return r;
+}
+
+static inline float text_f10(PhSText_788F8 *p) {
+    return exists(p) ? p->f10 : 0.0f;
+}
+
+static inline vec4 prim_f20(PhSPrim_788F8 *p) {
+    vec4 v;
+    if (p) {
+        v = p->f20;
+    } else {
+        set4_9600C(v, 0.0f);
+    }
+    return v;
+}
+
+static inline vec4 prim_f30(PhSPrim_788F8 *p) {
+    vec4 v;
+    if (p) {
+        v = p->f30;
+    } else {
+        set4_9600C(v, 0.0f);
+    }
+    return v;
+}
+
+static inline float signed_speed(float x, float s) {
+    if ((x < 0.0f ? s : s * 0.0f) != 0.0f) {
+        return -x;
+    }
+    return x;
+}
+
+/* fills in the start and end values of animation `id`; -1 if there is no such animation */
+s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
+    switch (id) {
+    case 0x100000A: {
+        anim[0x02].from = p20.f30;
+        anim[0x03].from = p20.f40;
+        anim[0x03].to = mkv_788F8(1.0f, 1.0f, 1.0f, 1.0f);
+        anim[0x06].from = prim_f30(pE0);
+        anim[0x04].from = pF0.f40;
+        anim[0x04].to = mkv_788F8(1.0f, 1.0f, 1.0f, 1.0f);
+        anim[0x05].from = p8D0.f30;
+        anim[0x07].from = p2C0.f30;
+        anim[0x08].from = D_000E2000;
+        anim[0x09].from = D_000E2000;
+        anim[0x08].to = D_000E2000;
+        anim[0x09].to = D_000E2000;
+        vec4 tmp = D_000E2000;
+        if (p280) {
+            func_00049EAC(p280, 0x25, &tmp);
+        }
+        anim[0x08].from.w = tmp.w;
+        anim[0x09].from.w = tmp.w;
+        if (p284) {
+            func_00049EAC(p284, 0x25, &anim[0x0A].from);
+            func_00049EAC(p284, 0x26, &anim[0x0B].from);
+        } else {
+            anim[0x0A].from = f15F0;
+            anim[0x0B].from = f15F0;
+        }
+        anim[0x0A].to = f15F0;
+        anim[0x0B].to = f15F0;
+        if (p288) {
+            func_00049EAC(p288, 0x25, &anim[0x0C].from);
+            func_00049EAC(p288, 0x26, &anim[0x0D].from);
+        } else {
+            anim[0x0C].from = f15F0;
+            anim[0x0D].from = f15F0;
+        }
+        anim[0x0C].to = f15F0;
+        anim[0x0D].to = f15F0;
+        anim[0x0E].from = pC90.f40;
+        if (pD50_0) {      /* identical arms: reproduces the original source */
+            anim[0x0E].to = mkv_788F8(1.0f, 1.0f, 1.0f, 1.0f);
+        } else {
+            anim[0x0E].to = mkv_788F8(1.0f, 1.0f, 1.0f, 1.0f);
+        }
+        if (pD50_0) {
+            anim[0x10].from = pD50_0->f40;
+            anim[0x10].to = pD50_0->f40;
+            anim[0x10].to.w = 0.8f;
+        }
+        break;
+    }
+    case 0x100000B: {
+        float a;
+        anim[0x11].from = p20.f30;
+        anim[0x12].from = p20.f40;
+        anim[0x12].to = mkv_788F8(1.0f, 1.0f, 1.0f, 1.0f);
+        anim[0x15].from = prim_f30(pE0);
+        anim[0x13].from = pF0.f40;
+        anim[0x13].to = mkv_788F8(1.0f, 1.0f, 1.0f, 0.0f);
+        anim[0x14].from = p8D0.f30;
+        anim[0x16].from = p2C0.f30;
+        switch (f1544) {
+        case 0x10000:
+            a = 0.0f;
+            break;
+        case 0x20000:
+        default:
+            a = 1.0f;
+            break;
+        case 0x30000:
+            a = 0.45f;
+            break;
+        }
+        anim[0x19].from = D_000E2000;
+        anim[0x1A].from = D_000E2000;
+        vec4 tmp = D_000E2000;
+        if (p280) {
+            func_00049EAC(p280, 0x25, &tmp);
+        }
+        anim[0x19].from.w = tmp.w;
+        anim[0x1A].from.w = tmp.w;
+        anim[0x19].to = D_000E2000;
+        anim[0x1A].to = D_000E2000;
+        anim[0x19].to.w = anim[0x1A].to.w = a;
+        if (p284) {
+            func_00049EAC(p284, 0x25, &anim[0x1B].from);
+            func_00049EAC(p284, 0x26, &anim[0x1C].from);
+        } else {
+            anim[0x1B].from = f15F0;
+            anim[0x1C].from = f15F0;
+        }
+        anim[0x1B].to = f15F0;
+        anim[0x1C].to = f15F0;
+        anim[0x1B].to.w = anim[0x1C].to.w = a;
+        if (p288) {
+            func_00049EAC(p288, 0x25, &anim[0x1D].from);
+            func_00049EAC(p288, 0x26, &anim[0x1E].from);
+        } else {
+            anim[0x1D].from = f15F0;
+            anim[0x1E].from = f15F0;
+        }
+        anim[0x1D].to = f15F0;
+        anim[0x1E].to = f15F0;
+        anim[0x1D].to.w = anim[0x1E].to.w = a;
+        anim[0x1F].from = pC90.f40;
+        anim[0x1F].to = mkv_788F8(1.0f, 1.0f, 1.0f, 0.0f);
+        if (pD50_0) {
+            anim[0x21].from = pD50_0->f40;
+            anim[0x21].to = pD50_0->f40;
+            anim[0x21].to.w = 0.0f;
+        }
+        break;
+    }
+    case 0x100000C:
+        set4_9600C(anim[0x30].from, pF0.f10);
+        anim[0x30].to = to;
+        break;
+    case 0x100000E:
+        set4_9600C(anim[0x00].from, p8D0.f10);
+        set4_9600C(anim[0x00].to, 1.0f);
+        break;
+    case 0x100000F:
+        set4_9600C(anim[0x01].from, p8D0.f10);
+        set4_9600C(anim[0x01].to, 0.0f);
+        break;
+    case 0x1000010:
+        anim[0x25].from = f15A0;
+        anim[0x25].to = to;
+        break;
+    case 0x1000011: {
+        anim[0x22].from = D_000E2000;
+        anim[0x22].to = D_000E2000;
+        vec4 tmp = D_000E2000;
+        if (p280) {
+            func_00049EAC(p280, 0x25, &tmp);
+        }
+        anim[0x22].from.w = tmp.w;
+        anim[0x22].to.w = to.x;
+        if (p284) {
+            func_00049EAC(p284, 0x25, &tmp);
+        } else {
+            tmp = f15F0;
+        }
+        anim[0x23].from = tmp;
+        anim[0x23].to = f15F0;
+        anim[0x23].to.w = to.y;
+        break;
+    }
+    case 0x1000012:
+        set4_9600C(anim[0x24].from, text_f10(p288));
+        anim[0x24].to = to;
+        break;
+    case 0x1000016: {
+        s32 mode;
+        anim[0x26].from = p20.f30;
+        anim[0x26].to = to;
+        anim[0x27].from = p2C0.f30;
+        anim[0x27].to = to;
+        func_0003DEDC(&p2C0, 0x19, &mode);
+        if (mode == 3) {
+            func_0008A568(anim[0x27].to, f15D0);
+        }
+        anim[0x28].from = p8D0.f30;
+        anim[0x28].to = to;
+        func_0003DEDC(&p8D0, 0x19, &mode);
+        if (mode == 3) {
+            func_0008A568(anim[0x28].to, f15E0);
+        }
+        break;
+    }
+    case 0x1000017:
+        anim[0x2A].from = p20.f20;
+        anim[0x2A].to = to;
+        anim[0x2B].from = prim_f20(pE0);
+        anim[0x2B].to = to;
+        if (f1538 == 3 || f1538 == 8) {
+            func_0008A568(anim[0x2B].to, mkv_788F8(-3.0f, -3.0f, 0.0f, 1.0f));
+        }
+        anim[0x2C].from = prim_f20(pD50_2);
+        anim[0x2C].to = to;
+        anim[0x2D].from = prim_f20(pD50_3);
+        anim[0x2D].to = to;
+        anim[0x2E].from = prim_f20(pD50_4);
+        anim[0x2E].to = to;
+        switch (f1550) {
+        case 1:
+            func_0008A568(anim[0x2C].to, mkv_788F8(0.0f, 0.0f, 0.0f, 1.0f));
+            break;
+        case 2:
+            func_0008A568(anim[0x2C].to, mkv_788F8(4.0f, 0.0f, 0.0f, 1.0f));
+            func_0008A568(anim[0x2D].to, mkv_788F8(-4.0f, 0.0f, 0.0f, 1.0f));
+            break;
+        case 3:
+            func_0008A568(anim[0x2C].to, mkv_788F8(8.0f, 0.0f, 0.0f, 1.0f));
+            func_0008A568(anim[0x2D].to, mkv_788F8(0.0f, 0.0f, 0.0f, 1.0f));
+            func_0008A568(anim[0x2E].to, mkv_788F8(-8.0f, 0.0f, 0.0f, 1.0f));
+            break;
+        }
+        anim[0x2F].from = p1C0.f20;
+        anim[0x2F].to = to + f15C0;
+        break;
+    case 0x1000014:
+        anim[0x37].from = pC90.f20;
+        anim[0x37].to = mkv_788F8(-55.0f, 0.0f, 0.0f, 1.0f);
+        anim[0x38].from = anim[0x38].to = pC90.f30;
+        anim[0x38].to.x = 395.0f;
+        break;
+    case 0x1000015:
+        anim[0x39].from = pC90.f20;
+        anim[0x39].to = mkv_788F8(35.0f, 0.0f, 0.0f, 1.0f);
+        anim[0x3A].from = anim[0x3A].to = pC90.f30;
+        anim[0x3A].to.x = 305.0f;
+        break;
+    case 0x1000018:
+        anim[0x3B].from = p1C0.f40;
+        anim[0x3B].to = to;
+        break;
+    case 0x100001A: {
+        if (anim[0x3C].from.x == 0.0f) {
+            anim[0x3C].from.x = 1.0f;
+        }
+        if (anim[0x3C].from.y == 0.0f) {
+            anim[0x3C].from.y = 1.0f;
+        }
+        anim[0x3C].from.w = to.w;
+        float s = 60.0f / anim[0x3C].from.x;
+        anim[0x3C].to.x = signed_speed(to.x, s);
+        anim[0x3C].to.y = 0.0f;
+        break;
+    }
+    case 0x100001B:
+        break;
+    case 0x100001D: {
+        vec4 tmp;
+        float ofs;
+        float w = text_f148(p280);
+        float x = to.x;
+        float dir = to.y;
+        float m = text_f130(p280);
+        if (exists(p280)) {
+            func_00049EAC(p280, 0x12, &tmp);
+        } else {
+            set4_9600C(tmp, 0.0f);
+        }
+        ofs = tmp.x;
+        if (dir > 0.0f) {
+            if (x < w) {
+                x = w + (m - w) + (ofs + x);
+            }
+        } else if (dir < 0.0f) {
+            if (x > w) {
+                x = w - (ofs + w) + (x - m);
+            }
+        }
+        anim[0x3D].to.x = w;
+        anim[0x3D].to.y = x;
+        anim[0x3D].from.x = m;
+        anim[0x3D].from.y = ofs;
+        w = text_f148(p284);
+        x = to.z;
+        dir = to.w;
+        m = text_f130(p284);
+        if (exists(p284)) {
+            func_00049EAC(p284, 0x12, &tmp);
+        } else {
+            set4_9600C(tmp, 0.0f);
+        }
+        ofs = tmp.x;
+        if (dir > 0.0f) {
+            if (x < w) {
+                x = w + (m - w) + (ofs + x);
+            }
+        } else if (dir < 0.0f) {
+            if (x > w) {
+                x = w - (ofs + w) + (x - m);
+            }
+        }
+        anim[0x3D].to.z = w;
+        anim[0x3D].to.w = x;
+        anim[0x3D].from.z = m;
+        anim[0x3D].from.w = ofs;
+        break;
+    }
+    case 0x100001E: {
+        anim[0x3D].to.x = text_f148(p280);
+        anim[0x3D].to.y = text_f148(p284);
+        anim[0x3D].to.z = to.x;
+        anim[0x3D].to.w = to.y;
+        anim[0x3D].from.x = (exists(p280) ? p280->f130 : 0.0f);
+        anim[0x3D].from.y = (exists(p284) ? p284->f130 : 0.0f);
+        vec4 tmp;
+        if (exists(p280)) {
+            func_00049EAC(p280, 0x12, &tmp);
+        } else {
+            set4_9600C(tmp, 0.0f);
+        }
+        anim[0x3D].from.z = to.z;
+        if (exists(p284)) {
+            func_00049EAC(p284, 0x12, &tmp);
+        } else {
+            set4_9600C(tmp, 0.0f);
+        }
+        anim[0x3D].from.w = to.w;
+        break;
+    }
+    case 0x100001F:
+        anim[0x31].from = f1560;
+        anim[0x31].to = to;
+        break;
+    case 0x1000020:
+        anim[0x32].from = f1570;
+        anim[0x32].to = to;
+        break;
+    case 0x1000021:
+        anim[0x33].from = f1580;
+        anim[0x33].to = to;
+        break;
+    case 0x1000022:
+        anim[0x34].from = f1590;
+        anim[0x34].to = to;
+        break;
+    case 0x1000024:
+    case 0x1000025:
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+/* alignment word, then the empty offset/typeinfo header of the vtable that follows */
+extern "C" const u32 pafmini_078748_rodata_pad[3] = {0, 0, 0};
 #endif
 
 #if FW_VERSION == 282
@@ -4097,7 +4514,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084058);
 
 void func_00084464(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
-        float *p = (float *) &D_000E2000;
+        float *p = &D_000E2000.x;
         p[0] = 0.73f;
         p[1] = 0.78f;
         p[2] = 0.82f;

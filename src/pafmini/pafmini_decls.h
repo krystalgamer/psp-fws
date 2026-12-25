@@ -442,13 +442,6 @@ struct D_000E164C_s {
     s32 unk4;
 };
 
-struct D_000E2000_s {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-};
-
 struct D_000E202C_s {
     s32 unk0;
     s32 unk4;
@@ -6181,7 +6174,9 @@ extern s32 D_000E1F08;
 extern s32 D_000E1F28;
 extern s32 D_000E1F2C;
 extern s32 D_000E1F30;
-extern struct D_000E2000_s D_000E2000;
+#ifdef __cplusplus
+extern vec4 D_000E2000;
+#endif
 extern struct D_000E202C_s D_000E202C;
 extern M2C_UNK D_000E2050;
 extern u8 D_000E20A0;
@@ -7373,7 +7368,9 @@ s32 func_0003DE84(s32, s32, s32);
 M2C_UNK func_0003DE84(s32);
 #endif
 #if FW_VERSION == 100
+#ifndef PAFMINI_OWN_func_0003DEDC
 int func_0003DEDC(int *, int, int *);
+#endif
 void func_0003E584(u32, u32);
 void func_0003EA60(void *);
 void func_000408E0(void *);
@@ -7595,7 +7592,9 @@ void func_00049968(void *);
 int func_00049D40(void *, int, int);
 int func_00049DA4(void *, int, int);
 int func_00049E08(void *, int, int);
+#ifndef PAFMINI_OWN_func_00049EAC
 int func_00049EAC(void *, int, int);
+#endif
 s32 func_00049FE8(s32, s32, s32);
 s32 func_0004A0A4(s32, s32, s32);
 s32 func_0004A184(s32, s32, float);

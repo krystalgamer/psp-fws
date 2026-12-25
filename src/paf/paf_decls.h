@@ -489,13 +489,6 @@ struct D_001A52C4_s {
     u8 ly;
 };
 
-struct D_001A7CC0_s {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-};
-
 struct D_001A7CEC_s {
     s32 unk0;
     s32 unk4;
@@ -8656,7 +8649,9 @@ extern s32 D_001A5BA0;
 extern s32 D_001A5BA4;
 extern s32 D_001A5BA8;
 extern u32 D_001A5C80;
-extern struct D_001A7CC0_s D_001A7CC0;
+#ifdef __cplusplus
+extern vec4 D_001A7CC0;
+#endif
 extern struct D_001A7CEC_s D_001A7CEC;
 extern M2C_UNK D_001A7D10;
 extern u8 D_001A7D60;
@@ -10644,7 +10639,9 @@ void func_000CE0A8(void *);
 int func_000CE480(void *, int, int);
 int func_000CE4E4(void *, int, int);
 int func_000CE548(void *, int, int);
+#ifndef PAF_OWN_func_000CE5EC
 int func_000CE5EC(void *, int, int);
+#endif
 s32 func_000CE7E4(s32, s32, s32);
 s32 func_000CE8C4(s32, s32, float);
 s32 func_000CE9D0(s32, s32, s32);
