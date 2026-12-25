@@ -45,6 +45,10 @@ typedef struct DdState {
     s8 unk5C;
 } DdState;
 
+#ifdef __cplusplus
+#include "paf.h"
+#endif
+
 typedef struct DdObj {
     s32 unk00;
     s32 unk04;
@@ -93,7 +97,7 @@ typedef struct DdObj {
     u8 pad158[0x60];
     s32 unk1B8;
     u8 pad1BC[0x10];
-    s32 unk1CC;
+    paf::PhWidget *unk1CC;
 } DdObj;
 
 #ifdef __cplusplus

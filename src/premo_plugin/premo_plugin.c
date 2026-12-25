@@ -1794,8 +1794,8 @@ s32 func_00002C68(void) {
     PremoObj *temp_v1;
 
     var_v0 = 0;
-    if (D_00027108 != 0) {
-        temp_v1 = (PremoObj *)(((PremoObj *)D_00027108)->unk64);
+    if (D_00027108 != NULL) {
+        temp_v1 = (PremoObj *)(D_00027108->unk64);
         if (temp_v1 != NULL) {
             var_v0 = temp_v1->unk344;
         }
