@@ -1567,7 +1567,7 @@ void func_0000DD2C(s32 arg0, SuJobCtx *arg1) {
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
+    arg1->unk14->unk21 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
@@ -2113,8 +2113,8 @@ void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     if (func_0000BC04((SuStateObj *)(o)) != 0) {
         return;
     }
-    if (((SuPageCtx *)(o->unk04))->unk51 == 0) {
-        ((SuPageCtx *)(o->unk04))->unk51 = 1;
+    if (o->unk04->unk51 == 0) {
+        o->unk04->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {

@@ -292,7 +292,7 @@ void func_00011EDC(s32 arg0, void *arg1) {
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *)((SuJobCtx *)arg1)->unk14)->unk21 = 0;
+    ((SuJobCtx *)arg1)->unk14->unk21 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);

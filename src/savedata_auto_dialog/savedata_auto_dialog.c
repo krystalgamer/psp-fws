@@ -4767,7 +4767,7 @@ void func_0000A5F0(s32 arg0, SuJobCtx *arg1) {
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
+    arg1->unk14->unk21 = 0;
 }
 
 void func_0000A670(SuVec *arg0) {

@@ -2738,8 +2738,13 @@ void func_00008804(void);
 #endif
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
+#if FW_VERSION == 100
+s32 func_00008DC4(SuWidget *, SuPageCtx *);
+s32 func_00008E98(SuWidget *, SuPageCtx *);
+#else
 s32 func_00008DC4(s32, s32);
 s32 func_00008E98(s32, s32);
+#endif
 void func_00009438(void * arg0, SuPageCtx *arg1);
 void func_00009478(M2C_UNK **arg0);
 M2C_UNK func_0000947C(void *, M2C_UNK);
