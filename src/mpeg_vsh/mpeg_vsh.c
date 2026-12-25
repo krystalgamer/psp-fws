@@ -340,7 +340,174 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000500);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+static const char mpegSemaName[] = "SceMpegMpegData";
+static const char mpegMagic[8] = "LIBMPEG";
+
+#define ALIGN64(x) (((u32)(x) + 0x3F) & ~0x3F)
+
+s32 sceMpegCreate(SceMpeg *mp, u8 *pData, s32 iSize, SceMpegRingbuffer *rb, s32 iFrameWidth, s32 iMode, void *pDdrTop) {
+    MpegSys *sys;
+    u8 *top;
+    s32 size1;
+    s32 size2;
+    s32 ret;
+    s32 i;
+    s32 j;
+
+    if (iSize < sceMpegQueryMemSize(iMode))
+        return SCE_MPEG_ERROR_OUT_OF_MEMORY;
+    func_000079D8(D_00007F0C);
+    top = pData;
+    memset(top, 0, iSize);
+    pData = (u8 *)ALIGN64(top);
+    sys = (MpegSys *)pData;
+    mp->sys = sys;
+    pData += sizeof(MpegSys);
+    sys->unkC = -1;
+    __builtin_memcpy(sys->magic, mpegMagic, sizeof(mpegMagic));
+    sys->mode = iMode;
+    __builtin_memcpy(sys->version, "001", 4);
+    if (func_00005CC4(1, 1, mpegSemaName, &sys->sema) != 0) {
+        func_00007A68(D_00007F0C);
+        return SCE_MPEG_ERROR_INTERNAL;
+    }
+    sys->rb = rb;
+    sys->pack = rb->pPack;
+    sys->rb->mp = mp;
+    sys->streams = (StreamEntry *)ALIGN64(pData);
+    pData += 0x704;
+    for (i = 0; i < 0x70; i++) {
+        sys->streams[i].tail = (AuNode2 *)-1;
+        sys->streams[i].head = (AuNode2 *)-1;
+        sys->streams[i].stream = (MpegStream *)-1;
+        sys->streams[i].num = 0;
+    }
+    sys->streams64 = (StreamEntry64 *)ALIGN64(pData);
+    pData += 0x1C04;
+    for (i = 0; i < 0x70; i++)
+        ;
+    sys->unk20 = pData;
+    pData += 0x8000;
+    memset(sys->unk20, 0, 0x8000);
+    sys->curList = 0;
+    pData += sizeof(AuList);
+    for (i = 0; i < 1; i++) {
+        AuList *l = &sys->lists[i];
+        AuNode *n = l->nodes;
+
+        l->num = 99;
+        for (j = 0; j < l->num; j++)
+            func_000052E4(&n[j], 0, 0, &n[j + 1], 0);
+        func_00004D20(&n[j - 1], 0);
+    }
+    pData = (u8 *)ALIGN64(pData);
+    sys->video = (VideoCtx *)pData;
+    pData += 0x80;
+    sys->info = (VideoInfo *)pData;
+    pData += 0x40;
+    sys->buf694 = (Buf694 *)pData;
+    pData += 0xC0;
+    sys->buf698 = pData;
+    pData += 0x80;
+    if (iMode == 3) {
+        sys->unk69C = (s32)pData;
+        pData += 0x540;
+    }
+    sys->edram = (s32)pData;
+    ret = func_00006050(&size1);
+    if (ret != 0)
+        goto end;
+    pData += ALIGN64(size1);
+    if (iMode != 3) {
+        /* identical arms: reproduces the original source */
+        if (pDdrTop == NULL) {
+            sys->unk67C = 2;
+            sys->val[0] = 0x4A000;
+            sys->flag[0] = 0;
+            sys->val[1] = 0x62400;
+            sys->flag[1] = 0;
+        } else {
+            sys->unk67C = 2;
+            sys->val[0] = 0x4A000;
+            sys->flag[0] = 0;
+            sys->val[1] = 0x62400;
+            sys->flag[1] = 0;
+        }
+        if (pDdrTop == NULL)
+            pDdrTop = (void *)0x09000000;
+    } else {
+        sys->flag[0] = 1;
+        sys->flag[1] = 1;
+        sys->val[0] = 0;
+        sys->val[1] = 0;
+    }
+    switch (iMode) {
+    case 0:
+        sys->unk6A4 = 1;
+        sys->unk6AC = 480;
+        sys->unk6B0 = 272;
+        sys->unk6B4 = 2;
+        sys->ddr = (s32)pDdrTop;
+        sys->unk6B8 = 0;
+        break;
+    case 1:
+    case 2:
+        sys->unk6A4 = 1;
+        sys->unk6AC = 480;
+        sys->unk6B0 = 272;
+        sys->unk6B4 = 1;
+        sys->ddr = (s32)pDdrTop;
+        sys->unk6B8 = 0;
+        break;
+    case 3:
+        sys->unk6A4 = 1;
+        sys->unk6AC = 720;
+        sys->unk6B0 = 480;
+        sys->unk6B4 = 3;
+        sys->unk6B8 = 1;
+        sys->ddr = (s32)pDdrTop;
+        break;
+    default:
+        sys->unk6A4 = 1;
+        sys->unk6AC = 480;
+        sys->unk6B0 = 272;
+        sys->unk6B4 = 1;
+        sys->ddr = (s32)pDdrTop;
+        sys->unk6B8 = 0;
+        break;
+    }
+    ret = func_00007BF0(sys->video, sys->info, sys->buf694, sys->buf698, sys->unk69C, &sys->edram, sys->ddr, sys->unk6AC, sys->unk6B0, sys->unk6B4, sys->unk6B8);
+    if (ret != 0) {
+        func_00007A68(D_00007F0C);
+        return ret;
+    }
+    ret = sceMpegBaseCscInit(iFrameWidth);
+    if (ret != 0) {
+        func_00007A68(D_00007F0C);
+        return ret;
+    }
+    sys->unk6C4 = (AudioCtx *)pData;
+    ret = func_00006428(&size2, iMode);
+    pData += 0x80;
+    if (ret != 0) {
+        func_00007A68(D_00007F0C);
+        return ret;
+    }
+    sys->unk6C0 = size2;
+    sys->unk6BC = (s32)pData;
+    pData += ALIGN64(size2);
+    if (pData < top + iSize)
+        goto end;
+    ret = SCE_MPEG_ERROR_OUT_OF_MEMORY;
+
+end:
+    func_00007A68(D_00007F0C);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegCreate);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -866,7 +1033,9 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001D60);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E54);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B68);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009BFC);
