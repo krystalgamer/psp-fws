@@ -428,7 +428,7 @@ int paf::PhWidget::ReorderChildren(const paf::PhWidget *child, const paf::PhWidg
     vfunc48(c1);
     {
         paf::PhWidgetChildren &list = children;
-        paf::PhWidget **end = 0;
+        paf::PhWidget **end = 0;    /* redundant: set again in the loop condition; reproduces the original source */
         WIter_FC it(list.data);
         for (; it != WIter_FC(end = list.data + list.count); it++) {
             if (*it == c2) {

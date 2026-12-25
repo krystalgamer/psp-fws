@@ -2127,7 +2127,7 @@ s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
     } else if (name == n->f138) {
         if (out != 0) {
             u8 *parentNode;
-            s32 res = func_00033ADC((u8 *) f1C, &parentNode);
+            s32 res = func_00033ADC((u8 *) f1C, &parentNode);    /* result never used: reproduces the original source */
             if (parentNode != 0) {
                 DispatchLock_153A8 lk;
                 *out = func_000095AC(f20, (s32) parentNode);

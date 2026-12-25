@@ -184,38 +184,8 @@ extern "C" Itq_00071FC4 *func_00071FC4(Itq_00071FC4 *r, Lsq_00071FC4 *l, Itq_000
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_000D98B8);
 
 #if FW_VERSION == 100
+#include "paf_appear.h"
 namespace paf {
-struct PhSRender;
-struct V4_BS {
-    float x, y, z, w;
-    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-};
-struct PhSPrimImpl {
-    void *vt;
-    u32 flags;
-    s32 f8;
-    bool fC;
-    u8 pad[0x13];
-    V4_BS pos;
-    u8 pad2[0x90];
-    PhSPrimImpl(PhSRender &r);
-    void SetPos(float ax, float ay, float az, float aw) {
-        flags |= 0x10000;
-        pos.set(ax, ay, az, aw);
-    }
-};
-struct PhAppearBase {
-    u8 pad[0x2C];
-    PhAppearBase(const PhWidget *w);
-    virtual ~PhAppearBase();
-};
-class PhAppearBtnShadow : public PhAppearBase {
-    PhSPrimImpl s30;
-    PhSPrimImpl sF0;
-public:
-    PhAppearBtnShadow(const PhWidget *w);
-    virtual ~PhAppearBtnShadow();
-};
 PhAppearBtnShadow::PhAppearBtnShadow(const PhWidget *w)
     : PhAppearBase(w), s30(*(PhSRender *)&D_000E1750), sF0(*(PhSRender *)&D_000E1750) {
     s30.fC = false;
