@@ -431,7 +431,38 @@ s32 func_0002E5C4(s32 *arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+/* one play item: clip name and its IN/OUT times */
+struct Out2E5FC {
+    u32 len;
+    char str[0x20];
+    u8 in[8];  /* 0x24 */
+    u8 out[8]; /* 0x2C */
+};
+
+extern "C" s32 func_0002E5FC(s32 *arg0, s32 idx, Out2E5FC *item) {
+    s32 p = func_0002E56C(arg0);
+
+    if (idx >= 0 && idx < func_0002F2C8(p + 6)) {
+        p += 8;
+        for (s32 i = 0; i < idx; i++) {
+            p = func_0002F2E0(p) + p + 4;
+        }
+        item->len = func_0002F2C8(p + 4);
+        const void *name = (const void *)(p + 6);
+        sce_paf_private_memcpy(item->str, name, item->len);
+        item->str[item->len] = '\0';
+        idx = (item->len & 1) + (s32)item->len; /* index reused for the padded name length */
+        s32 q = idx + p;
+        func_0002E0A8((VideoStateObj *)(item->in), q + 8);
+        func_0002E0A8((VideoStateObj *)(item->out), q + 0xE);
+        return 0;
+    }
+    return 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E5FC);
+#endif
 
 s32 func_0002E6CC(s32 *arg0, s32 *arg1) {
     *arg1 = func_0002F2C8(func_0002E598(arg0) + 4);
