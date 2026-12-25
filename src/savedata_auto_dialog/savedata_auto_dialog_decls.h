@@ -1003,6 +1003,12 @@ typedef struct __attribute__((packed)) SfTable {
     u32 dataTable;          /* 0xC */
     u32 count;
 } SfTable;
+typedef struct __attribute__((packed)) SfEntry {
+    SfIndexEntry *unk0;
+    u32 name;
+    u32 value;              /* 0x8 */
+    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
+} SfEntry;
 typedef struct __attribute__((packed)) SfFile {
     u32 flags;
     SfTable *table;
@@ -1013,15 +1019,9 @@ typedef struct __attribute__((packed)) SfFile {
     u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
     u8 unk20[0x14];
-    u32 entries;            /* 0x34 */
+    SfEntry *entries;       /* 0x34 */
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
-typedef struct __attribute__((packed)) SfEntry {
-    SfIndexEntry *unk0;
-    u32 name;
-    u32 value;              /* 0x8 */
-    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
-} SfEntry;
 /* the key-lookup context of func_0001AB90 */
 typedef struct SfKeyCtx {
     const char *key;
