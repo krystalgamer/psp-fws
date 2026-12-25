@@ -1631,36 +1631,36 @@ extern "C" void func_000FECAC(struct PafTextAppear *arg0) {
 extern "C" void func_000FEE04(char *p, s32 a, u8 b);
 void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, b); }
 
-void func_000FEE24(struct Unk_func_000FEE24_0 *arg0, s32 arg1, s32 arg2) {
-    func_000CE7E4((s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEE24(struct PafTextAppear280 *arg0, s32 arg1, s32 arg2) {
+    func_000CE7E4((s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEE40(struct Unk_func_000FEE40_0 *arg0, s32 arg1, float arg2) {
-    func_000CE8C4((s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEE40(struct PafTextAppear280 *arg0, s32 arg1, float arg2) {
+    func_000CE8C4((s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0, s32 arg1, s32 arg2) {
-    func_000CE9D0((s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEE5C(struct PafTextAppear280 *arg0, s32 arg1, s32 arg2) {
+    func_000CE9D0((s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEE78(struct Unk_func_000FEE78_0 *arg0, int arg1, int arg2) {
-    func_000CE480((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEE78(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE480((void *) (s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEE94(struct Unk_func_000FEE94_0 *arg0, int arg1, int arg2) {
-    func_000CE4E4((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEE94(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE4E4((void *) (s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0, int arg1, int arg2) {
-    func_000CE548((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEEB0(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE548((void *) (s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEECC(struct Unk_func_000FEECC_0 *arg0, int arg1, int arg2) {
-    func_000CE5EC((void *) (s32) ((struct PafTextAppear280 *) arg0)->stext, arg1, arg2);
+void func_000FEECC(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE5EC((void *) (s32) arg0->stext, arg1, arg2);
 }
 
-void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
-    func_000CECE4((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEEE8(struct PafTextAppear280 *arg0) {
+    func_000CECE4((s32) arg0->stext);
 }
 
 extern "C" s32 func_000FEF04(u8 *p, s32 a);

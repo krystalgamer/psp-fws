@@ -2641,7 +2641,11 @@ struct PafTextAppear {
     struct PafTextAppearVtbl *vptr;
     s32 owner;
     M2C_UNK *renderVptr;
+#if FW_VERSION >= 282
+    u8 padC[0x14];
+#else
     u8 padC[0x10];
+#endif
     s32 stext;
     u8 owned;
     u8 pad21[0x63];
@@ -2756,7 +2760,7 @@ struct PafMenuListObj {
     u8 pad360[0x30];
     struct PafMenuListObj *sub390;
     u8 pad394[0x368];
-    void **sub6FC;
+    struct PafMenuListVt **sub6FC;
 };
 
 struct PafItemParam {
@@ -7069,14 +7073,14 @@ void func_00022B5C(struct Unk_func_00022B5C_0 *arg0, s32 arg1);
 #ifdef __cplusplus
 M2C_UNK func_00022DF8(...);
 #endif
-s32 func_00023060(s32 arg0);
-s32 func_00023070(s32 arg0);
+s32 func_00023060(struct PafPngStruct *arg0);
+s32 func_00023070(struct PafPngStruct *arg0);
 void func_00023A7C(struct Unk_func_00023A7C_0 *arg0);
 void func_00023A94(struct Unk_func_00023A94_0 *arg0);
 void func_00023AAC(struct Unk_func_00023AAC_0 *arg0);
-s32 func_00023AC0(s32 arg0);
+s32 func_00023AC0(struct PafPngStruct *arg0);
 void func_00023AD8(struct Unk_func_00023AD8_0 *arg0);
-s32 func_00023AF0(s32 arg0);
+s32 func_00023AF0(struct PafPngStruct *arg0);
 s32 func_00025688(s32 arg0, s32 arg1);
 s32 *func_000256D0(void);
 void func_00025A28(s32 **arg0);
@@ -7837,7 +7841,11 @@ s32 func_0005BDC8(void *arg0);
 s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0);
 s32 func_0005BF80(s32, s32);
 #if FW_VERSION == 100
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#else
 void func_0005C1A8(s32 arg0, void *arg1, s32 arg2);
+#endif
 #endif
 #if FW_VERSION == 100
 void func_0005C234(s32 arg0, s32 arg1, s32 arg2);
@@ -7853,9 +7861,21 @@ void func_0005C368(s32 arg0, s32 arg1, s32 arg2);
 #endif
 void func_0005C394(s32 arg0, s32 arg1, s32 arg2);
 void func_0005C3C0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#else
 void func_0005C3EC(s32 arg0, void *arg1, s32 arg2);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0005C460(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#else
 void func_0005C460(s32 arg0, void *arg1, s32 arg2);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0005C4D4(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#else
 void func_0005C4D4(s32 arg0, void *arg1, s32 arg2);
+#endif
 void func_0005C55C(s32 arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
 void func_0005C5C8(s32 arg0, s32 arg1, paf::PhHandler *arg2);
@@ -8192,7 +8212,11 @@ void func_00070AF4(s32 arg0, s32 arg1, s32 arg2);
 void func_00070B14(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00070B34(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#else
 void func_00070B34(s32 arg0, void *arg1, s32 arg2);
+#endif
 #endif
 #if FW_VERSION == 100
 void func_00070BAC(s32 arg0, s32 arg1, s32 arg2);
@@ -8261,29 +8285,29 @@ M2C_UNK func_0007499C(s32);
 void func_000749E4(struct PafTextAppear *arg0, s32 arg1, bool arg2);
 #endif
 #if FW_VERSION == 100
-void func_00074A04(struct Unk_func_00074A04_0 *arg0, s32 arg1, s32 arg2);
-void func_00074A20(struct Unk_func_00074A20_0 *arg0, s32 arg1, float arg2);
-void func_00074A3C(struct Unk_func_00074A3C_0 *arg0, s32 arg1, s32 arg2);
-void func_00074A58(struct Unk_func_00074A58_0 *arg0, int arg1, int arg2);
-void func_00074A74(struct Unk_func_00074A74_0 *arg0, int arg1, int arg2);
-void func_00074A90(struct Unk_func_00074A90_0 *arg0, int arg1, int arg2);
-void func_00074AAC(struct Unk_func_00074AAC_0 *arg0, int arg1, int arg2);
+void func_00074A04(struct PafTextAppear *arg0, s32 arg1, s32 arg2);
+void func_00074A20(struct PafTextAppear *arg0, s32 arg1, float arg2);
+void func_00074A3C(struct PafTextAppear *arg0, s32 arg1, s32 arg2);
+void func_00074A58(struct PafTextAppear *arg0, int arg1, int arg2);
+void func_00074A74(struct PafTextAppear *arg0, int arg1, int arg2);
+void func_00074A90(struct PafTextAppear *arg0, int arg1, int arg2);
+void func_00074AAC(struct PafTextAppear *arg0, int arg1, int arg2);
 #else
-void func_00074A04(struct Unk_func_00074A04_0 *arg0);
-void func_00074A20(struct Unk_func_00074A20_0 *arg0);
-void func_00074A3C(struct Unk_func_00074A3C_0 *arg0);
-void func_00074A58(struct Unk_func_00074A58_0 *arg0);
-void func_00074A74(struct Unk_func_00074A74_0 *arg0);
-void func_00074A90(struct Unk_func_00074A90_0 *arg0);
-void func_00074AAC(struct Unk_func_00074AAC_0 *arg0);
+void func_00074A04(struct PafTextAppear *arg0);
+void func_00074A20(struct PafTextAppear *arg0);
+void func_00074A3C(struct PafTextAppear *arg0);
+void func_00074A58(struct PafTextAppear *arg0);
+void func_00074A74(struct PafTextAppear *arg0);
+void func_00074A90(struct PafTextAppear *arg0);
+void func_00074AAC(struct PafTextAppear *arg0);
 #endif
-void func_00074AC8(struct Unk_func_00074AC8_0 *arg0);
+void func_00074AC8(struct PafTextAppear *arg0);
 #if FW_VERSION == 100
 int func_00074B10(void *arg0, s32 arg1);
 #else
 void func_00074B10(void *arg0, s32 arg1);
 #endif
-void func_00074B34(struct Unk_func_00074B34_0 *arg0);
+void func_00074B34(struct PafTextAppear *arg0);
 #ifdef __cplusplus
 s32 func_00074B60(void);
 #endif

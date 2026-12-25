@@ -694,15 +694,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler16HandlePointEventEPNS_7
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* cxxp1) {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
+s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* ev) {
     u32 temp_a0;
 
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x1000B, (paf::PhEvent*) (arg1));
-    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
+    DoCallBack(0x1000B, ev);
+    temp_a0 = ev->type;
     if ((temp_a0 >> 0x10) & 1) {
-        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x40000);
+        ev->type = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x40000);
     }
     return 1;
 }
@@ -717,15 +715,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler18HandleCommandEventEPNS
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
+s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* ev) {
     u32 temp_a0;
 
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x2000E, (paf::PhEvent*) (arg1));
-    temp_a0 = ((struct PafEventFlags *) arg1)->flags4;
+    DoCallBack(0x2000E, ev);
+    temp_a0 = ev->type;
     if ((temp_a0 >> 0x10) & 1) {
-        ((struct PafEventFlags *) arg1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+        ev->type = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
     }
     return 1;
 }

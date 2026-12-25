@@ -1654,36 +1654,36 @@ void func_000749E4(struct PafTextAppear *arg0, s32 arg1, bool arg2) {
     func_00049FE8(arg0->stext, arg1, arg2);
 }
 
-void func_00074A04(struct Unk_func_00074A04_0 *arg0, s32 arg1, s32 arg2) {
-    func_0004A0A4(arg0->unk1C, arg1, arg2);
+void func_00074A04(struct PafTextAppear *arg0, s32 arg1, s32 arg2) {
+    func_0004A0A4(arg0->stext, arg1, arg2);
 }
 
-void func_00074A20(struct Unk_func_00074A20_0 *arg0, s32 arg1, float arg2) {
-    func_0004A184(arg0->unk1C, arg1, arg2);
+void func_00074A20(struct PafTextAppear *arg0, s32 arg1, float arg2) {
+    func_0004A184(arg0->stext, arg1, arg2);
 }
 
-void func_00074A3C(struct Unk_func_00074A3C_0 *arg0, s32 arg1, s32 arg2) {
-    func_0004A290(arg0->unk1C, arg1, arg2);
+void func_00074A3C(struct PafTextAppear *arg0, s32 arg1, s32 arg2) {
+    func_0004A290(arg0->stext, arg1, arg2);
 }
 
-void func_00074A58(struct Unk_func_00074A58_0 *arg0, int arg1, int arg2) {
-    func_00049D40((void *) arg0->unk1C, arg1, arg2);
+void func_00074A58(struct PafTextAppear *arg0, int arg1, int arg2) {
+    func_00049D40((void *) arg0->stext, arg1, arg2);
 }
 
-void func_00074A74(struct Unk_func_00074A74_0 *arg0, int arg1, int arg2) {
-    func_00049DA4((void *) arg0->unk1C, arg1, arg2);
+void func_00074A74(struct PafTextAppear *arg0, int arg1, int arg2) {
+    func_00049DA4((void *) arg0->stext, arg1, arg2);
 }
 
-void func_00074A90(struct Unk_func_00074A90_0 *arg0, int arg1, int arg2) {
-    func_00049E08((void *) arg0->unk1C, arg1, arg2);
+void func_00074A90(struct PafTextAppear *arg0, int arg1, int arg2) {
+    func_00049E08((void *) arg0->stext, arg1, arg2);
 }
 
-void func_00074AAC(struct Unk_func_00074AAC_0 *arg0, int arg1, int arg2) {
-    func_00049EAC((void *) arg0->unk1C, arg1, arg2);
+void func_00074AAC(struct PafTextAppear *arg0, int arg1, int arg2) {
+    func_00049EAC((void *) arg0->stext, arg1, arg2);
 }
 
-void func_00074AC8(struct Unk_func_00074AC8_0 *arg0) {
-    func_0004A5A4(arg0->unk1C);
+void func_00074AC8(struct PafTextAppear *arg0) {
+    func_0004A5A4(arg0->stext);
 }
 
 struct A_00074AE4 { char pad[0x1C]; char *q; };
@@ -1692,8 +1692,8 @@ extern "C" int func_00074AE4(A_00074AE4 *t, int a) { func_000481B0(a, t->q + 0x3
 
 extern "C" int func_00074B10(void *o_, s32 a) { char *o = (char *) o_; return func_0004A290(*(int *)(o + 0x1C), 0x12, a); }
 
-void func_00074B34(struct Unk_func_00074B34_0 *arg0) {
-    func_0004BE34(arg0->unk1C);
+void func_00074B34(struct PafTextAppear *arg0) {
+    func_0004BE34((struct Unk_func_0004BE34_0 *) arg0->stext);
 }
 
 void paf::MiconPointee::AddRef() {

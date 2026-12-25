@@ -2209,98 +2209,98 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEE04);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEE24(struct Unk_func_000FEE24_0 *arg0) {
-    func_000CE7E4((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEE24(struct PafTextAppear280 *arg0) {
+    func_000CE7E4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEE24(struct Unk_func_000FEE24_0 *arg0) {
-    func_000CE7E4(arg0->unk20);
+void func_000FEE24(struct PafTextAppear280 *arg0) {
+    func_000CE7E4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEE40(struct Unk_func_000FEE40_0 *arg0) {
-    func_000CE8C4((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEE40(struct PafTextAppear280 *arg0) {
+    func_000CE8C4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEE40(struct Unk_func_000FEE40_0 *arg0) {
-    func_000CE8C4(arg0->unk20);
+void func_000FEE40(struct PafTextAppear280 *arg0) {
+    func_000CE8C4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0) {
-    func_000CE9D0((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEE5C(struct PafTextAppear280 *arg0) {
+    func_000CE9D0((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0) {
-    func_000CE9D0(arg0->unk20);
+void func_000FEE5C(struct PafTextAppear280 *arg0) {
+    func_000CE9D0((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEE78(struct Unk_func_000FEE78_0 *arg0) {
-    func_000CE480((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEE78(struct PafTextAppear280 *arg0) {
+    func_000CE480((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEE78(struct Unk_func_000FEE78_0 *arg0) {
-    func_000CE480(arg0->unk20);
+void func_000FEE78(struct PafTextAppear280 *arg0) {
+    func_000CE480((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEE94(struct Unk_func_000FEE94_0 *arg0) {
-    func_000CE4E4((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEE94(struct PafTextAppear280 *arg0) {
+    func_000CE4E4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEE94(struct Unk_func_000FEE94_0 *arg0) {
-    func_000CE4E4(arg0->unk20);
+void func_000FEE94(struct PafTextAppear280 *arg0) {
+    func_000CE4E4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0) {
-    func_000CE548((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEEB0(struct PafTextAppear280 *arg0) {
+    func_000CE548((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0) {
-    func_000CE548(arg0->unk20);
+void func_000FEEB0(struct PafTextAppear280 *arg0) {
+    func_000CE548((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEECC(struct Unk_func_000FEECC_0 *arg0) {
-    func_000CE5EC((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEECC(struct PafTextAppear280 *arg0) {
+    func_000CE5EC((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEECC(struct Unk_func_000FEECC_0 *arg0) {
-    func_000CE5EC(arg0->unk20);
+void func_000FEECC(struct PafTextAppear280 *arg0) {
+    func_000CE5EC((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
-    func_000CECE4((s32) ((struct PafTextAppear280 *) arg0)->stext);
+void func_000FEEE8(struct PafTextAppear280 *arg0) {
+    func_000CECE4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
-    func_000CECE4(arg0->unk20);
+void func_000FEEE8(struct PafTextAppear280 *arg0) {
+    func_000CECE4((s32) arg0->stext);
 }
 #endif
 

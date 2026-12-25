@@ -382,21 +382,21 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_000437CC);
 #endif
 
 #if FW_VERSION >= 150
-s32 func_00023060(s32 arg0) {
+s32 func_00023060(struct PafPngStruct *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x400;
-    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
+    temp_v0 = arg0->transformations | 0x400;
+    arg0->transformations = temp_v0;
     return temp_v0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_00023070(s32 arg0) {
+s32 func_00023070(struct PafPngStruct *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x40000;
-    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
+    temp_v0 = arg0->transformations | 0x40000;
+    arg0->transformations = temp_v0;
     return temp_v0;
 }
 #endif
@@ -488,11 +488,11 @@ void func_000442D8(struct PafPngStruct *arg0) {
     arg0->transformations = (s32) (arg0->transformations | 0x1000);
 }
 
-s32 func_00023AC0(s32 arg0) {
+s32 func_00023AC0(struct PafPngStruct *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x1000;
-    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
+    temp_v0 = arg0->transformations | 0x1000;
+    arg0->transformations = temp_v0;
     return temp_v0;
 }
 #endif
@@ -514,11 +514,11 @@ void func_00023AD8(struct Unk_func_00023AD8_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150
-s32 func_00023AF0(s32 arg0) {
+s32 func_00023AF0(struct PafPngStruct *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((struct PafPngStruct *) arg0)->transformations | 0x4000;
-    ((struct PafPngStruct *) arg0)->transformations = temp_v0;
+    temp_v0 = arg0->transformations | 0x4000;
+    arg0->transformations = temp_v0;
     return temp_v0;
 }
 
