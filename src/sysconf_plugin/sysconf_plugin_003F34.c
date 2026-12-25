@@ -843,7 +843,7 @@ void func_00005014(void)
 }
 
 void func_00006F58(ScViewHolder *arg0) {
-    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (arg0->pageInfo->name));
+    D_0001F320->PageClose((char const*) (arg0->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 
@@ -951,11 +951,11 @@ void func_000053D0(paf::PhMenuList *w)
 }
 
 void func_00007744(void) {
-    void *temp_s1;
+    paf::View *temp_s1;
 
     temp_s1 = D_0001F320;
-    ((paf::View *) ((s32) temp_s1))->paf::View::PageOpen((char const*) (*(s32 *)((D_0001309C * 4) + (char *)&D_000130A0)), 0, 0);
-    ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) (*(s32 *)((D_0001309C * 4) + (char *)&D_000130A0)));
+    temp_s1->PageOpen((char const*) (*(s32 *)((D_0001309C * 4) + (char *)&D_000130A0)), 0, 0);
+    temp_s1->PageActivate((char const*) (*(s32 *)((D_0001309C * 4) + (char *)&D_000130A0)));
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B4C8);
