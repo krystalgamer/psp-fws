@@ -851,8 +851,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024364);
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 260
-s32 func_00024364(void *arg0) {
-    return ((VideoCoreStatus *)arg0)->unk99C;
+s32 func_00024364(VideoCoreStatus *arg0) {
+    return arg0->unk99C;
 }
 #endif
 
@@ -2058,7 +2058,7 @@ s32 func_00021BCC(Mp4StreamCtx *arg0, s32 arg1) {
 
 #if FW_VERSION < 260
 s32 func_00021BE8(Mp4StreamCtx *arg0) {
-    return ((VideoDemuxObj *)arg0->demux)->unk11C;
+    return arg0->demux->unk11C;
 }
 #endif
 
@@ -6452,8 +6452,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002AA88);
 #if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002B4A4);
 
-s32 func_0002B548(void *arg0) {
-    return ((VideoDemuxObj *)arg0)->unk304;
+s32 func_0002B548(VideoDemuxObj *arg0) {
+    return arg0->unk304;
 }
 #endif
 #if FW_VERSION < 271
