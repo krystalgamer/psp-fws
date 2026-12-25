@@ -727,11 +727,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD18);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001AD18(void ***arg0) {
-    void **temp_a0;
+void func_0001AD18(PhotoVtVer150M20 ***arg0) {
+    PhotoVtVer150M20 **temp_a0;
 
     temp_a0 = *arg0;
-    ((M2C_UNK (*)(void **))((PhotoVtVer150M20 *)(*temp_a0))->fn30)(temp_a0);
+    ((M2C_UNK (*)(PhotoVtVer150M20 **))(*temp_a0)->fn30)(temp_a0);
 }
 #endif
 
@@ -1295,11 +1295,11 @@ VStrN func_0001C328(PhNamed *o) {
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
 
-s32 func_0001C3E0(void **arg0) {
+s32 func_0001C3E0(PhotoVt **arg0) {
     void *sp0;
     s32 temp_s0;
 
-    ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*arg0))->fn08)(&sp0, arg0);
+    ((M2C_UNK (*)(void *, PhotoVt **))(*arg0)->fn08)(&sp0, arg0);
     temp_s0 = (s32) paf::Image::Open((const char *) sp0, 0, (paf::ImageFormat) 0, 0, 0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
@@ -1464,8 +1464,8 @@ void func_0001E714(void) {
 
 }
 
-void func_0001E71C(void **arg0) {
-    ((M2C_UNK (*)())((PhotoVtVer150M4 *)(*arg0))->fn18)();
+void func_0001E71C(PhotoVtVer150M4 **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn18)();
 }
 
 void func_0001E740(void) {
@@ -2259,11 +2259,11 @@ void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode) {
     operator delete(rec);
 }
 
-void func_0001AD18(void ***arg0) {
-    void **temp_a0;
+void func_0001AD18(PhotoVtVer150M20 ***arg0) {
+    PhotoVtVer150M20 **temp_a0;
 
     temp_a0 = *arg0;
-    ((M2C_UNK (*)(void **))((PhotoVtVer150M20 *)(*temp_a0))->fn30)(temp_a0);
+    ((M2C_UNK (*)(PhotoVtVer150M20 **))(*temp_a0)->fn30)(temp_a0);
 }
 
 // symbol: func_0001AD40

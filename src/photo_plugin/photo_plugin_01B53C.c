@@ -422,11 +422,11 @@ VStrN func_0001C328(PhNamed *o) {
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
 
-s32 func_0001C3E0(void **arg0) {
+s32 func_0001C3E0(PhotoVt **arg0) {
     void *sp0;
     s32 temp_s0;
 
-    ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*arg0))->fn08)(&sp0, arg0);
+    ((M2C_UNK (*)(void *, PhotoVt **))(*arg0)->fn08)(&sp0, arg0);
     temp_s0 = (s32) paf::Image::Open((const char *) sp0, 0, (paf::ImageFormat) 0, 0, 0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
