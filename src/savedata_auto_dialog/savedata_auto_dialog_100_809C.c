@@ -53,7 +53,7 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
     }
 }
 
-struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; u8 *unk20; u8 pad24[4]; u8 *unk28; u8 *unk2C; u8 pad30[8]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
+struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; SuListPage *unk20; u8 pad24[4]; u8 *unk28; u8 *unk2C; u8 pad30[8]; paf::PhXmList *unk38; u8 pad3C[0x1C]; s32 unk58; };
 extern const float D_0001FD54;
 extern const float D_0001FD58;
 
@@ -69,13 +69,13 @@ void func_0000817C(struct Sd817C *o) {
     float f = D_0001FD54;
     float g = D_0001FD58;
     o->unk38->ShowFade(f, 1, 0);
-    ((paf::PhXmList *) o->unk38)->SetOtherItemAlpha(g, f, 0.0f);
+    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
     o->unk38->BlinkStart(0.0f);
-    u8 *w5 = o->unk20;
+    SuListPage *w5 = o->unk20;
     o->unk2C[0x10] = 1;
-    ((SuJobCtx *)w5)->unk54 = -1;
+    w5->unk54 = -1;
     func_000059E4(w5);
     o->unk58 = 4;
 }
@@ -225,21 +225,21 @@ extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct 
 
 void SuPageCtx::UpdateSelection() {
     void **v;
-    void *r;
-    u8 *x;
+    SuListItem *r;
+    SdSaveEntry *x;
     s32 idx;
     paf::PhWidget *pg;
     if (this == 0) return;
     idx = this->list->itemCount != 0 ? this->list->curIndex : -1;
     if (idx < 0) return;
-    r = func_0000FC80((Class_00020098Ex *)this->pageMgr, idx);
+    r = (SuListItem *)func_0000FC80((Class_00020098Ex *)this->pageMgr, idx);
     if (r == 0) return;
-    x = (u8 *)((SuListItem *)r)->entry;
+    x = r->entry;
     if (x == 0) return;
-    this->RefreshPreview((((SdSaveEntry *)x)->state ^ 3) != 0);
+    this->RefreshPreview((x->state ^ 3) != 0);
         pg = this->host->GetView24()->PageRoot(D_0001FD5C);
     if (pg != 0) {
-        if (((SdSaveEntry *)x)->state == 3) {
+        if (x->state == 3) {
             func_00003390(pg, this);
         } else {
             pg->KillTimerCB(0xCA);

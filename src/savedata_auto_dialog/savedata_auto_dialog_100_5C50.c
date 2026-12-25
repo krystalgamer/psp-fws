@@ -543,9 +543,9 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
 s32 SuPageCtx::SetupList() {
     s32 n;
     s32 lim;
-    void *p = this->unk54;
+    SdSaveParam *p = this->unk54;
 
-    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -598,12 +598,12 @@ s32 func_00006F0C(struct Sd2738 *o) {
 s32 SuPageCtx::PopulateList() {
     s32 n;
     s32 idx;
-    void *p = this->unk54;
-    void *x;
+    SdSaveParam *p = this->unk54;
+    SuDialogFlag *x;
 
-    n = func_00009784((struct Obj_9784 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    n = func_00009784((struct Obj_9784 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
     x = this->unk24;
-    if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
+    if (x->unk29 != 0 && x->unk20 == 1) {
         n = func_00008E80((SuStateObj *)x);
     }
     this->pageMgr->InitNewEntry();
@@ -679,7 +679,7 @@ extern "C" void func_000074A4(s32 arg0, struct Sd74A4 *o, s32 arg2, s32 arg3);
 
 s32 func_00007308(struct Sd2738 *o, s32 a, s32 b) {
     s32 n = func_000092F0((SuStateObj *)(o->unk28));
-    s32 m = ((paf::PhXmList *)o->unk38)->unk334;
+    s32 m = o->unk38->unk334;
     if (n < m) {
         void *t = o->unk20;
         func_0000F76C((SuStateObj *)(t), func_000092F0((SuStateObj *)(o->unk28)));

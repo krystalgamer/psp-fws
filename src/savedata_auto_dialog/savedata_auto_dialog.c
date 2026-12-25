@@ -2085,7 +2085,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000022D0);
 void func_00001EC8(void *arg0, u32 err) {
     SuPageCtx *g = D_00020A20;
     s32 r = func_00002140(err, func_00001870(arg0));
-    ((SdSaveParam *)g->unk54)->result = r;
+    g->unk54->result = r;
     func_0000B1A4((s32) ((SuPageCtx *)(arg0))->jobMgr, (s32) func_00001EA4, (s32) arg0, 0);
 }
 #endif
@@ -2649,15 +2649,15 @@ s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
         SuHost *o = obj->host;
         paf::PhWidget *w = (paf::PhWidget *)obj->list;
         paf::View *view = o->GetView24();
-        void *item = (void *)obj2->item;
-        s32 kind = ((SuListItem *)item)->id;
+        SdSaveEntry *item = (SdSaveEntry *)obj2->item;
+        s32 kind = item->state;
         void *p = obj2;
         if (kind == 2) {
             func_0000DA54((paf::View *)((s32) view), (void **) w, obj2->curIndex);
         } else {
             u8 x;
             u8 lim = obj->unk50;
-            if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
+            if (lim != 0 && (x = item->unkA30) != 0 && x > lim) {
                 func_0000DC6C((paf::View *)((s32) view), (void **) w, obj2->curIndex);
             } else {
                 if (kind == 3) {
@@ -2694,7 +2694,7 @@ s32 SuPageCtx::RefreshPreview(u8 flag)
             }
             r = func_0000FC80(l, idx);
         } else {
-            r = ((SuPageCtx *)this->pageMgr)->unk5C;
+            r = this->pageMgr->unk5C;
             if (r == 0) {
                 return 0;
             }
@@ -3279,7 +3279,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
             void *item;
             SuWidget *c;
             s32 r;
-            void *ent;
+            SdSaveEntry *ent;
             if (obj->list->itemCount != 0) {
                 idx = obj->list->curIndex;
             }
@@ -3292,7 +3292,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
                     return;
                 }
             }
-            if (((SdSaveEntry *)ent)->state != 3) {
+            if (ent->state != 3) {
                 r = func_0000C5D0(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
                     c = (SuWidget *)(w->FindChild((const char *) r, 0));
