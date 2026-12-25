@@ -267,7 +267,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002A8AC);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002AB9C);
 
-void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 *arg1) {
+void func_0002AEE0(paf::PhWidget *arg0, struct Unk_func_0002AEE0_1 *arg1) {
     if (arg1->unk1C != 2) {
 
     } else {
@@ -278,7 +278,7 @@ void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 
             arg0->unk1FD = 1U;
             arg0->unk1FE = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->UpdateCameras();
     }
 }
 
