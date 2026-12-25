@@ -232,8 +232,19 @@ typedef struct GamePbpHeader {
 } GamePbpHeader;
 /* the PARAM.SFO values kept for an entry (0xF8 bytes) */
 typedef struct GameSfoInfo {
-    u32 w[0xF8 / 4];
+    char title[0x80];       /* +0x00: TITLE */
+    s32 parentalLevel;      /* +0x80: PARENTAL_LEVEL */
+    char discId[0x10];      /* +0x84: DISC_ID */
+    s32 discTotal;          /* +0x94: DISC_TOTAL */
+    s32 discNumber;         /* +0x98: DISC_NUMBER */
+    char discVersion[8];    /* +0x9C: DISC_VERSION */
+    s32 region;             /* +0xA4: REGION */
+    s32 bootable;           /* +0xA8: BOOTABLE */
+    char driverPath[0x40];  /* +0xAC: DRIVER_PATH */
+    char pspSystemVer[8];   /* +0xEC: PSP_SYSTEM_VER */
+    char category[4];       /* +0xF4: CATEGORY */
 } GameSfoInfo;
+typedef char chk_GameSfoInfo[(sizeof(GameSfoInfo) == 0xF8) ? 1 : -1];
 typedef struct GameItem {
     u32 magic;          /* +0x00: the EBOOT.PBP header */
     u32 version;
@@ -1445,7 +1456,7 @@ void func_00007850(GpPageMgr *arg0, s32 arg1);
 void func_0000786C(GpPageMgr *arg0, s32 arg1);
 s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
-s32 func_0000799C(s32 sfo, GameSfoInfo *out);
+s32 func_0000799C(void *sfo, GameSfoInfo *out);
 #ifdef __cplusplus
 s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *icon, void *data, u32 size);
 #else
@@ -1550,7 +1561,7 @@ void func_0000D650(s32 arg0, void *arg1);
 s32 func_0000D720(const void *a, const void *b);
 s32 func_0000D9A4(void *arg0);
 s32 func_0000DCB8(void *arg0, void *arg1, u32 arg2);
-s32 func_0000DFC8(void *arg0, s32 arg1, s32 *arg2);
+s32 func_0000DFC8(void *sfo, const char *name, void **entry);
 s32 func_0000E0DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000E3F0(void *arg0);
 s32 func_0000E50C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4);

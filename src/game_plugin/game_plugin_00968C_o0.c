@@ -798,32 +798,32 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000DEB0);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000DFC8(void *arg0, s32 arg1, s32 *arg2) {
+s32 func_0000DFC8(void *sfo, const char *name, void **entry) {
     void *spC;                                      /* compiler-managed */
     s32 sp10;                                       /* compiler-managed */
     s32 sp14;
-    *arg2 = 0;
-    if (arg0 == NULL) {
+    *entry = 0;
+    if (sfo == NULL) {
         sp14 = 0x80120000;
         sp14 |= 0x3;
-    } else if ((LE32(arg0, 0x0)) & 2) {
-        spC = arg0;
-        sp10 = func_0000C640((s32) spC, arg1);
+    } else if ((LE32(sfo, 0x0)) & 2) {
+        spC = sfo;
+        sp10 = func_0000C640((s32) spC, (s32) name);
         if (sp10 == 0) {
             sp14 = 0x80120000;
             sp14 |= 0x5;
         } else {
-            *arg2 = sp10;
+            *entry = sp10;
             goto block_9;
         }
     } else {
-        sp10 = arg0;
-        spC = func_0000C504((s32) sp10, arg1);
+        sp10 = sfo;
+        spC = func_0000C504((s32) sp10, (s32) name);
         if (spC == 0) {
             sp14 = 0x80120000;
             sp14 |= 0x5;
         } else {
-            *arg2 = spC;
+            *entry = spC;
 block_9:
             sp14 = 0;
         }
