@@ -454,9 +454,9 @@ s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
     s32 temp_a5;
     u8 temp_a3;
 
-    temp_a5 = ((u32) ((((FontHvCtx *)arg0)->unk1E4 * ((FontHvCtx *)arg0)->unk1E0) + 7) >> 3) * 2;
+    temp_a5 = ((u32) ((arg0->unk1E4 * arg0->unk1E0) + 7) >> 3) * 2;
     *arg1 = temp_a5;
-    temp_a3 = ((FontHvCtx *)arg0)->unk1E6;
+    temp_a3 = arg0->unk1E6;
     *arg1 = ((s32) ((temp_a5 + temp_a3) - 1) / (s32) temp_a3) * temp_a3;
     return 0;
 }
@@ -493,9 +493,9 @@ s32 func_00004254(struct Unk_func_00004254_0 *arg0, s32 *arg1) {
     s32 temp_a5;
     u8 temp_a3;
 
-    temp_a5 = ((u32) ((((FontHvCtx *)arg0)->unk1EC * ((FontHvCtx *)arg0)->unk1E8) + 7) >> 3) * 2;
+    temp_a5 = ((u32) ((arg0->unk1EC * arg0->unk1E8) + 7) >> 3) * 2;
     *arg1 = temp_a5;
-    temp_a3 = ((FontHvCtx *)arg0)->unk1EE;
+    temp_a3 = arg0->unk1EE;
     *arg1 = ((s32) ((temp_a5 + temp_a3) - 1) / (s32) temp_a3) * temp_a3;
     return 0;
 }
