@@ -5,8 +5,8 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-void func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg) {
-    ((paf::PhWidget *) w)->SetInterval(0x70, 16.0f, func_00016D5C, (void *) arg);
+void func_00016E94(paf::PhWidget *w, s32 arg1, s32 arg2, s32 arg) {
+    w->SetInterval(0x70, 16.0f, func_00016D5C, (void *) arg);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_016E94", D_0001FC58);
@@ -18,7 +18,7 @@ void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o)
         idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
-    s32 first = ((Class_00025160 *) *it)->unk10;
+    s32 first = (*it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
         func_0000BBD4((SdPreviewLoader *) o->unk50, (SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_0001FC80 *) *it)->unk1C)->name, first);
