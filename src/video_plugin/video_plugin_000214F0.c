@@ -7741,42 +7741,42 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DF54);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DFC8);
 #endif
 #if FW_VERSION == 152
-s32 func_0002DFC8(s32 *arg0) {
+s32 func_0002DFC8(void **file) {
     s32 var_s1;
 
     var_s1 = 0;
-    if (arg0 != NULL) {
-        var_s1 = ~sce_paf_private_fclose(*arg0) == 0;
-        func_0002F328((s32) arg0);
+    if (file != NULL) {
+        var_s1 = ~sce_paf_private_fclose(*file) == 0;
+        func_0002F328((s32) file);
     }
     return var_s1;
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_0002DFC8(s32 *arg0) {
+s32 func_0002DFC8(void **file) {
     s32 var_s1;
 
     var_s1 = 0;
-    if (arg0 != NULL) {
-        if (sce_paf_private_fclose(*arg0) == -1) {
+    if (file != NULL) {
+        if (sce_paf_private_fclose(*file) == -1) {
             var_s1 = 1;
         }
-        func_0002F328((s32) arg0);
+        func_0002F328((s32) file);
     }
     return var_s1;
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_0002E020(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    sce_paf_private_fread(arg0, arg1, arg2, *arg3);
+s32 func_0002E020(void *buf, u32 size, u32 count, void **file) {
+    return sce_paf_private_fread(buf, size, count, *file);
 }
 
-void func_0002E03C(s32 *arg0) {
-    sce_paf_private_fseek(*arg0);
+s32 func_0002E03C(void **file, s32 offset, s32 whence) {
+    return sce_paf_private_fseek(*file, offset, whence);
 }
 
-void func_0002E058(s32 *arg0) {
-    sce_paf_private_ftell(*arg0);
+s32 func_0002E058(void **file) {
+    return sce_paf_private_ftell(*file);
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002E074);

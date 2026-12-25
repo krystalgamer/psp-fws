@@ -3432,11 +3432,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000464C);
 #endif
 
 #if FW_VERSION == 100
-struct Buf46D0 { void *ptr; u32 size; };
-struct Img46D0 {
-    u8 pad0[0x7C];
-    s32 mode;
-};
 extern "C" s32 func_00004F5C(s32, Rc_00005294 *p);
 
 struct Rc46D0 {
@@ -3459,26 +3454,27 @@ struct RCPtr46D0 {
 
 struct Obj46D0 {
     u8 pad0[0x1B4];
-    void *pool;
-    void Method_46D0(paf::Surface **surfPtr, Img46D0 *img);
+    paf::SurfacePool *pool;
+    void Method_46D0(paf::Surface **surfPtr, paf::Image *img);
+    paf::SurfaceRCPtr<paf::Surface> LoadGIM(const char *path);
 };
 
-void Obj46D0::Method_46D0(paf::Surface **surfPtr, Img46D0 *img) {
-    paf::Image::ImageBuffer buf = ((paf::Image *)img)->ToCLUTBuffer(true);
+void Obj46D0::Method_46D0(paf::Surface **surfPtr, paf::Image *img) {
+    paf::Image::ImageBuffer buf = img->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
     RCPtr46D0 clut(0);
-    switch (img->mode) {
+    switch (img->attr.clutMode) {
     case 0:
     case 1:
     case 2: {
         Rc46D0 *c = (Rc46D0 *)operator new(0x28);
-        new (c) paf::SurfaceCLUT((paf::SurfacePool *)this->pool, (ImageMode)img->mode, buf.size >> 1);
+        new (c) paf::SurfaceCLUT(this->pool, img->attr.clutMode, buf.size >> 1);
         clut = c;
         break;
     }
     case 3: {
         Rc46D0 *c = (Rc46D0 *)operator new(0x28);
-        new (c) paf::SurfaceCLUT((paf::SurfacePool *)this->pool, (ImageMode)img->mode, buf.size >> 2);
+        new (c) paf::SurfaceCLUT(this->pool, img->attr.clutMode, buf.size >> 2);
         clut = c;
         break;
     }
@@ -3497,7 +3493,57 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000055A4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004810);
+#include "likely.h"
+extern const char D_00040DAC[];
+extern "C" {
+void *sce_paf_private_fopen(const char *, const char *);
+}
+
+/* read a GIM file into a new surface */
+paf::SurfaceRCPtr<paf::Surface> Obj46D0::LoadGIM(const char *path) {
+    paf::SurfaceRCPtr<paf::Surface> ret(0);
+    if (path != NULL) {
+        void *fp = sce_paf_private_fopen(path, D_00040DAC);
+        if (fp != NULL) {
+            sce_paf_private_fseek(fp, 0, 2);
+            u32 size = sce_paf_private_ftell(fp);
+            sce_paf_private_fseek(fp, 0, 0);
+            u8 *buf = new u8[size];
+            if (buf != NULL) {
+                sce_paf_private_fread(buf, size, 1, fp);
+                paf::Image *img = paf::Image::OpenGIM(buf, size);
+                if (img != NULL) {
+                    img->Load(true);
+                    void *mem = operator new(sizeof(paf::Surface));
+                    paf::ImageAttr *attr = &img->attr;
+                    paf::SurfacePool *pool = this->pool;
+                    ret = new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, attr->mode, (ImageOrder)1, false, 1);
+                    paf::Surface *surf = ret.ptr;
+                    if (unlikely(surf != NULL)) {
+                        paf::Image::ImageBuffer pixels = img->ToBuffer(true);
+                        ImageOrder order = attr->order;
+                        paf::Surface *s = ret.ptr;
+                        surf->Copy(0, pixels.ptr, order, s->PixelsToBytes(img->GetExtent().w));
+                        switch (attr->mode) {
+                        case 4:
+                        case 5:
+                        case 6:
+                        case 7: {
+                            paf::SurfaceRCPtr<paf::Surface> copy(ret);
+                            this->Method_46D0(&copy.ptr, img);
+                            break;
+                        }
+                        }
+                    }
+                    delete img;
+                }
+                delete[] buf;
+            }
+            sce_paf_private_fclose(fp);
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -4889,7 +4935,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B7FC);
 #endif
 
 #if FW_VERSION == 260
-void func_0000B7FC(s32 arg0) {
+void func_0000B7FC(void *arg0) {
     sce_paf_private_fclose(arg0);
 }
 #endif

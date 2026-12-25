@@ -762,7 +762,7 @@ fail:
     func_0002A138((VideoStateObj *) arg0);
 done:
     func_0002EFB8(d);
-    func_0002DFC8((s32 *) b);
+    func_0002DFC8((void **) b);
     arg0->err = 0;
 }
 
@@ -827,7 +827,7 @@ fail:
     func_0002A138((VideoStateObj *) arg0);
 done:
     func_0002EFB8(d);
-    func_0002DFC8((s32 *) b);
+    func_0002DFC8((void **) b);
     arg0->err = 0;
 }
 
