@@ -1232,68 +1232,136 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEv
 #endif
 
 #if FW_VERSION == 100
-struct FocusObj_C4AD8 {
+/* a widget that hands events to one of its children (the layout of paf::PhWidget from 0x1B0 on is not merged yet) */
+struct DispWidget {
+    struct Iter {
+        DispWidget **p;
+        Iter() {}
+        Iter(DispWidget **p_) : p(p_) {}
+        ~Iter() {}
+        Iter operator++(int) { Iter t(*this); p++; return t; }
+        Iter operator--(int) { Iter t(*this); p--; return t; }
+        Iter operator-(int n) const { Iter t(p - n); return Iter(t.p); }
+        bool operator!=(const Iter &o) const { return p != o.p; }
+        bool operator==(const Iter &o) const { return p == o.p; }
+        DispWidget *operator*() const { return *p; }
+    };
+    struct List {
+        DispWidget **data;
+        s32 count;
+        s32 capacity;
+        s32 size() const { return count; }
+        Iter begin() const { return Iter(data); }
+        Iter end() const { return Iter(data + count); }
+    };
+
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual s32 v5(void *);
+    virtual s32 HandleEvent(void *);
+    u8 pad04[0x10];
+    u32 flags;              /* 0x14; 0x80: can have the focus */
+    u8 pad18[0x1B0 - 0x18];
+    DispWidget *focus;      /* 0x1B0 */
+    List children;          /* 0x1B4 */
+    u8 pad1C0[0x1FC - 0x1C0];
+    bool destroyed;         /* 0x1FC */
+
+    s32 SetFocusChild(DispWidget *w);
+    DispWidget *FindFocusable(DispWidget *from, s32 unused, s32 dir);
 };
-struct It_C4AD8 {
-    void **p;
-    It_C4AD8() {}
-    It_C4AD8(void **p_) : p(p_) {}
-    It_C4AD8(const It_C4AD8 &o) : p(o.p) {}
-    ~It_C4AD8() {}
-    It_C4AD8 operator++(int) { It_C4AD8 t(*this); p++; return t; }
-    bool operator!=(const It_C4AD8 &o) const { return p != o.p; }
-    bool operator==(const It_C4AD8 &o) const { return p == o.p; }
-    void *operator*() const { return *p; }
-};
-struct Vec_C4AD8 {
-    void **data;
-    s32 size;
-    s32 cap;
-    It_C4AD8 begin() { return It_C4AD8(data); }
-    It_C4AD8 end() { return It_C4AD8(data + size); }
-};
-struct Disp_C4AD8 {
-    u8 pad[0x1B0];
-    FocusObj_C4AD8 *focus;
-    Vec_C4AD8 list;
-};
-struct W_C4AD8 : Disp_C4AD8 { s32 Method(FocusObj_C4AD8 *w); };
-s32 W_C4AD8::Method(FocusObj_C4AD8 *w) {
+
+s32 DispWidget::SetFocusChild(DispWidget *w) {
     if (w == 0) {
         return 0;
     }
     if (this->focus == w) {
         return 1;
     }
-    It_C4AD8 it = this->list.begin();
-    for (; it != this->list.end(); it++) {
+    Iter it = this->children.begin();
+    for (; it != this->children.end(); it++) {
         if (*it == w) {
             break;
         }
     }
-    if (it == this->list.end()) {
+    if (it == this->children.end()) {
         return 0;
     }
     paf::PhEvent ev(0x102, 0x100000, 0, 0, 0, 0, 0);
     if (this->focus != 0) {
-        this->focus->v5(&ev);
+        this->focus->HandleEvent(&ev);
     }
     ev.type = 0x110101;
     this->focus = w;
-    w->v5(&ev);
+    w->HandleEvent(&ev);
     return 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4AD8);
 #endif
 
+#if FW_VERSION == 100
+/* first focusable widget below this one; with `from`, the next one after it (dir 2 or 4) or before it */
+DispWidget *DispWidget::FindFocusable(DispWidget *from, s32 unused, s32 dir) {
+    DispWidget *none = 0;
+    if (this->children.size() == 0) {
+        return none;
+    }
+    Iter it = this->children.begin();
+    Iter end = this->children.end();
+    if (from == 0) {
+        for (; it != end; it++) {
+            if ((*it)->destroyed) {
+                continue;
+            }
+            if (((*it)->flags & 0x80) || (*it)->FindFocusable(0, 0, 0) != 0) {
+                return *it;
+            }
+        }
+        return 0;
+    }
+    while (*it != from) {
+        if (it == end) {
+            return 0;
+        }
+        it++;
+    }
+    end = it;
+    if (dir == 2 || dir == 4) {
+        do {
+            it++;
+            if (it == this->children.end()) {
+                it = this->children.begin();
+            }
+            if ((*it)->destroyed) {
+                continue;
+            }
+            if (((*it)->flags & 0x80) || (*it)->FindFocusable(0, 0, dir) != 0) {
+                return *it;
+            }
+        } while (it != end);
+    } else {
+        do {
+            if (it == this->children.begin()) {
+                it = this->children.end() - 1;
+            } else {
+                it--;
+            }
+            if ((*it)->destroyed) {
+                continue;
+            }
+            if (((*it)->flags & 0x80) || (*it)->FindFocusable(0, 0, dir) != 0) {
+                return *it;
+            }
+        } while (it != end);
+    }
+    return *it;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4C10);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0006C994(char *p, s32 i);
