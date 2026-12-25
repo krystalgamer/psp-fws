@@ -8,8 +8,8 @@
 #include "impose_decls.h"
 
 #if FW_VERSION < 282
-void func_00000000(u32 arg0) {
-    sceKernelSetEventFlag(*D_00018648, arg0);
+s32 func_00000000(u32 arg0) {
+    return sceKernelSetEventFlag(*D_00018648, arg0);
 }
 #endif
 
@@ -619,8 +619,8 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000E534);
 #endif
 
 #if FW_VERSION >= 282
-void func_00000000(u32 arg0) {
-    sceKernelSetEventFlag(D_0000F510->unk0, arg0);
+s32 func_00000000(u32 arg0) {
+    return sceKernelSetEventFlag(D_0000F510->unk0, arg0);
 }
 
 INCLUDE_ASM("nonmatchings/impose", func_00000028);
@@ -1092,7 +1092,7 @@ s32 sceImposeInit(void) {
         dst = 0;
     }
     sceRtcSetConf(G_IMPOSE->unk3C, G_IMPOSE->unk38, tz, dst);
-    sceRtcGetCurrentClockLocalTime(&G_IMPOSE->unkD4);
+    sceRtcGetCurrentClockLocalTime(&G_IMPOSE->clock);
 
     sceCtrlPeekBufferPositive(padBuf, 1);
     if (padBuf[1] & 0x80000) {
