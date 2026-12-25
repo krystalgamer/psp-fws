@@ -64,6 +64,16 @@ typedef struct SceImposeCtrl {
 
 
 typedef struct {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute; /* 0x8 */
+    u16 second;
+    u32 microsecond;
+} ScePspDateTime;
+
+typedef struct {
     s32 evfId;
     s32 thid;
     s32 fplId;
@@ -101,7 +111,7 @@ typedef struct {
 #endif
     s32 unk58;
     s32 unk5C;
-    s32 unk60;
+    u32 unk60;
     s32 unk64;
     s32 brightLevel;
     s32 unk6C;
@@ -147,16 +157,16 @@ typedef struct {
     s32 unkC8;
     s32 unkCC;
     s32 unkD0;
+#if FW_VERSION < 201
+    ScePspDateTime clock; /* 0xD4 */
+#else
     s32 unkD4;
     s32 unkD8;
     s32 unkDC;
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    s32 unkE0_102;
 #endif
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unkE0_150_0;
-#endif
+#if FW_VERSION >= 102
     s32 unkE0;
+#endif
     s32 unkE4;
     s32 unkE8;
 #if FW_VERSION >= 201
@@ -188,10 +198,12 @@ static inline void impFill(s32 x, s32 y, s32 width, s32 height)
     s32 i;
     s32 j;
     u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
-    for (j = 0; j < height; j++) {
+    for (j = 0;;) {
         for (i = 0; i < width / 4; i++)
             *dst++ = fill;
         dst += (G_IMPOSE->stride - width) / 4;
+        if (++j >= height)
+            return;
     }
 }
 
@@ -201,10 +213,12 @@ static inline void impBlit(s32 x, s32 y, s32 width, s32 height, const void *buf)
     const u64 *src = (const u64 *)buf;
     s32 i;
     s32 j;
-    for (j = 0; j < height; j++) {
+    for (j = 0;;) {
         for (i = 0; i < width / 4; i++)
             *dst++ = *src++;
         dst += (G_IMPOSE->stride - width) / 4;
+        if (++j >= height)
+            return;
     }
 }
 #endif
@@ -224,7 +238,7 @@ extern s32 D_00012884;
 extern u32 *D_00018648;
 extern M2C_UNK D_0001864C; /* SceSysEventHandler */
 
-void func_00000000(u32 arg0);
+s32 func_00000000(u32 arg0);
 s32 func_00000028(s32 arg0);
 s32 func_00000120(s32 arg0);
 #if FW_VERSION == 352
@@ -237,7 +251,7 @@ s32 func_000012B8(void);
 void func_000012E4(void);
 s32 func_00001324(s32, s32, s32, s32);
 void func_00001D04(s32 arg0);
-void func_00001E08(s32 arg0);
+void func_00001E08(s32 cur, s32 last);
 void func_00001E78(s32 arg0);
 void func_00001EC0(u32 flags, s32 reset);
 #if FW_VERSION == 352
@@ -293,6 +307,7 @@ M2C_UNK sceKernelReleaseSubIntrHandler(M2C_UNK, M2C_UNK);
 s32 sceKernelSetEventFlag(u32, u32);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
 s32 sceKernelWaitThreadEnd(s32, void *);
+u32 sceKernelGetSystemTimeLow(void);
 s32 scePowerIsPowerOnline(void);
 s32 scePowerRequestSuspend(void);
 
