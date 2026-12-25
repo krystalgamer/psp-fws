@@ -620,14 +620,14 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022654);
 
 #if FW_VERSION < 200
 void func_00022654(void *arg0, s32 arg1, s32 *arg2) {
-    void *temp_s1;
+    struct PSJSVec *temp_s1;
 
-    temp_s1 = arg0 + 0x20;
-    if (arg1 >= ((struct PSJSVec *) temp_s1)->count) {
+    temp_s1 = (struct PSJSVec *)((u8 *)arg0 + 0x20);
+    if (arg1 >= temp_s1->count) {
         func_000278D0(temp_s1, arg1 + 1);
     }
     if (arg1 >= 0) {
-        if (arg1 >= ((struct PSJSVec *) temp_s1)->count) {
+        if (arg1 >= temp_s1->count) {
 
         } else {
             ((PSJSValue *) (((struct PSJSDomObj *) arg0)->data20 + (arg1 * 4)))->PSJSValue::Assign(*(PSJSContext const *) (((struct PSJSDomObj *) arg0)->ctx18), (PSJSValueImpl*) (*arg2));
@@ -836,14 +836,14 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022C40);
 
 #if FW_VERSION < 200
 void func_00022C40(void *arg0, s32 arg1, s32 *arg2) {
-    void *temp_s1;
+    struct PSJSVec *temp_s1;
 
-    temp_s1 = arg0 + 0x1C;
-    if (arg1 >= ((struct PSJSVec *) temp_s1)->count) {
+    temp_s1 = (struct PSJSVec *)((u8 *)arg0 + 0x1C);
+    if (arg1 >= temp_s1->count) {
         func_000278D0(temp_s1, arg1 + 1);
     }
     if (arg1 >= 0) {
-        if (arg1 >= ((struct PSJSVec *) temp_s1)->count) {
+        if (arg1 >= temp_s1->count) {
 
         } else {
             ((PSJSValue *) ((s32) ((struct PSJSDomObj *) arg0)->ref1C + (arg1 * 4)))->PSJSValue::Assign(*(PSJSContext const *) (((struct PSJSDomObj *) arg0)->ctx18), (PSJSValueImpl*) (*arg2));

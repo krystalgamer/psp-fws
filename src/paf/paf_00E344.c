@@ -555,12 +555,12 @@ extern s32 D_001A4E2C;
 extern "C" void func_0000F5D8(void **arg0) {
     s32 temp_v0;
     void *temp_s0;
-    void *temp_v1;
+    struct PafGmoAppear *temp_v1;
 
     sceKernelWaitSema(D_001A4E2C, 1, 0);
-    temp_v1 = *arg0;
-    temp_v0 = ((struct PafGmoAppear *) temp_v1)->unk1C - 1;
-    ((struct PafGmoAppear *) temp_v1)->unk1C = temp_v0;
+    temp_v1 = (struct PafGmoAppear *)*arg0;
+    temp_v0 = temp_v1->unk1C - 1;
+    temp_v1->unk1C = temp_v0;
     if (temp_v0 == 0) {
         func_0000FD60(&D_001A4E20, temp_v1);
         sceKernelSignalSema(D_001A4E2C, 1);

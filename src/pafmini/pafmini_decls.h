@@ -7774,7 +7774,7 @@ void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
 #if FW_VERSION == 100
-void func_00056D1C(struct PafCameraLayout *arg0, float *arg1, float *arg2, float *arg3);
+void func_00056D1C(struct PafSpinObj *arg0, float *arg1, float *arg2, float *arg3);
 #endif
 #if FW_VERSION == 100
 void func_00056EE8(s32);

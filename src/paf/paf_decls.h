@@ -11431,10 +11431,10 @@ void func_000F5FF4(void *, float, float);
 void func_000F6018(void *arg0, s16 arg1, s16 arg2, void *arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_000F6050(void *, float, float);
 #if FW_VERSION == 100
-void *func_000F60AC(struct PafIvec4 *arg0, void *arg1);
+void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1);
 #endif
 #if FW_VERSION == 100
-void *func_000F60FC(struct PafIvec4 *arg0, void *arg1);
+void *func_000F60FC(struct PafIvec4 *arg0, struct PafXmAppear *arg1);
 #endif
 M2C_UNK func_000F6114(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000F614C(struct Unk_func_000F614C_0 *arg0);
