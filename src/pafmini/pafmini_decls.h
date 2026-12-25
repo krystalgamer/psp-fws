@@ -11497,11 +11497,7 @@ extern void *func_0008B328(void *);
 #else
 extern void func_0008B328(void);
 #endif
-#ifdef PAF_LIBC_IMPL
 extern int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);
-#else
-extern void sce_paf_private_snprintf(void);
-#endif
 extern void func_000509A0(void *, void *);
 extern s32 func_00050A30(char *);
 #if FW_VERSION == 100

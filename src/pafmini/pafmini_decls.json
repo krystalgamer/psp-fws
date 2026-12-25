@@ -3009,7 +3009,7 @@
     "func_000EA2F4": "extern void func_000EA2F4(void);",
     "func_000A49CC": "extern void func_000A49CC(void);",
     "func_0008B328": "extern void func_0008B328(void);",
-    "sce_paf_private_snprintf": "extern void sce_paf_private_snprintf(void);",
+    "sce_paf_private_snprintf": "extern int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);",
     "func_000509A0": "extern void func_000509A0(void);",
     "func_00050A30": "extern void func_00050A30(void);",
     "func_0004B5D0": "extern void func_0004B5D0(void);",
