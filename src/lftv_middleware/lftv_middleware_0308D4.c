@@ -375,25 +375,25 @@ s32 func_00031304(s32 arg0) {
 }
 
 s32 func_0003132C(s32 arg0) {
-    s32 temp_v0;
+    LftvMwSmall *temp_v0;
     s32 var_v1;
 
     temp_v0 = func_00030BB8(func_00030A38(), arg0);
     var_v1 = 0;
-    if (temp_v0 != 0) {
-        var_v1 = ((LftvMwSmall *)temp_v0)->unk0C;
+    if (temp_v0 != NULL) {
+        var_v1 = temp_v0->unk0C;
     }
     return var_v1;
 }
 
 s32 func_0003136C(s32 arg0) {
-    s32 temp_v0;
+    LftvMwSmall *temp_v0;
     s32 var_v1;
 
     temp_v0 = func_00030C50(func_00030A38(), arg0);
     var_v1 = -1;
-    if (temp_v0 != 0) {
-        var_v1 = ((LftvMwSmall *)temp_v0)->unk10;
+    if (temp_v0 != NULL) {
+        var_v1 = temp_v0->unk10;
     }
     return var_v1;
 }
@@ -403,13 +403,13 @@ void func_000313AC(void) {
 }
 
 s32 func_000313D0(s32 arg0) {
-    s32 temp_v0;
+    LftvMwSmall *temp_v0;
     s32 var_v1;
 
     temp_v0 = func_00030BB8(func_00030A38(), arg0);
     var_v1 = -1;
-    if (temp_v0 != 0) {
-        var_v1 = ((LftvMwSmall *)temp_v0)->unk18;
+    if (temp_v0 != NULL) {
+        var_v1 = temp_v0->unk18;
     }
     return var_v1;
 }
@@ -419,13 +419,13 @@ void func_00031410(s32 arg0) {
 }
 
 s32 func_00031440(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+    LftvMwSmall *temp_v0;
     s32 var_v1;
 
     temp_v0 = func_00030BB8(func_00030A38(), arg0);
     var_v1 = -1;
-    if (temp_v0 != 0) {
-        ((LftvMwSmall *)temp_v0)->unk18 = arg1;
+    if (temp_v0 != NULL) {
+        temp_v0->unk18 = arg1;
         var_v1 = 0;
     }
     return var_v1;
