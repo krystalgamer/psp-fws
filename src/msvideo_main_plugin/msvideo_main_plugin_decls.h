@@ -44,7 +44,7 @@ class vec4;
 /* vtable _ZTV14Class_000AE948 is data (vptr = label - 8 + 8) */
 class Class_000AE948 {
 public:
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x4];
     s32 unkC;
     Class_000AE948(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -1367,7 +1367,11 @@ struct Unk_func_00009420_0 {
 
 struct Unk_func_00009528_0 {
     u8 pad0[0x14];
+#ifdef __cplusplus
+    paf::PhHandler *unk14;
+#else
     s32 unk14;
+#endif
     u8 pad18[0x3C];
     M2C_UNK (*unk54)(s32);
     s32 unk58;
@@ -1375,7 +1379,11 @@ struct Unk_func_00009528_0 {
 
 struct Unk_func_0000966C_0 {
     u8 pad0[0x14];
+#ifdef __cplusplus
+    paf::PhHandler *unk14;
+#else
     s32 unk14;
+#endif
     u8 pad18[0x44];
     M2C_UNK (*unk5C)(s32);
     s32 unk60;
@@ -1839,7 +1847,11 @@ struct Unk_func_000258A0_0 {
     u8 pad0[0x20];
     s32 unk20;
     u8 pad24[0x24];
+#ifdef __cplusplus
+    paf::PhWidget *unk48;
+#else
     struct Unk_func_000258A0_temp_v0 *unk48;
+#endif
     u8 pad4C[0x8];
     s32 unk54;
     u8 pad58[0x14];
@@ -1939,7 +1951,11 @@ struct Unk_func_000296F0_0 {
     u8 pad0[0x20];
     s32 unk20;
     u8 pad24[0x8];
+#ifdef __cplusplus
+    vsh::MessageDialog *unk2C;
+#else
     s32 unk2C;
+#endif
 };
 
 struct Unk_func_0002A22C_0 {

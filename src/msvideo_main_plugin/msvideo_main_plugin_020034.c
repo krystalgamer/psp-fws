@@ -492,7 +492,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_000258A0);
 void func_000258A0(struct Unk_func_000258A0_0 *arg0) {
     s32 temp_a0;
     s32 temp_s1;
-    struct Unk_func_000258A0_temp_v0 *temp_v0;
+    paf::PhWidget *temp_v0;
 
     temp_a0 = arg0->unk20;
     if (temp_a0 != 0) {
@@ -519,7 +519,7 @@ void func_000258A0(struct Unk_func_000258A0_0 *arg0) {
 void func_000258A0(struct Unk_func_000258A0_0 *arg0) {
     s32 temp_a0;
     s32 temp_s1;
-    struct Unk_func_000258A0_temp_v0 *temp_v0;
+    paf::PhWidget *temp_v0;
 
     temp_a0 = arg0->unk20;
     if (temp_a0 != 0) {
@@ -529,7 +529,7 @@ void func_000258A0(struct Unk_func_000258A0_0 *arg0) {
                 temp_v0 = arg0->unk48;
                 temp_v0->unk1FD = 0;
                 temp_v0->unk1FE = 0;
-                ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+                temp_v0->UpdateCameras();
             } else {
                 ((paf::PhSpin *) (temp_s1))->paf::PhSpin::SetSelected((int) (func_0001EBE0(temp_a0)));
             }
