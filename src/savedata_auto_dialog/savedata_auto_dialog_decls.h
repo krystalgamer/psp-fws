@@ -2173,8 +2173,8 @@ void func_0000D534(paf::PhWidget *page, SuPageCtx *arg0, u8 a2);
 void func_0000D534(s32 page, void *arg0, s32 a2);
 #endif
 void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out);
-void func_0000DA54(paf::View *arg0, void ** arg1, s32 arg2);
-void func_0000DC6C(paf::View *arg0, void ** arg1, s32 arg2);
+void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
+void func_0000DC6C(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E254(SuVec *arg0);
 M2C_UNK func_0000E264(SuArrS *arg0);
 M2C_UNK func_0000E2CC(void *);
