@@ -4556,9 +4556,9 @@ void func_0000C650(void) {
         func_0000CB80((PhWidgetHolder *) D_00031B3C);
     }
     {
-        s32 p = func_00012D5C();
+        PhotoFlags *p = (PhotoFlags *)func_00012D5C();
 
-        if (p != 0 && ((PhotoFlags *)p)->unk0C != 0) {
+        if (p != 0 && p->unk0C != 0) {
             vsh::OptionMenu::SetAlpha(1.0f);
         }
     }
@@ -4579,9 +4579,9 @@ void func_0000C6D4(void) {
         func_0000CBD8((PhWidgetHolder *) D_00031B3C);
     }
     {
-        s32 p = func_00012D5C();
+        PhotoFlags *p = (PhotoFlags *)func_00012D5C();
 
-        if (p != 0 && ((PhotoFlags *)p)->unk0C != 0) {
+        if (p != 0 && p->unk0C != 0) {
             vsh::OptionMenu::SetAlpha(0.3f);
         }
     }
@@ -5029,7 +5029,7 @@ void func_0000D9C8(struct PhListOwner2 *o) {
     }
     if (target != NULL) {
         func_0000C548(false);
-        if (((PhotoFlags *)o)->unk0C != 0) {
+        if (o->unk0C != 0) {
             if (it->IsBusy() != 1) {
                 vsh::OptionMenu::Close((paf::View *) D_00031B30, (const char *) &D_0003075C, 0);
             } else {
@@ -5066,7 +5066,7 @@ void func_0000DBD0(PhListOwner2 *o) {
     if (o->Method_D0F8(it) != 0) {
         return;
     }
-    if (((PhotoFlags *)o)->unk0C != 0) {
+    if (o->unk0C != 0) {
         func_0000D1D4((s32) o);
     }
     func_0000C548(false);
@@ -7270,7 +7270,7 @@ s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1) {
                                             if (temp_a3_6 >= temp_a2_6) {
                                                 var_v1 = 0;
                                                 if (temp_a2_6 >= temp_a3_6) {
-                                                    var_v1 = (u32) (u32)((PhotoObj *)arg0)->unk0C < (u32) (u32)((PhotoObj *)arg1)->unk0C;
+                                                    var_v1 = arg0->microsecond < arg1->microsecond;
                                                 }
                                             }
                                         }

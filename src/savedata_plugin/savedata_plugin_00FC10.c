@@ -283,7 +283,7 @@ extern "C" void func_0000DB9C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
     }
     r = func_00012CB4(l, idx);
     if (r != 0 && func_0000CA3C((SuStateObj *)(r)) != 0
-        && func_0000CA3C((SuStateObj *)(((SuJobCtx *)obj->pageMgr)->unk50)) != 0) {
+        && func_0000CA3C((SuStateObj *)(obj->pageMgr->unk50)) != 0) {
         func_0000DC30(w, (SpDC30Obj *)obj);
         w->KillTimerCB(0xCA);
     }
@@ -592,7 +592,7 @@ struct Ctx_E364 {
     u8 pad0[0x18];
     void *f18;
     u8 pad1C[4];
-    Class_000227B8Ex *f20;
+    Mgr_E364 *f20;
     u8 pad24[0x14];
     XmList_E364 *f38;
     u8 pad3C[0x14];
@@ -603,7 +603,7 @@ struct Ctx_E364 {
 struct Ctx_E4B8;
 extern "C" void func_0000E4B8(s32, Ctx_E4B8 *, s32);
 extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_E364 *ctx) {
-    Class_000227B8Ex *mgr = ctx->f20;
+    Class_000227B8Ex *mgr = (Class_000227B8Ex *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
     if (e == 0) return;
@@ -612,17 +612,17 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_
     if (func_0000BC04((SuStateObj *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
-        s32 cur = ((Mgr_E364 *)ctx->f20)->f50->f10;
+        s32 cur = ctx->f20->f50->f10;
         if (cur != ctx->f38->getIdx()) goto kill;
     }
-    if (func_0000CA3C((SuStateObj *)(((Mgr_E364 *)ctx->f20)->f50)) == 0) return;
+    if (func_0000CA3C((SuStateObj *)(ctx->f20->f50)) == 0) return;
     if (func_0000CA3C((SuStateObj *)(e)) == 0) return;
     if (d->f10 != 1) goto kill;
     if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto kill;
     {
-        s32 cur2 = ((Mgr_E364 *)ctx->f20)->f50->f10;
+        s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000E4B8((s32)w, (Ctx_E4B8 *)ctx, ((Mgr_E364 *)ctx->f20)->f50->f18);
+            func_0000E4B8((s32)w, (Ctx_E4B8 *)ctx, ctx->f20->f50->f18);
         }
     }
 kill:

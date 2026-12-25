@@ -3161,7 +3161,7 @@ s32 func_00003914(SceNetDhcpCtx *dc)
     if (ret < 0)
         return ret;
     func_0000643C(dc);
-    ((SceNetBootp *)dc->tx.bootp)->secs = 0;
+    dc->tx.bootp->secs = 0;
     dc->tx.udp->sum = 0;
     dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     if (sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen) < dc->pktLen)
@@ -3179,7 +3179,7 @@ s32 func_00003988(SceNetDhcpCtx *dc)
     if (ret < 0)
         return ret;
     func_0000643C(dc);
-    ((SceNetBootp *)dc->tx.bootp)->secs = 0;
+    dc->tx.bootp->secs = 0;
     dc->tx.udp->sum = 0;
     dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     if (sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen) < dc->pktLen)

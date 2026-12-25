@@ -64,7 +64,7 @@ public:
 
 extern "C" {
 void scePaf_891B7F7F(paf::Image *);
-s32 func_000163DC(s32, s32);
+s32 func_000163DC(s32, MusicMainObj *);
 void func_000195E0(s32);
 s32 func_0001421C(s32, const char *);
 s32 func_0001924C(s32, s32);
@@ -155,8 +155,8 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
                 img = NULL;
             }
         } else {
-            if (func_000163DC((s32)obj, (s32)item) != 0) {
-                func_0001E42C(func_0001E318());
+            if (func_000163DC((s32)obj, (MusicMainObj *)item) != 0) {
+                func_0001E42C((MusicThreadCtrl *)func_0001E318());
             }
             img = paf::Image::Open(path, NULL, (paf::ImageFormat)0, meta->offset, meta->length);
         }
@@ -351,12 +351,12 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     return arg0;
 }
 
-extern "C" s32 func_000163DC(s32 arg0, s32 arg1) {
-    s32 t = ((MusicMainObj *)arg1)->unk0C;
+extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
+    s32 t = arg1->unk0C;
     if (t != 0) {
-        arg1 = (s32)func_00013858((ListNodeC *)t);
+        arg1 = (MusicMainObj *)func_00013858((ListNodeC *)t);
     }
-    return ((MusicMainObj *)arg1)->unk80 == 2;
+    return arg1->unk80 == 2;
 }
 
 struct Node35 {
@@ -368,7 +368,7 @@ extern "C" s32 func_000179E4(s32, s32);
 extern "C" s32 func_00017768(s32, s32, s32);
 extern "C" s32 func_00016418(s32 arg0, struct Node35 *x) {
     if (x != 0) {
-        if (func_000163DC(arg0, (s32)x) == 0) {
+        if (func_000163DC(arg0, (MusicMainObj *)x) == 0) {
             return (s32)x;
         }
         s32 n = 0;
@@ -396,7 +396,7 @@ struct Node34 {
 };
 extern "C" s32 func_000164F0(s32 arg0, Node34 *x) {
     if (x != 0) {
-        if (func_000163DC(arg0, (s32)x) == 0) {
+        if (func_000163DC(arg0, (MusicMainObj *)x) == 0) {
             return (s32)x;
         }
         s32 n = 0;
@@ -423,7 +423,7 @@ s32 func_00016580(s32 arg0, s32 *arg1) {
         i++;
     }
     n = i;
-    if (func_000163DC(arg0, arg1) != 0 && n == 3) {
+    if (func_000163DC(arg0, (MusicMainObj *)arg1) != 0 && n == 3) {
         n = 2;
     }
     return n;

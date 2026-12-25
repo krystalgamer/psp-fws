@@ -150,7 +150,7 @@ s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1) {
                                             if (temp_a3_6 >= temp_a2_6) {
                                                 var_v1 = 0;
                                                 if (temp_a2_6 >= temp_a3_6) {
-                                                    var_v1 = (u32) (u32)((PhotoObj *)arg0)->unk0C < (u32) (u32)((PhotoObj *)arg1)->unk0C;
+                                                    var_v1 = arg0->microsecond < arg1->microsecond;
                                                 }
                                             }
                                         }

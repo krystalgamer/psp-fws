@@ -212,7 +212,7 @@ void func_00022A04(s32 arg0) {
     s32 temp_a1;
     s32 var_a1;
     s32 var_s1;
-    void **temp_v0;
+    VideoMainObj **temp_v0;
     VideoMainObj *temp_s2;
 
     temp_s2 = (VideoMainObj *)(arg0 + 0x20);
@@ -220,9 +220,9 @@ void func_00022A04(s32 arg0) {
     if (var_s1 >= 0) {
         var_a1 = var_s1;
         do {
-            temp_v0 = func_00020BF8(temp_s2, var_a1);
+            temp_v0 = (VideoMainObj **)func_00020BF8(temp_s2, var_a1);
             if (temp_v0 != NULL) {
-                func_00027E70(((VideoMainObj *)*temp_v0)->unk04);
+                func_00027E70((*temp_v0)->unk04);
                 scePaf_6261C0A5(*temp_v0);
                 scePaf_6261C0A5(temp_v0);
             }
@@ -1231,11 +1231,11 @@ s32 func_000274C0(s32 *arg0) {
 
 #if FW_VERSION >= 350
 s32 func_00027500(void **arg0, struct Unk_func_00027500_1 *arg1) {
-    void *temp_s0;
+    VideoMainFlags *temp_s0;
 
-    temp_s0 = *arg0;
-    scePaf_3308156F((struct Unk_func_00026E50_1 *) arg1, (s32) (temp_s0 + 4), 4);
-    arg1->unk4 = (s32) ((VideoMainFlags *)temp_s0)->unk2E;
+    temp_s0 = (VideoMainFlags *)*arg0;
+    scePaf_3308156F((struct Unk_func_00026E50_1 *) arg1, (s32) ((u8 *)temp_s0 + 4), 4);
+    arg1->unk4 = (s32) temp_s0->unk2E;
     return 0;
 }
 #else

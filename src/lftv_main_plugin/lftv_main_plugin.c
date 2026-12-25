@@ -1550,12 +1550,12 @@ s32 func_00003628(LftvMainObj *arg0) {
 
 s32 func_00003714(struct Unk_func_00003714_0 *arg0) {
     s32 var_v0;
-    void *temp_v1;
+    LftvMainObj *temp_v1;
 
-    temp_v1 = ((LftvMainObj *)arg0)->unk8C;
+    temp_v1 = (LftvMainObj *)((LftvMainObj *)arg0)->unk8C;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((LftvMainObj *)temp_v1)->unk04;
+        var_v0 = temp_v1->unk04;
     }
     return var_v0;
 }

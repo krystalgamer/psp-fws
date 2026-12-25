@@ -460,7 +460,7 @@ struct V_1628;
 struct E_1628;
 extern "C" s32 func_000E019C(Obj_850D8 *);
 extern "C" void func_000E15D4(s32 *);
-extern "C" float func_0008A8E8(void *);
+extern "C" float func_0008A8E8(struct PafWidgetLayout *);
 extern "C" void func_000E1628(V_1628 *, E_1628 *);
 extern "C" void func_000E0E78(void *);
 extern "C" void func_000E10F8(void *);
@@ -476,14 +476,14 @@ void Obj_850D8::Update() {
                 W_850D8 *w = this->arr370[i][j];
                 ((paf::PhWidget *)w)->SetPos_ontimer(vec4(0.0f, -y, 0.0f, 1.0f), 0);
                 w->KillTimerCB(0x01000001);
-                u32 lines = func_0008A898(this->arr370[i][j]);
+                u32 lines = func_0008A898((struct PafWidgetLayout *)this->arr370[i][j]);
                 if (max_lines < lines) {
                     max_lines = lines;
                 }
                 this->arr370[i][j]->vfunc70(0x14, 1.0f);
                 float val;
                 this->arr370[i][j]->vfunc90(0x20, val);
-                float h = func_0008A8E8(this->arr370[i][j]) + val * 128.0f / 72.0f;
+                float h = func_0008A8E8((struct PafWidgetLayout *)this->arr370[i][j]) + val * 128.0f / 72.0f;
                 if (max_h < h) {
                     max_h = h;
                 }
@@ -1337,13 +1337,13 @@ void Obj_86BC8::ShowItem(s32 idx) {
     u32 id = this->items[idx].id;
     if (this->b332 != 0) {
         for (u32 i = 0; i < this->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
                 scePaf_DDA68BE8(this->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_000873CC, &this->items[idx]);
             }
         }
     } else {
         for (u32 i = 0; i < this->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
                 this->vecs[row][i]->KillTimerCB(id + 0x1000009);
                 vec4 one(1.0f, 1.0f, 1.0f, 1.0f);
                 func_0008A8A8(this->vecs[row][i], id, (s32)&one);
@@ -1357,13 +1357,13 @@ void Obj_86BC8::HideItem(s32 idx) {
     u32 id = this->items[idx].id;
     if (this->b332 != 0) {
         for (u32 i = 0; i < this->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
                 scePaf_DDA68BE8(this->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_00087408, &this->items[idx]);
             }
         }
     } else {
         for (u32 i = 0; i < this->vecs[row].size(); i++) {
-            if (id < (u32)func_0008A898(this->vecs[row][i])) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
                 this->vecs[row][i]->KillTimerCB(id + 0x1000009);
                 vec4 color(1.0f, 1.0f, 1.0f, 0.0f);
                 func_0008A8A8(this->vecs[row][i], id, (s32)&color);

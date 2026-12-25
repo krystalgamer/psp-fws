@@ -9964,7 +9964,7 @@ M2C_UNK func_00083940(...);
 s32 func_00083CC0(struct Unk_func_00083CC0_0 *arg0);
 s32 func_00083E78(s32, s32, s32);
 s32 func_000840F8(struct PafClockObj *arg0, s32 *arg1, s32 *arg2);
-s32 func_00084510(struct PafCameraObj *arg0, s32 *arg1, s32 *arg2);
+s32 func_00084510(struct PafClockObj *arg0, s32 *arg1, s32 *arg2);
 void func_00084554(s32 arg0);
 void func_00084570(s32 arg0);
 M2C_UNK func_0008458C(s32, M2C_UNK);
@@ -9977,7 +9977,7 @@ s32 func_00084BA4(s32, M2C_UNK, M2C_UNK);
 s32 func_00085428(struct PafCameraObj *arg0, s32 arg1, s32 arg2);
 s32 func_00085D9C(s32, s32, s32);
 s32 func_00085E94(s32, s32, s32);
-s32 func_0008620C(struct PafCameraObj *arg0, s32 *arg1, s32 *arg2);
+s32 func_0008620C(struct PafClockObj *arg0, s32 *arg1, s32 *arg2);
 #if FW_VERSION == 100
 struct Layout_86FB8;
 void func_00086FB8(struct Layout_86FB8 *);
@@ -10013,14 +10013,14 @@ s32 func_0008A588(s32);
 M2C_UNK func_0008A69C(s32);
 void func_0008A838(s32 **arg0);
 void func_0008A860(s32 **arg0);
-s32 func_0008A898(void *arg0);
+s32 func_0008A898(struct PafWidgetLayout *arg0);
 #if FW_VERSION == 100
 void func_0008A8A8(void *arg0, s32 idx, s32 a);
 #else
-void func_0008A8A8(void *arg0);
+void func_0008A8A8(struct PafWidgetLayout *arg0);
 #endif
 #if FW_VERSION == 100
-float func_0008A8E8(void *arg0);
+float func_0008A8E8(struct PafWidgetLayout *arg0);
 #endif
 #ifndef PAF_OWN_func_0008A928
 M2C_UNK func_0008A928(s32, s32, M2C_UNK);

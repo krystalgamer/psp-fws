@@ -9,15 +9,15 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-extern "C" s32 func_000163DC(s32, s32);
+extern "C" s32 func_000163DC(s32, MusicMainObj *);
 struct Obj17104 {
     s32 (**vt)(Obj17104 *, s32);
     s32 kind;
 };
 extern "C" s32 func_00017104(s32 arg0, Obj17104 *obj) {
     s32 r;
-    if (func_000163DC(arg0, (s32)obj) != 0) {
-        func_0001E42C(func_0001E318());
+    if (func_000163DC(arg0, (MusicMainObj *)obj) != 0) {
+        func_0001E42C((MusicThreadCtrl *)func_0001E318());
     }
     switch (obj->kind) {
     case 1:

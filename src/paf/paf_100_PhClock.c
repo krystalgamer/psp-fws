@@ -187,11 +187,11 @@ extern "C" s32 scePaf_C6CF9352(PhClock_TF *self, s32 fmt) {
     return 0;
 }
 
-extern "C" s32 func_000840A4(void *c, s32 a, s32 b) {
-    if (((paf::PhClock *)c)->SetDateFormat(a) < 0) {
+extern "C" s32 func_000840A4(paf::PhClock *c, s32 a, s32 b) {
+    if (c->SetDateFormat(a) < 0) {
         return -1;
     }
-    if (scePaf_C6CF9352(c, b) < 0) {
+    if (scePaf_C6CF9352((PhClock_TF *)c, b) < 0) {
         return -1;
     }
     return 0;
@@ -215,17 +215,17 @@ INCLUDE_ASM("nonmatchings/paf_100_PhClock", _ZN3paf7PhClock9SetFormatEii);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-s32 func_00084510(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = ((struct PafClockObj *) arg0)->unk354;
-    *arg2 = ((struct PafClockObj *) arg0)->unk358;
+s32 func_00084510(struct PafClockObj *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = arg0->unk354;
+    *arg2 = arg0->unk358;
     return 0;
 }
 #endif
 
 #if FW_VERSION == 150
-s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = ((struct PafClockObj *) arg0)->unk354;
-    *arg2 = ((struct PafClockObj *) arg0)->unk358;
+s32 func_0008620C(struct PafClockObj *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = arg0->unk354;
+    *arg2 = arg0->unk358;
     return 0;
 }
 #endif
@@ -335,9 +335,9 @@ struct Obj_841B0 : public paf::PhWidget {
     u8 min381;
     u8 sec382;
     u8 pad383[0x49];
-    Child_841B0 *a3CC[4];
-    Child_841B0 *a3DC[6];
-    Child_841B0 *w3F4;
+    paf::PhWidget *a3CC[4];
+    paf::PhSpin *a3DC[6];
+    paf::PhSpin *w3F4;
     void SetColor(const vec4 &v);
     s32 HandleFocusSwitch(paf::PhEvent *e);
     s32 SyncSpins();
@@ -346,12 +346,12 @@ void Obj_841B0::SetColor(const vec4 &v) {
     this->color = clamp4(v, 0.0f, 1.0f);
     if (this->f330 != 0) {
         for (int i = 0; i < 4; i++) {
-            this->a3CC[i]->setColor(v);
+            this->a3CC[i]->vfunc50(v);
         }
         for (int i = 0; i < 6; i++) {
-            this->a3DC[i]->setColor(v);
+            this->a3DC[i]->vfunc50(v);
         }
-        this->w3F4->setColor(v);
+        this->w3F4->vfunc50(v);
     }
 }
 #elif FW_VERSION < 200
@@ -391,23 +391,23 @@ s32 Obj_841B0::SyncSpins() {
     if (this->dirty360 == 0) return 0;
     if (this->f330 == 0) return -1;
     if (this->f35C != 0) return -1;
-    ((paf::PhSpin *)this->a3DC[0])->SetSelected(this->year37C);
-    ((paf::PhSpin *)this->a3DC[1])->SetSelected(this->month37E);
-    ((paf::PhSpin *)this->a3DC[2])->SetSelected(this->day37F);
+    this->a3DC[0]->SetSelected(this->year37C);
+    this->a3DC[1]->SetSelected(this->month37E);
+    this->a3DC[2]->SetSelected(this->day37F);
     u8 h0 = this->hour380;
     s32 hour = h0;
     if (this->mode358 == 2) {
         hour = hour % 12;
         if (hour == 0) hour = 12;
         if ((u32)h0 / 12 != 0) {
-            ((paf::PhSpin *)this->w3F4)->SetSelected(0);
+            this->w3F4->SetSelected(0);
         } else {
-            ((paf::PhSpin *)this->w3F4)->SetSelected(1);
+            this->w3F4->SetSelected(1);
         }
     }
-    ((paf::PhSpin *)this->a3DC[3])->SetSelected(hour);
-    ((paf::PhSpin *)this->a3DC[4])->SetSelected(this->min381);
-    ((paf::PhSpin *)this->a3DC[5])->SetSelected(this->sec382);
+    this->a3DC[3]->SetSelected(hour);
+    this->a3DC[4]->SetSelected(this->min381);
+    this->a3DC[5]->SetSelected(this->sec382);
     this->dirty360 = 0;
     return 1;
 }

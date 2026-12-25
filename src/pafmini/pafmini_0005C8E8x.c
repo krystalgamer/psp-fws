@@ -80,8 +80,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", _ZN3paf11PhLabelTextC1EPNS_8PhWidg
 Class_001057D8::~Class_001057D8() {
 }
 
-s32 func_000767DC(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
+s32 func_000767DC(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk144;
 }
 
 void func_000767EC(void *arg0, s32 idx, s32 a) {
@@ -92,8 +92,8 @@ void paf::PhLabelText::ReleaseSurface() {
     func_0004BF08((u8 *) ((struct PafWidgetAppear *) appear)->stext);
 }
 
-float func_0007682C(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk154;
+float func_0007682C(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk154;
 }
 
 void paf::PhLabelText::SetColumnOffset(float cxxp1) {
@@ -104,8 +104,8 @@ float paf::PhLabelText::GetTextWidth() const {
     return ((struct PafWidgetAppear *) appear)->stext->unk130;
 }
 
-void func_0007686C(void *arg0, s32 arg1) {
-    func_0008B798((struct PafTextAppear *) ((struct PafWidgetLayout *) arg0)->appear, arg1);
+void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1) {
+    func_0008B798((struct PafTextAppear *) arg0->appear, arg1);
 }
 
 s32 func_00076888(s32 arg0, s32 arg1) {

@@ -2601,7 +2601,7 @@ void func_0000273C(SuPageCtx *);
 #else
 s32 func_0000273C(SuPageCtx *);
 #endif
-void func_0000283C(void *, s32);
+void func_0000283C(SuPageCtx *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
 #ifdef __cplusplus
@@ -2681,12 +2681,12 @@ void func_00005DAC(M2C_UNK **arg0);
 void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_00005E68(SuJobCtx *, s32);
 void func_00005EF8(Class_00020CB8 *arg0);
-void func_00005FCC(void *arg0, paf::PhWidget *w);
-void func_00006048(void *arg0);
-void func_000060B4(paf::PhWidget *w, s32, s32, void *ctx);
+void func_00005FCC(SuListPage *arg0, paf::PhWidget *w);
+void func_00006048(SuListPage *arg0);
+void func_000060B4(paf::PhWidget *w, s32, s32, SuListPage *ctx);
 void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #if FW_VERSION == 100
-void func_0000625C(s32 arg0, s32 arg1, void *arg2);
+void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
 #if FW_VERSION == 100
 void func_000062B8(void *arg0, void *arg1, s32 arg2);
@@ -2720,7 +2720,7 @@ void func_00007798(s32 arg0, SuStateObj *arg1);
 #if FW_VERSION == 100
 void func_00007900(s32 arg0, SuPageCtx *arg1);
 #endif
-void func_00007984(void * arg0, SuStateObj *arg1);
+void func_00007984(void * arg0, SuPageCtx *arg1);
 void func_000081E4(SuPageCtx *arg0, s32 arg1);
 void func_00008448(void *arg0);
 void func_00008494(void *arg0);
@@ -2770,7 +2770,7 @@ M2C_UNK func_00009B10(SuPageCtx *);
 #endif
 void func_00009B68(void);
 void func_00009B84(void);
-void func_00009BA0(SuStateObj *arg0);
+void func_00009BA0(SuPageCtx *arg0);
 void func_00009BF8(void *arg0);
 void func_00009C14(void *arg0);
 s32 func_00009C20(SuStateObj *arg0);
@@ -2778,7 +2778,7 @@ M2C_UNK func_00009C30(...);
 void func_00009C38(void);
 void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
-void func_00009CC8(s32 arg0, s32 arg1, void *arg2);
+void func_00009CC8(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
 void func_00009D44(void);
 s32 func_00009D4C(s32, s32, s32);

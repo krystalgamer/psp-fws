@@ -1197,8 +1197,8 @@ s32 func_0001387C(void) {
     return 0;
 }
 
-s32 func_00013884(void *arg0) {
-    return ((MsvCoreEngine *)arg0)->unk95C;
+s32 func_00013884(MsvCoreEngine *arg0) {
+    return arg0->unk95C;
 }
 #endif
 

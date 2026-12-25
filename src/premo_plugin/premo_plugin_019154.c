@@ -127,7 +127,7 @@ s32 func_0001A23C(struct Unk_func_0001A23C_0 *arg0, s32 arg1) {
 }
 #else
 s32 func_0001A23C(struct Unk_func_0001A23C_0 *arg0, s32 arg1) {
-    ((PremoObj *)arg0)->unk80 = arg1;
+    arg0->unk80 = arg1;
     return 0;
 }
 #endif
@@ -289,7 +289,7 @@ s32 func_0001ACD8(struct Unk_func_0001ACD8_0 *arg0) {
 }
 #else
 s32 func_0001ACD8(struct Unk_func_0001ACD8_0 *arg0) {
-    return ((PremoObj *)arg0)->unk7C;
+    return arg0->unk7C;
 }
 #endif
 
@@ -389,30 +389,30 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B358);
 
 void func_0001B38C(struct Unk_func_0001B38C_0 *arg0) {
     s32 var_v1;
-    void *var_v0;
+    s32 *var_v0;
 
-    var_v0 = arg0;
+    var_v0 = (s32 *)arg0;
     var_v1 = 2;
     do {
         var_v1 -= 1;
-        ((PremoObj *)var_v0)->unk04 = 0;
-        ((PremoObj *)var_v0)->unk00 = 0;
-        var_v0 += 8;
+        var_v0[1] = 0;
+        var_v0[0] = 0;
+        var_v0 += 2;
     } while (var_v1 >= 0);
     arg0->unk18 = 0;
 }
 
 void func_0001B3B0(struct Unk_func_0001B3B0_0 *arg0) {
     s32 var_v1;
-    void *var_v0;
+    s32 *var_v0;
 
-    var_v0 = arg0;
+    var_v0 = (s32 *)arg0;
     var_v1 = 2;
     do {
         var_v1 -= 1;
-        ((PremoObj *)var_v0)->unk04 = 0;
-        ((PremoObj *)var_v0)->unk00 = 0;
-        var_v0 += 8;
+        var_v0[1] = 0;
+        var_v0[0] = 0;
+        var_v0 += 2;
     } while (var_v1 >= 0);
     arg0->unk18 = 0;
 }
@@ -467,7 +467,7 @@ s32 func_0001C130(struct Unk_func_0001C130_0 *arg0) {
 }
 #else
 s32 func_0001C130(struct Unk_func_0001C130_0 *arg0) {
-    return ((PremoObj *)arg0)->unk58;
+    return arg0->unk58;
 }
 #endif
 
@@ -497,7 +497,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001C3A0);
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
-    sceVshBridge_4CA1F6DA(((PremoObj *)arg0)->unk8C);
+    sceVshBridge_4CA1F6DA(arg0->unk8C);
 }
 #endif
 
@@ -509,7 +509,7 @@ void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
 
 #if FW_VERSION < 330
 void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
-    vshAudioSRCOutputBlocking(((PremoObj *)arg0)->unk8C);
+    vshAudioSRCOutputBlocking(arg0->unk8C);
 }
 #endif
 
@@ -651,7 +651,7 @@ s32 func_0001CD7C(struct Unk_func_0001CD7C_0 *arg0) {
 }
 #else
 s32 func_0001CD7C(struct Unk_func_0001CD7C_0 *arg0) {
-    return ((PremoObj *)arg0)->unk6C;
+    return arg0->unk6C;
 }
 #endif
 

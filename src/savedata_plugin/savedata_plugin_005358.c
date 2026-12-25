@@ -352,46 +352,46 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
 extern "C" void func_00004670(void *, void *, s32);
 extern const float D_00020C98;
 extern "C" void func_00004670(void *, void *, s32);
-extern "C" void func_00005FCC(void *arg0, paf::PhWidget *w) {
+extern "C" void func_00005FCC(SuListPage *arg0, paf::PhWidget *w) {
     void *t = (void *)((SuWidget *)w)->unk1CC;
-    func_00004670(t, ((SuListPage *)(arg0))->ctx, 1);
+    func_00004670(t, arg0->ctx, 1);
     w->KillTimerCB(0x64);
     w->KillTimerCB(0x6E);
-    ((SuJobCtx *)arg0)->unk54 = -1;
+    arg0->unk54 = -1;
     w->SetTimeout(0x6E, D_00020C98, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000060B4, arg0);
 }
 extern const float D_00020C98 = 400.0f;
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 
-void func_00006048(void *arg0) {
+void func_00006048(SuListPage *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
 
-    temp_a0 = ((SuListPage *)(arg0))->ctx->host;
+    temp_a0 = arg0->ctx->host;
     temp_v0 = (s32) temp_a0->GetView24()->PageRoot("page_listdata");
     if (temp_v0 != 0) {
-        func_000060B4(temp_v0, 0, 0, (s32) arg0);
+        func_000060B4((paf::PhWidget *)temp_v0, 0, 0, arg0);
     }
 }
 
 extern "C" const float D_00021F98;
 extern "C" void func_000061EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
 extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_E364 *ctx);
-void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, void *ctx) {
-    SuPageCtx *o = (SuPageCtx *)(((SuListPage *)(ctx))->ctx);
+void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *ctx) {
+    SuPageCtx *o = ctx->ctx;
     s32 idx = o->list->GetFocus();
-    if (((SuJobCtx *)ctx)->unk54 == idx) return;
+    if (ctx->unk54 == idx) return;
     w->KillTimerCB(0xCC);
     if (o->unk51 != 0) return;
     if (func_0000BC04((SuStateObj *)(o->jobMgr)) != 0) return;
-    ((SuJobCtx *)ctx)->unk54 = idx;
-    func_000040D0((SuStateObj *)((SuPageCtx *)(ctx))->unk58);
-    func_0000328C((Class_00022578 *)((SuJobCtx *)ctx)->unk58, (s32) func_0000A958(o->table, idx), idx);
+    ctx->unk54 = idx;
+    func_000040D0(ctx->unk58);
+    func_0000328C((Class_00022578 *)ctx->unk58, (s32) func_0000A958(o->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);
-    ((SdPreviewLoader *) ((SuJobCtx *)ctx)->unk50)->Start(o, func_0000A958(o->table, idx), idx);
-    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, ((SuJobCtx *)ctx)->unk50);
+    ctx->unk50->Start(o, func_0000A958(o->table, idx), idx);
+    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, ctx->unk50);
     w->SetInterval(0xCC, t, func_0000E364, o);
 }
 #endif

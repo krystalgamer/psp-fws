@@ -412,21 +412,21 @@ void func_000F1234(struct Unk_func_000F1234_0 *arg0) {
 
     temp_s1 = (u8 *)arg0 + 0x38;
     temp_s0 = (u8 *)arg0 + 0x14;
-    temp_v0 = sceHVNetfront_Module_83191313(temp_s0, temp_s1);
-    temp_s3 = temp_v0;
+    NfNetObj *item = (NfNetObj *)sceHVNetfront_Module_83191313(temp_s0, temp_s1);
+    temp_s3 = item;
     arg0->unk8 = 0;
-    arg0->unk44 = temp_v0;
-    if (temp_v0 == NULL) {
+    arg0->unk44 = item;
+    if (item == NULL) {
         var_v0 = arg0->unk4;
         arg0->unk10 = 0;
     } else {
-        arg0->unk10 = (s32) ((NfNetObj *)temp_v0)->unk04;
+        arg0->unk10 = (s32) item->unk04;
         temp_v0_2 = sceHVNetfront_Module_12E3C14E(temp_s0, temp_s1);
         arg0->unk44 = temp_v0_2;
         if (temp_v0_2 == NULL) {
             var_v0 = arg0->unk4;
         } else {
-            var_v0 = ((NfNetObj *)temp_s3)->unk00;
+            var_v0 = item->unk00;
         }
     }
     arg0->unkC = var_v0;
@@ -1899,11 +1899,11 @@ void png_set_invert_mono(struct Unk_png_set_invert_mono_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/netfront_0EC398", png_do_invert);
 
-void png_do_swap(struct Unk_png_do_swap_0 *arg0, void *arg1) {
+void png_do_swap(struct Unk_png_do_swap_0 *arg0, u8 *arg1) {
     u32 temp_lo;
     u32 var_a2;
     u8 temp_v0;
-    void *var_a1;
+    u8 *var_a1;
 
     var_a1 = arg1;
     if (arg0->unk9 == 0x10) {
@@ -1911,10 +1911,10 @@ void png_do_swap(struct Unk_png_do_swap_0 *arg0, void *arg1) {
         var_a2 = 0;
         if (temp_lo != 0) {
             do {
-                temp_v0 = ((NfWwwSub *)var_a1)->u00;
+                temp_v0 = var_a1[0];
                 var_a2 += 1;
-                ((NfWwwSub *)var_a1)->u00 = (u8) ((NfWwwSub *)var_a1)->u01;
-                ((NfWwwSub *)var_a1)->u01 = temp_v0;
+                var_a1[0] = var_a1[1];
+                var_a1[1] = temp_v0;
                 var_a1 += 2;
             } while (var_a2 < temp_lo);
         }

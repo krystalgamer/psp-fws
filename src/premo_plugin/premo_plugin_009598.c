@@ -709,14 +709,14 @@ s32 func_0000D890(void) {
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_0000D8D4(void) {
-    s32 temp_v0;
+    PremoObj *temp_v0;
     void *temp_s0;
 
-    temp_v0 = func_00002478();
-    func_00004C2C(temp_v0 + 4, 1);
+    temp_v0 = (PremoObj *)func_00002478();
+    func_00004C2C((s32)temp_v0 + 4, 1);
     func_00001650(0x10000000, 0);
     func_000093BC();
-    if (((PremoObj *)temp_v0)->unk274 == 0) {
+    if (temp_v0->unk274 == 0) {
         if (func_000019A0() == 0) {
             temp_s0 = func_00009A08();
             if (((s32) paf::View::Find((char const*) (&D_0002A44C))) != 0) {
@@ -831,14 +831,14 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A544);
 
 #if FW_VERSION == 352
 void func_0000D8D4(void) {
-    s32 temp_v0;
+    PremoObj *temp_v0;
     void *temp_s0;
 
-    temp_v0 = func_00002478();
-    func_00008458(temp_v0 + 4, 1);
+    temp_v0 = (PremoObj *)func_00002478();
+    func_00008458((s32)temp_v0 + 4, 1);
     func_00001650(0x10000000, 0);
     func_000093BC();
-    if (((PremoObj *)temp_v0)->unk274 == 0) {
+    if (temp_v0->unk274 == 0) {
         if (func_000019A0() == 0) {
             temp_s0 = func_00009A08();
             if (((s32) paf::View::Find((char const*) (&D_0002A44C))) != 0) {

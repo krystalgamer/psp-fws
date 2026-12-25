@@ -601,7 +601,7 @@ void *func_000161B8(struct Unk_func_000161B8_0 *arg0) {
     u8 *var_v1;
 
     var_v1 = NULL;
-    if ((((MsVideoMainObj *)arg0)->unk88 != 0) || (arg0->unk8C != 0)) {
+    if ((arg0->unk88 != 0) || (arg0->unk8C != 0)) {
         var_v1 = &arg0->pad0[0x84];
     }
     return var_v1;
@@ -613,7 +613,7 @@ void *func_000161B8(struct Unk_func_000161B8_0 *arg0) {
     u8 *var_v1;
 
     var_v1 = NULL;
-    if ((((MsVideoMainObj *)arg0)->unk84 != 0) || (((MsVideoMainObj *)arg0)->unk88 != 0)) {
+    if ((arg0->unk84 != 0) || (arg0->unk88 != 0)) {
         var_v1 = &arg0->pad0[0x80];
     }
     return var_v1;

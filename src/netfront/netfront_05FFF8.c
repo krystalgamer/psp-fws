@@ -105,13 +105,13 @@ void func_00062194(struct Unk_func_00062194_0 *arg0, s32 arg1, s32 arg2) {
 
     temp_v0 = arg0->unk14;
     if (temp_v0 > 0) {
-        temp_v0_2 = sceHVNetfront_Module_234F9191((s32) arg0, sceHVNetfront_Module_4681A961((s32) arg0, temp_v0 - 1));
-        temp_a0 = temp_v0_2 + 0x10;
+        NfNetObj *item = (NfNetObj *)sceHVNetfront_Module_234F9191((s32) arg0, sceHVNetfront_Module_4681A961((s32) arg0, temp_v0 - 1));
+        temp_a0 = (s32)item + 0x10;
         temp_a2 = temp_a0;
         if (arg1 != 0) {
             func_0006FFA0(temp_a0, arg1 + 0x10, temp_a2);
         }
-        ((NfNetObj *)temp_v0_2)->unk18 = (s32) (((NfNetObj *)temp_v0_2)->unk18 | arg2);
+        item->unk18 = (s32) (item->unk18 | arg2);
     }
 }
 
