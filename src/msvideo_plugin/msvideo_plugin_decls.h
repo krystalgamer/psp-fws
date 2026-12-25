@@ -8515,7 +8515,7 @@ void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0);
 struct Ob3FDAC;
 void func_0003FDAC(struct Ob3FDAC *);
 s32 func_0003FE84(struct Unk_func_0003FE84_0 *arg0, s32 arg1);
-s32 *func_00040020(void *, u32);
+Mp4TrunBox *func_00040020(void *, u32);
 #if FW_VERSION == 100
 s32 func_00040B88(s32, s32, s32 *, s32 *);
 #endif
@@ -8568,7 +8568,7 @@ void func_00042174(void);
 s32 func_0004217C(void);
 s32 func_00042184(void);
 void func_0004218C(void);
-s32 func_00042278(s32, s32);
+Mp4TrakBox *func_00042278(s32, s32);
 s32 func_000422B8(struct Unk_func_000422B8_0 *arg0, s32 *arg1);
 s32 func_00042410(struct Unk_func_00042410_0 *arg0, u32 arg1, u32 arg2, s32 arg3);
 #if !(FW_VERSION == 100 && defined(MSVIDEO_42FEC_IMPL))

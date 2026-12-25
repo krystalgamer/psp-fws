@@ -647,21 +647,21 @@ s32 Moov42FEC::Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs) {
         if (func_00042278((s32)self, i) != 0) {
             if (func_00042AF8((s32)self, 0x656C7374, i) == 0x5001 ||
                 (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001 &&
-                 ((Trak42FEC *)func_00042278((s32)self, i))->elstCount == 0)) {
-                if (startTs < ((Trak42FEC *)func_00042278((s32)self, i))->m28 &&
-                    ((Trak42FEC *)func_00042278((s32)self, i))->m28 <= endTs) {
-                    if (func_0004351C(a1, a2, ((Trak42FEC *)func_00042278((s32)self, i))->m28, 1) != 0) {
+                 func_00042278((s32)self, i)->elstCount == 0)) {
+                if (startTs < func_00042278((s32)self, i)->duration &&
+                    func_00042278((s32)self, i)->duration <= endTs) {
+                    if (func_0004351C(a1, a2, func_00042278((s32)self, i)->duration, 1) != 0) {
                         return 0x5001;
                     }
                 }
             }
             if (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001) {
                 u32 acc = 0;
-                if (((Trak42FEC *)func_00042278((s32)self, i))->elstCount != 0) {
-                    for (u32 j = 0; j < ((Trak42FEC *)func_00042278((s32)self, i))->elstCount; j++) {
+                if (func_00042278((s32)self, i)->elstCount != 0) {
+                    for (u32 j = 0; j < func_00042278((s32)self, i)->elstCount; j++) {
                         u32 mediaTime, segDur;
-                        func_00042410((struct Unk_func_00042410_0 *)&((Trak42FEC *)func_00042278((s32)self, i))->elst, j, 1, (s32)&mediaTime);
-                        func_00042410((struct Unk_func_00042410_0 *)&((Trak42FEC *)func_00042278((s32)self, i))->elst, j, 0, (s32)&segDur);
+                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 1, (s32)&mediaTime);
+                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 0, (s32)&segDur);
                         if ((s32)mediaTime != -1) {
                             if (startTs < acc && acc < endTs) {
                                 if (func_0004351C(a1, a2, acc, 1) != 0) {

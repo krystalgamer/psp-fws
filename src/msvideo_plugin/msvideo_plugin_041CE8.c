@@ -93,26 +93,26 @@ extern "C" s32 func_00041DD4(Obj41DD4 *arg0, u32 arg1) {
         return 0x2003;
     }
     for (i = 0; i < arg0->f8; i++) {
-        if (((Trk41DD4 *) func_00042278((s32) arg0, i))->fC == 0) {
+        if (func_00042278((s32) arg0, i)->tkhdSize == 0) {
             return 0x2003;
         }
     }
     for (i = 0; i < arg0->f8; i++) {
-        if (((Trk41DD4 *) func_00042278((s32) arg0, i))->f20 == arg1) {
+        if (func_00042278((s32) arg0, i)->trackId == arg1) {
             Trk41DD4 *t = (Trk41DD4 *) func_00042278((s32) arg0, i);
             if (i == 0) {
-                arg0->f80 = ((Trk41DD4 *) func_00042278((s32) arg0, 0))->f8;
+                arg0->f80 = (Trk41DD4 *)func_00042278((s32) arg0, 0)->next;
             } else {
                 Trk41DD4 *prev = (Trk41DD4 *) func_00042278((s32) arg0, i - 1);
-                prev->f8 = ((Trk41DD4 *) func_00042278((s32) arg0, i))->f8;
+                prev->f8 = (Trk41DD4 *)func_00042278((s32) arg0, i)->next;
             }
             func_0005D68C((s32) t);
             arg0->f8--;
             u32 maxId = 0;
             for (u32 j = 0; j < arg0->f8; j++) {
-                if (((Trk41DD4 *) func_00042278((s32) arg0, j))->fC != 0) {
-                    if (maxId < ((Trk41DD4 *) func_00042278((s32) arg0, j))->f20) {
-                        maxId = ((Trk41DD4 *) func_00042278((s32) arg0, j))->f20;
+                if (func_00042278((s32) arg0, j)->tkhdSize != 0) {
+                    if (maxId < func_00042278((s32) arg0, j)->trackId) {
+                        maxId = func_00042278((s32) arg0, j)->trackId;
                     }
                 }
             }
@@ -134,14 +134,14 @@ extern "C" void func_0005D68C(s32);
 extern "C" s32 func_00041F88(O41F88 *o, u32 i) {
     if (o == 0) return 4;
     if (i >= o->n) return 0x2002;
-    s32 e = func_00042278((s32)o, i);
+    Mp4TrakBox *e = func_00042278((s32)o, i);
     if (i == 0) {
-        o->head = ((N41F88 *)func_00042278((s32)o, 0))->next;
+        o->head = (s32)func_00042278((s32)o, 0)->next;
     } else {
         N41F88 *prev = (N41F88 *)func_00042278((s32)o, i - 1);
-        prev->next = ((N41F88 *)func_00042278((s32)o, i))->next;
+        prev->next = (s32)func_00042278((s32)o, i)->next;
     }
-    func_0005D68C(e);
+    func_0005D68C((s32)e);
     o->n--;
     return 0;
 }
@@ -156,7 +156,7 @@ extern "C" s32 func_00042044(Obj41DD4 *o, Trk41DD4 *trk) {
     u32 id = trk->f20;
     for (i = 0; i < o->f8; i++) {
         if (func_00042278((s32) o, i) != 0) {
-            if (((Trk41DD4 *) func_00042278((s32) o, i))->f20 == id) {
+            if (func_00042278((s32) o, i)->trackId == id) {
                 id = 0;
                 i = o->f8;
             }
@@ -167,7 +167,7 @@ extern "C" s32 func_00042044(Obj41DD4 *o, Trk41DD4 *trk) {
             id = cand;
             for (i = 0; i < o->f8; i++) {
                 if (func_00042278((s32) o, i) != 0) {
-                    if (((Trk41DD4 *) func_00042278((s32) o, i))->f20 == cand) {
+                    if (func_00042278((s32) o, i)->trackId == cand) {
                         id = 0;
                     }
                 }
@@ -184,10 +184,10 @@ extern "C" s32 func_00042044(Obj41DD4 *o, Trk41DD4 *trk) {
         }
         o->f80 = trk;
     } else {
-        if (func_00042278((s32) o, o->f8 - 1) == 0 || ((Trk41DD4 *) func_00042278((s32) o, o->f8 - 1))->f8 != 0) {
+        if (func_00042278((s32) o, o->f8 - 1) == 0 || func_00042278((s32) o, o->f8 - 1)->next != 0) {
             return 0x5001;
         }
-        ((Trk41DD4 *) func_00042278((s32) o, o->f8 - 1))->f8 = trk;
+        func_00042278((s32) o, o->f8 - 1)->next = (Mp4TrakBox *)trk;
     }
     trk->f8 = 0;
     o->f8++;
@@ -195,7 +195,7 @@ extern "C" s32 func_00042044(Obj41DD4 *o, Trk41DD4 *trk) {
         id = cand;
         for (i = 0; i < o->f8; i++) {
             if (func_00042278((s32) o, i) != 0) {
-                if (((Trk41DD4 *) func_00042278((s32) o, i))->f20 == cand) {
+                if (func_00042278((s32) o, i)->trackId == cand) {
                     id = 0;
                 }
             }
@@ -306,8 +306,8 @@ struct O42330 { u8 pad[8]; u32 n; };
 struct E42330 { u8 pad[0x20]; s32 key; };
 extern "C" s32 func_00042330(O42330 *o, s32 key, s32 *out) {
     for (u32 i = 0; i < o->n; i++) {
-        if (((E42330 *)func_00042278((s32)o, i))->key == key) {
-            *out = func_00042278((s32)o, i);
+        if ((s32)func_00042278((s32)o, i)->trackId == key) {
+            *out = (s32)func_00042278((s32)o, i);
             return 0;
         }
     }

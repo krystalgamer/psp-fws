@@ -523,8 +523,8 @@ extern "C" void func_0005E278(Moov5E278 *obj) {
     }
     for (u32 i = 0; i < obj->count; i++) {
         if (func_00042278((s32)obj, i) != 0) {
-            func_0005E398((Mp4TrakBox *)func_00042278((s32)obj, i));
-            obj->size += *(u32 *)func_00042278((s32)obj, i);
+            func_0005E398(func_00042278((s32)obj, i));
+            obj->size += func_00042278((s32)obj, i)->size;
         }
     }
     if (obj->mvex != NULL) {

@@ -78,16 +78,39 @@ typedef struct Mp4MdiaBox {
 
 typedef struct Mp4TrakBox {
     s32 size;
-    u8 pad04[8];
+    s32 unk04;
+    struct Mp4TrakBox *next;
     s32 tkhdSize;
-    u8 pad10[0x6C];
+    u8 pad10[0x10];
+    u32 trackId;
+    u32 unk24;
+    u32 duration;
+    u8 pad2C[0x50];
     s32 edtsSize;
-    u8 pad80[0x18];
+    u32 unk80;
+    u32 elst;
+    u8 pad88[0x8];
+    u32 elstCount;
+    u32 unk94;
     s32 mdiaSize;
-    u8 pad9C[0x1EC];
+    u8 pad9C[0x1E8];
+    void *f284;
     s32 *udta;
     s32 *tref;
+    u32 unk290;
+    void *parent;
 } Mp4TrakBox;
+
+typedef struct Mp4TrunBox {
+    s32 size;
+    u8 pad04[7];
+    u8 flags;
+    u32 sampleCount;
+    s32 dataOffset;
+    u8 pad14[0xC];
+    struct Mp4TrunBox *next;
+    u32 baseOffset;
+} Mp4TrunBox;
 
 typedef struct MsvChapterEntry {
     u8 type;
