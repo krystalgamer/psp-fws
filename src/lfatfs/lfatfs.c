@@ -3849,7 +3849,35 @@ s32 func_00003580(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
     return size;
 }
 
+#if FW_VERSION == 100
+/* brings curCluster/clusterOff in line with the file position */
+s32 func_00003674(UFatNode *node, s32 isDir) {
+    UFatUnit *unit = node->unit;
+    u32 next;
+
+    if (isDir != 0 && node->startCluster == 0) {
+        return 0;
+    }
+    if (node->curCluster >= 0) {
+        goto check; /* into the loop: reproduces the two copies of its test */
+    }
+    node->clusterOff = node->pos;
+    node->curCluster = node->startCluster;
+    while (unit->clusterSize <= node->clusterOff) {
+        next = func_00000FF8(unit, node->curCluster);
+        if ((next | ~unit->fatMask) >= 0xFFFFFFF6) {
+            return 0x80010005;
+        }
+        node->curCluster = next;
+        node->clusterOff -= unit->clusterSize;
+check:
+        ;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003674);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000372C(UFatUnit *unit, u8 *dst, u8 *src, s32 len) {
