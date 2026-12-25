@@ -47,6 +47,23 @@ static inline void sync_fsinfo(UFatUnit *unit) {
     }
 }
 
+static inline u16 fat_get_le16(const u8 *p) {
+    return (p[1] << 8) | p[0];
+}
+
+static inline u16 tm_to_fat_date(const u8 *tm) {
+    return (u16)(((fat_get_le16(tm + 6) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
+}
+
+static inline u16 tm_to_fat_time(const u8 *tm) {
+    return (u16)((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
+}
+
+static inline void fat_store_le16(u8 *p, u32 v) {
+    p[0] = v;
+    p[1] = v >> 8;
+}
+
 /* takes a node off the list of open nodes */
 static inline void node_detach(UFatNode *node) {
     if (node != NULL) {
@@ -926,7 +943,7 @@ s32 func_0000168C(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     n = len;
     while (len > 0) {
         avail = node->size;
-        if (isDir != 0 && node->startCluster == *(u32 *)&unit->pad54[0]) {
+        if (isDir != 0 && node->startCluster == unit->rootCluster) {
             avail += 0x40;
         }
         avail -= node->pos;
@@ -936,7 +953,7 @@ s32 func_0000168C(UFatNode *node, u8 *buf, s32 len, s32 isDir){
                 break;
             }
         }
-        if (isDir != 0 && node->startCluster == *(u32 *)&unit->pad54[0]) {
+        if (isDir != 0 && node->startCluster == unit->rootCluster) {
             if (n != 0x20) {
                 return 0x80010005;
             }
@@ -3832,7 +3849,35 @@ s32 func_00003580(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
     return size;
 }
 
+#if FW_VERSION == 100
+/* brings curCluster/clusterOff in line with the file position */
+s32 func_00003674(UFatNode *node, s32 isDir) {
+    UFatUnit *unit = node->unit;
+    u32 next;
+
+    if (isDir != 0 && node->startCluster == 0) {
+        return 0;
+    }
+    if (node->curCluster >= 0) {
+        goto check; /* into the loop: reproduces the two copies of its test */
+    }
+    node->clusterOff = node->pos;
+    node->curCluster = node->startCluster;
+    while (unit->clusterSize <= node->clusterOff) {
+        next = func_00000FF8(unit, node->curCluster);
+        if ((next | ~unit->fatMask) >= 0xFFFFFFF6) {
+            return 0x80010005;
+        }
+        node->curCluster = next;
+        node->clusterOff -= unit->clusterSize;
+check:
+        ;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003674);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000372C(UFatUnit *unit, u8 *dst, u8 *src, s32 len) {
@@ -4534,7 +4579,105 @@ detach:
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004BA8);
 #endif
 
+#if FW_VERSION == 100
+/* mkdir */
+s32 func_00003AD8(SceIoIob *iob, const char *path, s32 mode) {
+    u8 ent[2][0x20]; /* "." and ".." */
+    UFatNode *node = NULL;
+    s32 parent;
+    UFatUnit *unit;
+    const char *name;
+    const char *p;
+    u8 *tm;
+    s32 cluster;
+    s32 ret;
+    s32 err;
+
+    ret = iob2unit(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = node_attach(&node, unit, path, &parent);
+    if (ret != 0x80010002) {
+        if (ret >= 0) {
+            node_detach(node);
+            ret = 0x80010011;
+        }
+        return ret;
+    }
+    if (parent < 0) {
+        return 0x80010002;
+    }
+    cluster = func_00005EC4(unit);
+    if (cluster < 0) {
+        ret = cluster;
+        goto out;
+    }
+    ret = func_00005BE4(unit, cluster, 0, NULL, unit->clusterSize);
+    if (ret < 0) {
+        goto out;
+    }
+    bzero(ent[0], 0x20);
+    memset(ent[0], ' ', 11);
+    ent[0][0] = '.';
+    ent[0][0xB] = 0x10;
+    if (!(mode & 0x80)) {
+        ent[0][0xB] = 0x11;
+    }
+    tm = func_000065DC();
+    fat_store_le16(ent[0] + 0x10, tm_to_fat_date(tm));
+    fat_store_le16(ent[0] + 0xE, tm_to_fat_time(tm));
+    ent[0][0xD] = tm[0];
+    fat_store_le16(ent[0] + 0x12, tm_to_fat_date(tm));
+    fat_store_le16(ent[0] + 0x18, tm_to_fat_date(tm));
+    fat_store_le16(ent[0] + 0x16, tm_to_fat_time(tm));
+    fat_store_le16(ent[0] + 0x1A, cluster & 0xFFFF);
+    fat_store_le16(ent[0] + 0x14, (u16)((u32)cluster >> 16));
+    bcopy(ent[0], ent[1], 0x20);
+    ent[1][1] = '.';
+    if (parent == unit->rootCluster) {
+        fat_store_le16(ent[1] + 0x1A, 0);
+        fat_store_le16(ent[1] + 0x14, 0);
+    } else {
+        u16 lo = parent & 0xFFFF;
+        u16 hi = (u32)parent >> 16;
+
+        ent[1][0x1A] = lo;
+        ent[1][0x1B] = lo >> 8;
+        ent[1][0x14] = hi;
+        ent[1][0x15] = hi >> 8;
+    }
+    ret = func_00005BE4(unit, cluster, 0, ent, sizeof(ent));
+    if (ret < 0) {
+        goto out;
+    }
+    p = strrchr(path, '/');
+    if (unlikely(p != NULL)) {
+        name = p + 1;
+    } else {
+        name = path;
+    }
+    ret = add_direntry(unit, parent, ent[0], NULL, NULL, name);
+    if (ret < 0) {
+        goto out;
+    }
+    cluster = -1;
+    ret = 0;
+out:
+    if (cluster > 0) {
+        func_00005F7C(unit, cluster);
+    }
+    node_detach(node);
+    err = func_00005DC0(unit);
+    if (err < 0) {
+        return err;
+    }
+    sync_fsinfo(unit);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003AD8);
+#endif
 #endif
 
 #if FW_VERSION < 152 || FW_VERSION == 282
@@ -4759,18 +4902,6 @@ static inline void dt_to_tm(const ScePspDateTime *dt, u8 *tm) {
     tm[4] = ((u16)(dt->day - 1) < 31) ? (u8)dt->day : 1;
     tm[5] = ((u16)(dt->month - 1) < 12) ? (u8)dt->month : 1;
     tm[6] = ((u16)(dt->year - 1980) < 128) ? (u8)dt->year : (u8)1980;
-}
-
-static inline u16 fat_get_le16(const u8 *p) {
-    return (p[1] << 8) | p[0];
-}
-
-static inline u16 tm_to_fat_date(const u8 *tm) {
-    return (u16)(((fat_get_le16(tm + 6) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
-}
-
-static inline u16 tm_to_fat_time(const u8 *tm) {
-    return (u16)((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
 }
 
 s32 func_0000464C(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
@@ -5377,7 +5508,7 @@ void func_000061A8(UFatUnit *unit, const u8 *de, SceIoStat *stat) {
         u32 clus;
         s32 cnt;
         if (c == 0) {
-            clus = *(u32 *)&unit->pad54[0];
+            clus = unit->rootCluster;
         } else {
             clus = c;
         }
@@ -5560,7 +5691,7 @@ static inline u32 dir_size_inline(UFatUnit *unit, u32 startClus) {
 static inline s32 get_start_cluster_inline(UFatUnit *unit, const u8 *ent) {
     s32 clus = (((ent[0x15] << 8) | ent[0x14]) << 16) | ((ent[0x1B] << 8) | ent[0x1A]);
     if (clus == 0) {
-        return *(s32 *)&unit->pad54[0];
+        return unit->rootCluster;
     }
     return clus;
 }
@@ -5585,7 +5716,7 @@ s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParent
             path++;
             goto skip_slash;
         }
-        ret = func_00000000(ent, unit, path, *(s32 *)&unit->pad54[0], &parentClus, &dirOff, &lfnOff);
+        ret = func_00000000(ent, unit, path, unit->rootCluster, &parentClus, &dirOff, &lfnOff);
         if (ret < 0) {
             if (outParentCluster != NULL) {
                 *outParentCluster = parentClus;
@@ -5594,7 +5725,7 @@ s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParent
         }
         startClus = get_start_cluster_inline(unit, ent);
     } else {
-        startClus = *(s32 *)&unit->pad54[0];
+        startClus = unit->rootCluster;
         isRoot = 1;
     }
     node = node_alloc_inline(unit, startClus);
@@ -5756,11 +5887,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006DFC);
 #endif
 
 #if FW_VERSION == 100
-static inline void fat_store_le16(u8 *p, u32 v) {
-    p[0] = v;
-    p[1] = v >> 8;
-}
-
 static inline void node_set_entry_pos(UFatNode *node, const s32 *cluster, const s32 *offset) {
     node->entCluster = *cluster;
     node->entOffset = *offset;

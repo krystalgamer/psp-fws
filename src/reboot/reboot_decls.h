@@ -112,7 +112,7 @@ struct UFatUnit {
     s32 sectorsPerCluster; /* 0x48 */
     s32 clusterSize; /* 0x4C */
     s32 activeFat; /* 0x50 */
-    u8 pad54[0x4];
+    s32 rootCluster; /* 0x54 */
     s32 fsInfoSector; /* 0x58 */
     s32 freeCount; /* 0x5C */
     s32 nextFree; /* 0x60 */
@@ -673,7 +673,7 @@ void func_00008E78(SceIoIob *iob, const char *path, s32 flags, s32 mode);
 s32 func_00008ED4(s32 arg0);
 void func_00008F0C(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00008F5C(s32 arg0, s32 arg1, s32 arg2);
-s32 func_000090DC(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000090DC(SceIoIob *iob, const char *path, s32 mode);
 s32 func_00009134(s32 arg0, s32 arg1);
 s32 func_0000917C(s32 arg0, s32 arg1);
 s32 func_000091C4(SceIoIob *iob);
@@ -684,7 +684,7 @@ s32 func_000093E8(SceIoIob *iob);
 s32 func_00009484(void);
 s32 func_00009BC8(UFatUnit *unit, u32 cluster);
 s32 func_0000A3B4(SceIoIob *iob, const u8 *buf, s32 len);
-s32 func_0000A7F4(s32, s32, s32);
+s32 func_0000A7F4(SceIoIob *iob, const char *path, s32 mode);
 s32 func_0000ABCC(SceIoIob *iob, const char *path);
 s32 func_0000AE8C(SceIoIob *iob, const char *path);
 M2C_UNK func_0000AFCC(SceIoIob *iob, SceIoDirent *dir);

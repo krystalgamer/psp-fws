@@ -436,7 +436,7 @@ s32 func_000069D4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     n = len;
     while (len > 0) {
         avail = node->size;
-        if (isDir != 0 && node->startCluster == *(u32 *)&unit->pad54[0]) {
+        if (isDir != 0 && node->startCluster == unit->rootCluster) {
             avail += 0x40;
         }
         avail -= node->pos;
@@ -446,7 +446,7 @@ s32 func_000069D4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
                 break;
             }
         }
-        if (isDir != 0 && node->startCluster == *(u32 *)&unit->pad54[0]) {
+        if (isDir != 0 && node->startCluster == unit->rootCluster) {
             if (n != 0x20) {
                 return 0x80010005;
             }
@@ -815,13 +815,13 @@ s32 func_00008078(s32 arg0, s32 arg1) {
     return ret;
 }
 
-s32 func_000080C0(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_s1;
+s32 func_000080C0(SceIoIob *iob, const char *path, s32 mode) {
+    s32 ret;
 
     func_0000CE50();
-    temp_s1 = func_00009630(arg0, arg1, arg2);
+    ret = func_00009630(iob, path, mode);
     func_0000CE50();
-    return temp_s1;
+    return ret;
 }
 
 s32 func_00008118(s32 arg0, s32 arg1) {
@@ -1131,7 +1131,35 @@ s32 func_00008A98(UFatUnit *unit, u32 cluster) {
     return 0;
 }
 
+#if FW_VERSION == 100
+/* brings curCluster/clusterOff in line with the file position */
+s32 func_00008B28(UFatNode *node, s32 isDir) {
+    UFatUnit *unit = node->unit;
+    u32 next;
+
+    if (isDir != 0 && node->startCluster == 0) {
+        return 0;
+    }
+    if (node->curCluster >= 0) {
+        goto check; /* into the loop: reproduces the two copies of its test */
+    }
+    node->clusterOff = node->pos;
+    node->curCluster = node->startCluster;
+    while (unit->clusterSize <= node->clusterOff) {
+        next = func_00006324(unit, node->curCluster);
+        if ((next | ~unit->fatMask) >= 0xFFFFFFF6) {
+            return 0x80010005;
+        }
+        node->curCluster = next;
+        node->clusterOff -= unit->clusterSize;
+check:
+        ;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00008B28);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00008BE0(UFatUnit *unit, u8 *dst, u8 *src, s32 len) {
@@ -1207,7 +1235,7 @@ static inline u32 dir_size_na(UFatUnit *unit, u32 startClus) {
 static inline s32 get_start_cluster_na(UFatUnit *unit, const u8 *ent) {
     s32 clus = (((ent[0x15] << 8) | ent[0x14]) << 16) | ((ent[0x1B] << 8) | ent[0x1A]);
     if (clus == 0) {
-        return *(s32 *)&unit->pad54[0];
+        return unit->rootCluster;
     }
     return clus;
 }
@@ -1232,7 +1260,7 @@ s32 func_00008C68(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
             path++;
             goto skip_slash;
         }
-        ret = func_0000550C(ent, unit, path, *(s32 *)&unit->pad54[0], &parentClus, &dirOff, &lfnOff);
+        ret = func_0000550C(ent, unit, path, unit->rootCluster, &parentClus, &dirOff, &lfnOff);
         if (ret < 0) {
             if (outParentCluster != NULL) {
                 *outParentCluster = parentClus;
@@ -1241,7 +1269,7 @@ s32 func_00008C68(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
         }
         startClus = get_start_cluster_na(unit, ent);
     } else {
-        startClus = *(s32 *)&unit->pad54[0];
+        startClus = unit->rootCluster;
         isRoot = 1;
     }
     node = node_alloc_na(unit, startClus);
@@ -1567,7 +1595,105 @@ detach:
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00009490);
 #endif
 
+#if FW_VERSION == 100
+/* mkdir */
+s32 func_00009630(SceIoIob *iob, const char *path, s32 mode) {
+    u8 ent[2][0x20]; /* "." and ".." */
+    UFatNode *node = NULL;
+    s32 parent;
+    UFatUnit *unit;
+    const char *name;
+    const char *p;
+    u8 *tm;
+    s32 cluster;
+    s32 ret;
+    s32 err;
+
+    ret = iob2unit(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00008C68(&node, unit, path, &parent);
+    if (ret != 0x80010002) {
+        if (ret >= 0) {
+            node_detach(node);
+            ret = 0x80010011;
+        }
+        return ret;
+    }
+    if (parent < 0) {
+        return 0x80010002;
+    }
+    cluster = func_0000AE38(unit);
+    if (cluster < 0) {
+        ret = cluster;
+        goto out;
+    }
+    ret = func_0000ABEC(unit, cluster, 0, NULL, unit->clusterSize);
+    if (ret < 0) {
+        goto out;
+    }
+    bzero(ent[0], 0x20);
+    memset(ent[0], ' ', 11);
+    ent[0][0] = '.';
+    ent[0][0xB] = 0x10;
+    if (!(mode & 0x80)) {
+        ent[0][0xB] = 0x11;
+    }
+    tm = get_fat_time();
+    fat_store_le16(ent[0] + 0x10, tm_to_fat_date(tm));
+    fat_store_le16(ent[0] + 0xE, tm_to_fat_time(tm));
+    ent[0][0xD] = tm[0];
+    fat_store_le16(ent[0] + 0x12, tm_to_fat_date(tm));
+    fat_store_le16(ent[0] + 0x18, tm_to_fat_date(tm));
+    fat_store_le16(ent[0] + 0x16, tm_to_fat_time(tm));
+    fat_store_le16(ent[0] + 0x1A, cluster & 0xFFFF);
+    fat_store_le16(ent[0] + 0x14, (u16)((u32)cluster >> 16));
+    bcopy(ent[0], ent[1], 0x20);
+    ent[1][1] = '.';
+    if (parent == unit->rootCluster) {
+        fat_store_le16(ent[1] + 0x1A, 0);
+        fat_store_le16(ent[1] + 0x14, 0);
+    } else {
+        u16 lo = parent & 0xFFFF;
+        u16 hi = (u32)parent >> 16;
+
+        ent[1][0x1A] = lo;
+        ent[1][0x1B] = lo >> 8;
+        ent[1][0x14] = hi;
+        ent[1][0x15] = hi >> 8;
+    }
+    ret = func_0000ABEC(unit, cluster, 0, ent, sizeof(ent));
+    if (ret < 0) {
+        goto out;
+    }
+    p = strrchr(path, '/');
+    if (unlikely(p != NULL)) {
+        name = p + 1;
+    } else {
+        name = path;
+    }
+    ret = func_0000B634(unit, parent, ent[0], NULL, NULL, name);
+    if (ret < 0) {
+        goto out;
+    }
+    cluster = -1;
+    ret = 0;
+out:
+    if (cluster > 0) {
+        func_0000AEF0(unit, cluster);
+    }
+    node_detach(node);
+    err = func_000088A0(unit);
+    if (err < 0) {
+        return err;
+    }
+    sync_fsinfo(unit);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00009630);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00009A08(SceIoIob *iob, const char *path){
@@ -2214,7 +2340,7 @@ void func_0000B08C(UFatUnit *unit, const u8 *de, SceIoStat *stat) {
         u32 clus;
         s32 cnt;
         if (c == 0) {
-            clus = *(u32 *)&unit->pad54[0];
+            clus = unit->rootCluster;
         } else {
             clus = c;
         }
