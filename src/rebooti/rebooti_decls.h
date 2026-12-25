@@ -206,7 +206,9 @@ struct UFatNode {
     s32 curCluster; /* 0x1C */
     u8 pad20[0x4];
     FatDirEntry dirent; /* 0x24 */
-    u8 pad44[0xC];
+    s32 entCluster; /* 0x44: directory cluster holding the entry */
+    s32 entOffset; /* 0x48 */
+    s32 lfnCluster; /* 0x4C */
     s32 dirty; /* 0x50 */
 };
 
