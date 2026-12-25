@@ -343,8 +343,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D5C);
 #endif
 
 #if FW_VERSION < 270
-void func_00005D5C(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk518 = arg1;
+void func_00005D5C(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk518 = arg1;
 }
 #endif
 
