@@ -1139,3 +1139,13 @@ _ZN3paf11ImgMember145ClearEv = func_00049AA4;
 _ZN14Class_001716C0C1ERK9Dim_4426Cl = func_0004B580;
 _ZN9Img_4426CC1Ev = func_00049E00;
 func_000354FC = _ZN12ResObj_3594C10GetSectionEt;
+/* PhNumSpin::Create: its vector and PhSText calls (method names guessed) */
+_ZN3paf9PhSpinVecIhE6ResizeEi = func_00091CB4;
+_ZN3paf9PhSpinVecIfE6ResizeEi = func_00091DA4;
+_ZN3paf9PhSpinVecIPNS_8PhWidgetEE6ResizeEi = func_0008A1D8;
+_ZN3paf7PhSTextC1EPNS_9PhSRenderEi = func_00074818;
+_ZN3paf7PhSText8SetStyleEii = func_000CE7E4;
+_ZN3paf7PhSText8SetStyleEif = func_000CE8C4;
+_ZN3paf7PhSText8SetStyleEiRK4vec4 = func_000CE9D0;
+_ZN3paf7PhSText7SetTextEPKv = func_000CECE4;
+_ZN3paf7PhSText8SetColorEiRK4vec4 = func_000CEE18;
