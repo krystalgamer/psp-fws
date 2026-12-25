@@ -29,7 +29,7 @@ extern "C" void func_0000283C(void *arg0, s32 arg1) {
     SuHost *temp_a0 = ((SuPageCtx *)arg0)->host;
     if (temp_a0->GetView24()->PageRoot(D_00021B5C) == 0) return;
     if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
-    func_0000273C((SuPageCtx *)(arg0));
+    func_0000273C((SuPageCtx *)arg0);
 }
 
 void func_000028C8(paf::PhWidget *w) {
@@ -171,10 +171,10 @@ extern "C" const char D_000209B0[16] = "page_listdata";
 
 extern const char D_000209C0[12];
 
-extern "C" void func_00002EB0(void *arg0, s32 arg1) {
+extern "C" void func_00002EB0(SuPageCtx *arg0, s32 arg1) {
     SuHost *temp_a0;
     if (arg0 == NULL) return;
-    temp_a0 = ((SuPageCtx *)arg0)->host;
+    temp_a0 = arg0->host;
     if (temp_a0->GetView24()->PageRoot(D_000209C0) == 0) return;
     if (arg1 == 0x80101001) { func_00002D74((s32) arg0); return; }
     if (arg1 == 0x80101003) { func_00002D74((s32) arg0); return; }
