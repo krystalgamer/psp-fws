@@ -197,7 +197,62 @@ s32 func_0003BA98(s32 a, s32 b) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct MetaItem3BAD0 {
+    u16 size;
+    u16 unk2;
+    u32 type;
+    u32 lang;           /* packed ISO 639-2 code, 0x55C4 = "und" */
+    void *data;
+};
+
+struct MetaTable3BAD0 {
+    u32 present;
+    u32 unk4;
+    u16 count;
+    u16 unkA;
+    u32 unkC;
+    MetaItem3BAD0 *items;
+};
+
+struct Meta3BAD0 {
+    u8 pad0[0x2C];
+    MetaTable3BAD0 table;
+};
+
+struct MsvFile3BAD0 {
+    u8 pad0[0x288];
+    Meta3BAD0 *meta;
+};
+
+/* read the two big-endian words of the type 10 metadata item */
+extern "C" s32 func_0003BAD0(MsvFile3BAD0 *file, u32 *out0, u32 *out1, s32 kind) {
+    if (kind == 5) {
+        Meta3BAD0 *meta = file->meta;
+        if (meta == NULL) {
+            return 0x2003;
+        }
+        if (meta->table.present == 0) {
+            return 0x2003;
+        }
+        MetaTable3BAD0 *table = &meta->table;
+        for (u32 i = 0; i < table->count; i++) {
+            MetaItem3BAD0 *item = &table->items[i];
+            if (item->type == 0xA && item->size == 0x12 && item->lang == 0x55C4 && item->data != NULL) {
+                u8 buf[8];
+                func_0003A288((s32)buf, (s32)item->data, 8);
+                *out0 = (buf[0] << 24) + (buf[1] << 16) + (buf[2] << 8) + buf[3];
+                *out1 = (buf[4] << 24) + (buf[5] << 16) + (buf[6] << 8) + buf[7];
+                return 0;
+            }
+        }
+        return 0x2003;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BAD0);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

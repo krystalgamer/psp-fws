@@ -1146,7 +1146,7 @@ s32 Obj34D10::Method_34D10() {
         if (func_00039508(this->mp4, idx, &track) != 0) {
             return 1;
         }
-        if (func_0002C85C((s32)track, (s32)&sampleCount, (s32)&tmp1A0, 5) != 0) {
+        if (func_0002C85C((MsvFile3BAD0 *)track, &sampleCount, &tmp1A0, 5) != 0) {
             return 1;
         }
         if (sampleCount != 1) {

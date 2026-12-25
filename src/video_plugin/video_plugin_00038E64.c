@@ -1852,7 +1852,7 @@ struct Obj3CB64 {
     u8 lock9C[8];
     u8 padA4[0x44];
     s32 wE8;
-    s32 wEC;
+    u32 wEC;
     u32 wF0;
     u32 wF4;
     s32 wF8;
@@ -2053,7 +2053,60 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CB64);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CF20);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D0D8);
+extern "C" s32 func_0003D0D8(struct Obj3CB64 *obj) {
+    s32 ret = sceMpegFlushAllStream((s32) obj->mpeg940);
+    if (ret != 0) {
+        return ret;
+    }
+    obj->p94->v5C();
+    if (obj->wF8 >= obj->wEC * 2 + 2) {
+        obj->wF8 -= obj->wEC * 2 + 2;
+    } else {
+        obj->wF8 = 0;
+    }
+    if (!obj->b114 && obj->wF8 <= obj->wF0) {
+        obj->wF8 = obj->wF0;
+        obj->p94->v60();
+        obj->w76C = 1;
+        return 2;
+    }
+    if (obj->b114 && obj->wF8 <= obj->w10C) {
+        obj->wF8 = obj->w10C;
+        obj->p94->v60();
+        obj->w76C = 3;
+        return 2;
+    }
+    u32 prev;
+    if (obj->wF8 < obj->wEC * 2 + 2) {
+        obj->wF8 = 0;
+        prev = 0;
+    } else {
+        prev = obj->wF8 - (obj->wEC * 2 + 2);
+    }
+    s32 prevPos = -1;
+    if (prev > obj->wF0) {
+        s32 pos;
+        func_00022B38((s32) obj->p94, prev, (s32) &pos);
+        prevPos = pos;
+    }
+    func_00022B38((s32) obj->p94, obj->wF8, (s32) &obj->wFC);
+    func_00022BF0((Mp4StreamCtx *)((s32) obj->p94), obj->wF8, (s32) &obj->w104);
+    if (obj->w104 != 0x7FF) {
+        obj->w780 = 0;
+        obj->w778 = 0;
+        obj->w774 = 2;
+        obj->b38C = 1;
+        obj->b38D = 1;
+        obj->b38E = 1;
+        obj->b784 = 0;
+        func_0003ED1C((VidIoWorker *) obj->subA1C, obj->wFC, obj->w104, prevPos);
+        obj->p94->v60();
+    } else {
+        /* unlocked in both arms: reproduces the original source */
+        obj->p94->v60();
+    }
+    return ret;
+}
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj) {
