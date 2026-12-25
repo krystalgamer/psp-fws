@@ -24,24 +24,24 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000DB30));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0000DB30));
 }
 #else
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000DBF0));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0000DBF0));
 }
 #endif
 
 #if FW_VERSION < 350
-void func_00000180(s32 arg0) {
-    ((paf::View *) (arg0))->paf::View::SetEventHandler((paf::EventFunctionEntry const*) ((s32) &D_0000DB40));
-    ((paf::View *) (arg0))->paf::View::SetInterface(1, (void*) (&D_0000DAFC));
+void func_00000180(paf::View *arg0) {
+    arg0->SetEventHandler((paf::EventFunctionEntry const*) ((s32) &D_0000DB40));
+    arg0->SetInterface(1, (void*) (&D_0000DAFC));
 }
 #else
-void func_00000180(s32 arg0) {
-    ((paf::View *) (arg0))->paf::View::SetEventHandler((paf::EventFunctionEntry const*) ((s32) &D_0000DC00));
-    ((paf::View *) (arg0))->paf::View::SetInterface(1, (void*) (&D_0000DBBC));
+void func_00000180(paf::View *arg0) {
+    arg0->SetEventHandler((paf::EventFunctionEntry const*) ((s32) &D_0000DC00));
+    arg0->SetInterface(1, (void*) (&D_0000DBBC));
 }
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CC04);
@@ -428,16 +428,16 @@ void func_00001A40(struct Unk_func_00001A40_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001A48);
 
-void func_00001A68(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
+void func_00001A68(struct VisSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_00001A84(s32 arg0, s32 arg1, float farg0) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
+void func_00001A84(struct VisSrHost *arg0, s32 arg1, float farg0) {
+    arg0->render.SetStyle((int) (arg1), (float) (farg0));
 }
 
-void func_00001AA0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+void func_00001AA0(struct VisSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001ABC);
@@ -476,20 +476,20 @@ void func_00001CB8(struct Unk_vt_func_00001CB8_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-void func_00001CDC(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
+void func_00001CDC(struct VisSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_00001CF8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
+void func_00001CF8(struct VisSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_00001D14(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
+void func_00001D14(struct VisSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_00001D30(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
+void func_00001D30(struct VisSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001D4C);
