@@ -500,8 +500,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-struct W_69740 { s32 Method(void **o, float *v); };
-s32 W_69740::Method(void **o, float *v) {
+int paf::PhSRender::SetupTexture(void **o, float *v) {
     func_00069608();
     if (*o) {
         if (((s32(*)(void *,float,float,float,float))func_0011D2A8)(*o, v[0], v[1], v[2], v[3]) == 0) {
@@ -678,7 +677,58 @@ s32 W_69A64::Method(char *parent) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069A64);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+vec4 func_000BF5DC(void *, vec4 *);
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+void func_0011C0D4(s32);
+void sceGumDrawBezier(s32, s32, s32, void *, void *);
+extern u8 D_0013815C[][0x1C0];
+extern u8 D_001381DC[][0x1C0];
+}
+int paf::PhSPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
+    if (!this->visible) {
+        return 1;
+    }
+    vec4 col = func_000BF5DC((void *)&inCol, &this->color);
+    col.w *= this->alpha;
+    if (col.w < 0.03f) {
+        return 1;
+    }
+    u16 mode = this->render->f8;
+    if (mode == 3 || mode == 9) {
+        func_000BF7E4(&col, col.w);
+    }
+    u32 abgr = (s32)(col.x * 255.0f);
+    abgr |= ((s32)(col.y * 255.0f) << 8);
+    abgr |= ((s32)(col.z * 255.0f) << 16);
+    abgr |= ((s32)(col.w * 255.0f) << 24);
+    func_0011C16C(abgr);
+    this->render->SetupTexture((void **)&this->tex, &this->uv.x);
+    sceGumPushMatrix();
+    (*(void (**)(paf::PhSPrim *, const paf::PhWidget *))(this->unk0 + 0x2C))(this, w);
+    paf::Surface *tex = (paf::Surface *)this->tex;
+    if (tex != 0 && tex->width > 0x80) {
+        s32 u, v;
+        if (this->unkB0 == 0 || this->unkB0 == 2) {
+            u = (tex->width + 0x7F) >> 7;
+            v = 1;
+        } else {
+            u = 1;
+            v = (tex->width + 0x7F) >> 7;
+        }
+        func_0011C0B0(u, v);        func_0011C0D4(4);
+        sceGumDrawBezier(0x183, 4, 4, 0, D_001381DC[this->unkB0]);
+    } else {
+        sceGumDrawArray(4, 0x1E3, 4, 0, D_0013815C[this->unkB0]);
+    }
+    sceGumPopMatrix();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
@@ -983,11 +1033,6 @@ void sceGumPushMatrix(void);
 void sceGumPopMatrix(void);
 }
 
-struct Tex_C2990 {
-    u8 pad0[8];
-    u16 mode;
-};
-
 struct Obj_C2990 {
     virtual void v00();
     virtual void v04();
@@ -1002,7 +1047,7 @@ struct Obj_C2990 {
     virtual void v28();
     virtual void v2C(void *);
     u32 f04;
-    Tex_C2990 *tex;
+    paf::PhSRender *render;
     u8 visible;
     u8 pad0D[3];
     float alpha;
@@ -1025,7 +1070,7 @@ s32 Obj_C2990::Proc(void *arg1, void *arg2) {
     if (col.w < 0.03f) {
         return 1;
     }
-    u16 mode = this->tex->mode;
+    u16 mode = this->render->f8;
     if (mode == 3 || mode == 9) {
         func_000BF7E4(&col, col.w);
     }
@@ -1034,7 +1079,7 @@ s32 Obj_C2990::Proc(void *arg1, void *arg2) {
     rgba |= (s32) (col.z * 255.0f) << 16;
     rgba |= (s32) (col.w * 255.0f) << 24;
     func_0011C16C(rgba);
-    ((W_69740 *)this->tex)->Method(this->f64, this->f50);
+    this->render->SetupTexture(this->f64, this->f50);
     sceGumPushMatrix();
     this->v2C(arg1);
     sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx0);

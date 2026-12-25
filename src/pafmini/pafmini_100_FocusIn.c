@@ -880,15 +880,24 @@ extern "C" void func_0003DDCC(void *, void *);
 
 class StyleW {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~StyleW();
     virtual void vf2();
     virtual void vf3();
     virtual int SetI(int, int);
     virtual void vf5();
     virtual int SetV(int, vec4 const *);
-    char pad[8];
+    u32 flags;
+    paf::PhSRender *render;
     bool flag;
+    float alpha;                /* 0x10 */
+    u8 pad14[0xC];
+    vec4 pos;                   /* 0x20 */
+    vec4 size;
+    vec4 color;
+    vec4 uv;
+    s32 unk60;
+    s32 tex;                    /* 0x64 */
+    s32 type;                   /* 0x68: 0 = PhSPrim, else the 0x3C0 byte primitive */
 };
 
 struct Appear_73640 {
@@ -896,8 +905,9 @@ struct Appear_73640 {
     paf::PhSRender sr;
     s32 unk1C;
     StyleW *unk20;
-    u8 *unk24;
+    StyleW *unk24;
     s32 Method();
+    s32 SetPrimType(s32 type);
 };
 s32 Appear_73640::Method() {
     s32 r = 0;
@@ -909,8 +919,8 @@ s32 Appear_73640::Method() {
         unk20 = o;
         r = -1;
         if (o != 0) {
-            o->SetV(0x12, (vec4 const *) (unk24 + 0x30));
-            unk20->SetI(0xE, *(s32 *) (unk24 + 0x60));
+            o->SetV(0x12, &unk24->size);
+            unk20->SetI(0xE, unk24->unk60);
             unk20->flag = 0;
             unk20->SetI(0xF, 0x20);
             unk20->SetI(0x19, 1);
@@ -920,7 +930,47 @@ s32 Appear_73640::Method() {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073714);
+s32 Appear_73640::SetPrimType(s32 type) {
+    StyleW *old = this->unk24;
+    s32 r = 0;
+    if (old != 0 && old->type == type) {
+        return 0;
+    }
+    if (type == 0) {
+        this->unk24 = (StyleW *) new paf::PhSPrim(this->sr);
+    } else {
+        StyleW *o = (StyleW *) operator new(0x3C0);
+        func_0003DDCC(o, &this->sr);
+        this->unk24 = o;
+    }
+    if (this->unk24 == 0) {
+        return -1;
+    }
+    this->unk24->SetI(0x19, type);
+    r = 1;
+    if (old != 0) {
+        StyleW *p = this->unk24;
+        p->alpha = old->alpha;
+        paf::PhSRender *src = old->render;
+        paf::PhSRender *dst = p->render;
+        dst->f4 = src->f4;
+        dst->f8 = src->f8;
+        dst->fC = src->fC;
+        dst->f10 = src->f10;
+        p->color = old->color;
+        p->flag = old->flag;
+        p->uv = old->uv;
+        p->SetV(0x10, &old->pos);
+        this->unk24->SetV(0x12, &old->size);
+        this->unk24->SetI(0xE, old->unk60);
+        this->unk24->flags |= 0x8000;
+        func_0000AC60((s32) &this->unk24->tex, old->tex);
+        delete old;
+        goto end;
+    }
+end:
+    return r;
+}
 
 struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); virtual int SetVec4(int, vec4 const &); };
 struct StyleHost { char pad[8]; paf::PhSRender r; s32 w; char pad2[4]; StyleObj *o;     s32 GetStyle1(s32 *p);

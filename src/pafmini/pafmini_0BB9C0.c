@@ -1457,7 +1457,44 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9D24);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" void *func_000EEC10(u32 n_elements, u32 elem_size) {
+    u32 *mem = (u32 *)func_000BDB9C(n_elements * elem_size);
+    if (mem != 0) {
+        PafMallocChunk *p = (PafMallocChunk *)((u8 *)mem - 8);
+        u32 clearsize;
+        if (!(p->size & 2)) {
+            clearsize = (p->size & ~3) - 4;
+            u32 nclears = clearsize / 4;
+            if (nclears > 9) {
+                sce_paf_private_memset(mem, 0, clearsize);
+            } else {
+                mem[0] = 0;
+                mem[1] = 0;
+                mem[2] = 0;
+                if (nclears > 4) {
+                    mem[3] = 0;
+                    mem[4] = 0;
+                    if (nclears > 6) {
+                        mem[5] = 0;
+                        mem[6] = 0;
+                        if (nclears > 8) {
+                            mem[7] = 0;
+                            mem[8] = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            clearsize = (p->size & ~3) - 8;
+            sce_paf_private_memset(mem, 0, clearsize);
+        }
+    }
+    return mem;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EEC10);
+#endif
 #endif
 
 #if FW_VERSION == 100

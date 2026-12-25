@@ -2539,6 +2539,7 @@ struct PafAppearB60 {
 struct PafAppearE60 {
     u8 pad0[0xE60];
     float unkE60;
+    float unkE64;
 };
 struct PafCameraLayout {
     u8 pad0[0x330];
@@ -8504,6 +8505,9 @@ void func_000775C0(void *arg0, s32 arg1);
 s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2);
 #if FW_VERSION == 100
 void func_00077B8C(struct PafAppearE60 *arg0, float fparg0);
+#endif
+#if FW_VERSION == 100
+void func_00077BAC(struct PafAppearE60 *arg0, float fparg0);
 #endif
 M2C_UNK func_00077BCC(s32);
 #if FW_VERSION == 100

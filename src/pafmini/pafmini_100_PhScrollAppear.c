@@ -369,8 +369,10 @@ void func_00077B8C(struct PafAppearE60 *arg0, float fparg0) {
     func_00077CFC((s32) arg0);
 }
 
-extern "C" void func_00077BAC(char *p, float x);
-extern "C" void func_00077BAC(char *p, float x) { *(float *)(p + 0xE64) = x; func_00077CFC((s32) p); }
+void func_00077BAC(struct PafAppearE60 *arg0, float fparg0) {
+    arg0->unkE64 = fparg0;
+    func_00077CFC((s32) arg0);
+}
 
 void Appear_104::UpdatePos() {
     paf::PhWidget *p = (paf::PhWidget *) this->id;
