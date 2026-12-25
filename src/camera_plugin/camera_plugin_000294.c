@@ -46,9 +46,9 @@ void func_00000294(void) {
     func_0000E048(0);
     temp_v0 = ((s32) paf::View::Find((char const*) (( const char*) &D_00021640)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
-        if (temp_v0_2 != 0) {
-            D_001669CC = ((CamIface *)temp_v0_2)->op2C();
+        CamIface *iface = (CamIface *) temp_v0->GetInterface(1);
+        if (iface != 0) {
+            D_001669CC = iface->op2C();
         }
     }
 }

@@ -1079,7 +1079,7 @@ void func_00001F64(struct Unk_func_00001F64_0 *arg0);
 void func_00001F80(struct Unk_func_00001F80_0 *arg0, s32 arg1, s32 arg2);
 void func_00001F90(struct Unk_func_00001F90_0 *arg0, s8 arg1);
 void func_00001F9C(struct Unk_func_00001F9C_0 *arg0);
-s32 func_00001FB8(s32 arg0, s32 arg1);
+s32 func_00001FB8(s32 arg0, CamWidget *arg1);
 void func_00001FE8(void **arg0, void **arg1);
 void func_00002008(void **arg0);
 s32 func_00002028(struct Unk_func_00002028_0 *arg0);
@@ -1332,7 +1332,11 @@ void func_00017978(M2C_UNK **arg0);
 void func_00017988(M2C_UNK **arg0);
 void func_00017AC0(M2C_UNK **arg0);
 void func_00017E44(M2C_UNK **arg0);
+#if FW_VERSION == 352
 void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2);
+#else
+void func_00017E7C(CamObj *arg0, s32 arg1, s32 arg2);
+#endif
 void func_00017E7C_v350(CamObj *arg0, s32 arg1, s32 arg2);
 void func_00017E7C_v351(CamObj *arg0, s32 arg1, s32 arg2);
 void func_00017E88(void);
@@ -1421,7 +1425,7 @@ M2C_UNK func_0001A4F8(s32);
 M2C_UNK func_0001A504(s32);
 M2C_UNK func_0001A50C(s32);
 M2C_UNK func_0001A600(s32);
-s32 func_0001A948(s32 arg0);
+s32 func_0001A948(CamObj *arg0);
 void func_0001AA08(s32 **arg0);
 void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1);
 #ifdef __cplusplus
