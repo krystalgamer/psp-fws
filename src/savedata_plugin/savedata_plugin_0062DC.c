@@ -855,7 +855,7 @@ void func_00007984(void * arg0, SuPageCtx *arg1) {
 #if FW_VERSION != 100
 extern "C" void func_000072F0(void);
 #endif
-struct M133S { VWStr s; s32 pad[6]; };
+struct M133S { Str_000020C4 s; s32 pad[6]; };
 extern s32 D_00022294;
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
 s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
@@ -880,7 +880,6 @@ s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
     temp_a0 = arg1->host;
     func_00009868(scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_00022294, -1), &sp.s, h, w);
     func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, (s32) arg1);
-    ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008DC4);
@@ -913,7 +912,6 @@ s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
     temp_a0 = arg1->host;
     func_00009868(scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_000222B4, -1), &sp.s, h, w);
     func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
-    ((Str_000020C4 *) &sp)->~Str_000020C4();
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);

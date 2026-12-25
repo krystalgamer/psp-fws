@@ -2816,25 +2816,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E3A4);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000D6C8(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter())))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option())))); }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
 void func_0000D6C8(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
 }
 #endif
 
@@ -2842,13 +2834,9 @@ void func_0000D6C8(void) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FFF8);
 
 void func_0001009C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter())))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option())))); }
 }
 #endif
 
@@ -3068,7 +3056,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E6A0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000E6A0(paf::View *arg0, void ** arg1, s32 arg2) {
+void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_v0;
@@ -3079,19 +3067,35 @@ void func_0000E6A0(paf::View *arg0, void ** arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s0 = arg2 << 0x10;
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 1);
+#if FW_VERSION >= 250
+        arg1->SetTexture(tex, temp_s0 | 1);
+#else
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 1);
+#endif
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data"));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0);
+#if FW_VERSION >= 250
+        arg1->SetTexture(tex, temp_s0);
+#else
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0);
+#endif
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 7);
+#if FW_VERSION >= 250
+        arg1->SetTexture(tex, temp_s0 | 7);
+#else
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 7);
+#endif
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
+#if FW_VERSION >= 250
+        arg1->SetTexture(tex, temp_s0 | 0xE);
+#else
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
+#endif
     }
 }
 #endif

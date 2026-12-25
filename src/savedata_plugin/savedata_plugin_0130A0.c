@@ -236,7 +236,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011D98);
 
 #if FW_VERSION >= 282
 s32 func_0001346C(struct Unk_func_0001346C_0 *arg0) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
+    arg0->unk4->PageCloseAll();
     return 0;
 }
 
@@ -252,7 +252,7 @@ void func_000134AC(struct Unk_func_000134AC_0 *arg0) {
     if (temp_s1->unk4 == 0) {
         arg0->unk1C = 0;
     } else {
-        ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
+        arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
     func_00013680((SuArrM *)(temp_s1));
@@ -476,15 +476,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN14Class_00022778D0Ev);
 
 #if FW_VERSION >= 282
 void func_00013764(struct Unk_func_00013764_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
 void func_00013780(struct Unk_func_00013780_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
 void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000137B8);
@@ -2206,7 +2206,7 @@ void func_00016D30(Class_00022B58 *arg0) {
 
 #if FW_VERSION >= 282
 void func_00018D40(struct Unk_func_00018D40_0 *arg0) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
+    arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
     func_00013680((SuArrM *)((u8 *)arg0 + 0x20));
 }
