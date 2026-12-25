@@ -13,15 +13,15 @@ template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
 #if FW_VERSION == 100
 void func_0001E734(paf::PhHandler *arg0) {
-    void **temp_v0;
+    paf::PhList *temp_v0;
 
     arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
     if (D_0003089C->xmbar == 0) {
 
     } else {
-        temp_v0 = ((void **) D_0001A9C0->FindWidget((char const*) ("mlist_optionmenu")));
+        temp_v0 = (paf::PhList *) D_0001A9C0->FindWidget((char const*) ("mlist_optionmenu"));
         if (temp_v0 != NULL) {
-            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8(D_0003089C)));
+            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }

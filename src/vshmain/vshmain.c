@@ -404,10 +404,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000310);
 void func_00000310(void) {
     VshMainVt *temp_v0;
 
-    if (D_000208B4 == 0) {
+    if (__builtin_expect(D_000208B4 == NULL, 1)) {
 
     } else {
-        temp_v0 = (VshMainVt *)(((void *) ((paf::View *) (D_000208B4))->paf::View::GetInterface(1)));
+        temp_v0 = (VshMainVt *) D_000208B4->GetInterface(1);
         if (temp_v0 != NULL) {
             temp_v0->fn34(0);
         }
@@ -1689,10 +1689,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000026B0);
 void func_00002760(void) {
     VshMainVt *temp_v0;
 
-    if (D_00030304 == 0) {
+    if (__builtin_expect(D_00030304 == NULL, 1)) {
 
     } else {
-        temp_v0 = (VshMainVt *)(((void *) ((paf::View *) (D_00030304))->paf::View::GetInterface(1)));
+        temp_v0 = (VshMainVt *) D_00030304->GetInterface(1);
         if (temp_v0 != NULL) {
             temp_v0->fn08(0);
         }
@@ -1704,10 +1704,10 @@ void func_00002760(void) {
 void func_00002760(void) {
     struct Unk_func_00002760_temp_v0 *temp_v0;
 
-    if (D_00030304 == 0) {
+    if (__builtin_expect(D_00030304 == NULL, 1)) {
 
     } else {
-        temp_v0 = ((void *) ((paf::View *) (D_00030304))->paf::View::GetInterface(1));
+        temp_v0 = (struct Unk_func_00002760_temp_v0 *) D_00030304->GetInterface(1);
         if (temp_v0 != NULL) {
             temp_v0->unkC(0);
         }
@@ -7692,7 +7692,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000142D8);
 
 #if FW_VERSION >= 350
 void func_000142D8(void) {
-    ((paf::View *) (D_0003CDB8))->paf::View::PageRoot((char const*) ((char*) &D_00029CC4));
+    D_0003CDB8->PageRoot((char const*) ((char*) &D_00029CC4));
 }
 #endif
 
@@ -10348,15 +10348,15 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001E734);
 
 #if FW_VERSION == 152
 void func_0001E734(paf::PhHandler *arg0) {
-    void **temp_v0;
+    paf::PhList *temp_v0;
 
     arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
     if (D_0003089C->unkA8 == 0) {
 
     } else {
-        temp_v0 = ((void **) ((paf::View *) (D_00020E80))->paf::View::FindWidget((char const*) ("mlist_optionmenu")));
+        temp_v0 = (paf::PhList *) D_00020E80->FindWidget((char const*) ("mlist_optionmenu"));
         if (temp_v0 != NULL) {
-            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8(D_0003089C)));
+            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }
@@ -10364,15 +10364,15 @@ void func_0001E734(paf::PhHandler *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 void func_0001E734(paf::PhHandler *arg0) {
-    void **temp_v0;
+    paf::PhList *temp_v0;
 
     arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
     if (D_0003089C->unkA4 == 0) {
 
     } else {
-        temp_v0 = ((void **) ((paf::View *) (D_00020E80))->paf::View::FindWidget((char const*) ("mlist_optionmenu")));
+        temp_v0 = (paf::PhList *) D_00020E80->FindWidget((char const*) ("mlist_optionmenu"));
         if (temp_v0 != NULL) {
-            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8(D_0003089C)));
+            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }
@@ -10499,19 +10499,19 @@ void func_0001EB90(paf::PhWidget *w) {
 #if FW_VERSION >= 350
 void func_0001EBF0(void) {
     void **temp_v0;
-    void **temp_v0_2;
+    paf::PhWidget *temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::View *) (D_0003CDD8))->paf::View::FindWidget((char const*) (D_0002ACEC)));
+    temp_v0 = (void **) D_0003CDD8->FindWidget((char const*) (D_0002ACEC));
     if (temp_v0 != NULL) {
         (*(VshMainVt **)temp_v0)->fn70(temp_v0, 0x19, 3);
         (*(VshMainVt **)temp_v0)->fn70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = ((void **) ((paf::View *) (D_0003CDD8))->paf::View::FindWidget((char const*) (D_0002AD04)));
+    temp_v0_2 = D_0003CDD8->FindWidget((char const*) (D_0002AD04));
     if (temp_v0_2 != NULL) {
-        (*(VshMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x19, 9);
+        (*(VshMainVt **)temp_v0_2)->fn70((void **)temp_v0_2, 0x19, 9);
         ((VshMainObj *)temp_v0_2)->unk1FD = 0;
         ((VshMainObj *)temp_v0_2)->unk1FE = 0;
-        ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+        temp_v0_2->UpdateCameras();
     }
 }
 #endif
@@ -10519,19 +10519,19 @@ void func_0001EBF0(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0001EBF0(void) {
     struct Unk_vt_func_0001EBF0_temp_v0 **temp_v0;
-    void **temp_v0_2;
+    paf::PhWidget *temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::View *) (D_000308B8))->paf::View::FindWidget((char const*) ((const char*) D_0002ACEC)));
+    temp_v0 = (struct Unk_vt_func_0001EBF0_temp_v0 **) D_000308B8->FindWidget((char const*) ((const char*) D_0002ACEC));
     if (temp_v0 != NULL) {
         (*temp_v0)->unk70(temp_v0, 0x19, 3);
         (*temp_v0)->unk70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = ((void **) ((paf::View *) (D_000308B8))->paf::View::FindWidget((char const*) ((const char*) D_0002AD04)));
+    temp_v0_2 = D_000308B8->FindWidget((char const*) ((const char*) D_0002AD04));
     if (temp_v0_2 != NULL) {
-        (*(VshMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x19, 9);
+        (*(VshMainVt **)temp_v0_2)->fn70((void **)temp_v0_2, 0x19, 9);
         ((VshMainObj *)temp_v0_2)->unk1FD = 0;
         ((VshMainObj *)temp_v0_2)->unk1FE = 0;
-        ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+        temp_v0_2->UpdateCameras();
     }
 }
 #endif
@@ -11464,7 +11464,7 @@ s32 *func_0002129C(s32 *arg0) {
     void **temp_v0;
 
     func_00009464(arg0, 0);
-    temp_v0 = ((void **) ((paf::View *) (D_0003CDDC))->paf::View::FindWidget((char const*) (D_0002B25C)));
+    temp_v0 = (void **) D_0003CDDC->FindWidget((char const*) (D_0002B25C));
     if (temp_v0 != NULL) {
         (*(VshMainVt **)temp_v0)->fnB0(temp_v0, arg0, 0);
     }
