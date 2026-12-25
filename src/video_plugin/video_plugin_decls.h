@@ -301,7 +301,9 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
+    s32 Method_2BF9C(s32 a1);
     s32 Method_2C0E8(s32 a, s32 v);
+    s32 Method_2C144(s32 key);
     u8 unk0[8];
 };
 
@@ -1232,8 +1234,8 @@ struct Class_00043250_Sub {
     u8 pad00[0x44];
     s32 m44;
     void **m48;
-    Class_00043250_SubVt *m4C;
-    void *f50;
+    MsvDemuxDev *m4C;
+    MsvEventSink *f50;
     void *f54;
     CMutex mtx58;
     volatile long m60;

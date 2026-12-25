@@ -181,7 +181,9 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
+    s32 Method_247F4(s32 a1);
     s32 Method_24940(s32 a, s32 v);
+    s32 Method_2499C(s32 key);
     u8 unk0[8];
 };
 
@@ -2595,8 +2597,13 @@ typedef struct MsvAvFilter {
     u8 base[PAF_BASE_SIZE];
     u8 pad00[0x10];
     void **sink;
+#ifdef __cplusplus
+    MsvDemuxDev *f4C;
+    MsvEventSink *f50;
+#else
     void *f4C;
     void *f50;
+#endif
     void *f54;
     u8 pad58[8];
     volatile s32 st60;
