@@ -294,7 +294,13 @@ class PhWidget : public PhHandler {
 public:
     PhWidget(PhWidget *parent, PhAppear *appear);
     virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
-    PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
+    PAF_VSLOT(10); PAF_VSLOT(11);
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    virtual int vfunc48(PhWidget *child);                   /* +0x48 (1.00; removes a child) */
+#else
+    PAF_VSLOT(12);
+#endif
+    PAF_VSLOT(13);
     virtual void vfunc50(vec4 const &v);                   /* +0x50 (1.00; SetColor_ontimer) */
 #ifdef PAF_INTERNAL
     virtual void vfunc54(float a, bool recurse);           /* +0x54 (1.00; SetMetaAlpha_ontimer) */

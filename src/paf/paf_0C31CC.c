@@ -524,7 +524,7 @@ s32 func_000C3B54(s32 i) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B54);
 #endif
 
-s32 func_000C3B84(s32 arg0) {
+s32 func_000C3B84(void) {
     return D_001A53E0;
 }
 

@@ -10447,7 +10447,7 @@ s32 func_000C3590(s32, s32);
 void func_000C360C(void);
 void func_000C362C(void);
 s32 func_000C3694(s32);
-s32 func_000C3B84(s32 arg0);
+s32 func_000C3B84(void);
 #ifdef __cplusplus
 paf::PhWidget *func_000C3D20(paf::PhWidget *arg0);
 #else
