@@ -1684,11 +1684,19 @@ extern "C" s32 func_00028434(MusicMainObj *arg0) {
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
+/* position in a page's entry table */
+struct ListCursor290B8 {
+    s16 idx;
+    s16 pad2;
+    s32 prevPos;
+    s32 nextPos;
+    u8 name[8];
+};
 extern "C" {
 extern const char D_0005D9C8[];
 s32 sce_paf_private_printf(const char *, ...);
 s32 func_00028654(struct State28654 *, void *);
-void func_000290B8(void *, s32, s32, s32);
+void func_000290B8(ListCursor290B8 *cur, s32 dir, s32 pos, u8 *table);
 }
 struct Self28484 {
     s32 unk0;
@@ -1725,7 +1733,7 @@ s32 Self28484::Method_28484(void *buf) {
             err = func_00028654((State28654 *)this, buf);
             ret = (err != 0) ? 3 : 0;
         } else {
-            func_000290B8(this->unk148, this->unk0, this->unk144, this->unk110);
+            func_000290B8((ListCursor290B8 *)this->unk148, this->unk0, this->unk144, (u8 *)this->unk110);
             s32 next = this->unk0 == 0 ? this->unk144 + 1 : this->unk144 - 1;
             if (next <= 0 || next > this->unk13C) {
                 err = 0x96B2;
@@ -1746,7 +1754,17 @@ s32 Self28484::Method_28484(void *buf) {
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028484);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000285F8(s32 *a, s32 *b, s32 c) {
+    s32 ret = func_0002A5E4((s32)a, c + 0x40, (s32)D_0005D9C8, 0x429);
+    if (ret == 0) {
+        s32 v = *a; v = (v + 0x3F) & ~0x3F; *b = v;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000285F8);
+#endif
 
 #if FW_VERSION == 100
 union Msg28654 {
@@ -2097,7 +2115,24 @@ extern "C" void func_00029000(void) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029054);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000290B8);
+/* moves the list cursor to the next (dir == 0) or previous entry of the table at 0x370 */
+extern "C" void func_000290B8(ListCursor290B8 *cur, s32 dir, s32 pos, u8 *table) {
+    s32 target = (dir == 0) ? cur->nextPos : cur->prevPos;
+
+    if (pos == target) {
+        cur->idx += dir == 0 ? 1 : -1;
+        table += 0x370;
+        table += cur->idx * 24;
+        sce_paf_private_memmove(cur->name, table + 0x10, 8);
+        if (dir == 0) {
+            cur->prevPos = pos + 1;
+            cur->nextPos = pos + ((table[0] << 8) | table[1]);
+        } else {
+            cur->prevPos = pos - ((table[0] << 8) | table[1]);
+            cur->nextPos = pos - 1;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260

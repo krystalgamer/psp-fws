@@ -1060,7 +1060,68 @@ extern "C" s32 func_0001F784(Obj1F784 *a, u32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F784);
 #endif
 
+#if FW_VERSION == 100
+struct Pt1F890 {
+    u32 w0;
+    u32 pts;
+    s32 w8;
+};
+class Sub764 {
+public:
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(s32, u32);
+};
+struct Obj1F890 {
+    u8 pad0[0x40];
+    u8 m40[0x724];
+    Sub764 *p764;
+    Sub768 *p768;
+    u8 pad76C[0x1B0];
+    Pt1F890 ptA;
+    Pt1F890 ptB;
+};
+
+extern "C" s32 func_0001F890(Obj1F890 *a, u32 *out) {
+    s32 ret = func_0003790C((Class_00043250_Sub *)a->m40, (s32 *)&a->ptB.pts);
+    if (ret == 0) {
+        ret = func_0003797C((Class_00043250_Sub *)a->m40, (s32 *)&a->ptB.w0);
+        if (ret == 0) {
+            a->p768->v5C();
+            a->ptB.w8 = 1;
+            s32 n = a->p768->v38();
+            for (s32 i = n; i > 0; i--) {
+                u32 pts;
+                a->p768->v30(i, &pts);
+                if (a->ptB.pts >= pts) {
+                    a->ptB.w8 = i;
+                    break;
+                }
+            }
+            a->p768->v60();
+        }
+        if (ret == 0) {
+            if (a->ptA.pts > a->ptB.pts) {
+                Pt1F890 tmp = a->ptB;
+                a->ptB.pts = a->ptA.pts;
+                a->ptB.w0 = a->ptA.w0;
+                a->ptB.w8 = a->ptA.w8;
+                a->ptA = tmp;
+            }
+            if (out != 0) {
+                *out = a->ptB.pts;
+            }
+            ret = func_00037524((Class_00043250_Sub *)a->m40, 3, a->ptA.pts, a->ptB.pts);
+            if (ret == 0) {
+                a->p764->v14(0, a->ptA.pts);
+                a->p764->v14(1, a->ptB.pts);
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F890);
+#endif
 
 extern "C" const s32 D_0004320C[4];
 

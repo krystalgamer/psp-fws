@@ -134,7 +134,7 @@ s32 func_0002C2CC(VideoStateObj *arg0, s32 arg1, s32 arg2) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (arg0->unk04 != 0) {
-            var_v1 = func_0002DA04((s32) arg0, arg1, arg2);
+            var_v1 = func_0002DA04((struct S_3AC0C *) arg0, (u32 *) arg1, arg2);
         }
     }
     return var_v1;
