@@ -345,7 +345,151 @@ s32 func_0000F2F0(LFlashDev *dev) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern const char D_00015E7C[];
+extern const char D_00015EC0[];
+extern const char D_00015EC4[];
+extern const char D_00015F30[];
+extern const char D_00015F60[];
+extern const char D_00015F88[];
+extern const char D_00015F8C[];
+extern const char D_00015FA4[];
+extern const char D_00015FB8[];
+
+s32 func_0000E668(LFlashDev *dev, u32 pbn);
+s32 func_00011A80(s32 mode);
+s32 func_00011AB0(void);
+s32 func_00011788(u32 ppn);
+s32 sceNandWriteBlockWithVerify(u32 ppn, void *user, void *spare);
+s32 sceNandIsBadBlock(u32 ppn);
+s32 func_000128FC(u32 ppn);
+s32 sceNandDoMarkAsBadBlock(u32 ppn);
+
+static inline s32 ErasePhysicalBlock(LFlashDev *dev, u16 pbn) {
+    s32 ret;
+
+    func_00011A80(1);
+    ret = func_00011788(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+    return ret;
+}
+
+static inline s32 IsBadBlock(LFlashDev *dev, u16 pbn) {
+    s32 ret;
+
+    func_00011A80(0);
+    ret = sceNandIsBadBlock(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+    return ret;
+}
+
+static inline s32 DetectChipMakersBBM(LFlashDev *dev, u16 pbn) {
+    s32 ret;
+
+    func_00011A80(0);
+    ret = func_000128FC(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+    return ret;
+}
+
+static inline void DoMarkAsBadBlock(LFlashDev *dev, u16 pbn) {
+    Kprintf(D_00015FB8, D_00015FA4, pbn);
+    func_00011A80(1);
+    sceNandDoMarkAsBadBlock(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+}
+
+s32 func_0000F3D8(s32 arg0) {
+    LFlashDev *dev = (LFlashDev *)arg0;
+    u8 dummy[0x10];
+    u16 pbn;
+    u16 lbn = 0;
+    u32 written = 0;
+    s32 badInSeg = 0;
+    s32 ret;
+    
+
+    Kprintf("Physical Formatting (Version E): pbn 0x%x .. 0x%x\n", 0, dev->totalBlocks);
+    func_0000DBB8(dummy);
+    func_0000DA70(dev);
+    func_0000E7B0();
+
+    for (pbn = 0; pbn < dev->totalBlocks; pbn++) {
+        u16 seg = pbn / 0x1F0;
+        u16 off = pbn % 0x1F0;
+        u8 *spare;
+        u32 ppn;
+
+        if (off == 0) {
+            lbn = seg * 0x1E0;
+            badInSeg = 0;
+            if (written != lbn) {
+                Kprintf(D_00015E7C, "LFlashFormatBase", seg, pbn, lbn, written);
+            }
+        } else {
+            if ((u32)(off - badInSeg) >= 0x1E0) {
+                lbn = 0xFFFF;
+            }
+        }
+        if ((pbn & 0xFF) == 0) {
+            Kprintf(D_00015EC0);
+        }
+        ret = DetectChipMakersBBM(dev, pbn);
+        if (ret != 0) {
+            Kprintf("lflash.c:%s:DetectChipMakersBBM, pbn=0x%04x\n", "LFlashFormatBase", pbn);
+            badInSeg++;
+            continue;
+        }
+        ret = func_0000E668(dev, pbn);
+        switch (ret) {
+        case 0:
+        case 0x80230009:
+        case 0x80230003:
+            break;
+        default:
+            Kprintf(D_00015EC4, "LFlashFormatBase", ret);
+            break;
+        }
+        ((u8 *)dev->unk1BC)[1] = 0xFF;
+        ret = ErasePhysicalBlock(dev, pbn);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:ErasePhysicalBlock failed 0x%08x\n", "LFlashFormatBase", ret);
+            DoMarkAsBadBlock(dev, pbn);
+            badInSeg++;
+            continue;
+        }
+        ppn = pbn * dev->pagesPerBlock;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+        ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+        spare = dev->unk1BC;
+        spare[2] = lbn >> 8;
+        spare[3] = lbn;
+        ret = WritePhysicalBlock(dev, ppn);
+        if (ret < 0) {
+            Kprintf(D_00015F30, "LFlashFormatBase", ret);
+            DoMarkAsBadBlock(dev, pbn);
+            badInSeg++;
+            continue;
+        }
+        ret = IsBadBlock(dev, pbn);
+        if (ret != 0) {
+            Kprintf(D_00015F60, "LFlashFormatBase", ret);
+            Kprintf(D_00015F8C, "LFlashFormatBase", ((u8 *)dev->unk1BC)[1]);
+        }
+        if (lbn != 0xFFFF) {
+            written++;
+        }
+        lbn++;
+    }
+    func_0000DAC0();
+    Kprintf(D_00015F88);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000F3D8);
+#endif
 
 /* 0 if the partition exists */
 static inline s32 check_part(LFlashDev *dev, s32 part) {
