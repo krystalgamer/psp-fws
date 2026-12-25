@@ -1440,7 +1440,7 @@ struct Unk_Unk_func_00005A4C_0_4 {
 
 struct Unk_Unk_func_0000CDAC_0_18 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00000A78_0 {
@@ -1821,7 +1821,7 @@ struct Unk_func_00013D44_0 {
 struct Unk_func_00014344_0 {
     u8 pad0[0xC];
     s32 unkC;
-    s32 unk10;
+    vsh::MessageDialog *unk10;
 };
 
 struct Unk_func_00014420_0 {
@@ -3695,7 +3695,7 @@ s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceSdGetLastIndex(void *ctx, u8 *hash, u8 *key);
 s32 sceSdRemoveValue(void *ctx, const void *data, u32 len);
 s32 sceSdSetIndex(void *ctx, s32 mode);
-s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
+vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);

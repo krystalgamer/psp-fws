@@ -2425,32 +2425,32 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_000275C8);
 
 #if FW_VERSION == 271
 void func_0000D5FC(void *arg0) {
-    s32 temp_v0;
+    paf::PhScene *temp_v0;
 
-    temp_v0 = ((s32) ((paf::View *) (((SuStateObj *)((SuPageCtx *)(arg0))->jobMgr)->unk04))->paf::View::PageRoot((char const*) (&D_00027518)));
-    if (temp_v0 == 0) {
+    temp_v0 = ((paf::View *) (((SuStateObj *)((SuPageCtx *)(arg0))->jobMgr)->unk04))->PageRoot((char const*) (&D_00027518));
+    if (__builtin_expect(temp_v0 == NULL, 1)) {
 
     } else {
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x65);
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0xCC);
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x6E);
+        temp_v0->KillTimerCB(0x65);
+        temp_v0->KillTimerCB(0xCC);
+        temp_v0->KillTimerCB(0x6E);
     }
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000D5FC(void *arg0) {
-    s32 temp_v0;
+    paf::PhScene *temp_v0;
     SuHost *temp_a0;
 
     temp_a0 = (SuHost *)((SuListPage *)(arg0))->ctx->unk10;
-    temp_v0 = ((s32) temp_a0->GetView20()->paf::View::PageRoot((char const*) (&D_00027518)));
-    if (temp_v0 == 0) {
+    temp_v0 = temp_a0->GetView20()->PageRoot((char const*) (&D_00027518));
+    if (__builtin_expect(temp_v0 == NULL, 1)) {
 
     } else {
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x65);
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0xCC);
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x6E);
+        temp_v0->KillTimerCB(0x65);
+        temp_v0->KillTimerCB(0xCC);
+        temp_v0->KillTimerCB(0x6E);
     }
 }
 #endif
@@ -2569,13 +2569,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN4VStr6AssignEPKc);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CD18);
 
 void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0) {
-    s32 temp_v0;
+    paf::PhScene *temp_v0;
 
-    temp_v0 = ((s32) ((paf::View *) (arg0->unk18->unk4))->paf::View::PageRoot((char const*) (&D_00024F48)));
-    if (temp_v0 == 0) {
+    temp_v0 = arg0->unk18->unk4->PageRoot((char const*) (&D_00024F48));
+    if (__builtin_expect(temp_v0 == NULL, 1)) {
 
     } else {
-        func_0000CD18((s32) arg0, temp_v0);
+        func_0000CD18((s32) arg0, (s32) temp_v0);
     }
 }
 

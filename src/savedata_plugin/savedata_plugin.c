@@ -3673,7 +3673,7 @@ void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 
 
     func_00010104(3, 1);
     func_0000767C(3);
-    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_000020C4 sp10 = paf::FormatString(arg1->unk4->GetString((char const*) (&D_00022270)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_00010184((struct Unk_func_00010184_0 *) arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
 }
 #endif
@@ -3683,8 +3683,8 @@ void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 
 
     func_00010104(3, 1);
     func_0000767C(3);
-    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_00010184(arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
+    Str_000020C4 sp10 = paf::FormatString(arg1->unk4->GetString((char const*) (&D_00022270)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_00010184((struct Unk_func_00010184_0 *) arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
 }
 #endif
 

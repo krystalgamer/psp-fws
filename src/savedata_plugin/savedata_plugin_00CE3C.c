@@ -2870,14 +2870,14 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000D850(SpDlg103 *arg0) {
-    s32 var_v0;
+    vsh::MessageDialog *var_v0;
 
     var_v0 = arg0->unk0C;
-    if (var_v0 != 0) {
-        var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
-        arg0->unk0C = 0;
+    if (__builtin_expect(var_v0 != NULL, 0)) {
+        var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
+        arg0->unk0C = NULL;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 #endif
 
@@ -2889,12 +2889,12 @@ void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 
 void func_00010224(struct Unk_func_00010184_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk10;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        arg0->unk10 = 0;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->HideDelete();
+        arg0->unk10 = NULL;
     }
 }
 #endif

@@ -807,7 +807,7 @@ typedef struct SpEntry0C_150 {
 typedef struct SpDlg103 {
     u8 pad0[8 + LAYOUT_103_P4];
     s32 unk08;
-    s32 unk0C;
+    vsh::MessageDialog *unk0C;
 } SpDlg103;
 
 typedef struct SpSaveA40 {
@@ -1246,7 +1246,7 @@ struct Unk_func_00008D14_0 {
 
 struct Unk_func_00008D14_1 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x14];
     void * unk1C;
 };
@@ -1445,7 +1445,7 @@ struct Unk_func_0000FB84_0 {
 struct Unk_func_00010184_0 {
     u8 pad0[0xC];
     s32 unkC;
-    s32 unk10;
+    vsh::MessageDialog *unk10;
 };
 
 struct Unk_func_00010664_sp0 {
@@ -3456,8 +3456,8 @@ s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceSdGetLastIndex(void *ctx, u8 *hash, u8 *key);
 s32 sceSdRemoveValue(void *ctx, const void *data, u32 len);
 s32 sceSdSetIndex(void *ctx, s32 mode);
-s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
-s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
+vsh::MessageDialog *sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_35D57A35(s32, s32, M2C_UNK, M2C_UNK);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
