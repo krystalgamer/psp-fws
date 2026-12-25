@@ -8,11 +8,6 @@
 extern "C" s32 func_00002988(void *o, u8 flag);
 extern "C" s32 func_00001870(void *arg0) __attribute__((pure));
 
-struct XmL2738 : paf::PhWidget {
-    void FocusIn(float t) { ((paf::PhXmList *)(this))->FocusIn(t); }
-    void BlinkStart(float t) { ((paf::PhXmList *)(this))->BlinkStart(t); }
-};
-
 namespace vsh {
 int Infobar_Close();
 }
@@ -144,7 +139,7 @@ void Obj82F8::Method_82F8(s32 mode) {
     float t = 200.0f;
     this->unk2C->unk10 = false;
     l->SetOtherItemAlpha(0.0f, t, 0.0f);
-    ((paf::PhXmList *)(this->unk38))->BlinkEnd(10.0f);
+    this->unk38->BlinkEnd(10.0f);
     if (root != NULL) {
         root->KillTimerCB(0xCA);
         root->SetInterval(0xCA, 16.0f, func_0000372C, this);

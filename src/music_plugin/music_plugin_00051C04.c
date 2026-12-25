@@ -13,7 +13,7 @@ s32 func_00051C0C(MusicMainObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50(((u8 *)arg0) + 0x2C) != 0) {
+    if (func_0002DC50((MusicMainObj *)(((u8 *)arg0) + 0x2C)) != 0) {
         if (arg0->unk0C != 0) {
             if (arg0->unk10 != 0) {
                 var_v1 = 1;

@@ -89,10 +89,11 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_000212C0;
 struct VListNode {
     VListNode *prev;
     VListNode *next;
-    void *value;
+    Class_000212C0 *value;
 };
 /* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
    default-argument temporary a 16-byte stack slot */
@@ -138,7 +139,7 @@ public:
             node = node->prev;
             return *this;
         }
-        void *operator*() const { return node->value; }
+        Class_000212C0 *operator*() const { return node->value; }
 
         VListNode *node;
     };
@@ -2724,7 +2725,11 @@ void func_00007798(s32 arg0, SuStateObj *arg1);
 #if FW_VERSION == 100
 void func_00007900(s32 arg0, SuPageCtx *arg1);
 #endif
-void func_00007984(void * arg0, SuPageCtx *arg1);
+#ifdef __cplusplus
+void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1);
+#else
+void func_00007984(void *arg0, SuPageCtx *arg1);
+#endif
 void func_000081E4(SuPageCtx *arg0, s32 arg1);
 void func_00008448(void *arg0);
 void func_00008494(void *arg0);
@@ -3137,12 +3142,16 @@ void func_00012C88(void *arg0, s8 arg1);
 void *func_00012CB4(Class_000227B8Ex *o, s32 idx);
 s32 func_00012D8C(struct Unk_func_00012D8C_0 *arg0);
 void func_00012D94(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj12D94 *a3);
+#ifdef __cplusplus
+void func_00012ECC(paf::PhWidget *w, s32 arg1, s32 arg2, s32 arg);
+#else
 void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);
+#endif
 void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o);
 void func_00013048(void **arg0);
 void func_000130A0(VList *list);
-extern "C" void func_000130FC(VList *a0, void *const *a1);
-void func_0001317C(VList *l, void *const *v);
+extern "C" void func_000130FC(VList *a0, Class_000212C0 *const *a1);
+void func_0001317C(VList *l, Class_000212C0 *const *v);
 s32 func_000131E0(const char *path, u32 size);
 void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg2);
 void func_00013324(SuOptionMenu *arg0);

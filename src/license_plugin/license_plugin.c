@@ -75,8 +75,8 @@ void func_00000608(void) {
 }
 #endif
 
-void func_00000644(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000FE54));
+void func_00000644(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0000FE54));
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000668);
@@ -686,20 +686,20 @@ s32 func_00007728(struct Unk_func_00007728_0 *arg0) {
     return arg0->unk1C;
 }
 
-void func_00007730(void *arg0, s32 arg1) {
-    ((paf::View *) (((LicPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_00007730(LicPageMgr *arg0, s32 arg1) {
+    arg0->view->PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00007754(struct Unk_func_00007754_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
 void func_00007770(struct Unk_func_00007770_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
 void func_0000778C(struct Unk_func_0000778C_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_000077A8);

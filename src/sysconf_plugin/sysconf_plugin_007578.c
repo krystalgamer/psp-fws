@@ -739,13 +739,13 @@ void func_0000DA98(s32 a, paf::PhWidget *w)
 }
 
 s32 func_00009458(void) {
-    void *sp0;
     s32 temp_s0;
 
     paf::Sleep(0x1F4);
-    new ((void *) (&sp0)) vsh::PowerLock();
-    temp_s0 = func_00000770();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
+    {
+        vsh::PowerLock sp0;
+        temp_s0 = func_00000770();
+    }
     return temp_s0;
 }
 

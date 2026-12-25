@@ -102,21 +102,21 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     it = obj->list.end();
     it.node = it.node->prev;
     func_0000BD60((SuStateObj *)(it.node->value), (s32)arg1, 1);
-    func_0000E7E0((SdSaveEntry *)((Sd4EB0Item *)it.node->value)->unk1C);
-    void *p1c = ((Sd4EB0Item *)it.node->value)->unk1C;
+    func_0000E7E0((SdSaveEntry *)it.node->value->unk1C);
+    void *p1c = it.node->value->unk1C;
     const char *s = (const char *)func_00009C9C((SuTable10 *)arg2, (s32)arg1);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
     func_0000BD58((SuStateObj *)(it.node->value), 4);
-    s32 r = ((Sd4EB0Vtable *)((Sd4EB0Item *)it.node->value)->unk1C)->vC();
+    s32 r = ((Sd4EB0Vtable *)it.node->value->unk1C)->vC();
     if (r < 0) {
         func_0000BD58((SuStateObj *)(it.node->value), 0x10);
     } else {
         func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)it.node->value);
         func_0000BD58((SuStateObj *)(it.node->value), 8);
     }
-    Sd4EB0Item *item = (Sd4EB0Item *)it.node->value;
+    Class_000200B8_2 *item = it.node->value;
     void *w50 = obj->unk50;
-    ((SdPreviewLoader *) w50)->Start((SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
+    ((SdPreviewLoader *) w50)->Start((SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->curIndex);
     return r;
 }
 

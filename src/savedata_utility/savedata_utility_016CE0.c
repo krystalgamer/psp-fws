@@ -12,7 +12,7 @@ void *func_00016CE0(Class_00024FA8 *o)
     if (o->owner->list->itemCount != 0) {
         idx = o->owner->list->curIndex;
     }
-    s32 first = ((Class_00025160 *) *it)->unk10;
+    s32 first = (*it)->unk10;
     it.advance(idx - first);
     return *it;
 }

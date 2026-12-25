@@ -142,7 +142,7 @@ extern paf::View *D_00001A5C;
 extern s32 D_00001A5C;
 #endif
 extern s8 D_00001A68;
-extern s32 D_00001A6C;
+extern paf::View *D_00001A6C;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
@@ -158,7 +158,7 @@ void func_00000244(paf::View *view);
 void func_000002E8(paf::View *view);
 void func_00000384(void);
 void func_000003C8(void);
-void func_000003F0(s32 arg0);
+void func_000003F0(paf::Module *arg0);
 s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size);
 s32 func_000004C4(s32 a, s32 b);
 s32 func_000005F4(s32 code, s32 out);

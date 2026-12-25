@@ -486,7 +486,7 @@ struct Unk_func_00017644_0 {
 
 struct Unk_func_00017668_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_000176C4_0 {
@@ -532,22 +532,22 @@ struct Unk_func_00017A98_0 {
 
 struct Unk_func_00017AA0_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00017AC4_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00017AE0_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00017AFC_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 #ifdef __cplusplus
@@ -1169,7 +1169,7 @@ extern M2C_UNK D_00020874;
 extern M2C_UNK D_00020B70;
 extern s32 D_00021380;
 extern s32 D_000214E4;
-extern s32 D_00021C70;
+extern paf::View *D_00021C70;
 extern M2C_UNK D_00021D24;
 extern s32 D_00021E34;
 extern M2C_UNK D_00022044;
@@ -1225,7 +1225,7 @@ void func_000004F0(void);
 void func_000004F8(void);
 void func_00000580(void);
 s32 func_000005D8(s32, s32);
-void func_000005EC(s32 arg0);
+void func_000005EC(paf::Module *arg0);
 M2C_UNK func_00000610(M2C_UNK, M2C_UNK);
 void func_00000684(void);
 void func_000006A4(void);

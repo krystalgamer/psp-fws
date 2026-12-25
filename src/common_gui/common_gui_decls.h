@@ -468,8 +468,8 @@ extern M2C_UNK D_00003920;
 extern paf::PhWidget *D_00003934;
 #endif
 extern char D_0000393C[];
-extern s32 D_00003B00;
-extern s32 D_00003B04;
+extern paf::PhList *D_00003B00;
+extern paf::PhList *D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;

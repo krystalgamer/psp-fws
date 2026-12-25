@@ -2213,7 +2213,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00032680);
 
 #if FW_VERSION == 250
 s32 *func_00032680(s32 *arg0, s32 arg1, s32 arg2) {
-    return (s32 *) ((u32) ((LftvMainObj *)((LftvMainObj *)&arg0[func_00002D78(&D_0005EEA0)])->unk60)->unk24 >= 2U);
+    return (s32 *) ((u32) ((LftvMainObj *)((LftvMainObj *)&arg0[func_00002D78((LftvMainObj *)&D_0005EEA0)])->unk60)->unk24 >= 2U);
 }
 #endif
 

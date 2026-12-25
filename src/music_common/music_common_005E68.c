@@ -256,26 +256,26 @@ void music_common_9370D7F7(struct Unk_music_common_9370D7F7_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 310
-void func_000060E0(Class_0001F2C8 *arg0) {
-    ((Class_00022470 *) (((u8 *)arg0) + 0x80))->Class_00022470::~Class_00022470();
-    ((Class_0001F2A8 *) (((u8 *)arg0) + 0x50))->Class_0001F2A8::~Class_0001F2A8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x40))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x30))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x20))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x10))->Class_0001F2C8::~Class_0001F2C8();
-    arg0->Class_0001F2C8::~Class_0001F2C8();
+void func_000060E0(struct MusicMetaObj *arg0) {
+    arg0->f80.Class_00022470::~Class_00022470();
+    arg0->f50.Class_0001F2A8::~Class_0001F2A8();
+    arg0->f40.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f30.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f20.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f10.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f00.Class_0001F2C8::~Class_0001F2C8();
 }
 #endif
 
 #if FW_VERSION >= 350
-void music_common_C2365D1B(Class_0001F2C8 *arg0) {
-    ((Class_00022470 *) (((u8 *)arg0) + 0x80))->Class_00022470::~Class_00022470();
-    ((Class_0001F2A8 *) (((u8 *)arg0) + 0x50))->Class_0001F2A8::~Class_0001F2A8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x40))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x30))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x20))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x10))->Class_0001F2C8::~Class_0001F2C8();
-    arg0->Class_0001F2C8::~Class_0001F2C8();
+void music_common_C2365D1B(struct MusicMetaObj *arg0) {
+    arg0->f80.Class_00022470::~Class_00022470();
+    arg0->f50.Class_0001F2A8::~Class_0001F2A8();
+    arg0->f40.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f30.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f20.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f10.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f00.Class_0001F2C8::~Class_0001F2C8();
 }
 
 s32 music_common_17279E1A(s32 arg0) {
@@ -296,36 +296,36 @@ s32 music_common_5CE1B703(s32 arg0) {
 #endif
 
 #if FW_VERSION < 310
-void func_000060E0(Class_0001F2C8 *arg0) {
-    ((Class_0001F2A8 *) (((u8 *)arg0) + 0x50))->Class_0001F2A8::~Class_0001F2A8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x40))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x30))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x20))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x10))->Class_0001F2C8::~Class_0001F2C8();
-    arg0->Class_0001F2C8::~Class_0001F2C8();
+void func_000060E0(struct MusicMetaObj *arg0) {
+    arg0->f50.Class_0001F2A8::~Class_0001F2A8();
+    arg0->f40.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f30.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f20.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f10.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f00.Class_0001F2C8::~Class_0001F2C8();
 }
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
-void music_common_3339B3EC(Class_0001F2C8 *arg0) {
-    ((Class_00022470 *) (((u8 *)arg0) + 0x80))->Class_00022470::~Class_00022470();
-    ((Class_0001F2A8 *) (((u8 *)arg0) + 0x50))->Class_0001F2A8::~Class_0001F2A8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x40))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x30))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x20))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x10))->Class_0001F2C8::~Class_0001F2C8();
-    arg0->Class_0001F2C8::~Class_0001F2C8();
+void music_common_3339B3EC(struct MusicMetaObj *arg0) {
+    arg0->f80.Class_00022470::~Class_00022470();
+    arg0->f50.Class_0001F2A8::~Class_0001F2A8();
+    arg0->f40.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f30.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f20.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f10.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f00.Class_0001F2C8::~Class_0001F2C8();
 }
 #endif
 
 #if FW_VERSION < 310
-void music_common_3339B3EC(Class_0001F2C8 *arg0) {
-    ((Class_0001F2A8 *) (((u8 *)arg0) + 0x50))->Class_0001F2A8::~Class_0001F2A8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x40))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x30))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x20))->Class_0001F2C8::~Class_0001F2C8();
-    ((Class_0001F2C8 *) (((u8 *)arg0) + 0x10))->Class_0001F2C8::~Class_0001F2C8();
-    arg0->Class_0001F2C8::~Class_0001F2C8();
+void music_common_3339B3EC(struct MusicMetaObj *arg0) {
+    arg0->f50.Class_0001F2A8::~Class_0001F2A8();
+    arg0->f40.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f30.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f20.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f10.Class_0001F2C8::~Class_0001F2C8();
+    arg0->f00.Class_0001F2C8::~Class_0001F2C8();
 }
 #endif
 

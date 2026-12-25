@@ -395,7 +395,7 @@ s32 func_0000055C(struct Unk_func_0000055C_0 *arg0) {
 }
 
 void func_00000614(void) {
-    ((paf::View *) (D_000080A4))->paf::View::PageActivate((char const*) (D_00007E48));
+    D_000080A4->PageActivate((char const*) (D_00007E48));
     func_00001304(0);
     func_00001418(0, 0, 0, 0);
     func_00003BDC(0);
@@ -536,7 +536,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000010C);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_00000614(void) {
-    ((paf::View *) (D_000080A4))->paf::View::PageActivate((char const*) (D_00007E48));
+    D_000080A4->PageActivate((char const*) (D_00007E48));
     func_00001304(0);
     func_00001478(0, 0, 0, 0);
     func_00003BDC(0);
@@ -551,7 +551,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00005968);
 
 #if FW_VERSION == 260
 void func_00000614(void) {
-    ((paf::View *) (D_000080A4))->paf::View::PageActivate((char const*) (D_00007E48));
+    D_000080A4->PageActivate((char const*) (D_00007E48));
     func_00001304(0);
     func_00000E38(0, 0, 0);
     func_00003BDC(0);
@@ -1275,7 +1275,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000018C4);
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_000018C4(s32 arg0) {
     func_00004554(2, arg0);
-    ((paf::View *) (D_000080A4))->paf::View::PageActivate((char const*) (D_00007E48));
+    D_000080A4->PageActivate((char const*) (D_00007E48));
 }
 #endif
 

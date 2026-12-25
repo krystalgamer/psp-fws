@@ -1558,12 +1558,12 @@ s32 func_0003E844(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-void func_0003E844(void *arg0, s32 arg1, s32 arg2) {
+void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
-    var_a0 = (void *)((MusicMainObj *)arg0)->unk10;
+    var_a0 = (void *)arg0->unk10;
     if (var_a0 == NULL) {
-        var_a0 = arg0 + 0x14;
+        var_a0 = (u8 *)arg0 + 0x14;
     }
     func_00033DB0((s32) var_a0, arg1, arg2);
 }

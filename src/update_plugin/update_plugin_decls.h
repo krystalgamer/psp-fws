@@ -793,7 +793,7 @@ extern "C" UpdWStrLocal UpdSetBackStringL(const wchar_t *s);
 #endif
 extern "C" void func_00000A78(paf::PhWidget *w);
 M2C_UNK func_00000000(...);
-void func_0000015C(s32 arg0);
+void func_0000015C(paf::Module *arg0);
 s32 func_00000180(void);
 void func_0000019C(paf::View *view);
 void func_00000210(void);

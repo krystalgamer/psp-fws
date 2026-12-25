@@ -37,12 +37,12 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000488);
 
 #if FW_VERSION >= 350
 void sceVshCommonGui_6F4C9FDB(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     CgIfaceOps *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = (CgIfaceOps *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (CgIfaceOps *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             temp_v0_2->op6C();
         }
@@ -82,12 +82,12 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh12BusyIcon_IncEv);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void vsh::BusyIcon_Inc() {
-    s32 temp_v0;
+    paf::View *temp_v0;
     CgIfaceOps *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = (CgIfaceOps *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (CgIfaceOps *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             temp_v0_2->op50();
         }
@@ -97,12 +97,12 @@ void vsh::BusyIcon_Inc() {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void vsh::BusyIcon_Inc() {
-    s32 temp_v0;
+    paf::View *temp_v0;
     struct Unk_sceVshCommonGui_80271F41_temp_v0_2 *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk6C();
         }
@@ -116,12 +116,12 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh12BusyIcon_DecEv);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void vsh::BusyIcon_Dec() {
-    s32 temp_v0;
+    paf::View *temp_v0;
     CgIfaceOps *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = (CgIfaceOps *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (CgIfaceOps *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             temp_v0_2->op54();
         }

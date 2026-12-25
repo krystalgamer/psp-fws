@@ -79,10 +79,11 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_000200B8_2;
 struct VListNode {
     VListNode *prev;
     VListNode *next;
-    void *value;
+    Class_000200B8_2 *value;
 };
 /* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
    default-argument temporary a 16-byte stack slot */
@@ -128,7 +129,7 @@ public:
             node = node->prev;
             return *this;
         }
-        void *operator*() const { return node->value; }
+        Class_000200B8_2 *operator*() const { return node->value; }
 
         VListNode *node;
     };
@@ -1883,8 +1884,8 @@ s32 func_00005A50(s32, s32, s32, s32);
 #endif
 s32 func_00005B84(s32 arg0);
 void func_00005C50(s32 *arg0, s32 *arg1);
-void func_00005CE8(VList *l, void *const *v);
-void func_00005D68(VList *l, void *const *v);
+void func_00005CE8(VList *l, Class_000200B8_2 *const *v);
+void func_00005D68(VList *l, Class_000200B8_2 *const *v);
 void func_00005DE8(s32 arg0);
 void func_00005E74(s32 arg0, SuEventArg *arg1);
 void func_00005EB4(void);

@@ -2324,11 +2324,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CA08);
 #endif
 
 #if FW_VERSION == 100
-static inline void ListPushFront(VList *l, void *v) {
+static inline void ListPushFront(VList *l, Class_00025160 *v) {
     func_0000D1E8(l, &v);
 }
 
-static inline void ListPushBack(VList *l, void *v) {
+static inline void ListPushBack(VList *l, Class_00025160 *v) {
     func_0000D268(l, &v);
 }
 

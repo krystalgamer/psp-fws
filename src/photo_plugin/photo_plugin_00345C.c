@@ -170,7 +170,7 @@ Class_000245B8::~Class_000245B8() {
 void func_00003BA4(s32 arg0, s32 arg1) {
     D_00031B30->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
     D_00031B30->paf::View::PageActivate((char const*) (&D_000301C4));
-    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 3);
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     func_0001DABC(arg0, 1);
     func_00003F04(arg0, arg1, 1);
 }
@@ -244,9 +244,9 @@ void func_00003C40(PhViewer3C40 *viewer) {
         PhVshIface *iface = (PhVshIface *) v->GetInterface(1);
         if (iface != NULL) {
             if (iface->fn18() == 0) {
-                ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 9);
+                paf::PhAppear::ShadowRender()->SetStyle(6, 9);
             } else {
-                ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+                paf::PhAppear::ShadowRender()->SetStyle(6, 3);
             }
         }
     }

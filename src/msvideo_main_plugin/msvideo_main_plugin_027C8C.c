@@ -1285,10 +1285,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002D498);
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
 void func_0002D4CC(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
-    func_0002ED98();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
+    {
+        vsh::PowerLock sp0(0);
+        func_0002ED98();
+    }
 }
 #endif
 
@@ -1300,19 +1300,19 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_027C8C", D_000B13FC);
 
 #if FW_VERSION == 300
 void func_0002D4CC(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
-    func_0002ED98();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
+    {
+        vsh::PowerLock sp0(0);
+        func_0002ED98();
+    }
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0002D4CC(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
-    func_0002D550();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
+    {
+        vsh::PowerLock sp0(0);
+        func_0002D550();
+    }
 }
 #endif
 
@@ -1325,10 +1325,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002D550);
 #endif
 
 s32 func_0002D5BC(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
-    func_0002D4FC();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
+    {
+        vsh::PowerLock sp0(0);
+        func_0002D4FC();
+    }
     return 0;
 }
 

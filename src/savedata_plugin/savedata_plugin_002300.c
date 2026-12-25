@@ -980,7 +980,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
         if (__builtin_expect(o->f20->f58 != 0, 1)) {
             func_000040D0((SuStateObj *)o->f20->f58);
         }
-        ((paf::PhXmList *)(o->list38))->SetLabelAlpha(D_00020AC8, D_00020AC4, 0.0f);
+        o->list38->SetLabelAlpha(D_00020AC8, D_00020AC4, 0.0f);
         XmListVt4158 *lw = (XmListVt4158 *)o->list38;
         lw->SetTexV(SurfRC4158(0), (item->idx10 << 16) | 0xA);
         return 1;
@@ -1125,7 +1125,6 @@ struct PhXmListV4670 : public paf::PhXmList {
         ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32)) (*(void ***) this)[0xA8 / 4])(this, t, a);
     }
 };
-
 struct KF200_4670 { float v; };
 struct KF1_4670 { float v; };
 extern const KF200_4670 kF200_4670 = { 200.0f };
@@ -1177,7 +1176,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         }
     }
     if (mode == 0) {
-        ((paf::PhXmList *)(o->xl))->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
+        o->xl->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
         paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
             ((PhXmListV4670 *) o->xl)->SetTexA8(tex, 10);
@@ -1185,7 +1184,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         return;
     } else {
         func_000049E4(w, (Ctx49E4 *)o, 0);
-        ((paf::PhXmList *)(o->xl))->SetLabelAlpha(0.0f, kF200_4670.v, 0.0f);
+        o->xl->SetLabelAlpha(0.0f, kF200_4670.v, 0.0f);
         ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
     }
 }

@@ -9,7 +9,7 @@ Class_00060EB8::~Class_00060EB8() {
     func_0002DC5C((volatile s32 *) ((char *) this + 0x28));
     this->unk3C = 0xFFF1FFFF;
     this->unk20 = -1;
-    func_0002DA7C((char *) this + 0x30, -1);
+    func_0002DA7C((MusicMainObj *)((char *) this + 0x30), -1);
     func_0002DC98((s32) ((char *) this + 0x28));
     func_0002DDA8(this->unk24, (char *) this + 0x140, (char *) this + 0x148, (char *) this + 0x150);
     ((Class_0005E098 *) ((char *) this + 0x148))->Class_0005E098::~Class_0005E098();

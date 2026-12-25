@@ -4,9 +4,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef __cplusplus
+namespace paf { class View; }
+#endif
 typedef struct NsuPageMgr {
     s32 unk0;
-    s32 view;
+#ifdef __cplusplus
+    paf::View *view;
+#else
+    void *view;
+#endif
     s32 unk8;
     s32 unkC;
     s32 unk10;
@@ -211,22 +218,22 @@ struct Unk_func_00001EF8_0 {
 
 struct Unk_func_00001F24_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00001F40_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00001F5C_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_000032C0_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
 };
@@ -373,8 +380,8 @@ public:
 #endif
 
     paf::View *unk4;
-    s32 unk8;  /* the system_plugin view */
-    s32 unkC;  /* the topmenu_plugin view */
+    paf::View *unk8;  /* the system_plugin view */
+    paf::View *unkC;  /* the topmenu_plugin view */
     void *unk10;
     struct NsuHandler {
         void (*unk0)(s32 arg);
@@ -560,10 +567,10 @@ extern s32 D_00004490;
 extern M2C_UNK D_00004570;
 extern M2C_UNK D_00004588;
 extern Class_00004490 D_0000459C;
-extern s32 D_000045D0;
+extern paf::View *D_000045D0;
 extern s8 D_000045D4;
 extern s32 D_000045E4;
-extern s32 D_000045F0;
+extern paf::View *D_000045F0;
 extern s32 D_00004600;
 extern s32 D_00004608;
 #if FW_VERSION == 100
@@ -600,7 +607,7 @@ void func_00000430(void);
 void func_000004AC(void);
 void func_000004CC(void);
 void func_000004D0(void);
-void func_000004DC(s32 arg0);
+void func_000004DC(paf::Module *arg0);
 M2C_UNK func_00000500(M2C_UNK, M2C_UNK);
 void func_0000058C(void);
 void func_000005AC(void);

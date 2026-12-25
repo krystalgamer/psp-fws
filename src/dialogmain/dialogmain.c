@@ -1039,12 +1039,12 @@ void func_00001888(void) {
     DialogWidget *temp_v0;
     DialogWidget *temp_v0_2;
 
-    temp_v0 = (DialogWidget *) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_000088A8));
+    temp_v0 = (DialogWidget *) D_00008944->FindWidget((char const*) (&D_000088A8));
     if (temp_v0 != NULL) {
         temp_v0->vtable->v70(temp_v0, 0x19, 3);
         temp_v0->vtable->v70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = (DialogWidget *) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_00008034));
+    temp_v0_2 = (DialogWidget *) D_00008944->FindWidget((char const*) (&D_00008034));
     if (temp_v0_2 != NULL) {
         temp_v0_2->vtable->v70(temp_v0_2, 0x19, 9);
         temp_v0_2->unk1FD = 0;
@@ -1059,12 +1059,12 @@ void func_00001950(void) {
     DialogWidget *temp_v0;
     DialogWidget *temp_v0_2;
 
-    temp_v0 = (DialogWidget *) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008858));
+    temp_v0 = (DialogWidget *) D_00008244->FindWidget((char const*) (&D_00008858));
     if (temp_v0 != NULL) {
         temp_v0->vtable->v70(temp_v0, 0x19, 3);
         temp_v0->vtable->v70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = (DialogWidget *) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008870));
+    temp_v0_2 = (DialogWidget *) D_00008244->FindWidget((char const*) (&D_00008870));
     if (temp_v0_2 != NULL) {
         temp_v0_2->vtable->v70(temp_v0_2, 0x19, 9);
         temp_v0_2->unk1FD = 0;
@@ -1079,12 +1079,12 @@ void func_00001950(void) {
     struct Unk_vt_func_00001950_temp_v0 **temp_v0;
     DialogWidget *temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::View *) (D_0000A284))->paf::View::FindWidget((char const*) (&D_00008858)));
+    temp_v0 = ((void **) D_0000A284->FindWidget((char const*) (&D_00008858)));
     if (temp_v0 != NULL) {
         (*temp_v0)->unk70(temp_v0, 0x19, 3);
         (*temp_v0)->unk70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = (DialogWidget *) ((paf::View *) (D_0000A284))->paf::View::FindWidget((char const*) (&D_00008870));
+    temp_v0_2 = (DialogWidget *) D_0000A284->FindWidget((char const*) (&D_00008870));
     if (temp_v0_2 != NULL) {
         temp_v0_2->vtable->v70(temp_v0_2, 0x19, 9);
         temp_v0_2->unk1FD = 0;
@@ -1988,7 +1988,7 @@ s32 *func_00003FD4(s32 *arg0) {
     DialogWidget *temp_v0;
 
     func_000059A0(arg0, 0);
-    temp_v0 = (DialogWidget *) ((paf::View *) (D_00008248))->paf::View::FindWidget((char const*) (&D_00008DC8));
+    temp_v0 = (DialogWidget *) D_00008248->FindWidget((char const*) (&D_00008DC8));
     if (temp_v0 != NULL) {
         temp_v0->vtable->vB0(temp_v0, arg0, 0);
     }

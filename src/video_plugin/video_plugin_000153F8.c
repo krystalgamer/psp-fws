@@ -1906,7 +1906,7 @@ struct Obj19200 {
     Names19200 *names;
     void *p28;
     void *p2C;
-    s32 v30, v34, v38, v3C, v40, v44;
+    PSJSValue v30, v34, v38, v3C, v40, v44;
     s32 GetProp(const s32 *name, void *out);
     void SetProp(const s32 *name, const PSJSValue *val);
     void DelProp(const s32 *name);
@@ -2011,7 +2011,7 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
     Names19200 *n = self->names;
     s32 id = *name;
     if (id == n->w6C) {
-        ((PSJSValue *)(&self->v30))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        self->v30.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, (void *)func_0001939C, self);
@@ -2019,7 +2019,7 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
         }
     } else if (id == n->w70) {
-        ((PSJSValue *)(&self->v34))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        self->v34.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, (void *)func_0001939C, self);
@@ -2027,7 +2027,7 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
         }
     } else if (id == n->w74) {
-        ((PSJSValue *)(&self->v38))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        self->v38.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, (void *)func_0001939C, self);
@@ -2035,7 +2035,7 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
         }
     } else if (id == n->w84) {
-        ((PSJSValue *)(&self->v3C))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        self->v3C.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C(self->p28, 4, (s32)func_00019494, (s32)self);
@@ -2043,7 +2043,7 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
             func_0001830C(self->p28, 4, 0, 0);
         }
     } else if (id == n->w88) {
-        ((PSJSValue *)(&self->v40))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        self->v40.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C(self->p28, 5, (s32)func_00019494, (s32)self);
@@ -2051,7 +2051,7 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
             func_0001830C(self->p28, 5, 0, 0);
         }
     } else if (id == n->w8C) {
-        ((PSJSValue *)(&self->v44))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        self->v44.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C(self->p28, 6, (s32)func_00019494, (s32)self);
@@ -2073,22 +2073,22 @@ void Obj19200::DelProp(const s32 *name) {
     Names19200 *n = self->names;
     s32 id = *name;
     if (id == n->w6C) {
-        (*(PSJSValue *)(&self->v30) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx))));
+        self->v30 = PSJSValueImpl::NewFromPool(*self->ctx);
         ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
     } else if (id == n->w70) {
-        (*(PSJSValue *)(&self->v34) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx))));
+        self->v34 = PSJSValueImpl::NewFromPool(*self->ctx);
         ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
     } else if (id == n->w74) {
-        (*(PSJSValue *)(&self->v38) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx))));
+        self->v38 = PSJSValueImpl::NewFromPool(*self->ctx);
         ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
     } else if (id == n->w84) {
-        (*(PSJSValue *)(&self->v3C) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx))));
+        self->v3C = PSJSValueImpl::NewFromPool(*self->ctx);
         func_0001830C(self->p28, 4, 0, 0);
     } else if (id == n->w88) {
-        (*(PSJSValue *)(&self->v40) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx))));
+        self->v40 = PSJSValueImpl::NewFromPool(*self->ctx);
         func_0001830C(self->p28, 5, 0, 0);
     } else if (id == n->w8C) {
-        (*(PSJSValue *)(&self->v44) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx))));
+        self->v44 = PSJSValueImpl::NewFromPool(*self->ctx);
         func_0001830C(self->p28, 6, 0, 0);
     } else if (id == n->w1C || id == n->w20 || id == n->w24 || id == n->w28) {
     } else if (__builtin_expect(id != n->w2C, 0)) {

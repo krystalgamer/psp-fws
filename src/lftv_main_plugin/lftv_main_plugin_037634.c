@@ -382,9 +382,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002CA34);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002CABC);
 
-void func_0002CDC0(void *arg0, s32 arg1) {
+void func_0002CDC0(LftvMainObj *arg0, s32 arg1) {
     if (arg1 != 4) {
-        ((LftvMainObj *)arg0)->unk334 = arg1;
+        arg0->unk334 = arg1;
         func_0002CABC((s32) arg0);
     }
 }

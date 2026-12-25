@@ -215,7 +215,7 @@ extern s32 D_00007E50;
 extern s32 D_00007E88;
 extern u8 D_00007F51;
 extern s32 D_000080A0;
-extern s32 D_000080A4;
+extern paf::View *D_000080A4;
 extern M2C_UNK D_0000819C;
 extern s32 D_000081C0;
 extern s8 D_000081C5;

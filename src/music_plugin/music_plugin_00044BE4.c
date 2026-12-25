@@ -7,9 +7,9 @@
 #if FW_VERSION == 100
 extern "C" s32 func_00044BE4(MusicMainObj *arg0) {
     s32 r = 0;
-    if (arg0->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
-        if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
-            if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
+    if (arg0->unk14 >= 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0xC)) != 0) {
+        if (func_0002D9C4((MusicMainObj *)((u8 *)arg0 + 4)) != 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0x2C)) != 0) {
+            if (func_0002D9C4((MusicMainObj *)((u8 *)arg0 + 0x24)) != 0) {
                 r = 1;
             }
         }
@@ -78,7 +78,7 @@ extern "C" void func_00044E60(MusicMsgSlot *arg0, s32 arg1, s32 arg2) {
         func_0002DC5C((volatile s32 *)((u8 *)arg0 + 0xC));
         arg0->unk1C = (void *)arg2;
         arg0->unk20 = (void *)arg1;
-        func_0002DA7C((u8 *)arg0 + 4, D_00061C90);
+        func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 4), D_00061C90);
         func_0002DC98((s32)((u8 *)arg0 + 0xC));
     }
 }
@@ -95,7 +95,7 @@ void func_00044F18(s32 arg0, s32 arg1) {
     func_0002DC5C((s32) &D_00063114);
     D_00063124 = D_00061C80;
     D_00061C8C = arg1;
-    func_0002DA7C(&D_0006311C, D_00061C94);
+    func_0002DA7C((MusicMainObj *)(&D_0006311C), D_00061C94);
     func_0002DC98((s32) &D_00063114);
 }
 
@@ -103,7 +103,7 @@ void func_00044F84(s32 arg0, s32 arg1) {
     func_0002DC5C((s32) &D_00063114);
     D_00063124 = D_00061C81;
     D_00061C8C = arg1;
-    func_0002DA7C(&D_0006311C, D_00061C98);
+    func_0002DA7C((MusicMainObj *)(&D_0006311C), D_00061C98);
     func_0002DC98((s32) &D_00063114);
 }
 
@@ -111,7 +111,7 @@ void func_00044FF0(s32 arg0, s32 arg1) {
     func_0002DC5C((s32) &D_00063114);
     D_00063124 = D_00061C82;
     D_00061C8C = arg1;
-    func_0002DA7C(&D_0006311C, D_00061C9C);
+    func_0002DA7C((MusicMainObj *)(&D_0006311C), D_00061C9C);
     func_0002DC98((s32) &D_00063114);
 }
 
@@ -119,7 +119,7 @@ void func_0004505C(s32 arg0, s32 arg1) {
     func_0002DC5C((s32) &D_00063114);
     D_00063124 = D_00061C83;
     D_00061C8C = arg1;
-    func_0002DA7C(&D_0006311C, D_00061CA0);
+    func_0002DA7C((MusicMainObj *)(&D_0006311C), D_00061CA0);
     func_0002DC98((s32) &D_00063114);
 }
 
@@ -128,7 +128,7 @@ void func_000450C8(s32 arg0, s32 arg1, s32 arg2) {
     D_00063124 = D_00061C84;
     D_00061C88 = arg1;
     D_00061C8C = arg2;
-    func_0002DA7C(&D_0006311C, D_00061CA4);
+    func_0002DA7C((MusicMainObj *)(&D_0006311C), D_00061CA4);
     func_0002DC98((s32) &D_00063114);
 }
 

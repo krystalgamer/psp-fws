@@ -18,12 +18,6 @@ struct Su0EA4 {
     s32 unk58;
 };
 
-struct XmL2738 : paf::PhWidget {
-    void FocusIn(float t) { ((paf::PhXmList *)(this))->FocusIn(t); }
-    void BlinkStart(float t) { ((paf::PhXmList *)(this))->BlinkStart(t); }
-};
-
-
 #if FW_VERSION < 250
 #if FW_VERSION == 100
 void func_000038C8(s32 a0, SuPageCtx *arg1) {

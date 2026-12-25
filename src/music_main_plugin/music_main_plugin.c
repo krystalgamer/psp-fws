@@ -24,8 +24,8 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_00000168(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000A2F10));
+void func_00000168(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000A2F10));
 }
 #else
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000168);
@@ -724,7 +724,7 @@ void func_00000F88(s32 arg0, MusicMainObj *arg1) {
     if (((u32) arg1->unk08 >> 8) & 0x80) {
 
     } else {
-        ((paf::View *) (D_0009A110))->paf::View::PlaySound((char const*) (&D_00098C44));
+        D_0009A110->PlaySound((char const*) (&D_00098C44));
         if (func_000331B0() == 0) {
             if (M2C_VFIELD(&D_00098FA0, s32, 0xC) == 0) {
                 func_00035BF8((s32) &D_00099100, 1);
@@ -2228,15 +2228,15 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004368);
 
 #if FW_VERSION >= 350
 void func_00005B6C(void) {
-    ((paf::View *) (D_000BD58C))->paf::View::PageOpen((char const*) ("music_page_content_select"), 0, 0);
-    ((paf::View *) (D_000BD58C))->paf::View::PageOpen((char const*) ("music_page_background"), 0, 0);
+    D_000BD58C->PageOpen((char const*) ("music_page_content_select"), 0, 0);
+    D_000BD58C->PageOpen((char const*) ("music_page_background"), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00005B6C(void) {
-    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_content_select"), 0, 0);
-    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_background"), 0, 0);
+    D_000A422C->PageOpen((char const*) ("music_page_content_select"), 0, 0);
+    D_000A422C->PageOpen((char const*) ("music_page_background"), 0, 0);
 }
 #endif
 
@@ -2307,7 +2307,7 @@ void func_000068C8(void) {
     if (D_000A4234 != 0) {
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        ((vsh::MessageDialog *) (D_000A4234))->vsh::MessageDialog::HideDelete();
+        D_000A4234->HideDelete();
         D_000A4234 = 0;
     }
 }
@@ -2336,26 +2336,26 @@ void func_00006DB0(struct Unk_func_00006DB0_0 *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION >= 350
 Class_00097DC8_v271::~Class_00097DC8_v271() {
-    ((paf::View *) (D_000BD58C))->paf::View::PageClose((void*) (this->unk4));
+    D_000BD58C->PageClose((void*) (this->unk4));
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 Class_00097DC8_v271::~Class_00097DC8_v271() {
-    ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (this->unk4));
+    D_000A422C->PageClose((void*) (this->unk4));
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00006E74(struct Unk_func_00006E74_0 *arg0) {
-    ((paf::View *) (D_000BD58C))->paf::View::PageActivate((void*) (arg0->unk4));
+    D_000BD58C->PageActivate((void*) (arg0->unk4));
     D_000A2FA4 = arg0->unk0->unk8(arg0);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00006E74(struct Unk_func_00006E74_0 *arg0) {
-    ((paf::View *) (D_000A422C))->paf::View::PageActivate((void*) (arg0->unk4));
+    D_000A422C->PageActivate((void*) (arg0->unk4));
     D_000A2FA4 = arg0->unk0->unk8(arg0);
 }
 #endif

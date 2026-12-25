@@ -71,21 +71,21 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_00005DA8));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) (&D_00005DA8));
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_00006298));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) (&D_00006298));
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0000015C(s32 arg0) {
+void func_0000015C(paf::Module *arg0) {
     sce_paf_private_printf("update_plugin_main\n");
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_000059F8));
+    arg0->SetInterface(1, (void*) (&D_000059F8));
 }
 #endif
 
@@ -157,14 +157,14 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_00007DF8));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) (&D_00007DF8));
 }
 #endif
 
 #if FW_VERSION >= 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_0000836C));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) (&D_0000836C));
 }
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000073E0);

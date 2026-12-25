@@ -144,12 +144,12 @@ void func_00000470(void) {
 }
 
 #if FW_VERSION < 350
-void func_0000047C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004824));
+void func_0000047C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00004824));
 }
 #else
-void func_0000047C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000495C));
+void func_0000047C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0000495C));
 }
 #endif
 
@@ -169,15 +169,15 @@ INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_0000059C);
 
 #if FW_VERSION < 350
 void func_00000618(s32 arg0, s32 arg1) {
-    ((paf::View *) ((void *) D_00004890))->paf::View::PageClose((char const*) ((s8 *) arg0));
-    ((paf::View *) (D_00004890))->paf::View::PageOpen((char const*) (arg1), 0, 0);
-    ((paf::View *) ((void *) D_00004890))->paf::View::PageActivate((char const*) ((s8 *) arg1));
+    D_00004890->PageClose((char const*) ((s8 *) arg0));
+    D_00004890->PageOpen((char const*) (arg1), 0, 0);
+    D_00004890->PageActivate((char const*) ((s8 *) arg1));
 }
 #else
 void func_00000618(s32 arg0, s32 arg1) {
-    ((paf::View *) (D_000049C0))->paf::View::PageClose((char const*) (arg0));
-    ((paf::View *) (D_000049C0))->paf::View::PageOpen((char const*) (arg1), 0, 0);
-    ((paf::View *) (D_000049C0))->paf::View::PageActivate((char const*) (arg1));
+    D_000049C0->PageClose((char const*) (arg0));
+    D_000049C0->PageOpen((char const*) (arg1), 0, 0);
+    D_000049C0->PageActivate((char const*) (arg1));
 }
 #endif
 
@@ -229,14 +229,14 @@ INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00000EB8);
 s32 func_00000F3C(void) {
     func_00002CBC();
     paf::Sleep(0xC8);
-    ((paf::View *) (D_000049C0))->paf::View::PageCloseAll();
+    D_000049C0->PageCloseAll();
     return 0;
 }
 #else
 s32 func_00000F3C(void) {
     func_00002CBC();
     paf::Sleep(0xC8);
-    ((paf::View *) (D_00004890))->paf::View::PageCloseAll();
+    D_00004890->PageCloseAll();
     return 0;
 }
 #endif
@@ -402,20 +402,20 @@ s32 func_000025B8(struct Unk_func_000025B8_0 *arg0) {
     return arg0->unk1C;
 }
 
-void func_000025C0(void *arg0, s32 arg1) {
-    ((paf::View *) (((NspuPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_000025C0(NspuPageMgr *arg0, s32 arg1) {
+    arg0->view->PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_000025E4(struct Unk_func_000025E4_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
 void func_00002600(struct Unk_func_00002600_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
 void func_0000261C(struct Unk_func_0000261C_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 
 #if FW_VERSION == 250
@@ -472,7 +472,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_000033BC);
 INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00003450);
 
 void func_00003470(struct Unk_func_00003470_0 *arg0) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
+    arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
     func_00003708((u8 *)arg0 + 0x20);
 }

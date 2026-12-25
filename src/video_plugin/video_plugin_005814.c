@@ -228,13 +228,13 @@ Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
 {
     PsjsVal5A84 *pv0C = &v0C;
     PsjsVal5A84 *pv14 = &v14;
-    void *ctx = &view->ctx;
+    PSJSContext *ctx = (PSJSContext *) &view->ctx;
     if (view->ctx == 0) {
         return;
     }
-    ((PSJSContext *)(ctx))->SetHeapIsEmptyCallback((void (*)(void *))((void (*)(void *))func_00007EDC), (void *)(a2));
-    *pv0C = PSJS_BuildValueImpl_Object(*(const PSJSContext *)(ctx));
-    *pv14 = PSJS_BuildValueImpl_Object(*(const PSJSContext *)(ctx));
+    ctx->SetHeapIsEmptyCallback((void (*)(void *))func_00007EDC, (void *)(a2));
+    *pv0C = PSJS_BuildValueImpl_Object(*ctx);
+    *pv14 = PSJS_BuildValueImpl_Object(*ctx);
 
     n0  = PsjsName5A84(ctx, D_00040FA0, 0x16);
     n1  = PsjsName5A84(ctx, D_00040FD0, 0x0D);
@@ -273,17 +273,17 @@ Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
 
     void *o1 = PSJSObject::operator new(0x4C);
     func_00018A64(o1, view, a3, this, a2, a4);
-    void *imp1 = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), (PSJSObject *)(o1));
+    PSJSValueImpl *imp1 = PSJSValueImpl::NewFromPool(*ctx, (PSJSObject *)(o1));
     v10 = imp1;
-    ((PSJSContext *)(ctx))->RegistGlobal(D_000412DC, (PSJSValueImpl *)(imp1));
+    ctx->RegistGlobal(D_000412DC, imp1);
 
     void *o2 = PSJSObject::operator new(0x40);
     func_000083B8(o2, view, this, a2, a4);
-    void *imp2 = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), (PSJSObject *)(o2));
+    PSJSValueImpl *imp2 = PSJSValueImpl::NewFromPool(*ctx, (PSJSObject *)(o2));
     v18 = imp2;
-    ((PSJSContext *)(ctx))->RegistGlobal(D_000412E8, (PSJSValueImpl *)(imp2));
+    ctx->RegistGlobal(D_000412E8, imp2);
 
-    ((PSJSContext *)(ctx))->SetUserData((void *)(this));
+    ctx->SetUserData((void *)(this));
 
     view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[0].str, D_00045318[0].len), &v00);
     view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[1].str, D_00045318[1].len), &v04);
@@ -384,14 +384,14 @@ struct Ud7C74 {
     s32 w;
     s32 h;
 };
-extern "C" s32 func_00007C74(const void *ctx, Val7C74 &selfVal, s32 a2, s32 argc, void *argv, void *retVal) {
-    Ud7C74 *ud = (Ud7C74 *)((const PSJSContext *)(ctx))->GetUserData();
+extern "C" s32 func_00007C74(const PSJSContext *ctx, Val7C74 &selfVal, s32 a2, s32 argc, void *argv, void *retVal) {
+    Ud7C74 *ud = (Ud7C74 *)ctx->GetUserData();
     s32 wasClosed = 0;
     if (((const PSJSPage *)(selfVal.GetPage()))->IsOpen() == 0) {
         wasClosed = 1;
     }
     DispatchLock7C74 lock;
-    if (PSJS_InternalExecFunc(*(const PSJSContext *)(ctx), *(const PSJSValue *)(ud), *(PSJSValue *)(&selfVal), argc, (PSJSValue *)(argv), (PSJSValue *)(retVal)) != 0) {
+    if (PSJS_InternalExecFunc(*ctx, *(const PSJSValue *)(ud), *(PSJSValue *)(&selfVal), argc, (PSJSValue *)(argv), (PSJSValue *)(retVal)) != 0) {
         return 0;
     }
     if (wasClosed != 0) {
@@ -718,20 +718,17 @@ struct CtxHolder85D0 {
     u8 pad0[0xE8];
     s32 ctx;
 };
-struct PSJSVal85D0 {
-    void *impl;
-};
 struct Obj85D0 {
     u8 pad0[0x1C];
     CtxHolder85D0 *m1C;
     Names85D0 *m20;
     void *m24;
     s32 m28;
-    PSJSVal85D0 m2C;
-    PSJSVal85D0 m30;
-    PSJSVal85D0 m34;
-    PSJSVal85D0 m38;
-    PSJSVal85D0 m3C;
+    PSJSValue m2C;
+    PSJSValue m30;
+    PSJSValue m34;
+    PSJSValue m38;
+    PSJSValue m3C;
     void Method_85D0(const s32 *name, const PSJSValue *val);
 };
 struct VidPsjsObj896C;
@@ -741,7 +738,7 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
     Names85D0 *n = this->m20;
     s32 k = *name;
     if (k == n->n78) {
-        ((PSJSValue *)(&this->m2C))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
+        this->m2C.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 3, (s32)func_0000896C, (s32)this);
@@ -749,7 +746,7 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
             func_0001830C((s32)this->m24, 3, 0, 0);
         }
     } else if (k == n->n7C) {
-        ((PSJSValue *)(&this->m30))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
+        this->m30.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 1, (s32)func_0000896C, (s32)this);
@@ -757,7 +754,7 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
             func_0001830C((s32)this->m24, 1, 0, 0);
         }
     } else if (k == n->n80) {
-        ((PSJSValue *)(&this->m34))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
+        this->m34.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 2, (s32)func_0000896C, (s32)this);
@@ -765,7 +762,7 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
             func_0001830C((s32)this->m24, 2, 0, 0);
         }
     } else if (k == n->n90) {
-        ((PSJSValue *)(&this->m38))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
+        this->m38.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 0, (s32)func_0000896C, (s32)this);
@@ -773,7 +770,7 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
             func_0001830C((s32)this->m24, 0, 0, 0);
         }
     } else if (__builtin_expect(k == n->n94, 1)) {
-        ((PSJSValue *)(&this->m3C))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
+        this->m3C.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 7, (s32)func_0000896C, (s32)this);

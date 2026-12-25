@@ -1027,7 +1027,7 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, void (*)());
 void _ZN14Class_00023D78D2Ev(struct Unk_func_000158EC_0 *arg0);
 M2C_UNK func_00000000(...);
-void func_0000015C(s32 arg0);
+void func_0000015C(paf::Module *arg0);
 void func_00000180_v300(void);
 void func_00000180_v301(void);
 void func_00000180_v302(void);

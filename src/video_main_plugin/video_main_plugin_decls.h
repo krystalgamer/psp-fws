@@ -1564,12 +1564,12 @@ struct Unk_func_0002ED8C_0 {
 
 struct Unk_func_0002F8CC_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_0002F954_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_0002FFB0_var_a0 {
@@ -3850,19 +3850,24 @@ void func_0004A25C(struct Unk_func_0004A25C_0 *arg0);
 void func_0004A278(struct Unk_func_0004A278_0 *arg0);
 void func_0004A2AC(struct Unk_func_0004A2AC_0 *arg0, s32 arg1);
 s32 func_0004A2C4(VideoMainObj *arg0, s32 * arg1);
-void func_0004A2D4(s32 arg0, s32 arg1, s32 arg2);
-void func_0004A2F0(s32 arg0, s32 arg1, float farg0);
-void func_0004A30C(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+struct VideoMainSrHost { u8 pad0[8]; paf::PhSRender render; };
+#else
+struct VideoMainSrHost;
+#endif
+void func_0004A2D4(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2);
+void func_0004A2F0(struct VideoMainSrHost *arg0, s32 arg1, float farg0);
+void func_0004A30C(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2);
 void func_0004A44C(struct Unk_vt_func_0004A44C_arg0 **arg0);
 void func_0004A470(struct Unk_vt_func_0004A470_arg0 **arg0);
 void func_0004A494(struct Unk_vt_func_0004A494_arg0 **arg0);
 void func_0004A4DC(struct Unk_vt_func_0004A4DC_arg0 **arg0);
 void func_0004A500(struct Unk_vt_func_0004A500_arg0 **arg0);
 void func_0004A524(struct Unk_vt_func_0004A524_arg0 **arg0);
-void func_0004A548(s32 arg0, s32 arg1, s32 arg2);
-void func_0004A564(s32 arg0, s32 arg1, s32 arg2);
-void func_0004A580(s32 arg0, s32 arg1, s32 arg2);
-void func_0004A59C(s32 arg0, s32 arg1, s32 arg2);
+void func_0004A548(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2);
+void func_0004A564(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2);
+void func_0004A580(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2);
+void func_0004A59C(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2);
 s32 func_0004A5B0(s32);
 s32 func_0004A614(s32);
 void func_0004A6B4(s32 arg0);

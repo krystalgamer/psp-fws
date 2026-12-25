@@ -107,15 +107,14 @@ Unk_D_0003089C::~Unk_D_0003089C() {
 }
 
 #if FW_VERSION == 100
-struct BI { char b[0x88]; };
-extern BI D_00019BE0[];
-extern BI D_0001A4E8[];
+extern VmBarItem D_00019BE0[];
+extern VmBarItem D_0001A4E8[];
 extern char D_00019758[], D_00019778[], D_00019768[], D_00018158[], D_0002A578[];
 extern "C" void func_00009D58(Unk_D_0003089C *m) {
     s32 i;
     s32 j;
     m->xmbar->vfunc6C(0xFF0043, 1);
-    BI *p = D_00019BE0;
+    VmBarItem *p = D_00019BE0;
     for (i = 0; i < 10; i++) {
         func_000174C0(m, 0, i, p);
         p++;
@@ -213,18 +212,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
 #endif
 
 #if FW_VERSION == 100
-struct XmBar15950 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32();
-    virtual void vfunc84(s32, s32, const vec4 &);
-};
 void func_00015950(Unk_D_0003089C *m) {
     for (s32 i = 0; i < m->xmbar->numColumns; i++) {
         {
@@ -233,7 +220,7 @@ void func_00015950(Unk_D_0003089C *m) {
         }
         {
             vec4 c(1.0f, 1.0f, 1.0f, 1.0f);
-            ((XmBar15950 *)m->xmbar)->vfunc84((i << 24) | 0x1A, 0x14, c);
+            m->xmbar->vfunc84((i << 24) | 0x1A, 0x14, c);
         }
     }
     m->xmbar->UpdateItems(-1);
@@ -254,7 +241,7 @@ s32 func_00015A70(Unk_D_0003089C *m) {
     if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
         return 0;
     }
-    return ((VmBarItem *)(*it))->labels != 0;
+    return (*it)->labels != 0;
 }
 
 s32 func_00015B4C(Unk_D_0003089C *m) {
@@ -268,7 +255,7 @@ s32 func_00015B4C(Unk_D_0003089C *m) {
     if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
         return 0;
     }
-    return ((VmBarItem *)(*it))->unk19;
+    return (*it)->unk19;
 }
 
 s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
@@ -283,7 +270,7 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
     if (it == (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end()) {
         return 0;
     }
-    return ((VmBarItem *) *it)->unk19;
+    return (*it)->unk19;
 }
 
 #if FW_VERSION == 100
@@ -422,12 +409,6 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
 #endif
 
-struct VmLabelEntry {
-    char name[0x18];
-    s32 unk18;
-    s32 unk1C;
-};
-
 struct VmSubEntry {
     char name[0x24];
 };
@@ -439,7 +420,7 @@ VmBarItem *func_0000A82C(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    return (VmBarItem *)(*it);
+    return *it;
 }
 
 s32 func_000163A0(Unk_D_0003089C *m) {
@@ -449,7 +430,7 @@ s32 func_000163A0(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    return ((VmBarItem *)(*it))->unk4;
+    return (*it)->unk4;
 }
 
 s32 func_00016458(Unk_D_0003089C *m) {
@@ -459,7 +440,7 @@ s32 func_00016458(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    return ((VmBarItem *)(*it))->unk8;
+    return (*it)->unk8;
 }
 
 s32 func_00016510(Unk_D_0003089C *m) {
@@ -469,7 +450,7 @@ s32 func_00016510(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    return ((VmBarItem *)(*it))->unk14;
+    return (*it)->unk14;
 }
 
 s32 func_000165C8(Unk_D_0003089C *m) {
@@ -479,7 +460,7 @@ s32 func_000165C8(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    VmLabelEntry *p = (VmLabelEntry *)((VmBarItem *)(*it))->labels;
+    VmItemLabel *p = (*it)->labels;
     if (p == 0) {
         return 0;
     }
@@ -498,7 +479,7 @@ s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    VmLabelEntry *p = (VmLabelEntry *)((VmBarItem *)(*it))->labels;
+    VmItemLabel *p = (*it)->labels;
     if (p == 0) {
         return -1;
     }
@@ -507,7 +488,7 @@ s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
             return -1;
         }
     }
-    return ((VmLabelEntry *)((VmBarItem *)(*it))->labels)[v].unk1C;
+    return (*it)->labels[v].unk1C;
 }
 
 s32 func_00016814(Unk_D_0003089C *m, s32 v) {
@@ -517,7 +498,7 @@ s32 func_00016814(Unk_D_0003089C *m, s32 v) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    VmLabelEntry *p = (VmLabelEntry *)((VmBarItem *)(*it))->labels;
+    VmItemLabel *p = (*it)->labels;
     if (p == 0) {
         return -1;
     }
@@ -526,7 +507,7 @@ s32 func_00016814(Unk_D_0003089C *m, s32 v) {
             return -1;
         }
     }
-    return ((VmLabelEntry *)((VmBarItem *)(*it))->labels)[v].unk18;
+    return (*it)->labels[v].unk18;
 }
 
 extern "C" s32 func_0001692C(Unk_D_0003089C *m) {
@@ -536,7 +517,7 @@ extern "C" s32 func_0001692C(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    VmSubEntry *p = (VmSubEntry *)((VmBarItem *)(*it))->unk10;
+    VmSubEntry *p = (VmSubEntry *)(*it)->unk10;
     if (p == 0) {
         return 0;
     }
@@ -555,7 +536,7 @@ VmItemLabel *func_00016A0C(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    return ((VmBarItem *)(*it))->labels;
+    return (*it)->labels;
 }
 
 extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
@@ -565,7 +546,7 @@ extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
     VListIter it = m->CurList().begin();
     for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    return ((VmBarItem *)(*it))->unk10;
+    return (*it)->unk10;
 }
 
 Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
@@ -652,7 +633,7 @@ void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
     m->xmbar->SetInterval(0x70, 66.0f, func_0000B22C, &m->unk28);
 }
 
-void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, void *item) {
+void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item) {
     paf::PhXmBar *bar = m->xmbar;
     if (bar == 0) {
         return;
@@ -712,7 +693,7 @@ void func_0000B560(Unk_D_0003089C *m) {
     m->disc.unk0 = 0;
     paf::PhEvent ev;
     if (m->unk70) {
-        ((vsh::ContentInfo *) m->unk70)->DeleteMotion(200.0f, 0.0f);
+        m->unk70->DeleteMotion(200.0f, 0.0f);
     }
     if (m->unk70) {
         sceVshCommonGui_4016357A(m->unk70, 0.0f, 180.0f);
@@ -739,7 +720,7 @@ void func_0000B560(Unk_D_0003089C *m) {
         m->xmbar->CloseOff(4, func_00016208(m, 0x12, 4), 80.0f, 0.0f);
     }
     m->xmbar->IconSize(4, func_00016208(m, 0x14, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
-    int r = ((int (*)(s32)) ((struct { void *pad[11]; void (*f)(s32); } *) m->unkBC)->f)(1);
+    int r = m->unkBC->unk2C(1);
     m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B860, m);
 }
 #else
@@ -749,10 +730,10 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B860);
 
 #if FW_VERSION == 100
-extern u8 D_0001A130[];
-extern u8 D_0001A240[];
-extern u8 D_0001A3D8[];
-extern u8 D_0001A5F8[];
+extern VmBarItem D_0001A130[];
+extern VmBarItem D_0001A240[];
+extern VmBarItem D_0001A3D8[];
+extern VmBarItem D_0001A5F8[];
 extern "C" void func_000184DC(Unk_D_0003089C *m) {
     if (!m->unk11E) {
         *(bool *)&m->unk11E = true;
@@ -795,8 +776,7 @@ void func_0000BCA8(Unk_D_0003089C *m) {
         m->xmbar->IconSize(4, func_00016208(m, 19, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
     }
     {
-        struct BCI { void *pad[11]; void (*f2C)(s32); };
-        int r = ((int (*)(s32)) ((BCI *) m->unkBC)->f2C)(1);
+        int r = m->unkBC->unk2C(1);
     }
     m->xmbar->SetTimeout(0x73, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEB0, m);
     m->unk11E = 0;
@@ -869,50 +849,30 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
 #endif
 
 #if FW_VERSION == 100
-struct BarItemC128 {
-    s32 type;
-    u8 pad4[0x14];
-    u8 unk18;
-    u8 pad19;
-    char tex1A[0x18];
-    char tex32[0x18];
-    char tex4A[0x18];
-    char label62[0x18];
-};
-struct XmBarC128 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26();
-    virtual s32 vfunc6C(s32, s32);
-};
 extern char D_0002A688[];
 extern char D_0002A694[];
-void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, BarItemC128 *item_) {
+void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
     if (m->xmbar == 0) return;
     if (col > m->xmbar->numColumns) return;
     if (idx > xmbar_item_count(m->xmbar, col)) return;
     if (m->view == 0) return;
-    BarItemC128 *item = item_;
+    VmBarItem *item = item_;
     if (item_ == 0) {
         VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
         advance_it(it, idx);
-        item = (BarItemC128 *)(*it);
+        item = *it;
     }
     if (item->unk18 != 0) {
-        ((XmBarC128 *)m->xmbar)->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
         m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
         m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
     } else {
-        ((XmBarC128 *)m->xmbar)->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
     }
     m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
     m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
     m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
-    if (item->type == 0x14) {
+    if (item->unk0 == 0x14) {
         Str_0000F020 s(*(const u16 **)((u8 *)m + 0xA8));
         m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
     } else {
@@ -1122,46 +1082,6 @@ void func_0000CABC(VshMainObj *arg0) {
 }
 
 #if FW_VERSION == 100
-struct MiconACAFC {
-    void *ptr;
-    MiconACAFC(s32 p) { func_0000EFE0((s32 *)this, p); }
-    ~MiconACAFC() {
-        if (ptr != NULL) {
-            ((paf::MiconPointee *)ptr)->Release();
-        }
-    }
-};
-
-struct MiconBCAFC {
-    void *ptr;
-    MiconBCAFC(s32 p) { func_0000F000((s32 *)this, p); }
-    ~MiconBCAFC() {
-        if (ptr != NULL) {
-            ((paf::MiconPointee *)ptr)->Release();
-        }
-    }
-};
-
-struct C0CAFC {
-    u8 pad0[0x18];
-    paf::SurfaceRCPtr<paf::Surface> f18;
-    paf::SurfaceRCPtr<paf::Surface> f1C;
-    paf::SurfaceRCPtr<paf::Surface> f20;
-    MiconACAFC f24;
-    MiconBCAFC f28;
-};
-
-struct BCCAFC {
-    u8 pad0[0x28];
-    Str_0000F020 (*f28)(void);
-};
-
-struct ContentCAFC {
-    u8 pad0[0x24];
-    s32 f24;
-    s32 f28;
-};
-
 extern "C" {
 extern char D_0002A688[];
 extern char D_0002A694[];
@@ -1183,7 +1103,7 @@ void scePaf_78192717(void *, s32, s32, s32, float, float);
 void func_0000CAFC(Unk_D_0003089C *m) {
     func_0000CA04(m);
     if (m->unk70 != NULL) {
-        ((vsh::ContentInfo *)m->unk70)->InitPos();
+        m->unk70->InitPos();
     }
     s32 a0 = *(s32 *)((u8 *)m + 0xA0);
     s32 a4 = *(s32 *)((u8 *)m + 0xA4);
@@ -1227,7 +1147,7 @@ void func_0000CAFC(Unk_D_0003089C *m) {
         if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
             sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A688), 6);
             sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A694), 7);
-            sceVshCommonGui_B97EAE7A(m->unk70, ((BCCAFC *)m->unkBC)->f28(), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, m->unkBC->unk28(), 8);
             sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
         } else {
             sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 6);
@@ -1237,8 +1157,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
         }
     }
     sceVshCommonGui_1BCCB74A(m->unk70, 150.0f, 0.0f);
-    ContentCAFC *c = (ContentCAFC *)m->unk70;
-    if (c->f28 == 2 || c->f24 == 0x1000) {
+    VmMainContent *c = m->unk70;
+    if (c->unk28 == 2 || c->unk24 == 0x1000) {
         s32 col = m->xmbar->curList;
         s32 item = m->xmbar->GetFocusedItemIndex(-1);
         scePaf_78192717(m->xmbar, col, item, 0, 200.0f, 0.0f);
@@ -1257,20 +1177,10 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
 extern char D_0002A9A4[];
 extern char D_0002A688[];
 extern char D_0002A694[];
-struct XmBarD354 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26();
-    virtual s32 vfunc6C(s32, s32);
-};
 void func_0000D354(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
     s32 item = m->xmbar->GetFocusedItemIndex(-1);
-    ((XmBarD354 *)m->xmbar)->vfunc6C((col << 24) | (item << 16) | 0x30, 2);
+    m->xmbar->vfunc6C((col << 24) | (item << 16) | 0x30, 2);
     {
         Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A9A4, -1));
         m->xmbar->vfuncB0(&s, (col << 24) | (item << 16) | 0x4);

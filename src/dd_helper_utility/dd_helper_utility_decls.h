@@ -201,7 +201,7 @@ extern M2C_UNK D_00004B08;
 extern M2C_UNK D_00004B7C;
 extern M2C_UNK D_00004B88;
 extern M2C_UNK D_00006ECC;
-extern s32 D_00006F3C;
+extern paf::View *D_00006F3C;
 
 M2C_UNK func_00000000(...);
 void func_00000198(void);
@@ -212,7 +212,7 @@ M2C_UNK func_000004C0(M2C_UNK);
 void func_0000050C(void);
 void func_00000550(void);
 void func_00000558(void);
-void func_00000580(s32 arg0);
+void func_00000580(paf::Module *arg0);
 void func_000005A4(struct Unk_func_000005A4_0 *arg0, s32 arg1, s32 arg2);
 void func_000005A8(void);
 void func_000005BC(struct Unk_func_000005BC_0 *arg0, s32 arg1, s32 arg2);

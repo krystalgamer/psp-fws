@@ -75,9 +75,9 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
         idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
-        func_0000D1E8(&o->list, (void *const *) &p);
+        func_0000D1E8(&o->list, &p);
     } else {
-        func_0000D268(&o->list, (void *const *) &p);
+        func_0000D268(&o->list, &p);
     }
     return 1;
 }
@@ -222,7 +222,7 @@ s32 func_0000F7E8(Class_00025348 *o, s32 idx)
 {
     VList *l = &o->list;
     VList::iterator it = l->begin();
-    s32 n = idx - ((Class_00025160 *) *it)->unk10;
+    s32 n = idx - (*it)->unk10;
     if (n > l->count) {
         n = l->count;
     }
@@ -251,7 +251,7 @@ void *func_00016C7C(Class_00025348 *o, s32 idx)
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
-        s32 n = idx - ((Class_00025160 *) *it)->unk10;
+        s32 n = idx - (*it)->unk10;
         if (!(o->list.count < n)) {
             it.advance(n);
             r = *it;
