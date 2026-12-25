@@ -196,12 +196,16 @@ struct Unk_Unk_Unk_func_00000D94_0_B54_C {
 };
 
 struct Unk_Unk_Unk_func_000B92E8_0_C_4 {
-    u8 pad0[0x24C];
+    u8 pad0[0x244];
+    s32 unk244;
+    u8 pad248[4];
     s32 unk24C;
 };
 
 struct Unk_Unk_Unk_func_000C00C0_0_4_14 {
-    u8 pad0[0xB54];
+    u8 pad0[0xB4C];
+    NfPeerHost *peerHost;
+    s32 unkB50;
     struct Unk_Unk_Unk_Unk_func_000C00C0_0_4_14_B54 *unkB54;
 };
 
@@ -1351,7 +1355,9 @@ struct Unk_func_0002C758_0 {
 struct Unk_func_0002C758_temp_a2 {
     u8 pad0[0x8];
     s32 unk8;
-    u8 padC[0xB48];
+    u8 padC[0xB40];
+    NfPeerHost *peerHost;
+    s32 unkB50;
     struct Unk_Unk_func_0002C758_temp_a2_B54 *unkB54;
 };
 
@@ -2406,7 +2412,9 @@ struct Unk_func_000B2428_var_s0 {
 };
 
 struct Unk_func_000B2504_0 {
-    u8 pad0[0x248];
+    u8 pad0[0x240];
+    s32 unk240;
+    u8 pad244[4];
     s32 unk248;
 };
 
@@ -2416,7 +2424,9 @@ struct Unk_func_000B2504_var_s0 {
 };
 
 struct Unk_func_000B2560_0 {
-    u8 pad0[0x248];
+    u8 pad0[0x240];
+    s32 unk240;
+    u8 pad244[4];
     s32 unk248;
 };
 
