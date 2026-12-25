@@ -783,7 +783,7 @@ struct Ui19E54 {
     paf::PhWidget *f5C;
     paf::PhWidget *f60;
     paf::PhWidget *f64;
-    paf::PhWidget *f68;
+    paf::PhProgress *f68;
     paf::PhWidget *f6C;
     u8 f70;
     u8 pad71[3];
@@ -891,14 +891,14 @@ void Self195FC::Method_195FC() {
         this->f5C->vfuncB0(&s.str, 0);
     }
 
-    this->f68 = CAST_TYPE_195FC(paf::PhProgress::WidgetType, this->f14->FindChild(D_00063AF0, 0));
+    this->f68 = (paf::PhProgress *)CAST_TYPE_195FC(paf::PhProgress::WidgetType, this->f14->FindChild(D_00063AF0, 0));
     if (this->f68 != NULL) {
         float curVal = (float)(u32)func_00004D58(this->f20);
-        ((paf::PhProgress *)this->f68)->SetMaxValue(maxVal);
+        this->f68->SetMaxValue(maxVal);
         if (maxVal < curVal) {
             curVal = maxVal;
         }
-        ((paf::PhProgress *)this->f68)->SetValue(curVal);
+        this->f68->SetValue(curVal);
     }
 
     this->f6C = this->f14->FindChild(D_00063B08, 0);
@@ -984,12 +984,12 @@ void Ui19E54::UpdateProgress() {
     }
     if (self->f68 != 0) {
         float cur = (float) (u32) func_00004D58((s32) self->f20);
-        ((paf::PhProgress *)self->f68)->SetValue(0.0f);
-        ((paf::PhProgress *)self->f68)->SetMaxValue(total);
+        self->f68->SetValue(0.0f);
+        self->f68->SetMaxValue(total);
         if (cur > total) {
             cur = total;
         }
-        ((paf::PhProgress *)self->f68)->SetValue(cur);
+        self->f68->SetValue(cur);
     }
 }
 #else
@@ -1362,10 +1362,10 @@ extern "C" s32 func_0001FB04(s32 a, s32 b);
 
 extern "C" void func_0001B1F4(s32 x, s32 a1) {
     s32 t;
-    if (D_0007E584 != 0 && (t = (s32)((MsvDispState *) D_0007E584)->sub7C) != 0) {
+    if (D_0007E584 != 0 && (t = (s32)D_0007E584->sub7C) != 0) {
         if (func_0001FB04(t, a1) != 0) {
-            if (!(((MsvDispState *) D_0007E584)->sub7C->unk04 & 5)) {
-                paf::PhDispatcher *e = ((MsvDispState *) D_0007E584)->disp24;
+            if (!(D_0007E584->sub7C->unk04 & 5)) {
+                paf::PhDispatcher *e = D_0007E584->disp24;
                 if (e != 0) e->SetEventIgnore(0, 0.0f, true);
             }
         }

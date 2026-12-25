@@ -1414,11 +1414,11 @@ extern M2C_UNK D_000FDDA0;
 
 extern "C" void func_00012874(struct PSJSDomObj *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    struct PSJSRefObj *temp_v1;
 
-    temp_v1 = (void *) arg0->ref1C;
+    temp_v1 = (struct PSJSRefObj *) arg0->ref1C;
     arg0->vtable = &D_000FDDA0;
-    if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
+    if ((temp_v1 == NULL) || (temp_v0 = temp_v1->refCount - 1, temp_v1->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
@@ -1434,11 +1434,11 @@ extern M2C_UNK D_000FDDA0;
 
 extern "C" void func_00012904(struct PSJSDomObj *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    struct PSJSRefObj *temp_v1;
 
-    temp_v1 = (void *) arg0->ref1C;
+    temp_v1 = (struct PSJSRefObj *) arg0->ref1C;
     arg0->vtable = &D_000FDDA0;
-    if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
+    if ((temp_v1 == NULL) || (temp_v0 = temp_v1->refCount - 1, temp_v1->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }

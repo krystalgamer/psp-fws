@@ -3014,7 +3014,7 @@ void func_000815B0(Self_815B0 *, s32, s32, State_815B0 *);
 void func_00081810(O_81810 *, float *, s32, B_81810 *);
 void func_00081944(Obj_81944 *, Ev_81944 *, s32, Data_81944 *);
 void func_00081FCC(Obj_81944 *, Ev_81944 *, s32, Data_81FCC *);
-void func_00082654(void *, void *, s32, vec4 *);
+void func_00082654(void *, struct PafAnimParam *, s32, vec4 *);
 void func_000826B8(W_AnimApp *, A1_AnimT *, s32, A3_826B8 *);
 void func_0008275C(W_AnimApp *, A1_AnimT *, s32, A3_8275C *);
 void func_00082A28(Widget_082A28 *, s32, s32, Data_082A28 *);
@@ -3562,9 +3562,9 @@ vec4 operator*(const vec4 &, float);
 vec4 operator+(const vec4 &, const vec4 &);
 extern "C" const float D_000DA35C;
 
-extern "C" void func_00082654(void *a0, void *a1, s32 a2, vec4 *a3) {
+extern "C" void func_00082654(void *a0, struct PafAnimParam *a1, s32 a2, vec4 *a3) {
     float f0 = a3->x;
-    float f1 = ((struct PafAnimParam *) a1)->unk10;
+    float f1 = a1->unk10;
     float v;
     if (f0 > f1) {
         v = f0;
@@ -3754,11 +3754,11 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082C18);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082D88);
 #else
-void func_00082D88(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
+void func_00082D88(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
-    temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
+    temp_f2 = arg1->unk10;
     temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 6, 0x14, (st->unk480 * (D_000DA37C - temp_f2)) + (st->unk490 * temp_f2));
 }
@@ -3852,11 +3852,11 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008304C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083510);
 #else
-void func_00083510(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st) {
+void func_00083510(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
 
-    temp_f2 = ((struct PafAnimParam *) arg1)->unk10;
+    temp_f2 = arg1->unk10;
     temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (D_000DA398 - temp_f2)) + (st->unk610 * temp_f2));
 }

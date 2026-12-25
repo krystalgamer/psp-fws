@@ -101,22 +101,22 @@ Class_0016EE58::~Class_0016EE58() {
 }
 
 extern "C" void func_0000EA44(struct PafAnimTimer *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    arg0->unk0 = arg1;
-    arg0->unk4 = arg2;
+    arg0->view = (void *)arg1;
+    arg0->root = (paf::PhWidget *)arg2;
     arg0->unk8 = arg3;
-    arg0->unkC = 0;
-    arg0->unk10 = 0;
-    arg0->unk11 = 0;
+    arg0->node = 0;
+    arg0->done = 0;
+    arg0->running = 0;
     arg0->count = 0;
 }
 
 extern "C" void func_0000EA6C(struct PafAnimTimer *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    arg0->unk0 = arg1;
-    arg0->unk4 = arg2;
+    arg0->view = (void *)arg1;
+    arg0->root = (paf::PhWidget *)arg2;
     arg0->unk8 = arg3;
-    arg0->unkC = 0;
-    arg0->unk10 = 0;
-    arg0->unk11 = 0;
+    arg0->node = 0;
+    arg0->done = 0;
+    arg0->running = 0;
     arg0->count = 0;
 }
 
@@ -132,15 +132,15 @@ void func_0000EA94(struct Unk_func_0000EA94_0 *arg0) {
     }
 }
 
-s32 func_0000EAD4(void *arg0) {
+s32 func_0000EAD4(struct PafAnimTimer *arg0) {
     s32 var_v0;
 
-    var_v0 = ((struct PafAnimTimer *) arg0)->count;
+    var_v0 = arg0->count;
     if (var_v0 > 0) {
         do {
             InputDevice_PspPad_Unlock();
-            var_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
-            ((struct PafAnimTimer *) arg0)->count = var_v0;
+            var_v0 = arg0->count - 1;
+            arg0->count = var_v0;
         } while (var_v0 > 0);
     }
     return var_v0;
@@ -156,7 +156,7 @@ void func_0000EB48(struct Unk_func_0000EB48_0 *arg0) {
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {
-        func_0000EAD4(arg0);
+        func_0000EAD4((struct PafAnimTimer *)arg0);
         operator delete((void *) (arg0));
     }
 }
@@ -212,15 +212,7 @@ struct __attribute__((packed)) DelayData_ED28 {
     float delay;
 };
 
-struct Action_ED28 {
-    void *view;
-    paf::PhWidget *root;
-    u32 pad08;
-    s32 node;
-    bool done;
-    bool running;
-    u8 pad12[2];
-    s32 lockCount;
+struct Action_ED28 : public PafAnimTimer {
     void Run();
 };
 
@@ -303,12 +295,12 @@ void Action_ED28::Run() {
         }
         case 0x909:
             InputDevice_PspPad_Lock();
-            this->lockCount++;
+            this->count++;
             break;
         case 0x90A:
-            if (this->lockCount > 0) {
+            if (this->count > 0) {
                 InputDevice_PspPad_Unlock();
-                this->lockCount--;
+                this->count--;
             }
             break;
         case 0x90B: {

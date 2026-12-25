@@ -263,11 +263,11 @@ INCLUDE_ASM("nonmatchings/paf_100_PhClock", _ZN3paf7PhClock15SetShadowRenderEPNS
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
-    void **temp_v0;
+    struct PafClockVtB8_200 **temp_v0;
 
     temp_v0 = arg0->unk3CC;
     if (temp_v0 != NULL) {
-        ((struct PafClockVtB8_200 *) *temp_v0)->vB8(temp_v0, 0, 0);
+        (*temp_v0)->vB8(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }
@@ -276,11 +276,11 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 
 #if FW_VERSION == 100
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
-    void **temp_v0;
+    struct PafClockVtB8 **temp_v0;
 
-    temp_v0 = ((struct PafClockObj *) arg0)->sub3C8;
+    temp_v0 = arg0->unk3C8;
     if (temp_v0 != NULL) {
-        ((struct PafClockVtB8 *) *temp_v0)->vB8(temp_v0, 0, 0);
+        (*temp_v0)->vB8(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }

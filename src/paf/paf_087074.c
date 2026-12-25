@@ -46,22 +46,22 @@ s32 fill_a_scan(struct Unk_fill_a_scan_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     return (u8 *)arg0 + 0x24;
 }
 
-void *fill_scans(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void *fill_scans(struct PafAnimEntry *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 var_v1;
-    void *var_a0;
+    struct PafAnimEntry *var_a0;
 
     var_a0 = arg0;
     var_v1 = 0;
     if (arg1 > 0) {
         do {
-            ((struct PafAnimEntry *) var_a0)->unk4 = var_v1;
+            var_a0->unk4 = var_v1;
             var_v1 += 1;
-            ((struct PafAnimEntry *) var_a0)->unk0 = 1;
-            ((struct PafAnimEntry *) var_a0)->unk14 = arg2;
-            ((struct PafAnimEntry *) var_a0)->unk18 = arg3;
-            ((struct PafAnimEntry *) var_a0)->unk1C = arg4;
-            ((struct PafAnimEntry *) var_a0)->unk20 = arg5;
-            var_a0 += 0x24;
+            var_a0->unk0 = 1;
+            var_a0->unk14 = arg2;
+            var_a0->unk18 = arg3;
+            var_a0->unk1C = arg4;
+            var_a0->unk20 = arg5;
+            var_a0 = (struct PafAnimEntry *)((u8 *)var_a0 + 0x24);
         } while (var_v1 < arg1);
     }
     return var_a0;
@@ -642,12 +642,12 @@ INCLUDE_ASM("nonmatchings/paf_087074", jinit_1pass_quantizer);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_00094168);
 
-void *func_000941F8(void *arg0, s32 arg1) {
+void *func_000941F8(struct PafAnimEntry *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a1;
     s32 var_a2;
-    void *var_a0;
-    void *var_a3;
+    struct PafAnimEntry *var_a0;
+    struct PafAnimEntry *var_a3;
 
     var_a0 = arg0;
     var_a1 = arg1;
@@ -655,24 +655,24 @@ void *func_000941F8(void *arg0, s32 arg1) {
     var_a3 = NULL;
     if (var_a1 > 0) {
         do {
-            temp_v1 = ((struct PafAnimEntry *) var_a0)->unk1C;
+            temp_v1 = var_a0->unk1C;
             var_a1 -= 1;
-            if ((var_a2 < temp_v1) && (((struct PafAnimEntry *) var_a0)->unk18 > 0)) {
+            if ((var_a2 < temp_v1) && (var_a0->unk18 > 0)) {
                 var_a2 = temp_v1;
                 var_a3 = var_a0;
             }
-            var_a0 += 0x20;
+            var_a0 = (struct PafAnimEntry *)((u8 *)var_a0 + 0x20);
         } while (var_a1 != 0);
     }
     return var_a3;
 }
 
-void *func_00094238(void *arg0, s32 arg1) {
+void *func_00094238(struct PafAnimEntry *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a1;
     s32 var_a2;
-    void *var_a0;
-    void *var_a3;
+    struct PafAnimEntry *var_a0;
+    struct PafAnimEntry *var_a3;
 
     var_a0 = arg0;
     var_a1 = arg1;
@@ -680,13 +680,13 @@ void *func_00094238(void *arg0, s32 arg1) {
     var_a3 = NULL;
     if (var_a1 > 0) {
         do {
-            temp_v1 = ((struct PafAnimEntry *) var_a0)->unk18;
+            temp_v1 = var_a0->unk18;
             var_a1 -= 1;
             if (var_a2 < temp_v1) {
                 var_a2 = temp_v1;
                 var_a3 = var_a0;
             }
-            var_a0 += 0x20;
+            var_a0 = (struct PafAnimEntry *)((u8 *)var_a0 + 0x20);
         } while (var_a1 != 0);
     }
     return var_a3;

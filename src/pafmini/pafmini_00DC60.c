@@ -123,15 +123,15 @@ void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
     }
 }
 
-s32 func_0000CB68(void *arg0) {
+s32 func_0000CB68(struct PafAnimTimer *arg0) {
     s32 var_v0;
 
-    var_v0 = ((struct PafLockCount *) arg0)->unk14;
+    var_v0 = arg0->count;
     if (var_v0 > 0) {
         do {
             InputDevice_PspPad_Unlock();
-            var_v0 = ((struct PafLockCount *) arg0)->unk14 - 1;
-            ((struct PafLockCount *) arg0)->unk14 = var_v0;
+            var_v0 = arg0->count - 1;
+            arg0->count = var_v0;
         } while (var_v0 > 0);
     }
     return var_v0;
@@ -147,7 +147,7 @@ void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {
-        func_0000CB68(arg0);
+        func_0000CB68((struct PafAnimTimer *)arg0);
         operator delete((void *) (arg0));
     }
 }

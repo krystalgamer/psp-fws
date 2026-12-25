@@ -2134,12 +2134,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CDB4);
 
 #if FW_VERSION < 200
 void func_0003D040(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v1;
+    struct PafStreamObj *temp_v1;
 
     ((struct PafFileStream *) arg0)->vtable = &D_001270D8;
-    temp_v1 = &arg0->unk4;
+    temp_v1 = (struct PafStreamObj *) &arg0->unk4;
     ((struct PafFileStream *) arg0)->strBuf = &D_001ABCF0;
-    ((struct PafStreamObj *) temp_v1)->unk4 = 0;
+    temp_v1->unk4 = 0;
     func_00002AE4((s32) temp_v1, arg1);
     arg0->unk10 = arg2;
     arg0->unk14 = arg3;
@@ -2164,17 +2164,17 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D0AC);
 #endif
 
 #if FW_VERSION < 200
-void func_0003D0AC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v1;
+void func_0003D0AC(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct PafStreamObj *temp_v1;
 
     ((struct PafFileStream *) arg0)->vtable = &D_001270D8;
-    temp_v1 = arg0 + 4;
+    temp_v1 = (struct PafStreamObj *) &arg0->unk4;
     ((struct PafFileStream *) arg0)->strBuf = &D_001ABCF0;
-    ((struct PafStreamObj *) temp_v1)->unk4 = 0;
+    temp_v1->unk4 = 0;
     func_00002AE4((s32) temp_v1, arg1);
-    ((struct PafStreamObj *) arg0)->unk10 = arg2;
-    ((struct PafStreamObj *) arg0)->unk14 = arg3;
-    ((struct PafStreamObj *) arg0)->unk18 = 0;
+    arg0->unk10 = arg2;
+    arg0->unk14 = arg3;
+    arg0->unk18 = 0;
 }
 #endif
 

@@ -113,8 +113,8 @@ s32 func_0006FB1C(struct Unk_func_0006FB1C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006FB1C(struct Unk_func_0006FB1C_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk1B4;
+s32 func_0006FB1C(MsVideoMainObj *arg0) {
+    return arg0->unk1B4;
 }
 #endif
 
@@ -197,10 +197,10 @@ s32 func_0006FE08(struct Unk_func_0006FE08_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006FE08(struct Unk_func_0006FE08_0 *arg0) {
+s32 func_0006FE08(MsVideoMainObj *arg0) {
     s32 var_a0;
     MsVideoMainFlags *temp_v1;
-    temp_v1 = (MsVideoMainFlags *)(((MsVideoMainObj *)arg0)->unk304);
+    temp_v1 = (MsVideoMainFlags *)(arg0->unk304);
     var_a0 = 0;
     if (temp_v1->unk08 != 0) {
         var_a0 = temp_v1->unk09 != 0;
@@ -224,8 +224,8 @@ s32 func_0006FE4C(struct Unk_func_0006FE4C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006FE4C(struct Unk_func_0006FE4C_0 *arg0) {
-    return ~((MsVideoMainObj *)arg0)->unk300 != 0;
+s32 func_0006FE4C(MsVideoMainObj *arg0) {
+    return ~arg0->unk300 != 0;
 }
 #endif
 
@@ -242,8 +242,8 @@ s32 func_0006FE64(struct Unk_func_0006FE64_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006FE64(struct Unk_func_0006FE64_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk300;
+s32 func_0006FE64(MsVideoMainObj *arg0) {
+    return arg0->unk300;
 }
 #endif
 
@@ -258,8 +258,8 @@ void func_0006FE6C(struct Unk_func_0006FE6C_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-void func_0006FE6C(struct Unk_func_0006FE6C_0 *arg0, s32 arg1) {
-    ((MsVideoMainObj *)arg0)->unk2FC = arg1;
+void func_0006FE6C(MsVideoMainObj *arg0, s32 arg1) {
+    arg0->unk2FC = arg1;
 }
 #endif
 
@@ -274,8 +274,8 @@ void func_0006FE74(struct Unk_func_0006FE74_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-void func_0006FE74(struct Unk_func_0006FE74_0 *arg0, s32 arg1) {
-    ((MsVideoMainObj *)arg0)->unk300 = arg1;
+void func_0006FE74(MsVideoMainObj *arg0, s32 arg1) {
+    arg0->unk300 = arg1;
 }
 #endif
 
