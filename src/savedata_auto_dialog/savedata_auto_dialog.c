@@ -3276,27 +3276,27 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         if (obj->unk51 == 0) {
             Class_00020098Ex *l = (Class_00020098Ex *)obj->pageMgr;
             s32 idx = -1;
-            void *item;
-            SuWidget *c;
+            SuListItem *item;
+            paf::PhWidget *c;
             s32 r;
             SdSaveEntry *ent;
             if (obj->list->itemCount != 0) {
                 idx = obj->list->curIndex;
             }
             item = func_0000FC80(l, idx);
-            ent = ((SuListItem *)item)->entry;
+            ent = item->entry;
             r = func_0000C5D0(obj->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
-                c = (SuWidget *)(w->FindChild((const char *) r, 0));
-                if ((c->flags10 >> 12) & 1) {
+                c = w->FindChild((const char *) r, 0);
+                if ((c->unk10 >> 12) & 1) {
                     return;
                 }
             }
             if (ent->state != 3) {
                 r = func_0000C5D0(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
-                    c = (SuWidget *)(w->FindChild((const char *) r, 0));
-                    if (c != 0 && ((c->flags10 >> 12) & 1)) {
+                    c = w->FindChild((const char *) r, 0);
+                    if (c != 0 && ((c->unk10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -3994,11 +3994,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005854);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005970);
 
-void func_000059E4(void *arg0) {
+void func_000059E4(SuListPage *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
 
-    temp_a0 = ((SuListPage *)(arg0))->ctx->host;
+    temp_a0 = arg0->ctx->host;
     temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 

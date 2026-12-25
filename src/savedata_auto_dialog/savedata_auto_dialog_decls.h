@@ -1874,11 +1874,11 @@ void func_000056E8(s32 arg0);
 void func_00005704(s32 arg0);
 s32 func_00005720(struct Unk_func_00005720_0 *arg0);
 s32 func_00005958(struct Unk_func_00005958_0 *arg0);
-s32 func_00005970(void *arg0, paf::PhWidget *arg1);
-void func_000059E4(void *arg0);
+s32 func_00005970(SuListPage *arg0, paf::PhWidget *arg1);
+void func_000059E4(SuListPage *arg0);
 void func_00005A0C(s32 arg0);
 #if FW_VERSION == 100
-void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *arg);
 #else
 s32 func_00005A50(s32, s32, s32, s32);
 #endif
@@ -1939,7 +1939,7 @@ void func_000086DC(s32 arg0);
 void func_000086F8(s32 a0, SuPageCtx *arg1);
 s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size);
 void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_000087CC(void *arg0);
+s32 func_000087CC(SuPageCtx *arg0);
 s32 func_000088A8(s32 arg0, u32 arg1);
 #if FW_VERSION == 100
 void func_0000898C(s32 arg0, SuPageCtx *arg1);
@@ -2214,7 +2214,7 @@ void func_0000FA24(s32 arg0, paf::PhWidget *arg1);
 void func_0000FA7C(s32 arg0, s32 arg1);
 s32 func_0000FAB0(Class_00020098Ex *o, s32 idx);
 s32 func_0000FBC8(Class_00020098Ex *o, s32 idx);
-void *func_0000FC80(Class_00020098Ex *o, s32 idx);
+SuListItem *func_0000FC80(Class_00020098Ex *o, s32 idx);
 s32 func_0000FD48(SuStateObj *arg0);
 void func_0000FD50(Class_00020098Ex *o);
 void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -2759,7 +2759,7 @@ extern "C" s32 func_000052F4(struct Sd52F4Obj *obj, s32 arg1);
 #else
 extern "C" void func_000052F4(void);
 #endif
-extern "C" s32 func_00005148(SuPageCtx *o, u8 flag);
+extern "C" s32 func_00005148(SuListPage *o, u8 flag);
 
 extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 

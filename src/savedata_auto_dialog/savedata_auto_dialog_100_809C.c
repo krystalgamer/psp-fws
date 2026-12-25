@@ -195,12 +195,11 @@ run:
         if (root != NULL) {
             SuHost *v1c = arg0->host;
             s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001FD6C, -1);
-            struct { VWStr s; s32 pad[6]; } sp;
+            struct { Str_00003AAC s; s32 pad[6]; } sp;
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
             func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
-            ((Str_00003AAC *)&sp)->~Str_00003AAC();
         }
         return;
     }
@@ -278,17 +277,17 @@ void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000817C(arg3);
 }
 
-s32 func_000087CC(void *arg0) {
+s32 func_000087CC(SuPageCtx *arg0) {
     s32 idx = -1;
-    paf::PhXmList *q = (paf::PhXmList *)(((SuListPage *)(arg0))->ctx);
-    void *l = ((SuPageCtx *)(arg0))->pageMgr;
-    void *r;
+    paf::PhXmList *q = arg0->list;
+    Class_00020098Ex *l = (Class_00020098Ex *)arg0->pageMgr;
+    SuListItem *r;
 
     if (q->itemCount != 0) {
         idx = q->curIndex;
     }
     r = func_0000FC80(l, idx);
-    return func_00009D6C((s32)((SdSaveEntry *)((SuListItem *)(r))->entry)->name) ? 1 : 2;
+    return func_00009D6C((s32)r->entry->name) ? 1 : 2;
 }
 
 extern const u16 D_0001FD84[];
@@ -310,7 +309,7 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
         return;
     }
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_00003AAC s; s32 pad[6]; } sp;
     paf::PhScene *root;
     sp.s.buf = (u16 *)&PRX_ZERO;
     sp.s.len = 0;
@@ -333,7 +332,6 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
         goto show_dlg;
     }
 cleanup:
-    ((Str_00003AAC *)&sp)->~Str_00003AAC();
     return;
 show_dlg:
     func_0000CB64((SuStateObj *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);

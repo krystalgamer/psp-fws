@@ -242,7 +242,7 @@ extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, co
 
 extern "C" void func_0000623C(SuPageCtx *o, u32 mode) {
     paf::View *v = o->host->GetView24();
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_00003AAC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_0001FAB4);
@@ -260,11 +260,9 @@ extern "C" void func_0000623C(SuPageCtx *o, u32 mode) {
         sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001FAFC, -1));
         break;
     default:
-        goto done;
+        return;
     }
     sceVshCommonGui_D4353F96(v->GetTexture(D_0001FAD0), sp.s.buf, D_0001FAB4);
-done:
-    ((Str_00003AAC *) &sp)->~Str_00003AAC();
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FB30);
@@ -360,8 +358,8 @@ go:
         if (g->list->itemCount != 0) {
             idx = g->list->curIndex;
         }
-        j = func_0000FC80(l, idx);
-        if (j != 0 && ((SdSaveEntry *)((SuListItem *)(j))->entry)->state == 2) {
+        SuListItem *j = func_0000FC80(l, idx);
+        if (j != 0 && j->entry->state == 2) {
             return;
         }
     }
@@ -437,7 +435,7 @@ extern "C" const char D_0001FBB4[28] = "msgsavedata_cmn_load_ask";
 extern const float D_0001FC10;
 extern const float D_0001FC14;
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
-struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
+struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
 
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
@@ -460,13 +458,12 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
         page->SetInterval(0xCA, D_0001FC14, func_0000372C, o);
     }
     const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) D_0001FBB4, -1);
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_00003AAC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(msg);
     func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
     func_0000CAE4(3, 1);
-    ((Str_00003AAC *) &sp)->~Str_00003AAC();
     return 0;
 }
 
@@ -523,7 +520,7 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
         page->KillTimerCB(0xCA);
         page->SetInterval(0xCA, D_0001FC1C, func_0000372C, o);
     }
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_00003AAC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_0001FBD0);
@@ -536,7 +533,6 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
         func_0000CAE4(3, 1);
         func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
     }
-    ((Str_00003AAC *) &sp)->~Str_00003AAC();
     return 0;
 }
 
@@ -570,7 +566,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC18);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC1C);
 
 typedef paf::PhXmList XmL2738;
-struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
+struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
 
 s32 func_00006F0C(struct Sd2738 *o) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -738,7 +734,7 @@ struct Sd74A4 {
     u8 pad0[0x18];
     void *unk18;
     Sd74A4Host *unk1C;
-    Sd74A4W20 *unk20;
+    SuListPage *unk20;
     u8 pad24[0x2D];
     u8 unk51;
     u8 pad52[6];
