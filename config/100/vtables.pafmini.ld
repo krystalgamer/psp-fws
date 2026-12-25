@@ -1062,3 +1062,7 @@ _ZN3paf7PhSText8SetStyleEif = func_0004A184;
 _ZN3paf7PhSText8SetStyleEiRK4vec4 = func_0004A290;
 _ZN3paf7PhSText7SetTextEPKv = func_0004A5A4;
 _ZN3paf7PhSText8SetColorEiRK4vec4 = func_0004A6D8;
+func_00065BF0 = _ZN9Obj_65F6C5BreakEjiPi;
+_ZN9Vec_65F6CIlE5ClearEv = func_000673D0;
+_ZN9Vec_65F6CIlE6ResizeEi = func_00067424;
+_ZN9Vec_65F6CIlE8PushBackERKl = func_0006751C;
