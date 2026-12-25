@@ -7507,7 +7507,7 @@ void func_0000E2CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
     if (o->items->Count() == 0) {
         o->list->SetItemNum(1);
     }
-    paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget(D_00023FA4);
+    paf::PhWidget *w = D_00031B30->FindWidget(D_00023FA4);
     if (w != NULL) {
         w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000EFBC, 0);
     }
@@ -7583,7 +7583,7 @@ void func_0000E7CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
     if (list != NULL) {
         func_0000C508((PhListView *) o, items, list);
     }
-    paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget((const char *) &D_00023FC4);
+    paf::PhWidget *w = D_00031B30->FindWidget((const char *) &D_00023FC4);
     if (w != NULL) {
         w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000EFBC, 0);
     }

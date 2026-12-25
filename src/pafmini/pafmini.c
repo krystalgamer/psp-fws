@@ -2789,11 +2789,11 @@ void paf::View::Unload(paf::View* cxxp1, void (*cxxp2)(char const*)) {
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View6UnloadEPKcPFvS2_E);
 #endif
 
-int paf::View::Find(char const *name) {
+paf::View *paf::View::Find(char const *name) {
 #if FW_VERSION == 100
-    return (int) func_00001790((Vec_1790 *) D_000E15A8, name);
+    return (paf::View *) func_00001790((Vec_1790 *) D_000E15A8, name);
 #else
-    return func_00001790((s32) D_000E15A8, (s32) name);
+    return (paf::View *) func_00001790((s32) D_000E15A8, (s32) name);
 #endif
 }
 
@@ -3772,17 +3772,17 @@ extern "C" void func_000050EC(s32 a0, paf::PhHandler *a1) {
 }
 #endif
 
-s32 paf::View::PageRoot(void* cxxp1) const {
+paf::PhScene *paf::View::PageRoot(void* cxxp1) const {
     s32 arg0 = (s32) this;
     s32 arg1 = (s32) cxxp1;
-    return *func_0000ED54(arg1);
+    return (paf::PhScene *) *func_0000ED54(arg1);
 }
 
 #if FW_VERSION == 100
-s32 paf::View::PageRoot(char const *name) const {
+paf::PhScene *paf::View::PageRoot(char const *name) const {
     s32 sp;
     s32 res = resource;
-    s32 r = 0;
+    paf::PhScene *r = 0;
     if (__builtin_expect(res != 0, 1)) {
         if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, (s32)name, (s32)&sp) != 0, 0)) return r;
         r = PageRoot((void *)sp);
@@ -5419,10 +5419,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12StopSoundAllEv);
 
-int paf::View::GetWidget(void* cxxp1) const {
+paf::PhWidget *paf::View::GetWidget(void* cxxp1) const {
     s32 arg0 = (s32) this;
     s32 arg1 = (s32) cxxp1;
-    return *func_0000ED54(arg1);
+    return (paf::PhWidget *) *func_0000ED54(arg1);
 }
 #endif
 
@@ -5452,10 +5452,10 @@ extern "C" s32 func_0000B0EC(s32 arg0, s32 *obj) {
     return 0;
 }
 
-void *paf::View::FindWidget(char const *name) const {
+paf::PhWidget *paf::View::FindWidget(char const *name) const {
     s32 table;
     PafFindWidgetCtx *ctx;
-    void *w;
+    paf::PhWidget *w;
 
     if (PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) != 0) {
         return 0;
@@ -5466,7 +5466,7 @@ void *paf::View::FindWidget(char const *name) const {
     ctx->widget = 0;
     w = 0;
     if (func_000090CC(this, table, (void *) func_0000B0EC, ctx) == 0) {
-        w = ctx->widget;
+        w = (paf::PhWidget *) ctx->widget;
     }
     delete ctx;
     return w;

@@ -1917,7 +1917,7 @@ s32 func_0000C340(void) {
 }
 
 void func_0000C370(void) {
-    ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1);
+    paf::View::Find((char const*) ("system_plugin"))->GetInterface(1);
 }
 
 void func_0000C39C(s32 arg0) {

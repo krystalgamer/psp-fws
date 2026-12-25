@@ -45,13 +45,13 @@ s32 func_0000CAFC(void) {
 s32 func_0000CB30(void *arg)
 {
     const char *name;
-    NetconfRootWidget *root;
+    paf::PhScene *root;
 
     if (D_000131C4.count == 0) {
         return -1;
     }
     name = D_000131C4.top().name;
-    root = (NetconfRootWidget *) D_000131C0->PageRoot(name);
+    root = D_000131C0->PageRoot(name);
     if (root != 0) {
         D_000131C0->PageActivate(name);
         root->unk1FE = 1;

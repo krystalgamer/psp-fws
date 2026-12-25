@@ -6182,9 +6182,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget13SetAppearanceEPNS_8
 #endif
 
 #if FW_VERSION >= 150
-int paf::PhWidget::GetChild(int i) const {
+paf::PhWidget *paf::PhWidget::GetChild(int i) const {
     if (i < *(s32 *) ((u8 *) this + 0x1DC)) {
-        return (*(PafArray<s32> const *) ((u8 *) this + 0x1D8))[i];
+        return (paf::PhWidget *) (*(PafArray<s32> const *) ((u8 *) this + 0x1D8))[i];
     }
     return 0;
 }

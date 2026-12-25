@@ -144,7 +144,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C68);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C74);
 
 void func_0001202C(s32 arg0, u8 notify) {
-    paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget(D_00030C74);
+    paf::PhWidget *w = D_00031B30->FindWidget(D_00030C74);
 
     if (w == NULL) {
         return;
@@ -162,7 +162,7 @@ void func_0001202C(s32 arg0, u8 notify) {
 }
 
 s32 func_000120D0(s32 arg0) {
-    return ((s32) ((paf::PhHandler *) D_00031B30->FindWidget((char const*) (&D_00030C74)))->IsTimerCB(0)) & 0xFF;
+    return ((s32) D_00031B30->FindWidget((char const*) (&D_00030C74))->IsTimerCB(0)) & 0xFF;
 }
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C94);
@@ -771,7 +771,7 @@ s32 func_00022604(s32 s_, void *item_) {
 // symbol: func_00022734
 extern const char D_00030DE8[];
 void func_00022734(PhListModel *s, s32 item) {
-    paf::PhHandler *w = (paf::PhHandler *) D_00031B30->FindWidget(D_00030C74);
+    paf::PhWidget *w = D_00031B30->FindWidget(D_00030C74);
 
     if (w != NULL) {
         if ((u8) w->IsTimerCB(0)) {
@@ -1070,7 +1070,7 @@ void Self13D8C::UpdateClock(Item13D8C *prev, Item13D8C *cur) {
         }
     }
 
-    paf::PhText *wTitle = (paf::PhText *) D_00031B30->FindWidget(D_00030E64);
+    paf::PhWidget *wTitle = D_00031B30->FindWidget(D_00030E64);
     if (wTitle != 0) {
         wTitle->vfuncB0(&func_000101C4((const char *const *) &cur->GetName().buf), 0);
     }

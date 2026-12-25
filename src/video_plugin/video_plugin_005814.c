@@ -1569,8 +1569,8 @@ extern "C" const f32 D_000418D8;
 
 #define FIND_TYPE_A934(field, name, typefn) do { \
     const char *_nm = name; \
-    this->field = (((WidA934 *)this->m14->FindChild(_nm, 0)) != 0 && \
-                   ((WidA934 *)this->m14->FindChild(_nm, 0))->vIsInherit((const char *)typefn()) != 0) \
+    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
+                   this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
                   ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
 } while (0)
 
@@ -1960,8 +1960,8 @@ struct NamesB26C { const char *n[14]; };
 void ObjB26C::Method_B26C(WidA934 *parent) {
     WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
     if (w == 0) return;
-    WidA934 *btn = (((WidA934 *)w->FindChild(D_00041800, 0)) != 0 &&
-                    ((WidA934 *)w->FindChild(D_00041800, 0))->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
+    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
+                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
                    ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
     this->m74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
@@ -2105,8 +2105,8 @@ extern "C" const char D_000418A8[];
 extern "C" const char D_000418C0[];
 
 #define FIND_BTN_BA7C(field, name) do { \
-    this->field = (((WidA934 *)this->m78->FindChild(name, 0)) != 0 && \
-                   ((WidA934 *)this->m78->FindChild(name, 0))->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0) \
+    this->field = (this->m78->FindChild(name, 0) != 0 && \
+                   this->m78->FindChild(name, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0) \
                   ? ((WidA934 *)this->m78->FindChild(name, 0)) : 0; \
     if (this->field != 0) this->field->flags &= 0xFFFF000F; \
 } while (0)
