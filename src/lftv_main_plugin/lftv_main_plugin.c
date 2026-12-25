@@ -801,14 +801,14 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000002D4);
 
 #if FW_VERSION < 310
 void func_0000035C(void) {
-    s32 temp_s0;
+    paf::Module *temp_s0;
 
     vshMePowerSetCpuClockGear(1, 2);
     vshMePowerSetBusClockGear(1, 2);
     temp_s0 = D_0005EE9C;
-    if (temp_s0 != 0) {
-        ((paf::Module *) (temp_s0))->paf::Module::~Module();
-        operator delete((void *) ((void *) temp_s0));
+    if (__builtin_expect(temp_s0 != 0, 0)) {
+        temp_s0->~Module();
+        operator delete((void *) temp_s0);
         D_0005EE9C = 0;
     }
 }

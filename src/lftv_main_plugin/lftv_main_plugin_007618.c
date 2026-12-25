@@ -1116,13 +1116,13 @@ void func_00009084(void) {
 
 void func_0000C374(Class_0005B860 *arg0) {
     s32 temp_v0;
-    s32 temp_v0_2;
+    paf::PhScene *temp_v0_2;
 
     temp_v0 = arg0->unk4;
     if (temp_v0 != 0) {
-        temp_v0_2 = ((s32) ((paf::View *) (temp_v0))->paf::View::PageRoot((char const*) (&D_00057B58)));
+        temp_v0_2 = ((paf::View *) (temp_v0))->paf::View::PageRoot((char const*) (&D_00057B58));
         if (temp_v0_2 != 0) {
-            ((paf::PhHandler *) (temp_v0_2))->paf::PhHandler::KillTimerCB(0x3E8);
+            temp_v0_2->KillTimerCB(0x3E8);
         }
     }
     func_0002D230(arg0);
