@@ -143,8 +143,12 @@ struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
 struct VidPlayerThread {
     u8 pad0[0x14];
     CMsgQue que;
+    u8 pad3C[0x4];
+    s32 *p40;
     u8 pad44[0x14];
     CMutex mutex;
+    u8 pad60[0x21];
+    u8 flag81;
 };
 extern "C" s32 func_00037388(VidPlayerThread *o, s32, s32, s32, s32, s32);
 extern "C" s32 func_00037468(VidPlayerThread *o, s32, s32, s32, s32);
@@ -491,13 +495,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037A98);
 #if FW_VERSION == 100
 extern "C" s32 func_00028FE0(s32 *);
 
-s32 func_00038384(s32 *a0) {
-    ((CMutex *)(a0 + 0x16))->Lock();
-    if (*(u8 *)((s32)a0 + 0x81) != 0) {
-        func_00028FE0((s32 *)a0[0x40 / 4]);
-        *(u8 *)((s32)a0 + 0x81) = 0;
+extern "C" s32 func_00038384(VidPlayerThread *a0) {
+    a0->mutex.Lock();
+    if (a0->flag81 != 0) {
+        func_00028FE0(a0->p40);
+        a0->flag81 = 0;
     }
-    ((CMutex *)(a0 + 0x16))->Unlock();
+    a0->mutex.Unlock();
     return 0;
 }
 #else
