@@ -10,7 +10,8 @@ extern s16 D_001759CC;
 extern u16 D_001759D8;
 extern s16 D_00176D58;
 struct SW2 { s32 w0; s32 w4; };
-s32 func_000CCADC(s32, s32);
+struct S_CCADC;
+s32 func_000CCADC(struct S_CCADC *, s32);
 s32 func_000CCBC0(s32, s32, u16);
 s32 func_000CCC60(s32 arg0, s32 arg1, s32 arg2, u16 arg3);
 void func_000CA1FC(u16 *arg0, u16 arg1, u16 arg2);
@@ -1150,18 +1151,18 @@ struct S_CCADC { s32 w0; s32 w4; s32 w8; s32 wC; s32 w10; };
 extern s32 D_00174884;
 extern s32 (*D_0017AE38)(s32, s32, s32);
 
-s32 func_000CCADC(s32 arg0, s32 arg1) {
+s32 func_000CCADC(struct S_CCADC *arg0, s32 arg1) {
     if (D_00174884 == -2) {
-        if (arg1 < 0 || arg1 > ((struct S_CCADC *)arg0)->wC) {
+        if (arg1 < 0 || arg1 > arg0->wC) {
             return 0;
         }
-        ((struct S_CCADC *)arg0)->w10 = arg1;
-        return ((struct S_CCADC *)arg0)->w8 + arg1;
+        arg0->w10 = arg1;
+        return arg0->w8 + arg1;
     }
-    if (D_0017AE38(((struct S_CCADC *)arg0)->w4, arg1, 0) == -1) {
+    if (D_0017AE38(arg0->w4, arg1, 0) == -1) {
         return 0;
     }
-    ((struct S_CCADC *)arg0)->w10 = arg1;
+    arg0->w10 = arg1;
     return -1;
 }
 
@@ -1177,7 +1178,7 @@ s32 func_000CCBC0(s32 arg0, s32 arg1, u16 arg2) {
 
 s32 func_000CCC60(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     s32 r = 0;
-    r = func_000CCADC(arg0, arg2);
+    r = func_000CCADC((struct S_CCADC *)arg0, arg2);
     if (r != 0) {
         if (((struct SW2 *)arg0)->w4 != -2) {
             func_000CCBC0(arg0, arg1, arg3);

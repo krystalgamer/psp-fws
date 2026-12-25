@@ -46,8 +46,8 @@ u8 func_0010F1A0(struct PafPsmf *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00121A40_v100(s32 *arg0) {
-    return ((struct PafPsmf *) arg0)->stream[5];
+s32 func_00121A40_v100(struct PafPsmf *arg0) {
+    return arg0->stream[5];
 }
 #endif
 

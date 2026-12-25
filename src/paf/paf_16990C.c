@@ -41,15 +41,15 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00169950);
 #endif
 
 #if FW_VERSION < 200
-s32 func_00121AD8(s32 *arg0, s32 arg1) {
+s32 func_00121AD8(struct PafPsmf *arg0, struct PafPairS32 *arg1) {
     s32 var_s1;
-    void *temp_s0;
+    u8 *temp_s0;
 
     var_s1 = 0;
-    temp_s0 = ((struct PafPsmf *) arg0)->avc;
-    if (func_0012172C((s32) ((u8 *) temp_s0)[0], (s32) ((u8 *) temp_s0)[1]) == 0) {
-        ((struct PafPairS32 *) arg1)->x = (s32) (((u8 *) temp_s0)[0xC] * 0x10);
-        ((struct PafPairS32 *) arg1)->y = (s32) (((u8 *) temp_s0)[0xD] * 0x10);
+    temp_s0 = arg0->avc;
+    if (func_0012172C((s32) temp_s0[0], (s32) temp_s0[1]) == 0) {
+        arg1->x = (s32) (temp_s0[0xC] * 0x10);
+        arg1->y = (s32) (temp_s0[0xD] * 0x10);
     } else {
         var_s1 = 0x80615100;
     }

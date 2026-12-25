@@ -4126,8 +4126,13 @@ struct Unk_func_000DBB08_0 {
 };
 
 struct Unk_func_000DD9C8_0 {
-    u8 pad0[0x3CC];
-    void ** unk3CC;
+    u8 pad0[0x3C8];
+    struct PafClockVtB8 **unk3C8;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000DD9C8_temp_v0 **unk3CC;
+#else
+    struct PafClockVtB8_200 **unk3CC;
+#endif
 };
 
 struct Unk_func_000E1510_0 {
@@ -9408,7 +9413,7 @@ void func_0003C504(s32 **arg0);
 void func_0003C52C(s32 **arg0);
 void func_0003C554(s32 **arg0);
 void func_0003D040(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0003D0AC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0003D0AC(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0003D24C(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0003D8D4(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0003DB04(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -12163,8 +12168,8 @@ s32 func_001217FC(void);
 u8 func_0012190C(struct PafPsmf *arg0);
 u8 func_00121918(struct PafPsmf *arg0);
 u8 func_00121A34(struct PafPsmf *arg0);
-s32 func_00121A40_v100(s32 *arg0);
-s32 func_00121AD8(s32 *arg0, s32 arg1);
+s32 func_00121A40_v100(struct PafPsmf *arg0);
+s32 func_00121AD8(struct PafPsmf *arg0, struct PafPairS32 *arg1);
 s32 func_00121C68(struct Unk_func_00121C68_0 *arg0);
 s32 func_00121CB0(void);
 s32 func_00121CB8(void);
