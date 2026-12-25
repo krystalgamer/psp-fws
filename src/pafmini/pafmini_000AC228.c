@@ -418,14 +418,13 @@ extern "C" u32 func_000ACA9C(u32 ucs, u16 errChar) {
         res = ret = func_00092C4C(D_000E2144, D_000E213C, D_000E2140, ucs);
         goto check;
     } else {
-        const u16 *table = (const u16 *) D_000E2120;
-        if (table == 0) {
+        if (D_000E2120 == 0) {
             return 0;
         }
         if (ucs > 0xFFFF) {
             goto err;
         }
-        ret = ccc_table_code(table, ucs, &res);
+        ret = ccc_table_code((const u16 *) D_000E2120, ucs, &res);
         goto check;
     }
 check:
