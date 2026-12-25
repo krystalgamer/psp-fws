@@ -51,8 +51,8 @@ s32 func_0002D9BC(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002D9C4(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk04 > 0;
+s32 func_0002D9C4(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
 }
 
 #if FW_VERSION == 100
@@ -73,12 +73,12 @@ s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002D9D0);
 #endif
 
-s32 func_0002DA7C(void *arg0, u32 arg1) {
+s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((MusicMainObj *)arg0)->unk04;
+    temp_v0 = arg0->unk04;
     if (temp_v0 > 0) {
         var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
     }
@@ -114,8 +114,8 @@ s32 func_0002DC48(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002DC50(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk04 > 0;
+s32 func_0002DC50(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
 }
 
 s32 func_0002DC5C(volatile s32 *arg0) {

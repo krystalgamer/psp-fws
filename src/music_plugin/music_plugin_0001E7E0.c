@@ -911,7 +911,7 @@ void func_0001E368(MusicMainObj *arg0) {
     temp_s1 = (s32) &arg0->unk14;
     func_0002DC5C(temp_s1);
     ((MusicThreadCtrl *)arg0)->unk05 = 1;
-    func_0002DA7C(&arg0->unk0C, -1U);
+    func_0002DA7C((MusicMainObj *)(&arg0->unk0C), -1U);
     func_0002DC98(temp_s1);
     func_0002DDA8(arg0->unk08, (s32) &arg0->unk1C, (s32) &arg0->unk24, (s32) &arg0->unk2C);
 }
@@ -944,7 +944,7 @@ void func_0001E42C(MusicThreadCtrl *arg0) {
     temp_s1 = (s32)((u8 *)arg0 + 0x14);
     func_0002DC5C((volatile s32 *)temp_s1);
     arg0->unk04 = 0;
-    func_0002DA7C((u8 *)arg0 + 0xC, 1U);
+    func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 0xC), 1U);
     func_0002DC98(temp_s1);
 }
 

@@ -673,7 +673,7 @@ s32 Obj3E628::Method_3E628(Item3E628 *target, u8 flag) {
             }
         }
         s32 id = func_0003B014(found);
-        err = func_0003E844(this, (s32)&id, 1);
+        err = func_0003E844((MusicMainObj *)this, (s32)&id, 1);
         if (__builtin_expect(err < 0, 0)) {
             return err;
         }
@@ -704,12 +704,12 @@ s32 Obj3E628::Method_3E628(Item3E628 *target, u8 flag) {
     return (s32)0x8000FFFF;
 }
 
-s32 func_0003E844(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
-    var_a0 = (void *)((MusicMainObj *)arg0)->unk10;
+    var_a0 = (void *)arg0->unk10;
     if (var_a0 == NULL) {
-        var_a0 = arg0 + 0x14;
+        var_a0 = (u8 *)arg0 + 0x14;
     }
     return func_00033DB0((s32) var_a0, arg1, arg2);
 }

@@ -63,7 +63,7 @@ void func_000450C8(s32 arg0, s32 arg1, s32 arg2) {
     D_00063124 = D_00061C84;
     D_00061C88 = arg1;
     D_00061C8C = arg2;
-    func_0002DA7C(&D_0006311C, D_00061CA4);
+    func_0002DA7C((MusicMainObj *)(&D_0006311C), D_00061CA4);
     func_0002DC98((s32) &D_00063114);
 }
 
@@ -280,7 +280,7 @@ s32 func_000472B4(MusicMainObj *arg0, s32 arg1) {
 Class_0005FC48::~Class_0005FC48() {
     func_0002DC5C((volatile s32 *) &sema);
     m18 = 1;
-    func_0002DA7C(&evf, -1);
+    func_0002DA7C((MusicMainObj *)(&evf), -1);
     func_0002DC98((s32) &sema);
     func_0002DDA8(thid, &evf2, &sema2, (void *) &m34);
 }

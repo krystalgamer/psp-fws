@@ -13,9 +13,9 @@ void func_00052EF0(MusicMainObj *arg0, s32 arg1) {
 #if FW_VERSION == 100
 extern "C" s32 func_00052EF8(char *arg0) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x24) >= 0 && func_0002DC50(arg0 + 0x28) != 0) {
-        if (func_0002D9C4(arg0 + 0x30) != 0 && func_0002DC50(arg0 + 0x148) != 0) {
-            if (func_0002D9C4(arg0 + 0x140) != 0) {
+    if (*(s32 *)(arg0 + 0x24) >= 0 && func_0002DC50((MusicMainObj *)(arg0 + 0x28)) != 0) {
+        if (func_0002D9C4((MusicMainObj *)(arg0 + 0x30)) != 0 && func_0002DC50((MusicMainObj *)(arg0 + 0x148)) != 0) {
+            if (func_0002D9C4((MusicMainObj *)(arg0 + 0x140)) != 0) {
                 r = 1;
             }
         }
@@ -91,7 +91,7 @@ extern "C" s32 func_000532B4(Obj532B4 *a, void *a1, s32 a2, s32 a3, s32 a4) {
     a->w4C = a2;
     a->w50 = a3;
     a->w54 = a4;
-    func_0002DA7C(&a->m30, 1);
+    func_0002DA7C((MusicMainObj *)(&a->m30), 1);
     func_0002DC98((s32)&a->m28);
     return 0;
 }
@@ -106,7 +106,7 @@ extern "C" s32 func_00053380(MusicMainObj *arg0) {
     void *t = (u8 *)arg0 + 0x28;
     func_0002DC5C(t);
     arg0->unk3C = 0x10002;
-    func_0002DA7C((u8 *)arg0 + 0x30, 1);
+    func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 0x30), 1);
     func_0002DC98(t);
     return 0;
 }
@@ -119,7 +119,7 @@ extern "C" s32 func_0005340C(MusicMainObj *arg0, s32 arg1) {
     func_0002DC5C(t);
     arg0->unk3C = 0x10004;
     arg0->unk58 = arg1;
-    func_0002DA7C((u8 *)arg0 + 0x30, 1);
+    func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 0x30), 1);
     func_0002DC98(t);
     return 0;
 }
@@ -141,7 +141,7 @@ extern "C" s32 func_000534E0(s32 *arg0) {
     if (arg0[9] >= 0) {
         func_0002DC5C(arg0 + 10);
         arg0[0xF] = 0x10005;
-        func_0002DA7C(arg0 + 0xC, 1);
+        func_0002DA7C((MusicMainObj *)(arg0 + 0xC), 1);
         func_0002DC98((s32)(arg0 + 10));
         r = 0;
     }
@@ -789,7 +789,7 @@ void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
         break;
     }
     if (needNotify) {
-        func_0002DA7C(&this->ev30, 2);
+        func_0002DA7C((MusicMainObj *)(&this->ev30), 2);
     }
     func_0002DC98((s32)&this->lock28);
 }

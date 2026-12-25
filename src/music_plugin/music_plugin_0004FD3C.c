@@ -111,7 +111,7 @@ s32 func_000501DC(s32 arg0) {
 
     temp_s1 = arg0 + 0x18;
     func_0002DC5C(temp_s1);
-    func_0002DA7C(arg0 + 0x10, 4U);
+    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 4U);
     func_0002DC98(temp_s1);
     return 0;
 }
@@ -121,7 +121,7 @@ s32 func_0005022C(s32 arg0) {
 
     temp_s1 = arg0 + 0x18;
     func_0002DC5C(temp_s1);
-    func_0002DA7C(arg0 + 0x10, 4U);
+    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 4U);
     func_0002DC98(temp_s1);
     return 0;
 }
@@ -131,7 +131,7 @@ s32 func_0005027C(s32 arg0) {
 
     temp_s1 = arg0 + 0x18;
     func_0002DC5C(temp_s1);
-    func_0002DA7C(arg0 + 0x10, 2U);
+    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 2U);
     func_0002DC98(temp_s1);
     return 0;
 }
@@ -141,7 +141,7 @@ s32 func_000502CC(s32 arg0) {
 
     temp_s1 = arg0 + 0x18;
     func_0002DC5C(temp_s1);
-    func_0002DA7C(arg0 + 0x10, 2U);
+    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 2U);
     func_0002DC98(temp_s1);
     return 0;
 }
