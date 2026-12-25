@@ -1088,9 +1088,9 @@ s32 func_00043BF8(struct Unk_func_00043BF8_0 *arg0, s32 arg1, s32 arg2, s32 arg3
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", sceHVNetfront_Module_794DB63E);
 
-s32 **sceHVNetfront_Module_FA39DAA2(void) {
-    s32 **temp_v0;
-    s32 **var_v0;
+NfViewObj **sceHVNetfront_Module_FA39DAA2(void) {
+    NfViewObj **temp_v0;
+    NfViewObj **var_v0;
     s32 temp_v0_2;
 
     temp_v0 = sceHVNetfront_Module_794DB63E();
@@ -1104,11 +1104,11 @@ s32 **sceHVNetfront_Module_FA39DAA2(void) {
         sceHVNetfront_Module_74A30655(temp_v0, 3, 1);
         func_00042E58((s32) temp_v0, -1);
         sceHVNetfront_Module_86F90291((s32) temp_v0, 7);
-        sceHVNetfront_Module_AA3634F4((void **)((NfViewObj *)*temp_v0)->inner, 0);
-        sceHVNetfront_Module_125D89FA((void **)((NfViewObj *)*temp_v0)->inner, -1);
-        sceHVNetfront_Module_2CCCD8B0((void **)((NfViewObj *)*temp_v0)->inner, -1);
-        func_00042568((void **)((NfViewObj *)*temp_v0)->inner, -1);
-        sceHVNetfront_Module_45AC12ED((void **)((NfViewObj *)*temp_v0)->inner, temp_v0_2);
+        sceHVNetfront_Module_AA3634F4((void **)(*temp_v0)->inner, 0);
+        sceHVNetfront_Module_125D89FA((void **)(*temp_v0)->inner, -1);
+        sceHVNetfront_Module_2CCCD8B0((void **)(*temp_v0)->inner, -1);
+        func_00042568((void **)(*temp_v0)->inner, -1);
+        sceHVNetfront_Module_45AC12ED((void **)(*temp_v0)->inner, temp_v0_2);
         var_v0 = temp_v0;
         /* Duplicate return node #4. Try simplifying control flow for better match */
         return var_v0;
@@ -1240,9 +1240,9 @@ INCLUDE_ASM("nonmatchings/netfront_03F870", sceHVNetfront_Module_A4E019F5);
 
 s32 sceHVNetfront_Module_2A065450(s32 **arg0, s32 arg1, s32 arg2) {
     void *sp0;
-    s32 ***temp_v0;
-    s32 **temp_s0;
-    s32 *temp_v1;
+    NfViewObj ***temp_v0;
+    NfViewObj **temp_s0;
+    NfViewObj *temp_v1;
     s32 temp_v0_2;
     s32 var_s5;
 
@@ -1250,10 +1250,10 @@ s32 sceHVNetfront_Module_2A065450(s32 **arg0, s32 arg1, s32 arg2) {
     temp_v0 = sceHVNetfront_Module_896E55F6(arg0);
     temp_s0 = *temp_v0;
     temp_v1 = *temp_s0;
-    if (!(((NfViewObj *)temp_v1)->flags & 0x10) && ((*((NfViewObj *)temp_v1)->inner)->unk24 >= 0)) {
+    if (!(temp_v1->flags & 0x10) && ((*temp_v1->inner)->unk24 >= 0)) {
         sceHVNetfront_Module_74A30655(temp_s0, 0x10, 1);
     }
-    if (!(((NfViewObj *)*temp_s0)->flags & 0x80)) {
+    if (!((*temp_s0)->flags & 0x80)) {
         func_00043A68((s32) temp_s0, -1);
     }
     temp_v0_2 = func_00043B00((s32) temp_s0, arg2, &sp0);
@@ -1333,68 +1333,68 @@ s32 func_0004584C(void *****arg0) {
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_000458B0);
 
-s32 func_00045904(void ****arg0) {
-    return ((NfViewObj *)***arg0)->flags & 0x3FE000;
+s32 func_00045904(NfViewObj ****arg0) {
+    return (***arg0)->flags & 0x3FE000;
 }
 
 void func_00045924(s32 ****arg0) {
     func_00042F2C(**arg0);
 }
 
-s32 func_00045944(void ****arg0) {
-    return ((NfViewObj *)***arg0)->unk54;
+s32 func_00045944(NfViewObj ****arg0) {
+    return (***arg0)->unk54;
 }
 
 void func_00045958(s32 ***arg0) {
     sceHVNetfront_Module_C3B0CA67(**arg0);
 }
 
-s32 func_00045978(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk14;
+s32 func_00045978(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk14;
 }
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_00045994);
 #else
-s32 func_00045994(void ****arg0) {
-    return __builtin_allegrex_ext(((NfViewObj *)***arg0)->flags, 2, 1);
+s32 func_00045994(NfViewObj ****arg0) {
+    return __builtin_allegrex_ext((***arg0)->flags, 2, 1);
 }
 #endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_000459AC);
 #else
-s32 func_000459AC(void ****arg0) {
-    return __builtin_allegrex_ext(((NfViewObj *)***arg0)->flags, 1, 1);
+s32 func_000459AC(NfViewObj ****arg0) {
+    return __builtin_allegrex_ext((***arg0)->flags, 1, 1);
 }
 #endif
 
-s32 func_000459C4(void ****arg0) {
-    return (((NfViewObj *)***arg0)->flags & 7) == 1;
+s32 func_000459C4(NfViewObj ****arg0) {
+    return ((***arg0)->flags & 7) == 1;
 }
 
-void func_000459E4(void ****arg0) {
-    sceHVNetfront_Module_A08F42C0(((NfViewObj *)***arg0)->unk1C);
+void func_000459E4(NfViewObj ****arg0) {
+    sceHVNetfront_Module_A08F42C0((***arg0)->unk1C);
 }
 
-s32 func_00045A0C(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk3C != 0;
+s32 func_00045A0C(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk3C != 0;
 }
 
 void func_00045A2C(s32 **arg0, s32 arg1) {
     func_000438B4(**arg0, arg1, 5);
 }
 
-s32 func_00045A50(void ****arg0) {
-    return ((NfViewObj *)***arg0)->unk50;
+s32 func_00045A50(NfViewObj ****arg0) {
+    return (***arg0)->unk50;
 }
 
-void func_00045A64(void ****arg0, struct Unk_func_00045A64_1 *arg1) {
-    sceHVNetfront_Module_E31B0CF8((void **)((NfViewObj *)***arg0)->inner, arg1);
+void func_00045A64(NfViewObj ****arg0, struct Unk_func_00045A64_1 *arg1) {
+    sceHVNetfront_Module_E31B0CF8((void **)(***arg0)->inner, arg1);
 }
 
-s32 func_00045A8C(void ****arg0) {
-    return ((NfViewObj *)***arg0)->unk1C;
+s32 func_00045A8C(NfViewObj ****arg0) {
+    return (***arg0)->unk1C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", sceHVNetfront_Module_1672EC47);
@@ -1425,32 +1425,32 @@ INCLUDE_ASM("nonmatchings/netfront_03F870", sceHVNetfront_Module_20F2DAA4);
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", sceHVNetfront_Module_3897ADE7);
 
-s32 func_00045D7C(void ****arg0) {
-    return ((NfViewObj *)***arg0)->flags & 1;
+s32 func_00045D7C(NfViewObj ****arg0) {
+    return (***arg0)->flags & 1;
 }
 
-s32 func_00045D94(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk10;
+s32 func_00045D94(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk10;
 }
 
-s32 func_00045DB0(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk1C;
+s32 func_00045DB0(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk1C;
 }
 
-s32 func_00045DCC(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk18;
+s32 func_00045DCC(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk18;
 }
 
 void func_00045DE8(s32 ****arg0) {
     func_00042F2C(**arg0);
 }
 
-s32 func_00045E08(void ****arg0) {
-    return ((NfViewObj *)***arg0)->unk54;
+s32 func_00045E08(NfViewObj ****arg0) {
+    return (***arg0)->unk54;
 }
 
-s32 func_00045E1C(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk14;
+s32 func_00045E1C(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk14;
 }
 
 void func_00045E38(s32 ***arg0) {
@@ -1460,45 +1460,45 @@ void func_00045E38(s32 ***arg0) {
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_00045E58);
 #else
-s32 func_00045E58(void ****arg0) {
-    return __builtin_allegrex_ext(((NfViewObj *)***arg0)->flags, 2, 1);
+s32 func_00045E58(NfViewObj ****arg0) {
+    return __builtin_allegrex_ext((***arg0)->flags, 2, 1);
 }
 #endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_00045E70);
 #else
-s32 func_00045E70(void ****arg0) {
-    return __builtin_allegrex_ext(((NfViewObj *)***arg0)->flags, 1, 1);
+s32 func_00045E70(NfViewObj ****arg0) {
+    return __builtin_allegrex_ext((***arg0)->flags, 1, 1);
 }
 #endif
 
-s32 func_00045E88(void ****arg0) {
-    return (((NfViewObj *)***arg0)->flags & 7) == 1;
+s32 func_00045E88(NfViewObj ****arg0) {
+    return ((***arg0)->flags & 7) == 1;
 }
 
-void func_00045EA8(void ****arg0) {
-    sceHVNetfront_Module_A08F42C0(((NfViewObj *)***arg0)->unk1C);
+void func_00045EA8(NfViewObj ****arg0) {
+    sceHVNetfront_Module_A08F42C0((***arg0)->unk1C);
 }
 
-s32 func_00045ED0(void ****arg0) {
-    return (*((NfViewObj *)***arg0)->inner)->unk3C != 0;
+s32 func_00045ED0(NfViewObj ****arg0) {
+    return (*(***arg0)->inner)->unk3C != 0;
 }
 
 void func_00045EF0(s32 **arg0, s32 arg1) {
     func_000438B4(**arg0, arg1, 5);
 }
 
-s32 func_00045F14(void ****arg0) {
-    return ((NfViewObj *)***arg0)->unk50;
+s32 func_00045F14(NfViewObj ****arg0) {
+    return (***arg0)->unk50;
 }
 
-void func_00045F28(void ****arg0, struct Unk_func_00045A64_1 *arg1) {
-    sceHVNetfront_Module_E31B0CF8((void **)((NfViewObj *)***arg0)->inner, arg1);
+void func_00045F28(NfViewObj ****arg0, struct Unk_func_00045A64_1 *arg1) {
+    sceHVNetfront_Module_E31B0CF8((void **)(***arg0)->inner, arg1);
 }
 
-s32 func_00045F50(void ****arg0) {
-    return ((NfViewObj *)***arg0)->unk1C;
+s32 func_00045F50(NfViewObj ****arg0) {
+    return (***arg0)->unk1C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", sceHVNetfront_Module_40368F55);
@@ -1513,12 +1513,12 @@ void func_00046044(s32 ****arg0, s32 arg1) {
     func_00042FBC((void **) temp_s0, arg1);
 }
 
-void sceHVNetfront_Module_D392E84A(void ****arg0) {
-    sceHVNetfront_Module_E459881C((*((NfViewObj *)***arg0)->inner)->unk10);
+void sceHVNetfront_Module_D392E84A(NfViewObj ****arg0) {
+    sceHVNetfront_Module_E459881C((*(***arg0)->inner)->unk10);
 }
 
-void sceHVNetfront_Module_2281D96A(void ****arg0) {
-    sceHVNetfront_Module_08549708((*((NfViewObj *)***arg0)->inner)->unk10);
+void sceHVNetfront_Module_2281D96A(NfViewObj ****arg0) {
+    sceHVNetfront_Module_08549708((*(***arg0)->inner)->unk10);
 }
 
 void sceHVNetfront_Module_9E409DB4(s32 ****arg0) {
@@ -3445,18 +3445,18 @@ void func_000580B4(s32 **arg0) {
     sceHVNetfront_Module_880239D0(arg0);
 }
 
-s32 *sceHVNetfront_Module_08AC1E83(s32 arg0, s32 arg1) {
-    s32 *temp_v0;
-    s32 *var_v0;
-    s32 temp_v0_2;
+NfNetObj **sceHVNetfront_Module_08AC1E83(s32 arg0, s32 arg1) {
+    NfNetObj **temp_v0;
+    NfNetObj **var_v0;
+    NfNetObj *temp_v0_2;
 
     temp_v0 = sceHVNetfront_Module_6D4EE418(0xC);
     var_v0 = NULL;
     if (temp_v0 != NULL) {
         temp_v0_2 = *temp_v0;
-        ((NfNetObj *)temp_v0_2)->unk08 = 1;
-        ((NfNetObj *)temp_v0_2)->unk00 = arg0;
-        ((NfNetObj *)temp_v0_2)->unk04 = arg1;
+        temp_v0_2->unk08 = 1;
+        temp_v0_2->unk00 = arg0;
+        temp_v0_2->unk04 = arg1;
         sceHVNetfront_Module_46EF316E(arg1, 1);
         var_v0 = temp_v0;
     }

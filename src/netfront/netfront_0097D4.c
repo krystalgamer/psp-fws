@@ -2693,8 +2693,8 @@ s32 func_000282D8(struct Unk_func_000282D8_0 *arg0) {
     return arg0->unk4D0->unk38->unk18;
 }
 
-s32 func_000282E8(NfWwwObj *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((((NfWwwObj *)((void *)((NfWwwObj *)(arg0->unk4D0))->unk38))->unk18 * 0xC) + ((u8 *)arg0))))->unkA8))->unk08;
+s32 func_000282E8(NfViewObj *arg0) {
+    return arg0->slots[arg0->unk4D0->unk38->unk18].data->unk08;
 }
 
 s32 func_00028310(struct Unk_func_00028310_0 *arg0) {
@@ -2705,8 +2705,8 @@ void func_00028320(struct Unk_func_00028320_0 *arg0, s32 arg1) {
     arg0->unk4D0->unk38->unk8 = arg1;
 }
 
-s32 func_00028330(NfWwwObj *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((((NfWwwObj *)((void *)((NfWwwObj *)(arg0->unk4D0))->unk38))->unk18 * 0xC) + ((u8 *)arg0))))->unkA8))->unk0C;
+s32 func_00028330(NfViewObj *arg0) {
+    return arg0->slots[arg0->unk4D0->unk38->unk18].data->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_00028358);
@@ -2921,12 +2921,12 @@ void func_0002A7B0(struct Unk_func_0002A7B0_0 *arg0, s32 arg1) {
     arg0->unk4D0->unk50->unk34 = arg1;
 }
 
-s32 func_0002A7C0(NfWwwObj *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((((NfWwwObj *)((void *)((NfWwwObj *)(arg0->unk4D0))->unk50))->unk44 * 0xC) + ((u8 *)arg0))))->unkA8))->unk0C;
+s32 func_0002A7C0(NfViewObj *arg0) {
+    return arg0->slots[arg0->unk4D0->unk50->unk44].data->unk0C;
 }
 
-s32 func_0002A7E8(NfWwwObj *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((((NfWwwObj *)((void *)((NfWwwObj *)(arg0->unk4D0))->unk50))->unk44 * 0xC) + ((u8 *)arg0))))->unkA8))->unk08;
+s32 func_0002A7E8(NfViewObj *arg0) {
+    return arg0->slots[arg0->unk4D0->unk50->unk44].data->unk08;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0002A810);
@@ -3281,7 +3281,7 @@ s32 func_000304E0(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (func_000C9E40(arg0) == 0) {
         temp_v0 = *arg0;
         temp_a2 = temp_v0->unk54;
-        var_v1 = ((NfFrameSlotData *)((NfViewObj *)((temp_a2 * 0xC) + *temp_v0->unk0))->unkA8)->fn14(arg0, arg4, temp_a2);
+        var_v1 = (*temp_v0->unk0)->slots[temp_a2].data->fn14(arg0, arg4, temp_a2);
     } else {
         var_v1 = 0;
         if (func_000B2858((s32) arg0) & 4) {
@@ -3305,7 +3305,7 @@ s32 func_000305E8(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (func_000C9E40(arg0) == 0) {
         temp_v0 = *arg0;
         temp_a2 = temp_v0->unk54;
-        var_v1 = ((NfFrameSlotData *)((NfViewObj *)((temp_a2 * 0xC) + *temp_v0->unk0))->unkA8)->fn14(arg0, arg4, temp_a2);
+        var_v1 = (*temp_v0->unk0)->slots[temp_a2].data->fn14(arg0, arg4, temp_a2);
     } else {
         var_v1 = 0;
         if (func_000B2858((s32) arg0) & 4) {
