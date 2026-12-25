@@ -635,7 +635,7 @@ void sceVshCommonGui_6F4C9FDB(void);
 void sceVshCommonGui_77812115(s32 *arg0);
 void sceVshCommonGui_82535BC4(s32 *arg0);
 void sceVshCommonGui_87B1CFE5(s32 *arg0);
-void sceVshCommonGui_8F414E35(s32 *arg0);
+void sceVshCommonGui_8F414E35(paf::MessageBox **arg0);
 void sceVshCommonGui_9F196654(s32 *arg0);
 void sceVshCommonGui_9F41313E(CgObj *arg0, s32 arg1, s32 arg2);
 s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f);

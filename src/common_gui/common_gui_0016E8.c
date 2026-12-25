@@ -48,7 +48,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_614630E6);
 
 #if FW_VERSION == 100
 /* checked downcast; the widget expression is evaluated three times */
-#define WIDGET_CAST(T, w) ((w) != 0 && ((paf::PhWidget *) (w))->vIsInherit(T::WidgetType()) ? (T *) (w) : 0)
+#define WIDGET_CAST(T, w) ((w) != 0 && (w)->vIsInherit(T::WidgetType()) ? (T *) (w) : 0)
 
 static inline paf::PhMenuList *FindMenuList(const char *name) {
     return WIDGET_CAST(paf::PhMenuList, D_000064F4->FindChild(name, 2));

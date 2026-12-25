@@ -7,8 +7,8 @@
 int vsh::Infobar_IsOpened() {
     paf::View *v = paf::View::Find((const char *) &D_00003314);
     if (__builtin_expect(v != 0, 1)) {
-        void *iface = v->GetInterface(1);
-        if (iface != NULL) return ((CgIfaceOps *)iface)->op40();
+        CgIfaceOps *iface = (CgIfaceOps *) v->GetInterface(1);
+        if (iface != NULL) return iface->op40();
     }
     return 0;
 }

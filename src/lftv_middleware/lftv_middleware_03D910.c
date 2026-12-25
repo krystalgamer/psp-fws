@@ -903,8 +903,8 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000440F4);
 Class_00056BA8::~Class_00056BA8() {
 }
 
-s32 func_000441AC(s32 arg0) {
-    ((LftvMwBuf *)arg0)->unk04 = 0;
+s32 func_000441AC(LftvMwBuf *arg0) {
+    arg0->unk04 = 0;
     return func_00041CEC((Unk_func_00041CEC_0 *) arg0);
 }
 
