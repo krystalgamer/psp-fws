@@ -192,8 +192,8 @@ void func_0001E714(void) {
 
 }
 
-void func_0001E71C(void **arg0) {
-    ((M2C_UNK (*)())((PhotoVtVer150M4 *)(*arg0))->fn18)();
+void func_0001E71C(PhotoVtVer150M4 **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn18)();
 }
 
 void func_0001E740(void) {

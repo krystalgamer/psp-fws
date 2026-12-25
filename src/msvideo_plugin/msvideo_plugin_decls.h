@@ -2638,7 +2638,7 @@ typedef struct MsvDimPair {
 typedef struct MsvAvFilter {
     u8 base[PAF_BASE_SIZE];
     u8 pad00[0x10];
-    void **sink;
+    VideoPluginVt **sink;
 #ifdef __cplusplus
     MsvDemuxDev *f4C;
     MsvEventSink *f50;

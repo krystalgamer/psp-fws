@@ -3736,8 +3736,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009C28);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-void func_00009C28(PhotoVer150M4 *arg0, void ** arg1) {
-    if (((s32 (*)(void **))((PhotoVtVer150M4 *)(*arg1))->fn10)(arg1) != 0) {
+void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1) {
+    if (((s32 (*)(PhotoVtVer150M4 **))(*arg1)->fn10)(arg1) != 0) {
 
     } else {
         arg0->unk0C = arg1;
@@ -4139,10 +4139,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C84);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B154);
 #endif
 
-void func_0000B664(PhotoObj *arg0, void ** arg1) {
+void func_0000B664(PhotoObj *arg0, PhotoVtVer150M4 **arg1) {
     s32 temp_v0;
 
-    if (((s32 (*)(void **))((PhotoVtVer150M4 *)(*arg1))->fn10)(arg1) == 1) {
+    if (((s32 (*)(PhotoVtVer150M4 **))(*arg1)->fn10)(arg1) == 1) {
         temp_v0 = arg0->unk10;
         arg0->unk04 = (s32)(arg1);
         if (temp_v0 != 0) {
@@ -6945,10 +6945,10 @@ void func_00024C30(void) {
 #endif
 
 #if FW_VERSION == 103
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1) {
+void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10((void **) arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
         temp_v0 = arg0->unk10;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -6961,10 +6961,10 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1) {
+void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if (((s32 (*)(struct Unk_vt_func_00024C4C_arg1 **))((PhotoVt *)(*arg1))->fn0C)(arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn0C)(arg1) == 0) {
         temp_v0 = arg0->unk10;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -6977,10 +6977,10 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1) {
+void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10(arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
         temp_v0 = arg0->unk10;
         arg0->unk4 = arg1;
         if (temp_v0 != 0) {
@@ -7038,10 +7038,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00025028);
 #endif
 
 #if FW_VERSION == 103
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1) {
+void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10((void **) arg1) == 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 1) {
         temp_v0 = arg0->unk14;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -7054,10 +7054,10 @@ void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1) {
+void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if (((s32 (*)(struct Unk_vt_func_0002550C_arg1 **))((PhotoVt *)(*arg1))->fn0C)(arg1) == 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn0C)(arg1) == 1) {
         temp_v0 = arg0->unk14;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -7070,10 +7070,10 @@ void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1) {
+void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10(arg1) == 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 1) {
         temp_v0 = arg0->unk14;
         arg0->unk4 = arg1;
         if (temp_v0 != 0) {

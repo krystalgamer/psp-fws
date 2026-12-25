@@ -1542,10 +1542,10 @@ void func_00024C30(void) {
     sceKernelPowerTick(0);
 }
 
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1) {
+void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10((void **) arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
         temp_v0 = arg0->unk10;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {
@@ -1720,10 +1720,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312DC);
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025028);
 #endif
 
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1) {
+void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10((void **) arg1) == 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 1) {
         temp_v0 = arg0->unk14;
         arg0->unk4 = (void **) arg1;
         if (temp_v0 != 0) {

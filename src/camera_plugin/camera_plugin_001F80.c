@@ -42,8 +42,8 @@ void func_00001F9C(struct Unk_func_00001F9C_0 *arg0) {
 }
 
 #if FW_VERSION < 310
-s32 func_00001FB8(s32 arg0, s32 arg1) {
-    func_00001FE8((void **) arg0, ((CamWidget *)arg1)->unk330 + 0x98);
+s32 func_00001FB8(s32 arg0, CamWidget *arg1) {
+    func_00001FE8((void **) arg0, arg1->unk330 + 0x98);
     return arg0;
 }
 #else

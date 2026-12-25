@@ -143,8 +143,8 @@ s32 func_0006ED10(struct Unk_func_0006ED10_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006ED10(struct Unk_func_0006ED10_0 *arg0) {
-    ((MsVideoMainObj *)arg0)->unk2D9 = 0;
+s32 func_0006ED10(MsVideoMainObj *arg0) {
+    arg0->unk2D9 = 0;
     return 0;
 }
 #endif

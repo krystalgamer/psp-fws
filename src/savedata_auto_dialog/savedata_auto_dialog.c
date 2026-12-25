@@ -2021,7 +2021,7 @@ extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
                 }
                 case 7: {
                     func_0000CC04((SuStateObj *)(obj->m2C));
-                    ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
+                    obj->list38->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot("page_listdata");
                     if (root != 0) {
                         func_0000335C((paf::PhHandler *)((s32)root));
@@ -2295,7 +2295,7 @@ s32 func_000024F4(void) {
     if (D_00020A20 == 0) {
 
     } else {
-        ((M2C_UNK (*)(void *))((SuVt *)(D_00020A20->vptr))->fn0C)(D_00020A20);
+        ((M2C_UNK (*)(void *))D_00020A20->vptr->fn0C)(D_00020A20);
         func_000026EC((s32) D_00020A1C);
     }
     return 0;

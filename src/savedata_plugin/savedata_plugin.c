@@ -353,13 +353,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
 
 void func_000002A0(void) {
-    s32 g = (s32) D_00022EE0;
+    SuPageCtx *g = D_00022EE0;
 
-    if (g != 0) {
-        void *v = ((SuListItem *)(g))->entry;
+    if (__builtin_expect(g != 0, 0)) {
+        SuHost *v = g->host;
 
         D_00021CA4 = 0;
-        ((void (*)(void *, const char *, s32))((SuVt *)(*(void ***) v))->fn54)(v, D_00020738, 0);
+        v->vslot54(D_00020738, 0);
     }
 }
 #endif
@@ -839,8 +839,8 @@ void func_00000DBC(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         if (((SpPageFlags *)arg0)->unk61 == 0) {
             func_00006DCC(arg0->unk10, ((SpXmList *)arg0->unk24)->unk334);
-            func_0000D214(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0));
-            func_0000D1FC(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0));
+            func_0000D214(((s32 (*)(void *))arg0->vptr->fn10)(arg0));
+            func_0000D1FC(((s32 (*)(void *))arg0->vptr->fn10)(arg0));
         }
         func_00001964((s32) arg0, 0x80101001);
     }
@@ -1140,7 +1140,7 @@ s32 func_00001340(SuPageCtx *arg0, s32 arg1) {
         if (((SpPage5C_271 *)arg0)->unk5C == 0) {
             var_v1 = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
+                var_v1 = func_0000B5E4(((s32 (*)(void *))arg0->vptr->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
             }
         }
     }
@@ -1458,7 +1458,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
         temp_s0 = D_00022EE0;
         if (sce_paf_private_strcmp((const char *) func_0001351C((s32)temp_s0->host), (const char *) &D_0002197C) == 0) {
             if (((SuEntryTable *)temp_s0->table)->ready == 1) {
-                func_000040D0((SuStateObj *)((SuPageCtx *)(temp_s0->pageMgr))->unk58);
+                func_000040D0(temp_s0->pageMgr->unk58);
                 func_0000FD8C((ObjFD8C *)temp_s0->unk2C, arg0, arg1->unk0C);
                 temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(temp_a0))->vptr))->fn0C)(temp_a0, arg0);
@@ -1659,12 +1659,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
 
 #if FW_VERSION == 100
 void func_00001ED0(SuStateObj *arg0, s32 arg1) {
-    void **temp_a0;
-
     func_00005EF8((Class_00020CB8 *)(arg0->unk20));
     func_0000D214(arg0->unk28);
-    temp_a0 = (void **)((SuPageCtx *)arg0)->host;
-    ((M2C_UNK (*)(void **, M2C_UNK))((SuVt *)(*temp_a0))->fn14)(temp_a0, 2);
+    ((SuPageCtx *)arg0)->host->vslot14(2);
     func_000007B4(arg0);
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 9);
 }
@@ -1875,7 +1872,7 @@ extern "C" void func_000026A0(void) {
     D_00022EE0->list->BlinkEnd(10.0f);
     D_00022EE0->list->ShowItems(200.0f, 0.0f);
     D_00022EE0->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    void *g = ((SuListItem *)D_00022EE0->pageMgr->unk58)->entry;
+    void *g = (void *)D_00022EE0->pageMgr->unk58->unk1C;
     if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
 }
 #else

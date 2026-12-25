@@ -288,6 +288,13 @@ typedef struct VideoPluginVt {
     void *fnA8;
     u8 padAC[0x8];
     void *fnB4;
+    u8 padB8[0x44];
+#if FW_VERSION >= 150
+    u8 pad_150[4];
+#endif
+    void *fnFC;
+    u8 pad100[0x18];
+    void *fn118;
 } VideoPluginVt;
 
 typedef struct VideoPluginVt150P4 {

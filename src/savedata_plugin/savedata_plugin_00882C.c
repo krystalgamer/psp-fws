@@ -58,8 +58,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void *pg;
     func_00010104(3, 0);
     func_00010260(obj->unk2C);
-    v = (void **)obj->host;
-    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
+    obj->host->vslot1C();
     func_000111EC((s32)obj->host);
         obj->host->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {

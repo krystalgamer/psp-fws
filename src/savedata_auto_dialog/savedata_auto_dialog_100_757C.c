@@ -37,7 +37,7 @@ namespace vsh { void BusyIcon_Inc(); }
 
 struct Sd78D0W20 {
     u8 pad0[0x50];
-    void *unk50;
+    SdPreviewLoader *unk50;
     u8 pad54[0x14];
     s32 unk68;
 };
@@ -258,14 +258,14 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
                 if (cur == NULL) {
                     return -1;
                 }
-                void *w50 = o->unk20->unk50;
+                SdPreviewLoader *w50 = o->unk20->unk50;
                 if (w50 == NULL) {
                     return -1;
                 }
                 func_00007824((SuStateObj *)(ctx), 1);
                 func_00009338((SuEntryTable *)o->unk28, item->unk10);
                 func_00005438(o, item);
-                ((SdPreviewLoader *) w50)->CalcDirSize((s32) o, (s32) cur->unk1C->unk4, cur->unk10);
+                w50->CalcDirSize((s32) o, (s32) cur->unk1C->unk4, cur->unk10);
             }
             return sret;
         }

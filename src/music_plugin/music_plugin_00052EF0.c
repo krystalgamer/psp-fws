@@ -26,20 +26,20 @@ extern "C" s32 func_00052EF8(char *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00052F7C(MusicMainObj *arg0) {
-    return arg0->unk08;
+MusicPluginVt **func_00052F7C(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk08;
 }
 
-s32 func_00052F84(MusicMainObj *arg0) {
-    return arg0->unk10;
+MusicPluginVt **func_00052F84(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk10;
 }
 
-s32 func_00052F8C(MusicMainObj *arg0) {
-    return arg0->unk18;
+MusicPluginVt **func_00052F8C(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk18;
 }
 
-s32 func_00052F94(MusicMainObj *arg0) {
-    return arg0->unk0C;
+MusicPluginVt **func_00052F94(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk0C;
 }
 
 s32 func_00052F9C(void) {
@@ -101,8 +101,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000532B4);
 
 extern "C" s32 func_00053380(MusicMainObj *arg0) {
     if (arg0->unk24 < 0) return 4;
-    void **o = (void **)arg0->unk18;
-    if (((s32 (*)(void **))((MusicPluginVt *)(*o))->fn14)(o) != 0) return -1;
+    MusicPluginVt **o = (MusicPluginVt **)arg0->unk18;
+    if (((s32 (*)(MusicPluginVt **))(*o)->fn14)(o) != 0) return -1;
     void *t = (u8 *)arg0 + 0x28;
     func_0002DC5C(t);
     arg0->unk3C = 0x10002;

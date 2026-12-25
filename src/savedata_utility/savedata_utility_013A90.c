@@ -209,7 +209,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
 
-s32 func_00019DE0(void *arg0) {
+s32 func_00019DE0(SuBufHdr *arg0) {
     char path[0x100];
     s32 ret;
     s32 fd;
@@ -222,7 +222,7 @@ s32 func_00019DE0(void *arg0) {
         func_000145FC((SuStateObj *)(arg0));
         return 0;
     }
-    if (__builtin_expect(func_00014468(arg0) < 0, 0)) {
+    if (__builtin_expect(func_00014468((struct SfoCtx14188 *)arg0) < 0, 0)) {
         ret = (s32)0x8008200D;
         goto fail;
     }
@@ -231,7 +231,7 @@ s32 func_00019DE0(void *arg0) {
         ret = fd;
         goto fail;
     }
-    ret = sceIoWrite(fd, ((SuBufHdr *)(arg0))->data, ((SuBufHdr *)(arg0))->size);
+    ret = sceIoWrite(fd, arg0->data, arg0->size);
     if (ret < 0) {
         sceIoClose(fd);
         goto fail;
@@ -243,7 +243,7 @@ s32 func_00019DE0(void *arg0) {
     func_000145FC((SuStateObj *)(arg0));
     return 0;
 fail:
-    func_000145FC(arg0);
+    func_000145FC((SuStateObj *)arg0);
     return ret;
 }
 #endif

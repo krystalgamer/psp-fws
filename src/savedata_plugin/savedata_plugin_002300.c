@@ -58,16 +58,13 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     func_00011208((s32) D_00022EE0->host);
     switch (item) {
     case 0:
-        host = (void **)D_00022EE0->host;
-        ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B8C, 0);
+        D_00022EE0->host->vslot54(D_00021B8C, 0);
         break;
     case 1:
-        host = (void **)D_00022EE0->host;
-        ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B8C, 1);
+        D_00022EE0->host->vslot54(D_00021B8C, 1);
         break;
     case 2:
-        host = (void **)D_00022EE0->host;
-        ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B80, 0);
+        D_00022EE0->host->vslot54(D_00021B80, 0);
         break;
     }
 }
@@ -104,8 +101,8 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
     }
     if (item != 0) return;
     Class_000227B8Ex *tbl = (Class_000227B8Ex *) D_00022EE0->pageMgr;
-    void *e = func_00012CB4(tbl, D_00022EE0->list->GetFocus());
-    SdSaveParam *sub = (SdSaveParam *) ((SuListItem *)(e))->entry;
+    SuListItem *e = func_00012CB4(tbl, D_00022EE0->list->GetFocus());
+    SdSaveParam *sub = (SdSaveParam *) e->entry;
     if (sub == 0) return;
     if (sub->unk10 == 2) list->SetShowState((item << 16) | 0xC8, 1);
 }
@@ -144,19 +141,15 @@ extern "C" const char D_000209B0[16];
 extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj);
 void func_00002D74(s32 a0) {
     SuPageCtx *o = (SuPageCtx *)((void *) a0);
-    void **host;
     func_00010104(2, 0);
-    host = (void **)o->host;
-    ((void (*)(void **))((SuVt *)(*host))->fn1C)(host);
+    o->host->vslot1C();
     func_000111EC((s32)o->host);
-    host = (void **)o->host;
-    ((void (*)(void **, const char *))((SuVt *)(*host))->fn44)(host, D_0002099C);
+    o->host->vslot44(D_0002099C);
     o->list->ShowItems(200.0f, 0.0f);
     o->list->InfoExit(200.0f, 0.0f);
     paf::PhXmList *l = o->list;
     l->IconMove(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
-    host = (void **)o->host;
-    paf::PhWidget *w = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot(D_000209B0);
+    paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot(D_000209B0);
     if (__builtin_expect(w != 0, 0)) {
         w->KillTimerCB(0xD3);
         w->KillTimerCB(0xC8);
@@ -1192,8 +1185,8 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004670);
 #endif
 
-void func_00004950(void *arg0) {
-    sceVshCommonGui_FA1DE461(((SuPageCtx *)(arg0))->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
+void func_00004950(SuPageCtx *arg0) {
+    sceVshCommonGui_FA1DE461(arg0->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
 }
 
 void func_00004980(SuPageCtx *arg0) {

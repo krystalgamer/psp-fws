@@ -1483,7 +1483,7 @@ struct Unk_func_0000B518_0 {
 
 struct Unk_func_0000C3E0_0 {
     u8 pad0[0x8];
-    void ** unk8;
+    PhotoVt **unk8;
 };
 
 struct Unk_func_0000C450_0 {
@@ -4190,7 +4190,7 @@ vec4 func_000045F4(const PhNamedGroup *o);
 s32 func_0000464C(PhotoObj *arg0);
 void func_00004690(struct Unk_D_00031B40 *o);
 M2C_UNK func_000049D4(...);
-void func_00004ADC(void ***arg0);
+void func_00004ADC(PhotoVtVer260P4 ***arg0);
 void func_00004B2C(struct Unk_D_00031B40 *arg0, const char *name);
 void func_00004CA4(void);
 void func_00004E1C(struct Unk_func_00003DCC_0 *arg0);
@@ -4244,7 +4244,7 @@ void func_00009BCC(void **x);
 #else
 void func_00009BCC(...);
 #endif
-void func_00009C28(PhotoVer150M4 *arg0, void ** arg1);
+void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1);
 s32 func_00009C30(void);
 s32 func_00009C34(s32, s32);
 void func_00009C88(void);
@@ -4262,7 +4262,7 @@ s32 func_00009E4C(struct Unk_func_00009E4C_0 *arg0);
 #endif
 s32 func_00009E5C(struct Unk_func_00009E5C_0 *arg0);
 void func_00009E64(void);
-void func_00009E6C(struct Unk_vt_func_00009E6C_arg0 **arg0);
+void func_00009E6C(PhotoVt **arg0);
 void func_00009E90(void);
 s32 func_00009E90_v260(void);
 s32 func_00009EAC(void);
@@ -4324,7 +4324,7 @@ s32 func_0000B450(void);
 void func_0000B518(struct Unk_func_0000B518_0 *arg0);
 s32 func_0000B540(void);
 M2C_UNK func_0000B548(s32, M2C_UNK, M2C_UNK);
-void func_0000B664(PhotoObj *arg0, void ** arg1);
+void func_0000B664(PhotoObj *arg0, PhotoVtVer150M4 **arg1);
 void func_0000B6DC(PhotoObj *arg0);
 s32 func_0000B720(PhotoObj *arg0);
 struct ObjB73C;
@@ -4441,7 +4441,7 @@ void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list);
 #ifdef __cplusplus
 void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items);
 #endif
-void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1);
+void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, PhotoVt **arg1);
 void func_0000EFBC(s32 widget, PhotoObj *event);
 void func_0000F00C(struct Unk_func_0000F00C_0 *arg0);
 void func_0000F050(struct Unk_func_0000F050_0 *arg0);
@@ -4472,7 +4472,7 @@ void func_0000FF48(void);
 #ifdef __cplusplus
 Str_000038CC func_000101C4(const char *const *s);
 #endif
-void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1);
+void func_000102F4(struct Unk_func_000102F4_0 *arg0, PhotoVt **arg1);
 #if FW_VERSION != 100
 void func_0001036C(struct Unk_func_0001036C_0 *arg0);
 #endif
@@ -4499,7 +4499,7 @@ s32 func_00011288(s32, s32);
 #ifdef __cplusplus
 s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n);
 #endif
-void func_00011388(struct Unk_func_00011388_0 *arg0, struct Unk_vt_func_00011388_arg1 **arg1);
+void func_00011388(struct Unk_func_00011388_0 *arg0, PhotoVt **arg1);
 void func_00011520(void **arg0);
 void func_00011540(M2C_UNK **arg0);
 void func_00011550(M2C_UNK **arg0);
@@ -4515,7 +4515,7 @@ s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job);
 s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job);
 #endif
 void func_0001202C(s32 arg0, u8 notify);
-void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
+void func_0001206C(struct Unk_func_0001206C_0 *arg0, PhotoVt **arg1);
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
 void func_00012108(PhotoObj *obj, u8 notify);
@@ -4681,7 +4681,7 @@ s32 func_0001A984(s32);
 s32 func_0001AC08(s32);
 void func_0001AC50(paf::PhWidget *arg0);
 void func_0001ACB0(PhotoObj *obj);
-void func_0001AD18(void ***arg0);
+void func_0001AD18(PhotoVtVer150M20 ***arg0);
 #ifdef __cplusplus
 s32 func_0001ADD0(PhNamedHolder *o, s32 arg1);
 #endif
@@ -4719,7 +4719,7 @@ void func_0001C0F8(void);
 #ifdef __cplusplus
 VStrN func_0001C328(PhNamed *o);
 #endif
-s32 func_0001C3E0(void **arg0);
+s32 func_0001C3E0(PhotoVt **arg0);
 s32 func_0001C4F4(s32 item);
 #ifdef __cplusplus
 s32 func_0001C51C(PhTwoLists *o, u32 i);
@@ -4781,7 +4781,7 @@ s32 func_0001E6F4(void);
 s32 func_0001E6FC(PhotoVer150M12 *arg0);
 s32 func_0001E70C(PhotoVer150M12 *arg0);
 void func_0001E714(void);
-void func_0001E71C(void **arg0);
+void func_0001E71C(PhotoVtVer150M4 **arg0);
 void func_0001E740(void);
 s32 func_0001E75C(void);
 void func_0001E764(PhCbNode *arg0);
@@ -4932,7 +4932,7 @@ paf::PhNumSpin *func_00024B1C(const char *name);
 void func_00024B7C(void);
 void func_00024BD0(void);
 void func_00024C30(void);
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1);
+void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1);
 void func_00024CB8(struct Unk_func_00024CB8_0 *arg0);
 struct Obj24CFC;
 #if FW_VERSION == 100
@@ -4943,7 +4943,7 @@ void func_00024CFC(void *);
 void func_00024FA0(s32 arg0, M2C_UNK arg1);
 s32 func_00024FC4(PhotoObj *obj, s32 arg1);
 void func_0002522C(struct Unk_func_0001036C_0 *arg0);
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1);
+void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1);
 void func_00025584(struct Unk_func_00025584_0 *arg0);
 struct Obj255C8;
 struct Item255C8;

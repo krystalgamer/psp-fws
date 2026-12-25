@@ -7097,7 +7097,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00012A2C);
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0x2B] == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk978)->fn78() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk978->fn78() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00013CB4(D_0003089C->unkE4);
             D_0003089C->unkE8 = 1;
@@ -7111,7 +7111,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0x27] == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk8F4)->fn78() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk8F4->fn78() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00013CB4(D_0003089C->unkE0);
             D_0003089C->unkE4 = 1;
@@ -7125,7 +7125,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0x1B] == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk8E0)->fn78() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk8E0->fn78() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00013570(D_0003089C->unkD4);
             D_0003089C->unkD8 = 1;
@@ -7139,7 +7139,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0xF] == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk4BC)->fn78() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk4BC->fn78() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00011AC4(D_0003089C->unkC8);
             ((VshMainObj *)D_0003089C)->unkCC = 1;
@@ -7153,7 +7153,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0xB] == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk4B8)->fn78() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk4B8->fn78() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00011AC4(D_0003089C->unkC4);
             D_0003089C->unkC8 = 1;
@@ -7167,7 +7167,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[7] == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk4B4)->fn78() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk4B4->fn78() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00012EEC(0, 0);
         }
@@ -7183,7 +7183,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000133CC);
 void func_00012AA4(void) {
     if (D_0003089C->unkCC == 0) {
 
-    } else if ((func_00015B4C(D_0003089C) != 0) && (((VshMainVt *)D_0003089C->unk4AC)->fn74() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (D_0003089C->unk4AC->fn74() != 0)) {
         if (func_0001AE48(D_0003089C) == 0) {
             func_00012EEC(0, 0);
         }
@@ -10509,8 +10509,8 @@ void func_0001EBF0(void) {
     temp_v0_2 = D_0003CDD8->FindWidget((char const*) (D_0002AD04));
     if (temp_v0_2 != NULL) {
         (*(VshMainVt **)temp_v0_2)->fn70((void **)temp_v0_2, 0x19, 9);
-        ((VshMainObj *)temp_v0_2)->unk1FD = 0;
-        ((VshMainObj *)temp_v0_2)->unk1FE = 0;
+        temp_v0_2->unk1FD = 0;
+        temp_v0_2->unk1FE = 0;
         temp_v0_2->UpdateCameras();
     }
 }
@@ -10529,8 +10529,8 @@ void func_0001EBF0(void) {
     temp_v0_2 = D_000308B8->FindWidget((char const*) ((const char*) D_0002AD04));
     if (temp_v0_2 != NULL) {
         (*(VshMainVt **)temp_v0_2)->fn70((void **)temp_v0_2, 0x19, 9);
-        ((VshMainObj *)temp_v0_2)->unk1FD = 0;
-        ((VshMainObj *)temp_v0_2)->unk1FE = 0;
+        temp_v0_2->unk1FD = 0;
+        temp_v0_2->unk1FE = 0;
         temp_v0_2->UpdateCameras();
     }
 }

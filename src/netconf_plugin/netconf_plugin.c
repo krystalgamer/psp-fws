@@ -2616,7 +2616,7 @@ s32 func_00000820(void) {
     func_000035F0();
     func_00000D84();
     if (D_0001DBDC != NULL) {
-        ((M2C_UNK (*)(M2C_UNK))((NcVt *)(D_0001DBDC))->fn14)(0xD);
+        ((M2C_UNK (*)(M2C_UNK))D_0001DBDC->fn14)(0xD);
         D_0001DBDC = NULL;
     }
     D_00012C14 = 0;
@@ -2778,7 +2778,7 @@ s32 func_000020A0(void) {
     func_000035F0();
     func_00000164();
     if (D_00020408 != NULL) {
-        ((M2C_UNK (*)(M2C_UNK))((NcVt *)(D_00020408))->fn10)(0xD);
+        ((M2C_UNK (*)(M2C_UNK))D_00020408->fn10)(0xD);
         D_00020408 = NULL;
     }
     D_000203F0 = 0;
@@ -8494,11 +8494,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D78C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_0000D78C(paf::PhWidget *arg0) {
-    void **temp_v0;
+    NcVt201P4 **temp_v0;
     VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
-    ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt201P4 *)(*temp_v0))->fn6C)(temp_v0, 0xF, 0x20);
-    ((M2C_UNK (*)(void **, VWStr *, M2C_UNK))((NcVt201P4 *)(*temp_v0))->fnB0)(temp_v0, &sp10, 0);
+    temp_v0 = ((NcVt201P4 **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
+    ((M2C_UNK (*)(NcVt201P4 **, M2C_UNK, M2C_UNK))(*temp_v0)->fn6C)(temp_v0, 0xF, 0x20);
+    ((M2C_UNK (*)(NcVt201P4 **, VWStr *, M2C_UNK))(*temp_v0)->fnB0)(temp_v0, &sp10, 0);
 }
 #endif
 

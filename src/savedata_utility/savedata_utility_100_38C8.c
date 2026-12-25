@@ -463,11 +463,11 @@ void func_00003F24(s32 a0, SuPageCtx *arg1) {
     func_0000C860((void *) x);
     if (a0 != 0) {
         SuHost *o = arg1->host;
-        s32 page = (s32) o->GetView24()->PageRoot(D_0001F5DC);
+        paf::PhWidget *page = (paf::PhWidget *) o->GetView24()->PageRoot(D_0001F5DC);
 
         if (page != 0) {
-            func_0000D154((paf::PhWidget *)page, (SuPageCtx *)arg1, 0);
-            ((paf::PhWidget *) page)->SetTimeout(0x1F6, D_0001F654, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FDC, arg1);
+            func_0000D154(page, (SuPageCtx *)arg1, 0);
+            page->SetTimeout(0x1F6, D_0001F654, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FDC, arg1);
         }
     } else if (arg1 != NULL) {
         func_00002DA8((s32) arg1);

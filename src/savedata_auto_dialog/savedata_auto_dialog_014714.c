@@ -235,7 +235,7 @@ extern const char D_00020610[];
 s32 func_000150EC(struct SfoCtx14E0C *obj);
 }
 
-s32 func_0000A734(void *arg0) {
+s32 func_0000A734(SuBufHdr *arg0) {
     char path[0x100];
     s32 ret;
     s32 fd;
@@ -248,7 +248,7 @@ s32 func_0000A734(void *arg0) {
         func_00015280((SuStateObj *)(arg0));
         return 0;
     }
-    if (__builtin_expect(func_000150EC(arg0) < 0, 0)) {
+    if (__builtin_expect(func_000150EC((struct SfoCtx14E0C *)arg0) < 0, 0)) {
         ret = (s32)0x8008200D;
         goto fail;
     }
@@ -257,7 +257,7 @@ s32 func_0000A734(void *arg0) {
         ret = fd;
         goto fail;
     }
-    ret = sceIoWrite(fd, ((SuBufHdr *)(arg0))->data, ((SuBufHdr *)(arg0))->size);
+    ret = sceIoWrite(fd, arg0->data, arg0->size);
     if (ret < 0) {
         sceIoClose(fd);
         goto fail;
@@ -269,7 +269,7 @@ s32 func_0000A734(void *arg0) {
     func_00015280((SuStateObj *)(arg0));
     return 0;
 fail:
-    func_00015280(arg0);
+    func_00015280((SuStateObj *)arg0);
     return ret;
 }
 #endif

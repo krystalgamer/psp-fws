@@ -479,7 +479,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
 
 
 struct VInfoFA40;
-extern "C" void func_0000FA40(VInfoFA40 *);
+extern "C" void func_0000FA40(paf::PhInfoList *);
 extern "C" void func_0000FB94(paf::PhWidget *list);
 extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
 
@@ -498,7 +498,7 @@ extern "C" void func_0001DB84(paf::PhWidget *w) {
         D_0003089C->xmbar->IconMove(v, t, 0.0f, true);
     }
     paf::PhWidget *list = (paf::PhWidget *)D_0001A9C0->FindWidget("info_list");
-    func_0000FA40((VInfoFA40 *)list);
+    func_0000FA40((paf::PhInfoList *)list);
     if (*(s32 *)((u8 *)D_0003089C + 0x24) != 0) {
         func_0000FD5C(list);
     } else {
@@ -568,10 +568,10 @@ struct VInfoFA40 {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void vfuncB0(Str_0000F020 *, s32);
 };
-extern "C" void func_0000FA40(VInfoFA40 *list) {
+extern "C" void func_0000FA40(paf::PhInfoList *list) {
     s32 n = func_0001692C(D_0003089C);
     if (n == 0) return;
-    ((paf::PhInfoList *)list)->SetItemNum(n);
+    list->SetItemNum(n);
     for (s32 i = 0; i < n; i++) {
         {
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x24, -1));

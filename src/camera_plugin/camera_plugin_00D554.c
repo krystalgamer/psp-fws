@@ -1004,8 +1004,8 @@ Class_00023EF8_5::~Class_00023EF8_5() {
 #endif
 
 #if FW_VERSION < 310
-void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    ((CamObj *)arg0)->flagA0 = 1;
+void func_00017E7C(CamObj *arg0, s32 arg1, s32 arg2) {
+    arg0->flagA0 = 1;
 }
 #endif
 
@@ -1228,8 +1228,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A4BC);
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 352
-void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    ((CamObj *)arg0)->flagA0 = 1;
+void func_00017E7C(CamObj *arg0, s32 arg1, s32 arg2) {
+    arg0->flagA0 = 1;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017E88);
@@ -1299,9 +1299,9 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A600);
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A694);
 #endif
 
-s32 func_0001A948(s32 arg0) {
+s32 func_0001A948(CamObj *arg0) {
     void *sp0;
-    return sceKernelWaitEventFlag(((CamObj *)arg0)->evFlagId, 1U, 0U, &sp0, NULL);
+    return sceKernelWaitEventFlag(arg0->evFlagId, 1U, 0U, &sp0, NULL);
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A974);

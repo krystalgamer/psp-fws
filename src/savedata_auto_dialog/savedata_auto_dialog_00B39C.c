@@ -251,7 +251,7 @@ void func_0000B888(Vec12 *arg0, const SuCb12 * e) {
 s32 func_0000B914(Vec12 *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
-        ((SuVec *)a)->capacity = n;
+        a->capacity = n;
         return;
     }
     Elem12 *nd = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
@@ -270,7 +270,7 @@ s32 func_0000B914(Vec12 *a, s32 n) {
         sce_paf_private_free2(old);
     }
     a->data = nd;
-    ((SuVec *)a)->capacity = n;
+    a->capacity = n;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B914);

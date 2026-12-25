@@ -3777,8 +3777,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001FB50);
 s32 func_0001FC0C(MsvAvFilter *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
     s32 temp_s4;
-    void **temp_a0;
-    void **temp_v0;
+    VideoPluginVt **temp_a0;
+    VideoPluginVt **temp_v0;
 
     temp_s4 = (s32) ((u8 *) arg0 + (PAF_BASE_SIZE + 0x20));
     func_000250D4((VideoStateObj *)(temp_s4));
@@ -3786,9 +3786,9 @@ s32 func_0001FC0C(MsvAvFilter *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = arg0->sink;
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_v0))->fn14)(temp_v0, 0, arg0->unkB4);
+            ((M2C_UNK (*)(VideoPluginVt **, M2C_UNK, s32))(*temp_v0)->fn14)(temp_v0, 0, arg0->unkB4);
             temp_a0 = arg0->sink;
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, arg0->unkC4);
+            ((M2C_UNK (*)(VideoPluginVt **, M2C_UNK, s32))(*temp_a0)->fn14)(temp_a0, 1, arg0->unkC4);
         }
     }
     func_000250F0((VideoStateObj *)(temp_s4));

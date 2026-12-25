@@ -6423,7 +6423,11 @@ M2C_UNK func_0006D1D8(s32);
 M2C_UNK func_0006D4A4(s32);
 M2C_UNK func_0006DB48(s32);
 s32 func_0006E800(struct Unk_func_0006E800_0 *arg0, s32 arg1);
+#if FW_VERSION >= 310
 s32 func_0006ED10(struct Unk_func_0006ED10_0 *arg0);
+#else
+s32 func_0006ED10(MsVideoMainObj *arg0);
+#endif
 void func_0006ED1C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0006ED38(s32, s32, s32, s32);
 s32 func_0006ED70(struct Unk_func_0006ED70_0 *arg0, s32 arg1);
@@ -6473,10 +6477,18 @@ void func_0006FFF4(struct Unk_func_0006FFF4_0 *arg0);
 void func_00070010(struct Unk_func_00070010_0 *arg0);
 M2C_UNK func_0007002C(void *, s32);
 M2C_UNK func_0007004C(void *, s32);
+#if FW_VERSION >= 310
 s32 func_0007006C(struct Unk_func_0007006C_0 *arg0);
+#else
+s32 func_0007006C(MsVideoMainObj *arg0);
+#endif
 s32 func_00070074(struct Unk_func_00070074_0 *arg0);
 s32 func_0007007C(s32 arg0);
+#if FW_VERSION >= 310
 s32 func_00070094(struct Unk_func_00070094_0 *arg0, s32 arg1);
+#else
+s32 func_00070094(MsVideoMainObj *arg0, s32 arg1);
+#endif
 s32 func_0007009C(s32 arg0);
 M2C_UNK func_000700A0(s32);
 void func_000700B0(s32 arg0);
@@ -6499,7 +6511,11 @@ void *func_0007229C(struct Unk_func_0007229C_0 *arg0);
 M2C_UNK func_000722AC(s32);
 s32 func_000722B4(struct Unk_func_000722B4_0 *arg0);
 M2C_UNK func_000722BC(s32);
+#if FW_VERSION >= 350
 s32 func_000722C4(struct Unk_func_000722C4_0 *arg0);
+#else
+s32 func_000722C4(MsVideoMainObj *arg0);
+#endif
 s16 func_000722D4(struct Unk_func_000722D4_0 *arg0);
 s16 func_000722DC(struct Unk_func_000722DC_0 *arg0);
 s32 func_000722E4(struct Unk_func_000722E4_0 *arg0);

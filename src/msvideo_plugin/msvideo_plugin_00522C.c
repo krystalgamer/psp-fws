@@ -3604,7 +3604,7 @@ struct SelfAD88 {
     paf::PhWidget *f14;
     u8 pad18[0xC];
     s32 f24;
-    paf::PhWidget *f28;
+    paf::PhXmList *f28;
     u8 pad2C[0x2F];
     u8 f5B;
     u8 pad5C[0x100];
@@ -3628,7 +3628,7 @@ void scePaf_98A6C193(paf::PhWidget *, const SurfPtrAD88 &, const SurfPtrAD88 &, 
 }
 
 #define WIDGET_CAST_AD88(expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(paf::PhXmList::WidgetType()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+    ((expr) != 0 && (expr)->vIsInherit(paf::PhXmList::WidgetType()) ? (paf::PhXmList *)(expr) : (paf::PhXmList *)0)
 
 void SelfAD88::Method_AD88() {
     this->tex[0] = this->view->GetTexture("tex_unknown");
@@ -3650,7 +3650,7 @@ void SelfAD88::Method_AD88() {
     if (this->f14 != NULL) {
         this->f28 = WIDGET_CAST_AD88(this->f14->FindChild("msvideo_list", 0));
         if (this->f28 != NULL) {
-            ((paf::PhXmList *)(this->f28))->SetItemType(6, 0xFFFF);
+            this->f28->SetItemType(6, 0xFFFF);
             this->f28->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
             vec4 pos(D_0006258C, D_00062590, 0.0f, D_00062594);
             vec4 col(D_00062598, D_00062598, D_00062598, D_00062598);
@@ -5288,18 +5288,19 @@ struct ObjB178 {
     s32 view;
     u8 pad8[0x1C];
     Sub24 *p24;
-    ListB178 *list;
+    paf::PhXmList *list;
     u8 pad2C[0x2C];
     bool b58;
 };
 extern "C" void func_0000B178(ObjB178 *a) {
     if (a->list == 0 || a->p24 == 0) return;
-    ((paf::PhXmList *)(a->list))->SetItemNum(a->p24->w10);
+    a->list->SetItemNum(a->p24->w10);
     if (a->p24->w10 == 0) {
         if (a->list != 0) {
-            ((paf::PhXmList *)(a->list))->SetItemNum(1);
-            a->list->v6C(0x30, 4);
-            a->list->vB0(WStr6A14((const u16 *)scePaf_BB3CBD19(a->view, (s32)D_00046D64, -1)), 4);
+            a->list->SetItemNum(1);
+            a->list->vfunc6C(0x30, 4);
+            WStr6A14 tmp((const u16 *)scePaf_BB3CBD19(a->view, (s32)D_00046D64, -1));
+            a->list->vfuncB0(&tmp, 4);
         }
         a->b58 = true;
     } else {
@@ -5715,9 +5716,9 @@ extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
         } else {
             w->SetTexture(D_000663E8->tex194, idx << 16);
         }
-        ((WidgetB7C4 *)w)->SetStyleInt((idx << 16) | 7, 0x19, 3);
+        w->SetStyle((idx << 16) | 7, 0x19, 3);
         w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
-        ((WidgetB7C4 *)w)->SetStyleInt((idx << 16) | 0xE, 0x19, 3);
+        w->SetStyle((idx << 16) | 0xE, 0x19, 3);
         w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
         if (arg1->img18 != 0) {
             delete arg1->img18;

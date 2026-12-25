@@ -192,16 +192,16 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
     return 0;
 }
 
-void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
+SuListItem *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 {
-    void *r = 0;
+    SuListItem *r = 0;
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
         s32 n = idx - (*it)->unk10;
         if (!(o->list.count < n)) {
             it.advance(n);
-            r = *it;
+            r = (SuListItem *)*it;
         }
     }
     return r;

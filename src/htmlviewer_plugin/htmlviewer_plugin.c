@@ -1021,7 +1021,7 @@ void func_00000940(paf::PhHandler *obj) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (NULL));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (NULL));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (NULL));
-    ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
+    obj->flags |= 0x20;
     D_0000CC24.first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
     D_0000CC24.second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
@@ -1036,7 +1036,7 @@ void func_00000940(paf::PhHandler *obj) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
-    ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
+    obj->flags |= 0x20;
     D_0000ABD0.first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
     D_0000ABD0.second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
@@ -1051,7 +1051,7 @@ void func_00000940(paf::PhHandler *obj) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
-    ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
+    obj->flags |= 0x20;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00003FAC((s32) &D_0000A570, &sp0);
     func_00003F7C(&sp0);
@@ -1097,7 +1097,7 @@ void func_00000940(paf::PhHandler *obj) {
     obj->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
-    ((struct Unk_func_00000940_0 *)obj)->unk14 = (s32) (((struct Unk_func_00000940_0 *)obj)->unk14 | 0x20);
+    obj->flags = obj->flags | 0x20;
 }
 #endif
 
@@ -1502,7 +1502,7 @@ void func_00000968(paf::PhHandler *arg0) {
     arg0->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008F8), (void*) (0));
     arg0->SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000924), (void*) (0));
     arg0->SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000948), (void*) (0));
-    ((HvThreadObj *)arg0)->flags14 = (s32) (((HvThreadObj *)arg0)->flags14 | 0x20);
+    arg0->flags = arg0->flags | 0x20;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000A28);

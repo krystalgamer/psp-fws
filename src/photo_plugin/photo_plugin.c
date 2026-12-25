@@ -2430,22 +2430,22 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004ADC);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
-void func_00004ADC(void ***arg0) {
-    void **temp_a0;
+void func_00004ADC(PhotoVtVer260P4 ***arg0) {
+    PhotoVtVer260P4 **temp_a0;
 
     sceKernelPowerLock(0);
     sceKernelPowerUnlock(0);
     temp_a0 = *arg0;
-    ((M2C_UNK (*)(void **))((PhotoVtVer260P4 *)(*temp_a0))->fn24)(temp_a0);
+    ((M2C_UNK (*)(PhotoVtVer260P4 **))(*temp_a0)->fn24)(temp_a0);
 }
 #endif
 
 #if FW_VERSION == 201
-void func_00004ADC(void ***arg0) {
-    struct Unk_vt_func_00004ADC_temp_a0 **temp_a0;
+void func_00004ADC(PhotoVtVer260P4 ***arg0) {
+    PhotoVtVer260P4 **temp_a0;
 
     temp_a0 = *arg0;
-    (*temp_a0)->unk24(temp_a0);
+    ((M2C_UNK (*)(PhotoVtVer260P4 **))(*temp_a0)->fn24)(temp_a0);
 }
 #endif
 
@@ -3064,14 +3064,14 @@ s32 func_00009E90_v260(void) {
 #endif
 
 #if FW_VERSION >= 260
-void func_00009E6C(struct Unk_vt_func_00009E6C_arg0 **arg0) {
-    ((M2C_UNK (*)())((PhotoVt *)(*arg0))->fn1C)();
+void func_00009E6C(PhotoVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn1C)();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_00009E6C(struct Unk_vt_func_00009E6C_arg0 **arg0) {
-    (*arg0)->unk18();
+void func_00009E6C(PhotoVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn18)();
 }
 #endif
 
@@ -3516,10 +3516,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000C3E0);
 #if FW_VERSION >= 350
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    PhotoVt **temp_a0;
 
     temp_a0 = arg0->unk8;
-    if (((s32 (*)(void **))((PhotoVt *)(*temp_a0))->fn18)(temp_a0) != 0) {
+    if (((s32 (*)(PhotoVt **))(*temp_a0)->fn18)(temp_a0) != 0) {
         paf::View *v = paf::View::Find((const char *) &D_0002F364);
         if (v != 0) {
             v->PlaySound((const char *) &D_0002F374);
@@ -3532,10 +3532,10 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
     paf::View *temp_v0;
-    struct Unk_vt_func_0000C3E0_temp_a0 **temp_a0;
+    PhotoVt **temp_a0;
 
     temp_a0 = arg0->unk8;
-    if ((*temp_a0)->unk14(temp_a0) != 0) {
+    if (((s32 (*)(PhotoVt **))(*temp_a0)->fn14)(temp_a0) != 0) {
         temp_v0 = paf::View::Find((const char *) &D_0002F364);
         if (temp_v0 != 0) {
             temp_v0->PlaySound((const char *) &D_0002F374);
@@ -3954,8 +3954,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000F190);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000F1CC);
 
-void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1) {
-    if (((s32 (*)(struct Unk_vt_func_0000EFA0_arg1 **))((PhotoVt *)(*arg1))->fn14)(arg1) != 0) {
+void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, PhotoVt **arg1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn14)(arg1) != 0) {
 
     } else {
         arg0->unk8 = (s32)(arg1);
@@ -3966,10 +3966,10 @@ void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1) {
+void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10(arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
         temp_v0 = arg0->unkC;
         arg0->unk4 = arg1;
         if (temp_v0 != 0) {
@@ -4063,8 +4063,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000FD30);
 #endif
 
 #if FW_VERSION >= 260
-void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1) {
-    if (((s32 (*)(struct Unk_vt_func_000102F4_arg1 **))((PhotoVt *)(*arg1))->fn14)(arg1) != 1) {
+void func_000102F4(struct Unk_func_000102F4_0 *arg0, PhotoVt **arg1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn14)(arg1) != 1) {
 
     } else {
         arg0->unk10 = (s32)(arg1);
@@ -4075,10 +4075,10 @@ void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1) {
+void func_000102F4(struct Unk_func_000102F4_0 *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if ((*arg1)->unk10(arg1) == 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 1) {
         temp_v0 = arg0->unk18;
         arg0->unk4 = arg1;
         if (temp_v0 != 0) {
@@ -4213,9 +4213,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0001132C);
 #endif
 
 #if FW_VERSION >= 260
-void func_00011388(struct Unk_func_00011388_0 *arg0, struct Unk_vt_func_00011388_arg1 **arg1) {
+void func_00011388(struct Unk_func_00011388_0 *arg0, PhotoVt **arg1) {
     func_00011288((s32) arg0, (s32) &D_0002FB8C);
-    if (((s32 (*)(struct Unk_vt_func_00011388_arg1 **))((PhotoVt *)(*arg1))->fn14)(arg1) != 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn14)(arg1) != 0) {
 
     } else {
         arg0->unk8 = (void **) arg1;
@@ -4225,9 +4225,9 @@ void func_00011388(struct Unk_func_00011388_0 *arg0, struct Unk_vt_func_00011388
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_00011388(struct Unk_func_00011388_0 *arg0, struct Unk_vt_func_00011388_arg1 **arg1) {
+void func_00011388(struct Unk_func_00011388_0 *arg0, PhotoVt **arg1) {
     func_00011288(arg0, (s32) &D_0002FB8C);
-    if ((*arg1)->unk10(arg1) != 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 0) {
 
     } else {
         arg0->unk8 = arg1;
@@ -4305,9 +4305,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FD04);
 #endif
 
 #if FW_VERSION >= 260
-void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1) {
+void func_0001206C(struct Unk_func_0001206C_0 *arg0, PhotoVt **arg1) {
     func_00011288((s32) arg0, (s32) "info_album_page");
-    if (((s32 (*)(struct Unk_vt_func_0001206C_arg1 **))((PhotoVt *)(*arg1))->fn14)(arg1) != 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn14)(arg1) != 1) {
 
     } else {
         arg0->unk8 = (void **) arg1;
@@ -4317,9 +4317,9 @@ void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C
 #endif
 
 #if FW_VERSION == 250
-void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1) {
+void func_0001206C(struct Unk_func_0001206C_0 *arg0, PhotoVt **arg1) {
     func_00011288((s32) arg0, (s32) "info_album_page");
-    if ((*arg1)->unk10((void **) arg1) != 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 1) {
 
     } else {
         arg0->unk8 = (void **) arg1;
@@ -4329,9 +4329,9 @@ void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C
 #endif
 
 #if FW_VERSION == 201
-void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1) {
+void func_0001206C(struct Unk_func_0001206C_0 *arg0, PhotoVt **arg1) {
     func_00011288(arg0, (s32) "info_album_page");
-    if ((*arg1)->unk10(arg1) != 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 1) {
 
     } else {
         arg0->unk8 = arg1;
