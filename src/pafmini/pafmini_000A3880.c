@@ -645,8 +645,8 @@ void func_000898F0(struct Unk_func_000898F0_0 *arg0) {
     sceKernelDeleteEventFlag(arg0->unk4);
 }
 
-void func_000A4750(void *arg0) {
-    sceKernelDeleteEventFlag(((struct PafCond *) arg0)->evflag);
+void func_000A4750(struct PafCond *arg0) {
+    sceKernelDeleteEventFlag(arg0->evflag);
 }
 
 s32 func_000A476C(struct PafCond *arg0) {
@@ -657,8 +657,8 @@ s32 func_000A476C(struct PafCond *arg0) {
     return 0;
 }
 
-void func_000A47CC(void *arg0) {
-    sceKernelSetEventFlag(((struct PafCond *) arg0)->evflag, 1);
+void func_000A47CC(struct PafCond *arg0) {
+    sceKernelSetEventFlag(arg0->evflag, 1);
 }
 
 void func_000899A8(struct Unk_func_000899A8_0 *arg0) {
@@ -692,8 +692,8 @@ void func_0008A2AC(void) {
     sceKernelExitThread(0);
 }
 
-void func_000A4A14(void *arg0) {
-    sceKernelWaitThreadEnd(((struct PafCond *) arg0)->evflag, 0);
+void func_000A4A14(Class_000DAFE8 *arg0) {
+    sceKernelWaitThreadEnd(arg0->unk4, 0);
 }
 
 s32 func_0008A2E8(s32 arg0, void ***arg1) {

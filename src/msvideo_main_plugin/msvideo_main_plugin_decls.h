@@ -31,7 +31,7 @@ public:
 namespace vsh {
 class FixedAlloc {
 public:
-    int Instance();
+    FixedAlloc *Instance();
     int Unlock(char const*);
 };
 }

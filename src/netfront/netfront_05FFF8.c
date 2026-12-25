@@ -2899,10 +2899,10 @@ INCLUDE_ASM("nonmatchings/netfront_05FFF8", func_00086814);
 INCLUDE_ASM("nonmatchings/netfront_05FFF8", func_0008685C);
 
 s32 func_00086898(struct Unk_func_00086898_0 *arg0) {
-    s32 temp_s0;
+    NfWwwSub *temp_s0;
 
-    temp_s0 = arg0->unk0;
-    return sceHVNetfront_Module_440B8F87(temp_s0, arg0->unk8, 0) + ((NfWwwSub *)temp_s0)->h0C;
+    temp_s0 = (NfWwwSub *) arg0->unk0;
+    return sceHVNetfront_Module_440B8F87((s32) temp_s0, arg0->unk8, 0) + temp_s0->h0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_05FFF8", func_000868D0);

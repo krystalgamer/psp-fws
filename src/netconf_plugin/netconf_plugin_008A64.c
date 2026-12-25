@@ -66,7 +66,7 @@ void func_00008BEC(void)
     if (menu != 0) {
         const char *name = (const char *) &D_0001E468;
         paf::PhMenuList *list = (menu->FindChild(name, 0) != 0 &&
-                                 ((paf::PhWidget *) menu->FindChild(name, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                                 menu->FindChild(name, 0)->vIsInherit(paf::PhMenuList::WidgetType()))
                                     ? (paf::PhMenuList *) menu->FindChild(name, 0) : 0;
         D_00013154 = list->unk6D0;
         vsh::OptionMenu::Close(view, (const char *) &D_0001E458, "page_config_apnet_select");

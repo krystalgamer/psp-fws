@@ -2259,7 +2259,7 @@ extern "C" s32 func_000AB14C(s32 init, s32 prio) {
         D_0010FC74.~ScePafMutexArr_AB14C();
     }
     if (prio == 0xFFFF && init == 0) {
-        func_000AB364(&D_000E20E8);
+        func_000AB364((struct PafSemaPool *) &D_000E20E8);
     }
 }
 #else
@@ -2311,8 +2311,8 @@ void func_000AB348(struct PafSemaPool *arg0) {
     sceKernelDeleteSema(arg0->sema);
 }
 
-void func_000AB364(void *arg0) {
-    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
+void func_000AB364(struct PafSemaPool *arg0) {
+    sceKernelDeleteSema(arg0->sema);
 }
 
 #if FW_VERSION == 100

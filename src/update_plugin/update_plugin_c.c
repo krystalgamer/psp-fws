@@ -81,7 +81,7 @@ s32 func_00004010(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
+    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op5C();

@@ -3999,7 +3999,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00043424);
 Class_0009DB80_2::~Class_0009DB80_2() {
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    ((paf::PhHandler *) (((s32) ((paf::PhWidget *) (this->unk8))->paf::PhWidget::GetChild(1))))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
+    ((paf::PhWidget *) (this->unk8))->paf::PhWidget::GetChild(1)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
 }
 #endif
 

@@ -204,11 +204,11 @@ INCLUDE_ASM("nonmatchings/netfront_0097D4", func_00006B30);
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0000A71C);
 #else
 void func_0000A71C(void) {
-    s32 temp_v0;
+    NfNetObj *temp_v0;
 
-    temp_v0 = sceHVNetfront_Module_5CA39435(0x28);
+    temp_v0 = (NfNetObj *) sceHVNetfront_Module_5CA39435(0x28);
     if (temp_v0 != 0) {
-        ((NfNetObj *)temp_v0)->unk20 = 0;
+        temp_v0->unk20 = 0;
     }
 }
 #endif

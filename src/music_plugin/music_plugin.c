@@ -2502,11 +2502,11 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00014448);
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 void func_0001450C(void) {
-    D_00061FBC = ((s32) ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (D_00061588)));
+    D_00061FBC = ((s32) vsh::FixedAlloc::Instance()->Lock((char const*) (D_00061588)));
 }
 
 void func_00014540(void) {
-    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (D_00061588));
+    vsh::FixedAlloc::Instance()->Unlock((char const*) (D_00061588));
 }
 #endif
 

@@ -368,7 +368,7 @@ void func_00000770(void) {
         D_000014CC->PlayAnimSequence(w, D_00001404);
         w->SetTimeout(100, 2000.0f, (ImposeTimerCB) func_0000073C, NULL);
     }
-    ((paf::PhWidget *) D_000014CC->FindWidget(D_00001378))->SetTimeout(100, 4000.0f, (ImposeTimerCB) func_0000015C, NULL);
+    D_000014CC->FindWidget(D_00001378)->SetTimeout(100, 4000.0f, (ImposeTimerCB) func_0000015C, NULL);
 }
 #else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
@@ -464,7 +464,7 @@ void func_00000964(void) {
     ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = (ImpSysIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_00001734)))))->paf::View::GetInterface(1)));
+    temp_v0 = (ImpSysIface *)(((void *) paf::View::Find((char const*) (&D_00001734))->GetInterface(1)));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             temp_v0->op10C(0x1F, 1);
@@ -487,7 +487,7 @@ void func_00000964(void) {
     ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = (ImpSysIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_000013A4)))))->paf::View::GetInterface(1)));
+    temp_v0 = (ImpSysIface *)(((void *) paf::View::Find((char const*) (&D_000013A4))->GetInterface(1)));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             temp_v0->op10C(0x1F, 1);
@@ -591,7 +591,7 @@ void func_00000D14(s32 mode, void *arg) {
     case 0:
         D_000014CC->PageClose(D_00001444);
         D_000014CC->PageOpen(D_00001450, 0, 0);
-        ((paf::PhWidget *) D_000014CC->PageRoot(D_00001450))->SetInterval(100, 33.3333f, func_00000C04, arg);
+        D_000014CC->PageRoot(D_00001450)->SetInterval(100, 33.3333f, func_00000C04, arg);
         break;
     case 1:
         D_000014CC->PageClose(D_00001450);
@@ -631,7 +631,7 @@ void func_00000ED0(void) {
 
     vshImposeChanges();
     D_000014CC->PageOpen(D_0000145C, 0, 0);
-    ((paf::PhWidget *) D_000014CC->PageRoot(D_0000145C))->SetInterval(100, 33.3333f, (ImposeTimerCB) func_00000924, NULL);
+    D_000014CC->PageRoot(D_0000145C)->SetInterval(100, 33.3333f, (ImposeTimerCB) func_00000924, NULL);
     w1378 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001378);
     w1398 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001398);
     w1380 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001380);

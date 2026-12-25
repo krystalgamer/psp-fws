@@ -61,7 +61,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001D11C);
 void func_00006BA4(paf::PhWidget *root)
 {
     paf::PhMenuList *list = (root->FindChild(D_0001D11C, 0) != 0 &&
-                             ((paf::PhWidget *) root->FindChild(D_0001D11C, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                             root->FindChild(D_0001D11C, 0)->vIsInherit(paf::PhMenuList::WidgetType()))
                                 ? (paf::PhMenuList *) root->FindChild(D_0001D11C, 0) : 0;
     paf::PhWidget *text = (paf::PhWidget *) root->FindChild("text_config_apnet_msg", 0);
 

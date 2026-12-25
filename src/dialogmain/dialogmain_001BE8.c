@@ -754,7 +754,7 @@ void func_0000398C(void) {
         w->ShowFade(t, 1, 0);
         w->SetInterval(100, 66.6666f, func_00001BF4, 0);
         func_00001BF4(w, 0, 0, 0);
-        ((paf::PhWidget *) D_0000A288->FindWidget(D_00008960))->ShowFade(t, 1, 0);
+        D_0000A288->FindWidget(D_00008960)->ShowFade(t, 1, 0);
     }
 }
 
@@ -766,7 +766,7 @@ void func_00003A6C(void) {
     }
     w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E30);
     w->HideFade(100.0f, true, 0);
-    ((paf::PhWidget *) D_0000A288->FindWidget(D_00008960))->HideFade(100.0f, true, 0);
+    D_0000A288->FindWidget(D_00008960)->HideFade(100.0f, true, 0);
     w->KillTimerCB(100);
 }
 
@@ -963,7 +963,7 @@ void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 }
 
 void func_00004CE4(u32 n) {
-    paf::PhScene *scene = (paf::PhScene *) D_00008944->PageRoot(D_000089B4);
+    paf::PhScene *scene = D_00008944->PageRoot(D_000089B4);
     paf::PhWidget *camera;
     paf::PhWidget *target;
     char anim[0x40];

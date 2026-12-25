@@ -3552,8 +3552,8 @@ extern "C" void func_000119F0(VideoPageObj *arg0) {
     if (__builtin_expect(w != NULL, 0)) {
         arg0->unk20 =
             (__builtin_expect(w->FindChild("messageText", 0) != NULL, 0) &&
-             ((Wgt119F0 *)arg0->unk14->FindChild("messageText", 0))->IsInherit(paf::PhText::WidgetType()))
-            ? (paf::PhWidget *) arg0->unk14->FindChild("messageText", 0)
+             arg0->unk14->FindChild("messageText", 0)->vIsInherit(paf::PhText::WidgetType()))
+            ? arg0->unk14->FindChild("messageText", 0)
             : NULL;
     }
 }

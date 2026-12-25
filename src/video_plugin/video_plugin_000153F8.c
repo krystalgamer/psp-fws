@@ -1507,7 +1507,7 @@ struct DispLock { s32 saved; DispLock() { saved = sceKernelSuspendDispatchThread
 extern "C" void func_00017F88(s32 x) {
     if (x != 0) { func_000176E8(0); return; }
     DispLock l;
-    ((paf::View *)paf::View::Find((const char *)&D_00042B2C))->PageCloseAll();
+    paf::View::Find((const char *)&D_00042B2C)->PageCloseAll();
     paf::View::Unload((paf::View *)paf::View::Find((const char *)&D_00042B2C), func_000180A8);
 }
 

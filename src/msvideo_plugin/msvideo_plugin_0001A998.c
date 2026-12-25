@@ -484,7 +484,7 @@ extern "C" void func_0001B5C8(VideoStateObj *arg0) {
     if (__builtin_expect(w != NULL, 0)) {
         arg0->unk20 = (s32)(
             (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
-             ((Wgt1B5C8 *)((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0))->IsInherit(paf::PhText::WidgetType()))
+             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
             ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
             : NULL);
     }

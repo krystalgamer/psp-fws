@@ -1269,7 +1269,7 @@ void func_00000A78(paf::PhWidget *w) {
     sce_paf_private_memset(buf, 0, 4);
     sce_paf_private_swprintf(buf, 3, D_00007670, mb);
     VWStr s = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
-    ((paf::PhWidget *) w->FindChild(D_0000768C, 0))->vfuncB0(&s, 0);
+    w->FindChild(D_0000768C, 0)->vfuncB0(&s, 0);
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
     w->SetCallBack(0x10001, func_00001DE0, 0);
@@ -1322,7 +1322,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000013D8);
 void func_000015D8(paf::PhWidget *w) {
     VWStr text = paf::FormatString(scePaf_BB3CBD19(func_00005364()->unk0, D_0000541C, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
-    ((paf::PhWidget *) w->FindChild(D_00005430, 0))->vfuncB0(&text, 0);
+    w->FindChild(D_00005430, 0)->vfuncB0(&text, 0);
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
@@ -2549,7 +2549,7 @@ void func_00001E14(s32 a, s32 b) {
             ((void (*)(s32)) iface->unk14[1])(0xB);
         }
     }
-    plane = (UpdPlane *) ((paf::PhWidget *) app->unk0->PageRoot(D_0000743C))->FindChild(D_0000741C, 0);
+    plane = (UpdPlane *) app->unk0->PageRoot(D_0000743C)->FindChild(D_0000741C, 0);
     plane->unk1FE = 1;
     plane->unk1FF = 1;
     plane->UpdateCameras();
@@ -3718,7 +3718,7 @@ s32 func_00004010(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
+    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op7C();
@@ -3732,7 +3732,7 @@ s32 func_00004010(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (D_000073BC)))))->paf::View::GetInterface(1)));
+    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) (D_000073BC))->GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op78();
@@ -3746,7 +3746,7 @@ s32 func_00004010(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
+    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op5C();
@@ -3760,7 +3760,7 @@ s32 func_00005DD4(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1)));
+    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op7C();
@@ -3774,7 +3774,7 @@ s32 func_00005DD4(void) {
     s32 var_v1;
     struct Unk_func_00005DD4_temp_v0 *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->unk7C();

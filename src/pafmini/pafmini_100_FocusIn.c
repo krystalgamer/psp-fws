@@ -318,16 +318,16 @@ struct Obj_72550 {
     Sub_72550 *p20;
     Sub_72550 *p24;
     u8 pad28[8];
-    u8 p30[0xC0];
-    u8 pF0[0xC0];
+    paf::PhSPrim p30;
+    paf::PhSPrim pF0;
     void Update();
 };
 void Obj_72550::Update() {
     if (this->w == 0) return;
     vec4 c = this->w->color;
     c.w *= this->w->alpha;
-    ((paf::PhSPrim *)&this->p30)->Render((const paf::PhWidget *)this->w, c);
-    ((paf::PhSPrim *)&this->pF0)->Render((const paf::PhWidget *)this->w, c);
+    this->p30.Render((const paf::PhWidget *)this->w, c);
+    this->pF0.Render((const paf::PhWidget *)this->w, c);
     if (__builtin_expect(this->p20 != 0, 0)) {
         ((void (*)(Sub_72550 *, W_72550 *, const vec4 &))this->p20->vt[2])(this->p20, this->w, c);
     }
@@ -469,7 +469,7 @@ extern "C" int func_00073930(void *);
 struct Obj_72AC4 {
     void **vt;
     u8 pad04[4];
-    u8 unk08[0x14];
+    paf::PhSRender unk08;
     void *unk1C;
     void *unk20;
     void *unk24;
@@ -485,7 +485,7 @@ static inline s32 set_txt_72AC4(Obj_72AC4 *self, s32 style, bool val) {
 }
 s32 Obj_72AC4::SetStyleBool(s32 style, bool val) {
     if (style < 0xC) {
-        return ((paf::PhSRender *)this->unk08)->SetStyle(style, val);
+        return this->unk08.SetStyle(style, val);
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk24)[0xC / 4])(this->unk24, style, val);
@@ -506,7 +506,7 @@ s32 Obj_72AC4::SetStyleInt(s32 style, s32 val) {
         ((void (*)(void *, s32)) this->vt[0x90 / 4])(this, val);
     }
     if (style < 0xC) {
-        return ((paf::PhSRender *)this->unk08)->SetStyle(style, val);
+        return this->unk08.SetStyle(style, val);
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk24)[0x10 / 4])(this->unk24, style, val);
@@ -923,7 +923,7 @@ s32 Appear_73640::Method() {
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073714);
 
 struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); virtual int SetVec4(int, vec4 const &); };
-struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o;     s32 GetStyle1(s32 *p);
+struct StyleHost { char pad[8]; paf::PhSRender r; s32 w; char pad2[4]; StyleObj *o;     s32 GetStyle1(s32 *p);
     int Update1();
     int SetStyleBool(int id, bool v);
     int SetStyleInt(int id, int v);
@@ -1202,7 +1202,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00074018);
 
 int StyleHost::SetStyleBool(int id, bool v) {
     if (id < 12)
-        return ((paf::PhSRender *) this->r)->SetStyle(id, v);
+        return this->r.SetStyle(id, v);
     if (id < 25) {
         this->o->SetBool(id, v);
         s32 w = this->w;
@@ -1216,7 +1216,7 @@ int StyleHost::SetStyleBool(int id, bool v) {
 int StyleHost::SetStyleInt(int id, int v) {
     if (id == 25) (*(void (***)(void *, int)) this)[0x24](this, v);
     if (id < 12)
-        return ((paf::PhSRender *) this->r)->SetStyle(id, v);
+        return this->r.SetStyle(id, v);
     if (id < 25) {
         this->o->SetInt(id, v);
         s32 w = this->w;
@@ -1229,7 +1229,7 @@ int StyleHost::SetStyleInt(int id, int v) {
 
 int StyleHost::SetStyleFloat(int id, float v) {
     if (id < 12)
-        return ((paf::PhSRender *) this->r)->SetStyle(id, v);
+        return this->r.SetStyle(id, v);
     if (id < 25) {
         this->o->SetFloat(id, v);
         s32 w = this->w;
@@ -1242,7 +1242,7 @@ int StyleHost::SetStyleFloat(int id, float v) {
 
 int StyleHost::SetStyleVec4(int id, vec4 const *v) {
     if (id < 12)
-        return ((paf::PhSRender *) this->r)->SetStyle(id, *v);
+        return this->r.SetStyle(id, *v);
     if (id < 25) {
         this->o->SetVec4(id, *v);
         s32 w = this->w;
@@ -1371,16 +1371,16 @@ extern "C" int func_000745F0(O_745F0 *t, int sel, int a, int b) {
 
 struct V4_0008B0AC { float x, y, z, w; };
 struct W488_0008B0AC { char pad[0x208]; float alpha; float p; V4_0008B0AC col; };
-struct O488_0008B0AC { int a; W488_0008B0AC *w; char p[0x7C]; int c; };
-extern "C" void func_0008B0AC(char *o);
+struct O488_0008B0AC { int a; W488_0008B0AC *w; char p[0x18]; paf::PhSPrim prim; };
+extern "C" void func_0008B0AC(O488_0008B0AC *o);
 
-extern "C" void func_0008B0AC(char *o) {
-    if (!((O488_0008B0AC *)o)->c) return;
-    W488_0008B0AC *w = ((O488_0008B0AC *)o)->w;
+extern "C" void func_0008B0AC(O488_0008B0AC *o) {
+    if (!*(int *)((char *)o + 0x84)) return;
+    W488_0008B0AC *w = o->w;
     if (__builtin_expect(!w, 1)) return;
     V4_0008B0AC c = w->col;
     c.w *= w->alpha;
-    ((paf::PhSPrim *)(o + 0x20))->Render((paf::PhWidget const *)(w), *(vec4 const *)(&c));
+    o->prim.Render((paf::PhWidget const *)(w), *(vec4 const *)(&c));
 }
 
 struct RC_B11C { void (**vt)(RC_B11C *); int cnt; };
@@ -1474,15 +1474,15 @@ extern "C" void func_0008B39C(struct PafAppearPrim20 *arg0, s32 arg1) {
 struct V4_0008B3C0 { float x, y, z, w; };
 struct W488_0008B3C0 { char pad[0x208]; float alpha; float p; V4_0008B3C0 col; };
 struct O488_0008B3C0 { int a; W488_0008B3C0 *w; char p[0x7C]; int c; };
-extern "C" void func_0008B3C0(char *o);
+extern "C" void func_0008B3C0(O488_0008B3C0 *o);
 
-extern "C" void func_0008B3C0(char *o) {
-    if (!((O488_0008B3C0 *)o)->c) return;
-    W488_0008B3C0 *w = ((O488_0008B3C0 *)o)->w;
+extern "C" void func_0008B3C0(O488_0008B3C0 *o) {
+    if (!o->c) return;
+    W488_0008B3C0 *w = o->w;
     if (__builtin_expect(!w, 1)) return;
     V4_0008B3C0 c = w->col;
     c.w *= w->alpha;
-    ((void(*)(void *,W488_0008B3C0 *,V4_0008B3C0 *))func_0003E294)(o + 0x20, w, &c);
+    ((void(*)(void *,W488_0008B3C0 *,V4_0008B3C0 *))func_0003E294)((char *)o + 0x20, w, &c);
 }
 
 struct RC_B430 { void (**vt)(RC_B430 *); int cnt; };
@@ -1912,33 +1912,33 @@ float func_00074F54(s32 arg0) {
 
 void func_00074F60(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00074FA0((void **)arg0);
+    func_00074FA0((paf::MiconPointee **)arg0);
 }
 
 void func_00074F80(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00074FC8((void **)arg0);
+    func_00074FC8((paf::MiconPointee **)arg0);
 }
 
-extern "C" void func_00074FA0(void **p) {
-    if (__builtin_expect(*p != 0, 1)) ((paf::MiconPointee *)*p)->AddRef();
+extern "C" void func_00074FA0(paf::MiconPointee **p) {
+    if (__builtin_expect(*p != 0, 1)) (*p)->AddRef();
 }
 
-extern "C" void func_00074FC8(void **p) {
-    if (__builtin_expect(*p != 0, 1)) ((paf::MiconPointee *)*p)->AddRef();
+extern "C" void func_00074FC8(paf::MiconPointee **p) {
+    if (__builtin_expect(*p != 0, 1)) (*p)->AddRef();
 }
 
 struct V4_0008BE88 { float x, y, z, w; };
 struct W488_0008BE88 { char pad[0x208]; float alpha; float p; V4_0008BE88 col; };
-struct O488_0008BE88 { int a; W488_0008BE88 *w; char p[0x7C]; int c; };
-extern "C" void func_0008BE88(char *o);
+struct O488_0008BE88 { int a; W488_0008BE88 *w; char p[0x18]; paf::PhSPrim prim; };
+extern "C" void func_0008BE88(O488_0008BE88 *o);
 
-extern "C" void func_0008BE88(char *o) {
-    W488_0008BE88 *w = ((O488_0008BE88 *)o)->w;
+extern "C" void func_0008BE88(O488_0008BE88 *o) {
+    W488_0008BE88 *w = o->w;
     if (__builtin_expect(!w, 1)) return;
     V4_0008BE88 c = w->col;
     c.w *= w->alpha;
-    ((paf::PhSPrim *)(o + 0x20))->Render((paf::PhWidget const *)(w), *(vec4 const *)(&c));
+    o->prim.Render((paf::PhWidget const *)(w), *(vec4 const *)(&c));
 }
 
 extern "C" s32 func_000750F0(char *t, s32 *b);
@@ -2035,14 +2035,14 @@ s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1) {
 struct V4_00075488 { float x, y, z, w; };
 struct W488_00075488 { char pad[0x208]; float alpha; float p; V4_00075488 col; };
 struct O488_00075488 { int a; W488_00075488 *w; };
-extern "C" void func_00075488(char *o);
+extern "C" void func_00075488(O488_00075488 *o);
 
-extern "C" void func_00075488(char *o) {
-    W488_00075488 *w = ((O488_00075488 *)o)->w;
+extern "C" void func_00075488(O488_00075488 *o) {
+    W488_00075488 *w = o->w;
     if (__builtin_expect(!w, 1)) return;
     V4_00075488 c = w->col;
     c.w *= w->alpha;
-    ((void(*)(void *,W488_00075488 *,V4_00075488 *))func_0003E294)(o + 0x20, w, &c);
+    ((void(*)(void *,W488_00075488 *,V4_00075488 *))func_0003E294)((char *)o + 0x20, w, &c);
 }
 
 extern "C" int func_000754F0(char *t, int *p);
@@ -2242,29 +2242,31 @@ extern "C" s32 func_0008CC08(V_0008CC08 *t, s32 a, s32 b) {
 }
 
 struct B8 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual int f(int, int, bool); };
-extern "C" int func_0008CC48(char *o, int sel, int s, bool v);
+extern "C" int func_0008CC48(B8 *o, int sel, int s, bool v);
 
-extern "C" int func_0008CC48(char *o, int sel, int s, bool v) {
+extern "C" int func_0008CC48(B8 *o, int sel, int s, bool v) {
+    char *p;
     switch (sel) {
-    case 1: o += 0x20; break;
-    case 2: o += 0x3E0; break;
-    case 3: o += 0x7A0; break;
-    default: return ((B8 *)o)->f(sel, s, v);
+    case 1: p = (char *)o + 0x20; break;
+    case 2: p = (char *)o + 0x3E0; break;
+    case 3: p = (char *)o + 0x7A0; break;
+    default: return o->f(sel, s, v);
     }
-    return ((int(*)(void *,int,bool))func_000551B8)(o, s, v);
+    return ((int(*)(void *,int,bool))func_000551B8)(p, s, v);
 }
 
 struct B_0008CCBC { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual int f(int, int, int); };
-extern "C" int func_0008CCBC(char *o, int sel, int s, int v);
+extern "C" int func_0008CCBC(B_0008CCBC *o, int sel, int s, int v);
 
-extern "C" int func_0008CCBC(char *o, int sel, int s, int v) {
+extern "C" int func_0008CCBC(B_0008CCBC *o, int sel, int s, int v) {
+    char *p;
     switch (sel) {
-    case 1: o += 0x20; break;
-    case 2: o += 0x3E0; break;
-    case 3: o += 0x7A0; break;
-    default: return ((B_0008CCBC *)o)->f(sel, s, v);
+    case 1: p = (char *)o + 0x20; break;
+    case 2: p = (char *)o + 0x3E0; break;
+    case 3: p = (char *)o + 0x7A0; break;
+    default: return o->f(sel, s, v);
     }
-    return func_0003DE84((s32) o, s, v);
+    return func_0003DE84((s32) p, s, v);
 }
 
 extern "C" void func_0008CD2C(char *arg0, s32 arg1, s32 arg2, float arg3) {
@@ -2289,16 +2291,17 @@ extern "C" void func_0008CD2C(char *arg0, s32 arg1, s32 arg2, float arg3) {
 }
 
 struct B_0008CD9C { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual int f(int, int, int); };
-extern "C" int func_0008CD9C(char *o, int sel, int s, int v);
+extern "C" int func_0008CD9C(B_0008CD9C *o, int sel, int s, int v);
 
-extern "C" int func_0008CD9C(char *o, int sel, int s, int v) {
+extern "C" int func_0008CD9C(B_0008CD9C *o, int sel, int s, int v) {
+    paf::PhSPrim *p;
     switch (sel) {
-    case 1: o += 0x20; break;
-    case 2: o += 0x3E0; break;
-    case 3: o += 0x7A0; break;
-    default: return ((B_0008CD9C *)o)->f(sel, s, v);
+    case 1: p = (paf::PhSPrim *)((char *)o + 0x20); break;
+    case 2: p = (paf::PhSPrim *)((char *)o + 0x3E0); break;
+    case 3: p = (paf::PhSPrim *)((char *)o + 0x7A0); break;
+    default: return o->f(sel, s, v);
     }
-    return ((paf::PhSPrim *)(o))->SetStyle(s, *(vec4 const *)(v));
+    return p->SetStyle(s, *(vec4 const *)(v));
 }
 
 #if FW_VERSION == 100

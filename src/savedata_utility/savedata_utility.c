@@ -1888,7 +1888,7 @@ void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1) {
     if (arg0->unk9 == 0) {
 
     } else {
-        ((paf::View *) paf::View::Find("system_plugin"))->PlaySound("snd_cancel");
+        paf::View::Find("system_plugin")->PlaySound("snd_cancel");
     }
     func_00012848(arg0->unk4->unkC, (s32) func_0000181C, (s32) arg0->unk4, 0, 0);
 }

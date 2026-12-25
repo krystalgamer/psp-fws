@@ -3116,8 +3116,8 @@ void paf::Cond::Notify() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000A4750(void *arg0) {
-    sceKernelDeleteEventFlag((s32) ((struct PafCond *) arg0)->evflag);
+void func_000A4750(struct PafCond *arg0) {
+    sceKernelDeleteEventFlag((s32) arg0->evflag);
 }
 
 s32 func_000A476C(struct PafCond *arg0) {
@@ -3128,8 +3128,8 @@ s32 func_000A476C(struct PafCond *arg0) {
     return 0;
 }
 
-void func_000A47CC(void *arg0) {
-    sceKernelSetEventFlag((s32) ((struct PafCond *) arg0)->evflag, 1);
+void func_000A47CC(struct PafCond *arg0) {
+    sceKernelSetEventFlag((s32) arg0->evflag, 1);
 }
 #endif
 
@@ -3426,8 +3426,8 @@ void paf::Thread::Join() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000A4A14(void *arg0) {
-    sceKernelWaitThreadEnd(((struct PafThreadObj *) arg0)->thid, 0);
+void func_000A4A14(Class_000DAFE8 *arg0) {
+    sceKernelWaitThreadEnd(arg0->unk4, 0);
 }
 #endif
 
@@ -4212,8 +4212,8 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB364);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_000AB364(void *arg0) {
-    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
+void func_000AB364(struct PafSemaPool *arg0) {
+    sceKernelDeleteSema(arg0->sema);
 }
 #endif
 

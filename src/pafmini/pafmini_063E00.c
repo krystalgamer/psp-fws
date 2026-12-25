@@ -2189,9 +2189,9 @@ extern "C" s32 func_00050A30(char *p) {
 s32 func_0006793C(struct PafSurfInfo *arg0) {
     sceKernelWaitSema(arg0->sema24, 1, NULL);
     arg0->unk30 = 1;
-    func_000A47CC((u8 *)arg0 + 0x28);
+    func_000A47CC((struct PafCond *)((u8 *)arg0 + 0x28));
     sceKernelSignalSema(arg0->sema24, 1);
-    func_000A4A14(arg0);
+    func_000A4A14((Class_000DAFE8 *)arg0);
     return 1;
 }
 
@@ -2293,7 +2293,7 @@ struct Obj50C88 {
 struct H_00050F60;
 extern "C" void func_00050FE0(PafList<int> *, int *);
 extern "C" void func_00050F60(H_00050F60 *, s32 *);
-extern "C" void func_000A47CC(void *);
+extern "C" void func_000A47CC(struct PafCond *);
 extern "C" s32 func_00050C88(Obj50C88 *a0, void *a1);
 extern "C" s32 func_00050C88(Obj50C88 *a0, void *a1) {
     SemaLk50C88 lk(&a0->sema);
@@ -2304,7 +2304,7 @@ extern "C" s32 func_00050C88(Obj50C88 *a0, void *a1) {
         if (*it == a1) return 1;
     }
     ((void (*)(void *, void **))func_00050F60)(&a0->list, &a1);
-    func_000A47CC(a0->f28);
+    func_000A47CC((struct PafCond *)a0->f28);
     return 1;
 }
 #else
@@ -2461,7 +2461,7 @@ public:
 };
 
 Class_000D7E70::~Class_000D7E70() {
-    func_000A4750(cond28);
+    func_000A4750((struct PafCond *)cond28);
     sceKernelDeleteSema(sema24);
     func_00051184(list14);
     func_00051184(list08);

@@ -443,7 +443,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000BA1C);
 #if FW_VERSION < 350
 void func_0000BAB0(void) {
     if (D_00057238 != 0) {
-        ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_00052538));
+        vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_00052538));
         D_00057238 = 0;
         D_0005723C = 0;
         D_00057240 = 0;
@@ -452,7 +452,7 @@ void func_0000BAB0(void) {
 #else
 void func_0000BAB0(void) {
     if (D_00057238 != 0) {
-        ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_00053320));
+        vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_00053320));
         D_00057238 = 0;
         D_0005723C = 0;
         D_00057240 = 0;

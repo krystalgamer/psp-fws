@@ -98,7 +98,7 @@ class FixedAlloc {
 public:
     int Lock(char const*);
     int Unlock(char const*);
-    static int Instance();
+    static FixedAlloc *Instance();
 };
 }
 class vec4;

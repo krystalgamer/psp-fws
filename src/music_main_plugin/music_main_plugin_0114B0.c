@@ -148,20 +148,20 @@ s32 func_00011B24(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 350
 void func_00011B58(void) {
-    D_000A43D0 = ((s32) ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (D_000BC2B8)));
+    D_000A43D0 = ((s32) vsh::FixedAlloc::Instance()->Lock((char const*) (D_000BC2B8)));
 }
 #else
 void func_00011B58(void) {
-    D_000A43D0 = ((s32) ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (D_000A3254)));
+    D_000A43D0 = ((s32) vsh::FixedAlloc::Instance()->Lock((char const*) (D_000A3254)));
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00011B8C(void) {
-    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (D_000BC2B8));
+    vsh::FixedAlloc::Instance()->Unlock((char const*) (D_000BC2B8));
 }
 #else
 void func_00011B8C(void) {
-    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (D_000A3254));
+    vsh::FixedAlloc::Instance()->Unlock((char const*) (D_000A3254));
 }
 #endif

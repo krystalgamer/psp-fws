@@ -2840,7 +2840,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00043034);
 #if FW_VERSION < 350
 void func_000430C8(vsh::FixedAlloc *arg0) {
     if (D_000BD250 != 0) {
-        ((vsh::FixedAlloc *) (((s32) arg0->vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_000B2B98));
+        arg0->vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_000B2B98));
         D_000BD250 = 0;
         D_000BD254 = 0;
         D_000BD258 = 0;
@@ -2849,7 +2849,7 @@ void func_000430C8(vsh::FixedAlloc *arg0) {
 #else
 void func_000430C8(vsh::FixedAlloc *arg0) {
     if (D_000BD250 != 0) {
-        ((vsh::FixedAlloc *) (((s32) arg0->vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_000B2F38));
+        arg0->vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_000B2F38));
         D_000BD250 = 0;
         D_000BD254 = 0;
         D_000BD258 = 0;

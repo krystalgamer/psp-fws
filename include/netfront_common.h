@@ -75,20 +75,24 @@ typedef struct NfPeerHost {
 
 typedef struct NfBrowserCtx {
     void *unk00;
-    void *unk04;
+    struct NfBrowserCtx *unk04;
     void *unk08;
-    void *unk0C;
+    struct NfBrowserCtx *unk0C;
     s16 nodeOffset;
     s16 unk12;
-    void *unk14;
+    struct NfBrowserCtx *unk14;
     s32 *unk18;
     s16 poolCOffset;
     s16 unk1E;
     s32 unk20;
-    u8 pad24[0x14];
+    s32 unk24;
+    u8 pad28[0x0C];
+    s32 unk34;
     s32 unk38;
     void *unk3C;
-    u8 pad40[0x60];
+    u8 pad40[0x2C];
+    s32 unk6C;
+    u8 pad70[0x30];
     s16 pool90Offset;
     s16 unkA2;
     u8 padA4[0xAA8];
@@ -99,7 +103,7 @@ typedef struct NfBrowserCtx {
 
 typedef struct NfDomPair {
     s16 lo;
-    s16 hi;
+    u16 hi;
 } NfDomPair;
 
 typedef struct NfDomNode {
@@ -116,7 +120,9 @@ typedef struct NfDomNode {
     s32 unk28;
     s32 unk2C;
     s32 unk30;
-    u8 pad34[0x44];
+    u8 pad34[0x14];
+    s32 unk48;
+    u8 pad4C[0x2C];
     s32 unk78;
 } NfDomNode;
 
@@ -388,7 +394,10 @@ typedef struct NfWwwSub {
     s16 h18;
     s16 h1A;
     u16 h1C;
-    u8 pad1E[0x12];
+    u8 pad1E[0x2];
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x8];
     s16 h30;
     u8 u32;
 } NfWwwSub;
