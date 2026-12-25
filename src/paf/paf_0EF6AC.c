@@ -57,7 +57,7 @@ extern "C" s32 func_000935D8(u8 *scroll, float v) {
     ((paf::PhHandler *) scroll)->KillTimerCB(0x1000009);
     *(float *) (scroll + 0x330) = v;
     *(float *) (scroll + 0x344) = v;
-    func_00106210(*(s32 *) (scroll + 0x1E8), v / *(float *) (scroll + 0x334));
+    func_00106210(*(struct PafGmoAppear **) (scroll + 0x1E8), v / *(float *) (scroll + 0x334));
     func_000EFA00((PhScrollObj *)scroll);
     return 0;
 }
@@ -170,7 +170,7 @@ extern "C" void func_000EFB48(PhScroll_EFB48 *arg0, Ev_EFB48 *arg1) {
     } else {
         arg0->f330 = arg0->f340;
     }
-    func_00106210(arg0->appear, arg0->f330 / arg0->f334);
+    func_00106210((struct PafGmoAppear *) arg0->appear, arg0->f330 / arg0->f334);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFB48);

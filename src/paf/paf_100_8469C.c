@@ -2142,8 +2142,8 @@ s32 PhIPAddr_87DA4::Method() {
         paf::PhNumSpin *sp = new paf::PhNumSpin((paf::PhWidget *)this, 0);
         this->spins[i] = sp;
         sp->Create(0, 255, true, 3, this->digits, 0);
-        ((WidgetV_87DA4 *)this->spins[i])->call80(10, 0x1B, D_0019A26C);
-        ((WidgetV_87DA4 *)this->spins[i])->call68(0x32, 1);
+        this->spins[i]->vfunc80(10, 0x1B, D_0019A26C);
+        this->spins[i]->vfunc68(0x32, true);
     }
 
     vec4 pos;

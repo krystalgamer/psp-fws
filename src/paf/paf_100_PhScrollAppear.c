@@ -369,8 +369,8 @@ void Obj_106140::Draw() {
     this->pCE0.Render((const paf::PhWidget *)this->w, c);
 }
 
-void func_00106210(void *arg0, float fparg0) {
-    ((struct PafGmoAppear *) arg0)->unkE60 = fparg0;
+void func_00106210(struct PafGmoAppear *arg0, float fparg0) {
+    arg0->unkE60 = fparg0;
     func_00106380((s32) arg0);
 }
 

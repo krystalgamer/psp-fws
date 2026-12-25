@@ -11767,7 +11767,7 @@ void func_00101AC0(struct Unk_func_00101AC0_0 *arg0, s32 arg1, s32 arg2);
 void func_00101B74(struct Unk_func_00101B74_0 *arg0);
 void func_00101BC4(struct Unk_func_00101BC4_0 *arg0);
 void func_00101C14(struct Unk_func_00101BC4_0 *arg0);
-void func_00101C84(s32 arg0);
+void func_00101C84(struct PafGmoAppear *arg0);
 u8 func_00101CB8(u8 *arg0);
 s32 func_00101CCC(struct Unk_func_00101CCC_0 *arg0);
 void func_00101D50(struct Unk_func_00101D50_0 *arg0);
@@ -11776,7 +11776,7 @@ s32 func_00101F5C(struct Ring_1F5C *arg0, s32 arg1);
 s32 func_00102058(s32 arg0, s32 arg1);
 void func_00102094(struct Unk_func_00102094_0 *arg0);
 void func_001020E4(struct Unk_func_00102094_0 *arg0);
-void func_00102168(s32 arg0);
+void func_00102168(struct PafGmoAppear *arg0);
 u8 func_0010219C(u8 *arg0);
 s32 func_0010219C_v100(void *arg0);
 s32 func_001021B0(struct Unk_func_001021B0_0 *arg0);
@@ -11915,7 +11915,7 @@ s32 func_001044F4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00104544(s32 arg0, u16 arg1, s32 *arg2);
 s32 func_00104660(void *arg0, u16 arg1, u8 arg2, s32 *arg3);
 s32 func_00104BEC(void *arg0, u32 arg1, u32 arg2);
-void func_00104C54(void *arg0, float fparg0);
+void func_00104C54(struct PafGmoAppear *arg0, float fparg0);
 #if FW_VERSION == 100
 s32 func_00104D9C(s32);
 #endif
@@ -11942,7 +11942,7 @@ s32 func_00105C48(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 s32 func_00105CF0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 s32 func_00105DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #if FW_VERSION == 100
-void func_00106210(void *arg0, float fparg0);
+void func_00106210(struct PafGmoAppear *arg0, float fparg0);
 #endif
 #if FW_VERSION == 100
 void func_00106230(struct PafGmoAppear *arg0, float fparg0);
@@ -11996,11 +11996,11 @@ s32 func_00106DE4(char *);
 s32 func_00106E1C(char *);
 void func_00106E54(struct Unk_func_00106E54_0 *arg0);
 s32 func_00106E84(struct Unk_func_00106E84_0 *arg0);
-float func_00106EBC(void *arg0);
+float func_00106EBC(struct PafTimerOwner *arg0);
 #if FW_VERSION == 100
-void func_00106ED4(s32 arg0);
+void func_00106ED4(struct PafTimerOwner *arg0);
 #else
-s32 func_00106ED4(s32 arg0);
+s32 func_00106ED4(struct PafTimerOwner *arg0);
 #endif
 M2C_UNK func_00106F04(s32);
 void func_00107AF8(s32 arg0, s32 arg1);
